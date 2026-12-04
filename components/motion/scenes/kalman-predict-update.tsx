@@ -3,23 +3,22 @@
 /**
  * Kalman filter, guess-measure-blend: the classical state-estimation
  * reference scene. One step of the seeded constant-velocity filter from
- * lib/kalman.ts (seed 1, matched beliefs sigma q 0.20, sigma r 1.00), shown
+ * lib/kalman.ts (seed 1, acceleration noise 0.20, sensor noise 1.00), shown
  * on an estimating rail (the isometric figure kit,
  * components/iso/figures/kalman-rail.ts).
  *
  * A cart rides a track. In front of it run three calipers, one per belief
  * about where the cart is: each carriage stands at the estimate and its
  * jaws stand one spread to either side, so a narrower gap means less
- * reported uncertainty. The cart tows the guess caliper and its odometer drum counts
- * the roll (the predict step), while the jaws open. A rangefinder at the
+ * reported uncertainty. The cart tows the guess caliper and its odometer
+ * drum counts the roll (the predict step), while the jaws open. A rangefinder at the
  * end of the track drives the reading caliper to its noisy measurement.
  * The blend caliper copies the guess, then runs along a share rule laid
  * from the guess to the reading and stops at the gain's share of the way,
  * its jaws closer than both; the next beat measures that share out along
  * the rule. Every position and spread is the filter's own number, drawn to
- * scale (one filter unit is U world units). Position only; the velocity
- * half of the state is reported in the method fold. There is no text in
- * the drawing: the readout under it carries the numbers in words.
+ * scale (one filter unit is U world units). The drawing shows position.
+ * The readout compares the estimates with the simulated position.
  */
 import { SceneMount } from '@/components/motion/scene-mount';
 import { StageSvg } from '@/components/motion/stage';
@@ -516,9 +515,12 @@ export function KalmanPredictUpdate({ className }: { className?: string }) {
             The drawing is an estimating rail. The cart tows the guess&apos;s caliper while its odometer
             counts the roll, a rangefinder drives the reading&apos;s caliper, and the blend&apos;s caliper
             runs along a share rule from the guess to the reading. Each caliper&apos;s jaws stand one
-            spread either side of its estimate, so their spacing shows the model’s uncertainty. At step {STEP} the simulated cart is at {fixed(EPISODE.truth[STEP])}. The cart icon marks the predicted position. The numbers come from
-            a constant-velocity filter (seed {DEFAULT_SEED}, acceleration noise{' '}
-            {fixed(DEFAULT_SETTINGS.sigmaQ)}, reading noise {fixed(DEFAULT_SETTINGS.sigmaR)}). The simulated cart slows and is pulled toward the middle. The filter assumes it will keep its velocity. The drawing shows the position coordinate.
+            spread either side of its estimate, so their spacing shows the model’s uncertainty. At step{' '}
+            {STEP} the simulated cart is at {fixed(EPISODE.truth[STEP])}. The cart icon marks the
+            predicted position. The numbers come from a constant-velocity filter (seed {DEFAULT_SEED}, acceleration noise{' '}
+            {fixed(DEFAULT_SETTINGS.sigmaQ)}, reading noise {fixed(DEFAULT_SETTINGS.sigmaR)}). The simulated cart slows
+            and is pulled toward the middle. The filter assumes it will keep its velocity. The drawing
+            shows the position coordinate.
           </p>
         </>
       }
