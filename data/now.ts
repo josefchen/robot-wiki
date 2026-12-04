@@ -1087,7 +1087,7 @@ export const DELIVERY_GAPS: readonly DeliveryGap[] = [
       what: 'NVIDIA still described early access as forthcoming',
       value: null,
       countKind: 'milestone',
-      sourceUrl: 'https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Open-Models-Advance-Frontier-for-Enterprises-and-Industries/',
+      sourceUrl: 'https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries',
       sourceTitle: 'NVIDIA Open Models Advance Frontier for Enterprises and Industries (1 Dec 2026)',
       sourceType: 'primary',
       wording: 'NVIDIA GR00T 2 early access is coming soon.',

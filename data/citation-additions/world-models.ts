@@ -46,7 +46,7 @@ export const ADDITIONS: Citation[] = [
     authors: ['NVIDIA'],
     year: 2026,
     venue: 'NVIDIA Newsroom',
-    url: 'https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Open-Models-Advance-Frontier-for-Enterprises-and-Industries/',
+    url: 'https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries',
     type: 'press',
   },
   {
