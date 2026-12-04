@@ -184,6 +184,12 @@ export class Stage {
       // Render on demand: draw only when something the reader can see has changed.
       const overlays = this._overlaySig();
       if (this._dirty || orbiting || this._changed()) {
+        // A scroll can take the canvas off screen before the observer fires.
+        const bounds = el.getBoundingClientRect();
+        if (bounds.bottom <= 0 || bounds.top >= innerHeight || bounds.right <= 0 || bounds.left >= innerWidth) {
+          this._dirty = true;
+          return;
+        }
         this._dirty = false;
         this.renderer.render(this.scene, this.camera);
         this._placeLabels();

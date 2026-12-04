@@ -14,7 +14,7 @@ export default {
   how: `<ul>
     <li>Arm: SO-101 (<a href="https://github.com/TheRobotStudio/SO-ARM100" target="_blank" rel="noopener">TheRobotStudio</a>, Apache-2.0), with joint limits from its URDF.</li>
     <li>The arm solves for four joints (shoulder pan, shoulder lift, elbow, wrist flex) with cyclic coordinate descent, a simple inverse-kinematics method that turns one joint at a time toward the target. Real controllers usually use faster Jacobian-based solvers; the idea is the same.</li>
-    <li>The sliders place the cup relative to the model origin. At 0° it is straight ahead. Each green mark is a tested target on that line. From the same starting pose the solver tried a target every 0.5 cm, 8.5 cm above the table. A mark means the modeled tip finished within 1 cm. Turning the cup to another angle runs a fresh solve.</li>
+    <li>The sliders place the cup relative to the model origin. At 0° it is straight ahead. Each mark is a tested target on that line. From the same starting pose the solver tried a target every 0.5 cm, 8.5 cm above the table. A mark means the modeled tip finished within 1 cm. Turning the cup to another angle runs a fresh solve.</li>
   </ul>`,
 
   async mount(stage, ui) {
@@ -136,14 +136,14 @@ export default {
             await slideCup(far, 1.0); if (current !== visit) return;
             await ui.predict({ question: 'Can the arm reach the cup over there?', answer: 'no',
               options: [{ id: 'yes', label: 'Yes' }, { id: 'no', label: 'No' }],
-              explain: 'At 56 cm the cup is over 52 cm horizontally from the base joint. The links from that joint to the tip total less than 48 cm. The green marks show forward targets the model reached.' });
+              explain: 'At 56 cm the cup is over 52 cm horizontally from the base joint. The links from that joint to the tip total less than 48 cm. The marks on the line show forward targets the model reached.' });
             if (current !== visit) return;
             await reachToward(near, far, 1.2); if (current !== visit) return;
             state = 'drag'; reachedRole = 'ok'; solve(); cupLabel.show(true);
             cloud.visible = true; zoneLabel.show(true);
             await stage.fit([arm.root, cup, cloud], [0.12, 0.95, 1.0], { margin: 0.86, duration: 1.0 });
             if (current !== visit) return;
-            enableCup(); ui.hint('Bring the cup back to the green marks'); } },
+            enableCup(); ui.hint('Move the cup onto the marked line'); } },
         { text: STEP_TEXT[3],
           enter: async () => { reset(); stage.focus(arm.root, ghost.root, cup); state = 'idle';
             cup.position.set(0.2, 0, 0.0); arm.setPose({ ...HOME, elbow_flex: 1.2, shoulder_lift: -1.0 }); arm.solveIK(grab()); solA = arm.getPose();
