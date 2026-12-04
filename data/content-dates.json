@@ -66,7 +66,7 @@
     },
     "data-hardware/evaluation-crisis": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-12-04T09:10:54Z"
+      "modified": "2026-12-04T12:12:55Z"
     },
     "data-hardware/hardware-taxonomy": {
       "published": "2026-08-09T19:01:27Z",
@@ -148,6 +148,10 @@
       "published": "2026-08-08T21:15:16Z",
       "modified": "2026-11-24T01:10:36Z"
     },
+    "manipulation/instruction-following": {
+      "published": "2026-12-04T12:12:55Z",
+      "modified": "2026-12-04T12:17:20Z"
+    },
     "manipulation/knowledge-insulation": {
       "published": "2026-08-08T21:15:16Z",
       "modified": "2026-11-24T00:57:07Z"
@@ -170,7 +174,7 @@
     },
     "manipulation/vla-models": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-04T10:22:00Z"
+      "modified": "2026-12-04T12:12:55Z"
     },
     "rl-sim2real/humanoid-wbc": {
       "published": "2026-08-08T21:15:16Z",
@@ -243,31 +247,31 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-04T11:48:48Z"
+      "modified": "2026-12-04T12:17:20Z"
     },
     "/manipulation/": {
-      "modified": "2026-11-22T12:40:49Z"
+      "modified": "2026-12-04T12:17:20Z"
     },
     "/classical/": {
-      "modified": "2026-11-22T12:40:49Z"
+      "modified": "2026-12-04T12:17:20Z"
     },
     "/rl-sim2real/": {
-      "modified": "2026-11-22T12:40:49Z"
+      "modified": "2026-12-04T12:17:20Z"
     },
     "/world-models/": {
-      "modified": "2026-11-22T12:40:49Z"
+      "modified": "2026-12-04T12:17:20Z"
     },
     "/frontier/": {
-      "modified": "2026-11-22T12:40:49Z"
+      "modified": "2026-12-04T12:17:20Z"
     },
     "/data-hardware/": {
-      "modified": "2026-11-22T12:40:49Z"
+      "modified": "2026-12-04T12:17:20Z"
     },
     "/adjacent/": {
-      "modified": "2026-11-22T12:40:49Z"
+      "modified": "2026-12-04T12:17:20Z"
     },
     "/now/": {
-      "modified": "2026-12-04T09:06:49Z"
+      "modified": "2026-12-04T12:12:55Z"
     },
     "/market-map/": {
       "modified": "2026-11-23T01:38:39Z"
@@ -297,16 +301,16 @@
       "modified": "2026-11-23T01:38:39Z"
     },
     "/changes/": {
-      "modified": "2026-12-04T11:39:33Z"
+      "modified": "2026-12-04T12:17:20Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"
     },
     "/about/": {
-      "modified": "2026-11-21T00:31:14Z"
+      "modified": "2026-12-04T12:17:20Z"
     },
     "/a-z/": {
-      "modified": "2026-11-23T02:26:03Z"
+      "modified": "2026-12-04T12:17:20Z"
     }
   }
 }

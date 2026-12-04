@@ -12,7 +12,7 @@
     "minutes": 5
   },
   "manipulation/vla-models": {
-    "words": 1724,
+    "words": 1757,
     "minutes": 9
   },
   "manipulation/pi-line": {
@@ -58,6 +58,10 @@
   "manipulation/foundation-models": {
     "words": 1246,
     "minutes": 6
+  },
+  "manipulation/instruction-following": {
+    "words": 1433,
+    "minutes": 7
   },
   "rl-sim2real/rl-for-robotics": {
     "words": 1481,
@@ -144,7 +148,7 @@
     "minutes": 10
   },
   "data-hardware/evaluation-crisis": {
-    "words": 1990,
+    "words": 2028,
     "minutes": 10
   },
   "data-hardware/industrial-deployment": {
