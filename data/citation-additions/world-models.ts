@@ -1,11 +1,31 @@
 /**
- * Sources added to the world-models articles in the November 2026 review.
+ * Sources added to the world-models articles during editorial review.
  * Same schema and author-field policy as data/citations.ts: every entry was
  * opened and checked against the page it names.
  */
 import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
+  {
+    id: 'whatif-2026',
+    title: 'WhatIf: Counterfactual World Models over Action-Grounded Causal Graphs for Robotic Manipulation',
+    authors: ['Xu Yang', 'Kailai Sun', 'Qianchuan Zhao'],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2611.33745',
+    url: 'https://arxiv.org/abs/2611.33745',
+    type: 'paper',
+  },
+  {
+    id: 'wm-action-consequences-2026',
+    title: 'Does Your World Model Know Actions Have Consequences?',
+    authors: ['Ayush Gaggar', 'Jared Berry', 'Todd D. Murphey'],
+    year: 2026,
+    venue: 'Do Robots Need World Models? workshop, CoRL',
+    arxiv: '2611.15048',
+    url: 'https://arxiv.org/abs/2611.15048',
+    type: 'paper',
+  },
   // Google DeepMind blog, dated October 27, 2026, byline "Raia Hadsell, Diego Rivas and Hang Qi", fetched 2026-11-12:
   // research preview for trusted testers, native audio, Gemini steering; "visual details and object permanence can
   // still shift or drift over time".

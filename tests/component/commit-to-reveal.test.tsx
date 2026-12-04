@@ -82,7 +82,7 @@ describe('SelfCheck (CommitToReveal primitive)', () => {
     expect(reveal.querySelector('summary')).not.toBeNull();
   });
 
-  it('opens the reveal on commit, marks the chosen option, and re-reveals on a second pick', async () => {
+  it('explains each pick in place and leaves the comparison under reader control', async () => {
     const user = userEvent.setup();
     setup();
     const reveal = document.querySelector(
@@ -91,12 +91,20 @@ describe('SelfCheck (CommitToReveal primitive)', () => {
     expect(reveal.hasAttribute('open')).toBe(false);
 
     await user.click(screen.getByLabelText(fixture.options[0].label));
-    expect(reveal.hasAttribute('open')).toBe(true);
+    expect(reveal.open).toBe(false);
+    const feedback = screen.getByRole('status');
+    expect(feedback).toHaveTextContent(`What this misses. ${fixture.options[0].why}`);
+    expect(feedback).not.toHaveTextContent(fixture.options[1].why);
     const chosen0 = document.querySelector('[data-chosen="true"]');
     expect(chosen0?.textContent).toContain(fixture.options[0].label);
 
-    await user.click(screen.getByLabelText(fixture.options[1].label));
-    expect(reveal.hasAttribute('open')).toBe(true);
+    await user.click(reveal.querySelector('summary')!);
+    const second = screen.getByLabelText(fixture.options[1].label);
+    await user.click(second);
+    expect(reveal.open).toBe(true);
+    expect(second).toHaveFocus();
+    expect(feedback).toHaveTextContent(`Why this fits. ${fixture.options[1].why}`);
+    expect(feedback).not.toHaveTextContent(fixture.options[0].why);
     const chosen1 = document.querySelector('[data-chosen="true"]');
     expect(chosen1?.textContent).toContain(fixture.options[1].label);
     // Nothing locks.
@@ -115,6 +123,7 @@ describe('SelfCheck (CommitToReveal primitive)', () => {
     // before any commit (the closed disclosure is what hides it) and
     // needs no effect to appear for the reader who declines to guess.
     expect(correct().dataset.correct).toBe('true');
+    expect(correct()).toHaveTextContent(`Best answer. ${fixture.options[1].label}`);
     expect(correct().className).toMatch(/data-\[correct=true\]:/);
     // Nothing is marked as the reader's pick yet.
     expect(document.querySelectorAll('[data-selected="true"]')).toHaveLength(0);
@@ -173,12 +182,16 @@ describe('SelfCheck (CommitToReveal primitive)', () => {
     expect(radios.every((r) => !r.checked)).toBe(true);
   });
 
-  it('wraps the revealed reasoning in a polite live region and writes no storage', async () => {
+  it('starts with an empty status, announces only the chosen explanation and writes no storage', async () => {
     const user = userEvent.setup();
     setup();
+    const status = screen.getByRole('status');
+    expect(status).toBeEmptyDOMElement();
+    expect(status).toHaveAttribute('aria-atomic', 'true');
     await user.click(screen.getByLabelText(fixture.options[1].label));
     const takeaway = document.querySelector('[data-takeaway]');
-    expect(takeaway?.closest('[aria-live="polite"]')).not.toBeNull();
+    expect(status).toHaveTextContent(fixture.options[1].why);
+    expect(takeaway?.closest('[aria-live], [role="status"]')).toBeNull();
     expect(window.localStorage.length).toBe(0);
     expect(window.sessionStorage.length).toBe(0);
     expect(document.cookie).toBe('');

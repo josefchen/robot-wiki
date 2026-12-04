@@ -5,7 +5,7 @@ domain: classical
 slug: control
 order: 3
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-04"
 citations:
   - ziegler-nichols-1942
   - tedrake-underactuated
@@ -74,28 +74,28 @@ Control refers to the usage of feedback to achieve tracking of some reference, s
 <Image id="centrifugal-governor-queen-street-mill" />
 
 <PredictThenReveal
-  prompt="The lab below is released 12 degrees off vertical with the payload bias in place. Below what proportional gain can the loop no longer hold the pole upright, however the other two gains are set?"
+  prompt="In this pendulum lab the integral gain is zero. At Kp = 9.5 the pole leans under its payload. What happens if you turn up the damping and let it settle?"
   options={[
     {
       value: 'mgl-threshold',
-      label: 'Kp must clear the weight threshold, about 9.8 here; below it the pole cannot stay upright, even at high damping',
-      why: 'Linearized about upright, the loop is stable only when Kp exceeds m g l, 9.81 in the units of the slider. The derivative term can shape the recovery but cannot create a restoring torque the proportional term does not supply, so below the threshold nothing holds the pole upright.',
+      label: 'It approaches the same lean more slowly',
+      why: 'Damping resists motion. At rest it supplies zero torque, so the final angle still depends on the payload, gravity and proportional gain. Here Kp is below the 9.81 needed for restoring stiffness near upright.',
       cite: 'tedrake-underactuated'
     },
     {
       value: 'any-positive',
-      label: 'Any positive Kp holds the pole in the usual case; a small gain only corrects more slowly and the lean settles out',
-      why: 'This is the expectation the lab exists to break. Proportional action generates corrective torque from error, and under the threshold that torque loses to gravity near upright: the mounted figure sits half a unit under it, and once released the pole sags to about 50 degrees and stays there.'
+      label: 'It returns upright because any positive Kp eventually corrects the error',
+      why: 'Just off upright, gravity gains more torque per degree than a Kp of 9.5 can oppose. In this simulation the pole comes to rest about 50 degrees from vertical.'
     },
     {
       value: 'damping-saves',
-      label: 'A Kp below the threshold can still work, provided Kd is raised enough for the damping to hold the pole up',
-      why: 'Damping opposes rate. With the pole leaning and accelerating away, a high Kd slows the fall, but it adds no push once the pole stops moving: drag Kd to its ceiling in the figure and the pole sags to the same lean, only more slowly.'
+      label: 'It rests closer to upright because stronger damping carries more of the load',
+      why: 'A still pole has no angular speed. Increasing the derivative gain changes the approach, but it gives the motor no extra holding torque at rest.'
     }
   ]}
   answer="mgl-threshold"
-  revealHint="The lab starts half a unit under the threshold: press Too gentle to release the pole and it sags to a steep lean. Press Strong enough and it holds near upright."
-  takeaway="The restoring torque must outweigh gravity before anything else matters: past that floor the loop is unstable, and damping alone cannot buy it back."
+  revealHint="Too gentle releases the pole at Kp = 9.5. Open Adjust more to change the derivative gain Kd. Strong enough repeats the release at Kp = 25."
+  takeaway="At these settings, proportional gain changes the resting lean. Damping changes how the pole gets there."
 >
   <PendulumController defaultKp={9.5} className="mt-3" />
 </PredictThenReveal>

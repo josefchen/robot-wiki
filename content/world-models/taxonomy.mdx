@@ -5,7 +5,7 @@ domain: world-models
 slug: taxonomy
 order: 1
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-04"
 citations:
   - world-model-survey-2026
   - dreamerv3-2023
@@ -161,7 +161,7 @@ Fluent output can mask failure.
 | Test | Asks | Evidence |
 | --- | --- | --- |
 | Intervention | Change the action, keep history fixed | "Action-marginalized" hallucination, a future that ignores the action, is a measured failure <Cite id="wm-hallucination-2026" /> |
-| Ranking | Does the model order policies as real trials do? | |
+| Ranking | Does the model order policies as real trials do? | The Veo evaluator compared its predictions with more than 1,600 real policy runs <Cite id="veo-world-simulator-2025" />. |
 | Transfer | Repeat both on new objects, contacts, viewpoints and horizons | Video models trained on simple physics failed outside their training range <Cite id="video-physical-law-2024" /> |
 
 Visual quality is the least important criterion: in six video generation models, physical understanding was "severely limited, and unrelated to visual realism" <Cite id="physics-iq-2025" />.
@@ -169,24 +169,25 @@ Visual quality is the least important criterion: in six video generation models,
 Next: [evaluation guide](/world-models/evaluation/), [model-based robot learning](/world-models/model-based-robot-learning/), [world models versus simulators](/world-models/world-models-vs-simulators/).
 
 <SelfCheck
-  prompt="A vendor calls a photorealistic 3D Gaussian Splatting reconstruction of your workcell a world model for policy training. What is the right verdict?"
+  prompt="A vendor shows a static Gaussian splat of a workcell. You can move the camera around a cup. What evidence would show that the system also predicts the effect of a robot pushing the cup?"
   options={[
     {
       value: 'yes-world-model',
-      label: 'It qualifies, because it predicts the scene from any camera pose',
-      why: 'A 3DGS twin predicts appearance from a new viewpoint but says nothing about what happens under an action. Plausible images alone do not make a world model.'
+      label: 'An accurate image of the cup from a new camera angle',
+      why: 'Changing viewpoint tests the renderer. A stationary cup can look different from every angle.',
+      cite: '3dgs-2023'
     },
     {
-      value: 'renderer-plus-physics',
-      label: 'It is a learned renderer bolted onto a physics engine: appearance is learned, dynamics are not',
-      why: 'Correct. The splat supplies appearance and a conventional physics engine supplies dynamics. Articulated objects, deformables and lighting changes each need extra machinery.'
+      value: 'tested-push',
+      label: 'Predicted cup motion that matches measured pushes from the same setup',
+      why: 'This tests how the cup responds to a command. An attached physics engine or a learned model could supply the motion. The camera demonstration alone tells you nothing about which is present.'
     },
     {
       value: 'only-learned',
-      label: 'It fails the cut because nothing hand-specified counts as a world model',
-      why: 'Learned dynamics are not required. MuJoCo is hand-specified and still qualifies, because it predicts the next state from a state and an action. The twin fails for lacking an action answer.'
+      label: 'Confirmation that every part of the system was learned from data',
+      why: 'A physics engine can predict a push from equations. Knowing how a predictor was built still leaves its prediction to be tested.'
     }
   ]}
-  answer="renderer-plus-physics"
-  takeaway="Ask what happens under an action. A renderer that only answers where the camera goes is not a world model."
+  answer="tested-push"
+  takeaway="Moving the camera tests appearance. Pushing the cup tests the predicted response to an action."
 />

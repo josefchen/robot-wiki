@@ -20,6 +20,7 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-04', domain: 'world-models', slug: 'model-based-robot-learning', note: 'Shows when two commands should leave a block still.' },
   { date: '2026-12-04', domain: 'manipulation', slug: 'vla-models', note: 'Shows when the first action words become a move.' },
   { date: '2026-12-04', domain: 'classical', slug: 'calibration', note: 'Shows why a late frame can match the hand.' },
   { date: '2026-12-04', domain: 'adjacent', slug: 'autonomous-vehicles', note: 'Explains what Waymo’s freeway recall counted.' },

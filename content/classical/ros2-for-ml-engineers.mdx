@@ -6,7 +6,7 @@ slug: ros2-for-ml-engineers
 order: 9
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-04"
 citations:
   - ros2-lyrical-2026
   - ros2-interfaces-2026
@@ -75,8 +75,9 @@ ROS 2, the Robot Operating System's second generation, is free modular robot sof
     },
     {
       value: 'action',
-      label: 'Use a ROS action: goal, feedback, result and cancellation',
-      why: 'Actions model long-running, preemptible work. The client can observe progress and cancel while the server owns execution.'
+      label: 'Send a goal through a ROS action',
+      why: 'The client gets feedback and can request cancellation. The server decides whether to accept that request and reports how the goal ended.',
+      cite: 'ros2-interfaces-2026'
     }
   ]}
   answer="action"

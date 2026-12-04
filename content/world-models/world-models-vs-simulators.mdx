@@ -6,7 +6,7 @@ slug: world-models-vs-simulators
 order: 8
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-04"
 citations:
   - mujoco-2012
   - isaac-lab-2025
@@ -68,7 +68,7 @@ Learned <Term id="world-model">world models</Term> and physics simulators answer
 Hwangbo and colleagues kept ANYmal's rigid-body physics and learned an "actuator net" for its 12 joints; the result ran about a thousand times faster than real time <Cite id="hwangbo-2019" />.
 
 <SelfCheck
-  prompt="Your arm geometry is accurate, but simulated actuators respond differently from hardware. What is the most data-efficient first fix?"
+  prompt="Your simulated arm matches the measured geometry. Even after calibrating the motor parameters, its joint speeds differ from hardware under the same commands. Which change targets that error?"
   options={[
     {
       value: 'replace-all',
@@ -78,7 +78,7 @@ Hwangbo and colleagues kept ANYmal's rigid-body physics and learned an "actuator
     {
       value: 'learn-residual',
       label: 'Learn an actuator residual and keep the explicit physics',
-      why: 'This targets the measured mismatch and can be checked against held-out hardware data.'
+      why: 'Fit the remaining difference between simulated and measured joint response. Then test the correction on hardware logs you held out of the fit.'
     },
     {
       value: 'random-textures',

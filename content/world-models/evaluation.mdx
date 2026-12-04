@@ -6,7 +6,7 @@ slug: evaluation
 order: 7
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-04"
 citations:
   - world-model-survey-2026
   - genie-3-2025
@@ -71,7 +71,7 @@ World-model evaluation measures whether a <Term id="world-model">world model</Te
     {
       value: 'policy-ranking',
       label: 'Its policy ranking agrees with repeated real trials',
-      why: 'This tests the intended use directly.'
+      why: 'Compare both policies on the same task and reset conditions. If repeated hardware trials distinguish them and the model puts them in the same order, you have evidence for using it on that comparison.'
     },
     {
       value: 'sharpness',
@@ -85,7 +85,7 @@ World-model evaluation measures whether a <Term id="world-model">world model</Te
     }
   ]}
   answer="policy-ranking"
-  takeaway="A policy evaluator must preserve the real policy ordering."
+  takeaway="Agreement supports the ranking on the conditions tested. A close or uncertain hardware result can leave the ordering unresolved."
 />
 
 <span id="start-with-the-intended-use" />
@@ -100,7 +100,7 @@ Also: DreamGen Bench, whose scores correlate with policy success <Cite id="dream
 <span id="level-1-one-step-action-sensitivity" />
 ## Level 1: open models often fail to follow a changed action
 
-A sanity check: vary one action dimension while holding the others constant and see if predictions change accordingly. Across 18,000+ test cases, WorldSimProbe found actions systematically under-realized in predictions of six open world models <Cite id="worldsimprobe-2026" />.
+Vary one action dimension from the same starting state. Measure how much the task outcome changes and in which direction. A gripper moving in empty space can leave an object still under both commands. The [worked block example](/world-models/model-based-robot-learning/#when-should-two-predictions-differ) shows when two identical predictions are accurate. Across 18,000+ test cases, WorldSimProbe found that six open world models tended to predict less motion than the commands called for <Cite id="worldsimprobe-2026" />.
 
 Also: WorldEval <Cite id="worldeval-2025" />, and WorldEcho for actions not covered by demonstrations <Cite id="worldecho-2026" />.
 

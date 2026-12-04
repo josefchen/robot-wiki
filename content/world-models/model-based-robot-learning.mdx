@@ -6,7 +6,7 @@ slug: model-based-robot-learning
 order: 6
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-04"
 citations:
   - dreamer-2019
   - dreamerv3-2023
@@ -50,6 +50,8 @@ citations:
   - soft-robot-assm-rl-2026
   - optta-2026
   - one-step-fidelity-2026
+  - wm-action-consequences-2026
+  - whatif-2026
   - supermimic-2026
   - physcanvas-2026
   - gr00t-2-2026
@@ -71,27 +73,44 @@ The loop predicts what candidate actions would do, scores the outcomes, acts, ob
 <ModelBasedLoop className="my-6" />
 
 <SelfCheck
-  prompt="A learned dynamics model produces sharp videos but predicts nearly the same future for three different gripper actions. What is the diagnosis?"
+  prompt="A model predicts that a block stays put for three different gripper commands. What would tell you whether it missed the effect of a command?"
   options={[
     {
       value: 'useful-model',
-      label: 'The model is useful for planning because its videos look photorealistic',
-      why: 'Sharp video cannot rank actions if the rollout ignores them. The model may be a good generator and a poor control model.'
+      label: 'Check how sharp the block looks in each video',
+      why: 'A sharp image can show the block in the wrong place. It gives you no reference for where each command should have moved it.'
     },
     {
-      value: 'action-collapse',
-      label: 'The model has action-conditioning collapse and cannot support planning',
-      why: 'Planning needs different actions to produce different predicted consequences. Without that, every candidate gets the same evidence.'
+      value: 'compare-outcomes',
+      label: 'Repeat each command from matched starts and measure where the block goes',
+      why: 'If all three motions miss the block, keeping it still is accurate. If one reliably moves it, the model missed an effect that matters for this choice.',
+      anchorHref: '#when-should-two-predictions-differ',
+      anchorLabel: 'Worked example'
     },
     {
-      value: 'longer-rollout',
-      label: 'The planner needs a longer prediction horizon',
-      why: 'A longer rollout repeats the same missing action dependence.'
+      value: 'require-motion',
+      label: 'Count any two different commands with the same prediction as a failure',
+      why: 'The gripper can open or close in empty space while the block stays put in both trials. Distinct commands can have the same effect on the object.'
     }
   ]}
-  answer="action-collapse"
-  takeaway="A control model must change its prediction when the action changes."
+  answer="compare-outcomes"
+  takeaway="Judge the predicted change against the change you can measure for the same commands, starting conditions and time horizon."
 />
+
+## When should two predictions differ?
+
+Suppose the goal is to move a block sideways. Mark its starting position as zero and measure its displacement one second after each command. In this worked example positive means right. The numbers are invented to show how to read the test.
+
+| Gripper starts | Left command | Right command |
+| --- | --- | --- |
+| Out of reach | 0 cm | 0 cm |
+| In contact | −2 cm | +2 cm |
+
+A model that predicts zero twice passes the first row and fails the second. A model that swaps left and right also fails the second. Its two predictions are 4 cm apart, but it would send the planner the wrong way.
+
+On hardware, reset the scene and repeat each command to see how much the outcome varies between trials. A single trial cannot show what the unchosen command would have done on that exact attempt. The November WhatIf paper proposes cloning a simulator state and its random seed before trying each command <Cite id="whatif-2026" />.
+
+Gaggar and colleagues ran a related test in simulated pushing and peg insertion. Models with similar errors on ordinary trajectories differed in how well they predicted the response to a changed action <Cite id="wm-action-consequences-2026" />.
 
 <span id="the-model-based-decomposition" />
 ## Model-based means predicting the effect of an action

@@ -10,32 +10,10 @@ import { cx } from '@/lib/utils';
  * authors use its named exports (SelfCheck, PredictThenReveal), never the
  * primitive itself.
  *
- * Mechanics, and why each one is the only acceptable choice:
- *
- * - The gate is a native <details>. Its closed content is present in the
- *   served HTML (so the no-JS reader, and the reader who declines to
- *   answer, still get the reasoning by opening the summary), excluded
- *   from the accessibility tree, excluded from Chromium innerText, and
- *   excluded from the reading-time measurement. No CSS blur (meaningless
- *   to a screen reader), no visibility/opacity tricks, no JS-only
- *   mounting. The SSR DOM and the hydrated DOM are byte-identical: the
- *   server renders the disclosure closed and script's only job is to set
- *   open in response to a committed choice.
- *
- * - Platform semantics: a native <fieldset> whose <legend> is the prompt,
- *   and native radio inputs sharing one useId()-derived name, so arrow-key
- *   group navigation and the group's accessible name come free. Every DOM
- *   id is useId-derived: two mounts on one page must never cross-bind.
- *
- * - Selecting commits immediately. No submit button (a submit button is a
- *   test), nothing locks, re-selecting re-reveals with the new option.
- *
- * - Zero persistence: no storage, no cookies, no URL state. A returning
- *   reader answers again, which is the retrieval practice working as
- *   designed.
- *
- * - The reveal region is aria-live="polite" (the site convention) and
- *   focus is never moved programmatically.
+ * A native radio group keeps focus on the reader's choice. Only that
+ * choice's explanation is announced. The native disclosure serves the
+ * complete comparison, including the best answer and sources, even
+ * before hydration or when a reader skips the question.
  *
  * Stable data hooks are part of this component's API: data-self-check on
  * the self-check region, data-predict on the prediction-step region,
@@ -133,24 +111,11 @@ export function CommitToReveal({
   // and client, unique per mount.
   const uid = useId();
   const groupName = `${uid}-choice`;
-  const detailsRef = useRef<HTMLDetailsElement>(null);
   const [chosen, setChosen] = useState<string | null>(null);
-
-  const commit = (value: string) => {
-    setChosen(value);
-    // The disclosure stays uncontrolled. A controlled `open` prop plus
-    // onToggle lets the summary's close event win over this commit, so the
-    // radio checks while the reasoning stays shut.
-    if (detailsRef.current) detailsRef.current.open = true;
-  };
-
-  useLayoutEffect(() => {
-    if (chosen !== null && detailsRef.current) detailsRef.current.open = true;
-  }, [chosen]);
+  const picked = options.find((option) => option.value === chosen);
 
   // The served radios work before script arrives, and hydration keeps a
-  // pick made on them without firing onChange. Adopt it, so the reasoning
-  // opens on that pick as it would for a pick made after hydration.
+  // pick made on them without firing onChange. Adopt it for the feedback.
   const fieldsetRef = useRef<HTMLFieldSetElement>(null);
   useLayoutEffect(() => {
     const picked = fieldsetRef.current?.querySelector<HTMLInputElement>('input[type="radio"]:checked');
@@ -174,7 +139,7 @@ export function CommitToReveal({
         className,
       )}
     >
-      <p className="eyebrow">{kicker}</p>
+      <p className="text-sm font-medium text-text-dim">{kicker}</p>
       <fieldset ref={fieldsetRef} className="mt-3">
         <legend id={`${uid}-prompt`} className="font-display text-[16px] font-semibold leading-snug">
           {prompt}
@@ -184,14 +149,14 @@ export function CommitToReveal({
             <label
               key={option.value}
               data-chosen={chosen === option.value ? 'true' : undefined}
-              className="flex cursor-pointer items-start gap-2.5 py-1 text-[15px] transition-colors hover:text-text-dim has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink"
+              className="flex min-h-11 cursor-pointer items-start gap-2.5 py-2 text-[16px] hover:text-text-dim has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink"
             >
               <input
                 type="radio"
                 name={groupName}
                 value={option.value}
                 checked={chosen === option.value}
-                onChange={() => commit(option.value)}
+                onChange={() => setChosen(option.value)}
                 data-brand-control-id="control:selection"
                 className="mt-[5px] accent-ink"
               />
@@ -200,38 +165,32 @@ export function CommitToReveal({
           ))}
         </div>
       </fieldset>
-      {predict ? (
-        // The figure sits between the question and the closed reasoning,
-        // outside the disclosure: the reader sees the chart and its
-        // annotation at settle whether or not they guess.
-        <div data-predict-figure="" className="mt-4">
-          {revealHint ? (
-            <div data-reveal-hint="" className="text-sm text-text-dim">
-              {revealHint}
-            </div>
-          ) : null}
-          {children}
-        </div>
-      ) : null}
+      <div role="status" aria-atomic="true" data-choice-feedback="">
+        {picked ? (
+          <div className="mt-3 max-w-prose text-[16px] leading-relaxed">
+            <strong>{picked.value === answer ? 'Why this fits. ' : 'What this misses. '}</strong>
+            {picked.why}
+          </div>
+        ) : null}
+      </div>
       {/* The served disclosure opens natively before script arrives, and the
           open attribute that leaves is the reader's state, not a server/client
           difference: the client render never sets it, so it would be reported
           as a hydration mismatch on every early open. */}
       <details
-        ref={detailsRef}
         suppressHydrationWarning
         data-reveal=""
-        className="mt-4 border-t border-border pt-3 text-[14px]"
+        className="mt-2 text-[15px]"
       >
         <summary
           data-brand-control-id="control:secondary-action"
           // `font-sans` is explicit rather than inherited: controls are
           // Geist wherever they mount.
-          className="min-h-6 cursor-pointer font-sans text-[14px] text-text-dim hover:text-text"
+          className="min-h-11 cursor-pointer py-2 font-sans font-medium text-text-dim hover:text-text"
         >
-          {chosen === null ? 'Read the reasoning' : 'Reasoning'}
+          Compare the answers
         </summary>
-        <div aria-live="polite">
+        <div className="max-w-prose">
           {predict ? null : (
             <>
               {revealHint ? <div data-reveal-hint="">{revealHint}</div> : null}
@@ -247,31 +206,17 @@ export function CommitToReveal({
                 data-selected={
                   chosen === option.value ? 'true' : undefined
                 }
-                // Both markings are CSS driven off the data attributes,
-                // never applied by an effect: the correct row must be
-                // marked for the reader who opens the summary without
-                // answering, including with no script at all.
-                // The correct row carries the ok token
-                // AND a weight step, so the mark survives forced
-                // colours (WCAG 1.4.1); the reader's own pick carries a
-                // neutral text marker instead, because in this
-                // component the reasoning is what delivers the
-                // judgement, not a colour on the row you chose.
                 className={cx(
                   'group/reason grid gap-0.5 text-text-dim',
                   'data-[correct=true]:text-text',
                 )}
               >
                 <span className="font-medium group-data-[correct=true]/reason:font-bold group-data-[correct=true]/reason:text-ok">
-                  {option.label}
                   {chosen === option.value ? (
-                    <span
-                      data-pick-marker=""
-                      className="eyebrow ml-2 align-baseline font-normal"
-                    >
-                      your pick
-                    </span>
+                    <span data-pick-marker="">Your pick. </span>
                   ) : null}
+                  {option.value === answer ? 'Best answer. ' : ''}
+                  {option.label}
                 </span>
                 <span>
                   {option.why}
@@ -301,15 +246,17 @@ export function CommitToReveal({
               </li>
             ))}
           </ul>
-          <p
-            data-takeaway=""
-            // Off a panel, a top border would read as a stray full-width rule.
-            className={predict ? 'mt-3 font-medium' : 'mt-3 border-t border-border pt-3'}
-          >
+          <p data-takeaway="" className="mt-4 font-medium">
             {takeaway}
           </p>
         </div>
       </details>
+      {predict ? (
+        <div data-predict-figure="" className="mt-4">
+          {revealHint ? <div data-reveal-hint="" className="text-sm text-text-dim">{revealHint}</div> : null}
+          {children}
+        </div>
+      ) : null}
     </section>
   );
 }
@@ -330,13 +277,8 @@ export function SelfCheck(props: Omit<CommitToRevealProps, 'kicker'>) {
  * naming that configuration and a required takeaway the figure settles;
  * a component with no thesis is unconstructible.
  *
- * The figure and its hint render outside the disclosure, between the
- * question and the reasoning, so the chart and its annotation are on the
- * page at settle without an answer. Only the reasoning and the takeaway
- * wait in the disclosure. Its summary is the escape path for a reader who
- * declines to guess: natively focusable, Enter- or Space-activatable, and
- * after the fieldset and the figure in DOM order, so a keyboard reader
- * meets the question first. Activating it marks no option as chosen.
+ * The answer, comparison and figure follow the question in reading order.
+ * The figure remains available whether or not the reader guesses.
  */
 export function PredictThenReveal(
   props: Omit<

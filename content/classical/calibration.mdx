@@ -71,12 +71,12 @@ Calibration is about making a robot's commands and sensor readings consistent wi
     {
       value: 'hand-eye',
       label: 'Check the hand-eye rotation and its residual',
-      why: 'A small angular transform error creates lateral position error that grows with working distance. The consistent direction is a calibration signature.'
+      why: 'A small rotation error can produce a sideways miss that grows with distance. Measure the error against a known target at several distances to test that explanation.'
     },
     {
       value: 'more-data',
       label: 'Collect more demonstrations at longer distances',
-      why: 'More data can teach a stable bias, but the distance-dependent systematic direction points to geometry. Fixing the transform removes the error for every policy and dataset.'
+      why: 'Extra demonstrations could teach the policy to compensate for a bad transform. Measuring the transform first tells you whether the camera geometry needs correcting and old recordings need reprocessing.'
     },
     {
       value: 'larger-model',
@@ -85,7 +85,7 @@ Calibration is about making a robot's commands and sensor readings consistent wi
     }
   ]}
   answer="hand-eye"
-  takeaway="Systematic, geometry-dependent misses are calibration evidence; measure the transform before changing the learner."
+  takeaway="A consistent miss gives you a calibration hypothesis. Test it with a target whose position you know."
 />
 
 ## A wrong link anywhere moves the grasp

@@ -132,8 +132,13 @@ async function review(route, exportDigest) {
       const choices = [];
       for (const input of await quiz.locator('fieldset input[type=radio]').all()) {
         await input.press('Space');
-        choices.push({ label: await input.evaluate(n => n.labels[0].innerText), checked: await input.isChecked(), reason: await quiz.locator('[data-reason][data-selected=true]').innerText() });
+        choices.push({
+          label: await input.evaluate(n => n.labels[0].innerText),
+          checked: await input.isChecked(),
+          reason: await quiz.locator('[data-choice-feedback]').innerText(),
+        });
       }
+      await quiz.locator('details[data-reveal] > summary').press('Enter');
       report.questions.push({ prompt: await quiz.locator('legend').innerText(), choices, takeaway: await textUnder(quiz, '[data-takeaway]') });
     }
   } catch (error) {

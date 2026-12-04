@@ -5,7 +5,7 @@ domain: manipulation
 slug: bc-foundations
 order: 1
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-04"
 citations:
   - alvinn-1988
   - dagger-2011
@@ -172,24 +172,25 @@ GAIL <Cite id="gail-2016" /> and DARP's nearest-neighbor retrieval, 15 to 46% be
 Also: why chunking helps <Cite id="lazzati-why-chunking-2026" />.
 
 <SelfCheck
-  prompt="A behavior-cloned pick-and-place policy demos perfectly on 20-second trials but drifts off the object within two minutes on the line. Where does the fix have to come from?"
+  prompt="After a small miss, a pick-and-place policy sees the block off-centre. Its training demonstrations never show that view. What data would teach it how to recover?"
   options={[
     {
       value: 'more-data',
-      label: 'Collect ten times more demonstrations of the same task',
-      why: 'More samples from the same expert distribution need not cover the states the learner visits after a mistake, and the worst-case bound keeps its quadratic horizon factor.'
+      label: 'Ten times as many clean demonstrations with the block centred',
+      why: 'Those runs show what to do near the expert path. They still leave the off-centre view without an example of a recovery.'
     },
     {
       value: 'chunking',
-      label: 'Commit to a chunk of 25 predicted actions per inference',
-      why: 'Chunking changes the prediction schedule, but it does not by itself supply labels for unfamiliar states.'
+      label: 'The same demonstrations grouped into chunks of 25 actions',
+      why: 'Grouping commands can change how the policy moves. It cannot add a recovery that never appears in the recordings.'
     },
     {
       value: 'visited-states',
-      label: 'Supervision on the states the policy itself visits',
-      why: 'This addresses the mismatch between training and deployment states directly. DAgger collects labels on visited states; its cost guarantee also needs the stated learning assumptions and a bounded recovery cost.'
+      label: 'Expert corrections from off-centre states the policy visits',
+      why: 'A correction pairs the unfamiliar view with a move back toward the block. DAgger collects expert labels on states reached while running the learner.',
+      cite: 'dagger-2011'
     }
   ]}
   answer="visited-states"
-  takeaway="Compounding error is a distribution problem first and a data-quantity problem second: the fix supervises the states the policy actually visits."
+  takeaway="Check where the first miss takes the policy, then collect examples that cover that part of the task."
 />
