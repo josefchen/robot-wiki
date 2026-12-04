@@ -246,7 +246,7 @@
     },
     "world-models/latent-dynamics": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-04T21:17:04Z"
+      "modified": "2026-12-04T21:25:57Z"
     },
     "world-models/model-based-robot-learning": {
       "published": "2026-09-24T19:27:51Z",
@@ -263,7 +263,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-04T21:17:04Z"
+      "modified": "2026-12-04T21:25:57Z"
     },
     "/manipulation/": {
       "modified": "2026-12-04T21:00:32Z"
@@ -317,7 +317,7 @@
       "modified": "2026-12-04T21:00:32Z"
     },
     "/changes/": {
-      "modified": "2026-12-04T21:00:32Z"
+      "modified": "2026-12-04T21:25:57Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"
