@@ -678,9 +678,9 @@ export const DEVELOPMENTS: readonly Development[] = [
   {
     id: 'olivaw-seed',
     date: '2026-12-03',
-    area: 'money',
-    what: 'b2venture announced that it led a seed round for Olivaw, which connects robots from different makers to lifts and doors.',
-    means: 'The investor reported paying deployments in European airports, hospitals and retail chains',
+    area: 'deployments',
+    what: 'Olivaw connects mixed robot fleets to lifts and doors at paying sites, its seed investor reports.',
+    means: 'In announcing the round, b2venture identified European airports, hospitals and retail chains as customers',
     doesNotMean: 'Olivaw labels the fleet map in its product preview as simulated. Actual trips and waiting times would need site records',
     sourceUrl: 'https://b2venture.vc/stories/why-we-invested-in-olivaw',
     sourceTitle: 'Why We Invested in Olivaw (b2venture, 3 Dec 2026)',
