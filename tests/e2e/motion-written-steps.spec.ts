@@ -28,6 +28,15 @@ test.describe('written motion scenes', () => {
     await expect(table.getByRole('row', { name: '200 ms 300 ms 46 ms short' })).toBeVisible();
   });
 
+  test('the espresso trace explains the two moments before scripts run', async ({ page }) => {
+    await page.goto('/manipulation/rl-finetuning/');
+    const frame = page.locator('[data-figure-frame="advantage-scrubber"]');
+    await expect(frame.locator('figcaption')).toContainText('crooked at 12 s and fails to lock at 32 s');
+    await expect(frame.getByRole('button')).toHaveCount(0);
+    await frame.locator('[data-figure-fold=method] > summary').press('Enter');
+    await expect(frame.getByText(/score at the end of the step minus the score at its start/)).toBeVisible();
+  });
+
   test('every poster leads directly to its numbered explanation', async ({ page }) => {
     for (const [id, route] of scenes) {
       await page.goto(route);
@@ -55,6 +64,20 @@ test('reduced-motion activation keeps keyboard focus on the paused player', asyn
   await page.keyboard.press('ArrowLeft');
   await expect(frame.getByTestId('motion-beat-readout')).toHaveText('4 / 5');
   await expect(play).toBeFocused();
+});
+
+test('the reduced-motion espresso comparison moves between the grip and the failed lock', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/manipulation/rl-finetuning/');
+  const frame = page.locator('[data-figure-frame="advantage-scrubber"]');
+  const grip = frame.getByRole('button', { name: 'Show grip at 12 s' });
+  const failure = frame.getByRole('button', { name: 'Show failure at 32 s' });
+  await grip.press('Enter');
+  await expect(failure).toBeFocused();
+  await expect(frame.getByRole('img')).toHaveAccessibleName(/12.0 seconds in the Grasp segment/);
+  await failure.press('Space');
+  await expect(grip).toBeFocused();
+  await expect(frame.getByRole('img')).toHaveAccessibleName(/32.0 seconds in the Insert and lock segment/);
 });
 
 test('the corridor keeps its written result until the camera controls can change it', async ({ page }) => {
