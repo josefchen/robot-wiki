@@ -90,6 +90,76 @@ test('switching to reduced motion stops a queue replay already in progress', asy
   await expect(replay).toBeHidden();
 });
 
+test('each displayed action command predicts its word, decoded centre and signed change', async ({ page }) => {
+  await page.goto('/manipulation/vla-models/');
+  const figure = page.locator('[data-figure-frame="action-tokenization"]');
+  const moment = figure.getByRole('slider');
+  await waitForHydration(moment);
+  await figure.locator('[data-figure-fold="adjust"] > summary').press('Enter');
+  await figure.locator('[data-figure-fold="method"] > summary').press('Enter');
+  const data = figure.locator('[data-chart-form="state"]');
+  await data.locator('summary').press('Enter');
+  const motions = figure.getByRole('group', { name: 'Action dimension' }).getByRole('button');
+  await expect(motions).toHaveCount(7);
+  for (const motion of await motions.all()) {
+    await motion.press('Enter');
+    await moment.press('Home');
+    for (let index = 0; index < 16; index++) {
+      if (index) await moment.press('ArrowRight');
+      const command = await figure.getByTestId('tok-value-readout').innerText();
+      const word = Math.min(255, Math.floor((Number(command) + 1) * 128));
+      const centre = (word + 0.5) / 128 - 1;
+      const change = centre - Number(command);
+      await expect(figure.getByTestId('tok-token-readout')).toHaveText(`word ${word}`);
+      await expect(data.locator('dd')).toHaveText([
+        `${index + 1} of 16`, await motion.innerText(), command,
+        String(word), centre.toFixed(4), `${change >= 0 ? '+' : ''}${change.toFixed(4)}`,
+      ]);
+    }
+  }
+});
+
+test('reducing motion during a seven-word write completes exactly one move and keeps focus', async ({ page }) => {
+  const time = Date.UTC(2026, 0, 1);
+  await page.clock.install({ time: new Date(time) });
+  await page.clock.pauseAt(new Date(time + 60_000));
+  await page.goto('/manipulation/vla-models/');
+  const figure = page.locator('[data-figure-frame="action-tokenization"]');
+  const write = figure.getByTestId('tok-write');
+  const slider = figure.getByRole('slider');
+  await waitForHydration(write);
+  await slider.press('End');
+  await write.press('Enter');
+  await page.clock.runFor(640);
+  await expect(figure.locator('[data-tok-phase]')).toHaveText(/Writing moment 1, word 2 of 7/);
+  await expect(figure.locator('[data-readout]')).toContainText('Last complete move, moment 16');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.clock.runFor(64);
+  await expect(write).toHaveText('Write the next moment');
+  await expect(slider).toHaveAttribute('aria-valuetext', '1 of 16');
+  await expect(write).toBeFocused();
+  await page.clock.runFor(4_000);
+  await expect(slider).toHaveAttribute('aria-valuetext', '1 of 16');
+  await write.press('Enter');
+  await expect(slider).toHaveAttribute('aria-valuetext', '2 of 16');
+});
+
+test('the action rack explains a complete move with JavaScript disabled', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
+  try {
+    await page.goto('/manipulation/vla-models/');
+    const figure = page.locator('[data-figure-frame="action-tokenization"]');
+    await expect(figure.locator('[data-figure-still]')).toBeVisible();
+    await expect(figure.getByTestId('tok-write')).toBeHidden();
+    await figure.locator('[data-figure-fold="method"] > summary').press('Enter');
+    const data = figure.locator('[data-chart-form="state"]');
+    await data.locator('summary').press('Enter');
+    await expect(data.locator('dd')).toHaveText(['8 of 16', 'forward/back', '-0.0561', '120', '-0.0586', '-0.0025']);
+  } finally {
+    await page.close();
+  }
+});
+
 test('arm labels wait for their joint positions on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });

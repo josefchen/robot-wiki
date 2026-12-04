@@ -20,6 +20,7 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-04', domain: 'manipulation', slug: 'vla-models', note: 'Shows when the first action words become a move.' },
   { date: '2026-12-04', domain: 'classical', slug: 'calibration', note: 'Shows why a late frame can match the hand.' },
   { date: '2026-12-04', domain: 'adjacent', slug: 'autonomous-vehicles', note: 'Explains what Waymo’s freeway recall counted.' },
   { date: '2026-12-04', domain: 'rl-sim2real', slug: 'motion-retargeting', note: 'Explains how a foot crossing can count as zero.' },

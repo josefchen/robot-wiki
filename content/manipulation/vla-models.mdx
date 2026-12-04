@@ -1,11 +1,11 @@
 ---
 title: "Vision-Language-Action Models"
-description: "What a vision-language-action model does at each step, how RT-1, RT-2, RT-X, Octo and OpenVLA built it, and why writing actions as words is slow."
+description: "How vision-language-action models turn camera images and instructions into moves, and when a robot can act on the first words it receives."
 domain: manipulation
 slug: vla-models
 order: 4
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-04"
 citations:
   - rt1-2022
   - rt2-2023
@@ -50,6 +50,8 @@ citations:
   - apple-amp1-2026
   - gemini-robotics-2-5-2026
   - pi-api-beta-2026
+  - actioncodec2-2026
+  - roat-2026
 seeAlso:
   - "data-hardware/evaluation-crisis"
   - "manipulation/generalist-policies"
@@ -64,9 +66,11 @@ A <Term id="vision-language-action-model">vision-language-action (VLA)</Term> mo
 
 ## A VLA writes a move the way it writes a sentence
 
-A running VLA reads the cameras and the instruction ("pick up the apple"), writes the next move, lets the robot carry it out and looks again. Each move is a few numbers telling the robot what to do next: how much to translate, rotate and open the gripper. In the classic setup, each number is rounded to one of 256 levels and represented by a separate token <Cite id="rt2-2023" />.
+Given the instruction “pick up the apple” and a camera image, a VLA predicts a command for the arm. One way to write it takes seven numbers. Three move the hand through space, three turn it and one opens or closes the gripper. The original OpenVLA encodes each coordinate as a word and learns its scale from the training data. RT-2 also writes a separate word that tells the robot when the task is finished <Cite id="openvla-2024" /> <Cite id="rt2-2023" />.
 
 <ActionTokenization className="my-6" />
+
+Try the first moment and choose **left/right** under **Adjust more**. The command is 0.4143. In this example word 181 starts at 0.4140625, so the command just fits. Decoding that word gives the centre of the slot, about 0.4180. The six other words specify the remaining coordinates at the same moment.
 
 [Behavior cloning](/manipulation/bc-foundations/) and [Diffusion Policy](/manipulation/diffusion-policy/) learn the same loop only from robot demonstration data, instead of incorporating web knowledge (like what an apple is) as VLAs do.
 
@@ -110,22 +114,32 @@ Also: SmolVLA, trained on one GPU <Cite id="smolvla-2025" />; CogACT's separate 
 
 ## Writing actions as words is slow
 
-Autoregressive models generate each token in sequence. OpenVLA generates seven tokens per decision step <Cite id="openvla-oft-2025" /> and runs at around 6 moves a second on a gaming GPU <Cite id="openvla-2024" />. As noted by the PI team, this is akin to "controlling your arm by verbally saying which muscles should contract" <Cite id="knowledge-insulation-2025" />.
+Autoregressive models generate each token in sequence. The original OpenVLA generates seven tokens per decision step <Cite id="openvla-oft-2025" />. Its authors measured about six complete moves per second on one RTX 4090 GPU <Cite id="openvla-2024" />. This waiting time is one reason to give a policy a separate action predictor <Cite id="knowledge-insulation-2025" />.
 
 PI's FAST tokenizer uses the discrete cosine transform to compress actions and matched diffusion VLAs while training up to five times faster <Cite id="pi0-fast-2025" />. For stable dynamics and smooth policies, the cost of rounding scales only polynomially in task horizon <Cite id="bc-action-quantization-2026" />.
 
-The alternative is an <Term id="action-chunking">action chunk</Term> of continuous moves: the action expert of π0 predicts one using <Term id="flow-matching">flow matching</Term> at up to 50 moves a second <Cite id="pi0-2024" />. OpenVLA-OFT modified OpenVLA to predict action chunks, increasing inference speed from 4.2 to 109.7 actions per second. With a wrist camera and joint readings, its LIBERO <Cite id="libero-2023" /> success rose from 76.5% to 97.1% <Cite id="openvla-oft-2025" />.
+Another option is to predict several continuous moves together in an <Term id="action-chunking">action chunk</Term>. The action expert of π0 uses <Term id="flow-matching">flow matching</Term> for robots controlled at up to 50 moves a second <Cite id="pi0-2024" />. OpenVLA-OFT modified OpenVLA to predict action chunks, increasing inference speed from 4.2 to 109.7 actions per second. With a wrist camera and joint readings, its LIBERO <Cite id="libero-2023" /> success rose from 76.5% to 97.1% <Cite id="openvla-oft-2025" />.
 
 Also: PD-VLA's parallel decoding, 2.52 times the action rate <Cite id="pd-vla-2025" />.
 
 | Model | Built on | Action output |
 | --- | --- | --- |
 | RT-1 (2022) | EfficientNet <Cite id="efficientnet-2019" />, FiLM <Cite id="film-2018" />, TokenLearner <Cite id="tokenlearner-2021" />; 35M parameters <Cite id="rt1-2022" /> | 11 tokens per move, 3 Hz |
-| RT-2 (2023) | PaLI-X or PaLM-E <Cite id="palm-e-2023" />, up to 55B <Cite id="rt2-2023" /> | Same tokens as text, 1 to 3 Hz |
+| RT-2 (2023) | PaLI-X or PaLM-E <Cite id="palm-e-2023" />, up to 55B <Cite id="rt2-2023" /> | Seven movement values and a stop flag |
 | Octo (2024) | Transformer, 27M or 93M <Cite id="octo-2024" /> | Diffusion-head chunks |
 | OpenVLA (2024) | Prismatic <Cite id="prismatic-vlm-2024" />: Llama 2 7B <Cite id="llama-2-2023" />, DINOv2 <Cite id="dinov2-2023" />, SigLIP <Cite id="siglip-2023" /> <Cite id="openvla-2024" /> | 7 tokens per move, about 6 Hz |
 | π0 (2024) | PaliGemma 3B, 300M action expert <Cite id="pi0-2024" /> | Flow-matching chunks, up to 50 Hz |
 | OpenVLA-OFT (2025) | OpenVLA <Cite id="openvla-oft-2025" /> | Continuous chunks, 25 Hz on ALOHA |
+
+## When can the robot make its first move?
+
+Read just the first two words in the rack above. You know the forward and sideways commands. The other five coordinates for that instant are still missing. Two newer tokenizers give a partial sequence a different meaning.
+
+**ActionCodec2 can release a complete early move.** As soon as the decoder has all the coordinates for the next instant, the robot can use them while later moves are still being written. In a 20 Hz LIBERO simulation, the client received its first action after an average of 122 milliseconds with streaming. Waiting for the same tokenizer to finish the chunk took 1,023 milliseconds on average <Cite id="actioncodec2-2026" />.
+
+**ROAT can sketch the whole movement.** Its first pair of words decodes to a rough version of the entire chunk. More pairs refine that prediction. Its December preprint tested different prefix lengths on a physical SO-101 arm stacking cubes and placing a pen, with 20 trials per task and setting. The four simulation benchmarks used task identifiers as inputs <Cite id="roat-2026" />.
+
+If a model advertises fewer tokens, ask what the controller can execute when those tokens arrive. For the next decision, it also matters [how many moves the robot carries out before looking again](/manipulation/action-chunking/#chunk-size-trades-error-against-reaction-time).
 
 ## High benchmark scores hide brittleness
 

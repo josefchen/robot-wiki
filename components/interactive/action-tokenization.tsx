@@ -121,7 +121,6 @@ export function needleOffset(value: number, zoomStart: number): number {
 /** Seconds on screen for the setter to write one rack, and to travel to the next. */
 const WRITE_S = 0.42;
 
-const still = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && asksForStillness();
 const smooth = (u: number) => {
   const t = Math.max(0, Math.min(1, u));
   return t * t * (3 - 2 * t);
@@ -177,9 +176,12 @@ export function ActionTokenization({
   const chunk = useMemo(() => generateActionChunk(), []);
 
   const value = chunk[dim][step];
+  const command = value.toFixed(4);
+  const moment = step + 1;
   const bin = binIndex(value);
   const center = binCenter(bin);
-  const error = value - center;
+  const change = center - value;
+  const signedChange = `${change >= 0 ? '+' : ''}${change.toFixed(4)}`;
   const token = tokenForBin(bin);
   const stepBins = useMemo(() => chunk.map((row) => binIndex(row[step])), [chunk, step]);
   const gloss = motionGloss(dim);
@@ -195,15 +197,14 @@ export function ActionTokenization({
   // the playhead row moves with the scrubber.
   const sampleTicks = [...new Set([0, 3, 6, 9, 12, CHUNK_STEPS - 1, step])].sort((a, b) => a - b);
   const sampleRows = sampleTicks.map((t) => ({
-    label: `${t}`,
-    values: [chunk[dim][t].toFixed(3), `${binIndex(chunk[dim][t])}`, t === step ? 'playhead' : 'off'],
+    label: String(t + 1),
+    values: [chunk[dim][t].toFixed(4), String(binIndex(chunk[dim][t])), t === step ? 'yes' : 'no'],
   }));
 
-  const descriptionText = `Along the ${gloss} (${ACTION_DIMS[dim].label}) motion of the ${CHUNK_STEPS}-step action chunk, the continuous command runs from ${chunk[dim][0].toFixed(3)} at t = 0 to ${chunk[dim][CHUNK_STEPS - 1].toFixed(3)} at t = ${CHUNK_STEPS - 1}, and at the current step ${step} the value ${value.toFixed(3)} falls in bin ${bin} of ${BIN_COUNT - 1}; the slider on the ${gloss} rack sits in that notch, the setter writes the seven racks one after another, and the chunk is a fixed synthetic example rather than measured robot data.`;
+  const descriptionText = `The synthetic action sequence has ${CHUNK_STEPS} moments. The ${gloss} command starts at ${chunk[dim][0].toFixed(4)} and ends at ${chunk[dim][CHUNK_STEPS - 1].toFixed(4)}. At moment ${moment}, the slider on the ${gloss} rack sits in notch ${bin} for command ${command}. The setter visits the seven racks in order to write one complete move.`;
 
   const highlight = roleColour('highlight');
   const reference = roleColour('reference');
-  const signed = (v: number) => `${v >= 0 ? '+' : ''}${v.toFixed(4)}`;
 
   const sliderRefs = useRef<Array<SVGGElement | null>>([]);
   const pinRefs = useRef<Array<SVGGElement | null>>([]);
@@ -230,6 +231,11 @@ export function ActionTokenization({
     const place = (index: number, x: number) => sliderRefs.current[index]?.setAttribute('transform', sliderAt(x));
     for (let index = 0; index < legs; index++) pinRefs.current[index]?.setAttribute('transform', pinAt(0));
     const tick = (now: number) => {
+      if (asksForStillness()) {
+        setStep(to);
+        setWriting(false);
+        return;
+      }
       t += Math.max(0, Math.min(now - last, 64)) / 1000;
       last = now;
       const leg = Math.min(legs, Math.floor(t / WRITE_S));
@@ -264,7 +270,7 @@ export function ActionTokenization({
           place(done, newX[done]);
           pinRefs.current[done]?.setAttribute('transform', pinAt(1));
         }
-        if (phaseRef.current) phaseRef.current.textContent = `writing moment ${to + 1}: word ${leg + 1} of ${legs} · `;
+        if (phaseRef.current) phaseRef.current.textContent = `Writing moment ${to + 1}, word ${leg + 1} of ${legs}. `;
       }
       frame = requestAnimationFrame(tick);
     };
@@ -287,7 +293,7 @@ export function ActionTokenization({
   // Under reduced motion the next moment is written at once, without the setter's tour.
   const writeNext = () => {
     if (writing) return;
-    if (still()) {
+    if (asksForStillness()) {
       setStep((s) => (s + 1) % CHUNK_STEPS);
       return;
     }
@@ -351,6 +357,7 @@ export function ActionTokenization({
       heading="Seven motion words let a language model move the arm"
       controls={
         <>
+          <p data-figure-still="" className="hidden font-sans text-sm">This still shows one complete move. Open “How this was made” to follow one command through the encoder and decoder.</p>
           <ControlField>
             <ControlLabel htmlFor="at-step" value={`${step + 1} of ${CHUNK_STEPS}`}>
               Moment in the movement
@@ -402,7 +409,7 @@ export function ActionTokenization({
             ))}
           </div>
           <div className="basis-full font-sans text-sm text-text-dim">
-            All {BIN_COUNT} slots for {gloss}, from -1 to 1; the lit slot is this moment&apos;s.
+            The {gloss} rack spans −1 to 1. Its {BIN_COUNT} slots are numbered 0 to {BIN_COUNT - 1}.
           </div>
           <svg
             data-testid="tok-bin-strip"
@@ -436,15 +443,13 @@ export function ActionTokenization({
       stage={
         <AnatomyStage
           viewWidth={WIDTH}
-          hint={writing ? 'The setter writes one rack at a time' : 'Slide to another moment, or write the next one'}
+          hint={writing ? 'The setter writes one rack at a time' : undefined}
           readout={
             <>
               <LiveReadoutText ref={phaseRef} data-tok-phase="" />
-              At moment {step + 1} of {CHUNK_STEPS}, the {gloss} nudge <span data-testid="tok-value-readout">{value.toFixed(3)}</span> lands in{' '}
-              <span data-testid="tok-bin-readout">
-                slot {bin} of {BIN_COUNT}
-              </span>{' '}
-              and is written as <span data-testid="tok-token-readout">word {bin}</span>
+              {writing ? 'Last complete move, moment' : 'At moment'} {moment} of {CHUNK_STEPS}, the {gloss} command{' '}
+              <span data-testid="tok-value-readout">{command}</span> falls in <span data-testid="tok-bin-readout">slot {bin}</span>{' '}
+              and becomes <span data-testid="tok-token-readout">word {bin}</span>.
             </>
           }
           status="Illustrative, made-up movement"
@@ -467,14 +472,14 @@ export function ActionTokenization({
             </g>
             {AFTER_RUNS.map((run, index) => renderRun(run, `after-${index}`))}
           </IsoFigure>
-          <div className="mt-3 font-sans text-[12px] text-text-dim" data-testid="tok-detail-intro">
-            The {gloss} movement amount is {value.toFixed(3)} on a scale from −1 to 1. The needle shows that amount; notch {bin} is its nearest level.
+          <div className="mt-3 font-sans text-sm text-text-dim" data-testid="tok-detail-intro">
+            The needle shows the {gloss} command, {command}. The slot centre shows what the arm would receive, {center.toFixed(4)}.
           </div>
           <IsoFigure
             width={DETAIL_WIDTH}
             height={DETAIL_HEIGHT}
             className="mt-1"
-            label={`Binning detail for ${ACTION_DIMS[dim].label} at step ${step} on a uniform grid of ${BIN_COUNT} bins: the ${gloss} slider seated in slot ${bin} of ${BIN_COUNT}, written as word ${bin}, with a needle at the exact value ${value.toFixed(3)}.`}
+            label={`Binning detail for ${gloss} at moment ${moment}. The command selects word ${bin} on a rack with ${BIN_COUNT} bins.`}
             describedBy={binDescriptionId}
           >
             {DETAIL_PARTS.map((part, k) => {
@@ -507,8 +512,8 @@ export function ActionTokenization({
               return <PartView key={k} part={part} />;
             })}
           </IsoFigure>
-          <div className="mt-3 font-sans text-[12px]">
-            <div className="text-text-dim">A language model predicts words; here, seven numbered words specify the arm&apos;s motion:</div>
+          <div className="mt-3 font-sans text-sm">
+            <div className="text-text-dim">The seven words for {writing ? 'the last complete move' : `moment ${moment}`}, in writing order</div>
             <ol data-testid="token-stream" className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
               {ACTION_DIMS.map((d, i) => (
                 <li
@@ -528,30 +533,29 @@ export function ActionTokenization({
           </div>
         </AnatomyStage>
       }
-      caption={`Rounding each of a move's seven numbers to one of ${BIN_COUNT} levels turns it into seven writable words.`}
+      caption="The first word specifies forward or back. The controller has all seven parts of the move when the gripper word arrives."
       method={
         <>
           <p>
-            Each of the seven motions (Δx, Δy, Δz, Δroll, Δpitch, Δyaw, grip) is a number on [{VALUE_MIN},{' '}
-            {VALUE_MAX}] cut into {BIN_COUNT} uniform bins, one token per bin. Now: {ACTION_DIMS[dim].label} ={' '}
-            {value.toFixed(3)} at step {step}, bin {bin} of {BIN_COUNT - 1}, token {token};{' '}
-            <span data-testid="tok-error-readout">
-              reconstructs to {center.toFixed(4)} (error {signed(error)})
-            </span>
-            .
+            Each rack divides the range from {VALUE_MIN} to {VALUE_MAX} into {BIN_COUNT} equal bins. To find the word number,
+            add 1 to the command, multiply by {BIN_COUNT / 2} and round down. The upper endpoint uses word {BIN_COUNT - 1}.
+            At moment {moment}, the {gloss} command {command} becomes token {token}. The decoder takes the centre of that bin,
+            {' '}<span data-testid="tok-error-readout">{center.toFixed(4)}, a change of {signedChange} from the command</span>.
+            Both decoder readings are rounded to four decimal places.
           </p>
           <p data-testid="decode-order">
-            {SEQUENTIAL_DECODES} sequential decodes per control step: token n+1 waits for token n.
+            This example takes {SEQUENTIAL_DECODES} sequential decodes per move. Each word waits for the previous word.
+            The animation slows the sequence so you can see the order.
           </p>
           <ChartDescription
             id={descriptionId}
             form="table"
-            summary="Sampled action value along the selected dimension"
-            rowHeader="step"
+            summary="Sampled commands for the selected motion"
+            rowHeader="moment"
             columns={[
-              { header: 'value', numeric: true },
-              { header: 'bin', numeric: true },
-              { header: 'playhead', numeric: false },
+              { header: 'command', numeric: true },
+              { header: 'word', numeric: true },
+              { header: 'selected', numeric: false },
             ]}
             rows={sampleRows}
             description={descriptionText}
@@ -560,18 +564,19 @@ export function ActionTokenization({
             id={binDescriptionId}
             form="state"
             summary="Current bin assignment"
-            description={`On the ${ACTION_DIMS[dim].label} axis the continuous action ${value.toFixed(3)} at step ${step} falls in bin ${bin} of ${BIN_COUNT - 1} and reconstructs to ${center.toFixed(4)} with quantization error ${signed(error)}; the ${BIN_COUNT}-bin strip is a uniform grid on [${VALUE_MIN}, ${VALUE_MAX}], not a learned codebook.`}
+            description={`At moment ${moment} the ${gloss} action command ${command} falls in bin ${bin}. The decoder uses the bin centre, ${center.toFixed(4)}, a change of ${signedChange} from the command. The ${BIN_COUNT} bins span ${VALUE_MIN} to ${VALUE_MAX} in equal widths.`}
             states={[
-              { label: 'dimension', value: ACTION_DIMS[dim].label },
-              { label: 'step', value: String(step) },
-              { label: 'action', value: value.toFixed(3) },
-              { label: 'bin', value: `${bin} of ${BIN_COUNT - 1}` },
-              { label: 'reconstructed', value: `${center.toFixed(4)} (${signed(error)})` },
+              { label: 'moment', value: `${moment} of ${CHUNK_STEPS}` },
+              { label: 'motion', value: gloss },
+              { label: 'command', value: command },
+              { label: 'word number', value: String(bin) },
+              { label: 'decoded command', value: center.toFixed(4) },
+              { label: 'decoded minus command', value: signedChange },
             ]}
           />
         </>
       }
-      source={`Made-up movement kept between ${VALUE_MIN} and ${VALUE_MAX}, binned as in RT-2 and OpenVLA; the word labels are stand-ins.`}
+      source="The movement, scale and word labels are illustrative. OpenVLA sets the scale for each motion from its training data."
     />
   );
 }

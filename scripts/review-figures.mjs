@@ -27,6 +27,15 @@ async function readFigure(figure) {
   const result = await textUnder(figure, '[data-figure-readout],[data-figure-status],[data-scene-status]');
   return result || (await textUnder(figure, '[data-figure-stage]')).slice(0, 500);
 }
+function readStateLists(figure) {
+  return figure.locator('[data-chart-form="state"]').evaluateAll(lists => lists.map(list => ({
+    name: list.querySelector('summary').textContent.trim(),
+    pairs: [...list.querySelectorAll('dt')].map(term => ({
+      label: term.textContent.trim(),
+      value: term.nextElementSibling.textContent.trim(),
+    })),
+  })));
+}
 async function capture(cdp, figure, file) {
   const clip = await figure.evaluate(node => {
     const r = node.getBoundingClientRect();
@@ -35,7 +44,7 @@ async function capture(cdp, figure, file) {
   const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 78, captureBeyondViewport: true, clip });
   writeFileSync(file, Buffer.from(data, 'base64'));
 }
-async function exercise(control, figure) {
+async function exercise(control, figure, hasStateList) {
   const meta = await control.evaluate(node => ({
     type: node.type || node.getAttribute('role') || node.localName,
     tag: node.localName,
@@ -44,7 +53,11 @@ async function exercise(control, figure) {
   }));
   if (!await control.isEnabled()) return { ...meta, disabled: true };
   const states = [];
-  const sample = async value => states.push({ value, readout: await readFigure(figure) });
+  const sample = async value => {
+    const reading = { value, readout: await readFigure(figure) };
+    if (hasStateList) reading.stateLists = await readStateLists(figure);
+    states.push(reading);
+  };
   try {
     if (meta.type === 'range') {
       for (const key of ['Home', 'End']) {
@@ -106,12 +119,13 @@ async function review(route, exportDigest) {
         if (await summary.isVisible() && !await summary.evaluate(n => n.parentElement.open)) await summary.press('Enter');
       }
       row.method = await textUnder(figure, '[data-figure-fold="method"]');
+      row.stateLists = await readStateLists(figure);
       if (/^(explainer-|model-)/.test(id)) {
         row.viewer = 'Use the dedicated 3D walkthrough for loaded controls.';
         continue;
       }
       for (const control of await figure.locator('button, input, select, [role=button]:not(button), [role=slider]:not(input), [role=tab]:not(button)').all()) {
-        if (await control.isVisible()) row.controls.push(await exercise(control, figure));
+        if (await control.isVisible()) row.controls.push(await exercise(control, figure, row.stateLists.length > 0));
       }
     }
     for (const quiz of await page.locator('section[data-self-check],section[data-predict]').all()) {
@@ -137,7 +151,7 @@ try {
     const saved = join(output, route.replaceAll('/', '_') + '.json');
     if (resume === '--resume' && existsSync(saved)) {
       const previous = JSON.parse(readFileSync(saved, 'utf8'));
-      if (previous.exportDigest === exportDigest && !previous.errors.length && previous.frames.every(f => f.controls.every(c => !c.issue) && existsSync(join(output, f.file)))) continue;
+      if (previous.exportDigest === exportDigest && !previous.errors.length && previous.frames.every(f => f.stateLists && f.controls.every(c => !c.issue) && existsSync(join(output, f.file)))) continue;
     }
     const result = await review(route, exportDigest);
     if (result.errors.length || result.frames.some(f => f.controls.some(c => c.issue))) process.exitCode = 1;

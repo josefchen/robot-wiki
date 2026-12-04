@@ -133,6 +133,7 @@ export function ChartDescription({
       <details
         data-chart-data
         data-chart-form={form}
+        className={form === 'state' ? '@container' : undefined}
         data-pagefind-ignore
         open={open || undefined}
       >
@@ -189,13 +190,11 @@ export function ChartDescription({
             </table>
           </TableScroll>
         ) : (
-          <dl className="mt-2 flex flex-col gap-1.5 font-sans text-sm sm:flex-row sm:flex-wrap sm:gap-x-6">
+          <dl aria-labelledby={summaryId} className="mt-2 grid gap-y-2 font-sans text-sm @min-[18rem]:grid-cols-[fit-content(42%)_minmax(0,1fr)] @min-[18rem]:gap-x-4">
             {states!.map((state) => (
-              <div key={state.label} className="flex items-baseline gap-2">
-                <dt className="font-sans text-xs text-text-dim">
-                  {state.label}
-                </dt>
-                <dd className="font-sans text-sm tabular-nums text-text"><NumberText>{state.value}</NumberText></dd>
+              <div key={state.label} className="grid min-w-0 @min-[18rem]:col-span-2 @min-[18rem]:grid-cols-subgrid">
+                <dt className="text-text-dim">{state.label}</dt>
+                <dd className="min-w-0 tabular-nums text-text"><NumberText>{state.value}</NumberText></dd>
               </div>
             ))}
           </dl>

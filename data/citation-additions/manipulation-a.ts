@@ -6,6 +6,26 @@
 import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
+  {
+    id: 'actioncodec2-2026',
+    title: 'ActionCodec2: A Streaming Action Tokenizer',
+    authors: ['Zibin Dong', 'Yicheng Liu', 'Shiduo Zhang', 'Tianyuan Yuan', 'Baijun Ye', 'Jinqiu Wang', 'Hang Zhao'],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2611.15490',
+    url: 'https://arxiv.org/abs/2611.15490',
+    type: 'paper',
+  },
+  {
+    id: 'roat-2026',
+    title: 'Residual Ordered Action Tokenization',
+    authors: ['Kai Zhao', 'Zhixing Yang', 'Qihua Wu', 'Yaying Lei', 'Pudu He', 'Haoran Jiang', 'Enquan Yang', 'Wubang Yuan', 'DengPing Fan', 'Dan Zeng'],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2612.00919',
+    url: 'https://arxiv.org/abs/2612.00919',
+    type: 'paper',
+  },
   // bc-foundations, review of 2026-11-12. arXiv Atom API records read 2026-11-12.
   {
     id: 'data-inoculation-2026',

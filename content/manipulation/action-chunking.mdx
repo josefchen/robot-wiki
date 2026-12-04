@@ -5,7 +5,7 @@ domain: manipulation
 slug: action-chunking
 order: 2
 status: published
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-04"
 citations:
   - dagger-2011
   - act-aloha-2023
@@ -46,6 +46,7 @@ citations:
   - odeaction-2026
   - gr00t-2-2026
   - vla-reactive-execution-2026
+  - actioncodec2-2026
 seeAlso:
   - "data-hardware/teleop-rigs"
   - "manipulation/rl-finetuning"
@@ -103,6 +104,8 @@ Smaller chunks lead to <Term id="compounding-error">compounding error</Term>, wh
 Dynamically choosing the length increased the success rate on real ALOHA and Franka tasks from 50.7% to 70.4% when using PACE <Cite id="pace-2026" />. Mixture of Horizons instead blends lengths through a learned gate <Cite id="moh-2025" />.
 
 A π0.5 study compared two simulation benchmarks and three tasks on real robots. Predicting about one second ahead worked best, but the optimal number of timesteps to play back depended on the checkpoint. Keeping successive chunks continuous helped more than choosing the lowest-latency method <Cite id="vla-reactive-execution-2026" />.
+
+A chunk can also arrive in pieces. ActionCodec2 releases the first move as soon as its coordinates are complete. In the authors’ 20 Hz LIBERO simulation, an empty command queue meant the simulator kept advancing with zero motion until that first move arrived <Cite id="actioncodec2-2026" />. The [action-token example](/manipulation/vla-models/#when-can-the-robot-make-its-first-move) shows why two words can specify part of one move or a rough plan for a whole sequence.
 
 ## Overlapping chunks are averaged into one action
 

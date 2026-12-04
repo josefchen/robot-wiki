@@ -144,8 +144,8 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'ActionTokenization',
     file: 'components/interactive/action-tokenization.tsx',
     route: '/manipulation/vla-models/',
-    quantityNames: ['action', 'step'],
-    text: 'Along the forward/back (Δx) motion of the 16-step action chunk, the continuous command runs from 0.183 at t = 0 to 0.183 at t = 15, and at the current step 7 the value -0.056 falls in bin 120 of 255; the slider on the forward/back rack sits in that notch, the setter writes the seven racks one after another, and the chunk is a fixed synthetic example rather than measured robot data.',
+    quantityNames: ['action', 'moment'],
+    text: 'The synthetic action sequence has 16 moments. The forward/back command starts at 0.1832 and ends at 0.1832. At moment 8, the slider on the forward/back rack sits in notch 120 for command -0.0561. The setter visits the seven racks in order to write one complete move.',
   },
   {
     component: 'LatencyComparisonThroughput',
@@ -524,7 +524,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/action-tokenization.tsx',
     route: '/manipulation/vla-models/',
     quantityNames: ['bin', 'action'],
-    text: 'On the Δx axis the continuous action -0.056 at step 7 falls in bin 120 of 255 and reconstructs to -0.0586 with quantization error +0.0025; the 256-bin strip is a uniform grid on [-1, 1], not a learned codebook.',
+    text: 'At moment 8 the forward/back action command -0.0561 falls in bin 120. The decoder uses the bin centre, -0.0586, a change of -0.0025 from the command. The 256 bins span -1 to 1 in equal widths.',
   },
   {
     component: 'FlowMatchingTrajectory',
