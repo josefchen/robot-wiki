@@ -474,6 +474,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'Eleven research arms on control rate, LeRobot and ROS 2 support.',
   ],
   [
+    'data-hardware',
+    'scoring-task-progress',
+    'Scoring a Robot’s Progress',
+    'Score a partly packed box, then recover a missing trial from the average.',
+  ],
+  [
     'classical',
     'kinematics',
     'Kinematics',
@@ -643,6 +649,7 @@ const PUBLISHED = new Set([
   'data-hardware/robot-learning-stack',
   'data-hardware/data-market',
   'data-hardware/research-arms-compared',
+  'data-hardware/scoring-task-progress',
   'classical/kinematics',
   'classical/motion-planning',
   'classical/control',
