@@ -91,11 +91,15 @@ The previous draft used the result of changing both simulator and scorer to expl
 
 The chart-table follow-up covered all 54 tables on 35 reading paths at three widths. At 390 pixels, the number requiring horizontal scroll fell from 53 to 16. All 306 rows kept their name visible with their final value after panning. The calibration bench now preserves earlier hand positions when the reader changes speed. The world-model timing comparison gives the measurement notes the width of the reading column. [Evidence, source checks and screenshots](reviews/2026-12-04-chart-reading.md) · [Before and after by placement](reviews/2026-12-04-chart-tables.tsv)
 
+### Follow-up on action words and chart state, 4 December
+
+The public token rack hid enough precision to change the predicted word in 10 of its 112 settings. All 112 can now be reproduced from the visible command. The VLA and action-chunking articles explain three different things a partial token sequence can specify. The world-model console now distinguishes a weak response from an identical future. The review also covers all 33 state disclosures, including the fixed reference diagrams, with desktop, phone and keyboard readings. [Sources, controls and reproduction](reviews/2026-12-04-state-reading.md) · [State-list ledger](reviews/2026-12-04-state-readings.tsv)
+
 ### Next pass
 
 1. Start at the current production revision, compare the exported route and figure IDs with these ledgers, and repeat the relevant tests for every new or changed placement. Record any new input modality or change to a model's assumptions.
 2. Test the dense trial board with first-time readers on a phone. Ask them to predict whether the weaker policy can win, change the sample size and explain overlapping intervals. In the revised grasp lesson, have readers predict the effect of four frictionless midpoint contacts, then explain why the dial can stay at zero with all eight pins raised. Record their own explanations and where they looked.
-3. Test the smallest numerical labels and densest charts with low-vision readers. The camera table has an Orca and 200% zoom baseline. On a phone, ask a reader to find Egg Flip's EXPO-FT result in the six-column table, and to say which of two timings measures one chosen move. Record whether they discover the data, horizontal scroll and source notes unaided. The 33 chart descriptions that present state lists have a separate reading path.
+3. Test the smallest numerical labels and densest charts with low-vision readers. The camera table and token assignment have Orca and 200% zoom baselines. Ask a reader to find Egg Flip's EXPO-FT result, predict the sideways action word and explain what a controller can execute after two words. Record whether they discover the data, horizontal scroll and source notes unaided.
 4. Compare any new RoboDojo reruns with the recorded 13 solutions using the same scorer, layouts and set of models. Look for Waymo’s final remedy or measured performance at closed lanes and for a physical tracking study of EMR. Advance the affected claims when their sources supply that evidence. Add an article when a new reader question needs its own reading path.
 
 ## Standing goal
