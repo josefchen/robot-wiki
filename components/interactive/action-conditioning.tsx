@@ -33,6 +33,7 @@ import {
 } from '@/components/iso/figures/twin-screen-console';
 import {
   ACTIONS,
+  CONDITIONING_STRENGTH,
   INITIAL_STATE,
   REALISM_SCORE,
   ROLLOUT_STEPS,
@@ -91,7 +92,7 @@ const FRAME_S = 0.7;
 
 const MODEL_LABEL: Record<Conditioning, string> = {
   strong: 'Listens to the action',
-  weak: 'Ignores the action',
+  weak: 'Barely follows the action',
 };
 
 function actionLabel(id: ActionId): string {
@@ -194,14 +195,11 @@ function PartView({ part }: { part: Exclude<Part, { kind: 'slot' }> }) {
 }
 
 /** The note under the console: what the reader should take from the two futures. */
-function noteLines(sameAction: boolean, diverged: boolean): readonly [string, string] {
-  if (sameAction) return ['Same command twice:', 'same future'];
-  return diverged
-    ? ['Two different futures:', 'the model listens']
-    : ['Same future:', 'it ignored the robot'];
+function comparisonNote(sameAction: boolean, diverged: boolean): string {
+  if (sameAction) return 'Same command twice. Both screens show the same future.';
+  return diverged ? 'Two different futures. The model listens to the commands.' : 'The futures differ slightly. Both mostly follow the same path.';
 }
 
-const calm = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && asksForStillness();
 const PLUG_SECONDS = 0.45;
 
 export function ActionConditioning({
@@ -231,7 +229,7 @@ export function ActionConditioning({
   const threshold = SENSITIVITY_THRESHOLD.toFixed(2);
   const realism = REALISM_SCORE.toFixed(2);
   const plugged = conditioning === 'strong';
-  const note = noteLines(sameAction, diverged);
+  const note = comparisonNote(sameAction, diverged);
 
   const description = sameAction
     ? `Both commands are ${nameA.toLowerCase()}, so the two imagined futures are the same by definition: action sensitivity is ${score} against the ${threshold} threshold, and visual realism stays ${realism} for both models.`
@@ -245,7 +243,6 @@ export function ActionConditioning({
   const target = { out: plugged ? 0 : 1, needle: Math.min(1, sensitivity / SENSITIVITY_FULL_SCALE) };
 
   useEffect(() => {
-    const still = calm();
     // The loop restarts whenever the model or the score changes, so its goal is fixed for this run.
     const goal = { out: plugged ? 0 : 1, needle: Math.min(1, sensitivity / SENSITIVITY_FULL_SCALE) };
     let frame = 0;
@@ -267,6 +264,7 @@ export function ActionConditioning({
       needleRef.current?.setAttribute('d', needleOf('sensitivity', s.needle));
     };
     const tick = (now: number) => {
+      const still = asksForStillness();
       const dt = Math.max(0, Math.min(now - last, 64)) / 1000;
       last = now;
       const s = shown.current;
@@ -296,7 +294,7 @@ export function ActionConditioning({
       setPlaying(null);
       return;
     }
-    if (calm()) return;
+    if (asksForStillness()) return;
     setPlaying(0);
   }
 
@@ -420,7 +418,7 @@ export function ActionConditioning({
             right screen: {nameB.toLowerCase()}
           </span>
           {'. '}
-          <span data-testid="action-note">{note.join(' ')}</span>
+          <span data-testid="action-note">{note}</span>
         </>
       }
       readout={readout}
@@ -445,9 +443,10 @@ export function ActionConditioning({
       figureId="action-conditioning"
       className={className}
       kicker="The action test"
-      heading="A good video model shows different futures for different actions"
+      heading="Do the block and gripper follow the commands?"
       controls={
         <>
+          <p data-figure-still="" className="hidden font-sans text-sm">Compare the block and gripper in the two stills. The upper dial measures the difference between their paths.</p>
           <PresetGroup<Conditioning>
             label="Video model"
             presets={[
@@ -499,13 +498,14 @@ export function ActionConditioning({
         </>
       }
       stage={stage}
-      caption="A realistic video model can still ignore the robot; for planning, the future must change with the action."
+      caption="Compare a left push with a right push. Check which way the block goes on each screen. A large distance between two predictions alone cannot tell you which one is right."
       method={
         <>
           <p>
             Action sensitivity is the average distance between the two imagined futures, now{' '}
-            <span data-testid="sensitivity-readout">{score}</span>; above {threshold} they differ. Realism stays at{' '}
-            <span data-testid="realism-readout">{realism}</span> for both models, and the futures are hand-set.
+            <span data-testid="sensitivity-readout">{score}</span>. Zero means the paths coincide. The mark at {threshold} is a reference chosen for this example.
+            The weaker model moves only {CONDITIONING_STRENGTH.weak * 100}% of the way from its default endpoint toward the commanded endpoint.
+            The futures are hand-set. Both models receive the same illustrative realism score of <span data-testid="realism-readout">{realism}</span>.
           </p>
           <ChartDescription
             id={descriptionId}

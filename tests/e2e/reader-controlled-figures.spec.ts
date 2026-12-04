@@ -98,7 +98,7 @@ test('each displayed action command predicts its word, decoded centre and signed
   await figure.locator('[data-figure-fold="adjust"] > summary').press('Enter');
   await figure.locator('[data-figure-fold="method"] > summary').press('Enter');
   const data = figure.locator('[data-chart-form="state"]');
-  await data.locator('summary').press('Enter');
+  await expect(data.locator('dl')).toBeVisible();
   const motions = figure.getByRole('group', { name: 'Action dimension' }).getByRole('button');
   await expect(motions).toHaveCount(7);
   for (const motion of await motions.all()) {
@@ -153,7 +153,7 @@ test('the action rack explains a complete move with JavaScript disabled', async 
     await expect(figure.getByTestId('tok-write')).toBeHidden();
     await figure.locator('[data-figure-fold="method"] > summary').press('Enter');
     const data = figure.locator('[data-chart-form="state"]');
-    await data.locator('summary').press('Enter');
+    await expect(data.locator('dl')).toBeVisible();
     await expect(data.locator('dd')).toHaveText(['8 of 16', 'forward/back', '-0.0561', '120', '-0.0586', '-0.0025']);
   } finally {
     await page.close();

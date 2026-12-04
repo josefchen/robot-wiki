@@ -285,7 +285,7 @@ describe('state-form chart descriptions', () => {
     const stage = screen.getByRole('img', { name: /one start frame splits into two imagined futures/i });
     const { text } = assertDescribed(stage, container);
     expect(text).toMatch(/action sensitivity is 0\.419/);
-    fireEvent.click(screen.getByRole('button', { name: /^ignores the action$/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^barely follows the action$/i }));
     const moved = container.querySelector('[data-chart-description]')?.textContent ?? '';
     expect(moved).not.toBe(text);
     expect(moved).toMatch(/0\.017/);

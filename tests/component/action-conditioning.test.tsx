@@ -16,7 +16,7 @@ function finalBlockX(panel: 'a' | 'b'): number {
 
 const model = (name: RegExp) => screen.getByRole('button', { name });
 const listens = () => model(/^listens to the action$/i);
-const ignores = () => model(/^ignores the action$/i);
+const weak = () => model(/^barely follows the action$/i);
 
 function adjustFold(container: HTMLElement): HTMLElement {
   return container.querySelector<HTMLElement>('[data-figure-fold="adjust"]')!;
@@ -31,7 +31,7 @@ describe('ActionConditioning', () => {
   it('shows the video-model choice, with both command pickers and reset under "Adjust more"', () => {
     const { container } = render(<ActionConditioning />);
     expect(listens()).toHaveAttribute('aria-pressed', 'true');
-    expect(ignores()).toHaveAttribute('aria-pressed', 'false');
+    expect(weak()).toHaveAttribute('aria-pressed', 'false');
     const fold = adjustFold(container);
     expect(within(fold).getByRole('group', { name: 'First command' })).toBeInTheDocument();
     expect(within(fold).getByRole('group', { name: 'Second command' })).toBeInTheDocument();
@@ -66,18 +66,19 @@ describe('ActionConditioning', () => {
     expect(finalBlockX('a')).not.toBe(finalBlockX('b'));
   });
 
-  it('collapses both futures when the model ignores the action, while realism stays the same', async () => {
+  it('keeps the futures close when the model barely follows the action, while realism stays the same', async () => {
     const user = userEvent.setup();
     render(<ActionConditioning />);
     expect(screen.getByTestId('realism-readout')).toHaveTextContent('0.91');
-    await user.click(ignores());
-    expect(ignores()).toHaveAttribute('aria-pressed', 'true');
+    await user.click(weak());
+    expect(weak()).toHaveAttribute('aria-pressed', 'true');
     expect(sensitivity()).toBeLessThan(0.3);
     expect(Math.abs(finalBlockX('a') - finalBlockX('b'))).toBeLessThan(5);
-    expect(screen.getByTestId('action-note')).toHaveTextContent(/same future/i);
-    expect(screen.getByTestId('action-note')).toHaveTextContent(/ignored the robot/i);
+    expect(screen.getByTestId('action-note')).toHaveTextContent(/futures differ slightly/i);
+    expect(screen.getByTestId('action-note')).toHaveTextContent(/mostly follow the same path/i);
     expect(screen.getByTestId('realism-readout')).toHaveTextContent('0.91');
-    // The ignoring model is the console with both plugs pulled; the meters read the same scores the method names.
+    expect(sensitivity()).toBeGreaterThan(0);
+    // The weak model is the console with both plugs pulled; the meters read the same scores the method names.
     expect(screen.getByTestId('plug-a')).not.toHaveAttribute('data-seated');
     expect(screen.getByTestId('plug-b')).not.toHaveAttribute('data-seated');
     expect(screen.getByTestId('score-meters')).toHaveAttribute('data-sensitivity', '0.017');
@@ -135,7 +136,7 @@ describe('ActionConditioning', () => {
   it('reset restores the default commands and the listening model', async () => {
     const user = userEvent.setup();
     const { container } = render(<ActionConditioning />);
-    await user.click(ignores());
+    await user.click(weak());
     await user.click(command(container, 'First command', /^push right$/i));
     await user.click(within(adjustFold(container)).getByRole('button', { name: /^reset$/i }));
     expect(listens()).toHaveAttribute('aria-pressed', 'true');
@@ -164,7 +165,7 @@ describe('ActionConditioning', () => {
     const desc = container.querySelector(`[id="${stage.getAttribute('aria-describedby')}"]`);
     expect(desc?.textContent).toMatch(/lead to different futures across 4 imagined frames/);
     expect(desc?.textContent).toMatch(/action sensitivity is 0\.419, above the 0\.30 threshold/);
-    await user.click(ignores());
+    await user.click(weak());
     expect(container.querySelector(`[id="${stage.getAttribute('aria-describedby')}"]`)?.textContent)
       .toMatch(/lead to nearly the same future across 4 imagined frames: action sensitivity is 0\.017/);
   });

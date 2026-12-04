@@ -140,7 +140,7 @@ export function ChartDescription({
         <summary
           id={summaryId}
           data-brand-control-id="control:secondary-action"
-          className="inline-flex min-h-6 cursor-pointer select-none items-center font-sans text-sm font-medium text-text-dim transition-colors hover:text-text"
+          className="list-item min-h-8 w-fit max-w-full cursor-pointer select-none content-center font-sans text-sm font-medium text-text-dim transition-colors hover:text-text"
         >
           {summary ?? 'Chart data'}
         </summary>

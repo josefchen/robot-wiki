@@ -550,6 +550,7 @@ export function ActionTokenization({
           <ChartDescription
             id={descriptionId}
             form="table"
+            open
             summary="Sampled commands for the selected motion"
             rowHeader="moment"
             columns={[
@@ -563,6 +564,7 @@ export function ActionTokenization({
           <ChartDescription
             id={binDescriptionId}
             form="state"
+            open
             summary="Current bin assignment"
             description={`At moment ${moment} the ${gloss} action command ${command} falls in bin ${bin}. The decoder uses the bin centre, ${center.toFixed(4)}, a change of ${signedChange} from the command. The ${BIN_COUNT} bins span ${VALUE_MIN} to ${VALUE_MAX} in equal widths.`}
             states={[

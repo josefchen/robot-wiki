@@ -435,6 +435,35 @@ test.describe('descriptions are specific and unique site-wide', () => {
   });
 });
 
+test('ROS graph connections keep their endpoints together at phone and desktop widths', async ({ page }) => {
+  await page.goto(`${BASE}/classical/ros2-for-ml-engineers/`);
+  const figure = page.locator('[data-figure-frame="ros2-policy-layout"]');
+  await openHowThisWasMade(figure);
+  const data = figure.locator('[data-chart-form="state"]');
+  const summary = data.locator('summary');
+  if (!(await data.evaluate(el => (el as HTMLDetailsElement).open))) await summary.press('Enter');
+  const list = data.locator('dl');
+  await expect(list).toHaveAccessibleName('Graph data');
+  await summary.press('Enter');
+  await expect(list).toBeHidden();
+  await summary.press('Enter');
+  await expect(list).toBeVisible();
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    const rows = await list.locator('div').evaluateAll(pairs => pairs.map(pair => {
+      const term = pair.querySelector('dt')!.getBoundingClientRect();
+      const value = pair.querySelector('dd')!.getBoundingClientRect();
+      return { valueX: value.x, termEnd: term.bottom, valueTop: value.top, termTop: term.top };
+    }));
+    expect(rows).toHaveLength(8);
+    expect(new Set(rows.map(row => row.valueX)).size).toBe(1);
+    for (const row of rows) {
+      if (width === 320) expect(row.valueTop).toBeGreaterThanOrEqual(row.termEnd);
+      else expect(row.valueTop).toBe(row.termTop);
+    }
+  }
+});
+
 test.describe('WmDisambiguator predictions are available as text', () => {
   test('each selectable paradigm exposes what it predicts', async ({ page }) => {
     await page.goto(`${BASE}/world-models/taxonomy/`, { waitUntil: 'load' });
