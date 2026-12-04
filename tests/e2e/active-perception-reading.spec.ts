@@ -34,7 +34,7 @@ for (const scripts of [true, false]) {
         await expect(page.locator('#which-way-out-moves-the-pile-less')).toBeInViewport();
       } else {
         await question.locator('summary').press('Enter');
-        await expect(question.getByText(/9.39 cm and 17.50 cm/)).toBeVisible();
+        await expect(question.locator('details[data-reveal]').getByText(/9.39 cm and 17.50 cm/)).toBeVisible();
       }
     });
 

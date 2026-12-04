@@ -317,7 +317,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
   '/classical/lighting-and-robot-vision/': {
     title: 'Robot Vision Under Changing Light',
     headTerm: 'robot vision',
-    description: 'See how changing light affects robot vision. Compare two cameras on one arm and use physical bottle and cube trials to tell which lighting changes mattered.',
+    description: 'See how changing light affects robot vision. Compare two cameras on one arm, then see how often it finished a task in a dim room or a spotlight.',
     queries: ['robot vision under changing light', 'robot camera exposure', 'lighting robustness in robot manipulation'],
   },
   '/classical/perception/': {
