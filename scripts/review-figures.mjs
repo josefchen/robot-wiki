@@ -124,7 +124,16 @@ async function review(route, exportDigest) {
         row.viewer = 'Use the dedicated 3D walkthrough for loaded controls.';
         continue;
       }
+      // Playwright's indexed locators follow the current DOM. In this timeline a
+      // filter removes buttons from the track. Restore the full list before the
+      // next control so the captured index still points to its original model.
+      const allReleases = id === 'generalist-release-timeline'
+        ? figure.getByRole('group', { name: 'Filter by weight availability' }).getByRole('button', { name: 'All', exact: true })
+        : null;
       for (const control of await figure.locator('button, input, select, [role=button]:not(button), [role=slider]:not(input), [role=tab]:not(button)').all()) {
+        if (allReleases && await allReleases.getAttribute('aria-pressed') === 'false') {
+          await allReleases.press('Enter');
+        }
         if (await control.isVisible()) row.controls.push(await exercise(control, figure, row.stateLists.length > 0));
       }
     }
