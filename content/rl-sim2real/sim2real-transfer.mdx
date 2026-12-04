@@ -140,7 +140,7 @@ HumanoidNDM fine-tunes G1 humanoid tracking online without using motion capture 
 
 ## Real-to-sim: rebuild the scene, keep the physics
 
-Real-to-sim focuses on reconstructing real scenes (typically as photo-realistic Gaussian splats) in simulators with conventional physics engines. Diffusion policies trained purely on simulated demonstrations in SplatSim transfer to the real world, achieving a success rate of 86.25% on four manipulation tasks using a UR5 arm (97.5% when trained with real data) <Cite id="splatsim-2024" />.
+**Real-to-sim**, often written **real2sim**, starts from a physical scene and reconstructs it in a simulator. One approach uses photographs to build Gaussian splats for appearance and a conventional physics engine to calculate contact and motion. Diffusion policies trained purely on simulated demonstrations in SplatSim transfer to the real world, achieving a success rate of 86.25% on four manipulation tasks using a UR5 arm (97.5% when trained with real data) <Cite id="splatsim-2024" />.
 
 | System | What it builds | Reported result |
 | --- | --- | --- |
