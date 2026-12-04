@@ -36,6 +36,16 @@ export const ADDITIONS: Citation[] = [
     type: 'docs',
   },
   {
+    id: 'robodojo-egg-task-2026',
+    title: 'RoboDojo Verified: Fill the egg holder, task and scoring rules',
+    authors: ['RoboDojo Team'],
+    year: 2026,
+    accessedOn: '2026-12-04',
+    venue: 'RoboDojo source code',
+    url: 'https://github.com/RoboDojo-Benchmark/RoboDojo/blob/87c83151bcd040c9d22dfeb81873321b60e4f477/task/RoboDojo/tasks/fill_egg_holder.py',
+    type: 'docs',
+  },
+  {
     id: 'phantom-success-2026',
     title: 'Phantom Success, Silent Failure: Auditing the Success Checkers of Simulated Manipulation Benchmarks',
     authors: ['Zirui Song', 'Jiadong Zhang', 'Zheng Lu', 'Xiaosong Ma', 'Xiaojun Chang', 'Xiuying Chen'],

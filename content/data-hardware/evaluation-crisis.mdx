@@ -31,6 +31,7 @@ citations:
   - colosseum-2024
   - robodojo-2026
   - robodojo-verified-2026
+  - robodojo-egg-task-2026
   - phantom-success-2026
   - robocasa365-2026
   - robotwin-2-2025
@@ -160,11 +161,19 @@ Also: THE COLOSSEUM <Cite id="colosseum-2024" />, FurnitureBench <Cite id="furni
 
 ## Who decides whether a trial passed?
 
-An egg catches on the rim of its holder. From above it looks centered. Should the robot get credit for putting it away? RoboDojo’s original check could count that placement. Its December 1 revision checks how high the egg sits and whether its whole shape fits inside the holder <Cite id="robodojo-verified-2026" />.
+An egg catches on the rim of its holder. From above it looks centered. Should the robot get credit for putting it away? RoboDojo’s original check could accept that placement. The revised check tests both the egg’s height and whether its bounding box fits inside the holder’s placement region <Cite id="robodojo-verified-2026" />. Even four correctly seated eggs earn only 90 points if the robot releases them and leaves the lid open. To finish, it must close the lid and return both arms to their starting poses <Cite id="robodojo-egg-task-2026" />.
 
-A scoring rule can make the opposite mistake and reject a valid way to finish. Song and colleagues found 61 distinct scoring defects across 49 tasks in three simulated manipulation benchmarks. Of those defects, 40 accepted incomplete work and 21 rejected valid work <Cite id="phantom-success-2026" />. Those counts describe defects the authors found. They do not give the fraction of ordinary rollouts scored incorrectly.
+RoboDojo reran the WallX policy on matched starting layouts <Cite id="robodojo-verified-2026" />. Which two rows tell you what the scorer alone changed?
 
-A useful comparison keeps the starting scene and policy fixed while changing the scoring rule. The RoboDojo team reran 13 solutions on matched layouts. Its average simulation score moved from 27.12 to 27.91 after the update. That modest change in the average can coexist with a decisive correction on an individual trial <Cite id="robodojo-verified-2026" />.
+| Simulator | Scoring rule | WallX score |
+| --- | --- | ---: |
+| Original | Original | 42.67 |
+| Updated | Original | 49.35 |
+| Updated | Revised | 49.13 |
+
+Compare the last two rows. Changing the scorer lowered WallX’s score by 0.22 points. The 6.46-point gain between the first and last rows includes repairs to the simulator. For the 12 leaderboard models together, changing only the scorer lowered the mean from 23.75 to 23.61 points <Cite id="robodojo-verified-2026" />.
+
+A scorer can also reject a valid finish. Song and colleagues found 61 distinct scoring defects across 49 tasks in three simulated manipulation benchmarks. Of those defects, 40 accepted incomplete work and 21 rejected valid work. Estimating how often the defects affect ordinary runs would also require knowing how often each situation occurs <Cite id="phantom-success-2026" />.
 
 ## Simulation stands in only when it tracks reality
 

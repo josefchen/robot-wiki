@@ -1,5 +1,5 @@
 /**
- * Sources added to the adjacent articles in the November 2026 review.
+ * Additional primary sources for the adjacent articles.
  * Same schema and author-field policy as data/citations.ts: every entry was
  * opened and checked against the page it names.
  */
@@ -7,6 +7,16 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   // autonomous-vehicles
+  {
+    id: 'waymo-recall-26e086-2026',
+    title: 'Part 573 Safety Recall Report 26E086',
+    authors: ['Waymo LLC'],
+    year: 2026,
+    accessedOn: '2026-12-04',
+    venue: 'National Highway Traffic Safety Administration, 19 November 2026',
+    url: 'https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E086-1357.pdf',
+    type: 'docs',
+  },
   {
     id: 'alphabet-q3-2026',
     title: 'Q3 2026 earnings call: Remarks from our CEO',

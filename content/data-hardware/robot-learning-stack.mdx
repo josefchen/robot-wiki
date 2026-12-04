@@ -159,7 +159,7 @@ Papers often report success rates without run counts, initial conditions or succ
 | RoboDojo | 42 simulated and 18 real-world tasks <Cite id="robodojo-2026" /> |
 | Sequential testing | Stops early, cutting effort by up to 70% <Cite id="beyond-binary-success-2026" /> |
 
-Save the version of the scorer and simulation assets alongside the policy checkpoint. RoboDojo revised how it checks whether an egg is seated in its holder. The same placement can receive a different verdict under the two versions <Cite id="robodojo-verified-2026" />.
+Save the policy checkpoint, starting layouts, simulator version, assets and scoring code. Two runs can start with an egg in the same place and end differently when the simulated contacts change. To measure the effect of a new scorer, keep the simulator and assets fixed. [Compare WallX under two scoring rules](/data-hardware/evaluation-crisis/#who-decides-whether-a-trial-passed) in the RoboDojo rerun <Cite id="robodojo-verified-2026" />.
 
 ## Contract 7: a gate stands between policy and motors
 

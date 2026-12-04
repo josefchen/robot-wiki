@@ -20,6 +20,7 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-04', domain: 'adjacent', slug: 'autonomous-vehicles', note: 'Explains what Waymo’s freeway recall counted.' },
   { date: '2026-12-04', domain: 'rl-sim2real', slug: 'motion-retargeting', note: 'Explains how a foot crossing can count as zero.' },
   { date: '2026-12-04', domain: 'data-hardware', slug: 'evaluation-crisis', note: 'Compares two policies whose confidence intervals overlap.' },
   { date: '2026-12-04', domain: 'frontier', slug: 'reliability-gap', note: 'Explains which failed runs count when timing a monitor’s alarm.' },
