@@ -79,10 +79,14 @@ The local evidence directory is the sibling `interaction-audit-evidence-dec04/`.
 
 The trial board now gives both interval endpoints, the observed rates and the pass counts in a table. Selecting 300 trials after Reset shows how individual intervals can overlap while a direct comparison favors one policy. The follow-up also corrects ArmnetBench’s failure denominator and adds primary evidence through 3 December on how early a monitor raises an alarm. The record includes the exact inputs and methods, desktop and phone checks, native screen-reader results and open comprehension questions. [Follow-up record](reviews/2026-12-04-trial-intervals.md)
 
+### Follow-up on centered pulls and torque, 4 December
+
+The grasp lesson now lets readers place fingers that balance all eight centered pulls on a square and supply zero torque at that pose. An independent force-balance calculation agreed with the figure on 8,060 pull and twist cases. A native screen-reader session exposed a missing spoken result on the friction slider. The follow-up records the correction, the mechanics and the limits of the cited simulation. [Grasp review and reproduction steps](reviews/2026-12-04-grasp-closure.md)
+
 ### Next pass
 
 1. Start at the current production revision, compare the exported route and figure IDs with these ledgers, and repeat the relevant tests for every new or changed placement. Record any new input modality or change to a model's assumptions.
-2. Test the dense trial board with first-time readers on a phone. Ask them to predict whether the weaker policy can win, change the sample size and explain overlapping intervals. For grasping, ask whether resisting eight planar pulls proves force closure. Record their answers and where they looked. These are the two clearest open comprehension questions.
+2. Test the dense trial board with first-time readers on a phone. Ask them to predict whether the weaker policy can win, change the sample size and explain overlapping intervals. In the revised grasp lesson, have readers predict the effect of four frictionless midpoint contacts, then explain why the dial can stay at zero with all eight pins raised. Record their own explanations and where they looked.
 3. Check the smallest numerical labels and densest charts with low-vision readers and a screen reader. Compare their reading order and descriptions with the visible legend, and check whether a value table or larger ticks improves the same task.
 4. Recheck RoboDojo's scorer revisions, follow the retargeting preprint for a hardware validation or correction, and obtain new primary disclosures before advancing individual deployment or funding dates. Revise an existing article for a changed lesson. Add an article when a new reader question cannot be answered coherently on its existing path.
 
