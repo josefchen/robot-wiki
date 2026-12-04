@@ -48,7 +48,8 @@ const NAME_X = 2;
 const AXIS_LEFT = 146;
 const AXIS_RIGHT = WIDTH - 10;
 const ROWS_TOP = 4;
-const ROW_H = 30;
+// The 262px plot on a 320px phone leaves each row at least 24 CSS pixels high.
+const ROW_H = 32;
 /** Room below the last row for the tick marks and month labels. */
 const AXIS_BAND = 30;
 const NODE_SIZE = 3.5;
@@ -499,21 +500,21 @@ export function GeneralistReleaseTimeline({
                   const publication = citationFor(r.citationId);
                   const evidence = r.accessCitationId && citationFor(r.accessCitationId);
                   return (
-                  <tr key={r.id} data-testid={`release-row-${r.id}`}>
-                    <th scope="row" className={cx(TABLE_CELL, 'font-medium whitespace-nowrap')}>
-                      {r.name}
-                      <div className="font-normal text-text-dim">{r.org}</div>
-                    </th>
-                    <td className={TABLE_CELL}>
-                      {publication && <a data-brand-control-id="control:link-focus" href={publication.url}>{r.dateLabel} · {provenanceLabel(r.provenance)}</a>}
-                      <div>{r.capability}</div>
-                    </td>
-                    <td className={TABLE_CELL}>
-                      <strong>{releaseWeightLabel(r)}</strong>
-                      {r.weightsNote && <div>{r.weightsNote}</div>}
-                      {evidence && <a data-brand-control-id="control:link-focus" href={evidence.url}>{evidence.title}</a>}
-                    </td>
-                  </tr>
+                    <tr key={r.id} data-testid={`release-row-${r.id}`}>
+                      <th scope="row" className={cx(TABLE_CELL, 'font-medium whitespace-nowrap')}>
+                        {r.name}
+                        <div className="font-normal text-text-dim">{r.org}</div>
+                      </th>
+                      <td className={TABLE_CELL}>
+                        {publication && <a data-brand-control-id="control:link-focus" href={publication.url}>{r.dateLabel} · {provenanceLabel(r.provenance)}</a>}
+                        <div>{r.capability}</div>
+                      </td>
+                      <td className={TABLE_CELL}>
+                        <strong>{releaseWeightLabel(r)}</strong>
+                        {r.weightsNote && <div>{r.weightsNote}</div>}
+                        {evidence && <a data-brand-control-id="control:link-focus" href={evidence.url}>{evidence.title}</a>}
+                      </td>
+                    </tr>
                   );
                 })}
               </tbody>

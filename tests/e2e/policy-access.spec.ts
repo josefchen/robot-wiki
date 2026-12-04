@@ -1,10 +1,13 @@
 import { expect, test } from '@playwright/test';
 
 test('the download filter selects a listed checkpoint and preserves the choice on return', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/manipulation/generalist-policies/');
   const figure = page.locator('[data-figure-frame="generalist-release-timeline"]');
   const toggle = figure.getByRole('button', { name: 'Downloadable only' });
+  const hitArea = await figure.locator('[data-release="helix"] > rect').boundingBox();
+  expect(hitArea?.height).toBeGreaterThanOrEqual(24);
   await toggle.press('Space');
   await expect(toggle).toBeFocused();
   await expect(figure.locator('[data-release]')).toHaveCount(5);
