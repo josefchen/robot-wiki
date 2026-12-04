@@ -74,10 +74,10 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
   'rl-sim2real': {
     name: 'RL, Sim-to-Real & Locomotion',
     description:
-      'Reinforcement learning (RL) is trial-and-error training for controllers, often in simulation before hardware tests.',
+      'In reinforcement learning (RL), rewards guide trial and error.',
     fact: {
       article: 'rl-sim2real/why-rl-locomotion',
-      text: 'In 2021 an ANYmal quadruped learned to walk on flat ground in under four minutes on one GPU',
+      text: 'On one GPU, a simulated ANYmal quadruped learned flat-ground walking in under four minutes',
       citationId: 'rudin-2021',
     },
     readingOrder: 'Study RL, then locomotion.',
@@ -381,7 +381,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'rl-sim2real',
     'choosing-robot-training-data',
     'Choosing Robot Training Data',
-    'Which simulated demonstrations help a real robot stack a cube?',
+    'Choose simulated examples for a real cube stack.',
   ],
   [
     'world-models',
