@@ -5,7 +5,7 @@ domain: classical
 slug: kinematics
 order: 1
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-04"
 citations:
   - lavalle-2006
   - whitney-1969
@@ -117,7 +117,7 @@ Inverse kinematics refers to the process of computing the joints $q$ so that the
 
 <ExplainerFigure id="reaching" />
 
-Try the forward line first. At 56 cm from the model origin the cup is 52.1 cm horizontally from the base joint. Adding the lengths from that joint to the gripper tip gives an upper bound of 47.8 cm, even if every link could point straight at the cup. That proves this target is beyond the modeled arm.
+Try the forward line first. At 56 cm from the model origin the cup is 52.1 cm horizontally from the base joint. Adding the lengths from that joint to the gripper tip gives an upper bound of 47.8 cm, even if every link could point straight at the cup. That proves this target is beyond the modeled arm <Cite id="so-arm100-repo-2026" />.
 
 A green mark means the tip finished within 1 cm of a tested target, 2.5 cm above the rim of the 6 cm cup. Grasping the cup would also require suitable finger orientation and contact. Keep the distance fixed and turn the cup around the base. The base joint has a turning limit, and the numerical solver depends on its starting pose. If a solve stops short, another starting pose can sometimes reach the same target <Cite id="modern-robotics-2017" /> <Cite id="trac-ik-2015" />.
 
