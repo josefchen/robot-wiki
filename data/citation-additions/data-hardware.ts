@@ -7,6 +7,15 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'avr-intec-finishing-2026',
+    title: 'Canadian AV&R and Italian INTEC ROBOTICS Join Forces to Build a Global Advanced Surface Finishing Platform',
+    authors: ['AV&R'],
+    year: 2026,
+    venue: 'Company release via Canada Newswire, December 4',
+    url: 'https://www.newswire.ca/news-releases/canadian-av-amp-r-and-italian-intec-robotics-join-forces-to-build-a-global-advanced-surface-finishing-platform-878928257.html',
+    type: 'blog',
+  },
+  {
     id: 'crosswam-2026',
     title: 'CrossWAM: Imagine, Execute, Refine for Zero-Shot Cross-Embodiment Manipulation',
     authors: [

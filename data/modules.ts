@@ -477,7 +477,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'data-hardware',
     'scoring-task-progress',
     'Scoring a Robot’s Progress',
-    'Score a partly packed box, then recover a missing trial from the average.',
+    'Score one box and recover a missing trial.',
   ],
   [
     'classical',

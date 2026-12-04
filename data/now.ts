@@ -618,6 +618,19 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 
 export const DEVELOPMENTS: readonly Development[] = [
   {
+    id: 'avr-intec-finishing',
+    date: '2026-12-04',
+    area: 'deployments',
+    what: 'AV&R and INTEC Robotics announced a combined surface-finishing business.',
+    means: 'The companies reported more than 2,600 machines installed or in production across 25 countries',
+    doesNotMean: 'A count of machines operating on a given shift would need activity records',
+    sourceUrl: 'https://www.newswire.ca/news-releases/canadian-av-amp-r-and-italian-intec-robotics-join-forces-to-build-a-global-advanced-surface-finishing-platform-878928257.html',
+    sourceTitle: 'AV&R and INTEC Robotics, company announcement (4 Dec 2026)',
+    sourceType: 'primary',
+    wording: 'more than 2,600 machines installed or in production across 25 countries',
+    reading: { href: '/data-hardware/industrial-deployment/#how-many-machines-ran-this-shift', label: 'Count the machines active on a shift' },
+  },
+  {
     id: 'demoprior-one-video',
     date: '2026-12-03',
     area: 'models',
