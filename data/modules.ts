@@ -115,7 +115,7 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
   classical: {
     name: 'Classical Foundations',
     description:
-      'Classical robotics gives learned policies tools to sense, plan and control motion.',
+      'Classical robotics is model-based sensing, planning and control.',
     fact: {
       article: 'classical/control',
       text: "In Intrinsic's 2026 AI for Industry Challenge, 90% of the top teams in the real-workcell phase inserted the connector with rules-based routines and force-torque feedback",
