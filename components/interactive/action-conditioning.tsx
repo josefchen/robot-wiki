@@ -1,7 +1,7 @@
 'use client';
 
 import { FigureReplayButton } from '@/components/motion/figure-replay-button';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { ChartDescription } from '@/components/ui/chart-description';
 import {
   InstrumentFigure,
@@ -9,7 +9,7 @@ import {
   PresetGroup,
 } from '@/components/ui/instrument';
 import { AnatomyStage } from '@/components/iso/anatomy-stage';
-import { Dots, IsoFigure, Line, Solid } from '@/components/iso/react/draw';
+import { Dots, IsoFigure, Line, Solid, Wire } from '@/components/iso/react/draw';
 import { asksForStillness } from '@/components/iso/react/live';
 import {
   FRAME,
@@ -24,11 +24,9 @@ import {
   meterArc,
   needleOf,
   plugParts,
-  plugTransform,
   scaleOf,
   screenMatrix,
   type Command,
-  type Panel,
   type Part,
 } from '@/components/iso/figures/twin-screen-console';
 import {
@@ -48,17 +46,9 @@ import {
 /**
  * One start frame splits into two imagined futures, one per command, drawn
  * as a twin-screen video console. Each screen is fed by its own command
- * box, a shift lever in a gate cabled to a jack under the screen. A video
- * model that listens to the action is the console with both plugs seated:
- * each screen plays the future its command causes. One that ignores the
- * action is the console with the plugs pulled: both screens play the same
- * likely future. Two meters between the screens read the scores: action
- * sensitivity swings below its threshold mark when the plugs are out, and
- * realism reads 0.91 either way, because both draw equally sharp video. The
- * futures are hand-set in lib/action-conditioning.ts; every screen frame
- * comes from `rollout`. "Play the futures" replays the imagined frames one
- * at a time and is the only motion besides the eased levers, plugs and
- * needles; reduced motion keeps the still frames.
+ * box. Both settings receive the commands. The pictures and upper meter
+ * reflect how strongly the chosen model follows them. The lower meter is
+ * held at 0.91. "Play the futures" steps through the four hand-set frames.
  */
 type ActionConditioningProps = {
   /** First command. Default 'push-left'. */
@@ -200,8 +190,6 @@ function comparisonNote(sameAction: boolean, diverged: boolean): string {
   return diverged ? 'Two different futures. The model listens to the commands.' : 'The futures differ slightly. Both mostly follow the same path.';
 }
 
-const PLUG_SECONDS = 0.45;
-
 export function ActionConditioning({
   defaultActionA = 'push-left',
   defaultActionB = 'lift',
@@ -228,55 +216,11 @@ export function ActionConditioning({
   const score = sensitivity.toFixed(3);
   const threshold = SENSITIVITY_THRESHOLD.toFixed(2);
   const realism = REALISM_SCORE.toFixed(2);
-  const plugged = conditioning === 'strong';
   const note = comparisonNote(sameAction, diverged);
 
   const description = sameAction
     ? `Both commands are ${nameA.toLowerCase()}, so the two imagined futures are the same by definition: action sensitivity is ${score} against the ${threshold} threshold, and visual realism stays ${realism} for both models.`
     : `With a model that ${model}, ${nameA.toLowerCase()} and ${nameB.toLowerCase()} lead to ${diverged ? 'different futures' : 'nearly the same future'} across ${ROLLOUT_STEPS} imagined frames: action sensitivity is ${score}, ${diverged ? 'above' : 'below'} the ${threshold} threshold, while visual realism stays ${realism} for both models.`;
-
-  // The plugs and the sensitivity needle ease to the chosen model; the loop writes them through refs.
-  const plugRefs = useRef<Record<Panel, SVGGElement | null>>({ a: null, b: null });
-  const cableRefs = useRef<Record<Panel, SVGGElement | null>>({ a: null, b: null });
-  const needleRef = useRef<SVGPathElement>(null);
-  const shown = useRef({ out: plugged ? 0 : 1, needle: sensitivity / SENSITIVITY_FULL_SCALE });
-  const target = { out: plugged ? 0 : 1, needle: Math.min(1, sensitivity / SENSITIVITY_FULL_SCALE) };
-
-  useEffect(() => {
-    // The loop restarts whenever the model or the score changes, so its goal is fixed for this run.
-    const goal = { out: plugged ? 0 : 1, needle: Math.min(1, sensitivity / SENSITIVITY_FULL_SCALE) };
-    let frame = 0;
-    let last = performance.now();
-    const draw = () => {
-      const s = shown.current;
-      for (const panel of ['a', 'b'] as const) {
-        plugRefs.current[panel]?.setAttribute('transform', plugTransform(s.out));
-        const wire = cableRefs.current[panel];
-        if (wire) {
-          const c = cableOf(panel, s.out);
-          const points = [c.from, ...c.via, c.to];
-          wire.querySelector('path')?.setAttribute('d', `M${points.map(([x, y]) => `${f(x)} ${f(y)}`).join('L')}`);
-          const ends = wire.querySelectorAll('circle');
-          ends[0]?.setAttribute('cx', f(c.from[0]));
-          ends[0]?.setAttribute('cy', f(c.from[1]));
-        }
-      }
-      needleRef.current?.setAttribute('d', needleOf('sensitivity', s.needle));
-    };
-    const tick = (now: number) => {
-      const still = asksForStillness();
-      const dt = Math.max(0, Math.min(now - last, 64)) / 1000;
-      last = now;
-      const s = shown.current;
-      const ease = (value: number, to: number) => (still || Math.abs(to - value) < 0.002 ? to : value + (to - value) * (1 - Math.exp(-dt / PLUG_SECONDS)));
-      s.out = ease(s.out, goal.out);
-      s.needle = ease(s.needle, goal.needle);
-      draw();
-      frame = s.out === goal.out && s.needle === goal.needle ? 0 : requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [plugged, sensitivity]);
 
   // "Play the futures": the levers go to their commands and each screen plays its imagined frames one by one.
   useEffect(() => {
@@ -315,20 +259,8 @@ export function ActionConditioning({
         : `imagined frame ${Math.min(ROLLOUT_STEPS, playing)} of ${ROLLOUT_STEPS} · realism ${realism}`;
   const sensitivityScale = scaleOf('sensitivity', SENSITIVITY_THRESHOLD / SENSITIVITY_FULL_SCALE);
   const realismScale = scaleOf('realism', 0.5);
-  const restPlug = plugTransform(plugged ? 0 : 1);
+  const sensitivityNeedle = needleOf('sensitivity', Math.min(1, sensitivity / SENSITIVITY_FULL_SCALE));
   const leverStyle = { transitionProperty: 'transform', transitionDuration: 'var(--motion-beat-short)', transitionTimingFunction: 'var(--motion-ease-smooth)' } as const;
-
-  const cable = (panel: Panel) => {
-    const c = cableOf(panel, plugged ? 0 : 1);
-    const points = [c.from, ...c.via, c.to];
-    return (
-      <g key={`cable-${panel}`} ref={(el) => void (cableRefs.current[panel] = el)} className="iso-wire" data-tone="lo">
-        <path className="iso-line" data-tone="lo" d={`M${points.map(([x, y]) => `${f(x)} ${f(y)}`).join('L')}`} />
-        <circle className="iso-wire-end" cx={f(c.from[0])} cy={f(c.from[1])} r={1.2} />
-        <circle className="iso-wire-end" cx={f(c.to[0])} cy={f(c.to[1])} r={1.2} />
-      </g>
-    );
-  };
 
   const slot = (id: Extract<Part, { kind: 'slot' }>['id']) => {
     if (id === 'screen-a' || id === 'screen-b') {
@@ -371,7 +303,7 @@ export function ActionConditioning({
           <path className="iso-line" data-tone="faint" d={meterArc('sensitivity')} />
           <path className="iso-line" data-tone="lo" d={sensitivityScale.minor} />
           <path className="iso-line" data-tone="hi" d={sensitivityScale.major} />
-          <path ref={needleRef} className="iso-line" data-tone="hi" data-free="end" d={needleOf('sensitivity', target.needle)} />
+          <path className="iso-line" data-tone="hi" data-free="end" d={sensitivityNeedle} />
           <path className="iso-line" data-tone="faint" d={meterArc('realism')} />
           <path className="iso-line" data-tone="lo" d={realismScale.minor} />
           <path className="iso-line" data-tone="mid" d={realismScale.major} />
@@ -383,8 +315,8 @@ export function ActionConditioning({
       const panel = id === 'plug-a' ? 'a' : 'b';
       return (
         <g key={id}>
-          {cable(panel)}
-          <g ref={(el) => void (plugRefs.current[panel] = el)} transform={restPlug} data-testid={`plug-${panel}`} data-seated={plugged ? '' : undefined}>
+          <Wire {...cableOf(panel, 0)} />
+          <g data-testid={`plug-${panel}`}>
             {plugParts(panel).map((part, k) => (
               <PartView key={k} part={part as Exclude<Part, { kind: 'slot' }>} />
             ))}
@@ -504,7 +436,7 @@ export function ActionConditioning({
           <p>
             Action sensitivity is the average distance between the two imagined futures, now{' '}
             <span data-testid="sensitivity-readout">{score}</span>. Zero means the paths coincide. The mark at {threshold} is a reference chosen for this example.
-            The weaker model moves only {CONDITIONING_STRENGTH.weak * 100}% of the way from its default endpoint toward the commanded endpoint.
+            Both models receive the commands. The weaker one moves only {CONDITIONING_STRENGTH.weak * 100}% of the way from its default endpoint toward the commanded endpoint.
             The futures are hand-set. Both models receive the same illustrative realism score of <span data-testid="realism-readout">{realism}</span>.
           </p>
           <ChartDescription

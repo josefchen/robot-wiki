@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { ActionConditioning } from '@/components/interactive/action-conditioning';
-import { leverCss, leverOffset, plugTransform } from '@/components/iso/figures/twin-screen-console';
+import { leverCss, leverOffset } from '@/components/iso/figures/twin-screen-console';
 
 function sensitivity(): number {
   const value = Number.parseFloat(screen.getByTestId('sensitivity-readout').textContent ?? '');
@@ -70,6 +70,7 @@ describe('ActionConditioning', () => {
     const user = userEvent.setup();
     render(<ActionConditioning />);
     expect(screen.getByTestId('realism-readout')).toHaveTextContent('0.91');
+    const wiresAndPlugs = ['plug-a', 'plug-b'].map(id => screen.getByTestId(id).parentElement!.innerHTML);
     await user.click(weak());
     expect(weak()).toHaveAttribute('aria-pressed', 'true');
     expect(sensitivity()).toBeLessThan(0.3);
@@ -78,17 +79,15 @@ describe('ActionConditioning', () => {
     expect(screen.getByTestId('action-note')).toHaveTextContent(/mostly follow the same path/i);
     expect(screen.getByTestId('realism-readout')).toHaveTextContent('0.91');
     expect(sensitivity()).toBeGreaterThan(0);
-    // The weak model is the console with both plugs pulled; the meters read the same scores the method names.
-    expect(screen.getByTestId('plug-a')).not.toHaveAttribute('data-seated');
-    expect(screen.getByTestId('plug-b')).not.toHaveAttribute('data-seated');
+    // The weak model also receives both commands. Only its response changes.
+    expect(['plug-a', 'plug-b'].map(id => screen.getByTestId(id).parentElement!.innerHTML)).toEqual(wiresAndPlugs);
     expect(screen.getByTestId('score-meters')).toHaveAttribute('data-sensitivity', '0.017');
     expect(screen.getByTestId('score-meters')).toHaveAttribute('data-realism', '0.91');
   });
 
   it('seats both plugs for the listening model, and the lever gate positions follow the commands', () => {
     const { container } = render(<ActionConditioning />);
-    expect(screen.getByTestId('plug-a')).toHaveAttribute('data-seated');
-    expect(screen.getByTestId('plug-a')).toHaveAttribute('transform', plugTransform(0));
+    expect(screen.getByTestId('plug-a').querySelector('path')).toBeInTheDocument();
     expect(screen.getByTestId('score-meters')).toHaveAttribute('data-sensitivity', '0.419');
     expect(leverOffset('push-left')[0]).toBeLessThan(0);
     expect(leverOffset('push-right')[0]).toBeGreaterThan(0);
