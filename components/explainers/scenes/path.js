@@ -357,7 +357,7 @@ export default {
       gripper.position.set(...START); gripper.setOpen(1); ghost.visible = true; treeMat.opacity = TREE_OPACITY;
       const nk = t.n - 1;
       if (!(await anim(0.9, (k) => { showEdges(Math.round(nk * k * k)); ui.readout(`New tree: <b>${fmt(Math.round(t.nTries * k * k))}</b> tries`); }, my))) return;
-      if (t.goal < 0) { ui.readout(`No way through after <b>${fmt(t.nTries)}</b> tries. Move the shelf again.`); return; }
+      if (t.goal < 0) { ui.readout(`No path found in <b>${fmt(t.nTries)}</b> tries. A gap may still be open. Move the shelf to try again.`); return; }
       buildRoute();
       oldPath.visible = false; treeMat.opacity = 0.4;
       // The new path takes the focus colour of the shelf's label, the step's one colour; a blocked path is red.
@@ -420,8 +420,8 @@ export default {
             goalLabel.show(true);
             MAP();
             await ui.predict({ question: 'Why pick random points, instead of always stepping straight toward the goal?', answer: 'spread',
-              options: [{ id: 'spread', label: 'To spread into every gap' }, { id: 'quick', label: 'Random is quicker to compute' }, { id: 'look', label: 'So the motion looks natural' }],
-              explain: 'Stepping straight at the goal just runs into the shelf again. Random points pull branches into every open gap, so one finds the way round without a map.' });
+              options: [{ id: 'spread', label: 'To explore other directions' }, { id: 'quick', label: 'Random is quicker to compute' }, { id: 'look', label: 'So the motion looks natural' }],
+              explain: 'A straight move hits the shelf. Sampling to the side can grow a branch around it. The planner checks each step against the shelf and boxes. A narrow gap can go unsampled.' });
             if (!alive(my)) return;
             const n = T.tries.length;
             if (!(await anim(3.0, (k) => {

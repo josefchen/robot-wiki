@@ -244,9 +244,9 @@ export default {
         { text: STEP_TEXT[2],
           enter: async () => { const my = ++epoch; reset(); stage.focus(dog.root, hum.root); gearsShow({ dot: true, patch: true }); gears.forEach((g) => { g.dot.scale.setScalar(1); g.patchOk.opacity = 0.3; });
             shot(...WIDE(), 0.9);
-            await ui.predict({ question: 'Push both. Which one must take a step to stay up?', answer: 'humanoid',
+            await ui.predict({ question: 'After the same forward shift, whose balance point passes the front edge of its support patch?', answer: 'humanoid',
               options: [{ id: 'dog', label: 'The dog' }, { id: 'humanoid', label: 'The humanoid' }, { id: 'both', label: 'Both' }],
-              explain: 'The dog\'s balance point stays inside its big patch. The humanoid\'s leaves its small patch, so it steps forward to catch itself.' });
+              explain: 'The humanoid crosses its front edge. The dog stays inside its patch. Watch how the humanoid’s scripted step brings a foot under its weight.' });
             if (my !== epoch) return;
             await push(); if (my !== epoch) return;
             pushBtn.show(true); tapOn = true; ui.hint('Tap a robot to push it'); },

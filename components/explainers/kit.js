@@ -768,7 +768,7 @@ export class TeachUI {
   predict({ question, options, answer, explain }) {
     return new Promise((resolve) => {
       const el = this.predictEl; el.hidden = false;
-      el.innerHTML = `<span class="k">Guess first</span><p class="q">${question}</p><div class="opts"></div><p class="explain" hidden></p>`;
+      el.innerHTML = `<span class="k">Guess first</span><p class="q">${question}</p><div class="opts"></div><p class="explain" tabindex="-1" hidden></p>`;
       const opts = el.querySelector('.opts'), ex = el.querySelector('.explain');
       // Words rather than tick and cross marks, which first-time readers do not always read as right and wrong.
       // A no-break space: the button is a flex box, which drops an ordinary space at the start of the span.
@@ -781,6 +781,9 @@ export class TeachUI {
         });
         ex.hidden = false;
         ex.textContent = (id === answer ? 'Right. ' : id ? 'Not quite. ' : '') + explain;
+        // Answer buttons close for this step. Read the outcome from the
+        // keyboard's current position. Skipping via Next keeps its focus.
+        if (id !== null) ex.focus();
         this._pending = null; resolve(id);
       };
       for (const o of options) {

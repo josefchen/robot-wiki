@@ -90,6 +90,7 @@ test.describe('how robots work', () => {
             await page.screenshot({ path: testInfo.outputPath(`${id}-${viewport.name}-predict.png`) });
             await predict.locator('.opts button').first().click();
             await expect(predict.locator('.explain')).toBeVisible();
+            await expect(predict.locator('.explain')).toBeFocused();
             await expect(predict.locator('.opts button').first()).toBeDisabled();
           }
           if (i < steps - 1) {

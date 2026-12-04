@@ -401,9 +401,9 @@ export default {
             lookRow();
             anim(0.8, (k) => FORMS.forEach((f) => setAmount(f, lerp(from[f], 1, k))), my);
             ui.readout(lineup());
-            await ui.predict({ question: 'Which one lets the robot check fastest that its arm won\'t bump into the mug?', answer: 'cubes',
+            await ui.predict({ question: 'Which version lets the fingertip look up whether its next cell contains part of the mug?', answer: 'cubes',
               options: [{ id: 'dots', label: 'Dots' }, { id: 'cubes', label: 'Cubes' }, { id: 'skin', label: 'Skin' }, { id: 'blobs', label: 'Blobs' }],
-              explain: 'Cubes. To ask "is this spot taken?", the robot looks up one box: full or empty. Dots leave gaps, a skin means searching through its triangles, and blobs have no hard edge.' });
+              explain: 'Cubes. The fingertip looks up each cell it enters and stops at the first marked cell. A whole arm takes up many cells along its path.' });
             if (!alive(my)) return;
             // Reveal: a fingertip moves toward the cube mug, asking one cube at a time, and stops at the first full one.
             // The other three fade back so the cubes carry the answer.

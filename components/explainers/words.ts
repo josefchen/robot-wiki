@@ -137,8 +137,8 @@ export const EXPLAINER_WORDS = {
       href: 'https://robot-wiki.com/rl-sim2real/legged-locomotion/',
     },
     selfCheck: {
-      q: 'Why does a humanoid take a small step when pushed?',
-      a: 'The push carries its balance point past the edge of the small patch under its feet. Stepping puts a foot down beyond it, so the patch grows to cover the balance point again.',
+      q: 'What does the humanoid change by stepping forward?',
+      a: 'Its front foot lands farther forward, so the support patch can cover its balance point again. A moving robot’s recovery also depends on its momentum.',
     },
   },
   flying: {
@@ -169,11 +169,11 @@ export const EXPLAINER_WORDS = {
     kicker: 'Motion planning · finding a path',
     question: 'How does a robot get around obstacles?',
     takeaway:
-      'It tries random moves, keeps the safe ones, and grows a tree until a branch reaches the goal.',
+      'It samples points, checks each short move for collisions and follows a branch if one reaches the goal.',
     steps: [
       'A robot\'s gripper must reach the can on the far shelf. Going straight there, it hits the shelf in between.',
       'Pick a random point. Step a short way toward it from the closest spot already reached. Keep the step only if it hits nothing.',
-      'Repeat thousands of times. The kept steps branch out into a tree that creeps into every open gap.',
+      'Repeat thousands of times. The kept steps form a tree. Some branches reach around the shelf, while others stop against it.',
       'When a branch reaches the goal, follow it back to the start. Then cut every corner where a straight shortcut is safe.',
       'Drag the shelf to regrow the rapidly-exploring random tree. In a separate seven-joint benchmark, VAMP took a median of 40 millionths of a second.',
     ],
@@ -185,7 +185,7 @@ export const EXPLAINER_WORDS = {
     },
     selfCheck: {
       q: 'A box falls into the gripper\'s path. What does the robot do?',
-      a: 'It grows a new tree: random points, short safe steps, until a branch reaches the goal again. It never needs to know the way round in advance, only whether each small step hits something.',
+      a: 'Update the obstacle positions and grow a new tree. The planner checks each short move against the new geometry. Its search can run out of samples before finding a way through.',
     },
   },
   grip: {
@@ -231,7 +231,7 @@ export const EXPLAINER_WORDS = {
     },
     selfCheck: {
       q: 'Why might one robot keep the same mug both as cubes and as a skin?',
-      a: 'Each answers a different question. Cubes say "is this space free?" in a single look-up, which suits checking that the arm won\'t bump into anything. A mesh approximates the mug surface with triangles, so a planner can look for fingertip contact points.',
+      a: 'A grid lookup tells you whether one cell contains part of the mug. Checking a whole arm means testing the space it sweeps. A mesh describes the surface in triangles, which helps the planner choose fingertip contacts.',
     },
   },
   whereami: {
