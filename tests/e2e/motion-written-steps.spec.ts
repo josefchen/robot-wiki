@@ -18,8 +18,8 @@ test.describe('written motion scenes', () => {
     await expect(figure.getByRole('button')).toHaveCount(0);
     await expect(figure.locator('input[type=range]')).toHaveCount(0);
     await expect(figure.getByTestId('latency-plain-readout')).toContainText('1.3 m forward');
-    const comparison = page.getByRole('region', { name: 'What if the drone keeps its speed?' });
-    await expect(comparison.getByRole('heading')).toBeInViewport();
+    const comparison = page.getByRole('region', { name: 'What if speed stays fixed?' });
+    await expect(comparison.getByRole('heading', { level: 2 })).toBeInViewport();
     const table = comparison.getByRole('table');
     await expect(table.getByRole('row', { name: '70 ms 430 ms 84 ms to spare' })).toBeVisible();
     await expect(table.getByRole('row', { name: '200 ms 300 ms 46 ms short' })).toBeVisible();
