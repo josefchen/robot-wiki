@@ -7,6 +7,24 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'gondor-pilot-2026',
+    title: 'Gondor secures a £1.4m pre-seed round led by Project A to industrialise stone carving with robots and software',
+    authors: ['Soapbox'],
+    year: 2026,
+    venue: 'Soapbox, December 3',
+    url: 'https://www.soapbox.vc/feed/gondor-pre-seed',
+    type: 'blog',
+  },
+  {
+    id: 'sunrise-production-2026',
+    title: 'Sunrise Robotics raises $40 million Series A led by Atomico to put intelligent robots to work on factory floors across Europe',
+    authors: ['Sunrise Robotics'],
+    year: 2026,
+    venue: 'Company announcement via Heliad, December 1',
+    url: 'https://www.heliad.com/highlights/sunrise-robotics-raises-40-million-series-a-led-by-atomico-to-put-intelligent-robots-to-work-on-factory-floors-across-europe',
+    type: 'blog',
+  },
+  {
     id: 'application-oriented-evaluation-2026',
     title: 'Application-Oriented Evaluation of Embodied Manipulation: A Capability-Centered Review and Design Guide',
     authors: ['Yehui Yang', 'Zhongpu Xia', 'Wenrui Hu'],

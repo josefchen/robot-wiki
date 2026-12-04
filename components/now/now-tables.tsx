@@ -107,6 +107,9 @@ export function WhatChangedTable({ rows, labelledBy }: { rows: readonly Developm
             <td className={DIM}>
               <span className="block">{row.means}.</span>
               <span className="mt-1 block">Does not mean: {row.doesNotMean}.</span>
+              {row.reading ? (
+                <a className="ink-link mt-2 inline-block" href={row.reading.href}>{row.reading.label}</a>
+              ) : null}
               <span className="mt-1 block sm:hidden">{sources(row)}</span>
             </td>
             <td className="hidden text-[13px] sm:table-cell">{sources(row)}</td>

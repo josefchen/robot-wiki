@@ -1,0 +1,100 @@
+---
+title: "Zero-Shot and One-Shot Robot Learning"
+description: "Count the demonstrations, updates and physical attempts behind a robot learning claim. See what happened when an arm learned from one human video."
+domain: frontier
+slug: zero-shot-and-one-shot
+order: 7
+status: published
+lastReviewed: "2026-12-04"
+citations:
+  - demoprior-2026
+  - action-field-policy-2026
+  - twinscaler-2026
+  - robosimready-2026
+  - bc-z-2022
+  - vima-2022
+  - octo-2024
+  - rt1-2022
+  - rt2-2023
+  - pi0-2024
+  - pi05-2025
+  - open-x-embodiment-2023
+  - droid-2024
+  - bridgedata-v2-2023
+  - gen-1-5-2026
+  - skild-s1-2026
+  - gr00t-2-2026
+  - mimicgen-2023
+  - skillmimicgen-2024
+  - tobin-2017
+  - peng-2018
+  - simpler-2024
+  - kadian-2019
+  - libero-2023
+  - calvin-2021
+  - robotwin-2-2025
+  - robocasa-2024
+  - roboarena-2025
+  - manipscope-2026
+  - hugem-2026
+seeAlso:
+  - "frontier/generalization"
+  - "manipulation/instruction-following"
+  - "rl-sim2real/sim2real-transfer"
+---
+
+A robot watches a person place a banana on a plate. You move the plate, give the robot the banana and let it try ten times. **One** counts the example the robot saw. **Ten** counts the attempts you used to measure what it learned. A December 2026 study ran this test with a physical UR5 arm <Cite id="demoprior-2026" />.
+
+## What did the robot see before the first attempt?
+
+A *shot* is an example supplied for the target being tested. In one-shot imitation the robot might receive one video of a new task. In <Term id="zero-shot-transfer">zero-shot transfer</Term> to a new arm it might receive zero demonstrations **on that arm**, after learning the task on another. To compare two claims, write down the target, the examples, any changes to model weights and the number of independently scored attempts <Cite id="demoprior-2026" /> <Cite id="action-field-policy-2026" />.
+
+The form of the example matters. BC-Z accepts a video of a person or a language instruction. VIMA can put pictures of objects into the prompt. Octo can take a goal image. A picture of a banana on a plate shows the desired end state. A demonstration can also show how to approach, grasp and release the banana <Cite id="bc-z-2022" /> <Cite id="vima-2022" /> <Cite id="octo-2024" />.
+
+<SelfCheck
+  prompt="The arm sees one human video, keeps its weights fixed and makes ten scored attempts. How many task examples did it receive?"
+  options={[
+    { value: 'none', label: 'Zero', why: 'The weights stayed fixed, but the video supplied an example of the target task.' },
+    { value: 'one', label: 'One', why: 'The video is the one example. The ten attempts measure execution.', anchorHref: '#one-video-three-held-out-tasks', anchorLabel: 'Check the physical trials' },
+    { value: 'ten', label: 'Ten', why: 'Ten is the number of scored attempts. The robot received the same single example for that task.' }
+  ]}
+  answer="one"
+  takeaway="Count examples supplied for the new task separately from the attempts used to test it."
+/>
+
+## One video, three held-out tasks
+
+DemoPrior extracts a rough path from the example video and uses new camera observations to refine what the arm does. At test time the weights stay fixed. The team tested three object and destination combinations left out of its UR5 training set. They ran ten attempts per combination for each source of video <Cite id="demoprior-2026" />.
+
+| Source of the single example | Cube into drawer | Banana onto plate | Cube onto plate | Physical finishes |
+| --- | --- | --- | --- | --- |
+| Robot video | 4/10 | 6/10 | 4/10 | 14/30 |
+| Human video | 6/10 | 6/10 | 7/10 | 19/30 |
+| Generated video | 3/10 | 5/10 | 4/10 | 12/30 |
+| Simulated video | 3/10 | 5/10 | 6/10 | 14/30 |
+
+Even the last row counts attempts by a **physical arm**. Simulation supplied its example. The banana result was six of ten with either a human or robot video. The human-video advantage in the total came from the two cube tasks. Three tasks give little basis for choosing the best teacher for a new job. [Authors' trial counts, table S5](https://arxiv.org/html/2612.06043v1#A3.T5) <Cite id="demoprior-2026" />.
+
+Generalist describes GEN-1.5 using an example without changing its weights. Skild describes S1 conditioning its actions on a demonstration video. NVIDIA reports a different experiment in which it adapts GR00T 2 using up to five demonstrations on each of 50 tasks selected for learnability with five examples. Ask when the video is available to the policy, whether the trainer updates the weights, and how the authors chose the tasks <Cite id="gen-1-5-2026" /> <Cite id="skild-s1-2026" /> <Cite id="gr00t-2-2026" />.
+
+## The arm can be new while the task is familiar
+
+The Action Field Policy learned on an xArm7. The researchers then ran it on a Dobot CR5A with a different gripper. They supplied a robot model, joint readings, camera calibration and a gripper offset. They supplied **zero target-arm demonstrations**. Both arms attempted the same four tasks 50 times each <Cite id="action-field-policy-2026" />.
+
+On ring placement the source arm succeeded in 37 of 50 attempts and the target arm in 31 of 50. A reader sees **84%** if the denominator is the source arm’s 37 successes and **62%** if it is the target arm’s 50 attempts. Both numbers describe the same transfer. For someone planning to place rings with the new arm, 31 of 50 is the observed finish count. [Hardware results, table III](https://arxiv.org/html/2612.01430v1#S4.T3) <Cite id="action-field-policy-2026" />.
+
+Prior experience can cover objects, language, places or robot bodies. RT-1 reports tests on new tasks after collecting robot demonstrations. RT-2 transfers concepts from web training into robot control. π0 combines in-house and public robot data, and π0.5 tests a mobile manipulator in unfamiliar homes. These are different things to hold out <Cite id="rt1-2022" /> <Cite id="rt2-2023" /> <Cite id="pi0-2024" /> <Cite id="pi05-2025" />. Open X-Embodiment pools experience across robots. DROID and BridgeData V2 document where and how their demonstrations were collected. Check the training sources before calling a camera setup, object or room new <Cite id="open-x-embodiment-2023" /> <Cite id="droid-2024" /> <Cite id="bridgedata-v2-2023" />.
+
+## Count the work that went into the simulator
+
+In **real-to-sim**, a recording or measurement from a physical setup helps build a simulated one. In **sim-to-real**, a policy trained or tested there is tried on hardware. MimicGen and SkillMimicGen reuse demonstrations to generate additional training trajectories. Randomizing the appearance or dynamics can widen the range of conditions covered by those trajectories <Cite id="mimicgen-2023" /> <Cite id="skillmimicgen-2024" /> <Cite id="tobin-2017" /> <Cite id="peng-2018" />.
+
+TwinScaler started with ten real demonstrations per task. It reconstructed the scene, replayed the actions to fit the physical behavior, and generated 300 simulated training trajectories per task in one comparison. Across eight tasks and four test conditions, mean physical success went from 38.13% for training on the ten real demonstrations to 77.19% for training on the 300 synthetic trajectories. A claim of transfer with zero *additional* target demonstrations would still need to disclose those first ten <Cite id="twinscaler-2026" />.
+
+A convincing image of a drawer can hide a bad joint. RoboSimReady tests whether reconstructed objects load, move and support robot interaction. SIMPLER compares policy behavior in simulation and on physical robots. Kadian and colleagues measured how well a simulator ranked navigation policies tested in the real world. These checks answer different questions about the same proposed shortcut <Cite id="robosimready-2026" /> <Cite id="simpler-2024" /> <Cite id="kadian-2019" />.
+
+## Design a test that could change your mind
+
+Start from the banana and plate. Hold the request fixed and move the plate to test a new layout. Then keep the layout and request the cube to test whether the robot uses the instruction. Score which object it picked and whether it reached the requested destination. ManipScope makes paired requests in the same scene. HuGEM separates reaching a goal from using the hand the instruction specified <Cite id="manipscope-2026" /> <Cite id="hugem-2026" />.
+
+Choose a test bed that changes the thing you care about. LIBERO supplies controlled task suites, CALVIN chains language instructions, RoboCasa builds simulated kitchens and RoboTwin varies simulated bimanual tasks. RoboArena evaluates policies on physical robots at different sites <Cite id="libero-2023" /> <Cite id="calvin-2021" /> <Cite id="robocasa-2024" /> <Cite id="robotwin-2-2025" /> <Cite id="roboarena-2025" />. Report whether a failed attempt could supply feedback for the next one and whether a person reset the scene. A first-attempt score and a score after practice answer different questions.

@@ -1,11 +1,11 @@
 ---
 title: "The Data Bottleneck"
-description: "Robot datasets hold thousands of hours while language models train on trillions of tokens, so recent robot models pretrain mostly on recordings of people."
+description: "How robot researchers count, collect and sample demonstrations, and what physical trials tell us about the value of human video."
 domain: data-hardware
 slug: data-bottleneck
 order: 1
 status: published
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-04"
 citations:
   - gpt3-2020
   - llama-3-2024
@@ -76,7 +76,7 @@ seeAlso:
 import { DataScaleChart } from '@/components/interactive/data-scale-chart';
 import { ScalingLawsTable } from '@/components/mdx/scaling-laws-table';
 
-The data bottleneck is the shortage of robot training data, and it is why recent robot models are pretrained primarily on recordings of people <Cite id="gr00t-2-2026" /> <Cite id="generalist-gen1-2026" />. Llama 4 Scout was trained on about 40 trillion tokens <Cite id="llama-4-model-card-2025" />, whereas the largest [public robot datasets](/data-hardware/datasets) hold a few thousand hours <Cite id="droid-2024" /> <Cite id="agibot-world-2025" />.
+Robot demonstrations take time on a physical machine. Some labs supplement them with much larger collections of people doing everyday tasks. A trainer can draw on a small robot collection repeatedly, so the hours on disk tell only part of the story <Cite id="gr00t-2-2026" /> <Cite id="generalist-gen1-2026" />. Llama 4 Scout was trained on about 40 trillion tokens <Cite id="llama-4-model-card-2025" />, whereas [public robot datasets](/data-hardware/datasets) such as DROID and AgiBot World report hours and trajectories <Cite id="droid-2024" /> <Cite id="agibot-world-2025" />.
 
 ## Robot data has no web to crawl
 
@@ -171,12 +171,26 @@ The largest datasets are owned by companies and are self-reported. NVIDIA releas
 
 | Company model | Reported data | Source |
 | --- | --- | --- |
-| NVIDIA GR00T 2 (November 2026) | 402,730 h human video, 10,184 h UMI, 23,500 h teleoperation: robots about 5% | <Cite id="gr00t-2-2026" /> |
+| NVIDIA GR00T 2 (November 2026) | 402,730 h of human video, 10,184 h from handheld grippers and 23,500 h from operators controlling robots | <Cite id="gr00t-2-2026" /> |
 | Generalist GEN-0 | 270,000+ h, growing 10,000 h a week; results improve predictably with data and compute | <Cite id="generalist-gen0-2025" /> |
 | Generalist GEN-1 | 500,000+ h from wearables on people, no robot data in the base model | <Cite id="generalist-gen1-2026" /> |
 | Xiaomi-Robotics-1 | 100,000+ h from handheld UMI devices; improved with data and model scale | <Cite id="xiaomi-robotics-1-2026" /> |
 | Sunday ACT-1 | Glove recordings convert to robot data at a 90% success rate | <Cite id="sunday-act1-2025" /> |
 | Figure | Navigation learned from egocentric human video alone | <Cite id="figure-go-big-2025" /> |
+
+## How often does training use robot data?
+
+Of the 436,414 recording hours NVIDIA lists for GR00T 2, 23,500 came from operators controlling robots. Dividing gives **5.4% of recorded hours**. In a separate experiment on the two-armed Dexter robot, the researchers chose **45% of training samples** from Dexter and 55% from human video during the joint training stage. That sampling rule applied to each model given human video <Cite id="gr00t-2-2026" />.
+
+What changes if the sampler keeps that split but has more human examples to choose from? NVIDIA trained three models on increasing subsets of its multi-camera human recordings. Each model made three physical attempts on each of 72 tasks. An operator judged whether the robot finished. A vision-language model scored partial progress from video of those same attempts.
+
+| Human video used | Finished on Dexter | Average progress on Dexter |
+| --- | --- | --- |
+| 1% of tasks, about 870 h | 27% | 58% |
+| 10% of tasks, about 8,100 h | 28% | 61% |
+| All tasks, about 84,400 h | 41% | 70% |
+
+At full data, 70% was the average progress score and 41% was the share of trials the robot finished. The larger collections also took more training steps. There was one training run per setting. The authors describe the sampling and scoring in [appendix C.1.5](https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf#page=60) <Cite id="gr00t-2-2026" />. [Compare the recording hours with π0](/now/#robot-share-of-pretraining).
 
 ## Simulation and generation multiply real data
 

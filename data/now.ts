@@ -35,7 +35,7 @@ export type {
   TrajectoryUnit,
 } from './schemas/now.ts';
 
-export const NOW_AS_OF = '2026-12-03';
+export const NOW_AS_OF = '2026-12-04';
 
 /** The first day the developments list covers. */
 export const DEVELOPMENTS_FROM = '2026-10-22';
@@ -280,6 +280,7 @@ const CRUNCHBASE_WORDING =
 export const TRAJECTORIES: readonly Trajectory[] = [
   {
     id: 'humanoid-shipments',
+    kind: 'series',
     title: 'Humanoids shipped per quarter, worldwide',
     unit: 'humanoids per quarter',
     measuredBy: 'Smart Analytics Global, an analyst firm',
@@ -307,15 +308,16 @@ export const TRAJECTORIES: readonly Trajectory[] = [
   },
   {
     id: 'pretraining-hours',
-    title: "Hours of data in a robot model's pretraining",
+    kind: 'comparison',
+    title: 'Recording hours reported by two model makers',
     unit: 'hours',
     measuredBy: "The model makers' own paper and project page",
-    caveat: "Two labs' models; π0's count leaves out its open robot datasets, and GR00T 2's is mostly human video",
+    caveat: "π0 also used public robot datasets of unstated duration. GR00T 2 includes human video and handheld gripper recordings.",
     earlier: {
       basis: 'stated',
       date: '2024-10-31',
       period: 'π0, October 2024',
-      label: 'π0 robot demonstrations, before OXE, DROID and Bridge',
+      label: 'In-house robot demonstrations',
       value: 10_000,
       ...PI0_PAPER,
       wording: PI0_MIX_WORDING,
@@ -325,7 +327,7 @@ export const TRAJECTORIES: readonly Trajectory[] = [
       basis: 'computed',
       date: '2026-11-10',
       period: 'GR00T 2, November 2026',
-      label: 'GR00T 2, the sum of three stated parts',
+      label: 'Three recording sources combined',
       computation: {
         kind: 'sum',
         parts: [
@@ -339,15 +341,17 @@ export const TRAJECTORIES: readonly Trajectory[] = [
   },
   {
     id: 'robot-share-of-pretraining',
-    title: 'Robot teleoperation share of pretraining data',
+    kind: 'comparison',
+    title: 'Share of recording hours collected on robots',
     unit: 'percent of hours',
     measuredBy: "Computed from the model makers' stated hours",
-    caveat: 'π0 also starts from a vision language model pretrained on web data, which no hours figure counts',
+    caveat: "π0 also inherited a model trained on web data. In both studies the trainer can sample some recordings more often than others.",
+    reading: { href: '/data-hardware/data-bottleneck/#how-often-does-training-use-robot-data', label: 'How often did training use robot data?' },
     earlier: {
       basis: 'computed',
       date: '2024-10-31',
       period: 'π0, October 2024',
-      label: 'π0: all of its action data came from robots',
+      label: 'All its action recordings',
       computation: {
         kind: 'robot-share',
         parts: [
@@ -367,7 +371,7 @@ export const TRAJECTORIES: readonly Trajectory[] = [
       basis: 'computed',
       date: '2026-11-10',
       period: 'GR00T 2, November 2026',
-      label: "GR00T 2's robot teleoperation hours over all three parts",
+      label: 'Teleoperation within the full recording collection',
       computation: {
         kind: 'robot-share',
         parts: [
@@ -381,6 +385,7 @@ export const TRAJECTORIES: readonly Trajectory[] = [
   },
   {
     id: 'gemini-robotics-release-gap',
+    kind: 'series',
     title: 'Days between Gemini Robotics releases',
     unit: 'days',
     measuredBy: "Google DeepMind's own post dates",
@@ -410,10 +415,11 @@ export const TRAJECTORIES: readonly Trajectory[] = [
   },
   {
     id: 'humanoid-control-gpu-hours',
-    title: 'GPU-hours to train humanoid whole-body control',
+    kind: 'comparison',
+    title: 'Training compute for two motion controllers',
     unit: 'GPU-hours',
     measuredBy: 'The SuperMimic paper and project page',
-    caveat: "SONIC's figure is a full training run on 128 L40 GPUs; SuperMimic's is the time to pass SONIC's return on one H100",
+    caveat: "SONIC ran to completion on 128 L40 GPUs. SuperMimic timed how long one H100 took to exceed SONIC's return.",
     earlier: {
       basis: 'computed',
       date: '2025-11-11',
@@ -444,15 +450,16 @@ export const TRAJECTORIES: readonly Trajectory[] = [
   },
   {
     id: 'robolab-120-success',
+    kind: 'comparison',
     title: 'Success on RoboLab-120, in simulation',
     unit: 'percent success',
     measuredBy: "NVIDIA's RoboLab-120 leaderboard, read 14 November 2026",
-    caveat: 'Simulation only, with every entry on the same harness at 10 or 25 episodes per task',
+    caveat: 'Both scores come from the 2026 leaderboard for the same 120 simulated tasks. The dates identify the model papers.',
     simulation: true,
     earlier: {
       basis: 'stated',
       date: '2024-10-31',
-      period: 'π0, October 2024',
+      period: 'π0 paper, October 2024',
       label: 'π0',
       value: 5.0,
       episodes: { successes: 60, total: 1_200 },
@@ -476,7 +483,7 @@ export const TRAJECTORIES: readonly Trajectory[] = [
     later: {
       basis: 'stated',
       date: '2026-11-06',
-      period: 'AMP1, November 2026',
+      period: 'AMP1 paper, November 2026',
       label: "Apple's harness on Gemini 4 Argon",
       value: 86.0,
       episodes: { successes: 2_579, total: 3_000 },
@@ -497,6 +504,7 @@ export const TRAJECTORIES: readonly Trajectory[] = [
   },
   {
     id: 'robotics-venture-funding',
+    kind: 'series',
     title: 'Venture funding to robotics startups per quarter',
     unit: 'USD billions per quarter',
     measuredBy: 'Crunchbase data, reported by Crunchbase News',
@@ -522,6 +530,7 @@ export const TRAJECTORIES: readonly Trajectory[] = [
   },
   {
     id: 'waymo-weekly-rides',
+    kind: 'comparison',
     title: 'Waymo rides per week',
     unit: 'rides per week',
     measuredBy: "Alphabet's CEO on its earnings calls",
@@ -554,6 +563,7 @@ export const TRAJECTORIES: readonly Trajectory[] = [
   },
   {
     id: 'ukraine-ground-robot-missions',
+    kind: 'series',
     title: 'Ukrainian ground robot missions per month',
     unit: 'missions per month',
     measuredBy: "Ukraine's Ministry of Defense, reported by Ukrinform",
@@ -580,6 +590,7 @@ export const TRAJECTORIES: readonly Trajectory[] = [
   },
   {
     id: 'da-vinci-installed-base',
+    kind: 'series',
     title: 'Intuitive da Vinci systems installed',
     unit: 'systems installed',
     measuredBy: "Intuitive's third quarter 2026 release",
@@ -607,6 +618,64 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 
 export const DEVELOPMENTS: readonly Development[] = [
   {
+    id: 'demoprior-one-video',
+    date: '2026-12-03',
+    area: 'models',
+    what: 'DemoPrior used one video to guide a physical robot arm on three tasks held out of training.',
+    means: 'With one human video per task the arm finished 19 of 30 attempts. With one robot video per task it finished 14 of 30',
+    doesNotMean: 'That the arm learned to do a new job reliably on its first attempt',
+    sourceUrl: 'https://arxiv.org/html/2612.06043v1#A3.T5',
+    sourceTitle: 'DemoPrior, physical trials by video source, table S5 (Liu and colleagues, 3 Dec 2026)',
+    sourceType: 'primary',
+    wording: 'Successful UR5 episodes out of ten per task',
+    reading: { href: '/frontier/zero-shot-and-one-shot/#one-video-three-held-out-tasks', label: 'Compare the four video sources' },
+  },
+  {
+    id: 'gondor-stone-pilot',
+    date: '2026-12-03',
+    area: 'deployments',
+    what: 'Gondor reported a stone-carving pilot in which a robot roughed out the work and masons finished it.',
+    means: 'A report from the Ketton pilot puts the human carve-and-finish step at three hours, down from 15, after the robot removed material overnight',
+    doesNotMean: 'That the whole job took three hours or that the planned dedicated factory has opened',
+    sourceUrl: 'https://www.soapbox.vc/feed/gondor-pre-seed',
+    sourceTitle: 'Gondor and the Ketton pilot (Soapbox, 3 Dec 2026)',
+    sourceType: 'reported',
+    wording: 'the robots removing about 95% of the stone the night before',
+    alsoCited: [{
+      sourceUrl: 'https://x.com/ArkaSerezh/status/2128418493171110384',
+      sourceTitle: 'Arka Serezh, Gondor founder, on X (3 Dec 2026)',
+      sourceType: 'primary',
+      wording: 'has raised $1.8M, led by Project A',
+    }],
+    reading: { href: '/data-hardware/industrial-deployment/#how-long-did-the-stone-part-take', label: 'Compare labor hours and elapsed time' },
+  },
+  {
+    id: 'flexion-fuse',
+    date: '2026-12-03',
+    area: 'models',
+    what: 'Flexion described how it trained new skills for its Reflect policy in simulation.',
+    means: 'Flexion says 38% of skills started in the fourth quarter reached its training target within three engineering interventions',
+    doesNotMean: 'How often deployed robots completed those skills on customer jobs',
+    sourceUrl: 'https://flexion.ai/news/fuse-a-new-post-training-paradigm-for-robot-learning',
+    sourceTitle: 'FUSE and Reflect v1.5 (Flexion, 3 Dec 2026)',
+    sourceType: 'primary',
+    wording: 'within three engineering interventions',
+    reading: { href: '/rl-sim2real/sim2real-transfer/#testing-a-reconstructed-drawer', label: 'Compare simulated practice and physical attempts' },
+  },
+  {
+    id: 'finest-contact',
+    date: '2026-12-03',
+    area: 'models',
+    what: 'FINEST tested how a physical arm inserts tight-fitting parts when it can feel contact.',
+    means: 'Across three tasks the arm finished 10 of 60 direct attempts without wrist feedback, 31 of 60 after learning exploratory motions, and 40 of 60 with exploration and feedback',
+    doesNotMean: 'That adding a wrist sensor alone accounted for the full gain',
+    sourceUrl: 'https://arxiv.org/html/2612.04960v1#S4.T5',
+    sourceTitle: 'FINEST, real-robot insertion tests, table V (Zhang and colleagues, 3 Dec 2026)',
+    sourceType: 'primary',
+    wording: '20 real-robot trials per task and configuration',
+    reading: { href: '/frontier/dexterity/#what-helps-when-a-plug-catches', label: 'Compare the four insertion tests' },
+  },
+  {
     id: 'hugem-handovers',
     date: '2026-12-03',
     area: 'models',
@@ -631,6 +700,18 @@ export const DEVELOPMENTS: readonly Development[] = [
     wording: 'Normalized first-detection time in correctly detected failure episodes',
   },
   {
+    id: 'robotzero-contact',
+    date: '2026-12-02',
+    area: 'models',
+    what: 'RobotZero predicted what a camera would see and where contact would occur as a robot moved.',
+    means: 'The authors evaluated video and contact predictions across robot bodies and used forecasts to rank previously recorded candidate actions',
+    doesNotMean: 'A count of completed tasks on a physical robot controlled by RobotZero',
+    sourceUrl: 'https://arxiv.org/abs/2612.03019',
+    sourceTitle: 'RobotZero, action and contact forecasts (Wu and colleagues, 2 Dec 2026)',
+    sourceType: 'primary',
+    wording: 'offline rollout selection',
+  },
+  {
     id: 'emr-retargeting',
     date: '2026-12-02',
     area: 'models',
@@ -643,6 +724,51 @@ export const DEVELOPMENTS: readonly Development[] = [
     wording: 'worst-case foot penetration across each split (Foot max)',
   },
   {
+    id: 'action-fields-dobot',
+    date: '2026-12-01',
+    area: 'models',
+    what: 'An arm trained to place a ring transferred the task to a Dobot without any Dobot demonstrations.',
+    means: 'The source arm placed the ring 37 times in 50 attempts. The Dobot placed it 31 times in 50 with calibration and a model of its body',
+    doesNotMean: 'An 84% success rate on the Dobot. That percentage compares its 31 successes with the first arm’s 37',
+    sourceUrl: 'https://arxiv.org/html/2612.01430v1#S4.T3',
+    sourceTitle: 'Action Field Policy, physical arm transfer, table III (Zhong and colleagues, 1 Dec 2026)',
+    sourceType: 'primary',
+    wording: 'The retained share quoted in the text is T/S',
+    reading: { href: '/frontier/zero-shot-and-one-shot/#the-arm-can-be-new-while-the-task-is-familiar', label: 'Calculate the transfer result' },
+  },
+  {
+    id: 'robosimready',
+    date: '2026-12-01',
+    area: 'models',
+    what: 'RoboSimReady tested whether six coding agents could build simulations a robot could use.',
+    means: 'The highest overall score was about 43 out of 100 across room, object and demonstration checks',
+    doesNotMean: 'A 43% success rate for a robot working in a real room',
+    sourceUrl: 'https://arxiv.org/html/2612.00957v1#S5.T2',
+    sourceTitle: 'RoboSimReady, readiness by asset and test, table 2 (Li and colleagues, 1 Dec 2026)',
+    sourceType: 'primary',
+    wording: 'highest composite score is 43 out of 100',
+    reading: { href: '/rl-sim2real/sim2real-transfer/#testing-a-reconstructed-drawer', label: 'Test the reconstructed drawer' },
+  },
+  {
+    id: 'sunrise-series-a',
+    date: '2026-12-01',
+    area: 'money',
+    what: 'Sunrise Robotics raised $40 million for industrial robot cells trained on virtual workstations.',
+    means: 'Lead investor Atomico reports that one cell handles more than 1,000 parts a day and that cells had run in customer production for 18 months',
+    doesNotMean: 'The number of cells installed, their uptime or the cost per accepted part',
+    sourceUrl: 'https://atomico.com/insights/our-investment-in-sunrise-robotics-building-intelligent-robots-for-the-factory-floor',
+    sourceTitle: 'Our investment in Sunrise Robotics (Atomico, 1 Dec 2026)',
+    sourceType: 'primary',
+    wording: 'a single cell handling more than 1,000 parts a day',
+    alsoCited: [{
+      sourceUrl: 'https://x.com/tomazstolfa/status/2127668000786403724',
+      sourceTitle: 'Tomaž Štolfa, Sunrise Robotics cofounder, on X (1 Dec 2026)',
+      sourceType: 'primary',
+      wording: 'a $40 million Series A investment in Sunrise Robotics',
+    }],
+    reading: { href: '/data-hardware/industrial-deployment/#logistics-is-where-learned-systems-enter', label: 'Read the factory cell example' },
+  },
+  {
     id: 'robodojo-verified',
     date: '2026-12-01',
     area: 'models',
@@ -653,6 +779,19 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Building More Reliable Robot Simulation and Evaluation (RoboDojo Team, 1 Dec 2026)',
     sourceType: 'primary',
     wording: 'held physics and assets fixed | across the 12 leaderboard models it moved from 23.75 to 23.61',
+  },
+  {
+    id: 'twinscaler-digital-twins',
+    date: '2026-11-30',
+    area: 'models',
+    what: 'TwinScaler used ten real demonstrations per task to build and test a simulated copy of the work.',
+    means: 'In one comparison, training on 300 synthetic trajectories per task raised mean physical success from 38.13% to 77.19% across eight tasks and four conditions',
+    doesNotMean: 'That the training began without real demonstrations or that any reconstructed scene will transfer equally well',
+    sourceUrl: 'https://arxiv.org/html/2611.41005v1#S4.T3',
+    sourceTitle: 'TwinScaler, physical and simulated results (Wang and colleagues, 30 Nov 2026)',
+    sourceType: 'primary',
+    wording: '300 trajectories per task',
+    reading: { href: '/frontier/zero-shot-and-one-shot/#count-the-work-that-went-into-the-simulator', label: 'Count the original demonstrations' },
   },
   {
     id: 'waymo-freeway-pause',

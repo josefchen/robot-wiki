@@ -76,11 +76,16 @@ export function directionCounts(rows: readonly ResolvedTrajectory[]): DirectionC
   return counts;
 }
 
-/** The figure's headline: how many measures rose and fell, from the rows. */
+export function trajectoryGroups(rows: readonly ResolvedTrajectory[]) {
+  return [
+    { kind: 'series' as const, title: 'Changes over time', rows: rows.filter((row) => row.kind === 'series') },
+    { kind: 'comparison' as const, title: 'Comparisons across reports', rows: rows.filter((row) => row.kind === 'comparison') },
+  ].filter((group) => group.rows.length > 0);
+}
+
 export function trajectoryHeadline(rows: readonly ResolvedTrajectory[]): string {
-  const { up, down, flat } = directionCounts(rows);
-  const still = flat > 0 ? `, ${flat} held` : '';
-  return `${up} of ${rows.length} measures rose${still} and ${down} fell`;
+  const series = rows.filter((row) => row.kind === 'series').length;
+  return `${series} of ${rows.length} pairs track one measure over time`;
 }
 
 /**
@@ -88,11 +93,14 @@ export function trajectoryHeadline(rows: readonly ResolvedTrajectory[]): string 
  * in the data's order. The chart-description registry stores this string.
  */
 export function trajectoryDescription(rows: readonly ResolvedTrajectory[] = resolvedTrajectories()): string {
-  const { up, down } = directionCounts(rows);
-  const ends = rows
-    .map((row) => `${row.title}, ${row.earlier.display} (${row.earlier.period}) to ${row.later.display} (${row.later.period})`)
-    .join('; ');
-  return `Of ${rows.length} measures, ${up} rose and ${down} fell from the earlier value to the latest value: ${ends}.`;
+  return trajectoryGroups(rows).map((group) => {
+    const ends = group.rows.map(({ title, earlier, later }) =>
+      `${title}, ${earlier.display} (${earlier.period}) ${group.kind === 'series' ? 'to' : 'and'} ${later.display} (${later.period}).`
+    ).join(' ');
+    if (group.kind === 'comparison') return `Separate comparisons across reports. ${ends}`;
+    const { up, down, flat } = directionCounts(group.rows);
+    return `Measures tracked over time, earlier value first. ${up} increased, ${down} decreased and ${flat} held. ${ends}`;
+  }).join(' ');
 }
 
 export type EndNote = NonNullable<StatedEnd['note']>;

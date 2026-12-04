@@ -20,6 +20,7 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-04', domain: 'frontier', slug: 'zero-shot-and-one-shot', note: 'Counts demonstrations and physical attempts on unfamiliar tasks.' },
   { date: '2026-12-04', domain: 'manipulation', slug: 'instruction-following', note: 'Tests whether a robot followed a changed request.' },
   { date: '2026-12-04', domain: 'classical', slug: 'kinematics', note: 'Proves why the arm cannot reach the far cup.' },
   { date: '2026-12-04', domain: 'world-models', slug: 'model-based-robot-learning', note: 'Shows when two commands should leave a block still.' },

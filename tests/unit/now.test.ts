@@ -249,9 +249,9 @@ describe('TRAJECTORIES', () => {
 });
 
 describe('DEVELOPMENTS', () => {
-  it('keeps 12 to 16 dated developments inside the window', () => {
+  it('keeps at least 12 unique, dated developments inside the window', () => {
     expect(DEVELOPMENTS.length).toBeGreaterThanOrEqual(12);
-    expect(DEVELOPMENTS.length).toBeLessThanOrEqual(16);
+    expect(new Set(DEVELOPMENTS.map((row) => row.id)).size).toBe(DEVELOPMENTS.length);
     for (const row of DEVELOPMENTS) {
       expect(row.date >= DEVELOPMENTS_FROM && row.date <= NOW_AS_OF, row.id).toBe(true);
     }

@@ -88,33 +88,52 @@ describe('/now/', () => {
     expect(ids('announced-against-delivered')).toEqual(DELIVERY_GAPS.map((gap) => gap.id));
   });
 
+  it('keeps the newest 16 in view and groups older developments in a named disclosure', () => {
+    const section = renderPage().querySelector('#what-changed')!;
+    expect(section.querySelector('table')?.querySelectorAll('[data-now-row]')).toHaveLength(16);
+    const archive = section.querySelector('details')!;
+    expect(archive).not.toHaveAttribute('open');
+    expect(archive.querySelector('summary')).toHaveTextContent(`${developmentsNewestFirst().length - 16} earlier developments`);
+    expect(archive.querySelector('[role="region"]')).toHaveAttribute('aria-labelledby', 'earlier-developments');
+    expect(section.querySelector('[data-now-row="demoprior-one-video"] a.ink-link'))
+      .toHaveAttribute('href', '/frontier/zero-shot-and-one-shot/#one-video-three-held-out-tasks');
+  });
+
   it('draws one figure row per trajectory with two dated, labelled ends and a source link', () => {
     const container = renderPage();
     const figure = container.querySelector('[data-figure-frame="now-trajectories"]')!;
     const rows = [...figure.querySelectorAll<HTMLElement>('[data-trajectory]')];
-    expect(rows.map((row) => row.dataset.trajectory)).toEqual(TRAJECTORIES.map((row) => row.id));
+    expect(rows.map((row) => row.dataset.trajectory)).toEqual(
+      ['series', 'comparison'].flatMap((kind) => TRAJECTORIES.filter((row) => row.kind === kind).map((row) => row.id))
+    );
     for (const row of rows) {
       const ends = [...row.querySelectorAll('[data-trajectory-end]')];
-      expect(ends.map((end) => end.getAttribute('data-trajectory-end')).sort(), row.dataset.trajectory).toEqual([
+      expect(ends.map((end) => end.getAttribute('data-trajectory-end')), row.dataset.trajectory).toEqual([
         'earlier',
         'later',
       ]);
       for (const end of ends) {
         expect(end.querySelector('time')?.getAttribute('dateTime'), row.dataset.trajectory).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-        expect(end.querySelector('.font-mono')?.textContent?.trim()).not.toBe('');
+        expect(end.querySelector('[data-end-value]')?.textContent?.trim()).toBeTruthy();
       }
       const method = figure.querySelector(`[data-method-row="${row.dataset.trajectory}"]`)!;
       expect(method.querySelectorAll('a[data-source-link][href^="https://"]').length).toBeGreaterThan(0);
     }
   });
 
-  it('names the earlier mark and the latest mark in a legend on the figure stage', () => {
+  it('shows direction only for repeated measures and names both marks', () => {
     const container = renderPage();
     const legend = container.querySelector('[data-figure-frame="now-trajectories"] [data-figure-stage] [data-trajectory-legend]');
     const items = [...(legend?.children ?? [])];
-    expect(items.map((item) => item.textContent?.trim())).toEqual(['Earlier value', 'Latest value']);
+    expect(items.map((item) => item.textContent?.trim())).toEqual(['Earlier value', 'Later value']);
     expect(items[0].querySelector('path')).not.toBeNull();
     expect(items[1].querySelector('circle')).not.toBeNull();
+    const series = container.querySelector('[aria-labelledby="now-series-heading"]')!;
+    const reports = container.querySelector('[aria-labelledby="now-comparison-heading"]')!;
+    expect(series.querySelectorAll('[data-direction]')).toHaveLength(5);
+    expect(reports.querySelectorAll('[data-direction], svg')).toHaveLength(0);
+    expect(reports.querySelector('#robolab-120-success')).toHaveTextContent('60 of 1,200 episodes');
+    expect(reports.querySelector('#robolab-120-success')).toHaveTextContent('2,579 of 3,000 episodes');
   });
 
   it('labels a computed end as computed', () => {
@@ -242,7 +261,7 @@ describe('/now/', () => {
     expect(when('ukraine-ground-robot-missions', 'earlier')).toBe('January 2026');
     expect(when('ukraine-ground-robot-missions', 'later')).toBe('October 2026, a record');
     expect(when('gemini-robotics-release-gap', 'earlier')).toBe('Gemini Robotics 1.5 to 2');
-    expect(when('robolab-120-success', 'earlier')).toBe('π0, October 2024');
+    expect(when('robolab-120-success', 'earlier')).toBe('π0 paper, October 2024');
     expect(when('da-vinci-installed-base', 'earlier')).toBe('30 September 2025. Installed base');
   });
 

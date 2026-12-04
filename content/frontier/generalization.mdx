@@ -5,7 +5,7 @@ domain: frontier
 slug: generalization
 order: 3
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-04"
 citations:
   - pi05-2025
   - pi07-2026
@@ -86,6 +86,8 @@ Physical Intelligence's <Term id="vision-language-action-model">vision-language-
 <FigureReuse className="-mt-4" href="/data-hardware/robot-learning-stack/" page="The Robot Learning Stack">Here the rack shows what unseen has to mean: every card from the test homes is held out of training. The split is taught in</FigureReuse>
 
 ## Knowing what is easier than knowing how
+
+An unfamiliar arm and an unfamiliar task are different tests. The [guide to zero-shot and one-shot robot learning](/frontier/zero-shot-and-one-shot/) works through both, including ten physical attempts per task after a single human video.
 
 RT-2 showed that models pretrained on the web learn concepts that transfer to new situations ("the spatula" in a novel kitchen) <Cite id="rt2-2023" />. However, grasping "the spatula" with a specific robot gripper requires additional robot learning. Robot action training can overwrite knowledge from the web. Physical Intelligence found that naively adding an action expert "significantly harms both training speed and knowledge transfer" <Cite id="knowledge-insulation-paper-2025" />.
 

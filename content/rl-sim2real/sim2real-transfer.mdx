@@ -5,8 +5,11 @@ domain: rl-sim2real
 slug: sim2real-transfer
 order: 4
 status: published
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-04"
 citations:
+  - twinscaler-2026
+  - robosimready-2026
+  - flexion-fuse-2026
   - tobin-2017
   - peng-2018
   - openai-rubiks-cube-2019
@@ -155,6 +158,14 @@ NVIDIA's Newton 1.0 simulator renders meshes and Gaussian splats from one camera
 In RoboSimStudio, both humans and coding agents can modify the solver, contact model and physical parameters of simulators. Agents were able to recreate a two-armed sponge-wiping task in simulation from a smartphone video in about an hour, and a policy improved there completed the wipe on the real robot <Cite id="robosimstudio-2026" />.
 
 <ScannedTwinCheck className="my-6" />
+
+### Testing a reconstructed drawer
+
+For a drawer, a convincing photograph tells you where the handle is. Replaying a pull also tests the joint and its resistance. RoboSimReady scores reconstruction and executable robot tests separately. In its 45-minute evaluation the best overall score among six agents was 43 out of 100. That is a composite across rooms, objects and demonstrations <Cite id="robosimready-2026" />.
+
+TwinScaler fitted the physical behavior using recorded actions. With the models and controllers fixed, it successfully replayed 75 of 80 additional demonstrations in simulation. The return trip to hardware was a separate experiment. Policies trained with 300 synthetic trajectories per task achieved 77.19% mean physical success across eight tasks and four conditions. [How to count the real demonstrations behind this result](/frontier/zero-shot-and-one-shot/#count-the-work-that-went-into-the-simulator) <Cite id="twinscaler-2026" />.
+
+Flexion's December 3 release illustrates a third quantity. It reports about 300 robot-years of simulated practice per day for its FUSE training system. That figure counts parallel simulation time. To estimate how often a skill will work on a particular physical arm, a reader also needs the task, the test conditions and the number of hardware attempts <Cite id="flexion-fuse-2026" />.
 
 <span id="the-levers-nobody-demos" />
 ## Data mix and hardware also decide transfer

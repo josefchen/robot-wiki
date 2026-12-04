@@ -63,19 +63,19 @@ describe('the figure headline and description', () => {
       down: rows.filter((r) => r.later.value < r.earlier.value).length,
       flat: 0,
     });
-    expect(trajectoryHeadline(rows)).toBe(`${counts.up} of ${rows.length} measures rose and ${counts.down} fell`);
+    expect(trajectoryHeadline(rows)).toBe('5 of 10 pairs track one measure over time');
   });
 
-  it('names a held measure only when one holds', () => {
+  it('counts a held measure only in the time series', () => {
     const held = [{ ...rows[0], direction: 'flat' as const }, ...rows.slice(1)];
-    expect(trajectoryHeadline(held)).toContain(', 1 held and');
+    expect(trajectoryDescription(held)).toContain('3 increased, 1 decreased and 1 held');
   });
 
   it('describes every row with both ends and their periods, and is the registered text', () => {
     const text = trajectoryDescription(rows);
     for (const trajectory of rows) {
       expect(text).toContain(
-        `${trajectory.title}, ${trajectory.earlier.display} (${trajectory.earlier.period}) to ${trajectory.later.display} (${trajectory.later.period})`,
+        `${trajectory.title}, ${trajectory.earlier.display} (${trajectory.earlier.period}) ${trajectory.kind === 'series' ? 'to' : 'and'} ${trajectory.later.display} (${trajectory.later.period})`,
       );
     }
     expect(CHART_DESCRIPTIONS.find((entry) => entry.route === '/now/')?.text).toBe(text);

@@ -6,6 +6,46 @@
 import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
+  {
+    id: 'finest-insertion-2026',
+    title: 'FINEST: A Benchmark for Submillimeter Robotic Insertion with Exploratory Demonstrations and Force Feedback',
+    authors: [
+      'Pengwei Zhang', 'Weigang Xue', 'Shangxuan Zhang', 'Kailin Lyu', 'Mengyang Li',
+      'Yongwei Zhang', 'Yongen Zhao', 'Yiman Li', 'Jiazhe Wei', 'Xinpan Meng',
+      'Zhenghua Ma', 'Fang Deng', 'Hao Sun', 'Ce Hao', 'Long Cheng',
+    ],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2612.04960',
+    url: 'https://arxiv.org/abs/2612.04960',
+    type: 'paper',
+  },
+  {
+    id: 'demoprior-2026',
+    title: 'DemoPrior: Learning a One-Shot Demo-to-Action Policy for Unseen Robot Tasks',
+    authors: [
+      'Minghao Liu', 'Xueyi Zhang', 'Hrishika Bista', 'Kai Wang',
+      'Tianyi Wang', 'Jielong Cheng', 'Lei Li', 'Xun Zhao',
+    ],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2612.06043',
+    url: 'https://arxiv.org/abs/2612.06043',
+    type: 'paper',
+  },
+  {
+    id: 'action-field-policy-2026',
+    title: 'A Policy That Has Never Seen Its Robot: Action Fields for Visuomotor Imitation',
+    authors: [
+      'Qilin Zhong', 'Xuji Zhang', 'Zichen Zhang', 'Jian Di',
+      'Kun Li', 'Zerui Li', 'Wenjun Lv',
+    ],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2612.01430',
+    url: 'https://arxiv.org/abs/2612.01430',
+    type: 'paper',
+  },
   // Instruction-following article. Titles and full bylines checked on arXiv on 4 December 2026.
   {
     id: 'manipscope-2026',

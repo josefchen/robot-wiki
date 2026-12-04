@@ -7,6 +7,44 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'flexion-fuse-2026',
+    title: 'FUSE: A New Post-Training Paradigm for Robot Learning',
+    authors: ['Flexion Team'],
+    year: 2026,
+    venue: 'Flexion, December 3',
+    url: 'https://flexion.ai/news/fuse-a-new-post-training-paradigm-for-robot-learning',
+    type: 'blog',
+  },
+  {
+    id: 'twinscaler-2026',
+    title: 'TwinScaler: Scaling Up Real-world Robot Demonstrations via Automated Digital Twin Reconstruction, Identification, and Simulation',
+    authors: [
+      'Wenbo Wang', 'Fangyun Wei', 'Siyu Xu', 'Chenghan Lyu',
+      'Shengjie Wang', 'Jianyi Wang', 'Jinjing Zhao', 'Yunke Wang',
+      'Jiaolong Yang', 'Baining Guo', 'Chang Xu',
+    ],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2611.41005',
+    url: 'https://arxiv.org/abs/2611.41005',
+    type: 'paper',
+  },
+  {
+    id: 'robosimready-2026',
+    title: 'RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction?',
+    authors: [
+      'Bingxuan Li', 'Siqi Song', 'Rui Yang', 'Jiarui Yao',
+      'Yizhuo Wu', 'Hanyang Chen', 'Chenyu Wan', 'Ziwen Chen',
+      'Mingru Zhu', 'Chinar Deshpande', 'Nan Huang', 'Yifan Shen',
+      'Huan Zhang', 'Tong Zhang',
+    ],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2612.00957',
+    url: 'https://arxiv.org/abs/2612.00957',
+    type: 'paper',
+  },
+  {
     id: 'emr-retargeting-2026',
     title: 'EMR: Efficient and High-Fidelity Motion Retargeting for Humanoids and Dexterous Hands',
     authors: ['Zuxing Lu', 'Jinyi Sun', 'Han Zhou', 'Changyin Sun', 'Xingxing Zuo'],

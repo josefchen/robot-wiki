@@ -5,8 +5,9 @@ domain: frontier
 slug: dexterity
 order: 2
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-04"
 citations:
+  - finest-insertion-2026
   - brooks-dexterity-2025
   - macefield-touch-2022
   - holson-olympics-2025
@@ -130,6 +131,17 @@ Touch beats a closer camera and lifts models above their baselines:
 | GPT-6 Astra (2026) | Tactile images as visual input, 19 simulated tasks | UniVTAC 93.8%, OpenViTac 81.8%; touch adds 17.5 and 1.2 points <Cite id="astra-visuotactile-2026" /> |
 
 <Image id="t-rex-bimanual-tactile-setup-2026" />
+
+### What helps when a plug catches?
+
+A plug can miss its socket by less than a millimeter. The FINEST team changed two things independently on a physical Flexiv arm. They showed it either straight insertions or demonstrations that explored the contact, and they either supplied or withheld wrist force and torque readings. The arm attempted a triangular fitting, a USB Type-C connector and a peg-and-gear assembly 20 times each in each setting <Cite id="finest-insertion-2026" />.
+
+| What the arm learned from | Without wrist readings | With wrist readings |
+| --- | --- | --- |
+| Straight insertions | 10 of 60 finished | 14 of 60 finished |
+| Exploratory insertions | 31 of 60 finished | 40 of 60 finished |
+
+After exploratory demonstrations, giving the policy the wrist readings added nine finishes in these 60 attempts. Changing the demonstrations while keeping the sensor off added 21. On the peg-and-gear task, even the combination finished only 10 of 20 attempts. The wrist measured forces on the arm as a whole. Locating contact at a particular fingertip requires different evidence. [Physical trial results, table V](https://arxiv.org/html/2612.04960v1#S4.T5)
 
 Touch does not finish the job. Gemini Robotics 2 drives a tactile 22-degree-of-freedom SharpaWave hand, unscrewing a light bulb with 92% success but achieving 32 to 44% success rates on other multi-finger tasks <Cite id="gemini-robotics-2-2026" />.
 

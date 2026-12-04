@@ -47,7 +47,7 @@ export type StatedDate = z.infer<typeof statedDateSchema>;
 export const dataPartSchema = z.object({
   label: z.string().min(1),
   hours: z.number().positive().nullable(),
-  /** Robot data (teleoperation on a robot) as against human video or handheld recordings. */
+  /** Recorded on a robot, including publicly collected robot action data. */
   robot: z.boolean(),
   ...sourceFields,
 });
@@ -136,11 +136,14 @@ export type TrajectoryUnit = z.infer<typeof trajectoryUnitSchema>;
 
 export const trajectorySchema = z.object({
   id: slugSchema,
+  /** Only a series measures the same quantity at both dates. */
+  kind: z.enum(['series', 'comparison']),
   title: z.string().min(1),
   unit: trajectoryUnitSchema,
   measuredBy: z.string().min(1),
   /** One clause a reader needs before comparing the two ends. */
   caveat: z.string().min(1),
+  reading: z.object({ href: z.string().startsWith('/'), label: z.string().min(1) }).optional(),
   earlier: trajectoryEndSchema,
   later: trajectoryEndSchema,
   /** Stated values shown beside the two ends, never between them. */
@@ -169,6 +172,11 @@ export const developmentSchema = z.object({
   ...sourceFields,
   /** A second page a clause rests on, when the main source does not say it. */
   alsoCited: z.array(citedSchema).optional(),
+  /** A passage that works through the public result. */
+  reading: z.object({
+    href: z.string().regex(/^\/[a-z0-9/-]+\/#[-a-z0-9]+$/),
+    label: z.string().min(1),
+  }).optional(),
 });
 export type Development = z.infer<typeof developmentSchema>;
 

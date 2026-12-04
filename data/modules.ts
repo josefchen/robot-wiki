@@ -564,6 +564,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'What ships is a verifiable safety layer around the learned policy.',
   ],
   [
+    'frontier',
+    'zero-shot-and-one-shot',
+    'Zero-Shot and One-Shot Robot Learning',
+    'Count the examples, weight updates and attempts behind a transfer claim.',
+  ],
+  [
     'adjacent',
     'autonomous-vehicles',
     'Autonomous Vehicles',
@@ -652,6 +658,7 @@ const PUBLISHED = new Set([
   'frontier/competing-theses',
   'frontier/bear-case',
   'frontier/safety-and-assurance',
+  'frontier/zero-shot-and-one-shot',
 ]);
 
 export const modules: ModuleRegistryEntry[] = entries.map(
