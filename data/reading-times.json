@@ -32,8 +32,8 @@
     "minutes": 9
   },
   "manipulation/rl-finetuning": {
-    "words": 2671,
-    "minutes": 13
+    "words": 2918,
+    "minutes": 15
   },
   "manipulation/realtime-execution": {
     "words": 1399,
@@ -76,7 +76,7 @@
     "minutes": 6
   },
   "rl-sim2real/sim2real-transfer": {
-    "words": 2010,
+    "words": 2028,
     "minutes": 10
   },
   "rl-sim2real/legged-locomotion": {
@@ -104,7 +104,7 @@
     "minutes": 9
   },
   "rl-sim2real/choosing-robot-training-data": {
-    "words": 1745,
+    "words": 1802,
     "minutes": 9
   },
   "world-models/taxonomy": {
@@ -160,8 +160,8 @@
     "minutes": 10
   },
   "data-hardware/industrial-deployment": {
-    "words": 1963,
-    "minutes": 10
+    "words": 2255,
+    "minutes": 11
   },
   "data-hardware/robot-learning-stack": {
     "words": 1247,
@@ -176,8 +176,8 @@
     "minutes": 5
   },
   "data-hardware/scoring-task-progress": {
-    "words": 1066,
-    "minutes": 5
+    "words": 1238,
+    "minutes": 6
   },
   "classical/kinematics": {
     "words": 1437,
@@ -200,8 +200,8 @@
     "minutes": 9
   },
   "classical/perception": {
-    "words": 1892,
-    "minutes": 9
+    "words": 1937,
+    "minutes": 10
   },
   "classical/scene-representation": {
     "words": 1987,
@@ -217,6 +217,10 @@
   },
   "classical/active-perception-in-clutter": {
     "words": 1207,
+    "minutes": 6
+  },
+  "classical/lighting-and-robot-vision": {
+    "words": 1214,
     "minutes": 6
   },
   "frontier/reliability-gap": {
@@ -244,8 +248,8 @@
     "minutes": 10
   },
   "frontier/zero-shot-and-one-shot": {
-    "words": 1296,
-    "minutes": 6
+    "words": 1374,
+    "minutes": 7
   },
   "adjacent/autonomous-vehicles": {
     "words": 2369,
