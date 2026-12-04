@@ -145,7 +145,7 @@ export function ChartDescription({
         </summary>
         {form === 'table' ? (
           <TableScroll labelledBy={summaryId} className="mt-2">
-            <table aria-labelledby={summaryId} className="w-full border-collapse text-left">
+            <table data-ui="" aria-labelledby={summaryId} className="w-full border-collapse text-left">
               <thead>
                 <tr className="border-b border-border">
                   <th scope="col" className={cx(HEADER_CELL, ROW_LABEL)}>
@@ -155,7 +155,11 @@ export function ChartDescription({
                     <th
                       key={column.header}
                       scope="col"
-                      className={cx(HEADER_CELL, column.numeric && 'text-right', columns!.length >= 3 && !column.numeric && 'min-w-28')}
+                      className={cx(
+                        HEADER_CELL,
+                        column.numeric && 'text-right',
+                        columns!.length >= 3 && !column.numeric && 'min-w-28',
+                      )}
                     >
                       {column.header}
                     </th>

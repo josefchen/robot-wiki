@@ -110,6 +110,15 @@ describe('world-model figure source semantics', () => {
     expect(within(table).getAllByRole('row', { hidden: true })).toHaveLength(7);
     expect(table).toHaveTextContent('85.26 seconds');
     expect(table).toHaveTextContent('five-second action rollout');
+    const notes = screen.getByText('What each timing includes').nextElementSibling as HTMLElement;
+    const sources = widgetCitationRecords('WorldModelOutputTimes');
+    for (const row of WORLD_MODEL_OUTPUT_TIMES) {
+      const term = within(notes).getByText(row.label);
+      const definition = term.nextElementSibling!;
+      expect(definition).toHaveTextContent(row.note);
+      expect(definition.querySelector('a')).toHaveAttribute('href',
+        sources.find(record => record.id === row.citationId)!.url);
+    }
     const explanation = screen.getByText(/An action chunk is a group of upcoming moves/);
     expect(explanation.closest('details')).toBeNull();
     expect(document.querySelector('[data-figure-fold="method"]')).toHaveTextContent('V-JEPA 2-AC predicts numerical descriptions of camera views after chosen moves.');

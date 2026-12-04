@@ -219,6 +219,12 @@ figure[data-figure-kind='official-mark'] {
   color: var(--muted);
 }
 
+@media (scripting: none) {
+  [data-figure-controls]:has(> noscript[data-figure-still]) > :not(noscript) {
+    display: none;
+  }
+}
+
 [data-figure-frame] > [data-figure-stage] {
   order: 1;
   margin-top: 0;

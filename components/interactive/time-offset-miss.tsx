@@ -177,10 +177,17 @@ export function TimeOffsetMiss({ className }: { className?: string }) {
         heading="Where was the hand when the camera saw it?"
         controls={
           <>
+            <noscript data-figure-still="" className="font-sans text-sm">
+              This still shows 50 cm a second. Open “How this was made” for the gaps at other speeds.
+            </noscript>
             <SliderRow
               htmlFor={sliderId}
               label="Hand speed"
-              value={<span data-testid="time-offset-speed">{speed} cm a second</span>}
+              value={
+                <span data-testid="time-offset-speed">
+                  <span className="inline-block min-w-[3ch] text-right">{speed}</span> cm a second
+                </span>
+              }
             >
               <input
                 id={sliderId}

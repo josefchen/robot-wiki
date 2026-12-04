@@ -81,10 +81,26 @@ export function WorldModelOutputTimes({ className }: { className?: string }) {
             Times are as reported, on a log axis; the outputs differ, so the chart cannot rank simulator efficiency.
           </div>
           <ChartDescription
-            open id={descriptionId} form="table" summary="Every timing, workload and source" description={WORLD_MODEL_OUTPUT_DESCRIPTION}
-            rowHeader="system" columns={[{ header: 'time' }, { header: 'output and hardware' }, { header: 'measurement scope' }]}
-            rows={WORLD_MODEL_OUTPUT_TIMES.map(row => ({ label: row.label, values: [row.displayedTime, `${row.output}; ${row.hardware}`, row.note] }))}
+            open id={descriptionId} form="table" summary="Time, output and hardware" description={WORLD_MODEL_OUTPUT_DESCRIPTION}
+            rowHeader="system" columns={[{ header: 'time' }, { header: 'output and hardware' }]}
+            rows={WORLD_MODEL_OUTPUT_TIMES.map(row => ({ label: row.label, values: [row.displayedTime, `${row.output}; ${row.hardware}`] }))}
           />
+          <div className="basis-full">
+            <p id={`${descriptionId}-scope`} className="font-sans text-sm font-medium text-text">What each timing includes</p>
+            <dl aria-labelledby={`${descriptionId}-scope`} className="mt-3 max-w-prose space-y-3 font-sans text-sm leading-relaxed">
+              {WORLD_MODEL_OUTPUT_TIMES.map(row => {
+                const source = citationFor(row.citationId);
+                return (
+                  <div key={row.id}>
+                    <dt className="font-medium text-text">{row.label}</dt>
+                    <dd>
+                      {row.note}{source && <> <a data-brand-control-id="control:link-focus" href={source.url} target="_blank" rel="noopener">{source.label}</a>.</>}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </div>
         </>
       }
       source={<span>{WORLD_MODEL_OUTPUT_SOURCES.map((id, i) => {
