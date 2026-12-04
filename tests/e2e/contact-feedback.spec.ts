@@ -10,7 +10,11 @@ test('stepping a paused slip separates the correction from the final grip', asyn
   await expect(readout).toContainText('Stopped 3 mm lower');
   await figure.locator('[data-figure-fold="adjust"] > summary').press('Enter');
   await figure.getByRole('button', { name: 'Step back one beat' }).press('Enter');
-  await expect(readout).toContainText('Grip increasing');
+  await expect(readout).toContainText('Grip correction');
+  const timeline = figure.getByTestId('motion-scrubber');
+  const [firstStep, end] = await timeline.evaluate((el: HTMLInputElement) => [el.valueAsNumber, Number(el.max)]);
+  expect(firstStep).toBeGreaterThan(0);
+  expect(firstStep).toBeLessThan(end);
   await expect(readout).not.toContainText('6 N');
   await figure.getByTestId('motion-step-back').press('Enter');
   await expect(readout).toContainText('extra 0.8 N pulls down');

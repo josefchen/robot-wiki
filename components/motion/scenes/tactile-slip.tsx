@@ -334,7 +334,7 @@ function TactileSlipStage() {
 const READOUTS = [
   `Holding · ${GRIP_HOLD_N} N per pad`,
   `Sliding · an extra ${EXTRA_LOAD_N} N pulls down`,
-  'Grip increasing · watch the right dial',
+  'Grip correction · watch the right dial',
   `Stopped ${SLIP_MM} mm lower · final grip ${GRIP_REGRIP_N} N per pad`,
 ];
 
