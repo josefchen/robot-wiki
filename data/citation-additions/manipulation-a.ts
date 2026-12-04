@@ -440,8 +440,8 @@ export const ADDITIONS: Citation[] = [
     title: 'AGIBOT Unveils GO-3 Preview, Takes Top Spot on Three Embodied AI Benchmarks',
     authors: ['AGIBOT'],
     year: 2026,
-    venue: 'PR Newswire APAC',
-    url: 'https://en.prnasia.com/releases/apac/agibot-unveils-go-3-preview-takes-top-spot-on-three-embodied-ai-benchmarks-554379.shtml',
+    venue: 'AGIBOT Newsroom',
+    url: 'https://www.agibot.com/news/newsroom/post-133',
     type: 'press',
   },
   // hierarchical, review of 2026-11-12. arXiv Atom API record read 2026-11-12. Also cites apple-amp1-2026 and

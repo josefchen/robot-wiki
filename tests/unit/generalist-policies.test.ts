@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { PI_GENERATIONS } from '@/lib/pi-generations';
 import { getCitation } from '@/data/citations';
 import {
   GENERALIST_RELEASES,
@@ -17,6 +18,7 @@ describe('GENERALIST_RELEASES registry', () => {
       'AgiBot GO-1',
       'Gemini Robotics 1.5',
       'Helix 02',
+      'Praxis-1',
       'Skild Brain',
       'GR00T N1.7',
       'AgiBot GO-2',
@@ -26,10 +28,12 @@ describe('GENERALIST_RELEASES registry', () => {
     }
   });
 
-  it('labels Gemini 1.5 chronology as its report submission rather than a release', () => {
+  it('dates the announcement separately from a later report or checkpoint release', () => {
     const gr15 = GENERALIST_RELEASES.find((r) => r.id === 'gemini-robotics-15');
-    expect(gr15?.dateLabel).toBe('Oct 2025 report');
-    expect(gr15?.capability).toMatch(/does not establish the release date/);
+    expect(gr15?.dateLabel).toBe('Sep 2025 announcement');
+    expect(gr15?.capability).toMatch(/October 2/);
+    expect(GENERALIST_RELEASES.find((r) => r.id === 'agibot-go1')?.weightsNote).toMatch(/September 19/);
+    expect(GENERALIST_RELEASES.find((r) => r.id === 'agibot-go3-preview')?.released).toBe('2026-10');
   });
 
   it('is sorted by release date', () => {
@@ -44,13 +48,18 @@ describe('GENERALIST_RELEASES registry', () => {
     expect(open.every((r) => r.openWeights === true)).toBe(true);
     expect(unavailable.every((r) => r.openWeights === false)).toBe(true);
     expect(unknown.map((r) => r.id).sort()).toEqual([
-      'agibot-go2', 'gemini-robotics-15', 'gemini-robotics-2', 'gemini-robotics-2-5', 'gen-1', 'gr00t-2', 'helix', 'helix-02', 'skild-brain',
+      'agibot-go2', 'gemini-robotics-1', 'gen-1', 'helix', 'helix-02', 'pi06-context', 'pi07-context', 'skild-brain',
     ]);
     expect(unknown.every((r) => r.openWeights === null && Boolean(r.weightsNote))).toBe(true);
     expect(new Set([...open, ...unavailable, ...unknown].map((r) => r.id)).size).toBe(GENERALIST_RELEASES.length);
     expect(open.length + unavailable.length + unknown.length).toBe(GENERALIST_RELEASES.length);
     expect(filterReleases('all')).toHaveLength(GENERALIST_RELEASES.length);
-    expect(open.map((r) => r.name)).toEqual(expect.arrayContaining(['GR00T N1', 'GR00T N1.7', 'AgiBot GO-1']));
+    expect(open.map((r) => r.name)).toEqual(['GR00T N1', 'AgiBot GO-1', 'π0.5', 'GR00T N1.7', 'Praxis-1']);
+    for (const r of open) expect(getCitation(r.accessCitationId!)?.url).toMatch(/^https:/);
+    for (const r of GENERALIST_RELEASES.filter((entry) => entry.context)) {
+      const generation = PI_GENERATIONS.find((g) => g.name === r.name);
+      expect(generation?.openWeights).toBe(r.openWeights);
+    }
   });
 
   it('every release cites a registered source', () => {

@@ -5,7 +5,7 @@ domain: manipulation
 slug: pi-line
 order: 5
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-04"
 citations:
   - pi0-2024
   - pi0-fast-2025
@@ -129,10 +129,13 @@ MEM gives π0.6 up to fifteen minutes of memory from video and a written summary
 Also: air-fryer coaching with no new teleoperation <Cite id="pi07-blog-2026" />; [human video](/manipulation/cross-embodiment/) in π0.5, about twice as good on human-only scenarios <Cite id="pi-human-to-robot-2025" />.
 
 <span id="where-the-open-weights-stop" />
+<span id="open-weights-stop-at-π05" />
 
-## Open weights stop at π0.5
+## Which checkpoints does openpi list?
 
-openpi provides base checkpoints for π0, π0-FAST and π0.5 as well as checkpoints fine-tuned on DROID, ALOHA and LIBERO <Cite id="openpi-repo-2024" />. PI released openpi on February 4, 2025; according to PI, the openpi checkpoints can be fine-tuned using 1 to 20 hours of data to perform a variety of tasks <Cite id="openpi-blog-2025" />. π0.6 and π0.7 checkpoints are not listed on openpi; PI's most recent models have been available through the Pi API beta since October 13, 2026 <Cite id="pi-api-beta-2026" />.
+Physical Intelligence released openpi on 4 February 2025 <Cite id="openpi-blog-2025" />. Its checkpoint catalog, checked on 4 December 2026, lists π0, π0-FAST and π0.5, with further versions tuned for particular robots or benchmarks. π0.5's paper appeared in April 2025. The repository dates the checkpoint release to September. The catalog leaves public downloads for π0.6 and π0.7 unverified <Cite id="openpi-repo-2024" />.
+
+The Pi API beta, announced on 13 October 2026, offers another way to use a policy. Your robot sends observations to the lab's service and receives actions. To fine-tune a local copy, you need the weights. For a worked example of how the choice of checkpoint changes what the robot can do, see [the Franka arm comparison](/manipulation/generalist-policies/#which-checkpoint-produced-the-benchmark-score) <Cite id="pi-api-beta-2026" />.
 
 Also: DROID, 76,000 real trajectories <Cite id="droid-2024" />; LIBERO, 130 simulated tasks <Cite id="libero-2023" />; π0.5 on Jetson AGX Thor <Cite id="jetson-ai-lab-openpi-thor" />; PI's reported \$20 billion valuation talks <Cite id="bloomberg-pi-20b-2026" />.
 
@@ -147,5 +150,5 @@ Each rival ran its own comparison.
 | DeepMind's π0 re-implementation | Beat the public π0 checkpoint <Cite id="gemini-robotics-2025" /> |
 | OpenVLA-OFT | Beat π0 fine-tuned with its default recipe <Cite id="openvla-oft-2025" /> |
 | Meituan-Robotics-0 | Beat π0.5 on three real tasks under matched corrections <Cite id="meituan-mr0-2026" /> |
-| Runway Praxis-1 | 46.2% against π0.5's 28.0% on RoboLab-120 <Cite id="runway-praxis-1-open-2026" /> |
+| Runway Praxis-1 DROID | 46.2% against π0.5's 28.0% on RoboLab-120 in simulation <Cite id="runway-praxis-1-open-2026" /> |
 | GR00T 2 | Sorted 86% of conveyor items; π0.5 sorted 0% <Cite id="gr00t-2-2026" /> |

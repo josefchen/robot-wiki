@@ -386,8 +386,8 @@ const ROWS: Method[] = [
     // External: the project page runs a reasoning agent as System 2 that calls GR00T 2 as a tool.
     hierarchy: 'external',
     openWeights: null,
-    weightsNote: 'The November 2026 project page lists code as available in December; checkpoint downloads and license terms are not yet stated',
-    sources: ['gr00t-2-2026'],
+    weightsNote: 'The research page links training data and dates code to December. NVIDIA described early access as forthcoming on December 1. A trained checkpoint download is unverified.',
+    sources: ['gr00t-2-2026', 'gr00t-2-december-access-2026'],
   },
   {
     id: 'helix-02',

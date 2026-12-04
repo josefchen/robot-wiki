@@ -1083,12 +1083,14 @@ export const DELIVERY_GAPS: readonly DeliveryGap[] = [
       wording: 'We are releasing not only the model weights and X-Adapt recipes (coming December)',
     },
     delivered: {
-      asOf: '2026-11-14',
-      what: 'The project page still reads Code Available in December',
+      asOf: '2026-12-01',
+      what: 'NVIDIA still described early access as forthcoming',
       value: null,
       countKind: 'milestone',
-      ...GR00T_2,
-      wording: 'Code Available in December',
+      sourceUrl: 'https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Open-Models-Advance-Frontier-for-Enterprises-and-Industries/',
+      sourceTitle: 'NVIDIA Open Models Advance Frontier for Enterprises and Industries (1 Dec 2026)',
+      sourceType: 'primary',
+      wording: 'NVIDIA GR00T 2 early access is coming soon.',
     },
   },
 ];

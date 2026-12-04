@@ -5,7 +5,7 @@ domain: manipulation
 slug: comparison-matrix
 order: 7
 status: published
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-04"
 citations:
   - rt1-2022
   - act-aloha-2023
@@ -47,6 +47,8 @@ citations:
   - gemini-robotics-2-5-2026
   - gr00t-2-2026
   - runway-praxis-1-open-2026
+  - gr00t-2-december-access-2026
+  - praxis-1-droid-card-2026
   - xiaomi-robotics-1-2026
   - xiaomi-robotics-1-repo-2026
   - so101-demo-scaling-2026
@@ -145,6 +147,6 @@ In March 2026, NVIDIA previewed GR00T N2, built on top of DreamZero <Cite id="nv
 
 | Model | What it adds |
 | --- | --- |
-| GR00T 2, Nov 2026 <Cite id="gr00t-2-2026" /> | Denoises future video and an action chunk together; Turbo plans 1.6-second chunks about once a second on a Unitree G1, run at 50 Hz; code due in December |
-| Praxis-1 <Cite id="runway-praxis-1-open-2026" /> | 27B diffusion transformer for video and actions, Apache 2.0 weights |
+| GR00T 2, Nov 2026 <Cite id="gr00t-2-2026" /> | Predicts video and actions together. On a Unitree G1, Turbo plans 1.6-second chunks about once a second for a controller running at 50 Hz. On 1 December NVIDIA still described early access as forthcoming <Cite id="gr00t-2-december-access-2026" />. |
+| Praxis-1 <Cite id="runway-praxis-1-open-2026" /> | 27B diffusion transformer for video and actions, Apache 2.0 weights. The [DROID checkpoint](/manipulation/generalist-policies/#which-checkpoint-produced-the-benchmark-score) has trained outputs for a Franka arm and Robotiq gripper <Cite id="praxis-1-droid-card-2026" />. |
 | Xiaomi-Robotics-1 <Cite id="xiaomi-robotics-1-2026" /> <Cite id="xiaomi-robotics-1-repo-2026" /> | Qwen3-VL backbone plus a flow-matching transformer, 2.6B to 10.5B, Apache 2.0 checkpoints |

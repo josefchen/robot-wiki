@@ -5,6 +5,7 @@ import { useId, useRef, useState } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { TableScroll } from '@/components/ui';
 import { ChartDescription } from '@/components/ui/chart-description';
+import { useHydrated } from '@/components/ui/use-hydrated';
 import {
   INSTRUMENT_TOGGLE_CLASS,
   InstrumentFigure,
@@ -36,23 +37,6 @@ import {
 } from '@/lib/generalist-policies';
 import { cx } from '@/lib/utils';
 
-/**
- * GeneralistReleaseTimeline: every selected generalist policy on one
- * calendar, Feb 2025 to Nov 2026, one row per release with its name in a
- * left column. One shape and one colour: a filled circle has a reported
- * download, a hollow one is either not offered or not stated. Tapping a row
- * opens its card below. One toggle fades every release that cannot be
- * downloaded; "Adjust more" holds the full availability filter, the
- * source-type shapes and a button per release for keyboard selection.
- * A filter fades the other rows in place rather than removing them, and
- * leaves the selected card where it is, so filtering never resizes the
- * figure or moves the page below it.
- *
- * Interactive contract: deterministic render, keyboard-accessible selection
- * with arrow keys between the release buttons, a polite live card, filter
- * and reset controls with a polite status that names each filter's result,
- * no auto-playing motion.
- */
 type GeneralistReleaseTimelineProps = {
   /** Initially selected release id. Default 'helix' (first chronologically). */
   defaultSelected?: string;
@@ -64,15 +48,13 @@ const WIDTH = CHART_VIEW_WIDTH;
 const NAME_X = 2;
 const AXIS_LEFT = 146;
 const AXIS_RIGHT = WIDTH - 10;
-/** Room above the first row for the two-line note. */
-const NOTE_BAND = 46;
+/** Room above the first row for the three availability marks. */
+const NOTE_BAND = 60;
 const ROWS_TOP = NOTE_BAND;
 const ROW_H = 22;
 /** Room below the last row for the tick marks and month labels. */
 const AXIS_BAND = 30;
 const NODE_SIZE = 3.5;
-/** A row the current filter leaves out keeps its place; its rule and mark drop to this strength. */
-const FAINT_ROW_OPACITY = 0.3;
 
 /** Time axis bounds (month precision), slightly padded past the data. */
 const AXIS_MIN = '2025-01';
@@ -95,37 +77,11 @@ function monthToX(index: number): number {
 const FILTERS: readonly { id: OpenFilter; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'open', label: 'Downloadable' },
-  { id: 'closed', label: 'Not downloadable' },
-  { id: 'undisclosed', label: 'Not disclosed' },
+  { id: 'closed', label: 'Restricted or planned' },
+  { id: 'undisclosed', label: 'Unverified' },
 ];
 
-/** Plain display glosses; canonical source records and the source table stay unchanged. */
-const RELEASE_DISPLAY_GLOSSES: Readonly<Partial<Record<string, { weightsNote: string; capability: string }>>> = {
-  'helix-2025': {
-    weightsNote: "The February 20, 2025 announcement identifies a downloadable picture-and-language model; it does not establish a download or license for Helix's trained movement controller.",
-    capability: "Figure reports two connected parts: S2 represents the task; S1 uses that information, images and robot measurements, including joint positions, to control wrists, fingers, torso and head and report task completion.",
-  },
-};
-
-/** The card's plain availability line, one per weight state. */
-const AVAILABILITY: Record<ReturnType<typeof releaseWeightState>, string> = {
-  open: 'Downloadable: yes',
-  closed: 'Downloadable: no, not offered',
-  undisclosed: 'Downloadable: not stated',
-};
-
-/**
- * What the filter status says after a filter change: the count the release
- * track prints, and the filter by its button label.
- */
-function filterStatus(filter: OpenFilter): string {
-  const total = GENERALIST_RELEASES.length;
-  if (filter === 'all') return `All ${total} shown`;
-  const label = FILTERS.find(({ id }) => id === filter)?.label ?? '';
-  return `${filterReleases(filter).length} of ${total} shown: ${label.toLowerCase()} only`;
-}
-
-const NOTE_LINES = ['Filled: you can download it.', 'Hollow: not offered, or not stated'] as const;
+const NOTE_LINES = ['Filled · downloadable', 'Slashed · restricted or planned', 'Hollow · unverified'] as const;
 
 const STAGE_LINK = 'underline-offset-2';
 const TABLE_HEADER_CELL = 'px-3 py-2 text-left font-sans text-sm font-medium text-text-dim';
@@ -190,59 +146,58 @@ export function GeneralistReleaseTimeline({
   className,
 }: GeneralistReleaseTimelineProps) {
   const uid = useId();
+  const hydrated = useHydrated();
   const descriptionId = `${uid}-description`;
   const tableCaptionId = `${uid}-table`;
   const [filter, setFilter] = useState<OpenFilter>('all');
   const [showSourceType, setShowSourceType] = useState(false);
   const [selectedId, setSelectedId] = useState(defaultSelected);
-  // Empty until the reader changes the filter, so a page load says nothing.
-  const [filterNote, setFilterNote] = useState('');
+  const [announcement, setAnnouncement] = useState('');
   const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  // The filter's releases: drawn in full and listed in the release track.
   const visible = filterReleases(filter);
-  const inFull = new Set(visible.map((r) => r.id));
   const total = GENERALIST_RELEASES.length;
   const selected: GeneralistRelease =
-    GENERALIST_RELEASES.find((r) => r.id === selectedId) ?? GENERALIST_RELEASES[0];
+    visible.find((r) => r.id === selectedId) ?? visible[0];
   const citationFor = useCitationLookup();
   const citation = citationFor(selected.citationId);
-  const displayGloss = RELEASE_DISPLAY_GLOSSES[selected.citationId];
-  const weightsNote = displayGloss?.weightsNote ?? selected.weightsNote;
-  const capability = displayGloss?.capability ?? selected.capability;
+  const access = selected.accessCitationId && citationFor(selected.accessCitationId);
   const downloadableOnly = filter === 'open';
 
-  const rowsBottom = ROWS_TOP + total * ROW_H;
+  const rowsBottom = ROWS_TOP + visible.length * ROW_H;
   const height = rowsBottom + AXIS_BAND;
   const rowY = (i: number) => f(ROWS_TOP + i * ROW_H + ROW_H / 2);
 
   // The note names the fill rule and points at the first row's mark.
-  const firstX = monthToX(monthIndex(GENERALIST_RELEASES[0].released));
+  const firstX = monthToX(monthIndex(visible[0].released));
   const noteX = Math.min(Math.max(firstX, 118), WIDTH - 118);
 
-  const shownClause =
-    visible.length === total
-      ? `${total} of ${total} selected generalist policy records are shown`
-      : `${total} of ${total} selected generalist policy records are shown, ${visible.length} in full and the other ${total - visible.length} faint`;
+  function chooseRelease(release: GeneralistRelease) {
+    setSelectedId(release.id);
+    setAnnouncement(`${release.name}. Checkpoint ${releaseWeightLabel(release)}. ${release.weightsNote ?? release.capability}`);
+  }
 
   function select(index: number) {
     const clamped = Math.min(visible.length - 1, Math.max(0, index));
-    setSelectedId(visible[clamped].id);
+    chooseRelease(visible[clamped]);
     buttonRefs.current[clamped]?.focus();
   }
 
-  // A filter fades rows and keeps the selected card, so the polite card says
-  // nothing; the status is the only thing a screen reader hears from it.
   function chooseFilter(next: OpenFilter) {
     if (next === filter) return;
+    const matches = filterReleases(next);
+    const nextSelection = matches.find((r) => r.id === selected.id) ?? matches[0];
     setFilter(next);
-    setFilterNote(filterStatus(next));
+    setSelectedId(nextSelection.id);
+    setAnnouncement(`${matches.length} of ${total} shown. ${nextSelection.name} selected. Checkpoint ${releaseWeightLabel(nextSelection)}.`);
   }
 
   function reset() {
-    chooseFilter('all');
+    const initial = GENERALIST_RELEASES.find((r) => r.id === defaultSelected) ?? GENERALIST_RELEASES[0];
+    setFilter('all');
     setShowSourceType(false);
-    setSelectedId(defaultSelected);
+    setSelectedId(initial.id);
+    setAnnouncement(`All ${total} shown. ${initial.name} selected. Checkpoint ${releaseWeightLabel(initial)}.`);
   }
 
   return (
@@ -251,30 +206,34 @@ export function GeneralistReleaseTimeline({
       data-source-selected={selected.id}
       className={className}
       kicker="Generalist policies"
-      heading="Seventeen robot brains since 2025; four you can download"
-      controls={
+      heading="Which robot policies have downloadable weights?"
+      controls={hydrated ? (
         <>
           <button
             data-brand-control-id="control:selection"
             data-testid="generalist-downloadable-only"
             type="button"
             aria-pressed={downloadableOnly}
+            aria-controls={`${uid}-detail`}
             onClick={() => chooseFilter(downloadableOnly ? 'all' : 'open')}
             className={INSTRUMENT_TOGGLE_CLASS}
           >
             Downloadable only
           </button>
+          <span aria-hidden="true" className="font-sans text-sm text-text-dim">
+            {visible.length} of {total} shown
+          </span>
           <span
             role="status"
             data-testid="generalist-filter-status"
             data-pagefind-ignore
             className="sr-only"
           >
-            {filterNote}
+            {announcement}
           </span>
         </>
-      }
-      adjust={
+      ) : <span className="font-sans text-sm text-text-dim">All {total} records and their sources are in How this was made.</span>}
+      adjust={hydrated && (
         <>
           <div
             role="group"
@@ -333,6 +292,7 @@ export function GeneralistReleaseTimeline({
                 data-provenance={r.provenance}
                 aria-label={r.name}
                 aria-pressed={r.id === selected.id}
+                aria-controls={`${uid}-detail`}
                 onClick={() => select(i)}
                 onKeyDown={(e) => {
                   if (e.key === 'ArrowRight') {
@@ -341,6 +301,9 @@ export function GeneralistReleaseTimeline({
                   } else if (e.key === 'ArrowLeft') {
                     e.preventDefault();
                     select(i - 1);
+                  } else if (e.key === 'Home' || e.key === 'End') {
+                    e.preventDefault();
+                    select(e.key === 'Home' ? 0 : visible.length - 1);
                   }
                 }}
                 className={INSTRUMENT_TOGGLE_CLASS}
@@ -348,21 +311,18 @@ export function GeneralistReleaseTimeline({
                 {r.name}
               </button>
             ))}
-            <span className="ml-1 font-sans text-[13px] text-text-dim">
-              {`${visible.length} of ${GENERALIST_RELEASES.length} shown`}
-            </span>
           </div>
           <div>
             <InstrumentReset onClick={reset} />
           </div>
         </>
-      }
+      )}
       stage={
         <FigureStage
           footer={
             <div
               data-testid="release-detail"
-              aria-live="polite"
+              id={`${uid}-detail`}
               className="basis-full font-sans text-[13px]"
             >
               <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
@@ -371,15 +331,15 @@ export function GeneralistReleaseTimeline({
                 <span className="text-text-dim">{selected.dateLabel}</span>
               </div>
               <div data-testid="release-availability" className="mt-1 text-text">
-                {AVAILABILITY[releaseWeightState(selected)]}
+                Trained checkpoint · {releaseWeightLabel(selected)}
               </div>
-              {weightsNote && (
+              {selected.weightsNote && (
                 <p className="mt-1 max-w-[65ch] leading-relaxed text-text-dim">
-                  {weightsNote}
+                  {selected.weightsNote}
                 </p>
               )}
               <p className="mt-1.5 max-w-[65ch] leading-relaxed text-text">
-                {capability}
+                {selected.capability}
               </p>
               {selected.context && (
                 <p className="mt-1.5 text-text-dim">
@@ -403,11 +363,18 @@ export function GeneralistReleaseTimeline({
                     rel="noopener"
                     className={STAGE_LINK}
                   >
-                    Source: {citation.label}
+                    {citation.title}
                   </a>
                   {isVendorReported(selected) && (
                     <span className="text-text-dim"> (the maker&apos;s own report)</span>
                   )}
+                </div>
+              )}
+              {access && (
+                <div className="mt-1.5">
+                  <a data-brand-control-id="control:link-focus" href={access.url} className={STAGE_LINK}>
+                    {selected.openWeights ? 'Find the weights' : 'Check access'} · {access.title}
+                  </a>
                 </div>
               )}
             </div>
@@ -415,7 +382,7 @@ export function GeneralistReleaseTimeline({
         >
           <PlotStage
             viewBox={`0 0 ${WIDTH} ${height}`}
-            aria-label={`Selected generalist robot policy records. One row per release at its release month. Filled circles have a reported download of the trained model; hollow circles are either not offered or not disclosed. Currently showing ${visible.length} of ${GENERALIST_RELEASES.length} releases.`}
+            aria-label={`Policies by source month. Filled marks have a downloadable checkpoint, slashed marks have restricted or planned access, and hollow marks have unverified access. Showing ${visible.length} of ${total} records.`}
             aria-describedby={descriptionId}
           >
             {AXIS_TICKS.map((tick) => {
@@ -443,20 +410,19 @@ export function GeneralistReleaseTimeline({
                 </g>
               );
             })}
-            {GENERALIST_RELEASES.map((r, i) => {
+            {visible.map((r, i) => {
               const cy = rowY(i);
               const x = monthToX(monthIndex(r.released));
               const isSelected = r.id === selected.id;
-              const faint = !inFull.has(r.id);
               return (
                 <g
                   key={r.id}
                   data-release={r.id}
                   data-series={r.id}
                   data-filled={r.openWeights ? '' : undefined}
-                  data-faint={faint ? '' : undefined}
-                  className="cursor-pointer"
-                  onClick={() => setSelectedId(r.id)}
+                  data-status={releaseWeightState(r)}
+                  className={hydrated ? 'cursor-pointer' : undefined}
+                  onClick={hydrated ? () => chooseRelease(r) : undefined}
                 >
                   <rect
                     x={0}
@@ -465,9 +431,7 @@ export function GeneralistReleaseTimeline({
                     height={ROW_H}
                     fill="transparent"
                   />
-                  {/* Only the rule and the mark fade: the name keeps its tone so
-                      it still reads at text contrast in every filter state. */}
-                  <g data-row-mark="" opacity={faint ? FAINT_ROW_OPACITY : undefined}>
+                  <g data-row-mark="">
                     <line
                       x1={AXIS_LEFT}
                       x2={AXIS_RIGHT}
@@ -484,6 +448,9 @@ export function GeneralistReleaseTimeline({
                       size={NODE_SIZE}
                       open={r.openWeights}
                     />
+                    {r.openWeights === false && (
+                      <path d={`M${x - NODE_SIZE} ${cy + NODE_SIZE} l${2 * NODE_SIZE} ${-2 * NODE_SIZE}`} stroke={roleColour('measurement')} strokeWidth={1.4} />
+                    )}
                   </g>
                   <text
                     data-series-label-for={r.id}
@@ -505,47 +472,53 @@ export function GeneralistReleaseTimeline({
               anchor="middle"
               lines={NOTE_LINES}
               target={[firstX, f(rowY(0) - NODE_SIZE - 1.5)]}
-              from={[firstX, 38]}
+              from={[firstX, 50]}
             />
           </PlotStage>
         </FigureStage>
       }
-      caption="General-purpose robot brains arrived quickly from early 2025, but most makers don't offer the trained model or haven't said."
+      caption="The marks sit at the month of the paper or announcement. A checkpoint can arrive months later."
       method={
         <>
           <div>
-            Filled means the maker reports a downloadable trained model; hollow means not offered or
-            not disclosed, which does not prove closed licensing. The {GENERALIST_RELEASES.length}{' '}
-            records are an authored selection at each primary source&apos;s month, and blog or press
-            entries are vendor-reported.
+            A checkpoint contains trained model weights. A publisher can distribute weights under access conditions.
+            Restricted or planned means the publisher specifies a partner program, preview or future release.
+            Unverified means the sources leave a public download unresolved. Source shapes identify publication formats.
           </div>
           <TableScroll labelledBy={tableCaptionId} className="pt-1">
             <table className="w-full min-w-[560px] border-collapse text-left font-sans text-sm text-text">
               <caption id={tableCaptionId} className="text-left text-text-dim">
-                The {GENERALIST_RELEASES.length} records with maker, month, download status and
-                source type.
+                All {total} records, with the publication and evidence for access.
               </caption>
               <thead>
                 <tr className="border-b border-border-strong">
                   <th scope="col" className={TABLE_HEADER_CELL}>Model</th>
-                  <th scope="col" className={TABLE_HEADER_CELL}>Maker</th>
-                  <th scope="col" className={TABLE_HEADER_CELL}>Month</th>
-                  <th scope="col" className={TABLE_HEADER_CELL}>Weights</th>
-                  <th scope="col" className={TABLE_HEADER_CELL}>Source type</th>
+                  <th scope="col" className={TABLE_HEADER_CELL}>Source month and claim</th>
+                  <th scope="col" className={TABLE_HEADER_CELL}>Checkpoint access</th>
                 </tr>
               </thead>
               <tbody>
-                {GENERALIST_RELEASES.map((r) => (
+                {GENERALIST_RELEASES.map((r) => {
+                  const publication = citationFor(r.citationId);
+                  const evidence = r.accessCitationId && citationFor(r.accessCitationId);
+                  return (
                   <tr key={r.id} data-testid={`release-row-${r.id}`}>
                     <th scope="row" className={cx(TABLE_CELL, 'font-medium whitespace-nowrap')}>
                       {r.name}
+                      <div className="font-normal text-text-dim">{r.org}</div>
                     </th>
-                    <td className={TABLE_CELL}>{r.org}</td>
-                    <td className={cx(TABLE_CELL, 'whitespace-nowrap')}>{r.dateLabel}</td>
-                    <td className={TABLE_CELL}>{releaseWeightLabel(r)}</td>
-                    <td className={cx(TABLE_CELL, 'text-text-dim')}>{provenanceLabel(r.provenance)}</td>
+                    <td className={TABLE_CELL}>
+                      {publication && <a data-brand-control-id="control:link-focus" href={publication.url}>{r.dateLabel} · {provenanceLabel(r.provenance)}</a>}
+                      <div>{r.capability}</div>
+                    </td>
+                    <td className={TABLE_CELL}>
+                      <strong>{releaseWeightLabel(r)}</strong>
+                      {r.weightsNote && <div>{r.weightsNote}</div>}
+                      {evidence && <a data-brand-control-id="control:link-focus" href={evidence.url}>{evidence.title}</a>}
+                    </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </TableScroll>
@@ -553,18 +526,18 @@ export function GeneralistReleaseTimeline({
             id={descriptionId}
             form="state"
             summary="Current generalist release"
-            description={`${shownClause}; selected is ${selected.name} from ${selected.org} (${releaseWeightLabel(selected)}, ${provenanceLabel(selected.provenance)}). Filled nodes have a reported download; hollow, dim nodes include unavailable and not-disclosed records, and dim nodes do not establish closed licensing.`}
+            description={`${visible.length} of ${total} records are shown by source month. Currently selected is ${selected.name} from ${selected.org}. Its checkpoint is ${releaseWeightLabel(selected)}. The source format is ${provenanceLabel(selected.provenance)}.`}
             states={[
               { label: 'selected', value: selected.name },
               { label: 'org', value: selected.org },
               { label: 'released', value: selected.dateLabel },
               { label: 'weights', value: releaseWeightLabel(selected) },
-              { label: 'in full', value: `${visible.length} of ${GENERALIST_RELEASES.length}` },
+              { label: 'shown', value: `${visible.length} of ${total}` },
             ]}
           />
         </>
       }
-      source={`Authored selection of ${GENERALIST_RELEASES.length} records; dates and download status follow each record's primary source.`}
+      source="Publisher announcements, model cards and release notes checked 4 December 2026."
     />
   );
 }
