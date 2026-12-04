@@ -26,6 +26,14 @@ test('a finite squeeze can drop a load even inside the cones', async ({ page }) 
   await squeeze.press('Home');
   await expect(reading).toContainText('Each can supply 0.00 N');
   await expect(squeeze).toBeFocused();
+
+  // At this setting, rounding both forces to hundredths would hide the overload.
+  await button('Step 5').press('Enter');
+  await button('Rubber').press('Enter');
+  for (let i = 0; i < 3; i++) await squeeze.press('ArrowLeft');
+  for (let i = 0; i < 22; i++) await tilt.press('ArrowRight');
+  await expect(reading).toContainText('Slips. The lower finger needs 2.0020 N');
+  await expect(reading).toContainText('Each can supply 2.0000 N');
 });
 
 test('the reader keeps the chosen surface and can find a marginal lift', async ({ page }) => {
