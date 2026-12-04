@@ -19,6 +19,13 @@ test('the news leads to the measurements, and the reader can change which one th
   await expect(table.getByRole('row', { name: 'Junction motion error 4.2 mm 5.0 mm' })).toBeVisible();
   await expect(table.getByRole('row', { name: 'Force correlation 0.36 0.62' })).toBeVisible();
   expect(await table.locator('..').evaluate(region => region.scrollWidth <= region.clientWidth + 1)).toBe(true);
+  const numericCells = table.locator('tbody td:not(:first-child)');
+  const lineCounts = await numericCells.evaluateAll(cells => cells.map(cell => {
+    const range = document.createRange();
+    range.selectNodeContents(cell);
+    return new Set(Array.from(range.getClientRects(), rect => Math.round(rect.top))).size;
+  }));
+  expect(lineCounts).toEqual([1, 1, 1, 1, 1, 1]);
 
   const question = page.locator('[data-self-check]');
   await question.getByRole('radio', { name: /force error fell/ }).press('Space');
