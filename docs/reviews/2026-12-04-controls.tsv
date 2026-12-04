@@ -705,20 +705,27 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /how-robots-work/#mug	mug	Step 5	Cubes	"Right. Cubes. To ask ""is this spot taken?"", the robot looks up one box: full or empty. Dots leave gaps, a skin means searching through its triangles, and blobs have no hard edge."
 /how-robots-work/#mug	mug	Step 5	Skin	"Not quite. Cubes. To ask ""is this spot taken?"", the robot looks up one box: full or empty. Dots leave gaps, a skin means searching through its triangles, and blobs have no hard edge."
 /how-robots-work/#mug	mug	Step 5	Blobs	"Not quite. Cubes. To ask ""is this spot taken?"", the robot looks up one box: full or empty. Dots leave gaps, a skin means searching through its triangles, and blobs have no hard edge."
-/how-robots-work/#whereami	whereami	Step 1	open	It drives by counting wheel turns. Each turn adds a little error, so its guess slips further off and its cloud of doubt grows.
-/how-robots-work/#whereami	whereami	Step 1	Move	Driven 2.0 meters by counting wheel turns. Every turn adds a little error, so the cloud keeps growing.
+/how-robots-work/#whereami	whereami	Step 1	open	It drives by counting wheel turns. The cloud grows with distance because the wheels can slip in either direction.
+/how-robots-work/#whereami	whereami	Step 1	Move 1	The wheels report 2.0 m travelled. The guess is 22.7 cm from the simulated rover.
+/how-robots-work/#whereami	whereami	Step 1	Move 2	The wheels report 2.5 m travelled. The guess is 18.6 cm from the simulated rover.
+/how-robots-work/#whereami	whereami	Step 1	Move 3	The wheels report 3.0 m travelled. The guess is 7.5 cm from the simulated rover.
+/how-robots-work/#whereami	whereami	Step 1	Move 4	The wheels report 3.5 m travelled. The guess is 34.4 cm from the simulated rover.
+/how-robots-work/#whereami	whereami	Step 1	Start again	Back at the start. The guess and simulated rover coincide. The starting spread is 3 cm in each direction.
 /how-robots-work/#whereami	whereami	Step 2	open	Now its camera spots a landmark: a sign it already knows, at a known place on its map.
-/how-robots-work/#whereami	whereami	Step 2	Move	Driven 2.0 meters by counting wheel turns. Every turn adds a little error, so the cloud keeps growing.
-/how-robots-work/#whereami	whereami	Step 2	Look	Its guess moved 91% of the way to where the landmark says it is. The cloud is now 8 times smaller.
-/how-robots-work/#whereami	whereami	Step 2	It grows	Not quite. It shrinks sharply. Seeing a landmark it knows tells the robot roughly where it must be, which rules out most of the cloud.
-/how-robots-work/#whereami	whereami	Step 2	It stays the same	Not quite. It shrinks sharply. Seeing a landmark it knows tells the robot roughly where it must be, which rules out most of the cloud.
-/how-robots-work/#whereami	whereami	Step 2	It shrinks	Right. It shrinks sharply. Seeing a landmark it knows tells the robot roughly where it must be, which rules out most of the cloud.
+/how-robots-work/#whereami	whereami	Step 2	It grows	Not quite. The new reading narrows the cloud. Press Look twice more without moving and compare the estimated area with the distance to the faint rover.
+/how-robots-work/#whereami	whereami	Step 2	It stays the same	Not quite. The new reading narrows the cloud. Press Look twice more without moving and compare the estimated area with the distance to the faint rover.
+/how-robots-work/#whereami	whereami	Step 2	It shrinks	Right. The new reading narrows the cloud. Press Look twice more without moving and compare the estimated area with the distance to the faint rover.
+/how-robots-work/#whereami	whereami	Step 2	First sighting after answering	The cloud covers 6% of its previous area. The guess was 32.7 cm from the simulated rover before this reading and 5.3 cm after.
+/how-robots-work/#whereami	whereami	Step 2	Look without moving (second sighting)	The cloud covers 52% of its previous area. The guess was 5.3 cm from the simulated rover before this reading and 5.0 cm after.
+/how-robots-work/#whereami	whereami	Step 2	Look without moving (third sighting)	The cloud covers 67% of its previous area. The guess was 5.0 cm from the simulated rover before this reading and 5.5 cm after.
+/how-robots-work/#whereami	whereami	Step 2	Move after first sighting	The wheels report 2.0 m travelled. The guess is 8.1 cm from the simulated rover.
+/how-robots-work/#whereami	whereami	Step 2	Look after intervening move	The cloud covers 13% of its previous area. The guess was 8.1 cm from the simulated rover before this reading and 8.1 cm after.
 /how-robots-work/#whereami	whereami	Step 3	open	A poorer camera shrinks the cloud less. The robot blends its own guess with the landmark's, trusting whichever has less doubt.
-/how-robots-work/#whereami	whereami	Step 3	Good	Good sensor: its guess moved 97% of the way to where the landmark says it is. The cloud is now 18 times smaller.
-/how-robots-work/#whereami	whereami	Step 3	Poor	Poor sensor: its guess moved 42% of the way to where the landmark says it is. The cloud is now 1.7 times smaller.
-/how-robots-work/#whereami	whereami	Step 4	open	This blending is a Kalman filter. Spacecraft, drones and many robots use one to keep track of where they are.
-/how-robots-work/#whereami	whereami	Step 4	Move	Driven 2.5 meters by counting wheel turns. Every turn adds a little error, so the cloud keeps growing.A phone's GPS alone is typically within 4.9 meters under open sky, and worse near buildings and trees.
-/how-robots-work/#whereami	whereami	Step 4	Look	Its guess moved 94% of the way to where the landmark says it is. The cloud is now 13 times smaller.A phone's GPS alone is typically within 4.9 meters under open sky, and worse near buildings and trees.
+/how-robots-work/#whereami	whereami	Step 3	Good	Good sensor. The cloud covers 6% of its previous area. The guess was 32.7 cm from the simulated rover before this reading and 5.3 cm after.
+/how-robots-work/#whereami	whereami	Step 3	Poor	Poor sensor. The cloud covers 57% of its previous area. The guess was 32.7 cm from the simulated rover before this reading and 20.2 cm after.
+/how-robots-work/#whereami	whereami	Step 4	open	This Kalman filter gets a fresh reading each time you look. Compare its shrinking cloud with the distance between the guess and the rover.
+/how-robots-work/#whereami	whereami	Step 4	Move	The wheels report 2.5 m travelled. The guess is 12.4 cm from the simulated rover.
+/how-robots-work/#whereami	whereami	Step 4	Look	The cloud covers 8% of its previous area. The guess was 12.4 cm from the simulated rover before this reading and 8.3 cm after.
 /how-robots-work/#puppeteer	puppeteer	Step 1	open	A person moves a copy of the arm, and the robot copies every move. Drag the copy's hand: put the block on the circle.
 /how-robots-work/#puppeteer	puppeteer	Step 2	open	While it records, the robot saves what its camera sees and where every joint is, 30 times a second. Each save is one example.
 /how-robots-work/#puppeteer	puppeteer	Step 2	Record again	Recorded 184 examples, 30 a second. Each dot is one: a camera picture plus the position of all six joints.
