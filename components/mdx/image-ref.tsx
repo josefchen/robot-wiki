@@ -56,6 +56,7 @@ export function ImageRef({ id }: { id: string }) {
       width={image.width}
       height={image.height}
       cropFocus={TOP_CROPPED.has(image.id) ? 'top' : 'center'}
+      pairedPaperPanels={image.id === 'cube-stack-replay-2026'}
       credit={{
         kind: creditNoun(image),
         creator: image.creator,

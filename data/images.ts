@@ -46,7 +46,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/cube-stack-replay-2026.png',
     alt: 'The virtual and real arms start with a cube beside a stack. After the same commands the virtual cube rests on the stack. The real cube lies on the mat.',
-    caption: 'The first pair shows the matched starting positions. On the right the simulated cube stays on the stack, while the physical cube has dropped onto the red mat.',
+    caption: 'The first pair shows the matched starting positions. In the second pair the simulated cube stays on the stack, while the physical cube has dropped onto the red mat.',
     sourceName: 'arXiv',
     sourceUrl: 'https://arxiv.org/html/2612.01738v1#S3.F1',
     creator: 'Shanshan Wang and colleagues',

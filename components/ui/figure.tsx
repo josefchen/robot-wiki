@@ -53,6 +53,8 @@ type FigureProps = {
    * subject's head sits in the top half, which a centred crop would cut.
    */
   cropFocus?: 'center' | 'top';
+  /** Use when the left and right halves are complete panel groups that can be read in two rows. */
+  pairedPaperPanels?: boolean;
   className?: string;
 };
 
@@ -176,6 +178,7 @@ export function Figure({
   width,
   height,
   cropFocus = 'center',
+  pairedPaperPanels = false,
   className,
 }: FigureProps) {
   if (figureKind === 'original-schematic') {
@@ -186,6 +189,7 @@ export function Figure({
   const mark = figureKind === 'official-mark';
   const photo = figureKind === 'photograph';
   const paper = figureKind === 'paper-figure';
+  const stackPairs = paper && pairedPaperPanels;
   // A multi-panel paper figure at least twice as wide as it is tall takes the
   // full measure, so its panels and labels stay legible; any other paper
   // figure takes the photograph width.
@@ -204,6 +208,7 @@ export function Figure({
         photo && 'h-full w-full rounded-md border border-border object-cover',
         photo && cropFocus === 'top' && 'object-top',
         paper && 'h-auto w-full border border-border bg-white',
+        stackPairs && 'max-sm:w-[200%] max-sm:max-w-none',
       )}
     />
   );
@@ -223,8 +228,20 @@ export function Figure({
       )}
     >
       {paper ? (
-        <span data-paper-figure-frame="" className="block w-full">
+        <span data-paper-figure-frame="" className={cx('block w-full', stackPairs && 'overflow-hidden')}>
           {image}
+          {stackPairs && (
+            <img
+              src={src}
+              alt=""
+              aria-hidden="true"
+              width={width}
+              height={height}
+              loading="lazy"
+              decoding="async"
+              className="mt-2 block h-auto w-[200%] max-w-none -translate-x-1/2 sm:hidden"
+            />
+          )}
         </span>
       ) : mark ? (
         // A company mark is drawn plate-less in the one secondary ink, sized

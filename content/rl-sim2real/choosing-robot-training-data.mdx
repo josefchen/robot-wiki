@@ -67,7 +67,7 @@ The paper also reports a **ten-label** experiment. There the researchers used te
 
 Now the arm sees the cube through its cameras and chooses actions as it moves. Each row uses the same type of <Term id="policy">policy</Term> and training budget. The full-data row uses every simulated stack. Each other policy learns from 600. Coverage alone aims to preserve the original mix of views and movements. The last row gives more weight to movements likely to work on the real arm. The table converts the authors' hardware percentages to completed stacks out of 30 attempts per policy <Cite id="cast-curation-2026" /> <Cite id="diffusion-policy-2023" />.
 
-| Training examples | Real stacks out of 30 |
+| Training examples | Real stacks (of 30) |
 | --- | ---: |
 | All 1,200 | 7 |
 | Random half | 8 |
@@ -75,7 +75,9 @@ Now the arm sees the cube through its cameras and chooses actions as it moves. E
 | Coverage alone | 16 |
 | Replay scores and coverage | 21 |
 
-Combining the two criteria yielded **13 more completed stacks** than choosing the same number of demonstrations at random. Keeping only the highest replay scores gave up eight of those completions. These are observed counts on the tested setup. The team varied the initial object placements more broadly in its target simulator than on the real table. To predict performance with a new physical starting position, set it aside during selection and test both policies there. [Hardware results and comparison conditions](https://arxiv.org/html/2612.01738v1#S5.T4)
+The policy trained using both criteria finished **13 more stacks than the random baseline** and eight more than the policy trained on replay scores alone. [Hardware policy results](https://arxiv.org/html/2612.01738v1#S5.T4)
+
+The team varied the initial object placements more broadly in its target simulator than on the real table. To predict performance with a new physical starting position, set it aside during selection and test both policies there. [Comparison conditions](https://arxiv.org/html/2612.01738v1#S5.SS1.SSS6)
 
 <SelfCheck
   prompt="You need a success rate for the policy trained on the selected half. Which result answers that question?"
@@ -96,7 +98,9 @@ The evidence available to a lab determines which question it can ask. With a few
 
 ## Follow a box through a simulated home
 
-RoboHome starts from real floor plans. The research team gave its scene generator 20 plans and three attempts per plan. It saved 55 furnished simulated homes in 60 attempts. The group released the scene-building code on December 1. The repository includes five example floor plans. Running a furnished scene requires a separate furniture library <Cite id="robohome-2026" />. [Scene-generation results](https://arxiv.org/html/2611.37700v1#S6.T3) · [Release contents](https://github.com/Roboparty/RoboHome/blob/1e58741abbab8d3a298e3cbd9d9fc55a17217680/README.md#code)
+RoboHome starts from real floor plans. The research team gave its scene generator 20 plans and three attempts per plan. It saved 55 furnished simulated homes in 60 attempts. In the project’s comparison, move the divider across the dining table. You can see the space reserved for the furniture and then the furniture that occupies it. [Compare the two views of the same home](https://roboparty.github.io/RoboHome/#compare-slider)
+
+The group released the scene-building code on December 1. The repository includes five example floor plans. Recreating a furnished scene requires a separate furniture library <Cite id="robohome-2026" />. [Scene-generation results](https://arxiv.org/html/2611.37700v1#S6.T3) · [Release contents](https://github.com/Roboparty/RoboHome/blob/1e58741abbab8d3a298e3cbd9d9fc55a17217680/README.md#code)
 
 For box carrying, the program that *generated demonstrations* passed the simulator's checks on 86% of held-out starts. The researchers then trained each of three policies on 50 accepted examples. On 20 fresh simulated starts, ACT carried the box successfully once, π0.5 four times and GR00T N1.7 seven times. The 86% answers how reliably the program supplied a usable example. The seven completions answer how often the best of these learned policies finished the job in simulation <Cite id="robohome-2026" />. [Compare generation and policy success](https://arxiv.org/html/2611.37700v1#S6.T6)
 
