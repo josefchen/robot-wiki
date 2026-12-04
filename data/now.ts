@@ -871,12 +871,12 @@ export const DEVELOPMENTS: readonly Development[] = [
   {
     id: 'sunrise-series-a',
     date: '2026-12-01',
-    area: 'money',
-    what: 'Sunrise Robotics raised $40 million for industrial robot cells trained on virtual workstations.',
-    means: 'Lead investor Atomico reports that one cell handles more than 1,000 parts a day and that cells had run in customer production for 18 months',
+    area: 'deployments',
+    what: 'Sunrise Robotics says one of its factory robot cells handles more than 1,000 parts a day.',
+    means: 'Its cells had run in customer production for 18 months when the company announced its $40 million Series A',
     doesNotMean: 'Uptime and cost per accepted part would require operating hours, stops and rejects',
-    sourceUrl: 'https://atomico.com/insights/our-investment-in-sunrise-robotics-building-intelligent-robots-for-the-factory-floor',
-    sourceTitle: 'Our investment in Sunrise Robotics (Atomico, 1 Dec 2026)',
+    sourceUrl: 'https://www.heliad.com/highlights/sunrise-robotics-raises-40-million-series-a-led-by-atomico-to-put-intelligent-robots-to-work-on-factory-floors-across-europe',
+    sourceTitle: 'Sunrise Robotics reports factory operations and Series A (company announcement via Heliad, 1 Dec 2026)',
     sourceType: 'primary',
     wording: 'a single cell handling more than 1,000 parts a day',
     alsoCited: [{
