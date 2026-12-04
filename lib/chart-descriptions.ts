@@ -249,8 +249,8 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'GraspWrenchLabObject',
     file: 'components/interactive/grasp-wrench-lab.tsx',
     route: '/classical/grasp-planning/',
-    quantityNames: ['contacts', 'cones'],
-    text: '3 frictional contacts on the unit square at mu 0.70 open inward cones of half-angle 35.0 degrees; each contact can push along its cone but cannot pull.',
+    quantityNames: ['contacts', 'pulls'],
+    text: '3 contacts on the square at friction coefficient 0.70 have a cone half-angle of 35.0 degrees. The fingers can balance 8 of 8 centered pulls.',
   },
   {
     component: 'GraspWrenchLabWrench',

@@ -130,7 +130,7 @@ describe('state-form chart descriptions', () => {
       'aria-live',
       'polite',
     );
-    fireEvent.change(screen.getByRole('slider', { name: /friction coefficient mu/i }), {
+    fireEvent.change(screen.getByRole('slider', { name: 'Surface friction coefficient' }), {
       target: { value: '0.20' },
     });
     const moved = container.querySelector('[data-chart-description]')?.textContent ?? '';

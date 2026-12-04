@@ -92,9 +92,8 @@ export function SafetyFilterFence({ className }: { className?: string }) {
     return () => cancelAnimationFrame(frame);
   }, [running]);
 
-  const valueText = `${percent}% along the stroke: ${
-    phase === 'inside' ? 'the policy aims inside the fence, and the pen is held at its edge' : 'the policy aims outside the fence, and the pen follows it exactly'
-  }`;
+  const readout = readoutFor(t);
+  const valueText = `${percent}% along the stroke. ${readout}`;
 
   return (
     <InstrumentFigure
@@ -167,7 +166,7 @@ export function SafetyFilterFence({ className }: { className?: string }) {
       stage={
         <AnatomyStage
           viewWidth={WIDTH}
-          readout={readoutFor(t)}
+          readout={readout}
           status="Schematic. Faint: proposed. Dark: drawn."
           data-testid="fence-stage-frame"
         >

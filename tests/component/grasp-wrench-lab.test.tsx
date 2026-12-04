@@ -252,6 +252,9 @@ describe('GraspWrenchLab main view', () => {
     fireEvent.change(surface, { target: { value: '0' } });
     expect(surface).toHaveAttribute('aria-valuetext', '0, frictionless');
     expect(container.querySelectorAll('[data-part="cone"] > path')).toHaveLength(4);
+    for (const s of [0.125, 0.375, 0.625, 0.875]) {
+      expect(wedgeOf(contactGeometry(s), 0)[1]).toEqual(toWorld(0, 0));
+    }
     const vertices = container.querySelector('[data-wrench="hull"] polygon')?.getAttribute('points')?.split(' ');
     expect(new Set(vertices).size).toBe(4);
     expect(container.querySelector('[data-readout]')).toHaveTextContent('All eight centered pulls hold. A pure twist can still turn the block.');

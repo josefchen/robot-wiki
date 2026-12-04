@@ -168,7 +168,7 @@ export function wedgeOf(geom: ContactGeometry, mu: number): Plane[] {
   if (mu === 0) {
     return [
       toWorld(geom.point.x, geom.point.y),
-      toWorld(geom.point.x + WEDGE_LEN * geom.normal.x, geom.point.y + WEDGE_LEN * geom.normal.y),
+      toWorld(geom.point.x + geom.normal.x, geom.point.y + geom.normal.y),
     ];
   }
   const half = Math.atan(mu);
@@ -440,6 +440,7 @@ export function sceneOf({ contacts, mu, held }: TableState): Part[] {
     wedges.push({ kind: 'solid', group: 'block', paths: plate, tone: 'mid', crease: 'none', inner: `<path class="iso-shade" data-shade="1" d="${onTop(pts, BLOCK_TOP + WEDGE_T, P, true)}"/>` });
   }
   put({ kind: 'wedges', group: 'block', parts: wedges });
+  put({ kind: 'dots', group: 'block', points: [at([0, 0, BLOCK_TOP + WEDGE_T])], size: 1.9, tone: 'hi' });
 
   for (const i of order) if (toward(geoms[i])) put(fingerOf(i));
   for (const k of frontOfBlock) put(stationParts(k));

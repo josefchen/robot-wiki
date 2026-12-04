@@ -144,7 +144,7 @@ describe('SafetyFilterFence', () => {
     const slider = screen.getByRole('slider', { name: /along the stroke/i });
     expect(slider).toHaveValue(String(STILL_PERCENT));
     fireEvent.change(slider, { target: { value: '5' } });
-    expect(slider).toHaveAttribute('aria-valuetext', '5% along the stroke: the policy aims outside the fence, and the pen follows it exactly');
+    expect(slider).toHaveAttribute('aria-valuetext', '5% along the stroke. Aim outside · pen follows exactly');
     const drawing = screen.getByTestId('fence-drawing');
     expect(drawing).toHaveAttribute('data-phase', 'before');
     expect(drawing.getAttribute('data-pen')).toBe(drawing.getAttribute('data-aim'));

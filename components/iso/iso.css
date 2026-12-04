@@ -122,6 +122,14 @@
   flex-basis: 100%;
   margin-inline-start: 0;
 }
+[data-figure-frame='grasp-wrench-lab'] [data-part='cone'] > .iso-line { stroke-width: 1.25; }
+[data-figure-frame='grasp-wrench-lab'] [data-anatomy-hint] { font-size: 0.8125rem; }
+[data-figure-frame='grasp-wrench-lab'] [data-figure-readout] {
+  flex-basis: 100%;
+  margin-inline-start: 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
 /*
  * On a phone the whole machine stays in view. The svg is exactly as wide as
  * its stage and its viewBox meets it, so no part is ever cut at the edge.

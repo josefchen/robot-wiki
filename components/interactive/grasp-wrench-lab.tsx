@@ -37,6 +37,7 @@ import {
   modelPointAt,
   needleDegrees,
   needlePath,
+  pullDirection,
   sceneOf,
   shiftBy,
   type Group,
@@ -272,6 +273,8 @@ export function GraspWrenchLab({ className }: { className?: string }) {
   const note = noteText(closed, slipping);
   // At rest the carriage stands at the first station whose pull slips, or at a clear station facing the viewer.
   const restStation = restStationFor(contacts, resisted);
+  const restCarriage = useMemo(() => carriageSvg(stationAngle(restStation)), [restStation]);
+  const restInFront = carriageInFront(pullDirection(restStation));
 
   const blockRef = useRef<SVGGElement>(null);
   const backRef = useRef<SVGGElement>(null);
@@ -495,8 +498,11 @@ export function GraspWrenchLab({ className }: { className?: string }) {
           }
           const slot = run.parts[0];
           if (slot.kind !== 'slot') return null;
-          if (slot.name === 'carriage-back') return <g key="carriage-back" ref={backRef} />;
-          if (slot.name === 'carriage-front') return <g key="carriage-front" ref={frontRef} />;
+          if (slot.name === 'carriage-back' || slot.name === 'carriage-front') {
+            const front = slot.name === 'carriage-front';
+            return <g key={slot.name} ref={front ? frontRef : backRef} data-carriage={front ? 'front' : 'back'}
+              dangerouslySetInnerHTML={{ __html: front === restInFront ? restCarriage : '' }} />;
+          }
           if (slot.name === 'cord') {
             return <g key="cord" ref={cordRef} data-testid="grasp-cord" dangerouslySetInnerHTML={{ __html: cordSvg(restStation, [0, 0]) }} />;
           }
@@ -648,7 +654,7 @@ export function GraspWrenchLab({ className }: { className?: string }) {
         <AnatomyStage
           viewWidth={OBJECT_W}
           hint={testing ? 'A pin rises when the fingers balance that pull.' : mu === 0
-            ? 'Each line shows the only direction its frictionless finger can push.'
+            ? 'Each finger can push along its line. The dot marks the center.'
             : 'Drag a finger. Its wedge shows the directions it can push without slipping.'}
           readout={note}
           status="Schematic, computed for an ideal block"
@@ -685,11 +691,7 @@ export function GraspWrenchLab({ className }: { className?: string }) {
               { label: 'contacts', value: String(contacts.length) },
               { label: 'mu', value: mu.toFixed(2) },
               { label: 'cone half-angle', value: `${halfAngle}°` },
-              { label: 'pulls held, seen from above', value: PULL_DIRECTIONS.filter((_, i) => resisted[i]).join(', ') || 'none' },
-              {
-                label: 'regime',
-                value: closed ? 'push-only cones, closed grasp' : 'push-only cones, open grasp',
-              },
+              { label: 'centered pulls held', value: slipping === 0 ? 'all eight' : PULL_DIRECTIONS.filter((_, i) => resisted[i]).join(', ') || 'none' },
             ]}
           />
           <ChartDescription
@@ -703,7 +705,6 @@ export function GraspWrenchLab({ className }: { className?: string }) {
               { label: 'origin', value: closed ? 'strictly inside the hull' : 'on the boundary in three dimensions' },
               { label: 'clockwise twist', value: twists.clockwise ? 'held' : 'can turn the block' },
               { label: 'counterclockwise twist', value: twists.counterclockwise ? 'held' : 'can turn the block' },
-              { label: 'contacts', value: String(contacts.length) },
             ]}
           />
         </>
