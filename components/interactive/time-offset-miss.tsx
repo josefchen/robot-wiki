@@ -260,8 +260,8 @@ export function TimeOffsetMiss({ className }: { className?: string }) {
         method={
           <>
             <div>
-              Realtime-VLA V2 measured about 55 milliseconds of camera delay on a RealSense D435 rig.
-              This model runs twelve times slower and reverses direction instantly at the ends of the rail.
+              The hand marks the frame timestamp. The spot marks the exposure, about 55 milliseconds earlier on the measured RealSense D435 rig.
+              The model runs twelve times slower and reverses direction instantly at the ends of the rail.
               Half a delay after a turn, the hand is back where the camera last saw it.
             </div>
             <ChartDescription
