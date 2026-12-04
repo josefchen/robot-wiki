@@ -24,6 +24,34 @@ test('the download filter selects a listed checkpoint and preserves the choice o
   await expect(figure.locator('[data-release]')).toHaveCount(18);
 });
 
+test('each filter offers a card and source for every matching timeline row', async ({ page }) => {
+  await page.goto('/manipulation/generalist-policies/');
+  const figure = page.locator('[data-figure-frame="generalist-release-timeline"]');
+  await figure.locator('[data-figure-fold="adjust"] > summary').press('Enter');
+  const track = figure.getByTestId('release-track');
+  const tableRows = figure.locator('tbody tr');
+  const records = await tableRows.evaluateAll(rows => rows.map(row => ({
+    id: row.getAttribute('data-testid')!.slice('release-row-'.length),
+    name: row.querySelector('th')!.firstChild!.textContent!,
+    availability: row.querySelector('strong')!.textContent!,
+    sources: Array.from(row.querySelectorAll('a'), a => a.href),
+  })));
+  for (const filter of ['All', 'Downloadable', 'Restricted or planned', 'Unverified']) {
+    await figure.getByRole('button', { name: filter, exact: true }).press('Enter');
+    const expected = records.filter(r => filter === 'All' || r.availability === filter.toLowerCase());
+    await expect(track.getByRole('button')).toHaveText(expected.map(r => r.name));
+    await expect(figure.locator('[data-release]')).toHaveCount(expected.length);
+    for (const record of expected) {
+      await track.getByRole('button', { name: record.name, exact: true }).press('Enter');
+      await expect(figure).toHaveAttribute('data-source-selected', record.id);
+      await expect(figure.getByTestId('release-availability')).toContainText(record.availability);
+      const cardLinks = await figure.getByTestId('release-detail').getByRole('link')
+        .evaluateAll(links => links.map(a => (a as HTMLAnchorElement).href));
+      expect(cardLinks).toEqual(expect.arrayContaining(record.sources));
+    }
+  }
+});
+
 test.describe('checkpoint evidence with scripts disabled', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
 
