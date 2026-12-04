@@ -113,6 +113,16 @@ export function noteFor(count: TrialCount): string {
   return `With ${count} simulated trials per policy, the ${POLICY_NAME.worse} ties or beats the ${POLICY_NAME.better} in about ${chanceWords(chanceWorseTies(count))}.`;
 }
 
+function PolicyHeading({ rate, row }: { rate: number; row: string }) {
+  const value = percent(rate);
+  return (
+    <th scope="col">
+      <span className="sr-only">{`${value} policy, ${row}`}</span>
+      <span aria-hidden="true"><NumberText>{value}</NumberText> <span className="tally-row-name">{row}</span></span>
+    </th>
+  );
+}
+
 function TallyResults({ count, passes, ranges }: Tally) {
   const rows: { label: string; value: (policy: Policy) => string }[] = [
     { label: 'Passes', value: (policy) => `${passes[policy]} of ${count}` },
@@ -125,8 +135,8 @@ function TallyResults({ count, passes, ranges }: Tally) {
       <thead>
         <tr>
           <th scope="col">Model rate</th>
-          <th scope="col"><NumberText>{percent(WORSE_RATE)}</NumberText> <span className="tally-row-name">back row</span></th>
-          <th scope="col"><NumberText>{percent(BETTER_RATE)}</NumberText> <span className="tally-row-name">front row</span></th>
+          <PolicyHeading rate={WORSE_RATE} row="back row" />
+          <PolicyHeading rate={BETTER_RATE} row="front row" />
         </tr>
       </thead>
       <tbody>

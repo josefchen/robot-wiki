@@ -120,7 +120,9 @@ describe('TrialTally', () => {
     expect(container.querySelector('[data-figure-title]')).toHaveTextContent('Small samples can put the weaker policy ahead');
     expect(container.querySelector('[data-readout]')).toHaveTextContent('Both policies passed 9 of 10 trials. The intervals overlap.');
     const table = within(screen.getByRole('table', { name: 'Simulated policy results' }));
-    expect(table.getAllByRole('columnheader').map((cell) => cell.textContent)).toEqual(['Model rate', '70% back row', '85% front row']);
+    for (const heading of ['Model rate', '70% policy, back row', '85% policy, front row']) {
+      expect(table.getByRole('columnheader', { name: heading })).toBeInTheDocument();
+    }
     expect(table.getByRole('row', { name: /Observed rate/ })).toHaveTextContent('Observed rate90%90%');
     expect(table.getAllByRole('cell', { name: '55.5% to 99.7%' })).toHaveLength(2);
     expect(screen.getByTestId('tally-count-10')).toHaveAttribute('aria-pressed', 'true');
