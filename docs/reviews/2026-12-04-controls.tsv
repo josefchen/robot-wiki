@@ -544,7 +544,21 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /world-models/latent-dynamics/	latent-imagination	How far ahead to imagine, currently 15 steps	50	50 steps ahead · 1.01 toy units off the route / Illustrative toy model
 /world-models/latent-dynamics/	latent-imagination	How accurate each step is, currently 2.0% off per step	0.5	15 steps ahead · 0.075 toy units off the route / Illustrative toy model
 /world-models/latent-dynamics/	latent-imagination	How accurate each step is, currently 2.0% off per step	6	15 steps ahead · 0.908 toy units off the route / Illustrative toy model
-/world-models/latent-dynamics/	latent-imagination	Lay the track	activated	15 steps ahead · 0.301 toy units off the route / Illustrative toy model
+/world-models/latent-dynamics/	latent-imagination	Show step 1 of 15	reduced motion, key press	Step 1 of 15 · 0.020 toy units off the route / Illustrative toy model
+/world-models/latent-dynamics/	latent-imagination	Show step 2 of 15	reduced motion, key press	Step 2 of 15 · 0.040 toy units off the route / Illustrative toy model
+/world-models/latent-dynamics/	latent-imagination	Show step 3 of 15	reduced motion, key press	Step 3 of 15 · 0.060 toy units off the route / Illustrative toy model
+/world-models/latent-dynamics/	latent-imagination	Show step 4 of 15	reduced motion, key press	Step 4 of 15 · 0.080 toy units off the route / Illustrative toy model
+/world-models/latent-dynamics/	latent-imagination	Show step 5 of 15	reduced motion, key press	Step 5 of 15 · 0.100 toy units off the route / Illustrative toy model
+/world-models/latent-dynamics/	latent-imagination	Show step 6 of 15	reduced motion, key press	Step 6 of 15 · 0.120 toy units off the route / Illustrative toy model
+/world-models/latent-dynamics/	latent-imagination	Show step 7 of 15	reduced motion, key press	Step 7 of 15 · 0.140 toy units off the route / Illustrative toy model
+/world-models/latent-dynamics/	latent-imagination	Show step 8 of 15	reduced motion, key press	Step 8 of 15 · 0.160 toy units off the route / Illustrative toy model
+/world-models/latent-dynamics/	latent-imagination	Show step 9 of 15	reduced motion, key press	Step 9 of 15 · 0.180 toy units off the route / Illustrative toy model
+/world-models/latent-dynamics/	latent-imagination	Show step 10 of 15	reduced motion, key press	Step 10 of 15 · 0.200 toy units off the route / Illustrative toy model
+/world-models/latent-dynamics/	latent-imagination	Show step 11 of 15	reduced motion, key press	Step 11 of 15 · 0.220 toy units off the route / Illustrative toy model
+/world-models/latent-dynamics/	latent-imagination	Show step 12 of 15	reduced motion, key press	Step 12 of 15 · 0.241 toy units off the route / Illustrative toy model
+/world-models/latent-dynamics/	latent-imagination	Show step 13 of 15	reduced motion, key press	Step 13 of 15 · 0.261 toy units off the route / Illustrative toy model
+/world-models/latent-dynamics/	latent-imagination	Show step 14 of 15	reduced motion, key press	Step 14 of 15 · 0.281 toy units off the route / Illustrative toy model
+/world-models/latent-dynamics/	latent-imagination	Show step 15 of 15	reduced motion, key press	15 steps ahead · 0.301 toy units off the route / Illustrative toy model
 /world-models/latent-dynamics/	latent-imagination	Dreamer (draws pictures)	activated	15 steps ahead · 0.301 toy units off the route / Illustrative toy model
 /world-models/latent-dynamics/	latent-imagination	TD-MPC2 (no pictures)	activated	15 steps ahead · 0.301 toy units off the route · reward error 0.105 / Illustrative toy model
 /world-models/latent-dynamics/	latent-imagination	Reset	activated	15 steps ahead · 0.301 toy units off the route / Illustrative toy model
