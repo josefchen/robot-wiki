@@ -39,6 +39,24 @@ export type { SiteImage } from './schemas/image.ts';
 
 const ARTICLE_IMAGES: SiteImage[] = [
   {
+    id: 'cube-stack-replay-2026',
+    figureKind: 'paper-figure',
+    legalBasis: 'cc-by',
+    attributionText: 'Paper figure: Shanshan Wang and colleagues / arXiv. Licence: CC BY 4.0.',
+    preservationPolicy: 'external-bytes-preserved',
+    file: '/images/cube-stack-replay-2026.png',
+    alt: 'The virtual and real arms start with a cube beside a stack. After the same commands the virtual cube rests on the stack. The real cube lies on the mat.',
+    caption: 'The first pair shows the matched starting positions. On the right the simulated cube stays on the stack, while the physical cube has dropped onto the red mat.',
+    sourceName: 'arXiv',
+    sourceUrl: 'https://arxiv.org/html/2612.01738v1#S3.F1',
+    creator: 'Shanshan Wang and colleagues',
+    licence: 'cc-by-4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/4.0',
+    retrieved: '2026-12-04',
+    width: 1994,
+    height: 484,
+  },
+  {
     id: 'apple-picking-proxy-2026',
     figureKind: 'paper-figure',
     legalBasis: 'cc-by',

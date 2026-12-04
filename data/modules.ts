@@ -378,6 +378,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'Check predictions of force and branch movement.',
   ],
   [
+    'rl-sim2real',
+    'choosing-robot-training-data',
+    'Choosing Robot Training Data',
+    'Which simulated demonstrations help a real robot stack a cube?',
+  ],
+  [
     'world-models',
     'taxonomy',
     'What Is a World Model?',
@@ -639,6 +645,7 @@ const PUBLISHED = new Set([
   'rl-sim2real/why-rl-locomotion',
   'rl-sim2real/offline-rl',
   'rl-sim2real/testing-a-digital-twin',
+  'rl-sim2real/choosing-robot-training-data',
   'world-models/taxonomy',
   'world-models/latent-dynamics',
   'world-models/generative-video',

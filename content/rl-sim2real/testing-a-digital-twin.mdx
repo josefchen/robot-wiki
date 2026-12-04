@@ -7,6 +7,7 @@ order: 10
 status: published
 lastReviewed: "2026-12-04"
 citations:
+  - cast-curation-2026
   - dexfaith-2026
   - apple-picking-twin-2026
   - fruit-gripper-physical-twin-2024
@@ -107,6 +108,8 @@ DexFaith reconstructed a grasp from a single camera view, using a mesh of known 
 The position error measures the path of the object's center over the whole clip. The rules also check rotation, contact, penetration and whether the hand lifts and holds the object. The 10 cm rule allows about 29 degrees of rotation error. The 3 cm rule allows 30 degrees. A virtual grasp can therefore follow a misplaced reconstruction. A recording of the object's actual path gives you a way to catch the error before using that replay to teach a policy. [Replay definitions](https://arxiv.org/html/2612.01407v1#S3.SS1) · [Confirmation results, table 2](https://arxiv.org/html/2612.01407v1#S4.T2)
 
 ## Take the policy back to hardware
+
+A replay can also help choose training examples. In a cube-stacking experiment, 19 of 64 recorded movements that worked in simulation failed on the physical arm. The researchers used the replay outcomes to select simulated demonstrations, then tested what a policy learned from that selection <Cite id="cast-curation-2026" />. [Compare the recorded movements with the policy's own attempts](/rl-sim2real/choosing-robot-training-data/#test-the-trained-policy)
 
 The apple researchers trained two picking policies in simulation. One saw the fitted range of physical parameters, the other a broader range. Both went directly onto the robot. The authors ran three attempts per policy on each of 22 rig configurations, or **66 attempts per policy**. Reported success was 71% with the fitted range and 70% with the broader one. Median detachment times were 1.22 and 2.70 seconds, respectively. The clearest difference on this rig was how long detachment took <Cite id="apple-picking-twin-2026" />. [Physical test and its limits](https://arxiv.org/html/2612.03552v1#S8.SS4)
 

@@ -412,6 +412,12 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     description: 'Test a robot’s digital twin against real pulls. Compare force error, branch movement and picking time before trusting predictions about another robot.',
     queries: ['robot digital twin validation', 'real-to-sim validation', 'testing a digital twin against hardware'],
   },
+  '/rl-sim2real/choosing-robot-training-data/': {
+    title: 'Choosing Robot Training Data for Sim-to-Real Transfer',
+    headTerm: 'robot training data',
+    description: 'Choose robot training data by checking which simulated actions succeed on hardware. Compare replay labels with 30 fresh physical cube-stacking trials.',
+    queries: ['robot training data', 'robot demonstration selection', 'sim-to-real data curation'],
+  },
   '/world-models/': {
     title: 'World Models for Robotics: Types, Uses, Limits',
     headTerm: 'world models',
