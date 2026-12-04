@@ -47,8 +47,8 @@ describe('ControlLoopBudget', () => {
     expect(timingBasis).toHaveTextContent('values for other model sizes are illustrative.');
     // The beat feeder: 52.57 ms is 2.6 beats a stroke, so about 2 pockets in 5 carry a fresh order.
     const drawing = screen.getByRole('img', { name: /beat feeder/i });
-    expect(drawing.getAttribute('aria-label')).toContain('takes 2.6 beats to stamp each token');
-    expect(drawing.getAttribute('aria-label')).toContain('Of the 11 pockets past the feeler, 4 hold a token: 19 of every 50 beats get a fresh order.');
+    expect(drawing).toHaveAccessibleDescription(/takes 2\.6 beats to stamp each token/);
+    expect(drawing).toHaveAccessibleDescription(/Of the 11 pockets past the feeler, 4 hold a token: 19 of every 50 beats get a fresh order\./);
     expect(container.querySelectorAll('[data-testid="wheel-tokens"] [data-pocket]')).toHaveLength(20);
     expect(container.querySelectorAll('[data-testid="wheel-tokens"] [data-pocket]:not([display="none"])')).toHaveLength(4);
     expect(container.querySelector('[data-readout]')).toHaveTextContent('This beat: fresh order · 19 of 50 beats a second get one');
@@ -63,8 +63,8 @@ describe('ControlLoopBudget', () => {
     const user = userEvent.setup();
     const { container } = render(<ControlLoopBudget />);
     await user.click(screen.getByRole('button', { name: 'Data-center computer' }));
-    expect(screen.getByRole('img', { name: /beat feeder/i }).getAttribute('aria-label')).toContain(
-      'Of the 11 pockets past the feeler, 11 hold a token: 50 of every 50 beats get a fresh order.',
+    expect(screen.getByRole('img', { name: /beat feeder/i })).toHaveAccessibleDescription(
+      /Of the 11 pockets past the feeler, 11 hold a token: 50 of every 50 beats get a fresh order\./,
     );
     expect(container.querySelector('[data-readout]')).toHaveTextContent('50 of 50 beats a second get one');
     expect(verdict()).toHaveTextContent('closes at 50 Hz');

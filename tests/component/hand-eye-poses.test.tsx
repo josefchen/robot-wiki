@@ -20,9 +20,9 @@ describe('HandEyePoses', () => {
   it('leads with the kicker, the takeaway headline and a one-sentence caption', () => {
     const { container } = renderFigure();
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Hand-eye calibration');
-    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('Camera calibration needs three poses; past twelve, little improves');
+    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('Different wrist rotations reveal where the camera sits');
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      'Three poses are the minimum to locate the camera on the wrist, and past about twelve more poses add little.',
+      'Locating the camera takes at least three poses with turns about different axes because repeating one turn leaves part of its placement unknown.',
     );
   });
 
@@ -34,7 +34,7 @@ describe('HandEyePoses', () => {
 
   it('opens at the minimum: three poses, just enough to solve, three pegs and the iris closing', () => {
     const { container } = renderFigure();
-    expect(screen.getByTestId('hand-eye-readout')).toHaveTextContent('3 poses: minimum to locate the camera on the wrist');
+    expect(screen.getByTestId('hand-eye-readout')).toHaveTextContent('3 poses about different axes can locate the wrist camera');
     expect(screen.getByTestId('hand-eye-ring')).not.toHaveAttribute('data-open');
     expect(screen.getByTestId('hand-eye-ring')).toHaveAttribute('data-gap', irisGap(3).toFixed(3));
     expect(container.querySelectorAll('[data-peg]')).toHaveLength(3);

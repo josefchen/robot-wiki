@@ -70,10 +70,12 @@ function assertDescribed(
   img: HTMLElement,
   container: HTMLElement,
 ): { text: string; details: Element } {
-  const id = img.getAttribute('aria-describedby');
-  expect(id, 'aria-describedby is set').toBeTruthy();
-  const desc = container.querySelector(`[id="${CSS.escape(id!)}"]`);
-  expect(desc, 'describedby target exists').toBeTruthy();
+  const ids = img.getAttribute('aria-describedby')?.trim().split(/\s+/) ?? [];
+  expect(ids.length, 'aria-describedby is set').toBeGreaterThan(0);
+  const targets = ids.map(id => container.querySelector(`[id="${CSS.escape(id)}"]`));
+  expect(targets).not.toContain(null);
+  const desc = targets.find(target => target?.hasAttribute('data-chart-description'));
+  expect(desc, 'the drawing references its chart description').toBeTruthy();
   const text = (desc!.textContent ?? '').trim();
   expect(text.length).toBeGreaterThanOrEqual(60);
   const label = (img.getAttribute('aria-label') ?? '').trim();

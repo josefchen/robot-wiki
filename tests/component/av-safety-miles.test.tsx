@@ -39,10 +39,10 @@ describe('AvSafetyMiles', () => {
     const kicker = container.querySelector('[data-figure-kicker]')?.textContent ?? '';
     const heading = container.querySelector('[data-figure-title]')?.textContent ?? '';
     const caption = container.querySelector('[data-figure-caption]')?.textContent ?? '';
-    expect(kicker).toBe('Miles needed to prove safety');
-    expect(heading).toBe('Matching human drivers takes 275 million miles without a death');
+    expect(kicker).toBe('Testing rare events');
+    expect(heading).toBe('How many miles would match the 2013 US benchmark?');
     expect(caption).toBe(
-      "Driving 275 million miles without a death shows, at 95% confidence, a death rate no higher than US human drivers'.",
+      "With zero deaths, 275 million miles puts the 95% upper bound at the 2013 US human-driver rate.",
     );
     expect(words(kicker)).toBeLessThanOrEqual(6);
     expect(words(heading)).toBeLessThanOrEqual(10);

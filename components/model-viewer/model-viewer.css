@@ -68,13 +68,6 @@
   color: var(--ink);
 }
 .mv-status:focus { outline: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .mv-status[data-loading] { animation: mv-breathe 1.6s ease-in-out infinite alternate; }
-}
-@keyframes mv-breathe {
-  from { opacity: 0.65; }
-  to { opacity: 1; }
-}
 
 /* The playground's primary button and quiet text action. */
 .mv-btn {

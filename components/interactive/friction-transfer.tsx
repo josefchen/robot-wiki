@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/instrument';
 import { AnatomyStage } from '@/components/iso/anatomy-stage';
 import { Dots, IsoFigure, Line, Solid } from '@/components/iso/react/draw';
-import { asksForStillness, follow, useInView, useLoop, useReadout } from '@/components/iso/react/live';
+import { follow, useInView, useLoop, useReadout } from '@/components/iso/react/live';
 import { LiveSolid, writeSolid } from '@/components/iso/live-solid';
 import {
   CARRIAGE_FRONT,
@@ -63,10 +63,8 @@ import {
  * front rack's strips.
  *
  * The numbers are the authored teaching model in lib/sim2real.ts, not
- * trained policies or robot data. Until the reader touches it, an idle
- * tour slides the plate through a few floors; it waits while the figure is
- * off screen, never runs under reduced motion, and stops for good at the
- * reader's first touch, so it never moves a floor the reader chose.
+ * trained policies or robot data. Moving the floor or changing the practice
+ * range updates both walkers for the same test.
  */
 
 /** The real floor the figure opens on: a little more slippery than the practice floor, as a real floor is never the simulated one. */
@@ -107,10 +105,6 @@ function noteFor(mu: number, range: number): string {
   return 'Past the front rack the many-floor robot starts to fall too';
 }
 
-/** The idle tour: the practice floor, then floors either side, held a while each. */
-export const TOUR = [0.8, 0.55, 0.35, 0.65, 1.05, 1.35, 0.65] as const;
-const TOUR_START_MS = 1400;
-const TOUR_HOLD_MS = 3200;
 
 /** The one line under the drawing that says what to do and which robot is which. */
 export const HINT = 'Slide the blue plate, the real floor · back robot practiced on one floor · front robot practiced on the run of strips';
@@ -239,33 +233,7 @@ export function FrictionTransfer({
     kick();
   }, [realMu, range, kick]);
 
-  // ------------------------------------------------------------ the idle tour
-  const tourOver = useRef(false);
-  const tourStep = useRef(0);
-  const touched = () => {
-    tourOver.current = true;
-  };
-  useEffect(() => {
-    if (!visible || asksForStillness()) return;
-    let timer = 0;
-    const next = (delay: number) => {
-      timer = window.setTimeout(() => {
-        const focusInside = anchor.current?.closest('[data-figure-frame]')?.contains(document.activeElement) ?? false;
-        if (tourOver.current || focusInside) {
-          tourOver.current = true;
-          return;
-        }
-        setRealMu(TOUR[tourStep.current % TOUR.length]);
-        tourStep.current += 1;
-        next(TOUR_HOLD_MS);
-      }, delay);
-    };
-    if (!tourOver.current) next(TOUR_START_MS);
-    return () => window.clearTimeout(timer);
-  }, [visible, anchor]);
-
   function reset() {
-    touched();
     setRealMu(defaultRealMu);
     setRange(defaultRange);
   }
@@ -351,10 +319,7 @@ export function FrictionTransfer({
             max={Math.round(MU_MAX * 100)}
             step={1}
             value={Math.round(realMu * 100)}
-            onPointerDown={touched}
-            onKeyDown={touched}
             onChange={(e) => {
-              touched();
               setRealMu(Number(e.target.value) / 100);
             }}
             aria-label={`Real floor: ${floorWords(realMu)}; real floor friction, currently ${formatMu(realMu)}`}
@@ -378,10 +343,7 @@ export function FrictionTransfer({
               max={Math.round(DR_RANGE_MAX * 100)}
               step={5}
               value={Math.round(range * 100)}
-              onPointerDown={touched}
-              onKeyDown={touched}
               onChange={(e) => {
-                touched();
                 setRange(Number(e.target.value) / 100);
               }}
               aria-label={`Range of practice floors: ${spreadWords(range)}, ${stripsWord(floors.length)} in the front rack, plus or minus ${formatMu(range)}`}
@@ -402,7 +364,7 @@ export function FrictionTransfer({
           data-real-mu={formatMu(realMu)}
         >
           <IsoFigure width={WIDTH} height={HEIGHT} label={label} describedBy={descriptionId}>
-            <g ref={anchor} onPointerDown={touched}>
+            <g ref={anchor}>
               {PARTS.map((part, index) => {
                 if (part.kind !== 'slot') return <PartView key={index} part={part} />;
                 if (part.slot === 'rack-back') {

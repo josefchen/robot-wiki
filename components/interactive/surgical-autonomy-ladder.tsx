@@ -15,7 +15,6 @@ import {
 } from '@/components/motion/chart';
 import {
   AUTONOMY_LEVELS,
-  HIGHEST_CLAIMED_LEVEL,
   HIGHEST_AUTHORIZED_LEVEL,
   LADDER_SOURCES,
   LEAD_EVIDENCE,
@@ -59,7 +58,7 @@ const RESEARCH_WORDS: Record<string, string> = {
 };
 
 const CAPTION =
-  'Every FDA-authorized surgical robot sits at level 0 or 1; everything higher is research in animals or excised tissue.';
+  'The authorized systems shown reach level 1, while the research examples at higher levels used animals or tissue removed from a body.';
 const DESCRIPTION = `Yang and colleagues' six levels of surgical autonomy, with the systems this article covers placed on them. The teleoperated platforms the FDA has authorized, from Intuitive, CMR, Medtronic and J&J, sit at level 0, and Moon Surgical's Maestro with ScoPilot at level 1. Research demonstrations sit higher: STAR suturing live pigs in 2016 at level 2, Yang's own example; Saeidi and colleagues' 2022 laparoscopic anastomosis in live pigs at level 3, because the operator picks among plans the robot generates; and SRT-H's 2025 clipping-and-cutting experiments on excised gallbladders at level 4, as its authors place it. No system in this comparison is at level 5.`;
 
 export function SurgicalAutonomyLadder({ className }: { className?: string }) {
@@ -71,7 +70,7 @@ export function SurgicalAutonomyLadder({ className }: { className?: string }) {
       figureId="surgical-autonomy-ladder"
       className={className}
       kicker="Six levels of surgical autonomy"
-      heading={`Authorized surgical robots reach level ${HIGHEST_AUTHORIZED_LEVEL}; research claims level ${HIGHEST_CLAIMED_LEVEL}`}
+      heading={`These authorized systems reach level ${HIGHEST_AUTHORIZED_LEVEL} in surgical autonomy`}
       stage={
         <FigureStage>
           <p className="font-sans text-sm leading-snug text-text">

@@ -360,7 +360,7 @@ test.describe('descriptions are specific and unique site-wide', () => {
             const id = el.id;
             const svgs = id
               ? Array.from(
-                  document.querySelectorAll(`svg[aria-describedby="${CSS.escape(id)}"]`),
+                  document.querySelectorAll(`svg[aria-describedby~="${CSS.escape(id)}"]`),
                 )
               : [];
             const labelParts = svgs.map(

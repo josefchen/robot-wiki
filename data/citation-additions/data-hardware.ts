@@ -1,11 +1,31 @@
 /**
- * Sources added to the data-hardware articles in the November 2026 review.
+ * Additional primary sources for the data and hardware articles.
  * Same schema and author-field policy as data/citations.ts: every entry was
  * opened and checked against the page it names.
  */
 import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
+  {
+    id: 'robodojo-verified-2026',
+    title: 'Building More Reliable Robot Simulation and Evaluation: Lessons from RoboDojo',
+    authors: ['RoboDojo Team'],
+    year: 2026,
+    accessedOn: '2026-12-04',
+    venue: 'RoboDojo',
+    url: 'https://robodojo-benchmark.com/report/simulation-lessons',
+    type: 'docs',
+  },
+  {
+    id: 'phantom-success-2026',
+    title: 'Phantom Success, Silent Failure: Auditing the Success Checkers of Simulated Manipulation Benchmarks',
+    authors: ['Zirui Song', 'Jiadong Zhang', 'Zheng Lu', 'Xiaosong Ma', 'Xiaojun Chang', 'Xiuying Chen'],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2611.25179',
+    url: 'https://arxiv.org/abs/2611.25179',
+    type: 'paper',
+  },
   {
     id: 'padilla-eidon-data-sales-2026',
     title: 'Robotics Data is a Broken Business',

@@ -1,10 +1,10 @@
 'use client';
 
+import { FigureReplayButton } from '@/components/motion/figure-replay-button';
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { ChartDescription } from '@/components/ui/chart-description';
 import {
-  INSTRUMENT_SECONDARY_CONTROL_CLASS,
   INSTRUMENT_SLIDER_CLASS,
   InstrumentFigure,
   SliderRow,
@@ -176,7 +176,7 @@ export function TimeOffsetMiss({ className }: { className?: string }) {
                 className={INSTRUMENT_SLIDER_CLASS}
               />
             </SliderRow>
-            <button
+            <FigureReplayButton
               type="button"
               data-brand-control-id="control:secondary-action"
               onClick={() => {
@@ -184,16 +184,17 @@ export function TimeOffsetMiss({ className }: { className?: string }) {
                 setRunning(!running);
               }}
               data-testid="time-offset-run"
-              className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
+              playing={running}
+              stillText="Change the speed and compare the recorded hand position with its current position."
             >
               {running ? 'Stop' : 'Play the run'}
-            </button>
+            </FigureReplayButton>
           </>
         }
         stage={
           <AnatomyStage
             viewWidth={WIDTH}
-            hint={running ? 'Running, slowed for the eye' : 'Set the speed, then play the run'}
+            hint={running ? 'Running, slowed for the eye' : 'Compare where the camera saw the hand with where it is now'}
             readout={readoutText(speed, gap)}
             status="Illustrative bench; measured camera delay"
             data-testid="time-offset-stage-frame"

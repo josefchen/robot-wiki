@@ -51,9 +51,8 @@ import {
  * card back under the head. The counter dial raises a peg for every batch
  * collected and points its needle at how many the learner learns from.
  *
- * The one control picks the learner and plays the six rounds; an idle tour
- * replays them while nobody touches the figure and it is on screen. The
- * served HTML, reduced motion and the end of every run show the last read of
+ * Selecting a learner plays the six rounds once.
+ * The served HTML, reduced motion and the end of every run show the last read of
  * round six. The batches are illustrative; the two rules are PPO's and
  * Q-learning's.
  */
@@ -67,9 +66,6 @@ const LEARNERS: readonly Preset<LearnerId>[] = [
 ];
 export const DEFAULT_LEARNER: LearnerId = 'on';
 
-/** Seconds the figure waits before its first tour, and after each run before it plays again. */
-export const FIRST_IDLE_S = 1.4;
-export const HOLD_S = 4.5;
 
 /** The pose a run ends on, which the server draws. */
 export const stillPose = (learner: LearnerId) => poseAt(learner, TIMELINES[learner].still);
@@ -134,9 +130,6 @@ export function ReplayReuse({ className }: { className?: string }) {
     learner: DEFAULT_LEARNER as LearnerId,
     clock: TIMELINES[DEFAULT_LEARNER].still,
     playing: false,
-    idle: 0,
-    toured: false,
-    held: false,
     plow: 0,
     needle: usableBatches(DEFAULT_LEARNER, ROUNDS),
     pegs: Array.from({ length: ROUNDS }, () => 1),
@@ -219,17 +212,7 @@ export function ReplayReuse({ className }: { className?: string }) {
       s.clock = Math.min(line.still, s.clock + step);
       if (s.clock >= line.still) {
         s.playing = false;
-        s.idle = 0;
         s.from = null;
-      }
-    } else if (!s.held) {
-      // The idle tour: nobody is pointing at or working the figure, so it plays the six rounds again.
-      s.idle += dt;
-      if (s.idle >= (s.toured ? HOLD_S : FIRST_IDLE_S)) {
-        s.toured = true;
-        s.from = s.shown;
-        s.clock = 0;
-        s.playing = true;
       }
     }
     const pose = poseNow();
@@ -238,8 +221,9 @@ export function ReplayReuse({ className }: { className?: string }) {
     s.pegs = s.pegs.map((value, index) => follow(value, pose.arrived > index ? 1 : 0, dt, 0.18, calm));
     draw(pose);
     if (!s.playing) s.last = 0;
-    if (calm) return false;
-    return true;
+    const settling = s.plow !== (s.learner === 'off' ? 1 : 0) || s.needle !== pose.usable
+      || s.pegs.some((value, index) => value !== (pose.arrived > index ? 1 : 0));
+    return !calm && (s.playing || settling);
   }, visible);
 
   // Under reduced motion the loop stops once still; a change of learner draws the still pose at once.
@@ -250,7 +234,6 @@ export function ReplayReuse({ className }: { className?: string }) {
     s.learner = next;
     s.clock = 0;
     s.playing = true;
-    s.toured = true;
     if (typeof window.matchMedia === 'function' && asksForStillness()) {
       s.playing = false;
       s.clock = TIMELINES[next].still;
@@ -269,22 +252,12 @@ export function ReplayReuse({ className }: { className?: string }) {
     s.learner = DEFAULT_LEARNER;
     s.playing = false;
     s.from = null;
-    s.idle = 0;
     s.clock = TIMELINES[DEFAULT_LEARNER].still;
     s.plow = 0;
     s.needle = usableBatches(DEFAULT_LEARNER, ROUNDS);
     s.pegs = s.pegs.map(() => 1);
     draw(stillPose(DEFAULT_LEARNER));
     kick();
-  };
-
-  // Pointing at the figure, focusing it or pressing in it holds the idle tour back; it resumes a while after.
-  const hold = (held: boolean) => {
-    run.current.held = held;
-    run.current.idle = 0;
-  };
-  const touched = () => {
-    run.current.idle = 0;
   };
 
   useEffect(() => {
@@ -313,13 +286,8 @@ export function ReplayReuse({ className }: { className?: string }) {
             data-learner={learner}
             data-arrived={ROUNDS}
             data-usable={usableBatches(DEFAULT_LEARNER, ROUNDS)}
-            onPointerEnter={() => hold(true)}
-            onPointerLeave={() => hold(false)}
-            onPointerDown={touched}
-            onFocus={() => hold(true)}
-            onBlur={() => hold(false)}
           >
-            <IsoFigure width={WIDTH} height={HEIGHT} label={drawingLabel(learner)} describedBy={descriptionId}>
+            <IsoFigure width={WIDTH} height={HEIGHT} label="Card reader showing which batches a learner can reuse" description={drawingLabel(learner)} describedBy={descriptionId}>
               {PARTS.map((part, index) => {
                 if (part.kind !== 'slot') return <PartView key={index} part={part} />;
                 if (part.slot === 'marks') {

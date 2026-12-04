@@ -1,0 +1,86 @@
+# Robot Wiki editorial review
+
+## 4 December 2026
+
+The published wiki had 60 articles. The latest successful production deployment I could verify was 24 November at 02:05 UTC, from `3a543a60b5c5d0f3739117f22dbe561670521abe`. Its latest dated robotics overview was 20 November. This pass used a fresh checkout of that revision, compared it with the published reading paths and tested the revised static export. The changes below are local to the editorial branch. [Published site](https://robot-wiki.com/) · [Upstream revision](https://github.com/josefchen/robot-wiki/commit/3a543a60b5c5d0f3739117f22dbe561670521abe) · [Deployment record](https://github.com/josefchen/robot-wiki/deployments)
+
+The most consequential failure was in the trial-count experiment. Its timer could replace the reader's sample in the middle of interpreting it. A second failure was factual. The arm lesson singled out the base motor when the gravitational load it asked about is on the shoulder lift. The corrected experiment holds its state, labels the two simulated success probabilities and explains its 95% intervals. The arm lesson lets the reader find the shoulder, make a prediction and see the load on that joint. [Published experiment](https://robot-wiki.com/data-hardware/evaluation-crisis/) · [Published arm lesson](https://robot-wiki.com/how-robots-work/#arm) · [LeRobot SO-101 documentation](https://huggingface.co/docs/lerobot/en/so101)
+
+### What was reviewed
+
+| Population | Evidence and reader task |
+| --- | --- |
+| 134 framed figure placements, 128 distinct IDs | All 64 routes containing a framed figure or a prediction/self-check were exercised at 1280 and 390 CSS pixels. For each ID the ledger names a question, an experiment or comparison, its limits and all reading paths. It includes static charts, authored animations, the seven step-through motion scenes, the captioned Kalman clip and all twelve guided 3D lessons. [Figure-by-figure review](reviews/2026-12-04-figures.md) |
+| 17 in-article questions, 51 options | Selected each option by keyboard at both widths. Read the resulting explanation and recorded the specific distinction the question tests. These are separate from the predictions inside the 3D lessons. [Question ledger](reviews/2026-12-04-figures.md#questions-answered-outside-the-instruments) |
+| 12 guided 3D lessons | At each width, started all twelve, visited all 57 steps, selected all 37 prediction options and inspected the 23 selectable part entries. Exercised available slider endpoints, viewpoint and reset controls. Checked the initial still, loading state, fallback text and the running WebGL version. A model photograph or rendering alone cannot establish actuator torque, hand configuration or dynamic balance. |
+| 360 distinct credited stills | The export contained 140 image-figure placements on articles and 360 on Credits, or 500 placements in all. Of the 360 assets, 68 are photographs, 58 are paper illustrations and 234 are official marks. Each ledger entry identifies its uses, caption, alt text and credit. Marks identify organizations. Photographs identify a setup. Paper illustrations inherit the study's conditions. This records attribution availability and use, without independently clearing every license or remeasuring every paper plot. [Still-image ledger](reviews/2026-12-04-stills.tsv) |
+
+The recorded figure controls numbered 481 per viewport with reduced motion enabled, before entering the separately tested 3D viewers. A control can occur on several pages, and several controls can operate one figure. The browser record therefore retains individual placements. The control ledger preserves the phone-width results, including range limits, responses to actions, the initially disabled control and the guided steps. Desktop recordings use the same figure IDs. [Control readings and 3D steps](reviews/2026-12-04-controls.tsv) It opens the method and adjustment folds, records before and after values, selects each preset and select option, goes to both ends of native ranges, and tests the explanations for correct and incorrect answers. The guided scenes, native media, pointer handles and controls outside figures need the additional checks below. A passing interaction shows the reader can operate an explanation. We have no observed learner-comprehension results for this pass.
+
+### Other ways readers interact
+
+| Reading path | Purpose and behavior exercised |
+| --- | --- |
+| Home, sidebar, contents and breadcrumbs | Find an article and return to the passage. Open and collapse a topic, enter its module, open the phone drawer, navigate and dismiss with Escape. Check keyboard focus and active route. |
+| Article heading, citation and glossary links | Copy a section address, expand a long author list and follow its reference. At phone width, a numbered citation first opens an inline note. Keyboard focus reveals a term's definition and its link opens the matching glossary entry. Method folds expose quantities and assumptions. |
+| Search and directories | Search from the shell. Check idle, loading where applicable, matching, mixed and empty results, type filters, exact paper IDs and direct links to a passage, company, funding row, method or dataset. Compose and clear directory filters and exercise sort directions. |
+| Map and company sheet | Filter by name, segment and status, check empty sets, switch map views, open a company and follow its source. Enter, Escape, browser Back and the phone sheet all matter because the selected company has a shareable URL. Funding axes exclude unknown amounts. |
+| Manufacturer models | Load the SO-101 and Unitree G1, orbit, zoom and reset. Check a failed asset request followed by a successful retry and a browser without WebGL. The viewer gives a static explanation while loading. |
+| SO-101 playground | Move all six joint controls to their limits, reset, try a reachable and unreachable target, record and replay keyframes, and export and import a trajectory. Check invalid input and the missing-mesh fallback. The displayed joint space and reach belong to this model. |
+| Direct drawing and video | Drag the pantograph stylus, camera instrument, grasp contact and twin-arm handle. Compare the changed reading with the offered control or example stroke. In the Kalman clip, use playback, pause and seek, read captions and compare the written beats. |
+| Reader motion preference | Check both preference values. Replay the examples with motion enabled, then check a static result and useful controls with motion reduced. Changing to reduced motion during a replay should stop it. |
+
+### Where the lessons changed
+
+- Removed idle timers from trial count, the free-floating arm, gear ratio, teacher–student training, the friction transfer bench, the terrain curriculum and replay reuse. The reader decides when to repeat or change the experiment. A gear-ratio run now reports the model's load limit even when animation is suppressed.
+- Eleven drawings exposed a replay control with no visible motion under the reduced-motion preference. Each now says what to compare in its still. The queue shows the age of the sample being processed. The grasp lab separates its eight sampled planar disturbances from a force-closure result. The other nine are action conditioning, compounding error, execution modes, flow matching, latency comparison, linearization, perception delay, receding-horizon control and time offset.
+- Twenty distinct drawings used a long description as their accessible name across 21 placements. Each now has a short name, and its detailed geometry and live reading follow in its accessible description. The method or data table remains associated with the same drawing.
+- The arm explains shoulder lift and base yaw separately. The humanoid differentiates the standard 23-joint configuration and the optional EDU hardware. The remaining guided edits distinguish sensor noise from tilt, static support from recovery while moving, upward thrust from weight, grasp force from friction, and a scripted demonstration or model from hardware evidence. Removed the decorative loading pulses from the manufacturer model viewer and the arm playground. Both retain a text status. [Unitree G1 specification](https://www.unitree.com/g1/) · [LeRobot SO-101](https://huggingface.co/docs/lerobot/en/so101)
+- Hand–eye calibration calls for rotations about different axes. A growing number of redundant poses cannot stand in for them. The ROS queue now names which buffered sample goes next. The surgery chart names its selected systems and tissue setting. The driving chart dates the 2013 US benchmark and states the zero-fatality assumption behind the 275-million-mile example. [OpenCV hand–eye calibration](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html) · [RAND mileage study](https://www.rand.org/pubs/research_reports/RR1478.html)
+
+### Sources that changed an article
+
+| Date and source | What a reader can now explain |
+| --- | --- |
+| 1 December, RoboDojo technical report | An egg resting on a rim could earn placement credit. The new scorer checks both height and whether the shape fits. On matched layouts across thirteen solutions the aggregate score moved from 27.12 to 27.91. The evaluation and robot-learning-stack articles use the example to distinguish scoring behavior from robot behavior. [RoboDojo evaluation revision](https://robodojo-benchmark.com/report/simulation-lessons) |
+| 18 November, Song and colleagues | Across three simulated benchmarks, the authors confirmed 61 scoring defects in 49 tasks. Forty accepted incomplete work and 21 rejected valid work. The evaluation article identifies what was counted and avoids inferring an error rate for all episodes. [Authors' preprint](https://arxiv.org/abs/2611.25179) |
+| 2 December, Lu and colleagues | The reported maximum for EMR was 1.4 mm of floor penetration on three motion datasets and the G1 and H2 models. A metric counting crossings deeper than 10 mm can read zero. The retargeting article explains how to inspect that threshold and why the measurement cannot establish balance on hardware. [EMR preprint](https://arxiv.org/abs/2612.03948) · [Results and appendix D](https://arxiv.org/html/2612.03948v1#A4.SS1) |
+
+The robotics overview now includes evidence through 2 December. Each trajectory, funding figure and deployment retains the date of its own source. Three existing articles carry a 4 December review date. The questions fit their existing reading paths.
+
+### Reproduce the pass
+
+Use the Node version and locked dependencies in the repository. The static export must exist before running the browser inventory.
+
+```sh
+git rev-parse HEAD
+npm ci
+npm run refresh
+npm run vercel-build
+npm run typecheck
+npm run lint
+npm test -- --maxWorkers=3
+node scripts/review-figures.mjs ../interaction-audit-evidence-dec04/release-figures 1280
+node scripts/review-figures.mjs ../interaction-audit-evidence-dec04/release-figures 390
+npx playwright test tests/e2e/reader-controlled-figures.spec.ts
+npx playwright test tests/e2e/how-robots-work.spec.ts tests/e2e/how-robots-work-robustness.spec.ts
+```
+
+Each route JSON lists the export digest, placements, control values, labels and quiz answers. Each placement also has a real-browser screenshot. Supply a route substring as the third argument to repeat one article. To resume an interrupted sweep, pass an empty route substring and `--resume`. The command skips a saved route only when its digest matches and its checks and screenshots are present.
+
+The unit and component suite passed 6,861 tests and skipped one. The build checked the rendered prose, chart descriptions, citation integrity, page metadata, links and all 134 figure placements. All 60 articles met the source floor, with a minimum of 35 distinct cited sources. The guided 3D browser suite passed 27 cases. The reader-control and follow-up navigation and playground browser run passed 26. Software Chromium supplied the desktop, touch, keyboard and motion-preference tests. These results do not measure hardware performance or describe a screen-reader listening session.
+
+Visual review used Josef's `design-taste-frontend` v2.0.0 and `redesign-existing-projects` at upstream commit `f624f37a8c650b9cc550253104925efe4c8de246`. I compared real desktop and phone images with the wiki's paper-and-ink figure system, including before and after changes to the grasp headline, calibration readout and still alternatives. Both the source lint and browser inspector ran. The inspector's direct browser connection stalled on this machine. The pinned inspector completed through Playwright Chromium using the same audit rules. Its evaluation-article report has seven failures and seven warnings. Several flag existing choices such as rules, tabular numerals and an article without video. The reading-size and line-length findings warrant attention in their own right. There was no horizontal page overflow in either inspected viewport.
+
+The local evidence directory is the sibling `interaction-audit-evidence-dec04/`. It contains `release-figures/{1280,390}/`, paired overview sheets in `sheets/`, the inspector's fold and scroll captures and `taste-final/report.json`, `taste-lint.txt`, and the per-step and shared-control browser records. The three ledgers in this repository preserve the editorial decisions independently of that directory.
+
+### Next pass
+
+1. Start at the current production revision, compare the exported route and figure IDs with these ledgers, and repeat the relevant tests for every new or changed placement. Record any new input modality or change to a model's assumptions.
+2. Test the dense trial board with first-time readers on a phone. Ask them to predict whether the weaker policy can win, change the sample size and explain overlapping intervals. For grasping, ask whether resisting eight planar pulls proves force closure. Record their answers and where they looked. These are the two clearest open comprehension questions.
+3. Check the smallest numerical labels and densest charts with low-vision readers and a screen reader. Compare their reading order and descriptions with the visible legend, and check whether a value table or larger ticks improves the same task.
+4. Recheck RoboDojo's scorer revisions, follow the retargeting preprint for a hardware validation or correction, and obtain new primary disclosures before advancing individual deployment or funding dates. Revise an existing article for a changed lesson. Add an article when a new reader question cannot be answered coherently on its existing path.
+
+## Standing goal
+
+Maintain robot-wiki as a trustworthy field guide that lets a reader predict, test, and explain how robots work. Start each editorial pass from the verified upstream revision and published site. Inventory every shipped animation, figure, and distinct reader interaction, including shared controls and small-screen alternatives. For each, name the question it answers, test the effect of changing each control and its limits, check the model and evidence against the article, and record ambiguity, accessibility barriers, or decorative motion. Fix reproducible teaching and usability failures, using a clear static explanation when motion adds nothing. Check dated claims against current primary sources, distinguish demonstrations from measurements and simulations from hardware, and write or revise articles when new evidence changes the lesson. Leave a dated, reproducible record of coverage, sources, changes, and outstanding work. Verify changes through the actual reading path on desktop, phone, keyboard, and reduced motion. Report what was observed, what shipped, and what remains uncertain. Repeat from the record as evidence and the wiki change.

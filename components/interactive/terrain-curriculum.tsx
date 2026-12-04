@@ -140,11 +140,6 @@ export const pointsAt = (round: number, u: number): Flat2[] => (round === 0 || u
 
 /** Seconds a round takes on the table. */
 const ROUND_S = 3.4;
-/** Seconds of quiet before the table replays its round, and between replays. */
-const TOUR_START_S = 1.4;
-const TOUR_AFTER_TOUCH_S = 3.6;
-const TOUR_GAP_S = 4;
-
 /** The tokens' markup in each cell for a round at rest: the server's picture, and the one Reset restores. */
 function restMarkup(round: number): Record<string, string> {
   const points = homesOf(round);
@@ -255,13 +250,11 @@ export function TerrainCurriculum({ className }: { className?: string }) {
   const visible = useInView(svgHost);
   const refs = useRef<Refs>({ tokens: [], cells: new Map(), back: [], front: [] });
   /** What the table is doing: resting on a round, or running one from `start` (page seconds). */
-  const motion = useRef<{ round: number; start: number | null; frame: number; quietUntil: number }>({
+  const motion = useRef<{ round: number; start: number | null; frame: number }>({
     round: DEFAULT_ROUND,
     start: null,
     frame: 0,
-    quietUntil: 0,
   });
-  const visibleRef = useRef(visible);
 
   // Collect the token, cell and shuttle nodes the server drew.
   useEffect(() => {
@@ -277,7 +270,7 @@ export function TerrainCurriculum({ className }: { className?: string }) {
     return () => cancelAnimationFrame(m.frame);
   }, []);
 
-  /** Run a round from its start (a new round, or the tour replaying the one shown). */
+  /** Play one round from its start. */
   const run = (next: number) => {
     const m = motion.current;
     cancelAnimationFrame(m.frame);
@@ -298,7 +291,6 @@ export function TerrainCurriculum({ className }: { className?: string }) {
       else {
         m.frame = 0;
         m.start = null;
-        m.quietUntil = Math.max(m.quietUntil, performance.now() + TOUR_GAP_S * 1000);
       }
     };
     m.frame = requestAnimationFrame(tick);
@@ -315,38 +307,17 @@ export function TerrainCurriculum({ className }: { className?: string }) {
     placeAll(refs.current, at, 1);
   };
 
-  const touched = () => {
-    // A round the reader starts runs to its end first; the tour waits a while after that.
-    motion.current.quietUntil = performance.now() + (ROUND_S + TOUR_AFTER_TOUCH_S) * 1000;
-  };
-
-  // The idle tour: while the table is on screen and nobody touches it, it replays the round it shows.
   useEffect(() => {
-    visibleRef.current = visible;
-    if (!visible || still()) {
-      if (!visible && motion.current.frame) settle(motion.current.round);
-      return;
-    }
-    const m = motion.current;
-    m.quietUntil = Math.max(m.quietUntil, performance.now() + TOUR_START_S * 1000);
-    const timer = window.setInterval(() => {
-      if (!visibleRef.current || m.frame || performance.now() < m.quietUntil || m.round === 0) return;
-      m.quietUntil = performance.now() + (ROUND_S + TOUR_GAP_S) * 1000;
-      run(m.round);
-    }, 250);
-    return () => window.clearInterval(timer);
-    // run and settle read refs only; the tour restarts when the table comes into view.
+    if (!visible && motion.current.frame) settle(motion.current.round);
   }, [visible]);
 
   const advance = () => {
     if (round >= MAX_ROUND) return;
-    touched();
     const next = round + 1;
     setRound(next);
     run(next);
   };
   const restart = () => {
-    touched();
     setRound(DEFAULT_ROUND);
     settle(DEFAULT_ROUND);
   };
@@ -393,8 +364,8 @@ export function TerrainCurriculum({ className }: { className?: string }) {
           data-source-round={round}
           data-counts={counts.join(' ')}
         >
-          <div ref={svgHost} onPointerEnter={touched} onFocusCapture={touched}>
-            <IsoFigure width={WIDTH} height={HEIGHT} fit={PHONE_FIT} label={drawingLabel(round)} describedBy={descriptionId}>
+          <div ref={svgHost}>
+            <IsoFigure width={WIDTH} height={HEIGHT} fit={PHONE_FIT} label="Terrain training table with eight levels for twenty robots" description={drawingLabel(round)} describedBy={descriptionId}>
               {LAYERS.map((layer, index) => {
                 if (layer.kind !== 'slot') return <PartView key={index} part={layer} />;
                 if (layer.slot === 'back-shuttle') return shuttle('back', BACK_SHUTTLE, 'back-shuttle');

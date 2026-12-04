@@ -60,7 +60,8 @@ describe('/now/', () => {
 
   it('states the as-of date in the lead from the data', () => {
     const container = renderPage();
-    expect(container.textContent).toContain('which way it is moving, as of 20 November 2026.');
+    const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(NOW_AS_OF));
+    expect(container.textContent).toContain(`which way it is moving, as of ${date}.`);
   });
 
   it('opens with the shared data-page header: title, lead dated from the data, anchors, no section links', () => {

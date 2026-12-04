@@ -52,8 +52,8 @@ import {
  * its tally supports, and a cursor marks the measured rate; pins mark the
  * true rates. The lit bar between the rules spans the stretch the two ranges
  * share. With 10 trials the measured rates jump from run to run and the
- * ranges overlap widely; with 300 they stand apart. "Run the trials again"
- * draws a fresh run; when nobody touches the figure it reruns by itself.
+ * ranges can overlap widely. "Run the trials again" draws a new sample.
+ * Changing the trial count keeps the same sample sequence for comparison.
  *
  * Illustrative teaching pair, not measured policies. The article's numbers:
  * Snyder and colleagues give 10 or 50 trials as small feasible samples, and
@@ -123,11 +123,6 @@ export function landedAt(t: number, count: number): number {
   return Math.max(0, Math.min(count, Math.floor(((t - FALL_S) / logSeconds(count)) * count) + 1));
 }
 
-/** The idle tour: the first rerun after this long in view, then this long after each run ends. */
-const TOUR_FIRST_MS = 1400;
-const TOUR_HOLD_MS = 2800;
-/** After the reader acts, the tour waits this long before it starts again. */
-const QUIET_MS = 3600;
 /** Falling tiles drawn at once in each field, at most (300 trials keep about 24 in the air). */
 const FALL_POOL = 30;
 const JAW_S = 0.16;
@@ -212,7 +207,6 @@ export function TrialTally({ className }: { className?: string }) {
     rates: { ...initial.rates },
   });
   const frame = useRef(0);
-  const touched = useRef(0);
 
   /** Puts the jaws, cursors and lit bar where `live` says. */
   const placeCalipers = useCallback(() => {
@@ -314,41 +308,6 @@ export function TrialTally({ className }: { className?: string }) {
     if (!visible && latest.current.running) settle(latest.current.count, latest.current.run);
   }, [visible, settle]);
 
-  // The reader's own actions anywhere in the figure hold the idle tour off.
-  useEffect(() => {
-    const root = anchor.current?.closest('[data-figure-frame]');
-    if (!root) return;
-    const touch = () => {
-      touched.current = performance.now();
-    };
-    const events = ['pointerdown', 'keydown', 'focusin', 'wheel'] as const;
-    for (const name of events) root.addEventListener(name, touch);
-    return () => {
-      for (const name of events) root.removeEventListener(name, touch);
-    };
-  }, []);
-
-  // The idle tour: in view, at rest and untouched for a while, the board runs its trials again.
-  const firstTour = useRef(true);
-  useEffect(() => {
-    if (!visible || running || still()) return;
-    const wait = firstTour.current ? TOUR_FIRST_MS : TOUR_HOLD_MS;
-    let timer = 0;
-    const check = () => {
-      const quiet = performance.now() - touched.current;
-      if (touched.current && quiet < QUIET_MS) {
-        timer = window.setTimeout(check, QUIET_MS - quiet + 50);
-        return;
-      }
-      firstTour.current = false;
-      const next = latest.current.run + 1;
-      setRun(next);
-      start(latest.current.count, next);
-    };
-    timer = window.setTimeout(check, wait);
-    return () => window.clearTimeout(timer);
-  }, [visible, running, start]);
-
   const choose = (id: `${TrialCount}`) => {
     const next = Number(id) as TrialCount;
     setCount(next);
@@ -433,7 +392,7 @@ export function TrialTally({ className }: { className?: string }) {
       figureId="trial-tally"
       className={className}
       kicker="Small samples"
-      heading="Ten trials cannot rank a 70% and an 85% policy"
+      heading="Small samples can put the weaker policy ahead"
       controls={
         <div ref={anchor} className="flex flex-wrap items-end gap-x-6 gap-y-1">
           <PresetGroup label="Trials per policy" presets={COUNTS} value={`${count}`} onChange={choose} testId="tally-count" />
@@ -468,7 +427,7 @@ export function TrialTally({ className }: { className?: string }) {
           </IsoFigure>
         </AnatomyStage>
       }
-      caption="At 10 trials the ranges overlap; a few hundred trials set the 85% policy clearly apart."
+      caption="Each caliper spans a 95% confidence interval, which usually narrows when you raise the trial count from 10 to 300."
       method={
         <>
           <p>

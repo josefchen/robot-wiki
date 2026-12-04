@@ -617,6 +617,10 @@ details[data-figure-fold='method']:not([open])::details-content {
   cursor: pointer;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .figure-action[data-replay-motion] { display: none; }
+}
+
 .figure-action:hover {
   color: var(--ink);
 }

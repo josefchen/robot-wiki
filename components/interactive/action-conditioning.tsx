@@ -1,9 +1,9 @@
 'use client';
 
+import { FigureReplayButton } from '@/components/motion/figure-replay-button';
 import { useEffect, useId, useRef, useState } from 'react';
 import { ChartDescription } from '@/components/ui/chart-description';
 import {
-  INSTRUMENT_SECONDARY_CONTROL_CLASS,
   InstrumentFigure,
   InstrumentReset,
   PresetGroup,
@@ -461,15 +461,16 @@ export function ActionConditioning({
             }}
             testId="video-model"
           />
-          <button
+          <FigureReplayButton
             type="button"
             data-brand-control-id="control:secondary-action"
             onClick={play}
             data-testid="play-futures"
-            className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
+            playing={playing !== null}
+            stillText="Compare the final positions for the two actions."
           >
             {playing !== null ? 'Stop' : 'Play the futures'}
-          </button>
+          </FigureReplayButton>
         </>
       }
       adjust={

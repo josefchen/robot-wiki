@@ -26,12 +26,12 @@ export const EXPLAINER_WORDS = {
     kicker: 'Robot anatomy · the arm',
     question: 'What is a robot arm made of?',
     takeaway:
-      'A robot arm is a chain: each motor moves everything after it, so the motors nearest the base work hardest.',
+      'Stretching the arm moves the weight of its links farther from the shoulder, so the shoulder lift needs more turning force.',
     steps: [
       'This small robot arm has six motors (highlighted), one at each joint, where the arm bends or turns.',
       'Pull it apart. Plastic parts and motors take turns, from the base to the gripper. Tap any part to see what it does.',
-      'Each motor holds up every part further out, toward the gripper. With the arm stretched out, which motor works hardest to stop it sagging?',
-      'So the motors near the base must be strongest, and the gripper can carry only light things. Linked parts like this form a kinematic chain.',
+      'The base turns the arm sideways. Other joints lift parts against gravity. With the arm stretched out, which motor works hardest to stop it sagging?',
+      'Tucking the arm brings its weight closer to the shoulder and reduces the effort needed to hold the kinematic chain still.',
     ],
     concept: {
       name: 'This chain of rigid parts and joints is called a kinematic chain',
@@ -40,8 +40,8 @@ export const EXPLAINER_WORDS = {
       href: 'https://robot-wiki.com/classical/kinematics/',
     },
     selfCheck: {
-      q: 'Which motor would you make the strongest, and why?',
-      a: 'The shoulder. It holds up the whole arm, and the further the arm reaches, the more it has to hold.',
+      q: 'Which motor benefits most when you tuck this arm in?',
+      a: 'The shoulder lift. The arm weighs the same in both poses, but its weight acts closer to the shoulder when folded.',
     },
     parts: [
       'Base', 'Base motor', 'Shoulder bracket', 'Shoulder lift motor', 'Upper arm', 'Elbow motor', 'Forearm',
@@ -52,13 +52,13 @@ export const EXPLAINER_WORDS = {
     kicker: 'Robot anatomy · the humanoid',
     question: 'Where do a humanoid robot\'s motors go?',
     takeaway:
-      'Over half of a humanoid\'s motors move its legs and keep it balanced, hands with fingers need about as many again, and the battery limits how long it can work.',
+      'The standard Unitree G1 uses 12 of its 23 joint motors in its legs, and the EDU version offers hands with seven motors each.',
     steps: [
       'A humanoid is shaped like us so it can use our doors, stairs and tools.',
-      'It has 23 motors, one in each joint, where the body bends or turns. Guess where most of them are.',
+      'This standard Unitree G1 has 23 joint motors. Guess which part of its body has the most.',
       'The legs carry the whole body, about 35 kilograms, and keep it from falling, so they get the strongest motors.',
       'The chest cover swings open: the battery and computer sit inside. One charge lasts only about two hours, which limits its working time.',
-      'Each motor adds one way to move, called a degree of freedom. Hands with fingers need about as many motors as the legs.',
+      'Each independent movement is a degree of freedom. The standard hands are fixed. Each optional hand on the G1 EDU has seven motors.',
     ],
     concept: {
       name: 'Each independent way a robot can move is called a degree of freedom',
@@ -67,8 +67,8 @@ export const EXPLAINER_WORDS = {
       href: 'https://robot-wiki.com/data-hardware/hardware-taxonomy/',
     },
     selfCheck: {
-      q: 'What stops a humanoid working a full shift today?',
-      a: 'Mostly the battery. This robot runs for about two hours on a charge, a quarter of an eight-hour shift, so it needs battery swaps or charging breaks.',
+      q: 'What would the G1 need to keep working through an eight-hour shift?',
+      a: 'Unitree lists about two hours per charge. Keeping this G1 running across a shift would require fresh batteries or time to recharge.',
     },
     parts: ['Legs', 'Arms', 'Waist', 'Hands', 'Torso and head'],
   },
@@ -81,7 +81,7 @@ export const EXPLAINER_WORDS = {
       'Most robots hold things with a simple clamp: two fingers and one motor. It can only open and close.',
       'Your hand packs about 20 ways to move into a small space: each finger bends at three joints and swings sideways at the knuckle.',
       'A robot hand that copies yours can have a motor at every joint. This one has 16, where the clamp has one.',
-      'Your fingertips are packed with touch sensors that feel a slip begin. Robot fingers need sensors too; a plain clamp feels nothing.',
+      'Touch sensors in your fingertips help you notice a slip. The simple clamp in this scene has no fingertip sensors to detect one.',
       'A test: turn a held key a quarter turn, using only the fingers. Moving things within the hand is called dexterous manipulation.',
     ],
     concept: {
@@ -122,11 +122,11 @@ export const EXPLAINER_WORDS = {
     kicker: 'Legged robots · balance',
     question: 'Why are two legs harder than four?',
     takeaway:
-      'A robot stays up while its balance point is over the patch between its feet; four feet make a big patch, two make a tiny one.',
+      'Foot placement determines where a stationary robot can balance, and taking a step changes that area.',
     steps: [
       'Every body has a balance point, where its weight is centered. The dot marks it on a robot dog and a humanoid.',
-      'The shaded patch spans the feet on the ground. While the spot straight below the dot stays inside it, the robot stays up.',
-      'Both robots get the same push, and both balance points move the same distance forward.',
+      'The shaded patch spans the feet on the ground. A stationary robot can balance when the spot straight below the dot lies inside it.',
+      'Move both balance points forward by the same distance. Which one crosses the front edge of its patch first?',
       'When walking, only some feet touch the ground. The patch shrinks, the spot often falls outside it, and each new step catches the fall.',
       'This patch is called the support polygon. Balance changes fast: one robot dog adjusts its legs 200 times a second to stay up.',
     ],
@@ -148,7 +148,7 @@ export const EXPLAINER_WORDS = {
       'Only by changing its four propeller speeds: speed up the back pair to tilt and fly forward, and speed up one spinning pair to turn.',
     steps: [
       'Four motors, a battery and a flight computer. Seen from above, two propellers spin clockwise and two counter-clockwise.',
-      'Spin all four at the same speed and it hovers: their upward push matches its weight. Faster together, it climbs.',
+      'A level drone hovers when the four propellers together push up as hard as gravity pulls down. More thrust starts a climb.',
       'Now fly forward. No propeller points forward, so something else has to push it that way.',
       'Each propeller twists the drone against its spin. Speed up the clockwise pair and their twist wins: the drone turns counter-clockwise.',
       'A gust tips it. The flight computer feels the tilt and resets the four speeds, often 400 times a second. This is attitude control.',
@@ -175,7 +175,7 @@ export const EXPLAINER_WORDS = {
       'Pick a random point. Step a short way toward it from the closest spot already reached. Keep the step only if it hits nothing.',
       'Repeat thousands of times. The kept steps branch out into a tree that creeps into every open gap.',
       'When a branch reaches the goal, follow it back to the start. Then cut every corner where a straight shortcut is safe.',
-      'Drag the shelf: the tree regrows. A fast version of this rapidly-exploring random tree plans a typical arm path in 40 millionths of a second.',
+      'Drag the shelf to regrow the rapidly-exploring random tree. In a separate seven-joint benchmark, VAMP took a median of 40 millionths of a second.',
     ],
     concept: {
       name: 'Growing a tree of random safe steps is called a rapidly-exploring random tree',
@@ -195,7 +195,7 @@ export const EXPLAINER_WORDS = {
       'A pinch holds only if each finger pushes within a narrow cone set by friction; tilt the grip outside the cones and the object slides out.',
     steps: [
       'Two fingers pinch a block straight across and lift it. It holds.',
-      'A fingertip can push straight in or at a slant. Any push inside this cone holds; slant further and the finger slides.',
+      'A fingertip can push straight in or at a slant. Friction sets the steepest angle before sliding begins. Lifting the weight also takes enough squeeze.',
       'Now it grabs the block with a tilted grip and lifts. The fingers squeeze along the line between them.',
       'A slippery block narrows the cones. At this tilt, rubber holds, while plastic and ice slip.',
       'Robots place their fingers so the squeeze line sits well inside both cones. Each cone is called a friction cone.',
@@ -219,7 +219,7 @@ export const EXPLAINER_WORDS = {
     steps: [
       'A depth camera also measures how far away each point is. Each point becomes a dot, but only on the side it sees.',
       'Cubes split space into a grid. Each box is either part of the mug or empty. Blocky, but simple.',
-      'A skin joins points on the surface into small flat triangles, giving the smooth, exact shape a robot needs to plan its grip.',
+      'A mesh joins surface points into small flat triangles. Their shape helps the robot choose where its fingers could touch the mug.',
       'Soft blobs overlap into one surface. Each blob can also carry color, so together they can look like a photo.',
       'Same mug, four ways to store it. Each trades detail against speed and memory. These are scene representations.',
     ],
@@ -231,14 +231,14 @@ export const EXPLAINER_WORDS = {
     },
     selfCheck: {
       q: 'Why might one robot keep the same mug both as cubes and as a skin?',
-      a: 'Each answers a different question. Cubes say "is this space free?" in a single look-up, which suits checking that the arm won\'t bump into anything. A skin gives the exact smooth surface, which is what planning a grasp needs.',
+      a: 'Each answers a different question. Cubes say "is this space free?" in a single look-up, which suits checking that the arm won\'t bump into anything. A mesh approximates the mug surface with triangles, so a planner can look for fingertip contact points.',
     },
   },
   whereami: {
     kicker: 'State estimation · knowing where you are',
     question: 'Does a robot know where it is?',
     takeaway:
-      'A robot never knows exactly where it is: it keeps a best guess and a cloud of doubt, and moving grows the doubt while every measurement shrinks it.',
+      'Wheel errors accumulate as this rover moves, and a clear sighting of a known landmark narrows its position estimate more than a noisy sighting.',
     steps: [
       'It drives by counting wheel turns. Each turn adds a little error, so its guess slips further off and its cloud of doubt grows.',
       'Now its camera spots a landmark: a sign it already knows, at a known place on its map.',
@@ -260,11 +260,11 @@ export const EXPLAINER_WORDS = {
     kicker: 'Robot learning · teleoperation',
     question: 'How do robots learn new tasks?',
     takeaway:
-      'A person moves a copy of the arm, the robot mirrors it, and every moment becomes an example for the robot to imitate.',
+      'As a person steers the leader arm, the follower copies its joints and records the camera views and positions that make up a demonstration.',
     steps: [
       'A person moves a copy of the arm, and the robot copies every move. Drag the copy\'s hand: put the block on the circle.',
       'While it records, the robot saves what its camera sees and where every joint is, 30 times a second. Each save is one example.',
-      'Each recorded run is a demonstration. After many, the robot learns to copy them and moves alone, beside a faint replay of one.',
+      'Each recorded run is a demonstration. The solo arm follows a scripted variation here. In a lab, a policy learns from many demonstrations.',
       'Steering a robot through a copy of itself is teleoperation. Learning to repeat the recordings on its own is imitation learning.',
     ],
     concept: {
@@ -282,13 +282,13 @@ export const EXPLAINER_WORDS = {
     kicker: 'Robot learning · simulation',
     question: 'How do robots learn to walk without breaking?',
     takeaway:
-      'They practice in thousands of slightly different simulated worlds at once, so the real world is just one more variation.',
+      'Training on varied simulated floors can help a robot handle a new floor, and a hardware trial tests how much transfers.',
     steps: [
-      'This robot exists only inside a computer. It tries to walk, falls, starts over and does a little better each time.',
+      'This animation illustrates training. Falls and restarts follow a script. In training, the learner uses the results of earlier attempts to change its next actions.',
       'Now run 4,096 copies at once on one computer. All their tries train one shared brain, so every fall teaches it.',
       'Make every world a little different: slippery or grippy ground, heavier bodies, random shoves. Shuffle to deal new worlds.',
-      'One tile is the real world. Two robots step onto it: one practiced in just one world, the other in all 4,096.',
-      'After thousands of different worlds, the real world is just one more. This is massively parallel simulation with domain randomization.',
+      'One tile stands for a hardware test. Compare the two example walkers on a floor that differs from the one the first walker practiced on.',
+      'Massively parallel simulation produces many attempts at once, and domain randomization varies their conditions. A hardware test checks what transfers.',
     ],
     concept: {
       name: 'Training thousands of copies at once is massively parallel simulation, and varying their worlds is domain randomization',
@@ -298,7 +298,7 @@ export const EXPLAINER_WORDS = {
     },
     selfCheck: {
       q: 'Why vary the worlds instead of building one perfect copy of the real one?',
-      a: 'No copy is ever perfect: real ground, weight and bumps always differ a little. A robot that copes with thousands of different worlds treats the real one as just one more.',
+      a: 'No copy is ever perfect: real ground, weight and bumps always differ a little. Practicing across those differences can help when the real floor falls within that range. A floor outside the practice range can still trip the robot.',
     },
   },
 } as const satisfies Record<string, ExplainerWords>;

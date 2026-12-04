@@ -1,11 +1,11 @@
 'use client';
 
+import { FigureReplayButton } from '@/components/motion/figure-replay-button';
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ChartDescription } from '@/components/ui/chart-description';
 import {
   ControlField,
   ControlLabel,
-  INSTRUMENT_SECONDARY_CONTROL_CLASS,
   INSTRUMENT_SLIDER_CLASS,
   InstrumentFigure,
   InstrumentReset,
@@ -483,15 +483,16 @@ export function CompoundingError({
             onChange={chooseRun}
             testId="run-preset"
           />
-          <button
+          <FigureReplayButton
             type="button"
             data-brand-control-id="control:secondary-action"
             onClick={toggleRun}
             data-testid="ce-run"
-            className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
+            playing={running}
+            stillText="Both paths show the full task. Change its length to compare the gap."
           >
             {running ? 'Stop' : 'Play the run'}
-          </button>
+          </FigureReplayButton>
         </>
       }
       adjust={

@@ -64,11 +64,6 @@ export function valueTextFor(id: BodyId, s: number): string {
 /** A full swing takes this long, a short step a little over a quarter of a second; each eases in and out. */
 const SWING_S = 1.9;
 const STEP_S = 0.25;
-/** The idle tour waits this long before it starts, holds each end this long, and comes back this long after the reader's last touch. */
-const TOUR_START_S = 1.4;
-const TOUR_HOLD_S = 2.6;
-const TOUR_RESUME_S = 6;
-
 const calm = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && asksForStillness();
 const ease = (u: number) => {
   const t = Math.min(Math.max(u, 0), 1);
@@ -84,10 +79,6 @@ interface Live {
   length: number;
   body: BodyId;
   pending: BodyId | null;
-  touring: boolean;
-  held: number;
-  idle: number;
-  quietUntil: number;
 }
 
 /** Start a move from where the arm is now. */
@@ -96,7 +87,6 @@ function aim(st: Live, next: number) {
   st.target = next;
   st.t = 0;
   st.length = STEP_S + (SWING_S - STEP_S) * Math.abs(next - st.s);
-  st.held = 0;
 }
 
 export function FreeFloatingArm({ className }: { className?: string }) {
@@ -109,7 +99,7 @@ export function FreeFloatingArm({ className }: { className?: string }) {
   /** The swing as drawn (0 folded, 1 reached) and where it is heading. */
   const [s, setS] = useState(1);
   const [target, setTargetState] = useState(1);
-  const live = useRef<Live>({ s: 1, from: 1, target: 1, t: 0, length: 0, body: 'lab', pending: null, touring: true, held: 0, idle: 0, quietUntil: 0 });
+  const live = useRef<Live>({ s: 1, from: 1, target: 1, t: 0, length: 0, body: 'lab', pending: null });
   const frame = useRef(0);
   const visible = useInView(stageRef);
 
@@ -118,20 +108,6 @@ export function FreeFloatingArm({ className }: { className?: string }) {
     // Real time, so a slow device still finishes a swing on time; a long gap (a hidden tab) is cut short.
     const dt = Math.min((now - last) / 1000, 0.12);
     const still = calm();
-    // The tour: hold at one end, then send the arm to the other.
-    if (st.touring && !still) {
-      st.idle += dt;
-      const resting = st.s === st.target;
-      if (resting) st.held += dt;
-      if (st.idle > TOUR_START_S && resting && st.held > TOUR_HOLD_S) {
-        aim(st, st.target > 0.5 ? 0 : 1);
-        setTargetState(st.target);
-      }
-    } else if (!st.touring && !still && st.quietUntil > 0 && now > st.quietUntil && st.s === st.target && !st.pending) {
-      st.touring = true;
-      st.held = 0;
-      st.idle = TOUR_START_S;
-    }
     if (st.s !== st.target) {
       st.t += dt;
       const share = still || st.length <= 0 ? 1 : st.t / st.length;
@@ -146,7 +122,7 @@ export function FreeFloatingArm({ className }: { className?: string }) {
       setTargetState(1);
     }
     setS(st.s);
-    const moving = st.s !== st.target || st.pending !== null || st.touring || st.quietUntil > now;
+    const moving = st.s !== st.target || st.pending !== null;
     frame.current = moving && !still ? requestAnimationFrame((t) => step(t, now)) : 0;
   }, []);
 
@@ -168,13 +144,6 @@ export function FreeFloatingArm({ className }: { className?: string }) {
     };
   }, [visible, kick]);
 
-  /** The reader took over: the tour stops, and comes back a while after their last touch. */
-  const touch = () => {
-    const st = live.current;
-    st.touring = false;
-    st.quietUntil = performance.now() + TOUR_RESUME_S * 1000;
-  };
-
   /** Reduced motion: every move is a jump, and a new body is fitted at once. */
   const jump = (next: number) => {
     const st = live.current;
@@ -192,7 +161,6 @@ export function FreeFloatingArm({ className }: { className?: string }) {
 
   const sendTo = (next: number) => {
     const st = live.current;
-    touch();
     if (calm()) {
       jump(next);
       return;
@@ -207,7 +175,6 @@ export function FreeFloatingArm({ className }: { className?: string }) {
   const choose = (next: BodyId) => {
     const st = live.current;
     setChosen(next);
-    touch();
     st.pending = next === st.body ? null : next;
     if (calm()) {
       jump(1);
@@ -238,7 +205,7 @@ export function FreeFloatingArm({ className }: { className?: string }) {
       kicker="Free-floating arm"
       heading="With nothing to push on, the arm turns the spacecraft"
       controls={
-        <div className="flex flex-wrap items-end gap-x-6 gap-y-1" onPointerDown={touch} onFocus={touch}>
+        <div className="flex flex-wrap items-end gap-x-6 gap-y-1">
           <PresetGroup label="The body" presets={BODIES} value={chosen} onChange={choose} testId="floating-body" />
           <button
             type="button"
@@ -253,7 +220,7 @@ export function FreeFloatingArm({ className }: { className?: string }) {
         </div>
       }
       adjust={
-        <div className="grid gap-3" onPointerDown={touch} onFocus={touch}>
+        <div className="grid gap-3">
           <SliderRow htmlFor={sliderId} label="Shoulder swing" value={<span data-testid="floating-swing-value">{Math.round(SWING_DEGREES * s)} degrees</span>}>
             <input
               id={sliderId}

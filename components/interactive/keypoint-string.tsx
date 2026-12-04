@@ -159,7 +159,8 @@ export function KeypointString({ className }: { className?: string }) {
               width={WIDTH}
               height={HEIGHT}
               describedBy={drawingId}
-              label={`A camera on a post looks through a framed grid, its image, at a toolbox. A ring on the grid is the point the model picked; a lit string runs from the lens through the ring, and a depth camera's beam meets the toolbox's handle on the same line. ${
+              label="Camera ray from an image point to a toolbox handle"
+              description={`A camera on a post looks through a framed grid, its image, at a toolbox. A ring on the grid is the point the model picked; a lit string runs from the lens through the ring, and a depth camera's beam meets the toolbox's handle on the same line. ${
                 place === 'on'
                   ? "Paid out to the depth reading, the string's bead, the arm's target, sits on the handle."
                   : place === 'image'

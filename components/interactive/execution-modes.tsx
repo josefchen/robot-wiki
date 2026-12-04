@@ -1,11 +1,11 @@
 'use client';
 
+import { FigureReplayButton } from '@/components/motion/figure-replay-button';
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ChartDescription } from '@/components/ui/chart-description';
 import {
   ControlField,
   ControlLabel,
-  INSTRUMENT_SECONDARY_CONTROL_CLASS,
   INSTRUMENT_SLIDER_CLASS,
   InstrumentFigure,
   InstrumentReadout,
@@ -371,15 +371,16 @@ export function ExecutionModes({ className }: { className?: string }) {
             onChange={(id) => chooseDelay(DELAY_PRESETS.find((p) => p.id === id)?.ms ?? DEFAULT_DELAY_MS)}
             testId="em-delay"
           />
-          <button
+          <FigureReplayButton
             type="button"
             data-brand-control-id="control:secondary-action"
             onClick={toggleRun}
             data-testid="em-run"
-            className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
+            playing={running}
+            stillText="Change the handover mode to compare the three paths."
           >
             {running ? 'Stop the track' : 'Run the track'}
-          </button>
+          </FigureReplayButton>
         </>
       }
       adjust={

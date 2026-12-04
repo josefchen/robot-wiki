@@ -238,7 +238,8 @@ export function ScopeFollow({ className }: { className?: string }) {
             <IsoFigure
               width={WIDTH}
               height={HEIGHT}
-              label={`A laparoscopic box trainer on a bench: two instruments enter through ports over a peg board, and a robot arm holds the laparoscope in a third port; its lit pool of light on the board is what the camera sees. ${
+              label="Laparoscopic camera following an instrument tip"
+              description={`A laparoscopic box trainer on a bench: two instruments enter through ports over a peg board, and a robot arm holds the laparoscope in a third port; its lit pool of light on the board is what the camera sees. ${
                 mode === 'follow' ? 'The arm keeps the scope aimed at the right instrument tip.' : 'The scope stays where the surgeon put it.'
               } The tip is ${seen ? 'in' : 'out of'} view.`}
               describedBy={drawingId}

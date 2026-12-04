@@ -1,11 +1,11 @@
 'use client';
 
+import { FigureReplayButton } from '@/components/motion/figure-replay-button';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { ChartDescription } from '@/components/ui';
 import {
   ControlField,
   ControlLabel,
-  INSTRUMENT_SECONDARY_CONTROL_CLASS,
   INSTRUMENT_SLIDER_CLASS,
   InstrumentFigure,
   InstrumentReadout,
@@ -417,7 +417,7 @@ export function PerceptionLatency({ className }: { className?: string }) {
             onChange={(id) => choose(() => setAgility(Number(id)))}
             testId="agility"
           />
-          <button
+          <FigureReplayButton
             type="button"
             data-brand-control-id="control:secondary-action"
             onClick={() => {
@@ -426,10 +426,11 @@ export function PerceptionLatency({ className }: { className?: string }) {
               setRunning((value) => !value);
             }}
             data-testid="corridor-run"
-            className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
+            playing={running}
+            stillText="Change the sensor delay and compare the distance traveled before a response."
           >
             {running ? 'Stop the run' : 'Fly the corridor'}
-          </button>
+          </FigureReplayButton>
           <InstrumentReadout data-testid="latency-plain-readout" className="basis-full">
             {plainReadout}
           </InstrumentReadout>

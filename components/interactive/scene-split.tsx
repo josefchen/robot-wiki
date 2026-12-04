@@ -208,7 +208,8 @@ export function SceneSplit({
           <IsoFigure
             width={WIDTH}
             height={HEIGHT}
-            label={
+            label="Episode cards grouped by training and test scene"
+            description={
               mode === 'random'
                 ? `Twenty episode cards stand in a channel, five from each of four scenes, each printed with its scene's shape. A random split raises ${TEST_SIZE} cards, from ${scenesWord(testScenes.length)}, against the test rail; each of those scenes still has cards down in training.`
                 : `Twenty episode cards stand in a channel, five from each of four scenes, each printed with its scene's shape. Holding out scene 4 raises all ${PER_SCENE} of its cards against the test rail and leaves none of its shape in training.`

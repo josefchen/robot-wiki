@@ -1,11 +1,11 @@
 'use client';
 
+import { FigureReplayButton } from '@/components/motion/figure-replay-button';
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ChartDescription } from '@/components/ui/chart-description';
 import {
   ControlField,
   ControlLabel,
-  INSTRUMENT_SECONDARY_CONTROL_CLASS,
   INSTRUMENT_SLIDER_CLASS,
   InstrumentFigure,
   InstrumentReset,
@@ -394,15 +394,16 @@ export function RecedingHorizon({
             onChange={(id) => (id === 'diffusion' ? set(defaults.tp, defaults.ta) : set(MAX_TP, MAX_TP))}
             testId="horizon-preset"
           />
-          <button
+          <FigureReplayButton
             type="button"
             data-brand-control-id="control:secondary-action"
             onClick={toggleRun}
             data-testid="rh-run"
-            className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
+            playing={running}
+            stillText="Compare the part executed with the unused tail of the plan."
           >
             {running ? 'Stop the reader' : 'Run the reader'}
-          </button>
+          </FigureReplayButton>
         </>
       }
       adjust={

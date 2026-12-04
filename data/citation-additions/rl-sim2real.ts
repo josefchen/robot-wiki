@@ -6,6 +6,16 @@
 import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
+  {
+    id: 'emr-retargeting-2026',
+    title: 'EMR: Efficient and High-Fidelity Motion Retargeting for Humanoids and Dexterous Hands',
+    authors: ['Zuxing Lu', 'Jinyi Sun', 'Han Zhou', 'Changyin Sun', 'Xingxing Zuo'],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2612.03948',
+    url: 'https://arxiv.org/abs/2612.03948',
+    type: 'paper',
+  },
   // rl-for-robotics, 2026-11-12. Crossref record read 2026-11-12 (Science Robotics 10(105), 20 Aug 2025):
   // "Within 1 to 2.5 hours of real-world training, our approach outperformed other baselines".
   {

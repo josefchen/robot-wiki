@@ -37,13 +37,13 @@ describe('ScopeFollow', () => {
     expect(svg.querySelectorAll('[data-lit]')).toHaveLength(0);
     expect(svg.querySelectorAll('[data-tone="lit"]')).toHaveLength(1);
     expect(svg.querySelector('[data-part="pool"] [data-tone="lit"]')).not.toBeNull();
-    expect(svg.getAttribute('aria-label')).toMatch(/keeps the scope aimed at the right instrument tip/);
+    expect(svg).toHaveAccessibleDescription(/keeps the scope aimed at the right instrument tip/);
   });
 
   it('describes the drawing with the method paragraph that explains the trainer', () => {
     render(<ScopeFollow />);
     const svg = screen.getByTestId('scope-drawing').querySelector('svg')!;
-    expect(document.getElementById(svg.getAttribute('aria-describedby') ?? '')).toHaveTextContent(
+    expect(document.getElementById(svg.getAttribute('aria-describedby')?.split(' ')[0] ?? '')).toHaveTextContent(
       /^The drawing is a box trainer: two instruments and a robot-held laparoscope enter through fixed ports/,
     );
   });

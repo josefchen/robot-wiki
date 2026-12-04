@@ -2,7 +2,7 @@ import { act, fireEvent, screen } from '@testing-library/react';
 import { JSDOM } from 'jsdom';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
-import { HINT, NOISE_PRESETS, TOUR, TeacherStudent, WALKING, gapCm, readoutFor } from '@/components/interactive/teacher-student';
+import { HINT, TeacherStudent, WALKING, gapCm, readoutFor } from '@/components/interactive/teacher-student';
 import { HEADS, LOWER_PINS, PARK, PIN_LENGTH, STOP_TIP, TRUE_Z, carriageShift, groundAt, pinRest, pinShift, pinX } from '@/components/iso/figures/contour-gauge-track';
 import { CitationRecordsProvider } from '@/components/article/citation-records';
 import { formatViolation, inspectFigureDocument } from '@/lib/figure-system-check';
@@ -45,13 +45,11 @@ describe('contour gauge model', () => {
     expect(STOP_TIP + PIN_LENGTH).toBeGreaterThan(Math.max(...TRUE_Z) + PIN_LENGTH);
   });
 
-  it('reads the average gap in centimeters from the model, and tours the three presets', () => {
+  it('reads the average gap in centimeters for each reader-selected noise level', () => {
     expect(gapCm(DEFAULT_DEGRADATION)).toBe((reconstructionMae(DEFAULT_DEGRADATION) * 100).toFixed(1));
     expect(readoutFor(DEFAULT_DEGRADATION)).toBe('Guess off the real ground by 1.0 cm on average · 3 of 24 readings missing');
     expect(readoutFor(0)).toBe('Guess matches the real ground · no readings missing');
     expect(readoutFor(0.6)).toBe('Guess off the real ground by 8.2 cm on average · 17 of 24 readings missing');
-    expect([...TOUR].sort()).toEqual(NOISE_PRESETS.map((p) => p.id).sort());
-    expect(TOUR[TOUR.length - 1]).toBe('some');
   });
 });
 
@@ -122,9 +120,9 @@ describe('TeacherStudent', () => {
 
   it('describes the gauge and the model in words, and links the source of the idea', () => {
     const { container } = render(<TeacherStudent />);
-    const img = screen.getByRole('img', { name: /A contour gauge over a test track/ });
-    expect(img).toHaveAccessibleName(/3 of 24 pins did not drop, and the guess is off by 1\.0 cm on average/);
-    const description = container.querySelector(`[id="${CSS.escape(img.getAttribute('aria-describedby')!)}"]`);
+    const img = screen.getByRole('img', { name: /contour gauge/i });
+    expect(img).toHaveAccessibleDescription(/3 of 24 pins did not drop, and the guess is off by 1\.0 cm on average/);
+    const description = container.querySelector(`[id="${CSS.escape(img.getAttribute('aria-describedby')!.split(' ')[0])}"]`);
     expect(description?.textContent).toMatch(/15 percent proprioceptive degradation/);
     fireEvent.change(slider(), { target: { value: '90' } });
     expect(container.querySelector('[data-chart-description]')?.textContent).toMatch(/90 percent/);

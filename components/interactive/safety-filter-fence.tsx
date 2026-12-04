@@ -182,7 +182,8 @@ export function SafetyFilterFence({ className }: { className?: string }) {
             <IsoFigure
               width={WIDTH}
               height={HEIGHT}
-              label={`A sealed box swings an arm; a pen hangs from the arm on a spring and draws on a plate. A lit ring fence round a keep-out zone is the safety filter. ${
+              label="Pen path before and after a safety filter"
+              description={`A sealed box swings an arm; a pen hangs from the arm on a spring and draws on a plate. A lit ring fence round a keep-out zone is the safety filter. ${
                 phase === 'inside' ? 'The arm aims inside the fence, and the fence holds the pen at the nearest point on its edge.' : 'The arm aims outside the fence, and the pen draws exactly where it aims.'
               }`}
               describedBy={drawingId}

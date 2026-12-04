@@ -206,7 +206,7 @@ describe('GraspWrenchLab main view', () => {
   it('leads with the takeaway and keeps two controls outside the folds', () => {
     const { container } = render(<GraspWrenchLab />);
     expect(container.querySelector('[data-figure-title]')).toHaveTextContent(
-      'Three well-placed fingers hold firm against any push',
+      'Which directions can these contacts resist?',
     );
     const surface = screen.getByRole('slider', { name: /^How rough the surface is: friction coefficient mu/ });
     expect(surface.closest('details')).toBeNull();
@@ -230,7 +230,7 @@ describe('GraspWrenchLab main view', () => {
     expect(container.querySelectorAll('[data-push="resisted"]')).toHaveLength(8);
     expect(container.querySelectorAll('[data-push="slips"]')).toHaveLength(0);
     expect(container.querySelector('[data-readout]')).toHaveTextContent(
-      'Pulls from every direction are resisted: the grip holds',
+      'The grip resists all eight pulls and also resists twisting',
     );
   });
 

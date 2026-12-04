@@ -15,7 +15,7 @@ import {
 import { AnatomyStage } from '@/components/iso/anatomy-stage';
 import { PartView } from '@/components/iso/part-view';
 import { Dots, IsoFigure, Solid } from '@/components/iso/react/draw';
-import { asksForStillness, follow, useInView, useLoop, useReadout } from '@/components/iso/react/live';
+import { follow, useInView, useLoop, useReadout } from '@/components/iso/react/live';
 import { LiveSolid, writeSolid } from '@/components/iso/live-solid';
 import {
   CARRIAGE,
@@ -58,10 +58,7 @@ import {
  * The numbers are the authored teaching model in lib/sim2real.ts: chosen
  * terrain, a constructed error field that grows with the noise and seeded
  * missing readings. No teacher or student is trained. Changing the noise
- * sends the carriage along the track once to read the ground again. Until
- * the reader touches it, an idle tour steps through the three presets; it
- * waits while the figure is off screen, never runs under reduced motion,
- * and stops for good at the reader's first touch.
+ * sends the carriage along the track once to read the ground again.
  */
 
 type NoiseId = 'clean' | 'some' | 'very';
@@ -92,10 +89,6 @@ export const WALKING = 'Reading the ground through its legs';
 /** The one line under the drawing that says what to watch. */
 export const HINT = 'The blue pin heads are the robot’s guess of the ground · the plate behind them is cut to the true ground';
 
-/** The idle tour: clean readings, very noisy ones, then back to some noise. */
-export const TOUR: readonly NoiseId[] = ['clean', 'very', 'some'];
-const TOUR_START_MS = 1400;
-const TOUR_HOLD_MS = 4600;
 /** How fast the carriage walks the track, in drawing units a second. */
 const WALK_SPEED = 190;
 
@@ -186,37 +179,6 @@ export function TeacherStudent({
     kick();
   }, [degradation, kick]);
 
-  // ------------------------------------------------------------ the idle tour
-  const tourOver = useRef(false);
-  const tourStep = useRef(0);
-  const touched = () => {
-    tourOver.current = true;
-  };
-  useEffect(() => {
-    if (!visible || asksForStillness()) return;
-    let timer = 0;
-    const next = (delay: number) => {
-      timer = window.setTimeout(() => {
-        const focusInside = anchor.current?.closest('[data-figure-frame]')?.contains(document.activeElement) ?? false;
-        if (tourOver.current || focusInside) {
-          tourOver.current = true;
-          return;
-        }
-        const id = TOUR[tourStep.current % TOUR.length];
-        setDegradation(NOISE_PRESETS.find((p) => p.id === id)!.degradation);
-        tourStep.current += 1;
-        next(TOUR_HOLD_MS);
-      }, delay);
-    };
-    if (!tourOver.current) next(TOUR_START_MS);
-    return () => window.clearTimeout(timer);
-  }, [visible, anchor]);
-
-  const choose = (value: number) => {
-    touched();
-    setDegradation(value);
-  };
-
   const lost = missing === 0 ? 'every pin dropped onto the ground' : `${missing} of ${TERRAIN_CELLS} pins did not drop`;
   const label = `A contour gauge over a test track. A comb of ${TERRAIN_CELLS} pins hangs from a bridge over a strip of bumpy ground; each pin dropped until it touched the ground, so the row of blue pin heads is the student's guess of the ground. Behind the heads stands the teacher's plate, its edge cut to the true ground. At ${percent} percent leg-reading noise ${lost}, and the guess is off by ${gapCm(degradation)} cm on average.`;
   const description = `At ${percent} percent proprioceptive degradation the student's guess of the teacher's terrain is off by ${formatMeters(mae)} on average, action divergence ${formatDivergence(divergence)}, with ${missing} of ${TERRAIN_CELLS} leg readings missing; on the contour gauge each pin head is one point of the guess, set against the teacher's plate cut to the true ground.`;
@@ -234,7 +196,7 @@ export function TeacherStudent({
           label="Sensor noise"
           presets={NOISE_PRESETS}
           value={presetFor(degradation)}
-          onChange={(id) => choose(NOISE_PRESETS.find((p) => p.id === id)!.degradation)}
+          onChange={(id) => setDegradation(NOISE_PRESETS.find((p) => p.id === id)!.degradation)}
           testId="ts-noise"
         />
       }
@@ -252,16 +214,14 @@ export function TeacherStudent({
               max={100}
               step={1}
               value={percent}
-              onPointerDown={touched}
-              onKeyDown={touched}
-              onChange={(e) => choose(Number(e.target.value) / 100)}
+              onChange={(e) => setDegradation(Number(e.target.value) / 100)}
               aria-label={`Leg-reading noise, the proprioceptive degradation, currently ${percent} percent`}
               aria-valuetext={`${percent} percent: ${readoutFor(degradation)}`}
               className={INSTRUMENT_SLIDER_CLASS}
             />
             <SliderEnds low="clean" high="every reading lost" />
           </ControlField>
-          <InstrumentReset onClick={() => choose(defaultDegradation)} />
+          <InstrumentReset onClick={() => setDegradation(defaultDegradation)} />
         </>
       }
       stage={
@@ -273,8 +233,8 @@ export function TeacherStudent({
           data-testid="contour-gauge"
           data-missing={missing}
         >
-          <IsoFigure width={WIDTH} height={HEIGHT} fit={PHONE_FIT} label={label} describedBy={descriptionId}>
-            <g ref={anchor} onPointerDown={touched}>
+          <IsoFigure width={WIDTH} height={HEIGHT} fit={PHONE_FIT} label="Contour gauge comparing terrain and estimated height" description={label} describedBy={descriptionId}>
+            <g ref={anchor}>
               {PARTS.map((part, index) => {
                 if (part.kind !== 'slot') return <PartView key={index} part={part} />;
                 if (part.slot === 'lower-pins') {

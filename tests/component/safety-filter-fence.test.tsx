@@ -128,13 +128,13 @@ describe('SafetyFilterFence', () => {
     expect(svg.textContent).toBe('');
     // The one lit part is the fence, drawn as its far and near halves.
     expect(svg.querySelectorAll('[data-lit]')).toHaveLength(2);
-    expect(svg.getAttribute('aria-label')).toMatch(/nearest point on its edge/);
+    expect(svg).toHaveAccessibleDescription(/nearest point on its edge/);
   });
 
   it('describes the drawing with the method paragraph that explains the bench', () => {
     render(<SafetyFilterFence />);
     const svg = screen.getByTestId('fence-drawing').querySelector('svg')!;
-    expect(document.getElementById(svg.getAttribute('aria-describedby') ?? '')).toHaveTextContent(
+    expect(document.getElementById(svg.getAttribute('aria-describedby')?.split(' ')[0] ?? '')).toHaveTextContent(
       /^The sealed box stands for the policy and the lit ring fence for the filter\./,
     );
   });

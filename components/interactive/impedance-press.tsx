@@ -445,7 +445,8 @@ export function ImpedancePress({ className }: { className?: string }) {
                 width={WIDTH}
                 height={HEIGHT}
                 describedBy={drawingId}
-                label={`A spring press. A crosshead carries the target down a column, read on its ruler; the tool hangs from the crosshead's arm on a lit spring over the pan of a scale with a dial. ${
+                label="Spring press showing target position, stiffness and contact force"
+                description={`A spring press. A crosshead carries the target down a column, read on its ruler; the tool hangs from the crosshead's arm on a lit spring over the pan of a scale with a dial. ${
                   now > 0
                     ? `The target is past the pan, so the tool rests on it and the ${springOf(spring).label.toLowerCase()} spring is squeezed by the gap; the dial reads its push.`
                     : now < 0

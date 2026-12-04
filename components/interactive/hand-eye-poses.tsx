@@ -128,7 +128,7 @@ function writePieces(elements: Array<SVGGElement | SVGPathElement | null>, drawi
 
 function readout(poses: number): string {
   if (poses < MIN_POSES) return `${poses} ${poses === 1 ? 'pose' : 'poses'}: too few to solve`;
-  if (poses === MIN_POSES) return '3 poses: minimum to locate the camera on the wrist; relative uncertainty 1.0';
+  if (poses === MIN_POSES) return '3 poses about different axes can locate the wrist camera; relative uncertainty 1.0';
   return `${poses} poses: ${tighterThanMinimum(poses).toFixed(1)} times tighter than with 3`;
 }
 
@@ -137,7 +137,7 @@ function describe(poses: number): string {
     return `With ${poses} ${poses === 1 ? 'pose' : 'poses'} the camera's place on the wrist cannot be solved: OpenCV needs at least 2 motions about non-parallel axes, so 3 poses, and MoveIt reports the result plateaus after about 12 or 15 samples.`;
   }
   if (poses === MIN_POSES) {
-    return `With 3 poses, the minimum OpenCV requires, the camera's place on the wrist can just be solved; the illustrative uncertainty ring then tightens with more poses, and MoveIt reports the calibration typically plateaus after about 12 or 15 samples.`;
+    return `With 3 poses giving two turns about non-parallel axes, the camera's place on the wrist can be solved; the illustrative uncertainty ring then tightens with more poses, and MoveIt reports the calibration typically plateaus after about 12 or 15 samples.`;
   }
   return `With ${poses} poses the illustrative uncertainty ring around the wrist camera is ${tighterThanMinimum(poses).toFixed(1)} times tighter than at the minimum of 3 poses OpenCV requires; MoveIt reports the calibration typically plateaus after about 12 or 15 samples.`;
 }
@@ -191,7 +191,7 @@ export function HandEyePoses({ className }: { className?: string }) {
       figureId="hand-eye-poses"
       className={className}
       kicker="Hand-eye calibration"
-      heading="Camera calibration needs three poses; past twelve, little improves"
+      heading="Different wrist rotations reveal where the camera sits"
       controls={
         <SliderRow
           htmlFor={sliderId}
@@ -257,7 +257,7 @@ export function HandEyePoses({ className }: { className?: string }) {
           </Stage>
         </AnatomyStage>
       }
-      caption="Three poses are the minimum to locate the camera on the wrist, and past about twelve more poses add little."
+      caption="Locating the camera takes at least three poses with turns about different axes because repeating one turn leaves part of its placement unknown."
       method={
         <>
           <div>

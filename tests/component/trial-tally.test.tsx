@@ -115,7 +115,7 @@ describe('TrialTally model', () => {
 describe('TrialTally', () => {
   it('opens on 10 trials: the tallies, the overlap and one lit part', () => {
     const { container } = render(<TrialTally />);
-    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('Ten trials cannot rank a 70% and an 85% policy');
+    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('Small samples can put the weaker policy ahead');
     expect(container.querySelector('[data-readout]')).toHaveTextContent(readoutFor(10, 0));
     expect(readoutFor(10, 0)).toMatch(/^70% policy: 9 of 10 pass · 85% policy: 9 of 10 pass · ranges overlap by \d+ points$/);
     expect(screen.getByTestId('tally-count-10')).toHaveAttribute('aria-pressed', 'true');

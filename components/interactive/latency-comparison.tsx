@@ -1,11 +1,11 @@
 'use client';
 
+import { FigureReplayButton } from '@/components/motion/figure-replay-button';
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ChartDescription } from '@/components/ui/chart-description';
 import {
   ControlField,
   ControlLabel,
-  INSTRUMENT_SECONDARY_CONTROL_CLASS,
   INSTRUMENT_SLIDER_CLASS,
   InstrumentFigure,
   InstrumentReset,
@@ -385,15 +385,16 @@ export function LatencyComparison({
             onChange={(id) => chooseDelay(DELAY_PRESETS.find((p) => p.id === id)?.ms ?? defaultDelayMs)}
             testId="delay-preset"
           />
-          <button
+          <FigureReplayButton
             type="button"
             data-brand-control-id="control:secondary-action"
             onClick={toggleRun}
             data-testid="lc-run"
-            className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
+            playing={running}
+            stillText="Compare where each plan passes the obstacle."
           >
             {running ? 'Stop' : 'Play'}
-          </button>
+          </FigureReplayButton>
         </>
       }
       adjust={

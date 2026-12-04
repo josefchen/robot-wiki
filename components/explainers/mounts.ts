@@ -23,13 +23,13 @@ export const EXPLAINER_MOUNTS = {
   arm: {
     article: 'data-hardware/hardware-taxonomy',
     linkedFrom: ['classical/kinematics'],
-    caption: 'Each motor holds up every part beyond it, so the motors nearest the base need the most strength.',
+    caption: 'Stretching the arm moves its weight farther from the shoulder, so the shoulder lift must work harder.',
     cue: 'Pull the arm apart in the figure below, then guess which motor works hardest to hold it out straight.',
   },
   humanoid: {
     article: 'rl-sim2real/humanoid-wbc',
     linkedFrom: ['data-hardware/hardware-taxonomy'],
-    caption: "Most of a humanoid's motors keep it standing and walking, and its battery decides how long it can work.",
+    caption: "On the standard Unitree G1, twelve of the twenty-three joint motors move the legs.",
     cue: "Tap a body region in the figure below to see how a humanoid's motors are shared between legs, arms and hands.",
   },
   hand: {
@@ -47,19 +47,19 @@ export const EXPLAINER_MOUNTS = {
   upright: {
     article: 'rl-sim2real/legged-locomotion',
     linkedFrom: ['rl-sim2real/humanoid-wbc'],
-    caption: 'Four feet give a robot a wide patch to balance over and two feet a tiny one, so a pushed humanoid must step.',
+    caption: 'The same forward shift takes the standing humanoid past its front toes while the dog still has feet ahead of its weight.',
     cue: 'Push the dog and the humanoid in the figure below to see why fewer feet on the ground make balance harder.',
   },
   flying: {
     article: 'adjacent/drones',
     linkedFrom: [],
-    caption: 'A drone has no wings or rudder, so it moves and turns only by changing how fast each propeller spins.',
+    caption: 'This quadcopter tilts to redirect the lift from its four propellers.',
     cue: 'Make the drone in the figure below climb, fly forward and turn, and watch its four propeller speeds change.',
   },
   path: {
     article: 'classical/motion-planning',
     linkedFrom: [],
-    caption: 'A robot rarely knows the way around an obstacle in advance, but random safe steps grown into a tree find one.',
+    caption: 'The planner keeps collision-free steps and traces them backward from the goal to find a path.',
     cue: 'Drag the shelf in the figure below and the tree of random safe steps regrows around it to the goal.',
   },
   grip: {
@@ -77,7 +77,7 @@ export const EXPLAINER_MOUNTS = {
   whereami: {
     article: 'classical/state-estimation',
     linkedFrom: [],
-    caption: 'A robot never knows exactly where it is: moving makes it less sure and each landmark it sees makes it surer.',
+    caption: 'Wheel errors accumulate with distance, and a clear sighting of a known landmark narrows the position estimate more than a noisy sighting.',
     cue: 'Drive the robot in the figure below: its cloud of doubt grows as it moves and shrinks when it spots a landmark.',
   },
   puppeteer: {
@@ -89,7 +89,7 @@ export const EXPLAINER_MOUNTS = {
   worlds: {
     article: 'rl-sim2real/parallel-sim-rl',
     linkedFrom: ['rl-sim2real/sim2real-transfer'],
-    caption: 'Practice in thousands of slightly different simulated worlds makes the real world just one more variation.',
+    caption: 'Many simulated robots can train one walking policy, and a test on a real floor reveals which skills transfer.',
     cue: 'Zoom out in the figure below to see thousands of copies of one robot practice at once, then shuffle their worlds.',
   },
 } as const satisfies Record<ExplainerId, ExplainerMount>;

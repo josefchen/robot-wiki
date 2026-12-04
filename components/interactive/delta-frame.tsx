@@ -203,7 +203,8 @@ export function DeltaFrame({ className }: { className?: string }) {
               width={WIDTH}
               height={HEIGHT}
               describedBy={drawingId}
-              label={`A pen plotter whose tool is turned ${degrees} degrees on its turret. A dark stroke on the squared paper is the demonstration, 5 centimeters along the tool. The blue ink is the replay of the same move read in the ${
+              label="Pen plotter comparing table and tool coordinates"
+              description={`A pen plotter whose tool is turned ${degrees} degrees on its turret. A dark stroke on the squared paper is the demonstration, 5 centimeters along the tool. The blue ink is the replay of the same move read in the ${
                 frame === 'tool' ? "tool's frame, running down the stroke" : `table's frame, running along the rails and ending ${gap === 0 ? 'on the stroke' : `${gap} centimeters off it`}`
               }.`}
             >

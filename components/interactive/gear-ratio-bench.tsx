@@ -43,8 +43,7 @@ import {
  * torque × ratio × efficiency, speed = motor speed ÷ ratio, felt inertia =
  * rotor inertia × ratio². Choosing a preset swaps the cassette and runs the
  * lift at that joint's top speed, slowed by the same factor for every
- * cassette. An idle tour lifts with each cassette in turn until the reader
- * acts; reduced motion keeps the still pose.
+ * cassette. Choosing a cassette or pressing the lift button runs one cycle.
  */
 
 export const DEFAULT_DRIVE: DriveId = 'leg';
@@ -52,10 +51,6 @@ const PRESETS: readonly Preset<DriveId>[] = DRIVES.map((drive) => ({ id: drive.i
 
 /** Page seconds per second of the joint's motion: every cassette is slowed by the same factor. */
 export const SLOW = 40;
-/** The idle tour waits this long before its first lift, and resumes this long after the pointer leaves. */
-const TOUR_START_S = 1.4;
-const TOUR_RESUME_S = 3.6;
-
 const whole = (value: number) => Math.round(value).toLocaleString('en-US');
 export function figuresOf(drive: Drive) {
   const joint = jointOf(drive);
@@ -106,6 +101,7 @@ function describe(drive: Drive): string {
 export function GearRatioBench({ className }: { className?: string }) {
   const descriptionId = `${useId()}-description`;
   const [driveId, setDriveId] = useState<DriveId>(DEFAULT_DRIVE);
+  const [showLoad, setShowLoad] = useState(false);
   const drive = driveOf(driveId);
   const joint = jointOf(drive);
 
@@ -125,11 +121,6 @@ export function GearRatioBench({ className }: { className?: string }) {
     push: Math.log10(jointOf(DEFAULT).heavier),
     program: [] as Step[],
     holding: -1,
-    touring: true,
-    paused: false,
-    quiet: 0,
-    wait: TOUR_START_S,
-    lifted: false,
   });
   const frame = useRef(0);
 
@@ -183,29 +174,9 @@ export function GearRatioBench({ className }: { className?: string }) {
       };
       s.tach = ease(s.tach, moving ? target.speedRpm : 0, 0.12);
       s.push = ease(s.push, Math.log10(target.heavier), 0.35);
-      // The idle tour: lift with this cassette, then move on to the next one.
-      if (s.touring && !s.paused && !calm && s.program.length === 0) {
-        s.wait -= dt;
-        if (s.wait <= 0) {
-          if (s.lifted) {
-            const index = DRIVES.findIndex((d) => d.id === s.drive.id);
-            const next = DRIVES[(index + 1) % DRIVES.length]!;
-            s.drive = next;
-            setDriveId(next.id);
-          }
-          s.program = LIFT.map((p) => ({ ...p }));
-          s.lifted = true;
-          s.wait = 0.8;
-        }
-      }
-      if (s.paused && s.touring) {
-        s.quiet += dt;
-        if (s.quiet >= TOUR_RESUME_S) s.paused = false;
-      }
       draw();
       const settled = s.program.length === 0 && s.tach === 0 && s.push === Math.log10(target.heavier);
-      const more = !settled || (s.touring && !calm);
-      frame.current = more ? requestAnimationFrame(step) : 0;
+      frame.current = settled ? 0 : requestAnimationFrame(step);
     };
     frame.current = requestAnimationFrame(step);
   }, [draw, inView]);
@@ -219,12 +190,8 @@ export function GearRatioBench({ className }: { className?: string }) {
   }, [inView, kick]);
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
-  /** The reader took over: the tour stops for good. */
-  const takeOver = () => {
-    live.current.touring = false;
-  };
   const choose = (next: DriveId) => {
-    takeOver();
+    setShowLoad(false);
     setDriveId(next);
     const s = live.current;
     s.drive = driveOf(next);
@@ -234,7 +201,7 @@ export function GearRatioBench({ className }: { className?: string }) {
     kick();
   };
   const run = () => {
-    takeOver();
+    setShowLoad(true);
     const s = live.current;
     s.program = asksForStillness() ? [] : LIFT.map((p) => ({ ...p }));
     s.holding = -1;
@@ -248,15 +215,6 @@ export function GearRatioBench({ className }: { className?: string }) {
       className={className}
       kicker="Gear ratio"
       heading="Gearing down trades speed and give for torque"
-      onPointerEnter={() => {
-        live.current.paused = true;
-        live.current.quiet = 0;
-      }}
-      onPointerLeave={() => {
-        live.current.quiet = 0;
-        kick();
-      }}
-      onKeyDown={takeOver}
       controls={
         <div className="flex flex-wrap items-end gap-x-6 gap-y-1">
           <PresetGroup label="The gear cassette" presets={PRESETS} value={driveId} onChange={choose} testId="gear-drive" />
@@ -277,7 +235,7 @@ export function GearRatioBench({ className }: { className?: string }) {
           viewWidth={WIDTH}
           hint="Blue lever is the joint · weights 5 kg · dials: speed and push-back"
           readout={readoutFor(drive)}
-          status="Teaching model, real gear ratios"
+          status={showLoad ? `Model load limit: about ${f.holds} kg at 25 cm from the joint` : 'Teaching model, real gear ratios'}
           data-testid="gear-stage"
           data-drive={driveId}
         >

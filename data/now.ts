@@ -8,7 +8,7 @@
  *     here. The rows do not share an axis and are not ranked.
  *   - DEVELOPMENTS: the changes between DEVELOPMENTS_FROM and NOW_AS_OF
  *     that matter most, one sentence each, with what it means and what it
- *     does not mean, four each for models, deployments and policy.
+ *     does not mean, grouped into models, deployments and policy.
  *   - DELIVERY_GAPS: a promise or an announced figure against what has been
  *     delivered, each number labeled with what it counts.
  *
@@ -35,7 +35,7 @@ export type {
   TrajectoryUnit,
 } from './schemas/now.ts';
 
-export const NOW_AS_OF = '2026-11-20';
+export const NOW_AS_OF = '2026-12-02';
 
 /** The first day the developments list covers. */
 export const DEVELOPMENTS_FROM = '2026-10-22';
@@ -611,6 +611,30 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 ];
 
 export const DEVELOPMENTS: readonly Development[] = [
+  {
+    id: 'emr-retargeting',
+    date: '2026-12-02',
+    area: 'models',
+    what: 'Lu and colleagues measured how far a model foot crossed the floor after copying human motion.',
+    means: 'Across three motion datasets, the largest crossing for their method was 1.4 mm',
+    doesNotMean: 'That a physical robot kept its balance while tracking each pose',
+    sourceUrl: 'https://arxiv.org/html/2612.03948v1',
+    sourceTitle: 'EMR, appendix D.1 (Lu and colleagues, 2 Dec 2026)',
+    sourceType: 'primary',
+    wording: 'worst-case foot penetration across each split (Foot max)',
+  },
+  {
+    id: 'robodojo-verified',
+    date: '2026-12-01',
+    area: 'models',
+    what: 'RoboDojo revised how its simulation scores robot tasks, including whether an egg sits inside its holder.',
+    means: 'Across 13 solutions on matched layouts, the team’s average simulation score rose from 27.12 to 27.91',
+    doesNotMean: 'A change in how well those robots place eggs on hardware',
+    sourceUrl: 'https://robodojo-benchmark.com/report/simulation-lessons',
+    sourceTitle: 'Building More Reliable Robot Simulation and Evaluation (RoboDojo Team, 1 Dec 2026)',
+    sourceType: 'primary',
+    wording: 'cover edge cases | mean Score rose from 27.12 to 27.91',
+  },
   {
     id: 'genesis-ai-series-a',
     date: '2026-11-17',

@@ -1,5 +1,5 @@
 // Learn 12: Practising in a thousand worlds. Takeaway: robots practise in thousands of slightly different
-// simulated worlds at once, so the real world is just one more variation.
+// simulated worlds at once and test how well that practice transfers.
 import { THREE, lerp, clamp, ease, reduceMotion } from '../kit.js';
 import { Q, makeQuadruped, quadrupedLowPoly, GAIT_GLSL } from '../models/walker.js';
 import { EXPLAINER_WORDS } from '../words.ts';
@@ -473,9 +473,9 @@ export default {
             const e = epoch;
             await go(realView(), 1.4);
             if (e !== epoch) return;
-            await ui.predict({ question: 'Which robot keeps walking on the real ground?', answer: 'many',
+            await ui.predict({ question: 'Which walker would you expect to cope better on this new floor?', answer: 'many',
               options: [{ id: 'one', label: 'The one-world robot' }, { id: 'many', label: 'The 4,096-world robot' }, { id: 'both', label: 'Both' }],
-              explain: 'Its single world never quite matched real ground, so the one-world robot slips. The robot that met thousands of floors treats this one as one more.' });
+              explain: 'The varied-floor walker has practiced on ground like this. Its success here is scripted. On a real robot you would test both policies on the same floor.' });
             if (e === epoch) runContrast(true);
           } },
         { text: STEP_TEXT[4],

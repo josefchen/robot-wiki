@@ -167,7 +167,8 @@ export function NoiseOrEdit({ className }: { className?: string }) {
               width={WIDTH}
               height={HEIGHT}
               describedBy={drawingId}
-              label={`A frozen pear-shaped cam, turned by a dial, pushes a follower and a slide that carries a lit peg over a fixture plate. A darker strip on the plate marks every place the cam can put the peg; the hole lies just past it. ${
+              label="Cam and peg comparing two ways to adapt a policy"
+              description={`A frozen pear-shaped cam, turned by a dial, pushes a follower and a slide that carries a lit peg over a fixture plate. A darker strip on the plate marks every place the cam can put the peg; the hole lies just past it. ${
                 landed === 'in'
                   ? 'With the micrometer edit added, the peg has dropped into the hole.'
                   : landed === 'short'

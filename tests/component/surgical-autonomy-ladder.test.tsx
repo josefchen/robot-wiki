@@ -51,9 +51,9 @@ describe('SurgicalAutonomyLadder', () => {
     const heading = container.querySelector('[data-figure-title]')?.textContent ?? '';
     const caption = container.querySelector('[data-figure-caption]')?.textContent ?? '';
     expect(kicker).toBe('Six levels of surgical autonomy');
-    expect(heading).toBe('Authorized surgical robots reach level 1; research claims level 4');
+    expect(heading).toBe('These authorized systems reach level 1 in surgical autonomy');
     expect(caption).toBe(
-      'Every FDA-authorized surgical robot sits at level 0 or 1; everything higher is research in animals or excised tissue.',
+      'The authorized systems shown reach level 1, while the research examples at higher levels used animals or tissue removed from a body.',
     );
     expect(words(kicker)).toBeLessThanOrEqual(6);
     expect(words(heading)).toBeLessThanOrEqual(10);

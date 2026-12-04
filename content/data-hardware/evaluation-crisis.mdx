@@ -5,7 +5,7 @@ domain: data-hardware
 slug: evaluation-crisis
 order: 5
 status: published
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-04"
 citations:
   - maker-2025
   - tri-lbm-2025
@@ -28,6 +28,8 @@ citations:
   - libero-pro2-2026
   - colosseum-2024
   - robodojo-2026
+  - robodojo-verified-2026
+  - phantom-success-2026
   - robocasa365-2026
   - robotwin-2-2025
   - robolab-2026
@@ -113,7 +115,9 @@ Behavior cloning compounds the same way: a policy with error rate $\varepsilon$ 
 
 Benchmarks now measure long horizons directly. CALVIN scores 1,000 chains of five tasks <Cite id="calvin-2021" />, and the 2026 BEHAVIOR Challenge ranks 100 full-length household tasks with partial credit <Cite id="behavior-challenge-2026" />. Its second-placed team reports 41.2% full-task success on the private test set <Cite id="behavior-2026-second-place" />.
 
-## Small samples cannot rank policies
+<span id="small-samples-cannot-rank-policies" />
+
+## A small sample can reverse the ranking
 
 Real trials are slow, so results rest on few. TRI tested its Large Behavior Models, multitask <Term id="diffusion-policy">Diffusion Policy</Term> models <Cite id="diffusion-policy-2023" />, in 1,800 real rollouts and over 47,000 simulated ones. Each policy got 50 real attempts per task and condition, run blind in randomized order <Cite id="tri-lbm-2025" />.
 
@@ -147,6 +151,14 @@ Other tests agree:
 Newer benchmarks build variation in. RoboTwin 2.0 randomizes clutter, lighting, background, table height and language <Cite id="robotwin-2-2025" />, and RoboLab's 120 tasks target the training-evaluation overlap that trivializes success rates <Cite id="robolab-2026" />. For real robots, Marc Pollefeys, Hermann Blum and colleagues propose "stochastic challenges": reproducible real scenes with randomly sampled tasks, so labs are compared on draws from one distribution <Cite id="stochastic-challenges-2026" />.
 
 Also: THE COLOSSEUM <Cite id="colosseum-2024" />, FurnitureBench <Cite id="furniturebench-2023" />, RoboCasa365 <Cite id="robocasa365-2026" />.
+
+## Who decides whether a trial passed?
+
+An egg catches on the rim of its holder. From above it looks centered. Should the robot get credit for putting it away? RoboDojo’s original check could count that placement. Its December 1 revision checks how high the egg sits and whether its whole shape fits inside the holder <Cite id="robodojo-verified-2026" />.
+
+A scoring rule can make the opposite mistake and reject a valid way to finish. Song and colleagues found 61 distinct scoring defects across 49 tasks in three simulated manipulation benchmarks. Of those defects, 40 accepted incomplete work and 21 rejected valid work <Cite id="phantom-success-2026" />. Those counts describe defects the authors found. They do not give the fraction of ordinary rollouts scored incorrectly.
+
+A useful comparison keeps the starting scene and policy fixed while changing the scoring rule. The RoboDojo team reran 13 solutions on matched layouts. Its average simulation score moved from 27.12 to 27.91 after the update. That modest change in the average can coexist with a decisive correction on an individual trial <Cite id="robodojo-verified-2026" />.
 
 ## Simulation stands in only when it tracks reality
 

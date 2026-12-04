@@ -1,5 +1,6 @@
 'use client';
 
+import { FigureReplayButton } from '@/components/motion/figure-replay-button';
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ChartDescription } from '@/components/ui';
 import {
@@ -149,7 +150,7 @@ export function edgeName(s: number): string {
 }
 
 export function noteText(closed: boolean, slipping: number) {
-  if (closed) return 'Pulls from every direction are resisted: the grip holds';
+  if (closed) return 'The grip resists all eight pulls and also resists twisting';
   if (slipping === 0) return 'Every pull is resisted, but a twist can turn the block: the grip fails';
   return `${slipping} of ${PUSH_COUNT} pulls ${slipping === 1 ? 'slips' : 'slip'} free: the grip fails`;
 }
@@ -405,16 +406,17 @@ export function GraspWrenchLab({ className }: { className?: string }) {
         />
         <SliderEnds low="slippery" high="rough" />
       </ControlField>
-      <button
+      <FigureReplayButton
         type="button"
         data-brand-control-id="control:secondary-action"
         data-pagefind-ignore
         data-testid="grasp-run"
         onClick={toggleTest}
-        className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
+        playing={testing}
+        stillText="The table shows the results of all eight pulls."
       >
         {testing ? 'Stop the pull test' : 'Run the pull test'}
-      </button>
+      </FigureReplayButton>
     </>
   );
 
@@ -597,7 +599,7 @@ export function GraspWrenchLab({ className }: { className?: string }) {
       figureId="grasp-wrench-lab"
       className={className}
       kicker="Grasp quality (force closure)"
-      heading="Three well-placed fingers hold firm against any push"
+      heading="Which directions can these contacts resist?"
       controls={controls}
       adjust={
         <>
@@ -648,7 +650,7 @@ export function GraspWrenchLab({ className }: { className?: string }) {
           {objectView}
         </AnatomyStage>
       }
-      caption="Top, right and bottom fingers resist pulls from every direction; without the bottom one, some pulls win."
+      caption="Move a finger or change friction to see which of eight pulls the grasp can resist without twisting the block."
       method={
         <>
           <p>

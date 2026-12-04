@@ -2,7 +2,7 @@ import { fireEvent, screen } from '@testing-library/react';
 import { JSDOM } from 'jsdom';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { FrictionTransfer, HINT, OPENING_REAL_MU, TOUR, floorWords, readoutFor } from '@/components/interactive/friction-transfer';
+import { FrictionTransfer, HINT, OPENING_REAL_MU, floorWords, readoutFor } from '@/components/interactive/friction-transfer';
 import {
   ONE_FLOOR,
   SLOTS,
@@ -74,12 +74,6 @@ describe('floor test bed model', () => {
     expect(poses(0.2)).toEqual([false, false]);
   });
 
-  it('tours the practice floor first, then floors on both sides, ending where it opened', () => {
-    expect(TOUR[0]).toBe(MU_TRAIN);
-    expect(TOUR.some((mu) => mu < MU_TRAIN - DEFAULT_DR_RANGE)).toBe(true);
-    expect(TOUR.some((mu) => mu > MU_TRAIN + DEFAULT_DR_RANGE)).toBe(true);
-    expect(TOUR[TOUR.length - 1]).toBe(OPENING_REAL_MU);
-  });
 });
 
 describe('FrictionTransfer', () => {

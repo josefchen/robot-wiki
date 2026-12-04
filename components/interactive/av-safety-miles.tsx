@@ -60,8 +60,8 @@ const DEATHS = benchmarkOf(FATALITY_ID);
 const INJURIES = benchmarkOf('injuries');
 const CRASHES = benchmarkOf('crashes');
 
-const CAPTION = "Driving 275 million miles without a death shows, at 95% confidence, a death rate no higher than US human drivers'.";
-const DESCRIPTION = `Miles a driverless fleet must drive with no failure to show, with 95% confidence, that its failure rate is no higher than human drivers', from Kalra and Paddock's RAND study: ${DEATHS.printedText} miles against ${DEATHS.per100MillionMiles} deaths per 100 million miles, ${INJURIES.printedText} against ${INJURIES.per100MillionMiles} reported injuries and ${CRASHES.printedText} against ${CRASHES.per100MillionMiles} reported crashes. The deaths test would take a fleet of 100 cars driving around the clock about ${FLEET_YEARS} years. These are lower bounds that assume perfect driving.`;
+const CAPTION = "With zero deaths, 275 million miles puts the 95% upper bound at the 2013 US human-driver rate.";
+const DESCRIPTION = `Miles a driverless fleet must drive with no failure to show, with 95% confidence, that its failure rate is no higher than the 2013 US human-driver rate, from Kalra and Paddock's RAND study: ${DEATHS.printedText} miles against ${DEATHS.per100MillionMiles} deaths per 100 million miles, ${INJURIES.printedText} against ${INJURIES.per100MillionMiles} reported injuries and ${CRASHES.printedText} against ${CRASHES.per100MillionMiles} reported crashes. The deaths test would take a fleet of 100 cars driving around the clock about ${FLEET_YEARS} years. These are lower bounds that assume perfect driving.`;
 
 export function AvSafetyMiles({ className }: { className?: string }) {
   const descriptionId = `${useId()}-description`;
@@ -72,8 +72,8 @@ export function AvSafetyMiles({ className }: { className?: string }) {
     <InstrumentFigure
       figureId="av-safety-miles"
       className={className}
-      kicker="Miles needed to prove safety"
-      heading="Matching human drivers takes 275 million miles without a death"
+      kicker="Testing rare events"
+      heading="How many miles would match the 2013 US benchmark?"
       stage={
         <FigureStage>
           <div className="grid gap-2 pb-3 font-sans leading-snug text-text" data-testid="av-confidence-summary">
