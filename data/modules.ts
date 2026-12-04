@@ -531,7 +531,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'frontier',
     'reliability-gap',
     'The Reliability Gap',
-    '80% task success is a demo; 99.9% is a product.',
+    'How often must someone intervene?',
   ],
   [
     'frontier',
@@ -561,13 +561,13 @@ const entries: Array<[Domain, string, string, string]> = [
     'frontier',
     'safety-and-assurance',
     'Safety and Assurance',
-    'What ships is a verifiable safety layer around the learned policy.',
+    'How safety controllers constrain learned policies.',
   ],
   [
     'frontier',
     'zero-shot-and-one-shot',
     'Zero-Shot and One-Shot Robot Learning',
-    'Count the examples, weight updates and attempts behind a transfer claim.',
+    'Count demonstrations, updates and trials.',
   ],
   [
     'adjacent',
