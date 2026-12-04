@@ -42,6 +42,53 @@ test('reduced-motion activation keeps keyboard focus on the paused player', asyn
   await expect(play).toBeFocused();
 });
 
+test('written steps stay open and focused when delayed scripts arrive', async ({ page }) => {
+  const downloads = Promise.withResolvers<void>();
+  await page.route('**/*', async (route) => {
+    if (route.request().resourceType() === 'script') await downloads.promise;
+    await route.continue();
+  });
+  await page.goto('/classical/state-estimation/', { waitUntil: 'commit' });
+  const frame = page.locator('[data-motion-scene="kalman-predict-update"]');
+  const steps = frame.getByRole('list', { name: /written steps$/ });
+  try {
+    await frame.getByRole('link', { name: 'Read the 5 steps' }).press('Enter');
+    await expect(steps).toBeFocused();
+  } finally {
+    downloads.resolve();
+  }
+  await expect(frame.getByTestId('motion-poster')).toBeVisible();
+  await expect(steps).toBeFocused();
+  await expect(steps).toBeInViewport();
+  await expect(steps.getByRole('listitem')).toHaveCount(5);
+});
+
+test('each live scene shows its written captions in order', async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [id, route] of scenes) {
+    await page.goto(route);
+    const frame = page.locator(`[data-motion-scene="${id}"]`);
+    await frame.getByTestId('motion-poster').press('Enter');
+    const play = frame.getByRole('button', { name: 'Play the scene', exact: true });
+    await expect(play).toBeFocused();
+    const method = frame.locator('[data-figure-fold="method"] > summary');
+    await method.press('Enter');
+    const list = frame.getByRole('list', { name: /written steps$/ });
+    const captions = await list.getByRole('listitem').allTextContents();
+    expect(captions.length).toBeGreaterThan(1);
+    await method.press('Enter');
+    await play.press('Home');
+    for (const caption of captions) {
+      // From Home the first arrow completes step one and presents its end state.
+      await play.press('ArrowRight');
+      await expect(frame.getByTestId('motion-caption')).toHaveText(caption);
+    }
+    await play.press('ArrowRight');
+    await expect(frame.getByTestId('motion-caption')).toHaveText(captions.at(-1)!);
+  }
+});
+
 test('the flight comparison links to all recorded checks by flight', async ({ page, request }) => {
   await page.goto('/classical/state-estimation/#does-a-95-region-contain-the-aircraft');
   const heading = page.getByRole('heading', { name: 'Does a 95% region contain the aircraft?' });
