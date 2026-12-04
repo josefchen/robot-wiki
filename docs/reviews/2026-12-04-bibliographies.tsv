@@ -1,6 +1,6 @@
 reading_path	source_entries	expandable_bylines	expandable_citation_ids
 /adjacent/autonomous-vehicles/	85	27	waymo-open-dataset-2020 vectornet-2020 uniad-2023 emma-2024 vla-ad-survey-2026 open-x-embodiment-2023 stanley-2006 bevformer-2022 nuscenes-2020 occ3d-2023 waymo-open-motion-2021 motionlm-2023 boss-urban-challenge-2008 nuplan-2021 navsim-2024 wod-e2e-2025 gaia-2-2025 waymo-scaling-laws-2025 rad-2025 alpamayo-r1-2025 pv-rcnn-2019 lanegcn-2020 cityscapes-2016 bdd100k-2018 argoverse-2019 argoverse2-2023 manalu-reasoning-coupling-2026
-/adjacent/drones/	47	6	micro-drone-swarm-2022 monorace-2026 racevla-2025 cognitivedrone-2025 fly-by-code-2026 neural-fly-2022
+/adjacent/drones/	49	6	micro-drone-swarm-2022 monorace-2026 racevla-2025 cognitivedrone-2025 fly-by-code-2026 neural-fly-2022
 /adjacent/space/	60	12	aegis-curiosity-2017 perseverance-autonomy-2023 luna-legged-2026 jpl-ipn-pnt-2024 moxie-sciadv-2022 hancock-prime1-2026 ai-space-robot-ops-review-2026 ai4mars-2021 plgrim-2021 reachbot-melt-2024 surrender-2021 lupu-learning-in-orbit-2026
 /adjacent/surgical/	43	16	yang-autonomy-2017 agro-suvide-2026 thermo-electrosurgery-2026 liang-humanoid-surgery-2026 imitatecholec-2026 marescaux-telesurgery-2001 kneuertz-dv5-force-2025 rolarr-2017 saeidi-laparoscopic-2022 srt-h-2025 srt-2024 open-h-embodiment-2026 simretract-2026 maier-hein-sds-2022 arts-surgical-platform-2026 jigsaws-benchmark-2017
 /classical/calibration/	41	8	hwangbo-2019 dream-2019 hydra-hand-eye-2025 drhec-2026 omnicalib-2026 calib-all-2025 humanoid-joint-offset-2026 halo-payload-2026
