@@ -46,7 +46,7 @@ The recorded figure controls numbered 481 per viewport with reduced motion enabl
 | 18 November, Song and colleagues | Across three simulated benchmarks, the authors confirmed 61 scoring defects in 49 tasks. Forty accepted incomplete work and 21 rejected valid work. The evaluation article identifies what was counted and avoids inferring an error rate for all episodes. [Authors' preprint](https://arxiv.org/abs/2611.25179) |
 | 2 December, Lu and colleagues | The reported maximum for EMR was 1.4 mm of floor penetration on three motion datasets and the G1 and H2 models. A metric counting crossings deeper than 10 mm can read zero. The retargeting article explains how to inspect that threshold and why the measurement cannot establish balance on hardware. [EMR preprint](https://arxiv.org/abs/2612.03948) · [Results and appendix D](https://arxiv.org/html/2612.03948v1#A4.SS1) |
 
-The robotics overview now includes evidence through 2 December. Each trajectory, funding figure and deployment retains the date of its own source. Three existing articles carry a 4 December review date. The questions fit their existing reading paths.
+The local robotics overview includes evidence through 3 December, including a study that measures how much warning a failure monitor gives. Each trajectory, funding figure and deployment retains the date of its own source. Across the follow-ups below, seventeen existing articles have revised prose. [Monitor timing and its denominator](reviews/2026-12-04-trial-intervals.md)
 
 ### Reproduce the pass
 
@@ -99,14 +99,17 @@ The public token rack hid enough precision to change the predicted word in 10 of
 
 Nine articles now state the conditions that support their answers. The worked block example shows why identical predictions can be right, and why two predictions the correct distance apart can still send a planner the wrong way. Three guided lessons ask readers to identify an occupied cell, predict a branch around a shelf or spot a balance point crossing the support edge. Article feedback is next to the selected choice. Guided choices pass focus to the explanation when their buttons close. [Review, source checks and reading paths](reviews/2026-12-04-reader-questions.md)
 
+### Follow-up on moving the objects in three guided lessons, 4 December
+
+The cup, shelf and leader hand now have two position controls each. Readers can test a new cup angle, move the shelf across a planned route or put the teleoperated block on its mark using the keyboard. The cup lesson shows its actual forward samples. A recorded sample now requires elapsed simulation time, including when reduced motion is on. [Measurements, sources and reproduction](reviews/2026-12-04-object-position.md)
+
 ### Next pass
 
 1. Start at the current production revision, compare the exported route and figure IDs with these ledgers, and repeat the relevant tests for every new or changed placement. Record any new input modality or change to a model's assumptions.
 2. Test the dense trial board with first-time readers on a phone. Ask them to predict whether the weaker policy can win, change the sample size and explain overlapping intervals. In the revised grasp lesson, have readers predict the effect of four frictionless midpoint contacts, then explain why the dial can stay at zero with all eight pins raised. Record their own explanations and where they looked.
 3. Test the smallest numerical labels and densest charts with low-vision readers. The camera table and token assignment have Orca and 200% zoom baselines. Ask a reader to find Egg Flip's EXPO-FT result, predict the sideways action word and explain what a controller can execute after two words. Record whether they discover the data, horizontal scroll and source notes unaided.
 4. Compare any new RoboDojo reruns with the recorded 13 solutions using the same scorer, layouts and set of models. Look for Waymo’s final remedy or measured performance at closed lanes and for a physical tracking study of EMR. Advance the affected claims when their sources supply that evidence. Add an article when a new reader question needs its own reading path.
-
-5. Revisit free object placement in the guided 3D lessons. The grasp has a Tilt slider. The cup, shelf and leader hand steps expose no equivalent placement control in the keyboard sweep. Test arbitrary placement on the article embeds and the guide, alongside reader comprehension of the revised questions.
+5. Give first-time readers the cup experiment. Ask them to distinguish a target proven beyond the arm’s length from a target the solver missed. In the teleoperation lesson, ask why recording more samples while the hand rests adds little information about moving the block. Record whether readers can reproduce both examples using their preferred input.
 
 ## Standing goal
 
