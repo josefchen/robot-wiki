@@ -25,7 +25,7 @@ try {
     await page.evaluate(() => document.fonts.ready);
     const references = await page.locator('li[id^="ref-"]').evaluateAll(entries => entries.map(entry => {
       const link = entry.querySelector('[data-reference-source-link]');
-      const url = entry.querySelector('p:last-child');
+      const url = entry.querySelector('[data-reference-url]');
       return {
         id: entry.id.slice(4),
         link: link.getAttribute('href'),

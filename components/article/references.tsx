@@ -105,7 +105,7 @@ function ReferenceEntry({
             }.`}
           />
         </div>
-        <p className="break-all font-mono text-[14px] leading-relaxed text-text-dim">
+        <p data-reference-url className="break-all font-mono text-[14px] leading-relaxed text-text-dim">
           {citation.url}
         </p>
       </div>
