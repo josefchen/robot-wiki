@@ -57,7 +57,7 @@ The team pulled in eight directions on each of nine physical structures. They us
 
 ## Compare the held-out pulls
 
-The baseline used the midpoint of each parameter range. The fitted model used parameters estimated from the six training directions. Position here means displacement of the marked junction relative to the start of the pull. The authors report means over the physical structures and three fits. Both errors are root mean square errors. Squaring each miss gives larger errors more weight. Taking the square root of their average returns the original units, newtons or millimeters. Smaller errors are better. For correlation, a value closer to 1 means the force traces followed a more similar pattern <Cite id="apple-picking-twin-2026" />.
+The baseline used the midpoint of each parameter range. The fitted twin learned from six pull directions per rig. The camera measured how far the junction moved from its starting point. The table gives means across nine rigs and three fits <Cite id="apple-picking-twin-2026" />.
 
 | Held-out measure | Baseline | Fitted |
 | --- | ---: | ---: |
@@ -67,12 +67,14 @@ The baseline used the midpoint of each parameter range. The fitted model used pa
 
 Force error fell by **6.34 newtons**. Mean junction motion error was **0.8 millimeters higher** after fitting. The authors describe the position errors as similar and report a spread of about 2 mm in each case. The two means alone cannot establish a reliable worsening. They do show why the lower force error is insufficient evidence that a camera will see the junction move to a more accurate location <Cite id="apple-picking-twin-2026" />. [Measured errors in table II](https://arxiv.org/html/2612.03552v1#S8.T2)
 
+The first two rows give root mean square errors. Squaring each miss gives larger errors more weight. Taking the square root of the average returns the original units, newtons or millimeters. The last row measures whether the force traces rose and fell together. A correlation near 1 means a closer match in pattern.
+
 <SelfCheck
-  prompt="You are choosing a twin to predict junction movement on another pull. Which finding directly bears on that choice?"
+  prompt="Which result would you use to choose a twin for predicting branch movement?"
   options={[
-    { value: 'force', label: 'The fitted twin cut force error to 1.52 N', why: 'This measures the load during a pull. A model can match that load while placing the junction too far along the branch.' },
-    { value: 'position', label: 'The position errors were 4.2 and 5.0 mm', why: 'These errors compare the predicted displacement with the camera measurements. The baseline had the smaller reported mean. More paired pulls would help establish how dependable the difference is.', anchorHref: '#compare-the-held-out-pulls', anchorLabel: 'Check the two motion errors' },
-    { value: 'time', label: 'The fitted policy picked the apple faster', why: 'Pick time measures how long a controller took to detach the apple. Fast detachment can occur with an inaccurate prediction of branch movement.' }
+    { value: 'force', label: 'Pull force error fell to 1.52 N', why: 'This measures the load during a pull. A model can match that load while placing the junction too far along the branch.' },
+    { value: 'position', label: 'Motion errors were 4.2 and 5.0 mm', why: 'These errors compare the predicted displacement with the camera measurements. The baseline had the smaller reported mean. More paired pulls would help establish how dependable the difference is.', anchorHref: '#compare-the-held-out-pulls', anchorLabel: 'Check the two motion errors' },
+    { value: 'time', label: 'The fitted policy picked faster', why: 'Pick time measures how long a controller took to detach the apple. Fast detachment can occur with an inaccurate prediction of branch movement.' }
   ]}
   answer="position"
   takeaway="Choose a held-out measurement in the units of the prediction you need."

@@ -21,11 +21,11 @@ test('the news leads to the measurements, and the reader can change which one th
   expect(await table.locator('..').evaluate(region => region.scrollWidth <= region.clientWidth + 1)).toBe(true);
 
   const question = page.locator('[data-self-check]');
-  await question.getByRole('radio', { name: /cut force error/ }).press('Space');
+  await question.getByRole('radio', { name: /force error fell/ }).press('Space');
   await expect(question.getByRole('status')).toContainText('load during a pull');
-  await question.getByRole('radio', { name: /picked the apple faster/ }).press('Space');
+  await question.getByRole('radio', { name: /picked faster/ }).press('Space');
   await expect(question.getByRole('status')).toContainText('Fast detachment');
-  await question.getByRole('radio', { name: /position errors/ }).press('Space');
+  await question.getByRole('radio', { name: /Motion errors/ }).press('Space');
   await expect(question.getByRole('status')).toContainText('camera measurements');
   await page.keyboard.press('Tab');
   const evidence = question.getByRole('link', { name: 'Check the two motion errors' });
