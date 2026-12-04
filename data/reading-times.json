@@ -100,8 +100,12 @@
     "minutes": 7
   },
   "rl-sim2real/testing-a-digital-twin": {
-    "words": 1735,
+    "words": 1791,
     "minutes": 9
+  },
+  "rl-sim2real/choosing-robot-training-data": {
+    "words": 1509,
+    "minutes": 8
   },
   "world-models/taxonomy": {
     "words": 1733,
