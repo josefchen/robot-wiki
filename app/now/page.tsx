@@ -79,7 +79,7 @@ export default function NowPage() {
 
       <Section
         id="what-changed"
-        lead={`The ${counts.developments} developments between ${counts.developmentSpan}, newest first, each with what it means and what it does not.`}
+        lead={`${counts.developments} developments between ${counts.developmentSpan}, with the evidence behind each one.`}
       >
         <WhatChangedTable rows={developments.slice(0, VISIBLE_DEVELOPMENTS)} labelledBy={heading('what-changed')} />
         {earlier.length ? (
