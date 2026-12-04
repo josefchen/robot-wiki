@@ -192,8 +192,8 @@
     "minutes": 10
   },
   "classical/calibration": {
-    "words": 1040,
-    "minutes": 5
+    "words": 1180,
+    "minutes": 6
   },
   "classical/ros2-for-ml-engineers": {
     "words": 1020,
