@@ -161,6 +161,12 @@ export type DevelopmentArea = z.infer<typeof developmentAreaSchema>;
 
 export const DEVELOPMENT_WHAT_MAX = 110;
 
+const developmentSource = {
+  ...sourceFields,
+  /** A concise visible name when several reports share a publisher. */
+  sourceLabel: z.string().min(1).optional(),
+};
+
 export const developmentSchema = z.object({
   id: slugSchema,
   date: isoDateSchema,
@@ -169,9 +175,9 @@ export const developmentSchema = z.object({
   what: z.string().min(1).max(DEVELOPMENT_WHAT_MAX),
   means: z.string().min(1),
   doesNotMean: z.string().min(1),
-  ...sourceFields,
+  ...developmentSource,
   /** A second page a clause rests on, when the main source does not say it. */
-  alsoCited: z.array(citedSchema).optional(),
+  alsoCited: z.array(z.object(developmentSource)).optional(),
   /** A passage that works through the public result. */
   reading: z.object({
     href: z.string().regex(/^\/[a-z0-9/-]+\/#[-a-z0-9]+$/),

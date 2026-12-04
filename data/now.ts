@@ -664,11 +664,13 @@ export const DEVELOPMENTS: readonly Development[] = [
     means: 'On the held-out WET-OP tasks the model finished 2.5% of attempts and earned 22.8 points of stage progress out of 100',
     doesNotMean: 'The two averages leave the score of any individual attempt unknown',
     sourceUrl: 'https://arxiv.org/html/2612.06090v1#S5.T5',
+    sourceLabel: 'SageVLA-A2 results',
     sourceTitle: 'SageVLA-A2, WET-OP simulation results, table 5 (Ma and colleagues, 3 Dec 2026)',
     sourceType: 'primary',
     wording: 'success rate and stage-wise progress score',
     alsoCited: [{
       sourceUrl: 'https://arxiv.org/html/2612.05836v1#S3.SS4',
+      sourceLabel: 'WET-OP scoring rules',
       sourceTitle: 'WET-OP Bench, stage-wise scoring rules (Gao and colleagues, 3 Dec 2026)',
       sourceType: 'primary',
       wording: 'task-specific terminal conditions',
@@ -949,11 +951,13 @@ export const DEVELOPMENTS: readonly Development[] = [
     means: 'Announcements Nos. 55 to 58, 61 and 62 stay suspended from 11 November',
     doesNotMean: 'The dated suspension applies to the six specified measures',
     ...MOFCOM_2026_58,
+    sourceLabel: '2026 ministry announcement',
     wording:
       '经批准，自2026年11月11日起至2027年1月10日，商务部、海关总署公告2025年第55号、56号、57号、58号，及商务部公告2025年第61号、62号继续暂停实施。',
     alsoCited: [
       {
         ...MOFCOM_2025_INDEX,
+        sourceLabel: '2025 notice index',
         wording:
           '商务部公告2025第62号 公布对稀土相关技术实施出口管制的决定 2025-10-09 | 商务部公告2025第61号 公布对境外相关稀土物项实施出口管制的决定 2025-10-09 | 商务部 海关总署公告2025年第58号 公布对锂电池和人造石墨负极材料相关物项实施出口管制的决定 2025-10-09 | 商务部 海关总署公告2025年第57号 公布对部分中重稀土相关物项实施出口管制的决定 2025-10-09 | 商务部 海关总署公告2025年第56号 公布对部分稀土设备和原辅料相关物项实施出口管制的决定 2025-10-09 | 商务部 海关总署公告2025年第55号 公布对超硬材料相关物项实施出口管制的决定 2025-10-09',
       },

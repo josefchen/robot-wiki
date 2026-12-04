@@ -88,6 +88,23 @@ describe('/now/', () => {
     expect(ids('announced-against-delivered')).toEqual(DELIVERY_GAPS.map((gap) => gap.id));
   });
 
+  it('gives each source in a news row a distinct visible name', () => {
+    const container = renderPage();
+    for (const development of developmentsNewestFirst()) {
+      const row = container.querySelector(`[data-now-row="${development.id}"]`)!;
+      const links = Array.from(row.querySelectorAll('td:last-child a[data-source-link]'));
+      const sources = [development, ...(development.alsoCited ?? [])];
+      expect(links).toHaveLength(sources.length);
+      const visible = links.map((link, index) => {
+        expect(link).toHaveAttribute('href', sources[index].sourceUrl);
+        const copy = link.cloneNode(true) as HTMLElement;
+        copy.querySelector('.sr-only')?.remove();
+        return copy.textContent?.trim();
+      });
+      expect(new Set(visible).size, development.id).toBe(links.length);
+    }
+  });
+
   it('keeps the newest 16 in view and groups older developments in a named disclosure', () => {
     const section = renderPage().querySelector('#what-changed')!;
     expect(section.querySelector('table')?.querySelectorAll('[data-now-row]')).toHaveLength(16);

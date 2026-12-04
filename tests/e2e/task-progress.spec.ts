@@ -8,8 +8,15 @@ test('a reader follows the hardware news, scores a run and recovers its missing 
   await page.setViewportSize({ width: 320, height: 780 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/now/#what-changed');
+  const simulation = page.locator('[data-now-row="sagevla-stage-score"]');
+  const simulationArchive = page.locator('#what-changed details:not([open])').filter({ has: simulation });
+  if (await simulationArchive.count()) await simulationArchive.locator('summary').press('Enter');
+  const model = simulation.getByRole('link', { name: /^SageVLA-A2 results/ });
+  const rules = simulation.getByRole('link', { name: /^WET-OP scoring rules/ });
+  await expect(model).toBeVisible();
+  await expect(rules).toHaveAttribute('href', 'https://arxiv.org/html/2612.05836v1#S3.SS4');
   const row = page.locator('[data-now-row="crosswam-progress"]');
-  const archive = page.locator('#what-changed details').filter({ has: row });
+  const archive = page.locator('#what-changed details:not([open])').filter({ has: row });
   if (await archive.count()) await archive.locator('summary').press('Enter');
   await row.getByRole('link', { name: 'Recover the score of an unfinished run' }).press('Enter');
   await expect(page).toHaveURL(new RegExp(article + packing + '$'));

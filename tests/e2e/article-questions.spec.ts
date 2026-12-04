@@ -23,6 +23,10 @@ test('a prediction explains the focused choice before the experiment on a phone'
   await expect(feedback).toContainText('48.8%');
   await expect(feedback).not.toContainText('every decision right');
   await page.keyboard.press('Tab');
+  const evidence = question.getByRole('link', { name: 'horizon arithmetic' });
+  await expect(evidence).toBeFocused();
+  await expect(evidence).toHaveAttribute('href', '#what-the-success-rate-hides-the-horizon');
+  await page.keyboard.press('Tab');
   await expect(comparison.locator('summary')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(comparison.locator('[data-correct=true]')).toContainText('Your pick. Best answer.');

@@ -12,6 +12,7 @@ import {
   gapReported,
   gapSources,
   questionReported,
+  sourceHost,
   stated,
 } from '@/lib/now-page';
 import { cx } from '@/lib/utils';
@@ -73,16 +74,20 @@ function NowTable({ labelledBy, note, children }: { labelledBy: string; note: bo
 
 /** "What changed": newest first, what happened, what it means and does not mean, the source. */
 export function WhatChangedTable({ rows, labelledBy }: { rows: readonly Development[]; labelledBy: string }) {
-  const sources = (row: Development) => (
-    <>
-      <SourceLink url={row.sourceUrl} title={row.sourceTitle} />
-      {(row.alsoCited ?? []).map((cited) => (
-        <span key={cited.sourceUrl}>
-          , <SourceLink url={cited.sourceUrl} title={cited.sourceTitle} />
+  const sources = (row: Development) => {
+    const reports = [row, ...(row.alsoCited ?? [])];
+    const hosts = reports.map(report => sourceHost(report.sourceUrl));
+    return reports.map((report, index) => {
+      const sharedHost = hosts.indexOf(hosts[index]) !== hosts.lastIndexOf(hosts[index]);
+      const label = report.sourceLabel ?? (sharedHost ? report.sourceTitle : undefined);
+      return (
+        <span key={report.sourceUrl}>
+          {index > 0 ? ', ' : null}
+          <SourceLink url={report.sourceUrl} title={report.sourceTitle} label={label} />
         </span>
-      ))}
-    </>
-  );
+      );
+    });
+  };
   return (
     <NowTable labelledBy={labelledBy} note={rows.some(developmentReported)}>
       <thead className="max-sm:sr-only">
