@@ -208,9 +208,9 @@ describe('GraspWrenchLab main view', () => {
     expect(container.querySelector('[data-figure-title]')).toHaveTextContent(
       'Which directions can these contacts resist?',
     );
-    const surface = screen.getByRole('slider', { name: /^How rough the surface is: friction coefficient mu/ });
+    const surface = screen.getByRole('slider', { name: 'Surface friction coefficient' });
     expect(surface.closest('details')).toBeNull();
-    expect(container.querySelector('label[for="grasp-mu"]')).toHaveTextContent(/^How rough the surface isfairly rough$/);
+    expect(container.querySelector('label[for="grasp-mu"]')).toHaveTextContent(/^Surface frictionμ 0.70$/);
     const adjust = fold(container, 'adjust');
     for (const name of [/contact 1 position/i, /contact 3 position/i]) {
       expect(adjust).toContainElement(screen.getByRole('slider', { name }));
@@ -242,6 +242,29 @@ describe('GraspWrenchLab main view', () => {
     expect(container.querySelector('[data-readout]')).toHaveTextContent(
       '5 of 8 pulls slip free: the grip fails',
     );
+  });
+
+  it('separates eight held pulls from a flat wrench hull and lists the direction of an unopposed twist', () => {
+    const { container } = render(<GraspWrenchLab />);
+    fireEvent.click(screen.getByRole('button', { name: /^Add contact/i }));
+    const surface = screen.getByRole('slider', { name: 'Surface friction coefficient' });
+    expect(surface).toHaveAttribute('min', '0');
+    fireEvent.change(surface, { target: { value: '0' } });
+    expect(surface).toHaveAttribute('aria-valuetext', '0, frictionless');
+    expect(container.querySelectorAll('[data-part="cone"] > path')).toHaveLength(4);
+    const vertices = container.querySelector('[data-wrench="hull"] polygon')?.getAttribute('points')?.split(' ');
+    expect(new Set(vertices).size).toBe(4);
+    expect(container.querySelector('[data-readout]')).toHaveTextContent('All eight centered pulls hold. A pure twist can still turn the block.');
+    expect(screen.getByText('origin', { selector: 'dt' }).nextElementSibling).toHaveTextContent('on the boundary');
+    const twist = (direction: string) => screen.getByText(direction + ' twist', { selector: 'dt' }).nextElementSibling;
+    expect(twist('clockwise')).toHaveTextContent('can turn the block');
+    expect(twist('counterclockwise')).toHaveTextContent('can turn the block');
+    fireEvent.change(screen.getByRole('slider', { name: /contact 4 position/i }), { target: { value: '0.370' } });
+    expect(twist('clockwise')).toHaveTextContent('can turn the block');
+    expect(twist('counterclockwise')).toHaveTextContent('held');
+    fireEvent.change(surface, { target: { value: '0.05' } });
+    expect(twist('clockwise')).toHaveTextContent('held');
+    expect(readout('grasp-closure-readout')).toBe('yes');
   });
 
   it('turns the margin dial in proportion to epsilon', () => {
@@ -297,7 +320,7 @@ describe('GraspWrenchLab main view', () => {
       }
     }
     // The hint says what a wedge means, and the drawing itself carries no text.
-    expect(container.querySelector('[data-anatomy-hint]')).toHaveTextContent('inside its wedge a finger can push without slipping');
+    expect(container.querySelector('[data-anatomy-hint]')).toHaveTextContent('Its wedge shows the directions it can push without slipping.');
     expect(screen.getByTestId('grasp-object-view').querySelectorAll('text')).toHaveLength(0);
     for (const finger of container.querySelectorAll('[data-finger]')) {
       expect(finger.querySelectorAll('circle[pointer-events="all"]')).toHaveLength(1);
@@ -376,6 +399,23 @@ describe('GraspWrenchLab main view', () => {
     expect(run).toHaveTextContent('Run the pull test');
   });
 
+  it('ends the current test whenever a reader changes its contact conditions', () => {
+    render(<GraspWrenchLab />);
+    const run = screen.getByTestId('grasp-run');
+    for (const edit of [
+      () => fireEvent.change(screen.getByRole('slider', { name: /friction coefficient/i }), { target: { value: '0' } }),
+      () => fireEvent.change(screen.getByRole('slider', { name: /contact 1 position/i }), { target: { value: '0.500' } }),
+      () => fireEvent.click(screen.getByRole('button', { name: /^Add contact/i })),
+      () => fireEvent.click(screen.getByRole('button', { name: /^Remove contact/i })),
+    ]) {
+      fireEvent.click(run);
+      expect(screen.getByTestId('grasp-object-view')).toHaveAccessibleName(/0 of 8 centered pulls complete/);
+      edit();
+      expect(run).toHaveTextContent('Run the pull test');
+      expect(screen.getByTestId('grasp-object-view')).toHaveAccessibleName(/centered pulls resisted/);
+    }
+  });
+
   it('moves a dragged fingertip to the edge under the pointer, on the slider grid', () => {
     const { container } = render(<GraspWrenchLab />);
     const stage = screen.getByTestId('grasp-object-view');
@@ -400,7 +440,7 @@ describe('GraspWrenchLab contact names', () => {
   it('names the default tripod top, right and bottom, as the article does', () => {
     render(<GraspWrenchLab />);
     for (const [n, edge] of [[1, 'top'], [2, 'right'], [3, 'bottom']] as const) {
-      expect(screen.getByRole('slider', { name: new RegExp(`contact ${n} position`, 'i') })).toHaveAccessibleName(new RegExp(`on the ${edge} edge`));
+      expect(screen.getByRole('slider', { name: new RegExp(`contact ${n} position`, 'i') })).toHaveAttribute('aria-valuetext', expect.stringContaining(`on the ${edge} edge`));
     }
     expect([0, 0.125, 0.25, 0.375, 0.625, 0.875].map(edgeName)).toEqual(['corner', 'top', 'corner', 'left', 'bottom', 'right']);
   });

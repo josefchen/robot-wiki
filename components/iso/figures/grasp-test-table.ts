@@ -165,6 +165,12 @@ const prism = (ring: Plane[], z: number, h: number, bevel = 0) => extrude(ring, 
 // ---------------------------------------------------------------- wedges
 /** The friction-cone wedge at a contact on the block's top, as world floor points: apex, then the arc. */
 export function wedgeOf(geom: ContactGeometry, mu: number): Plane[] {
+  if (mu === 0) {
+    return [
+      toWorld(geom.point.x, geom.point.y),
+      toWorld(geom.point.x + WEDGE_LEN * geom.normal.x, geom.point.y + WEDGE_LEN * geom.normal.y),
+    ];
+  }
   const half = Math.atan(mu);
   const base = Math.atan2(geom.normal.y, geom.normal.x);
   const steps = 10;
@@ -426,6 +432,10 @@ export function sceneOf({ contacts, mu, held }: TableState): Part[] {
   const wedges: Part[] = [];
   for (const g of geoms) {
     const pts = wedgeOf(g, mu);
+    if (mu === 0) {
+      wedges.push({ kind: 'line', group: 'block', d: onTop(pts, BLOCK_TOP + WEDGE_T, P), tone: 'hi' });
+      continue;
+    }
     const plate = extrude(pts, BLOCK_TOP, WEDGE_T, P, { convex: true });
     wedges.push({ kind: 'solid', group: 'block', paths: plate, tone: 'mid', crease: 'none', inner: `<path class="iso-shade" data-shade="1" d="${onTop(pts, BLOCK_TOP + WEDGE_T, P, true)}"/>` });
   }
