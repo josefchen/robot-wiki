@@ -4,7 +4,7 @@ import { useId, useState } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { ChartDescription } from '@/components/ui/chart-description';
 import { InstrumentFigure, PlotStage, PresetGroup, type Preset } from '@/components/ui/instrument';
-import { FigureStage, StageStatus } from '@/components/motion/figure-frame';
+import { FigureStage, StageReadout } from '@/components/motion/figure-frame';
 import { CHART_STROKE, CHART_STRUCTURE, CHART_TYPE, StageAnnotation, roleColour } from '@/components/motion/chart';
 import { useEasedValue } from '@/components/motion/use-eased-value';
 
@@ -72,10 +72,13 @@ export function ScannedTwinCheck({ className }: { className?: string }) {
       stage={
         <FigureStage
           footer={
-            <StageStatus className="text-sm text-text">
-              Suppose three policies succeed on hardware 20%, 40% and 60% of the time. A simulator scores
-              them at 40%, 60% and 80%. Their correlation is 1 even though every simulated rate is 20 percentage points high.
-            </StageStatus>
+            <>
+              <StageReadout>{sim.label} gives a measured correlation of {sim.text}.</StageReadout>
+              <p className="mt-1 basis-full text-sm leading-relaxed">
+                Suppose three policies succeed on hardware 20%, 40% and 60% of the time. A simulator scores
+                them at 40%, 60% and 80%. Their correlation is 1 even though every simulated rate is 20 percentage points high.
+              </p>
+            </>
           }
         >
           <PlotStage
