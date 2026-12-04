@@ -66,7 +66,7 @@ export const EXPLAINER_MOUNTS = {
     article: 'classical/grasp-planning',
     linkedFrom: [],
     caption: 'Compare the friction each pad can supply with the force needed to lift the block without turning it.',
-    cue: 'Tilt the gripper in the figure below, then change the squeeze per finger. Can the same contacts lift the block at both forces?',
+    cue: 'Set the tilt in the figure below, then vary the squeeze to find when the same contacts can lift the block.',
   },
   mug: {
     article: 'classical/scene-representation',
