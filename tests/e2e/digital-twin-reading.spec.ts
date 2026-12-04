@@ -46,7 +46,7 @@ test.describe('without scripts', () => {
     await expect(rig.getByRole('link', { name: 'CC BY 4.0' })).toHaveAttribute('href', /creativecommons.org\/licenses\/by\/4\.0/);
     await page.getByRole('link', { name: 'Inspect the marked joints at full size' }).press('Enter');
     await expect(page).toHaveURL(new RegExp(photo + '$'));
-    await expect.poll(() => page.locator('img').evaluate(image => [image.naturalWidth, image.naturalHeight])).toEqual([1300, 931]);
+    await expect.poll(() => page.locator('img').evaluate((image: HTMLImageElement) => [image.naturalWidth, image.naturalHeight])).toEqual([1300, 931]);
     await page.goBack();
     await expect(page.getByText('66 attempts per policy', { exact: true })).toBeVisible();
     await expect(page.locator('article')).toContainText('396 indoor trials, followed by 24 trials in a commercial orchard');
