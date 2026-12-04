@@ -20,6 +20,9 @@ test.describe('written motion scenes', () => {
     await expect(figure.getByTestId('latency-plain-readout')).toContainText('1.3 m forward');
     const comparison = page.getByRole('region', { name: 'What if speed stays fixed?' });
     await expect(comparison.getByRole('heading', { level: 2 })).toBeInViewport();
+    await expect(comparison.getByRole('button', { name: /Copy link/ })).toHaveCount(0);
+    const headingLink = comparison.getByRole('link', { name: 'What if speed stays fixed?' });
+    await expect(headingLink).toHaveAttribute('href', '#what-if-speed-stays-fixed');
     const table = comparison.getByRole('table');
     await expect(table.getByRole('row', { name: '70 ms 430 ms 84 ms to spare' })).toBeVisible();
     await expect(table.getByRole('row', { name: '200 ms 300 ms 46 ms short' })).toBeVisible();
@@ -52,6 +55,47 @@ test('reduced-motion activation keeps keyboard focus on the paused player', asyn
   await page.keyboard.press('ArrowLeft');
   await expect(frame.getByTestId('motion-beat-readout')).toHaveText('4 / 5');
   await expect(play).toBeFocused();
+});
+
+test('the corridor keeps its written result until the camera controls can change it', async ({ page }) => {
+  const scripts = Promise.withResolvers<void>();
+  await page.route('**/*.js*', async (route) => {
+    await scripts.promise;
+    await route.continue();
+  });
+  await page.goto('/adjacent/drones/', { waitUntil: 'commit' });
+  const figure = page.locator('[data-figure-frame="perception-latency"]');
+  try {
+    await expect(figure.getByTestId('latency-plain-readout')).toContainText('1.3 m forward');
+    await expect(figure.getByRole('button')).toHaveCount(0);
+    await figure.locator('[data-figure-fold=method] > summary').press('Enter');
+  } finally {
+    scripts.resolve();
+  }
+  const event = figure.getByRole('button', { name: 'Event camera' });
+  await expect(event).toBeVisible();
+  await expect(figure.getByTestId('max-speed-readout')).toBeVisible();
+  await event.press('Enter');
+  await expect(figure.getByTestId('max-speed-readout')).toHaveText('21.94 m/s');
+  await figure.getByRole('button', { name: '10 m/s²' }).press('Enter');
+  await expect(figure.getByTestId('max-speed-readout')).toHaveText('13.88 m/s');
+});
+
+test('a section address remains copyable when the clipboard is unavailable', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/adjacent/drones/#sense-avoid');
+  const heading = page.getByRole('heading', { name: 'What if speed stays fixed?' });
+  const copy = heading.getByRole('button', { name: /Copy link/ });
+  const address = new URL('#what-if-speed-stays-fixed', page.url()).href;
+  await copy.press('Enter');
+  await expect(heading.getByRole('status')).toHaveText('Copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(address);
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await copy.press('Enter');
+  const field = heading.getByRole('textbox', { name: 'Copy this section address' });
+  await expect(field).toBeFocused();
+  await expect(field).toHaveValue(address);
+  expect(await field.evaluate((el: HTMLInputElement) => [el.selectionStart, el.selectionEnd])).toEqual([0, address.length]);
 });
 
 test('written steps stay open and focused when delayed scripts arrive', async ({ page }) => {

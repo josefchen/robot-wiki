@@ -1,7 +1,7 @@
 'use client';
 
 import { FigureReplayButton } from '@/components/motion/figure-replay-button';
-import { useHydrated } from '@/components/motion/use-hydrated';
+import { useHydrated } from '@/components/ui/use-hydrated';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { ChartDescription } from '@/components/ui';
 import {

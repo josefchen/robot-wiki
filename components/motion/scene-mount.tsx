@@ -21,7 +21,7 @@ import {
   type SceneDefinition,
 } from './timeline';
 import { usePrefersReducedMotion } from './use-reduced-motion';
-import { useHydrated } from './use-hydrated';
+import { useHydrated } from '@/components/ui/use-hydrated';
 import {
   InstrumentReset,
   INSTRUMENT_PRIMARY_CONTROL_CLASS,
