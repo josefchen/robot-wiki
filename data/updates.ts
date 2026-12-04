@@ -21,6 +21,10 @@ export type ArticleUpdate = {
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
   { date: '2026-12-04', domain: 'frontier', slug: 'zero-shot-and-one-shot', note: 'Counts demonstrations and physical attempts on unfamiliar tasks.' },
+  { date: '2026-12-04', domain: 'frontier', slug: 'dexterity', note: 'Compares exploratory insertions with and without wrist force readings.' },
+  { date: '2026-12-04', domain: 'rl-sim2real', slug: 'sim2real-transfer', note: 'Tests a reconstructed drawer against real demonstrations.' },
+  { date: '2026-12-04', domain: 'data-hardware', slug: 'industrial-deployment', note: 'Distinguishes stone carving labor hours from total production time.' },
+  { date: '2026-12-04', domain: 'data-hardware', slug: 'data-bottleneck', note: 'Explains recorded hours and sampled training data on Dexter.' },
   { date: '2026-12-04', domain: 'manipulation', slug: 'instruction-following', note: 'Tests whether a robot followed a changed request.' },
   { date: '2026-12-04', domain: 'classical', slug: 'kinematics', note: 'Proves why the arm cannot reach the far cup.' },
   { date: '2026-12-04', domain: 'world-models', slug: 'model-based-robot-learning', note: 'Shows when two commands should leave a block still.' },

@@ -567,7 +567,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'frontier',
     'zero-shot-and-one-shot',
     'Zero-Shot and One-Shot Robot Learning',
-    'Count demonstrations, updates and trials.',
+    'Count demonstrations and the attempts that tested them.',
   ],
   [
     'adjacent',

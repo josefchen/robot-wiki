@@ -804,6 +804,12 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Introducing Cortex, capabilities and physical evaluation (Embo, 30 Nov 2026)',
     sourceType: 'primary',
     wording: 'including time spent on unsuccessful attempts',
+    alsoCited: [{
+      sourceUrl: 'https://x.com/danijar/status/2127454824325410938',
+      sourceTitle: 'Danijar Hafner announcing Cortex on X (30 Nov 2026)',
+      sourceType: 'primary',
+      wording: 'our first model at @EmboAI',
+    }],
   },
   {
     id: 'robotera-hangzhou',
