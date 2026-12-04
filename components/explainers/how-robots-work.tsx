@@ -64,7 +64,7 @@ export function HowRobotsWork() {
         <section className="explainer guide-lesson" data-x="explainer">
           <header>
             <p className="kicker" data-x="kicker" />
-            <h2 data-x="question">
+            <h2 data-x="question" tabIndex={-1}>
               Loading…
             </h2>
           </header>
@@ -166,11 +166,10 @@ export function HowRobotsWork() {
                     const words: ExplainerWords = EXPLAINER_WORDS[id];
                     return (
                       <article key={id} data-explainer-text={id}>
-                        <h4>
-                          <a className="open-viewer" href={`#${id}`} data-brand-control-id="control:link-focus">
+                        <h4 id={id} tabIndex={-1}>
+                          <a href={`#${id}`} data-brand-control-id="control:link-focus">
                             {words.question}
                           </a>
-                          <noscript><span id={id} tabIndex={-1}>{words.question}</span></noscript>
                         </h4>
                         <ol>
                           {words.steps.map((text) => (

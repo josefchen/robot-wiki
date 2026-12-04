@@ -150,11 +150,10 @@
 .explainers .in-words .check summary { font-size: 1em; }
 @media (scripting: none) {
   .explainers .guide-lesson > :not(.in-words),
-  .explainers .in-words .open-viewer,
   .explainers .steps .nav,
   .explainers .steps .dots { display: none; }
   .explainers .steps { grid-template-columns: minmax(0, 1fr); }
-  .explainers .in-words h4 span { display: block; font-size: 1.125rem; }
+  .explainers .in-words h4 { font-size: 1.125rem; }
   .explainers .in-words article + article { margin-top: 24px; }
 }
 .explainers .pager { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-sans); font-size: 14px; border-top: 1px solid var(--rule); padding-top: 12px; }

@@ -209,6 +209,7 @@ export async function startExplainers(
     const my = ++token;
     if (entry.id !== openId && reduce) started = false;
     openId = entry.id;
+    if (!embed) $('question').id = entry.id;
     root.querySelectorAll<HTMLElement>('[data-rail-id]').forEach((a) => {
       a.toggleAttribute('data-current', a.dataset.railId === entry.id);
     });
@@ -307,12 +308,30 @@ export async function startExplainers(
   startBtn.addEventListener('click', onStart);
 
   const onHash = () => {
+    const id = location.hash.slice(1);
+    if (id && !EXPLAINER_ORDER.some(entry => entry.id === id)) return;
     near = true;
-    void open(location.hash.slice(1));
-    const top = $('explainer').getBoundingClientRect().top + window.scrollY - 16;
-    if (window.scrollY > top) window.scrollTo({ top });
+    void open(id);
+    const explainer = $('explainer');
+    const clearance = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    if (explainer.getBoundingClientRect().top < clearance) explainer.scrollIntoView({ block: 'start', behavior: 'instant' });
   };
-  if (!embed) window.addEventListener('hashchange', onHash);
+  // Until the viewer starts, native fragments lead straight to the written lessons.
+  // Once it takes over, the active viewer heading owns the same shareable address.
+  const writtenHeadings = root.querySelectorAll<HTMLElement>('[data-explainer-text] > h4[id]');
+  const initialTarget = [...writtenHeadings].find(heading => heading.matches(':target'));
+  for (const heading of writtenHeadings) heading.removeAttribute('id');
+  if (!embed) {
+    window.addEventListener('hashchange', onHash);
+    const nativeFold = initialTarget?.closest('details');
+    if (initialTarget && nativeFold?.open) {
+      nativeFold.open = false;
+      const heading = $('question');
+      heading.textContent = initialTarget.textContent;
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
   const hook = {
     go: (i: number) => go(i),
     start: onStart,
@@ -337,6 +356,8 @@ export async function startExplainers(
     startBtn.removeEventListener('click', onStart);
     howFold?.removeEventListener('toggle', onHowToggle);
     window.removeEventListener('hashchange', onHash);
+    if (!embed) $('question').removeAttribute('id');
+    for (const heading of writtenHeadings) heading.id = heading.parentElement!.dataset.explainerText!;
     prev.removeEventListener('click', onPrev);
     next.removeEventListener('click', onNext);
     void Promise.resolve(inst?.dispose?.()).catch(() => {});

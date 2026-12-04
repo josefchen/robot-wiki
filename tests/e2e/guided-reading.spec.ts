@@ -57,7 +57,9 @@ test('a fresh sighting can reduce the rover’s uncertainty and increase its act
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/classical/state-estimation/');
   const rover = page.locator('[data-explainer-mount="whereami"]');
-  await rover.locator('[data-x="start"]').press('Enter');
+  const start = rover.locator('[data-x="start"]');
+  await expect(start).toBeVisible();
+  await start.press('Enter');
   await expect(rover.locator('canvas')).toBeVisible();
   await expect(rover.locator('[data-x="status"]')).toBeHidden();
   await rover.getByRole('button', { name: 'Step 2', exact: true }).press('Enter');
