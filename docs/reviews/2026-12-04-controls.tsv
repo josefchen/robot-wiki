@@ -8,7 +8,7 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /adjacent/drones/	perception-latency	Camera delay (perception latency), currently 13 ms	0	At about 235 kilometers an hour the drone flies about 0.0 meters before its camera reports the wall, then swerves for about 8.0 meters. / Camera 0 ms late · extreme swerve · top safe speed about 235 km/h / Study model; illustrative rig
 /adjacent/drones/	perception-latency	Camera delay (perception latency), currently 13 ms	200	At about 89 kilometers an hour the drone flies about 5.0 meters before its camera reports the wall, then swerves for about 3.0 meters. / Camera 200 ms late · extreme swerve · top safe speed about 89 km/h / Study model; illustrative rig
 /adjacent/drones/	perception-latency	Reset	activated	At about 69 kilometers an hour the drone flies about 1.3 meters before its camera reports the wall, then swerves for about 6.7 meters. / Ordinary camera · standard swerve · top safe speed about 69 km/h / Study model; illustrative rig
-/adjacent/drones/	scene:sense-avoid	Play the motion scene: Perception delay lowers the safe speed	activated	beat 4 / 4 A slower camera cuts safe speed from about 69 to 53 km/h. Shown: 53 km/h; 2.9 meters flown before the wall is reported. / illustrative
+/adjacent/drones/	scene:sense-avoid	Open player for the motion scene: Perception delay lowers the safe speed	activated	beat 4 / 4 A slower camera cuts safe speed from about 69 to 53 km/h. Shown: 53 km/h; 2.9 meters flown before the wall is reported. / illustrative
 /adjacent/space/	free-floating-arm	Light body, 6.3 kg	activated	Body turned 39 degrees the other way · hand off by 36 cm / 1989 lab model; bricks illustrative
 /adjacent/space/	free-floating-arm	Heavier body, 29 kg	activated	Body turned 24 degrees the other way · hand off by 22 cm / 1989 lab model; bricks illustrative
 /adjacent/space/	free-floating-arm	Bolted to the table	activated	Body clamped, turned 0 degrees · hand on the grapple / 1989 lab model; bricks illustrative
@@ -102,7 +102,7 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /classical/scene-representation/	loop-closure	How far each turn is off	0.5	Drift 0.5 degrees a leg · the bar misses the start by 0.8 m / Illustrative course and drift
 /classical/scene-representation/	loop-closure	How far each turn is off	2	Drift 2.0 degrees a leg · the bar misses the start by 3.4 m / Illustrative course and drift
 /classical/scene-representation/	loop-closure	Close the loop	activated	Closed · 14 joints share 21 degrees · worst pose 0.12 m off / Illustrative course and drift
-/classical/state-estimation/	scene:kalman-predict-update	Play the motion scene: Kalman filter: guess, measure, blend	activated	beat 5 / 5 Jaws either side: guess 1.27 · reading 1.00 · blend 0.79 / Illustrative: one step of a simulated robot, drawn to scale.
+/classical/state-estimation/	scene:kalman-predict-update	Open player for the motion scene: Kalman filter: guess, measure, blend	activated	beat 5 / 5 Actual position 1.09 · reading missed by 0.27 · blend missed by 0.57 / Illustrative: one step of a simulated robot, drawn to scale.
 /classical/state-estimation/	clip:kalman-episode	Play the run	activated	No text readout
 /classical/state-estimation/	linearization-gap	How uncertain the guess is	5	Spread 5 degrees · 0.2 cm off at the edge / Illustrative arm, exact geometry
 /classical/state-estimation/	linearization-gap	How uncertain the guess is	40	Spread 40 degrees · 12.0 cm off at the edge / Illustrative arm, exact geometry
@@ -152,7 +152,7 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /data-hardware/industrial-deployment/	deployment-economics	Hourly wage of the picker it replaces (displaced wage), currently $25/h	10	Outside a 24-month horizon / Pays for itself in 29.6 months / Illustrative model
 /data-hardware/industrial-deployment/	deployment-economics	Hourly wage of the picker it replaces (displaced wage), currently $25/h	80	Pays back inside 24 months / Pays for itself in 3.7 months / Illustrative model
 /data-hardware/industrial-deployment/	deployment-economics	Reset	activated	Pays back inside 24 months / Pays for itself in 11.6 months / Illustrative model
-/data-hardware/industrial-deployment/	scene:jam-overhead	Play the motion scene: Slow jam fixes eat into a picking cell's hours	activated	beat 4 / 4 Pays for itself in 11.8 months with quick fixes, 17.3 with slow ones / Illustrative model
+/data-hardware/industrial-deployment/	scene:jam-overhead	Open player for the motion scene: Slow jam fixes eat into a picking cell's hours	activated	beat 4 / 4 Pays for itself in 11.8 months with quick fixes, 17.3 with slow ones / Illustrative model
 /data-hardware/robot-learning-stack/	scene-split	Random episodes	activated	Random episodes · test cards from 3 scenes · all 3 also in training / Schematic
 /data-hardware/robot-learning-stack/	scene-split	Hold out scene 4	activated	Scene 4 held out · test cards from 1 scene · none in training / Schematic
 /data-hardware/robot-learning-stack/	scene-split	Run the split	activated	Scene 4 held out · test cards from 1 scene · none in training / Schematic
@@ -200,7 +200,7 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /frontier/dexterity/	hand-comparison	Select Dexterous Hand for comparison	activated	5 hands, highest hand price first, 4 selected
 /frontier/dexterity/	hand-comparison	Select H2 (Dex5-1 option) for comparison	activated	5 hands, highest hand price first, 5 selected
 /frontier/dexterity/	hand-comparison	Reset	activated	5 hands, lightest touch felt first
-/frontier/dexterity/	scene:tactile-slip	Play the motion scene: Touch catches a slipping glass	activated	beat 4 / 4 Slip 3 mm · felt at the fingertips · grip raised from 4 to 6 newtons / Schematic
+/frontier/dexterity/	scene:tactile-slip	Open player for the motion scene: Touch catches a slipping glass	activated	beat 4 / 4 Slip 3 mm · felt at the fingertips · grip raised from 4 to 6 newtons / Schematic
 /frontier/generalization/	scene-split	Random episodes	activated	Random episodes · test cards from 3 scenes · all 3 also in training / Schematic
 /frontier/generalization/	scene-split	Hold out scene 4	activated	Scene 4 held out · test cards from 1 scene · none in training / Schematic
 /frontier/generalization/	scene-split	Run the split	activated	Scene 4 held out · test cards from 1 scene · none in training / Schematic
@@ -297,7 +297,7 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /manipulation/cross-embodiment/	hand-motion-share	Joint angles	activated	Joint angles copied · strays 6.8 cm / Illustrative arms; exact geometry
 /manipulation/cross-embodiment/	hand-motion-share	Hand's motion	activated	Hand's motion copied · same stroke / Illustrative arms; exact geometry
 /manipulation/cross-embodiment/	hand-motion-share	Draw the stroke	activated	Hand's motion copied · same stroke / Illustrative arms; exact geometry
-/manipulation/diffusion-policy/	scene:diffusion-denoising	Play the motion scene: Diffusion policy: denoising actions	activated	beat 5 / 5 Two random guesses, two good moves · neither hits the bar / Illustrative model
+/manipulation/diffusion-policy/	scene:diffusion-denoising	Open player for the motion scene: Diffusion policy: denoising actions	activated	beat 5 / 5 Two random guesses, two good moves · neither hits the bar / Illustrative model
 /manipulation/diffusion-policy/	receding-horizon	Rethink every 0.8 seconds	activated	plans 1.6 seconds ahead · acts on 0.8 seconds · rethinks 1.25 times a second / Schematic, not a recorded run
 /manipulation/diffusion-policy/	receding-horizon	Never rethink	activated	plans 3.2 seconds ahead · acts on 3.2 seconds · rethinks 0.31 times a second / Schematic, not a recorded run
 /manipulation/diffusion-policy/	receding-horizon	Steps planned, the predicted horizon	4	plans 0.4 seconds ahead · acts on 0.4 seconds · rethinks 2.5 times a second / Schematic, not a recorded run
@@ -413,7 +413,7 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /rl-sim2real/humanoid-wbc/	humanoid-pick-height	The floor	activated	Illustrative drawing; published rates
 /rl-sim2real/humanoid-wbc/	retargeting-gap	Robot's leg length as a percentage of the person's, currently 75	70	feet float 27 cm / Illustrative bodies
 /rl-sim2real/humanoid-wbc/	retargeting-gap	Robot's leg length as a percentage of the person's, currently 75	130	feet sink (-27 cm) / Illustrative bodies
-/rl-sim2real/legged-locomotion/	scene:gait-support	Play the motion scene: Feet on the ground in three gaits of a robot dog	activated	beat 4 / 4 Walk lifts one foot at a time, trot a diagonal pair, hop all four at once. / Schematic, not measured: chosen gait timings.
+/rl-sim2real/legged-locomotion/	scene:gait-support	Open player for the motion scene: Feet on the ground in three gaits of a robot dog	activated	beat 4 / 4 Walk lifts one foot at a time, trot a diagonal pair, hop all four at once. / Schematic, not measured: chosen gait timings.
 /rl-sim2real/legged-locomotion/	actuator-gap	Ideal, instant	activated	Ideal motor · 10% average gap · falls at its first step / Illustrative responses; cited outcome
 /rl-sim2real/legged-locomotion/	actuator-gap	Learned from real legs	activated	Learned motor · 1% average gap · walks / Illustrative responses; cited outcome
 /rl-sim2real/legged-locomotion/	actuator-gap	Play the run	activated	Learned motor · 1% average gap · walks / Illustrative responses; cited outcome
@@ -425,7 +425,7 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /rl-sim2real/offline-rl/	trajectory-stitching	Join useful pieces	activated	Join useful pieces · reaches the goal / Illustrative layout; conditions cited
 /rl-sim2real/offline-rl/	real-robot-rl-gains	Before extra practice	activated	Hollow: recordings only; filled: after RL
 /rl-sim2real/offline-rl/	real-robot-rl-gains	After extra practice	activated	Hollow: recordings only; filled: after RL
-/rl-sim2real/parallel-sim-rl/	scene:batch-scale	Play the motion scene: Parallel rollouts change a fixed training budget	activated	beat 4 / 4 16,384 robots on one graphics chip: 1.5 minutes of training / An illustrative calculation, not a measured training curve
+/rl-sim2real/parallel-sim-rl/	scene:batch-scale	Open player for the motion scene: Parallel rollouts change a fixed training budget	activated	beat 4 / 4 16,384 robots on one graphics chip: 1.5 minutes of training / An illustrative calculation, not a measured training curve
 /rl-sim2real/parallel-sim-rl/	robots-per-gpu	128	activated	128 robots: the older processor count / Paper's counts; one tile, 128 robots
 /rl-sim2real/parallel-sim-rl/	robots-per-gpu	4,096	activated	4,096 robots: 32 times the older processor count / Paper's counts; one tile, 128 robots
 /rl-sim2real/parallel-sim-rl/	robots-per-gpu	16,384	activated	16,384 robots: 128 times the older processor count / Paper's counts; one tile, 128 robots
