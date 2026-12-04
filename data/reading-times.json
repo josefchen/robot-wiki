@@ -100,8 +100,8 @@
     "minutes": 7
   },
   "rl-sim2real/testing-a-digital-twin": {
-    "words": 1556,
-    "minutes": 8
+    "words": 1735,
+    "minutes": 9
   },
   "world-models/taxonomy": {
     "words": 1733,
@@ -216,8 +216,8 @@
     "minutes": 6
   },
   "frontier/dexterity": {
-    "words": 2122,
-    "minutes": 11
+    "words": 2465,
+    "minutes": 12
   },
   "frontier/generalization": {
     "words": 1659,
@@ -236,7 +236,7 @@
     "minutes": 10
   },
   "frontier/zero-shot-and-one-shot": {
-    "words": 1111,
+    "words": 1250,
     "minutes": 6
   },
   "adjacent/autonomous-vehicles": {

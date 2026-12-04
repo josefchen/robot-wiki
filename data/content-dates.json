@@ -102,7 +102,7 @@
     },
     "frontier/dexterity": {
       "published": "2026-08-12T16:33:06Z",
-      "modified": "2026-12-04T17:36:19Z"
+      "modified": "2026-12-04T19:51:24Z"
     },
     "frontier/generalization": {
       "published": "2026-08-12T16:33:06Z",
@@ -118,7 +118,7 @@
     },
     "frontier/zero-shot-and-one-shot": {
       "published": "2026-12-04T17:36:19Z",
-      "modified": "2026-12-04T19:08:25Z"
+      "modified": "2026-12-04T19:59:35Z"
     },
     "manipulation/action-chunking": {
       "published": "2026-08-07T21:41:23Z",
@@ -218,7 +218,7 @@
     },
     "rl-sim2real/testing-a-digital-twin": {
       "published": "2026-12-04T19:08:25Z",
-      "modified": "2026-12-04T19:26:29Z"
+      "modified": "2026-12-04T19:47:48Z"
     },
     "rl-sim2real/why-rl-locomotion": {
       "published": "2026-08-08T21:15:16Z",
@@ -259,7 +259,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-04T19:26:29Z"
+      "modified": "2026-12-04T19:59:35Z"
     },
     "/manipulation/": {
       "modified": "2026-12-04T19:22:08Z"
@@ -283,7 +283,7 @@
       "modified": "2026-12-04T19:22:08Z"
     },
     "/now/": {
-      "modified": "2026-12-04T19:26:29Z"
+      "modified": "2026-12-04T19:59:35Z"
     },
     "/market-map/": {
       "modified": "2026-11-23T01:38:39Z"
