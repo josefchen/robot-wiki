@@ -27,7 +27,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'olivaw-product-2026',
     title: 'Robot Fleet Management Software & AI Operator',
-    authors: ['Olivaw'], year: 2026, venue: 'Olivaw',
+    authors: ['Olivaw'], year: 'n.d.', accessedOn: '2026-12-04', venue: 'Olivaw',
     url: 'https://www.olivaw.ai/product', type: 'docs',
   },
   {
