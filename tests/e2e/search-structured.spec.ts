@@ -44,6 +44,18 @@ async function waitForSettled(page: Page) {
 }
 
 test.describe('structured search on the static export', () => {
+  test('the research term replay validity finds its recorded-command experiment', async ({ page }) => {
+    await page.goto(`${BASE}/search/`);
+    const box = page.getByRole('searchbox', { name: 'Search the wiki' });
+    await box.fill('replay validity');
+    const result = page.getByRole('region', { name: 'Wiki pages' }).locator('[data-search-result]').first();
+    await expect(result).toHaveAttribute('href', '/rl-sim2real/choosing-robot-training-data/');
+    await box.press('ArrowDown');
+    await expect(result).toBeFocused();
+    await result.press('Enter');
+    await expect(page.locator('article')).toContainText('chance of success under these replay conditions');
+  });
+
   test('the cup search opens the elbow-up and elbow-down passage by keyboard', async ({page}) => {
     await page.goto(`${BASE}/search/?q=two%20elbow%20poses%20reach%20the%20same%20cup`);
     const box = page.getByRole('searchbox');
