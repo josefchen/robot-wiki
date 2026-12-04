@@ -63,6 +63,8 @@ A <Term id="latent-dynamics">latent-dynamics</Term> world model compresses the r
 
 It is one of six groups in the [taxonomy](/world-models/taxonomy/). Imagining is cheap, but as the model is not perfect, errors will accumulate over time when the agent takes actions in imagination, and the system's own dynamics set how fast the errors compound <Cite id="compounding-error-2022" />.
 
+Set the horizon to one step and leave the error at 2%. The imagined track ends 0.020 toy units from the reference route. Predict the gap at 15 steps, then move the horizon slider to check.
+
 <LatentImagination className="my-6" />
 
 <div className="my-6 grid grid-cols-2 gap-4 sm:grid-cols-3">

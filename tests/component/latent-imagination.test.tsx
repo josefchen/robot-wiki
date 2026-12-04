@@ -59,21 +59,55 @@ describe('LatentImagination', () => {
     expect(offsetOf(0.301)).toBeCloseTo(0.301 * SPREAD, 9);
   });
 
-  it('lays the track again section by section from a reader control, and stops on request', async () => {
-    const user = userEvent.setup();
-    const { container } = render(<LatentImagination />);
-    const lay = screen.getByRole('button', { name: /lay the track/i });
-    // A secondary action carries no pressed state: its label says what it does next.
-    expect(lay).not.toHaveAttribute('aria-pressed');
-    expect(lay).toHaveAttribute('data-brand-control-id', 'control:secondary-action');
-    await user.click(lay);
-    const stop = screen.getByRole('button', { name: /stop laying/i });
-    expect(stop).toBe(lay);
-    expect(stop).not.toHaveAttribute('aria-pressed');
-    expect(container.querySelector('[data-readout]')).toHaveTextContent(/laying step 1 of 15/);
-    await user.click(stop);
-    expect(screen.getByRole('button', { name: /lay the track/i })).toBe(lay);
-    expect(container.querySelector('[data-readout]')).toHaveTextContent('15 steps ahead · 0.301 toy units off the route');
+  it('lays the track again section by section from a reader control, and stops on request', () => {
+    vi.useFakeTimers();
+    try {
+      const { container } = render(<LatentImagination />);
+      const lay = screen.getByRole('button', { name: /lay the track/i });
+      expect(lay).not.toHaveAttribute('aria-pressed');
+      expect(lay).toHaveAttribute('data-brand-control-id', 'control:secondary-action');
+      fireEvent.click(lay);
+      const stop = screen.getByRole('button', { name: /stop laying/i });
+      expect(stop).toBe(lay);
+      const readout = container.querySelector('[data-readout]');
+      expect(readout).toHaveTextContent('laying step 1 of 15 · 0.020');
+      act(() => vi.advanceTimersByTime(140));
+      expect(readout).toHaveTextContent('laying step 2 of 15 · 0.040');
+      expect(screen.getByTestId('drift-note')).toHaveTextContent('2 steps ahead');
+      fireEvent.click(stop);
+      act(() => vi.advanceTimersByTime(700));
+      expect(screen.getByRole('button', { name: /lay the track/i })).toBe(lay);
+      expect(readout).toHaveTextContent('15 steps ahead · 0.301 toy units off the route');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('lets a reader with reduced motion inspect each section and restart at the end', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(prefers-reduced-motion: reduce)', addEventListener: vi.fn(), removeEventListener: vi.fn(),
+    }));
+    vi.useFakeTimers();
+    try {
+      const { container } = render(<LatentImagination defaultHorizon={3} />);
+      const readout = container.querySelector('[data-readout]');
+      const button = screen.getByRole('button', { name: 'Show step 1 of 3' });
+      fireEvent.click(button);
+      act(() => vi.advanceTimersByTime(1000));
+      expect(readout).toHaveTextContent('Step 1 of 3 · 0.020');
+      expect(screen.getByRole('img', { name: /imagined track 1 step ahead.*0\.020 units/ })).toBeInTheDocument();
+      expect(screen.getByTestId('drift-note')).toHaveTextContent('1 step ahead');
+      fireEvent.click(screen.getByRole('button', { name: 'Show step 2 of 3' }));
+      expect(readout).toHaveTextContent('Step 2 of 3 · 0.040');
+      fireEvent.click(screen.getByRole('button', { name: 'Show step 3 of 3' }));
+      expect(readout).toHaveTextContent('3 steps ahead · 0.060');
+      expect(button).toHaveTextContent('Show step 1 of 3');
+      fireEvent.change(horizon(), { target: { value: '1' } });
+      expect(button).toBeDisabled();
+    } finally {
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+    }
   });
 
   it('grows the drift monotonically as the robot imagines further ahead', () => {
