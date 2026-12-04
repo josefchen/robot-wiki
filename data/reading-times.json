@@ -80,8 +80,8 @@
     "minutes": 9
   },
   "rl-sim2real/legged-locomotion": {
-    "words": 1657,
-    "minutes": 8
+    "words": 1711,
+    "minutes": 9
   },
   "rl-sim2real/humanoid-wbc": {
     "words": 1942,
@@ -140,8 +140,8 @@
     "minutes": 9
   },
   "data-hardware/hardware-taxonomy": {
-    "words": 3475,
-    "minutes": 17
+    "words": 3527,
+    "minutes": 18
   },
   "data-hardware/teleop-rigs": {
     "words": 1956,
@@ -180,7 +180,7 @@
     "minutes": 10
   },
   "classical/state-estimation": {
-    "words": 2188,
+    "words": 2298,
     "minutes": 11
   },
   "classical/grasp-planning": {
@@ -232,7 +232,7 @@
     "minutes": 12
   },
   "adjacent/drones": {
-    "words": 1993,
+    "words": 2032,
     "minutes": 10
   },
   "adjacent/surgical": {

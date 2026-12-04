@@ -6,7 +6,7 @@
     },
     "adjacent/drones": {
       "published": "2026-08-15T20:16:24Z",
-      "modified": "2026-11-24T02:03:37Z"
+      "modified": "2026-12-04T12:52:30Z"
     },
     "adjacent/space": {
       "published": "2026-08-15T20:16:24Z",
@@ -50,7 +50,7 @@
     },
     "classical/state-estimation": {
       "published": "2026-08-11T21:27:51Z",
-      "modified": "2026-11-21T00:31:14Z"
+      "modified": "2026-12-04T12:52:30Z"
     },
     "data-hardware/data-bottleneck": {
       "published": "2026-08-09T19:01:27Z",
@@ -70,7 +70,7 @@
     },
     "data-hardware/hardware-taxonomy": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-11-24T01:21:17Z"
+      "modified": "2026-12-04T12:52:30Z"
     },
     "data-hardware/industrial-deployment": {
       "published": "2026-08-22T21:06:38Z",
@@ -182,7 +182,7 @@
     },
     "rl-sim2real/legged-locomotion": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T01:44:11Z"
+      "modified": "2026-12-04T12:52:30Z"
     },
     "rl-sim2real/motion-retargeting": {
       "published": "2026-11-21T00:31:14Z",
@@ -247,7 +247,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-04T12:17:20Z"
+      "modified": "2026-12-04T12:52:30Z"
     },
     "/manipulation/": {
       "modified": "2026-12-04T12:17:20Z"
@@ -289,7 +289,7 @@
       "modified": "2026-11-21T01:40:03Z"
     },
     "/how-robots-work/": {
-      "modified": "2026-12-04T11:48:48Z"
+      "modified": "2026-12-04T13:24:19Z"
     },
     "/glossary/": {
       "modified": "2026-12-04T07:19:05Z"
