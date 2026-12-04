@@ -25,16 +25,16 @@ for (const scripts of [true, false]) {
       await expect(table.getByRole('row').last()).toHaveText(/10\/10.*9\.39 cm/);
       const question = page.locator('[data-self-check]');
       if (scripts) {
-        await question.getByRole('radio', { name: 'How far nearby objects moved' }).press('Space');
-        await expect(question.getByRole('status')).toContainText('marker measurements differ');
-        await question.getByRole('radio', { name: 'How far nearby objects moved' }).press('Tab');
+        await question.getByRole('radio', { name: 'Selected views and geometry, at 9.39 cm' }).press('Space');
+        await expect(question.getByRole('status')).toContainText('9.39 cm and 17.50 cm');
+        await question.getByRole('radio', { name: 'Selected views and geometry, at 9.39 cm' }).press('Tab');
         const result = question.getByRole('link', { name: 'Read the two physical results' });
         await expect(result).toBeFocused();
         await result.press('Enter');
         await expect(page.locator('#which-way-out-moves-the-pile-less')).toBeInViewport();
       } else {
         await question.locator('summary').press('Enter');
-        await expect(question.getByText(/marker measurements differ/)).toBeVisible();
+        await expect(question.getByText(/9.39 cm and 17.50 cm/)).toBeVisible();
       }
     });
 
@@ -55,8 +55,8 @@ for (const scripts of [true, false]) {
             y: (frame.top - photo.top) * 1884 / photo.height,
           };
         }));
-        expect(Math.abs(frames[0].x - 1514)).toBeLessThan(1);
-        expect(Math.abs(frames[1].y - 1160)).toBeLessThan(1);
+        expect(Math.abs(frames[0].x - 1590)).toBeLessThan(1);
+        expect(Math.abs(frames[1].y - 1200)).toBeLessThan(1);
         if (width === 1280) expect(frames[0].top).toEqual(frames[1].top);
         else expect(frames[1].top).toBeGreaterThan(frames[0].top);
         expect(frames.every((frame) => frame.left >= 0 && frame.right <= width)).toBe(true);

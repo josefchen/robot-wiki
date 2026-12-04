@@ -48,8 +48,8 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/claro-cherry-can.png',
     alt: 'A Franka gripper lifts a pineapple can from the pile. After the tomato sauce can also moves, a green box marks the exposed can of cherries.',
     paperPanels: [
-      { label: 'Lifting the pineapple can', alt: 'A gripper closes around the yellow pineapple can above the red tomato sauce can.', x: 1514, y: 215, width: 660, height: 493 },
-      { label: 'Cherries exposed after two removals', alt: 'The pineapple and tomato sauce cans are gone. A green box locates the exposed red can of cherries.', x: 831, y: 1160, width: 660, height: 493 },
+      { label: 'Grasping the pineapple can', alt: 'A gripper closes around the yellow pineapple can above the red tomato sauce can.', x: 1590, y: 255, width: 535, height: 365 },
+      { label: 'Cherries exposed after two removals', alt: 'The pineapple and tomato sauce cans are gone. A green box locates the exposed red can of cherries.', x: 900, y: 1200, width: 535, height: 365 },
     ],
     caption: 'Two frames from the same physical trial. Between them, the arm removed the tomato sauce can. The green box marks the cherries before the final grasp.',
     sourceName: 'arXiv', sourceUrl: 'https://arxiv.org/html/2610.24016v2#S6.F3',

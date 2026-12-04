@@ -115,7 +115,7 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
   classical: {
     name: 'Classical Foundations',
     description:
-      'Classical robotics is the model-based stack that learned policies still run on: kinematics, planning, control, estimation, grasping, perception, mapping, calibration and ROS 2.',
+      'Classical robotics gives learned policies tools to sense, plan and control motion.',
     fact: {
       article: 'classical/control',
       text: "In Intrinsic's 2026 AI for Industry Challenge, 90% of the top teams in the real-workcell phase inserted the connector with rules-based routines and force-torque feedback",
@@ -549,7 +549,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'classical',
     'active-perception-in-clutter',
     'Active Perception in Clutter',
-    'Find a hidden can and measure what moves when a robot pulls it out.',
+    'Find hidden cherries and measure what their removal disturbs.',
   ],
   [
     'frontier',

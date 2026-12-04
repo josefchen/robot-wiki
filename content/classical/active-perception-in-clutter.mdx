@@ -76,18 +76,18 @@ On a physical Franka arm, every method faced the same ten scenes. The researcher
 | One overhead view and a model | 10/10 | 17.50 cm |
 | Selected views and geometry | 10/10 | 9.39 cm |
 
-The smaller movement for lifting straight up came with four stuck attempts. Between the two methods that finished every time, the difference was **8.11 cm** on this measure. The study did not isolate the effect of camera count in that hardware comparison. The model and the way its output was combined with geometry also changed <Cite id="post-grasp-retrieval-2026" />. [Physical measurements and exclusions](https://arxiv.org/html/2612.04919v1#S4.T2)
-
 <SelfCheck
-  prompt="Both methods retrieved the object in ten physical scenes. What would help you choose one for a crowded shelf?"
+  prompt="You need a method that finished all ten scenes and moved the neighbours less. Which row fits?"
   options={[
-    { value: 'finish', label: 'The finish count alone', why: 'Both rows say 10/10. That count records whether the target came out and loses what happened to the other objects.' },
-    { value: 'movement', label: 'How far nearby objects moved', why: 'The marker measurements differ even though the finish counts match. On your shelf, also check which contacts would matter and repeat the comparison.', anchorHref: '#which-way-out-moves-the-pile-less', anchorLabel: 'Read the two physical results' },
-    { value: 'views', label: 'The number of camera views alone', why: 'The hardware methods also used different models and geometry. Adding views by itself has to be tested with the rest of the method fixed.' }
+    { value: 'vertical', label: 'Lift straight up, at 8.02 cm', why: 'This had the smallest marker movement, but it got stuck four times. Only six of the ten targets came out.' },
+    { value: 'combined', label: 'Selected views and geometry, at 9.39 cm', why: 'Both this method and the overhead method finished 10/10. The marker measurements were 9.39 cm and 17.50 cm. Check new shelf layouts before assuming that difference will hold.', anchorHref: '#which-way-out-moves-the-pile-less', anchorLabel: 'Read the two physical results' },
+    { value: 'overhead', label: 'One overhead view, at 17.50 cm', why: 'It finished all ten, but its neighbours moved farther on the marker measure. Whether one view saved time is a separate question.' }
   ]}
-  answer="movement"
+  answer="combined"
   takeaway="Keep the finish count and the effect on the rest of the shelf beside one another."
 />
+
+The smaller movement for lifting straight up came with four stuck attempts. Between the two methods that finished every time, the difference was **8.11 cm** on this measure. The study did not isolate the effect of camera count in that hardware comparison. The model and the way its output was combined with geometry also changed <Cite id="post-grasp-retrieval-2026" />. [Physical measurements and exclusions](https://arxiv.org/html/2612.04919v1#S4.T2)
 
 ## Give the camera a budget
 
