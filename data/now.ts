@@ -618,6 +618,19 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 
 export const DEVELOPMENTS: readonly Development[] = [
   {
+    id: 'fofo-training-data-order',
+    date: '2026-12-04',
+    area: 'money',
+    what: 'FOFO announced a $1 million first order for robot training data from Advance JV Group.',
+    means: 'Its subsidiary HF Helios is due to deliver the data in December batches. Payment depends on the buyer accepting them',
+    doesNotMean: 'The $3 million ceiling includes up to $2 million in possible later orders. The release gives no count of accepted hours',
+    sourceUrl: 'https://www.prnewswire.com/news-releases/fofo-enters-embodied-ai-and-robotics-market-with-up-to-us3-0-million-robot-training-data-agreement-302957906.html',
+    sourceTitle: 'Robot training data agreement and first order (Hang Feng Technology Innovation, 4 Dec 2026)',
+    sourceType: 'primary',
+    wording: 'subject to acceptance of each batch',
+    reading: { href: '/data-hardware/data-market/#what-an-accepted-hour-costs', label: 'How to price an accepted hour of data' },
+  },
+  {
     id: 'avr-intec-finishing',
     date: '2026-12-04',
     area: 'deployments',
