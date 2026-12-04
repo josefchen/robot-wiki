@@ -10,7 +10,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'waymo-recall-26e086-2026',
     title: 'Part 573 Safety Recall Report 26E086',
-    authors: ['Waymo LLC'],
+    authors: ['Waymo'],
     year: 2026,
     accessedOn: '2026-12-04',
     venue: 'National Highway Traffic Safety Administration, 19 November 2026',

@@ -161,7 +161,7 @@ Also: THE COLOSSEUM <Cite id="colosseum-2024" />, FurnitureBench <Cite id="furni
 
 ## Who decides whether a trial passed?
 
-An egg catches on the rim of its holder. From above it looks centered. Should the robot get credit for putting it away? RoboDojo’s original check could accept that placement. The revised check tests both the egg’s height and whether its bounding box fits inside the holder’s placement region <Cite id="robodojo-verified-2026" />. Even four correctly seated eggs earn only 90 points if the robot releases them and leaves the lid open. To finish, it must close the lid and return both arms to their starting poses <Cite id="robodojo-egg-task-2026" />.
+An egg perches on the rim of its holder. RoboDojo’s old scorer could give the robot credit there. The revised rule checks the egg’s height and whether a box enclosing it fits in the holder’s marked space <Cite id="robodojo-verified-2026" />. If the robot releases all four eggs in place and leaves the lid open, it earns 90 points. For 100, it must close the lid and return both arms to their starting poses <Cite id="robodojo-egg-task-2026" />.
 
 RoboDojo reran the WallX policy on matched starting layouts <Cite id="robodojo-verified-2026" />. Which two rows tell you what the scorer alone changed?
 
@@ -171,7 +171,7 @@ RoboDojo reran the WallX policy on matched starting layouts <Cite id="robodojo-v
 | Updated | Original | 49.35 |
 | Updated | Revised | 49.13 |
 
-Compare the last two rows. Changing the scorer lowered WallX’s score by 0.22 points. The 6.46-point gain between the first and last rows includes repairs to the simulator. For the 12 leaderboard models together, changing only the scorer lowered the mean from 23.75 to 23.61 points <Cite id="robodojo-verified-2026" />.
+Compare the last two rows. Changing the scorer lowered WallX’s score by 0.22 points. Its 6.46-point gain from the first row to the last includes simulator repairs. Across 12 leaderboard models, changing only the scorer lowered the mean by 0.14 points. MachEmbodied-U0 passed Xiaomi Robotics 1 to take seventh place <Cite id="robodojo-verified-2026" />.
 
 A scorer can also reject a valid finish. Song and colleagues found 61 distinct scoring defects across 49 tasks in three simulated manipulation benchmarks. Of those defects, 40 accepted incomplete work and 21 rejected valid work. Estimating how often the defects affect ordinary runs would also require knowing how often each situation occurs <Cite id="phantom-success-2026" />.
 
