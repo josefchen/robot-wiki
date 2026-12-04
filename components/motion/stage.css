@@ -220,7 +220,10 @@ figure[data-figure-kind='official-mark'] {
 }
 
 @media (scripting: none) {
-  [data-figure-controls]:has(> noscript[data-figure-still]) > :not(noscript) {
+  [data-figure-controls] > [data-figure-still] {
+    display: block;
+  }
+  [data-figure-controls]:has(> [data-figure-still]) > :not([data-figure-still]) {
     display: none;
   }
 }

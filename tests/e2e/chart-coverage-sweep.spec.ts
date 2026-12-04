@@ -516,6 +516,7 @@ test.describe('reading the values in a chart on a small phone', () => {
       await page.goto(`${BASE}/classical/calibration/`);
       const figure = page.locator('[data-figure-frame="time-offset-miss"]');
       await expect(figure.getByText('This still shows 50 cm a second.', { exact: false })).toBeVisible();
+      expect(await figure.ariaSnapshot()).toContain('This still shows 50 cm a second.');
       await expect(figure.getByRole('slider')).toHaveCount(0);
       await expect(figure.getByRole('button', { name: 'Play the run' })).toHaveCount(0);
       await figure.locator('[data-figure-fold="method"] > summary').press('Enter');
