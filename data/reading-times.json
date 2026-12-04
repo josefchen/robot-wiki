@@ -8,7 +8,7 @@
     "minutes": 10
   },
   "manipulation/diffusion-policy": {
-    "words": 1081,
+    "words": 1086,
     "minutes": 5
   },
   "manipulation/vla-models": {
@@ -72,7 +72,7 @@
     "minutes": 6
   },
   "rl-sim2real/parallel-sim-rl": {
-    "words": 1216,
+    "words": 1221,
     "minutes": 6
   },
   "rl-sim2real/sim2real-transfer": {
@@ -80,7 +80,7 @@
     "minutes": 9
   },
   "rl-sim2real/legged-locomotion": {
-    "words": 1711,
+    "words": 1716,
     "minutes": 9
   },
   "rl-sim2real/humanoid-wbc": {
@@ -152,7 +152,7 @@
     "minutes": 10
   },
   "data-hardware/industrial-deployment": {
-    "words": 1667,
+    "words": 1672,
     "minutes": 8
   },
   "data-hardware/robot-learning-stack": {
@@ -180,8 +180,8 @@
     "minutes": 10
   },
   "classical/state-estimation": {
-    "words": 2298,
-    "minutes": 11
+    "words": 2495,
+    "minutes": 12
   },
   "classical/grasp-planning": {
     "words": 1699,
@@ -208,7 +208,7 @@
     "minutes": 6
   },
   "frontier/dexterity": {
-    "words": 1949,
+    "words": 1954,
     "minutes": 10
   },
   "frontier/generalization": {
@@ -232,7 +232,7 @@
     "minutes": 12
   },
   "adjacent/drones": {
-    "words": 2032,
+    "words": 2037,
     "minutes": 10
   },
   "adjacent/surgical": {

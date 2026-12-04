@@ -50,7 +50,7 @@
     },
     "classical/state-estimation": {
       "published": "2026-08-11T21:27:51Z",
-      "modified": "2026-12-04T12:52:30Z"
+      "modified": "2026-12-04T14:08:49Z"
     },
     "data-hardware/data-bottleneck": {
       "published": "2026-08-09T19:01:27Z",
@@ -247,7 +247,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-04T12:52:30Z"
+      "modified": "2026-12-04T14:08:49Z"
     },
     "/manipulation/": {
       "modified": "2026-12-04T12:17:20Z"
