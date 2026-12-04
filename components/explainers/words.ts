@@ -126,7 +126,7 @@ export const EXPLAINER_WORDS = {
     steps: [
       'Every body has a balance point, where its weight is centered. The dot marks it on a robot dog and a humanoid.',
       'The shaded patch spans the feet on the ground. A stationary robot can balance when the spot straight below the dot lies inside it.',
-      'Move both balance points forward by the same distance. Which one crosses the front edge of its patch first?',
+      'Start with both robots standing still. The animation moves each balance point 18 centimetres forward.',
       'When walking, only some feet touch the ground. The patch shrinks, the spot often falls outside it, and each new step catches the fall.',
       'This patch is called the support polygon. Balance changes fast: one robot dog adjusts its legs 200 times a second to stay up.',
     ],
