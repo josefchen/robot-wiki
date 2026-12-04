@@ -555,7 +555,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'classical',
     'lighting-and-robot-vision',
     'Robot Vision Under Changing Light',
-    'Will dimming prevent a pick?',
+    'Compare lux, pixels and finished picks.',
   ],
   [
     'frontier',

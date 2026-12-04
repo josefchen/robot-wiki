@@ -7,6 +7,30 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'bleckmann-carousel-pilot-2026',
+    title: 'Bleckmann continues to pioneer in the field of automation with its ‘robot arm’',
+    authors: ['Bleckmann'], year: 2026, venue: 'Bleckmann',
+    url: 'https://www.bleckmann.com/press/bleckmann-carrousel-ai-robotic-picking', type: 'press',
+  },
+  {
+    id: 'kardex-bleckmann-putwall-2026',
+    title: 'Bleckmann and Kardex Take the Next Step in Automated Fulfilment with CarouselAI',
+    authors: ['Kardex'], year: 2026, venue: 'Kardex',
+    url: 'https://www.kardex.com/en/company/news/bleckmann-and-kardex-take-the-next-step-in-automated-fulfilment-with-carouselai', type: 'press',
+  },
+  {
+    id: 'olivaw-seed-2026',
+    title: 'Why We Invested in Olivaw',
+    authors: ['b2venture'], year: 2026, venue: 'b2venture',
+    url: 'https://b2venture.vc/stories/why-we-invested-in-olivaw', type: 'blog',
+  },
+  {
+    id: 'olivaw-product-2026',
+    title: 'Robot Fleet Management Software & AI Operator',
+    authors: ['Olivaw'], year: 2026, venue: 'Olivaw',
+    url: 'https://www.olivaw.ai/product', type: 'docs',
+  },
+  {
     id: 'serve-shared-space-2026',
     title: 'Serve Robotics Launches Shared-Space Foundation Model, Bringing End-to-End Autonomy to Sidewalks',
     authors: ['Serve Robotics'], year: 2026, venue: 'Serve Robotics',
