@@ -7,6 +7,15 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'sydekick-sym1-2026',
+    title: 'Training robots for the factory floor',
+    authors: ['Robert Lee'],
+    year: 2026,
+    venue: 'Sydekick Robotics, December 1',
+    url: 'https://sydekickrobotics.com/blog/training-robots-for-the-factory-floor',
+    type: 'blog',
+  },
+  {
     id: 'apple-picking-twin-2026',
     title: 'Real-to-Sim-to-Real Apple Picking: Targeted Domain Randomization via System Identification',
     authors: ['Abhinav Jain', 'Stefan Lee', 'Cindy Grimm'],

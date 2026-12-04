@@ -44,6 +44,19 @@ test('the news leads to the measurements, and the reader can change which one th
 test.describe('without scripts', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
 
+  test('the startup announcement links to the real calibration and two different demonstrations', async ({ page }) => {
+    await page.goto('/now/#what-changed');
+    const row = page.locator('[data-now-row="sydekick-sym1"]');
+    const archive = page.locator('#what-changed details:not([open])').filter({ has: row });
+    if (await archive.count()) await archive.locator('summary').press('Enter');
+    await expect(row.getByRole('link', { name: /Robert Lee on training/ })).toHaveAttribute('href', 'https://x.com/roblee_rl/status/2127762241986707579');
+    await row.getByRole('link', { name: 'Trace what came from the real cable' }).press('Enter');
+    await expect(page.locator('#where-did-the-real-cable-enter-training')).toBeInViewport();
+    await expect(page.getByRole('link', { name: 'Cable simulator', exact: true })).toHaveAttribute('href', /sydekickrobotics.com\/research\/sims\/cable\//);
+    await expect(page.getByRole('link', { name: 'Physical cable demonstration' })).toHaveAttribute('href', /training-robots-for-the-factory-floor#cable-title$/);
+    await expect(page.locator('article')).toContainText('no total number of hardware attempts');
+  });
+
   test('readers can inspect the real joints and trace the laboratory and orchard results', async ({ page }) => {
     await page.goto(guide);
     const rig = page.locator('figure[data-image-id="apple-picking-proxy-2026"]');

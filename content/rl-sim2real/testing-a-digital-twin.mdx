@@ -19,6 +19,7 @@ citations:
   - softbody-splat-eval-2025
   - robogsim-2024
   - apple-controllers-field-2026
+  - sydekick-sym1-2026
   - rialto-2024
   - splatsim-2024
   - robosimstudio-2026
@@ -99,6 +100,12 @@ The apple researchers trained two picking policies in simulation. One saw the fi
 The rig could not measure the load at the main branch and spur junction, and its magnets release differently from living tissue under bending. A separate study by Cravetz and colleagues gives an example of the next experiment. They tested two hand-designed picking controllers and a comparison method in 396 indoor trials, followed by 24 trials in a commercial orchard. Those field trials belong to the controllers used in that study. The December learned policies still need their own orchard trial <Cite id="apple-controllers-field-2026" /> <Cite id="apple-picking-twin-2026" />.
 
 The same distinction applies in a factory. RIALTO trains control policies in reconstructed scenes. SplatSim uses reconstructed images to train visual manipulation policies. RoboSimStudio lets the user change a simulation and test a policy on a physical task. For each result, ask which inputs came from the real workstation, what the operator adjusted, and which subsequent trials used the trained controller <Cite id="rialto-2024" /> <Cite id="splatsim-2024" /> <Cite id="robosimstudio-2026" />. [Count demonstrations separately from evaluation attempts](/frontier/zero-shot-and-one-shot/#count-the-work-that-went-into-the-simulator)
+
+### Where did the real cable enter training?
+
+Sydekick Robotics trained its SYM-1 policies in simulation. For cable insertion, the team first used interactions with a real cable and plug to tune the simulator. It also modelled the indicator light that comes on when the plug seats. The company gives no count of those calibration interactions. A reader can try pulling the plug in the browser and watch how the simulated policy responds <Cite id="sydekick-sym1-2026" />. [Cable simulator](https://sydekickrobotics.com/research/sims/cable/index.html)
+
+The company also shows a physical insertion. Its report gives no total number of hardware attempts or failed insertions. The grid of 36 robots on the same page runs a different task, righting bottles, in 36 simulated worlds. To estimate cable reliability on the factory floor, record every attempted insertion and whether the real plug seats <Cite id="sydekick-sym1-2026" />. [Physical cable demonstration](https://sydekickrobotics.com/blog/training-robots-for-the-factory-floor#cable-title)
 
 ## Pick the test for the next decision
 
