@@ -152,15 +152,15 @@
     "minutes": 18
   },
   "data-hardware/teleop-rigs": {
-    "words": 1956,
-    "minutes": 10
+    "words": 2330,
+    "minutes": 12
   },
   "data-hardware/evaluation-crisis": {
     "words": 2047,
     "minutes": 10
   },
   "data-hardware/industrial-deployment": {
-    "words": 1912,
+    "words": 1963,
     "minutes": 10
   },
   "data-hardware/robot-learning-stack": {
