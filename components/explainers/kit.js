@@ -756,37 +756,41 @@ export class TeachUI {
     if (label) { const l = document.createElement('span'); l.className = 'ctl-label'; l.textContent = label; g.append(l); }
     this.controlsEl.append(g); return g;
   }
-  // A plain slider with named ends.
-  slider({ label, min = 0, max = 1, step = 0.01, value = 0, left = '', right = '', onInput }) {
+  // A slider with named ends, or a live value and its unit.
+  slider({ label, min = 0, max = 1, step = 0.01, value = 0, left = '', right = '', unit, onInput }) {
     const g = this._group(label); g.classList.add('ctl-slider');
     const id = `s${Math.random().toString(36).slice(2, 8)}`;
     g.insertAdjacentHTML('beforeend', `<span class="end">${left}</span><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label || left + ' to ' + right}"><span class="end">${right}</span>`);
     const input = g.querySelector('input');
     this.brand.input(input);
-    input.addEventListener('input', () => onInput?.(parseFloat(input.value)));
-    return { el: g, input, set: (v) => { input.value = v; }, show: (v = true) => { g.hidden = !v; } };
+    const reading = g.lastElementChild;
+    if (unit) {
+      g.classList.add('ctl-position');
+      reading.setAttribute('aria-hidden', 'true');
+    }
+    const set = (v) => {
+      input.value = v;
+      if (!unit) return;
+      const text = input.value + (unit === '°' ? '' : ' ') + unit;
+      if (reading.textContent === text) return;
+      reading.textContent = text;
+      input.setAttribute('aria-valuetext', text);
+    };
+    set(value);
+    input.addEventListener('input', () => { set(input.value); onInput?.(input.valueAsNumber); });
+    return { el: g, input, set, show: (v = true) => { g.hidden = !v; } };
   }
   // Two coordinates for the same object the reader can drag in the stage.
   positionSliders(axes, onMove, onCommit) {
     const controls = axes.map(({ label, min, max, step = 1, unit }) => {
-      const control = this.slider({ label, min, max, step, value: min });
-      control.el.classList.add('ctl-position');
-      const reading = control.el.lastElementChild;
-      reading.setAttribute('aria-hidden', 'true');
-      const sync = (value) => {
-        control.set(value);
-        const text = unit === '°' ? control.input.value + unit : control.input.value + ' ' + unit;
-        if (reading.textContent === text) return;
-        reading.textContent = text;
-        control.input.setAttribute('aria-valuetext', text);
-      };
+      const control = this.slider({ label, min, max, step, value: min, unit });
       control.input.addEventListener('input', () => onMove(...controls.map(({ input }) => input.valueAsNumber)));
       if (onCommit) control.input.addEventListener('change', onCommit);
       control.show(false);
-      return { ...control, sync };
+      return control;
     });
     return {
-      set: (...values) => controls.forEach((control, i) => control.sync(values[i])),
+      set: (...values) => controls.forEach((control, i) => control.set(values[i])),
       show: (visible = true) => controls.forEach((control) => control.show(visible)),
     };
   }

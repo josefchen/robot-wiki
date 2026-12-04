@@ -197,13 +197,13 @@ export const EXPLAINER_WORDS = {
     kicker: 'Grasping · holding without slipping',
     question: 'Why do robots drop things?',
     takeaway:
-      'A pinch holds only if each finger pushes within a narrow cone set by friction; tilt the grip outside the cones and the object slides out.',
+      'A pinch holds when the fingers can support the weight and keep the block from turning with the friction their squeeze provides.',
     steps: [
-      'Two fingers pinch a block straight across and lift it. It holds.',
-      'A fingertip can push straight in or at a slant. Friction sets the steepest angle before sliding begins. Lifting the weight also takes enough squeeze.',
-      'Now it grabs the block with a tilted grip and lifts. The fingers squeeze along the line between them.',
-      'A slippery block narrows the cones. At this tilt, rubber holds, while plastic and ice slip.',
-      'Robots place their fingers so the squeeze line sits well inside both cones. Each cone is called a friction cone.',
+      'The block weighs 2 newtons (N). Each plastic pad presses inward with 5 N. Level fingers each carry half the weight.',
+      'The blue cone shows the directions a finger can push without sliding. More friction widens the cone. More squeeze lets the finger push harder.',
+      'Tilt the gripper and one finger touches lower. Its upward friction must now carry extra load to keep the block from turning.',
+      'Keep the 25° tilt and 5 N squeeze. Which surfaces can lift the 2 N block? Try ice, plastic and rubber.',
+      'Can the 2 N block slip with the contact line inside both friction cones? Try a 12° tilt on plastic at 5 N per finger.',
     ],
     concept: {
       name: 'The cone of pushes a fingertip can make without sliding is called the friction cone',
@@ -212,8 +212,8 @@ export const EXPLAINER_WORDS = {
       href: '/classical/grasp-planning/#a-fingertip-pushes-only-inside-its-friction-cone',
     },
     selfCheck: {
-      q: 'Why do grippers have rubber pads?',
-      a: 'Rubber grips harder, which widens each fingertip\'s cone. A wider cone lets the fingers squeeze at a steeper angle, so the grip survives a tilt, a bump or a slippery object.',
+      q: 'The contact line fits inside both cones. Can the block still slip?',
+      a: 'Yes. Each plastic pad squeezing with 5 N can supply 1.50 N of friction. Level fingers need 1 N each to lift the 2 N block. At a 12° tilt the lower finger needs 2.32 N to keep the block from turning, so it slips.',
     },
   },
   mug: {

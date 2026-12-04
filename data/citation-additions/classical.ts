@@ -6,6 +6,15 @@
 import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
+  {
+    id: 'beveridge-nayar-grasp-force-2026',
+    title: 'How Firm Should a Grasp Be?',
+    authors: ['Matthew Beveridge', 'Shree K. Nayar'],
+    year: 2026,
+    venue: 'CoRL 2026',
+    url: 'https://arxiv.org/abs/2610.11221',
+    type: 'paper',
+  },
   // kinematics, 2026-11-12. CrossRef 10.1007/978-1-84628-642-1: Springer London, 2009.
   {
     id: 'siciliano-robotics-2009',

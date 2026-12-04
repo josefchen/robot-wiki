@@ -366,7 +366,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     id: 'force-closure',
     term: 'force closure',
     definition:
-      'Force closure is the property of a grasp that can resist any push or twist on the object using contact forces inside the friction cones. For two fingers, Nguyen showed it holds exactly when the line between the contacts lies inside both cones.',
+      'A grasp has force closure when its contacts can balance a disturbance in any force or torque direction, given enough squeeze. For two point contacts with friction in the plane, Nguyen showed this holds exactly when the line between the contacts lies strictly inside both cones.',
     citations: ['nguyen-1988', 'murray-li-sastry-1994'],
   },
   {

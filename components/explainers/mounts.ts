@@ -65,8 +65,8 @@ export const EXPLAINER_MOUNTS = {
   grip: {
     article: 'classical/grasp-planning',
     linkedFrom: [],
-    caption: 'A finger can push only at a limited slant before it slides, which is why a tilted grip lets go.',
-    cue: 'Tilt the grip in the figure below and pick a surface to find where the pinch lets go.',
+    caption: 'Compare the friction each pad can supply with the force needed to lift a 2 N block without turning it.',
+    cue: 'Tilt the gripper in the figure below, then change the squeeze per finger. Can the same contacts lift the block at both forces?',
   },
   mug: {
     article: 'classical/scene-representation',

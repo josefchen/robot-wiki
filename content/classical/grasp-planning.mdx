@@ -30,6 +30,7 @@ citations:
   - kirkpatrick-mishra-yap-1992
   - pokorny-kragic-2013
   - firmgrasp-2026
+  - beveridge-nayar-grasp-force-2026
   - weisz-allen-2012
   - rubert-grasp-metrics-2017
   - li-sastry-1988
@@ -91,6 +92,10 @@ $$
 The contact forces allowed at a point form a cone about the inward normal direction with half-angle $\arctan \mu$, the <Term id="friction-cone">friction cone</Term>, often approximated by a pyramid to retain linearity <Cite id="murray-li-sastry-1994" /> <Cite id="prattichizzo-trinkle-2016" />. If the fingertip is soft, it can also twist about the normal direction subject to a torque limit which depends on the normal force <Cite id="murray-li-sastry-1994" />.
 
 <ExplainerFigure id="grip" />
+
+How much squeeze does this lift take? The model gives the block a weight of 2 N and the plastic pads a friction coefficient of 0.3. With a 5 N squeeze per finger, each pad can supply up to 1.50 N of friction. Level fingers need 1 N each. Tilt the gripper 12° and the horizontal pushes at different heights would turn the block. Keeping it upright would take 2.32 N upward at the lower finger and 0.32 N downward at the upper one. The contact line still fits inside both cones, yet the lower finger runs out of friction.
+
+Beveridge and Nayar measured how much squeeze real produce needed. On a robot with two sensing jaws, they relaxed the grip at the tested pose until each fruit or vegetable began to slip. Across 29 items, a fixed 3 N per jaw held in 100% of the reported grasps, with a mean absolute error of 1.99 N per jaw relative to the measured minimum. Their touch-and-vision method held in 97% and reduced that error to 0.21 N. Both figures matter when an extra squeeze can bruise the object <Cite id="beveridge-nayar-grasp-force-2026" />.
 
 Cutkosky classifies grasps as either power or precision: power grasps enclose the grasped object and precision grasps contact the object using just the fingertips <Cite id="cutkosky-1989" />. Simplified force-closure analysis favors power grasps <Cite id="graspqp-2025" />.
 
