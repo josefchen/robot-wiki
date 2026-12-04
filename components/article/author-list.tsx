@@ -79,12 +79,20 @@ export function AuthorList({
         // No colour transition: the control re-renders on toggle, and a
         // tweened colour is sampled mid-flight by contrast checkers (and by a
         // reader) as a near-black button against the dark surface.
-        className="inline-flex min-h-6 cursor-pointer items-center font-sans text-[13px] text-text-dim underline decoration-dotted decoration-border-strong underline-offset-[3px] hover:text-text hover:decoration-text-dim"
+        className="inline-flex min-h-6 cursor-pointer items-center font-sans text-[13px] text-text-dim underline decoration-dotted decoration-border-strong underline-offset-[3px] hover:text-text hover:decoration-text-dim [@media(scripting:none)]:hidden"
       >
         {expanded
           ? `Show ${AUTHORS_SHOWN} authors`
           : `Show all ${authors.length} authors`}
       </button>
+      <noscript>
+        <details className="mt-1">
+          <summary className="min-h-6 cursor-pointer underline decoration-dotted underline-offset-[3px]">
+            {hidden} remaining {hidden === 1 ? 'author' : 'authors'}
+          </summary>
+          <span>{authors.slice(AUTHORS_SHOWN).join(', ')}</span>
+        </details>
+      </noscript>
     </>
   );
 }
