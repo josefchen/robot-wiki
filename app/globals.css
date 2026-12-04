@@ -1371,6 +1371,15 @@ article > hr {
   font-weight: 600;
 }
 
+/* The open comparison note marks its matching column even without scripting. */
+[data-article-interactive="TeleopRigMatrix"]:has([data-rig-field="cost"][open]) .rig-cost,
+[data-article-interactive="TeleopRigMatrix"]:has([data-rig-field="dataQuality"][open]) .rig-dataQuality,
+[data-article-interactive="TeleopRigMatrix"]:has([data-rig-field="throughput"][open]) .rig-throughput,
+[data-article-interactive="TeleopRigMatrix"]:has([data-rig-field="embodimentGap"][open]) .rig-embodimentGap {
+  color: var(--ink);
+  font-weight: 500;
+}
+
 .booktabs .group-separator {
   border-left: 1px dotted var(--line-strong);
 }

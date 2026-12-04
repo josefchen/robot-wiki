@@ -7,6 +7,24 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'lute-retail-support-2026',
+    title: 'Lute raised $20M to put intelligence to work',
+    authors: ['Paweł Budzianowski', 'Krzysztof Walas'],
+    year: 2026,
+    url: 'https://www.lute.one/news/seed/',
+    type: 'blog',
+  },
+  {
+    id: 'supervise-intervene-improve-2026',
+    title: 'Supervise, Intervene, Improve: Interface Design for Human Oversight of Multiple Autonomous Robot Manipulators',
+    authors: ['Enes Ulas Dincer', 'Gokay Toga', 'Atilla Alp Yavuz', 'Alexandra Nick', 'Barbara Deml', 'Gerhard Neumann'],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2612.02316',
+    url: 'https://arxiv.org/abs/2612.02316',
+    type: 'paper',
+  },
+  {
     id: 'avr-intec-finishing-2026',
     title: 'Canadian AV&R and Italian INTEC ROBOTICS Join Forces to Build a Global Advanced Surface Finishing Platform',
     authors: ['AV&R'],
