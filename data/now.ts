@@ -899,7 +899,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     id: 'lira-bench-laptop',
     date: '2026-12-01',
     area: 'models',
-    what: 'LiRA-Bench changed the direction of a shadow while a robot tried to close a laptop.',
+    what: 'LiRA-Bench cast shadows from different directions while a robot tried to close a laptop.',
     means: 'The arm finished 22 of 30 attempts under the original light and 17 and 11 under the two changed settings',
     doesNotMean: 'The result describes one task on a physical PiPER arm. The larger hard-shadow loss on a spoon task came from simulation',
     sourceUrl: 'https://arxiv.org/html/2612.02179v1#S4.T3',

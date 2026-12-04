@@ -48,7 +48,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     alt: 'The same starting placement under two light settings. The front camera still shows three coloured balls. A bright patch in the wrist view disappears when the room is dimmed.',
     paperPanels: [
       { label: 'Front camera, normal light', alt: 'Two red balls and one green ball sit on a pale grid. The green ball stands farther back than the nearest red ball.', x: 8, y: 300, width: 320, height: 240 },
-      { label: 'Front camera, low light', alt: 'The same three balls remain visible from the front. The floor appears greyer and the shadow beside the green ball softens.', x: 8, y: 570, width: 320, height: 240 },
+      { label: 'Front camera, low light', alt: 'The same three balls remain visible from the front. The floor appears greyer. The shaded patch beside the green ball has softer edges.', x: 8, y: 570, width: 320, height: 240 },
       { label: 'Wrist camera, normal light', alt: 'Viewed past the gripper, a bright patch on the right nearly washes out the floor grid beside the green ball.', x: 336, y: 300, width: 320, height: 240 },
       { label: 'Wrist camera, low light', alt: 'The floor on the right is darker. Grid lines are visible beside the green ball, and the gripper is in the foreground.', x: 336, y: 570, width: 320, height: 240 },
     ],
