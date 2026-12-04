@@ -20,9 +20,9 @@ describe('ScannedTwinCheck', () => {
   it('leads with the kicker, the takeaway headline and a one-sentence caption', () => {
     const { container } = renderFigure();
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Real-to-sim evaluation');
-    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('A scanned twin predicted the real robot only after tuning');
+    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('Tuning improved the link between simulated and real success');
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      'A 3D-scanned lab predicted real robot success poorly, a correlation of 0.18, until tuning raised it to 0.844.',
+      'Across nine navigation policies, the correlation between simulated and physical success rates rose from 0.18 to 0.844 after tuning.',
     );
   });
 
@@ -48,10 +48,13 @@ describe('ScannedTwinCheck', () => {
 
   it('describes the stage and links the paper', () => {
     renderFigure();
-    const stage = screen.getByRole('img', { name: /how well simulated success predicts real success/ });
+    const stage = screen.getByRole('img', { name: 'Simulated and physical success across nine policies' });
     expect(document.getElementById(stage.getAttribute('aria-describedby') ?? '')).toHaveTextContent(
       'correlated with success on the real robot at 0.18',
     );
+    expect(screen.getByText(/Suppose three policies/)).toHaveTextContent('every simulated rate is 20 percentage points high');
+    fireEvent.click(screen.getByTestId('twin-sim-tuned'));
+    expect(stage).toHaveAccessibleDescription(/0.844, against 0.18 before tuning/);
     const links = [...screen.getByTestId('twin-source').querySelectorAll('a')].map((a) => a.getAttribute('href'));
     expect(links).toEqual(records.map((r) => r.url));
   });
