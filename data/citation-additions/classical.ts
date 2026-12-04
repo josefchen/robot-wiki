@@ -584,4 +584,23 @@ export const ADDITIONS: Citation[] = [
     url: 'https://arxiv.org/abs/2610.05207',
     type: 'paper',
   },
+  {
+    id: 'util-uwb-flights-2024',
+    title: 'UTIL: An ultra-wideband time-difference-of-arrival indoor localization dataset',
+    authors: ['Wenda Zhao', 'Abhishek Goudar', 'Xinyuan Qiao', 'Angela P. Schoellig'],
+    year: 2024,
+    venue: 'The International Journal of Robotics Research',
+    url: 'https://doi.org/10.1177/02783649241230640',
+    type: 'paper',
+  },
+  {
+    id: 'wrap-localization-2026',
+    title: 'WRAP: Wasserstein-Robust Adaptive Plug-in for Robot Localization',
+    authors: ['Minhyuk Jang', 'Astghik Hakobyan', 'Jungjin Lee', 'Naira Hovakimyan', 'Insoon Yang'],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2608.09807',
+    url: 'https://arxiv.org/abs/2608.09807',
+    type: 'paper',
+  },
 ];

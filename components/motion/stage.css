@@ -387,6 +387,10 @@ details[data-figure-fold='method']:not([open])::details-content {
   color: var(--ink);
 }
 
+[data-motion-scene] [data-figure-readout] {
+  font-size: 1rem;
+}
+
 [data-figure-frame] [data-figure-number] {
   font-family: var(--font-mono);
   font-weight: 400;

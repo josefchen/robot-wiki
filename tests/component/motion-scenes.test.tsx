@@ -59,7 +59,7 @@ describe('motion scene mount', () => {
     // at the final frame and the recap caption, with no scrubber. Play is
     // the one control in the header; the step and reset controls wait in
     // the closed "Adjust more" fold, and none of them is disabled.
-    expect(screen.getByTestId('motion-caption')).toHaveTextContent(/Mixing the robot's guess with the sensor reading narrows where the robot might be/i);
+    expect(screen.getByTestId('motion-caption')).toHaveTextContent(/The jaws show the model’s uncertainty/i);
     expect(screen.queryByTestId('motion-scrubber')).not.toBeInTheDocument();
     expect((poster as HTMLButtonElement).disabled).toBe(false);
     const fold = document.querySelector('[data-figure-fold="adjust"]') as HTMLDetailsElement;
@@ -78,7 +78,7 @@ describe('motion scene mount', () => {
     // share rule, and a readout of the jaws in words. The drawing carries
     // no text at all, and the symbols wait in the method fold.
     const frame = document.querySelector('[data-motion-scene="kalman-predict-update"]')!;
-    expect(frame).toHaveTextContent('Blend a guess and a noisy reading: sharper than either');
+    expect(frame).toHaveTextContent('How much does the reading move the estimate?');
     const stage = frame.querySelector('[data-motion-stage] svg')!;
     expect(stage.querySelectorAll('text, title, desc, foreignObject')).toHaveLength(0);
     expect([...frame.querySelectorAll('[data-legend-item]')].map((item) => item.textContent)).toEqual([
@@ -87,7 +87,7 @@ describe('motion scene mount', () => {
       'the blend',
       'blue: shift from guess to blended position',
     ]);
-    expect(screen.getByTestId('motion-readout')).toHaveTextContent('Jaws either side: guess 1.27 · reading 1.00 · blend 0.79');
+    expect(screen.getByTestId('motion-readout')).toHaveTextContent('Actual position 1.09 · reading missed by 0.27 · blend missed by 0.57');
     // Every band is solid; the cart, the three calipers and the share rule are drawn once each.
     expect(stage.querySelector('[stroke-dasharray]')).toBeNull();
     for (const part of ['cart', 'guess-caliper', 'reading-caliper', 'blend-caliper', 'share-rule']) {
@@ -199,7 +199,7 @@ describe('motion scene mount', () => {
     expect(
       screen.getByRole('button', { name: /play the scene/i }),
     ).toBeInTheDocument();
-    expect(screen.getByTestId('motion-caption')).toHaveTextContent(/Mixing the robot's guess with the sensor reading narrows where the robot might be/i);
+    expect(screen.getByTestId('motion-caption')).toHaveTextContent(/The jaws show the model’s uncertainty/i);
   });
 });
 
@@ -212,7 +212,7 @@ describe('motion scene player', () => {
 
   it('opens on the poster still, captioned by the recap beat', () => {
     mountPlayer();
-    expect(screen.getByTestId('motion-caption')).toHaveTextContent(/Mixing the robot's guess with the sensor reading narrows where the robot might be/i);
+    expect(screen.getByTestId('motion-caption')).toHaveTextContent(/The jaws show the model’s uncertainty/i);
     expect(screen.getByTestId('motion-beat-count')).toHaveTextContent('beat 5 / 5');
     expect(
       screen.getByRole('button', { name: /play the scene/i }),
@@ -254,7 +254,7 @@ describe('motion scene player', () => {
       });
     }
     expect(screen.getByRole('button', { name: /play the scene/i })).toBeInTheDocument();
-    expect(screen.getByTestId('motion-caption')).toHaveTextContent(/Mixing the robot's guess with the sensor reading narrows where the robot might be/i);
+    expect(screen.getByTestId('motion-caption')).toHaveTextContent(/The jaws show the model’s uncertainty/i);
     expect(document.querySelector('[data-scene-hint]')).toHaveTextContent(
       'Drag the timeline to look again',
     );
@@ -288,7 +288,7 @@ describe('motion scene player', () => {
     fireEvent.keyDown(shell, { key: 'ArrowLeft' });
     expect(caption).toHaveTextContent(/Measure: a sensor/);
     fireEvent.keyDown(shell, { key: 'End' });
-    expect(caption).toHaveTextContent(/Mixing the robot's guess with the sensor reading narrows where the robot might be/i);
+    expect(caption).toHaveTextContent(/The jaws show the model’s uncertainty/i);
     // Space toggles when focus is off the buttons.
     fireEvent.keyDown(shell, { key: ' ' });
     expect(
@@ -356,7 +356,7 @@ describe('motion scene player', () => {
     fireEvent.click(
       screen.getByRole('button', { name: /reset the scene to its poster still/i }),
     );
-    expect(screen.getByTestId('motion-caption')).toHaveTextContent(/Mixing the robot's guess with the sensor reading narrows where the robot might be/i);
+    expect(screen.getByTestId('motion-caption')).toHaveTextContent(/The jaws show the model’s uncertainty/i);
     expect(
       screen.getByRole('button', { name: /play the scene/i }),
     ).toBeInTheDocument();

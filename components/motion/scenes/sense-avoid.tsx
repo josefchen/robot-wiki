@@ -370,13 +370,7 @@ export function SenseAvoid({ className }: { className?: string }) {
       </>}
       readout={() => <SenseAvoidReadout />}
       statusLine="illustrative"
-      method={<>
-        <p data-testid="sense-avoid-method">{SENSE_AVOID_METHOD_NOTE}</p>
-        <p>The four steps, in order:</p>
-        <ol>
-          {SENSE_AVOID_SCENE.beats.map((beat) => <li key={beat.id}>{beat.caption}</li>)}
-        </ol>
-      </>}
+      method={<p data-testid="sense-avoid-method">{SENSE_AVOID_METHOD_NOTE}</p>}
       textAlternative={`${SENSE_AVOID_SCENE.title}. ${SENSE_AVOID_SCENE.beats.map((beat, index) => `Beat ${index + 1}: ${beat.caption}`).join(' ')} ${SENSE_AVOID_METHOD_NOTE}`}
     />
   );

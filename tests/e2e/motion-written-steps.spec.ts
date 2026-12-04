@@ -1,0 +1,53 @@
+import { expect, test } from '@playwright/test';
+
+const scenes = [
+  ['kalman-predict-update', '/classical/state-estimation/'],
+  ['diffusion-denoising', '/manipulation/diffusion-policy/'],
+  ['sense-avoid', '/adjacent/drones/'],
+  ['tactile-slip', '/frontier/dexterity/'],
+  ['gait-support', '/rl-sim2real/legged-locomotion/'],
+  ['batch-scale', '/rl-sim2real/parallel-sim-rl/'],
+  ['jam-overhead', '/data-hardware/industrial-deployment/'],
+] as const;
+
+test.describe('written motion scenes', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+
+  test('every poster leads directly to its numbered explanation', async ({ page }) => {
+    for (const [id, route] of scenes) {
+      await page.goto(route);
+      const frame = page.locator(`[data-motion-scene="${id}"]`);
+      const link = frame.getByRole('link', { name: /^Read the \d+ steps$/ });
+      const count = Number((await link.innerText()).match(/\d+/)?.[0]);
+      await expect(frame.getByRole('button')).toHaveCount(0);
+      await expect(frame.getByText('Scene timeline', { exact: true })).toHaveCount(0);
+      await link.press('Enter');
+      const steps = frame.getByRole('list', { name: /written steps$/ });
+      await expect(steps).toBeInViewport();
+      await expect(steps).toBeFocused();
+      await expect(steps.getByRole('listitem')).toHaveCount(count);
+    }
+  });
+});
+
+test('the flight comparison links to all recorded checks by flight', async ({ page, request }) => {
+  await page.goto('/classical/state-estimation/#does-a-95-region-contain-the-aircraft');
+  const heading = page.getByRole('heading', { name: 'Does a 95% region contain the aircraft?' });
+  await expect(heading).toBeInViewport();
+  const table = page.getByRole('table').filter({ hasText: 'Camera position inside' });
+  await expect(table.getByRole('row')).toHaveCount(3);
+  await expect(table.getByRole('cell', { name: '0.37 m' })).toHaveCount(2);
+  const link = page.getByRole('link', { name: 'Results for all 18 recordings (TSV)' });
+  const response = await request.get((await link.getAttribute('href'))!);
+  expect(response.ok()).toBe(true);
+  const lines = (await response.text()).trim().split('\n');
+  const columns = lines[0].split('\t');
+  const rows = lines.slice(1).map((line) => line.split('\t'));
+  expect(rows).toHaveLength(18);
+  const total = (key: string) => rows.reduce((sum, row) => sum + Number(row[columns.indexOf(key)]), 0);
+  expect(total('scheduled')).toBe(2256);
+  for (const key of ['inside_original', 'inside_doubled_radii']) {
+    const number = (field: string) => total(field).toLocaleString('en-US');
+    await expect(table.getByText(new RegExp(`${number(key)} of ${number('matched')}`))).toBeVisible();
+  }
+});

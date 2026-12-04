@@ -1,6 +1,6 @@
 ---
 title: "State Estimation"
-description: "How a robot turns noisy, intermittent sensor readings into an estimate of where it is, with honest uncertainty: Bayes and Kalman filters, the EKF and factor graphs."
+description: "How robots estimate position from noisy sensors, how to check a Kalman filter against motion capture, and when to use a smoother."
 domain: classical
 slug: state-estimation
 order: 4
@@ -54,6 +54,8 @@ citations:
   - lag-io-2026
   - contact-flow-filter-2026
   - human-humanoid-inertial-2026
+  - util-uwb-flights-2024
+  - wrap-localization-2026
 seeAlso:
   - "rl-sim2real/legged-locomotion"
   - "adjacent/autonomous-vehicles"
@@ -129,6 +131,19 @@ Where the model curves sharply across the uncertainty, $\Sigma$ stops describing
 | Contact-aided invariant EKF | For legged robots, linearized error and observation models that do not depend on the estimate <Cite id="hartley-inekf-2019" /> |
 | EqVIO | The same symmetry idea for visual-inertial odometry <Cite id="eqvio-2022" /> |
 | Iterated EKF | Relinearizes several times per update; runs FAST-LIO2 at up to 100 Hz outdoors <Cite id="fast-lio2-2021" /> |
+
+### Does a 95% region contain the aircraft?
+
+A filter can draw a small region and still miss the aircraft. Zhao and colleagues recorded indoor quadrotor flights with radio and inertial sensors. Ten motion-capture cameras supplied an independent position reference <Cite id="util-uwb-flights-2024" />. We replayed the baseline filter from Jang and colleagues on the 18 recordings they held out of training <Cite id="wrap-localization-2026" />.
+
+Once per second, we compared the estimated position with the camera reference at the same time. We could match 2,250 of 2,256 scheduled checks. The filter’s three-dimensional region is sized to contain 95% of positions under its Gaussian error model. What changes if you double its radii after the flight?
+
+| Region around the same estimate | Camera position inside | Position RMSE |
+| --- | --- | --- |
+| Filter’s 95% region | 1,331 of 2,250 (59.2%) | 0.37 m |
+| Every radius doubled | 1,985 of 2,250 (88.2%) | 0.37 m |
+
+Widening the region kept every estimated position in place. That leaves its root-mean-square error (RMSE) unchanged. The original region contained all 372 checks in one radio-anchor layout and 311 of 1,130 in another. Neighbouring seconds come from the same flight. [Results for all 18 recordings (TSV)](/data/util-flight-coverage.tsv)
 
 ## Smoothers keep the whole trajectory
 

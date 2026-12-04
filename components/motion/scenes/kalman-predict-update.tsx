@@ -9,8 +9,8 @@
  *
  * A cart rides a track. In front of it run three calipers, one per belief
  * about where the cart is: each carriage stands at the estimate and its
- * jaws stand one spread to either side, so a narrower gap is a surer
- * estimate. The cart tows the guess caliper and its odometer drum counts
+ * jaws stand one spread to either side, so a narrower gap means less
+ * reported uncertainty. The cart tows the guess caliper and its odometer drum counts
  * the roll (the predict step), while the jaws open. A rangefinder at the
  * end of the track drives the reading caliper to its noisy measurement.
  * The blend caliper copies the guess, then runs along a share rule laid
@@ -135,7 +135,7 @@ const SCENE: SceneDefinition = {
   id: 'kalman-predict-update',
   title: 'Kalman filter: guess, measure, blend',
   kicker: 'Kalman filter',
-  headline: 'Blend a guess and a noisy reading: sharper than either',
+  headline: 'How much does the reading move the estimate?',
   beats: [
     {
       id: 'guess',
@@ -163,7 +163,7 @@ const SCENE: SceneDefinition = {
     {
       id: 'recap',
       caption:
-        "Mixing the robot's guess with the sensor reading narrows where the robot might be, and closer jaws mean a surer estimate.",
+        'The jaws show the model’s uncertainty. In this step the sensor reading lands closest to the simulated position.',
     },
   ],
 };
@@ -266,7 +266,7 @@ export const KALMAN_READOUTS = [
   `Reading ${fixed(READING.mean)} · jaws ${fixed(READING.sigma)} either side`,
   `Blend ${fixed(BLEND.mean)} · jaws ${fixed(BLEND.sigma)} either side, closer than both`,
   `${KALMAN_WORKED_NUMBERS.guess} plus ${GAIN_PERCENT}% of the way to ${KALMAN_WORKED_NUMBERS.reading} is ${KALMAN_WORKED_NUMBERS.blend}`,
-  `Jaws either side: guess ${fixed(GUESS.sigma)} · reading ${fixed(READING.sigma)} · blend ${fixed(BLEND.sigma)}`,
+  `Actual position ${fixed(EPISODE.truth[STEP])} · reading missed by ${fixed(Math.abs(READING.mean - EPISODE.truth[STEP]))} · blend missed by ${fixed(Math.abs(BLEND.mean - EPISODE.truth[STEP]))}`,
 ] as const;
 
 const ROLE_STAGE = {
@@ -516,18 +516,10 @@ export function KalmanPredictUpdate({ className }: { className?: string }) {
             The drawing is an estimating rail. The cart tows the guess&apos;s caliper while its odometer
             counts the roll, a rangefinder drives the reading&apos;s caliper, and the blend&apos;s caliper
             runs along a share rule from the guess to the reading. Each caliper&apos;s jaws stand one
-            spread either side of its estimate, so closer jaws mean surer. The numbers are step {STEP} of
-            the seeded constant-velocity filter (seed {DEFAULT_SEED}, process noise{' '}
-            {fixed(DEFAULT_SETTINGS.sigmaQ)}, reading noise {fixed(DEFAULT_SETTINGS.sigmaR)}, beliefs
-            matched to the world), drawn to scale. The drawing shows position only; the filter also
-            tracks velocity. The rail is an illustration.
+            spread either side of its estimate, so their spacing shows the model’s uncertainty. At step {STEP} the simulated cart is at {fixed(EPISODE.truth[STEP])}. The cart icon marks the predicted position. The numbers come from
+            a constant-velocity filter (seed {DEFAULT_SEED}, acceleration noise{' '}
+            {fixed(DEFAULT_SETTINGS.sigmaQ)}, reading noise {fixed(DEFAULT_SETTINGS.sigmaR)}). The simulated cart slows and is pulled toward the middle. The filter assumes it will keep its velocity. The drawing shows the position coordinate.
           </p>
-          <p>The steps, in order:</p>
-          <ol>
-            {SCENE.beats.map((beat) => (
-              <li key={beat.id}>{beat.caption}</li>
-            ))}
-          </ol>
         </>
       }
       textAlternative={`${SCENE.title}. A five-beat scene: a cart on a track and three calipers whose jaws stand one spread either side of where the cart might be. ${SCENE.beats
