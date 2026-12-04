@@ -64,24 +64,32 @@ test.describe('without scripts', () => {
       await page.setViewportSize({ width, height: 844 });
       const frame = figure.locator('[data-paper-figure-frame]');
       await frame.scrollIntoViewIfNeeded();
-      const visible = frame.locator('img:visible');
-      await expect(visible).toHaveCount(width < 640 ? 2 : 1);
-      await visible.evaluateAll(images => Promise.all(images.map(image => (image as HTMLImageElement).decode())));
+      const image = frame.getByRole('img');
+      await image.evaluate(element => (element as HTMLImageElement).decode());
+      const outcomes = frame.locator('[data-paper-second-pair]');
+      await expect(outcomes).toHaveCSS('display', width < 640 ? 'block' : 'none');
       const geometry = await frame.evaluate(element => {
         const box = element.getBoundingClientRect();
-        const [start, finish] = Array.from(element.querySelectorAll('img'), img => img.getBoundingClientRect());
+        const original = element.querySelector('img')!;
+        const start = original.getBoundingClientRect();
+        const secondPair = element.querySelector('[data-paper-second-pair]')!;
+        const finish = secondPair.getBoundingClientRect();
+        const paint = getComputedStyle(secondPair);
         return {
           width: box.width,
           firstWidth: start.width,
           startsAtLeft: Math.abs(start.left - box.left) < 1,
-          endsAtRight: Math.abs(finish.right - box.right) < 1,
+          secondPairHeight: finish.height,
+          firstPairHeight: start.height,
           secondBelowFirst: finish.top >= start.bottom,
+          showsRightHalf: paint.backgroundSize === '200% 100%' && paint.backgroundPositionX === '100%' && paint.backgroundImage.includes(original.getAttribute('src')!),
         };
       });
       expect(geometry.startsAtLeft).toBe(true);
       expect(geometry.firstWidth).toBeCloseTo(geometry.width * (width < 640 ? 2 : 1), 0);
       if (width < 640) {
-        expect(geometry.endsAtRight).toBe(true);
+        expect(geometry.showsRightHalf).toBe(true);
+        expect(Math.abs(geometry.secondPairHeight - geometry.firstPairHeight)).toBeLessThanOrEqual(2);
         expect(geometry.secondBelowFirst).toBe(true);
       }
     }

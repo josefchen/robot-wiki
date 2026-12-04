@@ -189,7 +189,7 @@ export function Figure({
   const mark = figureKind === 'official-mark';
   const photo = figureKind === 'photograph';
   const paper = figureKind === 'paper-figure';
-  const stackPairs = paper && pairedPaperPanels;
+  const pairAspect = paper && pairedPaperPanels && width && height ? `${width / 2} / ${height}` : undefined;
   // A multi-panel paper figure at least twice as wide as it is tall takes the
   // full measure, so its panels and labels stay legible; any other paper
   // figure takes the photograph width.
@@ -208,7 +208,7 @@ export function Figure({
         photo && 'h-full w-full rounded-md border border-border object-cover',
         photo && cropFocus === 'top' && 'object-top',
         paper && 'h-auto w-full border border-border bg-white',
-        stackPairs && 'max-sm:w-[200%] max-sm:max-w-none',
+        pairAspect && 'max-sm:w-[200%] max-sm:max-w-none',
       )}
     />
   );
@@ -228,18 +228,14 @@ export function Figure({
       )}
     >
       {paper ? (
-        <span data-paper-figure-frame="" className={cx('block w-full', stackPairs && 'overflow-hidden')}>
+        <span data-paper-figure-frame="" className={cx('block w-full', pairAspect && 'overflow-hidden')}>
           {image}
-          {stackPairs && (
-            <img
-              src={src}
-              alt=""
+          {pairAspect && (
+            <span
               aria-hidden="true"
-              width={width}
-              height={height}
-              loading="lazy"
-              decoding="async"
-              className="mt-2 block h-auto w-[200%] max-w-none -translate-x-1/2 sm:hidden"
+              data-paper-second-pair=""
+              className="mt-2 block bg-right bg-no-repeat sm:hidden"
+              style={{ aspectRatio: pairAspect, backgroundImage: `url("${src}")`, backgroundSize: '200% 100%' }}
             />
           )}
         </span>
