@@ -73,7 +73,7 @@ export function ScannedTwinCheck({ className }: { className?: string }) {
         <FigureStage
           footer={
             <>
-              <StageReadout>{sim.label} gives a measured correlation of {sim.text}.</StageReadout>
+              <StageReadout>The measured correlation is {sim.text}.</StageReadout>
               <p className="mt-1 basis-full text-sm leading-relaxed">
                 Suppose three policies succeed on hardware 20%, 40% and 60% of the time. A simulator scores
                 them at 40%, 60% and 80%. Their correlation is 1 even though every simulated rate is 20 percentage points high.
