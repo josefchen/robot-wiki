@@ -287,7 +287,7 @@ export function ReplayReuse({ className }: { className?: string }) {
             data-arrived={ROUNDS}
             data-usable={usableBatches(DEFAULT_LEARNER, ROUNDS)}
           >
-            <IsoFigure width={WIDTH} height={HEIGHT} label="Card reader showing which batches a learner can reuse" description={drawingLabel(learner)} describedBy={descriptionId}>
+            <IsoFigure width={WIDTH} height={HEIGHT} label="Card reader comparing on-policy and off-policy updates from each batch" description={drawingLabel(learner)} describedBy={descriptionId}>
               {PARTS.map((part, index) => {
                 if (part.kind !== 'slot') return <PartView key={index} part={part} />;
                 if (part.slot === 'marks') {

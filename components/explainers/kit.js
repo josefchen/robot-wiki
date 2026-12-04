@@ -538,6 +538,8 @@ export class Stage {
     const leader = document.createElement('div');
     leader.className = 'tag-leader';
     leader.setAttribute('aria-hidden', 'true');
+    // A scrolled-off stage can wait a frame before it projects a new anchor.
+    el.style.visibility = leader.style.visibility = 'hidden';
     this.el.append(leader, el);
     const dirty = () => { this._labelsDirty = true; return L; };
     const L = { el, leader, at, hidden: false,
@@ -594,6 +596,7 @@ export class Stage {
     live.forEach((L, i) => {
       const { box, leader } = placed[i];
       L.el.style.transform = `translate(${Math.round(box.x)}px, ${Math.round(box.y)}px)`;
+      L.el.style.visibility = '';
       L.leader.style.visibility = leader ? '' : 'hidden';
       if (!leader) return;
       const dx = leader.x2 - leader.x1, dy = leader.y2 - leader.y1;

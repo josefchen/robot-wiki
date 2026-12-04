@@ -61,7 +61,7 @@ export default {
       const top = [...motors].sort((a, b) => tau[b.joint] - tau[a.joint]).slice(0, 3);
       loadLabels.forEach((l) => l.remove()); loadLabels.length = 0;
       for (const m of top) loadLabels.push(stage.label(`${m.name}: ${share(tau[m.joint])}`, () => model.center(m), { tone: m === top[0] ? 'act' : 'plain' }));
-      ui.readout(`Each number is how much of its full strength a motor uses just to hold the arm still; the harder it works, the stronger its color. The shoulder lift uses <b>${share(tau.shoulder_lift)}</b>. The unlabelled motors hold almost nothing.`);
+      ui.readout(`The model estimates the torque needed to hold the empty arm still. The shoulder lift needs <b>${share(tau.shoulder_lift)}</b> of the motor’s 1.9 N·m stall torque. Watch the percentages change as you tuck the arm in.`);
     };
     const clearLoads = () => { paintLoad(false); loadLabels.forEach((l) => l.remove()); loadLabels.length = 0; ui.readout(''); };
 

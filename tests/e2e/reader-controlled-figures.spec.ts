@@ -89,3 +89,31 @@ test('switching to reduced motion stops a queue replay already in progress', asy
   await expect(replay).toHaveText('Run the queue');
   await expect(replay).toBeHidden();
 });
+
+test('arm labels wait for their joint positions on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/how-robots-work/#arm');
+  await page.locator('[data-x="start"]').click();
+  const stage = page.locator('[data-x="stage"]');
+  await expect(stage.locator('canvas')).toBeVisible();
+  await stage.evaluate(root => {
+    new MutationObserver(records => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (node instanceof HTMLElement && node.matches('.tag') &&
+              !node.style.transform && getComputedStyle(node).visibility === 'visible') {
+            root.setAttribute('data-unplaced-label', node.textContent ?? '');
+          }
+        }
+      }
+    }).observe(root, { childList: true, subtree: true });
+  });
+  const next = page.locator('[data-next]');
+  await next.click();
+  await next.click();
+  await page.getByRole('button', { name: 'Shoulder lift', exact: true }).click();
+  await stage.scrollIntoViewIfNeeded();
+  await expect(stage.locator('.tag').filter({ hasText: 'Shoulder lift:' })).toBeVisible();
+  await expect(stage).not.toHaveAttribute('data-unplaced-label', /./);
+});
