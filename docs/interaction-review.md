@@ -42,7 +42,7 @@ The recorded figure controls numbered 481 per viewport with reduced motion enabl
 
 | Date and source | What a reader can now explain |
 | --- | --- |
-| 1 December, RoboDojo technical report | An egg resting on a rim could earn placement credit. The new scorer checks both height and whether the shape fits. On matched layouts across thirteen solutions the aggregate score moved from 27.12 to 27.91. The evaluation and robot-learning-stack articles use the example to distinguish scoring behavior from robot behavior. [RoboDojo evaluation revision](https://robodojo-benchmark.com/report/simulation-lessons) |
+| 1 December, RoboDojo technical report | An egg resting on a rim could earn placement credit. With repaired physics and assets held fixed, changing the scoring rules moved the 12 leaderboard models’ mean from 23.75 to 23.61 points. The rise from 27.12 to 27.91 across all 13 solutions includes simulator repairs. [RoboDojo evaluation revision](https://robodojo-benchmark.com/report/simulation-lessons) |
 | 18 November, Song and colleagues | Across three simulated benchmarks, the authors confirmed 61 scoring defects in 49 tasks. Forty accepted incomplete work and 21 rejected valid work. The evaluation article identifies what was counted and avoids inferring an error rate for all episodes. [Authors' preprint](https://arxiv.org/abs/2611.25179) |
 | 2 December, Lu and colleagues | The reported maximum for EMR was 1.4 mm of floor penetration on three motion datasets and the G1 and H2 models. A metric counting crossings deeper than 10 mm can read zero. The retargeting article explains how to inspect that threshold and why the measurement cannot establish balance on hardware. [EMR preprint](https://arxiv.org/abs/2612.03948) · [Results and appendix D](https://arxiv.org/html/2612.03948v1#A4.SS1) |
 
@@ -83,12 +83,16 @@ The trial board now gives both interval endpoints, the observed rates and the pa
 
 The grasp lesson now lets readers place fingers that balance all eight centered pulls on a square and supply zero torque at that pose. An independent force-balance calculation agreed with the figure on 8,060 pull and twist cases. A native screen-reader session exposed a missing spoken result on the friction slider. The follow-up records the correction, the mechanics and the limits of the cited simulation. [Grasp review and reproduction steps](reviews/2026-12-04-grasp-closure.md)
 
+### Follow-up on scoring rules and driving exposure, 4 December
+
+The previous draft used the result of changing both simulator and scorer to explain the effect of changing the scorer alone. Recalculating RoboDojo’s published rows gave opposite signs for WallX in the two comparisons. A three-row table lets readers reproduce the difference and follow a versioned task rule from the article. The driving article now uses a November recall to show why the number of potentially affected systems and the number of encounters with a hazard answer different questions. [Source data, reproduction and browser checks](reviews/2026-12-04-scorer-and-exposure.md)
+
 ### Next pass
 
 1. Start at the current production revision, compare the exported route and figure IDs with these ledgers, and repeat the relevant tests for every new or changed placement. Record any new input modality or change to a model's assumptions.
 2. Test the dense trial board with first-time readers on a phone. Ask them to predict whether the weaker policy can win, change the sample size and explain overlapping intervals. In the revised grasp lesson, have readers predict the effect of four frictionless midpoint contacts, then explain why the dial can stay at zero with all eight pins raised. Record their own explanations and where they looked.
 3. Check the smallest numerical labels and densest charts with low-vision readers and a screen reader. Compare their reading order and descriptions with the visible legend, and check whether a value table or larger ticks improves the same task.
-4. Recheck RoboDojo's scorer revisions, follow the retargeting preprint for a hardware validation or correction, and obtain new primary disclosures before advancing individual deployment or funding dates. Revise an existing article for a changed lesson. Add an article when a new reader question cannot be answered coherently on its existing path.
+4. Compare any new RoboDojo reruns with the recorded 13 solutions using the same scorer, layouts and set of models. Look for Waymo’s final remedy or measured performance at closed lanes and for a physical tracking study of EMR. Advance the affected claims when their sources supply that evidence. Add an article when a new reader question needs its own reading path.
 
 ## Standing goal
 

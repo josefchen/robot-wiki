@@ -144,7 +144,7 @@
     "minutes": 10
   },
   "data-hardware/evaluation-crisis": {
-    "words": 1942,
+    "words": 1990,
     "minutes": 10
   },
   "data-hardware/industrial-deployment": {
@@ -152,7 +152,7 @@
     "minutes": 8
   },
   "data-hardware/robot-learning-stack": {
-    "words": 1211,
+    "words": 1228,
     "minutes": 6
   },
   "data-hardware/data-market": {
@@ -224,8 +224,8 @@
     "minutes": 10
   },
   "adjacent/autonomous-vehicles": {
-    "words": 2280,
-    "minutes": 11
+    "words": 2369,
+    "minutes": 12
   },
   "adjacent/drones": {
     "words": 1993,
