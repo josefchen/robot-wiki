@@ -498,7 +498,7 @@ export function ActionConditioning({
         </>
       }
       stage={stage}
-      caption="Compare a left push with a right push. Check which way the block goes on each screen. A large distance between two predictions alone cannot tell you which one is right."
+      caption="Compare a left push with a right push. The dial measures how far the predictions separate. Check whether each block moves the commanded way."
       method={
         <>
           <p>
