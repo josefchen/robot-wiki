@@ -683,13 +683,13 @@ export function PerceptionErrorBudget({ className }: { className?: string }) {
       <div className="@container">{chart}</div>
       <InstrumentReadout>
         <span className="text-text-dim">composed</span>{' '}
-        <span data-testid="perception-total-readout" className="font-mono" style={{ color: state }}>
+        <span data-testid="perception-total-readout" className="tabular-nums" style={{ color: state }}>
           {budget.totalMm.toFixed(2)} mm
         </span>
         <span className="text-text-dim"> · depth term</span>{' '}
         <span data-testid="perception-depth-readout">
-          <span className="font-mono">{depthMm.toFixed(2)} mm</span> at{' '}
-          <span className="font-mono">{budget.effectiveDepthPct.toFixed(1)}%</span>
+          <span className="tabular-nums">{depthMm.toFixed(2)} mm</span> at{' '}
+          <span className="tabular-nums">{budget.effectiveDepthPct.toFixed(1)}%</span>
         </span>
         <span className="text-text-dim"> · total</span>{' '}
         <span data-testid="perception-verdict-readout">{verdictText}</span>

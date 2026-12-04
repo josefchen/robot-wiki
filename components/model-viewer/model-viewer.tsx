@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { useHydrated } from '@/components/ui/use-hydrated';
 import { useCallback, useRef, useState, useSyncExternalStore } from 'react';
 import type { URDFRobot } from 'urdf-loader';
 import { FigureFrame, FigureStage } from '@/components/motion/figure-frame';
@@ -71,6 +72,7 @@ export function failedText({ failed, meshes }: { failed: number; meshes: number 
  * once a frame of the fitted model has rendered; browser checks wait on both.
  */
 export function ModelViewer({ id, product, summary, heading, caption, alt, urdf, still }: ModelViewerProps) {
+  const hydrated = useHydrated();
   const [state, setState] = useState<ViewerState>({ kind: 'idle' });
   const [drawn, setDrawn] = useState(false);
   const [resetToken, setResetToken] = useState(0);
@@ -159,15 +161,17 @@ export function ModelViewer({ id, product, summary, heading, caption, alt, urdf,
 
             {state.kind === 'idle' ? (
               <div className="mv-load">
-                <button
-                  type="button"
-                  className="mv-btn"
-                  data-brand-control-id="control:primary-action"
-                  aria-describedby={`${id}-name ${id}-summary`}
-                  onClick={load}
-                >
-                  Load model
-                </button>
+                {hydrated && (
+                  <button
+                    type="button"
+                    className="mv-btn"
+                    data-brand-control-id="control:primary-action"
+                    aria-describedby={`${id}-name ${id}-summary`}
+                    onClick={load}
+                  >
+                    Load model
+                  </button>
+                )}
                 <p className="mv-summary">
                   <span id={`${id}-name`} className="sr-only">
                     {product},{' '}

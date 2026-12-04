@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
+import { FigureControls } from '@/components/motion/figure-controls';
 import { FoldReadoutRelay } from '@/components/motion/fold-readout-relay';
 import { cx } from '@/lib/utils';
 
@@ -192,17 +193,14 @@ export function FigureFrame({
           </div>
         </div>
         {controls || adjust ? (
-          <div
-            data-figure-controls=""
-            className="flex flex-wrap items-end gap-x-3 gap-y-2"
-          >
+          <FigureControls>
             {controls}
             {adjust ? (
               <FigureFold kind="adjust" defaultOpen={adjustOpen} className="open:basis-full">
                 {adjust}
               </FigureFold>
             ) : null}
-          </div>
+          </FigureControls>
         ) : null}
       </div>
       {stage}

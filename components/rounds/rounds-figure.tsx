@@ -1,5 +1,6 @@
 'use client';
 
+import { useHydrated } from '@/components/ui/use-hydrated';
 import { useId, useMemo, useState } from 'react';
 import { ChartDescription } from '@/components/ui/chart-description';
 import { InstrumentFigure, PlotStage } from '@/components/ui/instrument';
@@ -49,6 +50,7 @@ const DESCRIPTION = roundsFigureDescription(FACTS);
  * lib/rounds-figure.ts from data/rounds.ts. Nothing animates.
  */
 export function RoundsFigure({ className }: { className?: string }) {
+  const hydrated = useHydrated();
   const descriptionId = `${useId()}-description`;
   const listLabelId = `${useId()}-segments`;
   const [segment, setSegment] = useState<MarketMapSegment>(LEAD.segment);
@@ -155,7 +157,7 @@ export function RoundsFigure({ className }: { className?: string }) {
             </div>
             <div className="max-sm:px-3">
               <div id={listLabelId} className="font-sans text-[12px] leading-normal text-text-dim">
-                Raised by segment; choose one to mark its dots
+                {hydrated ? 'Raised by segment. Choose one to mark its dots.' : 'Amount raised by segment'}
               </div>
               <ul aria-labelledby={listLabelId} className="mt-2 border-t border-border">
                 {TOTALS.map((total) => {
@@ -165,6 +167,7 @@ export function RoundsFigure({ className }: { className?: string }) {
                       <button
                         type="button"
                         data-brand-control-id="control:secondary-action"
+                        disabled={!hydrated}
                         data-segment={total.segment}
                         aria-pressed={on}
                         onClick={() => setSegment(total.segment)}
@@ -182,7 +185,7 @@ export function RoundsFigure({ className }: { className?: string }) {
                         >
                           {total.label}
                         </span>
-                        <span className="font-mono tabular-nums text-text">{formatUsd(total.usd)}</span>
+                        <span className="tabular-nums text-text">{formatUsd(total.usd)}</span>
                         <span
                           aria-hidden="true"
                           className="col-span-2 block h-[3px]"

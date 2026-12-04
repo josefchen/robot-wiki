@@ -219,6 +219,10 @@ figure[data-figure-kind='official-mark'] {
   color: var(--muted);
 }
 
+[data-figure-controls]:disabled:has(:is(input, button, select)):not(:has([data-figure-still])) > [data-figure-starting-settings] {
+  display: block;
+}
+
 @media (scripting: none) {
   [data-figure-controls] > [data-figure-still] {
     display: block;
