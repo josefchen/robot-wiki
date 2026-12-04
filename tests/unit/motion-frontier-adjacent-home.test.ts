@@ -20,9 +20,9 @@ describe('frontier and adjacent scene truth', () => {
     expect(tactileSlipFrame(spans[1].end).slip).toBeGreaterThan(0);
     expect(tactileSlipFrame(spans[2].end).correction).toBeGreaterThan(0);
     expect(spans[1].linear).toBe(true);
-    // The no-claim statement moved from the captions to the method note.
     expect(TACTILE_SLIP_METHOD_NOTE).toMatch(/schematic/i);
-    expect(TACTILE_SLIP_METHOD_NOTE).toMatch(/not a demonstrated recovery rate/i);
+    expect(TACTILE_SLIP_METHOD_NOTE).toMatch(/3 mm travel is chosen for the drawing/);
+    expect(TACTILE_SLIP_METHOD_NOTE).toMatch(/single recovery illustrates the control rule/);
     expect(TACTILE_SLIP_SCENE.beats.map((beat) => beat.caption).join(' ')).not.toMatch(/\d+\s*%|rate/i);
     // The poster still is the caught slip: lower than the start, sensors lit.
     const end = tactileSlipFrame(spans[3].end);

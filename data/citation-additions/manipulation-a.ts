@@ -7,6 +7,32 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'foretac-2026',
+    title: 'ForeTac: Predictive Contact Guidance for Generative Robot Policies',
+    authors: [
+      'Zhiyuan Chen', 'Shuai Chen', 'Haoran Zhou', 'Yizhe Zhao', 'Kaiyuan Yang',
+      'Zhixiang Duan', 'Shaoqing Xu', 'Ran Cao', 'Diyun Xiang', 'Yangwei You',
+    ],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2610.18118',
+    url: 'https://arxiv.org/abs/2610.18118',
+    type: 'paper',
+  },
+  {
+    id: 'tacforesight-2026',
+    title: 'TacForeSight: Force-Guided Tactile World Model for Contact-Rich Manipulation',
+    authors: [
+      'Yujie Zang', 'Yuhang Zheng', 'Xian Nie', 'Yupeng Zheng', 'Shuai Tian',
+      'Songen Gu', 'Chen Gao', 'Zining Wang', 'Shuicheng Yan', 'Wenchao Ding',
+    ],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2606.11184',
+    url: 'https://arxiv.org/abs/2606.11184',
+    type: 'paper',
+  },
+  {
     id: 'finest-insertion-2026',
     title: 'FINEST: A Benchmark for Submillimeter Robotic Insertion with Exploratory Demonstrations and Force Feedback',
     authors: [

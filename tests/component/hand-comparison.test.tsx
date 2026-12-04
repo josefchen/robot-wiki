@@ -30,11 +30,11 @@ describe('HandComparison', () => {
       screen.getByText('Only Shadow publishes both touch sensitivity and price'),
     ).toBeInTheDocument();
     const sort = screen.getByRole('group', { name: 'Sort by' });
-    for (const label of ['Most joints', 'Lightest touch felt', 'Lowest price']) {
+    for (const label of ['Active motions', 'Lightest touch felt', 'Lowest price']) {
       expect(within(sort).getByRole('button', { name: label })).toBeInTheDocument();
     }
     expect(screen.getByTestId('hand-gap-note')).toHaveTextContent(
-      "Gray means the maker hasn't published it. Only Shadow shows both.",
+      'Active motions can be driven separately.',
     );
   });
 
@@ -82,7 +82,7 @@ describe('HandComparison', () => {
     expect(tableGaps).toHaveLength(5);
     // Shadow's card shows both a touch value and a hand price.
     const shadowCard = within(screen.getByTestId('hand-card-shadow-dexterous'));
-    expect(shadowCard.getByText('about 20 grams')).toBeInTheDocument();
+    expect(shadowCard.getByText('approx. 0.2 N')).toBeInTheDocument();
     expect(shadowCard.getByText('€110,000')).toBeInTheDocument();
     expect(screen.queryByText('n/a', { exact: true })).not.toBeInTheDocument();
   });
@@ -107,7 +107,7 @@ describe('HandComparison', () => {
     expect(both[0]?.id).toBe('shadow-dexterous');
     expect(
       screen.getByText(
-        'Counts are independent joint motions, passive ones included; active means motor-driven.',
+        /Shadow drives 20 motions across 24 joints/,
       ),
     ).toHaveAttribute('data-figure-caption');
   });
@@ -130,22 +130,23 @@ describe('HandComparison', () => {
     ).toHaveAttribute('aria-sort', 'ascending');
   });
 
-  it('sorts by most joints, and the reverse toggle flips the order', async () => {
+  it('reverses the documented active counts and keeps that sort selected', async () => {
     const user = userEvent.setup();
     render(<HandComparison />);
-    await user.click(screen.getByRole('button', { name: 'Most joints' }));
-    expect(cardOrder()[0]).toBe('tesla-optimus-gen3');
+    await user.click(screen.getByRole('button', { name: 'Active motions' }));
+    expect(cardOrder().slice(0, 2)).toEqual(['shadow-dexterous', 'unitree-h2']);
     expect(
-      screen.getByRole('columnheader', { name: /dof/i, hidden: true }),
+      screen.getByRole('columnheader', { name: /joint motions/i, hidden: true }),
     ).toHaveAttribute('aria-sort', 'descending');
     expect(screen.getByTestId('hand-comparison-readout')).toHaveTextContent(
-      'most ways to move first',
+      'most active motions first, unspecified counts last',
     );
     await user.click(screen.getByRole('button', { name: 'Reverse the order', hidden: true }));
-    expect(cardOrder()[0]).toBe('figure-02-03');
-    expect(screen.getByRole('button', { name: 'Most joints' })).toHaveAttribute(
+    expect(cardOrder().slice(0, 2)).toEqual(['unitree-h2', 'shadow-dexterous']);
+    expect(rowOrder()).toEqual(cardOrder());
+    expect(screen.getByRole('button', { name: 'Active motions' })).toHaveAttribute(
       'aria-pressed',
-      'false',
+      'true',
     );
   });
 

@@ -69,33 +69,33 @@ export const TACTILE_SLIP_SCENE: SceneDefinition = {
   id: 'tactile-slip',
   title: 'Touch catches a slipping glass',
   kicker: 'Tactile sensing',
-  headline: "Fingertips can feel a slip the camera can't see",
+  headline: 'Touch detects sliding where the fingers hide the contact',
   beats: [
     {
       id: 'grasp',
-      caption: 'A robot hand holds a glass; from where the camera sits, the fingers hide where they touch the object.',
+      caption: 'Two pads hold the glass. The camera looks at the back of one finger, which hides the contact.',
     },
     {
       id: 'slip',
       duration: 'long',
       linear: true,
-      caption: 'The glass slips between the fingers, and the camera cannot see it happen.',
+      caption: 'An extra downward pull makes the glass slide. The left dial follows the glass.',
     },
     {
       id: 'touch',
-      caption: 'The fingertip sensors feel the glass sliding and tell the hand to squeeze harder.',
+      caption: 'The pads sense sliding. The controller raises the grip until friction supports the load.',
     },
     {
       id: 'recap',
       caption:
-        'Fingertip sensors feel the slip the camera misses and tighten the grip. Left dial: slip, mm. Right dial: grip, newtons.',
+        'The glass stops lower than it started. The left dial shows how far it slid. The right shows the force from each pad.',
     },
   ],
 };
 
 /** The method note: what the scene is and what it does not claim. */
 export const TACTILE_SLIP_METHOD_NOTE =
-  'A schematic with authored forces: not a sensor measurement and not a demonstrated recovery rate.';
+  `This schematic adds a ${EXTRA_LOAD_N} N downward pull to a held glass. Friction at both pads supports the load again as the grip increases. The ${SLIP_MM} mm travel is chosen for the drawing. The single recovery illustrates the control rule.`;
 
 const SPANS = beatSpans(TACTILE_SLIP_SCENE.beats);
 const progress = (t: number, index: number) =>
@@ -332,10 +332,10 @@ function TactileSlipStage() {
 }
 
 const READOUTS = [
-  `Holding · each pad presses ${GRIP_HOLD_N} newtons · the camera sees the finger`,
-  "Slipping · the camera's view does not change",
-  `Slip ${SLIP_MM} mm · felt at the fingertips · grip raised from ${GRIP_HOLD_N} to ${GRIP_REGRIP_N} newtons`,
-  `Slip ${SLIP_MM} mm · felt at the fingertips · grip raised from ${GRIP_HOLD_N} to ${GRIP_REGRIP_N} newtons`,
+  `Holding · ${GRIP_HOLD_N} N per pad`,
+  `Sliding · an extra ${EXTRA_LOAD_N} N pulls down`,
+  'Grip increasing · watch the right dial',
+  `Stopped ${SLIP_MM} mm lower · final grip ${GRIP_REGRIP_N} N per pad`,
 ];
 
 export function TactileSlip({ className }: { className?: string }) {

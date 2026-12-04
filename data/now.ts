@@ -770,6 +770,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'RobotZero, action and contact forecasts (Wu and colleagues, 2 Dec 2026)',
     sourceType: 'primary',
     wording: 'offline rollout selection',
+    reading: { href: '/frontier/dexterity/#can-a-robot-act-on-a-prediction-about-touch', label: 'Compare predictions with physical grasps' },
   },
   {
     id: 'emr-retargeting',
@@ -795,6 +796,19 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceType: 'primary',
     wording: 'The retained share quoted in the text is T/S',
     reading: { href: '/frontier/zero-shot-and-one-shot/#the-arm-can-be-new-while-the-task-is-familiar', label: 'Calculate the transfer result' },
+  },
+  {
+    id: 'dexfaith-replay',
+    date: '2026-12-01',
+    area: 'models',
+    what: 'DexFaith tested whether a simulated grasp followed the motion in its source video.',
+    means: 'Of 224 clips, 96 replays passed against their own reconstruction. At the same 10 cm tolerance, 75 passed against the measured object path',
+    doesNotMean: 'At a 3 cm position tolerance, six replays passed. These tests ran in simulation',
+    sourceUrl: 'https://arxiv.org/html/2612.01407v1#S4.T2',
+    sourceTitle: 'DexFaith, comparison on 224 clips, table 2 (Tian and colleagues, 1 Dec 2026)',
+    sourceType: 'primary',
+    wording: 'Comparison with existing transfer methods on the confirmation set',
+    reading: { href: '/rl-sim2real/testing-a-digital-twin/#did-the-simulated-object-follow-the-filmed-object', label: 'Compare the two object paths' },
   },
   {
     id: 'robosimready',

@@ -42,27 +42,16 @@ import { cx } from '@/lib/utils';
 /** Rows whose listed price covers more than the hand. */
 const isWholeRobotPrice = (hand: DexterousHand) => hand.costNote === 'whole robot';
 
-/**
- * Glosses for the touch thresholds, derived from the displayed figures:
- * 5 mN is about 0.5 gram-force; 3 g is the maker's own unit; 0.2 N is
- * about 20 gram-force.
- */
-const TOUCH_GLOSS: Record<string, string> = {
-  'sanctuary-phoenix': 'about half a gram',
-  'figure-02-03': '3 grams',
-  'shadow-dexterous': 'about 20 grams',
-};
-
 const SORT_PRESETS: ReadonlyArray<{ id: HandSortKey; label: string }> = [
-  { id: 'dof', label: 'Most joints' },
+  { id: 'dof', label: 'Active motions' },
   { id: 'tactile', label: 'Lightest touch felt' },
   { id: 'cost', label: 'Lowest price' },
 ];
 
 const SORT_DESCRIPTION: Record<HandSortKey, Record<SortDirection, string>> = {
   dof: {
-    desc: 'most ways to move first',
-    asc: 'fewest ways to move first',
+    desc: 'most active motions first, unspecified counts last',
+    asc: 'fewest active motions first, unspecified counts last',
   },
   tactile: {
     asc: 'lightest touch felt first',
@@ -83,10 +72,6 @@ function orderedHands(key: HandSortKey, direction: SortDirection): DexterousHand
   return sortHands(handOnly, key, direction).map(
     (row) => DEXTEROUS_HANDS.find((hand) => hand.id === row.id) as DexterousHand,
   );
-}
-
-function waysToMove(display: string): string {
-  return display.replace('-', ' to ');
 }
 
 /**
@@ -121,16 +106,12 @@ function SourceLink({ id, label }: { id: string; label: string }) {
 }
 
 function HandCard({ hand, selected }: { hand: DexterousHand; selected: boolean }) {
-  const touch = hand.tactileDisplay ? (TOUCH_GLOSS[hand.id] ?? hand.tactileDisplay) : null;
   const wholeRobot = isWholeRobotPrice(hand);
   return (
     <li
       data-testid={`hand-card-${hand.id}`}
       data-selected={selected || undefined}
-      className={cx(
-        'm-0! flex gap-3 border-t pt-3',
-        selected ? 'border-text' : 'border-border-strong',
-      )}
+      className="m-0! flex gap-3 pt-2"
     >
       <div className="min-w-0 flex-1">
         <div className={cx('text-text', selected && 'font-semibold')}>{hand.name}</div>
@@ -138,11 +119,11 @@ function HandCard({ hand, selected }: { hand: DexterousHand; selected: boolean }
         <dl className="m-0 mt-1.5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 sm:grid-cols-1">
           <div className="contents sm:block">
             <dt className="text-text-dim">Joint motions</dt>
-            <dd className="m-0 text-text">{waysToMove(hand.dofDisplay)}</dd>
+            <dd className="m-0 text-text">{hand.dofDisplay}</dd>
           </div>
           <div className="contents sm:block">
             <dt className="text-text-dim">Lightest touch felt</dt>
-            <dd className="m-0 text-text">{touch ?? <NotDisclosed />}</dd>
+            <dd className="m-0 text-text">{hand.tactileDisplay ?? <NotDisclosed />}</dd>
           </div>
           <div className="contents sm:block">
             <dt className="text-text-dim">Price of the hand</dt>
@@ -177,7 +158,6 @@ export function HandComparison({ className }: { className?: string }) {
   const captionId = useId();
   const rows = useMemo(() => orderedHands(sort.key, sort.direction), [sort]);
   const selected = DEXTEROUS_HANDS.filter((hand) => selectedIds.has(hand.id));
-  const onDefaultDirection = sort.direction === defaultDirectionFor(sort.key);
 
   function toggleSelect(id: string) {
     setSelectedIds((prev) => {
@@ -211,7 +191,7 @@ export function HandComparison({ className }: { className?: string }) {
         <PresetGroup<HandSortKey>
           label="Sort by"
           presets={SORT_PRESETS}
-          value={onDefaultDirection ? sort.key : null}
+          value={sort.key}
           onChange={(key) => setSort({ key, direction: defaultDirectionFor(key) })}
           testId="hand-sort"
         />
@@ -273,7 +253,7 @@ export function HandComparison({ className }: { className?: string }) {
         >
           <div className="px-3 pt-3 pb-2 font-sans text-sm leading-snug">
             <StageCallout data-testid="hand-gap-note">
-              Gray means the maker hasn&apos;t published it. Only Shadow shows both.
+              Active motions can be driven separately. Other joints can move with them.
             </StageCallout>
             <ul
               data-testid="hand-cards"
@@ -286,15 +266,15 @@ export function HandComparison({ className }: { className?: string }) {
           </div>
         </FigureStage>
       }
-      caption="Counts are independent joint motions, passive ones included; active means motor-driven."
+      caption="Shadow drives 20 motions across 24 joints. Unitree lists 16 active motions out of 20. The active-motion sort uses the two explicit counts."
       method={
         <>
           <p>
-            Joint motions are degrees of freedom, passive ones included; lightest touch is the
-            smallest force a fingertip sensor registers. Shadow&apos;s value is the low end of
-            the roughly 0.2 to 20 N range of its tactile fingertips, two of which come fitted
-            as standard. Gray values are unpublished, and
-            Unitree&apos;s $29,900 is the whole H2 robot.
+            The cited Tesla, Figure and Phoenix sources give a design or generation total.
+            The active-motion sort leaves those entries at the end in either direction.
+            Touch thresholds come from separate tests. Figure describes the weight of three grams,
+            about 29 millinewtons. Shadow gives a range starting at 0.2 newtons.
+            Unitree&apos;s $29,900 buys the base H2 robot. Hand prices have their own sort.
           </p>
           <TableScroll labelledBy={captionId} className="pt-1">
             <table className="w-full min-w-[560px] border-collapse text-left font-sans text-sm text-text">
@@ -303,14 +283,14 @@ export function HandComparison({ className }: { className?: string }) {
                 actuation, training bet and sources, in the order the cards show.
               </caption>
               <thead>
-                <tr className="border-b border-border-strong">
+                <tr data-ui="table-heading" className="border-b border-border-strong">
                   <th scope="col" className={TABLE_HEADER_CELL}>Hand</th>
                   <th
                     scope="col"
                     aria-sort={sort.key === 'dof' ? (sort.direction === 'asc' ? 'ascending' : 'descending') : undefined}
                     className={TABLE_HEADER_CELL}
                   >
-                    DoF
+                    Joint motions
                   </th>
                   <th
                     scope="col"
@@ -336,7 +316,7 @@ export function HandComparison({ className }: { className?: string }) {
                     key={hand.id}
                     data-testid={`hand-row-${hand.id}`}
                     data-selected={selectedIds.has(hand.id) || undefined}
-                    className="border-b border-border-strong last:border-b-0"
+                    data-ui="table-row" className="border-b border-border-strong last:border-b-0"
                   >
                     <th scope="row" className={cx(TABLE_CELL, 'min-w-[150px] font-normal')}>
                       <span className="block font-medium">{hand.name}</span>
@@ -344,8 +324,8 @@ export function HandComparison({ className }: { className?: string }) {
                         {hand.maker} · {hand.actuation}
                       </span>
                     </th>
-                    <td className={cx(TABLE_CELL, 'whitespace-nowrap tabular-nums')}>{hand.dofDisplay}</td>
-                    <td className={cx(TABLE_CELL, 'whitespace-nowrap tabular-nums')}>
+                    <td className={cx(TABLE_CELL, 'min-w-28 tabular-nums')}>{hand.dofDisplay}</td>
+                    <td className={cx(TABLE_CELL, 'min-w-28 tabular-nums')}>
                       {hand.tactileDisplay ? (
                         <>
                           {hand.tactileDisplay}

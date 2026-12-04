@@ -7,6 +7,8 @@ order: 2
 status: published
 lastReviewed: "2026-12-04"
 citations:
+  - foretac-2026
+  - tacforesight-2026
   - finest-insertion-2026
   - brooks-dexterity-2025
   - macefield-touch-2022
@@ -78,7 +80,7 @@ Dexterity is skilled <Term id="contact-rich-manipulation">contact-rich manipulat
 
 <Image id="uskin-tactile-allegro-hand-2021" />
 
-The problem is old: by 1961 Heinrich Ernst had demonstrated stacking of blocks using a computer-controlled hand at MIT <Cite id="brooks-dexterity-2025" />. Grasping and manipulation are challenging as success depends on contact, which is difficult to sense. Grip force and slip decide success, but once the fingers are closed, cameras cannot tell what is going on inside the grasp, and [impedance control](/classical/control) shapes contact that only touch observes.
+By 1961 Heinrich Ernst had stacked blocks at MIT with a computer-controlled hand <Cite id="brooks-dexterity-2025" />. A camera may see the block move while the fingers hide the patch where it starts to slip. A fingertip sensor measures contact there. The controller can use that signal to change the grip. [How a controller sets the response to contact](/classical/control)
 
 <HandComparison className="my-6" />
 
@@ -98,6 +100,20 @@ The human hand contains some 17,000 low-threshold <Term id="mechanoreceptor">mec
 The people who teach robots lack touch too. Holson also found that, in the rigs he saw, the teleoperators' hands could only open and close and provided no force or touch feedback to the operator. As such, he pegged the limits of <Term id="teleoperation">teleoperation</Term> at a task precision of 1 to 3 cm <Cite id="holson-olympics-2025" />.
 
 Also: open problems in robot touch <Cite id="tactile-outlook-2025" />, ReSkin's replaceable magnetic skin <Cite id="reskin-2021" />.
+
+### Can a robot act on a prediction about touch?
+
+Squeezing harder can save a slipping glass and crush a fragile chip. In October, the ForeTac researchers tested a robot on the chip grasp. Starting from the same diffusion policy, they let it predict what each candidate action would feel like. A score learned from good and bad contact examples steered the next movement. Each setup got 20 physical attempts <Cite id="foretac-2026" />.
+
+| What guided the grasp | Finished the grasp | Finished within the contact limits |
+| --- | ---: | ---: |
+| Vision alone | 6 of 20 | 4 of 20 |
+| Vision with current fingertip readings added | 8 of 20 | 7 of 20 |
+| Vision with predicted-contact guidance | 15 of 20 | 14 of 20 |
+
+One of the 15 completed grasps in the last row missed the stricter test. Both columns use all 20 attempts. The stricter rule also requires keeping contact within the preset force and contact-loss limits. The authors trained the touch prediction and scoring models before these trials. [ForeTac trial rules and table I, pages 5 and 6](https://arxiv.org/pdf/2610.18118v2#page=5)
+
+Recovery calls for a disturbance during the task. In June, the TacForeSight researchers changed the height of a surface during wiping and changed the angle during card swiping. In their comparison with the predicted touch features removed, the arm recovered **and** finished 3 of 20 attempts on each task. With those features, it finished 17 of 20 disturbed wipes and 18 of 20 disturbed swipes. The training set included examples of recovering from disturbances <Cite id="tacforesight-2026" />. [Recovery comparison, table III](https://arxiv.org/html/2606.11184v1#S4.T3)
 
 <span id="the-bet-against-touch" />
 ## The bet on video: learn hands by watching people
@@ -148,7 +164,7 @@ Touch does not finish the job. Gemini Robotics 2 drives a tactile 22-degree-of-f
 <span id="five-hands-five-bets" />
 ## Every hand trades articulation, touch and price differently
 
-Tesla's tendon-driven 22-<Term id="degrees-of-freedom">degree-of-freedom</Term> hand is the most articulated. Musk said of the V3 design "this one didn't actually work" <Cite id="teslarati-optimus-hand-2026" /> <Cite id="droids-optimus-v3-hand-2026" />, and he tied outside Optimus deliveries around the end of 2027 to solving it <Cite id="tesla-q3-2026-call" />. Sanctuary's hand reportedly comes close to human-level tactile sensation and has been demonstrated manipulating an object in-hand, and the company has since shifted to selling software <Cite id="robozaps-phoenix-2026" />.
+Tesla proposed 22 <Term id="degrees-of-freedom">degrees of freedom</Term> for a tendon-driven hand. Musk said of the V3 design "this one didn't actually work" <Cite id="teslarati-optimus-hand-2026" /> <Cite id="droids-optimus-v3-hand-2026" />, and he tied outside Optimus deliveries around the end of 2027 to solving it <Cite id="tesla-q3-2026-call" />. Sanctuary's Phoenix hand has demonstrated in-hand manipulation <Cite id="sanctuary-inhand-2024" />.
 
 Shadow's Dexterous Hand packs more than 100 sensors sampling at up to 1 kHz and has been the research benchmark for two decades <Cite id="shadow-dexterous-hand-2026" />. It cost €110,000 with support in 2022 <Cite id="shadow-hand-cost-2022" />. Unitree's H2 Plus has five-fingered Sharpa hands <Cite id="unitree-h2-plus-announcement" /> (\$29,900 for the base H2 model <Cite id="unitree-h2-2026" />). Pricing for the H2 Plus is available upon contacting Unitree's sales team <Cite id="unitree-h2-plus-store" />.
 

@@ -7,6 +7,16 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'dexfaith-2026',
+    title: 'DexFaith: Faithful Dexterous Replay from Monocular Videos via Metric Anchoring and Replay Verification',
+    authors: ['Ruitong Tian', 'Xianyao Li', 'David Safin', 'Fang Xu', 'Jing Du'],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2612.01407',
+    url: 'https://arxiv.org/abs/2612.01407',
+    type: 'paper',
+  },
+  {
     id: 'sydekick-sym1-2026',
     title: 'Training robots for the factory floor',
     authors: ['Robert Lee'],
