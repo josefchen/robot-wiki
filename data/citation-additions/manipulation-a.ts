@@ -7,6 +7,16 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'replay-reinforce-2026',
+    title: 'Replay and Reinforce: Reusing One Demonstration to Learn Cross-Object Contact-Rich Manipulation',
+    authors: ['Chengyandan Shen', 'Wilbert Peter Empleo', 'Iñigo Iturrate'],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2612.02847',
+    url: 'https://arxiv.org/abs/2612.02847',
+    type: 'paper',
+  },
+  {
     id: 'hemlock-egg-case-2026',
     title: 'Force data for physical AI: the π0.5 egg case study',
     authors: ['Hemlock'],

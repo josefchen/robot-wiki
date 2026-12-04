@@ -7,6 +7,7 @@ order: 7
 status: published
 lastReviewed: "2026-12-04"
 citations:
+  - replay-reinforce-2026
   - demoprior-2026
   - action-field-policy-2026
   - twinscaler-2026
@@ -90,6 +91,12 @@ Even the last row counts attempts by a **physical arm**. Simulation supplied its
 On December 4 the authors' public code repository contained a README. Repeating the hardware experiment still requires the policy implementation and weights. [Repository at the reviewed revision](https://github.com/Minghaoliu-1/DemoPrior/tree/3dab82a346857b0a8512551b6c3e16c8b9242ec1)
 
 Generalist describes GEN-1.5 using an example without changing its weights. Skild describes S1 conditioning its actions on a demonstration video. NVIDIA reports a different experiment in which it adapts GR00T 2 using up to five demonstrations on each of 50 tasks selected for learnability with five examples. Ask when the video is available to the policy, whether the trainer updates the weights, and how the authors chose the tasks <Cite id="gen-1-5-2026" /> <Cite id="skild-s1-2026" /> <Cite id="gr00t-2-2026" />.
+
+### How much practice followed the demonstration?
+
+In *Replay and Reinforce*, a person showed a robot one peg insertion. The researchers then gave it a USB plug. Replaying the peg movement inserted the plug **0 times in 10 attempts**. The robot could improve by trying actions on the physical connector and learning from the outcome. After practice, it inserted the plug **10 times in 10 attempts**. The starting position varied by up to 2 mm <Cite id="replay-reinforce-2026" />.
+
+The human provided one source demonstration and zero USB demonstrations. The researchers report 10 to 30 minutes of physical training across their task setups. Those ten scored USB attempts came **after** training. To find out how often a newly unpacked robot would succeed on its first try, you would need to test it before that practice. [Training protocol and physical results, table I](https://arxiv.org/html/2612.02847v1#S6.T1)
 
 ## The arm can be new while the task is familiar
 
