@@ -29,12 +29,12 @@ export function HeadingPermalink({
   const interactive = useHydrated();
   const [result, setResult] = useState<'idle' | 'copied' | { address: string }>('idle');
   const addressField = useRef<HTMLInputElement>(null);
-  const attempt = useRef(0);
+  const attempt = useRef<symbol | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     return () => {
-      attempt.current++;
+      attempt.current = null;
       if (timer.current) clearTimeout(timer.current);
     };
   }, []);
@@ -53,7 +53,8 @@ export function HeadingPermalink({
     // The origin the page reports, so a pasted link resolves for whoever
     // receives it rather than pointing at the reader's own host.
     const href = `${window.location.origin}${window.location.pathname}#${headingId}`;
-    const currentAttempt = ++attempt.current;
+    const currentAttempt = Symbol();
+    attempt.current = currentAttempt;
     if (timer.current) clearTimeout(timer.current);
     try {
       await navigator.clipboard.writeText(href);
