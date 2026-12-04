@@ -271,7 +271,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/time-offset-miss.tsx',
     route: '/classical/calibration/',
     quantityNames: ['speed', 'delay'],
-    text: "At a gripper speed of 50 cm a second, the 55 ms camera delay measured on a RealSense D435 rig puts the camera's beam 27.5 mm behind the gripper's pointer on the ruler; the gap is speed times delay.",
+    text: 'At a steady speed of 50 cm a second in one direction, a 55 ms camera delay puts the photographed hand 27.5 mm behind its current position. After a reversal the two positions can briefly match.',
   },
   {
     component: 'HandEyePoses',

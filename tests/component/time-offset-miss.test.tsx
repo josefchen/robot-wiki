@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CitationRecordsProvider } from '@/components/article/citation-records';
-import { CAMERA_DELAY_S, REST_X, TimeOffsetMiss, gapMm, handAt } from '@/components/interactive/time-offset-miss';
+import { CAMERA_DELAY_S, REST_X, TimeOffsetMiss, gapMm, handAt, startCameraRun } from '@/components/interactive/time-offset-miss';
 import { TRAVEL } from '@/components/iso/figures/time-offset-bench';
 import { formatViolation, inspectFigureDocument } from '@/lib/figure-system-check';
 import { mainViewSymbolHits } from '@/lib/figure-main-view';
@@ -25,10 +25,10 @@ describe('TimeOffsetMiss', () => {
     const { container } = renderFigure();
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Time calibration');
     expect(container.querySelector('[data-figure-title]')).toHaveTextContent(
-      'Fast arms turn camera delay into big misses',
+      'Where was the hand when the camera saw it?',
     );
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      'A late photo shows the hand where it was, so faster hands mean bigger misses.',
+      'The gap grows with speed on a straight pass and can briefly close after a turn.',
     );
   });
 
@@ -61,13 +61,38 @@ describe('TimeOffsetMiss', () => {
     expect(screen.getByTestId('time-offset-run')).not.toHaveAttribute('aria-pressed');
   });
 
+  it('keeps the observed history across a stop and another change inside the delay window', () => {
+    const advance = startCameraRun(500);
+    expect(advance(0.05, 500).hand).toBeCloseTo(65);
+    const stopped = advance(0.01, 0);
+    expect(stopped.hand).toBeCloseTo(65);
+    expect(stopped.photo).toBeCloseTo(42.5);
+    const restarted = advance(0.02, 1000);
+    expect(restarted.hand).toBeCloseTo(85);
+    expect(restarted.photo).toBeCloseTo(52.5);
+    const caughtUp = advance(CAMERA_DELAY_S, 0);
+    expect(caughtUp.photo).toBeCloseTo(85);
+    expect(caughtUp.hand).toBeCloseTo(85);
+  });
+
+  it('shows matching positions half a delay after a reversal at nonzero speed', () => {
+    const speed = 500;
+    const advance = startCameraRun(speed);
+    const turn = advance((TRAVEL - REST_X) / speed, speed);
+    expect(turn.hand).toBeCloseTo(TRAVEL);
+    expect(turn.photo).toBeCloseTo(TRAVEL - 27.5);
+    const afterTurn = advance(CAMERA_DELAY_S / 2, speed);
+    expect(afterTurn.hand).toBeCloseTo(TRAVEL - 13.75);
+    expect(afterTurn.photo).toBeCloseTo(afterTurn.hand);
+  });
+
   it('drives the gap from the one labelled speed slider', () => {
     const { container } = renderFigure();
     const slider = screen.getByRole('slider', { name: /Hand speed/ });
-    expect(slider).toHaveAttribute('aria-valuetext', expect.stringContaining('27.5 millimeters behind'));
+    expect(slider).toHaveAttribute('aria-valuetext', expect.stringContaining('27.5 millimeters apart'));
     fireEvent.change(slider, { target: { value: '100' } });
     expect(screen.getByTestId('time-offset-speed')).toHaveTextContent('100 cm a second');
-    expect(slider).toHaveAttribute('aria-valuetext', expect.stringContaining('55 millimeters behind'));
+    expect(slider).toHaveAttribute('aria-valuetext', expect.stringContaining('55 millimeters apart'));
     expect(container.querySelector('[data-readout]')).toHaveTextContent('photo 55 mm behind');
     fireEvent.change(slider, { target: { value: '0' } });
     expect(container.querySelector('[data-readout]')).toHaveTextContent('Standing still: no gap');
@@ -98,7 +123,7 @@ describe('TimeOffsetMiss', () => {
     renderFigure();
     const stage = screen.getByRole('img', { name: /gripper on a rail over a ruler/ });
     const described = document.getElementById(stage.getAttribute('aria-describedby') ?? '');
-    expect(described).toHaveTextContent("27.5 mm behind the gripper's pointer");
+    expect(described).toHaveTextContent('27.5 mm behind its current position');
     const link = screen.getByTestId('time-offset-source').querySelector('a');
     expect(link).toHaveAttribute('href', records[0].url);
   });

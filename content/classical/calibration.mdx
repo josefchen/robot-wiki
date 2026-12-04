@@ -6,7 +6,7 @@ slug: calibration
 order: 8
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-04"
 citations:
   - zhang-2000-calibration
   - shiu-ahmad-1989
@@ -134,9 +134,13 @@ Also: humanoid joint offsets <Cite id="humanoid-joint-offset-2026" />.
 
 ## A late frame misses by speed times delay
 
-A frame 50 ms late shows the gripper where it was: if the gripper moves at 10 cm per second, the grasp position would be off by 5 mm. A RealSense rig was measured to have 55 ms of camera delay <Cite id="realtime-vla-v2-2026" />. Compensating for camera delay increased policy success rate by 8.1 points <Cite id="synchec-2026" />.
+The camera shows where the hand was when the frame was captured. Yang and colleagues measured about 55 ms of camera delay on their DOS W1 rig with a RealSense D435 <Cite id="realtime-vla-v2-2026" />. On the bench below, a hand moving steadily at 50 cm/s travels 27.5 mm in that time. Double the speed and predict the gap on a straight pass.
 
 <TimeOffsetMiss className="my-6" />
+
+Can the old photo show the hand exactly where it is now? On this rail the hand reverses direction at the same speed. Look 27.5 ms after a turn. The photo shows the hand 27.5 ms before the turn, at the same position. The gap is zero even though the frame is still 55 ms old.
+
+Correcting a timing offset can change what a policy learns. In SyncHeC, Hong paired images with the corresponding robot joint states during both training and deployment. Across six policy families and six tasks, the corrected policies succeeded on 827 of 1,800 starting configurations. The originals succeeded on 681 of the same 1,800. Each start was run twice on hardware, giving 3,600 executions and a net gain of 8.1 percentage points <Cite id="synchec-2026" />.
 
 Also: Kalibr time offsets <Cite id="kalibr-2013" />, IEEE 1588 clock sync <Cite id="ieee-1588-2019" />.
 
