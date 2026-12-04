@@ -16,6 +16,10 @@
       "published": "2026-08-15T20:16:24Z",
       "modified": "2026-11-24T01:53:18Z"
     },
+    "classical/active-perception-in-clutter": {
+      "published": "2026-12-04T22:19:54Z",
+      "modified": "2026-12-04T22:31:07Z"
+    },
     "classical/calibration": {
       "published": "2026-09-24T19:27:51Z",
       "modified": "2026-12-04T10:57:54Z"
@@ -38,7 +42,7 @@
     },
     "classical/perception": {
       "published": "2026-08-22T21:06:38Z",
-      "modified": "2026-11-13T07:15:57Z"
+      "modified": "2026-12-04T22:19:54Z"
     },
     "classical/ros2-for-ml-engineers": {
       "published": "2026-09-24T19:27:51Z",
@@ -90,7 +94,7 @@
     },
     "data-hardware/teleop-rigs": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-12-04T21:58:49Z"
+      "modified": "2026-12-04T22:19:54Z"
     },
     "frontier/bear-case": {
       "published": "2026-08-12T16:33:06Z",
@@ -98,7 +102,7 @@
     },
     "frontier/competing-theses": {
       "published": "2026-08-12T16:33:06Z",
-      "modified": "2026-11-15T04:26:30Z"
+      "modified": "2026-12-04T22:37:04Z"
     },
     "frontier/dexterity": {
       "published": "2026-08-12T16:33:06Z",
@@ -118,7 +122,7 @@
     },
     "frontier/zero-shot-and-one-shot": {
       "published": "2026-12-04T17:36:19Z",
-      "modified": "2026-12-04T19:59:35Z"
+      "modified": "2026-12-04T22:19:54Z"
     },
     "manipulation/action-chunking": {
       "published": "2026-08-07T21:41:23Z",
@@ -186,7 +190,7 @@
     },
     "rl-sim2real/choosing-robot-training-data": {
       "published": "2026-12-04T20:38:33Z",
-      "modified": "2026-12-04T20:52:30Z"
+      "modified": "2026-12-04T22:36:21Z"
     },
     "rl-sim2real/humanoid-wbc": {
       "published": "2026-08-08T21:15:16Z",
@@ -263,31 +267,31 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-04T21:58:49Z"
+      "modified": "2026-12-04T22:37:04Z"
     },
     "/manipulation/": {
-      "modified": "2026-12-04T21:00:32Z"
+      "modified": "2026-12-04T22:23:43Z"
     },
     "/classical/": {
-      "modified": "2026-12-04T21:00:32Z"
+      "modified": "2026-12-04T22:23:43Z"
     },
     "/rl-sim2real/": {
-      "modified": "2026-12-04T21:00:32Z"
+      "modified": "2026-12-04T22:23:43Z"
     },
     "/world-models/": {
-      "modified": "2026-12-04T21:00:32Z"
+      "modified": "2026-12-04T22:23:43Z"
     },
     "/frontier/": {
-      "modified": "2026-12-04T21:00:32Z"
+      "modified": "2026-12-04T22:23:43Z"
     },
     "/data-hardware/": {
-      "modified": "2026-12-04T21:00:32Z"
+      "modified": "2026-12-04T22:23:43Z"
     },
     "/adjacent/": {
-      "modified": "2026-12-04T21:00:32Z"
+      "modified": "2026-12-04T22:23:43Z"
     },
     "/now/": {
-      "modified": "2026-12-04T21:50:59Z"
+      "modified": "2026-12-04T22:36:21Z"
     },
     "/market-map/": {
       "modified": "2026-11-23T01:38:39Z"
@@ -296,7 +300,7 @@
       "modified": "2026-11-21T01:40:03Z"
     },
     "/market-map/rounds/": {
-      "modified": "2026-11-21T01:40:03Z"
+      "modified": "2026-12-04T22:31:07Z"
     },
     "/playground/": {
       "modified": "2026-11-13T07:15:57Z"
@@ -311,22 +315,22 @@
       "modified": "2026-12-04T19:08:25Z"
     },
     "/robots-in-3d/": {
-      "modified": "2026-12-04T07:19:05Z"
+      "modified": "2026-12-04T22:31:07Z"
     },
     "/credits/": {
-      "modified": "2026-12-04T21:00:32Z"
+      "modified": "2026-12-04T22:23:43Z"
     },
     "/changes/": {
-      "modified": "2026-12-04T21:50:59Z"
+      "modified": "2026-12-04T22:23:43Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"
     },
     "/about/": {
-      "modified": "2026-12-04T21:00:32Z"
+      "modified": "2026-12-04T22:23:43Z"
     },
     "/a-z/": {
-      "modified": "2026-12-04T21:00:32Z"
+      "modified": "2026-12-04T22:23:43Z"
     }
   }
 }

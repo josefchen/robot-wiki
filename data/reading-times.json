@@ -104,8 +104,8 @@
     "minutes": 9
   },
   "rl-sim2real/choosing-robot-training-data": {
-    "words": 1509,
-    "minutes": 8
+    "words": 1745,
+    "minutes": 9
   },
   "world-models/taxonomy": {
     "words": 1733,
@@ -152,7 +152,7 @@
     "minutes": 18
   },
   "data-hardware/teleop-rigs": {
-    "words": 2330,
+    "words": 2460,
     "minutes": 12
   },
   "data-hardware/evaluation-crisis": {
@@ -200,7 +200,7 @@
     "minutes": 9
   },
   "classical/perception": {
-    "words": 1826,
+    "words": 1892,
     "minutes": 9
   },
   "classical/scene-representation": {
@@ -214,6 +214,10 @@
   "classical/ros2-for-ml-engineers": {
     "words": 1018,
     "minutes": 5
+  },
+  "classical/active-perception-in-clutter": {
+    "words": 1207,
+    "minutes": 6
   },
   "frontier/reliability-gap": {
     "words": 1229,
@@ -240,7 +244,7 @@
     "minutes": 10
   },
   "frontier/zero-shot-and-one-shot": {
-    "words": 1250,
+    "words": 1296,
     "minutes": 6
   },
   "adjacent/autonomous-vehicles": {
