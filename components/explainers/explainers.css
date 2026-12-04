@@ -146,6 +146,17 @@
 .explainers .in-words p { margin: 6px 0 0; color: var(--ink); }
 .explainers .in-words h5 { margin: 8px 0 0; font-size: 14px; font-weight: 600; color: var(--ink); }
 .explainers .in-words ul { margin: 4px 0 0; padding-left: 20px; columns: 2 14ch; color: var(--ink); }
+.explainers .in-words .check { margin-top: 8px; }
+.explainers .in-words .check summary { font-size: 1em; }
+@media (scripting: none) {
+  .explainers .guide-lesson > :not(.in-words),
+  .explainers .in-words .open-viewer,
+  .explainers .steps .nav,
+  .explainers .steps .dots { display: none; }
+  .explainers .steps { grid-template-columns: minmax(0, 1fr); }
+  .explainers .in-words h4 span { display: block; font-size: 1.125rem; }
+  .explainers .in-words article + article { margin-top: 24px; }
+}
 .explainers .pager { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-sans); font-size: 14px; border-top: 1px solid var(--rule); padding-top: 12px; }
 .explainers .pager a { text-decoration: none; }
 .explainers .pager .lab { display: block; font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--dim); }

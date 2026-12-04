@@ -5,7 +5,7 @@ domain: classical
 slug: state-estimation
 order: 4
 status: published
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-04"
 citations:
   - kalman-1960-filter
   - mcgee-schmidt-1985
@@ -88,6 +88,8 @@ $$
 
 The integral is rarely computable, so each practical filter approximates it <Cite id="thrun-2005" />. The bootstrap particle filter carries the belief as a cloud of samples and works with any motion or sensor model <Cite id="gordon-salmond-smith-1993" />.
 
+Start the rover in the figure below. At step 2, answer the landmark question and press **Look** twice more without moving. Each sighting adds fresh, independent noise. On the third sighting, the cloud covers 67% of its previous area, yet the guess moves from 5.0 cm to 5.5 cm away from the simulated rover. The filter can report its uncertainty. Measuring the actual miss also requires a reference position.
+
 <ExplainerFigure id="whereami" />
 
 ## The Kalman filter is exact for linear models
@@ -106,7 +108,9 @@ $$
 K_t = \bar{\Sigma}_t C_t^{\top} \left( C_t \bar{\Sigma}_t C_t^{\top} + R_t \right)^{-1}, \qquad \mu_t = \bar{\mu}_t + K_t \left( z_t - C_t \bar{\mu}_t \right)
 $$
 
-The gain is the prediction's uncertainty over the total: a trusted model gets a small gain, a precise sensor a gain near one. Under linear-Gaussian assumptions this is the minimum-variance estimator, and with white non-Gaussian noise the best linear one <Cite id="kalman-1960-filter" />. Also: Kalman and Bucy's continuous-time version <Cite id="kalman-bucy-1961" />, the square-root version that flew in Apollo <Cite id="mcgee-schmidt-1985" />.
+For a direct reading of one position coordinate, the gain is the predicted variance divided by the sum of predicted and sensor variances. The more precise the sensor, the farther the estimate moves toward its reading. Under linear-Gaussian assumptions this is the minimum-variance estimator, and with white non-Gaussian noise the best linear one <Cite id="kalman-1960-filter" />. Also: Kalman and Bucy's continuous-time version <Cite id="kalman-bucy-1961" />, the square-root version that flew in Apollo <Cite id="mcgee-schmidt-1985" />.
+
+The shrinking cloud assumes the sighting supplies new information. If you send the very same camera frame twice, the second copy adds no observation. Treating its error as independent would shrink the reported uncertainty again <Cite id="thrun-2005" />.
 
 <Clip id="kalman-episode" className="my-6" />
 

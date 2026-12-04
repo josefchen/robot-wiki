@@ -4,7 +4,7 @@ import {
   type ExplainerInstance,
   type ExplainerModule,
 } from './catalog';
-import { EXPLAINER_WORDS, type ExplainerId } from './words';
+import { conceptText, EXPLAINER_WORDS, type ExplainerId } from './words';
 
 type Box = { x: number; y: number; w: number; h: number };
 type KitStage = {
@@ -21,7 +21,6 @@ type KitStage = {
 };
 type KitUI = { predictEl: HTMLElement; _pending: (() => void) | null; reset: () => void };
 
-const SITE_ORIGIN = /^https:\/\/robot-wiki\.com(?=\/)/;
 const GL_ATTRIBUTES: WebGLContextAttributes = { alpha: true, antialias: true, depth: true, stencil: false, premultipliedAlpha: true };
 // How close to the viewport the stage must come before the 3D scene loads.
 const NEAR_MARGIN_PX = 300;
@@ -245,13 +244,13 @@ export async function startExplainers(
     }
     $('sentence').textContent = words.takeaway;
     const concept = $('concept');
-    const { name, term, href } = words.concept;
-    const termAt = name.lastIndexOf(term);
+    const { term, href } = words.concept;
+    const { before: lead, after: tail } = conceptText(words.concept);
     const link = document.createElement('a');
-    link.href = href.replace(SITE_ORIGIN, '');
+    link.href = href;
     link.textContent = term;
     brand.link(link);
-    concept.replaceChildren(name.slice(0, termAt), link, `${name.slice(termAt + term.length)}.`);
+    concept.replaceChildren(lead, link, `${tail}.`);
     $('checkQ').textContent = `Check yourself: ${words.selfCheck.q}`;
     $('checkA').textContent = words.selfCheck.a;
     if (mod || howFold?.open) void fillHow(entry, mod ?? undefined).catch(() => {});

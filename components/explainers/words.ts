@@ -21,6 +21,11 @@ export type ExplainerWords = {
   parts?: readonly string[];
 };
 
+export function conceptText({ name, term }: ExplainerWords['concept']) {
+  const start = name.lastIndexOf(term);
+  return { before: name.slice(0, start), after: name.slice(start + term.length) };
+}
+
 export const EXPLAINER_WORDS = {
   arm: {
     kicker: 'Robot anatomy · the arm',
@@ -37,7 +42,7 @@ export const EXPLAINER_WORDS = {
       name: 'This chain of rigid parts and joints is called a kinematic chain',
       term: 'kinematic chain',
       article: 'Kinematics',
-      href: 'https://robot-wiki.com/classical/kinematics/',
+      href: '/classical/kinematics/#forward-kinematics-has-one-answer-found-by-multiplication',
     },
     selfCheck: {
       q: 'Which motor benefits most when you tuck this arm in?',
@@ -64,7 +69,7 @@ export const EXPLAINER_WORDS = {
       name: 'Each independent way a robot can move is called a degree of freedom',
       term: 'degree of freedom',
       article: 'Hardware Taxonomy',
-      href: 'https://robot-wiki.com/data-hardware/hardware-taxonomy/',
+      href: '/data-hardware/hardware-taxonomy/#count-the-joints-on-a-g1',
     },
     selfCheck: {
       q: 'What would the G1 need to keep working through an eight-hour shift?',
@@ -88,7 +93,7 @@ export const EXPLAINER_WORDS = {
       name: 'Using the fingers to move an object within the hand is called dexterous manipulation',
       term: 'dexterous manipulation',
       article: 'Dexterity',
-      href: 'https://robot-wiki.com/frontier/dexterity/',
+      href: '/frontier/dexterity/#in-hand-manipulation-separates-a-hand-from-a-gripper',
     },
     selfCheck: {
       q: 'Why do so many robots still use a two-finger clamp?',
@@ -111,7 +116,7 @@ export const EXPLAINER_WORDS = {
       name: 'Working backwards from the hand to the joints is called inverse kinematics',
       term: 'inverse kinematics',
       article: 'Kinematics',
-      href: 'https://robot-wiki.com/classical/kinematics/',
+      href: '/classical/kinematics/#inverse-kinematics-has-many-answers-or-none',
     },
     selfCheck: {
       q: 'Why can\'t you just tell a robot arm "put your hand here"?',
@@ -134,7 +139,7 @@ export const EXPLAINER_WORDS = {
       name: 'The patch between the feet is called the support polygon',
       term: 'support polygon',
       article: 'Legged Locomotion Lineage',
-      href: 'https://robot-wiki.com/rl-sim2real/legged-locomotion/',
+      href: '/rl-sim2real/legged-locomotion/#a-gait-is-a-timing-pattern',
     },
     selfCheck: {
       q: 'What does the humanoid change by stepping forward?',
@@ -157,7 +162,7 @@ export const EXPLAINER_WORDS = {
       name: 'Keeping the drone at a chosen tilt by constantly adjusting motor speeds is called attitude control',
       term: 'attitude control',
       article: 'Drones and Aerial Robotics',
-      href: 'https://robot-wiki.com/adjacent/drones/#the-autonomy-stack-on-a-flying-robot',
+      href: '/adjacent/drones/#the-autonomy-stack-on-a-flying-robot',
     },
     selfCheck: {
       q: 'Why do two propellers spin one way and two the other?',
@@ -181,7 +186,7 @@ export const EXPLAINER_WORDS = {
       name: 'Growing a tree of random safe steps is called a rapidly-exploring random tree',
       term: 'rapidly-exploring random tree',
       article: 'Motion planning',
-      href: 'https://robot-wiki.com/classical/motion-planning/#sampling-based-planning',
+      href: '/classical/motion-planning/#sampling-planners-grow-graphs-through-free-space',
     },
     selfCheck: {
       q: 'A box falls into the gripper\'s path. What does the robot do?',
@@ -204,7 +209,7 @@ export const EXPLAINER_WORDS = {
       name: 'The cone of pushes a fingertip can make without sliding is called the friction cone',
       term: 'friction cone',
       article: 'Grasp planning',
-      href: 'https://robot-wiki.com/classical/grasp-planning/',
+      href: '/classical/grasp-planning/#a-fingertip-pushes-only-inside-its-friction-cone',
     },
     selfCheck: {
       q: 'Why do grippers have rubber pads?',
@@ -227,7 +232,7 @@ export const EXPLAINER_WORDS = {
       name: 'These ways of storing the world are called scene representations',
       term: 'scene representations',
       article: 'Scene representation',
-      href: 'https://robot-wiki.com/classical/scene-representation/#the-ladder-and-what-each-rung-can-answer',
+      href: '/classical/scene-representation/#each-format-answers-different-questions',
     },
     selfCheck: {
       q: 'Why might one robot keep the same mug both as cubes and as a skin?',
@@ -238,22 +243,22 @@ export const EXPLAINER_WORDS = {
     kicker: 'State estimation · knowing where you are',
     question: 'Does a robot know where it is?',
     takeaway:
-      'Wheel errors accumulate as this rover moves, and a clear sighting of a known landmark narrows its position estimate more than a noisy sighting.',
+      'A fresh landmark reading narrows the rover’s uncertainty, even when that particular reading moves its guess farther from the rover.',
     steps: [
-      'It drives by counting wheel turns. Each turn adds a little error, so its guess slips further off and its cloud of doubt grows.',
+      'It drives by counting wheel turns. The cloud grows with distance because the wheels can slip in either direction.',
       'Now its camera spots a landmark: a sign it already knows, at a known place on its map.',
       'A poorer camera shrinks the cloud less. The robot blends its own guess with the landmark\'s, trusting whichever has less doubt.',
-      'This blending is a Kalman filter. Spacecraft, drones and many robots use one to keep track of where they are.',
+      'This Kalman filter gets a fresh reading each time you look. Compare its shrinking cloud with the distance between the guess and the rover.',
     ],
     concept: {
       name: 'Blending a guess with imperfect readings, trusting whichever has less doubt, is called a Kalman filter',
       term: 'Kalman filter',
       article: 'State Estimation',
-      href: 'https://robot-wiki.com/classical/state-estimation/#the-kalman-filter',
+      href: '/classical/state-estimation/#the-kalman-filter-is-exact-for-linear-models',
     },
     selfCheck: {
-      q: 'Why can\'t it simply trust the GPS?',
-      a: 'GPS alone is only good to a few meters: a phone is typically within 4.9 meters under open sky, and worse near buildings and trees. Blending it with the robot\'s own motion gives a better guess than either one alone.',
+      q: 'If the cloud shrinks, did this guess land closer to the rover?',
+      a: 'It can land farther away. The cloud describes uncertainty over repeated runs. The distance to the faint rover tells you what happened on this one.',
     },
   },
   puppeteer: {
@@ -271,7 +276,7 @@ export const EXPLAINER_WORDS = {
       name: 'Steering a robot through a copy of itself is called teleoperation, and learning from the recordings is imitation learning',
       term: 'teleoperation',
       article: 'Teleoperation Rigs',
-      href: 'https://robot-wiki.com/data-hardware/teleop-rigs/',
+      href: '/data-hardware/teleop-rigs/#leader-arms-record-in-the-robots-own-joints',
     },
     selfCheck: {
       q: 'Why steer the robot with a second copy of the arm instead of a joystick?',
@@ -294,7 +299,7 @@ export const EXPLAINER_WORDS = {
       name: 'Training thousands of copies at once is massively parallel simulation, and varying their worlds is domain randomization',
       term: 'massively parallel simulation',
       article: 'Massively Parallel Sim RL',
-      href: 'https://robot-wiki.com/rl-sim2real/parallel-sim-rl/',
+      href: '/rl-sim2real/parallel-sim-rl/#in-2021-physics-moved-onto-the-gpu',
     },
     selfCheck: {
       q: 'Why vary the worlds instead of building one perfect copy of the real one?',

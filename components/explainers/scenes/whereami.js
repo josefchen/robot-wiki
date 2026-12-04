@@ -30,17 +30,18 @@ function kalmanUpdate(x, P, z, r2) {
   return { x: xn, P: [a, b, c] };
 }
 const ellipseOf = (P) => { const [a, b, c] = P, m = (a + c) / 2, d = Math.sqrt(((a - c) / 2) ** 2 + b * b); return { A: 2 * Math.sqrt(m + d), B: 2 * Math.sqrt(Math.max(1e-10, m - d)), ang: 0.5 * Math.atan2(2 * b, a - c) }; };
-const area = (P) => Math.sqrt(Math.max(1e-12, P[0] * P[2] - P[1] * P[1]));
-const times = (r) => (r >= 3 ? `${Math.round(r)}` : r.toFixed(1));
+// The 4π factor in the area of a two-standard-deviation ellipse cancels in a ratio.
+const areaScale = (P) => Math.sqrt(Math.max(0, P[0] * P[2] - P[1] * P[1]));
+const errorCm = (guess, truth) => (100 * Math.hypot(guess[0] - truth[0], guess[1] - truth[1])).toFixed(1);
 
 const STEP_TEXT = EXPLAINER_WORDS.whereami.steps;
 
 export default {
   id: 'whereami',
   how: `<ul>
-    <li>The cloud is drawn two standard deviations wide, so the true position should fall inside it about 86 times in 100. The faint robot shows where it really is; the robot itself never sees that.</li>
+    <li>The ellipse extends two standard deviations from the estimate along each principal axis. Under the model's two-dimensional Gaussian error distribution, about 86% of positions fall inside it. The faint rover shows the simulated truth. Only the reader can measure the gap to it.</li>
     <li>Moving adds doubt in proportion to the distance driven (more sideways than forward, as small heading errors build up). Each reading is combined with the guess by the standard Kalman update: the gain is the guess's doubt divided by the guess's doubt plus the reading's doubt (<a href="https://doi.org/10.1115/1.3662552" target="_blank" rel="noopener">Kalman 1960</a>). The noise sizes are illustrative, chosen to be visible at this scale.</li>
-    <li>A reading here is the position the robot works out from a landmark whose place on its map it knows. Real robots usually measure distance and direction to the landmark, which needs the extended version of the filter.</li>
+    <li>Each Look takes a fresh position reading with independent noise from a landmark at a known place. Reusing the same picture would supply no new evidence. Real robots often measure range and bearing to the landmark and use a nonlinear observation model.</li>
     <li>GPS figure: "GPS-enabled smartphones are typically accurate to within a 4.9 m (16 ft.) radius under open sky" (<a href="https://www.gps.gov/gps-accuracy" target="_blank" rel="noopener">GPS.gov, GPS Accuracy</a>).</li>
     <li>Uses: NASA Ames adapted the filter for Apollo navigation (<a href="https://ntrs.nasa.gov/citations/19860003843" target="_blank" rel="noopener">McGee and Schmidt, NASA TM-86847, 1985</a>); PX4 drones run an extended Kalman filter (<a href="https://docs.px4.io/main/en/advanced_config/tuning_the_ecl_ekf.html" target="_blank" rel="noopener">PX4 EKF2</a>); ROS robots commonly use <a href="https://docs.ros.org/en/noetic/api/robot_localization/html/index.html" target="_blank" rel="noopener">robot_localization</a>, which provides extended and unscented Kalman filter nodes.</li>
   </ul>`,
@@ -152,10 +153,11 @@ export default {
         if (my !== epoch) return null;
         sight.visible = false;
       } else { showReading(); st.x = post.x; st.P = post.P; draw(); }
-      // How far the guess moved toward the reading, and how much the cloud shrank.
-      const y = [z[0] - prior.x[0], z[1] - prior.x[1]], dx = [post.x[0] - prior.x[0], post.x[1] - prior.x[1]];
-      const pct = Math.round((100 * (dx[0] * y[0] + dx[1] * y[1])) / Math.max(1e-9, y[0] * y[0] + y[1] * y[1]));
-      return { pct, shrink: area(prior.P) / area(post.P), prior, post, z };
+      return {
+        areaPercent: 100 * areaScale(post.P) / areaScale(prior.P),
+        errorBefore: errorCm(prior.x, st.truth),
+        errorAfter: errorCm(post.x, st.truth),
+      };
     };
 
     // ---------- Labels (at most three at a time) ----------
@@ -174,18 +176,33 @@ export default {
     const hideLabels = () => Object.values(L).forEach((l) => l.show(false));
 
     // ---------- Controls ----------
-    const report = { last: '' };
-    const say = (html) => { report.last = html; ui.readout(html + (gpsLine ? `<br>${gpsLine}` : '')); };
+    const say = (html) => { ui.readout(html + (gpsLine ? `<br>${gpsLine}` : '')); };
     let gpsLine = '';
-    const moveText = () => `Driven <b>${st.driven.toFixed(1)} meters</b> by counting wheel turns. Every turn adds a little error, so the cloud keeps growing.`;
-    const lookText = (res, prefix = '') => `${prefix}${prefix ? 'its' : 'Its'} guess moved <b>${res.pct}%</b> of the way to where the landmark says it is. The cloud is now <b>${times(res.shrink)} times</b> smaller.`;
+    const moveText = () => `The wheels report <b>${st.driven.toFixed(1)} m</b> travelled. The guess is <b>${errorCm(st.x, st.truth)} cm</b> from the simulated rover.`;
+    const lookText = (res, prefix = '') => {
+      const share = res.areaPercent > 99 ? 'over 99%' : `${Math.round(res.areaPercent)}%`;
+      return `${prefix}The cloud covers <b>${share}</b> of its previous area. The guess was <b>${res.errorBefore} cm</b> from the simulated rover before this reading and <b>${res.errorAfter} cm</b> after.`;
+    };
     const doMove = async () => {
       if (busy) return; busy = true;
-      if (st.x[0] + STEP > END_X + 1e-6) { restart(); say('Back at the start, where it knows exactly where it is.'); busy = false; moveBtn.set('Move'); return; }
-      await move(); say(moveText()); busy = false;
+      if (st.x[0] + STEP > END_X + 1e-6) {
+        restart(); pin.visible = readCloud.visible = before.visible = false;
+        say('Back at the start. The guess and simulated rover coincide. The starting spread is 3 cm in each direction.');
+        busy = false; moveBtn.set('Move'); return;
+      }
+      const mine = epoch;
+      await move();
+      if (mine !== epoch) return;
+      say(moveText()); busy = false;
       if (st.x[0] + STEP > END_X + 1e-6) moveBtn.set('Start again');
     };
-    const doLook = async (quality) => { if (busy) return; busy = true; const res = await look(quality, { showBefore: true }); if (res) say(lookText(res)); busy = false; return res; };
+    const doLook = async (quality) => {
+      if (busy) return;
+      busy = true;
+      const res = await look(quality, { showBefore: true });
+      if (!res) return;
+      say(lookText(res)); busy = false;
+    };
     const moveBtn = ui.button('Move', () => doMove());
     const lookBtn = ui.button('Look', () => doLook('good'));
     let onSensor = () => {};
@@ -243,7 +260,7 @@ export default {
             await stage.fit([marks[0], ghost.root, cloud, dot], narrow() ? [0.15, 1.0, 1] : [0.2, 0.95, 1], { margin: 0.74 }); if (my !== epoch) return;
             await ui.predict({ question: 'It spots a landmark. What happens to the cloud?', answer: 'shrinks',
               options: [{ id: 'grows', label: 'It grows' }, { id: 'same', label: 'It stays the same' }, { id: 'shrinks', label: 'It shrinks' }],
-              explain: 'It shrinks sharply. Seeing a landmark it knows tells the robot roughly where it must be, which rules out most of the cloud.' });
+              explain: 'The new reading narrows the cloud. Press Look twice more without moving and compare the estimated area with the distance to the faint rover.' });
             if (my !== epoch) return;
             L.landmark.show(false); L.truth.show(false); L.cloud.show(false); L.reading.show(true); L.before.show(true);
             busy = true; const res = await look('good', { showBefore: true }); if (my !== epoch || !res) return; busy = false;
@@ -255,7 +272,6 @@ export default {
             const my = reset(); await driveTo(3, false); if (my !== epoch) return;
             const base = { x: [...st.x], P: [...st.P], truth: [...st.truth], th: st.th };
             const e = (() => { const r = rng(SEED_LOOK); return [gauss(r), gauss(r)]; })();
-            const results = {};
             const restore = () => { st.x = [...base.x]; st.P = [...base.P]; st.truth = [...base.truth]; st.th = base.th; draw(); };
             const showOther = (q) => {
               const oq = q === 'good' ? 'poor' : 'good';
@@ -268,8 +284,8 @@ export default {
             const run = async (q, animate = true) => {
               const mine = epoch; busy = true; showOther(q); pin.visible = false; readCloud.visible = false;
               const res = await look(q, { e, animate }); if (mine !== epoch || !res) return;
-              results[q] = res; busy = false;
-              say(lookText(res, q === 'good' ? 'Good sensor: ' : 'Poor sensor: '));
+              busy = false;
+              say(lookText(res, q === 'good' ? 'Good sensor. ' : 'Poor sensor. '));
             };
             onSensor = (q) => { if (!busy) run(q); else sensor.set(q === 'good' ? 'poor' : 'good'); };
             L.cloud.set('Cloud after looking').show(true); L.reading.show(true); stage.focus(cloud, other, readCloud, pin, dot);
@@ -283,7 +299,7 @@ export default {
             const my = reset(); await driveTo(3, false); if (my !== epoch) return;
             await look('good', { animate: false }); await move(false); if (my !== epoch) return;
             gpsLine = `A phone's GPS alone is typically within <b>${GPS_M} meters</b> under open sky, and worse near buildings and trees.`;
-            say('Each Move grows the cloud. Each Look shrinks it.'); stage.focus(dot, ghost.root, cloud);
+            say('Move to add wheel uncertainty. Look to take a fresh landmark reading and compare its effect on the cloud and the position error.'); stage.focus(dot, ghost.root, cloud);
             L.cloud.show(true); L.truth.show(true);
             moveBtn.show(true); lookBtn.show(true); ui.hint('Move, then Look');
             await (narrow() ? frame([0.65, 0.2, -0.3], [0.1, 0.95, 1], 0.95, 0.7, 1.1) : frame([0.85, 0.2, -0.3], [0.1, 0.9, 1], 1.25, 0.7, 1.1));

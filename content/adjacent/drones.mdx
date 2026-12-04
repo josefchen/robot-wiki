@@ -5,7 +5,7 @@ domain: adjacent
 slug: drones
 order: 2
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-04"
 citations:
   - high-speed-flight-2021
   - swift-drone-racing-2023
@@ -104,7 +104,9 @@ However, champion policies often crash immediately when deployed on a new track;
 
 ## The autonomy stack on a flying robot
 
-Autonomous flight requires a state estimator that does not rely on GPS. <Term id="visual-inertial-odometry">Visual-inertial odometry</Term> fuses one camera and a low-cost <Term id="imu">IMU</Term> into the pose and velocity the controller needs <Cite id="vins-mono-2018" /><Cite id="swift-drone-racing-2023" />. Inner-loop control on drones is often performed on PX4 since microcontrollers provide much lower latencies compared to Linux-based solutions <Cite id="px4-2015" />.
+A quadrotor corrects a tilt by changing the thrust of its rotors. Its attitude controller compares the estimated orientation with the requested one. In PX4 the inner loop uses angular velocity to correct the rotation <Cite id="mahony-multirotor-2012" /> <Cite id="px4-2015" />.
+
+Indoors, a drone may also need to estimate its position without GPS. <Term id="visual-inertial-odometry">Visual-inertial odometry</Term> fuses one camera and a low-cost <Term id="imu">IMU</Term> into the pose and velocity the controller needs <Cite id="vins-mono-2018" /><Cite id="swift-drone-racing-2023" />. Inner-loop control on drones is often performed on PX4 since microcontrollers provide much lower latencies compared to Linux-based solutions <Cite id="px4-2015" />.
 
 <Image id="dji-mavic-pro-in-flight" />
 

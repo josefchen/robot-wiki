@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { EXPLAINER_CURRICULUM, EXPLAINER_ORDER, POSTER_SIZE } from './catalog';
 import { EXPLAINER_WORDS, type ExplainerWords } from './words';
+import { LessonConclusion } from './lesson-conclusion';
 import './explainers.css';
 
 const FIRST = EXPLAINER_ORDER[0];
@@ -60,7 +61,7 @@ export function HowRobotsWork() {
           ))}
         </nav>
 
-        <section className="explainer" data-x="explainer">
+        <section className="explainer guide-lesson" data-x="explainer">
           <header>
             <p className="kicker" data-x="kicker" />
             <h2 data-x="question">
@@ -166,9 +167,10 @@ export function HowRobotsWork() {
                     return (
                       <article key={id} data-explainer-text={id}>
                         <h4>
-                          <a href={`#${id}`} data-brand-control-id="control:link-focus">
+                          <a className="open-viewer" href={`#${id}`} data-brand-control-id="control:link-focus">
                             {words.question}
                           </a>
+                          <noscript><span id={id} tabIndex={-1}>{words.question}</span></noscript>
                         </h4>
                         <ol>
                           {words.steps.map((text) => (
@@ -186,6 +188,7 @@ export function HowRobotsWork() {
                           </>
                         )}
                         <p>{words.takeaway}</p>
+                        <LessonConclusion words={words} />
                       </article>
                     );
                   })}

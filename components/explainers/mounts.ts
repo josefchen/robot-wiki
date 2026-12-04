@@ -77,7 +77,7 @@ export const EXPLAINER_MOUNTS = {
   whereami: {
     article: 'classical/state-estimation',
     linkedFrom: [],
-    caption: 'Wheel errors accumulate with distance, and a clear sighting of a known landmark narrows the position estimate more than a noisy sighting.',
+    caption: 'A fresh landmark reading narrows the rover’s cloud, even when its guess moves farther from the simulated position.',
     cue: 'Drive the robot in the figure below: its cloud of doubt grows as it moves and shrinks when it spots a landmark.',
   },
   puppeteer: {
