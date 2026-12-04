@@ -372,6 +372,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'CQL and TD3+BC, and when behavior cloning is the stronger baseline.',
   ],
   [
+    'rl-sim2real',
+    'testing-a-digital-twin',
+    'Testing a Robot’s Digital Twin',
+    'Compare predicted forces with measured branch motion.',
+  ],
+  [
     'world-models',
     'taxonomy',
     'What Is a World Model?',
@@ -632,6 +638,7 @@ const PUBLISHED = new Set([
   'rl-sim2real/sim2real-transfer',
   'rl-sim2real/why-rl-locomotion',
   'rl-sim2real/offline-rl',
+  'rl-sim2real/testing-a-digital-twin',
   'world-models/taxonomy',
   'world-models/latent-dynamics',
   'world-models/generative-video',

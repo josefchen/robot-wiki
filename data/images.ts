@@ -39,6 +39,28 @@ export type { SiteImage } from './schemas/image.ts';
 
 const ARTICLE_IMAGES: SiteImage[] = [
   {
+    id: 'apple-picking-proxy-2026',
+    figureKind: 'paper-figure',
+    legalBasis: 'cc-by',
+    attributionText: 'Paper figure: Abhinav Jain, Stefan Lee and Cindy Grimm / arXiv. Licence: CC BY 4.0.',
+    preservationPolicy: 'external-bytes-preserved',
+    file: '/images/apple-picking-proxy-2026.png',
+    alt: 'A tagged apple hangs from a printed stem on a wooden rod. Arrows mark the detachable connections. A second photograph shows the springs supporting the rod.',
+    caption: 'The wooden rod stands in for the main branch. Magnets release at the marked joints, and the black and white tags let a camera measure how far each joint moves during a pull.',
+    sourceName: 'arXiv',
+    sourceUrl: 'https://arxiv.org/html/2612.03552v1#S2.F3',
+    creator: 'Abhinav Jain, Stefan Lee and Cindy Grimm',
+    licence: 'cc-by-4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/4.0',
+    retrieved: '2026-12-04',
+    width: 1300,
+    height: 931,
+    // Figure 3 is the authors’ labelled photograph of the physical proxy.
+    // The versioned HTML states “License: CC BY 4.0”. The abstract page’s
+    // “view license” links to http://creativecommons.org/licenses/by/4.0/.
+    // Original PNG from /html/2612.03552v1/images/proxy_s.png, unchanged.
+  },
+  {
     id: 'atlas-darpa-frontview-2013',
     figureKind: 'photograph',
     legalBasis: 'public-domain',

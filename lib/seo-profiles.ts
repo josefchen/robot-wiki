@@ -406,6 +406,12 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
       'Offline RL for robots: CQL, IQL, TD3+BC, Q-Transformer and offline-to-online fine-tuning, with a rule for when behavior cloning is the better baseline.',
     queries: ['offline reinforcement learning robotics', 'offline RL vs behavior cloning'],
   },
+  '/rl-sim2real/testing-a-digital-twin/': {
+    title: 'Testing a Robot’s Digital Twin',
+    headTerm: 'digital twin',
+    description: 'Test a robot’s digital twin against real pulls. Compare force error, branch movement and picking time before trusting predictions about another robot.',
+    queries: ['robot digital twin validation', 'real-to-sim validation', 'testing a digital twin against hardware'],
+  },
   '/world-models/': {
     title: 'World Models for Robotics: Types, Uses, Limits',
     headTerm: 'world models',

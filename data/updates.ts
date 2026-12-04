@@ -20,6 +20,7 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-04', domain: 'rl-sim2real', slug: 'testing-a-digital-twin', note: 'Checks a simulator against measured pulls on an apple.' },
   { date: '2026-12-04', domain: 'data-hardware', slug: 'scoring-task-progress', note: 'Recovers an unfinished packing trial from its score.' },
   { date: '2026-12-04', domain: 'frontier', slug: 'zero-shot-and-one-shot', note: 'Counts demonstrations and physical attempts on unfamiliar tasks.' },
   { date: '2026-12-04', domain: 'frontier', slug: 'dexterity', note: 'Compares exploratory insertions with and without wrist force readings.' },

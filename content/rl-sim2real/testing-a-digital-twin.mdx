@@ -1,0 +1,111 @@
+---
+title: "Testing a Robot’s Digital Twin"
+description: "Test a digital twin against held-out robot measurements. An apple-picking rig shows why force, branch motion and time to finish need separate checks."
+domain: rl-sim2real
+slug: testing-a-digital-twin
+order: 10
+status: published
+lastReviewed: "2026-12-04"
+citations:
+  - apple-picking-twin-2026
+  - fruit-gripper-physical-twin-2024
+  - spi-active-2025
+  - cue-dynamics-2026
+  - twinscaler-2026
+  - robosimready-2026
+  - forcetwin-2026
+  - industreal-2023
+  - rebarsim-2026
+  - softbody-splat-eval-2025
+  - robogsim-2024
+  - apple-controllers-field-2026
+  - rialto-2024
+  - splatsim-2024
+  - robosimstudio-2026
+  - kadian-2019
+  - simpler-2024
+  - polaris-2025
+  - simfoundry-2026
+  - tobin-2017
+  - peng-2018
+  - hwangbo-2019
+  - miller-spot-2025
+  - robodojo-verified-2026
+  - phantom-success-2026
+  - tri-lbm-2025
+  - application-oriented-evaluation-2026
+  - kress-gazit-evaluation-2024
+  - roboarena-2025
+  - henderson-rl-matters-2018
+seeAlso:
+  - "rl-sim2real/sim2real-transfer"
+  - "frontier/zero-shot-and-one-shot"
+  - "data-hardware/scoring-task-progress"
+---
+
+A robot pulls on an apple. If a <Term id="digital-twin">digital twin</Term> predicts the force in the gripper, can it also tell you how far the branch bent? Researchers at Oregon State tried both measurements on the same pulls. Tuning the simulator brought one measurement closer to the hardware. The other stayed about as far off as before <Cite id="apple-picking-twin-2026" />.
+
+## Decide what the twin must predict
+
+The apple in this experiment hung on a laboratory rig. A wooden rod stood in for the main branch, springs supported the rod, and magnets let the stem and spur separate. A camera tracked markers on the joints. A force sensor recorded the pull. The earlier gripper study describes how this physical stand-in lets researchers vary a picking condition and repeat it <Cite id="apple-picking-twin-2026" /> <Cite id="fruit-gripper-physical-twin-2024" />.
+
+<Image id="apple-picking-proxy-2026" />
+
+[Inspect the marked joints at full size](/images/apple-picking-proxy-2026.png)
+
+The team pulled in eight directions on each of nine physical structures. They used six directions per structure to estimate the simulator’s parameters, a process called <Term id="system-identification">system identification</Term>. They set two directions aside. That left **18 held-out pulls** on the same nine structures. The test asks whether the fit carries over to a new direction. A claim about an unfamiliar tree would require measurements from a new tree <Cite id="apple-picking-twin-2026" />. [Identification method](https://arxiv.org/html/2612.03552v1#S7)
+
+## Compare the held-out pulls
+
+The baseline used the midpoint of each parameter range. The fitted model used parameters estimated from the six training directions. Position here means displacement of the marked junction relative to the start of the pull. The authors report means over the physical structures and three fits. Both errors are root mean square errors. Squaring each miss gives larger errors more weight. Taking the square root of their average returns the original units, newtons or millimeters. Smaller errors are better. For correlation, a value closer to 1 means the force traces followed a more similar pattern <Cite id="apple-picking-twin-2026" />.
+
+| Held-out measure | Baseline | Fitted |
+| --- | ---: | ---: |
+| Force error | 7.86 N | 1.52 N |
+| Junction motion error | 4.2 mm | 5.0 mm |
+| Force correlation | 0.36 | 0.62 |
+
+Force error fell by **6.34 newtons**. Mean junction motion error was **0.8 millimeters higher** after fitting. The authors describe the position errors as similar and report a spread of about 2 mm in each case. The two means alone cannot establish a reliable worsening. They do show why the lower force error is insufficient evidence that a camera will see the junction move to a more accurate location <Cite id="apple-picking-twin-2026" />. [Measured errors in table II](https://arxiv.org/html/2612.03552v1#S8.T2)
+
+<SelfCheck
+  prompt="You are choosing a twin to predict junction movement on another pull. Which finding directly bears on that choice?"
+  options={[
+    { value: 'force', label: 'The fitted twin cut force error to 1.52 N', why: 'This measures the load during a pull. A model can match that load while placing the junction too far along the branch.' },
+    { value: 'position', label: 'The position errors were 4.2 and 5.0 mm', why: 'These errors compare the predicted displacement with the camera measurements. The baseline had the smaller reported mean. More paired pulls would help establish how dependable the difference is.', anchorHref: '#compare-the-held-out-pulls', anchorLabel: 'Check the two motion errors' },
+    { value: 'time', label: 'The fitted policy picked the apple faster', why: 'Pick time measures how long a controller took to detach the apple. Fast detachment can occur with an inaccurate prediction of branch movement.' }
+  ]}
+  answer="position"
+  takeaway="Choose a held-out measurement in the units of the prediction you need."
+/>
+
+Slow pulls also leave a blind spot. A spring can look right during a slow movement even if its simulated damping is wrong. To investigate that, repeat a pull at another speed and measure how quickly the branch settles. Other groups choose test motions specifically to distinguish candidate physical models. Examples include legged robots making informative movements and a robot choosing billiard shots where its simulation predicts the ball poorly <Cite id="apple-picking-twin-2026" /> <Cite id="spi-active-2025" /> <Cite id="cue-dynamics-2026" />.
+
+## Replay an action, then let the robot choose
+
+Replaying the same recorded action lets you compare what the world does. Running a policy lets the robot choose its next action from what it sees. These tests can disagree. TwinScaler replayed 75 of 80 additional demonstrations in its reconstructed environments. In a separate test, policies trained with 300 simulated trajectories per task averaged 77.19% physical success across eight tasks and four conditions. Dividing 75 by 80 answers the replay question <Cite id="twinscaler-2026" />. [Replay test and physical comparison](https://arxiv.org/html/2611.41005v1#S4.SS4)
+
+A drawer provides a quick check. Give its handle the same pull in two simulator copies. One drawer slides. The other stays shut because it has no working joint. RoboSimReady deliberately constructed broken assets like this to check whether its evaluator could detect them. Once the joint moves, there is still the effort needed to open it. ForceTwin measured how friction and closing mechanisms change the effort over the course of opening real doors and drawers <Cite id="robosimready-2026" /> <Cite id="forcetwin-2026" />. [Functioning and broken controls](https://arxiv.org/html/2612.00957v1#S4.SS3)
+
+What to measure depends on the contact. IndustReal evaluates physical assemblies and RebarSim tests insertion under geometric variation. A pose estimate that looks close can still leave a part outside the available clearance. For a rope or plush toy, log how its shape changes during contact. Work on soft-body digital twins compares simulated and physical executions on such tasks <Cite id="industreal-2023" /> <Cite id="rebarsim-2026" /> <Cite id="softbody-splat-eval-2025" />.
+
+RoboGSim shows what can disappear inside one success rate. In its ring-toss experiment, a policy trained on real robot data grasped the ring in every test on both systems. Placement was 30% in the simulator and 90% on the physical arm. Checking grasp alone would miss that gap <Cite id="robogsim-2024" />. [Grasp and placement in table 2](https://arxiv.org/html/2411.11839v2#S4.T2)
+
+## Take the policy back to hardware
+
+The apple researchers trained two picking policies in simulation. One saw the fitted range of physical parameters, the other a broader range. Both went directly onto the robot. The authors ran three attempts per policy on each of 22 rig configurations, or **66 attempts per policy**. Reported success was 71% with the fitted range and 70% with the broader one. Median detachment times were 1.22 and 2.70 seconds, respectively. The clearest difference on this rig was how long detachment took <Cite id="apple-picking-twin-2026" />. [Physical test and its limits](https://arxiv.org/html/2612.03552v1#S8.SS4)
+
+The rig could not measure the load at the main branch and spur junction, and its magnets release differently from living tissue under bending. A separate study by Cravetz and colleagues gives an example of the next experiment. They tested two hand-designed picking controllers and a comparison method in 396 indoor trials, followed by 24 trials in a commercial orchard. Those field trials belong to the controllers used in that study. The December learned policies still need their own orchard trial <Cite id="apple-controllers-field-2026" /> <Cite id="apple-picking-twin-2026" />.
+
+The same distinction applies in a factory. RIALTO trains control policies in reconstructed scenes. SplatSim uses reconstructed images to train visual manipulation policies. RoboSimStudio lets the user change a simulation and test a policy on a physical task. For each result, ask which inputs came from the real workstation, what the operator adjusted, and which subsequent trials used the trained controller <Cite id="rialto-2024" /> <Cite id="splatsim-2024" /> <Cite id="robosimstudio-2026" />. [Count demonstrations separately from evaluation attempts](/frontier/zero-shot-and-one-shot/#count-the-work-that-went-into-the-simulator)
+
+## Pick the test for the next decision
+
+**Choosing between policies.** Run the same policies in simulation and on hardware. Kadian and colleagues compared nine navigation policies this way. SIMPLER, PolaRiS and SimFoundry use related comparisons for manipulation. A simulator can rank policies correctly while overestimating every one of their success rates. Compare the actual paired rates before using a predicted percentage to plan a shift <Cite id="kadian-2019" /> <Cite id="simpler-2024" /> <Cite id="polaris-2025" /> <Cite id="simfoundry-2026" />. [Work through a 20-point overestimate](/rl-sim2real/sim2real-transfer/#real-to-sim-rebuild-the-scene-keep-the-physics)
+
+**Choosing what to vary.** Random textures can test what a camera policy relies on. Randomized dynamics can test how a controller handles a different load. A mismatch in the actuator itself calls for measurements of the motor response. The ANYmal and Spot studies used real robot data to improve their simulations. Pick the perturbation that could plausibly explain the failure you saw <Cite id="tobin-2017" /> <Cite id="peng-2018" /> <Cite id="hwangbo-2019" /> <Cite id="miller-spot-2025" />.
+
+**Choosing whether a job is finished.** Run a known success and a near miss through the scorer. RoboDojo found a simulator could count an egg perched on a rim as placed. Audits of other simulated tasks found both incomplete runs accepted and successful runs rejected. Save what the robot did so a revised rule can score the same attempts <Cite id="robodojo-verified-2026" /> <Cite id="phantom-success-2026" />. [Score a robot’s progress](/data-hardware/scoring-task-progress/)
+
+Toyota Research Institute used blinded physical comparisons to test whether multitask pretraining improved manipulation. Evaluators ran the policies in randomized order from matched starting conditions without knowing which policy was active <Cite id="tri-lbm-2025" />.
+
+Before collecting results, name the hardware decision, its unit and the error that would change it. Record the starting conditions and failures. Use matched physical trials for policy comparisons, and keep repeated attempts separate from independently trained policies. These records let another reader check whether the evidence answers their question about a different robot or workplace <Cite id="application-oriented-evaluation-2026" /> <Cite id="kress-gazit-evaluation-2024" /> <Cite id="roboarena-2025" /> <Cite id="henderson-rl-matters-2018" />.

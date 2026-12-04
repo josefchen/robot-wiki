@@ -237,11 +237,18 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     citations: ['lee-2020', 'miki-2022'],
   },
   {
+    id: 'digital-twin',
+    term: 'digital twin',
+    definition:
+      'A digital twin is a model of a specific physical system. A robot can replay the same action in the model and on the hardware to check a prediction, such as how far a drawer moves or how much force it takes to open.',
+    citations: ['twinscaler-2026', 'forcetwin-2026'],
+  },
+  {
     id: 'system-identification',
     term: 'system identification',
     definition:
-      'System identification is measuring a real robot\'s dynamics and tuning a simulator to match. Hwangbo et al. found ANYmal\'s actuators were the main mismatch and replaced their analytic model with a neural network trained on measured data.',
-    citations: ['hwangbo-2019', 'reality-gap-survey-2026'],
+      'System identification estimates how a physical system responds to an input using measured data. The fitted parameters can describe a robot’s actuator, the resistance of a door closer or the bending of a branch.',
+    citations: ['hwangbo-2019', 'forcetwin-2026', 'apple-picking-twin-2026'],
   },
   {
     id: 'retargeting',

@@ -7,6 +7,7 @@ order: 4
 status: published
 lastReviewed: "2026-12-04"
 citations:
+  - apple-picking-twin-2026
   - twinscaler-2026
   - robosimready-2026
   - flexion-fuse-2026
@@ -162,6 +163,8 @@ In RoboSimStudio, both humans and coding agents can modify the solver, contact m
 ### Testing a reconstructed drawer
 
 For a drawer, a convincing photograph tells you where the handle is. Replaying a pull also tests the joint and its resistance. RoboSimReady scores reconstruction and executable robot tests separately. In its 45-minute evaluation the best overall score among six agents was 43 out of 100. That is a composite across rooms, objects and demonstrations <Cite id="robosimready-2026" />.
+
+An apple-picking rig gives two ways to check the same replay. The fitted simulator reproduced the pull force more closely, while the error in predicted branch movement remained about the same. [Compare the two held-out measurements](/rl-sim2real/testing-a-digital-twin/#compare-the-held-out-pulls) <Cite id="apple-picking-twin-2026" />.
 
 TwinScaler fitted the physical behavior using recorded actions. With the models and controllers fixed, it successfully replayed 75 of 80 additional demonstrations in simulation. The return trip to hardware was a separate experiment. Policies trained with 300 synthetic trajectories per task achieved 77.19% mean physical success across eight tasks and four conditions. [How to count the real demonstrations behind this result](/frontier/zero-shot-and-one-shot/#count-the-work-that-went-into-the-simulator) <Cite id="twinscaler-2026" />.
 

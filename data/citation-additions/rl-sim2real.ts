@@ -7,6 +7,36 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'apple-picking-twin-2026',
+    title: 'Real-to-Sim-to-Real Apple Picking: Targeted Domain Randomization via System Identification',
+    authors: ['Abhinav Jain', 'Stefan Lee', 'Cindy Grimm'],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2612.03552',
+    url: 'https://arxiv.org/abs/2612.03552',
+    type: 'paper',
+  },
+  {
+    id: 'fruit-gripper-physical-twin-2024',
+    title: 'Dynamic evaluation of a suction based gripper for fruit picking using a physical twin',
+    authors: ['Alejandro Velasquez', 'Cindy Grimm', 'Joseph R. Davidson'],
+    year: 2024,
+    venue: 'IEEE International Conference on Robotics and Automation',
+    doi: '10.1109/ICRA57147.2024.10611299',
+    url: 'https://doi.org/10.1109/ICRA57147.2024.10611299',
+    type: 'paper',
+  },
+  {
+    id: 'apple-controllers-field-2026',
+    title: 'Design and evaluation of two heuristic-based interactive controllers for selective apple harvest',
+    authors: ['Miranda Cravetz', 'Alejandro Velasquez', 'Jared Northrop', 'Cindy Grimm', 'Joseph R. Davidson'],
+    year: 2026,
+    venue: 'Computers and Electronics in Agriculture',
+    doi: '10.1016/j.compag.2026.111834',
+    url: 'https://doi.org/10.1016/j.compag.2026.111834',
+    type: 'paper',
+  },
+  {
     id: 'flexion-fuse-2026',
     title: 'FUSE: A New Post-Training Paradigm for Robot Learning',
     authors: ['Flexion Team'],
