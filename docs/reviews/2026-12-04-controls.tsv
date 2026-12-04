@@ -28,13 +28,13 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /classical/control/	pendulum-controller	Too gentle	activated	angle +12.0°rate +0.0°/sintegral 0.00torque -2.0 N·mstatus holding at release / Released 12 degrees off upright / Illustrative simulation
 /classical/control/	pendulum-controller	Strong enough	activated	angle +12.0°rate +0.0°/sintegral 0.00torque -5.2 N·mstatus holding at release / Released 12 degrees off upright / Illustrative simulation
 /classical/control/	pendulum-controller	Give it a push	activated	angle +12.0°rate +114.6°/sintegral 0.00torque -11.2 N·mstatus holding at release / Released 12 degrees off upright / Illustrative simulation
-/classical/control/	pendulum-controller	React to the lean (P): proportional gain Kp, currently 25.0	0	angle +46.1°rate +113.0°/sintegral 0.16torque -5.9 N·mstatus oscillating / swinging · 46 degrees off upright / Illustrative simulation
-/classical/control/	pendulum-controller	React to the lean (P): proportional gain Kp, currently 25.0	40	angle +46.1°rate +113.0°/sintegral 0.16torque -38.1 N·mstatus oscillating / swinging · 46 degrees off upright / Illustrative simulation
-/classical/control/	pendulum-controller	Fix lingering drift (I): integral gain Ki, currently 0.0	0	angle +46.1°rate +113.0°/sintegral 0.16torque -26.0 N·mstatus oscillating / swinging · 46 degrees off upright / Illustrative simulation
-/classical/control/	pendulum-controller	Fix lingering drift (I): integral gain Ki, currently 0.0	20	angle +39.4°rate -109.3°/sintegral 0.43torque -20.2 N·mstatus oscillating / swinging · 39 degrees off upright / Illustrative simulation
-/classical/control/	pendulum-controller	Calm the swing (D): derivative gain Kd, currently 3.0	0	angle +39.4°rate -109.3°/sintegral 0.43torque -17.2 N·mstatus oscillating / swinging · 39 degrees off upright / Illustrative simulation
-/classical/control/	pendulum-controller	Calm the swing (D): derivative gain Kd, currently 3.0	10	angle +39.4°rate -109.3°/sintegral 0.43torque 1.9 N·mstatus oscillating / swinging · 39 degrees off upright / Illustrative simulation
-/classical/control/	pendulum-controller	Pause the simulation	activated	angle +19.7°rate -34.9°/sintegral 0.59torque -6.8 N·mstatus oscillating / swinging · 20 degrees off upright / Illustrative simulation
+/classical/control/	pendulum-controller	React to the lean (P): proportional gain Kp, currently 25.0	0	angle +25.1°rate -20.8°/sintegral 0.12torque 1.1 N·mstatus oscillating / swinging · 25 degrees off upright / Illustrative simulation
+/classical/control/	pendulum-controller	React to the lean (P): proportional gain Kp, currently 25.0	40	angle +25.1°rate -20.8°/sintegral 0.12torque -16.4 N·mstatus oscillating / swinging · 25 degrees off upright / Illustrative simulation
+/classical/control/	pendulum-controller	Fix lingering drift (I): integral gain Ki, currently 0.0	0	angle +1.2°rate -77.4°/sintegral 0.21torque 3.5 N·mstatus oscillating / swinging · 1 degree off upright / Illustrative simulation
+/classical/control/	pendulum-controller	Fix lingering drift (I): integral gain Ki, currently 0.0	20	angle -17.6°rate -28.9°/sintegral 0.15torque 6.1 N·mstatus oscillating / swinging · 18 degrees off upright / Illustrative simulation
+/classical/control/	pendulum-controller	Calm the swing (D): derivative gain Kd, currently 3.0	0	angle -10.3°rate +67.6°/sintegral 0.06torque 4.5 N·mstatus oscillating / swinging · 10 degrees off upright / Illustrative simulation
+/classical/control/	pendulum-controller	Calm the swing (D): derivative gain Kd, currently 3.0	10	angle -10.3°rate +67.6°/sintegral 0.06torque -7.3 N·mstatus oscillating / swinging · 10 degrees off upright / Illustrative simulation
+/classical/control/	pendulum-controller	Pause the simulation	activated	angle -1.1°rate +10.8°/sintegral 0.04torque -0.1 N·mstatus oscillating / swinging · 1 degree off upright / Illustrative simulation
 /classical/control/	pendulum-controller	Reset the simulation and restore default gains	activated	angle +12.0°rate +0.0°/sintegral 0.00torque -2.0 N·mstatus holding at release / Released 12 degrees off upright / Illustrative simulation
 /classical/control/	impedance-contact-lab	Stiff arm	activated	softness 800 N/msettles at unboundedpeak unboundedoutcome no force control / No force control: the push runs off the scale / Illustrative model, not measured
 /classical/control/	impedance-contact-lab	Arm that controls its own push	activated	softness 800 N/msettles at 1.6 Npeak 23.7 Noutcome object intact / Peak push 23.7 newtons · just under the crushing force / Illustrative model, not measured
@@ -46,14 +46,14 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /classical/control/	impedance-contact-lab	Calm the bounce: desired damping in newton-seconds per meter, currently 40	0	softness 800 N/msettles at 0.8 Npeak 2.0 Noutcome object intact / Peak push 2.0 newtons · well under the crushing force / Illustrative model, not measured
 /classical/control/	impedance-contact-lab	Calm the bounce: desired damping in newton-seconds per meter, currently 40	400	softness 800 N/msettles at 0.8 Npeak 0.7 Noutcome object intact / Peak push 0.7 newtons · well under the crushing force / Illustrative model, not measured
 /classical/control/	impedance-contact-lab	Reset the lab to the arm that controls its own push	activated	softness 800 N/msettles at 1.6 Npeak 23.7 Noutcome object intact / Peak push 23.7 newtons · just under the crushing force / Illustrative model, not measured
-/classical/grasp-planning/	grasp-wrench-lab	How rough the surface is: friction coefficient mu, currently 0.70	0.05	The grip resists all eight pulls and also resists twisting / Schematic, computed for an ideal block / contacts 3 · force closure yes · ε 0.035 · friction coefficient μ 0.05
-/classical/grasp-planning/	grasp-wrench-lab	How rough the surface is: friction coefficient mu, currently 0.70	1	The grip resists all eight pulls and also resists twisting / Schematic, computed for an ideal block / contacts 3 · force closure yes · ε 0.577 · friction coefficient μ 1.00
-/classical/grasp-planning/	grasp-wrench-lab	Contact 1 position along the object perimeter, currently 0.125, on the top edge	0	The grip resists all eight pulls and also resists twisting / Schematic, computed for an ideal block / contacts 3 · force closure yes · ε 0.108 · friction coefficient μ 0.70
-/classical/grasp-planning/	grasp-wrench-lab	Contact 1 position along the object perimeter, currently 0.125, on the top edge	0.995	5 of 8 pulls slip free: the grip fails / Schematic, computed for an ideal block / contacts 3 · force closure no · ε 0.000 · friction coefficient μ 0.70
-/classical/grasp-planning/	grasp-wrench-lab	Contact 2 position along the object perimeter, currently 0.875, on the right edge	0	The grip resists all eight pulls and also resists twisting / Schematic, computed for an ideal block / contacts 3 · force closure yes · ε 0.444 · friction coefficient μ 0.70
-/classical/grasp-planning/	grasp-wrench-lab	Contact 2 position along the object perimeter, currently 0.875, on the right edge	0.995	The grip resists all eight pulls and also resists twisting / Schematic, computed for an ideal block / contacts 3 · force closure yes · ε 0.444 · friction coefficient μ 0.70
-/classical/grasp-planning/	grasp-wrench-lab	Contact 3 position along the object perimeter, currently 0.625, on the bottom edge	0	5 of 8 pulls slip free: the grip fails / Schematic, computed for an ideal block / contacts 3 · force closure no · ε 0.000 · friction coefficient μ 0.70
-/classical/grasp-planning/	grasp-wrench-lab	Contact 3 position along the object perimeter, currently 0.625, on the bottom edge	0.995	5 of 8 pulls slip free: the grip fails / Schematic, computed for an ideal block / contacts 3 · force closure no · ε 0.000 · friction coefficient μ 0.70
+/classical/grasp-planning/	grasp-wrench-lab	Surface friction coefficient	0	3 of 8 centered pulls cannot be balanced. / Schematic, computed for an ideal block / contacts 3 · force closure no · ε 0.000 · friction coefficient μ 0.00
+/classical/grasp-planning/	grasp-wrench-lab	Surface friction coefficient	1	The grip resists all eight pulls and also resists twisting / Schematic, computed for an ideal block / contacts 3 · force closure yes · ε 0.577 · friction coefficient μ 1.00
+/classical/grasp-planning/	grasp-wrench-lab	Contact 1 position along the object perimeter	0	The grip resists all eight pulls and also resists twisting / Schematic, computed for an ideal block / contacts 3 · force closure yes · ε 0.108 · friction coefficient μ 0.70
+/classical/grasp-planning/	grasp-wrench-lab	Contact 1 position along the object perimeter	0.995	5 of 8 centered pulls cannot be balanced. / Schematic, computed for an ideal block / contacts 3 · force closure no · ε 0.000 · friction coefficient μ 0.70
+/classical/grasp-planning/	grasp-wrench-lab	Contact 2 position along the object perimeter	0	The grip resists all eight pulls and also resists twisting / Schematic, computed for an ideal block / contacts 3 · force closure yes · ε 0.444 · friction coefficient μ 0.70
+/classical/grasp-planning/	grasp-wrench-lab	Contact 2 position along the object perimeter	0.995	The grip resists all eight pulls and also resists twisting / Schematic, computed for an ideal block / contacts 3 · force closure yes · ε 0.444 · friction coefficient μ 0.70
+/classical/grasp-planning/	grasp-wrench-lab	Contact 3 position along the object perimeter	0	5 of 8 centered pulls cannot be balanced. / Schematic, computed for an ideal block / contacts 3 · force closure no · ε 0.000 · friction coefficient μ 0.70
+/classical/grasp-planning/	grasp-wrench-lab	Contact 3 position along the object perimeter	0.995	5 of 8 centered pulls cannot be balanced. / Schematic, computed for an ideal block / contacts 3 · force closure no · ε 0.000 · friction coefficient μ 0.70
 /classical/grasp-planning/	grasp-wrench-lab	Add contact at the emptiest perimeter location	activated	The grip resists all eight pulls and also resists twisting / Schematic, computed for an ideal block / contacts 4 · force closure yes · ε 0.700 · friction coefficient μ 0.70
 /classical/grasp-planning/	grasp-wrench-lab	Add contact at the emptiest perimeter location	activated	The grip resists all eight pulls and also resists twisting / Schematic, computed for an ideal block / contacts 5 · force closure yes · ε 0.700 · friction coefficient μ 0.70
 /classical/grasp-planning/	grasp-wrench-lab	Add contact at the emptiest perimeter location	activated	The grip resists all eight pulls and also resists twisting / Schematic, computed for an ideal block / contacts 6 · force closure yes · ε 0.700 · friction coefficient μ 0.70
@@ -68,9 +68,9 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /classical/kinematics/	planar-fk-arm	Bend the wrist: wrist joint angle in degrees, currently -60	180	shoulder 100°; hand at x -0.02, y +0.86 link units from the shoulder / Shoulder 100 degrees · hand 0.02 left, 0.86 out from the shoulder, in upper-arm lengths / Schematic; grid square: half a link
 /classical/kinematics/	planar-fk-arm	Reset	activated	shoulder 110°; hand at x +0.45, y +1.89 link units from the shoulder / Shoulder 110 degrees · hand 0.45 right, 1.89 out from the shoulder, in upper-arm lengths / Schematic; grid square: half a link
 /classical/motion-planning/	rrt-explorer	Grow the tree	activated	iteration 0 / 288nodes 1tree not startedpath length n/a / No branches yet / Illustrative: one run, made-up map
-/classical/motion-planning/	rrt-explorer	How far the search has grown: exploration iteration 0 of 288	0	iteration 0 / 288nodes 1tree not startedpath length n/a / No branches yet / Illustrative: one run, made-up map
-/classical/motion-planning/	rrt-explorer	How far the search has grown: exploration iteration 0 of 288	288	iteration 288 / 288nodes 289goal reached at iteration 288path length 124.2 units / 288 branches · path found / Illustrative: one run, made-up map
-/classical/motion-planning/	rrt-explorer	Step forward	activated	iteration 1 / 288nodes 2exploring free spacepath length n/a / 1 branch · still exploring / Illustrative: one run, made-up map
+/classical/motion-planning/	rrt-explorer	How far the search has grown: exploration iteration 50 of 288	0	iteration 0 / 288nodes 1tree not startedpath length n/a / No branches yet / Illustrative: one run, made-up map
+/classical/motion-planning/	rrt-explorer	How far the search has grown: exploration iteration 50 of 288	288	iteration 288 / 288nodes 289goal reached at iteration 288path length 124.2 units / 288 branches · path found / Illustrative: one run, made-up map
+/classical/motion-planning/	rrt-explorer	Step forward	activated	iteration 51 / 288nodes 52exploring free spacepath length n/a / 51 branches · still exploring / Illustrative: one run, made-up map
 /classical/motion-planning/	rrt-explorer	Reset	activated	iteration 288 / 288nodes 289goal reached at iteration 288path length 124.2 units / 288 branches · path found / Illustrative: one run, made-up map
 /classical/perception/	perception-error-budget	How far the camera is tilted: the hand-eye rotation error in degrees, currently 0.5	0	composed 10.44 mm · depth term 10.00 mm at 2.0% · total under 15 mm / 0.0 degrees at 0.50 meters · the beam lands on the peg / Schematic, tilt exaggerated
 /classical/perception/	perception-error-budget	How far the camera is tilted: the hand-eye rotation error in degrees, currently 0.5	3	composed 28.21 mm · depth term 10.00 mm at 2.0% · total 15 to 30 mm / 3.0 degrees at 0.50 meters · misses by 26.2 millimeters / Schematic, tilt exaggerated
@@ -125,11 +125,11 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /data-hardware/evaluation-crisis/	reliability-compounding	How often each step goes right (per-step success probability in percent), currently 99.9	0	0.0% per step · 14 steps · 0.0% of jobs finish / Illustrative model
 /data-hardware/evaluation-crisis/	reliability-compounding	How often each step goes right (per-step success probability in percent), currently 99.9	100	100.0% per step · 14 steps · 100.0% of jobs finish / Illustrative model
 /data-hardware/evaluation-crisis/	reliability-compounding	Reset	activated	95.0% per step · 14 steps · 48.8% of jobs finish / Illustrative model
-/data-hardware/evaluation-crisis/	trial-tally	10 trials	activated	70% policy: 9 of 10 pass · 85% policy: 9 of 10 pass · ranges overlap by 44 points / At 10 trials the 70% policy ties or beats the 85% policy in 29 runs in 100. Illustrative teaching pair.
-/data-hardware/evaluation-crisis/	trial-tally	50 trials	activated	70% policy: 39 of 50 pass · 85% policy: 43 of 50 pass · ranges overlap by 15 points / At 50 trials the 70% policy ties or beats the 85% policy in 4 runs in 100. Illustrative teaching pair.
-/data-hardware/evaluation-crisis/	trial-tally	300 trials	activated	70% policy: 224 of 300 pass · 85% policy: 246 of 300 pass · ranges overlap by 2 points / At 300 trials the 70% policy ties or beats the 85% policy in 5 runs in a million. Illustrative teaching pair.
-/data-hardware/evaluation-crisis/	trial-tally	Run the trials again	activated	70% policy: 213 of 300 pass · 85% policy: 261 of 300 pass · ranges stand apart / At 300 trials the 70% policy ties or beats the 85% policy in 5 runs in a million. Illustrative teaching pair.
-/data-hardware/evaluation-crisis/	trial-tally	Reset	activated	70% policy: 9 of 10 pass · 85% policy: 9 of 10 pass · ranges overlap by 44 points / At 10 trials the 70% policy ties or beats the 85% policy in 29 runs in 100. Illustrative teaching pair.
+/data-hardware/evaluation-crisis/	trial-tally	10 trials	activated	Both policies passed 9 of 10 trials. The intervals overlap. / With 10 simulated trials per policy, the 70% policy ties or beats the 85% policy in about 29 runs in 100.
+/data-hardware/evaluation-crisis/	trial-tally	50 trials	activated	The 85% policy led this run, 43 passes to 39. The intervals overlap. / With 50 simulated trials per policy, the 70% policy ties or beats the 85% policy in about 4 runs in 100.
+/data-hardware/evaluation-crisis/	trial-tally	300 trials	activated	The 85% policy led this run, 246 passes to 224. The intervals overlap. / With 300 simulated trials per policy, the 70% policy ties or beats the 85% policy in about 5 runs in a million.
+/data-hardware/evaluation-crisis/	trial-tally	Run the trials again	activated	The 85% policy led this run, 261 passes to 213. The intervals are separate. / With 300 simulated trials per policy, the 70% policy ties or beats the 85% policy in about 5 runs in a million.
+/data-hardware/evaluation-crisis/	trial-tally	Reset	activated	Both policies passed 9 of 10 trials. The intervals overlap. / With 10 simulated trials per policy, the 70% policy ties or beats the 85% policy in about 29 runs in 100.
 /data-hardware/hardware-taxonomy/	gear-ratio-bench	Leg, 5.8 to 1	activated	14 newton-meters at the joint · 517 turns a minute · motor feels 34 times heavier / Teaching model, real gear ratios
 /data-hardware/hardware-taxonomy/	gear-ratio-bench	Humanoid, 36 to 1	activated	81 newton-meters at the joint · 83 turns a minute · motor feels 1,296 times heavier / Teaching model, real gear ratios
 /data-hardware/hardware-taxonomy/	gear-ratio-bench	Arm, 100 to 1	activated	188 newton-meters at the joint · 30 turns a minute · motor feels 10,000 times heavier / Teaching model, real gear ratios
@@ -266,7 +266,7 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /manipulation/bc-foundations/	compounding-error	Reset	activated	240 moves · drift 1,505 toy units · the first 120 moves drift 370 / Toy model. Groove: demonstrated path.
 /manipulation/comparison-matrix/	comparison-matrix	Downloadable only	activated	9 of 23 methods
 /manipulation/comparison-matrix/	comparison-matrix	Filter methods	zzzznomatch	0 of 23 methods
-/manipulation/comparison-matrix/	comparison-matrix	Filter methods	empty input	9 of 23 methods
+/manipulation/comparison-matrix/	comparison-matrix	Filter methods		9 of 23 methods
 /manipulation/comparison-matrix/	comparison-matrix	Reset	activated	23 of 23 methods
 /manipulation/comparison-matrix/	comparison-matrix	All weights	activated	23 of 23 methods
 /manipulation/comparison-matrix/	comparison-matrix	Downloadable	activated	9 of 23 methods
@@ -372,11 +372,11 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /manipulation/realtime-execution/	execution-modes	Inference delay, any value: inference delay in milliseconds, currently 200	0	d = 0 ms: all three toy traces stay below the proxy limit; Δv proxy limit 0.30 per 20 ms tick / pause no wait · lurch 0.05 · blend 0.05 · speed-change limit 0.30 / Illustrative scale; red cross: over limit
 /manipulation/realtime-execution/	execution-modes	Inference delay, any value: inference delay in milliseconds, currently 200	200	d = 200 ms: the toy naive switch steps by 1.00 per tick; Δv proxy limit 0.30 per 20 ms tick / pause 0.2 second · lurch 1.00 · blend 0.18 · speed-change limit 0.30 / Illustrative scale; red cross: over limit
 /manipulation/realtime-execution/	execution-modes	Reset	activated	d = 200 ms: the toy naive switch steps by 1.00 per tick; Δv proxy limit 0.30 per 20 ms tick / pause 0.2 second · lurch 1.00 · blend 0.18 · speed-change limit 0.30 / Illustrative scale; red cross: over limit
-/manipulation/rl-finetuning/	advantage-scrubber	Play	activated	Current step: Outcome: low advantage (-2.0)
-/manipulation/rl-finetuning/	advantage-scrubber	The attempt	activated	Current step: Outcome: low advantage (-2.0)
-/manipulation/rl-finetuning/	advantage-scrubber	What it learns	activated	Current step: Outcome: low advantage (-2.0)
-/manipulation/rl-finetuning/	advantage-scrubber	At execution	activated	Current step: Outcome: low advantage (-2.0)
-/manipulation/rl-finetuning/	advantage-scrubber	Episode time in seconds, currently 40.0	disabled initially	40
+/manipulation/rl-finetuning/	advantage-scrubber	Show grip at 12 s	activated	Current step: Grasp: low advantage (-12.0)
+/manipulation/rl-finetuning/	advantage-scrubber	The attempt	activated	Current step: Grasp: low advantage (-12.0)
+/manipulation/rl-finetuning/	advantage-scrubber	What it learns	activated	Current step: Grasp: low advantage (-12.0)
+/manipulation/rl-finetuning/	advantage-scrubber	At execution	activated	Current step: Grasp: low advantage (-12.0)
+/manipulation/rl-finetuning/	advantage-scrubber	Episode time in seconds, currently 12.0	disabled in execution view	12
 /manipulation/rl-finetuning/	advantage-scrubber	Reset	activated	Current step: Outcome: low advantage (-2.0)
 /manipulation/rl-finetuning/	noise-or-edit	Starting guess only (DSRL)	activated	Steered noise only · peg lands short / Illustrative mechanism
 /manipulation/rl-finetuning/	noise-or-edit	Guess and movement edit (EXPO)	activated	Noise and an edit · peg in the hole / Illustrative mechanism
@@ -386,17 +386,17 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /manipulation/robot-learning-roadmap/	delta-frame	Tool turned	0	0 degrees · table frame · on the stroke / Illustrative move, exact geometry
 /manipulation/robot-learning-roadmap/	delta-frame	Tool turned	90	90 degrees · table frame · 7.1 cm off / Illustrative move, exact geometry
 /manipulation/robot-learning-roadmap/	delta-frame	Replay the move	activated	60 degrees · table frame · 5 cm off / Illustrative move, exact geometry
-/manipulation/vla-models/	action-tokenization	Moment in the movement	0	At moment 1 of 16, the forward/back nudge 0.183 lands in slot 151 of 256 and is written as word 151 / Illustrative, made-up movement
-/manipulation/vla-models/	action-tokenization	Moment in the movement	15	At moment 16 of 16, the forward/back nudge 0.183 lands in slot 151 of 256 and is written as word 151 / Illustrative, made-up movement
-/manipulation/vla-models/	action-tokenization	Write the next moment	activated	At moment 9 of 16, the forward/back nudge -0.302 lands in slot 89 of 256 and is written as word 89 / Illustrative, made-up movement
-/manipulation/vla-models/	action-tokenization	forward/back	activated	At moment 9 of 16, the forward/back nudge -0.302 lands in slot 89 of 256 and is written as word 89 / Illustrative, made-up movement
-/manipulation/vla-models/	action-tokenization	left/right	activated	At moment 9 of 16, the left/right nudge 0.358 lands in slot 173 of 256 and is written as word 173 / Illustrative, made-up movement
-/manipulation/vla-models/	action-tokenization	up/down	activated	At moment 9 of 16, the up/down nudge -0.040 lands in slot 122 of 256 and is written as word 122 / Illustrative, made-up movement
-/manipulation/vla-models/	action-tokenization	twist along arm	activated	At moment 9 of 16, the twist along arm nudge 0.220 lands in slot 156 of 256 and is written as word 156 / Illustrative, made-up movement
-/manipulation/vla-models/	action-tokenization	tilt up/down	activated	At moment 9 of 16, the tilt up/down nudge 0.038 lands in slot 132 of 256 and is written as word 132 / Illustrative, made-up movement
-/manipulation/vla-models/	action-tokenization	turn left/right	activated	At moment 9 of 16, the turn left/right nudge 0.340 lands in slot 171 of 256 and is written as word 171 / Illustrative, made-up movement
-/manipulation/vla-models/	action-tokenization	open/close	activated	At moment 9 of 16, the open/close nudge -0.850 lands in slot 19 of 256 and is written as word 19 / Illustrative, made-up movement
-/manipulation/vla-models/	action-tokenization	Reset	activated	At moment 8 of 16, the forward/back nudge -0.056 lands in slot 120 of 256 and is written as word 120 / Illustrative, made-up movement
+/manipulation/vla-models/	action-tokenization	Moment in the movement	0	At moment 1 of 16, the forward/back command 0.1832 falls in slot 151 and becomes word 151. / Illustrative, made-up movement
+/manipulation/vla-models/	action-tokenization	Moment in the movement	15	At moment 16 of 16, the forward/back command 0.1832 falls in slot 151 and becomes word 151. / Illustrative, made-up movement
+/manipulation/vla-models/	action-tokenization	Write the next moment	activated	At moment 9 of 16, the forward/back command -0.3024 falls in slot 89 and becomes word 89. / Illustrative, made-up movement
+/manipulation/vla-models/	action-tokenization	forward/back	activated	At moment 9 of 16, the forward/back command -0.3024 falls in slot 89 and becomes word 89. / Illustrative, made-up movement
+/manipulation/vla-models/	action-tokenization	left/right	activated	At moment 9 of 16, the left/right command 0.3585 falls in slot 173 and becomes word 173. / Illustrative, made-up movement
+/manipulation/vla-models/	action-tokenization	up/down	activated	At moment 9 of 16, the up/down command -0.0402 falls in slot 122 and becomes word 122. / Illustrative, made-up movement
+/manipulation/vla-models/	action-tokenization	twist along arm	activated	At moment 9 of 16, the twist along arm command 0.2197 falls in slot 156 and becomes word 156. / Illustrative, made-up movement
+/manipulation/vla-models/	action-tokenization	tilt up/down	activated	At moment 9 of 16, the tilt up/down command 0.0380 falls in slot 132 and becomes word 132. / Illustrative, made-up movement
+/manipulation/vla-models/	action-tokenization	turn left/right	activated	At moment 9 of 16, the turn left/right command 0.3398 falls in slot 171 and becomes word 171. / Illustrative, made-up movement
+/manipulation/vla-models/	action-tokenization	open/close	activated	At moment 9 of 16, the open/close command -0.8500 falls in slot 19 and becomes word 19. / Illustrative, made-up movement
+/manipulation/vla-models/	action-tokenization	Reset	activated	At moment 8 of 16, the forward/back command -0.0561 falls in slot 120 and becomes word 120. / Illustrative, made-up movement
 /market-map/rounds/	recent-rounds	Foundation models $985M	activated	Round size in US dollars, log scale$1M$10M$100M$1BAugSepOctNovZipline $1.5BApplied Intuition over $1.5BHadrian $1.4BRaised by segment; choose one to mark its dotsFoundation models$985MHumanoids$1.4BIndustrial / logistics$2.2BVertical applications$8.1BSimulation / tooling$447MComponents$831MFoundation models: $985M in 9 closed rounds, 7% of the total.
 /market-map/rounds/	recent-rounds	Humanoids $1.4B	activated	Round size in US dollars, log scale$1M$10M$100M$1BAugSepOctNovZipline $1.5BApplied Intuition over $1.5BHadrian $1.4BRaised by segment; choose one to mark its dotsFoundation models$985MHumanoids$1.4BIndustrial / logistics$2.2BVertical applications$8.1BSimulation / tooling$447MComponents$831MHumanoids: $1.4B in 9 closed rounds, 10% of the total.
 /market-map/rounds/	recent-rounds	Industrial / logistics $2.2B	activated	Round size in US dollars, log scale$1M$10M$100M$1BAugSepOctNovZipline $1.5BApplied Intuition over $1.5BHadrian $1.4BRaised by segment; choose one to mark its dotsFoundation models$985MHumanoids$1.4BIndustrial / logistics$2.2BVertical applications$8.1BSimulation / tooling$447MComponents$831MIndustrial / logistics: $2.2B in 25 closed rounds, 16% of the total.
@@ -420,7 +420,7 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /rl-sim2real/legged-locomotion/	terrain-curriculum	Reset	activated	Round 4: 13 moved up, 2 moved down / Illustrative model; the paper's rules
 /rl-sim2real/offline-rl/	offline-value-overreach	Caution about untried actions, from 0 to 10, currently 0	0	untried grip · expects 96, gets 13 / Illustrative curves
 /rl-sim2real/offline-rl/	offline-value-overreach	Caution about untried actions, from 0 to 10, currently 0	10	tried grip · expects 74, gets 74 / Illustrative curves
-/rl-sim2real/offline-rl/	trajectory-stitching	Copy one run	activated	Copy one run · stops short of the goal / Illustrative layout; conditions cited
+/rl-sim2real/offline-rl/	trajectory-stitching	Copy one run	activated	Join useful pieces · reaches the goal / Illustrative layout; conditions cited
 /rl-sim2real/offline-rl/	trajectory-stitching	Join useful pieces	activated	Join useful pieces · reaches the goal / Illustrative layout; conditions cited
 /rl-sim2real/offline-rl/	real-robot-rl-gains	Before extra practice	activated	Hollow: recordings only; filled: after RL
 /rl-sim2real/offline-rl/	real-robot-rl-gains	After extra practice	activated	Hollow: recordings only; filled: after RL
@@ -507,7 +507,7 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /rl-sim2real/why-rl-locomotion/	cube-trials	The cube's own sensors	activated	After simulation: 2 of 10 real trials solvedfilled: finished all 43 steps of the scramblea tally, not trial order
 /rl-sim2real/why-rl-locomotion/	cube-trials	Cameras	activated	After simulation: 0 of 10 real trials solvedfilled: finished all 43 steps of the scramblea tally, not trial order
 /world-models/evaluation/	action-conditioning	Listens to the action	activated	action sensitivity 0.419 · realism 0.91 / Illustrative model, hand-set futures
-/world-models/evaluation/	action-conditioning	Ignores the action	activated	action sensitivity 0.017 · realism 0.91 / Illustrative model, hand-set futures
+/world-models/evaluation/	action-conditioning	Barely follows the action	activated	action sensitivity 0.017 · realism 0.91 / Illustrative model, hand-set futures
 /world-models/evaluation/	action-conditioning	Push left	activated	action sensitivity 0.017 · realism 0.91 / Illustrative model, hand-set futures
 /world-models/evaluation/	action-conditioning	Push right	activated	action sensitivity 0.017 · realism 0.91 / Illustrative model, hand-set futures
 /world-models/evaluation/	action-conditioning	Lift gripper	activated	action sensitivity 0.000 · realism 0.91 / Illustrative model, hand-set futures
@@ -525,7 +525,7 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /world-models/generative-sim/	appearance-physics-push	Physics solver	activated	mug moved 36.2 centimeters / illustrative, not measured
 /world-models/generative-sim/	appearance-physics-push	Reset	activated	mug moved 0 centimeters / illustrative, not measured
 /world-models/generative-video/	action-conditioning	Listens to the action	activated	action sensitivity 0.419 · realism 0.91 / Illustrative model, hand-set futures
-/world-models/generative-video/	action-conditioning	Ignores the action	activated	action sensitivity 0.017 · realism 0.91 / Illustrative model, hand-set futures
+/world-models/generative-video/	action-conditioning	Barely follows the action	activated	action sensitivity 0.017 · realism 0.91 / Illustrative model, hand-set futures
 /world-models/generative-video/	action-conditioning	Push left	activated	action sensitivity 0.017 · realism 0.91 / Illustrative model, hand-set futures
 /world-models/generative-video/	action-conditioning	Push right	activated	action sensitivity 0.017 · realism 0.91 / Illustrative model, hand-set futures
 /world-models/generative-video/	action-conditioning	Lift gripper	activated	action sensitivity 0.000 · realism 0.91 / Illustrative model, hand-set futures
