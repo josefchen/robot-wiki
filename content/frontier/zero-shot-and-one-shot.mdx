@@ -66,12 +66,24 @@ The form of the example matters. BC-Z accepts a video of a person or a language 
 
 DemoPrior extracts a rough path from the example video and uses new camera observations to refine what the arm does. At test time the weights stay fixed. The team tested three object and destination combinations left out of its UR5 training set. They ran ten attempts per combination for each source of video <Cite id="demoprior-2026" />.
 
-| Source of the single example | Cube into drawer | Banana onto plate | Cube onto plate | Physical finishes |
-| --- | --- | --- | --- | --- |
-| Robot video | 4/10 | 6/10 | 4/10 | 14/30 |
-| Human video | 6/10 | 6/10 | 7/10 | 19/30 |
-| Generated video | 3/10 | 5/10 | 4/10 | 12/30 |
-| Simulated video | 3/10 | 5/10 | 6/10 | 14/30 |
+| Example video | Physical finishes |
+| --- | --- |
+| Robot | 14/30 |
+| Human | 19/30 |
+| Generated | 12/30 |
+| Simulated | 14/30 |
+
+<details>
+<summary>Compare the three tasks</summary>
+
+| Example | Cube into drawer | Banana onto plate | Cube onto plate |
+| --- | --- | --- | --- |
+| Robot | 4/10 | 6/10 | 4/10 |
+| Human | 6/10 | 6/10 | 7/10 |
+| Generated | 3/10 | 5/10 | 4/10 |
+| Simulated | 3/10 | 5/10 | 6/10 |
+
+</details>
 
 Even the last row counts attempts by a **physical arm**. Simulation supplied its example. The banana result was six of ten with either a human or robot video. The human-video advantage in the total came from the two cube tasks. Three tasks give little basis for choosing the best teacher for a new job. [Authors' trial counts, table S5](https://arxiv.org/html/2612.06043v1#A3.T5) <Cite id="demoprior-2026" />.
 

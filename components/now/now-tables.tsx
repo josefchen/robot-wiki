@@ -85,7 +85,7 @@ export function WhatChangedTable({ rows, labelledBy }: { rows: readonly Developm
   );
   return (
     <NowTable labelledBy={labelledBy} note={rows.some(developmentReported)}>
-      <thead>
+      <thead className="max-sm:sr-only">
         <tr>
           <th scope="col" className={cx(HEAD, 'hidden w-[7.5rem] sm:table-cell')}>Date</th>
           <th scope="col" className={HEAD}>What happened</th>
@@ -95,18 +95,18 @@ export function WhatChangedTable({ rows, labelledBy }: { rows: readonly Developm
       </thead>
       <tbody>
         {rows.map((row) => (
-          <tr key={row.id} data-now-row={row.id} className={ROW}>
+          <tr key={row.id} data-now-row={row.id} className={cx(ROW, 'max-sm:grid max-sm:grid-cols-1 max-sm:gap-2 max-sm:py-4')}>
             <td className="hidden sm:table-cell">
               <DateText iso={row.date} />
             </td>
-            <td>
+            <td className="max-sm:p-0! max-sm:text-base max-sm:font-medium">
               <DateText iso={row.date} className="mb-1 block sm:hidden" />
               {row.what}
               <Reported when={developmentReported(row)} />
             </td>
-            <td className={DIM}>
+            <td className="text-[15px] leading-[1.5] text-text max-sm:p-0!">
               <span className="block">{row.means}.</span>
-              <span className="mt-1 block">Does not mean: {row.doesNotMean}.</span>
+              <span className="mt-1 block text-text-dim">Does not mean: {row.doesNotMean}.</span>
               {row.reading ? (
                 <a className="ink-link mt-2 inline-block" href={row.reading.href}>{row.reading.label}</a>
               ) : null}
