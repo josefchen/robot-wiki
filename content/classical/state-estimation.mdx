@@ -90,7 +90,7 @@ $$
 
 The integral is rarely computable, so each practical filter approximates it <Cite id="thrun-2005" />. The bootstrap particle filter carries the belief as a cloud of samples and works with any motion or sensor model <Cite id="gordon-salmond-smith-1993" />.
 
-Start the rover in the figure below. At step 2, answer the landmark question and press **Look** twice more without moving. Each sighting adds fresh, independent noise. On the third sighting, the cloud covers 67% of its previous area, yet the guess moves from 5.0 cm to 5.5 cm away from the simulated rover. The filter can report its uncertainty. Measuring the actual miss also requires a reference position.
+Start the rover in the figure below. At step 2, answer the landmark question and press **Look** twice more without moving. Each sighting adds fresh, independent noise. On the third sighting, the cloud covers 67% of its previous area, yet the guess moves from 5.0 cm to 5.5 cm away from the simulated rover. The filter can report its uncertainty. To measure the actual miss, [compare the estimate with an independent position reference](#does-a-95-region-contain-the-aircraft).
 
 <ExplainerFigure id="whereami" />
 
@@ -136,14 +136,21 @@ Where the model curves sharply across the uncertainty, $\Sigma$ stops describing
 
 A filter can draw a small region and still miss the aircraft. Zhao and colleagues recorded indoor quadrotor flights with radio and inertial sensors. Ten motion-capture cameras supplied an independent position reference <Cite id="util-uwb-flights-2024" />. We replayed the baseline filter from Jang and colleagues on the 18 recordings they held out of training <Cite id="wrap-localization-2026" />.
 
-Once per second, we compared the estimated position with the camera reference at the same time. We could match 2,250 of 2,256 scheduled checks. The filter’s three-dimensional region is sized to contain 95% of positions under its Gaussian error model. What changes if you double its radii after the flight?
+Once per second, we compared the estimate with the aircraft position measured by the cameras. We could match 2,250 of 2,256 scheduled checks. The filter sizes its region to contain 95% of positions under its Gaussian error model. Position RMSE is the root-mean-square distance between the estimate and the camera reference. Predict which column will change if you double every radius after the flight.
 
-| Region around the same estimate | Camera position inside | Position RMSE |
-| --- | --- | --- |
-| Filter’s 95% region | 1,331 of 2,250 (59.2%) | 0.37 m |
-| Every radius doubled | 1,985 of 2,250 (88.2%) | 0.37 m |
+<div role="region" aria-labelledby="does-a-95-region-contain-the-aircraft" tabIndex={0} className="my-9 max-w-full overflow-x-auto">
+  <table className="booktabs text-left" aria-label="Position checks across 18 flights">
+    <thead>
+      <tr><th scope="col">Region</th><th scope="col">Reference inside</th><th scope="col">RMSE</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Original 95%</th><td>1,331 of 2,250 (59.2%)</td><td>0.37 m</td></tr>
+      <tr><th scope="row">Radii doubled</th><td>1,985 of 2,250 (88.2%)</td><td>0.37 m</td></tr>
+    </tbody>
+  </table>
+</div>
 
-Widening the region kept every estimated position in place. That leaves its root-mean-square error (RMSE) unchanged. The original region contained all 372 checks in one radio-anchor layout and 311 of 1,130 in another. Neighbouring seconds come from the same flight. [Results for all 18 recordings (TSV)](/data/util-flight-coverage.tsv)
+Widening the region kept every estimated position in place, so the distance error stayed the same. The original region contained all 372 checks in one radio-anchor layout and 311 of 1,130 in another. Neighbouring seconds come from the same flight. <a href="/data/util-flight-coverage.tsv" download>Download the 18 flight results (TSV)</a>
 
 ## Smoothers keep the whole trajectory
 

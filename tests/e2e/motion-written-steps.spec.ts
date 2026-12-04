@@ -30,14 +30,26 @@ test.describe('written motion scenes', () => {
   });
 });
 
+test('reduced-motion activation keeps keyboard focus on the paused player', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/classical/state-estimation/');
+  const frame = page.locator('[data-motion-scene="kalman-predict-update"]');
+  await frame.getByRole('button', { name: /^Open player for the motion scene/ }).press('Enter');
+  const play = frame.getByRole('button', { name: 'Play the scene', exact: true });
+  await expect(play).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await expect(frame.getByTestId('motion-beat-readout')).toHaveText('4 / 5');
+  await expect(play).toBeFocused();
+});
+
 test('the flight comparison links to all recorded checks by flight', async ({ page, request }) => {
   await page.goto('/classical/state-estimation/#does-a-95-region-contain-the-aircraft');
   const heading = page.getByRole('heading', { name: 'Does a 95% region contain the aircraft?' });
   await expect(heading).toBeInViewport();
-  const table = page.getByRole('table').filter({ hasText: 'Camera position inside' });
+  const table = page.getByRole('table', { name: 'Position checks across 18 flights' });
   await expect(table.getByRole('row')).toHaveCount(3);
   await expect(table.getByRole('cell', { name: '0.37 m' })).toHaveCount(2);
-  const link = page.getByRole('link', { name: 'Results for all 18 recordings (TSV)' });
+  const link = page.getByRole('link', { name: 'Download the 18 flight results (TSV)' });
   const response = await request.get((await link.getAttribute('href'))!);
   expect(response.ok()).toBe(true);
   const lines = (await response.text()).trim().split('\n');

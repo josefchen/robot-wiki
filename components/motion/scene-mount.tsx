@@ -114,7 +114,7 @@ export function SceneMount({
         id={stepsId}
         aria-label={`${scene.title}, written steps`}
         tabIndex={-1}
-        className="list-decimal space-y-1 pl-5 text-base leading-relaxed"
+        className="list-decimal space-y-1 pl-5 text-base leading-relaxed text-text"
       >
         {scene.beats.map((beat) => <li key={beat.id}>{beat.caption}</li>)}
       </ol>
@@ -141,10 +141,10 @@ export function SceneMount({
           data-testid="motion-poster"
           type="button"
           onClick={activate}
-          aria-label={`Play the motion scene: ${scene.title}`}
+          aria-label={`${reducedMotion ? 'Open player for' : 'Play'} the motion scene: ${scene.title}`}
           className={INSTRUMENT_PRIMARY_CONTROL_CLASS}
         >
-          Play
+          {reducedMotion ? 'Open player' : 'Play'}
         </button>
       ) : (
         <a href={`#${stepsId}`} className={INSTRUMENT_SECONDARY_CONTROL_CLASS}>
@@ -222,6 +222,7 @@ export function SceneMount({
       textAlternative={textAlternative}
       method={sceneMethod}
       autoPlayOnMount={autoPlay}
+      focusPlayOnMount
       initialStep={initialStep}
       anchorId={anchorId}
       className={className}

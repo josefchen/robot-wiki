@@ -80,6 +80,8 @@ export interface ScenePlayerProps {
   method?: ReactNode;
   /** Start playing on mount (used by the poster activation click). */
   autoPlayOnMount?: boolean;
+  /** Move keyboard focus from the replaced poster into the player. */
+  focusPlayOnMount?: boolean;
   /** Step once on mount (a step pressed in the poster's fold). */
   initialStep?: 1 | -1;
   /** The poster frame's anchor id, kept once the player replaces it. */
@@ -97,6 +99,7 @@ export function ScenePlayer({
   textAlternative,
   method,
   autoPlayOnMount = false,
+  focusPlayOnMount = autoPlayOnMount,
   initialStep,
   anchorId,
   className,
@@ -139,9 +142,9 @@ export function ScenePlayer({
   useEffect(() => {
     const target = initialStep === -1 ? stepBackRef.current
       : initialStep === 1 ? stepForwardRef.current
-        : autoPlayOnMount ? playButtonRef.current : null;
+        : focusPlayOnMount ? playButtonRef.current : null;
     target?.focus({ preventScroll: true });
-  }, [autoPlayOnMount, initialStep]);
+  }, [focusPlayOnMount, initialStep]);
 
   // Beat index follows the clock, but only changes at beat boundaries, so
   // captions and readouts update once per beat, never per frame.

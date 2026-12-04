@@ -191,14 +191,14 @@ describe('motion scene mount', () => {
     mockReducedMotion(true);
     render(<KalmanPredictUpdate />);
     fireEvent.click(
-      screen.getByRole('button', { name: /play the motion scene: kalman filter/i }),
+      screen.getByRole('button', { name: /open player for the motion scene: kalman filter/i }),
     );
     await waitFor(() =>
       expect(screen.getByTestId('motion-scrubber')).toBeInTheDocument(),
     );
     expect(
       screen.getByRole('button', { name: /play the scene/i }),
-    ).toBeInTheDocument();
+    ).toHaveFocus();
     expect(screen.getByTestId('motion-caption')).toHaveTextContent(/The jaws show the model’s uncertainty/i);
   });
 });
