@@ -78,6 +78,7 @@ test.describe('without scripts', () => {
         return {
           width: box.width,
           firstWidth: start.width,
+          leftCrop: getComputedStyle(original).objectFit === 'cover' && getComputedStyle(original).objectPosition === '0% 50%',
           startsAtLeft: Math.abs(start.left - box.left) < 1,
           secondPairHeight: finish.height,
           firstPairHeight: start.height,
@@ -86,12 +87,26 @@ test.describe('without scripts', () => {
         };
       });
       expect(geometry.startsAtLeft).toBe(true);
-      expect(geometry.firstWidth).toBeCloseTo(geometry.width * (width < 640 ? 2 : 1), 0);
+      expect(geometry.firstWidth).toBeCloseTo(geometry.width, 0);
       if (width < 640) {
+        expect(geometry.leftCrop).toBe(true);
         expect(geometry.showsRightHalf).toBe(true);
         expect(Math.abs(geometry.secondPairHeight - geometry.firstPairHeight)).toBeLessThanOrEqual(2);
         expect(geometry.secondBelowFirst).toBe(true);
       }
     }
+  });
+
+  test('a missing original leaves its whole description and caption readable at phone width', async ({ page }) => {
+    await page.route('**/cube-stack-replay-2026.png', route => route.fulfill({ status: 404, body: 'Missing' }));
+    await page.goto(article);
+    const figure = page.locator('figure[data-image-id="cube-stack-replay-2026"]');
+    await figure.scrollIntoViewIfNeeded();
+    const image = figure.getByRole('img');
+    await expect(image).toHaveAccessibleName(/The real cube lies on the mat/);
+    await expect(figure.locator('figcaption')).toContainText('physical cube has dropped');
+    const fits = await image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth === 0
+      && img.getBoundingClientRect().width <= img.parentElement!.getBoundingClientRect().width);
+    expect(fits).toBe(true);
   });
 });

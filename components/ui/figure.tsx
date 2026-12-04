@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- static export serves plain images */
+import type { CSSProperties } from 'react';
 import {
   FIGURE_TEXT_CLASS,
   FigureFrame,
@@ -208,7 +209,7 @@ export function Figure({
         photo && 'h-full w-full rounded-md border border-border object-cover',
         photo && cropFocus === 'top' && 'object-top',
         paper && 'h-auto w-full border border-border bg-white',
-        pairAspect && 'max-sm:w-[200%] max-sm:max-w-none',
+        pairAspect && 'max-sm:aspect-(--paper-pair-aspect) max-sm:object-cover max-sm:object-left',
       )}
     />
   );
@@ -228,7 +229,11 @@ export function Figure({
       )}
     >
       {paper ? (
-        <span data-paper-figure-frame="" className={cx('block w-full', pairAspect && 'overflow-hidden')}>
+        <span
+          data-paper-figure-frame=""
+          className="block w-full"
+          style={pairAspect ? { '--paper-pair-aspect': pairAspect } as CSSProperties : undefined}
+        >
           {image}
           {pairAspect && (
             <img
