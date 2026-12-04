@@ -11,7 +11,8 @@ import { cx } from '@/lib/utils';
  * primitive itself.
  *
  * A native radio group keeps focus on the reader's choice. Only that
- * choice's explanation is announced. The native disclosure serves the
+ * choice's explanation is announced. Its evidence links follow in the tab order.
+ * The native disclosure serves the
  * complete comparison, including the best answer and sources, even
  * before hydration or when a reader skips the question.
  *
@@ -59,6 +60,34 @@ export interface CommitOption {
    */
   anchorHref?: string;
   anchorLabel?: string;
+}
+
+/** The evidence for one answer, shared by its feedback and the full comparison. */
+function ChoiceEvidence({ option }: { option: CommitOption }) {
+  return (
+    <>
+      {option.cite ? (
+        <span data-brand-surface-id="surface:flat" className="ml-1">
+          <a
+            href={`#ref-${option.cite}`}
+            data-brand-control-id="control:link-focus"
+            className="cite-label text-[0.9em]"
+          >
+            {option.citeLabel ?? option.cite}
+          </a>
+        </span>
+      ) : null}
+      {option.anchorHref && option.anchorLabel ? (
+        <a
+          href={option.anchorHref}
+          data-brand-control-id="control:link-focus"
+          className="cite-label ml-1 text-[0.9em]"
+        >
+          {option.anchorLabel}
+        </a>
+      ) : null}
+    </>
+  );
 }
 
 /** Props shared by every commit-to-reveal surface. */
@@ -173,6 +202,7 @@ export function CommitToReveal({
           </div>
         ) : null}
       </div>
+      {picked ? <ChoiceEvidence option={picked} /> : null}
       {/* The served disclosure opens natively before script arrives, and the
           open attribute that leaves is the reader's state, not a server/client
           difference: the client render never sets it, so it would be reported
@@ -220,28 +250,7 @@ export function CommitToReveal({
                 </span>
                 <span>
                   {option.why}
-                  {option.cite ? (
-                    // The source label as a quiet text link to its References
-                    // entry: no chip, no box inside the reveal's frame.
-                    <span data-brand-surface-id="surface:flat" className="ml-1">
-                      <a
-                        href={`#ref-${option.cite}`}
-                        data-brand-control-id="control:link-focus"
-                        className="cite-label text-[0.9em]"
-                      >
-                        {option.citeLabel ?? option.cite}
-                      </a>
-                    </span>
-                  ) : null}
-                  {option.anchorHref && option.anchorLabel ? (
-                    <a
-                      href={option.anchorHref}
-                      data-brand-control-id="control:link-focus"
-                      className="cite-label ml-1 text-[0.9em]"
-                    >
-                      {option.anchorLabel}
-                    </a>
-                  ) : null}
+                  <ChoiceEvidence option={option} />
                 </span>
               </li>
             ))}

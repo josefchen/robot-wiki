@@ -11,8 +11,8 @@ export const ADDITIONS: Citation[] = [
     title: 'Canadian AV&R and Italian INTEC ROBOTICS Join Forces to Build a Global Advanced Surface Finishing Platform',
     authors: ['AV&R'],
     year: 2026,
-    venue: 'Company release via Canada Newswire, December 4',
-    url: 'https://www.newswire.ca/news-releases/canadian-av-amp-r-and-italian-intec-robotics-join-forces-to-build-a-global-advanced-surface-finishing-platform-878928257.html',
+    venue: 'Company press release, December 4',
+    url: 'https://avr-global.com/wp-content/uploads/2026/12/Press-release-AVR-Intec-New-Platform-FINAL-1.pdf',
     type: 'blog',
   },
   {

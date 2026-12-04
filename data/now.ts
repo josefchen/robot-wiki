@@ -624,7 +624,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     what: 'AV&R and INTEC Robotics announced a combined surface-finishing business.',
     means: 'The companies reported more than 2,600 machines installed or in production across 25 countries',
     doesNotMean: 'A count of machines operating on a given shift would need activity records',
-    sourceUrl: 'https://www.newswire.ca/news-releases/canadian-av-amp-r-and-italian-intec-robotics-join-forces-to-build-a-global-advanced-surface-finishing-platform-878928257.html',
+    sourceUrl: 'https://avr-global.com/wp-content/uploads/2026/12/Press-release-AVR-Intec-New-Platform-FINAL-1.pdf',
     sourceTitle: 'AV&R and INTEC Robotics, company announcement (4 Dec 2026)',
     sourceType: 'primary',
     wording: 'more than 2,600 machines installed or in production across 25 countries',

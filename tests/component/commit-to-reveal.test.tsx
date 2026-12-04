@@ -182,6 +182,32 @@ describe('SelfCheck (CommitToReveal primitive)', () => {
     expect(radios.every((r) => !r.checked)).toBe(true);
   });
 
+  it('offers the selected source or experiment as the next tab stop with the comparison closed', async () => {
+    const user = userEvent.setup();
+    const [first, second, third] = fixture.options;
+    render(<SelfCheck {...fixture} options={[
+      { ...first, cite: 'study', citeLabel: 'Study authors' },
+      { ...second, anchorHref: '#experiment', anchorLabel: 'Check the experiment' },
+      third,
+    ]} />);
+    const comparison = document.querySelector('details[data-reveal]');
+    const directLinks = () => Array.from(document.querySelectorAll('[data-self-check] a'))
+      .filter(link => !link.closest('details'));
+    expect(directLinks()).toHaveLength(0);
+    await user.click(screen.getByLabelText(first.label));
+    await user.tab();
+    expect(document.activeElement).toHaveAttribute('href', '#ref-study');
+    await user.click(screen.getByLabelText(second.label));
+    expect(directLinks()).toHaveLength(1);
+    await user.tab();
+    expect(document.activeElement).toHaveAttribute('href', '#experiment');
+    expect(screen.getByRole('status')).not.toContainElement(document.activeElement as HTMLElement);
+    await user.click(screen.getByLabelText(third.label));
+    expect(directLinks()).toHaveLength(0);
+    expect(comparison).not.toHaveAttribute('open');
+    expect(comparison?.querySelectorAll('a')).toHaveLength(2);
+  });
+
   it('starts with an empty status, announces only the chosen explanation and writes no storage', async () => {
     const user = userEvent.setup();
     setup();
