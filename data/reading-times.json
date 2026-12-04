@@ -76,7 +76,7 @@
     "minutes": 6
   },
   "rl-sim2real/sim2real-transfer": {
-    "words": 1972,
+    "words": 2010,
     "minutes": 10
   },
   "rl-sim2real/legged-locomotion": {
@@ -98,6 +98,10 @@
   "rl-sim2real/offline-rl": {
     "words": 1342,
     "minutes": 7
+  },
+  "rl-sim2real/testing-a-digital-twin": {
+    "words": 1556,
+    "minutes": 8
   },
   "world-models/taxonomy": {
     "words": 1733,
@@ -232,8 +236,8 @@
     "minutes": 10
   },
   "frontier/zero-shot-and-one-shot": {
-    "words": 1089,
-    "minutes": 5
+    "words": 1111,
+    "minutes": 6
   },
   "adjacent/autonomous-vehicles": {
     "words": 2369,
