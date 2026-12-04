@@ -112,8 +112,16 @@
 .tally-results tr > :last-child { padding-inline-end: 0; }
 .tally-results thead { border-bottom: 1px solid var(--line); }
 .tally-results thead th { font-weight: 600; }
+.tally-results .tally-row-name { display: block; font-weight: 400; color: var(--muted); }
 .tally-results tbody th { font-weight: 400; }
 .tally-results tbody tr:first-child > * { padding-top: 0.4rem; }
+[data-figure-frame='trial-tally'] [data-anatomy-stage] :is([data-figure-legend], [data-figure-readout], [data-figure-status]) {
+  font-size: 0.8125rem;
+}
+[data-figure-frame='trial-tally'] [data-anatomy-stage] [data-figure-readout] {
+  flex-basis: 100%;
+  margin-inline-start: 0;
+}
 /*
  * On a phone the whole machine stays in view. The svg is exactly as wide as
  * its stage and its viewBox meets it, so no part is ever cut at the edge.

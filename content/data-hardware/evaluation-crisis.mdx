@@ -12,6 +12,7 @@ citations:
   - diffusion-policy-2023
   - optimal-stopping-2025
   - newcombe-independent-proportions-1998
+  - application-oriented-evaluation-2026
   - libero-2023
   - libero-plus-2025
   - simpler-2024
@@ -153,6 +154,8 @@ Other tests agree:
 
 Newer benchmarks build variation in. RoboTwin 2.0 randomizes clutter, lighting, background, table height and language <Cite id="robotwin-2-2025" />, and RoboLab's 120 tasks target the training-evaluation overlap that trivializes success rates <Cite id="robolab-2026" />. For real robots, Marc Pollefeys, Hermann Blum and colleagues propose "stochastic challenges": reproducible real scenes with randomly sampled tasks, so labs are compared on draws from one distribution <Cite id="stochastic-challenges-2026" />.
 
+The weight given to each condition can change who wins. Yang and colleagues found a pair of RoboTwin entries where one led by 14.70 points in clean scenes and trailed by 26.12 in randomized scenes. Give randomized scenes more than about 36% of the total score and the leader switches. Every underlying score stays the same <Cite id="application-oriented-evaluation-2026" />.
+
 Also: THE COLOSSEUM <Cite id="colosseum-2024" />, FurnitureBench <Cite id="furniturebench-2023" />, RoboCasa365 <Cite id="robocasa365-2026" />.
 
 ## Who decides whether a trial passed?
@@ -189,7 +192,7 @@ RoboColosseum's rankings of five fine-tuned VLAs barely agreed across four robot
 
 RoboChallenge cannot verify that a remotely run model matches its submitted name <Cite id="robochallenge-2025" />.
 
-Automation cuts the labor: OpenVLA's evaluation took over 2,500 rollouts and 100 human hours, while AutoEval resets and scores around the clock <Cite id="autoeval-2025" />. RACE (November 2026) ranks checkpoints without rollouts, and its real-robot rankings matched deployment success <Cite id="race-checkpoint-selection-2026" />. ArmnetBench released all 3,718 operator-labeled episodes from its seven-policy comparison, 73% of them failures <Cite id="rollout-then-recycle-2026" />.
+Automation cuts the labor: OpenVLA's evaluation took over 2,500 rollouts and 100 human hours, while AutoEval resets and scores around the clock <Cite id="autoeval-2025" />. RACE (November 2026) ranks checkpoints without rollouts, and its real-robot rankings matched deployment success <Cite id="race-checkpoint-selection-2026" />. ArmnetBench released 600 human demonstrations and 3,118 rollouts from seven policies on real SO-101 arms. Operators marked 73% of the policy rollouts as failures <Cite id="rollout-then-recycle-2026" />.
 
 Also: Chatbot Arena <Cite id="chatbot-arena-2024" />, XPolicyLab <Cite id="xpolicylab-2026" />.
 

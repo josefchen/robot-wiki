@@ -35,7 +35,7 @@ export type {
   TrajectoryUnit,
 } from './schemas/now.ts';
 
-export const NOW_AS_OF = '2026-12-02';
+export const NOW_AS_OF = '2026-12-03';
 
 /** The first day the developments list covers. */
 export const DEVELOPMENTS_FROM = '2026-10-22';
@@ -612,6 +612,18 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 
 export const DEVELOPMENTS: readonly Development[] = [
   {
+    id: 'wait-failure-prediction',
+    date: '2026-12-03',
+    area: 'models',
+    what: 'Shangguan and colleagues measured how early a monitor flagged failures in LIBERO simulations.',
+    means: 'For π0.5, the first alarm averaged 13.1% of the way through the failures it caught, at a 10% false-alarm target',
+    doesNotMean: 'That the monitor caught every failure or a physical robot recovered after an alarm',
+    sourceUrl: 'https://arxiv.org/html/2612.06308v1#S6.SS2',
+    sourceTitle: 'Introspective Features for Failure Prediction, table 5 (Shangguan and colleagues, 3 Dec 2026)',
+    sourceType: 'primary',
+    wording: 'Normalized first-detection time in correctly detected failure episodes',
+  },
+  {
     id: 'emr-retargeting',
     date: '2026-12-02',
     area: 'models',
@@ -700,17 +712,6 @@ export const DEVELOPMENTS: readonly Development[] = [
     ...GEMINI_2_5,
     wording:
       'Gemini Robotics 2.5 is rolling out to our robotics partners. | Compared to previous baselines, Gemini Robotics 2.5 achieves a 30% to 100% higher success rate depending on the type of task | During a real-world proof-of-concept on Mercedes-Benz production lines, our models helped Apptronik’s Apollo 2 humanoid pick and pack automotive parts with a 96% success rate.',
-  },
-  {
-    id: 'gr00t-2-release',
-    date: '2026-11-10',
-    area: 'models',
-    what: "NVIDIA released GR00T 2's tools and 100K hours of training data.",
-    means: 'The framework, simulation and annotation engines and hardware design are out',
-    doesNotMean: 'Open weights today; weights and recipes come in December',
-    ...GR00T_2_POST,
-    wording:
-      'We are releasing not only the model weights and X-Adapt recipes (coming December), but also our agentic framework, simulation engine, annotation engine, hardware design, and even training data (100K hours, that’s ~11 yrs of experience), all available today!',
   },
   {
     id: 'mofcom-2026-58-pause',

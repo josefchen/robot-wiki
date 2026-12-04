@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { JSDOM } from 'jsdom';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -120,7 +120,7 @@ describe('TrialTally', () => {
     expect(container.querySelector('[data-figure-title]')).toHaveTextContent('Small samples can put the weaker policy ahead');
     expect(container.querySelector('[data-readout]')).toHaveTextContent('Both policies passed 9 of 10 trials. The intervals overlap.');
     const table = within(screen.getByRole('table', { name: 'Simulated policy results' }));
-    expect(table.getAllByRole('columnheader').map((cell) => cell.textContent)).toEqual(['True rate in model', '70% (back row)', '85% (front row)']);
+    expect(table.getAllByRole('columnheader').map((cell) => cell.textContent)).toEqual(['Model rate', '70% back row', '85% front row']);
     expect(table.getByRole('row', { name: /Observed rate/ })).toHaveTextContent('Observed rate90%90%');
     expect(table.getAllByRole('cell', { name: '55.5% to 99.7%' })).toHaveLength(2);
     expect(screen.getByTestId('tally-count-10')).toHaveAttribute('aria-pressed', 'true');
@@ -161,12 +161,24 @@ describe('TrialTally', () => {
     expect(button).not.toHaveAttribute('aria-pressed');
   });
 
-  it('shows the number logged before revealing the results of an animated run', () => {
-    const { container } = render(<TrialTally />);
-    fireEvent.click(screen.getByTestId('tally-count-300'));
-    expect(container.querySelector('[data-readout]')).toHaveTextContent('Logged 0 of 300 trials per policy.');
-    expect(screen.getAllByRole('cell', { name: 'Pending' })).toHaveLength(4);
-    expect(screen.queryByRole('cell', { name: '246 of 300' })).toBeNull();
+  it('keeps partial counts until the run settles, including when the reader asks for less motion mid-run', () => {
+    vi.useFakeTimers();
+    let reducedMotion = false;
+    vi.stubGlobal('matchMedia', () => ({ matches: reducedMotion }));
+    try {
+      const { container } = render(<TrialTally />);
+      fireEvent.click(screen.getByTestId('tally-count-300'));
+      expect(container.querySelector('[data-readout]')).toHaveTextContent('Logged 0 of 300 trials per policy.');
+      expect(screen.getAllByRole('cell', { name: 'Pending' })).toHaveLength(4);
+      expect(screen.queryByRole('cell', { name: '246 of 300' })).toBeNull();
+      act(() => vi.advanceTimersByTime(300));
+      expect(container.querySelector('[data-readout]')).toHaveTextContent(/Logged [1-9]\d* of 300/);
+      reducedMotion = true;
+      act(() => vi.advanceTimersByTime(32));
+      expect(screen.getByRole('cell', { name: '246 of 300' })).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('resets from "Adjust more" to run 0 at 10 trials', () => {

@@ -1,11 +1,21 @@
 /**
- * Sources added to the frontier articles in the November 2026 review.
+ * Additional sources for the frontier articles.
  * Same schema and author-field policy as data/citations.ts: every entry was
  * opened and checked against the page it names.
  */
 import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
+  {
+    id: 'wait-failure-prediction-2026',
+    title: 'Introspective Features for Failure Prediction in Vision-Language-Action Models',
+    authors: ['Ziyao Shangguan', 'Ann Song', 'Tesca Fitzgerald'],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2612.06308',
+    url: 'https://arxiv.org/abs/2612.06308',
+    type: 'paper',
+  },
   // reliability-gap and industrial-deployment
   {
     // Dated 2026-09-30; gives no count of robots retired.

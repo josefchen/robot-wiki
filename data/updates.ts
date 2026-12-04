@@ -21,7 +21,8 @@ export type ArticleUpdate = {
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
   { date: '2026-12-04', domain: 'rl-sim2real', slug: 'motion-retargeting', note: 'Explains how a foot crossing can count as zero.' },
-  { date: '2026-12-04', domain: 'data-hardware', slug: 'evaluation-crisis', note: 'Shows how an egg on the rim earned credit.' },
+  { date: '2026-12-04', domain: 'data-hardware', slug: 'evaluation-crisis', note: 'Compares two policies whose confidence intervals overlap.' },
+  { date: '2026-12-04', domain: 'frontier', slug: 'reliability-gap', note: 'Explains which failed runs count when timing a monitor’s alarm.' },
   { date: '2026-12-04', domain: 'data-hardware', slug: 'robot-learning-stack', note: 'Explains why a run records its scorer version.' },
   { date: '2026-11-20', domain: 'data-hardware', slug: 'data-market', note: 'Compares seller fees and a reported robot data sale.' },
   { date: '2026-11-20', domain: 'rl-sim2real', slug: 'motion-retargeting', note: 'New page comparing six motion retargeters, with code licences.' },

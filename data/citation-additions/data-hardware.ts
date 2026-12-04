@@ -7,6 +7,16 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'application-oriented-evaluation-2026',
+    title: 'Application-Oriented Evaluation of Embodied Manipulation: A Capability-Centered Review and Design Guide',
+    authors: ['Yehui Yang', 'Zhongpu Xia', 'Wenrui Hu'],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2612.01333',
+    url: 'https://arxiv.org/abs/2612.01333',
+    type: 'paper',
+  },
+  {
     id: 'newcombe-independent-proportions-1998',
     title: 'Interval estimation for the difference between independent proportions: comparison of eleven methods',
     authors: ['R. G. Newcombe'],

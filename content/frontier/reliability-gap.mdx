@@ -5,7 +5,7 @@ domain: frontier
 slug: reliability-gap
 order: 1
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-04"
 citations:
   - bessemer-robotics-2026
   - pistar06-blog-2025
@@ -25,6 +25,7 @@ citations:
   - rapolicy-2026
   - generalist-gen1-2026
   - fail-detect-2025
+  - wait-failure-prediction-2026
   - sentinel-2024
   - hg-dagger-2019
   - 1x-neo-2026
@@ -108,6 +109,8 @@ On SenseNova's eight real robots, with no robot-specific training, GPT-6 Astra h
 ## Monitors flag failures, and help fixes them
 
 A runtime monitor flags failures as they start. FAIL-Detect learns to predict when a behavior is likely to fail "from successful training data alone" <Cite id="fail-detect-2025" />, and Sentinel's two detectors complement each other to detect 18% more failures than either detector <Cite id="sentinel-2024" />. ASIMOV-Agentic, proposed by DeepMind, verifies if the actions satisfy requirements around payload, reach and safety <Cite id="asimov-agentic-2026" />, and Gemini Robotics ER 2 is DeepMind's safest model in such tests <Cite id="gemini-robotics-2-2026" />.
+
+How early is early enough to help? In LIBERO simulations, Shangguan and colleagues set a monitor to target false alarms on 10% of successful episodes. For the π0.5 policy, the first alarm came an average of 13.1% of the way through the failures it caught <Cite id="wait-failure-prediction-2026" />. Missed failures are outside that average. To choose a monitor for a robot, ask how often it catches a failure and whether the time left is enough to recover.
 
 | Fix | Method |
 | --- | --- |

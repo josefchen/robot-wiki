@@ -124,9 +124,9 @@ function TallyResults({ count, passes, ranges }: Tally) {
       <caption className="sr-only">Simulated policy results</caption>
       <thead>
         <tr>
-          <th scope="col">True rate in model</th>
-          <th scope="col"><NumberText>{percent(WORSE_RATE)}</NumberText> (back row)</th>
-          <th scope="col"><NumberText>{percent(BETTER_RATE)}</NumberText> (front row)</th>
+          <th scope="col">Model rate</th>
+          <th scope="col"><NumberText>{percent(WORSE_RATE)}</NumberText> <span className="tally-row-name">back row</span></th>
+          <th scope="col"><NumberText>{percent(BETTER_RATE)}</NumberText> <span className="tally-row-name">front row</span></th>
         </tr>
       </thead>
       <tbody>
@@ -473,7 +473,7 @@ export function TrialTally({ className }: { className?: string }) {
             rate. The moving cursor marks the observed rate, and the caliper jaws mark its confidence limits.
           </p>
           <p>
-            The jaws use the exact Clopper–Pearson method. Over repeated independent samples of a fixed size,
+            The jaws use the exact Clopper-Pearson method. Over repeated independent samples of a fixed size,
             this procedure covers the true rate at least 95% of the time for each policy. A run with all passes
             still leaves room for failure. Values in the table are rounded to a tenth of a percentage point.
           </p>
