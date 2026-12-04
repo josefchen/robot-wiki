@@ -514,14 +514,15 @@ export function ActionTokenization({
           </IsoFigure>
           <div className="mt-3 font-sans text-sm">
             <div className="text-text-dim">The seven words for {writing ? 'the last complete move' : `moment ${moment}`}, in writing order</div>
-            <ol data-testid="token-stream" className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+            <ol data-testid="token-stream" role="list" className="mt-1 grid w-fit grid-cols-[max-content_max-content] gap-x-4 gap-y-1 sm:flex sm:w-auto sm:flex-wrap">
               {ACTION_DIMS.map((d, i) => (
                 <li
                   key={d.id}
                   data-brand-surface-id="surface:flat"
                   data-selected={i === dim ? '' : undefined}
+                  aria-current={i === dim ? 'true' : undefined}
                   className={cx(
-                    'inline-flex items-baseline gap-1.5',
+                    'col-span-2 grid grid-cols-subgrid items-baseline sm:inline-flex sm:gap-1.5',
                     i === dim && 'underline decoration-1 underline-offset-4',
                   )}
                 >

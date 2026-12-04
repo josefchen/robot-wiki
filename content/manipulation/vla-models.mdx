@@ -9,6 +9,7 @@ lastReviewed: "2026-12-04"
 citations:
   - rt1-2022
   - rt2-2023
+  - diffusion-policy-2023
   - open-x-embodiment-2023
   - octo-2024
   - openvla-2024
@@ -60,11 +61,13 @@ seeAlso:
 
 import { ActionTokenization } from '@/components/interactive/action-tokenization';
 
-A <Term id="vision-language-action-model">vision-language-action (VLA)</Term> model is a robot controller that is trained by adapting a vision-language model, pretrained on web data, to predict actions. Its knowledge of objects, words and space carries over to robots, which have far less data of their own <Cite id="rt2-2023" />.
+A <Term id="vision-language-action-model">vision-language-action (VLA)</Term> model uses what a robot sees and what a person asks to predict an action. One common recipe starts with a model trained on images and text from the web, then uses robot demonstrations to teach it how to move. RT-2 tested whether knowledge learned from the web carried over to new instructions on a real robot <Cite id="rt2-2023" />.
 
 <Image id="gemini-robotics-aloha-dexterous-2025" />
 
-## A VLA writes a move the way it writes a sentence
+<span id="a-vla-writes-a-move-the-way-it-writes-a-sentence" />
+
+## How seven words specify one move
 
 Given the instruction “pick up the apple” and a camera image, a VLA predicts a command for the arm. One way to write it takes seven numbers. Three move the hand through space, three turn it and one opens or closes the gripper. The original OpenVLA encodes each coordinate as a word and learns its scale from the training data. RT-2 also writes a separate word that tells the robot when the task is finished <Cite id="openvla-2024" /> <Cite id="rt2-2023" />.
 
@@ -72,7 +75,7 @@ Given the instruction “pick up the apple” and a camera image, a VLA predicts
 
 Try the first moment and choose **left/right** under **Adjust more**. The command is 0.4143. In this example word 181 starts at 0.4140625, so the command just fits. Decoding that word gives the centre of the slot, about 0.4180. The six other words specify the remaining coordinates at the same moment.
 
-[Behavior cloning](/manipulation/bc-foundations/) and [Diffusion Policy](/manipulation/diffusion-policy/) learn the same loop only from robot demonstration data, instead of incorporating web knowledge (like what an apple is) as VLAs do.
+[Behavior cloning](/manipulation/bc-foundations/) describes how a policy learns from demonstration actions. OpenVLA learns to predict the demonstrator’s next action words <Cite id="openvla-2024" />. [Diffusion Policy](/manipulation/diffusion-policy/) also learns from demonstrations, but generates a sequence of continuous commands by removing noise <Cite id="diffusion-policy-2023" />.
 
 ## RT-1 turned actions into tokens
 
