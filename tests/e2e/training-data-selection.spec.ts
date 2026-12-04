@@ -82,7 +82,7 @@ test.describe('without scripts', () => {
           secondPairHeight: finish.height,
           firstPairHeight: start.height,
           secondBelowFirst: finish.top >= start.bottom,
-          showsRightHalf: paint.backgroundSize === '200% 100%' && paint.backgroundPositionX === '100%' && paint.backgroundImage.includes(original.getAttribute('src')!),
+          showsRightHalf: paint.objectFit === 'cover' && paint.objectPosition === '100% 50%' && secondPair.getAttribute('src') === original.getAttribute('src'),
         };
       });
       expect(geometry.startsAtLeft).toBe(true);

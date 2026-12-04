@@ -53,8 +53,8 @@ type FigureProps = {
    * subject's head sits in the top half, which a centred crop would cut.
    */
   cropFocus?: 'center' | 'top';
-  /** Use when the left and right halves are complete panel groups that can be read in two rows. */
-  pairedPaperPanels?: boolean;
+  /** Text for the right half of a comparison when small screens show the pairs in two rows. */
+  secondPairAlt?: string;
   className?: string;
 };
 
@@ -178,7 +178,7 @@ export function Figure({
   width,
   height,
   cropFocus = 'center',
-  pairedPaperPanels = false,
+  secondPairAlt,
   className,
 }: FigureProps) {
   if (figureKind === 'original-schematic') {
@@ -189,7 +189,7 @@ export function Figure({
   const mark = figureKind === 'official-mark';
   const photo = figureKind === 'photograph';
   const paper = figureKind === 'paper-figure';
-  const pairAspect = paper && pairedPaperPanels && width && height ? `${width / 2} / ${height}` : undefined;
+  const pairAspect = paper && secondPairAlt && width && height ? `${width / 2} / ${height}` : undefined;
   // A multi-panel paper figure at least twice as wide as it is tall takes the
   // full measure, so its panels and labels stay legible; any other paper
   // figure takes the photograph width.
@@ -231,11 +231,17 @@ export function Figure({
         <span data-paper-figure-frame="" className={cx('block w-full', pairAspect && 'overflow-hidden')}>
           {image}
           {pairAspect && (
-            <span
+            <img
               aria-hidden="true"
               data-paper-second-pair=""
-              className="mt-2 block bg-right bg-no-repeat sm:hidden"
-              style={{ aspectRatio: pairAspect, backgroundImage: `url("${src}")`, backgroundSize: '200% 100%' }}
+              src={src}
+              alt={secondPairAlt}
+              width={width && width / 2}
+              height={height}
+              loading="lazy"
+              decoding="async"
+              className="mt-2 block w-full object-cover object-right sm:hidden"
+              style={{ aspectRatio: pairAspect }}
             />
           )}
         </span>

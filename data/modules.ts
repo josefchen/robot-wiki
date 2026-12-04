@@ -74,7 +74,7 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
   'rl-sim2real': {
     name: 'RL, Sim-to-Real & Locomotion',
     description:
-      'In reinforcement learning (RL), rewards guide trial and error.',
+      'Reinforcement learning (RL) is trial and error guided by rewards.',
     fact: {
       article: 'rl-sim2real/why-rl-locomotion',
       text: 'On one GPU, a simulated ANYmal quadruped learned flat-ground walking in under four minutes',

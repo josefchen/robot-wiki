@@ -206,6 +206,8 @@ export const imageSchema = z
       .refine((v) => !/[—–]/.test(v), {
         message: 'alt text carries no em or en dashes',
       }),
+    /** For four-panel comparisons, describe the right pair when it wraps to a second row. */
+    secondPairAlt: z.string().min(15).optional(),
     /** What the reader is looking at and why it matters. */
     caption: z.string().min(1),
     /** The lab, company, publication, or archive the asset came from. */
