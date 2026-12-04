@@ -664,22 +664,35 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /how-robots-work/#path	path	Step 3	So the motion looks natural	Not quite. Stepping straight at the goal just runs into the shelf again. Random points pull branches into every open gap, so one finds the way round without a map.
 /how-robots-work/#path	path	Step 4	open	When a branch reaches the goal, follow it back to the start. Then cut every corner where a straight shortcut is safe.
 /how-robots-work/#path	path	Step 5	open	Drag the shelf to regrow the rapidly-exploring random tree. In a separate seven-joint benchmark, VAMP took a median of 40 millionths of a second.
-/how-robots-work/#grip	grip	Step 1	open	Two fingers pinch a block straight across and lift it. It holds.
-/how-robots-work/#grip	grip	Step 2	open	A fingertip can push straight in or at a slant. Friction sets the steepest angle before sliding begins. Lifting the weight also takes enough squeeze.
-/how-robots-work/#grip	grip	Step 3	open	Now it grabs the block with a tilted grip and lifts. The fingers squeeze along the line between them.
-/how-robots-work/#grip	grip	Step 3	Tilt	0 to 40
-/how-robots-work/#grip	grip	Step 3	It comes up	Not quite. It slips. The line between the fingertips leans 30°, but each plastic cone allows only 17°, so the fingers slide. Drag the gripper back toward straight until it holds.
-/how-robots-work/#grip	grip	Step 3	It slips out	Right. It slips. The line between the fingertips leans 30°, but each plastic cone allows only 17°, so the fingers slide. Drag the gripper back toward straight until it holds.
-/how-robots-work/#grip	grip	Step 4	open	A slippery block narrows the cones. At this tilt, rubber holds, while plastic and ice slip.
-/how-robots-work/#grip	grip	Step 4	Rubber	The line between the fingertips leans 30°; each rubber cone allows up to 6°. Both are measured from straight across.Each cone allows: rubber 45°, plastic 17°, ice 6°.
-/how-robots-work/#grip	grip	Step 4	Plastic	The line between the fingertips leans 30°; each rubber cone allows up to 6°. Both are measured from straight across.Each cone allows: rubber 45°, plastic 17°, ice 6°.
-/how-robots-work/#grip	grip	Step 4	Ice	The line between the fingertips leans 46°; each plastic cone allows up to 45°. Both are measured from straight across.Each cone allows: rubber 45°, plastic 17°, ice 6°.
-/how-robots-work/#grip	grip	Step 4	Tilt	0 to 40
-/how-robots-work/#grip	grip	Step 5	open	Robots place their fingers so the squeeze line sits well inside both cones. Each cone is called a friction cone.
-/how-robots-work/#grip	grip	Step 5	Rubber	The line between the fingertips leans 46°; each plastic cone allows up to 17°. Both are measured from straight across.In a 2026 study of 1,599 robot-hand grasps, 53% of the grasps that should hold would fail on surfaces at the slippery end of what is realistic.
-/how-robots-work/#grip	grip	Step 5	Plastic	The line between the fingertips leans 46°; each plastic cone allows up to 17°. Both are measured from straight across.In a 2026 study of 1,599 robot-hand grasps, 53% of the grasps that should hold would fail on surfaces at the slippery end of what is realistic.
-/how-robots-work/#grip	grip	Step 5	Ice	The line between the fingertips leans 46°; each plastic cone allows up to 17°. Both are measured from straight across.In a 2026 study of 1,599 robot-hand grasps, 53% of the grasps that should hold would fail on surfaces at the slippery end of what is realistic.
-/how-robots-work/#grip	grip	Step 5	Tilt	0 to 40
+/how-robots-work/#grip	grip	Step 1	open	The block weighs two newtons. Each plastic pad presses inward with five newtons. Level fingers each carry half the weight.
+/how-robots-work/#grip	grip	Step 2	open	The blue cone shows the directions a finger can push without sliding. More friction widens the cone. More squeeze lets the finger push harder.
+/how-robots-work/#grip	grip	Step 3	open	Tilt the gripper and one finger touches lower. Its upward friction must now carry extra load to keep the block from turning.
+/how-robots-work/#grip	grip	Step 3	It comes up	Not quite. It slips. The line between the contacts leans 30° from horizontal, ou Slips. The lower finger needs 3.89 N of upward friction. Each can supply 1.50 N. The contact line is outside the cones (30.0° from horizontal, cone limit 16.7°).
+/how-robots-work/#grip	grip	Step 3	It slips out	Right. It slips. The line between the contacts leans 30° from horizontal, outsid Slips. The lower finger needs 3.89 N of upward friction. Each can supply 1.50 N. The contact line is outside the cones (30.0° from horizontal, cone limit 16.7°).
+/how-robots-work/#grip	grip	Step 3	Tilt −40° with 10 N per finger	Slips. The lower finger needs 11.40 N of upward friction. Each can supply 3.00 N. The contact line is outside the cones (46.1° from horizontal, cone limit 16.7°).
+/how-robots-work/#grip	grip	Step 3	Tilt +40° with 0 N per finger	Slips. Each finger needs 1.00 N of upward friction. Each can supply 0.00 N. The contact line is outside the cones (46.1° from horizontal, cone limit 16.7°).
+/how-robots-work/#grip	grip	Step 4	open	Keep the 25° tilt and 5 N squeeze. Which surfaces can lift the 2 N block? Try ice, plastic and rubber.
+/how-robots-work/#grip	grip	Step 4	Rubber at 25° and 5 N per finger	Holds. The lower finger needs 3.89 N of upward friction. Each can supply 5.00 N. The contact line is inside the cones (30.0° from horizontal, cone limit 45.0°).
+/how-robots-work/#grip	grip	Step 4	Plastic at 25° and 5 N per finger	Slips. The lower finger needs 3.89 N of upward friction. Each can supply 1.50 N. The contact line is outside the cones (30.0° from horizontal, cone limit 16.7°).
+/how-robots-work/#grip	grip	Step 4	Ice at 25° and 5 N per finger	Slips. The lower finger needs 3.89 N of upward friction. Each can supply 0.50 N. The contact line is outside the cones (30.0° from horizontal, cone limit 5.7°).
+/how-robots-work/#grip	grip	Step 4	Reselect Ice, wait for camera to settle	Slips. The lower finger needs 3.89 N of upward friction. Each can supply 0.50 N. The contact line is outside the cones (30.0° from horizontal, cone limit 5.7°).
+/how-robots-work/#grip	grip	Step 4	Tilt −40° with 0 N per finger	Slips. Each finger needs 1.00 N of upward friction. Each can supply 0.00 N. The contact line is outside the cones (46.1° from horizontal, cone limit 5.7°).
+/how-robots-work/#grip	grip	Step 4	Tilt +40° with 10 N per finger	Slips. The lower finger needs 11.40 N of upward friction. Each can supply 1.00 N. The contact line is outside the cones (46.1° from horizontal, cone limit 5.7°).
+/how-robots-work/#grip	grip	Step 5	open	Can the 2 N block slip with the contact line inside both friction cones? Try a 12° tilt on plastic at 5 N per finger.
+/how-robots-work/#grip	grip	Step 5	Rubber at 0° and 5 N per finger	Holds. Each finger needs 1.00 N of upward friction. Each can supply 5.00 N. The contact line is inside the cones (0.0° from horizontal, cone limit 45.0°).
+/how-robots-work/#grip	grip	Step 5	Plastic at 0° and 5 N per finger	Holds. Each finger needs 1.00 N of upward friction. Each can supply 1.50 N. The contact line is inside the cones (0.0° from horizontal, cone limit 16.7°).
+/how-robots-work/#grip	grip	Step 5	Ice at 0° and 5 N per finger	Slips. Each finger needs 1.00 N of upward friction. Each can supply 0.50 N. The contact line is inside the cones (0.0° from horizontal, cone limit 5.7°).
+/how-robots-work/#grip	grip	Step 5	Squeeze 3 N, level plastic	Slips. Each finger needs 1.00 N of upward friction. Each can supply 0.90 N. The contact line is inside the cones (0.0° from horizontal, cone limit 16.7°).
+/how-robots-work/#grip	grip	Step 5	Squeeze 4 N, level plastic	Holds. Each finger needs 1.00 N of upward friction. Each can supply 1.20 N. The contact line is inside the cones (0.0° from horizontal, cone limit 16.7°).
+/how-robots-work/#grip	grip	Step 5	Tilt −12°, plastic at 5 N	Slips. The lower finger needs 2.32 N of upward friction. Each can supply 1.50 N. The contact line is inside the cones (14.8° from horizontal, cone limit 16.7°).
+/how-robots-work/#grip	grip	Step 5	Tilt +12°, plastic at 5 N	Slips. The lower finger needs 2.32 N of upward friction. Each can supply 1.50 N. The contact line is inside the cones (14.8° from horizontal, cone limit 16.7°).
+/how-robots-work/#grip	grip	Step 5	Lowest tilt, −40°	Slips. The lower finger needs 6.20 N of upward friction. Each can supply 1.50 N. The contact line is outside the cones (46.1° from horizontal, cone limit 16.7°).
+/how-robots-work/#grip	grip	Step 5	Highest tilt, +40°	Slips. The lower finger needs 6.20 N of upward friction. Each can supply 1.50 N. The contact line is outside the cones (46.1° from horizontal, cone limit 16.7°).
+/how-robots-work/#grip	grip	Step 5	Squeeze 0 N at +40°	Slips. Each finger needs 1.00 N of upward friction. Each can supply 0.00 N. The contact line is outside the cones (46.1° from horizontal, cone limit 16.7°).
+/how-robots-work/#grip	grip	Step 5	Squeeze 10 N at +40°	Slips. The lower finger needs 11.40 N of upward friction. Each can supply 3.00 N. The contact line is outside the cones (46.1° from horizontal, cone limit 16.7°).
+/how-robots-work/#grip	grip	Step 5	Squeeze 10 N on level ice	At limit. Each finger needs 1.00 N of upward friction. Each can supply 1.00 N. No friction to spare. The contact line is inside the cones (0.0° from horizontal, cone limit 5.7°).
+/how-robots-work/#grip	grip	Step 5	Touch drag right to -19°	Slips. The lower finger needs 3.13 N of upward friction. Each can supply 1.50 N. The contact line is outside the cones (23.1° from horizontal, cone limit 16.7°).
+/how-robots-work/#grip	grip	Step 5	Touch drag left to 19°	Slips. The lower finger needs 3.13 N of upward friction. Each can supply 1.50 N. The contact line is outside the cones (23.1° from horizontal, cone limit 16.7°).
 /how-robots-work/#mug	mug	Step 1	open	A depth camera also measures how far away each point is. Each point becomes a dot, but only on the side it sees.
 /how-robots-work/#mug	mug	Step 1	Dots	3,625 dots, one for each point the camera measured on the mug. The faint shape is the real mug.
 /how-robots-work/#mug	mug	Step 1	Cubes	485 cubes, each 1 centimeter across, full or empty.
