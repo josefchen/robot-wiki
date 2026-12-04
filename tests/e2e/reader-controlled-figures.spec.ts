@@ -91,6 +91,7 @@ test('switching to reduced motion stops a queue replay already in progress', asy
 });
 
 test('each displayed action command predicts its word, decoded centre and signed change', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
   await page.goto('/manipulation/vla-models/');
   const figure = page.locator('[data-figure-frame="action-tokenization"]');
   const moment = figure.getByRole('slider');
@@ -99,6 +100,9 @@ test('each displayed action command predicts its word, decoded centre and signed
   await figure.locator('[data-figure-fold="method"] > summary').press('Enter');
   const data = figure.locator('[data-chart-form="state"]');
   await expect(data.locator('dl')).toBeVisible();
+  const sample = figure.getByRole('table', { name: 'Sampled commands for the selected motion' });
+  await expect(sample.getByRole('rowheader', { name: '8 (selected)' })).toBeVisible();
+  expect(await sample.locator('..').evaluate(region => region.scrollWidth - region.clientWidth)).toBeLessThanOrEqual(1);
   const motions = figure.getByRole('group', { name: 'Action dimension' }).getByRole('button');
   await expect(motions).toHaveCount(7);
   for (const motion of await motions.all()) {

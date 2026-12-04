@@ -197,8 +197,8 @@ export function ActionTokenization({
   // the playhead row moves with the scrubber.
   const sampleTicks = [...new Set([0, 3, 6, 9, 12, CHUNK_STEPS - 1, step])].sort((a, b) => a - b);
   const sampleRows = sampleTicks.map((t) => ({
-    label: String(t + 1),
-    values: [chunk[dim][t].toFixed(4), String(binIndex(chunk[dim][t])), t === step ? 'yes' : 'no'],
+    label: t === step ? `${t + 1} (selected)` : String(t + 1),
+    values: [chunk[dim][t].toFixed(4), String(binIndex(chunk[dim][t]))],
   }));
 
   const descriptionText = `The synthetic action sequence has ${CHUNK_STEPS} moments. The ${gloss} command starts at ${chunk[dim][0].toFixed(4)} and ends at ${chunk[dim][CHUNK_STEPS - 1].toFixed(4)}. At moment ${moment}, the slider on the ${gloss} rack sits in notch ${bin} for command ${command}. The setter visits the seven racks in order to write one complete move.`;
@@ -557,7 +557,6 @@ export function ActionTokenization({
             columns={[
               { header: 'command', numeric: true },
               { header: 'word', numeric: true },
-              { header: 'selected', numeric: false },
             ]}
             rows={sampleRows}
             description={descriptionText}
