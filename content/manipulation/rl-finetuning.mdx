@@ -7,6 +7,7 @@ order: 9
 status: published
 lastReviewed: "2026-12-04"
 citations:
+  - loopengine-2026
   - dagger-2011
   - dppo-2024
   - conrft-2025
@@ -93,6 +94,14 @@ RL rewards each episode with some metric of performance, often a success detecto
 <AdvantageScrubber className="my-6" />
 
 To test whether the grip caused the failed lock on a real machine, try a straight grip and repeat the same insertion. The Recap authors give the earlier grasp as one possible explanation for the trouble seating the handle. Their value model counts steps toward completion and penalizes failed attempts <Cite id="pistar06-blog-2025" /> <Cite id="pistar06-2025" />.
+
+## What can a failed attempt teach?
+
+Imagine the arm misses a nesting doll. From the same starting layout, two of its three other attempts succeeded. In the first round of LoopEngine, those other outcomes give a reference of two thirds. The failed attempt scores zero, so its actions get a relative weight of **minus two thirds**. Every decision in that attempt gets the same signal. The comparison says the run fared poorly. To locate a bad grasp you still need a recording or a test that changes the grasp <Cite id="loopengine-2026" />. [How the reference is calculated](https://arxiv.org/html/2612.06147v1#S3.SS2)
+
+Bofang Jia and colleagues first trained the policy to imitate its own successful runs, then updated it using the comparisons. From the second round onward they also included the previous round’s outcomes for the same start in the reference. In RoboTwin simulation, π0.5 averaged 83.65% before further training, 85.57% after imitating successes alone and 89.34% with LoopEngine. All three numbers average 50 tasks across clean and randomised scenes <Cite id="loopengine-2026" />. [Simulated comparison](https://arxiv.org/html/2612.06147v1#S4.T2)
+
+On a physical PiPER arm, a π0.5 policy trained specifically to nest dolls finished **4 of 20** attempts at unfamiliar placements before LoopEngine and **13 of 20** afterward. Success required all dolls inside the largest one. A Long-WAM policy trained across four tasks finished **0 of 20** nesting trials at those placements both times. The hardware comparison measures the whole training procedure. The success-only comparison above took place in simulation <Cite id="loopengine-2026" />. [Physical trial results](https://arxiv.org/html/2612.06147v1#A4.T11) · [Task finish rules](https://arxiv.org/html/2612.06147v1#A4.T9)
 
 ## Diffusion and flow policies hide their probabilities
 

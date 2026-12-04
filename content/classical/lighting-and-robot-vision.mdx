@@ -1,0 +1,103 @@
+---
+title: "Robot Vision Under Changing Light"
+description: "Compare room light, camera readings and completed picks. Use real robot trials to test what happens when the same task moves from dim light into a spotlight."
+domain: classical
+slug: lighting-and-robot-vision
+order: 11
+status: published
+lastReviewed: "2026-12-04"
+citations:
+  - so101-illuminance-2026
+  - so101-lighting-data-2026
+  - act-aloha-2023
+  - diffusion-policy-2023
+  - smolvla-2025
+  - pi05-2025
+  - so101-demo-scaling-2026
+  - lumibench-2026
+  - fast-wam-2026
+  - robotwin-2-2025
+  - lira-bench-2026
+  - colosseum-2024
+  - libero-plus-2025
+  - wam-robustness-2026
+  - openvla-oft-2025
+  - lingbot-va-2026
+  - simpler-2024
+  - cleargrasp-2020
+  - dreds-2022
+  - sevo-illumination-2026
+  - tobin-2017
+  - robolight-2026
+  - roboexpand-2026
+  - droid-2024
+  - bridgedata-v2-2023
+  - stochastic-challenges-2026
+  - roboarena-2025
+  - tri-lbm-2025
+  - application-oriented-evaluation-2026
+  - henderson-rl-matters-2018
+seeAlso:
+  - "classical/perception"
+  - "frontier/generalization"
+  - "rl-sim2real/choosing-robot-training-data"
+---
+
+An arm has 30 seconds to put the green ball in a basket and leave two red balls alone. Turn down the room lights. Will the camera see a much darker ball? Will the arm miss? A light meter, a saved camera frame and a finished pick each answer a different part of that question <Cite id="so101-illuminance-2026" />.
+
+## What did the cameras record?
+
+Simon Cowling ran the same ten ball placements under normal and low light on a physical SO-101 arm. Workspace illuminance, the light falling on a surface, averaged **519 lux and 45 lux**. Look first at the front view. Then find the bright patch beside the green ball in the wrist view <Cite id="so101-illuminance-2026" />.
+
+<Image id="so101-room-light" />
+
+[Open the full photograph, including the training cameras](/images/so101-room-light.jpg)
+
+Average image brightness on the front camera fell from **161.3 to 155.9** on a scale from 0 to 255, about 3%. The wrist view fell from **161.6 to 130.4**, about 19%. These are averages over the 40 original runs under each condition. The photographs above show one starting placement. Both cameras had automatic exposure and white balance enabled when their settings were read after the trials. Exposure compensation is a plausible explanation. A repeat with exposure locked would test it <Cite id="so101-illuminance-2026" /> <Cite id="so101-lighting-data-2026" />. [Camera settings and pixel measurements](https://arxiv.org/html/2611.13810v1#S3.T3)
+
+Four policies trained on the same 50 demonstrations. ACT learned sequences of actions, Diffusion Policy generated actions by denoising, and SmolVLA and π0.5 started from pretrained models <Cite id="act-aloha-2023" /> <Cite id="diffusion-policy-2023" /> <Cite id="smolvla-2025" /> <Cite id="pi05-2025" />. Cowling had previously tested how performance changes with the number of demonstrations on this arm. Here he held the demonstration count fixed and changed the lighting <Cite id="so101-demo-scaling-2026" />.
+
+Across those policies, the green ball reached the basket **20 times in 40** under normal light and **19 in 40** under low light. The paper’s 95% interval for the change ran from a loss of 23 percentage points to a gain of 19. The two sessions ran on consecutive days, and switching off the artificial light also changed its colour and direction. The public score sheet includes a further ten low-light trials accidentally repeated for Diffusion Policy. Keep that block separate to recover the two original totals <Cite id="so101-illuminance-2026" /> <Cite id="so101-lighting-data-2026" />. [Trial records](https://huggingface.co/datasets/fysical/so101-lighting-autoexposure/blob/4ebf1fff8210c68a960ec6273f274d5eaf1fd0ad/s2_smoke_lighting_scored_v2.csv)
+
+## What did the spotlight change?
+
+In LumiBench, Yiman Pang and colleagues fixed the camera poses and disabled automatic exposure and white balance on a physical ARX X5. They tried the same task under the room’s usual lighting, moderate dimming and a steady, localised spotlight. Each cell below counts finishes by π0.5 in 16 attempts. The researchers used a separately trained checkpoint for each task <Cite id="lumibench-2026" />. [Physical trials](https://arxiv.org/html/2612.01180v1#S4.T3)
+
+| Task | Usual light | Dim | Spotlight |
+| --- | ---: | ---: | ---: |
+| Adjust bottle | 16/16 | 14/16 | 1/16 |
+| Strike block | 14/16 | 1/16 | 0/16 |
+| Stack cube | 10/16 | 8/16 | 0/16 |
+
+Dimming cost the bottle task two finishes and the hammer task thirteen. A different policy, FastWAM, stacked the cube **0/16** times even under the usual lighting. A second zero under the spotlight leaves no room to measure a further loss for that policy on that task <Cite id="lumibench-2026" /> <Cite id="fast-wam-2026" />.
+
+The team also switched the spotlight on and off. π0.5 finished the bottle task 4/16 times with the blinking lamp. Under the steady spotlight it had already fallen to 1/16 <Cite id="lumibench-2026" />.
+
+<SelfCheck
+  prompt="What test would help you measure the effect of blinking itself?"
+  options={[
+    { value: 'global', label: 'Compare an evenly lit room with a blinking spotlight', why: 'The light would change both its timing and where it falls. A failure could follow either change.' },
+    { value: 'same-beam', label: 'Keep the beam in place and change only its timing', why: 'Match the mean light at the target and the starting poses. Choose a steady-light setting where the arm still succeeds often enough to measure a loss.', anchorHref: '#what-did-the-spotlight-change', anchorLabel: 'Recheck the steady-light results' },
+    { value: 'another-task', label: 'Compare the steady bottle trial with a blinking cube trial', why: 'The task and its starting success rate would also change. A dim room already affected the bottle and hammer differently.' }
+  ]}
+  answer="same-beam"
+  takeaway="A steady-light baseline near zero leaves little room to detect another failure."
+/>
+
+## Did the simulator predict the size of the loss?
+
+LumiBench also ran five policies on ten RoboTwin tasks, with 100 episodes per policy, task and light setting. Under a moderate spotlight, π0.5’s bottle success fell **62 percentage points in simulation and about 94 on the physical arm**. All four matched policy and task pairs lost ground under the spotlight in both settings. The simulated and physical lamp strengths were matched qualitatively. The simulated blinking condition varied the light across the whole scene, while the physical lamp lit one spot <Cite id="lumibench-2026" /> <Cite id="robotwin-2-2025" />. [Matched comparisons](https://arxiv.org/html/2612.01180v1#S4.T4)
+
+Another December study, LiRA-Bench, cast shadows from different directions while a physical PiPER arm closed a laptop. The original lighting gave 22 finishes in 30 attempts. The two changed conditions gave 17 and 11. In a separate *simulated* spoon task, π0.5 lost 8.3 points averaged across global colour and brightness changes, and 66.7 points under hard shadows. A single lighting average would hide which condition to repeat on hardware <Cite id="lira-bench-2026" />. [Laptop trials](https://arxiv.org/html/2612.02179v1#S4.T3) · [Simulated spoon](https://arxiv.org/html/2612.02179v1#S4.T2)
+
+THE COLOSSEUM and LIBERO-Plus let researchers change parts of a test scene separately. A comparison of world-action models and vision-language-action models likewise breaks down performance by perturbation. In LumiBench, OpenVLA-OFT finished 46.7% of trials in usual light and 43.7% under simulated global blinking. LingBot-VA went from 48.7% to 13.5% on the same ten-task average. Those rows describe two particular trained policies. SIMPLER gives a way to test whether a simulated comparison preserves the ordering measured on hardware <Cite id="colosseum-2024" /> <Cite id="libero-plus-2025" /> <Cite id="wam-robustness-2026" /> <Cite id="lumibench-2026" /> <Cite id="openvla-oft-2025" /> <Cite id="lingbot-va-2026" /> <Cite id="simpler-2024" />.
+
+## Set up a second test
+
+Choose a failure you could recognise in a recording. If the target is a clear bottle, a reflection can obscure the edge and a depth camera can miss its surface. ClearGrasp estimates that missing geometry. DREDS tests depth restoration on specular and transparent objects. SEVO tried another intervention on physical bottle picks by lighting the scene and giving the policy a segmentation overlay. Changing the camera input changes what a new trial can establish <Cite id="cleargrasp-2020" /> <Cite id="dreds-2022" /> <Cite id="sevo-illumination-2026" />. [How depth sensors see different surfaces](/classical/perception/#every-depth-sensor-fails-on-some-surface)
+
+To train on a wider range of light, Tobin and colleagues varied illumination, textures and camera pose in simulation. RoboLight recorded scenes with eight programmable lights, then combined high-dynamic-range images to synthesise additional lighting conditions. RoboExpand generated views for a physical cup handover. In red light the policy trained on generated views finished 5/10 against 1/10 for the policy trained on default-scene real data. The two training sets also differed in which lighting conditions they covered <Cite id="tobin-2017" /> <Cite id="robolight-2026" /> <Cite id="roboexpand-2026" />. [Inspect the cup results by condition](/rl-sim2real/choosing-robot-training-data/#did-training-cover-the-new-lighting)
+
+For a test on your own workbench, mark the object and camera positions. Save frames from each camera, record exposure and white balance during the run, and alternate lighting conditions. Broader collections such as DROID and BridgeData V2 sample different settings. To isolate a lamp’s effect, return to the same starting arrangement. Physical benchmarks using sampled scenes, paired trials and blinded comparisons give practical ways to choose and repeat those starts <Cite id="droid-2024" /> <Cite id="bridgedata-v2-2023" /> <Cite id="stochastic-challenges-2026" /> <Cite id="roboarena-2025" /> <Cite id="tri-lbm-2025" />.
+
+Keep the number of finishes for each condition alongside the pictures. If hard shadows occur every afternoon where the robot works, their share of the test matters. Weighting different scene conditions can reverse a policy ranking. Repeating the test with an independently trained policy measures another source of variation <Cite id="application-oriented-evaluation-2026" /> <Cite id="henderson-rl-matters-2018" />.

@@ -552,6 +552,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'Find hidden cherries and measure what their removal disturbs.',
   ],
   [
+    'classical',
+    'lighting-and-robot-vision',
+    'Robot Vision Under Changing Light',
+    'Compare the room light, recorded images and finished robot tasks.',
+  ],
+  [
     'frontier',
     'reliability-gap',
     'The Reliability Gap',
@@ -680,6 +686,7 @@ const PUBLISHED = new Set([
   'classical/calibration',
   'classical/ros2-for-ml-engineers',
   'classical/active-perception-in-clutter',
+  'classical/lighting-and-robot-vision',
   'frontier/reliability-gap',
   'frontier/dexterity',
   'frontier/generalization',

@@ -7,6 +7,17 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'simscale-2026',
+    title: 'SimScale: Agentic Simulation Data Scaling for Sim-to-Real Policy Learning',
+    authors: [
+      'Tianyuan Dai', 'Kevin Lin', 'Yunfan Jiang', 'Minghuan Liu',
+      'Junhong Xu', 'Justin Tran', 'Benjamin Nguyen', 'Yingrui Huang',
+      'Linxi "Jim" Fan', 'Ajay Mandlekar', 'Yuke Zhu',
+    ],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2611.41502',
+    url: 'https://arxiv.org/abs/2611.41502', type: 'paper',
+  },
+  {
     id: 'roboexpand-2026',
     title: 'RoboExpand: A Real2Sim2Real Data Engine with Agentic Reconstruction and Multi-View Video Generation',
     authors: ['Yifan Luo', 'Xin Wu', 'Xiancong Ren', 'Chenhui Deng', 'Huimin Ma', 'Jianxin Sun', 'Yifan Sun', 'Qinfan Zhang', 'Han Dong', 'Jin Xu', 'Zhiheng Liu', 'Chen Sun', 'Yong Dai', 'Bing Su', 'Xiaozhu Ju'],

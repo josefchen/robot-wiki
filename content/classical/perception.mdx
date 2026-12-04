@@ -7,6 +7,7 @@ order: 6
 status: published
 lastReviewed: "2026-12-04"
 citations:
+  - so101-illuminance-2026
   - zhang-2000-calibration
   - tsai-lenz-1989
   - keselman-2017-realsense
@@ -92,6 +93,8 @@ Perception for manipulation turns camera and depth data into object poses in the
 <PerceptionErrorBudget className="my-6" />
 
 Keep the camera tilt at 0.5°. Tripling the distance from 0.50 to 1.50 m triples the sideways miss from about 4.4 to 13.1 mm. This measures the effect of the tilt alone. The budget also includes depth and object pose. One reported assembly task had just 0.5 mm of contact clearance <Cite id="play2perfect-2026" />.
+
+Room light and recorded brightness can change by very different amounts. In a green-ball picking test, the workspace light fell from 519 to 45 lux. The wrist-camera image dimmed about 19%, and the front-camera image only about 3% <Cite id="so101-illuminance-2026" />. [Compare the two camera views](/classical/lighting-and-robot-vision/#what-did-the-cameras-record)
 
 ## Calibration fixes what a pixel means
 

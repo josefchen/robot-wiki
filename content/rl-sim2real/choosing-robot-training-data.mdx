@@ -7,6 +7,7 @@ order: 11
 status: published
 lastReviewed: "2026-12-04"
 citations:
+  - lumibench-2026
   - cast-curation-2026
   - roboexpand-2026
   - diffusion-policy-2023
@@ -118,6 +119,8 @@ The authors also changed what two Astribot tasks looked like. One policy had tra
 | Place a lemon in clutter | 0/10 | 7/10 |
 
 Across the five conditions, the synthetic-trained policy finished nine more handovers. All nine extra finishes came under changes of lighting. This comparison changed both the image source and the appearances in training. A real-data policy trained under the same lights would let a reader test which part mattered. [All five physical conditions](https://arxiv.org/html/2611.36418v3#S4.T5)
+
+In a separate physical test a spotlight cut π0.5’s bottle adjustments from 16/16 to 1/16. Before adding red-light examples to a training set, check whether changing the colour, the direction of the light or the camera exposure reproduces the failure <Cite id="lumibench-2026" />. [Compare the spotlight with a dim room](/classical/lighting-and-robot-vision/#what-did-the-spotlight-change)
 
 ## Find the behavior your data misses
 

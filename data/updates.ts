@@ -20,6 +20,8 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-04', domain: 'classical', slug: 'lighting-and-robot-vision', note: 'Compares what two cameras saw when the room dimmed.' },
+  { date: '2026-12-04', domain: 'manipulation', slug: 'rl-finetuning', note: 'Works out what a failed doll pickup can teach.' },
   { date: '2026-12-04', domain: 'classical', slug: 'active-perception-in-clutter', note: 'Follows a hidden can and measures what moved around it.' },
   { date: '2026-12-04', domain: 'classical', slug: 'perception', note: 'Compares the same camera tilt at two distances.' },
   { date: '2026-12-04', domain: 'data-hardware', slug: 'teleop-rigs', note: 'Counts which robots got help from a shared operator.' },

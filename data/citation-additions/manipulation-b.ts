@@ -6,6 +6,19 @@
 import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
+  {
+    id: 'loopengine-2026',
+    title: 'LoopEngine: Recursive Self-Improvement of Generalist Robot Policies from Deployment Rollouts',
+    authors: [
+      'Bofang Jia', 'Runxu He', 'Xinyang Song', 'Fengyin Ke',
+      'Jingbo Gao', 'Qi Zhang', 'Wei Xiao', 'Zhenyu Wu',
+      'Haichao Liu', 'Haoqian Wang', 'Shizhe Zhang', 'Jingsong Liang',
+      'Yingqi Zheng', 'Peizhi Tang', 'Minghui Lin', 'Yuquan Xue',
+      'Xiaofeng Wang', 'Zheng Zhu', 'Wanhua Li', 'Ziwei Wang',
+    ],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.06147',
+    url: 'https://arxiv.org/abs/2612.06147', type: 'paper',
+  },
   // rl-finetuning also cites gr00t-2-2026, registered in world-models.ts (project page re-read 2026-11-12).
   // rl-finetuning, 2026-11-12. arXiv Atom API read 2026-11-12 (v1 2 Nov 2026).
   {

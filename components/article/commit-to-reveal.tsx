@@ -1,6 +1,7 @@
 'use client';
 
-import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useHydrated } from '@/components/ui/use-hydrated';
 import { cx } from '@/lib/utils';
 
 /**
@@ -90,6 +91,15 @@ function ChoiceEvidence({ option }: { option: CommitOption }) {
   );
 }
 
+function ChoiceReason({ option, answer }: { option: CommitOption; answer: string }) {
+  return (
+    <>
+      <strong>{option.value === answer ? 'Why this fits. ' : 'What this misses. '}</strong>
+      {option.why}
+    </>
+  );
+}
+
 /** Props shared by every commit-to-reveal surface. */
 export interface CommitToRevealProps {
   /** Kicker above the prompt, sentence case, names the affordance. */
@@ -142,9 +152,10 @@ export function CommitToReveal({
   const groupName = `${uid}-choice`;
   const [chosen, setChosen] = useState<string | null>(null);
   const picked = options.find((option) => option.value === chosen);
+  const hydrated = useHydrated();
 
-  // The served radios work before script arrives, and hydration keeps a
-  // pick made on them without firing onChange. Adopt it for the feedback.
+  // CSS shows the selected reason before script arrives. Adopt that same
+  // native choice when handing feedback over to the live region.
   const fieldsetRef = useRef<HTMLFieldSetElement>(null);
   useLayoutEffect(() => {
     const picked = fieldsetRef.current?.querySelector<HTMLInputElement>('input[type="radio"]:checked');
@@ -173,32 +184,40 @@ export function CommitToReveal({
         <legend id={`${uid}-prompt`} className="font-display text-[16px] font-semibold leading-snug">
           {prompt}
         </legend>
-        <div className="mt-4 grid gap-1">
+        <div className="mt-4 flex flex-col gap-1">
           {options.map((option) => (
-            <label
-              key={option.value}
-              data-chosen={chosen === option.value ? 'true' : undefined}
-              className="flex min-h-11 cursor-pointer items-start gap-2.5 py-2 text-[16px] hover:text-text-dim has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink"
-            >
-              <input
-                type="radio"
-                name={groupName}
-                value={option.value}
-                checked={chosen === option.value}
-                onChange={() => setChosen(option.value)}
-                data-brand-control-id="control:selection"
-                className="mt-[5px] accent-ink"
-              />
-              <span>{option.label}</span>
-            </label>
+            <Fragment key={option.value}>
+              <label
+                data-chosen={chosen === option.value ? 'true' : undefined}
+                className="flex min-h-11 cursor-pointer items-start gap-2.5 py-2 text-[16px] hover:text-text-dim has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink"
+              >
+                <input
+                  type="radio"
+                  name={groupName}
+                  value={option.value}
+                  checked={chosen === option.value}
+                  onChange={() => setChosen(option.value)}
+                  data-brand-control-id="control:selection"
+                  className="mt-[5px] accent-ink"
+                />
+                <span>{option.label}</span>
+              </label>
+              {!hydrated && (
+                <p
+                  data-native-choice-feedback={option.value}
+                  className="order-last mt-2 hidden max-w-prose text-[16px] leading-relaxed [label:has(input:checked)+&]:block"
+                >
+                  <ChoiceReason option={option} answer={answer} />
+                </p>
+              )}
+            </Fragment>
           ))}
         </div>
       </fieldset>
       <div role="status" aria-atomic="true" data-choice-feedback="">
         {picked ? (
           <div className="mt-3 max-w-prose text-[16px] leading-relaxed">
-            <strong>{picked.value === answer ? 'Why this fits. ' : 'What this misses. '}</strong>
-            {picked.why}
+            <ChoiceReason option={picked} answer={answer} />
           </div>
         ) : null}
       </div>

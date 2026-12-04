@@ -7,6 +7,7 @@ order: 10
 status: published
 lastReviewed: "2026-12-04"
 citations:
+  - simscale-2026
   - crosswam-2026
   - sagevla-a2-2026
   - wet-op-bench-2026
@@ -92,6 +93,12 @@ The 2026 BEHAVIOR Challenge checks how many goal conditions hold at the end of a
 Sometimes the order of the actions matters. CALVIN asks how many instructions in a chain the robot can carry out in sequence. HuGEM records whether a physical humanoid used the requested hand on the way to a basket. ManipScope changes the requested target while keeping the scene fixed. A final image of an object in a basket can leave the instruction unanswered <Cite id="calvin-2021" /> <Cite id="hugem-2026" /> <Cite id="manipscope-2026" />.
 
 The wrong scoring rule can also reward the wrong result. In RoboDojo an egg perched on the holder’s rim could earn placement credit. The revised rule checks its position more closely, and the last points require the lid closed and both arms returned. Another audit found checkers accepting incomplete work and rejecting successful work on simulated manipulation tasks. Save a borderline run so that both versions of the rule can be applied to the same actions <Cite id="robodojo-2026" /> <Cite id="robodojo-verified-2026" /> <Cite id="robodojo-egg-task-2026" /> <Cite id="phantom-success-2026" />.
+
+## Did the mug reach the hook?
+
+SimScale transferred a mug-hanging task from a simulated demonstration to real objects. A handover earned half a point. Hanging the mug and releasing it earned a whole point. In a second task, picking up a charger earned 0.3, opening the drawer earned 0.7 and closing it with the charger inside earned 1. Placing a pot upright on the cooktop and releasing it used a binary score <Cite id="simscale-2026" />. [Three physical scoring rules](https://arxiv.org/html/2611.41502v1#S2.SS1a)
+
+Try two hypothetical sets of 20 mug attempts. In one, 19 mugs end up on the hook and one attempt scores zero. In the other, 18 mugs reach the hook and two stop after the handover. Both sets score **19 points out of 20**. They leave different numbers of mugs hanging. The authors’ largest training set exceeded a 96% *task score* on each of three tasks. A pot’s score gives its finish rate directly. For mugs and chargers you need the stage counts to recover exact finishes <Cite id="simscale-2026" />. [Training scale and hardware result](https://arxiv.org/html/2611.41502v1#S3.SS2.p3)
 
 ## When almost every attempt falls short
 

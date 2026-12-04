@@ -7,6 +7,55 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'so101-illuminance-2026',
+    title: 'Camera equalisation of an 11.5x drop in environmental illuminance: four imitation-learning policies on an SO-101 arm',
+    authors: ['Simon Cowling'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2611.13810',
+    url: 'https://arxiv.org/abs/2611.13810', type: 'paper',
+  },
+  {
+    id: 'lumibench-2026',
+    title: 'LumiBench: Benchmarking Illumination Robustness in Robotic Manipulation Policies',
+    authors: [
+      'Yiman Pang', 'Haoming Gu', 'Wenjie Zhang', 'Yu Yan',
+      'Xiangyu Chen', 'Mingqian Zhou', 'Zhengtu Liang', 'Boyang Cai',
+      'Tao Wang', 'Renjing Xu',
+    ],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.01180',
+    url: 'https://arxiv.org/abs/2612.01180', type: 'paper',
+  },
+  {
+    id: 'lira-bench-2026',
+    title: 'LiRA-Bench: Fine-Grained Evaluation of Lighting Robustness and Augmentation for Robotic Manipulation',
+    authors: [
+      'Jinghao Sun', 'Ang Li', 'Guanbo Wu', 'Fei Zhu',
+      'Guoping Wang', 'Meng Gai', 'Sheng Li',
+    ],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.02179',
+    url: 'https://arxiv.org/abs/2612.02179', type: 'paper',
+  },
+  {
+    id: 'robolight-2026',
+    title: 'RoboLight: A Dataset with Linearly Composable Illumination for Robotic Manipulation',
+    authors: ['Shutong Jin', 'Jin Yang', 'Muhammad Zahid', 'Florian T. Pokorny'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2603.04249',
+    url: 'https://arxiv.org/abs/2603.04249', type: 'paper',
+  },
+  {
+    id: 'sevo-illumination-2026',
+    title: 'SEVO: Semantic-Enhanced Virtual Observation for Robust VLA Manipulation via Active Illumination and Data-Centric Collection',
+    authors: ['Tianchonghui Fang', 'Yuan Zhuang', 'Fei Miao'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2605.11114',
+    url: 'https://arxiv.org/abs/2605.11114', type: 'paper',
+  },
+  {
+    id: 'so101-lighting-data-2026',
+    title: 'fysical/so101-lighting-autoexposure',
+    authors: ['Simon Cowling'], year: 2026, venue: 'Hugging Face',
+    url: 'https://huggingface.co/datasets/fysical/so101-lighting-autoexposure',
+    type: 'docs',
+  },
+  {
     id: 'bajcsy-active-perception-1988', title: 'Active perception',
     authors: ['Ruzena Bajcsy'], year: 1988, venue: 'Proceedings of the IEEE',
     url: 'https://doi.org/10.1109/5.5968', type: 'paper',

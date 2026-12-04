@@ -38,6 +38,26 @@ import {
 export type { SiteImage } from './schemas/image.ts';
 
 const ARTICLE_IMAGES: SiteImage[] = [
+  {
+    id: 'so101-room-light',
+    figureKind: 'paper-figure',
+    legalBasis: 'cc-by',
+    attributionText: 'Paper figure: Simon Cowling / arXiv. Licence: CC BY 4.0.',
+    preservationPolicy: 'external-bytes-preserved',
+    file: '/images/so101-room-light.jpg',
+    alt: 'The same starting placement under two light settings. The front camera still shows three coloured balls. A bright patch in the wrist view disappears when the room is dimmed.',
+    paperPanels: [
+      { label: 'Front camera, normal light', alt: 'Two red balls and one green ball sit on a pale grid. The green ball stands farther back than the nearest red ball.', x: 8, y: 300, width: 320, height: 240 },
+      { label: 'Front camera, low light', alt: 'The same three balls remain visible from the front. The floor appears greyer and the shadow beside the green ball softens.', x: 8, y: 570, width: 320, height: 240 },
+      { label: 'Wrist camera, normal light', alt: 'Viewed past the gripper, a bright patch on the right nearly washes out the floor grid beside the green ball.', x: 336, y: 300, width: 320, height: 240 },
+      { label: 'Wrist camera, low light', alt: 'The floor on the right is darker. Grid lines are visible beside the green ball, and the gripper is in the foreground.', x: 336, y: 570, width: 320, height: 240 },
+    ],
+    caption: 'First frames for the same ball placement in two ACT evaluation runs. Compare the floor beside the green ball in the wrist views. The original figure also shows the training scene.',
+    sourceName: 'arXiv', sourceUrl: 'https://arxiv.org/html/2611.13810v1#S3.F2',
+    creator: 'Simon Cowling', licence: 'cc-by-4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/4.0', retrieved: '2026-12-04',
+    width: 664, height: 818,
+  },
   // The versioned arXiv article states “License: CC BY 4.0”. Figure 3 credits the authors.
   {
     id: 'claro-cherry-can',
