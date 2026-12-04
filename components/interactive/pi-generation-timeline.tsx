@@ -260,7 +260,7 @@ export function PiGenerationTimeline({
             data-testid="generation-track"
             role="group"
             aria-label="Select a generation"
-            className="@container max-w-[520px]"
+            className="@container max-w-[520px] pt-1.5"
           >
             <div className="grid min-h-18">
               {COLUMNS.map((column) => {
@@ -277,7 +277,7 @@ export function PiGenerationTimeline({
                     <span
                       aria-hidden="true"
                       className={cx(
-                        'w-px bg-border-strong',
+                        'w-px bg-border-strong', // taste-skill-ignore: connects a staggered name to its source month on the axis.
                         column.members[0].id === 'pi07'
                           ? 'h-18 min-[320px]:h-10'
                           : raised ? 'h-10' : 'h-2',
@@ -421,7 +421,7 @@ export function PiGenerationTimeline({
                 architecture, contribution and source.
               </caption>
               <thead>
-                <tr className="border-b border-border-strong">
+                <tr>
                   <th scope="col" className={TABLE_HEADER_CELL}>Model</th>
                   <th scope="col" className={TABLE_HEADER_CELL}>Source month</th>
                   <th scope="col" className={TABLE_HEADER_CELL}>Weights</th>

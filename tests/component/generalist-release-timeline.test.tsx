@@ -46,7 +46,8 @@ describe('GeneralistReleaseTimeline', () => {
     const { container } = render(<GeneralistReleaseTimeline />);
     expect(container.querySelector('[data-figure-title]')).toHaveTextContent('Which robot policies have downloadable weights?');
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent('month of the paper or announcement');
-    expect(container.querySelector('[data-figure-annotation]')).toHaveTextContent('Hollow · unverified');
+    expect(screen.getByTestId('checkpoint-key')).toHaveTextContent('Restricted or planned');
+    expect(screen.getByTestId('checkpoint-key')).toHaveTextContent('Unverified');
     expect(container.querySelectorAll('[data-release][data-filled]')).toHaveLength(filterReleases('open').length);
     expect(container.querySelectorAll('[data-release][data-status="closed"] path')).toHaveLength(filterReleases('closed').length);
     const adjust = container.querySelector('details[data-figure-fold="adjust"]')!;
@@ -148,9 +149,9 @@ describe('GeneralistReleaseTimeline', () => {
     const user = userEvent.setup();
     render(<GeneralistReleaseTimeline />);
     await user.click(screen.getByRole('button', { name: /^Helix 02$/i }));
-    expect(screen.getByTestId('release-detail')).toHaveTextContent(/the maker's own report/i);
+    expect(screen.getByTestId('release-detail')).toHaveTextContent(/the maker’s own report/i);
     await user.click(screen.getByRole('button', { name: /^Skild Brain$/i }));
-    expect(screen.getByTestId('release-detail')).toHaveTextContent(/the maker's own report/i);
+    expect(screen.getByTestId('release-detail')).toHaveTextContent(/the maker’s own report/i);
     expect(screen.getByTestId('release-row-skild-brain')).toHaveTextContent(/press release/i);
     await user.click(screen.getByRole('button', { name: /^GR00T N1$/i }));
     const detail = screen.getByTestId('release-detail');
@@ -164,7 +165,7 @@ describe('GeneralistReleaseTimeline', () => {
     await user.click(screen.getByRole('button', { name: /^GR00T N1\.7$/i }));
     const detail = screen.getByTestId('release-detail');
     expect(detail).toHaveTextContent('relative hand motion');
-    const source = within(detail).getByRole('link', { name: 'NVIDIA Isaac GR00T' });
+    const source = within(detail).getByRole('link', { name: /read the release notes/i });
     expect(source).toHaveAttribute(
       'href',
       'https://github.com/NVIDIA/Isaac-GR00T',

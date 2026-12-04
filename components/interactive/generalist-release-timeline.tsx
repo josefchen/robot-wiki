@@ -20,7 +20,6 @@ import {
   CHART_STRUCTURE,
   CHART_TYPE,
   CHART_VIEW_WIDTH,
-  StageAnnotation,
   roleColour,
 } from '@/components/motion/chart';
 import {
@@ -48,10 +47,8 @@ const WIDTH = CHART_VIEW_WIDTH;
 const NAME_X = 2;
 const AXIS_LEFT = 146;
 const AXIS_RIGHT = WIDTH - 10;
-/** Room above the first row for the three availability marks. */
-const NOTE_BAND = 60;
-const ROWS_TOP = NOTE_BAND;
-const ROW_H = 22;
+const ROWS_TOP = 4;
+const ROW_H = 30;
 /** Room below the last row for the tick marks and month labels. */
 const AXIS_BAND = 30;
 const NODE_SIZE = 3.5;
@@ -81,26 +78,27 @@ const FILTERS: readonly { id: OpenFilter; label: string }[] = [
   { id: 'undisclosed', label: 'Unverified' },
 ];
 
-const NOTE_LINES = ['Filled · downloadable', 'Slashed · restricted or planned', 'Hollow · unverified'] as const;
+const PUBLICATION_LINK: Record<ProvenanceTier, string> = {
+  paper: 'Read the paper',
+  docs: 'Read the release notes',
+  blog: 'Read the lab post',
+  press: 'Read the announcement',
+};
 
 const STAGE_LINK = 'underline-offset-2';
 const TABLE_HEADER_CELL = 'px-3 py-2 text-left font-sans text-sm font-medium text-text-dim';
 const TABLE_CELL = 'px-3 py-2 align-top';
 
 /** Node glyph per provenance tier: circle, square, triangle, diamond. */
-function TierGlyph({
-  tier,
-  x,
-  y,
-  size,
-  open,
-}: {
+type MarkProps = {
   tier: ProvenanceTier;
   x: number;
   y: number;
   size: number;
   open: boolean | null;
-}) {
+};
+
+function TierGlyph({ tier, x, y, size, open }: MarkProps) {
   const measurement = roleColour('measurement');
   const common = {
     fill: open ? measurement : 'none',
@@ -131,12 +129,20 @@ function TierGlyph({
   );
 }
 
-/** A legend-sized hollow glyph for one provenance tier. */
-function TierSwatch({ tier }: { tier: ProvenanceTier }) {
+function ReleaseMark({ tier, x, y, size, open }: MarkProps) {
+  return (
+    <>
+      <TierGlyph tier={tier} x={x} y={y} size={size} open={open} />
+      {open === false && <path d={`M${x - size} ${y + size} l${2 * size} ${-2 * size}`} stroke={roleColour('measurement')} strokeWidth={1.4} />}
+    </>
+  );
+}
+
+function TierSwatch({ tier, open = null }: { tier: ProvenanceTier; open?: boolean | null }) {
   const h = CHART_TYPE.tickPx;
   return (
     <svg aria-hidden="true" focusable="false" width={h} height={h} viewBox={`0 0 ${h} ${h}`} className="shrink-0">
-      <TierGlyph tier={tier} x={h / 2} y={h / 2} size={3.5} open={false} />
+      <ReleaseMark tier={tier} x={h / 2} y={h / 2} size={3.5} open={open} />
     </svg>
   );
 }
@@ -167,10 +173,6 @@ export function GeneralistReleaseTimeline({
   const rowsBottom = ROWS_TOP + visible.length * ROW_H;
   const height = rowsBottom + AXIS_BAND;
   const rowY = (i: number) => f(ROWS_TOP + i * ROW_H + ROW_H / 2);
-
-  // The note names the fill rule and points at the first row's mark.
-  const firstX = monthToX(monthIndex(visible[0].released));
-  const noteX = Math.min(Math.max(firstX, 118), WIDTH - 118);
 
   function chooseRelease(release: GeneralistRelease) {
     setSelectedId(release.id);
@@ -323,7 +325,7 @@ export function GeneralistReleaseTimeline({
             <div
               data-testid="release-detail"
               id={`${uid}-detail`}
-              className="basis-full font-sans text-[13px]"
+              className="basis-full font-sans text-sm"
             >
               <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                 <span className="text-sm font-medium text-text">{selected.name}</span>
@@ -334,7 +336,7 @@ export function GeneralistReleaseTimeline({
                 Trained checkpoint · {releaseWeightLabel(selected)}
               </div>
               {selected.weightsNote && (
-                <p className="mt-1 max-w-[65ch] leading-relaxed text-text-dim">
+                <p className="mt-1 max-w-[65ch] leading-relaxed text-text">
                   {selected.weightsNote}
                 </p>
               )}
@@ -354,32 +356,38 @@ export function GeneralistReleaseTimeline({
                   .
                 </p>
               )}
-              {citation && (
-                <div className="mt-1.5">
+              <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1.5">
+                {citation && (
                   <a
                     data-brand-control-id="control:link-focus"
                     href={citation.url}
+                    title={citation.title}
                     target="_blank"
                     rel="noopener"
                     className={STAGE_LINK}
                   >
-                    {citation.title}
+                    {PUBLICATION_LINK[selected.provenance]}<span className="sr-only"> for {selected.name}{isVendorReported(selected) && ' (the maker’s own report)'}</span>
                   </a>
-                  {isVendorReported(selected) && (
-                    <span className="text-text-dim"> (the maker&apos;s own report)</span>
-                  )}
-                </div>
-              )}
-              {access && (
-                <div className="mt-1.5">
-                  <a data-brand-control-id="control:link-focus" href={access.url} className={STAGE_LINK}>
-                    {selected.openWeights ? 'Find the weights' : 'Check access'} · {access.title}
+                )}
+                {access && (
+                  <a data-brand-control-id="control:link-focus" href={access.url} title={access.title} className={STAGE_LINK}>
+                    {selected.openWeights ? 'Find the weights' : 'Check access'}<span className="sr-only"> for {selected.name} · {access.title}</span>
                   </a>
-                </div>
-              )}
+                )}
+              </div>
             </div>
           }
         >
+          <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 font-sans text-sm">
+            <span className="font-medium">Month of paper or announcement</span>
+            <InstrumentLegend role="group" aria-label="Checkpoint access" data-testid="checkpoint-key">
+              {FILTERS.filter(({ id }) => id !== 'all' && (filter === 'all' || id === filter)).map(({ id, label }) => (
+                <LegendItem key={id} swatch={<TierSwatch tier="paper" open={id === 'undisclosed' ? null : id === 'open'} />}>
+                  {label}
+                </LegendItem>
+              ))}
+            </InstrumentLegend>
+          </div>
           <PlotStage
             viewBox={`0 0 ${WIDTH} ${height}`}
             aria-label={`Policies by source month. Filled marks have a downloadable checkpoint, slashed marks have restricted or planned access, and hollow marks have unverified access. Showing ${visible.length} of ${total} records.`}
@@ -441,23 +449,20 @@ export function GeneralistReleaseTimeline({
                       strokeWidth={CHART_STROKE.structure}
                       opacity={isSelected ? 1 : CHART_STRUCTURE.gridOpacity}
                     />
-                    <TierGlyph
+                    <ReleaseMark
                       tier={showSourceType ? r.provenance : 'paper'}
                       x={x}
                       y={cy}
                       size={NODE_SIZE}
                       open={r.openWeights}
                     />
-                    {r.openWeights === false && (
-                      <path d={`M${x - NODE_SIZE} ${cy + NODE_SIZE} l${2 * NODE_SIZE} ${-2 * NODE_SIZE}`} stroke={roleColour('measurement')} strokeWidth={1.4} />
-                    )}
                   </g>
                   <text
                     data-series-label-for={r.id}
                     x={NAME_X}
                     y={cy}
                     dominantBaseline="middle"
-                    fontSize={CHART_TYPE.tickPx}
+                    fontSize={CHART_TYPE.labelPx}
                     fontWeight={isSelected ? 600 : undefined}
                     fill={isSelected ? CHART_STRUCTURE.label : CHART_STRUCTURE.labelSecondary}
                   >
@@ -466,14 +471,6 @@ export function GeneralistReleaseTimeline({
                 </g>
               );
             })}
-            <StageAnnotation
-              x={noteX}
-              y={16}
-              anchor="middle"
-              lines={NOTE_LINES}
-              target={[firstX, f(rowY(0) - NODE_SIZE - 1.5)]}
-              from={[firstX, 50]}
-            />
           </PlotStage>
         </FigureStage>
       }
@@ -491,7 +488,7 @@ export function GeneralistReleaseTimeline({
                 All {total} records, with the publication and evidence for access.
               </caption>
               <thead>
-                <tr className="border-b border-border-strong">
+                <tr>
                   <th scope="col" className={TABLE_HEADER_CELL}>Model</th>
                   <th scope="col" className={TABLE_HEADER_CELL}>Source month and claim</th>
                   <th scope="col" className={TABLE_HEADER_CELL}>Checkpoint access</th>
