@@ -258,7 +258,7 @@ export const EXPLAINER_WORDS = {
     },
     selfCheck: {
       q: 'If the cloud shrinks, did this guess land closer to the rover?',
-      a: 'It can land farther away. The cloud describes uncertainty over repeated runs. The distance to the faint rover tells you what happened on this one.',
+      a: 'It can land farther away. On the third sighting in this simulation, the cloud covers 67% of its previous area while the miss grows from 5.0 to 5.5 cm. The cloud describes uncertainty across runs.',
     },
   },
   puppeteer: {

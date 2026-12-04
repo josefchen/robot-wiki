@@ -51,6 +51,24 @@ test('the twelve lesson links, explanations and questions work without scripts o
   }
 });
 
+test('browser Back restores the written lesson on a script-free desktop', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 1280, height: 960 } });
+  try {
+    const page = await context.newPage();
+    await page.goto(guide);
+    await page.locator('[data-rail-id="arm"]').press('Enter');
+    const lesson = page.locator('article[data-explainer-text="arm"]');
+    await lesson.getByRole('link', { name: EXPLAINER_WORDS.arm.concept.term }).press('Enter');
+    await expectArticleSection(page, EXPLAINER_WORDS.arm.concept.href);
+    await page.goBack();
+    await expect(page).toHaveURL(url => url.pathname === guide && url.hash === '#arm');
+    await expect(page.locator('[data-explainer-words] > details')).toHaveAttribute('open', '');
+    await expect(lesson).toBeInViewport();
+  } finally {
+    await context.close();
+  }
+});
+
 test('a fresh sighting can reduce the rover’s uncertainty and increase its actual miss', async ({ page }) => {
   test.setTimeout(60_000);
   await page.setViewportSize({ width: 390, height: 844 });

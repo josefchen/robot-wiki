@@ -155,7 +155,7 @@ export function HowRobotsWork() {
             data-explainer-words
             data-pagefind-body
           >
-            <details>
+            <details open>
               <summary data-brand-control-id="control:secondary-action">
                 <h2 id="explainers-as-text">All twelve as text</h2>
               </summary>

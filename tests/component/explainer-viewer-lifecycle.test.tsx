@@ -128,6 +128,20 @@ afterEach(() => {
 });
 
 describe('the explainer viewer lifecycle', () => {
+  it('returns a shared lesson address to its written heading when the viewer closes', async () => {
+    const root = viewerRoot();
+    root.insertAdjacentHTML('afterbegin',
+      '<h2 data-x="question"></h2><article data-explainer-text="arm"><h4 id="arm">The arm</h4></article>',
+    );
+    const dispose = await startExplainers(root);
+    expect(root.querySelectorAll('#arm')).toHaveLength(1);
+    expect(root.querySelector('#arm')).toBe(root.querySelector('h2'));
+    dispose();
+    expect(root.querySelectorAll('#arm')).toHaveLength(1);
+    expect(root.querySelector('#arm')).toBe(root.querySelector('h4'));
+    await settle();
+  });
+
   it('builds no stage for a viewer disposed while the 3D kit loads, and releases its WebGL context', async () => {
     const root = viewerRoot();
     const dispose = await startExplainers(root);

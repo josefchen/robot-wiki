@@ -53,6 +53,7 @@ export async function startExplainers(
   const $ = <T extends HTMLElement = HTMLElement>(name: string) =>
     root.querySelector<T>(`[data-x="${name}"]`)!;
   const optional = (name: string) => root.querySelector<HTMLElement>(`[data-x="${name}"]`);
+  const guideHeading = embed ? null : optional('question');
   const stageEl = $('stage');
   const status = $('status');
   const poster = $<HTMLImageElement>('poster');
@@ -209,7 +210,7 @@ export async function startExplainers(
     const my = ++token;
     if (entry.id !== openId && reduce) started = false;
     openId = entry.id;
-    if (!embed) $('question').id = entry.id;
+    if (guideHeading) guideHeading.id = entry.id;
     root.querySelectorAll<HTMLElement>('[data-rail-id]').forEach((a) => {
       a.toggleAttribute('data-current', a.dataset.railId === entry.id);
     });
@@ -320,16 +321,16 @@ export async function startExplainers(
   // Once it takes over, the active viewer heading owns the same shareable address.
   const writtenHeadings = root.querySelectorAll<HTMLElement>('[data-explainer-text] > h4[id]');
   const initialTarget = [...writtenHeadings].find(heading => heading.matches(':target'));
+  const writtenFold = root.querySelector<HTMLDetailsElement>('[data-explainer-words] > details');
+  const textWasOpen = writtenFold?.open;
   for (const heading of writtenHeadings) heading.removeAttribute('id');
   if (!embed) {
     window.addEventListener('hashchange', onHash);
-    const nativeFold = initialTarget?.closest('details');
-    if (initialTarget && nativeFold?.open) {
-      nativeFold.open = false;
-      const heading = $('question');
-      heading.textContent = initialTarget.textContent;
-      heading.focus({ preventScroll: true });
-      heading.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (writtenFold && location.hash !== '#explainers-as-text') writtenFold.open = false;
+    if (initialTarget && guideHeading && textWasOpen) {
+      guideHeading.textContent = initialTarget.textContent;
+      guideHeading.focus({ preventScroll: true });
+      guideHeading.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
   }
   const hook = {
@@ -356,7 +357,8 @@ export async function startExplainers(
     startBtn.removeEventListener('click', onStart);
     howFold?.removeEventListener('toggle', onHowToggle);
     window.removeEventListener('hashchange', onHash);
-    if (!embed) $('question').removeAttribute('id');
+    guideHeading?.removeAttribute('id');
+    if (writtenFold && textWasOpen !== undefined) writtenFold.open = textWasOpen;
     for (const heading of writtenHeadings) heading.id = heading.parentElement!.dataset.explainerText!;
     prev.removeEventListener('click', onPrev);
     next.removeEventListener('click', onNext);

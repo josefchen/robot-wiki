@@ -36,9 +36,9 @@ export default function HowRobotsWorkPage() {
           How robots work
         </h1>
         <p className="mt-3 font-serif text-[1.0625rem] leading-relaxed text-text-dim">
-          These are short explainers built on 3D models of real robots. Each
-          one answers a single question. Guess first, then drag, push or tilt
-          to see why.
+          Which motor holds an arm out straight? What changes when a rover
+          spots a landmark? Choose a lesson, predict the result, then explore
+          the model or read the steps in words.
         </p>
       </div>
       <HowRobotsWork />
