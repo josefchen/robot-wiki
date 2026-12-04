@@ -182,6 +182,13 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
       'A vision-language-action model (VLA) is a vision-language model taught to output robot moves. OpenVLA-OFT took OpenVLA from 4.2 to 109.7 actions a second.',
     queries: ['what is a VLA model', 'vision-language-action model', 'VLA model', 'OpenVLA'],
   },
+  '/manipulation/instruction-following/': {
+    title: 'Robot Instruction Following With Two Cups',
+    headTerm: 'robot instruction following',
+    description:
+      'Test robot instruction following with two cups. See how choosing the requested object, finishing a task and using the requested hand give different scores.',
+    queries: ['robot instruction following', 'how to test whether a robot follows language'],
+  },
   '/manipulation/pi-line/': {
     title: 'Pi0, Pi0.5, Pi0.6 and Pi0.7 Explained',
     headTerm: 'pi0',

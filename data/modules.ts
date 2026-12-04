@@ -312,6 +312,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'What foundation means in robotics, and what adaptation still costs.',
   ],
   [
+    'manipulation',
+    'instruction-following',
+    'Did the Robot Follow the Request?',
+    'Change which cup the robot should pick. See what the final basket can tell you about the hand that put it there.',
+  ],
+  [
     'rl-sim2real',
     'rl-for-robotics',
     'RL for Robotics',
@@ -596,6 +602,7 @@ const PUBLISHED = new Set([
   'manipulation/diffusion-policy',
   'manipulation/generalist-policies',
   'manipulation/hierarchical',
+  'manipulation/instruction-following',
   'manipulation/knowledge-insulation',
   'manipulation/robot-learning-roadmap',
   'manipulation/action-spaces',

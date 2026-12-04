@@ -144,11 +144,6 @@ const INTUITIVE_Q3: Source = {
   sourceTitle: 'Intuitive Announces Third Quarter Earnings (GlobeNewswire, 20 Oct 2026)',
   sourceType: 'primary',
 };
-const RUNWAY: Source = {
-  sourceUrl: 'https://runway.com/news/company-news/praxis-1-is-now-available',
-  sourceTitle: 'Praxis-1 Is Now Available (Runway, 11 Nov 2026)',
-  sourceType: 'primary',
-};
 const GXO: Source = {
   sourceUrl: 'https://gxo.com/news_article/gxo-apptronik-expand-humanoid-robotics-partnership/',
   sourceTitle: 'GXO and Apptronik Expand Partnership to Scale Humanoid Deployment (GXO, 12 Nov 2026)',
@@ -612,6 +607,18 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 
 export const DEVELOPMENTS: readonly Development[] = [
   {
+    id: 'hugem-handovers',
+    date: '2026-12-03',
+    area: 'models',
+    what: 'Choi and colleagues tested whether a physical humanoid used the requested hand to put an object in a basket.',
+    means: 'With two instructions per setup, one policy reached the basket in all 24 conditions and followed every requested detail in 12',
+    doesNotMean: 'How often it succeeded on the first attempt. Each condition allowed up to three tries with manual resets',
+    sourceUrl: 'https://arxiv.org/html/2612.05026v1#S4.T6',
+    sourceTitle: 'HuGEM, Table VI (Choi and colleagues, 3 Dec 2026)',
+    sourceType: 'primary',
+    wording: '24 evaluations per policy. | πM2 achieves 100.0% TSR but only 50.0% IFR.',
+  },
+  {
     id: 'wait-failure-prediction',
     date: '2026-12-03',
     area: 'models',
@@ -685,17 +692,6 @@ export const DEVELOPMENTS: readonly Development[] = [
     ...GXO,
     wording:
       'Beginning in 2027, the trials will validate the safety, security and technical requirements for scaled deployment | Subject to the success of the deployments and the ability to meet agreed performance, safety and operational KPIs, the companies intend to progress toward global rollout of up to 1,000 Apollo humanoid robots over the next four years',
-  },
-  {
-    id: 'praxis-1-open-weights',
-    date: '2026-11-11',
-    area: 'models',
-    what: 'Runway released Praxis-1, a 27B world action model, as Apache 2.0 open weights.',
-    means: 'Runway ranks it first among world action models on RoboLab-120, at 46.2%',
-    doesNotMean: 'A real robot result; RoboLab-120 runs in a simulator',
-    ...RUNWAY,
-    wording:
-      'Praxis-1 is a 27B-parameter mixture-of-experts diffusion transformer that predicts video and actions together. It is the top-performing world action model on NVIDIA’s RoboLab-120 leaderboard | On RoboLab-120, Praxis-1 reaches 46.2% success across 1,200 episodes',
   },
   {
     id: 'iso-13482-final-vote',

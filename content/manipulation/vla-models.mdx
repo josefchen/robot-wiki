@@ -148,6 +148,8 @@ If a model advertises fewer tokens, ask what the controller can execute when tho
 
 Models achieving LIBERO benchmark scores of 95% see their performance drop below 30% when presented with modest changes, such as a new camera angle, and frequently disregard the provided instructions <Cite id="libero-plus-2025" />. Different works use varying action spaces, data and evaluation protocols, so their numbers rarely compare <Cite id="rt2-2023" /> <Cite id="openvla-2024" />.
 
+To test whether a change of wording changes the chosen object, give the arm a second reachable target. Reset the same scene and ask for the other one. Try the [two-cup instruction test](/manipulation/instruction-following/#two-robots-get-two-picks-right).
+
 People underspecify instructions: average instruction length only increases from 9.1 words for one-step tasks to 15.8 words for tasks of three or more steps. When only provided the language instruction describing the task intent, π0.5 underperforms by 15.2 points from its 38.0% success rate across 120 simulated tasks in RoboLab <Cite id="commgap-2026" />.
 
 Also: RoboArena's double-blind trials <Cite id="roboarena-2025" />; SIMPLER's sim-to-real correlation <Cite id="simpler-2024" />; the [evaluation crisis](/data-hardware/evaluation-crisis/).
