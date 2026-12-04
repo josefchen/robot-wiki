@@ -1,6 +1,6 @@
 {
   "manipulation/bc-foundations": {
-    "words": 1342,
+    "words": 1340,
     "minutes": 7
   },
   "manipulation/action-chunking": {
@@ -96,7 +96,7 @@
     "minutes": 7
   },
   "world-models/taxonomy": {
-    "words": 1712,
+    "words": 1733,
     "minutes": 9
   },
   "world-models/latent-dynamics": {
@@ -116,15 +116,15 @@
     "minutes": 7
   },
   "world-models/model-based-robot-learning": {
-    "words": 1257,
-    "minutes": 6
+    "words": 1460,
+    "minutes": 7
   },
   "world-models/evaluation": {
-    "words": 1463,
+    "words": 1495,
     "minutes": 7
   },
   "world-models/world-models-vs-simulators": {
-    "words": 2083,
+    "words": 2092,
     "minutes": 10
   },
   "data-hardware/data-bottleneck": {
@@ -152,7 +152,7 @@
     "minutes": 8
   },
   "data-hardware/robot-learning-stack": {
-    "words": 1228,
+    "words": 1247,
     "minutes": 6
   },
   "data-hardware/data-market": {
@@ -172,7 +172,7 @@
     "minutes": 9
   },
   "classical/control": {
-    "words": 2053,
+    "words": 2013,
     "minutes": 10
   },
   "classical/state-estimation": {
@@ -196,7 +196,7 @@
     "minutes": 6
   },
   "classical/ros2-for-ml-engineers": {
-    "words": 1020,
+    "words": 1018,
     "minutes": 5
   },
   "frontier/reliability-gap": {

@@ -11,7 +11,7 @@ The most consequential failure was in the trial-count experiment. Its timer coul
 | Population | Evidence and reader task |
 | --- | --- |
 | 134 framed figure placements, 128 distinct IDs | All 64 routes containing a framed figure or a prediction/self-check were exercised at 1280 and 390 CSS pixels. For each ID the ledger names a question, an experiment or comparison, its limits and all reading paths. It includes static charts, authored animations, the seven step-through motion scenes, the captioned Kalman clip and all twelve guided 3D lessons. [Figure-by-figure review](reviews/2026-12-04-figures.md) |
-| 17 in-article questions, 51 options | Selected each option by keyboard at both widths. Read the resulting explanation and recorded the specific distinction the question tests. These are separate from the predictions inside the 3D lessons. [Question ledger](reviews/2026-12-04-figures.md#questions-answered-outside-the-instruments) |
+| 17 in-article questions, 51 options | Selected each option by keyboard at 320, 390 and 1280 pixels. Checked the individual feedback, ability to change answers, source targets and script-free comparison. The second question review includes another 37 options in the guided 3D lessons. [Answer-by-answer evidence and limits](reviews/2026-12-04-reader-questions.tsv) |
 | 12 guided 3D lessons | At each width, started all twelve, visited all 57 steps, selected all 37 prediction options and inspected the 23 selectable part entries. Exercised available slider endpoints, viewpoint and reset controls. Checked the initial still, loading state, fallback text and the running WebGL version. A model photograph or rendering alone cannot establish actuator torque, hand configuration or dynamic balance. |
 | 360 distinct credited stills | The export contained 140 image-figure placements on articles and 360 on Credits, or 500 placements in all. Of the 360 assets, 68 are photographs, 58 are paper illustrations and 234 are official marks. Each ledger entry identifies its uses, caption, alt text and credit. Marks identify organizations. Photographs identify a setup. Paper illustrations inherit the study's conditions. This records attribution availability and use, without independently clearing every license or remeasuring every paper plot. [Still-image ledger](reviews/2026-12-04-stills.tsv) |
 
@@ -95,12 +95,18 @@ The chart-table follow-up covered all 54 tables on 35 reading paths at three wid
 
 The public token rack hid enough precision to change the predicted word in 10 of its 112 settings. All 112 can now be reproduced from the visible command. The VLA and action-chunking articles explain three different things a partial token sequence can specify. The world-model console now distinguishes a weak response from an identical future. The review also covers all 33 state disclosures, including the fixed reference diagrams, with desktop, phone and keyboard readings. [Sources, controls and reproduction](reviews/2026-12-04-state-reading.md) · [State-list ledger](reviews/2026-12-04-state-readings.tsv)
 
+### Follow-up on the evidence behind predictions, 4 December
+
+Nine articles now state the conditions that support their answers. The worked block example shows why identical predictions can be right, and why two predictions the correct distance apart can still send a planner the wrong way. Three guided lessons ask readers to identify an occupied cell, predict a branch around a shelf or spot a balance point crossing the support edge. Article feedback is next to the selected choice. Guided choices pass focus to the explanation when their buttons close. [Review, source checks and reading paths](reviews/2026-12-04-reader-questions.md)
+
 ### Next pass
 
 1. Start at the current production revision, compare the exported route and figure IDs with these ledgers, and repeat the relevant tests for every new or changed placement. Record any new input modality or change to a model's assumptions.
 2. Test the dense trial board with first-time readers on a phone. Ask them to predict whether the weaker policy can win, change the sample size and explain overlapping intervals. In the revised grasp lesson, have readers predict the effect of four frictionless midpoint contacts, then explain why the dial can stay at zero with all eight pins raised. Record their own explanations and where they looked.
 3. Test the smallest numerical labels and densest charts with low-vision readers. The camera table and token assignment have Orca and 200% zoom baselines. Ask a reader to find Egg Flip's EXPO-FT result, predict the sideways action word and explain what a controller can execute after two words. Record whether they discover the data, horizontal scroll and source notes unaided.
 4. Compare any new RoboDojo reruns with the recorded 13 solutions using the same scorer, layouts and set of models. Look for Waymo’s final remedy or measured performance at closed lanes and for a physical tracking study of EMR. Advance the affected claims when their sources supply that evidence. Add an article when a new reader question needs its own reading path.
+
+5. Revisit free object placement in the guided 3D lessons. The grasp has a Tilt slider. The cup, shelf and leader hand steps expose no equivalent placement control in the keyboard sweep. Test arbitrary placement on the article embeds and the guide, alongside reader comprehension of the revised questions.
 
 ## Standing goal
 
