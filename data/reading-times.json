@@ -4,7 +4,7 @@
     "minutes": 7
   },
   "manipulation/action-chunking": {
-    "words": 1903,
+    "words": 1909,
     "minutes": 10
   },
   "manipulation/diffusion-policy": {
@@ -16,15 +16,15 @@
     "minutes": 9
   },
   "manipulation/pi-line": {
-    "words": 1444,
+    "words": 1458,
     "minutes": 7
   },
   "manipulation/generalist-policies": {
-    "words": 1486,
-    "minutes": 7
+    "words": 1799,
+    "minutes": 9
   },
   "manipulation/comparison-matrix": {
-    "words": 1714,
+    "words": 1737,
     "minutes": 9
   },
   "manipulation/hierarchical": {
