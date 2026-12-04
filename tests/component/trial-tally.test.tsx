@@ -1,7 +1,7 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { JSDOM } from 'jsdom';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   SOURCES,
   TrialTally,
@@ -65,7 +65,7 @@ describe('TrialTally model', () => {
     expect(clopperPearson(0, 0)).toEqual([0, 1]);
   });
 
-  it('narrows the ranges as trials grow: wide overlap at 10, apart at 300', () => {
+  it('narrows the interval for a representative tally as the sample grows', () => {
     const spread = (n: number) => {
       const [lo, hi] = clopperPearson(Math.round(WORSE_RATE * n), n);
       return hi - lo;
@@ -95,8 +95,8 @@ describe('TrialTally model', () => {
     expect(chanceWords(0.2909)).toBe('29 runs in 100');
     expect(chanceWords(0.0021)).toBe('2 runs in 1,000');
     expect(chanceWords(4.9e-6)).toBe('5 runs in a million');
-    expect(noteFor(10)).toBe('At 10 trials the 70% policy ties or beats the 85% policy in 29 runs in 100. Illustrative teaching pair.');
-    expect(noteFor(300)).toBe('At 300 trials the 70% policy ties or beats the 85% policy in 5 runs in a million. Illustrative teaching pair.');
+    expect(noteFor(10)).toBe('With 10 simulated trials per policy, the 70% policy ties or beats the 85% policy in about 29 runs in 100.');
+    expect(noteFor(300)).toBe('With 300 simulated trials per policy, the 70% policy ties or beats the 85% policy in about 5 runs in a million.');
   });
 
   it('lands every tile by the end of a run', () => {
@@ -113,40 +113,60 @@ describe('TrialTally model', () => {
 });
 
 describe('TrialTally', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
   it('opens on 10 trials: the tallies, the overlap and one lit part', () => {
     const { container } = render(<TrialTally />);
     expect(container.querySelector('[data-figure-title]')).toHaveTextContent('Small samples can put the weaker policy ahead');
-    expect(container.querySelector('[data-readout]')).toHaveTextContent(readoutFor(10, 0));
-    expect(readoutFor(10, 0)).toMatch(/^70% policy: 9 of 10 pass · 85% policy: 9 of 10 pass · ranges overlap by \d+ points$/);
+    expect(container.querySelector('[data-readout]')).toHaveTextContent('Both policies passed 9 of 10 trials. The intervals overlap.');
+    const table = within(screen.getByRole('table', { name: 'Simulated policy results' }));
+    expect(table.getAllByRole('columnheader').map((cell) => cell.textContent)).toEqual(['True rate in model', '70% (back row)', '85% (front row)']);
+    expect(table.getByRole('row', { name: /Observed rate/ })).toHaveTextContent('Observed rate90%90%');
+    expect(table.getAllByRole('cell', { name: '55.5% to 99.7%' })).toHaveLength(2);
     expect(screen.getByTestId('tally-count-10')).toHaveAttribute('aria-pressed', 'true');
     expect(container.querySelectorAll('.iso-solid[data-lit]')).toHaveLength(1);
     expect(container.querySelectorAll('svg text')).toHaveLength(0);
     expect(container.querySelectorAll('[data-jaw]')).toHaveLength(4);
     expect(screen.getByTestId('tally-note')).toHaveTextContent(noteFor(10));
     expect(container.querySelector('[data-anatomy-keys]')).toHaveTextContent(LEGEND);
-    // Three lines under the drawing: the legend, the readout and the note; no hint or story.
     const band = container.querySelector('[data-anatomy-stage]')!;
     expect(band.querySelector('[data-anatomy-hint]')?.textContent ?? '').toBe('');
     expect(band.textContent).not.toMatch(/boss/i);
   });
 
-  it('sets 300 trials from the preset row: the ranges stand apart', () => {
+  it('shows the overlapping intervals and counts used in the article’s worked comparison', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(prefers-reduced-motion: reduce)' }));
     const { container } = render(<TrialTally />);
     fireEvent.click(screen.getByTestId('tally-count-300'));
     expect(screen.getByTestId('tally-count-300')).toHaveAttribute('aria-pressed', 'true');
-    expect(container.querySelector('[data-readout]')).toHaveTextContent(readoutFor(300, 0));
-    expect(readoutFor(300, 0)).toMatch(/of 300 pass/);
+    expect(container.querySelector('[data-readout]')).toHaveTextContent('The 85% policy led this run, 246 passes to 224. The intervals overlap.');
+    const table = within(screen.getByRole('table', { name: 'Simulated policy results' }));
+    for (const value of ['224 of 300', '246 of 300', '74.7%', '82%', '69.3% to 79.5%', '77.2% to 86.2%']) {
+      expect(table.getByRole('cell', { name: value })).toBeInTheDocument();
+    }
     expect(screen.getByTestId('tally-knob')).toHaveAttribute('data-count', '300');
     expect(screen.getByTestId('tally-note')).toHaveTextContent(noteFor(300));
   });
 
   it('runs the trials again: a new run with a new tally', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(prefers-reduced-motion: reduce)' }));
     const { container } = render(<TrialTally />);
     const button = screen.getByTestId('tally-rerun');
     expect(button).toHaveTextContent('Run the trials again');
     fireEvent.click(button);
-    expect(container.querySelector('[data-readout]')).toHaveTextContent(readoutFor(10, 1));
+    expect(container.querySelector('[data-readout]')).toHaveTextContent(readoutFor(tallyOf(10, 1)));
+    expect(screen.getByRole('cell', { name: '69.2% to 100%' })).toBeInTheDocument();
+    fireEvent.click(button);
+    expect(container.querySelector('[data-readout]')).toHaveTextContent('The 70% policy led this run, 8 passes to 6.');
     expect(button).not.toHaveAttribute('aria-pressed');
+  });
+
+  it('shows the number logged before revealing the results of an animated run', () => {
+    const { container } = render(<TrialTally />);
+    fireEvent.click(screen.getByTestId('tally-count-300'));
+    expect(container.querySelector('[data-readout]')).toHaveTextContent('Logged 0 of 300 trials per policy.');
+    expect(screen.getAllByRole('cell', { name: 'Pending' })).toHaveLength(4);
+    expect(screen.queryByRole('cell', { name: '246 of 300' })).toBeNull();
   });
 
   it('resets from "Adjust more" to run 0 at 10 trials', () => {
@@ -158,16 +178,18 @@ describe('TrialTally', () => {
     expect(reset).toHaveLength(1);
     fireEvent.click(reset[0]!);
     expect(screen.getByTestId('tally-count-10')).toHaveAttribute('aria-pressed', 'true');
-    expect(container.querySelector('[data-readout]')).toHaveTextContent(readoutFor(10, 0));
+    expect(container.querySelector('[data-readout]')).toHaveTextContent(readoutFor(tallyOf(10, 0)));
+    expect(screen.getAllByRole('cell', { name: '55.5% to 99.7%' })).toHaveLength(2);
   });
 
-  it('describes the drawing with the method paragraph that names the interval', () => {
+  it('describes the calipers and explains which policy is ahead when quoting separation odds', () => {
     render(<TrialTally />);
     const id = screen.getByRole('img', { name: /A trial tally board/ }).getAttribute('aria-describedby');
     const description = document.getElementById(id ?? '');
-    expect(description).toHaveTextContent(/^The back row of tiles and the rule in front of it belong to the 70% policy/);
-    expect(description).toHaveTextContent(/exact Clopper-Pearson 95% interval/);
-    expect(description).toHaveTextContent(/stand apart in 2 runs in 1,000/);
+    expect(description).toHaveTextContent(/The back caliper follows the 70% policy/);
+    expect(description).toHaveTextContent(/caliper jaws mark its confidence limits/);
+    expect(screen.getByText(/The jaws use the exact Clopper/)).toHaveTextContent(/at least 95%/);
+    expect(screen.getByText(/the entire 85% policy interval/)).toHaveTextContent(/above the 70% policy interval in about 2 runs in 1,000/);
   });
 });
 

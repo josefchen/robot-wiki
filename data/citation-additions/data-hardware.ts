@@ -7,6 +7,15 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'newcombe-independent-proportions-1998',
+    title: 'Interval estimation for the difference between independent proportions: comparison of eleven methods',
+    authors: ['R. G. Newcombe'],
+    year: 1998,
+    venue: 'Statistics in Medicine',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/9595617/',
+    type: 'paper',
+  },
+  {
     id: 'robodojo-verified-2026',
     title: 'Building More Reliable Robot Simulation and Evaluation: Lessons from RoboDojo',
     authors: ['RoboDojo Team'],

@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { NumberText } from '@/components/ui/number-text';
 import {
   INSTRUMENT_SECONDARY_CONTROL_CLASS,
   InstrumentFigure,
@@ -67,7 +68,7 @@ export const SOURCES = {
 
 export const COUNTS: readonly Preset<`${TrialCount}`>[] = TRIAL_COUNTS.map((count) => ({ id: `${count}` as const, label: `${count} trials` }));
 
-const percent = (rate: number) => `${Math.round(rate * 100)}%`;
+const percent = (rate: number) => `${Math.round(rate * 1000) / 10}%`;
 const POLICY_NAME: Record<Policy, string> = { worse: `${percent(WORSE_RATE)} policy`, better: `${percent(BETTER_RATE)} policy` };
 
 /** A chance in plain words: runs in 100, in 1,000 or in a million. */
@@ -80,33 +81,64 @@ export function chanceWords(chance: number): string {
 }
 
 export interface Tally {
-  count: TrialCount;
+  count: number;
   passes: Record<Policy, number>;
   ranges: Record<Policy, readonly [number, number]>;
   overlap: number;
 }
-/** Run `run`'s tally at `count` trials per policy. */
-export function tallyOf(count: TrialCount, run: number): Tally {
-  const passes = {
-    worse: passesOf(trialsOf(run, 'worse'), count),
-    better: passesOf(trialsOf(run, 'better'), count),
-  };
+function tallyAt(count: number, passes: Record<Policy, number>): Tally {
   const ranges = { worse: clopperPearson(passes.worse, count), better: clopperPearson(passes.better, count) };
   return { count, passes, ranges, overlap: overlapOf(ranges.worse, ranges.better) };
 }
-
-export function readoutFor(count: TrialCount, run: number): string {
-  const { passes, overlap } = tallyOf(count, run);
-  return `${POLICY_NAME.worse}: ${passes.worse} of ${count} pass · ${POLICY_NAME.better}: ${passes.better} of ${count} pass · ${overlap > 0 ? `ranges overlap by ${Math.round(overlap * 100)} points` : 'ranges stand apart'}`;
+/** Run `run`'s tally at `count` trials per policy. */
+export function tallyOf(count: TrialCount, run: number): Tally {
+  return tallyAt(count, {
+    worse: passesOf(trialsOf(run, 'worse'), count),
+    better: passesOf(trialsOf(run, 'better'), count),
+  });
 }
-const loggingReadout = (count: TrialCount, logged: number, passes: Record<Policy, number>) =>
-  `Logging trial ${logged} of ${count} · ${POLICY_NAME.worse}: ${passes.worse} pass · ${POLICY_NAME.better}: ${passes.better} pass`;
+
+export function readoutFor({ count, passes, overlap }: Tally): string {
+  const leading = passes.worse > passes.better ? 'worse' : 'better';
+  const result = passes.worse === passes.better
+    ? `Both policies passed ${passes.worse} of ${count} trials.`
+    : `The ${POLICY_NAME[leading]} led this run, ${passes[leading]} passes to ${Math.min(passes.worse, passes.better)}.`;
+  return `${result} The intervals ${overlap > 0 ? 'overlap' : 'are separate'}.`;
+}
 
 /** The legend under the drawing, in plain words. */
-export const LEGEND = 'Back row: the 70% policy · front row: the 85% policy · dark tile: a failed trial · blue bar: where the two ranges overlap';
+export const LEGEND = 'Dark tiles mark failed trials. The blue bar marks where the two intervals overlap.';
 /** The small note under the readout: the most useful chance at this count, and what the numbers are. */
 export function noteFor(count: TrialCount): string {
-  return `At ${count} trials the ${POLICY_NAME.worse} ties or beats the ${POLICY_NAME.better} in ${chanceWords(chanceWorseTies(count))}. Illustrative teaching pair.`;
+  return `With ${count} simulated trials per policy, the ${POLICY_NAME.worse} ties or beats the ${POLICY_NAME.better} in about ${chanceWords(chanceWorseTies(count))}.`;
+}
+
+function TallyResults({ count, passes, ranges }: Tally) {
+  const rows: { label: string; value: (policy: Policy) => string }[] = [
+    { label: 'Passes', value: (policy) => `${passes[policy]} of ${count}` },
+    { label: 'Observed rate', value: (policy) => count ? percent(passes[policy] / count) : 'Pending' },
+    { label: '95% interval', value: (policy) => count ? ranges[policy].map(percent).join(' to ') : 'Pending' },
+  ];
+  return (
+    <table className="tally-results">
+      <caption className="sr-only">Simulated policy results</caption>
+      <thead>
+        <tr>
+          <th scope="col">True rate in model</th>
+          <th scope="col"><NumberText>{percent(WORSE_RATE)}</NumberText> (back row)</th>
+          <th scope="col"><NumberText>{percent(BETTER_RATE)}</NumberText> (front row)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr key={row.label}>
+            <th scope="row"><NumberText>{row.label}</NumberText></th>
+            {POLICIES.map((policy) => <td key={policy}><NumberText>{row.value(policy)}</NumberText></td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
 }
 
 // ------------------------------------------------------------------ the run
@@ -189,11 +221,11 @@ export function TrialTally({ className }: { className?: string }) {
   const [count, setCount] = useState<TrialCount>(10);
   const [run, setRun] = useState(0);
   const [running, setRunning] = useState(false);
-  const [progress, setProgress] = useState<string | null>(null);
+  const [progress, setProgress] = useState<Tally | null>(null);
   /** The pose the server and the first render draw; runs move the board from there on through refs. */
   const [initial] = useState(() => restPose(10, 0));
   const knob = knobParts(count);
-  const tally = tallyOf(count, run);
+  const tally = useMemo(() => tallyOf(count, run), [count, run]);
 
   const anchor = useRef<HTMLDivElement>(null);
   const visible = useInView(anchor);
@@ -248,6 +280,7 @@ export function TrialTally({ className }: { className?: string }) {
       }
       const trials = { worse: trialsOf(nextRun, 'worse'), better: trialsOf(nextRun, 'better') };
       setRunning(true);
+      setProgress(tallyAt(0, { worse: 0, better: 0 }));
       let begin = 0;
       let last = 0;
       let shownLanded = -1;
@@ -257,7 +290,7 @@ export function TrialTally({ className }: { className?: string }) {
         const t = (now - begin) / 1000;
         const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;
         last = now;
-        if (t >= runSeconds(nextCount) + 0.6) {
+        if (still() || t >= runSeconds(nextCount) + 0.6) {
           settle(nextCount, nextRun);
           return;
         }
@@ -288,7 +321,7 @@ export function TrialTally({ className }: { className?: string }) {
         placeCalipers();
         if (landed < nextCount && now - lastSaid > 120) {
           lastSaid = now;
-          setProgress(loggingReadout(nextCount, landed, passes));
+          setProgress(tallyAt(landed, passes));
         } else if (landed === nextCount) setProgress(null);
         frame.current = requestAnimationFrame(tick);
       };
@@ -413,38 +446,40 @@ export function TrialTally({ className }: { className?: string }) {
         <AnatomyStage
           viewWidth={WIDTH}
           keys={[{ words: LEGEND }]}
-          readout={progress ?? readoutFor(count, run)}
+          story={<TallyResults {...(progress ?? tally)} />}
+          readout={progress ? `Logged ${progress.count} of ${count} trials per policy.` : readoutFor(tally)}
           status={<span data-testid="tally-note">{noteFor(count)}</span>}
           data-testid="tally-stage"
         >
           <IsoFigure
             width={WIDTH}
             height={HEIGHT}
-            label={`A trial tally board. ${count} trials each for a policy that truly succeeds 70% of the time and one that truly succeeds 85% of the time. This run: ${tally.passes.worse} and ${tally.passes.better} passes. The calipers' ranges ${tally.overlap > 0 ? `overlap by ${Math.round(tally.overlap * 100)} percentage points` : 'stand apart'}.`}
+            label="A trial tally board for two simulated policies"
             describedBy={descriptionId}
           >
             {PARTS.map((part, index) => (part.kind === 'slot' ? slot(part.slot) : <PartView key={index} part={part} />))}
           </IsoFigure>
         </AnatomyStage>
       }
-      caption="Each caliper spans a 95% confidence interval, which usually narrows when you raise the trial count from 10 to 300."
+      caption="Each caliper shows a 95% confidence interval for one policy’s success rate. To compare policies, estimate the difference between their rates."
       method={
         <>
           <p>
-            An illustrative pair, not measured robots: one policy truly succeeds 70% of the time, the other 85%. Each
-            trial is a seeded, independent pass or failure at the policy&apos;s true rate.
+            The simulation fixes the two success rates at 70% and 85%. Each policy draws independent trials at its own rate.
+            Choosing 50 or 300 trials extends the same sequence. Running the trials again draws a fresh sequence.
           </p>
           <p id={descriptionId}>
-            The back row of tiles and the rule in front of it belong to the 70% policy, whose plate carries one bump;
-            the front rule and row belong to the 85% policy, whose plate carries two. A light tile is a passed trial and a
-            dark tile a failed one. Each caliper closes on the exact Clopper-Pearson 95% interval for its policy&apos;s true success rate: the
-            lowest rate under which the tally&apos;s passes or more would have a 2.5% chance, and the highest under which
-            that many or fewer would. The cursor between the jaws marks the measured rate, the pins in the channel mark the
-            true rates, and the blue bar spans the stretch the two intervals share. The chances come from the two
-            binomial distributions, summed exactly: at {count} trials each, the 70% policy passes at least as many trials
-            as the 85% policy in {chanceWords(chanceWorseTies(count))}, and the intervals stand apart in{' '}
-            {chanceWords(chanceApart(count))}. Intervals that overlap do not prove two policies equal, and a formal test
-            can find a difference before they separate; the jaws show how much a tally pins down.
+            The back caliper follows the 70% policy and the front caliper follows the 85% policy. Each pin marks a true
+            rate. The moving cursor marks the observed rate, and the caliper jaws mark its confidence limits.
+          </p>
+          <p>
+            The jaws use the exact Clopper–Pearson method. Over repeated independent samples of a fixed size,
+            this procedure covers the true rate at least 95% of the time for each policy. A run with all passes
+            still leaves room for failure. Values in the table are rounded to a tenth of a percentage point.
+          </p>
+          <p>
+            Across sets of {count} trials per policy, the entire 85% policy interval sits above the 70% policy
+            interval in about {chanceWords(chanceApart(count))}. This frequency comes from the two binomial distributions.
           </p>
           <p>
             Sources:{' '}

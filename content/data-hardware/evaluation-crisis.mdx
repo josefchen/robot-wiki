@@ -11,6 +11,7 @@ citations:
   - tri-lbm-2025
   - diffusion-policy-2023
   - optimal-stopping-2025
+  - newcombe-independent-proportions-1998
   - libero-2023
   - libero-plus-2025
   - simpler-2024
@@ -124,6 +125,8 @@ Real trials are slow, so results rest on few. TRI tested its Large Behavior Mode
 TRI plots the whole spread of success probabilities each policy's trials support. It warns that many robotics papers risk measuring statistical noise, with too few trials to detect a real difference <Cite id="tri-lbm-2025" />. Snyder and colleagues add that a test finding no significant difference does not show two policies are equivalent <Cite id="optimal-stopping-2025" />.
 
 <TrialTally className="my-6" />
+
+Reset the board and choose 300 trials. The 70% policy passes 224 times (74.7%) and the 85% policy passes 246 times (82%). Their individual intervals overlap. How much better did the second policy do? Its observed lead is 7.3 percentage points. Newcombe’s method for two independent samples gives a 95% interval of 0.7 to 13.9 points for that lead <Cite id="newcombe-independent-proportions-1998" />. Both ends are above zero. The simulation’s true gap is 15 points, so this particular interval misses its size.
 
 Deep reinforcement learning met the same problem <Cite id="henderson-rl-matters-2018" /> and answered with interval estimates and performance profiles instead of point estimates <Cite id="agarwal-statistical-precipice-2021" />.
 

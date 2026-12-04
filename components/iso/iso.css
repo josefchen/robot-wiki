@@ -93,6 +93,27 @@
 /* The site's figure stage for an isometric drawing (components/iso/anatomy-stage.tsx). */
 [data-anatomy-stage] .iso-svg{max-width:calc(var(--anatomy-view-width,600px) * 1.6);margin-inline:auto}
 [data-anatomy-drawing]{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+
+.tally-results {
+  width: 100%;
+  margin-block: 0.4rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-align: start;
+}
+.tally-results :is(th, td) {
+  padding: 0.2rem 0.45rem 0.2rem 0;
+  vertical-align: top;
+  text-align: inherit;
+}
+.tally-results tr > :last-child { padding-inline-end: 0; }
+.tally-results thead { border-bottom: 1px solid var(--line); }
+.tally-results thead th { font-weight: 600; }
+.tally-results tbody th { font-weight: 400; }
+.tally-results tbody tr:first-child > * { padding-top: 0.4rem; }
 /*
  * On a phone the whole machine stays in view. The svg is exactly as wide as
  * its stage and its viewBox meets it, so no part is ever cut at the edge.
