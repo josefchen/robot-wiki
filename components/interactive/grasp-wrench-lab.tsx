@@ -667,7 +667,7 @@ export function GraspWrenchLab({ className }: { className?: string }) {
       method={
         <>
           <p>
-            The eight pulls pass through the center and exert zero torque. A pure twist exerts torque with zero net force.
+            The eight pulls pass through the center and exert zero torque. The twist tests apply a couple, a torque with zero net force.
             Each directional test allows as much squeezing force as needed. For the dial, the fingers share one unit of
             normal force, and torque is divided by the square&apos;s half-width. Its Ferrari-Canny margin is ε = 0.444
             for the starting grasp. At a corner the model uses the inward normal of the next edge counterclockwise.
