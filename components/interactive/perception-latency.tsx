@@ -260,7 +260,7 @@ export function PerceptionLatency({ className }: { className?: string }) {
     next();
   };
 
-  const plainReadout = `At the model limit of about ${speedKmh} km/h, the drone travels ${metres(blindM)} forward before detection and ${metres(swerveM)} forward during the swerve. There is no time to spare.`;
+  const plainReadout = `At the model speed limit of about ${speedKmh} km/h, the drone travels ${metres(blindM)} forward before detection and ${metres(swerveM)} forward during the swerve. There is no time to spare.`;
   const cameraWords = camera === 'event' ? 'Event camera' : camera === 'stereo' ? 'Stereo' : 'Manual delay';
   const restCoil = RIG.coilAt(0, 0, turns);
 
@@ -475,7 +475,7 @@ export function PerceptionLatency({ className }: { className?: string }) {
             form="state"
             open
             summary="Current sense-and-avoid budget"
-            description={`At ${formatSeconds(latencyS)} of perception latency and ${agility} m/s² sideways acceleration, the model limit is ${formatSpeed(speed)}. The delay and the ${formatSeconds(tAvoid)} swerve use all ${formatSeconds(ttc)} available, with no time to spare.`}
+            description={`At ${formatSeconds(latencyS)} of perception latency and ${agility} m/s² sideways acceleration, the model speed limit is ${formatSpeed(speed)}. The delay and the ${formatSeconds(tAvoid)} swerve use all ${formatSeconds(ttc)} available, with no time to spare.`}
             states={[
               { label: 'latency', value: formatSeconds(latencyS) },
               { label: 'agility', value: `${agility} m/s²` },

@@ -580,7 +580,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/perception-latency.tsx',
     route: '/adjacent/drones/',
     quantityNames: ['latency', 'speed'],
-    text: 'At 70 ms of perception latency and 25 m/s² sideways acceleration, the model limit is 19.21 m/s. The delay and the 346 ms swerve use all 416 ms available, with no time to spare.',
+    text: 'At 70 ms of perception latency and 25 m/s² sideways acceleration, the model speed limit is 19.21 m/s. The delay and the 346 ms swerve use all 416 ms available, with no time to spare.',
   },
   {
     component: 'AppearancePhysicsPush',
