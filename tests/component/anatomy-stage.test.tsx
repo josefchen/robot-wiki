@@ -338,7 +338,7 @@ describe('valueTextCovers', () => {
     expect(valueTextCovers('1,505 units at slot 120, nudge \u22120.056', 'nudge -0.056 · 1505 units · slot 120')).toBe(true);
     expect(valueTextCovers(null, 'Aim inside')).toBe(false);
     expect(valueTextCovers('50% along the stroke. Aim inside · pen held at the fence', 'Aim inside · pen held at the fence')).toBe(true);
-    expect(valueTextCovers('0, frictionless', 'All eight centered pulls hold. A pure twist can still turn the block.')).toBe(false);
+    expect(valueTextCovers('0, frictionless', 'All eight centered pulls hold. A pure torque is unbalanced at this pose.')).toBe(false);
     expect(valueTextCovers('0.05', 'The grip resists all eight pulls and also resists twisting')).toBe(false);
   });
 });

@@ -240,7 +240,7 @@ describe('GraspWrenchLab main view', () => {
     expect(container.querySelectorAll('[data-push="resisted"]')).toHaveLength(3);
     expect(container.querySelectorAll('[data-push="slips"]')).toHaveLength(5);
     expect(container.querySelector('[data-readout]')).toHaveTextContent(
-      '5 of 8 pulls slip free: the grip fails',
+      '5 of 8 centered pulls cannot be balanced.',
     );
   });
 
@@ -257,13 +257,13 @@ describe('GraspWrenchLab main view', () => {
     }
     const vertices = container.querySelector('[data-wrench="hull"] polygon')?.getAttribute('points')?.split(' ');
     expect(new Set(vertices).size).toBe(4);
-    expect(container.querySelector('[data-readout]')).toHaveTextContent('All eight centered pulls hold. A pure twist can still turn the block.');
+    expect(container.querySelector('[data-readout]')).toHaveTextContent('All eight centered pulls hold. A pure torque is unbalanced at this pose.');
     expect(screen.getByText('origin', { selector: 'dt' }).nextElementSibling).toHaveTextContent('on the boundary');
     const twist = (direction: string) => screen.getByText(direction + ' twist', { selector: 'dt' }).nextElementSibling;
-    expect(twist('clockwise')).toHaveTextContent('can turn the block');
-    expect(twist('counterclockwise')).toHaveTextContent('can turn the block');
+    expect(twist('clockwise')).toHaveTextContent('unbalanced at this pose');
+    expect(twist('counterclockwise')).toHaveTextContent('unbalanced at this pose');
     fireEvent.change(screen.getByRole('slider', { name: /contact 4 position/i }), { target: { value: '0.370' } });
-    expect(twist('clockwise')).toHaveTextContent('can turn the block');
+    expect(twist('clockwise')).toHaveTextContent('unbalanced at this pose');
     expect(twist('counterclockwise')).toHaveTextContent('held');
     fireEvent.change(surface, { target: { value: '0.05' } });
     expect(twist('clockwise')).toHaveTextContent('held');

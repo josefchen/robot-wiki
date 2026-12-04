@@ -146,8 +146,8 @@ export function edgeName(s: number): string {
 
 export function noteText(closed: boolean, slipping: number) {
   if (closed) return 'The grip resists all eight pulls and also resists twisting';
-  if (slipping === 0) return 'All eight centered pulls hold. A pure twist can still turn the block.';
-  return `${slipping} of ${PUSH_COUNT} pulls ${slipping === 1 ? 'slips' : 'slip'} free: the grip fails`;
+  if (slipping === 0) return 'All eight centered pulls hold. A pure torque is unbalanced at this pose.';
+  return `${slipping} of ${PUSH_COUNT} centered pulls cannot be balanced.`;
 }
 
 /** The zero-wrench ring is solid only in the three-dimensional interior. */
@@ -322,7 +322,7 @@ export function GraspWrenchLab({ className }: { className?: string }) {
         setTested(finished);
       }
       const readout = readoutEl();
-      const status = `Pull ${station + 1} of ${PUSH_COUNT} · ${PULL_DIRECTIONS[station]} · ${pull > 0 ? (held ? 'held' : 'slips') : 'moving to its station'}`;
+      const status = `Pull ${station + 1} of ${PUSH_COUNT} · ${PULL_DIRECTIONS[station]} · ${pull > 0 ? (held ? 'held' : 'unbalanced') : 'moving to its station'}`;
       if (readout && readout.textContent !== status) readout.textContent = status;
       frame = requestAnimationFrame(tick);
     };
@@ -643,8 +643,8 @@ export function GraspWrenchLab({ className }: { className?: string }) {
             <div className="font-sans text-sm text-text-dim">
               Each dot combines a fingertip force with its turning moment. The ring marks zero force and zero moment.{' '}
               {closed ? 'The shaded hull surrounds the ring in all three dimensions.'
-                : analysis.hull.fullDim ? 'The ring lies on the surface of the hull. At least one disturbance can move the block.'
-                : 'The hull has no volume. Some disturbances can move the block even when the ring looks enclosed in this view.'}
+                : analysis.hull.fullDim ? 'The ring lies on the surface of the hull. The contacts cannot balance every load.'
+                : 'The hull has no volume. Some loads are unbalanced even when the ring looks enclosed in this view.'}
             </div>
             {wrenchView}
           </div>
@@ -668,7 +668,7 @@ export function GraspWrenchLab({ className }: { className?: string }) {
         <>
           <p>
             The eight pulls pass through the center and exert zero torque. The twist tests apply a couple, a torque with zero net force.
-            Each directional test allows as much squeezing force as needed. For the dial, the fingers share one unit of
+            The drawn displacement marks an unbalanced pull. Each test allows as much squeezing force as needed. For the dial, the fingers share one unit of
             normal force, and torque is divided by the square&apos;s half-width. Its Ferrari-Canny margin is ε = 0.444
             for the starting grasp. At a corner the model uses the inward normal of the next edge counterclockwise.
           </p>
@@ -703,8 +703,8 @@ export function GraspWrenchLab({ className }: { className?: string }) {
               { label: 'force closure', value: closed ? 'yes' : 'no' },
               { label: 'epsilon', value: analysis.epsilon.toFixed(3) },
               { label: 'origin', value: closed ? 'strictly inside the hull' : 'on the boundary in three dimensions' },
-              { label: 'clockwise twist', value: twists.clockwise ? 'held' : 'can turn the block' },
-              { label: 'counterclockwise twist', value: twists.counterclockwise ? 'held' : 'can turn the block' },
+              { label: 'clockwise twist', value: twists.clockwise ? 'held' : 'unbalanced at this pose' },
+              { label: 'counterclockwise twist', value: twists.counterclockwise ? 'held' : 'unbalanced at this pose' },
             ]}
           />
         </>
