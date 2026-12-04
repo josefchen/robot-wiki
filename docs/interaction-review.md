@@ -148,6 +148,10 @@ The 63rd article shows why the unfinished packing run delivered three of four ob
 
 The 64th article checks what an apple-picking simulator predicted on a real rig. Fitting the simulator improved force prediction. The researchers found similar errors in junction displacement. The news row leads to the measured comparison, and the worked question sends readers back to the appropriate evidence. The new export adds one question to 153 previously tested figures and questions whose rendered subtrees matched the preceding export. A public X post led to Sydekick’s calibration of a real cable. The guide and overview distinguish its 36 simulated bottle cells from its physical insertion footage. The news search ran through 19:22 UTC. [Measurements, sources and browser evidence](reviews/2026-12-04-digital-twin.md)
 
+### Contact predictions, one demonstration and a simulated replay, 4 December
+
+A source demonstration helped a robot learn USB insertion after practicing on the connector. A startup counted intact egg pickups. Its film shows one egg slipping free and rolling away uncracked. DexFaith checked whether a simulated object followed the object that the camera filmed. Each example now leads to the physical trial count, video timestamp or reconstructed path that defines success. The hand comparison and the slip scene have new readings, and stepping back from the poster now moves the timeline with the drawing in all six players. News intake through 20:08:33 UTC includes FOFO’s 20:00 announcement of a firm $1 million robot-data order. [Article changes, evidence and interaction checks](reviews/2026-12-04-contact-feedback.md)
+
 ### Next pass
 
 1. Start at the current production revision, compare the exported route and figure IDs with these ledgers, and repeat the relevant tests for every new or changed placement. Record any new input modality or change to a model's assumptions.
