@@ -1,6 +1,7 @@
 'use client';
 
 import { FigureReplayButton } from '@/components/motion/figure-replay-button';
+import { useHydrated } from '@/components/motion/use-hydrated';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { ChartDescription } from '@/components/ui';
 import {
@@ -166,6 +167,7 @@ interface Refs {
 }
 
 export function PerceptionLatency({ className }: { className?: string }) {
+  const interactive = useHydrated();
   const uid = useId();
   const descriptionId = `${uid}-description`;
   const [delaySetting, setDelaySetting] = useState<DelaySetting>('stereo');
@@ -370,40 +372,44 @@ export function PerceptionLatency({ className }: { className?: string }) {
       heading="How much distance does a camera delay use?"
       controls={
         <>
-          <PresetGroup<CameraId>
-            label="Detection model"
-            presets={CAMERA_PRESETS}
-            value={camera}
-            onChange={(id) => choose(() => setDelaySetting(id))}
-            testId="camera"
-          />
-          <PresetGroup
-            label="Sideways acceleration"
-            presets={AGILITY_PRESETS}
-            value={String(agility)}
-            onChange={(id) => choose(() => setAgility(Number(id) as Agility))}
-            testId="agility"
-          />
-          <FigureReplayButton
-            type="button"
-            data-brand-control-id="control:secondary-action"
-            onClick={() => {
-              // Reduced motion keeps the still pose: the run never starts.
-              if (!running && typeof window.matchMedia === 'function' && asksForStillness()) return;
-              setRunning((value) => !value);
-            }}
-            data-testid="corridor-run"
-            playing={running}
-            stillText="The two bands show the full run."
-          >
-            {running ? 'Stop the run' : 'Fly the corridor'}
-          </FigureReplayButton>
+          {interactive && (
+            <>
+              <PresetGroup<CameraId>
+                label="Detection model"
+                presets={CAMERA_PRESETS}
+                value={camera}
+                onChange={(id) => choose(() => setDelaySetting(id))}
+                testId="camera"
+              />
+              <PresetGroup
+                label="Sideways acceleration"
+                presets={AGILITY_PRESETS}
+                value={String(agility)}
+                onChange={(id) => choose(() => setAgility(Number(id) as Agility))}
+                testId="agility"
+              />
+              <FigureReplayButton
+                type="button"
+                data-brand-control-id="control:secondary-action"
+                onClick={() => {
+                  // Reduced motion keeps the still pose: the run never starts.
+                  if (!running && typeof window.matchMedia === 'function' && asksForStillness()) return;
+                  setRunning((value) => !value);
+                }}
+                data-testid="corridor-run"
+                playing={running}
+                stillText="The two bands show the full run."
+              >
+                {running ? 'Stop the run' : 'Fly the corridor'}
+              </FigureReplayButton>
+            </>
+          )}
           <InstrumentReadout data-testid="latency-plain-readout" className="basis-full">
             {plainReadout}
           </InstrumentReadout>
         </>
       }
-      adjust={
+      adjust={interactive && (
         <>
           <ControlField className="w-full basis-full content-start sm:max-w-sm">
             <ControlLabel htmlFor="perception-latency" value={formatSeconds(latencyS)}>
@@ -426,7 +432,7 @@ export function PerceptionLatency({ className }: { className?: string }) {
           </ControlField>
           <InstrumentReset onClick={reset} />
         </>
-      }
+      )}
       stage={
         <AnatomyStage
           viewWidth={RIG.WIDTH}

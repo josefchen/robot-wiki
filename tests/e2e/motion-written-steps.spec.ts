@@ -14,6 +14,10 @@ test.describe('written motion scenes', () => {
 
   test('the former corridor player link opens the fixed-speed comparison without scripts', async ({ page }) => {
     await page.goto('/adjacent/drones/#sense-avoid');
+    const figure = page.locator('[data-figure-frame="perception-latency"]');
+    await expect(figure.getByRole('button')).toHaveCount(0);
+    await expect(figure.locator('input[type=range]')).toHaveCount(0);
+    await expect(figure.getByTestId('latency-plain-readout')).toContainText('1.3 m forward');
     const comparison = page.getByRole('region', { name: 'What if the drone keeps its speed?' });
     await expect(comparison.getByRole('heading')).toBeInViewport();
     const table = comparison.getByRole('table');

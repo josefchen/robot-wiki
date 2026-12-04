@@ -13,7 +13,7 @@
  * motion the click activates the scene paused on the poster still; the
  * reader then steps between beat end-states.
  */
-import { useId, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { StaticTimeProvider } from './scene-context';
 import {
   beatSpans,
@@ -21,6 +21,7 @@ import {
   type SceneDefinition,
 } from './timeline';
 import { usePrefersReducedMotion } from './use-reduced-motion';
+import { useHydrated } from './use-hydrated';
 import {
   InstrumentReset,
   INSTRUMENT_PRIMARY_CONTROL_CLASS,
@@ -35,11 +36,6 @@ import {
   useSceneSource,
 } from './scene-chrome';
 import ScenePlayer from './scene-player';
-
-// A static export can always offer the written sequence. Playback needs React.
-const subscribeToMount = () => () => {};
-const mounted = () => true;
-const prerendered = () => false;
 
 export interface SceneMountProps {
   scene: SceneDefinition;
@@ -76,7 +72,7 @@ export function SceneMount({
   const className = anchorId
     ? ['scroll-mt-16 lg:scroll-mt-4', frameClassName].filter(Boolean).join(' ')
     : frameClassName;
-  const canPlay = useSyncExternalStore(subscribeToMount, mounted, prerendered);
+  const canPlay = useHydrated();
   const [active, setActive] = useState(false);
   const [autoPlay, setAutoPlay] = useState(false);
   const [initialStep, setInitialStep] = useState<1 | -1 | undefined>();
