@@ -495,8 +495,8 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /rl-sim2real/sim2real-transfer/	teacher-student	Leg-reading noise, the proprioceptive degradation, currently 60 percent	0	Guess matches the real ground · no readings missing / Illustrative teaching model, not measured robot data
 /rl-sim2real/sim2real-transfer/	teacher-student	Leg-reading noise, the proprioceptive degradation, currently 60 percent	100	Guess off the real ground by 17.1 cm on average · 24 of 24 readings missing / Illustrative teaching model, not measured robot data
 /rl-sim2real/sim2real-transfer/	teacher-student	Reset	activated	Guess off the real ground by 1.0 cm on average · 3 of 24 readings missing / Illustrative teaching model, not measured robot data
-/rl-sim2real/sim2real-transfer/	scanned-twin-check	As scanned	activated	Correlations as reported
-/rl-sim2real/sim2real-transfer/	scanned-twin-check	Motion settings tuned	activated	Correlations as reported
+/rl-sim2real/sim2real-transfer/	scanned-twin-check	As scanned	activated	The measured correlation is 0.18.
+/rl-sim2real/sim2real-transfer/	scanned-twin-check	Motion settings tuned	activated	The measured correlation is 0.844.
 /rl-sim2real/why-rl-locomotion/	contact-geometry	Thinner than a card (0.5 mm)	activated	One 0.5 mm error · legs reach · peg goes in / Illustrative; gaps drawn larger / Exact error: 0.5 mm
 /rl-sim2real/why-rl-locomotion/	contact-geometry	A coin's thickness (2 mm)	activated	One 2.0 mm error · legs reach · peg jams / Illustrative; gaps drawn larger / Exact error: 2.0 mm
 /rl-sim2real/why-rl-locomotion/	contact-geometry	A thumb's width (25 mm)	activated	One 25.0 mm error · legs fall short · peg jams / Illustrative; gaps drawn larger / Exact error: 25.0 mm
