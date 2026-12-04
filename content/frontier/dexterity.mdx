@@ -7,6 +7,7 @@ order: 2
 status: published
 lastReviewed: "2026-12-04"
 citations:
+  - hemlock-egg-case-2026
   - foretac-2026
   - tacforesight-2026
   - finest-insertion-2026
@@ -114,6 +115,10 @@ Squeezing harder can save a slipping glass and crush a fragile chip. In October,
 One of the 15 completed grasps in the last row missed the stricter test. Both columns use all 20 attempts. The stricter rule also requires keeping contact within the preset force and contact-loss limits. The authors trained the touch prediction and scoring models before these trials. [ForeTac trial rules and table I, pages 5 and 6](https://arxiv.org/pdf/2610.18118v2#page=5)
 
 Recovery calls for a disturbance during the task. In June, the TacForeSight researchers changed the height of a surface during wiping and changed the angle during card swiping. In their comparison with the predicted touch features removed, the arm recovered **and** finished 3 of 20 attempts on each task. With those features, it finished 17 of 20 disturbed wipes and 18 of 20 disturbed swipes. The training set included examples of recovering from disturbances <Cite id="tacforesight-2026" />. [Recovery comparison, table III](https://arxiv.org/html/2606.11184v1#S4.T3)
+
+### What counted as picking up the egg?
+
+Hemlock, a startup that collects force data from a wearable bracelet, fine-tuned π0.5 twice on nine minutes of a person picking up an egg. With video alone the robot lifted an egg without cracking it in **1 of 10 trials**. With the bracelet signal added to the training data, it did so in **10 of 10**. That is the company's scoring rule. One filmed baseline attempt lifts the egg and then lets it roll away intact. Placing the egg on the dish would require a second check <Cite id="hemlock-egg-case-2026" />. [Watch the slipping egg at 0:36](https://hemlock.inc/media/hemlock_egg_case_study_dark_v11.mp4#t=36) · [Read the scoring rule at 1:25](https://hemlock.inc/media/hemlock_egg_case_study_dark_v11.mp4#t=85)
 
 <span id="the-bet-against-touch" />
 ## The bet on video: learn hands by watching people

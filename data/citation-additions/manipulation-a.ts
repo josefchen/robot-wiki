@@ -7,6 +7,15 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'hemlock-egg-case-2026',
+    title: 'Force data for physical AI: the π0.5 egg case study',
+    authors: ['Hemlock'],
+    year: 2026,
+    venue: 'Company experiment and demonstration video',
+    url: 'https://hemlock.inc/#case-study',
+    type: 'blog',
+  },
+  {
     id: 'foretac-2026',
     title: 'ForeTac: Predictive Contact Guidance for Generative Robot Policies',
     authors: [

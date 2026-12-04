@@ -1,0 +1,72 @@
+import { expect, test } from '@playwright/test';
+
+const dexterity = '/frontier/dexterity/';
+
+test('stepping a paused slip separates the correction from the final grip', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(dexterity + '#tactile-slip');
+  const figure = page.locator('#tactile-slip');
+  const readout = figure.getByTestId('motion-readout');
+  await expect(readout).toContainText('Stopped 3 mm lower');
+  await figure.locator('[data-figure-fold="adjust"] > summary').press('Enter');
+  await figure.getByRole('button', { name: 'Step back one beat' }).press('Enter');
+  await expect(readout).toContainText('Grip increasing');
+  await expect(readout).not.toContainText('6 N');
+  await figure.getByTestId('motion-step-back').press('Enter');
+  await expect(readout).toContainText('extra 0.8 N pulls down');
+  await figure.getByTestId('motion-step-back').press('Enter');
+  await expect(readout).toContainText('4 N per pad');
+  for (let i = 0; i < 3; i++) await figure.getByTestId('motion-step-forward').press('Enter');
+  await expect(readout).toContainText('final grip 6 N per pad');
+  await expect(figure.getByTestId('motion-play')).toHaveAccessibleName('Play the scene');
+});
+
+test('active-motion order agrees with the sources when reversed on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto(dexterity);
+  const figure = page.getByTestId('hand-comparison');
+  const active = figure.getByRole('button', { name: 'Active motions' });
+  await active.press('Enter');
+  const cards = figure.locator('[data-testid^="hand-card-"]');
+  await expect(cards.nth(0)).toContainText('20 active, 24 joints');
+  await expect(cards.nth(1)).toContainText('16 active, 20 total');
+  await figure.locator('[data-figure-fold="adjust"] > summary').press('Enter');
+  await figure.getByRole('button', { name: 'Reverse the order' }).press('Enter');
+  await expect(active).toHaveAttribute('aria-pressed', 'true');
+  await expect(cards.nth(0)).toContainText('16 active, 20 total');
+  await expect(cards.nth(1)).toContainText('20 active, 24 joints');
+  await expect(cards.nth(2)).toContainText('22 proposed');
+  await expect(figure.getByTestId('hand-card-figure-02-03')).toContainText('16 on Figure 02');
+  await expect(figure.getByTestId('hand-card-figure-02-03')).toContainText('29 mN on Figure 03');
+});
+
+test.describe('without scripts', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+
+  test('the hand data, trade-offs and both hardware outcomes are readable', async ({ page }) => {
+    await page.goto(dexterity);
+    const figure = page.getByTestId('hand-comparison');
+    await expect(figure.getByRole('button')).toHaveCount(0);
+    await figure.locator('[data-figure-fold="method"] > summary').press('Enter');
+    await expect(figure.getByTestId('hand-row-tesla-optimus-gen3')).toContainText('Musk later said the design failed');
+    await expect(figure.getByRole('link', { name: 'Figure 03 fingertips' })).toHaveAttribute('href', /introducing-figure-03/);
+    const trials = page.getByRole('table').filter({ hasText: 'What guided the grasp' });
+    await expect(trials.getByRole('row', { name: 'Vision with predicted-contact guidance 15 of 20 14 of 20' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Read the scoring rule at 1:25' })).toHaveAttribute('href', /mp4#t=85$/);
+  });
+
+  test('the news paths open the exact digital-twin and hardware comparisons', async ({ page }) => {
+    for (const [id, heading, rowName] of [
+      ['dexfaith-replay', 'Did the simulated object follow the filmed object?', 'Measured motion 3 cm 6 of 224'],
+      ['robotzero-contact', 'Can a robot act on a prediction about touch?', 'Vision alone 6 of 20 4 of 20'],
+    ]) {
+      await page.goto('/now/#what-changed');
+      const row = page.locator(`[data-now-row="${id}"]`);
+      const closed = page.locator('#what-changed details:not([open])').filter({ has: row });
+      if (await closed.count()) await closed.locator('summary').press('Enter');
+      await row.getByRole('link', { name: /^Compare / }).press('Enter');
+      await expect(page.getByRole('heading', { name: heading })).toBeInViewport();
+      await expect(page.getByRole('row', { name: rowName })).toBeVisible();
+    }
+  });
+});

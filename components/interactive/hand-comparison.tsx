@@ -3,6 +3,7 @@
 import { useId, useMemo, useState } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { TableScroll } from '@/components/ui';
+import { useHydrated } from '@/components/ui/use-hydrated';
 import {
   INSTRUMENT_TOGGLE_CLASS,
   InstrumentFigure,
@@ -147,6 +148,7 @@ function HandCard({ hand, selected }: { hand: DexterousHand; selected: boolean }
 }
 
 export function HandComparison({ className }: { className?: string }) {
+  const hydrated = useHydrated();
   const [sort, setSort] = useState<{
     key: HandSortKey;
     direction: SortDirection;
@@ -187,7 +189,7 @@ export function HandComparison({ className }: { className?: string }) {
       className={className}
       kicker="Dexterous hands"
       heading="Only Shadow publishes both touch sensitivity and price"
-      controls={
+      controls={hydrated && (
         <PresetGroup<HandSortKey>
           label="Sort by"
           presets={SORT_PRESETS}
@@ -195,8 +197,8 @@ export function HandComparison({ className }: { className?: string }) {
           onChange={(key) => setSort({ key, direction: defaultDirectionFor(key) })}
           testId="hand-sort"
         />
-      }
-      adjust={
+      )}
+      adjust={hydrated && (
         <>
           <button
             data-brand-control-id="control:secondary-action"
@@ -244,7 +246,7 @@ export function HandComparison({ className }: { className?: string }) {
           </div>
           <InstrumentReset onClick={reset} />
         </>
-      }
+      )}
       stage={
         <FigureStage
           footer={
@@ -323,6 +325,7 @@ export function HandComparison({ className }: { className?: string }) {
                       <span className="block text-text-dim">
                         {hand.maker} · {hand.actuation}
                       </span>
+                      {!hydrated && <span className="mt-1 block text-text-dim">{hand.tradeoff}</span>}
                     </th>
                     <td className={cx(TABLE_CELL, 'min-w-28 tabular-nums')}>{hand.dofDisplay}</td>
                     <td className={cx(TABLE_CELL, 'min-w-28 tabular-nums')}>
