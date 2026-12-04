@@ -69,6 +69,19 @@ test('browser Back restores the written lesson on a script-free desktop', async 
   }
 });
 
+test('a failed script download leaves a usable lesson and its worked answer', async ({ page }) => {
+  await page.route('**/*', request => request.request().resourceType() === 'script'
+    ? request.abort()
+    : request.continue());
+  await page.goto(guide + '#whereami');
+  const lesson = page.locator('article[data-explainer-text="whereami"]');
+  await expect(lesson.getByRole('heading', { name: EXPLAINER_WORDS.whereami.question })).toBeInViewport();
+  await expect(page.locator('[data-x="question"]')).toBeHidden();
+  await expect(page.locator('[data-next]')).toBeHidden();
+  await lesson.locator('.check summary').press('Enter');
+  await expect(lesson.locator('.check p')).toContainText('5.0 to 5.5 cm');
+});
+
 test('a fresh sighting can reduce the rover’s uncertainty and increase its actual miss', async ({ page }) => {
   test.setTimeout(60_000);
   await page.setViewportSize({ width: 390, height: 844 });

@@ -150,11 +150,11 @@
 .explainers .in-words ul { margin: 4px 0 0; padding-left: 20px; columns: 2 14ch; color: var(--ink); }
 .explainers .in-words .check { margin-top: 8px; }
 .explainers .in-words .check summary { font-size: 1em; }
+/* A failed script request leaves the same usable reading path as a browser with scripts off. */
+.explainers .guide-lesson:has(> header > [data-x='question']:not([id])) > :not(.in-words),
+.explainers .steps:has(> .dots:empty) > :is(.dots, .nav) { display: none; }
+.explainers .steps:has(> .dots:empty) { grid-template-columns: minmax(0, 1fr); }
 @media (scripting: none) {
-  .explainers .guide-lesson > :not(.in-words),
-  .explainers .steps .nav,
-  .explainers .steps .dots { display: none; }
-  .explainers .steps { grid-template-columns: minmax(0, 1fr); }
   .explainers .in-words h4 { font-size: 1.125rem; }
   .explainers .in-words article + article { margin-top: 24px; }
 }
