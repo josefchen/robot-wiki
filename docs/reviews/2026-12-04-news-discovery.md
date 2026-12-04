@@ -33,7 +33,9 @@ The Digit 5 resurfaced in the news search. Agility dates its unveiling to 15 Sep
 
 ## What deserves the next article?
 
-The first lead became a worked article later on 4 December. It reconstructs one physical packing result and shows eight possible whiteboard score sheets that fit the same mean. [Scoring a Robot’s Progress](../../content/data-hardware/scoring-task-progress.mdx) · [Follow-up and company news](2026-12-04-task-progress.md)
+The first two leads became worked articles later on 4 December. The digital twin guide compares the force and junction motion recorded during the same apple pulls, then asks which outcome warrants an orchard trial. [Testing a Robot’s Digital Twin](../../content/rl-sim2real/testing-a-digital-twin.mdx)
+
+The progress guide follows another experiment. It reconstructs one physical packing result and shows eight possible whiteboard score sheets that fit the same mean. [Scoring a Robot’s Progress](../../content/data-hardware/scoring-task-progress.mdx) · [Follow-up and company news](2026-12-04-task-progress.md)
 
 | Reader question | Evidence worth following |
 | --- | --- |
