@@ -473,7 +473,7 @@ export function ActionTokenization({
             {AFTER_RUNS.map((run, index) => renderRun(run, `after-${index}`))}
           </IsoFigure>
           <div className="mt-3 font-sans text-sm text-text-dim" data-testid="tok-detail-intro">
-            The needle shows the {gloss} command, {command}. The slot centre shows what the arm would receive, {center.toFixed(4)}.
+            The needle shows the {gloss} command, {command}. The decoder reads the slot centre, about {center.toFixed(4)} on the same scale.
           </div>
           <IsoFigure
             width={DETAIL_WIDTH}
@@ -578,7 +578,7 @@ export function ActionTokenization({
           />
         </>
       }
-      source="The movement, scale and word labels are illustrative. OpenVLA sets the scale for each motion from its training data."
+      source="The movement and word labels are illustrative. These commands use a unitless scale. OpenVLA sets each motion’s scale from its training data."
     />
   );
 }
