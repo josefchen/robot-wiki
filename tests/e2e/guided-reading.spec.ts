@@ -92,6 +92,8 @@ test('a fresh sighting can reduce the rover’s uncertainty and increase its act
   await expect(reading).toContainText('67% of its previous area');
   await expect(reading).toContainText('5.0 cm from the simulated rover before this reading and 5.5 cm after');
   await expect(look).toBeFocused();
+  await rover.locator('[data-x="stage"]').scrollIntoViewIfNeeded();
+  await expect(rover.locator('.tag').filter({ hasText: 'Cloud before looking' })).toBeHidden();
 });
 
 test('switching sensor quality twice keeps the last choice while the camera moves', async ({ page }) => {

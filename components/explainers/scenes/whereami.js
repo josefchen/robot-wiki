@@ -9,6 +9,7 @@ const QA = 0.015, QC = 0.05; // doubt added per metre driven (variance, square m
 const SENSOR = { good: 0.05, poor: 0.25 }; // spread of one reading (one standard deviation, metres)
 const P0 = 0.03 * 0.03; // it knows its starting spot well
 const START = [-1.5, 0], END_X = 2.0;
+const MIN_LABEL_RADIUS = 0.22; // Below this size the label would cover the rover and its estimate.
 const LANDMARKS = [{ x: 0.55, z: -0.95, face: 0 }, { x: 1.8, z: -0.85, face: 0 }];
 const SEED_MOVE = 2, SEED_LOOK = 10;
 
@@ -167,9 +168,15 @@ export default {
     const L = {
       guess: stage.label('Where it thinks it is', () => v3(st.x[0], 0.03, st.x[1]), { tone: 'focus' }).show(false),
       truth: stage.label('Where it really is', () => v3(st.truth[0] - 0.04, 0.3, st.truth[1])).show(false),
-      cloud: stage.label('Cloud of doubt', () => (cloud.size > 0.22 ? nearEdge() : null), { tone: 'focus' }).show(false), // hidden while the cloud is too small to point at
+      cloud: stage.label('Cloud of doubt', () => (cloud.size > MIN_LABEL_RADIUS ? nearEdge() : null), { tone: 'focus' }).show(false),
       landmark: stage.label('Landmark it knows', () => marks[0].boardWorld().add(v3(0, 0.16, 0))).show(false),
-      before: stage.label('Cloud before looking', () => { if (!before.visible) return null; const { x, P } = before.info, s = Math.sqrt(P[2]); return v3(x[0] + (2 * P[1]) / s, Y, x[1] + 2 * s); }).show(false),
+      before: stage.label('Cloud before looking', () => {
+        if (!before.visible) return null;
+        const { x, P } = before.info;
+        if (ellipseOf(P).A <= MIN_LABEL_RADIUS) return null;
+        const s = Math.sqrt(P[2]);
+        return v3(x[0] + (2 * P[1]) / s, Y, x[1] + 2 * s);
+      }).show(false),
       reading: stage.label('Where the landmark says it is', () => (pin.visible ? pin.position.clone().add(v3(0, 0.5, 0)) : null), { tone: 'plain' }).show(false),
       other: stage.label('With a good sensor', () => (other.visible && otherInfo ? v3(otherInfo.x[0] - 2 * Math.sqrt(otherInfo.P[0]), Y, otherInfo.x[1]) : null)).show(false),
     };
