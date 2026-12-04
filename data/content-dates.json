@@ -6,11 +6,11 @@
     },
     "adjacent/drones": {
       "published": "2026-08-15T20:16:24Z",
-      "modified": "2026-12-04T12:52:30Z"
+      "modified": "2026-12-04T15:26:48Z"
     },
     "adjacent/space": {
       "published": "2026-08-15T20:16:24Z",
-      "modified": "2026-11-24T01:45:52Z"
+      "modified": "2026-12-04T15:19:29Z"
     },
     "adjacent/surgical": {
       "published": "2026-08-15T20:16:24Z",
@@ -247,7 +247,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-04T14:37:04Z"
+      "modified": "2026-12-04T15:26:48Z"
     },
     "/manipulation/": {
       "modified": "2026-12-04T12:17:20Z"
@@ -292,7 +292,7 @@
       "modified": "2026-12-04T14:58:02Z"
     },
     "/glossary/": {
-      "modified": "2026-12-04T14:37:04Z"
+      "modified": "2026-12-04T15:19:29Z"
     },
     "/robots-in-3d/": {
       "modified": "2026-12-04T07:19:05Z"

@@ -232,15 +232,15 @@
     "minutes": 12
   },
   "adjacent/drones": {
-    "words": 2037,
-    "minutes": 10
+    "words": 2160,
+    "minutes": 11
   },
   "adjacent/surgical": {
     "words": 1900,
     "minutes": 10
   },
   "adjacent/space": {
-    "words": 1768,
+    "words": 1765,
     "minutes": 9
   }
 }
