@@ -7,6 +7,12 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'serve-shared-space-2026',
+    title: 'Serve Robotics Launches Shared-Space Foundation Model, Bringing End-to-End Autonomy to Sidewalks',
+    authors: ['Serve Robotics'], year: 2026, venue: 'Serve Robotics',
+    url: 'https://ir.serverobotics.com/news-releases/news-release-details/serve-robotics-launches-shared-space-foundation-model-bringing', type: 'press',
+  },
+  {
     id: 'lute-retail-support-2026',
     title: 'Lute raised $20M to put intelligence to work',
     authors: ['Paweł Budzianowski', 'Krzysztof Walas'],

@@ -7,6 +7,53 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'bajcsy-active-perception-1988', title: 'Active perception',
+    authors: ['Ruzena Bajcsy'], year: 1988, venue: 'Proceedings of the IEEE',
+    url: 'https://doi.org/10.1109/5.5968', type: 'paper',
+  },
+  {
+    id: 'bohg-interactive-perception-2017',
+    title: 'Interactive Perception: Leveraging Action in Perception and Perception in Action',
+    authors: ['Jeannette Bohg', 'Karol Hausman', 'Bharath Sankaran', 'Oliver Brock', 'Danica Kragic', 'Stefan Schaal', 'Gaurav Sukhatme'],
+    year: 2017, venue: 'IEEE Transactions on Robotics', url: 'https://arxiv.org/abs/1604.03670', type: 'paper',
+  },
+  {
+    id: 'breyer-next-view-2022', title: 'Closed-Loop Next-Best-View Planning for Target-Driven Grasping',
+    authors: ['Michel Breyer', 'Lionel Ott', 'Roland Siegwart', 'Jen Jen Chung'],
+    year: 2022, venue: 'arXiv', url: 'https://arxiv.org/abs/2207.10543', type: 'paper',
+  },
+  {
+    id: 'zeng-pushing-grasping-2018',
+    title: 'Learning Synergies between Pushing and Grasping with Self-supervised Deep Reinforcement Learning',
+    authors: ['Andy Zeng', 'Shuran Song', 'Stefan Welker', 'Johnny Lee', 'Alberto Rodriguez', 'Thomas Funkhouser'],
+    year: 2018, venue: 'IROS', url: 'https://arxiv.org/abs/1803.09956', type: 'paper',
+  },
+  {
+    id: 'inbolt-gen7-2026',
+    title: 'Universal Robots and Inbolt make AI-powered 3D vision guidance easier to deploy and scale with native Gen 7 robot integration',
+    authors: ['Universal Robots'], year: 2026, venue: 'Universal Robots',
+    url: 'https://www.universal-robots.com/news-and-media/news-center/universal-robots-and-inbolt-make-ai-powered-3d-vision-guidance-easier-to-deploy-and-scale-with-native-gen-7-robot-integration/',
+    type: 'press',
+  },
+  {
+    id: 'post-grasp-retrieval-2026',
+    title: 'Post-Grasp Retrieval in Cluttered Scenes via Zero-Shot VLM-guided Spatial Reasoning and Active Perception',
+    authors: ['Seunghoon Jeong', 'Eric Minjun Kim', 'Hansol Ryu', 'Jeongho Noh', 'Ayoung Kim'],
+    year: 2026, venue: 'arXiv', url: 'https://arxiv.org/abs/2612.04919', type: 'paper',
+  },
+  {
+    id: 'claro-retrieval-2026',
+    title: 'CLARO: Clutter Aware Robot Orchestrator for Open-Vocabulary Grasping using VLM Agents',
+    authors: ['Sungsu Kim', 'Vineet Bhat', 'Prashanth Krishnamurthy', 'Ramesh Karri', 'Farshad Khorrami'],
+    year: 2026, venue: 'arXiv', url: 'https://arxiv.org/abs/2610.24016', type: 'paper',
+  },
+  {
+    id: 'roboretriever-2025',
+    title: 'RoboRetriever: Single-Camera Robot Object Retrieval via Active and Interactive Perception with Dynamic Scene Graph',
+    authors: ['Hecheng Wang', 'Jiankun Ren', 'Jia Yu', 'Lizhe Qi', 'Yunquan Sun'],
+    year: 2025, venue: 'arXiv', url: 'https://arxiv.org/abs/2508.12916', type: 'paper',
+  },
+  {
     id: 'beveridge-nayar-grasp-force-2026',
     title: 'How Firm Should a Grasp Be?',
     authors: ['Matthew Beveridge', 'Shree K. Nayar'],

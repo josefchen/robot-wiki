@@ -208,6 +208,15 @@ export const imageSchema = z
       }),
     /** For four-panel comparisons, describe the right pair when it wraps to a second row. */
     secondPairAlt: z.string().min(15).optional(),
+    /** Selected photographic panels in the original file, in source pixels. */
+    paperPanels: z.array(z.object({
+      label: z.string().min(1),
+      alt: z.string().min(15),
+      x: z.number().int().nonnegative(),
+      y: z.number().int().nonnegative(),
+      width: z.number().int().positive(),
+      height: z.number().int().positive(),
+    })).min(2).optional(),
     /** What the reader is looking at and why it matters. */
     caption: z.string().min(1),
     /** The lab, company, publication, or archive the asset came from. */
@@ -277,6 +286,19 @@ export const imageSchema = z
         code: z.ZodIssueCode.custom,
         message: `licence "${image.licence}" requires sourceUrl recording where the mark was fetched`,
       });
+    }
+
+    if (image.paperPanels) {
+      const { width, height } = image;
+      if (image.figureKind !== 'paper-figure' || !width || !height || image.secondPairAlt) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['paperPanels'], message: 'Panel excerpts require a dimensioned paper figure with one layout.' });
+      } else {
+        image.paperPanels.forEach((panel, index) => {
+          if (panel.x + panel.width > width || panel.y + panel.height > height) {
+            ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['paperPanels', index], message: 'Panel falls outside the original image.' });
+          }
+        });
+      }
     }
 
     const isMark = isCompanyMarkFile(image.file);

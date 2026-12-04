@@ -546,6 +546,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'ROS 2 as the production boundary around a learned policy.',
   ],
   [
+    'classical',
+    'active-perception-in-clutter',
+    'Active Perception in Clutter',
+    'Find a hidden can and measure what moves when a robot pulls it out.',
+  ],
+  [
     'frontier',
     'reliability-gap',
     'The Reliability Gap',
@@ -673,6 +679,7 @@ const PUBLISHED = new Set([
   'classical/scene-representation',
   'classical/calibration',
   'classical/ros2-for-ml-engineers',
+  'classical/active-perception-in-clutter',
   'frontier/reliability-gap',
   'frontier/dexterity',
   'frontier/generalization',

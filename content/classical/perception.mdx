@@ -5,7 +5,7 @@ domain: classical
 slug: perception
 order: 6
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-04"
 citations:
   - zhang-2000-calibration
   - tsai-lenz-1989
@@ -76,6 +76,7 @@ citations:
   - xyz-ibd-2025
   - hartley-zisserman-2004
 seeAlso:
+  - "classical/active-perception-in-clutter"
   - "manipulation/vla-models"
   - "data-hardware/hardware-taxonomy"
 ---
@@ -90,7 +91,7 @@ Perception for manipulation turns camera and depth data into object poses in the
 
 <PerceptionErrorBudget className="my-6" />
 
-Camera placement, depth and pose errors add up at the gripper, and the placement term grows with distance. Margins are small: one reported assembly task had 0.5 mm of contact clearance <Cite id="play2perfect-2026" />.
+Keep the camera tilt at 0.5°. Tripling the distance from 0.50 to 1.50 m triples the sideways miss from about 4.4 to 13.1 mm. This measures the effect of the tilt alone. The budget also includes depth and object pose. One reported assembly task had just 0.5 mm of contact clearance <Cite id="play2perfect-2026" />.
 
 ## Calibration fixes what a pixel means
 
@@ -142,13 +143,19 @@ Learned models now estimate depth from ordinary images.
 
 Depth yields a <Term id="point-cloud">point cloud</Term>, an unordered set of 3D points. PointNet ignores the order by encoding each point with shared weights and pooling symmetrically <Cite id="pointnet-2017" />; PointNet++ repeats this in growing neighborhoods <Cite id="pointnet-plus-plus-2017" />.
 
-## Detectors now find any object a word can name
+An empty patch in the depth image might also be hidden by another object. Moving the camera can reveal it. If the object is physically in the way of the gripper, the arm may need to move it before picking the target. [Follow a robot looking for a can of cherries](/classical/active-perception-in-clutter/#find-the-can-of-cherries)
+
+<span id="detectors-now-find-any-object-a-word-can-name" />
+
+## Detectors can take a description of the object
 
 Classical detectors box a class list fixed at training; Mask R-CNN adds a mask to each box <Cite id="mask-rcnn-2017" />. Grounding DINO accepts any phrase, such as "the red mug on the left"; its largest model scores 52.5 AP on COCO without COCO training images <Cite id="grounding-dino-2024" />.
 
 Also: OWLv2's self-labeled web training <Cite id="owlv2-2023" />, Grounding DINO 1.5 Pro and Edge <Cite id="grounding-dino-1-5-2024" />, DINOv2's frozen features that transfer with simple heads <Cite id="dinov2-2023" />, DINOv3's sharper dense features <Cite id="dinov3-2025" />.
 
-## Segmentation gives the grasp planner exact pixels
+<span id="segmentation-gives-the-grasp-planner-exact-pixels" />
+
+## Segmentation estimates which pixels belong to the object
 
 A box around a mug also holds the table behind it, so the grasp planner needs <Term id="semantic-segmentation">per-pixel labels</Term>. Segment Anything (SAM, 2023) made masks promptable: click a point or draw a box and get a mask. It trained on 1.1 billion masks over 11 million images <Cite id="segment-anything-2023" />.
 

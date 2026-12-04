@@ -308,6 +308,12 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
       'Robot grasp planning: friction cones, grasp wrench space, force closure and the Ferrari-Canny metric, plus learned grasp generators and datasets.',
     queries: ['grasp planning', 'force closure grasp'],
   },
+  '/classical/active-perception-in-clutter/': {
+    title: 'Active Perception in Clutter',
+    headTerm: 'active perception',
+    description: 'Learn how active perception helps a robot find a hidden can, then compare what moved around the gripper in ten physical retrieval trials.',
+    queries: ['active perception in robotics', 'robot retrieval in clutter', 'post-grasp retrieval'],
+  },
   '/classical/perception/': {
     title: 'Robot Perception for Manipulation: 6D Pose',
     headTerm: 'robot perception',

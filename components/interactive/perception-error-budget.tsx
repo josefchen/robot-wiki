@@ -38,6 +38,7 @@ import { CiteRef } from '@/components/article/citation-records';
 import { AnatomyStage } from '@/components/iso/anatomy-stage';
 import { Dots, Line, Solid } from '@/components/iso/react/draw';
 import { Stage, asksForStillness } from '@/components/iso/react/live';
+import { useHydrated } from '@/components/ui/use-hydrated';
 import { LiveSolid, writeSolid } from '@/components/iso/live-solid';
 import { pathOf } from '@/components/iso/iso-kit';
 import {
@@ -235,6 +236,7 @@ function drawBench(refs: BenchRefs, tiltDeg: number, distanceM: number) {
 }
 
 export function PerceptionErrorBudget({ className }: { className?: string }) {
+  const hydrated = useHydrated();
   const uid = useId();
   const descriptionId = `${uid}-description`;
   const sideDescriptionId = `${uid}-side-description`;
@@ -285,11 +287,11 @@ export function PerceptionErrorBudget({ className }: { className?: string }) {
   const shown = useRef({ tilt: opening.tiltDeg, distance: opening.distanceM });
   const goalTilt = params.handEyeDeg;
   useEffect(() => {
-    const calm = asksForStillness();
     const readout = stageRef.current?.closest('[data-anatomy-stage]')?.querySelector<HTMLElement>('[data-readout]');
     let frame = 0;
     let last = performance.now();
     const tick = (now: number) => {
+      const calm = asksForStillness();
       const dt = Math.min(now - last, 64) / 1000;
       last = now;
       const s = shown.current;
@@ -674,7 +676,7 @@ export function PerceptionErrorBudget({ className }: { className?: string }) {
     <div className="basis-full space-y-2">
       <div className="font-sans text-sm text-text-dim">
         The tilt&apos;s miss is one of three errors a robot stacks up before it grasps. The filled bars are
-        those three, set by the controls above; the outlined bar is their root-sum-of-squares total. The
+        the sizes of the three inputs. The outlined bar is their root-sum-of-squares total. The
         dashed line marks the {CLEARANCE_MM} mm teaching band, and hatching covers totals over{' '}
         {2 * CLEARANCE_MM} mm. Both bands are teaching thresholds, not limits of a real gripper.
       </div>
@@ -698,9 +700,9 @@ export function PerceptionErrorBudget({ className }: { className?: string }) {
           {depthFloorPct(params.target).toFixed(0)}% of the fixed nominal range;
           it is not a measured property of that material.
         </span>{' '}
-        {budget.flooredByTarget
+        {hydrated && (budget.flooredByTarget
           ? 'That floor is above the slider, so the floor is what the budget uses.'
-          : 'The slider is at or above that floor, so the slider is what the budget uses.'}
+          : 'The slider is at or above that floor, so the slider is what the budget uses.')}
       </p>
     </div>
   );
@@ -725,27 +727,37 @@ export function PerceptionErrorBudget({ className }: { className?: string }) {
       className={className}
       kicker="Camera alignment"
       heading="A tiny camera tilt becomes a bigger miss farther away"
-      controls={
+      controls={hydrated ? (
         <>
           {handEyeField}
           {distanceField}
         </>
-      }
+      ) : (
+        <p className="font-sans text-base text-text" data-perception-comparison>
+          With the same {opening.tiltDeg} degree tilt, the beam misses by{' '}
+          {handEyeErrorMm(opening.tiltDeg, opening.distanceM).toFixed(1)} millimeters at {opening.distanceM.toFixed(2)} meters
+          and by {handEyeErrorMm(opening.tiltDeg, FAR_M).toFixed(1)} millimeters at {FAR_M.toFixed(2)} meters.
+        </p>
+      )}
       adjust={
         <>
-          {targetField}
-          {budgetFields}
-          <InstrumentReset
-            onClick={reset}
-            aria-label="Reset the error budget to its opening values"
-          />
+          {hydrated && (
+            <>
+              {targetField}
+              {budgetFields}
+              <InstrumentReset
+                onClick={reset}
+                aria-label="Reset the error budget to its opening values"
+              />
+            </>
+          )}
           {budgetView}
         </>
       }
       stage={
         <AnatomyStage
           viewWidth={BENCH_WIDTH}
-          hint="Slide the target away: the same tilt misses by more"
+          hint={hydrated ? 'Slide the target away: the same tilt misses by more' : 'Camera tilt at the nearer target'}
           readout={benchReadout(opening.tiltDeg, opening.distanceM)}
           status="Schematic, tilt exaggerated"
           data-testid="perception-bench"

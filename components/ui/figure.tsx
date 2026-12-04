@@ -9,7 +9,7 @@ import { LogoMark } from '@/components/ui/logo-mark';
 import { ORIGINAL_SCHEMATICS } from '@/components/ui/original-schematics';
 import { MARK_PLACEMENT, markGeometry, markInk } from '@/lib/market-map-marks';
 import { cx } from '@/lib/utils';
-import type { FigureKind } from '@/data/schemas/image';
+import type { FigureKind, SiteImage } from '@/data/schemas/image';
 
 /**
  * Structured credit carried by a licensed content image. Rendered as a visible line inside the figure subtree with
@@ -56,6 +56,7 @@ type FigureProps = {
   cropFocus?: 'center' | 'top';
   /** Text for the right half of a comparison when small screens show the pairs in two rows. */
   secondPairAlt?: string;
+  paperPanels?: SiteImage['paperPanels'];
   className?: string;
 };
 
@@ -180,6 +181,7 @@ export function Figure({
   height,
   cropFocus = 'center',
   secondPairAlt,
+  paperPanels,
   className,
 }: FigureProps) {
   if (figureKind === 'original-schematic') {
@@ -194,7 +196,7 @@ export function Figure({
   // A multi-panel paper figure at least twice as wide as it is tall takes the
   // full measure, so its panels and labels stay legible; any other paper
   // figure takes the photograph width.
-  const wide = paper && !!width && !!height && width >= 2 * height;
+  const wide = paper && !!width && !!height && (Boolean(paperPanels) || width >= 2 * height);
   const image = (
     <img
       src={src}
@@ -228,7 +230,31 @@ export function Figure({
         className,
       )}
     >
-      {paper ? (
+      {paper && paperPanels && width && height ? (
+        <div data-paper-figure-frame="" className="grid gap-4 sm:grid-cols-2">
+          {paperPanels.map((panel) => (
+            <div key={panel.label}>
+              <div className="relative overflow-hidden" style={{ aspectRatio: `${panel.width} / ${panel.height}` }}>
+                <img
+                  src={src}
+                  alt={panel.alt}
+                  width={width}
+                  height={height}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute h-auto max-w-none"
+                  style={{
+                    width: `${100 * width / panel.width}%`,
+                    left: `${-100 * panel.x / panel.width}%`,
+                    top: `${-100 * panel.y / panel.height}%`,
+                  }}
+                />
+              </div>
+              <span className="mt-1 block font-sans text-sm text-text">{panel.label}</span>
+            </div>
+          ))}
+        </div>
+      ) : paper ? (
         <span
           data-paper-figure-frame=""
           className="block w-full"

@@ -56,6 +56,7 @@ export function ImageRef({ id }: { id: string }) {
       height={image.height}
       cropFocus={TOP_CROPPED.has(image.id) ? 'top' : 'center'}
       secondPairAlt={image.secondPairAlt}
+      paperPanels={image.paperPanels}
       credit={{
         kind: creditNoun(image),
         creator: image.creator,

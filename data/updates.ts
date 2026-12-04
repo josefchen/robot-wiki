@@ -20,6 +20,8 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-04', domain: 'classical', slug: 'active-perception-in-clutter', note: 'Follows a hidden can and measures what moved around it.' },
+  { date: '2026-12-04', domain: 'classical', slug: 'perception', note: 'Compares the same camera tilt at two distances.' },
   { date: '2026-12-04', domain: 'data-hardware', slug: 'teleop-rigs', note: 'Counts which robots got help from a shared operator.' },
   { date: '2026-12-04', domain: 'rl-sim2real', slug: 'choosing-robot-training-data', note: 'Compares training examples using real cube stacks.' },
   { date: '2026-12-04', domain: 'world-models', slug: 'latent-dynamics', note: 'Shows how error grows at each imagined step.' },

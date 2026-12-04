@@ -38,6 +38,25 @@ import {
 export type { SiteImage } from './schemas/image.ts';
 
 const ARTICLE_IMAGES: SiteImage[] = [
+  // The versioned arXiv article states “License: CC BY 4.0”. Figure 3 credits the authors.
+  {
+    id: 'claro-cherry-can',
+    figureKind: 'paper-figure',
+    legalBasis: 'cc-by',
+    attributionText: 'Paper figure: Sungsu Kim and colleagues / arXiv. Licence: CC BY 4.0.',
+    preservationPolicy: 'external-bytes-preserved',
+    file: '/images/claro-cherry-can.png',
+    alt: 'A Franka gripper lifts a pineapple can from the pile. After the tomato sauce can also moves, a green box marks the exposed can of cherries.',
+    paperPanels: [
+      { label: 'Lifting the pineapple can', alt: 'A gripper closes around the yellow pineapple can above the red tomato sauce can.', x: 1514, y: 215, width: 660, height: 493 },
+      { label: 'Cherries exposed after two removals', alt: 'The pineapple and tomato sauce cans are gone. A green box locates the exposed red can of cherries.', x: 831, y: 1160, width: 660, height: 493 },
+    ],
+    caption: 'Two frames from the same physical trial. Between them, the arm removed the tomato sauce can. The green box marks the cherries before the final grasp.',
+    sourceName: 'arXiv', sourceUrl: 'https://arxiv.org/html/2610.24016v2#S6.F3',
+    creator: 'Sungsu Kim and colleagues', licence: 'cc-by-4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/4.0', retrieved: '2026-12-04',
+    width: 2868, height: 1884,
+  },
   {
     id: 'cube-stack-replay-2026',
     figureKind: 'paper-figure',
