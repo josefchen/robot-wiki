@@ -255,7 +255,7 @@ export default {
     let pathAt = null, rawAt = null;
     const pathLabel = stage.label('Smoothed', () => pathAt, { tone: 'focus' }).show(false);
     const rawLabel = stage.label('Branch, followed back', () => rawAt, { tone: 'focus' }).show(false);
-    const dragLabel = stage.label('Drag the shelf', () => new THREE.Vector3(shelfAt.x, 0.66, shelfAt.z + 0.05), { tone: 'focus' }).show(false);
+    const dragLabel = stage.label('Movable shelf', () => new THREE.Vector3(shelfAt.x, 0.66, shelfAt.z + 0.05), { tone: 'focus' }).show(false);
     const allLabels = [startLabel, goalLabel, hitLabel, pointLabel, skipLabel, pathLabel, rawLabel, dragLabel];
 
     // ----- Shared animation pieces -----
@@ -298,7 +298,8 @@ export default {
       straight.visible = false; straightRest.visible = false; rawPath.visible = false; smooth.visible = false; oldPath.visible = false;
       treeMat.opacity = TREE_OPACITY; tree.visible = true;
       gripper.position.set(...START); gripper.setOpen(1); gripper.visible = true; ghost.visible = true;
-      drag?.enable(false); ui.hint(''); ui.readout(''); another.show(false); busy = false;
+      drag?.enable(false); position.show(false); cancelAnimationFrame(pendingCheck); pendingCheck = null;
+      ui.hint(''); ui.readout(''); another.show(false); busy = false;
       return epoch;
     };
     // Steps 1 to 4 always show the first tree, with the shelf in its first place.
@@ -349,6 +350,7 @@ export default {
       return b;
     };
     const replan = async (my) => {
+      const previous = pathBlocked() ? 'The previous path hits the moved shelf.' : 'The previous path stays clear.';
       const t0 = performance.now();
       const t = grow(C, seed++);
       const ms = performance.now() - t0;
@@ -357,27 +359,34 @@ export default {
       gripper.position.set(...START); gripper.setOpen(1); ghost.visible = true; treeMat.opacity = TREE_OPACITY;
       const nk = t.n - 1;
       if (!(await anim(0.9, (k) => { showEdges(Math.round(nk * k * k)); ui.readout(`New tree: <b>${fmt(Math.round(t.nTries * k * k))}</b> tries`); }, my))) return;
-      if (t.goal < 0) { ui.readout(`No path found in <b>${fmt(t.nTries)}</b> tries. A gap may still be open. Move the shelf to try again.`); return; }
+      if (t.goal < 0) { ui.readout(`${previous} No path found in <b>${fmt(t.nTries)}</b> tries. A gap may still be open. Move the shelf to try again.`); return; }
       buildRoute();
       oldPath.visible = false; treeMat.opacity = 0.4;
       // The new path takes the focus colour of the shelf's label, the step's one colour; a blocked path is red.
       setTube(smooth, route.pts); smooth.material.setRole('focus'); reveal(smooth, 0);
       pathLabel.set('New path').tone('focus'); pathAt = route.curve.getPointAt(0.12); pathLabel.show(true);
       const when = ms < 1 ? 'under 1 millisecond' : `${Math.round(ms)} milliseconds`;
-      ui.readout(`New tree: <b>${fmt(t.nTries)}</b> tries, worked out in <b>${when}</b> on this device.`);
+      ui.readout(`${previous} New tree: <b>${fmt(t.nTries)}</b> tries, worked out in <b>${when}</b> on this device.`);
       if (!(await anim(0.3, (k) => reveal(smooth, k), my))) return;
       if (await fly(my, 1.8)) ghost.visible = false;
     };
+    const startShelfMove = () => { epoch++; hideTry(); gripper.position.set(...START); gripper.setOpen(1); ghost.visible = true; };
+    const moveShelf = (x, z) => {
+      setShelf(x, z); position.set(x * 100, z * 100);
+      if (!pendingCheck) pendingCheck = requestAnimationFrame(() => { pendingCheck = null; markBlocked(); });
+    };
+    const finishShelfMove = () => {
+      cancelAnimationFrame(pendingCheck); pendingCheck = null;
+      markBlocked(); void replan(++epoch);
+    };
+    const position = ui.positionSliders([
+      { label: 'Shelf sideways', min: -20, max: 20, unit: 'cm' },
+      { label: 'Shelf depth', min: -18, max: 28, unit: 'cm' },
+    ], (x, z) => { startShelfMove(); moveShelf(x / 100, z / 100); }, finishShelfMove);
     drag = stage.draggable(shelf, {
       handle: shelf, plane: 'horizontal',
       constrain: (q) => { q.x = clamp(q.x, -0.2, 0.2); q.z = clamp(q.z, -0.18, 0.28); q.y = 0; return q; },
-      onStart: () => { epoch++; hideTry(); gripper.position.set(...START); gripper.setOpen(1); ghost.visible = true; ui.hint(''); },
-      onMove: (q) => {
-        setShelf(q.x, q.z);
-        if (pendingCheck) return;
-        pendingCheck = requestAnimationFrame(() => { pendingCheck = null; markBlocked(); });
-      },
-      onEnd: () => { const my = ++epoch; replan(my); },
+      onStart: startShelfMove, onMove: (q) => moveShelf(q.x, q.z), onEnd: finishShelfMove,
     });
     drag.enable(false);
 
@@ -463,10 +472,11 @@ export default {
             if (!(await anim(0.6, (k) => setShelf(lerp(from.x, BLOCKING.x, k), lerp(from.z, BLOCKING.z, k)), my))) return;
             markBlocked();
             if (!(await wait(0.3, my))) return;
-            drag.enable(true); ui.hint('Drag the shelf');
+            position.set(shelfAt.x * 100, shelfAt.z * 100); position.show(); drag.enable(true);
+            ui.hint('Move the shelf by dragging or using the sliders');
             await replan(my);
           },
-          leave: () => { drag.enable(false); ui.hint(''); } },
+          leave: () => { epoch++; drag.enable(false); position.show(false); cancelAnimationFrame(pendingCheck); pendingCheck = null; ui.hint(''); } },
       ],
       dispose() { drag.remove(); if (pendingCheck) cancelAnimationFrame(pendingCheck); },
     };

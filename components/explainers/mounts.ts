@@ -42,7 +42,7 @@ export const EXPLAINER_MOUNTS = {
     article: 'classical/kinematics',
     linkedFrom: [],
     caption: "To reach a cup an arm must work out every joint's angle, and some spots stay out of reach.",
-    cue: "Move the shoulder slider in the figure below to trace the hand's path, then drag the cup and watch the arm work out an angle for every joint.",
+    cue: 'Turn the shoulder in the figure below, then move the cup and check which joint angles the model finds.',
   },
   upright: {
     article: 'rl-sim2real/legged-locomotion',
@@ -60,7 +60,7 @@ export const EXPLAINER_MOUNTS = {
     article: 'classical/motion-planning',
     linkedFrom: [],
     caption: 'The planner keeps collision-free steps and traces them backward from the goal to find a path.',
-    cue: 'Drag the shelf in the figure below and the tree of random safe steps regrows around it to the goal.',
+    cue: 'Move the shelf in the figure below to check whether the previous path still fits before the planner searches again.',
   },
   grip: {
     article: 'classical/grasp-planning',
@@ -84,7 +84,7 @@ export const EXPLAINER_MOUNTS = {
     article: 'data-hardware/teleop-rigs',
     linkedFrom: ['manipulation/bc-foundations'],
     caption: 'A person steers a copy of the arm, the robot mirrors it, and every moment becomes an example to imitate.',
-    cue: "Drag the copy's hand in the figure below and the robot arm mirrors it, recording each moment.",
+    cue: 'Move the leader hand in the figure below and record a movement to see how often the demonstration is sampled.',
   },
   worlds: {
     article: 'rl-sim2real/parallel-sim-rl',

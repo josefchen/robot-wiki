@@ -102,8 +102,8 @@ export const EXPLAINER_WORDS = {
       'The robot works backwards from where the hand must go to an angle for every joint, and some places it simply cannot reach.',
     steps: [
       'An arm only controls its joints. Turn the shoulder and the hand swings in an arc.',
-      'To pick up a cup, the robot must find an angle for every joint at once. Drag the cup and watch it work them out.',
-      'Now the cup slides much further away.',
+      'Set the cup’s distance and angle, or drag it across the table. The arm works out which joint angles bring the hand to the cup.',
+      'The cup moves to 56 cm straight ahead of the model origin. The base joint sits 3.9 cm along that line.',
       'Some places can be reached two ways: elbow up or elbow down. The faint arm shows the other way.',
       'Turning joints to see where the hand goes is forward kinematics. Working backwards from the hand to the joints is inverse kinematics.',
     ],
@@ -175,7 +175,7 @@ export const EXPLAINER_WORDS = {
       'Pick a random point. Step a short way toward it from the closest spot already reached. Keep the step only if it hits nothing.',
       'Repeat thousands of times. The kept steps form a tree. Some branches reach around the shelf, while others stop against it.',
       'When a branch reaches the goal, follow it back to the start. Then cut every corner where a straight shortcut is safe.',
-      'Drag the shelf to regrow the rapidly-exploring random tree. In a separate seven-joint benchmark, VAMP took a median of 40 millionths of a second.',
+      'Move the shelf. Does the previous path still fit? A rapidly-exploring random tree grows around the shelf in its new position.',
     ],
     concept: {
       name: 'Growing a tree of random safe steps is called a rapidly-exploring random tree',
@@ -262,8 +262,8 @@ export const EXPLAINER_WORDS = {
     takeaway:
       'As a person steers the leader arm, the follower copies its joints and records the camera views and positions that make up a demonstration.',
     steps: [
-      'A person moves a copy of the arm, and the robot copies every move. Drag the copy\'s hand: put the block on the circle.',
-      'While it records, the robot saves what its camera sees and where every joint is, 30 times a second. Each save is one example.',
+      'Lower the leader hand to the block, 15 cm out and 1.7 cm high. Lift, then lower it at the circle, 27.5 cm out.',
+      'Each dot marks a simulated sample. A real rig can save an image and joint readings together. Try recording while holding still.',
       'Each recorded run is a demonstration. The solo arm follows a scripted variation here. In a lab, a policy learns from many demonstrations.',
       'Steering a robot through a copy of itself is teleoperation. Learning to repeat the recordings on its own is imitation learning.',
     ],

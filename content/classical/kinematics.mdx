@@ -117,6 +117,10 @@ Inverse kinematics refers to the process of computing the joints $q$ so that the
 
 <ExplainerFigure id="reaching" />
 
+Try the forward line first. At 56 cm from the model origin the cup is 52.1 cm horizontally from the base joint. Adding the lengths from that joint to the gripper tip gives an upper bound of 47.8 cm, even if every link could point straight at the cup. That proves this target is beyond the modeled arm.
+
+A green mark means the hand finished within 1 cm of a tested target, 8.5 cm above the table. Keep the distance fixed and turn the cup around the base. The base joint has a turning limit, and the numerical solver depends on its starting pose. If a solve stops short, another starting pose can sometimes reach the same target <Cite id="modern-robotics-2017" /> <Cite id="trac-ik-2015" />.
+
 A closed-form solution exists for six-joint arms with concurrent wrist axes <Cite id="modern-robotics-2017" />. In fact, the inverse kinematics of any six-joint revolute arm can be formulated in terms of one polynomial that can be solved in 11 ms on average <Cite id="raghavan-roth-1993" /> <Cite id="manocha-canny-1994" />. A general iterative solution can be formulated in terms of the distance $\Delta x$ to the goal pose <Cite id="modern-robotics-2017" />:
 
 $$

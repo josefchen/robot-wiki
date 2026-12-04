@@ -148,8 +148,22 @@ export class Stage {
     const resizeObserver = new ResizeObserver(() => this.resize());
     resizeObserver.observe(el);
     this.visible = true;
-    const viewObserver = new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; if (!e.isIntersecting) this._touchOff(); });
+    const visibleReadings = new Set();
+    const viewObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target === el) {
+          this.visible = entry.isIntersecting;
+          if (!this.visible) this._touchOff();
+        } else if (entry.isIntersecting) {
+          visibleReadings.add(entry.target);
+        } else {
+          visibleReadings.delete(entry.target);
+        }
+      }
+    });
     viewObserver.observe(el);
+    const lesson = el.closest('[data-x="explainer"]');
+    lesson?.querySelectorAll('[data-controls], [data-readout]').forEach((reading) => viewObserver.observe(reading));
     this._teardown = () => {
       scheme.removeEventListener('change', recolor);
       themeObserver.disconnect(); resizeObserver.disconnect(); viewObserver.disconnect();
@@ -161,11 +175,11 @@ export class Stage {
     const loop = (now) => {
       this._raf = requestAnimationFrame(loop);
       const dt = Math.min(0.05, (now - this._last) / 1000); this._last = now;
-      if (!this.visible) return;
+      if (!this.visible && !visibleReadings.size) return;
       this.time += dt;
       for (const tw of [...this._tweens]) tw(dt);
       for (const f of [...this._frameFns]) f(dt, this.time);
-      if (this.paused) return;
+      if (this.paused || !this.visible) return;
       const orbiting = this.controls.update();
       // Render on demand: draw only when something the reader can see has changed.
       const overlays = this._overlaySig();
@@ -500,7 +514,7 @@ export class Stage {
     });
     c.addEventListener('pointermove', (e) => {
       toNdc(e);
-      if (active) {
+      if (active?.enabled) {
         const p = this.ray.ray.intersectPlane(active._plane, new THREE.Vector3());
         if (p) { p.add(active._offset); const q = active.constrain ? active.constrain(p) : p; active.onMove(q); }
         return;
@@ -510,13 +524,17 @@ export class Stage {
         c.style.cursor = over ? 'grab' : (this._hoverPick?.(this.ray) ? 'pointer' : 'default');
       }
     });
+    const release = () => {
+      if (active?.enabled) active.onEnd?.();
+      active = null; down = null; this.dragging = false; this.controls.enabled = true;
+    };
     const up = (e) => {
-      if (active) { active.onEnd?.(); active = null; this.dragging = false; this.controls.enabled = true; return; }
+      if (active) { release(); return; }
       if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 5) { toNdc(e); this._clickFns.forEach((f) => f(this.ray)); }
       down = null;
     };
     c.addEventListener('pointerup', up);
-    c.addEventListener('pointercancel', () => { active = null; this.dragging = false; this.controls.enabled = true; });
+    c.addEventListener('pointercancel', release);
   }
   // Make `object` draggable. `handle` is what the pointer must hit (defaults to object).
   // plane: 'horizontal' (move on the floor plane) or 'vertical' (move in the plane facing the camera).
@@ -741,6 +759,30 @@ export class TeachUI {
     this.brand.input(input);
     input.addEventListener('input', () => onInput?.(parseFloat(input.value)));
     return { el: g, input, set: (v) => { input.value = v; }, show: (v = true) => { g.hidden = !v; } };
+  }
+  // Two coordinates for the same object the reader can drag in the stage.
+  positionSliders(axes, onMove, onCommit) {
+    const controls = axes.map(({ label, min, max, step = 1, unit }) => {
+      const control = this.slider({ label, min, max, step, value: min });
+      control.el.classList.add('ctl-position');
+      const reading = control.el.lastElementChild;
+      reading.setAttribute('aria-hidden', 'true');
+      const sync = (value) => {
+        control.set(value);
+        const text = unit === '°' ? control.input.value + unit : control.input.value + ' ' + unit;
+        if (reading.textContent === text) return;
+        reading.textContent = text;
+        control.input.setAttribute('aria-valuetext', text);
+      };
+      control.input.addEventListener('input', () => onMove(...controls.map(({ input }) => input.valueAsNumber)));
+      if (onCommit) control.input.addEventListener('change', onCommit);
+      control.show(false);
+      return { ...control, sync };
+    });
+    return {
+      set: (...values) => controls.forEach((control, i) => control.sync(values[i])),
+      show: (visible = true) => controls.forEach((control) => control.show(visible)),
+    };
   }
   // Segmented choice: options [{id, label}].
   choice({ label, options, value, onChange }) {

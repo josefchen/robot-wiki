@@ -11,7 +11,6 @@ const RATE = 30;                         // LeRobot records 30 frames a second b
 const DELAY = 0.2;                       // seconds the follower trails the leader (illustrative)
 // Side by side on a wide screen (leader on the left, the person's side); on a tall phone screen the leader sits in front.
 const LAYOUT = { wide: [V(-0.36, 0, 0.05), V(0.06, 0, -0.05)], tall: [V(-0.27, 0, 0.15), V(-0.03, 0, -0.15)] };
-let LEADER, FOLLOWER;
 const CUBE = 0.026, GRASP_Y = 0.017, BLOCK_X = 0.15, MARK_X = 0.275;
 const WRIST_TO_TIP = 0.16;               // metres from the wrist-flex joint to the jaw tips (measured on the model)
 
@@ -75,7 +74,7 @@ export default {
   async mount(stage, ui) {
     stage.setScale(0.6);
     const tall = stage.camera.aspect < 1;
-    [LEADER, FOLLOWER] = (tall ? LAYOUT.tall : LAYOUT.wide).map((v) => v.clone());
+    const [LEADER, FOLLOWER] = tall ? LAYOUT.tall : LAYOUT.wide;
     const mkBase = (p) => { const g = new THREE.Group(); g.position.copy(p); stage.world.add(g); return g; };
     const lBase = mkBase(LEADER), fBase = mkBase(FOLLOWER);
     const [leader, follower] = await Promise.all([loadSO101(stage, { pose: HOME }), loadSO101(stage, { pose: HOME })]);
@@ -130,7 +129,7 @@ export default {
     const paintDots = () => {
       const base = stage.colors[dotRole], bg = stage.colors.paper;
       for (let i = 0; i < dotPos.length; i++) {
-        const k = dotRole === 'sense' ? clamp(dotAge[i] / 7, 0, 0.7) : 0.2;
+        const k = dotRole === 'sense' ? (reduceMotion ? 0 : clamp(dotAge[i] / 7, 0, 0.7)) : 0.2;
         _s.setScalar(1 - k * 0.5); _m.compose(dotPos[i], _q, _s); dots.setMatrixAt(i, _m);
         dots.setColorAt(i, _c.copy(base).lerp(bg, k));
       }
@@ -169,47 +168,68 @@ export default {
     let driver = null;        // 'drag' | 'demo' | 'replay' (leader as ghost) | null
     let clock = 0, tDemo = 0, onDemoEnd = null;
     let recording = false, recT = 0, examples = 0;
-    let held = false, heldT = 0, placed = false;
+    let held = false, lifted = false, placed = false;
     let solo = null;          // { t } while the follower moves alone
-    let soloEnd = null;
-    const heldOff = V(), smp = { x: 0, y: 0, g: OPEN }, followerTip = V();
+    const heldOff = V(), smp = { x: 0, y: 0, g: OPEN }, followerTip = V(), leaderTip = V();
 
     const handle = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 8), new THREE.MeshBasicMaterial({ visible: false }));
     stage.world.add(handle);
     const plane = new THREE.Plane(V(0, 0, 1), -LEADER.z);
     let grabOff = null;
+    let handRevision = 0;
+    const takeHand = () => {
+      handRevision++;
+      if (driver === 'demo' && !story) {
+        driver = 'drag';
+        const finish = onDemoEnd; onDemoEnd = null; finish?.();
+      }
+    };
     const clampReach = (q) => {
       q.x = clamp(q.x, LEADER.x + 0.09, LEADER.x + 0.31); q.y = clamp(q.y, GRASP_Y - 0.004, 0.22); q.z = LEADER.z;
       const sx = LEADER.x + 0.07, sy = 0.12, dx = q.x - sx, dy = q.y - sy, r = Math.hypot(dx, dy);
       if (r > 0.27) { q.x = sx + (dx * 0.27) / r; q.y = sy + (dy * 0.27) / r; }
       return q;
     };
+    const handPosition = ui.positionSliders([
+      { label: 'Hand reach', min: 9, max: 31, step: 0.1, unit: 'cm' },
+      { label: 'Hand height', min: 1.3, max: 22, step: 0.1, unit: 'cm' },
+    ], (reach, height) => {
+      takeHand();
+      clampReach(local(LEADER, reach / 100, height / 100, target));
+      syncHand(); settleHand();
+    });
+    const syncHand = () => handPosition.set((target.x - LEADER.x) * 100, target.y * 100);
     const drag = stage.draggable(handle, { plane: 'vertical',
-      onStart: () => { grabOff = null; if (driver === 'demo' && !story) { driver = 'drag'; onDemoEnd?.(); } },
+      onStart: () => { grabOff = null; takeHand(); },
       constrain: (p) => {
         const hit = stage.ray.ray.intersectPlane(plane, V()) || p;
         if (!grabOff) grabOff = handle.position.clone().sub(hit);
         return clampReach(hit.add(grabOff));
       },
-      onMove: (q) => { target.copy(q); } });
+      onMove: (q) => { target.copy(q); syncHand(); settleHand(); } });
     drag.enable(false);
 
     const leaderLabel = stage.label('Leader', () => lBase.position.clone().add(V(tall ? 0.12 : 0.03, 0.29, 0)), { tone: 'plain' }).show(false);
     const followerLabel = stage.label('Follower', () => fBase.position.clone().add(V(0.03, 0.29, 0)), { tone: 'plain' }).show(false);
-    const handLabel = stage.label('Drag this hand', () => leader.tipWorld().add(V(-0.02, 0.11, 0)), { tone: 'focus' }).show(false);
+    const handLabel = stage.label('Leader hand', () => leader.tipWorld().add(V(-0.02, 0.11, 0)), { tone: 'focus' }).show(false);
     const camLabel = stage.label('Camera and what it sees', () => camEye.clone().add(V(0, 0.035, 0)), { tone: 'sense' }).show(false);
 
     const recBtn = ui.button('Record', () => {
       if (recording) { recording = false; recBtn.set('Record again'); writeReadout(); return; }
       clearDots(); examples = 0; recT = 0; recording = true; driver = 'drag'; onDemoEnd = null; recBtn.set('Stop');
-      resetBlock(); ui.hint('Drag the hand');
+      resetBlock(); ui.hint('Move the leader hand');
     });
-    const playBtn = ui.button('Watch it again', () => startSolo());
+    const playBtn = ui.button('Watch it again', () => { if (story) story.teleop(); else startSolo(); });
     recBtn.show(false); playBtn.show(false);
 
-    const resetBlock = () => { held = false; placed = false; block.position.copy(blockHome); };
+    const resetBlock = () => { held = false; lifted = false; placed = false; block.position.copy(blockHome); };
+    let lastReadout = '';
     const writeReadout = () => {
-      if (recording || examples) ui.readout(`${recording ? 'Recording' : 'Recorded'} <b>${examples}</b> examples, ${RATE} a second. Each dot is one: a camera picture plus the position of all six joints.`);
+      const tipText = (tip, base) => `${Math.round((tip.x - base.x) * 100)} cm out, ${Math.round(tip.y * 100)} cm high`;
+      const tips = `Leader tip <b>${tipText(leader.tipWorld(leaderTip), LEADER)}</b>. Follower tip <b>${tipText(followerTip, FOLLOWER)}</b>.`;
+      const count = recording || examples ? ` ${recording ? 'Recording' : 'Recorded'} <b>${examples}</b> modeled samples at ${RATE} per simulated second.` : '';
+      const text = tips + (held ? ' Block held.' : placed ? ' Block on its mark.' : ' Block on the table.') + count;
+      if (text !== lastReadout) { lastReadout = text; ui.readout(text); }
     };
 
     const setFollowerFromHistory = () => {
@@ -224,13 +244,13 @@ export default {
 
     // The block rides in the follower's jaw once the jaw closes around it. When the reader drags,
     // the jaw closes by itself at the block and opens when the block touches the table again.
-    const stepBlock = (dt, auto) => {
+    const stepBlock = (auto) => {
       follower.tipWorld(followerTip);
       const g = follower.joints.gripper.value;
       if (held) {
-        heldT += dt;
         block.position.copy(followerTip).add(heldOff);
-        if (auto && heldT > 0.6 && followerTip.y < GRASP_Y + 0.008) gripGoal = OPEN;
+        if (followerTip.y > GRASP_Y + 0.025) lifted = true;
+        if (auto && lifted && followerTip.y < GRASP_Y + 0.008) gripGoal = OPEN;
         if (g > 0.45) {
           held = false; block.position.y = CUBE / 2;
           if (Math.hypot(block.position.x - markAt.x, block.position.z - markAt.z) < 0.03) { block.position.x = markAt.x; block.position.z = markAt.z; placed = true; }
@@ -238,13 +258,28 @@ export default {
       } else {
         const near = followerTip.distanceTo(V(block.position.x, GRASP_Y, block.position.z)) < 0.022;
         if (near && auto && !placed) gripGoal = SHUT;
-        if (near && g < 0.3) { held = true; heldT = 0; heldOff.copy(block.position).sub(followerTip); }
+        if (near && g < 0.3) { held = true; lifted = false; heldOff.copy(block.position).sub(followerTip); }
       }
     };
 
     const startSolo = () => {
       resetBlock(); follower.setPose(HOME);
       solo = { t: -0.6 }; tDemo = -0.2;
+    };
+    // A reduced-motion placement shows the settled follower and jaw without
+    // advancing the recording clock through a fictitious period of movement.
+    const settleHand = () => {
+      if (!reduceMotion || driver !== 'drag') return;
+      solveDown(leader, target);
+      follower.setPose(leader.getPose());
+      stepBlock(true);
+      leaderGrip = gripGoal;
+      leader.joints.gripper.set(leaderGrip);
+      const pose = leader.getPose();
+      follower.setPose(pose);
+      stepBlock(true);
+      history.length = 0; history.push({ t: clock, pose });
+      leader.tipWorld(handle.position); writeReadout();
     };
 
     let story = null;
@@ -255,6 +290,7 @@ export default {
         tDemo += dt;
         sample(DEMO, Math.max(0, tDemo), smp);
         local(LEADER, smp.x, smp.y, target); gripGoal = smp.g;
+        if (!story) syncHand();
         if (tDemo > duration(DEMO) + 0.3) { driver = story ? null : 'drag'; const f = onDemoEnd; onDemoEnd = null; f?.(); }
       }
       if (driver === 'demo' || driver === 'drag') {
@@ -264,12 +300,11 @@ export default {
         if (!stage.dragging) leader.tipWorld(handle.position);
         history.push({ t: clock, pose: leader.getPose() });
         setFollowerFromHistory();
-        stepBlock(dt, driver === 'drag');
+        stepBlock(driver === 'drag');
         if (recording) {
           recT += dt;
           const n = Math.floor(recT * RATE);
           while (examples < n) { examples++; dotPos.push(follower.tipWorld()); dotAge.push(0); if (dotPos.length > MAXD) { dotPos.shift(); dotAge.shift(); } }
-          if (!story) writeReadout();
         }
       }
       if (driver === 'replay') {
@@ -282,20 +317,21 @@ export default {
         sample(LEARNED, Math.max(0, solo.t), smp);
         solveDown(follower, local(FOLLOWER, smp.x, smp.y, P));
         follower.joints.gripper.set(smp.g); follower.root.updateMatrixWorld(true);
-        stepBlock(dt, false);
-        // Under reduced motion a run plays once and stops; otherwise it loops, or hands over to the next part of the story.
-        if (solo.t > duration(LEARNED) + 1.4) { const f = soloEnd; if (reduceMotion) solo = null; else if (f) f(); else startSolo(); }
+        stepBlock(false);
+        if (solo.t > duration(LEARNED) + 1.4) solo = null;
       }
       if (dotPos.length && (dotRole === 'sense' || recording)) { for (let i = 0; i < dotAge.length; i++) dotAge[i] += dt; paintDots(); }
     };
-    // Under reduced motion anything that plays by itself (a demonstration, a run alone, the recorded dots
-    // fading) plays out within one frame, so it jumps to its end state.
-    const playing = () => driver === 'demo' || solo !== null || (driver === 'replay' && tDemo < duration(DEMO))
-      || (dotRole === 'sense' && dotAge.some((age) => age < 4.9));
+    // Skip scripted motion. A reader's recording still advances by the elapsed simulation time.
+    const playing = () => driver === 'demo' || solo !== null || (driver === 'replay' && tDemo < duration(DEMO));
     const offFrame = stage.onFrame((dt) => {
-      if (!reduceMotion) { tick(dt); return; }
-      let n = 0;
-      do { tick(1 / 60); n += 1; } while (n < 3600 && playing());
+      if (reduceMotion && playing()) {
+        let n = 0;
+        do { tick(1 / 60); n++; } while (n < 3600 && playing());
+      } else {
+        tick(dt);
+      }
+      if (!story && (driver === 'drag' || driver === 'demo')) writeReadout();
     });
 
     // Camera moves run on the wall clock, so a slow device still lands each step on time.
@@ -316,9 +352,9 @@ export default {
     { const f = frameBox(stage, BOX, DIR); stage.camera.position.copy(f.position); stage.controls.target.copy(f.target); }
 
     const reset = () => {
-      driver = null; solo = null; soloEnd = null; story = null; onDemoEnd = null;
+      handRevision++; driver = null; solo = null; story = null; onDemoEnd = null; lastReadout = '';
       recording = false; examples = 0; recT = 0; clearDots(); dotRole = 'sense';
-      drag.enable(false); cone.visible = false;
+      drag.enable(false); handPosition.show(false); cone.visible = false;
       [leaderLabel, followerLabel, handLabel, camLabel].forEach((l) => l.show(false));
       leaderLabel.set('Leader').tone('plain'); followerLabel.set('Follower').tone('plain');
       recBtn.show(false); playBtn.show(false); ui.hint(''); ui.readout('');
@@ -333,21 +369,23 @@ export default {
       steps: [
         { text: STEP_TEXT[0],
           enter: async () => {
-            reset(); stage.focus(leader.root, follower.root); driver = 'drag'; drag.enable(true);
-            leaderLabel.show(true); followerLabel.show(true); handLabel.show(true); ui.hint('Drag the hand');
+            reset(); stage.focus(leader.root, follower.root); driver = 'drag'; drag.enable(true); syncHand(); handPosition.show();
+            leaderLabel.show(true); followerLabel.show(true); handLabel.show(true); ui.hint('Move the hand by dragging or using the sliders');
+            const current = handRevision;
             await home();
-            if (driver !== 'drag' || stage.dragging) return;
+            if (current !== handRevision) return;
             const a = target.clone(), b = local(LEADER, 0.25, 0.07);
-            await tween(0.9, (k) => { if (!stage.dragging && driver === 'drag') target.lerpVectors(a, b, k); });
-            await tween(0.9, (k) => { if (!stage.dragging && driver === 'drag') target.lerpVectors(b, a, k); });
+            const nudge = (from, to, k) => { if (current === handRevision) { target.lerpVectors(from, to, k); syncHand(); } };
+            await tween(0.9, (k) => nudge(a, b, k));
+            if (current === handRevision) await tween(0.9, (k) => nudge(b, a, k));
           } },
         { text: STEP_TEXT[1],
           enter: async () => {
             // The camera, its view and the saved examples carry the step's one colour, so the hand goes plain.
             reset(); stage.focus(leader.root, follower.root); paintLeader('plain'); cone.visible = true; camLabel.show(true); leaderLabel.show(true); followerLabel.show(true);
-            recBtn.show(true); recBtn.set('Stop'); drag.enable(true);
+            recBtn.show(true); recBtn.set('Stop'); drag.enable(true); syncHand(); handPosition.show();
             driver = 'demo'; tDemo = -0.3; recording = true; recT = 0; examples = 0;
-            onDemoEnd = () => { recording = false; recBtn.set('Record again'); writeReadout(); ui.hint('Drag the hand, or record again'); };
+            onDemoEnd = () => { recording = false; recBtn.set('Record again'); writeReadout(); ui.hint('Move the hand or record again'); };
             await home();
           } },
         { text: STEP_TEXT[2],
@@ -364,7 +402,7 @@ export default {
             ui.readout('In 2023, a robot learned tasks like fitting a battery into its slot, working <b>80 to 90%</b> of the time, from about <b>10 minutes</b> of demonstrations. Gray dots: the demonstration it copies.');
             leaderLabel.set('The demonstration').show(true);
             followerLabel.set('Moving alone').tone('focus').show(true);
-            playBtn.show(true);
+            playBtn.set('Watch it again'); playBtn.show(true);
             driver = 'replay'; startSolo();
           } },
         { text: STEP_TEXT[3],
@@ -382,14 +420,14 @@ export default {
             const alone = () => {
               recording = false; dotRole = 'ref'; paintDots(); paintLeader('plain');
               leaderLabel.show(false); followerLabel.set('Imitation learning').tone('focus').show(true);
-              startSolo(); soloEnd = teleop;
+              startSolo();
             };
             story = { teleop };
             await home();
-            teleop();
+            if (story?.teleop === teleop) { teleop(); playBtn.set('Replay both runs'); playBtn.show(true); }
           } },
       ],
-      dispose() { offFrame(); tweens.clear(); drag.remove(); },
+      dispose() { handRevision++; story = null; offFrame(); tweens.clear(); drag.remove(); },
     };
   },
 };
