@@ -44,6 +44,17 @@ async function waitForSettled(page: Page) {
 }
 
 test.describe('structured search on the static export', () => {
+  test('real2sim finds scene reconstruction and a worked physical evaluation', async ({ page }) => {
+    await page.goto(`${BASE}/search/`);
+    await page.getByRole('searchbox', { name: 'Search the wiki' }).fill('real2sim');
+    const results = page.getByRole('region', { name: 'Wiki pages' });
+    await expect(results.locator('[data-search-result][href^="/rl-sim2real/sim2real-transfer/"]')).toBeVisible();
+    const example = results.locator('[data-search-result][href^="/rl-sim2real/choosing-robot-training-data/"]');
+    await example.press('Enter');
+    await expect(page.locator('article')).toContainText('rebuilt the scene from that recording');
+    await expect(page.locator('article')).toContainText('29 of 40');
+  });
+
   test('the research term replay validity finds its recorded-command experiment', async ({ page }) => {
     await page.goto(`${BASE}/search/`);
     const box = page.getByRole('searchbox', { name: 'Search the wiki' });
