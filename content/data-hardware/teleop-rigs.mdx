@@ -101,7 +101,7 @@ Each simultaneous leader-arm demonstration needs a [collector](/data-hardware/da
 
 ## Which robots got help?
 
-Recording a whole demonstration keeps the operator with one robot. What happens when one person watches several arms and steps in only when a job goes wrong? In a December study, 24 people each supervised one, three, six and nine simulated arms assembling T-shaped blocks. To take over, the operator used a physical arm to guide the selected simulated arm. The other cells kept working <Cite id="supervise-intervene-improve-2026" />.
+Recording a whole demonstration keeps the operator with one robot. In **fleet supervision**, one person watches several robots and can step in when a job goes wrong. In a December study, 24 people each supervised one, three, six and nine simulated arms assembling T-shaped blocks. To take over, the operator used a physical arm to guide the selected simulated arm. The other cells kept working <Cite id="supervise-intervene-improve-2026" />.
 
 The researchers scheduled incidents at a target rate of 0.4 per arm per minute. Adding arms gave the operator more trouble to handle as well as more cells to watch. [How the incidents were scheduled](https://arxiv.org/html/2612.02316v1#S4.SS2)
 
@@ -145,7 +145,7 @@ The operator holds a 3D-printed two-finger gripper with a wrist-mounted GoPro, a
 
 <Image id="umi-handheld-grippers-2024" />
 
-Since actions are represented relative to the camera and timed to align with the robot's delays, policies trained with UMI data can be deployed with no retraining on any arm with a compatible gripper and camera setup. A limitation of UMI is that it cannot record force data <Cite id="umi-2024" />.
+UMI expresses actions relative to the wrist camera and accounts for delays when sending commands to a new arm. The researchers ran the same trained cup-arranging policy on a Franka FR2. It placed the cup upright on its saucer, with the handle within 15° of facing left, in **18 of 20 physical attempts**. The arm hit a joint limit in the other two. A new arm needs enough reach for the recorded movement as well as compatible hardware. The original gripper records motion and video and has no force sensor <Cite id="umi-2024" />. [Cross-robot cup trials](https://arxiv.org/html/2402.10329v1#S5.SS1.p4.1)
 
 | Force add-on | Result |
 | --- | --- |

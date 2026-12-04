@@ -47,6 +47,8 @@ for (const scripts of [true, false]) {
         await expect(panel.locator('dd').first()).toBeVisible();
         await expect(matrix.locator(`tbody td.rig-${field}`).first()).toHaveCSS('font-weight', '500');
       }
+      await expect(matrix.locator('details[open]')).toContainText('18 of 20 attempts on a Franka FR2');
+      await expect(matrix.getByRole('link', { name: 'Franka cup trials' })).toHaveAttribute('href', 'https://arxiv.org/html/2402.10329v1#S5.SS1.p4.1');
 
       if (scripts) {
         await sort.press('Enter');

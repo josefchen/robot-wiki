@@ -110,7 +110,7 @@ const ROWS: TeleopRig[] = [
       '111 demonstrations an hour arranging cups, over 3 times the rate of spacemouse teleoperation',
     embodimentGap: 'medium',
     embodimentGapNote:
-      'A handheld gripper stands in for the robot gripper; latency matching and relative-trajectory actions close the gap at deployment',
+      'The handheld gripper records motion relative to its camera. The receiving arm must be able to reach the same poses',
     details: {
       cost:
         'The paper bills the 3D-printed gripper at $73 and the GoPro camera and accessories at $298, for a $371 collection rig per gripper. Deployment still needs an arm with a compatible gripper and camera setup, which the paper demonstrated on UR5 and Franka; the UMI gripper itself has an 80 mm finger stroke.',
@@ -119,10 +119,11 @@ const ROWS: TeleopRig[] = [
       throughput:
         'For cup arranging, 15-minute sessions gave rates of 111 demonstrations per hour with UMI, 35 steering a robot with a spacemouse and 231 by bare hand. A second UMI collector needs a gripper and camera.',
       embodimentGap:
-        'The handheld gripper approximates a robot parallel jaw but is not one, and the human hand moves unlike any arm. UMI policies deploy zero-shot only because the interface aligns observation and action latency and represents actions relative to the camera frame; the same policy then runs on any arm with a compatible gripper and camera setup.',
+        'UMI matched the wrist-camera view, gripper and timing when moving a cup-arranging policy between arms. The same policy finished 18 of 20 attempts on a Franka FR2. The robot reached a joint limit on the two failures.',
     },
     links: [
       { label: 'UMI paper', url: 'https://arxiv.org/abs/2402.10329' },
+      { label: 'Franka cup trials', url: 'https://arxiv.org/html/2402.10329v1#S5.SS1.p4.1' },
       { label: 'Project site', url: 'https://umi-gripper.github.io/' },
     ],
     sources: ['umi-2024', 'umi-gripper-site-2024'],
