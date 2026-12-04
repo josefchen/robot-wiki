@@ -102,7 +102,7 @@ export const EXPLAINER_WORDS = {
       'The robot works backwards from where the hand must go to an angle for every joint, and some places it simply cannot reach.',
     steps: [
       'An arm only controls its joints. Turn the shoulder and the hand swings in an arc.',
-      'Set the cup’s distance and angle, or drag it across the table. The arm works out which joint angles bring the hand to the cup.',
+      'Move the cup. The arm aims 2.5 cm above its rim. Which joint angles put the tip there?',
       'The cup moves to 56 cm straight ahead of the model origin. The base joint sits 3.9 cm along that line.',
       'Some places can be reached two ways: elbow up or elbow down. The faint arm shows the other way.',
       'Turning joints to see where the hand goes is forward kinematics. Working backwards from the hand to the joints is inverse kinematics.',

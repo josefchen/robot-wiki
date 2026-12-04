@@ -192,6 +192,8 @@
   .explainers .rail a[data-current] { border-bottom-color: var(--color-active-path); }
 }
 @container (max-width: 560px) {
+  .explainers .ctl-position { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr) 5ch; }
+  .explainers .ctl-position input { width: 100%; }
   .explainers .layout { font-size: 17px; }
   .explainers .stage { aspect-ratio: 4 / 5; }
   .explainers .card { position: static; width: auto; margin-top: 8px; }
