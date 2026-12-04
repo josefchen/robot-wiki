@@ -18,8 +18,6 @@ const ROLE_RULES: Record<string, readonly [RegExp, SceneRole | 'gait-phase'][]> 
   'jam-overhead': [[/^productive-time$/, 'value'],
     [/^clearing-time$|^downtime$/, 'constraint']],
   'tactile-slip': [[/^held-object$/, 'state'], [/^(left|right)-touch$/, 'measurement']],
-  'sense-avoid': [[/^latency-budget$|^obstacle$/, 'constraint'],
-    [/^avoidance-budget$/, 'action']],
 };
 
 export function expectedSceneRole(sceneId: SceneTarget['id'], mark: string): SceneRole | 'gait-phase' {

@@ -19913,6 +19913,24 @@ export const CITATIONS: Citation[] = [
     url: 'https://doi.org/10.1126/scirobotics.aaz9712',
     type: 'paper',
   },
+  {
+    id: 'chassagnol-pixel-latency-2025',
+    title: 'Pixel Latency Measurements of Event Cameras',
+    authors: ['Rémi V. Chassagnol', 'Timothy J. Blattner', 'Maritoni Litorja', 'Peter Bajcsy'],
+    year: 2025,
+    venue: 'IEEE Transactions on Instrumentation and Measurement 74',
+    url: 'https://doi.org/10.1109/TIM.2025.3623767',
+    type: 'paper',
+  },
+  {
+    id: 'akanbi-collision-urgency-2026',
+    title: 'Event-Camera Sensor-Driven Collision Urgency Estimation and Reactive Avoidance for Autonomous UAV Navigation',
+    authors: ['Ibrahim Akanbi', 'Michael Ayomoh'],
+    year: 2026,
+    venue: 'Engineering Proceedings 163(1), 124',
+    url: 'https://doi.org/10.3390/engproc2026163124',
+    type: 'paper',
+  },
   // racevla-2025: added 2026-10-06; re-read 2026-10-14.
   // Abstract: "Experiments revealed an average velocity of 1.04 m/s, with a maximum speed of 2.02
   // m/s".

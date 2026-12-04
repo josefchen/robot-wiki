@@ -1,5 +1,5 @@
 /**
- * The flight-test corridor for PerceptionLatency and SenseAvoid, drawn with
+ * The flight-test corridor for the perception-latency figure, drawn with
  * the isometric kit.
  *
  * The object is the explanation. A quadrotor rides a test carriage down a
@@ -8,7 +8,7 @@
  * timer wheel set to the camera's delay; the gate starts it running down,
  * and only when it reaches zero is the cross-slide released, so a spring pack
  * throws the drone sideways as hard as the airframe can swerve. Run at the
- * fastest safe speed, the drone flies blind for speed x delay (the lit rider
+ * model limit, the drone flies blind for speed x delay (the lit rider
  * on the gauge board), then swerves for the rest of the 8 metres and passes
  * the wall's edge with nothing to spare. A slower camera spends more of the 8
  * metres blind, so the same swerve only fits at a lower speed, which the dial
@@ -16,12 +16,12 @@
  *
  * World units: x runs down the corridor (the gate at x = 0, the wall's face
  * at x = 8 m), y across it (toward the viewer is +y), z up. The drone's path
- * is y = 0. Along x the gauge board is to scale, 28 units a metre; the drone
+ * is y = 0. Along x the gauge board is to scale at UNITS_PER_M; the drone
  * and its sideways throw are drawn larger than that scale so the airframe
  * reads. The camera looks from azimuth 120, so the wall's face toward the
  * drone and the corridor's near side both face the viewer.
  *
- * One corridor has one lane. The twin corridor (SenseAvoid) adds a second,
+ * One corridor has one lane. The twin corridor adds a second,
  * identical lane behind the first, the same built parts moved back by
  * `TWIN_GAP`; both drones fly at the one wall through the one gate, and the
  * gauge board in front gets one track per lane.
@@ -32,6 +32,7 @@
  * and the knob pointers turn in their own face planes; the spring coil and
  * the gauge riders are the only paths rebuilt.
  */
+import { SENSING_RANGE_M as RANGE_M } from '../../../lib/aerial-latency.ts';
 import {
   coil,
   cylinder as kitCylinder,
@@ -69,7 +70,7 @@ import {
 /** Gauge-board units per metre along the corridor. */
 export const UNITS_PER_M = 20;
 /** The sensing range: the gate stands this far before the wall. */
-export const RANGE_M = 8;
+export { RANGE_M };
 /** The wall's face, toward the drone. */
 export const WALL_X = RANGE_M * UNITS_PER_M;
 /** How far behind the front lane the twin corridor's back lane runs. */

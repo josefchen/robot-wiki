@@ -38,7 +38,8 @@ import {
   DEFAULT_LATENCY_MS,
   INTERACTIVE_MAX_LATENCY_MS,
   OBSTACLE_RADIUS_M,
-  SENSORS,
+  eventDelayMs,
+  type Agility,
   formatSeconds,
   formatSpeed,
   latencyOutcome,
@@ -54,20 +55,19 @@ import {
  * carriage is set to the camera's delay: the gate starts it, and only when
  * it has run down is the cross-slide released, so the spring pack throws the
  * drone sideways as hard as the airframe can swerve. The gauge board in
- * front reads the 8 metres at the fastest safe speed: the stretch flown
+ * front reads the 8 metres at the calculated speed limit: the stretch flown
  * blind, speed x delay (the one lit part), then the swerve, which ends
  * exactly at the wall, the model's equality case (lib/aerial-latency). The
  * dial on the console reads that speed.
  *
  * The still pose is the drone at the gate, the moment it sees the wall.
- * "Fly the corridor" runs it once at its top safe speed, slowed down for the
+ * "Fly the corridor" runs it once at its model speed limit, slowed down for the
  * eye; reduced motion keeps the still pose.
  */
 
 const f = (v: number) => Number(v.toFixed(2));
 const kmh = (ms: number) => Math.round(ms * 3.6);
-const metres = (m: number) => `${m.toFixed(1)} meters`;
-const G = 9.81;
+const metres = (m: number) => `${m.toFixed(1)} m`;
 /** The run is slowed this many times so the eye can follow it. */
 export const SLOW = 10;
 /** How long the drone rests at the wall before the rig resets, in seconds. */
@@ -80,63 +80,37 @@ const RESET_S = 1.1;
  * lit tint alone, is what tells them apart without colour.
  */
 export const RIDER_KEYS: readonly AnatomyKey[] = [
-  { series: 'perception-latency', words: 'Lit: flown before the camera reports' },
-  { series: 'avoidance-maneuver', words: 'Dashed: swerve' },
+  { series: 'perception-latency', words: 'Solid: forward distance before the report' },
+  { series: 'avoidance-maneuver', words: 'Dashed: forward distance during the swerve' },
 ];
 
-type CameraId = 'stereo' | 'event' | 'custom';
-type AgilityId = `${(typeof AGILITY_STEPS)[number]}`;
-
-const STEREO = SENSORS[0];
-const EVENT = SENSORS[1];
+type CameraId = 'stereo' | 'event';
+type DelaySetting = CameraId | number;
 
 const CAMERA_PRESETS: { id: CameraId; label: string }[] = [
-  { id: 'stereo', label: 'Ordinary camera (7 hundredths of a second)' },
-  { id: 'event', label: 'Faster camera (about 1 hundredth)' },
+  { id: 'stereo', label: 'Stereo (70 ms)' },
+  { id: 'event', label: 'Event camera' },
 ];
 
-const AGILITY_NAMES: Record<AgilityId, string> = {
-  '10': 'Gentle',
-  '25': "Standard (the study's)",
-  '50': 'Hard',
-  '200': 'Extreme',
-};
+const AGILITY_PRESETS = AGILITY_STEPS.map((u) => ({ id: String(u), label: `${u} m/s²` }));
 
-const AGILITY_PRESETS = AGILITY_STEPS.map((u) => ({
-  id: String(u) as AgilityId,
-  label: AGILITY_NAMES[String(u) as AgilityId],
-}));
-
-/** Preset delays in milliseconds, kept to a tenth so the event camera's 12.9 ms survives. */
-const presetMs = (latencyS: number) => Math.round(latencyS * 10000) / 10;
-
-const cameraFor = (latencyMs: number): CameraId =>
-  latencyMs === presetMs(STEREO.latencyS)
-    ? 'stereo'
-    : latencyMs === presetMs(EVENT.latencyS)
-      ? 'event'
-      : 'custom';
-
-const CAMERA_WORDS: Record<CameraId, string> = { stereo: 'Ordinary camera', event: 'Faster camera', custom: '' };
-const SWERVE_WORDS: Record<AgilityId, string> = { '10': 'gentle swerve', '25': 'standard swerve', '50': 'hard swerve', '200': 'extreme swerve' };
-
-/** The corridor at the fastest safe speed: the blind stretch, the swerve stretch and the speed. */
+/** The corridor at the calculated speed limit: the blind stretch, the swerve stretch and the speed. */
 export function corridorAt(latencyMs: number, agility: number) {
   const latencyS = latencyMs / 1000;
-  const outcome = latencyOutcome(latencyS, agility, STEREO.rangeM);
+  const outcome = latencyOutcome(latencyS, agility, RANGE_M);
   const blindM = outcome.maxSpeedMs * latencyS;
   return {
     outcome,
     blindM,
-    swerveM: Math.max(0, STEREO.rangeM - blindM),
+    swerveM: Math.max(0, RANGE_M - blindM),
     speedKmh: kmh(outcome.maxSpeedMs),
   };
 }
 
 /**
- * One run of the corridor at its top safe speed, `t` real seconds after it
+ * One run of the corridor at its model speed limit, `t` real seconds after it
  * starts (the page plays it SLOW times slower). The carriage starts START_X
- * before the gate and flies at the top safe speed; the gate starts the timer,
+ * before the gate and flies at the model speed limit; the gate starts the timer,
  * the timer runs down for the camera's delay, then the swerve throws the
  * drone sideways for 2 sqrt(r / u). Its share of the throw reaches 1 exactly
  * as the drone reaches the wall, because the speed is the model's maximum.
@@ -194,25 +168,26 @@ interface Refs {
 export function PerceptionLatency({ className }: { className?: string }) {
   const uid = useId();
   const descriptionId = `${uid}-description`;
-  const [latencyMs, setLatencyMs] = useState(DEFAULT_LATENCY_MS);
-  const [agility, setAgility] = useState<number>(DEFAULT_AGILITY);
+  const [delaySetting, setDelaySetting] = useState<DelaySetting>('stereo');
+  const [agility, setAgility] = useState<Agility>(DEFAULT_AGILITY);
   const [running, setRunning] = useState(false);
 
-  const rangeM = STEREO.rangeM;
+  const camera = typeof delaySetting === 'number' ? null : delaySetting;
+  const latencyMs = typeof delaySetting === 'number' ? delaySetting
+    : delaySetting === 'event' ? eventDelayMs(agility) : DEFAULT_LATENCY_MS;
   const latencyS = latencyMs / 1000;
   const { outcome, blindM, swerveM, speedKmh } = corridorAt(latencyMs, agility);
   const ttc = outcome.timeToContactS;
   const tAvoid = outcome.avoidanceTimeS;
   const speed = outcome.maxSpeedMs;
-  const camera = cameraFor(latencyMs);
-  const detent = Math.max(0, AGILITY_STEPS.indexOf(agility as (typeof AGILITY_STEPS)[number]));
+  const detent = AGILITY_STEPS.indexOf(agility);
 
   // The settings ease: the riders slide, the needle swings, the knobs and the wheel turn.
   const shownBlind = useEasedValue(blindM);
   const shownKmh = useEasedValue(speed * 3.6);
   const shownDelay = useEasedValue(latencyMs);
   const shownDetent = useEasedValue(detent);
-  const riders = RIG.ridersAt(0, shownBlind, rangeM - shownBlind);
+  const riders = RIG.ridersAt(0, shownBlind, RANGE_M - shownBlind);
 
   const refs = useRef<Refs>({ carriage: null, slider: null, coilBack: null, coilFront: null, wheel: null, props: [] });
   const turns = SPRING_TURNS[detent] ?? SPRING_TURNS[1];
@@ -277,7 +252,7 @@ export function PerceptionLatency({ className }: { className?: string }) {
 
   const reset = () => {
     setRunning(false);
-    setLatencyMs(DEFAULT_LATENCY_MS);
+    setDelaySetting('stereo');
     setAgility(DEFAULT_AGILITY);
   };
   const choose = (next: () => void) => {
@@ -285,11 +260,8 @@ export function PerceptionLatency({ className }: { className?: string }) {
     next();
   };
 
-  const plainReadout = `At about ${speedKmh} kilometers an hour the drone flies about ${metres(
-    blindM,
-  )} before its camera reports the wall, then swerves for about ${metres(swerveM)}.`;
-  const cameraWords = CAMERA_WORDS[camera] || `Camera ${latencyMs} ms late`;
-  const swerveWords = SWERVE_WORDS[String(agility) as AgilityId] ?? 'swerve';
+  const plainReadout = `At the model limit of about ${speedKmh} km/h, the drone travels ${metres(blindM)} forward before detection and ${metres(swerveM)} forward during the swerve. There is no time to spare.`;
+  const cameraWords = camera === 'event' ? 'Event camera' : camera === 'stereo' ? 'Stereo' : 'Manual delay';
   const restCoil = RIG.coilAt(0, 0, turns);
 
   const slot = (name: string): ReactNode => {
@@ -395,26 +367,21 @@ export function PerceptionLatency({ className }: { className?: string }) {
       figureId="perception-latency"
       className={className}
       kicker="Drone obstacle avoidance"
-      heading="A drone that sees faster can safely fly faster"
+      heading="How much distance does a camera delay use?"
       controls={
         <>
           <PresetGroup<CameraId>
-            label="Camera"
+            label="Detection model"
             presets={CAMERA_PRESETS}
             value={camera}
-            onChange={(id) =>
-              choose(() => {
-                if (id === 'stereo') setLatencyMs(presetMs(STEREO.latencyS));
-                if (id === 'event') setLatencyMs(presetMs(EVENT.latencyS));
-              })
-            }
+            onChange={(id) => choose(() => setDelaySetting(id))}
             testId="camera"
           />
-          <PresetGroup<AgilityId>
-            label="How hard it can swerve"
+          <PresetGroup
+            label="Sideways acceleration"
             presets={AGILITY_PRESETS}
-            value={String(agility) as AgilityId}
-            onChange={(id) => choose(() => setAgility(Number(id)))}
+            value={String(agility)}
+            onChange={(id) => choose(() => setAgility(Number(id) as Agility))}
             testId="agility"
           />
           <FigureReplayButton
@@ -427,7 +394,7 @@ export function PerceptionLatency({ className }: { className?: string }) {
             }}
             data-testid="corridor-run"
             playing={running}
-            stillText="Change the sensor delay and compare the distance traveled before a response."
+            stillText="The two bands show the full run."
           >
             {running ? 'Stop the run' : 'Fly the corridor'}
           </FigureReplayButton>
@@ -440,7 +407,7 @@ export function PerceptionLatency({ className }: { className?: string }) {
         <>
           <ControlField className="w-full basis-full content-start sm:max-w-sm">
             <ControlLabel htmlFor="perception-latency" value={formatSeconds(latencyS)}>
-              Camera delay
+              Set a fixed delay
             </ControlLabel>
             <input
               id="perception-latency"
@@ -449,9 +416,10 @@ export function PerceptionLatency({ className }: { className?: string }) {
               min={0}
               max={INTERACTIVE_MAX_LATENCY_MS}
               step={1}
-              value={latencyMs}
-              onChange={(e) => choose(() => setLatencyMs(Number(e.target.value)))}
-              aria-label={`Camera delay (perception latency), currently ${formatSeconds(latencyS)}`}
+              value={Math.round(latencyMs)}
+              onChange={(e) => choose(() => setDelaySetting(Number(e.target.value)))}
+              aria-label="Set a fixed perception delay"
+              aria-valuetext={formatSeconds(latencyS)}
               className={INSTRUMENT_SLIDER_CLASS}
             />
             <SliderEnds low="instant" high="a fifth of a second" />
@@ -463,54 +431,51 @@ export function PerceptionLatency({ className }: { className?: string }) {
         <AnatomyStage
           viewWidth={RIG.WIDTH}
           keys={RIDER_KEYS}
-          hint={running ? `Flying at its top safe speed, slowed ${SLOW} times` : 'Pick a slower camera or a weaker swerve and the top safe speed drops'}
+          hint={running ? `Playing ${SLOW} times slower than model time` : undefined}
           readout={
             <>
-              {cameraWords} · {swerveWords} · top safe speed <span data-testid="speedometer-reading">{`about ${speedKmh} km/h`}</span>
+              {cameraWords} · {formatSeconds(latencyS)} · model limit <span data-testid="speedometer-reading">{`about ${speedKmh} km/h`}</span>
             </>
           }
-          status="Study model; illustrative rig"
+          status="Calculated at 8 m detection range"
           data-testid="perception-latency-stage"
         >
           <IsoFigure
             width={RIG.WIDTH}
             height={RIG.HEIGHT}
-            label={`A drone at its top safe speed of about ${speedKmh} kilometers an hour that swerves past a wall ${rangeM} meters ahead with no margin`}
+            label={`Model corridor at about ${speedKmh} kilometers an hour. The solid and dashed bands divide the 8 meters of forward travel.`}
             describedBy={descriptionId}
           >
             {staticRun(RIG.PARTS, slot)}
           </IsoFigure>
         </AnatomyStage>
       }
-      caption="Every split-second the camera takes is distance flown blind, and that blind distance caps the safe speed."
+      caption="Each run sets the speed so the swerve ends just as the drone reaches the obstacle. An actual flight needs a margin."
       method={
         <>
           <p>
-            Model, from Falanga, Kim and Scaramuzza: maximum speed = range / (latency + 2 sqrt(r / u)), with a {rangeM} m
-            range and r = {OBSTACLE_RADIUS_M} m of sideways clearance.
+            The model keeps forward speed constant. Maximum speed = range / (latency + 2 sqrt(r / u)), with an
+            8 m detection range, sideways displacement r = {OBSTACLE_RADIUS_M} m, and sideways acceleration u.
+            The two bands measure distance along the rail. The drawing enlarges sideways movement for visibility.
           </p>
           <p data-testid="reference-latencies">
-            Study values:{' '}
-            {SENSORS.map((s, i) => (
-              <span key={s.id}>
-                {i > 0 && '; '}
-                {s.name} {presetMs(s.latencyS)} ms
-              </span>
-            ))}
-            ; swerves from Gentle 10 m/s² (about {(10 / G).toFixed(1)} g) to Extreme 200 m/s² (about {(200 / G).toFixed(1)} g).
+            Stereo uses the paper’s 70 ms case. For the event camera, the object must move far enough in the image
+            to trigger a report. Each acceleration selects its own 8 m row in Table I. The figure recovers the
+            delay from the published speed and rounds the delay to the nearest millisecond for display.
+            Setting a delay by hand keeps it fixed when acceleration changes.
           </p>
           <ul className="m-0! grid list-none gap-0.5 p-0!">
             <Reading label="Lost to latency, before control acts" testId="latency-readout" value={formatSeconds(latencyS)} />
             <Reading label="Avoidance maneuver" testId="avoid-readout" value={formatSeconds(tAvoid)} />
             <Reading label="Time to contact" testId="ttc-readout" value={formatSeconds(ttc)} />
-            <Reading label="Maximum speed" testId="max-speed-readout" value={formatSpeed(speed)} />
+            <Reading label="Model speed limit" testId="max-speed-readout" value={formatSpeed(speed)} />
           </ul>
           <ChartDescription
             id={descriptionId}
             form="state"
             open
             summary="Current sense-and-avoid budget"
-            description={`At ${formatSeconds(latencyS)} of perception latency and ${agility} m/s² lateral agility the sense-and-avoid timeline supports a maximum speed of ${formatSpeed(speed)}: ${formatSeconds(latencyS)} is lost before control acts, ${formatSeconds(tAvoid)} is the avoidance maneuver, and the swerve ends at the wall at ${formatSeconds(ttc)} time to contact, with no margin left.`}
+            description={`At ${formatSeconds(latencyS)} of perception latency and ${agility} m/s² sideways acceleration, the model limit is ${formatSpeed(speed)}. The delay and the ${formatSeconds(tAvoid)} swerve use all ${formatSeconds(ttc)} available, with no time to spare.`}
             states={[
               { label: 'latency', value: formatSeconds(latencyS) },
               { label: 'agility', value: `${agility} m/s²` },
@@ -521,7 +486,7 @@ export function PerceptionLatency({ className }: { className?: string }) {
           />
         </>
       }
-      source="Model and reference latencies from Falanga, Kim and Scaramuzza (2019)."
+      source="Falanga, Kim and Scaramuzza (2019), Table I, 8 m rows."
     />
   );
 }

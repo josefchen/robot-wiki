@@ -3,7 +3,6 @@ import { expect, test } from '@playwright/test';
 const scenes = [
   ['kalman-predict-update', '/classical/state-estimation/'],
   ['diffusion-denoising', '/manipulation/diffusion-policy/'],
-  ['sense-avoid', '/adjacent/drones/'],
   ['tactile-slip', '/frontier/dexterity/'],
   ['gait-support', '/rl-sim2real/legged-locomotion/'],
   ['batch-scale', '/rl-sim2real/parallel-sim-rl/'],
@@ -12,6 +11,15 @@ const scenes = [
 
 test.describe('written motion scenes', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+
+  test('the former corridor player link opens the fixed-speed comparison without scripts', async ({ page }) => {
+    await page.goto('/adjacent/drones/#sense-avoid');
+    const comparison = page.getByRole('region', { name: 'What if the drone keeps its speed?' });
+    await expect(comparison.getByRole('heading')).toBeInViewport();
+    const table = comparison.getByRole('table');
+    await expect(table.getByRole('row', { name: '70 ms 430 ms 84 ms to spare' })).toBeVisible();
+    await expect(table.getByRole('row', { name: '200 ms 300 ms 46 ms short' })).toBeVisible();
+  });
 
   test('every poster leads directly to its numbered explanation', async ({ page }) => {
     for (const [id, route] of scenes) {
