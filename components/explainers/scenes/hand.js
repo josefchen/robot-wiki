@@ -93,7 +93,7 @@ export default {
     await breathe();
 
     // ---------- The hand ----------
-    const hand = makeHand(stage);
+    const hand = await makeHand(stage, breathe);
     await breathe();
     const mount = shapes.mesh(shapes.cylinder(0.04, 0.008, 40), M.dark); mount.position.y = -0.043; hand.root.add(mount);
     stage.world.add(hand.root);
