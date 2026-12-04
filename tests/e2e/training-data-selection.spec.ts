@@ -105,8 +105,9 @@ test.describe('without scripts', () => {
     const image = figure.getByRole('img');
     await expect(image).toHaveAccessibleName(/The real cube lies on the mat/);
     await expect(figure.locator('figcaption')).toContainText('physical cube has dropped');
-    const fits = await image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth === 0
-      && img.getBoundingClientRect().width <= img.parentElement!.getBoundingClientRect().width);
+    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete)).toBe(true);
+    expect(await image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(0);
+    const fits = await image.evaluate(img => img.getBoundingClientRect().width <= img.parentElement!.getBoundingClientRect().width);
     expect(fits).toBe(true);
   });
 });
