@@ -144,8 +144,8 @@
     "minutes": 10
   },
   "data-hardware/evaluation-crisis": {
-    "words": 1774,
-    "minutes": 9
+    "words": 1942,
+    "minutes": 10
   },
   "data-hardware/industrial-deployment": {
     "words": 1667,
@@ -200,7 +200,7 @@
     "minutes": 5
   },
   "frontier/reliability-gap": {
-    "words": 1153,
+    "words": 1229,
     "minutes": 6
   },
   "frontier/dexterity": {

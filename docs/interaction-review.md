@@ -75,6 +75,10 @@ Visual review used Josef's `design-taste-frontend` v2.0.0 and `redesign-existing
 
 The local evidence directory is the sibling `interaction-audit-evidence-dec04/`. It contains `release-figures/{1280,390}/`, paired overview sheets in `sheets/`, the inspector's fold and scroll captures and `taste-final/report.json`, `taste-lint.txt`, and the per-step and shared-control browser records, and the 3D label measurements in `explainer-labels.json`. The three ledgers in this repository preserve the editorial decisions independently of that directory.
 
+### Follow-up on confidence intervals and failure counts, 4 December
+
+The trial board now gives both interval endpoints, the observed rates and the pass counts in a table. Selecting 300 trials after Reset shows how individual intervals can overlap while a direct comparison favors one policy. The follow-up also corrects ArmnetBench’s failure denominator and adds primary evidence through 3 December on how early a monitor raises an alarm. The record includes the exact inputs and methods, desktop and phone checks, native screen-reader results and open comprehension questions. [Follow-up record](reviews/2026-12-04-trial-intervals.md)
+
 ### Next pass
 
 1. Start at the current production revision, compare the exported route and figure IDs with these ledgers, and repeat the relevant tests for every new or changed placement. Record any new input modality or change to a model's assumptions.
