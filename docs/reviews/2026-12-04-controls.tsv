@@ -788,3 +788,9 @@ Reading path	Figure or lesson	Control or step	Action or value	Observed reading
 /data-hardware/teleop-rigs/	TeleopRigMatrix	Embodiment gap	descending	VR teleoperation → UMI → ALOHA-class workstation → GELLO
 /data-hardware/teleop-rigs/	TeleopRigMatrix	Reset	After reversing the dimensions and opening a note	All notes closed. Known costs ordered lowest first, with VR teleoperation last.
 /data-hardware/teleop-rigs/	TeleopRigMatrix	Embodiment gap	Read the UMI entry and follow Franka cup trials	UMI matched the wrist-camera view, gripper and timing when moving a cup-arranging policy between arms. The same policy finished 18 of 20 attempts on a Franka FR2. The robot reached a joint limit on the two failures. https://arxiv.org/html/2402.10329v1#S5.SS1.p4.1
+/classical/perception/	perception-error-budget	Distance, 0.5° tilt	Home then End	0.15 m gives a 1.3 mm miss; 1.50 m gives a 13.1 mm miss.
+/classical/perception/	perception-error-budget	Static comparison	JavaScript disabled	Same 0.5° tilt: 4.4 mm at 0.50 m and 13.1 mm at 1.50 m.
+/classical/perception/	perception-error-budget	Motion preference	Select 1.50 m then request reduced motion	Beam settles at the selected distance and reports 13.1 mm.
+/classical/calibration/	hand-eye-poses	Pose count and method	Open method while scripts are held, then release scripts and press End	Method remains open throughout. Pose count is disabled until the figure can respond, then reaches 20.
+/frontier/competing-theses/	thesis-explorer	Seven evidence entries	Keyboard, JavaScript disabled	Every table disclosure opens its supporting evidence, contrary evidence and citation links.
+/manipulation/action-spaces/	impedance-press	Motion preference during a press	Start the press with Enter, then request reduced motion	The target-position slider reaches its maximum and the button returns to “Run the press”.
