@@ -61,7 +61,10 @@ test('the spring press finishes its current run when the reader chooses reduced 
   await page.goto('/manipulation/action-spaces/');
   const press = page.locator('[data-figure-frame="impedance-press"]');
   const run = press.getByTestId('press-run');
-  await page.clock.install();
+  await expect(run).toBeEnabled();
+  const start = new Date(2026, 0, 1);
+  await page.clock.install({ time: start });
+  await page.clock.pauseAt(new Date(start.getTime() + 1000));
   await run.press('Enter');
   await page.clock.runFor(64);
   await expect(run).toHaveText('Stop the press');
