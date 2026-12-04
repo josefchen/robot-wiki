@@ -199,7 +199,7 @@ export const EXPLAINER_WORDS = {
     takeaway:
       'A pinch holds when the fingers can support the weight and keep the block from turning with the friction their squeeze provides.',
     steps: [
-      'The block weighs 2 newtons (N). Each plastic pad presses inward with 5 N. Level fingers each carry half the weight.',
+      'The block weighs two newtons. Each plastic pad presses inward with five newtons. Level fingers each carry half the weight.',
       'The blue cone shows the directions a finger can push without sliding. More friction widens the cone. More squeeze lets the finger push harder.',
       'Tilt the gripper and one finger touches lower. Its upward friction must now carry extra load to keep the block from turning.',
       'Keep the 25° tilt and 5 N squeeze. Which surfaces can lift the 2 N block? Try ice, plastic and rubber.',

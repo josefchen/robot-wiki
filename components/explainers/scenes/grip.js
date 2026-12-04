@@ -121,7 +121,10 @@ export default {
     const status = stage.label('Holds', () => new THREE.Vector3(blockPos.x, Math.max(blockPos.y - H / 2 - 0.016, 0.014), D / 2), { tone: 'plain' }).show(false);
     const coneLabel = stage.label('Fingertip cone', () => { const [a] = contacts(); return a.add(new THREE.Vector3(CONE_H * 0.55, CONE_H * Math.tan(balance.coneAngle) * 0.7 * coneGrow, 0)); }, { tone: 'focus' }).show(false);
     const lineLabel = stage.label('Line between contacts', () => { const [a, b] = contacts(); return a.lerp(b, 0.78).add(new THREE.Vector3(0, 0.004, 0)); }, { tone: 'plain' }).show(false);
-    const lowerLabel = stage.label('Lower finger', () => contacts()[theta > 0 ? 0 : 1]).show(false);
+    const lowerLabel = stage.label('Lower finger', () => {
+      const finger = grip.fingers[theta > 0 ? 0 : 1];
+      return finger.localToWorld(new THREE.Vector3(finger.userData.side * 0.014, 0.027, 0.012));
+    }).show(false);
     ui.readoutEl.setAttribute('role', 'status');
     const tilt = ui.slider({ label: 'Tilt', unit: '°', min: -MAX_TILT_DEG, max: MAX_TILT_DEG, step: 1,
       value: 0, onInput: (degrees) => setTilt(degrees * DEG) });

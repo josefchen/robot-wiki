@@ -65,7 +65,7 @@ export const EXPLAINER_MOUNTS = {
   grip: {
     article: 'classical/grasp-planning',
     linkedFrom: [],
-    caption: 'Compare the friction each pad can supply with the force needed to lift a 2 N block without turning it.',
+    caption: 'Compare the friction each pad can supply with the force needed to lift the block without turning it.',
     cue: 'Tilt the gripper in the figure below, then change the squeeze per finger. Can the same contacts lift the block at both forces?',
   },
   mug: {
