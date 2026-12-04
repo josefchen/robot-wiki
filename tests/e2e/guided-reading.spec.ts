@@ -93,3 +93,23 @@ test('a fresh sighting can reduce the rover’s uncertainty and increase its act
   await expect(reading).toContainText('5.0 cm from the simulated rover before this reading and 5.5 cm after');
   await expect(look).toBeFocused();
 });
+
+test('switching sensor quality twice keeps the last choice while the camera moves', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto(guide + '#whereami');
+  const rover = page.locator('.guide-lesson');
+  await expect(rover.locator('canvas')).toBeVisible();
+  await expect(rover.locator('[data-x="status"]')).toBeHidden();
+  await rover.getByRole('button', { name: 'Step 3', exact: true }).press('Enter');
+  const good = rover.getByRole('button', { name: 'Good', exact: true });
+  const poor = rover.getByRole('button', { name: 'Poor', exact: true });
+  const reading = rover.getByRole('status');
+  await expect(reading).toContainText('Poor sensor.');
+  await good.press('Enter');
+  await poor.press('Enter');
+  await expect(poor).toHaveAttribute('aria-pressed', 'true');
+  await expect(reading).toContainText('57% of its previous area');
+  await expect(reading).toContainText('20.2 cm after');
+  await good.press('Enter');
+  await expect(reading).toContainText('6% of its previous area');
+});

@@ -141,7 +141,7 @@ export default {
       const lm = nearest();
       before.visible = false;
       if (showBefore) before.setFrom(prior.x[0], prior.x[1], prior.P).visible = true;
-      const showReading = () => { pin.position.set(z[0], 0, z[1]); pin.visible = true; readCloud.setFrom(z[0], z[1], [r * r, 0, r * r]); readCloud.visible = true; };
+      const showReading = () => { pin.position.set(z[0], 0, z[1]); pin.scale.setScalar(1); pin.visible = true; readCloud.setFrom(z[0], z[1], [r * r, 0, r * r]); readCloud.visible = true; };
       if (animate) {
         const a = ghost.root.localToWorld(ROVER.sensor.clone()), b = lm.boardWorld();
         sight.visible = true;
@@ -281,17 +281,16 @@ export default {
               other.setFrom(otherInfo.x[0], otherInfo.x[1], otherInfo.P); other.visible = true;
               L.other.set(oq === 'good' ? 'With a good sensor' : 'With a poor sensor').show(true);
             };
-            const run = async (q, animate = true) => {
-              const mine = epoch; busy = true; showOther(q); pin.visible = false; readCloud.visible = false;
-              const res = await look(q, { e, animate }); if (mine !== epoch || !res) return;
-              busy = false;
+            const compare = async (q) => {
+              const mine = epoch; showOther(q);
+              const res = await look(q, { e, animate: false }); if (mine !== epoch || !res) return;
               say(lookText(res, q === 'good' ? 'Good sensor. ' : 'Poor sensor. '));
             };
-            onSensor = (q) => { if (!busy) run(q); else sensor.set(q === 'good' ? 'poor' : 'good'); };
+            onSensor = compare;
             L.cloud.set('Cloud after looking').show(true); L.reading.show(true); stage.focus(cloud, other, readCloud, pin, dot);
             sensor.set('poor'); sensor.show(true); ui.hint('Switch the sensor');
-            await frame([0.08, 0.1, -0.22], [0.12, 1.3, 1], 0.68, 0.5, 1.0); if (my !== epoch) return;
-            await run('poor');
+            await compare('poor'); if (my !== epoch) return;
+            await frame([0.08, 0.1, -0.22], [0.12, 1.3, 1], 0.68, 0.5, 1.0);
           },
           leave: () => { L.cloud.set('Cloud of doubt'); } },
         { text: STEP_TEXT[3],
