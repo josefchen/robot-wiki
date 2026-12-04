@@ -65,6 +65,7 @@ test('a fresh sighting can reduce the rover’s uncertainty and increase its act
   await rover.getByRole('button', { name: 'Step 2', exact: true }).press('Enter');
   await rover.getByRole('button', { name: 'It shrinks', exact: true }).press('Enter');
   const reading = rover.locator('[data-readout]');
+  await expect(reading).toHaveRole('status');
   await expect(reading).toContainText('32.7 cm from the simulated rover before this reading and 5.3 cm after');
   const look = rover.getByRole('button', { name: 'Look', exact: true });
   await look.press('Enter');

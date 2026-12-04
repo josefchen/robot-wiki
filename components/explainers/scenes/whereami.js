@@ -4,7 +4,6 @@ import { THREE, shapes, lerp, reduceMotion } from '../kit.js';
 import { buildRover, makeRoverGeometries, buildLandmark, ROVER } from '../models/rover.js';
 import { EXPLAINER_WORDS } from '../words.ts';
 
-const GPS_M = 4.9; // gps.gov: GPS-enabled smartphones are typically accurate to within a 4.9 m radius under open sky
 const STEP = 0.5; // metres per Move
 const QA = 0.015, QC = 0.05; // doubt added per metre driven (variance, square metres), along and across the direction of travel
 const SENSOR = { good: 0.05, poor: 0.25 }; // spread of one reading (one standard deviation, metres)
@@ -48,6 +47,7 @@ export default {
 
   async mount(stage, ui) {
     stage.setScale(2.2);
+    ui.readoutEl.setAttribute('role', 'status');
     const Y = 0.003; // floor overlays sit just above the floor
 
     // Landmarks.
@@ -176,8 +176,7 @@ export default {
     const hideLabels = () => Object.values(L).forEach((l) => l.show(false));
 
     // ---------- Controls ----------
-    const say = (html) => { ui.readout(html + (gpsLine ? `<br>${gpsLine}` : '')); };
-    let gpsLine = '';
+    const say = (html) => ui.readout(html);
     const moveText = () => `The wheels report <b>${st.driven.toFixed(1)} m</b> travelled. The guess is <b>${errorCm(st.x, st.truth)} cm</b> from the simulated rover.`;
     const lookText = (res, prefix = '') => {
       const share = res.areaPercent > 99 ? 'over 99%' : `${Math.round(res.areaPercent)}%`;
@@ -223,7 +222,7 @@ export default {
       pin.visible = false; readCloud.visible = false; sight.visible = false; other.visible = false; before.visible = false; otherInfo = null;
       L.cloud.set('Cloud of doubt'); marks.forEach((m) => { m.visible = true; });
       hideLabels(); moveBtn.show(false); lookBtn.show(false); sensor.show(false); moveBtn.set('Move');
-      gpsLine = ''; ui.readout(''); ui.hint(''); onSensor = () => {};
+      ui.readout(''); ui.hint(''); onSensor = () => {};
       return epoch;
     };
     const driveTo = async (n, animate) => { for (let i = 0; i < n; i++) { const my = epoch; await move(animate); if (my !== epoch) return false; } return true; };
@@ -250,7 +249,8 @@ export default {
             if (narrow()) frame([-0.2, 0.1, -0.15], [0.1, 1.15, 1], 0.75, 0.5, 1.0); else frame([-0.6, 0.1, -0.12], [0.1, 1.15, 1], 1.05, 0.5, 1.0);
             await new Promise((r) => setTimeout(r, reduceMotion ? 0 : 450)); if (my !== epoch) return;
             busy = true;
-            for (let i = 0; i < 3; i++) { await move(true); if (my !== epoch) return; say(moveText()); }
+            for (let i = 0; i < 3; i++) { await move(true); if (my !== epoch) return; }
+            say(moveText());
             busy = false; moveBtn.show(true); ui.hint('Press Move');
           } },
         { text: STEP_TEXT[1],
@@ -298,14 +298,13 @@ export default {
           enter: async () => {
             const my = reset(); await driveTo(3, false); if (my !== epoch) return;
             await look('good', { animate: false }); await move(false); if (my !== epoch) return;
-            gpsLine = `A phone's GPS alone is typically within <b>${GPS_M} meters</b> under open sky, and worse near buildings and trees.`;
             say('Move to add wheel uncertainty. Look to take a fresh landmark reading and compare its effect on the cloud and the position error.'); stage.focus(dot, ghost.root, cloud);
             L.cloud.show(true); L.truth.show(true);
             moveBtn.show(true); lookBtn.show(true); ui.hint('Move, then Look');
             await (narrow() ? frame([0.65, 0.2, -0.3], [0.1, 0.95, 1], 0.95, 0.7, 1.1) : frame([0.85, 0.2, -0.3], [0.1, 0.9, 1], 1.25, 0.7, 1.1));
           } },
       ],
-      dispose() {},
+      dispose() { ui.readoutEl.removeAttribute('role'); },
     };
   },
 };
