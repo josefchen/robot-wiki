@@ -8,6 +8,7 @@ status: published
 lastReviewed: "2026-12-04"
 citations:
   - cast-curation-2026
+  - roboexpand-2026
   - diffusion-policy-2023
   - deminf-2025
   - belkhale-quality-2023
@@ -103,6 +104,20 @@ RoboHome starts from real floor plans. The research team gave its scene generato
 The group released the scene-building code on December 1. The repository includes five example floor plans. Recreating a furnished scene requires a separate furniture library <Cite id="robohome-2026" />. [Scene-generation results](https://arxiv.org/html/2611.37700v1#S6.T3) · [Release contents](https://github.com/Roboparty/RoboHome/blob/1e58741abbab8d3a298e3cbd9d9fc55a17217680/README.md#code)
 
 For box carrying, the program that *generated demonstrations* passed the simulator's checks on 86% of held-out starts. The researchers then trained each of three policies on 50 accepted examples. On 20 fresh simulated starts, ACT carried the box successfully once, π0.5 four times and GR00T N1.7 seven times. The 86% answers how reliably the program supplied a usable example. The seven completions answer how often the best of these learned policies finished the job in simulation <Cite id="robohome-2026" />. [Compare generation and policy success](https://arxiv.org/html/2611.37700v1#S6.T6)
+
+## Did training cover the new lighting?
+
+RoboExpand started from one recorded demonstration of a task. It reconstructed the scene, planned motions from new object positions and generated matching camera views. Each policy then trained on 80 examples per task. Across four tasks on three physical robot platforms, policies trained on the generated data finished **29 of 40** trials in the default scenes. Policies trained on raw simulator images finished **16 of 40**, and those trained on real demonstrations finished **30 of 40**. Each task contributed ten attempts. Counting one recording describes how the scene was built. The policy still learned from the expanded set <Cite id="roboexpand-2026" />. [Physical trials by task](https://arxiv.org/html/2611.36418v3#S4.T4)
+
+The authors also changed what two Astribot tasks looked like. One policy had trained on real examples from the default scene. Its counterpart had trained on synthetic examples covering the five tested appearances. Read these three conditions separately <Cite id="roboexpand-2026" />.
+
+| Physical test | Default real training | Varied synthetic training |
+| --- | ---: | ---: |
+| Hand over a cup in red light | 1/10 | 5/10 |
+| Hand over a cup with a changed background | 4/10 | 4/10 |
+| Place a lemon in clutter | 0/10 | 7/10 |
+
+Across the five conditions, the synthetic-trained policy finished nine more handovers. All nine extra finishes came under changes of lighting. This comparison changed both the image source and the appearances in training. A real-data policy trained under the same lights would let a reader test which part mattered. [All five physical conditions](https://arxiv.org/html/2611.36418v3#S4.T5)
 
 ## Find the behavior your data misses
 

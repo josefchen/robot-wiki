@@ -7,6 +7,16 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'roboexpand-2026',
+    title: 'RoboExpand: A Real2Sim2Real Data Engine with Agentic Reconstruction and Multi-View Video Generation',
+    authors: ['Yifan Luo', 'Xin Wu', 'Xiancong Ren', 'Chenhui Deng', 'Huimin Ma', 'Jianxin Sun', 'Yifan Sun', 'Qinfan Zhang', 'Han Dong', 'Jin Xu', 'Zhiheng Liu', 'Chen Sun', 'Yong Dai', 'Bing Su', 'Xiaozhu Ju'],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2611.36418',
+    url: 'https://arxiv.org/abs/2611.36418',
+    type: 'paper',
+  },
+  {
     id: 'cast-curation-2026',
     title: 'Validity Matters: Few-Shot Adaptive Curation of Simulation Trajectories for Sim-to-Real Robot Imitation Learning',
     authors: ['Shanshan Wang', 'Anlan Yu', 'Zaishu Chen', 'Wenjun Lyu', 'Haotian Wang', 'Sijing Duan', 'Yi Ding', 'Yunhuai Liu', 'Desheng Zhang'],

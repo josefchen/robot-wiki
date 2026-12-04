@@ -37,6 +37,11 @@ test.describe('Figure reading without script', () => {
     await figure.getByText('How this was made', { exact: true }).press('Enter');
     await expect(figure.locator('[data-figure-fold="method"] [data-figure-fold-body]')).toBeVisible();
 
+    await page.goto('/manipulation/action-spaces/');
+    const press = page.locator('[data-figure-frame="impedance-press"]');
+    await expect(press.getByRole('slider')).toBeDisabled();
+    await expect(press.getByRole('button', { name: 'Run the press' })).toBeDisabled();
+
     await page.goto('/frontier/competing-theses/');
     const theses = page.locator('[data-figure-frame="thesis-explorer"]');
     await theses.getByText('How this was made', { exact: true }).press('Enter');
@@ -49,4 +54,20 @@ test.describe('Figure reading without script', () => {
       await expect(entry.locator('a[href^="#ref-"]').first()).toBeVisible();
     }
   });
+});
+
+test('the spring press finishes its current run when the reader chooses reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/manipulation/action-spaces/');
+  const press = page.locator('[data-figure-frame="impedance-press"]');
+  const run = press.getByTestId('press-run');
+  await page.clock.install();
+  await run.press('Enter');
+  await page.clock.runFor(64);
+  await expect(run).toHaveText('Stop the press');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.clock.runFor(50);
+  await expect(run).toHaveText('Run the press');
+  const target = press.getByRole('slider');
+  await expect(target).toHaveValue(await target.getAttribute('max') as string);
 });
