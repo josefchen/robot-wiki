@@ -74,7 +74,7 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
   'rl-sim2real': {
     name: 'RL, Sim-to-Real & Locomotion',
     description:
-      'Reinforcement learning (RL) trains controllers by trial and error, often in simulation before hardware tests.',
+      'Reinforcement learning (RL) is trial-and-error training for controllers, often in simulation before hardware tests.',
     fact: {
       article: 'rl-sim2real/why-rl-locomotion',
       text: 'In 2021 an ANYmal quadruped learned to walk on flat ground in under four minutes on one GPU',
