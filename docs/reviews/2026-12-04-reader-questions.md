@@ -2,7 +2,7 @@
 
 On 4 December the public robotics overview still ended on 20 November. The latest successful production deployment was `3a543a60b5c5` on 24 November at 02:05 UTC. I compared those pages with the local editorial export starting at `db44d3c98b55`. The source changes in this pass are local commits `7a328315e`, `e829704aa` and `5e11d50a9`. [Public overview](https://robot-wiki.com/now/) · [Deployment history](https://github.com/josefchen/robot-wiki/deployments)
 
-I checked every one of the 51 options in 17 article questions and the 37 options in 12 guided lessons. The ledger preserves the exact choice and feedback, which option the page endorses, and the assumption that makes the answer defensible. Each row describes one choice, regardless of how many screen sizes it was tested at. [88 answer records](2026-12-04-reader-questions.tsv) · [Figure inventory](2026-12-04-figures.md)
+I checked every one of the 51 options in 17 article questions and the 37 options in 12 guided lessons. The ledger preserves the exact choice and feedback, which option the page endorses, and the assumption that makes the answer defensible. Each row describes one choice, regardless of how many screen sizes it was tested at. [Answer ledger, including later additions](2026-12-04-reader-questions.tsv) · [Figure inventory](2026-12-04-figures.md)
 
 ## What changed the answer
 

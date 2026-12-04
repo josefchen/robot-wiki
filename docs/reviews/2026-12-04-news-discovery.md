@@ -33,6 +33,8 @@ The Digit 5 resurfaced in the news search. Agility dates its unveiling to 15 Sep
 
 ## What deserves the next article?
 
+The first lead became a worked article later on 4 December. It reconstructs one physical packing result and shows eight possible whiteboard score sheets that fit the same mean. [Scoring a Robot’s Progress](../../content/data-hardware/scoring-task-progress.mdx) · [Follow-up and company news](2026-12-04-task-progress.md)
+
 | Reader question | Evidence worth following |
 | --- | --- |
 | How far did the robot get after it stopped succeeding? | SageVLA-A2 reports 2.5% success and 22.8% stage progress on six held-out **simulated** WET-OP tasks. CrossWAM also separates partial credit from task completion in its **physical** tests. Work through one scored trajectory and its last successful stage. [SageVLA-A2, table 5](https://arxiv.org/html/2612.06090v1#S5.T5) · [CrossWAM, table 2](https://arxiv.org/html/2612.05268v1#S4.T2) |
