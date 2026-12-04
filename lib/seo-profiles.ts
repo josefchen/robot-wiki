@@ -566,6 +566,12 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
       'Teleoperation rig costs, from a $300 GELLO parts list to a $23,996 Trossen bimanual kit. UMI collects 111 demos an hour against 35 for spacemouse teleop.',
     queries: ['teleoperation rig cost', 'robot teleoperation data collection', 'ALOHA vs UMI'],
   },
+  '/data-hardware/scoring-task-progress/': {
+    title: 'Robot Task Progress and Full Success',
+    headTerm: 'robot task progress',
+    description: 'Robot task progress and finish rates measure different outcomes. Use ten physical packing trials to recover a missing score, then compare a simulated test.',
+    queries: ['robot task progress', 'partial credit in robotics', 'robot task success rate'],
+  },
   '/data-hardware/evaluation-crisis/': {
     title: 'Robot Policy Evaluation and Benchmarks',
     headTerm: 'robot policy evaluation',
