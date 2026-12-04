@@ -66,7 +66,7 @@
     },
     "data-hardware/evaluation-crisis": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-12-04T12:12:55Z"
+      "modified": "2026-12-04T18:15:17Z"
     },
     "data-hardware/hardware-taxonomy": {
       "published": "2026-08-09T19:01:27Z",
@@ -74,7 +74,7 @@
     },
     "data-hardware/industrial-deployment": {
       "published": "2026-08-22T21:06:38Z",
-      "modified": "2026-12-04T17:36:19Z"
+      "modified": "2026-12-04T18:18:46Z"
     },
     "data-hardware/research-arms-compared": {
       "published": "2026-11-15T08:48:08Z",
@@ -83,6 +83,10 @@
     "data-hardware/robot-learning-stack": {
       "published": "2026-09-24T19:27:51Z",
       "modified": "2026-12-04T10:57:54Z"
+    },
+    "data-hardware/scoring-task-progress": {
+      "published": "2026-12-04T18:15:17Z",
+      "modified": "2026-12-04T18:15:17Z"
     },
     "data-hardware/teleop-rigs": {
       "published": "2026-08-09T19:01:27Z",
@@ -114,7 +118,7 @@
     },
     "frontier/zero-shot-and-one-shot": {
       "published": "2026-12-04T17:36:19Z",
-      "modified": "2026-12-04T17:56:48Z"
+      "modified": "2026-12-04T18:15:17Z"
     },
     "manipulation/action-chunking": {
       "published": "2026-08-07T21:41:23Z",
@@ -251,31 +255,31 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-04T17:56:48Z"
+      "modified": "2026-12-04T18:18:46Z"
     },
     "/manipulation/": {
-      "modified": "2026-12-04T17:44:10Z"
+      "modified": "2026-12-04T18:18:46Z"
     },
     "/classical/": {
-      "modified": "2026-12-04T17:44:10Z"
+      "modified": "2026-12-04T18:18:46Z"
     },
     "/rl-sim2real/": {
-      "modified": "2026-12-04T17:44:10Z"
+      "modified": "2026-12-04T18:18:46Z"
     },
     "/world-models/": {
-      "modified": "2026-12-04T17:44:10Z"
+      "modified": "2026-12-04T18:18:46Z"
     },
     "/frontier/": {
-      "modified": "2026-12-04T17:44:10Z"
+      "modified": "2026-12-04T18:18:46Z"
     },
     "/data-hardware/": {
-      "modified": "2026-12-04T17:44:10Z"
+      "modified": "2026-12-04T18:18:46Z"
     },
     "/adjacent/": {
-      "modified": "2026-12-04T17:44:10Z"
+      "modified": "2026-12-04T18:18:46Z"
     },
     "/now/": {
-      "modified": "2026-12-04T17:47:25Z"
+      "modified": "2026-12-04T18:29:54Z"
     },
     "/market-map/": {
       "modified": "2026-11-23T01:38:39Z"
@@ -305,16 +309,16 @@
       "modified": "2026-11-23T01:38:39Z"
     },
     "/changes/": {
-      "modified": "2026-12-04T17:44:10Z"
+      "modified": "2026-12-04T18:18:46Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"
     },
     "/about/": {
-      "modified": "2026-12-04T17:44:10Z"
+      "modified": "2026-12-04T18:18:46Z"
     },
     "/a-z/": {
-      "modified": "2026-12-04T17:44:10Z"
+      "modified": "2026-12-04T18:18:46Z"
     }
   }
 }
