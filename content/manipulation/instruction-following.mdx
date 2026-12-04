@@ -1,5 +1,5 @@
 ---
-title: "Did the Robot Follow the Request?"
+title: "Did the Robot Do as Asked?"
 description: "Test robot instruction following by changing which cup the arm should pick. Compare choosing the right object with finishing the job and using the requested hand."
 domain: manipulation
 slug: instruction-following
@@ -48,7 +48,7 @@ Put a red cup and a blue cup within reach. Ask for the red cup. The robot picks 
 
 ## Two robots get two picks right
 
-Here are four invented trials. Each robot faces the same two cups. Within each pair of trials the cups go back in exactly the same places. For the second pair, swap their positions. Read down each robot’s column and count how many times its pick matches the request.
+These four trials are invented. Reset both cups after each pick. Swap their positions after the first two trials. Read down each robot’s column. When does its pick match the request?
 
 | Cup on left | Request | A picks | B picks |
 | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ Here are four invented trials. Each robot faces the same two cups. Within each p
     }
   ]}
   answer="b"
-  takeaway="B passes both requests in one layout. A passes both in neither. An overall score of two out of four hides the difference."
+  takeaway="Counting picks gives both robots two out of four. Counting layouts with both requests correct gives B one and A zero."
 />
 
 Notice what B does when blue is on the left. Changing the request changes its pick every time, and both picks are wrong. A test for instruction following needs the identity of the requested object and the identity of the one that moved.
@@ -110,13 +110,15 @@ A missed lift after a correct pick gives you a different place to look. CLIPort 
 
 In the December HuGEM preprint, a physical Unitree G1 worked at a table with its lower body fixed. On each of 12 setups, the researchers gave two instructions. One asked for a direct move into the basket. The other asked the robot to pick up the same object with the opposite hand and pass it across. The starting layout and the basket were the same. A person reset the objects between attempts. The robot had up to three attempts per condition <Cite id="hugem-2026" />.
 
-Each row below covers 24 conditions. The last column counts a finish in the basket **with every requested detail**. The counts follow from the percentages in [Table VI of the paper](https://arxiv.org/html/2612.05026v1#S4.T6) <Cite id="hugem-2026" />.
+Each row covers 24 conditions. The last column counts a finish in the basket **with every requested detail**. The counts come from [the paper’s results table](https://arxiv.org/html/2612.05026v1#S4.T6) <Cite id="hugem-2026" />.
 
 | Training instructions | In basket | As requested |
 | --- | --- | --- |
 | Detailed only | 22/24 | 22/24 |
 | Mixed, standard budget | 23/24 | 15/24 |
 | Mixed, double budget | 24/24 | 12/24 |
+
+“Mixed” means the training examples included both brief goals and detailed requests. The double-budget policy saw both descriptions of every recording and took twice as many training steps <Cite id="hugem-2026" />.
 
 All 24 conditions in the last row end at the right basket. A photograph of the final layout cannot tell you which 12 followed the request. You need a record of which hand picked the object up and whether it passed to the other hand. The paper gives conditions passed within its retry rule. First-attempt success would need a separate count <Cite id="hugem-2026" />.
 
