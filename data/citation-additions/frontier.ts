@@ -7,6 +7,11 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'demoflow-2026', title: 'DemoFlow: From One Demonstration to Unseen Interactions via 3D Flow',
+    authors: ['Sangjun Noh', 'Dongwoo Nam', 'Seunghyeok Hyun', 'Kangmin Kim', 'Kyoobin Lee'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2611.40688', url: 'https://arxiv.org/abs/2611.40688', type: 'paper',
+  },
+  {
     id: 'wand3d-2026',
     title: 'Wand3D: Arm-as-Wand Calibration and Canonical 3D Lifting for Camera-Transferable Robot Manipulation',
     authors: ['Cheng Niu', 'Sheng-Jen Hsieh'],
