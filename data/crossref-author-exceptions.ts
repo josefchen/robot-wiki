@@ -80,6 +80,13 @@ export interface CrossrefAuthorExceptionEntry {
 }
 
 export const CROSSREF_AUTHOR_EXCEPTIONS: CrossrefAuthorExceptionEntry[] = [
+  {
+    id: 'subterra-2026',
+    skip: 'author',
+    authorIndex: 3,
+    reason: 'The arXiv Atom record ends the third name at M. The abstract page includes V and the manuscript prints both initials.',
+    verified: 'Read https://arxiv.org/abs/2611.38817v1 and the byline at https://arxiv.org/html/2611.38817v1 on 2026-12-05. They list Sreeram M. V and Sreeram M.V. respectively.',
+  },
   // raibert-craig-1981 deliberately has NO entries: the 2026-08-20
   // OpenAlex display_name expansions ("Marc Raibert", "John Craig") were
   // dropped because no record transcribes a fuller byline, and the
