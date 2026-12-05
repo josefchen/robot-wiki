@@ -1,0 +1,250 @@
+import { execFile, execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
+import { basename, join, resolve } from 'node:path';
+import { parseArgs, promisify } from 'node:util';
+import { createProcessor } from '@mdx-js/mdx';
+import matter from 'gray-matter';
+import { JSDOM } from 'jsdom';
+import remarkGfm from 'remark-gfm';
+import remarkMath from 'remark-math';
+import { CITATIONS } from '../data/citations.ts';
+import { DOMAINS } from '../data/domains.ts';
+import { GLOSSARY } from '../data/glossary.ts';
+import { figureKind, IMAGES } from '../data/images.ts';
+import { publishedModules } from '../data/modules.ts';
+import { DELIVERY_GAPS, DEVELOPMENTS, TRAJECTORIES } from '../data/now.ts';
+import { sentences } from '../lib/article-lead.ts';
+import { sourceKey } from '../lib/citation-source-key.ts';
+import { inlineCitationIds } from '../lib/references.ts';
+import { checkTrialCounts } from './review-trial-counts.mjs';
+
+const { values } = parseArgs({ options: {
+  'week-of': { type: 'string' }, 'out-dir': { type: 'string' }, live: { type: 'boolean' },
+} });
+const now = new Date();
+const day = values['week-of'] ?? now.toISOString().slice(0, 10);
+const midnight = Date.parse(day + 'T00:00:00Z');
+if (!Number.isFinite(midnight) || new Date(midnight).toISOString().slice(0, 10) !== day) {
+  throw new Error('Use an ISO date for --week-of, for example 2026-12-05.');
+}
+// A Monday epoch keeps the same selections from Monday through Sunday UTC.
+const week = Math.floor((midnight - Date.UTC(1970, 0, 5)) / 604800000);
+const processor = createProcessor({ remarkPlugins: [remarkGfm, remarkMath] });
+const citations = new Map(CITATIONS.map(c => [c.id, c]));
+const blocks = [];
+const articles = [];
+const exec = promisify(execFile);
+
+function visible(node) {
+  if (node.type === 'text' || node.type === 'inlineCode') return node.value;
+  if (node.type === 'inlineMath' || node.type === 'math') return 'equation';
+  if (!node.children || node.name === 'Cite') return '';
+  return node.children.map(visible).join(node.type === 'tableRow' ? ' | ' : '');
+}
+
+for (const entry of publishedModules()) {
+  const { domain, slug, title, summary } = entry;
+  const route = '/' + domain + '/' + slug + '/';
+  const file = 'content/' + domain + '/' + slug + '.mdx';
+  const source = readFileSync(file, 'utf8');
+  const { content } = matter(source);
+  const sourceStart = source.slice(0, source.length - content.length).split('\n').length - 1;
+  const article = { route, domain, sources: new Set(), evidence: [] };
+  articles.push(article);
+  blocks.push({ text: summary, at: route + ' (index summary)' });
+  let section = title;
+  function visit(node) {
+    if (node.type === 'heading') section = visible(node);
+    if (node.type === 'paragraph' || node.type === 'tableRow') {
+      const text = visible(node).replace(/\s+([,.?!])/g, '$1').replace(/\s+/g, ' ').trim();
+      const start = node.position.start;
+      const raw = content.slice(start.offset, node.position.end.offset);
+      const ids = inlineCitationIds(raw);
+      const at = file + ':' + (sourceStart + start.line);
+      if (text) blocks.push({ at, section, text });
+      if (/\d/.test(text) && ids.length) article.evidence.push({ at, section, text, ids });
+      return;
+    }
+    node.children?.forEach(visit);
+  }
+  visit(processor.parse(content));
+  // Count sources in all MDX mounts, including citations outside prose.
+  for (const id of inlineCitationIds(content)) {
+    const cite = citations.get(id);
+    if (!cite) throw new Error(file + ' refers to missing citation ' + id);
+    article.sources.add(sourceKey(cite));
+  }
+}
+for (const g of GLOSSARY) blocks.push({ at: '/glossary/#' + g.id, text: g.definition });
+for (const story of DEVELOPMENTS) {
+  for (const field of ['what', 'means', 'doesNotMean']) {
+    blocks.push({ at: 'data/now.ts ' + story.id + ' ' + field, text: story[field] });
+  }
+}
+for (const row of TRAJECTORIES) {
+  if (row.caveat) blocks.push({ at: 'data/now.ts ' + row.id + ' caveat', text: row.caveat });
+}
+for (const row of DELIVERY_GAPS) {
+  for (const side of ['promised', 'delivered']) {
+    blocks.push({ at: 'data/now.ts ' + row.id + ' ' + side, text: row[side].what });
+  }
+}
+const figures = IMAGES.filter(f => figureKind(f) !== 'official-mark' && f.caption);
+for (const f of figures) blocks.push({ at: 'data/images.ts ' + f.id, text: f.caption });
+
+const words = text => text.toLocaleLowerCase('en').match(/[\p{L}\p{N}]+(?:[.’'-][\p{L}\p{N}]+)*/gu) ?? [];
+const sentencesByText = new Map();
+const sourceLists = [];
+const dense = [];
+for (const block of blocks) {
+  if (/^also\s*:/i.test(block.text)) sourceLists.push(block);
+  // The lead extractor expects an English capital. Policy names also open sentences with π.
+  for (const sentence of sentences(block.text).flatMap(s => s.split(/(?<=[.!?])\s+(?=[πΔΣ])/u))) {
+    const tokens = words(sentence);
+    if (tokens.length >= 45) dense.push({ words: tokens.length, at: block.at, sentence });
+    if (tokens.length < 10) continue;
+    const key = tokens.join(' ');
+    const row = sentencesByText.get(key) ?? { sentence, locations: [] };
+    row.locations.push(block.at);
+    sentencesByText.set(key, row);
+  }
+}
+const repeats = [...sentencesByText.values()].filter(row => row.locations.length > 1);
+const phrases = new Map();
+const overlaps = [];
+const sentenceRows = [...sentencesByText.entries()];
+for (const [index, [key, current]] of sentenceRows.entries()) {
+  const parts = key.split(' ');
+  const matches = new Set();
+  const passages = new Set();
+  for (let i = 0; i + 12 <= parts.length; i++) passages.add(parts.slice(i, i + 12).join(' '));
+  for (const passage of passages) {
+    const prior = phrases.get(passage) ?? [];
+    for (const other of prior) {
+      if (matches.has(other)) continue;
+      matches.add(other);
+      overlaps.push({ passage, left: sentenceRows[other][1], right: current });
+    }
+    prior.push(index);
+    phrases.set(passage, prior);
+  }
+}
+
+const sharedEvidence = [];
+for (const [i, left] of articles.entries()) {
+  for (const right of articles.slice(i + 1)) {
+    const shared = [...left.sources].filter(s => right.sources.has(s));
+    const union = left.sources.size + right.sources.size - shared.length;
+    sharedEvidence.push({ left: left.route, right: right.route, shared,
+      fractionOfUnion: union ? shared.length / union : 0 });
+  }
+}
+sharedEvidence.sort((a, b) => b.fractionOfUnion - a.fractionOfUnion);
+const reviewQueue = DOMAINS.map(domain => {
+  const pages = articles.filter(a => a.domain === domain).sort((a, b) => a.route.localeCompare(b.route));
+  const page = pages[((week % pages.length) + pages.length) % pages.length];
+  const rotation = Math.floor(week / pages.length);
+  const n = page.evidence.length;
+  const claim = n ? page.evidence[((rotation % n) + n) % n] : null;
+  const sources = (claim?.ids ?? []).map(id => {
+    const c = citations.get(id);
+    return { id, title: c.title, url: c.url,
+      alsoCitedOn: articles.filter(a => a !== page && a.sources.has(sourceKey(c))).map(a => a.route) };
+  });
+  return { domain, route: page.route, claim, sources };
+});
+
+// Identity checks preserve the citation checker's verdict and evidence. Reading the
+// paper against the queued claim is a separate editorial decision.
+async function identifySources() {
+  const ids = [...new Set(reviewQueue.flatMap(item => item.sources.map(s => s.id)))];
+  const results = [];
+  for (let i = 0; i < ids.length; i += 3) {
+    const batch = await Promise.all(ids.slice(i, i + 3).map(async id => {
+      let output;
+      try {
+        ({ stdout: output } = await exec(process.execPath,
+          ['scripts/check-citations.ts', '--id', id, '--timeout', '15000', '--json'], { timeout: 80000 }));
+      } catch (error) {
+        // A mismatched title is a complete, nonzero result from the checker.
+        output = error.stdout;
+        if (!output) return { id, verdict: 'unverified', detail: error.message };
+      }
+      try {
+        return JSON.parse(output).results.find(r => r.id === id) ?? { id, verdict: 'unverified' };
+      } catch {
+        return { id, verdict: 'unverified', detail: 'Citation checker returned no readable result.' };
+      }
+    }));
+    results.push(...batch);
+  }
+  return results;
+}
+
+async function publishedBaseline() {
+  const [upstream, site] = await Promise.allSettled([
+    exec('git', ['ls-remote', 'origin', 'refs/heads/main'], { timeout: 20000 }),
+    fetch('https://robot-wiki.com/now/', { signal: AbortSignal.timeout(20000) }).then(async response => {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const dom = new JSDOM(await response.text());
+      try {
+        const section = dom.window.document.querySelector('#what-changed');
+        if (!section) throw new Error('The public developments section could not be located.');
+        return { url: response.url, lastModified: response.headers.get('last-modified'),
+          developments: section.querySelectorAll('[data-now-row]').length };
+      } finally {
+        dom.window.close();
+      }
+    }),
+  ]);
+  return {
+    upstreamMain: upstream.status === 'fulfilled' ? upstream.value.stdout.split(/\s/)[0] : { error: upstream.reason.message },
+    publicNews: site.status === 'fulfilled' ? site.value : { error: site.reason.message },
+  };
+}
+
+async function proseFindings() {
+  const exported = existsSync('out/index.html');
+  const args = ['scripts/lint-prose.ts', ...(exported ? [] : ['--source-only'])];
+  const exportModifiedAt = exported ? statSync('out/index.html').mtime.toISOString() : null;
+  try {
+    const { stdout } = await exec(process.execPath, args);
+    return { status: 'passed', exportModifiedAt,
+      coverage: stdout.split('\n').filter(s => /sweep over \d+ exported|marker lint over \d+ MDX/.test(s)) };
+  } catch (error) {
+    return { status: 'review needed', exportModifiedAt, detail: error.stderr || error.message };
+  }
+}
+
+const report = {
+  generatedAt: now.toISOString(), weekOf: day,
+  revision: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
+  changedInputs: execFileSync('git', ['status', '--short', '--', 'content', 'data', 'scripts/review-corpus.mjs', 'scripts/review-trial-counts.mjs'], { encoding: 'utf8' }).trim(),
+  coverage: { articles: articles.length, pairs: sharedEvidence.length, glossaryDefinitions: GLOSSARY.length,
+    developments: DEVELOPMENTS.length, trajectories: TRAJECTORIES.length, deliveryGaps: DELIVERY_GAPS.length,
+    figureCaptions: figures.length, blocks: blocks.length },
+  sourceLists, longSentences: dense.sort((a, b) => b.words - a.words),
+  repeatedSentences: repeats, sharedPassages: overlaps, sharedEvidence, reviewQueue,
+  liveChecks: values.live ? await checkTrialCounts() : [],
+  sourceIdentity: values.live ? await identifySources() : [],
+  published: values.live ? await publishedBaseline() : null,
+  proseLint: await proseFindings(),
+};
+const output = JSON.stringify(report, null, 2) + '\n';
+if (values['out-dir']) {
+  const dir = resolve(values['out-dir']);
+  mkdirSync(dir, { recursive: true });
+  const path = join(dir, 'corpus-' + now.toISOString().replaceAll(':', '-') + '.json');
+  const tmp = path + '.' + process.pid + '.tmp';
+  writeFileSync(tmp, output, { flag: 'wx' });
+  renameSync(tmp, path);
+  console.log(path);
+  console.log(report.coverage, 'Reference lists:', sourceLists.length, 'Repeated sentences:', repeats.length);
+  for (const result of report.liveChecks) console.log(basename(result.article), result.status);
+  for (const source of report.sourceIdentity.filter(s => s.titleComparison !== 'match')) {
+    console.log('Source identity needs reading:', source.id, source.verdict);
+  }
+} else {
+  process.stdout.write(output);
+}
+if (report.proseLint.status !== 'passed' || report.liveChecks.some(result => result.status !== 'matched')) process.exitCode = 1;
