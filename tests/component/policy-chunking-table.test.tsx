@@ -16,8 +16,8 @@ describe('PolicyChunkingTable', () => {
     ).toBeInTheDocument();
     const rows = bodyRows();
     expect(rows.length).toBeGreaterThanOrEqual(7);
-    expect(screen.getByText('ACT')).toBeInTheDocument();
-    expect(screen.getByText('Diffusion Policy')).toBeInTheDocument();
+    expect(screen.getByRole('cell', { name: 'ACT' })).toBeInTheDocument();
+    expect(screen.getByRole('cell', { name: 'Diffusion Policy' })).toBeInTheDocument();
   });
 
   it('marks undisclosed values instead of guessing them', () => {

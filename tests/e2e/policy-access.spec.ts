@@ -1,5 +1,46 @@
 import { expect, test } from '@playwright/test';
 
+test('every mobile policy disclosure carries the desktop measurements and the wide table still sorts', async ({ page, browser }) => {
+  await page.setViewportSize({ width: 1280, height: 844 });
+  await page.goto('/manipulation/action-chunking/');
+  const widget = page.locator('[data-article-interactive="PolicyChunkingTable"]');
+  const rows = await widget.locator('tbody tr').evaluateAll(nodes => nodes.map(row =>
+    Array.from(row.querySelectorAll('td'), cell => cell.innerText.replace(/\s+/g, ' ').trim())));
+  const headers = await widget.locator('th').allTextContents();
+  const labels = headers.slice(1).map(text => text.replace(/[↑↓]/g, '').trim());
+  for (const [width, javaScriptEnabled] of [[390, true], [320, false]] as const) {
+    const context = await browser.newContext({ viewport: { width, height: 844 }, javaScriptEnabled, reducedMotion: 'reduce' });
+    try {
+      const reader = await context.newPage();
+      await reader.goto(page.url());
+      const policy = reader.locator('[data-article-interactive="PolicyChunkingTable"]');
+      const entries = policy.locator('details');
+      await expect(entries).toHaveCount(rows.length);
+      await expect(policy.getByRole('table')).toHaveCount(0);
+      for (const [i, [name, ...values]] of rows.entries()) {
+        const entry = entries.nth(i);
+        const toggle = entry.locator('summary');
+        await expect(toggle).toContainText(name);
+        await toggle.press('Enter');
+        expect(await entry.locator('dt').allTextContents()).toEqual(labels);
+        expect((await entry.locator('dd').allInnerTexts()).map(text => text.replace(/\s+/g, ' ').trim())).toEqual(values);
+        await toggle.press('Space');
+      }
+      const wide = policy.getByRole('checkbox', { name: 'Use the wide sortable table' });
+      await wide.press('Space');
+      await expect(policy.getByRole('table')).toBeVisible();
+      if (javaScriptEnabled) {
+        await policy.getByRole('button', { name: 'Sort by Year' }).press('Enter');
+        await expect(policy.getByRole('columnheader', { name: /Year/ })).toHaveAttribute('aria-sort', 'descending');
+      }
+      await wide.press('Space');
+      await expect(entries.first().locator('summary')).toBeVisible();
+    } finally {
+      await context.close();
+    }
+  }
+});
+
 test('the comparison links three trained artifacts and lets a reader reveal later policies', async ({ page, browser }) => {
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 844 });
