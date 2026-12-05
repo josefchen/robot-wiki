@@ -8,6 +8,12 @@ import type { Citation } from '../schemas/citation.ts';
 export const ADDITIONS: Citation[] = [
   // autonomous-vehicles
   {
+    id: 'samsara-autonomous-segments-2026',
+    title: 'Samsara Expands Orchestration Layer to Autonomous Assets',
+    authors: ['Samsara'], year: 2026, venue: 'Company announcement, 3 December 2026',
+    url: 'https://www.samsara.com/company/news/press-releases/samsara-expands-orchestration-layer-to-autonomous-assets', type: 'press',
+  },
+  {
     id: 'waymo-recall-26e086-2026',
     title: 'Part 573 Safety Recall Report 26E086',
     authors: ['Waymo'],

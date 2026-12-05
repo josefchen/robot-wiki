@@ -549,19 +549,19 @@ const entries: Array<[Domain, string, string, string]> = [
     'classical',
     'scene-representation',
     'Scene Representation and Mapping',
-    'From point clouds to Gaussian splats: what a robot remembers about space.',
+    'Map space with point clouds and Gaussian splats.',
   ],
   [
     'classical',
     'calibration',
     'Robot Calibration',
-    'The measurements that make sensor coordinates agree with motion.',
+    'Align sensor coordinates with robot motion.',
   ],
   [
     'classical',
     'ros2-for-ml-engineers',
     'ROS 2 for Machine Learning Engineers',
-    'ROS 2 as the production boundary around a learned policy.',
+    'Connect a learned policy to ROS 2.',
   ],
   [
     'classical',
@@ -579,7 +579,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'classical',
     'testing-robot-navigation',
     'Testing Robot Navigation',
-    'Score two routes and inspect where a robot chose to stop.',
+    'Score two routes by their stopping points.',
   ],
   [
     'frontier',
