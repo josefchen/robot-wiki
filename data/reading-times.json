@@ -28,7 +28,7 @@
     "minutes": 9
   },
   "manipulation/hierarchical": {
-    "words": 1706,
+    "words": 1783,
     "minutes": 9
   },
   "manipulation/rl-finetuning": {
@@ -152,7 +152,7 @@
     "minutes": 9
   },
   "data-hardware/hardware-taxonomy": {
-    "words": 3527,
+    "words": 3606,
     "minutes": 18
   },
   "data-hardware/teleop-rigs": {
@@ -180,8 +180,16 @@
     "minutes": 5
   },
   "data-hardware/scoring-task-progress": {
-    "words": 1238,
+    "words": 1275,
     "minutes": 6
+  },
+  "data-hardware/open-source-robotics": {
+    "words": 1533,
+    "minutes": 8
+  },
+  "data-hardware/robojev-success-detection": {
+    "words": 921,
+    "minutes": 5
   },
   "classical/kinematics": {
     "words": 1437,
@@ -232,8 +240,8 @@
     "minutes": 6
   },
   "frontier/dexterity": {
-    "words": 2465,
-    "minutes": 12
+    "words": 2571,
+    "minutes": 13
   },
   "frontier/generalization": {
     "words": 1659,
