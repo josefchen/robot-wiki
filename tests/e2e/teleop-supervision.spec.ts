@@ -80,8 +80,9 @@ for (const scripts of [true, false]) {
         await evidence.press('Enter');
         await expect(page.locator('#which-robots-got-help')).toBeInViewport();
       } else {
-        await question.locator('summary').press('Enter');
-        await expect(question.getByText(/Both percentages include/)).toBeVisible();
+        const written = question.locator('details');
+        await written.locator('summary').press('Enter');
+        await expect(written.getByText(/Both percentages include/)).toBeVisible();
       }
     });
   });

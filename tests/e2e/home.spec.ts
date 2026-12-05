@@ -326,15 +326,23 @@ test.describe('home page', () => {
       await expect(link).toBeVisible();
       expect(await link.getAttribute('href')).toMatch(href);
     }
-    // The market map's entry also links the recent rounds page under it.
-    const rounds = also.getByRole('link', { name: 'Recent rounds', exact: true });
-    await expect(rounds).toBeVisible();
-    expect(await rounds.getAttribute('href')).toMatch(/^\/market-map\/rounds\/?$/);
-    await expect(also.getByRole('link')).toHaveCount(7);
+    for (const [name, href] of [
+      ['Robots in 3D', '/robots-in-3d/'],
+      ['Recent rounds', '/market-map/rounds/'],
+      ['Public robotics companies', '/market-map/public/'],
+      ['Unitree Robotics', '/companies/unitree/'],
+    ] as const) {
+      const related = also.getByRole('link', { name, exact: true });
+      await expect(related).toBeVisible();
+      await expect(related).toHaveAttribute('href', href);
+    }
+    await expect(also.getByRole('link')).toHaveCount(10);
     // Six entries, a line of text under each, and no picture.
     await expect(also.getByRole('listitem')).toHaveCount(6);
     expect(await also.getByRole('img').count()).toBe(0);
-    for (const line of await also.locator('li > p').allInnerTexts()) {
+    const descriptions = also.locator('li > p:first-of-type');
+    await expect(descriptions).toHaveCount(6);
+    for (const line of await descriptions.allInnerTexts()) {
       expect(line.split(/\s+/).length).toBeGreaterThan(5);
     }
   });
@@ -520,9 +528,9 @@ test.describe('home page', () => {
     const about = page.locator('#main-content');
     expect((await about.textContent()) ?? '').not.toMatch(/atlas/i);
     const guide = page.getByRole('region', { name: 'Reading the wiki' });
-    await expect(guide.getByText(/reading order/i).first()).toBeVisible();
+    await expect(guide).toContainText('within a domain later articles assume the earlier ones');
     await expect(guide.getByText(/prerequisite/i).first()).toBeVisible();
-    await expect(guide.getByText(/citation chip/i).first()).toBeVisible();
+    await expect(guide).toContainText('Each citation links to its source');
     await guide
       .getByRole('link', { name: 'Action Chunking (ACT and ALOHA)', exact: true })
       .click();

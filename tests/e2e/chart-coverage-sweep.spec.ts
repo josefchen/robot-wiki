@@ -374,7 +374,16 @@ test.describe('descriptions are specific and unique site-wide', () => {
               )
               .filter(Boolean)
               .join(' ');
-            const quantitySource = `${labelParts.join(' ')} ${svgText}`.trim();
+            // Instruments can label a quantity in their data table while the
+            // drawing names the selected physical setup.
+            const chartData = svgs.length
+              ? document.getElementById(id + '-chart-data-summary')?.closest('[data-chart-data]')
+              : null;
+            const dataLabels = Array.from(
+              chartData?.querySelectorAll('thead th, dt') ?? [],
+              (label) => label.textContent ?? '',
+            ).join(' ');
+            const quantitySource = `${labelParts.join(' ')} ${svgText} ${dataLabels}`.trim();
             const sourceWords = quantitySource
               .toLowerCase()
               .split(/[^a-z0-9]+/)
