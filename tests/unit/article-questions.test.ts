@@ -41,7 +41,14 @@ describe('article question directory', () => {
     expect(source?.getAttribute('href')).toContain('1184da1013ceb359f8b0e1801280ae12347396df/');
     const chapter = input.articles.find(article => article.slug === 'hierarchical')!;
     const fullGuide = buildLlmsFullTxt({...input, articles: [chapter]});
-    expect(fullGuide).toContain(`Accompanying code: [${source?.textContent}](${source?.getAttribute('href')})`);
+    expect(fullGuide.split('\n')).toContain(`[${source?.textContent}](${source?.getAttribute('href')})`);
+  });
+
+  it('pairs the humanoid transfer answer with the original task results in the full guide', () => {
+    const chapter = input.articles.find(article => article.slug === 'humanoid-wbc')!;
+    const lines = buildLlmsFullTxt({ ...input, articles: [chapter] }).split('\n');
+    expect(lines).toContain(questions.find(({ href }) => href.startsWith('/rl-sim2real/humanoid-wbc/'))?.answerExcerpt);
+    expect(lines).toContain('[HumanPlus results by task](https://arxiv.org/html/2406.10454v1#S8.T5)');
   });
 
   it('lands each question on a published article heading or a cited paper', () => {
