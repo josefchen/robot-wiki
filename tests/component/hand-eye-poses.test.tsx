@@ -29,7 +29,7 @@ describe('HandEyePoses', () => {
   it('starts with three varied poses and shows the attainable result in the static comparison', () => {
     const { container } = renderFigure();
     expect(screen.getByRole('button', { name: 'Turn and tilt' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByTestId('hand-eye-readout')).toHaveTextContent('3 poses give two turn axes');
+    expect(screen.getByTestId('hand-eye-readout')).toHaveTextContent('3 poses with turns about different axes locate the mount');
     expect(screen.getByTestId('hand-eye-ring')).not.toHaveAttribute('data-open');
     expect(container.querySelectorAll('[data-peg]')).toHaveLength(3);
     const example = screen.getByRole('rowheader', { name: '3 to 20', hidden: true }).closest('tr');
@@ -46,11 +46,11 @@ describe('HandEyePoses', () => {
     fireEvent.click(level);
     expect(level).toHaveAttribute('aria-pressed', 'true');
     expect(varied).toHaveAttribute('aria-pressed', 'false');
-    expect(slider).toHaveAttribute('aria-valuetext', '20 poses leave the offset along the turn axis unknown.');
+    expect(slider).toHaveAttribute('aria-valuetext', '20 level poses leave the camera height unknown.');
     expect(container.querySelectorAll('[data-peg]')).toHaveLength(20);
     expect(screen.getByTestId('hand-eye-ring')).toHaveAttribute('data-open');
     fireEvent.click(varied);
-    expect(slider).toHaveAttribute('aria-valuetext', '20 poses give two turn axes. The camera mount can be located.');
+    expect(slider).toHaveAttribute('aria-valuetext', '20 poses with turns about different axes locate the mount.');
     expect(screen.getByTestId('hand-eye-ring')).not.toHaveAttribute('data-open');
   });
 

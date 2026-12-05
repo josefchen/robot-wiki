@@ -104,8 +104,8 @@ function writePieces(elements: Array<SVGGElement | SVGPathElement | null>, drawi
 function readout(poses: number, turns: WristTurns): string {
   if (poses === 1) return '1 pose gives no motion to compare.';
   if (poses === 2) return '2 poses give only one turn.';
-  if (turns === 'one-axis') return `${poses} poses leave the offset along the turn axis unknown.`;
-  return `${poses} poses give two turn axes. The camera mount can be located.`;
+  if (turns === 'one-axis') return `${poses} level poses leave the camera height unknown.`;
+  return `${poses} poses with turns about different axes locate the mount.`;
 }
 
 export function HandEyePoses({ className }: { className?: string }) {
@@ -160,7 +160,7 @@ export function HandEyePoses({ className }: { className?: string }) {
       heading="Different wrist rotations reveal where the camera sits"
       controls={
         <>
-          <PresetGroup label="Wrist movement" presets={TURNS} value={turns} onChange={setTurns} />
+          <PresetGroup label="Which wrist turns locate the camera?" presets={TURNS} value={turns} onChange={setTurns} />
           <SliderRow
             htmlFor={sliderId}
             label="Camera poses"
@@ -183,7 +183,7 @@ export function HandEyePoses({ className }: { className?: string }) {
       }
       stage={
         <AnatomyStage
-          viewWidth={480}
+          viewWidth={340}
           hint="Dots mark sampled wrist positions. Pegs count them."
           readout={<span data-testid="hand-eye-readout"><ReadoutText>{result}</ReadoutText></span>}
           status={solvable ? 'Closed ring · enough independent turns' : 'Open ring · more independent turns needed'}

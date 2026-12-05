@@ -27,9 +27,9 @@ test('a reader can open the method while script loads and adjust the figure afte
   await expect(poses).toHaveValue(await poses.getAttribute('max') as string);
   await level.press('Enter');
   await expect(level).toHaveAttribute('aria-pressed', 'true');
-  await expect(poses).toHaveAttribute('aria-valuetext', '20 poses leave the offset along the turn axis unknown.');
+  await expect(poses).toHaveAttribute('aria-valuetext', '20 level poses leave the camera height unknown.');
   await figure.getByRole('button', { name: 'Turn and tilt' }).press('Space');
-  await expect(poses).toHaveAttribute('aria-valuetext', '20 poses give two turn axes. The camera mount can be located.');
+  await expect(poses).toHaveAttribute('aria-valuetext', '20 poses with turns about different axes locate the mount.');
   await expect(figure.locator('details[data-figure-fold="method"]')).toHaveAttribute('open', '');
 });
 
