@@ -398,8 +398,8 @@ export default {
             await home();
             await ui.predict({ question: 'A 2023 robot learned delicate tasks this way, such as fitting a battery into its slot. How much demonstrating did each task take?', answer: 'min',
               options: [{ id: 'min', label: 'About 10 minutes' }, { id: 'hour', label: 'About 10 hours' }, { id: 'day', label: 'About 10 days' }],
-              explain: 'About 10 minutes. The team recorded 50 demonstrations per task. The robot then inserted the battery in 24 of 25 attempts.' });
-            ui.readout('After about <b>10 minutes</b> of demonstrations, ACT inserted a battery in <b>24 of 25</b> tests. The gray dots show the path this example copies.');
+              explain: 'The team recorded 50 demonstrations per task, about 10 minutes of operator time.' });
+            ui.readout('On the real robot, ACT inserted the battery in <b>24 of 25</b> trials. The gray dots show the path this example copies.');
             leaderLabel.set('The demonstration').show(true);
             followerLabel.set('Moving alone').tone('focus').show(true);
             playBtn.set('Watch it again'); playBtn.show(true);
