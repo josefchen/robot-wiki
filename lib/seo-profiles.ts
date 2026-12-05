@@ -321,6 +321,12 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     description: 'Learn how active perception helps a robot find a hidden can, then compare what moved around the gripper in ten physical retrieval trials.',
     queries: ['active perception in robotics', 'robot retrieval in clutter', 'post-grasp retrieval'],
   },
+  '/classical/testing-robot-navigation/': {
+    title: 'Testing Robot Navigation',
+    headTerm: 'robot navigation',
+    description: 'Test robot navigation by where a robot stops and how far it travels. Score two routes, then check the simulator results behind LightNav and Frontier-as-Token.',
+    queries: ['testing robot navigation', 'navigation success weighted by path length', 'ObjectNav stopping rule'],
+  },
   '/classical/lighting-and-robot-vision/': {
     title: 'Robot Vision Under Changing Light',
     headTerm: 'robot vision',

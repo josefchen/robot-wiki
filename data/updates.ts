@@ -20,6 +20,7 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-05', domain: 'classical', slug: 'testing-robot-navigation', note: 'Scores two routes and traces an outdoor demo’s directions.' },
   { date: '2026-12-05', domain: 'adjacent', slug: 'autonomous-vehicles', note: 'Explains how a driving planner learns to recover.' },
   { date: '2026-12-05', domain: 'manipulation', slug: 'bc-foundations', note: 'Compares deliberate failures in training with a robot’s test results.' },
   { date: '2026-12-05', domain: 'rl-sim2real', slug: 'testing-a-digital-twin', note: 'Checks how long simulated wheel readings take.' },
