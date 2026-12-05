@@ -266,12 +266,28 @@ export async function checkTrialCounts() {
     ['content/manipulation/hierarchical.mdx', openCapCounts],
     ['content/rl-sim2real/sim2real-transfer.mdx', splatSimCounts],
   ];
-  return Promise.all(checks.map(async ([article, check]) => {
+  return runEvidenceChecks(checks);
+}
+
+export async function runEvidenceChecks(checks) {
+  async function run([article, check]) {
     try {
       const result = await check(readFileSync(article, 'utf8'));
       return { article, status: result.matches ? 'matched' : 'review needed', ...result };
     } catch (error) {
       return { article, status: 'unverified', detail: error.message };
     }
-  }));
+  }
+  // Each check can fetch several documents and parse an entire paper. Give
+  // outstanding connections time to progress between groups of papers.
+  const results = [];
+  for (let start = 0; start < checks.length; start += 4) {
+    results.push(...await Promise.all(checks.slice(start, start + 4).map(run)));
+  }
+  for (const [index, first] of results.entries()) {
+    if (first.status === 'unverified' && /fetch failed|timed?\s*out|HTTP 5\d\d\b/i.test(first.detail)) {
+      results[index] = { ...await run(checks[index]), retriedAfter: first.detail };
+    }
+  }
+  return results;
 }

@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { checkSourceUpdates, collectProjects, currentPaperStatus, parseRoboticsListing, reviewDatedReadings } from '../../scripts/review-source-updates.mjs';
+import { runEvidenceChecks } from '../../scripts/review-trial-counts.mjs';
 
 const id = '2611.12345';
 const news = '/now/#what-changed';
@@ -14,6 +15,28 @@ const atomEntry = (paper: string, summary: string) => '<entry><id>http://arxiv.o
 const atomFeed = (entries: string) => '<feed xmlns="http://www.w3.org/2005/Atom">' + entries + '</feed>';
 
 afterEach(() => vi.unstubAllGlobals());
+
+it('limits simultaneous source checks and retries a failed connection without rerunning a measured mismatch', async () => {
+  const article = 'content/frontier/zero-shot-and-one-shot.mdx';
+  const calls = Array(6).fill(0);
+  let active = 0;
+  let peak = 0;
+  const checks = calls.map((_, index) => [article, async () => {
+    calls[index]++;
+    active++;
+    peak = Math.max(peak, active);
+    await new Promise(resolve => setTimeout(resolve, 5));
+    active--;
+    if (index === 1 && calls[index] === 1) throw new TypeError('fetch failed');
+    if (index === 3) throw new Error('Missing study table');
+    return { matches: index !== 2 };
+  }]);
+  const results = await runEvidenceChecks(checks);
+  expect(peak).toBe(4);
+  expect(calls).toEqual([1, 2, 1, 1, 1, 1]);
+  expect(results.map(r => r.status)).toEqual(['matched', 'matched', 'review needed', 'unverified', 'matched', 'matched']);
+  expect(results[1].retriedAfter).toBe('fetch failed');
+});
 
 describe('weekly source discovery', () => {
   it('distinguishes the current withdrawal banner from words left in the abstract or history', () => {

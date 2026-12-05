@@ -58,6 +58,7 @@ citations:
   - agibot-world-2026
   - gr00t-2-2026
   - nav2-2020
+  - nav2-composite-progress-2026
   - genesis-world-2026
   - newton-v1-8-0-2026
   - ros2-science-robotics-2022
@@ -195,7 +196,7 @@ AnyH publishes Apache-2.0 training and evaluation code for robomimic. Its Square
 
 ROS 2 carries messages, ros2_control connects controllers to hardware, and MoveIt 2 plans against a description of the robot and its surroundings. Open-RMF coordinates fleets. The Open Source Robotics Alliance supports shared projects including ROS and Gazebo <Cite id="ros2-science-robotics-2022" /> <Cite id="ros2-control-docs-2026" /> <Cite id="moveit-planning-scene-2026" />. [ROS 2](https://docs.ros.org/en/rolling/) · [ros2_control](https://control.ros.org/) · [MoveIt 2](https://moveit.picknik.ai/main/index.html) · [Open-RMF](https://www.open-rmf.org/) · [OSRA governance](https://www.openrobotics.org/blog/2024/3/18/announcing-the-open-source-robotics-alliance-osra)
 
-Nav2 provides a ROS 2 navigation stack for mobile robots <Cite id="nav2-2020" />. [Nav2 code](https://github.com/ros-navigation/navigation2)
+Nav2 helps mobile robots navigate with ROS 2 <Cite id="nav2-2020" />. On December 5, 2026, its developers added a way to combine progress checks on the development branch. In their software test, a robot’s position alternates between two points 1 m apart. Each move clears the short check’s 0.5 m radius. The longer check times out with its radius set to 3 m. Lower it to 0.75 m and the same back-and-forth motion passes both checks <Cite id="nav2-composite-progress-2026" />. [Read the progress-check tests](https://github.com/ros-navigation/navigation2/blob/d72deff728be47c5ecc417417f12ce8415a44118/nav2_controller/plugins/test/progress_checker.cpp#L418) · [Nav2 code](https://github.com/ros-navigation/navigation2)
 
 HexaShell publishes its Apache-2.0 software for connecting a coding agent to simulated and physical arms. Its Franka trials show why a builder might record the first try separately from later retries. [Code and licence](https://github.com/HexaFuture/HexaShell/tree/8796501122f93a1517faa5b48c9e427ad8c64be5) · [The bowl-pouring experiment](/manipulation/hierarchical/#when-does-a-retry-count-as-a-success)
 
