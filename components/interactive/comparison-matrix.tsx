@@ -180,7 +180,7 @@ const COLUMNS: Column<Method>[] = [
       row.crossEmbodiment === null
         ? null
         : CROSS_EMBODIMENT_RANK[row.crossEmbodiment],
-    render: (row) => row.crossEmbodiment ?? NOT_DISCLOSED,
+    render: (row) => row.crossEmbodiment ?? row.crossEmbodimentNote ?? NOT_DISCLOSED,
   },
   {
     key: 'hierarchy',
@@ -271,6 +271,10 @@ const YEARS: number[] = (() => {
   for (let y = Math.min(...years); y <= Math.max(...years); y += 1) out.push(y);
   return out;
 })();
+
+const LATEST_YEAR = YEARS[YEARS.length - 1];
+const LATEST_METHODS = METHODS.filter((method) => method.year === LATEST_YEAR);
+const LATEST_UNDISCLOSED = LATEST_METHODS.filter((method) => method.actionRepresentation === null).length;
 
 /** The year every undisclosed output style falls in, when there is one. */
 const UNDISCLOSED_YEAR: number | null = (() => {
@@ -480,7 +484,7 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
       figureId="comparison-matrix"
       className={className}
       kicker="Policy comparison"
-      heading="Until 2026, every model said how it outputs motion"
+      heading="How robot policies turn observations into motion"
       controls={
         <button
           data-brand-control-id="control:selection"
@@ -578,7 +582,7 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
         >
           <div className="font-sans text-sm leading-snug">
             <div className="text-text-dim">
-              <span className="font-semibold text-text">Through 2025, every model disclosed how it outputs motion.</span>{' '}In 2026, 6 of 11 leave it out. Each dot is one model in the full matrix.
+              <span className="font-semibold text-text">{LATEST_UNDISCLOSED} of {LATEST_METHODS.length} policies in {LATEST_YEAR} leave their action representation unspecified.</span>
             </div>
             <div className="@container mt-2 max-w-[520px]">
               <YearStrip shown={shown} />
@@ -625,7 +629,7 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
           </div>
         </FigureStage>
       }
-      caption="Every system through 2025 published how it outputs motion; in 2026, six of eleven entries omit it, all company announcements."
+      caption="Each dot represents a policy. Hollow dots mark entries whose sources leave the action representation unspecified."
       method={
         <>
           <div>
