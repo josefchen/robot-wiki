@@ -319,7 +319,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'DataPriceLadder',
     file: 'components/interactive/data-price-ladder.tsx',
     route: '/data-hardware/data-market/',
-    quantityNames: ['US dollars', 'pay'],
+    quantityNames: ['recorded hours', 'per hour'],
     text: DATA_PRICE_LADDER_DESCRIPTION,
   },
   {

@@ -5,7 +5,7 @@ domain: adjacent
 slug: autonomous-vehicles
 order: 1
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-05"
 citations:
   - alvinn-1988
   - no-hands-across-america-1995
@@ -134,7 +134,7 @@ CMU's Boss won the 2007 DARPA Urban Challenge with a three-level hierarchical pl
 
 <Image id="cmu-boss-urban-challenge-winner" />
 
-Waymo's ChauffeurNet used perturbed expert driving data along with collision-penalizing losses, since <Term id="behavior-cloning">behavior cloning</Term> on 30 million driving examples alone was insufficient <Cite id="chauffeurnet-2018" />. People working on manipulation later rediscovered the same solution to combat <Term id="covariate-shift">covariate shift</Term> ([behavior cloning foundations](/manipulation/bc-foundations/)).
+ChauffeurNet received a top-down map with the route, nearby vehicles and road boundaries. A planner trained on 30 million examples of expert driving could still leave the road when it started off course. The team added perturbed paths and trained the planner to avoid collisions and stay on the road while making progress <Cite id="chauffeurnet-2018" />. [How a driving teacher labels a recovery](/manipulation/bc-foundations/#driving-found-the-flaw-first)
 
 Control involves tracking a planned trajectory and is accomplished with techniques ranging from pure pursuit to <Term id="mpc">model-predictive control</Term>, even in cases where the planner is learned <Cite id="paden-2016" /> ([control](/classical/control/)).
 

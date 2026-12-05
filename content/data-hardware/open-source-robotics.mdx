@@ -7,6 +7,8 @@ order: 11
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - ftc-sim-bus-2026
+  - manipisa-2026
   - molmo3-report-2026
   - asimov-locomotion-2026
   - opencap-audit-2026
@@ -155,11 +157,15 @@ MuJoCo provides the physics engine. Its Menagerie supplies robot models with ind
 
 Genesis World and Newton publish physics engines. If the robot needs to move an object by contact, measure how far it actually slides under the same push before trusting either simulation <Cite id="genesis-world-2026" /> <Cite id="newton-v1-8-0-2026" />. [Genesis World](https://github.com/Genesis-Embodied-AI/genesis-world) · [Newton](https://github.com/newton-physics/newton)
 
+FTC-Sim runs a school team’s FIRST Tech Challenge control code against simulated motors and sensors. Its configurable delays let a student test what happens when four wheel readings share a bus transaction. [MIT-licensed simulator](https://github.com/Springphy-AI/ftc-sim/tree/ef721ec463a010af8862e93a63a40edfe25ae2a6) · [Compare control-loop timing](/rl-sim2real/testing-a-digital-twin/#how-long-does-a-control-loop-take) <Cite id="ftc-sim-bus-2026" />
+
 ### Repeat a benchmark
 
 ManiSkill offers simulated manipulation environments, LIBERO groups language-conditioned tasks into suites, and RoboCasa builds kitchen tasks on robosuite. Save the task version, starting states and success condition before comparing two policies <Cite id="maniskill3-2024" /> <Cite id="libero-2023" /> <Cite id="robocasa-2024" />. [ManiSkill](https://github.com/haosulab/ManiSkill) · [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) · [RoboCasa](https://github.com/robocasa/robocasa) · [robosuite](https://github.com/ARISE-Initiative/robosuite)
 
 OpenCaP publishes its benchmark code and the outcome of each simulated attempt. To reproduce the cube-stacking comparison, hold the model and starting scene fixed and change which sensor and motion functions the program can use <Cite id="opencap-audit-2026" />. [MIT-licensed code](https://github.com/forall-labs/OpenCaP/tree/5f04f3cde2487314f1110c4192a21b0b05e08d2f) · [Episode records](https://huggingface.co/datasets/savoji/OpenCaP/tree/488abbc1f6fcc0fbcc8582a39ea95c80462ca3dc/data/episodes) · [Read the three scores](/manipulation/hierarchical/#what-information-did-the-program-get)
+
+ManipISA publishes the code that turns a requested gripper pose into a robot motion and checks where the arm arrived. Its release includes integrations for three simulators. [MIT-licensed project code](https://github.com/Harbara-Ai/ManipISA/tree/7bd54e9865866b24d63c9a008ea2b8139dc1b564) · [Follow a missed grasp](/manipulation/hierarchical/#how-does-a-planner-know-it-missed) <Cite id="manipisa-2026" />
 
 ### Ask what one real example transferred
 

@@ -1,6 +1,6 @@
 {
   "manipulation/bc-foundations": {
-    "words": 1340,
+    "words": 1481,
     "minutes": 7
   },
   "manipulation/action-chunking": {
@@ -28,8 +28,8 @@
     "minutes": 7
   },
   "manipulation/hierarchical": {
-    "words": 2186,
-    "minutes": 11
+    "words": 2344,
+    "minutes": 12
   },
   "manipulation/rl-finetuning": {
     "words": 2918,
@@ -104,7 +104,7 @@
     "minutes": 7
   },
   "rl-sim2real/testing-a-digital-twin": {
-    "words": 1956,
+    "words": 2095,
     "minutes": 10
   },
   "rl-sim2real/choosing-robot-training-data": {
@@ -172,8 +172,8 @@
     "minutes": 6
   },
   "data-hardware/data-market": {
-    "words": 2806,
-    "minutes": 14
+    "words": 2241,
+    "minutes": 11
   },
   "data-hardware/research-arms-compared": {
     "words": 1064,
@@ -184,7 +184,7 @@
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
-    "words": 1972,
+    "words": 2049,
     "minutes": 10
   },
   "data-hardware/robojev-success-detection": {
@@ -260,11 +260,11 @@
     "minutes": 10
   },
   "frontier/zero-shot-and-one-shot": {
-    "words": 1989,
-    "minutes": 10
+    "words": 2120,
+    "minutes": 11
   },
   "adjacent/autonomous-vehicles": {
-    "words": 2369,
+    "words": 2390,
     "minutes": 12
   },
   "adjacent/drones": {

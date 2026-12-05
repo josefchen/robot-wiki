@@ -450,7 +450,7 @@ export const INTERACTIVE_DATA_CLASSIFICATION: Record<string, InteractiveDataSpec
     kind: 'source-data',
   },
   'interactive:DataPriceLadder': {
-    // Every row of the robot data market article's four price, cost and pay tables; yuan and euros at the ECB rates of 13 November 2026.
+    // Robotics Center's listed hourly prices and ten-hour minimum for three different recordings.
     kind: 'source-data',
   },
   'interactive:DatasetRunsHours': {

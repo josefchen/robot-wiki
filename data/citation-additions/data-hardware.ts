@@ -683,7 +683,7 @@ export const ADDITIONS: Citation[] = [
     url: 'https://arxiv.org/abs/2606.27375',
     type: 'paper',
   },
-  // roboticscenter-marketplace: read 2026-11-14 (undated page; operator DeepAware, Inc., per the page's
+  // roboticscenter-marketplace: read 2026-12-05 (undated page; operator DeepAware, Inc., per the page's
   // structured data). 26 datasets priced per recorded hour, 10-hour minimum: egocentric $90-270,
   // teleoperation $450-1,200, handheld gripper $375-600, motion capture $250-900, hands and tactile
   // $225-1,800.
@@ -692,7 +692,7 @@ export const ADDITIONS: Citation[] = [
     title: 'Robotics Data Marketplace: Buy Robot Training Data',
     authors: ['Robotics Center'],
     year: 'n.d.',
-    accessedOn: '2026-11-14',
+    accessedOn: '2026-12-05',
     venue: 'Robotics Center',
     url: 'https://www.roboticscenter.ai/marketplace',
     type: 'docs',
@@ -754,14 +754,13 @@ export const ADDITIONS: Citation[] = [
     url: 'https://www.latimes.com/business/story/2026-05-31/how-silicon-valley-robot-training-teleoperating-startups-are-teaching-humanoids-to-do-everyday-tasks',
     type: 'press',
   },
-  // unidata-datarade-egocentric: read 2026-11-14 (undated listing). "starts at USD30,000 per purchase" for
-  // 4,050 hours; the per-hour figure in the article is the article's own division.
+  // The seller lists the corpus volume and a starting purchase price without specifying the hours in that offer.
   {
     id: 'unidata-datarade-egocentric',
     title: 'Egocentric Video Dataset: 4,050 Hours of First-Person Videos for Physical AI, Robotics & Egocentric Vision',
     authors: ['Unidata'],
     year: 'n.d.',
-    accessedOn: '2026-11-14',
+    accessedOn: '2026-12-05',
     venue: 'Datarade',
     url: 'https://datarade.ai/data-products/egocentric-video-dataset-239-3-hours-for-egocentric-action-unidata',
     type: 'docs',
@@ -812,13 +811,13 @@ export const ADDITIONS: Citation[] = [
     url: 'https://techcrunch.com/2026/05/26/human-archive-taps-into-indias-services-startups-to-collect-data-for-physical-ai/',
     type: 'press',
   },
-  // exylos-pricing-2026: read 2026-11-14 (dated 2026-09-18). "The published $30-$49 rates cover
-  // customer-specific production with exclusive dataset rights", per accepted hour.
+  // The same URL now describes project-specific quotes for accepted output.
   {
     id: 'exylos-pricing-2026',
-    title: 'EXYLOS VR Egocentric Dataset Pricing: Rates per Accepted Hour',
+    title: 'EXYLOS VR Egocentric Dataset Pricing: What Shapes a Quote',
     authors: ['Vadym Lorens'],
     year: 2026,
+    accessedOn: '2026-12-05',
     venue: 'EXYLOS blog',
     url: 'https://www.exylos.ai/blog/exylos-vr-egocentric-dataset-pricing/',
     type: 'blog',

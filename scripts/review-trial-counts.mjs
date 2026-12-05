@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import matter from 'gray-matter';
 import { JSDOM } from 'jsdom';
 import { CITATIONS } from '../data/citations.ts';
+import { checkMarketPrices, checkQuoteTerms } from './review-market-prices.mjs';
 
 async function readPublic(url) {
   const response = await fetch(url, { signal: AbortSignal.timeout(45000) });
@@ -188,8 +189,43 @@ async function splatSimCounts(body) {
   }
 }
 
+async function trackerMeans(body) {
+  const url = body.match(/https:\/\/arxiv\.org\/html\/2612\.05294v\d+#A3\.T2\b/)?.[0];
+  if (!url) throw new Error('Missing versioned per-robot Zero-Tracker table.');
+  const dom = new JSDOM(await readPublic(url));
+  try {
+    const tab = dom.window.document.getElementById(new URL(url).hash.slice(1));
+    const rows = [...(tab?.querySelectorAll('tr') ?? [])].map(tr => [...tr.cells].map(cell => cell.textContent.trim()));
+    const heldOut = rows.filter(row => ['Core-11', 'Comm-16'].includes(row[0]));
+    const known = rows.filter(row => row[0] === 'Seen-6');
+    const named = new Set([...known, ...heldOut].map(row => row[1]));
+    if (heldOut.length !== 27 || known.length !== 6 || named.size !== 33 ||
+        heldOut.some(row => !row.slice(2, 4).every(cell => /^\d+(?:\.\d+)?$/.test(cell) && Number(cell) <= 100))) {
+      throw new Error('Unexpected Zero-Tracker row labels, population or percentages.');
+    }
+    const source = [2, 3].map(column =>
+      Math.round(10 * heldOut.reduce((sum, row) => sum + Number(row[column]), 0) / heldOut.length) / 10);
+    const published = rows.find(row => row[0] === 'All Unseen-27 Mean')?.slice(1, 3).map(Number) ?? [];
+    const printed = [...body.matchAll(/\*\*([\d.]+)% on (?:SEED-200|LAFAN-60)\*\*/g)].map(m => Number(m[1]));
+    const examples = ['Unitree G1', 'Apptronik Apollo'].map(name => {
+      const row = heldOut.find(row => row[1].startsWith(name+' ('));
+      const match = body.match(new RegExp(name + '(?: scored)? ([\\d.]+)%'));
+      return { name, seed: row ? Number(row[2]) : null, printed: match ? Number(match[1]) : null };
+    });
+    return { url, unit: 'mean simulated tracking success across held-out robot bodies on SEED-200 and LAFAN-60',
+      seen: known.length, heldOut: heldOut.length, source, published, printed, examples,
+      matches: printed.length === 2 && published.length === 2 && source.every((n, i) => n === published[i] && n === printed[i]) &&
+        examples.every(r => r.seed !== null && r.seed === r.printed) };
+  } finally {
+    dom.window.close();
+  }
+}
+
 export async function checkTrialCounts() {
   const checks = [
+    ['content/data-hardware/data-market.mdx', body => checkMarketPrices(body, readPublic)],
+    ['content/data-hardware/data-market.mdx', body => checkQuoteTerms(body, readPublic)],
+    ['content/frontier/zero-shot-and-one-shot.mdx', trackerMeans],
     ['content/data-hardware/robojev-success-detection.mdx', judgeCounts],
     ['content/data-hardware/datasets.mdx', cameraCounts],
     ['content/manipulation/hierarchical.mdx', plannerCounts],

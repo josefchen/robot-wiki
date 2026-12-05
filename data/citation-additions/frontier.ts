@@ -7,6 +7,13 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'zero-tracker-2026', title: 'Zero-Tracker: Enabling Zero-Shot Cross-Embodiment Whole-Body Tracking via Dual-Space Jacobian Transformers',
+    authors: ['Yifei Huang', 'Yazhao Yang', 'Zhihui Cai', 'Xiaolong Wu', 'Weijia Li', 'Tianle Shi', 'Ji Jin',
+      'Zihao Liu', 'Jianzhuang Zhao', 'Songlin Dong', 'Xinyuan Chang', 'Yihong Gong', 'Dian Shen', 'Zhiheng Ma'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.05294',
+    url: 'https://arxiv.org/abs/2612.05294', type: 'paper',
+  },
+  {
     id: 'demoflow-2026', title: 'DemoFlow: From One Demonstration to Unseen Interactions via 3D Flow',
     authors: ['Sangjun Noh', 'Dongwoo Nam', 'Seunghyeok Hyun', 'Kangmin Kim', 'Kyoobin Lee'],
     year: 2026, venue: 'arXiv preprint', arxiv: '2611.40688', url: 'https://arxiv.org/abs/2611.40688', type: 'paper',

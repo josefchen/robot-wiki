@@ -7,6 +7,7 @@ order: 10
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - ftc-sim-bus-2026
   - reset-one-world-2026
   - cast-curation-2026
   - dexfaith-2026
@@ -127,6 +128,12 @@ SplatSim offers a physical test you can recount. Policies trained on reconstruct
 Sydekick Robotics trained its SYM-1 policies in simulation. For cable insertion, the team first used interactions with a real cable and plug to tune the simulator. It also modelled the indicator light that comes on when the plug seats. The company gives no count of those calibration interactions. A reader can try pulling the plug in the browser and watch how the simulated policy responds <Cite id="sydekick-sym1-2026" />. [Cable simulator](https://sydekickrobotics.com/research/sims/cable/index.html)
 
 The company also shows a physical insertion. Its report gives no total number of hardware attempts or failed insertions. The grid of 36 robots on the same page runs a different task, righting bottles, in 36 simulated worlds. To estimate cable reliability on the factory floor, record every attempted insertion and whether the real plug seats <Cite id="sydekick-sym1-2026" />. [Physical cable demonstration](https://sydekickrobotics.com/blog/training-robots-for-the-factory-floor#cable-title)
+
+### How long does a control loop take?
+
+A FIRST Tech Challenge robot reads four wheel encoders, checks its heading and sends four motor commands. It can read the wheels one at a time or request their readings together. FTC-Sim assigns a delay to each hardware call. With its default delays, the loop adds up to **10.5 milliseconds** with separate reads and **7.5 milliseconds** with a group read <Cite id="ftc-sim-bus-2026" />. [Timing diagram](https://arxiv.org/html/2612.00691v1#S5.F6) · [Delays in the released simulator](https://github.com/Springphy-AI/ftc-sim/blob/ef721ec463a010af8862e93a63a40edfe25ae2a6/sdk/src/main/java/ftcsim/hal/Latency.java)
+
+Both numbers come from the simulator. The authors propose testing the same loop on a physical control hub. To test the predicted three-millisecond saving, record the time between successive passes for each reading mode on the same robot. Include slow passes as well as the median. A controller with an eight-millisecond deadline can miss it even when the median is below eight.
 
 ## Pick the test for the next decision
 

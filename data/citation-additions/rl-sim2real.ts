@@ -7,6 +7,11 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'ftc-sim-bus-2026', title: 'From Sim to Real and Back: A Physics Simulator for FIRST Tech Challenge',
+    authors: ['Lening Li', 'Na Li'], year: 2026, venue: 'arXiv preprint', arxiv: '2612.00691',
+    url: 'https://arxiv.org/abs/2612.00691', type: 'paper',
+  },
+  {
     id: 'asimov-locomotion-2026',
     title: 'What Matters for Sim-to-Real Locomotion on Your Newly Built Humanoid',
     authors: ['Ariel Bowen Hu', 'Ishneet Sukhvinder Singh', 'Jasshan Kumeresh', 'Zhi Yoong Lim',

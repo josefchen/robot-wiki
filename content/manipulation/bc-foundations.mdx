@@ -5,7 +5,7 @@ domain: manipulation
 slug: bc-foundations
 order: 1
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-05"
 citations:
   - alvinn-1988
   - dagger-2011
@@ -21,12 +21,10 @@ citations:
   - rajaraman-il-limits-2020
   - simchowitz-continuous-il-2025
   - implicit-bc-2021
-  - much-ado-noising-2025
   - causal-confusion-2019
   - copycat-bc-2020
   - robomimic-2021
   - lin-data-scaling-laws-2024
-  - butterfly-sgd-noise-2023
   - dart-2017
   - diffusion-meets-dagger-2024
   - bc-z-2022
@@ -41,14 +39,11 @@ citations:
   - tri-lbm-2025
   - rebarsim-2026
   - recova-2026
-  - ocbench-2026
   - stagger-hybrid-il-2024
-  - scrim-state-criticality-2026
   - data-inoculation-2026
   - i3l-2026
   - phil-proactive-correction-2026
   - pistar06-2025
-  - lazzati-why-chunking-2026
 seeAlso:
   - "data-hardware/teleop-rigs"
   - "frontier/reliability-gap"
@@ -61,9 +56,9 @@ import { CompoundingError } from '@/components/interactive/compounding-error';
 
 ## Driving found the flaw first
 
-In 1988 ALVINN steered Carnegie Mellon's Navlab van from simulated road images <Cite id="alvinn-1988" />; by 1991 it learned to drive by watching a person for under five minutes <Cite id="pomerleau-1991" />. It learned steering control from examples of good driving where the vehicle remained centered in the lane, hence there were no examples of how to steer back into the lane after leaving it. Pomerleau shifted each image into 14 off-center copies labeled with corrected steering <Cite id="pomerleau-1991" />.
+ALVINN first learned to steer from simulated road images. Later, Dean Pomerleau trained it while a person drove Carnegie Mellon’s van. A careful driver stays near the middle of the lane. That leaves the learner with few examples of how to get back there. Pomerleau shifted the training images sideways and changed the steering labels to point the van back toward the middle <Cite id="alvinn-1988" /> <Cite id="pomerleau-1991" />.
 
-Also: rotated views <Cite id="bojarski-e2e-driving-2016" />, synthetic perturbations <Cite id="chauffeurnet-2018" />.
+NVIDIA later put cameras on the left, center and right of a car. For an off-center view, the training label was the steering command that would bring the car back in two seconds. Waymo’s ChauffeurNet perturbed the vehicle’s path on a map and penalized collisions and departures from the road <Cite id="bojarski-e2e-driving-2016" /> <Cite id="chauffeurnet-2018" />. [How the driving planner used the map](/adjacent/autonomous-vehicles/#planning-needs-more-than-copying-drivers)
 
 <Image id="navlab-1-5-cmu-2017" />
 
@@ -129,9 +124,9 @@ Some tasks have several right answers. Diffusion Policy, for example, learns to 
 
 Operators pause, so a policy that sees only the current frame can learn to stall <Cite id="act-aloha-2023" /> <Cite id="diffusion-policy-2023" />. Adding history can backfire, making a cloned policy worse under shift <Cite id="causal-confusion-2019" /> or copying the expert's previous action <Cite id="copycat-bc-2020" />.
 
-The number of environments and objects has a positive effect, while performance increases very little with the number of demonstrations per environment beyond a certain point <Cite id="lin-data-scaling-laws-2024" />. Performance of behavior cloning is upper bounded by the performance of the demonstrator <Cite id="robomimic-2021" />.
+If you can collect fifty more demonstrations, should you return to the same table? In two manipulation tasks, Lin and colleagues found that adding repeats eventually bought little. With 16 environment-object pairs, gains flattened around 800 demonstrations. With 32 pairs, they flattened around 1,600. Both work out to about 50 examples per pair in those tasks <Cite id="lin-data-scaling-laws-2024" />. [Compare the collection budgets in figure 7](https://arxiv.org/html/2410.18647#S4.F7)
 
-Also: generative gains traced to iterative computation <Cite id="much-ado-noising-2025" />, weighting failure-critical states <Cite id="scrim-state-criticality-2026" />, weight averaging against training noise <Cite id="butterfly-sgd-noise-2023" />, OCBench's open puzzles <Cite id="ocbench-2026" />.
+The success rate in the recordings need not be the policy’s success rate. In RoboMimic’s simulated can task, one operator recorded a successful placement and an intentional failure from each of 100 starts. Exactly half the recordings succeeded. Plain behavior cloning succeeded in 64% of evaluation attempts, averaged over three training seeds. The 50% came from how the researchers built the dataset <Cite id="robomimic-2021" />. [Can-Paired results in table 2](https://proceedings.mlr.press/v164/mandlekar22a/mandlekar22a.pdf#page=4)
 
 ## DAgger relabels the states the robot visits
 
@@ -143,7 +138,7 @@ $$
 J(\hat{\pi}) \leq J(\pi^*) + uT\varepsilon_N + O(1)
 $$
 
-Recovery data needs no expert: DART adds noise to the demonstrator's command signals and shows an average of 62% improvement over behavior cloning when grasping in cluttered scenes <Cite id="dart-2017" />. Others generate off-course images <Cite id="diffusion-meets-dagger-2024" /> or steer operators toward the learner's likely mistakes <Cite id="data-inoculation-2026" />.
+DART collects recovery actions during the expert’s demonstration. It perturbs the expert’s commands, and the expert steers back on course. On cluttered grasping tasks the authors report a 62% average improvement over ordinary behavior cloning <Cite id="dart-2017" />. Others generate off-course images <Cite id="diffusion-meets-dagger-2024" /> or steer operators toward the learner's likely mistakes <Cite id="data-inoculation-2026" />.
 
 ## Human corrections beat more demonstrations
 
@@ -159,7 +154,7 @@ In HG-DAgger the person takes over to steer the robot back, and the recovery bec
 
 Vision-language-action models have been trained using corrections <Cite id="pistar06-blog-2025" /> <Cite id="pistar06-2025" /> <Cite id="sop-2026" />. DAgger distills simulation experts into camera students too: in RebarSim, plain cloning in its place cut simulated success from 96.1% to 68.9% <Cite id="rebarsim-2026" />.
 
-Also: NVIDIA's Recova correction pipeline <Cite id="recova-2026" />.
+Recova tests recovery programs in a reconstructed scene. On the robot, it checks whether a recovery restored the scene before returning control to the task policy. When its recovery options run out, a person demonstrates a way back <Cite id="recova-2026" />.
 
 <span id="where-this-leads" />
 
@@ -169,7 +164,6 @@ Also: NVIDIA's Recova correction pipeline <Cite id="recova-2026" />.
 
 GAIL <Cite id="gail-2016" /> and DARP's nearest-neighbor retrieval, 15 to 46% better than behavior cloning <Cite id="darp-2026" />, need no expert queries. HIL-SERL adds real-world RL and approaches perfect success rates within 1 to 2.5 hours of training <Cite id="hil-serl-2024" />.
 
-Also: why chunking helps <Cite id="lazzati-why-chunking-2026" />.
 
 <SelfCheck
   prompt="After a small miss, a pick-and-place policy sees the block off-centre. Its training demonstrations never show that view. What data would teach it how to recover?"

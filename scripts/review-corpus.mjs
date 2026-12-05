@@ -1,5 +1,5 @@
 import { execFile, execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, globSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { parseArgs, promisify } from 'node:util';
 import { createProcessor } from '@mdx-js/mdx';
@@ -151,6 +151,47 @@ for (const row of DELIVERY_GAPS) {
 const figures = IMAGES.filter(f => figureKind(f) !== 'official-mark' && f.caption);
 for (const f of figures) blocks.push({ at: 'data/images.ts ' + f.id, text: f.caption });
 
+// Count each placement, but review identical wording from a reused figure once.
+function collectRenderedFigures() {
+  if (!existsSync('out/index.html')) return { status: 'export unavailable' };
+  const routes = [];
+  const copy = new Map();
+  const ids = new Set();
+  let placements = 0;
+  for (const file of globSync('**/index.html', { cwd: 'out' }).sort()) {
+    const html = readFileSync(join('out', file), 'utf8');
+    if (!html.includes('data-figure-frame=')) continue;
+    const route = '/' + file.slice(0, -'index.html'.length);
+    const dom = new JSDOM(html);
+    try {
+      const frames = dom.window.document.querySelectorAll('main [data-figure-frame]');
+      if (frames.length) routes.push(route);
+      for (const frame of frames) {
+        const id = frame.getAttribute('data-figure-frame');
+        ids.add(id);
+        placements++;
+        for (const [part, selector] of [['title', '[data-figure-title]'], ['caption', '[data-figure-caption]'],
+          ['text alternative', '[data-chart-description]']]) {
+          for (const el of frame.querySelectorAll(selector)) {
+            if (el.closest('[data-figure-frame]') !== frame) continue;
+            const text = el.textContent.replace(/\s+/g, ' ').trim();
+            if (!text) continue;
+            const key = JSON.stringify([id, part, text]);
+            const row = copy.get(key) ?? { id, part, text, routes: [] };
+            if (!row.routes.includes(route)) row.routes.push(route);
+            copy.set(key, row);
+          }
+        }
+      }
+    } finally {
+      dom.window.close();
+    }
+  }
+  for (const row of copy.values()) blocks.push({ at: row.routes[0] + ' (figure ' + row.id + ', ' + row.part + ')', text: row.text });
+  return { status: 'checked', routes, placements, distinctFigures: ids.size, passages: [...copy.values()] };
+}
+const renderedFigures = collectRenderedFigures();
+
 const words = text => text.toLocaleLowerCase('en').match(/[\p{L}\p{N}]+(?:[.’'-][\p{L}\p{N}]+)*/gu) ?? [];
 const sentencesByText = new Map();
 const sourceLists = [];
@@ -300,11 +341,11 @@ const sampledIds = reviewQueue.flatMap(q => q.sources.map(s => sourceKey(citatio
 const report = {
   generatedAt: now.toISOString(), weekOf: day,
   revision: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
-  changedInputs: execFileSync('git', ['status', '--short', '--', 'content', 'data', 'scripts/review-corpus.mjs', 'scripts/review-trial-counts.mjs', 'scripts/review-source-updates.mjs'], { encoding: 'utf8' }).trim(),
+  changedInputs: execFileSync('git', ['status', '--short', '--', 'content', 'data', 'scripts/review-corpus.mjs', 'scripts/review-trial-counts.mjs', 'scripts/review-market-prices.mjs', 'lib/data-price-ladder.ts', 'scripts/review-source-updates.mjs'], { encoding: 'utf8' }).trim(),
   coverage: { articles: articles.length, pairs: sharedEvidence.length, glossaryDefinitions: GLOSSARY.length,
     developments: DEVELOPMENTS.length, trajectories: TRAJECTORIES.length, deliveryGaps: DELIVERY_GAPS.length,
     figureCaptions: figures.length, blocks: blocks.length },
-  questionCopy, sourceLists, longSentences: dense.sort((a, b) => b.words - a.words),
+  questionCopy, renderedFigures, sourceLists, longSentences: dense.sort((a, b) => b.words - a.words),
   repeatedSentences: repeats, sharedPassages: overlaps, sharedEvidence, reviewQueue,
   liveChecks: values.live ? await checkTrialCounts() : [],
   sourceUpdates: values.live ? await checkSourceUpdates([...articles, newsSources], projects, previousUpdates(), now.toISOString(), sampledIds) : null,
@@ -322,6 +363,9 @@ if (values['out-dir']) {
   renameSync(tmp, path);
   console.log(path);
   console.log(report.coverage, 'Reference lists:', sourceLists.length, 'Repeated sentences:', repeats.length);
+  if (renderedFigures.status === 'checked') {
+    console.log('Exported figures:', renderedFigures.placements, 'placements,', renderedFigures.passages.length, 'distinct texts');
+  } else console.log('Exported figure text:', renderedFigures.status);
   for (const result of report.liveChecks) console.log(basename(result.article), result.unit ?? result.detail, result.status);
   if (report.sourceUpdates) {
     const { papers, repositories, sampledPapers } = report.sourceUpdates;

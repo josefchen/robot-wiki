@@ -7,6 +7,7 @@ order: 7
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - zero-tracker-2026
   - demoflow-2026
   - wand3d-2026
   - agentic-data-curation-2026
@@ -122,6 +123,12 @@ Prior experience can cover objects, language, places or robot bodies. RT-1 repor
 The [Neso teacher and student](/manipulation/testing-a-student-policy/#what-transferred-to-a-second-robot) both faced a new simulated robot without target training. The physical trial table reports which of them actually tried stacking bowls.
 
 Ai2’s Molmo 3 robot experiment held out the initial scene. Four tasks shared that scene, with ten physical attempts per task. The next question is how the same policy would fare in a second scene. [Count the lemon placements and the distinct scenes](/classical/perception/#can-a-depth-prediction-pass-and-still-miss-the-grasp)
+
+### Can the same controller move a different humanoid?
+
+Zero-Tracker trained on six simulated robot bodies. It then tried to follow reference motions on 27 more without training on those bodies. The controller still received each robot’s joint geometry and mass information. Every test ran in MuJoCo <Cite id="zero-tracker-2026" />.
+
+Average the 27 held-out rows in the paper’s table C.2. Tracking success was **76.2% on SEED-200** and **30.4% on LAFAN-60**, which includes more agile motions. On SEED-200 alone, the simulated Unitree G1 scored 96.5% and the Apptronik Apollo 11.5%. A reader choosing a controller for the Apollo would miss that difference by looking only at the average. Testing whether the real Apollo can follow a particular motion still requires a hardware trial <Cite id="zero-tracker-2026" />. [Per-robot results in table C.2](https://arxiv.org/html/2612.05294v1#A3.T2) · [Authors’ motion viewer](https://zero-tracker.github.io/#videos)
 
 ### What did the robot see after the camera moved?
 

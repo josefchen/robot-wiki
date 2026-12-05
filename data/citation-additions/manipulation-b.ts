@@ -7,6 +7,13 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'manipisa-2026', title: 'Lower Cost, Better Actions: ManipISA for Open-Weight Robot Agents',
+    authors: ['Lei Ye', 'Xin Li', 'Annan Wang', 'Zunhan Wang', 'Lei Yang', 'Ziying Song', 'Jingyang Hu',
+      'Xiaotian Chen', 'Kehua Yang', 'Chau Yuen', 'Jie Xiong', 'Hongbo Jiang'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.05002',
+    url: 'https://arxiv.org/abs/2612.05002', type: 'paper',
+  },
+  {
     id: 'neso-2026',
     title: 'Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning',
     authors: [

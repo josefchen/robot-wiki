@@ -70,19 +70,17 @@ seeAlso:
 
 import { DataPriceLadder } from '@/components/interactive/data-price-ladder';
 
-An hour of real-robot training data sells for RMB 500 to 1,000 in three reports from China <Cite id="yicai-mifeng-2026" /> <Cite id="jiazi-data-collection-2026" /> <Cite id="huxiu-collection-centers-2026" />. Eidon’s Sam Padilla reports selling first-person video with arm motion for about \$60 an hour <Cite id="padilla-eidon-data-sales-2026" />. [The Data Bottleneck](/data-hardware/data-bottleneck) explains why demonstrations are scarce. [Teleoperation Rigs](/data-hardware/teleop-rigs) describes the recording hardware.
+A home video can show a hand closing around a cup. To train an arm to repeat the grasp, a buyer may also need the command that closed the gripper. Robotics Center lists both kinds of recordings by the hour <Cite id="roboticscenter-marketplace" />.
 
 <DataPriceLadder className="my-6" />
 
 ## China prices real-robot data at RMB 500 to 1,000 an hour
 
-Mifeng, the Beijing humanoid center and Huxiu reported that range in April, June and September respectively <Cite id="yicai-mifeng-2026" /> <Cite id="jiazi-data-collection-2026" /> <Cite id="huxiu-collection-centers-2026" />. MIIT institute researcher Li Shuai gave the same range for collection cost in November <Cite id="cls-miit-data-cost-2026" />.
+Mifeng’s chief executive, the Beijing humanoid center’s data lead and a Huxiu survey reported similar hourly prices in April, June and September. The Beijing center also sells by the task. In November, MIIT researcher Li Shuai gave the same range for the cost of *collecting* an hour <Cite id="cls-miit-data-cost-2026" />.
 
 | Data | Price per hour | Who stated it |
 | --- | --- | --- |
-| Real robot, sold by the hour or task | RMB 500 to 1,000 | Beijing humanoid center's data lead, reported <Cite id="jiazi-data-collection-2026" /> |
-| Real robot | RMB 500 to 1,000 | Mifeng's chief executive, reported <Cite id="yicai-mifeng-2026" /> |
-| Real robot | RMB 500 to 1,000 | Huxiu survey, reported <Cite id="huxiu-collection-centers-2026" /> |
+| Real robot | RMB 500 to 1,000 | Mifeng, Beijing humanoid center and Huxiu <Cite id="yicai-mifeng-2026" /> <Cite id="jiazi-data-collection-2026" /> <Cite id="huxiu-collection-centers-2026" /> |
 | UMI-style, no robot | RMB 300 to 400 | Huxiu survey, reported <Cite id="huxiu-collection-centers-2026" /> |
 | Simulated, synthetic | RMB 200 to 500 | Huxiu survey, reported <Cite id="huxiu-collection-centers-2026" /> |
 | Custom teleoperation, full service | RMB 800 (\$117, the authors' conversion) | Quote obtained by the PyRUA-DataFarm authors, vendor not named <Cite id="pyrua-datafarm-2026" /> |
@@ -97,23 +95,23 @@ Huxiu reports that usable time varies with operator skill, task success, scene a
 
 ## Outside China, sellers publish list prices
 
-These are list prices, rate cards and one reported ceiling <Cite id="roboticscenter-marketplace" /> <Cite id="exylos-pricing-2026" /> <Cite id="latimes-encord-2026" />.
+Robotics Center lists 26 datasets in five categories. Its standard orders start at ten recorded hours. The seller confirms availability after purchase <Cite id="roboticscenter-marketplace" />.
 
-| Seller | Data | Price per hour |
-| --- | --- | --- |
-| Robotics Center, San Francisco | Robot teleoperation | \$450 to \$1,200, list, 10-hour minimum <Cite id="roboticscenter-marketplace" /> |
-| Robotics Center | Hands and touch | \$225 to \$1,800, list <Cite id="roboticscenter-marketplace" /> |
-| Robotics Center | Motion capture | \$250 to \$900, list <Cite id="roboticscenter-marketplace" /> |
-| Robotics Center | Handheld gripper | \$375 to \$600, list <Cite id="roboticscenter-marketplace" /> |
-| Robotics Center | Egocentric video | \$90 to \$270, list <Cite id="roboticscenter-marketplace" /> |
-| Encord | Training data, kind not stated | Up to \$1,000, a ceiling, reported <Cite id="latimes-encord-2026" /> |
-| EXYLOS | Custom VR egocentric video, exclusive rights | \$30 to \$49 per accepted hour, rate card <Cite id="exylos-pricing-2026" /> |
-| Unidata, on Datarade | 4,050 hours of egocentric household video | From \$30,000 a purchase, about \$7.40 an hour by our division <Cite id="unidata-datarade-egocentric" /> |
-| RoboPilots | Teleoperation service | From \$12 per operator hour, its own list price <Cite id="robopilots-providers-2026" /> |
+| Recording | Listed price per recorded hour |
+| --- | ---: |
+| Robot teleoperation | \$450 to \$1,200 |
+| Hands and touch | \$225 to \$1,800 |
+| Motion capture | \$250 to \$900 |
+| Handheld gripper | \$375 to \$600 |
+| Egocentric video | \$90 to \$270 |
+
+The unit changes across sellers. RoboPilots lists operator time from \$12 an hour <Cite id="robopilots-providers-2026" />. EXYLOS quotes each project per *accepted* hour. The buyer and seller agree on tasks, sensors and quality checks before collection <Cite id="exylos-pricing-2026" />.
+
+Unidata describes 4,050 hours of household video and lists a one-off license from \$30,000. The listing gives no hour count for the starting offer, so ask which recordings the license covers <Cite id="unidata-datarade-egocentric" />. The *Los Angeles Times* reported that Encord charged up to \$1,000 an hour without identifying the recording type <Cite id="latimes-encord-2026" />.
 
 ## Selling robot data
 
-Eidon sold in 1,000-hour batches. Padilla says the team shared samples early. Some labs wanted joint angles, others the raw inertial readings. A seller who keeps only the angles cannot later deliver raw readings <Cite id="padilla-eidon-data-sales-2026" />.
+Eidon’s Sam Padilla reports selling first-person video with arm motion for about \$60 per hour in 1,000-hour batches. The team shared samples early. Some labs wanted joint angles, others the raw inertial readings. A seller who keeps only the angles cannot later deliver raw readings <Cite id="padilla-eidon-data-sales-2026" />.
 
 <div role="region" aria-labelledby="selling-robot-data" tabIndex={0} className="my-9 max-w-full overflow-x-auto">
   <table className="booktabs text-left" aria-label="Marketplace requirements and seller shares">
