@@ -20,7 +20,7 @@
     "minutes": 7
   },
   "manipulation/generalist-policies": {
-    "words": 1808,
+    "words": 1826,
     "minutes": 9
   },
   "manipulation/comparison-matrix": {
@@ -104,7 +104,7 @@
     "minutes": 7
   },
   "rl-sim2real/testing-a-digital-twin": {
-    "words": 2552,
+    "words": 2687,
     "minutes": 13
   },
   "rl-sim2real/choosing-robot-training-data": {
@@ -172,8 +172,8 @@
     "minutes": 6
   },
   "data-hardware/data-market": {
-    "words": 2241,
-    "minutes": 11
+    "words": 2564,
+    "minutes": 13
   },
   "data-hardware/research-arms-compared": {
     "words": 1064,

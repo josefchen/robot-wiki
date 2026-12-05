@@ -1,5 +1,6 @@
 import { JSDOM } from 'jsdom';
 import { CITATIONS } from '../data/citations.ts';
+import { DEVELOPMENTS } from '../data/now.ts';
 import { DATA_ORDERS, MINIMUM_RECORDED_HOURS, orderTotal } from '../lib/data-price-ladder.ts';
 
 const categories = [
@@ -7,6 +8,40 @@ const categories = [
   ['Motion capture', 'Motion Capture'], ['Handheld gripper', 'Handheld Gripper'], ['Egocentric video', 'Egocentric Video'],
 ];
 const dollars = text => Number(text.replaceAll(',', ''));
+
+export async function checkIndexPayout(body, read) {
+  const url = CITATIONS.find(c => c.id === 'figure-index-contributions').url;
+  const dom = new JSDOM(await read(url));
+  try {
+    const counters = new Map([...dom.window.document.querySelectorAll('dt')]
+      .map(label => [label.textContent.trim(), label.nextElementSibling?.textContent.trim()]));
+    const videos = counters.get('Video Uploads')?.match(/^([\d.]+)M$/)?.[1];
+    const payout = counters.get('Paid to Contributors')?.match(/^\$([\d.]+)M$/)?.[1];
+    if (!videos || !payout) throw new Error('Figure Index counter labels, units or scale changed');
+    const passage = body.split('\n\n').find(p => p.includes('<Cite id="figure-index-contributions"'))?.replaceAll('\\$', '$') ?? '';
+    return { url, unit: 'millions of video uploads and millions of US dollars paid to contributors', videos, payout,
+      matches: passage.includes(videos + ' million video uploads') && passage.includes('$' + payout + ' million paid to contributors') };
+  } finally {
+    dom.window.close();
+  }
+}
+
+export async function checkPaidDelivery(body, read, story = DEVELOPMENTS.find(d => d.id === 'flipside-paid-household-video')) {
+  const url = CITATIONS.find(c => c.id === 'nexscient-home-video-2026').url;
+  const dom = new JSDOM(await read(url));
+  try {
+    const paragraphs = [...dom.window.document.querySelectorAll('p')].map(p => p.textContent.replace(/\s+/g, ' ').trim());
+    const statement = paragraphs.find(p => p.startsWith('Between January and August 2026, Flipside AI')) ?? '';
+    const hours = statement.match(/annotated more than ([\d,]+) hours of egocentric video, all of which was accepted and paid for by the customer/i)?.[1];
+    if (!hours) throw new Error('The supplier’s completed and paid delivery could not be identified');
+    const passage = body.split('\n\n').find(p => p.includes('<Cite id="nexscient-home-video-2026"')) ?? '';
+    return { url, unit: 'lower bound on hours accepted and paid for, January through August 2026', hours,
+      matches: passage.includes('accepted and paid for more than ' + hours + ' hours') && passage.includes('January through August 2026') &&
+        story?.sourceUrl === url && story.what.includes('paid delivery of more than ' + hours + ' hours') };
+  } finally {
+    dom.window.close();
+  }
+}
 
 export function compareOrders(document, body) {
   const offers = [];

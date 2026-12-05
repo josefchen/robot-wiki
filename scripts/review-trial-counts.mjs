@@ -7,9 +7,9 @@ import { checkActChunks, checkAlarmClock, checkAnyH, checkCleo, checkImpactRefer
 import { checkCrossformerFlight, checkFrontierStops, checkLightNav, checkParkourCourses, checkRoboLineTurns, checkTiltedHeading } from './review-navigation-evidence.mjs';
 import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkGripWorld, checkPlannerWait } from './review-world-models.mjs';
-import { checkBowlCollection, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkTactileTrials } from './review-transfer-evidence.mjs';
+import { checkBowlCollection, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkTactileTrials } from './review-transfer-evidence.mjs';
 import { checkConsecutiveChunks, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution } from './review-execution-evidence.mjs';
-import { checkMarketPrices, checkQuoteTerms } from './review-market-prices.mjs';
+import { checkIndexPayout, checkMarketPrices, checkPaidDelivery, checkQuoteTerms } from './review-market-prices.mjs';
 
 async function readPublic(url) {
   const read = async () => {
@@ -246,6 +246,7 @@ export async function checkTrialCounts() {
     ['content/classical/kinematics.mdx', body => checkTiltedHeading(body, readPublic)],
     ['content/adjacent/autonomous-vehicles.mdx', body => checkInjuryExposure(body, readPublic)],
     ['content/world-models/generative-sim.mdx', body => checkIntendedSupports(body, readPublic)],
+    ['content/rl-sim2real/testing-a-digital-twin.mdx', body => checkCubeContactPairs(body, readPublic)],
     ['content/frontier/dexterity.mdx', body => checkTactileTrials(body, readPublic)],
     ['content/frontier/safety-and-assurance.mdx', body => checkImpactReference(body, readPublic)],
     ['content/data-hardware/evaluation-crisis.mdx', body => checkSudoPicks(body, readPublic)],
@@ -263,6 +264,8 @@ export async function checkTrialCounts() {
     ['content/frontier/reliability-gap.mdx', body => checkAlarmClock(body, readPublic)],
     ['content/manipulation/rl-finetuning.mdx', body => checkExpoTrials(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkMarketPrices(body, readPublic)],
+    ['content/data-hardware/data-market.mdx', body => checkIndexPayout(body, readPublic)],
+    ['content/data-hardware/data-market.mdx', body => checkPaidDelivery(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkQuoteTerms(body, readPublic)],
     ['content/frontier/zero-shot-and-one-shot.mdx', trackerMeans],
     ['content/frontier/zero-shot-and-one-shot.mdx', body => checkCleo(body, readPublic)],

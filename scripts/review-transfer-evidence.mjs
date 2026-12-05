@@ -3,6 +3,26 @@ import { JSDOM } from 'jsdom';
 import { DEVELOPMENTS } from '../data/now.ts';
 import { paperRows } from './review-action-evidence.mjs';
 
+export async function checkCubeContactPairs(body, read, story = DEVELOPMENTS.find(row => row.id === 'isaac-lab-stacked-cube-forces')) {
+  const file = 'https://github.com/isaac-sim/IsaacLab/blob/061fa8bd3be5c2a51e76158bd9c8fcfec62dc47d/source/isaaclab_ov/test/sensors/test_contact_sensor.py';
+  const url = file.replace('github.com', 'raw.githubusercontent.com').replace('/blob/', '/');
+  const source = await read(url);
+  const code = source.split('def test_cube_stack_contact_filtering(')[1]?.split('\n@pytest.mark.parametrize')[0] ?? '';
+  const environments = Number(code.match(/num_envs = (\d+)/)?.[1]);
+  const steps = Number(code.match(/for _ in range\((\d+)\):\s+_perform_sim_step/)?.[1]);
+  const dimensions = code.match(/forces\.shape == \(num_envs, (\d+), (\d+), 3\)/);
+  const pairs = dimensions ? Number(dimensions[1]) * Number(dimensions[2]) : 0;
+  const opposite = code.includes('assert_close(forces[:, 0, 1], -forces[:, 1, 0])');
+  const noSelfForce = code.includes('count_nonzero(forces[:, 0, 0]) == torch.count_nonzero(forces[:, 1, 1]) == 0');
+  const supportsLoad = code.includes('torch.all(forces[:, 1, 0, 2] > 1)');
+  if (!environments || !steps || !pairs) throw new Error('Missing cloned cube-stack test or force matrix dimensions');
+  return { url, unit: 'assertions in the upstream simulator test', environments, steps, pairs, opposite, noSelfForce, supportsLoad,
+    matches: opposite && noSelfForce && supportsLoad && pairs === 4 && body.includes(file) &&
+      body.includes('for ' + steps + ' steps in each of ' + environments + ' simulated environments') &&
+      body.includes('checks all four pairings') && body.includes('reading against itself should be zero') &&
+      story?.sourceUrl === 'https://github.com/isaac-sim/IsaacLab/pull/8642' && story.means.includes('equal and opposite') };
+}
+
 export async function checkBowlCollection(body, read) {
   const url = 'https://arxiv.org/html/2410.24221v1#S4.T2';
   const html = await read(url);

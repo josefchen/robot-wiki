@@ -1,12 +1,20 @@
 ---
 title: "The Robot Data Market"
-description: "Who sells robot training data and what an hour costs: China's RMB 500 to 1,000 for real-robot data, list prices elsewhere, collector wages and open licenses."
+description: "Who buys robot training data? Compare a supplier’s hourly quote with a collector’s pay, an accepted delivery and a license to reuse footage."
 domain: data-hardware
 slug: data-market
 order: 8
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - garg-factory-data-2026
+  - nexscient-home-video-2026
+  - padilla-market-november-2026
+  - sun-physical-ai-december-2026
+  - quist-robot-leasing-2025
+  - stellaris-physical-data-forecast-2026
+  - figure-index-contributions
+  - figure-index-2026
   - interlatent-ivy-qc-2026
   - padilla-eidon-data-sales-2026
   - roboticscenter-seller-terms
@@ -111,7 +119,7 @@ Unidata describes 4,050 hours of household video and lists a one-off license fro
 
 ## Selling robot data
 
-Eidon’s Sam Padilla reports selling first-person video with arm motion for about \$60 per hour in 1,000-hour batches. The team shared samples early. Some labs wanted joint angles, others the raw inertial readings. A seller who keeps only the angles cannot later deliver raw readings <Cite id="padilla-eidon-data-sales-2026" />.
+Eidon’s Sam Padilla reports selling first-person video with arm motion for about \$60 per hour in 1,000-hour batches. Some labs wanted joint angles, others the raw inertial readings <Cite id="padilla-eidon-data-sales-2026" />. In a November X article, Padilla said some buyers had stopped ordering single-camera footage and that exclusive recordings commanded a premium. His 180 meetings in 46 days included investors, researchers and founders <Cite id="padilla-market-november-2026" />.
 
 <div role="region" aria-labelledby="selling-robot-data" tabIndex={0} className="my-9 max-w-full overflow-x-auto">
   <table className="booktabs text-left" aria-label="Marketplace requirements and seller shares">
@@ -137,9 +145,25 @@ Eidon’s Sam Padilla reports selling first-person video with arm motion for abo
   </table>
 </div>
 
+### Who paid for the recordings?
+
+Nexscient says a U.S. robotics customer accepted and paid for more than 28,000 hours of annotated home video. Its subsidiary Flipside AI expanded a two-person paid pilot in Manila into a program across the Philippines from January through August 2026. The account gives neither an hourly price nor a test result on a robot <Cite id="nexscient-home-video-2026" />. [Company’s 2 December disclosure](https://www.sec.gov/Archives/edgar/data/1976663/000147793226007366/nexscient_8k.htm)
+
+Michelle Sun’s December report describes robot makers collecting their own data <Cite id="sun-physical-ai-december-2026" />. Figure built Index after vendors struggled to deliver enough varied tasks for Helix <Cite id="figure-index-2026" />. On 5 December its app page showed 28.5 million video uploads and \$35 million paid to contributors. An hourly rate also needs the duration of accepted footage <Cite id="figure-index-contributions" />.
+
+Who can sell footage from a leased robot? In 2025, Will Quist of Slow Ventures proposed financing robot leases and refurbishing used machines for resale <Cite id="quist-robot-leasing-2025" />. The machine’s resale value helps price the lease. To value its recordings, check who can license them and whether another buyer can obtain the same footage.
+
 ## What an accepted hour costs
 
 In Michelle Sun’s example, an operator paid \$30 an hour records for 60% of a shift. If 80% passes review, each staffed hour yields 0.48 accepted hours. Labor alone costs \$62.50 per accepted hour <Cite id="sun-robot-data-economics-2026" />.
+
+Stellaris Venture Partners used a different calculation in April. It assumed labs would need 100 million to 1 billion hours of first-person video over two to three years at \$15 to \$50 per hour. Multiplying the endpoints gives its forecast of \$1.5 billion to \$50 billion in spending. Both the volume and the price are assumptions <Cite id="stellaris-physical-data-forecast-2026" />.
+
+### Which recording would tell a buyer why a task failed?
+
+On 4 December, microagi’s Animesh Garg named three kinds of evidence he wants. Force readings capture contact, a completion check records whether a task finished, and factory test results can connect a small motion error to a faulty part <Cite id="garg-factory-data-2026" />.
+
+Suppose a robot tightens a cap. Video shows the rotation. A torque reading can tell you how hard it turned. A later leak test tells you whether the seal held. Keep the three records from the same attempt so you can trace a failed seal back to the motion. [What RoboJev can judge from a video](/data-hardware/robojev-success-detection/)
 
 ### Can a buyer catch a bad recording?
 
@@ -186,8 +210,6 @@ Rates per approved or effective hour exclude rejected footage. NVIDIA's audit of
 
 ## Sellers split by collection method
 
-Some sellers run <Term id="teleoperation">teleoperation</Term> centers where people drive real robots <Cite id="globe-gig-robot-data-2026" />; the rest record people, with wearable rigs or cameras at home and at work <Cite id="technode-genrobot-2026" /> <Cite id="cnn-micro1-2026" />.
-
 | Seller | Method | Disclosed |
 | --- | --- | --- |
 | Scale AI | Prototyping lab in San Francisco, contributors worldwide | Over 100,000 production hours by September 2025; supplies Physical Intelligence, Generalist AI and Cobot <Cite id="scale-physical-ai-2025" /> |
@@ -203,7 +225,7 @@ Some sellers run <Term id="teleoperation">teleoperation</Term> centers where peo
 | Mifeng (AgiBot) | MEgo rigs, no robot | Targets ten-million-hour capacity in 2026, reported <Cite id="yicai-mifeng-2026" /> |
 | JD.com | Human video in real scenes | Targets 5 million hours in a year and over 10 million in two, reported <Cite id="jd-data-center-2026" /> |
 
-Repeat buyers are few: a collection-base operator told Huxiu that many companies buy a trial batch and reorder only if training improves <Cite id="huxiu-collection-centers-2026" />. Jiangsu Data Exchange called a sale of about 25,000 records, reported in January 2026, China's first on-exchange trade of an embodied dataset; the price was not disclosed <Cite id="jiangsu-data-exchange-2026" />.
+One collection-center operator told Huxiu that many customers buy a trial batch and reorder only if training improves <Cite id="huxiu-collection-centers-2026" />. Jiangsu Data Exchange called a sale of about 25,000 records, reported in January 2026, China's first on-exchange trade of an embodied dataset; the price was not disclosed <Cite id="jiangsu-data-exchange-2026" />.
 
 ## The largest corpora record people
 

@@ -502,13 +502,15 @@ function previousUpdates() {
   if (!dir || !existsSync(dir)) return null;
   const files = readdirSync(dir).filter(f => /^corpus-[\dTZ.-]+\.json$/.test(f)).sort().reverse();
   let repositories;
+  let marketWriting;
   for (const file of files) {
     const prior = JSON.parse(readFileSync(join(dir, file), 'utf8')).sourceUpdates;
     if (!prior) continue;
     repositories ??= prior.repositories;
-    if (prior.papers.status === 'checked') return { repositories, papers: prior.papers };
+    marketWriting ??= prior.marketWriting;
+    if (prior.papers.status === 'checked') return { repositories, marketWriting, papers: prior.papers };
   }
-  return { repositories, papers: null };
+  return { repositories, marketWriting, papers: null };
 }
 
 const sampledIds = reviewQueue.flatMap(q => q.sources.map(s => sourceKey(citations.get(s.id))))
@@ -557,7 +559,11 @@ if (values['out-dir']) {
   }
   for (const result of report.liveChecks) console.log(basename(result.article), result.unit ?? result.detail, result.status);
   if (report.sourceUpdates) {
-    const { papers, repositories, sampledPapers } = report.sourceUpdates;
+    const { papers, repositories, sampledPapers, marketWriting } = report.sourceUpdates;
+    for (const outlet of marketWriting) {
+      console.log('Market writing:', outlet.publisher, outlet.status, outlet.detail ?? (outlet.changes.length + ' new or revised articles'));
+      for (const entry of outlet.changes ?? []) console.log(entry.title ?? entry.url, entry.dateInIndex, entry.url);
+    }
     console.log('Recent robotics papers:', papers.total ?? papers.detail);
     if (papers.abstractReview) {
       const a = papers.abstractReview;

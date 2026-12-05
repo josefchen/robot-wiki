@@ -23874,11 +23874,12 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
 ]);
 
 /**
- * Person bylines whose surname is more than the last word. A particle
+ * Person bylines whose surname differs from the last word. A particle
  * heuristic is unsafe: "Jared Di Carlo" is "Di Carlo", but "Di Huang" is
  * "Huang".
  */
 const SURNAME_OVERRIDES: ReadonlyMap<string, string> = new Map([
+  ['Zeng Qingcheng', 'Zeng'],
   ['Jared Di Carlo', 'Di Carlo'],
   ['Johnny Nuñez Cano', 'Nuñez Cano'],
   ['Ruben D. Salas Parra', 'Salas Parra'],

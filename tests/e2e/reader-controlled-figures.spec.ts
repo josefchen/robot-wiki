@@ -208,13 +208,15 @@ test('each displayed action command predicts its word, decoded centre and signed
 test('reducing motion during a seven-word write completes exactly one move and keeps focus', async ({ page }) => {
   const time = Date.UTC(2026, 0, 1);
   await page.clock.install({ time: new Date(time) });
-  await page.clock.pauseAt(new Date(time + 60_000));
   await page.goto('/manipulation/vla-models/');
   const figure = page.locator('[data-figure-frame="action-tokenization"]');
   const write = figure.getByTestId('tok-write');
   const slider = figure.getByRole('slider');
   await waitForHydration(write);
+  await expect(write).toBeEnabled();
   await slider.press('End');
+  await expect(slider).toHaveAttribute('aria-valuetext', '16 of 16');
+  await page.clock.pauseAt(new Date(time + 60_000));
   await write.press('Enter');
   await page.clock.runFor(640);
   await expect(figure.locator('[data-tok-phase]')).toHaveText(/Writing moment 1, word 2 of 7/);

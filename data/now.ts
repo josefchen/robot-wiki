@@ -618,6 +618,17 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 
 export const DEVELOPMENTS: readonly Development[] = [
   {
+    id: 'isaac-lab-stacked-cube-forces',
+    date: '2026-12-05', area: 'models',
+    what: 'Isaac Lab fixed a simulated contact sensor that could read zero when its filter selected several bodies.',
+    means: 'In the two-cube test, each cube’s force on the other has an equal and opposite partner',
+    doesNotMean: 'The test checks the sensor on the development branch. Comparing simulated forces with a physical object takes a separate measurement',
+    sourceUrl: 'https://github.com/isaac-sim/IsaacLab/pull/8642',
+    sourceTitle: 'Isaac Lab contact filter change and validation report (Zeng, merged 5 Dec 2026)',
+    sourceType: 'primary', wording: 'report zero forces',
+    reading: { href: '/rl-sim2real/testing-a-digital-twin/#can-a-contact-sensor-read-zero-while-one-cube-supports-another', label: 'Read the four force measurements' },
+  },
+  {
     id: 'odyssey-few-shot-embodiment',
     date: '2026-12-05', area: 'models',
     what: 'Odyssey CEO Oliver Cameron described how the company adapts its world model to a different robot.',
@@ -679,6 +690,17 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceType: 'primary',
     wording: 'far outside the friction cone',
     reading: { href: '/classical/grasp-planning/#did-the-simulator-respect-its-friction-limit', label: 'Check the simulated contact force' },
+  },
+  {
+    id: 'garg-factory-outcomes',
+    date: '2026-12-04', area: 'models',
+    what: 'Microagi’s Animesh Garg described three kinds of robot data he would collect beyond ordinary video.',
+    means: 'A factory test can reveal a faulty part after the robot appears to finish the motion',
+    doesNotMean: 'The interview gives a researcher’s priorities. It gives no purchase price or measured gain from these records',
+    sourceUrl: 'https://read.corematter.com/p/microagi-animesh-garg-robotics-data',
+    sourceTitle: 'Michelle Sun interviews Animesh Garg on robot data (Core Matter, 4 Dec 2026)',
+    sourceType: 'primary', wording: 'factory telemetry',
+    reading: { href: '/data-hardware/data-market/#which-recording-would-tell-a-buyer-why-a-task-failed', label: 'Trace a failed seal to the recorded motion' },
   },
   {
     id: 'microduck-distance-sensor',
@@ -1118,6 +1140,17 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Introspective Features for Failure Prediction, table 5 (Shangguan and colleagues, 3 Dec 2026)',
     sourceType: 'primary',
     wording: 'Normalized first-detection time in correctly detected failure episodes',
+  },
+  {
+    id: 'flipside-paid-household-video',
+    date: '2026-12-02', area: 'money',
+    what: 'Nexscient reported a paid delivery of more than 28,000 hours of household video to a US robotics customer.',
+    means: 'The customer validated a two-person pilot before contributors recorded tasks in their own homes',
+    doesNotMean: 'The hourly price and any change in the customer’s robot performance remain undisclosed',
+    sourceUrl: 'https://www.newswire.com/newsroom/en/computers-technology-and-internet/nexscient-scales-its-in-home-data-collection-program-to-train-next-gene-1548146',
+    sourceTitle: 'Nexscient report on its completed Flipside AI program (2 Dec 2026)',
+    sourceType: 'primary', wording: 'accepted and paid for by the customer',
+    reading: { href: '/data-hardware/data-market/#who-paid-for-the-recordings', label: 'Trace payment for the household recordings' },
   },
   {
     id: 'sprout-compliant-walk',

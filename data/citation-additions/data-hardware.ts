@@ -7,6 +7,41 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'stellaris-physical-data-forecast-2026', title: 'Physical AI Has a Massive Data Problem',
+    authors: ['Sayantan Sarkar', 'Swapnali Dalal'], year: 2026, venue: 'Stellaris Venture Partners, April',
+    url: 'https://www.stellarisvp.com/blog/physical-ai-has-a-massive-data-problem', type: 'blog',
+  },
+  {
+    id: 'garg-factory-data-2026', title: '3 Underrated Kinds of Robotics Data',
+    authors: ['Michelle Sun'], year: 2026, venue: 'Core Matter interview with Animesh Garg, 4 December',
+    url: 'https://read.corematter.com/p/microagi-animesh-garg-robotics-data', type: 'blog',
+  },
+  {
+    id: 'nexscient-home-video-2026', title: 'Nexscient Scales Its In-Home Data Collection Program to Train Next-Generation Robots',
+    authors: ['Nexscient'], year: 2026, venue: 'Company release, 2 December',
+    url: 'https://www.newswire.com/newsroom/en/computers-technology-and-internet/nexscient-scales-its-in-home-data-collection-program-to-train-next-gene-1548146', type: 'press',
+  },
+  {
+    id: 'padilla-market-november-2026', title: 'The State of Robotics Data In 2027',
+    authors: ['Sam Padilla'], year: 2026, venue: 'X, 8 November',
+    url: 'https://x.com/theSamPadilla/article/2119497107446878510', type: 'blog',
+  },
+  {
+    id: 'sun-physical-ai-december-2026', title: 'State of Physical AI 2026: Shovels become miners, miners become shovels',
+    authors: ['Michelle Sun'], year: 2026, venue: 'Core Matter, 1 December',
+    url: 'https://read.corematter.com/p/state-of-physical-ai-2026', type: 'blog',
+  },
+  {
+    id: 'quist-robot-leasing-2025', title: 'Lets Build Robots That Eat the World',
+    authors: ['Will Quist'], year: 2025, venue: 'Snailmail by Slow Ventures',
+    url: 'https://snailmail.slow.co/p/will-quist-lets-build-robots-that-eat-the-world', type: 'blog',
+  },
+  {
+    id: 'figure-index-contributions', title: 'Index: contributions, uploads and payouts',
+    authors: ['Figure AI'], year: 'n.d.', accessedOn: '2026-12-05', venue: 'Index contributor program',
+    url: 'https://www.figure.ai/index-app', type: 'docs',
+  },
+  {
     id: 'mujoco-tendon-warning-2026', title: 'Fix three tendon armature bugs',
     authors: ['MuJoCo maintainers'], year: 2026, venue: 'MuJoCo development commit, 5 December 2026',
     url: 'https://github.com/google-deepmind/mujoco/commit/d6f805fc5ccf3e72d9bb90d71b4742fd921f86d0', type: 'docs',

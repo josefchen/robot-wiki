@@ -58,7 +58,10 @@ test('the comparison links three trained artifacts and lets a reader reveal late
     await expect(octo).toBeVisible();
     await later.press('Space');
     await expect(octo).toBeHidden();
-    await figure.getByRole('button', { name: 'Downloadable only' }).press('Enter');
+    const downloads = figure.getByRole('button', { name: 'Downloadable only' });
+    await expect(downloads).toBeEnabled();
+    await downloads.press('Enter');
+    await expect(downloads).toHaveAttribute('aria-pressed', 'true');
     for (const [name, url] of [
       ['Three RT-1 checkpoints', /robotics_transformer\/tree\/.+\/trained_checkpoints$/],
       ['LeRobot simulated cube transfer', /lerobot\/act_aloha_sim_transfer_cube_human\/blob\//],

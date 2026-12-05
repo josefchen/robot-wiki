@@ -7,6 +7,11 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'isaac-lab-contact-filters-2026', title: 'Resolve contact filter bodies and cloned view paths',
+    authors: ['Zeng Qingcheng'], year: 2026, venue: 'Isaac Lab change and validation report',
+    url: 'https://github.com/isaac-sim/IsaacLab/pull/8642', type: 'docs',
+  },
+  {
     id: 'fauna-lab-sprout-2026', title: 'Introducing fauna-lab',
     authors: ['Josh Merel'], year: 2026, venue: 'Fauna Robotics',
     url: 'https://faunarobotics.com/news/introducing-fauna-lab', type: 'blog',

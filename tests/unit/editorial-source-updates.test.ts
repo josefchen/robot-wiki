@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { checkSourceUpdates, collectProjects, currentPaperStatus, parseRoboticsListing, reviewDatedReadings } from '../../scripts/review-source-updates.mjs';
 import { checkGuidedTouch } from '../../scripts/review-execution-evidence.mjs';
+import { checkMarketWriting } from '../../scripts/review-market-writing.mjs';
 import { rankTableOverlap } from '../../scripts/review-table-overlap.mjs';
 import { runEvidenceChecks } from '../../scripts/review-trial-counts.mjs';
 
@@ -17,6 +18,25 @@ const atomEntry = (paper: string, summary: string) => '<entry><id>http://arxiv.o
 const atomFeed = (entries: string) => '<feed xmlns="http://www.w3.org/2005/Atom">' + entries + '</feed>';
 
 afterEach(() => vi.unstubAllGlobals());
+
+it('finds a new publisher article after a failed check even when its title never mentions data', async () => {
+  const first = 'https://read.corematter.com/p/first';
+  const second = 'https://read.corematter.com/p/shovels';
+  const item = (url: string, title: string) => `<item><link>${url}</link><title>${title}</title></item>`;
+  const rss = (items: string) => `<rss><channel>${items}</channel></rss>`;
+  const original = item(first, 'First issue');
+  const read = (xml: string) => async (url: string) => {
+    if (url !== 'https://read.corematter.com/feed') throw new Error('unavailable');
+    return xml;
+  };
+  const baseline = await checkMarketWriting(null, 'first', read(rss(original)));
+  const unavailable = await checkMarketWriting(baseline, 'second', read('<rss/>'));
+  const repeated = await checkMarketWriting(unavailable, 'third', read(rss(original + item(second, 'Shovels become miners'))));
+  const outlet = (rows: typeof baseline) => rows.find(row => row.publisher === 'Core Matter')!;
+  expect(outlet(unavailable).status).toBe('unverified');
+  expect(outlet(unavailable).lastVerified).toEqual(outlet(baseline).lastVerified);
+  expect(outlet(repeated).changes).toEqual([{ url: second, title: 'Shovels become miners', dateInIndex: null }]);
+});
 
 it('ranks shared passages once per pair, including two tables on one page', () => {
   const a = { route: '/a/', index: 1 };

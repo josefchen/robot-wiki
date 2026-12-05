@@ -2,6 +2,7 @@ import { execFile } from 'node:child_process';
 import { setTimeout as wait } from 'node:timers/promises';
 import { promisify } from 'node:util';
 import { JSDOM } from 'jsdom';
+import { checkMarketWriting } from './review-market-writing.mjs';
 
 const exec = promisify(execFile);
 const recentUrl = 'https://arxiv.org/list/cs.RO/recent?show=2000';
@@ -209,8 +210,9 @@ async function recentRobotics(articles, previous) {
 }
 
 export async function checkSourceUpdates(articles, projects, previous, checkedAt, sampledIds = []) {
-  const [papers, repositories] = await Promise.all([
+  const [papers, repositories, marketWriting] = await Promise.all([
     recentRobotics(articles, previous?.papers), projectUpdates(projects, previous?.repositories, checkedAt),
+    checkMarketWriting(previous?.marketWriting, checkedAt, async url => (await get(url)).text()),
   ]);
   const sampledPapers = [];
   for (const id of new Set(sampledIds)) {
@@ -218,5 +220,5 @@ export async function checkSourceUpdates(articles, projects, previous, checkedAt
     const citedOn = articles.filter(a => a.sources.has('arxiv:' + id)).map(a => a.route);
     sampledPapers.push({ ...result, citedOn });
   }
-  return { papers, sampledPapers, repositories };
+  return { papers, sampledPapers, repositories, marketWriting };
 }

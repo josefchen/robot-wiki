@@ -7,6 +7,7 @@ order: 10
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - isaac-lab-contact-filters-2026
   - roboline-2026
   - mujoco-primal-noslip-2026
   - openamrobot-rc1-2026
@@ -105,6 +106,14 @@ Suppose the stones in a simulated arch slide a little under their own weight. Yo
 MuJoCo’s maintainers tried this on their Roman arch. An optional method computes two forces together. One keeps the stones from passing through each other. The other resists sliding. They observed less creep and about **2.1 times the simulation speed**. Their house of cards ran about **1.2 times** as fast. The change landed on the development branch after version 4.1.0. The option starts switched off <Cite id="mujoco-primal-noslip-2026" />.
 
 Both observations come from simulated structures. To decide which calculation better predicts a real arch, measure how far a stone moves over the same time under the same load. Simulation speed alone cannot answer that question. [Example models and the solver trade-offs](https://github.com/google-deepmind/mujoco/blob/c571a981a6549447924cde0926f028b065726a44/doc/computation/index.rst#L1564-L1614)
+
+### Can a contact sensor read zero while one cube supports another?
+
+Stack two cubes in a simulator. The bottom cube pushes up on the top one. The top cube pushes down just as hard. Each cube’s reading against itself should be zero.
+
+Isaac Lab lets the cubes settle for 500 steps in each of 12 simulated environments, then checks all four pairings. An older PhysX sensor filter could return zeros when asked to monitor several nested bodies. The 5 December fix gives each matched body a column. It also rejects a filter that selects only the container holding the bodies <Cite id="isaac-lab-contact-filters-2026" />.
+
+If all four readings are zero, check which bodies the filter selected. To compare the simulated load with a real one, measure the force between two physical blocks. [Two-cube test and force checks](https://github.com/isaac-sim/IsaacLab/blob/061fa8bd3be5c2a51e76158bd9c8fcfec62dc47d/source/isaaclab_ov/test/sensors/test_contact_sensor.py#L413-L481)
 
 ### Who supplied the robot’s position?
 
