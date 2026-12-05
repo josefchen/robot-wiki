@@ -86,7 +86,7 @@
     },
     "data-hardware/open-source-robotics": {
       "published": "2026-12-05T04:06:14Z",
-      "modified": "2026-12-05T10:06:17Z"
+      "modified": "2026-12-05T11:04:45Z"
     },
     "data-hardware/research-arms-compared": {
       "published": "2026-11-15T08:48:08Z",
@@ -110,11 +110,11 @@
     },
     "frontier/bear-case": {
       "published": "2026-08-12T16:33:06Z",
-      "modified": "2026-11-14T18:45:02Z"
+      "modified": "2026-12-05T11:09:25Z"
     },
     "frontier/competing-theses": {
       "published": "2026-08-12T16:33:06Z",
-      "modified": "2026-12-05T04:57:12Z"
+      "modified": "2026-12-05T11:09:25Z"
     },
     "frontier/dexterity": {
       "published": "2026-08-12T16:33:06Z",
@@ -134,7 +134,7 @@
     },
     "frontier/zero-shot-and-one-shot": {
       "published": "2026-12-04T17:36:19Z",
-      "modified": "2026-12-05T10:06:17Z"
+      "modified": "2026-12-05T11:04:45Z"
     },
     "manipulation/action-chunking": {
       "published": "2026-08-07T21:41:23Z",
@@ -190,7 +190,7 @@
     },
     "manipulation/rl-finetuning": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-04T23:16:22Z"
+      "modified": "2026-12-05T11:04:45Z"
     },
     "manipulation/robot-learning-roadmap": {
       "published": "2026-09-24T19:27:51Z",
@@ -242,7 +242,7 @@
     },
     "rl-sim2real/testing-a-digital-twin": {
       "published": "2026-12-04T19:08:25Z",
-      "modified": "2026-12-05T08:54:47Z"
+      "modified": "2026-12-05T11:04:45Z"
     },
     "rl-sim2real/why-rl-locomotion": {
       "published": "2026-08-08T21:15:16Z",
@@ -278,12 +278,12 @@
     },
     "world-models/world-models-vs-simulators": {
       "published": "2026-09-24T19:27:51Z",
-      "modified": "2026-12-05T10:06:17Z"
+      "modified": "2026-12-05T11:09:25Z"
     }
   },
   "routes": {
     "/": {
-      "modified": "2026-12-05T10:06:17Z"
+      "modified": "2026-12-05T11:09:25Z"
     },
     "/manipulation/": {
       "modified": "2026-12-05T10:06:17Z"
@@ -307,7 +307,7 @@
       "modified": "2026-12-05T10:06:17Z"
     },
     "/now/": {
-      "modified": "2026-12-05T10:16:17Z"
+      "modified": "2026-12-05T11:04:45Z"
     },
     "/market-map/": {
       "modified": "2026-12-05T06:35:36Z"

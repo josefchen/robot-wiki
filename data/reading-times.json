@@ -32,7 +32,7 @@
     "minutes": 12
   },
   "manipulation/rl-finetuning": {
-    "words": 2918,
+    "words": 2949,
     "minutes": 15
   },
   "manipulation/realtime-execution": {
@@ -104,8 +104,8 @@
     "minutes": 7
   },
   "rl-sim2real/testing-a-digital-twin": {
-    "words": 2095,
-    "minutes": 10
+    "words": 2226,
+    "minutes": 11
   },
   "rl-sim2real/choosing-robot-training-data": {
     "words": 1802,
@@ -140,7 +140,7 @@
     "minutes": 9
   },
   "world-models/world-models-vs-simulators": {
-    "words": 2116,
+    "words": 2109,
     "minutes": 11
   },
   "data-hardware/data-bottleneck": {
@@ -184,8 +184,8 @@
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
-    "words": 2108,
-    "minutes": 11
+    "words": 2373,
+    "minutes": 12
   },
   "data-hardware/robojev-success-detection": {
     "words": 921,
@@ -248,11 +248,11 @@
     "minutes": 8
   },
   "frontier/competing-theses": {
-    "words": 1997,
+    "words": 2007,
     "minutes": 10
   },
   "frontier/bear-case": {
-    "words": 1353,
+    "words": 1368,
     "minutes": 7
   },
   "frontier/safety-and-assurance": {
@@ -260,8 +260,8 @@
     "minutes": 10
   },
   "frontier/zero-shot-and-one-shot": {
-    "words": 2237,
-    "minutes": 11
+    "words": 2303,
+    "minutes": 12
   },
   "adjacent/autonomous-vehicles": {
     "words": 2501,
