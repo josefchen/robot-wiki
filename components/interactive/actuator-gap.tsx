@@ -176,7 +176,7 @@ export function ActuatorGap({ className }: { className?: string }) {
       stage={
         <AnatomyStage
           viewWidth={WIDTH}
-          hint="The left crank is the springy reference. Both cranks are on target at 100%."
+          hint="The left crank is the spring reference. 100% marks the target angle for both cranks."
           readout={readout}
           status="Illustrated joint positions"
           data-testid="actuator-stage"
