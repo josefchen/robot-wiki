@@ -60,10 +60,10 @@ You can download the mechanical drawings for an ORCA hand and the weights for a 
 
 ORCA Dexterity publishes STEP parts and print files for its hands under CC BY 4.0. The separate MIT-licensed simulator descriptions include left and right hands in URDF and MuJoCo formats. The control software maps joint commands to the hardware. A builder needs the mechanical files and bill of materials. A researcher checking joint motion can start with the simulator description <Cite id="orca-hardware-files-2026" />. [Mechanical files and licence](https://github.com/orcahand/orcahand_hardware/tree/0ce26465a4f67c8ab3391cf157853ac24b1fb9c1) · [Simulation files and licence](https://github.com/orcahand/orcahand_description/tree/78580a550c30cf03e3d984380227eeeca4d06b26) · [Assembly and parts list](https://www.orcahand.com/bill-of-materials) · [Control software](https://github.com/orcahand/orca_core)
 
-| ORCA configuration | What the fingers can sense |
+| ORCA 2.1 configuration | What the fingers can sense |
 | --- | --- |
-| v2.1 Base, from \$3,500 | No fingertip touch sensors. Its 17 active motions include the wrist. |
-| v2.1 Touch, from \$6,100 | The same 17 motions, with 363 sensing locations across five fingertips. The maker lists 0.1 N as the smallest detectable force. |
+| Base, from \$3,500 | No fingertip touch sensors. Its 17 active motions include the wrist. |
+| Touch, from \$6,100 | The same 17 motions, with 363 sensing locations across five fingertips. The maker lists 0.1 N as the smallest detectable force. |
 
 These are starting prices from the maker. The Touch uses proprietary sensor modules and firmware. Printing its finger housing leaves that measurement missing <Cite id="orca-v2-models" /> <Cite id="orca-v21-base-sheet" /> <Cite id="orca-v21-touch-sheet" />. ORCA’s researchers also report about 3,500 opening and closing cycles during five hours on one hand. To judge whether it can keep a cup from slipping, look for a grasp trial with an object and a disturbance <Cite id="orca-platform-2026" />. [Sensor module scope](https://www.orcahand.com/models/touch) · [Compare the hands](/frontier/dexterity/#compare-hand-configurations)
 
@@ -83,7 +83,7 @@ LEAP Hand publishes assembly and control resources. RUKA supplies a tendon-drive
 
 ### Collect paired arm movements
 
-The SO-101 has printable leader and follower designs. Koch v1.1 provides another small arm with six motors including the gripper. OpenArm supplies a seven-joint arm. ALOHA records two-handed demonstrations and Mobile ALOHA adds a mobile base <Cite id="so-arm100-repo-2026" /> <Cite id="koch-v1-1-repo-2026" /> <Cite id="openarm-repo-2026" /> <Cite id="act-aloha-2023" /> <Cite id="mobile-aloha-2024" />. [SO-101 files](https://github.com/TheRobotStudio/SO-ARM100) · [Koch v1.1](https://github.com/jess-moss/koch-v1-1) · [OpenArm](https://openarm.dev/) · [ALOHA](https://tonyzhaozh.github.io/aloha/) · [Mobile ALOHA](https://mobile-aloha.github.io/)
+The SO-101 has printable leader and follower designs. Koch version 1.1 provides another small arm with six motors including the gripper. OpenArm supplies a seven-joint arm. ALOHA records two-handed demonstrations and Mobile ALOHA adds a mobile base <Cite id="so-arm100-repo-2026" /> <Cite id="koch-v1-1-repo-2026" /> <Cite id="openarm-repo-2026" /> <Cite id="act-aloha-2023" /> <Cite id="mobile-aloha-2024" />. [SO-101 files](https://github.com/TheRobotStudio/SO-ARM100) · [Koch arm files](https://github.com/jess-moss/koch-v1-1) · [OpenArm](https://openarm.dev/) · [ALOHA](https://tonyzhaozh.github.io/aloha/) · [Mobile ALOHA](https://mobile-aloha.github.io/)
 
 XLeRobot combines two arms with a mobile base. MABEL shows how open designs can travel between projects. Its team combined OpenArm-derived arms with ORCA-derived hands and identifies the original licences for each. [XLeRobot build](https://github.com/Vector-Wangel/XLeRobot) · [MABEL hardware and attribution](https://robotmabel.github.io/website/hardware.html)
 
@@ -109,7 +109,7 @@ For an action policy, **ACT** predicts a chunk of actions and **Diffusion Policy
 
 ROS 2 carries messages, ros2_control connects controllers to hardware, and MoveIt 2 plans against a description of the robot and its surroundings. Open-RMF coordinates fleets. The Open Source Robotics Alliance supports shared projects including ROS and Gazebo <Cite id="ros2-science-robotics-2022" /> <Cite id="ros2-control-docs-2026" /> <Cite id="moveit-planning-scene-2026" />. [ROS 2](https://docs.ros.org/en/rolling/) · [ros2_control](https://control.ros.org/) · [MoveIt 2](https://moveit.picknik.ai/main/index.html) · [Open-RMF](https://www.open-rmf.org/) · [OSRA governance](https://www.openrobotics.org/blog/2024/3/18/announcing-the-open-source-robotics-alliance-osra)
 
-Navigation papers also use the name **ORCA** for *Optimal Reciprocal Collision Avoidance*. Here two moving agents each take half the responsibility for changing their velocities. The RVO2 library implements that rule. [Navigation project](https://gamma-web.iacs.umd.edu/ORCA/) · [RVO2 code](https://github.com/snape/RVO2)
+Navigation papers also use the name **ORCA** for *Optimal Reciprocal Collision Avoidance*. Here two moving agents each take half the responsibility for changing their velocities. The RVO2 library implements that rule. [RVO2 project and code](https://github.com/snape/RVO2)
 
 ### Bring hardware into simulation
 
