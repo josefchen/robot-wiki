@@ -511,6 +511,16 @@ export const ADDITIONS: Citation[] = [
     type: 'blog',
   },
   {
+    id: 'hexashell-2026',
+    title: 'HexaShell: A Universal Harness for Robot Coding Agents in Simulation and the Real World',
+    authors: ['Hongcheng Gao', 'Jianshu Zeng', 'Alex Zhou', 'Shijia Ge', 'Xuan Shangguan', 'Yazhe Wang', 'Yexing Wan', 'Zelin Zheng', 'Jay Zhu', 'Xiping Li', 'Di Wu', 'Yongli Wang', 'Lingyu He', 'Zhiqi Jia', 'Sihang Wu', 'Xiao He'],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2610.23479',
+    url: 'https://arxiv.org/abs/2610.23479',
+    type: 'paper',
+  },
+  {
     id: 'roboarcade-completion-2026',
     title: 'RoboARCade: Benchmarking Agentic Robot Control',
     authors: ['Satvik Sharma', 'Hengyuan Hu', 'Mihika Kamat', 'Dorsa Sadigh', 'Jeannette Bohg'],

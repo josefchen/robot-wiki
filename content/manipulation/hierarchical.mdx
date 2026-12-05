@@ -57,7 +57,7 @@ citations:
   - apple-amp1-2026
   - chunkact-2026
   - aw0-agentic-wam-2026
-  - goldberg-agentic-robotics-2026
+  - hexashell-2026
   - gemini-robotics-2-5-2026
   - gr00t-2-2026
   - auriga-2026
@@ -100,7 +100,17 @@ In late 2026, planners that write code became agents that test and repair their 
 | RAX <Cite id="rax-2026" /> | Explores online without demonstrations and compiles what worked into programs | 37.4 points over the best prior learned policy, using over \$100,000 of API credits |
 | Apple AMP1 <Cite id="apple-amp1-2026" /> | Lets a generalist model command the arm with no grasping or placing skills | Gemini 4 Argon: 85.6% zero-shot on RoboLab-120, top VLA 49.2%; Claude Opus 5.5: 104 of 108 real trials |
 
-Also: SimEX <Cite id="simex-2026" />, CoEvolve <Cite id="coevolve-2026" />, ChunkAct <Cite id="chunkact-2026" />, ASENA <Cite id="asena-2026" />, EmbodiedSWE <Cite id="embodiedswe-2026" />, RoboHarn-Evo <Cite id="roboharn-evo-2026" />, AW-0 <Cite id="aw0-agentic-wam-2026" />, Ken Goldberg on agentic robotics <Cite id="goldberg-agentic-robotics-2026" />.
+What can the planner change after a mistake?
+
+- **Where it tests a change.** SimEX uses a physical trial to correct its simulator, then tests repairs there. EmbodiedSWE turns a working simulated solution into examples for training another policy <Cite id="simex-2026" /> <Cite id="embodiedswe-2026" />.
+- **What it remembers.** ASENA saves navigation notes and skills. RoboHarn-Evo keeps track of which subtask to try and how to move an object. CoEvolve revises the code that coordinates robots with fixed motor skills <Cite id="asena-2026" /> <Cite id="roboharn-evo-2026" /> <Cite id="coevolve-2026" />.
+- **How it issues commands.** ChunkAct sends a sequence of commands at once and returns control on failure. AW-0 generates code alongside predicted video and motor commands <Cite id="chunkact-2026" /> <Cite id="aw0-agentic-wam-2026" />.
+
+### When does a retry count as a success?
+
+HexaShell lets a model look at camera images, send a short program to the robot and inspect the result <Cite id="hexashell-2026" />. In ten bowl-pouring trials on a Franka arm, a person judged three successful on the first try. The other seven succeeded after the agent resumed. Both 3/10 and 10/10 describe the same experiment.
+
+The judge also changes what a score means. A person judged the Franka across five tasks, with 41 successes in 50 trials. A second model supervised the two-arm PiPER-X runs, which the team reported as 76 successes in 90 trials. The researchers changed supervision instructions between episodes and did not release the supervisor. [Task counts and judging procedure](https://github.com/HexaFuture/HexaShell/blob/8796501122f93a1517faa5b48c9e427ad8c64be5/README.md#real-robots)
 
 A planner can stop a subtask before the robot has finished it. In the RoboARCade simulator, planners using GPT-6 Astra and Claude Opus 5 wrongly declared success on 24% and 39% of attempted subtasks, respectively, both using the same vision-based interface for controlling a gripper <Cite id="roboarcade-completion-2026" />.
 
