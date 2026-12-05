@@ -320,7 +320,7 @@ const entries: Array<[Domain, string, string, string]> = [
   [
     'manipulation',
     'testing-a-student-policy',
-    'Can a Smaller Robot Policy Replace Its Teacher?',
+    'Testing a Smaller Robot Policy',
     'Which policy stacked bowls on hardware?',
   ],
   [
