@@ -264,7 +264,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/calibration-chain.tsx',
     route: '/classical/calibration/',
     quantityNames: ['links', 'error'],
-    text: "Four calibrated links join the robot base to the box its camera sees: calibration cut a humanoid's error 2.3-fold, a wrist camera's drawing values were off by up to 10.56 mm and 1.74 degrees, a Kinect's depth error reaches about 4 cm, and the tool offset has no sourced error.",
+    text: 'The solid links locate the fingertips. The dashed links locate the box. A 10 mm camera error to the right and a 10 mm fingertip error to the left can cancel on one reach.',
   },
   {
     component: 'TimeOffsetMiss',

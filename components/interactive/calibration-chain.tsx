@@ -23,7 +23,8 @@ import { MOTION_STAGE } from '@/lib/motion-tokens';
  * wrist, camera, hand, box); the arrows between them are the links
  * the robot chains to reach what it sees. The box's position comes through
  * base, wrist, camera and box; the hand is placed through base, wrist and
- * hand; so an error on any link moves the hand relative to the box.
+ * hand. Comparing both paths with an independent target can reveal
+ * opposite errors that happen to cancel on one reach.
  *
  * The stage names each link in plain words. "How this was made" holds its
  * technical name and, where a source reports one, the size of error that
@@ -104,10 +105,8 @@ type Link = {
   callout: Callout;
   /** The source behind the measured error, when one reports a number. */
   citationId?: string;
-  /** The finding in full, for "How this was made". */
-  finding: string;
-  /** The measured error, for the method table. */
-  error: string;
+  /** The check or reported result for this link, with its own reference. */
+  check: string;
 };
 
 const LINKS: readonly Link[] = [
@@ -125,9 +124,7 @@ const LINKS: readonly Link[] = [
       name: ['how far each joint', 'turns, and how long', 'each arm part is'],
     },
     citationId: 'humanoid-geometric-calibration-2025',
-    finding:
-      "Nguyen and colleagues calibrated a humanoid from 31 chosen postures and cut its RMS error 2.3-fold against the manufacturer's model.",
-    error: 'RMS error cut 2.3-fold by calibration',
+    check: 'On held-out table touches, the TALOS gripper’s mean absolute height error fell from 9.89 mm to 4.54 mm.',
   },
   {
     id: 'wrist-camera',
@@ -143,9 +140,7 @@ const LINKS: readonly Link[] = [
       name: ['where the camera is', 'fixed on the wrist'],
     },
     citationId: 'omnicalib-2026',
-    finding:
-      'OmniCalib found the CAD values for a wrist camera off by up to 10.56 mm and 1.74 degrees, and writes back only the corrections its observability checks support.',
-    error: 'up to 10.56 mm and 1.74 degrees from CAD',
+    check: 'OmniCalib estimated a correction of 10.56 mm and 1.74 degrees to the left wrist camera’s nominal mount.',
   },
   {
     id: 'camera-object',
@@ -160,9 +155,7 @@ const LINKS: readonly Link[] = [
       name: ["the camera's measure of", 'how far away the box is'],
     },
     citationId: 'khoshelham-kinect-2012',
-    finding:
-      "Khoshelham and Oude Elberink found that a Kinect depth sensor's random depth error grows from a few millimeters to about 4 cm at its maximum range.",
-    error: 'random depth error up to about 4 cm',
+    check: 'The original Kinect’s random depth error reached about 4 cm at a distance of 5 metres.',
   },
   {
     id: 'wrist-tip',
@@ -176,9 +169,7 @@ const LINKS: readonly Link[] = [
       anchor: 'middle',
       name: ['how far the', 'fingertips reach'],
     },
-    finding:
-      'No source here reports a measured error for the tool offset. It is checked by touching one point with the gripper tip from several angles.',
-    error: 'no sourced error; checked by touching one point from several angles',
+    check: 'Touch one fixed point with the gripper tip from several angles. A tip offset makes the predicted contact move.',
   },
 ];
 
@@ -327,7 +318,7 @@ function RowSource({ id, lookup }: { id: string; lookup: ReturnType<typeof useCi
 const linkName = (link: Link) => `${FRAMES[link.from].label} to ${FRAMES[link.to].label}`;
 
 const DESCRIPTION =
-  "Four calibrated links join the robot base to the box its camera sees: calibration cut a humanoid's error 2.3-fold, a wrist camera's drawing values were off by up to 10.56 mm and 1.74 degrees, a Kinect's depth error reaches about 4 cm, and the tool offset has no sourced error.";
+  'The solid links locate the fingertips. The dashed links locate the box. A 10 mm camera error to the right and a 10 mm fingertip error to the left can cancel on one reach.';
 
 export function CalibrationChain({ className }: { className?: string }) {
   const uid = useId();
@@ -340,20 +331,20 @@ export function CalibrationChain({ className }: { className?: string }) {
       figureId="calibration-chain"
       className={className}
       kicker="Camera-to-hand chain"
-      heading="A wrong measurement anywhere makes the hand miss the box"
+      heading="Can two errors put the hand on target?"
       stage={
         <FigureStage
           footer={
             <>
               <InstrumentLegend>
                 <LegendItem series="robot-links" swatch={<LegendSwatch role="action" mark="line" />}>
-                  what the arm measures
+                  arm and tool geometry
                 </LegendItem>
                 <LegendItem series="camera-links" swatch={<LegendSwatch role="measurement" mark="dash" />}>
-                  what the camera measures
+                  camera mount and depth
                 </LegendItem>
               </InstrumentLegend>
-              <StageStatus>Schematic: not drawn to scale</StageStatus>
+              <StageStatus>Positions shown schematically</StageStatus>
             </>
           }
         >
@@ -424,35 +415,27 @@ export function CalibrationChain({ className }: { className?: string }) {
           </div>
         </FigureStage>
       }
-      caption="The robot reaches what its camera sees only through these measurements, so each one must be checked."
+      caption="A fingertip landing a centimetre left of its command can cancel a camera estimate a centimetre right of the box."
       method={
         <>
-          <div>
-            Each arrow links two frames, and an error on any link moves where the gripper lands. The numbers
-            come from different studies and robots, not one robot&apos;s error budget.
-          </div>
-          <ul className="list-disc space-y-1 pl-5" data-testid="calibration-chain-sources">
-            {LINKS.map((link) => (
-              <li key={link.id} data-link-source={link.id}>
-                <span className="font-medium">{linkName(link)}</span>, set by {link.sets}. {link.finding}
-                {link.citationId ? (
-                  <>
-                    {' '}Source: <RowSource id={link.citationId} lookup={citationFor} />.
-                  </>
-                ) : null}
-              </li>
-            ))}
-          </ul>
+          <p>These measurements come from different robots and sensors. Check each path on your own arm against a point whose position you know.</p>
           <ChartDescription
             id={descriptionId}
             form="table"
             open
-            summary="The four links and their measured errors"
+            summary="What each link tells you"
             description={DESCRIPTION}
             rowHeader="link"
-            columns={[{ header: 'what sets it' }, { header: 'measured error' }]}
-            rows={LINKS.map((link) => ({ label: linkName(link), values: [link.sets, link.error] }))}
+            columns={[{ header: 'what sets it' }, { header: 'check or result' }]}
+            rows={LINKS.map((link) => ({ label: linkName(link), values: [link.sets, link.check] }))}
           />
+          <ul className="list-disc space-y-1 pl-5" data-testid="calibration-chain-sources">
+            {LINKS.map((link) => link.citationId && (
+              <li key={link.id} data-link-source={link.id}>
+                {linkName(link)} · <RowSource id={link.citationId} lookup={citationFor} />
+              </li>
+            ))}
+          </ul>
         </>
       }
     />

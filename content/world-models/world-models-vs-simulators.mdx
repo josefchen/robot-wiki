@@ -6,11 +6,10 @@ slug: world-models-vs-simulators
 order: 8
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-05"
 citations:
   - mujoco-2012
   - isaac-lab-2025
-  - world-model-survey-2026
   - robotic-world-model-2025
   - robogsim-2024
   - robocasa-2024
@@ -18,7 +17,6 @@ citations:
   - simpler-2024
   - roboworld-2026
   - llama-3-2024
-  - llama-3-herd-2024
   - vjepa2-2025
   - cosmos-predict-2025
   - cosmos-predict2-perf-2025
@@ -103,8 +101,6 @@ A simulator outputs state that programs can check, such as joint angles; a rende
 
 A learned world model estimates transitions from recorded data, often in a latent or video space, and trades parameter errors for data gaps. Hansen and Wang call hallucination "inherently a data coverage issue" <Cite id="wm-hallucination-2026" />. Graph Network-based Simulators keep particles but learn their motion <Cite id="graph-network-simulator-2020" />, and GPWM (November 2026) extends this to cloth and granular materials with 31% lower error <Cite id="gpwm-2026" />.
 
-Also: the roles a 2026 survey lists <Cite id="world-model-survey-2026" />.
-
 ## Physics can be inspected; learned models must be probed
 
 <SimVsModelTable className="my-6" />
@@ -114,11 +110,11 @@ Also: the roles a 2026 survey lists <Cite id="world-model-survey-2026" />.
 
 Physics is the cheap baseline: Isaac Gym steps thousands of environments in parallel on one GPU and trained robot tasks 100 to 1,000 times faster than CPU pipelines <Cite id="isaac-gym-2021" />.
 
+The Llama 3 memory estimate counts the space needed for its weights. A video generator also needs working memory for the clip it is producing. The Cosmos column uses GPU memory figures for specific Predict1 and Predict2 configurations <Cite id="llama-3-2024" /> <Cite id="cosmos-predict-2025" /> <Cite id="cosmos-predict2-perf-2025" />.
+
 <WorldModelCostTable className="my-6" />
 
 V-JEPA 2-AC, a latent planner, takes about 16 seconds per action; a Cosmos video planner took about 4 minutes, roughly 15 times slower, both looking one step ahead <Cite id="vjepa2-2025" />. LeWorldModel plans up to 48 times faster than foundation-model world models <Cite id="leworldmodel-2026" />.
-
-Also: Llama 3 8B as the text baseline <Cite id="llama-3-2024" /> <Cite id="llama-3-herd-2024" />.
 
 <WorldModelOutputTimes className="my-6" />
 
@@ -132,8 +128,6 @@ NVIDIA measured Cosmos Predict2's 14-billion-parameter Video2World at 56 GB of g
 | Interactive World Simulator | 15 frames per second for over 10 minutes on one RTX 4090 <Cite id="interactive-world-simulator-2026" /> |
 | DreamZero | 7 robot commands a second from a 14-billion-parameter video model <Cite id="dreamzero-2026" /> |
 | 3D Gaussian Splatting | About 7 ms per frame for 1 to 5 million Gaussians, with no dynamics <Cite id="3dgs-2023" /> |
-
-Also: Cosmos Predict1, 4 to 14 billion parameters <Cite id="cosmos-predict-2025" />.
 
 <Image id="gaussian-splatting-garden-2023" />
 
@@ -159,7 +153,7 @@ Residual models are the most conservative hybrid because they fit named errors, 
 | Pattern | Example | Result |
 | --- | --- | --- |
 | Learn appearance | RoboGSim | Gaussian-splat scenes on a physics engine <Cite id="robogsim-2024" /> |
-| Learn appearance | SplatSim | 86.25% zero-shot from splat-rendered images alone, against 97.5% with real data <Cite id="splatsim-2024" /> |
+| Learn appearance | SplatSim | PyBullet moved the objects. The policy used rendered images and the gripper pose, then completed 138 of 160 physical trials <Cite id="splatsim-2024" />. [Counts for each task](/rl-sim2real/sim2real-transfer/#how-many-splatsim-trials-succeeded-on-hardware) |
 | Learn appearance | AutoRSR (Oct 2026) | Automated scan to simulation; 73.3% to 86.7% real success on three tasks <Cite id="autorsr-2026" /> |
 | Learn appearance | PhysTwin | Spring-mass twins of ropes, plush toys, cloth and packages from video <Cite id="phystwin-2025" /> |
 | Learn appearance | Soft-body evaluator | Scores packing and rope-routing policies in such twins <Cite id="softbody-splat-eval-2025" /> |

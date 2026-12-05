@@ -23,9 +23,7 @@ citations:
   - robogsim-2024
   - apple-controllers-field-2026
   - sydekick-sym1-2026
-  - rialto-2024
   - splatsim-2024
-  - robosimstudio-2026
   - kadian-2019
   - simpler-2024
   - polaris-2025
@@ -122,7 +120,7 @@ The apple researchers trained two picking policies in simulation. One saw the fi
 
 The rig could not measure the load at the main branch and spur junction, and its magnets release differently from living tissue under bending. A separate study by Cravetz and colleagues gives an example of the next experiment. They tested two hand-designed picking controllers and a comparison method in 396 indoor trials, followed by 24 trials in a commercial orchard. Those field trials belong to the controllers used in that study. The December learned policies still need their own orchard trial <Cite id="apple-controllers-field-2026" /> <Cite id="apple-picking-twin-2026" />.
 
-The same distinction applies in a factory. RIALTO trains control policies in reconstructed scenes. SplatSim uses reconstructed images to train visual manipulation policies. RoboSimStudio lets the user change a simulation and test a policy on a physical task. For each result, ask which inputs came from the real workstation, what the operator adjusted, and which subsequent trials used the trained controller <Cite id="rialto-2024" /> <Cite id="splatsim-2024" /> <Cite id="robosimstudio-2026" />. [Count demonstrations separately from evaluation attempts](/frontier/zero-shot-and-one-shot/#count-the-work-that-went-into-the-simulator)
+SplatSim offers a physical test you can recount. Policies trained on reconstructed views picked up an apple in 38 of 40 attempts. A successful pick tells you the controller finished the task. To check the twin's contact dynamics, you would also need to compare the apple's measured path with its simulated path under the same motion <Cite id="splatsim-2024" />. [Compare all four physical tasks](/rl-sim2real/sim2real-transfer/#how-many-splatsim-trials-succeeded-on-hardware)
 
 ### Where did the real cable enter training?
 

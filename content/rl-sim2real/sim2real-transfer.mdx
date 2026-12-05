@@ -77,7 +77,7 @@ import { TeacherStudent } from '@/components/interactive/teacher-student';
 
 import { ScannedTwinCheck } from '@/components/interactive/scanned-twin-check';
 
-Sim-to-real transfer refers to transferring a policy learned in simulation to be executed in the real world. Although never exact, simulators are cheap and fast, and four families of methods have been developed to bridge or work around the sim-to-real gap <Cite id="reality-gap-survey-2026" />.
+An arm learns to push a block across a simulated table. On the real table the block sticks, or the wrist camera sees it a few pixels to the left. How much of the original training survives? A physical trial tests the transfer. Changing the simulated friction, measuring the real arm or adapting the policy each addresses a different cause of failure <Cite id="reality-gap-survey-2026" />.
 
 <Image id="isaac-gym-anymal-real-stairs-2021" />
 
@@ -86,7 +86,7 @@ Sim-to-real transfer refers to transferring a policy learned in simulation to be
 <div className="my-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
   <Stat label="RMA adapts in" value="< 1 s" note="A1 quadruped, no fine-tuning" accent />
   <div data-testid="splatsim-transfer-stat">
-    <Stat label="SplatSim, simulated data only" value="86.25%" note="vs 97.5% with real data; 4 tasks, 40 trials each" />
+    <Stat label="SplatSim on the real arm" value="86.25%" note="138 of 160 trials after simulated demonstrations" />
     <Cite id="splatsim-2024" />
   </div>
   <Stat label="Sim and real co-training" value="+38%" note="average real-world gain" />
@@ -135,7 +135,7 @@ Another approach is to directly quantify model errors through <Term id="system-i
 | Work | What it identifies | Result |
 | --- | --- | --- |
 | Tan et al. | An actuator model, paired with randomization | <Cite id="tan-quadruped-2018" /> |
-| Active exploration | Test motions that reveal parameters fastest | 42 to 63% better than baselines on locomotion <Cite id="spi-active-2025" /> |
+| Active exploration | Choose test motions that distinguish candidate models | For the physical Go2, SPI-Active reduced yaw-jump error to 0.37 of the original simulator's baseline and body-tilt tracking error to 0.73 <Cite id="spi-active-2025" /> |
 | Miller et al. | Spot's simulator, tuned against hardware data | <Cite id="miller-spot-2025" /> |
 | Fey et al. | Complex actuation without torque sensors | <Cite id="fey-athletic-2025" /> |
 | HALO | An unknown payload's mass on a humanoid | <Cite id="halo-payload-2026" /> |
@@ -147,7 +147,23 @@ HumanoidNDM fine-tunes G1 humanoid tracking online without using motion capture 
 
 ## Real-to-sim: rebuild the scene, keep the physics
 
-**Real-to-sim**, often written **real2sim**, starts from a physical scene and reconstructs it in a simulator. One approach uses photographs to build Gaussian splats for appearance and a conventional physics engine to calculate contact and motion. Diffusion policies trained purely on simulated demonstrations in SplatSim transfer to the real world, achieving a success rate of 86.25% on four manipulation tasks using a UR5 arm (97.5% when trained with real data) <Cite id="splatsim-2024" />.
+**Real-to-sim**, often written **real2sim**, starts with a physical scene. SplatSim used photographs of the workbench, robot and objects to generate camera views. PyBullet computed the motion and contact. The policy received those views along with the gripper's position and orientation <Cite id="splatsim-2024" />.
+
+### How many SplatSim trials succeeded on hardware?
+
+For the T-shaped block, an operator demonstrated 160 pushes in simulation. A motion planner supplied the simulated demonstrations for the other three tasks. The team trained a separate comparison policy from demonstrations on the real robot. They then tested each training method on the physical arm, 40 times per task <Cite id="splatsim-2024" />.
+
+| Physical task | Successes after simulated demonstrations | Successes after real demonstrations |
+| --- | ---: | ---: |
+| Push the T-shaped block | 36 of 40 | 40 of 40 |
+| Pick up the apple | 38 of 40 | 40 of 40 |
+| Put the orange on the plate | 36 of 40 | 38 of 40 |
+| Assemble the parts | 28 of 40 | 36 of 40 |
+| Total implied by the four rows | **138 of 160** | **154 of 160** |
+
+Assembly accounts for eight of the sixteen additional successes after real demonstrations. Adding the published task rows gives **86.25%** and **96.25%**. The paper prints **97.5%** as the real-trained total. Its table leaves a difference of two trials unresolved. [SplatSim hardware results, table I](https://arxiv.org/html/2409.10161v3#S4.T1)
+
+### What did other reconstructions measure?
 
 | System | What it builds | Reported result |
 | --- | --- | --- |
