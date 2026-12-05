@@ -498,6 +498,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'Score one box and recover a missing trial.',
   ],
   [
+    'data-hardware',
+    'open-source-robotics',
+    'Open-Source Robotics Projects',
+    'Which files can you build or test?',
+  ],
+  [
     'classical',
     'kinematics',
     'Kinematics',
@@ -683,6 +689,7 @@ const PUBLISHED = new Set([
   'data-hardware/data-market',
   'data-hardware/research-arms-compared',
   'data-hardware/scoring-task-progress',
+  'data-hardware/open-source-robotics',
   'classical/kinematics',
   'classical/motion-planning',
   'classical/control',

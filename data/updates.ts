@@ -20,6 +20,10 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-05', domain: 'data-hardware', slug: 'open-source-robotics', note: 'Traces robot builds, model weights and tests to their public files.' },
+  { date: '2026-12-05', domain: 'frontier', slug: 'dexterity', note: 'Compares two ORCA hands with different fingertip sensing.' },
+  { date: '2026-12-05', domain: 'data-hardware', slug: 'hardware-taxonomy', note: 'Separates ORCA print files from bought fingertip sensors.' },
+  { date: '2026-12-05', domain: 'manipulation', slug: 'hierarchical', note: 'Separates a decision score from simulated gate crossings.' },
   { date: '2026-12-05', domain: 'manipulation', slug: 'testing-a-student-policy', note: 'Compares the student and teacher on two simulated arms.' },
   { date: '2026-12-05', domain: 'data-hardware', slug: 'data-market', note: 'Tests whether a buyer catches a delayed camera stream.' },
   { date: '2026-12-05', domain: 'classical', slug: 'calibration', note: 'Tests which wrist turns reveal the camera mount.' },

@@ -10,14 +10,16 @@ import {
 const byId = new Map(DEXTEROUS_HANDS.map((hand) => [hand.id, hand]));
 
 describe('dexterous-hands data', () => {
-  it('carries the five hands the module compares', () => {
-    expect(DEXTEROUS_HANDS).toHaveLength(5);
+  it('carries the seven hand configurations the module compares', () => {
+    expect(DEXTEROUS_HANDS).toHaveLength(7);
     for (const id of [
       'tesla-optimus-gen3',
       'figure-02-03',
       'sanctuary-phoenix',
       'shadow-dexterous',
       'unitree-h2',
+      'orca-v21-base',
+      'orca-v21-touch',
     ]) {
       expect(byId.has(id), `missing ${id}`).toBe(true);
     }
@@ -105,10 +107,10 @@ describe('sortHands', () => {
   it('ranks only explicit active counts, in either direction', () => {
     for (const direction of ['asc', 'desc'] as const) {
       const rows = sortHands(DEXTEROUS_HANDS, 'dof', direction);
-      expect(rows.slice(0, 2).map((hand) => hand.activeMotions)).toEqual(
-        direction === 'asc' ? [16, 20] : [20, 16],
+      expect(rows.slice(0, 4).map((hand) => hand.activeMotions)).toEqual(
+        direction === 'asc' ? [16, 17, 17, 20] : [20, 17, 17, 16],
       );
-      expect(rows.slice(2).map((hand) => hand.id)).toEqual([
+      expect(rows.slice(4).map((hand) => hand.id)).toEqual([
         'tesla-optimus-gen3', 'figure-02-03', 'sanctuary-phoenix',
       ]);
     }
@@ -118,23 +120,26 @@ describe('sortHands', () => {
     const rows = sortHands(DEXTEROUS_HANDS, 'tactile', 'asc');
     expect(rows[0]?.id).toBe('sanctuary-phoenix');
     expect(rows[1]?.id).toBe('figure-02-03');
-    expect(rows[2]?.id).toBe('shadow-dexterous');
-    expect(rows.slice(3).every((h) => h.tactileSort === null)).toBe(true);
+    expect(rows[2]?.id).toBe('orca-v21-touch');
+    expect(rows[3]?.id).toBe('shadow-dexterous');
+    expect(rows.slice(4).every((h) => h.tactileSort === null)).toBe(true);
   });
 
   it('keeps unknowns last in the descending direction too', () => {
     const rows = sortHands(DEXTEROUS_HANDS, 'tactile', 'desc');
     expect(rows[0]?.id).toBe('shadow-dexterous');
-    expect(rows[1]?.id).toBe('figure-02-03');
-    expect(rows[2]?.id).toBe('sanctuary-phoenix');
-    expect(rows.slice(3).every((h) => h.tactileSort === null)).toBe(true);
+    expect(rows[1]?.id).toBe('orca-v21-touch');
+    expect(rows[2]?.id).toBe('figure-02-03');
+    expect(rows[3]?.id).toBe('sanctuary-phoenix');
+    expect(rows.slice(4).every((h) => h.tactileSort === null)).toBe(true);
   });
 
   it('sorts by cost, cheapest first, unknowns last', () => {
     const rows = sortHands(DEXTEROUS_HANDS, 'cost', 'asc');
-    expect(rows[0]?.id).toBe('unitree-h2');
-    expect(rows[1]?.id).toBe('shadow-dexterous');
-    expect(rows.slice(2).every((h) => h.costSort === null)).toBe(true);
+    expect(rows.slice(0, 4).map((hand) => hand.id)).toEqual([
+      'orca-v21-base', 'orca-v21-touch', 'unitree-h2', 'shadow-dexterous',
+    ]);
+    expect(rows.slice(4).every((h) => h.costSort === null)).toBe(true);
   });
 
   it('does not mutate the input array', () => {

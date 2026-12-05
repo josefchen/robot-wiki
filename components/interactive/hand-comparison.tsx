@@ -25,13 +25,13 @@ import {
 import { cx } from '@/lib/utils';
 
 /**
- * HandComparison: five dexterous hands from the dexterity module, drawn as
+ * Configurations from the dexterity module, drawn as
  * cards with three plain-words specs each: how many ways the hand can move
  * (degrees of freedom), the lightest touch it can feel (tactile
  * threshold) and its price. A spec the maker has not published shows as a
  * grey "not disclosed" stamp, so the pattern the module argues from is
- * visible at a glance: only Shadow, a €110,000 research hand, publishes
- * both touch and price.
+ * visible at a glance. The ORCA Base has no tactile sensor and therefore
+ * no threshold to rank. The Touch and Shadow have measured thresholds and prices.
  *
  * Unitree's $29,900 is the price of the whole H2 robot, not of a hand. Its
  * card shows the hand price as not disclosed with the whole-robot figure
@@ -188,7 +188,7 @@ export function HandComparison({ className }: { className?: string }) {
       data-testid="hand-comparison"
       className={className}
       kicker="Dexterous hands"
-      heading="Only Shadow publishes both touch sensitivity and price"
+      heading="Two hands list both a price and a touch threshold"
       controls={hydrated && (
         <PresetGroup<HandSortKey>
           label="Sort by"
@@ -268,7 +268,7 @@ export function HandComparison({ className }: { className?: string }) {
           </div>
         </FigureStage>
       }
-      caption="Shadow drives 20 motions across 24 joints. Unitree lists 16 active motions out of 20. The active-motion sort uses the two explicit counts."
+      caption="Shadow drives 20 motions across 24 joints. Both ORCA configurations drive 17. Only the Touch adds fingertip force sensors. Unitree lists 16 active motions out of 20."
       method={
         <>
           <p>
@@ -276,12 +276,14 @@ export function HandComparison({ className }: { className?: string }) {
             The active-motion sort leaves those entries at the end in either direction.
             Touch thresholds come from separate tests. Figure describes the weight of three grams,
             about 29 millinewtons. Shadow gives a range starting at 0.2 newtons.
-            Unitree&apos;s $29,900 buys the base H2 robot. Hand prices have their own sort.
+            ORCA specifies a minimum of 0.1 newtons for the Touch. The Base has no fingertip
+            sensors and stays below hands with a measured threshold in either sort direction.
+            ORCA lists starting prices. Unitree&apos;s $29,900 buys the base H2 robot. Hand prices have their own sort.
           </p>
           <TableScroll labelledBy={captionId} className="pt-1">
             <table className="w-full min-w-[560px] border-collapse text-left font-sans text-sm text-text">
               <caption id={captionId} className="text-left text-text-dim">
-                Five dexterous hands with their degrees of freedom, tactile threshold, cost,
+                Hand configurations with their degrees of freedom, tactile threshold, cost,
                 actuation, training bet and sources, in the order the cards show.
               </caption>
               <thead>

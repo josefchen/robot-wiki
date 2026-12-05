@@ -2,7 +2,7 @@
  * Robot makers' own 3D model files: one row per maker, licence and
  * repository, for the Robots in 3D page.
  *
- * Every row was opened on MAKER_MODEL_SOURCES_AS_OF: the repository at the
+ * Every row was opened on its own checked date: the repository at the
  * pinned commit (file tree and committer date) and the licence text at that
  * commit, read raw. none-found rows cite the maker's own GitHub account or
  * site as read that day; they record that nothing was found, not that
@@ -20,11 +20,51 @@ export type {
   ModelFormat,
 } from './schemas/maker-model-source.ts';
 
-export const MAKER_MODEL_SOURCES_AS_OF = '2026-11-15';
+export const MAKER_MODEL_SOURCES_AS_OF = '2026-12-05';
 
-const CHECKED = MAKER_MODEL_SOURCES_AS_OF;
+const CHECKED = '2026-11-15';
 
 export const MAKER_MODEL_SOURCES: MakerModelSource[] = [
+  {
+    id: 'orca-hardware',
+    maker: 'ORCA Dexterity',
+    robots: ['ORCA Hand v1', 'ORCA Hand v2'],
+    status: 'official',
+    repository: 'https://github.com/orcahand/orcahand_hardware',
+    commit: { hash: '0ce26465a4f67c8ab3391cf157853ac24b1fb9c1', date: '2026-10-26' },
+    formats: ['STEP'],
+    licence: {
+      name: 'CC BY 4.0',
+      url: 'https://github.com/orcahand/orcahand_hardware/blob/0ce26465a4f67c8ab3391cf157853ac24b1fb9c1/LICENSE',
+    },
+    checked: '2026-12-05',
+    sources: [{
+      url: 'https://github.com/orcahand/orcahand_hardware/tree/0ce26465a4f67c8ab3391cf157853ac24b1fb9c1/orca_v2',
+      title: 'ORCA v2 mechanical files and electronics',
+      kind: 'primary',
+    }],
+    note: 'The mechanical files cover the printable parts of the hand, while the Touch fingertip sensing modules are proprietary.',
+  },
+  {
+    id: 'orca-description',
+    maker: 'ORCA Dexterity',
+    robots: ['ORCA Hand v1', 'ORCA Hand v2'],
+    status: 'official',
+    repository: 'https://github.com/orcahand/orcahand_description',
+    commit: { hash: '78580a550c30cf03e3d984380227eeeca4d06b26', date: '2026-11-12' },
+    formats: ['URDF', 'MJCF'],
+    licence: {
+      name: 'MIT',
+      url: 'https://github.com/orcahand/orcahand_description/blob/78580a550c30cf03e3d984380227eeeca4d06b26/LICENSE',
+    },
+    checked: '2026-12-05',
+    sources: [{
+      url: 'https://github.com/orcahand/orcahand_description/tree/78580a550c30cf03e3d984380227eeeca4d06b26/v2/models',
+      title: 'ORCA v2 left and right hand simulation descriptions',
+      kind: 'primary',
+    }],
+    note: 'The MIT files describe joint motion and geometry in simulation.',
+  },
   {
     id: 'unitree-ros',
     maker: 'Unitree Robotics',

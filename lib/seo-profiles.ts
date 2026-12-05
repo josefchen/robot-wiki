@@ -624,6 +624,12 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
       'The robot learning stack as seven contracts: calibration, episode capture, dataset schema, training, sim and real evaluation, and ROS 2 serving.',
     queries: ['robot learning pipeline', 'MLOps for robotics'],
   },
+  '/data-hardware/open-source-robotics/': {
+    title: 'Open-Source Robotics Projects, Hardware and Models',
+    headTerm: 'open-source robotics projects',
+    description: 'Find open-source robotics projects by what you can reproduce. Compare ORCA hand files, RoboJEV models and simulator tests, LeRobot training tools and robot datasets.',
+    queries: ['open-source robotics projects', 'ORCA open source robot hand', 'robo-jev and RoboJEV', 'open robot hardware and policy weights'],
+  },
   '/data-hardware/research-arms-compared/': {
     title: 'Robotic Arms for Research: SO-101 to Franka FR3',
     headTerm: 'robotic arms for research',

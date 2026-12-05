@@ -5,8 +5,10 @@ domain: manipulation
 slug: hierarchical
 order: 8
 status: published
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-05"
 citations:
+  - steerix-robo-jev-2026
+  - robojev-gate-evaluation-2026
   - saycan-2022
   - code-as-policies-2022
   - moka-2024
@@ -149,6 +151,8 @@ Gemini Robotics 1.5 introduced an ER 1.5 model that serves as an orchestrator <C
 NVIDIA's GR00T 2 uses a reasoning agent to direct GR00T's world action model, calling it as a tool, and repairs dropped parts with code skills. In this setup, a YAM robot arm completed 97 or 98 of 100 assemblies of each of three toys, compared to 71 to 84 when using GR00T's policy directly <Cite id="gr00t-2-2026" />.
 
 Robo-COP uses an orchestrator to fine-tune the VLA during deployment, only accepting policy updates if the updated VLA performs better on the skills that Robo-COP targets, increasing success on three real-world tasks from 38.3% to 50.0% <Cite id="robo-cop-2026" />.
+
+Steerix’s robo-jev answers typed questions about the robot’s state. The executor turns the decisions into motion. A separate RoboJEV experiment used TypeSafe Jev and a simulated arm. The model and a rule controller each finished ten peg insertions in ten attempts. With an obstacle gate the two controllers finished five and eight trials respectively. A well-aligned object can still leave an arm link in the gate’s path <Cite id="steerix-robo-jev-2026" /> <Cite id="robojev-gate-evaluation-2026" />. [Compare the code, weights and trials](/data-hardware/open-source-robotics/#which-robojev-result-belongs-to-which-project)
 
 ## Neither design has won
 

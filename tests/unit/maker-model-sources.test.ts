@@ -197,14 +197,14 @@ describe('maker model sources: counts', () => {
   it('counts every status from the rows', () => {
     const counts = countsByStatus(rows);
     expect(counts).toEqual({
-      official: 21,
+      official: 23,
       restricted: 4,
       'no-licence': 2,
       'none-found': 7,
     });
     const total = Object.values(counts).reduce((a, b) => a + b, 0);
     expect(total).toBe(rows.length);
-    expect(total).toBe(34);
+    expect(total).toBe(36);
   });
 
   it('groups rows by status in data order', () => {
@@ -235,7 +235,7 @@ describe('maker model sources: counts', () => {
   it('reports zero for a status with no rows', () => {
     const official = rowsByStatus(rows, 'official');
     expect(countsByStatus(official)).toEqual({
-      official: 21,
+      official: 23,
       restricted: 0,
       'no-licence': 0,
       'none-found': 0,

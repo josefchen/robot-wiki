@@ -7,6 +7,67 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'orca-platform-2026',
+    title: 'ORCA: A Platform for Open-Source Dexterity Research',
+    authors: ['Francesco Capuano', 'Maximilian Eberlein', 'Fabrice Bourquin', 'Clemens Claudio Christoph'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2606.14561',
+    url: 'https://arxiv.org/abs/2606.14561', type: 'paper',
+  },
+  {
+    id: 'orca-v2-models',
+    title: 'ORCA Dexterity', authors: ['ORCA Dexterity'], year: 'n.d.', accessedOn: '2026-12-05',
+    venue: 'Hand configurations and starting prices',
+    url: 'https://www.orcahand.com/models', type: 'docs',
+  },
+  {
+    id: 'orca-v21-base-sheet',
+    title: 'orcahand v2.1 base', authors: ['ORCA Dexterity'], year: 'n.d.', accessedOn: '2026-12-05',
+    venue: 'Product datasheet',
+    url: 'https://www.orcahand.com/docs/orcahand-v2.1-base-datasheet.pdf', type: 'docs',
+  },
+  {
+    id: 'orca-v21-touch-sheet',
+    title: 'orcahand v2.1 touch', authors: ['ORCA Dexterity'], year: 'n.d.', accessedOn: '2026-12-05',
+    venue: 'Product datasheet, tactile sensing on page 2',
+    url: 'https://www.orcahand.com/docs/orcahand-v2.1-touch-datasheet.pdf', type: 'docs',
+  },
+  {
+    id: 'orca-hardware-files-2026',
+    title: 'orcahand_hardware README', authors: ['ORCA Dexterity'], year: 2026,
+    venue: 'Hardware design files, revision 0ce2646',
+    url: 'https://github.com/orcahand/orcahand_hardware/blob/0ce26465a4f67c8ab3391cf157853ac24b1fb9c1/README.md', type: 'docs',
+  },
+  {
+    id: 'steerix-robo-jev-2026',
+    title: 'robo-jev README', authors: ['Steerix Robotics'], year: 2026,
+    venue: 'Software and benchmark, revision 9a41aec',
+    url: 'https://github.com/STEERIX-home/robo-jev/blob/9a41aecff2253eadeab6b853b13436303713c7e4/README.md', type: 'docs',
+  },
+  {
+    id: 'steerix-robo-jev-weights-2026',
+    title: 'robo-jev 2B — v0.12', authors: ['Steerix Robotics'], year: 2026,
+    venue: 'Hugging Face model card, revision 3b38885',
+    url: 'https://huggingface.co/Steerix-org/robo-jev-2b/blob/3b3888583e819fcd58350ec8ccd353c53814855b/README.md', type: 'docs',
+  },
+  {
+    id: 'robojev-gate-evaluation-2026',
+    title: 'Challenge Evaluation', authors: ['lykycy123'], year: 2026,
+    venue: 'RoboJEV simulator evaluation, revision 2c920c2',
+    url: 'https://github.com/lykycy123/RoboJEV/blob/2c920c29e5e76cc57908b3c05907d7c5d91565c1/docs/challenge-evaluation.md', type: 'docs',
+  },
+  {
+    id: 'robojev-symbolic-kitchen-2026',
+    title: 'RoboJev: Confidence-Gated Structured Decision Making for Long-Horizon Embodied Agents',
+    authors: ['Guobao Tegong'], year: 2026, venue: 'Author’s project and implementation',
+    url: 'https://robojev.github.io/', type: 'docs',
+  },
+  {
+    id: 'aero-hand-licences-2026',
+    title: 'Aero Hand Open — Licensing Guide', authors: ['Chestnut Robotics'], year: 2026,
+    venue: 'Hardware and software licences, revision 7bb2f23',
+    url: 'https://github.com/Chestnut-Robotics/aero-hand-open/blob/7bb2f23485a7d440960c21046da642de132b7745/LICENSE.md', type: 'docs',
+  },
+  {
     id: 'applied-impact-otir-2026',
     title: 'Applied Impact Robotics Raises $5 Million to Tackle One of Oil and Gas Inspection’s Toughest Challenges',
     authors: ['Applied Impact Robotics'], year: 2026, venue: 'Company announcement, 1 December',
