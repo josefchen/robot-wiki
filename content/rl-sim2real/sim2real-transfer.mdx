@@ -7,6 +7,7 @@ order: 4
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - splatslopes-2026
   - proxy2policy-2026
   - rivian-third-dimension-2026
   - apple-picking-twin-2026
@@ -165,6 +166,14 @@ NVIDIA's Newton 1.0 simulator renders meshes and Gaussian splats from one camera
 In RoboSimStudio, both humans and coding agents can modify the solver, contact model and physical parameters of simulators. Agents were able to recreate a two-armed sponge-wiping task in simulation from a smartphone video in about an hour, and a policy improved there completed the wipe on the real robot <Cite id="robosimstudio-2026" />.
 
 <ScannedTwinCheck className="my-6" />
+
+### Did the humanoid stay on its feet?
+
+SplatSlopes rebuilt outdoor paths from camera recordings. The researchers used the colour reconstruction for appearance and a separate mesh for contact. They labelled ground materials such as grass and pavement and assigned them friction coefficients. The recorded colour tells the simulator what a surface looks like. Assigning friction also tells it how easily a simulated foot can slip <Cite id="splatslopes-2026" />.
+
+At a commanded speed of 1 metre per second, the original walking policy passed 67.2% of simulated trials on the reconstructed Physics site. After practice there with colour and depth, it passed 92.5%. Each condition had 400 simulated attempts. Success meant reaching within 2 metres of the goal and remaining upright for another four seconds under a stop command. [Simulated trials by site and speed](https://arxiv.org/pdf/2612.03074v1#page=15)
+
+On a physical Unitree G1, the team compared the original policy and a policy adapted on Physics. They used the same starting points and the same speed command at two outdoor sites. The authors describe fewer falls with the adapted policy and show examples. They give no tally of physical attempts or falls. A paired count at each site would let a reader compare the improvement outdoors with the one in the reconstructed scene. [Hardware comparison](https://arxiv.org/pdf/2612.03074v1#page=9)
 
 ### Testing a reconstructed drawer
 

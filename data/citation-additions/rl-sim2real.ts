@@ -7,6 +7,12 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'splatslopes-2026',
+    title: 'SplatSlopes: A Real2Sim2Real RGB-D Test-Time Training Framework for Humanoid Locomotion on Challenging Terrain',
+    authors: ['Aneesh Chavan', 'Claudia Castagna', 'Rohan Chandra'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.03074', url: 'https://arxiv.org/abs/2612.03074', type: 'paper',
+  },
+  {
     id: 'reset-one-world-2026',
     title: 'RESET: One Demonstration, One Verified World, Self-Improved Skills Across Embodiments',
     authors: ['Zheng Sun', 'Zhuo Li', 'Zhihao Li', 'Hengyi Sim', 'Ge Wang', 'Ziyue Zhu', 'Mingkai Jia', 'Fei Chen'],
