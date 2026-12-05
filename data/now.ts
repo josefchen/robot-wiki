@@ -618,6 +618,19 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 
 export const DEVELOPMENTS: readonly Development[] = [
   {
+    id: 'isaaclab-tilted-heading',
+    date: '2026-12-05',
+    area: 'models',
+    what: 'Isaac Lab Mimic corrected the heading used to steer and place obstacles when a simulated body tilts.',
+    means: 'A robot facing south still faces south after rolling onto its side. The old calculation turned its map arrow by about 21 degrees',
+    doesNotMean: 'The test checks the geometry of a known pose. Measuring the effect on a training set would require replaying its scenes',
+    sourceUrl: 'https://github.com/isaac-sim/IsaacLab/commit/6601e9dad387c76709bbc4a79f5ecc4161dc8b98',
+    sourceTitle: 'Isaac Lab Mimic, tilted heading correction and navigation test (5 Dec 2026)',
+    sourceType: 'primary',
+    wording: "used the rotation vector's z component as heading",
+    reading: { href: '/classical/kinematics/#which-way-does-a-tilted-robot-face', label: 'Compare an upright and a tilted robot on the map' },
+  },
+  {
     id: 'mujoco-tendon-inertia-warning',
     date: '2026-12-05',
     area: 'models',

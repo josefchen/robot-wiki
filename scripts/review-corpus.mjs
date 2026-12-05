@@ -137,7 +137,7 @@ for (const entry of publishedModules()) {
             if (!cite) throw new Error(file + ' refers to missing citation ' + id);
             const key = sourceKey(cite);
             const passages = passagesBySource.get(key) ?? [];
-            passages.push({ at, route, section });
+            passages.push({ at, route, section, text });
             passagesBySource.set(key, passages);
           }
         }
@@ -202,6 +202,7 @@ const words = text => text.toLocaleLowerCase('en').match(/[\p{L}\p{N}]+(?:[.’'
 // Scan the actual cells, including datasets loaded from TSX and tables inside method disclosures.
 // Keep this inventory separate from source paragraphs so a rendered MDX table does not count as a second author.
 const tableLocations = new Map();
+const tableRowsBySource = new Map();
 const renderedTables = { status: 'export unavailable', tables: 0, rows: 0, cells: 0, routes: [], longSentences: [], repeatedCells: [] };
 function reviewTables(doc, route) {
   const tables = [...doc.querySelectorAll('main table')];
@@ -219,6 +220,9 @@ function reviewTables(doc, route) {
     for (const body of table.tBodies) {
       for (const [rowIndex, row] of [...body.rows].entries()) {
         renderedTables.rows++;
+        const claimCells = [];
+        const sourceIds = new Set([...row.querySelectorAll('[data-cite-id], [data-method-source-id]')].map(link =>
+          link.getAttribute('data-cite-id') || link.getAttribute('data-method-source-id')));
         for (const [colIndex, cell] of [...row.cells].entries()) {
           renderedTables.cells++;
           const copy = cell.cloneNode(true);
@@ -229,6 +233,10 @@ function reviewTables(doc, route) {
             el.append('\u001e');
           });
           const at = { route, table: name, index: index + 1, row: rowIndex + 1, column: headers?.[colIndex]?.textContent.trim() || colIndex + 1 };
+          if (sourceIds.size && !/^sources?$/i.test(at.column)) {
+            const claim = copy.textContent.replace(/[\s\u001e]+/g, ' ').trim();
+            if (claim) claimCells.push(claim);
+          }
           for (const part of copy.textContent.split('\u001e')) {
             const text = part.replace(/\s+/g, ' ').trim();
             const tokens = words(text);
@@ -244,6 +252,14 @@ function reviewTables(doc, route) {
               if (length >= 45) renderedTables.longSentences.push({ ...at, words: length, sentence });
             }
           }
+        }
+        for (const id of sourceIds) {
+          const cite = citations.get(id);
+          if (!cite || !claimCells.length) continue;
+          const key = sourceKey(cite);
+          const group = tableRowsBySource.get(key) ?? { url: cite.url, rows: [] };
+          group.rows.push({ route, table: name, index: index + 1, row: rowIndex + 1, cells: claimCells });
+          tableRowsBySource.set(key, group);
         }
       }
     }
@@ -352,6 +368,23 @@ for (const [index, [key, current]] of sentenceRows.entries()) {
 }
 
 const sharedEvidence = [];
+// Put a source's actual table rows beside its prose. A comparison card can lag a paper
+// even when none of the sentences repeat. These groups are reading assignments.
+const tableEvidenceGroups = [...tableRowsBySource.entries()].flatMap(([source, group]) => {
+  const passages = passagesBySource.get(source) ?? [];
+  if (!passages.length && group.rows.length < 2) return [];
+  return [{ source, url: group.url, rows: group.rows, passages }];
+}).sort((a, b) => a.source.localeCompare(b.source));
+const laneCount = Math.min(7, tableEvidenceGroups.length);
+const tableEvidenceReview = {
+  groups: tableEvidenceGroups,
+  weekly: Array.from({ length: laneCount }, (_, lane) => {
+    const start = Math.floor(lane * tableEvidenceGroups.length / laneCount);
+    const end = Math.floor((lane + 1) * tableEvidenceGroups.length / laneCount);
+    const size = end - start;
+    return tableEvidenceGroups[start + ((week % size) + size) % size].source;
+  }),
+};
 for (const [i, left] of articles.entries()) {
   for (const right of articles.slice(i + 1)) {
     const shared = [...left.sources].filter(s => right.sources.has(s));
@@ -461,7 +494,7 @@ const report = {
     developments: DEVELOPMENTS.length, trajectories: TRAJECTORIES.length, deliveryGaps: DELIVERY_GAPS.length,
     figureCaptions: figures.length, blocks: blocks.length },
   linkedReviewDates: reviewDatedReadings(articles, DEVELOPMENTS),
-  questionCopy, newsRowReview, renderedFigures, renderedTables, sourceLists, longSentences: dense.sort((a, b) => b.words - a.words),
+  questionCopy, newsRowReview, renderedFigures, renderedTables, tableEvidenceReview, sourceLists, longSentences: dense.sort((a, b) => b.words - a.words),
   repeatedSentences: repeats, repeatedCitationGroups, sharedPassages: overlaps, sharedEvidence, reviewQueue,
   liveChecks: values.live ? await checkTrialCounts() : [],
   sourceUpdates: values.live ? await checkSourceUpdates([...articles, newsSources], projects, previousUpdates(), now.toISOString(), sampledIds) : null,
@@ -480,6 +513,7 @@ if (values['out-dir']) {
   console.log(path);
   console.log(report.coverage, 'Reference lists:', sourceLists.length, 'Repeated sentences:', repeats.length);
   console.log('News rows to read together:', newsRowReview.recent.length, 'from the last seven days and', newsArchiveRotation.length, 'rotating archive entries');
+  console.log('Sources shared by table rows or prose:', tableEvidenceGroups.length, 'with', tableEvidenceReview.weekly.length, 'selected for the week');
   console.log('Groups of four or more previously cited sources:', repeatedCitationGroups.length);
   if (renderedFigures.status === 'checked') {
     for (const problem of renderedFigures.registry.differences) console.log('Chart description:', problem.component, problem.message);

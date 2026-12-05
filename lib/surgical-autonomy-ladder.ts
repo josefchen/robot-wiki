@@ -27,6 +27,9 @@ import { AUTONOMY_LEVELS, SURGICAL_SYSTEM_ROWS } from './surgical-systems.ts';
 
 export type Evidence = 'authorized' | 'research';
 
+export const SURGICAL_AUTONOMY_DESCRIPTION =
+  'Yang’s scale of surgical autonomy runs from level 0 to level 5. Surgeons move the instruments on the authorized platforms at level 0. At level 1, Maestro can follow an instrument with its camera on request. Yang places the 2016 STAR study in live pigs at level 2. In the 2022 pig study, the operator chose among plans the robot proposed. This guide places it at level 3. SRT-H’s authors claim level 4 for clipping and cutting on eight excised pig gallbladders. Level 5 is empty in this comparison.';
+
 export interface LadderEntry {
   id: string;
   level: 0 | 1 | 2 | 3 | 4 | 5;
@@ -98,7 +101,7 @@ export const LADDER_ENTRIES: readonly LadderEntry[] = [
     label: 'SRT-H, 2025, on excised gallbladders',
     systems: 'SRT-H',
     evidence: 'research',
-    evidenceText: 'research, ex vivo, eight gallbladders',
+    evidenceText: 'clipping and cutting phase on eight excised pig gallbladders',
     placedBy: 'its authors',
     citationIds: ['srt-h-2025'],
   },

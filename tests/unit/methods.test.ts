@@ -82,7 +82,7 @@ describe('METHODS data', () => {
     expect(oft?.weightsNote).toMatch(/license terms were not inspected/);
   });
 
-  it('keeps Helix 02 horizon null and Skild fully undisclosed', () => {
+  it('keeps the Helix 02 horizon unknown and shows the input Skild reported for S1', () => {
     const helix = METHODS.find((m) => m.id === 'helix-02');
     expect(helix?.actionHorizon.planned).toBeNull();
     expect(helix?.actionHorizon.executed).toBeNull();
@@ -92,12 +92,12 @@ describe('METHODS data', () => {
     expect(skild?.actionRepresentation).toBeNull();
     expect(skild?.controlFrequencyHz).toBeNull();
     expect(skild?.backbone).toBeNull();
-    expect(skild?.conditioning).toEqual([]);
+    expect(skild?.conditioning).toEqual(['one demonstration video']);
     expect(skild?.crossEmbodiment).toBeNull();
     expect(skild?.hierarchy).toBeNull();
     expect(skild?.openWeights).toBeNull();
-    expect(skild?.weightsNote).toMatch(/January 14|Series C/);
-    expect(skild?.actionRepresentationNote).toMatch(/teleoperation data/);
+    expect(skild?.weightsNote).toMatch(/no checkpoint download/);
+    expect(skild?.sources).toContain('skild-s1-2026');
   });
 
   it('excludes unverified control rates rather than stating them as fact', () => {

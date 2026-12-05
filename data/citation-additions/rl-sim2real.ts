@@ -7,6 +7,11 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'mujoco-primal-noslip-2026', title: 'Add opt-in primal NoSlip for Newton and CG',
+    authors: ['Yuval Tassa'], year: 2026, venue: 'MuJoCo development changelog',
+    url: 'https://github.com/google-deepmind/mujoco/commit/c571a981a6549447924cde0926f028b065726a44', type: 'docs',
+  },
+  {
     id: 'visir-parkour-2026',
     title: 'ViSiR-Parkour: Visual Sim-to-Real Locomotion for Scalable and Generalizable Legged Robot In-the-Wild Parkour',
     authors: ['Haitong Wang', 'Souren Pashangpour', 'Matthew Lisondra', 'Yaseen Rehman', 'Goldie Nejat'],

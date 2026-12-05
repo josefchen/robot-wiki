@@ -535,7 +535,7 @@ export function GeneralistReleaseTimeline({
           />
         </>
       }
-      source="Publisher announcements, model cards and release notes checked 4 December 2026."
+      source="Each record links the publisher’s report. A separate checkpoint link appears when trained weights are available."
     />
   );
 }

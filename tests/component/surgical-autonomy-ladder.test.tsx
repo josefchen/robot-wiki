@@ -53,15 +53,14 @@ describe('SurgicalAutonomyLadder', () => {
     expect(kicker).toBe('Six levels of surgical autonomy');
     expect(heading).toBe('These authorized systems reach level 1 in surgical autonomy');
     expect(caption).toBe(
-      'The authorized systems shown reach level 1, while the research examples at higher levels used animals or tissue removed from a body.',
+      'SRT-H’s authors place their clipping and cutting experiment at level 4. They tested eight pig gallbladders outside the body.',
     );
     expect(words(kicker)).toBeLessThanOrEqual(6);
     expect(words(heading)).toBeLessThanOrEqual(10);
     expect(words(caption)).toBeLessThanOrEqual(25);
-    const comparison = screen.getByText("Authorized platforms here reach level 1; SRT-H's authors claim level 4");
+    const comparison = screen.getByText(/At level 3 the robot proposes plans/);
     expect(comparison.closest('details')).toBeNull();
-    expect(comparison.parentElement).toHaveTextContent('Six levels, numbered 0 to 5.');
-    expect(comparison.parentElement).toHaveTextContent('for research on tissue outside a body.');
+    expect(comparison.parentElement).toHaveTextContent('At level 2 a person starts the robot’s task.');
     expect(screen.getByText(/US Food and Drug Administration \(FDA\)/).closest('details')).toBeNull();
     // One keyboard activation of the method fold reveals the complete table.
     expect(container.querySelector('details[data-figure-fold="method"]')).not.toHaveAttribute('open');
@@ -89,8 +88,9 @@ describe('SurgicalAutonomyLadder', () => {
     renderFigure();
     const stage = screen.getByRole('img', { name: /Surgical systems and studies placed on six levels/ });
     const described = document.getElementById(stage.getAttribute('aria-describedby') ?? '');
-    expect(described).toHaveTextContent("SRT-H's 2025 clipping-and-cutting experiments on excised gallbladders at level 4");
-    expect(described).toHaveTextContent('No system in this comparison is at level 5.');
+    expect(described).toHaveTextContent('the operator chose among plans the robot proposed. This guide places it at level 3.');
+    expect(described).toHaveTextContent('SRT-H’s authors claim level 4 for clipping and cutting on eight excised pig gallbladders.');
+    expect(described).toHaveTextContent('Level 5 is empty in this comparison.');
     expect((stage.getAttribute('aria-label') ?? '').length).toBeLessThan(described?.textContent?.length ?? 0);
     const links = [...screen.getByTestId('surgical-autonomy-ladder-source').querySelectorAll('a')].map((a) =>
       a.getAttribute('href'),

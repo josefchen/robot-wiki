@@ -31,6 +31,8 @@ import { ACT_CHUNK_DESCRIPTION } from './chunk-size.ts';
 import { EXPO_DESCRIPTION } from './expo-ft-results.ts';
 import { SAFETY_RULES_DESCRIPTION } from './safety-rules-timeline.ts';
 import { DATA_PRICE_LADDER_DESCRIPTION } from './data-price-ladder.ts';
+import { SURGICAL_AUTONOMY_DESCRIPTION } from './surgical-autonomy-ladder.ts';
+import { GENERALIST_RELEASES } from './generalist-policies.ts';
 import type { ChartDescriptionEntry } from './chart-description-rules.ts';
 import { trajectoryDescription } from './now-page.ts';
 
@@ -373,7 +375,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/surgical-autonomy-ladder.tsx',
     route: '/adjacent/surgical/',
     quantityNames: ['level', 'surgical autonomy'],
-    text: "Yang and colleagues' six levels of surgical autonomy, with the systems this article covers placed on them. The teleoperated platforms the FDA has authorized, from Intuitive, CMR, Medtronic and J&J, sit at level 0, and Moon Surgical's Maestro with ScoPilot at level 1. Research demonstrations sit higher: STAR suturing live pigs in 2016 at level 2, Yang's own example; Saeidi and colleagues' 2022 laparoscopic anastomosis in live pigs at level 3, because the operator picks among plans the robot generates; and SRT-H's 2025 clipping-and-cutting experiments on excised gallbladders at level 4, as its authors place it. No system in this comparison is at level 5.",
+    text: SURGICAL_AUTONOMY_DESCRIPTION,
   },
   {
     component: 'DroneChampionsTimeline',
@@ -597,7 +599,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/generalist-release-timeline.tsx',
     route: '/manipulation/generalist-policies/',
     quantityNames: ['records', 'month', 'checkpoint'],
-    text: "18 of 18 records are shown by source month. Currently selected is Helix from Figure. Its checkpoint is unverified. The source format is lab blog, vendor-reported.",
+    text: `${GENERALIST_RELEASES.length} of ${GENERALIST_RELEASES.length} records are shown by source month. Currently selected is Helix from Figure. Its checkpoint is unverified. The source format is lab blog, vendor-reported.`,
   },
   {
     component: 'JepaPlanning',

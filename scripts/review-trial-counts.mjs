@@ -4,7 +4,7 @@ import matter from 'gray-matter';
 import { JSDOM } from 'jsdom';
 import { CITATIONS } from '../data/citations.ts';
 import { checkActChunks, checkAlarmClock, checkAnyH, checkCleo, checkImpactReference, checkSmolPretraining, checkSudoPicks } from './review-action-evidence.mjs';
-import { checkFrontierStops, checkLightNav, checkParkourCourses } from './review-navigation-evidence.mjs';
+import { checkFrontierStops, checkLightNav, checkParkourCourses, checkTiltedHeading } from './review-navigation-evidence.mjs';
 import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkGripWorld, checkPlannerWait } from './review-world-models.mjs';
 import { checkInjuryExposure, checkIntendedSupports, checkTactileTrials } from './review-transfer-evidence.mjs';
@@ -238,6 +238,7 @@ async function trackerMeans(body) {
 
 export async function checkTrialCounts() {
   const checks = [
+    ['content/classical/kinematics.mdx', body => checkTiltedHeading(body, readPublic)],
     ['content/adjacent/autonomous-vehicles.mdx', body => checkInjuryExposure(body, readPublic)],
     ['content/world-models/generative-sim.mdx', body => checkIntendedSupports(body, readPublic)],
     ['content/frontier/dexterity.mdx', body => checkTactileTrials(body, readPublic)],

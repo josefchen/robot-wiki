@@ -106,8 +106,10 @@ Later <Term id="cross-embodiment">cross-embodiment</Term> pools are larger:
 | Pool | Size | Source |
 | --- | --- | --- |
 | ARIO | About 3 million episodes | <Cite id="ario-2024" /> |
-| CrossFormer | 900,000 trajectories from 20 embodiments, quadcopters among them | <Cite id="crossformer-2024" /> |
+| CrossFormer | 900,000 training trajectories. The Tello quadcopter appears in a [held-out flight test](/manipulation/cross-embodiment/#what-transferred-from-a-ground-robot-to-a-quadcopter). | <Cite id="crossformer-2024" /> |
 | OXE-AugE | Over 4.4 million trajectories, adding nine robot types | <Cite id="oxe-auge-2025" /> |
+
+CrossFormer’s paper gives 20 training embodiments in its methods. The authors’ project page gives 30. Both give the same trajectory count. The flight protocol explicitly excludes quadcopter data from training. [Conference paper](https://proceedings.mlr.press/v270/doshi25a.html) · [Authors’ project page](https://crossformer-model.github.io/)
 
 Federation costs consistency: datasets in OXE use different action spaces, control frequencies, camera setups and licenses, and four robot types make up more than 85% of OXE's real data <Cite id="oxe-auge-2025" />. Moritz Reuss's ICLR 2026 review of VLA papers describes OXE data as mostly low-quality <Cite id="oxe-quality-critique-2026" />. The weighting scheme in Re-Mix outperforms sampling in proportion to dataset size by 38% and RT-X's hand-picked weighting by 32% <Cite id="remix-2024" />.
 

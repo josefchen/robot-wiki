@@ -20,6 +20,7 @@ describe('GENERALIST_RELEASES registry', () => {
       'Helix 02',
       'Praxis-1',
       'Skild Brain',
+      'Skild S1',
       'GR00T N1.7',
       'AgiBot GO-2',
       'Gemini Robotics 2',
@@ -48,7 +49,7 @@ describe('GENERALIST_RELEASES registry', () => {
     expect(open.every((r) => r.openWeights === true)).toBe(true);
     expect(unavailable.every((r) => r.openWeights === false)).toBe(true);
     expect(unknown.map((r) => r.id).sort()).toEqual([
-      'agibot-go2', 'gemini-robotics-1', 'gen-1', 'helix', 'helix-02', 'pi06-context', 'pi07-context', 'skild-brain',
+      'agibot-go2', 'gemini-robotics-1', 'gen-1', 'helix', 'helix-02', 'pi06-context', 'pi07-context', 'skild-brain', 'skild-s1',
     ]);
     expect(unknown.every((r) => r.openWeights === null && Boolean(r.weightsNote))).toBe(true);
     expect(new Set([...open, ...unavailable, ...unknown].map((r) => r.id)).size).toBe(GENERALIST_RELEASES.length);

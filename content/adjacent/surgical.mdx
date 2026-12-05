@@ -5,7 +5,7 @@ domain: adjacent
 slug: surgical
 order: 3
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-05"
 citations:
   - yang-autonomy-2017
   - star-suturing-2016
@@ -112,17 +112,19 @@ Also: Michigan adoption <Cite id="sheetz-adoption-2020" />, Hugo's first US case
 
 ## Reliability is the bar
 
-A policy with a per-step success rate of 95 percent will complete 30 steps 21.5 percent of the time ([reliability gap](/frontier/reliability-gap/)). Reports submitted to the FDA between 2000 and 2013 for robotic surgery systems identified 8,061 malfunctions, 1,391 injuries and 144 deaths <Cite id="alemzadeh-adverse-events-2016" />. In the ROLARR trial, which studied 471 patients undergoing surgery for rectal cancer, there was no significant reduction in conversion to open surgery with robotic assistance (8.1 versus 12.2 percent) <Cite id="rolarr-2017" />.
+Suppose that after each successful step the next has a 95 percent chance of success. The chance of finishing all 30 is then about 21.5 percent. [Calculate the effect of one more step](/frontier/reliability-gap/). Reports submitted to the FDA between 2000 and 2013 for robotic surgery systems identified 8,061 malfunctions, 1,391 injuries and 144 deaths <Cite id="alemzadeh-adverse-events-2016" />. In the ROLARR trial, which studied 471 patients undergoing surgery for rectal cancer, there was no significant reduction in conversion to open surgery with robotic assistance (8.1 versus 12.2 percent) <Cite id="rolarr-2017" />.
 
-## Autonomy works only in animals and on the bench
+<span id="autonomy-works-only-in-animals-and-on-the-bench" />
 
-Research robots have been shown to perform full surgical tasks without human assistance on excised tissue, phantoms, gel or animals, although often with human supervision. SRT-H is an example of [hierarchical policies](/manipulation/hierarchical/), where a high-level policy outputs a language-based plan and guides a low-level policy over long time horizons including error recovery <Cite id="srt-h-2025" />.
+## Who chose the next surgical action?
+
+In a 2022 study, the robot proposed plans and the operator chose one. In the SRT-H experiment, a learned planner issued instructions to the arm and could correct its own errors. The team tested one phase of gallbladder surgery on tissue outside the body <Cite id="saeidi-laparoscopic-2022" /> <Cite id="srt-h-2025" />. [How a planner guides a second policy](/manipulation/hierarchical/)
 
 | System | Setting | Result |
 | --- | --- | --- |
 | STAR (2016) | Supervised bowel anastomosis (joining two ends) in live pigs | Suture spacing and leak pressure matched or exceeded expert surgeons and robot-assisted technique <Cite id="star-suturing-2016" /> |
 | Saeidi et al. (2022) | Laparoscopic small-bowel anastomosis in pigs, one-week survival; operator picked among robot-made plans | Beat expert manual and robot-assisted technique on consistency and accuracy <Cite id="saeidi-laparoscopic-2022" /> |
-| SRT-H (2025) | Gallbladder removal, ex vivo | 8 of 8 unseen gallbladders with no human intervention <Cite id="srt-h-2025" /> |
+| SRT-H (2025) | Clipping and cutting phase on excised pig gallbladders | Completed the phase on 8 of 8 unseen specimens without human intervention <Cite id="srt-h-2025" /> |
 | UC San Diego humanoids (2026) | Gallbladder removal in live pigs, fully teleoperated | Worked, but needed several recalibrations and took much longer than dedicated systems <Cite id="liang-humanoid-surgery-2026" /><Cite id="ucsd-humanoid-surgery-2026" /> |
 | AGRO-SUVIDE (2026) | Coding agent retrying failed skills; debridement on the da Vinci Research Kit, 340 trials, one demonstration | 85 percent single-fragment success; 60 percent for three in a row, 95 percent with one intervention <Cite id="agro-suvide-2026" /> |
 | ThERMO (2026) | Thermal-camera speed control; virtual-tumor margin cuts, ex vivo pig tongues | Thermal injury 52 percent below 2 mm/s cutting; margin error 59 percent below clinician-derived 7 mm/s speed <Cite id="thermo-electrosurgery-2026" /> |

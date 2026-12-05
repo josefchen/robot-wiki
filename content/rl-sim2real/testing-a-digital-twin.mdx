@@ -7,6 +7,7 @@ order: 10
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - mujoco-primal-noslip-2026
   - openamrobot-rc1-2026
   - ftc-sim-bus-2026
   - reset-one-world-2026
@@ -95,6 +96,14 @@ A drawer provides a quick check. Give its handle the same pull in two simulator 
 What to measure depends on the contact. IndustReal evaluates physical assemblies and RebarSim tests insertion under geometric variation. A pose estimate that looks close can still leave a part outside the available clearance. For a rope or plush toy, log how its shape changes during contact. Work on soft-body digital twins compares simulated and physical executions on such tasks <Cite id="industreal-2023" /> <Cite id="rebarsim-2026" /> <Cite id="softbody-splat-eval-2025" />.
 
 RoboGSim shows what can disappear inside one success rate. In its ring-toss experiment, a policy trained on real robot data grasped the ring in every test on both systems. Placement was 30% in the simulator and 90% on the physical arm. Checking grasp alone would miss that gap <Cite id="robogsim-2024" />. [Grasp and placement in table 2](https://arxiv.org/html/2411.11839v2#S4.T2)
+
+### Why does a simulated arch creep?
+
+Suppose the stones in a simulated arch slide a little under their own weight. You could raise the friction coefficient, but first hold the stones and material settings fixed. Does changing how the simulator computes contact forces change the motion?
+
+MuJoCo’s maintainers tried this on their Roman arch. An optional method computes two forces together. One keeps the stones from passing through each other. The other resists sliding. They observed less creep and about **2.1 times the simulation speed**. Their house of cards ran about **1.2 times** as fast. The change landed on the development branch after version 4.1.0. The option starts switched off <Cite id="mujoco-primal-noslip-2026" />.
+
+Both observations come from simulated structures. To decide which calculation better predicts a real arch, measure how far a stone moves over the same time under the same load. Simulation speed alone cannot answer that question. [Example models and the solver trade-offs](https://github.com/google-deepmind/mujoco/blob/c571a981a6549447924cde0926f028b065726a44/doc/computation/index.rst#L1564-L1614)
 
 ### Who supplied the robot’s position?
 

@@ -403,14 +403,16 @@ function MethodCard({ method, highlighted }: { method: Method; highlighted: bool
   const anchor = entityAnchorId('method', method.id);
   const citationFor = useCitationLookup();
   const checkpoint = method.checkpoint && citationFor(method.checkpoint.source);
-  const facts: Array<[string, ReactNode]> = [
-    ['Output', STYLE_LABEL[outputStyle(method)]],
-    ['Plans ahead', plansAhead(method)],
-    ['Speed', speed(method)],
+  const facts: Array<[label: string, value: ReactNode, subject: string]> = [
+    ['Output', STYLE_LABEL[outputStyle(method)], 'output format'],
+    ['Plans ahead', plansAhead(method), 'number of planned moves'],
+    ['Speed', speed(method), 'command rate'],
     ['Download', checkpoint && method.checkpoint
       ? <a href={checkpoint.url} data-brand-control-id="control:link-focus" className={STAGE_LINK}>{method.checkpoint.label}</a>
-      : download(method)],
+      : download(method), 'checkpoint access'],
   ];
+  const disclosed = facts.filter(([, value]) => value !== NOT_DISCLOSED_TEXT);
+  const missing = facts.filter(([, value]) => value === NOT_DISCLOSED_TEXT).map(([, , subject]) => subject);
   return (
     <li
       id={anchor}
@@ -427,12 +429,24 @@ function MethodCard({ method, highlighted }: { method: Method; highlighted: bool
         <span className="text-text-dim">{method.year ?? NOT_DISCLOSED_TEXT}</span>
       </div>
       <dl className="m-0 mt-0.5 grid grid-cols-[auto_1fr] gap-x-2">
-        {facts.map(([term, value]) => (
+        {method.conditioning.length > 0 ? (
+          <div className="contents">
+            <dt className="text-text-dim">Inputs</dt>
+            <dd className="m-0 text-text">{methodConditioningText(method)}</dd>
+          </div>
+        ) : null}
+        {disclosed.map(([term, value]) => (
           <div key={term} className="contents">
             <dt className="text-text-dim">{term}</dt>
             <dd className="m-0 text-text">{value}</dd>
           </div>
         ))}
+        {missing.length > 0 ? (
+          <div className="contents">
+            <dt className="text-text-dim">Unreported</dt>
+            <dd className="m-0 text-text">{missing.join(', ')}</dd>
+          </div>
+        ) : null}
       </dl>
     </li>
   );

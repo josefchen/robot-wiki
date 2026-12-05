@@ -46,7 +46,7 @@ describe('ComparisonMatrix', () => {
       'Gemini Robotics 1.5',
       'Gemini Robotics 2',
       'Helix 02',
-      'Skild',
+      'Skild S1',
     ]) {
       const row = rowNamed(name);
       expect(row, `missing row for ${name}`).toBeDefined();
@@ -256,7 +256,8 @@ describe('ComparisonMatrix', () => {
     expect(pi0).toHaveTextContent('refined noise');
     expect(pi0).toHaveTextContent('50 moves');
     expect(pi0).toHaveTextContent(/Download\s*yes/);
-    expect(container.querySelector('[data-method-card="skild"]')).toHaveTextContent(/Output\s*not disclosed/);
+    expect(container.querySelector('[data-method-card="skild"]')).toHaveTextContent(/Unreported\s*output format, number of planned moves, command rate, checkpoint access/);
+    expect(container.querySelector('[data-method-card="skild"]')).toHaveTextContent(/Inputs\s*one demonstration video/);
   });
 
   it('keeps the full matrix, its filters and Reset in Adjust more', () => {

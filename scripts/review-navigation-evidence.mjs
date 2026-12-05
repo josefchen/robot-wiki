@@ -2,6 +2,32 @@ import { JSDOM } from 'jsdom';
 import { DEVELOPMENTS } from '../data/now.ts';
 import { paperRows } from './review-action-evidence.mjs';
 
+export async function checkTiltedHeading(body, read, story = DEVELOPMENTS.find(row => row.id === 'isaaclab-tilted-heading')) {
+  const source = body.match(/https:\/\/github\.com\/isaac-sim\/IsaacLab\/blob\/([0-9a-f]{40})\/(source\/[^)#\s]+\/test_navigation_geometry\.py)/);
+  if (!source) throw new Error('Missing pinned Isaac Lab navigation test.');
+  const url = 'https://raw.githubusercontent.com/isaac-sim/IsaacLab/' + source[1] + '/' + source[2];
+  const test = (await read(url)).split('def test_navigation_heading(')[1]?.split('\ndef ')[0];
+  const pose = test?.match(/pose = torch\.tensor\(\[([^\]]+)\]/)?.[1].split(',').map(Number);
+  const forward = test?.match(/assert_close\(heading, torch\.tensor\(\[([^\]]+)\]/)?.[1].split(',').map(Number);
+  if (!test?.includes('(XYZW)') || pose?.length !== 7 || forward?.length !== 2 || ![...pose, ...forward].every(Number.isFinite)) {
+    throw new Error('Upstream heading test changed its pose or expected direction.');
+  }
+  const [x, y, z, w] = pose.slice(3);
+  const projected = [1 - 2 * (y * y + z * z), 2 * (x * y + w * z)];
+  const yaw = Math.atan2(projected[1], projected[0]);
+  const vectorLength = Math.hypot(x, y, z);
+  const vectorZ = 2 * Math.atan2(vectorLength, w) * z / vectorLength;
+  const degrees = radians => Number((radians * 180 / Math.PI).toFixed(1));
+  const centimeters = Math.round(100 * Math.hypot(Math.cos(yaw) - Math.cos(vectorZ), Math.sin(yaw) - Math.sin(vectorZ)));
+  const tilted = body.match(/^\| Facing south, rolled 90° \| ([−-]?[\d.]+)° \| ([−-]?[\d.]+)° \|$/m);
+  const printed = (tilted?.slice(1) ?? []).map(value => Number(value.replace('−', '-')));
+  const matches = Math.abs(Math.hypot(x, y, z, w) - 1) < 1e-8 && projected.every((v, i) => Math.abs(v - forward[i]) < 1e-8) &&
+    printed[0] === degrees(yaw) && printed[1] === degrees(vectorZ) && body.includes(centimeters + ' cm') &&
+    story?.sourceUrl.endsWith('/' + source[1]) && story.means.includes(Math.round(Math.abs(degrees(yaw - vectorZ))) + ' degrees');
+  return { url, unit: 'tilted map heading, rotation-vector component and one-meter endpoint separation', projected,
+    expectedForward: forward, yawDegrees: degrees(yaw), vectorZDegrees: degrees(vectorZ), centimeters, printed, matches };
+}
+
 export async function checkLightNav(body, read, story = DEVELOPMENTS.find(row => row.id === 'lightnav-nine-skills')) {
   const url = 'https://www.lightorigins.com/en/blog/lightnav-0.5';
   const dom = new JSDOM(await read(url));

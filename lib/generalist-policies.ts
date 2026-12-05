@@ -235,6 +235,18 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     citationId: 'gemini-robotics-2-2026',
   },
   {
+    id: 'skild-s1',
+    name: 'Skild S1',
+    org: 'Skild AI',
+    released: '2026-08',
+    dateLabel: 'Aug 2026',
+    openWeights: null,
+    weightsNote: 'The S1 report describes the experiment and gives no checkpoint download.',
+    provenance: 'blog',
+    capability: 'Skild showed the model one demonstration video of an unfamiliar task. Its evaluation credited completed steps and allowed a person to help after a failure.',
+    citationId: 'skild-s1-2026',
+  },
+  {
     id: 'agibot-go3-preview',
     name: 'AgiBot GO-3 Preview',
     org: 'AgiBot',
