@@ -142,6 +142,32 @@ test('written steps stay open and focused when delayed scripts arrive', async ({
   await expect(steps.getByRole('listitem')).toHaveCount(5);
 });
 
+test('native clip playback survives scripts arriving after the reader starts it', async ({ page }) => {
+  const scripts = Promise.withResolvers<void>();
+  await page.route('**/*', async route => {
+    if (route.request().resourceType() === 'script') await scripts.promise;
+    await route.continue();
+  });
+  const clip = page.locator('[data-motion-clip="kalman-episode"]');
+  const video = clip.locator('video');
+  try {
+    await page.goto('/classical/state-estimation/', { waitUntil: 'commit' });
+    await expect(video).toHaveAttribute('controls', '');
+    await expect(clip.getByTestId('motion-clip-play')).toHaveCount(0);
+    await expect(clip.locator('[data-motion-clip-poster]')).toHaveCount(0);
+    await video.focus();
+    await video.press('Space');
+    await expect.poll(() => video.evaluate(el => el.currentTime)).toBeGreaterThan(0.2);
+  } finally {
+    scripts.resolve();
+  }
+  const pause = clip.getByRole('button', { name: 'Pause the run' });
+  await expect(pause).toBeVisible();
+  await expect(clip.locator('[data-motion-clip-poster]')).toHaveCount(0);
+  await pause.press('Enter');
+  await expect(video).toHaveJSProperty('paused', true);
+});
+
 test('each live scene shows its written captions in order', async ({ page }) => {
   test.setTimeout(60_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
