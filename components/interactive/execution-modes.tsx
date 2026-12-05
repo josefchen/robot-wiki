@@ -350,7 +350,7 @@ export function ExecutionModes({ className }: { className?: string }) {
             onClick={toggleRun}
             data-testid="em-run"
             playing={running}
-            stillText="Change the delay to compare the three trolleys."
+            stillText="Choose None to see when the same plan can start immediately."
           >
             {running ? 'Stop the track' : 'Run the track'}
           </FigureReplayButton>
@@ -384,15 +384,15 @@ export function ExecutionModes({ className }: { className?: string }) {
       stage={
         <AnatomyStage
           viewWidth={TRACK_WIDTH}
-          story={<p className="font-sans text-base leading-normal text-text" data-figure-annotation="">
-            All three request a plan at tick {HANDOFF_TICK}. <strong>The reply is usable at tick {arrival}.</strong>
-          </p>}
           hint="From back to front, the trolleys wait, switch and blend. The red mark shows a speed change over 0.30 model units in one tick."
           readout={<><LiveReadoutText ref={phaseRef} data-em-phase="" />
             Time at rest {deadMs} milliseconds · largest speed change at a switch {naivePeak.toFixed(2)} · with a blend {rtcPeak.toFixed(2)}
           </>}
           data-testid="em-stage-frame"
         >
+          <p className="mb-3 font-sans text-base leading-normal text-text" data-figure-annotation="">
+            All three request a plan at tick {HANDOFF_TICK}. <strong>The reply is usable at tick {arrival}.</strong>
+          </p>
           <IsoFigure width={TRACK_WIDTH} height={TRACK_HEIGHT} label={trackLabel} describedBy={descriptionId}>
             <g key={running ? 'running' : 'rest'}>
               <g key="base">{partsOf(BASE_PARTS, slotOf)}</g>

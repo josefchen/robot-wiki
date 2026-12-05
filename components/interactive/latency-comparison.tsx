@@ -165,13 +165,13 @@ export function LatencyComparison({ className }: { className?: string }) {
           <SliderEnds low="All right" high="All left" />
         </ControlField>
         <FigureReplayButton type="button" data-brand-control-id="control:secondary-action" onClick={toggleRun}
-          data-testid="lc-run" playing={running} stillText="The blue line shows the pen’s path.">
+          data-testid="lc-run" playing={running} stillText="Try 85% left, then move one step towards the middle.">
           {running ? 'Stop' : 'Trace the path'}
         </FigureReplayButton>
       </>}
       stage={
         <AnatomyStage viewWidth={PLOTTER_WIDTH}
-          hint="The grooves pass on either side of the post. The blue line follows the pen."
+          hint="The nearer groove is the left plan and the far groove is the right plan. Blue ink traces the mixture."
           readout={<LiveReadoutText ref={phaseRef} data-lc-phase="" />}
           data-testid="lc-stage-frame">
           <p className="mb-3 font-sans text-base leading-normal text-text" data-figure-readout="" aria-live="polite" aria-atomic="true">

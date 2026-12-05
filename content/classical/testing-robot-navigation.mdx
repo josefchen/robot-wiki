@@ -59,12 +59,12 @@ Route instructions supply different clues. Room-to-Room pairs directions with ro
 
 In the 2022 Habitat rules, the robot must call STOP within one metre of a qualifying object. An evaluator must be able to see that object from the stopping position by turning or looking up or down. A chair behind a solid wall can be centimetres away and still fail. The shortest traversable route to a qualifying instance supplies the reference distance <Cite id="habitat-objectnav-rules-2022" />.
 
-Here are two invented runs. **Success weighted by Path Length (SPL)** gives a failed run zero. For a success, divide the shortest route by the larger of that distance and the distance actually travelled. Average the contributions over *all* runs <Cite id="nav-metrics-2018" /> <Cite id="habitat-nav-metrics-code" />.
+In both invented runs below, the shortest route to a chair is **four metres**. **Success weighted by Path Length (SPL)** gives a failed run zero. For a success, divide the shortest route by the larger of that distance and the distance actually travelled. Average the contributions over *all* runs <Cite id="nav-metrics-2018" /> <Cite id="habitat-nav-metrics-code" />.
 
-| Run | Shortest route | Travelled | Where it stopped | SPL contribution |
-| --- | ---: | ---: | --- | ---: |
-| A | 4 m | 8 m | Beside a chair in view | 0.50 |
-| B | 4 m | 3 m | Across a wall from a chair | 0 |
+| Where it stopped | Travelled | SPL credit |
+| --- | ---: | ---: |
+| A. Beside a chair in view | 8 m | 0.50 |
+| B. Across a wall from a chair | 3 m | 0 |
 
 <SelfCheck
   prompt="One run succeeded and the other failed. What is the SPL across both runs?"
