@@ -28,6 +28,38 @@ test('each model cost is available on a phone without script and agrees with the
   }
 });
 
+test('each RL study and release can be read by method on a phone before scripts load', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL: test.info().project.use.baseURL, viewport: { width: 320, height: 780 } });
+  try {
+    const page = await context.newPage();
+    await page.goto('/manipulation/rl-finetuning/');
+    const methods = page.locator('[data-article-interactive="RlMethodsTable"]');
+    const toggle = methods.getByRole('checkbox', { name: 'Compare methods side by side' });
+    const compact = methods.getByRole('region', { name: 'Results and releases by training method' });
+    const rows = methods.locator('tbody tr');
+    await expect(compact).toBeVisible();
+    await expect(compact.locator('details')).toHaveCount(8);
+    await toggle.press('Space');
+    await expect(methods.getByRole('table')).toBeVisible();
+    const desktop = await rows.evaluateAll(entries => entries.map(row => ({
+      cells: Array.from(row.querySelectorAll('td'), cell => cell.textContent ?? ''),
+      links: Array.from(row.querySelectorAll('a'), link => link.href).sort(),
+    })));
+    await toggle.press('Space');
+    for (const { cells: [method, year, ...detail], links } of desktop) {
+      const summary = compact.locator('summary').filter({ hasText: method + ' · ' + year });
+      await summary.press('Enter');
+      const entry = summary.locator('..');
+      await expect(entry.locator('dd')).toHaveText(detail);
+      expect(await entry.getByRole('link').evaluateAll(anchors => anchors.map(a => (a as HTMLAnchorElement).href).sort())).toEqual(links);
+      await summary.press('Space');
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  } finally {
+    await context.close();
+  }
+});
+
 test('opening citations keeps horizontal scrolling inside the comparison table', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/data-hardware/research-arms-compared/#mechanics');

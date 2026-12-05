@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import { Badge, Table, type Column } from '@/components/ui';
 
 /**
@@ -166,15 +166,41 @@ const COLUMNS: Column<MethodRow>[] = [
   },
 ];
 
+const byFirstReport = [...ROWS].sort((a, b) => a.year - b.year);
+const detailColumns = COLUMNS.filter(column => column.key !== 'method' && column.key !== 'year');
+
 export function RlMethodsTable({ className }: { className?: string }) {
+  const viewId = useId();
   return (
-    <Table
-      interactiveId="RlMethodsTable"
-      className={className}
-      caption="Eight training methods, with the study and files for each result."
-      columns={COLUMNS}
-      rows={ROWS}
-      initialSort={{ key: 'year', direction: 'asc' }}
-    />
+    <div className={className} data-article-interactive="RlMethodsTable">
+      <input id={viewId} type="checkbox" className="peer mr-2 hidden accent-accent max-md:inline-block" data-brand-control-id="control:selection" />
+      <label htmlFor={viewId} className="hidden min-h-10 cursor-pointer items-center font-sans text-sm max-md:inline-flex">Compare methods side by side</label>
+      <div className="hidden peer-checked:block md:block">
+        <Table
+          caption="Eight training methods, with the study and files for each result."
+          columns={COLUMNS}
+          rows={ROWS}
+          initialSort={{ key: 'year', direction: 'asc' }}
+        />
+      </div>
+      <section aria-label="Results and releases by training method" className="hidden max-md:block peer-checked:hidden" data-pagefind-ignore>
+        {byFirstReport.map(row => (
+          <details key={row.method} className="my-2">
+            <summary className="cursor-pointer py-2 font-semibold">{row.method} <span className="font-normal text-text-dim">· {row.year}</span></summary>
+            <dl className="mb-2 mt-1 space-y-3">
+              {detailColumns.map(column => (
+                <div key={column.key}>
+                  <dt className="font-sans text-sm font-semibold">{column.header}</dt>
+                  <dd className="m-0 font-sans text-base leading-snug">
+                    {column.render ? column.render(row) : String(row[column.key])}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <a href={`#ref-${row.sourceIds[0]}`} data-brand-control-id="control:link-focus">Read the {row.method} study</a>
+          </details>
+        ))}
+      </section>
+    </div>
   );
 }
