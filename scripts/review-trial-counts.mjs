@@ -61,10 +61,49 @@ async function cameraCounts(body) {
     matches: results.every(r => r.matches) && summed === printedTotal };
 }
 
+async function plannerCounts(body) {
+  const revision = body.match(/github\.com\/HexaFuture\/HexaShell\/blob\/([0-9a-f]{40})\/README\.md#real-robots/)?.[1];
+  if (!revision) throw new Error('Pinned HexaShell task table missing from the article.');
+  const url = 'https://raw.githubusercontent.com/HexaFuture/HexaShell/' + revision + '/README.md';
+  const release = await readPublic(url);
+  const table = release.match(/^\| Two PiPER-X arms \|[^\n]*\n\|[-| ]+\n((?:\|[^\n]+\n)+)/m)?.[1];
+  if (!table) throw new Error('Could not locate both platforms in the physical task table.');
+  const totals = [[0, 0], [0, 0]];
+  let pouring;
+  for (const row of table.trim().split('\n')) {
+    const cells = row.slice(1, -1).split('|').map(s => s.trim());
+    for (const [i, counts] of totals.entries()) {
+      const task = cells[2 * i];
+      if (!task || task === '**Total**') continue;
+      const value = cells[2 * i + 1];
+      const trials = value.match(/^(\d+)\/(\d+)/);
+      if (!trials) throw new Error('Missing physical score for ' + task);
+      counts[0] += Number(trials[1]);
+      counts[1] += Number(trials[2]);
+      if (task === 'Pour objects out of bowl') {
+        const first = value.match(/\((\d+) at the first attempt\)/);
+        if (first) pouring = [Number(first[1]), Number(trials[2]), Number(trials[1]), Number(trials[2])];
+      }
+    }
+  }
+  if (!pouring || totals.some(counts => !counts[1])) throw new Error('Missing platform or first-try result.');
+  const compared = (label, source, match) => {
+    const printed = match ? match.slice(1).map(Number) : [];
+    return { label, source, printed, matches: printed.length === source.length && source.every((n, i) => n === printed[i]) };
+  };
+  const results = [
+    compared('PiPER-X episodes', totals[0], body.match(/PiPER-X runs[^.]*?(\d+) successes in (\d+) trials/)),
+    compared('Franka episodes', totals[1], body.match(/judged the Franka[^.]*?(\d+) successes in (\d+) trials/)),
+    compared('pouring on the first try and after retries', pouring, body.match(/Both (\d+)\/(\d+) and (\d+)\/(\d+) describe the same experiment/)),
+  ];
+  return { url, unit: 'successful physical episodes / episodes attempted', results, matches: results.every(r => r.matches) };
+}
+
 export async function checkTrialCounts() {
   const checks = [
     ['content/data-hardware/robojev-success-detection.mdx', judgeCounts],
     ['content/data-hardware/datasets.mdx', cameraCounts],
+    ['content/manipulation/hierarchical.mdx', plannerCounts],
   ];
   return Promise.all(checks.map(async ([article, check]) => {
     try {
