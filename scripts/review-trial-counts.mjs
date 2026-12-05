@@ -3,6 +3,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import matter from 'gray-matter';
 import { JSDOM } from 'jsdom';
 import { CITATIONS } from '../data/citations.ts';
+import { getImage } from '../data/images.ts';
 import { checkActChunks, checkAlarmClock, checkAnyH, checkCleo, checkImpactReference, checkSmolPretraining, checkSudoPicks } from './review-action-evidence.mjs';
 import { checkCrossformerFlight, checkFrontierStops, checkLightNav, checkParkourCourses, checkRoboLineTurns, checkTiltedHeading } from './review-navigation-evidence.mjs';
 import { checkExpoTrials } from './review-expo-ft.mjs';
@@ -23,6 +24,30 @@ async function readPublic(url) {
     if (!(error instanceof TypeError) && error.name !== 'TimeoutError') throw error;
     await delay(500);
     return read();
+  }
+}
+
+// Read the total, rate, purity and last run from the same mission summary.
+export async function checkMoxieRuns(body, caption, read) {
+  const url = CITATIONS.find(source => source.id === 'moxie-completion-2023').url;
+  const dom = new JSDOM(await read(url));
+  try {
+    const summary = Array.from(dom.window.document.querySelectorAll('main p'), p => p.textContent)
+      .find(text => /total of [\d.]+ grams of oxygen/i.test(text)) ?? '';
+    const total = summary.match(/total of ([\d.]+) grams of oxygen/i)?.[1];
+    const peak = summary.match(/([\d.]+) grams of oxygen an hour[^.]*twice/i)?.[1];
+    const purity = summary.match(/at ([\d.]+)% purity or better/i)?.[1];
+    const final = summary.match(/On its (\d+)th run, on Aug\. (\d+),[^.]+?made ([\d.]+) grams/i);
+    const paragraph = body.split(/\n\s*\n/).find(text => text.includes('<Cite id="moxie-completion-2023"')) ?? '';
+    return { url, unit: 'grams produced, peak grams per hour, oxygen purity and final-run grams',
+      total, peak, purity, lastRun: final?.[1], finalGrams: final?.[3],
+      matches: Boolean(total && peak && purity && final &&
+        paragraph.includes(`total of ${total} grams of oxygen across ${final[1]} runs`) &&
+        paragraph.includes(`peak rate of ${peak} grams per hour was twice`) &&
+        paragraph.includes(`at least ${purity} percent pure at that rate`) &&
+        caption.includes(`on ${final[2]} August 2023`) && caption.includes(`made ${final[3]} grams of oxygen`)) };
+  } finally {
+    dom.window.close();
   }
 }
 
@@ -263,6 +288,8 @@ export async function checkTrialCounts() {
     ['content/manipulation/realtime-execution.mdx', body => checkAnyH(body, readPublic)],
     ['content/frontier/reliability-gap.mdx', body => checkAlarmClock(body, readPublic)],
     ['content/manipulation/rl-finetuning.mdx', body => checkExpoTrials(body, readPublic)],
+    ['content/adjacent/space.mdx', body =>
+      checkMoxieRuns(body, getImage('moxie-installation-perseverance-2020').caption, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkMarketPrices(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkIndexPayout(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkPaidDelivery(body, readPublic)],

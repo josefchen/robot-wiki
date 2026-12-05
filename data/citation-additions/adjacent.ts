@@ -8,6 +8,26 @@ import type { Citation } from '../schemas/citation.ts';
 export const ADDITIONS: Citation[] = [
   // autonomous-vehicles
   {
+    id: 'cygnus-capture-2026',
+    title: 'Cygnus XL Cargo Craft Captured with Robotic Arm',
+    authors: ['Mark A. Garcia'],
+    year: 2026,
+    accessedOn: '2026-12-05',
+    venue: 'NASA International Space Station, 1 December 2026',
+    url: 'https://www.nasa.gov/blogs/spacestation/2026/12/01/cygnus-xl-cargo-craft-captured-with-robotic-arm/',
+    type: 'press',
+  },
+  {
+    id: 'cygnus-installation-2026',
+    title: 'Cygnus XL Installed on Station for Cargo Operations',
+    authors: ['Mark A. Garcia'],
+    year: 2026,
+    accessedOn: '2026-12-05',
+    venue: 'NASA International Space Station, 1 December 2026',
+    url: 'https://www.nasa.gov/blogs/spacestation/2026/12/01/cygnus-xl-installed-on-station-for-cargo-operations/',
+    type: 'press',
+  },
+  {
     id: 'samsara-autonomous-segments-2026',
     title: 'Samsara Expands Orchestration Layer to Autonomous Assets',
     authors: ['Samsara'], year: 2026, venue: 'Company announcement, 3 December 2026',

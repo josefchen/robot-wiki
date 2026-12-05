@@ -103,6 +103,14 @@ export async function checkQuoteTerms(body, readPublic) {
       statements: [/4,050.hour egocentric video dataset/i, /starts at USD\s?30,000 per purchase/i],
       printed: [/4,050 hours/i, /\$30,000/, /one-off licen[sc]e|per purchase/i],
     },
+    {
+      id: 'fofo-construction-order-2026', label: 'Firm construction-data order and optional later orders',
+      statements: [/firm purchase commitment of US\$1\.0 million/i,
+        /full payment by January 15, 2027, subject to acceptance of each batch/i,
+        /may issue purchase orders[^.]*?further US\$2\.0 million/i],
+      printed: [/ordered \$1 million/i, /payment due by 15 January 2027 if the buyer accepts each batch/i,
+        /\$3 million ceiling includes up to \$2 million of optional orders/i],
+    },
   ];
   const prose = body.replaceAll('\\$', '$').replaceAll('*', '');
   const paragraphs = prose.split(/\n\s*\n/);
@@ -119,5 +127,5 @@ export async function checkQuoteTerms(body, readPublic) {
       dom.window.close();
     }
   }));
-  return { unit: 'seller-defined billing terms', results, matches: results.every(result => result.matches) };
+  return { unit: 'seller quotes and buyer order terms', results, matches: results.every(result => result.matches) };
 }

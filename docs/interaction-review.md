@@ -2,6 +2,8 @@
 
 ## 5 December 2026
 
+The longest remaining citation list led to the space robotics table and a figure that read zero while the hand was 38 cm from its post. The same pass checked MOXIE’s total and hourly output, then traced two December data-market announcements to their order and pilot terms. [Fixed-post readings, mission sources and data orders](reviews/2026-12-05-fixed-post.md)
+
 The weekly sweep now ranks pairs of tables by the number of distinct passages they repeat. Nineteen passages disappeared when the Action Chunking table began comparing how many moves each robot actually uses. The same review traced an hour-for-hour claim across three articles and back to a physical bowl experiment. The public-news search reached 20:22:42 UTC. The market follow-up traces a paid 28,000-hour delivery and five original publisher indexes, including Slow Ventures and Core Matter. The 20:50:13 UTC repository check picked up an Isaac Lab change that now gives readers a way to test which bodies a simulated contact sensor is measuring. [Experiments, remaining overlaps and verification](reviews/2026-12-05-executed-steps.md)
 
 The cited December releases add two Sprout walking policies, a five-task physical test of Xiaomi’s edited camera images and Pokebot’s separate training and evaluation attempts. A Context.dev report led back to Odyssey’s CEO explaining exactly what examples its model still needs. The news search reached 19:27:54 UTC. [Source files, physical counts and interview](reviews/2026-12-05-spoken-readings.md#what-changed-when-we-followed-the-news-back-to-the-release)

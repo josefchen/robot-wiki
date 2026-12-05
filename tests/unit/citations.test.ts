@@ -223,9 +223,9 @@ describe('citation registry', () => {
     'AI', 'Administration', 'Agency', 'Association', 'Automation', 'Collaboration',
     'Commons', 'Company', 'Consortium', 'Contributors', 'Corporation', 'DeepMind',
     'Dynamics', 'Engagement', 'Face', 'Federation', 'Foundation', 'Group', 'Grumman',
-    'Inc.', 'Institute', 'Intelligence', 'Japan', 'LLC', 'Laboratory', 'Labs', 'Ltd',
+    'Inc.', 'Institute', 'Intelligence', 'Japan', 'LLC', 'Laboratory', 'Labs', 'Ltd', 'Ltd.',
     'Maintainers', 'Project', 'Report', 'Research', 'Robot', 'Robotics', 'Robots',
-    'Society', 'Studio', 'Surgical', 'Team', 'Technologies', 'University',
+    'Society', 'Studio', 'Surgical', 'Team', 'team', 'Technologies', 'University',
   ]);
 
   it.each(CITATIONS.map((citation) => [citation.id, citation] as const))(

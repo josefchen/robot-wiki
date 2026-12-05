@@ -188,15 +188,12 @@ export interface Pose {
   j1: V2;
   j2: V2;
   tip: V2;
-  /** Where the same swing puts the hand with the body held still, meters from the body's start. */
-  fixedTip: V2;
 }
 
 /** The whole rig at swing `s` (0 to 1) for a body. */
 export function poseAt(id: BodyId, sIn: number): Pose {
   const s = Math.min(1, Math.max(0, sIn));
   const q1 = (Q1[0] + (Q1[1] - Q1[0]) * s) * RAD;
-  const fixed = armRelative(0, q1);
   let theta = 0;
   let body: V2 = [0, 0];
   if (id !== 'clamped') {
@@ -217,15 +214,18 @@ export function poseAt(id: BodyId, sIn: number): Pose {
   }
   const arm = armRelative(theta, q1);
   const add = (p: V2): V2 => [body[0] + p[0], body[1] + p[1]];
-  return { s, shoulder: q1 / RAD, theta, body, j1: add(arm.j1), j2: add(arm.j2), tip: add(arm.tip), fixedTip: fixed.tip };
+  return { s, shoulder: q1 / RAD, theta, body, j1: add(arm.j1), j2: add(arm.j2), tip: add(arm.tip) };
 }
 
-/** How far the body has turned (degrees, the other way from the shoulder) and how far the hand is from where a fixed body puts it (meters). */
+// The grapple is bolted where the clamped arm ends its full swing.
+const grapplePosition = poseAt('clamped', 1).tip;
+
+/** Body turn in degrees and the distance from the hand to the fixed grapple in meters. */
 export function resultOf(id: BodyId, s: number) {
   const pose = poseAt(id, s);
   return {
     turn: pose.theta / RAD,
-    miss: Math.hypot(pose.tip[0] - pose.fixedTip[0], pose.tip[1] - pose.fixedTip[1]),
+    miss: Math.hypot(pose.tip[0] - grapplePosition[0], pose.tip[1] - grapplePosition[1]),
     swing: SWING_DEGREES * pose.s,
   };
 }
@@ -272,7 +272,7 @@ function reachPoints(): Plane[] {
   return points;
 }
 const REACH = reachPoints();
-const GRAPPLE: Plane = toWorld(poseAt('clamped', 1).fixedTip);
+const GRAPPLE: Plane = toWorld(grapplePosition);
 const xs = REACH.map(([x]) => x);
 const ys = REACH.map(([, y]) => y);
 const SLAB: Plan = {
@@ -649,9 +649,9 @@ export function rigParts(id: BodyId, s: number): RigPart[] {
   return grappleFirst ? [...GRAPPLE_PARTS, ...rig] : [...rig, ...GRAPPLE_PARTS];
 }
 
-/** The hand's grasp point on screen, for tests and the drag. */
+/** The two ends of the measured gap, projected at finger height. */
 export const handOnScreen = (id: BodyId, s: number): Flat => {
   const [x, y] = toWorld(poseAt(id, s).tip);
   return at([x, y, Z.finger[1]]);
 };
-export const GRAPPLE_ON_SCREEN: Flat = at([GRAPPLE[0], GRAPPLE[1], Z.knob[1]]);
+export const GRAPPLE_ON_SCREEN: Flat = at([GRAPPLE[0], GRAPPLE[1], Z.finger[1]]);

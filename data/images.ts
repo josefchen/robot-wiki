@@ -3169,7 +3169,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/moxie-installation-perseverance-2020.jpg',
     alt: 'Technicians in white cleanroom suits lower a gold-coloured box, the MOXIE oxygen experiment, into the open chassis of the Perseverance rover in a clean room.',
     caption:
-      "Mars 2020 team members install MOXIE in Perseverance's chassis. On Mars it made 122 grams of oxygen from atmospheric carbon dioxide across sixteen runs, about twice NASA's original production goals.",
+      "Technicians lower MOXIE into Perseverance before launch. In its final run on Mars, on 7 August 2023, the instrument made 9.8 grams of oxygen.",
     sourceName: 'Wikimedia Commons',
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:PIA23154_MOXIE_experience_is_installed_into_the_chassis_of_the_Mars_rover_Perseverance.jpg',

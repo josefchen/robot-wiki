@@ -7,6 +7,26 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'fofo-construction-order-2026',
+    title: 'FOFO Enters Embodied AI and Robotics Market with Up to US$3.0 Million Robot Training Data Agreement',
+    authors: ['Hang Feng Technology Innovation Co., Ltd.'],
+    year: 2026,
+    accessedOn: '2026-12-05',
+    venue: 'Company release, 4 December 2026',
+    url: 'https://www.prnewswire.com/news-releases/fofo-enters-embodied-ai-and-robotics-market-with-up-to-us3-0-million-robot-training-data-agreement-302957906.html',
+    type: 'press',
+  },
+  {
+    id: 'youlife-collection-pilots-2026',
+    title: 'Youlife Launches Embodied AI Data Business with Initial Pilots in China and Southeast Asia Expansion Strategy',
+    authors: ['Youlife Group Inc.'],
+    year: 2026,
+    accessedOn: '2026-12-05',
+    venue: 'Company release filed with the SEC, 1 December 2026',
+    url: 'https://www.sec.gov/Archives/edgar/data/2028177/000121390026125228/ea031405601ex99-1.htm',
+    type: 'press',
+  },
+  {
     id: 'stellaris-physical-data-forecast-2026', title: 'Physical AI Has a Massive Data Problem',
     authors: ['Sayantan Sarkar', 'Swapnali Dalal'], year: 2026, venue: 'Stellaris Venture Partners, April',
     url: 'https://www.stellarisvp.com/blog/physical-ai-has-a-massive-data-problem', type: 'blog',

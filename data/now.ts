@@ -752,7 +752,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Robot training data agreement and first order (Hang Feng Technology Innovation, 4 Dec 2026)',
     sourceType: 'primary',
     wording: 'subject to acceptance of each batch',
-    reading: { href: '/data-hardware/data-market/#what-an-accepted-hour-costs', label: 'How to price an accepted hour of data' },
+    reading: { href: '/data-hardware/data-market/#when-does-a-data-order-become-a-payment', label: 'Follow the first order through batch acceptance' },
   },
   {
     id: 'avr-intec-finishing',

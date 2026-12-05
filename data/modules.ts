@@ -645,7 +645,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'adjacent',
     'space',
     'Space Robotics',
-    'Robots where repair is impossible, from Mars to orbit.',
+    'How a Mars rover chooses its path and a space station arm catches a cargo ship.',
   ],
 ];
 

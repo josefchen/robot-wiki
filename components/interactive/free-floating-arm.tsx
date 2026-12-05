@@ -12,15 +12,17 @@ import {
 } from '@/components/ui/instrument';
 import { AnatomyStage } from '@/components/iso/anatomy-stage';
 import { PartView } from '@/components/iso/part-view';
-import { IsoFigure } from '@/components/iso/react/draw';
+import { IsoFigure, Line } from '@/components/iso/react/draw';
 import { asksForStillness, useInView } from '@/components/iso/react/live';
 import {
+  GRAPPLE_ON_SCREEN,
   HEIGHT,
   PARTS,
   PHONE_FIT,
   SWING_DEGREES,
   WIDTH,
   bodyOf,
+  handOnScreen,
   resultOf,
   rigParts,
   type BodyId,
@@ -31,17 +33,9 @@ import {
  * where a ground-based arm would, drawn as a laboratory air-bearing table
  * (components/iso/figures/air-bearing-table.ts).
  *
- * Umetani and Yoshida's 1989 test model floats on three air pads over a flat
- * slab, so nothing in the slab's plane pushes on it. Swing its arm and its
- * body turns the other way, because the whole rig started at rest and its
- * angular momentum has to stay zero; the hand, the one lit part, ends off
- * the grapple fixture bolted where a held body's arm would put it. The
- * preset row sets the body: as built, ballasted with lead bricks, or clamped
- * to the slab like a ground-based arm. "Swing the arm" swings the shoulder
- * through its 90 degrees and back; the slider under "Adjust more" sets it
- * by hand. When nobody touches it, the figure swings the arm out and back on
- * its own; off screen it stops, and reduced motion holds the swung pose and
- * makes every move a jump.
+ * The post marks where the clamped arm reaches after a 90-degree swing.
+ * Changing the body preserves the shoulder setting so the hand's distance
+ * from this same post can be compared across all three bodies.
  */
 
 export const BODIES: readonly Preset<BodyId>[] = [
@@ -53,8 +47,12 @@ export const BODIES: readonly Preset<BodyId>[] = [
 const whole = (value: number) => Math.round(Math.abs(value));
 export function readoutFor(id: BodyId, s: number): string {
   const { turn, miss } = resultOf(id, s);
-  if (id === 'clamped') return s >= 1 - 1e-6 ? 'Body clamped, turned 0 degrees · hand on the grapple' : 'Body clamped, turned 0 degrees · hand off by 0 cm';
-  return `Body turned ${whole(turn)} degrees the other way · hand off by ${Math.round(miss * 100)} cm`;
+  const degrees = whole(turn);
+  const body = degrees ? `Body turned ${degrees} degrees the other way` : 'Body turn 0 degrees';
+  const cm = miss * 100;
+  if (cm === 0) return `${body} · hand on the post`;
+  const distance = cm < 1 ? 'under 1 cm' : `${Math.round(cm)} cm`;
+  return `${body} · hand ${distance} from the post`;
 }
 export function valueTextFor(id: BodyId, s: number): string {
   const swing = Math.round(SWING_DEGREES * s);
@@ -77,8 +75,6 @@ interface Live {
   /** Seconds into the current move, and its length. */
   t: number;
   length: number;
-  body: BodyId;
-  pending: BodyId | null;
 }
 
 /** Start a move from where the arm is now. */
@@ -93,13 +89,11 @@ export function FreeFloatingArm({ className }: { className?: string }) {
   const sliderId = useId();
   const drawingId = `${useId()}-drawing`;
   const stageRef = useRef<HTMLDivElement>(null);
-  /** The body as drawn, and the body the reader asked for (fitted once the arm is home). */
   const [body, setBody] = useState<BodyId>('lab');
-  const [chosen, setChosen] = useState<BodyId>('lab');
   /** The swing as drawn (0 folded, 1 reached) and where it is heading. */
   const [s, setS] = useState(1);
   const [target, setTargetState] = useState(1);
-  const live = useRef<Live>({ s: 1, from: 1, target: 1, t: 0, length: 0, body: 'lab', pending: null });
+  const live = useRef<Live>({ s: 1, from: 1, target: 1, t: 0, length: 0 });
   const frame = useRef(0);
   const visible = useInView(stageRef);
 
@@ -113,16 +107,8 @@ export function FreeFloatingArm({ className }: { className?: string }) {
       const share = still || st.length <= 0 ? 1 : st.t / st.length;
       st.s = share >= 1 ? st.target : st.from + (st.target - st.from) * ease(share);
     }
-    // A new body is fitted only with the arm folded home, where every body sits on its tape square.
-    if (st.pending && st.s === 0 && st.target === 0) {
-      st.body = st.pending;
-      st.pending = null;
-      setBody(st.body);
-      aim(st, 1);
-      setTargetState(1);
-    }
     setS(st.s);
-    const moving = st.s !== st.target || st.pending !== null;
+    const moving = st.s !== st.target;
     frame.current = moving && !still ? requestAnimationFrame((t) => step(t, now)) : 0;
   }, []);
 
@@ -133,7 +119,7 @@ export function FreeFloatingArm({ className }: { className?: string }) {
   }, [tick]);
 
   useEffect(() => {
-    if (visible && !calm()) kick();
+    if (visible) kick();
     else {
       cancelAnimationFrame(frame.current);
       frame.current = 0;
@@ -144,14 +130,9 @@ export function FreeFloatingArm({ className }: { className?: string }) {
     };
   }, [visible, kick]);
 
-  /** Reduced motion: every move is a jump, and a new body is fitted at once. */
+  /** With reduced motion the shoulder goes straight to the selected angle. */
   const jump = (next: number) => {
     const st = live.current;
-    if (st.pending) {
-      st.body = st.pending;
-      st.pending = null;
-      setBody(st.body);
-    }
     st.s = next;
     st.from = next;
     st.target = next;
@@ -165,33 +146,21 @@ export function FreeFloatingArm({ className }: { className?: string }) {
       jump(next);
       return;
     }
-    // While a new body waits to be fitted, the arm finishes folding home first.
-    if (st.pending) return;
     aim(st, next);
     setTargetState(next);
     kick();
   };
 
-  const choose = (next: BodyId) => {
-    const st = live.current;
-    setChosen(next);
-    st.pending = next === st.body ? null : next;
-    if (calm()) {
-      jump(1);
-      return;
-    }
-    // Fold the arm home first; the new body is fitted there and the arm swings out again.
-    aim(st, st.pending ? 0 : 1);
-    setTargetState(st.target);
-    kick();
+  const reset = () => {
+    setBody('lab');
+    sendTo(1);
   };
-
-  const reset = () => choose('lab');
 
   const shown = resultOf(body, s);
   const swung = Math.round(SWING_DEGREES * target);
   const reached = target > 0.5;
   const parts = rigParts(body, s);
+  const hand = handOnScreen(body, s);
   const sources = {
     lab: 'https://ntrs.nasa.gov/citations/19900020580',
     paper: 'https://doi.org/10.1109/70.34766',
@@ -206,7 +175,7 @@ export function FreeFloatingArm({ className }: { className?: string }) {
       heading="With nothing to push on, the arm turns the spacecraft"
       controls={
         <div className="flex flex-wrap items-end gap-x-6 gap-y-1">
-          <PresetGroup label="The body" presets={BODIES} value={chosen} onChange={choose} testId="floating-body" />
+          <PresetGroup label="The body" presets={BODIES} value={body} onChange={setBody} testId="floating-body" />
           <button
             type="button"
             data-brand-control-id="control:secondary-action"
@@ -241,9 +210,9 @@ export function FreeFloatingArm({ className }: { className?: string }) {
       stage={
         <AnatomyStage
           viewWidth={WIDTH}
-          hint="Watch the blue hand; the post marks where a held body would put it"
+          hint="The dashed line runs from the blue hand to the fixed post."
           readout={readoutFor(body, s)}
-          status="1989 lab model; bricks illustrative"
+          status="1989 lab model with illustrative ballast"
           data-testid="floating-stage-frame"
         >
           <div
@@ -259,11 +228,7 @@ export function FreeFloatingArm({ className }: { className?: string }) {
               height={HEIGHT}
               fit={PHONE_FIT}
               describedBy={drawingId}
-              label={
-                body === 'clamped'
-                  ? `A robot body clamped to a granite air-bearing table, with a two-link arm. The shoulder has swung ${Math.round(SWING_DEGREES * s)} degrees; the body has not turned, and the hand ${s >= 1 - 1e-6 ? 'closes on the grapple fixture bolted to the table' : 'is on its way to the grapple fixture'}.`
-                  : `A robot body floating on three air pads over a granite table, with a two-link arm. The shoulder has swung ${Math.round(SWING_DEGREES * s)} degrees and the body has turned ${whole(shown.turn)} degrees the other way off its tape square, so the hand is ${Math.round(shown.miss * 100)} cm from where a held body would put it, the grapple fixture.`
-              }
+              label={`A robot body ${body === 'clamped' ? 'clamped to' : 'floating on three air pads over'} a granite air-bearing table. ${valueTextFor(body, s)}`}
             >
               {PARTS.map((part, index) => {
                 if (part.kind !== 'slot') return <PartView key={index} part={part} />;
@@ -275,17 +240,21 @@ export function FreeFloatingArm({ className }: { className?: string }) {
                   </g>
                 );
               })}
+              {shown.miss >= 0.01 && (
+                <Line d={`M${hand.join(',')}L${GRAPPLE_ON_SCREEN.join(',')}`} tone="hi" dashed />
+              )}
             </IsoFigure>
           </div>
         </AnatomyStage>
       }
-      caption="A floating body turns against its arm, so the hand misses; the heavier the body, the smaller the miss."
+      caption="At 90 degrees the bolted arm reaches the post. A floating body turns the other way as the arm swings, leaving a gap."
       method={
         <>
           <p id={drawingId}>
-            The drawing is a laboratory air-bearing table: a mock-up spacecraft with a two-link arm floats on three air
-            pads, free to slide and turn as in orbit. Masses and inertia are Umetani and Yoshida&apos;s 1989 test model,
-            and the body turns to keep total angular momentum at zero.
+            The drawing is a laboratory air-bearing table. Three air pads let the body slide and turn in the plane
+            of the table. The post sits where the bolted arm ends its 90-degree swing. Each reading measures from
+            the hand to that same post. The model uses the masses and inertia from Umetani and Yoshida&apos;s 1989
+            experiment and conserves momentum when the body floats.
           </p>
           <p>
             Sources:{' '}
