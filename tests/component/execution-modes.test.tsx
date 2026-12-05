@@ -166,7 +166,7 @@ describe('ExecutionModes', () => {
 
   it('gives the track a shorter name than the shared takeaway it is described by', () => {
     const { container } = render(<ExecutionModes />);
-    const track = screen.getByRole('img', { name: /three-lane test track/i });
+    const track = screen.getByRole('img', { name: /trolley velocity with 200 milliseconds of plan delay/i });
     const desc = container.querySelector('[data-chart-description]');
     expect(desc?.id).toBeTruthy();
     expect(track).toHaveAttribute('aria-describedby', desc?.id);

@@ -255,7 +255,7 @@ export function ExecutionModes({ className }: { className?: string }) {
   const naivePeak = Math.abs(peaks.naive);
   const rtcPeak = Math.abs(peaks.rtc);
   const limitSwing = Math.abs(swingOf(JERK_LIMIT));
-  const trackLabel = `Three-lane test track with ${delayMs} milliseconds of delay`;
+  const trackLabel = `Trolley velocity with ${delayMs} milliseconds of plan delay`;
 
   const slotOf = (part: Extract<Part, { kind: 'slot' }>): ReactNode => {
     if (part.name === 'knob') return <Line key="knob" d={knobPointer(delayMs)} tone="hi" free="end" />;

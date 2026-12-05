@@ -177,7 +177,7 @@ export function LatencyComparison({ className }: { className?: string }) {
           <p className="mb-3 font-sans text-base leading-normal text-text" data-figure-readout="" aria-live="polite" aria-atomic="true">
             With {leftPercent}% left and {100 - leftPercent}% right, the pen <strong>{pathOutcome(position)}</strong>.
           </p>
-          <IsoFigure width={PLOTTER_WIDTH} height={HEIGHT} label="Pen tracing the weighted average of two paths" describedBy={descriptionId}>
+          <IsoFigure width={PLOTTER_WIDTH} height={HEIGHT} label="Path weight and pen position at the post" describedBy={descriptionId}>
             <g key={running ? 'running' : 'rest'}>
               <g key="back">{partsOf(BACK_PARTS, slotOf)}</g>
               <g key="post-before" ref={postBeforeRef} display={postFirst(shown.s) ? 'inline' : 'none'}>
