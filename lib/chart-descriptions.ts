@@ -204,7 +204,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/impedance-contact-lab.tsx',
     route: '/classical/control/',
     quantityNames: ['contact', 'limit'],
-    text: 'On the arm that controls its own push at press depth 2.0 mm, stiffness 800 N/m and damping 40 N·s/m, the contact peaks at 23.7 N, under the 25 N crush force, and settles at 1.6 N; the 255 N pain limit for a brief knock to a person is not reached: object intact.',
+    text: 'At 2.0 mm, the arm that controls its own push reaches a peak contact force of 23.7 N. The vial’s assumed crush limit is 25 N. It stays intact.',
   },
   {
     component: 'PerceptionErrorBudget',
@@ -638,7 +638,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'GearRatioBench',
     file: 'components/interactive/gear-ratio-bench.tsx',
     route: '/data-hardware/hardware-taxonomy/',
-    quantityNames: ['newton-meters', 'turns a minute'],
-    text: 'With the leg, 5.8 to 1 cassette (MIT Cheetah leg actuator, one planetary stage), the teaching motor gives 14 newton-meters at the joint, enough to hold about 6 kg on a 25 cm lever, a top speed of 517 turns a minute, and a motor that feels 34 times heavier to anything pushing the joint from outside.',
+    quantityNames: ['torque', 'speed'],
+    text: 'At 5.8 to 1, peak joint torque is 14 newton-meters at rest. With the weights off, the unloaded speed is 517 turns a minute. The rotor contributes 34 times its own inertia at the joint.',
   },
 ];

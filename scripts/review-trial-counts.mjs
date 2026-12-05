@@ -3,7 +3,7 @@ import matter from 'gray-matter';
 import { JSDOM } from 'jsdom';
 import { CITATIONS } from '../data/citations.ts';
 import { checkActChunks, checkAlarmClock, checkAnyH, checkCleo, checkSmolPretraining } from './review-action-evidence.mjs';
-import { checkFrontierStops, checkLightNav } from './review-navigation-evidence.mjs';
+import { checkFrontierStops, checkLightNav, checkParkourCourses } from './review-navigation-evidence.mjs';
 import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkGripWorld, checkPlannerWait } from './review-world-models.mjs';
 import { checkMarketPrices, checkQuoteTerms } from './review-market-prices.mjs';
@@ -227,6 +227,7 @@ async function trackerMeans(body) {
 
 export async function checkTrialCounts() {
   const checks = [
+    ['content/rl-sim2real/legged-locomotion.mdx', body => checkParkourCourses(body, readPublic)],
     ['content/classical/testing-robot-navigation.mdx', body => checkLightNav(body, readPublic)],
     ['content/classical/testing-robot-navigation.mdx', body => checkFrontierStops(body, readPublic)],
     ['content/manipulation/vla-models.mdx', body => checkSmolPretraining(body, readFileSync('content/manipulation/robot-learning-roadmap.mdx', 'utf8'), readPublic)],

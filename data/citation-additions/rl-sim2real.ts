@@ -7,6 +7,12 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'visir-parkour-2026',
+    title: 'ViSiR-Parkour: Visual Sim-to-Real Locomotion for Scalable and Generalizable Legged Robot In-the-Wild Parkour',
+    authors: ['Haitong Wang', 'Souren Pashangpour', 'Matthew Lisondra', 'Yaseen Rehman', 'Goldie Nejat'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2611.39105', url: 'https://arxiv.org/abs/2611.39105', type: 'paper',
+  },
+  {
     id: 'ftc-sim-bus-2026', title: 'From Sim to Real and Back: A Physics Simulator for FIRST Tech Challenge',
     authors: ['Lening Li', 'Na Li'], year: 2026, venue: 'arXiv preprint', arxiv: '2612.00691',
     url: 'https://arxiv.org/abs/2612.00691', type: 'paper',

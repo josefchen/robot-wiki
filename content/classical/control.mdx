@@ -20,13 +20,10 @@ citations:
   - hogan-1985
   - raibert-craig-1981
   - mason-1981
-  - salisbury-1980
   - pratt-williamson-1995
-  - albu-schaffer-2003
   - ott-2010
   - franka-fci-docs
   - ur-force-mode-docs
-  - iso-ts-15066
   - han-force-pain-2024
   - fbs-2020
   - berkeley-humanoid-2024
@@ -39,9 +36,6 @@ citations:
   - bd-atlas-lbm-2025
   - acp-2024
   - geiger-impedance-2025
-  - iso-10218-1-2025
-  - iso-10218-2-2025
-  - hartmann-iso-2026
   - peng-action-space-2016
   - mujoco-playground-2025
   - pi0-2024
@@ -55,11 +49,6 @@ citations:
   - martin-martin-2019
   - foster-wbmpc-payload-2026
   - flore-2026
-  - iso-cd-25785-1
-  - featherstone-2008
-  - mjpc-2022
-  - crocoddyl-2019
-  - acados-2019
 seeAlso:
   - "rl-sim2real/legged-locomotion"
   - "manipulation/realtime-execution"
@@ -142,11 +131,11 @@ $$
 \min_{u_0, \dots, u_{N-1}} \; \sum_{k=0}^{N-1} \left( x_k^{\top} Q x_k + u_k^{\top} R u_k \right) \quad \text{s.t.} \quad x_{k+1} = f(x_k, u_k), \; u_k \in \mathcal{U}, \; x_k \in \mathcal{X}
 $$
 
-At each time step a new sequence of controls is solved for based on the latest state measurement, but only the first is implemented before the optimization problem is solved again. By incorporating new measurements at each time step, MPC is able to compensate for modeling error <Cite id="tedrake-underactuated" /> <Cite id="di-carlo-2018" />. Constraints such as friction cones and torque limits are included directly in the optimization problem <Cite id="neunert-2018" />.
+MPC computes a sequence of actions and executes the first. At the next tick it measures the robot again and plans from that state. This lets it correct a prediction that drifted from the measured motion <Cite id="tedrake-underactuated" /> <Cite id="di-carlo-2018" />. The planner can enforce friction and torque constraints as it solves <Cite id="neunert-2018" />.
 
 Convex MPC solved control problems in less than a millisecond on the MIT Cheetah 3 <Cite id="di-carlo-2018" />. DIAL-MPC outperformed RL policies on quadruped climbing by 50% without any training <Cite id="dial-mpc-2024" />.
 
-Also: refinery origins <Cite id="garcia-1989" /> <Cite id="qin-badgwell-2003" />, whole-body MPC on HRP-2 <Cite id="koenemann-2015" />, acados <Cite id="acados-2019" />, Crocoddyl <Cite id="crocoddyl-2019" />, MuJoCo MPC <Cite id="mjpc-2022" />, [MPC against learned policies](/rl-sim2real/reward-design-mpc).
+The same pattern took hold in refineries, where several control inputs affect the same process <Cite id="garcia-1989" /> <Cite id="qin-badgwell-2003" />. Researchers on the HRP-2 humanoid used it to coordinate the whole body <Cite id="koenemann-2015" />. [Compare MPC and a learned walking policy](/rl-sim2real/reward-design-mpc).
 
 ## A whole-body QP turns every goal into torques each tick
 
@@ -168,13 +157,13 @@ Here, each task is a weighted error over the joint accelerations $\ddot{q}$, joi
 
 Figure's Helix 02 uses a whole-body controller that runs at 1 kHz to handle balance and contact <Cite id="helix-02-2026" />, and Boston Dynamics uses VR teleoperation on Atlas together with MPC-based whole-body control to collect data <Cite id="bd-atlas-lbm-2025" />. Learned and model-based <Term id="whole-body-control">whole-body control</Term> both ship.
 
-Also: hierarchical QP <Cite id="escande-2014" />, fast dynamics algorithms <Cite id="featherstone-2008" />, [learned whole-body control](/rl-sim2real/humanoid-wbc).
+If maintaining contact must always take priority over reaching a target, a hierarchical QP can enforce that order <Cite id="escande-2014" />. [See how a walking controller allocates the work](/rl-sim2real/humanoid-wbc).
 
 ## Impedance control makes contact a design variable
 
-If a robot arm's position controller is stiff, and the arm's goal is to wipe a tabletop that it believes to be 2 mm lower than reality, it will slam into the table. Hogan introduced <Term id="impedance-control">impedance control</Term>, which specifies the dynamic relation between force and motion so that the robot arm behaves like a mass on a spring and damper <Cite id="hogan-1985" />.
+Suppose a robot plans to wipe a table and estimates its surface 2 mm too low. Contact force then depends on how far the arm presses and how much the arm and table yield. In Hogan’s <Term id="impedance-control">impedance control</Term>, programmed stiffness and damping shape that response <Cite id="hogan-1985" />.
 
-<Term id="admittance-control">Admittance control</Term> is the mirror image: a force sensor measures the forces at the robot's wrist and the controller calculates what motion the forces imply. Impedance control can be implemented directly with a backdrivable robot arm, while admittance control can be implemented in software with a stiff geared robot arm and a force sensor.
+An <Term id="admittance-control">admittance controller</Term> measures the force at the wrist and commands motion in response. It can use an existing position-controlled arm with a force sensor. Ott and colleagues combined impedance and admittance control to handle different contact conditions <Cite id="ott-2010" />.
 
 <Term id="hybrid-force-position-control">Hybrid force/position control</Term> uses position control in unconstrained directions and force control in constrained directions <Cite id="mason-1981" /> <Cite id="raibert-craig-1981" />.
 
@@ -189,19 +178,17 @@ Learned policies are now used to specify compliance.
 
 Rules still won Intrinsic's 2026 workcell challenge: 90% of the highest-scoring teams used force feedback and hand-crafted control programs to insert the connector <Cite id="intrinsic-ai-for-industry-challenge-2026" />.
 
-Also: stiffness control <Cite id="salisbury-1980" />, blended impedance and admittance <Cite id="ott-2010" />.
-
 ## The hardware decides what force control is possible
 
-Force control cannot be implemented on stiff geared arms without force sensors, which limits [dexterity](/frontier/dexterity). <Term id="series-elastic-actuator">Series elastic actuation</Term> is an alternative solution, which inserts a spring between the motor and load to make the actuator shock tolerant and enable stable force control <Cite id="pratt-williamson-1995" />.
+Consider two ways to sense a load. A wrist sensor measures the force directly. A <Term id="series-elastic-actuator">series elastic actuator</Term> puts a spring between the motor and the load. Its deflection gives an estimate of the transmitted force, and the spring can absorb a shock <Cite id="pratt-williamson-1995" />.
 
 <Image id="baxter-rethink-innorobo-2015" />
 
-<Term id="backdrivability">Backdrivability</Term> fixes what the hardware can attempt. For example, the Franka arm allows torque control at 1 kHz in combination with Cartesian impedance control <Cite id="franka-fci-docs" />, and Universal Robots arms have a force control mode <Cite id="ur-force-mode-docs" />.
+<Term id="backdrivability">Backdrivability</Term> describes how readily a load at the joint can turn the drive. The Franka interface accepts torque commands at 1 kHz, which lets a programmer implement Cartesian impedance <Cite id="franka-fci-docs" />. Universal Robots exposes a force mode through its controller <Cite id="ur-force-mode-docs" />.
 
-Force limits apply to robots operating near humans; the limits presented in the lab below are based on pain threshold measurements <Cite id="han-force-pain-2024" />. The 2025 editions of ISO 10218 include the tables for collaborative robots previously specified in ISO/TS 15066 <Cite id="iso-10218-1-2025" /> <Cite id="iso-10218-2-2025" /> <Cite id="iso-ts-15066" /> <Cite id="hartmann-iso-2026" />.
+In the press below, the object acts like a spring with stiffness 400 newtons per millimeter. With the stiff arm selected, a 0.05 mm indentation requires 20 newtons. Double the depth to 0.10 mm and the force reaches 40 newtons. The assumed vial threshold is 25 newtons.
 
-Also: flexible-joint impedance <Cite id="albu-schaffer-2003" />, the self-balancing robot draft ISO 25785-1 <Cite id="iso-cd-25785-1" />.
+For a person, body region and contact geometry matter. Han and colleagues measured the 75th-percentile pain threshold for a brief wedge impact at 255 N on the thigh and 167.8 N on the shoulder <Cite id="han-force-pain-2024" />. [How collaborative robot applications are assessed](/frontier/safety-and-assurance/).
 
 <ImpedanceContactLab className="my-6" />
 

@@ -70,7 +70,7 @@ export interface Drive {
   ratio: number;
   /** How the cassette is built: one or two planetary stages, or a strain-wave gear. */
   kind: 'planetary' | 'two-stage' | 'strain-wave';
-  /** Share of the motor's torque that reaches the joint (teaching values; the strain-wave one is read off the maker's chart). */
+  /** Assumed torque transmission factor for the static comparison. */
   efficiency: number;
   /** The real design the ratio comes from. */
   example: string;
@@ -88,7 +88,7 @@ export interface Joint {
   torque: number;
   /** Top speed at the joint, turns a minute. */
   speedRpm: number;
-  /** How many times heavier the motor's rotor feels from outside the joint: the ratio squared. */
+  /** Ratio of reflected inertia at the joint to rotor inertia at the motor. */
   heavier: number;
   /** The rotor inertia as felt at the joint, kg m². */
   reflected: number;
@@ -109,7 +109,7 @@ export function jointOf(drive: Drive): Joint {
     heavier: ratio * ratio,
     reflected: MOTOR.rotorInertia * ratio * ratio,
     holdsKg,
-    weights: Math.max(1, Math.floor(holdsKg / WEIGHT_KG)),
+    weights: Math.floor(holdsKg / WEIGHT_KG),
   };
 }
 
@@ -140,7 +140,7 @@ const WEIGHT_H = 1.2;
 /** The lever's swing, degrees: resting on the pedestal at the bottom. */
 export const LOW_DEG = -18;
 export const HIGH_DEG = 18;
-export const REST_DEG = 9;
+export const REST_DEG = 0;
 /** The protractor behind the lever's tip. */
 const SECTOR = { r0: 44, r1: 72, from: -26, to: 26, y: -5, t: 2 };
 /** The gauge panel at the front left, its two dials. */
@@ -552,6 +552,7 @@ export function leverSvg(deg: number, weights: number): string {
   out.push(solidSvg(discAlong([0, LEVER_Y[0], AXIS_Z], Y_AXIS, 6, LEVER_Y[1] - LEVER_Y[0] + 0.6, P, 36, 0.4), { tone: 'hi' }));
   out.push(solidSvg(discAlong([tip[0], LEVER_Y[0], tip[2]], Y_AXIS, 4.4, LEVER_Y[1] - LEVER_Y[0] + 0.4, P, 28, 0.3), { tone: 'hi' }));
   out.push(solidSvg(discAlong([tip[0], LEVER_Y[1] + 0.4, tip[2]], Y_AXIS, 1.5, HANGER_Y + 2 - LEVER_Y[1], P, 14), { tone: 'mid' }));
+  if (weights === 0) return out.join('');
   // The hanger: pan, the stack of slotted weights, the rod up to its hook on the pin.
   const panTop = tip[2] - ROD_LEN;
   const [hx, hy] = [tip[0], HANGER_Y];

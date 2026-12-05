@@ -41,14 +41,16 @@ for (const [route, id] of figures) {
   });
 }
 
-test('the gear bench gives the load result with reduced motion', async ({ page }) => {
+test('the gear bench distinguishes static load and unloaded speed with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/data-hardware/hardware-taxonomy/');
   const gear = page.locator('[data-figure-frame="gear-ratio-bench"]');
-  const run = gear.getByRole('button', { name: 'Run the lift' });
+  const run = gear.getByRole('button', { name: 'Turn the empty joint' });
   await waitForHydration(run);
   await run.press('Enter');
-  await expect(gear.locator('[data-figure-status]')).toContainText(/Model load limit: about [\d,]+ kg at 25 cm/);
+  await expect(gear.locator('[data-readout]')).toContainText('Unloaded speed 517 turns a minute');
+  await gear.getByRole('button', { name: 'Show the loaded lever' }).press('Enter');
+  await expect(gear.locator('[data-readout]')).toContainText('Holding 5 kg at rest');
 });
 
 const staticReplays = [

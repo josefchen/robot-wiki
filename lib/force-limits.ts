@@ -32,7 +32,7 @@ export const TRANSIENT_CONTACT_REGION = 'thigh';
  * naming the research basis (not the paywalled standard's table). Both the
  * impedance lab and any frontier safety instrument render THIS string.
  */
-export const TRANSIENT_CONTACT_LIMIT_LABEL = `contact-force limit 255 N (thigh, transient contact; research basis: 75th-percentile force pain threshold, Han 2024)`;
+export const TRANSIENT_CONTACT_LIMIT_LABEL = `Han et al. (2024) measured a 75th-percentile pain threshold of 255 N for a brief impact on the thigh with a wedge-shaped tip.`;
 
 /**
  * The citation registry id backing the transient limit. Imported by the

@@ -55,3 +55,30 @@ export async function checkFrontierStops(body, read, story = DEVELOPMENTS.find(r
     matches: story?.sourceUrl === url && body.includes(url) && body.includes(difference + ' percentage points') &&
       results.every(row => row.matches) };
 }
+
+export async function checkParkourCourses(body, read, story = DEVELOPMENTS.find(row => row.id === 'visir-stepping-stones')) {
+  const url = 'https://arxiv.org/html/2611.39105v2#S7.T7';
+  const html = await read(url);
+  const [header, methods, ...rows] = await paperRows(() => html, url);
+  const overall = rows.pop();
+  if (!html.includes('five trials on each terrain') || header.join('|') !== 'Type|Terrain|SR (%)' ||
+      methods.join('|') !== 'PitW*|ViSiR-Parkour' || rows.length !== 12 || overall?.[0] !== 'Overall') {
+    throw new Error('Check the methods, hardware-trial denominator and terrain rows in table VII.');
+  }
+  const trialsPerCourse = 5;
+  const courses = rows.map(row => {
+    const [terrain, ...rates] = row.slice(-3);
+    if (rates.length !== 2 || rates.some(value => !/^(0|20|40|60|80|100)$/.test(value))) {
+      throw new Error('Unexpected five-trial success rate at ' + terrain);
+    }
+    return { terrain, finishes: rates.map(value => Number(value) * trialsPerCourse / 100) };
+  });
+  const total = trialsPerCourse * courses.length;
+  const finishes = methods.map((_, i) => courses.reduce((sum, course) => sum + course.finishes[i], 0));
+  const stones = courses.find(course => course.terrain === 'Single-column stepping stones');
+  const summary = finishes.map(count => count + ' of ' + total);
+  return { url, unit: 'completed physical crossings, five trials per course and method', courses, finishes, total,
+    matches: story?.sourceUrl === url && body.includes(url) && summary.every(text => body.includes(text) && story.means.includes(text)) &&
+      finishes.every((count, i) => (100 * count / total).toFixed(1) === overall[i + 1]) &&
+      stones?.finishes.every(count => body.includes(count + ' of 5')) === true };
+}

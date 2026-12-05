@@ -7,6 +7,7 @@ order: 11
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - humanego-2026
   - lightnav-model-licence-2026
   - lightnav-code-2026
   - microduck-sensor-frame-2026
@@ -138,6 +139,8 @@ RLinf also trains policies in simulation. [Compare two methods on the same ten L
 ### Record a human demonstration
 
 GELLO maps the joints of a small leader arm onto a robot. UMI records handheld gripper demonstrations. The two rigs preserve different information about the operator’s motion <Cite id="gello-2023" /> <Cite id="umi-2024" />. [GELLO](https://github.com/wuphilipp/gello_software) · [UMI](https://github.com/real-stanford/universal_manipulation_interface)
+
+HumanEgo releases 61 human recordings each for serving bread and watering flowers. Its public weights cover serving bread. The simulator can run that policy on a replica of the two-arm rig <Cite id="humanego-2026" />. The code uses PolyForm Noncommercial 1.0.0 and the recordings use CC BY-NC 4.0. [Code and licence](https://github.com/TX-Leo/HumanEgo/blob/320a5a629db8f026511bc31bc04467c569e0b02b/LICENSE) · [Recording inventory](https://huggingface.co/datasets/Leo-TX/HumanEgo/blob/f0aa87fade6a41316d65322512f56f066dec62e3/README.md) · [Checkpoint files](https://huggingface.co/Leo-TX/HumanEgo/tree/9d14cb0f7dfbfdba47e83925c9db3ab9b37cca2b) · [Physical trial results](/frontier/zero-shot-and-one-shot/#can-a-robot-learn-a-task-from-a-person-alone)
 
 ### Study a whole robot
 

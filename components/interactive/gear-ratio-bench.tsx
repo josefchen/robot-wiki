@@ -11,6 +11,7 @@ import {
   HEIGHT,
   HIGH_DEG,
   LOW_DEG,
+  WEIGHT_KG,
   PARTS,
   PHONE_FIT,
   REST_DEG,
@@ -27,25 +28,8 @@ import {
   type Part,
 } from '@/components/iso/figures/gear-ratio-bench';
 
-/**
- * GearRatioBench: what a joint's gear ratio trades, drawn as an actuator
- * test bench (components/iso/figures/gear-ratio-bench.ts).
- *
- * One teaching motor drives a lever (the lit part) through a gear cassette
- * with its cover off. The lever lifts a hanger of 5 kg weights; the
- * tachometer reads how fast the joint turns, and the push-back gauge how
- * many times heavier the motor feels to anything that pushes the joint from
- * outside, on a log scale. The three presets are real designs' ratios: the
- * MIT Cheetah's single planetary stage (5.8 to 1), AGILOped's two-stage
- * planetary humanoid joint (36 to 1) and a 100 to 1 strain-wave gear.
- *
- * The model is exact for the teaching motor: torque at the joint = motor
- * torque × ratio × efficiency, speed = motor speed ÷ ratio, felt inertia =
- * rotor inertia × ratio². Choosing a preset swaps the cassette and runs the
- * lift at that joint's top speed, slowed by the same factor for every
- * cassette. Choosing a cassette or pressing the lift button runs one cycle.
- */
-
+/** Compare the same teaching motor holding a horizontal load at rest or
+ * sweeping its empty lever. Only the empty lever uses the no-load speed. */
 export const DEFAULT_DRIVE: DriveId = 'leg';
 const PRESETS: readonly Preset<DriveId>[] = DRIVES.map((drive) => ({ id: drive.id, label: drive.label }));
 
@@ -56,15 +40,15 @@ export function figuresOf(drive: Drive) {
   const joint = jointOf(drive);
   return { torque: whole(joint.torque), speed: whole(joint.speedRpm), heavier: whole(joint.heavier), holds: whole(joint.holdsKg) };
 }
-/** The readout: torque and top speed at the joint, and how heavy the motor feels from outside. */
-export function readoutFor(drive: Drive): string {
+export function readoutFor(drive: Drive, loaded: boolean): string {
   const f = figuresOf(drive);
-  return `${f.torque} newton-meters at the joint · ${f.speed} turns a minute · motor feels ${f.heavier} times heavier`;
+  if (loaded) return `Holding ${jointOf(drive).weights * WEIGHT_KG} kg at rest · peak torque ${f.torque} newton-meters`;
+  return `Unloaded speed ${f.speed} turns a minute · motion shown ${SLOW} times slower`;
 }
 
 type Step = { to: number; hold: number };
-/** One lift: down onto the pedestal, up to the top, then back to the resting angle. */
-const LIFT: readonly Step[] = [
+/** One empty sweep down and up, ending at the horizontal reference angle. */
+const SWEEP: readonly Step[] = [
   { to: LOW_DEG, hold: 0.5 },
   { to: HIGH_DEG, hold: 1.1 },
   { to: REST_DEG, hold: 0.9 },
@@ -95,13 +79,13 @@ function PartView({ part }: { part: Exclude<Part, { kind: 'slot' }> }): ReactNod
 
 function describe(drive: Drive): string {
   const f = figuresOf(drive);
-  return `With the ${drive.label.toLowerCase()} cassette (${drive.example}), the teaching motor gives ${f.torque} newton-meters at the joint, enough to hold about ${f.holds} kg on a 25 cm lever, a top speed of ${f.speed} turns a minute, and a motor that feels ${f.heavier} times heavier to anything pushing the joint from outside.`;
+  return `At ${drive.ratio} to 1, peak joint torque is ${f.torque} newton-meters at rest. With the weights off, the unloaded speed is ${f.speed} turns a minute. The rotor contributes ${f.heavier} times its own inertia at the joint.`;
 }
 
 export function GearRatioBench({ className }: { className?: string }) {
   const descriptionId = `${useId()}-description`;
   const [driveId, setDriveId] = useState<DriveId>(DEFAULT_DRIVE);
-  const [showLoad, setShowLoad] = useState(false);
+  const [loaded, setLoaded] = useState(true);
   const drive = driveOf(driveId);
   const joint = jointOf(drive);
 
@@ -115,6 +99,7 @@ export function GearRatioBench({ className }: { className?: string }) {
   });
   const live = useRef({
     drive: DEFAULT,
+    loaded: true,
     deg: REST_DEG,
     output: radians(REST_DEG),
     tach: 0,
@@ -127,7 +112,7 @@ export function GearRatioBench({ className }: { className?: string }) {
   const draw = useCallback(() => {
     const s = live.current;
     const r = refs.current;
-    const weights = jointOf(s.drive).weights;
+    const weights = s.loaded ? jointOf(s.drive).weights : 0;
     if (r.cassette) r.cassette.innerHTML = cassetteSvg(s.drive, s.drive.ratio * s.output, s.output);
     if (r.lever) r.lever.innerHTML = leverSvg(s.deg, weights);
     if (r.tach) r.tach.innerHTML = needleSvg('tach', tachAngle(s.tach));
@@ -190,21 +175,19 @@ export function GearRatioBench({ className }: { className?: string }) {
   }, [inView, kick]);
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
-  const choose = (next: DriveId) => {
-    setShowLoad(false);
+  const setBench = (next: DriveId, withWeights: boolean) => {
     setDriveId(next);
+    setLoaded(withWeights);
     const s = live.current;
     s.drive = driveOf(next);
-    s.program = asksForStillness() ? [] : LIFT.map((p) => ({ ...p }));
+    s.loaded = withWeights;
+    s.deg = REST_DEG;
+    s.output = radians(REST_DEG);
+    s.tach = 0;
+    s.push = Math.log10(jointOf(s.drive).heavier);
+    s.program = withWeights || asksForStillness() ? [] : [...SWEEP];
     s.holding = -1;
     draw();
-    kick();
-  };
-  const run = () => {
-    setShowLoad(true);
-    const s = live.current;
-    s.program = asksForStillness() ? [] : LIFT.map((p) => ({ ...p }));
-    s.holding = -1;
     kick();
   };
 
@@ -214,37 +197,38 @@ export function GearRatioBench({ className }: { className?: string }) {
       figureId="gear-ratio-bench"
       className={className}
       kicker="Gear ratio"
-      heading="Gearing down trades speed and give for torque"
+      heading="What changes when you gear a motor down?"
       controls={
         <div className="flex flex-wrap items-end gap-x-6 gap-y-1">
-          <PresetGroup label="The gear cassette" presets={PRESETS} value={driveId} onChange={choose} testId="gear-drive" />
+          <PresetGroup label="The gear cassette" presets={PRESETS} value={driveId} onChange={(next) => setBench(next, loaded)} testId="gear-drive" />
           <button
             type="button"
             data-brand-control-id="control:secondary-action"
             data-pagefind-ignore
             data-testid="gear-run"
-            onClick={run}
+            onClick={() => setBench(driveId, !loaded)}
             className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
           >
-            Run the lift
+            {loaded ? 'Turn the empty joint' : 'Show the loaded lever'}
           </button>
         </div>
       }
       stage={
         <AnatomyStage
           viewWidth={WIDTH}
-          hint="Blue lever is the joint · weights 5 kg · dials: speed and push-back"
-          readout={readoutFor(drive)}
-          status={showLoad ? `Model load limit: about ${f.holds} kg at 25 cm from the joint` : 'Teaching model, real gear ratios'}
+          hint={loaded ? 'Each weight is 5 kg, hung 25 cm from the joint' : 'The hanger is off. Compare the same sweep with each gear.'}
+          readout={readoutFor(drive, loaded)}
+          status={`Right dial · rotor inertia at the joint is ${f.heavier} times the motor’s own`}
           data-testid="gear-stage"
           data-drive={driveId}
+          data-loaded={loaded}
         >
           <div ref={host}>
             <IsoFigure
               width={WIDTH}
               height={HEIGHT}
               fit={PHONE_FIT}
-              label={`An actuator test bench: a motor drives a lever through a gear cassette with its cover off. With the ${drive.label.toLowerCase()} cassette the lever holds ${joint.weights} weights of 5 kg, the joint turns at most ${f.speed} times a minute, and the motor feels ${f.heavier} times heavier to a push from outside.`}
+              label={loaded ? `Gear bench holding ${joint.weights * WEIGHT_KG} kg at rest` : 'Gear bench with the weights removed'}
               describedBy={descriptionId}
             >
               {PARTS.map((part, index) => {
@@ -263,13 +247,19 @@ export function GearRatioBench({ className }: { className?: string }) {
           </div>
         </AnatomyStage>
       }
-      caption="Gearing a motor down multiplies its force but divides its speed, and makes the joint far harder to push back."
+      caption="A higher ratio lets the same motor hold more weight. Take the weights off to see how much slower the joint turns."
       method={
         <>
           <p>
-            A ratio of N multiplies torque by N, divides speed by N and multiplies the rotor&apos;s inertia, as felt at
-            the joint, by N squared. One teaching motor with the MIT Cheetah&apos;s rotor drives three real ratios: 5.8,
-            36 and 100 to 1.
+            At rest, the motor can briefly supply 2.5 N·m. With no load it turns at 3,000 rpm.
+            Multiply peak torque by the ratio and its assumed transmission factor (95%, 90% and 75% in order).
+            The horizontal lever shows the largest whole stack of 5 kg weights this torque can hold.
+            The model ignores the lever and hanger mass.
+          </p>
+          <p>
+            The left dial shows joint speed. The empty sweep uses motor speed divided by the ratio
+            and omits acceleration at the ends. The right dial shows reflected rotor inertia on a logarithmic scale.
+            Its multiplier is the gear ratio squared. It describes the torque needed to accelerate the rotor through the joint.
           </p>
           <ChartDescription
             id={descriptionId}
@@ -279,9 +269,9 @@ export function GearRatioBench({ className }: { className?: string }) {
             description={describe(drive)}
             rowHeader="gear cassette"
             columns={[
-              { header: 'torque at the joint (newton-meters)', numeric: true },
-              { header: 'top speed (turns a minute)', numeric: true },
-              { header: 'motor feels this many times heavier', numeric: true },
+              { header: 'peak torque at rest (N·m)', numeric: true },
+              { header: 'unloaded speed (rpm)', numeric: true },
+              { header: 'rotor inertia multiplier', numeric: true },
             ]}
             rows={DRIVES.map((d) => {
               const v = figuresOf(d);
@@ -295,11 +285,11 @@ export function GearRatioBench({ className }: { className?: string }) {
           <a data-brand-control-id="control:link-focus" href="https://doi.org/10.1109/TRO.2016.2640183" target="_blank" rel="noopener" className="underline-offset-2">
             Wensing et al. (2017)
           </a>
-          ;{' '}
+          {' · '}
           <a data-brand-control-id="control:link-focus" href="https://arxiv.org/abs/2509.09364" target="_blank" rel="noopener" className="underline-offset-2">
             Ficht, Denninger and Behnke (2025)
           </a>
-          ;{' '}
+          {' · '}
           <a data-brand-control-id="control:link-focus" href="https://www.harmonicdrive.net/_hd/content/documents1/CSG-CSF_Component.pdf" target="_blank" rel="noopener" className="underline-offset-2">
             Harmonic Drive CSG/CSF catalog
           </a>

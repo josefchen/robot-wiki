@@ -7,6 +7,11 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'humanego-2026', title: 'HumanEgo: Zero-Shot Robot Learning from Minutes of Human Egocentric Videos',
+    authors: ['Zhi (Leo) Wang', 'Botao He', 'Kelin Yu', 'Seungjae Lee', 'Ruohan Gao', 'Furong Huang', 'Yiannis Aloimonos'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2605.24934', url: 'https://arxiv.org/abs/2605.24934', type: 'paper',
+  },
+  {
     id: 'cleo-robot-dev-2026', title: 'From Robot-Use To Robot-Dev Agents',
     authors: ['Junyi Zhang', 'Wenli Xiao', 'Zihan Wang', 'Jiaxin Ge', 'Chuyao Fu', 'Haozhe Jiang', 'Ken Zheng',
       'Shaofeng Yin', 'Xiuyu Li', 'Pieter Abbeel', 'Guanya Shi', 'Trevor Darrell', 'Angjoo Kanazawa', 'Haiwen Feng'],

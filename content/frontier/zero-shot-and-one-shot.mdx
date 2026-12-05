@@ -7,6 +7,7 @@ order: 7
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - humanego-2026
   - cleo-robot-dev-2026
   - simplevla-rl-2025
   - anchor-runtime-2026
@@ -116,6 +117,10 @@ In SimpleVLA-RL, “one” counted the expert demonstration for each task. Each 
 DemoFlow recorded one two-arm demonstration per task, then edited the 3D motion of points and the robot hands to create training examples. Moving a drawer changes which way the hands must travel. Training on that variation gives the policy more than the single motion in the original recording <Cite id="demoflow-2026" />.
 
 On a physical robot, training from one recording plus edits led to **22 successful drawer trials out of 25**. Training from 25 unedited demonstrations led to **11 out of 25**. For Lego disassembly the corresponding counts were 15 and four. The Lego method also trained the model to distinguish the requested pair of bricks. One model supplied all 25 trials in each condition. Training another model from a different source recording would test how much the choice of the first demonstration matters. [Physical results for all four tasks](https://arxiv.org/html/2611.40688v1#S4.T5)
+
+### Can a robot learn a task from a person alone?
+
+HumanEgo trained on about **45 human demonstrations per task**, recorded with head-worn cameras. The robot had zero demonstrations of its own. Serving bread counted as a success when the bread came to rest on the plate. Across four physical tasks, with 40 attempts per task, the authors report 92.5% mean success after 30 minutes of human video per task and 75% after 15 minutes <Cite id="humanego-2026" />. [Physical trial protocol](https://arxiv.org/html/2605.24934#S4) · [Which tasks have public files?](/data-hardware/open-source-robotics/#record-a-human-demonstration)
 
 ## The arm can be new while the task is familiar
 

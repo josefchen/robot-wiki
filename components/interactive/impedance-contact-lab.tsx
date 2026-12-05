@@ -18,7 +18,6 @@ import {
 import {
   TRANSIENT_CONTACT_LIMIT_CITATION,
   TRANSIENT_CONTACT_LIMIT_LABEL,
-  TRANSIENT_CONTACT_LIMIT_N,
 } from '@/lib/force-limits';
 import { cx } from '@/lib/utils';
 import { ChartDescription } from '@/components/ui';
@@ -56,41 +55,9 @@ import {
   type Part,
 } from '@/components/iso/figures/press-test-stand';
 
-/**
- * ImpedanceContactLab: a one-dimensional compliant-contact lab, drawn as a
- * press test stand (components/iso/figures/press-test-stand.ts). A head
- * slides down a column and presses a fingertip onto a glass vial on a load
- * cell; a force gauge wired to the load cell shows the push, its lit needle
- * the push now and a drag pointer the first bump, the hardest push, against
- * a shaded arc where the glass cracks. "Which arm?" swaps the head: a stiff
- * geared drive that only follows a position (it has no softness knob), an
- * arm that controls its own push (a knob on its motor sets the commanded
- * stiffness K) or the same arm with a coil spring built in. "Softness" turns
- * the knob. Press depth, damping D, the exact readouts and Reset sit in
- * "Adjust more".
- *
- * The teaching move: the stiff arm greys out softness and damping
- * with the NATIVE disabled attribute (a disabled control is honestly
- * unavailable rather than focusable-and-inert) and its push runs off the
- * gauge, because a position loop has no force channel at all.
- *
- * Every change of arm or setting presses again: the head lifts, comes down
- * and the contact plays out from the deterministic simulation, slowed for
- * the eye, then rests on the still pose (fingertip on the glass, needle at
- * the settled push, pointer at the first bump, the glass cracked or not).
- * The page opens on that still pose; reduced motion jumps to it.
- *
- * The gauge's only reference is the crush force. The transient
- * contact-force limit from the shared lib/force-limits module sits about
- * ten times higher, off the gauge; the method fold states it, with its
- * citation, in the string the frontier safety instrument also renders.
- *
- * Interactive contract: deterministic simulation recomputed from pure
- * functions on every input change, native range inputs and a native radio
- * group (keyboard-accessible), readouts, Reset restoring the opening
- * settings, fixed SVG viewport (no layout shift).
- */
-
+/** The gauge shows the current sample and holds the largest force reached.
+ * Each setting replays the same contact trace used by the static description.
+ * The first render and reduced-motion view show the end of the run. */
 const HARDWARE_OPTIONS: ReadonlyArray<{ value: HardwareMode; label: string }> = [
   { value: 'position', label: 'Stiff arm' },
   { value: 'torque', label: 'Arm that controls its own push' },
@@ -100,8 +67,6 @@ const HARDWARE_OPTIONS: ReadonlyArray<{ value: HardwareMode; label: string }> = 
 const OUTCOME_TEXT: Record<TaskOutcome, string> = {
   success: 'object intact',
   crushed: 'object crushed',
-  'over-limit': 'past the human pain limit',
-  unbounded: 'no force control',
 };
 
 /**
@@ -138,24 +103,24 @@ const smooth = (t: number) => {
 /** The spring arm's squeeze, in world units, for a push in newtons. */
 const squeezeOf = (newtons: number) => (newtons / SEA_SPRING_STIFFNESS_N_PER_M) * 1000 * SQUEEZE_PER_MM;
 
-/** The still pose: the fingertip resting on the glass after the contact has settled. */
-export function stillPose(hardware: HardwareMode, run: ContactRun, outcome: TaskOutcome): PressPose {
-  const stiff = hardware === 'position';
-  const newtons = stiff ? STOP_N : run.steadyForceN;
+function contactPose(hardware: HardwareMode, sample: ContactRun['steps'][number]): PressPose {
   return {
-    lift: 0,
-    squeeze: hardware === 'sea' ? squeezeOf(newtons) : 0,
-    newtons,
-    peak: stiff ? STOP_N : Math.min(run.peakForceN, STOP_N),
-    crack: outcome === 'success' ? 0 : 1,
-    pressing: false,
+    lift: Math.max(0, -sample.state.x) * 1000 * APPROACH_PER_MM,
+    squeeze: hardware === 'sea' ? squeezeOf(sample.forceN) : 0,
+    newtons: Math.min(sample.forceN, STOP_N),
+    peak: Math.min(sample.peakForceN, STOP_N),
+    crack: sample.peakForceN >= CRUSH_N ? 1 : 0,
+    pressing: true,
   };
 }
 
+export function stillPose(hardware: HardwareMode, run: ContactRun): PressPose {
+  return { ...contactPose(hardware, run.steps[run.steps.length - 1]!), pressing: false };
+}
+
 /** The pose `t` page seconds into a press that started from `from`. */
-export function pressAt(t: number, hardware: HardwareMode, run: ContactRun, outcome: TaskOutcome, from: PressPose): PressPose {
-  const end = stillPose(hardware, run, outcome);
-  const approach = 0.5 * APPROACH_PER_MM;
+export function pressAt(t: number, hardware: HardwareMode, run: ContactRun, from: PressPose): PressPose {
+  const approach = Math.max(0, -run.steps[0]!.state.x) * 1000 * APPROACH_PER_MM;
   if (t <= PRESS.lift) {
     const s = smooth(t / PRESS.lift);
     const k = 1 - s;
@@ -168,53 +133,21 @@ export function pressAt(t: number, hardware: HardwareMode, run: ContactRun, outc
   const runStart = PRESS.lift + PRESS.descend;
   const runEnd = runStart + HORIZON_S * PRESS.slow;
   const sampleAt = (seconds: number) => Math.min(run.steps.length - 1, Math.max(0, Math.floor(seconds * 1000 + 1e-9)));
-  const stiff = hardware === 'position';
-  const contactIndex = run.steps.findIndex((step) => step.forceN > 0);
-  const poseAt = (index: number): PressPose => {
-    const { state, forceN } = run.steps[index]!;
-    const off = Math.max(0, -state.x) * 1000 * APPROACH_PER_MM;
-    let peak = 0;
-    for (let k = 0; k <= index; k += 1) peak = Math.max(peak, run.steps[k]!.forceN);
-    if (stiff) {
-      const touched = contactIndex >= 0 && index >= contactIndex;
-      return { lift: touched ? 0 : off, squeeze: 0, newtons: touched ? STOP_N : 0, peak: touched ? STOP_N : 0, crack: touched ? 1 : 0, pressing: true };
-    }
-    const newtons = Math.min(forceN, STOP_N);
-    return {
-      lift: forceN > 0 ? 0 : off,
-      squeeze: hardware === 'sea' && forceN > 0 ? squeezeOf(forceN) : 0,
-      newtons,
-      peak: Math.min(peak, STOP_N),
-      crack: peak > CRUSH_N ? 1 : 0,
-      pressing: true,
-    };
-  };
-  if (t <= runEnd) return poseAt(sampleAt((t - runStart) / PRESS.slow));
-  const last = poseAt(run.steps.length - 1);
-  if (t >= runEnd + PRESS.settle) return end;
-  const s = smooth((t - runEnd) / PRESS.settle);
-  const mix = (a: number, b: number) => a + (b - a) * s;
-  return {
-    lift: mix(last.lift, end.lift),
-    squeeze: mix(last.squeeze, end.squeeze),
-    newtons: mix(last.newtons, end.newtons),
-    peak: mix(last.peak, end.peak),
-    crack: Math.max(last.crack, end.crack),
-    pressing: true,
-  };
+  if (t < runEnd) return contactPose(hardware, run.steps[sampleAt((t - runStart) / PRESS.slow)]!);
+  return stillPose(hardware, run);
 }
 
 /** The first bump against the crush force, in the reader's words. */
 function bumpWords(peakN: number): string {
   if (peakN > AXIS_MAX_N) return 'off the scale, far past the crushing force';
+  if (peakN === CRUSH_LIMIT_N) return 'at the crushing force';
   if (peakN > CRUSH_LIMIT_N) return 'past the crushing force';
   if (peakN >= 0.8 * CRUSH_LIMIT_N) return 'just under the crushing force';
   return 'well under the crushing force';
 }
 
 /** The resting readout: the first bump and where it falls. */
-export function stillReadout(hardware: HardwareMode, run: ContactRun): string {
-  if (hardware === 'position') return 'No force control: the push runs off the scale';
+export function stillReadout(run: ContactRun): string {
   return `Peak push ${run.peakForceN.toFixed(1)} newtons · ${bumpWords(run.peakForceN)}`;
 }
 
@@ -308,7 +241,7 @@ export function ImpedanceContactLab({ className }: { className?: string }) {
   const positionMode = params.hardware === 'position';
   // One run per setting: the press replays it and the still pose ends on it.
   const run = useMemo(() => simulateContact(params), [params]);
-  const outcome = classifyOutcome(params, run);
+  const outcome = classifyOutcome(run);
   const armLabel = HARDWARE_OPTIONS.find((o) => o.value === params.hardware)?.label ?? '';
 
   const setParam = <K extends keyof LabParams>(key: K, value: LabParams[K]) =>
@@ -319,7 +252,7 @@ export function ImpedanceContactLab({ className }: { className?: string }) {
   // Every change of arm or setting presses again, a moment after the reader stops moving the control; the
   // first render is the still pose, and reduced motion jumps to the still pose.
   const hardware = params.hardware;
-  const still = stillPose(hardware, run, outcome);
+  const still = stillPose(hardware, run);
   const refs = useRef<StandRefs>({
     head: new Map(), tip: new Map(), needle: null, peak: null, peakTip: null, crack: null, springBack: null,
     springBackCore: null, springFront: null, springFrontCore: null, springEnds: null,
@@ -328,15 +261,16 @@ export function ImpedanceContactLab({ className }: { className?: string }) {
   const shown = useRef<PressPose>(still);
   /** The run the stand last came to rest on: a re-run of the effect for the same run (React's dev double run) never presses. */
   const pressed = useRef<ContactRun | null>(null);
-  const [pressing, setPressing] = useState(false);
+  const [playingRun, setPlayingRun] = useState<ContactRun | null>(null);
+  const pressing = playingRun === run;
   // A layout effect, so the stand is redrawn where it was before the browser paints the new setting's props.
   useLayoutEffect(() => {
     const readout = stageRef.current?.closest('[data-anatomy-stage]')?.querySelector<HTMLElement>('[data-readout]');
-    const rest = stillPose(hardware, run, outcome);
+    const rest = stillPose(hardware, run);
     const settle = () => {
       shown.current = rest;
       drawStand(refs.current, rest);
-      if (readout) readout.textContent = stillReadout(hardware, run);
+      if (readout) readout.textContent = stillReadout(run);
     };
     const first = pressed.current === null || pressed.current === run;
     pressed.current = run;
@@ -350,33 +284,38 @@ export function ImpedanceContactLab({ className }: { className?: string }) {
     drawStand(refs.current, from);
     if (readout) readout.textContent = pressingReadout(from);
     const tick = (now: number) => {
+      if (asksForStillness()) {
+        settle();
+        setPlayingRun(null);
+        return;
+      }
       if (!start) start = now;
       const t = (now - start) / 1000;
-      const pose = pressAt(t, hardware, run, outcome, from);
+      const pose = pressAt(t, hardware, run, from);
       shown.current = pose;
       drawStand(refs.current, pose);
       if (t >= PRESS_SECONDS) {
         settle();
-        setPressing(false);
+        setPlayingRun(null);
         return;
       }
       if (readout) readout.textContent = pressingReadout(pose);
       frame = requestAnimationFrame(tick);
     };
     const wait = window.setTimeout(() => {
-      setPressing(true);
+      setPlayingRun(run);
       frame = requestAnimationFrame(tick);
     }, 220);
     return () => {
       window.clearTimeout(wait);
       cancelAnimationFrame(frame);
     };
-  }, [hardware, run, outcome]);
+  }, [hardware, run]);
 
   const constraint = roleColour('constraint');
   const failedTone = outcome === 'success' ? undefined : { color: constraint };
-  const depthMm = (params.depthM * 1000).toFixed(1);
-  const peakText = positionMode ? 'unbounded' : `${run.peakForceN.toFixed(1)} N`;
+  const depthMm = (params.depthM * 1000).toFixed(2).replace(/(\.\d)0$/, '$1');
+  const peakText = `${run.peakForceN.toFixed(1)} N`;
 
   // The accessible-name baseline reads aria-label attributes from source, so each slider keeps its own.
   const sliderProps = (
@@ -444,6 +383,7 @@ export function ImpedanceContactLab({ className }: { className?: string }) {
           type="range"
           data-brand-control-id="control:input"
           {...sliderProps('depthM', SLIDER_SPECS.depth, 'depth')}
+          aria-valuetext={`${depthMm} millimeters`}
           aria-label={`How far it presses in: commanded press depth in millimeters, currently ${depthMm}`}
         />
       </ControlField>
@@ -463,13 +403,11 @@ export function ImpedanceContactLab({ className }: { className?: string }) {
       </ControlField>
       <InstrumentReset onClick={reset} aria-label="Reset the lab to the arm that controls its own push" />
       <InstrumentReadout className="flex basis-full flex-wrap gap-x-3">
+        {!positionMode && <span>stiffness <span data-testid="impedance-stiffness-value">{params.stiffnessKNPerM.toFixed(0)}</span> N/m</span>}
         <span>
-          softness <span data-testid="impedance-stiffness-value">{params.stiffnessKNPerM.toFixed(0)}</span> N/m
-        </span>
-        <span>
-          settles at{' '}
+          static balance{' '}
           <span data-testid="impedance-steady-readout">
-            {positionMode ? 'unbounded' : `${run.steadyForceN.toFixed(1)} N`}
+            {run.steadyForceN.toFixed(1)} N
           </span>
         </span>
         <span>
@@ -551,15 +489,15 @@ export function ImpedanceContactLab({ className }: { className?: string }) {
       data-testid="impedance-lab"
       className={className}
       kicker="Impedance control"
-      heading={positionMode ? "The stiff position-following arm crushes the glass" : outcome === 'success' ? "Force control keeps contact below the glass's crushing force" : "This force-control setting still crushes the glass"}
+      heading="Will the vial survive the press?"
       controls={controls}
       adjust={adjust}
       stage={
         <AnatomyStage
           viewWidth={STAGE_WIDTH}
-          hint={pressing ? 'Pressing, slowed for the eye' : 'Pick an arm and how stiff it is, then press'}
-          readout={stillReadout(hardware, run)}
-          status="Illustrative model, not measured"
+          hint={pressing ? 'Pressing, slowed for the eye' : 'Change a setting to replay the press'}
+          readout={stillReadout(run)}
+          status="Simulated contact"
           data-testid="impedance-press"
           data-arm={hardware}
         >
@@ -570,9 +508,7 @@ export function ImpedanceContactLab({ className }: { className?: string }) {
                 viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
                 role="img"
                 focusable="false"
-                aria-label={`A fingertip pressing a fragile object: the push over time peaks at ${
-              positionMode ? 'an unbounded force' : `${run.peakForceN.toFixed(1)} newtons`
-            }, ${OUTCOME_TEXT[outcome]}.`}
+                aria-label="Contact force and the vial’s crush limit"
                 aria-describedby={descriptionId}
                 data-testid="impedance-chart"
               >
@@ -596,30 +532,34 @@ export function ImpedanceContactLab({ className }: { className?: string }) {
           </div>
         </AnatomyStage>
       }
-      caption="Force control can keep the push under the glass's 25-newton crushing force, while the stiff position-following arm crushes it."
+      caption="The blue needle shows the current push. The dark pointer holds the peak. The vial cracks when the peak reaches 25 newtons."
       method={
         <>
           <p>
-            A {EFFECTIVE_MASS_KG} kg fingertip pressed {depthMm} mm into a{' '}
-            {ENVIRONMENT_STIFFNESS_N_PER_M / 1000} kN/m object that crushes at {CRUSH_LIMIT_N} N; the stiff arm only
-            follows position, so its position error sets the force. The human pain limit is about {Math.round(TRANSIENT_CONTACT_LIMIT_N / CRUSH_LIMIT_N)} times the crush force:{' '}
-            <span data-testid="impedance-limit-label">{TRANSIENT_CONTACT_LIMIT_LABEL}</span>, measured with a
-            wedge-shaped impactor <CiteRef id={TRANSIENT_CONTACT_LIMIT_CITATION} />.
+            The model assumes a {ENVIRONMENT_STIFFNESS_N_PER_M / 1000} kN/m contact spring and a vial that cracks
+            at {CRUSH_LIMIT_N} N. The ideal position drive advances to the selected depth in 0.2 s.
+            The other drives move a {EFFECTIVE_MASS_KG} kg mass from 0.5 mm above the vial.
+            After a crack, the gauge shows the force an intact spring would require.
+          </p>
+          <p>
+            Static balance is the force if the arm comes to rest. The blue needle ends at 0.6 s.
+            With zero damping the mass can still be moving then.
+          </p>
+          <p>
+            Human contact was measured in a separate experiment. <span data-testid="impedance-limit-label">{TRANSIENT_CONTACT_LIMIT_LABEL}</span> <CiteRef id={TRANSIENT_CONTACT_LIMIT_CITATION} />
           </p>
           <ChartDescription
             id={descriptionId}
             form="state"
             summary="Current contact lab settings and outcome"
-            description={
-              positionMode
-                ? 'With the stiff arm selected, softness and damping are unavailable and the contact force is unbounded by construction: the position loop has no force channel.'
-                : `On the ${armLabel.toLowerCase()} at press depth ${depthMm} mm, stiffness ${params.stiffnessKNPerM.toFixed(0)} N/m and damping ${params.dampingNPerM.toFixed(0)} N·s/m, the contact peaks at ${run.peakForceN.toFixed(1)} N, ${run.peakForceN > CRUSH_LIMIT_N ? 'over' : 'under'} the ${CRUSH_LIMIT_N} N crush force, and settles at ${run.steadyForceN.toFixed(1)} N; the ${TRANSIENT_CONTACT_LIMIT_N} N pain limit for a brief knock to a person is ${run.peakForceN > TRANSIENT_CONTACT_LIMIT_N ? 'exceeded' : 'not reached'}: ${OUTCOME_TEXT[outcome]}.`
-            }
+            open
+            description={`At ${depthMm} mm, the ${armLabel.toLowerCase()} reaches a peak contact force of ${peakText}. The vial’s assumed crush limit is ${CRUSH_LIMIT_N} N. It ${outcome === 'success' ? 'stays intact' : 'cracks'}.`}
             states={[
               { label: 'depth', value: `${depthMm} mm` },
-              { label: 'K', value: positionMode ? 'n/a' : `${params.stiffnessKNPerM.toFixed(0)} N/m` },
-              { label: 'D', value: positionMode ? 'n/a' : `${params.dampingNPerM.toFixed(0)} N·s/m` },
+              { label: 'stiffness', value: positionMode ? 'n/a' : `${params.stiffnessKNPerM.toFixed(0)} N/m` },
+              { label: 'damping', value: positionMode ? 'n/a' : `${params.dampingNPerM.toFixed(0)} N·s/m` },
               { label: 'peak', value: peakText },
+              { label: 'force at 0.6 s', value: `${run.steps[run.steps.length - 1]!.forceN.toFixed(1)} N` },
               { label: 'outcome', value: OUTCOME_TEXT[outcome] },
             ]}
           />

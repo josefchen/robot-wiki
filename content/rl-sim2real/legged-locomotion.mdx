@@ -7,6 +7,7 @@ order: 5
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - visir-parkour-2026
   - asimov-locomotion-2026
   - hwangbo-2019
   - lee-2020
@@ -50,7 +51,6 @@ citations:
   - rubiks-quadruped-2026
   - bd-atlas-on-a-roll-2026
   - agility-digit-5-2026
-  - agility-nasdaq-2026
   - fcts-parkour-2026
   - polymorph-2026
   - space-quadruped-rl-2026
@@ -91,11 +91,11 @@ In 2020 Lee and colleagues showed that quadruped locomotion policies could be de
 
 Miki and colleagues augmented Lee and colleagues' method with access to a terrain map, using a learned gating mechanism to fall back on proprioception when the terrain map is misleading. This allowed ANYmal to complete the 2.2 km, 120 m elevation gain hike up Etzel in 78 minutes (76 estimated by the planner) without falling <Cite id="miki-2022" />.
 
-Also: terrain under the hind feet from one front camera <Cite id="agarwal-vision-2022" />.
+Agarwal and colleagues used the history from a single forward-facing camera to infer terrain the hind feet were about to reach <Cite id="agarwal-vision-2022" />.
 
 Training became fast. Rudin and colleagues trained flat-ground locomotion in less than four minutes on one GPU, and locomotion on uneven terrain for 4,096 simulated ANYmals in less than twenty minutes <span className="max-sm:[&_[role=tooltip]]:-left-4"><Cite id="rudin-2021" /></span>. They also introduced a learning <Term id="curriculum-learning">curriculum</Term> inspired by games: simulated robots that walk over a terrain tile are moved to a more difficult tile, and robots that fail are moved to an easier tile. The environment has been open-sourced as `legged_gym` <Cite id="legged-gym-repo-2021" />.
 
-Also: 20 minutes on one consumer GPU, then a lunar-analog site <Cite id="space-quadruped-rl-2026" />.
+Naik and colleagues later trained a policy in about 20 minutes on a consumer GPU and took the robot to a lunar-analog test site <Cite id="space-quadruped-rl-2026" />.
 
 <TerrainCurriculum className="my-6" />
 
@@ -109,6 +109,14 @@ Agile skills and new bodies followed.
 | Raibo (2023) | A cheap model of sand | 3.03 m/s on a beach, feet buried <Cite id="choi-2023" /> |
 | FCTS (2026) | Builds terrain where the policy last failed | 85.8% on a medium course, against 28.4% for the best baseline <Cite id="fcts-parkour-2026" /> |
 | PolyMorph (2026) | One policy for two, three and four legs | Real quadrupeds, no per-robot retraining <Cite id="polymorph-2026" /> |
+
+### Can the robot see where to put its feet?
+
+On a single line of stepping stones, a small depth error can put a foot in a gap. Wang and colleagues compared two ways to train and run the same kind of walking policy on an A2 quadruped. One trained on deliberately corrupted depth images and used filtered camera depth on the robot. ViSiR-Parkour trained on clean simulated depth and used a learned stereo estimator on the robot <Cite id="visir-parkour-2026" />.
+
+Each method had five physical attempts on each of twelve courses. Both cleared the stairs five times. On the single line of stones the baseline cleared **0 of 5** and ViSiR cleared **4 of 5**. Across all courses the counts were **33 of 60** and **53 of 60**. Training images and the deployed depth estimator changed together, so the gain measures their combined effect. [Hardware results by course, table VII](https://arxiv.org/html/2611.39105v2#S7.T7)
+
+The team also filmed outdoor obstacles. Those clips show where the robot went. The twelve-course comparison supplies the repeated attempts. [Outdoor cases and project videos](https://visir-parkour.github.io/)
 
 ## A gait is a timing pattern
 
@@ -154,7 +162,7 @@ A separate experiment asked how much variation to use in training. At the measur
 
 Spot now runs a learned policy in addition to its model-based controller (which once evaluated dozens of <Term id="mpc">model-predictive control</Term> plans in under a millisecond). Boston Dynamics says Spot falls less with the learned controller, even on extremely slick surfaces, and that they evaluate policies by running them on an internal fleet for over 2,000 hours per week <Cite id="bd-spot-rl-2024" />.
 
-Also: model-based control with MuJoCo inside the optimizer <Cite id="mujoco-ilqr-2026" />.
+A model-based alternative runs MuJoCo inside the optimizer to predict the next part of the gait <Cite id="mujoco-ilqr-2026" />.
 
 Atlas learns its skills, mostly in simulation.
 
@@ -169,7 +177,7 @@ Atlas learns its skills, mostly in simulation.
 
 The controller for Agility's Digit contains under one million parameters and trains in three or four days despite simulating decades of experience; the resulting policies transfer zero-shot to the real robot <Cite id="agility-wbc-2025" />. Agility's Digit 5 (15 September 2026) benefits from more than 65,000 hours of real-world experience and lifts up to 50 lb (22.7 kg) <Cite id="agility-digit-5-2026" />.
 
-Also: Agility on Nasdaq <Cite id="agility-nasdaq-2026" />, Figure's S0 climbing stairs from camera input <Cite id="figure-s0-2026" />.
+Figure demonstrated its S0 controller climbing stairs from camera input <Cite id="figure-s0-2026" />.
 
 <span id="what-the-lineage-does-not-solve" />
 ## Contact remains the hard part
