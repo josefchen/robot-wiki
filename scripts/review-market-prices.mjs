@@ -129,3 +129,29 @@ export async function checkQuoteTerms(body, readPublic) {
   }));
   return { unit: 'seller quotes and buyer order terms', results, matches: results.every(result => result.matches) };
 }
+
+// The stored demo output lets readers change the review cutoff without rerunning a model.
+export async function checkReviewScores(body, read) {
+  const citation = CITATIONS.find(source => source.id === 'eventual-daft-review-2026');
+  const match = citation?.url.match(/^https:\/\/github\.com\/(Eventual-Inc\/daft-physical-ai)\/blob\/([a-f0-9]{40})\/(examples\/rewards\/demo\.md)$/);
+  if (!match) throw new Error('Expected Eventual’s versioned walkthrough');
+  const url = 'https://raw.githubusercontent.com/' + match.slice(1).join('/');
+  const source = await read(url);
+  const cutoff = Number(source.match(/\["robometer_success"\]\[-1\] < ([\d.]+)/)?.[1]);
+  const episodes = [...source.matchAll(/^ep(\d+) \((.+)\):\s+progress = \[([^\]]+)\]\s+success\s+= ([\d.]+) \(final frame\)/gm)]
+    .map(([, id, task, progress, score]) => ({ id: Number(id), task, frames: progress.split(',').length, score: Number(score) }));
+  const section = body.split('### Which clips need review?')[1]?.split('\n##')[0] ?? '';
+  const bowl = episodes.find(e => e.task.includes('white bowl'));
+  const pudding = episodes.find(e => e.task.includes('chocolate pudding'));
+  const flagged = episodes.filter(e => e.score < cutoff);
+  const lowerCutoff = Number(section.match(/Try a cutoff of ([\d.]+)\./)?.[1]);
+  const retained = episodes.filter(e => e.score < lowerCutoff);
+  return { url, unit: 'episodes selected for human review by their final simulated success scores', cutoff, lowerCutoff,
+    episodes, flagged: flagged.map(e => e.id), retained: retained.map(e => e.id),
+    matches: episodes.length === 5 && episodes.every(e => e.frames === 8) && section.includes('eight frames from each of five simulated LIBERO episodes') &&
+      section.includes('below ' + cutoff.toFixed(2) + ' flagged two placements') && flagged.length === 2 &&
+      flagged.includes(bowl) && flagged.includes(pudding) && section.includes('white bowl scored ' + bowl.score.toFixed(2)) &&
+      section.includes('chocolate pudding scored ' + pudding.score.toFixed(2)) &&
+      lowerCutoff > 0 && lowerCutoff < cutoff && retained.length === 1 && retained[0] === pudding &&
+      section.includes('Only the pudding stays on the review list') };
+}

@@ -196,8 +196,8 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
         bar: 'Clearance for each indication',
         record: {
           article: 'adjacent/surgical',
-          text: 'Hugo cleared for urologic procedures on December 3, 2025',
-          citationId: 'medtronic-hugo-clearance-2025',
+          text: 'Hugo gained US general-surgery clearance in November 2026',
+          citationId: 'fda-hugo-general-2026',
         },
       },
       {
@@ -639,7 +639,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'adjacent',
     'surgical',
     'Surgical Robotics',
-    'From da Vinci to Hugo and OTTAVA, authorized one indication at a time.',
+    'Who moves the instrument and who aims the camera?',
   ],
   [
     'adjacent',

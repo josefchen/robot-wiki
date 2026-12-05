@@ -742,6 +742,16 @@ export const DEVELOPMENTS: readonly Development[] = [
     reading: { href: '/classical/lighting-and-robot-vision/#why-did-curiosity-wait-for-twilight', label: 'Inspect the rover’s twilight photograph' },
   },
   {
+    id: '51world-aperdata-collection', date: '2026-12-04', area: 'money',
+    what: 'At a Shenzhen event, 51World showed the full AperData range, including head and wrist cameras.',
+    means: 'Founder Li Yi said the company supplies capture hardware and leaves data sales to its partners',
+    doesNotMean: 'The announced production capacity counts devices. An hourly data price needs a purchase and the duration of accepted recordings',
+    sourceUrl: 'https://eu.36kr.com/en/p/4097828190143488',
+    sourceTitle: 'Huang Nan reports from 51World’s Earth Clone Conference 9 (36Kr, 4 Dec 2026)',
+    sourceType: 'reported', wording: 'we do not sell data',
+    reading: { href: '/data-hardware/data-market/#who-can-sell-the-footage', label: 'Trace the rights to the recordings' },
+  },
+  {
     id: 'fofo-training-data-order',
     date: '2026-12-04',
     area: 'money',

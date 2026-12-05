@@ -7656,7 +7656,7 @@ export const CITATIONS: Citation[] = [
     // Live-verified against the FDA database record (2026-08-16): 510(k)
     // K252111, cleared 16 December 2025, trade name "Versius Surgical
     // System (Versius Plus)", applicant CMR Surgical Limited. Backs the
-    // Versius Plus December 2025 clearance in lib/surgical-systems.ts.
+    // December 2025 Versius Plus entry in the surgical article.
     id: 'versius-plus-510k-2025',
     title: '510(k) K252111: Versius Surgical System (Versius Plus)',
     authors: ['U.S. Food and Drug Administration'],
@@ -7669,7 +7669,7 @@ export const CITATIONS: Citation[] = [
     // Live-verified against the FDA database record (2026-08-16): 510(k)
     // K240598, cleared 3 June 2024, trade name "Maestro System (REF100)",
     // applicant Moon Surgical. Backs the commercial Maestro June 2024
-    // clearance in lib/surgical-systems.ts.
+    // clearance in the surgical article.
     id: 'maestro-commercial-510k-2024',
     title: '510(k) K240598: Maestro System (REF100)',
     authors: ['U.S. Food and Drug Administration'],
@@ -23882,6 +23882,7 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
  * "Huang".
  */
 const SURNAME_OVERRIDES: ReadonlyMap<string, string> = new Map([
+  ['Huang Nan', 'Huang'],
   ['Zeng Qingcheng', 'Zeng'],
   ['Jared Di Carlo', 'Di Carlo'],
   ['Johnny Nuñez Cano', 'Nuñez Cano'],

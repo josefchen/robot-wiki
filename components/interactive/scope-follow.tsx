@@ -3,12 +3,16 @@
 import { useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { INSTRUMENT_SECONDARY_CONTROL_CLASS, InstrumentFigure, PresetGroup, type Preset } from '@/components/ui/instrument';
 import { AnatomyStage } from '@/components/iso/anatomy-stage';
+import { iso } from '@/components/iso/iso-kit';
 import { Dots, IsoFigure, Line, Solid } from '@/components/iso/react/draw';
 import { asksForStillness } from '@/components/iso/react/live';
 import {
   HEIGHT,
+  FAR_TIP,
+  P,
   PARTS,
   STILL_POSE,
+  STILL_TIP,
   TASK_SECONDS,
   TIP_Z,
   WIDTH,
@@ -33,7 +37,7 @@ import {
  * instruments. Two instruments, the surgeon's, enter the trainer through two
  * ports; a robot arm holds the scope in a third. The scope's pool of light on
  * the peg board, the one lit part, is what the camera sees. With following on,
- * the arm keeps the pool on the right instrument's tip; with it off, the scope
+ * the arm tracks the right instrument while its tip is in the image; with it off, the scope
  * stays where it was put. The still pose shows following on, the pool round the
  * tip. "Run the drill" moves the tip to three pegs in turn and back to where it
  * started, and "Stop the drill" puts it back there at once; dragging on the
@@ -44,7 +48,7 @@ import {
 export type CameraMode = 'placed' | 'follow';
 
 export const CAMERA_MODES: readonly Preset<CameraMode>[] = [
-  { id: 'placed', label: 'Surgeon places it' },
+  { id: 'placed', label: 'Hold camera still' },
   { id: 'follow', label: 'Follows the tip' },
 ];
 
@@ -53,6 +57,7 @@ const DRAG_SECONDS = 0.12;
 
 /** The readout, in words, for a mode and whether the tip is in the picture. */
 export function readoutFor(mode: CameraMode, seen: boolean) {
+  if (mode === 'follow' && !seen) return 'Tip outside image · camera waiting for the tip to reappear';
   const view = seen ? 'tip in view' : 'tip out of view';
   return mode === 'follow' ? `Follows the tip · ${view} · Level 1` : `Held still · ${view} · Level 0`;
 }
@@ -83,6 +88,7 @@ export function ScopeFollow({ className }: { className?: string }) {
   const live = useRef({ mode: 'follow' as CameraMode, pose: STILL_POSE, runAt: -1, runStart: STILL_POSE, runFrom: STILL_POSE.tip, drag: null as null | { id: number; target: [number, number, number] } });
   const host = useRef<HTMLDivElement>(null);
   const seen = inView(pose.aim, pose.tip);
+  const atFarPeg = pose.tip[0] === FAR_TIP[0] && pose.tip[1] === FAR_TIP[1];
 
   // One frame loop while the drill runs, a drag moves the tip, or the scope is still turning toward it.
   useEffect(() => {
@@ -103,13 +109,17 @@ export function ScopeFollow({ className }: { className?: string }) {
         tip = [toward(tip[0], goal[0], dt, DRAG_SECONDS), toward(tip[1], goal[1], dt, DRAG_SECONDS), TIP_Z];
       }
       let aim = state.pose.aim;
-      if (state.mode === 'follow') aim = calm ? lookAt(tip) : followAim(aim, tip, dt);
+      // In the reduced-motion drill a displayed jump stands for a continuous
+      // move between two pegs. An already tracked tip follows that same path.
+      const trackedDrillStep = calm && state.runAt >= 0 && inView(aim, state.pose.tip);
+      const tracking = state.mode === 'follow' && (inView(aim, tip) || trackedDrillStep);
+      if (tracking) aim = calm ? lookAt(tip) : followAim(aim, tip, dt);
       const runDone = state.runAt >= TASK_SECONDS;
       if (runDone) {
         state.runAt = -1;
         setRunning(false);
       }
-      const goal = state.mode === 'follow' ? lookAt(tip) : aim;
+      const goal = tracking ? lookAt(tip) : aim;
       const settled = Math.hypot(aim[0] - goal[0], aim[1] - goal[1]) < 0.02;
       const dragSettled = !state.drag || Math.hypot(tip[0] - state.drag.target[0], tip[1] - state.drag.target[1]) < 0.02;
       const done = state.runAt < 0 && settled && dragSettled;
@@ -136,11 +146,17 @@ export function ScopeFollow({ className }: { className?: string }) {
     setPose(next);
   };
 
+  const placeTip = (tip: Pose['tip']) => {
+    const { aim } = live.current.pose;
+    const canSeeTip = live.current.mode === 'follow' && inView(aim, tip);
+    settleTo({ tip, aim: canSeeTip ? lookAt(tip) : aim });
+  };
+
   const chooseMode = (next: CameraMode) => {
     setMode(next);
     live.current.mode = next;
     if (next === 'follow') {
-      if (still()) settleTo({ tip: live.current.pose.tip, aim: lookAt(live.current.pose.tip) });
+      if (still()) placeTip(live.current.pose.tip);
       else setMoving(true);
     }
   };
@@ -160,8 +176,7 @@ export function ScopeFollow({ className }: { className?: string }) {
     live.current.drag = { id: event.pointerId, target };
     event.currentTarget.setPointerCapture?.(event.pointerId);
     if (still()) {
-      const tip = target;
-      settleTo({ tip, aim: live.current.mode === 'follow' ? lookAt(tip) : live.current.pose.aim });
+      placeTip(target);
     } else setMoving(true);
   };
   const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -170,7 +185,7 @@ export function ScopeFollow({ className }: { className?: string }) {
     const target = pointOf(event);
     if (!target) return;
     drag.target = target;
-    if (still()) settleTo({ tip: target, aim: live.current.mode === 'follow' ? lookAt(target) : live.current.pose.aim });
+    if (still()) placeTip(target);
     else setMoving(true);
   };
   const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -178,16 +193,32 @@ export function ScopeFollow({ className }: { className?: string }) {
   };
 
   const parts = movingAt(pose);
+  const [tipX, tipY] = iso(pose.tip, P);
 
   return (
     <InstrumentFigure
       figureId="scope-follow"
       className={className}
       kicker="Camera following"
-      heading="At level 1 the robot takes over only the camera"
+      heading="Can the camera follow a tool outside its picture?"
       controls={
         <>
           <PresetGroup label="Camera" presets={CAMERA_MODES} value={mode} onChange={chooseMode} testId="scope-mode" />
+          <button
+            type="button"
+            data-brand-control-id="control:secondary-action"
+            data-testid="scope-place-tip"
+            className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
+            onClick={() => {
+              live.current.runAt = -1;
+              live.current.drag = null;
+              setRunning(false);
+              setMoving(false);
+              placeTip(atFarPeg ? STILL_TIP : FAR_TIP);
+            }}
+          >
+            {atFarPeg ? 'Return tip to start' : 'Place tip on far peg'}
+          </button>
           <button
             type="button"
             data-brand-control-id="control:secondary-action"
@@ -217,7 +248,7 @@ export function ScopeFollow({ className }: { className?: string }) {
       stage={
         <AnatomyStage
           viewWidth={WIDTH}
-          hint="Drag on the board to move the right instrument"
+          hint="Drag the tip marked by the dark dot. The lit patch is the camera view."
           readout={readoutFor(mode, seen)}
           status="Schematic: an illustrative trainer and drill"
           data-testid="scope-stage-frame"
@@ -238,9 +269,9 @@ export function ScopeFollow({ className }: { className?: string }) {
             <IsoFigure
               width={WIDTH}
               height={HEIGHT}
-              label="Laparoscopic camera following an instrument tip"
-              description={`A laparoscopic box trainer on a bench: two instruments enter through ports over a peg board, and a robot arm holds the laparoscope in a third port; its lit pool of light on the board is what the camera sees. ${
-                mode === 'follow' ? 'The arm keeps the scope aimed at the right instrument tip.' : 'The scope stays where the surgeon put it.'
+              label="Camera view and instrument tip in a box trainer"
+              description={`Two instruments enter a box trainer over a peg board. A dark dot marks the moving tip. A robot arm holds the camera. The lit patch on the board shows what it sees. ${
+                mode === 'placed' ? 'The camera stays where the surgeon put it.' : seen ? 'The camera follows the visible tip.' : 'The camera holds its last view while the target is outside the image.'
               } The tip is ${seen ? 'in' : 'out of'} view.`}
               describedBy={drawingId}
             >
@@ -252,21 +283,23 @@ export function ScopeFollow({ className }: { className?: string }) {
                   </g>
                 );
               })}
+              <circle data-tip-marker="" cx={tipX} cy={tipY} r={5} fill="var(--anatomy-strong)" stroke="var(--anatomy-paper)" strokeWidth={1.5} />
             </IsoFigure>
           </div>
         </AnatomyStage>
       }
-      caption="At level 1, ScoPilot only aims the camera at the instrument tip; the surgeon still moves every instrument."
+      caption="The surgeon moves the instrument. Camera following needs a visible tip."
       method={
         <>
           <p id={drawingId}>
-            The drawing is a box trainer: two instruments and a robot-held laparoscope enter through fixed ports, and the
-            lit pool is what the scope sees. With following on, the arm turns the scope to keep the pool on the right
-            instrument&apos;s tip; with it off, the tip can leave the picture.
+            The lit patch is the camera image. From the start, place the tip on the far peg. The dark dot lands outside the patch.
+            In this model the camera holds its last angle until the tip comes back into view. During the slower drill
+            the camera can track the tip from peg to peg. The FDA summary describes detecting tools in the displayed
+            video. The drawing illustrates that constraint using a light cone.
           </p>
         </>
       }
-      source="Camera following: Moon Surgical's ScoPilot clearance (2025). Level 1 assistance: Yang et al., Science Robotics (2017)."
+      source="FDA K242323, ScoPilot image processing (2025). Yang and colleagues, surgical autonomy levels (2017)."
     />
   );
 }

@@ -7,6 +7,27 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: '51world-aperdata-orders-2026', title: 'Voluntary announcement - business update',
+    authors: ['51WORLD'], year: 2026, accessedOn: '2026-12-05', venue: 'HKEX, AperData and the Union Image joint venture, 20 August',
+    url: 'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082001433.pdf', type: 'docs',
+  },
+  {
+    id: 'essence-episode-selection-2026', title: 'When the Only Eval Is the Robot',
+    authors: ['Asim Moinuddin', 'Naomi Walker-Garrett'], year: 2026, venue: 'Essence Venture Capital, 13 November',
+    url: 'https://essencevc.beehiiv.com/p/robot-data', type: 'blog',
+  },
+  {
+    id: 'eventual-daft-review-2026', title: 'Reward scoring demo - Robometer on nvidia/LIBERO_LeRobot_v3',
+    authors: ['Eventual'], year: 2026, venue: 'daft-physical-ai, executed LIBERO example',
+    url: 'https://github.com/Eventual-Inc/daft-physical-ai/blob/d11095d2cdd982744af8ef28174195aff7eb4456/examples/rewards/demo.md', type: 'docs',
+  },
+  {
+    id: '51world-collection-partners-2026', title: '51World releases its full line of robot-free collection devices at EC9 and launches Earth Clone W5 (translated title)',
+    authors: ['Huang Nan'], year: 2026, accessedOn: '2026-12-05',
+    venue: '36Kr, remarks by 51World founder Li Yi in Shenzhen, 4 December 2026',
+    url: 'https://eu.36kr.com/en/p/4097828190143488', type: 'press',
+  },
+  {
     id: 'fofo-construction-order-2026',
     title: 'FOFO Enters Embodied AI and Robotics Market with Up to US$3.0 Million Robot Training Data Agreement',
     authors: ['Hang Feng Technology Innovation Co., Ltd.'],

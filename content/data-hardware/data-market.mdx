@@ -14,6 +14,10 @@ citations:
   - padilla-market-november-2026
   - sun-physical-ai-december-2026
   - quist-robot-leasing-2025
+  - 51world-collection-partners-2026
+  - 51world-aperdata-orders-2026
+  - essence-episode-selection-2026
+  - eventual-daft-review-2026
   - stellaris-physical-data-forecast-2026
   - figure-index-contributions
   - figure-index-2026
@@ -153,7 +157,11 @@ Nexscient says a U.S. robotics customer accepted and paid for more than 28,000 h
 
 Michelle Sun’s December report describes robot makers collecting their own data <Cite id="sun-physical-ai-december-2026" />. Figure built Index after vendors struggled to deliver enough varied tasks for Helix <Cite id="figure-index-2026" />. On 5 December its app page showed 28.5 million video uploads and \$35 million paid to contributors. An hourly rate also needs the duration of accepted footage <Cite id="figure-index-contributions" />.
 
-Who can sell footage from a leased robot? In 2025, Will Quist of Slow Ventures proposed financing robot leases and refurbishing used machines for resale <Cite id="quist-robot-leasing-2025" />. The machine’s resale value helps price the lease. To value its recordings, check who can license them and whether another buyer can obtain the same footage.
+### Who can sell the footage?
+
+In its 20 August filing, 51World reported orders for more than 10,000 AperData equipment sets <Cite id="51world-aperdata-orders-2026" />. On 4 December it showed the full range, including head and wrist cameras. Founder Li Yi said partners would handle data sales <Cite id="51world-collection-partners-2026" />. An hourly footage price would require the amount paid for recordings and the hours the buyer accepted.
+
+Will Quist at Slow Ventures proposed financing robot leases and refurbishing the machines for resale. A lab buying recordings made by a leased robot still needs to know who can license the footage <Cite id="quist-robot-leasing-2025" />.
 
 ## What an accepted hour costs
 
@@ -178,6 +186,12 @@ Suppose a robot tightens a cap. Video shows the rotation. A torque reading can t
 Interlatent launched Ivy on 3 December. Its public example checks recorded takes for dropped frames, cameras drifting out of sync and hands leaving the frame. The footage comes from two public datasets. The company deliberately introduced some faults. That makes it possible to check whether a detector finds a known problem <Cite id="interlatent-ivy-qc-2026" />. [Company's test batch](https://www.interlatent.com/#examples) · [Original launch](https://x.com/interlatent/status/2128573271629324688)
 
 Suppose the buyer needs two views of a grasp to agree on when the fingers close. Keep one synchronized recording and make a copy with one camera stream delayed. Give the checker both without identifying the copy. Count how often the checker accepts delayed footage and how often it rejects clean footage. To estimate how often the supplier delivers bad recordings, draw a separate random sample from incoming deliveries before any filtering.
+
+### Which clips need review?
+
+Essence VC asked how a lab could find a particular failure among hours of recordings <Cite id="essence-episode-selection-2026" />. Eventual published a small example using the Robometer video model. It scored eight frames from each of five simulated LIBERO episodes. A final success score below 0.50 flagged two placements for review. The white bowl scored 0.49 and the chocolate pudding scored 0.16 <Cite id="eventual-daft-review-2026" />.
+
+Try a cutoff of 0.40. Only the pudding stays on the review list. The bowl recording and the robot's motion are identical at both cutoffs. A reviewer can play the ending to decide whether the bowl reached the cabinet. [Inspect the five recorded outputs](https://github.com/Eventual-Inc/daft-physical-ai/blob/d11095d2cdd982744af8ef28174195aff7eb4456/examples/rewards/demo.md#filter-with-a-daft-query)
 
 ## Collection costs by method
 

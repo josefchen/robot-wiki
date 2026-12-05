@@ -7,6 +7,7 @@ order: 11
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - open-h-embodiment-2026
   - guided-vtla-2026
   - frequency-prefix-2026
   - fauna-lab-sprout-2026
@@ -113,6 +114,8 @@ These are starting prices from the maker. The Touch uses proprietary sensor modu
 
 For a planner that remembers which object it saw earlier, follow [MemJev’s container-swap test](/manipulation/hierarchical/#which-container-hides-the-red-cube). The lesson records which materials its authors have released.
 
+Eventual’s Apache-2.0 Daft library can read episodes from shared videos and send selected frames to a separate Robometer service. The repository includes five scored examples. [Code and license](https://github.com/Eventual-Inc/daft-physical-ai/tree/d11095d2cdd982744af8ef28174195aff7eb4456) · [Change the cutoff for human review](/data-hardware/data-market/#which-clips-need-review)
+
 ## Build hardware or record a demonstration
 
 ### Build another hand
@@ -192,6 +195,12 @@ To learn from further attempts on a DROID arm, EXPO-FT provides MIT-licensed tra
 NVIDIA’s GR00T N1.7 has a downloadable three-billion-parameter checkpoint under the NVIDIA Open Model License. The newer GR00T 2 research page links the Human-1M sample used to study learning from people. The sample contains training data. Running a given policy also takes its matching checkpoint <Cite id="gr00t-2-2026" />. [N1.7 weights and licence](https://huggingface.co/nvidia/GR00T-N1.7-3B) · [GR00T 2 research and releases](https://research.nvidia.com/labs/gear/gr00t-2/)
 
 Ai2 released Molmo 3 for visual tasks such as estimating the distance to a point. Both public checkpoints include inference code and Apache-2.0 weights. On 5 December the separate training repository still listed its code as forthcoming. The physical arm experiment used a policy built around the smaller model <Cite id="molmo3-report-2026" />. [4B files](https://huggingface.co/allenai/Molmo3-4B/tree/59552be9728184f8ed4a852100119619032ee864) · [8B files](https://huggingface.co/allenai/Molmo3-8B/tree/c142d44cd6a01715a847701b4e6c6c40a5476590) · [Training repository at review](https://github.com/allenai/molmo3/tree/7893ae913cc9246ad375732323c204c10253be60) · [Depth and grasping tests](/classical/perception/#can-a-depth-prediction-pass-and-still-miss-the-grasp)
+
+### Which GR00T-H weights did the study test?
+
+The Open-H-Embodiment study evaluated a GR00T-H model built on GR00T N1.6 <Cite id="open-h-embodiment-2026" />. Its weights carry NVIDIA’s OneWay Noncommercial License. NVIDIA later released a GR00T-H model built on N1.7 under the NVIDIA Open Model License. Both cards describe research uses. The paper’s suturing scores belong to the earlier model. [N1.6-based weights](https://huggingface.co/nvidia/GR00T-H/tree/2143f1529a57a24ba631fcbf847944887e859488) · [N1.7-based weights](https://huggingface.co/nvidia/GR00T-H-N1.7/tree/04938f866d67568a28a7ea429216b325768ba834) · [Suturing experiments](/adjacent/surgical/#who-chose-the-next-surgical-action)
+
+The project publishes training code under Apache-2.0. The Open-H dataset card lists CC BY 4.0 for the collection of recordings. Check the terms for the artifact you plan to reuse. [Code and model licences](https://github.com/NVIDIA-Medtech/GR00T-H/tree/d8369db7c85ae0ae9f2cbd08b5ec2ca52d69af55) · [Dataset card](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-Open-H-Embodiment/blob/e29dda7cabf2a2626634c7822db27695553ae523/README.md)
 
 ### What can you run from the LightNav release?
 

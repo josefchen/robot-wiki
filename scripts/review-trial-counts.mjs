@@ -10,7 +10,8 @@ import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkGripWorld, checkPlannerWait } from './review-world-models.mjs';
 import { checkBowlCollection, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkTactileTrials } from './review-transfer-evidence.mjs';
 import { checkConsecutiveChunks, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution } from './review-execution-evidence.mjs';
-import { checkIndexPayout, checkMarketPrices, checkPaidDelivery, checkQuoteTerms } from './review-market-prices.mjs';
+import { checkIndexPayout, checkMarketPrices, checkPaidDelivery, checkQuoteTerms, checkReviewScores } from './review-market-prices.mjs';
+import { checkSurgicalDecisions, checkSutureTrials } from './review-surgical-decisions.mjs';
 
 async function readPublic(url) {
   const read = async () => {
@@ -290,8 +291,11 @@ export async function checkTrialCounts() {
     ['content/manipulation/rl-finetuning.mdx', body => checkExpoTrials(body, readPublic)],
     ['content/adjacent/space.mdx', body =>
       checkMoxieRuns(body, getImage('moxie-installation-perseverance-2020').caption, readPublic)],
+    ['content/adjacent/surgical.mdx', body => checkSurgicalDecisions(body, readPublic)],
+    ['content/adjacent/surgical.mdx', body => checkSutureTrials(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkMarketPrices(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkIndexPayout(body, readPublic)],
+    ['content/data-hardware/data-market.mdx', body => checkReviewScores(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkPaidDelivery(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkQuoteTerms(body, readPublic)],
     ['content/frontier/zero-shot-and-one-shot.mdx', trackerMeans],

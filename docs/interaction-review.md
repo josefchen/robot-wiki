@@ -2,6 +2,8 @@
 
 ## 5 December 2026
 
+The surgical camera used to jump to a tip outside its image. The experiment now lets a reader lose the tool, hold the camera still and bring the tip back. Following the sources corrected two FDA decisions and separated 290 individual tissue attempts from 20 complete tasks on a silicone pad. In the data market, a December hardware launch and five published Robometer outputs give buyers two different questions to ask about recordings. [Camera experiment, data rights and remaining mobile tables](reviews/2026-12-05-surgical-camera.md)
+
 The longest remaining citation list led to the space robotics table and a figure that read zero while the hand was 38 cm from its post. The same pass checked MOXIE’s total and hourly output, then traced two December data-market announcements to their order and pilot terms. [Fixed-post readings, mission sources and data orders](reviews/2026-12-05-fixed-post.md)
 
 The weekly sweep now ranks pairs of tables by the number of distinct passages they repeat. Nineteen passages disappeared when the Action Chunking table began comparing how many moves each robot actually uses. The same review traced an hour-for-hour claim across three articles and back to a physical bowl experiment. The public-news search reached 20:22:42 UTC. The market follow-up traces a paid 28,000-hour delivery and five original publisher indexes, including Slow Ventures and Core Matter. The 20:50:13 UTC repository check picked up an Isaac Lab change that now gives readers a way to test which bodies a simulated contact sensor is measuring. [Experiments, remaining overlaps and verification](reviews/2026-12-05-executed-steps.md)

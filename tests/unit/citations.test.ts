@@ -241,9 +241,9 @@ describe('citation registry', () => {
       expect(label.includes(' et al. '), label).toBe(citation.authors.length > 1);
       if (organisation) {
         expect(name).toBe(organisation);
-      } else if (first === 'Zeng Qingcheng') {
-        // This maintainer's published byline puts the family name first.
-        expect(name).toBe('Zeng');
+      } else if (first === 'Zeng Qingcheng' || first === 'Huang Nan') {
+        // The maintainer and the 36Kr reporter both publish with the family name first.
+        expect(name).toBe(words[0]);
       } else {
         expect(
           words.length === 1 || !words.some((word) => ORGANIZATION_WORDS.has(word)),

@@ -6,6 +6,30 @@
 import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
+  {
+    id: 'fda-hugo-general-2026', title: 'Hugo RAS System, 510(k) K261444',
+    authors: ['U.S. Food and Drug Administration'], year: 2026, accessedOn: '2026-12-05',
+    venue: 'FDA 510(k) decision, 13 November 2026',
+    url: 'https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K261444', type: 'docs',
+  },
+  {
+    id: 'hugo-general-indications-2026', title: 'Medtronic announces FDA clearance of general surgery procedures for the Hugo robotic-assisted surgery system',
+    authors: ['Medtronic'], year: 2026, accessedOn: '2026-12-05',
+    venue: 'Medtronic, 17 November 2026',
+    url: 'https://news.medtronic.com/2026-11-17-Medtronic-announces-FDA-clearance-of-general-surgery-procedures-for-the-Hugo-TM-robotic-assisted-surgery-RAS-system', type: 'press',
+  },
+  {
+    id: 'fda-versius-plus-gynecology-2026', title: 'Versius Surgical System (Versius Plus), 510(k) K261252',
+    authors: ['U.S. Food and Drug Administration'], year: 2026, accessedOn: '2026-12-05',
+    venue: 'FDA, 21 October 2026, indications for use, page 4',
+    url: 'https://www.accessdata.fda.gov/cdrh_docs/pdf26/K261252.pdf#page=4', type: 'docs',
+  },
+  {
+    id: 'fda-scopilot-image-2025', title: 'Maestro System, 510(k) K242323',
+    authors: ['U.S. Food and Drug Administration'], year: 2025, accessedOn: '2026-12-05',
+    venue: 'FDA, Moon Surgical submission, instrument detection and following',
+    url: 'https://www.accessdata.fda.gov/cdrh_docs/pdf24/K242323.pdf#page=9', type: 'docs',
+  },
   // autonomous-vehicles
   {
     id: 'cygnus-capture-2026',
