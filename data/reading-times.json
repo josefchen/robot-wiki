@@ -80,8 +80,8 @@
     "minutes": 6
   },
   "rl-sim2real/sim2real-transfer": {
-    "words": 2591,
-    "minutes": 13
+    "words": 2795,
+    "minutes": 14
   },
   "rl-sim2real/legged-locomotion": {
     "words": 1716,
@@ -104,7 +104,7 @@
     "minutes": 7
   },
   "rl-sim2real/testing-a-digital-twin": {
-    "words": 1966,
+    "words": 1956,
     "minutes": 10
   },
   "rl-sim2real/choosing-robot-training-data": {
@@ -140,8 +140,8 @@
     "minutes": 7
   },
   "world-models/world-models-vs-simulators": {
-    "words": 2093,
-    "minutes": 10
+    "words": 2119,
+    "minutes": 11
   },
   "data-hardware/data-bottleneck": {
     "words": 2187,
@@ -184,8 +184,8 @@
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
-    "words": 1571,
-    "minutes": 8
+    "words": 1722,
+    "minutes": 9
   },
   "data-hardware/robojev-success-detection": {
     "words": 921,
@@ -220,8 +220,8 @@
     "minutes": 10
   },
   "classical/calibration": {
-    "words": 1404,
-    "minutes": 7
+    "words": 1723,
+    "minutes": 9
   },
   "classical/ros2-for-ml-engineers": {
     "words": 1018,
