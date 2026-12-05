@@ -86,7 +86,7 @@
     },
     "data-hardware/open-source-robotics": {
       "published": "2026-12-05T04:06:14Z",
-      "modified": "2026-12-05T06:02:17Z"
+      "modified": "2026-12-05T06:13:57Z"
     },
     "data-hardware/research-arms-compared": {
       "published": "2026-11-15T08:48:08Z",
@@ -283,7 +283,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-05T06:03:25Z"
+      "modified": "2026-12-05T06:13:57Z"
     },
     "/manipulation/": {
       "modified": "2026-12-05T05:05:01Z"
