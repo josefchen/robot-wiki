@@ -625,7 +625,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     means: 'Diffuse light softens terrain shadows and reduces scattered light from dust on the front of the camera',
     doesNotMean: 'The published frame covers one patch about 92 centimetres across after a 24-metre drive',
     sourceUrl: 'https://science.nasa.gov/blog/sols-5091-5096-the-little-camera-that-could/',
-    sourceTitle: 'Curiosity mission report, Sols 5091–5096 (Michelle Minitti, NASA, 4 Dec 2026)',
+    sourceTitle: 'Curiosity mission report, sols 5091 to 5096 (Michelle Minitti, NASA, 4 Dec 2026)',
     sourceType: 'primary',
     wording: 'Diffuse light at twilight prevents strong shadows in the image',
     reading: { href: '/classical/lighting-and-robot-vision/#why-did-curiosity-wait-for-twilight', label: 'Inspect the rover’s twilight photograph' },

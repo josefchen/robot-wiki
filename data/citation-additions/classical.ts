@@ -8,7 +8,7 @@ import type { Citation } from '../schemas/citation.ts';
 export const ADDITIONS: Citation[] = [
   {
     id: 'curiosity-mardi-twilight-2026',
-    title: 'Sols 5091–5096: The Little Camera That Could',
+    title: 'Sols 5091-5096: The Little Camera That Could',
     authors: ['Michelle Minitti'], year: 2026, venue: 'NASA Science, Mars Science Laboratory mission update',
     url: 'https://science.nasa.gov/blog/sols-5091-5096-the-little-camera-that-could/', type: 'blog',
   },
