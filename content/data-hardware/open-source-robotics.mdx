@@ -7,6 +7,8 @@ order: 11
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - fauna-lab-sprout-2026
+  - xiaomi-u1-edits-2026
   - mujoco-tendon-warning-2026
   - humanego-2026
   - lightnav-model-licence-2026
@@ -161,6 +163,8 @@ ToddlerBot and Berkeley Humanoid Lite publish walking platforms. RoboParty’s R
 
 Menlo Research’s Asimov 1 release includes mechanical and electrical CAD and meshes for simulation. The hardware uses CERN-OHL-S-2.0 and the repository provides a separate software licence. Cyclotron supplies BSD-licensed training code. A September checkpoint includes an ONNX walking policy and its settings. The December paper names the training code but does not identify the checkpoint used on its three builds <Cite id="asimov-locomotion-2026" />. [Asimov 1 design files](https://github.com/menloresearch/asimov-1/tree/8706ae89295b99c15a0d1a02eb2e5c9e77090718) · [Cyclotron](https://github.com/menloresearch/cyclotron/tree/8872e0a3364b26b560c81d2fcf94a748124dcf73) · [Example walking checkpoint](https://huggingface.co/Menlo/asimov1-locomotion-26-09-24/tree/0f4605a0077fc3b10c05f8297f3a484c555f2e5c) · [What changed at the ankle](/rl-sim2real/legged-locomotion/#can-one-walking-policy-control-three-builds)
 
+Fauna Robotics publishes two Sprout walking checkpoints, the training environments and robot descriptions in three formats. The code uses Apache-2.0. The robot models and example policies use CC BY 4.0 <Cite id="fauna-lab-sprout-2026" />. [Release files and licences](https://github.com/Fauna-Robotics/fauna-lab/tree/2b22b3c7a5f67bb9c74bec8d7ddc3f6b5e8bd551) · [Compare how the two walks respond to a push](/rl-sim2real/legged-locomotion/#what-should-a-walking-robot-do-when-someone-guides-its-arm)
+
 ### Which way does Microduck measure distance?
 
 Pollen Robotics publishes an Apache-2.0 SDK and a separate MuJoCo training environment for its small biped, Microduck. An exported model pointed the head’s time-of-flight distance sensor two degrees above the camera. The hardware design showed the two looked in parallel. On 4 December the maintainers corrected the sensor direction in nine model files and kept its position fixed <Cite id="microduck-sensor-frame-2026" />. [Robot SDK and licence](https://github.com/pollen-robotics/microduck/tree/600d1236da80cde78352cdf07cb6efb3da3f2020) · [Training environment and licence](https://github.com/pollen-robotics/microduck_rl/tree/29fe1f1a50ba2f05f196c3979da8b42622413d21)
@@ -168,6 +172,8 @@ Pollen Robotics publishes an Apache-2.0 SDK and a separate MuJoCo training envir
 In the walking model, find the entries called `head_camera` and `tof`. Their orientations now match, but their positions differ. At the edge of a shelf, the two sensors can therefore look past different sides of the edge. [Compare the two entries in the walking model](https://github.com/pollen-robotics/microduck_rl/blob/29fe1f1a50ba2f05f196c3979da8b42622413d21/src/mjlab_microduck/robot/microduck/robot_walk.xml#L399-L407)
 
 ## Train a policy from public data
+
+Xiaomi’s U1 edits the head and wrist camera images in an existing demonstration. Its public release includes inference code and a 34-billion-parameter checkpoint. The code and the checkpoint card specify Apache-2.0 <Cite id="xiaomi-u1-edits-2026" />. [Inference code](https://github.com/XiaomiRobotics/Xiaomi-Robotics-U1/tree/47cac37fb9df1d219e2dfaa6d4445a429737bd32) · [Model weights](https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-U1/tree/7b017e379d7db068261253d96641edadf58e7d36) · [Which edits keep the recorded grasp valid?](/rl-sim2real/choosing-robot-training-data/#which-camera-edits-preserve-a-recorded-action)
 
 **LeRobot** provides recording, replay and training tools. Inspect one episode before combining collections. Check the camera names, units, action representation and time stamps. **DROID** publishes real manipulation demonstrations. **Open X-Embodiment** brings together many separately collected datasets. Its maintainers link to the individual sources and ask users to credit the datasets they use <Cite id="lerobot-paper-2026" /> <Cite id="lerobot-dataset-v3-2025" /> <Cite id="droid-2024" /> <Cite id="open-x-embodiment-2023" />. [LeRobot](https://github.com/huggingface/lerobot) · [DROID data](https://droid-dataset.github.io/) · [Open X dataset index](https://github.com/google-deepmind/open_x_embodiment)
 

@@ -2,6 +2,8 @@
 
 ## 5 December 2026
 
+The cited December releases add two Sprout walking policies, a five-task physical test of Xiaomi’s edited camera images and Pokebot’s separate training and evaluation attempts. A Context.dev report led back to Odyssey’s CEO explaining exactly what examples its model still needs. The news search reached 19:27:54 UTC. [Source files, physical counts and interview](reviews/2026-12-05-spoken-readings.md#what-changed-when-we-followed-the-news-back-to-the-release)
+
 EgoScale now distinguishes partial task completion from successful jobs. The planning demo explains when its move budget runs out, and the insulation diagram describes the selected pass. A check of nine figure readings led to three research examples, ORCA Lite’s shared tendons and a weekly citation-byline check. The public-news search reached 18:56:14 UTC on 5 December. [Reader experiments, sources and remaining questions](reviews/2026-12-05-spoken-readings.md)
 
 The CrossFormer dataset row included a robot that the authors held out of training. Following the same evidence through the transfer guide and the policy matrix corrected all three reading paths. The surgical guide now names the phase SRT-H completed, and Skild S1 can be found by the video it takes as input. Reading 840 robotics abstracts found 93 additional topic matches and led to a worked example of a new hand that still needed an adapter. The latest public-news search ended at **18:20:08 UTC on 5 December**. [Experiments, search coverage and rendered examples](reviews/2026-12-05-held-out-robots-and-map-headings.md)

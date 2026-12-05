@@ -7,6 +7,21 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'fauna-lab-sprout-2026', title: 'Introducing fauna-lab',
+    authors: ['Josh Merel'], year: 2026, venue: 'Fauna Robotics',
+    url: 'https://faunarobotics.com/news/introducing-fauna-lab', type: 'blog',
+  },
+  {
+    id: 'xiaomi-u1-edits-2026',
+    title: 'Xiaomi-Robotics-U1: Controllable Multi-View Generation and Editing for Embodied Intelligence',
+    authors: ['Xinghang Li', 'Jiahang Cao', 'Jun Guo', 'Jingen Qu', 'Jiaxi Song', 'Hang Lai', 'Qiwei Li',
+      'Long Qian', 'Yingbo Tang', 'Hongyu Yan', 'Xiaoshen Han', 'Xi Chen', 'Kangchen Lv', 'Yueze Wang',
+      'Zhengshen Zhang', 'Nan Sun', 'Jiayi Chen', 'Futeng Liu', 'Mengzhen Liu', 'Wanli Peng', 'Yunhong Wang',
+      'Caoyu Xia', 'Diyun Xiang', 'Hangjun Ye', 'Heng Qu', 'Huaping Liu', 'Tao Kong'],
+    year: 2026, venue: 'arXiv preprint, revision 2', arxiv: '2612.01730',
+    url: 'https://arxiv.org/abs/2612.01730v2', type: 'paper',
+  },
+  {
     id: 'mujoco-primal-noslip-2026', title: 'Add opt-in primal NoSlip for Newton and CG',
     authors: ['Yuval Tassa'], year: 2026, venue: 'MuJoCo development changelog',
     url: 'https://github.com/google-deepmind/mujoco/commit/c571a981a6549447924cde0926f028b065726a44', type: 'docs',

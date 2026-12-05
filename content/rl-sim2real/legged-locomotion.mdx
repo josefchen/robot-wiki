@@ -7,6 +7,7 @@ order: 5
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - fauna-lab-sprout-2026
   - visir-parkour-2026
   - asimov-locomotion-2026
   - hwangbo-2019
@@ -159,6 +160,12 @@ Menlo Research ran one walking policy on three independently assembled Asimov 1 
 Two motors work together to tilt each foot forward or sideways. What happens if you copy the simulated ankle settings straight onto those motors? With the same policy and speed commands, the physical ankle rolled through a different angle each stride than the simulated ankle. Accounting for the linkage cut that difference from 0.0995 to 0.0200 radians walking forward and from 0.0773 to 0.0139 walking backward. The authors measured five walking clips per setting and direction. [Ankle measurements in figure 4](https://arxiv.org/html/2612.03747v1#S4.SS1)
 
 A separate experiment asked how much variation to use in training. At the measured 13-millisecond motor delay, policies trained with ranges informed by the hardware tracked speed with an error of 0.170 m/s, against 0.187 m/s with broader ranges. Both numbers come from a MuJoCo simulation averaged across three training runs. [Simulated speed errors in table III](https://arxiv.org/html/2612.03747v1#S4.T3)
+
+### What should a walking robot do when someone guides its arm?
+
+Sprout’s standard walking policy learns to keep its commanded speed when a push disturbs its balance. Fauna’s second training task moves the waist, arms and grippers without telling the policy which joints are being moved. It rewards smooth changes in the way the joints actually move. A robot following that rule can give way as someone guides its arm <Cite id="fauna-lab-sprout-2026" />.
+
+To compare the two policies, apply the same disturbance in simulation and trace how far the arm moves while the feet keep stepping. The released configurations and checkpoints let a reader try that comparison. Measuring the force a person feels requires a physical contact measurement. [Compliant-walk setup](https://github.com/Fauna-Robotics/fauna-lab/blob/2b22b3c7a5f67bb9c74bec8d7ddc3f6b5e8bd551/src/fauna_lab/envs/configs/walk/compliant.py) · [Both walking checkpoints](https://github.com/Fauna-Robotics/fauna-lab/tree/2b22b3c7a5f67bb9c74bec8d7ddc3f6b5e8bd551/assets/checkpoints)
 
 ## Industry ships learned controllers
 

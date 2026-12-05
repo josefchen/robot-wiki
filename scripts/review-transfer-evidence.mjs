@@ -8,6 +8,35 @@ function printedRow(body, label) {
   return [...row.matchAll(/(\d+) of (\d+)/g)].map(match => match[1] + '/' + match[2]);
 }
 
+export async function checkEditedCameraTrials(body, read, story = DEVELOPMENTS.find(row => row.id === 'xiaomi-u1-physical-edits')) {
+  const url = 'https://arxiv.org/html/2612.01730v2#S3.T5';
+  const [groups, columns, ...rows] = await paperRows(read, url);
+  if (groups?.slice(-3).join('|') !== 'ID|OOD|Overall' || !columns[2]?.startsWith('SR')) {
+    throw new Error('The U1 table no longer identifies the held-out full-task success column.');
+  }
+  const totals = [[0, 0], [0, 0]];
+  const perTask = {};
+  for (let i = 0; i < rows.length && rows[i][0] !== 'Average'; i += 2) {
+    const [base, edited] = rows.slice(i, i + 2);
+    if (base[1] !== 'Base' || edited?.[0] !== 'Aug') throw new Error('Expected paired U1 policies at ' + base[0]);
+    const counts = [base[4], edited[3]].map(cell => cell?.match(/\((\d+)\/(\d+)\)$/)?.slice(1).map(Number));
+    if (counts.some(pair => !pair || !pair[1] || pair[0] > pair[1])) throw new Error('Missing U1 trial counts at ' + base[0]);
+    counts.forEach((pair, policy) => { totals[policy][0] += pair[0]; totals[policy][1] += pair[1]; });
+    perTask[base[0]] = counts;
+  }
+  const fruit = perTask['Pack Fruit (6)'];
+  if (!fruit || Object.keys(perTask).length !== 5) throw new Error('The five tested U1 tasks have changed.');
+  const passage = body.split('\n\n').find(p => p.includes(url))?.replaceAll('**', '') ?? '';
+  const countsMatch = (text, pattern, counts) => text?.match(pattern)?.slice(1).map(Number).join('/') === counts.join('/');
+  return { url, unit: 'successful physical attempts / attempts in unfamiliar layouts, original and edited-data policies',
+    perTask, totals, matches: story?.sourceUrl === url &&
+      countsMatch(passage, /original policy finished (\d+) of (\d+)\b/, totals[0]) &&
+      countsMatch(passage, /trained with edits finished (\d+) of (\d+)\b/, totals[1]) &&
+      countsMatch(passage, /fruit packing alone, the counts were (\d+) of (\d+) and (\d+) of (\d+)\b/, fruit.flat()) &&
+      countsMatch(story.means, /original recordings finished (\d+) of (\d+)\b/, totals[0]) &&
+      countsMatch(story.means, /edited views raised the count to (\d+) of (\d+)\b/, totals[1]) };
+}
+
 export async function checkHandPoseError(body, read) {
   const url = 'https://arxiv.org/html/2612.06306v1#S4.T6';
   const [header, ...rows] = await paperRows(read, url);

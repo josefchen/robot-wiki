@@ -5,8 +5,9 @@ domain: rl-sim2real
 slug: choosing-robot-training-data
 order: 11
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-05"
 citations:
+  - xiaomi-u1-edits-2026
   - lumibench-2026
   - cast-curation-2026
   - roboexpand-2026
@@ -121,6 +122,12 @@ The authors also changed what two Astribot tasks looked like. One policy had tra
 Across the five conditions, the synthetic-trained policy finished nine more handovers. All nine extra finishes came under changes of lighting. This comparison changed both the image source and the appearances in training. A real-data policy trained under the same lights would let a reader test which part mattered. [All five physical conditions](https://arxiv.org/html/2611.36418v3#S4.T5)
 
 In a separate physical test a spotlight cut π0.5’s bottle adjustments from 16/16 to 1/16. Before adding red-light examples to a training set, check whether changing the colour, the direction of the light or the camera exposure reproduces the failure <Cite id="lumibench-2026" />. [Compare the spotlight with a dim room](/classical/lighting-and-robot-vision/#what-did-the-spotlight-change)
+
+## Which camera edits preserve a recorded action?
+
+A robot reaches for a piece of fruit. Change the tablecloth in the recording and the hand can still follow the same path. Move the fruit and the recorded grasp may close on air. Xiaomi’s U1 experiment edited the head camera and both wrist views together. It kept the recorded arm movements and excluded changes that would invalidate those movements <Cite id="xiaomi-u1-edits-2026" />.
+
+Both XR-1 policies trained on the same physical demonstrations. One sometimes saw edited backgrounds, lighting or distractors during training. In three unfamiliar layouts, the original policy finished **5 of 45** attempts across five tasks. The policy trained with edits finished **37 of 45**. On fruit packing alone, the counts were **0 of 9** and **8 of 9**. The robot ran the policy without an image editor at test time <Cite id="xiaomi-u1-edits-2026" />. [Counts for each task, table 5](https://arxiv.org/html/2612.01730v2#S3.T5)
 
 ## Find the behavior your data misses
 

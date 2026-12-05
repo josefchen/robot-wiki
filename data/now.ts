@@ -618,6 +618,17 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 
 export const DEVELOPMENTS: readonly Development[] = [
   {
+    id: 'odyssey-few-shot-embodiment',
+    date: '2026-12-05', area: 'models',
+    what: 'Odyssey CEO Oliver Cameron described how the company adapts its world model to a different robot.',
+    means: 'The examples show the new body and camera viewpoints and may include tasks the robot can perform',
+    doesNotMean: 'Cameron described one-shot and zero-shot adaptation as future goals. The interview gave no fixed example count',
+    sourceUrl: 'https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation',
+    sourceTitle: 'Oliver Cameron interviewed by Nilay Patel, Decoder (5 Dec 2026)',
+    sourceType: 'primary', wording: 'some examples of the embodiment',
+    reading: { href: '/world-models/generative-video/#what-examples-does-odyssey-need-for-a-new-robot', label: 'What did the model see?' },
+  },
+  {
     id: 'isaaclab-tilted-heading',
     date: '2026-12-05',
     area: 'models',
@@ -772,6 +783,16 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceType: 'primary',
     wording: 'All Unseen-27 Mean',
     reading: { href: '/frontier/zero-shot-and-one-shot/#can-the-same-controller-move-a-different-humanoid', label: 'Compare two held-out robot bodies' },
+  },
+  {
+    id: 'poke-aurora-two-tests',
+    date: '2026-12-03', area: 'models',
+    what: 'Pokebot described a zero-shot object test and a separately trained set of two-arm tasks for Poke-Aurora.',
+    means: 'Dispensing toothpaste was evaluated after 30 task demonstrations, with another 30 trials per model to score the result',
+    doesNotMean: 'The count for an unseen-object test answers a different question from the score after task-specific practice',
+    sourceUrl: 'https://www.pokebot.com/aurora', sourceTitle: 'Poke-Aurora evaluation (Pokebot, 3 Dec 2026)',
+    sourceType: 'primary', wording: '30 evaluation trials per model per task',
+    reading: { href: '/frontier/zero-shot-and-one-shot/#which-thirty-attempts-taught-the-robot', label: 'Count demonstrations and test trials separately' },
   },
   {
     id: 'roboline-speaker-turn',
@@ -1087,6 +1108,28 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Introspective Features for Failure Prediction, table 5 (Shangguan and colleagues, 3 Dec 2026)',
     sourceType: 'primary',
     wording: 'Normalized first-detection time in correctly detected failure episodes',
+  },
+  {
+    id: 'sprout-compliant-walk',
+    date: '2026-12-02', area: 'models',
+    what: 'Fauna Robotics released the code and two example policies used to train Sprout to walk.',
+    means: 'The compliant training task moves joints while the robot walks and rewards smooth motion of the joints themselves',
+    doesNotMean: 'A comparison of contact forces on hardware would need the same disturbance and a force measurement',
+    sourceUrl: 'https://faunarobotics.com/news/introducing-fauna-lab',
+    sourceTitle: 'Introducing fauna-lab (Josh Merel, 2 Dec 2026)',
+    sourceType: 'primary', wording: 'ready-to-run example policies for both tasks',
+    reading: { href: '/rl-sim2real/legged-locomotion/#what-should-a-walking-robot-do-when-someone-guides-its-arm', label: 'Compare two responses to a push' },
+  },
+  {
+    id: 'xiaomi-u1-physical-edits',
+    date: '2026-12-02', area: 'models',
+    what: 'Xiaomi released U1, an image editor that changes a robot’s head and wrist camera views together.',
+    means: 'In unfamiliar layouts, a policy trained on the original recordings finished 5 of 45 attempts. Training with edited views raised the count to 37 of 45',
+    doesNotMean: 'The training examples kept the recorded actions. Moving a grasp target would make those labels unreliable',
+    sourceUrl: 'https://arxiv.org/html/2612.01730v2#S3.T5',
+    sourceTitle: 'Xiaomi-Robotics-U1, physical trials in table 5 (revision of 2 Dec 2026)',
+    sourceType: 'primary', wording: '120 total rollouts',
+    reading: { href: '/rl-sim2real/choosing-robot-training-data/#which-camera-edits-preserve-a-recorded-action', label: 'Which camera edits preserve the grasp?' },
   },
   {
     id: 'miit-humanoid-standards-projects',

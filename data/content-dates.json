@@ -90,7 +90,7 @@
     },
     "data-hardware/open-source-robotics": {
       "published": "2026-12-05T04:06:14Z",
-      "modified": "2026-12-05T19:21:39Z"
+      "modified": "2026-12-05T19:36:44Z"
     },
     "data-hardware/research-arms-compared": {
       "published": "2026-11-15T08:48:08Z",
@@ -98,7 +98,7 @@
     },
     "data-hardware/robojev-success-detection": {
       "published": "2026-12-05T04:12:08Z",
-      "modified": "2026-12-05T19:21:39Z"
+      "modified": "2026-12-05T19:26:20Z"
     },
     "data-hardware/robot-learning-stack": {
       "published": "2026-09-24T19:27:51Z",
@@ -126,7 +126,7 @@
     },
     "frontier/generalization": {
       "published": "2026-08-12T16:33:06Z",
-      "modified": "2026-12-05T19:21:39Z"
+      "modified": "2026-12-05T19:26:20Z"
     },
     "frontier/reliability-gap": {
       "published": "2026-08-12T16:33:06Z",
@@ -138,7 +138,7 @@
     },
     "frontier/zero-shot-and-one-shot": {
       "published": "2026-12-04T17:36:19Z",
-      "modified": "2026-12-05T18:21:25Z"
+      "modified": "2026-12-05T19:36:44Z"
     },
     "manipulation/action-chunking": {
       "published": "2026-08-07T21:41:23Z",
@@ -174,7 +174,7 @@
     },
     "manipulation/hierarchical": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T19:21:39Z"
+      "modified": "2026-12-05T19:26:20Z"
     },
     "manipulation/instruction-following": {
       "published": "2026-12-04T12:12:55Z",
@@ -182,7 +182,7 @@
     },
     "manipulation/knowledge-insulation": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T19:21:39Z"
+      "modified": "2026-12-05T19:26:20Z"
     },
     "manipulation/pi-line": {
       "published": "2026-08-08T21:15:16Z",
@@ -210,7 +210,7 @@
     },
     "rl-sim2real/choosing-robot-training-data": {
       "published": "2026-12-04T20:38:33Z",
-      "modified": "2026-12-04T23:49:57Z"
+      "modified": "2026-12-05T19:36:44Z"
     },
     "rl-sim2real/humanoid-wbc": {
       "published": "2026-08-08T21:15:16Z",
@@ -218,7 +218,7 @@
     },
     "rl-sim2real/legged-locomotion": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T16:18:27Z"
+      "modified": "2026-12-05T19:36:44Z"
     },
     "rl-sim2real/motion-retargeting": {
       "published": "2026-11-21T00:31:14Z",
@@ -246,7 +246,7 @@
     },
     "rl-sim2real/testing-a-digital-twin": {
       "published": "2026-12-04T19:08:25Z",
-      "modified": "2026-12-05T19:21:39Z"
+      "modified": "2026-12-05T19:26:20Z"
     },
     "rl-sim2real/why-rl-locomotion": {
       "published": "2026-08-08T21:15:16Z",
@@ -262,11 +262,11 @@
     },
     "world-models/generative-video": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T02:26:43Z"
+      "modified": "2026-12-05T19:36:44Z"
     },
     "world-models/jepa": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T19:21:39Z"
+      "modified": "2026-12-05T19:26:20Z"
     },
     "world-models/latent-dynamics": {
       "published": "2026-08-08T21:15:16Z",
@@ -287,7 +287,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-05T19:21:39Z"
+      "modified": "2026-12-05T19:36:44Z"
     },
     "/manipulation/": {
       "modified": "2026-12-05T13:44:23Z"
@@ -311,7 +311,7 @@
       "modified": "2026-12-05T13:44:23Z"
     },
     "/now/": {
-      "modified": "2026-12-05T19:21:39Z"
+      "modified": "2026-12-05T19:36:44Z"
     },
     "/market-map/": {
       "modified": "2026-12-05T06:35:36Z"
@@ -332,7 +332,7 @@
       "modified": "2026-12-05T05:20:20Z"
     },
     "/glossary/": {
-      "modified": "2026-12-05T19:21:39Z"
+      "modified": "2026-12-05T19:26:20Z"
     },
     "/robots-in-3d/": {
       "modified": "2026-12-05T04:06:14Z"

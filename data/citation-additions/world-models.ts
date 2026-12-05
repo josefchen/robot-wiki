@@ -7,6 +7,12 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'odyssey-decoder-2026', title: 'How to train your robot, with Odyssey CEO Oliver Cameron',
+    authors: ['Nilay Patel'], year: 2026, venue: 'Decoder, The Verge',
+    url: 'https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation',
+    type: 'press',
+  },
+  {
     id: 'support2sim-2026', title: 'Support2Sim: Visually Faithful Real2Sim with Stable Object Supports',
     authors: ['Samarth Chopra', 'Ankit Prabhu', 'Akshayan Nagarajah', 'Sumer Murthy', 'Pratik Chaudhari', 'Vijay Kumar'],
     year: 2026, venue: 'arXiv preprint', arxiv: '2611.32727', url: 'https://arxiv.org/abs/2611.32727', type: 'paper',

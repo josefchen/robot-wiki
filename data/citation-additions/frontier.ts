@@ -7,6 +7,11 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'poke-aurora-2026', title: 'Poke-Aurora: From Physical Experience to Zero-Shot Manipulation',
+    authors: ['Pokebot'], year: 2026, venue: 'Pokebot',
+    url: 'https://www.pokebot.com/aurora', type: 'blog',
+  },
+  {
     id: 'memjev-2026', title: 'MemJev: Training Jev for Hierarchical Action Policy with Recurrent Visual Memory',
     authors: ['Jangho Park', 'Beomsu Kim', 'Gihyun Kwon', 'Jong Chul Ye'], year: 2026, venue: 'arXiv preprint',
     arxiv: '2611.35688', url: 'https://arxiv.org/abs/2611.35688', type: 'paper',

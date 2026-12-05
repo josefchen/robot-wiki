@@ -13,8 +13,11 @@ export async function checkRoboLineTurns(body, read, story = DEVELOPMENTS.find(r
   }
   const rates = [row[6], row[8]].map(cell => cell.match(/^(\d+\.\d+)\s*±/)?.[1]);
   if (rates.some(rate => !rate)) throw new Error('RoboLINE paired success rates could not be read.');
+  const [withoutTurn, withTurn] = rates.map(rate => rate + '%');
   return { url, unit: 'mean Social-MP3D zero-shot navigation success in simulation, percent without and with timed turns', rates,
-    matches: body.includes(url) && story?.sourceUrl === url && rates.every(rate => body.includes(rate + '%') && story.means.includes(rate + '%')) };
+    matches: body.includes(url) && story?.sourceUrl === url &&
+      body.includes(withoutTurn + ' without timed turns to ' + withTurn + ' with them') &&
+      story.means.includes(withoutTurn + ' without timed turns and ' + withTurn + ' with them') };
 }
 
 export async function checkCrossformerFlight(transfer, datasets, read) {
