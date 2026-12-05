@@ -5,7 +5,7 @@ domain: manipulation
 slug: knowledge-insulation
 order: 12
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-05"
 citations:
   - knowledge-insulation-paper-2025
   - knowledge-insulation-2025
@@ -68,7 +68,7 @@ import { MotInsulation } from '@/components/interactive/mot-insulation';
 
 ## KI uses action tokens and an action expert at once
 
-The first VLAs wrote actions as words: RT-2 rounds each action number to one of 256 levels, as RT-1 did <Cite id="rt1-2022" /> <Cite id="rt2-2023" />. Physical Intelligence argued that such action tokenization is not amenable to expressing fast and precise motor commands <Cite id="knowledge-insulation-2025" />, and π0 therefore augments a pretrained PaliGemma VLM <Cite id="paligemma-2024" /> <Cite id="pi0-2024" /> with a separate action expert that predicts actions in continuous action space. π0.5 used tokens first and a new flow-matching expert second <Cite id="pi05-2025" />; KI does both in one stage <Cite id="knowledge-insulation-paper-2025" />.
+The first VLAs wrote actions as words: RT-2 rounds each action number to one of 256 levels, as RT-1 did <Cite id="rt1-2022" /> <Cite id="rt2-2023" />. Physical Intelligence wanted finer control over fast movements <Cite id="knowledge-insulation-2025" />. Its π0 model paired PaliGemma with an action expert that predicts continuous movements <Cite id="paligemma-2024" /> <Cite id="pi0-2024" />. The team trained π0.5 in two stages, first with tokens and then with a new flow-matching expert <Cite id="pi05-2025" />. Knowledge insulation trains both together <Cite id="knowledge-insulation-paper-2025" />.
 
 Also: OpenVLA's 256 levels <Cite id="openvla-2024" />.
 

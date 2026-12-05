@@ -103,7 +103,7 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
   'data-hardware': {
     name: 'Data, Hardware & Evaluation',
     description:
-      'Data, hardware and evaluation are what robot learning runs on: training data, the robots that collect it and the tests that score results.',
+      'How robots collect training data and how researchers test what they learn.',
     fact: {
       article: 'data-hardware/industrial-deployment',
       text: 'In 2025, 5 million industrial robots were in operation',
@@ -447,7 +447,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'data-hardware',
     'datasets',
     'Major Datasets',
-    'Which robot moved, how many times, and what its cameras recorded.',
+    'Count robot attempts, camera views and hours of motion.',
   ],
   [
     'data-hardware',

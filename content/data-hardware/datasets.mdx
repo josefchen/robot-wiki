@@ -97,7 +97,7 @@ ArmnetBench stores each attempt once per camera. Its single-arm files have 7,497
 
 OXE (2023) is a collection of 60 datasets released by 34 labs, standardized in the RLDS episode format <Cite id="rlds-2021" />, containing more than a million trajectories and encompassing 527 skills across 22 embodiments <Cite id="open-x-embodiment-2023" />.
 
-Training on such a pool was particularly helpful on datasets that, on their own, are small: RT-1-X outperformed each one's original method by an average of 50%, and RT-2-X saw a roughly threefold improvement in success rate over RT-2 on tasks only demonstrated on other embodiments <Cite id="open-x-embodiment-2023" />.
+Pooling data helped in four of the five small-data settings used to test RT-1-X. In a separate test, a Google robot attempted skills that appeared only in another arm’s training data. RT-2-X succeeded 75.8% of the time, compared with 27.3% for RT-2 <Cite id="open-x-embodiment-2023" />.
 
 Later <Term id="cross-embodiment">cross-embodiment</Term> pools are larger:
 

@@ -5,7 +5,7 @@ domain: frontier
 slug: reliability-gap
 order: 1
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-05"
 citations:
   - bessemer-robotics-2026
   - pistar06-blog-2025
@@ -103,7 +103,7 @@ Formal proof is computationally challenging, as current methods scale poorly: Ha
 | RAPolicy (2026) | Five jointly trained tasks from 52% to 88% <Cite id="rapolicy-2026" /> |
 | GEN-1 (2026) | 99% on fine-tuned tasks, against 64% for GEN-0 <Cite id="generalist-gen1-2026" /> |
 
-On SenseNova's eight real robots, with no robot-specific training, GPT-6 Astra had 17 out of 18 successes on pick-and-place tasks involving rigid objects, 2 out of 4 on cloth folding with one arm, 9 out of 23 on navigation-and-search tasks, and 0 out of 11 on plug insertions; hardware faults ended some trials <Cite id="sensenova-astra-2026" />.
+SenseNova tested GPT-6 Astra on eight physical robots without robot-specific training. It picked up and placed rigid objects in 17 of 18 attempts. It folded cloth with one arm in 2 of 4 attempts and completed 9 of 23 navigation-and-search trials. In 11 plug insertions across three platforms, it succeeded zero times. Hardware faults ended some trials <Cite id="sensenova-astra-2026" />.
 
 <span id="runtime-monitors-make-failures-visible-and-human-help-rescues-episodes" />
 ## Monitors flag failures, and help fixes them
