@@ -1,6 +1,7 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { JSDOM } from 'jsdom';
+import { TRANSIENT_CONTACT_LIMIT_N } from '../lib/force-limits.ts';
 import { DEVELOPMENTS } from '../data/now.ts';
 import { ACT_CHUNK_FIGURE_URL, ACT_CHUNK_RUNS } from '../lib/chunk-size.ts';
 
@@ -156,6 +157,32 @@ export async function checkSudoPicks(body, read) {
       matches: body.includes(url) && body.includes(firstTry + ' of ' + segments.length) && body.includes(percent + '%') &&
         body.includes('segment ' + (firstMiss + 1)) && body.includes(timestamp) && body.includes(playerUrl) &&
         player.includes('failureCount') && /attempt2:[`'"]100\.00%[`'"]\}\}/.test(player) };
+  } finally {
+    dom.window.close();
+  }
+}
+
+
+export async function checkImpactReference(body, read) {
+  const url = 'https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2024.1374999/full#T4';
+  const dom = new JSDOM(await read(url));
+  try {
+    const document = dom.window.document;
+    const rows = Array.from(document.querySelectorAll('#T4 table tr'), row =>
+      Array.from(row.cells, cell => cell.textContent.trim()),
+    );
+    const header = rows.find(row => row[0] === 'Location');
+    const quartile = header?.indexOf('Q3') ?? -1;
+    const wedge = rows.findIndex(row => row[0] === 'W-R5');
+    const thigh = rows[wedge + 1];
+    const participants = Number(document.querySelector('#s3')?.textContent.match(/data measured from (\d+) subjects/i)?.[1]);
+    if (quartile < 1 || wedge < 0 || thigh?.[0] !== 'Thigh' || !participants) {
+      throw new Error('Review the impactor, body region, percentile and participant count in Han et al.');
+    }
+    const newtons = Number(thigh[quartile]);
+    const matches = newtons === TRANSIENT_CONTACT_LIMIT_N && body.includes('asked ' + participants + ' people') &&
+      body.includes('brief wedge impact on the thigh, their fitted 75th-percentile pain threshold was ' + newtons + ' N');
+    return { url, unit: 'fitted third quartile of pain-onset forces from brief wedge impacts on the thigh', participants, newtons, matches };
   } finally {
     dom.window.close();
   }

@@ -16,6 +16,14 @@ The gear bench assumes a 2.5 N·m peak motor torque, 3,000 rpm unloaded speed, a
 
 At phone width the rigid arm originally left the reader with a disabled stiffness slider and the active depth control behind a disclosure. Selecting that arm now puts depth in the main row. The press spells out whether the vial survives. The gear bench names the load on the lever and offers a separate action for turning the empty joint. [Press on desktop](2026-12-05-contact-depth-desktop.jpg) · [Press on phone](2026-12-05-contact-depth-phone.jpg) · [Loaded gear on desktop](2026-12-05-gear-load-desktop.jpg) · [Loaded gear on phone](2026-12-05-gear-load-phone.jpg)
 
+## What does the force gauge tell a reader?
+
+The full browser sweep found another claim hidden behind a button in Safety and Assurance. At 0.80 m/s the figure said the arm “may touch you.” Its 253 N output comes from a spring model. The nearby 255 N mark comes from people reporting pain in one experiment. The revised figure labels both quantities where the reader makes the comparison. One keyboard step gives 269 N and moves the modeled result above the study mark. [Research data, table 4](https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2024.1374999/full#T4) · [Corrected desktop view](2026-12-05-impact-reference-desktop.jpg) · [Corrected phone view](2026-12-05-impact-reference-phone.jpg)
+
+The article also distinguishes Haddadin’s crash tests for injury risk from Han’s 37 participants reporting pain onset. The weekly check reads the W-R5 wedge, thigh and third-quartile entries in Han’s fitted distribution. Changing the region or force in the wiki caused the check to reject the comparison. [Haddadin’s experiments](https://elib.dlr.de/62490/) · [Safety and Assurance](../../content/frontier/safety-and-assurance.mdx#four-ways-to-share-a-workspace)
+
+In the monitored-stop animation, setting the person’s walking speed to zero used to make them walk out at 0.5 m/s. The person now stays put and the robot holds the stop. The hand-guiding replay follows the scripted push at the handle. The walking control is disabled there and during the stationary mannequin impact. Switching to reduced motion settles a running replay on its final pose.
+
 ## What the sources establish
 
 | Question | Evidence and where to read it |
@@ -43,4 +51,6 @@ Taste 2.0.0 at `f624f37a8c650b9cc550253104925efe4c8de246` found zero source-lint
 
 Repeat the whole-corpus comparison with `npm run review:corpus -- --live --out-dir <review-directory>`. After a static build, run `node scripts/review-figures.mjs <figure-directory> 390` and repeat at 1280. Each route record contains the export digest, observed controls, resulting states and question feedback.
 
-For the next reading pass, begin with the 85 remaining standalone source lists and the longest text alternatives, now the road-safety mileage and actuator-gap figures. Ask a reader to predict the next force before moving the depth slider. An automated control test can confirm the resulting number. Observing a reader is how to find out whether the explanation taught it.
+The safety revision removed a tenth standalone source list and split the long description of separation distance. The new whole-corpus counts are 84 standalone source lists and 12 sentences of 45 words or more. The table scan found 21 repeated cell passages. Nineteen occur in both the action-chunking lesson and the model comparison, where readers look up the same policies. The other two occur within the funding-rounds and 3D-model reference pages.
+
+For the next reading pass, begin with the 84 remaining standalone source lists and the longest text alternatives, now the road-safety mileage and actuator-gap figures. Ask a reader to predict the next force before moving the depth slider. An automated control test can confirm the resulting number. Observing a reader is how to find out whether the explanation taught it.

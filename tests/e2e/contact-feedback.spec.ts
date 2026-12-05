@@ -87,6 +87,7 @@ test('the workcell compares a modeled impact with the study and settles an activ
   await page.goto('/frontier/safety-and-assurance/#four-ways-to-share-a-workspace');
   const figure = page.locator('[data-figure-frame="collaborative-operation-modes"]');
   const mode = figure.getByRole('button', { name: 'Estimates impact force' });
+  await expect(mode).toBeEnabled();
   await mode.press('Enter');
   await expect(mode).toHaveAttribute('aria-pressed', 'true');
   const slider = figure.getByRole('slider', { name: /^Robot speed/ });
