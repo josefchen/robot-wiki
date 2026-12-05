@@ -1,17 +1,11 @@
 /**
  * The actuator test bench for GearRatioBench, drawn with the isometric kit.
  *
- * The object is the explanation. One motor drives a joint through a gear
- * cassette whose cover is off, so the gears show. The cassette's output
- * carries a lever (the one lit part) that lifts a hanger of slotted weights
- * off a pedestal, swinging over a protractor. Two dials on a small panel
- * read what the joint does: a tachometer for how fast the output turns, and
- * a push-back gauge for how heavy the motor feels to anything that pushes
- * the joint from outside. Swapping the cassette changes the gear ratio. A
- * higher ratio multiplies the motor's torque (more weights on the hanger),
- * divides its speed by the same factor (the lever creeps while the gears
- * inside spin fast), and multiplies the motor's inertia felt at the joint by
- * the ratio squared (the push-back needle swings up the log scale).
+ * The cassette drives a horizontal lever. At rest the lever holds a stack
+ * of 5 kg weights. The unloaded-speed experiment removes the hanger
+ * before sweeping the lever across the protractor. The left needle reads
+ * output speed and the right shows the reflected rotor inertia multiplier
+ * on a logarithmic scale.
  *
  * World units are about half a millimetre: x to the right, y toward the
  * viewer, z up. The motor's axis runs along y at AXIS_Z. Static parts are
@@ -153,7 +147,7 @@ const PUSH_X = -62.5;
 const DIAL_Y = PANEL.y + PANEL.d + 0.2;
 const DIAL_SWEEP = (120 * Math.PI) / 180;
 export const TACH_MAX = 600;
-/** The push-back dial runs on a log scale from 1 to 10,000 times. */
+/** The inertia multiplier runs from 1 to 10,000 on a logarithmic scale. */
 export const PUSH_DECADES = 4;
 const DRIVER: Plan = { x: -98, y: -88, w: 36, d: 24, r: 2 };
 const DRIVER_H = 22;
@@ -401,7 +395,7 @@ export const VIEW_BOX = `0 0 ${WIDTH} ${HEIGHT}`;
 export function tachAngle(rpm: number) {
   return -DIAL_SWEEP + (2 * DIAL_SWEEP * Math.max(0, Math.min(rpm, TACH_MAX))) / TACH_MAX;
 }
-/** The push-back needle's angle for "times heavier", on the log scale from 1 to 10,000. */
+/** Needle angle for the reflected rotor inertia multiplier. */
 export function pushAngle(times: number) {
   const share = Math.max(0, Math.min(Math.log10(Math.max(times, 1)) / PUSH_DECADES, 1));
   return -DIAL_SWEEP + 2 * DIAL_SWEEP * share;
