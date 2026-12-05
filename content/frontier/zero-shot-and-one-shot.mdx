@@ -7,6 +7,7 @@ order: 7
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - simplevla-rl-2025
   - anchor-runtime-2026
   - zero-tracker-2026
   - demoflow-2026
@@ -106,6 +107,8 @@ A frozen model can also supply features to a new action predictor. In a simulate
 In *Replay and Reinforce*, a person showed a robot one peg insertion. The researchers then gave it a USB plug. Replaying the peg movement inserted the plug **0 times in 10 attempts**. The robot could improve by trying actions on the physical connector and learning from the outcome. After practice, it inserted the plug **10 times in 10 attempts**. The starting position varied by up to 2 mm <Cite id="replay-reinforce-2026" />.
 
 The human provided one source demonstration and zero USB demonstrations. The researchers report 10 to 30 minutes of physical training across their task setups. Those ten scored USB attempts came **after** training. To find out how often a newly unpacked robot would succeed on its first try, you would need to test it before that practice. [Training protocol and physical results, table I](https://arxiv.org/html/2612.02847v1#S6.T1)
+
+In SimpleVLA-RL, “one” counted the expert demonstration for each task. Each of four LIBERO suites contained ten tasks. After copying those examples, OpenVLA-OFT averaged **48.9%** success. It reached **96.9%** after further practice with rewards in simulation. The test used 50 held-out scenarios per task. A robot acting immediately after watching a single example would face a different test <Cite id="simplevla-rl-2025" />. [Compare both stages of training](https://arxiv.org/html/2509.09674v1#S5.T5)
 
 ### Can edits to one demonstration teach a different drawer?
 

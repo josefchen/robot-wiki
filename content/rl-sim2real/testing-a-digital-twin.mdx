@@ -7,6 +7,7 @@ order: 10
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - openamrobot-rc1-2026
   - ftc-sim-bus-2026
   - reset-one-world-2026
   - cast-curation-2026
@@ -94,6 +95,12 @@ A drawer provides a quick check. Give its handle the same pull in two simulator 
 What to measure depends on the contact. IndustReal evaluates physical assemblies and RebarSim tests insertion under geometric variation. A pose estimate that looks close can still leave a part outside the available clearance. For a rope or plush toy, log how its shape changes during contact. Work on soft-body digital twins compares simulated and physical executions on such tasks <Cite id="industreal-2023" /> <Cite id="rebarsim-2026" /> <Cite id="softbody-splat-eval-2025" />.
 
 RoboGSim shows what can disappear inside one success rate. In its ring-toss experiment, a policy trained on real robot data grasped the ring in every test on both systems. Placement was 30% in the simulator and 90% on the physical arm. Checking grasp alone would miss that gap <Cite id="robogsim-2024" />. [Grasp and placement in table 2](https://arxiv.org/html/2411.11839v2#S4.T2)
+
+### Who supplied the robot’s position?
+
+OpenAMRobot’s mobile robot drove to a station, raised its lift, grasped an item and retreated in Gazebo. The release records six completed mission legs. The reported position errors for those legs ranged from **0.023 to 0.041 metres**, using the simulator as the reference. One start-up attempt blocked and was repeated inside its test job <Cite id="openamrobot-rc1-2026" />. [Release results](https://github.com/openAMRobot/openamrobot-release/blob/22bc3dc402218b49b30478f7e18bbedd57f86156/release-metadata/v2.0.0-rc.1/RELEASE_NOTES.md#qualification-evidence-simulation-hosted-ci)
+
+The planner received the robot and object positions directly from Gazebo. Those six legs test whether the controllers can carry out the sequence with known positions. To test whether the robot could find the object, hide its simulator coordinates and give the planner an estimate from the camera. To measure physical accuracy, compare the robot’s estimate with a position measured on the real floor. [Robot files and software](/data-hardware/open-source-robotics/#build-and-test-a-mobile-base)
 
 ### Did the simulated object follow the filmed object?
 

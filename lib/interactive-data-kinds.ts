@@ -478,10 +478,8 @@ export const INTERACTIVE_DATA_CLASSIFICATION: Record<string, InteractiveDataSpec
     kind: 'source-data',
   },
   'interactive:ExpoFtResults': {
-    // Every plotted count comes from the EXPO-FT paper's own table.
+    // The same measure applies across all three training runs in the budget comparison.
     kind: 'source-data',
-    leadSeriesId: 'expo-ft',
-    leadPaints: ['accent'],
   },
   'interactive:FundingHumanoidCounts': {
     // Crunchbase's yearly robotics funding totals beside the IFR and SAG humanoid counts, on separate rulers.

@@ -7,6 +7,9 @@ order: 11
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - rlinf-arx5-2026
+  - openamrobot-rc1-2026
+  - expo-ft-code-2026
   - leworldmodel-2026
   - ftc-sim-bus-2026
   - manipisa-2026
@@ -108,11 +111,23 @@ The November 26 preprint promises the palm's hardware, firmware and fabrication 
 
 The earlier Bio-Skin sensor has downloadable moulds, a parts list and ESP32 code. Its hardware licence file names CERN-OHL-S v2, while its README says noncommercial use only. Commercial reuse needs clarification from the authors <Cite id="bio-skin-build-files-2025" />. [Earlier sensor's hardware licence](https://github.com/WilliamAlexanda/Open_Bio-Skin/blob/2a8eb9f7d00925d3cf74218d4c2754edc8d78199/LICENSE_HARDWARE)
 
+### Build and test a mobile base
+
+OpenAMRobot publishes STEP assemblies and DXF panel drawings for its mobile base. Its own mechanical designs use CERN-OHL-P-2.0. The project lists MIT terms for its software and firmware and separate terms for third-party material. [Chassis files](https://github.com/openAMRobot/openamr-platform-hw/tree/7017be319c5778fdb9e2ceded04d48d7b9627006/mechanical/cad/production_files) · [Licences by material](https://github.com/openAMRobot/openamr-platform-hw/blob/7017be319c5778fdb9e2ceded04d48d7b9627006/LICENSING.md)
+
+For the Gazebo version, the 2.0 release candidate pins six repositories for the base, lift and two OpenArm arms. At release the team had exercised them in simulation and had yet to power the 2.0 hardware <Cite id="openamrobot-rc1-2026" />. [Six-repository manifest](https://github.com/openAMRobot/openamrobot-manifest/blob/9c8dec5a83adc55c49d5995f3f41f17e859322cb/releases/v2.0.0-rc.1-digital-twin.repos) · [What the simulated mission tested](/rl-sim2real/testing-a-digital-twin/#who-supplied-the-robots-position)
+
 ### Collect paired arm movements
 
 The SO-101 has printable leader and follower designs. Koch version 1.1 provides another small arm with six motors including the gripper. OpenArm supplies a seven-joint arm. ALOHA records two-handed demonstrations and Mobile ALOHA adds a mobile base <Cite id="so-arm100-repo-2026" /> <Cite id="koch-v1-1-repo-2026" /> <Cite id="openarm-repo-2026" /> <Cite id="act-aloha-2023" /> <Cite id="mobile-aloha-2024" />. [SO-101 files](https://github.com/TheRobotStudio/SO-ARM100) · [Koch arm files](https://github.com/jess-moss/koch-v1-1) · [OpenArm](https://openarm.dev/) · [ALOHA](https://tonyzhaozh.github.io/aloha/) · [Mobile ALOHA](https://mobile-aloha.github.io/)
 
 XLeRobot combines two arms with a mobile base. MABEL shows how open designs can travel between projects. Its team combined OpenArm-derived arms with ORCA-derived hands and identifies the original licences for each. [XLeRobot build](https://github.com/Vector-Wangel/XLeRobot) · [MABEL hardware and attribution](https://robotmabel.github.io/website/hardware.html)
+
+### Which ARX X5 attempts enter the dataset?
+
+RLinf’s December 4 release supports collecting demonstrations with two ARX X5 arms and fine-tuning π0.5 on them. Each arm gets ten numbers per target. Three specify the tool position, six encode its orientation and one controls the gripper <Cite id="rlinf-arx5-2026" />. [Release and evaluation setup](https://github.com/RLinf/RLinf/blob/e8e673a665f8ef229c8d619badc4671a028a2d7a/docs/source-en/rst_source/examples/embodied/arx5.rst)
+
+The operator ends an attempt with **X** for success or **A** for failure. During collection the software saves the successes and discards the failures. During evaluation it scores both. If an operator marked seven successes and three failures, the saved collection would have seven demonstrations. The evaluation success rate would be seven out of ten. The example counts illustrate the rule.
 
 ### Record a human demonstration
 
@@ -133,6 +148,8 @@ AgiBot World releases robot demonstrations in themed collections. The 2026 data 
 With a set of demonstrations already recorded, **robomimic** supplies training code and datasets for learning from those examples. LeRobot’s **SmolVLA** publishes a base checkpoint and a recipe for adapting it to a robot <Cite id="robomimic-2021" /> <Cite id="smolvla-2025" />. [robomimic](https://github.com/ARISE-Initiative/robomimic) · [SmolVLA weights and recipe](https://huggingface.co/lerobot/smolvla_base)
 
 To try a trained policy, first check what it expects to see. LeRobot’s **ACT** cube-transfer checkpoint uses a camera and joint state. The linked **Diffusion Policy** Push-T checkpoint takes positions from a simulator. The [policy comparison](/manipulation/comparison-matrix/#narrow-the-field-before-comparing-scores) links both downloads and Google’s three RT-1 checkpoints. The original projects describe how the methods work <Cite id="act-aloha-2023" /> <Cite id="diffusion-policy-2023" />. [ACT code](https://github.com/tonyzhaozh/act) · [Diffusion Policy code and training runs](https://github.com/real-stanford/diffusion_policy)
+
+To learn from further attempts on a DROID arm, EXPO-FT provides MIT-licensed training code and examples for stationary and moving objects. Its scripts take demonstrations you collect and a checkpoint trained for the task. The release specifies which stages to run on the robot and on the training computer <Cite id="expo-ft-code-2026" />. [Training scripts and licence](https://github.com/pd-perry/expo-ft/tree/88e9219cb307eef56fd9f36bf66a2d1f20a9570a) · [Practice time on the robot](/manipulation/rl-finetuning/#expo-ft-edits-actions-toward-higher-value)
 
 **Octo**, **OpenVLA** and Physical Intelligence’s **openpi** publish pretrained policies. Before running one on another arm, check how its outputs map to the robot’s joints or gripper. To repeat training you also need the data mixture and recipe <Cite id="octo-2024" /> <Cite id="openvla-2024" /> <Cite id="openpi-repo-2024" />. [Octo](https://github.com/octo-models/octo) · [OpenVLA](https://github.com/openvla/openvla) · [openpi](https://github.com/Physical-Intelligence/openpi)
 

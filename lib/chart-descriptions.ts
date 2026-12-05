@@ -25,6 +25,7 @@
  * route that owns its default render.
  */
 import { MODEL_BASED_LOOP_DESCRIPTION, EVALUATION_LADDER_DESCRIPTION, WORLD_MODEL_OUTPUT_DESCRIPTION } from './world-model-figures.ts';
+import { EXPO_DESCRIPTION } from './expo-ft-results.ts';
 import { SAFETY_RULES_DESCRIPTION } from './safety-rules-timeline.ts';
 import { DATA_PRICE_LADDER_DESCRIPTION } from './data-price-ladder.ts';
 import type { ChartDescriptionEntry } from './chart-description-rules.ts';
@@ -72,7 +73,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/expo-ft-results.tsx',
     route: '/manipulation/rl-finetuning/',
     quantityNames: ['successes', 'trials'],
-    text: 'On the four shared comparison tasks EXPO-FT completes 30 of 30 trials on every task, against average successes of 18.8 for supervised finetuning, 20.5 for HG-DAgger, 19 for DSRL and 5.5 for HIL-SERL; the same paper notes HIL-SERL is highly reliable in its original evaluations and that this suite randomizes a substantially larger initial-state space, and with extra training samples HIL-SERL reaches 27 of 30 on Cube Pick and 13 of 30 on Pool Shot.',
+    text: EXPO_DESCRIPTION,
   },
   {
     component: 'ReliabilityCompounding',

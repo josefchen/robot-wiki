@@ -7,6 +7,21 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'rlinf-arx5-2026', title: 'ARX X5',
+    authors: ['RLinf'], year: 2026, venue: 'ARX5 integration, revision e8e673a',
+    url: 'https://github.com/RLinf/RLinf/blob/e8e673a665f8ef229c8d619badc4671a028a2d7a/docs/source-en/rst_source/examples/embodied/arx5.rst', type: 'docs',
+  },
+  {
+    id: 'openamrobot-rc1-2026', title: 'OpenAMRobot v2.0.0-rc.1 release notes',
+    authors: ['OpenAMRobot'], year: 2026, venue: 'Digital Twin release candidate',
+    url: 'https://github.com/openAMRobot/openamrobot-release/blob/22bc3dc402218b49b30478f7e18bbedd57f86156/release-metadata/v2.0.0-rc.1/RELEASE_NOTES.md', type: 'docs',
+  },
+  {
+    id: 'expo-ft-code-2026', title: 'EXPO-FT and Real-Time EXPO-FT',
+    authors: ['The EXPO-FT Authors'], year: 2026, venue: 'Training code, revision 88e9219',
+    url: 'https://github.com/pd-perry/expo-ft/tree/88e9219cb307eef56fd9f36bf66a2d1f20a9570a', type: 'docs',
+  },
+  {
     id: 'bio-skin-palm-2026',
     title: 'Bio-Skin-Palm: An Open-Source Multimodal Tactile Sensor for the Palm of Dexterous Robotic Hands',
     authors: ['Haoran Guo', 'Sicheng Xiong', 'Ruilin Zhang', 'Haoyang Wang', 'Chenxi Xiao'],

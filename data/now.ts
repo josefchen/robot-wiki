@@ -618,6 +618,19 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 
 export const DEVELOPMENTS: readonly Development[] = [
   {
+    id: 'rlinf-arx5-scoring',
+    date: '2026-12-04',
+    area: 'models',
+    what: 'RLinf added supervised fine-tuning and scored evaluations for its two-arm ARX X5 setup.',
+    means: 'A person labels each attempt. Collection keeps successes, while the evaluation counts both successes and failures',
+    doesNotMean: 'Measuring how often a trained policy succeeds requires the scored evaluation attempts',
+    sourceUrl: 'https://github.com/RLinf/RLinf/pull/1869',
+    sourceTitle: 'RLinf, dual ARX X5 integration (merged 4 Dec 2026)',
+    sourceType: 'primary',
+    wording: 'PICO-gated standalone evaluation',
+    reading: { href: '/data-hardware/open-source-robotics/#which-arx-x5-attempts-enter-the-dataset', label: 'Compare the saved and scored attempts' },
+  },
+  {
     id: 'curiosity-mardi-twilight',
     date: '2026-12-04',
     area: 'deployments',
@@ -1437,6 +1450,19 @@ export const DEVELOPMENTS: readonly Development[] = [
       sourceType: 'primary',
       wording: 'our first model at @EmboAI',
     }],
+  },
+  {
+    id: 'openamrobot-sim-rc1',
+    date: '2026-11-29',
+    area: 'models',
+    what: 'OpenAMRobot published a release candidate for its mobile manipulator in Gazebo.',
+    means: 'The team completed six simulated mission legs using robot and object positions supplied by the simulator',
+    doesNotMean: 'Camera-based picking and operation on the physical base need their own tests',
+    sourceUrl: 'https://github.com/openAMRobot/openamrobot-release/releases/tag/v2.0.0-rc.1',
+    sourceTitle: 'OpenAMRobot 2.0 digital twin release candidate (published 29 Nov 2026)',
+    sourceType: 'primary',
+    wording: '6 of 6 legs, 48 of 48 phases',
+    reading: { href: '/rl-sim2real/testing-a-digital-twin/#who-supplied-the-robots-position', label: 'Trace the positions used by the planner' },
   },
   {
     id: 'robotera-hangzhou',

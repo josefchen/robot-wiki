@@ -5,7 +5,7 @@ domain: manipulation
 slug: rl-finetuning
 order: 9
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-05"
 citations:
   - loopengine-2026
   - dagger-2011
@@ -20,6 +20,7 @@ citations:
   - rldg-2024
   - rl-vla-generalization-2025
   - expo-ft-2026
+  - expo-ft-code-2026
   - expo-2025
   - dsrl-2025
   - realtime-expo-ft-2026
@@ -135,7 +136,7 @@ Advantage-weighted regression fits it in two supervised steps <Cite id="awr-2019
 
 Against offline RL followed by fine-tuning on demonstrations, on-robot learning more than doubled the number of successful espresso and laundry tasks completed per hour and approximately halved the number of failures <Cite id="pistar06-2025" />. In one case the system made espresso for "13 hours straight" (with human-provided reward labels, interventions and resets) <Cite id="pistar06-blog-2025" />.
 
-Also: RL tokens, up to 3 times faster on the most precise stage of four tasks <Cite id="rlt-2026" />; the [π line](/manipulation/pi-line/) covers the models.
+On a cable-insertion task, picking up the plug and seating it in the socket take different skills. Physical Intelligence trained a small policy for the precise phase. Across four tasks the fastest such phase sped up threefold. The team also counted successful completions per ten minutes <Cite id="rlt-2026" />. [The π models](/manipulation/pi-line/)
 
 ## A person on hand makes real-robot RL work
 
@@ -165,23 +166,27 @@ Another route leaves the large model alone and trains something small, like resi
 
 ## EXPO-FT edits actions toward higher value
 
-EXPO pairs a large flow or diffusion policy, trained by stable imitation, with a small edit policy that nudges sampled actions toward higher value. No gradient passes through the denoising chain, and sample efficiency improves 2 to 3 times on average <Cite id="expo-2025" />. EXPO-FT extends EXPO to fine-tune π0.5 with action chunks and human corrections, achieving 30 of 30 successes on all tasks with an average of 19.1 minutes of online robot data <Cite id="expo-ft-2026" />.
+EXPO trains a small policy to edit the actions proposed by a larger one. EXPO-FT applies that idea to π0.5 on a real arm. The robot tries a short sequence of moves, and a person can correct it during training <Cite id="expo-2025" /> <Cite id="expo-ft-2026" />.
+
+What did the often-quoted **19.1 minutes** cover? The authors averaged online robot interaction across 8 task variants. Cube picking used 14 minutes after 10 demonstrations. The cube moved to a new starting position between episodes. The timing leaves out collecting those demonstrations and setting up the robot <Cite id="expo-ft-2026" />. [Online minutes by task](https://arxiv.org/html/2605.25477v2#S5.T2) · [Cube setup and success rule](https://arxiv.org/html/2605.25477v2#A3.SS1.SSS0.Px6)
 
 <ExpoFtResults className="my-6" />
 
-These tasks have much greater variation in initial conditions than HIL-SERL's; with its standard budget, HIL-SERL never started learning Cube Pick or Pool Shot <Cite id="expo-ft-2026" /> <Cite id="hil-serl-2024" />. DSRL instead runs RL over a frozen policy's starting noise <Cite id="dsrl-2025" />. As argued by Dong and Finn, noise-based exploration methods such as DSRL are unable to discover skills that are absent from the initial policy, and DSRL averages 19 out of 30 in their comparison <Cite id="perry-dong-post-training-2026" /> <Cite id="expo-ft-2026" />.
+HIL-SERL learned from scratch, with more varied starts here than in its original evaluation. The cube could begin anywhere on the work surface. For pool shots, the black ball started along a line. Even if the robot pocketed it, sinking the white ball cost the run <Cite id="expo-ft-2026" /> <Cite id="hil-serl-2024" />. [Pool success rule](https://arxiv.org/html/2605.25477v2#A3.SS1.SSS0.Px8) · [Four-task comparison](https://arxiv.org/html/2605.25477v2#S5.T1)
+
+DSRL keeps the pretrained policy fixed and learns which noise to give it. An action the policy can already produce may become much easier to find. EXPO can also change the action after the policy proposes it <Cite id="dsrl-2025" /> <Cite id="perry-dong-post-training-2026" />.
 
 <NoiseOrEdit className="my-6" />
 
-Real-Time EXPO-FT conditions the edit policy on the latest view ([real-time execution](/manipulation/realtime-execution/)), improving performance on four dynamic real tasks from 42% to 97% <Cite id="realtime-expo-ft-2026" />. Dong and Finn still call RL "not yet a recipe. It's a craft." There is a human in the loop deciding what success looks like, and intervening or resetting as needed: "Nineteen minutes of robot interaction is not nineteen minutes of post-training" <Cite id="perry-dong-post-training-2026" />.
+Real-Time EXPO-FT lets the editor see a newer camera image while the robot executes a sequence. The authors report success rising from 42% to 97% across four moving tasks <Cite id="realtime-expo-ft-2026" />. The [public training code](https://github.com/pd-perry/expo-ft/tree/88e9219cb307eef56fd9f36bf66a2d1f20a9570a) includes separate scripts for picking a stationary or moving object. It asks the reader to collect demonstrations and train the starting checkpoint <Cite id="expo-ft-code-2026" />.
 
-Also: SeeQ, values for the current subtask only <Cite id="seeq-2026" />; PrefPI, preference-conditioned policies <Cite id="prefpi-2026" />.
+SeeQ predicts the current subtask so it can score candidate actions for that stage <Cite id="seeq-2026" />. PrefPI starts with pairs of attempts and learns which the trainer prefers. After three rounds of feedback on a physical arm, the maximum height of a carried object rose from 10.7 to 19.8 cm <Cite id="prefpi-2026" />. [Object paths in figure 1](https://arxiv.org/html/2609.40165v1#S0.F1)
 
 ## No ranking holds across papers
 
 <RlMethodsTable className="my-6 wide-measure" />
 
-The protocols are so different from each other that the methods cannot be ranked in any meaningful sense, and code availability comes from each source <Cite id="dppo-2024" /> <Cite id="conrft-2025" /> <Cite id="hil-serl-2024" /> <Cite id="pi-rl-2026" /> <Cite id="pistar06-2025" /> <Cite id="pistar06-blog-2025" /> <Cite id="pi06-model-card-2025" /> <Cite id="pld-2026" /> <Cite id="expo-ft-2026" /> <Cite id="dsrl-2025" />.
+To compare two rows, first match the task, robot and success rule. Then check what each trainer had at the start. Thirty assembly trials after demonstrations and hundreds of simulated episodes answer different questions. The linked studies give the protocols <Cite id="dppo-2024" /> <Cite id="conrft-2025" /> <Cite id="hil-serl-2024" /> <Cite id="pi-rl-2026" /> <Cite id="pistar06-2025" /> <Cite id="pistar06-blog-2025" /> <Cite id="pi06-model-card-2025" /> <Cite id="pld-2026" /> <Cite id="expo-ft-2026" /> <Cite id="dsrl-2025" />.
 
 ## RL now ships in foundation models and fleets
 
@@ -202,7 +207,7 @@ The protocols are so different from each other that the methods cannot be ranked
 
 Evidence that RL generalizes better than supervised fine-tuning comes mostly from simulation. For instance, in simulated pick-and-place, Liu et al. found that PPO outperformed three other training objectives (including GRPO <Cite id="grpo-2024" />) and generalized better than supervised fine-tuning <Cite id="rl-vla-generalization-2025" />. Value-based recipes increased success rates on held-out tasks by up to 58 points in simulation, given a large enough number of training tasks; otherwise, the models suffered from forgetting <Cite id="generalist-rl-improvement-2026" />.
 
-Also: SimpleVLA-RL lifts OpenVLA-OFT <Cite id="openvla-oft-2025" /> on LIBERO from 91% to 99% <Cite id="simplevla-rl-2025" />.
+On the four simulated LIBERO suites, OpenVLA-OFT averaged 91.0% success after imitation. Further training with SimpleVLA-RL raised that average to 99.1% <Cite id="openvla-oft-2025" /> <Cite id="simplevla-rl-2025" />. A [second experiment](/frontier/zero-shot-and-one-shot/#how-much-practice-followed-the-demonstration) cut the number of examples used for imitation. [Full-data results](https://arxiv.org/html/2509.09674v1#S4.T2)
 
 Much of the cost lies outside the algorithm. There is not a vision-language model that can provide good robot rewards across tasks <Cite id="roboreward-2026" />, and naive fine-tuning of VLAs does not work without resetting the scene <Cite id="cronos-2026" />. Coding agents now automate resets, rollouts and checks: ENPIRE's agents trained policies to perform tasks such as fastening a zip tie with a 99% success rate <Cite id="enpire-2026" />.
 

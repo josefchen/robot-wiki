@@ -153,6 +153,59 @@ for (const row of DELIVERY_GAPS) {
 const figures = IMAGES.filter(f => figureKind(f) !== 'official-mark' && f.caption);
 for (const f of figures) blocks.push({ at: 'data/images.ts ' + f.id, text: f.caption });
 
+const words = text => text.toLocaleLowerCase('en').match(/[\p{L}\p{N}]+(?:[.’'-][\p{L}\p{N}]+)*/gu) ?? [];
+
+// Scan the actual cells, including datasets loaded from TSX and tables inside method disclosures.
+// Keep this inventory separate from source paragraphs so a rendered MDX table does not count as a second author.
+const tableLocations = new Map();
+const renderedTables = { status: 'export unavailable', tables: 0, rows: 0, cells: 0, routes: [], longSentences: [], repeatedCells: [] };
+function reviewTables(doc, route) {
+  const tables = [...doc.querySelectorAll('main table')];
+  if (!tables.length) return;
+  renderedTables.routes.push(route);
+  for (const [index, table] of tables.entries()) {
+    renderedTables.tables++;
+    for (const link of table.querySelectorAll('a[href^="https://"]')) {
+      collectProjects(projects, link.getAttribute('href'), route);
+    }
+    const name = table.caption?.textContent.trim() || table.getAttribute('aria-label') ||
+      doc.getElementById(table.getAttribute('aria-labelledby'))?.textContent.trim() || 'Table ' + (index + 1);
+    const tableId = route + ' table ' + (index + 1);
+    const headers = table.tHead?.rows[table.tHead.rows.length - 1]?.cells;
+    for (const body of table.tBodies) {
+      for (const [rowIndex, row] of [...body.rows].entries()) {
+        renderedTables.rows++;
+        for (const [colIndex, cell] of [...row.cells].entries()) {
+          renderedTables.cells++;
+          const copy = cell.cloneNode(true);
+          copy.querySelectorAll('[data-cite-id], [role="tooltip"], [hidden], [aria-hidden="true"], .sr-only, script, style, table').forEach(el => el.remove());
+          // A byline, a quotation and its source may share one cell. Preserve those reading boundaries.
+          copy.querySelectorAll('br, p, div, li, summary, blockquote, dt, dd, .block').forEach(el => {
+            el.prepend('\u001e');
+            el.append('\u001e');
+          });
+          const at = { route, table: name, index: index + 1, row: rowIndex + 1, column: headers?.[colIndex]?.textContent.trim() || colIndex + 1 };
+          for (const part of copy.textContent.split('\u001e')) {
+            const text = part.replace(/\s+/g, ' ').trim();
+            const tokens = words(text);
+            if (tokens.length < 12) continue;
+            const key = tokens.join(' ');
+            const entry = tableLocations.get(key) ?? { text, tables: new Set(), locations: [] };
+            entry.tables.add(tableId);
+            entry.locations.push(at);
+            tableLocations.set(key, entry);
+            if (tokens.length < 45) continue;
+            for (const sentence of sentences(text)) {
+              const length = words(sentence).length;
+              if (length >= 45) renderedTables.longSentences.push({ ...at, words: length, sentence });
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
 // Count each placement, but review identical wording from a reused figure once.
 function collectRenderedFigures() {
   if (!existsSync('out/index.html')) return { status: 'export unavailable' };
@@ -162,10 +215,11 @@ function collectRenderedFigures() {
   let placements = 0;
   for (const file of globSync('**/index.html', { cwd: 'out' }).sort()) {
     const html = readFileSync(join('out', file), 'utf8');
-    if (!html.includes('data-figure-frame=')) continue;
+    if (!html.includes('data-figure-frame=') && !html.includes('<table')) continue;
     const route = '/' + file.slice(0, -'index.html'.length);
     const dom = new JSDOM(html);
     try {
+      reviewTables(dom.window.document, route);
       const frames = dom.window.document.querySelectorAll('main [data-figure-frame]');
       if (frames.length) routes.push(route);
       for (const frame of frames) {
@@ -189,6 +243,11 @@ function collectRenderedFigures() {
       dom.window.close();
     }
   }
+  renderedTables.status = 'checked';
+  renderedTables.longSentences.sort((a, b) => b.words - a.words);
+  renderedTables.repeatedCells = [...tableLocations.values()]
+    .filter(entry => entry.tables.size > 1)
+    .map(({ text, locations }) => ({ text, locations }));
   const descriptionsByRoute = new Map(routes.map(route => [route, new Set()]));
   for (const row of copy.values()) {
     blocks.push({ at: row.routes[0] + ' (figure ' + row.id + ', ' + row.part + ')', text: row.text });
@@ -205,7 +264,6 @@ function collectRenderedFigures() {
 }
 const renderedFigures = collectRenderedFigures();
 
-const words = text => text.toLocaleLowerCase('en').match(/[\p{L}\p{N}]+(?:[.’'-][\p{L}\p{N}]+)*/gu) ?? [];
 const sentencesByText = new Map();
 const sourceLists = [];
 const dense = [];
@@ -358,7 +416,7 @@ const report = {
   coverage: { articles: articles.length, pairs: sharedEvidence.length, glossaryDefinitions: GLOSSARY.length,
     developments: DEVELOPMENTS.length, trajectories: TRAJECTORIES.length, deliveryGaps: DELIVERY_GAPS.length,
     figureCaptions: figures.length, blocks: blocks.length },
-  questionCopy, renderedFigures, sourceLists, longSentences: dense.sort((a, b) => b.words - a.words),
+  questionCopy, renderedFigures, renderedTables, sourceLists, longSentences: dense.sort((a, b) => b.words - a.words),
   repeatedSentences: repeats, sharedPassages: overlaps, sharedEvidence, reviewQueue,
   liveChecks: values.live ? await checkTrialCounts() : [],
   sourceUpdates: values.live ? await checkSourceUpdates([...articles, newsSources], projects, previousUpdates(), now.toISOString(), sampledIds) : null,
@@ -380,6 +438,10 @@ if (values['out-dir']) {
     for (const problem of renderedFigures.registry.differences) console.log('Chart description:', problem.component, problem.message);
     console.log('Exported figures:', renderedFigures.placements, 'placements,', renderedFigures.passages.length, 'distinct texts');
   } else console.log('Exported figure text:', renderedFigures.status);
+  if (renderedTables.status === 'checked') {
+    console.log('Exported tables:', renderedTables.tables, 'tables,', renderedTables.cells, 'body cells,',
+      renderedTables.longSentences.length, 'long sentences,', renderedTables.repeatedCells.length, 'repeated passages across tables');
+  }
   for (const result of report.liveChecks) console.log(basename(result.article), result.unit ?? result.detail, result.status);
   if (report.sourceUpdates) {
     const { papers, repositories, sampledPapers } = report.sourceUpdates;
