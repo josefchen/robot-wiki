@@ -212,8 +212,8 @@ test.describe('structured search on the static export', () => {
         for (const width of [320, 390, 1280]) {
           await page.setViewportSize({width, height: 844});
           await page.goto(`${BASE}${chart.route}`);
-          const problems = await page.getByTestId(chart.plot).evaluate(async (svg, selector) => {
-            await document.fonts.ready;
+          await expect.poll(() => page.evaluate(() => document.fonts.status)).toBe('loaded');
+          const problems = await page.getByTestId(chart.plot).evaluate((svg, selector) => {
             const bounds = svg.getBoundingClientRect();
             const labels = Array.from(svg.querySelectorAll(selector));
             const boxes = labels.map(label => label.getBoundingClientRect());
