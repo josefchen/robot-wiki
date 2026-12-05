@@ -349,7 +349,7 @@ export function CalibrationChain({ className }: { className?: string }) {
           }
         >
           {/* The wrapper is the type-scale container, so stage text keeps its size on a capped drawing. */}
-          <div className="@container" style={{ maxWidth: MAX_DRAWING_PX }}>
+          <div className="@container mx-auto" style={{ maxWidth: MAX_DRAWING_PX }}>
           <PlotStage
             viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
             aria-label="Side view of a robot arm with a camera on its wrist looking down at a box on a table. Arrows join five frames: robot base to wrist, wrist to camera, camera to box, and wrist to hand."
@@ -415,7 +415,7 @@ export function CalibrationChain({ className }: { className?: string }) {
           </div>
         </FigureStage>
       }
-      caption="A fingertip landing a centimetre left of its command can cancel a camera estimate a centimetre right of the box."
+      caption="If the camera aims a centimetre right and the hand lands a centimetre left of that aim, the errors cancel."
       method={
         <>
           <p>These measurements come from different robots and sensors. Check each path on your own arm against a point whose position you know.</p>

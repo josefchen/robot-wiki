@@ -167,7 +167,7 @@ Assembly accounts for eight of the sixteen additional successes after real demon
 
 | System | What it builds | Reported result |
 | --- | --- | --- |
-| RialTo (2024) | Digital twins from small amounts of real data, for RL | Over 67% more robust imitation policies <Cite id="rialto-2024" /> |
+| RialTo (2024) | Scanned scenes for training a policy | With disturbances on the real plate rack, adding 15 real demonstrations during training doubled the success rate compared with adding simulated examples <Cite id="rialto-2024" /> |
 | PolaRiS (2025) | Test environments from short video scans | Tracks real generalist-policy performance better than benchmarks <Cite id="polaris-2025" /> |
 | Soft-body splats (2025) | Deformable twins from real videos | Simulated rollouts correlate strongly with real ones <Cite id="softbody-splat-eval-2025" /> |
 | SimFoundry (2026) | Automated scene generation | 0.911 mean correlation with real results, 7 tasks, 5 policy types <Cite id="simfoundry-2026" /> |
@@ -222,7 +222,7 @@ Blending simulated trajectories with real ones improved downstream policy perfor
 
 | Lever | Example | Result |
 | --- | --- | --- |
-| Stronger regularization | Regularized actor-critic | More robust transfer than PPO <Cite id="smm-ac-2026" /> |
+| Stronger regularization | SMM-AC actor-critic | On the real Franka reach, added sensor noise cut mean return from 0.61 to 0.56 at the middle SMM-AC setting. PPO fell from 0.69 to 0.19 <Cite id="smm-ac-2026" /> |
 | Simulation-aware updates and an action integrator | IndustReal | Assembly transferred to hardware <Cite id="industreal-2023" /> |
 | An identified motor-energy model | Bjelonic et al. | Three main and ten further legged robots, no dynamics randomization <Cite id="bjelonic-sim2real-2025" /> |
 | High-frequency control and targeted randomization | DeepMind soccer humanoid | <Cite id="haarnoja-soccer-2023" /> |

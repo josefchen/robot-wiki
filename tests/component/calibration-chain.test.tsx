@@ -35,7 +35,7 @@ describe('CalibrationChain', () => {
       'Can two errors put the hand on target?',
     );
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      'A fingertip landing a centimetre left of its command can cancel a camera estimate a centimetre right of the box.',
+      'If the camera aims a centimetre right and the hand lands a centimetre left of that aim, the errors cancel.',
     );
     expect(container.querySelector('[data-figure-status]')).toHaveTextContent(
       'Positions shown schematically',
