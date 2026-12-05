@@ -165,7 +165,9 @@ export function DemoOrSim({ className }: { className?: string }) {
           </PlotStage>
         </FigureStage>
       }
-      caption="In the simulation view, the dashed arrow traces a possible contact error from training to the physical robot."
+      caption={sim
+        ? 'The dashed arrow traces a possible contact error from training to the physical robot.'
+        : 'Choose simulation to see how an error in the contact model could reach the robot.'}
       method={
         <>
           <div>

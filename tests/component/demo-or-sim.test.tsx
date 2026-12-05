@@ -21,7 +21,7 @@ describe('DemoOrSim', () => {
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Two training recipes');
     expect(container.querySelector('[data-figure-title]')).toHaveTextContent("Where does contact enter training?");
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      "In the simulation view, the dashed arrow traces a possible contact error from training to the physical robot.",
+      'The dashed arrow traces a possible contact error from training to the physical robot.',
     );
   });
 
@@ -47,6 +47,7 @@ describe('DemoOrSim', () => {
     expect(screen.getByTestId('recipe-contact')).toHaveTextContent('contact: real, recorded');
     expect(screen.getByTestId('recipe-carry')).not.toHaveTextContent('its errors reach the robot');
     expect(container.querySelector('[data-figure-annotation]')).toHaveTextContent('Real demonstrations need no contact model');
+    expect(container.querySelector('[data-figure-caption]')).toHaveTextContent('Choose simulation');
   });
 
   it('describes the stage and links all three sources', () => {

@@ -128,6 +128,26 @@ afterEach(() => {
 });
 
 describe('the explainer viewer lifecycle', () => {
+  it('keeps the latest step selected by a reader while the 3D scene loads', async () => {
+    const root = viewerRoot();
+    const dispose = await startExplainers(root, { scene: 'arm' });
+    const button = (selector: string) => root.querySelector<HTMLButtonElement>(selector)!;
+    const text = root.querySelector('[data-x="stepText"]');
+    try {
+      await vi.waitFor(() => expect(button('[aria-label="Step 3"]')).toBeVisible());
+      button('[data-x="start"]').click();
+      button('[aria-label="Step 3"]').click();
+      expect(button('[aria-label="Step 3"]')).toHaveAttribute('aria-pressed', 'true');
+      button('[data-x="prev"]').click();
+      expect(button('[aria-label="Step 2"]')).toHaveAttribute('aria-pressed', 'true');
+      await vi.waitFor(() => expect(root.querySelector('[data-x="stage"]')).toHaveAttribute('data-mode', 'live'));
+      expect(text).toHaveTextContent('Two');
+      expect(button('[aria-label="Step 2"]')).toHaveAttribute('aria-pressed', 'true');
+    } finally {
+      dispose();
+    }
+  });
+
   it('returns a shared lesson address to its written heading when the viewer closes', async () => {
     const root = viewerRoot();
     root.insertAdjacentHTML('afterbegin',
