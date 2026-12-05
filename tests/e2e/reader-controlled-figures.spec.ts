@@ -53,6 +53,39 @@ test('the gear bench distinguishes static load and unloaded speed with reduced m
   await expect(gear.locator('[data-readout]')).toContainText('Holding 5 kg at rest');
 });
 
+test('a shallow stiff press stays intact and the next depth step crosses the vial threshold', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/classical/control/');
+  const lab = page.getByTestId('impedance-lab');
+  const torque = lab.getByTestId('impedance-hardware-torque');
+  await waitForHydration(torque);
+  await torque.press('ArrowLeft');
+  await expect(lab.getByTestId('impedance-hardware-position')).toBeChecked();
+  await expect(lab.getByTestId('impedance-stiffness-slider')).toBeDisabled();
+  const depth = lab.getByTestId('impedance-depth-slider');
+  await expect(depth).toBeVisible();
+  await depth.press('Home');
+  await expect(depth).toHaveAttribute('aria-valuetext', '0.05 millimeters');
+  await expect(lab.getByTestId('impedance-peak-readout')).toHaveText('20.0 N');
+  await expect(lab.getByTestId('impedance-crack')).toHaveCSS('opacity', '0');
+  await depth.press('ArrowRight');
+  await expect(lab.getByTestId('impedance-peak-readout')).toHaveText('40.0 N');
+  await expect(lab.getByTestId('impedance-crack')).toHaveCSS('opacity', '1');
+});
+
+test('changing motion preference during the press reveals the final reading', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/classical/control/');
+  const lab = page.getByTestId('impedance-lab');
+  const stiffness = lab.getByTestId('impedance-stiffness-slider');
+  await waitForHydration(stiffness);
+  await stiffness.press('End');
+  await expect(lab.locator('[data-readout]')).toContainText('Pressing');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(lab.locator('[data-readout]')).toContainText('Peak push 166.2');
+  await expect(lab.locator('[data-anatomy-hint]')).toContainText('Change a setting');
+});
+
 const staticReplays = [
   ['adjacent/drones', 'perception-latency'],
   ['classical/calibration', 'time-offset-miss'],
