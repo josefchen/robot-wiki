@@ -1527,6 +1527,19 @@ export const DEVELOPMENTS: readonly Development[] = [
     wording:
       'Deal marks first-ever binding commitment by a long-haul trucking carrier to commercially operate driverless trucks within their own fleet | today announced a historic agreement with DTL Transport Inc., (“DTL”) a California long-haul freight company, to deploy the Kodiak Driver, Kodiak’s autonomous driving system, in 75 driverless trucks owned and operated by DTL.',
   },
+  {
+    id: 'robojev-video-judge',
+    date: '2026-10-24',
+    area: 'models',
+    what: 'Josef Chen published a video judge for checking whether a robot finished a task.',
+    means: 'At the released cutoff it accepted 106 of 111 successes and eight of 157 failures on the SO-101',
+    doesNotMean: 'On 459 recordings from unseen setups, the ten-frame base model ranked outcomes slightly better',
+    sourceUrl: 'https://arxiv.org/abs/2610.33718',
+    sourceTitle: 'RoboJev robot success detection (Chen, 24 Oct 2026)',
+    sourceType: 'primary',
+    wording: '268 held-out episodes',
+    reading: { href: '/data-hardware/robojev-success-detection/#recount-the-so-101-decisions', label: 'Recount the video judge’s mistakes' },
+  },
 ];
 
 export const DELIVERY_GAPS: readonly DeliveryGap[] = [

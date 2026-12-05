@@ -49,7 +49,7 @@ export const ADDITIONS: Citation[] = [
     url: 'https://huggingface.co/josefchen/RoboJev-27B/blob/e0cf352efa857f97d929f11d60fa89e270484468/README.md', type: 'docs',
   },
   {
-    id: 'robojev-judge-evaluation-2026', title: 'RoboJev evaluation records',
+    id: 'robojev-judge-evaluation-2026', title: 'RoboJev-evals README',
     authors: ['Josef Chen'], year: 2026, venue: 'Episode and prediction release, revision 5605d71',
     url: 'https://huggingface.co/datasets/josefchen/RoboJev-evals/blob/5605d71129e4407c85381d2cefbc3c71ed8eeb71/README.md', type: 'docs',
   },
@@ -59,7 +59,7 @@ export const ADDITIONS: Citation[] = [
     url: 'https://github.com/josefchen/robojev/blob/79a5e2ff59e013e726d66166495be3e59ecf4235/README.md', type: 'docs',
   },
   {
-    id: 'armnetbench-v01-2026', title: 'ArmnetBench v0.1',
+    id: 'armnetbench-v01-2026', title: 'armnetbench_v01_robometer README',
     authors: ['Armnet'], year: 2026, venue: 'SO-101 evaluation dataset, revision 087b1d4',
     url: 'https://huggingface.co/datasets/armnet/armnetbench_v01_robometer/blob/087b1d4f42a4e2df4ca79a191a943a4f756865e7/README.md', type: 'docs',
   },
@@ -81,13 +81,13 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'brodersen-balanced-accuracy-2010', title: 'The Balanced Accuracy and Its Posterior Distribution',
     authors: ['Kay Henning Brodersen', 'Cheng Soon Ong', 'Klaas Enno Stephan', 'Joachim M. Buhmann'],
-    year: 2010, venue: 'International Conference on Pattern Recognition', doi: '10.1109/ICPR.2010.764',
+    year: 2010, venue: 'International Conference on Pattern Recognition',
     url: 'https://kaybrodersen.github.io/publications/Brodersen_2010b_ICPR.pdf', type: 'paper',
   },
   {
     id: 'fawcett-roc-analysis-2006', title: 'An introduction to ROC analysis',
-    authors: ['Tom Fawcett'], year: 2006, venue: 'Pattern Recognition Letters', doi: '10.1016/j.patrec.2005.10.010',
-    url: 'https://www.math.ucdavis.edu/~saito/data/roc/fawcett-roc.pdf', type: 'paper',
+    authors: ['Tom Fawcett'], year: 2006, venue: 'Pattern Recognition Letters',
+    url: 'https://doi.org/10.1016/j.patrec.2005.10.010', type: 'paper',
   },
   {
     id: 'guo-calibration-2017', title: 'On Calibration of Modern Neural Networks',
@@ -98,7 +98,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'saito-precision-recall-2015',
     title: 'The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets',
-    authors: ['Takaya Saito', 'Marc Rehmsmeier'], year: 2015, venue: 'PLOS ONE', doi: '10.1371/journal.pone.0118432',
+    authors: ['Takaya Saito', 'Marc Rehmsmeier'], year: 2015, venue: 'PLOS ONE',
     url: 'https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118432', type: 'paper',
   },
   {

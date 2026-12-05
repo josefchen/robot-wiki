@@ -38,6 +38,11 @@ citations:
   - octo-2024
   - openvla-2024
   - openpi-repo-2024
+  - agibot-world-2026
+  - gr00t-2-2026
+  - nav2-2020
+  - genesis-world-2026
+  - newton-v1-8-0-2026
   - ros2-science-robotics-2022
   - ros2-control-docs-2026
   - moveit-planning-scene-2026
@@ -103,9 +108,13 @@ ToddlerBot and Berkeley Humanoid Lite publish walking platforms. RoboParty’s R
 
 **LeRobot** provides recording, replay and training tools. Inspect one episode before combining collections. Check the camera names, units, action representation and time stamps. **DROID** publishes real manipulation demonstrations. **Open X-Embodiment** brings together many separately collected datasets. Its maintainers link to the individual sources and ask users to credit the datasets they use <Cite id="lerobot-paper-2026" /> <Cite id="lerobot-dataset-v3-2025" /> <Cite id="droid-2024" /> <Cite id="open-x-embodiment-2023" />. [LeRobot](https://github.com/huggingface/lerobot) · [DROID data](https://droid-dataset.github.io/) · [Open X dataset index](https://github.com/google-deepmind/open_x_embodiment)
 
+AgiBot World releases robot demonstrations in themed collections. The 2026 data card specifies CC BY-NC-SA 4.0. A team evaluating commercial reuse needs to check those terms alongside the individual source terms in Open X <Cite id="agibot-world-2026" />. [AgiBot World data and terms](https://huggingface.co/datasets/agibot-world/AgiBotWorld2026)
+
 With a set of demonstrations already recorded, **robomimic** supplies training code and datasets for learning from those examples. LeRobot’s **SmolVLA** publishes a base checkpoint and a recipe for adapting it to a robot <Cite id="robomimic-2021" /> <Cite id="smolvla-2025" />. [robomimic](https://github.com/ARISE-Initiative/robomimic) · [SmolVLA weights and recipe](https://huggingface.co/lerobot/smolvla_base)
 
 For an action policy, **ACT** predicts a chunk of actions and **Diffusion Policy** generates an action sequence by denoising. **Octo**, **OpenVLA** and Physical Intelligence’s **openpi** also publish pretrained checkpoints. Keep the model card, code revision and robot-specific action conversion together. Having weights lets you run inference. To reproduce a training result you also need its data mixture and training recipe <Cite id="act-aloha-2023" /> <Cite id="diffusion-policy-2023" /> <Cite id="octo-2024" /> <Cite id="openvla-2024" /> <Cite id="openpi-repo-2024" />. [ACT](https://github.com/tonyzhaozh/act) · [Diffusion Policy](https://github.com/real-stanford/diffusion_policy) · [Octo](https://github.com/octo-models/octo) · [OpenVLA](https://github.com/openvla/openvla) · [openpi](https://github.com/Physical-Intelligence/openpi)
+
+NVIDIA’s GR00T N1.7 has a downloadable three-billion-parameter checkpoint under the NVIDIA Open Model License. The newer GR00T 2 research page links the Human-1M sample used to study learning from people. The sample contains training data. Running a given policy also takes its matching checkpoint <Cite id="gr00t-2-2026" />. [N1.7 weights and licence](https://huggingface.co/nvidia/GR00T-N1.7-3B) · [GR00T 2 research and releases](https://research.nvidia.com/labs/gear/gr00t-2/)
 
 ## Connect the robot and test transfer
 
@@ -113,11 +122,15 @@ For an action policy, **ACT** predicts a chunk of actions and **Diffusion Policy
 
 ROS 2 carries messages, ros2_control connects controllers to hardware, and MoveIt 2 plans against a description of the robot and its surroundings. Open-RMF coordinates fleets. The Open Source Robotics Alliance supports shared projects including ROS and Gazebo <Cite id="ros2-science-robotics-2022" /> <Cite id="ros2-control-docs-2026" /> <Cite id="moveit-planning-scene-2026" />. [ROS 2](https://docs.ros.org/en/rolling/) · [ros2_control](https://control.ros.org/) · [MoveIt 2](https://moveit.picknik.ai/main/index.html) · [Open-RMF](https://www.open-rmf.org/) · [OSRA governance](https://www.openrobotics.org/blog/2024/3/18/announcing-the-open-source-robotics-alliance-osra)
 
+Nav2 provides a ROS 2 navigation stack for mobile robots <Cite id="nav2-2020" />. [Nav2 code](https://github.com/ros-navigation/navigation2)
+
 Navigation papers also use the name **ORCA** for *Optimal Reciprocal Collision Avoidance*. Here two moving agents each take half the responsibility for changing their velocities. The RVO2 library implements that rule. [RVO2 project and code](https://github.com/snape/RVO2)
 
 ### Bring hardware into simulation
 
 MuJoCo provides the physics engine. Its Menagerie supplies robot models with individual asset licences. Gazebo supplies a simulator and Isaac Lab supplies robot-learning environments. A real-to-sim project such as RoboSimStudio starts from observations of a scene. To test the resulting twin, withhold a hardware measurement and check its prediction <Cite id="mujoco-2012" /> <Cite id="isaac-lab-2025" />. [MuJoCo](https://github.com/google-deepmind/mujoco) · [Menagerie](https://github.com/google-deepmind/mujoco_menagerie) · [Gazebo](https://gazebosim.org/) · [Isaac Lab](https://github.com/isaac-sim/IsaacLab) · [RoboSimStudio](https://github.com/robosimstudio/robosimstudio)
+
+Genesis World and Newton publish physics engines. If the robot needs to move an object by contact, measure how far it actually slides under the same push before trusting either simulation <Cite id="genesis-world-2026" /> <Cite id="newton-v1-8-0-2026" />. [Genesis World](https://github.com/Genesis-Embodied-AI/genesis-world) · [Newton](https://github.com/newton-physics/newton)
 
 ### Repeat a benchmark
 
