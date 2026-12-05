@@ -96,6 +96,8 @@ On December 4 the authors' public code repository contained a README. Repeating 
 
 Generalist describes GEN-1.5 using an example without changing its weights. Skild describes S1 conditioning its actions on a demonstration video. NVIDIA reports a different experiment in which it adapts GR00T 2 using up to five demonstrations on each of 50 tasks selected for learnability with five examples. Ask when the video is available to the policy, whether the trainer updates the weights, and how the authors chose the tasks <Cite id="gen-1-5-2026" /> <Cite id="skild-s1-2026" /> <Cite id="gr00t-2-2026" />.
 
+A frozen model can also supply features to a new action predictor. In a simulated kitchen, changing the task from opening a microwave to turning a burner knob reversed which of two predictors won after five examples. [Compare their attempts on all three kitchen tasks](/world-models/generative-video/#which-weights-change-after-five-demonstrations)
+
 ### How much practice followed the demonstration?
 
 In *Replay and Reinforce*, a person showed a robot one peg insertion. The researchers then gave it a USB plug. Replaying the peg movement inserted the plug **0 times in 10 attempts**. The robot could improve by trying actions on the physical connector and learning from the outcome. After practice, it inserted the plug **10 times in 10 attempts**. The starting position varied by up to 2 mm <Cite id="replay-reinforce-2026" />.

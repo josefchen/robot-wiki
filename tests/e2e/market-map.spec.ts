@@ -637,10 +637,10 @@ test.describe('market map visualization', () => {
     // it reflects text-transform, textContent does not.
     const cases: ReadonlyArray<{ route: string; labels: readonly string[]; openFolds?: boolean }> = [
       // The generative-video figure is one stage whose visible controls
-      // are the two video-model presets.
+      // are the video-model presets.
       {
         route: '/world-models/generative-video/',
-        labels: ['Listens to the action', 'Barely follows the action'],
+        labels: ['Listens to the action', 'Barely follows the action', 'Reverses pushes'],
       },
       // The reward-weight figure's weighted total, the Eureka replay's labels
       // and the planner figure's controller names sit in "How this was made".

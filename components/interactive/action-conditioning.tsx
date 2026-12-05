@@ -46,8 +46,8 @@ import {
 /**
  * One start frame splits into two imagined futures, one per command, drawn
  * as a twin-screen video console. Each screen is fed by its own command
- * box. Both settings receive the commands. The pictures and upper meter
- * reflect how strongly the chosen model follows them. The lower meter is
+ * box. Every setting receives the commands. The upper meter shows how
+ * far the predictions separate, including when a push is reversed. The lower meter is
  * held at 0.91. "Play the futures" steps through the four hand-set frames.
  */
 type ActionConditioningProps = {
@@ -83,6 +83,7 @@ const FRAME_S = 0.7;
 const MODEL_LABEL: Record<Conditioning, string> = {
   strong: 'Listens to the action',
   weak: 'Barely follows the action',
+  reversed: 'Reverses pushes',
 };
 
 function actionLabel(id: ActionId): string {
@@ -185,9 +186,19 @@ function PartView({ part }: { part: Exclude<Part, { kind: 'slot' }> }) {
 }
 
 /** The note under the console: what the reader should take from the two futures. */
-function comparisonNote(sameAction: boolean, diverged: boolean): string {
-  if (sameAction) return 'Same command twice. Both screens show the same future.';
-  return diverged ? 'Two different futures. The model listens to the commands.' : 'The futures differ slightly. Both mostly follow the same path.';
+function comparisonNote(first: ActionId, second: ActionId, model: Conditioning): string {
+  if (first === second) {
+    if (model === 'reversed' && first !== 'lift') {
+      return `Same command twice. Both blocks move ${first === 'push-left' ? 'right' : 'left'}, opposite to the push.`;
+    }
+    return 'Same command twice. Both screens show the same future.';
+  }
+  if (model === 'reversed') {
+    return first === 'lift' || second === 'lift'
+      ? 'The gripper lifts as commanded. The push sends the block the wrong way.'
+      : 'Both blocks move opposite to their commands. The distance between the paths stays the same as for correct pushes.';
+  }
+  return model === 'strong' ? 'Two different futures. The model listens to the commands.' : 'The futures differ slightly. Both mostly follow the same path.';
 }
 
 export function ActionConditioning({
@@ -216,11 +227,11 @@ export function ActionConditioning({
   const score = sensitivity.toFixed(3);
   const threshold = SENSITIVITY_THRESHOLD.toFixed(2);
   const realism = REALISM_SCORE.toFixed(2);
-  const note = comparisonNote(sameAction, diverged);
+  const note = comparisonNote(actionA, actionB, conditioning);
 
   const description = sameAction
-    ? `Both commands are ${nameA.toLowerCase()}, so the two imagined futures are the same by definition: action sensitivity is ${score} against the ${threshold} threshold, and visual realism stays ${realism} for both models.`
-    : `With a model that ${model}, ${nameA.toLowerCase()} and ${nameB.toLowerCase()} lead to ${diverged ? 'different futures' : 'nearly the same future'} across ${ROLLOUT_STEPS} imagined frames: action sensitivity is ${score}, ${diverged ? 'above' : 'below'} the ${threshold} threshold, while visual realism stays ${realism} for both models.`;
+    ? `Both commands are ${nameA.toLowerCase()}, so the two imagined futures are the same by definition. The action sensitivity is ${score} and the illustrative realism score is ${realism}. ${note}`
+    : `With a model that ${model}, ${nameA.toLowerCase()} and ${nameB.toLowerCase()} lead to ${diverged ? 'different futures' : 'nearly the same future'} across ${ROLLOUT_STEPS} imagined frames. The action sensitivity is ${score}, ${diverged ? 'above' : 'below'} the ${threshold} threshold. The illustrative realism score is ${realism}. ${note}`;
 
   // "Play the futures": the levers go to their commands and each screen plays its imagined frames one by one.
   useEffect(() => {
@@ -338,19 +349,19 @@ export function ActionConditioning({
   const stage = (
     <AnatomyStage
       viewWidth={WIDTH}
-      story={<p className="font-sans text-sm leading-snug text-text-dim">Upper dial: how far apart the futures are. Lower dial: how realistic they look.</p>}
+      story={<p className="font-sans text-sm leading-snug text-text-dim">The upper dial measures how far the paths separate. The lower dial holds realism fixed.</p>}
       // The drawing holds no words, so the screens are named here, under it.
       hint={
         <>
           <span data-testid="rollout-panel-a" data-command={actionA}>
             Left screen: {nameA.toLowerCase()}
           </span>
-          {'; '}
-          <span data-testid="rollout-panel-b" data-command={actionB}>
-            right screen: {nameB.toLowerCase()}
-          </span>
           {'. '}
-          <span data-testid="action-note">{note}</span>
+          <span data-testid="rollout-panel-b" data-command={actionB}>
+            Right screen: {nameB.toLowerCase()}
+          </span>
+          {'.'}
+          <span className="mt-1 block text-[15px] leading-snug text-text" data-testid="action-note">{note}</span>
         </>
       }
       readout={readout}
@@ -384,6 +395,7 @@ export function ActionConditioning({
             presets={[
               { id: 'strong', label: MODEL_LABEL.strong },
               { id: 'weak', label: MODEL_LABEL.weak },
+              { id: 'reversed', label: MODEL_LABEL.reversed },
             ]}
             value={conditioning}
             onChange={(next) => {
@@ -430,15 +442,17 @@ export function ActionConditioning({
         </>
       }
       stage={stage}
-      caption="Compare a left push with a right push. The dial measures how far the predictions separate. Check whether each block moves the commanded way."
+      caption="Choose opposite pushes under Adjust more. Switch between correct and reversed pushes, then compare the blocks and the upper dial."
       method={
         <>
           <p>
             Action sensitivity is the average distance between the two imagined futures, now{' '}
             <span data-testid="sensitivity-readout">{score}</span>. Zero means the paths coincide. The mark at {threshold} is a reference chosen for this example.
-            Both models receive the commands. The weaker one moves only {CONDITIONING_STRENGTH.weak * 100}% of the way from its default endpoint toward the commanded endpoint.
-            The futures are hand-set. Both models receive the same illustrative realism score of <span data-testid="realism-readout">{realism}</span>.
+            All three models receive the commands. The weaker one moves only {CONDITIONING_STRENGTH.weak * 100}% of the way from its default endpoint toward the commanded endpoint.
+            The futures are hand-set. Every setting has the same illustrative realism score of <span data-testid="realism-readout">{realism}</span>.
           </p>
+          <p>With opposite pushes, the correct and reversed models both score {actionSensitivity({ actionA: 'push-left', actionB: 'push-right', conditioning: 'strong' }).toFixed(3)}.
+            In the correct model a left push sends the block left. In the reversed model that push sends it right. Watching which way the block goes distinguishes them.</p>
           <ChartDescription
             id={descriptionId}
             form="state"

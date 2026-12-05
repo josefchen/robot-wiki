@@ -7,6 +7,18 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'enchanted-tools-sale-2026',
+    title: 'Enchanted Tools – Recherche de repreneurs en plan de cession',
+    authors: ['2M & Associés'], year: 2026, venue: 'Court-appointed administrator, sale notice',
+    url: 'https://aj-2m.com/annonces/enchanted-tools-recherche-de-repreneurs-en-plan-de-cession', type: 'docs',
+  },
+  {
+    id: 'miroki-montpellier-2026',
+    title: 'Le robot Miroki en vedette lors du Microsoft AI Tour à Paris',
+    authors: ['Institut du Cancer de Montpellier'], year: 2026, venue: 'Institut du Cancer de Montpellier',
+    url: 'https://www.icm.unicancer.fr/fr/espace-presse/communiques-presse/le-robot-miroki-en-vedette-lors-du-microsoft-ai-tour-paris', type: 'press',
+  },
+  {
     id: 'interlatent-ivy-qc-2026',
     title: 'Ivy: Video infrastructure for AI agents',
     authors: ['Interlatent'], year: 2026, venue: 'Interlatent, public video quality checks',

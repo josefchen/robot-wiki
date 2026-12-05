@@ -7,6 +7,13 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'reset-one-world-2026',
+    title: 'RESET: One Demonstration, One Verified World, Self-Improved Skills Across Embodiments',
+    authors: ['Zheng Sun', 'Zhuo Li', 'Zhihao Li', 'Hengyi Sim', 'Ge Wang', 'Ziyue Zhu', 'Mingkai Jia', 'Fei Chen'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2611.31894',
+    url: 'https://arxiv.org/abs/2611.31894', type: 'paper',
+  },
+  {
     id: 'simscale-2026',
     title: 'SimScale: Agentic Simulation Data Scaling for Sim-to-Real Policy Learning',
     authors: [

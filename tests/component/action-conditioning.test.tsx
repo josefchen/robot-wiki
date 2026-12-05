@@ -95,6 +95,24 @@ describe('ActionConditioning', () => {
     expect(container.querySelector('[data-readout]')).toHaveTextContent('action sensitivity 0.419 · realism 0.91');
   });
 
+  it('exchanges the two push predictions while preserving their distance and the commanded levers', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<ActionConditioning defaultActionB="push-right" />);
+    const correct = [finalBlockX('a'), finalBlockX('b')] as const;
+    const score = sensitivity();
+    expect(correct[0]).toBeLessThan(correct[1]);
+    await user.click(model(/^reverses pushes$/i));
+    expect([finalBlockX('a'), finalBlockX('b')]).toEqual([correct[1], correct[0]]);
+    expect(sensitivity()).toBe(score);
+    expect(screen.getByTestId('lever-a')).toHaveAttribute('data-command', 'push-left');
+    expect(screen.getByTestId('action-note')).toHaveTextContent(/both blocks move opposite/i);
+    await user.click(command(container, 'Second command', /^push left$/i));
+    expect(sensitivity()).toBe(0);
+    expect(screen.getByTestId('action-note')).toHaveTextContent(/both blocks move right/i);
+    await user.click(command(container, 'First command', /^lift gripper$/i));
+    expect(screen.getByTestId('action-note')).toHaveTextContent(/gripper lifts as commanded/);
+  });
+
   it('plays the imagined frames from a reader control, never on its own', async () => {
     const user = userEvent.setup();
     const { container } = render(<ActionConditioning />);
@@ -166,6 +184,6 @@ describe('ActionConditioning', () => {
     expect(desc?.textContent).toMatch(/action sensitivity is 0\.419, above the 0\.30 threshold/);
     await user.click(weak());
     expect(container.querySelector(`[id="${stage.getAttribute('aria-describedby')}"]`)?.textContent)
-      .toMatch(/lead to nearly the same future across 4 imagined frames: action sensitivity is 0\.017/);
+      .toMatch(/lead to nearly the same future across 4 imagined frames\. The action sensitivity is 0\.017/);
   });
 });

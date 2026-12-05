@@ -23768,6 +23768,8 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['PrimeBot Research Institute', 'PrimeBot'],
   ['PyTorch Contributors', 'PyTorch'],
   ['Rapyuta Robotics', 'Rapyuta Robotics'],
+  ['2M & Associés', '2M & Associés'],
+  ['Institut du Cancer de Montpellier', 'Institut du Cancer de Montpellier'],
   ['RoboDojo Team', 'RoboDojo Team'],
   ['Robotics and AI Institute', 'RAI Institute'],
   ['Robotics Center', 'Robotics Center'],

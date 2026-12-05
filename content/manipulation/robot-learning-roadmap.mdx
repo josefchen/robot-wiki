@@ -6,7 +6,7 @@ slug: robot-learning-roadmap
 order: 13
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-05"
 citations:
   - modern-robotics-2017
   - dagger-2011
@@ -108,7 +108,7 @@ Joint positions belong to one mechanism; tool-pose changes carry across arms wit
 
 ## Stage 5: pretrained models cut the data you need
 
-A [pretrained VLA](/manipulation/foundation-models/) pays off with language, new objects or many tasks. In TRI's blind trials, pretraining taught new tasks with a fraction of the data <Cite id="tri-lbm-2025" />. Five demonstrations per task lifted GR00T 2 from 40% to 95% on 50 new tasks <Cite id="gr00t-2-2026" />.
+A [pretrained VLA](/manipulation/foundation-models/) can help with language, new objects or many tasks. In TRI's blind trials, pretraining taught new tasks with a fraction of the data <Cite id="tri-lbm-2025" />. NVIDIA measured 40% success with no Dexter demonstrations, 71% after fine-tuning on one per task and 95% after five. It chose 50 tasks that reached at least 80% after five Dexter demonstrations. To estimate how many examples your next task will take, choose the task before trying it <Cite id="gr00t-2-2026" />.
 
 | Model | Why it matters |
 | --- | --- |

@@ -7,6 +7,13 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'cosmos-few-shot-2026',
+    title: 'Cosmos as a Few-Shot Robot Learner',
+    authors: ['Zhuoyang Chen', 'Jiahang Cao', 'Hanzhong Guo', 'Qihao Zheng', 'Chunfeng Song', 'Ping Luo', 'Andrew F. Luo'],
+    year: 2026, venue: 'Do Robots Need World Models? workshop, CoRL', arxiv: '2612.05803',
+    url: 'https://arxiv.org/abs/2612.05803', type: 'paper',
+  },
+  {
     id: 'praxis-1-report-2026',
     title: 'Praxis-1: From Video Pretraining to Robot Control',
     authors: [

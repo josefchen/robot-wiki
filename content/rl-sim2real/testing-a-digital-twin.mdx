@@ -5,8 +5,9 @@ domain: rl-sim2real
 slug: testing-a-digital-twin
 order: 10
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-05"
 citations:
+  - reset-one-world-2026
   - cast-curation-2026
   - dexfaith-2026
   - apple-picking-twin-2026
@@ -106,6 +107,12 @@ DexFaith reconstructed a grasp from a single camera view, using a mesh of known 
 | Measured motion | 3 cm | 6 of 224 |
 
 The position error measures the path of the object's center over the whole clip. The rules also check rotation, contact, penetration and whether the hand lifts and holds the object. The 10 cm rule allows about 29 degrees of rotation error. The 3 cm rule allows 30 degrees. A virtual grasp can therefore follow a misplaced reconstruction. A recording of the object's actual path gives you a way to catch the error before using that replay to teach a policy. [Replay definitions](https://arxiv.org/html/2612.01407v1#S3.SS1) · [Confirmation results, table 2](https://arxiv.org/html/2612.01407v1#S4.T2)
+
+### What happens if the simulated table is too low?
+
+In RESET, a real demonstration supplied the scene, the scoring rule and the recorded motion used to check the scene. A person confirmed the scoring rule. In one test the researchers lowered the simulated table by **2 cm**. A cup-stacking program then released the cup at the right height by accident. It succeeded in 98% of practice episodes, leaving little evidence that it needed to change <Cite id="reset-one-world-2026" />.
+
+Move the program back to the simulator with the correct table height. After practice on the low table, three separate runs scored **18%, 20% and 18%** there. Practising at the correct height gave **96%**. All four scores come from simulation. In a separate hardware test of cup stacking, the program for the original xTrainer arm finished **9 of 10** attempts. The program for the Unitree G1 finished **3 of 10**. The G1 received its own robot model, camera calibration, contact offsets and simulated practice, with zero new demonstrations on that robot. [Table-height experiment, table 3](https://arxiv.org/html/2611.31894v2#S4.T3) · [Physical attempts by robot, table 5](https://arxiv.org/html/2611.31894v2#S4.T5)
 
 ## Take the policy back to hardware
 
