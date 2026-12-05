@@ -1,5 +1,6 @@
 Route	Inspected widths (CSS px)	Fail findings	Warning findings
 /manipulation/action-chunking/	390, 768, 1280	mono, hairline, outlined-box, few-pictures, small-text	palette-cream, font-count, font-fallback, size-count, no-footage, measure, micro-label
+/manipulation/rl-finetuning/	390, 768, 1280	mono, hairline, outlined-box, small-text	palette-cream, font-count, font-fallback, size-count, no-footage, measure, micro-label
 /adjacent/autonomous-vehicles/	390, 768, 1280	mono, hairline, outlined-box, few-pictures, eyebrow	palette-cream, size-count, no-footage, measure, micro-label, font-count, mixed-font-headline, side-scroll
 /classical/	390, 768, 1280	mono, numbering, hairline, few-pictures, empty-screens	palette-cream, font-count, body-size, grey-body, no-footage, measure
 /classical/grasp-planning/	390, 768, 1280	mono, hairline, outlined-box, few-pictures, small-text, eyebrow	palette-cream, font-count, font-fallback, size-count, no-footage, measure, micro-label

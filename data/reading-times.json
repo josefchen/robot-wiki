@@ -32,7 +32,7 @@
     "minutes": 12
   },
   "manipulation/rl-finetuning": {
-    "words": 2918,
+    "words": 3067,
     "minutes": 15
   },
   "manipulation/realtime-execution": {
@@ -184,8 +184,8 @@
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
-    "words": 2689,
-    "minutes": 13
+    "words": 2704,
+    "minutes": 14
   },
   "data-hardware/robojev-success-detection": {
     "words": 921,
