@@ -7,6 +7,11 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'mujoco-tendon-warning-2026', title: 'Fix three tendon armature bugs',
+    authors: ['MuJoCo maintainers'], year: 2026, venue: 'MuJoCo development commit, 5 December 2026',
+    url: 'https://github.com/google-deepmind/mujoco/commit/d6f805fc5ccf3e72d9bb90d71b4742fd921f86d0', type: 'docs',
+  },
+  {
     id: 'sudo-r1-picking-2026', title: '#sudo R1: Teaching Robots to Act, Starting from Simulation Alone',
     authors: ['sudo robotics team'], year: 2026, venue: 'sudo robotics', url: 'https://www.sudo.ai/', type: 'blog',
   },

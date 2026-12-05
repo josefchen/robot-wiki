@@ -7,6 +7,7 @@ order: 11
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - mujoco-tendon-warning-2026
   - humanego-2026
   - lightnav-model-licence-2026
   - lightnav-code-2026
@@ -107,6 +108,12 @@ These are starting prices from the maker. The Touch uses proprietary sensor modu
 ### Build another hand
 
 LEAP Hand publishes assembly and control resources. RUKA supplies a tendon-driven design. Pollen’s AmazingHand pairs printable parts with Arduino examples. Aero Hand Open licenses its firmware and SDK under Apache-2.0 and its design files under noncommercial terms <Cite id="leap-hand-2023" /> <Cite id="ruka-2025" /> <Cite id="aero-hand-licences-2026" />. [LEAP](https://leaphand.com/) · [RUKA](https://ruka-hand.github.io/) · [AmazingHand](https://github.com/pollen-robotics/AmazingHand) · [Aero file licences](https://github.com/Chestnut-Robotics/aero-hand-open/blob/7bb2f23485a7d440960c21046da642de132b7745/LICENSE.md)
+
+### What happens when one tendon spans two branches?
+
+Imagine a model of a hand with one tendon pulling on two fingers. MuJoCo lets a model assign extra inertia to a tendon, representing the resistance to changing its speed. In the maintainers’ test, the tendon connects two moving branches with a common base. The model compiles, but the engine omits the inertial coupling between the branches. The same setting on a single chain compiles without that warning <Cite id="mujoco-tendon-warning-2026" />. [Compare the two model layouts in the regression test](https://github.com/google-deepmind/mujoco/blob/d6f805fc5ccf3e72d9bb90d71b4742fd921f86d0/test/user/user_objects_test.cc#L3020)
+
+On 5 December, MuJoCo added a compiler warning that names the affected tendon or actuator. That change landed on the development branch after release 4.1.0. Compiling a hand model can now flag this omission. Measuring how its fingers accelerate together still requires the physical hand. [Development change](https://github.com/google-deepmind/mujoco/commit/d6f805fc5ccf3e72d9bb90d71b4742fd921f86d0) · [4.1.0 release](https://github.com/google-deepmind/mujoco/releases/tag/4.1.0)
 
 ### Can a palm tell two identical-looking cubes apart?
 
