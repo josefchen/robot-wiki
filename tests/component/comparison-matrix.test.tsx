@@ -232,18 +232,21 @@ describe('ComparisonMatrix', () => {
   it('opens on its takeaway: a card per method and a year strip by output style', () => {
     const { container } = render(<ComparisonMatrix />);
     expect(container.querySelector('[data-figure-title]')).toHaveTextContent(
-      'Until 2026, every model said how it outputs motion',
+      'How robot policies turn observations into motion',
     );
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Policy comparison');
-    // The headline and caption claims, checked against the data.
-    const latest = Math.max(...METHODS.map((m) => m.year ?? 0));
-    const latestRows = METHODS.filter((m) => m.year === latest);
-    const undisclosed = METHODS.filter((m) => m.actionRepresentation === null);
-    expect(latest).toBe(2026);
-    expect(latestRows).toHaveLength(11);
-    expect(undisclosed).toHaveLength(6);
-    expect(undisclosed.every((m) => m.year === latest)).toBe(true);
-    expect(screen.getByTestId('method-strip-note')).toHaveTextContent('none before 2026');
+    const latest = Math.max(...METHODS.map((method) => method.year ?? 0));
+    const latestRows = METHODS.filter((method) => method.year === latest);
+    const missing = latestRows.filter((method) => method.actionRepresentation === null);
+    expect(screen.getByText(`${missing.length} of ${latestRows.length} policies in ${latest} leave their action representation unspecified.`)).toBeInTheDocument();
+    const missingYears = new Set(METHODS.filter((method) => method.actionRepresentation === null).map((method) => method.year));
+    const [onlyYear] = missingYears;
+    const stripNote = screen.queryByTestId('method-strip-note');
+    if (missingYears.size === 1 && onlyYear !== null) {
+      expect(stripNote).toHaveTextContent(`none before ${onlyYear}`);
+    } else {
+      expect(stripNote).toBeNull();
+    }
     const cards = screen.getByTestId('method-cards').querySelectorAll('[data-method-card]');
     expect(cards).toHaveLength(METHODS.length);
     expect(container.querySelectorAll('[data-method-dot]')).toHaveLength(METHODS.length);

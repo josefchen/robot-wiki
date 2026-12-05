@@ -5,7 +5,7 @@ domain: manipulation
 slug: comparison-matrix
 order: 7
 status: published
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-05"
 citations:
   - rt1-2022
   - act-aloha-2023
@@ -50,6 +50,11 @@ citations:
   - xiaomi-robotics-1-2026
   - xiaomi-robotics-1-repo-2026
   - so101-demo-scaling-2026
+  - bagel-robotics-method-2026
+  - bagel-robotics-policy-2026
+  - bagel-robotics-checkpoint-2026
+  - bagel-labs-research-license-2026
+  - bagel-robotics-specs-2026
 seeAlso:
   - "data-hardware/evaluation-crisis"
   - "manipulation/action-spaces"
@@ -75,6 +80,8 @@ Filter on weights, licensing and training data to shortlist models (Gemini Robot
 Evaluations should be conducted under one protocol (same cameras, horizon, resets) and include a behavior-cloning policy as a baseline. TRI's study of Large Behavior Models used blind, randomized trials <Cite id="tri-lbm-2025" />. RoboArena aggregated results from more than 600 double-blind, pairwise evaluation episodes and demonstrated improved accuracy in ranking seven generalist policies over a centralized evaluation <Cite id="roboarena-2025" />.
 
 One training comparison used the same SO-101 pick-and-place task at five demonstration counts. With its action expert fine-tuned, π0.5 succeeded in 16 of 40 trials after 12 demonstrations, whereas ACT could only complete one. With 100 demonstrations, ACT completed 37 of 40 and π0.5 completed 30. The trials leave the size of that later advantage uncertain <Cite id="so101-demo-scaling-2026" />.
+
+On the simulated two-arm ARX X5, Bagel-Robotics-1 earned 38.65 out of 100 for partial completion and 31.91% average task success. The November 18, 2026 RoboDojo-Sim snapshot ranked it third among standalone models by partial score <Cite id="bagel-robotics-specs-2026" />. Bagel Labs also filmed its lab robot sorting mixed objects into three trays, sorting fruit, and placing capped tubes upright in a rack. The right side of each clip shows the physical run at 1.5× speed <Cite id="bagel-robotics-checkpoint-2026" />.
 
 ## Actions are numbers, tokens or refined noise
 
@@ -148,3 +155,4 @@ In March 2026, NVIDIA previewed GR00T N2, built on top of DreamZero <Cite id="nv
 | GR00T 2, Nov 2026 <Cite id="gr00t-2-2026" /> | Denoises future video and an action chunk together; Turbo plans 1.6-second chunks about once a second on a Unitree G1, run at 50 Hz; code due in December |
 | Praxis-1 <Cite id="runway-praxis-1-open-2026" /> | 27B diffusion transformer for video and actions, Apache 2.0 weights |
 | Xiaomi-Robotics-1 <Cite id="xiaomi-robotics-1-2026" /> <Cite id="xiaomi-robotics-1-repo-2026" /> | Qwen3-VL backbone plus a flow-matching transformer, 2.6B to 10.5B, Apache 2.0 checkpoints |
+| Bagel-Robotics-1 <Cite id="bagel-robotics-method-2026" /> <Cite id="bagel-robotics-policy-2026" /> | A pruned VPP2 video expert supplies visual features to a frozen action expert. Bagel’s research license requires companies to obtain a paid agreement even for internal evaluation <Cite id="bagel-labs-research-license-2026" />. |

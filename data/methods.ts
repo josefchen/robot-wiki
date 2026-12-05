@@ -502,6 +502,24 @@ const ROWS: Method[] = [
     weightsNote: 'Code and checkpoints released August 3, 2026; the repository is licensed Apache 2.0',
     sources: ['xiaomi-robotics-1-2026', 'xiaomi-robotics-1-repo-2026'],
   },
+  {
+    id: 'bagel-robotics-1',
+    name: 'Bagel-Robotics-1',
+    aka: [],
+    year: 2026,
+    actionRepresentation: 'flow',
+    actionRepresentationNote: 'Ten denoising steps produce continuous end-effector and gripper commands for both arms',
+    actionHorizon: { planned: 32, executed: 16 },
+    controlFrequencyHz: null,
+    backbone: 'VPP2 video expert reduced to 12.47B parameters by structured pruning, paired with a separate frozen action expert',
+    conditioning: ['task instruction', 'one head camera', 'two wrist cameras', 'current robot state'],
+    crossEmbodiment: null,
+    crossEmbodimentNote: 'The published evaluation does not establish transfer across robots.',
+    hierarchy: null,
+    openWeights: true,
+    weightsNote: 'The cp1000 checkpoint is ungated. Bagel Labs Research License 1.0 covers its contributions for eligible noncommercial research. Commercial use or use by or on behalf of a for-profit organization requires a separate paid agreement.',
+    sources: ['bagel-robotics-method-2026', 'bagel-robotics-policy-2026', 'bagel-robotics-checkpoint-2026', 'bagel-labs-research-license-2026'],
+  },
 ];
 
 /** Schema-validated at build time by lib/registry-validation.ts. */
