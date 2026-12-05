@@ -153,13 +153,13 @@ HumanoidNDM fine-tunes G1 humanoid tracking online without using motion capture 
 
 For the T-shaped block, an operator demonstrated 160 pushes in simulation. A motion planner supplied the simulated demonstrations for the other three tasks. The team trained a separate comparison policy from demonstrations on the real robot. They then tested each training method on the physical arm, 40 times per task <Cite id="splatsim-2024" />.
 
-| Physical task | Successes after simulated demonstrations | Successes after real demonstrations |
+| Physical task | Trained in simulation | Trained on the robot |
 | --- | ---: | ---: |
 | Push the T-shaped block | 36 of 40 | 40 of 40 |
 | Pick up the apple | 38 of 40 | 40 of 40 |
 | Put the orange on the plate | 36 of 40 | 38 of 40 |
 | Assemble the parts | 28 of 40 | 36 of 40 |
-| Total implied by the four rows | **138 of 160** | **154 of 160** |
+| Sum of task rows | **138 of 160** | **154 of 160** |
 
 Assembly accounts for eight of the sixteen additional successes after real demonstrations. Adding the published task rows gives **86.25%** and **96.25%**. The paper prints **97.5%** as the real-trained total. Its table leaves a difference of two trials unresolved. [SplatSim hardware results, table I](https://arxiv.org/html/2409.10161v3#S4.T1)
 

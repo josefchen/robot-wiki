@@ -1,5 +1,5 @@
 import { execFile, execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { parseArgs, promisify } from 'node:util';
 import { createProcessor } from '@mdx-js/mdx';
@@ -17,6 +17,7 @@ import { sentences } from '../lib/article-lead.ts';
 import { sourceKey } from '../lib/citation-source-key.ts';
 import { inlineCitationIds } from '../lib/references.ts';
 import { checkTrialCounts } from './review-trial-counts.mjs';
+import { checkSourceUpdates, collectProjects } from './review-source-updates.mjs';
 
 const { values } = parseArgs({ options: {
   'week-of': { type: 'string' }, 'out-dir': { type: 'string' }, live: { type: 'boolean' },
@@ -33,6 +34,7 @@ const processor = createProcessor({ remarkPlugins: [remarkGfm, remarkMath] });
 const citations = new Map(CITATIONS.map(c => [c.id, c]));
 const blocks = [];
 const articles = [];
+const projects = new Map();
 const passagesBySource = new Map();
 const exec = promisify(execFile);
 
@@ -52,6 +54,7 @@ for (const entry of publishedModules()) {
   const sourceStart = source.slice(0, source.length - content.length).split('\n').length - 1;
   const article = { route, domain, sources: new Set(), evidence: [] };
   articles.push(article);
+  collectProjects(projects, content, route);
   blocks.push({ text: summary, at: route + ' (index summary)' });
   let section = title;
   function visit(node) {
@@ -89,10 +92,16 @@ for (const entry of publishedModules()) {
     const cite = citations.get(id);
     if (!cite) throw new Error(file + ' refers to missing citation ' + id);
     article.sources.add(sourceKey(cite));
+    collectProjects(projects, cite.url, route);
   }
 }
 for (const g of GLOSSARY) blocks.push({ at: '/glossary/#' + g.id, text: g.definition });
+const newsSources = { route: '/now/#what-changed', sources: new Set() };
 for (const story of DEVELOPMENTS) {
+  for (const source of [story, ...(story.alsoCited ?? [])]) {
+    newsSources.sources.add(sourceKey({ url: source.sourceUrl }));
+    collectProjects(projects, source.sourceUrl, newsSources.route);
+  }
   for (const field of ['what', 'means', 'doesNotMean']) {
     blocks.push({ at: 'data/now.ts ' + story.id + ' ' + field, text: story[field] });
   }
@@ -238,16 +247,33 @@ async function proseFindings() {
   }
 }
 
+function previousUpdates() {
+  const dir = values['out-dir'];
+  if (!dir || !existsSync(dir)) return null;
+  const files = readdirSync(dir).filter(f => /^corpus-[\dTZ.-]+\.json$/.test(f)).sort().reverse();
+  let repositories;
+  for (const file of files) {
+    const prior = JSON.parse(readFileSync(join(dir, file), 'utf8')).sourceUpdates;
+    if (!prior) continue;
+    repositories ??= prior.repositories;
+    if (prior.papers.status === 'checked') return { repositories, papers: prior.papers };
+  }
+  return { repositories, papers: null };
+}
+
+const sampledIds = reviewQueue.flatMap(q => q.sources.map(s => sourceKey(citations.get(s.id))))
+  .filter(key => key.startsWith('arxiv:')).map(key => key.slice('arxiv:'.length));
 const report = {
   generatedAt: now.toISOString(), weekOf: day,
   revision: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
-  changedInputs: execFileSync('git', ['status', '--short', '--', 'content', 'data', 'scripts/review-corpus.mjs', 'scripts/review-trial-counts.mjs'], { encoding: 'utf8' }).trim(),
+  changedInputs: execFileSync('git', ['status', '--short', '--', 'content', 'data', 'scripts/review-corpus.mjs', 'scripts/review-trial-counts.mjs', 'scripts/review-source-updates.mjs'], { encoding: 'utf8' }).trim(),
   coverage: { articles: articles.length, pairs: sharedEvidence.length, glossaryDefinitions: GLOSSARY.length,
     developments: DEVELOPMENTS.length, trajectories: TRAJECTORIES.length, deliveryGaps: DELIVERY_GAPS.length,
     figureCaptions: figures.length, blocks: blocks.length },
   sourceLists, longSentences: dense.sort((a, b) => b.words - a.words),
   repeatedSentences: repeats, sharedPassages: overlaps, sharedEvidence, reviewQueue,
   liveChecks: values.live ? await checkTrialCounts() : [],
+  sourceUpdates: values.live ? await checkSourceUpdates([...articles, newsSources], projects, previousUpdates(), now.toISOString(), sampledIds) : null,
   sourceIdentity: values.live ? await identifySources() : [],
   published: values.live ? await publishedBaseline() : null,
   proseLint: await proseFindings(),
@@ -263,6 +289,20 @@ if (values['out-dir']) {
   console.log(path);
   console.log(report.coverage, 'Reference lists:', sourceLists.length, 'Repeated sentences:', repeats.length);
   for (const result of report.liveChecks) console.log(basename(result.article), result.status);
+  if (report.sourceUpdates) {
+    const { papers, repositories, sampledPapers } = report.sourceUpdates;
+    console.log('Recent robotics papers:', papers.total ?? papers.detail);
+    for (const e of papers.entries ?? []) {
+      if (e.withdrawalMention) console.log('Withdrawal check:', e.url, e.currentStatus, e.citedOn);
+    }
+    for (const e of sampledPapers.filter(e => e.status !== 'no current withdrawal banner')) {
+      console.log('Cited paper needs reading:', e.url, e.status, e.citedOn);
+    }
+    console.log('Project repositories:', repositories.length);
+    for (const p of repositories.filter(p => ['unverified', 'revision changed'].includes(p.status))) {
+      console.log(p.url, p.status, p.lastVerified?.sha ?? p.detail);
+    }
+  }
   for (const source of report.sourceIdentity.filter(s => s.titleComparison !== 'match')) {
     console.log('Source identity needs reading:', source.id, source.verdict);
   }
@@ -270,3 +310,6 @@ if (values['out-dir']) {
   process.stdout.write(output);
 }
 if (report.proseLint.status !== 'passed' || report.liveChecks.some(result => result.status !== 'matched')) process.exitCode = 1;
+const papers = report.sourceUpdates?.papers;
+if (papers && (papers.status !== 'checked' || papers.entries.some(e => e.citedOn.length && e.currentStatus === 'withdrawn'))) process.exitCode = 1;
+if (report.sourceUpdates?.sampledPapers.some(e => e.status === 'withdrawn')) process.exitCode = 1;

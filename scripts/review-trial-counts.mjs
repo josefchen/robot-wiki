@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import matter from 'gray-matter';
+import { JSDOM } from 'jsdom';
 import { CITATIONS } from '../data/citations.ts';
 
 async function readPublic(url) {
@@ -99,11 +100,54 @@ async function plannerCounts(body) {
   return { url, unit: 'successful physical episodes / episodes attempted', results, matches: results.every(r => r.matches) };
 }
 
+async function splatSimCounts(body) {
+  const url = body.match(/https:\/\/arxiv\.org\/html\/2409\.10161v\d+#S4\.T1/)?.[0];
+  if (!url) throw new Error('Pinned SplatSim results table missing from the article.');
+  const dom = new JSDOM(await readPublic(url));
+  try {
+    const table = dom.window.document.getElementById(new URL(url).hash.slice(1));
+    const rows = [...(table?.querySelectorAll('tr') ?? [])].map(tr => [...tr.cells].map(td => td.textContent.trim()));
+    const trials = Number(rows.flat().join(' ').match(/out of (\d+) trials/i)?.[1]);
+    const headers = rows.find(row => row.includes('Real2Real'));
+    const columns = ['Sim2Real (SplatSim)', 'Real2Real'].map(name => headers?.indexOf(name) ?? -1);
+    if (!trials || columns.some(i => i < 1)) throw new Error('Unknown number of trials or missing training conditions.');
+    const readPercent = (row, column) => {
+      const value = row?.[column]?.match(/^(\d+(?:\.\d+)?)%$/);
+      if (!value || Number(value[1]) > 100) throw new Error('Missing or invalid task percentage.');
+      return Number(value[1]);
+    };
+    const sums = [0, 0];
+    const tasks = [['T-Push', 'Push the T-shaped block'], ['Pick-Up-Apple', 'Pick up the apple'],
+      ['Orange-On-Plate', 'Put the orange on the plate'], ['Assembly', 'Assemble the parts']];
+    const results = tasks.map(([label, wikiLabel]) => {
+      const row = rows.find(r => r[0] === label);
+      const source = columns.map(i => readPercent(row, i) * trials / 100);
+      if (source.some(n => !Number.isInteger(n))) throw new Error('The percentages do not determine integer task counts.');
+      source.forEach((n, i) => { sums[i] += n; });
+      const line = body.split('\n').find(line => line.startsWith('| ' + wikiLabel + ' |')) ?? '';
+      const printed = [...line.matchAll(/(\d+) of (\d+)/g)].map(m => [Number(m[1]), Number(m[2])]);
+      return { label, source, printed, matches: printed.length === columns.length && printed.every(([n, d], i) => n === source[i] && d === trials) };
+    });
+    const denominator = trials * tasks.length;
+    const calculated = sums.map(n => 100 * n / denominator);
+    const reported = columns.map(i => readPercent(rows.find(r => r[0] === 'Total'), i));
+    const wikiTotal = body.split('\n').find(l => l.startsWith('| Sum of task rows |')) ?? '';
+    const fraction = [...wikiTotal.matchAll(/(\d+) of (\d+)/g)].map(m => [Number(m[1]), Number(m[2])]);
+    const note = body.match(/Adding the published task rows gives \*\*([\d.]+)%\*\* and \*\*([\d.]+)%\*\*\. The paper prints \*\*([\d.]+)%\*\*/);
+    const matches = results.every(r => r.matches) && fraction.length === 2 && fraction.every(([n, d], i) => n === sums[i] && d === denominator) &&
+      !!note && calculated.every((p, i) => p === Number(note[i + 1])) && Number(note[3]) === reported[1] && reported[0] === calculated[0];
+    return { url, unit: 'physical successes after simulated and real demonstrations', trialsPerTask: trials, results, sums, denominator, calculated, reported, matches };
+  } finally {
+    dom.window.close();
+  }
+}
+
 export async function checkTrialCounts() {
   const checks = [
     ['content/data-hardware/robojev-success-detection.mdx', judgeCounts],
     ['content/data-hardware/datasets.mdx', cameraCounts],
     ['content/manipulation/hierarchical.mdx', plannerCounts],
+    ['content/rl-sim2real/sim2real-transfer.mdx', splatSimCounts],
   ];
   return Promise.all(checks.map(async ([article, check]) => {
     try {
