@@ -46,7 +46,7 @@
     },
     "classical/perception": {
       "published": "2026-08-22T21:06:38Z",
-      "modified": "2026-12-04T23:16:22Z"
+      "modified": "2026-12-05T07:20:59Z"
     },
     "classical/ros2-for-ml-engineers": {
       "published": "2026-09-24T19:27:51Z",
@@ -86,7 +86,7 @@
     },
     "data-hardware/open-source-robotics": {
       "published": "2026-12-05T04:06:14Z",
-      "modified": "2026-12-05T06:13:57Z"
+      "modified": "2026-12-05T07:20:59Z"
     },
     "data-hardware/research-arms-compared": {
       "published": "2026-11-15T08:48:08Z",
@@ -134,7 +134,7 @@
     },
     "frontier/zero-shot-and-one-shot": {
       "published": "2026-12-04T17:36:19Z",
-      "modified": "2026-12-05T03:21:47Z"
+      "modified": "2026-12-05T07:20:59Z"
     },
     "manipulation/action-chunking": {
       "published": "2026-08-07T21:41:23Z",
@@ -162,15 +162,15 @@
     },
     "manipulation/foundation-models": {
       "published": "2026-09-24T19:27:51Z",
-      "modified": "2026-12-05T02:21:21Z"
+      "modified": "2026-12-05T07:20:59Z"
     },
     "manipulation/generalist-policies": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T04:57:12Z"
+      "modified": "2026-12-05T07:20:59Z"
     },
     "manipulation/hierarchical": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T05:26:25Z"
+      "modified": "2026-12-05T07:20:59Z"
     },
     "manipulation/instruction-following": {
       "published": "2026-12-04T12:12:55Z",
@@ -214,7 +214,7 @@
     },
     "rl-sim2real/legged-locomotion": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-04T12:52:30Z"
+      "modified": "2026-12-05T07:20:59Z"
     },
     "rl-sim2real/motion-retargeting": {
       "published": "2026-11-21T00:31:14Z",
@@ -283,7 +283,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-05T06:13:57Z"
+      "modified": "2026-12-05T07:20:59Z"
     },
     "/manipulation/": {
       "modified": "2026-12-05T05:05:01Z"
@@ -307,10 +307,10 @@
       "modified": "2026-12-05T05:05:01Z"
     },
     "/now/": {
-      "modified": "2026-12-05T04:14:17Z"
+      "modified": "2026-12-05T07:20:59Z"
     },
     "/market-map/": {
-      "modified": "2026-11-23T01:38:39Z"
+      "modified": "2026-12-05T06:35:36Z"
     },
     "/market-map/public/": {
       "modified": "2026-12-05T01:14:09Z"
@@ -337,7 +337,7 @@
       "modified": "2026-12-04T23:30:53Z"
     },
     "/changes/": {
-      "modified": "2026-12-05T05:05:01Z"
+      "modified": "2026-12-05T07:20:59Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"

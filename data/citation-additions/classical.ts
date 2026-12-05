@@ -7,6 +7,16 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'molmo3-report-2026',
+    title: 'Molmo3: Unifying Visual Grounding and 3D Understanding in a Fully Open Vision-Language Model',
+    authors: ['Chris Dongjoo Kim', 'Sangho Lee', 'Christopher Clark', 'Heeseung Yun', 'Jaehyeon Son',
+      'Suhwan Choi', 'Yeonseok Jung', 'Taira Anderson', 'Sangkyu Lee', 'Weikai Huang', 'Savya Khosla',
+      'Yue Yang', 'Vincent Shao', 'Jaemin Cho', 'Rohun Tripathi', 'Zhongzheng Ren', 'Jae Sung Park',
+      'Winson Han', 'Zsolt Kira', 'Gunhee Kim', 'Ranjay Krishna', 'Noah A. Smith'],
+    year: 2026, venue: 'Allen Institute for AI technical report',
+    url: 'https://allenai.org/papers/molmo3', type: 'paper',
+  },
+  {
     id: 'mems-hec-2026',
     title: 'Skip the Calibration Dance: Targetless Multi-Eye Hand-Eye Calibration from Routine Robot Motion',
     authors: ['Baoshan Song', 'Yuxuan Zhou', 'Kiran Singh', 'Li-Ta Hsu', 'Matthew Giamou'],

@@ -100,6 +100,52 @@ async function plannerCounts(body) {
   return { url, unit: 'successful physical episodes / episodes attempted', results, matches: results.every(r => r.matches) };
 }
 
+async function openCapCounts(body) {
+  const revision = body.match(/github\.com\/forall-labs\/OpenCaP\/blob\/([0-9a-f]{40})\/paper\/figures\/data\/cells\.json/)?.[1];
+  if (!revision) throw new Error('Pinned OpenCaP outcomes missing from the article.');
+  const url = 'https://raw.githubusercontent.com/forall-labs/OpenCaP/' + revision + '/paper/figures/data/cells.json';
+  const { grid } = JSON.parse(await readPublic(url));
+  const conditions = [
+    ['S1', 'Simulator poses'], ['S3', 'Sensors and a worked example'], ['S4', 'Sensors without the example'],
+  ];
+  const tasks = ['cube_lifting', 'cube_stack', 'nut_assembly', 'spill_wipe'];
+  const models = new Set(grid.map(cell => cell.model));
+  const pairsPerCondition = models.size * tasks.length;
+  if (models.size !== 21 || grid.length !== pairsPerCondition * conditions.length) {
+    throw new Error('The release no longer describes 21 models across four tasks and three interfaces.');
+  }
+  const results = conditions.map(([tier, label]) => {
+    const pairs = new Set();
+    const source = [0, 0, 0, 0];
+    for (const cell of grid.filter(c => c.tier === tier)) {
+      const key = JSON.stringify([cell.model, cell.task]);
+      if (pairs.has(key) || !tasks.includes(cell.task)) throw new Error('Duplicate or unknown model/task cell in ' + tier);
+      pairs.add(key);
+      const states = cell.by_state;
+      if (cell.n !== 30 || Object.keys(states).length !== cell.n) throw new Error('Unexpected scene count in ' + key);
+      let successes = 0;
+      for (let scene = 1; scene <= cell.n; scene++) {
+        if (typeof states[scene] !== 'boolean') throw new Error('Missing scene outcome in ' + key);
+        if (states[scene]) successes++;
+      }
+      if (successes !== cell.succ) throw new Error('Summary and scene outcomes disagree in ' + key);
+      source[0] += successes;
+      source[1] += cell.n;
+      if (cell.task === 'cube_stack') {
+        source[2] += successes;
+        source[3] += cell.n;
+      }
+    }
+    if (pairs.size !== pairsPerCondition) throw new Error('Missing model/task pairs in ' + tier);
+    const row = body.split('\n').find(line => line.startsWith('| ' + label + ' |')) ?? '';
+    const printed = [...row.matchAll(/([\d,]+) of ([\d,]+)/g)].flatMap(m =>
+      m.slice(1).map(value => Number(value.replaceAll(',', ''))));
+    return { label, source, printed, matches: printed.length === source.length && source.every((n, i) => n === printed[i]) };
+  });
+  return { url, unit: 'successful simulated scenes / attempted scenes, all tasks and cube stacking', results,
+    matches: results.every(row => row.matches) };
+}
+
 async function splatSimCounts(body) {
   const url = body.match(/https:\/\/arxiv\.org\/html\/2409\.10161v\d+#S4\.T1/)?.[0];
   if (!url) throw new Error('Pinned SplatSim results table missing from the article.');
@@ -147,6 +193,7 @@ export async function checkTrialCounts() {
     ['content/data-hardware/robojev-success-detection.mdx', judgeCounts],
     ['content/data-hardware/datasets.mdx', cameraCounts],
     ['content/manipulation/hierarchical.mdx', plannerCounts],
+    ['content/manipulation/hierarchical.mdx', openCapCounts],
     ['content/rl-sim2real/sim2real-transfer.mdx', splatSimCounts],
   ];
   return Promise.all(checks.map(async ([article, check]) => {

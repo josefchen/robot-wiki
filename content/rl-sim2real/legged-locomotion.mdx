@@ -5,8 +5,9 @@ domain: rl-sim2real
 slug: legged-locomotion
 order: 5
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-05"
 citations:
+  - asimov-locomotion-2026
   - hwangbo-2019
   - lee-2020
   - miki-2022
@@ -140,6 +141,14 @@ Walk Like This (Disney Research Zurich and ETH Zurich, October 2026) takes style
 <Image id="cassie-oregon-state-2017" />
 
 Reward design mattered little for a simulated MIT Humanoid running. Different reward formulations led to similar performance with <Term id="ppo">PPO</Term> <Cite id="ppo-2017" /> fixed, over ten runs per design, and potential-based reward shaping was less sensitive to its weights <span className="max-sm:[&_[role=tooltip]]:-translate-x-[64px]"><Cite id="mit-humanoid-rewards-2023" /></span>.
+
+### Can one walking policy control three builds?
+
+Menlo Research ran one walking policy on three independently assembled Asimov 1 humanoids. None needed its own policy tuning. The team also recorded forward walking on tile, wood decking, carpet and a rubber mat <Cite id="asimov-locomotion-2026" />. [Physical floor tests](https://arxiv.org/html/2612.03747v1#S4.SS4)
+
+Two motors work together to tilt each foot forward or sideways. What happens if you copy the simulated ankle settings straight onto those motors? With the same policy and speed commands, the physical ankle rolled through a different angle each stride than the simulated ankle. Accounting for the linkage cut that difference from 0.0995 to 0.0200 radians walking forward and from 0.0773 to 0.0139 walking backward. The authors measured five walking clips per setting and direction. [Ankle measurements in figure 4](https://arxiv.org/html/2612.03747v1#S4.SS1)
+
+A separate experiment asked how much variation to use in training. At the measured 13-millisecond motor delay, policies trained with ranges informed by the hardware tracked speed with an error of 0.170 m/s, against 0.187 m/s with broader ranges. Both numbers come from a MuJoCo simulation averaged across three training runs. [Simulated speed errors in table III](https://arxiv.org/html/2612.03747v1#S4.T3)
 
 ## Industry ships learned controllers
 

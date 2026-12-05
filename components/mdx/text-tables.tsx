@@ -2,20 +2,12 @@ import { cx } from '@/lib/utils';
 
 /**
  * Static qualitative tables for the SEO-cluster modules (action spaces,
- * foundation-model families, evaluation shift taxonomy). Server-renderable,
+ * simulators, evaluation shift taxonomy). Server-renderable,
  * no client state; rows carry the article prose's own wording.
  *
- * The overflow-x-auto wrapper is a scrollable region on narrow viewports
- * and needs keyboard access (axe scrollable-region-focusable), matching
- * the surgical/swarm/orbital table convention.
+ * Ordinary tables wrap within the reading column. The long model-cost table
+ * also has a native disclosure for each measurement on phones.
  */
-
-const HEADER_CELL =
-  'px-4 py-2.5 font-mono text-[11px] font-medium text-text-dim';
-const ROW_HEADER =
-  'whitespace-normal px-4 py-3 align-top font-mono text-xs font-medium text-text';
-const TEXT_CELL =
-  'px-4 py-3 align-top font-sans text-sm leading-relaxed text-text';
 
 function TextTable({
   ariaLabel,
@@ -28,50 +20,53 @@ function TextTable({
   columns: readonly string[];
   rows: ReadonlyArray<readonly string[]>;
   className?: string;
-  /** Five long-text columns: keep each column readable and let the region scroll on phones. */
+  /** Group the long cost comparison by measurement on a phone. */
   wide?: boolean;
 }) {
-  const [first, ...rest] = columns;
+  const [, ...comparisons] = columns;
   return (
-    <div
-      tabIndex={0}
-      role="region"
-      aria-label={ariaLabel}
-      data-brand-surface-id="surface:flat"
-      className={cx(
-        'overflow-x-auto rounded-md border border-border bg-surface',
-        className,
-      )}
-    >
-      <table className={cx('w-full border-collapse text-left', wide ? 'min-w-[880px]' : 'min-w-[520px]')}>
-        <thead>
-          <tr className="border-b border-border">
-            <th scope="col" className={HEADER_CELL}>
-              {first}
-            </th>
-            {rest.map((col) => (
-              <th key={col} scope="col" className={HEADER_CELL}>
-                {col}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(([head, ...cells]) => (
-            <tr key={head} className="border-b border-border last:border-b-0">
-              <th scope="row" className={ROW_HEADER}>
-                {head}
-              </th>
-              {cells.map((cell, i) => (
-                <td key={i} className={TEXT_CELL}>
-                  {cell}
-                </td>
-              ))}
+    <>
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label={ariaLabel}
+        data-brand-surface-id="surface:flat"
+        className={cx('max-w-full overflow-x-auto', wide && 'hidden md:block', className)}
+      >
+        <table className="booktabs text-left max-[360px]:[&_td]:px-1! max-[360px]:[&_th]:px-1!">
+          <thead>
+            <tr>
+              {columns.map(column => <th key={column} scope="col">{column}</th>)}
             </tr>
+          </thead>
+          <tbody>
+            {rows.map(([head, ...cells]) => (
+              <tr key={head}>
+                <th scope="row">{head}</th>
+                {cells.map((cell, i) => <td key={comparisons[i]}>{cell}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {wide && (
+        <section aria-label={ariaLabel} className={cx('hidden max-md:block', className)} data-pagefind-ignore>
+          {rows.map(([head, ...cells], index) => (
+            <details key={head} open={index === 0} className="my-4">
+              <summary className="cursor-pointer py-2 font-semibold">{head}</summary>
+              <dl className="mt-2 space-y-4">
+                {cells.map((cell, i) => (
+                  <div key={comparisons[i]}>
+                    <dt className="text-sm font-semibold">{comparisons[i]}</dt>
+                    <dd className="mt-1">{cell}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
           ))}
-        </tbody>
-      </table>
-    </div>
+        </section>
+      )}
+    </>
   );
 }
 
@@ -81,8 +76,8 @@ export function ActionSpaceTable({ className }: { className?: string }) {
       ariaLabel="Action space requirements compared"
       columns={[
         'Requirement',
-        'Practical starting point',
-        'Main burden below the policy',
+        'Action command',
+        'What the controller handles',
       ]}
       rows={[
         [
@@ -114,63 +109,6 @@ export function ActionSpaceTable({ className }: { className?: string }) {
           'Language-model output head',
           'Tokenized chunks',
           'Quantization and decode latency',
-        ],
-      ]}
-      className={className}
-    />
-  );
-}
-
-export function FoundationModelFamiliesTable({
-  className,
-}: {
-  className?: string;
-}) {
-  return (
-    <TextTable
-      ariaLabel="Foundation model families compared"
-      columns={[
-        'Family',
-        'Pretrained capability',
-        'Typical downstream output',
-        'Strongest transfer claim',
-        'Main unresolved cost',
-      ]}
-      rows={[
-        [
-          'VLA',
-          'Vision-language semantics',
-          'Action tokens or continuous chunks',
-          'New tasks, objects and instructions',
-          'Robot data and control integration',
-        ],
-        [
-          'Generalist humanoid',
-          'Multimodal behavior across a morphology family',
-          'Embodiment-specific action targets or chunks',
-          'Tasks and related humanoid embodiments',
-          'Balance, contact and hardware variation',
-        ],
-        [
-          'Latent or JEPA world model',
-          'Predictive state representation',
-          'Latent future, value or plan',
-          'New tasks with shared dynamics structure',
-          'Planning objective and action grounding',
-        ],
-        [
-          'World action model',
-          'Video prediction tied to actions',
-          'Future video and an action chunk together',
-          'New tasks from few or no demonstrations on the target robot',
-          'Model size and real-time speed',
-        ],
-        [
-          'Generative world model',
-          'Visual and temporal generation',
-          'Future video or synthetic experience',
-          'Data generation and policy evaluation',
-          'Physical fidelity and inference cost',
         ],
       ]}
       className={className}
@@ -339,37 +277,37 @@ export function EvalShiftTable({ className }: { className?: string }) {
   return (
     <TextTable
       ariaLabel="Evaluation shift taxonomy"
-      columns={['Shift', 'Example', 'Failure it exposes']}
+      columns={['What changes', 'Example', 'Possible failure']}
       rows={[
         [
           'Visual',
-          'lighting, texture, distractors',
-          'representation dependence',
+          'change the lighting or background',
+          'the arm loses sight of the target',
         ],
         [
           'Geometric',
-          'object pose, camera pose, layout',
-          'spatial grounding',
+          'move the object or the camera',
+          'the gripper reaches the old position',
         ],
         [
           'Physical',
-          'mass, friction, compliance',
-          'dynamics fidelity',
+          'change the weight or friction',
+          'the object slips during a lift',
         ],
         [
           'Semantic',
-          'new object or instruction',
-          'pretrained knowledge transfer',
+          'name an unfamiliar object',
+          'the arm picks up the wrong item',
         ],
         [
           'Policy',
-          'architecture or checkpoint family',
-          'evaluator overfitting',
+          'score a different policy',
+          'the evaluator misses a new kind of mistake',
         ],
         [
           'Embodiment',
-          'arm, gripper or control convention',
-          'action-space dependence',
+          'use another arm or gripper',
+          'the same command moves the hand a different way',
         ],
       ]}
       className={className}

@@ -7,6 +7,7 @@ order: 8
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - opencap-audit-2026
   - steerix-robo-jev-2026
   - robojev-gate-evaluation-2026
   - saycan-2022
@@ -89,6 +90,31 @@ Inner Monologue closes the loop by feeding the language model with language feed
 ## Code as Policies: the planner writes programs
 
 In Code as Policies (2022), a language model outputs Python code which uses provided perception and control functions, writing any missing functions recursively, without the ability to test the correctness of the program ahead of time. In deployment on real robots, many task failures were attributed to inaccurate object detections <Cite id="code-as-policies-2022" />. In VoxPoser, the planner likewise generates code, which queries a <Term id="vision-language-model">VLM</Term> to generate 3D maps of permissible and non-permissible locations for the robot arm <Cite id="voxposer-2023" />.
+
+### What information did the program get?
+
+OpenCaP asked 21 open-weight models to write programs for four simulated tasks, including stacking two cubes. For each task the programs faced the same 30 starting scenes. The table counts successful runs out of attempts <Cite id="opencap-audit-2026" />.
+
+| Program input | Four tasks | Cube stacking |
+| --- | --- | --- |
+| Simulator poses | 669 of 2,520 | 309 of 630 |
+| Sensors and a worked example | 71 of 2,520 | 0 of 630 |
+| Sensors without the example | 8 of 2,520 | 0 of 630 |
+
+In the first row, programs could ask for an object’s exact position and command the arm to move there. In the second they had camera images and masks, lower-level motion commands, and no helper to convert a mask into a 3D position. Only the last two rows isolate the effect of the worked example. [Outcomes by starting scene](https://github.com/forall-labs/OpenCaP/blob/5f04f3cde2487314f1110c4192a21b0b05e08d2f/paper/figures/data/cells.json)
+
+<SelfCheck
+  prompt="The generated programs never stacked the cubes using sensors. How could you test whether those sensors and controls were sufficient?"
+  options={[
+    { value: 'poses', label: 'Give the program the exact cube positions', why: 'That would bypass the step whose feasibility you want to test.' },
+    { value: 'reference', label: 'Run a hand-written stacker with the same sensors and controls', why: 'A working reference program shows that the interface provides enough information to stack the cubes.' },
+    { value: 'more-scenes', label: 'Repeat the failed program on the same scenes', why: 'Another failure would still leave two explanations open. The program could be wrong, or the interface could be insufficient.' }
+  ]}
+  answer="reference"
+  takeaway="The hand-written stacker succeeded in 90 of 90 simulated runs. It used a geometric grasp rule on the same 30 starting scenes, repeated three times."
+/>
+
+The paper gives the grasp rule and results for each [reference program in table 3](https://arxiv.org/html/2612.02930v1#A2.T3).
 
 ## Coding agents return
 

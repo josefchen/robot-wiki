@@ -33,6 +33,7 @@ const week = Math.floor((midnight - Date.UTC(1970, 0, 5)) / 604800000);
 const processor = createProcessor({ remarkPlugins: [remarkGfm, remarkMath] });
 const citations = new Map(CITATIONS.map(c => [c.id, c]));
 const blocks = [];
+const questionCopy = { questions: 0, choices: 0, passages: 0, needsRenderedReview: [] };
 const articles = [];
 const projects = new Map();
 const passagesBySource = new Map();
@@ -43,6 +44,36 @@ function visible(node) {
   if (node.type === 'inlineMath' || node.type === 'math') return 'equation';
   if (!node.children || node.name === 'Cite') return '';
   return node.children.map(visible).join(node.type === 'tableRow' ? ' | ' : '');
+}
+
+// JSX attributes hold the question and answer text readers see after a choice.
+// Record dynamic copy for a browser visit when the source cannot establish its wording.
+function addQuestionCopy(node, at, section) {
+  questionCopy.questions++;
+  function add(part, value) {
+    if (typeof value !== 'string') {
+      questionCopy.needsRenderedReview.push({ at, part });
+      return;
+    }
+    blocks.push({ at: at + ' (' + part + ')', section, text: value });
+    questionCopy.passages++;
+  }
+  for (const attr of node.attributes) {
+    if (['prompt', 'takeaway', 'revealHint'].includes(attr.name)) add(attr.name, attr.value);
+    if (attr.name !== 'options') continue;
+    const options = attr.value?.data?.estree?.body[0]?.expression;
+    if (options?.type !== 'ArrayExpression') {
+      questionCopy.needsRenderedReview.push({ at, part: 'options' });
+      continue;
+    }
+    for (const [i, choice] of options.elements.entries()) {
+      questionCopy.choices++;
+      for (const name of ['label', 'why']) {
+        const value = choice?.properties?.find(p => (p.key?.name ?? p.key?.value) === name)?.value;
+        add('choice ' + (i + 1) + ' ' + name, value?.type === 'Literal' ? value.value : undefined);
+      }
+    }
+  }
 }
 
 for (const entry of publishedModules()) {
@@ -59,6 +90,9 @@ for (const entry of publishedModules()) {
   let section = title;
   function visit(node) {
     if (node.type === 'heading') section = visible(node);
+    if (node.name === 'SelfCheck' || node.name === 'PredictThenReveal') {
+      addQuestionCopy(node, file + ':' + (sourceStart + node.position.start.line), section);
+    }
     if (node.type === 'paragraph' || node.type === 'tableRow') {
       const text = visible(node).replace(/\s+([,.?!])/g, '$1').replace(/\s+/g, ' ').trim();
       const start = node.position.start;
@@ -270,7 +304,7 @@ const report = {
   coverage: { articles: articles.length, pairs: sharedEvidence.length, glossaryDefinitions: GLOSSARY.length,
     developments: DEVELOPMENTS.length, trajectories: TRAJECTORIES.length, deliveryGaps: DELIVERY_GAPS.length,
     figureCaptions: figures.length, blocks: blocks.length },
-  sourceLists, longSentences: dense.sort((a, b) => b.words - a.words),
+  questionCopy, sourceLists, longSentences: dense.sort((a, b) => b.words - a.words),
   repeatedSentences: repeats, sharedPassages: overlaps, sharedEvidence, reviewQueue,
   liveChecks: values.live ? await checkTrialCounts() : [],
   sourceUpdates: values.live ? await checkSourceUpdates([...articles, newsSources], projects, previousUpdates(), now.toISOString(), sampledIds) : null,
@@ -288,7 +322,7 @@ if (values['out-dir']) {
   renameSync(tmp, path);
   console.log(path);
   console.log(report.coverage, 'Reference lists:', sourceLists.length, 'Repeated sentences:', repeats.length);
-  for (const result of report.liveChecks) console.log(basename(result.article), result.status);
+  for (const result of report.liveChecks) console.log(basename(result.article), result.unit ?? result.detail, result.status);
   if (report.sourceUpdates) {
     const { papers, repositories, sampledPapers } = report.sourceUpdates;
     console.log('Recent robotics papers:', papers.total ?? papers.detail);

@@ -20,13 +20,17 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-05', domain: 'classical', slug: 'perception', note: 'Checks what a passing depth estimate buys at the gripper.' },
+  { date: '2026-12-05', domain: 'manipulation', slug: 'foundation-models', note: 'Compares showing a robot one example with updating its weights.' },
+  { date: '2026-12-05', domain: 'manipulation', slug: 'generalist-policies', note: 'Explains when a person could help in Skild’s step score.' },
+  { date: '2026-12-05', domain: 'rl-sim2real', slug: 'legged-locomotion', note: 'Measures the ankle motion of an independently built humanoid.' },
   { date: '2026-12-05', domain: 'world-models', slug: 'jepa', note: 'Compares cup and box grasps in two labs.' },
   { date: '2026-12-05', domain: 'data-hardware', slug: 'datasets', note: 'Counts camera views and physical attempts separately.' },
   { date: '2026-12-05', domain: 'data-hardware', slug: 'robojev-success-detection', note: 'Recounts which failed robot attempts the video judge accepted.' },
-  { date: '2026-12-05', domain: 'data-hardware', slug: 'open-source-robotics', note: 'Locates build files, public weights and test records.' },
+  { date: '2026-12-05', domain: 'data-hardware', slug: 'open-source-robotics', note: 'Locates Asimov build files and OpenCaP’s per-scene outcomes.' },
   { date: '2026-12-05', domain: 'frontier', slug: 'dexterity', note: 'Compares two ORCA hands with different fingertip sensing.' },
   { date: '2026-12-05', domain: 'data-hardware', slug: 'hardware-taxonomy', note: 'Separates ORCA print files from bought fingertip sensors.' },
-  { date: '2026-12-05', domain: 'manipulation', slug: 'hierarchical', note: 'Separates a decision score from simulated gate crossings.' },
+  { date: '2026-12-05', domain: 'manipulation', slug: 'hierarchical', note: 'Counts cube stacks with simulator poses and camera input.' },
   { date: '2026-12-05', domain: 'manipulation', slug: 'testing-a-student-policy', note: 'Compares the student and teacher on two simulated arms.' },
   { date: '2026-12-05', domain: 'data-hardware', slug: 'data-market', note: 'Tests whether a buyer catches a delayed camera stream.' },
   { date: '2026-12-05', domain: 'classical', slug: 'calibration', note: 'Tests which wrist turns reveal the camera mount.' },

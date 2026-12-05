@@ -16,7 +16,6 @@ citations:
   - helix-02-2026
   - agibot-world-2025
   - agibot-go2-2026
-  - skild-series-c-2026
   - pi05-2025
   - pi06-model-card-2025
   - pi07-2026
@@ -38,11 +37,7 @@ citations:
   - agibot-world-repo
   - acot-vla-2026
   - libero-plus-2025
-  - skild-brain-2025
-  - skild-omni-bodied-2025
   - skild-s1-2026
-  - skild-self-play-2026
-  - skild-arr-2026
   - generalist-gen0-2025
   - generalist-gen1-2026
   - gen-1-5-2026
@@ -141,11 +136,13 @@ GO-1 learns a representation of movement from consecutive video frames, so it ca
 
 In GO-2, System 2 is responsible for generating structured action sequences, which are consumed by a faster System 1. AgiBot reports 98.5% on LIBERO and 86.6% zero-shot on the disturbed LIBERO-Plus, without trial counts or versions <Cite id="agibot-go2-2026" />; typical VLAs fall there from 95% to below 30% <Cite id="libero-plus-2025" />. On 29 October 2026 AgiBot announced GO-3 Preview, which adds future-state prediction, and said it planned to open-source the model by year end <Cite id="agibot-go3-preview-2026" />.
 
-## Skild AI raised the most and shows the least
+<span id="skild-ai-raised-the-most-and-shows-the-least" />
 
-Skild AI announced a [Series C](/market-map/) round in January 2026, raising \$1.4 billion at a valuation above \$14 billion. It refers to its model as "omni-bodied" <Cite id="skild-brain-2025" />. Skild does not release details about its model's architecture, benchmark protocol, or terms for model weights <Cite id="skild-series-c-2026" />. Given a video of a novel task (4 to 8 minutes), Skild's August 2026 S1 model achieved a 66% cumulative per-step success rate, compared to 9% for language-based task instructions <Cite id="skild-s1-2026" />.
+## How did Skild score a partially finished task?
 
-Also: 100,000 simulated robots <Cite id="skild-omni-bodied-2025" />, soccer from 140 years of simulated self-play <Cite id="skild-self-play-2026" />, over \$100 million in annual recurring revenue <Cite id="skild-arr-2026" />.
+Skild S1 watched one demonstration of an unfamiliar task. With 100,000 hours of pretraining, the video-prompted model scored 66% and the language-prompted baseline scored 9%. The tasks took four to eight minutes. Skild averaged a cumulative per-step score across tasks. A person could help the robot recover after a failure so later steps could still be graded <Cite id="skild-s1-2026" />.
+
+How many demonstrations would a weight update need to reach that score? Skild fine-tuned a separate policy at several data budgets. Its curve crossed the video-prompted model’s score at an estimated 380 episodes. That number is an interpolation. The experiment reports step scores and leaves the fraction of tasks finished without help open. [Skild’s scoring protocol and comparison](https://www.skild.ai/blogs/s1)
 
 ## Generalist AI bets on real-world data
 

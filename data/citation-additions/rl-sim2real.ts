@@ -7,6 +7,14 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'asimov-locomotion-2026',
+    title: 'What Matters for Sim-to-Real Locomotion on Your Newly Built Humanoid',
+    authors: ['Ariel Bowen Hu', 'Ishneet Sukhvinder Singh', 'Jasshan Kumeresh', 'Zhi Yoong Lim',
+      'Alejandro Elias Garcia', 'Jia Qi Yip', 'Selim Arguel'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.03747',
+    url: 'https://arxiv.org/abs/2612.03747', type: 'paper',
+  },
+  {
     id: 'splatslopes-2026',
     title: 'SplatSlopes: A Real2Sim2Real RGB-D Test-Time Training Framework for Humanoid Locomotion on Challenging Terrain',
     authors: ['Aneesh Chavan', 'Claudia Castagna', 'Rohan Chandra'],

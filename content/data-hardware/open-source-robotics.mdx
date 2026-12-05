@@ -7,6 +7,9 @@ order: 11
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - molmo3-report-2026
+  - asimov-locomotion-2026
+  - opencap-audit-2026
   - bio-skin-palm-2026
   - bio-skin-build-files-2025
   - orca-hardware-files-2026
@@ -116,6 +119,8 @@ GELLO maps the joints of a small leader arm onto a robot. UMI records handheld g
 
 ToddlerBot and Berkeley Humanoid Lite publish walking platforms. RoboParty’s RP1 index links separately to mechanics, electronics, robot descriptions and software. Pollen’s Reachy Mini is a desktop robot. Its SDK is Apache-2.0 and its hardware designs carry a noncommercial licence. [ToddlerBot](https://github.com/hshi74/toddlerbot) · [Berkeley Humanoid Lite](https://lite.berkeley-humanoid.org/) · [RoboParty RP1](https://github.com/Roboparty/RP1) · [Reachy Mini terms](https://github.com/pollen-robotics/reachy_mini#license)
 
+Menlo Research’s Asimov 1 release includes mechanical and electrical CAD and meshes for simulation. The hardware uses CERN-OHL-S-2.0 and the repository provides a separate software licence. Cyclotron supplies BSD-licensed training code. A September checkpoint includes an ONNX walking policy and its settings. The December paper names the training code but does not identify the checkpoint used on its three builds <Cite id="asimov-locomotion-2026" />. [Asimov 1 design files](https://github.com/menloresearch/asimov-1/tree/8706ae89295b99c15a0d1a02eb2e5c9e77090718) · [Cyclotron](https://github.com/menloresearch/cyclotron/tree/8872e0a3364b26b560c81d2fcf94a748124dcf73) · [Example walking checkpoint](https://huggingface.co/Menlo/asimov1-locomotion-26-09-24/tree/0f4605a0077fc3b10c05f8297f3a484c555f2e5c) · [What changed at the ankle](/rl-sim2real/legged-locomotion/#can-one-walking-policy-control-three-builds)
+
 ## Train a policy from public data
 
 **LeRobot** provides recording, replay and training tools. Inspect one episode before combining collections. Check the camera names, units, action representation and time stamps. **DROID** publishes real manipulation demonstrations. **Open X-Embodiment** brings together many separately collected datasets. Its maintainers link to the individual sources and ask users to credit the datasets they use <Cite id="lerobot-paper-2026" /> <Cite id="lerobot-dataset-v3-2025" /> <Cite id="droid-2024" /> <Cite id="open-x-embodiment-2023" />. [LeRobot](https://github.com/huggingface/lerobot) · [DROID data](https://droid-dataset.github.io/) · [Open X dataset index](https://github.com/google-deepmind/open_x_embodiment)
@@ -127,6 +132,8 @@ With a set of demonstrations already recorded, **robomimic** supplies training c
 For an action policy, **ACT** predicts a chunk of actions and **Diffusion Policy** generates an action sequence by denoising. **Octo**, **OpenVLA** and Physical Intelligence’s **openpi** also publish pretrained checkpoints. Keep the model card, code revision and robot-specific action conversion together. Having weights lets you run inference. To reproduce a training result you also need its data mixture and training recipe <Cite id="act-aloha-2023" /> <Cite id="diffusion-policy-2023" /> <Cite id="octo-2024" /> <Cite id="openvla-2024" /> <Cite id="openpi-repo-2024" />. [ACT](https://github.com/tonyzhaozh/act) · [Diffusion Policy](https://github.com/real-stanford/diffusion_policy) · [Octo](https://github.com/octo-models/octo) · [OpenVLA](https://github.com/openvla/openvla) · [openpi](https://github.com/Physical-Intelligence/openpi)
 
 NVIDIA’s GR00T N1.7 has a downloadable three-billion-parameter checkpoint under the NVIDIA Open Model License. The newer GR00T 2 research page links the Human-1M sample used to study learning from people. The sample contains training data. Running a given policy also takes its matching checkpoint <Cite id="gr00t-2-2026" />. [N1.7 weights and licence](https://huggingface.co/nvidia/GR00T-N1.7-3B) · [GR00T 2 research and releases](https://research.nvidia.com/labs/gear/gr00t-2/)
+
+Ai2 released Molmo 3 for visual tasks such as estimating the distance to a point. Both public checkpoints include inference code and Apache-2.0 weights. On 5 December the separate training repository still listed its code as forthcoming. The physical arm experiment used a policy built around the smaller model <Cite id="molmo3-report-2026" />. [4B files](https://huggingface.co/allenai/Molmo3-4B/tree/59552be9728184f8ed4a852100119619032ee864) · [8B files](https://huggingface.co/allenai/Molmo3-8B/tree/c142d44cd6a01715a847701b4e6c6c40a5476590) · [Training repository at review](https://github.com/allenai/molmo3/tree/7893ae913cc9246ad375732323c204c10253be60) · [Depth and grasping tests](/classical/perception/#can-a-depth-prediction-pass-and-still-miss-the-grasp)
 
 ## Connect the robot and test transfer
 
@@ -149,6 +156,8 @@ Genesis World and Newton publish physics engines. If the robot needs to move an 
 ### Repeat a benchmark
 
 ManiSkill offers simulated manipulation environments, LIBERO groups language-conditioned tasks into suites, and RoboCasa builds kitchen tasks on robosuite. Save the task version, starting states and success condition before comparing two policies <Cite id="maniskill3-2024" /> <Cite id="libero-2023" /> <Cite id="robocasa-2024" />. [ManiSkill](https://github.com/haosulab/ManiSkill) · [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) · [RoboCasa](https://github.com/robocasa/robocasa) · [robosuite](https://github.com/ARISE-Initiative/robosuite)
+
+OpenCaP publishes its benchmark code and the outcome of each simulated attempt. To reproduce the cube-stacking comparison, hold the model and starting scene fixed and change which sensor and motion functions the program can use <Cite id="opencap-audit-2026" />. [MIT-licensed code](https://github.com/forall-labs/OpenCaP/tree/5f04f3cde2487314f1110c4192a21b0b05e08d2f) · [Episode records](https://huggingface.co/datasets/savoji/OpenCaP/tree/488abbc1f6fcc0fbcc8582a39ea95c80462ca3dc/data/episodes) · [Read the three scores](/manipulation/hierarchical/#what-information-did-the-program-get)
 
 ### Ask what one real example transferred
 

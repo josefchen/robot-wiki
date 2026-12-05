@@ -7,6 +7,13 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'opencap-audit-2026',
+    title: 'What Does the Success Rate Hide? Auditing Open-Weight Code-as-Policy Benchmarks for Deployment',
+    authors: ['Sajjad Pakdamansavoji'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.02930',
+    url: 'https://arxiv.org/abs/2612.02930', type: 'paper',
+  },
+  {
     id: 'replay-reinforce-2026',
     title: 'Replay and Reinforce: Reusing One Demonstration to Learn Cross-Object Contact-Rich Manipulation',
     authors: ['Chengyandan Shen', 'Wilbert Peter Empleo', 'Iñigo Iturrate'],

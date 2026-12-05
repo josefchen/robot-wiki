@@ -121,6 +121,8 @@ Prior experience can cover objects, language, places or robot bodies. RT-1 repor
 
 The [Neso teacher and student](/manipulation/testing-a-student-policy/#what-transferred-to-a-second-robot) both faced a new simulated robot without target training. The physical trial table reports which of them actually tried stacking bowls.
 
+Ai2’s Molmo 3 robot experiment held out the initial scene. Four tasks shared that scene, with ten physical attempts per task. The next question is how the same policy would fare in a second scene. [Count the lemon placements and the distinct scenes](/classical/perception/#can-a-depth-prediction-pass-and-still-miss-the-grasp)
+
 ### What did the robot see after the camera moved?
 
 Suppose an overhead camera moves to the side of a button-pressing station. Wand3D trained a separate policy for each task, then kept its weights fixed across camera placements. There were no task demonstrations from the new view. The robot did collect **50 frames** during one arm sweep per placement. Joint readings told it where three points on the arm were in space. Matching them to the image located the camera. With the camera fixed during the task, the policy could look up the same spot on the table in both the wrist and external images <Cite id="wand3d-2026" />.

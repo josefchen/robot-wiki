@@ -20,7 +20,7 @@
     "minutes": 7
   },
   "manipulation/generalist-policies": {
-    "words": 1787,
+    "words": 1801,
     "minutes": 9
   },
   "manipulation/comparison-matrix": {
@@ -28,8 +28,8 @@
     "minutes": 9
   },
   "manipulation/hierarchical": {
-    "words": 1986,
-    "minutes": 10
+    "words": 2186,
+    "minutes": 11
   },
   "manipulation/rl-finetuning": {
     "words": 2918,
@@ -52,11 +52,11 @@
     "minutes": 4
   },
   "manipulation/action-spaces": {
-    "words": 1353,
+    "words": 1351,
     "minutes": 7
   },
   "manipulation/foundation-models": {
-    "words": 1259,
+    "words": 1228,
     "minutes": 6
   },
   "manipulation/instruction-following": {
@@ -84,8 +84,8 @@
     "minutes": 14
   },
   "rl-sim2real/legged-locomotion": {
-    "words": 1716,
-    "minutes": 9
+    "words": 1900,
+    "minutes": 10
   },
   "rl-sim2real/humanoid-wbc": {
     "words": 1917,
@@ -136,8 +136,8 @@
     "minutes": 7
   },
   "world-models/evaluation": {
-    "words": 1493,
-    "minutes": 7
+    "words": 1528,
+    "minutes": 8
   },
   "world-models/world-models-vs-simulators": {
     "words": 2119,
@@ -184,8 +184,8 @@
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
-    "words": 1748,
-    "minutes": 9
+    "words": 1939,
+    "minutes": 10
   },
   "data-hardware/robojev-success-detection": {
     "words": 921,
@@ -212,8 +212,8 @@
     "minutes": 9
   },
   "classical/perception": {
-    "words": 1937,
-    "minutes": 10
+    "words": 2105,
+    "minutes": 11
   },
   "classical/scene-representation": {
     "words": 1987,
@@ -260,7 +260,7 @@
     "minutes": 10
   },
   "frontier/zero-shot-and-one-shot": {
-    "words": 1946,
+    "words": 1989,
     "minutes": 10
   },
   "adjacent/autonomous-vehicles": {

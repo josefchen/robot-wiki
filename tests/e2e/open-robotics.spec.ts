@@ -52,6 +52,19 @@ test('two hands with the same motion count separate on touch and price', async (
 test.describe('without scripts', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 780 } });
 
+  test('the OpenCaP release leads to both the failed programs and the working reference', async ({ page }) => {
+    await page.goto(guide);
+    await page.getByRole('link', { name: 'Read the three scores' }).press('Enter');
+    const results = page.getByRole('region', { name: /Table .*What information did the program get/ });
+    await expect(results.getByRole('row', { name: 'Sensors and a worked example 71 of 2,520 0 of 630' })).toBeVisible();
+    const check = page.locator('[data-self-check]').filter({ has: page.getByText(/generated programs never stacked/) });
+    await check.getByRole('radio', { name: /hand-written stacker/ }).press('Space');
+    await expect(check.locator('[data-native-choice-feedback]:visible')).toContainText('enough information');
+    await check.locator('summary').press('Enter');
+    await expect(check.locator('[data-takeaway]')).toContainText('90 of 90 simulated runs');
+    await expect(page.getByRole('link', { name: 'Outcomes by starting scene' })).toHaveAttribute('href', /\/blob\/[a-f0-9]{40}\/paper\/figures\/data\/cells\.json$/);
+  });
+
   test('the video outcomes and reasons are readable from the dated news item', async ({ page }) => {
     await page.goto('/now/#what-changed');
     const row = page.locator('[data-now-row="robojev-video-judge"]');
