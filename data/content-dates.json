@@ -190,7 +190,7 @@
     },
     "manipulation/rl-finetuning": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T11:04:45Z"
+      "modified": "2026-12-05T11:28:59Z"
     },
     "manipulation/robot-learning-roadmap": {
       "published": "2026-09-24T19:27:51Z",
@@ -283,7 +283,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-05T11:09:25Z"
+      "modified": "2026-12-05T11:28:59Z"
     },
     "/manipulation/": {
       "modified": "2026-12-05T10:06:17Z"
