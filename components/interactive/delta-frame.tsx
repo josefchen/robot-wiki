@@ -1,8 +1,9 @@
 'use client';
 
+import { FigureReplayButton } from '@/components/motion/figure-replay-button';
+
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import {
-  INSTRUMENT_SECONDARY_CONTROL_CLASS,
   INSTRUMENT_SLIDER_CLASS,
   InstrumentFigure,
   PresetGroup,
@@ -172,7 +173,7 @@ export function DeltaFrame({ className }: { className?: string }) {
               className={INSTRUMENT_SLIDER_CLASS}
             />
           </SliderRow>
-          <button
+          <FigureReplayButton
             type="button"
             data-brand-control-id="control:secondary-action"
             data-pagefind-ignore
@@ -184,10 +185,10 @@ export function DeltaFrame({ className }: { className?: string }) {
               play(frame, angle);
             }}
             data-testid="delta-frame-run"
-            className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
+            playing={running}
           >
             {running ? 'Stop the replay' : 'Replay the move'}
-          </button>
+          </FigureReplayButton>
         </>
       }
       stage={

@@ -1,8 +1,9 @@
 'use client';
 
+import { FigureReplayButton } from '@/components/motion/figure-replay-button';
+
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import {
-  INSTRUMENT_SECONDARY_CONTROL_CLASS,
   InstrumentFigure,
   InstrumentReset,
   PresetGroup,
@@ -184,16 +185,16 @@ export function SceneSplit({
       controls={
         <div className="flex flex-wrap items-end gap-x-6 gap-y-1">
           <PresetGroup label="The split" presets={SPLITS} value={mode} onChange={choose} testId="split-mode" />
-          <button
+          <FigureReplayButton
             type="button"
             data-brand-control-id="control:secondary-action"
             data-pagefind-ignore
             data-testid="split-run"
+            onMotionReduced={() => start(mode)}
             onClick={() => start(mode)}
-            className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
           >
             Run the split
-          </button>
+          </FigureReplayButton>
         </div>
       }
       adjust={<InstrumentReset onClick={reset} />}

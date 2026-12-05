@@ -86,6 +86,40 @@ test('changing motion preference during the press reveals the final reading', as
   await expect(lab.locator('[data-anatomy-hint]')).toContainText('Change a setting');
 });
 
+const replayComparisons = [
+  ['manipulation/hierarchical', 'hierarchy-timescales'],
+  ['data-hardware/evaluation-crisis', 'reliability-compounding'],
+  ['world-models/world-models-vs-simulators', 'planner-exploit'],
+  ['manipulation/rl-finetuning', 'noise-or-edit'],
+  ['frontier/generalization', 'scene-split'],
+  ['manipulation/robot-learning-roadmap', 'delta-frame'],
+  ['classical/ros2-for-ml-engineers', 'ros2-interfaces'],
+] as const;
+
+for (const [route, id] of replayComparisons) {
+  test(`${id} keeps the comparison selectable when motion is reduced mid-replay`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto(`/${route}/`);
+    const figure = page.locator(`[data-figure-frame="${id}"]`).first();
+    const replay = figure.locator('[data-replay-motion]');
+    await waitForHydration(replay);
+    await replay.press('Enter');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(replay).toBeHidden();
+    const choice = figure.locator('button[aria-pressed="false"]').first();
+    await expect(choice).toBeVisible();
+    const name = await choice.textContent();
+    await choice.press('Space');
+    await expect(figure.getByRole('button', { name: name!, exact: true })).toHaveAttribute('aria-pressed', 'true');
+    const scene = figure.locator('[data-figure-stage] svg').first();
+    const drawing = await scene.innerHTML();
+    await page.waitForTimeout(200);
+    expect(await scene.innerHTML()).toBe(drawing);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await expect(replay).toBeVisible();
+  });
+}
+
 const staticReplays = [
   ['adjacent/drones', 'perception-latency'],
   ['classical/calibration', 'time-offset-miss'],
