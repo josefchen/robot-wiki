@@ -2,6 +2,20 @@ import { expect, test } from '@playwright/test';
 
 const calibration = '/classical/calibration/';
 
+test('reversing two pushes announces the wrong directions when the score stays fixed', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/world-models/generative-video/#compare-predicted-pushes');
+  const figure = page.locator('[data-figure-frame="action-conditioning"]');
+  const status = figure.locator('[data-anatomy-announcer]');
+  await expect(status).toHaveText('');
+  await figure.getByRole('button', { name: 'Reverses pushes' }).press('Enter');
+  await expect(status).toContainText('Both blocks move opposite to their commands.');
+  await expect(status).toContainText('action sensitivity 0.375');
+  await figure.getByRole('button', { name: 'Follows commands' }).press('Space');
+  await expect(status).toContainText('The movements match both commands.');
+  await expect(status).toContainText('action sensitivity 0.375');
+});
+
 test('a reader can open the method while script loads and adjust the figure afterwards', async ({ page }) => {
   let releaseScripts!: () => void;
   const scriptsReady = new Promise<void>((resolve) => { releaseScripts = resolve; });

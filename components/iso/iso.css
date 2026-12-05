@@ -118,7 +118,7 @@
 [data-figure-frame='trial-tally'] [data-anatomy-stage] :is([data-figure-legend], [data-figure-readout], [data-figure-status]) {
   font-size: 0.8125rem;
 }
-[data-figure-frame='trial-tally'] [data-anatomy-stage] [data-figure-readout] {
+:is([data-figure-frame='trial-tally'], [data-figure-frame='action-conditioning']) [data-anatomy-stage] [data-figure-readout] {
   flex-basis: 100%;
   margin-inline-start: 0;
 }

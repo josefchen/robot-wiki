@@ -361,10 +361,14 @@ export function ActionConditioning({
             Right screen: {nameB.toLowerCase()}
           </span>
           {'.'}
-          <span aria-live="polite" aria-atomic="true" className="mt-1 block text-[15px] leading-snug text-text" data-testid="action-note">{note}</span>
         </>
       }
-      readout={readout}
+      readout={
+        <>
+          <span className="mb-1 block text-[15px] leading-snug text-text" data-testid="action-note">{note}</span>
+          {' '}{readout}
+        </>
+      }
       status="Illustrative model, hand-set futures"
       data-testid="action-conditioning-stage"
       data-source-frame={playing ?? 'rest'}

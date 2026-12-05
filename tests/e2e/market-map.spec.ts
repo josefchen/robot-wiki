@@ -690,11 +690,12 @@ test.describe('market map visualization', () => {
     for (const { route, labels, openFolds } of cases) {
       await page.goto(route);
       if (openFolds) {
-        const summaries = page.locator('article [data-figure-fold] > summary');
-        for (let i = 0; i < await summaries.count(); i += 1) {
-          const summary = summaries.nth(i);
-          await summary.click();
-          await expect(summary.locator('..')).toHaveJSProperty('open', true);
+        const folds = page.locator('article [data-figure-fold]');
+        for (const fold of await folds.all()) {
+          if (!(await fold.evaluate((element) => (element as HTMLDetailsElement).open))) {
+            await fold.locator(':scope > summary').press('Enter');
+          }
+          await expect(fold).toHaveJSProperty('open', true);
         }
       }
       // Match on labels that OPEN an element's rendered text. Substring
