@@ -43,18 +43,12 @@ import {
  * TeacherStudent: teacher-student training, drawn as a contour gauge on a
  * test track (components/iso/figures/contour-gauge-track.ts).
  *
- * In simulation the teacher is given the true ground. The student that
- * runs on the real robot never is: it has to work the ground out from what
- * its legs feel. On the gauge, a carriage walks the track with a wheel on
- * the ground, and each of 24 pins drops onto the ground as it passes; the
- * row of pin heads (the one lit part) is the student's guess, and the plate
- * behind them is cut to the truth the teacher had. Leg-reading noise makes
- * pins sit high or low, and a missing reading is a pin that did not drop.
- *
- * The numbers are the authored teaching model in lib/sim2real.ts: chosen
- * terrain, a constructed error field that grows with the noise and seeded
- * missing readings. No teacher or student is trained. Changing the noise
- * sends the carriage along the track once to read the ground again.
+ * The teacher receives the true terrain. The student gets leg readings.
+ * A wheel follows the true ground while 24 pins show the estimated profile.
+ * Returned readings lower the corresponding pins. Missing readings leave
+ * neutral heads parked at the top and contribute nothing to the mean error.
+ * Sensor presets send the carriage across the track once. The teaching
+ * model supplies the terrain and estimates directly.
  */
 
 type NoiseId = 'clean' | 'some' | 'very';

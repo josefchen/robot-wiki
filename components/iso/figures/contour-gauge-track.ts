@@ -7,11 +7,9 @@
  * towers, and its beam holds a comb of 24 loose pins, one for each stretch
  * of ground, like the gauge a carpenter presses against a molding to copy
  * its profile. A carriage runs along the beam with a wheel that rolls on
- * the ground, the robot's leg; as it passes a pin, the pin drops until it
- * touches the ground, so the row of pin heads (the one lit part) is the
- * profile the robot has felt: the student's guess. Standing on the beam
- * behind the heads is the teacher's plate, cut to the true ground the
- * teacher was given in simulation, and every head should sit on its edge.
+ * the ground to represent a leg. Each returned reading sets a pin to
+ * an estimated height. A plate behind the heads follows the true ground
+ * profile known to the teacher. With clean sensors the heads trace its edge.
  * Noisy readings make a pin sit a little high or low; a missing reading is
  * a pin that did not drop and still hangs at the top of its travel.
  *

@@ -25,7 +25,9 @@ test('parked pins contribute no height estimate', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/rl-sim2real/sim2real-transfer/#teacher-student-distillation-privilege-in-proprioception-out');
   const figure = page.locator('[data-figure-frame="teacher-student"]');
-  await figure.getByRole('button', { name: 'Very noisy' }).press('Enter');
+  const noisy = figure.getByRole('button', { name: 'Very noisy' });
+  await expect(noisy).toBeEnabled();
+  await noisy.press('Enter');
   await expect(figure.locator('[data-readout]')).toContainText('7 of 24 pins · average height error 2.8 cm');
   await figure.locator('details[data-figure-fold="adjust"] > summary').press('Enter');
   const slider = figure.getByRole('slider', { name: 'Sensor degradation' });

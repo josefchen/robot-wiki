@@ -10,12 +10,10 @@
  *    Tobin (1703.06907) and Peng (1710.06537) motivate visual and dynamics
  *    randomization, not these values, curve shapes or a universal cost.
  *
- * 2. Teacher-student illustration: chosen terrain, seeded noise and dropout
- *    thresholds. Reconstruction is computed directly from terrain plus an
- *    authored error field, not inferred from the displayed input strip.
- *    MAE and the 2.2*MAE normalized discrepancy increase by construction.
- *    No policies are trained or compared. Isaac Lab (arXiv:2511.04831)
- *    supplies input-mismatch context, not these constants or an error floor.
+ * 2. Teacher-student illustration uses chosen terrain and seeded sensor
+ *    degradation. A returned pin has a constructed height estimate.
+ *    A parked pin has none. Mean absolute error uses only returned pins
+ *    and is undefined when all of them are parked.
  *
  * Determinism: no Math.random anywhere; pseudo-random fields come from a
  * seeded LCG at module load, and all rendered values are rounded so SSR HTML
