@@ -1,19 +1,9 @@
 /**
  * The averaging plotter for LatencyComparison, drawn with the isometric kit.
  *
- * The object is the explanation. A template plate carries two straight
- * grooves, one on each side of a round post: the two good plans, pass on
- * the left or pass on the right. A gantry runs along the grooves. Its two
- * followers ride one groove each, a balance beam joins them, and the pen
- * carriage sits on the beam at the weight temporal ensembling gives the
- * plan already under way: at weight 1 the pen rides the left groove, at
- * 0.5 it sits halfway between. A tracer arm carries the stylus back from
- * the carriage, so the stylus trails the gantry. A trip dog on the ruler
- * marks the tick where the late plan arrives. After it the pen slides along
- * the beam to the averaged weight, and the ink it lays down (the one lit
- * part) is the move the robot makes. Past about 96 ms of delay the pen sits
- * inside the post's width and the stylus runs into the post: the gantry
- * stops there, as the robot's protective stop did.
+ * Two grooves pass on opposite sides of a post. The pen begins in the left
+ * groove. The selected mixture sets its lateral position before it reaches
+ * the post. The ink records the path up to contact or the end of the run.
  *
  * World units: the gantry runs toward -y (away from the viewer), the lanes
  * are apart in x, z is up. The pen's x is the executed action scaled so the
@@ -49,11 +39,10 @@ import {
 } from '../iso-kit.ts';
 import {
   HANDOFF_TICK,
-  MAX_DELAY_MS,
   MODE_VALUE,
   TRACE_TICKS,
   VALID_ACTION_FLOOR,
-  teHandoffTrace,
+  mixedTrace,
   type TracePoint,
 } from '../../../lib/latency-chunking.ts';
 
@@ -172,8 +161,8 @@ export type PlotterRun = {
   endTick: number;
 };
 
-export function runOf(delayMs: number): PlotterRun {
-  const trace = teHandoffTrace(delayMs);
+export function runOf(leftPercent: number): PlotterRun {
+  const trace = mixedTrace(leftPercent);
   const finalX = penX(trace[TRACE_TICKS - 1].action);
   const hits = Math.abs(finalX) < CLEAR_X;
   const stopS = hits ? START_Y - POST_Y - Math.sqrt(CLEAR_X * CLEAR_X - finalX * finalX) : RUN_END;
@@ -215,8 +204,8 @@ export function crossPath(run: PlotterRun): string {
 }
 
 /** The delay knob's pointer, from no delay to the slider's top end over three quarters of a turn. */
-export function knobPointer(delayMs: number): string {
-  const angle = -0.75 * Math.PI + (Math.min(MAX_DELAY_MS, Math.max(0, delayMs)) / MAX_DELAY_MS) * 1.5 * Math.PI;
+export function knobPointer(leftPercent: number): string {
+  const angle = -0.75 * Math.PI + (leftPercent / 100) * 1.5 * Math.PI;
   const [cx, cy, z] = KNOB;
   const sx = Math.sin(angle);
   const sy = -Math.cos(angle);

@@ -2,13 +2,13 @@
 
 import { FigureReplayButton } from '@/components/motion/figure-replay-button';
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useHydrated } from '@/components/ui/use-hydrated';
 import { ChartDescription } from '@/components/ui/chart-description';
 import {
   ControlField,
   ControlLabel,
   INSTRUMENT_SLIDER_CLASS,
   InstrumentFigure,
-  InstrumentReadout,
   InstrumentReset,
   PresetGroup,
   SliderEnds,
@@ -49,8 +49,10 @@ import {
   TICK_MS,
   TRACE_TICKS,
   executedTrace,
+  describeExecution,
+  replyTick,
+  HANDOFF_TICK,
   pauseTicks,
-  peakDeltaV,
   type ExecutionMode,
 } from '@/lib/execution-modes';
 
@@ -83,7 +85,7 @@ import {
 const MODE_META: Record<ExecutionMode, { label: string; plain: string }> = {
   synchronous: { label: 'synchronous', plain: 'Pause: stop and wait' },
   naive: { label: 'naive switch', plain: 'Lurch: switch at once' },
-  rtc: { label: 'real-time chunking', plain: 'Blend: real-time chunking' },
+  rtc: { label: 'five-tick blend', plain: 'Blend over five ticks' },
 };
 
 const MODE_ORDER: ExecutionMode[] = ['synchronous', 'naive', 'rtc'];
@@ -110,17 +112,12 @@ function partsOf(parts: readonly Part[], slot: (part: Extract<Part, { kind: 'slo
   return parts.map((part, index) => (part.kind === 'slot' ? slot(part) : <PartView key={index} part={part} />));
 }
 
-/** "0.2 second", "no wait": the dead time in plain words. */
-function waitWords(ms: number): string {
-  return ms <= 0 ? 'no wait' : `${Number((ms / 1000).toFixed(2))} second`;
-}
-
 /** One readout row per lane, in lane order, on the stage text scale. */
-function ModeReadouts({ delayMs }: { delayMs: number }) {
+function ModeReadouts({ delayMs, peaks }: { delayMs: number; peaks: Record<ExecutionMode, number> }) {
   return (
     <div className="grid min-w-0 basis-full gap-y-0.5 font-sans text-[13px] leading-snug">
       {MODE_ORDER.map((mode) => {
-        const peak = peakDeltaV(executedTrace(mode, delayMs));
+        const peak = Math.abs(peaks[mode]);
         const within = peak <= JERK_LIMIT;
         return (
           <div key={mode} className="flex flex-wrap items-baseline gap-x-2">
@@ -146,54 +143,28 @@ function ModeReadouts({ delayMs }: { delayMs: number }) {
   );
 }
 
-/** The note at settle, in plain words for the delay on stage. */
-function noteLines(delayMs: number, naiveFails: boolean): string[] {
-  if (naiveFails) return ['Sudden jump: the arm lurches', 'when the new plan takes over'];
-  if (delayMs === 0) return ['With no delay, the new plan', 'arrives in time: all three match'];
-  return ['A short delay leaves only', 'a small jump'];
-}
-
 export function ExecutionModes({ className }: { className?: string }) {
   const uid = useId();
   const descriptionId = `${uid}-em-description`;
+  const sliderId = `${uid}-delay`;
+  const interactive = useHydrated();
   const [delayMs, setDelayMs] = useState(DEFAULT_DELAY_MS);
 
-  const naiveTrace = executedTrace('naive', delayMs);
-  const naivePeak = peakDeltaV(naiveTrace);
-  const naiveFails = naivePeak > JERK_LIMIT;
-  const rtcPeak = peakDeltaV(executedTrace('rtc', delayMs));
   const deadMs = pauseTicks(delayMs) * TICK_MS;
+  const arrival = replyTick(delayMs);
   const preset = DELAY_PRESETS.find((p) => p.ms === delayMs)?.id ?? null;
 
-  // Sampled from the same executedTrace calls the three lanes draw, so a
-  // cell and a plotted vertex are the same number and the table moves
-  // with the delay.
-  const sampleRows = useMemo(() => {
-    const traces = Object.fromEntries(
-      MODE_ORDER.map((mode) => [mode, executedTrace(mode, delayMs)]),
-    ) as Record<ExecutionMode, ReturnType<typeof executedTrace>>;
-    return [0, 6, 12, 18, 24, TRACE_TICKS - 1].map((tick) => ({
-      label: `${tick}`,
-      values: MODE_ORDER.map((mode) => {
-        const point = traces[mode].find((p) => p.tick === tick);
-        return (point?.v ?? 0).toFixed(2);
-      }),
-    }));
-  }, [delayMs]);
-
-  const descriptionText = `At ${delayMs} ms of inference delay the synchronous velocity trace stops for ${deadMs} ms of dead time, while the naive switch reaches a peak velocity step of ${naivePeak.toFixed(
-    2,
-  )} per 20 ms tick and real-time chunking reaches ${rtcPeak.toFixed(
-    2,
-  )}, both read against the illustrative ${JERK_LIMIT.toFixed(
-    2,
-  )} discontinuity-proxy limit; these constructed traces use arbitrary velocity units, not physical jerk or measured robot data. The five-tick linear blend is not RTC inpainting, and each trolley's pendulum gauge keeps its largest step on a drag pointer.`;
-
-  // The track's runs come from the same executedTrace calls the table samples.
   const traces = useMemo(
-    () => Object.fromEntries(LANES.map((mode) => [mode, executedTrace(mode, delayMs)])) as Record<ExecutionMode, ReturnType<typeof executedTrace>>,
+    () => Object.fromEntries(LANES.map(mode => [mode, executedTrace(mode, delayMs)])) as Record<ExecutionMode, ReturnType<typeof executedTrace>>,
     [delayMs],
   );
+  // Include the request and both sides of the first usable reply at every delay.
+  const ticks = [...new Set([0, HANDOFF_TICK - 1, HANDOFF_TICK, arrival - 1, arrival, arrival + 1, arrival + 4, TRACE_TICKS - 1])].sort((a, b) => a - b);
+  const sampleRows = ticks.map(tick => ({
+    label: `${tick}`,
+    values: MODE_ORDER.map(mode => traces[mode][tick].v.toFixed(2)),
+  }));
+  const descriptionText = describeExecution(delayMs);
   const [running, setRunning] = useState(false);
   const lastTick = TRACE_TICKS - 1;
   // While the track runs React renders the start; the loop writes every frame after it.
@@ -225,7 +196,7 @@ export function ExecutionModes({ className }: { className?: string }) {
         spokeRefs.current[mode]?.setAttribute('d', spokePath(mode, (x - X_START) / 6.8));
         const target = swingOf(stepAt(trace, t));
         swing[mode] = dt > 0 ? swing[mode] + (target - swing[mode]) * (1 - Math.exp(-dt / BOB_TAU)) : target;
-        if (Math.abs(swing[mode]) > Math.abs(drag[mode])) drag[mode] = swing[mode];
+        if (Math.abs(target) > Math.abs(drag[mode])) drag[mode] = target;
         rodRefs.current[mode]?.setAttribute('d', rodPath(mode, swing[mode]));
         writeSolid(bobRefs.current[mode] ?? null, bobPaths(mode, swing[mode]));
         dragRefs.current[mode]?.setAttribute('d', dragPath(mode, drag[mode]));
@@ -237,7 +208,7 @@ export function ExecutionModes({ className }: { className?: string }) {
       }
       if (phaseRef.current) {
         const step = Math.min(lastTick, Math.floor(t));
-        phaseRef.current.textContent = t >= lastTick ? '' : `tick ${step} · ${step < 8 ? 'old plan' : 'new plan in'} · `;
+        phaseRef.current.textContent = t >= lastTick ? '' : `tick ${step} · ${step < HANDOFF_TICK ? 'before request' : step < arrival ? 'waiting for reply' : 'reply available'} · `;
       }
     };
     const loop = (now: number) => {
@@ -254,7 +225,7 @@ export function ExecutionModes({ className }: { className?: string }) {
     draw(0, 0);
     frame = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(frame);
-  }, [running, traces, lastTick]);
+  }, [running, traces, lastTick, arrival]);
 
   // At rest the readout carries no phase; a run that stops early leaves none behind.
   useEffect(() => {
@@ -281,8 +252,10 @@ export function ExecutionModes({ className }: { className?: string }) {
   }
 
   const peaks = Object.fromEntries(LANES.map((mode) => [mode, peakStep(traces[mode])])) as Record<ExecutionMode, number>;
+  const naivePeak = Math.abs(peaks.naive);
+  const rtcPeak = Math.abs(peaks.rtc);
   const limitSwing = Math.abs(swingOf(JERK_LIMIT));
-  const trackLabel = `Three-lane test track for a plan hand-off at ${delayMs} milliseconds of inference delay: back to front, a trolley that pauses, one that lurches and one that blends, each with a pendulum gauge that swings with every tick's speed step. Peak per-tick velocity steps: pause ${peakDeltaV(traces.synchronous).toFixed(2)}, lurch ${naivePeak.toFixed(2)}, blend ${rtcPeak.toFixed(2)}, read against the ${JERK_LIMIT.toFixed(2)} discontinuity-proxy limit, not physical jerk; the pausing trolley stands still for ${deadMs} milliseconds.`;
+  const trackLabel = `Three-lane test track with ${delayMs} milliseconds of delay`;
 
   const slotOf = (part: Extract<Part, { kind: 'slot' }>): ReactNode => {
     if (part.name === 'knob') return <Line key="knob" d={knobPointer(delayMs)} tone="hi" free="end" />;
@@ -361,8 +334,8 @@ export function ExecutionModes({ className }: { className?: string }) {
       figureId="execution-modes"
       className={className}
       kicker="Chunk hand-off"
-      heading="Three ways to swap plans: pause, lurch, or blend"
-      controls={
+      heading="What moves while the robot waits for a plan?"
+      controls={interactive &&
         <>
           <PresetGroup<DelayPreset>
             label="Thinking delay"
@@ -377,20 +350,20 @@ export function ExecutionModes({ className }: { className?: string }) {
             onClick={toggleRun}
             data-testid="em-run"
             playing={running}
-            stillText="Change the handover mode to compare the three paths."
+            stillText="Change the delay to compare the three trolleys."
           >
             {running ? 'Stop the track' : 'Run the track'}
           </FigureReplayButton>
         </>
       }
-      adjust={
+      adjust={interactive &&
         <>
           <ControlField>
-            <ControlLabel htmlFor="em-delay" value={`d = ${delayMs} ms`}>
+            <ControlLabel htmlFor={sliderId} value={`d = ${delayMs} ms`}>
               Inference delay, any value
             </ControlLabel>
             <input
-              id="em-delay"
+              id={sliderId}
               type="range"
               data-brand-control-id="control:input"
               min={MIN_DELAY_MS}
@@ -404,40 +377,20 @@ export function ExecutionModes({ className }: { className?: string }) {
             />
             <SliderEnds low="none" high="0.2 second" />
           </ControlField>
-          <InstrumentReadout>
-            d = {delayMs} ms:{' '}
-            {naiveFails
-              ? `the toy naive switch steps by ${naivePeak.toFixed(2)} per tick`
-              : 'all three toy traces stay below the proxy limit'}
-            ; Δv proxy limit {JERK_LIMIT.toFixed(2)} per 20 ms tick
-          </InstrumentReadout>
-          <ModeReadouts delayMs={delayMs} />
+          <ModeReadouts delayMs={delayMs} peaks={peaks} />
           <InstrumentReset onClick={reset} />
         </>
       }
       stage={
         <AnatomyStage
           viewWidth={TRACK_WIDTH}
-          hint={
-            running ? (
-              'Running ten times slower than the robot'
-            ) : (
-              <span data-figure-annotation="">
-                {noteLines(delayMs, naiveFails).map((line, k) => (
-                  <span key={k} className={k ? 'ml-1' : undefined}>
-                    {line}
-                  </span>
-                ))}
-              </span>
-            )
-          }
-          readout={
-            <>
-              <LiveReadoutText ref={phaseRef} data-em-phase="" />
-              pause {waitWords(deadMs)} · lurch {naivePeak.toFixed(2)} · blend {rtcPeak.toFixed(2)} · speed-change limit {JERK_LIMIT.toFixed(2)}
-            </>
-          }
-          status="Illustrative scale; red cross: over limit"
+          story={<p className="font-sans text-base leading-normal text-text" data-figure-annotation="">
+            All three request a plan at tick {HANDOFF_TICK}. <strong>The reply is usable at tick {arrival}.</strong>
+          </p>}
+          hint="From back to front, the trolleys wait, switch and blend. The red mark shows a speed change over 0.30 model units in one tick."
+          readout={<><LiveReadoutText ref={phaseRef} data-em-phase="" />
+            Time at rest {deadMs} milliseconds · largest speed change at a switch {naivePeak.toFixed(2)} · with a blend {rtcPeak.toFixed(2)}
+          </>}
           data-testid="em-stage-frame"
         >
           <IsoFigure width={TRACK_WIDTH} height={TRACK_HEIGHT} label={trackLabel} describedBy={descriptionId}>
@@ -468,14 +421,14 @@ export function ExecutionModes({ className }: { className?: string }) {
           </IsoFigure>
         </AnatomyStage>
       }
-      caption="A robot that gets a new plan mid-motion can stop, lurch, or blend the two; blending keeps it moving smoothly."
+      caption="Two trolleys keep moving on the old plan until the reply arrives. One switches immediately and the other blends over five ticks."
       method={
         <>
           <p data-testid="execution-assumption-note">
-            Illustrative hand-off traces, not an RTC solver or measured robot data, in arbitrary units;
-            the 0.30 per-tick limit is a discontinuity proxy, not physical jerk. The sine-shaped plan,
-            delay-dependent offset, four-tick ramps and five-tick linear blend are teaching assumptions,
-            and the curves follow RTC but do not reproduce its experiments or guarantee safety.
+            Each tick takes 20 ms. The waiting trolley slows over four ticks before requesting the plan, then restarts from rest.
+            The two moving trolleys follow the same old command until the first tick at or after the reply.
+            This example gives the new command a bigger offset at longer delays. The speed units and the 0.30 gauge mark belong to the drawing.
+            Real-time chunking keeps already committed actions and generates the rest of the plan by inpainting.
           </p>
           <ChartDescription
             id={descriptionId}
@@ -483,16 +436,16 @@ export function ExecutionModes({ className }: { className?: string }) {
             summary="Sampled commanded velocity across the hand-off"
             rowHeader="tick"
             columns={[
-              { header: 'synchronous', numeric: true },
-              { header: 'naive', numeric: true },
-              { header: 'chunking', numeric: true },
+              { header: 'Wait', numeric: true },
+              { header: 'Switch', numeric: true },
+              { header: 'Blend', numeric: true },
             ]}
             rows={sampleRows}
             description={descriptionText}
           />
         </>
       }
-      source="Illustrative traces of a plan hand-off, after Real-Time Chunking (Black, Galliker and Levine, 2025, arXiv 2506.07339)."
+      source={<a href="https://arxiv.org/html/2506.07339v2#S2.F3">When a real-time policy can change its commands, Black and colleagues, figure 3</a>}
     />
   );
 }

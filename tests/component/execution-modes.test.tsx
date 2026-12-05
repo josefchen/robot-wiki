@@ -28,17 +28,10 @@ describe('ExecutionModes', () => {
   it('separates teaching traces from the RTC solver and physical jerk', () => {
     render(<ExecutionModes />);
     const note = screen.getByTestId('execution-assumption-note');
-    expect(note).toHaveTextContent(/not an RTC solver or measured robot data/i);
-    expect(note).toHaveTextContent(/arbitrary units/i);
-    expect(note).toHaveTextContent(/discontinuity proxy, not physical jerk/i);
-    expect(note).toHaveTextContent(/five-tick linear blend/i);
-    expect(note).toHaveTextContent(
-      /sine-shaped plan, delay-dependent offset, four-tick ramps and five-tick linear blend are teaching assumptions/i,
-    );
-    expect(note).toHaveTextContent(/do not reproduce its experiments or guarantee safety/i);
-    for (const image of screen.getAllByRole('img')) {
-      expect(image).toHaveAccessibleName(/discontinuity-proxy limit, not physical jerk/i);
-    }
+    expect(note).toHaveTextContent('The speed units and the 0.30 gauge mark belong to the drawing');
+    expect(note).toHaveTextContent('generates the rest of the plan by inpainting');
+    expect(screen.getByRole('img')).toHaveAccessibleDescription(/first usable reply is at tick 18/);
+
   });
 
   it('renders the three execution modes, the delay slider, readouts, and reset', () => {
@@ -73,16 +66,16 @@ describe('ExecutionModes', () => {
     const { container } = render(<ExecutionModes />);
     expect(slider()).toHaveValue('200');
     expect(container.querySelector('[data-figure-title]')).toHaveTextContent(
-      'Three ways to swap plans: pause, lurch, or blend',
+      'What moves while the robot waits for a plan?',
     );
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Chunk hand-off');
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      'blending keeps it moving smoothly',
+      'blends over five ticks',
     );
     expect(screen.getByRole('button', { name: '0.2 second' })).toHaveAttribute('aria-pressed', 'true');
     const notes = container.querySelectorAll('[data-figure-annotation]');
     expect(notes).toHaveLength(1);
-    expect(notes[0].textContent).toBe('Sudden jump: the arm lurcheswhen the new plan takes over');
+    expect(notes[0].textContent).toBe('All three request a plan at tick 8. The reply is usable at tick 18.');
     expect(container.querySelector('[data-em-stopped]')).not.toBeNull();
     const adjust = container.querySelector('details[data-figure-fold="adjust"]')!;
     expect(adjust).toContainElement(slider());
@@ -104,7 +97,7 @@ describe('ExecutionModes', () => {
       expect(new Set(cells).size).toBe(1);
     }
     expect(container.querySelector('[data-em-stopped]')).toBeNull();
-    expect(container.querySelector('[data-figure-annotation]')?.textContent).toContain('all three match');
+    expect(container.querySelector('[data-figure-annotation]')?.textContent).toContain('reply is usable at tick 8');
   });
 
   it('at zero delay all three toy modes stay within the proxy limit', () => {
@@ -139,7 +132,7 @@ describe('ExecutionModes', () => {
     const naiveDv = Number(
       screen.getByTestId('dv-naive').getAttribute('data-value'),
     );
-    expect(naiveDv).toBeGreaterThan(1.0);
+    expect(naiveDv).toBeCloseTo(0.953, 2);
     const rtcDv = Number(
       screen.getByTestId('dv-rtc').getAttribute('data-value'),
     );
@@ -159,11 +152,11 @@ describe('ExecutionModes', () => {
   it('renders a table-form chart description that names the pendulum gauges', () => {
     const { container } = render(<ExecutionModes />);
     const desc = container.querySelector('[data-chart-description]');
-    expect(desc?.textContent).toMatch(/pendulum gauge keeps its largest step on a drag pointer/i);
+    expect(desc?.textContent).toMatch(/pointer keeps the largest change/i);
     expect(desc?.textContent).toMatch(/velocity/i);
     const details = container.querySelector('details[data-chart-data]');
     expect(details).toHaveAttribute('data-chart-form', 'table');
-    expect(details?.querySelectorAll('tbody tr').length).toBe(6);
+    expect([...details!.querySelectorAll('tbody th')].map(row => row.textContent)).toEqual(['0','7','8','17','18','19','22','29']);
     const before = desc?.textContent ?? '';
     fireEvent.change(slider(), { target: { value: '0' } });
     expect(container.querySelector('[data-chart-description]')?.textContent).not.toBe(
@@ -228,10 +221,11 @@ describe('hand-off track model', () => {
     expect(trolleyX(executedTrace('naive', MAX_DELAY_MS), TRACE_TICKS - 1)).toBeCloseTo(X_START + RUN_SPAN);
   });
 
-  it('puts the gate where every lane still runs the same plan', () => {
-    for (const mode of LANES) {
-      for (const delay of [0, 100, 200]) expect(trolleyX(executedTrace(mode, delay), HANDOFF_TICK)).toBeCloseTo(GATE_X);
+  it('puts the request gate where the trolleys continuing the old plan cross it', () => {
+    for (const mode of ['naive','rtc'] as const) {
+      for (const delay of [0,100,200]) expect(trolleyX(executedTrace(mode,delay),HANDOFF_TICK)).toBeCloseTo(GATE_X);
     }
+    expect(trolleyX(executedTrace('synchronous',200),HANDOFF_TICK)).toBeLessThan(GATE_X);
   });
 
   it('leaves the pausing trolley behind by its dead time, and only at a delay', () => {

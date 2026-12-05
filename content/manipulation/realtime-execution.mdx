@@ -105,11 +105,16 @@ Offloading inference helps only on a fast network: π0 takes 38.7 ms when offloa
 
 Chunks follow the demonstration motions closely, but exhibit delayed responses <Cite id="bidirectional-decoding-2024" />. Executing chunks synchronously leads to stop-and-go motions as the robot waits for new actions to be generated, motions unlike the training data <Cite id="real-time-chunking-2025" />. π0 executes 16 or 25 out of each 50 predicted actions <Cite id="pi0-2024" />; before RTC, PI employed synchronous execution for π0, π0-FAST <Cite id="pi0-fast-2025" />, and π0.5 <Cite id="pi-real-time-chunking-blog-2025" />.
 
-Switching chunks without pausing results in jerky behavior since the next chunk was generated based on an outdated observation <Cite id="real-time-chunking-2025" />. <Term id="temporal-ensembling">Temporal ensembling</Term>, introduced in ACT, averages the overlapping actions <Cite id="act-aloha-2023" />. Both variants of temporal ensembling caused the robot to trigger its protective stop when additional latencies of 100 and 200 ms were introduced <Cite id="real-time-chunking-2025" />.
+A robot requests a plan at tick 8. Each tick lasts 20 ms. If computing takes 200 ms, ten more ticks pass before the controller can use the reply at tick 18. While it waits, it can pause or use moves it has already planned. In the figure both moving trolleys execute identical commands until that reply arrives. After the reply, one switches in a single tick and the other blends over five. The waiting trolley accelerates from rest. All three finish on the same new plan.
 
-RTC does not require retraining and computes the next chunk while the current one is being executed; the actions that will be executed during the computation are kept fixed, and the remaining actions are inpainted <Cite id="real-time-chunking-2025" /> <Cite id="pi-real-time-chunking-blog-2025" /> <Cite id="lerobot-rtc-docs" />. Across six π0.5 tasks, RTC maintained throughput with added delays of up to 200 ms, and lit matches with total delays over 300 ms <Cite id="real-time-chunking-2025" />.
+ACT’s <Term id="temporal-ensembling">temporal ensembling</Term> averages overlapping predictions. Real-Time Chunking (RTC) uses a different operation. The generator keeps the old moves that must run during inference and fills in the rest of the chunk while taking account of the earlier plan. The trolleys’ linear blend illustrates a gradual switch. RTC generates the replacement commands by inpainting <Cite id="act-aloha-2023" /> <Cite id="real-time-chunking-2025" /> <Cite id="pi-real-time-chunking-blog-2025" /> <Cite id="lerobot-rtc-docs" />.
 
 <ExecutionModes className="my-6" />
+
+Black and colleagues tested six tasks on physical robots. Even at zero *added* delay, computing and delivering a plan took time. The authors measured an average of 108.76 ms on the stationary setup and 138.98 ms on the mobile one, across 50 calls each. [Timing measurements](https://arxiv.org/html/2506.07339v2#A1.T2)
+
+At each added delay they scored task throughput as the fraction of a task completed divided by the episode duration, then averaged across episodes. A robot can earn partial credit and take longer to finish. The authors report that RTC maintained throughput through 200 ms of added delay. Both averaging variants triggered protective stops at the two higher settings. [Physical evaluation, figure 6](https://arxiv.org/html/2506.07339v2#S4.F6)
+
 
 ## Later methods correct for the stale view
 
@@ -155,4 +160,4 @@ Also: GR00T N1.6 uses test-time and train-time RTC <Cite id="gr00t-n1-6-2025" />
 | One-Step Diffusion Policy | 1.5 Hz to 62 Hz action prediction <Cite id="one-step-diffusion-2024" /> |
 | Consistency Policy | An order of magnitude faster than the fastest alternative, at competitive success <Cite id="consistency-policy-2024" /> |
 | FASTER | One denoising step for the immediate reaction <Cite id="faster-flow-vla-2026" /> |
-| PD-VLA, for token VLAs | 2.52 times the execution frequency <Cite id="pd-vla-2025" /> |
+| PD-VLA, for token VLAs | 2.52 times the baseline frequency on simulated seven-degree-of-freedom arms <Cite id="pd-vla-2025" /> |

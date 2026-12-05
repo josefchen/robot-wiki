@@ -24,6 +24,8 @@
  * registry is indexed by source mounts, and every entry names the published
  * route that owns its default render.
  */
+import { describeExecution } from './execution-modes.ts';
+import { DEFAULT_LEFT_PERCENT, describeMix } from './latency-chunking.ts';
 import { MODEL_BASED_LOOP_DESCRIPTION, EVALUATION_LADDER_DESCRIPTION, WORLD_MODEL_OUTPUT_DESCRIPTION } from './world-model-figures.ts';
 import { ACT_CHUNK_DESCRIPTION } from './chunk-size.ts';
 import { EXPO_DESCRIPTION } from './expo-ft-results.ts';
@@ -139,7 +141,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/execution-modes.tsx',
     route: '/manipulation/realtime-execution/',
     quantityNames: ['velocity', 'delay'],
-    text: 'At 200 ms of inference delay the synchronous velocity trace stops for 200 ms of dead time, while the naive switch reaches a peak velocity step of 1.00 per 20 ms tick and real-time chunking reaches 0.18, both read against the illustrative 0.30 discontinuity-proxy limit; these constructed traces use arbitrary velocity units, not physical jerk or measured robot data. The five-tick linear blend is not RTC inpainting, and each trolley\'s pendulum gauge keeps its largest step on a drag pointer.',
+    text: describeExecution(200),
   },
   {
     component: 'ActionTokenization',
@@ -149,18 +151,11 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     text: 'The synthetic action sequence has 16 moments. The forward/back command starts at 0.1832 and ends at 0.1832. At moment 8, the slider on the forward/back rack sits in notch 120 for command -0.0561. The setter visits the seven racks in order to write one complete move.',
   },
   {
-    component: 'LatencyComparisonThroughput',
-    file: 'components/interactive/latency-comparison.tsx',
-    route: '/manipulation/action-chunking/',
-    quantityNames: ['throughput', 'delay'],
-    text: 'Deterministic toy, not measured throughput: at 200 ms of added delay, the normalized toy scores are 0% for temporal ensembling, marked failed, and 100% for RTC. The experiment\'s temporal-ensembling variants triggered protective stops at its +100 and +200 ms settings; where this toy collapses between them is an assumption, not a universal latency threshold. The curve between settings and its continuation beyond +200 ms are illustrative assumptions.',
-  },
-  {
     component: 'LatencyComparisonTraces',
     file: 'components/interactive/latency-comparison.tsx',
     route: '/manipulation/action-chunking/',
-    quantityNames: ['action', 'mode'],
-    text: "Across the 24-tick hand-off at 200 ms of delay the real-time chunking action stays on the committed go-left mode at 0.80 while the ensembled action leaves both valid modes, ends at 0.16 and runs into the post; the post between the two plan grooves is drawn for illustration, and the grooves are the modeled modes rather than measured actions.",
+    quantityNames: ['path', 'weight'],
+    text: describeMix(DEFAULT_LEFT_PERCENT),
   },
   {
     component: 'AdvantageScrubber',

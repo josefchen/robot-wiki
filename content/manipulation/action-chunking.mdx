@@ -113,9 +113,11 @@ Switching abruptly between chunks will cause jerky arm movements. In the origina
 
 ## Real-Time Chunking keeps the committed moves
 
-Averaging fails when consecutive chunks go opposite ways around an obstacle <Cite id="bidirectional-decoding-2024" />, or when the model is slow. In <Term id="real-time-chunking">Real-Time Chunking</Term> (RTC), [the hand-off](/manipulation/realtime-execution/) is instead framed as an inpainting problem, where actions executed during inference are frozen and the model infers the remaining actions. Using π0.5 with either 100 or 200 ms of additional latency, ensembling caused protective stops while RTC maintained throughput <Cite id="real-time-chunking-2025" /> <Cite id="pi-real-time-chunking-blog-2025" />.
+Suppose one plan passes to the left of a post and the next passes to the right. An even average can send the robot straight into the post. Try giving all the weight to either plan, then splitting it equally <Cite id="bidirectional-decoding-2024" />. The figure lets you choose the weights.
 
 <LatencyComparison className="my-6" />
+
+In a separate physical experiment, Black and colleagues added 100 or 200 ms to inference. Both temporal-ensembling variants oscillated enough to trigger the arms’ protective stop. The paper records oscillation as the cause. [Real-time chunking](/manipulation/realtime-execution/#inpainting-switches-chunks-without-pauses-or-jerks) keeps the moves that must already run while planning the rest <Cite id="real-time-chunking-2025" /> <Cite id="pi-real-time-chunking-blog-2025" />.
 
 With moving objects, background replanning helped only while planned actions never ran out <Cite id="libero-dynamic-2026" />. RTC is supported in LeRobot <Cite id="lerobot-rtc-docs" />.
 
