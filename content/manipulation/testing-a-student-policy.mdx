@@ -53,9 +53,9 @@ The released training set contains **18,249 successful teacher trajectories** ac
 
 ## What transferred to a second robot?
 
-Read across one row at a time. Each percentage counts whole attempts that reached that test’s finish condition. The original LIBERO-Spatial tasks use the same simulated arm and task family as training. RoboDojo changes the simulator, arm and task. The authors used the trained policies there without fine-tuning on the new arm <Cite id="libero-2023" /> <Cite id="robodojo-2026" /> <Cite id="neso-2026" />.
+The student has 4 billion parameters and the teacher has 27 billion. LIBERO-Spatial used the same arm and task family as training. RoboDojo changed the simulator, arm and task without further training. Each percentage counts whole-task finishes <Cite id="libero-2023" /> <Cite id="robodojo-2026" /> <Cite id="neso-2026" />.
 
-| Arm and task | Smaller student (4B) | Teacher (27B) |
+| Arm and task | 4B student | 27B teacher |
 | --- | --- | --- |
 | Simulated Franka, original LIBERO-Spatial | 71.6% | 70.6% |
 | Simulated dual-arm ARX X5, RoboDojo General Pick-up | 8.7% | 60.0% |
