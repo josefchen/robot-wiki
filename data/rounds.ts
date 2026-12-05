@@ -40,6 +40,26 @@ export const ROUNDS_AS_OF = '2026-12-04';
 /** Rounds of any status: closed, unconfirmed and talks. */
 export const ROUNDS: readonly FundingEvent[] = [
   {
+    key: 'applied-impact-robotics-2026-12-01',
+    company: 'Applied Impact Robotics',
+    status: 'closed',
+    sourceType: 'primary',
+    date: '2026-12-01',
+    datePrecision: 'day',
+    round: 'Series A',
+    amount: 5_000_000,
+    currency: 'USD',
+    valuation: 'not disclosed',
+    leadInvestors: ['Chrysalix Venture Capital'],
+    city: 'Sterling, Virginia',
+    country: 'US',
+    sector: 'construction-field',
+    whatTheyBuild: 'robots that measure steel tank-floor thickness during operation',
+    sourceUrl: 'https://www.appliedimpactrobotics.com/post/applied-impact-robotics-raises-5-million-to-tackle-one-of-oil-and-gas-inspection-s-toughest-challen',
+    sourceTitle: 'Applied Impact Robotics raises $5 million for in-service tank inspection',
+    note: 'Cottonwood Technology Fund joined as a new investor. The company said the money would help complete field trials.',
+  },
+  {
     key: 'simplexity-robotics-2026-11-23',
     company: 'Simplexity Robotics',
     status: 'closed',

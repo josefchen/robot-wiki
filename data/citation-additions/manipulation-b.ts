@@ -26,8 +26,8 @@ export const ADDITIONS: Citation[] = [
     url: 'https://huggingface.co/molinx-ai/Neso-4B/blob/76f75446e79cadde4990f2fce670cb3d394f69b4/README.md', type: 'docs',
   },
   {
-    id: 'neso-harness-2026', title: 'Neso robot-use agents and evaluation harness', authors: ['MolinX Team'], year: 2026,
-    venue: 'MolinX project repository',
+    id: 'neso-harness-2026', title: 'Neso README', authors: ['MolinX Team'], year: 2026,
+    venue: 'MolinX evaluation harness and results on GitHub',
     url: 'https://github.com/molinx-ai/Neso/blob/ed0608090fa7ba6d2c4b841a2dfc26cfa221d89e/README.md', type: 'docs',
   },
   {
