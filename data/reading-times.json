@@ -4,7 +4,7 @@
     "minutes": 7
   },
   "manipulation/action-chunking": {
-    "words": 2107,
+    "words": 2109,
     "minutes": 11
   },
   "manipulation/diffusion-policy": {
@@ -12,7 +12,7 @@
     "minutes": 5
   },
   "manipulation/vla-models": {
-    "words": 1757,
+    "words": 1862,
     "minutes": 9
   },
   "manipulation/pi-line": {
@@ -36,8 +36,8 @@
     "minutes": 15
   },
   "manipulation/realtime-execution": {
-    "words": 1552,
-    "minutes": 8
+    "words": 1704,
+    "minutes": 9
   },
   "manipulation/cross-embodiment": {
     "words": 1505,
@@ -48,7 +48,7 @@
     "minutes": 5
   },
   "manipulation/robot-learning-roadmap": {
-    "words": 852,
+    "words": 854,
     "minutes": 4
   },
   "manipulation/action-spaces": {
@@ -104,7 +104,7 @@
     "minutes": 7
   },
   "rl-sim2real/testing-a-digital-twin": {
-    "words": 2235,
+    "words": 2270,
     "minutes": 11
   },
   "rl-sim2real/choosing-robot-training-data": {
@@ -164,7 +164,7 @@
     "minutes": 10
   },
   "data-hardware/industrial-deployment": {
-    "words": 2787,
+    "words": 2773,
     "minutes": 14
   },
   "data-hardware/robot-learning-stack": {
@@ -184,7 +184,7 @@
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
-    "words": 2562,
+    "words": 2689,
     "minutes": 13
   },
   "data-hardware/robojev-success-detection": {
@@ -208,7 +208,7 @@
     "minutes": 12
   },
   "classical/grasp-planning": {
-    "words": 2011,
+    "words": 2023,
     "minutes": 10
   },
   "classical/perception": {
@@ -235,6 +235,10 @@
     "words": 1346,
     "minutes": 7
   },
+  "classical/testing-robot-navigation": {
+    "words": 1067,
+    "minutes": 5
+  },
   "frontier/reliability-gap": {
     "words": 1363,
     "minutes": 7
@@ -260,11 +264,11 @@
     "minutes": 10
   },
   "frontier/zero-shot-and-one-shot": {
-    "words": 2445,
+    "words": 2486,
     "minutes": 12
   },
   "adjacent/autonomous-vehicles": {
-    "words": 2501,
+    "words": 2576,
     "minutes": 13
   },
   "adjacent/drones": {
