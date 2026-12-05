@@ -4,8 +4,8 @@
     "minutes": 7
   },
   "manipulation/action-chunking": {
-    "words": 2087,
-    "minutes": 10
+    "words": 2107,
+    "minutes": 11
   },
   "manipulation/diffusion-policy": {
     "words": 1075,
@@ -36,8 +36,8 @@
     "minutes": 15
   },
   "manipulation/realtime-execution": {
-    "words": 1399,
-    "minutes": 7
+    "words": 1552,
+    "minutes": 8
   },
   "manipulation/cross-embodiment": {
     "words": 1505,
@@ -104,7 +104,7 @@
     "minutes": 7
   },
   "rl-sim2real/testing-a-digital-twin": {
-    "words": 2226,
+    "words": 2235,
     "minutes": 11
   },
   "rl-sim2real/choosing-robot-training-data": {
@@ -148,8 +148,8 @@
     "minutes": 11
   },
   "data-hardware/datasets": {
-    "words": 1859,
-    "minutes": 9
+    "words": 1918,
+    "minutes": 10
   },
   "data-hardware/hardware-taxonomy": {
     "words": 3606,
@@ -184,8 +184,8 @@
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
-    "words": 2373,
-    "minutes": 12
+    "words": 2562,
+    "minutes": 13
   },
   "data-hardware/robojev-success-detection": {
     "words": 921,
@@ -204,7 +204,7 @@
     "minutes": 10
   },
   "classical/state-estimation": {
-    "words": 2495,
+    "words": 2492,
     "minutes": 12
   },
   "classical/grasp-planning": {
@@ -236,8 +236,8 @@
     "minutes": 7
   },
   "frontier/reliability-gap": {
-    "words": 1233,
-    "minutes": 6
+    "words": 1363,
+    "minutes": 7
   },
   "frontier/dexterity": {
     "words": 2571,
@@ -260,7 +260,7 @@
     "minutes": 10
   },
   "frontier/zero-shot-and-one-shot": {
-    "words": 2303,
+    "words": 2445,
     "minutes": 12
   },
   "adjacent/autonomous-vehicles": {

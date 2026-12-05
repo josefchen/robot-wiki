@@ -70,7 +70,7 @@
     },
     "data-hardware/datasets": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-12-05T04:57:12Z"
+      "modified": "2026-12-05T12:15:02Z"
     },
     "data-hardware/evaluation-crisis": {
       "published": "2026-08-09T19:01:27Z",
@@ -86,7 +86,7 @@
     },
     "data-hardware/open-source-robotics": {
       "published": "2026-12-05T04:06:14Z",
-      "modified": "2026-12-05T11:04:45Z"
+      "modified": "2026-12-05T12:15:02Z"
     },
     "data-hardware/research-arms-compared": {
       "published": "2026-11-15T08:48:08Z",
@@ -126,7 +126,7 @@
     },
     "frontier/reliability-gap": {
       "published": "2026-08-12T16:33:06Z",
-      "modified": "2026-12-05T04:57:12Z"
+      "modified": "2026-12-05T12:03:46Z"
     },
     "frontier/safety-and-assurance": {
       "published": "2026-08-22T21:06:38Z",
@@ -134,11 +134,11 @@
     },
     "frontier/zero-shot-and-one-shot": {
       "published": "2026-12-04T17:36:19Z",
-      "modified": "2026-12-05T11:04:45Z"
+      "modified": "2026-12-05T12:15:02Z"
     },
     "manipulation/action-chunking": {
       "published": "2026-08-07T21:41:23Z",
-      "modified": "2026-12-05T07:51:13Z"
+      "modified": "2026-12-05T12:03:46Z"
     },
     "manipulation/action-spaces": {
       "published": "2026-09-24T19:27:51Z",
@@ -186,7 +186,7 @@
     },
     "manipulation/realtime-execution": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T01:10:36Z"
+      "modified": "2026-12-05T12:03:46Z"
     },
     "manipulation/rl-finetuning": {
       "published": "2026-08-08T21:15:16Z",
@@ -242,7 +242,7 @@
     },
     "rl-sim2real/testing-a-digital-twin": {
       "published": "2026-12-04T19:08:25Z",
-      "modified": "2026-12-05T11:04:45Z"
+      "modified": "2026-12-05T12:15:02Z"
     },
     "rl-sim2real/why-rl-locomotion": {
       "published": "2026-08-08T21:15:16Z",
@@ -283,7 +283,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-05T11:28:59Z"
+      "modified": "2026-12-05T12:22:24Z"
     },
     "/manipulation/": {
       "modified": "2026-12-05T10:06:17Z"
@@ -307,7 +307,7 @@
       "modified": "2026-12-05T10:06:17Z"
     },
     "/now/": {
-      "modified": "2026-12-05T11:04:45Z"
+      "modified": "2026-12-05T12:15:02Z"
     },
     "/market-map/": {
       "modified": "2026-12-05T06:35:36Z"
@@ -328,7 +328,7 @@
       "modified": "2026-12-05T05:20:20Z"
     },
     "/glossary/": {
-      "modified": "2026-12-05T10:06:17Z"
+      "modified": "2026-12-05T12:22:24Z"
     },
     "/robots-in-3d/": {
       "modified": "2026-12-05T04:06:14Z"
