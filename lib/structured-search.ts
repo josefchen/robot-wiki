@@ -18,7 +18,7 @@ import {
   SNIPPET_MIN_CHARS,
   trailingCellRun,
 } from './entity-cells.ts';
-import { roundsInWindow } from './rounds.ts';
+import { earlierRounds, monthUnconfirmedRounds, roundsInWindow, windowMembership } from './rounds.ts';
 import { formatShortDate } from './market-map.ts';
 import { foldGreekToAscii } from './greek-transliteration.ts';
 
@@ -231,11 +231,13 @@ export function buildStructuredIndex(): unknown {
   index.addAll(collectStructuredDocuments());
   // Only named lookups can return a financing record. Putting table cells in
   // MiniSearch would change ranking for every ordinary company or method query.
-  const fundingRows = roundsInWindow().map(row => {
+  const listed = [...roundsInWindow(), ...monthUnconfirmedRounds(), ...earlierRounds()];
+  const fundingRows = listed.map(row => {
     const date = row.datePrecision === 'day' ? formatShortDate(row.date) : row.date;
     const stage = row.round === 'not disclosed' ? '' : row.round;
     const status = {closed: 'Closed', talks: 'In talks', announced: 'Announced', unconfirmed: 'Close unconfirmed'}[row.status];
-    const details = [date, stage, status, row.sourceType === 'reported' ? 'Reported' : ''];
+    const period = { in: '', unconfirmed: 'Month overlaps the window start', out: 'Earlier round' }[windowMembership(row)];
+    const details = [date, stage, status, row.sourceType === 'reported' ? 'Reported' : '', period];
     return {
       key: row.key,
       company: row.company,

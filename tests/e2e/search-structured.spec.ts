@@ -142,13 +142,42 @@ test.describe('structured search on the static export', () => {
     const group = page.getByRole('region', {name: 'Companies, methods and datasets'});
     const result = group.getByRole('link', {name: /^O-ID funding/});
     await expect(result).toHaveCount(1);
-    await expect(result).toContainText('Pre-seed · Closed · Reported');
+    await expect(result).toContainText('Pre-seed · Closed');
+    await expect(result).not.toContainText('Reported');
     await result.focus();
     await result.press('Enter');
     const row = page.locator('#round-o-id-2026-09-24');
     await expect(row).toBeVisible();
     await expect(row).toContainText('$1.2M');
-    await expect(row.locator('[data-source-link]')).toHaveAttribute('href', /techinasia\.com\//);
+    await expect(row.locator('[data-source-link]')).toHaveAttribute('href', /techstars\.com\//);
+  });
+
+  test('a named lookup keeps an older round and identifies its period', async ({page}) => {
+    await page.goto(`${BASE}/search/?q=Hadrian%20funding`);
+    const result = page.getByRole('link', {name: /^Hadrian funding/}).filter({hasText: 'Earlier round'});
+    await result.press('Enter');
+    await expect(page.locator('tr:target')).toContainText('Hadrian');
+    await expect(page.locator('tr:target').locator('[data-source-link]')).toBeVisible();
+  });
+
+  test('all funding sources and investor deep links work with scripts disabled', async ({browser}) => {
+    const context = await browser.newContext({javaScriptEnabled: false, viewport: {width: 390, height: 844}});
+    try {
+      const page = await context.newPage();
+      await page.goto(`${BASE}/market-map/rounds/`);
+      await expect(page.locator('[data-rounds-fold-control] button:visible')).toHaveCount(0);
+      for (const id of ['rounds-folded', 'uk-europe-folded']) {
+        const sources = page.locator(`tbody#${id} a[data-source-link]`);
+        const count = await sources.count();
+        expect(count).toBeGreaterThan(0);
+        await expect(page.locator(`tbody#${id} a[data-source-link]:visible`)).toHaveCount(count);
+      }
+      const source = page.locator('#round-o-id-2026-09-24 a[data-source-link]');
+      await page.goto(`${BASE}/market-map/rounds/#round-o-id-2026-09-24`);
+      await expect(source).toBeVisible();
+      await source.focus();
+      await expect(source).toBeFocused();
+    } finally { await context.close(); }
   });
 
   test('financial questions identify the whole company being asked about', async ({page}) => {

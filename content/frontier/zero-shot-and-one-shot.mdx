@@ -5,8 +5,9 @@ domain: frontier
 slug: zero-shot-and-one-shot
 order: 7
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-05"
 citations:
+  - agentic-data-curation-2026
   - simscale-2026
   - replay-reinforce-2026
   - demoprior-2026
@@ -119,6 +120,12 @@ A convincing image of a drawer can hide a bad joint. RoboSimReady tests whether 
 A zero-shot hardware test can also use a purpose-built lab stand. [See which apple-picking trials used magnets and which used living trees](/rl-sim2real/testing-a-digital-twin/#take-the-policy-back-to-hardware).
 
 SimScale started from **one human demonstration in simulation per task**. Its largest comparison trained on 16,000 simulated trajectories per task across 160 generated assets. During evaluation the robots tried five sets of physical objects per task, with 20 attempts per set. Here zero-shot transfer describes using the trained policy on those real objects. A mug handed to the second gripper earned half credit before it reached the hook <Cite id="simscale-2026" />. [Reconstruct two mug scores](/data-hardware/scoring-task-progress/#did-the-mug-reach-the-hook) · [Physical evaluation protocol](https://arxiv.org/html/2611.41502v1#S3.SS1.p2)
+
+### What did zero real demonstrations leave to do?
+
+Zhu and colleagues built a simulated copy of each of two physical tasks, then varied the lights, objects and starting poses during training. On the real robot the policy inserted a plate on **20 of 20 attempts** and put tape in a drawer on **19 of 20**. The team supplied zero real demonstrations and did no physical fine-tuning. It had already built a simulator for each job. The researchers traced the missed drawer attempt to the tape sliding deeper into the gripper than it did in simulation <Cite id="agentic-data-curation-2026" />. [The two hardware tests](https://arxiv.org/html/2612.06252v1#S4.T4)
+
+If the next job uses another type of tape, measure how far it slides during a grasp and run the same test again. A different team started its drawer model from one image and awarded half credit for putting the tape inside. [Work out how often that drawer closed](/rl-sim2real/sim2real-transfer/#how-many-drawers-did-the-robot-close)
 
 ## Design a test that could change your mind
 

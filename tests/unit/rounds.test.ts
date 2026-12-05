@@ -26,6 +26,7 @@ import {
   canonicalInvestor,
   closedRoundsInWindow,
   countsByStatus,
+  earlierRounds,
   formatMoney,
   leadInvestorCounts,
   monthUnconfirmedRounds,
@@ -53,7 +54,7 @@ const ALL_KEYED = [
 ];
 
 const total = (rows: readonly FundingEvent[]) =>
-  rows.reduce((sum, r) => sum + (typeof r.amount === 'number' ? toUsd(r.amount, r.currency) : 0), 0);
+  rows.reduce((sum, r) => sum + (typeof r.amount === 'number' && r.currency !== null ? toUsd(r.amount, r.currency) : 0), 0);
 
 describe('rounds data', () => {
   it('parses every record against its schema', () => {
@@ -74,27 +75,31 @@ describe('rounds data', () => {
     }
   });
 
-  it('holds the first tally by kind, less the rows left out', () => {
-    // The first tally: 147 closed rounds and 4 unconfirmed, 7 listings, 14 corporate
-    // events, 11 earlier UK and Europe rows, 4 investor and 4 context rows.
-    // Left out: Tangent, Maven and the Genrobot Series A. Agreed, not
-    // closed, so announced: CMR Surgical's round, Shield's Series H and
-    // FieldAI's term sheet (unconfirmed in the first tally). Kraken's source dates it
-    // to July only, so it leaves the earlier rows for the July month-only rounds.
-    // Later additions: Cornerstone and the four financings announced on 16–18 Nov.
-    expect(ROUNDS.filter((r) => r.status === 'closed')).toHaveLength(147 - 3 - 2 + 1 + 1 + 4);
+  it('retains qualitative sizes without inventing amounts for charts and totals', () => {
+    const rows = closedRoundsInWindow().filter((row) => row.amountWording);
+    expect(rows.map((r) => r.company).sort()).toEqual(['SunRising AI (光象科技)', 'SynapX (章鱼动力)']);
+    for (const row of rows) {
+      expect(row.currency).toBe('CNY');
+      expect(amountUsd(row)).toBeNull();
+      expect(fundingEventSchema.safeParse({ ...row, currency: null }).success).toBe(false);
+      expect(fundingEventSchema.safeParse({ ...row, amount: 10 }).success).toBe(false);
+    }
+  });
+
+  it('retains the sourced records of each kind across window changes', () => {
+    expect(ROUNDS.filter((r) => r.status === 'closed')).toHaveLength(161);
     expect(ROUNDS.filter((r) => r.status === 'announced')).toHaveLength(3);
     expect(ROUNDS.filter((r) => r.status === 'unconfirmed')).toHaveLength(4 - 1);
     expect(ROUNDS.filter((r) => r.status === 'talks')).toHaveLength(9);
     expect(LISTINGS).toHaveLength(7);
-    expect(CORPORATE_EVENTS.filter((r) => r.kind === 'acquisition')).toHaveLength(10);
+    expect(CORPORATE_EVENTS.filter((r) => r.kind === 'acquisition')).toHaveLength(11);
     expect(CORPORATE_EVENTS.filter((r) => r.kind === 'blocked')).toHaveLength(1);
     expect(CORPORATE_EVENTS.filter((r) => r.kind === 'shutdown')).toHaveLength(3);
     expect(UK_EUROPE_2026_EARLIER).toHaveLength(11 - 1);
     expect(EUROPE_INVESTORS).toHaveLength(7);
     expect(MARKET_CONTEXT).toHaveLength(4);
-    expect(monthUnconfirmedRounds()).toHaveLength(12 + 1);
-    expect(monthUnconfirmedRounds().map((r) => r.key)).toContain('kraken-technology-2026-07-13');
+    expect(monthUnconfirmedRounds()).toHaveLength(9);
+    expect(earlierRounds().map((r) => r.key)).toContain('kraken-technology-2026-07-13');
   });
 
   it('keeps every key unique across all exports', () => {
@@ -127,7 +132,7 @@ describe('rounds data', () => {
 
   it('has an ECB rate for every currency the rows use', () => {
     const used = new Set<string>([
-      ...[...ROUNDS, ...LISTINGS, ...UK_EUROPE_2026_EARLIER].map((r) => r.currency),
+      ...[...ROUNDS, ...LISTINGS, ...UK_EUROPE_2026_EARLIER].flatMap((r) => r.currency ? [r.currency] : []),
       ...CORPORATE_EVENTS.flatMap((r) => (r.currency ? [r.currency] : [])),
       ...MARKET_CONTEXT.flatMap((r) => r.figures.map((f) => f.currency)),
     ]);
@@ -200,8 +205,8 @@ describe('rounds data', () => {
 
 describe('the window', () => {
   it('includes exactly 120 calendar dates, through the as-of date', () => {
-    expect(ROUNDS_AS_OF).toBe('2026-11-20');
-    expect(windowStart()).toBe('2026-07-24');
+    expect(ROUNDS_AS_OF).toBe('2026-12-04');
+    expect(windowStart()).toBe('2026-08-07');
     expect(windowStart('2026-03-01', 1)).toBe('2026-03-01');
   });
 
@@ -220,23 +225,25 @@ describe('the window', () => {
     }
   });
 
-  it('marks a month that straddles the window start as unconfirmed', () => {
-    expect(windowMembership({ date: '2026-07', datePrecision: 'month' })).toBe('unconfirmed');
-    expect(windowMembership({ date: '2026-08', datePrecision: 'month' })).toBe('in');
-    expect(windowMembership({ date: '2026-07-23', datePrecision: 'day' })).toBe('out');
-    expect(windowMembership({ date: '2026-07-24', datePrecision: 'day' })).toBe('in');
-    expect(windowMembership({ date: '2026-11-21', datePrecision: 'day' })).toBe('out');
+  it('classifies both ends of the refreshed 120-day window', () => {
+    expect(windowMembership({ date: '2026-08', datePrecision: 'month' })).toBe('unconfirmed');
+    expect(windowMembership({ date: '2026-09', datePrecision: 'month' })).toBe('in');
+    expect(windowMembership({ date: '2026-08-06', datePrecision: 'day' })).toBe('out');
+    expect(windowMembership({ date: '2026-08-07', datePrecision: 'day' })).toBe('in');
+    expect(windowMembership({ date: '2026-12-04', datePrecision: 'day' })).toBe('in');
+    expect(windowMembership({ date: '2026-12-05', datePrecision: 'day' })).toBe('out');
   });
 
-  it('keeps the July month-only rows, flagged, and counts them', () => {
-    const july = monthUnconfirmedRounds();
-    expect(july.length).toBeGreaterThan(0);
-    for (const row of july) {
+  it('keeps month-only boundary records and the archive readable outside current totals', () => {
+    const uncertain = monthUnconfirmedRounds();
+    expect(uncertain.length).toBeGreaterThan(0);
+    for (const row of uncertain) {
       expect(row.datePrecision).toBe('month');
-      expect(row.date).toBe('2026-07');
+      expect(row.date).toBe('2026-08');
     }
     const inWindow = new Set(roundsInWindow().map((r) => r.key));
-    for (const row of july) expect(inWindow.has(row.key), row.key).toBe(false);
+    for (const row of [...uncertain, ...earlierRounds()]) expect(inWindow.has(row.key), row.key).toBe(false);
+    expect(inWindow.size + uncertain.length + earlierRounds().length).toBe(ROUNDS.length + UK_EUROPE_2026_EARLIER.length);
   });
 
   it('places every earlier 2026 row before the window', () => {
@@ -293,11 +300,11 @@ describe('totals', () => {
     expect(totalsByMonth().reduce((s, m) => s + m.rounds, 0)).toBe(rounds);
     expect(totalsBySector().reduce((s, m) => s + m.rounds, 0)).toBe(rounds);
     expect(totalsByMonth().map((m) => m.month)).toEqual([
-      '2026-07',
       '2026-08',
       '2026-09',
       '2026-10',
       '2026-11',
+      '2026-12',
     ]);
   });
 
@@ -307,12 +314,12 @@ describe('totals', () => {
     expect(totalRaisedUsd({ strict: true })).toBeCloseTo(totalRaisedUsd() - total(borderline), 2);
   });
 
-  it('reconciles the USD window with the four new financings and the three USD amounts that aged out', () => {
+  it('reconciles the disclosed USD rounds against the November snapshot', () => {
     const usdOnly = closedRoundsInWindow().filter((r) => r.currency === 'USD');
-    const priorUsd = 14_661_800_000;
-    const added = 62_000_000 + 500_000_000 + 97_000_000 + 200_000_000;
-    const agedOut = 152_000_000 + 1_700_000_000 + 22_000_000;
-    expect(total(usdOnly)).toBe(priorUsd + added - agedOut);
+    const previous = 13_646_800_000;
+    const entered = 100_000_000 + 6_000_000 + 48_000_000 + 40_000_000 + 43_000_000;
+    const left = 1_918_550_000;
+    expect(total(usdOnly)).toBe(previous + entered - left);
     const byKey = new Map(closedRoundsInWindow().map((row) => [row.company, row]));
     expect(byKey.get('MegaRobo')).toMatchObject({ date: '2026-11-18', amountIsApproximate: 'nearly', leadInvestors: [] });
     expect(byKey.get('Genesis AI')?.leadInvestors).toEqual(['Premji Invest', 'Khosla Ventures', 'Eclipse']);
@@ -321,11 +328,12 @@ describe('totals', () => {
     expect(ROUNDS.find((row) => row.company === 'Emulate')?.status).toBe('talks');
   });
 
-  it('counts Moove in the full total only and the Cornerstone investment in both', () => {
+  it('counts the automated foundry in the full total only and the Cornerstone investment in both', () => {
     const full = new Set(closedRoundsInWindow().map((r) => r.key));
     const strict = new Set(closedRoundsInWindow({ strict: true }).map((r) => r.key));
-    expect(full.has('moove-2026-08-05')).toBe(true);
-    expect(strict.has('moove-2026-08-05')).toBe(false);
+    expect(full.has('rangeview-2026-12-02')).toBe(true);
+    expect(strict.has('rangeview-2026-12-02')).toBe(false);
+    expect(full.has('moove-2026-08-05')).toBe(false);
     const cornerstone = 'cornerstone-robotics-medtronic-2026-09-01';
     expect(full.has(cornerstone)).toBe(true);
     expect(strict.has(cornerstone)).toBe(true);
@@ -384,6 +392,7 @@ describe('UK and Europe', () => {
     const keys = new Set(rows.map((r) => r.key));
     for (const row of UK_EUROPE_2026_EARLIER) expect(keys.has(row.key), row.key).toBe(true);
     expect(keys.has('uforce-2026-11-12')).toBe(true);
+    expect(keys.has('sunrise-robotics-2026-12-01')).toBe(true);
     expect(keys.has('humanoid-2026-07-21')).toBe(true);
     expect(keys.has('emulate-talks-2026-09-17')).toBe(false);
   });
@@ -395,12 +404,12 @@ describe('UK and Europe', () => {
       .sort();
     expect(uk).toEqual(
       [
+        'aqura-systems',
         'bioliberty',
         'cambridge-aerospace',
         'cloudnc',
         'danu',
         'extend-robotics',
-        'kinematic-trees',
         'machenta',
         'mistt',
         'nearhuman',

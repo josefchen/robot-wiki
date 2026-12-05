@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { COMPANIES } from '@/data/companies';
 import { DATASETS } from '@/data/datasets';
 import { METHODS } from '@/data/methods';
-import { roundsInWindow } from '@/lib/rounds';
+import { earlierRounds, monthUnconfirmedRounds, roundsInWindow } from '@/lib/rounds';
 import { ROUNDS_PAGE_PATH, roundAnchor } from '@/lib/rounds-page';
 import { SNIPPET_MIN_CHARS } from '@/lib/entity-cells';
 import {
@@ -93,7 +93,7 @@ describe('named company funding records', () => {
       for (const company of COMPANIES) {
         expect(await client.search(company.name), company.name).toEqual(await before.search(company.name));
       }
-      const rows = roundsInWindow();
+      const rows = [...roundsInWindow(), ...monthUnconfirmedRounds(), ...earlierRounds()];
       for (const row of rows) {
         const matches = await client.search(row.company + ' funding');
         const sameIssuer = rows.filter(other => other.company === row.company);
@@ -128,7 +128,10 @@ describe('named company funding records', () => {
         expect(await client.search(q), q).toEqual(await before.search(q));
       }
       expect(await ids('motion')).toEqual((await before.search('motion')).map(hit => hit.id));
-      for (const q of ['funding', 'CarbonSix funding', 'How do I seed a motion planner?', 'Which companies make surgical robots?']) {
+      expect(await ids('CarbonSix funding')).toEqual(['funding:carbonsix-2026-07']);
+      expect(await ids('光象科技 funding')).toEqual(['funding:sunrising-ai-2026-11-30']);
+      expect(await ids('SynapX funding')).toEqual(['funding:synapx-2026-11-23']);
+      for (const q of ['funding', 'How do I seed a motion planner?', 'Which companies make surgical robots?']) {
         expect((await ids(q)).some(id => id.startsWith('funding:'))).toBe(false);
       }
     } finally {

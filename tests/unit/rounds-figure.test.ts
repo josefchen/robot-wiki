@@ -381,14 +381,14 @@ describe('rounds figure: words computed from the rows', () => {
     expect(words(roundsFigureHeadline())).toBeLessThanOrEqual(HEADLINE_MAX_WORDS);
     expect(words(roundsFigureCaption(facts))).toBeLessThanOrEqual(CAPTION_MAX_WORDS);
     expect(roundsFigureCaption(facts)).toContain(`${facts.inWindow} rounds`);
-    expect(roundsFigureCaption(facts)).toContain(`${facts.hollowCount} `);
+    expect(roundsFigureCaption(facts)).toContain(`${figureRounds().drawn.length} have a numeric amount`);
   });
 
   it('states the label count, the floor and the clamp in the fold', () => {
     const layout = roundsFigureLayout(LAYOUTS.phone390);
     const text = methodParagraphs(facts, layout).join(' ');
     expect(text).toContain(`${layout.labels.length} largest rounds other than ceilings are labeled`);
-    expect(text).toContain(`${facts.belowFloor.length} rounds under the ${formatUsd(FLOOR_USD)} floor`);
+    expect(text).toContain(`${facts.belowFloor.length} ${facts.belowFloor.length === 1 ? 'round' : 'rounds'} under the ${formatUsd(FLOOR_USD)} floor`);
     expect(text).toContain(`${facts.monthOnly} rounds dated only to a month`);
     if (layout.firstUnplaced) expect(text).toContain(layout.firstUnplaced.label);
     expect(text).toContain(`${facts.reported} of them`);

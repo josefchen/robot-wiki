@@ -65,7 +65,7 @@ describe('headline totals', () => {
     const facts = headlineFacts();
     const text = headlineText(facts);
     expect(text.strict).toBe(
-      `raised in ${facts.closedStrict} closed rounds from 24 July 2026 to 20 November 2026`,
+      `raised in ${facts.closedStrict} closed rounds from 7 August 2026 to 4 December 2026`,
     );
     expect(text.full).toBe(`with the ${facts.borderline} closed rounds marked borderline robotics`);
     expect(text.reported).toContain(`${facts.reported} of the ${facts.closed} closed rounds`);
@@ -83,7 +83,7 @@ describe('top of the page', () => {
   it('leaves the lead open for the header to close on the date, and states the window from the module', () => {
     const lead = roundsLeadSentence();
     expect(lead).toBe(
-      `Robotics funding rounds, listings, acquisitions and shutdowns in the last ${ROUNDS_WINDOW_DAYS} days, each sourced`,
+      `Robotics funding over ${ROUNDS_WINDOW_DAYS} days, alongside selected listings, acquisitions and shutdowns`,
     );
     expect(lead).not.toMatch(/[.,;:!?]\s*$/);
     expect(lead).not.toMatch(/\d{4}/);
@@ -126,8 +126,8 @@ describe('month row', () => {
 
   it('marks only the months the window cuts', () => {
     const cells = monthCells();
-    expect(cells[0]).toMatchObject({ name: 'July 2026', span: 'from 24 July' });
-    expect(cells.at(-1)).toMatchObject({ name: 'November 2026', span: 'to 20 November' });
+    expect(cells[0]).toMatchObject({ name: 'August 2026', span: 'from 7 August' });
+    expect(cells.at(-1)).toMatchObject({ name: 'December 2026', span: 'to 4 December' });
     expect(cells.slice(1, -1).every((c) => c.span === null)).toBe(true);
   });
 });
@@ -172,6 +172,9 @@ describe('cell text', () => {
     expect(amountText({ ...base, amount: 27_000_000, amountIsFloor: true })).toEqual({ own: 'over $27M', usd: null });
     expect(amountText({ ...base, amount: 'not disclosed' })).toEqual({ own: 'not disclosed', usd: null });
     expect(amountText({ currency: 'EUR', amount: 'n/a' })).toEqual({ own: 'n/a', usd: null });
+    for (const event of ROUNDS.filter((row) => row.amountWording)) {
+      expect(amountText(event)).toEqual({ own: 'Several hundred million yuan', usd: null });
+    }
     const eur = amountText({ currency: 'EUR', amount: 100_000_000, amountIsApproximate: true });
     expect(eur.own).toBe('about EUR 100M');
     expect(eur.usd).toBe(`about $${Math.round(100 * EUR_REFERENCE_RATES.USD)}M`);

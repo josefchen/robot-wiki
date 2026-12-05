@@ -60,7 +60,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Robotics Funding Rounds of the Last 120 Days',
     headTerm: 'robotics funding rounds',
     description:
-      'Robotics funding rounds of the last 120 days, with listings, acquisitions and shutdowns: amounts, lead investors and a source for every row.',
+      'Browse 120 days of robotics funding rounds by amount, lead investor and source, plus selected listings, acquisitions and shutdowns from the year.',
     queries: [],
   },
   '/playground/': {

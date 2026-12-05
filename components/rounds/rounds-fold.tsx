@@ -1,11 +1,12 @@
 'use client';
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useHydrated } from '@/components/ui/use-hydrated';
 
 /**
  * The fold in a rounds table: a control row after the rows shown, then the
- * rest of the rows in their own body, hidden until opened. Every row is in
- * the server HTML. The control sits before the folded rows, so the next Tab
+ * rest of the rows in their own body. All rows are readable before the fold
+ * becomes interactive. The control sits before the folded rows, so the next Tab
  * after opening lands in the first of them. A link or hash to a folded row
  * opens the fold and scrolls the row into view.
  */
@@ -25,22 +26,29 @@ export function RoundsFold({
   /** The folded rows. */
   children: ReactNode;
 }) {
+  const hydrated = useHydrated();
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState<string | null>(null);
   const body = useRef<HTMLTableSectionElement>(null);
 
   const reveal = useCallback((hash: string) => {
-    const target = decodeURIComponent(hash.replace(/^#/, ''));
+    let target = hash.replace(/^#/, '');
     if (!target) return false;
+    try {
+      target = decodeURIComponent(target);
+    } catch {
+      return false;
+    }
     const row = document.getElementById(target);
-    if (!row || !body.current?.hidden || !body.current.contains(row)) return false;
+    if (!row || !body.current?.contains(row)) return false;
     setOpen(true);
     setPending(target);
     return true;
   }, []);
 
   useEffect(() => {
-    // A hash present on load can name a folded row.
+    // A reader may already have focused a source in the server-rendered table.
+    if (body.current?.contains(document.activeElement)) setOpen(true);
     reveal(window.location.hash);
     const onHash = () => reveal(window.location.hash);
     // A second click on the same link after the fold was closed fires no hashchange.
@@ -79,7 +87,7 @@ export function RoundsFold({
 
   return (
     <>
-      <tbody data-rounds-fold-control="">
+      <tbody data-rounds-fold-control="" hidden={!hydrated}>
         <tr>
           <td colSpan={columns}>
             {/* Pinned at the cell's own inset, so a frame scrolled sideways does not clip the focus ring. */}
@@ -102,7 +110,7 @@ export function RoundsFold({
           </td>
         </tr>
       </tbody>
-      <tbody ref={body} id={id} data-rounds-folded="" hidden={!open}>
+      <tbody ref={body} id={id} data-rounds-folded="" hidden={hydrated && !open}>
         {children}
       </tbody>
     </>

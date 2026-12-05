@@ -7,6 +7,38 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'proxy2policy-2026',
+    title: 'Proxy2Policy: From a Single Image to Robot Policies via a Proxy Scene',
+    authors: ['Aoxiang Gu', 'Wenlong Dong', 'Chao Tang', 'Dehao Huang', 'Guangcheng Chen', 'Zhitian Chen', 'Yanci Wen', 'Bolin Zou', 'Hong Zhang'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.00289',
+    url: 'https://arxiv.org/abs/2612.00289', type: 'paper',
+  },
+  {
+    id: 'agentic-data-curation-2026',
+    title: 'Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates',
+    authors: ['Xinyue Zhu', 'Shuangyu Xie', 'Kaiyuan Chen', 'Uksang Yoo', 'Yuke Zhu', 'Linxi Fan', 'Spencer Huang', 'Ken Goldberg'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.06252',
+    url: 'https://arxiv.org/abs/2612.06252', type: 'paper',
+  },
+  {
+    id: 'oid-modular-repair-2026',
+    title: 'O-ID Raises $1.2M To Build Fully Modular Humanoid Robots as Industries Brace for a Shortage of Millions of Workers',
+    authors: ['Techstars'], year: 2026, venue: 'Techstars',
+    url: 'https://www.techstars.com/blog/startup-spotlight/o-id-raises-1-2m-to-build-fully-modular-humanoid-robots-as-industries-brace-for-a-shortage-of-millions-of-workers', type: 'blog',
+  },
+  {
+    id: 'oid-factory-trial-plan-2026',
+    title: '現場で数分、モジュール交換で直せるヒューマノイドを開発するO-ID、プレシードラウンドで120万ドル（約2億円）を調達',
+    authors: ['O-ID'], year: 2026, venue: 'O-ID company release, PR Times',
+    url: 'https://prtimes.jp/main/html/rd/p/000000001.000194720.html', type: 'press',
+  },
+  {
+    id: 'rivian-third-dimension-2026',
+    title: 'Rivian Acquires Third Dimension AI, Inc. to Accelerate Advanced Scene Simulation for Autonomous Driving Technology Development',
+    authors: ['Rivian'], year: 2026, venue: 'Rivian company release, Business Wire via Nasdaq',
+    url: 'https://www.nasdaq.com/press-release/rivian-acquires-third-dimension-ai-inc-accelerate-advanced-scene-simulation', type: 'press',
+  },
+  {
     id: 'bleckmann-carousel-pilot-2026',
     title: 'Bleckmann continues to pioneer in the field of automation with its ‘robot arm’',
     authors: ['Bleckmann'], year: 2026, venue: 'Bleckmann',

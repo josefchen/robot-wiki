@@ -5,8 +5,10 @@ domain: rl-sim2real
 slug: sim2real-transfer
 order: 4
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-05"
 citations:
+  - proxy2policy-2026
+  - rivian-third-dimension-2026
   - apple-picking-twin-2026
   - twinscaler-2026
   - robosimready-2026
@@ -169,6 +171,20 @@ An apple-picking rig gives two ways to check the same replay. The fitted simulat
 TwinScaler fitted the physical behavior using recorded actions. With the models and controllers fixed, it successfully replayed 75 of 80 additional demonstrations in simulation. The return trip to hardware was a separate experiment. Policies trained with 300 synthetic trajectories per task achieved 77.19% mean physical success across eight tasks and four conditions. [How to count the real demonstrations behind this result](/frontier/zero-shot-and-one-shot/#count-the-work-that-went-into-the-simulator) <Cite id="twinscaler-2026" />.
 
 Flexion's December 3 release illustrates a third quantity. It reports about 300 robot-years of simulated practice per day for its FUSE training system. That figure counts parallel simulation time. To estimate how often a skill will work on a particular physical arm, a reader also needs the task, the test conditions and the number of hardware attempts <Cite id="flexion-fuse-2026" />.
+
+### How many drawers did the robot close?
+
+Proxy2Policy started with one calibrated colour and depth image of each workspace. From that still it built a simplified scene for planning motions and generated wrist-camera views for those motions. It produced **100 training demonstrations per task**. The physical test used an AgileX Piper arm with a policy trained on those demonstrations <Cite id="proxy2policy-2026" />.
+
+In 20 attempts the arm put the tape inside the drawer 14 times. It also closed the drawer on 10 of those attempts. Placement earned half a point and closure earned the other half. The score was **12 points out of 20**. If your job requires a closed drawer, the result was **10 completed jobs out of 20**. The paper's 73.8% average across four tasks includes that partial credit. [Hardware results and drawer stages](https://arxiv.org/html/2612.00289v1#A3.T5)
+
+The input photograph showed where the objects started. A one-shot demonstration video can also show what a person did with them. [Count the examples a different robot saw](/frontier/zero-shot-and-one-shot/#one-video-three-held-out-tasks)
+
+### How many road approaches did the cameras record?
+
+In October 2026 Rivian acquired Third Dimension AI, whose software reconstructs real driving scenes and lets engineers vary them in simulation. The announcement describes the tool and leaves its prediction error on held-out drives unreported <Cite id="rivian-third-dimension-2026" />.
+
+Suppose a camera records one approach to a junction. An engineer renders it again with three different shadows. The four views still represent **one recorded approach**. To test the reconstruction, reserve a separate drive through the junction. Compare the image position of the same lane marking at matched camera poses. If the marking shifts between the simulated and recorded images, there is a geometry or camera error to investigate before using the different lighting conditions to evaluate a driving policy. [Acquisition record](/market-map/rounds/#event-rivian-third-dimension-2026-10-22)
 
 <span id="the-levers-nobody-demos" />
 ## Data mix and hardware also decide transfer
