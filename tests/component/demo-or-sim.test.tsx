@@ -16,12 +16,12 @@ const Wrapper = ({ children }: { children: ReactNode }) => (
 const renderFigure = () => render(<DemoOrSim />, { wrapper: Wrapper });
 
 describe('DemoOrSim', () => {
-  it('leads with the kicker, the takeaway headline and a one-sentence caption', () => {
+  it('leads with the kicker, the contact question and a one-sentence caption', () => {
     const { container } = renderFigure();
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Two training recipes');
-    expect(container.querySelector('[data-figure-title]')).toHaveTextContent("Simulated contact errors transfer; demonstrations need no contact model");
+    expect(container.querySelector('[data-figure-title]')).toHaveTextContent("Where does contact enter training?");
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      "A simulator passes its contact mistakes on to the robot it trains, while copying real demonstrations needs no contact model.",
+      "In the simulation view, the dashed arrow traces a possible contact error from training to the physical robot.",
     );
   });
 
@@ -53,7 +53,7 @@ describe('DemoOrSim', () => {
     renderFigure();
     const stage = screen.getByRole('img', { name: /Three steps from training to the real robot/ });
     expect(document.getElementById(stage.getAttribute('aria-describedby') ?? '')).toHaveTextContent(
-      'learns against an approximate contact model whose errors reach the real robot',
+      'Its policy relied on the simulated contact model',
     );
     const links = [...screen.getByTestId('recipe-source').querySelectorAll('a')].map((a) => a.getAttribute('href'));
     expect(links).toEqual(records.map((r) => r.url));
