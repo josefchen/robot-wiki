@@ -321,7 +321,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'testing-a-student-policy',
     'Can a Smaller Robot Policy Replace Its Teacher?',
-    'Compare two policies on a familiar arm, a new simulator and physical bowls.',
+    'Which policy stacked bowls on hardware?',
   ],
   [
     'rl-sim2real',

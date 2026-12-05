@@ -186,7 +186,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Testing Policy Distillation in Robotics',
     headTerm: 'policy distillation in robotics',
     description:
-      'Compare a smaller robot policy with its teacher on two simulators and a physical arm. Learn which measurements support replacing the teacher on hardware.',
+      'Test policy distillation in robotics by comparing a student and its teacher on two simulators, then checking which policy stacked bowls on a physical arm.',
     queries: ['policy distillation in robotics', 'can a student robot policy replace its teacher', 'Neso robot policy'],
   },
   '/manipulation/instruction-following/': {
