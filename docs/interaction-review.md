@@ -219,6 +219,7 @@ The seventh article added to the editorial branch compares measurements from two
 23. Resume at 02:43 UTC on 5 December. Check the administrator or court after the 11 December bid deadline and look for a customer account of continued Mirokaï service. Seek matched kitchen trials on a physical arm, or a cup experiment where an actual table is perturbed after calibrating the twin. Give first-time readers the two opposite pushes and ask what could still be wrong when the distance reads 0.375. [Sources and tests](reviews/2026-12-05-few-shot-evidence.md)
 24. Resume the news search at 03:18 UTC on 5 December. Check for a smaller Neso checkpoint tested on physical bowls, a different source recording or training seed for DemoFlow, physical fall counts at the two SplatSlopes sites, and a customer acceptance record for Applied Impact Robotics. Capture the first convincing counterexample, or record which exact evidence is still missing. [Current source record](reviews/2026-12-05-student-transfer.md)
 
+25. Resume discovery at 05:22 UTC on 5 December. Compare the six citation lists in Calibration with their other teaching passages, then examine the overlap between the digital-twin lessons. Check the next dated release against the hardware, model and conditions already covered. The workstation runs the whole-corpus review on Mondays at 07:15 UTC. [Corpus decisions and verification](reviews/2026-12-05-corpus-review.md)
 
 ## Standing goal
 
