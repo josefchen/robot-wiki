@@ -7,6 +7,7 @@ order: 7
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - wand3d-2026
   - agentic-data-curation-2026
   - simscale-2026
   - replay-reinforce-2026
@@ -108,6 +109,12 @@ The Action Field Policy learned on an xArm7. The researchers then ran it on a Do
 On ring placement the source arm succeeded in 37 of 50 attempts and the target arm in 31 of 50. A reader sees **84%** if the denominator is the source arm’s 37 successes and **62%** if it is the target arm’s 50 attempts. Both numbers describe the same transfer. For someone planning to place rings with the new arm, 31 of 50 is the observed finish count. [Hardware results, table III](https://arxiv.org/html/2612.01430v1#S4.T3) <Cite id="action-field-policy-2026" />.
 
 Prior experience can cover objects, language, places or robot bodies. RT-1 reports tests on new tasks after collecting robot demonstrations. RT-2 transfers concepts from web training into robot control. π0 combines in-house and public robot data, and π0.5 tests a mobile manipulator in unfamiliar homes. These are different things to hold out <Cite id="rt1-2022" /> <Cite id="rt2-2023" /> <Cite id="pi0-2024" /> <Cite id="pi05-2025" />. Open X-Embodiment pools experience across robots. DROID and BridgeData V2 document where and how their demonstrations were collected. Check the training sources before calling a camera setup, object or room new <Cite id="open-x-embodiment-2023" /> <Cite id="droid-2024" /> <Cite id="bridgedata-v2-2023" />.
+
+### What did the robot see after the camera moved?
+
+The task is still to press the same button, but the overhead camera now looks across the arm from the side. Wand3D kept the policy weights fixed and supplied no task demonstrations from the new view. It did collect **50 frames** of the arm moving once at each camera placement. Joint readings told it where three points on the arm were in space. Matching them to the image located the camera. The policy could then look up the same spot on the table in both the wrist and external images <Cite id="wand3d-2026" />.
+
+The authors ran five RLBench tasks with **40 unseen simulated camera placements**, 25 attempts per task and placement. On the 20 placements outside the training range, the arm pressed the button in **500 of 500** attempts and picked up the block in **253 of 500**. The five-task average there was 72.5%. The sweep taught the system where the camera sat. The pickup trials tested whether the hand could finish the job from that view. A physical camera move is a further test. [Camera groups and task results, table 2](https://arxiv.org/html/2612.04817v1#S6.T2) · [Try two wrist movements at the same pose count](/classical/calibration/#compare-wrist-movements)
 
 ## Count the work that went into the simulator
 

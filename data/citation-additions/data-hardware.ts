@@ -7,6 +7,12 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'rapyuta-kokubu-picking-2026',
+    title: 'Kokubu Hokkaido Doubles Picking Productivity With Rapyuta PA-AMR',
+    authors: ['Rapyuta Robotics'], year: 2026, venue: 'Customer interview, Sapporo Logistics Center',
+    url: 'https://www.rapyuta-robotics.com/use-cases/kokuba-productivity-with-rapyuta-pa-amr/', type: 'blog',
+  },
+  {
     id: 'proxy2policy-2026',
     title: 'Proxy2Policy: From a Single Image to Robot Policies via a Proxy Scene',
     authors: ['Aoxiang Gu', 'Wenlong Dong', 'Chao Tang', 'Dehao Huang', 'Guangcheng Chen', 'Zhitian Chen', 'Yanci Wen', 'Bolin Zou', 'Hong Zhang'],

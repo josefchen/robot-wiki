@@ -7,6 +7,19 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'mems-hec-2026',
+    title: 'Skip the Calibration Dance: Targetless Multi-Eye Hand-Eye Calibration from Routine Robot Motion',
+    authors: ['Baoshan Song', 'Yuxuan Zhou', 'Kiran Singh', 'Li-Ta Hsu', 'Matthew Giamou'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.06050',
+    url: 'https://arxiv.org/abs/2612.06050', type: 'paper',
+  },
+  {
+    id: 'zivid-hand-eye-verification',
+    title: 'How to Verify Hand-Eye Calibration',
+    authors: ['Zivid'], year: 2026, venue: 'Zivid Knowledge Base, version 2.17',
+    url: 'https://support.zivid.com/en/v2.17/academy/applications/hand-eye/hand-eye-calibration-verification.html', type: 'docs',
+  },
+  {
     id: 'curiosity-mardi-twilight-2026',
     title: 'Sols 5091-5096: The Little Camera That Could',
     authors: ['Michelle Minitti'], year: 2026, venue: 'NASA Science, Mars Science Laboratory mission update',

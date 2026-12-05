@@ -6,7 +6,9 @@ import { ChartDescription } from '@/components/ui/chart-description';
 import {
   INSTRUMENT_SLIDER_CLASS,
   InstrumentFigure,
+  PresetGroup,
   SliderRow,
+  type Preset,
 } from '@/components/ui/instrument';
 import { AnatomyStage } from '@/components/iso/anatomy-stage';
 import { ReadoutText } from '@/components/iso/readout-text';
@@ -16,6 +18,7 @@ import { LiveSolid, writeSolid } from '@/components/iso/live-solid';
 import {
   HEIGHT,
   IRIS_OPEN_GAP,
+  MAX_POSES,
   PARTS,
   WIDTH,
   armDrawing,
@@ -23,50 +26,22 @@ import {
   lookBetween,
   pegsFor,
   poseDirection,
+  wristSamples,
   type ArmDrawing,
   type Part,
+  type WristTurns,
 } from '@/components/iso/figures/hand-eye-bench';
 
-/**
- * HandEyePoses: how many poses a hand-eye calibration needs, drawn as a
- * calibration bench (components/iso/figures/hand-eye-bench.ts). An arm
- * with a camera on its wrist shows a checkerboard on the bench to the
- * camera from one pose after another, and each pose taken drops a peg into
- * the pose rack along the front. With one or two poses the camera's place
- * on the wrist cannot be solved, because OpenCV needs at least two motions
- * about non-parallel axes, so three poses: the rack's groove after its
- * third hole. From three on, an iris of blades round the camera's neck
- * closes on it, showing how uncertain its estimated place still is, and it
- * barely closes further after about 12 to 15 poses (the rack's sunken
- * strip), where MoveIt reports the calibration typically plateaus.
- *
- * The iris's opening is illustrative: its gap round the camera's neck
- * shrinks with the square root of the number of motions beyond the
- * minimum, the usual least-squares behaviour. The minimum and the plateau
- * are the two cited numbers.
- *
- * The slider sets the pose count: the arm swings to that pose, a peg drops
- * into the rack and the iris closes, quickly at first and then barely.
- * Reduced motion jumps to each pose.
- */
+/** Compare the information in two pose sequences at the same sample count. */
 
 /** OpenCV calibrateHandEye: two motions with non-parallel axes, so three poses. */
 export const MIN_POSES = 3;
-export const MAX_POSES = 20;
 export const DEFAULT_POSES = 3;
 
-/** How many times tighter the estimate is than with the minimum three poses. */
-export const tighterThanMinimum = (poses: number) => (poses < MIN_POSES ? 0 : Math.sqrt(poses - MIN_POSES + 1));
-
-/** The iris's gap round the camera's neck, in drawing units: wide open below the minimum, then the illustrative shrink. */
-export const irisGap = (poses: number) => (poses < MIN_POSES ? IRIS_OPEN_GAP : 3.6 / tighterThanMinimum(poses));
-
-/** What the stage says under the drawing, by how far the count has come. */
-export function hintFor(poses: number): string {
-  if (poses < MIN_POSES) return 'Too few poses: it needs turns about two different axes';
-  if (poses < 12) return 'More poses close the iris; 1.0 is its size at three poses';
-  return 'Past about 12 poses the iris barely closes further';
-}
+const TURNS: readonly Preset<WristTurns>[] = [
+  { id: 'one-axis', label: 'Turn about one axis' },
+  { id: 'varied', label: 'Turn and tilt' },
+];
 
 /** Seconds the arm takes to swing from one pose to the next. */
 const SWING_SECONDS = 0.55;
@@ -126,23 +101,12 @@ function writePieces(elements: Array<SVGGElement | SVGPathElement | null>, drawi
   });
 }
 
-function readout(poses: number): string {
-  if (poses < MIN_POSES) return `${poses} ${poses === 1 ? 'pose' : 'poses'}: too few to solve`;
-  if (poses === MIN_POSES) return '3 poses about different axes can locate the wrist camera; relative uncertainty 1.0';
-  return `${poses} poses: ${tighterThanMinimum(poses).toFixed(1)} times tighter than with 3`;
+function readout(poses: number, turns: WristTurns): string {
+  if (poses === 1) return '1 pose gives no motion to compare.';
+  if (poses === 2) return '2 poses give only one turn.';
+  if (turns === 'one-axis') return `${poses} poses leave the offset along the turn axis unknown.`;
+  return `${poses} poses give two turn axes. The camera mount can be located.`;
 }
-
-function describe(poses: number): string {
-  if (poses < MIN_POSES) {
-    return `With ${poses} ${poses === 1 ? 'pose' : 'poses'} the camera's place on the wrist cannot be solved: OpenCV needs at least 2 motions about non-parallel axes, so 3 poses, and MoveIt reports the result plateaus after about 12 or 15 samples.`;
-  }
-  if (poses === MIN_POSES) {
-    return `With 3 poses giving two turns about non-parallel axes, the camera's place on the wrist can be solved; the illustrative uncertainty ring then tightens with more poses, and MoveIt reports the calibration typically plateaus after about 12 or 15 samples.`;
-  }
-  return `With ${poses} poses the illustrative uncertainty ring around the wrist camera is ${tighterThanMinimum(poses).toFixed(1)} times tighter than at the minimum of 3 poses OpenCV requires; MoveIt reports the calibration typically plateaus after about 12 or 15 samples.`;
-}
-
-const SAMPLE_POSES = [3, 6, 12, 15, 20] as const;
 
 export function HandEyePoses({ className }: { className?: string }) {
   const uid = useId();
@@ -152,20 +116,22 @@ export function HandEyePoses({ className }: { className?: string }) {
   const minimumSource = citationFor('opencv-hand-eye-docs-2026');
   const plateauSource = citationFor('moveit-hand-eye-tutorial-2026');
   const [poses, setPoses] = useState(DEFAULT_POSES);
-  const solvable = poses >= MIN_POSES;
+  const [turns, setTurns] = useState<WristTurns>('varied');
+  const solvable = poses >= MIN_POSES && turns === 'varied';
+  const gap = solvable ? 0 : IRIS_OPEN_GAP;
+  const result = readout(poses, turns);
 
   // The arm swings to the chosen pose along the great circle round the board (so the camera keeps looking at
   // its centre) and the iris eases to its gap. The first render draws the pose itself, so it hydrates as is.
   const pieces = useRef<Array<SVGGElement | SVGPathElement | null>>([]);
-  const shown = useRef<{ look: ReturnType<typeof poseDirection>; gap: number } | null>(null);
-  const rest = armDrawing(armFor(poseDirection(poses - 1)), irisGap(poses));
+  const shown = useRef<{ look: ReturnType<typeof poseDirection>; gap: number; turns: WristTurns } | null>(null);
+  const rest = armDrawing(armFor(poseDirection(poses - 1, turns)), gap);
   // A layout effect, so the arm is redrawn where it was before the browser paints the new count's props.
   useLayoutEffect(() => {
-    const target = poseDirection(poses - 1);
-    const gap = irisGap(poses);
-    const from = shown.current ?? { look: target, gap };
-    if (!shown.current || asksForStillness()) {
-      shown.current = { look: target, gap };
+    const target = poseDirection(poses - 1, turns);
+    const from = shown.current;
+    if (!from || from.turns !== turns || asksForStillness()) {
+      shown.current = { look: target, gap, turns };
       writePieces(pieces.current, armDrawing(armFor(target), gap));
       return;
     }
@@ -174,17 +140,17 @@ export function HandEyePoses({ className }: { className?: string }) {
     let start = 0;
     const tick = (now: number) => {
       if (!start) start = now;
-      const t = Math.min(1, (now - start) / 1000 / SWING_SECONDS);
+      const t = asksForStillness() ? 1 : Math.min(1, (now - start) / 1000 / SWING_SECONDS);
       const s = t * t * (3 - 2 * t);
-      const look = lookBetween(from.look, target, s);
+      const look = lookBetween(from.look, target, s, turns);
       const g = from.gap + (gap - from.gap) * s;
-      shown.current = { look, gap: g };
+      shown.current = { look, gap: g, turns };
       writePieces(pieces.current, armDrawing(armFor(look), g));
       if (t < 1) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [poses]);
+  }, [poses, turns, gap]);
 
   return (
     <InstrumentFigure
@@ -193,32 +159,34 @@ export function HandEyePoses({ className }: { className?: string }) {
       kicker="Hand-eye calibration"
       heading="Different wrist rotations reveal where the camera sits"
       controls={
-        <SliderRow
-          htmlFor={sliderId}
-          label="Camera poses"
-          value={<span data-testid="hand-eye-count">{poses} of {MAX_POSES}</span>}
-        >
-          <input
-            id={sliderId}
-            type="range"
-            data-brand-control-id="control:input"
-            min={1}
-            max={MAX_POSES}
-            step={1}
-            value={poses}
-            onChange={(e) => setPoses(Number(e.target.value))}
-            aria-label={`Camera poses, currently ${poses}`}
-            aria-valuetext={readout(poses)}
-            className={INSTRUMENT_SLIDER_CLASS}
-          />
-        </SliderRow>
+        <>
+          <PresetGroup label="Wrist movement" presets={TURNS} value={turns} onChange={setTurns} />
+          <SliderRow
+            htmlFor={sliderId}
+            label="Camera poses"
+            value={<span data-testid="hand-eye-count">{poses} of {MAX_POSES}</span>}
+          >
+            <input
+              id={sliderId}
+              type="range"
+              data-brand-control-id="control:input"
+              min={1}
+              max={MAX_POSES}
+              step={1}
+              value={poses}
+              onChange={(e) => setPoses(Number(e.target.value))}
+              aria-valuetext={result}
+              className={INSTRUMENT_SLIDER_CLASS}
+            />
+          </SliderRow>
+        </>
       }
       stage={
         <AnatomyStage
           viewWidth={480}
-          hint={hintFor(poses)}
-          readout={<span data-testid="hand-eye-readout"><ReadoutText>{readout(poses)}</ReadoutText></span>}
-          status="Illustrative iris; pose counts cited"
+          hint="Dots mark sampled wrist positions. Pegs count them."
+          readout={<span data-testid="hand-eye-readout"><ReadoutText>{result}</ReadoutText></span>}
+          status={solvable ? 'Closed ring · enough independent turns' : 'Open ring · more independent turns needed'}
           data-testid="hand-eye-bench"
           data-poses={poses}
         >
@@ -228,7 +196,7 @@ export function HandEyePoses({ className }: { className?: string }) {
               viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
               role="img"
               focusable="false"
-              aria-label={`A robot arm shows a checkerboard on the bench to its wrist camera from ${poses} ${poses === 1 ? 'pose' : 'poses'}, one peg in the rack for each. ${solvable ? 'An iris around the camera closes on it as the doubt about where it sits on the wrist shrinks.' : 'Too few poses to solve where the camera sits: its iris stays wide open.'}`}
+              aria-label={`A wrist camera faces a checkerboard on the bench. ${result} The ring is ${solvable ? 'closed' : 'open'}.`}
               aria-describedby={descriptionId}
               data-testid="hand-eye-stage"
             >
@@ -246,10 +214,13 @@ export function HandEyePoses({ className }: { className?: string }) {
                   );
                 }
                 return (
-                  <g key="arm" data-testid="hand-eye-ring" data-open={solvable ? undefined : ''} data-gap={irisGap(poses).toFixed(3)}>
-                    {rest.pieces.map((piece, k) => (
-                      <PieceView key={k} piece={piece} register={(el) => void (pieces.current[k] = el)} />
-                    ))}
+                  <g key="arm">
+                    <Dots points={wristSamples(poses, turns)} size={2.6} tone="hi" />
+                    <g data-testid="hand-eye-ring" data-open={solvable ? undefined : ''} data-gap={gap.toFixed(3)}>
+                      {rest.pieces.map((piece, k) => (
+                        <PieceView key={k} piece={piece} register={(el) => void (pieces.current[k] = el)} />
+                      ))}
+                    </g>
                   </g>
                 );
               })}
@@ -257,27 +228,28 @@ export function HandEyePoses({ className }: { className?: string }) {
           </Stage>
         </AnatomyStage>
       }
-      caption="Locating the camera takes at least three poses with turns about different axes because repeating one turn leaves part of its placement unknown."
+      caption="Set the count to 20 and switch wrist movements to see which sequence locates the camera."
       method={
         <>
           <div>
-            OpenCV needs at least three poses about non-parallel axes, and MoveIt reports the fit levels off
-            after about 12 or 15. The iris is illustrative, shrinking with the square root of motions past the minimum.
+            The board stays fixed and its square size is known. OpenCV needs at least two turns about
+            non-parallel axes. In the level sweep, moving the camera mount along the turn axis would
+            produce the same relative motions. Tilting the wrist breaks that ambiguity. MoveIt typically
+            sees the fit level off around 12 to 15 varied poses. Check accuracy on a separate target.
           </div>
           <ChartDescription
             id={descriptionId}
             form="table"
             open
-            summary="Poses and how much tighter the estimate gets"
-            description={describe(poses)}
-            rowHeader="poses"
-            columns={[{ header: 'times tighter than with 3 (illustrative)', numeric: true }]}
-            rows={[...new Set([...SAMPLE_POSES, poses])]
-              .sort((a, b) => a - b)
-              .map((n) => ({
-                label: String(n),
-                values: [n < MIN_POSES ? 'not solvable' : tighterThanMinimum(n).toFixed(1)],
-              }))}
+            summary="Which poses locate the camera?"
+            description="The ring closes when the recorded turns determine the mount in ideal geometry. Measuring the remaining error requires an independent check."
+            rowHeader="Poses"
+            columns={[{ header: 'One axis' }, { header: 'Turn and tilt' }]}
+            rows={[
+              { label: '1', values: ['No motion', 'No motion'] },
+              { label: '2', values: ['One turn', 'One turn'] },
+              { label: '3 to 20', values: ['Offset along axis unknown', 'Mount can be located'] },
+            ]}
           />
         </>
       }

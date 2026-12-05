@@ -20,9 +20,10 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-05', domain: 'classical', slug: 'calibration', note: 'Tests which wrist turns reveal the camera mount.' },
   { date: '2026-12-05', domain: 'classical', slug: 'lighting-and-robot-vision', note: 'Shows why Curiosity photographed the ground at twilight.' },
-  { date: '2026-12-05', domain: 'frontier', slug: 'zero-shot-and-one-shot', note: 'Traces a failed tape grasp back to simulated contact.' },
-  { date: '2026-12-05', domain: 'data-hardware', slug: 'industrial-deployment', note: 'Times a module swap and the return to production.' },
+  { date: '2026-12-05', domain: 'frontier', slug: 'zero-shot-and-one-shot', note: 'Counts camera observations and follows a failed tape grasp.' },
+  { date: '2026-12-05', domain: 'data-hardware', slug: 'industrial-deployment', note: 'Counts lines per worker-hour and times a module swap.' },
   { date: '2026-12-05', domain: 'rl-sim2real', slug: 'sim2real-transfer', note: 'Counts drawer closures and the drives behind simulated views.' },
   { date: '2026-12-04', domain: 'classical', slug: 'lighting-and-robot-vision', note: 'Compares what two cameras saw when the room dimmed.' },
   { date: '2026-12-04', domain: 'manipulation', slug: 'rl-finetuning', note: 'Works out what a failed doll pickup can teach.' },

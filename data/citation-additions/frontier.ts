@@ -7,6 +7,13 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'wand3d-2026',
+    title: 'Wand3D: Arm-as-Wand Calibration and Canonical 3D Lifting for Camera-Transferable Robot Manipulation',
+    authors: ['Cheng Niu', 'Sheng-Jen Hsieh'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.04817',
+    url: 'https://arxiv.org/abs/2612.04817', type: 'paper',
+  },
+  {
     id: 'wait-failure-prediction-2026',
     title: 'Introspective Features for Failure Prediction in Vision-Language-Action Models',
     authors: ['Ziyao Shangguan', 'Ann Song', 'Tesca Fitzgerald'],
