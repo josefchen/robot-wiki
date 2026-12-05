@@ -514,8 +514,8 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'RecedingHorizon',
     file: 'components/interactive/receding-horizon.tsx',
     route: '/manipulation/diffusion-policy/',
-    quantityNames: ['chunks', 'plan'],
-    text: 'A receding-horizon plan with T_p 16 and T_a 8 issues 4 chunks across the 32-step window, replanning at 1.25 Hz and committing 0.8 s per plan; the inked rows are executed while the unread 8-step tails are thrown away into the bin.',
+    quantityNames: ['plans', 'steps'],
+    text: '4 plans start in 32 steps. The reader uses 8 of 16 rows per plan, then plans again after 0.8 s. It sets aside 8 unused rows per strip.',
   },
   {
     component: 'ActionTokenizationBin',

@@ -44,6 +44,7 @@ import {
 import {
   CONTROL_HZ,
   DIFFUSION_POLICY_HORIZON,
+  UR5_PUSH_T_HORIZON,
   clampHorizon,
   commitDurationS,
   planChunks,
@@ -76,7 +77,11 @@ const MAX_TP = 32;
 /** The reader runs this many times slower than the robot, so the eye can follow it. */
 export const SLOW = 3;
 
-type HorizonPreset = 'diffusion' | 'never';
+const PRESETS = [
+  { id: 'simulation', label: 'Simulated Push-T', ...DIFFUSION_POLICY_HORIZON },
+  { id: 'ur5', label: 'Physical UR5', ...UR5_PUSH_T_HORIZON },
+  { id: 'full', label: 'Use all 32 steps', tp: MAX_TP, ta: MAX_TP },
+] as const;
 
 function formatHz(value: number): string {
   return `${value.toFixed(2).replace(/0+$/, '').replace(/\.$/, '.0')} Hz`;
@@ -220,6 +225,8 @@ export function RecedingHorizon({
 }: RecedingHorizonProps) {
   const uid = useId();
   const descriptionId = `${uid}-description`;
+  const plannedId = `${uid}-planned`;
+  const usedId = `${uid}-used`;
   const clipId = `${uid.replace(/[^a-zA-Z0-9_-]/g, '')}-tape`;
   const [horizon, setHorizon] = useState<{ tp: number; ta: number }>({
     tp: DIFFUSION_POLICY_HORIZON.tp,
@@ -313,7 +320,7 @@ export function RecedingHorizon({
     return () => cancelAnimationFrame(frame);
   }, [running]);
 
-  const restPhase = `plans ${secondsWords(commitDurationS(clamped.tp))} ahead · `;
+  const restPhase = `${clamped.ta} of ${clamped.tp} steps used · `;
   // At rest, or after a stop mid-run, put every moving part back in the still pose.
   useEffect(() => {
     if (running) return;
@@ -347,51 +354,32 @@ export function RecedingHorizon({
   // Tail width in control steps: T_p - T_a after clamping. At zero there
   // is no tail on any plan, so the takeaway must not claim one.
   const tailSteps = clamped.tp - clamped.ta;
-  const tailClause =
-    tailSteps > 0
-      ? `the inked rows are executed while the unread ${tailSteps}-step tails are thrown away into the bin`
-      : 'with T_a equal to T_p there is no tail to throw away: every predicted action is executed, so the policy runs open-loop between inferences';
-
-  const defaults = {
-    tp: DIFFUSION_POLICY_HORIZON.tp,
-    ta: DIFFUSION_POLICY_HORIZON.ta,
-  };
+  const defaults = DIFFUSION_POLICY_HORIZON;
   const replanRate = formatHz(replanRateHz(clamped.ta));
   const committed = formatSeconds(commitDurationS(clamped.ta));
-  const preset: HorizonPreset | null =
-    clamped.tp === defaults.tp && clamped.ta === defaults.ta
-      ? 'diffusion'
-      : clamped.tp === MAX_TP && clamped.ta === MAX_TP
-        ? 'never'
-        : null;
+  const preset = PRESETS.find(option => option.tp === clamped.tp && option.ta === clamped.ta);
 
   const rods = guideRodPaths(restPose.feelerY);
-  const label =
-    tailSteps > 0
-      ? `Receding horizon on a tape reader that acts on the first ${clamped.ta} rows of each ${clamped.tp}-row plan and bins the ${tailSteps} unread rows, ${chunks.length} plans per ${windowSteps}-step window`
-      : `Receding horizon on a tape reader that acts on every row of each ${clamped.tp}-row plan and bins nothing, ${chunks.length} plans per ${windowSteps}-step window`;
+  const planCount = chunks.length === 1 ? '1 plan starts' : `${chunks.length} plans start`;
+  const tail = tailSteps ? `It sets aside ${tailSteps} unused ${tailSteps === 1 ? 'row' : 'rows'} per strip.` : 'It uses every row.';
+  const description = `${planCount} in ${windowSteps} steps. The reader uses ${clamped.ta} of ${clamped.tp} rows per plan, then plans again after ${committed}. ${tail}`;
 
   return (
     <InstrumentFigure
       figureId="receding-horizon"
       className={className}
       kicker="Receding horizon"
-      heading={tailSteps > 0
-        ? `Plan ${secondsWords(commitDurationS(clamped.tp))} ahead; act on ${secondsWords(commitDurationS(clamped.ta))}, then rethink`
-        : `Follow all ${secondsWords(commitDurationS(clamped.tp))} without replanning`}
+      heading="When can the policy use a new observation?"
       controls={
         <>
-          <PresetGroup<HorizonPreset>
-            label="How often it rethinks"
-            presets={[
-              {
-                id: 'diffusion',
-                label: `Rethink every ${secondsWords(commitDurationS(defaults.ta))}`,
-              },
-              { id: 'never', label: 'Never rethink' },
-            ]}
-            value={preset}
-            onChange={(id) => (id === 'diffusion' ? set(defaults.tp, defaults.ta) : set(MAX_TP, MAX_TP))}
+          <PresetGroup
+            label="Plan settings"
+            presets={PRESETS}
+            value={preset?.id ?? null}
+            onChange={(id) => {
+              const option = PRESETS.find(entry => entry.id === id)!;
+              set(option.tp, option.ta);
+            }}
             testId="horizon-preset"
           />
           <FigureReplayButton
@@ -400,7 +388,7 @@ export function RecedingHorizon({
             onClick={toggleRun}
             data-testid="rh-run"
             playing={running}
-            stillText="Compare the part executed with the unused tail of the plan."
+            stillText="Compare the inked rows in the two Push-T settings."
           >
             {running ? 'Stop the reader' : 'Run the reader'}
           </FigureReplayButton>
@@ -410,11 +398,11 @@ export function RecedingHorizon({
         <>
           <div className="grid basis-full gap-3 sm:grid-cols-2">
             <ControlField>
-              <ControlLabel htmlFor="rh-tp" value={`${clamped.tp} steps`}>
+              <ControlLabel htmlFor={plannedId} value={`${clamped.tp} steps`}>
                 Steps planned
               </ControlLabel>
               <input
-                id="rh-tp"
+                id={plannedId}
                 type="range"
                 data-brand-control-id="control:input"
                 min={MIN_TP}
@@ -429,15 +417,15 @@ export function RecedingHorizon({
               <SliderEnds low={`${MIN_TP} steps`} high={`${MAX_TP} steps`} />
             </ControlField>
             <ControlField>
-              <ControlLabel htmlFor="rh-ta" value={`${clamped.ta} steps`}>
+              <ControlLabel htmlFor={usedId} value={`${clamped.ta} steps`}>
                 Steps acted on
               </ControlLabel>
               <input
-                id="rh-ta"
+                id={usedId}
                 type="range"
                 data-brand-control-id="control:input"
                 min={1}
-                max={MAX_TP}
+                max={clamped.tp}
                 step={1}
                 value={clamped.ta}
                 onChange={(e) => set(clamped.tp, Number(e.target.value))}
@@ -445,7 +433,7 @@ export function RecedingHorizon({
                 aria-valuetext={`${clamped.ta} steps acted on`}
                 className={INSTRUMENT_SLIDER_CLASS}
               />
-              <SliderEnds low="1 step" high={`${MAX_TP} steps`} />
+              <SliderEnds low="1 step" high={`${clamped.tp} steps`} />
             </ControlField>
           </div>
           <InstrumentReset onClick={() => set(defaults.tp, defaults.ta)} />
@@ -454,18 +442,18 @@ export function RecedingHorizon({
       stage={
         <AnatomyStage
           viewWidth={WIDTH}
-          hint={running ? 'Running three times slower than the robot' : tailSteps > 0 ? `Plans ${secondsWords(commitDurationS(clamped.tp))} ahead; acts on ${secondsWords(commitDurationS(clamped.ta))}, then replans` : 'No unused moves: the robot follows the whole plan'}
+          hint={running ? 'The tape moves in slow motion.' : tailSteps > 0 ? 'Ink marks the steps used. The reader cuts off the remaining rows.' : 'The reader uses every row. Nothing falls into the bin.'}
           readout={
             <>
               <LiveReadoutText ref={phaseRef} data-rh-phase="">{running ? '' : restPhase}</LiveReadoutText>
-              acts on <span data-testid="rh-commit-readout">{secondsWords(commitDurationS(clamped.ta))}</span> · rethinks{' '}
+              <span data-testid="rh-commit-readout">{secondsWords(commitDurationS(clamped.ta))}</span> per plan · replans{' '}
               <span data-testid="rh-replan-readout">{rateWords(replanRateHz(clamped.ta))}</span>
             </>
           }
-          status="Schematic, not a recorded run"
+          status="Timing model at 10 target steps per second"
           data-testid="rh-stage-frame"
         >
-          <IsoFigure width={WIDTH} height={HEIGHT} label={label} describedBy={descriptionId}>
+          <IsoFigure width={WIDTH} height={HEIGHT} label="Tape reader for plan length and steps used" describedBy={descriptionId}>
             <defs>
               <clipPath id={clipId}>
                 <path d={TAPE_CLIP} />
@@ -510,19 +498,20 @@ export function RecedingHorizon({
           </IsoFigure>
         </AnatomyStage>
       }
-      caption={tailSteps > 0 ? `Acting on the first ${secondsWords(commitDurationS(clamped.ta))} of each plan keeps motion smooth and lets the robot correct course often.` : `Without replanning, the robot follows all ${secondsWords(commitDurationS(clamped.tp))} of each plan blind and cannot react to surprises.`}
+      caption={`If the block slips just after a plan starts, the next policy call can use that change after about ${secondsWords(commitDurationS(clamped.ta))}.`}
       method={
         <>
           <p>
-            Each plan predicts T_p actions; the robot executes the first T_a, drops the rest and plans
-            again. The preset is Diffusion Policy&apos;s T_p = {defaults.tp}, T_a = {defaults.ta} at{' '}
-            {CONTROL_HZ} Hz, drawn as a schematic tape bench.
+            Each tape row stands for one step in a prediction window. Count the plans that start within
+            the first {windowSteps} steps. The last strip can extend beyond that window. The timing
+            assumes the next prediction is ready when needed. A slipping block is an example of when a
+            new observation would matter.
           </p>
           <ChartDescription
             id={descriptionId}
             form="state"
             summary="Current receding-horizon plan"
-            description={`A receding-horizon plan with T_p ${clamped.tp} and T_a ${clamped.ta} issues ${chunks.length} chunks across the ${windowSteps}-step window, replanning at ${replanRate} and committing ${committed} per plan; ${tailClause}.`}
+            description={description}
             states={[
               { label: 'T_p', value: String(clamped.tp) },
               { label: 'T_a', value: String(clamped.ta) },
@@ -533,7 +522,7 @@ export function RecedingHorizon({
           />
         </>
       }
-      source="Replanning schematic; the preset uses the Diffusion Policy setting of 16 planned steps and 8 executed, at 10 steps a second (Chi et al., 2023)."
+      source="Push-T plan lengths and execution counts from Chi et al. (2023), appendix table VI."
     />
   );
 }

@@ -154,11 +154,19 @@ In UMI, an operator holds a 3D-printed gripper fitted with a GoPro camera to col
 
 LiberAI's Liber-0 was pretrained on more than 2.2 million hours of videos and motion recordings of humans. It was evaluated on 60 tasks without training on robot demonstrations collected specifically for those tasks. The company reports a 36% success rate over 600 trials, and 10.5% on the 20 multi-step tasks that required more than picking and placing <Cite id="liber-0-2026" />.
 
-Scaling laws hold for human data as well: EgoScale pretrains a [vision-language-action model](/manipulation/foundation-models) on human data and observes log-linear scaling of validation loss with the number of hours of human data, which also tracks downstream performance on real robots. With a short stage of aligned human and robot data, that pretraining leads to an average improvement in <Term id="success-rate">success rate</Term> of 54% over no human pretraining on a 22-degree-of-freedom hand <Cite id="egoscale-2026" />. EgoMimic found that an hour of human hand data is worth more than an hour of robot data <Cite id="egomimic-2024" />.
+EgoScale recorded wrist and finger movements alongside the video. The researchers varied the hours of human data, then trained each policy on the robot tasks. Their [scaling experiment](/frontier/generalization/#egoscales-law-holds-from-1k-to-20k-hours-of-human-video) tracks how far a 22-degree-of-freedom hand got through each task <Cite id="egoscale-2026" />.
+
+### What did an extra hour of demonstrations buy?
+
+In EgoMimic’s bowl task, a person demonstrated about 1,400 examples in an hour. Teleoperating the robot yielded about 135. With two hours of robot data and one hour of human data, EgoMimic scored 128 points. ACT trained on three hours of robot data scored 74. Placing the toy in the bowl and emptying the bowl each earned a point. The policies also used different architectures <Cite id="egomimic-2024" />. [Recorded demonstrations and minutes](https://arxiv.org/html/2410.24221v1#S4.T2) · [The equal-time comparison](https://arxiv.org/html/2410.24221v1#S4.SS2)
 
 Touch and whole-body motion can be recorded too. FACT pretrained primarily on about 2,000 hours of tactile-glove demonstrations and reports an average success rate of 41.4% across seven two-handed tasks, compared to 1.4% for π0.5 fine-tuned on the same data <Cite id="fact-2026" />. HiPHI's 617.5 hours of motion capture beat four public motion sets in simulated tracking, and its policies ran, crawled and carried a box on a real Unitree G1 <Cite id="hiphi-2026" />.
 
-Also: weakly labeled video, EPIC-KITCHENS <Cite id="epic-kitchens-2018" />, HowTo100M <Cite id="howto100m-2019" />, COIN <Cite id="coin-video-2019" />, Something-Something <Cite id="something-video-2017" />, Ego-Exo4D <Cite id="ego-exo4d-2023" />; motion sets, AMASS <Cite id="amass-2019" />, LAFAN1 <Cite id="lafan1-2021" />, Motion-X++ <Cite id="motion-x-plus-plus-2025" />.
+The label determines what a robot can learn from a clip.
+
+- **Which step is happening?** EPIC-KITCHENS labels actions and objects in kitchen footage. HowTo100M pairs video with automatic transcripts. COIN marks the boundaries of procedure steps <Cite id="epic-kitchens-2018" /> <Cite id="howto100m-2019" /> <Cite id="coin-video-2019" />.
+- **What does the movement look like?** Something-Something records people performing the same instruction with different objects. Ego-Exo4D shows the same activity from head-mounted and external cameras <Cite id="something-video-2017" /> <Cite id="ego-exo4d-2023" />.
+- **Where did the body move?** AMASS fits motion recordings to a common body model. LaFAN1 records the poses between keyframes. Motion-X++ estimates whole-body poses from video. A robot with different joints needs a way to [retarget those movements](/rl-sim2real/motion-retargeting/) <Cite id="amass-2019" /> <Cite id="lafan1-2021" /> <Cite id="motion-x-plus-plus-2025" />.
 
 ## Company corpora reach half a million hours
 

@@ -84,16 +84,9 @@ One training comparison used the same SO-101 pick-and-place task at five demonst
 
 Actions are represented as plain numbers, word-like tokens, or noise refined into motion (via diffusion or <Term id="flow-matching">flow matching</Term>). In some cases, actions may be represented differently during training and inference: π0.5 is trained using compressed FAST action tokens <Cite id="pi0-fast-2025" /> but decodes actions using flow matching <Cite id="pi05-2025" />.
 
-The <Term id="predicted-horizon">predicted horizon</Term> is how many actions a chunk holds; the <Term id="committed-horizon">committed horizon</Term> is how many run before replanning. [Real-time chunking](/manipulation/realtime-execution/) computes the next chunk during the current one <Cite id="real-time-chunking-2025" />.
+The <Term id="predicted-horizon">predicted horizon</Term> counts steps in a plan. The <Term id="committed-horizon">committed horizon</Term> counts the steps used before a new plan replaces it. OpenVLA-OFT+ used all 25 predicted steps on ALOHA at 25 Hz, a full second between policy calls <Cite id="openvla-oft-2025" />. With asynchronous [real-time chunking](/manipulation/realtime-execution/), the next prediction can begin during that second <Cite id="real-time-chunking-2025" />. [Which setups use only part of a plan?](/manipulation/action-chunking/#how-often-does-the-robot-replan)
 
-| Model | Predicted / executed actions |
-| --- | --- |
-| Diffusion Policy, simulated Push-T <Cite id="diffusion-policy-2023" /> | 16 / 8, from 2 frames |
-| ACT <Cite id="act-aloha-2023" /> | 100, from its chunk-size tests |
-| OpenVLA-OFT+, ALOHA <Cite id="openvla-oft-2025" /> | 25 / 25 at 25 Hz |
-| π0.7 <Cite id="pi07-2026" /> | 50 / 15 or 25 |
-
-Control rate depends on hardware, and chunks hide latency.
+A control rate counts commands per second. Inference latency measures the wait for a prediction. The same robot can have both a long wait and a fast controller.
 
 | Model | Reported timing |
 | --- | --- |

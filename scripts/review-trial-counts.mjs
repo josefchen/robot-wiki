@@ -7,7 +7,8 @@ import { checkActChunks, checkAlarmClock, checkAnyH, checkCleo, checkImpactRefer
 import { checkCrossformerFlight, checkFrontierStops, checkLightNav, checkParkourCourses, checkRoboLineTurns, checkTiltedHeading } from './review-navigation-evidence.mjs';
 import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkGripWorld, checkPlannerWait } from './review-world-models.mjs';
-import { checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkTactileTrials } from './review-transfer-evidence.mjs';
+import { checkBowlCollection, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkTactileTrials } from './review-transfer-evidence.mjs';
+import { checkConsecutiveChunks, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution } from './review-execution-evidence.mjs';
 import { checkMarketPrices, checkQuoteTerms } from './review-market-prices.mjs';
 
 async function readPublic(url) {
@@ -253,6 +254,11 @@ export async function checkTrialCounts() {
     ['content/classical/testing-robot-navigation.mdx', body => checkFrontierStops(body, readPublic)],
     ['content/manipulation/vla-models.mdx', body => checkSmolPretraining(body, readFileSync('content/manipulation/robot-learning-roadmap.mdx', 'utf8'), readPublic)],
     ['content/manipulation/action-chunking.mdx', checkActChunks],
+    ['content/manipulation/action-chunking.mdx', body => checkConsecutiveChunks(body, readPublic)],
+    ['content/data-hardware/data-bottleneck.mdx', body => checkBowlCollection(body, readPublic)],
+    ['content/manipulation/diffusion-policy.mdx', body => checkPushTExecution(body, readPublic)],
+    ['content/manipulation/realtime-execution.mdx', body => checkFrequencyCalls(body, readPublic)],
+    ['content/frontier/dexterity.mdx', body => checkGuidedTouch(body, readPublic)],
     ['content/manipulation/realtime-execution.mdx', body => checkAnyH(body, readPublic)],
     ['content/frontier/reliability-gap.mdx', body => checkAlarmClock(body, readPublic)],
     ['content/manipulation/rl-finetuning.mdx', body => checkExpoTrials(body, readPublic)],

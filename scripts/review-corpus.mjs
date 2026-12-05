@@ -19,6 +19,7 @@ import { sentences } from '../lib/article-lead.ts';
 import { sourceKey } from '../lib/citation-source-key.ts';
 import { inlineCitationIds } from '../lib/references.ts';
 import { checkTrialCounts } from './review-trial-counts.mjs';
+import { rankTableOverlap } from './review-table-overlap.mjs';
 import { checkSourceUpdates, collectProjects, reviewDatedReadings } from './review-source-updates.mjs';
 
 const { values } = parseArgs({ options: {
@@ -132,6 +133,7 @@ for (const entry of publishedModules()) {
         if (/^also\s*:/i.test(text)) {
           block.ids = ids;
         } else if (node.type === 'paragraph') {
+          if (ids.length >= 4) block.ids = ids;
           for (const id of ids) {
             const cite = citations.get(id);
             if (!cite) throw new Error(file + ' refers to missing citation ' + id);
@@ -203,7 +205,7 @@ const words = text => text.toLocaleLowerCase('en').match(/[\p{L}\p{N}]+(?:[.’'
 // Keep this inventory separate from source paragraphs so a rendered MDX table does not count as a second author.
 const tableLocations = new Map();
 const tableRowsBySource = new Map();
-const renderedTables = { status: 'export unavailable', tables: 0, rows: 0, cells: 0, routes: [], longSentences: [], repeatedCells: [] };
+const renderedTables = { status: 'export unavailable', tables: 0, rows: 0, cells: 0, routes: [], longSentences: [], repeatedCells: [], overlapByTablePair: [] };
 function reviewTables(doc, route) {
   const tables = [...doc.querySelectorAll('main table')];
   if (!tables.length) return;
@@ -308,6 +310,7 @@ function collectRenderedFigures() {
   renderedTables.repeatedCells = [...tableLocations.values()]
     .filter(entry => entry.tables.size > 1)
     .map(({ text, locations }) => ({ text, locations }));
+  renderedTables.overlapByTablePair = rankTableOverlap(renderedTables.repeatedCells);
   const descriptionsByRoute = new Map(routes.map(route => [route, new Set()]));
   for (const row of copy.values()) {
     blocks.push({ at: row.routes[0] + ' (figure ' + row.id + ', ' + row.part + ')', text: row.text });
@@ -326,6 +329,7 @@ const renderedFigures = collectRenderedFigures();
 
 const sentencesByText = new Map();
 const sourceLists = [];
+const briefCitationPassages = [];
 const dense = [];
 for (const block of blocks) {
   if (/^also\s*:/i.test(block.text)) {
@@ -334,6 +338,12 @@ for (const block of blocks) {
       return { id, url: cite.url, otherPassages: passagesBySource.get(sourceKey(cite)) ?? [] };
     });
     sourceLists.push({ at: block.at, section: block.section, text: block.text, references });
+  } else if (block.ids?.length >= 4) {
+    const sources = new Set(block.ids.map(id => sourceKey(citations.get(id))));
+    const wordCount = words(block.text).length;
+    if (sources.size >= 4 && wordCount <= 8 * sources.size) {
+      briefCitationPassages.push({ at: block.at, section: block.section, text: block.text, ids: block.ids, sources: sources.size, words: wordCount });
+    }
   }
   // The lead extractor expects an English capital. Policy names also open sentences with π.
   for (const sentence of sentences(block.text).flatMap(s => s.split(/(?<=[.!?])\s+(?=[πΔΣ])/u))) {
@@ -347,6 +357,7 @@ for (const block of blocks) {
   }
 }
 const repeats = [...sentencesByText.values()].filter(row => row.locations.length > 1);
+briefCitationPassages.sort((a, b) => b.sources - a.sources || a.words - b.words);
 const phrases = new Map();
 const overlaps = [];
 const sentenceRows = [...sentencesByText.entries()];
@@ -510,7 +521,7 @@ const report = {
     developments: DEVELOPMENTS.length, trajectories: TRAJECTORIES.length, deliveryGaps: DELIVERY_GAPS.length,
     figureCaptions: figures.length, blocks: blocks.length },
   linkedReviewDates: reviewDatedReadings(articles, DEVELOPMENTS),
-  questionCopy, newsRowReview, renderedFigures, renderedTables, tableEvidenceReview, sourceLists, longSentences: dense.sort((a, b) => b.words - a.words),
+  questionCopy, newsRowReview, renderedFigures, renderedTables, tableEvidenceReview, sourceLists, briefCitationPassages, longSentences: dense.sort((a, b) => b.words - a.words),
   repeatedSentences: repeats, repeatedCitationGroups, sharedPassages: overlaps, sharedEvidence, reviewQueue,
   liveChecks: values.live ? await checkTrialCounts() : [],
   citationBylines: values.live ? await reviewCitationBylines() : null,
@@ -529,6 +540,7 @@ if (values['out-dir']) {
   renameSync(tmp, path);
   console.log(path);
   console.log(report.coverage, 'Reference lists:', sourceLists.length, 'Repeated sentences:', repeats.length);
+  console.log('Other short passages citing four or more distinct sources:', briefCitationPassages.length);
   console.log('News rows to read together:', newsRowReview.recent.length, 'from the last seven days and', newsArchiveRotation.length, 'rotating archive entries');
   console.log('Sources shared by table rows or prose:', tableEvidenceGroups.length, 'with', tableEvidenceReview.weekly.length, 'selected for the week');
   console.log('Groups of four or more previously cited sources:', repeatedCitationGroups.length);
@@ -539,6 +551,9 @@ if (values['out-dir']) {
   if (renderedTables.status === 'checked') {
     console.log('Exported tables:', renderedTables.tables, 'tables,', renderedTables.cells, 'body cells,',
       renderedTables.longSentences.length, 'long sentences,', renderedTables.repeatedCells.length, 'repeated passages across tables');
+    for (const pair of renderedTables.overlapByTablePair.slice(0, 3)) {
+      console.log('Table pair with', pair.passages, 'shared passages:', pair.tables.map(t => t.route + ' table ' + t.index).join(' and '));
+    }
   }
   for (const result of report.liveChecks) console.log(basename(result.article), result.unit ?? result.detail, result.status);
   if (report.sourceUpdates) {

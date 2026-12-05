@@ -9,6 +9,8 @@ lastReviewed: "2026-12-05"
 citations:
   - dagger-2011
   - act-aloha-2023
+  - consecutive-action-chunks-2026
+  - diffusion-policy-2023
   - act-reference-2023
   - anyh-2026
   - lerobot-act-cube-checkpoint-2024
@@ -133,19 +135,30 @@ With moving objects, background replanning helped only while planned actions nev
 
 ## How often does the robot replan?
 
-RT-1 and the original OpenVLA predict one action from each observation <Cite id="rt1-2022" /> <Cite id="openvla-2024" />. Octo’s ALOHA setup predicts 64 and executes 12 before replanning <Cite id="octo-2024" />. [π0](/manipulation/pi-line/) predicts a chunk using <Term id="flow-matching">flow matching</Term> <Cite id="pi0-2024" />. π0.5 also learns from FAST tokens during training, then uses its flow head to predict actions <Cite id="pi05-2025" /> <Cite id="openpi-repo-2024" />.
+RT-1 and the original OpenVLA predict one action from each observation <Cite id="rt1-2022" /> <Cite id="openvla-2024" />. A longer prediction leaves a choice. Octo predicted 64 steps while learning to uncap a pen on ALOHA. In the test it used 12 steps before looking again <Cite id="octo-2024" />.
 
 <PolicyChunkingTable className="my-6" />
 
-Two implementations of ACT can replan at different times. In the original paper, temporal ensembling queries the policy again at the next step <Cite id="act-aloha-2023" />. LeRobot’s simulated cube-transfer download is configured to execute all 100 predicted actions with temporal ensembling off <Cite id="lerobot-act-cube-checkpoint-2024" />. Its [saved settings](https://huggingface.co/lerobot/act_aloha_sim_transfer_cube_human/blob/27aff44aa5fdde6442ecfbb38cfa41d6a8edbd4f/config.json) let you check which behavior you would get.
+Try the two ACT rows. With overlapping predictions on ALOHA, ACT combines estimates for the current move and calls the policy again at the next step <Cite id="act-aloha-2023" />. LeRobot’s simulated cube-transfer checkpoint sets both the plan length and the number of steps to use to 100, with temporal ensembling switched off <Cite id="lerobot-act-cube-checkpoint-2024" />. [Saved checkpoint settings](https://huggingface.co/lerobot/act_aloha_sim_transfer_cube_human/blob/27aff44aa5fdde6442ecfbb38cfa41d6a8edbd4f/config.json)
 
-GR00T N1 predicts 16 actions and the N1.7 release describes a horizon of 40 <Cite id="gr00t-n1-2025" /> <Cite id="isaac-gr00t-repo-2026" />. How much time does that buy? You also need the execution rate and how many actions the controller will use. π0.7 can execute 15 or 25 of its 50 predictions <Cite id="pi07-2026" />. Helix 02 reports joint targets at 200 Hz but leaves the prediction length open <Cite id="helix-02-2026" />.
+For π0, count steps and divide by the target rate. The UR5e and Franka used 16 steps at 20 Hz, or 0.8 seconds. The other robots used **more steps but less time**, 25 at 50 Hz, or 0.5 seconds <Cite id="pi0-2024" />. π0.7 reports two execution choices, 15 or 25, without assigning them to a particular robot <Cite id="pi07-2026" />. [Compare the Push-T simulation with the physical arm](/manipulation/diffusion-policy/#when-does-the-robot-look-again) · [Find a policy’s action format or downloadable weights](/manipulation/comparison-matrix/#narrow-the-field-before-comparing-scores)
 
 | System | Time per prediction | Detail |
 | --- | --- | --- |
 | π0.6 (2025) | 63 ms <Cite id="pi06-model-card-2025" /> | Five denoising steps, three cameras, one H100 GPU |
 | GR00T 2 Turbo (2026) | 124 ms on a Unitree G1 <Cite id="gr00t-2-2026" /> | 1.6-second chunks about once a second, run at 50 Hz |
 | Gemini Robotics (2025) | About 250 ms end to end <Cite id="gemini-robotics-2025" /> | Several actions per chunk, effectively 50 Hz |
+
+### Can the next plan undo a grasp?
+
+A fresh plan can steer an arm away from the block it has just lined up to grasp. Zhang and colleagues trained a predictor to flag replans where the policy might choose widely different movements. When the flag fired, they compared candidate plans with a reference based on the arm’s recent actions. The team timed the model on the physical setup. A guided call with ten candidates averaged 131.74 ms in the model core. One ordinary call took 84.14 ms <Cite id="consecutive-action-chunks-2026" />.
+
+| Physical task on the Galaxea R1 Lite | Ordinary π0.5 | With history guidance |
+| --- | ---: | ---: |
+| Put a cube in a basket | 32 of 50 | 40 of 50 |
+| Stack blocks | 28 of 50 | 38 of 50 |
+
+Both policies used the right arm. The team collected 100 demonstrations per task to fine-tune π0.5 before scoring these attempts. The two tasks provide evidence about an arm handling blocks with unfamiliar starting placements. [Hardware trials](https://arxiv.org/html/2612.01298v1#S4.T4) · [Timing the ordinary and guided calls](https://arxiv.org/html/2612.01298v1#A6.T6)
 
 <span id="where-the-idea-travels-next" />
 

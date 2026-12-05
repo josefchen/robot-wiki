@@ -31,15 +31,17 @@ describe('ACT five source-scoped records', () => {
     expect(pi05.controlFrequencyNote).toContain('mobile');
     expect(pi05.sources).toContain('openpi-repo-2024');
   });
-  it('preserves source-scoped horizon, rate and weight absence on both tables', () => {
+  it('keeps timing on the execution table and weight evidence in the linked matrix', () => {
     const view = render(<PolicyChunkingTable />);
-    expect(screen.getByRole('row', { name: /^RT-1 / })).toHaveTextContent('three TensorFlow policies');
+    const rt1 = screen.getByRole('row', { name: /^RT-1 / });
+    expect(within(rt1).getByRole('link')).toHaveAttribute('href', '/manipulation/comparison-matrix/#method-rt-1');
     expect(screen.getByRole('row', { name: /^π0\.5 / })).toHaveTextContent('mobile');
-    expect(screen.getByRole('row', { name: /^GR00T N1\.7 / })).toHaveTextContent('inference');
-    expect(screen.getByRole('row', { name: /^Helix / })).toHaveTextContent('announcement');
+    expect(screen.getByRole('row', { name: /^GR00T N1\.7 / })).toHaveTextContent('not disclosed');
+    expect(screen.getByRole('row', { name: /^Helix / })).toHaveTextContent('1,000 Hz');
     expect(within(screen.getByRole('table')).queryByText('n/a')).toBeNull();
     view.unmount();
     render(<ComparisonMatrix />);
+    expect(screen.getByRole('row', { name: /^RT-1 / })).toHaveTextContent('three TensorFlow policies');
     expect(screen.getByRole('row', { name: /^π0.5 / })).toHaveTextContent('50 / n.d.');
     expect(screen.getByRole('row', { name: /^Helix / })).toHaveTextContent('announcement');
   });

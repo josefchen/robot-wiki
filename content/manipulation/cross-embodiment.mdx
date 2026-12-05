@@ -146,7 +146,9 @@ A latent action is a learned code for the change between two video frames. LAPA 
 
 ## Recipes for learning from people
 
-EgoMimic treated human and robot data alike and observed that an hour of additional hand data helps more than one of robot data <Cite id="egomimic-2024" />. Physical Intelligence fine-tuned π0.5 <Cite id="pi05-2025" /> on human data (treating 3D hand positions as actions) along with robot data that is relevant to the task. It reports about twice the performance on four tasks that only have human demonstrations, without specifying the number of trials <Cite id="pi-human-to-robot-2025" />.
+EgoMimic used the same model of glasses for the human view and the robot’s main camera. Its policy learned from tracked hand positions and robot end-effector positions <Cite id="egomimic-2024" />. [How the bowl task scored progress](/data-hardware/data-bottleneck/#what-did-an-extra-hour-of-demonstrations-buy)
+
+Physical Intelligence fine-tuned π0.5 <Cite id="pi05-2025" /> on human data (treating 3D hand positions as actions) along with robot data that is relevant to the task. It reports about twice the performance on four tasks that only have human demonstrations, without specifying the number of trials <Cite id="pi-human-to-robot-2025" />.
 
 <Image id="phantom-human-video-robot-2025" />
 

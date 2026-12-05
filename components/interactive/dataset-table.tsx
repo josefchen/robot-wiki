@@ -20,6 +20,7 @@ import {
   type TaskFilter,
 } from '@/lib/datasets';
 import { cx } from '@/lib/utils';
+import { useHydrated } from '@/components/ui/use-hydrated';
 
 /**
  * DatasetTable: the major open robot-manipulation datasets as a filterable,
@@ -44,7 +45,7 @@ const NOT_DISCLOSED: ReactNode = (
 function countCell(value: number | null, note?: string): ReactNode {
   if (value === null) return NOT_DISCLOSED;
   return (
-    <span className="font-mono tabular-nums">
+    <span className="tabular-nums">
       {formatCount(value)}
       {note ? (
         <span className="block font-sans text-xs text-text-dim">{note}</span>
@@ -57,7 +58,7 @@ function embodimentsCell(dataset: Dataset): ReactNode {
   const label = datasetEmbodimentsLabel(dataset);
   return (
     <span>
-      <span className="font-mono tabular-nums">{label}</span>
+      <span className="tabular-nums">{label}</span>
       <span className="block text-xs text-text-dim">
         {dataset.embodiments.join(', ')}
       </span>
@@ -72,7 +73,7 @@ function sourceCell(dataset: Dataset): ReactNode {
       href={dataset.url}
       target="_blank"
       rel="noopener"
-      className="font-mono text-xs text-text underline decoration-border-strong underline-offset-2 hover:decoration-text"
+      className="font-sans text-sm text-text underline decoration-border-strong underline-offset-2 hover:decoration-text"
     >
       {datasetSourceHost(dataset)}
     </a>
@@ -85,6 +86,7 @@ const COLUMNS: Column<Dataset>[] = [
   {
     key: 'episodes',
     header: 'Episodes',
+    cellClassName: 'min-w-40',
     sortable: true,
     numeric: true,
     sortValue: (row) => row.episodes,
@@ -203,6 +205,7 @@ type DatasetTableProps = {
 };
 
 export function DatasetTable({ className }: DatasetTableProps) {
+  const hydrated = useHydrated();
   const [filters, setFilters] = useState<DatasetFilters>(
     DEFAULT_DATASET_FILTERS,
   );
@@ -230,7 +233,7 @@ export function DatasetTable({ className }: DatasetTableProps) {
 
   return (
     <div className={className} data-article-interactive="DatasetTable">
-      <div className="flex flex-wrap items-end gap-x-5 gap-y-3">
+      <fieldset disabled={!hydrated} aria-label="Dataset filters" className="flex min-w-0 flex-wrap items-end gap-x-5 gap-y-3 [@media(scripting:none)]:hidden">
         <FilterGroup
           label="Filter by size"
           options={SIZE_OPTIONS}
@@ -251,12 +254,12 @@ export function DatasetTable({ className }: DatasetTableProps) {
         />
 
         <div className="ml-auto flex items-center gap-3">
-          <div aria-live="polite" className="font-mono text-xs text-text-dim">
+          <div aria-live="polite" className="font-sans text-sm text-text-dim">
             {rows.length} of {DATASETS.length} datasets
           </div>
           <InstrumentReset onClick={reset} className="cursor-pointer" />
         </div>
-      </div>
+      </fieldset>
 
       {rows.length === 0 ? (
         <div
@@ -285,7 +288,7 @@ export function DatasetTable({ className }: DatasetTableProps) {
         <Table
           key={resetCount}
           className="mt-4"
-          caption={`${DATASETS.length} open robot-manipulation datasets. Filter or sort them; unpublished figures read not disclosed and sort last.`}
+          caption={`${DATASETS.length} open robot-manipulation datasets, with recorded runs, hours and types of robot.`}
           columns={COLUMNS}
           rows={rows}
           initialSort={{ key: 'episodes', direction: 'desc' }}

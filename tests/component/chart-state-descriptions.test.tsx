@@ -178,7 +178,7 @@ describe('state-form chart descriptions', () => {
   it('RecedingHorizon describes the plan', () => {
     const { container } = render(<RecedingHorizon />);
     const { text } = assertDescribed(screen.getByRole('img'), container);
-    expect(text).toMatch(/T_p 16/);
+    expect(text).toContain('uses 8 of 16 rows');
     fireEvent.change(screen.getByRole('slider', { name: /predicted horizon/i }), {
       target: { value: '24' },
     });

@@ -15,6 +15,7 @@ import {
   type PriceFilter,
 } from '@/lib/hardware';
 import { cx } from '@/lib/utils';
+import { useHydrated } from '@/components/ui/use-hydrated';
 
 /**
  * HardwareGuide: a filterable buyer's guide across arms, humanoids, hands,
@@ -77,7 +78,7 @@ function priceCell(entry: HardwareEntry): ReactNode {
           href="https://arxiv.org/abs/2304.13705"
           target="_blank"
           rel="noopener"
-          className="block font-mono text-xs text-text underline decoration-border-strong underline-offset-2 hover:decoration-text"
+          className="block font-sans text-sm text-text underline decoration-border-strong underline-offset-2 hover:decoration-text"
         >
           ACT paper (2023)
         </a>
@@ -85,7 +86,7 @@ function priceCell(entry: HardwareEntry): ReactNode {
     );
   }
   return (
-    <span className="font-mono tabular-nums">
+    <span className="tabular-nums">
       {price}
       <span className="block font-sans text-xs text-text-dim">
         as of {entry.priceAsOf}
@@ -98,7 +99,7 @@ function priceCell(entry: HardwareEntry): ReactNode {
 function dofCell(entry: HardwareEntry): ReactNode {
   if (entry.dof === null) return NOT_DISCLOSED;
   return (
-    <span className="font-mono tabular-nums">
+    <span className="tabular-nums">
       {entry.dof}
       {entry.dofNote ? (
         <span className="block font-sans text-xs text-text-dim">
@@ -141,7 +142,7 @@ function sourceCell(entry: HardwareEntry): ReactNode {
       href={entry.url}
       target="_blank"
       rel="noopener"
-      className="font-mono text-xs text-text underline decoration-border-strong underline-offset-2 hover:decoration-text"
+      className="font-sans text-sm text-text underline decoration-border-strong underline-offset-2 hover:decoration-text"
     >
       {new URL(entry.url).host}
     </a>
@@ -159,6 +160,7 @@ const COLUMNS: Column<HardwareEntry>[] = [
   {
     key: 'priceUsd',
     header: 'Price (USD)',
+    cellClassName: 'min-w-40',
     sortable: true,
     numeric: true,
     sortValue: (entry) => entry.priceUsd,
@@ -267,6 +269,7 @@ type HardwareGuideProps = {
 };
 
 export function HardwareGuide({ className }: HardwareGuideProps) {
+  const hydrated = useHydrated();
   const [filters, setFilters] = useState<HardwareFilters>(
     DEFAULT_HARDWARE_FILTERS,
   );
@@ -290,7 +293,7 @@ export function HardwareGuide({ className }: HardwareGuideProps) {
 
   return (
     <div className={className} data-article-interactive="HardwareGuide">
-      <div className="flex flex-wrap items-end gap-x-5 gap-y-3">
+      <fieldset disabled={!hydrated} aria-label="Hardware filters" className="flex min-w-0 flex-wrap items-end gap-x-5 gap-y-3 [@media(scripting:none)]:hidden">
         <FilterGroup
           label="Filter by category"
           options={CATEGORY_OPTIONS}
@@ -317,12 +320,12 @@ export function HardwareGuide({ className }: HardwareGuideProps) {
         />
 
         <div className="ml-auto flex items-center gap-3">
-          <div aria-live="polite" className="font-mono text-xs text-text-dim">
+          <div aria-live="polite" className="font-sans text-sm text-text-dim">
             {rows.length} of {HARDWARE.length} entries
           </div>
           <InstrumentReset onClick={reset} className="cursor-pointer" />
         </div>
-      </div>
+      </fieldset>
 
       {rows.length === 0 ? (
         <div
@@ -351,7 +354,7 @@ export function HardwareGuide({ className }: HardwareGuideProps) {
         <Table
           key={resetCount}
           className="mt-4"
-          caption={`${HARDWARE.length} hardware entries; filter or sort them. Unpublished figures read not disclosed, and every price is dated.`}
+          caption={`${HARDWARE.length} hardware entries. Each listed price includes its date.`}
           columns={COLUMNS}
           rows={rows}
           initialSort={{ key: 'category', direction: 'asc' }}

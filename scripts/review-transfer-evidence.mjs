@@ -3,6 +3,31 @@ import { JSDOM } from 'jsdom';
 import { DEVELOPMENTS } from '../data/now.ts';
 import { paperRows } from './review-action-evidence.mjs';
 
+export async function checkBowlCollection(body, read) {
+  const url = 'https://arxiv.org/html/2410.24221v1#S4.T2';
+  const html = await read(url);
+  const rows = await paperRows(() => html, url);
+  const row = rows.find(r => r[0] === 'Object-in-Bowl');
+  if (rows[0]?.join('|') !== 'Task|H|H|H|R|R|R' || rows[1]?.join('|') !== '|#|min|#/min|#|min|#/min' || !row) {
+    throw new Error('Bowl collection columns changed');
+  }
+  const perHour = [1, 4].map(i => Number(row[i]) * 60 / Number(row[i + 1]));
+  const dom = new JSDOM(html);
+  try {
+    const results = dom.window.document.getElementById('S4.SS2')?.textContent.replace(/\s+/g, ' ') ?? '';
+    const score = results.match(/2 hours of robot data and 1 hour of human data.*?ACT trained on 3 hours of robot data \((\d+) vs (\d+) points\)/i);
+    if (!score) throw new Error('Three-hour EgoMimic and ACT comparison missing');
+    const [human, robot] = perHour.map(n => n.toLocaleString('en-US'));
+    const [, combined, teleoperated] = score;
+    return { url, unit: 'demonstrations collected per hour and physical bowl-task points at equal collection time', perHour,
+      points: [Number(combined), Number(teleoperated)], matches: body.includes(url) &&
+        body.includes('about ' + human + ' examples in an hour') && body.includes('Teleoperating the robot yielded about ' + robot) &&
+        body.includes('EgoMimic scored ' + combined + ' points') && body.includes('ACT trained on three hours of robot data scored ' + teleoperated) };
+  } finally {
+    dom.window.close();
+  }
+}
+
 function printedRow(body, label) {
   const row = body.split('\n').find(line => line.startsWith('| ' + label + ' |')) ?? '';
   return [...row.matchAll(/(\d+) of (\d+)/g)].map(match => match[1] + '/' + match[2]);

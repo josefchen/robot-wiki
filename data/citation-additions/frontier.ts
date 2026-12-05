@@ -7,6 +7,14 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'guided-vtla-2026',
+    title: 'GuidedVTLA: Where Proactive Tactile Guidance Meets Reactive Tactile Refinement',
+    authors: ['Shengqi Xu', 'Guojin Zhong', 'Yutao Fan', 'Tianyi Lu', 'Yuhan Zhu', 'Yutao Ling',
+      'Zhiying Du', 'Shunlin Lu', 'Ziyi Ye', 'Zuxuan Wu', 'Yu-Gang Jiang'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.05631',
+    url: 'https://arxiv.org/abs/2612.05631', type: 'paper',
+  },
+  {
     id: 'poke-aurora-2026', title: 'Poke-Aurora: From Physical Experience to Zero-Shot Manipulation',
     authors: ['Pokebot'], year: 2026, venue: 'Pokebot',
     url: 'https://www.pokebot.com/aurora', type: 'blog',

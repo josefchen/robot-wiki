@@ -7,6 +7,7 @@ order: 10
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - frequency-prefix-2026
   - anyh-2026
   - act-aloha-2023
   - pi0-2024
@@ -142,6 +143,19 @@ A Franka arm picked an object up and placed it in a static scene. It moved 15 ti
 | Chosen from the delay | 20/20 | 20/20 | 19/20 |
 
 Each cell counts completed physical trials out of 20. The delay rule finished 59 of 60. Eight moves worked at the shortest delay, but the queue ran empty at the longest. In a separate simulation, a conveyor carried the object onward while the arm waited. [Hardware results in table 5](https://arxiv.org/html/2612.04360v1#S4.T5) · [Conveyor protocol](https://arxiv.org/html/2612.04360v1#S4.SS3)
+
+### What if only half the plan reaches the robot?
+
+Wang and colleagues tested two meanings of “half” in simulation. A sender can transmit only the slow-changing parts of the trajectory’s frequency representation. The receiver can reconstruct a command for every step. A different choice is to execute the first four of eight moves and immediately ask the policy for more <Cite id="frequency-prefix-2026" />.
+
+On the ten long LIBERO tasks, shortening execution increased how often OpenVLA-OFT had to run. Compare both rows from the same software runtime.
+
+| Moves used per call | Policy calls over 500 episodes | Successful episodes |
+| ---: | ---: | ---: |
+| All eight | 17,071 | 465 of 500 |
+| First four | 36,782 | 437 of 500 |
+
+Each shortened message carried fewer action values, yet those 500 episodes required more than twice as many predictions. The repository also preserves an earlier full-length run with 469 successes. Using that run would change the apparent drop. [Paired simulation results and rerun](https://github.com/ZenAlexa/act-on-the-low-frequencies/blob/792c93640d93d5b6ac501df14722a25d1b5744c3/results/decision-adaptive-successive-refinement/openvla-oft-libero10-time-truncation-v1.json)
 
 ## Policies can learn to expect delay
 

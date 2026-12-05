@@ -7,6 +7,7 @@ order: 2
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - guided-vtla-2026
   - ego2real-tactile-2026
   - hemlock-egg-case-2026
   - foretac-2026
@@ -120,6 +121,17 @@ For Ego2Real, a person wearing tactile gloves passed a bottle between their hand
 
 Each count is a physical test of the Ego2Real policy. Success required reaching the fourth and final task milestone. A second method, REGRIND, also completed all 15 box rotations with corrected demonstrations, but managed only two bottle handovers. The bottle test distinguished the policies even when both received the same contact information. [Hardware counts and task milestones](https://arxiv.org/html/2611.32101v1#S4.T2)
 
+### Can a good first grasp still lose the second chip?
+
+GuidedVTLA uses recent fingertip readings in two places. A slower policy selects a movement for the current stage. During that movement, a faster policy adjusts the plan as contact changes. The researchers tested the system on a physical two-arm ALOHA robot, with 20 attempts per task <Cite id="guided-vtla-2026" />.
+
+| ALOHA policy | Intact chip grasp | Finished the second chip | Finished the third fruit |
+| --- | ---: | ---: | ---: |
+| π0.5 using vision | 15 of 20 | 14 of 20 | 8 of 20 |
+| GuidedVTLA using vision and touch | 18 of 20 | 17 of 20 | 12 of 20 |
+
+Each policy lost one more attempt between the intact grasp and the second chip. GuidedVTLA’s three extra completions were already visible at the first grasp. These totals do not tell us which correction saved a particular grasp. The two policies also differ in architecture. [Physical stage counts for both tasks](https://arxiv.org/html/2612.05631v1#S3.T1) · [Released code and simulation checkpoints](/data-hardware/open-source-robotics/#which-guidedvtla-tasks-have-downloadable-policies)
+
 ### Can a robot act on a prediction about touch?
 
 Squeezing harder can save a slipping glass and crush a fragile chip. In October, the ForeTac researchers tested a robot on the chip grasp. Starting from the same diffusion policy, they let it predict what each candidate action would feel like. A score learned from good and bad contact examples steered the next movement. Each setup got 20 physical attempts <Cite id="foretac-2026" />.
@@ -130,9 +142,9 @@ Squeezing harder can save a slipping glass and crush a fragile chip. In October,
 | Vision with current fingertip readings added | 8 of 20 | 7 of 20 |
 | Vision with predicted-contact guidance | 15 of 20 | 14 of 20 |
 
-One of the 15 completed grasps in the last row missed the stricter test. Both columns use all 20 attempts. The stricter rule also requires keeping contact within the preset force and contact-loss limits. The authors trained the touch prediction and scoring models before these trials. [ForeTac trial rules and table I, pages 5 and 6](https://arxiv.org/pdf/2610.18118v2#page=5)
+One of the 15 completed grasps in the last row missed the stricter test. Both columns use all 20 attempts. The stricter rule also requires keeping contact within the preset force and contact-loss limits. The authors trained the touch prediction and scoring models before these trials. [ForeTac scoring rules and physical trials](https://arxiv.org/pdf/2610.18118v2#page=5)
 
-Recovery calls for a disturbance during the task. In June, the TacForeSight researchers changed the height of a surface during wiping and changed the angle during card swiping. In their comparison with the predicted touch features removed, the arm recovered **and** finished 3 of 20 attempts on each task. With those features, it finished 17 of 20 disturbed wipes and 18 of 20 disturbed swipes. The training set included examples of recovering from disturbances <Cite id="tacforesight-2026" />. [Recovery comparison, table III](https://arxiv.org/html/2606.11184v1#S4.T3)
+Recovery calls for a disturbance during the task. In June, the TacForeSight researchers changed the height of a surface during wiping and changed the angle during card swiping. In their comparison with the predicted touch features removed, the arm recovered **and** finished 3 of 20 attempts on each task. With those features, it finished 17 of 20 disturbed wipes and 18 of 20 disturbed swipes. The training set included examples of recovering from disturbances <Cite id="tacforesight-2026" />. [Wiping and card-swiping trials](https://arxiv.org/html/2606.11184v1#S4.T3)
 
 ### What counted as picking up the egg?
 

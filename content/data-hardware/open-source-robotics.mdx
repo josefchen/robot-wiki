@@ -7,6 +7,8 @@ order: 11
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - guided-vtla-2026
+  - frequency-prefix-2026
   - fauna-lab-sprout-2026
   - xiaomi-u1-edits-2026
   - mujoco-tendon-warning-2026
@@ -197,9 +199,15 @@ Light Origins published inference code and a LightNav-0.5 checkpoint. The checkp
 
 Both downloads use the Light License. Under its commercial terms, a user and its affiliates need a separate written licence before exceeding either **50 cumulative physical devices** or **US\$100,000 in cumulative recognised revenue**. An integrated device counts at its full sale price. The licence also specifies attribution thresholds and exceptions. The team’s evaluation and a reader’s permission to deploy the model are separate things to check <Cite id="lightnav-model-licence-2026" />. [Read the licence](https://huggingface.co/LightOriginsHQ/LightNav-0.5/blob/d8381d9e445f4ac6d9c8efc5c49c2c5b1c1f825a/LICENSE) · [Reconstruct the navigation score](/classical/testing-robot-navigation/#who-gave-the-robot-the-route)
 
+### Which GuidedVTLA tasks have downloadable policies?
+
+GuidedVTLA publishes Apache-2.0 code and a separate UniVTAC release with eight simulated tasks. For HDMI insertion, for example, there is a training archive and a checkpoint directory with parameter files. The physical chip and fruit comparisons used ALOHA <Cite id="guided-vtla-2026" />. [Code and licence](https://github.com/Shengqi77/GuidedVTLA/tree/f2a573302b8ad5eaa6e4659debef9fcdd837526f) · [Simulation task files](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC/tree/1802ccf4c0533d955e9e0f9e5e9fbf0a6d96ffab/archives) · [HDMI checkpoint](https://huggingface.co/XSQ77/GuidedVTLA-UniVTAC-CKPT/tree/85afd1d54dc89108e027b34722f6ffbcde25c413/insert_HDMI) · [Which grasp finished the job?](/frontier/dexterity/#can-a-good-first-grasp-still-lose-the-second-chip)
+
 ### Train a policy that accepts different plan lengths
 
 AnyH publishes Apache-2.0 training and evaluation code for robomimic. Its Square configuration trains on chunks of 2, 4, 8, 16 and 32 moves. The evaluator accepts lengths between those settings too. The linked revision includes training instructions and the controller. To run the evaluation, supply a trained checkpoint <Cite id="anyh-code-2026" />. [Square configuration](https://github.com/Enderfga/AnyH/blob/6c8be6a3eb0fbab7e5ce68a844ef231d0f6cdb4a/configs/square.yaml) · [Evaluation script](https://github.com/Enderfga/AnyH/blob/6c8be6a3eb0fbab7e5ce68a844ef231d0f6cdb4a/scripts/eval_robomimic.py) · [What the physical arm completed](/manipulation/realtime-execution/#what-if-the-next-plan-arrives-late)
+
+Wang and colleagues publish an MIT-licensed encoder that sends selected frequency coefficients from an action chunk. Their example reconstructs a full time sequence from a partial message <Cite id="frequency-prefix-2026" />. [Encoder example](https://github.com/ZenAlexa/act-on-the-low-frequencies/blob/792c93640d93d5b6ac501df14722a25d1b5744c3/examples/quickstart.py) · [What changes if the robot executes only half the moves?](/manipulation/realtime-execution/#what-if-only-half-the-plan-reaches-the-robot)
 
 ## Connect the robot and test transfer
 

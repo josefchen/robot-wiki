@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 import { cx } from '@/lib/utils';
 import { numericCellText } from './number-text';
+import { useHydrated } from './use-hydrated';
 
 export type Column<T> = {
   /** Key into the row record. */
@@ -42,8 +43,7 @@ function formatValue(value: unknown): ReactNode {
     // owner has not published it. A column whose empty cells mean "not
     // applicable" instead (a live readout before the first solve, a
     // genuinely inapplicable field) must pass an explicit render with its
-    // own placeholder — see PolicyChunkingTable's deliberately mixed
-    // column for the worked example.
+    // own placeholder.
     return <span className="text-text-dim">not disclosed</span>;
   }
   // No locale grouping by default: it mangles years (2023 -> 2,023).
@@ -69,6 +69,7 @@ export function Table<T extends Record<string, unknown>>({
 }: TableProps<T>) {
   const [sort, setSort] = useState<SortState | null>(initialSort ?? null);
   const captionId = useId();
+  const hydrated = useHydrated();
 
   useEffect(() => {
     if (!highlightedAnchor) return;
@@ -161,7 +162,7 @@ export function Table<T extends Record<string, unknown>>({
                     column.numeric ? 'text-right' : 'text-left',
                   )}
                 >
-                  {column.sortable ? (
+                  {column.sortable && hydrated ? (
                     <button
                       type="button"
                       onClick={() => toggleSort(column.key)}

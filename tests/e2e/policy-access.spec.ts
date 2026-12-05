@@ -26,12 +26,15 @@ test('every mobile policy disclosure carries the desktop measurements and the wi
         expect((await entry.locator('dd').allInnerTexts()).map(text => text.replace(/\s+/g, ' ').trim())).toEqual(values);
         await toggle.press('Space');
       }
-      const wide = policy.getByRole('checkbox', { name: 'Use the wide sortable table' });
+      const wide = policy.getByRole('checkbox', { name: 'Use the wide table' });
       await wide.press('Space');
       await expect(policy.getByRole('table')).toBeVisible();
       if (javaScriptEnabled) {
         await policy.getByRole('button', { name: 'Sort by Year' }).press('Enter');
         await expect(policy.getByRole('columnheader', { name: /Year/ })).toHaveAttribute('aria-sort', 'descending');
+      } else {
+        await expect(policy.getByRole('button', { name: /Sort by/ })).toHaveCount(0);
+        await expect(policy.getByRole('columnheader', { name: 'Year' })).toHaveAttribute('aria-sort', 'ascending');
       }
       await wide.press('Space');
       await expect(entries.first().locator('summary')).toBeVisible();

@@ -224,8 +224,8 @@ describe('HardwareGuide', () => {
     for (const button of buttons) {
       expect(button).toHaveAttribute('type', 'button');
     }
-    const groups = screen.getAllByRole('group');
-    expect(groups.length).toBe(4);
+    const filters = screen.getByRole('group', { name: 'Hardware filters' });
+    expect(within(filters).getAllByRole('group')).toHaveLength(4);
   });
 });
 

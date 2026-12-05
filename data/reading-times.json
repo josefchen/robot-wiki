@@ -4,12 +4,12 @@
     "minutes": 7
   },
   "manipulation/action-chunking": {
-    "words": 2109,
-    "minutes": 11
+    "words": 1941,
+    "minutes": 10
   },
   "manipulation/diffusion-policy": {
-    "words": 1075,
-    "minutes": 5
+    "words": 1116,
+    "minutes": 6
   },
   "manipulation/vla-models": {
     "words": 1862,
@@ -24,7 +24,7 @@
     "minutes": 9
   },
   "manipulation/comparison-matrix": {
-    "words": 1456,
+    "words": 1463,
     "minutes": 7
   },
   "manipulation/hierarchical": {
@@ -32,15 +32,15 @@
     "minutes": 12
   },
   "manipulation/rl-finetuning": {
-    "words": 3067,
+    "words": 3066,
     "minutes": 15
   },
   "manipulation/realtime-execution": {
-    "words": 1704,
+    "words": 1854,
     "minutes": 9
   },
   "manipulation/cross-embodiment": {
-    "words": 1635,
+    "words": 1645,
     "minutes": 8
   },
   "manipulation/knowledge-insulation": {
@@ -144,19 +144,19 @@
     "minutes": 11
   },
   "data-hardware/data-bottleneck": {
-    "words": 2220,
-    "minutes": 11
+    "words": 2338,
+    "minutes": 12
   },
   "data-hardware/datasets": {
-    "words": 1958,
+    "words": 1953,
     "minutes": 10
   },
   "data-hardware/hardware-taxonomy": {
-    "words": 3647,
+    "words": 3638,
     "minutes": 18
   },
   "data-hardware/teleop-rigs": {
-    "words": 2460,
+    "words": 2473,
     "minutes": 12
   },
   "data-hardware/evaluation-crisis": {
@@ -184,7 +184,7 @@
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
-    "words": 3158,
+    "words": 3262,
     "minutes": 16
   },
   "data-hardware/robojev-success-detection": {
@@ -244,8 +244,8 @@
     "minutes": 7
   },
   "frontier/dexterity": {
-    "words": 2695,
-    "minutes": 13
+    "words": 2844,
+    "minutes": 14
   },
   "frontier/generalization": {
     "words": 1625,

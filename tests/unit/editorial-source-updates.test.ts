@@ -1,6 +1,8 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { checkSourceUpdates, collectProjects, currentPaperStatus, parseRoboticsListing, reviewDatedReadings } from '../../scripts/review-source-updates.mjs';
+import { checkGuidedTouch } from '../../scripts/review-execution-evidence.mjs';
+import { rankTableOverlap } from '../../scripts/review-table-overlap.mjs';
 import { runEvidenceChecks } from '../../scripts/review-trial-counts.mjs';
 
 const id = '2611.12345';
@@ -15,6 +17,17 @@ const atomEntry = (paper: string, summary: string) => '<entry><id>http://arxiv.o
 const atomFeed = (entries: string) => '<feed xmlns="http://www.w3.org/2005/Atom">' + entries + '</feed>';
 
 afterEach(() => vi.unstubAllGlobals());
+
+it('ranks shared passages once per pair, including two tables on one page', () => {
+  const a = { route: '/a/', index: 1 };
+  const b = { route: '/b/', index: 1 };
+  const c = { route: '/b/', index: 2 };
+  expect(rankTableOverlap([{ locations: [b, a, a, c] }, { locations: [b, a] }])).toEqual([
+    { tables: [a, b], passages: 2 },
+    { tables: [a, c], passages: 1 },
+    { tables: [b, c], passages: 1 },
+  ]);
+});
 
 it('limits simultaneous source checks and retries a failed connection without rerunning a measured mismatch', async () => {
   const article = 'content/frontier/zero-shot-and-one-shot.mdx';
@@ -116,4 +129,21 @@ it('compares dated news links with the article review date at their destination'
   ])).toEqual({
     checked: 2, older: [{ story: 'sensor', date: '2026-12-05', route: guide, lastReviewed: '2026-12-04' }],
   });
+});
+
+it('reads ALOHA touch results above the Flexiv panel even when the policy names repeat', async () => {
+  const url = 'https://arxiv.org/html/2612.05631v1#S3.T1';
+  const table = (rows: string[][]) => '<table>' + rows.map(cells =>
+    '<tr>' + cells.map(cell => '<td>' + cell + '</td>').join('') + '</tr>').join('') + '</table>';
+  const panel = (name: string, scores: string[]) => table([
+    [name], ['Intact Grasp', 'Second Chip', '3rd Fruit Blueberry'], ['Tactile-free methods'],
+    ['π0.5', '75', '70', '40'], ['Visuo-tactile-action models'], ['GuidedVTLA [This paper]', ...scores],
+  ]);
+  const read = async () => '<section><figure id="S3.T1"><figcaption>over 20 trials per task</figcaption>' +
+    panel('Dual-Arm ALOHA', ['90', '85', '60']) + panel('Single-Arm Flexiv', ['100', '60', '75']) + '</figure></section>';
+  const body = [url, '| π0.5 using vision | 15 of 20 | 14 of 20 | 8 of 20 |',
+    '| GuidedVTLA using vision and touch | 18 of 20 | 17 of 20 | 12 of 20 |'].join('\n');
+  expect((await checkGuidedTouch(body, read)).matches).toBe(true);
+  const otherArm = body.replace('18 of 20 | 17 of 20 | 12 of 20', '20 of 20 | 12 of 20 | 15 of 20');
+  expect((await checkGuidedTouch(otherArm, read)).matches).toBe(false);
 });

@@ -847,14 +847,14 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     id: 'predicted-horizon',
     term: 'predicted horizon',
     definition:
-      'The predicted horizon is the number of future actions a chunked policy outputs in one inference, whether or not all of them run. It is 16 steps for Diffusion Policy and 50 for π0, one second at 50 Hz.',
+      'The predicted horizon counts the action steps in one policy output. A π0 plan holds 50 steps. The time those steps cover depends on the robot’s target rate.',
     citations: ['pi0-2024', 'diffusion-policy-2023'],
   },
   {
     id: 'committed-horizon',
     term: 'committed horizon',
     definition:
-      'The committed horizon is the number of predicted actions a robot executes before a new prediction replaces them. Diffusion Policy predicts 16 steps and executes 8; π0.7 predicts 50 and executes 15 to 25.',
+      'The committed horizon counts the steps a robot uses before replacing its plan. Diffusion Policy used eight steps in simulated Push-T and six on the physical UR5. π0.7 used either 15 or 25 steps from a 50-step plan.',
     citations: ['diffusion-policy-2023', 'pi07-2026', 'real-time-chunking-2025'],
   },
   {

@@ -12,12 +12,12 @@ describe('PolicyChunkingTable', () => {
   it('renders the policy rows with a visible caption', () => {
     render(<PolicyChunkingTable />);
     expect(
-      screen.getByRole('table', { name: /action horizon/i }),
+      screen.getByRole('table', { name: /steps used before the next policy call/i }),
     ).toBeInTheDocument();
     const rows = bodyRows();
     expect(rows.length).toBeGreaterThanOrEqual(7);
-    expect(screen.getByRole('cell', { name: 'ACT' })).toBeInTheDocument();
-    expect(screen.getByRole('cell', { name: 'Diffusion Policy' })).toBeInTheDocument();
+    expect(screen.getByRole('cell', { name: /ACT · ALOHA/ })).toBeInTheDocument();
+    expect(screen.getByRole('cell', { name: /Diffusion Policy · simulated Push-T/ })).toBeInTheDocument();
   });
 
   it('marks undisclosed values instead of guessing them', () => {
@@ -32,21 +32,22 @@ describe('PolicyChunkingTable', () => {
       .toBeGreaterThan(0);
   });
 
-  it('keeps horizon and frequency numerals in the data face beside their annotations', () => {
+  it('keeps physical and simulated target counts visible beside the controller rate', () => {
     render(<PolicyChunkingTable />);
-    const rt1 = bodyRows().find((row) => within(row).queryByText('RT-1'))!;
-    const cells = within(rt1).getAllByRole('cell');
-    expect(cells[2].querySelector('[data-numeral-run]')).toHaveTextContent('1');
-    expect(cells[3].querySelector('[data-numeral-run]')).toHaveTextContent('3');
-    expect(cells[3]).toHaveTextContent('Everyday Robots commanded control');
-    expect(cells[3].querySelector('.block')).toHaveClass('font-sans');
+    const cells = (name: RegExp) => within(screen.getByRole('row', { name })).getAllByRole('cell');
+    const sim = cells(/Diffusion Policy · simulated Push-T/i);
+    const arm = cells(/Diffusion Policy · physical UR5/i);
+    expect(sim.slice(2).map(cell => cell.textContent)).toEqual(['16', '8', '10']);
+    expect(arm[3].querySelector('[data-numeral-run]')).toHaveTextContent('6');
+    expect(arm[4]).toHaveTextContent('125 commands per second');
+    expect(arm[4].querySelector('.block')).toHaveClass('font-sans');
   });
 
-  it('renders download availability separately from licensing', () => {
+  it('links settings to the source and checkpoint record instead of repeating its weights column', () => {
     render(<PolicyChunkingTable />);
-    expect(screen.getAllByText('downloadable').length).toBeGreaterThan(0);
-    expect(screen.queryByText('not released')).toBeNull();
-    expect(screen.getAllByText('not disclosed').length).toBeGreaterThan(0);
+    const table = within(screen.getByRole('table'));
+    expect(table.getByRole('link', { name: /ACT · LeRobot/ })).toHaveAttribute('href', '/manipulation/comparison-matrix/#method-act');
+    expect(table.queryByRole('columnheader', { name: /weights/i })).toBeNull();
   });
 
   it('sorts by year in both directions with aria-sort', async () => {

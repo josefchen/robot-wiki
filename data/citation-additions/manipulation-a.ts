@@ -7,6 +7,20 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'consecutive-action-chunks-2026',
+    title: 'Consecutive Action Chunks Generation for Vision-Language-Action Models',
+    authors: ['Xiaojie Zhang', 'Qichen Tan', 'Jinghao Zhou', 'Pengfei Zhang', 'Ziyi Liu', 'Zhijun Li'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.01298',
+    url: 'https://arxiv.org/abs/2612.01298', type: 'paper',
+  },
+  {
+    id: 'frequency-prefix-2026',
+    title: 'Act on the Low Frequencies: Prefix Execution of Vision-Language-Action Chunks',
+    authors: ['Ziming Wang', 'Jingmin Zhu', 'Chutian Wang', 'Wenhao Zhang', 'Xiuyu Li'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2611.41170',
+    url: 'https://arxiv.org/abs/2611.41170', type: 'paper',
+  },
+  {
     id: 'rt1-checkpoints-2022',
     title: 'Robotics Transformer trained checkpoints',
     authors: ['Google Research'],
