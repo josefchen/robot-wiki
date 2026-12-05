@@ -49,6 +49,9 @@ describe('article question directory', () => {
     const lines = buildLlmsFullTxt({ ...input, articles: [chapter] }).split('\n');
     expect(lines).toContain(questions.find(({ href }) => href.startsWith('/rl-sim2real/humanoid-wbc/'))?.answerExcerpt);
     expect(lines).toContain('[HumanPlus results by task](https://arxiv.org/html/2406.10454v1#S8.T5)');
+    const answerStart = lines.findIndex(line => line.startsWith('Sources for [How do humanoids'));
+    expect(lines[answerStart + 2]).toContain('#ref-humanplus-2024');
+    expect(lines[answerStart + 3]).toContain('#ref-asap-2025');
   });
 
   it('lands each question on a published article heading or a cited paper', () => {
