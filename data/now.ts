@@ -623,7 +623,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     area: 'models',
     what: 'MuJoCo added a warning for tendon inertia shared across separate branches of a robot model.',
     means: 'A model can compile even though it omits how this inertia couples the branches',
-    doesNotMean: 'The warning reached the development branch after version 4.1.0. The coupling remains unmodeled',
+    doesNotMean: 'The warning reached the development branch after version 4.1.0',
     sourceUrl: 'https://github.com/google-deepmind/mujoco/commit/d6f805fc5ccf3e72d9bb90d71b4742fd921f86d0',
     sourceTitle: 'MuJoCo maintainers, tendon armature changes on the development branch (5 Dec 2026)',
     sourceType: 'primary',

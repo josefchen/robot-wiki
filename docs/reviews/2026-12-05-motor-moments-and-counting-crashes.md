@@ -38,6 +38,8 @@ The workstation’s Monday 07:15 UTC review now repeats these two table checks a
 
 The open-project guide distinguishes the ORCA 2.1 Base and Touch hands, links the mechanical and simulator licences, and identifies the proprietary tactile components. Three projects use variants of the RoboJev name. Josef Chen’s video judge accepted a failed ring insertion, and its episode file links both camera views. Steerix scores text descriptions of physical situations. The lykycy123 experiments use TypeSafe Jev with a simulated Franka arm. [ORCA files and worked RoboJev example](../../content/data-hardware/open-source-robotics.mdx)
 
+The phone view exposed a repetition that exact sentence matching missed. The MuJoCo row said the coupling was omitted, then said it remained unmodeled. The shorter row gives the result once and dates its release status. Reading the archived one-shot and cross-robot rows showed why some repetition earns its place. On the Dobot story, 62% uses the target arm’s trials as its denominator. The reported 84% uses the source arm’s successes. The weekly report now groups all three fields of every news item, including the source link. It selects the last seven days and rotates seven entries through the full archive.
+
 A remaining 53-word text alternative in Surgical Robotics puts three experiments, their specimens, and the operator’s role into one sentence. Read it alongside the figure’s existing comparison table before shortening it. Preserve how much of each decision the operator made. The corpus report also pairs Generalist Policies with the policy comparison matrix because they cite much of the same evidence. Compare the questions each article answers before combining material.
 
 ## Reproduce the review

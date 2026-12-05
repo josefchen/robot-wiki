@@ -170,6 +170,22 @@ for (const story of DEVELOPMENTS) {
     blocks.push({ at: 'data/now.ts ' + story.id + ' ' + field, text: story[field] });
   }
 }
+// A finding and its caveat can say the same thing in different words. Keep each
+// row together for a reading pass, including older items as the archive grows.
+const newsRows = DEVELOPMENTS.map(({ id, date, what, means, doesNotMean, sourceUrl }) => ({
+  id, date, what, means, doesNotMean, sourceUrl,
+})).sort((left, right) => left.date.localeCompare(right.date) || left.id.localeCompare(right.id));
+const newsWeekSize = 7;
+const recentCutoff = new Date(midnight - (newsWeekSize - 1) * 86400000).toISOString().slice(0, 10);
+const newsArchiveRotation = newsRows.slice(0, newsWeekSize).map((_, i) => {
+  const index = (week * newsWeekSize + i) % newsRows.length;
+  return newsRows[(index + newsRows.length) % newsRows.length].id;
+});
+const newsRowReview = {
+  rows: newsRows,
+  recent: newsRows.filter(row => row.date >= recentCutoff && row.date <= day).map(row => row.id),
+  archiveRotation: newsArchiveRotation,
+};
 for (const row of TRAJECTORIES) {
   if (row.caveat) blocks.push({ at: 'data/now.ts ' + row.id + ' caveat', text: row.caveat });
 }
@@ -445,7 +461,7 @@ const report = {
     developments: DEVELOPMENTS.length, trajectories: TRAJECTORIES.length, deliveryGaps: DELIVERY_GAPS.length,
     figureCaptions: figures.length, blocks: blocks.length },
   linkedReviewDates: reviewDatedReadings(articles, DEVELOPMENTS),
-  questionCopy, renderedFigures, renderedTables, sourceLists, longSentences: dense.sort((a, b) => b.words - a.words),
+  questionCopy, newsRowReview, renderedFigures, renderedTables, sourceLists, longSentences: dense.sort((a, b) => b.words - a.words),
   repeatedSentences: repeats, repeatedCitationGroups, sharedPassages: overlaps, sharedEvidence, reviewQueue,
   liveChecks: values.live ? await checkTrialCounts() : [],
   sourceUpdates: values.live ? await checkSourceUpdates([...articles, newsSources], projects, previousUpdates(), now.toISOString(), sampledIds) : null,
@@ -463,6 +479,7 @@ if (values['out-dir']) {
   renameSync(tmp, path);
   console.log(path);
   console.log(report.coverage, 'Reference lists:', sourceLists.length, 'Repeated sentences:', repeats.length);
+  console.log('News rows to read together:', newsRowReview.recent.length, 'from the last seven days and', newsArchiveRotation.length, 'rotating archive entries');
   console.log('Groups of four or more previously cited sources:', repeatedCitationGroups.length);
   if (renderedFigures.status === 'checked') {
     for (const problem of renderedFigures.registry.differences) console.log('Chart description:', problem.component, problem.message);
