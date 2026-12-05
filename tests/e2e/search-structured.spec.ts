@@ -44,6 +44,15 @@ async function waitForSettled(page: Page) {
 }
 
 test.describe('structured search on the static export', () => {
+  test('robotics startups leads to the sourced company directory', async ({ page }) => {
+    await page.goto(`${BASE}/search/`);
+    await page.getByRole('searchbox', { name: 'Search the wiki' }).fill('robotics startups');
+    const pages = page.getByRole('region', { name: 'Wiki pages' });
+    await pages.locator('[data-search-result][href="/market-map/"]').click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Market Map' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Company sources (JSON)' })).toBeVisible();
+  });
+
   test('real2sim finds scene reconstruction and a worked physical evaluation', async ({ page }) => {
     await page.goto(`${BASE}/search/`);
     await page.getByRole('searchbox', { name: 'Search the wiki' }).fill('real2sim');

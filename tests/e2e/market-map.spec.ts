@@ -117,7 +117,7 @@ test.describe('market map visualization', () => {
     const lead = page.locator('header[data-page-header] [data-page-lead]');
     await expect(lead).toBeVisible();
     await expect(lead).toHaveText(
-      `${COMPANY_COUNT} companies in six segments, each with its latest disclosed round or status and the sources behind it, ${asOf}.`,
+      `Find the latest disclosed funding round or status for ${COMPANY_COUNT} robotics startups and established companies in six segments, ${asOf}.`,
     );
     // The Market section's three pages: this one marked, the other two linked.
     const section = page.getByRole('navigation', { name: 'Market' });

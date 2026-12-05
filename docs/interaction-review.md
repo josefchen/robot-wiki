@@ -221,7 +221,7 @@ The seventh article added to the editorial branch compares measurements from two
 
 25. Resume discovery at 05:22 UTC on 5 December. Compare the six citation lists in Calibration with their other teaching passages, then examine the overlap between the digital-twin lessons. Check the next dated release against the hardware, model and conditions already covered. The workstation runs the whole-corpus review on Mondays at 07:15 UTC. [Corpus decisions and verification](reviews/2026-12-05-corpus-review.md)
 
-26. Resume discovery from 06:03:39 UTC on 5 December. Compare Foundation Models with Generalist Policies and the comparison matrix before reducing its six citation lists. Check for a corrected SplatSim total, Bio-Skin-Palm fabrication files and a consistent licence for the earlier sensor. Use a known target to test whether a first-time reader can diagnose a grasp on which two calibration errors cancel. [Evidence, reading paths and recurring checks](reviews/2026-12-05-calibration-and-transfer.md)
+26. Resume discovery from 06:32:17 UTC on 5 December. Compare Foundation Models with Generalist Policies and the comparison matrix before reducing its six citation lists. Check for a corrected SplatSim total, Bio-Skin-Palm fabrication files and a consistent licence for the earlier sensor. Use a known target to test whether a first-time reader can diagnose a grasp on which two calibration errors cancel. [Evidence, reading paths and recurring checks](reviews/2026-12-05-calibration-and-transfer.md)
 
 ## Standing goal
 
