@@ -74,7 +74,7 @@ export const ADDITIONS: Citation[] = [
     url: 'https://huggingface.co/autotrust/JEV-27B-VL/blob/9e53b8a809d2ab98e3e6a55b2b2dbf94b4c1e84a/README.md', type: 'docs',
   },
   {
-    id: 'vifailback-release-2026', title: 'ViFailback Dataset — LeRobot',
+    id: 'vifailback-release-2026', title: 'ViFailback Dataset (LeRobot)',
     authors: ['Sii-RHOS AI'], year: 2026, venue: 'Dataset release, revision 619791b',
     url: 'https://huggingface.co/datasets/sii-rhos-ai/vifailback-dataset-lerobot/blob/619791b94f61667333fe179d471051e0bca0e06f/README.md', type: 'docs',
   },
@@ -109,7 +109,7 @@ export const ADDITIONS: Citation[] = [
   },
   {
     id: 'steerix-robo-jev-weights-2026',
-    title: 'robo-jev 2B — v0.12', authors: ['Steerix Robotics'], year: 2026,
+    title: 'robo-jev 2B (v0.12)', authors: ['Steerix Robotics'], year: 2026,
     venue: 'Hugging Face model card, revision 3b38885',
     url: 'https://huggingface.co/Steerix-org/robo-jev-2b/blob/3b3888583e819fcd58350ec8ccd353c53814855b/README.md', type: 'docs',
   },
@@ -127,7 +127,7 @@ export const ADDITIONS: Citation[] = [
   },
   {
     id: 'aero-hand-licences-2026',
-    title: 'Aero Hand Open — Licensing Guide', authors: ['Chestnut Robotics'], year: 2026,
+    title: 'Aero Hand Open Licensing Guide', authors: ['Chestnut Robotics'], year: 2026,
     venue: 'Hardware and software licences, revision 7bb2f23',
     url: 'https://github.com/Chestnut-Robotics/aero-hand-open/blob/7bb2f23485a7d440960c21046da642de132b7745/LICENSE.md', type: 'docs',
   },
