@@ -354,6 +354,7 @@ describe('company logo lookup', () => {
       expect(imageIds.has(image.id), `${image.id} is not in IMAGES`).toBe(false);
       expect(lookedUp.has(image.id), `${image.id} is looked up by a name`).toBe(true);
       expect(existsSync(join(repoRoot, 'public', image.file)), image.file).toBe(true);
+      if (!image.sourceUrl) throw new Error(`${image.id} needs a source URL`);
       if (new URL(image.sourceUrl).hostname === 'media.brand.dev') {
         expect(image.sourceName, image.id).toMatch(/^Brand\.dev profile of [a-z0-9.-]+\.[a-z]+$/);
         expect(image.sourceUrl, image.id).toMatch(/^https:\/\/media\.brand\.dev\/[\w-]+\.(?:png|svg|webp|jpe?g)$/);

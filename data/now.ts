@@ -1080,7 +1080,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     what: 'Proxy2Policy generated 100 training demonstrations per task from one colour and depth image of each workspace.',
     means: 'On physical hardware its arm placed the tape in the drawer 14 times and closed it 10 times in 20 attempts',
     doesNotMean: 'The reported 12 points include half credit for a placement without closure',
-    sourceUrl: 'https://arxiv.org/html/2612.00289v1#A3.T5',
+    sourceUrl: 'https://arxiv.org/html/2612.00289v1#A3.T5.fig2',
     sourceTitle: 'Proxy2Policy, physical drawer stage breakdown (Gu and colleagues, 30 Nov 2026)',
     sourceType: 'primary',
     wording: 'Stage breakdown on physical Drawer (Tape)',
