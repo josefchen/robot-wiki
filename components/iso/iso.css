@@ -123,8 +123,9 @@
   margin-inline-start: 0;
 }
 [data-figure-frame='grasp-wrench-lab'] [data-part='cone'] > .iso-line { stroke-width: 1.25; }
-[data-figure-frame='grasp-wrench-lab'] [data-anatomy-hint] { font-size: 0.8125rem; }
-[data-figure-frame='grasp-wrench-lab'] [data-figure-readout] {
+[data-figure-frame='grasp-wrench-lab'] [data-anatomy-hint],
+[data-figure-frame='hand-eye-poses'] :is([data-anatomy-hint], [data-figure-status]) { font-size: 0.8125rem; }
+:is([data-figure-frame='grasp-wrench-lab'], [data-figure-frame='hand-eye-poses']) [data-figure-readout] {
   flex-basis: 100%;
   margin-inline-start: 0;
   font-size: 0.9375rem;
