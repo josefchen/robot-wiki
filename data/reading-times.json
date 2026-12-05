@@ -132,15 +132,15 @@
     "minutes": 7
   },
   "world-models/model-based-robot-learning": {
-    "words": 1460,
-    "minutes": 7
-  },
-  "world-models/evaluation": {
-    "words": 1528,
+    "words": 1665,
     "minutes": 8
   },
+  "world-models/evaluation": {
+    "words": 1760,
+    "minutes": 9
+  },
   "world-models/world-models-vs-simulators": {
-    "words": 2119,
+    "words": 2116,
     "minutes": 11
   },
   "data-hardware/data-bottleneck": {
@@ -184,8 +184,8 @@
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
-    "words": 2049,
-    "minutes": 10
+    "words": 2108,
+    "minutes": 11
   },
   "data-hardware/robojev-success-detection": {
     "words": 921,
@@ -260,12 +260,12 @@
     "minutes": 10
   },
   "frontier/zero-shot-and-one-shot": {
-    "words": 2120,
+    "words": 2237,
     "minutes": 11
   },
   "adjacent/autonomous-vehicles": {
-    "words": 2390,
-    "minutes": 12
+    "words": 2501,
+    "minutes": 13
   },
   "adjacent/drones": {
     "words": 2160,
