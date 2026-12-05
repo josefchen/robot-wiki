@@ -7,6 +7,12 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'interlatent-ivy-qc-2026',
+    title: 'Ivy: Video infrastructure for AI agents',
+    authors: ['Interlatent'], year: 2026, venue: 'Interlatent, public video quality checks',
+    url: 'https://www.interlatent.com/#examples', type: 'docs',
+  },
+  {
     id: 'rapyuta-kokubu-picking-2026',
     title: 'Kokubu Hokkaido Doubles Picking Productivity With Rapyuta PA-AMR',
     authors: ['Rapyuta Robotics'], year: 2026, venue: 'Customer interview, Sapporo Logistics Center',

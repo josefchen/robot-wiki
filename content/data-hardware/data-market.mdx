@@ -5,8 +5,9 @@ domain: data-hardware
 slug: data-market
 order: 8
 status: published
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-05"
 citations:
+  - interlatent-ivy-qc-2026
   - padilla-eidon-data-sales-2026
   - roboticscenter-seller-terms
   - ay-robots-dataset-marketplace
@@ -141,6 +142,12 @@ Eidon sold in 1,000-hour batches. Padilla says the team shared samples early. So
 ## What an accepted hour costs
 
 In Michelle Sun’s example, an operator paid \$30 an hour records for 60% of a shift. If 80% passes review, each staffed hour yields 0.48 accepted hours. Labor alone costs \$62.50 per accepted hour <Cite id="sun-robot-data-economics-2026" />.
+
+### Can a buyer catch a bad recording?
+
+Interlatent launched Ivy on 3 December. Its public example checks recorded takes for dropped frames, cameras drifting out of sync and hands leaving the frame. The footage comes from two public datasets. The company deliberately introduced some faults. That makes it possible to check whether a detector finds a known problem <Cite id="interlatent-ivy-qc-2026" />. [Company's test batch](https://www.interlatent.com/#examples) · [Original launch](https://x.com/interlatent/status/2128573271629324688)
+
+Suppose the buyer needs two views of a grasp to agree on when the fingers close. Keep one synchronized recording and make a copy with one camera stream delayed. Give the checker both without identifying the copy. Count how often the checker accepts delayed footage and how often it rejects clean footage. To estimate how often the supplier delivers bad recordings, draw a separate random sample from incoming deliveries before any filtering.
 
 ## Collection costs by method
 

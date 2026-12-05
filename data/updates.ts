@@ -20,6 +20,7 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-05', domain: 'data-hardware', slug: 'data-market', note: 'Tests whether a buyer catches a delayed camera stream.' },
   { date: '2026-12-05', domain: 'classical', slug: 'calibration', note: 'Tests which wrist turns reveal the camera mount.' },
   { date: '2026-12-05', domain: 'classical', slug: 'lighting-and-robot-vision', note: 'Shows why Curiosity photographed the ground at twilight.' },
   { date: '2026-12-05', domain: 'frontier', slug: 'zero-shot-and-one-shot', note: 'Counts camera observations and follows a failed tape grasp.' },
