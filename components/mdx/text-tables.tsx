@@ -288,7 +288,7 @@ export function WorldModelCostTable({ className }: { className?: string }) {
         [
           'Time to a usable result',
           'Limited by how fast the weights can be read from memory for each token (estimate; no benchmark cited)',
-          'About 16 s per planned action (800 candidates, refined 10 times)',
+          'About 16 s per planned action (800 candidates per round, 10 rounds)',
           'Predict2: about 26 s (2B on a GB200) to over 30 min (14B on a DGX Spark) per 480p clip at 16 frames per second; Predict1 14B: about 10 min per 5 s clip on one H100 with parts of the model moved off the GPU',
           'About 7 ms per frame (134 to 154 frames per second on average, on an A6000)',
         ],

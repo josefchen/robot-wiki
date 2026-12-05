@@ -447,7 +447,7 @@ export function JepaPlanning({
           <p>
             The distance is now <span data-testid="distance-readout">{formatDistance(distance)}</span> after{' '}
             <span data-testid="step-readout">{steps}</span> planning steps, against {formatDistance(initialDistance)} at
-            the start; the paper scores 800 sampled moves a step (arXiv:2506.09985, Section 3.2).
+            the start. On the physical arm, V-JEPA 2-AC scored 800 candidate moves in each of ten rounds before choosing one move.
           </p>
           <div data-inset-plot>{strip}</div>
           <ChartDescription
