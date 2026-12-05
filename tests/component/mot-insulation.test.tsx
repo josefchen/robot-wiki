@@ -93,7 +93,7 @@ describe('MotInsulation', () => {
     );
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Knowledge insulation');
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      'matched π0 at table bussing in 7.5 times fewer steps',
+      'π0 took 7.5 times as many training steps',
     );
     // The one note now leads the hint under the drawing, beside the shut valves it names.
     const notes = container.querySelectorAll('[data-figure-annotation]');
@@ -154,6 +154,19 @@ describe('MotInsulation', () => {
       String(LANGUAGE_SCORE_MAX),
     );
     expect(screen.queryByTestId(/gradient-cross-/)).not.toBeInTheDocument();
+  });
+
+  it('only describes expert updates during the backward pass', () => {
+    render(<MotInsulation />);
+    for (const protect of [true, false]) {
+      goTo('forward', protect, 5);
+      expect(screen.getByTestId('mot-diagram')).toHaveAccessibleDescription(/Forward pass, 5 of 8 layers.*read features from the backbone/);
+      expect(screen.getByTestId('mot-diagram')).not.toHaveAccessibleDescription(/gradient/i);
+    }
+    goTo('backward', false, 5);
+    expect(screen.getByTestId('mot-diagram')).toHaveAccessibleDescription(/Gradients from the action expert reach the backbone/);
+    goTo('backward', false, 0);
+    expect(screen.getByTestId('mot-diagram')).toHaveAccessibleDescription(/first layer has yet to receive a gradient/);
   });
 
   it('toggling the stop-gradient off switches to the backward view with crossing gradients and a dropping meter', () => {

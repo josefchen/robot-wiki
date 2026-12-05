@@ -277,7 +277,7 @@ describe('state-form chart descriptions', () => {
     });
     const moved = container.querySelector('[data-chart-description]')?.textContent ?? '';
     expect(moved).not.toBe(text);
-    expect(moved).toMatch(/freeze attractor/);
+    expect(moved).toMatch(/stationary robot/);
   });
 
   it('ActionConditioning describes its one stage and tracks the video model', () => {
@@ -299,13 +299,13 @@ describe('state-form chart descriptions', () => {
       trace.getAttribute('aria-describedby'),
     );
     const { text } = assertDescribed(plane, container);
-    expect(text).toMatch(/With 24 options tried each step/);
+    expect(text).toMatch(/compares 24 possible next moves/);
     fireEvent.change(screen.getByRole('slider', { name: /options tried each step/i }), {
       target: { value: '8' },
     });
     const moved = container.querySelector('[data-chart-description]')?.textContent ?? '';
     expect(moved).not.toBe(text);
-    expect(moved).toMatch(/fan of 8 tried moves/);
+    expect(moved).toMatch(/compares 8 possible next moves/);
   });
 
   it('LatentImagination track describes the drift and tracks the look-ahead', () => {
@@ -377,11 +377,11 @@ describe('state-form chart descriptions', () => {
   it('WbcDecomposition describes the Helix stack and tracks approach buttons', () => {
     const { container } = render(<WbcDecomposition />);
     const { text } = assertDescribed(screen.getByTestId('wbc-diagram'), container);
-    expect(text).toMatch(/Motion-tracking RL/);
+    expect(text).toMatch(/Figure Helix 02.*3 control layers.*200 Hz.*1000 Hz/);
     fireEvent.click(screen.getByRole('button', { name: /^nvidia gr00t and sonic$/i }));
     const moved = container.querySelector('[data-chart-description]')?.textContent ?? '';
     expect(moved).not.toBe(text);
-    expect(moved).toMatch(/Latent-action hierarchy/);
+    expect(moved).toMatch(/GR00T N1.7.*compact movement codes.*50 Hz/);
   });
 
   it('TeacherStudent describes the contour gauge and tracks degradation', () => {

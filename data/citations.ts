@@ -312,8 +312,8 @@ export const CITATIONS: Citation[] = [
       'Mykel J. Kochenderfer',
     ],
     year: 2019,
-    // Retained landing and PDF identify v2, 11 March 2019; no ICRA venue proof.
-    venue: 'arXiv v2 (11 March 2019)',
+    // The ICRA proceedings record is DOI 10.1109/ICRA.2019.8793698.
+    venue: 'IEEE International Conference on Robotics and Automation (ICRA)',
     arxiv: '1810.02890',
     url: 'https://arxiv.org/abs/1810.02890',
     type: 'paper',
@@ -8234,8 +8234,7 @@ export const CITATIONS: Citation[] = [
   },
   {
     // arXiv 2303.05499 read 2026-08-22: 12 authors, submitted 2023-03-09.
-    // DBLP indexes the published version at ECCV 2024, so the registry
-    // year is 2024 and the preprint year is deliberately not used.
+    // ECVA's ECCV proceedings list all twelve authors, paper 6319.
     id: 'grounding-dino-2024',
     title:
       'Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection',
@@ -8254,7 +8253,7 @@ export const CITATIONS: Citation[] = [
       'Lei Zhang',
     ],
     year: 2024,
-    venue: 'arXiv 2024',
+    venue: 'European Conference on Computer Vision (ECCV)',
     arxiv: '2303.05499',
     url: 'https://arxiv.org/abs/2303.05499',
     type: 'paper',
@@ -21057,7 +21056,7 @@ export const CITATIONS: Citation[] = [
     id: 'primoretarget-2026',
     title: 'PriMoRetarget: Humanoid Motion Transfer Through Prioritized Motion Retargeting',
     authors: [
-      'Nicholas Ioannidis', 'Dun Yang', 'Max Smith', 'Tue Vu', 'Ziyu Zhang', 'Shayegan Omidshafiei', 'Xue Bin Peng',
+      'Nicholas Ioannidis', 'Dun Yang', 'Max Smith', 'Tue Vu', 'Ziyu Zhang', 'Ali Agha', 'Shayegan Omidshafiei', 'Xue Bin Peng',
     ],
     year: 2026,
     arxiv: '2610.12642',
@@ -21096,11 +21095,11 @@ export const CITATIONS: Citation[] = [
   // (HTTP 200; v1 11 Oct 2026). Courant Institute, New York University; Brown University; AMI Labs.
   {
     id: 'lehami-2026',
-    title: 'LeHami: Symplectic Latent Dynamics for World Models',
+    title: 'LeHami: Symplectic Latent Dynamics Toward Long-Horizon Rollouts in World Models',
     authors: ['Romina Yalovetzky', 'Randall Balestriero', 'Yann LeCun'],
     year: 2026,
     arxiv: '2610.15267',
-    url: 'https://arxiv.org/abs/2610.15267',
+    url: 'https://arxiv.org/abs/2610.15267v2',
     type: 'paper',
   },
   // caster-2026: added 2026-10-21. arXiv abstract page and PDF read

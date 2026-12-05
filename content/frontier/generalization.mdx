@@ -5,7 +5,7 @@ domain: frontier
 slug: generalization
 order: 3
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-05"
 citations:
   - pi05-2025
   - pi07-2026
@@ -15,10 +15,6 @@ citations:
   - gemini-robotics-2-2026
   - open-x-embodiment-2023
   - lin-data-scaling-laws-2024
-  - goldberg-data-gap-2025
-  - brooks-dexterity-2025
-  - karcini-position-2026
-  - bessemer-robotics-2026
   - droid-2024
   - rt2-2023
   - knowledge-insulation-paper-2025
@@ -69,12 +65,6 @@ Robot policies that generalize perform well in new environments (unseen rooms, c
 <Image id="droid-cook-lentils-rollouts-2024" />
 
 Robot data comes from few places. According to DROID's authors, even the most general policies are "mostly trained on data collected in a small number of environments" <Cite id="droid-2024" />.
-
-<div className="my-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
-  <Stat label="human video" value="20,854" note="hours, EgoScale pretraining" accent />
-  <Stat label="best measured" value="0.71" note="task completion at 20k hours" />
-  <Stat label="solved bar" value="&gt;90%" note="on N unseen homes; unmet" />
-</div>
 
 <span id="what-pi05-demonstrated" />
 ## π0.5 cleaned three unseen homes, trained mostly on other data
@@ -137,15 +127,15 @@ Transfer effectiveness depends on similarity between source and target embodimen
 <span id="the-scaling-evidence-and-what-it-measures" />
 ## EgoScale's law holds from 1k to 20k hours of human video
 
-NVIDIA's EgoScale trained a VLA on 20,854 hours of action-labeled <Term id="egocentric-video">egocentric human video</Term>, over twenty times prior efforts. Validation loss decreases logarithmically with training data (fit to $L = 0.024 - 0.003 \ln D$, where $D$ is training data size in thousands of hours; $R^2 = 0.9983$ across five scales). After post-training, task completion increases from 0.30 (with 1k hours of training data) to 0.71 (with 20k hours) <Cite id="egoscale-2026" />.
+EgoScale collected 20,854 hours of action-labelled <Term id="egocentric-video">first-person human video</Term>. The team trained five models on subsets from 1,000 to 20,000 hours. More video reduced the error in predicting wrist and hand movements on held-out human recordings. After further training on robot data, average task completion on hardware rose from 0.30 to 0.71 across those five scales <Cite id="egoscale-2026" />.
 
 <EgoScaleScaling defaultHorizonHours={250_000} className="my-6" />
 
-Extended, the completion fit crosses an impossible 100% near 250k hours; the authors "do not extrapolate beyond the measured range" <Cite id="egoscale-2026" />. The closest work to finding a scaling law for unseen settings is that of Lin et al., who find that performance "follows a roughly power-law relationship with the number of environments and objects" <Cite id="lin-data-scaling-laws-2024" />.
+The paper fits its scaling law to prediction error. The dashed line in the chart is the wiki’s fit to task completion. Extend it to about 250,000 hours and it predicts more than 100% completion. Lin et al. tested a different way to collect more varied training data. They varied the number of environments and objects and measured performance in unseen settings <Cite id="egoscale-2026" /> <Cite id="lin-data-scaling-laws-2024" />.
 
 In GR00T 2, including all its human video data (keeping the amount of robot data fixed) increased the success rate on unseen tasks from 18% to 41% on the real robot without showing signs of saturation <Cite id="gr00t-2-2026" />.
 
-Also: GR00T N1's data mix <Cite id="gr00t-n1-2025" />, N1.7's 20K EgoScale hours <Cite id="isaac-gr00t-repo-2026" /> ([Cross-Embodiment Transfer](/manipulation/cross-embodiment/)).
+GR00T N1 mixed real and simulated robot data. Its successor N1.7 used 20,000 hours of EgoScale video during pretraining. Follow the [cross-embodiment example](/manipulation/cross-embodiment/) to see what transfers when the robot’s body changes <Cite id="gr00t-n1-2025" /> <Cite id="isaac-gr00t-repo-2026" />.
 
 ## No published law yet predicts real-world success in unseen settings
 
@@ -165,17 +155,16 @@ The data keeps growing:
 | Gemini Robotics 2.5 | Practice in simulated twins; 30 to 100% higher success on 200 tasks <Cite id="gemini-robotics-2-5-2026" /> |
 | Xiaomi Robotics 1 | Over 100k hours from UMI grippers <Cite id="umi-2024" />; better results in unseen settings <Cite id="xiaomi-robotics-1-2026" /> |
 
-Bessemer says robotics' ChatGPT moment is "not here yet" <Cite id="bessemer-robotics-2026" />. Ken Goldberg calls the shortfall a 100,000-year data gap and argues that a combination of learning and engineering accelerates the deployment of robots <Cite id="goldberg-data-gap-2025" />.
-
-Also: Brooks on touch and priors <Cite id="brooks-dexterity-2025" />, Karcini on grounded supervision <Cite id="karcini-position-2026" />.
-
-The settling test is whether 10x or 100x more data, with no architecture change, yields proportional gains in unseen settings. Shi et al. find task diversity "more critical than per-task demonstration quantity" <Cite id="diversity-scaling-2025" />.
+If you can collect one more day of demonstrations, should the robot repeat a familiar task or try a new one? In Shi et al.’s experiments, adding different tasks helped generalization more than collecting more examples per task <Cite id="diversity-scaling-2025" />.
 
 <span id="what-solved-would-look-like" />
-## No system yet meets the solved bar of 90% across dozens of unseen homes
+<span id="no-system-yet-meets-the-solved-bar-of-90-across-dozens-of-unseen-homes" />
+## How would you test 90% success in unfamiliar homes?
 
-Generalization would be solved if someone showed a published, reproducible evaluation of one policy that could perform tasks in dozens of different, previously unseen homes at a success rate of over 90%, trained on no data collected in those homes. Customers of Physical Intelligence's API are still expected to do fine-tuning <Cite id="pi-api-beta-2026" />. Figure's Helix 2.5 model achieved 56% zero-shot on three whole-body tasks in 30 previously unseen homes (compared to 9% when the Index pretraining stage was removed), but Figure did not report how many trials were used to compute these numbers <Cite id="helix-2-5-2026" />.
+Suppose a customer requires a robot to finish over 90% of its jobs in unfamiliar homes. Keep every test home out of training. Give the same policy the same tasks across dozens of homes. Report how many jobs it finished in each home and how many it attempted. If the operator fine-tunes the policy on a customer’s examples, as Physical Intelligence’s API supports, count that as a separate test <Cite id="pi-api-beta-2026" />.
+
+Figure reported 56% zero-shot success across three whole-body tasks in 30 previously unseen homes. Removing its Index pretraining stage brought the score to 9%. Figure gave the percentages without the trial counts, so readers cannot recover the number of successful attempts <Cite id="helix-2-5-2026" />.
 
 <HelixZeroShotSuccess className="my-6" />
 
-The best result for EgoScale is 0.71, falling short of the target of 0.90, even on a friendlier metric after post-training <Cite id="egoscale-2026" />. The straight-line fit would reach the target value of 0.90 only with about 111k hours of data, which is five times beyond the measured range.
+EgoScale gives partial credit for finishing a stage of a task. A policy could reach and grasp an object on every attempt, yet never put it down in the right place. Its average completion score would then be positive even with zero successful trials. Testing the 90% criterion above would require counting whole-task successes in held-out homes <Cite id="egoscale-2026" />.

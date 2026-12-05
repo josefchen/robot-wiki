@@ -46,7 +46,6 @@ import {
   plateauCompletion,
   plateauLoss,
   sliderToHours,
-  solvedBarCrossingHours,
   validationLoss,
 } from '@/lib/egoscale-law';
 import { MOTION_STAGE_TYPE } from '@/lib/motion-tokens';
@@ -198,7 +197,7 @@ export function EgoScaleScaling({
     setSliderValue(hoursToSlider(defaultHorizonHours));
   }
   const horizon = sliderToHours(sliderValue);
-  const extrapolating = horizon > MEASURED_MAX_HOURS * 1.001;
+  const extrapolating = horizon > MEASURED_MAX_HOURS;
   const preset =
     (Object.keys(PRESET_HOURS) as HorizonPreset[]).find(
       (id) => hoursToSlider(PRESET_HOURS[id]) === sliderValue,
@@ -263,8 +262,8 @@ export function EgoScaleScaling({
   const barRelation = pastImpossible
     ? 'past 100%, which is impossible'
     : fitAtHorizon >= SOLVED_BAR_SCORE
-      ? 'past the solved bar'
-      : 'below the solved bar';
+      ? 'at or above the 90% reference line'
+      : 'below the 90% reference line';
 
   const state = roleColour('state');
   const value = roleColour('value');
@@ -311,10 +310,19 @@ export function EgoScaleScaling({
     },
   ]);
 
-  const description =
-    defaultHorizonHours !== DEFAULT_HORIZON_HOURS
-      ? `The generalization prediction-step law panel is seeded past the 100 percent crossing: validation loss still falls from ${formatLoss(validationLoss(MEASURED_MIN_HOURS))} at 1k hours to ${formatLoss(validationLoss(MEASURED_MAX_HOURS))} at 20k hours, but the completion fit is already flagged as impossible at the ${formatHours(horizon)} horizon rather than drawn through 100 percent.`
-      : `Validation loss falls from ${formatLoss(validationLoss(MEASURED_MIN_HOURS))} at 1k hours to ${formatLoss(validationLoss(MEASURED_MAX_HOURS))} at 20k hours, the end of the measured range, while task completion rises from 0.30 to 0.71; past that boundary the dashed extrapolation to the ${formatHours(horizon)} horizon reads ${formatLoss(lawAtHorizon)} if the law holds against ${formatLoss(plateauAtHorizon)} at the plateau, the shaded scenario band between them is a scenario bracket and not a confidence interval, the completion fit stays below the 90 percent solved bar until ${Math.round(solvedBarCrossingHours() / 1000)}k hours, and it exceeds 100 percent past ${Math.round(impossibleHours / 1000)}k hours, which the chart flags instead of drawing.`;
+  const measuredReading = `At ${plainHours(MEASURED_MAX_HOURS)} hours the measured average task completion was ${percent(lastMeasured.score)}.`;
+  let description = measuredReading;
+  if (extrapolating) {
+    const projection = pastImpossible
+      ? 'the completion trend exceeds 100%, an impossible result.'
+      : `the completion trend predicts ${percent(fitAtHorizon)}.`;
+    description += ` At ${plainHours(horizon)} hours ${projection}`;
+  }
+  if (showLaw) {
+    description += extrapolating
+      ? ` The validation loss would be ${formatLoss(lawAtHorizon)} if the trend continued or ${formatLoss(plateauAtHorizon)} if it levelled off.`
+      : ` The paper’s fitted validation loss is ${formatLoss(lawAtHorizon)} at this scale.`;
+  }
 
   // The first note names the end of the measurements and rings the last
   // measured score; it is written from the left edge because the shaded
@@ -340,9 +348,9 @@ export function EgoScaleScaling({
   if (!extrapolating) {
     readout = (
       <>
-        At {shortHours(MEASURED_MAX_HOURS)} hours, the most the study measured, robots finished{' '}
+        At {shortHours(MEASURED_MAX_HOURS)} hours, the most the study measured, average task completion was{' '}
         <span data-testid="completion-readout" style={{ color: value }}>
-          {percent(lastMeasured.score)} of each task (a score of {formatScore(lastMeasured.score)})
+          {percent(lastMeasured.score)} (a score of {formatScore(lastMeasured.score)})
         </span>
         .
       </>
@@ -352,7 +360,7 @@ export function EgoScaleScaling({
       <>
         At {shortHours(horizon)} hours a straight line would{' '}
         <span data-testid="completion-readout" style={{ color: value }}>
-          pass 100% (a score of {formatScore(fitAtHorizon)}), which is impossible
+          reach {(fitAtHorizon * 100).toFixed(2)}% task completion, which is impossible
         </span>
         .
       </>
@@ -363,7 +371,7 @@ export function EgoScaleScaling({
         At {shortHours(horizon)} hours the trend line scores{' '}
         <span data-testid="completion-readout" style={{ color: value }}>
           {formatScore(fitAtHorizon)}, or {percent(fitAtHorizon)},{' '}
-          {fitAtHorizon >= SOLVED_BAR_SCORE ? 'past' : 'still below'} the bar for solved
+          {fitAtHorizon >= SOLVED_BAR_SCORE ? 'above' : 'below'} the 90% reference line
         </span>
         .
       </>
@@ -375,7 +383,7 @@ export function EgoScaleScaling({
       figureId="egoscale-scaling"
       className={className}
       kicker="EgoScale scaling law"
-      heading="Robots improve with more video; beyond 20,000 hours is guesswork"
+      heading="How far does task completion rise with more human video?"
       controls={
         <PresetGroup<HorizonPreset>
           label="How much video?"
@@ -433,7 +441,7 @@ export function EgoScaleScaling({
         >
           <PlotStage
             viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-            aria-label={`Task completion against hours of human video, measured from 1,000 to 20,000 hours, with a straight-line trend extended to ${plainHours(horizon)} hours (${formatHours(horizon)})${showLaw ? ', above the paper\'s validation-loss law' : ''}`}
+            aria-label={showLaw ? 'Task completion and validation loss by training hours' : 'Task completion by training hours'}
             aria-describedby={descriptionId}
           >
             {/* Everything right of 20k hours is not measured: shaded. */}
@@ -524,7 +532,7 @@ export function EgoScaleScaling({
                 strokeDasharray={CHART_STROKE.dash}
               />
               <DirectLabel x={SCORE_PANEL.left + 6} y={f(solvedY - 5)} role="reference">
-                the bar for &quot;solved&quot;
+                90% completion
               </DirectLabel>
             </g>
 
@@ -611,7 +619,7 @@ export function EgoScaleScaling({
           </PlotStage>
         </FigureStage>
       }
-      caption="More human video meant more finished tasks; the study stopped at 20,000 hours, so further gains are unproven."
+      caption="The five dots show average task completion after training. The study’s largest measured model used 20,000 hours of human video."
       method={
         <>
           <p data-testid="scaling-legend">

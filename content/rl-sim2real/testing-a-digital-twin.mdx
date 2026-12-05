@@ -7,6 +7,7 @@ order: 10
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - roboline-2026
   - mujoco-primal-noslip-2026
   - openamrobot-rc1-2026
   - ftc-sim-bus-2026
@@ -122,6 +123,12 @@ DexFaith reconstructed a grasp from a single camera view, using a mesh of known 
 | Measured motion | 3 cm | 6 of 224 |
 
 The position error measures the path of the object's center over the whole clip. The rules also check rotation, contact, penetration and whether the hand lifts and holds the object. The 10 cm rule allows about 29 degrees of rotation error. The 3 cm rule allows 30 degrees. A virtual grasp can therefore follow a misplaced reconstruction. A recording of the object's actual path gives you a way to catch the error before using that replay to teach a policy. [Replay definitions](https://arxiv.org/html/2612.01407v1#S3.SS1) · [Confirmation results, table 2](https://arxiv.org/html/2612.01407v1#S4.T2)
+
+### Can a robot look toward a speaker and still arrive?
+
+RoboLINE uses first-person recordings to reconstruct scenes and retarget human motion to a simulated humanoid. On the held-out Social-MP3D navigation test, the team ran the policy with and without timed turns toward a speaker. The destination stayed the same. Success required reaching within 20 cm of the goal without touching a person <Cite id="roboline-2026" />.
+
+The simulated success rate went from 53.47% without timed turns to 52.08% with them, averaged over three seeds and two schedules. The paper’s G1 demonstrations put a simulated body into real-world captures. A trial with a physical humanoid and a live moving speaker would test how well recorded audio and reconstructed geometry predict that interaction <Cite id="roboline-2026" />. [Paired navigation results](https://arxiv.org/html/2612.06297v1#S3.T1) · [Simulated G1 demonstrations](https://research.nvidia.com/labs/amri/projects/RoboLINE/)
 
 ### What happens if the simulated table is too low?
 

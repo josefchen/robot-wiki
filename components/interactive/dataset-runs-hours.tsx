@@ -87,9 +87,7 @@ const longestOther = Math.max(...OTHERS.map(secondsPerRun));
 
 const CAPTION = `FineART's runs average ${runLengthInWords(secondsPerRun(LONG))}; every other dataset's runs average under 20 seconds.`;
 
-const DESCRIPTION = `Five robot datasets by runs and hours: ${DATASET_RUNS_HOURS.map(
-  (d) => `${d.label} ${d.runs.toLocaleString('en-US')} runs and ${d.hours.toLocaleString('en-US')} hours`,
-).join(', ')}. AgiBot World has about ${RUN_RATIO} times FineART's runs but ${(MOST_RUNS.hours / LONG.hours).toFixed(1)} times its hours, because FineART's runs average ${runLengthInWords(secondsPerRun(LONG))} and the other four average ${Math.round(shortest)} to ${Math.round(longestOther)} seconds.`;
+const DESCRIPTION = `${MOST_RUNS.label} has about ${RUN_RATIO} times as many runs as ${LONG.label} and ${(MOST_RUNS.hours / LONG.hours).toFixed(1)} times as many hours. A ${LONG.label} run averages ${runLengthInWords(secondsPerRun(LONG))}. The other four datasets average ${Math.round(shortest)} to ${Math.round(longestOther)} seconds per run.`;
 
 function Point({ d }: { d: Dataset }) {
   const x = xFor(d.runs);

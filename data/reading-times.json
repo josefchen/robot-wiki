@@ -28,7 +28,7 @@
     "minutes": 7
   },
   "manipulation/hierarchical": {
-    "words": 2344,
+    "words": 2492,
     "minutes": 12
   },
   "manipulation/rl-finetuning": {
@@ -44,7 +44,7 @@
     "minutes": 8
   },
   "manipulation/knowledge-insulation": {
-    "words": 985,
+    "words": 998,
     "minutes": 5
   },
   "manipulation/robot-learning-roadmap": {
@@ -96,7 +96,7 @@
     "minutes": 7
   },
   "rl-sim2real/reward-design-mpc": {
-    "words": 1899,
+    "words": 1898,
     "minutes": 9
   },
   "rl-sim2real/offline-rl": {
@@ -104,8 +104,8 @@
     "minutes": 7
   },
   "rl-sim2real/testing-a-digital-twin": {
-    "words": 2424,
-    "minutes": 12
+    "words": 2552,
+    "minutes": 13
   },
   "rl-sim2real/choosing-robot-training-data": {
     "words": 1802,
@@ -124,7 +124,7 @@
     "minutes": 10
   },
   "world-models/jepa": {
-    "words": 1402,
+    "words": 1423,
     "minutes": 7
   },
   "world-models/generative-sim": {
@@ -152,7 +152,7 @@
     "minutes": 10
   },
   "data-hardware/hardware-taxonomy": {
-    "words": 3644,
+    "words": 3647,
     "minutes": 18
   },
   "data-hardware/teleop-rigs": {
@@ -184,11 +184,11 @@
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
-    "words": 2970,
+    "words": 3066,
     "minutes": 15
   },
   "data-hardware/robojev-success-detection": {
-    "words": 921,
+    "words": 1055,
     "minutes": 5
   },
   "classical/kinematics": {
@@ -248,7 +248,7 @@
     "minutes": 13
   },
   "frontier/generalization": {
-    "words": 1659,
+    "words": 1625,
     "minutes": 8
   },
   "frontier/competing-theses": {

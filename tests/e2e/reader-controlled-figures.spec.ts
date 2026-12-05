@@ -11,6 +11,19 @@ const figures = [
   ['rl-sim2real/sim2real-transfer', 'teacher-student'],
 ] as const;
 
+test('changing the EgoScale preset updates the accessible measurement and projection', async ({ page }) => {
+  await page.goto('/frontier/generalization/');
+  const figure = page.locator('[data-figure-frame="egoscale-scaling"]');
+  const measured = figure.getByTestId('egoscale-preset-measured');
+  const chart = figure.getByRole('img');
+  await waitForHydration(measured);
+  await expect(chart).toHaveAccessibleDescription(/250,000 hours.*exceeds 100%/);
+  await measured.press('Enter');
+  await expect(chart).toHaveAccessibleDescription('At 20,000 hours the measured average task completion was 71%.');
+  await figure.getByTestId('egoscale-preset-five').press('Enter');
+  await expect(chart).toHaveAccessibleDescription(/100,000 hours.*predicts 89%/);
+});
+
 async function readerSees(figure: Locator) {
   return figure.evaluate((root) => ({
     controls: [...root.querySelectorAll('input, [aria-pressed="true"]')].map((control) =>

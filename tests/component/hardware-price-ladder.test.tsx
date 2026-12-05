@@ -99,7 +99,9 @@ describe('HardwarePriceLadder', () => {
     renderFigure();
     const stage = screen.getByRole('img', { name: /Listed prices of arms, humanoids and robot computers/ });
     const described = document.getElementById(stage.getAttribute('aria-describedby') ?? '');
-    expect(described).toHaveTextContent('humanoids from $2,490 (FF Nova) to $29,900 (Unitree H2)');
+    expect(described).toHaveTextContent('Humanoid prices run from $2,490 to $29,900.');
+    expect(described).toHaveTextContent('$2,999 to $4,999 each in orders of at least 1,000');
+    expect(screen.getByTestId('hardware-price-dot-key')).toHaveTextContent('per module at 1,000 units or more');
     expect((stage.getAttribute('aria-label') ?? '').length).toBeLessThan(described?.textContent?.length ?? 0);
     const links = [...screen.getByTestId('hardware-price-ladder-source').querySelectorAll('a')].map((a) => a.getAttribute('href'));
     expect(links).toEqual(records.map((r) => r.url));

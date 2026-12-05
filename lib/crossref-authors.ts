@@ -117,6 +117,8 @@ function nameKey(name: string): string {
     .replace(/ö/g, 'oe')
     .replace(/ü/g, 'ue')
     .replace(/ß/g, 'ss')
+    .replace(/[‘’]/g, "'")
+    .replace(/[‐‑]/g, '-')
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/\./g, '')
@@ -296,35 +298,41 @@ export function compareCitationAuthors(
     if (!publishedVenue && citation.authors.length !== work.authors.length) {
       add('author-count', `author count ${citation.authors.length} vs ${sourceName} ${work.authors.length}`);
     }
-    // Alignment-based pairing (added 2026-08-20 with the arXiv extension):
-    // pair each registry author with the source author whose family key
-    // matches, falling back to positional pairing when the lists line up or
-    // a name matches nothing. Pure positional pairing produces cascading
-    // false mismatches whenever the source list carries one stray or split
-    // element (the arXiv feed prints a literal ":" author for GR00T N1 and
-    // splits "Mojtaba Komeili" into two elements for V-JEPA 2), and the
-    // first real defect after such a shift is still caught, because a
-    // family that does not exist anywhere in the source list cannot be
-    // paired and is reported at its registry position.
-    const usedSource = new Set<number>();
-    const pairOf = (i: number): number => {
-      const { family: registryFamily } = splitRegisteredName(citation.authors[i]!, '');
-      for (let j = 0; j < work.authors.length; j++) {
-        if (usedSource.has(j)) continue;
-        if (familyKey(registryFamily) === familyKey(work.authors[j]!.family)) return j;
-      }
-      // Fall back to positional pairing when the family matches nothing
-      // (including the plain i-th slot), so a wrong family name is compared
-      // and reported against its positional counterpart.
-      return usedSource.has(i) || i >= work.authors.length ? -1 : i;
-    };
-    const paired = Math.min(citation.authors.length, work.authors.length);
+    // Reserve complete matches first. A missing author must not consume the
+    // next contributor and shift every later comparison in a long byline.
+    const remaining = new Set(work.authors.keys());
     const pairing = new Map<number, number>();
-    for (let i = 0; i < paired; i++) {
-      const j = pairOf(i);
-      if (j === -1) continue;
-      usedSource.add(j);
+    function pair(i: number, j: number) {
       pairing.set(i, j);
+      remaining.delete(j);
+    }
+    const registered = citation.authors;
+    const printed = work.authors.map(author => nameKey([author.given, author.family].filter(Boolean).join(' ')));
+    for (const [i, author] of registered.entries()) {
+      const key = nameKey(author);
+      const j = printed.findIndex((name, index) => remaining.has(index) && name === key);
+      if (j !== -1) pair(i, j);
+    }
+    // Family matches still undergo given-name and initial-expansion checks.
+    for (const [i, author] of registered.entries()) {
+      if (pairing.has(i)) continue;
+      for (const j of remaining) {
+        const family = work.authors[j]!.family;
+        if (familyKey(splitRegisteredName(author, family).family) === familyKey(family)) {
+          pair(i, j);
+          break;
+        }
+      }
+    }
+    // Compare genuinely different names in their remaining printed order.
+    const leftover = [...remaining].values();
+    for (const i of registered.keys()) {
+      if (pairing.has(i)) continue;
+      const next = leftover.next();
+      if (next.done) break;
+      pair(i, next.value);
+    }
+    for (const [i, j] of pairing) {
       const problem = compareAuthorName(citation.authors[i]!, work.authors[j]!, sourceName);
       if (problem !== null) add('author-mismatch', `author ${i + 1}: ${problem}`, i + 1);
     }
@@ -336,10 +344,8 @@ export function compareCitationAuthors(
     // arise there; a registry initial against a full arXiv name is the
     // acceptable direction and is never an expansion.
     if (!publishedVenue) {
-      for (let i = 0; i < paired; i++) {
+      for (const [i, j] of pairing) {
         const registered = citation.authors[i]!;
-        const j = pairing.get(i);
-        if (j === undefined) continue;
         const crossref = work.authors[j]!;
         if (!isInitialOnlyName(crossref.given)) continue;
         const { given: registeredGiven } = splitRegisteredName(registered, crossref.family);

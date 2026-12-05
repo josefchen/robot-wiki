@@ -173,7 +173,10 @@ function describe(round: number): string {
   const { up, down, loop } = tally(state);
   const highest = Math.max(...state.levels);
   const lowest = Math.min(...state.levels);
-  return `After round ${round}, the ${ROBOTS} illustrative robots train on levels ${lowest} to ${highest} of ${LEVELS}; this round ${up} crossed their patch and moved up, ${down} covered under half the commanded distance and moved down, and ${loop} solved the hardest level and were sent back to a random one.`;
+  if (round === 0) return `All ${ROBOTS} robots start on level 1 of ${LEVELS}. The first training round determines which robots advance.`;
+  const range = lowest === highest ? `level ${lowest}` : `levels ${lowest} to ${highest}`;
+  const reassigned = loop > 0 ? ` After finishing level ${LEVELS}, ${loop} drew a new level at random.` : '';
+  return `After round ${round}, the ${ROBOTS} robots occupy ${range} of ${LEVELS}. In this round ${up} moved up after crossing their patch and ${down} moved down after covering less than half the commanded distance.${reassigned}`;
 }
 
 const countIn = (round: number) => {

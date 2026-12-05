@@ -61,16 +61,14 @@ import { MotInsulation } from '@/components/interactive/mot-insulation';
 <MotInsulation className="my-6" />
 
 <div className="my-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-  <Stat label="Training steps" value="7.5x fewer" note="π0.5 + KI versus π0, table bussing" accent />
+  <Stat label="Training steps" value="7.5×" note="steps π0 needed relative to π0.5 + KI on table bussing" accent />
   <Stat label="VLM backbone" value="3B params" note="per Physical Intelligence" />
   <Stat label="Action expert" value="300M params" note="paper configuration" />
 </div>
 
 ## KI uses action tokens and an action expert at once
 
-The first VLAs wrote actions as words: RT-2 rounds each action number to one of 256 levels, as RT-1 did <Cite id="rt1-2022" /> <Cite id="rt2-2023" />. Physical Intelligence wanted finer control over fast movements <Cite id="knowledge-insulation-2025" />. Its π0 model paired PaliGemma with an action expert that predicts continuous movements <Cite id="paligemma-2024" /> <Cite id="pi0-2024" />. The team trained π0.5 in two stages, first with tokens and then with a new flow-matching expert <Cite id="pi05-2025" />. Knowledge insulation trains both together <Cite id="knowledge-insulation-paper-2025" />.
-
-Also: OpenVLA's 256 levels <Cite id="openvla-2024" />.
+The first VLAs wrote actions as words: RT-2 rounds each action number to one of 256 levels, as RT-1 did <Cite id="rt1-2022" /> <Cite id="rt2-2023" />. Physical Intelligence wanted finer control over fast movements <Cite id="knowledge-insulation-2025" />. Its π0 model paired PaliGemma with an action expert that predicts continuous movements <Cite id="paligemma-2024" /> <Cite id="pi0-2024" />. The team trained π0.5 in two stages, first with tokens and then with a new flow-matching expert <Cite id="pi05-2025" />. Knowledge insulation trains both together <Cite id="knowledge-insulation-paper-2025" />. OpenVLA also used 256 levels per action dimension <Cite id="openvla-2024" />.
 
 ## A new expert damages the backbone
 
@@ -88,7 +86,7 @@ The compute cost of producing both outputs is about 20% higher <Cite id="knowled
 
 ## Insulation trains faster
 
-Compared to π0.5 + KI, a many-robot π0 generalist required 7.5 times as many training steps to attain comparable performance on the table-bussing task, and π0-FAST specialists required twice as much wall-clock time (autoregressive, token-by-token generation is slow). On a mobile manipulation task requiring the robot to place unseen objects into a drawer, co-training with web data was found to confer the greatest improvement in generalization <Cite id="knowledge-insulation-paper-2025" /> <Cite id="knowledge-insulation-2025" />.
+On table bussing, the π0 generalist needed 7.5 times as many training steps as π0.5 + KI to reach similar performance. The team also timed a specialist doing the task. π0-FAST took about twice as long to clear the table. That second comparison measures execution time. In a separate test, a mobile robot had to put unfamiliar objects in a drawer. Training on web data gave the largest improvement in generalization <Cite id="knowledge-insulation-paper-2025" /> <Cite id="knowledge-insulation-2025" />.
 
 The stop-gradient alone does not adapt the backbone: frozen, the paper's shirt-folding policy scores 0%. FAST supervision provides the learning signal for the backbone <Cite id="knowledge-insulation-paper-2025" />.
 

@@ -574,7 +574,8 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'onesteer-2026',
     title: 'OneSteer: Unlocking Steerable General Humanoid Motion Tracking via One-Step Diffusion Whole-Body Control',
-    authors: ['Yifei Huang', 'Yazhao Yang', 'Weijia Li', 'Zhiheng Ma', 'Dian Shen'],
+    authors: ['Yifei Huang', 'Yazhao Yang', 'Weijia Li', 'Tianle Shi', 'Ji Jin', 'Zhihui Cai', 'Zihao Liu',
+      'Jianzhuang Zhao', 'Songlin Dong', 'Xinyuan Chang', 'Yihong Gong', 'Dian Shen', 'Zhiheng Ma'],
     year: 2026,
     venue: 'arXiv preprint',
     arxiv: '2610.41354',

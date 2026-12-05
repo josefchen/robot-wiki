@@ -470,6 +470,22 @@ async function proseFindings() {
   }
 }
 
+async function reviewCitationBylines() {
+  try {
+    let stdout;
+    try {
+      ({ stdout } = await exec(process.execPath, ['scripts/check-crossref-authors.ts', '--json'], { maxBuffer: 4_000_000 }));
+    } catch (error) {
+      // The standalone command exits 1 when editors have discrepancies to read.
+      if (error.code !== 1 || !error.stdout?.trim().startsWith('{')) throw error;
+      stdout = error.stdout;
+    }
+    return { status: 'checked', ...JSON.parse(stdout) };
+  } catch (error) {
+    return { status: 'unavailable', error: error.stderr || error.message };
+  }
+}
+
 function previousUpdates() {
   const dir = values['out-dir'];
   if (!dir || !existsSync(dir)) return null;
@@ -497,6 +513,7 @@ const report = {
   questionCopy, newsRowReview, renderedFigures, renderedTables, tableEvidenceReview, sourceLists, longSentences: dense.sort((a, b) => b.words - a.words),
   repeatedSentences: repeats, repeatedCitationGroups, sharedPassages: overlaps, sharedEvidence, reviewQueue,
   liveChecks: values.live ? await checkTrialCounts() : [],
+  citationBylines: values.live ? await reviewCitationBylines() : null,
   sourceUpdates: values.live ? await checkSourceUpdates([...articles, newsSources], projects, previousUpdates(), now.toISOString(), sampledIds) : null,
   sourceIdentity: values.live ? await identifySources() : [],
   published: values.live ? await publishedBaseline() : null,

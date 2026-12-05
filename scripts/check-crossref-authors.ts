@@ -6,9 +6,8 @@
  * names, year and title against the record, using the pure comparison in
  * lib/crossref-authors.ts:
  *
- *  - DOI-bearing urls (56 of 319 as of 2026-08-20): api.crossref.org.
- *  - arxiv.org abs/pdf urls (147 of 319; every one also carries the
- *    schema's bare `arxiv` id field): the arXiv Atom API
+ *  - DOI-bearing urls: api.crossref.org.
+ *  - arxiv.org abs/pdf urls, at the revision cited: the arXiv Atom API
  *    (https://export.arxiv.org/api/query?id_list=<id>), projected by
  *    lib/arxiv-authors.ts into the same record shape, so the comparison
  *    rules are shared, not duplicated.
@@ -26,10 +25,8 @@
  * reports only family-name mismatches and contradicted given names — never
  * a year, title or author-count divergence against the preprint record.
  *
- * DOCUMENTED RESIDUE — what no automated author check can reach. The 116
- * remaining citations (count re-derivable: node -e over data/citations.ts,
- * filtering out DOI-bearing and arxiv.org urls) carry neither a DOI nor an
- * arXiv id, so no machine-readable byline exists for them. By registry
+ * DOCUMENTED RESIDUE — the JSON report counts citations outside the
+ * coverage of these two services by registry
  * `type`: `docs` (vendor and regulator documentation, GitHub repos, FDA
  * 510(k) records, ISO standard pages), `blog` (lab and company posts),
  * `press` (news releases and news coverage), and `paper` (a handful of
@@ -53,7 +50,8 @@
  * Pragmatics: Crossref responses are cached in .crossref-cache/ (gitignored)
  * keyed by DOI, arXiv Atom responses in .arxiv-cache/ keyed by a
  * comma-joined sorted id batch (arXiv serves up to ~100 ids per query, so
- * a full sweep is two requests, and re-runs are free). arXiv asks for one
+ * the sweep keeps exact revisions in separate batches). Mutable records
+ * expire after seven days. arXiv asks for one
  * request every three seconds, so batch fetches wait BETWEEN_ARXIV_MS
  * between them; a fetch that still fails is reported as UNVERIFIED (exit
  * stays 0 for transient network failures alone — never let flakiness train
@@ -61,10 +59,10 @@
  * exits 1.
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { CITATIONS } from '../data/citations.ts';
+import { CITATIONS, getCitation } from '../data/citations.ts';
 import { extractDoi } from '../lib/citation-links.ts';
 import {
   compareCitationAuthors,
@@ -84,6 +82,12 @@ const FETCH_TIMEOUT_MS = 20_000;
 const BETWEEN_FETCH_MS = 150;
 const BETWEEN_ARXIV_MS = 3_100; // arXiv asks for >= 1 request / 3 seconds
 const ARXIV_BATCH_SIZE = 100;
+const CACHE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+
+function cacheUsable(path: string, immutable = false): boolean {
+  const entry = statSync(path, { throwIfNoEntry: false });
+  return entry !== undefined && (immutable || Date.now() - entry.mtimeMs < CACHE_MAX_AGE_MS);
+}
 
 interface Args {
   id?: string;
@@ -105,7 +109,7 @@ function parseArgs(argv: string[]): Args {
 async function cachedFetchWork(doi: string): Promise<{ record: CrossrefWorkRecord | null; error?: string }> {
   await mkdir(CROSSREF_CACHE_DIR, { recursive: true });
   const cachePath = join(CROSSREF_CACHE_DIR, `${doi.replace(/\//g, '_')}.json`);
-  if (existsSync(cachePath)) {
+  if (cacheUsable(cachePath)) {
     const cached = JSON.parse(await readFile(cachePath, 'utf8')) as { record: CrossrefWorkRecord | null };
     return { record: cached.record };
   }
@@ -128,7 +132,7 @@ async function cachedFetchWork(doi: string): Promise<{ record: CrossrefWorkRecor
 }
 
 /**
- * Fetch Atom entries for a batch of bare arXiv ids (one request per batch,
+ * Fetch Atom entries for a batch of current ids or exact revisions (one request per batch,
  * cached). Returns the ids the batch could NOT resolve, so the sweep can
  * report them UNVERIFIED rather than skipping them silently.
  */
@@ -143,7 +147,8 @@ async function fetchArxivBatch(
     `${createHash('sha1').update(key).digest('hex')}.xml`,
   );
   let xml: string | null = null;
-  if (existsSync(cachePath)) {
+  const pinned = ids.every(id => /v\d+$/.test(id));
+  if (cacheUsable(cachePath, pinned)) {
     xml = await readFile(cachePath, 'utf8');
   } else {
     const url = `https://export.arxiv.org/api/query?id_list=${key}&max_results=${ARXIV_BATCH_SIZE}`;
@@ -166,7 +171,7 @@ async function fetchArxivBatch(
       };
     }
   }
-  const records = parseArxivAtom(xml);
+  const records = parseArxivAtom(xml, pinned);
   const unresolved = ids.filter((id) => !records.has(id));
   return { records, unresolved };
 }
@@ -182,12 +187,16 @@ async function sweepArxiv(
   targets: { id: string; arxivId: string }[],
 ): Promise<SweepResult> {
   const result: SweepResult = { divergences: [], unverified: [], doiChecked: 0, arxivChecked: 0 };
-  for (let i = 0; i < targets.length; i += ARXIV_BATCH_SIZE) {
-    const batch = targets.slice(i, i + ARXIV_BATCH_SIZE);
+  // Keep lookup keys for current papers separate from exact revisions.
+  const batches: (typeof targets)[] = [];
+  for (const pinned of [false, true]) {
+    const group = targets.filter(target => /v\d+$/.test(target.arxivId) === pinned);
+    for (let i = 0; i < group.length; i += ARXIV_BATCH_SIZE) batches.push(group.slice(i, i + ARXIV_BATCH_SIZE));
+  }
+  for (const [index, batch] of batches.entries()) {
     const { records, error } = await fetchArxivBatch(batch.map((t) => t.arxivId));
-    const byArxivId = new Map(CITATIONS.map((c) => [c.arxiv ?? extractArxivId(c.url) ?? '', c]));
     for (const target of batch) {
-      const citation = byArxivId.get(target.arxivId)!;
+      const citation = getCitation(target.id)!;
       const record = records.get(target.arxivId);
       if (record === undefined) {
         result.unverified.push({
@@ -214,7 +223,7 @@ async function sweepArxiv(
         result.divergences.push({ id: citation.id, source: `arXiv ${target.arxivId}`, kind: d.kind, problem: d.problem });
       }
     }
-    if (i + ARXIV_BATCH_SIZE < targets.length) {
+    if (index + 1 < batches.length) {
       await new Promise((r) => setTimeout(r, BETWEEN_ARXIV_MS));
     }
   }
@@ -245,7 +254,7 @@ async function main(): Promise<number> {
       if (c.url ? extractDoi(c.url) : null) return false;
       return extractArxivId(c.url) !== null && matchesFilter(c.id);
     })
-    .map((c) => ({ id: c.id, arxivId: extractArxivId(c.url)! }));
+    .map((c) => ({ id: c.id, arxivId: extractArxivId(c.url, true)! }));
   if (doiTargets.length === 0 && arxivTargets.length === 0) {
     console.error(`No DOI-bearing or arXiv citations${args.id ? ` matching id ${args.id}` : ''}.`);
     return 1;

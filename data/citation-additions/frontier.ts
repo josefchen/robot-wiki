@@ -7,6 +7,22 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'memjev-2026', title: 'MemJev: Training Jev for Hierarchical Action Policy with Recurrent Visual Memory',
+    authors: ['Jangho Park', 'Beomsu Kim', 'Gihyun Kwon', 'Jong Chul Ye'], year: 2026, venue: 'arXiv preprint',
+    arxiv: '2611.35688', url: 'https://arxiv.org/abs/2611.35688', type: 'paper',
+  },
+  {
+    id: 'lebox-2026', title: 'LeBox: A Self-Resetting, Self-Scoring Task Board for Low-Cost Real-World Evaluation of Robot Manipulation Policies',
+    authors: ['Simon Cowling'], year: 2026, venue: 'arXiv design paper',
+    arxiv: '2612.02474', url: 'https://arxiv.org/abs/2612.02474', type: 'paper',
+  },
+  {
+    id: 'roboline-2026', title: 'RoboLINE: Learning Interaction-Aware Navigation from Egocentric Human Videos',
+    authors: ['Mingfei Chen', 'Amrita Mazumdar', 'Elie Aljalbout', 'Alperen Degirmenci', 'Shengze Wang', "Claudia D'Arpino",
+      'Christian Jacobsen', 'Yashraj Narang', 'Eli Shlizerman', 'Shalini De Mello', 'Koki Nagano'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.06297', url: 'https://arxiv.org/abs/2612.06297', type: 'paper',
+  },
+  {
     id: 'dexndf-2026', title: 'DexNDF: Object-Aware Geometric Dexterous Hand Priors',
     authors: ['Zuhao Liu', 'Tolga Birdal'], year: 2026, venue: 'arXiv preprint',
     arxiv: '2612.06306', url: 'https://arxiv.org/abs/2612.06306', type: 'paper',

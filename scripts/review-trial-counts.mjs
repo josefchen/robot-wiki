@@ -4,7 +4,7 @@ import matter from 'gray-matter';
 import { JSDOM } from 'jsdom';
 import { CITATIONS } from '../data/citations.ts';
 import { checkActChunks, checkAlarmClock, checkAnyH, checkCleo, checkImpactReference, checkSmolPretraining, checkSudoPicks } from './review-action-evidence.mjs';
-import { checkCrossformerFlight, checkFrontierStops, checkLightNav, checkParkourCourses, checkTiltedHeading } from './review-navigation-evidence.mjs';
+import { checkCrossformerFlight, checkFrontierStops, checkLightNav, checkParkourCourses, checkRoboLineTurns, checkTiltedHeading } from './review-navigation-evidence.mjs';
 import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkGripWorld, checkPlannerWait } from './review-world-models.mjs';
 import { checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkTactileTrials } from './review-transfer-evidence.mjs';
@@ -238,6 +238,7 @@ async function trackerMeans(body) {
 
 export async function checkTrialCounts() {
   const checks = [
+    ['content/rl-sim2real/testing-a-digital-twin.mdx', body => checkRoboLineTurns(body, readPublic)],
     ['content/frontier/zero-shot-and-one-shot.mdx', body => checkHandPoseError(body, readPublic)],
     ['content/manipulation/cross-embodiment.mdx', body => checkCrossformerFlight(body, readFileSync('content/data-hardware/datasets.mdx', 'utf8'), readPublic)],
     ['content/classical/kinematics.mdx', body => checkTiltedHeading(body, readPublic)],

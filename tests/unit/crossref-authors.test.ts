@@ -411,3 +411,14 @@ describe('crossrefAuthorExceptionProblems (the exceptions file is validated, not
     expect(crossrefAuthorExceptionProblems(CROSSREF_AUTHOR_EXCEPTIONS)).toEqual([]);
   });
 });
+it('keeps the later authors aligned when one byline includes an extra contributor', () => {
+  const work = { authors: [
+    { given: 'Kim', family: 'Li' }, { given: 'Jo', family: 'Li' }, { given: 'Anne', family: 'Smith' },
+  ], years: [2026] };
+  const citation = { id: 'two-editions', title: 'Paper', year: 2026, authors: ['Fran New', 'Kim Li', 'Jo Li', 'Anne Smith'] };
+  expect(compareCitationAuthors(citation, work).map(d => d.kind)).toEqual(['author-count']);
+  const changed = { ...citation, authors: ['Fran New', 'Kim Li', 'Jo Li', 'Alex Smith'] };
+  expect(compareCitationAuthors(changed, work).map(d => [d.kind, d.authorIndex])).toEqual([
+    ['author-count', undefined], ['author-mismatch', 4],
+  ]);
+});

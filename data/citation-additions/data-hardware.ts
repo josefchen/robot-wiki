@@ -67,6 +67,10 @@ export const ADDITIONS: Citation[] = [
     url: 'https://arxiv.org/abs/2606.14561', type: 'paper',
   },
   {
+    id: 'orca-lite-legacy', title: 'ORCA Dexterity', authors: ['ORCA Dexterity'], year: 'n.d.', accessedOn: '2026-12-05',
+    venue: 'Legacy orcahand lite configuration', url: 'https://www.orcahand.com/legacy/lite', type: 'docs',
+  },
+  {
     id: 'orca-v2-models',
     title: 'ORCA Dexterity', authors: ['ORCA Dexterity'], year: 'n.d.', accessedOn: '2026-12-05',
     venue: 'Hand configurations and starting prices',

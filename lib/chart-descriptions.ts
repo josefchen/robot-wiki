@@ -91,8 +91,8 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'EgoScaleScaling',
     file: 'components/interactive/egoscale-scaling.tsx',
     route: '/frontier/generalization/',
-    quantityNames: ['loss', 'hours'],
-    text: 'The generalization prediction-step law panel is seeded past the 100 percent crossing: validation loss still falls from 0.0240 at 1k hours to 0.0150 at 20k hours, but the completion fit is already flagged as impossible at the 250k h horizon rather than drawn through 100 percent.',
+    quantityNames: ['task completion', 'hours'],
+    text: 'At 20,000 hours the measured average task completion was 71%. At 250,000 hours the completion trend exceeds 100%, an impossible result.',
   },
   {
     component: 'DataScaleChart',
@@ -304,14 +304,14 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/dataset-runs-hours.tsx',
     route: '/data-hardware/datasets/',
     quantityNames: ['runs', 'hours'],
-    text: "Five robot datasets by runs and hours: FineART 40,543 runs and 1,718 hours, DROID 76,000 runs and 350 hours, Galaxea 100,000 runs and 500 hours, RoboMIND 107,000 runs and 305.5 hours, AgiBot World 1,001,552 runs and 2,976.4 hours. AgiBot World has about 25 times FineART's runs but 1.7 times its hours, because FineART's runs average 2.5 minutes and the other four average 10 to 18 seconds.",
+    text: 'AgiBot World has about 25 times as many runs as FineART and 1.7 times as many hours. A FineART run averages 2.5 minutes. The other four datasets average 10 to 18 seconds per run.',
   },
   {
     component: 'HardwarePriceLadder',
     file: 'components/interactive/hardware-price-ladder.tsx',
     route: '/data-hardware/hardware-taxonomy/',
     quantityNames: ['prices', 'arms'],
-    text: 'Listed prices of 16 robot products on a ruler that steps by ten times: arms from $295 (SO-ARM101 Pro kit) to $70,000 (Reachy 2), humanoids from $2,490 (FF Nova) to $29,900 (Unitree H2), and robot computers from $2,999 (Jetson Thor T4000) to $4,999 (Jetson Thor T5000). EngineAI SE01, Fourier GR-3 and UBTECH Walker S2 have no maker price, and Figure 03, Atlas and Optimus 3 are not on open sale.',
+    text: 'Listed prices for arms range from $295 to $70,000. Humanoid prices run from $2,490 to $29,900. The Jetson modules cost $2,999 to $4,999 each in orders of at least 1,000. Each axis interval multiplies the price by ten.',
   },
   {
     component: 'DataPriceLadder',
@@ -410,7 +410,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/terrain-curriculum.tsx',
     route: '/rl-sim2real/legged-locomotion/',
     quantityNames: ['robots', 'levels'],
-    text: 'After round 4, the 20 illustrative robots train on levels 2 to 4 of 8; this round 13 crossed their patch and moved up, 2 covered under half the commanded distance and moved down, and 0 solved the hardest level and were sent back to a random one.',
+    text: 'After round 4, the 20 robots occupy levels 2 to 4 of 8. In this round 13 moved up after crossing their patch and 2 moved down after covering less than half the commanded distance.',
   },
   {
     component: 'RetargetingGap',
@@ -473,7 +473,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/ros2-policy-layout.tsx',
     route: '/classical/ros2-for-ml-engineers/',
     quantityNames: ['nodes', 'messages'],
-    text: 'Six ROS 2 nodes run top to bottom from camera and joint drivers to the controller bridge; sensor topics use best effort, proposed actions travel reliably with the last 10 messages kept, a tf2 lookup waits up to 50 ms, and only the command gate publishes commands.',
+    text: 'In this example, 6 ROS 2 nodes connect the sensors to the motors. Sensor messages use best-effort delivery. The policy sends proposed actions reliably and keeps the last 10 messages. The command gate checks each action before it reaches the controller.',
   },
   {
     component: 'QosQueueAge',
@@ -536,7 +536,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/mot-insulation.tsx',
     route: '/manipulation/knowledge-insulation/',
     quantityNames: ['backbone', 'expert'],
-    text: 'Backward pass at depth 8 of 8 keeps backbone supervision on FAST-token cross-entropy only, language following at 92 of 100, and the separately reported 7.5x fewer training steps for the π0.5 + KI generalist versus π0 at similar table-bussing performance; the stop-gradient is on so expert gradients stay inside the action expert.',
+    text: 'Backward pass, 8 of 8 layers. The stop-gradient blocks updates from the expert. FAST action tokens still train the backbone. The illustrative instruction score is 92 out of 100.',
   },
   {
     component: 'CrossEmbodimentStrategies',
@@ -571,7 +571,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/wbc-decomposition.tsx',
     route: '/rl-sim2real/humanoid-wbc/',
     quantityNames: ['layers', 'actuators'],
-    text: 'Motion-tracking RL, represented by Figure Helix 02 S0, stacks 3 control layers ending at a 1000 Hz S0 loop that drives the actuators; the note points at that bottom layer, which keeps the robot balanced, and the retargeted human motion is the interface so layers above never name a torque.',
+    text: 'Figure Helix 02 has 3 control layers. S1 sets joint targets at 200 Hz. S0 drives the actuators at 1000 Hz to maintain balance as the robot moves.',
   },
   {
     component: 'PerceptionLatency',
@@ -606,7 +606,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/jepa-planning.tsx',
     route: '/world-models/jepa/',
     quantityNames: ['latent', 'distance'],
-    text: 'With 24 options tried each step, the current latent sits 0.443 from the pick goal after 2 planning steps, 55% of the starting distance of 0.813; the plane shows the walked path and the fan of 24 tried moves, and the distance strip falls from 100% to 55%.',
+    text: 'After 2 moves, the latent distance to the goal (cup in hand) is 0.443. That leaves 55% of the starting distance of 0.813. The planner compares 24 possible next moves.',
   },
   {
     component: 'ActionConditioning',
@@ -620,7 +620,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/reward-shaping.tsx',
     route: '/rl-sim2real/reward-design-mpc/',
     quantityNames: ['reward terms', 'total'],
-    text: 'The 12 weighted reward terms give an illustrative total of -5.52 per step, and the preview is a balanced trot: neither torque 0.8 nor air time 0.6 clears the 2.5 attractor bar and 2x the 1.0 velocity-tracking weight together, so the chosen rule draws a trot instead of freezing, prancing, or chattering.',
+    text: 'The 12 reward terms give an illustrative total of -5.52 per step. The model draws a balanced trot. Torque (0.8) and air time (0.6) are both below 2.5, the threshold at this velocity-tracking weight.',
   },
   {
     component: 'WmDisambiguator',

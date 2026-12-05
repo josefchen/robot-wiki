@@ -7,6 +7,7 @@ order: 12
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - lebox-2026
   - robojev-video-judge-2026
   - robojev-judge-weights-2026
   - robojev-judge-evaluation-2026
@@ -75,6 +76,12 @@ To repeat the count, open the evaluation file, select a suite and use the rows m
   answer="rejection"
   takeaway="Keep the observed outcome, the model score and the cutoff in separate columns."
 />
+
+## How could you check a video judge against the mechanism?
+
+Imagine the instruction is to turn a dial to its second mark. A camera can lose sight of the dial behind the gripper. LeBox proposes measuring the dial angle with the servo’s encoder. During an attempt the servo turns freely. After scoring, the same servo can drive the dial back to its starting position. Pair the encoder reading with the judge’s answer on each attempt and you can count which outcomes the camera missed.
+
+Simon Cowling published the parametric CAD for four SO-101 task-board modules. The paper describes a validation plan. It reports no physical trial counts or measured reset accuracy. The first physical checks include how much force the arm needs to turn the unpowered servo <Cite id="lebox-2026" />. [Parametric CAD](https://arxiv.org/src/2612.02474v1/anc/lebox_cad.py) · [Proposed validation](https://arxiv.org/html/2612.02474v1#S6.SS4)
 
 ## Does the improvement travel to another setup?
 

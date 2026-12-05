@@ -54,7 +54,7 @@ async function exercise(control, figure, hasStateList) {
   if (!await control.isEnabled()) return { ...meta, disabled: true };
   const states = [];
   const sample = async value => {
-    const reading = { value, readout: await readFigure(figure) };
+    const reading = { value, readout: await readFigure(figure), description: await textUnder(figure, '[data-chart-description]') };
     if (hasStateList) reading.stateLists = await readStateLists(figure);
     states.push(reading);
   };
@@ -107,7 +107,7 @@ async function review(route, exportDigest) {
     for (const figure of await page.locator('[data-figure-frame]').all()) {
       const id = await figure.getAttribute('data-figure-frame');
       const file = (route + id).replace(/[^a-z0-9-]+/gi, '_') + '.jpg';
-      const row = { id, file, title: await textUnder(figure, '[data-figure-title]'), initial: await readFigure(figure), controls: [] };
+      const row = { id, file, title: await textUnder(figure, '[data-figure-title]'), initial: await readFigure(figure), description: await textUnder(figure, '[data-chart-description]'), controls: [] };
       report.frames.push(row);
       await figure.evaluate(node => {
         const header = document.querySelector('header');

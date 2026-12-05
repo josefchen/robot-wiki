@@ -117,12 +117,12 @@ const ANNOTATIONS: Record<WbcApproachId, readonly [string, string]> = {
 
 function wbcTakeaway(approach: WbcApproach, fastest: string): string {
   if (approach.id === 'tracking-rl') {
-    return `Motion-tracking RL, represented by ${approach.representative}, stacks ${approach.layers.length} control layers ending at a ${fastest} S0 loop that drives the actuators; the note points at that bottom layer, which keeps the robot balanced, and the retargeted human motion is the interface so layers above never name a torque.`;
+    return `Figure Helix 02 has ${approach.layers.length} control layers. S1 sets joint targets at 200 Hz. S0 drives the actuators at ${fastest} to maintain balance as the robot moves.`;
   }
   if (approach.id === 'latent-action') {
-    return `Latent-action hierarchy, represented by ${approach.representative}, splits the stack into ${approach.layers.length} layers (3B-parameter VLA over a ${fastest} controller); the note points at the controller, the layer that drives the joint motors, and latent tokens are the interface so the VLA never names a joint.`;
+    return `${approach.representative} has ${approach.layers.length} layers. The vision-language-action model sends compact movement codes. The controller turns those codes into joint commands at ${fastest}.`;
   }
-  return `End-to-end VLA, represented by ${approach.representative}, keeps ${approach.layers.length} layers and no separate whole-body controller; the note points at the VLA itself as the layer that drives the joint motors across 3 embodiments, because there is no internal interface between policy and robot.`;
+  return `${approach.representative} has ${approach.layers.length} layers in this diagram. The planner sets tasks and the policy controls the body. DeepMind reports results on 3 robot types and leaves the control frequency unspecified.`;
 }
 
 /** A humanoid seen from the front, as tall as the stack, its joint motors marked as dots. */
@@ -274,7 +274,7 @@ export function WbcDecomposition({
         >
           <PlotStage
             viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-            aria-label={`Whole-body control stack for the ${approach.name} decomposition, representative system ${approach.representative}. ${layerCount} layers from ${approach.layers[0].name} down to full-body actuators. Fastest disclosed loop ${fastest}.`}
+            aria-label={`${DESIGN_LABELS[approach.id]} whole-body control using ${approach.name}`}
             aria-describedby={descriptionId}
             data-testid="wbc-diagram"
           >

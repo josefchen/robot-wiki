@@ -2,6 +2,21 @@ import { JSDOM } from 'jsdom';
 import { DEVELOPMENTS } from '../data/now.ts';
 import { paperRows } from './review-action-evidence.mjs';
 
+export async function checkRoboLineTurns(body, read, story = DEVELOPMENTS.find(row => row.id === 'roboline-speaker-turn')) {
+  const url = 'https://arxiv.org/html/2612.06297v1#S3.T1';
+  const rows = await paperRows(read, url);
+  const row = rows.find(cells => cells[0] === 'RoboLINE (Ours)');
+  if (!row || !rows[0].at(-1)?.includes('Social-MP3D Zero-shot') ||
+      rows[1].slice(-2).join('|') !== 'w/o timed Look|w/ timed Look' ||
+      ![6, 8].every(index => rows[2][index]?.startsWith('SR'))) {
+    throw new Error('RoboLINE comparison conditions or success-rate column changed.');
+  }
+  const rates = [row[6], row[8]].map(cell => cell.match(/^(\d+\.\d+)\s*±/)?.[1]);
+  if (rates.some(rate => !rate)) throw new Error('RoboLINE paired success rates could not be read.');
+  return { url, unit: 'mean Social-MP3D zero-shot navigation success in simulation, percent without and with timed turns', rates,
+    matches: body.includes(url) && story?.sourceUrl === url && rates.every(rate => body.includes(rate + '%') && story.means.includes(rate + '%')) };
+}
+
 export async function checkCrossformerFlight(transfer, datasets, read) {
   const url = 'https://arxiv.org/html/2408.11812v1';
   const dom = new JSDOM(await read(url));
