@@ -84,7 +84,7 @@
     "minutes": 14
   },
   "rl-sim2real/legged-locomotion": {
-    "words": 2103,
+    "words": 2156,
     "minutes": 11
   },
   "rl-sim2real/humanoid-wbc": {
@@ -128,7 +128,7 @@
     "minutes": 7
   },
   "world-models/generative-sim": {
-    "words": 1394,
+    "words": 1449,
     "minutes": 7
   },
   "world-models/model-based-robot-learning": {
@@ -184,8 +184,8 @@
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
-    "words": 2763,
-    "minutes": 14
+    "words": 2900,
+    "minutes": 15
   },
   "data-hardware/robojev-success-detection": {
     "words": 921,
@@ -244,7 +244,7 @@
     "minutes": 7
   },
   "frontier/dexterity": {
-    "words": 2571,
+    "words": 2695,
     "minutes": 13
   },
   "frontier/generalization": {
@@ -268,7 +268,7 @@
     "minutes": 13
   },
   "adjacent/autonomous-vehicles": {
-    "words": 2576,
+    "words": 2690,
     "minutes": 13
   },
   "adjacent/drones": {

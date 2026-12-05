@@ -2,7 +2,7 @@
   "articles": {
     "adjacent/autonomous-vehicles": {
       "published": "2026-08-15T20:16:24Z",
-      "modified": "2026-12-05T13:44:23Z"
+      "modified": "2026-12-05T16:18:27Z"
     },
     "adjacent/drones": {
       "published": "2026-08-15T20:16:24Z",
@@ -90,7 +90,7 @@
     },
     "data-hardware/open-source-robotics": {
       "published": "2026-12-05T04:06:14Z",
-      "modified": "2026-12-05T14:56:26Z"
+      "modified": "2026-12-05T16:31:27Z"
     },
     "data-hardware/research-arms-compared": {
       "published": "2026-11-15T08:48:08Z",
@@ -122,7 +122,7 @@
     },
     "frontier/dexterity": {
       "published": "2026-08-12T16:33:06Z",
-      "modified": "2026-12-05T04:06:14Z"
+      "modified": "2026-12-05T16:18:27Z"
     },
     "frontier/generalization": {
       "published": "2026-08-12T16:33:06Z",
@@ -218,7 +218,7 @@
     },
     "rl-sim2real/legged-locomotion": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T14:56:26Z"
+      "modified": "2026-12-05T16:18:27Z"
     },
     "rl-sim2real/motion-retargeting": {
       "published": "2026-11-21T00:31:14Z",
@@ -258,7 +258,7 @@
     },
     "world-models/generative-sim": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T00:08:22Z"
+      "modified": "2026-12-05T16:18:27Z"
     },
     "world-models/generative-video": {
       "published": "2026-08-08T21:15:16Z",
@@ -287,7 +287,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-05T15:36:25Z"
+      "modified": "2026-12-05T16:31:27Z"
     },
     "/manipulation/": {
       "modified": "2026-12-05T13:44:23Z"
@@ -311,7 +311,7 @@
       "modified": "2026-12-05T13:44:23Z"
     },
     "/now/": {
-      "modified": "2026-12-05T15:10:13Z"
+      "modified": "2026-12-05T16:31:27Z"
     },
     "/market-map/": {
       "modified": "2026-12-05T06:35:36Z"

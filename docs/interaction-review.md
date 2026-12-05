@@ -2,6 +2,8 @@
 
 ## 5 December 2026
 
+The motor bench now compares two cranks at three selectable moments. Seven other replays give reduced-motion readers a direct comparison, and three new source checks recount simulated supports, physical bottle handovers and road injuries. The open-project guide traces the new MuJoCo tendon warning to the model that triggers it. [Reading and reproduction record](reviews/2026-12-05-motor-moments-and-counting-crashes.md)
+
 The safety workcell now compares a modeled impact with a pain study. Its monitored-stop replay keeps a stationary person in place. The contact press now gives a finite force at each depth. The gear bench holds a stationary load and runs its speed comparison with the hanger removed. Seven revised articles also cover quadruped depth sensing, what HumanEgo released, a startup’s retry counter and China’s proposed humanoid standards projects. [Source recounts, corpus findings and rendered figures](reviews/2026-12-05-force-gearing-and-evidence.md)
 
 The project watch caught RLinf adding two training methods at 13:56 UTC. The method ahead at the last round came second on its best earlier score. The open-project guide and news page lead to one worked comparison. [Which training round counts?](../content/manipulation/rl-finetuning.mdx#which-training-round-counts) · [What changed between the two repository checks](reviews/2026-12-05-navigation-and-handoffs.md#the-repository-watch-caught-a-release-during-verification)
