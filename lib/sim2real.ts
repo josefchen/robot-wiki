@@ -183,41 +183,31 @@ const BLURRED: number[] = (() => {
   });
 })();
 
-/**
- * Per-cell reconstruction error at full degradation, in meters. Blur error
- * plus a noise term; occluded channels add a further same-sign error so the
- * absolute error per cell is exactly additive. That additivity is what makes
- * the mean absolute error strictly increasing in the degradation control.
- */
-function cellError(i: number, degradation: number): number {
-  const blurError = BLURRED[i] - TERRAIN[i];
-  const noiseError = 0.06 * NOISE[i];
-  const base = blurError + noiseError;
-  const sign = base >= 0 ? 1 : -1;
-  const occlusion = OCCLUSION_KEY[i] < degradation ? 0.12 * sign : 0;
-  return degradation * (base + occlusion);
+/** Returned pin heights in meters. A missing reading leaves the pin parked. */
+export function reconstruction(degradation: number): (number | null)[] {
+  const missing = occludedCells(degradation);
+  return TERRAIN.map((height, index) => {
+    if (missing[index]) return null;
+    const error = BLURRED[index] - height + 0.06 * NOISE[index];
+    return Number((height + degradation * error).toFixed(4));
+  });
 }
 
-/** The student's reconstructed terrain estimate at a degradation level. */
-export function reconstruction(degradation: number): number[] {
-  return TERRAIN.map((h, i) => Number((h + cellError(i, degradation)).toFixed(4)));
-}
-
-/** Mean absolute terrain reconstruction error, in meters. */
-export function reconstructionMae(degradation: number): number {
-  let sum = 0;
-  for (let i = 0; i < TERRAIN_CELLS; i++) {
-    sum += Math.abs(cellError(i, degradation));
-  }
-  return sum / TERRAIN_CELLS;
-}
-
-/**
- * Authored discrepancy in normalized units: 2.2 times reconstruction MAE.
- * Strictly increasing by construction, not a measured policy-action error.
- */
-export function actionDivergence(degradation: number): number {
-  return reconstructionMae(degradation) * 2.2;
+/** Compare the same estimates the gauge displays with the terrain under those pins. */
+export function terrainReadingSummary(degradation: number) {
+  const estimates = reconstruction(degradation);
+  let observed = 0;
+  let totalError = 0;
+  estimates.forEach((estimate, index) => {
+    if (estimate === null) return;
+    observed++;
+    totalError += Math.abs(estimate - TERRAIN[index]);
+  });
+  return {
+    observed,
+    missing: estimates.length - observed,
+    meanError: observed ? totalError / observed : null,
+  };
 }
 
 /** Which proprioceptive channels have dropped out at this degradation. */
@@ -253,14 +243,4 @@ export function terrainColor(height: number): string {
   const t = (height - TERRAIN_MIN) / (TERRAIN_MAX - TERRAIN_MIN);
   const ch = (a: number, b: number) => Math.round(a + t * (b - a));
   return `rgb(${ch(236, 26)}, ${ch(234, 28)}, ${ch(228, 30)})`;
-}
-
-/** "0.07 m": two-decimal meters for the MAE readout. */
-export function formatMeters(v: number): string {
-  return `${v.toFixed(2)} m`;
-}
-
-/** "0.31": two-decimal action divergence for the readout. */
-export function formatDivergence(v: number): string {
-  return v.toFixed(2);
 }

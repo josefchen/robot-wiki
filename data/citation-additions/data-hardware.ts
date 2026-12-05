@@ -7,6 +7,13 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'applied-impact-otir-2026',
+    title: 'Applied Impact Robotics Raises $5 Million to Tackle One of Oil and Gas Inspection’s Toughest Challenges',
+    authors: ['Applied Impact Robotics'], year: 2026, venue: 'Company announcement, 1 December',
+    url: 'https://www.appliedimpactrobotics.com/post/applied-impact-robotics-raises-5-million-to-tackle-one-of-oil-and-gas-inspection-s-toughest-challen',
+    type: 'press',
+  },
+  {
     id: 'enchanted-tools-sale-2026',
     title: 'Enchanted Tools - Recherche de repreneurs en plan de cession',
     authors: ['2M & Associés'], year: 2026, venue: 'Court-appointed administrator, sale notice',

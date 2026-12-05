@@ -1,0 +1,95 @@
+---
+title: "Can a Smaller Robot Policy Replace Its Teacher?"
+description: "Compare a student robot policy with its teacher on two simulators and a physical arm. Use the missing hardware result to design the next trial."
+domain: manipulation
+slug: testing-a-student-policy
+order: 17
+status: published
+lastReviewed: "2026-12-05"
+citations:
+  - neso-2026
+  - neso-data-2026
+  - neso-student-2026
+  - neso-harness-2026
+  - libero-2023
+  - libero-plus-2025
+  - libero-pro-2025
+  - robodojo-2026
+  - simpler-2024
+  - lee-2020
+  - learning-by-cheating-2019
+  - asymmetric-ac-2017
+  - rma-2021
+  - prism-humanoid-2026
+  - dagger-2011
+  - hg-dagger-2019
+  - repair-vla-distill-2026
+  - diffusion-policy-2023
+  - consistency-policy-2024
+  - openvla-oft-2025
+  - real-time-chunking-2025
+  - smolvla-2025
+  - kress-gazit-evaluation-2024
+  - roboarena-2025
+  - agarwal-statistical-precipice-2021
+  - henderson-rl-matters-2018
+  - phantom-success-2026
+  - umi-bench-2026
+  - beyond-binary-success-2026
+  - application-oriented-evaluation-2026
+seeAlso:
+  - "rl-sim2real/sim2real-transfer"
+  - "frontier/zero-shot-and-one-shot"
+  - "data-hardware/scoring-task-progress"
+---
+
+MolinX trained a smaller robot policy on its larger policy’s successful attempts. The student finished 71.6% of trials on a familiar simulated arm. Its teacher finished 70.6%. Which would you put on the physical arm to stack bowls? One row of the team’s December 2026 results shows why that decision is still open <Cite id="neso-2026" />.
+
+## What did the student learn from?
+
+In <Term id="teacher-student-distillation">policy distillation</Term>, a second policy learns from a first policy’s behaviour. For Neso, the teacher practised moving a simulated Franka arm. It received camera images, the task instruction and robot state. A scorer with access to the simulator could reward progress. The teacher itself had to choose its next move from the observations it received <Cite id="neso-2026" />.
+
+The released training set contains **18,249 successful teacher trajectories** across ten simulated scenes. Of those, 16,954 finished a whole task, 609 finished a picking exercise and 686 finished a placing exercise. A row can therefore teach a useful grasp without showing the rest of the job. After learning from those rows, the student also practised with reinforcement learning. The two policies started from different base models. Their results reflect both the models and their training <Cite id="neso-data-2026" /> <Cite id="neso-student-2026" />.
+
+## What transferred to a second robot?
+
+Read across one row at a time. Each percentage counts whole attempts that reached that test’s finish condition. The original LIBERO-Spatial tasks use the same simulated arm and task family as training. RoboDojo changes the simulator, arm and task. The authors used the trained policies there without fine-tuning on the new arm <Cite id="libero-2023" /> <Cite id="robodojo-2026" /> <Cite id="neso-2026" />.
+
+| Arm and task | Smaller student (4B) | Teacher (27B) |
+| --- | --- | --- |
+| Simulated Franka, original LIBERO-Spatial | 71.6% | 70.6% |
+| Simulated dual-arm ARX X5, RoboDojo General Pick-up | 8.7% | 60.0% |
+| Physical OpenArm, four tasks | No result reported | 12 finishes in 40 attempts |
+
+[Original simulator results](https://arxiv.org/html/2612.02557v1#S3.T1) · [New simulator results](https://arxiv.org/html/2612.02557v1#S3.T2) · [Physical attempts by task](https://arxiv.org/html/2612.02557v1#S3.T3)
+
+In the second simulator the teacher led the student by 51.3 percentage points on pickup. Which change mattered most? That row changes several things together. LIBERO-Plus and LIBERO-PRO provide tests that vary conditions within the LIBERO family. SIMPLER compares how policies rank in matched simulation and hardware settings. Each helps narrow a different part of the question <Cite id="libero-plus-2025" /> <Cite id="libero-pro-2025" /> <Cite id="simpler-2024" />.
+
+<SelfCheck
+  prompt="Which result would tell you how well the smaller Neso policy stacks bowls on OpenArm?"
+  options={[
+    { value: 'source', label: 'Its 71.6% on the simulated Franka', why: 'That result comes from a different arm and task set. Changing the simulator already changed the ranking.' },
+    { value: 'teacher', label: 'The teacher’s five finishes in ten physical stacks', why: 'Those ten attempts tell you how the larger policy performed. The smaller policy never appears in that hardware table.' },
+    { value: 'student', label: 'Physical stacking attempts with the smaller policy', why: 'Run the student on the same arm with comparable bowl positions and the same finish rule. Count every attempt.', anchorHref: '#run-the-missing-comparison', anchorLabel: 'Read the hardware score sheet' }
+  ]}
+  answer="student"
+  takeaway="Record the checkpoint, robot, task and number of attempts together."
+/>
+
+## Run the missing comparison
+
+The teacher stacked bowls **5 times in 10 attempts**. It lifted a red pot twice, matched an orange to the correct bowl three times and chose a container twice, each in ten attempts. That adds to 12 finishes in 40. Partial credit raised the overall progress score to 38.8%. The two numbers answer different questions <Cite id="neso-2026" /> <Cite id="beyond-binary-success-2026" />.
+
+To compare the policies, draw a set of starting bowl positions and run both checkpoints on each. Alternate which policy goes first. Restore the positions between runs. Give each the same four camera views, gripper state, movement interface and timeout. Decide in advance how long the stack must stand after release. Record a human intervention alongside the outcome. Real-robot evaluations such as RoboArena and UMI-Bench document how the test setup and hardware affect the comparison <Cite id="neso-harness-2026" /> <Cite id="kress-gazit-evaluation-2024" /> <Cite id="roboarena-2025" /> <Cite id="umi-bench-2026" />.
+
+Publish the per-start outcomes so a reader can see which stacks only one policy finished. Report uncertainty and repeat across training seeds if the claim concerns the training method. A test of two fixed checkpoints answers a narrower question. Review borderline stacks from the recordings. A scorer can accept an unfinished task or reject a valid finish <Cite id="agarwal-statistical-precipice-2021" /> <Cite id="henderson-rl-matters-2018" /> <Cite id="phantom-success-2026" /> <Cite id="application-oriented-evaluation-2026" />.
+
+## What else can a student inherit?
+
+**A skill with fewer sensors.** Lee and colleagues trained a quadruped with a teacher that knew the terrain. The student walked on hardware using its history of leg and body measurements. Learning by Cheating used privileged information to teach a camera-based driving policy. Asymmetric actor-critic gives extra training information to the critic, which scores actions. Identifying who receives the extra information tells you which inputs the deployed robot still needs <Cite id="lee-2020" /> <Cite id="learning-by-cheating-2019" /> <Cite id="asymmetric-ac-2017" />. Try the [terrain gauge](/rl-sim2real/sim2real-transfer/#teacher-student-distillation-privilege-in-proprioception-out).
+
+RMA estimates properties of the surroundings from recent motion. PRISM trained a student using depth observations after reconstructing and varying human videos. Its hardware demonstrations include joystick steering. Count the steering input when asking which decisions the student made itself <Cite id="rma-2021" /> <Cite id="prism-humanoid-2026" />.
+
+**Recovery after a mistake.** A student can miss a grasp and arrive at a view absent from successful teacher recordings. DAgger gathers labels for states the learner visits. HG-DAgger lets a human take over. REPAIR collected specialist guidance for its student and tested both on hardware. On dual-peg insertion, the specialist and the final student each finished 30 trials out of 30. This time there is a physical result for each policy <Cite id="dagger-2011" /> <Cite id="hg-dagger-2019" /> <Cite id="repair-vla-distill-2026" />.
+
+**A faster decision.** Neso reports 21,564 tokens per completed simulated trajectory for the student and 42,001 for the teacher. To learn whether the smaller model can catch a slipping bowl, measure the elapsed time between the camera exposure and the gripper’s response on the intended hardware <Cite id="neso-harness-2026" />. Consistency Policy distilled the repeated denoising steps of a Diffusion Policy to reduce inference time. OpenVLA-OFT changes how actions are produced, real-time chunking overlaps inference with execution, and SmolVLA separates policy inference from the robot’s control loop. A useful timing report says which of those waits it includes <Cite id="diffusion-policy-2023" /> <Cite id="consistency-policy-2024" /> <Cite id="openvla-oft-2025" /> <Cite id="real-time-chunking-2025" /> <Cite id="smolvla-2025" />.

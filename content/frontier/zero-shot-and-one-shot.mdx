@@ -112,6 +112,8 @@ On ring placement the source arm succeeded in 37 of 50 attempts and the target a
 
 Prior experience can cover objects, language, places or robot bodies. RT-1 reports tests on new tasks after collecting robot demonstrations. RT-2 transfers concepts from web training into robot control. π0 combines in-house and public robot data, and π0.5 tests a mobile manipulator in unfamiliar homes. These are different things to hold out <Cite id="rt1-2022" /> <Cite id="rt2-2023" /> <Cite id="pi0-2024" /> <Cite id="pi05-2025" />. Open X-Embodiment pools experience across robots. DROID and BridgeData V2 document where and how their demonstrations were collected. Check the training sources before calling a camera setup, object or room new <Cite id="open-x-embodiment-2023" /> <Cite id="droid-2024" /> <Cite id="bridgedata-v2-2023" />.
 
+The [Neso teacher and student](/manipulation/testing-a-student-policy/#what-transferred-to-a-second-robot) both faced a new simulated robot without target training. The physical trial table reports which of them actually tried stacking bowls.
+
 ### What did the robot see after the camera moved?
 
 Suppose an overhead camera moves to the side of a button-pressing station. Wand3D trained a separate policy for each task, then kept its weights fixed across camera placements. There were no task demonstrations from the new view. The robot did collect **50 frames** during one arm sweep per placement. Joint readings told it where three points on the arm were in space. Matching them to the image located the camera. With the camera fixed during the task, the policy could look up the same spot on the table in both the wrist and external images <Cite id="wand3d-2026" />.

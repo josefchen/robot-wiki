@@ -318,6 +318,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'Change the requested cup, then score a real robot’s handover.',
   ],
   [
+    'manipulation',
+    'testing-a-student-policy',
+    'Can a Smaller Robot Policy Replace Its Teacher?',
+    'Compare two policies on a familiar arm, a new simulator and physical bowls.',
+  ],
+  [
     'rl-sim2real',
     'rl-for-robotics',
     'RL for Robotics',
@@ -639,6 +645,7 @@ const PUBLISHED = new Set([
   'manipulation/generalist-policies',
   'manipulation/hierarchical',
   'manipulation/instruction-following',
+  'manipulation/testing-a-student-policy',
   'manipulation/knowledge-insulation',
   'manipulation/robot-learning-roadmap',
   'manipulation/action-spaces',

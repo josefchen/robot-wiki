@@ -387,9 +387,9 @@ describe('state-form chart descriptions', () => {
   it('TeacherStudent describes the contour gauge and tracks degradation', () => {
     const { container } = render(<TeacherStudent />);
     const { text } = assertDescribed(screen.getByRole('img'), container);
-    expect(text).toMatch(/15 percent proprioceptive degradation/);
+    expect(text).toMatch(/15 percent sensor degradation/);
     fireEvent.change(
-      screen.getByRole('slider', { name: /proprioceptive degradation/i }),
+      screen.getByRole('slider', { name: /sensor degradation/i }),
       { target: { value: '90' } },
     );
     const moved = container.querySelector('[data-chart-description]')?.textContent ?? '';

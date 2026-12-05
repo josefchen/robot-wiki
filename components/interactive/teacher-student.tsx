@@ -36,11 +36,7 @@ import {
 import {
   DEFAULT_DEGRADATION,
   TERRAIN_CELLS,
-  actionDivergence,
-  formatDivergence,
-  formatMeters,
-  occludedCells,
-  reconstructionMae,
+  terrainReadingSummary,
 } from '@/lib/sim2real';
 
 /**
@@ -72,22 +68,19 @@ export const NOISE_PRESETS: { id: NoiseId; label: string; degradation: number }[
 const presetFor = (degradation: number): NoiseId | null =>
   NOISE_PRESETS.find((p) => Math.abs(p.degradation - degradation) < 1e-9)?.id ?? null;
 
-/** The average gap between the guess and the true ground, in centimeters with one decimal. */
-export const gapCm = (degradation: number) => (reconstructionMae(degradation) * 100).toFixed(1);
-const missingCount = (degradation: number) => occludedCells(degradation).filter(Boolean).length;
+const gapInCm = (error: number) => `${(error * 100).toFixed(1)} cm`;
 
-/** The live readout: how far the guess is from the real ground, and how many readings went missing. */
 export function readoutFor(degradation: number): string {
-  const missing = missingCount(degradation);
-  const lost = missing === 0 ? 'no readings missing' : `${missing} of ${TERRAIN_CELLS} readings missing`;
-  if (reconstructionMae(degradation) < 0.0005) return `Guess matches the real ground · ${lost}`;
-  return `Guess off the real ground by ${gapCm(degradation)} cm on average · ${lost}`;
+  const { observed, meanError } = terrainReadingSummary(degradation);
+  if (meanError === null) return 'All 24 readings are missing. No height error can be calculated.';
+  if (meanError === 0) return 'All 24 readings match the ground.';
+  return `Heights returned for ${observed} of ${TERRAIN_CELLS} pins · average height error ${gapInCm(meanError)}`;
 }
 /** What the readout says while the carriage is reading the ground. */
 export const WALKING = 'Reading the ground through its legs';
 
 /** The one line under the drawing that says what to watch. */
-export const HINT = 'The blue pin heads are the robot’s guess of the ground · the plate behind them is cut to the true ground';
+export const HINT = 'Blue pins show estimated heights against the ground profile. A pin parked at the top marks a missing reading.';
 
 /** How fast the carriage walks the track, in drawing units a second. */
 const WALK_SPEED = 190;
@@ -105,9 +98,8 @@ export function TeacherStudent({
   const lee = citationFor('lee-2020');
   const [degradation, setDegradation] = useState(defaultDegradation);
 
-  const mae = reconstructionMae(degradation);
-  const divergence = actionDivergence(degradation);
-  const missing = missingCount(degradation);
+  const { observed, missing, meanError } = terrainReadingSummary(degradation);
+  const gap = meanError === null ? 'Unavailable' : gapInCm(meanError);
   const percent = Math.round(degradation * 100);
   const rest = pinRest(degradation);
 
@@ -179,9 +171,8 @@ export function TeacherStudent({
     kick();
   }, [degradation, kick]);
 
-  const lost = missing === 0 ? 'every pin dropped onto the ground' : `${missing} of ${TERRAIN_CELLS} pins did not drop`;
-  const label = `A contour gauge over a test track. A comb of ${TERRAIN_CELLS} pins hangs from a bridge over a strip of bumpy ground; each pin dropped until it touched the ground, so the row of blue pin heads is the student's guess of the ground. Behind the heads stands the teacher's plate, its edge cut to the true ground. At ${percent} percent leg-reading noise ${lost}, and the guess is off by ${gapCm(degradation)} cm on average.`;
-  const description = `At ${percent} percent proprioceptive degradation the student's guess of the teacher's terrain is off by ${formatMeters(mae)} on average, action divergence ${formatDivergence(divergence)}, with ${missing} of ${TERRAIN_CELLS} leg readings missing; on the contour gauge each pin head is one point of the guess, set against the teacher's plate cut to the true ground.`;
+  const label = `A contour gauge with ${TERRAIN_CELLS} pins follows a ground profile known to the teacher. Each lowered pin shows a height estimated from the student's leg readings. A parked pin has no height estimate. ${readoutFor(degradation)}`;
+  const description = `At ${percent} percent sensor degradation, ${observed} of ${TERRAIN_CELLS} pins returned heights and ${missing} stayed parked. ${meanError === null ? 'The mean height error is unavailable.' : `The mean absolute error across the returned heights is ${gap}.`}`;
 
   const feel = follower(PARK.right);
 
@@ -193,7 +184,7 @@ export function TeacherStudent({
       heading="A blind robot feels the ground through its legs"
       controls={
         <PresetGroup<NoiseId>
-          label="Sensor noise"
+          label="Leg readings"
           presets={NOISE_PRESETS}
           value={presetFor(degradation)}
           onChange={(id) => setDegradation(NOISE_PRESETS.find((p) => p.id === id)!.degradation)}
@@ -204,7 +195,7 @@ export function TeacherStudent({
         <>
           <ControlField className="w-full basis-full content-start sm:max-w-sm">
             <ControlLabel htmlFor={`${uid}-noise`} value={`${percent}%`}>
-              Leg-reading noise
+              Sensor degradation
             </ControlLabel>
             <input
               id={`${uid}-noise`}
@@ -215,8 +206,8 @@ export function TeacherStudent({
               step={1}
               value={percent}
               onChange={(e) => setDegradation(Number(e.target.value) / 100)}
-              aria-label={`Leg-reading noise, the proprioceptive degradation, currently ${percent} percent`}
-              aria-valuetext={`${percent} percent: ${readoutFor(degradation)}`}
+              aria-label="Sensor degradation"
+              aria-valuetext={`${percent} percent. ${readoutFor(degradation)}`}
               className={INSTRUMENT_SLIDER_CLASS}
             />
             <SliderEnds low="clean" high="every reading lost" />
@@ -229,7 +220,7 @@ export function TeacherStudent({
           viewWidth={WIDTH}
           hint={HINT}
           readout={readoutFor(degradation)}
-          status="Illustrative teaching model, not measured robot data"
+          status="Illustrative terrain and sensor readings"
           data-testid="contour-gauge"
           data-missing={missing}
         >
@@ -284,7 +275,7 @@ export function TeacherStudent({
                               headRefs.current[i] = el;
                             }}
                           >
-                            <Solid paths={paths} tone="hi" lit />
+                            <Solid paths={paths} tone={rest.missing[i] ? "mid" : "hi"} lit={!rest.missing[i]} />
                           </g>
                         </g>
                       ))}
@@ -303,15 +294,14 @@ export function TeacherStudent({
           </IsoFigure>
         </AnatomyStage>
       }
-      caption="The robot cannot see the ground: it learns its shape from what its legs feel, even when those sensor readings are imperfect."
+      caption="The teacher has the ground profile. The student has only its leg readings. Increase sensor degradation to see where its estimate has gaps."
       method={
         <>
           <p>
-            An authored teaching model, not trained policies: the teacher gets the true ground, and the student&apos;s
-            guess is that ground plus an error that grows with leg-reading noise. At {percent}% noise the mean absolute
-            error is <span data-testid="mae-readout">{formatMeters(mae)}</span> ({gapCm(degradation)} cm), the made-up
-            action divergence is <span data-testid="divergence-readout">{formatDivergence(divergence)}</span>, and{' '}
-            <span data-testid="occluded-readout">{missing}/{TERRAIN_CELLS}</span> readings are missing.
+            On this gauge, sensor degradation adds height error and drops readings. The mean absolute error is the
+            average distance between each returned height and the ground directly below it. A parked pin contributes
+            no estimate. At this setting <span data-testid="occluded-readout">{missing}/{TERRAIN_CELLS}</span> readings
+            are missing. The mean absolute error is <span data-testid="mae-readout">{gap.toLowerCase()}</span>.
           </p>
           <ChartDescription
             id={descriptionId}
@@ -320,9 +310,9 @@ export function TeacherStudent({
             summary="The gap at this noise level"
             description={description}
             states={[
-              { label: 'leg-reading noise', value: `${percent}%` },
-              { label: 'average gap', value: formatMeters(mae) },
-              { label: 'difference in the moves chosen', value: formatDivergence(divergence) },
+              { label: 'sensor degradation', value: `${percent}%` },
+              { label: 'returned heights', value: `${observed}/${TERRAIN_CELLS}` },
+              { label: 'mean absolute height error', value: gap },
               { label: 'missing readings', value: `${missing}/${TERRAIN_CELLS}` },
             ]}
           />
@@ -330,7 +320,7 @@ export function TeacherStudent({
       }
       source={
         <span data-testid="teacher-student-sources">
-          The idea, not these numbers: in{' '}
+          Source of the training method. In{' '}
           {lee ? (
             <a data-brand-control-id="control:link-focus" href={lee.url} target="_blank" rel="noopener" className="underline-offset-2">
               {lee.label}

@@ -123,6 +123,10 @@ RMA estimates relevant properties of the current environment from sensory histor
 
 <TeacherStudent className="my-6" />
 
+Set sensor degradation to 60%, then 90%. The average height error falls from 2.8 cm to 0.4 cm. At the first setting seven pins return a height. At the second only two do. The other 22 pins stay parked. A smaller error across the surviving readings tells you little about the missing ground.
+
+A separate [robot policy distillation experiment](/manipulation/testing-a-student-policy/#what-transferred-to-a-second-robot) compares what two policies actually did after moving to a different simulated arm.
+
 ## System identification: measure the gap instead
 
 Another approach is to directly quantify model errors through <Term id="system-identification">system identification</Term> instead of averaging them out through randomization. Hwangbo and colleagues use a neural network learned from ANYmal's real data to model its elastic actuator dynamics. They show that RL policies trained with ideal or analytical actuator models fail to even take a step on the real robot without falling <Cite id="hwangbo-2019" />.

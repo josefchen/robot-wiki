@@ -48,7 +48,7 @@ import {
 import { discAlong } from '../prism.ts';
 import { phoneFitOf } from '../phone-fit.ts';
 import type { IsoPart } from '../part-view.tsx';
-import { TERRAIN, TERRAIN_CELLS, TERRAIN_MIN, occludedCells, reconstruction } from '../../../lib/sim2real.ts';
+import { TERRAIN, TERRAIN_CELLS, TERRAIN_MIN, reconstruction } from '../../../lib/sim2real.ts';
 
 export const WIDTH = 600;
 export const HEIGHT = 340;
@@ -88,8 +88,10 @@ const HEAD_H = 7;
 /** Where pin `i`'s tip rests at this much leg-reading noise, and whether its reading went missing. */
 export function pinRest(degradation: number): { tip: number[]; missing: boolean[] } {
   const guess = reconstruction(degradation);
-  const missing = occludedCells(degradation);
-  return { tip: guess.map((h, i) => (missing[i] ? STOP_TIP : groundZ(h))), missing };
+  return {
+    tip: guess.map(height => height === null ? STOP_TIP : groundZ(height)),
+    missing: guess.map(height => height === null),
+  };
 }
 
 // ---------------------------------------------------------------- layout

@@ -7,6 +7,30 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'neso-2026',
+    title: 'Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning',
+    authors: [
+      'Kehan Li', 'Kun Xiang', 'Zesen Cheng', 'Pengchong Qiao', 'Minghao Zhu', 'Bohan Hou', 'Xin Li', 'Minghua Zeng',
+      'Siteng Huang', 'Yaxi Zhao', 'Xu Wang', 'Siheng Li', 'Chengju Liu', 'Jianfei Yang', 'Deli Zhao', 'Mingxiu Chen',
+    ],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.02557', url: 'https://arxiv.org/abs/2612.02557', type: 'paper',
+  },
+  {
+    id: 'neso-data-2026', title: 'Neso-18K', authors: ['MolinX Team'], year: 2026,
+    venue: 'Hugging Face dataset card',
+    url: 'https://huggingface.co/datasets/molinx-ai/Neso-18K/blob/68c367810eb45a50b61722440dd9f293f9b1e8f2/README.md', type: 'docs',
+  },
+  {
+    id: 'neso-student-2026', title: 'Neso-4B', authors: ['MolinX Team'], year: 2026,
+    venue: 'Hugging Face model card',
+    url: 'https://huggingface.co/molinx-ai/Neso-4B/blob/76f75446e79cadde4990f2fce670cb3d394f69b4/README.md', type: 'docs',
+  },
+  {
+    id: 'neso-harness-2026', title: 'Neso robot-use agents and evaluation harness', authors: ['MolinX Team'], year: 2026,
+    venue: 'MolinX project repository',
+    url: 'https://github.com/molinx-ai/Neso/blob/ed0608090fa7ba6d2c4b841a2dfc26cfa221d89e/README.md', type: 'docs',
+  },
+  {
     id: 'loopengine-2026',
     title: 'LoopEngine: Recursive Self-Improvement of Generalist Robot Policies from Deployment Rollouts',
     authors: [
