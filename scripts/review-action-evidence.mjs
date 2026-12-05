@@ -16,7 +16,7 @@ export async function checkActChunks(body) {
   };
 }
 
-async function paperRows(read, url) {
+export async function paperRows(read, url) {
   const dom = new JSDOM(await read(url));
   try {
     const figure = dom.window.document.getElementById(new URL(url).hash.slice(1));

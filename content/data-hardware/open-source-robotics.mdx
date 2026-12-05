@@ -7,6 +7,8 @@ order: 11
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - lightnav-model-licence-2026
+  - lightnav-code-2026
   - microduck-sensor-frame-2026
   - anyh-code-2026
   - rlinf-arx5-2026
@@ -164,6 +166,12 @@ To learn from further attempts on a DROID arm, EXPO-FT provides MIT-licensed tra
 NVIDIA’s GR00T N1.7 has a downloadable three-billion-parameter checkpoint under the NVIDIA Open Model License. The newer GR00T 2 research page links the Human-1M sample used to study learning from people. The sample contains training data. Running a given policy also takes its matching checkpoint <Cite id="gr00t-2-2026" />. [N1.7 weights and licence](https://huggingface.co/nvidia/GR00T-N1.7-3B) · [GR00T 2 research and releases](https://research.nvidia.com/labs/gear/gr00t-2/)
 
 Ai2 released Molmo 3 for visual tasks such as estimating the distance to a point. Both public checkpoints include inference code and Apache-2.0 weights. On 5 December the separate training repository still listed its code as forthcoming. The physical arm experiment used a policy built around the smaller model <Cite id="molmo3-report-2026" />. [4B files](https://huggingface.co/allenai/Molmo3-4B/tree/59552be9728184f8ed4a852100119619032ee864) · [8B files](https://huggingface.co/allenai/Molmo3-8B/tree/c142d44cd6a01715a847701b4e6c6c40a5476590) · [Training repository at review](https://github.com/allenai/molmo3/tree/7893ae913cc9246ad375732323c204c10253be60) · [Depth and grasping tests](/classical/perception/#can-a-depth-prediction-pass-and-still-miss-the-grasp)
+
+### What can you run from the LightNav release?
+
+Light Origins published inference code and a LightNav-0.5 checkpoint. The checkpoint includes separate action codebooks for route following and target tracking. Choose the task when loading the model so its output is decoded with the corresponding codebook <Cite id="lightnav-code-2026" />. [Inspect the checkpoint files](https://huggingface.co/LightOriginsHQ/LightNav-0.5/tree/d8381d9e445f4ac6d9c8efc5c49c2c5b1c1f825a)
+
+Both downloads use the Light License. Under its commercial terms, a user and its affiliates need a separate written licence before exceeding either **50 cumulative physical devices** or **US\$100,000 in cumulative recognised revenue**. An integrated device counts at its full sale price. The licence also specifies attribution thresholds and exceptions. The team’s evaluation and a reader’s permission to deploy the model are separate things to check <Cite id="lightnav-model-licence-2026" />. [Read the licence](https://huggingface.co/LightOriginsHQ/LightNav-0.5/blob/d8381d9e445f4ac6d9c8efc5c49c2c5b1c1f825a/LICENSE) · [Reconstruct the navigation score](/classical/testing-robot-navigation/#who-gave-the-robot-the-route)
 
 ### Train a policy that accepts different plan lengths
 

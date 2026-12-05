@@ -1,11 +1,165 @@
 /**
- * Sources added to the classical articles in the November 2026 review.
+ * Sources added to the classical articles during editorial review.
  * Same schema and author-field policy as data/citations.ts: every entry was
  * opened and checked against the page it names.
  */
 import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
+  {
+    id: 'nav-metrics-2018',
+    title: 'On Evaluation of Embodied Navigation Agents',
+    authors: ['Peter Anderson', 'Angel Chang', 'Devendra Singh Chaplot', 'Alexey Dosovitskiy', 'Saurabh Gupta', 'Vladlen Koltun', 'Jana Kosecka', 'Jitendra Malik', 'Roozbeh Mottaghi', 'Manolis Savva', 'Amir R. Zamir'],
+    year: 2018, venue: 'arXiv', arxiv: '1807.06757',
+    url: 'https://arxiv.org/abs/1807.06757', type: 'paper',
+  },
+  {
+    id: 'objectnav-protocol-2020',
+    title: 'ObjectNav Revisited: On Evaluation of Embodied Agents Navigating to Objects',
+    authors: ['Dhruv Batra', 'Aaron Gokaslan', 'Aniruddha Kembhavi', 'Oleksandr Maksymets', 'Roozbeh Mottaghi', 'Manolis Savva', 'Alexander Toshev', 'Erik Wijmans'],
+    year: 2020, venue: 'arXiv', arxiv: '2006.13171',
+    url: 'https://arxiv.org/abs/2006.13171', type: 'paper',
+  },
+  {
+    id: 'r2r-2017',
+    title: 'Vision-and-Language Navigation: Interpreting visually-grounded navigation instructions in real environments',
+    authors: ['Peter Anderson', 'Qi Wu', 'Damien Teney', 'Jake Bruce', 'Mark Johnson', 'Niko Sünderhauf', 'Ian Reid', 'Stephen Gould', 'Anton van den Hengel'],
+    year: 2017, venue: 'arXiv', arxiv: '1711.07280',
+    url: 'https://arxiv.org/abs/1711.07280', type: 'paper',
+  },
+  {
+    id: 'rxr-2020',
+    title: 'Room-Across-Room: Multilingual Vision-and-Language Navigation with Dense Spatiotemporal Grounding',
+    authors: ['Alexander Ku', 'Peter Anderson', 'Roma Patel', 'Eugene Ie', 'Jason Baldridge'],
+    year: 2020, venue: 'arXiv', arxiv: '2010.07954',
+    url: 'https://arxiv.org/abs/2010.07954', type: 'paper',
+  },
+  {
+    id: 'vln-ce-2020',
+    title: 'Beyond the Nav-Graph: Vision-and-Language Navigation in Continuous Environments',
+    authors: ['Jacob Krantz', 'Erik Wijmans', 'Arjun Majumdar', 'Dhruv Batra', 'Stefan Lee'],
+    year: 2020, venue: 'arXiv', arxiv: '2004.02857',
+    url: 'https://arxiv.org/abs/2004.02857', type: 'paper',
+  },
+  {
+    id: 'habitat-2019',
+    title: 'Habitat: A Platform for Embodied AI Research',
+    authors: ['Manolis Savva', 'Abhishek Kadian', 'Oleksandr Maksymets', 'Yili Zhao', 'Erik Wijmans', 'Bhavana Jain', 'Julian Straub', 'Jia Liu', 'Vladlen Koltun', 'Jitendra Malik', 'Devi Parikh', 'Dhruv Batra'],
+    year: 2019, venue: 'arXiv', arxiv: '1904.01201',
+    url: 'https://arxiv.org/abs/1904.01201', type: 'paper',
+  },
+  {
+    id: 'hm3d-2021',
+    title: 'Habitat-Matterport 3D Dataset (HM3D): 1000 Large-scale 3D Environments for Embodied AI',
+    authors: ['Santhosh K. Ramakrishnan', 'Aaron Gokaslan', 'Erik Wijmans', 'Oleksandr Maksymets', 'Alex Clegg', 'John Turner', 'Eric Undersander', 'Wojciech Galuba', 'Andrew Westbury', 'Angel X. Chang', 'Manolis Savva', 'Yili Zhao', 'Dhruv Batra'],
+    year: 2021, venue: 'arXiv', arxiv: '2109.08238',
+    url: 'https://arxiv.org/abs/2109.08238', type: 'paper',
+  },
+  {
+    id: 'hm3dsem-2022',
+    title: 'Habitat-Matterport 3D Semantics Dataset',
+    authors: ['Karmesh Yadav', 'Ram Ramrakhya', 'Santhosh Kumar Ramakrishnan', 'Theo Gervet', 'John Turner', 'Aaron Gokaslan', 'Noah Maestre', 'Angel Xuan Chang', 'Dhruv Batra', 'Manolis Savva', 'Alexander William Clegg', 'Devendra Singh Chaplot'],
+    year: 2022, venue: 'arXiv', arxiv: '2210.05633',
+    url: 'https://arxiv.org/abs/2210.05633', type: 'paper',
+  },
+  {
+    id: 'matterport3d-2017',
+    title: 'Matterport3D: Learning from RGB-D Data in Indoor Environments',
+    authors: ['Angel Chang', 'Angela Dai', 'Thomas Funkhouser', 'Maciej Halber', 'Matthias Nießner', 'Manolis Savva', 'Shuran Song', 'Andy Zeng', 'Yinda Zhang'],
+    year: 2017, venue: 'arXiv', arxiv: '1709.06158',
+    url: 'https://arxiv.org/abs/1709.06158', type: 'paper',
+  },
+  {
+    id: 'robothor-2020',
+    title: 'RoboTHOR: An Open Simulation-to-Real Embodied AI Platform',
+    authors: ['Matt Deitke', 'Winson Han', 'Alvaro Herrasti', 'Aniruddha Kembhavi', 'Eric Kolve', 'Roozbeh Mottaghi', 'Jordi Salvador', 'Dustin Schwenk', 'Eli VanderBilt', 'Matthew Wallingford', 'Luca Weihs', 'Mark Yatskar', 'Ali Farhadi'],
+    year: 2020, venue: 'arXiv', arxiv: '2004.06799',
+    url: 'https://arxiv.org/abs/2004.06799', type: 'paper',
+  },
+  {
+    id: 'vlfm-2023',
+    title: 'VLFM: Vision-Language Frontier Maps for Zero-Shot Semantic Navigation',
+    authors: ['Naoki Yokoyama', 'Sehoon Ha', 'Dhruv Batra', 'Jiuguang Wang', 'Bernadette Bucher'],
+    year: 2023, venue: 'arXiv', arxiv: '2312.03275',
+    url: 'https://arxiv.org/abs/2312.03275', type: 'paper',
+  },
+  {
+    id: 'hm3d-ovon-2024',
+    title: 'HM3D-OVON: A Dataset and Benchmark for Open-Vocabulary Object Goal Navigation',
+    authors: ['Naoki Yokoyama', 'Ram Ramrakhya', 'Abhishek Das', 'Dhruv Batra', 'Sehoon Ha'],
+    year: 2024, venue: 'arXiv', arxiv: '2409.14296',
+    url: 'https://arxiv.org/abs/2409.14296', type: 'paper',
+  },
+  {
+    id: 'semantic-exploration-2020',
+    title: 'Object Goal Navigation using Goal-Oriented Semantic Exploration',
+    authors: ['Devendra Singh Chaplot', 'Dhiraj Gandhi', 'Abhinav Gupta', 'Ruslan Salakhutdinov'],
+    year: 2020, venue: 'arXiv', arxiv: '2007.00643',
+    url: 'https://arxiv.org/abs/2007.00643', type: 'paper',
+  },
+  {
+    id: 'frontier-as-token-2026',
+    title: 'Frontier-as-Token: Structured Spatial Reasoning for Zero-shot Object Navigation',
+    authors: ['Mulang Shi', 'Mingyu Ding'],
+    year: 2026, venue: 'IROS, author manuscript', arxiv: '2611.40343',
+    url: 'https://arxiv.org/abs/2611.40343', type: 'paper',
+  },
+  {
+    id: 'subterra-2026',
+    title: 'Subterra: An Open-Source Validated Benchmark for GNSS-Denied Tunnel Navigation',
+    authors: ['Abhishek Seetharamu', 'Badrikanath Praharaj', 'Sreeram M. V'],
+    year: 2026, venue: 'arXiv', arxiv: '2611.38817',
+    url: 'https://arxiv.org/abs/2611.38817', type: 'paper',
+  },
+  {
+    id: 'visual-language-maps-2022',
+    title: 'Visual Language Maps for Robot Navigation',
+    authors: ['Chenguang Huang', 'Oier Mees', 'Andy Zeng', 'Wolfram Burgard'],
+    year: 2022, venue: 'arXiv', arxiv: '2210.05714',
+    url: 'https://arxiv.org/abs/2210.05714', type: 'paper',
+  },
+  {
+    id: 'goat-bench-2024',
+    title: 'GOAT-Bench: A Benchmark for Multi-Modal Lifelong Navigation',
+    authors: ['Mukul Khanna', 'Ram Ramrakhya', 'Gunjan Chhablani', 'Sriram Yenamandra', 'Theophile Gervet', 'Matthew Chang', 'Zsolt Kira', 'Devendra Singh Chaplot', 'Dhruv Batra', 'Roozbeh Mottaghi'],
+    year: 2024, venue: 'arXiv', arxiv: '2404.06609',
+    url: 'https://arxiv.org/abs/2404.06609', type: 'paper',
+  },
+  {
+    id: 'lightnav-release-2026', title: 'LightNav-0.5: Scaling Real2Sim2Real with code as world, toward general navigation in the wild',
+    authors: ['Light Origins'], year: 2026,
+    url: 'https://www.lightorigins.com/en/blog/lightnav-0.5', type: 'blog',
+  },
+  {
+    id: 'lightnav-code-2026', title: 'LightNav-0.5',
+    authors: ['Light Origins'], year: 2026,
+    url: 'https://github.com/lightorigins/LightNav-0.5/tree/56fceb8ee07b0cdbc46230719829bf0813a7fe33', type: 'docs',
+  },
+  {
+    id: 'lightnav-model-licence-2026', title: 'LightNav-0.5 Model License',
+    authors: ['Light Origins'], year: 2026,
+    url: 'https://huggingface.co/LightOriginsHQ/LightNav-0.5/blob/d8381d9e445f4ac6d9c8efc5c49c2c5b1c1f825a/LICENSE', type: 'docs',
+  },
+  {
+    id: 'habitat-objectnav-rules-2022', title: 'Habitat Challenge 2022',
+    authors: ['AI Habitat'], year: 2022,
+    url: 'https://aihabitat.org/challenge/2022/', type: 'docs',
+  },
+  {
+    id: 'habitat-nav-metrics-code', title: 'Habitat-Lab navigation measures',
+    authors: ['Habitat-Lab contributors'], year: 'n.d.', accessedOn: '2026-12-05',
+    url: 'https://github.com/facebookresearch/habitat-lab/blob/0fb6f43ffe806a8088a171b036336c093bcf604e/habitat-lab/habitat/tasks/nav/nav.py', type: 'docs',
+  },
+  {
+    id: 'geode-dataset-files', title: 'GEODE dataset',
+    authors: ['GEODE dataset contributors'], year: 'n.d.', accessedOn: '2026-12-05',
+    url: 'https://github.com/PengYu-Team/GEODE_dataset/tree/c6e930623d4fed450d7fc50e16e3ffe0288b692b', type: 'docs',
+  },
+  {
+    id: 'subterra-files-2026', title: 'Subterra project files',
+    authors: ['Badri1401'], year: 2026,
+    url: 'https://github.com/Badri1401/Subterra-An-Open-Source-Validated-Benchmark-for-GNSS-Denied-Tunnel-Navigation/tree/6394b1ca3ef1dea28af44187dcaed3cad640485c', type: 'docs',
+  },
   {
     id: 'mujoco-friction-bound-2026', title: 'Fix elliptic cone QCQP stalls on badly scaled contacts',
     authors: ['Yuval Tassa'], year: 2026, venue: 'MuJoCo development revision e966075',

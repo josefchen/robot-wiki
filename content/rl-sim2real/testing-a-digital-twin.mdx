@@ -120,6 +120,8 @@ In RESET, a real demonstration supplied the scene, the scoring rule and the reco
 
 Move the program back to the simulator with the correct table height. After practice on the low table, three separate runs scored **18%, 20% and 18%** there. Practising at the correct height gave **96%**. All four scores come from simulation. In a separate hardware test of cup stacking, the program for the original xTrainer arm finished **9 of 10** attempts. The program for the Unitree G1 finished **3 of 10**. The G1 received its own robot model, camera calibration, contact offsets and simulated practice, with zero new demonstrations on that robot. [Table-height experiment](https://arxiv.org/html/2611.31894v2#S4.T3) · [Physical attempts by robot](https://arxiv.org/html/2611.31894v2#S4.T5)
 
+Subterra used a laser survey to reconstruct a tunnel. Its validation suite scores the reconstruction, while a separate experiment measures how much tunnel a simulated robot explored. [Follow the two measurements back to their sources](/classical/testing-robot-navigation/#what-carried-over-from-a-real-place)
+
 ## Take the policy back to hardware
 
 A replay can also help choose training examples. In a cube-stacking experiment, 19 of 64 recorded movements that worked in simulation failed on the physical arm. The researchers used the replay outcomes to select simulated demonstrations, then tested what a policy learned from that selection <Cite id="cast-curation-2026" />. [Compare the recorded movements with the policy's own attempts](/rl-sim2real/choosing-robot-training-data/#test-the-trained-policy)

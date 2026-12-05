@@ -576,6 +576,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'Compare lux, pixels and finished picks.',
   ],
   [
+    'classical',
+    'testing-robot-navigation',
+    'Testing Robot Navigation',
+    'Score two routes and inspect where a robot chose to stop.',
+  ],
+  [
     'frontier',
     'reliability-gap',
     'The Reliability Gap',
@@ -708,6 +714,7 @@ const PUBLISHED = new Set([
   'classical/ros2-for-ml-engineers',
   'classical/active-perception-in-clutter',
   'classical/lighting-and-robot-vision',
+  'classical/testing-robot-navigation',
   'frontier/reliability-gap',
   'frontier/dexterity',
   'frontier/generalization',

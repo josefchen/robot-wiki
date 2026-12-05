@@ -171,6 +171,8 @@ ANCHOR used a vision-language model to choose actions in five simulated househol
 
 Four tasks were adapted for the robot. Changes included the placement of firewood and the size of the bed. Both systems faced the same adapted instances. Across all five tasks they averaged 67.3% and 26.6% of the available partial-completion score. [Task definitions and scores in table III](https://arxiv.org/html/2612.02981v1#S4.T3)
 
+A navigation policy can search an unfamiliar building and see the requested object, yet fail when it stops on the wrong side of a wall. Frontier-as-Token changed how a robot checked a possible sighting before stopping. [Compare the zero-shot stopping rules](/classical/testing-robot-navigation/#why-would-a-robot-stop-too-soon)
+
 ## Design a test that could change your mind
 
 Start from the banana and plate. Hold the request fixed and move the plate to test a new layout. Then keep the layout and request the cube to test whether the robot uses the instruction. Score which object it picked and whether it reached the requested destination. ManipScope makes paired requests in the same scene. HuGEM separates reaching a goal from using the hand the instruction specified <Cite id="manipscope-2026" /> <Cite id="hugem-2026" />.

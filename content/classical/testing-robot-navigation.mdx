@@ -1,0 +1,98 @@
+---
+title: "Testing Robot Navigation"
+description: "Score two routes by where the robot stopped and how far it travelled. Read the navigation rules behind Frontier-as-Token, LightNav and a simulated tunnel."
+domain: classical
+slug: testing-robot-navigation
+order: 12
+status: published
+lastReviewed: "2026-12-05"
+citations:
+  - objectnav-protocol-2020
+  - r2r-2017
+  - orb-slam3-2021
+  - octomap-2013
+  - nav2-2020
+  - nav2-costmap-2d-2026
+  - habitat-objectnav-rules-2022
+  - hm3d-ovon-2024
+  - rxr-2020
+  - vln-ce-2020
+  - goat-bench-2024
+  - nav-metrics-2018
+  - habitat-nav-metrics-code
+  - semantic-exploration-2020
+  - vlfm-2023
+  - visual-language-maps-2022
+  - stopwatch-2026
+  - frontier-as-token-2026
+  - lightnav-release-2026
+  - lightnav-code-2026
+  - lightnav-model-licence-2026
+  - habitat-2019
+  - matterport3d-2017
+  - hm3d-2021
+  - hm3dsem-2022
+  - procthor-2022
+  - geode-dataset-files
+  - subterra-2026
+  - subterra-files-2026
+  - robothor-2020
+  - kadian-2019
+  - anchor-runtime-2026
+seeAlso:
+  - "classical/motion-planning"
+  - "frontier/zero-shot-and-one-shot"
+  - "rl-sim2real/testing-a-digital-twin"
+---
+
+A robot passes a chair, turns a corner and stops beside a sink. It saw the chair. Did it finish? If the instruction was “find a chair,” the answer depends on where the robot called **STOP**. If the instruction was “walk past the chair to the sink,” the same journey could be a success. Start with what the robot was told and what the evaluator counted <Cite id="objectnav-protocol-2020" /> <Cite id="r2r-2017" />.
+
+## What did the robot know at the start?
+
+Give a robot a point on a map and it can plan a route there. It needs an estimate of its own position. ORB-SLAM3 can estimate that from a moving camera. It also needs to know where its body will fit. OctoMap represents occupied and free space in three dimensions. Nav2 uses a costmap to give obstacles and nearby cells a cost, so a planned route can give the robot room to pass <Cite id="orb-slam3-2021" /> <Cite id="octomap-2013" /> <Cite id="nav2-2020" /> <Cite id="nav2-costmap-2d-2026" />.
+
+“Find a chair” gives the robot a category and leaves the destination open. In Habitat’s 2022 ObjectNav challenge it starts without a map. It receives colour and depth images and its position and heading relative to the start. Any chair can qualify. In HM3D-OVON the test can also change the name used for a familiar category or ask for a category held out during training <Cite id="habitat-objectnav-rules-2022" /> <Cite id="hm3d-ovon-2024" />.
+
+Route instructions supply different clues. Room-to-Room pairs directions with routes through connected viewpoints. Room-Across-Room records directions in English, Hindi and Telugu and aligns the speaker’s words with their view along the way. VLN-CE asks the agent to turn and move through continuous space, where it can collide between viewpoints. GOAT-Bench gives successive goals in one environment, so a robot can put an earlier sighting to use on a later leg <Cite id="r2r-2017" /> <Cite id="rxr-2020" /> <Cite id="vln-ce-2020" /> <Cite id="goat-bench-2024" />.
+
+## Score two routes
+
+In the 2022 Habitat rules, the robot must call STOP within one metre of a qualifying object. An evaluator must be able to see that object from the stopping position by turning or looking up or down. A chair behind a solid wall can be centimetres away and still fail. The shortest traversable route to a qualifying instance supplies the reference distance <Cite id="habitat-objectnav-rules-2022" />.
+
+Here are two invented runs. **Success weighted by Path Length (SPL)** gives a failed run zero. For a success, divide the shortest route by the larger of that distance and the distance actually travelled. Average the contributions over *all* runs <Cite id="nav-metrics-2018" /> <Cite id="habitat-nav-metrics-code" />.
+
+| Run | Shortest route | Travelled | Where it stopped | SPL contribution |
+| --- | ---: | ---: | --- | ---: |
+| A | 4 m | 8 m | Beside a chair in view | 0.50 |
+| B | 4 m | 3 m | Across a wall from a chair | 0 |
+
+<SelfCheck
+  prompt="One run succeeded and the other failed. What is the SPL across both runs?"
+  options={[
+    { value: 'quarter', label: '0.25', why: 'Run A earns 4/8 and run B earns zero. Their mean is 0.25.', anchorHref: '#score-two-routes', anchorLabel: 'Check the two routes' },
+    { value: 'half', label: '0.50', why: 'Half the runs succeeded. This is the success rate. The successful route also took twice the shortest distance.' },
+    { value: 'one', label: '1.00', why: 'A score of one requires every route to succeed as efficiently as its shortest path. The wall blocks the second finish.' }
+  ]}
+  answer="quarter"
+  takeaway="Keep the finish count alongside SPL. It tells you whether the robot arrived, even when its route was long."
+/>
+
+## Why would a robot stop too soon?
+
+A *frontier* is an edge between explored and unexplored space. Goal-Oriented Semantic Exploration builds a map of observed object categories to choose where to search next. VLFM uses the words naming the target to rank promising frontiers. Visual Language Maps can locate a named region in a map built from earlier views. In each case the robot still needs a way to recognise that it has arrived. StopWatch found policies that passed a visible target or misjudged its distance <Cite id="semantic-exploration-2020" /> <Cite id="vlfm-2023" /> <Cite id="visual-language-maps-2022" /> <Cite id="stopwatch-2026" />.
+
+Mulang Shi and Mingyu Ding tested this decision in **Frontier-as-Token**. Their robot checks evidence across observations and temporarily sets aside suspect detections so it can search elsewhere. They replaced those two behaviours with a decision from a single frame. On 2,000 simulated HM3Dv1 episodes across 20 validation scenes, the single-frame version scored **58.4% success and 0.312 SPL**. The full version scored **63.2% and 0.348**. The gain of 4.8 percentage points belongs to that paired change. Both versions had 500 steps. The paper used a one-metre stopping radius on HM3D and 0.2 metres on Matterport3D <Cite id="frontier-as-token-2026" />. [Compare the two rows in table II](https://arxiv.org/html/2611.40343v1#S4.T2)
+
+## Who gave the robot the route?
+
+Light Origins released **LightNav-0.5** on December 3. Its LightWorld-Bench groups simulated tasks into nine skills. The company reports **22.9% for LightNav-0 and 72.6% for LightNav-0.5**, giving each skill equal weight. In the new model’s row, coordinate navigation scored 65.4% and area search scored 55.3%. To work out the fraction of *all individual attempts* that succeeded, you would need the attempt count for each skill <Cite id="lightnav-release-2026" />.
+
+In an outdoor demonstration the robot travelled from a shop to two banks. A third-party map service supplied turn-by-turn text. The robot still had to interpret those directions and move through the street. To estimate its chance of completing another trip, record attempted routes, completed routes and where anyone intervened. The team provides inference code and a checkpoint. The download carries its own licence <Cite id="lightnav-code-2026" /> <Cite id="lightnav-model-licence-2026" />. [Read the company’s evaluation and watch the trip](https://www.lightorigins.com/en/blog/lightnav-0.5) · [Check the release terms](/data-hardware/open-source-robotics/#what-can-you-run-from-the-lightnav-release)
+
+## What carried over from a real place?
+
+Habitat can run a navigation policy inside a digitised building. Matterport3D supplies scans of real interiors. HM3D expands the range of scanned buildings, and HM3D-Semantics adds the object labels an evaluator needs to decide which chair counts. ProcTHOR takes a different route by generating layouts. In either setting, the policy’s journey happens in a simulator <Cite id="habitat-2019" /> <Cite id="matterport3d-2017" /> <Cite id="hm3d-2021" /> <Cite id="hm3dsem-2022" /> <Cite id="procthor-2022" />.
+
+Subterra reconstructed a tunnel from GEODE laser scans. Its **97.1%** is the mean of 18 validation categories. The team separately trained a simulated robot to cover the tunnel. Across five training seeds its mean rolling coverage reached **90.02%**. A reader can inspect trajectory-analysis scripts and plots in the authors’ repository. The December 5 revision lacks the MuJoCo scene XML needed to run the tunnel as described <Cite id="geode-dataset-files" /> <Cite id="subterra-2026" /> <Cite id="subterra-files-2026" />. [Inspect the tunnel evaluation](https://arxiv.org/html/2611.38817v1)
+
+For a hardware comparison, RoboTHOR provides physical rooms with simulated counterparts. Kadian and colleagues tested whether navigation policies kept their relative ranking when moved onto a real robot. Choose the decision you need to make. If you are choosing between two controllers, run both on matched starts and goals and compare the ordering. If you are choosing a base for a gripper, record the robot’s final pose as well. ANCHOR had to account for the gap between a base stopping clear of furniture and an arm getting close enough to reach <Cite id="robothor-2020" /> <Cite id="kadian-2019" /> <Cite id="anchor-runtime-2026" />.
