@@ -127,3 +127,36 @@ export async function checkSmolPretraining(body, roadmap, read) {
     dom.window.close();
   }
 }
+
+export async function checkSudoPicks(body, read) {
+  const url = 'https://www.sudo.ai/#section-00';
+  const dom = new JSDOM(await read(url));
+  try {
+    const island = [...dom.window.document.querySelectorAll('astro-island[props]')]
+      .find(node => node.textContent.includes('Single-Attempt Success Rate'));
+    if (!island) throw new Error('Could not find the annotated R1 evaluation player.');
+    const video = JSON.parse(island.getAttribute('props')).video[1];
+    const segments = video.segments[1].map(([, segment]) => ({ start: segment.start[1], misses: segment.failureCount[1] ?? 0 }));
+    if (!segments.length || segments.some(row => ![0, 1].includes(row.misses))) {
+      throw new Error('Check the annotation scheme for R1 retries.');
+    }
+    const firstTry = segments.filter(row => row.misses === 0).length;
+    const percent = (100 * firstTry / segments.length).toFixed(2);
+    const firstMiss = segments.findIndex(row => row.misses === 1);
+    if (firstMiss < 0) throw new Error('The marked first retry is missing.');
+    const start = segments[firstMiss].start;
+    const timestamp = Math.floor(start / 60) + ' minutes ' + start % 60 + ' seconds';
+    const component = await read(new URL(island.getAttribute('component-url'), url).href);
+    const asset = component.match(/["`'](\.\/video-player\.[\w-]+\.js)["`']/)?.[1];
+    if (!asset) throw new Error('The R1 player source moved.');
+    const playerUrl = new URL(asset, new URL(island.getAttribute('component-url'), url)).href;
+    const player = await read(playerUrl);
+    return { url, unit: 'company video segments with zero marked failures on the first pick',
+      firstTry, segments: segments.length, percent, firstMiss: firstMiss + 1, start, playerUrl,
+      matches: body.includes(url) && body.includes(firstTry + ' of ' + segments.length) && body.includes(percent + '%') &&
+        body.includes('segment ' + (firstMiss + 1)) && body.includes(timestamp) && body.includes(playerUrl) &&
+        player.includes('failureCount') && /attempt2:[`'"]100\.00%[`'"]\}\}/.test(player) };
+  } finally {
+    dom.window.close();
+  }
+}
