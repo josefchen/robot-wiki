@@ -155,7 +155,7 @@ describe('ImpedanceContactLab', () => {
     const label =
       screen.getByTestId('impedance-limit-label').textContent ?? '';
 
-    expect(label).toContain('255 N');
+    expect(label).toContain('255 newtons');
     expect(label).toContain('75th-percentile pain threshold');
     // The caption carries a resolving citation chip for the basis.
     const chip = screen
@@ -170,7 +170,7 @@ describe('ImpedanceContactLab', () => {
     render(<ImpedanceContactLab />);
     const method = screen.getByTestId('impedance-limit-label').parentElement?.textContent ?? '';
     expect(method).toMatch(
-      /75th-percentile pain threshold of 255 N for a brief impact on the thigh with a wedge-shaped tip/,
+      /75th-percentile pain threshold of 255 newtons for a brief impact on the thigh with a wedge-shaped tip/,
     );
   });
 

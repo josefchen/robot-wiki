@@ -65,12 +65,12 @@ describe('CollaborativeOperationModes', () => {
 
   it('leads with a plain claim, plain mode names and a robot-speed slider with worded ends', () => {
     render(<CollaborativeOperationModes />);
-    expect(screen.getByText('A faster robot needs a bigger gap from people')).toBeInTheDocument();
+    expect(screen.getByText('How does the robot respond when someone enters?')).toBeInTheDocument();
     for (const label of [
       'Stops when you step in',
       'You guide it by hand',
       'Keeps its distance',
-      'Gentle enough to bump',
+      'Estimates impact force',
     ]) {
       expect(screen.getByRole('button', { name: label })).toBeInTheDocument();
     }
@@ -95,18 +95,27 @@ describe('CollaborativeOperationModes', () => {
     );
   });
 
-  it('compares a bump with the safe limit in words under the gentle mode', async () => {
+  it('compares the modeled peak on each side of the measured thigh pain reference', async () => {
     const user = userEvent.setup();
     render(<CollaborativeOperationModes />);
-    await user.click(screen.getByRole('button', { name: 'Gentle enough to bump' }));
-    expect(screen.getByTestId('force-bar')).toHaveTextContent(
-      "Bump: about 316 newtons. Safe limit (the gauge's long mark): 255 newtons.",
-    );
+    await user.click(screen.getByRole('button', { name: 'Estimates impact force' }));
+    expect(screen.getByTestId('force-bar')).toBeVisible();
+    expect(readout('force-limit-label')).toMatch(/255 newtons for a brief impact on the thigh/);
     expect(readout('force-limited-speed')).toBe('0.81 m/s');
-    fireEvent.change(robotSlider(), { target: { value: '0.5' } });
-    expect(screen.getByTestId('safety-plain-readout')).toHaveTextContent(
-      'A bump at this speed stays under the safe limit, so the robot may touch you.',
-    );
+    expect(humanSlider()).toBeDisabled();
+    for (const [setting, reading] of [['0.80', '253 newtons, at or below'], ['0.85', '269 newtons, above']]) {
+      fireEvent.change(robotSlider(), { target: { value: setting } });
+      expect(readout('safety-plain-readout')).toContain(reading + ' the study reference');
+      expect(screen.getByRole('img', { name: /A robot arm and test mannequin/ })).toHaveAccessibleDescription(
+        expect.stringContaining('brief wedge impact on the thigh'),
+      );
+    }
+    await user.click(screen.getByTestId('mode-hand-guiding'));
+    expect(robotSlider()).toBeDisabled();
+    expect(humanSlider()).toBeDisabled();
+    await user.click(screen.getByTestId('mode-speed-separation'));
+    expect(robotSlider()).toBeEnabled();
+    expect(humanSlider()).toBeEnabled();
   });
 
   it('keeps both readouts in the band under the stage, so a mode switch never changes its height', async () => {
@@ -121,7 +130,7 @@ describe('CollaborativeOperationModes', () => {
     const hidden = (bar: HTMLElement) =>
       bar.classList.contains('invisible') && bar.getAttribute('aria-hidden') === 'true';
     expect([shown(gap), hidden(force)]).toEqual([true, true]);
-    await user.click(screen.getByRole('button', { name: 'Gentle enough to bump' }));
+    await user.click(screen.getByRole('button', { name: 'Estimates impact force' }));
     expect([hidden(gap), shown(force)]).toEqual([true, true]);
     for (const label of ['Stops when you step in', 'You guide it by hand']) {
       await user.click(screen.getByRole('button', { name: label }));
@@ -217,13 +226,13 @@ describe('CollaborativeOperationModes', () => {
     expect(stageReadout(container)).toBe('needs 1.83 m, you stand at 1.60 m');
   });
 
-  it('names which modes the current settings satisfy', () => {
+  it('compares the model gap and impact at the selected settings', () => {
     render(<CollaborativeOperationModes />);
     const atDefault = readout('mode-verdict');
-    expect(atDefault).toMatch(/contact-force limit/i);
+    expect(atDefault).toMatch(/fits within the drawn cell.*above the study reference/i);
     fireEvent.change(robotSlider(), { target: { value: '2' } });
     fireEvent.change(humanSlider(), { target: { value: '2' } });
-    expect(readout('mode-verdict')).toMatch(/Neither continuous-motion mode/i);
+    expect(readout('mode-verdict')).toMatch(/exceeds the drawn cell.*above the study reference/i);
   });
 
   it('restores the default mode and both speeds on reset', async () => {

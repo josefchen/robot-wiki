@@ -170,16 +170,16 @@ describe('verdict', () => {
     }
   });
 
-  it('permits separation monitoring but not force limiting at the default speeds', () => {
+  it('compares the default gap and impact with their respective references', () => {
     const out = verdict(DEFAULT_ROBOT_SPEED_M_S, DEFAULT_HUMAN_SPEED_M_S);
     expect(out.separationSatisfied).toBe(true);
     expect(out.forceSatisfied).toBe(false);
     expect(out.satisfiedModes).toContain('speed-separation');
     expect(out.satisfiedModes).not.toContain('power-force');
-    expect(out.summary).toMatch(/contact-force limit/);
+    expect(out.summary).toMatch(/fits within the drawn cell.*above the study reference/);
   });
 
-  it('permits force limiting at a slow enough robot speed', () => {
+  it('places the modeled impact below the reference at a lower speed', () => {
     const out = verdict(0.5, DEFAULT_HUMAN_SPEED_M_S);
     expect(out.forceSatisfied).toBe(true);
     expect(out.satisfiedModes).toContain('power-force');
@@ -194,12 +194,12 @@ describe('verdict', () => {
     expect(out.satisfiedModes).not.toContain('speed-separation');
   });
 
-  it('names the both-unavailable case explicitly', () => {
+  it('reports when both calculated quantities exceed their references', () => {
     const out = verdict(2, 2);
     expect(out.separationSatisfied).toBe(false);
     expect(out.forceSatisfied).toBe(false);
     expect(out.satisfiedModes).toEqual(['monitored-stop', 'hand-guiding']);
-    expect(out.summary).toMatch(/Neither continuous-motion mode/);
+    expect(out.summary).toMatch(/exceeds the drawn cell.*above the study reference/);
   });
 
   it('writes a distinct summary for each of the four combinations', () => {

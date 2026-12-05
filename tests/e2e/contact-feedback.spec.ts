@@ -81,3 +81,25 @@ test.describe('without scripts', () => {
     }
   });
 });
+
+test('the workcell compares a modeled impact with the study and settles an active replay', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/frontier/safety-and-assurance/#four-ways-to-share-a-workspace');
+  const figure = page.locator('[data-figure-frame="collaborative-operation-modes"]');
+  const mode = figure.getByRole('button', { name: 'Estimates impact force' });
+  await mode.press('Enter');
+  await expect(mode).toHaveAttribute('aria-pressed', 'true');
+  const slider = figure.getByRole('slider', { name: /^Robot speed/ });
+  await slider.press('Home');
+  for (let step = 0; step < 16; step++) await slider.press('ArrowRight');
+  await expect(figure.getByTestId('safety-plain-readout')).toContainText('253 newtons, at or below the study reference');
+  await slider.press('ArrowRight');
+  await expect(figure.getByTestId('safety-plain-readout')).toContainText('269 newtons, above the study reference');
+  await expect(figure.getByTestId('force-limit-label')).toContainText('brief impact on the thigh with a wedge-shaped tip');
+  const run = figure.getByTestId('cell-run');
+  await run.press('Enter');
+  await expect(run).toHaveText('Stop');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(run).toHaveText('Play the run');
+  await expect(figure.getByTestId('cobot-cell-stage')).toHaveAttribute('data-source-phase', 'bump');
+});
