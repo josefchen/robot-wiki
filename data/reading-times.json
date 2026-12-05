@@ -84,8 +84,8 @@
     "minutes": 14
   },
   "rl-sim2real/legged-locomotion": {
-    "words": 1900,
-    "minutes": 10
+    "words": 2103,
+    "minutes": 11
   },
   "rl-sim2real/humanoid-wbc": {
     "words": 1917,
@@ -152,7 +152,7 @@
     "minutes": 10
   },
   "data-hardware/hardware-taxonomy": {
-    "words": 3606,
+    "words": 3644,
     "minutes": 18
   },
   "data-hardware/teleop-rigs": {
@@ -160,8 +160,8 @@
     "minutes": 12
   },
   "data-hardware/evaluation-crisis": {
-    "words": 2006,
-    "minutes": 10
+    "words": 2134,
+    "minutes": 11
   },
   "data-hardware/industrial-deployment": {
     "words": 2773,
@@ -184,7 +184,7 @@
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
-    "words": 2704,
+    "words": 2763,
     "minutes": 14
   },
   "data-hardware/robojev-success-detection": {
@@ -260,12 +260,12 @@
     "minutes": 7
   },
   "frontier/safety-and-assurance": {
-    "words": 2030,
-    "minutes": 10
+    "words": 2128,
+    "minutes": 11
   },
   "frontier/zero-shot-and-one-shot": {
-    "words": 2486,
-    "minutes": 12
+    "words": 2571,
+    "minutes": 13
   },
   "adjacent/autonomous-vehicles": {
     "words": 2576,
