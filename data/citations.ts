@@ -23812,6 +23812,7 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['ORCA Dexterity', 'ORCA Dexterity'],
   ['Physical Intelligence', 'Physical Intelligence'],
   ['PickNik Robotics', 'PickNik Robotics'],
+  ['Pollen Robotics', 'Pollen Robotics'],
   ['Pony AI Inc.', 'Pony AI'],
   ['PrimeBot Research Institute', 'PrimeBot'],
   ['PyTorch Contributors', 'PyTorch'],

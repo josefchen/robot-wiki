@@ -71,7 +71,7 @@ export function ChunkSizeCurve({ defaultChunkSize = 100, episodeSteps = 400, cla
               </div>
             )}
             <p data-figure-readout="" aria-live="polite" aria-atomic="true" className="tabular-nums" style={{ fontSize: 'inherit' }}>
-              At {moves} {moves === 1 ? 'move' : 'moves'} per call, the robot needs <strong>{calls} {calls === 1 ? 'call' : 'calls'}</strong>.
+              At {moves} {moves === 1 ? 'move' : 'moves'} per call, the robot needs <strong className="whitespace-nowrap">{calls} {calls === 1 ? 'call' : 'calls'}</strong>.
               {last !== moves && <> The last call supplies {last} {last === 1 ? 'move' : 'moves'}.</>}
             </p>
           </div>
