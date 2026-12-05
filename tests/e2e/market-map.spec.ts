@@ -682,10 +682,6 @@ test.describe('market map visualization', () => {
       // imagines; its use tags moved into "Adjust more".
       { route: '/world-models/taxonomy/', labels: ['What it imagines', 'Summary'] },
       { route: '/classical/kinematics/', labels: ['Joint i'] },
-      {
-        route: '/manipulation/generalist-policies/',
-        labels: ['Downloadable:'],
-      },
     ];
     for (const { route, labels, openFolds } of cases) {
       await page.goto(route);
@@ -719,5 +715,9 @@ test.describe('market map visualization', () => {
         ).toHaveLength(0);
       }
     }
+    await page.goto('/manipulation/generalist-policies/');
+    await expect(page.getByTestId('generalist-downloadable-only')).toHaveText('Downloadable only', {
+      useInnerText: true,
+    });
   });
 });

@@ -7,8 +7,11 @@ test('reversing two pushes announces the wrong directions when the score stays f
   await page.goto('/world-models/generative-video/#compare-predicted-pushes');
   const figure = page.locator('[data-figure-frame="action-conditioning"]');
   const status = figure.locator('[data-anatomy-announcer]');
+  const reverse = figure.getByRole('button', { name: 'Reverses pushes' });
+  await expect(reverse).toBeEnabled();
   await expect(status).toHaveText('');
-  await figure.getByRole('button', { name: 'Reverses pushes' }).press('Enter');
+  await reverse.press('Enter');
+  await expect(reverse).toHaveAttribute('aria-pressed', 'true');
   await expect(status).toContainText('Both blocks move opposite to their commands.');
   await expect(status).toContainText('action sensitivity 0.375');
   await figure.getByRole('button', { name: 'Follows commands' }).press('Space');
