@@ -661,7 +661,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     date: '2026-12-03',
     area: 'models',
     what: 'Wand3D reused a manipulation policy after moving the external camera in simulation.',
-    means: 'For each unseen placement, 50 images of the moving arm located the camera. The policy weights stayed fixed',
+    means: 'Each task had its own policy. Its weights stayed fixed while 50 images of the moving arm located the camera at each unseen placement',
     doesNotMean: 'Beyond the training range, the arm pressed the button on 500 of 500 attempts and lifted the block on 253 of 500. All trials ran in RLBench',
     sourceUrl: 'https://arxiv.org/html/2612.04817v1#S6.T2',
     sourceTitle: 'Wand3D, camera transfer and task success (Niu and Hsieh, 3 Dec 2026)',
