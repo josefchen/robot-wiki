@@ -63,6 +63,10 @@
     "words": 1433,
     "minutes": 7
   },
+  "manipulation/testing-a-student-policy": {
+    "words": 922,
+    "minutes": 5
+  },
   "rl-sim2real/rl-for-robotics": {
     "words": 1481,
     "minutes": 7
@@ -76,8 +80,8 @@
     "minutes": 6
   },
   "rl-sim2real/sim2real-transfer": {
-    "words": 2318,
-    "minutes": 12
+    "words": 2591,
+    "minutes": 13
   },
   "rl-sim2real/legged-locomotion": {
     "words": 1716,
@@ -160,8 +164,8 @@
     "minutes": 10
   },
   "data-hardware/industrial-deployment": {
-    "words": 2643,
-    "minutes": 13
+    "words": 2769,
+    "minutes": 14
   },
   "data-hardware/robot-learning-stack": {
     "words": 1247,
@@ -248,8 +252,8 @@
     "minutes": 10
   },
   "frontier/zero-shot-and-one-shot": {
-    "words": 1773,
-    "minutes": 9
+    "words": 1946,
+    "minutes": 10
   },
   "adjacent/autonomous-vehicles": {
     "words": 2369,

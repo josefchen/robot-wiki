@@ -82,7 +82,7 @@
     },
     "data-hardware/industrial-deployment": {
       "published": "2026-08-22T21:06:38Z",
-      "modified": "2026-12-05T02:21:21Z"
+      "modified": "2026-12-05T03:32:11Z"
     },
     "data-hardware/research-arms-compared": {
       "published": "2026-11-15T08:48:08Z",
@@ -126,7 +126,7 @@
     },
     "frontier/zero-shot-and-one-shot": {
       "published": "2026-12-04T17:36:19Z",
-      "modified": "2026-12-05T02:21:21Z"
+      "modified": "2026-12-05T03:21:47Z"
     },
     "manipulation/action-chunking": {
       "published": "2026-08-07T21:41:23Z",
@@ -188,6 +188,10 @@
       "published": "2026-09-24T19:27:51Z",
       "modified": "2026-12-05T02:21:21Z"
     },
+    "manipulation/testing-a-student-policy": {
+      "published": "2026-12-05T03:10:59Z",
+      "modified": "2026-12-05T03:28:57Z"
+    },
     "manipulation/vla-models": {
       "published": "2026-08-08T21:15:16Z",
       "modified": "2026-12-04T12:12:55Z"
@@ -226,7 +230,7 @@
     },
     "rl-sim2real/sim2real-transfer": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T00:46:08Z"
+      "modified": "2026-12-05T03:16:39Z"
     },
     "rl-sim2real/testing-a-digital-twin": {
       "published": "2026-12-04T19:08:25Z",
@@ -271,31 +275,31 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-05T02:26:43Z"
+      "modified": "2026-12-05T03:32:11Z"
     },
     "/manipulation/": {
-      "modified": "2026-12-04T23:28:58Z"
+      "modified": "2026-12-05T03:28:57Z"
     },
     "/classical/": {
-      "modified": "2026-12-04T23:28:58Z"
+      "modified": "2026-12-05T03:28:57Z"
     },
     "/rl-sim2real/": {
-      "modified": "2026-12-04T23:28:58Z"
+      "modified": "2026-12-05T03:28:57Z"
     },
     "/world-models/": {
-      "modified": "2026-12-04T23:28:58Z"
+      "modified": "2026-12-05T03:28:57Z"
     },
     "/frontier/": {
-      "modified": "2026-12-04T23:28:58Z"
+      "modified": "2026-12-05T03:28:57Z"
     },
     "/data-hardware/": {
-      "modified": "2026-12-04T23:28:58Z"
+      "modified": "2026-12-05T03:28:57Z"
     },
     "/adjacent/": {
-      "modified": "2026-12-04T23:28:58Z"
+      "modified": "2026-12-05T03:28:57Z"
     },
     "/now/": {
-      "modified": "2026-12-05T02:21:21Z"
+      "modified": "2026-12-05T03:21:47Z"
     },
     "/market-map/": {
       "modified": "2026-11-23T01:38:39Z"
@@ -304,7 +308,7 @@
       "modified": "2026-12-05T01:14:09Z"
     },
     "/market-map/rounds/": {
-      "modified": "2026-12-05T01:14:09Z"
+      "modified": "2026-12-05T03:32:11Z"
     },
     "/playground/": {
       "modified": "2026-11-13T07:15:57Z"
@@ -316,7 +320,7 @@
       "modified": "2026-12-04T14:58:02Z"
     },
     "/glossary/": {
-      "modified": "2026-12-05T02:21:21Z"
+      "modified": "2026-12-05T03:17:47Z"
     },
     "/robots-in-3d/": {
       "modified": "2026-12-04T22:31:07Z"
@@ -325,16 +329,16 @@
       "modified": "2026-12-04T23:30:53Z"
     },
     "/changes/": {
-      "modified": "2026-12-05T01:57:03Z"
+      "modified": "2026-12-05T03:28:57Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"
     },
     "/about/": {
-      "modified": "2026-12-04T23:28:58Z"
+      "modified": "2026-12-05T03:28:57Z"
     },
     "/a-z/": {
-      "modified": "2026-12-04T23:28:58Z"
+      "modified": "2026-12-05T03:28:57Z"
     }
   }
 }
