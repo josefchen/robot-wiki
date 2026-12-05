@@ -46,7 +46,7 @@ export default function PrivacyPage() {
           sites.
         </p>
         <p className="mt-3 font-mono text-xs text-text-dim">
-          Last updated August 24, 2026
+          Last updated December 5, 2026
         </p>
       </header>
 
@@ -60,6 +60,12 @@ export default function PrivacyPage() {
           and the time. Query strings and fragments are removed before
           anything is sent, so what you type into site search is never
           recorded.
+        </p>
+        <p className={prose}>
+          On the search page we count how often readers open a result or
+          follow a link to its original source. Each action sends only its
+          category. Neither the search words nor the chosen link are included
+          in that count.
         </p>
       </section>
 

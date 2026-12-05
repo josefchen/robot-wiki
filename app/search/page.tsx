@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import { SearchInterface } from '@/components/search/search-interface';
 import { materialAttributes } from '@/lib/site-materials';
+import { ENABLE_ANALYTICS } from '@/lib/site';
 import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
 import { webPageJsonLd } from '@/lib/structured-data';
 import {
@@ -70,7 +71,7 @@ export default function SearchPage() {
         <p className="mt-4"><Link className="ink-link" href="/a-z/#article-questions">Browse article questions in the A–Z index</Link></p>
       </noscript>
       <Suspense fallback={null}>
-        <SearchInterface />
+        <SearchInterface analyticsEnabled={ENABLE_ANALYTICS} />
       </Suspense>
     </div>
   );
