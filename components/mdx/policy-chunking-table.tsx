@@ -52,7 +52,8 @@ const ROWS: PolicyRow[] = [
     horizon: 16,
     frequencyHz: 10,
     representation: 'DDPM over action chunks',
-    open: true,
+    open: model('diffusion-policy').openWeights,
+    weightsNote: model('diffusion-policy').weightsNote,
   },
   {
     policy: 'Octo',
@@ -171,7 +172,7 @@ export function PolicyChunkingTable() {
   return (
     <Table
       interactiveId="PolicyChunkingTable"
-      caption="Every policy after RT-1 predicts a chunk. Each action horizon and rate is its source's own setup."
+      caption="How many actions does one prediction produce? The horizon and control rate refer to the setup described in each row."
       columns={COLUMNS}
       rows={ROWS}
       initialSort={{ key: 'year', direction: 'asc' }}

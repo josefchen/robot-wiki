@@ -20,6 +20,8 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-05', domain: 'manipulation', slug: 'comparison-matrix', note: 'Links trained policies to their robots and simulation tasks.' },
+  { date: '2026-12-05', domain: 'manipulation', slug: 'action-chunking', note: 'Checks when two implementations of ACT ask for another prediction.' },
   { date: '2026-12-05', domain: 'classical', slug: 'perception', note: 'Checks what a passing depth estimate buys at the gripper.' },
   { date: '2026-12-05', domain: 'manipulation', slug: 'foundation-models', note: 'Compares showing a robot one example with updating its weights.' },
   { date: '2026-12-05', domain: 'manipulation', slug: 'generalist-policies', note: 'Explains when a person could help in Skild’s step score.' },

@@ -12,8 +12,10 @@ const render = renderWithCitations('ComparisonMatrix');
 
 describe('ACT five source-scoped records', () => {
   it('accepts explicit unknown weight availability without converting it to false', () => {
-    expect(methodSchema.safeParse({ ...METHODS[0], openWeights: null, weightsNote: 'Paper releases code; pretrained weights not disclosed in this source.' }).success).toBe(true);
-    expect(METHODS.find(m => m.id === 'rt-1')?.openWeights).toBeNull();
+    const rt2 = METHODS.find(m => m.id === 'rt-2')!;
+    expect(methodSchema.safeParse({ ...rt2, openWeights: null, weightsNote: 'Paper releases code; pretrained weights not disclosed in this source.' }).success).toBe(true);
+    expect(methodSchema.safeParse({ ...METHODS.find(m => m.id === 'rt-1'), openWeights: null }).success).toBe(false);
+    expect(METHODS.find(m => m.id === 'rt-2')?.openWeights).toBeNull();
     expect(METHODS.find(m => m.id === 'helix-02')?.openWeights).toBeNull();
   });
   it('excludes unknown availability from both known-state filters', () => {
@@ -31,7 +33,7 @@ describe('ACT five source-scoped records', () => {
   });
   it('preserves source-scoped horizon, rate and weight absence on both tables', () => {
     const view = render(<PolicyChunkingTable />);
-    expect(screen.getByRole('row', { name: /^RT-1 / })).toHaveTextContent('not disclosed');
+    expect(screen.getByRole('row', { name: /^RT-1 / })).toHaveTextContent('three TensorFlow policies');
     expect(screen.getByRole('row', { name: /^π0\.5 / })).toHaveTextContent('mobile');
     expect(screen.getByRole('row', { name: /^GR00T N1\.7 / })).toHaveTextContent('inference');
     expect(screen.getByRole('row', { name: /^Helix / })).toHaveTextContent('announcement');
@@ -51,7 +53,7 @@ describe('ACT five source-scoped records', () => {
     expect(rows).toHaveLength(unknown.length);
     expect(new Set(rows.map(row => within(row).getAllByRole('cell')[0].textContent)))
       .toEqual(new Set(unknown.map(method => method.name)));
-    for (const name of ['RT-1', 'π0.6', 'π0.7', 'Helix 02']) {
+    for (const name of ['RT-2', 'π0.6', 'π0.7', 'Helix 02']) {
       expect(unknown.some(method => method.name === name)).toBe(true);
     }
   });

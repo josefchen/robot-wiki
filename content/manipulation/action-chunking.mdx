@@ -5,11 +5,13 @@ domain: manipulation
 slug: action-chunking
 order: 2
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-05"
 citations:
   - dagger-2011
   - act-aloha-2023
   - act-reference-2023
+  - lerobot-act-cube-checkpoint-2024
+  - openvla-2024
   - mobile-aloha-2024
   - real-time-chunking-2025
   - pi-real-time-chunking-blog-2025
@@ -23,7 +25,6 @@ citations:
   - pi06-model-card-2025
   - pi07-2026
   - lai-action-chunking-2022
-  - dehp-2026
   - simchowitz-continuous-il-2025
   - zhang-chunking-exploration-2025
   - bidirectional-decoding-2024
@@ -62,7 +63,7 @@ With <Term id="action-chunking">action chunking</Term>, a robot policy predicts 
 
 ## Fewer decisions, fewer slips
 
-Policies that output one action at a time must make thousands of decisions per task (with a cost that can scale quadratically with task length in [behavior cloning](/manipulation/bc-foundations/), and linearly in <Term id="dagger">DAgger</Term> <Cite id="dagger-2011" />), and can wander into behavior not represented in demonstrations. Chunks of k actions cut the decisions k-fold <Cite id="act-aloha-2023" />.
+A small error can move a robot into a state its demonstrations never covered. In [behavior cloning](/manipulation/bc-foundations/), the worst-case cost of these errors can grow quadratically with the number of steps. <Term id="dagger">DAgger</Term> asks an expert what to do in states the learner actually visits <Cite id="dagger-2011" />. A different choice is how often to consult the policy. Executing ten predicted moves before asking again takes one policy call. ACT can also predict ten moves at every step and combine the overlapping predictions <Cite id="act-aloha-2023" />.
 
 For imitation with smooth, deterministic policies and continuous actions, compounding error can grow exponentially <Cite id="simchowitz-continuous-il-2025" />, and action chunking prevents this in stable systems <Cite id="zhang-chunking-exploration-2025" />. Three studies from 2026 found that this picture is incomplete.
 
@@ -129,15 +130,17 @@ With moving objects, background replanning helped only while planned actions nev
 | PTS <Cite id="path-preserving-time-scaling-2026" /> | Replays each planned path faster: π0.5 throughput up 33% on LIBERO under added latency, no retraining |
 | ODEAction, Nov 2026 <Cite id="odeaction-2026" /> | Drops chunk boundaries; a learned differential equation generates each action from the last |
 
-## Every major policy now chunks
+<span id="every-major-policy-now-chunks" />
 
-Instead of predicting one action per step as RT-1 did <Cite id="rt1-2022" />, modern [diffusion](/manipulation/diffusion-policy/), flow and vision-language-action policies all predict action chunks <Cite id="dehp-2026" />. [π0](/manipulation/pi-line/) predicts action chunks using <Term id="flow-matching">flow matching</Term> <Cite id="pi0-2024" /> and π0.5 additionally uses FAST tokens <Cite id="pi05-2025" />, although openpi only implements the flow prediction head <Cite id="openpi-repo-2024" />.
+## How often does the robot replan?
+
+RT-1 and the original OpenVLA predict one action from each observation <Cite id="rt1-2022" /> <Cite id="openvla-2024" />. Octo’s ALOHA setup predicts 64 and executes 12 before replanning <Cite id="octo-2024" />. [π0](/manipulation/pi-line/) predicts a chunk using <Term id="flow-matching">flow matching</Term> <Cite id="pi0-2024" />. π0.5 also learns from FAST tokens during training, then uses its flow head to predict actions <Cite id="pi05-2025" /> <Cite id="openpi-repo-2024" />.
 
 <PolicyChunkingTable className="my-6" />
 
-Also: Octo <Cite id="octo-2024" />, π0.7 <Cite id="pi07-2026" />, GR00T N1 <Cite id="gr00t-n1-2025" />, GR00T N1.7 <Cite id="isaac-gr00t-repo-2026" />, Helix 02 <Cite id="helix-02-2026" />.
+Two implementations of ACT can replan at different times. In the original paper, temporal ensembling queries the policy again at the next step <Cite id="act-aloha-2023" />. LeRobot’s simulated cube-transfer download is configured to execute all 100 predicted actions with temporal ensembling off <Cite id="lerobot-act-cube-checkpoint-2024" />. Its [saved settings](https://huggingface.co/lerobot/act_aloha_sim_transfer_cube_human/blob/27aff44aa5fdde6442ecfbb38cfa41d6a8edbd4f/config.json) let you check which behavior you would get.
 
-Chunks also hide inference time.
+GR00T N1 predicts 16 actions and the N1.7 release describes a horizon of 40 <Cite id="gr00t-n1-2025" /> <Cite id="isaac-gr00t-repo-2026" />. How much time does that buy? You also need the execution rate and how many actions the controller will use. π0.7 can execute 15 or 25 of its 50 predictions <Cite id="pi07-2026" />. Helix 02 reports joint targets at 200 Hz but leaves the prediction length open <Cite id="helix-02-2026" />.
 
 | System | Time per prediction | Detail |
 | --- | --- | --- |

@@ -7,6 +7,30 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'rt1-checkpoints-2022',
+    title: 'Robotics Transformer trained checkpoints',
+    authors: ['Google Research'],
+    year: 2022,
+    url: 'https://github.com/google-research/robotics_transformer/tree/4569641b8111f3f402c32d8e24becd2a6e952ecc/trained_checkpoints',
+    type: 'docs',
+  },
+  {
+    id: 'diffusion-policy-pusht-checkpoint-2023',
+    title: 'Diffusion Policy training archive for low-dimensional Push-T, run 0',
+    authors: ['Diffusion Policy project'],
+    year: 2023,
+    url: 'https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_cnn/train_0/checkpoints/',
+    type: 'docs',
+  },
+  {
+    id: 'lerobot-act-cube-checkpoint-2024',
+    title: 'LeRobot ACT model card for simulated ALOHA cube transfer',
+    authors: ['LeRobot'],
+    year: 2024,
+    url: 'https://huggingface.co/lerobot/act_aloha_sim_transfer_cube_human/blob/27aff44aa5fdde6442ecfbb38cfa41d6a8edbd4f/README.md',
+    type: 'docs',
+  },
+  {
     id: 'opencap-audit-2026',
     title: 'What Does the Success Rate Hide? Auditing Open-Weight Code-as-Policy Benchmarks for Deployment',
     authors: ['Sajjad Pakdamansavoji'],

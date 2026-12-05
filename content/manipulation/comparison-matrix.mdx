@@ -5,11 +5,14 @@ domain: manipulation
 slug: comparison-matrix
 order: 7
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-05"
 citations:
   - rt1-2022
+  - rt1-checkpoints-2022
   - act-aloha-2023
+  - lerobot-act-cube-checkpoint-2024
   - diffusion-policy-2023
+  - diffusion-policy-pusht-checkpoint-2023
   - rt2-2023
   - octo-2024
   - open-x-embodiment-2023
@@ -62,7 +65,7 @@ import { ChunkBuffer } from '@/components/interactive/chunk-buffer';
 
 import { ComparisonMatrix } from '@/components/interactive/comparison-matrix';
 
-The table compares some of the most notable robot policies, ranging from RT-1 (2022) to π0.7 (2026), summarizing eight design choices, including action format and downloadable weights <Cite id="rt1-2022" /> <Cite id="pi07-2026" />. Entries are as reported by the linked source.
+Can your robot run a published policy? RT-1 sends one command at a time, while π0.7 predicts 50 actions and can execute 15 or 25 before it plans again <Cite id="rt1-2022" /> <Cite id="pi07-2026" />. The table compares what each policy observes, what it sends to the controller and which trained weights you can obtain.
 
 <Image id="octo-evaluation-setups-2024" />
 
@@ -70,7 +73,7 @@ The table compares some of the most notable robot policies, ranging from RT-1 (2
 
 ## Narrow the field before comparing scores
 
-Filter on weights, licensing and training data to shortlist models (Gemini Robotics On-Device is only available to trusted testers, via an SDK <Cite id="gemini-robotics-on-device-2025" />). Then shortlist further based on what actions the model can predict, its inference speed, what cameras it needs as input, and data requirements, depending on the robot.
+Try **Downloadable only**. Google supplies three RT-1 checkpoints trained on different combinations of tasks and robots <Cite id="rt1-checkpoints-2022" />. LeRobot’s ACT download moves a cube between two arms in simulation <Cite id="lerobot-act-cube-checkpoint-2024" />. The linked Diffusion Policy run pushes a T-shaped block using simulated positions <Cite id="diffusion-policy-pusht-checkpoint-2023" />. For a robot with only a camera, look for a checkpoint trained on images.
 
 <Image id="roboarena-evaluation-2025" />
 
@@ -114,7 +117,7 @@ Evidence for cross-embodiment learning can take one of three forms, of increasin
 
 Hierarchy separates planning from motion. For example, π0.5 predicts a subtask and conditions its action prediction on it, inside one model <Cite id="pi05-2025" />, and π0 can also accept subtask prediction from another vision-language model <Cite id="pi0-2024" />. GR00T N1.7's SONIC workflow hands latent action tokens to a separate whole-body controller <Cite id="isaac-gr00t-repo-2026" />.
 
-Downloadable weights can still carry license limits: GR00T N1.7 has its code under Apache 2.0 but weights under the NVIDIA Open Model License <Cite id="isaac-gr00t-repo-2026" />. openpi offers checkpoints for π0, π0-FAST and π0.5 <Cite id="openpi-repo-2024" />, and SmolVLA shares code, training data and pretrained models <Cite id="smolvla-2025" />.
+Check the license on the trained file. GR00T N1.7 uses Apache 2.0 for code and the NVIDIA Open Model License for weights <Cite id="isaac-gr00t-repo-2026" />. openpi lists checkpoints for π0, π0-FAST and π0.5 <Cite id="openpi-repo-2024" />. SmolVLA also publishes its training data <Cite id="smolvla-2025" />. For Gemini Robotics On-Device, Google offered trusted testers access through an SDK <Cite id="gemini-robotics-on-device-2025" />.
 
 ## Seven rows carry caveats
 

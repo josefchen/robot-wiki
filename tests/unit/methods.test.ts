@@ -163,9 +163,6 @@ describe('filterMethods', () => {
       'gemini-robotics-2',
       'helix-02',
       'skild',
-      'act',
-      'diffusion-policy',
-      'rt-1',
       'rt-2',
     ]) {
       expect(openIds.has(hidden), `${hidden} must hide under open filter`).toBe(
@@ -173,6 +170,9 @@ describe('filterMethods', () => {
       );
     }
     for (const kept of [
+      'rt-1',
+      'act',
+      'diffusion-policy',
       'pi0',
       'pi05',
       'openvla',
@@ -190,7 +190,7 @@ describe('filterMethods', () => {
     });
     expect(closed.every((m) => m.openWeights === false)).toBe(true);
     const unknown = filterMethods(METHODS, { ...DEFAULT_FILTERS, weights: 'undisclosed' });
-    for (const id of ['act', 'diffusion-policy', 'rt-1', 'rt-2']) {
+    for (const id of ['helix-02', 'rt-2']) {
       expect(unknown.some((m) => m.id === id)).toBe(true);
       expect(closed.some((m) => m.id === id)).toBe(false);
     }

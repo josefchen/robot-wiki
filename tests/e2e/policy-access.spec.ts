@@ -1,5 +1,44 @@
 import { expect, test } from '@playwright/test';
 
+test('the comparison links three trained artifacts and lets a reader reveal later policies', async ({ page, browser }) => {
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/manipulation/comparison-matrix/');
+    const figure = page.locator('[data-figure-frame="comparison-matrix"]');
+    const cards = figure.getByTestId('method-cards');
+    const later = cards.locator('summary');
+    const octo = cards.locator('#method-octo');
+    await expect(octo).toBeHidden();
+    await later.press('Enter');
+    await expect(octo).toBeVisible();
+    await later.press('Space');
+    await expect(octo).toBeHidden();
+    await figure.getByRole('button', { name: 'Downloadable only' }).press('Enter');
+    for (const [name, url] of [
+      ['Three RT-1 checkpoints', /robotics_transformer\/tree\/.+\/trained_checkpoints$/],
+      ['LeRobot simulated cube transfer', /lerobot\/act_aloha_sim_transfer_cube_human\/blob\//],
+      ['Simulated Push-T checkpoint', /low_dim\/pusht\/diffusion_policy_cnn\/train_0\/checkpoints\/$/],
+    ] as const) {
+      await expect(cards.getByRole('link', { name })).toHaveAttribute('href', url);
+    }
+    await expect(cards.locator('#method-rt-2')).toHaveCount(0);
+    await page.goto('/manipulation/comparison-matrix/#method-pi05');
+    await expect(cards.locator('#method-pi05')).toBeVisible();
+  }
+  const noScripts = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 780 } });
+  try {
+    const article = await noScripts.newPage();
+    await article.goto(new URL('/manipulation/comparison-matrix/', page.url()).href);
+    const cards = article.getByTestId('method-cards');
+    await cards.locator('summary').press('Enter');
+    await expect(cards.locator('#method-rt-2')).toBeVisible();
+    await expect(cards.getByRole('link', { name: 'LeRobot simulated cube transfer' })).toBeVisible();
+  } finally {
+    await noScripts.close();
+  }
+});
+
 test('the download filter selects a listed checkpoint and preserves the choice on return', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });

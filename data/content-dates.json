@@ -46,7 +46,7 @@
     },
     "classical/perception": {
       "published": "2026-08-22T21:06:38Z",
-      "modified": "2026-12-05T07:20:59Z"
+      "modified": "2026-12-05T07:27:46Z"
     },
     "classical/ros2-for-ml-engineers": {
       "published": "2026-09-24T19:27:51Z",
@@ -86,7 +86,7 @@
     },
     "data-hardware/open-source-robotics": {
       "published": "2026-12-05T04:06:14Z",
-      "modified": "2026-12-05T07:20:59Z"
+      "modified": "2026-12-05T07:47:35Z"
     },
     "data-hardware/research-arms-compared": {
       "published": "2026-11-15T08:48:08Z",
@@ -134,11 +134,11 @@
     },
     "frontier/zero-shot-and-one-shot": {
       "published": "2026-12-04T17:36:19Z",
-      "modified": "2026-12-05T07:20:59Z"
+      "modified": "2026-12-05T07:27:46Z"
     },
     "manipulation/action-chunking": {
       "published": "2026-08-07T21:41:23Z",
-      "modified": "2026-12-04T10:13:02Z"
+      "modified": "2026-12-05T07:47:35Z"
     },
     "manipulation/action-spaces": {
       "published": "2026-09-24T19:27:51Z",
@@ -150,7 +150,7 @@
     },
     "manipulation/comparison-matrix": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-04T16:35:33Z"
+      "modified": "2026-12-05T07:47:35Z"
     },
     "manipulation/cross-embodiment": {
       "published": "2026-08-08T21:15:16Z",
@@ -162,15 +162,15 @@
     },
     "manipulation/foundation-models": {
       "published": "2026-09-24T19:27:51Z",
-      "modified": "2026-12-05T07:20:59Z"
+      "modified": "2026-12-05T07:27:46Z"
     },
     "manipulation/generalist-policies": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T07:20:59Z"
+      "modified": "2026-12-05T07:27:46Z"
     },
     "manipulation/hierarchical": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T07:20:59Z"
+      "modified": "2026-12-05T07:27:46Z"
     },
     "manipulation/instruction-following": {
       "published": "2026-12-04T12:12:55Z",
@@ -214,7 +214,7 @@
     },
     "rl-sim2real/legged-locomotion": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T07:20:59Z"
+      "modified": "2026-12-05T07:27:46Z"
     },
     "rl-sim2real/motion-retargeting": {
       "published": "2026-11-21T00:31:14Z",
@@ -283,7 +283,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-05T07:20:59Z"
+      "modified": "2026-12-05T07:47:35Z"
     },
     "/manipulation/": {
       "modified": "2026-12-05T05:05:01Z"
@@ -307,7 +307,7 @@
       "modified": "2026-12-05T05:05:01Z"
     },
     "/now/": {
-      "modified": "2026-12-05T07:20:59Z"
+      "modified": "2026-12-05T07:27:46Z"
     },
     "/market-map/": {
       "modified": "2026-12-05T06:35:36Z"
@@ -337,7 +337,7 @@
       "modified": "2026-12-04T23:30:53Z"
     },
     "/changes/": {
-      "modified": "2026-12-05T07:20:59Z"
+      "modified": "2026-12-05T07:47:35Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"

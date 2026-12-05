@@ -136,9 +136,10 @@ describe('ComparisonMatrix', () => {
     expect(rowNamed('π0.7')).toBeUndefined();
     expect(rowNamed('Gemini Robotics 1.5')).toBeUndefined();
     expect(rowNamed('Helix 02')).toBeUndefined();
-    expect(rowNamed('ACT')).toBeUndefined();
-    expect(rowNamed('Diffusion Policy')).toBeUndefined();
     for (const kept of [
+      'RT-1',
+      'ACT',
+      'Diffusion Policy',
       'π0',
       'π0.5',
       'OpenVLA',
@@ -149,8 +150,8 @@ describe('ComparisonMatrix', () => {
     }
 
     await user.click(within(screen.getByRole('group', { name: 'Filter by weights' })).getByRole('button', { name: /^not disclosed$/i }));
-    expect(rowNamed('ACT')).toBeDefined();
-    expect(rowNamed('Diffusion Policy')).toBeDefined();
+    expect(rowNamed('ACT')).toBeUndefined();
+    expect(rowNamed('Diffusion Policy')).toBeUndefined();
     await user.click(screen.getByRole('button', { name: /^not released$/i }));
     // Only a method whose source says its weights are not out yet counts as
     // not released; unknown rows never do.
@@ -232,7 +233,7 @@ describe('ComparisonMatrix', () => {
   it('opens on its takeaway: a card per method and a year strip by output style', () => {
     const { container } = render(<ComparisonMatrix />);
     expect(container.querySelector('[data-figure-title]')).toHaveTextContent(
-      'Until 2026, every model said how it outputs motion',
+      'How do these policies represent motion?',
     );
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Policy comparison');
     // The headline and caption claims, checked against the data.
@@ -248,11 +249,11 @@ describe('ComparisonMatrix', () => {
     expect(cards).toHaveLength(METHODS.length);
     expect(container.querySelectorAll('[data-method-dot]')).toHaveLength(METHODS.length);
     const rt1 = container.querySelector('[data-method-card="rt-1"]');
-    expect(rt1).toHaveTextContent("numbered words");
+    expect(rt1).toHaveTextContent('action tokens');
     expect(rt1).toHaveTextContent('3 commands a second');
     expect(rt1).toHaveAttribute('id', 'method-rt-1');
     const pi0 = container.querySelector('[data-method-card="pi0"]');
-    expect(pi0).toHaveTextContent("refined move guesses");
+    expect(pi0).toHaveTextContent('refined noise');
     expect(pi0).toHaveTextContent('50 moves');
     expect(pi0).toHaveTextContent(/Download\s*yes/);
     expect(container.querySelector('[data-method-card="skild"]')).toHaveTextContent(/Output\s*not disclosed/);
