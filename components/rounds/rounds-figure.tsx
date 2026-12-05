@@ -169,11 +169,11 @@ export function RoundsFigure({ className }: { className?: string }) {
               <div id={listLabelId} className="font-sans text-[12px] leading-normal text-text-dim">
                 Diamonds show {chosen.label.toLowerCase()}.{hydrated ? ' Choose a segment.' : ''}
               </div>
-              <ul aria-labelledby={listLabelId} className="mt-2 border-t border-border">
+              <ul aria-labelledby={listLabelId} className="mt-2">
                 {TOTALS.map((total) => {
                   const on = total.segment === segment;
                   return (
-                    <li key={total.segment} className="border-b border-border">
+                    <li key={total.segment}>
                       <button
                         type="button"
                         data-brand-control-id="control:secondary-action"
