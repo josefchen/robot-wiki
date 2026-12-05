@@ -121,7 +121,7 @@ const ROWS: Thesis[] = [
     proponents: ['NVIDIA (Cosmos 3, GR00T 2)', 'Meta (V-JEPA 2)'],
     evidenceFor: [
       {
-        text: 'V-JEPA 2 plans zero-shot reaching, grasping, and pick-and-place on Franka arms in unseen labs after action-conditioned post-training on less than 62 hours of unlabeled robot video.',
+        text: 'V-JEPA 2-AC learned from under 62 hours of video paired with arm pose and gripper state. On Franka arms in two new labs it grasped the cup in 13 of 20 attempts and the box in 5 of 20.',
         citationIds: ['vjepa2-2025'],
       },
       {

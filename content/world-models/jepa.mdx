@@ -1,29 +1,24 @@
 ---
-title: "JEPA and the Non-Generative Counterargument"
-description: "JEPA world models predict an abstract description of the future instead of pixels. How V-JEPA 2 plans robot moves, and what the approach still lacks."
+title: "How JEPA Plans a Robot Move"
+description: "See how V-JEPA 2 uses a goal photograph to choose an arm movement. Compare grasping a cup with grasping a box in two real labs."
 domain: world-models
 slug: jepa
 order: 4
 status: published
-lastReviewed: "2026-11-21"
+lastReviewed: "2026-12-05"
 citations:
   - vjepa-2024
   - vjepa2-2025
   - ami-labs-2026
   - world-model-survey-2026
   - genie-3-2025
-  - cosmos-3-2026
-  - odyssey-2-2025
-  - interactive-world-simulator-2026
   - fast-wam-2026
   - ad-e2e-jepa-2026
   - dino-wm-2024
   - jepa-implicit-bias-2024
   - muzero-2019
   - intuitive-physics-2025
-  - ijepa-2023
   - byol-2020
-  - meta-vjepa2-blog-2025
   - vjepa-2-1-2026
   - jepa-wm-2025
   - leworldmodel-2026
@@ -32,8 +27,6 @@ citations:
   - dreamdojo-2026
   - dreamer4-2025
   - lejepa-2025
-  - lejepa-world-model-2026
-  - intphys2-2025
   - vla-jepa-2026
   - jepa-vla-2026
   - wam-robustness-2026
@@ -41,7 +34,6 @@ citations:
   - tdmpc2-2023
   - h-jepa-2026
   - skyjepa-2026
-  - levjepa-2026
   - jepa-unstable-modes-2026
   - lehami-2026
   - jepa-value-planning-2026
@@ -53,8 +45,6 @@ citations:
   - techcrunch-lebrun-2026
   - sigma-lewm-2026
   - jepa-plannable-2026
-  - genie-4-2026
-  - odyssey-3-2026
 seeAlso:
   - "adjacent/drones"
   - "manipulation/vla-models"
@@ -63,9 +53,9 @@ seeAlso:
 
 import { JepaPlanning } from '@/components/interactive/jepa-planning';
 
-A Joint-Embedding Predictive Architecture (JEPA) is a [world-model design](/world-models/taxonomy/) that predicts an embedding, an abstract description of the future, instead of the future image <Cite id="vjepa2-2025" />. It is the main non-generative alternative to generative <Term id="world-model">world models</Term>.
+Show a robot a photograph of a cup in its gripper. Which move will bring it closer to that goal? A joint-embedding predictive architecture (JEPA) represents each camera view as a set of numbers called an *embedding*. Its [world model](/world-models/taxonomy/) predicts how those numbers will change when the arm moves <Cite id="vjepa2-2025" />.
 
-A JEPA planner encodes the current view and goal image and plans in the embedding space. It tries actions and selects the one that leads to an embedding closest to the goal embedding. Using this planner, DINO-WM is able to solve six environments zero-shot, without demonstrations, reward models or inverse models <Cite id="dino-wm-2024" />.
+The planner compares the predicted views with the goal, takes a move and looks again. DINO-WM used this principle to plan in six simulated environments <Cite id="dino-wm-2024" />.
 
 <JepaPlanning className="my-6" />
 
@@ -73,8 +63,8 @@ A JEPA planner encodes the current view and goal image and plans in the embeddin
 
 <div className="my-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
   <Stat label="pretraining video" value=">1M" note="hours of video, with no actions" accent />
-  <Stat label="robot video" value="<62" note="hours of robot video, with gripper positions" />
-  <Stat label="AMI Labs raise" value="$1.03B" note="March 2026" />
+  <Stat label="robot video" value="<62" note="hours of robot video with arm pose and gripper readings" />
+  <Stat label="Box grasps" value="5 of 20" note="across two labs, ten physical attempts in each" />
 </div>
 
 <span id="the-argument-for-representation-prediction" />
@@ -82,27 +72,24 @@ A JEPA planner encodes the current view and goal image and plans in the embeddin
 
 Pixel predictors waste their capacity modeling details irrelevant for robotic decision making, such as sensor noise and leaf textures. In deep linear models, JEPA objectives are "biased to learn high-influence features" <Cite id="jepa-implicit-bias-2024" />. Prediction in a learned representation space exhibited object permanence on physically impossible events, whereas performance of pixel predictors was close to chance level <Cite id="intuitive-physics-2025" />.
 
-Also: I-JEPA, "a non-generative approach" for images <Cite id="ijepa-2023" />, and its video successor V-JEPA <Cite id="vjepa-2024" />.
-
 <span id="v-jepa-2-and-its-successors" />
 ## V-JEPA 2 adds robot control with under 62 hours of robot video
 
-V-JEPA 2 is trained on over a million hours of images and videos from the internet (with no actions) and gets 77.3% on the motion-heavy Something-Something-v2 <Cite id="vjepa2-2025" />.
+V-JEPA 2 first learned visual features from over a million hours of internet video, alongside images. The team then held the visual encoder fixed and trained a predictor on under 62 hours of DROID robot recordings <Cite id="vjepa2-2025" />.
 
-V-JEPA 2-AC then trains an action-conditioned predictor on top of the frozen video encoder using less than 62 hours of videos from Droid robots, where the only action labels available are gripper actions. It was deployed zero-shot on Franka arms in two labs not present in Droid, on four tabletop manipulation tasks with image goals <Cite id="vjepa2-2025" />.
+Each robot frame came with seven readings. Three locate the gripper in space, three describe its orientation and one records how far it is open. Subtracting consecutive readings supplied the training action. A closed gripper sliding sideways still gives the model a movement to learn <Cite id="vjepa2-2025" />.
+
+The team took the model to two labs outside its training set and gave each Franka arm an image of the goal. In ten attempts per object per lab, it grasped the cup seven times in the first lab and six in the second. It grasped the box three times and twice. The pick-and-place test supplied two intermediate goal photographs as well as the final one <Cite id="vjepa2-2025" />.
 
 <Image id="vjepa2-overview-2025" />
 
 ## Latent planning works on tabletop picks, and successors improve it
 
-In the reported one-step planning setup, the planner samples 800 candidate actions in each of ten rounds. It scores them by embedding distance to the goal, updates the sampling distribution from the strongest candidates, then executes the final mean action and replans <Cite id="vjepa2-2025" />. There is no evidence that the embedding distance is correlated with actual task progress.
-
-Also: embedding distance trained as goal-conditioned value <Cite id="jepa-value-planning-2026" />.
+In the reported one-step planning setup, the planner samples 800 candidate actions in each of ten rounds. It scores them by embedding distance to the goal, updates the sampling distribution from the strongest candidates, then executes the final mean action and replans <Cite id="vjepa2-2025" />. A small distance means the predicted features resemble the goal. Check the video to see whether the fingers actually hold the object. A separate approach trains this distance to estimate the value of reaching a goal <Cite id="jepa-value-planning-2026" />.
 
 | Successor | Change | Result |
 | --- | --- | --- |
 | Time-to-Goal (November 2026) | Ranks states by how soon they reach the goal | Frozen LeWorldModel from 32.7% to 63.0% on four benchmarks <Cite id="t2g-jepa-2026" /> |
-| Meta, 1.2 billion parameters | Visual subgoals | 65% to 80% pick-and-place on new objects in unseen environments <Cite id="meta-vjepa2-blog-2025" /> |
 | V-JEPA 2.1 | Dense prediction losses | "a 20-point improvement in real-robot grasping success rate" <Cite id="vjepa-2-1-2026" /> |
 | Meta FAIR design study | A tuned JEPA world model | Beat DINO-WM and V-JEPA 2-AC in navigation and manipulation <Cite id="jepa-wm-2025" /> |
 
@@ -112,31 +99,27 @@ On the LIBERO simulation benchmark, policies trained with JEPA achieve comparabl
 
 | Model (approach) | LIBERO | LIBERO-Plus |
 | --- | --- | --- |
-| VLA-JEPA, JEPA-VLA (JEPA) | 97.2, 96.4 <Cite id="world-model-survey-2026" /> | |
+| VLA-JEPA, JEPA-VLA (JEPA) <Cite id="vla-jepa-2026" /> <Cite id="jepa-vla-2026" /> | 97.2, 96.4 <Cite id="world-model-survey-2026" /> | |
 | Cosmos Policy, LingBot-VA, Say-Dream-ACT (video) | 98.5, 98.5, 98.1 <Cite id="world-model-survey-2026" /> | Cosmos Policy 82.2 <Cite id="wam-robustness-2026" /> |
 | JEPA-WAM (JEPA) | | 79.2 without large-scale robot pretraining, 86.3 built on π0.5 <Cite id="jepa-wam-2026" /> |
 
 La-JEPA learns compact policies using features from V-JEPA 2.1 and achieves performance on par with π0.5 on four real-robot tasks <Cite id="la-jepa-2026" />. Fast-WAM finds improvements stem from video co-training more than future generation, leaving it unclear whether JEPA offers advantages in general <Cite id="fast-wam-2026" />. SkyJEPA flew a quadrotor outdoors with an onboard JEPA-style model, transferred zero-shot from simulation <Cite id="skyjepa-2026" />.
 
-Also: VLA-JEPA on pixel-anchored latent actions <Cite id="vla-jepa-2026" />, JEPA-VLA on what V-JEPA 2 embeddings discard <Cite id="jepa-vla-2026" />.
-
 <span id="the-counterargument-stated-fairly" />
-## JEPA has no steerable simulator, and its latents are hard to validate
+<span id="jepa-has-no-steerable-simulator-and-its-latents-are-hard-to-validate" />
+## What can a person inspect?
 
-Every interactive simulator that has been deployed in practice to date has been a generative model, rendering pixels a user can steer; no action-controllable JEPA environment has shipped.
-
-Also: Genie 3 <Cite id="genie-3-2025" />, Genie 4 <Cite id="genie-4-2026" />, Cosmos 3 <Cite id="cosmos-3-2026" />, Odyssey-2 <Cite id="odyssey-2-2025" />, Odyssey-3 <Cite id="odyssey-3-2026" />, the Interactive World Simulator <Cite id="interactive-world-simulator-2026" />.
+Genie 3 renders a new view when a person steers <Cite id="genie-3-2025" />. V-JEPA 2-AC can also accept an action, but its prediction is a set of features. To inspect what a box or gripper would look like, a reader needs a decoder or a recording from the robot <Cite id="vjepa2-2025" />.
 
 Without a decoder, no one can see what the model believes, and causal probes of JEPA latents remain largely unexplored <Cite id="wm-interpretability-2026" />. Training loss also offers little insight: in one JEPA world model, across 15 training checkpoints, there was no correlation (r = -0.010) between one-step prediction error and planning success rate <Cite id="one-step-fidelity-2026" />.
 
 Collapse refers to a degenerate solution in which a model learns to map all inputs to one embedding. V-JEPA avoids collapse by employing a slow target encoder and a stop-gradient from BYOL <Cite id="byol-2020" />, a design its authors term a hypothesis <Cite id="vjepa-2024" />. LeJEPA does not require such heuristics, with "no stop-gradient, no teacher-student" <Cite id="lejepa-2025" />.
 
-Also: LeVJEPA for video <Cite id="levjepa-2026" />, a proof that LeJEPA recovers hidden variables <Cite id="lejepa-world-model-2026" />, IntPhys 2, where most models still score at chance <Cite id="intphys2-2025" />.
-
 <span id="what-would-settle-it" />
-## An interactive JEPA world or a contact-rich win would settle it
+<span id="an-interactive-jepa-world-or-a-contact-rich-win-would-settle-it" />
+## How could the two planners be compared?
 
-Two results would settle it: a JEPA world a user can steer as Genie is steered today <Cite id="genie-3-2025" />, or a JEPA win on contact-rich tasks. Until then, JEPA models offer the cheapest demonstrated route from video to zero-shot planning <Cite id="leworldmodel-2026" />, while [generative video](/world-models/generative-video/) models offer the only simulators people can use today.
+Give a feature predictor and a [video predictor](/world-models/generative-video/) the same camera views, action budget and set of objects. Score the resulting grasps on the robot. Measure planning time separately, since a faster planner can still choose a move that drops the object <Cite id="vjepa2-2025" /> <Cite id="leworldmodel-2026" />.
 
 LeCun's group found that next-step prediction trained with anti-collapse regularization can minimize its loss function while ignoring a system's controllable unstable modes, precluding stabilization <Cite id="jepa-unstable-modes-2026" />.
 

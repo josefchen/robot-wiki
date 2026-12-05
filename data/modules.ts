@@ -410,8 +410,8 @@ const entries: Array<[Domain, string, string, string]> = [
   [
     'world-models',
     'jepa',
-    'JEPA and the Non-Generative Counterargument',
-    'V-JEPA 2 and 2.1 predict in representation space, with no pixel decoder.',
+    'How JEPA Plans a Robot Move',
+    'V-JEPA 2 compares possible arm movements with a photograph of the goal.',
   ],
   [
     'world-models',
@@ -447,7 +447,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'data-hardware',
     'datasets',
     'Major Datasets',
-    'The major open robot datasets and what each collected.',
+    'Which robot moved, how many times, and what its cameras recorded.',
   ],
   [
     'data-hardware',

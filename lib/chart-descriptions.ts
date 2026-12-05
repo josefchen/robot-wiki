@@ -467,7 +467,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/demo-or-sim.tsx',
     route: '/rl-sim2real/why-rl-locomotion/',
     quantityNames: ['contact model'],
-    text: 'Trained by reinforcement learning in a simulator, the policy learns against an approximate contact model whose errors reach the real robot, as when ANYmal learned to walk on flat ground in under 4 minutes of simulated training; copied from real demonstrations, it needs no contact model, as when ACT slotted a battery 80 to 90% of the time after 10 minutes of demonstrations.',
+    text: 'Trained by reinforcement learning in a simulator, the policy learns against an approximate contact model whose errors reach the real robot, as when ANYmal learned to walk on flat ground in under 4 minutes of simulated training; copied from real demonstrations, it needs no contact model, as when ACT inserted a battery in 24 of 25 trials after about 10 minutes of demonstrations.',
   },
 
   {

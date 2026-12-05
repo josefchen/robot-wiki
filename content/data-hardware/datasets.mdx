@@ -5,21 +5,20 @@ domain: data-hardware
 slug: datasets
 order: 2
 status: published
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-05"
 citations:
   - open-x-embodiment-2023
   - droid-2024
+  - armnetbench-v01-2026
   - cc-by-4-0-deed
   - bridgedata-v2-2023
   - agibot-world-2025
   - agibot-world-2026
   - robomind-2024
   - oxe-quality-critique-2026
-  - diversity-scaling-2025
   - nvidia-physical-ai-dataset-2025
   - rlds-2021
   - octo-2024
-  - openvla-2024
   - ario-2024
   - crossformer-2024
   - remix-2024
@@ -35,14 +34,12 @@ citations:
   - robomind-2-2025
   - robomind-dataset-card
   - behavior-challenge-2025
-  - interndata-a1-2025
   - rh20t-2023
   - humanoid-everyday-2025
   - robocoin-2025
   - smolvla-2025
   - axis-2026
   - robocasa365-2026
-  - datasheets-for-datasets-2018
   - lerobot-dataset-v3-2025
   - fineart-2026
   - xr2-bimanual-2026
@@ -51,7 +48,6 @@ citations:
   - touchscale-dataset-card
   - transcg-2022
   - dreds-2022
-  - robonet-2019
   - contactdb-2019
   - contactpose-2020
   - dexycb-2021
@@ -82,11 +78,12 @@ import { DatasetTable } from '@/components/interactive/dataset-table';
 
 import { DatasetRunsHours } from '@/components/interactive/dataset-runs-hours';
 
-Robot learning datasets consist of observations (images from cameras, other sensor data) and actions taken by the robot. Open datasets trade breadth for consistency: <Term id="open-x-embodiment">Open X-Embodiment</Term> consists of more than a million trajectories collected using 22 robot embodiments <Cite id="open-x-embodiment-2023" />, while DROID contains 76,000 trajectories all using one robotic arm setup <Cite id="droid-2024" />.
+A robot tries to pick up a ring while three cameras watch. That gives you three videos of one attempt. A *trajectory* records what the robot sensed and did from start to finish. A useful dataset tells you which recordings belong together and whether the robot finished the task <Cite id="armnetbench-v01-2026" />.
 
 <Image id="open-x-embodiment-overview-2023" />
 
-## Count datasets in hours, not episodes
+<span id="count-datasets-in-hours-not-episodes" />
+## How many times did the robot try?
 
 <DatasetTable className="my-6 wide-measure" />
 
@@ -94,7 +91,7 @@ A trajectory can last eight seconds or eight minutes: on average about 17 second
 
 <DatasetRunsHours className="my-6" />
 
-Also: synthetic InternData-A1, 7,433 hours <Cite id="interndata-a1-2025" />.
+ArmnetBench stores each attempt once per camera. Its single-arm files have 7,497 clips from 2,499 attempts. The two-arm files have 3,657 clips from 1,219 attempts. The full release therefore contains **3,718 attempts filmed three ways**. Keep all three views of an attempt together when splitting training and test data <Cite id="armnetbench-v01-2026" />. [See two cameras record one failed insertion](/data-hardware/robojev-success-detection/).
 
 ## Open X-Embodiment pools many labs in one format
 
@@ -112,13 +109,11 @@ Later <Term id="cross-embodiment">cross-embodiment</Term> pools are larger:
 
 Federation costs consistency: datasets in OXE use different action spaces, control frequencies, camera setups and licenses, and four robot types make up more than 85% of OXE's real data <Cite id="oxe-auge-2025" />. Moritz Reuss's ICLR 2026 review of VLA papers describes OXE data as mostly low-quality <Cite id="oxe-quality-critique-2026" />. The weighting scheme in Re-Mix outperforms sampling in proportion to dataset size by 38% and RT-X's hand-picked weighting by 32% <Cite id="remix-2024" />.
 
-Also: RoboNet <Cite id="robonet-2019" />; [VLA models](/manipulation/vla-models) trained on OXE, Octo <Cite id="octo-2024" /> and OpenVLA <Cite id="openvla-2024" />.
-
 ## DROID trades robot variety for scene variety
 
 Fifty operators in 13 institutions gathered its 76,000 trajectories in 564 scenes, all on one rig: a Franka Panda arm equipped with three cameras and [teleoperated](/data-hardware/teleop-rigs) using a Meta Quest 2 headset <Cite id="droid-2024" />. <Term id="diffusion-policy">Diffusion policies</Term> trained on DROID outperformed the second-best method by 22 percentage points in-domain and by 17 percentage points out-of-domain <Cite id="droid-2024" />.
 
-DROID received updates to include language annotations on 75,000 episodes and improved camera calibrations on 36,000 <Cite id="droid-project-page" />. DROID is released under the CC BY 4.0 license <Cite id="droid-2024" />, which allows commercial use as well as adaptation given attribution <Cite id="cc-by-4-0-deed" />.
+In December 2024 DROID added three language descriptions per recording for 95% of its successful episodes, about 75,000 episodes. In April 2025 the team released improved camera calibrations for 36,000 episodes <Cite id="droid-project-page" />. DROID is released under the CC BY 4.0 license <Cite id="droid-2024" />, which allows commercial use as well as adaptation given attribution <Cite id="cc-by-4-0-deed" />.
 
 Single-platform collections can be bigger:
 
@@ -191,5 +186,3 @@ RH20T provides vision, force sensing, audio and robot action data collected from
 A dataset must be legal for its use, consistent in actions, units, frames and rates, and downloadable as versioned episodes. In LeRobot's case, episodes were initially released one per file but ran into file-system limitations, and in 2025 the format changed to files with multiple episodes <Cite id="lerobot-dataset-v3-2025" />.
 
 Mixing needs one schema for observations and actions, with adapters to convert incoming datasets to that schema. It is important to keep track of which dataset an episode is from throughout training to understand if performance gains are due to real transfer or one dataset dominating <Cite id="open-x-embodiment-2023" /> <Cite id="octo-2024" /> <Cite id="remix-2024" />. The [robot-learning stack](/data-hardware/robot-learning-stack) covers the tooling.
-
-Also: Datasheets for Datasets <Cite id="datasheets-for-datasets-2018" />, task variety on AgiBot World <Cite id="diversity-scaling-2025" />.

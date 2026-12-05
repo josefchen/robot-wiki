@@ -172,7 +172,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Diffusion Policy Explained (Chi et al., 2023)',
     headTerm: 'diffusion policy',
     description:
-      'Diffusion Policy turns random noise into robot actions step by step. In simulation it averaged a 46.9% relative gain over the best earlier method per task.',
+      'Diffusion Policy turns random noise into robot actions step by step. Its simulated benchmark gain includes both task success and target-area coverage.',
     queries: ['diffusion policy', 'diffusion policy robotics', 'diffusion policy paper'],
   },
   '/manipulation/vla-models/': {
@@ -469,7 +469,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'JEPA World Models for Robots: V-JEPA 2',
     headTerm: 'JEPA world models',
     description:
-      'JEPA world models predict embeddings, not pixels. V-JEPA 2 and 2.1, LeWorldModel and SkyJEPA results, AMI Labs, and the case against generation.',
+      'See how V-JEPA 2 chooses movements from a goal photograph and why its grasping results differed between cups and boxes in two real labs.',
     queries: ['JEPA world model', 'V-JEPA 2', 'JEPA vs generative'],
   },
   '/world-models/generative-sim/': {

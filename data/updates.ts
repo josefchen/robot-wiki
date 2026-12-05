@@ -20,6 +20,8 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-05', domain: 'world-models', slug: 'jepa', note: 'Compares cup and box grasps in two labs.' },
+  { date: '2026-12-05', domain: 'data-hardware', slug: 'datasets', note: 'Counts camera views and physical attempts separately.' },
   { date: '2026-12-05', domain: 'data-hardware', slug: 'robojev-success-detection', note: 'Recounts which failed robot attempts the video judge accepted.' },
   { date: '2026-12-05', domain: 'data-hardware', slug: 'open-source-robotics', note: 'Locates build files, public weights and test records.' },
   { date: '2026-12-05', domain: 'frontier', slug: 'dexterity', note: 'Compares two ORCA hands with different fingertip sensing.' },

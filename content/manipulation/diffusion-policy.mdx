@@ -5,18 +5,15 @@ domain: manipulation
 slug: diffusion-policy
 order: 3
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-05"
 citations:
   - diffusion-policy-2023
   - diffuser-2022
   - act-aloha-2023
   - consistency-policy-2024
   - one-step-diffusion-2024
-  - octo-2024
   - pi0-2024
   - real-time-chunking-2025
-  - implicit-bc-2021
-  - pearce-diffusion-bc-2023
   - much-ado-noising-2025
   - openvla-oft-2025
   - bidirectional-decoding-2024
@@ -32,21 +29,16 @@ citations:
   - tri-lbm-2025
   - consistency-models-2023
   - mp1-2026
-  - one-step-flow-policy-2026
   - lipman-flow-matching-2022
   - rectified-flow-2022
   - training-time-rtc-2025
   - demystifying-diffusion-policies-2025
   - xiaomi-robotics-1-2026
   - drifting-models-2026
-  - bilinear-flow-policy-2026
-  - gaussian-action-readout-2026
   - tri-lbm-scirobotics-2026
-  - gaussian-prior-lbm-2026
   - gr00t-2-2026
   - runway-praxis-1-open-2026
   - one-step-euler-flow-2026
-  - horizon-depth-coupling-2026
 seeAlso:
   - "data-hardware/teleop-rigs"
   - "manipulation/realtime-execution"
@@ -56,7 +48,7 @@ seeAlso:
 import { DiffusionDenoising } from '@/components/motion/scenes/diffusion-denoising';
 import { RecedingHorizon } from '@/components/interactive/receding-horizon';
 
-<Term id="diffusion-policy">Diffusion Policy</Term> (Chi et al., 2023) works like diffusion models in image generation, generating actions by iteratively denoising a noise signal conditioned on visual observations. On a suite of simulation tasks, it achieves on average a 46.9% relative improvement in task success rate compared to the best earlier method on each task (excluding multi-operator data) <Cite id="diffusion-policy-2023" />.
+A robot can push a block from the left or the right. Averaging those two demonstrations can send the gripper straight into the block. <Term id="diffusion-policy">Diffusion Policy</Term> starts with random candidate movements and refines them using the camera view, so it can follow one of the demonstrated paths <Cite id="diffusion-policy-2023" />.
 
 <Image id="aloha-unleashed-shirt-rollout-2024" />
 
@@ -66,7 +58,7 @@ In Push-T, the agent can push the T-shaped block to the goal location by going a
 
 Capturing several modes may not be why it works. A two-step regression policy essentially matched flow policies' performance <Cite id="much-ado-noising-2025" />, and OpenVLA-OFT trained with plain regression outperformed Diffusion Policy and ACT trained from scratch by up to 15 points <Cite id="openvla-oft-2025" />.
 
-Also: implicit policies <Cite id="implicit-bc-2021" />, earlier diffusion policies <Cite id="pearce-diffusion-bc-2023" />, a Gaussian readout at up to twice the speed <Cite id="gaussian-action-readout-2026" />.
+The authors reported a **46.9% average relative improvement** on simulated benchmarks. For each comparison they picked the best diffusion variant and the strongest earlier method, then divided the score difference by that earlier score. Most tasks counted successes. Push-T measured the fraction of the target shape covered by the block. The calculation excluded the multi-operator data <Cite id="diffusion-policy-2023" />.
 
 ## Each decision cleans up random actions
 
@@ -110,8 +102,6 @@ Both approaches see through a ResNet-18 trained with the policy, and adopt Group
 
 NVIDIA's GR00T 2 <Cite id="gr00t-2-2026" /> and Runway's open 27-billion-parameter Praxis-1 <Cite id="runway-praxis-1-open-2026" /> perform joint video and action denoising.
 
-Also: action-shaped noise, no fine-tuning gain <Cite id="gaussian-prior-lbm-2026" />.
-
 ## One step can be enough
 
 Ten network passes per decision are slow. Consistency models need one <Cite id="consistency-models-2023" />.
@@ -123,18 +113,12 @@ Ten network passes per decision are slow. Consistency models need one <Cite id="
 | MP1 <Cite id="mp1-2026" />, no teacher | 6.8 milliseconds |
 | Drifting Models <Cite id="drifting-models-2026" />, no teacher | Matched or beat 100-step Diffusion Policy on 10 of 14 simulated settings |
 
-Also: One-Step Flow Policy, teacher-free <Cite id="one-step-flow-policy-2026" />.
-
 ## Flow matching takes a straight path
 
 π0 uses <Term id="flow-matching">flow matching</Term> instead of DDPM. In flow matching, noise is transformed into data following predefined paths <Cite id="lipman-flow-matching-2022" />. Similar to rectified flow <Cite id="rectified-flow-2022" />, π0 uses straight paths and follows them in 10 steps <Cite id="pi0-2024" />. Across six flow-matching VLAs, performance with one step largely matched that with many steps given a sufficiently large and well-trained model <Cite id="one-step-euler-flow-2026" />.
-
-Also: coarse steps over long horizons <Cite id="horizon-depth-coupling-2026" />, Bilinear Flow Policy for unfamiliar goals <Cite id="bilinear-flow-policy-2026" />.
 
 ## It reacts late and memorizes small datasets
 
 A committed chunk ignores new events until the agent has to make its next prediction <Cite id="bidirectional-decoding-2024" />. <Term id="real-time-chunking">Real-Time Chunking</Term> (RTC) predicts the next chunk while executing the current one, maintaining throughput under 200 milliseconds of injected delay <Cite id="real-time-chunking-2025" />; [training-time RTC](/manipulation/realtime-execution/) removes its overhead <Cite id="training-time-rtc-2025" />.
 
 If there are few demonstrations, the behavior of the policy resembles that of a lookup table, outputting an action corresponding to the closest demonstration even for images of dogs and cats <Cite id="demystifying-diffusion-policies-2025" />.
-
-Also: Octo, with language and goal-image instructions <Cite id="octo-2024" />.

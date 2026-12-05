@@ -31,7 +31,7 @@ describe('DemoOrSim', () => {
       ['demo', false],
     ]);
     expect(RECIPES[0].example.join(' ')).toContain('under 4 minutes');
-    expect(RECIPES[1].example.join(' ')).toContain('80 to 90% of the time after 10 minutes of demonstrations');
+    expect(RECIPES[1].example.join(' ')).toContain('24 of 25 trials after about 10 minutes of demonstrations');
   });
 
   it('opens on the simulation recipe and drops the carried error with the one preset row', () => {

@@ -43,7 +43,7 @@ export const RECIPES: readonly Recipe[] = [
     label: 'Real demonstrations',
     boxes: [['person drives', 'the real robot'], ['copies the', 'recorded moves'], ['learned moves', 'on real robot']],
     contact: 'contact: real, recorded',
-    example: ['ACT slotted a battery 80 to 90% of the time', 'after 10 minutes of demonstrations'],
+    example: ['ACT inserted a battery in 24 of 25 trials', 'after about 10 minutes of demonstrations'],
   },
 ];
 export const DEFAULT_RECIPE: RecipeId = 'sim';
@@ -70,8 +70,8 @@ const STATEMENT: Record<RecipeId, string> = {
 
 function describe(id: RecipeId): string {
   return id === 'sim'
-    ? 'Trained by reinforcement learning in a simulator, the policy learns against an approximate contact model whose errors reach the real robot, as when ANYmal learned to walk on flat ground in under 4 minutes of simulated training; copied from real demonstrations, it needs no contact model, as when ACT slotted a battery 80 to 90% of the time after 10 minutes of demonstrations.'
-    : 'Copied from real demonstrations, the policy meets real contact and needs no contact model, as when ACT slotted a battery 80 to 90% of the time after 10 minutes of demonstrations; trained by reinforcement learning in a simulator, it learns against an approximate contact model, as when ANYmal learned to walk on flat ground in under 4 minutes.';
+    ? 'Trained by reinforcement learning in a simulator, the policy learns against an approximate contact model whose errors reach the real robot, as when ANYmal learned to walk on flat ground in under 4 minutes of simulated training; copied from real demonstrations, it needs no contact model, as when ACT inserted a battery in 24 of 25 trials after about 10 minutes of demonstrations.'
+    : 'Copied from real demonstrations, the policy meets real contact and needs no contact model, as when ACT inserted a battery in 24 of 25 trials after about 10 minutes of demonstrations; trained by reinforcement learning in a simulator, it learns against an approximate contact model, as when ANYmal learned to walk on flat ground in under 4 minutes.';
 }
 
 export function DemoOrSim({ className }: { className?: string }) {
