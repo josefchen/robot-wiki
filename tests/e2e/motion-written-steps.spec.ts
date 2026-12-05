@@ -157,7 +157,7 @@ test('native clip playback survives scripts arriving after the reader starts it'
     await expect(clip.locator('[data-motion-clip-poster]')).toHaveCount(0);
     await video.focus();
     await video.press('Space');
-    await expect.poll(() => video.evaluate(el => el.currentTime)).toBeGreaterThan(0.2);
+    await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(0.2);
   } finally {
     scripts.resolve();
   }
