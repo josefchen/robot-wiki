@@ -83,8 +83,6 @@ const HARDWARE_OPTION_CLASS = cx(
 
 const DISABLED_SLIDER_CLASS = 'disabled:cursor-not-allowed disabled:opacity-40';
 
-/** The gauge reads to 50 N; a bigger push rests on the stop pin past the scale. */
-const AXIS_MAX_N = SCALE_N;
 /** The simulated approach, s: simulateContact runs a fixed 0.6 s horizon, one trace sample a millisecond. */
 const HORIZON_S = 0.6;
 /** World units the fingertip rises per millimetre it is off the glass during the contact (drawn larger). */
@@ -137,18 +135,9 @@ export function pressAt(t: number, hardware: HardwareMode, run: ContactRun, from
   return stillPose(hardware, run);
 }
 
-/** The first bump against the crush force, in the reader's words. */
-function bumpWords(peakN: number): string {
-  if (peakN > AXIS_MAX_N) return 'off the scale, far past the crushing force';
-  if (peakN === CRUSH_LIMIT_N) return 'at the crushing force';
-  if (peakN > CRUSH_LIMIT_N) return 'past the crushing force';
-  if (peakN >= 0.8 * CRUSH_LIMIT_N) return 'just under the crushing force';
-  return 'well under the crushing force';
-}
-
-/** The resting readout: the first bump and where it falls. */
 export function stillReadout(run: ContactRun): string {
-  return `Peak push ${run.peakForceN.toFixed(1)} newtons · ${bumpWords(run.peakForceN)}`;
+  const result = classifyOutcome(run) === 'success' ? 'vial stays intact' : 'vial cracks';
+  return `Peak push ${run.peakForceN.toFixed(1)} newtons · ${result}`;
 }
 
 /** The readout while it presses, from the same instant as the gauge. */
@@ -547,7 +536,7 @@ export function ImpedanceContactLab({ className }: { className?: string }) {
             After a crack, the gauge shows the force an intact spring would require.
           </p>
           <p>
-            Static balance is the force if the arm comes to rest. The blue needle ends at 0.6 s.
+            The dial reads to {SCALE_N} N. The text gives the full peak. Static balance is the force if the arm comes to rest. The blue needle ends at 0.6 s.
             With zero damping the mass can still be moving then.
           </p>
           <p>

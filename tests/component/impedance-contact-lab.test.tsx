@@ -34,7 +34,7 @@ describe('ImpedanceContactLab served HTML', () => {
     expect(mainViewSymbolHits(frame)).toEqual([]);
     const { lines } = mainViewText(frame);
     expect(lines).toContain(
-      'Change a setting to replay the pressPeak push 23.7 newtons · just under the crushing force',
+      'Change a setting to replay the pressPeak push 23.7 newtons · vial stays intact',
     );
     // The pain limit is off the gauge's scale; it is stated, with its citation, in the method fold.
     expect(lines.some((line) => /pain limit|Han et al/i.test(line))).toBe(false);
@@ -178,7 +178,7 @@ describe('ImpedanceContactLab', () => {
     const { container } = render(<ImpedanceContactLab />);
     const run = simulateContact(DEFAULT_PARAMS);
     expect(screen.getByTestId('impedance-press')).toHaveAttribute('data-arm', 'torque');
-    expect(container.querySelector('[data-readout]')).toHaveTextContent('Peak push 23.7 newtons · just under the crushing force');
+    expect(container.querySelector('[data-readout]')).toHaveTextContent('Peak push 23.7 newtons · vial stays intact');
     expect(screen.getByText("Will the vial survive the press?")).toBeInTheDocument();
     expect(screen.getByTestId('impedance-needle')).toHaveAttribute('data-newtons', run.steps.at(-1)!.forceN.toFixed(1));
     expect(screen.getByTestId('impedance-needle').getAttribute('d')).toBe(needleAt(run.steps.at(-1)!.forceN));
@@ -217,13 +217,13 @@ describe('ImpedanceContactLab', () => {
     stillMotion();
     const { container } = render(<ImpedanceContactLab />);
     fireEventChange(screen.getByTestId('impedance-stiffness-slider') as HTMLInputElement, '1500');
-    expect(container.querySelector('[data-readout]')?.textContent).toBe('Peak push 34.7 newtons · past the crushing force');
+    expect(container.querySelector('[data-readout]')?.textContent).toBe('Peak push 34.7 newtons · vial cracks');
     expect(screen.getByTestId('impedance-crack').style.opacity).toBe('1');
     expect(Number(screen.getByTestId('impedance-peak-pointer').getAttribute('data-newtons'))).toBeGreaterThan(CRUSH_N);
     expect(screen.getByTestId('impedance-outcome-readout')).toHaveTextContent('object crushed');
     fireEventChange(screen.getByTestId('impedance-stiffness-slider') as HTMLInputElement, '20000');
     expect(container.querySelector('[data-readout]')?.textContent).toBe(
-      'Peak push 166.2 newtons · off the scale, far past the crushing force',
+      'Peak push 166.2 newtons · vial cracks',
     );
     expect(screen.getByTestId('impedance-peak-pointer')).toHaveAttribute('data-newtons', STOP_N.toFixed(1));
   });
@@ -234,7 +234,7 @@ describe('ImpedanceContactLab', () => {
     const { container } = render(<ImpedanceContactLab />);
     await user.click(screen.getByTestId('impedance-hardware-sea'));
     expect(screen.getByTestId('impedance-press')).toHaveAttribute('data-arm', 'sea');
-    expect(container.querySelector('[data-readout]')?.textContent).toBe('Peak push 1.3 newtons · well under the crushing force');
+    expect(container.querySelector('[data-readout]')?.textContent).toBe('Peak push 1.3 newtons · vial stays intact');
     expect(screen.getByTestId('impedance-spring')).toBeInTheDocument();
     expect(screen.getByTestId('impedance-knob')).toBeInTheDocument();
     const sea = simulateContact({ ...DEFAULT_PARAMS, hardware: 'sea' });
@@ -245,7 +245,7 @@ describe('ImpedanceContactLab', () => {
     await user.click(screen.getByTestId('impedance-hardware-position'));
     expect(screen.queryByTestId('impedance-knob')).toBeNull();
     expect(screen.queryByTestId('impedance-spring')).toBeNull();
-    expect(container.querySelector('[data-readout]')?.textContent).toBe('Peak push 800.0 newtons · off the scale, far past the crushing force');
+    expect(container.querySelector('[data-readout]')?.textContent).toBe('Peak push 800.0 newtons · vial cracks');
     expect(screen.getByTestId('impedance-needle')).toHaveAttribute('data-newtons', STOP_N.toFixed(1));
     expect(screen.getByTestId('impedance-crack').style.opacity).toBe('1');
     expect(screen.getByTestId('impedance-outcome-readout')).toHaveTextContent('object crushed');
@@ -261,7 +261,7 @@ describe('ImpedanceContactLab pressing again', () => {
     const readout = () => container.querySelector('[data-readout]')?.textContent ?? '';
     await waitFor(() => expect(container.querySelector('[data-anatomy-hint]')).toHaveTextContent('Pressing, slowed for the eye'), { timeout: 2000 });
     expect(readout()).toMatch(/^Pressing · /);
-    await waitFor(() => expect(readout()).toBe('Peak push 34.7 newtons · past the crushing force'), { timeout: (PRESS_SECONDS + 2) * 1000 });
+    await waitFor(() => expect(readout()).toBe('Peak push 34.7 newtons · vial cracks'), { timeout: (PRESS_SECONDS + 2) * 1000 });
     expect(container.querySelector('[data-anatomy-hint]')).toHaveTextContent('Change a setting to replay the press');
     expect(screen.getByTestId('impedance-crack').style.opacity).toBe('1');
   }, 30_000);
@@ -330,7 +330,7 @@ describe('ImpedanceContactLab press model', () => {
     expect(knobAngle(100)).toBeCloseTo((-135 * Math.PI) / 180, 9);
     expect(knobAngle(20000)).toBeCloseTo((135 * Math.PI) / 180, 9);
     expect(knobAngle(800)).toBeGreaterThan(knobAngle(400));
-    expect(stillReadout(simulateContact(DEFAULT_PARAMS))).toBe('Peak push 23.7 newtons · just under the crushing force');
+    expect(stillReadout(simulateContact(DEFAULT_PARAMS))).toBe('Peak push 23.7 newtons · vial stays intact');
   });
 });
 
