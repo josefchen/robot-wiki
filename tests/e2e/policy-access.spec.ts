@@ -86,12 +86,16 @@ test('the download filter selects a listed checkpoint and preserves the choice o
   await page.goto('/manipulation/generalist-policies/');
   const figure = page.locator('[data-figure-frame="generalist-release-timeline"]');
   const toggle = figure.getByRole('button', { name: 'Downloadable only' });
+  const s1 = figure.locator('[data-release="skild-s1"]');
+  await expect(s1).toBeVisible();
+  const allReleases = await figure.locator('[data-release]').count();
   const hitArea = await figure.locator('[data-release="helix"] > rect').boundingBox();
   expect(hitArea?.height).toBeGreaterThanOrEqual(24);
   await toggle.press('Space');
   await expect(toggle).toBeFocused();
   await expect(figure.locator('[data-release]')).toHaveCount(5);
   await expect(figure.locator('[data-release="helix"]')).toHaveCount(0);
+  await expect(s1).toHaveCount(0);
   await expect(figure.getByTestId('release-availability')).toHaveText('Trained checkpoint · downloadable');
   await figure.locator('[data-figure-fold="adjust"] > summary').press('Enter');
   await figure.getByRole('button', { name: 'GR00T N1', exact: true }).press('End');
@@ -101,7 +105,8 @@ test('the download filter selects a listed checkpoint and preserves the choice o
   await expect(card.getByRole('link', { name: /find the weights/i })).toHaveAttribute('href', 'https://huggingface.co/runwayml/praxis-1-droid');
   await toggle.press('Enter');
   await expect(figure).toHaveAttribute('data-source-selected', 'praxis-1');
-  await expect(figure.locator('[data-release]')).toHaveCount(18);
+  await expect(figure.locator('[data-release]')).toHaveCount(allReleases);
+  await expect(s1).toBeVisible();
 });
 
 test('each filter offers a card and source for every matching timeline row', async ({ page }) => {
@@ -147,7 +152,8 @@ test.describe('checkpoint evidence with scripts disabled', () => {
     const catalog = page.locator('[data-figure-frame="generalist-release-timeline"]');
     await expect(catalog.getByRole('button')).toHaveCount(0);
     await catalog.locator('[data-figure-fold="method"] > summary').press('Enter');
-    await expect(catalog.locator('tbody tr')).toHaveCount(18);
+    await expect(catalog.locator('tbody tr')).toHaveCount(await catalog.locator('[data-release]').count());
+    await expect(catalog.getByTestId('release-row-skild-s1')).toContainText('one demonstration video');
     await expect(catalog.getByTestId('release-row-pi06-context')).toContainText('unverified');
     await expect(catalog.getByTestId('release-row-agibot-go1')).toContainText('September 19, 2025');
     await expect(catalog.getByTestId('release-row-praxis-1').getByRole('link', { name: 'Praxis-1 DROID' })).toHaveAttribute('href', /praxis-1-droid$/);

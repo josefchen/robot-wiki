@@ -44,6 +44,24 @@ async function waitForSettled(page: Page) {
 }
 
 test.describe('structured search on the static export', () => {
+  test('the named open projects and S1 lead to their evidence on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const entries = [
+      ['ORCA hand', '/data-hardware/open-source-robotics/', 'article', 'What can you build from ORCA’s files?'],
+      ['RoboJev', '/data-hardware/robojev-success-detection/', 'article', 'The central peg is bare'],
+      ['Skild S1', '/manipulation/comparison-matrix/#method-skild', '[data-method-card="skild"]', 'one demonstration video'],
+    ] as const;
+    for (const [query, href, selector, observation] of entries) {
+      await page.goto(`${BASE}/search/`);
+      await page.getByRole('searchbox', { name: 'Search the wiki' }).fill(query);
+      const result = page.locator(`a[data-search-result][href^="${href}"]`).first();
+      await result.focus();
+      await result.press('Enter');
+      await page.waitForURL(url => (url.pathname + url.hash).startsWith(href));
+      await expect(page.locator(selector).first()).toContainText(observation);
+    }
+  });
+
   test('robotics startups leads to the sourced company directory', async ({ page }) => {
     await page.goto(`${BASE}/search/`);
     await page.getByRole('searchbox', { name: 'Search the wiki' }).fill('robotics startups');
