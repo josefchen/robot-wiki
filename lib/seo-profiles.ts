@@ -183,7 +183,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['what is a VLA model', 'vision-language-action model', 'VLA model', 'OpenVLA'],
   },
   '/manipulation/testing-a-student-policy/': {
-    title: 'Policy Distillation in Robotics From Simulation to Hardware',
+    title: 'Testing Policy Distillation in Robotics',
     headTerm: 'policy distillation in robotics',
     description:
       'Compare a smaller robot policy with its teacher on two simulators and a physical arm. Learn which measurements support replacing the teacher on hardware.',
