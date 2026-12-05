@@ -14,7 +14,7 @@
     },
     "adjacent/surgical": {
       "published": "2026-08-15T20:16:24Z",
-      "modified": "2026-11-24T01:53:18Z"
+      "modified": "2026-12-05T17:54:47Z"
     },
     "classical/active-perception-in-clutter": {
       "published": "2026-12-04T22:19:54Z",
@@ -34,7 +34,7 @@
     },
     "classical/kinematics": {
       "published": "2026-08-10T18:55:42Z",
-      "modified": "2026-12-04T11:48:48Z"
+      "modified": "2026-12-05T17:54:47Z"
     },
     "classical/lighting-and-robot-vision": {
       "published": "2026-12-04T23:16:22Z",
@@ -74,7 +74,7 @@
     },
     "data-hardware/datasets": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-12-05T12:15:02Z"
+      "modified": "2026-12-05T17:54:47Z"
     },
     "data-hardware/evaluation-crisis": {
       "published": "2026-08-09T19:01:27Z",
@@ -154,11 +154,11 @@
     },
     "manipulation/comparison-matrix": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T07:51:13Z"
+      "modified": "2026-12-05T17:54:47Z"
     },
     "manipulation/cross-embodiment": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T01:44:11Z"
+      "modified": "2026-12-05T17:54:47Z"
     },
     "manipulation/diffusion-policy": {
       "published": "2026-08-08T21:15:16Z",
@@ -246,7 +246,7 @@
     },
     "rl-sim2real/testing-a-digital-twin": {
       "published": "2026-12-04T19:08:25Z",
-      "modified": "2026-12-05T13:35:56Z"
+      "modified": "2026-12-05T17:54:47Z"
     },
     "rl-sim2real/why-rl-locomotion": {
       "published": "2026-08-08T21:15:16Z",
@@ -287,7 +287,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-05T16:31:27Z"
+      "modified": "2026-12-05T17:54:47Z"
     },
     "/manipulation/": {
       "modified": "2026-12-05T13:44:23Z"
@@ -311,7 +311,7 @@
       "modified": "2026-12-05T13:44:23Z"
     },
     "/now/": {
-      "modified": "2026-12-05T16:47:03Z"
+      "modified": "2026-12-05T17:54:47Z"
     },
     "/market-map/": {
       "modified": "2026-12-05T06:35:36Z"

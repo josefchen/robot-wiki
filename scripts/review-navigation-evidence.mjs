@@ -2,6 +2,32 @@ import { JSDOM } from 'jsdom';
 import { DEVELOPMENTS } from '../data/now.ts';
 import { paperRows } from './review-action-evidence.mjs';
 
+export async function checkCrossformerFlight(transfer, datasets, read) {
+  const url = 'https://arxiv.org/html/2408.11812v1';
+  const dom = new JSDOM(await read(url));
+  try {
+    const doc = dom.window.document;
+    const setup = doc.getElementById('S4.SS0.SSS0.Px1.p1.1')?.textContent.split('Tello Quadcopter').at(-1) ?? '';
+    const table = doc.getElementById('A4.T3');
+    const rows = [...(table?.querySelectorAll('tr') ?? [])];
+    const row = rows.find(tr => tr.cells[0]?.textContent.trim() === 'Tello Quadcopter' && tr.cells[1]?.textContent.trim() === 'Cornering');
+    const value = row?.cells[row.cells.length - 1]?.textContent.trim().match(/^([\d.]+)\s*\((\d+)\)$/);
+    if (!value) throw new Error('CrossFormer Tello cornering row or trial count changed.');
+    const locations = Number(setup.match(/evaluate in (\d+) locations/i)?.[1]);
+    const trials = Number(value[2]);
+    const sourceScope = /do not train on quadcopter data/.test(setup) && /2-D relative waypoints/.test(setup) &&
+      /static height/.test(setup) && /one trial per location and policy/.test(setup) &&
+      /proportion of subgoals reached/.test(table.textContent) && rows[0]?.cells[rows[0].cells.length - 1]?.textContent.trim() === 'CrossFormer';
+    const rowInGuide = datasets.split('\n').find(line => line.startsWith('| CrossFormer |')) ?? '';
+    const guideScope = /held-out flight test/.test(rowInGuide) && /no quadcopter training data/.test(transfer) &&
+      /three locations, with one flight per location for each policy/i.test(transfer) && /fraction of intermediate destinations reached/.test(transfer);
+    return { url, unit: 'held-out quadcopter, navigation subgoals and trials per policy', locations, trials,
+      fractionOfSubgoals: Number(value[1]), sourceScope, guideScope, matches: locations === 3 && trials === locations && sourceScope && guideScope };
+  } finally {
+    dom.window.close();
+  }
+}
+
 export async function checkTiltedHeading(body, read, story = DEVELOPMENTS.find(row => row.id === 'isaaclab-tilted-heading')) {
   const source = body.match(/https:\/\/github\.com\/isaac-sim\/IsaacLab\/blob\/([0-9a-f]{40})\/(source\/[^)#\s]+\/test_navigation_geometry\.py)/);
   if (!source) throw new Error('Missing pinned Isaac Lab navigation test.');

@@ -20,11 +20,11 @@
     "minutes": 7
   },
   "manipulation/generalist-policies": {
-    "words": 1801,
+    "words": 1808,
     "minutes": 9
   },
   "manipulation/comparison-matrix": {
-    "words": 1432,
+    "words": 1456,
     "minutes": 7
   },
   "manipulation/hierarchical": {
@@ -40,7 +40,7 @@
     "minutes": 9
   },
   "manipulation/cross-embodiment": {
-    "words": 1505,
+    "words": 1635,
     "minutes": 8
   },
   "manipulation/knowledge-insulation": {
@@ -104,8 +104,8 @@
     "minutes": 7
   },
   "rl-sim2real/testing-a-digital-twin": {
-    "words": 2270,
-    "minutes": 11
+    "words": 2424,
+    "minutes": 12
   },
   "rl-sim2real/choosing-robot-training-data": {
     "words": 1802,
@@ -148,7 +148,7 @@
     "minutes": 11
   },
   "data-hardware/datasets": {
-    "words": 1918,
+    "words": 1958,
     "minutes": 10
   },
   "data-hardware/hardware-taxonomy": {
@@ -192,8 +192,8 @@
     "minutes": 5
   },
   "classical/kinematics": {
-    "words": 1437,
-    "minutes": 7
+    "words": 1648,
+    "minutes": 8
   },
   "classical/motion-planning": {
     "words": 1823,
@@ -276,8 +276,8 @@
     "minutes": 11
   },
   "adjacent/surgical": {
-    "words": 1900,
-    "minutes": 10
+    "words": 1892,
+    "minutes": 9
   },
   "adjacent/space": {
     "words": 1765,
