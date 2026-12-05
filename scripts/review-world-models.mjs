@@ -35,7 +35,7 @@ export async function checkGripWorld(body, read, story = DEVELOPMENTS.find(row =
     const summary = body.match(/robot succeeded in \*\*(\d+) of (\d+)\*\* trials and the model predicted \*\*(\d+) of (\d+)\*\* successes/);
     const wikiError = body.match(/mean absolute error across tasks was \*\*([\d.]+) percentage points\*\*/);
     const pooled = [totals[0], trials[0] * names.length, totals[1], trials[1] * names.length];
-    const digest = story?.means.match(/generated trials recorded (\d+) successes and the robot recorded (\d+) in (\d+) attempts each.*hid a ([\d.]+)-point mean error/);
+    const digest = story?.means.match(/generated trials recorded (\d+) successes and the robot recorded (\d+) in (\d+) attempts each.*hid a ([\d.]+)-point mean absolute error/);
     const newsMatches = !!digest && story.sourceUrl === url && Number(digest[1]) === totals[1] && Number(digest[2]) === totals[0] &&
       [pooled[1], pooled[3]].every(n => n === Number(digest[3])) && Number(digest[4]) === meanError;
     return { url, unit: 'physical and generated successes per task, pooled successes, and mean absolute percentage-point error',

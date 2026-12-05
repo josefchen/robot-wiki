@@ -834,7 +834,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     date: '2026-12-03',
     area: 'models',
     what: 'GRIPWorld estimated success for one fixed robot policy on five tasks.',
-    means: 'The generated trials recorded 70 successes and the robot recorded 74 in 100 attempts each. Errors in opposite directions hid a 12-point mean error across tasks',
+    means: 'The generated trials recorded 70 successes and the robot recorded 74 in 100 attempts each. Errors in opposite directions hid a 12-point mean absolute error across tasks',
     doesNotMean: 'Ranking competing policies would require another checkpoint',
     sourceUrl: 'https://arxiv.org/html/2612.04926v1#S4.T2',
     sourceTitle: 'GRIPWorld, table 2 (Han and colleagues, 3 Dec 2026)',
