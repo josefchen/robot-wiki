@@ -501,7 +501,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'data-hardware',
     'open-source-robotics',
     'Open-Source Robotics Projects',
-    'Which files can you build or test?',
+    'Find robot build files, model weights and tests.',
   ],
   [
     'data-hardware',

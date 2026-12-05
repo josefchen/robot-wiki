@@ -34,7 +34,7 @@ describe('HandComparison', () => {
       expect(within(sort).getByRole('button', { name: label })).toBeInTheDocument();
     }
     expect(screen.getByTestId('hand-gap-note')).toHaveTextContent(
-      'Active motions can be driven separately.',
+      'A smaller force means a lighter touch.',
     );
   });
 

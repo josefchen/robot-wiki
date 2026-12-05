@@ -61,6 +61,12 @@ const SORT_DESCRIPTION: Record<HandSortKey, Record<SortDirection, string>> = {
   cost: { asc: 'lowest hand price first', desc: 'highest hand price first' },
 };
 
+const SORT_NOTE: Record<HandSortKey, string> = {
+  dof: 'Active motions can be driven separately. Other joints can move with them.',
+  tactile: 'A smaller force means a lighter touch. The ORCA Base has no fingertip sensors.',
+  cost: 'ORCA lists starting prices. Shadow’s 2022 quote included support. Unitree’s price covers a whole robot.',
+};
+
 const TABLE_HEADER_CELL = 'px-3 py-2 text-left font-sans text-sm font-medium text-text-dim';
 const TABLE_CELL = 'px-3 py-2 align-top';
 
@@ -258,7 +264,7 @@ export function HandComparison({ className }: { className?: string }) {
         >
           <div className="px-3 pt-3 pb-2 font-sans text-sm leading-snug">
             <StageCallout data-testid="hand-gap-note">
-              Active motions can be driven separately. Other joints can move with them.
+              {SORT_NOTE[sort.key]}
             </StageCallout>
             <ul
               data-testid="hand-cards"

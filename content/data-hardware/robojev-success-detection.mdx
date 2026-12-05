@@ -53,13 +53,13 @@ The starting model was JEV-27B-VL. Training adapted the language part on 52,598 
 
 ## Recount the SO-101 decisions
 
-The 268 recordings contain **111 labelled successes and 157 labelled failures**. The judge accepted 106 successes and rejected 149 failures. Balanced accuracy gives each group equal weight. Average 106/111 and 149/157 to get **95.2%**. The robot completed 111 of the 268 attempts according to the labels. Eight tasks contributed recordings. Two tasks were held out in full, and other sessions from the same benchmark supplied training data <Cite id="armnetbench-v01-2026" /> <Cite id="brodersen-balanced-accuracy-2010" /> <Cite id="robojev-judge-evaluation-2026" />.
+The SO-101 completed **111 of 268 attempts** according to the human labels. The judge recognised 106 of those successes. It also caught 149 of the 157 failures. Balanced accuracy gives both groups equal weight. Averaging 106/111 and 149/157 gives **95.2%** <Cite id="armnetbench-v01-2026" /> <Cite id="brodersen-balanced-accuracy-2010" /> <Cite id="robojev-judge-evaluation-2026" />.
 
-| Which recordings were graded? | Successes called successful | Failures called failed |
+| Recording set | Successes found | Failures caught |
 | --- | ---: | ---: |
-| SO-101 benchmark | 106 of 111 | 149 of 157 |
-| Unseen lab and robot setups | 183 of 263 | 170 of 196 |
-| Community clips with a clear label | 56 of 60 | 70 of 75 |
+| SO-101 benchmark | 106 of 111 | 149 of 157 |
+| Unseen lab and robot setups | 183 of 263 | 170 of 196 |
+| Community clips with a clear label | 56 of 60 | 70 of 75 |
 
 To repeat the count, open the evaluation file, select a suite and use the rows marked `scored`. Compare each human label with the `RoboJev-27B` prediction at the 0.5 cutoff. The ring example is episode `ep000012` in the June 30 ring-insertion session for the π0.5 policy. Its recorded score is 0.73993 <Cite id="robojev-judge-evaluation-2026" />. [Download the exact episode records](https://huggingface.co/datasets/josefchen/RoboJev-evals/resolve/5605d71129e4407c85381d2cefbc3c71ed8eeb71/benchmark.jsonl)
 
@@ -75,6 +75,8 @@ To repeat the count, open the evaluation file, select a suite and use the rows m
 />
 
 ## Does the improvement travel to another setup?
+
+The SO-101 split covers eight tasks. Two were held out in full. Other recording sessions from the benchmark contributed training examples <Cite id="armnetbench-v01-2026" />.
 
 Give the base model and RoboJev the **same ten frames and auxiliary views**. On the SO-101 test their balanced accuracies are 88.1% and 95.2%. Across 459 attempts from eight held-out lab and robot setups, the corresponding values are 79.4% and 78.2%. The paper also compared how well the models rank successes above failures across all cutoffs. On that measure, AUROC, the base scored 0.900 and RoboJev 0.890. The paired uncertainty interval for the difference includes zero. The four-frame commercial comparisons used fewer views, so the ten-frame base is the one to use to study what training changed <Cite id="robojev-video-judge-2026" /> <Cite id="rbm-held-out-domains-2026" /> <Cite id="fawcett-roc-analysis-2006" /> <Cite id="agarwal-statistical-precipice-2021" />.
 

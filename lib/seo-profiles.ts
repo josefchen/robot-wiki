@@ -631,9 +631,9 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['RoboJev-27B', 'robot success detection', 'RoboJev open weights', 'robot video evaluation'],
   },
   '/data-hardware/open-source-robotics/': {
-    title: 'Open-Source Robotics Projects, Hardware and Models',
+    title: 'Open-Source Robotics Projects',
     headTerm: 'open-source robotics projects',
-    description: 'Find open-source robotics projects by what you can reproduce. Compare ORCA hand files, RoboJEV models and simulator tests, LeRobot training tools and robot datasets.',
+    description: 'Find open-source robotics projects by the files they release. Compare ORCA hand designs, RoboJev weights, LeRobot training tools and robot datasets.',
     queries: ['open-source robotics projects', 'ORCA open source robot hand', 'robo-jev and RoboJEV', 'open robot hardware and policy weights'],
   },
   '/data-hardware/research-arms-compared/': {
