@@ -469,7 +469,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'JEPA World Models for Robots: V-JEPA 2',
     headTerm: 'JEPA world models',
     description:
-      'See how V-JEPA 2 chooses movements from a goal photograph and why its grasping results differed between cups and boxes in two real labs.',
+      'JEPA world models compare possible moves with a goal image. See how often V-JEPA 2 grasped a cup and a box in two physical labs.',
     queries: ['JEPA world model', 'V-JEPA 2', 'JEPA vs generative'],
   },
   '/world-models/generative-sim/': {
