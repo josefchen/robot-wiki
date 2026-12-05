@@ -64,6 +64,32 @@ test.describe('Figure reading without script', () => {
   });
 });
 
+test('the wrist reaches the same recorded pose if reduced motion is requested mid-turn', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(calibration);
+  const figure = page.locator('[data-figure-frame="hand-eye-poses"]');
+  const slider = figure.getByRole('slider');
+  await expect(slider).toBeEnabled();
+  const blades = figure.getByTestId('hand-eye-blades');
+  await slider.press('End');
+  const endpoint = await blades.getAttribute('d');
+  expect(endpoint).toBeTruthy();
+  await slider.press('Home');
+  const start = await blades.getAttribute('d');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const time = new Date(2026, 0, 1);
+  await page.clock.install({ time });
+  await page.clock.pauseAt(new Date(time.getTime() + 1000));
+  await slider.press('End');
+  await page.clock.runFor(130);
+  const moving = await blades.getAttribute('d');
+  expect(moving).not.toBe(start);
+  expect(moving).not.toBe(endpoint);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.clock.runFor(40);
+  await expect(blades).toHaveAttribute('d', endpoint!);
+});
+
 test('the spring press finishes its current run when the reader chooses reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/manipulation/action-spaces/');
