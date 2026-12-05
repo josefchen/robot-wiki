@@ -9,13 +9,13 @@ import { WorldModelOutputTimes } from '@/components/interactive/world-model-outp
 import { formatViolation, inspectFigureDocument } from '@/lib/figure-system-check';
 import { mainViewSymbolHits } from '@/lib/figure-main-view';
 import { widgetCitationRecords, type CitingWidget } from '@/lib/widget-citations';
-import { outputTimeX, WORLD_MODEL_OUTPUT_TIMES } from '@/lib/world-model-figures';
+import { OTHER_OUTPUT_TIMES, TIMED_PLANNERS } from '@/lib/world-model-figures';
 import { seriesEncodingViolations, seriesEncodings } from '../helpers/series-encoding';
 
 const FIGURES = [
   { name: 'ModelBasedLoop', Component: ModelBasedLoop, id: 'model-based-loop', route: '/world-models/model-based-robot-learning/', marks: 6 },
   { name: 'WorldModelEvaluationLadder', Component: WorldModelEvaluationLadder, id: 'world-model-evaluation-ladder', route: '/world-models/evaluation/', marks: 5 },
-  { name: 'WorldModelOutputTimes', Component: WorldModelOutputTimes, id: 'world-model-output-times', route: '/world-models/world-models-vs-simulators/', marks: 6 },
+  { name: 'WorldModelOutputTimes', Component: WorldModelOutputTimes, id: 'world-model-output-times', route: '/world-models/world-models-vs-simulators/', marks: 2 },
 ] as const;
 
 for (const { name, Component, id, route, marks } of FIGURES) {
@@ -45,6 +45,15 @@ for (const { name, Component, id, route, marks } of FIGURES) {
 
     it('names every series in the plot and distinguishes them without colour', () => {
       const { container } = render(node);
+      if (id === 'world-model-output-times') {
+        const rows = within(screen.getByRole('list', { name: 'Planning time per action' })).getAllByRole('listitem');
+        expect(rows).toHaveLength(marks);
+        for (const [i, planner] of TIMED_PLANNERS.entries()) {
+          expect(rows[i]).toHaveTextContent(planner.label);
+          expect(rows[i]).toHaveTextContent(planner.seconds + ' seconds');
+        }
+        return;
+      }
       expect(Object.keys(seriesEncodings(container))).toHaveLength(marks);
       expect(seriesEncodingViolations(container)).toEqual([]);
     });
@@ -75,61 +84,35 @@ describe('world-model figure source semantics', () => {
     expect(stage).not.toHaveTextContent('91.1%');
   });
 
-  it('preserves measured output types, hardware, upper bounds and derived totals', () => {
-    expect(WORLD_MODEL_OUTPUT_TIMES.map(row => [row.id, row.seconds, row.kind])).toEqual([
-      ['3dgs', 0.01, 'upper-bound'], ['dreamzero', 0.15, 'reported'], ['1xwm', 12, 'derived'],
-      ['vjepa2', 16, 'reported'], ['predict2', 85.26, 'reported'], ['cosmos-planner', 240, 'reported'],
-    ]);
-    expect(WORLD_MODEL_OUTPUT_TIMES[0].hardware).toBe('A6000');
-    expect(WORLD_MODEL_OUTPUT_TIMES[1].hardware).toBe('Two GB200 GPUs');
-    expect(WORLD_MODEL_OUTPUT_TIMES[2].note).toContain('11 + 1 = 12 seconds');
-    expect(WORLD_MODEL_OUTPUT_TIMES[2].note).toContain('GPU model and count are not disclosed');
-    expect(WORLD_MODEL_OUTPUT_TIMES.filter(row => row.output === 'planned action').map(row => row.hardware)).toEqual(['1 RTX 4090', '1 RTX 4090']);
-    expect(WORLD_MODEL_OUTPUT_TIMES[4].note).toContain('480p and 16 frames per second');
-  });
-
-  it('uses equal distances for equal ratios and never plots zero on the logarithmic axis', () => {
-    expect(outputTimeX(1) - outputTimeX(0.1)).toBeCloseTo(outputTimeX(10) - outputTimeX(1), 12);
-    expect(outputTimeX(0.01)).toBe(12);
-    expect(outputTimeX(300)).toBeCloseTo(328, 12);
-    for (const value of [0, -1, Infinity, NaN]) expect(() => outputTimeX(value)).toThrow('positive finite');
-  });
-
-  it('maps the published times to their log coordinates with a bound arrow and matching table', () => {
+  it('keeps comparable decisions on a zero-based time scale and shows their actual planning budgets', () => {
     render(<CitationRecordsProvider records={widgetCitationRecords('WorldModelOutputTimes')}><WorldModelOutputTimes /></CitationRecordsProvider>);
     const stage = screen.getByTestId('world-model-output-times-stage');
-    for (const [id, seconds] of [['dreamzero', 0.15], ['1xwm', 12], ['vjepa2', 16], ['predict2', 85.26], ['cosmos-planner', 240]] as const) {
-      const dot = screen.getByTestId(`output-time-${id}`).querySelector('circle')!;
-      expect(Number(dot.getAttribute('cx'))).toBeCloseTo(12 + Math.log10(seconds / 0.01) / Math.log10(300 / 0.01) * 316, 2);
-    }
-    const bound = screen.getByTestId('output-time-3dgs');
-    expect(bound.querySelector('circle')).toBeNull();
-    expect(bound).toHaveTextContent('under 0.01 second');
-    expect(stage.querySelectorAll('[data-scene-tick]')).toHaveLength(5);
+    const rows = within(stage).getAllByRole('listitem');
+    const bars = rows.map(row => Number.parseFloat(row.querySelector<HTMLElement>('[data-chart-mark="bar"]')!.style.width));
+    expect(bars[1]).toBe(100);
+    expect(bars[1] / bars[0]).toBeCloseTo(240 / 16);
+    expect(screen.getByText(/Each searched for 10 rounds/)).toBeVisible();
+    expect(rows[0]).toHaveTextContent('800 candidate moves per round');
+    expect(rows[1]).toHaveTextContent('80 candidate moves per round');
     const table = screen.getByRole('table', { hidden: true });
-    expect(within(table).getAllByRole('row', { hidden: true })).toHaveLength(7);
-    expect(table).toHaveTextContent('85.26 seconds');
-    expect(table).toHaveTextContent('five-second action rollout');
-    const notes = screen.getByText('What each timing includes').nextElementSibling as HTMLElement;
+    const cells = within(table).getAllByRole('row', { hidden: true }).map(row => [...row.querySelectorAll('th, td')].map(cell => cell.textContent));
+    expect(cells).toContainEqual(['Seconds for one action', '16', '240']);
+    expect(cells).toContainEqual(['Box grasps in 10 trials', '2', '2']);
+    expect(cells).toContainEqual(['Cup placements in 10 trials', '8', '0']);
+  });
+
+  it('describes the other outputs, timing boundaries and hardware with their own sources', () => {
+    render(<CitationRecordsProvider records={widgetCitationRecords('WorldModelOutputTimes')}><WorldModelOutputTimes /></CitationRecordsProvider>);
+    const notes = screen.getByText('What other timing reports measured').nextElementSibling as HTMLElement;
     const sources = widgetCitationRecords('WorldModelOutputTimes');
-    for (const row of WORLD_MODEL_OUTPUT_TIMES) {
-      const term = within(notes).getByText(row.label);
-      const definition = term.nextElementSibling!;
+    for (const row of OTHER_OUTPUT_TIMES) {
+      const definition = within(notes).getByText(row.label).nextElementSibling!;
       expect(definition).toHaveTextContent(row.note);
-      expect(definition.querySelector('a')).toHaveAttribute('href',
-        sources.find(record => record.id === row.citationId)!.url);
+      expect(definition.querySelector('a')).toHaveAttribute('href', sources.find(record => record.id === row.citationId)!.url);
     }
-    const explanation = screen.getByText(/An action chunk is a group of upcoming moves/);
-    expect(explanation.closest('details')).toBeNull();
-    expect(document.querySelector('[data-figure-fold="method"]')).toHaveTextContent('V-JEPA 2-AC predicts numerical descriptions of camera views after chosen moves.');
-    expect(explanation).not.toHaveTextContent('numerical descriptions of camera views');
-    expect(explanation).toHaveTextContent('14B means 14 billion parameters');
-    expect(screen.getByTestId('output-time-3dgs')).toHaveTextContent('Single image · method: 3DGS');
-    expect(screen.getByTestId('output-time-dreamzero')).toHaveTextContent('Group of robot moves · model: DreamZero-Flash');
-    expect(screen.getByTestId('output-time-vjepa2')).toHaveTextContent('One chosen move · model: V-JEPA 2-AC');
-    expect(screen.getByTestId('output-time-cosmos-planner')).toHaveTextContent('One chosen move · Cosmos planner');
-    expect(screen.getByTestId('output-time-1xwm')).toHaveTextContent('Five seconds of predicted moves · model: 1XWM');
-    expect(screen.getByTestId('output-time-predict2')).toHaveTextContent('Video clip · model: Cosmos Predict2 14B');
-    for (const row of WORLD_MODEL_OUTPUT_TIMES) expect(screen.getByTestId(`output-time-${row.id}`)).toHaveTextContent(`Chips: ${row.hardware}`);
+    expect(notes).toHaveTextContent('48 robot commands');
+    expect(notes).toHaveTextContent('12 seconds for the sequence');
+    expect(notes).toHaveTextContent('85.26 seconds');
+    expect(notes.closest('[data-figure-fold]')).toHaveAttribute('data-figure-fold', 'method');
   });
 });

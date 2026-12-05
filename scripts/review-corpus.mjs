@@ -354,7 +354,7 @@ const sampledIds = reviewQueue.flatMap(q => q.sources.map(s => sourceKey(citatio
 const report = {
   generatedAt: now.toISOString(), weekOf: day,
   revision: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
-  changedInputs: execFileSync('git', ['status', '--short', '--', 'content', 'data', 'scripts/review-corpus.mjs', 'scripts/review-trial-counts.mjs', 'scripts/review-market-prices.mjs', 'lib/data-price-ladder.ts', 'scripts/review-source-updates.mjs'], { encoding: 'utf8' }).trim(),
+  changedInputs: execFileSync('git', ['status', '--short', '--', 'content', 'data', 'components', 'lib', 'scripts/review-*.mjs'], { encoding: 'utf8' }).trim(),
   coverage: { articles: articles.length, pairs: sharedEvidence.length, glossaryDefinitions: GLOSSARY.length,
     developments: DEVELOPMENTS.length, trajectories: TRAJECTORIES.length, deliveryGaps: DELIVERY_GAPS.length,
     figureCaptions: figures.length, blocks: blocks.length },

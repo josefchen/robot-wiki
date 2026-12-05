@@ -7,6 +7,7 @@ order: 7
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - anchor-runtime-2026
   - zero-tracker-2026
   - demoflow-2026
   - wand3d-2026
@@ -153,6 +154,12 @@ SimScale started from **one human demonstration in simulation per task**. Its la
 Zhu and colleagues built a simulated copy of each of two physical tasks, then varied the lights, objects and starting poses during training. On the real robot the policy inserted a plate on **20 of 20 attempts** and put tape in a drawer on **19 of 20**. The team supplied zero real demonstrations and did no physical fine-tuning. It had already built a simulator for each job. The researchers traced the missed drawer attempt to the tape sliding deeper into the gripper than it did in simulation <Cite id="agentic-data-curation-2026" />. [The two hardware tests](https://arxiv.org/html/2612.06252v1#S4.T4)
 
 If the next job uses another type of tape, measure how far it slides during a grasp and run the same test again. A different team started its drawer model from one image and awarded half credit for putting the tape inside. [Work out how often that drawer closed](/rl-sim2real/sim2real-transfer/#how-many-drawers-did-the-robot-close)
+
+### Does a partially completed task count as success?
+
+ANCHOR used a vision-language model to choose actions in five simulated household tasks without task-specific policy training. Tidying a bedroom earned a mean partial-completion score of 0.465, compared with 0.132 for the baseline. A score of 0.465 means the robot met some of the task conditions. To find out how many bedrooms it finished, count trials that met every condition <Cite id="anchor-runtime-2026" />.
+
+Four tasks were adapted for the robot. Changes included the placement of firewood and the size of the bed. Both systems faced the same adapted instances. Across all five tasks they averaged 67.3% and 26.6% of the available partial-completion score. [Task definitions and scores in table III](https://arxiv.org/html/2612.02981v1#S4.T3)
 
 ## Design a test that could change your mind
 

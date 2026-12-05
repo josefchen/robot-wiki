@@ -30,56 +30,30 @@ export const SIMFOUNDRY_EVALUATION = { pearson: 0.911, mmrv: 0.018, tasks: 7, ar
 export const EVALUATION_LADDER_DESCRIPTION =
   'Five separate evaluation questions: action response, physical consistency, progress scoring, policy ranking and real use. The fourth rung includes a physics-simulation reference: SimFoundry reports mean Pearson correlation 0.911 and mean maximum rank violation 0.018 between simulated and real policy results across 7 tasks and 5 policy architectures. These are correlation and ranking measures, not success percentages; the fifth rung still needs a downstream robot experiment.';
 
-export interface WorldModelOutputTime {
-  id: string;
-  label: string;
-  output: string;
-  hardware: string;
-  seconds: number;
-  displayedTime: string;
-  kind: 'reported' | 'upper-bound' | 'derived';
-  citationId: string;
-  note: string;
-}
+export const PLANNING_RESULTS_URL = 'https://arxiv.org/html/2506.09985v1#S4.T3';
+export const PLANNING_TRIALS = 10;
+export const PLANNING_ROUNDS = 10;
+export const TIMED_PLANNERS = [
+  { id: 'vjepa2', label: 'V-JEPA 2-AC', seconds: 16, samples: 800, boxGrasps: 2, cupPlacements: 8 },
+  { id: 'cosmos-planner', label: 'Cosmos Predict1 7B', seconds: 240, samples: 80, boxGrasps: 2, cupPlacements: 0 },
+] as const;
 
-export const WORLD_MODEL_OUTPUT_TIMES: readonly WorldModelOutputTime[] = [
-  {
-    id: '3dgs', label: '3DGS', output: 'rendered frame', hardware: 'A6000',
-    seconds: 0.01, displayedTime: 'under 0.01 second', kind: 'upper-bound', citationId: '3dgs-2023',
-    note: 'Fully trained scenes averaged 134 to 154 frames per second across three real-world test sets on an A6000, about 7 milliseconds per frame, so the mark sits at the axis floor and points left. This renders a captured scene and predicts no action dynamics.',
-  },
-  {
-    id: 'dreamzero', label: 'DreamZero-Flash', output: 'action chunk', hardware: 'Two GB200 GPUs',
-    seconds: 0.15, displayedTime: 'about 0.15 second', kind: 'reported', citationId: 'dreamzero-2026',
-    note: 'Section 3.2.6 reports 150 ms after optimization; section 6 names 2 GB200s for roughly 7 Hz control. One chunk contains 48 commands at 30 Hz, so this is inference latency, not the low-level command period.',
-  },
-  {
-    id: '1xwm', label: '1XWM', output: 'five-second action rollout', hardware: 'multiple GPUs; model not disclosed',
-    seconds: 12, displayedTime: '12 seconds', kind: 'derived', citationId: '1x-world-model-2026',
-    note: 'The maker reports 11 seconds to generate 5 seconds of video, followed by 1 second for the inverse dynamics model to extract actions: 11 + 1 = 12 seconds. GPU model and count are not disclosed.',
-  },
-  {
-    id: 'vjepa2', label: 'V-JEPA 2-AC', output: 'planned action', hardware: '1 RTX 4090',
-    seconds: 16, displayedTime: '16 seconds', kind: 'reported', citationId: 'vjepa2-2025',
-    note: 'Table 3: 800 samples, 10 refinement iterations and a one-step horizon on one RTX 4090. This is a complete cross-entropy planning call, not one model forward pass.',
-  },
-  {
-    id: 'predict2', label: 'Cosmos Predict2 14B', output: 'generated clip', hardware: 'GB200',
-    seconds: 85.26, displayedTime: '85.26 seconds', kind: 'reported', citationId: 'cosmos-predict2-perf-2025',
-    note: "NVIDIA's archived Predict2 repository reports 85.26 seconds for 14B Video2World, at 480p and 16 frames per second, on a GB200. This is clip generation, not the Cosmos planning baseline.",
-  },
-  {
-    id: 'cosmos-planner', label: 'Cosmos planner', output: 'planned action', hardware: '1 RTX 4090',
-    seconds: 240, displayedTime: '4 minutes', kind: 'reported', citationId: 'vjepa2-2025',
-    note: 'V-JEPA 2 Table 3: the fine-tuned Cosmos Predict1 7B baseline takes 4 minutes per action with 80 samples, 10 iterations and a one-step horizon on one RTX 4090.',
-  },
-];
-export const WORLD_MODEL_OUTPUT_SOURCES = [...new Set(WORLD_MODEL_OUTPUT_TIMES.map(row => row.citationId))];
-export const WORLD_MODEL_OUTPUT_DESCRIPTION =
-  "Time to each system's stated output on a logarithmic axis: 3D Gaussian Splatting under 0.01 second, about 7 milliseconds, per rendered frame on an A6000; DreamZero-Flash about 0.15 second per action chunk on 2 GB200s; 1XWM 12 seconds to generate a five-second action rollout on multiple GPUs whose model is not disclosed; V-JEPA 2-AC 16 seconds per planned action on one RTX 4090; Cosmos Predict2 14B 85.26 seconds per generated clip on a GB200; and the Cosmos planning baseline 4 minutes per planned action on one RTX 4090. The workloads and hardware differ, so this is not a common speed benchmark.";
+export const OTHER_OUTPUT_TIMES = [
+  { id: '3dgs', label: '3D Gaussian Splatting', citationId: '3dgs-2023',
+    note: 'Rendering a new view of a captured scene took about 7 milliseconds on an A6000. Across three test sets the authors report 134 to 154 frames per second.' },
+  { id: 'dreamzero', label: 'DreamZero-Flash', citationId: 'dreamzero-2026',
+    note: 'Two GB200 GPUs generated a group of 48 robot commands in about 0.15 seconds. Playing those commands at 30 per second would take 1.6 seconds.' },
+  { id: '1xwm', label: '1XWM', citationId: '1x-world-model-2026',
+    note: '1X reports 11 seconds to predict five seconds of video and another second to extract the actions. That gives 12 seconds for the sequence. The company describes multiple GPUs and leaves the type and number unspecified.' },
+  { id: 'predict2', label: 'Cosmos Predict2 14B', citationId: 'cosmos-predict2-perf-2025',
+    note: 'NVIDIA reports 85.26 seconds to generate a Video2World clip on a GB200. The clip has 480p resolution and plays at 16 frames per second.' },
+] as const;
 
-/** Logarithmic coordinate in the shared 340-wide stage; no zero is plotted. */
-export function outputTimeX(seconds: number): number {
-  if (!Number.isFinite(seconds) || seconds <= 0) throw new Error('Output time must be a positive finite number');
-  return 12 + (Math.log10(seconds) + 2) / (Math.log10(300) + 2) * 316;
-}
+export const WORLD_MODEL_OUTPUT_SOURCES = ['vjepa2-2025', ...OTHER_OUTPUT_TIMES.map(row => row.citationId)];
+export const WORLD_MODEL_OUTPUT_DESCRIPTION = [
+  `Both planners chose one action on the same RTX 4090. Each refined its candidates ${PLANNING_ROUNDS} times.`,
+  ...TIMED_PLANNERS.map(row =>
+    `${row.label} tested ${row.samples} candidates per round and took ${row.seconds} seconds. ` +
+    `It grasped the box in ${row.boxGrasps} of ${PLANNING_TRIALS} trials and placed the cup in ${row.cupPlacements} of ${PLANNING_TRIALS} trials.`,
+  ),
+].join(' ');

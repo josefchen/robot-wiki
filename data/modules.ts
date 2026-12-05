@@ -435,7 +435,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'world-models',
     'world-models-vs-simulators',
     'World Models vs Physics Simulators',
-    'Learned dynamics, physics engines and hybrids compared as robot simulators.',
+    'When can a robot trust a simulated grasp?',
   ],
   [
     'data-hardware',

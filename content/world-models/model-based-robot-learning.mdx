@@ -6,8 +6,10 @@ slug: model-based-robot-learning
 order: 6
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-05"
 citations:
+  - shiftwm-bench-2026
+  - leworldmodel-2026
   - dreamer-2019
   - dreamerv3-2023
   - daydreamer-2022
@@ -119,7 +121,7 @@ A 2026 survey defines a world model as "an action-conditioned predictive system"
 
 A <Term id="world-model">world model</Term> need not predict pixels. NTT's November 2026 model adds a physics module to a video generator, and screening actions with it raised a small robot's shelf-loading success from 73.1% to 92.3% <Cite id="ntt-physics-wm-2026" />.
 
-Also: value-equivalent models <Cite id="value-equivalence-2020" />, PILCO's probabilistic dynamics <Cite id="pilco-2015" />.
+A value-equivalent model can preserve the value of competing actions even if its predicted observations differ <Cite id="value-equivalence-2020" />. PILCO learns a probability distribution over the next state and carries that uncertainty through policy evaluation <Cite id="pilco-2015" />.
 
 <span id="two-ways-to-use-imagined-experience" />
 ## A model can plan each step or train a policy in imagination
@@ -142,7 +144,7 @@ A planner rolls sampled action sequences through the model, executes the best fi
 
 A policy trained inside a model "tends to exploit regions where insufficient data is available"; ME-TRPO counters this with an ensemble of models <Cite id="me-trpo-2018" />. PETS, a probabilistic ensemble, matched model-free final performance on a simulated half-cheetah with 8 and 125 times fewer samples than SAC and PPO <Cite id="pets-2018" />.
 
-Also: short branched rollouts in MBPO <Cite id="mbpo-2019" />; for [offline RL](/rl-sim2real/offline-rl/), MOPO's uncertainty penalty <Cite id="mopo-2020" /> and MOReL's pessimistic model <Cite id="morel-2020" />.
+MBPO starts short imagined rollouts from recorded states to limit how far predictions drift <Cite id="mbpo-2019" />. In [offline RL](/rl-sim2real/offline-rl/), MOPO subtracts a penalty from uncertain rewards. MOReL sends unfamiliar state-action pairs to a low-value absorbing state <Cite id="mopo-2020" /> <Cite id="morel-2020" />.
 
 <span id="why-physical-robots-make-the-model-harder" />
 ## Robots see only part of the state
@@ -151,7 +153,20 @@ Cameras miss forces, friction and compliance; adding depth to color images impro
 
 Test-time adaptation recovers hidden factors. One frozen October 2026 video world model infers a 32-number description of friction or mass from one or two interactions. Over four real-robot tasks, its chosen actions succeeded 70.80% of the time against 26.47% without it <Cite id="t2z-2026" />.
 
-Also: OpTTA, 13.5 points more planning success under distribution shift <Cite id="optta-2026" />.
+OpTTA also reported a 13.5-point gain in planning success under changed test conditions <Cite id="optta-2026" />. A four-task experiment shows why a reader should ask which tasks improved.
+
+### What happens when friction changes mid-push?
+
+ShiftWM-Bench kept the LeWorldModel predictor frozen and changed the simulator during each episode. A stable cube grasp rotated the mapping from commands to motion. Sustained contact with a T-shaped block changed friction. The researchers tested 300 scenarios per task and repeated each with three planner seeds <Cite id="shiftwm-bench-2026" />.
+
+| Simulated task | Original planner | New search and recovery |
+| --- | --- | --- |
+| Reach a target | 53.2% | 53.8% |
+| Push a T-shaped block | 80.9% | 69.6% |
+| Grasp and move a cube | 2.3% | 76.1% |
+| Cross between rooms | 54.3% | 91.2% |
+
+The mean rose from **47.7% to 72.7%**, but the pushing task lost 11.3 points. On the cube task the original planner reached the stable grasp in just 7.0% of episodes. The new planner reached it in 84.6%. Part of the gain came before the hidden change even happened. [Task outcomes in table 2](https://arxiv.org/html/2612.01237v1#S5.T2) · [Open predictor and task checkpoints](/data-hardware/open-source-robotics/#repeat-a-benchmark) <Cite id="leworldmodel-2026" />
 
 ## Real robots learn useful models in minutes to hours
 

@@ -7,6 +7,7 @@ order: 11
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - leworldmodel-2026
   - ftc-sim-bus-2026
   - manipisa-2026
   - molmo3-report-2026
@@ -162,6 +163,8 @@ FTC-Sim runs a school team’s FIRST Tech Challenge control code against simulat
 ### Repeat a benchmark
 
 ManiSkill offers simulated manipulation environments, LIBERO groups language-conditioned tasks into suites, and RoboCasa builds kitchen tasks on robosuite. Save the task version, starting states and success condition before comparing two policies <Cite id="maniskill3-2024" /> <Cite id="libero-2023" /> <Cite id="robocasa-2024" />. [ManiSkill](https://github.com/haosulab/ManiSkill) · [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) · [RoboCasa](https://github.com/robocasa/robocasa) · [robosuite](https://github.com/ARISE-Initiative/robosuite)
+
+LeWorldModel publishes training and planning code and a trained predictor for each of four simulated tasks. Each model card lists the MIT license and provides the configuration and `weights.pt`. Start with the checkpoint for the task you want to repeat <Cite id="leworldmodel-2026" />. [MIT-licensed code](https://github.com/lucas-maes/le-wm/tree/8edfeb336732b5f3ce7b8b210d0ba370a09e2cac) · [PushT](https://huggingface.co/quentinll/lewm-pusht/tree/22b330c28c27ead4bfd1888615af1340e3fe9052) · [Cube](https://huggingface.co/quentinll/lewm-cube/tree/b0747c5002e86d2ce8f3cd8178004b97524c587d) · [Two rooms](https://huggingface.co/quentinll/lewm-tworooms/tree/77adaae0bc31deab21c93740d1f8bb947cd0bdec) · [Reacher](https://huggingface.co/quentinll/lewm-reacher/tree/62adae4b71dc474ddf8f794c476ebfe737a743ca) · [What changed when friction shifted?](/world-models/model-based-robot-learning/#what-happens-when-friction-changes-mid-push)
 
 OpenCaP publishes its benchmark code and the outcome of each simulated attempt. To reproduce the cube-stacking comparison, hold the model and starting scene fixed and change which sensor and motion functions the program can use <Cite id="opencap-audit-2026" />. [MIT-licensed code](https://github.com/forall-labs/OpenCaP/tree/5f04f3cde2487314f1110c4192a21b0b05e08d2f) · [Episode records](https://huggingface.co/datasets/savoji/OpenCaP/tree/488abbc1f6fcc0fbcc8582a39ea95c80462ca3dc/data/episodes) · [Read the three scores](/manipulation/hierarchical/#what-information-did-the-program-get)
 
