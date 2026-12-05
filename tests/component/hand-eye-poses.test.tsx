@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { CitationRecordsProvider } from '@/components/article/citation-records';
 import { HandEyePoses } from '@/components/interactive/hand-eye-poses';
+import { CHART_DESCRIPTIONS } from '@/lib/chart-descriptions';
 import { formatViolation, inspectFigureDocument } from '@/lib/figure-system-check';
 import { mainViewSymbolHits } from '@/lib/figure-main-view';
 import { widgetCitationRecords } from '@/lib/widget-citations';
@@ -83,9 +84,9 @@ describe('HandEyePoses', () => {
     const hrefs = Array.from(screen.getByTestId('hand-eye-source').querySelectorAll('a')).map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual(records.map((r) => r.url));
     const stage = screen.getByRole('img', { name: /checkerboard on the bench/ });
-    expect(document.getElementById(stage.getAttribute('aria-describedby') ?? '')).toHaveTextContent(
-      'Check the fitted mount against an independent target',
-    );
+    const registered = CHART_DESCRIPTIONS.find((entry) => entry.component === 'HandEyePoses');
+    expect(registered).toBeDefined();
+    expect(document.getElementById(stage.getAttribute('aria-describedby') ?? '')?.textContent).toBe(registered?.text);
   });
 });
 
