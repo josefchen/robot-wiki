@@ -1,16 +1,7 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 const guide = '/classical/active-perception-in-clutter/';
 const optics = '/classical/perception/';
-
-async function openNewsLink(page: Page, name: string) {
-  await page.goto('/now/');
-  const link = page.getByRole('link', { name, exact: true });
-  if (!(await link.isVisible())) {
-    await link.locator('xpath=ancestor::details[1]').locator('summary').first().press('Enter');
-  }
-  await link.press('Enter');
-}
 
 for (const scripts of [true, false]) {
   test.describe(scripts ? 'Scripted reading' : 'Static reading', () => {
@@ -18,7 +9,11 @@ for (const scripts of [true, false]) {
 
     test('the news leads to the two methods with identical finish counts', async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
-      await openNewsLink(page, 'Compare what moved around the gripper');
+      await page.goto('/now/#what-changed');
+      const row = page.locator('[data-now-row="post-grasp-retrieval"]');
+      const archive = page.locator('#what-changed details:not([open])').filter({ has: row });
+      if (await archive.count()) await archive.locator(':scope > summary').press('Enter');
+      await row.getByRole('link', { name: 'Compare what moved around the gripper', exact: true }).press('Enter');
       await expect(page).toHaveURL(/active-perception-in-clutter\/#which-way-out-moves-the-pile-less$/);
       const table = page.getByRole('table').filter({ has: page.getByRole('columnheader', { name: 'Neighbour movement' }) });
       await expect(table.getByRole('row').nth(2)).toHaveText(/10\/10.*17\.50 cm/);
