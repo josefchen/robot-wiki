@@ -324,7 +324,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
   '/classical/testing-robot-navigation/': {
     title: 'Testing Robot Navigation',
     headTerm: 'robot navigation',
-    description: 'Test robot navigation by where a robot stops and how far it travels. Score two routes, then check the simulator results behind LightNav and Frontier-as-Token.',
+    description: 'Test robot navigation by where a robot stops and how far it travels. Score two routes and check the evidence behind LightNav and Frontier-as-Token.',
     queries: ['testing robot navigation', 'navigation success weighted by path length', 'ObjectNav stopping rule'],
   },
   '/classical/lighting-and-robot-vision/': {
