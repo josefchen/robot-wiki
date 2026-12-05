@@ -46,7 +46,7 @@ const DESCRIPTION = roundsFigureDescription(FACTS);
  * and US dollars up on a log scale, solid for closed rounds and hollow for
  * the rest, the largest labeled where a label fits cleanly. The list beside
  * it totals the closed rounds by market-map segment; choosing a segment
- * marks its dots in the accent. Every number is computed in
+ * draws its rounds as diamonds. Every number is computed in
  * lib/rounds-figure.ts from data/rounds.ts. Nothing animates.
  */
 export function RoundsFigure({ className }: { className?: string }) {
@@ -118,18 +118,28 @@ export function RoundsFigure({ className }: { className?: string }) {
                   {dots.map(({ round, cx: x, cy: y }) => {
                     const on = round.segment === segment;
                     const colour = on ? accent : ink;
-                    return (
+                    const mark = {
+                      'data-round': round.key,
+                      'data-hollow': round.hollow ? '' : undefined,
+                      fill: round.hollow ? MOTION_STAGE.background : colour,
+                      stroke: round.hollow ? colour : undefined,
+                      strokeWidth: round.hollow ? RING_STROKE : undefined,
+                    };
+                    return on ? (
+                      <polygon
+                        key={round.key}
+                        {...mark}
+                        data-chosen=""
+                        points={`${x},${y - DOT_R} ${x + DOT_R},${y} ${x},${y + DOT_R} ${x - DOT_R},${y}`}
+                        strokeLinejoin="round"
+                      />
+                    ) : (
                       <circle
                         key={round.key}
-                        data-round={round.key}
-                        data-hollow={round.hollow ? '' : undefined}
-                        data-chosen={on ? '' : undefined}
+                        {...mark}
                         cx={x}
                         cy={y}
                         r={DOT_R}
-                        fill={round.hollow ? MOTION_STAGE.background : colour}
-                        stroke={round.hollow ? colour : undefined}
-                        strokeWidth={round.hollow ? RING_STROKE : undefined}
                       />
                     );
                   })}
@@ -157,7 +167,7 @@ export function RoundsFigure({ className }: { className?: string }) {
             </div>
             <div className="max-sm:px-3">
               <div id={listLabelId} className="font-sans text-[12px] leading-normal text-text-dim">
-                {hydrated ? 'Raised by segment. Choose one to mark its dots.' : 'Amount raised by segment'}
+                Diamonds show {chosen.label.toLowerCase()}.{hydrated ? ' Choose a segment.' : ''}
               </div>
               <ul aria-labelledby={listLabelId} className="mt-2 border-t border-border">
                 {TOTALS.map((total) => {

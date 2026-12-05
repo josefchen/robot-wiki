@@ -261,7 +261,7 @@ export function roundsFigureHeadline(): string {
 export function roundsFigureCaption(facts: RoundsFigureFacts = roundsFigureFacts()): string {
   return (
     `Of ${facts.inWindow} rounds, ${facts.drawn} have a numeric amount of ${formatUsd(FLOOR_USD)} or more. ` +
-    'Solid dots mark closed rounds. Hollow dots mark other statuses.'
+    'Solid marks show closed rounds. Hollow marks show other statuses.'
   );
 }
 
@@ -356,9 +356,9 @@ export function methodParagraphs(
   return [
     `The table covers ${facts.inWindow} rounds from ${formatLongDate(facts.start)} to ${formatLongDate(facts.asOf)}. ` +
       `The chart places ${facts.drawn} of them by date across and US dollar amount up a log scale. ` +
-      `Solid dots represent closed rounds. The table counts ${facts.closed} closes, ` +
+      `Solid marks represent closed rounds. The table counts ${facts.closed} closes, ` +
       `${facts.reported} of them documented by a press or newsletter report. ` +
-      `Hollow dots represent other statuses. The table records ${listText(hollow)}.`,
+      `Hollow marks represent other statuses. The table records ${listText(hollow)}.`,
     `The chart omits ${count(facts.undisclosed, 'round', 'rounds')} without a numeric amount and ` +
       `${count(floorNames.length, 'round', 'rounds')} under the ${formatUsd(FLOOR_USD)} floor` +
       `${floorNames.length > 0 ? ` (${listText(floorNames)})` : ''}. They stay in the tables, and the closed ones in the totals.`,
