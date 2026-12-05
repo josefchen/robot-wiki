@@ -116,7 +116,7 @@ A physical robot waiting for its next move needs the time for a complete plannin
 
 Which compute budget matters depends on what the robot needs. Isaac Gym trained policies 100 to 1,000 times faster than the CPU pipelines it compared by stepping many environments in parallel <Cite id="isaac-gym-2021" />. LeWorldModel reports up to 48 times faster planning against the model baselines in its own experiments <Cite id="leworldmodel-2026" />. Training throughput and time to choose one move answer different questions.
 
-The Llama 3 memory estimate below counts the space needed for its weights. A video generator also needs working memory for the clip it is producing. The Cosmos column gives measured GPU memory for specific Predict1 and Predict2 configurations <Cite id="llama-3-2024" /> <Cite id="cosmos-predict-2025" /> <Cite id="cosmos-predict2-perf-2025" />.
+The Llama 3 memory estimate counts the space needed for its weights. A video generator also needs working memory for the clip it is producing <Cite id="llama-3-2024" /> <Cite id="cosmos-predict-2025" />. To see how model size affects the wait, compare the two Cosmos Predict2 runs on the same GPU <Cite id="cosmos-predict2-perf-2025" />. [NVIDIA’s generation times by GPU and model](https://github.com/nvidia-cosmos/cosmos-predict2/blob/main/documentations/performance.md#inference-performance)
 
 <WorldModelCostTable className="my-6" />
 
