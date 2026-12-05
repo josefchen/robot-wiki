@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { INSTRUMENT_SECONDARY_CONTROL_CLASS, InstrumentFigure, PresetGroup, type Preset } from '@/components/ui/instrument';
 import { ChartDescription } from '@/components/ui/chart-description';
 import { AnatomyStage } from '@/components/iso/anatomy-stage';
@@ -58,14 +58,6 @@ export const swingRate = (drive: Drive) => (jointOf(drive).speedRpm * 6) / SLOW;
 
 const radians = (deg: number) => (deg * Math.PI) / 180;
 const DEFAULT = driveOf(DEFAULT_DRIVE);
-/** The rest pose the server and the first render draw. */
-const REST = {
-  cassette: cassetteSvg(DEFAULT, DEFAULT.ratio * radians(REST_DEG), radians(REST_DEG)),
-  lever: leverSvg(REST_DEG, jointOf(DEFAULT).weights),
-  tach: needleSvg('tach', tachAngle(0)),
-  push: needleSvg('push', pushAngle(jointOf(DEFAULT).heavier)),
-};
-
 function PartView({ part }: { part: Exclude<Part, { kind: 'slot' }> }): ReactNode {
   if (part.kind === 'solid') {
     return <Solid paths={part.paths} tone={part.tone} lit={part.lit} crease={part.crease} inner={part.inner ? <Line d={part.inner} tone="faint" /> : undefined} />;
@@ -88,6 +80,16 @@ export function GearRatioBench({ className }: { className?: string }) {
   const [loaded, setLoaded] = useState(true);
   const drive = driveOf(driveId);
   const joint = jointOf(drive);
+  // React owns each selected rest pose. Animation can move it between renders.
+  const rest = useMemo(() => {
+    const selected = jointOf(drive);
+    return {
+      cassette: { __html: cassetteSvg(drive, 0, 0) },
+      lever: { __html: leverSvg(REST_DEG, loaded ? selected.weights : 0) },
+      tach: { __html: needleSvg('tach', tachAngle(0)) },
+      push: { __html: needleSvg('push', pushAngle(selected.heavier)) },
+    };
+  }, [drive, loaded]);
 
   const host = useRef<HTMLDivElement>(null);
   const inView = useInView(host);
@@ -239,7 +241,7 @@ export function GearRatioBench({ className }: { className?: string }) {
                     data-testid={`gear-${part.slot}`}
                     data-drive={part.slot === 'cassette' ? driveId : undefined}
                     ref={(el) => void (refs.current[part.slot] = el)}
-                    dangerouslySetInnerHTML={{ __html: REST[part.slot] }}
+                    dangerouslySetInnerHTML={rest[part.slot]}
                   />
                 );
               })}

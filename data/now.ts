@@ -848,7 +848,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     date: '2026-12-03',
     area: 'models',
     what: 'LoopEngine used both finished and failed attempts to train robot arms again.',
-    means: 'A PiPER policy trained to nest dolls finished 4 of 20 attempts at unfamiliar placements before the update and 13 of 20 afterward',
+    means: 'The single-task PiPER policy gained nine successful nesting attempts when the researchers repeated a 20-trial test at new object positions',
     doesNotMean: 'A second model trained on four tasks still finished zero of the 20 nesting attempts at those placements',
     sourceUrl: 'https://arxiv.org/html/2612.06147v1#A4.T11',
     sourceTitle: 'LoopEngine, PiPER trials, table 11 (Jia and colleagues, 3 Dec 2026)',
