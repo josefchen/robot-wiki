@@ -144,7 +144,7 @@
     "minutes": 11
   },
   "data-hardware/data-bottleneck": {
-    "words": 2187,
+    "words": 2220,
     "minutes": 11
   },
   "data-hardware/datasets": {
@@ -256,7 +256,7 @@
     "minutes": 7
   },
   "frontier/safety-and-assurance": {
-    "words": 1980,
+    "words": 2030,
     "minutes": 10
   },
   "frontier/zero-shot-and-one-shot": {

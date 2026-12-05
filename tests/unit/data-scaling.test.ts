@@ -126,14 +126,15 @@ describe('formatters', () => {
     expect(formatHours(1_000_000)).toBe('1.0M h');
   });
 
-  it('formats durations, switching to months under one year', () => {
+  it('formats durations in years, months and days', () => {
     expect(formatDuration(1)).toBe('1.0 yr');
     expect(formatDuration(10)).toBe('10.0 yr');
     expect(formatDuration(100)).toBe('100 yr');
     expect(formatDuration(142.857)).toBe('143 yr');
     expect(formatDuration(14_285.7)).toBe('14,286 yr');
     expect(formatDuration(0.5)).toBe('6 mo');
-    expect(formatDuration(0.04)).toBe('1 mo');
+    expect(formatDuration(0.04)).toBe('15 d');
+    expect(formatDuration(0.02, 'long')).toBe('7 days');
   });
 
   it('formats token counts', () => {

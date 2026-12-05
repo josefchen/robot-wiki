@@ -352,7 +352,7 @@ export function CalibrationChain({ className }: { className?: string }) {
           <div className="@container mx-auto" style={{ maxWidth: MAX_DRAWING_PX }}>
           <PlotStage
             viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-            aria-label="Side view of a robot arm with a camera on its wrist looking down at a box on a table. Arrows join five frames: robot base to wrist, wrist to camera, camera to box, and wrist to hand."
+            aria-label="Coordinate frames of a robot arm with a camera on its wrist looking at a box."
             aria-describedby={descriptionId}
             data-testid="calibration-chain-stage"
           >

@@ -218,7 +218,7 @@ export function TeacherStudent({
           data-testid="contour-gauge"
           data-missing={missing}
         >
-          <IsoFigure width={WIDTH} height={HEIGHT} fit={PHONE_FIT} label="Contour gauge comparing terrain and estimated height" description={label} describedBy={descriptionId}>
+          <IsoFigure width={WIDTH} height={HEIGHT} fit={PHONE_FIT} label="Contour gauge showing terrain height estimates from the robot’s leg sensors" description={label} describedBy={descriptionId}>
             <g ref={anchor}>
               {PARTS.map((part, index) => {
                 if (part.kind !== 'slot') return <PartView key={index} part={part} />;

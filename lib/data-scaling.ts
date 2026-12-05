@@ -142,7 +142,7 @@ export const LLM_POINTS: DataScalePoint[] = [
     id: 'llama3',
     label: 'Llama 3',
     magnitude: 1.5e13,
-    value: '15T tokens',
+    value: 'over 15T tokens',
     kind: 'llm',
     estimated: false,
     cite: 'llama-3-2024',
@@ -226,11 +226,18 @@ export function formatTokens(tokens: number): string {
   return `${Math.round(tokens)}`;
 }
 
-/** "6 mo" under a year, "1.0 yr" to "99.9 yr", then "100 yr", "14,286 yr". */
-export function formatDuration(years: number): string {
-  if (years >= 100) return `${Math.round(years).toLocaleString('en-US')} yr`;
-  if (years >= 1) return `${years.toFixed(1)} yr`;
-  return `${Math.max(1, Math.round(years * 12))} mo`;
+/** The supported farm settings span days to thousands of years. */
+export function formatDuration(years: number, style: 'short' | 'long' = 'short'): string {
+  if (years >= 1) {
+    const value = years >= 100 ? Math.round(years).toLocaleString('en-US') : years.toFixed(1);
+    const unit = style === 'short' ? 'yr' : value === '1.0' ? 'year' : 'years';
+    return `${value} ${unit}`;
+  }
+  const inDays = years < 1 / 12;
+  const value = Math.round(years * (inDays ? 365 : 12));
+  if (style === 'short') return `${value} ${inDays ? 'd' : 'mo'}`;
+  const unit = inDays ? 'day' : 'month';
+  return `${value} ${unit}${value === 1 ? '' : 's'}`;
 }
 
 /** "1", "10", "500". */

@@ -19,13 +19,10 @@ import {
   AI_ACT_ID,
   HUMANOID_DRAFT_ID,
   MACHINERY_RULE_ID,
-  OMNIBUS_ID,
-  SERVICE_ROBOT_ID,
-  STANDALONE_AI_ID,
   SAFETY_RULES,
+  SAFETY_RULES_DESCRIPTION,
   SAFETY_RULE_SOURCES,
   fractionalYear,
-  ruleOf,
 } from '@/lib/safety-rules-timeline';
 
 /**
@@ -33,7 +30,7 @@ import {
  * 2025 industrial standards to the EU laws that apply in 2027 and 2028.
  * Each row names a rule and places one dot at its date. The EU Machinery
  * Regulation, which covers machine-learning safety parts, takes the
- * accent; the humanoid draft's dot trails a dashed line because
+ * accent; the balancing-robot draft's dot trails a dashed line because
  * its next stage has no date. Only the two EU dates are printed on the
  * stage; the table dates every row. The chart is static: no controls, no
  * state, no motion.
@@ -58,18 +55,7 @@ const DATE_READOUTS: Record<string, 'start' | 'end'> = {
   [AI_ACT_ID]: 'end',
 };
 
-const ISO = ruleOf('iso-10218');
-const US = ruleOf('r15-06');
-const DRAFT = ruleOf(HUMANOID_DRAFT_ID);
-const MACHINERY = ruleOf(MACHINERY_RULE_ID);
-const AI_ACT = ruleOf(AI_ACT_ID);
-const OMNIBUS = ruleOf(OMNIBUS_ID);
-const SERVICE = ruleOf(SERVICE_ROBOT_ID);
-const STANDALONE = ruleOf(STANDALONE_AI_ID);
-
-const CAPTION =
-  'Industrial standards renewed in 2025; the humanoid draft has no next date; EU rules for learned safety parts start in 2027.';
-const DESCRIPTION = `Eight robot safety rules by date: ISO 10218 parts 1 and 2 were published on ${ISO.dateText}; the US adoption, ANSI/A3 R15.06-2025, was published with all three parts on ${US.dateText}; the humanoid committee draft ISO/CD 25785-1 closed its comment period on ${DRAFT.dateText}, with no date yet for its next stage; the EU's Digital Omnibus on AI entered into force on ${OMNIBUS.dateText}; the second edition of ISO 13482, for service robots, passed its final-draft ballot on ${SERVICE.dateText}; the EU Machinery Regulation, which lists machine-learning safety components, applies from ${MACHINERY.dateText}; the AI Act's rules for stand-alone high-risk AI apply from ${STANDALONE.dateText}; and its rules for high-risk AI in regulated products apply from ${AI_ACT.dateText}, the date by which the machinery delegated acts must apply.`;
+const CAPTION = 'The EU machinery rules start in January 2027. ISO has yet to date the next stage of its draft for balancing mobile robots.';
 
 export function SafetyRulesTimeline({ className }: { className?: string }) {
   const descriptionId = `${useId()}-description`;
@@ -85,15 +71,15 @@ export function SafetyRulesTimeline({ className }: { className?: string }) {
         <FigureStage footer={<StageStatus>ISO is the international standards organization. ANSI: American National Standards Institute. A3: Association for Advancing Automation. CD: committee draft.</StageStatus>}>
           <dl data-testid="safety-main-comparison" className="grid gap-4 pb-3 font-sans leading-snug text-text">
             <div data-testid="safety-summary-industrial" className="grid gap-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-x-4">
-              <dt className="font-mono text-2xl font-medium">2025</dt>
+              <dt className="tabular-nums text-2xl font-medium">2025</dt>
               <dd className="text-lg">Industrial robot safety standards renewed</dd>
             </div>
             <div data-testid="safety-summary-humanoid" className="grid gap-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-x-4">
               <dt className="text-2xl font-medium">No next date</dt>
-              <dd className="text-lg">Humanoid safety standard remains a draft</dd>
+              <dd className="text-lg">The standard for balancing industrial mobile robots is still a draft</dd>
             </div>
             <div data-testid="safety-summary-learning" className="grid gap-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-x-4">
-              <dt className="font-mono text-2xl font-medium">January 2027</dt>
+              <dt className="tabular-nums text-2xl font-medium">January 2027</dt>
               <dd className="text-lg">
                 EU law covers safety components that learn from data
                 <p className="mt-2 text-sm">These are software or hardware designed to protect people, with behavior that can evolve.</p>
@@ -196,7 +182,7 @@ export function SafetyRulesTimeline({ className }: { className?: string }) {
             id={descriptionId}
             form="table"
             summary="Every rule and its date"
-            description={DESCRIPTION}
+            description={SAFETY_RULES_DESCRIPTION}
             rowHeader="rule"
             columns={[{ header: 'what happened' }, { header: 'date' }]}
             rows={SAFETY_RULES.map((rule) => ({ label: rule.row, values: [rule.event, rule.dateText] }))}

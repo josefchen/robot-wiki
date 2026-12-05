@@ -8,6 +8,8 @@ import { JSDOM } from 'jsdom';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import { CITATIONS } from '../data/citations.ts';
+import { CHART_DESCRIPTIONS } from '../lib/chart-descriptions.ts';
+import { validateRenderedChartDescriptionRoutes } from '../lib/chart-description-rules.ts';
 import { DOMAINS } from '../data/domains.ts';
 import { GLOSSARY } from '../data/glossary.ts';
 import { figureKind, IMAGES } from '../data/images.ts';
@@ -187,8 +189,19 @@ function collectRenderedFigures() {
       dom.window.close();
     }
   }
-  for (const row of copy.values()) blocks.push({ at: row.routes[0] + ' (figure ' + row.id + ', ' + row.part + ')', text: row.text });
-  return { status: 'checked', routes, placements, distinctFigures: ids.size, passages: [...copy.values()] };
+  const descriptionsByRoute = new Map(routes.map(route => [route, new Set()]));
+  for (const row of copy.values()) {
+    blocks.push({ at: row.routes[0] + ' (figure ' + row.id + ', ' + row.part + ')', text: row.text });
+    if (row.part === 'text alternative') {
+      for (const route of row.routes) descriptionsByRoute.get(route).add(row.text);
+    }
+  }
+  const registry = {
+    mounted: CHART_DESCRIPTIONS.filter(entry => !entry.unmounted).length,
+    unmounted: CHART_DESCRIPTIONS.filter(entry => entry.unmounted).length,
+    differences: validateRenderedChartDescriptionRoutes(CHART_DESCRIPTIONS, descriptionsByRoute),
+  };
+  return { status: 'checked', routes, placements, distinctFigures: ids.size, passages: [...copy.values()], registry };
 }
 const renderedFigures = collectRenderedFigures();
 
@@ -364,6 +377,7 @@ if (values['out-dir']) {
   console.log(path);
   console.log(report.coverage, 'Reference lists:', sourceLists.length, 'Repeated sentences:', repeats.length);
   if (renderedFigures.status === 'checked') {
+    for (const problem of renderedFigures.registry.differences) console.log('Chart description:', problem.component, problem.message);
     console.log('Exported figures:', renderedFigures.placements, 'placements,', renderedFigures.passages.length, 'distinct texts');
   } else console.log('Exported figure text:', renderedFigures.status);
   for (const result of report.liveChecks) console.log(basename(result.article), result.unit ?? result.detail, result.status);
@@ -387,6 +401,7 @@ if (values['out-dir']) {
 } else {
   process.stdout.write(output);
 }
+if (renderedFigures.registry?.differences.length) process.exitCode = 1;
 if (report.proseLint.status !== 'passed' || report.liveChecks.some(result => result.status !== 'matched')) process.exitCode = 1;
 const papers = report.sourceUpdates?.papers;
 if (papers && (papers.status !== 'checked' || papers.entries.some(e => e.citedOn.length && e.currentStatus === 'withdrawn'))) process.exitCode = 1;

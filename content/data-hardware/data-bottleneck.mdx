@@ -5,7 +5,7 @@ domain: data-hardware
 slug: data-bottleneck
 order: 1
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-05"
 citations:
   - gpt3-2020
   - llama-3-2024
@@ -82,12 +82,14 @@ Robot demonstrations take time on a physical machine. Some labs supplement them 
 
 <span id="two-data-universes-nine-orders-of-magnitude-apart" />
 
-Language-model text already exists: Qwen3 was trained on 36 trillion tokens <Cite id="qwen3-2025" />, and the open FineWeb corpus holds 15 trillion tokens built from 96 snapshots of the web <Cite id="fineweb-2024" />. Robot data must be made by a [paid](/data-hardware/data-market/) <Term id="teleoperation">teleoperation</Term> operator driving the robot. This difference has been dubbed the 100,000-year data gap by Ken Goldberg of UC Berkeley <Cite id="goldberg-data-gap-2025" />.
+A text corpus can start with existing web pages. FineWeb drew 15 trillion tokens from 96 web snapshots <Cite id="fineweb-2024" />. Qwen3 trained on 36 trillion tokens <Cite id="qwen3-2025" />.
+
+Getting a record of a physical action takes time on a robot. A [paid operator](/data-hardware/data-market/) can guide it by <Term id="teleoperation">teleoperation</Term>. A robot can also run its own experiments. Levine and colleagues used up to 14 robots to make more than 800,000 grasp attempts <Cite id="levine-hand-eye-2018" />. Ken Goldberg calls the difference in collection time between robot actions and web text the “100,000-year data gap” <Cite id="goldberg-data-gap-2025" />.
 
 The DROID dataset took fifty data collectors, 18 robots, 13 institutions and 12 months to collect 350 hours <Cite id="droid-2024" />.
 
 <PredictThenReveal
-  prompt="In an authored hypothetical, each collection rig yields 7 productive hours a year. With 10 rigs, roughly how long until they reach a target of 10,000 hours?"
+  prompt="Suppose each rig records 7 hours a year. How long would 10 rigs take to collect 10,000 hours?"
   options={[
     {
       value: 'few-decades',
@@ -97,12 +99,12 @@ The DROID dataset took fifty data collectors, 18 robots, 13 institutions and 12 
     {
       value: 'few-years',
       label: 'A few years',
-      why: 'Only at a higher rate: the full-time farm, 1,000 hours per rig-year, gets there in one year.'
+      why: 'At 1,000 hours per rig per year, ten rigs would reach the goal in one year.'
     },
     {
       value: 'century-plus',
       label: 'Well over a century',
-      why: '10,000 hours at 70 hours a year is about 143 years. Rate and target are authored inputs, not DROID measurements.',
+      why: 'Ten rigs record 70 hours a year. Dividing 10,000 by 70 gives about 143 years at this assumed rate.',
       anchorHref: '#two-data-universes-nine-orders-of-magnitude-apart',
       anchorLabel: 'the hours axis',
     }
@@ -114,7 +116,7 @@ The DROID dataset took fifty data collectors, 18 robots, 13 institutions and 12 
   <DataScaleChart defaultRigs={10} defaultRate="droid-measured" className="mt-3" />
 </PredictThenReveal>
 
-The number of trajectories is a misleading metric: despite having 1,001,552 trajectories, AgiBot World contains 2,976 hours of data, as the average trajectory length is around 11 seconds <Cite id="agibot-world-2025" />. The largest datasets for robot learning are still small:
+AgiBot World contains 1,001,552 trajectories. They average about 11 seconds each, giving 2,976 recorded hours <Cite id="agibot-world-2025" />. Other teams report how many hours went into training an individual model.
 
 | Model | Robot data | Source |
 | --- | --- | --- |
@@ -122,22 +124,15 @@ The number of trajectories is a misleading metric: despite having 1,001,552 traj
 | π0 | 10,000 hours, plus public sets such as Bridge | <Cite id="pi0-2024" /> <Cite id="bridgedata-v2-2023" /> |
 | Meituan MR0 (November 2026) | 15,060 curated hours from 12 robot types | <Cite id="meituan-mr0-2026" /> |
 
-Also: <Term id="open-x-embodiment">Open X-Embodiment</Term> <Cite id="open-x-embodiment-2023" />, robot-collected grasps <Cite id="levine-hand-eye-2018" />, GPT-3 <Cite id="gpt3-2020" />, Llama 3 <Cite id="llama-3-2024" />.
+The chart leaves <Term id="open-x-embodiment">Open X-Embodiment</Term> off the hours axis because its paper gives no total duration <Cite id="open-x-embodiment-2023" />. The text axis uses 300 billion training tokens for GPT-3 <Cite id="gpt3-2020" /> and over 15 trillion for Llama 3 <Cite id="llama-3-2024" />.
 
 <Image id="droid-in-the-wild-scenes-2024" />
-
-<div className="my-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-  <Stat label="language" value="15T" note="tokens, Llama 3 pretraining" accent />
-  <Stat label="robots" value="350" note="interaction hours, DROID dataset" />
-  <Stat label="scaling law" value="32x50" note="environments x demos each, Lin et al." />
-  <Stat label="human video" value="402,730" note="hours, GR00T 2 pretraining" />
-</div>
 
 ## Scaling laws favor variety over repetition
 
 A <Term id="scaling-law">scaling law</Term> describes the predictable relationship between a model's performance and the amount of data it is trained on, its size, or the compute. Language models follow power laws in each <Cite id="kaplan-scaling-laws-2020" />, and a meta-analysis of 327 robotics papers found them in robotics too <Cite id="sartor-robotics-scaling-2024" />.
 
-In <Term id="imitation-learning">imitation learning</Term>, where robots learn by mimicking demonstrations, adding more environments improves success on new objects, while demonstrations per environment stop helping past about 50. In Lin and colleagues' study, 32 environments with 50 demonstrations each, collected by four operators in one afternoon, led to about 90% success on unseen objects <Cite id="lin-data-scaling-laws-2024" />.
+Lin and colleagues tested how to spend a fixed collection budget for <Term id="imitation-learning">imitation learning</Term>. Four operators gathered demonstrations for towel folding and charger unplugging in one afternoon. For each task they recorded 50 demonstrations in each of 32 pairs of settings and objects. In eight new environments, the robot folded towels on 87.5% of attempts and unplugged chargers on 90%. [Behavior Cloning](/manipulation/bc-foundations/) explains what happened when the researchers traded settings for repetitions <Cite id="lin-data-scaling-laws-2024" />.
 
 <Image id="umi-test-environments-2024" />
 

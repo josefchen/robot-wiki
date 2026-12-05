@@ -2,7 +2,7 @@
 
 ## 5 December 2026
 
-The latest pass compares three ten-hour dataset orders, corrects two supplier terms, and shows the robot-by-robot spread behind Zero-Tracker’s zero-shot average. The open-project guide adds FTC-Sim and ManipISA. Behavior Cloning and Autonomous Vehicles now distinguish a recovery label from a recovery trajectory. The Monday review reads exported figure copy and checks current price terms. [Sources, whole-edition findings and screenshots](reviews/2026-12-05-comparable-evidence.md)
+The latest pass compares three ten-hour dataset orders, corrects two supplier terms, and shows the robot-by-robot spread behind Zero-Tracker’s zero-shot average. The open-project guide adds FTC-Sim and ManipISA. Behavior Cloning and Autonomous Vehicles now distinguish a recovery label from a recovery trajectory. The Monday review reads exported figure copy and checks current price terms. A second pass corrected the collection calculator’s seven-day result at 500 rigs and the scope of the balancing-robot draft. It also reconciled ten stale chart descriptions with the words readers actually get. [Sources, whole-edition findings and screenshots](reviews/2026-12-05-comparable-evidence.md)
 
 The open-project guide now includes Asimov 1, OpenCaP and Molmo 3. A recount of 7,560 released episodes shows which generated programs could stack cubes from sensors. The Foundation Models lesson corrects Skild’s one-shot score and asks which test would isolate the value of pretraining. The comparison of computing costs has a phone reading path for each measurement. [Experiments, releases and corpus review](reviews/2026-12-05-what-transferred.md)
 

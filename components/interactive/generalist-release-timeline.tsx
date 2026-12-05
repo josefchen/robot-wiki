@@ -391,7 +391,7 @@ export function GeneralistReleaseTimeline({
           </div>
           <PlotStage
             viewBox={`0 0 ${WIDTH} ${height}`}
-            aria-label={`Policies by source month. Filled marks have a downloadable checkpoint, slashed marks have restricted or planned access, and hollow marks have unverified access. Showing ${visible.length} of ${total} records.`}
+            aria-label={`Robot policies by source month and checkpoint access, ${visible.length} of ${total} shown.`}
             aria-describedby={descriptionId}
           >
             {AXIS_TICKS.map((tick) => {

@@ -5,12 +5,10 @@
  * authored takeaway text at the chart's DEFAULT configuration, the source
  * file, and the plotted quantity names. scripts/check-chart-descriptions.ts
  * sweeps the component tree against this registry (wiring + rules), and
- * tests/e2e/chart-description-registry.spec.ts loads every entry's route
- * from the static export and asserts the registry text equals the rendered
- * default-state description innerText, so a stale entry here fails a gate
- * naming the component instead of drifting silently.
+ * scripts/review-corpus.mjs compares each published default with the text
+ * on its owning route in the production export.
  *
- * RESIDUAL LIMIT, stated plainly. The e2e backstop pins the DEFAULT state
+ * RESIDUAL LIMIT, stated plainly. The export check pins the DEFAULT state
  * only. Per-state falsehoods (a clause that is true at the default and a
  * lie after one slider move, the class that produced the three published
  * false claims) are NOT caught by comparing registry text to the DOM:
@@ -27,6 +25,7 @@
  * route that owns its default render.
  */
 import { MODEL_BASED_LOOP_DESCRIPTION, EVALUATION_LADDER_DESCRIPTION, WORLD_MODEL_OUTPUT_DESCRIPTION } from './world-model-figures.ts';
+import { SAFETY_RULES_DESCRIPTION } from './safety-rules-timeline.ts';
 import { DATA_PRICE_LADDER_DESCRIPTION } from './data-price-ladder.ts';
 import type { ChartDescriptionEntry } from './chart-description-rules.ts';
 import { trajectoryDescription } from './now-page.ts';
@@ -94,7 +93,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/data-scale-chart.tsx',
     route: '/data-hardware/data-bottleneck/',
     quantityNames: ['hours', 'tokens'],
-    text: 'Demonstration hours span 350 h (DROID) to 402,730 h (GR00T 2) across 7 robot and human-video collections, and companies report unreleased totals of 100,000+ h (Xiaomi), 270,000+ h (GEN-0) and 500,000+ h (GEN-1), while pretraining tokens span 300B (GPT-3) to 15T (Llama 3), on separate rulers with no honest hour-to-token exchange rate between them; your 10-rig farm at the low-rate hypothetical rate projects 70 h per year, reaching the authored 10,000-hour target in 143 yr and the authored 1,000,000-hour target in 14,286 yr. No OXE hour estimate is supplied or plotted here.',
+    text: 'The 7 collections range from 350 hours of DROID robot demonstrations to 402,730 hours of human video for GR00T 2. Xiaomi reports over 100,000 hours. Generalist reports over 270,000 hours for GEN-0 and over 500,000 for GEN-1. Both companies keep these collections private. A separate scale counts training tokens, from 300 billion for GPT-3 to over 15 trillion for Llama 3. Assume each rig records 7 hours per year. At that rate, 10 rigs collect 70 hours per year. The 10,000-hour goal takes 143 years. Open X-Embodiment reports no total in hours.',
   },
   {
     component: 'GaitDiagram',
@@ -159,7 +158,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/latency-comparison.tsx',
     route: '/manipulation/action-chunking/',
     quantityNames: ['action', 'mode'],
-    text: 'Across the 24-tick hand-off at 200 ms of delay the real-time chunking action stays on the committed go-left mode at 0.80 while the ensembled action leaves both valid modes, ends at 0.16 and runs into the post; the post between the two plan grooves is drawn for illustration, and the grooves are the modelled modes rather than measured actions.',
+    text: "Across the 24-tick hand-off at 200 ms of delay the real-time chunking action stays on the committed go-left mode at 0.80 while the ensembled action leaves both valid modes, ends at 0.16 and runs into the post; the post between the two plan grooves is drawn for illustration, and the grooves are the modeled modes rather than measured actions.",
   },
   {
     component: 'AdvantageScrubber',
@@ -173,7 +172,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/mpc-vs-rl.tsx',
     route: '/rl-sim2real/reward-design-mpc/',
     quantityNames: ['deviation', 'step'],
-    text: 'The robot that plans ahead runs MPC and the robot that learned by practice runs an RL policy: after a low-friction patch at step 4 the MPC base-height deviation peaks at 24.00 cm and ends at 24.00 cm while the RL policy peaks at 5.50 cm and ends at 0.07 cm; MPC compute per step re-solves iLQR against the current state at every control step, the RL policy is one network forward pass, weights fixed at training, and both traces are an illustrative teaching model rather than measured hardware data.',
+    text: 'These traces come from a teaching model. The selected surprise is “Slippery patch”. It begins at step 4. With model predictive control, the height deviation peaks at 24.00 cm and ends at 24.00 cm. With the learned policy, it peaks at 5.50 cm and ends at 0.07 cm. The first controller recalculates its plan at each step. The learned policy runs its trained network once per step.',
   },
   {
     component: 'FrictionTransfer',
@@ -194,7 +193,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/latent-imagination.tsx',
     route: '/world-models/latent-dynamics/',
     quantityNames: ['track', 'route'],
-    text: 'In this toy, the head of the track the robot imagines 15 steps ahead, at 2.0% off per step, is 0.301 units of toy deviation off the real route; each imagined section is bolted to the last imagined one, so the gap grows with every step of the 50-step range.',
+    text: "In this toy, the head of the track the robot imagines 15 steps ahead, at 2.0% off per step, is 0.301 units of toy deviation off the real route. Each new section starts from the previous imagined endpoint.",
   },
   {
     component: 'PendulumController',
@@ -349,7 +348,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/safety-rules-timeline.tsx',
     route: '/frontier/safety-and-assurance/',
     quantityNames: ['published', 'applies'],
-    text: "Eight robot safety rules by date: ISO 10218 parts 1 and 2 were published on 5 February 2025; the US adoption, ANSI/A3 R15.06-2025, was published with all three parts on 29 October 2025; the humanoid committee draft ISO/CD 25785-1 closed its comment period on 8 July 2026, with no date yet for its next stage; the EU's Digital Omnibus on AI entered into force on 27 July 2026; the second edition of ISO 13482, for service robots, passed its final-draft ballot on 11 November 2026; the EU Machinery Regulation, which lists machine-learning safety components, applies from 20 January 2027; the AI Act's rules for stand-alone high-risk AI apply from 2 December 2027; and its rules for high-risk AI in regulated products apply from 2 August 2028, the date by which the machinery delegated acts must apply.",
+    text: SAFETY_RULES_DESCRIPTION,
   },
   {
     component: 'HelixZeroShotSuccess',
@@ -363,7 +362,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/av-safety-miles.tsx',
     route: '/adjacent/autonomous-vehicles/',
     quantityNames: ['miles', 'deaths'],
-    text: "Miles a driverless fleet must drive with no failure to show, with 95% confidence, that its failure rate is no higher than human drivers', from Kalra and Paddock's RAND study: 275 million miles against 1.09 deaths per 100 million miles, 3.9 million against 77 reported injuries and 1.6 million against 190 reported crashes. The deaths test would take a fleet of 100 cars driving around the clock about 12.5 years. These are lower bounds that assume perfect driving.",
+    text: "Miles a driverless fleet must drive with no failure to show, with 95% confidence, that its failure rate is no higher than the 2013 US human-driver rate, from Kalra and Paddock's RAND study: 275 million miles against 1.09 deaths per 100 million miles, 3.9 million against 77 reported injuries and 1.6 million against 190 reported crashes. The deaths test would take a fleet of 100 cars driving around the clock about 12.5 years. These are lower bounds that assume perfect driving.",
   },
   {
     component: 'SpaceLatencyLadder',
@@ -453,8 +452,8 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'ScannedTwinCheck',
     file: 'components/interactive/scanned-twin-check.tsx',
     route: '/rl-sim2real/sim2real-transfer/',
-    quantityNames: ['correlation'],
-    text: 'In a 3D-scanned lab, success in simulation correlated with success on the real robot at 0.18, because agents exploited its collision dynamics, against 0.844 after the simulation parameters were tuned; a correlation of 1 would mean simulation predicts the real result exactly.',
+    quantityNames: ['success', 'correlations'],
+    text: "Across nine navigation policies, success in simulation correlated with success on the real robot at 0.18, against 0.844 after tuning. Both measured correlations fall on the positive half of the scale. At 1, the scores lie on a rising straight line and may still differ in absolute value.",
   },  {
     component: 'CubeTrials',
     file: 'components/interactive/cube-trials.tsx',
@@ -489,7 +488,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/ros2-interfaces.tsx',
     route: '/classical/ros2-for-ml-engineers/',
     quantityNames: ['messages', 'topic'],
-    text: 'Through an action, the task manager and the fetch skill exchange 4 messages: a goal, progress updates and a result, and it can be cancelled. A topic carries 4 pictures one way, a service 2 messages and an action 4.',
+    text: "Through an action, the task manager and the cup-fetching program exchange 4 messages: a goal, progress updates and a result, and it can be canceled. A topic carries 4 pictures one way, a service 2 messages and an action 4.",
   },
   {
     component: 'RrtExplorer',
@@ -565,8 +564,8 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'TeacherStudent',
     file: 'components/interactive/teacher-student.tsx',
     route: '/rl-sim2real/sim2real-transfer/',
-    quantityNames: ['terrain', 'degradation'],
-    text: "At 15 percent proprioceptive degradation the student's guess of the teacher's terrain is off by 0.01 m on average, action divergence 0.02, with 3 of 24 leg readings missing; on the contour gauge each pin head is one point of the guess, set against the teacher's plate cut to the true ground.",
+    quantityNames: ['heights', 'degradation'],
+    text: "At 15 percent sensor degradation, 21 of 24 pins returned heights and 3 stayed parked. The mean absolute error across the returned heights is 0.8 cm.",
   },
   {
     component: 'WbcDecomposition',
@@ -594,14 +593,14 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/pi-generation-timeline.tsx',
     route: '/manipulation/pi-line/',
     quantityNames: ['generations', 'weights'],
-    text: 'The π line contains 7 generations, with established source months from Oct 2024 to Apr 2026. MEM has no established month and is not plotted. The downloadable bracket ends at π0.5 and marks the pinned checkpoint catalogue, not licensing; selected now is π0 (PaliGemma 3B + 300M action expert, weights downloadable) and 4 other entries have unverified availability.',
+    text: "The π line contains 7 generations, with source months from Oct 2024 to Apr 2026. π0.6-MEM, a Mar 2026 add-on to π0.6, is listed beside the timeline, not plotted. The downloadable bracket ends at π0.5 and marks the pinned checkpoint catalog, not licensing; selected now is π0 (PaliGemma 3B + 300M action expert, weights downloadable) and 4 other entries have unverified availability.",
   },
   {
     component: 'GeneralistReleaseTimeline',
     file: 'components/interactive/generalist-release-timeline.tsx',
     route: '/manipulation/generalist-policies/',
-    quantityNames: ['policy records', 'download'],
-    text: '13 of 13 selected generalist policy records are shown; selected is Helix from Figure (not disclosed, lab blog, vendor-reported). Filled nodes have a reported download; hollow, dim nodes include unavailable and not-disclosed records, and dim nodes do not establish closed licensing.',
+    quantityNames: ['records', 'month', 'checkpoint'],
+    text: "18 of 18 records are shown by source month. Currently selected is Helix from Figure. Its checkpoint is unverified. The source format is lab blog, vendor-reported.",
   },
   {
     component: 'JepaPlanning',
@@ -615,7 +614,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/action-conditioning.tsx',
     route: '/world-models/generative-video/',
     quantityNames: ['sensitivity', 'realism'],
-    text: 'With opposite pushes the blocks move apart over four imagined frames. The action sensitivity is 0.375 and illustrative realism is fixed at 0.91. Reversing the pushes preserves their separation while reversing both directions.',
+    text: "With a model that follows commands, push left and push right lead to different futures across 4 imagined frames. The action sensitivity is 0.375, above the 0.30 threshold. The illustrative realism score is 0.91. Two different futures. The movements match both commands.",
   },
   {
     component: 'RewardShaping',
@@ -635,8 +634,8 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'DeploymentEconomics',
     file: 'components/interactive/deployment-economics.tsx',
     route: '/data-hardware/industrial-deployment/',
-    quantityNames: ['months', 'jam-clearing'],
-    text: 'Months to pay back rise with jam-clearing time. At 99% per-pick success they go from 11.8 months with 15-second clearing to 17.3 months with 300-second clearing; at 99.9% they reach 12.1 months at 300 seconds. The current case pays back in 11.6 months.',
+    quantityNames: ['months', 'clearing'],
+    text: "A jammed cell saves less labor per month, so payback takes longer. At 99% per-pick success they go from 11.8 months with 15-second clearing to 17.3 months with 300-second clearing; at 99.9% they reach 12.1 months at 300 seconds. The current case pays back in 11.6 months.",
   },
   {
     component: 'GearRatioBench',

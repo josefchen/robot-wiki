@@ -221,8 +221,9 @@ describe('GeneralistReleaseTimeline', () => {
     render(<GeneralistReleaseTimeline />);
     expect(screen.getByRole('img')).toHaveAttribute(
       'aria-label',
-      expect.stringContaining('hollow marks have unverified access'),
+      expect.stringContaining('source month and checkpoint access'),
     );
+    expect(screen.getByTestId('checkpoint-key')).toHaveTextContent('Unverified');
     expect(screen.getByRole('button', { name: /^Helix$/i })).toHaveAttribute('data-status', 'undisclosed');
     await user.click(screen.getByRole('button', { name: /^unverified$/i }));
     const skild = screen.getByRole('button', { name: /^Skild Brain$/i });

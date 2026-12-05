@@ -2,7 +2,7 @@
   "articles": {
     "adjacent/autonomous-vehicles": {
       "published": "2026-08-15T20:16:24Z",
-      "modified": "2026-12-05T08:48:07Z"
+      "modified": "2026-12-05T08:54:47Z"
     },
     "adjacent/drones": {
       "published": "2026-08-15T20:16:24Z",
@@ -62,11 +62,11 @@
     },
     "data-hardware/data-bottleneck": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-12-04T17:36:19Z"
+      "modified": "2026-12-05T09:08:12Z"
     },
     "data-hardware/data-market": {
       "published": "2026-11-14T20:33:02Z",
-      "modified": "2026-12-05T08:48:07Z"
+      "modified": "2026-12-05T08:54:47Z"
     },
     "data-hardware/datasets": {
       "published": "2026-08-09T19:01:27Z",
@@ -86,7 +86,7 @@
     },
     "data-hardware/open-source-robotics": {
       "published": "2026-12-05T04:06:14Z",
-      "modified": "2026-12-05T08:48:07Z"
+      "modified": "2026-12-05T08:54:47Z"
     },
     "data-hardware/research-arms-compared": {
       "published": "2026-11-15T08:48:08Z",
@@ -130,11 +130,11 @@
     },
     "frontier/safety-and-assurance": {
       "published": "2026-08-22T21:06:38Z",
-      "modified": "2026-11-14T17:34:00Z"
+      "modified": "2026-12-05T09:08:12Z"
     },
     "frontier/zero-shot-and-one-shot": {
       "published": "2026-12-04T17:36:19Z",
-      "modified": "2026-12-05T08:48:07Z"
+      "modified": "2026-12-05T08:54:47Z"
     },
     "manipulation/action-chunking": {
       "published": "2026-08-07T21:41:23Z",
@@ -146,7 +146,7 @@
     },
     "manipulation/bc-foundations": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T08:48:07Z"
+      "modified": "2026-12-05T08:54:47Z"
     },
     "manipulation/comparison-matrix": {
       "published": "2026-08-08T21:15:16Z",
@@ -170,7 +170,7 @@
     },
     "manipulation/hierarchical": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T08:48:07Z"
+      "modified": "2026-12-05T08:54:47Z"
     },
     "manipulation/instruction-following": {
       "published": "2026-12-04T12:12:55Z",
@@ -242,7 +242,7 @@
     },
     "rl-sim2real/testing-a-digital-twin": {
       "published": "2026-12-04T19:08:25Z",
-      "modified": "2026-12-05T08:48:07Z"
+      "modified": "2026-12-05T08:54:47Z"
     },
     "rl-sim2real/why-rl-locomotion": {
       "published": "2026-08-08T21:15:16Z",
@@ -283,7 +283,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-05T08:48:07Z"
+      "modified": "2026-12-05T09:08:12Z"
     },
     "/manipulation/": {
       "modified": "2026-12-05T05:05:01Z"
@@ -307,7 +307,7 @@
       "modified": "2026-12-05T05:05:01Z"
     },
     "/now/": {
-      "modified": "2026-12-05T08:48:07Z"
+      "modified": "2026-12-05T08:54:47Z"
     },
     "/market-map/": {
       "modified": "2026-12-05T06:35:36Z"
@@ -337,7 +337,7 @@
       "modified": "2026-12-04T23:30:53Z"
     },
     "/changes/": {
-      "modified": "2026-12-05T08:48:07Z"
+      "modified": "2026-12-05T08:54:47Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"

@@ -449,7 +449,7 @@ export function PerceptionLatency({ className }: { className?: string }) {
           <IsoFigure
             width={RIG.WIDTH}
             height={RIG.HEIGHT}
-            label={`Model corridor at about ${speedKmh} kilometers an hour. The solid and dashed bands divide the 8 meters of forward travel.`}
+            label={`Model speed limit for the selected perception delay, about ${speedKmh} kilometers an hour.`}
             describedBy={descriptionId}
           >
             {staticRun(RIG.PARTS, slot)}
