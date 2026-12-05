@@ -342,7 +342,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/rounds/rounds-figure.tsx',
     route: '/market-map/rounds/',
     quantityNames: ['rounds', 'US dollars'],
-    text: "Of 140 funding rounds from 7 August 2026 to 4 December 2026, 128 appear by date and amount in US dollars on a log scale. Across 126 closed rounds, disclosed amounts total $12.4B. Vertical applications led with $7.8B across 58 closed rounds. The largest was Zipline at $1.5B.",
+    text: "Of 141 funding rounds from 7 August 2026 to 4 December 2026, 129 appear by date and amount in US dollars on a log scale. Across 127 closed rounds, disclosed amounts total $12.4B. Vertical applications led with $7.8B across 59 closed rounds. The largest was Zipline at $1.5B.",
   },
   {
     component: 'SafetyRulesTimeline',
