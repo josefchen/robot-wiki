@@ -40,7 +40,7 @@ export type DexterousHand = {
   costDisplay: string | null;
   /** Small-print second line under the price, e.g. the year or scope. */
   costNote?: string;
-  /** Numeric sort key for cost in USD-equivalent; ordering only. */
+  /** Magnitude of the quoted price for ordering. The display preserves the original currency. */
   costSort: number | null;
   /** How the maker bets dexterity will be learned. */
   bet: TrainingBet;
@@ -143,7 +143,7 @@ export const DEXTEROUS_HANDS: DexterousHand[] = [
     tactileNote: '≈200 mN',
     tactileSort: 200,
     costDisplay: '€110,000',
-    costNote: '2022',
+    costNote: '2022, with support',
     costSort: 110000,
     bet: 'research-platform',
     tradeoff:

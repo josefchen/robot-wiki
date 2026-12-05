@@ -134,6 +134,9 @@ function HandCard({ hand, selected }: { hand: DexterousHand; selected: boolean }
               ) : (
                 <NotDisclosed />
               )}
+              {!wholeRobot && hand.costNote && (
+                <span className="block text-text-dim">{hand.costNote}</span>
+              )}
               {wholeRobot ? (
                 <span data-testid="whole-robot-price" className="block text-text-dim">
                   Whole robot: {hand.costDisplay}
@@ -268,7 +271,7 @@ export function HandComparison({ className }: { className?: string }) {
           </div>
         </FigureStage>
       }
-      caption="Shadow drives 20 motions across 24 joints. Both ORCA configurations drive 17. Only the Touch adds fingertip force sensors. Unitree lists 16 active motions out of 20."
+      caption="Shadow drives 20 motions across 24 joints. Both ORCA hands drive 17. Only the Touch senses fingertip force. Unitree lists 16 active motions."
       method={
         <>
           <p>
@@ -278,7 +281,7 @@ export function HandComparison({ className }: { className?: string }) {
             about 29 millinewtons. Shadow gives a range starting at 0.2 newtons.
             ORCA specifies a minimum of 0.1 newtons for the Touch. The Base has no fingertip
             sensors and stays below hands with a measured threshold in either sort direction.
-            ORCA lists starting prices. Unitree&apos;s $29,900 buys the base H2 robot. Hand prices have their own sort.
+            ORCA lists current starting prices. The Shadow quote included support in 2022. Unitree&apos;s $29,900 buys the base H2 robot. Hand prices have their own sort.
           </p>
           <TableScroll labelledBy={captionId} className="pt-1">
             <table className="w-full min-w-[560px] border-collapse text-left font-sans text-sm text-text">
