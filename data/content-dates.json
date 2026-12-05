@@ -22,7 +22,7 @@
     },
     "classical/calibration": {
       "published": "2026-09-24T19:27:51Z",
-      "modified": "2026-12-04T10:57:54Z"
+      "modified": "2026-12-05T01:35:15Z"
     },
     "classical/control": {
       "published": "2026-08-11T21:27:51Z",
@@ -66,7 +66,7 @@
     },
     "data-hardware/data-market": {
       "published": "2026-11-14T20:33:02Z",
-      "modified": "2026-11-21T00:31:14Z"
+      "modified": "2026-12-05T01:57:03Z"
     },
     "data-hardware/datasets": {
       "published": "2026-08-09T19:01:27Z",
@@ -82,7 +82,7 @@
     },
     "data-hardware/industrial-deployment": {
       "published": "2026-08-22T21:06:38Z",
-      "modified": "2026-12-05T00:29:02Z"
+      "modified": "2026-12-05T01:35:15Z"
     },
     "data-hardware/research-arms-compared": {
       "published": "2026-11-15T08:48:08Z",
@@ -126,7 +126,7 @@
     },
     "frontier/zero-shot-and-one-shot": {
       "published": "2026-12-04T17:36:19Z",
-      "modified": "2026-12-05T00:29:02Z"
+      "modified": "2026-12-05T01:41:53Z"
     },
     "manipulation/action-chunking": {
       "published": "2026-08-07T21:41:23Z",
@@ -271,7 +271,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-05T00:50:51Z"
+      "modified": "2026-12-05T01:57:03Z"
     },
     "/manipulation/": {
       "modified": "2026-12-04T23:28:58Z"
@@ -295,7 +295,7 @@
       "modified": "2026-12-04T23:28:58Z"
     },
     "/now/": {
-      "modified": "2026-12-05T00:55:10Z"
+      "modified": "2026-12-05T01:57:03Z"
     },
     "/market-map/": {
       "modified": "2026-11-23T01:38:39Z"
@@ -316,7 +316,7 @@
       "modified": "2026-12-04T14:58:02Z"
     },
     "/glossary/": {
-      "modified": "2026-12-04T22:37:51Z"
+      "modified": "2026-12-05T01:45:02Z"
     },
     "/robots-in-3d/": {
       "modified": "2026-12-04T22:31:07Z"
@@ -325,7 +325,7 @@
       "modified": "2026-12-04T23:30:53Z"
     },
     "/changes/": {
-      "modified": "2026-12-05T00:50:51Z"
+      "modified": "2026-12-05T01:57:03Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"

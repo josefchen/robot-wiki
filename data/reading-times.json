@@ -160,7 +160,7 @@
     "minutes": 10
   },
   "data-hardware/industrial-deployment": {
-    "words": 2417,
+    "words": 2499,
     "minutes": 12
   },
   "data-hardware/robot-learning-stack": {
@@ -168,8 +168,8 @@
     "minutes": 6
   },
   "data-hardware/data-market": {
-    "words": 2668,
-    "minutes": 13
+    "words": 2806,
+    "minutes": 14
   },
   "data-hardware/research-arms-compared": {
     "words": 1072,
@@ -208,8 +208,8 @@
     "minutes": 10
   },
   "classical/calibration": {
-    "words": 1180,
-    "minutes": 6
+    "words": 1404,
+    "minutes": 7
   },
   "classical/ros2-for-ml-engineers": {
     "words": 1018,
@@ -248,8 +248,8 @@
     "minutes": 10
   },
   "frontier/zero-shot-and-one-shot": {
-    "words": 1524,
-    "minutes": 8
+    "words": 1728,
+    "minutes": 9
   },
   "adjacent/autonomous-vehicles": {
     "words": 2369,
