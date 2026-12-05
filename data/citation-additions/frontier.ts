@@ -7,6 +7,13 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'miit-humanoid-projects-2026',
+    title: 'Public consultation on nine proposed mandatory national standards projects for humanoid robots',
+    authors: ['Ministry of Industry and Information Technology of China'], year: 2026,
+    url: 'https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e6808e5ec55a46578b6992e7836c4e78.html',
+    venue: 'MIIT Department of Science and Technology', type: 'docs',
+  },
+  {
     id: 'humanego-2026', title: 'HumanEgo: Zero-Shot Robot Learning from Minutes of Human Egocentric Videos',
     authors: ['Zhi (Leo) Wang', 'Botao He', 'Kelin Yu', 'Seungjae Lee', 'Ruohan Gao', 'Furong Huang', 'Yiannis Aloimonos'],
     year: 2026, venue: 'arXiv preprint', arxiv: '2605.24934', url: 'https://arxiv.org/abs/2605.24934', type: 'paper',
