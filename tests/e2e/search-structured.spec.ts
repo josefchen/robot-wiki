@@ -201,6 +201,38 @@ test.describe('structured search on the static export', () => {
     } finally { await context.close(); }
   });
 
+  for (const chart of [
+    {name: 'Funding timeline', route: '/market-map/rounds/', plot: 'rounds-figure-plot', labels: '[data-chart-label]'},
+    {name: 'Public company map', route: '/market-map/public/', plot: 'public-market-map-plot', labels: 'text'},
+  ]) {
+    test(`${chart.name} labels fit before the browser measures the chart`, async ({browser}) => {
+      const context = await browser.newContext({javaScriptEnabled: false});
+      try {
+        const page = await context.newPage();
+        for (const width of [320, 390, 1280]) {
+          await page.setViewportSize({width, height: 844});
+          await page.goto(`${BASE}${chart.route}`);
+          const problems = await page.getByTestId(chart.plot).evaluate(async (svg, selector) => {
+            await document.fonts.ready;
+            const bounds = svg.getBoundingClientRect();
+            const labels = Array.from(svg.querySelectorAll(selector));
+            const boxes = labels.map(label => label.getBoundingClientRect());
+            if (!labels.length) return ['No company labels'];
+            return labels.flatMap((label, index) => {
+              const box = boxes[index];
+              const clipped = box.left < bounds.left - 1 || box.right > bounds.right + 1;
+              const overlaps = boxes.slice(index + 1).some(other =>
+                box.left < other.right && other.left < box.right && box.top < other.bottom && other.top < box.bottom,
+              );
+              return clipped || overlaps ? [label.textContent] : [];
+            });
+          }, chart.labels);
+          expect(problems, `${chart.name} at ${width}px`).toEqual([]);
+        }
+      } finally { await context.close(); }
+    });
+  }
+
   test('financial questions identify the whole company being asked about', async ({page}) => {
     await page.goto(`${BASE}/search`);
     const group = page.getByRole('region', {name: 'Companies, methods and datasets'});

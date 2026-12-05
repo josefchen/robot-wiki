@@ -176,7 +176,7 @@ export const PLATE_PAD = { x: 4, y: 3 } as const;
 export const BAND = 22;
 export const MIN_INNER = 24;
 
-export const MAP_WIDTH = { fallback: 1100, minimum: 300 } as const;
+export const MAP_WIDTH = { fallback: 300, minimum: 300 } as const;
 export const PHONE_MAX_WIDTH = 600;
 
 /** The label inset at a map width. */

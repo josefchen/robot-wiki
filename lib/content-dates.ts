@@ -63,12 +63,14 @@ export const ROUTE_SOURCES: Readonly<Record<string, readonly string[]>> = {
   '/market-map/public/': [
     'app/market-map/public/page.tsx',
     'components/public-companies',
+    'lib/public-market-map-layout.ts',
     'data/public-companies.ts',
     'data/fx-rates.ts',
   ],
   '/market-map/rounds/': [
     'app/market-map/rounds/page.tsx',
     'components/rounds',
+    'lib/rounds-figure.ts',
     'data/rounds.ts',
     'data/fx-rates.ts',
   ],

@@ -488,8 +488,8 @@ export const DOT_R = 3.5;
 export const RING_STROKE = 1.25;
 /** Below this chart width the figure is the phone layout. */
 export const PHONE_MAX_WIDTH = 600;
-/** The width drawn before the chart is measured, and the narrowest it is drawn. */
-export const CHART_WIDTH = { fallback: 880, minimum: 300 } as const;
+/** Start with the phone layout so company names have room before the browser measures the plot. */
+export const CHART_WIDTH = { fallback: 300, minimum: 300 } as const;
 export const LABEL_CAP = { phone: 5, desktop: 10 } as const;
 
 /** A dot's painted extent, ring included. */
