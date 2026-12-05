@@ -8,7 +8,7 @@
     "minutes": 10
   },
   "manipulation/diffusion-policy": {
-    "words": 1086,
+    "words": 1075,
     "minutes": 5
   },
   "manipulation/vla-models": {
@@ -16,11 +16,11 @@
     "minutes": 9
   },
   "manipulation/pi-line": {
-    "words": 1458,
+    "words": 1471,
     "minutes": 7
   },
   "manipulation/generalist-policies": {
-    "words": 1799,
+    "words": 1787,
     "minutes": 9
   },
   "manipulation/comparison-matrix": {
@@ -44,7 +44,7 @@
     "minutes": 8
   },
   "manipulation/knowledge-insulation": {
-    "words": 982,
+    "words": 985,
     "minutes": 5
   },
   "manipulation/robot-learning-roadmap": {
@@ -72,7 +72,7 @@
     "minutes": 7
   },
   "rl-sim2real/why-rl-locomotion": {
-    "words": 1148,
+    "words": 1102,
     "minutes": 6
   },
   "rl-sim2real/parallel-sim-rl": {
@@ -88,7 +88,7 @@
     "minutes": 9
   },
   "rl-sim2real/humanoid-wbc": {
-    "words": 1942,
+    "words": 1917,
     "minutes": 10
   },
   "rl-sim2real/motion-retargeting": {
@@ -124,7 +124,7 @@
     "minutes": 10
   },
   "world-models/jepa": {
-    "words": 1414,
+    "words": 1402,
     "minutes": 7
   },
   "world-models/generative-sim": {
@@ -140,7 +140,7 @@
     "minutes": 7
   },
   "world-models/world-models-vs-simulators": {
-    "words": 2092,
+    "words": 2093,
     "minutes": 10
   },
   "data-hardware/data-bottleneck": {
@@ -148,7 +148,7 @@
     "minutes": 11
   },
   "data-hardware/datasets": {
-    "words": 1827,
+    "words": 1859,
     "minutes": 9
   },
   "data-hardware/hardware-taxonomy": {
@@ -160,11 +160,11 @@
     "minutes": 12
   },
   "data-hardware/evaluation-crisis": {
-    "words": 2047,
+    "words": 2006,
     "minutes": 10
   },
   "data-hardware/industrial-deployment": {
-    "words": 2769,
+    "words": 2787,
     "minutes": 14
   },
   "data-hardware/robot-learning-stack": {
@@ -176,7 +176,7 @@
     "minutes": 14
   },
   "data-hardware/research-arms-compared": {
-    "words": 1072,
+    "words": 1064,
     "minutes": 5
   },
   "data-hardware/scoring-task-progress": {
@@ -208,7 +208,7 @@
     "minutes": 12
   },
   "classical/grasp-planning": {
-    "words": 1895,
+    "words": 1885,
     "minutes": 9
   },
   "classical/perception": {
@@ -236,7 +236,7 @@
     "minutes": 7
   },
   "frontier/reliability-gap": {
-    "words": 1229,
+    "words": 1233,
     "minutes": 6
   },
   "frontier/dexterity": {
@@ -248,7 +248,7 @@
     "minutes": 8
   },
   "frontier/competing-theses": {
-    "words": 1998,
+    "words": 1997,
     "minutes": 10
   },
   "frontier/bear-case": {
