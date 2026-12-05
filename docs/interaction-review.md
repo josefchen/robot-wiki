@@ -2,6 +2,8 @@
 
 ## 5 December 2026
 
+The contact press now gives a finite force at each depth. The gear bench holds a stationary load and runs its speed comparison with the hanger removed. Seven revised articles also cover quadruped depth sensing, what HumanEgo released, a startup’s retry counter and China’s proposed humanoid standards projects. [Source recounts, corpus findings and rendered figures](reviews/2026-12-05-force-gearing-and-evidence.md)
+
 The project watch caught RLinf adding two training methods at 13:56 UTC. The method ahead at the last round came second on its best earlier score. The open-project guide and news page lead to one worked comparison. [Which training round counts?](../content/manipulation/rl-finetuning.mdx#which-training-round-counts) · [What changed between the two repository checks](reviews/2026-12-05-navigation-and-handoffs.md#the-repository-watch-caught-a-release-during-verification)
 
 The navigation lesson scores two routes, and the chunk figures now distinguish a computed path from a measured robot outcome. A cross-article hardware check corrected the SmolVLA training claim in two lessons. [Navigation scores, project licences, corpus comparisons and browser evidence](reviews/2026-12-05-navigation-and-handoffs.md)
