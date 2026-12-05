@@ -7,6 +7,7 @@ order: 5
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - mujoco-friction-bound-2026
   - murray-li-sastry-1994
   - modern-robotics-2017
   - nguyen-1988
@@ -102,6 +103,12 @@ Cutkosky classifies grasps as either power or precision: power grasps enclose th
 <Image id="schunk-svh-five-finger-hand" />
 
 Also: pressure spread over a contact patch <Cite id="kao-lynch-burdick-2016" />.
+
+### Did the simulator respect its friction limit?
+
+Suppose a simulated gripper holds a block. Before trusting the result, check whether the contact forces obey the simulator’s own friction rule. A MuJoCo solver could stop too soon when the numbers describing a contact had very different scales. The developers corrected this on the development branch on 5 December <Cite id="mujoco-friction-bound-2026" />.
+
+In one test, the allowed length of a force vector is one millionth in the test’s units. Ignoring the limit gives five millionths. The proposed force is **five times the limit**. The test checks that the solver brings it back to one millionth, within numerical tolerance. Predicting a slip on a real block still requires a friction coefficient measured for those surfaces. [Solver test and expected answer](https://github.com/google-deepmind/mujoco/blob/e96607583bb83807d74b74da1b792cb19e402cde/test/engine/engine_util_solve_test.cc#L109-L121)
 
 ## The grasp wrench space holds every wrench the contacts can make
 

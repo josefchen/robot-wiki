@@ -7,6 +7,11 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'mujoco-friction-bound-2026', title: 'Fix elliptic cone QCQP stalls on badly scaled contacts',
+    authors: ['Yuval Tassa'], year: 2026, venue: 'MuJoCo development revision e966075',
+    url: 'https://github.com/google-deepmind/mujoco/commit/e96607583bb83807d74b74da1b792cb19e402cde', type: 'docs',
+  },
+  {
     id: 'molmo3-report-2026',
     title: 'Molmo3: Unifying Visual Grounding and 3D Understanding in a Fully Open Vision-Language Model',
     authors: ['Chris Dongjoo Kim', 'Sangho Lee', 'Christopher Clark', 'Heeseung Yun', 'Jaehyeon Son',

@@ -618,6 +618,19 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 
 export const DEVELOPMENTS: readonly Development[] = [
   {
+    id: 'mujoco-friction-limit',
+    date: '2026-12-05',
+    area: 'models',
+    what: 'MuJoCo corrected a friction solver that could accept a force outside the contact model’s limit.',
+    means: 'In one numerical test the unconstrained force is five times the limit. The corrected solver brings it back to the boundary',
+    doesNotMean: 'The change is on the development branch. Predicting a physical grasp also requires measured contact properties',
+    sourceUrl: 'https://github.com/google-deepmind/mujoco/commit/e96607583bb83807d74b74da1b792cb19e402cde',
+    sourceTitle: 'MuJoCo elliptic friction solver and regression tests (Tassa, 5 Dec 2026)',
+    sourceType: 'primary',
+    wording: 'far outside the friction cone',
+    reading: { href: '/classical/grasp-planning/#did-the-simulator-respect-its-friction-limit', label: 'Check the simulated contact force' },
+  },
+  {
     id: 'microduck-distance-sensor',
     date: '2026-12-04',
     area: 'models',
