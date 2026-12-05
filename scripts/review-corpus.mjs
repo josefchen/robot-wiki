@@ -39,6 +39,7 @@ const questionCopy = { questions: 0, choices: 0, passages: 0, needsRenderedRevie
 const articles = [];
 const projects = new Map();
 const passagesBySource = new Map();
+const repeatedCitationGroups = [];
 const exec = promisify(execFile);
 
 function visible(node) {
@@ -46,6 +47,31 @@ function visible(node) {
   if (node.type === 'inlineMath' || node.type === 'math') return 'equation';
   if (!node.children || node.name === 'Cite') return '';
   return node.children.map(visible).join(node.type === 'tableRow' ? ' | ' : '');
+}
+
+// Several sources can support a single claim. Flag a run for reading only when
+// every citation in it already appeared earlier on this page.
+function reviewCitationGroup(container, seen, file, sourceStart) {
+  let ids = [];
+  let line;
+  function finish() {
+    if (ids.length >= 4 && ids.every(id => seen.has(id))) {
+      repeatedCitationGroups.push({ at: file + ':' + line, ids });
+    }
+    for (const id of ids) seen.add(id);
+    ids = [];
+  }
+  for (const child of container.children) {
+    const id = child.name === 'Cite' && child.attributes.find(attr => attr.name === 'id')?.value;
+    if (typeof id === 'string') {
+      if (!ids.length) line = sourceStart + child.position.start.line;
+      ids.push(id);
+    } else if (child.type !== 'text' || !/^[\s,;·]*$/.test(child.value)) {
+      finish();
+      if (child.children) reviewCitationGroup(child, seen, file, sourceStart);
+    }
+  }
+  finish();
 }
 
 // JSX attributes hold the question and answer text readers see after a choice.
@@ -122,7 +148,9 @@ for (const entry of publishedModules()) {
     }
     node.children?.forEach(visit);
   }
-  visit(processor.parse(content));
+  const tree = processor.parse(content);
+  reviewCitationGroup(tree, new Set(), file, sourceStart);
+  visit(tree);
   // Count sources in all MDX mounts, including citations outside prose.
   for (const id of inlineCitationIds(content)) {
     const cite = citations.get(id);
@@ -417,7 +445,7 @@ const report = {
     developments: DEVELOPMENTS.length, trajectories: TRAJECTORIES.length, deliveryGaps: DELIVERY_GAPS.length,
     figureCaptions: figures.length, blocks: blocks.length },
   questionCopy, renderedFigures, renderedTables, sourceLists, longSentences: dense.sort((a, b) => b.words - a.words),
-  repeatedSentences: repeats, sharedPassages: overlaps, sharedEvidence, reviewQueue,
+  repeatedSentences: repeats, repeatedCitationGroups, sharedPassages: overlaps, sharedEvidence, reviewQueue,
   liveChecks: values.live ? await checkTrialCounts() : [],
   sourceUpdates: values.live ? await checkSourceUpdates([...articles, newsSources], projects, previousUpdates(), now.toISOString(), sampledIds) : null,
   sourceIdentity: values.live ? await identifySources() : [],
@@ -434,6 +462,7 @@ if (values['out-dir']) {
   renameSync(tmp, path);
   console.log(path);
   console.log(report.coverage, 'Reference lists:', sourceLists.length, 'Repeated sentences:', repeats.length);
+  console.log('Groups of four or more previously cited sources:', repeatedCitationGroups.length);
   if (renderedFigures.status === 'checked') {
     for (const problem of renderedFigures.registry.differences) console.log('Chart description:', problem.component, problem.message);
     console.log('Exported figures:', renderedFigures.placements, 'placements,', renderedFigures.passages.length, 'distinct texts');
