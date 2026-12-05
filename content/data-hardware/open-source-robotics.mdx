@@ -7,6 +7,7 @@ order: 11
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - anyh-code-2026
   - rlinf-arx5-2026
   - openamrobot-rc1-2026
   - expo-ft-code-2026
@@ -156,6 +157,10 @@ To learn from further attempts on a DROID arm, EXPO-FT provides MIT-licensed tra
 NVIDIA’s GR00T N1.7 has a downloadable three-billion-parameter checkpoint under the NVIDIA Open Model License. The newer GR00T 2 research page links the Human-1M sample used to study learning from people. The sample contains training data. Running a given policy also takes its matching checkpoint <Cite id="gr00t-2-2026" />. [N1.7 weights and licence](https://huggingface.co/nvidia/GR00T-N1.7-3B) · [GR00T 2 research and releases](https://research.nvidia.com/labs/gear/gr00t-2/)
 
 Ai2 released Molmo 3 for visual tasks such as estimating the distance to a point. Both public checkpoints include inference code and Apache-2.0 weights. On 5 December the separate training repository still listed its code as forthcoming. The physical arm experiment used a policy built around the smaller model <Cite id="molmo3-report-2026" />. [4B files](https://huggingface.co/allenai/Molmo3-4B/tree/59552be9728184f8ed4a852100119619032ee864) · [8B files](https://huggingface.co/allenai/Molmo3-8B/tree/c142d44cd6a01715a847701b4e6c6c40a5476590) · [Training repository at review](https://github.com/allenai/molmo3/tree/7893ae913cc9246ad375732323c204c10253be60) · [Depth and grasping tests](/classical/perception/#can-a-depth-prediction-pass-and-still-miss-the-grasp)
+
+### Train a policy that accepts different plan lengths
+
+AnyH publishes Apache-2.0 training and evaluation code for robomimic. Its Square configuration trains on chunks of 2, 4, 8, 16 and 32 moves. The evaluator accepts lengths between those settings too. The linked revision includes training instructions and the controller. To run the evaluation, supply a trained checkpoint <Cite id="anyh-code-2026" />. [Square configuration](https://github.com/Enderfga/AnyH/blob/6c8be6a3eb0fbab7e5ce68a844ef231d0f6cdb4a/configs/square.yaml) · [Evaluation script](https://github.com/Enderfga/AnyH/blob/6c8be6a3eb0fbab7e5ce68a844ef231d0f6cdb4a/scripts/eval_robomimic.py) · [What the physical arm completed](/manipulation/realtime-execution/#what-if-the-next-plan-arrives-late)
 
 ## Connect the robot and test transfer
 

@@ -7,6 +7,12 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'knowing-when-to-yield-2026', title: 'Knowing When to Yield: An Anatomy of Runtime Failure Alarms for Chunked Diffusion Policies',
+    authors: ['Rui Zhu', 'Gaoyuan Du', 'Ivy Liang', 'Ruixuan Liu', 'Jian Cui', 'Xurui Li',
+      'Chen Xiong', 'Zihao Wang', 'Chenchao Zhao', 'Yuchu Liu', 'Haixu Tang'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.02664', url: 'https://arxiv.org/abs/2612.02664', type: 'paper',
+  },
+  {
     id: 'zero-tracker-2026', title: 'Zero-Tracker: Enabling Zero-Shot Cross-Embodiment Whole-Body Tracking via Dual-Space Jacobian Transformers',
     authors: ['Yifei Huang', 'Yazhao Yang', 'Zhihui Cai', 'Xiaolong Wu', 'Weijia Li', 'Tianle Shi', 'Ji Jin',
       'Zihao Liu', 'Jianzhuang Zhao', 'Songlin Dong', 'Xinyuan Chang', 'Yihong Gong', 'Dian Shen', 'Zhiheng Ma'],

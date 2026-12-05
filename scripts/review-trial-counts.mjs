@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import matter from 'gray-matter';
 import { JSDOM } from 'jsdom';
 import { CITATIONS } from '../data/citations.ts';
+import { checkActChunks, checkAlarmClock, checkAnyH } from './review-action-evidence.mjs';
 import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkGripWorld, checkPlannerWait } from './review-world-models.mjs';
 import { checkMarketPrices, checkQuoteTerms } from './review-market-prices.mjs';
@@ -225,6 +226,9 @@ async function trackerMeans(body) {
 
 export async function checkTrialCounts() {
   const checks = [
+    ['content/manipulation/action-chunking.mdx', checkActChunks],
+    ['content/manipulation/realtime-execution.mdx', body => checkAnyH(body, readPublic)],
+    ['content/frontier/reliability-gap.mdx', body => checkAlarmClock(body, readPublic)],
     ['content/manipulation/rl-finetuning.mdx', body => checkExpoTrials(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkMarketPrices(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkQuoteTerms(body, readPublic)],

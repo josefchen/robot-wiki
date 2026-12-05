@@ -25,6 +25,7 @@
  * route that owns its default render.
  */
 import { MODEL_BASED_LOOP_DESCRIPTION, EVALUATION_LADDER_DESCRIPTION, WORLD_MODEL_OUTPUT_DESCRIPTION } from './world-model-figures.ts';
+import { ACT_CHUNK_DESCRIPTION } from './chunk-size.ts';
 import { EXPO_DESCRIPTION } from './expo-ft-results.ts';
 import { SAFETY_RULES_DESCRIPTION } from './safety-rules-timeline.ts';
 import { DATA_PRICE_LADDER_DESCRIPTION } from './data-price-ladder.ts';
@@ -124,7 +125,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/chunk-size-curve.tsx',
     route: '/manipulation/action-chunking/',
     quantityNames: ['success', 'chunk'],
-    text: 'Task success rises from 1% at chunk size k = 1 to the measured 44% peak at k = 100, and at the current k = 100 the curve reads 44% success against 4 closed-loop decisions per 400-step episode; the dashed estimate line past k = 100 stands in for the slight decline the ACT ablation reports at k = 200 and k = 400 without exact numbers.',
+    text: ACT_CHUNK_DESCRIPTION,
   },
   {
     component: 'CompoundingError',

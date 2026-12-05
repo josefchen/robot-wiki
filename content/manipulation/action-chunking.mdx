@@ -10,6 +10,7 @@ citations:
   - dagger-2011
   - act-aloha-2023
   - act-reference-2023
+  - anyh-2026
   - lerobot-act-cube-checkpoint-2024
   - openvla-2024
   - mobile-aloha-2024
@@ -73,7 +74,7 @@ For imitation with smooth, deterministic policies and continuous actions, compou
 | Zeng, Tedrake et al., Aug 2026 <Cite id="open-loop-revisited-2026" /> | Open-loop stretches mainly help short-memory policies; with enough memory, replanning every step did best |
 | Goyal, Oct 2026 <Cite id="chunking-stability-measure-2026" /> | Across twelve tasks, few states reliably shrink injected errors |
 
-Also: the term's origin in psychology <Cite id="lai-action-chunking-2022" />.
+People also learn sequences. In a key-press experiment, participants learned which key went with each picture. Repeated transitions let an earlier picture help predict the next response <Cite id="lai-action-chunking-2022" />.
 
 ## ACT made chunking standard
 
@@ -82,12 +83,6 @@ Action Chunking with Transformers (ACT, 2023) came with ALOHA, a low-cost two-ar
 Action chunks are compressed into a style variable in order to deal with variations between demonstrations, as humans are not able to repeat actions exactly the same way. Thus, ACT is a <Term id="cvae">conditional variational autoencoder</Term>. At test time this variable is set to zero. Without this component, ACT performs worse (2% instead of 35.3% success on human demonstrations) <Cite id="act-aloha-2023" />.
 
 <Image id="aloha-2-workcell-2024" />
-
-<div className="my-6 grid grid-cols-3 gap-4">
-  <Stat label="chunk size k" value="100" note="2 s of motion per prediction" />
-  <Stat label="control rate" value="50 Hz" />
-  <Stat label="success at k=100" value="44%" note="1% at k=1, in simulation" accent />
-</div>
 
 | ACT reference setting | Value |
 | --- | --- |
@@ -100,9 +95,11 @@ Action chunks are compressed into a style variable in order to deal with variati
 
 <ChunkSizeCurve className="my-6" />
 
-Smaller chunks lead to <Term id="compounding-error">compounding error</Term>, while larger chunks cannot respond quickly to unexpected situations <Cite id="bidirectional-decoding-2024" />. For example, ACT achieved its best performance with action chunks of length 100, and performance dipped when the chunk length was increased to 200 or 400 <Cite id="act-aloha-2023" />. VLAs based on flow matching also exhibit similar performance trends <Cite id="autohorizon-2026" />.
+At 50 moves per second, a 100-move chunk lasts two seconds. If the peg slips after the first move, a policy that finishes the chunk waits almost two seconds to use a new image. ACT can instead predict another chunk at every move and combine overlapping predictions. Zhao and colleagues switched this off for the [chunk-length experiment](https://www.roboticsproceedings.org/rss19/p016.pdf#page=11) <Cite id="act-aloha-2023" />.
 
-Dynamically choosing the length increased the success rate on real ALOHA and Franka tasks from 50.7% to 70.4% when using PACE <Cite id="pace-2026" />. Mixture of Horizons instead blends lengths through a learned gate <Cite id="moh-2025" />.
+Longer chunks can carry the robot through a familiar sequence. A shorter one lets it correct a slip sooner <Cite id="bidirectional-decoding-2024" />. Flow-based policies also vary in which horizon works best <Cite id="autohorizon-2026" />.
+
+Dynamically choosing the length increased the success rate on real ALOHA and Franka tasks from 50.7% to 70.4% when using PACE <Cite id="pace-2026" />. Mixture of Horizons blends lengths through a learned gate <Cite id="moh-2025" />. AnyH takes the requested length as an input. Its [Franka delay experiment](/manipulation/realtime-execution/#what-if-the-next-plan-arrives-late) tests what happens when the arm needs more moves to cover the wait <Cite id="anyh-2026" />.
 
 A π0.5 study compared two simulation benchmarks and three tasks on real robots. Predicting about one second ahead worked best, but the optimal number of timesteps to play back depended on the checkpoint. Keeping successive chunks continuous helped more than choosing the lowest-latency method <Cite id="vla-reactive-execution-2026" />.
 

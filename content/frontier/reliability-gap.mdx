@@ -7,6 +7,7 @@ order: 1
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - knowing-when-to-yield-2026
   - bessemer-robotics-2026
   - pistar06-blog-2025
   - rl-100-2025
@@ -108,9 +109,17 @@ SenseNova tested GPT-6 Astra on eight physical robots without robot-specific tra
 <span id="runtime-monitors-make-failures-visible-and-human-help-rescues-episodes" />
 ## Monitors flag failures, and help fixes them
 
-A runtime monitor flags failures as they start. FAIL-Detect learns to predict when a behavior is likely to fail "from successful training data alone" <Cite id="fail-detect-2025" />, and Sentinel's two detectors complement each other to detect 18% more failures than either detector <Cite id="sentinel-2024" />. ASIMOV-Agentic, proposed by DeepMind, verifies if the actions satisfy requirements around payload, reach and safety <Cite id="asimov-agentic-2026" />, and Gemini Robotics ER 2 is DeepMind's safest model in such tests <Cite id="gemini-robotics-2-2026" />.
+FAIL-Detect learns from successful runs and can raise an alarm during a new attempt <Cite id="fail-detect-2025" />. Sentinel compares successive plans and also checks task progress on video. Used together, its two detectors caught 18% more failures than either alone <Cite id="sentinel-2024" />.
+
+DeepMind’s ASIMOV-Agentic benchmark asks whether a proposed action fits a robot’s payload and reach. Other cases ask the agent to seek human input when it lacks enough information <Cite id="asimov-agentic-2026" /> <Cite id="gemini-robotics-2-2026" />.
 
 How early is early enough to help? In LIBERO simulations, Shangguan and colleagues set a monitor to target false alarms on 10% of successful episodes. For the π0.5 policy, the first alarm came an average of 13.1% of the way through the failures it caught <Cite id="wait-failure-prediction-2026" />. Missed failures are outside that average. To choose a monitor for a robot, ask how often it catches a failure and whether the time left is enough to recover.
+
+### Could a clock predict the failure?
+
+In three simulated manipulation benchmarks, successful episodes could stop early. Failed ones often reached the time limit. Zhu and colleagues ranked completed runs by duration alone. The score was at least 0.997 on a scale where 1 means every failed run ranks above every success <Cite id="knowing-when-to-yield-2026" />. A monitor on a live robot only knows how long the run has lasted so far.
+
+To test an early warning, pick the same decision point for every run. Keep the runs still in progress and use only information available by then. Record which later failed and how much time was left to intervene. That comparison tests whether the robot could have asked for help while it still mattered. [Duration baseline in table 1](https://arxiv.org/html/2612.02664v1#S5.T1) · [Timing of handoffs](https://arxiv.org/html/2612.02664v1#A10.T13)
 
 | Fix | Method |
 | --- | --- |

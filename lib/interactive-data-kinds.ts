@@ -584,11 +584,8 @@ export const INTERACTIVE_DATA_CLASSIFICATION: Record<string, InteractiveDataSpec
     kind: 'authored-model',
   },
   'interactive:ChunkSizeCurve': {
-    // ACT ablation anchors are source data; the curve between them is an
-    // authored interpolation and is disclosed as such in its description.
-    kind: 'authored-model',
-    leadSeriesId: 'measured-rise',
-    leadPaints: ['accent'],
+    // Five source measurements. The separate calculator counts calls without predicting success.
+    kind: 'source-data',
   },
   'interactive:CollaborativeOperationModes': {
     // Mode constraints are computed live from the ISO mode definitions.

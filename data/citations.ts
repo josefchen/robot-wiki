@@ -10192,17 +10192,14 @@ export const CITATIONS: Citation[] = [
     url: 'https://arxiv.org/abs/2401.16013',
     type: 'paper',
   },
-  // lai-action-chunking-2022: added 2026-10-06.
-  // PsyArXiv preprint; title, authors and 2022 from Crossref; abstract read via the OSF API on
-  // 2026-10-04: "The action sequence can become a ``chunk'' when individual actions are grouped
-  // together and executed as one unit, making them more efficient to store and execute.".
+  // Keep the original preprint citation ID for existing reference links.
   {
     id: 'lai-action-chunking-2022',
     title: 'Action chunking as conditional policy compression',
     authors: ['Lucy Lai', 'Ann Zixiang Huang', 'Samuel J. Gershman'],
-    year: 2022,
-    venue: 'PsyArXiv',
-    url: 'https://doi.org/10.31234/osf.io/z8yrv',
+    year: 2025,
+    venue: 'Cognition',
+    url: 'https://doi.org/10.1016/j.cognition.2025.106201',
     type: 'paper',
   },
   // dehp-2026: added 2026-10-06.

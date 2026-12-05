@@ -7,6 +7,7 @@ order: 10
 status: published
 lastReviewed: "2026-11-20"
 citations:
+  - anyh-2026
   - act-aloha-2023
   - pi0-2024
   - pi06-model-card-2025
@@ -123,6 +124,19 @@ RTC does not require retraining and computes the next chunk while the current on
 | ChunkTrust | Chooses how many actions to play before replanning | 6.80 points on 50 RoboTwin 2.0 tasks <Cite id="robotwin-2-2025" />; 50.4% to 57.5% on four real tasks <Cite id="chunktrust-2026" /> |
 
 Asynchronous replanning only helps as long as there is always a non-empty queue of actions <Cite id="libero-dynamic-2026" />.
+
+### What if the next plan arrives late?
+
+A Franka arm picked an object up and placed it in a static scene. It moved 15 times per second. Fang and colleagues added a fixed delay to each run and tested policies that supplied a different number of moves before replanning. AnyH accepted a new requested length from a rule that used the delay <Cite id="anyh-2026" />.
+
+| Moves per plan | 0.2 s added delay | 0.5 s | 1.0 s |
+| --- | --- | --- | --- |
+| Fixed at 8 | 20/20 | 4/20 | 0/20 |
+| Fixed at 16 | 19/20 | 19/20 | 2/20 |
+| Fixed at 32 | 16/20 | 17/20 | 18/20 |
+| Chosen from the delay | 20/20 | 20/20 | 19/20 |
+
+Each cell counts completed physical trials out of 20. The delay rule finished 59 of 60. Eight moves worked at the shortest delay, but the queue ran empty at the longest. In a separate simulation, a conveyor carried the object onward while the arm waited. [Hardware results in table 5](https://arxiv.org/html/2612.04360v1#S4.T5) · [Conveyor protocol](https://arxiv.org/html/2612.04360v1#S4.SS3)
 
 ## Policies can learn to expect delay
 

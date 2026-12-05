@@ -7,6 +7,16 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'anyh-2026', title: 'AnyH: One Action-Chunking Policy for Any Execution Horizon',
+    authors: ['Guian Fang', 'Hai Ci', 'Mike Zheng Shou'], year: 2026,
+    venue: 'arXiv preprint', arxiv: '2612.04360', url: 'https://arxiv.org/abs/2612.04360', type: 'paper',
+  },
+  {
+    id: 'anyh-code-2026', title: 'AnyH: One Action-Chunking Policy for Any Execution Horizon',
+    authors: ['Guian Fang', 'Hai Ci', 'Mike Zheng Shou'], year: 2026, venue: 'AnyH implementation',
+    url: 'https://github.com/Enderfga/AnyH/blob/6c8be6a3eb0fbab7e5ce68a844ef231d0f6cdb4a/README.md', type: 'docs',
+  },
+  {
     id: 'manipisa-2026', title: 'Lower Cost, Better Actions: ManipISA for Open-Weight Robot Agents',
     authors: ['Lei Ye', 'Xin Li', 'Annan Wang', 'Zunhan Wang', 'Lei Yang', 'Ziying Song', 'Jingyang Hu',
       'Xiaotian Chen', 'Kehua Yang', 'Chau Yuen', 'Jie Xiong', 'Hongbo Jiang'],
