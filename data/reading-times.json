@@ -48,7 +48,7 @@
     "minutes": 5
   },
   "manipulation/robot-learning-roadmap": {
-    "words": 819,
+    "words": 852,
     "minutes": 4
   },
   "manipulation/action-spaces": {
@@ -56,7 +56,7 @@
     "minutes": 7
   },
   "manipulation/foundation-models": {
-    "words": 1246,
+    "words": 1259,
     "minutes": 6
   },
   "manipulation/instruction-following": {
@@ -100,8 +100,8 @@
     "minutes": 7
   },
   "rl-sim2real/testing-a-digital-twin": {
-    "words": 1791,
-    "minutes": 9
+    "words": 1966,
+    "minutes": 10
   },
   "rl-sim2real/choosing-robot-training-data": {
     "words": 1802,
@@ -116,8 +116,8 @@
     "minutes": 7
   },
   "world-models/generative-video": {
-    "words": 1771,
-    "minutes": 9
+    "words": 2009,
+    "minutes": 10
   },
   "world-models/jepa": {
     "words": 1414,
@@ -132,7 +132,7 @@
     "minutes": 7
   },
   "world-models/evaluation": {
-    "words": 1495,
+    "words": 1493,
     "minutes": 7
   },
   "world-models/world-models-vs-simulators": {
@@ -160,8 +160,8 @@
     "minutes": 10
   },
   "data-hardware/industrial-deployment": {
-    "words": 2499,
-    "minutes": 12
+    "words": 2643,
+    "minutes": 13
   },
   "data-hardware/robot-learning-stack": {
     "words": 1247,
@@ -248,7 +248,7 @@
     "minutes": 10
   },
   "frontier/zero-shot-and-one-shot": {
-    "words": 1728,
+    "words": 1773,
     "minutes": 9
   },
   "adjacent/autonomous-vehicles": {

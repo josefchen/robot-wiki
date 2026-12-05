@@ -125,12 +125,12 @@ Reading path	Width (CSS px)	Figures	Controls visited	Controls operated	State rea
 /rl-sim2real/why-rl-locomotion/	1280	3	9	9	10	0	0	contact-geometry, demo-or-sim, cube-trials
 /robots-in-3d/	390	2	0	0	0	0	0	model-so-101, model-unitree-g1
 /robots-in-3d/	1280	2	0	0	0	0	0	model-so-101, model-unitree-g1
-/world-models/evaluation/	390	2	9	9	9	1	3	world-model-evaluation-ladder, action-conditioning
-/world-models/evaluation/	1280	2	9	9	9	1	3	world-model-evaluation-ladder, action-conditioning
+/world-models/evaluation/	390	2	10	10	10	1	3	world-model-evaluation-ladder, action-conditioning
+/world-models/evaluation/	1280	2	10	10	10	1	3	world-model-evaluation-ladder, action-conditioning
 /world-models/generative-sim/	390	1	8	8	9	0	0	appearance-physics-push
 /world-models/generative-sim/	1280	1	8	8	9	0	0	appearance-physics-push
-/world-models/generative-video/	390	1	9	9	9	0	0	action-conditioning
-/world-models/generative-video/	1280	1	9	9	9	0	0	action-conditioning
+/world-models/generative-video/	390	1	10	10	10	0	0	action-conditioning
+/world-models/generative-video/	1280	1	10	10	10	0	0	action-conditioning
 /world-models/jepa/	390	1	5	5	6	0	0	jepa-planning
 /world-models/jepa/	1280	1	5	5	6	0	0	jepa-planning
 /world-models/latent-dynamics/	390	1	6	6	8	0	0	latent-imagination
