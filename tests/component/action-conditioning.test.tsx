@@ -15,8 +15,8 @@ function finalBlockX(panel: 'a' | 'b'): number {
 }
 
 const model = (name: RegExp) => screen.getByRole('button', { name });
-const listens = () => model(/^listens to the action$/i);
-const weak = () => model(/^barely follows the action$/i);
+const listens = () => model(/^follows commands$/i);
+const weak = () => model(/^barely responds$/i);
 
 function adjustFold(container: HTMLElement): HTMLElement {
   return container.querySelector<HTMLElement>('[data-figure-fold="adjust"]')!;
@@ -59,14 +59,14 @@ describe('ActionConditioning', () => {
     expect(screen.getByTestId('rollout-panel-a').closest('[data-anatomy-hint]')).not.toBeNull();
     expect(screen.getByTestId('lever-a').style.transform).toBe(leverCss('push-left'));
     expect(screen.getByTestId('lever-b').style.transform).toBe(leverCss('lift'));
-    expect(screen.getByRole('img', { name: /push left and lift gripper, from a video model that listens to the action/i })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /push left and lift gripper, from a video model that follows commands/i })).toBeInTheDocument();
     expect(screen.getByTestId('action-note')).toHaveTextContent(/two different futures/i);
-    expect(screen.getByTestId('action-note')).toHaveTextContent(/the model listens/i);
+    expect(screen.getByTestId('action-note')).toHaveTextContent(/movements match both commands/i);
     expect(sensitivity()).toBeCloseTo(0.419, 3);
     expect(finalBlockX('a')).not.toBe(finalBlockX('b'));
   });
 
-  it('keeps the futures close when the model barely follows the action, while realism stays the same', async () => {
+  it('keeps the futures close when the model barely responds, while realism stays the same', async () => {
     const user = userEvent.setup();
     render(<ActionConditioning />);
     expect(screen.getByTestId('realism-readout')).toHaveTextContent('0.91');

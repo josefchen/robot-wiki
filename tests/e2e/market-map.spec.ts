@@ -640,7 +640,7 @@ test.describe('market map visualization', () => {
       // are the video-model presets.
       {
         route: '/world-models/generative-video/',
-        labels: ['Listens to the action', 'Barely follows the action', 'Reverses pushes'],
+        labels: ['Follows commands', 'Barely responds', 'Reverses pushes'],
       },
       // The reward-weight figure's weighted total, the Eureka replay's labels
       // and the planner figure's controller names sit in "How this was made".

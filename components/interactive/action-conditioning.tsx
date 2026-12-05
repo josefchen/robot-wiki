@@ -55,7 +55,7 @@ type ActionConditioningProps = {
   defaultActionA?: ActionId;
   /** Second command. Default 'lift'. */
   defaultActionB?: ActionId;
-  /** Initial video model. Default 'strong' (listens to the action). */
+  /** Initial video model. Default 'strong' (follows commands). */
   defaultConditioning?: Conditioning;
   className?: string;
 };
@@ -81,8 +81,8 @@ const SENSITIVITY_FULL_SCALE = 0.6;
 const FRAME_S = 0.7;
 
 const MODEL_LABEL: Record<Conditioning, string> = {
-  strong: 'Listens to the action',
-  weak: 'Barely follows the action',
+  strong: 'Follows commands',
+  weak: 'Barely responds',
   reversed: 'Reverses pushes',
 };
 
@@ -198,7 +198,7 @@ function comparisonNote(first: ActionId, second: ActionId, model: Conditioning):
       ? 'The gripper lifts as commanded. The push sends the block the wrong way.'
       : 'Both blocks move opposite to their commands. The distance between the paths stays the same as for correct pushes.';
   }
-  return model === 'strong' ? 'Two different futures. The model listens to the commands.' : 'The futures differ slightly. Both mostly follow the same path.';
+  return model === 'strong' ? 'Two different futures. The movements match both commands.' : 'The futures differ slightly. Both mostly follow the same path.';
 }
 
 export function ActionConditioning({
@@ -361,7 +361,7 @@ export function ActionConditioning({
             Right screen: {nameB.toLowerCase()}
           </span>
           {'.'}
-          <span className="mt-1 block text-[15px] leading-snug text-text" data-testid="action-note">{note}</span>
+          <span aria-live="polite" aria-atomic="true" className="mt-1 block text-[15px] leading-snug text-text" data-testid="action-note">{note}</span>
         </>
       }
       readout={readout}
@@ -442,7 +442,7 @@ export function ActionConditioning({
         </>
       }
       stage={stage}
-      caption="Choose opposite pushes under Adjust more. Switch between correct and reversed pushes, then compare the blocks and the upper dial."
+      caption="Try reversing the pushes. Watch the blocks and compare the upper dial with its reading for the same commands in the first model."
       method={
         <>
           <p>

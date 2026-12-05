@@ -8,7 +8,7 @@ import type { Citation } from '../schemas/citation.ts';
 export const ADDITIONS: Citation[] = [
   {
     id: 'enchanted-tools-sale-2026',
-    title: 'Enchanted Tools – Recherche de repreneurs en plan de cession',
+    title: 'Enchanted Tools - Recherche de repreneurs en plan de cession',
     authors: ['2M & Associés'], year: 2026, venue: 'Court-appointed administrator, sale notice',
     url: 'https://aj-2m.com/annonces/enchanted-tools-recherche-de-repreneurs-en-plan-de-cession', type: 'docs',
   },

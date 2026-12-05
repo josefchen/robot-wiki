@@ -615,7 +615,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/action-conditioning.tsx',
     route: '/world-models/generative-video/',
     quantityNames: ['sensitivity', 'realism'],
-    text: 'With a model that listens to the action, push left and lift gripper lead to different futures across 4 imagined frames: action sensitivity is 0.419, above the 0.30 threshold, while visual realism stays 0.91 for both models.',
+    text: 'With opposite pushes the blocks move apart over four imagined frames. The action sensitivity is 0.375 and illustrative realism is fixed at 0.91. Reversing the pushes preserves their separation while reversing both directions.',
   },
   {
     component: 'RewardShaping',
