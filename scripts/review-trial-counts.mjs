@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import matter from 'gray-matter';
 import { JSDOM } from 'jsdom';
 import { CITATIONS } from '../data/citations.ts';
-import { checkActChunks, checkAlarmClock, checkAnyH, checkCleo } from './review-action-evidence.mjs';
+import { checkActChunks, checkAlarmClock, checkAnyH, checkCleo, checkSmolPretraining } from './review-action-evidence.mjs';
 import { checkFrontierStops, checkLightNav } from './review-navigation-evidence.mjs';
 import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkGripWorld, checkPlannerWait } from './review-world-models.mjs';
@@ -229,6 +229,7 @@ export async function checkTrialCounts() {
   const checks = [
     ['content/classical/testing-robot-navigation.mdx', body => checkLightNav(body, readPublic)],
     ['content/classical/testing-robot-navigation.mdx', body => checkFrontierStops(body, readPublic)],
+    ['content/manipulation/vla-models.mdx', body => checkSmolPretraining(body, readFileSync('content/manipulation/robot-learning-roadmap.mdx', 'utf8'), readPublic)],
     ['content/manipulation/action-chunking.mdx', checkActChunks],
     ['content/manipulation/realtime-execution.mdx', body => checkAnyH(body, readPublic)],
     ['content/frontier/reliability-gap.mdx', body => checkAlarmClock(body, readPublic)],

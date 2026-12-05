@@ -104,3 +104,26 @@ export async function checkCleo(body, read, story = DEVELOPMENTS.find(row => row
   }
 }
 
+
+/** Check the reported run and the supported hardware wherever the wiki compares the two. */
+export async function checkSmolPretraining(body, roadmap, read) {
+  const url = 'https://arxiv.org/html/2506.01844v1#S4.SS3';
+  const dom = new JSDOM(await read(url));
+  try {
+    const section = dom.window.document.getElementById('S4.SS3');
+    const passage = section?.textContent.replace(/\s+/g, ' ') ?? '';
+    const pretraining = Number(passage.match(/Pretraining was conducted using (\d+) GPUs?/i)?.[1]);
+    const singleSupported = /can easily be trained on a single GPU/i.test(passage);
+    if (!pretraining || !singleSupported) throw new Error('Review the SmolVLA hardware and the distinction between capacity and the recorded run.');
+    const results = [
+      { route: '/manipulation/vla-models/', line: body.split('\n').find(line => line.includes('four GPUs for pretraining')) },
+      { route: '/manipulation/robot-learning-roadmap/', line: roadmap.split('\n').find(line => line.startsWith('| SmolVLA |')) },
+    ].map(({ route, line = '' }) => ({ route, matches: line.includes('<Cite id="smolvla-2025"') &&
+      /(?:small enough to train|can train) on (?:a single|one) GPU/i.test(line) &&
+      /used (?:\*\*)?four(?: GPUs)? for pretraining/i.test(line) }));
+    return { url, unit: 'GPUs used for pretraining versus support for single-GPU training', pretraining,
+      singleSupported, results, matches: body.includes(url) && pretraining === 4 && results.every(row => row.matches) };
+  } finally {
+    dom.window.close();
+  }
+}
