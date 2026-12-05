@@ -7,6 +7,7 @@ order: 7
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - cleo-robot-dev-2026
   - simplevla-rl-2025
   - anchor-runtime-2026
   - zero-tracker-2026
@@ -157,6 +158,12 @@ SimScale started from **one human demonstration in simulation per task**. Its la
 Zhu and colleagues built a simulated copy of each of two physical tasks, then varied the lights, objects and starting poses during training. On the real robot the policy inserted a plate on **20 of 20 attempts** and put tape in a drawer on **19 of 20**. The team supplied zero real demonstrations and did no physical fine-tuning. It had already built a simulator for each job. The researchers traced the missed drawer attempt to the tape sliding deeper into the gripper than it did in simulation <Cite id="agentic-data-curation-2026" />. [The two hardware tests](https://arxiv.org/html/2612.06252v1#S4.T4)
 
 If the next job uses another type of tape, measure how far it slides during a grasp and run the same test again. A different team started its drawer model from one image and awarded half credit for putting the tape inside. [Work out how often that drawer closed](/rl-sim2real/sim2real-transfer/#how-many-drawers-did-the-robot-close)
+
+### When did real pickups change the simulator?
+
+Cléo built a simulator from one observation of the physical scene. It generated demonstrations there and trained a policy to copy them. No person demonstrated the task. The real robot still supplied feedback. When cups landed beyond the range used in simulation, Cléo widened that range before training again <Cite id="cleo-robot-dev-2026" />.
+
+The first policy picked up an object in **11 of 60 physical attempts**. The sixth succeeded in **53 of 60**. That included 29 of 30 attempts on the easier objects and 24 of 30 on the harder ones, which included keys, a bracelet and pliers. The sixth policy also succeeded in 66 of 70 simulated attempts using different objects. To measure first-time transfer, set aside a fresh object before using any of its failures to revise the simulator. [Pickup results by version and difficulty](https://cleo.blog/#pickup)
 
 ### Does a partially completed task count as success?
 

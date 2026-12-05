@@ -7,6 +7,12 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'cleo-robot-dev-2026', title: 'From Robot-Use To Robot-Dev Agents',
+    authors: ['Junyi Zhang', 'Wenli Xiao', 'Zihan Wang', 'Jiaxin Ge', 'Chuyao Fu', 'Haozhe Jiang', 'Ken Zheng',
+      'Shaofeng Yin', 'Xiuyu Li', 'Pieter Abbeel', 'Guanya Shi', 'Trevor Darrell', 'Angjoo Kanazawa', 'Haiwen Feng'],
+    year: 2026, venue: 'Cléo project report', url: 'https://cleo.blog/', type: 'blog',
+  },
+  {
     id: 'knowing-when-to-yield-2026', title: 'Knowing When to Yield: An Anatomy of Runtime Failure Alarms for Chunked Diffusion Policies',
     authors: ['Rui Zhu', 'Gaoyuan Du', 'Ivy Liang', 'Ruixuan Liu', 'Jian Cui', 'Xurui Li',
       'Chen Xiong', 'Zihao Wang', 'Chenchao Zhao', 'Yuchu Liu', 'Haixu Tang'],

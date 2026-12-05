@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import matter from 'gray-matter';
 import { JSDOM } from 'jsdom';
 import { CITATIONS } from '../data/citations.ts';
-import { checkActChunks, checkAlarmClock, checkAnyH } from './review-action-evidence.mjs';
+import { checkActChunks, checkAlarmClock, checkAnyH, checkCleo } from './review-action-evidence.mjs';
 import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkGripWorld, checkPlannerWait } from './review-world-models.mjs';
 import { checkMarketPrices, checkQuoteTerms } from './review-market-prices.mjs';
@@ -233,6 +233,7 @@ export async function checkTrialCounts() {
     ['content/data-hardware/data-market.mdx', body => checkMarketPrices(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkQuoteTerms(body, readPublic)],
     ['content/frontier/zero-shot-and-one-shot.mdx', trackerMeans],
+    ['content/frontier/zero-shot-and-one-shot.mdx', body => checkCleo(body, readPublic)],
     ['content/world-models/evaluation.mdx', body => checkGripWorld(body, readPublic)],
     ['content/world-models/world-models-vs-simulators.mdx', body => checkPlannerWait(body, readPublic)],
     ['content/data-hardware/robojev-success-detection.mdx', judgeCounts],

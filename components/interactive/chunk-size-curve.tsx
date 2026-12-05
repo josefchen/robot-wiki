@@ -58,6 +58,7 @@ export function ChunkSizeCurve({ defaultChunkSize = 100, episodeSteps = 400, cla
               ))}
             </tbody>
           </table>
+          <p className="mt-2 font-sans text-sm text-muted">The researchers trained a separate policy for each row.</p>
           <div className="mt-6 space-y-2 font-sans text-base text-text">
             <p className="font-semibold">How many policy calls for {steps} moves?</p>
             {interactive && (
@@ -69,14 +70,14 @@ export function ChunkSizeCurve({ defaultChunkSize = 100, episodeSteps = 400, cla
                 <SliderEnds low="1 move" high={MAX_CHUNK + ' moves'} />
               </div>
             )}
-            <p data-figure-readout="" aria-live="polite" aria-atomic="true" className="tabular-nums">
+            <p data-figure-readout="" aria-live="polite" aria-atomic="true" className="tabular-nums" style={{ fontSize: 'inherit' }}>
               At {moves} {moves === 1 ? 'move' : 'moves'} per call, the robot needs <strong>{calls} {calls === 1 ? 'call' : 'calls'}</strong>.
               {last !== moves && <> The last call supplies {last} {last === 1 ? 'move' : 'moves'}.</>}
             </p>
           </div>
         </FigureStage>
       }
-      caption="Each length used a separately trained policy. The robot executed the whole chunk before using a fresh observation."
+      caption="The robot executed the whole chunk before using a fresh observation."
       method={
         <>
           <p>For cube transfer and peg insertion, Zhao and colleagues trained with human and scripted demonstrations.

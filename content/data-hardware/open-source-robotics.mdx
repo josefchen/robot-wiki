@@ -7,6 +7,7 @@ order: 11
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - microduck-sensor-frame-2026
   - anyh-code-2026
   - rlinf-arx5-2026
   - openamrobot-rc1-2026
@@ -139,6 +140,12 @@ GELLO maps the joints of a small leader arm onto a robot. UMI records handheld g
 ToddlerBot and Berkeley Humanoid Lite publish walking platforms. RoboParty’s RP1 index links separately to mechanics, electronics, robot descriptions and software. Pollen’s Reachy Mini is a desktop robot. Its SDK is Apache-2.0 and its hardware designs carry a noncommercial licence. [ToddlerBot](https://github.com/hshi74/toddlerbot) · [Berkeley Humanoid Lite](https://lite.berkeley-humanoid.org/) · [RoboParty RP1](https://github.com/Roboparty/RP1) · [Reachy Mini terms](https://github.com/pollen-robotics/reachy_mini#license)
 
 Menlo Research’s Asimov 1 release includes mechanical and electrical CAD and meshes for simulation. The hardware uses CERN-OHL-S-2.0 and the repository provides a separate software licence. Cyclotron supplies BSD-licensed training code. A September checkpoint includes an ONNX walking policy and its settings. The December paper names the training code but does not identify the checkpoint used on its three builds <Cite id="asimov-locomotion-2026" />. [Asimov 1 design files](https://github.com/menloresearch/asimov-1/tree/8706ae89295b99c15a0d1a02eb2e5c9e77090718) · [Cyclotron](https://github.com/menloresearch/cyclotron/tree/8872e0a3364b26b560c81d2fcf94a748124dcf73) · [Example walking checkpoint](https://huggingface.co/Menlo/asimov1-locomotion-26-09-24/tree/0f4605a0077fc3b10c05f8297f3a484c555f2e5c) · [What changed at the ankle](/rl-sim2real/legged-locomotion/#can-one-walking-policy-control-three-builds)
+
+### Which way does Microduck measure distance?
+
+Pollen Robotics publishes an Apache-2.0 SDK and a separate MuJoCo training environment for its small biped, Microduck. An exported model pointed the head’s time-of-flight distance sensor two degrees above the camera. The hardware design showed the two looked in parallel. On 4 December the maintainers corrected the sensor direction in nine model files and kept its position fixed <Cite id="microduck-sensor-frame-2026" />. [Robot SDK and licence](https://github.com/pollen-robotics/microduck/tree/600d1236da80cde78352cdf07cb6efb3da3f2020) · [Training environment and licence](https://github.com/pollen-robotics/microduck_rl/tree/29fe1f1a50ba2f05f196c3979da8b42622413d21)
+
+In the walking model, find the entries called `head_camera` and `tof`. Their orientations now match, but their positions differ. At the edge of a shelf, the two sensors can therefore look past different sides of the edge. [Compare the two entries in the walking model](https://github.com/pollen-robotics/microduck_rl/blob/29fe1f1a50ba2f05f196c3979da8b42622413d21/src/mjlab_microduck/robot/microduck/robot_walk.xml#L399-L407)
 
 ## Train a policy from public data
 

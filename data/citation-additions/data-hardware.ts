@@ -7,6 +7,16 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'microduck-sensor-frame-2026', title: 'MJCF: ToF site parallel to the camera',
+    authors: ['Pollen Robotics'], year: 2026, venue: 'Microduck model change 98',
+    url: 'https://github.com/pollen-robotics/microduck_rl/pull/98', type: 'docs',
+  },
+  {
+    id: 'hf-fall-open-source-2026', title: 'State of Open Source on Hugging Face: Fall 2026',
+    authors: ['Ian Reynolds', 'Avijit Ghosh', 'Brigitte Tousignant', 'Adina Yakefu', 'Irene Solaiman'],
+    year: 2026, venue: 'Hugging Face', url: 'https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026', type: 'blog',
+  },
+  {
     id: 'rlinf-arx5-2026', title: 'ARX X5',
     authors: ['RLinf'], year: 2026, venue: 'ARX5 integration, revision e8e673a',
     url: 'https://github.com/RLinf/RLinf/blob/e8e673a665f8ef229c8d619badc4671a028a2d7a/docs/source-en/rst_source/examples/embodied/arx5.rst', type: 'docs',

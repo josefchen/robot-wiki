@@ -60,7 +60,8 @@ export async function checkAlarmClock(body, read, story = DEVELOPMENTS.find(row 
   const rows = await paperRows(read, url);
   const conditions = rows.find(row => row[0] === 'signal')?.slice(1);
   const scores = rows.find(row => row[0] === 'Episode length (null)')?.slice(1);
-  if (!scores || !conditions || conditions.length !== 4 || scores.length !== conditions.length ||
+  const regimes = ['Push-T strong', 'Can strong', 'Push-T weak', 'Square weak'];
+  if (!scores || !conditions || conditions.join('|') !== regimes.join('|') || scores.length !== conditions.length ||
       scores.some(score => !/^(?:0|1)\.\d{3}$/.test(score) || Number(score) > 1) ||
       !body.includes(url) || story?.sourceUrl !== url) throw new Error('Missing the four episode-length comparisons.');
   const minimum = Math.min(...scores.map(Number));
@@ -68,3 +69,38 @@ export async function checkAlarmClock(body, read, story = DEVELOPMENTS.find(row 
   return { url, unit: 'AUROC from completed simulated episode length across four policy regimes', conditions, scores, minimum,
     matches: body.includes(phrase) && story.means.includes(phrase) };
 }
+
+export async function checkCleo(body, read, story = DEVELOPMENTS.find(row => row.id === 'cleo-pickup-feedback')) {
+  const url = 'https://cleo.blog/#pickup';
+  const dom = new JSDOM(await read(url));
+  try {
+    const doc = dom.window.document;
+    function trial(chart, label) {
+      const node = doc.querySelector(`svg[aria-labelledby="${chart}"] circle[data-tip^="${label}|"]`);
+      const match = node?.getAttribute('data-tip')?.match(/\((\d+)\/(\d+)\)/);
+      if (!match || Number(match[1]) > Number(match[2]) || Number(match[2]) < 1) {
+        throw new Error('Missing or invalid Cléo pickup count for ' + label);
+      }
+      return { successes: Number(match[1]), attempts: Number(match[2]), words: match[1] + ' of ' + match[2] };
+    }
+    const chart = 'pickup-success-title';
+    const first = trial(chart, 'V1 · Real robot'), last = trial(chart, 'V6 · Real robot');
+    const sim = trial(chart, 'V6 · Simulation');
+    const easy = trial('pickup-difficulty-title', 'V6 · Easy objects'), hard = trial('pickup-difficulty-title', 'V6 · Hard objects');
+    const article = body.split('### When did real pickups change the simulator?')[1]?.split('\n#')[0] ?? '';
+    const text = article.replaceAll('**', '');
+    const feedback = doc.getElementById('student')?.textContent ?? '';
+    const differentObjects = [...doc.querySelectorAll('figcaption')].some(caption => caption.textContent.includes('with different objects'));
+    const matches = story?.sourceUrl === url && text.includes(url) && differentObjects &&
+      feedback.includes('real cups landed outside the simulated range') && text.includes('cups landed beyond the range') &&
+      text.includes(first.words + ' physical attempts') && text.includes('sixth succeeded in ' + last.words) &&
+      text.includes(easy.words + ' attempts on the easier objects') && text.includes(hard.words + ' on the harder ones') &&
+      text.includes(sim.words + ' simulated attempts using different objects') &&
+      easy.successes + hard.successes === last.successes && easy.attempts + hard.attempts === last.attempts &&
+      story.means.includes('first policy succeeded in ' + first.words) && story.means.includes('sixth in ' + last.words);
+    return { url, unit: 'physical pickups by policy version, with the sixth version split by difficulty', first, last, easy, hard, sim, matches };
+  } finally {
+    dom.window.close();
+  }
+}
+

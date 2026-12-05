@@ -7,6 +7,8 @@ order: 2
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - hf-fall-open-source-2026
+  - open-humanwam-50k-card-2026
   - open-x-embodiment-2023
   - droid-2024
   - armnetbench-v01-2026
@@ -87,7 +89,7 @@ A robot tries to pick up a ring while three cameras watch. That gives you three 
 
 <DatasetTable className="my-6 wide-measure" />
 
-A trajectory can last eight seconds or eight minutes: on average about 17 seconds in DROID and 11 seconds in AgiBot World <Cite id="droid-2024" /> <Cite id="agibot-world-2025" />. Some datasets report their size in bytes (NVIDIA's open Physical AI dataset is 15 terabytes for more than 320,000 trajectories <Cite id="nvidia-physical-ai-dataset-2025" />) or in hours (more than 1,200 hours of teleoperated data in 10,000 demonstrations for the 2025 BEHAVIOR Challenge <Cite id="behavior-challenge-2025" />).
+A trajectory lasts about 17 seconds on average in DROID and 11 seconds in AgiBot World <Cite id="droid-2024" /> <Cite id="agibot-world-2025" />. NVIDIA reports 15 terabytes for more than 320,000 trajectories <Cite id="nvidia-physical-ai-dataset-2025" />. The 2025 BEHAVIOR Challenge recorded more than 1,200 hours in 10,000 teleoperated demonstrations <Cite id="behavior-challenge-2025" />.
 
 <DatasetRunsHours className="my-6" />
 
@@ -143,7 +145,10 @@ RoboMIND reports 107,000 successful trajectories (305.5 hours of real and simula
 
 Although RoboMIND's [dataset card](https://huggingface.co/datasets/x-humanoid-robomind/RoboMIND) lists an Apache-2.0 license, downloading the data is subject to access conditions <Cite id="robomind-dataset-card" />.
 
-## The largest new releases record people
+<span id="the-largest-new-releases-record-people" />
+## Who performed the recorded actions?
+
+Hugging Face reported on 30 November that the number of robotics datasets on its Hub had grown fifteenfold in a year. Open-HumanWAM-50K alone drew more than 900,000 downloads in the preceding 30 days. Its videos show people manipulating objects. A download measures access to a dataset. To count robot attempts, look for recordings of a robot and an identifier for each attempt <Cite id="hf-fall-open-source-2026" /> <Cite id="open-humanwam-50k-card-2026" />. [Inspect the clip index and its fields](https://huggingface.co/datasets/DAGroup-PKU/Open-HumanWAM-50K/blob/9da483ca2e22fcd936e9f92da91806cf4de7a899/README.md)
 
 Community data now trains real models: SmolVLA was trained on community-collected data with fewer than 30,000 episodes <Cite id="smolvla-2025" />, and π0.5 saw a 5.8% increase in overall success rate when continually pretrained on AXIS, a dataset collected by the community <Cite id="axis-2026" />.
 
@@ -157,7 +162,7 @@ Community data now trains real models: SmolVLA was trained on community-collecte
 | RoboCasa365 (2026) | Simulated: 365 tasks in 2,500 kitchens, over 600 hours of human and 1,600 of synthetic demonstrations <Cite id="robocasa365-2026" /> |
 | Human-1M-100K (NVIDIA, November 2026) | 100,000 hours of egocentric work video with hand and head tracking from 41,288 collectors; CC BY 4.0 <Cite id="human-1m-100k-2026" /> |
 | HubEgo-100K v1.0 (November 2026) | 10,124 hours of head-camera video with inertial readings, 83% recorded in workplaces. CC BY 4.0 <Cite id="hubego-v1-2026" /> |
-| Open-HumanWAM-50K (2026) | 50,000 annotated hours <Cite id="open-humanwam-2026" /> |
+| Open-HumanWAM-50K (2026) | 50,000 hours of first-person human video with hand motion and task descriptions <Cite id="open-humanwam-2026" /> |
 | EgoVerse (2026) | 1,362 hours from 2,087 demonstrators <Cite id="egoverse-2026" /> |
 | TacClaw-Infinity (2026) | Over 10,000 hours of handheld recordings with fingertip touch, maker-reported <Cite id="tacclaw-infinity-2026" /> |
 | TouchScale (October 2026) | 500 hours of instructed tasks: head RGB-D and wrist video, 880-taxel touch gloves on both hands; 100 hours (15,324 episodes) posted behind access conditions, CC BY-NC 4.0 <Cite id="touchscale-2026" /> <Cite id="touchscale-dataset-card" /> |
