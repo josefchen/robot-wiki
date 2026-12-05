@@ -7,6 +7,11 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'rlinf-diffusionart-libero-2026', title: 'DiffusionART on LIBERO Object and Spatial',
+    authors: ['RLinf'], year: 2026, venue: 'Training configurations and results, revision 64d6d0b',
+    url: 'https://github.com/RLinf/RLinf/blob/64d6d0b0804ada59898f90e72b8ca978004392e0/docs/source-en/rst_source/examples/diffusion_art.rst', type: 'docs',
+  },
+  {
     id: 'microduck-sensor-frame-2026', title: 'MJCF: ToF site parallel to the camera',
     authors: ['Pollen Robotics'], year: 2026, venue: 'Microduck model change 98',
     url: 'https://github.com/pollen-robotics/microduck_rl/pull/98', type: 'docs',

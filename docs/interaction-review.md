@@ -2,6 +2,8 @@
 
 ## 5 December 2026
 
+The project watch caught RLinf adding two training methods at 13:56 UTC. The method ahead at the last round came second on its best earlier score. The open-project guide and news page lead to one worked comparison. [Which training round counts?](../content/manipulation/rl-finetuning.mdx#which-training-round-counts) · [What changed between the two repository checks](reviews/2026-12-05-navigation-and-handoffs.md#the-repository-watch-caught-a-release-during-verification)
+
 The navigation lesson scores two routes, and the chunk figures now distinguish a computed path from a measured robot outcome. A cross-article hardware check corrected the SmolVLA training claim in two lessons. [Navigation scores, project licences, corpus comparisons and browser evidence](reviews/2026-12-05-navigation-and-handoffs.md)
 
 The action-chunk chart now shows the five lengths the ACT researchers tested. Its slider computes the number of plans a task needs. A second fix lets a reader see a recorded filter run when scripts are slow or disabled. Six dated developments connect hardware and simulation evidence to eight revised articles. The repository scan caught a MuJoCo friction correction as it landed. [Original measurements, release files and browser checks](reviews/2026-12-05-action-chunks-and-feedback.md)
@@ -14,7 +16,7 @@ The preceding pass compares three ten-hour dataset orders, corrects two supplier
 
 The open-project guide now includes Asimov 1, OpenCaP and Molmo 3. A recount of 7,560 released episodes shows which generated programs could stack cubes from sensors. The Foundation Models lesson corrects Skild’s one-shot score and asks which test would isolate the value of pretraining. The comparison of computing costs has a phone reading path for each measurement. [Experiments, releases and corpus review](reviews/2026-12-05-what-transferred.md)
 
-The editorial branch now has 70 articles and 64 dated developments. The open robotics guide traces hand designs, model weights and simulator tests to their releases. The RoboJev lesson links one false acceptance to both original camera views, and the hand comparison separates two ORCA configurations at the same motion count. [Release evidence, counts and reader checks](reviews/2026-12-05-open-initiatives.md)
+The 70-article edition with 64 developments introduced the open robotics guide. The RoboJev lesson links one false acceptance to both original camera views, and the hand comparison separates two ORCA configurations at the same motion count. [Release evidence, counts and reader checks](reviews/2026-12-05-open-initiatives.md)
 
 The preceding export had 68 articles and 63 dated developments. A new article compares a smaller robot policy with its teacher on three arms. Other lessons recover physical drawer counts from a one-shot paper, check a reconstructed walking route against outdoor evidence and distinguish a startup’s inspection funding from a customer’s usable readings. The terrain figure now reports when all 24 sensors give it nothing to compare. The news search reached 03:18 UTC. [Measurements, source window and verification](reviews/2026-12-05-student-transfer.md)
 

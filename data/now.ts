@@ -618,6 +618,19 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 
 export const DEVELOPMENTS: readonly Development[] = [
   {
+    id: 'rlinf-libero-checkpoints',
+    date: '2026-12-05',
+    area: 'models',
+    what: 'RLinf released two ways to fine-tune a robot policy on ten simulated LIBERO tasks.',
+    means: 'The method that led at the final training round came second when the team compared the best score from each run',
+    doesNotMean: 'Each method had one training run. Repeating both would show how stable the ordering is',
+    sourceUrl: 'https://github.com/RLinf/RLinf/blob/64d6d0b0804ada59898f90e72b8ca978004392e0/docs/source-en/rst_source/examples/diffusion_art.rst',
+    sourceTitle: 'RLinf, DiffusionART joint ten-task Spatial results (5 Dec 2026)',
+    sourceType: 'primary',
+    wording: '500 trajectories per evaluation',
+    reading: { href: '/manipulation/rl-finetuning/#which-training-round-counts', label: 'Score the final and best checkpoints' },
+  },
+  {
     id: 'mujoco-friction-limit',
     date: '2026-12-05',
     area: 'models',

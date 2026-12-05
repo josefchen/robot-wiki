@@ -7,6 +7,7 @@ order: 9
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - rlinf-diffusionart-libero-2026
   - loopengine-2026
   - dagger-2011
   - dppo-2024
@@ -78,7 +79,7 @@ import { AdvantageScrubber } from '@/components/interactive/advantage-scrubber';
 import { ExpoFtResults } from '@/components/interactive/expo-ft-results';
 import { RlMethodsTable } from '@/components/mdx/rl-methods-table';
 
-RL fine-tuning improves a pretrained robot policy with <Term id="reinforcement-learning">reinforcement learning</Term>: the robot performs a task, a reward is computed for that trial, and the policy is adapted to encourage behavior that did well. Imitation learning alone is brittle to compounding errors that carry the robot off its demonstrations <Cite id="dagger-2011" />. Reliable success is much harder than occasional success <Cite id="pistar06-blog-2025" />.
+In <Term id="reinforcement-learning">reinforcement learning</Term>, a robot tries a task and earns a reward for the outcome. Fine-tuning uses those attempts to update a policy that already knows some moves. A robot trained on demonstrations can make a small error and reach a position its teacher never showed it <Cite id="dagger-2011" />.
 
 <Image id="hil-serl-tasks-2024" />
 
@@ -187,6 +188,14 @@ SeeQ predicts the current subtask so it can score candidate actions for that sta
 Check what counted as a success and whether the robot acted in simulation or on hardware. Then look at the demonstrations and practice each policy had before the test.
 
 <RlMethodsTable className="my-6 wide-measure" />
+
+### Which training round counts?
+
+RLinf trained two π₀ policies on the same ten simulated LIBERO Spatial tasks. One method grouped attempts that started in the same place. The other grouped actions taken in similar states. Each evaluation covered 500 attempts <Cite id="rlinf-diffusionart-libero-2026" />.
+
+At round 200 the first method finished **370 of 500** attempts and the second **363 of 500**. Compare their best rounds and the order reverses. The first peaked at **375** in round 190, the second at **388** in round 170.
+
+To keep an earlier policy, turn on checkpoint saving before training. The supplied setup records the scores but leaves saving off. The team trained each method once. Repeating both runs would show how often the order holds. [Results and checkpoint settings](https://github.com/RLinf/RLinf/blob/64d6d0b0804ada59898f90e72b8ca978004392e0/docs/source-en/rst_source/examples/diffusion_art.rst)
 
 ## RL now ships in foundation models and fleets
 

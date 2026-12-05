@@ -1,6 +1,6 @@
 # Where a robot stops, and when its next plan arrives
 
-5 December 2026. The previous editorial revision was `a0f9f7e6e`. The public site at `3a543a60b` served 60 articles and 14 developments when checked at 13:42 UTC. This editorial edition has 71 articles and 86 developments. [Previous edition](https://github.com/josefchen/robot-wiki/commit/a0f9f7e6ec3a2dfa648e6928754e48e0666e0f6e) · [Public wiki](https://robot-wiki.com/)
+5 December 2026. The previous editorial revision was `a0f9f7e6e`. The public site at `3a543a60b` served 60 articles and 14 developments. The navigation update brought the editorial edition to 71 articles and 86 developments. A software release caught during verification supplied its 87th. [Previous edition](https://github.com/josefchen/robot-wiki/commit/a0f9f7e6ec3a2dfa648e6928754e48e0666e0f6e) · [Public wiki](https://robot-wiki.com/)
 
 ## Which edits changed what a reader could conclude?
 
@@ -50,6 +50,10 @@ Taste 2.0.0, pinned at `f624f37a8c650b9cc550253104925efe4c8de246`, passed source
 At each of 390 and 1280 pixels, the browser inspected 74 routes containing an article figure or question. It found 133 placements of 127 distinct figures, operated 480 enabled controls, sampled 567 resulting states and checked feedback for all 87 answers to 29 questions. The record contains one row per route and width. When a screen-reader test found that the two drawing names omitted a plotted quantity, each was renamed. All controls and answers on those two routes were exercised again in the new export. On the other 72 routes, the complete rendered figure and question elements were byte-identical between the two exports. The guided How Robots Work lesson has separate step and label checks. [Route-by-route browser results](2026-12-05-navigation-reader-checks.tsv)
 
 The release build validated 97 exported HTML pages, 93 sitemap URLs and 2,055 distinct cited sources. The complete unit and component suite passed 7,019 tests, with one existing skip. The two components’ 30 tests also passed after the drawing names changed. One early-choice browser check failed while two exports were being built. With the export held fixed it passed four successive runs. [Source and layout gates](../../package.json) · [Guided-lesson label workflow](../../.github/workflows/explainer-labels.yml)
+
+## The repository watch caught a release during verification
+
+The 14:10 UTC run checked all 122 project revisions again. RLinf had merged its LIBERO training configurations at 13:56 UTC. The December 4 ARX X5 release covered a physical pair of arms. The new experiment uses simulated tasks. In the researchers’ joint ten-task table, multiply each success rate by 500. The natural-anchor and state-cluster methods finished 370 and 363 attempts in the final round. Their best evaluations finished 375 and 388. The default settings leave checkpoint saving off. Someone hoping to use the best earlier policy must change that setting before the run. The fine-tuning lesson holds the example, with links from the project guide and the news item. [Merged release](https://github.com/RLinf/RLinf/pull/1793) · [Results and settings](https://github.com/RLinf/RLinf/blob/64d6d0b0804ada59898f90e72b8ca978004392e0/docs/source-en/rst_source/examples/diffusion_art.rst)
 
 ## What to check next
 

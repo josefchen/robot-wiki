@@ -133,6 +133,8 @@ RLinf’s December 4 release supports collecting demonstrations with two ARX X5 
 
 The operator ends an attempt with **X** for success or **A** for failure. During collection the software saves the successes and discards the failures. During evaluation it scores both. If an operator marked seven successes and three failures, the saved collection would have seven demonstrations. The evaluation success rate would be seven out of ten. The example counts illustrate the rule.
 
+RLinf also trains policies in simulation. [Compare two methods on the same ten LIBERO tasks](/manipulation/rl-finetuning/#which-training-round-counts).
+
 ### Record a human demonstration
 
 GELLO maps the joints of a small leader arm onto a robot. UMI records handheld gripper demonstrations. The two rigs preserve different information about the operator’s motion <Cite id="gello-2023" /> <Cite id="umi-2024" />. [GELLO](https://github.com/wuphilipp/gello_software) · [UMI](https://github.com/real-stanford/universal_manipulation_interface)
