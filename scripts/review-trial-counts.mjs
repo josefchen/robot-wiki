@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { setTimeout as delay } from 'node:timers/promises';
 import matter from 'gray-matter';
 import { JSDOM } from 'jsdom';
 import { CITATIONS } from '../data/citations.ts';
@@ -10,9 +11,18 @@ import { checkInjuryExposure, checkIntendedSupports, checkTactileTrials } from '
 import { checkMarketPrices, checkQuoteTerms } from './review-market-prices.mjs';
 
 async function readPublic(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(45000) });
-  if (!response.ok) throw new Error('HTTP ' + response.status + ' for ' + url);
-  return response.text();
+  const read = async () => {
+    const response = await fetch(url, { signal: AbortSignal.timeout(45000) });
+    if (!response.ok) throw new Error('HTTP ' + response.status + ' for ' + url);
+    return response.text();
+  };
+  try {
+    return await read();
+  } catch (error) {
+    if (!(error instanceof TypeError) && error.name !== 'TimeoutError') throw error;
+    await delay(500);
+    return read();
+  }
 }
 
 async function judgeCounts(body) {
