@@ -527,6 +527,11 @@ if (values['out-dir']) {
   if (report.sourceUpdates) {
     const { papers, repositories, sampledPapers } = report.sourceUpdates;
     console.log('Recent robotics papers:', papers.total ?? papers.detail);
+    if (papers.abstractReview) {
+      const a = papers.abstractReview;
+      console.log('Robotics abstracts read:', a.checked, 'of', a.expected, 'with', a.additionalMatches, 'topic matches beyond', a.titleMatches, 'in titles');
+      for (const failure of a.errors) console.log('Abstracts to retry:', failure.ids.join(', '), failure.detail);
+    }
     for (const e of papers.entries ?? []) {
       if (e.withdrawalMention) console.log('Withdrawal check:', e.url, e.currentStatus, e.citedOn);
     }
@@ -550,5 +555,5 @@ if (values['out-dir']) {
 if (renderedFigures.registry?.differences.length) process.exitCode = 1;
 if (report.proseLint.status !== 'passed' || report.liveChecks.some(result => result.status !== 'matched')) process.exitCode = 1;
 const papers = report.sourceUpdates?.papers;
-if (papers && (papers.status !== 'checked' || papers.entries.some(e => e.citedOn.length && e.currentStatus === 'withdrawn'))) process.exitCode = 1;
+if (papers && (papers.status !== 'checked' || papers.abstractReview?.status !== 'checked' || papers.entries.some(e => e.citedOn.length && e.currentStatus === 'withdrawn'))) process.exitCode = 1;
 if (report.sourceUpdates?.sampledPapers.some(e => e.status === 'withdrawn')) process.exitCode = 1;

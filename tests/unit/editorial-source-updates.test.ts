@@ -10,6 +10,8 @@ const listing = '<div id="dlpage"><div class="paging">Total of 1 entry</div><dl>
   '<dt><a title="Abstract" href="/abs/' + id + '">paper</a></dt><dd><div class="list-title">Title: One-shot pose estimation</div>' +
   '<div class="list-comments">Withdrawn by the authors</div></dd></dl></div>';
 const record = '<link rel="canonical" href="https://arxiv.org/abs/' + id + '"><div class="submission-history">previous versions</div>';
+const atomEntry = (paper: string, summary: string) => '<entry><id>http://arxiv.org/abs/' + paper + '</id><summary>' + summary + '</summary></entry>';
+const atomFeed = (entries: string) => '<feed xmlns="http://www.w3.org/2005/Atom">' + entries + '</feed>';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -37,12 +39,29 @@ describe('weekly source discovery', () => {
     expect([...project.routes]).toEqual([news, guide]);
   });
 
+  it('finds a topic only present in the matching revision of an abstract', async () => {
+    const title = listing.replace('One-shot pose estimation', 'Hand geometry')
+      .replace('Withdrawn by the authors', '').replace('paper</a>', 'paper</a><a title="View HTML" href="/html/' + id + 'v2">HTML</a>');
+    let feed = atomFeed(atomEntry(id + 'v2', 'We test zero‑shot transfer and open\nweights on a new hand.'));
+    const fetcher = vi.fn(async (url: string) => new Response(url.includes('cs.RO/recent') ? title : feed));
+    vi.stubGlobal('fetch', fetcher);
+    const first = await checkSourceUpdates([], new Map(), null, 'first');
+    expect(first.papers.abstractReview).toMatchObject({ status: 'checked', checked: 1, titleMatches: 0, additionalMatches: 1 });
+    expect(first.papers.entries?.[0]).toMatchObject({ titleTopics: [], requestedTopic: true, abstract: { version: 2, topics: ['open weights', 'zero-shot'] } });
+    expect(fetcher.mock.calls.some(([url]) => url.includes('id_list=' + id + 'v2'))).toBe(true);
+    feed = atomFeed(atomEntry(id + 'v1', 'Zero-shot') + atomEntry('2611.54321v2', 'One-shot'));
+    const stale = await checkSourceUpdates([], new Map(), first, 'repeat');
+    expect(stale.papers.abstractReview).toMatchObject({ status: 'incomplete', checked: 0, errors: [{ ids: [id] }] });
+    expect(stale.papers.entries?.[0]).toMatchObject({ change: 'unchanged', requestedTopic: null, abstract: null });
+  });
+
   it('keeps the last verified revision through a failed poll and compares a recovery with that revision', async () => {
     const projects = new Map();
     collectProjects(projects, source, guide);
     let tip: string | null = 'b'.repeat(40);
     vi.stubGlobal('fetch', vi.fn(async (url: string) => {
       if (url.includes('cs.RO/recent')) return new Response(listing);
+      if (url.startsWith('https://export.arxiv.org/api/query?')) return new Response(atomFeed(atomEntry(id + 'v1', 'Pose estimation.')));
       if (url.endsWith('/abs/' + id)) return new Response(record + '<span class="error">This paper has been withdrawn</span>');
       if (url === 'https://huggingface.co/api/datasets/example/arm') {
         return tip ? Response.json({ sha: tip }) : new Response(null, { status: 503 });

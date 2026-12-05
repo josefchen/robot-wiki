@@ -8,6 +8,18 @@ function printedRow(body, label) {
   return [...row.matchAll(/(\d+) of (\d+)/g)].map(match => match[1] + '/' + match[2]);
 }
 
+export async function checkHandPoseError(body, read) {
+  const url = 'https://arxiv.org/html/2612.06306v1#S4.T6';
+  const [header, ...rows] = await paperRows(read, url);
+  const column = header?.findIndex(cell => /MPJPE\s*\(mm\)/.test(cell)) ?? -1;
+  if (column < 0) throw new Error('No joint-position error column in millimetres in the Sharpa table.');
+  const source = ['Noisy', 'Denoised'].map(label => Number.parseFloat(rows.find(row => row[0] === label)?.[column]));
+  const passage = body.split('\n\n').find(p => p.includes('<Cite id="dexndf-2026"')) ?? '';
+  const printed = [...passage.matchAll(/(\d+(?:\.\d+)?)\s*mm\b/g)].map(match => Number(match[1]));
+  return { url, unit: 'mean position error per joint in noisy and denoised Sharpa poses, millimetres', source, printed,
+    matches: passage.includes(url) && printed.length === 2 && source.every((value, index) => Number.isFinite(value) && value === printed[index]) };
+}
+
 export async function checkIntendedSupports(body, read, story = DEVELOPMENTS.find(row => row.id === 'support2sim-supports')) {
   const url = 'https://arxiv.org/html/2611.32727v1#S4.T2';
   const rows = await paperRows(read, url);

@@ -7,6 +7,11 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'dexndf-2026', title: 'DexNDF: Object-Aware Geometric Dexterous Hand Priors',
+    authors: ['Zuhao Liu', 'Tolga Birdal'], year: 2026, venue: 'arXiv preprint',
+    arxiv: '2612.06306', url: 'https://arxiv.org/abs/2612.06306', type: 'paper',
+  },
+  {
     id: 'ego2real-tactile-2026', title: 'Ego2Real: Learning Bimanual Dexterous Manipulation from Egocentric Visuo-Tactile Demonstrations',
     authors: ['Ange Bao', 'Haishan Zhang', 'Lingzi Xie', 'Shuang Li', 'Pei Zhao', 'Ling Shi', 'Bidan Huang'],
     year: 2026, venue: 'arXiv preprint', arxiv: '2611.32101', url: 'https://arxiv.org/abs/2611.32101', type: 'paper',

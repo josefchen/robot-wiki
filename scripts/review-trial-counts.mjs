@@ -7,7 +7,7 @@ import { checkActChunks, checkAlarmClock, checkAnyH, checkCleo, checkImpactRefer
 import { checkCrossformerFlight, checkFrontierStops, checkLightNav, checkParkourCourses, checkTiltedHeading } from './review-navigation-evidence.mjs';
 import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkGripWorld, checkPlannerWait } from './review-world-models.mjs';
-import { checkInjuryExposure, checkIntendedSupports, checkTactileTrials } from './review-transfer-evidence.mjs';
+import { checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkTactileTrials } from './review-transfer-evidence.mjs';
 import { checkMarketPrices, checkQuoteTerms } from './review-market-prices.mjs';
 
 async function readPublic(url) {
@@ -238,6 +238,7 @@ async function trackerMeans(body) {
 
 export async function checkTrialCounts() {
   const checks = [
+    ['content/frontier/zero-shot-and-one-shot.mdx', body => checkHandPoseError(body, readPublic)],
     ['content/manipulation/cross-embodiment.mdx', body => checkCrossformerFlight(body, readFileSync('content/data-hardware/datasets.mdx', 'utf8'), readPublic)],
     ['content/classical/kinematics.mdx', body => checkTiltedHeading(body, readPublic)],
     ['content/adjacent/autonomous-vehicles.mdx', body => checkInjuryExposure(body, readPublic)],

@@ -1,11 +1,17 @@
 import { execFile } from 'node:child_process';
+import { setTimeout as wait } from 'node:timers/promises';
 import { promisify } from 'node:util';
 import { JSDOM } from 'jsdom';
 
 const exec = promisify(execFile);
 const recentUrl = 'https://arxiv.org/list/cs.RO/recent?show=2000';
-const focus = /\b(?:zero[- ]shot|one[- ]shot|few[- ]shot|sim[- ]to[- ]real|real[- ]to[- ]sim|sim2real|real2sim|digital twins?|open[- ](?:source|hardware|weights?)|startups?)\b/i;
+const focus = /\b(?:zero[- ]shot|one[- ]shot|few[- ]shot|sim[- ]to[- ]real|real[- ]to[- ]sim|sim2real|real2sim|digital twins?|open[- ](?:source|hardware|weights?)|startups?)\b/gi;
 const revision = /^[a-f0-9]{40}$/i;
+
+function topicTerms(text) {
+  const words = text.normalize('NFKC').toLowerCase().replace(/[‐‑–]/g, '-').replace(/\s+/g, ' ');
+  return [...new Set(words.match(focus) ?? [])].sort();
+}
 
 async function get(url) {
   const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
@@ -94,8 +100,9 @@ export function parseRoboticsListing(html) {
         if (!id || !announced || !title || detail.tagName !== 'DD') throw new Error('Incomplete arXiv listing entry.');
         const comments = detail.querySelector('.list-comments')?.textContent ?? '';
         const version = term.querySelector('a[title="View HTML"]')?.href.match(/v(\d+)$/)?.[1];
-        entries.push({ id, title, announced, version: version ? Number(version) : null,
-          requestedTopic: focus.test(title), withdrawalMention: /\b(?:withdrawn|withdrawal|retracted)\b/i.test(comments + ' ' + title) });
+        const titleTopics = topicTerms(title);
+        entries.push({ id, title, announced, version: version ? Number(version) : null, titleTopics,
+          requestedTopic: titleTopics.length > 0, withdrawalMention: /\b(?:withdrawn|withdrawal|retracted)\b/i.test(comments + ' ' + title) });
       }
     }
     return { total: Number(count[1].replaceAll(',', '')), entries };
@@ -125,6 +132,42 @@ async function paperStatus(id) {
   catch (error) { return { id, url, status: 'unverified', detail: error.message }; }
 }
 
+async function reviewAbstracts(entries) {
+  const verified = new Map();
+  const errors = [];
+  const batchSize = 100;
+  const atom = 'http://www.w3.org/2005/Atom';
+  for (let start = 0; start < entries.length; start += batchSize) {
+    // arXiv asks clients to leave three seconds between API requests.
+    if (start) await wait(3100);
+    const batch = entries.slice(start, start + batchSize);
+    const expected = new Map(batch.map(entry => [entry.id, entry.version]));
+    const ids = batch.map(e => e.id + (e.version ? 'v' + e.version : ''));
+    const query = new URLSearchParams({ id_list: ids.join(','), max_results: String(batch.length) });
+    let dom;
+    try {
+      const xml = await (await get('https://export.arxiv.org/api/query?' + query)).text();
+      dom = new JSDOM(xml, { contentType: 'text/xml' });
+      for (const record of dom.window.document.getElementsByTagNameNS(atom, 'entry')) {
+        const field = name => record.getElementsByTagNameNS(atom, name)[0]?.textContent.trim();
+        const match = field('id')?.match(/^https?:\/\/arxiv\.org\/abs\/(\d{4}\.\d{4,5})v(\d+)$/);
+        const summary = field('summary');
+        if (!match || !expected.has(match[1]) || !summary) continue;
+        const version = Number(match[2]);
+        if (expected.get(match[1]) && expected.get(match[1]) !== version) continue;
+        verified.set(match[1], { version, topics: topicTerms(summary) });
+      }
+      const missing = batch.filter(e => !verified.has(e.id)).map(e => e.id);
+      if (missing.length) errors.push({ ids: missing, detail: 'Requested abstract or revision missing from the Atom feed.' });
+    } catch (error) {
+      errors.push({ ids, detail: error.message });
+    } finally {
+      dom?.window.close();
+    }
+  }
+  return { verified, errors };
+}
+
 async function recentRobotics(articles, previous) {
   const entries = [];
   try {
@@ -140,6 +183,7 @@ async function recentRobotics(articles, previous) {
       entries.push(...page.entries);
     } while (entries.length < total);
     if (entries.length !== total) throw new Error('Entry count differs from the arXiv listing.');
+    const { verified, errors } = await reviewAbstracts(entries);
     const old = previous?.status === 'checked' ? new Map(previous.entries.map(e => [e.id, e])) : null;
     const reviewed = [];
     for (const entry of entries) {
@@ -149,9 +193,16 @@ async function recentRobotics(articles, previous) {
       const change = !old ? 'baseline' : !prior ? 'newly listed' :
         prior.version !== entry.version || prior.withdrawalMention !== entry.withdrawalMention || prior.title !== entry.title ? 'listing changed' : 'unchanged';
       const check = entry.withdrawalMention ? await paperStatus(entry.id) : null;
-      reviewed.push({ ...entry, url, citedOn, change, currentStatus: check?.status, detail: check?.detail });
+      const abstract = verified.get(entry.id) ?? null;
+      const requestedTopic = entry.requestedTopic || (abstract ? abstract.topics.length > 0 : null);
+      reviewed.push({ ...entry, abstract, requestedTopic, url, citedOn, change, currentStatus: check?.status, detail: check?.detail });
     }
-    return { status: 'checked', url: recentUrl, total, entries: reviewed };
+    const abstractReview = {
+      status: verified.size === total ? 'checked' : 'incomplete', checked: verified.size, expected: total,
+      titleMatches: reviewed.filter(e => e.titleTopics.length).length,
+      additionalMatches: reviewed.filter(e => !e.titleTopics.length && e.abstract?.topics.length).length, errors,
+    };
+    return { status: 'checked', url: recentUrl, total, abstractReview, entries: reviewed };
   } catch (error) {
     return { status: 'unverified', url: recentUrl, entriesRead: entries.length, detail: error.message };
   }
