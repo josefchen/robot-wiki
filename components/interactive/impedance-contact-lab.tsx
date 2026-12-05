@@ -335,6 +335,33 @@ export function ImpedanceContactLab({ className }: { className?: string }) {
     className: cx(INSTRUMENT_SLIDER_CLASS, disabled ? DISABLED_SLIDER_CLASS : undefined),
   });
 
+  const stiffnessControl = (
+    <ControlField>
+      <ControlLabel htmlFor={`${uid}-stiffness`}>How stiff it is</ControlLabel>
+      <input
+        type="range"
+        data-brand-control-id="control:input"
+        {...sliderProps('stiffnessKNPerM', SLIDER_SPECS.stiffness, 'stiffness', positionMode)}
+        aria-label={`How stiff it is: desired stiffness in newtons per meter, currently ${params.stiffnessKNPerM.toFixed(0)}`}
+      />
+      <SliderEnds low="soft" high="stiff" />
+    </ControlField>
+  );
+  const depthControl = (
+    <ControlField>
+      <ControlLabel htmlFor={`${uid}-depth`} value={<span data-testid="impedance-depth-value">{depthMm} mm</span>}>
+        How far it presses in
+      </ControlLabel>
+      <input
+        type="range"
+        data-brand-control-id="control:input"
+        {...sliderProps('depthM', SLIDER_SPECS.depth, 'depth')}
+        aria-valuetext={`${depthMm} millimeters`}
+        aria-label={`How far it presses in: commanded press depth in millimeters, currently ${depthMm}`}
+      />
+    </ControlField>
+  );
+
   const controls = (
     <>
       {/* A native radio group: tab-reachable in visual order and
@@ -358,35 +385,13 @@ export function ImpedanceContactLab({ className }: { className?: string }) {
           </label>
         ))}
       </fieldset>
-      {/* On the stiff arm softness and damping are natively
-          disabled: not tab-reachable, visibly greyed, honestly unavailable. */}
-      <ControlField>
-        <ControlLabel htmlFor={`${uid}-stiffness`}>How stiff it is</ControlLabel>
-        <input
-          type="range"
-          data-brand-control-id="control:input"
-          {...sliderProps('stiffnessKNPerM', SLIDER_SPECS.stiffness, 'stiffness', positionMode)}
-          aria-label={`How stiff it is: desired stiffness in newtons per meter, currently ${params.stiffnessKNPerM.toFixed(0)}`}
-        />
-        <SliderEnds low="soft" high="stiff" />
-      </ControlField>
+      {positionMode ? depthControl : stiffnessControl}
     </>
   );
 
   const adjust = (
     <>
-      <ControlField>
-        <ControlLabel htmlFor={`${uid}-depth`} value={<span data-testid="impedance-depth-value">{depthMm} mm</span>}>
-          How far it presses in
-        </ControlLabel>
-        <input
-          type="range"
-          data-brand-control-id="control:input"
-          {...sliderProps('depthM', SLIDER_SPECS.depth, 'depth')}
-          aria-valuetext={`${depthMm} millimeters`}
-          aria-label={`How far it presses in: commanded press depth in millimeters, currently ${depthMm}`}
-        />
-      </ControlField>
+      {positionMode ? stiffnessControl : depthControl}
       <ControlField>
         <ControlLabel
           htmlFor={`${uid}-damping`}

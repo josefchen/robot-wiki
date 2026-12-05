@@ -43,7 +43,7 @@ export function figuresOf(drive: Drive) {
 export function readoutFor(drive: Drive, loaded: boolean): string {
   const f = figuresOf(drive);
   if (loaded) return `Holding ${jointOf(drive).weights * WEIGHT_KG} kg at rest · peak torque ${f.torque} newton-meters`;
-  return `Unloaded speed ${f.speed} turns a minute · motion shown ${SLOW} times slower`;
+  return `Unloaded speed ${f.speed} turns a minute`;
 }
 
 type Step = { to: number; hold: number };
@@ -260,7 +260,7 @@ export function GearRatioBench({ className }: { className?: string }) {
           </p>
           <p>
             The left dial shows joint speed. The empty sweep uses motor speed divided by the ratio
-            and omits acceleration at the ends. The right dial shows reflected rotor inertia on a logarithmic scale.
+            and plays {SLOW} times slower. It omits acceleration at the ends. The right dial shows reflected rotor inertia on a logarithmic scale.
             Its multiplier is the gear ratio squared. It describes the torque needed to accelerate the rotor through the joint.
           </p>
           <ChartDescription

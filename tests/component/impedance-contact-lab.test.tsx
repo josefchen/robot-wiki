@@ -93,6 +93,7 @@ describe('ImpedanceContactLab', () => {
     const dPos = screen.getByTestId('impedance-damping-slider') as HTMLInputElement;
     expect(kPos.disabled).toBe(true);
     expect(dPos.disabled).toBe(true);
+    expect(screen.getByTestId('impedance-depth-slider').closest('[data-figure-fold]')).toBeNull();
     expect(screen.getByTestId('impedance-peak-readout')).toHaveTextContent('800.0 N');
     fireEventChange(screen.getByTestId('impedance-depth-slider') as HTMLInputElement, '0.00005');
     expect(screen.getByTestId('impedance-depth-slider')).toHaveAttribute('aria-valuetext', '0.05 millimeters');
