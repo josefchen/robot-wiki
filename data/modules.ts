@@ -506,7 +506,7 @@ const entries: Array<[Domain, string, string, string]> = [
   [
     'data-hardware',
     'robojev-success-detection',
-    'Judging Robot Success with RoboJev',
+    'How RoboJev Scores a Run',
     'Recount the mistakes on a recorded ring placement.',
   ],
   [
