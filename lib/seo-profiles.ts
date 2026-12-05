@@ -624,6 +624,12 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
       'The robot learning stack as seven contracts: calibration, episode capture, dataset schema, training, sim and real evaluation, and ROS 2 serving.',
     queries: ['robot learning pipeline', 'MLOps for robotics'],
   },
+  '/data-hardware/robojev-success-detection/': {
+    title: 'RoboJev-27B and Robot Success Detection',
+    headTerm: 'RoboJev-27B',
+    description: 'Recount how RoboJev-27B judged 268 robot attempts from video. Compare its errors with the base model on the same camera views and on unseen robot setups.',
+    queries: ['RoboJev-27B', 'robot success detection', 'RoboJev open weights', 'robot video evaluation'],
+  },
   '/data-hardware/open-source-robotics/': {
     title: 'Open-Source Robotics Projects, Hardware and Models',
     headTerm: 'open-source robotics projects',

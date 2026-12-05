@@ -38,6 +38,70 @@ export const ADDITIONS: Citation[] = [
     url: 'https://github.com/orcahand/orcahand_hardware/blob/0ce26465a4f67c8ab3391cf157853ac24b1fb9c1/README.md', type: 'docs',
   },
   {
+    id: 'robojev-video-judge-2026',
+    title: 'RoboJev: An Open Vision-Language Judge for Robot Success Detection',
+    authors: ['Josef Liyanjun Chen'], year: 2026, venue: 'arXiv preprint', arxiv: '2610.33718',
+    url: 'https://arxiv.org/abs/2610.33718', type: 'paper',
+  },
+  {
+    id: 'robojev-judge-weights-2026', title: 'RoboJev-27B',
+    authors: ['Josef Chen'], year: 2026, venue: 'Model card, revision e0cf352',
+    url: 'https://huggingface.co/josefchen/RoboJev-27B/blob/e0cf352efa857f97d929f11d60fa89e270484468/README.md', type: 'docs',
+  },
+  {
+    id: 'robojev-judge-evaluation-2026', title: 'RoboJev evaluation records',
+    authors: ['Josef Chen'], year: 2026, venue: 'Episode and prediction release, revision 5605d71',
+    url: 'https://huggingface.co/datasets/josefchen/RoboJev-evals/blob/5605d71129e4407c85381d2cefbc3c71ed8eeb71/README.md', type: 'docs',
+  },
+  {
+    id: 'robojev-judge-code-2026', title: 'RoboJev',
+    authors: ['Josef Chen'], year: 2026, venue: 'Inference code and LeRobot integration, revision 79a5e2f',
+    url: 'https://github.com/josefchen/robojev/blob/79a5e2ff59e013e726d66166495be3e59ecf4235/README.md', type: 'docs',
+  },
+  {
+    id: 'armnetbench-v01-2026', title: 'ArmnetBench v0.1',
+    authors: ['Armnet'], year: 2026, venue: 'SO-101 evaluation dataset, revision 087b1d4',
+    url: 'https://huggingface.co/datasets/armnet/armnetbench_v01_robometer/blob/087b1d4f42a4e2df4ca79a191a943a4f756865e7/README.md', type: 'docs',
+  },
+  {
+    id: 'rbm-held-out-domains-2026', title: 'rbm-1m-ood',
+    authors: ['Robometer'], year: 2026, venue: 'Held-out robot recordings, revision 3f3ee69',
+    url: 'https://huggingface.co/datasets/robometer/rbm-1m-ood/blob/3f3ee69ecc0ee0db627684da7d599ec26d08175c/README.md', type: 'docs',
+  },
+  {
+    id: 'jev-base-weights-2026', title: 'autotrust/JEV-27B-VL',
+    authors: ['AutoTrust'], year: 2026, venue: 'Base model card, revision 9e53b8a',
+    url: 'https://huggingface.co/autotrust/JEV-27B-VL/blob/9e53b8a809d2ab98e3e6a55b2b2dbf94b4c1e84a/README.md', type: 'docs',
+  },
+  {
+    id: 'vifailback-release-2026', title: 'ViFailback Dataset — LeRobot',
+    authors: ['Sii-RHOS AI'], year: 2026, venue: 'Dataset release, revision 619791b',
+    url: 'https://huggingface.co/datasets/sii-rhos-ai/vifailback-dataset-lerobot/blob/619791b94f61667333fe179d471051e0bca0e06f/README.md', type: 'docs',
+  },
+  {
+    id: 'brodersen-balanced-accuracy-2010', title: 'The Balanced Accuracy and Its Posterior Distribution',
+    authors: ['Kay Henning Brodersen', 'Cheng Soon Ong', 'Klaas Enno Stephan', 'Joachim M. Buhmann'],
+    year: 2010, venue: 'International Conference on Pattern Recognition', doi: '10.1109/ICPR.2010.764',
+    url: 'https://kaybrodersen.github.io/publications/Brodersen_2010b_ICPR.pdf', type: 'paper',
+  },
+  {
+    id: 'fawcett-roc-analysis-2006', title: 'An introduction to ROC analysis',
+    authors: ['Tom Fawcett'], year: 2006, venue: 'Pattern Recognition Letters', doi: '10.1016/j.patrec.2005.10.010',
+    url: 'https://www.math.ucdavis.edu/~saito/data/roc/fawcett-roc.pdf', type: 'paper',
+  },
+  {
+    id: 'guo-calibration-2017', title: 'On Calibration of Modern Neural Networks',
+    authors: ['Chuan Guo', 'Geoff Pleiss', 'Yu Sun', 'Kilian Q. Weinberger'], year: 2017,
+    venue: 'International Conference on Machine Learning', arxiv: '1706.04599',
+    url: 'https://arxiv.org/abs/1706.04599', type: 'paper',
+  },
+  {
+    id: 'saito-precision-recall-2015',
+    title: 'The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets',
+    authors: ['Takaya Saito', 'Marc Rehmsmeier'], year: 2015, venue: 'PLOS ONE', doi: '10.1371/journal.pone.0118432',
+    url: 'https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118432', type: 'paper',
+  },
+  {
     id: 'steerix-robo-jev-2026',
     title: 'robo-jev README', authors: ['Steerix Robotics'], year: 2026,
     venue: 'Software and benchmark, revision 9a41aec',

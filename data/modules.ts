@@ -504,6 +504,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'Which files can you build or test?',
   ],
   [
+    'data-hardware',
+    'robojev-success-detection',
+    'Judging Robot Success with RoboJev',
+    'Recount the mistakes on a recorded ring placement.',
+  ],
+  [
     'classical',
     'kinematics',
     'Kinematics',
@@ -690,6 +696,7 @@ const PUBLISHED = new Set([
   'data-hardware/research-arms-compared',
   'data-hardware/scoring-task-progress',
   'data-hardware/open-source-robotics',
+  'data-hardware/robojev-success-detection',
   'classical/kinematics',
   'classical/motion-planning',
   'classical/control',

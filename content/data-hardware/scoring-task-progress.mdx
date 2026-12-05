@@ -5,8 +5,9 @@ domain: data-hardware
 slug: scoring-task-progress
 order: 10
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-05"
 citations:
+  - robojev-video-judge-2026
   - simscale-2026
   - crosswam-2026
   - sagevla-a2-2026
@@ -107,6 +108,8 @@ SageVLA-A2 scored **2.5% full success and 22.8 points of stage progress** on six
 Choose a test that observes the outcome you care about. FurnitureBench tests assemblies on physical hardware. SoftGym supplies simulation tasks with deformable objects. LIBERO-Plus changes conditions in LIBERO manipulation tasks. SIMPLER compares simulated evaluations with physical ones. Two percentages can share a scale while the object, disturbance and way the outcome is observed all change <Cite id="furniturebench-2023" /> <Cite id="softgym-2020" /> <Cite id="libero-2023" /> <Cite id="libero-plus-2025" /> <Cite id="simpler-2024" />.
 
 ## Keep the score sheet
+
+A video judge can call an unfinished run a success. In the RoboJev-27B release, a ring insertion marked as a failure received a score of 0.74 and passed the 0.5 cutoff <Cite id="robojev-video-judge-2026" />. [Recount the false acceptances](/data-hardware/robojev-success-detection/#recount-the-so-101-decisions)
 
 Record the task, setup, finish rule, point weights and each attempt’s result before pooling the numbers. Keep separate rows for each test condition. Changing how much weight the hard conditions receive can reverse a ranking even when every underlying result stays fixed. A reader should be able to recompute the score for the mix of jobs their robot will face <Cite id="kress-gazit-evaluation-2024" /> <Cite id="application-oriented-evaluation-2026" />.
 

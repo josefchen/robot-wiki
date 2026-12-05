@@ -1,0 +1,89 @@
+---
+title: "Judging Robot Success with RoboJev"
+description: "Recount what RoboJev got right and wrong from robot videos. Compare the same cameras on a familiar arm and on recordings from unseen labs and robots."
+domain: data-hardware
+slug: robojev-success-detection
+order: 12
+status: published
+lastReviewed: "2026-12-05"
+citations:
+  - robojev-video-judge-2026
+  - robojev-judge-weights-2026
+  - robojev-judge-evaluation-2026
+  - robojev-judge-code-2026
+  - armnetbench-v01-2026
+  - rbm-held-out-domains-2026
+  - jev-base-weights-2026
+  - vifailback-release-2026
+  - brodersen-balanced-accuracy-2010
+  - fawcett-roc-analysis-2006
+  - guo-calibration-2017
+  - saito-precision-recall-2015
+  - droid-2024
+  - lerobot-dataset-v3-2025
+  - open-x-embodiment-2023
+  - roboreward-2026
+  - robometer-2026
+  - phantom-success-2026
+  - beyond-binary-success-2026
+  - crosswam-2026
+  - kress-gazit-evaluation-2024
+  - application-oriented-evaluation-2026
+  - roboarena-2025
+  - autoeval-2025
+  - umi-bench-2026
+  - furniturebench-2023
+  - agarwal-statistical-precipice-2021
+  - henderson-rl-matters-2018
+  - simpler-2024
+  - libero-plus-2025
+seeAlso:
+  - "data-hardware/open-source-robotics"
+  - "data-hardware/scoring-task-progress"
+  - "data-hardware/evaluation-crisis"
+---
+
+An SO-101 arm was asked to put a coloured ring on a wooden peg. The person who labelled the recording marked it as a failure. **RoboJev-27B gave it a 74% chance of success.** This is one of eight failures the model accepted in a test of 268 attempts. Josef Chen released the model and the answers for each episode, so you can find the disagreement yourself <Cite id="robojev-video-judge-2026" /> <Cite id="robojev-judge-evaluation-2026" />. [Explore the recorded answers](https://robo-jev.com/data)
+
+## What did the judge see?
+
+RoboJev receives the task instruction, ten evenly spaced frames from the main camera and the last frame from any available extra cameras. After the attempt, it scores the answers “true” and “false” and turns them into a probability. The release uses 0.5 as its cutoff for calling a success. A grasp that slips between sampled frames can be hard to judge. The project supplies ring-placement videos of both outcomes <Cite id="robojev-judge-code-2026" /> <Cite id="robojev-judge-weights-2026" />. [Labelled example clips](https://huggingface.co/josefchen/RoboJev-27B/tree/e089a9b69a365744b80765057d86583647af95a9/examples)
+
+The starting model was JEV-27B-VL. Training adapted the language part on 52,598 episode records and kept the vision encoder fixed. The released weights and inference code declare Apache-2.0. Recordings retain their original terms. For example, the training mix includes DROID-derived successes, failed attempts from ViFailback and community LeRobot records. LeRobot documents how to interpret the files, and Open X-Embodiment illustrates why a combined collection still needs per-source credit <Cite id="jev-base-weights-2026" /> <Cite id="robojev-video-judge-2026" /> <Cite id="droid-2024" /> <Cite id="vifailback-release-2026" /> <Cite id="lerobot-dataset-v3-2025" /> <Cite id="open-x-embodiment-2023" />. [Evaluated weights](https://huggingface.co/josefchen/RoboJev-27B/tree/e089a9b69a365744b80765057d86583647af95a9) · [Inference code](https://github.com/josefchen/robojev)
+
+## Recount the SO-101 decisions
+
+The 268 recordings contain **111 labelled successes and 157 labelled failures**. The judge accepted 106 successes and rejected 149 failures. Balanced accuracy gives each group equal weight. Average 106/111 and 149/157 to get **95.2%**. The robot completed 111 of the 268 attempts according to the labels. Eight tasks contributed recordings. Two tasks were held out in full, and other sessions from the same benchmark supplied training data <Cite id="armnetbench-v01-2026" /> <Cite id="brodersen-balanced-accuracy-2010" /> <Cite id="robojev-judge-evaluation-2026" />.
+
+| Which recordings were graded? | Successes called successful | Failures called failed |
+| --- | ---: | ---: |
+| SO-101 benchmark | 106 of 111 | 149 of 157 |
+| Unseen lab and robot setups | 183 of 263 | 170 of 196 |
+| Community clips with a clear label | 56 of 60 | 70 of 75 |
+
+To repeat the count, open the evaluation file, select a suite and use the rows marked `scored`. Compare each human label with the `RoboJev-27B` prediction at the 0.5 cutoff. The ring example is episode `ep000012` in the June 30 ring-insertion session for the π0.5 policy. Its recorded score is 0.73993 <Cite id="robojev-judge-evaluation-2026" />. [Download the exact episode records](https://huggingface.co/datasets/josefchen/RoboJev-evals/resolve/5605d71129e4407c85381d2cefbc3c71ed8eeb71/benchmark.jsonl)
+
+<SelfCheck
+  prompt="The ring attempt was labelled a failure. Its success score was 0.74. If you raise the acceptance cutoff from 0.5 to 0.8, what changes for this recording?"
+  options={[
+    { value: 'motion', label: 'The physical attempt becomes a failure', why: 'The attempt has already happened and its human label stays the same. Changing the cutoff only changes the judge’s decision.' },
+    { value: 'rejection', label: 'The judge now correctly rejects the attempt', why: 'At 0.5, the judge accepted a labelled failure. At 0.8, its score falls below the cutoff and the decision agrees with the label.', anchorHref: '#recount-the-so-101-decisions', anchorLabel: 'Recount the decisions' },
+    { value: 'all', label: 'The higher cutoff improves every decision', why: 'It fixes this false acceptance. A genuine success with a score between the two cutoffs would now be rejected.' }
+  ]}
+  answer="rejection"
+  takeaway="Keep the observed outcome, the model score and the cutoff in separate columns."
+/>
+
+## Does the improvement travel to another setup?
+
+Give the base model and RoboJev the **same ten frames and auxiliary views**. On the SO-101 test their balanced accuracies are 88.1% and 95.2%. Across 459 attempts from eight held-out lab and robot setups, the corresponding values are 79.4% and 78.2%. The paper also compared how well the models rank successes above failures across all cutoffs. On that measure, AUROC, the base scored 0.900 and RoboJev 0.890. The paired uncertainty interval for the difference includes zero. The four-frame commercial comparisons used fewer views, so the ten-frame base is the one to use to study what training changed <Cite id="robojev-video-judge-2026" /> <Cite id="rbm-held-out-domains-2026" /> <Cite id="fawcett-roc-analysis-2006" /> <Cite id="agarwal-statistical-precipice-2021" />.
+
+One person labelled the 200 community clips. Only 135 had a clear outcome. RoboJev correctly graded 126 of those, or **93.3%**. The 65 unclear clips remain in the release. Calibration asks how often events assigned a given probability actually occur. Before treating a score of 0.9 as a reliable acceptance rule on a new arm, check clips from that arm. If failures are rare, also count how many rejected clips really failed and how many failures slipped through <Cite id="robojev-judge-weights-2026" /> <Cite id="guo-calibration-2017" /> <Cite id="saito-precision-recall-2015" />.
+
+## What would make it a good judge for your task?
+
+**Write the finish rule.** On a box-packing task, a partial score can reward moving two objects even if the third stays out. A terminal judge needs the instruction to specify all three. On furniture assembly or tabletop insertion, make sure the last view shows whether the part stayed in place after release. Different jobs call for different observations <Cite id="crosswam-2026" /> <Cite id="beyond-binary-success-2026" /> <Cite id="furniturebench-2023" /> <Cite id="umi-bench-2026" /> <Cite id="application-oriented-evaluation-2026" />. [Score a partly packed box](/data-hardware/scoring-task-progress/)
+
+**Audit the labels and the camera.** Have an independent reviewer inspect disagreements without seeing the score. RoboArena uses blinded human comparisons. AutoEval studies physical evaluation at scale. Phantom Success found errors in simulator success checks themselves. LIBERO-Plus changes benchmark conditions and SIMPLER compares matched simulation and hardware. Each helps answer a different question about where a scoring mistake came from <Cite id="roboarena-2025" /> <Cite id="autoeval-2025" /> <Cite id="phantom-success-2026" /> <Cite id="libero-plus-2025" /> <Cite id="simpler-2024" />.
+
+**Test the policy separately.** RoboJev offers a LeRobot reward integration. RoboReward studies task-conditioned rewards and Robometer learns progress from trajectory comparisons. To find out whether training with any of these signals improves a robot, compare independently trained policies on fresh physical attempts, hold the starting conditions comparable and report variation across runs. The released video judgments let you check the scorer before doing that experiment <Cite id="robojev-judge-code-2026" /> <Cite id="roboreward-2026" /> <Cite id="robometer-2026" /> <Cite id="kress-gazit-evaluation-2024" /> <Cite id="henderson-rl-matters-2018" />.
