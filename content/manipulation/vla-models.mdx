@@ -5,7 +5,7 @@ domain: manipulation
 slug: vla-models
 order: 4
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-05"
 citations:
   - rt1-2022
   - rt2-2023
@@ -15,7 +15,6 @@ citations:
   - openvla-2024
   - openvla-oft-2025
   - knowledge-insulation-2025
-  - oxe-quality-critique-2026
   - efficientnet-2019
   - film-2018
   - tokenlearner-2021
@@ -91,7 +90,7 @@ RT-1 (2022) demonstrated that one <Term id="transformer">transformer</Term> mode
 
 RT-2 (2023) <Term id="fine-tuning">fine-tuned</Term> <Term id="vision-language-model">vision-language models</Term> of up to 55 billion parameters, pretrained on web data, to output actions as text in the form of numbers, while continuing to learn from web data <Cite id="rt2-2023" />. Over about 6,000 physical trials, it achieved comparable performance to RT-1 on seen tasks and roughly doubled the success rate on new tasks. With step-by-step reasoning it chose a rock as an improvised hammer <Cite id="rt2-2023" />.
 
-Also: Gemini Robotics 1.5's reasoning between actions <Cite id="gemini-robotics-15-2025" />; VLA-0's plain-text actions, which beat same-data rivals on LIBERO <Cite id="vla-0-2025" />.
+Gemini Robotics 1.5 produces short stretches of natural-language reasoning between actions. VLA-0 uses text to express the moves themselves. In its LIBERO comparison, it outperformed the other policies trained on the same robot data <Cite id="gemini-robotics-15-2025" /> <Cite id="vla-0-2025" />.
 
 ## Open X-Embodiment pooled 22 kinds of robot
 
@@ -103,7 +102,7 @@ Also: Gemini Robotics 1.5's reasoning between actions <Cite id="gemini-robotics-
 
 TRI <Term id="co-training">co-trained</Term> 89 policies and found that vision-language and cross-robot data substantially improved generalization, but discrete action tokens did not provide significant improvements <Cite id="lbm-cotraining-2026" />. Re-Mix's learned dataset weights beat size-proportional sampling by 38% on average <Cite id="remix-2024" />.
 
-Also: X-VLA's per-source soft prompts <Cite id="x-vla-2025" />; the verdict that "OXE is mostly low-quality data" <Cite id="oxe-quality-critique-2026" />; Xiaomi-Robotics-1, 57.4% on RoboCasa365 from handheld-gripper data <Cite id="xiaomi-robotics-1-2026" /> <Cite id="xiaomi-robotics-1-repo-2026" />.
+X-VLA gives each data source its own learned prompt. Xiaomi-Robotics-1 collected pretraining trajectories with handheld grippers, then adapted the policy for downstream tasks. It reached 57.4% on the simulated RoboCasa365 benchmark <Cite id="x-vla-2025" /> <Cite id="xiaomi-robotics-1-2026" /> <Cite id="xiaomi-robotics-1-repo-2026" />. [How the OXE datasets differ](/data-hardware/datasets/)
 
 ## Octo and OpenVLA opened the recipe
 
@@ -113,7 +112,7 @@ Octo was trained on 800,000 trajectories from the OXE dataset and can be control
 
 Trained on 970,000 demonstrations, OpenVLA outperforms RT-2-X by 16.5 points despite having seven times fewer parameters <Cite id="openvla-2024" />.
 
-Also: SmolVLA, trained on one GPU <Cite id="smolvla-2025" />; CogACT's separate diffusion action model <Cite id="cogact-2024" />.
+SmolVLA is small enough to train on one GPU. Its authors actually used **four GPUs for pretraining** to accommodate a larger batch. CogACT pairs a vision-language backbone with a diffusion model for the sequence of moves <Cite id="smolvla-2025" /> <Cite id="cogact-2024" />. [SmolVLA training setup](https://arxiv.org/html/2506.01844v1#S4.SS3)
 
 ## Writing actions as words is slow
 
@@ -123,7 +122,7 @@ PI's FAST tokenizer uses the discrete cosine transform to compress actions and m
 
 Another option is to predict several continuous moves together in an <Term id="action-chunking">action chunk</Term>. The action expert of π0 uses <Term id="flow-matching">flow matching</Term> for robots controlled at up to 50 moves a second <Cite id="pi0-2024" />. OpenVLA-OFT modified OpenVLA to predict action chunks, increasing inference speed from 4.2 to 109.7 actions per second. With a wrist camera and joint readings, its LIBERO <Cite id="libero-2023" /> success rose from 76.5% to 97.1% <Cite id="openvla-oft-2025" />.
 
-Also: PD-VLA's parallel decoding, 2.52 times the action rate <Cite id="pd-vla-2025" />.
+PD-VLA changes how a model decodes a chunk. It computes several action tokens in parallel, reaching **2.52 times the baseline execution frequency** in the authors’ simulated seven-degree-of-freedom arm tests <Cite id="pd-vla-2025" />.
 
 | Model | Built on | Action output |
 | --- | --- | --- |
@@ -152,7 +151,7 @@ To test whether a change of wording changes the chosen object, give the arm a se
 
 People underspecify instructions: average instruction length only increases from 9.1 words for one-step tasks to 15.8 words for tasks of three or more steps. When only provided the language instruction describing the task intent, π0.5 underperforms by 15.2 points from its 38.0% success rate across 120 simulated tasks in RoboLab <Cite id="commgap-2026" />.
 
-Also: RoboArena's double-blind trials <Cite id="roboarena-2025" />; SIMPLER's sim-to-real correlation <Cite id="simpler-2024" />; the [evaluation crisis](/data-hardware/evaluation-crisis/).
+Would the ranking survive a change of room? RoboArena asks evaluators to compare pairs of policies in double-blind physical trials. SIMPLER compares policy rankings in matched simulated and physical setups <Cite id="roboarena-2025" /> <Cite id="simpler-2024" />. [Choose an evaluation for deployment](/data-hardware/evaluation-crisis/)
 
 ## Newer systems split the work or predict video
 

@@ -67,7 +67,7 @@ import { GraspWrenchLab } from '@/components/interactive/grasp-wrench-lab';
 
 import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
-The same fingers can balance a pull through the center of a block and have no leverage against a twist. Grasp planning asks where the fingers should touch and how hard they need to press. A grasp has **force closure** when its contacts can balance a disturbance in any force or torque direction, given enough squeeze <Cite id="bicchi-kumar-2000" /> <Cite id="modern-robotics-2017" />.
+The same fingers can balance a pull through the center of a block and have no leverage against a twist. Grasp planning asks where the fingers should touch and how hard they need to press. To test for <Term id="force-closure">force closure</Term>, try to find a direction in which a push or a twist can dislodge the block however firmly the fingers squeeze. A single such direction rules it out <Cite id="bicchi-kumar-2000" /> <Cite id="modern-robotics-2017" />.
 
 <Image id="care-o-bot-grasping-2010" />
 
