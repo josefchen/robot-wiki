@@ -1,0 +1,14 @@
+Route	Inspected widths (CSS px)	Fail findings	Warning findings
+/manipulation/action-chunking/	390, 768, 1280	mono, hairline, outlined-box, few-pictures, small-text	palette-cream, font-count, font-fallback, size-count, no-footage, measure, micro-label
+/adjacent/autonomous-vehicles/	390, 768, 1280	mono, hairline, outlined-box, few-pictures, eyebrow	palette-cream, size-count, no-footage, measure, micro-label, font-count, mixed-font-headline, side-scroll
+/classical/	390, 768, 1280	mono, numbering, hairline, few-pictures, empty-screens	palette-cream, font-count, body-size, grey-body, no-footage, measure
+/classical/grasp-planning/	390, 768, 1280	mono, hairline, outlined-box, few-pictures, small-text, eyebrow	palette-cream, font-count, font-fallback, size-count, no-footage, measure, micro-label
+/data-hardware/industrial-deployment/	390, 768, 1280	mono, hairline, outlined-box, few-pictures, small-text, eyebrow	palette-cream, font-count, size-count, no-footage, measure, micro-label
+/now/	390, 768, 1280	mono, emoji, hairline, few-pictures	outlined-box, card-rows, palette-cream, body-size, no-footage, small-text
+/data-hardware/open-source-robotics/	390, 768, 1280	mono, hairline, few-pictures	palette-cream, font-count, no-footage, measure, micro-label
+/manipulation/realtime-execution/	390, 768, 1280	mono, hairline, outlined-box, few-pictures, small-text, eyebrow	palette-cream, size-count, no-footage, measure, micro-label, font-count
+/manipulation/robot-learning-roadmap/	390, 768, 1280	headline-lines, mono, hairline, outlined-box, body-size, few-pictures, headline-lines	palette-cream, font-count, size-count, grey-body, no-footage, measure, small-text, micro-label
+/rl-sim2real/testing-a-digital-twin/	390, 768, 1280	mono, hairline, outlined-box, few-pictures	palette-cream, font-count, no-footage, measure, micro-label
+/classical/testing-robot-navigation/	390, 768, 1280	mono, hairline, few-pictures	outlined-box, palette-cream, font-count, no-footage, measure, micro-label
+/manipulation/vla-models/	390, 768, 1280	mono, hairline, outlined-box, few-pictures, small-text, eyebrow	palette-cream, font-count, size-count, no-footage, measure, micro-label
+/frontier/zero-shot-and-one-shot/	390, 768, 1280	mono, hairline, few-pictures, headline-lines	outlined-box, palette-cream, font-count, no-footage, measure, micro-label
