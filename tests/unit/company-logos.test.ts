@@ -354,10 +354,14 @@ describe('company logo lookup', () => {
       expect(imageIds.has(image.id), `${image.id} is not in IMAGES`).toBe(false);
       expect(lookedUp.has(image.id), `${image.id} is looked up by a name`).toBe(true);
       expect(existsSync(join(repoRoot, 'public', image.file)), image.file).toBe(true);
-      // Credited to the brand profile the file came from, not the company site.
-      expect(image.sourceName, image.id).toMatch(/^Brand\.dev profile of [a-z0-9.-]+\.[a-z]+$/);
-      expect(image.sourceUrl, image.id).toMatch(/^https:\/\/media\.brand\.dev\/[\w-]+\.(?:png|svg|webp|jpe?g)$/);
-      expect(image.caption, image.id).toMatch(/ logo from its brand profile, used on the market pages\.$/);
+      if (new URL(image.sourceUrl).hostname === 'media.brand.dev') {
+        expect(image.sourceName, image.id).toMatch(/^Brand\.dev profile of [a-z0-9.-]+\.[a-z]+$/);
+        expect(image.sourceUrl, image.id).toMatch(/^https:\/\/media\.brand\.dev\/[\w-]+\.(?:png|svg|webp|jpe?g)$/);
+        expect(image.caption, image.id).toMatch(/ logo from its brand profile, used on the market pages\.$/);
+      } else {
+        expect(image.sourceName, image.id).toMatch(/ official website$/);
+        expect(image.caption, image.id).toMatch(/ logo from its official website\.$/);
+      }
       expect(image.alt, image.id).not.toMatch(/website/);
     }
   });

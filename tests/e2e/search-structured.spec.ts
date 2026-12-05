@@ -156,8 +156,29 @@ test.describe('structured search on the static export', () => {
     await page.goto(`${BASE}/search/?q=Hadrian%20funding`);
     const result = page.getByRole('link', {name: /^Hadrian funding/}).filter({hasText: 'Earlier round'});
     await result.press('Enter');
-    await expect(page.locator('tr:target')).toContainText('Hadrian');
-    await expect(page.locator('tr:target').locator('[data-source-link]')).toBeVisible();
+    await page.waitForURL('**/market-map/rounds/#round-hadrian-2026-08-06');
+    const target = page.locator('#round-hadrian-2026-08-06');
+    await expect(target).toBeInViewport({timeout: 20_000});
+    await expect(target.locator('[data-source-link]')).toBeVisible();
+  });
+
+  test('a reader already focused on a source keeps it through hydration', async ({page}) => {
+    let release!: () => void;
+    const gate = new Promise<void>(resolve => { release = resolve; });
+    await page.route('**/_next/static/chunks/*.js', async route => {
+      await gate;
+      await route.continue();
+    });
+    const source = page.locator('#round-o-id-2026-09-24 a[data-source-link]');
+    try {
+      await page.goto(`${BASE}/market-map/rounds/`, {waitUntil: 'commit'});
+      await source.focus();
+      await expect(source).toBeFocused();
+    } finally { release(); }
+    const toggle = page.getByRole('button', {name: 'Show the 30 newest'});
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true', {timeout: 20_000});
+    await expect(source).toBeFocused();
+    await expect(source).toBeVisible();
   });
 
   test('all funding sources and investor deep links work with scripts disabled', async ({browser}) => {

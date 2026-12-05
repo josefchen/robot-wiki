@@ -180,6 +180,17 @@ describe('rounds figure: what is drawn', () => {
     expect(split.belowFloor.map((e) => e.key)).toEqual(['under-floor']);
   });
 
+  it('shows the end date even when only a few days of the final month fit', () => {
+    const end = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'}).format(new Date(ROUNDS_AS_OF));
+    for (const width of [248, 342, 800]) {
+      const layout = roundsFigureLayout(width);
+      const last = layout.months.at(-1)!;
+      expect(last.text).toBe(end);
+      expect(last.box.x1).toBeLessThanOrEqual(width);
+      expect(layout.months.at(-2)!.box.x1 + 4).toBeLessThanOrEqual(last.box.x0);
+    }
+  });
+
   it('clamps a month-only row whose 15th falls after the as-of date to the as-of date', () => {
     const month = (date: string): Pick<FundingEvent, 'date' | 'datePrecision'> => ({ date, datePrecision: 'month' });
     expect(figurePlotDate(month('2026-11'), '2026-11-14')).toBe('2026-11-14');

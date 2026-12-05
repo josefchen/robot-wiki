@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { useHydrated } from '@/components/ui/use-hydrated';
 
 /**
  * The fold in a rounds table: a control row after the rows shown, then the
@@ -26,8 +25,7 @@ export function RoundsFold({
   /** The folded rows. */
   children: ReactNode;
 }) {
-  const hydrated = useHydrated();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState<boolean | null>(null);
   const [pending, setPending] = useState<string | null>(null);
   const body = useRef<HTMLTableSectionElement>(null);
 
@@ -46,10 +44,16 @@ export function RoundsFold({
     return true;
   }, []);
 
+  // A reader can already be using the complete HTML table when React attaches.
+  const attachBody = useCallback((section: HTMLTableSectionElement | null) => {
+    body.current = section;
+    if (section && !reveal(window.location.hash)) {
+      const focusedWithin = section.contains(document.activeElement);
+      setOpen(current => current ?? focusedWithin);
+    }
+  }, [reveal]);
+
   useEffect(() => {
-    // A reader may already have focused a source in the server-rendered table.
-    if (body.current?.contains(document.activeElement)) setOpen(true);
-    reveal(window.location.hash);
     const onHash = () => reveal(window.location.hash);
     // A second click on the same link after the fold was closed fires no hashchange.
     const onClick = (event: MouseEvent) => {
@@ -87,7 +91,7 @@ export function RoundsFold({
 
   return (
     <>
-      <tbody data-rounds-fold-control="" hidden={!hydrated}>
+      <tbody data-rounds-fold-control="" hidden={open === null}>
         <tr>
           <td colSpan={columns}>
             {/* Pinned at the cell's own inset, so a frame scrolled sideways does not clip the focus ring. */}
@@ -96,7 +100,7 @@ export function RoundsFold({
                 data-brand-control-id="control:secondary-action"
                 ref={button}
                 type="button"
-                aria-expanded={open}
+                aria-expanded={open === true}
                 aria-controls={id}
                 onClick={() => {
                   pressedAt.current = button.current!.getBoundingClientRect().top;
@@ -110,7 +114,7 @@ export function RoundsFold({
           </td>
         </tr>
       </tbody>
-      <tbody ref={body} id={id} data-rounds-folded="" hidden={hydrated && !open}>
+      <tbody ref={attachBody} id={id} data-rounds-folded="" hidden={open === false}>
         {children}
       </tbody>
     </>

@@ -172,6 +172,7 @@ describe('cell text', () => {
     expect(amountText({ ...base, amount: 27_000_000, amountIsFloor: true })).toEqual({ own: 'over $27M', usd: null });
     expect(amountText({ ...base, amount: 'not disclosed' })).toEqual({ own: 'not disclosed', usd: null });
     expect(amountText({ currency: 'EUR', amount: 'n/a' })).toEqual({ own: 'n/a', usd: null });
+    expect(amountText(ROUNDS.find(row => row.company === 'Korben')!).own).toBe('EUR 10.2M');
     for (const event of ROUNDS.filter((row) => row.amountWording)) {
       expect(amountText(event)).toEqual({ own: 'Several hundred million yuan', usd: null });
     }
@@ -236,7 +237,7 @@ describe('tracker lines', () => {
     }
     const trr = MARKET_CONTEXT.find((c) => c.key === 'trr-august-2026-total')!;
     expect(contextSentence(trr)).toBe(
-      'In August 2026 The Robot Report counted 162 robotics financial transactions worldwide, IPOs included, worth $4.9B.',
+      'In August 2026 The Robot Report counted 162 robotics financial transactions worldwide, IPOs included, worth $4.87B.',
     );
   });
 

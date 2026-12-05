@@ -330,20 +330,10 @@ export function formatTotalUsd(value: number): string {
   return formatUsd(value);
 }
 
-function scaled(value: number, unit: number, suffix: string): string {
-  const n = value / unit;
-  const text = Number.isInteger(n) || n >= 10 ? String(Math.round(n)) : n.toFixed(1).replace(/\.0$/, '');
-  return `${text}${suffix}`;
-}
+const announcedAmount = new Intl.NumberFormat('en-US', { notation: 'compact', maximumSignificantDigits: 15 });
 
-/**
- * An amount in its own currency: "$1.5B" for dollars (formatUsd), "EUR 27M",
- * "CNY 1B", and thousands under one million ("GBP 585K").
- */
+/** Preserve the source figure in its own currency. The separate USD conversion is rounded. */
 export function formatMoney(amount: number, currency: Currency): string {
-  if (currency === 'USD') return formatUsd(amount);
-  if (amount >= 1_000_000_000) return `${currency} ${scaled(amount, 1_000_000_000, 'B')}`;
-  if (amount >= 1_000_000) return `${currency} ${scaled(amount, 1_000_000, 'M')}`;
-  if (amount >= 1_000) return `${currency} ${Math.round(amount / 1_000)}K`;
-  return `${currency} ${amount}`;
+  const prefix = currency === 'USD' ? '$' : `${currency} `;
+  return `${prefix}${announcedAmount.format(amount)}`;
 }

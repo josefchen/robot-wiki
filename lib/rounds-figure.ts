@@ -659,9 +659,14 @@ export function roundsFigureLayout(
     };
   });
 
-  // Months: a line at each month start inside the window, the name centred in its span.
+  // Centre full month names in their spans. The last tick always gives the closing date.
   const months: AxisText[] = [];
   const monthLines: number[] = [];
+  const baseline = axisY + 18;
+  const [, endMonth, endDay] = asOf.split('-').map(Number);
+  const closingText = `${endDay} ${SHORT_MONTHS[endMonth - 1]}`;
+  const closingX = x(asOf);
+  const closingBox = textBox(closingText, closingX, baseline, TICK_PX, 'end');
   let [yy, mm] = start.split('-').map(Number);
   for (;;) {
     const first = `${yy}-${String(mm).padStart(2, '0')}-01`;
@@ -671,12 +676,15 @@ export function roundsFigureLayout(
     const from = first < start ? start : first;
     const to = next > asOf ? asOf : next;
     if (first > start) monthLines.push(x(first));
-    const text = SHORT_MONTHS[mm - 1];
-    const cxm = (x(from) + x(to)) / 2;
-    const baseline = axisY + 18;
-    const box = textBox(text, cxm, baseline, TICK_PX, 'middle');
-    if (x(to) - x(from) >= box.x1 - box.x0 + 4) months.push({ text, x: cxm, y: baseline, anchor: 'middle', box });
-    if (next > asOf) break;
+    if (next > asOf) {
+      months.push({ text: closingText, x: closingX, y: baseline, anchor: 'end', box: closingBox });
+      break;
+    }
+    const month = SHORT_MONTHS[mm - 1];
+    const labelRight = Math.min(x(to), closingBox.x0 - 4);
+    const centre = (x(from) + labelRight) / 2;
+    const box = textBox(month, centre, baseline, TICK_PX, 'middle');
+    if (labelRight - x(from) >= box.x1 - box.x0 + 4) months.push({ text: month, x: centre, y: baseline, anchor: 'middle', box });
     [yy, mm] = [nextY, nextM];
   }
 

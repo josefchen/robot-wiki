@@ -429,9 +429,9 @@ describe('formatMoney', () => {
     expect(formatMoney(350_000, 'GBP')).toBe('GBP 350K');
   });
 
-  it('prints millions and billions, and dollars through formatUsd', () => {
-    expect(formatMoney(27_040_000, 'EUR')).toBe('EUR 27M');
-    expect(formatMoney(4_290_000, 'EUR')).toBe('EUR 4.3M');
+  it('keeps the source precision in each currency', () => {
+    expect(formatMoney(27_040_000, 'EUR')).toBe('EUR 27.04M');
+    expect(formatMoney(4_290_000, 'EUR')).toBe('EUR 4.29M');
     expect(formatMoney(1_000_000_000, 'CNY')).toBe('CNY 1B');
     expect(formatMoney(1_500_000_000, 'USD')).toBe('$1.5B');
   });
