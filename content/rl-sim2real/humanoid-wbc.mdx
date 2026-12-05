@@ -5,7 +5,7 @@ domain: rl-sim2real
 slug: humanoid-wbc
 order: 6
 status: published
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-05"
 citations:
   - phc-2023
   - h2o-2024
@@ -125,7 +125,7 @@ Also: language models over a controller, LeVERB <Cite id="leverb-2025" /> and Wh
 
 ### Figure Helix 02: three layers
 
-In Helix 02 (January 2026), S2 is in charge of understanding the scene and the instruction, S1 generates whole-body joint targets 200 times a second based on the output from S2, and S0 controls the motors 1,000 times a second following the commands from S1. S0 is a neural network with 10 million parameters, trained with more than 1,000 hours of human motion retargeted to the robot in over 200,000 parallel simulated environments <Cite id="helix-02-2026" />. Helix 2.5, pretrained on human-behavior data, achieved a 56% success rate on blind evaluations in 30 previously unseen homes, compared to 9% for models trained from scratch <Cite id="helix-2-5-2026" />.
+In Figure’s Helix 02, S2 interprets the scene and instruction. S1 sets whole-body joint targets 200 times a second. S0 drives the motors 1,000 times a second to follow those targets. Figure trained S0, a 10-million-parameter network, on more than 1,000 hours of retargeted human motion in over 200,000 parallel simulated environments <Cite id="helix-02-2026" />. In a later test in 30 previously unseen homes, Helix 2.5 reached 56% success after human-behavior pretraining. Models trained from scratch reached 9% <Cite id="helix-2-5-2026" />.
 
 Also: S0 with camera input <Cite id="figure-s0-2026" />.
 

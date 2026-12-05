@@ -5,7 +5,7 @@ domain: classical
 slug: grasp-planning
 order: 5
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-05"
 citations:
   - murray-li-sastry-1994
   - modern-robotics-2017
@@ -83,7 +83,7 @@ Try the square with a finger at the middle of each edge. From the starting grasp
   <Stat label="Dex-Net 2.0 training examples" value="6.7M" note="synthetic depth images with computed grasp labels, not robot trials" />
 </div>
 
-Contact models describe the set of forces that can be exerted by a finger on an object <Cite id="salisbury-roth-1983" />. If contacts are modeled as frictionless, then fingers can only exert forces along the surface normal; with friction modeled by Coulomb's law, the magnitude of tangential forces $f^t$ that a fingertip can exert before slipping increases proportionally to the normal force $f^n$, with proportionality constant $\mu$ <Cite id="murray-li-sastry-1994" />:
+Contact models describe which forces a finger can exert on an object <Cite id="salisbury-roth-1983" />. A frictionless fingertip can only push perpendicular to the surface. With friction, it can also push sideways. In Coulomb’s model, the normal force $f^n$ and the friction coefficient $\mu$ set the largest sideways force $f^t$ the contact can sustain before it slips <Cite id="murray-li-sastry-1994" />.
 
 $$
 \lVert f^t \rVert \le \mu \, f^n

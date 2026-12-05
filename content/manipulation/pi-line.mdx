@@ -5,7 +5,7 @@ domain: manipulation
 slug: pi-line
 order: 5
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-05"
 citations:
   - pi0-2024
   - pi0-fast-2025
@@ -104,7 +104,9 @@ With per-step action tokens, neighboring tokens at high control rates are highly
 
 π0.5 controls mobile manipulation robots in unseen homes. It generates a language subtask ("pick up the plate"), followed by actions <Cite id="pi05-2025" />, similar to PI's Hi Robot <Cite id="hi-robot-blog-2025" />. Ablation studies show that removing data from other robots decreases task performance, and removing web data mainly hurts instruction following <Cite id="pi05-2025" />.
 
-Knowledge Insulation trains the expert and backbone simultaneously, but prevents gradients from flowing from the expert into the backbone. π0 required 7.5 times the training steps to match it on table bussing <Cite id="knowledge-insulation-paper-2025" />. While openpi trains π0.5 using Knowledge Insulation, it only releases the flow-matching heads <Cite id="openpi-repo-2024" />, so others reimplement both <Cite id="garg-self-demonstrated-control-2026" />.
+<span id="what-the-openpi-release-contains" />
+
+Knowledge insulation trains the action expert and the vision-language backbone together, while blocking the expert’s gradients from updating the backbone. On table bussing, π0 needed 7.5 times as many training steps to reach comparable performance <Cite id="knowledge-insulation-paper-2025" />. Physical Intelligence released its π0.5 checkpoint and flow-matching implementation in openpi <Cite id="openpi-repo-2024" />. Garg and colleagues rebuilt the FAST action-token training for their experiments and left out subtask generation <Cite id="garg-self-demonstrated-control-2026" />.
 
 <span id="π06-and-π06-the-line-goes-closed" />
 
