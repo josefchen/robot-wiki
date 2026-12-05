@@ -50,10 +50,11 @@ export const OTHER_OUTPUT_TIMES = [
 ] as const;
 
 export const WORLD_MODEL_OUTPUT_SOURCES = ['vjepa2-2025', ...OTHER_OUTPUT_TIMES.map(row => row.citationId)];
+const [latentPlanner, videoPlanner] = TIMED_PLANNERS;
 export const WORLD_MODEL_OUTPUT_DESCRIPTION = [
-  `Both planners chose one action on the same RTX 4090. Each refined its candidates ${PLANNING_ROUNDS} times.`,
-  ...TIMED_PLANNERS.map(row =>
-    `${row.label} tested ${row.samples} candidates per round and took ${row.seconds} seconds. ` +
-    `It grasped the box in ${row.boxGrasps} of ${PLANNING_TRIALS} trials and placed the cup in ${row.cupPlacements} of ${PLANNING_TRIALS} trials.`,
-  ),
+  `Both planners chose one action on the same RTX 4090 after ${PLANNING_ROUNDS} search rounds.`,
+  ...TIMED_PLANNERS.map(row => `${row.label} tested ${row.samples} candidates per round and took ${row.seconds} seconds.`),
+  `The robot tried each task ${PLANNING_TRIALS} times per planner.`,
+  `Box grasps succeeded ${latentPlanner.boxGrasps} times with V-JEPA and ${videoPlanner.boxGrasps} with Cosmos.`,
+  `Cup placements succeeded ${latentPlanner.cupPlacements} times with V-JEPA and ${videoPlanner.cupPlacements} with Cosmos.`,
 ].join(' ');
