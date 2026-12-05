@@ -120,7 +120,7 @@ describe('vercel.json security and alias headers', () => {
     const rule = vercel.headers?.find((entry) => entry.source === '/(.*)' && !entry.has);
     const header = (key: string) => rule?.headers.find((h) => h.key === key)?.value;
     expect(header('X-Content-Type-Options')).toBe('nosniff');
-    expect(header('Referrer-Policy')).toBe('strict-origin-when-cross-origin');
+    expect(header('Referrer-Policy')).toBe('strict-origin');
     expect(header('X-Frame-Options')).toBe('DENY');
     expect(header('Permissions-Policy')).toMatch(/camera=\(\)/);
   });
