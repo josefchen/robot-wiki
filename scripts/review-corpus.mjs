@@ -19,7 +19,7 @@ import { sentences } from '../lib/article-lead.ts';
 import { sourceKey } from '../lib/citation-source-key.ts';
 import { inlineCitationIds } from '../lib/references.ts';
 import { checkTrialCounts } from './review-trial-counts.mjs';
-import { checkSourceUpdates, collectProjects } from './review-source-updates.mjs';
+import { checkSourceUpdates, collectProjects, reviewDatedReadings } from './review-source-updates.mjs';
 
 const { values } = parseArgs({ options: {
   'week-of': { type: 'string' }, 'out-dir': { type: 'string' }, live: { type: 'boolean' },
@@ -109,9 +109,9 @@ for (const entry of publishedModules()) {
   const route = '/' + domain + '/' + slug + '/';
   const file = 'content/' + domain + '/' + slug + '.mdx';
   const source = readFileSync(file, 'utf8');
-  const { content } = matter(source);
+  const { content, data } = matter(source);
   const sourceStart = source.slice(0, source.length - content.length).split('\n').length - 1;
-  const article = { route, domain, sources: new Set(), evidence: [] };
+  const article = { route, domain, lastReviewed: data.lastReviewed, sources: new Set(), evidence: [] };
   articles.push(article);
   collectProjects(projects, content, route);
   blocks.push({ text: summary, at: route + ' (index summary)' });
@@ -444,6 +444,7 @@ const report = {
   coverage: { articles: articles.length, pairs: sharedEvidence.length, glossaryDefinitions: GLOSSARY.length,
     developments: DEVELOPMENTS.length, trajectories: TRAJECTORIES.length, deliveryGaps: DELIVERY_GAPS.length,
     figureCaptions: figures.length, blocks: blocks.length },
+  linkedReviewDates: reviewDatedReadings(articles, DEVELOPMENTS),
   questionCopy, renderedFigures, renderedTables, sourceLists, longSentences: dense.sort((a, b) => b.words - a.words),
   repeatedSentences: repeats, repeatedCitationGroups, sharedPassages: overlaps, sharedEvidence, reviewQueue,
   liveChecks: values.live ? await checkTrialCounts() : [],
@@ -485,6 +486,9 @@ if (values['out-dir']) {
     for (const p of repositories.filter(p => ['unverified', 'revision changed'].includes(p.status))) {
       console.log(p.url, p.status, p.lastVerified?.sha ?? p.detail);
     }
+  }
+  for (const entry of report.linkedReviewDates.older) {
+    console.log('Check article review date:', entry.route, entry.lastReviewed, entry.story, entry.date);
   }
   for (const source of report.sourceIdentity.filter(s => s.titleComparison !== 'match')) {
     console.log('Source identity needs reading:', source.id, source.verdict);

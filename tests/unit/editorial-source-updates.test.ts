@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { checkSourceUpdates, collectProjects, currentPaperStatus, parseRoboticsListing } from '../../scripts/review-source-updates.mjs';
+import { checkSourceUpdates, collectProjects, currentPaperStatus, parseRoboticsListing, reviewDatedReadings } from '../../scripts/review-source-updates.mjs';
 
 const id = '2611.12345';
 const news = '/now/#what-changed';
@@ -63,5 +63,15 @@ describe('weekly source discovery', () => {
     tip = 'c'.repeat(40);
     const recovery = await checkSourceUpdates(articles, projects, failed, 'recovered');
     expect(recovery.repositories[0]).toMatchObject({ status: 'revision changed', prior: repeat.repositories[0].lastVerified, lastVerified: { sha: tip } });
+  });
+});
+
+it('compares dated news links with the article review date at their destination', () => {
+  const articles = [{ route: guide, lastReviewed: '2026-12-04' }];
+  const item = { id: 'sensor', date: '2026-12-05', reading: { href: guide + '#sensor-direction' } };
+  expect(reviewDatedReadings(articles, [
+    item, { ...item, date: '2026-12-04' }, { ...item, reading: { href: '/companies/' } }, { date: '2026-12-05' },
+  ])).toEqual({
+    checked: 2, older: [{ story: 'sensor', date: '2026-12-05', route: guide, lastReviewed: '2026-12-04' }],
   });
 });

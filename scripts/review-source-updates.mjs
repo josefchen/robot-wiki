@@ -13,6 +13,22 @@ async function get(url) {
   return response;
 }
 
+// An evergreen explanation may predate the story that links to it. Flag the
+// date for an editor to compare with the passage before updating either date.
+export function reviewDatedReadings(articles, developments) {
+  const dates = new Map(articles.map(article => [article.route, article.lastReviewed]));
+  let checked = 0;
+  const older = [];
+  for (const story of developments) {
+    const route = story.reading?.href.split('#')[0];
+    const lastReviewed = dates.get(route);
+    if (!lastReviewed) continue;
+    checked++;
+    if (lastReviewed < story.date) older.push({ story: story.id, date: story.date, route, lastReviewed });
+  }
+  return { checked, older };
+}
+
 // Track immutable project references throughout the edition and the project
 // roots in the open-source guide. Website, organisation and Hub blog links
 // are different resources and have no repository revision to compare.
