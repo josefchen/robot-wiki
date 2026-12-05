@@ -8,7 +8,7 @@ import type { Citation } from '../schemas/citation.ts';
 export const ADDITIONS: Citation[] = [
   {
     id: 'isaaclab-tilted-heading-2026', title: 'Fix locomanipulation SDG 2D pose to use the Euler yaw',
-    authors: ['Isaac Lab contributors'], year: 2026, venue: 'Isaac Lab Mimic change 9417',
+    authors: ['Dundy Pasupuleti'], year: 2026, venue: 'Isaac Lab Mimic change 9417',
     url: 'https://github.com/isaac-sim/IsaacLab/commit/6601e9dad387c76709bbc4a79f5ecc4161dc8b98', type: 'docs',
   },
   {
