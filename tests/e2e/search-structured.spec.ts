@@ -221,8 +221,10 @@ test.describe('structured search on the static export', () => {
             return labels.flatMap((label, index) => {
               const box = boxes[index];
               const clipped = box.left < bounds.left - 1 || box.right > bounds.right + 1;
+              // Adjacent lines can share a fractional CSS pixel after SVG scaling.
               const overlaps = boxes.slice(index + 1).some(other =>
-                box.left < other.right && other.left < box.right && box.top < other.bottom && other.top < box.bottom,
+                Math.min(box.right, other.right) - Math.max(box.left, other.left) > 0.5 &&
+                Math.min(box.bottom, other.bottom) - Math.max(box.top, other.top) > 0.5,
               );
               return clipped || overlaps ? [label.textContent] : [];
             });
