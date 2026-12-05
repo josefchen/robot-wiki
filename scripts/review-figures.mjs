@@ -130,11 +130,26 @@ async function review(route, exportDigest) {
       const allReleases = id === 'generalist-release-timeline'
         ? figure.getByRole('group', { name: 'Filter by weight availability' }).getByRole('button', { name: 'All', exact: true })
         : null;
+      const disabledControls = [];
       for (const control of await figure.locator('button, input, select, [role=button]:not(button), [role=slider]:not(input), [role=tab]:not(button)').all()) {
         if (allReleases && await allReleases.getAttribute('aria-pressed') === 'false') {
           await allReleases.press('Enter');
         }
-        if (await control.isVisible()) row.controls.push(await exercise(control, figure, row.stateLists.length > 0));
+        if (!await control.isVisible()) continue;
+        const result = await exercise(control, figure, row.stateLists.length > 0);
+        if (result.disabled) disabledControls.push({ control, index: row.controls.length });
+        row.controls.push(result);
+      }
+      // A later mode change or Reset can enable a control such as the episode playhead.
+      for (const { control, index } of disabledControls) {
+        if (await control.isVisible() && await control.isEnabled()) {
+          row.controls[index] = {
+            ...await exercise(control, figure, row.stateLists.length > 0),
+            disabledAtFirstVisit: true,
+          };
+        } else {
+          row.controls[index].recheckedAfterControls = true;
+        }
       }
     }
     for (const quiz of await page.locator('section[data-self-check],section[data-predict]').all()) {
@@ -165,7 +180,9 @@ try {
     const saved = join(output, route.replaceAll('/', '_') + '.json');
     if (resume === '--resume' && existsSync(saved)) {
       const previous = JSON.parse(readFileSync(saved, 'utf8'));
-      if (previous.exportDigest === exportDigest && !previous.errors.length && previous.frames.every(f => f.stateLists && f.controls.every(c => !c.issue) && existsSync(join(output, f.file)))) continue;
+      if (previous.exportDigest === exportDigest && !previous.errors.length && previous.frames.every(f =>
+        f.stateLists && f.controls.every(c => !c.issue && (!c.disabled || c.recheckedAfterControls)) && existsSync(join(output, f.file)),
+      )) continue;
     }
     const result = await review(route, exportDigest);
     if (result.errors.length || result.frames.some(f => f.controls.some(c => c.issue))) process.exitCode = 1;
