@@ -191,9 +191,9 @@ Check what counted as a success and whether the robot acted in simulation or on 
 
 ### Which training round counts?
 
-RLinf trained two π₀ policies on the same ten simulated LIBERO Spatial tasks. One method grouped attempts that started in the same place. The other grouped actions taken in similar states. Each evaluation covered 500 attempts <Cite id="rlinf-diffusionart-libero-2026" />.
+RLinf trained two π₀ policies on the same ten simulated LIBERO Spatial tasks. The first method grouped attempts with the same starting state. The second grouped actions taken in similar states. Each evaluation covered 500 attempts <Cite id="rlinf-diffusionart-libero-2026" />.
 
-At round 200 the first method finished **370 of 500** attempts and the second **363 of 500**. Compare their best rounds and the order reverses. The first peaked at **375** in round 190, the second at **388** in round 170.
+At round 200 the first method reached the task goal in **370 of 500** attempts and the second in **363 of 500**. Reaching it once earned credit. Compare their best rounds and the order reverses. The first peaked at **375** in round 190, the second at **388** in round 170. [How the simulator records success](https://github.com/RLinf/RLinf/blob/64d6d0b0804ada59898f90e72b8ca978004392e0/rlinf/envs/sim/libero/libero_env.py#L804-L814)
 
 To keep an earlier policy, turn on checkpoint saving before training. The supplied setup records the scores but leaves saving off. The team trained each method once. Repeating both runs would show how often the order holds. [Results and checkpoint settings](https://github.com/RLinf/RLinf/blob/64d6d0b0804ada59898f90e72b8ca978004392e0/docs/source-en/rst_source/examples/diffusion_art.rst)
 
