@@ -33,6 +33,7 @@ const processor = createProcessor({ remarkPlugins: [remarkGfm, remarkMath] });
 const citations = new Map(CITATIONS.map(c => [c.id, c]));
 const blocks = [];
 const articles = [];
+const passagesBySource = new Map();
 const exec = promisify(execFile);
 
 function visible(node) {
@@ -61,7 +62,22 @@ for (const entry of publishedModules()) {
       const raw = content.slice(start.offset, node.position.end.offset);
       const ids = inlineCitationIds(raw);
       const at = file + ':' + (sourceStart + start.line);
-      if (text) blocks.push({ at, section, text });
+      if (text) {
+        const block = { at, section, text };
+        if (/^also\s*:/i.test(text)) {
+          block.ids = ids;
+        } else if (node.type === 'paragraph') {
+          for (const id of ids) {
+            const cite = citations.get(id);
+            if (!cite) throw new Error(file + ' refers to missing citation ' + id);
+            const key = sourceKey(cite);
+            const passages = passagesBySource.get(key) ?? [];
+            passages.push({ at, route, section });
+            passagesBySource.set(key, passages);
+          }
+        }
+        blocks.push(block);
+      }
       if (/\d/.test(text) && ids.length) article.evidence.push({ at, section, text, ids });
       return;
     }
@@ -97,7 +113,13 @@ const sentencesByText = new Map();
 const sourceLists = [];
 const dense = [];
 for (const block of blocks) {
-  if (/^also\s*:/i.test(block.text)) sourceLists.push(block);
+  if (/^also\s*:/i.test(block.text)) {
+    const references = (block.ids ?? []).map(id => {
+      const cite = citations.get(id);
+      return { id, url: cite.url, otherPassages: passagesBySource.get(sourceKey(cite)) ?? [] };
+    });
+    sourceLists.push({ at: block.at, section: block.section, text: block.text, references });
+  }
   // The lead extractor expects an English capital. Policy names also open sentences with π.
   for (const sentence of sentences(block.text).flatMap(s => s.split(/(?<=[.!?])\s+(?=[πΔΣ])/u))) {
     const tokens = words(sentence);
