@@ -5,8 +5,9 @@ domain: classical
 slug: lighting-and-robot-vision
 order: 11
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-05"
 citations:
+  - curiosity-mardi-twilight-2026
   - so101-illuminance-2026
   - so101-lighting-data-2026
   - act-aloha-2023
@@ -91,6 +92,12 @@ LumiBench also ran five policies on ten RoboTwin tasks, with 100 episodes per po
 Another December study, LiRA-Bench, cast shadows from different directions while a physical PiPER arm closed a laptop. The original lighting gave 22 finishes in 30 attempts. The two changed conditions gave 17 and 11. In a separate *simulated* spoon task, π0.5 lost 8.3 points averaged across global colour and brightness changes, and 66.7 points under hard shadows. A single lighting average would hide which condition to repeat on hardware <Cite id="lira-bench-2026" />. [Laptop trials](https://arxiv.org/html/2612.02179v1#S4.T3) · [Simulated spoon](https://arxiv.org/html/2612.02179v1#S4.T2)
 
 THE COLOSSEUM and LIBERO-Plus let researchers change parts of a test scene separately. A comparison of world-action models and vision-language-action models likewise breaks down performance by perturbation. In LumiBench, OpenVLA-OFT finished 46.7% of trials in usual light and 43.7% under simulated global blinking. LingBot-VA went from 48.7% to 13.5% on the same ten-task average. Those rows describe two particular trained policies. SIMPLER gives a way to test whether a simulated comparison preserves the ordering measured on hardware <Cite id="colosseum-2024" /> <Cite id="libero-plus-2025" /> <Cite id="wam-robustness-2026" /> <Cite id="lumibench-2026" /> <Cite id="openvla-oft-2025" /> <Cite id="lingbot-va-2026" /> <Cite id="simpler-2024" />.
+
+### Why did Curiosity wait for twilight?
+
+After a 24-metre drive on December 2, Curiosity's downward-facing Mars Descent Imager photographed a patch of ground about 92 centimetres across. Look in the lower right of the image for the back of the left-front wheel. The frame shows the terrain at that stop. To reconstruct the drive, you would also need images from along the route and the positions where the rover took them. [Open the original Sol 5091 photograph](https://assets.science.nasa.gov/content/dam/science/missions/msl/2026/curiosity-rover-updates/december/https___mars.nasa.gov_msl-raw-images_msss_05091_mrdi_5091MD0018240000402184E01_DXXX.jpg)
+
+The rover team found that diffuse twilight softened cast shadows and reduced light scattered by dust on the camera's front lens. To measure the difference, photograph the same patch before and during twilight with the rover parked. Record the camera settings and compare the visibility of the same rock edge in both images <Cite id="curiosity-mardi-twilight-2026" />.
 
 ## Set up a second test
 

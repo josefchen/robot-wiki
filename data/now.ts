@@ -35,7 +35,7 @@ export type {
   TrajectoryUnit,
 } from './schemas/now.ts';
 
-export const NOW_AS_OF = '2026-12-04';
+export const NOW_AS_OF = '2026-12-05';
 
 /** The first day the developments list covers. */
 export const DEVELOPMENTS_FROM = '2026-10-22';
@@ -617,6 +617,19 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 ];
 
 export const DEVELOPMENTS: readonly Development[] = [
+  {
+    id: 'curiosity-mardi-twilight',
+    date: '2026-12-04',
+    area: 'deployments',
+    what: 'Curiosity’s team explained why it photographs the ground after a drive at twilight.',
+    means: 'Diffuse light softens terrain shadows and reduces scattered light from dust on the front of the camera',
+    doesNotMean: 'The published frame covers one patch about 92 centimetres across after a 24-metre drive',
+    sourceUrl: 'https://science.nasa.gov/blog/sols-5091-5096-the-little-camera-that-could/',
+    sourceTitle: 'Curiosity mission report, Sols 5091–5096 (Michelle Minitti, NASA, 4 Dec 2026)',
+    sourceType: 'primary',
+    wording: 'Diffuse light at twilight prevents strong shadows in the image',
+    reading: { href: '/classical/lighting-and-robot-vision/#why-did-curiosity-wait-for-twilight', label: 'Inspect the rover’s twilight photograph' },
+  },
   {
     id: 'fofo-training-data-order',
     date: '2026-12-04',
