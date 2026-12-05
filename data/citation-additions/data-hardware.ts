@@ -7,6 +7,20 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'bio-skin-palm-2026',
+    title: 'Bio-Skin-Palm: An Open-Source Multimodal Tactile Sensor for the Palm of Dexterous Robotic Hands',
+    authors: ['Haoran Guo', 'Sicheng Xiong', 'Ruilin Zhang', 'Haoyang Wang', 'Chenxi Xiao'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2611.35402',
+    url: 'https://arxiv.org/abs/2611.35402', type: 'paper',
+  },
+  {
+    id: 'bio-skin-build-files-2025',
+    title: 'Bio-Skin multi-modal tactile sensor',
+    authors: ['Haoran Guo', 'Haoyang Wang', 'Zhengxiong Li', 'Lingfeng Tao'],
+    year: 2025, venue: 'Open_Bio-Skin repository', accessedOn: '2026-12-05',
+    url: 'https://github.com/WilliamAlexanda/Open_Bio-Skin/blob/2a8eb9f7d00925d3cf74218d4c2754edc8d78199/README.md', type: 'docs',
+  },
+  {
     id: 'orca-platform-2026',
     title: 'ORCA: A Platform for Open-Source Dexterity Research',
     authors: ['Francesco Capuano', 'Maximilian Eberlein', 'Fabrice Bourquin', 'Clemens Claudio Christoph'],
