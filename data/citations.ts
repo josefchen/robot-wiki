@@ -23681,6 +23681,7 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['Association for Advancing Automation', 'A3'],
   ['Astroscale Japan', 'Astroscale'],
   ['AutoStore Holdings Ltd.', 'AutoStore'],
+  ['Bagel Labs', 'Bagel Labs'],
   ['Baidu, Inc.', 'Baidu'],
   ['Beijing Daily', 'Beijing Daily'],
   ['Boston Dynamics', 'Boston Dynamics'],
