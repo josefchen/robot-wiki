@@ -63,9 +63,9 @@ export default function PrivacyPage() {
         </p>
         <p className={prose}>
           On the search page we count how often readers open a result or
-          follow a link to its original source. Each action sends only its
-          category. Neither the search words nor the chosen link are included
-          in that count.
+          follow a link to its original source. The category is the only
+          detail recorded about the selection. Your search words and the
+          chosen link are excluded.
         </p>
       </section>
 
