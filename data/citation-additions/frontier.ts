@@ -7,6 +7,11 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'ego2real-tactile-2026', title: 'Ego2Real: Learning Bimanual Dexterous Manipulation from Egocentric Visuo-Tactile Demonstrations',
+    authors: ['Ange Bao', 'Haishan Zhang', 'Lingzi Xie', 'Shuang Li', 'Pei Zhao', 'Ling Shi', 'Bidan Huang'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2611.32101', url: 'https://arxiv.org/abs/2611.32101', type: 'paper',
+  },
+  {
     id: 'miit-humanoid-projects-2026',
     title: 'Public consultation on nine proposed mandatory national standards projects for humanoid robots',
     authors: ['Ministry of Industry and Information Technology of China'], year: 2026,

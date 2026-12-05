@@ -1,13 +1,11 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useState } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { ChartDescription } from '@/components/ui/chart-description';
-import { INSTRUMENT_SECONDARY_CONTROL_CLASS, InstrumentFigure, PresetGroup, type Preset } from '@/components/ui/instrument';
+import { InstrumentFigure, PresetGroup, type Preset } from '@/components/ui/instrument';
 import { AnatomyStage } from '@/components/iso/anatomy-stage';
 import { Dots, IsoFigure, Line, Solid, Wire } from '@/components/iso/react/draw';
-import { asksForStillness } from '@/components/iso/react/live';
-import { LiveSolid, writeSolid } from '@/components/iso/live-solid';
 import {
   CART_CLIP,
   HEIGHT,
@@ -28,105 +26,36 @@ import {
   type Station,
 } from '@/components/iso/figures/actuator-twin-bench';
 
-/**
- * ActuatorGap: why ANYmal's simulator had to learn how its real motors
- * respond, drawn as a twin actuator bench.
- *
- * Two joint drives stand side by side, each a motor and gearbox turning a
- * crank over a protractor. The real series-elastic drive has a torsion
- * spring between its gearbox and its crank; the simulator's twin has a
- * rigid coupling there, and its crank is the one lit part. A chart
- * recorder at the back draws the command and both cranks over time. Sent
- * the same command, the real crank follows late and springs past the
- * target stop, while an ideal simulated motor is there at once. Hwangbo and
- * colleagues found that policies trained with ideal or analytical actuator
- * models could not take a single step on the real robot without falling;
- * an actuator network trained on data from the real legs stood in for the
- * motors in simulation, and the policies transferred. On the bench that
- * network is the cartridge in the twin's model bay: seated, the twin
- * follows the real swing.
- *
- * The one choice is the simulator's motor model. The bench stands still at
- * the moment the real crank swings furthest past the target; "Run the
- * bench" sends the command again and again, slowed for the eye. Reduced
- * motion keeps the still pose. The response curves are illustrative; the
- * outcome is the paper's.
- */
-
+// The cranks illustrate angular lag and overshoot. The physical study measured joint torque.
 type ModelId = 'ideal' | 'learned';
 const MODELS: readonly Preset<ModelId>[] = [
-  { id: 'ideal', label: 'Ideal, instant' },
-  { id: 'learned', label: 'Learned from real legs' },
+  { id: 'ideal', label: 'Instant' },
+  { id: 'learned', label: 'Spring response' },
 ];
-export const DEFAULT_MODEL: ModelId = 'ideal';
-/** The twin's share of the learned model: 0 ideal, 1 learned. */
-const shareOf = (model: ModelId) => (model === 'learned' ? 1 : 0);
-
-/** Time runs from 0 to 1 across the drawing; the command comes at 0.1. */
 const COMMAND_AT = 0.1;
-/** The illustrative real motor: a short delay, then a springy second-order rise. */
 const DELAY = 0.04;
 const OMEGA = 30;
 const ZETA = 0.45;
-export function realMotor(t: number): number {
-  const u = t - COMMAND_AT - DELAY;
+const DAMPING = Math.sqrt(1 - ZETA * ZETA);
+const DAMPED_OMEGA = OMEGA * DAMPING;
+
+const MOMENTS = [
+  { id: 'command', label: 'Command arrives', time: COMMAND_AT },
+  { id: 'peak', label: 'Peak overshoot', time: COMMAND_AT + DELAY + Math.PI / DAMPED_OMEGA },
+  { id: 'settled', label: 'Settled', time: SWEEP },
+] as const;
+type MomentId = (typeof MOMENTS)[number]['id'];
+
+function referenceMotor(t: number) {
+  const u = t - (COMMAND_AT + DELAY);
   if (u <= 0) return 0;
-  const wd = OMEGA * Math.sqrt(1 - ZETA * ZETA);
-  return 1 - Math.exp(-ZETA * OMEGA * u) * (Math.cos(wd * u) + (ZETA / Math.sqrt(1 - ZETA * ZETA)) * Math.sin(wd * u));
-}
-export const command = (t: number) => (t >= COMMAND_AT ? 1 : 0);
-/** The learned model: the real response as the network predicts it, a hair late. */
-const learnedMotor = (t: number) => realMotor(t - 0.006);
-/** The simulated motor between the ideal (0) and learned (1) models. */
-export const simulatedMotor = (t: number, learned: number) => command(t) + (learnedMotor(t) - command(t)) * learned;
-
-const SAMPLES = Array.from({ length: 201 }, (_, k) => k / 200);
-/** Mean gap between the simulated and real responses, as a percentage of the move. */
-export function meanGapPercent(learned: number): number {
-  const gap = SAMPLES.reduce((sum, t) => sum + Math.abs(simulatedMotor(t, learned) - realMotor(t)), 0) / SAMPLES.length;
-  return Math.round(gap * 100);
+  return 1 - Math.exp(-ZETA * OMEGA * u) *
+    (Math.cos(DAMPED_OMEGA * u) + (ZETA / DAMPING) * Math.sin(DAMPED_OMEGA * u));
 }
 
-export const OUTCOME: Record<ModelId, string> = {
-  ideal: 'falls at its first step',
-  learned: 'walks',
-};
-
-/** The still pose: the moment the real crank swings furthest past the target. */
-export const STILL_AT = 0.25;
-/** A run of the bench: the recorder sweeps its paper, then holds this long before the next command. */
-const HOLD = 0.22;
-/** Page seconds per unit of the model's time, so the eye can follow the swing. */
-const SLOW = 4.2;
-
-const percent = (share: number) => Math.round(share * 100);
-const modelName = (model: ModelId) => (model === 'ideal' ? 'Ideal motor' : 'Learned motor');
-
-/** The resting readout: the model, its average gap to the real motor and the reported outcome. */
-export const stillReadout = (model: ModelId) => `${modelName(model)} · ${meanGapPercent(shareOf(model))}% average gap · ${OUTCOME[model]}`;
-/** The running readout, from the same instant as the drawing: how far each crank has gone. */
-export const runReadout = (real: number, twin: number) => `simulated ${percent(twin)}% · real ${percent(real)}% of the move`;
-
-/** Both cranks and the command at model time `t`, with the twin's model share `learned`. */
-export function benchAt(t: number, learned: number) {
-  return { command: command(t), real: realMotor(t), twin: simulatedMotor(t, learned) };
-}
-
-function describe(model: ModelId): string {
-  const [mine, other] = model === 'ideal' ? [0, 1] : [1, 0];
-  return `With the ${model === 'ideal' ? 'ideal, instant' : 'learned'} motor model, the simulated motor differs from the real one by ${meanGapPercent(mine)}% of the move on average in this illustrative response, against ${meanGapPercent(other)}% with the ${model === 'ideal' ? 'learned' : 'ideal'} model; Hwangbo and colleagues report that a policy trained ${model === 'ideal' ? 'with an ideal motor model fails to take a single step on the real ANYmal without falling' : 'with the actuator network learned from data on the real legs walks on the real ANYmal'}.`;
-}
-
-/**
- * The still moment with the default model settled, drawn by the server and the first client render. Its
- * paths are module constants, so a later render never rewrites them under the live loop.
- */
-const REST = benchAt(STILL_AT, shareOf(DEFAULT_MODEL));
-const restSpring = springAt(REST.real, motorSideOf(REST.real, REST.command));
-const restCranks = { real: crankAt('real', REST.real), twin: crankAt('twin', REST.twin) };
-const restTraces = tracesTo(STILL_AT, command, realMotor, (u) => simulatedMotor(u, shareOf(DEFAULT_MODEL)));
-const restPens = pensAt(STILL_AT, REST);
-const REST_CARTRIDGE = cartridgeAt(1 - shareOf(DEFAULT_MODEL));
+const command = (t: number) => (t >= COMMAND_AT ? 1 : 0);
+const simulatedMotor = (t: number, model: ModelId) => model === 'ideal' ? command(t) : referenceMotor(t - 0.006);
+const position = (angle: number) => `${Math.round(angle * 100)}%`;
 
 function PartView({ part }: { part: Part }) {
   if (part.kind === 'solid') {
@@ -163,124 +92,33 @@ for (const part of PARTS) {
 const WIRE_STYLE = { strokeWidth: 2.2 } as const;
 const CORE_STYLE = { strokeWidth: 0.9, stroke: 'var(--anatomy-paper)' } as const;
 
-type Refs = {
-  crank: Record<Station, { pin: SVGGElement | null; arm: SVGGElement | null; rule: SVGPathElement | null; screws: SVGGElement | null }>;
-  spring: { back: SVGPathElement | null; backCore: SVGPathElement | null; front: SVGPathElement | null; frontCore: SVGPathElement | null };
-  traces: { command: SVGPathElement | null; real: SVGPathElement | null; twin: SVGPathElement | null };
-  pens: { bar: SVGGElement | null; command: SVGGElement | null; real: SVGGElement | null; twin: SVGGElement | null };
-  cartridge: SVGGElement | null;
-};
-
-/** Draw the whole live state of the bench at model time `t`. */
-function drawBench(refs: Refs, t: number, learned: number, cartridge: number) {
-  const now = benchAt(t, learned);
-  const spring = springAt(now.real, motorSideOf(now.real, now.command));
-  refs.spring.back?.setAttribute('d', spring.back);
-  refs.spring.backCore?.setAttribute('d', spring.back);
-  refs.spring.front?.setAttribute('d', spring.front);
-  refs.spring.frontCore?.setAttribute('d', spring.front);
-  for (const station of ['real', 'twin'] as const) {
-    const crank = crankAt(station, now[station]);
-    const own = refs.crank[station];
-    writeSolid(own.pin, crank.pin);
-    writeSolid(own.arm, crank.arm);
-    own.rule?.setAttribute('d', crank.rule);
-    own.screws?.querySelectorAll('circle').forEach((dot, index) => {
-      const point = crank.screws[index];
-      if (!point) return;
-      dot.setAttribute('cx', String(Math.round(point[0] * 10) / 10));
-      dot.setAttribute('cy', String(Math.round(point[1] * 10) / 10));
-    });
-  }
-  const traces = tracesTo(t, command, realMotor, (u) => simulatedMotor(u, learned));
-  refs.traces.command?.setAttribute('d', traces.command);
-  refs.traces.real?.setAttribute('d', traces.real);
-  refs.traces.twin?.setAttribute('d', traces.twin);
-  const pens = pensAt(t, now);
-  writeSolid(refs.pens.bar, pens.bar);
-  writeSolid(refs.pens.command, pens.command);
-  writeSolid(refs.pens.real, pens.real);
-  writeSolid(refs.pens.twin, pens.twin);
-  refs.cartridge?.setAttribute('transform', cartridgeAt(1 - cartridge));
-  return now;
-}
-
 export function ActuatorGap({ className }: { className?: string }) {
   const uid = useId();
   const descriptionId = `${uid}-description`;
-  const clipId = `${uid.replace(/[^a-zA-Z0-9_-]/g, '')}-cartridge`;
-  const windowId = `${uid.replace(/[^a-zA-Z0-9_-]/g, '')}-window`;
+  const clipId = `${uid}-cartridge`;
+  const windowId = `${uid}-window`;
   const citationFor = useCitationLookup();
   const source = citationFor('hwangbo-2019');
-  const [model, setModel] = useState<ModelId>(DEFAULT_MODEL);
-  const [running, setRunning] = useState(false);
-  const learnedTarget = shareOf(model);
-
-  const refs = useRef<Refs>({
-    crank: { real: { pin: null, arm: null, rule: null, screws: null }, twin: { pin: null, arm: null, rule: null, screws: null } },
-    spring: { back: null, backCore: null, front: null, frontCore: null },
-    traces: { command: null, real: null, twin: null },
-    pens: { bar: null, command: null, real: null, twin: null },
-    cartridge: null,
-  });
-  const stageRef = useRef<HTMLDivElement>(null);
-  const shown = useRef({ learned: learnedTarget, cartridge: learnedTarget, t: STILL_AT });
-
-  // One loop: the twin's model and its cartridge ease to the chosen model, and while the bench runs the
-  // command repeats. Resting, the bench returns to the still moment and the readout says the model's result.
-  useEffect(() => {
-    const calm = asksForStillness();
-    const readout = stageRef.current?.closest('[data-anatomy-stage]')?.querySelector<HTMLElement>('[data-readout]');
-    // The loop restarts whenever the chosen model or the run state changes, so its goal is fixed for this run.
-    const goal = { learned: learnedTarget, running };
-    let frame = 0;
-    let last = performance.now();
-    let clock = 0;
-    const tick = (now: number) => {
-      const dt = Math.min(now - last, 64) / 1000;
-      last = now;
-      const s = shown.current;
-      const ease = (value: number, to: number, seconds: number) => (calm ? to : value + (to - value) * (1 - Math.exp(-dt / seconds)));
-      s.learned = Math.abs(goal.learned - s.learned) < 0.002 ? goal.learned : ease(s.learned, goal.learned, 0.22);
-      s.cartridge = Math.abs(goal.learned - s.cartridge) < 0.002 ? goal.learned : ease(s.cartridge, goal.learned, 0.28);
-      const live = goal.running && !calm;
-      if (live) {
-        clock = (clock + dt / SLOW) % (SWEEP + HOLD);
-        s.t = Math.min(clock, SWEEP);
-      } else {
-        s.t = STILL_AT;
-      }
-      const state = drawBench(refs.current, s.t, s.learned, s.cartridge);
-      if (live && readout) readout.textContent = runReadout(state.real, state.twin);
-      const settled = s.learned === goal.learned && s.cartridge === goal.learned;
-      frame = live || !settled ? requestAnimationFrame(tick) : 0;
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [learnedTarget, running]);
-
-  // At rest the readout is the chosen model's result.
-  useEffect(() => {
-    if (running) return;
-    const readout = stageRef.current?.closest('[data-anatomy-stage]')?.querySelector<HTMLElement>('[data-readout]');
-    if (readout) readout.textContent = stillReadout(model);
-  }, [running, model]);
-
-  const r = refs.current;
+  const [model, setModel] = useState<ModelId>('ideal');
+  const [moment, setMoment] = useState<MomentId>('peak');
+  const selected = MOMENTS.find((entry) => entry.id === moment)!;
+  const t = selected.time;
+  const state = { command: command(t), real: referenceMotor(t), twin: simulatedMotor(t, model) };
+  const spring = springAt(state.real, motorSideOf(state.real, state.command));
+  const traces = tracesTo(t, command, referenceMotor, (u) => simulatedMotor(u, model));
+  const pens = pensAt(t, state);
+  const readout = `Left ${position(state.real)} · right ${position(state.twin)} of target`;
+  const description = `${selected.label}. The left reference crank reaches ${position(state.real)} of the target angle. On the right, the ${model === 'ideal' ? 'instant' : 'spring'} motor reaches ${position(state.twin)}. Both positions come from the illustration.`;
 
   const crankView = (station: Station) => {
-    const crank = restCranks[station];
+    const crank = crankAt(station, state[station]);
     const lit = station === 'twin';
     return (
-      <g key={`${station}-crank`} data-testid={lit ? 'actuator-simulated' : 'actuator-real'} data-model={lit ? model : undefined}>
-        <LiveSolid ref={(el) => void (r.crank[station].pin = el)} paths={crank.pin} lit={lit} />
-        <LiveSolid ref={(el) => void (r.crank[station].arm = el)} paths={crank.arm} lit={lit} />
-        <path ref={(el) => void (r.crank[station].rule = el)} className="iso-line" data-tone="faint" d={crank.rule} />
-        <g ref={(el) => void (r.crank[station].screws = el)} className="iso-dots" data-tone="mid">
-          {crank.screws.map(([x, y], index) => (
-            <circle key={index} cx={Math.round(x * 10) / 10} cy={Math.round(y * 10) / 10} r={0.5} />
-          ))}
-        </g>
+      <g key={station} data-testid={lit ? 'actuator-simulated' : 'actuator-real'} data-model={lit ? model : undefined}>
+        <Solid paths={crank.pin} lit={lit} />
+        <Solid paths={crank.arm} lit={lit} />
+        <Line d={crank.rule} tone="faint" />
+        <Dots points={crank.screws} size={0.5} tone="mid" />
       </g>
     );
   };
@@ -289,16 +127,16 @@ export function ActuatorGap({ className }: { className?: string }) {
     if (id === 'real-spring-back') {
       return (
         <g key={id}>
-          <path ref={(el) => void (r.spring.back = el)} className="iso-line" data-tone="mid" style={WIRE_STYLE} d={restSpring.back} />
-          <path ref={(el) => void (r.spring.backCore = el)} className="iso-line" style={{ ...CORE_STYLE, stroke: 'var(--anatomy-shade-1)' }} d={restSpring.back} />
+          <path className="iso-line" data-tone="mid" style={WIRE_STYLE} d={spring.back} />
+          <path className="iso-line" style={{ ...CORE_STYLE, stroke: 'var(--anatomy-shade-1)' }} d={spring.back} />
         </g>
       );
     }
     if (id === 'real-spring-front') {
       return (
         <g key={id} data-testid="actuator-spring">
-          <path ref={(el) => void (r.spring.front = el)} className="iso-line" data-tone="hi" style={WIRE_STYLE} d={restSpring.front} />
-          <path ref={(el) => void (r.spring.frontCore = el)} className="iso-line" style={{ ...CORE_STYLE, stroke: 'var(--anatomy-top)' }} d={restSpring.front} />
+          <path className="iso-line" data-tone="hi" style={WIRE_STYLE} d={spring.front} />
+          <path className="iso-line" style={{ ...CORE_STYLE, stroke: 'var(--anatomy-top)' }} d={spring.front} />
         </g>
       );
     }
@@ -307,18 +145,18 @@ export function ActuatorGap({ className }: { className?: string }) {
     if (id === 'traces') {
       return (
         <g key={id} data-testid="actuator-traces">
-          <path ref={(el) => void (r.traces.command = el)} className="iso-line" data-tone="lo" data-free="" d={restTraces.command} />
-          <path ref={(el) => void (r.traces.real = el)} className="iso-line" data-tone="hi" data-free="" d={restTraces.real} />
-          <path ref={(el) => void (r.traces.twin = el)} className="iso-line" data-tone="lit" data-free="" d={restTraces.twin} />
+          <path className="iso-line" data-tone="lo" data-free="" d={traces.command} />
+          <path className="iso-line" data-tone="hi" data-free="" d={traces.real} />
+          <path className="iso-line" data-tone="lit" data-free="" d={traces.twin} />
         </g>
       );
     }
     return (
       <g key={id}>
-        <LiveSolid ref={(el) => void (r.pens.bar = el)} paths={restPens.bar} tone="mid" />
-        <LiveSolid ref={(el) => void (r.pens.command = el)} paths={restPens.command} tone="mid" />
-        <LiveSolid ref={(el) => void (r.pens.real = el)} paths={restPens.real} />
-        <LiveSolid ref={(el) => void (r.pens.twin = el)} paths={restPens.twin} lit />
+        <Solid paths={pens.bar} tone="mid" />
+        <Solid paths={pens.command} tone="mid" />
+        <Solid paths={pens.real} />
+        <Solid paths={pens.twin} lit />
       </g>
     );
   };
@@ -328,80 +166,71 @@ export function ActuatorGap({ className }: { className?: string }) {
       figureId="actuator-gap"
       className={className}
       kicker="Actuator network"
-      heading="Simulated motors must respond like the real ones"
+      heading="When do the two cranks disagree?"
       controls={
         <>
-          <PresetGroup label="The simulator's motor model" presets={MODELS} value={model} onChange={setModel} testId="actuator-model" />
-          <button
-            type="button"
-            data-brand-control-id="control:secondary-action"
-            onClick={() => setRunning((on) => !on)}
-            data-testid="actuator-run"
-            className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
-          >
-            {running ? 'Stop' : 'Play the run'}
-          </button>
+          <PresetGroup label="Right motor" presets={MODELS} value={model} onChange={setModel} testId="actuator-model" />
+          <PresetGroup label="Moment in the move" presets={MOMENTS} value={moment} onChange={setMoment} testId="actuator-moment" />
         </>
       }
       stage={
         <AnatomyStage
           viewWidth={WIDTH}
-          hint={running ? 'Running, slowed for the eye' : 'Switch the motor model and play the run; the lit crank is simulated'}
-          readout={stillReadout(model)}
-          status="Illustrative responses; cited outcome"
+          hint="The left crank is the springy reference. Both cranks are on target at 100%."
+          readout={readout}
+          status="Illustrated joint positions"
           data-testid="actuator-stage"
-          data-outcome={model === 'ideal' ? 'falls' : 'walks'}
+          data-moment={moment}
         >
-          <div ref={stageRef}>
-            <IsoFigure
-              width={WIDTH}
-              height={HEIGHT}
-              fit={PHONE_FIT}
-              label={`A joint is told to move on a test bench: two drives get the same command. The real drive's crank, turned through a spring, arrives late and swings past the target stop; the simulated twin ${model === 'ideal' ? 'arrives at once' : 'follows the real curve'}, and a chart recorder draws both. A walking policy trained this way ${OUTCOME[model]} on the real robot.`}
-              describedBy={descriptionId}
-            >
-              <defs>
-                <clipPath id={clipId}>
-                  <path d={CART_CLIP} />
-                </clipPath>
-                <clipPath id={windowId}>
-                  <path d={WINDOW_CLIP} />
-                </clipPath>
-              </defs>
-              {RUNS.map((run, index) => {
-                const body = run.parts.map((part, k) => (part.kind === 'live' ? liveView(part.id) : <PartView key={k} part={part} />));
-                if (run.group === 'static') return <g key={index}>{body}</g>;
-                if (run.group === 'window') return <g key={index} clipPath={`url(#${windowId})`}>{body}</g>;
-                return (
-                  <g key={index} clipPath={`url(#${clipId})`}>
-                    <g ref={(el) => void (r.cartridge = el)} transform={REST_CARTRIDGE} data-testid="actuator-cartridge" data-seated={model === 'learned' ? '' : undefined}>
-                      {body}
-                    </g>
+          <IsoFigure
+            width={WIDTH}
+            height={HEIGHT}
+            fit={PHONE_FIT}
+            label="Left reference crank and right simulated motor responding to the same command"
+            describedBy={descriptionId}
+          >
+            <defs>
+              <clipPath id={clipId}>
+                <path d={CART_CLIP} />
+              </clipPath>
+              <clipPath id={windowId}>
+                <path d={WINDOW_CLIP} />
+              </clipPath>
+            </defs>
+            {RUNS.map((run, index) => {
+              const body = run.parts.map((part, k) => (part.kind === 'live' ? liveView(part.id) : <PartView key={k} part={part} />));
+              if (run.group === 'static') return <g key={index}>{body}</g>;
+              if (run.group === 'window') return <g key={index} clipPath={`url(#${windowId})`}>{body}</g>;
+              return (
+                <g key={index} clipPath={`url(#${clipId})`}>
+                  <g transform={cartridgeAt(model === 'learned' ? 0 : 1)} data-testid="actuator-cartridge" data-seated={model === 'learned' ? '' : undefined}>
+                    {body}
                   </g>
-                );
-              })}
-            </IsoFigure>
-          </div>
+                </g>
+              );
+            })}
+          </IsoFigure>
         </AnatomyStage>
       }
-      caption="A policy trained on ideal simulated motors fell at ANYmal's first step; modeling the real motors let it walk."
+      caption="Both models reach the target. Only the spring model follows the reference crank past it."
       method={
         <>
-          <div>
-            Hwangbo and colleagues fitted a network to ANYmal&apos;s springy real joints and used it in place of the
-            simulated motors. On the recorder, blue is simulation, the dark curve the real motor, the faint step the target.
-          </div>
+          <p>
+            The left crank follows a damped spring. The instant motor jumps to the target.
+            The spring model repeats the left crank’s response with a small delay.
+            The recorder shows the command and both cranks up to the selected moment.
+          </p>
           <ChartDescription
             id={descriptionId}
             form="table"
             open
-            summary="How far the simulated motor is from the real one"
-            description={describe(model)}
-            rowHeader="motor model in simulation"
-            columns={[{ header: 'average gap to the real motor (% of the move)', numeric: true }, { header: 'on the real robot' }]}
-            rows={MODELS.map((m) => ({
-              label: m.label,
-              values: [String(meanGapPercent(m.id === 'ideal' ? 0 : 1)), OUTCOME[m.id]],
+            summary="Crank positions as a percentage of the target angle"
+            description={description}
+            rowHeader="Moment"
+            columns={[{ header: 'Left reference', numeric: true }, { header: 'Right instant', numeric: true }, { header: 'Right spring', numeric: true }]}
+            rows={MOMENTS.map((entry) => ({
+              label: entry.label,
+              values: [referenceMotor(entry.time), simulatedMotor(entry.time, 'ideal'), simulatedMotor(entry.time, 'learned')].map(position),
             }))}
           />
         </>

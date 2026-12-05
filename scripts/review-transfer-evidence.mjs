@@ -1,0 +1,88 @@
+import { csvParse } from 'd3';
+import { JSDOM } from 'jsdom';
+import { DEVELOPMENTS } from '../data/now.ts';
+import { paperRows } from './review-action-evidence.mjs';
+
+function printedRow(body, label) {
+  const row = body.split('\n').find(line => line.startsWith('| ' + label + ' |')) ?? '';
+  return [...row.matchAll(/(\d+) of (\d+)/g)].map(match => match[1] + '/' + match[2]);
+}
+
+export async function checkIntendedSupports(body, read, story = DEVELOPMENTS.find(row => row.id === 'support2sim-supports')) {
+  const url = 'https://arxiv.org/html/2611.32727v1#S4.T2';
+  const rows = await paperRows(read, url);
+  if (!rows[0]?.[2]?.startsWith('Supports')) throw new Error('Support-count column missing from the ablation.');
+  const stages = [
+    ['SAM3D + FP', 'Initial object poses'],
+    ['+ Graph-guided seating', 'Place objects against their inferred supports'],
+    ['+ Coarse-to-fine refiner', 'Also search and refine the poses'],
+  ];
+  const results = stages.map(([stage, label]) => {
+    const source = rows.find(row => row[0] === stage)?.[2];
+    const [printed] = printedRow(body, label);
+    return { stage, source, printed, matches: /^\d+\/[1-9]\d*$/.test(source ?? '') && printed === source };
+  });
+  const digest = [results[0], results[2]].every(row => row.source && story?.means.includes(row.source.replace('/', ' of ')));
+  return { url, unit: 'intended supports realized after ten simulated seconds', results,
+    matches: results.every(row => row.matches) && story?.sourceUrl === url && digest };
+}
+
+export async function checkTactileTrials(body, read, story = DEVELOPMENTS.find(row => row.id === 'ego2real-glove-contact')) {
+  const url = 'https://arxiv.org/html/2611.32101v1#S4.T2';
+  const rows = await paperRows(read, url);
+  if (rows[0]?.join('|') !== 'Method|Tac-Refine|Bottle Handover|Box Rotation' ||
+      !rows[1]?.[0]?.startsWith('SR') || !rows[1]?.[2]?.startsWith('SR')) {
+    throw new Error('Physical trial tasks or success-count columns changed.');
+  }
+  const results = [['×', 'Without contact-based correction'], ['✓', 'With contact-based correction']].map(([mark, label]) => {
+    const row = rows.find(row => row[0] === 'Ego2Real' && row[1] === mark);
+    const source = row && [row[2], row[4]];
+    const printed = printedRow(body, label);
+    return { label, source, printed, matches: printed.length === 2 && source?.every((s, i) => s === printed[i]) === true };
+  });
+  const digest = results.every(r => r.source && story?.means.includes(r.source[0].replace('/', ' of ')));
+  return { url, unit: 'completed physical tasks per attempt, bottle and box scored separately', results,
+    matches: results.every(row => row.matches) && story?.sourceUrl === url && digest };
+}
+
+export async function checkInjuryExposure(body, read) {
+  const url = 'https://waymo.com/safety/impact/';
+  const dom = new JSDOM(await read(url), { url });
+  let files;
+  try {
+    const links = [...dom.window.document.querySelectorAll('a[href]')].map(link => new URL(link.href));
+    files = [1, 2, 3].map(number => {
+      const file = links.find(link => link.origin === 'https://storage.googleapis.com' &&
+        link.pathname.includes('/safety-impact-data/CSV' + number + '%20') && link.pathname.endsWith('.csv'));
+      if (!file) throw new Error('Missing public crash or mileage file CSV' + number);
+      return file.href;
+    });
+  } finally {
+    dom.window.close();
+  }
+  const [mileage, incidents, comparisons] = await Promise.all(files.map(async file => csvParse(await read(file))));
+  const outcome = comparisons.filter(row => row['Benchmark Comparison'] === 'Any-injury-reported' &&
+    row['Grouping Type'] === 'All Crashes' && row['Conflict Partner Type Group'] === 'All Crashes');
+  const all = 'All Locations (mileage blended)';
+  const pooled = outcome.find(row => row['County Name'] === all);
+  const miles = Number(mileage.find(row => row['County Name'] === all)?.['Waymo RO Miles (Millions)']);
+  if (!pooled || !(miles > 0)) throw new Error('The pooled, adjusted injury comparison or mileage total is missing.');
+  const areas = new Set(outcome.map(row => row['County Name']));
+  const surfaces = incidents.filter(row => row['Road Type'] === 'Surface Street' &&
+    row['Is Any-Injury-Reported'] === 'True' && row['Is NHTSA Reportable In-Transport'] === 'True');
+  const matched = surfaces.filter(row => areas.has(row.County));
+  const reportIds = new Set(matched.map(row => row['SGO Report ID']));
+  const benchmark = Number(pooled['Benchmark IPMM']);
+  const rate = matched.length / miles;
+  const reduction = Math.round((1 - rate / benchmark) * 100);
+  const excluded = surfaces.filter(row => !areas.has(row.County)).map(row => [row.County, row.State]);
+  const figures = [matched.length + ' crashes with a reported injury', miles + ' million rider-only miles',
+    rate.toFixed(3) + ' crashes per million miles', benchmark.toFixed(3) + ' per million', reduction + '% reduction',
+    'would give ' + surfaces.length, reportIds.size + ' distinct IDs for the ' + matched.length + ' rows'];
+  return { url, files, unit: 'surface-street crashes with a reported injury per million rider-only miles in benchmark areas',
+    count: matched.length, distinctReportIds: reportIds.size, miles, rate, benchmark, reduction, excluded,
+    matches: matched.length > 0 && matched.length === Number(pooled['Waymo Count']) &&
+      Math.abs(rate - Number(pooled['Waymo IPMM'])) < 0.00001 && figures.every(value => body.includes(value)) &&
+      excluded.length === 1 && excluded[0][0] === 'Orange' && excluded[0][1] === 'Florida' &&
+      body.includes('Orange County, Florida') && files.every(file => file.includes('202606')) && body.includes('June 2026') };
+}

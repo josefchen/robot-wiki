@@ -7,6 +7,11 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'support2sim-2026', title: 'Support2Sim: Visually Faithful Real2Sim with Stable Object Supports',
+    authors: ['Samarth Chopra', 'Ankit Prabhu', 'Akshayan Nagarajah', 'Sumer Murthy', 'Pratik Chaudhari', 'Vijay Kumar'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2611.32727', url: 'https://arxiv.org/abs/2611.32727', type: 'paper',
+  },
+  {
     id: 'cosmos-few-shot-2026',
     title: 'Cosmos as a Few-Shot Robot Learner',
     authors: ['Zhuoyang Chen', 'Jiahang Cao', 'Hanzhong Guo', 'Qihao Zheng', 'Chunfeng Song', 'Ping Luo', 'Andrew F. Luo'],

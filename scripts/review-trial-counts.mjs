@@ -6,6 +6,7 @@ import { checkActChunks, checkAlarmClock, checkAnyH, checkCleo, checkImpactRefer
 import { checkFrontierStops, checkLightNav, checkParkourCourses } from './review-navigation-evidence.mjs';
 import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkGripWorld, checkPlannerWait } from './review-world-models.mjs';
+import { checkInjuryExposure, checkIntendedSupports, checkTactileTrials } from './review-transfer-evidence.mjs';
 import { checkMarketPrices, checkQuoteTerms } from './review-market-prices.mjs';
 
 async function readPublic(url) {
@@ -227,6 +228,9 @@ async function trackerMeans(body) {
 
 export async function checkTrialCounts() {
   const checks = [
+    ['content/adjacent/autonomous-vehicles.mdx', body => checkInjuryExposure(body, readPublic)],
+    ['content/world-models/generative-sim.mdx', body => checkIntendedSupports(body, readPublic)],
+    ['content/frontier/dexterity.mdx', body => checkTactileTrials(body, readPublic)],
     ['content/frontier/safety-and-assurance.mdx', body => checkImpactReference(body, readPublic)],
     ['content/data-hardware/evaluation-crisis.mdx', body => checkSudoPicks(body, readPublic)],
     ['content/rl-sim2real/legged-locomotion.mdx', body => checkParkourCourses(body, readPublic)],

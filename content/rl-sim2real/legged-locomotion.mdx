@@ -83,9 +83,11 @@ import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
 ## Each quadruped result removed hand engineering
 
-In 2019 Hwangbo and colleagues replaced idealized actuators in simulation with a neural network model fit to match the behavior of ANYmal's real motors. Policies trained with idealized or analytical motor models couldn't take one step on ANYmal without falling <Cite id="hwangbo-2019" />.
+A walking controller tells a joint where to go. How much torque will the motor actually deliver? Hwangbo and colleagues measured ANYmal’s joints and trained a network to answer that question. It used the position error and speed at three times, ten milliseconds apart <Cite id="hwangbo-2019" />.
 
 <ActuatorGap className="my-6" />
+
+The bench shows crank **angles**. On ANYmal, the researchers tested predicted **torque** against the torque recorded while their locomotion policies ran. The instant model’s error was **5.74 newton-meters**. The network’s was **0.966 newton-meters**. Policies trained with the instant model or a hand-tuned model fell on their first step. The network-trained policy walked <Cite id="hwangbo-2019" />. [Actuator measurements and hardware trials](https://arxiv.org/pdf/1901.08652#page=9)
 
 In 2020 Lee and colleagues showed that quadruped locomotion policies could be deployed blind: a student trained only in simulation on rigid terrain, given as input two seconds of <Term id="proprioception">proprioceptive</Term> history, allowed ANYmal to traverse mud, snow, rubble and vegetation <Cite id="lee-2020" />. RMA was deployed on Unitree's A1 quadruped with no fine-tuning <Cite id="rma-2021" />; the [sim-to-real module](/rl-sim2real/sim2real-transfer) covers such training.
 

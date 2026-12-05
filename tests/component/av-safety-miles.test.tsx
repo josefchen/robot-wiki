@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { CitationRecordsProvider } from '@/components/article/citation-records';
 import { AvSafetyMiles } from '@/components/interactive/av-safety-miles';
-import { FLEET_YEARS, SAFETY_BENCHMARKS, failureFreeMiles } from '@/lib/av-safety-miles';
+import { FLEET_YEARS, SAFETY_BENCHMARKS, failureFreeMiles, upperRateAfterZero } from '@/lib/av-safety-miles';
 import { formatViolation, inspectFigureDocument } from '@/lib/figure-system-check';
 import { mainViewSymbolHits } from '@/lib/figure-main-view';
 import { widgetCitationRecords } from '@/lib/widget-citations';
@@ -29,6 +29,10 @@ describe('AvSafetyMiles', () => {
       const miles = failureFreeMiles(benchmark.per100MillionMiles);
       expect(Math.abs(miles - benchmark.printedMiles) / benchmark.printedMiles).toBeLessThan(0.02);
     }
+    expect(upperRateAfterZero(100e6)).toBeCloseTo(3.0, 2);
+    for (const { per100MillionMiles } of SAFETY_BENCHMARKS) {
+      expect(upperRateAfterZero(failureFreeMiles(per100MillionMiles))).toBeCloseTo(per100MillionMiles, 10);
+    }
     expect(FLEET_YEARS).toBe(12.5);
     // 100 cars at 25 miles an hour, around the clock: the report's fleet.
     expect(275e6 / (100 * 25 * 24 * 365)).toBeCloseTo(12.5, 0);
@@ -42,30 +46,20 @@ describe('AvSafetyMiles', () => {
     expect(kicker).toBe('Testing rare events');
     expect(heading).toBe('How many miles would match the 2013 US benchmark?');
     expect(caption).toBe(
-      "With zero deaths, 275 million miles puts the 95% upper bound at the 2013 US human-driver rate.",
+      "Rarer events take more miles to test against the 2013 US rate.",
     );
     expect(words(kicker)).toBeLessThanOrEqual(6);
     expect(words(heading)).toBeLessThanOrEqual(10);
     expect(words(caption)).toBeLessThanOrEqual(20);
     const confidence = screen.getByTestId('av-confidence-summary');
-    expect(confidence).toHaveTextContent("No higher than the study's US human-driver benchmark");
     expect(confidence.closest('details')).toBeNull();
-    expect(screen.getByTestId('av-confidence-summary')).toHaveTextContent('275 million miles 0 deaths');
-    expect(screen.getByTestId('av-confidence-summary')).toHaveTextContent('95% confidence');
-    expect(screen.getByTestId('av-confidence-summary').closest('details')).toBeNull();
-    expect(screen.getByTestId('av-confidence-summary').compareDocumentPosition(screen.getByTestId('av-safety-miles-stage')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getByTestId('av-confidence-coverage')).toHaveTextContent('The true fatality rate remains unknown. In the long run, at least 95 out of 100 upper bounds from studies of the same design would reach or exceed it.');
-    expect(screen.getByTestId('av-upper-limit')).toHaveTextContent('About 1.09 deaths per 100 million miles');
-    expect(screen.getByTestId('av-upper-limit').querySelector('dt')).toHaveTextContent('Calculated upper bound for this hypothetical run');
-    expect(screen.getByTestId('av-upper-limit')).toHaveTextContent("No higher than the study's US human-driver benchmark");
-    expect(screen.getByTestId('av-confidence-coverage').previousElementSibling?.textContent).toBe("No higher than the study's US human-driver benchmark");
-    expect(screen.getByTestId('av-required-run')).toHaveTextContent(/^Required fleet run at 95% confidence\s*275 million miles 0 deaths$/);
-    expect(screen.getByTestId('av-model-assumptions').closest('details')).toHaveAttribute('data-figure-fold', 'method');
-    expect(screen.getByTestId('av-model-assumptions')).toHaveTextContent('Each mile is an independent pass-or-fail trial against 2013 US rates');
-    expect(screen.getByTestId('av-model-assumptions')).toHaveTextContent('The 12.5 years assume 100 cars at 25 miles per hour, around the clock.');
-    expect(screen.getByTestId('av-confidence-coverage').closest('details')).toBeNull();
-    expect(screen.getByTestId('av-confidence-coverage')).toBeVisible();
-    expect(screen.getByTestId('av-upper-limit')).toContainElement(screen.getByTestId('av-confidence-coverage'));
+    expect(confidence.compareDocumentPosition(screen.getByTestId('av-safety-miles-stage')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const table = screen.getByRole<HTMLTableElement>('table', { name: /upper bounds after zero deaths/ });
+    expect(table.rows[1]).toHaveTextContent('100 million3.00');
+    expect(table.rows[2]).toHaveTextContent('275 million1.09 (2013 US benchmark)');
+    expect(screen.getByTestId('av-confidence-coverage')).toHaveTextContent('at least 95% of the bounds would cover the true rate');
+    expect(screen.getByTestId('av-model-assumptions')).toHaveTextContent('Each row assumes zero events of its own kind');
+    expect(screen.getByTestId('av-model-assumptions')).toHaveTextContent('100 cars at 25 miles per hour');
     // One keyboard activation of the method fold reveals the complete table.
     expect(container.querySelector('details[data-figure-fold="method"]')).not.toHaveAttribute('open');
     expect(container.querySelector('details[data-chart-data]')).toHaveAttribute('open');
@@ -96,18 +90,18 @@ describe('AvSafetyMiles', () => {
       'about 12.5 years for 100 cars driving nonstop',
     );
     expect([...document.querySelectorAll('[data-scene-readout]')].map((r) => r.textContent)).toEqual([
-      '275 million; no death',
-      '3.9 million; no reported injury',
-      '1.6 million; no reported crash',
+      '275 million miles',
+      '3.9 million miles',
+      '1.6 million miles',
     ]);
   });
 
   it('describes the stage in a name shorter than its description and links the RAND report', () => {
     renderFigure();
-    const stage = screen.getByRole('img', { name: /Failure-free miles needed/ });
+    const stage = screen.getByRole('img', { name: /Miles with zero events/ });
     const described = document.getElementById(stage.getAttribute('aria-describedby') ?? '');
-    expect(described).toHaveTextContent('275 million miles against 1.09 deaths per 100 million miles');
-    expect(described).toHaveTextContent('These are lower bounds that assume perfect driving.');
+    expect(described).toHaveTextContent('275 million miles with zero deaths');
+    expect(described).toHaveTextContent('A nonfatal crash can occur during the deaths test.');
     expect((stage.getAttribute('aria-label') ?? '').length).toBeLessThan(described?.textContent?.length ?? 0);
     const links = [...screen.getByTestId('av-safety-miles-source').querySelectorAll('a')].map((a) =>
       a.getAttribute('href'),

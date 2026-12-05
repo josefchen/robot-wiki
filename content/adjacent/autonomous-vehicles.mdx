@@ -204,15 +204,21 @@ RAND estimated the amount of test driving alone needed at hundreds of millions, 
 
 <AvSafetyMiles className="my-6" />
 
-These studies compare Waymo’s operations with human driving in the same areas. Each counts a different kind of crash.
+These studies compare Waymo with human drivers over different roads, outcomes and dates.
 
 | Study | Scope | Result |
 | --- | --- | --- |
 | Waymo, peer-reviewed, 2025 | 56.7 million rider-only miles | 96% fewer injury crashes between vehicles at intersections <Cite id="waymo-crash-rates-2025" /> |
-| Waymo safety hub | Through June 2026 | 95% fewer serious-injury crashes, 82% fewer injury crashes <Cite id="waymo-safety-hub-2026" /> |
+| Waymo safety hub | 271.329 million rider-only miles on surface streets through June 2026 | 95% fewer crashes with suspected serious injury or worse, 82% fewer with any reported injury <Cite id="waymo-safety-hub-2026" /> |
 | IIHS, independent, 2026 | Same areas as human drivers | 68% fewer police-reportable crashes per mile <Cite id="iihs-waymo-2026" /><Cite id="iihs-rise-of-machines-2026" /> |
 
-Most operators do not publish the denominator: US companies are required to report crashes, but not miles driven <Cite id="iihs-waymo-2026" />. Tesla recently included miles driven in its reporting of robotaxi collisions <Cite id="tesla-robotaxi-safety-2026" />. California said that disengagement data reported by companies cannot be used to compare companies' performance <Cite id="ca-dmv-av-miles-2026" />.
+### Which miles go with an injury count?
+
+Waymo counted **183 crashes with a reported injury** across its comparison areas. Divide by **271.329 million rider-only miles** to get **0.674 crashes per million miles**. Its human benchmark for the same mix of places was **3.774 per million**. That comparison gives the 82% reduction above. Waymo adjusts the human benchmark for injuries that go unreported and excludes freeway driving from this analysis <Cite id="waymo-safety-hub-2026" />. [Download the mileage, crash records and comparison tables](https://waymo.com/safety/impact/#downloads)
+
+The incident file includes a surface-street injury crash in Orange County, Florida. The mileage table gives no Orange County exposure. Including that crash in the numerator would give 184 while leaving the denominator unchanged. Count the crash rows when reproducing this table. Two eligible rows share a federal report ID, leaving 182 distinct IDs for the 183 rows.
+
+Federal crash reports alone do not give miles driven. Tesla has included mileage in its own robotaxi reporting. California also cautions against ranking operators by their reported disengagements <Cite id="iihs-waymo-2026" /> <Cite id="tesla-robotaxi-safety-2026" /> <Cite id="ca-dmv-av-miles-2026" />.
 
 ## Regulators set the terms
 

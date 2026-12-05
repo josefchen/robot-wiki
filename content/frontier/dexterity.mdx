@@ -7,6 +7,7 @@ order: 2
 status: published
 lastReviewed: "2026-12-05"
 citations:
+  - ego2real-tactile-2026
   - hemlock-egg-case-2026
   - foretac-2026
   - tacforesight-2026
@@ -104,9 +105,20 @@ ORCA’s two v2.1 hands have the same 17 active motions. The Base has no fingert
 
 The human hand contains some 17,000 low-threshold <Term id="mechanoreceptor">mechanoreceptors</Term>, about 1,000 of them in each fingertip <Cite id="macefield-touch-2022" />. With anesthetized fingertips, a person in Roland Johansson's lab took four times as long to light a match. Robots, Brooks notes, "will need a sense of touch, and a level of touch sensing that no one has yet built in the lab" <Cite id="brooks-dexterity-2025" />.
 
-The people who teach robots lack touch too. Holson also found that, in the rigs he saw, the teleoperators' hands could only open and close and provided no force or touch feedback to the operator. As such, he pegged the limits of <Term id="teleoperation">teleoperation</Term> at a task precision of 1 to 3 cm <Cite id="holson-olympics-2025" />.
+On the rigs Holson observed, operators could open and close a gripper but could not feel its grip. He estimated that those <Term id="teleoperation">teleoperation</Term> setups could position it to within 1 to 3 cm <Cite id="holson-olympics-2025" />.
 
-Also: open problems in robot touch <Cite id="tactile-outlook-2025" />, ReSkin's replaceable magnetic skin <Cite id="reskin-2021" />.
+ReSkin puts a replaceable magnetic layer on the robot’s fingertip. A tactile glove can instead measure the contact a person makes while teaching a task <Cite id="reskin-2021" /> <Cite id="tactile-outlook-2025" />.
+
+### Whose fingers felt the bottle?
+
+For Ego2Real, a person wearing tactile gloves passed a bottle between their hands. A camera recorded the demonstration. Fingertip contact helped the researchers correct the estimated hand positions before training the robot policy in simulation <Cite id="ego2real-tactile-2026" />.
+
+| How the demonstration was reconstructed | Bottle handovers completed | Box rotations completed |
+| --- | ---: | ---: |
+| Without contact-based correction | 2 of 15 | 0 of 15 |
+| With contact-based correction | 12 of 15 | 15 of 15 |
+
+Each count is a physical test of the Ego2Real policy. Success required reaching the fourth and final task milestone. A second method, REGRIND, also completed all 15 box rotations with corrected demonstrations, but managed only two bottle handovers. The bottle test distinguished the policies even when both received the same contact information. [Hardware counts and task milestones](https://arxiv.org/html/2611.32101v1#S4.T2)
 
 ### Can a robot act on a prediction about touch?
 

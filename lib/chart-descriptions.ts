@@ -359,7 +359,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/av-safety-miles.tsx',
     route: '/adjacent/autonomous-vehicles/',
     quantityNames: ['miles', 'deaths'],
-    text: "Miles a driverless fleet must drive with no failure to show, with 95% confidence, that its failure rate is no higher than the 2013 US human-driver rate, from Kalra and Paddock's RAND study: 275 million miles against 1.09 deaths per 100 million miles, 3.9 million against 77 reported injuries and 1.6 million against 190 reported crashes. The deaths test would take a fleet of 100 cars driving around the clock about 12.5 years. These are lower bounds that assume perfect driving.",
+    text: "Each row counts one outcome. RAND calculated 275 million miles with zero deaths, 3.9 million with zero reported injuries, or 1.6 million with zero reported crashes. A nonfatal crash can occur during the deaths test.",
   },
   {
     component: 'SpaceLatencyLadder',
@@ -400,8 +400,8 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'ActuatorGap',
     file: 'components/interactive/actuator-gap.tsx',
     route: '/rl-sim2real/legged-locomotion/',
-    quantityNames: ['motor', 'step'],
-    text: 'With the ideal, instant motor model, the simulated motor differs from the real one by 10% of the move on average in this illustrative response, against 1% with the learned model; Hwangbo and colleagues report that a policy trained with an ideal motor model fails to take a single step on the real ANYmal without falling.',
+    quantityNames: ['motor', 'target'],
+    text: 'Peak overshoot. The left reference crank reaches 121% of the target angle. On the right, the instant motor reaches 100%. Both positions come from the illustration.',
   },
   {
     component: 'TerrainCurriculum',
