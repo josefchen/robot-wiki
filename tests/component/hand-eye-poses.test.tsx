@@ -84,7 +84,7 @@ describe('HandEyePoses', () => {
     expect(hrefs).toEqual(records.map((r) => r.url));
     const stage = screen.getByRole('img', { name: /checkerboard on the bench/ });
     expect(document.getElementById(stage.getAttribute('aria-describedby') ?? '')).toHaveTextContent(
-      'Measuring the remaining error requires an independent check',
+      'Check the fitted mount against an independent target',
     );
   });
 });

@@ -277,8 +277,8 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'HandEyePoses',
     file: 'components/interactive/hand-eye-poses.tsx',
     route: '/classical/calibration/',
-    quantityNames: ['poses', 'uncertainty'],
-    text: "With 3 poses, the minimum OpenCV requires, the camera's place on the wrist can just be solved; the illustrative uncertainty ring then tightens with more poses, and MoveIt reports the calibration typically plateaus after about 12 or 15 samples.",
+    quantityNames: ['poses', 'axes'],
+    text: 'In this model 3 poses with turns about different axes locate the camera mount. Even 20 poses about one axis leave its height unknown. Check the fitted mount against an independent target.',
   },
   {
     component: 'OfflineValueOverreach',

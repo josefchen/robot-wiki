@@ -242,7 +242,7 @@ export function HandEyePoses({ className }: { className?: string }) {
             form="table"
             open
             summary="Which poses locate the camera?"
-            description="The ring closes when the recorded turns determine the mount in ideal geometry. Measuring the remaining error requires an independent check."
+            description="In this model 3 poses with turns about different axes locate the camera mount. Even 20 poses about one axis leave its height unknown. Check the fitted mount against an independent target."
             rowHeader="Poses"
             columns={[{ header: 'One axis' }, { header: 'Turn and tilt' }]}
             rows={[
