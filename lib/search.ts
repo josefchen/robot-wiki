@@ -16,6 +16,7 @@
 import { exactSearchQuestion, relatedSearchQuestion, type QuestionSource } from '../data/article-questions';
 import { foldGreekToAscii } from './greek-transliteration';
 import { PUBLIC_IDENTITY } from './identity';
+import { wikiSearchSubject } from './wiki-search-subject';
 
 /** One rendered prose result. */
 export type SearchHit = {
@@ -329,7 +330,11 @@ function resultExcerpt(entry: PagefindResultData, title: string, query: string) 
   const plain = entry.plain_excerpt;
   const content = entry.content;
   const original = entry.excerpt ?? '';
-  if (!plain || !content?.startsWith(plain) || !plain.startsWith(title)) return original;
+  if (!plain || !content?.startsWith(title)) return original;
+  // A match window can start halfway through the title. It still overlaps
+  // the introduction when the following text agrees with the start of the page.
+  const start = content.slice(0, title.length + plain.length).indexOf(plain);
+  if (start < 0 || start >= title.length || start + plain.length < title.length) return original;
 
   // Whitespace alone can join a subject to its verb in an ordinary sentence.
   const boundary = /^(?:[.!?。！？]\s*|$)/u.exec(content.slice(title.length));
@@ -342,7 +347,7 @@ function resultExcerpt(entry: PagefindResultData, title: string, query: string) 
   // Sentence segmentation preserves decimals, initials and non-Latin stops.
   const lead = firstExcerptSentence(body);
   const complete = !!lead && lead.length <= 240 && (lead === body || /[.!?。！？][”’"')\]]*$/u.test(lead));
-  const rest = plain.slice(offset).trim();
+  const rest = plain.slice(offset - start).trim();
   const terms = tokenize(query);
   const matchesTerm = (word: string, term: string) =>
     /\p{N}/u.test(term) ? word === term : word.startsWith(term);
@@ -488,7 +493,8 @@ async function partialQuestionHits(lookup: PagefindLookup, terms: string[]): Pro
     .map(({ hit }) => hit);
 }
 
-export async function searchPagefind(lookup: PagefindLookup, query: string): Promise<SearchHit[]> {
+export async function searchPagefind(lookup: PagefindLookup, input: string): Promise<SearchHit[]> {
+  const query = wikiSearchSubject(input);
   // The arm's published name is SO-100. A bare “SO 100” would otherwise match
   // pages that happen to contain both “so” and the number 100.
   const indexedQuery = /^\s*so[\s\p{Pd}]?100\s*$/iu.test(query) ? 'SO-100' : query;

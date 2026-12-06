@@ -1,6 +1,8 @@
+import { wikiSearchSubject } from './wiki-search-subject';
+
 /** A complete modern arXiv identifier or an arxiv.org paper URL. */
 export function arxivPaper(query: string): { id: string; version: string } | undefined {
-  const value = query.trim();
+  const value = wikiSearchSubject(query);
   const url = /^https?:\/\/(?:www\.)?arxiv\.org\/(abs|pdf|html)\/([^/?#\s]+)\/?(?:[?#][^\s]*)?$/i.exec(value);
   let identifier = url ? url[2] : value.replace(/^arxiv:\s*/i, '');
   if (url?.[1].toLowerCase() === 'pdf') identifier = identifier.replace(/\.pdf$/i, '');
