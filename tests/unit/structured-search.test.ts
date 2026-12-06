@@ -47,6 +47,9 @@ describe('structured entity search in reader questions', () => {
       expect(await ids('robotic hand with no tactile sensors')).toEqual([]);
       expect(await ids('Did STAR stitch real bowel tissue by itself?')).toEqual([]);
       expect(await ids('How do I figure out how humanoid robots act?')).toEqual([]);
+      expect(await ids('ur3e cad model')).toEqual([]);
+      expect(await ids('UR3e STEP')).toEqual([]);
+      expect(await ids('UR3e')).toContain('dataset:robomind');
       expect(await ids('Which arm did the BridgeData V2 researchers use?')).toEqual(['dataset:bridgedata-v2']);
       expect(await ids('Which arm was used for BridgeData?')).toEqual(['dataset:bridgedata-v2']);
       expect(await ids('Which arm was used for BridgeData V1?')).toEqual([]);
@@ -82,6 +85,34 @@ describe('structured entity search in reader questions', () => {
       expect((await ids('DROI'))[0]).toBe('dataset:droid');
       expect((await ids('Robotics Transformer 1'))[0]).toBe('method:rt-1');
       expect(fetchIndex).toHaveBeenCalledTimes(1);
+    } finally {
+      fetchIndex.mockRestore();
+    }
+  });
+});
+
+describe('directory searches for a mechanical model file', () => {
+  it('requires the named model and a matching file format in the displayed record', async () => {
+    const MiniSearch = (await import('minisearch')).default;
+    const index = new MiniSearch<StructuredSearchDocument>(structuredIndexLoadOptions());
+    const snippets = [
+      'Download the CAD drawing of the UR3e arm.',
+      'Both UR3e STEP files for cell planning.',
+      'Both UR5e STEP files for cell planning.',
+      'Use the UR3e demonstration for the next training step.',
+    ];
+    index.addAll(snippets.map((snippet, i) => ({
+      id: String(i), entityId: String(i), type: 'dataset', title: 'Example', text: snippet,
+      snippet, url: '/datasets/', facet: '',
+    })));
+    const fetchIndex = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify(index)));
+    try {
+      const client = await createStructuredSearchClient();
+      const ids = async (q: string) => (await client.search(q)).map(hit => hit.id).sort();
+      expect(await ids('ur3e 3d CAD model')).toEqual(['0', '1']);
+      expect(await ids('UR3e STEP')).toEqual(['1']);
+      expect(await ids('UR5e.step file')).toEqual(['2']);
+      expect(await ids('UR10e CAD')).toEqual([]);
     } finally {
       fetchIndex.mockRestore();
     }

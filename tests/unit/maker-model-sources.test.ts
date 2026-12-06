@@ -198,19 +198,20 @@ describe('maker model sources: counts', () => {
     const counts = countsByStatus(rows);
     expect(counts).toEqual({
       official: 21,
-      restricted: 4,
+      restricted: 5,
       'no-licence': 2,
       'none-found': 7,
     });
     const total = Object.values(counts).reduce((a, b) => a + b, 0);
     expect(total).toBe(rows.length);
-    expect(total).toBe(34);
+    expect(total).toBe(35);
   });
 
   it('groups rows by status in data order', () => {
     expect(rowsByStatus(rows, 'restricted').map((row) => row.id)).toEqual([
       'bd-spot-sdk',
       'ur-graphical-documentation',
+      'ur3e-step',
       'leap-hand-v2-cad',
       'nvidia-isaac-sim-assets',
     ]);

@@ -52,7 +52,7 @@ export interface PagefindResultData {
   anchors?: { element: string; text: string; location: number }[];
   excerpt?: string;
   plain_excerpt?: string;
-  sub_results?: { title: string; url: string }[];
+  sub_results?: { title: string; url: string; excerpt?: string }[];
   content?: string;
 }
 
@@ -214,11 +214,26 @@ export async function toSearchHits(
         a.index - b.index,
     )
     .slice(0, limit)
-    .map(({ entry, title }) => ({
-      url: entry.url,
-      title,
-      excerpt: resultExcerpt(entry, title, query),
-    }));
+    .map(({ entry, title }) => {
+      const section = cadFileSection(entry, query);
+      return section ?? { url: entry.url, title, excerpt: resultExcerpt(entry, title, query) };
+    });
+}
+
+/** The long model register gives CAD selection guides an anchor of the
+ * form #cad-<model>. A specific file search can open the matching passage. */
+function cadFileSection(entry: PagefindResultData, query: string): SearchHit | undefined {
+  if (entry.url !== '/robots-in-3d/') return;
+  const words = tokenize(query);
+  if (!words.some(word => ['cad', 'step', 'connector', 'flange', 'm8'].includes(word))) return;
+  const prefix = entry.url + '#cad-';
+  for (const section of entry.sub_results ?? []) {
+    if (!section.url.startsWith(prefix) || !words.includes(section.url.slice(prefix.length)) || !section.excerpt) continue;
+    const passage = section.excerpt.replace(/<\/?mark>/gi, '');
+    if (isGenuineHit(query, section.title + ' ' + passage)) {
+      return { url: section.url, title: section.title, excerpt: section.excerpt };
+    }
+  }
 }
 
 /**

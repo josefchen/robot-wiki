@@ -52,7 +52,19 @@ describe('/robots-in-3d/', () => {
     expect(robotsIn3dPageLead().startsWith(robotsIn3dLead())).toBe(true);
     expect(header?.querySelector('time')?.getAttribute('datetime')).toBe(pageAsOf());
     expect(pageAsOf() >= newestChecked() && pageAsOf() >= MAKER_MODEL_SOURCES_AS_OF).toBe(true);
-    expect(header?.querySelectorAll('nav')).toHaveLength(0);
+    expect(header?.querySelector('nav a')?.getAttribute('href')).toBe(`#${MAKER_FILES_ID}`);
+  });
+
+  it('gives the UR3e CAD download and the serial cutoff in a searchable passage', () => {
+    const container = renderPage();
+    const heading = container.querySelector('#cad-ur3e');
+    const passage = heading?.nextElementSibling;
+    const selection = passage?.nextElementSibling;
+    expect(heading?.closest('[data-pagefind-body]')).toBeTruthy();
+    expect(text(passage ?? null)).toContain('UR3e.step.zip');
+    expect(passage?.querySelector('a')?.hostname).toBe('www.universal-robots.com');
+    expect(text(selection ?? null)).toContain('female connector model for UR3e serial number 20245300905 or higher');
+    expect(selection?.querySelector('a')?.pathname).toContain('change-to-m8-female-connector');
   });
 
   it('closes with the register below every model block: its heading, its lead, then the four tables', () => {
