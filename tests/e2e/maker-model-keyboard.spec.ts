@@ -17,7 +17,7 @@ for (const { route, id, width } of placements) {
     await expect(canvas).toBeFocused({ timeout: 20000 });
     await expect(viewer.getByText('Arrow keys turn the view. + and − zoom.')).toBeVisible();
 
-    const pixels = () => canvas.evaluate(surface => surface.toDataURL());
+    const pixels = () => canvas.evaluate(surface => (surface as HTMLCanvasElement).toDataURL());
     const home = await pixels();
     await page.keyboard.press('ArrowRight');
     await expect.poll(async () => (await pixels()) !== home).toBe(true);

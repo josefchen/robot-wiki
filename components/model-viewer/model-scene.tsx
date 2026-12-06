@@ -91,8 +91,8 @@ function StandingModel({ robot, onPlaced }: { robot: URDFRobot; onPlaced: (box: 
 }
 
 /**
- * The ground: the playground's table disc around the model's footprint, and
- * the key light's soft shadow on a shadow-only plane.
+ * The disc marks the ground around the robot. A transparent plane catches
+ * the silhouette the model casts beyond the disc.
  */
 function Ground({ box }: { box: Box3 }) {
   const floor = useMemo(() => srgbColor(PLAYGROUND_COLORS.floor), []);
@@ -121,7 +121,7 @@ function Lights({ box }: { box: Box3 }) {
   const size = Math.max(...box.getSize(new Vector3()).toArray());
   const reach = size * 1.2;
   // The key light aims at the origin, where both URDFs put their root
-  // link; the shadow box is wide enough for a model standing off it.
+  // link. The light's projection also covers models standing off the origin.
   return (
     <>
       <hemisphereLight args={[hemisphere.sky, hemisphere.ground, hemisphere.intensity]} />
