@@ -81,9 +81,12 @@ describe('SearchInterface', () => {
       const link = await screen.findByRole('link', { name: ACT_RESULT });
       link.addEventListener('click', event => event.preventDefault(), { once: true });
       fireEvent.click(link);
+      const source = screen.getByRole('link', { name: title + ' on arXiv' });
+      source.addEventListener('click', event => event.preventDefault(), { once: true });
+      fireEvent.click(source);
       expect(lookup).toHaveBeenCalledWith(title, 'title');
       expect(vi.mocked(track).mock.calls).toEqual(analyticsEnabled
-        ? [['Search result opened'], ['Paper title result opened']] : []);
+        ? [['Search result opened'], ['Paper title result opened'], ['Search source opened']] : []);
     } finally {
       lookup.mockRestore();
     }

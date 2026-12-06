@@ -475,7 +475,12 @@ export function SearchInterface({
           >
             {paperId && settled && result?.paperTitle ? (
               <p className="mt-4 max-w-prose text-base leading-relaxed text-text">
-                {result.paperTitle}
+                {result.paperId ? (
+                  <a className="ink-link" href={`https://arxiv.org/abs/${result.paperId}`}
+                    onClick={analyticsEnabled ? () => track('Search source opened') : undefined}>
+                    {result.paperTitle}<span className="sr-only"> on arXiv</span>
+                  </a>
+                ) : result.paperTitle}
                 {paper?.version ? <span className="block text-sm text-text-dim">Showing citations across all versions.</span> : null}
               </p>
             ) : null}
