@@ -410,11 +410,11 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
                 aria-valuemax={LAYER_COUNT}
                 aria-valuenow={rest.seep}
                 aria-valuetext={readout}
-                className="basis-full font-sans text-[14px] font-medium leading-normal tabular-nums text-text"
+                className="basis-full font-sans text-base font-medium leading-normal tabular-nums text-text"
               >
                 <span data-testid="gradient-readout">{readout}</span>
               </span>
-              <span data-anatomy-hint="" className="basis-full font-sans text-[12px] leading-normal text-text-dim">
+              <span data-anatomy-hint="" className="basis-full font-sans text-sm leading-normal text-text-dim">
                 <span data-figure-annotation="">{note}</span>
               </span>
               <span ref={announcerRef} role="status" data-anatomy-announcer="" data-pagefind-ignore className="sr-only" />
@@ -433,7 +433,7 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
                 className="iso-svg"
                 viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
                 role="img"
-                aria-label={`Mixture-of-Transformers diagram. ${passDescription}`}
+                aria-label="Mixture-of-Transformers diagram showing the backbone and action expert"
                 aria-describedby={descriptionId}
                 focusable="false"
                 data-testid="mot-diagram"
