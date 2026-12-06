@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { DM_Sans, Geist, Geist_Mono } from 'next/font/google';
+import { preload } from 'react-dom';
+import { Geist, Geist_Mono } from 'next/font/google';
 import { AnonymousAnalytics } from '@/components/analytics/anonymous-analytics';
 import { AuthorToggleEarly } from '@/components/article/author-toggle-early';
 import { SiteShell } from '@/components/nav/site-shell';
@@ -25,15 +26,8 @@ import './globals.css';
 // wordmark; Geist for body, interface and captions; Geist Mono for numerals,
 // code and tabular readouts. Geist and Geist Mono are variable families, so
 // one file covers every weight in use. DM Sans is used at 400 (the H1) and
-// 600 (heads). The Tektur files under public/fonts stay for the offline OG
+// 600 (heads) from the two bundled web subsets. The Tektur files under public/fonts stay for the offline OG
 // renderer only and are not referenced from this layout.
-const dmSans = DM_Sans({
-  variable: '--font-dm-sans',
-  weight: ['400', '600'],
-  subsets: ['latin'],
-  display: 'swap',
-});
-
 const geist = Geist({
   variable: '--font-geist',
   subsets: ['latin'],
@@ -110,10 +104,16 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  preload('/fonts/dm-sans/DM-Sans-4.004-latin.woff2', {
+    as: 'font',
+    type: 'font/woff2',
+    crossOrigin: 'anonymous',
+  });
+
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${geist.variable} ${geistMono.variable}`}
+      className={`${geist.variable} ${geistMono.variable}`}
     >
       <body>
         <AuthorToggleEarly />

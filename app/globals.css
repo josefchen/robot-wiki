@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './dm-sans.css';
 @import 'katex/dist/katex.min.css';
 @import '../components/motion/motion-tokens.css';
 @import '../components/motion/stage.css';
@@ -20,6 +21,7 @@
  * live in lib/design-tokens.ts.
  */
 :root {
+  --font-dm-sans: 'DM Sans', 'DM Sans Fallback';
   --paper: #fafaf8;
   --paper-deep: #f0f3f6;
   --ink: #1c1c1a;

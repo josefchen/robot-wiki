@@ -85,6 +85,24 @@ function countMicroLabels(page: Page): Promise<number> {
   });
 }
 
+test('the display font preloads its Latin file once and loads its accented characters', async ({ page }) => {
+  await page.goto('/');
+  const fonts = await page.evaluate(async () => {
+    const latin = await document.fonts.load('400 32px "DM Sans"', 'Robot Wiki');
+    const extended = await document.fonts.load('600 20px "DM Sans"', 'Ž');
+    const preloads = [...document.querySelectorAll<HTMLLinkElement>('link[rel="preload"][as="font"]')]
+      .map(link => link.href).filter(url => url.includes('/fonts/dm-sans/'));
+    const requests = performance.getEntriesByType('resource').map(entry => entry.name)
+      .filter(url => url.includes('/fonts/dm-sans/'));
+    return { loaded: [...latin, ...extended].map(face => face.status), preloads, requests };
+  });
+  expect(fonts.loaded).toEqual(['loaded', 'loaded']);
+  expect(fonts.preloads).toHaveLength(1);
+  expect(fonts.preloads[0]).toMatch(/-latin\.woff2$/);
+  expect(fonts.requests.filter(url => url === fonts.preloads[0])).toHaveLength(1);
+  expect(fonts.requests.filter(url => url.endsWith('-latin-ext.woff2'))).toHaveLength(1);
+});
+
 test.describe('home page', () => {
   test('renders the Robot Wiki wordmark heading', async ({ page }) => {
     await page.goto('/');
