@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { track } from '@vercel/analytics';
+import { WORLDSIMPROBE_CALIBRATION_URL } from '@/data/article-questions';
 import { GELLO_UR5_PARTS_URL } from '@/data/teleop-rigs';
 import {
   Analytics,
@@ -37,6 +38,8 @@ export function AnonymousAnalytics() {
         track('GELLO UR5 parts list opened');
       } else if (article === '/data-hardware/datasets' && href === 'https://rail-berkeley.github.io/bridgedata/') {
         track('BridgeData project opened');
+      } else if (article === '/world-models/generative-video' && href === WORLDSIMPROBE_CALIBRATION_URL) {
+        track('WorldSimProbe method opened');
       }
     }
     document.addEventListener('click', onClick);

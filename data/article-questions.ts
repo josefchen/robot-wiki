@@ -1,5 +1,7 @@
 import { GELLO_UR5_PARTS_URL } from './teleop-rigs.ts';
 
+export const WORLDSIMPROBE_CALIBRATION_URL = 'https://arxiv.org/html/2608.09298v1#Sx3.SSx2.SSS0.Px1';
+
 export interface TableComparison {
   row: string;
   column: string;
@@ -115,6 +117,14 @@ const questions: readonly ArticleQuestion[] = [
   {
     label: 'Did knowledge insulation cut the training steps needed to clear a table?',
     href: '/manipulation/knowledge-insulation/#insulation-trains-faster',
+  },
+  {
+    label: "How can you test whether a video world model responds to a robot's action?",
+    href: '/world-models/generative-video/#test-action-response-before-trusting-a-video-models-rankings',
+    searchPhrases: ['WorldSimProbe local action calibration'],
+    answerExcerpt: 'Start from the same frames and vary one robot command. WorldSimProbe compared the effects of a small and a larger change with the effects of those same commands in the simulator.',
+    citations: ['worldsimprobe-2026'],
+    source: { label: 'WorldSimProbe action calibration test', url: WORLDSIMPROBE_CALIBRATION_URL },
   },
   {
     label: 'Can a world model predict which robot policy will work best on a real robot?',
