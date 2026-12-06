@@ -64,12 +64,15 @@ function asksAboutRobotVision(query: string, hasPageMatch: boolean) {
 }
 
 function asksWhetherVideoFollowsActions(query: string) {
-  const video = /\b(?:video (?:world )?models?|video predictions?|(?:predicted|generated) (?:robot )?videos?)\b/.test(query);
-  const robot = /\b(?:robots?|robotic|arms?|grippers?)\b/.test(query);
-  const control = /\b(?:actions?|commands?|commanded (?:motions?|movements?)|control inputs?)\b/.test(query);
-  const response = /\b(?:follows?|obeys?|responds? to|match(?:es)?|action (?:response|sensitivity|calibration))\b/.test(query);
-  // This passage explains an evaluation method. Model rankings and training recipes have their own results.
-  return video && robot && control && response && !/\b(?:best|better|versus|vs|train|training)\b/.test(query);
+  const video = /\b(?:video (?:world )?models?|video predictions?|(?:predicted|generated) (?:robot )?videos?)\b/.exec(query);
+  if (!video || !/\b(?:robots?|robotic|arms?)\b/.test(query)) return false;
+  // The experiment varies an arm command. Gripper actuation, camera controls and model comparisons have other answers.
+  if (/\b(?:grippers?|camera|best|better|versus|vs|train|training)\b/.test(query)) return false;
+  const afterVideo = query.slice(video.index + video[0].length).trimStart();
+  const follows = /^(?:(?:actually|really|accurately|faithfully)\s+)*(?:follows?|obeys?|responds? to|match(?:es)?|reflects?)\s+/.exec(afterVideo);
+  if (!follows) return false;
+  const input = afterVideo.slice(follows[0].length);
+  return /^(?:(?:the|a|an|my|its|our|issued|motor|arm|robot(?:['’]s)?)\s+)*(?:actions?|commands?|commanded (?:motions?|movements?)|control inputs?)\b/.test(input);
 }
 
 const questions: readonly ArticleQuestion[] = [

@@ -719,10 +719,13 @@ describe('reader questions in prose search', () => {
     ]) {
       const [hit] = await searchPagefind(lookup, query);
       expect(hit.url).toBe('/world-models/generative-video/#test-action-response-before-trusting-a-video-models-rankings');
+      expect(hit.excerpt).toContain('pixel changes');
       expect(hit.source?.url).toBe('https://arxiv.org/html/2608.09298v1#Sx3.SSx2.SSS0.Px1');
     }
     for (const query of ['video world model', 'how to train a video model to follow robot commands',
-      'does a video model follow camera commands', 'which video model best follows robot actions']) {
+      'does a video model follow camera commands', 'which video model best follows robot actions',
+      'can a robot arm follow commands from a video model', 'does a robot video model respond to camera control inputs',
+      'how can I test whether a video model follows gripper open and close commands']) {
       expect(await searchPagefind(lookup, query)).toEqual([]);
     }
   });
