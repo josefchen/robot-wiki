@@ -70,11 +70,11 @@
     },
     "data-hardware/data-market": {
       "published": "2026-11-14T20:33:02Z",
-      "modified": "2026-12-06T05:44:36Z"
+      "modified": "2026-12-06T07:29:05Z"
     },
     "data-hardware/datasets": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-12-06T01:19:11Z"
+      "modified": "2026-12-06T07:29:05Z"
     },
     "data-hardware/evaluation-crisis": {
       "published": "2026-08-09T19:01:27Z",
@@ -134,7 +134,7 @@
     },
     "frontier/safety-and-assurance": {
       "published": "2026-08-22T21:06:38Z",
-      "modified": "2026-12-05T15:36:25Z"
+      "modified": "2026-12-06T07:29:05Z"
     },
     "frontier/zero-shot-and-one-shot": {
       "published": "2026-12-04T17:36:19Z",
@@ -246,7 +246,7 @@
     },
     "rl-sim2real/testing-a-digital-twin": {
       "published": "2026-12-04T19:08:25Z",
-      "modified": "2026-12-06T05:44:36Z"
+      "modified": "2026-12-06T07:29:05Z"
     },
     "rl-sim2real/why-rl-locomotion": {
       "published": "2026-08-08T21:15:16Z",
@@ -287,7 +287,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-06T01:50:41Z"
+      "modified": "2026-12-06T07:29:05Z"
     },
     "/a-z/": {
       "modified": "2026-12-05T23:50:23Z"
@@ -305,7 +305,7 @@
       "modified": "2026-12-05T13:44:23Z"
     },
     "/companies/unitree/": {
-      "modified": "2026-11-21T01:40:03Z"
+      "modified": "2026-12-06T07:32:15Z"
     },
     "/credits/": {
       "modified": "2026-12-04T23:30:53Z"
@@ -320,7 +320,7 @@
       "modified": "2026-12-05T13:44:23Z"
     },
     "/glossary/": {
-      "modified": "2026-12-05T23:53:12Z"
+      "modified": "2026-12-06T07:29:05Z"
     },
     "/how-robots-work/": {
       "modified": "2026-12-05T05:20:20Z"
@@ -347,7 +347,7 @@
       "modified": "2026-12-05T13:44:23Z"
     },
     "/robots-in-3d/": {
-      "modified": "2026-12-06T06:39:55Z"
+      "modified": "2026-12-06T07:32:15Z"
     },
     "/world-models/": {
       "modified": "2026-12-05T13:44:23Z"
