@@ -74,7 +74,8 @@ export default function PrivacyPage() {
           of the BridgeData authors’ project page. The 3D models guide and file register
           also count openings of the UR3e CAD file page. The Generative Video
           World Models article counts openings of WorldSimProbe’s action
-          calibration test. Each count uses a
+          calibration test. In Diffusion Policy, we count openings of the
+          authors’ Push-T experiment tables. Each count uses a
           fixed event name and carries no additional details about the click.
         </p>
       </section>

@@ -5,7 +5,7 @@ domain: manipulation
 slug: diffusion-policy
 order: 3
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-06"
 citations:
   - diffusion-policy-2023
   - diffuser-2022
@@ -56,7 +56,7 @@ seeAlso:
 import { DiffusionDenoising } from '@/components/motion/scenes/diffusion-denoising';
 import { RecedingHorizon } from '@/components/interactive/receding-horizon';
 
-<Term id="diffusion-policy">Diffusion Policy</Term> (Chi et al., 2023) works like diffusion models in image generation, generating actions by iteratively denoising a noise signal conditioned on visual observations. On a suite of simulation tasks, it achieves on average a 46.9% relative improvement in task success rate compared to the best earlier method on each task (excluding multi-operator data) <Cite id="diffusion-policy-2023" />.
+<Term id="diffusion-policy">Diffusion Policy</Term> uses camera images to turn random noise into a plan for a robot. In Push-T it planned 16 actions at a time. The physical robot executed 6 before replanning, and the simulated robot executed 8. [Tables 7 and 8 in the paper](https://arxiv.org/html/2303.04137v5#A1.T8) give both settings <Cite id="diffusion-policy-2023" />.
 
 <Image id="aloha-unleashed-shirt-rollout-2024" />
 
@@ -64,9 +64,11 @@ import { RecedingHorizon } from '@/components/interactive/receding-horizon';
 
 In Push-T, the agent can push the T-shaped block to the goal location by going around either side of the block. A policy that minimizes average error blends the two routes and drives into the block. Diffusion Policy learns both modes and commits to one per attempt <Cite id="diffusion-policy-2023" />.
 
+Chi et al. compared their best Diffusion Policy variant with the best earlier method on each simulated benchmark. The average relative improvement in score was 46.9%, excluding multi-operator data <Cite id="diffusion-policy-2023" />.
+
 Capturing several modes may not be why it works. A two-step regression policy essentially matched flow policies' performance <Cite id="much-ado-noising-2025" />, and OpenVLA-OFT trained with plain regression outperformed Diffusion Policy and ACT trained from scratch by up to 15 points <Cite id="openvla-oft-2025" />.
 
-Also: implicit policies <Cite id="implicit-bc-2021" />, earlier diffusion policies <Cite id="pearce-diffusion-bc-2023" />, a Gaussian readout at up to twice the speed <Cite id="gaussian-action-readout-2026" />.
+Florence et al. trained an energy model to score possible actions <Cite id="implicit-bc-2021" />. Pearce et al. tested diffusion on human demonstrations in a robot simulator and a 3D video game <Cite id="pearce-diffusion-bc-2023" />.
 
 ## Each decision cleans up random actions
 
@@ -80,9 +82,11 @@ $$
 
 Training uses improved DDPM's noise schedule <Cite id="iddpm-2021" />. At test time, sampling with DDIM <Cite id="ddim-2021" /> with 10 steps on real robots takes 0.1 seconds on an Nvidia 3080 <Cite id="diffusion-policy-2023" />.
 
-## Plan sixteen moves, carry out eight
+<span id="plan-sixteen-moves-carry-out-eight" />
 
-The policy outputs $T_p$ actions, the first $T_a$ of which are executed, after which replanning occurs; typical values are 16 and 8. For a command rate of 10 Hz, the robot commits to actions for 0.8 seconds <Cite id="diffusion-policy-2023" />.
+## When the robot replans in Push-T
+
+Diffusion Policy predicted 16 actions in both [Push-T experiments](https://arxiv.org/html/2303.04137v5#A1.SS4). It executed 8 before replanning in simulation and 6 on the physical robot <Cite id="diffusion-policy-2023" />. The prediction horizon $T_p$ counts the actions in the plan. The execution horizon $T_a$ counts the actions the robot carries out before planning again from a fresh observation. At 10 Hz, executing 8 actions takes 0.8 seconds.
 
 <RecedingHorizon className="my-6" />
 
@@ -122,6 +126,7 @@ Ten network passes per decision are slow. Consistency models need one <Cite id="
 | One-Step Diffusion Policy <Cite id="one-step-diffusion-2024" /> | 1.5 to 62 predictions a second on real Franka arms |
 | MP1 <Cite id="mp1-2026" />, no teacher | 6.8 milliseconds |
 | Drifting Models <Cite id="drifting-models-2026" />, no teacher | Matched or beat 100-step Diffusion Policy on 10 of 14 simulated settings |
+| Gaussian Action Readout <Cite id="gaussian-action-readout-2026" /> | At batch size one on an RTX 4090, the readout cut the [time per policy call](https://arxiv.org/html/2610.40271v1#A6.T11) from 220 to 115 ms for Xiaomi-Robotics-1 and from 68 to 43 ms for GR00T N1.5 |
 
 Also: One-Step Flow Policy, teacher-free <Cite id="one-step-flow-policy-2026" />.
 

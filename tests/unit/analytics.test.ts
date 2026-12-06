@@ -17,6 +17,7 @@ describe('anonymous analytics', () => {
   it.each([
     ['/data-hardware/datasets/', 'https://rail-berkeley.github.io/bridgedata/', 'BridgeData project opened'],
     ['/world-models/generative-video/', WORLDSIMPROBE_CALIBRATION_URL, 'WorldSimProbe method opened'],
+    ['/manipulation/diffusion-policy/', 'https://arxiv.org/html/2303.04137v5#A1.T8', 'Push-T experiment tables opened'],
   ])('counts a source opening from %s without sending link or visitor details', (article, source, name) => {
     const oldUrl = location.href;
     const { unmount } = render(createElement(AnonymousAnalytics));
