@@ -1,11 +1,11 @@
 ---
 title: "Knowledge Insulation"
-description: "How a robot model can learn to move without erasing what its vision-language backbone knew, what the recipe buys, and where it falls short."
+description: "How knowledge insulation trains a robot policy and how researchers tested whether a robot could pick the object named in an instruction."
 domain: manipulation
 slug: knowledge-insulation
 order: 12
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-06"
 citations:
   - knowledge-insulation-paper-2025
   - knowledge-insulation-2025
@@ -54,7 +54,7 @@ seeAlso:
 ---
 import { MotInsulation } from '@/components/interactive/mot-insulation';
 
-<Term id="knowledge-insulation">Knowledge insulation</Term> (KI) trains a vision-language-action model so that learning to move does not erase what its pretrained backbone knew. KI trains the backbone to predict discretized actions, while a separate <Term id="flow-matching">flow-matching</Term> action expert generates continuous actions; gradients from the action expert are not back-propagated to the backbone <Cite id="knowledge-insulation-paper-2025" />.
+<Term id="knowledge-insulation">Knowledge insulation</Term> trains a robot’s vision-language backbone to predict discrete action tokens. A separate <Term id="flow-matching">flow-matching</Term> expert learns continuous actions, and its training gradients stop at the backbone. In a [drawer task in a new scene (Figure 4b)](https://arxiv.org/html/2505.23705v1#S6.F4.sf2), the insulated model followed object instructions more often than the authors’ joint-training baseline, which let those gradients through <Cite id="knowledge-insulation-paper-2025" />.
 
 <Image id="pi0-fast-table-bussing-2025" />
 
