@@ -326,8 +326,9 @@ test('a full paper title opens the citing chapters and preserves an unquoted sub
   const title = 'Action Chunking and Exploratory Data Collection Yield Exponential Improvements in Behavior Cloning for Continuous Control';
   await page.goto(`${BASE}/search/?q=${encodeURIComponent(title.toLowerCase())}`);
   const citing = page.getByRole('region', { name: 'Citing articles' });
-  await expect(citing).toContainText(title);
-  await expect(citing.getByRole('link', { name: title + ' on arXiv' })).toHaveAttribute('href', 'https://arxiv.org/abs/2507.09061');
+  const original = page.getByRole('link', { name: 'Read ' + title + ' on arXiv' });
+  await expect(original).toHaveText('Read on arXiv');
+  await expect(original).toHaveAttribute('href', 'https://arxiv.org/abs/2507.09061');
   const chapters = citing.locator('a[data-search-result]');
   await expect(chapters).toHaveCount(2);
   const input = page.getByRole('searchbox', { name: 'Search the wiki' });
