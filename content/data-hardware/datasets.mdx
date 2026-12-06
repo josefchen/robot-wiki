@@ -7,6 +7,7 @@ order: 2
 status: published
 lastReviewed: "2026-12-06"
 citations:
+  - datum-human-1m-check-2026
   - hf-fall-open-source-2026
   - open-humanwam-50k-card-2026
   - open-x-embodiment-2023
@@ -193,8 +194,8 @@ RH20T provides vision, force sensing, audio and robot action data collected from
 | ABC | Parameterized curves and surfaces <Cite id="abc-models-2018" /> |
 | YCB | Real objects with scans and manipulation protocols <Cite id="ycb-models-2015" /> |
 
-## A usable dataset is legal, consistent and versioned
+## Where does a dataset start?
 
-A dataset must be legal for its use, consistent in actions, units, frames and rates, and downloadable as versioned episodes. In LeRobot's case, episodes were initially released one per file but ran into file-system limitations, and in 2025 the format changed to files with multiple episodes <Cite id="lerobot-dataset-v3-2025" />.
+Datum's 4 December check of NVIDIA’s Human-1M-100K looked for `meta/info.json` at the top of the repository. It found no file there and reported the episode count and cameras as unknown. NVIDIA puts three LeRobot samples in separate folders. Open `samples/lerobot/stereo_repair`. Its metadata describes one recording of a person working on a motorcycle brake, with 1,799 frames at 30 Hz and two camera views. Both views belong to the same episode <Cite id="datum-human-1m-check-2026" /> <Cite id="human-1m-100k-2026" />. [Datum’s checks](https://datumrobotics.ai/docs) · [Repair sample metadata](https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K/blob/7e312e654818d1e0d3ebec3b78e50ee833b429f8/samples/lerobot/stereo_repair/meta/info.json) · [Watch the 12-second preview](https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K/blob/7e312e654818d1e0d3ebec3b78e50ee833b429f8/preview/videos/demo_002_9a4d09da_main.mp4)
 
-Mixing needs one schema for observations and actions, with adapters to convert incoming datasets to that schema. It is important to keep track of which dataset an episode is from throughout training to understand if performance gains are due to real transfer or one dataset dominating <Cite id="open-x-embodiment-2023" /> <Cite id="octo-2024" /> <Cite id="remix-2024" />. The [robot-learning stack](/data-hardware/robot-learning-stack) covers the tooling.
+LeRobot v3 can pack several episodes into one file. Read the episode index before counting demonstrations. When combining datasets, check each licence and match the action units, coordinate frames and sampling rates. Keep the source of each episode so you can test which recordings helped on a held-out task <Cite id="lerobot-dataset-v3-2025" /> <Cite id="open-x-embodiment-2023" /> <Cite id="octo-2024" /> <Cite id="remix-2024" />. [How the robot-learning stack reads episodes](/data-hardware/robot-learning-stack)

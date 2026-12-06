@@ -44,3 +44,52 @@ export async function checkAgiBotAttempts(article, read) {
       kinds[1].join('|') === 'ExpertDemonstration' && release.cardData?.license === 'cc-by-nc-sa-4.0' &&
       tasks.every(task => article.includes(dataset + '/tree/' + release.sha + '/ReinforcementLearning/Home/' + task)) };
 }
+
+export async function checkNestedSample(article, read) {
+  const dataset = 'nvidia/PhysicalAI-Human-1M-100K';
+  const revision = '7e312e654818d1e0d3ebec3b78e50ee833b429f8';
+  const path = 'samples/lerobot/stereo_repair/meta/info.json';
+  const repo = 'https://huggingface.co/datasets/' + dataset;
+  const tree = hf + dataset + '/tree/' + revision;
+  const url = 'https://datumrobotics.ai/d/nvidia__PhysicalAI-Human-1M-100K';
+  const [checkPage, root, folders, manifest] = await Promise.all([
+    read(url), read(tree), read(tree + '/samples/lerobot'), read(repo + '/resolve/' + revision + '/' + path),
+  ]);
+  const info = JSON.parse(manifest);
+  const cameras = Object.keys(info.features).filter(key => info.features[key].dtype === 'video').sort();
+  const samples = JSON.parse(folders).filter(entry => entry.type === 'directory').map(entry => entry.path);
+  const rootPaths = JSON.parse(root).map(entry => entry.path);
+  const dom = new JSDOM(checkPage);
+  try {
+    const check = dom.window.document.body.textContent;
+    return { url, revision, path, samples, cameras, frames: info.total_frames, episodes: info.total_episodes, fps: info.fps,
+      matches: check.includes('2026-12-04') && check.includes('meta/info.json is missing or unreadable (404)') &&
+        rootPaths.includes('samples') && !rootPaths.includes('meta') &&
+        samples.length === 3 && samples.includes('samples/lerobot/stereo_repair') &&
+        info.codebase_version === 'v3.0' && info.total_episodes === 1 &&
+        cameras.join('|') === 'observation.images.main_left|observation.images.main_right' &&
+        article.includes(repo + '/blob/' + revision + '/' + path) &&
+        article.includes(info.total_frames.toLocaleString('en-US') + ' frames at ' + info.fps + ' Hz') &&
+        article.includes('three LeRobot samples') && article.includes('two camera views') };
+  } finally {
+    dom.window.close();
+  }
+}
+
+export async function checkCameraFault(article, read) {
+  const selection = 'https://d2j8yqjgvx2cuf.cloudfront.net/20261001-c2a8ee64/data/';
+  const episode = 'episode_factory_197_worker_022_0138';
+  const url = selection + 'ep/' + episode + '.json';
+  const [clipText, listText] = await Promise.all([read(url), read(selection + 'lists/egocentric100k.json')]);
+  const clip = JSON.parse(clipText);
+  const list = JSON.parse(listText);
+  const row = list.find(item => item.episode_id === episode);
+  const flag = clip.data_issues.find(issue => issue.counted && issue.category === 'camera_fault' && issue.severity === 'medium');
+  const medium = list.filter(item => item.max_severity === 'medium').length;
+  return { url, episode, reviewedClips: list.length, medium, flagSeconds: flag?.t_s, outcome: clip.completion.task_completed,
+    matches: clip._meta.episode_id === episode && row?.file === episode + '.json' && row.max_severity === 'medium' &&
+      flag?.verified_by === 'frames' && clip.completion.task_completed === null &&
+      article.includes('at ' + flag.t_s + ' seconds') && article.includes('in ' + medium + ' of the ' + list.length + ' clips') &&
+      article.includes('task outcome unassigned') && article.includes(url) &&
+      article.includes('https://pantheon.inc/data-board/?ds=egocentric100k&ep=' + row.file) };
+}

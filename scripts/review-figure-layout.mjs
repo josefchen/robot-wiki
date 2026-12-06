@@ -1,3 +1,8 @@
+// Several diagrams write their readout on the next animation frame, including in reduced motion.
+export async function waitForFigurePaint(page) {
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+}
+
 // The two market charts initially draw a 300-unit layout. ResizeObserver
 // replaces it with a layout for the actual column after React hydrates.
 export async function waitForFigureLayout(page) {
@@ -11,8 +16,6 @@ export async function waitForFigureLayout(page) {
       return plot.viewBox.baseVal.width === expected && Math.abs(plot.getBoundingClientRect().width - column) < 1;
     });
   }, undefined, { timeout: 20000 });
-  await page.evaluate(async () => {
-    await document.fonts.ready;
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-  });
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  await waitForFigurePaint(page);
 }

@@ -1379,6 +1379,11 @@ article > hr {
   padding-bottom: 12px;
 }
 
+/* A model and its compact licence row share one table entry. Separate the next maker at its first row. */
+.booktabs tr[data-register-row] ~ tr[data-register-row] {
+  border-block-start: 1px solid var(--color-border);
+}
+
 .booktabs caption {
   caption-side: bottom;
   padding-top: 12px;

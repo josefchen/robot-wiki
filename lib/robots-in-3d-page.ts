@@ -362,7 +362,10 @@ export function displayAddress(url: string): string {
 /** The repository at its pinned commit, or the download page when no commit is pinned. */
 export function repositoryLink(row: MakerModelSource): RegisterLink | null {
   if (!row.repository) return null;
-  if (!row.commit) return { text: displayAddress(row.repository), href: row.repository };
+  if (!row.commit) {
+    const page = row.sources.find(source => source.url === row.repository);
+    return { text: page?.title ?? displayAddress(row.repository), href: row.repository };
+  }
   const { hostname, pathname } = new URL(row.repository);
   const text = hostname === 'github.com' ? pathname.replace(/^\/|\/$/g, '') : displayAddress(row.repository);
   return { text, href: `${row.repository}/tree/${row.commit.hash}` };
@@ -387,5 +390,5 @@ export function hostedLink(row: MakerModelSource, models: readonly Model3d[] = M
 
 /** The pages a none-found row read. */
 export function pagesReadLinks(row: MakerModelSource): RegisterLink[] {
-  return row.sources.map((source) => ({ text: displayAddress(source.url), href: source.url }));
+  return row.sources.map((source) => ({ text: source.title, href: source.url }));
 }

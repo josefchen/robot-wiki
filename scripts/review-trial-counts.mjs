@@ -13,7 +13,7 @@ import { checkGripWorld, checkPlannerWait, checkRobotZeroSelection } from './rev
 import { checkBowlCollection, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkMoonlakeSorts, checkTactileTrials, checkTouchTwin, checkWorldLabsCheckpoints } from './review-transfer-evidence.mjs';
 import { checkConsecutiveChunks, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution } from './review-execution-evidence.mjs';
 import { checkBuildVideoQuote, checkEgoHomePlate, checkIndexPayout, checkMarketPrices, checkPaidDelivery, checkPerceptronTimeline, checkQuoteTerms, checkReviewScores, checkScoredAttempts } from './review-market-prices.mjs';
-import { checkAgiBotAttempts, checkRoboMindCounts } from './review-dataset-evidence.mjs';
+import { checkAgiBotAttempts, checkCameraFault, checkNestedSample, checkRoboMindCounts } from './review-dataset-evidence.mjs';
 import { checkSurgicalDecisions, checkSutureTrials } from './review-surgical-decisions.mjs';
 import { checkArmOrders, checkArmParts, checkCaptureViews, checkDoneSignals } from './review-capture-evidence.mjs';
 
@@ -318,6 +318,8 @@ export async function checkTrialCounts() {
     ['content/data-hardware/data-market.mdx', body => checkMarketPrices(body, readPublic)],
     ['content/data-hardware/datasets.mdx', body => checkRoboMindCounts(body, readFileSync('content/data-hardware/data-market.mdx', 'utf8'), readPublic)],
     ['content/data-hardware/datasets.mdx', body => checkAgiBotAttempts(body, readPublic)],
+    ['content/data-hardware/datasets.mdx', body => checkNestedSample(body, readPublic)],
+    ['content/data-hardware/open-source-robotics.mdx', body => checkCameraFault(body, readPublic)],
     ['content/frontier/zero-shot-and-one-shot.mdx', body => checkFastRuaTrials(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkIndexPayout(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkReviewScores(body, readPublic)],

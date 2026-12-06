@@ -7,6 +7,16 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'datum-human-1m-check-2026', title: 'nvidia/PhysicalAI-Human-1M-100K check results',
+    authors: ['Datum'], year: 2026, venue: 'Dataset check, 4 December', accessedOn: '2026-12-06',
+    url: 'https://datumrobotics.ai/d/nvidia__PhysicalAI-Human-1M-100K', type: 'docs',
+  },
+  {
+    id: 'pantheon-argus-2026', title: 'Argus: A Dense Annotator for Robotics Data',
+    authors: ['Eric Li'], year: 2026, venue: 'Pantheon, 1 October',
+    url: 'https://pantheon.inc/blog/argus', type: 'blog',
+  },
+  {
     id: 'egohome-release-2026', title: 'EgoHome',
     authors: ['Perceptron'], year: 2026, venue: 'Hugging Face dataset card',
     url: 'https://huggingface.co/datasets/PerceptronAI/EgoHome/blob/ed3c0e2927c531829bdce8dea99aca28bd78bd0d/README.md', type: 'docs',

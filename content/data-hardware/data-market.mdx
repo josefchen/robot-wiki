@@ -201,7 +201,7 @@ A collection pilot is an earlier step. In its 1 December filing, workforce compa
 
 ### Can a factory earn money from footage it already records?
 
-On 4 December, Slow Ventures’ Yoni Rechtman described an *incidental producer*. A company already doing paid work can license recordings or tests from that work and use the proceeds to fund its main business. He argues this matters for robotics because gaining access to a working site and recording a new task can be harder than finding a broker. In November he reported more than 60 conversations across the wider AI data trade. Buyers and suppliers had no common unit for comparing deals <Cite id="rechtman-incidental-data-2026" /> <Cite id="rechtman-data-to-deployment-2026" />.
+On 4 December, Slow Ventures’ Yoni Rechtman described an *incidental producer*. A company already doing paid work can license recordings or tests from that work and use the proceeds to fund its main business. He argues this matters for robotics because gaining access to a working site and recording a new task can be harder than finding a broker. In November he reported more than 60 conversations across the wider AI data trade. Buyers and suppliers had no common unit for comparing deals <Cite id="rechtman-incidental-data-2026" /> <Cite id="rechtman-data-to-deployment-2026" />. [Rechtman’s original X post](https://x.com/yrechtman/status/2128851141639151668)
 
 Take a car assembly line. Mind Robotics says it records skilled workers using tools on Rivian’s active vehicle lines and uses the footage to train its own models. That establishes where the recordings come from and who uses them. To count a sale to another lab, a reader would still need a buyer, permission to share the recordings and evidence that the buyer paid <Cite id="mind-rivian-factory-recordings" />. [Compare a buyer’s acceptance of 28,000 hours](#who-paid-for-the-recordings)
 
@@ -241,7 +241,7 @@ Both policies trained on the same human recordings and ten robot demonstrations 
 
 Interlatent launched Ivy on 3 December. Its public example checks recorded takes for dropped frames, cameras drifting out of sync and hands leaving the frame. The footage comes from two public datasets. The company deliberately introduced some faults. That makes it possible to check whether a detector finds a known problem <Cite id="interlatent-ivy-qc-2026" />. [Company's test batch](https://www.interlatent.com/#examples) · [Original launch](https://x.com/interlatent/status/2128573271629324688)
 
-Suppose the buyer needs two views of a grasp to agree on when the fingers close. Keep one synchronized recording and make a copy with one camera stream delayed. Give the checker both without identifying the copy. Count how often the checker accepts delayed footage and how often it rejects clean footage. To estimate how often the supplier delivers bad recordings, draw a separate random sample from incoming deliveries before any filtering.
+Suppose the buyer needs two views of a grasp to agree on when the fingers close. Keep one synchronized recording and make a copy with one camera stream delayed. Give the checker both without identifying the copy. Count how often it accepts delayed footage and rejects clean footage. To estimate how often a supplier delivers unusable footage, sample incoming recordings before anyone filters them. [Replay a camera fault in a factory recording](/data-hardware/open-source-robotics/#did-the-camera-lose-sight-of-the-task)
 
 ### Which clips need review?
 

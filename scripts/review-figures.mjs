@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { chromium } from 'playwright';
 import { setSlider } from '../tests/e2e/slider.ts';
 import { startStaticExportServer } from '../tests/e2e/static-export-server.ts';
-import { waitForFigureLayout } from './review-figure-layout.mjs';
+import { waitForFigureLayout, waitForFigurePaint } from './review-figure-layout.mjs';
 
 const [destination, widthArg = '1280', routeFilter = '', resume] = process.argv.slice(2);
 const width = Number(widthArg);
@@ -55,6 +55,7 @@ async function exercise(control, figure, hasStateList) {
   if (!await control.isEnabled()) return { ...meta, disabled: true };
   const states = [];
   const sample = async value => {
+    await waitForFigurePaint(figure.page());
     const reading = { value, readout: await readFigure(figure), description: await textUnder(figure, '[data-chart-description]') };
     if (hasStateList) reading.stateLists = await readStateLists(figure);
     states.push(reading);
@@ -97,7 +98,7 @@ async function review(route, exportDigest) {
   const page = await ctx.newPage();
   page.setDefaultTimeout(5000);
   const cdp = await ctx.newCDPSession(page);
-  const report = { route, width, exportDigest, frames: [], questions: [], errors: [] };
+  const report = { route, width, exportDigest, sampledAfterPaint: true, frames: [], questions: [], errors: [] };
   page.on('pageerror', err => report.errors.push(String(err)));
   try {
     await page.goto('http://127.0.0.1:' + server.port + route, { waitUntil: 'load', timeout: 30000 });
@@ -105,13 +106,14 @@ async function review(route, exportDigest) {
     for (const figure of await page.locator('[data-figure-frame]').all()) {
       const id = await figure.getAttribute('data-figure-frame');
       const file = (route + id).replace(/[^a-z0-9-]+/gi, '_') + '.jpg';
-      const row = { id, file, title: await textUnder(figure, '[data-figure-title]'), initial: await readFigure(figure), description: await textUnder(figure, '[data-chart-description]'), controls: [] };
-      report.frames.push(row);
       await figure.evaluate(node => {
         const header = document.querySelector('header');
         const inset = header ? Math.max(header.getBoundingClientRect().height, 0) : 0;
         window.scrollTo({ top: node.getBoundingClientRect().top + scrollY - inset - 12, behavior: 'instant' });
       });
+      await waitForFigurePaint(page);
+      const row = { id, file, title: await textUnder(figure, '[data-figure-title]'), initial: await readFigure(figure), description: await textUnder(figure, '[data-chart-description]'), controls: [] };
+      report.frames.push(row);
       await capture(cdp, figure, join(output, file));
       for (const summary of await figure.locator('summary').all()) {
         if (await summary.isVisible() && !await summary.evaluate(n => n.parentElement.open)) await summary.press('Enter');
@@ -178,7 +180,7 @@ try {
     const saved = join(output, route.replaceAll('/', '_') + '.json');
     if (resume === '--resume' && existsSync(saved)) {
       const previous = JSON.parse(readFileSync(saved, 'utf8'));
-      if (previous.exportDigest === exportDigest && !previous.errors.length && previous.frames.every(f =>
+      if (previous.sampledAfterPaint && previous.exportDigest === exportDigest && !previous.errors.length && previous.frames.every(f =>
         f.stateLists && f.controls.every(c => !c.issue && (!c.disabled || c.recheckedAfterControls)) && existsSync(join(output, f.file)),
       )) continue;
     }
