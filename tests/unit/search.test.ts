@@ -25,6 +25,10 @@ describe('toSearchHits', () => {
     for (const query of ['ur3e cad model', 'UR3e STEP file']) {
       expect((await toSearchHits(response, query))[0]).toMatchObject(guide);
     }
+    const repeated = { ...guide, excerpt: '<mark>UR3e CAD model</mark>. Download the <mark>UR3e</mark> STEP file (UR3e.step.zip).' };
+    const result = await toSearchHits({ results: [fakeResult({ url, content: 'UR3e CAD model.', sub_results: [repeated] })] }, 'ur3e cad model');
+    expect(result[0].excerpt).toContain('Download the');
+    expect(result[0].excerpt).not.toContain('CAD model');
     for (const query of ['UR3e URDF', 'UR5e CAD', 'CAD']) {
       expect((await toSearchHits(response, query))[0].url).toBe(url);
     }

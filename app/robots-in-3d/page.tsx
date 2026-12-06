@@ -83,7 +83,7 @@ export default function RobotsIn3dPage() {
         </h2>
         <p className="mt-3 max-w-[40rem] font-sans text-[16px] leading-[1.6] text-text">{registerLead()}</p>
         <div data-pagefind-body>
-          <h3 id="cad-ur3e" className="mt-8 scroll-mt-24 font-sans text-lg font-semibold text-text">UR3e CAD model</h3>
+          <h3 id="cad-ur3e" className="mt-8 font-sans text-lg font-semibold text-text">UR3e CAD model</h3>
           <p className="mt-2 max-w-[40rem] text-base leading-relaxed text-text">
             For a cell layout, sign in to Universal Robots and download the{' '}
             <a className="ink-link" href={UR3E_STEP.download}>UR3e STEP file</a> ({UR3E_STEP.filename}).

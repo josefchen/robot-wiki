@@ -231,7 +231,11 @@ function cadFileSection(entry: PagefindResultData, query: string): SearchHit | u
     if (!section.url.startsWith(prefix) || !words.includes(section.url.slice(prefix.length)) || !section.excerpt) continue;
     const passage = section.excerpt.replace(/<\/?mark>/gi, '');
     if (isGenuineHit(query, section.title + ' ' + passage)) {
-      return { url: section.url, title: section.title, excerpt: section.excerpt };
+      return {
+        url: section.url,
+        title: section.title,
+        excerpt: resultExcerpt({ ...section, plain_excerpt: passage, content: passage }, section.title, query),
+      };
     }
   }
 }
