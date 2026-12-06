@@ -2,6 +2,8 @@
 
 ## 6 December 2026
 
+A check at a repository’s top level missed three nested samples. A camera fault hid a factory task’s ending. Readers can inspect both examples and follow each maker’s file to its licence on a small screen. [Sources, before-and-after measurements and screenshots](reviews/2026-12-06-recording-quality-and-maker-files.md)
+
 A Chinese price report and a marketplace agreement distinguish an hour of filming from a sale or an hour of work. A rereading of OpenAI’s cube trials gives both sensor setups at two finish lines. The weekly sweep now measures plot labels at four reading widths. [Sources, trial counts and screenshots](reviews/2026-12-06-data-prices-and-cube-trials.md)
 
 DeepMind’s Gemini table now identifies which results average several tasks and which measure one task. A December X announcement led to two distinct projects called DexScale, including a public archive where three videos show one physical demonstration. The corpus review found and filled 17 results that previously contained only citations. All 271 visible article tables fit at both phone widths. [Measurements, source records and screenshots](reviews/2026-12-06-task-results.md)
