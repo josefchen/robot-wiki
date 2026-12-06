@@ -5,9 +5,12 @@ domain: manipulation
 slug: diffusion-policy
 order: 3
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
   - diffusion-policy-2023
+  - implicit-bc-2021
+  - pearce-diffusion-bc-2023
+  - gaussian-action-readout-2026
   - diffuser-2022
   - act-aloha-2023
   - consistency-policy-2024
@@ -48,15 +51,19 @@ seeAlso:
 import { DiffusionDenoising } from '@/components/motion/scenes/diffusion-denoising';
 import { RecedingHorizon } from '@/components/interactive/receding-horizon';
 
-A robot can push a block from the left or the right. Averaging those two demonstrations can send the gripper straight into the block. <Term id="diffusion-policy">Diffusion Policy</Term> starts with random candidate movements and refines them using the camera view, so it can follow one of the demonstrated paths <Cite id="diffusion-policy-2023" />.
+<Term id="diffusion-policy">Diffusion Policy</Term> uses camera images to turn random noise into a plan for a robot. In Push-T it planned 16 actions at a time. The physical robot executed 6 before replanning, and the simulated robot executed 8. [Tables 7 and 8 in the paper](https://arxiv.org/html/2303.04137v5#A1.T8) give both settings <Cite id="diffusion-policy-2023" />.
 
 <Image id="aloha-unleashed-shirt-rollout-2024" />
 
 ## Averaging demonstrations fails
 
-Capturing several modes may not be why it works. A two-step regression policy essentially matched flow policies' performance <Cite id="much-ado-noising-2025" />, and OpenVLA-OFT trained with plain regression outperformed Diffusion Policy and ACT trained from scratch by up to 15 points <Cite id="openvla-oft-2025" />.
+In Push-T, the agent can push the T-shaped block to the goal location by going around either side of the block. A policy that minimizes average error blends the two routes and drives into the block. Diffusion Policy learns both modes and commits to one per attempt <Cite id="diffusion-policy-2023" />.
 
 The authors reported a **46.9% average relative improvement** on simulated benchmarks. For each comparison they picked the best diffusion variant and the strongest earlier method, then divided the score difference by that earlier score. Most tasks counted successes. Push-T measured the fraction of the target shape covered by the block. The calculation excluded the multi-operator data <Cite id="diffusion-policy-2023" />.
+
+Capturing several modes may not be why it works. A two-step regression policy essentially matched flow policies' performance <Cite id="much-ado-noising-2025" />, and OpenVLA-OFT trained with plain regression outperformed Diffusion Policy and ACT trained from scratch by up to 15 points <Cite id="openvla-oft-2025" />.
+
+Florence et al. trained an energy model to score possible actions <Cite id="implicit-bc-2021" />. Pearce et al. tested diffusion on human demonstrations in a robot simulator and a 3D video game <Cite id="pearce-diffusion-bc-2023" />.
 
 ## Each decision cleans up random actions
 
@@ -72,9 +79,11 @@ Training uses improved DDPM's noise schedule <Cite id="iddpm-2021" />. At test t
 
 <span id="plan-sixteen-moves-carry-out-eight" />
 
-## When does the robot look again?
+<span id="when-does-the-robot-look-again" />
 
-A T-shaped block can slip just after a push begins. The simulator and the physical UR5 arm both predict a 16-step window from two observations. At ten target steps per second, which one can respond to the slip sooner? <Cite id="diffusion-policy-2023" /> [CNN settings, appendix table VI](https://arxiv.org/html/2303.04137v4#A1.T7)
+## When the robot replans in Push-T
+
+Suppose the T-shaped block slips just after a push begins. The prediction horizon $T_p$ counts the actions in the plan. The execution horizon $T_a$ counts how many the robot carries out before making a new plan from a fresh observation. At ten target steps per second, which setup can respond to the slip sooner? <Cite id="diffusion-policy-2023" />
 
 <RecedingHorizon className="my-6" />
 
@@ -114,6 +123,7 @@ Ten network passes per decision are slow. Consistency models need one <Cite id="
 | One-Step Diffusion Policy <Cite id="one-step-diffusion-2024" /> | 1.5 to 62 predictions a second on real Franka arms |
 | MP1 <Cite id="mp1-2026" />, no teacher | 6.8 milliseconds |
 | Drifting Models <Cite id="drifting-models-2026" />, no teacher | Matched or beat 100-step Diffusion Policy on 10 of 14 simulated settings |
+| Gaussian Action Readout <Cite id="gaussian-action-readout-2026" /> | At batch size one on an RTX 4090, the readout cut the [time per policy call](https://arxiv.org/html/2610.40271v1#A6.T11) from 220 to 115 ms for Xiaomi-Robotics-1 and from 68 to 43 ms for GR00T N1.5 |
 
 ## Flow matching takes a straight path
 

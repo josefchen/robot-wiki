@@ -40,6 +40,8 @@ export function AnonymousAnalytics() {
         track('BridgeData project opened');
       } else if (article === '/world-models/generative-video' && href === WORLDSIMPROBE_CALIBRATION_URL) {
         track('WorldSimProbe method opened');
+      } else if (article === '/manipulation/diffusion-policy' && href === 'https://arxiv.org/html/2303.04137v5#A1.T8') {
+        track('Push-T experiment tables opened');
       }
     }
     document.addEventListener('click', onClick);

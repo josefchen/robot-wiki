@@ -502,10 +502,10 @@ export function RecedingHorizon({
       method={
         <>
           <p>
-            Each tape row stands for one step in a prediction window. Count the plans that start within
-            the first {windowSteps} steps. The last strip can extend beyond that window. The timing
-            assumes the next prediction is ready when needed. A slipping block is an example of when a
-            new observation would matter.
+            Each tape row stands for one action in a prediction window. The preset uses {defaults.tp}
+            planned actions and {defaults.ta} executed actions from simulated Push-T. Count the
+            plans that start within the first {windowSteps} steps. The last strip can extend beyond
+            that window. The timing assumes the next prediction is ready when needed.
           </p>
           <ChartDescription
             id={descriptionId}
@@ -522,7 +522,7 @@ export function RecedingHorizon({
           />
         </>
       }
-      source="Push-T plan lengths and execution counts from Chi et al. (2023), appendix table VI."
+      source="Chi et al. (2023), Push-T settings. Both experiments planned 16 steps. The simulator used eight and the physical UR5 used six."
     />
   );
 }

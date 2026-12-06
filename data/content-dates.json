@@ -162,7 +162,7 @@
     },
     "manipulation/diffusion-policy": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T20:49:55Z"
+      "modified": "2026-12-06T21:21:32Z"
     },
     "manipulation/foundation-models": {
       "published": "2026-09-24T19:27:51Z",
@@ -287,7 +287,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-06T19:47:58Z"
+      "modified": "2026-12-06T21:21:32Z"
     },
     "/manipulation/": {
       "modified": "2026-12-06T17:53:13Z"
@@ -332,7 +332,7 @@
       "modified": "2026-12-05T05:20:20Z"
     },
     "/glossary/": {
-      "modified": "2026-12-06T18:33:21Z"
+      "modified": "2026-12-06T20:54:23Z"
     },
     "/robots-in-3d/": {
       "modified": "2026-12-06T14:59:03Z"
@@ -350,7 +350,7 @@
       "modified": "2026-12-06T17:53:13Z"
     },
     "/a-z/": {
-      "modified": "2026-12-06T18:42:38Z"
+      "modified": "2026-12-06T20:54:23Z"
     }
   }
 }
