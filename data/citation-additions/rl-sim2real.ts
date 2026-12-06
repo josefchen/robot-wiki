@@ -7,6 +7,11 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'momentum-can-replays-2026', title: 'Real2Sim benchmark, PANDA-01 can placement',
+    authors: ['Momentum Research Labs'], year: 2026, venue: 'Real2Sim methodology and run records',
+    url: 'https://www.real2sim.bot/#methodology', type: 'docs',
+  },
+  {
     id: 'touchtwin-2026', title: 'TouchTwin: Scaling Human Touch Data via Real-to-Sim-to-Real',
     authors: ['Huiwen Han', 'Nuo Chen', 'Ziyao Zeng', 'Dayou Li', 'Hao Wang', 'Amir Hossein Rahmati', 'Xiaoning Qian', 'Bangya Liu', 'Zhiwen Fan'],
     year: 2026, venue: 'arXiv preprint', arxiv: '2611.17619', url: 'https://arxiv.org/abs/2611.17619', type: 'paper',

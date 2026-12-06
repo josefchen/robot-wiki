@@ -7,6 +7,21 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'bakshi-arena-judges-2026', title: 'Judging the Robot Arena: Cheap Video-Language Models versus Human A/B Votes',
+    authors: ['Soovadeep Bakshi', 'Apurba Bose'], year: 2026, arxiv: '2612.02846',
+    venue: 'arXiv, 1 December', type: 'paper', url: 'https://arxiv.org/abs/2612.02846',
+  },
+  {
+    id: 'roboarena-july-snapshot-2026', title: 'RoboArena Dataset Snapshot, 2026-07-17',
+    authors: ['RoboArena'], year: 2026, venue: 'Hugging Face, 17 July', type: 'docs',
+    url: 'https://huggingface.co/datasets/RoboArena/DataDump_07-17-2026/blob/7931db81f3f6a48a3245427f7213a4c461f92ccc/README.md',
+  },
+  {
+    id: 'roboarena-bowl-pair-2025', title: 'RoboArena session record for the brown bowl and purple plate',
+    authors: ['RoboArena'], year: 2025, venue: '29 April session, released in the July 2026 snapshot', type: 'docs',
+    url: 'https://huggingface.co/datasets/RoboArena/DataDump_07-17-2026/blob/7931db81f3f6a48a3245427f7213a4c461f92ccc/evaluation_sessions/005387dc-76ab-405e-b363-b2182a075b5c/metadata.yaml',
+  },
+  {
     id: 'gu-public-robot-teaching-2026', title: 'Can the General Public Teach Robots Using Vision-Language-Action Models?',
     authors: ['Weiwei Gu', 'Prabin Kumar Rath', 'Prabhath Adireddi', 'Kartikay Milind Pangaonkar', 'Anmol Gupta', 'Anant Sah', 'Anudeep Sai Gottapu', 'Nakul Gopalan'],
     year: 2026, arxiv: '2612.02385', venue: 'arXiv, 1 December', type: 'paper', url: 'https://arxiv.org/abs/2612.02385',

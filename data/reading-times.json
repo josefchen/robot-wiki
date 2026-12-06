@@ -20,11 +20,11 @@
     "minutes": 8
   },
   "manipulation/generalist-policies": {
-    "words": 1826,
+    "words": 1790,
     "minutes": 9
   },
   "manipulation/comparison-matrix": {
-    "words": 1579,
+    "words": 1545,
     "minutes": 8
   },
   "manipulation/hierarchical": {
@@ -104,8 +104,8 @@
     "minutes": 7
   },
   "rl-sim2real/testing-a-digital-twin": {
-    "words": 3064,
-    "minutes": 15
+    "words": 3132,
+    "minutes": 16
   },
   "rl-sim2real/choosing-robot-training-data": {
     "words": 1948,
@@ -136,7 +136,7 @@
     "minutes": 8
   },
   "world-models/evaluation": {
-    "words": 1760,
+    "words": 1719,
     "minutes": 9
   },
   "world-models/world-models-vs-simulators": {
@@ -160,8 +160,8 @@
     "minutes": 14
   },
   "data-hardware/evaluation-crisis": {
-    "words": 2165,
-    "minutes": 11
+    "words": 2306,
+    "minutes": 12
   },
   "data-hardware/industrial-deployment": {
     "words": 2773,
@@ -172,7 +172,7 @@
     "minutes": 6
   },
   "data-hardware/data-market": {
-    "words": 4441,
+    "words": 4487,
     "minutes": 22
   },
   "data-hardware/research-arms-compared": {
@@ -184,11 +184,11 @@
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
-    "words": 4189,
+    "words": 4261,
     "minutes": 21
   },
   "data-hardware/robojev-success-detection": {
-    "words": 1110,
+    "words": 1258,
     "minutes": 6
   },
   "classical/kinematics": {

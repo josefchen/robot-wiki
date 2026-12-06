@@ -6,7 +6,7 @@ slug: evaluation
 order: 7
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
   - gripworld-2026
   - world-model-survey-2026
@@ -136,9 +136,9 @@ WorldGym couples a video generator with a progress assessor based on a vision-la
 
 Suppose an evaluator overestimates every policy’s success by ten percentage points. Its rankings are correct and its Pearson correlation with the real scores is still 1. Measure the error in percentage points to see the bias. Mean Maximum Rank Violation asks how badly the evaluator reverses the ordering of policies. Smaller values are better <Cite id="runway-gwm-robotics-eval-2026" />.
 
-WorldEval compared several policies and checkpoints against physical manipulation trials <Cite id="worldeval-2025" />. SIMPLER matches simulated scenes to real ones and checks whether the same policy performs well in both <Cite id="simpler-2024" />. For a comparison on hardware, RoboArena ran more than 600 paired real-robot evaluation episodes across seven policies <Cite id="roboarena-2025" />. STEP studied when there was enough evidence to stop collecting trials and reported savings of up to 32% <Cite id="optimal-stopping-2025" />.
+WorldEval compared policy checkpoints against physical trials. SIMPLER runs the same policies in matched simulated and physical scenes <Cite id="worldeval-2025" /> <Cite id="simpler-2024" />. Decide which physical result the simulator should reproduce. An evaluator can prefer a run that missed the task <Cite id="roboarena-2025" />. [Compare a preference vote with the recorded finishes](/data-hardware/evaluation-crisis/#can-a-robot-win-without-finishing-the-task)
 
-<Image id="roboarena-evaluation-2025" />
+STEP tested when to stop collecting trials after enough evidence had accumulated. It reported savings of up to 32% <Cite id="optimal-stopping-2025" />.
 
 | Evaluator | Kind | Agreement with real trials |
 | --- | --- | --- |

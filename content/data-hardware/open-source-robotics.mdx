@@ -7,6 +7,8 @@ order: 11
 status: published
 lastReviewed: "2026-12-06"
 citations:
+  - roboarena-july-snapshot-2026
+  - bakshi-arena-judges-2026
   - spaceai-soft-grasps-2026
   - pantheon-argus-2026
   - dexscale-liu-2025
@@ -289,6 +291,10 @@ FTC-Sim runs a school team’s FIRST Tech Challenge control code against simulat
 ### Which RobotZero files can you download?
 
 RobotZero publishes an Apache-2.0 adapter for NVIDIA’s Cosmos3-Nano base model. The download contains the adapter weights and configuration. On 6 December the code repository linked by the authors had no commits. To interpret the videos, follow how the authors scored an existing set of motions <Cite id="robotzero-2026" />. [Adapter files at the checked revision](https://huggingface.co/JiayiWuLeo/RobotZero/tree/1dc97c9f3eb0e15c1e4afd663ebb1b8b5fa1fc96) · [Authors’ code repository](https://github.com/jiayi-wu-umd/RobotZero) · [How the offline test worked](/world-models/taxonomy/#what-did-robotzero-select)
+
+### Which RoboArena recordings form a pair?
+
+The 17 July RoboArena release contains 3,883 session records under the MIT licence. In 3,879 folders, both A and B have a wrist video and an external view. Four folders have just one policy. The December video-judge paper gives 3,884 as its starting count and uses the same 3,879 pairs <Cite id="roboarena-july-snapshot-2026" /> <Cite id="bakshi-arena-judges-2026" />. [Snapshot and file layout](https://huggingface.co/datasets/RoboArena/DataDump_07-17-2026/blob/7931db81f3f6a48a3245427f7213a4c461f92ccc/README.md) · [Replay a pair and check its vote](/data-hardware/evaluation-crisis/#can-a-robot-win-without-finishing-the-task)
 
 ### Repeat a benchmark
 

@@ -7,6 +7,7 @@ order: 5
 status: published
 lastReviewed: "2026-12-06"
 citations:
+  - roboarena-bowl-pair-2025
   - sudo-r1-picking-2026
   - maker-2025
   - tri-lbm-2025
@@ -182,11 +183,42 @@ World models drift over long episodes. WorldOracle (October 2026) compares five 
 | Cosmos 3 Nano | 53.99 | 26.60 <Cite id="worldoracle-2026" /> |
 | GE-Sim 2.0 (AgiBot; four authors shared with the benchmark) <Cite id="ge-sim-2-2026" /> | 73.86 | 63.33 <Cite id="worldoracle-2026" /> |
 
-## Blind pairwise arenas rank policies better
+<span id="blind-pairwise-arenas-rank-policies-better" />
+## Can a robot win without finishing the task?
+
+Two policies took turns at the same DROID workbench. The instruction was to put the brown bowl on the purple plate. Policy A put the white bowl there. Policy B left both bowls where they were. [Watch A move the bowl](https://huggingface.co/datasets/RoboArena/DataDump_07-17-2026/resolve/7931db81f3f6a48a3245427f7213a4c461f92ccc/evaluation_sessions/005387dc-76ab-405e-b363-b2182a075b5c/A_pi0_droid/pi0_droid_2025_04_29_10_46_23_video_right.mp4) · [Watch B’s attempt](https://huggingface.co/datasets/RoboArena/DataDump_07-17-2026/resolve/7931db81f3f6a48a3245427f7213a4c461f92ccc/evaluation_sessions/005387dc-76ab-405e-b363-b2182a075b5c/B_paligemma_vq_droid/paligemma_vq_droid_2025_04_29_10_48_21_video_right.mp4)
+
+<SelfCheck
+  prompt="The evaluator preferred A. What goes on the score sheet?"
+  options={[
+    {
+      value: 'a-finished',
+      label: 'A won and finished the task',
+      why: 'A moved the white bowl. The instruction specified the brown one.'
+    },
+    {
+      value: 'a-preferred',
+      label: 'A won the vote. Neither run finished.',
+      why: 'The record gives both runs zero for success and progress. The evaluator entered A in a separate preference field.',
+      cite: 'roboarena-bowl-pair-2025'
+    },
+    {
+      value: 'must-tie',
+      label: 'Two failed runs count as a tied vote',
+      why: 'A tie was available. The evaluator could still prefer one attempt and chose A.'
+    }
+  ]}
+  answer="a-preferred"
+  takeaway="The finish records whether the brown bowl reached the plate. The vote records which attempt the evaluator preferred."
+/>
+
+The released score sheet identifies A as π0 and B as PaliGemma VQ <Cite id="roboarena-bowl-pair-2025" />. [Read the original score sheet](https://huggingface.co/datasets/RoboArena/DataDump_07-17-2026/blob/7931db81f3f6a48a3245427f7213a4c461f92ccc/evaluation_sessions/005387dc-76ab-405e-b363-b2182a075b5c/metadata.yaml)
 
 <Image id="roboarena-evaluation-2025" />
 
-RoboArena runs policy pairs double-blind, back-to-back from matched initial conditions, at seven universities on DROID's Franka Panda platform <Cite id="droid-2024" /> <Cite id="roboarena-2025" />. Its 612 pairwise comparisons of seven policies matched a 4,284-rollout reference ranking better than a conventional 17-task evaluation <Cite id="roboarena-2025" />.
+In RoboArena’s original study, evaluators at seven universities ran two unnamed policies back to back on a Franka Panda robot. They restored the starting scene between runs. After each of 612 comparisons, they also tested the five remaining policies on that task. All seven runs per comparison supplied the 4,284 progress scores used for the reference ranking. The paired votes came closer to that ranking than a separate test on 17 fixed tasks <Cite id="droid-2024" /> <Cite id="roboarena-2025" />. [Original experiment](https://arxiv.org/html/2506.18123v2#S5.SS1)
+
+### How did other benchmarks rank policies?
 
 RoboColosseum's rankings of five fine-tuned VLAs barely agreed across four robots' task suites (Kendall's W = 0.24), and on the three robots both tracks share, Open Track ranks poorly predicted fine-tuned ranks <Cite id="robocolosseum-2026" />.
 

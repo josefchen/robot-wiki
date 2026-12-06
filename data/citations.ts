@@ -23744,6 +23744,7 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['GEODE dataset contributors', 'GEODE'],
   ['Light Origins', 'Light Origins'],
   ['Mind Robotics', 'Mind Robotics'],
+  ['Momentum Research Labs', 'Momentum Research Labs'],
   ['1X AI Team', '1X AI Team'],
   ['1X Technologies', '1X Technologies'],
   ['Advanced Machine Intelligence (AMI Labs)', 'AMI Labs'],

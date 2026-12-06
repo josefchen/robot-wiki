@@ -7,6 +7,7 @@ order: 10
 status: published
 lastReviewed: "2026-12-06"
 citations:
+  - momentum-can-replays-2026
   - moonlake-bottle-sorting
   - world-labs-checkpoint-screening-2026
   - isaac-lab-contact-filters-2026
@@ -94,7 +95,9 @@ Slow pulls also leave a blind spot. A spring can look right during a slow moveme
 
 ## Replay an action, then let the robot choose
 
-Replaying the same recorded action lets you compare what the world does. Running a policy lets the robot choose its next action from what it sees. These tests can disagree. TwinScaler replayed 75 of 80 additional demonstrations in its reconstructed environments. In a separate test, policies trained with 300 simulated trajectories per task averaged 77.19% physical success across eight tasks and four conditions. Dividing 75 by 80 answers the replay question <Cite id="twinscaler-2026" />. [Replay test and physical comparison](https://arxiv.org/html/2611.41005v1#S4.SS4)
+Momentum Research Labs gave a coding agent a recording of a Franka arm putting an orange can in a black bowl. The agent built two simulations from it. Replaying the recorded commands left the can on the counter in the first. With RoboSimStudio’s instructions, the agent built a scene where the replay put the can in the bowl. When the π0.5 policy chose its own moves, it finished neither run. The team had no comparison with the same policy in a scene already known to work <Cite id="momentum-can-replays-2026" />. [Inspect the first replay](https://www.real2sim.bot/runs.html?task=PANDA-01&model=opus55&harness=minimal) · [Inspect the RoboSimStudio replay](https://www.real2sim.bot/runs.html?task=PANDA-01&model=opus55&harness=rss)
+
+TwinScaler also tested what the robot learned in simulation. It replayed 75 of 80 additional demonstrations in its reconstructed environments. In a separate test, policies trained with 300 simulated trajectories per task averaged 77.19% physical success across eight tasks and four conditions <Cite id="twinscaler-2026" />. [Replay test and physical comparison](https://arxiv.org/html/2611.41005v1#S4.SS4)
 
 A drawer provides a quick check. Give its handle the same pull in two simulator copies. One drawer slides. The other stays shut because it has no working joint. RoboSimReady deliberately constructed broken assets like this to check whether its evaluator could detect them. Once the joint moves, there is still the effort needed to open it. ForceTwin measured how friction and closing mechanisms change the effort over the course of opening real doors and drawers <Cite id="robosimready-2026" /> <Cite id="forcetwin-2026" />. [Functioning and broken controls](https://arxiv.org/html/2612.00957v1#S4.SS3)
 

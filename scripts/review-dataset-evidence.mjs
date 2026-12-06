@@ -6,6 +6,51 @@ import { ROBOT_POINTS } from '../lib/data-scaling.ts';
 
 const hf = 'https://huggingface.co/api/datasets/';
 
+export async function checkArenaRecordings(projects, lesson, read) {
+  const repo = 'RoboArena/DataDump_07-17-2026';
+  const revision = '7931db81f3f6a48a3245427f7213a4c461f92ccc';
+  const url = hf + repo + '/revision/' + revision;
+  const root = 'https://huggingface.co/datasets/' + repo + '/';
+  const recordPath = 'evaluation_sessions/005387dc-76ab-405e-b363-b2182a075b5c/metadata.yaml';
+  const [listing, recordText] = await Promise.all([read(url), read(root + 'raw/' + revision + '/' + recordPath)]);
+  const manifest = JSON.parse(listing);
+  const record = matter.engines.yaml.parse(recordText);
+  const sessions = new Set();
+  const cameras = new Map();
+  for (const { rfilename } of manifest.siblings) {
+    const [directory, session, role, file] = rfilename.split('/');
+    if (directory !== 'evaluation_sessions') continue;
+    if (role === 'metadata.yaml') sessions.add(session);
+    if (!file) continue;
+    const label = role.split('_')[0];
+    const policies = cameras.get(session) ?? new Map();
+    cameras.set(session, policies);
+    const views = policies.get(label) ?? new Set();
+    policies.set(label, views);
+    if (file.endsWith('_video_wrist.mp4')) views.add('wrist');
+    if (/_video_(?:left|right)\.mp4$/.test(file)) views.add('external');
+  }
+  const paired = [...sessions].filter(id =>
+    ['A', 'B'].every(label => cameras.get(id)?.get(label)?.size === 2)).length;
+  const singletons = [...sessions].filter(id => cameras.get(id)?.size === 1).length;
+  const { A, B } = record.policies;
+  const scoreSheet = record.preference === 'A' && [A, B].every(run =>
+    run.binary_success === 0 && run.partial_success === 0);
+  return { url, unit: 'session records with two filmed attempts, and the recorded vote for the bowl task',
+    records: sessions.size, paired, singletons, preference: record.preference,
+    finishes: [A.binary_success, B.binary_success], progress: [A.partial_success, B.partial_success],
+    matches: manifest.sha === revision && manifest.cardData?.license === 'mit' &&
+      paired + singletons === sessions.size && singletons === 4 &&
+      projects.includes(sessions.size.toLocaleString('en-US') + ' session records under the MIT licence') &&
+      projects.includes(paired.toLocaleString('en-US') + ' folders, both A and B have a wrist video and an external view') &&
+      projects.includes('Four folders have just one policy') && scoreSheet &&
+      record.language_instruction === 'put the brown bowl in the purple plate' &&
+      A.policy_name === 'pi0_droid' && B.policy_name === 'paligemma_vq_droid' &&
+      lesson.includes('identifies A as π0 and B as PaliGemma VQ') &&
+      lesson.includes('answer="a-preferred"') && lesson.includes('A won the vote. Neither run finished.') &&
+      lesson.includes(root + 'blob/' + revision + '/' + recordPath) };
+}
+
 export async function checkSpaceGraspArchive(body, read) {
   const root = 'https://huggingface.co/datasets/Official-Space-AI/physgraspgen-dataset/';
   const revision = 'a2a510286b0ff9ebb6e41c0a2abea9660f031d81';

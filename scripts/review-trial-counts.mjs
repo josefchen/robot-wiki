@@ -8,12 +8,12 @@ import { getImage } from '../data/images.ts';
 import { checkCoTrainingMix, checkReinforcedCoTraining, checkActChunks, checkAriseEdits, checkAlarmClock, checkAnyH, checkCleo, checkImpactReference, checkSmolPretraining, checkSudoPicks } from './review-action-evidence.mjs';
 import { checkCrossformerFlight, checkFrontierStops, checkLightNav, checkParkourCourses, checkRoboLineTurns, checkTiltedHeading } from './review-navigation-evidence.mjs';
 import { checkExpoTrials } from './review-expo-ft.mjs';
-import { checkCartonArchive, checkCueBridgePairs, checkDexScale, checkGeminiTasks, checkHumanCuePairs, checkTeachingInterfaces } from './review-task-results.mjs';
+import { checkArenaVotes, checkCanReplays, checkCartonArchive, checkCueBridgePairs, checkDexScale, checkGeminiTasks, checkHumanCuePairs, checkTeachingInterfaces } from './review-task-results.mjs';
 import { checkGripWorld, checkPlannerWait, checkRobotZeroSelection } from './review-world-models.mjs';
 import { checkBowlCollection, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkMoonlakeSorts, checkRetestedArrangements, checkTactileTrials, checkTouchTwin, checkWorldLabsCheckpoints } from './review-transfer-evidence.mjs';
 import { checkConsecutiveChunks, checkFastRuaRelease, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution, checkSeeingTouch, checkTianjiGrasp } from './review-execution-evidence.mjs';
 import { checkBuildVideoQuote, checkDataFarmCosts, checkEgoHomePlate, checkGelloParts, checkIndexPayout, checkKonveryCapacity, checkMarketPrices, checkPaidDelivery, checkPerceptronTimeline, checkQuoteTerms, checkReviewScores, checkScoredAttempts, checkShiftPayUnits, checkWeldingExamples } from './review-market-prices.mjs';
-import { checkAgiBotAttempts, checkBridgeCollection, checkBridgeStartingPositions, checkCameraFault, checkEpicNarration, checkHeirSessions, checkNestedSample, checkRoboMindCounts, checkRosettaPresses, checkSpaceGraspArchive, checkTriRecordingHours, checkWakeFields } from './review-dataset-evidence.mjs';
+import { checkAgiBotAttempts, checkArenaRecordings, checkBridgeCollection, checkBridgeStartingPositions, checkCameraFault, checkEpicNarration, checkHeirSessions, checkNestedSample, checkRoboMindCounts, checkRosettaPresses, checkSpaceGraspArchive, checkTriRecordingHours, checkWakeFields } from './review-dataset-evidence.mjs';
 import { checkSurgicalDecisions, checkSutureTrials } from './review-surgical-decisions.mjs';
 import { checkArmOrders, checkArmParts, checkCaptureViews, checkDoneSignals } from './review-capture-evidence.mjs';
 
@@ -276,6 +276,9 @@ async function trackerMeans(body) {
 
 export async function checkTrialCounts() {
   const checks = [
+    ['content/rl-sim2real/testing-a-digital-twin.mdx', body => checkCanReplays(body, readPublic)],
+    ['content/data-hardware/robojev-success-detection.mdx', body => checkArenaVotes(body, readFileSync('content/data-hardware/data-market.mdx', 'utf8'), readPublic)],
+    ['content/data-hardware/open-source-robotics.mdx', body => checkArenaRecordings(body, readFileSync('content/data-hardware/evaluation-crisis.mdx', 'utf8'), readPublic)],
     ['content/data-hardware/teleop-rigs.mdx', body => checkTeachingInterfaces(body, readPublic)],
     ['content/manipulation/instruction-following.mdx', body => checkCueBridgePairs(body, readPublic)],
     ['content/frontier/zero-shot-and-one-shot.mdx', body => checkHumanCuePairs(body, readPublic)],

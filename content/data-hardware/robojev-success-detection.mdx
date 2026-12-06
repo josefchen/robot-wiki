@@ -7,6 +7,7 @@ order: 12
 status: published
 lastReviewed: "2026-12-06"
 citations:
+  - bakshi-arena-judges-2026
   - mecka-wetlabs-three-2026
   - lebox-2026
   - robojev-video-judge-2026
@@ -98,6 +99,14 @@ In Mecka’s 538 physical attempts, three policies signalled “done” on 222 r
 
 **Write the finish rule.** On a box-packing task, a partial score can reward moving two objects even if the third stays out. A terminal judge needs the instruction to specify all three. On furniture assembly or tabletop insertion, make sure the last view shows whether the part stayed in place after release. Different jobs call for different observations <Cite id="crosswam-2026" /> <Cite id="beyond-binary-success-2026" /> <Cite id="furniturebench-2023" /> <Cite id="umi-bench-2026" /> <Cite id="application-oriented-evaluation-2026" />. [Score a partly packed box](/data-hardware/scoring-task-progress/)
 
-**Audit the labels and the camera.** Have an independent reviewer inspect disagreements without seeing the score. RoboArena uses blinded human comparisons. AutoEval studies physical evaluation at scale. Phantom Success found errors in simulator success checks themselves. LIBERO-Plus changes benchmark conditions and SIMPLER compares matched simulation and hardware. Each helps answer a different question about where a scoring mistake came from <Cite id="roboarena-2025" /> <Cite id="autoeval-2025" /> <Cite id="phantom-success-2026" /> <Cite id="libero-plus-2025" /> <Cite id="simpler-2024" />.
+### Can a video judge rank two attempts?
+
+RoboJev judges one attempt. A RoboArena evaluator can choose between two attempts <Cite id="roboarena-2025" />. Bakshi and Bose asked Qwen3.7 Flash to predict that choice. For each attempt the model saw six external camera frames and six wrist camera frames. It scored each attempt twice, with the viewing order reversed. Choosing the higher average progress score agreed with the human vote in 77.5% of the 3,327 sessions where the evaluator picked a winner <Cite id="bakshi-arena-judges-2026" />. [Votes and viewing conditions](https://arxiv.org/html/2612.02846v1#S4.T1)
+
+For nine policies, 3,137 decisive human votes gave one ranking. The model voted on all 3,666 sessions among those policies, including the human ties. Switching to its votes reversed 6 of the 36 policy pairs. The human votes put PaliGemma Diffusion sixth and the model votes put it second. The recordings stayed the same <Cite id="bakshi-arena-judges-2026" />. [Compare the nine rankings](https://arxiv.org/html/2612.02846v1#S5.T3) · [Read a vote for an unfinished run](/data-hardware/evaluation-crisis/#can-a-robot-win-without-finishing-the-task)
+
+### How would you test a judge on a new task?
+
+Give a second reviewer the video and instruction with the score hidden. For a simulator, inspect its own success check too. Phantom Success found runs that the simulator graded incorrectly. LIBERO-Plus varies the starting conditions, SIMPLER compares matched simulation and physical trials, and AutoEval tests on hardware <Cite id="phantom-success-2026" /> <Cite id="libero-plus-2025" /> <Cite id="simpler-2024" /> <Cite id="autoeval-2025" />.
 
 **Test the policy separately.** RoboJev offers a LeRobot reward integration. RoboReward studies task-conditioned rewards and Robometer learns progress from trajectory comparisons. To find out whether training with any of these signals improves a robot, compare independently trained policies on fresh physical attempts, hold the starting conditions comparable and report variation across runs. The released video judgments let you check the scorer before doing that experiment <Cite id="robojev-judge-code-2026" /> <Cite id="roboreward-2026" /> <Cite id="robometer-2026" /> <Cite id="kress-gazit-evaluation-2024" /> <Cite id="henderson-rl-matters-2018" />.

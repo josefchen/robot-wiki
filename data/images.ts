@@ -490,7 +490,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/roboarena-evaluation-2025.jpg',
     alt: 'A diagram of RoboArena: a pool of generalist policies feeds a ring of photographed robot workstations, each running pairwise comparisons on its own task, which aggregate into a ranked score table.',
     caption:
-      'RoboArena ranks policies from double-blind pairwise trials that many evaluators run on their own scenes and tasks. More than 600 real-robot episodes on the DROID platform ranked seven generalist policies.',
+      'Each workbench receives two unnamed policies. The evaluator sets a task, runs both policies and votes. Votes from all the sites determine the ranking at right.',
     sourceName: 'arXiv',
     sourceUrl:
       'https://arxiv.org/abs/2506.18123',

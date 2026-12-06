@@ -295,13 +295,28 @@ function collectRenderedFigures() {
   const copy = new Map();
   const ids = new Set();
   let placements = 0;
+  const articleImages = new Map();
   for (const file of globSync('**/index.html', { cwd: 'out' }).sort()) {
     const html = readFileSync(join('out', file), 'utf8');
-    if (!html.includes('data-figure-frame=') && !html.includes('<table')) continue;
+    if (!html.includes('data-figure-frame=') && !html.includes('data-image-id=') && !html.includes('<table')) continue;
     const route = '/' + file.slice(0, -'index.html'.length);
     const dom = new JSDOM(html);
     try {
-      reviewTables(dom.window.document, route);
+      const doc = dom.window.document;
+      reviewTables(doc, route);
+      let section = 'Introduction';
+      let href = route + '#article-start';
+      for (const el of doc.querySelectorAll('[data-article-body] :is(h2[id], h3[id], h4[id], figure[data-image-id])')) {
+        if (el.tagName !== 'FIGURE') {
+          section = el.getAttribute('aria-label') || el.textContent.trim();
+          href = route + '#' + el.id;
+          continue;
+        }
+        const id = el.getAttribute('data-image-id');
+        const image = articleImages.get(id) ?? { id, kind: el.getAttribute('data-figure-kind'), locations: [] };
+        image.locations.push({ href, section });
+        articleImages.set(id, image);
+      }
       const frames = dom.window.document.querySelectorAll('main [data-figure-frame]');
       if (frames.length) routes.push(route);
       for (const frame of frames) {
@@ -343,7 +358,10 @@ function collectRenderedFigures() {
     unmounted: CHART_DESCRIPTIONS.filter(entry => entry.unmounted).length,
     differences: validateRenderedChartDescriptionRoutes(CHART_DESCRIPTIONS, descriptionsByRoute),
   };
-  return { status: 'checked', routes, placements, distinctFigures: ids.size, passages: [...copy.values()], registry };
+  const byImage = [...articleImages.values()].sort((a, b) =>
+    b.locations.length - a.locations.length || a.id.localeCompare(b.id));
+  return { status: 'checked', routes, placements, distinctFigures: ids.size, passages: [...copy.values()], registry,
+    articleImages: { placements: byImage.reduce((sum, image) => sum + image.locations.length, 0), byImage } };
 }
 const renderedFigures = collectRenderedFigures();
 
@@ -570,6 +588,11 @@ if (values['out-dir']) {
   if (renderedFigures.status === 'checked') {
     for (const problem of renderedFigures.registry.differences) console.log('Chart description:', problem.component, problem.message);
     console.log('Exported figures:', renderedFigures.placements, 'placements,', renderedFigures.passages.length, 'distinct texts');
+    const images = renderedFigures.articleImages;
+    console.log('Article stills:', images.byImage.length, 'distinct,', images.placements, 'placements');
+    for (const image of images.byImage.filter(image => image.locations.length > 1).slice(0, 3)) {
+      console.log('Shared article image:', image.id, image.locations.map(place => place.href).join(' '));
+    }
   } else console.log('Exported figure text:', renderedFigures.status);
   if (renderedTables.status === 'checked') {
     console.log('Exported tables:', renderedTables.tables, 'tables,', renderedTables.cells, 'body cells,',

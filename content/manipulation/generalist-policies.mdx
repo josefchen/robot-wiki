@@ -5,7 +5,7 @@ domain: manipulation
 slug: generalist-policies
 order: 6
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
   - gemini-robotics-2025
   - gemini-robotics-15-2025
@@ -64,7 +64,7 @@ seeAlso:
 
 import { GeneralistReleaseTimeline } from '@/components/interactive/generalist-release-timeline';
 
-A generalist robot policy refers to one learned model trained to perform a variety of tasks, often across multiple robot embodiments <Cite id="tri-lbm-2025" />. Efforts toward generalist robot policies include the [VLA line](/manipulation/vla-models/) and [Physical Intelligence's π models](/manipulation/pi-line/) <Cite id="pi05-2025" /> <Cite id="pi06-model-card-2025" /> <Cite id="pi07-2026" />, while the other main efforts come from Google DeepMind, NVIDIA, Figure, AgiBot, Skild AI and Generalist AI.
+A generalist policy learns to control a robot across tasks. Some policies also work on more than one robot <Cite id="tri-lbm-2025" />. Alongside the [vision-language-action policies](/manipulation/vla-models/) and [Physical Intelligence’s π models](/manipulation/pi-line/), Google DeepMind, NVIDIA, Figure, AgiBot, Skild and Generalist have published results on their own machines <Cite id="pi05-2025" /> <Cite id="pi06-model-card-2025" /> <Cite id="pi07-2026" />.
 
 <Image id="gemini-robotics-apollo-franka-2025" />
 
@@ -154,9 +154,7 @@ How many demonstrations would a weight update need to reach that score? Skild fi
 
 ## Blind trials and shared benchmarks check the vendors
 
-RoboArena paired two policies at the same starting scene and hid their identities from the scorer. Seven universities ran 612 such comparisons <Cite id="roboarena-2025" />. TRI conducts blind and randomized evaluations with statistical confidence for its Large Behavior Models <Cite id="tri-lbm-2025" />.
-
-<Image id="roboarena-evaluation-2025" />
+A person can prefer a policy’s grasp even when both robots finished the task. In RoboArena session 674, the evaluator preferred the policy that moved a computer mouse on its first try. The other dropped it and picked it up again <Cite id="roboarena-2025" />. [Evaluator’s notes, table 3](https://arxiv.org/html/2506.18123v2#A4.T3) · [Compare a pair where both runs failed](/data-hardware/evaluation-crisis/#can-a-robot-win-without-finishing-the-task)
 
 Apple tested a different question in simulation. Using its AMP1 control interface, Gemini 4 Argon achieved 85.6% zero-shot on RoboLab-120. BiMind v0.5, the highest-scoring VLA entry in that test, achieved 49.2% <Cite id="apple-amp1-2026" />.
 

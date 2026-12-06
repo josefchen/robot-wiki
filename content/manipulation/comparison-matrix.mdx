@@ -79,9 +79,7 @@ Can your robot run a published policy? RT-1 sends one command at a time, while �
 
 Try **Downloadable only**. Google supplies three RT-1 checkpoints trained on different combinations of tasks and robots <Cite id="rt1-checkpoints-2022" />. LeRobot’s ACT download moves a cube between two arms in simulation <Cite id="lerobot-act-cube-checkpoint-2024" />. The linked Diffusion Policy run pushes a T-shaped block using simulated positions <Cite id="diffusion-policy-pusht-checkpoint-2023" />. For a robot with only a camera, look for a checkpoint trained on images.
 
-<Image id="roboarena-evaluation-2025" />
-
-Evaluations should be conducted under one protocol (same cameras, horizon, resets) and include a behavior-cloning policy as a baseline. TRI's study of Large Behavior Models used blind, randomized trials <Cite id="tri-lbm-2025" />. RoboArena aggregated results from more than 600 double-blind, pairwise evaluation episodes and demonstrated improved accuracy in ranking seven generalist policies over a centralized evaluation <Cite id="roboarena-2025" />.
+Once you have two policies that can run on your robot, give them the same camera views, time limit and starting pose. Include a policy trained to copy demonstrations as a baseline. TRI randomized the order and kept policy names hidden during its tests <Cite id="tri-lbm-2025" />. In RoboArena even two failed attempts can earn different votes <Cite id="roboarena-2025" />. [Read the two scores beside the vote](/data-hardware/evaluation-crisis/#can-a-robot-win-without-finishing-the-task)
 
 One training comparison used the same SO-101 pick-and-place task at five demonstration counts. With its action expert fine-tuned, π0.5 succeeded in 16 of 40 trials after 12 demonstrations, whereas ACT could only complete one. With 100 demonstrations, ACT completed 37 of 40 and π0.5 completed 30. The trials leave the size of that later advantage uncertain <Cite id="so101-demo-scaling-2026" />.
 

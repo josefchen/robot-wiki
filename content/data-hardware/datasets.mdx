@@ -88,8 +88,6 @@ import { DatasetRunsHours } from '@/components/interactive/dataset-runs-hours';
 
 A robot tries to pick up a ring while three cameras watch. That gives you three videos of one attempt. A *trajectory* records what the robot sensed and did from start to finish. A useful dataset tells you which recordings belong together and whether the robot finished the task <Cite id="armnetbench-v01-2026" />.
 
-<Image id="open-x-embodiment-overview-2023" />
-
 <span id="count-datasets-in-hours-not-episodes" />
 ## How many times did the robot try?
 
@@ -104,6 +102,8 @@ ArmnetBench stores each attempt once per camera. Its single-arm files have 7,497
 ## Open X-Embodiment pools many labs in one format
 
 In 2023, Open X-Embodiment pooled 60 datasets from 34 labs. The teams used a common episode format, RLDS <Cite id="rlds-2021" />. Together they recorded over one million real robot trajectories covering 527 skills on 22 kinds of robot <Cite id="open-x-embodiment-2023" />.
+
+<Image id="open-x-embodiment-overview-2023" />
 
 Pooling data helped in four of the five small-data settings used to test RT-1-X. In a separate test, a Google robot attempted skills that appeared only in another arm’s training data. RT-2-X succeeded 75.8% of the time, compared with 27.3% for RT-2 <Cite id="open-x-embodiment-2023" />.
 

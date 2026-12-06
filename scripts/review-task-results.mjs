@@ -19,6 +19,79 @@ function pairedOutcomes(model, successRate, splitRate, attempts, pairs) {
   return { model, successRate, splitRate, successes, both, one, neither };
 }
 
+export async function checkArenaVotes(lesson, market, read) {
+  const url = 'https://arxiv.org/html/2612.02846v1#S5.T3';
+  const dom = new JSDOM(await read(url));
+  try {
+    const doc = dom.window.document;
+    const agreement = doc.getElementById('S4.T1')?.querySelector('table');
+    const leaderboard = doc.getElementById('S5.T3');
+    const rows = [...(agreement?.rows ?? [])];
+    const all = rows.findIndex(row => row.cells.length === 1 && row.textContent.includes('All '));
+    const group = rows[all]?.textContent.match(/All ([\d,]+) sessions, ([\d,]+) with a human winner/);
+    const model = rows.slice(all + 1).find(row => row.cells[0]?.textContent.trim() === 'Qwen3.7 Flash' &&
+      row.cells[1]?.textContent.trim() === 'ext.+wrist');
+    const population = leaderboard?.querySelector('figcaption')?.textContent
+      .match(/from ([\d,]+) decisive human votes.*?on all ([\d,]+) sessions/s);
+    if (!group || !population || !model) throw new Error('Missing full-sample agreement or leaderboard counts.');
+    const agreementRate = parseFloat(model.cells[3].textContent);
+    const sessionCost = Number(model.cells[6].textContent);
+    const ranks = [...leaderboard.querySelector('table').rows].slice(1).map(row => ({
+      policy: row.cells[1].textContent.trim(), human: Number(row.cells[0].textContent), judge: Number(row.cells[2].textContent),
+    })).sort((a, b) => a.human - b.human);
+    const count = ranks.length;
+    if (ranks.some((row, i) => row.human !== i + 1) ||
+        ranks.map(row => row.judge).sort((a, b) => a - b).some((rank, i) => rank !== i + 1)) {
+      throw new Error('The two policy rankings must each contain all ranks exactly once.');
+    }
+    const reversals = ranks.reduce((sum, row, i) =>
+      sum + ranks.slice(i + 1).filter(other => other.judge < row.judge).length, 0);
+    const pairs = count * (count - 1) / 2;
+    const diffusion = ranks.find(row => row.policy === 'paligemma_diffusion');
+    return { url, unit: 'agreement per decisive session, judging cost per pair of recordings, and reversed policy rankings',
+      allSessions: group[1], humanWinners: group[2], rankingVotes: population[1], rankingSessions: population[2],
+      agreementRate, sessionCost, ranks, pairs, reversals,
+      matches: lesson.includes(agreementRate + '% of the ' + group[2] + ' sessions') &&
+        lesson.includes(population[1] + ' decisive human votes') &&
+        lesson.includes('all ' + population[2] + ' sessions') &&
+        lesson.includes('reversed ' + reversals + ' of the ' + pairs + ' policy pairs') &&
+        diffusion?.human === 6 && diffusion.judge === 2 &&
+        lesson.includes('PaliGemma Diffusion sixth and the model votes put it second') &&
+        market.includes('$' + sessionCost + ' for two Qwen3.7 Flash calls') && lesson.includes(url) };
+  } finally {
+    dom.window.close();
+  }
+}
+
+export async function checkCanReplays(article, read) {
+  const url = 'https://www.real2sim.bot/';
+  const [data, method] = await Promise.all([read(url + 'benchmark-data.js'), read(url)]);
+  // The publisher embeds the run records as JSON literals in its browser data file.
+  const published = name => {
+    const prefix = 'const ' + name + ' = ';
+    const line = data.split('\n').find(s => s.startsWith(prefix));
+    if (!line) throw new Error('Missing Real2Sim run records in ' + name);
+    return JSON.parse(line.slice(prefix.length).replace(/;$/, ''));
+  };
+  const example = published('ONE_TASK');
+  const replays = Object.fromEntries(example.runs.map(run => [run.h, run]));
+  const policies = published('SUMMARY').filter(row => row.m === example.model);
+  return { url, unit: 'recorded-action replay and fixed-policy success in two reconstructions of PANDA-01',
+    raw: replays.minimal?.replay, studio: replays.rss?.replay,
+    policyRuns: policies.map(row => ({ harness: row.h, ...row.axes.closed_loop })),
+    matches: example.task === 'PANDA-01' && example.model === 'opus55' &&
+      replays.minimal?.replay === 'Fail' && replays.minimal.verdict.includes('ended on the counter') &&
+      replays.rss?.replay === 'Pass' && replays.rss.verdict.includes('ended in the bowl') &&
+      ['minimal', 'rss'].every(harness => {
+        const score = policies.find(row => row.h === harness)?.axes.closed_loop;
+        return score?.k === 0 && score.n === 10 &&
+          article.includes(url + 'runs.html?task=PANDA-01&model=opus55&harness=' + harness);
+      }) &&
+      method.includes('no recorded known-good-scene control') &&
+      article.includes('left the can on the counter') && article.includes('put the can in the bowl') &&
+      article.includes('it finished neither run') && article.includes('in a scene already known to work') };
+}
+
 export async function checkTeachingInterfaces(body, read) {
   const url = 'https://arxiv.org/html/2612.02385v1#S4.p10.1';
   const dom = new JSDOM(await read(url));
