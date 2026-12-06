@@ -2,7 +2,7 @@
 
 import { OrbitControls } from '@react-three/drei';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   Box3,
   MeshStandardMaterial,
@@ -215,9 +215,10 @@ function Rig({
     onDrawn();
   });
 
+  // Install both input handlers before the first fitted frame enables the viewer.
   // Focus decides zoom and touch: the canvas takes focus from the keyboard,
   // a click or a tap; the page keeps scrolling over it until then.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!controls) return;
     const state = getState();
     const orbit = state.controls as unknown as OrbitControlsImpl;
@@ -259,7 +260,7 @@ function Rig({
   }, [controls, getState]);
 
   // Keyboard: the arrow keys turn the view, + and - zoom, as on the playground.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!controls) return;
     const canvas = gl.domElement;
     const TURN: Record<string, [number, number]> = {

@@ -78,6 +78,7 @@ export const ROUTE_SOURCES: Readonly<Record<string, readonly string[]>> = {
   '/companies/unitree/': [
     'app/companies/[slug]/page.tsx',
     'components/company-profile',
+    'components/model-viewer',
     'lib/company-profile.ts',
     'lib/company-profile-page.ts',
     'data/company-profiles/unitree.ts',
