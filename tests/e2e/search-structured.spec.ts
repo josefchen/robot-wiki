@@ -456,6 +456,55 @@ test('paper search distinguishes unavailable, uncited and ordinary queries', asy
   expect(requests).toBe(2);
 });
 
+test('a full paper title opens the citing chapters and preserves an unquoted subject search', async ({ page }) => {
+  const title = 'Action Chunking and Exploratory Data Collection Yield Exponential Improvements in Behavior Cloning for Continuous Control';
+  await page.goto(`${BASE}/search/?q=${encodeURIComponent(title.toLowerCase())}`);
+  const citing = page.getByRole('region', { name: 'Citing articles' });
+  const original = page.getByRole('link', { name: 'Read on arXiv, ' + title });
+  await expect(original).toHaveText('Read on arXiv');
+  await expect(original).toHaveAttribute('href', 'https://arxiv.org/abs/2507.09061');
+  const chapters = citing.locator('a[data-search-result]');
+  await expect(chapters).toHaveCount(2);
+  const input = page.getByRole('searchbox', { name: 'Search the wiki' });
+  await input.press('ArrowDown');
+  await expect(chapters.first()).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/manipulation\/action-chunking\/#ref-zhang-chunking-exploration-2025$/);
+  await expect(page.locator(':target a[href*="2507.09061"]').first()).toBeVisible();
+
+  await page.goto(`${BASE}/search/?q=world%20models`);
+  await expect(page.getByRole('region', { name: 'Wiki pages', exact: true }).getByRole('link').first()).toBeVisible();
+  await input.fill('"world models"');
+  await expect(page.getByRole('status')).toContainText('arXiv:1803.10122');
+});
+
+test('a known paper title can answer while the ordinary directory is still loading', async ({ page }) => {
+  let release!: () => void;
+  const waiting = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/search-index.json', async route => {
+    await waiting;
+    await route.continue();
+  });
+  try {
+    await page.goto(`${BASE}/search/?q=real-time%20execution%20of%20action%20chunking%20flow%20policies`, { waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('status')).toContainText('arXiv:2506.07339');
+  } finally {
+    release();
+  }
+});
+
+test('ordinary results remain available when the paper catalogue needs a retry', async ({ page }) => {
+  let attempts = 0;
+  await page.route('**/paper-citations.json', route => ++attempts === 1
+    ? route.fulfill({ json: { temporary: 'unavailable' } }) : route.continue());
+  await page.goto(`${BASE}/search/?q=real-time%20execution%20of%20action%20chunking%20flow%20policies`);
+  await expect(page.getByRole('region', { name: 'Wiki pages', exact: true }).getByRole('link').first()).toBeVisible();
+  await expect(page.getByRole('note').filter({ hasText: 'Paper titles could not be checked' })).toBeVisible();
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await expect(page.getByRole('status')).toContainText('arXiv:2506.07339');
+  expect(attempts).toBe(2);
+});
+
 test('a paper linked only from a company profile has no technical chapter matches', async ({ page }) => {
   await page.goto(`${BASE}/search/?q=arxiv%3A2509.14139`);
   await expect(page.getByRole('status')).toHaveText('No technical chapters cite arXiv:2509.14139');

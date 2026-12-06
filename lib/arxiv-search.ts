@@ -20,19 +20,57 @@ export type PaperCitations = {
 
 let index: Promise<PaperCitations> | undefined;
 
+function readCatalogue(value: unknown): PaperCitations {
+  const record = (entry: unknown): entry is Record<string, unknown> =>
+    typeof entry === 'object' && entry !== null && !Array.isArray(entry);
+  if (record(value) && record(value.articles) && record(value.papers)) {
+    const articles = value.articles;
+    const validArticles = Object.values(articles).every(article =>
+      record(article) && typeof article.title === 'string' && typeof article.summary === 'string');
+    const validPapers = Object.values(value.papers).every(paper =>
+      record(paper) && typeof paper.title === 'string' && Array.isArray(paper.citations)
+      && paper.citations.every(citation => record(citation) && typeof citation.article === 'string'
+        && Object.hasOwn(articles, citation.article) && typeof citation.ref === 'string'
+        && (citation.version === undefined || typeof citation.version === 'string')));
+    if (validArticles && validPapers) return value as PaperCitations;
+  }
+  throw new Error('The paper citation catalogue is incomplete');
+}
+
+function titleWords(value: string): string[] {
+  return value.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+}
+
+/** Short titles can also name a subject, for example "World Models".
+ * Quotation marks let the reader ask for that paper explicitly. */
+export function isPaperTitleQuery(query: string): boolean {
+  const value = wikiSearchSubject(query);
+  return /^"[^"]+"$|^“[^”]+”$/u.test(value) || titleWords(value).length >= 4;
+}
+
+export function paperIdForTitle(query: string, papers: PaperCitations['papers']): string | undefined {
+  const wanted = titleWords(wikiSearchSubject(query)).join(' ');
+  if (!wanted) return;
+  const matches = Object.entries(papers).filter(([, paper]) => titleWords(paper.title).join(' ') === wanted);
+  // Two different papers can share a title. Only an identifier resolves that ambiguity.
+  return matches.length === 1 ? matches[0][0] : undefined;
+}
+
 /** Share the download across lookups. Release a failed request so readers can retry. */
-export async function findPaperCitations(id: string) {
+export async function findPaperCitations(query: string, by: 'id' | 'title' = 'id') {
   index ??= fetch('/paper-citations.json').then(async (response) => {
     if (!response.ok) throw new Error('Paper citations could not load');
-    return await response.json() as PaperCitations;
+    return readCatalogue(await response.json());
   }).catch((error: unknown) => {
     index = undefined;
     throw error;
   });
 
   const { articles, papers } = await index;
-  const paper = papers[id];
+  const id = by === 'id' ? query : paperIdForTitle(query, papers);
+  const paper = id ? papers[id] : undefined;
   return {
+    id: paper ? id : undefined,
     title: paper?.title,
     hits: (paper?.citations ?? []).map(({ article, ref, version }) => {
       const { title, summary } = articles[article];

@@ -11,7 +11,7 @@ import {
   type ChangeEvent,
   type KeyboardEvent,
 } from 'react';
-import { arxivPaper, findPaperCitations } from '@/lib/arxiv-search';
+import { arxivPaper, findPaperCitations, isPaperTitleQuery } from '@/lib/arxiv-search';
 import { IntentLink } from '@/components/ui/intent-link';
 import {
   createPagefindClient,
@@ -35,7 +35,10 @@ type SearchStatus = 'idle' | 'searching' | 'done' | 'unavailable';
 type SearchOutcome = {
   query: string;
   hits: SearchHit[];
+  paperId?: string;
   paperTitle?: string;
+  paperTitlesFailed: boolean;
+  checkingTitle?: boolean;
   structured: StructuredHit[];
   proseFailed: boolean;
   structuredFailed: boolean;
@@ -115,7 +118,8 @@ export function SearchInterface({
 
   const trimmed = query.trim();
   const paper = arxivPaper(trimmed);
-  const paperId = paper?.id;
+  const explicitPaperId = paper?.id;
+  const paperId = explicitPaperId ?? (result?.query === trimmed ? result.paperId : undefined);
   const PageResultLink = paperId ? 'a' : IntentLink;
   const [attempt, setAttempt] = useState(0);
 
@@ -127,7 +131,8 @@ export function SearchInterface({
   let status: SearchStatus;
   if (!trimmed) status = 'idle';
   else if (result?.query !== trimmed) status = 'searching';
-  else if (result.proseFailed && (paperId || result.structuredFailed)) {
+  else if ((result.proseFailed && (paperId || result.structuredFailed))
+    || (result.paperTitlesFailed && !result.hits.length && !result.structured.length)) {
     status = 'unavailable';
   } else status = 'done';
 
@@ -177,50 +182,65 @@ export function SearchInterface({
       router.replace(`/search/?q=${encodeURIComponent(trimmed)}`, {
         scroll: false,
       });
-      void (async () => {
-        let found: SearchHit[] = [];
-        let paperTitle: string | undefined;
-        let structured: StructuredHit[] = [];
-        let proseLoadFailed = false;
-        let structuredLoadFailed = false;
-        await Promise.all([
-          (async () => {
-            try {
-              if (paperId) {
-                const lookup = await findPaperCitations(paperId);
-                found = lookup.hits;
-                paperTitle = lookup.title;
-                return;
-              }
-              clientRef.current ??= await loadClient();
-              found = await clientRef.current.search(trimmed);
-            } catch {
-              proseLoadFailed = true;
-            }
-          })(),
-          (async () => {
-            try {
-              if (paperId) return;
-              structuredRef.current ??= await loadStructured();
-              structured = await structuredRef.current.search(trimmed);
-            } catch {
-              structuredLoadFailed = true;
-            }
-          })(),
-        ]);
-        if (!seq.isCurrent(token)) return;
-        setResult({
-          query: trimmed,
-          hits: proseLoadFailed ? [] : found,
-          paperTitle,
-          structured: structuredLoadFailed ? [] : structured,
-          proseFailed: proseLoadFailed,
-          structuredFailed: structuredLoadFailed,
+      const initial: SearchOutcome = {
+        query: trimmed, hits: [], structured: [], proseFailed: false,
+        structuredFailed: false, paperTitlesFailed: false,
+      };
+      const publish = (outcome: SearchOutcome) => {
+        if (seq.isCurrent(token)) setResult(outcome);
+      };
+      if (explicitPaperId) {
+        void findPaperCitations(explicitPaperId).then(
+          match => publish({ ...initial, hits: match.hits, paperTitle: match.title }),
+          () => publish({ ...initial, proseFailed: true }),
+        );
+        return;
+      }
+
+      let ordinary: SearchOutcome | undefined;
+      let checkingTitle = isPaperTitleQuery(trimmed);
+      let exactTitle = false;
+      let paperTitlesFailed = false;
+      // The first usable surface can answer while the other indexes load.
+      // An ordinary response can never overwrite a confirmed paper.
+      const showOrdinary = () => {
+        if (!ordinary || exactTitle) return;
+        if (checkingTitle && !ordinary.hits.length && !ordinary.structured.length) return;
+        publish({ ...ordinary, paperTitlesFailed, checkingTitle });
+      };
+
+      if (checkingTitle) {
+        void findPaperCitations(trimmed, 'title').then(match => {
+          checkingTitle = false;
+          if (match.id) {
+            exactTitle = true;
+            publish({ ...initial, paperId: match.id, paperTitle: match.title, hits: match.hits });
+          } else {
+            showOrdinary();
+          }
+        }, () => {
+          checkingTitle = false;
+          paperTitlesFailed = true;
+          showOrdinary();
         });
-      })();
+      }
+
+      void Promise.all([
+        (async () => {
+          clientRef.current ??= await loadClient();
+          return clientRef.current.search(trimmed);
+        })().then(hits => ({ hits, proseFailed: false }), () => ({ hits: [], proseFailed: true })),
+        (async () => {
+          structuredRef.current ??= await loadStructured();
+          return structuredRef.current.search(trimmed);
+        })().then(structured => ({ structured, structuredFailed: false }), () => ({ structured: [], structuredFailed: true })),
+      ]).then(([prose, directory]) => {
+        ordinary = { ...initial, ...prose, ...directory };
+        showOrdinary();
+      });
     }, debounceMs);
     return () => clearTimeout(timer);
-  }, [trimmed, paperId, attempt, debounceMs, loadClient, loadStructured, router]);
+  }, [trimmed, explicitPaperId, attempt, debounceMs, loadClient, loadStructured, router]);
 
   function resetToIdle() {
     sequencerRef.current.invalidate();
@@ -274,6 +294,8 @@ export function SearchInterface({
     }
   }
 
+  const retry = () => { setResult(null); setAttempt(previous => previous + 1); };
+
   let statusText = '';
   if (status === 'searching') {
     statusText = `Searching for "${trimmed}"`;
@@ -306,6 +328,7 @@ export function SearchInterface({
     } else {
       statusText = filtered ?? `No wiki pages, companies, methods or datasets found for "${trimmed}"`;
     }
+    if (result?.checkingTitle) statusText += ' Checking paper titles.';
   } else if (status === 'unavailable') {
     statusText = 'Search is unavailable.';
   }
@@ -380,11 +403,18 @@ export function SearchInterface({
         {statusText}
       </p>
 
+      {settled && result?.paperTitlesFailed ? (
+        <p className="mt-2 text-sm text-text-dim" role="note">
+          Paper titles could not be checked.{' '}
+          <button type="button" className="ink-link cursor-pointer" onClick={retry}>Try again</button>
+        </p>
+      ) : null}
+
       {status === 'idle' ? (
         <div className="mt-8 border-t border-border pt-6">
           {/* The page lead already says what is searched; idle shows only examples. */}
           <p data-search-idle-hint className="font-mono text-xs text-text-dim">
-            Try: temporal ensembling, ALOHA, or an arXiv ID
+            Try: temporal ensembling, ALOHA, a paper title in quotes, or an arXiv ID
           </p>
         </div>
       ) : null}
@@ -396,12 +426,13 @@ export function SearchInterface({
           data-search-unavailable
         >
           <p className="max-w-[65ch] border-l border-err pl-3 text-sm leading-relaxed text-err">
-            Search could not load.{' '}
+            {result?.paperTitlesFailed && !result.proseFailed && !result.structuredFailed
+              ? 'Paper titles could not be checked.' : 'Search could not load.'}{' '}
             <button
               type="button"
               className="ink-link cursor-pointer"
               data-brand-control-id="control:secondary-action"
-              onClick={() => { setResult(null); setAttempt((previous) => previous + 1); }}
+              onClick={retry}
             >
               Try again
             </button>{' '}or browse{' '}
@@ -440,6 +471,16 @@ export function SearchInterface({
 
       {(status === 'searching' || status === 'done') && !(paperId && siteEmpty) ? (
         <div ref={resultsRef} className="mt-8 space-y-10">
+          {settled && result?.paperId && result.paperTitle ? (
+            <p className="max-w-prose text-base leading-relaxed text-text">
+              {result.paperTitle}{' '}
+              <a className="ink-link whitespace-nowrap" href={`https://arxiv.org/abs/${result.paperId}`}
+                aria-label={`Read on arXiv, ${result.paperTitle}`}
+                onClick={analyticsEnabled ? () => track('Search source opened') : undefined}>
+                Read on arXiv
+              </a>
+            </p>
+          ) : null}
           <ResultsGroup
             id="prose"
             heading={paperId ? 'Citing articles' : 'Wiki pages'}
@@ -448,7 +489,7 @@ export function SearchInterface({
             noteIsError={proseFailed}
             loading={status === 'searching' && hits.length === 0}
           >
-            {paperId && settled && result?.paperTitle ? (
+            {explicitPaperId && settled && result?.paperTitle ? (
               <p className="mt-4 max-w-prose text-base leading-relaxed text-text">
                 {result.paperTitle}
                 {paper?.version ? <span className="block text-sm text-text-dim">Showing citations across all versions.</span> : null}
@@ -462,7 +503,10 @@ export function SearchInterface({
                       data-brand-control-id="control:link-focus"
                       href={entry.url}
                       data-search-result
-                      onClick={analyticsEnabled ? () => track('Search result opened') : undefined}
+                      onClick={analyticsEnabled ? () => {
+                        track('Search result opened');
+                        if (result?.paperId) track('Paper title result opened');
+                      } : undefined}
                       onKeyDown={(event) => onResultKeyDown(event, index)}
                       className="group block px-1 py-3"
                     >

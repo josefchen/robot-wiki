@@ -1,7 +1,29 @@
 import { describe, expect, it } from 'vitest';
-import { arxivPaper } from '@/lib/arxiv-search';
+import { arxivPaper, isPaperTitleQuery, paperIdForTitle } from '@/lib/arxiv-search';
 import { GET } from '@/app/paper-citations.json/route';
 import type { PaperCitations } from '@/lib/arxiv-search';
+
+describe('cited paper titles', () => {
+  const entry = { title: 'PACE: Phase-Aware Chunk Execution for Robot Policies with Action Chunking', citations: [] };
+  const papers = { '2606.00537': entry };
+
+  it('recognizes a complete pasted title with different punctuation, case or line breaks', () => {
+    const query = '“pace phase–aware chunk execution\nfor robot policies with action chunking”';
+    expect(isPaperTitleQuery(query)).toBe(true);
+    expect(paperIdForTitle(query, papers)).toBe('2606.00537');
+    expect(paperIdForTitle('PACE phase-aware chunk execution', papers)).toBeUndefined();
+    expect(paperIdForTitle(entry.title + ' review', papers)).toBeUndefined();
+  });
+
+  it('keeps a short subject in topic search unless the reader quotes it', () => {
+    expect(isPaperTitleQuery('World Models')).toBe(false);
+    expect(isPaperTitleQuery('"World Models"')).toBe(true);
+  });
+
+  it('leaves a title shared by two different papers unresolved', () => {
+    expect(paperIdForTitle(entry.title, { ...papers, '2606.00001': entry })).toBeUndefined();
+  });
+});
 
 describe('exact paper identifiers', () => {
   it.each([
