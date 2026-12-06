@@ -70,7 +70,7 @@
     },
     "data-hardware/data-market": {
       "published": "2026-11-14T20:33:02Z",
-      "modified": "2026-12-06T02:25:41Z"
+      "modified": "2026-12-06T02:41:31Z"
     },
     "data-hardware/datasets": {
       "published": "2026-08-09T19:01:27Z",
@@ -234,7 +234,7 @@
     },
     "rl-sim2real/reward-design-mpc": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-06T02:25:41Z"
+      "modified": "2026-12-06T02:44:57Z"
     },
     "rl-sim2real/rl-for-robotics": {
       "published": "2026-08-22T21:06:38Z",
@@ -250,7 +250,7 @@
     },
     "rl-sim2real/why-rl-locomotion": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-06T02:25:41Z"
+      "modified": "2026-12-06T02:44:57Z"
     },
     "world-models/evaluation": {
       "published": "2026-09-24T19:27:51Z",

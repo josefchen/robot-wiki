@@ -1,6 +1,6 @@
 ---
-title: "Why RL Won Locomotion but Not Manipulation"
-description: "Sim-trained RL is the default for legged locomotion but not general manipulation, because millimeter-scale, contact-rich manipulation is hard to simulate cheaply."
+title: "Learning to Walk and Grasp in Simulation"
+description: "How foot placement, fingertip contact and resetting a trial affect reinforcement learning on real robots."
 domain: rl-sim2real
 slug: why-rl-locomotion
 order: 2
@@ -50,7 +50,7 @@ import { DemoOrSim } from '@/components/interactive/demo-or-sim';
 
 import { CubeTrials } from '@/components/interactive/cube-trials';
 
-Since 2019, <Term id="reinforcement-learning">reinforcement learning</Term> (RL) in simulation has been the standard way to teach legged robots to walk <Cite id="hwangbo-2019" />, while most robot hands still learn from human demonstrations. The difference is contact: feet on the ground are cheap to simulate, and fingers working an object at millimeter scale are not <Cite id="reality-gap-survey-2026" />.
+A quadruped can practise thousands of footfalls in simulation and use the resulting <Term id="reinforcement-learning">reinforcement learning</Term> (RL) policy on a real floor <Cite id="hwangbo-2019" />. A hand can learn in simulation too. When a peg catches on the rim of a hole, a small error in the simulated contact can change whether the part goes in. That changes which practice trials teach the robot something it can use on hardware <Cite id="reality-gap-survey-2026" />.
 
 <Image id="anymal-x-offshore-stairs-2022" />
 

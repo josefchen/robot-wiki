@@ -332,8 +332,8 @@ const entries: Array<[Domain, string, string, string]> = [
   [
     'rl-sim2real',
     'why-rl-locomotion',
-    'Why RL Won Locomotion but Not Manipulation',
-    'Walking is cheap to simulate; contact-rich manipulation is not.',
+    'Learning to Walk and Grasp in Simulation',
+    'Footfalls, fingertip contact and trial resets.',
   ],
   [
     'rl-sim2real',
@@ -369,7 +369,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'rl-sim2real',
     'reward-design-mpc',
     'Reward Design and the MPC Debate',
-    'Hand-tuned and language-model rewards, and the MPC debate.',
+    'How policies and planners handle slippery ground.',
   ],
   [
     'rl-sim2real',

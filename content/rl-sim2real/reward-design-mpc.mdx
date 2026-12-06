@@ -70,7 +70,7 @@ import { EurekaLoop } from '@/components/interactive/eureka-loop';
 import { MpcVsRl } from '@/components/interactive/mpc-vs-rl';
 import { MpcComparison } from '@/components/mdx/mpc-comparison';
 
-In <Term id="reinforcement-learning">reinforcement learning</Term>, robots learn what they are rewarded for, and thus much of the engineering goes into crafting the reward <Cite id="rudin-2021" />. In model-predictive control (MPC), planning is done online using a model of the physics, with no learning involved <Cite id="mujoco-ilqr-2026" />.
+A walking policy trained with <Term id="reinforcement-learning">reinforcement learning</Term> can earn a reward at every step for matching a requested speed <Cite id="rudin-2021" />. A model-predictive controller (MPC) compares possible moves, acts, then plans again from new measurements. It can predict motion using equations or a model learned from recordings <Cite id="mujoco-ilqr-2026" /> <Cite id="deep-visual-foresight-2016" />.
 
 <Image id="mini-cheetah-spin-rapid-locomotion-2022" />
 
