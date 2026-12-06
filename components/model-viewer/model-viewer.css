@@ -54,7 +54,6 @@
 }
 .mv-summary {
   margin: 0;
-  font-family: var(--font-mono);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
@@ -76,7 +75,7 @@
   justify-content: center;
   min-height: 34px;
   padding: 6px 14px;
-  border: 1px solid var(--ink);
+  border: 0;
   border-radius: 0;
   background: var(--ink);
   color: var(--paper);
@@ -116,11 +115,14 @@
   color: var(--muted);
   pointer-events: none;
 }
+.mv-hint-keys,
 .mv-hint-touch { display: none; }
 @media (hover: none) {
   .mv-hint-touch { display: inline; }
   .mv-hint-mouse { display: none; }
 }
+.mv-stage:has(canvas:focus-visible) .mv-hint-keys { display: inline; }
+.mv-stage:has(canvas:focus-visible) :is(.mv-hint-mouse, .mv-hint-touch) { display: none; }
 .mv-reset {
   position: absolute;
   right: 0;

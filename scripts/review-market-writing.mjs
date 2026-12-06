@@ -5,6 +5,8 @@ const publishers = [
   ['Yoni Rechtman (99% Derisible)', 'https://99d.substack.com/feed', '/p/'],
   ['Sam Lessin', 'https://wlessin.com/sitemap.xml', '/newsletters/'],
   ['Core Matter', 'https://read.corematter.com/feed', '/p/'],
+  ['Field Motion', 'https://www.fieldmotion.ai/sitemap-blog.xml', '/blog/'],
+  ['Perceptron', 'https://www.perceptron.inc/sitemap.xml', '/blog/'],
   ['Essence Venture Capital', 'https://essencevc.beehiiv.com/sitemap.xml', '/p/'],
   ['Stellaris Venture Partners', 'https://www.stellarisvp.com/sitemap.xml', '/blog/'],
   ['Kinetic Blocks', 'https://www.kineticblocks.com/newsletter', '/newsletter/', 'html'],

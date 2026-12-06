@@ -24,6 +24,7 @@ citations:
   - twinscaler-2026
   - robosimready-2026
   - forcetwin-2026
+  - touchtwin-2026
   - industreal-2023
   - rebarsim-2026
   - softbody-splat-eval-2025
@@ -116,6 +117,12 @@ Stack two cubes in a simulator. The bottom cube pushes up on the top one. The to
 Isaac Lab lets the cubes settle for 500 steps in each of 12 simulated environments, then checks all four pairings. An older PhysX sensor filter could return zeros when asked to monitor several nested bodies. The 5 December fix gives each matched body a column. It also rejects a filter that selects only the container holding the bodies <Cite id="isaac-lab-contact-filters-2026" />.
 
 The test measures the push perpendicular to each contact surface. The top cube touches only the bottom cube, so that pair’s reading equals the top cube’s total contact push. The bottom cube also touches the floor. A filter that lists only the two cubes leaves the floor’s push out. To compare the simulated cube-to-cube reading with hardware, put a force sensor between the physical blocks. [Two-cube test and force checks](https://github.com/isaac-sim/IsaacLab/blob/061fa8bd3be5c2a51e76158bd9c8fcfec62dc47d/source/isaaclab_ov/test/sensors/test_contact_sensor.py#L413-L481)
+
+### Can video tell how hard a hand squeezes?
+
+A person lifts a mug. The fingers can stay in the same place while the grip tightens. TouchTwin rebuilt human grasps in MuJoCo using video and a pressure-sensing glove. The researchers trained two contact detectors on simulated replays, then tested them on recordings held out from training. The glove readings marked the frames when the fingers touched the object. The detector trained on video-based replays missed **32.2% of frames with real contact**. With glove readings guiding the training replays, it missed **13.1%** <Cite id="touchtwin-2026" />. [Contact detection on human recordings, table 2](https://arxiv.org/html/2611.17619v1#S3.T2)
+
+The team also tested how hard a simulated hand would squeeze. A policy trained to copy finger positions applied 0.31 times the recorded force. Training on video-based replays gave 1.55 times the force. Adding glove readings to the replays brought it to 0.99 times. That last policy succeeded in 35 of 36 simulated tests with changes to the grasp, motion or object. A trial on a physical hand would test whether it can reproduce that grip. [Grip force and simulated trials, table 3](https://arxiv.org/html/2611.17619v1#S3.T3)
 
 ### Who supplied the robot’s position?
 

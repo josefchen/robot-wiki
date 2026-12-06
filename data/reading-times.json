@@ -104,8 +104,8 @@
     "minutes": 7
   },
   "rl-sim2real/testing-a-digital-twin": {
-    "words": 2882,
-    "minutes": 14
+    "words": 3064,
+    "minutes": 15
   },
   "rl-sim2real/choosing-robot-training-data": {
     "words": 1948,
@@ -148,7 +148,7 @@
     "minutes": 12
   },
   "data-hardware/datasets": {
-    "words": 2039,
+    "words": 2045,
     "minutes": 10
   },
   "data-hardware/hardware-taxonomy": {
@@ -172,8 +172,8 @@
     "minutes": 6
   },
   "data-hardware/data-market": {
-    "words": 3628,
-    "minutes": 18
+    "words": 3759,
+    "minutes": 19
   },
   "data-hardware/research-arms-compared": {
     "words": 1093,
@@ -260,7 +260,7 @@
     "minutes": 7
   },
   "frontier/safety-and-assurance": {
-    "words": 2158,
+    "words": 2171,
     "minutes": 11
   },
   "frontier/zero-shot-and-one-shot": {

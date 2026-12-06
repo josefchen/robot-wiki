@@ -111,7 +111,7 @@ export function modelHeading(model: Model3d): string {
 
 /** The figure's caption: what is drawn and whose choice the surface is. */
 export function modelCaption(model: Model3d): string {
-  return `Assembled in the browser from the shipped URDF and its ${grouped(model.meshCount)} meshes, in one neutral grey that the site chose.`;
+  return `Turn the view to inspect the ${model.product}. Its joints stay in their starting pose. The wiki renders all ${grouped(model.meshCount)} meshes in grey.`;
 }
 
 /** The canvas's text alternative. */

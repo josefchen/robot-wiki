@@ -7,6 +7,11 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'touchtwin-2026', title: 'TouchTwin: Scaling Human Touch Data via Real-to-Sim-to-Real',
+    authors: ['Huiwen Han', 'Nuo Chen', 'Ziyao Zeng', 'Dayou Li', 'Hao Wang', 'Amir Hossein Rahmati', 'Xiaoning Qian', 'Bangya Liu', 'Zhiwen Fan'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2611.17619', url: 'https://arxiv.org/abs/2611.17619', type: 'paper',
+  },
+  {
     id: 'dexscale-liu-2025', title: 'DexScale: Automating Data Scaling for Sim2Real Generalizable Robot Control',
     authors: ['Guiliang Liu', 'Yueci Deng', 'Runyi Zhao', 'Huayi Zhou', 'Jian Chen', 'Jietao Chen', 'Ruiyan Xu', 'Yunxin Tai', 'Kui Jia'],
     year: 2025, venue: 'Proceedings of the 42nd International Conference on Machine Learning', url: 'https://proceedings.mlr.press/v267/liu25k.html', type: 'paper',

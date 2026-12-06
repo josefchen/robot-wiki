@@ -173,8 +173,8 @@ export function SafetyRulesTimeline({ className }: { className?: string }) {
       method={
         <>
           <div>
-            Each date comes from the rule&apos;s own record: ISO&apos;s catalog, the A3 store, the Official
-            Journal and the Commission&apos;s AI Act page. For the AI Act&apos;s product route, the AI must be a
+            The US point marks publication of all three parts on 29 October 2025. ANSI had approved
+            Part 3, on using industrial robot cells, on 7 October. For the AI Act&apos;s product route, the AI must be a
             safety component or a product under Annex I, and the product must require a third-party assessment
             concerning health or safety.
           </div>

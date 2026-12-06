@@ -77,6 +77,9 @@ describe('/robots-in-3d/', () => {
     expect(passage?.querySelector('a')?.hostname).toBe('www.universal-robots.com');
     expect(text(selection ?? null)).toContain('female connector model for UR3e serial number 20245300905 or higher');
     expect(selection?.querySelector('a')?.pathname).toContain('change-to-m8-female-connector');
+    const terms = selection?.nextElementSibling;
+    expect(text(terms ?? null)).toContain('physical model for commercial purposes');
+    expect(terms?.querySelector('a')?.pathname).toContain('terms_and_conditions_for_use_of_graphical_documentation');
   });
 
   it('closes with the register below every model block: its heading, its lead, then the four tables', () => {

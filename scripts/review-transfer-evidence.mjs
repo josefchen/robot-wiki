@@ -3,6 +3,35 @@ import { JSDOM } from 'jsdom';
 import { DEVELOPMENTS } from '../data/now.ts';
 import { paperRows } from './review-action-evidence.mjs';
 
+export async function checkTouchTwin(body, read) {
+  const url = 'https://arxiv.org/html/2611.17619v1';
+  const html = await read(url);
+  // This version places each caption in a separate figure after its table.
+  const [contact, policy] = await Promise.all(['S3.p4.1', 'S3.p6.1'].map(id =>
+    paperRows(() => html, url + '#' + id)));
+  if (contact[0]?.[2] !== 'missed' || contact[1]?.[2] !== 'contact↓' ||
+      policy[0]?.slice(2).join('|') !== 'grip vs.|simulated' || policy[1]?.slice(2).join('|') !== 'recording|test↑') {
+    throw new Error('TouchTwin contact denominator or simulated policy columns changed');
+  }
+  const touched = 'touch-grounded replays (ours)';
+  const vision = 'vision-based replays';
+  const column = (rows, label, i) => {
+    const value = rows.find(row => row[0] === label)?.[i];
+    if (!value) throw new Error('Missing TouchTwin condition ' + label);
+    return value;
+  };
+  const missed = [vision, touched].map(label => column(contact, label, 2));
+  const grip = ['observed finger pose', vision, touched].map(label => column(policy, label, 2));
+  const trials = column(policy, touched, 3);
+  const passage = body.split('### Can video tell how hard a hand squeezes?')[1]?.split('\n###')[0] ?? '';
+  return { url, unit: 'missed human contact frames, simulated grip relative to the recording, and successful simulated tests',
+    missed, grip, trials, matches: passage.includes(url + '#S3.T2') && passage.includes(url + '#S3.T3') &&
+      passage.includes(missed[0] + ' of frames with real contact') && passage.includes('it missed **' + missed[1]) &&
+      passage.includes('copy finger positions applied ' + grip[0]) && passage.includes('video-based replays gave ' + grip[1]) &&
+      passage.includes('glove readings to the replays brought it to ' + grip[2]) &&
+      passage.includes(trials.replace('/', ' of ') + ' simulated tests') };
+}
+
 export async function checkMoonlakeSorts(body, read) {
   const url = 'https://www.moonlakeai.com/case-studies/bottle-sorting';
   const paragraphs = Array.from(JSDOM.fragment(await read(url)).querySelectorAll('p'), p => p.textContent.replace(/\s+/g, ' '));

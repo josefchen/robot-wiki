@@ -54,6 +54,9 @@ citations:
   - ecb-reference-rates-2026-11-13
   - roboticscenter-marketplace
   - latimes-encord-2026
+  - build-egocentric-shop-2026
+  - perceptron-egocentric-prices-2026
+  - egohome-release-2026
   - exylos-pricing-2026
   - unidata-datarade-egocentric
   - robopilots-providers-2026
@@ -140,7 +143,13 @@ Robotics Center lists 26 datasets in five categories. Its standard orders start 
 
 The unit changes across sellers. RoboPilots lists operator time from \$12 an hour <Cite id="robopilots-providers-2026" />. EXYLOS quotes each project per *accepted* hour. The buyer and seller agree on tasks, sensors and quality checks before collection <Cite id="exylos-pricing-2026" />.
 
-Unidata describes 4,050 hours of household video and lists a one-off license from \$30,000. The listing gives no hour count for the starting offer, so ask which recordings the license covers <Cite id="unidata-datarade-egocentric" />. The *Los Angeles Times* reported that Encord charged up to \$1,000 an hour without identifying the recording type <Cite id="latimes-encord-2026" />.
+Unidata describes 4,050 hours of household video and lists a one-off license from \$30,000. The listing gives no hour count for the starting offer, so ask which recordings the license covers <Cite id="unidata-datarade-egocentric" />.
+
+### What does an hour of labelled video buy?
+
+At its one-million-hour tier, Build AI lists stereo video at \$4 per hour. For the same footage it lists head pose at \$1.75, 3D hand pose at \$4 and dense captions at \$4 extra. Together they bring the price to **\$13.75 per video hour**. These are asking prices for that order size <Cite id="build-egocentric-shop-2026" />. [Build AI’s original price announcement](https://x.com/buildpbc/status/2123898382913802513)
+
+A lab that already has footage can pay for labels alone. Perceptron lists \$9 per video hour for a timeline of subtasks <Cite id="perceptron-egocentric-prices-2026" />. In its EgoHome benchmark, a person places a teal plate on a shelf in the first 1.74 seconds of one clip. Compare that reference time with the endpoint a labeller predicts. The release lets commercial labs evaluate models and publish scores. It excludes commercial model training <Cite id="egohome-release-2026" />. [Watch the plate placement](https://huggingface.co/datasets/PerceptronAI/EgoHome/blob/ed3c0e2927c531829bdce8dea99aca28bd78bd0d/data/test/10c6450b22fd_004.mp4)
 
 ## Selling robot data
 
@@ -220,7 +229,7 @@ Stellaris Venture Partners used a different calculation in April. It assumed lab
 
 On 4 December, microagi’s Animesh Garg named three kinds of evidence he wants. Force readings capture contact, a completion check records whether a task finished, and factory test results can connect a small motion error to a faulty part <Cite id="garg-factory-data-2026" />.
 
-Suppose a robot tightens a cap. Video shows the rotation. A torque reading can tell you how hard it turned. A later leak test tells you whether the seal held. Keep the three records from the same attempt so you can trace a failed seal back to the motion. [What RoboJev can judge from a video](/data-hardware/robojev-success-detection/)
+Suppose a robot tightens a cap. Video shows the rotation. A torque reading can tell you how hard it turned. A later leak test tells you whether the seal held. Keep the three records from the same attempt so you can trace a failed seal back to the motion. [What adding touch revealed about a grasp](/rl-sim2real/testing-a-digital-twin/#can-video-tell-how-hard-a-hand-squeezes) · [What RoboJev can judge from a video](/data-hardware/robojev-success-detection/)
 
 ### Is a second camera worth buying?
 

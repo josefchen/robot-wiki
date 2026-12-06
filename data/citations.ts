@@ -21398,6 +21398,13 @@ export const CITATIONS: Citation[] = [
     url: 'https://www.agibot.com/article/231/detail/33.html',
     type: 'press',
   },
+  {
+    id: 'ansi-r1506-part3-action-2025',
+    title: 'ANSI Standards Action, Vol. 56, No. 42',
+    authors: ['American National Standards Institute'],
+    year: 2025, venue: 'Standards Action, 17 October, page 21',
+    url: 'https://share.ansi.org/Shared%20Documents/Standards%20Action/2025-PDFs/SAV5642.pdf#page=21', type: 'docs',
+  },
   // a3-r1506-2025-store: added 2026-10-26 (frontier/safety-and-assurance). A3 store
   // page read 2026-10-26 through a browser fetch (HTTP 200; curl gets 403): "Published with all three
   // parts on October 29, 2025. 403 Pages. Parts 1 and 2 of ANSI/A3 R15.06-2025, approved August 21,
@@ -23744,6 +23751,7 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['Amazon Staff', 'Amazon'],
   ['Applied Impact Robotics', 'Applied Impact Robotics'],
   ['Artificial Analysis', 'Artificial Analysis'],
+  ['American National Standards Institute', 'ANSI'],
   ['Association for Advancing Automation', 'A3'],
   ['Astroscale Japan', 'Astroscale'],
   ['AutoStore Holdings Ltd.', 'AutoStore'],

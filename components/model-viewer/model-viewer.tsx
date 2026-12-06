@@ -2,7 +2,8 @@
 
 import dynamic from 'next/dynamic';
 import { useHydrated } from '@/components/ui/use-hydrated';
-import { useCallback, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import type { MouseEvent } from 'react';
 import type { URDFRobot } from 'urdf-loader';
 import { FigureFrame, FigureStage } from '@/components/motion/figure-frame';
 import { SceneErrorBoundary } from '@/components/three/scene-error-boundary';
@@ -79,6 +80,8 @@ export function ModelViewer({ id, product, summary, heading, caption, alt, urdf,
   const reducedMotion = useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, () => false);
   const stageRef = useRef<HTMLDivElement>(null);
   const moveFocus = useRef(false);
+  const keyboardLoad = useRef(false);
+  const resetRef = useRef<HTMLButtonElement>(null);
 
   // Remember who owned focus before React removes the old control. A reader
   // who tabs away while the model loads keeps their place in the page.
@@ -96,12 +99,21 @@ export function ModelViewer({ id, product, summary, heading, caption, alt, urdf,
     }
   }, []);
 
+  // Keyboard activation should put the camera under the reader's control.
+  // A pointer activation leaves wheel and touch scrolling available on the page.
+  useLayoutEffect(() => {
+    if (!drawn || state.kind !== 'loaded' || !resetRef.current) return;
+    const canvas = keyboardLoad.current ? stageRef.current?.querySelector('canvas') : null;
+    focusReplacement(canvas ?? resetRef.current);
+  }, [drawn, state.kind, focusReplacement]);
+
   const onViewerError = useCallback(() => {
     rememberFocus();
     setState({ kind: 'viewer-failed' });
   }, [rememberFocus]);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (event: MouseEvent<HTMLButtonElement>) => {
+    keyboardLoad.current = event.detail === 0;
     moveFocus.current = true;
     if (!isWebGLAvailable()) {
       setState({ kind: 'unavailable' });
@@ -224,11 +236,13 @@ export function ModelViewer({ id, product, summary, heading, caption, alt, urdf,
             {state.kind === 'loaded' ? (
               <>
                 <SceneErrorBoundary fallback={null} onError={onViewerError}>
-                  {/* Hidden, not unmounted: the canvas keeps its size while the fit runs. */}
+                  {/* Keep the drawing surface sized while the still covers its first frame. */}
                   <div
                     className="absolute inset-0"
                     data-testid="model-scene"
-                    style={drawn ? undefined : { visibility: 'hidden' }}
+                    inert={!drawn}
+                    aria-hidden={drawn ? undefined : true}
+                    style={drawn ? undefined : { opacity: 0 }}
                   >
                     <ModelScene
                       robot={state.robot}
@@ -242,11 +256,12 @@ export function ModelViewer({ id, product, summary, heading, caption, alt, urdf,
                 {drawn ? (
                   <>
                     <p className="mv-hint" aria-hidden="true">
+                      <span className="mv-hint-keys">Arrow keys turn the view. + and − zoom.</span>
                       <span className="mv-hint-mouse">Drag to turn. Click, then scroll to zoom.</span>
                       <span className="mv-hint-touch">Tap, then drag to turn and pinch to zoom.</span>
                     </p>
                     <button
-                      ref={focusReplacement}
+                      ref={resetRef}
                       type="button"
                       className="mv-text mv-reset"
                       data-brand-control-id="control:secondary-action"

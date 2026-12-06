@@ -7,6 +7,21 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'egohome-release-2026', title: 'EgoHome',
+    authors: ['Perceptron'], year: 2026, venue: 'Hugging Face dataset card',
+    url: 'https://huggingface.co/datasets/PerceptronAI/EgoHome/blob/ed3c0e2927c531829bdce8dea99aca28bd78bd0d/README.md', type: 'docs',
+  },
+  {
+    id: 'build-egocentric-shop-2026', title: 'Build AI Shop: Egocentric data',
+    authors: ['Build AI'], year: 2026, venue: 'Build AI, public price list',
+    url: 'https://shop.build.ai/', type: 'docs',
+  },
+  {
+    id: 'perceptron-egocentric-prices-2026', title: 'Introducing Perceptron Egocentric 1.0',
+    authors: ['Perceptron'], year: 2026, venue: 'Perceptron, 4 November',
+    url: 'https://www.perceptron.inc/blog/introducing-perceptron-egocentric-1-0', type: 'blog',
+  },
+  {
     id: 'fan-egocentric-prices-2026', title: '半年从蓝海杀入红海，机器人数据生意变天了',
     authors: ['Junchen Fan'], year: 2026, venue: '洞见新研社, 4 December, republished by The Paper on 5 December',
     url: 'https://www.thepaper.cn/newsDetail_forward_34623524', type: 'press',

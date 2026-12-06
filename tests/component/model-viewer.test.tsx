@@ -15,7 +15,7 @@ vi.mock('next/dynamic', () => ({
     function SceneStandIn({ label, onDrawn }: { label: string; onDrawn: () => void }) {
       return (
         <>
-          <canvas role="img" aria-label={label} />
+          <canvas tabIndex={0} role="img" aria-label={label} />
           <button type="button" onClick={onDrawn}>
             Report drawn
           </button>
@@ -123,8 +123,8 @@ describe('ModelViewer', () => {
     expect(screen.getByRole('img', { name: PROPS.alt })).toBeVisible();
     expect(screen.queryByRole('status')).toBeNull();
     expect(root().querySelector('.mv-hint')).not.toBeNull();
-    const reset = screen.getByRole('button', { name: 'Reset view' });
-    await vi.waitFor(() => expect(document.activeElement).toBe(reset));
+    expect(screen.getByRole('button', { name: 'Reset view' })).toBeVisible();
+    expect(canvas).toHaveFocus();
   });
 
   it('says how far the files have come while loading', async () => {
@@ -166,6 +166,15 @@ describe('ModelViewer', () => {
     expect(screen.getByRole('status')).toHaveFocus();
     await vi.waitFor(() => expect(loader.calls).toHaveLength(2));
     await act(async () => loader.calls[1].settle.resolve({ robot: {}, meshes: 3 }));
+    fireEvent.click(screen.getByText('Report drawn'));
+    expect(screen.getByRole('img', { name: PROPS.alt })).toHaveFocus();
+  });
+
+  it('leaves scroll available after a pointer loads the model', async () => {
+    render(<ModelViewer {...PROPS} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Load model' }), { detail: 1 });
+    await vi.waitFor(() => expect(loader.calls).toHaveLength(1));
+    await act(async () => loader.calls[0].settle.resolve({ robot: {}, meshes: 3 }));
     fireEvent.click(screen.getByText('Report drawn'));
     expect(screen.getByRole('button', { name: 'Reset view' })).toHaveFocus();
   });

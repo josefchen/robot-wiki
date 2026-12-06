@@ -10,16 +10,16 @@ import { checkCrossformerFlight, checkFrontierStops, checkLightNav, checkParkour
 import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkCartonArchive, checkDexScale, checkGeminiTasks } from './review-task-results.mjs';
 import { checkGripWorld, checkPlannerWait, checkRobotZeroSelection } from './review-world-models.mjs';
-import { checkBowlCollection, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkMoonlakeSorts, checkTactileTrials, checkWorldLabsCheckpoints } from './review-transfer-evidence.mjs';
+import { checkBowlCollection, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkMoonlakeSorts, checkTactileTrials, checkTouchTwin, checkWorldLabsCheckpoints } from './review-transfer-evidence.mjs';
 import { checkConsecutiveChunks, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution } from './review-execution-evidence.mjs';
-import { checkIndexPayout, checkMarketPrices, checkPaidDelivery, checkQuoteTerms, checkReviewScores, checkScoredAttempts } from './review-market-prices.mjs';
+import { checkBuildVideoQuote, checkEgoHomePlate, checkIndexPayout, checkMarketPrices, checkPaidDelivery, checkPerceptronTimeline, checkQuoteTerms, checkReviewScores, checkScoredAttempts } from './review-market-prices.mjs';
 import { checkAgiBotAttempts, checkRoboMindCounts } from './review-dataset-evidence.mjs';
 import { checkSurgicalDecisions, checkSutureTrials } from './review-surgical-decisions.mjs';
 import { checkArmOrders, checkArmParts, checkCaptureViews, checkDoneSignals } from './review-capture-evidence.mjs';
 
-export async function readPublic(url) {
+export async function readPublic(url, { range } = {}) {
   const read = async () => {
-    const response = await fetch(url, { signal: AbortSignal.timeout(45000) }).catch(cause => {
+    const response = await fetch(url, { signal: AbortSignal.timeout(45000), headers: range ? { Range: range } : undefined }).catch(cause => {
       const reason = cause.cause?.code ?? cause.name;
       throw new TypeError(`${cause.message} for ${url} (${reason})`, { cause });
     });
@@ -286,6 +286,7 @@ export async function checkTrialCounts() {
     ['content/data-hardware/hardware-taxonomy.mdx', body => checkArmParts(body, readPublic)],
     ['content/rl-sim2real/testing-a-digital-twin.mdx', body => checkRoboLineTurns(body, readPublic)],
     ['content/rl-sim2real/testing-a-digital-twin.mdx', body => checkMoonlakeSorts(body, readPublic)],
+    ['content/rl-sim2real/testing-a-digital-twin.mdx', body => checkTouchTwin(body, readPublic)],
     ['content/rl-sim2real/testing-a-digital-twin.mdx', body => checkWorldLabsCheckpoints(body, readPublic)],
     ['content/rl-sim2real/choosing-robot-training-data.mdx', body => checkEditedCameraTrials(body, readPublic)],
     ['content/frontier/zero-shot-and-one-shot.mdx', body => checkHandPoseError(body, readPublic)],
@@ -323,6 +324,9 @@ export async function checkTrialCounts() {
     ['content/data-hardware/data-market.mdx', body => checkScoredAttempts(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkPaidDelivery(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkQuoteTerms(body, readPublic)],
+    ['content/data-hardware/data-market.mdx', body => checkBuildVideoQuote(body, readPublic)],
+    ['content/data-hardware/data-market.mdx', body => checkPerceptronTimeline(body, readPublic)],
+    ['content/data-hardware/data-market.mdx', body => checkEgoHomePlate(body, readPublic)],
     ['content/frontier/zero-shot-and-one-shot.mdx', trackerMeans],
     ['content/frontier/zero-shot-and-one-shot.mdx', body => checkCleo(body, readPublic)],
     ['content/world-models/evaluation.mdx', body => checkGripWorld(body, readPublic)],

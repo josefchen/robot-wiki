@@ -9,6 +9,67 @@ const categories = [
 ];
 const dollars = text => Number(text.replaceAll(',', ''));
 
+export async function checkBuildVideoQuote(body, read) {
+  const url = CITATIONS.find(entry => entry.id === 'build-egocentric-shop-2026').url;
+  const dom = new JSDOM(await read(url));
+  try {
+    const rows = [...dom.window.document.querySelectorAll('table tbody tr')];
+    function price(label) {
+      const row = rows.find(tr => tr.cells[0]?.textContent.startsWith(label));
+      const amount = row?.querySelector('[data-label="1M hours"]')?.textContent.match(/^\s*(?:\+\s*)?\$([\d.]+)\s*$/);
+      if (!amount) throw new Error('Missing one-million-hour price for ' + label);
+      return Number(amount[1]);
+    }
+    const stereo = price('Raw stereo');
+    const head = price('Head pose');
+    const hand = price('3D hand pose');
+    const captions = price('Dense captions');
+    const total = stereo + head + hand + captions;
+    const passage = body.split('\n\n').find(p => p.includes('<Cite id="build-egocentric-shop-2026"')) ?? '';
+    const printed = passage.replaceAll('\\$', '$');
+    return { url, unit: 'USD per video hour at the one-million-hour order tier', stereo, head, hand, captions, total,
+      matches: printed.includes('one-million-hour tier') && printed.includes('stereo video at $' + stereo + ' per hour') &&
+        printed.includes('head pose at $' + head) && printed.includes('3D hand pose at $' + hand) &&
+        printed.includes('dense captions at $' + captions) && printed.includes('$' + total + ' per video hour') };
+  } finally {
+    dom.window.close();
+  }
+}
+
+export async function checkPerceptronTimeline(body, read) {
+  const url = CITATIONS.find(entry => entry.id === 'perceptron-egocentric-prices-2026').url;
+  const dom = new JSDOM(await read(url));
+  try {
+    const tables = [...dom.window.document.querySelectorAll('table')];
+    const prices = tables.find(t => t.querySelector('caption')?.textContent.includes('list prices per hour of video'));
+    const timeline = [...(prices?.rows ?? [])].find(tr => tr.cells[0]?.textContent.includes('Subtask timeline'));
+    const amount = timeline?.cells[1]?.textContent.trim().match(/^\$(\d+)$/);
+    if (!amount) throw new Error('Missing subtask timeline in the Perceptron list price table');
+    const passage = body.split('\n\n').find(p => p.includes('<Cite id="perceptron-egocentric-prices-2026"')) ?? '';
+    return { url, unit: 'USD for a subtask timeline per hour of supplied video', price: Number(amount[1]),
+      matches: passage.includes('already has footage') && passage.includes('\\$' + amount[1] + ' per video hour for a timeline of subtasks') };
+  } finally {
+    dom.window.close();
+  }
+}
+
+export async function checkEgoHomePlate(body, read) {
+  const card = CITATIONS.find(entry => entry.id === 'egohome-release-2026').url;
+  const rawCard = card.replace('/blob/', '/raw/');
+  const url = card.replace('/blob/', '/resolve/').replace('README.md', 'data/test/metadata.jsonl');
+  // The pinned first record is 174 KB. The following rows describe other clips.
+  const [firstRows, terms] = await Promise.all([read(url, { range: 'bytes=0-262143' }), read(rawCard)]);
+  const clip = JSON.parse(firstRows.split('\n', 1)[0]);
+  const first = clip.subtasks[0];
+  const passage = body.split('\n\n').find(p => p.includes('<Cite id="egohome-release-2026"')) ?? '';
+  return { url, unit: 'human-reviewed placement endpoint in seconds from clip start', clip: clip.file_name,
+    start: first.start, end: first.end, matches: first.start === 0 && first.label === 'placing teal plate on cabinet shelf' &&
+      passage.includes('places a teal plate on a shelf in the first ' + first.end.toFixed(2) + ' seconds') &&
+      passage.includes(card.replace('README.md', 'data/test/' + clip.file_name)) &&
+      terms.includes('including commercial organizations, may use EgoHome to evaluate models and publish the results') &&
+      terms.includes('training commercial models on it, are not permitted') && passage.includes('excludes commercial model training') };
+}
+
 export async function checkScoredAttempts(body, read) {
   const url = CITATIONS.find(entry => entry.id === 'xdof-ember-protocol-2026').url;
   const dom = new JSDOM(await read(url));
