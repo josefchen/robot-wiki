@@ -15,8 +15,8 @@ import {
 
 /**
  * TeleopRigMatrix: the four reference teleop-rig families (ALOHA-class
- * workstations, GELLO, UMI, VR teleoperation) compared across cost, data
- * quality, collection scale, and embodiment gap.
+ * workstations, GELLO, UMI, VR teleoperation) compared across cost, recorded
+ * signals, collection scale, and embodiment gap.
  *
  * Honesty rules: figures no source publishes render as "not disclosed"
  * (dim) and never as invented numbers (the VR family carries no published
@@ -54,8 +54,8 @@ export function TeleopRigMatrix({ className }: TeleopRigMatrixProps) {
       render: (rig) => (
         <span>
           <span className="text-text">{rig.name}</span>
-          <span className="block text-xs text-text-dim">{rig.family}</span>
-          <span className="block text-xs text-text-dim">
+          <span className="block text-sm text-text-dim">{rig.family}</span>
+          <span className="block text-sm text-text-dim">
             {rig.representatives.join(', ')}
           </span>
         </span>
@@ -74,7 +74,7 @@ export function TeleopRigMatrix({ className }: TeleopRigMatrixProps) {
           <span>
             {NOT_DISCLOSED}
             {rig.costNote ? (
-              <span className="block font-sans text-xs text-text-dim">
+              <span className="block font-sans text-sm text-text-dim">
                 {rig.costNote}
               </span>
             ) : null}
@@ -83,7 +83,7 @@ export function TeleopRigMatrix({ className }: TeleopRigMatrixProps) {
           <span className="tabular-nums">
             {formatUsd(rig.costUsd)}
             {rig.costNote ? (
-              <span className="block font-sans text-xs text-text-dim">
+              <span className="block font-sans text-sm text-text-dim">
                 {rig.costNote}
               </span>
             ) : null}
@@ -92,7 +92,7 @@ export function TeleopRigMatrix({ className }: TeleopRigMatrixProps) {
     };
 
     function ratingColumn(
-      field: Exclude<TeleopRigField, 'cost'>,
+      field: Exclude<TeleopRigField, 'cost' | 'recording'>,
       header: string,
     ): Column<TeleopRig> {
       return {
@@ -103,21 +103,16 @@ export function TeleopRigMatrix({ className }: TeleopRigMatrixProps) {
         cellClassName: `rig-${field}`,
         render: (rig) => {
           const rating = rig[field];
-          const note =
-            field === 'dataQuality'
-              ? rig.dataQualityNote
-              : field === 'throughput'
-                ? rig.throughputNote
-                : rig.embodimentGapNote;
+          const note = field === 'throughput' ? rig.throughputNote : rig.embodimentGapNote;
           return (
             <span>
               <span
                 data-brand-surface-id="surface:flat"
-                className="font-sans text-xs leading-none text-text"
+                className="font-sans text-sm text-text"
               >
                 {rating}
               </span>
-              <span className="mt-1 block font-sans text-xs text-text-dim">
+              <span className="mt-1 block font-sans text-sm text-text-dim">
                 {note}
               </span>
             </span>
@@ -141,7 +136,7 @@ export function TeleopRigMatrix({ className }: TeleopRigMatrixProps) {
               /* Source links sit alone in their cell rather than inside a
                   sentence, so the inline-text exception cannot cover them;
                   each link is its own 24px target. */
-              className="inline-flex min-h-6 items-center font-sans text-xs text-text underline decoration-border-strong underline-offset-2 hover:decoration-text"
+              className="inline-flex min-h-6 items-center font-sans text-sm text-text underline decoration-border-strong underline-offset-2 hover:decoration-text"
             >
               {link.label}
             </a>
@@ -153,7 +148,12 @@ export function TeleopRigMatrix({ className }: TeleopRigMatrixProps) {
     return [
       nameColumn,
       costColumn,
-      ratingColumn('dataQuality', 'Data quality'),
+      {
+        key: 'recording',
+        header: 'Recorded signals',
+        cellClassName: 'rig-recording',
+        render: (rig) => rig.recording,
+      },
       ratingColumn('throughput', 'Collection scale'),
       ratingColumn('embodimentGap', 'Embodiment gap'),
       sourcesColumn,
@@ -202,7 +202,7 @@ export function TeleopRigMatrix({ className }: TeleopRigMatrixProps) {
         <Table
           compareFields
           className="mt-4"
-          caption={`${TELEOP_RIGS.length} teleoperation rig families.${hydrated ? ' Select a heading to sort.' : ''}`}
+          caption={`${TELEOP_RIGS.length} teleoperation rig families.`}
           columns={columns}
           rows={TELEOP_RIGS}
           initialSort={{ key: 'costUsd', direction: 'asc' }}

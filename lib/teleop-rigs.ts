@@ -4,7 +4,7 @@
  * tests/unit/teleop-rigs.test.ts.
  *
  * The matrix compares four rig families across four dimensions. Ratings
- * (data quality, throughput, embodiment gap) share a low/medium/high enum
+ * (collection scale and embodiment gap) share a low/medium/high enum
  * whose direction differs per dimension; each cell note states what the
  * rating means, so sorting uses the rank only.
  */
@@ -13,7 +13,7 @@ import type { RigRating, TeleopRig } from '@/data/schemas/teleop-rig.ts';
 /** The four comparison dimensions, in table column order after rig/cost. */
 export type TeleopRigField =
   | 'cost'
-  | 'dataQuality'
+  | 'recording'
   | 'throughput'
   | 'embodimentGap';
 
@@ -30,10 +30,10 @@ export const RIG_FIELDS: Array<{
       'Representative rig cost in USD from cited sources. Not disclosed when no source publishes a system cost.',
   },
   {
-    id: 'dataQuality',
-    label: 'Data quality',
+    id: 'recording',
+    label: 'Recorded signals',
     legend:
-      'How faithfully the recorded demonstrations map onto robot execution: matched kinematics rates high, retargeted or robot-free recording rates lower.',
+      'Compare what a lab can recover from one demonstration. A command gives the requested motion. A joint sensor measures where the robot moved.',
   },
   {
     id: 'throughput',
@@ -56,7 +56,7 @@ export const RATING_RANK: Record<RigRating, number> = {
 };
 
 /** Sort accessor used by the table: USD for cost, rating rank otherwise. */
-export function rigSortValue(rig: TeleopRig, field: TeleopRigField): number | null {
+export function rigSortValue(rig: TeleopRig, field: Exclude<TeleopRigField, 'recording'>): number | null {
   if (field === 'cost') return rig.costUsd;
   return RATING_RANK[rig[field]];
 }

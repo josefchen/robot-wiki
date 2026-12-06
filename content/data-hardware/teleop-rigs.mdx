@@ -1,12 +1,15 @@
 ---
 title: "Teleoperation Rigs"
-description: "Leader-follower arms, GELLO replicas, UMI handheld grippers, gloves and VR headsets compared on cost, data quality, throughput and embodiment gap."
+description: "Leader-follower arms, GELLO replicas, UMI handheld grippers, gloves and VR headsets compared by cost, recorded signals, collection scale and how motion transfers to the robot."
 domain: data-hardware
 slug: teleop-rigs
 order: 4
 status: published
 lastReviewed: "2026-12-06"
 citations:
+  - gu-public-robot-teaching-2026
+  - droid-recording-fields
+  - gello-recording-code
   - supervise-intervene-improve-2026
   - serve-shared-space-2026
   - act-aloha-2023
@@ -86,15 +89,17 @@ A <Term id="teleoperation">teleoperation</Term> rig lets a person move a robot o
   <Stat label="bimanual kit" value="$23,996" note="Trossen Stationary AI list price" />
 </div>
 
-## Every rig trades fidelity for scale
+<span id="every-rig-trades-fidelity-for-scale" />
+
+## What does each rig record?
 
 <TeleopRigMatrix className="my-6" />
 
-Prices are not published for full VR systems. The Meta Quest 3S, which came out in 2024 for \$299.99 <Cite id="meta-quest-3s-2024" />, now starts at \$349.99 <Cite id="meta-quest-3s-page-2026" />.
+The VR row covers several setups. The headset alone accounts for part of the cost. The Meta Quest 3S, which came out in 2024 for \$299.99 <Cite id="meta-quest-3s-2024" />, now starts at \$349.99 <Cite id="meta-quest-3s-page-2026" />.
 
 ## Leader arms record in the robot's own joints
 
-In ALOHA, an operator controls the robot by moving leader arms that mimic the configuration of the robot arms. Because of this, teleoperated demonstrations are given directly in terms of the robot's joint positions. ACT, the [action-chunking](/manipulation/action-chunking) policy built for it, learned six two-handed tasks from around 10 minutes of demonstration data each and achieved 84 to 96% success on four of them. The setup costs \$18k (\$20k including cameras and add-ons) <Cite id="act-aloha-2023" />.
+In ALOHA, the operator moves two leader arms. Their joint angles supply the commands, and sensors measure the follower arms’ positions. The dataset keeps both. ACT, the [action-chunking](/manipulation/action-chunking) policy built for it, learned six two-handed tasks from around 10 minutes of demonstration data each and achieved 84 to 96% success on four of them. The setup costs \$18k (\$20k including cameras and add-ons) <Cite id="act-aloha-2023" />.
 
 <ExplainerFigure id="puppeteer" />
 
@@ -144,13 +149,23 @@ For a lab that already owns a UR5, the [GELLO parts list for one controller](htt
 
 The other original controllers cost \$278.18 in purchased parts for xArm and \$287.20 for Franka. A later design for the YAM arm has two versions. Its [passive controller](https://docs.google.com/document/d/1bdvqPiW4jI5PJm6aIFizhcTuyVJZGEIgqbJe92IoyaM/mobilebasic#h.afxeyqlq5k6g) lists \$288.24 in hardware and its [active controller](https://docs.google.com/document/d/1bdvqPiW4jI5PJm6aIFizhcTuyVJZGEIgqbJe92IoyaM/mobilebasic#h.u7zhwockcc8q) lists \$1,349.47 <Cite id="gello-assembly-guide" />.
 
-Each GELLO leader is a scaled replica of the arm it controls. Moving a joint on the leader commands the matching joint on the robot. In a study with 12 participants, GELLO outperformed a 3D spacemouse and VR controllers in reliability and speed <Cite id="gello-2023" />.
+Each GELLO leader is a scaled replica of its robot. Turning a joint on the small arm sets the target angle for the same joint on the large arm. GELLO’s recorder saves the command alongside the robot’s measurements <Cite id="gello-recording-code" />.
 
 <KinematicTwin className="my-6" />
 
-Exoskeletons work too. A policy learned with only AirExo-2 data performed roughly on par with one learned using teleoperation <Cite id="airexo-2-2025" />. HOMIE's \$500 humanoid cockpit completes tasks in half the time of prior systems <Cite id="homie-2025" />.
-
 Leader arms can also take corrections. With JoyLo+, GELLO-style leaders are motorized and follow the running policy until an operator grabs a grip. Parts for two R1 Pro leaders cost around \$2,515. On four household tasks, each policy trained on 100 corrective trajectories. Success rose by an average of 81 percentage points from baseline, 30 points more than with 100 extra demonstrations per task <Cite id="i3l-2026" />.
+
+A wearable leader can also record while the robot stays in the lab. With 50 demonstrations from people wearing AirExo-2, the trained robot finished the steak-serving task in five of ten physical attempts <Cite id="airexo-2-2025" />. [Test task](https://arxiv.org/html/2503.03081v3#S4.SS2.SSS0.Px2.p1) · [Trial count](https://arxiv.org/html/2503.03081v3#A3.SS1.SSS0.Px3.p1)
+
+HOMIE’s \$500 cockpit uses an arm exoskeleton and gloves to steer a humanoid. Its comparison with OpenTeleVision timed the person operating the robot on four tasks, including pushing a scanner button to read a barcode <Cite id="homie-2025" />. [The four timed tasks](https://arxiv.org/html/2502.13013v2#S4.SS3.SSS1.p2)
+
+### Does a faster teaching rig train a more successful robot?
+
+GELLO’s original study timed 12 people using two UR5 arms. Across five tasks, they completed more attempts with GELLO than with VR controllers or 3D mice. Among the attempts that succeeded, GELLO also had shorter completion times <Cite id="gello-2023" />. [Tasks and timings](https://wuphilipp.github.io/gello_site/gello_9_18.pdf#page=6)
+
+Gu and colleagues tested what the robot learned. Twelve older adults each used both GELLO and VR to teach a Franka arm to put a toy lion in a basket. After practice, each person recorded five successful demonstrations per interface. Teaching took about 14 minutes with GELLO and 16 minutes with VR on average <Cite id="gu-public-robot-teaching-2026" />. [What counted as a demonstration](https://arxiv.org/html/2612.02385v1#S3.SS2.p4.1)
+
+The researchers trained a separate policy from each person’s demonstrations with each interface. Each policy got ten physical attempts. Across the older participants, mean success was 62.5% with GELLO data and 69.2% with VR data. The study found no clear difference in robot success between interfaces, either in this group or in the separate study of 24 younger adults. [Training and test protocol](https://arxiv.org/html/2612.02385v1#S3.SS6) · [Teaching time and robot success](https://arxiv.org/html/2612.02385v1#S4.p10.1)
 
 ## UMI takes the robot out of collection
 
@@ -168,7 +183,7 @@ UMI expresses actions relative to the wrist camera and accounts for delays when 
 | FOMI | Object forces reach the hand without force sensors; about 29% more efficient than the best handheld baseline <Cite id="fomi-2026" /> |
 | FACTR 2 | Force feedback on commodity arms from estimated joint torques <Cite id="factr-2-2026" /> |
 
-Handheld data trains well:
+The first two studies below tested trained policies. The last two counted training data.
 
 | Handheld corpus | Result |
 | --- | --- |
@@ -185,7 +200,7 @@ Handheld data trains well:
 
 ## VR headsets scale across sites
 
-In VR teleoperation, a <Term id="retargeting">retargeting</Term> layer is used to command a robot using poses from a VR controller or the operator's tracked hands. The [DROID](/data-hardware/datasets) dataset was collected using VR teleoperation with Quest 2 headsets by 50 operators at 13 institutions, totaling 350 hours and 76,000 trajectories. <Term id="diffusion-policy">Diffusion policies</Term> co-trained on DROID outperformed the next-best method by 22 percentage points in success rate in familiar conditions <Cite id="droid-2024" />.
+In VR teleoperation, a <Term id="retargeting">retargeting</Term> system maps a controller or tracked hand onto the robot. A DROID recording stores the joint angles the controller requested and the angles the robot reached <Cite id="droid-recording-fields" />. The [DROID](/data-hardware/datasets) dataset was collected using VR teleoperation with Quest 2 headsets by 50 operators at 13 institutions, totaling 350 hours and 76,000 trajectories. <Term id="diffusion-policy">Diffusion policies</Term> co-trained on DROID outperformed the next-best method by 22 percentage points in success rate in familiar conditions <Cite id="droid-2024" />.
 
 | System | What it adds |
 | --- | --- |
@@ -196,9 +211,9 @@ In VR teleoperation, a <Term id="retargeting">retargeting</Term> layer is used t
 
 Apple Vision Pro launched at \$3,499 <Cite id="apple-visionpro-price-2024" />, and the M5 model launched in October 2025 with no change in price <Cite id="apple-vision-pro-m5-2025" />.
 
-Camera-based systems track the user's bare hand instead. Since human and robot arms do not share kinematic structures, every action must pass through calibration and <Term id="inverse-kinematics">inverse kinematics</Term> to map hand poses to joint angles. [HumanPlus](/rl-sim2real/humanoid-wbc) imitates human actions using one RGB camera and achieves 60 to 100% success rates with up to 40 demonstrations <Cite id="humanplus-2024" />.
+Where does the hand tracker sit? DexPilot uses depth cameras to track a bare hand. Holo-Dex uses the tracker built into a headset and lets the operator practise tasks such as turning an object in the robot’s fingers <Cite id="dexpilot-2019" /> <Cite id="holo-dex-2022" />.
 
-Also: DexPilot <Cite id="dexpilot-2019" />, TeachNet <Cite id="teachnet-2018" />, AnyTeleop <Cite id="anyteleop-2023" />, Holo-Dex <Cite id="holo-dex-2022" />.
+The mapping can change with the robot. AnyTeleop supports several arm, hand and camera setups <Cite id="anyteleop-2023" />. TeachNet learns to predict the angles of a Shadow robot hand straight from a depth image of a person’s hand <Cite id="teachnet-2018" />. [HumanPlus](/rl-sim2real/humanoid-wbc) tracks the person’s body with one RGB camera to control a humanoid <Cite id="humanplus-2024" />.
 
 ## Gloves bring the fingers, and force makes them precise
 

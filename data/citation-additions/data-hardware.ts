@@ -7,6 +7,21 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'gu-public-robot-teaching-2026', title: 'Can the General Public Teach Robots Using Vision-Language-Action Models?',
+    authors: ['Weiwei Gu', 'Prabin Kumar Rath', 'Prabhath Adireddi', 'Kartikay Milind Pangaonkar', 'Anmol Gupta', 'Anant Sah', 'Anudeep Sai Gottapu', 'Nakul Gopalan'],
+    year: 2026, arxiv: '2612.02385', venue: 'arXiv, 1 December', type: 'paper', url: 'https://arxiv.org/abs/2612.02385',
+  },
+  {
+    id: 'droid-recording-fields', title: 'The DROID Dataset',
+    authors: ['DROID'], year: 2025, venue: 'DROID documentation, RLDS episode schema', type: 'docs',
+    url: 'https://github.com/droid-dataset/droid/blob/33ae6a67274f36d2e29525b86f23a56616ef43a7/docs/the-droid-dataset.md?plain=1#L61-L75',
+  },
+  {
+    id: 'gello-recording-code', title: 'GELLO demonstration frame recorder',
+    authors: ['GELLO'], year: 2023, venue: 'GELLO software, format_obs.py', type: 'docs',
+    url: 'https://github.com/wuphilipp/gello_software/blob/1b3fec5af2c0f6ea23efde888615da5871e6b6bb/gello/data_utils/format_obs.py#L9-L22',
+  },
+  {
     id: 'shift-home-workplace-terms-2026', title: 'Operator Terms',
     authors: ['Shift'], year: 2026, venue: 'U.S. home and workplace recording agreements, 7 October',
     url: 'https://www.joinshift.org/terms', type: 'docs',

@@ -13,7 +13,7 @@ test('a note opened while scripts load stays open when sorting becomes available
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(lesson, { waitUntil: 'commit' });
     const matrix = page.locator('[data-article-interactive="TeleopRigMatrix"]');
-    const note = matrix.locator('details[data-rig-field="dataQuality"]');
+    const note = matrix.locator('details[data-rig-field="recording"]');
     const sort = matrix.getByRole('button', { name: 'Sort by Cost' });
     await note.locator('summary').press('Enter');
     await expect(note.locator('dd').first()).toBeVisible();
@@ -21,7 +21,7 @@ test('a note opened while scripts load stays open when sorting becomes available
     resume();
     await expect(sort).toBeVisible();
     await expect(note).toHaveAttribute('open', '');
-    await expect(matrix.locator('td.rig-dataQuality').first()).toHaveCSS('font-weight', '500');
+    await expect(matrix.locator('td.rig-recording').first()).toHaveCSS('font-weight', '500');
   } finally {
     resume();
   }
@@ -38,7 +38,7 @@ for (const scripts of [true, false]) {
       if (scripts) await expect(sort).toBeVisible();
       else await expect(sort).toHaveCount(0);
 
-      for (const field of ['cost', 'dataQuality', 'throughput', 'embodimentGap']) {
+      for (const field of ['cost', 'recording', 'throughput', 'embodimentGap']) {
         const panel = matrix.locator(`details[data-rig-field="${field}"]`);
         const summary = panel.locator('summary');
         await summary.press('Enter');
@@ -87,3 +87,38 @@ for (const scripts of [true, false]) {
     });
   });
 }
+
+test.describe('Touching the leader arm', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, contextOptions: { reducedMotion: 'reduce' } });
+
+  test('the grip moves the arm and the rest of the drawing scrolls the article', async ({ context, page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'This gesture uses Chromium’s native touch input.');
+    await page.goto(lesson);
+    const drawing = page.getByTestId('twin-drawing');
+    await expect(page.getByTestId('twin-run')).toBeEnabled();
+    await page.evaluate(() => document.fonts.ready);
+    await drawing.scrollIntoViewIfNeeded();
+    const grip = await drawing.locator('[data-lit]').boundingBox();
+    const bench = await drawing.boundingBox();
+    if (!grip || !bench) throw new Error('The leader and its handle must be visible.');
+
+    const touch = await context.newCDPSession(page);
+    async function swipeUp(x: number, y: number) {
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+      for (const distance of [10, 20, 30, 40, 50, 60]) {
+        await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y - distance }] });
+        await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => resolve())));
+      }
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    }
+    const before = await page.evaluate(() => scrollY);
+    await swipeUp(grip.x + grip.width / 2, grip.y + grip.height / 2);
+    await expect(drawing).not.toHaveAttribute('data-leader', '28,100');
+    expect(await page.evaluate(() => scrollY)).toBe(before);
+    const pose = await drawing.getAttribute('data-leader');
+    await swipeUp(bench.x + bench.width * 0.9, bench.y + bench.height * 0.7);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before + 10);
+    expect(await drawing.getAttribute('data-leader')).toBe(pose);
+    await touch.detach();
+  });
+});

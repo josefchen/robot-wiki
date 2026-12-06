@@ -7,6 +7,7 @@ import {
   InstrumentFigure,
   SliderRow,
 } from '@/components/ui/instrument';
+import { useHydrated } from '@/components/ui/use-hydrated';
 import { AnatomyStage } from '@/components/iso/anatomy-stage';
 import { Dots, IsoFigure, Line, Solid, Wire } from '@/components/iso/react/draw';
 import { asksForStillness } from '@/components/iso/react/live';
@@ -38,8 +39,8 @@ import {
 } from '@/lib/kinematic-twin';
 
 /**
- * KinematicTwin: why a leader arm that twins the robot records clean
- * demonstrations, for the teleop-rigs guide, drawn as a twin-arm bench
+ * KinematicTwin: how a leader sends joint angles and a robot follows them,
+ * for the teleop-rigs guide, drawn as a twin-arm bench
  * (components/iso/figures/twin-arm-bench.ts).
  *
  * GELLO, like ALOHA's leader arm, is a smaller replica of the robot it
@@ -79,9 +80,11 @@ function PartView({ part }: { part: ArmPart }): ReactNode {
 }
 
 export function KinematicTwin({ className }: { className?: string }) {
+  const hydrated = useHydrated();
   const shoulderId = useId();
   const elbowId = useId();
   const drawingId = `${useId()}-drawing`;
+  const readingsId = useId();
   /** Where the reader has set the leader (sliders, drag, the run's end). */
   const [target, setTarget] = useState<Pose>(STILL_POSE);
   /** The two arms as drawn now: the leader eases toward the target, the robot toward the leader's readings. */
@@ -91,13 +94,14 @@ export function KinematicTwin({ className }: { className?: string }) {
   const frame = useRef(0);
   const grab = useRef<{ id: number; offset: [number, number] } | null>(null);
   const svgHost = useRef<HTMLDivElement>(null);
+  const gripTarget = useRef<SVGCircleElement>(null);
 
   const tick = useCallback(function step(now: number, last: number) {
     const s = live.current;
-    const dt = Math.min((now - last) / 1000, 1 / 30);
+    const dt = Math.min(Math.max(0, now - last) / 1000, 1 / 30);
     const still = calm();
     if (s.running) {
-      const share = Math.min(1, (now - s.runStart) / (RUN_SECONDS * 1000));
+      const share = still ? 1 : Math.min(1, (now - s.runStart) / (RUN_SECONDS * 1000));
       s.leader = runAt(s.runFrom, share);
       if (share >= 1) {
         s.running = false;
@@ -126,6 +130,18 @@ export function KinematicTwin({ className }: { className?: string }) {
   }, [tick]);
 
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
+
+  useEffect(() => {
+    const grip = gripTarget.current;
+    if (!grip) return;
+    // Some touch browsers start a page pan on SVG shapes despite touch-action.
+    // Keep the native listener on the grip so the rest of the bench can scroll.
+    const hold = (event: TouchEvent) => {
+      if (event.touches.length === 1 && event.cancelable) event.preventDefault();
+    };
+    grip.addEventListener('touchstart', hold, { passive: false });
+    return () => grip.removeEventListener('touchstart', hold);
+  }, []);
 
   const setLeader = (pose: Pose) => {
     const next = clampPose(pose);
@@ -173,9 +189,9 @@ export function KinematicTwin({ className }: { className?: string }) {
     if (grab.current?.id === event.pointerId) grab.current = null;
   };
 
-  const reading = degrees(arms.leader);
-  const sent = degrees(commandFor(target));
-  const valueText = valueTextFor(target);
+  const grip = leaderGrip(arms.leader);
+  const setting = degrees(running ? arms.leader : target);
+  const valueText = valueTextFor(setting);
 
   return (
     <InstrumentFigure
@@ -185,7 +201,7 @@ export function KinematicTwin({ className }: { className?: string }) {
       heading="The robot copies the leader arm joint for joint"
       controls={
         <>
-          <SliderRow htmlFor={shoulderId} label="Leader's shoulder" value={<span data-testid="twin-shoulder">{sent.shoulder} degrees</span>}>
+          <SliderRow htmlFor={shoulderId} label="Leader's shoulder" value={<span data-testid="twin-shoulder">{setting.shoulder} degrees</span>}>
             <input
               id={shoulderId}
               type="range"
@@ -193,13 +209,13 @@ export function KinematicTwin({ className }: { className?: string }) {
               min={SHOULDER_RANGE[0]}
               max={SHOULDER_RANGE[1]}
               step={1}
-              value={sent.shoulder}
-              onChange={(e) => setLeader({ ...target, shoulder: Number(e.target.value) })}
+              value={setting.shoulder}
+              onChange={(e) => setLeader({ ...setting, shoulder: Number(e.target.value) })}
               aria-valuetext={valueText}
               className={INSTRUMENT_SLIDER_CLASS}
             />
           </SliderRow>
-          <SliderRow htmlFor={elbowId} label="Leader's elbow" value={<span data-testid="twin-elbow">{sent.elbow} degrees</span>}>
+          <SliderRow htmlFor={elbowId} label="Leader's elbow" value={<span data-testid="twin-elbow">{setting.elbow} degrees</span>}>
             <input
               id={elbowId}
               type="range"
@@ -207,8 +223,8 @@ export function KinematicTwin({ className }: { className?: string }) {
               min={ELBOW_RANGE[0]}
               max={ELBOW_RANGE[1]}
               step={1}
-              value={sent.elbow}
-              onChange={(e) => setLeader({ ...target, elbow: Number(e.target.value) })}
+              value={setting.elbow}
+              onChange={(e) => setLeader({ ...setting, elbow: Number(e.target.value) })}
               aria-valuetext={valueText}
               className={INSTRUMENT_SLIDER_CLASS}
             />
@@ -244,9 +260,9 @@ export function KinematicTwin({ className }: { className?: string }) {
       stage={
         <AnatomyStage
           viewWidth={WIDTH}
-          hint="Drag the lit handle; the robot copies each joint"
-          readout={readoutFor(arms.leader)}
-          status="Schematic: the copy is exact"
+          hint={hydrated ? 'Drag the lit handle or use the joint sliders.' : 'Both arms start at the same angles.'}
+          readout={<span id={readingsId} className="block whitespace-pre-line text-left">{readoutFor(arms.leader, arms.robot)}</span>}
+          status="Angles in degrees. The delay is illustrative."
           data-testid="twin-stage-frame"
         >
           <div
@@ -263,9 +279,8 @@ export function KinematicTwin({ className }: { className?: string }) {
             <IsoFigure
               width={WIDTH}
               height={HEIGHT}
-              describedBy={drawingId}
-              label="Leader and follower arms with matching joint dials"
-              description={`A small printed leader arm clamped to a bench beside the robot arm it drives, with the same joints. Each arm's shoulder and elbow carries a dial. The leader's shoulder reads ${reading.shoulder} degrees and its elbow ${reading.elbow} degrees, and the robot's dials read the same.`}
+              describedBy={`${drawingId} ${readingsId}`}
+              label="Leader and follower arms with shoulder and elbow dials"
             >
               {PARTS.map((part, index) => {
                 if (part.kind !== 'slot') return <PartView key={index} part={part} />;
@@ -278,24 +293,34 @@ export function KinematicTwin({ className }: { className?: string }) {
                   </g>
                 );
               })}
+              <circle
+                ref={gripTarget}
+                cx={grip[0]}
+                cy={grip[1]}
+                r={GRIP_REACH}
+                fill="transparent"
+                pointerEvents={hydrated ? 'all' : 'none'}
+                aria-hidden="true"
+                style={{ touchAction: 'none', cursor: 'grab' }}
+              />
             </IsoFigure>
           </div>
         </AnatomyStage>
       }
-      caption="The leader sends each joint angle straight to the robot, so a demonstration is already robot joint commands."
+      caption="The leader sets the angle for each joint. Sensors on the robot report the position it reaches."
       method={
         <>
-          <p>
-            GELLO and ALOHA build the leader as a scaled replica, so each joint reading maps one to one onto the
-            robot&apos;s command.
-          </p>
           <p id={drawingId}>
-            The drawing is a leader and its robot on one bench. It shows three of a real arm&apos;s six or seven
-            joints, each with a matching dial.
+            The smaller arm on the left sends the command. The larger arm on the right follows.
+            Each row gives the angle sent and the angle reached, in degrees.
+          </p>
+          <p>
+            GELLO and ALOHA pair each leader joint with the corresponding robot joint. This drawing
+            models the shoulder and elbow and gives the follower a short delay so you can see it catch up.
           </p>
         </>
       }
-      source="Wu and colleagues, GELLO (2023); Zhao and colleagues, ALOHA (2023)."
+      source="Wu and colleagues, GELLO (2023). Zhao and colleagues, ALOHA (2023)."
     />
   );
 }

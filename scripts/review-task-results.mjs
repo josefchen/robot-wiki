@@ -19,6 +19,44 @@ function pairedOutcomes(model, successRate, splitRate, attempts, pairs) {
   return { model, successRate, splitRate, successes, both, one, neither };
 }
 
+export async function checkTeachingInterfaces(body, read) {
+  const url = 'https://arxiv.org/html/2612.02385v1#S4.p10.1';
+  const dom = new JSDOM(await read(url));
+  try {
+    const doc = dom.window.document;
+    // The HTML includes both a rendered number and its TeX annotation.
+    for (const math of doc.querySelectorAll('math[alttext]')) {
+      math.replaceWith(math.getAttribute('alttext').replaceAll('\\%', '%'));
+    }
+    const paragraph = id => doc.getElementById(id)?.textContent.replace(/\s+/g, ' ').trim() ?? '';
+    const people = paragraph('S4.p1').match(/(\d+) younger adult participants.*?and (\d+) older adult participants/);
+    const protocol = paragraph('S3.SS6.p3').match(/provided (\d+) demonstrations per task.*?two separate.*?per user.*?fine-tuned VLA (\d+) times/i);
+    const times = paragraph('S4.p10.1').match(/Older adults spend more time teaching with VR \(M=([\d.]+),[^)]+\) than with GELLO \(M=([\d.]+)/);
+    const success = paragraph('S4.p11.1');
+    const rates = success.match(/policies achieve an average success rate of ([\d.]+)%.*?with GELLO demonstrations and ([\d.]+)%.*?with VR demonstrations/);
+    const tests = [...success.matchAll(/p=(\.\d+)/g)].map(m => Number(m[1]));
+    const cutoff = paragraph('S4.p1').match(/alpha=(0?\.\d+)/);
+    if (!people || !protocol || !times || !rates || tests.length !== 2 || !cutoff) {
+      throw new Error('Could not recover the two cohorts, teaching protocol, times and robot success tests.');
+    }
+    const older = Number(people[2]), younger = Number(people[1]);
+    const demos = Number(protocol[1]), trials = Number(protocol[2]);
+    const minutes = { gello: Number(times[2]), vr: Number(times[1]) };
+    const robotSuccess = { gello: Number(rates[1]), vr: Number(rates[2]) };
+    const passage = body.split('### Does a faster teaching rig train a more successful robot?')[1]?.split('\n## ')[0] ?? '';
+    return { url, unit: 'minutes to teach and mean physical policy success per interface in the older cohort',
+      younger, older, demos, trials, minutes, robotSuccess, interfacePValues: tests,
+      matches: older === 12 && younger === 24 && demos === 5 && trials === 10 &&
+        passage.includes('Twelve older adults each used both GELLO and VR') && passage.includes('five successful demonstrations per interface') &&
+        passage.includes('ten physical attempts') && passage.includes(younger + ' younger adults') &&
+        passage.includes('about ' + Math.round(minutes.gello) + ' minutes with GELLO and ' + Math.round(minutes.vr) + ' minutes with VR') &&
+        passage.includes(robotSuccess.gello.toFixed(1) + '% with GELLO data and ' + robotSuccess.vr.toFixed(1) + '% with VR data') &&
+        tests.every(p => p >= Number(cutoff[1])) && passage.includes('no clear difference in robot success between interfaces') };
+  } finally {
+    dom.window.close();
+  }
+}
+
 export async function checkCueBridgePairs(body, read) {
   const url = 'https://arxiv.org/html/2612.01901v1#S4.T4';
   const dom = new JSDOM(await read(url));

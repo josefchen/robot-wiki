@@ -25,7 +25,7 @@ describe('TeleopRigMatrix', () => {
     for (const header of [
       /rig/i,
       /cost/i,
-      /data quality/i,
+      /recorded signals/i,
       /collection scale/i,
       /embodiment gap/i,
       /sources/i,
@@ -102,13 +102,15 @@ describe('TeleopRigMatrix', () => {
   it('opens the comparison notes and closes the same dimension on a second press', async () => {
     const user = userEvent.setup();
     render(<TeleopRigMatrix />);
-    const summary = screen.getByText('Data quality', { selector: 'summary' });
+    const summary = screen.getByText('Recorded signals', { selector: 'summary' });
     const panel = summary.closest('details')!;
     await user.click(summary);
     expect(panel).toHaveAttribute('open');
     for (const rig of TELEOP_RIGS) {
-      expect(within(panel).getByText(rig.details.dataQuality)).toBeVisible();
+      expect(within(panel).getByText(rig.details.recording)).toBeVisible();
     }
+    expect(screen.getByRole('columnheader', { name: 'Recorded signals' })).not.toHaveAttribute('aria-sort');
+    expect(within(panel).getByText(/observation\/joint_position/)).toHaveTextContent('action_dict/joint_position');
     expect(panel).toHaveTextContent('50 Hz');
     expect(panel).toHaveTextContent('500 Hz control frequency');
     await user.click(summary);
