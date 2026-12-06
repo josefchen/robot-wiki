@@ -52,7 +52,13 @@ export interface PagefindResultData {
   anchors?: { element: string; text: string; location: number }[];
   excerpt?: string;
   plain_excerpt?: string;
-  sub_results?: { title: string; url: string; excerpt?: string }[];
+  sub_results?: {
+    title: string;
+    url: string;
+    excerpt?: string;
+    plain_excerpt?: string;
+    anchor?: { location: number };
+  }[];
   content?: string;
 }
 
@@ -229,14 +235,23 @@ function cadFileSection(entry: PagefindResultData, query: string): SearchHit | u
   const prefix = entry.url + '#cad-';
   for (const section of entry.sub_results ?? []) {
     if (!section.url.startsWith(prefix) || !words.includes(section.url.slice(prefix.length)) || !section.excerpt) continue;
-    const passage = section.excerpt.replace(/<\/?mark>/gi, '');
-    if (isGenuineHit(query, section.title + ' ' + passage)) {
-      return {
-        url: section.url,
-        title: section.title,
-        excerpt: resultExcerpt({ ...section, plain_excerpt: passage, content: passage }, section.title, query),
-      };
+    const plain = section.plain_excerpt ?? section.excerpt.replace(/<\/?mark>/gi, '');
+    let passage = plain;
+    if (section.anchor && entry.content) {
+      // Pagefind excerpts can stop before the connector variants. Read only
+      // this heading's text, up to the next heading in the same document.
+      const start = section.anchor.location;
+      const end = entry.anchors?.find(anchor => anchor.location > start && /^h[1-6]$/i.test(anchor.element));
+      passage = entry.content.split(/\s+/u).slice(start, end?.location).join(' ');
     }
+    // The register's title establishes that its files are three-dimensional.
+    const terms = words.filter(word => word !== '3d' || !tokenize(entry.meta?.title ?? '').includes('3d'));
+    if (!isGenuineHit(terms.join(' '), section.title + ' ' + passage)) continue;
+    return {
+      url: section.url,
+      title: section.title,
+      excerpt: resultExcerpt({ ...section, plain_excerpt: plain, content: passage }, section.title, query),
+    };
   }
 }
 
@@ -517,7 +532,13 @@ export async function searchPagefind(lookup: PagefindLookup, input: string): Pro
   // The arm's published name is SO-100. A bare “SO 100” would otherwise match
   // pages that happen to contain both “so” and the number 100.
   const indexedQuery = /^\s*so[\s\p{Pd}]?100\s*$/iu.test(query) ? 'SO-100' : query;
-  let strict = await preferQualifiedTitle(indexedQuery, await toSearchHits(await lookup(indexedQuery), indexedQuery));
+  // Strip just the leading download question. Keep every model, format
+  // and qualifier in its subject, including negatives such as “without login”.
+  const fileQuestion = /^(?:where|how)\s+(?:can|could|do)\s+(?:i|we)\s+(?:download|find|get)\s+(?:(?:the|a|an)\s+)?(.+?)[?？]?$/iu.exec(indexedQuery);
+  const subject = fileQuestion?.[1];
+  const fileQuery = subject && /\b(?:cad|step|connector|flange|m8)\b/i.test(subject)
+    && tokenize(subject).some(word => /\d/u.test(word) && /\p{L}/u.test(word)) ? subject : indexedQuery;
+  let strict = await preferQualifiedTitle(fileQuery, await toSearchHits(await lookup(fileQuery), fileQuery));
   // Papers and readers use “sim2real” for the wiki’s “sim-to-real”. Keep any
   // literal results first, and keep the reader's other terms in the lookup.
   if (!strict.length) {

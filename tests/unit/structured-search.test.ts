@@ -49,6 +49,8 @@ describe('structured entity search in reader questions', () => {
       expect(await ids('How do I figure out how humanoid robots act?')).toEqual([]);
       expect(await ids('ur3e cad model')).toEqual([]);
       expect(await ids('UR3e STEP')).toEqual([]);
+      expect((await ids('pi0 step'))[0]).toBe('method:pi0');
+      expect((await ids('π0 step'))[0]).toBe('method:pi0');
       expect(await ids('UR3e')).toContain('dataset:robomind');
       expect(await ids('Which arm did the BridgeData V2 researchers use?')).toEqual(['dataset:bridgedata-v2']);
       expect(await ids('Which arm was used for BridgeData?')).toEqual(['dataset:bridgedata-v2']);

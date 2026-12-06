@@ -684,7 +684,7 @@ export async function createStructuredSearchClient(): Promise<StructuredSearchCl
       // entry that matches only the ordinary word "model" cannot supply it.
       const asksForCad = /\bcad\b/i.test(query);
       const asksForStep = /\.step\b|\bstep\s+(?:files?|models?|downloads?)\b/i.test(query)
-        || (words.length === 2 && words.some(word => word.toLowerCase() === 'step'));
+        || (words.length === 2 && words.includes('STEP'));
       if (asksForCad || asksForStep) {
         const modelNumbers = words.map(foldGreekToAscii).filter(word =>
           /\d/u.test(word) && /\p{L}/u.test(word) && !/^[23]d$/.test(word));
