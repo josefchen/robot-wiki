@@ -26,6 +26,7 @@ for (const javaScriptEnabled of [true, false]) {
         await expect(row.locator('td:visible')).toHaveCount(2);
       }
       const fits = await guide.locator('table').evaluate(t =>
+        t instanceof HTMLTableElement &&
         t.getBoundingClientRect().width <= t.parentElement!.clientWidth + 1 &&
         t.caption!.getBoundingClientRect().bottom <= t.tHead!.getBoundingClientRect().top + 1,
       );
