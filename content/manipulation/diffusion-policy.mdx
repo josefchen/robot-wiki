@@ -84,7 +84,7 @@ Training uses improved DDPM's noise schedule <Cite id="iddpm-2021" />. At test t
 
 ## When the robot replans in Push-T
 
-Diffusion Policy predicted 16 actions in both [Push-T experiments](https://arxiv.org/html/2303.04137v5#A1.SS4). It executed 8 before replanning in simulation and 6 on the physical robot <Cite id="diffusion-policy-2023" />. The prediction horizon $T_p$ counts the actions in the plan. The execution horizon $T_a$ counts the actions the robot carries out before observing again. At 10 Hz, executing 8 actions takes 0.8 seconds.
+Diffusion Policy predicted 16 actions in both [Push-T experiments](https://arxiv.org/html/2303.04137v5#A1.SS4). It executed 8 before replanning in simulation and 6 on the physical robot <Cite id="diffusion-policy-2023" />. The prediction horizon $T_p$ counts the actions in the plan. The execution horizon $T_a$ counts the actions the robot carries out before planning again from a fresh observation. At 10 Hz, executing 8 actions takes 0.8 seconds.
 
 <RecedingHorizon className="my-6" />
 

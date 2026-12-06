@@ -513,9 +513,9 @@ export function RecedingHorizon({
       method={
         <>
           <p>
-            Each plan predicts T_p actions; the robot executes the first T_a, drops the rest and plans
-            again. The preset is Diffusion Policy&apos;s T_p = {defaults.tp}, T_a = {defaults.ta} at{' '}
-            {CONTROL_HZ} Hz, drawn as a schematic tape bench.
+            Each plan predicts T_p actions. The robot executes the first T_a, drops the rest and plans
+            again. The preset uses {defaults.tp} predicted and {defaults.ta} executed actions from
+            simulated Push-T. The figure plays them at {CONTROL_HZ} Hz.
           </p>
           <ChartDescription
             id={descriptionId}
@@ -532,7 +532,7 @@ export function RecedingHorizon({
           />
         </>
       }
-      source="Replanning schematic; the preset uses the Diffusion Policy setting of 16 planned steps and 8 executed, at 10 steps a second (Chi et al., 2023)."
+      source="Chi et al. (2023), simulated Push-T. Diffusion Policy predicted 16 actions and executed 8 before replanning."
     />
   );
 }
