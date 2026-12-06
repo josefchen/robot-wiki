@@ -1,6 +1,6 @@
 ---
 title: "Knowledge Insulation"
-description: "How knowledge insulation trains a robot policy and how researchers tested whether a robot could pick the object named in an instruction."
+description: "How knowledge insulation trains a robot policy and how researchers tested which object the robot tried to pick up when given an instruction."
 domain: manipulation
 slug: knowledge-insulation
 order: 12
@@ -56,7 +56,9 @@ import { MotInsulation } from '@/components/interactive/mot-insulation';
 
 <Term id="knowledge-insulation">Knowledge insulation</Term> (KI) trains a robot’s vision-language backbone to predict discrete action tokens. A separate <Term id="flow-matching">flow-matching</Term> expert uses the backbone’s features to predict continuous movements. Its training gradients stop at the backbone.
 
-In a [drawer task in a new scene (Figure 4b)](https://arxiv.org/html/2505.23705v1#S6.F4.sf2), the insulated model more often tried to pick up the object named in the instruction than the authors’ joint-training baseline. The baseline let the expert’s gradients through. Figure 4a scores how much of the drawer task each robot completed <Cite id="knowledge-insulation-paper-2025" />.
+In a [drawer task in a new scene (Figure 4b)](https://arxiv.org/html/2505.23705v1#S6.F4.sf2), an instruction named the object to pick up. The insulated model tried to pick the named object more often than the baseline that let the expert’s gradients through.
+
+The separate [five-point task score](https://arxiv.org/html/2505.23705v1#A1.SS2.SSS1.Px1) gives one point for opening the drawer, one for each of three objects placed inside and one for closing it <Cite id="knowledge-insulation-paper-2025" />.
 
 <MotInsulation className="my-6" />
 

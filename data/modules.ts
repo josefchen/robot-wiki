@@ -291,7 +291,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'knowledge-insulation',
     'Knowledge Insulation',
-    'A drawer test measures whether the robot picks the object you name.',
+    'A drawer test tracks which object the robot tries to pick up.',
   ],
   [
     'manipulation',
