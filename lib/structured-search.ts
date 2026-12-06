@@ -21,6 +21,7 @@ import {
 import { roundsInWindow } from './rounds.ts';
 import { formatShortDate } from './market-map.ts';
 import { foldGreekToAscii } from './greek-transliteration.ts';
+import { wikiSearchSubject } from './wiki-search-subject.ts';
 
 export const STRUCTURED_INDEX_PATH = '/search-index.json';
 
@@ -648,8 +649,9 @@ export async function createStructuredSearchClient(): Promise<StructuredSearchCl
   let names: ReturnType<typeof entityNames> | undefined;
   let financeNames: Map<string, StructuredHit[]> | undefined;
   return {
-    async search(query: string) {
-      if (!query.trim()) return [];
+    async search(input: string) {
+      const query = wikiSearchSubject(input);
+      if (!query) return [];
       const words = nameWords(query);
       const question = words.length >= 2 && (/[?？]/u.test(query) || QUESTION_START.test(words[0]));
       const exactName = words.map(foldGreekToAscii).join(' ');
@@ -684,7 +686,9 @@ export async function createStructuredSearchClient(): Promise<StructuredSearchCl
           .filter(hit => !requested || hit.type === requested);
         return mentioned.length ? mentioned : descriptiveMatches(words, question, index, requested);
       }
-      return toStructuredHits(index.search(query));
+      // For a wiki-qualified topic, each directory match must cover the topic.
+      // A company called “Shadow Robot” alone cannot answer “robot simulator wiki”.
+      return toStructuredHits(index.search(query, query !== input.trim() ? { combineWith: 'AND' } : {}));
     },
   };
 }

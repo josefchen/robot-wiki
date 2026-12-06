@@ -16,6 +16,7 @@
 import { exactSearchQuestion, relatedSearchQuestion, type QuestionSource } from '../data/article-questions';
 import { foldGreekToAscii } from './greek-transliteration';
 import { PUBLIC_IDENTITY } from './identity';
+import { wikiSearchSubject } from './wiki-search-subject';
 
 /** One rendered prose result. */
 export type SearchHit = {
@@ -488,7 +489,8 @@ async function partialQuestionHits(lookup: PagefindLookup, terms: string[]): Pro
     .map(({ hit }) => hit);
 }
 
-export async function searchPagefind(lookup: PagefindLookup, query: string): Promise<SearchHit[]> {
+export async function searchPagefind(lookup: PagefindLookup, input: string): Promise<SearchHit[]> {
+  const query = wikiSearchSubject(input);
   // The arm's published name is SO-100. A bare “SO 100” would otherwise match
   // pages that happen to contain both “so” and the number 100.
   const indexedQuery = /^\s*so[\s\p{Pd}]?100\s*$/iu.test(query) ? 'SO-100' : query;

@@ -656,6 +656,23 @@ describe('reader questions in prose search', () => {
     expect(await searchPagefind(lookup, 'How do quadrupeds use whole-body skills learned in simulation?')).toEqual([]);
   });
 
+  it.each([
+    ['robot simulator wiki', 'robot simulator'],
+    ['robotic kinematics WIKI', 'robotic kinematics'],
+    ['Shadow Robot on Robot Wiki', 'Shadow Robot'],
+    ['Robot Wiki', 'Robot Wiki'],
+    ['ROS Wiki', 'ROS Wiki'],
+    ['what is a wiki', 'what is a wiki'],
+    ['robot simulator wikipedia', 'robot simulator wikipedia'],
+  ])('looks up the subject of %s as %s', async (input, subject) => {
+    const terms: string[] = [];
+    await searchPagefind(async term => {
+      terms.push(term);
+      return { results: [] };
+    }, input);
+    expect(terms[0]).toBe(subject);
+  });
+
   it.each(['robotic kinematics', 'robotics kinematics', 'kinematics of robotics'])(
     'returns the published article for the qualified title %s even when it lacks the literal phrase',
     async (query) => {
