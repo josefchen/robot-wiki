@@ -12,7 +12,7 @@ import { checkCartonArchive, checkDexScale, checkGeminiTasks } from './review-ta
 import { checkGripWorld, checkPlannerWait, checkRobotZeroSelection } from './review-world-models.mjs';
 import { checkBowlCollection, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkMoonlakeSorts, checkTactileTrials, checkTouchTwin, checkWorldLabsCheckpoints } from './review-transfer-evidence.mjs';
 import { checkConsecutiveChunks, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution, checkSeeingTouch, checkTianjiGrasp } from './review-execution-evidence.mjs';
-import { checkBuildVideoQuote, checkEgoHomePlate, checkGelloParts, checkIndexPayout, checkMarketPrices, checkPaidDelivery, checkPerceptronTimeline, checkQuoteTerms, checkReviewScores, checkScoredAttempts } from './review-market-prices.mjs';
+import { checkBuildVideoQuote, checkEgoHomePlate, checkGelloParts, checkIndexPayout, checkKonveryCapacity, checkMarketPrices, checkPaidDelivery, checkPerceptronTimeline, checkQuoteTerms, checkReviewScores, checkScoredAttempts } from './review-market-prices.mjs';
 import { checkAgiBotAttempts, checkCameraFault, checkEpicNarration, checkHeirSessions, checkNestedSample, checkRoboMindCounts, checkRosettaPresses, checkTriRecordingHours } from './review-dataset-evidence.mjs';
 import { checkSurgicalDecisions, checkSutureTrials } from './review-surgical-decisions.mjs';
 import { checkArmOrders, checkArmParts, checkCaptureViews, checkDoneSignals } from './review-capture-evidence.mjs';
@@ -332,6 +332,7 @@ export async function checkTrialCounts() {
     ['content/data-hardware/data-market.mdx', body => checkReviewScores(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkScoredAttempts(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkPaidDelivery(body, readPublic)],
+    ['content/data-hardware/data-market.mdx', body => checkKonveryCapacity(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkQuoteTerms(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkBuildVideoQuote(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkPerceptronTimeline(body, readPublic)],

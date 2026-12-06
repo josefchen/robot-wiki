@@ -7,6 +7,12 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'konvery-shift-recordings-2026',
+    title: '恺望数据创始人兼CEO于旭：单月新增订单超亿元 高质量数据如何服务场景？|财专访',
+    authors: ['Bin Wang'], year: 2026, venue: 'Cailian Press, interview with Konvery founder Yu Xu, 5 December',
+    url: 'https://m.cls.cn/detail/2553912', type: 'press',
+  },
+  {
     id: 'rosetta-touch-2026', title: 'Rosetta Touch: a force-matched tactile dataset across sensors',
     authors: ['Jingchao Hou', 'Gabriele M. Caddeo', 'Pasquale Marra', 'Francesco Donato', 'Raffaello Camoriano', 'Lorenzo Natale'],
     year: 2026, arxiv: '2611.41552', url: 'https://arxiv.org/abs/2611.41552v1', type: 'paper',

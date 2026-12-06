@@ -10,6 +10,23 @@ const categories = [
 ];
 const dollars = text => Number(text.replaceAll(',', ''));
 
+export async function checkKonveryCapacity(body, read) {
+  const url = CITATIONS.find(entry => entry.id === 'konvery-shift-recordings-2026').url;
+  const dom = new JSDOM(await read(url));
+  try {
+    const paragraph = [...dom.window.document.querySelectorAll('p')].find(p => p.textContent.includes('设备数量和人员采集时间'));
+    const estimate = paragraph?.textContent.match(/月度约([\d.]+)万小时的生产能力/);
+    if (!estimate) throw new Error('Monthly capacity estimate based on device count and staff time is missing');
+    const monthlyHours = Number(estimate[1]) * 10000;
+    const passage = body.split('\n').find(line => line.includes('<Cite id="konvery-shift-recordings-2026"')) ?? '';
+    const printed = passage.match(/collection capacity at about ([\d,]+) hours a month from device counts and staff time/);
+    return { url, unit: 'estimated hours of collection capacity per month', monthlyHours,
+      matches: Number.isSafeInteger(monthlyHours) && monthlyHours > 0 && monthlyHours === Number(printed?.[1].replaceAll(',', '')) };
+  } finally {
+    dom.window.close();
+  }
+}
+
 export async function checkGelloParts(body, read) {
   const url = GELLO_UR5_PARTS_URL;
   const dom = new JSDOM(await read(url));
