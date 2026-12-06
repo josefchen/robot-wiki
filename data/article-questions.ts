@@ -1,3 +1,5 @@
+import { GELLO_UR5_PARTS_URL } from './teleop-rigs.ts';
+
 export interface TableComparison {
   row: string;
   column: string;
@@ -93,7 +95,10 @@ const questions: readonly ArticleQuestion[] = [
   {
     label: 'What did the original GELLO controllers cost in parts?',
     href: '/data-hardware/teleop-rigs/#gello-copies-the-arm-in-printed-parts',
+    searchPhrases: ['GELLO controller cost', 'GELLO UR5 controller cost'],
+    answerExcerpt: 'The original GELLO parts lists total $272.18 for UR5, $278.18 for xArm and $287.20 for Franka. Each total covers the purchased hardware for one controller. The lab supplies the robot arm and prints the links and gripper.',
     citations: ['gello-assembly-guide', 'gello-2023'],
+    source: { label: 'UR5 controller parts list', url: GELLO_UR5_PARTS_URL },
   },
   {
     label: 'How far can robot arms reach, and how precisely can they return to the same spot?',

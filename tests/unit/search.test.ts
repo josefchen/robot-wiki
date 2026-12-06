@@ -687,6 +687,20 @@ describe('reader questions in prose search', () => {
     }
   });
 
+  it('takes GELLO cost lookups to the original controllers and the UR5 parts table', async () => {
+    const lookup = async () => ({results: []});
+    for (const query of ['GELLO controller cost', 'GELLO UR5 controller cost', 'What did the original GELLO controllers cost in parts?']) {
+      const [lead] = await searchPagefind(lookup, query);
+      expect(lead.url).toBe('/data-hardware/teleop-rigs/#gello-copies-the-arm-in-printed-parts');
+      expect(lead.excerpt).toContain('$272.18 for UR5');
+      expect(lead.excerpt).toContain('one controller');
+      expect(lead.source?.url).toContain('#h.f7hzfvpx3f7v');
+    }
+    for (const query of ['teleoperation rig cost', 'active YAM GELLO controller cost']) {
+      expect(await searchPagefind(lookup, query)).toEqual([]);
+    }
+  });
+
   it('points the humanoid transfer question to the physical trials and their original paper', async () => {
     const lookup = async () => ({results: []});
     const [lead] = await searchPagefind(lookup, 'How do humanoids use whole-body skills learned in simulation?');
