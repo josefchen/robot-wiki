@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { track } from '@vercel/analytics';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import * as papers from '@/lib/arxiv-search';
 import type { SearchClient, SearchHit } from '@/lib/search';
 import type { StructuredHit } from '@/lib/structured-search';
 
@@ -66,6 +67,26 @@ describe('SearchInterface', () => {
     }
     expect(vi.mocked(track).mock.calls).toEqual(analyticsEnabled
       ? [['Search result opened'], ['Search source opened']] : []);
+  });
+
+  it.each([true, false])('counts a chapter reached by title only with analytics enabled (%s)', async (analyticsEnabled) => {
+    const title = 'Action Chunking and Exploratory Data Collection';
+    mockParams = new URLSearchParams({ q: title });
+    const lookup = vi.spyOn(papers, 'findPaperCitations').mockResolvedValue({
+      id: '2507.09061', title, hits: [{ ...hit(), url: '/manipulation/action-chunking/#ref-zhang-chunking-exploration-2025' }],
+    });
+    try {
+      render(<SearchInterface analyticsEnabled={analyticsEnabled} debounceMs={0}
+        loadClient={clientWith(async () => [])} loadStructured={structuredClientWith(async () => [])} />);
+      const link = await screen.findByRole('link', { name: ACT_RESULT });
+      link.addEventListener('click', event => event.preventDefault(), { once: true });
+      fireEvent.click(link);
+      expect(lookup).toHaveBeenCalledWith(title, 'title');
+      expect(vi.mocked(track).mock.calls).toEqual(analyticsEnabled
+        ? [['Search result opened'], ['Paper title result opened']] : []);
+    } finally {
+      lookup.mockRestore();
+    }
   });
 
   it('renders one labeled search input with an idle prompt', () => {
