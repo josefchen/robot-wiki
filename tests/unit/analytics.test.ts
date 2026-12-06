@@ -13,6 +13,33 @@ vi.mock('@vercel/analytics', () => ({ track: vi.fn() }));
 vi.mock('@vercel/analytics/next', () => ({ Analytics: () => null }));
 
 describe('anonymous analytics', () => {
+  it('counts openings of the BridgeData project from Major Datasets without sending link or visitor details', () => {
+    const oldUrl = location.href;
+    const { unmount } = render(createElement(AnonymousAnalytics));
+    const link = document.createElement('a');
+    const child = link.appendChild(document.createElement('span'));
+    document.body.appendChild(link);
+    vi.mocked(track).mockClear();
+    try {
+      link.href = 'https://rail-berkeley.github.io/bridgedata/';
+      history.replaceState(null, '', '/data-hardware/');
+      fireEvent.click(child);
+      history.replaceState(null, '', '/data-hardware/datasets/?q=example#section');
+      link.search = 'other=1';
+      fireEvent.click(child);
+      link.search = '';
+      link.addEventListener('click', event => event.preventDefault(), { once: true });
+      fireEvent.click(child);
+      fireEvent.click(child);
+      expect(vi.mocked(track).mock.calls).toEqual([['BridgeData project opened']]);
+    } finally {
+      unmount();
+      link.remove();
+      history.replaceState(null, '', oldUrl);
+      vi.mocked(track).mockClear();
+    }
+  });
+
   it('counts the specific UR5 source only on its article and sends only the event name', () => {
     const oldUrl = location.href;
     const { unmount } = render(createElement(AnonymousAnalytics));

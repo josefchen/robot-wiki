@@ -5,6 +5,35 @@ import { ROBOT_POINTS } from '../lib/data-scaling.ts';
 
 const hf = 'https://huggingface.co/api/datasets/';
 
+export async function checkBridgeCollection(body, read) {
+  const record = DATASETS.find(row => row.id === 'bridgedata-v2');
+  const dom = new JSDOM(await read(record.url));
+  try {
+    const heading = [...dom.window.document.querySelectorAll('h2')].find(h => h.textContent.trim() === 'Dataset Composition');
+    const list = heading?.parentElement.querySelector('ul');
+    const totals = [...list?.children ?? []];
+    const trajectories = totals.find(li => /trajectories/i.test(li.firstChild?.textContent ?? ''));
+    const counts = [...trajectories?.querySelectorAll('li') ?? []].map(li => li.textContent.trim());
+    const quantity = (lines, pattern) => {
+      const match = lines.map(line => line.match(pattern)).find(Boolean);
+      if (!match) throw new Error('Missing BridgeData collection count for ' + pattern);
+      return Number(match[1].replaceAll(',', ''));
+    };
+    const episodes = quantity([trajectories?.firstChild?.textContent.trim() ?? ''], /^([\d,]+) trajectories$/);
+    const environments = quantity(totals.map(li => li.textContent.trim()), /^(\d+) environments$/);
+    const teleoperated = quantity(counts, /^([\d,]+) teleoperated demonstrations$/);
+    const scripted = quantity(counts, /^([\d,]+) rollouts from a scripted pick-and-place policy$/);
+    const number = n => n.toLocaleString('en-US');
+    return { url: record.url, unit: 'physical trajectories by collection method and environments for the whole dataset',
+      episodes, environments, teleoperated, scripted, matches: teleoperated + scripted === episodes &&
+        record.episodes === episodes && record.scenes === environments &&
+        body.includes(number(episodes) + ' trajectories across ' + environments + ' environments') &&
+        body.includes(number(teleoperated) + ' VR-teleoperated demonstrations and ' + number(scripted) + ' scripted pick-and-place runs') };
+  } finally {
+    dom.window.close();
+  }
+}
+
 export async function checkRosettaPresses(body, read) {
   const url = 'https://arxiv.org/html/2611.41552v1#S4.T2';
   const dom = new JSDOM(await read(url));

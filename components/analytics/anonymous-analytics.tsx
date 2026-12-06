@@ -28,13 +28,15 @@ export function redactAnalyticsEvent(
 }
 
 export function AnonymousAnalytics() {
-  // The same parts list appears in prose, the comparison and the references.
   useEffect(() => {
     function onClick(event: MouseEvent) {
-      if (location.pathname.replace(/\/$/, '') !== '/data-hardware/teleop-rigs') return;
-      const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
-      if (!event.defaultPrevented && link?.getAttribute('href') === GELLO_UR5_PARTS_URL) {
+      if (event.defaultPrevented || !(event.target instanceof Element)) return;
+      const article = location.pathname.replace(/\/$/, '');
+      const href = event.target.closest('a[href]')?.getAttribute('href');
+      if (article === '/data-hardware/teleop-rigs' && href === GELLO_UR5_PARTS_URL) {
         track('GELLO UR5 parts list opened');
+      } else if (article === '/data-hardware/datasets' && href === 'https://rail-berkeley.github.io/bridgedata/') {
+        track('BridgeData project opened');
       }
     }
     document.addEventListener('click', onClick);
