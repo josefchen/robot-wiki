@@ -475,7 +475,7 @@ export function SearchInterface({
             <p className="max-w-prose text-base leading-relaxed text-text">
               {result.paperTitle}{' '}
               <a className="ink-link whitespace-nowrap" href={`https://arxiv.org/abs/${result.paperId}`}
-                aria-label={`Read ${result.paperTitle} on arXiv`}
+                aria-label={`Read on arXiv, ${result.paperTitle}`}
                 onClick={analyticsEnabled ? () => track('Search source opened') : undefined}>
                 Read on arXiv
               </a>
