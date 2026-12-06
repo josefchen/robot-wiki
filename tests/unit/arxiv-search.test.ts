@@ -6,6 +6,7 @@ import type { PaperCitations } from '@/lib/arxiv-search';
 describe('exact paper identifiers', () => {
   it.each([
     ['2304.13705', '2304.13705', ''],
+    ['arXiv:2406.10454 on Robot Wiki', '2406.10454', ''],
     ['  arXiv: 2304.13705v3  ', '2304.13705', 'v3'],
     ['http://www.arxiv.org/abs/0704.0001', '0704.0001', ''],
     ['https://arxiv.org/html/2403.12945v1#S3', '2403.12945', 'v1'],

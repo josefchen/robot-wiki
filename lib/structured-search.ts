@@ -687,16 +687,26 @@ export async function createStructuredSearchClient(): Promise<StructuredSearchCl
         return mentioned.length ? mentioned : descriptiveMatches(words, question, index, requested);
       }
       if (query === input.trim()) return toStructuredHits(index.search(query));
-      const matches = index.search(query, { combineWith: 'AND' });
+      const last = words.at(-1)?.toLowerCase() ?? '';
+      const type = words.length > 1 && /^(companies|methods|datasets)$/.test(last) ? catalogType(last) : undefined;
+      const topic = type ? words.slice(0, -1) : words;
+      // Keep names as typed. A regular plural can also match its singular,
+      // even when the index's fuzzy tolerance does not cover both endings.
+      const alternatives = topic.map(word => {
+        if (word.length <= 4 || !/s$/iu.test(word) || /(?:ss|us|is|ics)$/iu.test(word)) return word;
+        return { combineWith: 'OR' as const, queries: [word, word.slice(0, -1)] };
+      });
+      const matches = index.search({ combineWith: 'AND', queries: alternatives },
+        { filter: item => !type || item.type === type });
       // Several companies share a simulation category even when their own
       // descriptions cover only hardware. Prefer entries that explain the match.
-      const hasTopic = words.some(word => productWord(word) !== 'robot');
+      const hasTopic = topic.some(word => productWord(foldGreekToAscii(word)) !== 'robot');
       const described = matches.filter(item => {
         const visible = new Set(nameWords(item.title + ' ' + item.snippet).map(foldGreekToAscii).map(productWord));
         return Object.keys(item.match).map(productWord).some(word =>
           (!hasTopic || word !== 'robot') && visible.has(word));
       });
-      return toStructuredHits(described.length ? described : matches);
+      return toStructuredHits(described.length || type ? described : matches);
     },
   };
 }
