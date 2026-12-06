@@ -29,7 +29,7 @@ function passButton(name: RegExp) {
 }
 
 function stopGradientToggle() {
-  return screen.getByRole('button', { name: /protect language skills/i });
+  return screen.getByRole('button', { name: /block expert updates to the backbone/i });
 }
 
 /** Reduced motion: every change lands on its rest pose at once, so the drawn shapes can be read. */
@@ -80,7 +80,7 @@ describe('MotInsulation', () => {
     const { container } = render(<MotInsulation />);
     expect(passButton(/backward pass/i)).toHaveAttribute('aria-pressed', 'true');
     expect(stopGradientToggle()).toHaveAttribute('aria-pressed', 'true');
-    expect(stopGradientToggle()).toHaveTextContent('Protect language skills: On');
+    expect(stopGradientToggle()).toHaveTextContent('Block expert updates to the backbone: On');
     expect(screen.getByTestId('gradient-barrier')).toBeInTheDocument();
     expect(screen.getByTestId('language-score')).toHaveTextContent(
       String(LANGUAGE_SCORE_MAX),
@@ -89,7 +89,7 @@ describe('MotInsulation', () => {
       `${LAYER_COUNT} / ${LAYER_COUNT}`,
     );
     expect(container.querySelector('[data-figure-title]')).toHaveTextContent(
-      'Protecting language also speeds up learning robot movements',
+      'Which training signals reach the backbone?',
     );
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Knowledge insulation');
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
@@ -99,7 +99,7 @@ describe('MotInsulation', () => {
     const notes = container.querySelectorAll('[data-figure-annotation]');
     expect(notes).toHaveLength(1);
     expect(notes[0].textContent).toBe(
-      "Shut valves stop movement lessons, so they can't overwrite what the model knows",
+      'The stop-gradient blocks updates from the expert. FAST action tokens still train the backbone.',
     );
     expect(notes[0].closest('[data-figure-stage]')).not.toBeNull();
     expect(notes[0].closest('svg')).toBeNull();

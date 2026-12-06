@@ -82,6 +82,10 @@ describe('sim2real friction model', () => {
     expect(formatMu(DEFAULT_REAL_MU)).toBe('0.80');
     expect(formatPct(0.97)).toBe('97%');
     expect(formatPct(0.7375)).toBe('74%');
+    expect(formatPct(drSuccess(0.5, 0.2))).toBe('just under 50%');
+    expect(formatPct(0.5)).toBe('50%');
+    expect(formatPct(0)).toBe('0%');
+    expect(formatPct(pointSuccess(1.5))).toBe('under 1%');
   });
 });
 

@@ -100,9 +100,12 @@ export function formatMu(mu: number): string {
   return mu.toFixed(2);
 }
 
-/** "74%": whole-percent success for readouts. */
+/** Round the model rates without crossing the diagram’s 50% standing threshold or implying an impossible crossing. */
 export function formatPct(success: number): string {
-  return `${Math.round(success * 100)}%`;
+  const percent = Math.round(success * 100);
+  if (percent === 0 && success > 0) return 'under 1%';
+  if (percent === 50 && success < 0.5) return 'just under 50%';
+  return `${percent}%`;
 }
 
 /* ------------------------------------------------------------------ */

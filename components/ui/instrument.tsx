@@ -304,7 +304,7 @@ export function PresetGroup<T extends string>({ label, presets, value, onChange,
 /** The two ends of a slider in words, under its track. */
 export function SliderEnds({ low, high }: { low: ReactNode; high: ReactNode }) {
   return (
-    <div aria-hidden="true" data-slider-ends="" className="flex justify-between gap-3 font-sans text-[12px] text-text-dim">
+    <div aria-hidden="true" data-slider-ends="" className="flex justify-between gap-3 font-sans text-sm text-text-dim">
       <span>{low}</span>
       <span>{high}</span>
     </div>
@@ -329,7 +329,7 @@ export function InstrumentReadout({
     <p
       aria-live="polite"
       data-figure-readout=""
-      className={cx('font-sans text-[12px] leading-normal tabular-nums text-text', className)}
+      className={cx('font-sans text-base leading-normal tabular-nums text-text', className)}
       {...props}
     >
       {children}
@@ -357,7 +357,7 @@ export function InstrumentLegend({
       data-instrument-legend
       data-figure-legend=""
       className={cx(
-        'flex flex-wrap items-center gap-x-4 gap-y-1 font-sans text-[12px] leading-normal text-text-dim',
+        'flex flex-wrap items-center gap-x-4 gap-y-1 font-sans text-sm leading-normal text-text-dim',
         className,
       )}
       {...props}

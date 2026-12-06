@@ -6,7 +6,6 @@ import { ChartDescription } from '@/components/ui/chart-description';
 import { InstrumentFigure, PlotStage, PresetGroup, type Preset } from '@/components/ui/instrument';
 import { FigureStage, StageReadout } from '@/components/motion/figure-frame';
 import { CHART_STROKE, CHART_STRUCTURE, CHART_TYPE, StageAnnotation, roleColour } from '@/components/motion/chart';
-import { useEasedValue } from '@/components/motion/use-eased-value';
 
 /**
  * ScannedTwinCheck: a 3D-scanned copy of a lab is not automatically a
@@ -15,10 +14,8 @@ import { useEasedValue } from '@/components/motion/use-eased-value';
  * 0.18, because agents exploited the simulator's collision dynamics. After
  * they tuned the simulation parameters the correlation rose to 0.844.
  *
- * The one control picks the simulator. The bar glides between the two
- * published correlations on the motion curve, with the other value kept
- * as a dashed reference; reduced motion jumps. Both values are the
- * paper's.
+ * Selecting a simulator places the bar at its measured correlation and
+ * marks the other measurement with a dashed line.
  */
 
 type SimId = 'scanned' | 'tuned';
@@ -58,9 +55,8 @@ export function ScannedTwinCheck({ className }: { className?: string }) {
   const [simId, setSimId] = useState<SimId>(DEFAULT_SIM);
   const sim = SIMS.find((s) => s.id === simId)!;
   const other = SIMS.find((s) => s.id !== simId)!;
-  const shown = useEasedValue(sim.correlation);
   const accent = roleColour('highlight');
-  const end = f(sx(shown));
+  const end = f(sx(sim.correlation));
 
   return (
     <InstrumentFigure

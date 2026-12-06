@@ -177,7 +177,6 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
   const citationFor = useCitationLookup();
   const citation = citationFor(KNOWLEDGE_INSULATION_CITATION_ID);
 
-  const corrupted = pass === 'backward' && !stopGradient;
   const actionColour = roleColour('action');
 
   // The drawing renders the rest pose; the loop eases from what is on screen to it.
@@ -256,12 +255,6 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
   }
   const description = `${pass === 'forward' ? 'Forward' : 'Backward'} pass, ${step} of ${LAYER_COUNT} layers. ${flow} The illustrative instruction score is ${score} out of 100.`;
 
-  // The note that used to sit at the wall now leads the hint under the drawing.
-  const note = barrier
-    ? "Shut valves stop movement lessons, so they can't overwrite what the model knows"
-    : corrupted
-      ? 'With the valves open, movement lessons seep into the language side'
-      : 'Going forward, the arm side reads what the language side sees';
   const passed = states.filter((s) => s.sidewaysAttention || s.gradientCrosses).length;
   const readout = `${pass === 'backward' ? 'Learning corrections' : 'Information flowing to the arm'} · ${step} of ${LAYER_COUNT} layers reached · ${barrier ? 'valves shut' : `${passed} valves open`}`;
 
@@ -343,7 +336,7 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
       figureId="mot-insulation"
       className={className}
       kicker="Knowledge insulation"
-      heading="Protecting language also speeds up learning robot movements"
+      heading="Which training signals reach the backbone?"
       controls={
         <button
           data-brand-control-id="control:selection"
@@ -353,7 +346,7 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
           onClick={toggleStopGradient}
           className={INSTRUMENT_TOGGLE_CLASS}
         >
-          Protect language skills: {stopGradient ? 'On' : 'Off'}
+          Block expert updates to the backbone: {stopGradient ? 'On' : 'Off'}
         </button>
       }
       adjust={
@@ -410,14 +403,14 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
           style={{ ['--anatomy-view-width' as string]: `${WIDTH}px` }}
           footer={
             <>
-              <span data-anatomy-hint="" className="font-sans text-[12px] leading-normal text-text-dim">
-                <span data-figure-annotation="">{note}</span>
+              <span data-anatomy-hint="" className="font-sans text-sm leading-normal text-text-dim">
+                <span data-figure-annotation="">{flow}</span>
               </span>
               <span
                 ref={readoutRef}
                 data-figure-readout=""
                 data-readout=""
-                className="ml-auto text-right font-sans text-[12px] leading-normal tabular-nums text-text"
+                className="ml-auto text-right font-sans text-base leading-normal tabular-nums text-text"
               >
                 {readout}
               </span>

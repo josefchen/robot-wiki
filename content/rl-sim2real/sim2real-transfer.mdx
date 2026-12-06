@@ -87,16 +87,6 @@ An arm learns to push a block across a simulated table. On the real table the bl
 
 <FrictionTransfer className="my-6" />
 
-<div className="my-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-  <Stat label="RMA adapts in" value="< 1 s" note="A1 quadruped, no fine-tuning" accent />
-  <div data-testid="splatsim-transfer-stat">
-    <Stat label="SplatSim on the real arm" value="86.25%" note="138 of 160 trials after simulated demonstrations" />
-    <Cite id="splatsim-2024" />
-  </div>
-  <Stat label="Sim and real co-training" value="+38%" note="average real-world gain" />
-  <Stat label="ASAP kick tracking error" value="50.2 mm" note="from 61.2 mm, Unitree G1" />
-</div>
-
 ## Domain randomization makes reality one more variation
 
 <Term id="domain-randomization">Domain randomization</Term> refers to randomly perturbing aspects of the simulator during training such that the real environment becomes one more instance of perturbed dynamics or appearance. In 1995 Jakobi and colleagues observed that sim-to-real transfer was dependent on the amount of noise added in simulation <Cite id="jakobi-1995" />. Tobin and colleagues randomized texture, illumination and camera pose, and showed that an object localization network trained only on those images could localize objects to about 1.5 cm in real webcam images <Cite id="tobin-2017" />.
@@ -238,7 +228,11 @@ Suppose a camera records one approach to a junction. An engineer renders it agai
 <span id="the-levers-nobody-demos" />
 ## Data mix and hardware also decide transfer
 
-Blending simulated trajectories with real ones improved downstream policy performance in the real world by 38% on average <Cite id="sim-real-cotraining-2025" />, primarily because it encourages compatible policy representations <Cite id="lei-cotraining-2026" />. RL training in simulation anchored on real data improves real success by 24% and 20% for OpenVLA and π0.5 respectively <Cite id="rl-co-2026" />. Other work has emphasized the importance of designing the action space, noting that it "plays a crucial role in reducing the sim-to-real gap" <Cite id="reality-gap-survey-2026" />.
+Maddukuri and colleagues tested six tasks on a Panda arm and a GR-1 humanoid. Average physical success rose from **45.3% with real demonstrations alone to 83.2% with real and simulated demonstrations**, about 38 percentage points. The authors tested three training checkpoints and used the best result for each task. Closing the Panda’s door improved from 10% to 100%. Moving a milk container on the GR-1 improved from 50% to 80% <Cite id="sim-real-cotraining-2025" />. [Six task results](https://arxiv.org/html/2503.24361v2#S4.T1) · [How the checkpoints were evaluated](https://arxiv.org/html/2503.24361v2#S8.SS8)
+
+A separate four-task experiment asked what reinforcement learning in simulation added to supervised training on the same mix of real and simulated demonstrations. Mean physical success rose from **40.0% to 64.0% for OpenVLA** and **45.9% to 66.1% for π0.5**, gains of 24.0 and 20.2 percentage points. The authors tested one trained checkpoint in two sessions <Cite id="rl-co-2026" />. [Four task results and training conditions](https://arxiv.org/html/2602.12628v5#S5.T1)
+
+Lei and colleagues studied how a policy represents the two sources of data. They found that the learned features can align across simulation and hardware while retaining information about which domain an example came from <Cite id="lei-cotraining-2026" />.
 
 <RowComparison>
 

@@ -17,7 +17,11 @@ for (const { route, id, width } of placements) {
     await expect(canvas).toBeFocused({ timeout: 20000 });
     await expect(viewer.getByText('Arrow keys turn the view. + and − zoom.')).toBeVisible();
 
-    const pixels = () => canvas.evaluate(surface => (surface as HTMLCanvasElement).toDataURL());
+    // Focus can arrive during Fiber's first fitted frame, before WebGL has painted it.
+    const pixels = () => canvas.evaluate(async surface => {
+      await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+      return (surface as HTMLCanvasElement).toDataURL();
+    });
     const home = await pixels();
     await page.keyboard.press('ArrowRight');
     await expect.poll(async () => (await pixels()) !== home).toBe(true);

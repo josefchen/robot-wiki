@@ -20,9 +20,10 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
-  { date: '2026-12-06', domain: 'rl-sim2real', slug: 'sim2real-transfer', note: 'Identifies the physical recording in a cereal scooping demonstration.' },
+  { date: '2026-12-06', domain: 'manipulation', slug: 'knowledge-insulation', note: 'Shows which training signals still reach the backbone.' },
+  { date: '2026-12-06', domain: 'rl-sim2real', slug: 'sim2real-transfer', note: 'Checks simulated floor readings and two physical training comparisons.' },
   { date: '2026-12-06', domain: 'data-hardware', slug: 'open-source-robotics', note: 'Traces how high a simulated gripper lifted a sponge.' },
-  { date: '2026-12-06', domain: 'data-hardware', slug: 'data-market', note: 'Calculates what a generated hour costs for different tasks.' },
+  { date: '2026-12-06', domain: 'data-hardware', slug: 'data-market', note: 'Checks where a collection glove recorded contact.' },
   { date: '2026-12-05', domain: 'classical', slug: 'testing-robot-navigation', note: 'Scores two routes and traces an outdoor demo’s directions.' },
   { date: '2026-12-05', domain: 'adjacent', slug: 'autonomous-vehicles', note: 'Explains how a driving planner learns to recover.' },
   { date: '2026-12-05', domain: 'manipulation', slug: 'bc-foundations', note: 'Compares deliberate failures in training with a robot’s test results.' },

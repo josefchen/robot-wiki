@@ -38,8 +38,16 @@ describe('ScannedTwinCheck', () => {
     expect(screen.getByTestId('twin-stage')).toHaveAttribute('data-correlation', '0.18');
     expect(container.querySelector('[data-figure-annotation]')).toHaveTextContent('0.18: Sim scores barely predict real ones');
     expect(screen.getByTestId('twin-other')).toHaveTextContent('once tuned, 0.844');
+    const firstBar = screen.getByTestId('twin-bar');
+    const scannedEnd = Number(firstBar.getAttribute('x')) + Number(firstBar.getAttribute('width'));
+    const tunedEnd = Number(screen.getByTestId('twin-other').querySelector('line')!.getAttribute('x1'));
     const tuned = screen.getByTestId('twin-sim-tuned');
     fireEvent.click(tuned);
+    const bar = screen.getByTestId('twin-bar');
+    const other = screen.getByTestId('twin-other').querySelector('line')!;
+    // On selection the bar takes the position previously occupied by the reference.
+    expect(Number(bar.getAttribute('x')) + Number(bar.getAttribute('width'))).toBeCloseTo(tunedEnd);
+    expect(Number(other.getAttribute('x1'))).toBeCloseTo(scannedEnd);
     expect(tuned).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByTestId('twin-stage')).toHaveAttribute('data-correlation', '0.844');
     expect(container.querySelector('[data-figure-annotation]')).toHaveTextContent('0.844: Sim scores now track real ones');

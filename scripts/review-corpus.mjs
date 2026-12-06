@@ -566,7 +566,7 @@ if (values['out-dir']) {
   }
   if (report.plotLabels?.status === 'checked') {
     for (const view of report.plotLabels.viewports) {
-      console.log('Plot labels:', view.width, 'px,', view.labels, 'visible text elements,', view.findings.length, 'to inspect');
+      console.log('Plot labels:', view.width, 'px,', view.labels, 'visible SVG labels,', view.bandTexts, 'figure explanation text runs,', view.statFields, 'statistic labels and notes,', view.findings.length, 'to inspect');
     }
   } else if (report.plotLabels) console.log('Plot labels unverified:', report.plotLabels.detail);
   for (const result of report.liveChecks) console.log(basename(result.article), result.unit ?? result.detail, result.status);

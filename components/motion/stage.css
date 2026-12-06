@@ -377,31 +377,23 @@ details[data-figure-fold='method']:not([open])::details-content {
   line-height: 1.5;
 }
 
-/*
- * The stage bands: legend, readout and status line under the drawing.
- * Twelve pixels, ink for the one status line or readout, muted for the
- * label that says how the figure was made.
- */
+/* Keep the result the reader changes larger than its key and provenance. */
 [data-figure-frame] [data-figure-stage-band] {
-  font-size: 12px;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
 [data-figure-frame] [data-figure-status],
 [data-figure-frame] [data-scene-status] {
-  font-size: 12px;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: var(--muted);
 }
 
 [data-figure-frame] [data-figure-readout] {
-  font-size: 12px;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--ink);
-}
-
-[data-motion-scene] [data-figure-readout] {
-  font-size: 1rem;
 }
 
 [data-figure-frame] [data-figure-number] {
@@ -410,7 +402,7 @@ details[data-figure-fold='method']:not([open])::details-content {
 }
 
 [data-figure-frame] :is([data-figure-legend], [data-instrument-legend]) {
-  font-size: 12px;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 

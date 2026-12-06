@@ -31,6 +31,50 @@ export async function paperRows(read, url) {
   }
 }
 
+export async function checkCoTrainingMix(body, read) {
+  const url = 'https://arxiv.org/html/2503.24361v2#S4.T1';
+  const rows = await paperRows(read, url);
+  const tasks = rows[1];
+  if (tasks?.length !== 6 || rows[0]?.at(-1) !== 'Average') throw new Error('Check the six task columns in co-training table I.');
+  const results = ['Real', 'Real + DC + Prior'].map(label => {
+    const row = rows.find(cells => cells[0] === label);
+    if (row?.length !== tasks.length + 2 || row.slice(1).some(cell => !/^\d+(?:\.\d+)?%$/.test(cell))) {
+      throw new Error('Missing task rates for ' + label);
+    }
+    const rates = row.slice(1, -1).map(parseFloat);
+    const mean = (rates.reduce((sum, value) => sum + value, 0) / rates.length).toFixed(1);
+    return { label, mean, reported: row.at(-1), door: rates[tasks.indexOf('CloseDoor')], milk: rates[tasks.indexOf('MilkPnP')] };
+  });
+  const [real, mixed] = results;
+  const gain = Math.round(Number(mixed.mean) - Number(real.mean));
+  return { url, unit: 'mean physical success across six tasks, with real or mixed demonstrations', results, gain,
+    matches: results.every(row => row.mean + '%' === row.reported) && body.includes(url) &&
+      body.includes(real.mean + '% with real demonstrations alone to ' + mixed.mean + '% with real and simulated demonstrations') &&
+      body.includes('about ' + gain + ' percentage points') && body.includes('door improved from ' + real.door + '% to ' + mixed.door + '%') &&
+      body.includes('GR-1 improved from ' + real.milk + '% to ' + mixed.milk + '%') };
+}
+
+export async function checkReinforcedCoTraining(body, read) {
+  const url = 'https://arxiv.org/html/2602.12628v5#S5.T1';
+  const rows = await paperRows(read, url);
+  const [header, ...settings] = rows;
+  if (header?.[0] !== 'VLA Model' || header.at(-1) !== 'Avg' || header.length !== 7) throw new Error('Check the four-task RL-Co table.');
+  const results = ['OpenVLA', 'π0.5'].map(model => {
+    const start = settings.findIndex(row => row[0] === model);
+    if (start < 0) throw new Error('Missing policy group in RL-Co table: ' + model);
+    const group = settings.slice(start + 1, start + 3);
+    const rates = ['SFT Co-Training', 'RL-Co (Ours)'].map(method => {
+      const row = group.find(cells => cells[0] === method);
+      if (row?.length !== 6 || !/^\d+\.\d+\s*±/.test(row.at(-1))) throw new Error('Missing two-session average for ' + model + ' ' + method);
+      return parseFloat(row.at(-1)).toFixed(1);
+    });
+    return { model, supervised: rates[0], reinforced: rates[1], gain: (Number(rates[1]) - Number(rates[0])).toFixed(1) };
+  });
+  return { url, unit: 'four-task physical success across two sessions, supervised versus reinforcement learning', results,
+    matches: body.includes(url) && results.every(row => body.includes(row.supervised + '% to ' + row.reinforced + '% for ' + row.model)) &&
+      body.includes(results[0].gain + ' and ' + results[1].gain + ' percentage points') };
+}
+
 export async function checkAriseEdits(body, read, story = DEVELOPMENTS.find(row => row.id === 'arise-cable-edits')) {
   const url = 'https://arxiv.org/html/2612.00146v1#S5.T4';
   const dom = new JSDOM(await read(url));

@@ -1,11 +1,11 @@
 ---
 title: "Knowledge Insulation"
-description: "How a robot model can learn to move without erasing what its vision-language backbone knew, what the recipe buys, and where it falls short."
+description: "Which parts of a robot model learn from action tokens, continuous movements, images and language."
 domain: manipulation
 slug: knowledge-insulation
 order: 12
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
   - knowledge-insulation-paper-2025
   - knowledge-insulation-2025
@@ -54,21 +54,17 @@ seeAlso:
 ---
 import { MotInsulation } from '@/components/interactive/mot-insulation';
 
-<Term id="knowledge-insulation">Knowledge insulation</Term> (KI) trains a vision-language-action model so that learning to move does not erase what its pretrained backbone knew. KI trains the backbone to predict discretized actions, while a separate <Term id="flow-matching">flow-matching</Term> action expert generates continuous actions; gradients from the action expert are not back-propagated to the backbone <Cite id="knowledge-insulation-paper-2025" />.
+In <Term id="knowledge-insulation">knowledge insulation</Term> (KI), two parts of a robot model learn from a movement. The vision-language backbone predicts action tokens. A separate <Term id="flow-matching">flow-matching</Term> expert uses the backbone’s features to predict continuous movements. A stop-gradient keeps the expert’s training errors from changing the backbone. Action tokens, images and language still train it <Cite id="knowledge-insulation-paper-2025" />.
 
 <Image id="pi0-fast-table-bussing-2025" />
 
 <MotInsulation className="my-6" />
 
-<div className="my-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-  <Stat label="Training steps" value="7.5×" note="steps π0 needed relative to π0.5 + KI on table bussing" accent />
-  <Stat label="VLM backbone" value="3B params" note="per Physical Intelligence" />
-  <Stat label="Action expert" value="300M params" note="paper configuration" />
-</div>
-
 ## KI uses action tokens and an action expert at once
 
 The first VLAs wrote actions as words: RT-2 rounds each action number to one of 256 levels, as RT-1 did <Cite id="rt1-2022" /> <Cite id="rt2-2023" />. Physical Intelligence wanted finer control over fast movements <Cite id="knowledge-insulation-2025" />. Its π0 model paired PaliGemma with an action expert that predicts continuous movements <Cite id="paligemma-2024" /> <Cite id="pi0-2024" />. The team trained π0.5 in two stages, first with tokens and then with a new flow-matching expert <Cite id="pi05-2025" />. Knowledge insulation trains both together <Cite id="knowledge-insulation-paper-2025" />. OpenVLA also used 256 levels per action dimension <Cite id="openvla-2024" />.
+
+PaliGemma has about 3 billion parameters across vision and language. Its language model accounts for 2 billion. The separate action expert in this experiment has 300 million. The continuous-action loss trains this smaller network when insulation is on. [PaliGemma model card](https://huggingface.co/google/paligemma-3b-pt-224) · [Robot model architecture](https://arxiv.org/html/2505.23705v1#A2)
 
 ## A new expert damages the backbone
 

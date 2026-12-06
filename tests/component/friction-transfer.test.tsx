@@ -79,7 +79,7 @@ describe('floor test bed model', () => {
 describe('FrictionTransfer', () => {
   it('opens on a slightly slippery real floor: the one-floor robot at 24%, the many-floor robot at 74%', () => {
     const { container } = render(<FrictionTransfer />);
-    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('One-floor robot wins on its floor; many-floor robot copes widely');
+    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('Which robot keeps its footing as the floor changes?');
     expect(container.querySelector('[data-readout]')).toHaveTextContent('Tries without a fall: one-floor robot 24%, many-floor robot 74%');
     expect(realFloor()).toHaveValue('65');
     expect(screen.getByTestId('real-floor-carriage').getAttribute('transform')).toBe(carriageShift(OPENING_REAL_MU));
@@ -107,24 +107,36 @@ describe('FrictionTransfer', () => {
   it('puts the one-floor robot ahead on its own practice floor', () => {
     const { container } = render(<FrictionTransfer />);
     fireEvent.change(realFloor(), { target: { value: '80' } });
-    expect(screen.getByText('Real floor:').parentElement).toHaveTextContent('Real floor: same as the practice floor');
+    expect(screen.getByText('Real floor:').parentElement).toHaveTextContent('Real floor: 0.80 (same as the practice floor)');
     expect(container.querySelector('[data-readout]')).toHaveTextContent(readoutFor(0.8, DEFAULT_DR_RANGE));
     expect(readoutFor(0.8, DEFAULT_DR_RANGE)).toBe('Tries without a fall: one-floor robot 97%, many-floor robot 74%');
-    expect(screen.getByTestId('friction-note')).toHaveTextContent('On its own practice floor the one-floor robot does best');
+    expect(screen.getByTestId('friction-note')).toHaveTextContent('Both robots stand.');
     expect(screen.getByTestId('walker-back')).toHaveAttribute('data-pose', 'standing');
     expect(screen.getByTestId('walker-front')).toHaveAttribute('data-pose', 'standing');
     expect(screen.getByTestId('point-readout')).toHaveTextContent('97%');
     expect(screen.getByTestId('dr-readout')).toHaveTextContent('74%');
   });
 
+  it('keeps the pose explanation and the exact practice setting consistent with the floor slider', () => {
+    render(<FrictionTransfer />);
+    for (const value of ['70', '90']) {
+      fireEvent.change(realFloor(), { target: { value } });
+      expect(screen.getByTestId('walker-back')).toHaveAttribute('data-pose', 'standing');
+      expect(screen.getByTestId('walker-front')).toHaveAttribute('data-pose', 'standing');
+      expect(screen.getByTestId('friction-note')).toHaveTextContent('Both robots stand.');
+    }
+    expect(floorWords(0.79)).toBe('a bit more slippery');
+    expect(floorWords(0.81)).toBe('a bit grippier');
+  });
+
   it('keeps the many-floor robot going off the practice floor until the plate leaves its strips', () => {
     const { container } = render(<FrictionTransfer />);
     fireEvent.change(realFloor(), { target: { value: '110' } });
-    expect(container.querySelector('[data-readout]')).toHaveTextContent('one-floor robot 0%, many-floor robot 74%');
+    expect(container.querySelector('[data-readout]')).toHaveTextContent('one-floor robot under 1%, many-floor robot 74%');
     expect(realFloor()).toHaveAttribute('aria-valuetext', expect.stringMatching(/^much grippier, friction 1\.10/));
     fireEvent.change(realFloor(), { target: { value: '150' } });
-    expect(container.querySelector('[data-readout]')).toHaveTextContent('one-floor robot 0%, many-floor robot 0%');
-    expect(screen.getByTestId('friction-note')).toHaveTextContent('Past every practice strip, both robots mostly fall');
+    expect(container.querySelector('[data-readout]')).toHaveTextContent('one-floor robot under 1%, many-floor robot under 1%');
+    expect(screen.getByTestId('friction-note')).toHaveTextContent('Both robots topple.');
     expect(screen.getByTestId('walker-front')).toHaveAttribute('data-pose', 'toppled');
   });
 

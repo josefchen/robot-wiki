@@ -7,6 +7,11 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: '42how-glove-fit-2026', title: 'Data Collection Gloves Find Buyers, but a Major Market Remains Elusive',
+    authors: ['Xiong You Di'], year: 2026, venue: '42HOW Robotics, 4 December', type: 'blog',
+    url: 'https://ai.42how.com/en/article/embodied-ai-data-collection-gloves',
+  },
+  {
     id: 'spaceai-soft-grasps-2026', title: 'PhysGraspGen soft-object grasps 1.0.0',
     authors: ['SpaceAI'], year: 2026, venue: 'Hugging Face dataset card, 2 December', type: 'docs',
     url: 'https://huggingface.co/datasets/Official-Space-AI/physgraspgen-dataset/blob/a2a510286b0ff9ebb6e41c0a2abea9660f031d81/README.md',

@@ -1,5 +1,6 @@
 import { expect, test, type Locator } from '@playwright/test';
 import { waitForHydration } from './interaction-ready';
+import { setSlider } from './slider';
 
 const figures = [
   ['adjacent/space', 'free-floating-arm'],
@@ -10,6 +11,55 @@ const figures = [
   ['rl-sim2real/sim2real-transfer', 'friction-transfer'],
   ['rl-sim2real/sim2real-transfer', 'teacher-student'],
 ] as const;
+
+test('the floor readout agrees with both poses at the tipping threshold', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/rl-sim2real/sim2real-transfer/');
+  const figure = page.locator('[data-figure-frame="friction-transfer"]');
+  const floor = figure.getByRole('slider', { name: /real floor/i });
+  await expect(floor).toBeEnabled();
+  await setSlider(floor, 69);
+  await floor.press('ArrowRight');
+  await expect(floor).toHaveAttribute('aria-valuetext', /friction 0.70: one-floor robot 52%, many-floor robot 74%/);
+  await expect(figure.getByTestId('friction-note')).toContainText('Both robots stand.');
+  await expect(figure.getByTestId('friction-note')).toBeVisible();
+  for (const walker of ['back', 'front']) {
+    await expect(figure.getByTestId('walker-' + walker)).toHaveAttribute('data-pose', 'standing');
+  }
+  await figure.getByText('Adjust more', { exact: true }).press('Enter');
+  await setSlider(figure.getByRole('slider', { name: /range of practice floors/i }), 20);
+  await setSlider(floor, 50);
+  await figure.getByText('How this was made', { exact: true }).press('Enter');
+  await expect(figure.getByTestId('dr-readout')).toHaveText('just under 50%');
+  await expect(figure.getByTestId('friction-note')).toContainText('Both robots topple.');
+  await expect(figure.getByTestId('walker-front')).toHaveAttribute('data-pose', 'toppled');
+});
+
+test('switching simulators draws the selected measurement at the next paint', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/rl-sim2real/sim2real-transfer/');
+  const figure = page.locator('[data-figure-frame="scanned-twin-check"]');
+  const plot = figure.getByTestId('twin-stage');
+  for (const [id, value] of [['tuned', 0.844], ['scanned', 0.18]] as const) {
+    const button = figure.getByTestId('twin-sim-' + id);
+    await expect(button).toBeEnabled();
+    const measurement = await plot.evaluateHandle(svg => ({
+      next: new Promise<number[]>(resolve => {
+        svg.closest('figure')!.addEventListener('click', () => requestAnimationFrame(() => {
+          const bar = svg.querySelector<SVGRectElement>('[data-testid="twin-bar"]')!;
+          const track = svg.querySelector<SVGRectElement>('rect[fill="none"]')!;
+          resolve([Number(svg.getAttribute('data-correlation')), bar.width.baseVal.value / track.width.baseVal.value]);
+        }), { once: true });
+      }),
+    }));
+    await button.press('Enter');
+    const [label, fraction] = await measurement.evaluate(reading => reading.next);
+    await measurement.dispose();
+    expect(label).toBe(value);
+    expect(fraction).toBeCloseTo(value, 3);
+  }
+});
 
 test('changing the EgoScale preset updates the accessible measurement and projection', async ({ page }) => {
   await page.goto('/frontier/generalization/');

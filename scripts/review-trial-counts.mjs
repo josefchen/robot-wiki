@@ -5,7 +5,7 @@ import matter from 'gray-matter';
 import { JSDOM } from 'jsdom';
 import { CITATIONS } from '../data/citations.ts';
 import { getImage } from '../data/images.ts';
-import { checkActChunks, checkAriseEdits, checkAlarmClock, checkAnyH, checkCleo, checkImpactReference, checkSmolPretraining, checkSudoPicks } from './review-action-evidence.mjs';
+import { checkCoTrainingMix, checkReinforcedCoTraining, checkActChunks, checkAriseEdits, checkAlarmClock, checkAnyH, checkCleo, checkImpactReference, checkSmolPretraining, checkSudoPicks } from './review-action-evidence.mjs';
 import { checkCrossformerFlight, checkFrontierStops, checkLightNav, checkParkourCourses, checkRoboLineTurns, checkTiltedHeading } from './review-navigation-evidence.mjs';
 import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkCartonArchive, checkDexScale, checkGeminiTasks } from './review-task-results.mjs';
@@ -278,6 +278,8 @@ export async function checkTrialCounts() {
   const checks = [
     ['content/rl-sim2real/parallel-sim-rl.mdx', body => checkDexScale(body, readPublic)],
     ['content/rl-sim2real/sim2real-transfer.mdx', body => checkCartonArchive(body, readPublic)],
+    ['content/rl-sim2real/sim2real-transfer.mdx', body => checkCoTrainingMix(body, readPublic)],
+    ['content/rl-sim2real/sim2real-transfer.mdx', body => checkReinforcedCoTraining(body, readPublic)],
     ['content/rl-sim2real/humanoid-wbc.mdx', body => checkGeminiTasks(body, readPublic)],
     ['content/world-models/taxonomy.mdx', body => checkRobotZeroSelection(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkCaptureViews(body, readPublic)],
