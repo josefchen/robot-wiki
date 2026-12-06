@@ -483,8 +483,9 @@ export function SearchInterface({
               <p className="mt-4 max-w-prose text-base leading-relaxed text-text">
                 {result.paperId ? (
                   <a className="ink-link" href={`https://arxiv.org/abs/${result.paperId}`}
+                    aria-label={`${result.paperTitle} on arXiv`}
                     onClick={analyticsEnabled ? () => track('Search source opened') : undefined}>
-                    {result.paperTitle}<span className="sr-only"> on arXiv</span>
+                    {result.paperTitle}
                   </a>
                 ) : result.paperTitle}
                 {paper?.version ? <span className="block text-sm text-text-dim">Showing citations across all versions.</span> : null}
