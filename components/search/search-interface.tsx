@@ -38,6 +38,7 @@ type SearchOutcome = {
   paperId?: string;
   paperTitle?: string;
   paperTitlesFailed: boolean;
+  checkingTitle?: boolean;
   structured: StructuredHit[];
   proseFailed: boolean;
   structuredFailed: boolean;
@@ -181,67 +182,62 @@ export function SearchInterface({
       router.replace(`/search/?q=${encodeURIComponent(trimmed)}`, {
         scroll: false,
       });
-      void (async () => {
-        let found: SearchHit[] = [];
-        let paperTitle: string | undefined;
-        let matchedPaperId: string | undefined;
-        let paperTitlesFailed = false;
-        let structured: StructuredHit[] = [];
-        let proseLoadFailed = false;
-        let structuredLoadFailed = false;
-        const titleLookup = !explicitPaperId && isPaperTitleQuery(trimmed)
-          ? findPaperCitations(trimmed, 'title').catch(() => {
-              paperTitlesFailed = true;
-              return undefined;
-            })
-          : undefined;
-        await Promise.all([
-          (async () => {
-            try {
-              if (explicitPaperId) {
-                const lookup = await findPaperCitations(explicitPaperId);
-                found = lookup.hits;
-                paperTitle = lookup.title;
-                return;
-              }
-              clientRef.current ??= await loadClient();
-              found = await clientRef.current.search(trimmed);
-            } catch {
-              proseLoadFailed = true;
-            }
-          })(),
-          (async () => {
-            try {
-              if (explicitPaperId) return;
-              structuredRef.current ??= await loadStructured();
-              structured = await structuredRef.current.search(trimmed);
-            } catch {
-              structuredLoadFailed = true;
-            }
-          })(),
-        ]);
-        if (!seq.isCurrent(token)) return;
-        const match = await titleLookup;
-        if (match?.id) {
-          matchedPaperId = match.id;
-          paperTitle = match.title;
-          found = match.hits;
-          structured = [];
-          proseLoadFailed = false;
-          structuredLoadFailed = false;
-        }
-        if (!seq.isCurrent(token)) return;
-        setResult({
-          query: trimmed,
-          hits: proseLoadFailed ? [] : found,
-          paperId: matchedPaperId,
-          paperTitle,
-          paperTitlesFailed,
-          structured: structuredLoadFailed ? [] : structured,
-          proseFailed: proseLoadFailed,
-          structuredFailed: structuredLoadFailed,
+      const initial: SearchOutcome = {
+        query: trimmed, hits: [], structured: [], proseFailed: false,
+        structuredFailed: false, paperTitlesFailed: false,
+      };
+      const publish = (outcome: SearchOutcome) => {
+        if (seq.isCurrent(token)) setResult(outcome);
+      };
+      if (explicitPaperId) {
+        void findPaperCitations(explicitPaperId).then(
+          match => publish({ ...initial, hits: match.hits, paperTitle: match.title }),
+          () => publish({ ...initial, proseFailed: true }),
+        );
+        return;
+      }
+
+      let ordinary: SearchOutcome | undefined;
+      let checkingTitle = isPaperTitleQuery(trimmed);
+      let exactTitle = false;
+      let paperTitlesFailed = false;
+      // The first usable surface can answer while the other indexes load.
+      // An ordinary response can never overwrite a confirmed paper.
+      const showOrdinary = () => {
+        if (!ordinary || exactTitle) return;
+        if (checkingTitle && !ordinary.hits.length && !ordinary.structured.length) return;
+        publish({ ...ordinary, paperTitlesFailed, checkingTitle });
+      };
+
+      if (checkingTitle) {
+        void findPaperCitations(trimmed, 'title').then(match => {
+          checkingTitle = false;
+          if (match.id) {
+            exactTitle = true;
+            publish({ ...initial, paperId: match.id, paperTitle: match.title, hits: match.hits });
+          } else {
+            showOrdinary();
+          }
+        }, () => {
+          checkingTitle = false;
+          paperTitlesFailed = true;
+          showOrdinary();
         });
-      })();
+      }
+
+      void Promise.all([
+        (async () => {
+          clientRef.current ??= await loadClient();
+          return clientRef.current.search(trimmed);
+        })().then(hits => ({ hits, proseFailed: false }), () => ({ hits: [], proseFailed: true })),
+        (async () => {
+          structuredRef.current ??= await loadStructured();
+          return structuredRef.current.search(trimmed);
+        })().then(structured => ({ structured, structuredFailed: false }), () => ({ structured: [], structuredFailed: true })),
+      ]).then(([prose, directory]) => {
+        ordinary = { ...initial, ...prose, ...directory };
+        showOrdinary();
+      });
     }, debounceMs);
     return () => clearTimeout(timer);
   }, [trimmed, explicitPaperId, attempt, debounceMs, loadClient, loadStructured, router]);
@@ -298,6 +294,8 @@ export function SearchInterface({
     }
   }
 
+  const retry = () => { setResult(null); setAttempt(previous => previous + 1); };
+
   let statusText = '';
   if (status === 'searching') {
     statusText = `Searching for "${trimmed}"`;
@@ -330,6 +328,7 @@ export function SearchInterface({
     } else {
       statusText = filtered ?? `No wiki pages, companies, methods or datasets found for "${trimmed}"`;
     }
+    if (result?.checkingTitle) statusText += ' Checking paper titles.';
   } else if (status === 'unavailable') {
     statusText = 'Search is unavailable.';
   }
@@ -404,6 +403,13 @@ export function SearchInterface({
         {statusText}
       </p>
 
+      {settled && result?.paperTitlesFailed ? (
+        <p className="mt-2 text-sm text-text-dim" role="note">
+          Paper titles could not be checked.{' '}
+          <button type="button" className="ink-link cursor-pointer" onClick={retry}>Try again</button>
+        </p>
+      ) : null}
+
       {status === 'idle' ? (
         <div className="mt-8 border-t border-border pt-6">
           {/* The page lead already says what is searched; idle shows only examples. */}
@@ -426,7 +432,7 @@ export function SearchInterface({
               type="button"
               className="ink-link cursor-pointer"
               data-brand-control-id="control:secondary-action"
-              onClick={() => { setResult(null); setAttempt((previous) => previous + 1); }}
+              onClick={retry}
             >
               Try again
             </button>{' '}or browse{' '}
