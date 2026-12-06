@@ -2,6 +2,8 @@
 
 ## 6 December 2026
 
+A kitchen recording lets a reader compare the moment a label was spoken with the twelve seconds it describes. The recording chart now gives TRI’s physical arms their own 468-hour count, and the dataset guide follows one spoken request through five labelled robot movements. [Original recordings, source counts and chart screenshots](reviews/2026-12-06-recording-labels.md)
+
 A check at a repository’s top level missed three nested samples. A camera fault hid a factory task’s ending. Readers can inspect both examples and follow each maker’s file to its licence on a small screen. [Sources, before-and-after measurements and screenshots](reviews/2026-12-06-recording-quality-and-maker-files.md)
 
 A Chinese price report and a marketplace agreement distinguish an hour of filming from a sale or an hour of work. A rereading of OpenAI’s cube trials gives both sensor setups at two finish lines. The weekly sweep now measures plot labels at four reading widths. [Sources, trial counts and screenshots](reviews/2026-12-06-data-prices-and-cube-trials.md)

@@ -20,6 +20,8 @@ citations:
   - egodex-2025
   - egoscale-2026
   - ego4d-2022
+  - ego4d-annotation-guidelines
+  - epic100-action-annotations
   - grail-2026
   - humanoidmimicgen-2026
   - prism-humanoid-2026
@@ -118,9 +120,9 @@ The DROID dataset took fifty data collectors, 18 robots, 13 institutions and 12 
 
 AgiBot World contains 1,001,552 trajectories. They average about 11 seconds each, giving 2,976 recorded hours <Cite id="agibot-world-2025" />. Other teams report how many hours went into training an individual model.
 
-| Model | Robot data | Source |
+| Model | Training data | Source |
 | --- | --- | --- |
-| TRI Large Behavior Models | About 1,700 mixed hours | <Cite id="tri-lbm-2025" /> |
+| TRI Large Behavior Models | About 1,695 hours in all. TRI recorded 468 hours on its physical two-arm rigs, 45 in simulation and 32 with handheld grippers. External datasets supplied about 1,150 hours. | <Cite id="tri-lbm-2025" /> |
 | π0 | 10,000 hours, plus public sets such as Bridge | <Cite id="pi0-2024" /> <Cite id="bridgedata-v2-2023" /> |
 | Meituan MR0 (November 2026) | 15,060 curated hours from 12 robot types | <Cite id="meituan-mr0-2026" /> |
 
@@ -147,8 +149,8 @@ In UMI, an operator holds a 3D-printed gripper fitted with a GoPro camera to col
 | Human corpus | Hours | What it holds |
 | --- | --- | --- |
 | Apple EgoDex | 829 | Vision Pro hand tracking across 194 tasks <Cite id="egodex-2025" /> |
-| Ego4D | 3,670 | Video with no action labels <Cite id="ego4d-2022" /> |
-| EgoScale | 20,854 | Egocentric video labeled with actions <Cite id="egoscale-2026" /> |
+| Ego4D | 3,670 | First-person video with written descriptions of what people did. Some tasks also have labels for the hands and objects involved. <Cite id="ego4d-2022" /> <Cite id="ego4d-annotation-guidelines" /> |
+| EgoScale | 20,854 | First-person video with tracked wrist and finger movements <Cite id="egoscale-2026" /> |
 | Open-HumanWAM (November 2026) | 50,000 | Released corpus; simulated robot success rose log-linearly with hours <Cite id="open-humanwam-2026" /> |
 | Build AI Egocentric-100K | 100,405 | Head-mounted video of manual labor <Cite id="egocentric-100k-2025" /> |
 
@@ -162,9 +164,11 @@ In EgoMimic’s bowl task, a person demonstrated about 1,400 examples in an hour
 
 Touch and whole-body motion can be recorded too. FACT pretrained primarily on about 2,000 hours of tactile-glove demonstrations and reports an average success rate of 41.4% across seven two-handed tasks, compared to 1.4% for π0.5 fine-tuned on the same data <Cite id="fact-2026" />. HiPHI's 617.5 hours of motion capture beat four public motion sets in simulated tracking, and its policies ran, crawled and carried a box on a real Unitree G1 <Cite id="hiphi-2026" />.
 
-The label determines what a robot can learn from a clip.
+### When did the action happen?
 
-- **Which step is happening?** EPIC-KITCHENS labels actions and objects in kitchen footage. HowTo100M pairs video with automatic transcripts. COIN marks the boundaries of procedure steps <Cite id="epic-kitchens-2018" /> <Cite id="howto100m-2019" /> <Cite id="coin-video-2019" />.
+In an EPIC-KITCHENS-100 recording, a person washes a spatula at the sink. The wearer paused the replay at **17.10 seconds** to describe the action. Reviewers marked its start at 16.95 seconds and its end at 29.36. To find the whole wash, use that 12.41-second interval. The row `P01_102_8` names the action and the utensil. To teach a robot the grip, a lab could record how far its fingers closed and how hard they pressed <Cite id="epic100-action-annotations" />. [Watch the wash](https://huggingface.co/datasets/lightly-ai/epic-kitchens-100-clips/blob/a054eacd5f49b9afaaeffe41fe7c583b9c91903a/clips/P01/P01_102_8.mp4) · [Full recording](https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P01/videos/P01_102.MP4#t=16.95,29.36) · [How the researchers timed the actions](https://doi.org/10.1007/s11263-021-01531-2)
+
+- **Which step is happening?** EPIC-KITCHENS labels actions and objects. HowTo100M pairs video with automatic transcripts. COIN marks the boundaries of procedure steps <Cite id="epic-kitchens-2018" /> <Cite id="howto100m-2019" /> <Cite id="coin-video-2019" />. [Follow one spoken request through five robot subtasks](/data-hardware/datasets/#what-comes-with-a-spoken-request)
 - **What does the movement look like?** Something-Something records people performing the same instruction with different objects. Ego-Exo4D shows the same activity from head-mounted and external cameras <Cite id="something-video-2017" /> <Cite id="ego-exo4d-2023" />.
 - **Where did the body move?** AMASS fits motion recordings to a common body model. LaFAN1 records the poses between keyframes. Motion-X++ estimates whole-body poses from video. A robot with different joints needs a way to [retarget those movements](/rl-sim2real/motion-retargeting/) <Cite id="amass-2019" /> <Cite id="lafan1-2021" /> <Cite id="motion-x-plus-plus-2025" />.
 

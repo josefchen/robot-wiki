@@ -2,19 +2,15 @@
  * Data-scale model for the data-bottleneck interactive. Pure functions and
  * constants, unit-tested in tests/unit/data-scaling.test.ts.
  *
- * The chart plots the two data universes of embodied AI on one log-log
- * plane: robot and human demonstration data measured in hours (x axis),
- * language pretraining corpora measured in tokens (y axis). The two series
- * hug their own axes; the empty middle is the point of the chart. There is
- * no honest exchange rate between an hour of robot data and a token of text,
- * so none is drawn.
+ * The chart uses separate logarithmic rulers for recording hours and text tokens.
+ * Its farm projection uses hypothetical hours per rig-year.
  *
  * Anchors (all verified against primary sources, cited in the module):
  * - DROID: 76k successful trajectories, 350 interaction hours, 50 collectors,
  *   18 robots across 13 institutions over 12 elapsed months (arXiv 2403.12945).
  *   These counts do not establish annual exposure or productivity per rig.
- * - TRI LBM: ~1,700 hours total training corpus (468 h internal bimanual,
- *   45 h simulation, 32 h UMI, ~1,150 h OXE) (arXiv 2507.05331).
+ * - TRI-Ramen-Real: 468 hours on 9 physical two-arm stations. The full
+ *   mixture also includes simulation, handheld UMI and OXE (arXiv 2507.05331 §4.4).
  * - Ego4D: 3,670 hours of egocentric video (arXiv 2110.07058).
  * - EgoDex: 829 hours of egocentric hand video with 3D tracking
  *   (arXiv 2505.11709).
@@ -59,6 +55,15 @@ export const ROBOT_POINTS: DataScalePoint[] = [
     cite: 'droid-2024',
   },
   {
+    id: 'tri-lbm',
+    label: 'TRI lab arms',
+    magnitude: 468,
+    value: '468 h',
+    kind: 'robot',
+    estimated: false,
+    cite: 'tri-lbm-2025',
+  },
+  {
     id: 'egodex',
     label: 'EgoDex',
     magnitude: 829,
@@ -66,15 +71,6 @@ export const ROBOT_POINTS: DataScalePoint[] = [
     kind: 'human-video',
     estimated: false,
     cite: 'egodex-2025',
-  },
-  {
-    id: 'tri-lbm',
-    label: 'TRI LBM',
-    magnitude: 1700,
-    value: '~1,700 h',
-    kind: 'robot',
-    estimated: true,
-    cite: 'tri-lbm-2025',
   },
   {
     id: 'agibot',

@@ -153,7 +153,7 @@ describe('honest unknown and hypothetical chart states', () => {
     render(<DataScaleChart />);
     expect(screen.getByTestId('projection-summary')).toHaveTextContent(/10,000 hours takes.*1,000,000 hours takes/i);
     // The projection is labelled as illustrative where the reader sees it.
-    expect(screen.getByText('Illustrative model')).toBeInTheDocument();
+    expect(screen.getByText('Farm estimate')).toBeInTheDocument();
     expect(screen.getByTestId('rate-explanation')).toHaveTextContent(/hypothetical collection rates and targets/i);
     expect(document.body.textContent).not.toMatch(/to OXE scale|100x OXE|DROID-measured|everything else is a published count/);
   });
@@ -185,7 +185,7 @@ describe('farm goal, dataset filter and the stage note', () => {
     await user.click(screen.getByTestId('dataset-kind-human-video'));
     expect(screen.getByTestId('robot-marker-droid')).toHaveAttribute('data-picked', 'false');
     expect(screen.getByTestId('robot-marker-egoscale')).toHaveAttribute('data-picked', 'true');
-    expect(description()).toContain('Human video is highlighted.');
+    expect(description()).toContain('Human recordings are highlighted, including the private collections.');
     await user.click(dedicatedToggle());
     expect(description()).toContain('10 rigs collect 10,000 hours per year.');
     expect(description()).toContain('The 1,000,000-hour goal takes 100 years.');
@@ -206,11 +206,20 @@ describe('farm goal, dataset filter and the stage note', () => {
       expect(marker).toHaveTextContent(value);
       expect(marker.querySelector('rect[data-chart-mark="dot"]')).not.toBeNull();
     }
-    expect(screen.getByText('company total, not released')).toBeInTheDocument();
+    expect(screen.getByText('private human recordings')).toBeInTheDocument();
     expect(screen.getByTestId('rate-explanation')).toHaveTextContent(/neither company has released these collections/i);
     await user.click(screen.getByTestId('dataset-kind-company'));
     expect(screen.getByTestId('robot-marker-gen-1')).toHaveAttribute('data-picked', 'true');
     expect(screen.getByTestId('robot-marker-agibot')).toHaveAttribute('data-picked', 'false');
     expect(screen.getByTestId('robot-marker-egoscale')).toHaveAttribute('data-picked', 'false');
+    await user.click(screen.getByTestId('dataset-kind-human-video'));
+    for (const id of Object.keys(expected)) {
+      expect(screen.getByTestId(`robot-marker-${id}`)).toHaveAttribute('data-picked', 'true');
+    }
+    expect(screen.getByTestId('robot-marker-tri-lbm')).toHaveAttribute('data-picked', 'false');
+    await user.click(screen.getByTestId('dataset-kind-robot'));
+    expect(screen.getByTestId('robot-marker-tri-lbm')).toHaveTextContent('TRI lab arms468');
+    expect(screen.getByTestId('robot-marker-tri-lbm')).toHaveAttribute('data-picked', 'true');
+    expect(screen.getByTestId('robot-marker-gen-1')).toHaveAttribute('data-picked', 'false');
   });
 });

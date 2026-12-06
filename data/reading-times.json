@@ -144,12 +144,12 @@
     "minutes": 11
   },
   "data-hardware/data-bottleneck": {
-    "words": 2419,
-    "minutes": 12
+    "words": 2550,
+    "minutes": 13
   },
   "data-hardware/datasets": {
-    "words": 2088,
-    "minutes": 10
+    "words": 2205,
+    "minutes": 11
   },
   "data-hardware/hardware-taxonomy": {
     "words": 3753,
@@ -172,7 +172,7 @@
     "minutes": 6
   },
   "data-hardware/data-market": {
-    "words": 3763,
+    "words": 3824,
     "minutes": 19
   },
   "data-hardware/research-arms-compared": {

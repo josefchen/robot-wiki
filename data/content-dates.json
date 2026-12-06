@@ -66,15 +66,15 @@
     },
     "data-hardware/data-bottleneck": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-12-06T04:54:51Z"
+      "modified": "2026-12-06T08:59:19Z"
     },
     "data-hardware/data-market": {
       "published": "2026-11-14T20:33:02Z",
-      "modified": "2026-12-06T08:11:07Z"
+      "modified": "2026-12-06T08:59:19Z"
     },
     "data-hardware/datasets": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-12-06T08:18:33Z"
+      "modified": "2026-12-06T08:59:19Z"
     },
     "data-hardware/evaluation-crisis": {
       "published": "2026-08-09T19:01:27Z",
@@ -287,7 +287,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-06T08:18:33Z"
+      "modified": "2026-12-06T08:59:19Z"
     },
     "/manipulation/": {
       "modified": "2026-12-06T02:52:27Z"

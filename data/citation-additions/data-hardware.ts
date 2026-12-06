@@ -7,6 +7,32 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'heir-intent-2026', title: 'HEIR: Harness Egocentric Intent for Human-Robot Interactions',
+    authors: ['Yichi Zhang', 'Bo Wang', 'Zhenghan Zhu', 'Yutong Han', 'Jiayin Zou', 'Gao Kejun', 'Chang Liu',
+      'Shaoxuan Xie', 'Chi Zhang', 'Shi Haoyang', 'Zongxuan Lai', 'Sen Cui', 'Guocai Yao', 'Miao Liu'],
+    year: 2026, arxiv: '2611.17238', url: 'https://arxiv.org/abs/2611.17238v2', type: 'paper',
+  },
+  {
+    id: 'heir-annotations-2026', title: 'HEIR Annotations',
+    authors: ['HEIR'], year: 2026, venue: 'Hugging Face, session annotations', accessedOn: '2026-12-06',
+    url: 'https://huggingface.co/datasets/Anonymous-HEIR123/HEIR-Dataset/tree/e2151fb58fd500c225add36a3b0ef33c2caf3d71', type: 'docs',
+  },
+  {
+    id: 'field-motion-narration-2026', title: 'Narrated Egocentric Video Data in the United States: English First-Person Collections for Robot Learning',
+    authors: ['Oleg Shlyakhter'], year: 2026, venue: 'Field Motion, 4 December',
+    url: 'https://www.fieldmotion.ai/blog/english-narrated-egocentric-video-united-states', type: 'blog',
+  },
+  {
+    id: 'ego4d-annotation-guidelines', title: 'Annotation Guidelines',
+    authors: ['Ego4D'], year: 'n.d.', venue: 'Ego4D documentation', accessedOn: '2026-12-06',
+    url: 'https://ego4d-data.org/docs/data/annotation-guidelines/', type: 'docs',
+  },
+  {
+    id: 'epic100-action-annotations', title: 'EPIC-KITCHENS-100 action annotations',
+    authors: ['EPIC-KITCHENS'], year: 2022, venue: 'Training annotations, revision of 1 August',
+    url: 'https://github.com/epic-kitchens/epic-kitchens-100-annotations/tree/ea8b40457a400c3fffa1c7f406ef3dc169cc2522#epic_100_traincsv', type: 'docs',
+  },
+  {
     id: 'datum-human-1m-check-2026', title: 'nvidia/PhysicalAI-Human-1M-100K check results',
     authors: ['Datum'], year: 2026, venue: 'Dataset check, 4 December', accessedOn: '2026-12-06',
     url: 'https://datumrobotics.ai/d/nvidia__PhysicalAI-Human-1M-100K', type: 'docs',

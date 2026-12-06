@@ -75,7 +75,7 @@ describe('chart data anchors match published numbers', () => {
     const byId = new Map(ROBOT_POINTS.map((p) => [p.id, p]));
     expect(byId.get('droid')?.magnitude).toBe(350);
     expect(byId.get('egodex')?.magnitude).toBe(829);
-    expect(byId.get('tri-lbm')?.magnitude).toBe(1700);
+    expect(byId.get('tri-lbm')?.magnitude).toBe(468);
     // AgiBot World Beta publishes 2,976.4 h alongside its million
     // trajectories; the ~100k h estimate that circulated is not the
     // dataset's own figure.
@@ -91,7 +91,7 @@ describe('chart data anchors match published numbers', () => {
     expect(byId.get('egodex')?.estimated).toBe(false);
     expect(byId.get('egoscale')?.estimated).toBe(false);
     expect(byId.get('agibot')?.estimated).toBe(false);
-    expect(byId.get('tri-lbm')?.estimated).toBe(true);
+    expect(byId.get('tri-lbm')?.estimated).toBe(false);
   });
 
   it('points are sorted ascending by magnitude and all cite a registry id', () => {

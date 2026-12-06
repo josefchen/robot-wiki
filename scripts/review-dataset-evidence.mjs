@@ -1,7 +1,66 @@
 import { JSDOM } from 'jsdom';
+import { csvParse } from 'd3';
 import { DATASETS } from '../data/datasets.ts';
+import { ROBOT_POINTS } from '../lib/data-scaling.ts';
 
 const hf = 'https://huggingface.co/api/datasets/';
+
+export async function checkHeirSessions(article, read) {
+  const repo = 'https://huggingface.co/datasets/Anonymous-HEIR123/HEIR-Dataset';
+  const revision = 'e2151fb58fd500c225add36a3b0ef33c2caf3d71';
+  const url = repo + '/resolve/' + revision + '/manifest.csv';
+  const rows = csvParse(await read(url));
+  const episodes = rows.reduce((sum, row) => sum + Number(row.episode_count), 0);
+  const subtasks = rows.reduce((sum, row) => sum + Number(row.subtask_count), 0);
+  const summary = await read(repo + '/raw/' + revision + '/README.md');
+  return { url, sessions: rows.length, episodes, subtasks, unit: 'session files, requests and labelled execution subtasks',
+    matches: new Set(rows.map(row => row.session_id)).size === rows.length &&
+      rows.some(row => row.annotation_path === 'test/HEIR_S0004.json') && summary.includes('annotation-only release') &&
+      article.includes(rows.length + ' session annotation files') && article.includes(episodes.toLocaleString('en-US') + ' requests') &&
+      article.includes(subtasks.toLocaleString('en-US') + ' labelled robot subtasks') &&
+      article.includes(repo + '/resolve/' + revision + '/heir_annotations.zip') };
+}
+
+export async function checkEpicNarration(article, read) {
+  const url = 'https://raw.githubusercontent.com/epic-kitchens/epic-kitchens-100-annotations/ea8b40457a400c3fffa1c7f406ef3dc169cc2522/EPIC_100_train.csv';
+  // The cited row and the header both fall in the first 256 KiB of this pinned file.
+  const prefix = await read(url, { range: 'bytes=0-262143' });
+  const row = csvParse(prefix.slice(0, prefix.lastIndexOf('\n'))).find(r => r.narration_id === 'P01_102_8');
+  if (!row) throw new Error('Missing EPIC wash annotation');
+  function seconds(stamp) {
+    const [hours, minutes, seconds] = stamp.split(':').map(Number);
+    return hours * 3600 + minutes * 60 + seconds;
+  }
+  const [at, start, end] = [row.narration_timestamp, row.start_timestamp, row.stop_timestamp].map(seconds);
+  const duration = (end - start).toFixed(2);
+  return { url, row: row.narration_id, action: row.narration, at, start, end, duration, unit: 'seconds on the recording',
+    matches: row.narration === 'wash spatula' && article.includes(row.narration_id) &&
+      article.includes(at.toFixed(2) + ' seconds') && article.includes('start at ' + start.toFixed(2)) &&
+      article.includes('end at ' + end.toFixed(2)) && article.includes(duration + '-second interval') &&
+      article.includes('/' + row.video_id + '.MP4#t=' + start + ',' + end) };
+}
+
+export async function checkTriRecordingHours(article, read) {
+  const url = 'https://arxiv.org/html/2507.05331v1#S4.SS4';
+  const dom = new JSDOM(await read(url));
+  try {
+    const section = dom.window.document.getElementById('S4.SS4');
+    const text = section?.textContent.replace(/\s+/g, ' ') ?? '';
+    const hours = Object.fromEntries([...text.matchAll(/TRI-Ramen-(Real|Sim|UMI)\s*[-(]\s*(\d+) hours/g)]
+      .map(match => [match[1], Number(match[2])]));
+    const external = Number(text.match(/(\d+) hours; OXE-Ramen/)?.[1]);
+    const total = Number(text.match(/(\d+) hours of demonstration/)?.[1]);
+    const marker = ROBOT_POINTS.find(p => p.id === 'tri-lbm');
+    const row = article.split('\n').find(line => line.startsWith('| TRI Large Behavior Models |')) ?? '';
+    return { url, hours, external, total, marker: marker?.magnitude, unit: 'recorded hours by source',
+      matches: marker?.kind === 'robot' && marker.magnitude === hours.Real && total === hours.Real + hours.Sim + hours.UMI + external &&
+        row.includes(total.toLocaleString('en-US') + ' hours in all') && row.includes(hours.Real + ' hours on its physical') &&
+        row.includes(hours.Sim + ' in simulation') && row.includes(hours.UMI + ' with handheld') &&
+        row.includes('about ' + external.toLocaleString('en-US') + ' hours') };
+  } finally {
+    dom.window.close();
+  }
+}
 
 export async function checkRoboMindCounts(article, market, read) {
   const url = 'https://arxiv.org/html/2412.13877v3';
