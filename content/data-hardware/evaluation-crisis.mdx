@@ -5,7 +5,7 @@ domain: data-hardware
 slug: evaluation-crisis
 order: 5
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
   - sudo-r1-picking-2026
   - maker-2025
@@ -103,7 +103,7 @@ In an illustrative model, every decision succeeds with the same probability $p$ 
   <ReliabilityCompounding defaultPerStep={0.95} defaultSteps={14} minPerStepPercent={0} maxPerStepPercent={100} descriptionVariant="evaluation" className="mt-3" />
 </PredictThenReveal>
 
-Behavior cloning compounds the same way: a policy with error rate $\varepsilon$ on the expert's states can make up to $T^2\varepsilon$ mistakes over $T$ steps of its own <Cite id="dagger-2011" />.
+The figure counts jobs that finish every step. A different question is how much a mistake costs. A missed grasp can leave a robot reaching for an empty spot on every later move. For a clone with error rate $\varepsilon$ on the expert’s states, those extra costs can scale as $T^2\varepsilon$ over $T$ moves <Cite id="dagger-2011" />. [Work through the cost bound](/manipulation/bc-foundations/#dagger-relabels-the-states-the-robot-visits)
 
 Benchmarks now measure long horizons directly. CALVIN scores 1,000 chains of five tasks <Cite id="calvin-2021" />, and the 2026 BEHAVIOR Challenge ranks 100 full-length household tasks with partial credit <Cite id="behavior-challenge-2026" />. Its second-placed team reports 41.2% full-task success on the private test set <Cite id="behavior-2026-second-place" />. In a physical packing test, even one unfinished run could earn 75 points. [Work out what the robot delivered](/data-hardware/scoring-task-progress/#recover-the-missing-trial).
 

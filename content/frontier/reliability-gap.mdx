@@ -5,7 +5,7 @@ domain: frontier
 slug: reliability-gap
 order: 1
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
   - knowing-when-to-yield-2026
   - bessemer-robotics-2026
@@ -78,9 +78,13 @@ Success of a task requires success in each step: if each step is independently s
 
 <FigureReuse className="-mt-4" href="/data-hardware/evaluation-crisis/" page="Evaluation crisis">Here the calculator sets the per-step bar a deployment must clear; the curve is taught in</FigureReuse>
 
-## Each mistake makes the next one likelier
+<span id="each-mistake-makes-the-next-one-likelier" />
 
-When the robot slips, it is in a state that was not covered by its training data, so it is more likely to slip again, leading to <Term id="compounding-error">compounding error</Term>. An imitator can make as many as $T^2\varepsilon$ errors over $T$ steps, where $\varepsilon$ is its error in each step <Cite id="dagger-2011" />, and for smooth imitation policies of continuous actions, error can grow "exponentially larger" as the horizon increases <Cite id="simchowitz-continuous-il-2025" />.
+## How can one slip spoil later moves?
+
+A 20-move assembly can contain at most 20 wrong moves. If the first move knocks a part out of place, all 19 later moves can incur a cost. This is <Term id="compounding-error">compounding error</Term>. The clone faces situations it rarely saw in the demonstrations, and the extra cost can grow with the square of task length <Cite id="dagger-2011" />. [Work through one recovery](/manipulation/bc-foundations/#dagger-relabels-the-states-the-robot-visits)
+
+Continuous control can behave differently. Simchowitz and colleagues constructed systems where a smooth, deterministic imitator’s error on its own runs exceeds its error on the expert’s states by a factor that grows exponentially with task length <Cite id="simchowitz-continuous-il-2025" />.
 
 GR00T 2's report says that a robot arm trained on about 20 demonstrations to assemble a toy truck fully completed the task in 1 out of 10 trials, despite receiving a progress score of 81 out of 100 <Cite id="gr00t-2-2026" />.
 

@@ -1680,6 +1680,16 @@ export const DEVELOPMENTS: readonly Development[] = [
     wording: 'held physics and assets fixed | across the 12 leaderboard models it moved from 23.75 to 23.61',
   },
   {
+    id: 'arise-cable-edits',
+    date: '2026-11-30', area: 'models',
+    what: 'ARISE let an operator move points along a robot’s planned path before it threaded a cable around a post.',
+    means: 'After one training round, the arm finished 47 of 60 cable runs with full-path edits and 40 of 60 with endpoint edits',
+    doesNotMean: 'The comparison tested one cable task. How much editing helps on other routes still needs measuring',
+    sourceUrl: 'https://arxiv.org/html/2612.00146v1#S5.T4', sourceTitle: 'ARISE, cable-routing comparison (Fang et al., 30 Nov 2026)',
+    sourceType: 'primary', wording: 'ARISE, endpoint only',
+    reading: { href: '/manipulation/bc-foundations/#which-move-did-the-operator-change', label: 'See which part of the path the operator changed' },
+  },
+  {
     id: 'frequency-prefix-episode-cost',
     date: '2026-11-30', area: 'models',
     what: 'An OpenVLA-OFT simulation compared using four moves per prediction with using all eight.',

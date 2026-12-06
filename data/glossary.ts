@@ -23,7 +23,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     id: 'dagger',
     term: 'DAgger',
     definition:
-      'DAgger (Dataset Aggregation) is an iterative fix for covariate shift in behavior cloning. The expert labels the states the learner\'s own policy reaches, and the policy retrains on everything collected so far. Under its assumptions, cost grows linearly with task length instead of quadratically.',
+      'In DAgger (Dataset Aggregation), an expert labels the states the learner visits with the action they would take. The learner trains again on all the examples, including its own off-course views. How much a mistake costs depends on whether the expert can still recover.',
     citations: ['dagger-2011'],
   },
   {

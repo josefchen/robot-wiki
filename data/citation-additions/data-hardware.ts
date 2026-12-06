@@ -7,6 +7,11 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'wake-egocentric-100h-2026', title: 'Wake Egocentric 100h',
+    authors: ['Wake'], year: 2026, venue: 'Hugging Face dataset card, 3 December',
+    url: 'https://huggingface.co/datasets/wake-inc/egocentric-100h/blob/35923b0fc580096905f7df16ee4359b37008965c/README.md', type: 'docs',
+  },
+  {
     id: 'konvery-shift-recordings-2026',
     title: '恺望数据创始人兼CEO于旭：单月新增订单超亿元 高质量数据如何服务场景？|财专访',
     authors: ['Bin Wang'], year: 2026, venue: 'Cailian Press, interview with Konvery founder Yu Xu, 5 December',

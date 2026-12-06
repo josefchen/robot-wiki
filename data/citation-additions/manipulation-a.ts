@@ -7,6 +7,13 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'arise-action-edits-2026',
+    title: 'ARISE: Augmented-Reality Intervention with Action Preview and Spatial Editing for Robot Policy Adaptation',
+    authors: ['Yuan Fang', 'Han Xue', 'Cewu Lu', 'Chuan Wen'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.00146',
+    url: 'https://arxiv.org/abs/2612.00146', type: 'paper',
+  },
+  {
     id: 'consecutive-action-chunks-2026',
     title: 'Consecutive Action Chunks Generation for Vision-Language-Action Models',
     authors: ['Xiaojie Zhang', 'Qichen Tan', 'Jinghao Zhou', 'Pengfei Zhang', 'Ziyi Liu', 'Zhijun Li'],

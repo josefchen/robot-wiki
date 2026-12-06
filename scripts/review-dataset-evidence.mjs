@@ -5,6 +5,28 @@ import { ROBOT_POINTS } from '../lib/data-scaling.ts';
 
 const hf = 'https://huggingface.co/api/datasets/';
 
+export async function checkWakeFields(body, read) {
+  const url = 'https://huggingface.co/datasets/wake-inc/egocentric-100h/blob/35923b0fc580096905f7df16ee4359b37008965c/README.md#at-a-glance';
+  const dom = new JSDOM(await read(url));
+  try {
+    const section = dom.window.document.getElementById('at-a-glance')?.closest('h2')?.nextElementSibling;
+    const rows = new Map([...section?.querySelectorAll('tr') ?? []].map(row =>
+      [...row.cells].slice(0, 2).map(cell => cell.textContent.replace(/\s+/g, ' ').trim())));
+    const hours = rows.get('Hours');
+    const episodes = rows.get('Episodes')?.match(/^(\d+) /)?.[1];
+    const commercial = rows.get('Task categories')?.match(/Commercial ([\d.]+) h \((\d+)\)/);
+    if (!hours || !episodes || !commercial) throw new Error('Check the hours, commercial subset and episode count in Wake’s release card.');
+    return { url, unit: 'publisher-reported phone hours, commercial episodes and robot action fields',
+      hours, episodes, commercialHours: commercial[1], commercialEpisodes: commercial[2],
+      matches: rows.get('Hand tracking')?.includes('observation.state and action are zero-filled') === true &&
+        rows.get('Robot actions') === 'Not included' && body.includes(url) && body.includes(hours + ' hours of head-mounted phone recordings') &&
+        body.includes(commercial[1] + ' hours of commercial tasks across ' + commercial[2] + ' of the ' + episodes + ' episodes') &&
+        body.includes('columns for robot state and action, but Wake says both contain zeros throughout') };
+  } finally {
+    dom.window.close();
+  }
+}
+
 export async function checkBridgeCollection(body, read) {
   const record = DATASETS.find(row => row.id === 'bridgedata-v2');
   const dom = new JSDOM(await read(record.url));

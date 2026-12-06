@@ -30,6 +30,35 @@ export async function paperRows(read, url) {
   }
 }
 
+export async function checkAriseEdits(body, read, story = DEVELOPMENTS.find(row => row.id === 'arise-cable-edits')) {
+  const url = 'https://arxiv.org/html/2612.00146v1#S5.T4';
+  const dom = new JSDOM(await read(url));
+  try {
+    const table = dom.window.document.getElementById('S5.T4');
+    const caption = table?.querySelector('figcaption')?.textContent.replace(/\s+/g, ' ') ?? '';
+    const sample = caption.match(/Cable Routing, round 1\. Each condition has (\d+) rollouts/);
+    const rows = [...table?.querySelectorAll('tr') ?? []].map(row => [...row.cells].map(cell => cell.textContent.trim()));
+    if (!sample || rows[0]?.[1] !== 'Success (%)') throw new Error('Check the ARISE task, round, trials and success column in table IV.');
+    const trials = Number(sample[1]);
+    function completions(condition) {
+      const percentage = rows.find(row => row[0] === condition)?.[1];
+      const count = Math.round(Number(percentage) * trials / 100);
+      if (!Number.isFinite(count) || (100 * count / trials).toFixed(1) !== percentage) {
+        throw new Error('Check the ARISE success rate and denominator for ' + condition);
+      }
+      return count;
+    }
+    const full = completions('ARISE, full editing');
+    const endpoint = completions('ARISE, endpoint only');
+    return { url, unit: 'physical cable-routing completions by editing method after one training round',
+      trials, full, endpoint, matches: body.includes(url) && body.includes('each editing method on ' + trials + ' cable runs') &&
+        body.includes('Editing any waypoint led to ' + full + ' completions. Editing only the endpoint led to ' + endpoint + '.') &&
+        story?.sourceUrl === url && story.means.includes(full + ' of ' + trials + ' cable runs with full-path edits and ' + endpoint + ' of ' + trials + ' with endpoint edits') };
+  } finally {
+    dom.window.close();
+  }
+}
+
 export async function checkAnyH(body, read, story = DEVELOPMENTS.find(row => row.id === 'anyh-delay')) {
   const url = 'https://arxiv.org/html/2612.04360v1#S4.T5';
   const [header, ...records] = await paperRows(read, url);

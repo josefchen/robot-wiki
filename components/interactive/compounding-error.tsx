@@ -51,6 +51,7 @@ import {
   accumulatedCost,
   bcBound,
   COMPOUNDING_GAIN,
+  DAGGER_CORRECTION,
   DAGGER_INTERVAL,
   daggerBound,
   DEVIATION_AXIS_TICKS,
@@ -148,13 +149,13 @@ function round1(value: number): number {
   return Math.round(value * 10) / 10;
 }
 
-/** "about four times as far": the ratio of drift over T to drift over T/2. */
+/** Compare the summed gaps over the full path with the sum over its first half. */
 function timesWords(ratio: number): string {
   const n = Math.round(ratio);
-  if (n <= 1) return 'about as far';
-  if (n === 2) return 'about twice as far';
+  if (n <= 1) return 'about the same';
+  if (n === 2) return 'about twice the';
   const words = ['three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
-  return `about ${words[n - 3] ?? String(n)} times as far`;
+  return `about ${words[n - 3] ?? String(n)} times the`;
 }
 
 function stepX(t: number, maxSteps: number): number {
@@ -232,7 +233,7 @@ export function CompoundingError({
   const [epsilonPercent, setEpsilonPercent] = useState(defaultEpsilon * 100);
   const [steps, setSteps] = useState(defaultSteps);
   const [mode, setMode] = useState<PredictionMode>('per-step');
-  const [dagger, setDagger] = useState(false);
+  const [pullback, setPullback] = useState(false);
 
   const epsilon = epsilonPercent / 100;
   const shortSteps = Math.round(maxSteps / 2);
@@ -240,12 +241,12 @@ export function CompoundingError({
   const taskPreset: TaskPreset | null =
     steps === shortSteps ? 'short' : steps === maxSteps ? 'long' : null;
   const runPreset: RunPreset | null =
-    mode === 'per-step' ? (dagger ? 'teacher' : 'one') : dagger ? null : 'plan';
+    mode === 'per-step' ? (pullback ? 'teacher' : 'one') : pullback ? null : 'plan';
 
   function chooseRun(id: RunPreset) {
     setRunning(false);
     setMode(id === 'plan' ? 'chunk' : 'per-step');
-    setDagger(id === 'teacher');
+    setPullback(id === 'teacher');
   }
 
   // The bench's rollout: the same recurrence the readout sums. Its drift
@@ -253,7 +254,7 @@ export function CompoundingError({
   // time, no teacher), so raising the error or the task length always widens
   // the drawn gap instead of rescaling it away.
   const rollout = useMemo(() => {
-    const bench = rolloutOf({ epsilon, steps, mode, chunkSize, dagger, maxSteps });
+    const bench = rolloutOf({ epsilon, steps, mode, chunkSize, dagger: pullback, maxSteps });
     const deviation = bench.deviation;
     return {
       bench,
@@ -261,7 +262,7 @@ export function CompoundingError({
       cost: accumulatedCost(deviation),
       halfCost: accumulatedCost(deviation.slice(0, half + 1)),
     };
-  }, [epsilon, steps, half, mode, chunkSize, dagger, maxSteps]);
+  }, [epsilon, steps, half, mode, chunkSize, pullback, maxSteps]);
 
   const [running, setRunning] = useState(false);
   // While the bench runs React renders the first move; the loop writes every frame after it.
@@ -318,7 +319,7 @@ export function CompoundingError({
     draw(0);
     frame = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(frame);
-  }, [running, rollout, steps, half, dagger, maxSteps]);
+  }, [running, rollout, steps, half, pullback, maxSteps]);
 
   // At rest the readout carries no phase; a run that stops early leaves none behind.
   useEffect(() => {
@@ -346,7 +347,7 @@ export function CompoundingError({
     };
     // Simulated accumulated cost for the current settings, extended across
     // the full horizon so the marker travels along a stable curve.
-    const deviation = simulateDeviation({ epsilon, steps: maxSteps, mode, chunkSize, dagger });
+    const deviation = simulateDeviation({ epsilon, steps: maxSteps, mode, chunkSize, dagger: pullback });
     const cumulative: number[] = [];
     let running = 0;
     const simPoints: string[] = [];
@@ -381,37 +382,32 @@ export function CompoundingError({
         };
       }),
     };
-  }, [epsilon, steps, mode, chunkSize, dagger, maxSteps]);
+  }, [epsilon, steps, mode, chunkSize, pullback, maxSteps]);
 
-  // A mount seeded at another horizon gets a takeaway of a different
-  // sentence shape, not only a different numeral, so two mounts on one
-  // page never read as one template filled twice.
-  const daggerClause = dagger ? ` and expert relabeling every ${DAGGER_INTERVAL} steps` : '';
-  const descriptionText =
-    defaultSteps === 120
-      ? `With toy error ${epsilonPercent.toFixed(1)}% over ${steps} steps${daggerClause}, summed deviation is ${formatUnits(rollout.cost)} units. The two dashed curves are illustrative reference curves: epsilon T(T+1)/2 = ${formatUnits(bounds.bcAtT)} and epsilon T = ${formatUnits(bounds.daggerAtT)}. They are not bounds on the solid trace or measured robot data. Linear task-cost scaling in DAgger requires a horizon-independent recovery factor u and the paper's learning assumptions.`
-      : `The prediction-step reference panel starts at ${steps} steps. Its deterministic recurrence with toy error ${epsilonPercent.toFixed(1)}% gives ${formatUnits(rollout.cost)} units of summed deviation${daggerClause}. Dashed curves show illustrative reference curves, epsilon T(T+1)/2 = ${formatUnits(bounds.bcAtT)} and epsilon T = ${formatUnits(bounds.daggerAtT)}, not bounds on this trace. This is not a task-cost theorem or a source benchmark.`;
-  const modeWords = mode === 'per-step' ? 'per-timestep prediction' : `chunked prediction of ${chunkSize} actions`;
-  const rolloutText =
-    defaultSteps === 120
-      ? `${mode === 'per-step' ? 'Per-timestep prediction' : `Chunked prediction of ${chunkSize} actions`} at ${epsilonPercent.toFixed(1)} percent per-step error over ${steps} steps, DAgger relabeling ${dagger ? 'on' : 'off'}, leaves the rollout drifting from the demonstrated path with accumulated deviation ${formatUnits(rollout.cost)} units.`
-      : `The doubled-horizon figure keeps ${modeWords} at ${epsilonPercent.toFixed(1)} percent error across ${steps} steps with DAgger ${dagger ? 'on' : 'off'}, so the rollout accumulated deviation is ${formatUnits(rollout.cost)} units under the selected toy correction setting.`;
+  const pullbackPercent = DAGGER_CORRECTION * 100;
+  const pullbackText = pullback
+    ? `Every ${DAGGER_INTERVAL} moves the gap shrinks by ${pullbackPercent}%.`
+    : 'Periodic pullback is off.';
+  const modeWords = mode === 'per-step' ? 'one move per decision' : `${chunkSize} moves per decision`;
+  const rolloutText = `The rollout uses ${modeWords} and a toy slip of ${epsilonPercent.toFixed(1)}%. ${pullbackText} Across ${steps} moves the gaps add up to ${formatUnits(rollout.cost)} toy units. The last gap is ${formatUnits(rollout.finalDeviation)}.`;
+  const comparison = defaultSteps === 120
+    ? `The solid curve adds up the gap at each move. At move ${steps} it reaches ${formatUnits(rollout.cost)} toy units.`
+    : `Follow the solid curve from ${half} moves (${formatUnits(rollout.halfCost)} toy units of summed deviation) to ${steps} moves (${formatUnits(rollout.cost)}).`;
+  const descriptionText = `${comparison} ${pullbackText} The dashed curves show quadratic and linear reference values at move ${steps}, ${formatUnits(bounds.bcAtT)} and ${formatUnits(bounds.daggerAtT)} respectively.`;
 
   function reset() {
     setRunning(false);
     setEpsilonPercent(defaultEpsilon * 100);
     setSteps(defaultSteps);
     setMode('per-step');
-    setDagger(false);
+    setPullback(false);
   }
 
   const ratio = rollout.halfCost > 0 ? rollout.cost / rollout.halfCost : 1;
-  const noteLines = ['Twice as long:', `${timesWords(ratio)} off course`];
+  const lengths = steps === half * 2 ? 'Twice the moves' : `${half} to ${steps} moves`;
   const bench = rollout.bench;
-  const benchLabel = `Rollout trace on a copy-tracing bench where slips of ${epsilonPercent.toFixed(1)} percent over ${steps} steps${
-    dagger ? `, wound back every ${DAGGER_INTERVAL},` : ''
-  } add up to ${formatUnits(rollout.cost)} units of drift`;
-  const correctionDots = correctionPoints(bench, steps, dagger);
+  const benchLabel = `Rollout trace on a copy-tracing bench, ${modeWords} for ${steps} moves.`;
+  const correctionDots = correctionPoints(bench, steps, pullback);
 
   const slotOf = (name: string): ReactNode => {
     if (name === 'trace') {
@@ -424,7 +420,7 @@ export function CompoundingError({
           <Dots points={[inkStart(maxSteps)]} size={1.1} tone="hi" />
           <g ref={correctionsRef} className="iso-dots" data-tone="hi" data-part="teacher-corrections">
             {correctionDots.map(([cx, cy], k) => (
-              <circle key={k} data-correction="" cx={Math.round(cx * 10) / 10} cy={Math.round(cy * 10) / 10} r={1} display={running ? 'none' : 'inline'} />
+              <circle key={k} data-correction="" cx={Math.round(cx * 10) / 10} cy={Math.round(cy * 10) / 10} r={3} display={running ? 'none' : 'inline'} />
             ))}
           </g>
         </g>
@@ -456,7 +452,7 @@ export function CompoundingError({
       figureId="compounding-error"
       className={className}
       kicker="Compounding error"
-      heading={`Twice the task: ${timesWords(ratio)} off course`}
+      heading="How drift adds up along a path"
       controls={
         <>
           <PresetGroup<TaskPreset>
@@ -477,7 +473,7 @@ export function CompoundingError({
             presets={[
               { id: 'one', label: 'One move at a time' },
               { id: 'plan', label: `${chunkSize} moves per plan` },
-              { id: 'teacher', label: 'A teacher corrects it' },
+              { id: 'teacher', label: `Pull back every ${DAGGER_INTERVAL} moves` },
             ]}
             value={runPreset}
             onChange={chooseRun}
@@ -489,7 +485,7 @@ export function CompoundingError({
             onClick={toggleRun}
             data-testid="ce-run"
             playing={running}
-            stillText="Both paths show the full task. Change its length to compare the gap."
+            stillText="Change the task length to compare total drift."
           >
             {running ? 'Stop' : 'Play the run'}
           </FigureReplayButton>
@@ -550,23 +546,21 @@ export function CompoundingError({
               `Running at ${MOVES_PER_SECOND} moves a second`
             ) : (
               <span data-figure-annotation="">
-                <span>{noteLines[0]}</span>
-                <span className="ml-1">{noteLines[1]}</span>
+                {lengths}, {timesWords(ratio)} total drift
               </span>
             )
           }
           readout={
             <>
               <LiveReadoutText ref={phaseRef} data-ce-phase="" />
-              {steps} moves · drift <span data-testid="accumulated-deviation-readout">{readoutUnits(rollout.cost)}</span>{' '}
-              toy units · the first {half} moves drift{' '}
-              <span data-testid="half-deviation-readout">{readoutUnits(rollout.halfCost)}</span>
+              Toy units of drift · <span data-testid="half-deviation-readout">{readoutUnits(rollout.halfCost)}</span> by move {half}
+              {' · '}<span data-testid="accumulated-deviation-readout">{readoutUnits(rollout.cost)}</span> by move {steps}
             </>
           }
           status={
-            dagger
-              ? `Toy model; corrections every ${DAGGER_INTERVAL} moves`
-              : 'Toy model. Groove: demonstrated path.'
+            pullback
+              ? `At each dot the gap shrinks by ${pullbackPercent}%.`
+              : 'The groove marks the demonstrated path.'
           }
           data-testid="ce-stage-frame"
         >
@@ -584,12 +578,13 @@ export function CompoundingError({
           </IsoFigure>
         </AnatomyStage>
       }
-      caption={`Copying an expert for twice as long leaves the robot ${timesWords(ratio)} off course.`}
+      caption={`At the last move the trace is ${formatUnits(rollout.finalDeviation)} toy units from the groove. The total adds up the gap at every move.`}
       method={
         <>
           <p>
-            Original toy: each decision turns drift d into d + ε(1 + {COMPOUNDING_GAIN}·d), and the
-            chunking and teacher modes are illustrative rules, not either method.
+            Each decision changes the gap from d to d + ε(1 + {COMPOUNDING_GAIN}·d). Planning a chunk
+            applies one slip per plan. The pullback removes {pullbackPercent}% of the gap every {DAGGER_INTERVAL} moves.
+            DAgger works by asking an expert to label the states the learner visits, then training again on those labels.
           </p>
           <ChartDescription
             id={`${uid}-rollout-description`}
@@ -603,15 +598,16 @@ export function CompoundingError({
               },
               { label: 'epsilon', value: `${epsilonPercent.toFixed(1)}%` },
               { label: 'horizon', value: `${steps} steps` },
-              { label: 'DAgger', value: dagger ? 'on' : 'off' },
-              { label: 'deviation', value: `${formatUnits(rollout.cost)} units` },
-              { label: 'final deviation', value: formatUnits(rollout.finalDeviation) },
+              { label: 'periodic pullback', value: pullback ? `${pullbackPercent}% every ${DAGGER_INTERVAL} moves` : 'off' },
+              { label: 'sum of gaps', value: `${formatUnits(rollout.cost)} units` },
+              { label: 'last gap', value: formatUnits(rollout.finalDeviation) },
             ]}
           />
           <p>
-            The reference curves εT(T+1)/2 and εT follow Ross, Gordon and Bagnell (2011) and do not
-            bound this trace, whose final drift Δ(T) is{' '}
-            <span data-testid="final-deviation-readout">{formatUnits(rollout.finalDeviation)}</span>.
+            The solid line adds the gaps over the whole run. Its last term is{' '}
+            <span data-testid="final-deviation-readout">{formatUnits(rollout.finalDeviation)}</span> toy units.
+            The dashed lines use εT(T+1)/2 and εT to show quadratic and linear growth. Ross, Gordon and
+            Bagnell (2011) bound the cost of actions in a task. The bench measures distance from a groove.
           </p>
           <div data-inset-plot><PlotStage
             viewBox={`0 0 ${WIDTH} ${BOUNDS_H}`}
@@ -691,7 +687,7 @@ export function CompoundingError({
           />
         </>
       }
-      source="Illustrative model: the same settings repeat the same drift; reference curves after Ross, Gordon and Bagnell (2011)."
+      source="Original toy model. Task-cost analysis by Ross, Gordon and Bagnell (2011)."
     />
   );
 }

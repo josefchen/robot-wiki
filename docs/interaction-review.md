@@ -2,6 +2,8 @@
 
 ## 6 December 2026
 
+An action column can contain only zeros. The data-market guide follows a seller’s release into a physical experiment that recorded which move a person edited. The tracing figure now distinguishes a periodic pullback from learning, and three related guides distinguish task cost from counting mistakes. [Release card, trial counts and checked figure](reviews/2026-12-06-correction-data.md)
+
 A ring pressed with the same force leaves different marks on three fingertips. The datasets guide now shows the marks and the external gauge together. The zero-shot guide follows a physical toy grasp through two conditions that differed in who wrote the grasp code. [Measurements, trial records and screenshots](reviews/2026-12-06-ring-and-grasp.md)
 
 Balancing the load on a moving glass leaves it sliding. The two dials now let a reader see that happen. A new physical comparison follows one peg task across three fingertips and shows a data buyer which contact readings the cameras recorded. [Experiment, sources and screenshots](reviews/2026-12-06-touch-evidence.md)

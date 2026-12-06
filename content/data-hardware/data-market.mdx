@@ -7,6 +7,7 @@ order: 8
 status: published
 lastReviewed: "2026-12-06"
 citations:
+  - wake-egocentric-100h-2026
   - fan-egocentric-prices-2026
   - kinetic-data-licence-2026
   - rechtman-incidental-data-2026
@@ -106,7 +107,7 @@ seeAlso:
 
 import { DataPriceLadder } from '@/components/interactive/data-price-ladder';
 
-A home video can show a hand closing around a cup. To train an arm to repeat the grasp, a buyer may also need the command that closed the gripper. Robotics Center lists both kinds of recordings by the hour <Cite id="roboticscenter-marketplace" />.
+A buyer can pay by the hour for first-person video or for a robot’s recorded movements <Cite id="roboticscenter-marketplace" />. To tell them apart, ask for one grasp. Which camera saw it, and which device recorded the command to close the gripper?
 
 <DataPriceLadder className="my-6" />
 
@@ -148,6 +149,8 @@ The unit changes across sellers. RoboPilots lists operator time from \$12 an hou
 Unidata describes 4,050 hours of household video and lists a one-off license from \$30,000. The listing gives no hour count for the starting offer, so ask which recordings the license covers <Cite id="unidata-datarade-egocentric" />.
 
 ### What does an hour of labelled video buy?
+
+Wake’s December release contains 100.30 hours of head-mounted phone recordings. Its card counts 5.27 hours of commercial tasks across 38 of the 926 episodes. The phone measured its own motion. The dataset has columns for robot state and action, but Wake says both contain zeros throughout <Cite id="wake-egocentric-100h-2026" />. [Inspect the recorded fields](https://huggingface.co/datasets/wake-inc/egocentric-100h/blob/35923b0fc580096905f7df16ee4359b37008965c/README.md#at-a-glance) · [See what a robot recorded when an operator changed its move](/manipulation/bc-foundations/#which-move-did-the-operator-change)
 
 At its one-million-hour tier, Build AI lists stereo video at \$4 per hour. For the same footage it lists head pose at \$1.75, 3D hand pose at \$4 and dense captions at \$4 extra. Together they bring the price to **\$13.75 per video hour**. These are asking prices for that order size <Cite id="build-egocentric-shop-2026" />. [Build AI’s original price announcement](https://x.com/buildpbc/status/2123898382913802513)
 

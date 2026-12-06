@@ -1,14 +1,15 @@
 ---
 title: "Behavior Cloning Foundations"
-description: "How robots learn by copying demonstrations, why small mistakes compound into failure, and how DAgger and human corrections fix it."
+description: "How robots learn by copying demonstrations, how a small slip changes what a robot sees, and what an expert can record to teach it a recovery."
 domain: manipulation
 slug: bc-foundations
 order: 1
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
   - alvinn-1988
   - dagger-2011
+  - arise-action-edits-2026
   - hg-dagger-2019
   - pistar06-blog-2025
   - act-aloha-2023
@@ -68,7 +69,7 @@ The same applies to behaviors learned for robot arms, using ACT <Cite id="act-al
 
 ## Small errors compound
 
-Mistakes put the robot in novel situations not present in the demonstration data, making further mistakes more likely <Cite id="dagger-2011" />.
+A gripper that misses a block sees the block beside its fingers. If every demonstration showed the block between them, the robot has little guidance for its next move <Cite id="dagger-2011" />.
 
 <PredictThenReveal
   prompt="Make the task twice as long, 240 moves instead of 120, with the same 5% slip per move and nothing else changed. Roughly what happens to the total drift?"
@@ -101,13 +102,13 @@ Mistakes put the robot in novel situations not present in the demonstration data
 
 Training data come from the expert's states, but the robot acts in its own <Cite id="dagger-2011" />. Ross and Bagnell (2010) bounded the cost of this <Term id="covariate-shift">covariate shift</Term> <Cite id="ross-bagnell-2010" />.
 
-Suppose the per-step cost is in [0, 1], and the imitation learning algorithm suffers an error $\varepsilon$ in imitating the expert <Term id="policy">policy</Term> on the states visited by the expert. Then there are examples where the cost of the cloned policy over $T$ steps exceeds that of the expert policy by $T^2\varepsilon$; this bound is tight <Cite id="dagger-2011" />:
+Let each step cost between 0 and 1. Suppose the clone disagrees with the expert on a fraction $\varepsilon$ of the states the expert visits. One early slip can leave the clone paying extra at every later step. Over $T$ steps its expected total cost $J(\pi)$ exceeds the expert’s by at most $T^2\varepsilon$. Some tasks attain this quadratic scaling <Cite id="dagger-2011" />.
 
 $$
 J(\pi) \leq J(\pi^*) + T^2\varepsilon
 $$
 
-Later theory cuts both ways.
+The result changes with the task and the kind of feedback the learner receives.
 
 | Result | Setting |
 | --- | --- |
@@ -130,19 +131,29 @@ The success rate in the recordings need not be the policy’s success rate. In R
 
 ## DAgger relabels the states the robot visits
 
-In Dataset Aggregation (<Term id="dagger">DAgger</Term>, 2011), the expert is tasked with labeling states visited by the learner, turning imitation learning into online learning <Cite id="dagger-2011" />. In each round the learner's policy is run and all visited states are labeled by the expert. The learner is then retrained using all the data collected so far.
+In Dataset Aggregation (<Term id="dagger">DAgger</Term>), the learner helps choose where the robot goes. An expert supplies the action they would take at each visited state. The next policy trains on the accumulated examples, including the off-centre block <Cite id="dagger-2011" />.
 
-Assuming idealized conditions, one of its policies enjoys the following bound, where $\varepsilon_N$ is the best error achievable on visited states <Cite id="dagger-2011" />. The penalty is linear in $T$ only while $u$, the extra cost of one wrong action, stays bounded.
+How expensive is one wrong move if the expert takes over immediately afterward? A sideways slip may cost two moves to undo. A dropped part may spoil the rest of the task. Let $u$ bound that extra cost, including what happens after the mistake. The penalty below scales linearly with task length only if $u$ stays bounded as the task gets longer.
 
 $$
 J(\hat{\pi}) \leq J(\pi^*) + uT\varepsilon_N + O(1)
 $$
 
+Here $\varepsilon_N$ is the lowest average imitation loss a single candidate policy could achieve on the states from the training rounds. If the learner approaches that loss over enough rounds, one of its policies satisfies the bound <Cite id="dagger-2011" />. [Recovery cost on page 3 and the training conditions on page 4](https://proceedings.mlr.press/v15/ross11a/ross11a.pdf#page=3)
+
 DART collects recovery actions during the expert’s demonstration. It perturbs the expert’s commands, and the expert steers back on course. On cluttered grasping tasks the authors report a 62% average improvement over ordinary behavior cloning <Cite id="dart-2017" />. Others generate off-course images <Cite id="diffusion-meets-dagger-2024" /> or steer operators toward the learner's likely mistakes <Cite id="data-inoculation-2026" />.
 
-## Human corrections beat more demonstrations
+<span id="human-corrections-beat-more-demonstrations" />
+
+## What can a human correct?
 
 In HG-DAgger the person takes over to steer the robot back, and the recovery becomes training data <Cite id="hg-dagger-2019" />.
+
+### Which move did the operator change?
+
+In ARISE, a physical arm had to route a cable around three posts. The operator could see the proposed path and move a waypoint before the arm reached the post. The system kept the proposed and edited moves together. Their difference lets a learner practice changing that part of the path <Cite id="arise-action-edits-2026" />.
+
+After one training round, the team tested each editing method on 60 cable runs. Editing any waypoint led to 47 completions. Editing only the endpoint led to 40. Both groups could change the destination. Only the first could directly adjust how the cable passed an intermediate post. [Compare all four conditions in table IV](https://arxiv.org/html/2612.00146v1#S5.T4)
 
 | Method | Result |
 | --- | --- |

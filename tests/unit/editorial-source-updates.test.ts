@@ -4,13 +4,43 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { DEVELOPMENTS } from '../../data/now.ts';
 import { checkSourceUpdates, gitProjectHead, collectProjects, currentPaperStatus, parseRoboticsListing, reviewDatedReadings } from '../../scripts/review-source-updates.mjs';
 import { checkGuidedTouch } from '../../scripts/review-execution-evidence.mjs';
+import { checkAriseEdits } from '../../scripts/review-action-evidence.mjs';
+import { checkWakeFields } from '../../scripts/review-dataset-evidence.mjs';
 import { checkMarketWriting } from '../../scripts/review-market-writing.mjs';
 import { rankTableOverlap } from '../../scripts/review-table-overlap.mjs';
 import { readPublic, runEvidenceChecks } from '../../scripts/review-trial-counts.mjs';
 
 const id = '2611.12345';
+
+describe('published correction and collection units', () => {
+  it('keeps the cable editing method attached to its count, even if the table changes order', async () => {
+    const url = 'https://arxiv.org/html/2612.00146v1#S5.T4';
+    const read = async () => '<figure id="S5.T4"><figcaption>Cable Routing, round 1. Each condition has 20 rollouts.</figcaption>' +
+      '<table><tr><th>Variant</th><th>Success (%)</th></tr><tr><td>ARISE, full editing</td><td>55.0</td></tr>' +
+      '<tr><td>ARISE, endpoint only</td><td>30.0</td></tr></table></figure>';
+    const text = url + ' each editing method on 20 cable runs. Editing any waypoint led to 11 completions. Editing only the endpoint led to 6.';
+    const story = { ...DEVELOPMENTS.find(entry => entry.id === 'arise-cable-edits')!,
+      means: '11 of 20 cable runs with full-path edits and 6 of 20 with endpoint edits' };
+    expect(await checkAriseEdits(text, read, story)).toMatchObject({ trials: 20, full: 11, endpoint: 6, matches: true });
+    expect((await checkAriseEdits(text.replace('led to 6.', 'led to 11.'), read, story)).matches).toBe(false);
+  });
+
+  it('keeps the commercial subset inside the total and checks what the action field contains', async () => {
+    const url = 'https://huggingface.co/datasets/wake-inc/egocentric-100h/blob/35923b0fc580096905f7df16ee4359b37008965c/README.md#at-a-glance';
+    const rows = [['Hours', '9.50'], ['Episodes', '4 (split train)'], ['Task categories', 'Commercial 1.00 h (1)'],
+      ['Hand tracking', 'observation.state and action are zero-filled'], ['Robot actions', 'Not included']];
+    const html = '<h2><a id="at-a-glance">At a glance</a></h2><div><table>' +
+      rows.map(([key, value]) => '<tr><td>' + key + '</td><td>' + value + '</td></tr>').join('') + '</table></div>';
+    const text = url + ' 9.50 hours of head-mounted phone recordings. 1.00 hours of commercial tasks across 1 of the 4 episodes. ' +
+      'columns for robot state and action, but Wake says both contain zeros throughout.';
+    expect((await checkWakeFields(text, async () => html)).matches).toBe(true);
+    expect((await checkWakeFields(text.replace('1.00 hours', '9.50 hours'), async () => html)).matches).toBe(false);
+    expect((await checkWakeFields(text, async () => html.replace('zero-filled', 'measured'))).matches).toBe(false);
+  });
+});
 const news = '/now/#what-changed';
 const guide = '/data-hardware/open-source-robotics/';
 const source = 'https://huggingface.co/datasets/example/arm';

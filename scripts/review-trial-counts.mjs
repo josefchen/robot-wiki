@@ -5,7 +5,7 @@ import matter from 'gray-matter';
 import { JSDOM } from 'jsdom';
 import { CITATIONS } from '../data/citations.ts';
 import { getImage } from '../data/images.ts';
-import { checkActChunks, checkAlarmClock, checkAnyH, checkCleo, checkImpactReference, checkSmolPretraining, checkSudoPicks } from './review-action-evidence.mjs';
+import { checkActChunks, checkAriseEdits, checkAlarmClock, checkAnyH, checkCleo, checkImpactReference, checkSmolPretraining, checkSudoPicks } from './review-action-evidence.mjs';
 import { checkCrossformerFlight, checkFrontierStops, checkLightNav, checkParkourCourses, checkRoboLineTurns, checkTiltedHeading } from './review-navigation-evidence.mjs';
 import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkCartonArchive, checkDexScale, checkGeminiTasks } from './review-task-results.mjs';
@@ -13,7 +13,7 @@ import { checkGripWorld, checkPlannerWait, checkRobotZeroSelection } from './rev
 import { checkBowlCollection, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkMoonlakeSorts, checkTactileTrials, checkTouchTwin, checkWorldLabsCheckpoints } from './review-transfer-evidence.mjs';
 import { checkConsecutiveChunks, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution, checkSeeingTouch, checkTianjiGrasp } from './review-execution-evidence.mjs';
 import { checkBuildVideoQuote, checkEgoHomePlate, checkGelloParts, checkIndexPayout, checkKonveryCapacity, checkMarketPrices, checkPaidDelivery, checkPerceptronTimeline, checkQuoteTerms, checkReviewScores, checkScoredAttempts } from './review-market-prices.mjs';
-import { checkAgiBotAttempts, checkBridgeCollection, checkBridgeStartingPositions, checkCameraFault, checkEpicNarration, checkHeirSessions, checkNestedSample, checkRoboMindCounts, checkRosettaPresses, checkTriRecordingHours } from './review-dataset-evidence.mjs';
+import { checkAgiBotAttempts, checkBridgeCollection, checkBridgeStartingPositions, checkCameraFault, checkEpicNarration, checkHeirSessions, checkNestedSample, checkRoboMindCounts, checkRosettaPresses, checkTriRecordingHours, checkWakeFields } from './review-dataset-evidence.mjs';
 import { checkSurgicalDecisions, checkSutureTrials } from './review-surgical-decisions.mjs';
 import { checkArmOrders, checkArmParts, checkCaptureViews, checkDoneSignals } from './review-capture-evidence.mjs';
 
@@ -322,6 +322,8 @@ export async function checkTrialCounts() {
     ['content/data-hardware/datasets.mdx', body => checkAgiBotAttempts(body, readPublic)],
     ['content/data-hardware/datasets.mdx', body => checkNestedSample(body, readPublic)],
     ['content/data-hardware/datasets.mdx', body => checkHeirSessions(body, readPublic)],
+    ['content/manipulation/bc-foundations.mdx', body => checkAriseEdits(body, readPublic)],
+    ['content/data-hardware/data-market.mdx', body => checkWakeFields(body, readPublic)],
     ['content/data-hardware/datasets.mdx', body => checkRosettaPresses(body, readPublic)],
     ['content/data-hardware/datasets.mdx', body => checkBridgeCollection(body, readPublic)],
     ['content/data-hardware/datasets.mdx', body => checkBridgeStartingPositions(body, readPublic)],

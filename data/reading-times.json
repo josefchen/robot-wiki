@@ -1,7 +1,7 @@
 {
   "manipulation/bc-foundations": {
-    "words": 1481,
-    "minutes": 7
+    "words": 1675,
+    "minutes": 8
   },
   "manipulation/action-chunking": {
     "words": 1941,
@@ -160,7 +160,7 @@
     "minutes": 13
   },
   "data-hardware/evaluation-crisis": {
-    "words": 2134,
+    "words": 2165,
     "minutes": 11
   },
   "data-hardware/industrial-deployment": {
@@ -172,7 +172,7 @@
     "minutes": 6
   },
   "data-hardware/data-market": {
-    "words": 3929,
+    "words": 3991,
     "minutes": 20
   },
   "data-hardware/research-arms-compared": {
@@ -240,7 +240,7 @@
     "minutes": 5
   },
   "frontier/reliability-gap": {
-    "words": 1363,
+    "words": 1384,
     "minutes": 7
   },
   "frontier/dexterity": {
@@ -268,7 +268,7 @@
     "minutes": 15
   },
   "adjacent/autonomous-vehicles": {
-    "words": 2703,
+    "words": 2715,
     "minutes": 14
   },
   "adjacent/drones": {
