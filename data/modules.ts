@@ -291,7 +291,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'knowledge-insulation',
     'Knowledge Insulation',
-    'Discrete tokens train the backbone while the action expert trains behind a stop-gradient.',
+    'A drawer test measures whether the robot picks the object you name.',
   ],
   [
     'manipulation',

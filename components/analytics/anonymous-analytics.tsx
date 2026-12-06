@@ -42,6 +42,8 @@ export function AnonymousAnalytics() {
         track('WorldSimProbe method opened');
       } else if (article === '/manipulation/diffusion-policy' && href === 'https://arxiv.org/html/2303.04137v5#A1.T8') {
         track('Push-T experiment tables opened');
+      } else if (article === '/manipulation/knowledge-insulation' && href === 'https://arxiv.org/html/2505.23705v1#S6.F4.sf2') {
+        track('Knowledge insulation drawer test opened');
       }
     }
     document.addEventListener('click', onClick);
