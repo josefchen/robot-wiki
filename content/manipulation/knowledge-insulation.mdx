@@ -78,13 +78,13 @@ Also: pretrained VLAs resist forgetting between robot tasks <Cite id="vla-contin
 
 1. The action expert trains with flow matching <Cite id="lipman-flow-matching-2022" /> to predict continuous action chunks.
 2. The backbone is trained with vision-language data and FAST discrete <Term id="action-tokenization">action tokens</Term>. Similar to JPEG for images, FAST represents the motion of each joint as tokens that can be decoded into smooth waves <Cite id="pi0-fast-2025" />.
-3. A stop-gradient is applied when feeding backbone features into the action expert, to avoid back-propagating gradients to the backbone.
+3. The stop-gradient blocks the expert’s training signal at the backbone. [Toggle the block in the diagram](#expert-gradient-switch) to see which layers the signal reaches.
 
 The compute cost of producing both outputs is about 20% higher <Cite id="knowledge-insulation-paper-2025" />.
 
 ## Insulation trains faster
 
-On table bussing, the π0 generalist needed 7.5 times as many training steps as π0.5 + KI to reach similar performance. The team also timed a specialist doing the task. π0-FAST took about twice as long to clear the table <Cite id="knowledge-insulation-paper-2025" />. [Table setups from the separate FAST study](https://arxiv.org/html/2501.09747v1#A0.F13.sf1)
+In the [table-bussing training comparison](https://arxiv.org/html/2505.23705v1#S6.F6), the π0 generalist needed 7.5 times as many training steps as π0.5 + KI to reach similar performance. The team also timed a specialist doing the task. π0-FAST took about twice as long to clear the table <Cite id="knowledge-insulation-paper-2025" />. [Table setups from the separate FAST study](https://arxiv.org/html/2501.09747v1#A0.F13.sf1)
 
 <Image id="pi0-fast-table-bussing-2025" />
 

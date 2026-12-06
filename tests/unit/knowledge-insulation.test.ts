@@ -1,11 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
-  LANGUAGE_SCORE_MAX,
-  LANGUAGE_SCORE_MIN,
   LAYER_COUNT,
   backboneSupervision,
   gradientBarrier,
-  languageScore,
   layerStates,
 } from '@/lib/knowledge-insulation';
 
@@ -61,28 +58,6 @@ describe('layerStates', () => {
   });
 });
 
-describe('languageScore', () => {
-  it('stays at the peak during the forward pass', () => {
-    expect(languageScore('forward', true, 0)).toBe(LANGUAGE_SCORE_MAX);
-    expect(languageScore('forward', false, LAYER_COUNT)).toBe(LANGUAGE_SCORE_MAX);
-  });
-
-  it('stays at the peak through a fully insulated backward pass', () => {
-    expect(languageScore('backward', true, LAYER_COUNT)).toBe(LANGUAGE_SCORE_MAX);
-  });
-
-  it('drops monotonically as uninsulated gradients penetrate deeper', () => {
-    let prev = LANGUAGE_SCORE_MAX + 1;
-    for (let step = 0; step <= LAYER_COUNT; step++) {
-      const score = languageScore('backward', false, step);
-      expect(score).toBeLessThanOrEqual(prev);
-      prev = score;
-    }
-    expect(languageScore('backward', false, 0)).toBe(LANGUAGE_SCORE_MAX);
-    expect(languageScore('backward', false, LAYER_COUNT)).toBe(LANGUAGE_SCORE_MIN);
-  });
-});
-
 describe('gradientBarrier', () => {
   it('is visible only in the insulated backward pass', () => {
     expect(gradientBarrier('backward', true)).toBe(true);
@@ -97,8 +72,8 @@ describe('backboneSupervision', () => {
     expect(backboneSupervision('backward', true)).toBe('fast-cross-entropy');
   });
 
-  it('is the corrupting expert gradient in the uninsulated backward pass', () => {
-    expect(backboneSupervision('backward', false)).toBe('expert-gradient');
+  it('keeps FAST supervision and adds the expert loss in the uninsulated backward pass', () => {
+    expect(backboneSupervision('backward', false)).toBe('fast-and-expert');
   });
 
   it('has no gradient supervision during the forward pass', () => {

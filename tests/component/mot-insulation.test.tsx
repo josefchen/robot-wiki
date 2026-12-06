@@ -8,12 +8,8 @@ import { MotInsulation } from '@/components/interactive/mot-insulation';
 import { READOUT_CLEAR_MS, READOUT_SETTLE_MS } from '@/components/motion/settled-speech';
 import { needlePath } from '@/components/iso/figures/tray-columns';
 import {
-  LANGUAGE_SCORE_MAX,
-  LANGUAGE_SCORE_MIN,
   LAYER_COUNT,
-  backboneSupervision,
   gradientBarrier,
-  languageScore,
   layerStates,
   type Pass,
 } from '@/lib/knowledge-insulation';
@@ -29,7 +25,7 @@ function passButton(name: RegExp) {
 }
 
 function stopGradientToggle() {
-  return screen.getByRole('button', { name: /block expert updates to the backbone/i });
+  return screen.getByRole('button', { name: /block expert gradients/i });
 }
 
 /** Reduced motion: every change lands on its rest pose at once, so the drawn shapes can be read. */
@@ -71,7 +67,7 @@ describe('MotInsulation', () => {
     expect(stopGradientToggle()).toBeInTheDocument();
     expect(screen.getByRole('slider')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /reset/i })).toBeInTheDocument();
-    expect(screen.getByTestId('language-score')).toBeInTheDocument();
+    expect(screen.getByRole('meter', { name: 'Illustrated backbone layers reached by expert gradients' })).toBeInTheDocument();
     expect(screen.getByTestId('speedup-readout')).toHaveTextContent('7.5');
     expect(screen.getByTestId('mot-diagram')).toBeInTheDocument();
   });
@@ -80,39 +76,36 @@ describe('MotInsulation', () => {
     const { container } = render(<MotInsulation />);
     expect(passButton(/backward pass/i)).toHaveAttribute('aria-pressed', 'true');
     expect(stopGradientToggle()).toHaveAttribute('aria-pressed', 'true');
-    expect(stopGradientToggle()).toHaveTextContent('Block expert updates to the backbone: On');
+    expect(stopGradientToggle()).toHaveTextContent('Block expert gradients · On');
     expect(screen.getByTestId('gradient-barrier')).toBeInTheDocument();
-    expect(screen.getByTestId('language-score')).toHaveTextContent(
-      String(LANGUAGE_SCORE_MAX),
-    );
+    expect(screen.getByRole('meter')).toHaveAttribute('aria-valuenow', '0');
     expect(screen.getByTestId('step-readout')).toHaveTextContent(
       `${LAYER_COUNT} / ${LAYER_COUNT}`,
     );
     expect(container.querySelector('[data-figure-title]')).toHaveTextContent(
-      'Which training signals reach the backbone?',
+      'Where the action expert’s gradients go',
     );
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Knowledge insulation');
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      'π0 took 7.5 times as many training steps',
+      'The backbone learns to predict discrete action tokens in both training settings.',
     );
     // The one note now leads the hint under the drawing, beside the shut valves it names.
     const notes = container.querySelectorAll('[data-figure-annotation]');
     expect(notes).toHaveLength(1);
     expect(notes[0].textContent).toBe(
-      'The stop-gradient blocks updates from the expert. FAST action tokens still train the backbone.',
+      'Closed valves keep the action expert’s gradient inside the slim column.',
     );
     expect(notes[0].closest('[data-figure-stage]')).not.toBeNull();
     expect(notes[0].closest('svg')).toBeNull();
     // The two columns' names left the drawing for the legend on the stage.
     const legend = screen.getByTestId('mot-legend');
     expect(legend.closest('[data-figure-stage]')).not.toBeNull();
-    expect(legend).toHaveTextContent(/understands words and pictures/i);
-    expect(legend).toHaveTextContent(/moves the arm/i);
+    expect(legend).toHaveTextContent(/vision-language backbone/i);
+    expect(legend).toHaveTextContent(/action expert/i);
     expect(legend).toHaveTextContent(/wide column/i);
     expect(legend).toHaveTextContent(/slim column/i);
-    // The score is labelled illustrative where it is shown.
-    expect(screen.getByTestId('language-score').closest('.basis-full')).toHaveTextContent(
-      /illustrative, not measured/,
+    expect(screen.getByTestId('gradient-readout')).toHaveTextContent(
+      'Expert gradients reach 0 of 8 illustrated backbone layers.',
     );
   });
 
@@ -125,9 +118,9 @@ describe('MotInsulation', () => {
     expect(adjust).not.toContainElement(stopGradientToggle());
     const method = container.querySelector('details[data-figure-fold="method"]')!;
     expect(method).toContainElement(screen.getByTestId('speedup-readout'));
-    expect(method).toHaveTextContent('2B language-model backbone and a 300M flow-matching action expert');
-    expect(method).toHaveTextContent('FAST action tokens');
-    expect(method).toHaveTextContent('cross-sections in the ratio of their sizes');
+    expect(method).toHaveTextContent('the 2B language model inside PaliGemma with the 300M action expert');
+    expect(method).toHaveTextContent('The FAST action token loss reaches the backbone in both settings.');
+    expect(method.querySelector('a')).toHaveAttribute('href', 'https://arxiv.org/html/2505.23705v1#S6.F6');
   });
 
   it('forward pass opens the sideways passages into the expert', () => {
@@ -149,53 +142,46 @@ describe('MotInsulation', () => {
     const feed = screen.getByTestId('fast-loss-label');
     expect(feed).toHaveAttribute('data-part', 'fast-feed');
     expect(feed).toHaveAttribute('data-open', 'true');
-    expect(screen.getByTestId('supervision-readout')).toHaveTextContent('FAST-token cross-entropy only');
-    expect(screen.getByTestId('language-score')).toHaveTextContent(
-      String(LANGUAGE_SCORE_MAX),
-    );
+    expect(screen.getByTestId('supervision-readout')).toHaveTextContent('FAST-token cross-entropy');
+    expect(screen.getByRole('meter')).toHaveAttribute('aria-valuenow', '0');
     expect(screen.queryByTestId(/gradient-cross-/)).not.toBeInTheDocument();
   });
 
-  it('only describes expert updates during the backward pass', () => {
+  it('describes the active features in the forward pass and the empty backward pass', () => {
     render(<MotInsulation />);
-    for (const protect of [true, false]) {
-      goTo('forward', protect, 5);
-      expect(screen.getByTestId('mot-diagram')).toHaveAccessibleDescription(/Forward pass, 5 of 8 layers.*read features from the backbone/);
+    for (const blocked of [true, false]) {
+      goTo('forward', blocked, 5);
+      expect(screen.getByTestId('mot-diagram')).toHaveAccessibleDescription(/reads features from 5 of 8 illustrated backbone layers/);
       expect(screen.getByTestId('mot-diagram')).not.toHaveAccessibleDescription(/gradient/i);
     }
-    goTo('backward', false, 5);
-    expect(screen.getByTestId('mot-diagram')).toHaveAccessibleDescription(/Gradients from the action expert reach the backbone/);
     goTo('backward', false, 0);
     expect(screen.getByTestId('mot-diagram')).toHaveAccessibleDescription(/first layer has yet to receive a gradient/);
+    expect(screen.getByRole('meter')).toHaveAttribute('aria-valuenow', '0');
   });
 
-  it('toggling the stop-gradient off switches to the backward view with crossing gradients and a dropping meter', () => {
+  it('toggling the stop-gradient off switches to the backward view with crossing gradients and a full layer count', () => {
     render(<MotInsulation />);
     fireEvent.click(stopGradientToggle());
     expect(stopGradientToggle()).toHaveAttribute('aria-pressed', 'false');
     expect(passButton(/backward pass/i)).toHaveAttribute('aria-pressed', 'true');
     expect(screen.queryByTestId('gradient-barrier')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('fast-loss-label')).not.toBeInTheDocument();
+    expect(screen.getByTestId('fast-loss-label')).toHaveAttribute('data-open', 'true');
+    expect(screen.getByTestId('supervision-readout')).toHaveTextContent('FAST-token cross-entropy and expert flow-matching loss');
     expect(screen.getByTestId('gradient-cross-0')).toBeInTheDocument();
     expect(screen.getByTestId('gradient-cross-0')).toHaveAttribute('data-valve', 'open');
-    // At full depth the uninsulated gradient has corrupted the whole stack.
-    expect(screen.getByTestId('language-score')).toHaveTextContent(
-      String(LANGUAGE_SCORE_MIN),
-    );
+    // At full depth the expert gradient reaches every illustrated backbone tray.
+    expect(screen.getByRole('meter')).toHaveAttribute('aria-valuenow', String(LAYER_COUNT));
   });
 
-  it('meter falls as the uninsulated backward pass steps deeper', () => {
+  it('counts the layers actually reached as the uninsulated backward pass steps deeper', () => {
     render(<MotInsulation />);
     fireEvent.click(stopGradientToggle());
     const slider = screen.getByRole('slider');
-    fireEvent.change(slider, { target: { value: '2' } });
-    const shallow = Number(
-      screen.getByTestId('language-score').textContent,
-    );
-    fireEvent.change(slider, { target: { value: String(LAYER_COUNT) } });
-    const deep = Number(screen.getByTestId('language-score').textContent);
-    expect(deep).toBeLessThan(shallow);
-    expect(shallow).toBeLessThan(LANGUAGE_SCORE_MAX);
+    for (const depth of [2, LAYER_COUNT, 0]) {
+      fireEvent.change(slider, { target: { value: String(depth) } });
+      expect(screen.getByRole('meter')).toHaveAttribute('aria-valuenow', String(depth));
+      expect(screen.getByTestId('gradient-readout')).toHaveTextContent(`${depth} of ${LAYER_COUNT} illustrated backbone layers`);
+    }
   });
 
   it('reset restores the insulated backward pass at full depth', async () => {
@@ -206,9 +192,7 @@ describe('MotInsulation', () => {
     await user.click(screen.getByRole('button', { name: /reset/i }));
     expect(passButton(/backward pass/i)).toHaveAttribute('aria-pressed', 'true');
     expect(stopGradientToggle()).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByTestId('language-score')).toHaveTextContent(
-      String(LANGUAGE_SCORE_MAX),
-    );
+    expect(screen.getByRole('meter')).toHaveAttribute('aria-valuenow', '0');
     expect(screen.getByTestId('step-readout')).toHaveTextContent(
       `${LAYER_COUNT} / ${LAYER_COUNT}`,
     );
@@ -246,7 +230,7 @@ describe('MotInsulation', () => {
       expect(announcer().textContent).toBe('');
       fireEvent.click(passButton(/forward pass/i));
       await settle();
-      expect(stageReadout().textContent).toBe(`Information flowing to the arm · ${LAYER_COUNT} of ${LAYER_COUNT} layers reached · ${LAYER_COUNT} valves open`);
+      expect(stageReadout().textContent).toBe(`Forward pass · Expert gradients reach 0 of ${LAYER_COUNT} illustrated backbone layers.`);
       expect(announcer().textContent).toBe(stageReadout().textContent);
       act(() => {
         vi.advanceTimersByTime(READOUT_CLEAR_MS);
@@ -254,7 +238,7 @@ describe('MotInsulation', () => {
       fireEvent.click(stopGradientToggle());
       await settle();
       expect(announcer().textContent).toBe(stageReadout().textContent);
-      expect(announcer().textContent).toMatch(/^Learning corrections/);
+      expect(announcer().textContent).toMatch(/^Block off/);
     });
 
     it('leaves a depth change to the slider value text, which says every number of the readout', async () => {
@@ -264,7 +248,7 @@ describe('MotInsulation', () => {
       slider.focus();
       fireEvent.change(slider, { target: { value: '0' } });
       await settle();
-      expect(stageReadout().textContent).toBe(`Learning corrections · 0 of ${LAYER_COUNT} layers reached · valves shut`);
+      expect(stageReadout().textContent).toBe(`Block on · Expert gradients reach 0 of ${LAYER_COUNT} illustrated backbone layers.`);
       expect(announcer().textContent).toBe('');
     });
   });
@@ -319,16 +303,14 @@ describe('MotInsulation tray columns', () => {
       const wall = ids.get('gradient-barrier');
       expect(wall !== undefined, where).toBe(barrier);
       if (wall) for (const valve of valves) expect(wall.contains(valve), where).toBe(true);
-      // The FAST-token feed is open exactly when it is what supervises the backbone.
+      // FAST tokens train the backbone on both backward passes in the matched comparison.
       const feed = svg.querySelector('[data-part="fast-feed"]')!;
-      expect(feed.getAttribute('data-open') === 'true', where).toBe(backboneSupervision(pass, stop) === 'fast-cross-entropy');
-      expect(ids.get('fast-loss-label') === (barrier ? feed : undefined), where).toBe(true);
-      // The language gauge's needle reads the model's score.
-      const score = languageScore(pass, stop, step);
-      const needle = ids.get('language-needle')!;
-      expect(needle.getAttribute('data-score'), where).toBe(String(score));
-      expect(needle.getAttribute('d'), where).toBe(needlePath(score));
-      expect(screen.getByTestId('language-score').textContent, where).toBe(String(score));
+      expect(feed.getAttribute('data-open') === 'true', where).toBe(pass === 'backward');
+      expect(ids.get('fast-loss-label') === (pass === 'backward' ? feed : undefined), where).toBe(true);
+      const crossings = states.filter((state) => state.gradientCrosses).length;
+      expect(ids.get('gradient-needle')?.getAttribute('d'), where).toBe(needlePath(crossings));
+      expect(screen.getByRole('meter'), where).toHaveAttribute('aria-valuenow', String(crossings));
+      expect(screen.getByTestId('gradient-readout'), where).toHaveTextContent(`${crossings} of ${LAYER_COUNT} illustrated backbone layers`);
       // One lit part: the open valves going forward, the gradient going back.
       const lit = [...svg.querySelectorAll('.iso-solid[data-lit], [data-tone="lit"], [data-fluid="gradient"][data-live="fluid"]')].filter(
         (el) => el.matches('.iso-solid') || (el.getAttribute('d') ?? '') !== '',
@@ -347,6 +329,21 @@ describe('MotInsulation served HTML', () => {
       <MotInsulation />
     </CitationRecordsProvider>,
   )}</main></body></html>`;
+
+  it('publishes a schematic layer count and keeps the reported experiment in its own passage', () => {
+    const document = new JSDOM(html).window.document;
+    const text = document.body.textContent;
+    expect(text).not.toMatch(/(?:92|34)\s*(?:of|\/|%)\s*(?:100)?|language.following score/i);
+    const meter = document.querySelector('[role="meter"]')!;
+    expect(meter.getAttribute('aria-valuemax')).toBe(String(LAYER_COUNT));
+    expect(meter.textContent).toMatch(/0 of 8 illustrated backbone layers/);
+    const result = document.querySelector('[data-testid="speedup-readout"]')!.closest('p')!;
+    expect(result.textContent).toContain('On table bussing, π0 needed 7.5 times as many training steps as π0.5 + KI');
+    expect(result.querySelector('a')?.hash).toBe('#S6.F6');
+    const sourceLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-figure-source] a')];
+    expect(sourceLinks.map((link) => link.hash)).toEqual(['#S6.F4.sf2', '#S6.F6']);
+    expect(sourceLinks.every((link) => !link.closest('details'))).toBe(true);
+  });
 
   it('passes the figure-system check', () => {
     const { figures, violations } = inspectFigureDocument(html, '/manipulation/knowledge-insulation/');

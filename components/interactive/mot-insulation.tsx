@@ -56,7 +56,6 @@ import {
   TRAINING_STEP_SPEEDUP,
   backboneSupervision,
   gradientBarrier,
-  languageScore,
   layerStates,
   type Pass,
 } from '@/lib/knowledge-insulation';
@@ -71,8 +70,7 @@ import {
  * with the protection on, so the expert's gradient stands in its own
  * column behind shut valves. The one visible control turns the protection
  * off: the valves pass the gradient into the backbone's trays and the
- * language gauge on its head falls, matching the paper's spoon/trash
- * symptom.
+ * dial on its head counts the backbone trays reached.
  *
  * "Adjust more" holds the pass-depth slider, the forward/backward buttons,
  * the supervision readout and Reset; nothing auto-plays, and a change of
@@ -87,16 +85,15 @@ type MotInsulationProps = {
   className?: string;
 };
 
-/** Round to 2 decimals so SSR HTML and client hydration serialize identically. */
-const f = (v: number) => Number(v.toFixed(2));
-
 const SUPERVISION_LABEL: Record<string, string> = {
   none: 'no gradients (inference)',
-  'fast-cross-entropy': 'FAST-token cross-entropy only',
-  'expert-gradient': 'expert flow-matching gradient (uninsulated)',
+  'fast-cross-entropy': 'FAST-token cross-entropy',
+  'fast-and-expert': 'FAST-token cross-entropy and expert flow-matching loss',
 };
 
 const STAGE_LINK = 'underline-offset-2';
+const DRAWER_LANGUAGE_FIGURE = 'https://arxiv.org/html/2505.23705v1#S6.F4.sf2';
+const TABLE_BUSSING_FIGURE = 'https://arxiv.org/html/2505.23705v1#S6.F6';
 
 /** The gradient is the one lit fluid; activation reads in the side shade. */
 const GRADIENT_FILL = { fill: 'var(--anatomy-lit)', fillOpacity: 0.3 } as const;
@@ -156,7 +153,7 @@ function drawPose(parts: Map<string, Element>, motion: Motion) {
     writeSolid(lever.querySelector<SVGGElement>('[data-live-part-of="arm"] > g'), paths.arm);
     writeSolid(lever.querySelector<SVGGElement>('[data-live-part-of="weight"] > g'), paths.weight);
   }
-  set('needle', 'd', needlePath(pose.score));
+  set('needle', 'd', needlePath(pose.seep));
   set('rider', 'transform', riderAt(motion.rider));
   const sight = sightFluid(pose.fast);
   set('fast-fluid', 'd', sight.fill);
@@ -171,7 +168,6 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
   const [step, setStep] = useState(defaultStep);
 
   const states = layerStates(pass, stopGradient, step);
-  const score = languageScore(pass, stopGradient, step);
   const barrier = gradientBarrier(pass, stopGradient);
   const supervision = backboneSupervision(pass, stopGradient);
   const citationFor = useCitationLookup();
@@ -243,20 +239,20 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
     setStep(defaultStep);
   }
 
-  let flow = 'The expert can read features from the backbone during the forward pass.';
-  if (pass === 'backward') {
-    if (step === 0) {
-      flow = 'The backward pass has started. The first layer has yet to receive a gradient.';
-    } else if (stopGradient) {
-      flow = 'The stop-gradient blocks updates from the expert. FAST action tokens still train the backbone.';
-    } else {
-      flow = 'Gradients from the action expert reach the backbone at each active layer.';
-    }
+  let note = 'With the block off, the gradient can cross into the wide column at each active layer.';
+  if (pass === 'forward') {
+    const active = states.filter(layer => layer.sidewaysAttention).length;
+    note = `The expert reads features from ${active} of ${LAYER_COUNT} illustrated backbone layers. The switch applies during the backward pass.`;
+  } else if (step === 0) {
+    note = 'The backward pass has started. The first layer has yet to receive a gradient.';
+  } else if (barrier) {
+    note = 'Closed valves keep the action expert’s gradient inside the slim column.';
   }
-  const description = `${pass === 'forward' ? 'Forward' : 'Backward'} pass, ${step} of ${LAYER_COUNT} layers. ${flow} The illustrative instruction score is ${score} out of 100.`;
-
-  const passed = states.filter((s) => s.sidewaysAttention || s.gradientCrosses).length;
-  const readout = `${pass === 'backward' ? 'Learning corrections' : 'Information flowing to the arm'} · ${step} of ${LAYER_COUNT} layers reached · ${barrier ? 'valves shut' : `${passed} valves open`}`;
+  const layerCount = `Expert gradients reach ${rest.seep} of ${LAYER_COUNT} illustrated backbone layers.`;
+  const readout = `${pass === 'forward' ? 'Forward pass' : barrier ? 'Block on' : 'Block off'} · ${layerCount}`;
+  const passDescription = pass === 'forward'
+    ? `Forward pass at depth ${step} of ${LAYER_COUNT}. ${note}`
+    : `Backward pass at depth ${step} of ${LAYER_COUNT}. ${note} ${layerCount}`;
 
   /** A geometry module's part list: its static art, built once, with the slots filled from the rest pose. */
   const partsOf = (art: readonly Art[]): ReactNode[] => art.map((node, index) => (typeof node === 'string' ? slotNode(node, index) : node));
@@ -288,7 +284,7 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
       );
     }
     if (name === 'needle') {
-      return <path key={index} data-live="needle" data-testid="language-needle" data-score={score} className="iso-line" data-tone="hi" data-free="" style={{ strokeWidth: 1.1 }} d={needlePath(rest.score)} />;
+      return <path key={index} data-live="needle" data-testid="gradient-needle" className="iso-line" data-tone="hi" data-free="" style={{ strokeWidth: 1.1 }} d={needlePath(rest.seep)} />;
     }
     if (name === 'fast-lever') return lever(-1, rest.fast, false, index);
     if (name === 'fast-fluid') {
@@ -336,17 +332,18 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
       figureId="mot-insulation"
       className={className}
       kicker="Knowledge insulation"
-      heading="Which training signals reach the backbone?"
+      heading="Where the action expert’s gradients go"
       controls={
         <button
           data-brand-control-id="control:selection"
           data-testid="mot-protect"
+          id="expert-gradient-switch"
           type="button"
           aria-pressed={stopGradient}
           onClick={toggleStopGradient}
-          className={INSTRUMENT_TOGGLE_CLASS}
+          className={`${INSTRUMENT_TOGGLE_CLASS} scroll-mt-24`}
         >
-          Block expert updates to the backbone: {stopGradient ? 'On' : 'Off'}
+          Block expert gradients · {stopGradient ? 'On' : 'Off'}
         </button>
       }
       adjust={
@@ -391,7 +388,7 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
             ))}
           </div>
           <InstrumentReadout className="basis-full">
-            Backbone supervision:{' '}
+            Backbone action losses:{' '}
             <span data-testid="supervision-readout">{SUPERVISION_LABEL[supervision]}</span>
           </InstrumentReadout>
           <InstrumentReset onClick={reset} />
@@ -403,24 +400,29 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
           style={{ ['--anatomy-view-width' as string]: `${WIDTH}px` }}
           footer={
             <>
-              <span data-anatomy-hint="" className="font-sans text-sm leading-normal text-text-dim">
-                <span data-figure-annotation="">{flow}</span>
-              </span>
               <span
                 ref={readoutRef}
                 data-figure-readout=""
                 data-readout=""
-                className="ml-auto text-right font-sans text-base leading-normal tabular-nums text-text"
+                role="meter"
+                aria-label="Illustrated backbone layers reached by expert gradients"
+                aria-valuemin={0}
+                aria-valuemax={LAYER_COUNT}
+                aria-valuenow={rest.seep}
+                aria-valuetext={readout}
+                className="basis-full font-sans text-[14px] font-medium leading-normal tabular-nums text-text"
               >
-                {readout}
+                <span data-testid="gradient-readout">{readout}</span>
+              </span>
+              <span data-anatomy-hint="" className="basis-full font-sans text-[12px] leading-normal text-text-dim">
+                <span data-figure-annotation="">{note}</span>
               </span>
               <span ref={announcerRef} role="status" data-anatomy-announcer="" data-pagefind-ignore className="sr-only" />
               <StageLegend className="basis-full text-text-dim" data-testid="mot-legend">
-                <span>Wide column: understands words and pictures</span>
-                <span>Slim column: moves the arm</span>
-                <span>Each tray is one layer: it processes information for the next</span>
+                <span>Wide column · vision-language backbone</span>
+                <span>Slim column · action expert</span>
+                <span>One tray per illustrated layer</span>
               </StageLegend>
-              <LanguageMeter score={score} />
             </>
           }
         >
@@ -431,7 +433,7 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
                 className="iso-svg"
                 viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
                 role="img"
-                aria-label="Mixture-of-Transformers diagram showing the backbone and action expert"
+                aria-label={`Mixture-of-Transformers diagram. ${passDescription}`}
                 aria-describedby={descriptionId}
                 focusable="false"
                 data-testid="mot-diagram"
@@ -442,10 +444,10 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
                   {BACKBONE_TRAY_ART.map((art, index) => tray('backbone', index, art))}
                   {partsOf(BACKBONE_HEAD_ART)}
                 </g>
-                <g key="gauge" data-part="language-gauge">
+                <g key="gauge" data-part="gradient-depth-dial">
                   {partsOf(GAUGE_ART)}
                 </g>
-                <g key="fast" data-part="fast-feed" data-testid={barrier ? 'fast-loss-label' : undefined} data-open={rest.fast > 0 ? 'true' : 'false'}>
+                <g key="fast" data-part="fast-feed" data-testid={rest.fast > 0 ? 'fast-loss-label' : undefined} data-open={rest.fast > 0 ? 'true' : 'false'}>
                   {partsOf(FAST_ART)}
                 </g>
                 <g key="valves" data-part="check-valves" data-testid={barrier ? 'gradient-barrier' : undefined}>
@@ -477,31 +479,31 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
           </div>
         </FigureStage>
       }
-      caption="To reach comparable table-bussing performance, π0 took 7.5 times as many training steps as π0.5 with knowledge insulation."
+      caption="The backbone learns to predict discrete action tokens in both training settings."
       method={
         <>
           <p>
-            Columns of {LAYER_COUNT} trays stand for a 2B language-model backbone and a 300M flow-matching
-            action expert, with cross-sections in the ratio of their sizes. A stop-gradient shuts every
-            valve, so the backbone learns actions only from FAST action tokens.
+            Each column shows {LAYER_COUNT} layers. Their cross-sections compare the 2B language model
+            inside PaliGemma with the 300M action expert. The FAST action token loss reaches the backbone in both settings.
+            Opening the valves adds the expert’s flow-matching gradient.
           </p>
           <p>
-            The instruction score is illustrative; the paper measured{' '}
+            On table bussing, π0 needed{' '}
             <span data-testid="speedup-readout">
-              {TRAINING_STEP_SPEEDUP}x fewer training steps
+              {TRAINING_STEP_SPEEDUP} times as many training steps
             </span>{' '}
-            for π0.5 + KI than π0 at table bussing.
+            as π0.5 + KI to reach similar performance.
             {citation && (
               <>
                 {' '}
                 <a
                   data-brand-control-id="control:link-focus"
-                  href={citation.url}
+                  href={TABLE_BUSSING_FIGURE}
                   target="_blank"
                   rel="noopener"
                   className={STAGE_LINK}
                 >
-                  Source: {citation.label}
+                  {citation.label}, Figure 6
                 </a>
               </>
             )}
@@ -510,58 +512,29 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
             id={descriptionId}
             form="state"
             summary="Current MoT pass"
-            description={description}
+            description={passDescription}
             states={[
               { label: 'pass', value: pass },
               { label: 'depth', value: `${step} / ${LAYER_COUNT}` },
               { label: 'stop-gradient', value: stopGradient ? 'on' : 'off' },
               { label: 'supervision', value: SUPERVISION_LABEL[supervision] },
-              { label: 'language score', value: `${score} / 100` },
+              { label: 'backbone layers reached by expert gradients', value: `${rest.seep} of ${LAYER_COUNT} illustrated layers` },
             ]}
           />
         </>
       }
-      source={`Schematic with ${LAYER_COUNT} layers per stack; the instruction score is illustrative. Training-step result from the Knowledge Insulation paper.`}
+      source={
+        <>
+          Driess et al. measured{' '}
+          <a data-brand-control-id="control:link-focus" className={STAGE_LINK} href={DRAWER_LANGUAGE_FIGURE}>
+            instruction following in the drawer task
+          </a>{' '}
+          and{' '}
+          <a data-brand-control-id="control:link-focus" className={STAGE_LINK} href={TABLE_BUSSING_FIGURE}>
+            training steps on table bussing
+          </a>.
+        </>
+      }
     />
-  );
-}
-
-// Defined after the figure: the accessible-name baseline seals aria-label
-// expressions by their order in this file, and the meter's name follows the
-// diagram's.
-function LanguageMeter({ score }: { score: number }) {
-  return (
-    <div className="basis-full">
-      <div className="flex items-baseline justify-between gap-2 font-sans text-[13px]">
-        <span className="text-text-dim">Dial and bar: follows instructions (illustrative, not measured)</span>
-        <span className="whitespace-nowrap tabular-nums text-text">
-          <span data-testid="language-score">{score}</span>
-          <span className="text-text-dim"> / 100</span>
-        </span>
-      </div>
-      <div
-        role="meter"
-        data-brand-surface-id="surface:flat"
-        aria-valuenow={score}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-label={`Language-following score, ${score} of 100`}
-        className="mt-1.5 h-[3px] w-full max-w-[340px] overflow-hidden"
-      >
-        <svg viewBox="0 0 200 3" preserveAspectRatio="none" aria-hidden className="block h-full w-full">
-          <rect x={0} y={1} width={200} height={1} fill="var(--line-strong)" />
-          <rect
-            data-testid="language-meter-fill"
-            data-chart-mark="bar"
-            data-chart-role="value"
-            x={0}
-            y={0}
-            width={f(score * 2)}
-            height={3}
-            fill={roleColour('value')}
-          />
-        </svg>
-      </div>
-    </div>
   );
 }

@@ -538,7 +538,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/mot-insulation.tsx',
     route: '/manipulation/knowledge-insulation/',
     quantityNames: ['backbone', 'expert'],
-    text: 'Backward pass, 8 of 8 layers. The stop-gradient blocks updates from the expert. FAST action tokens still train the backbone. The illustrative instruction score is 92 out of 100.',
+    text: 'Backward pass at depth 8 of 8. Closed valves keep the action expert’s gradient inside the slim column. Expert gradients reach 0 of 8 illustrated backbone layers.',
   },
   {
     component: 'CrossEmbodimentStrategies',
