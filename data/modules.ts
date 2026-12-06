@@ -225,7 +225,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'bc-foundations',
     'Behavior Cloning Foundations',
-    'A missed grasp changes what the robot sees. DAgger asks an expert what to do from that new view.',
+    'DAgger adds expert actions for states the robot reaches.',
   ],
   [
     'manipulation',
