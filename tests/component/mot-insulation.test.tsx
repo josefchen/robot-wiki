@@ -119,7 +119,7 @@ describe('MotInsulation', () => {
     const method = container.querySelector('details[data-figure-fold="method"]')!;
     expect(method).toContainElement(screen.getByTestId('speedup-readout'));
     expect(method).toHaveTextContent('the 2B language model inside PaliGemma with the 300M action expert');
-    expect(method).toHaveTextContent('FAST action tokens');
+    expect(method).toHaveTextContent('The FAST action token loss reaches the backbone in both settings.');
     expect(method.querySelector('a')).toHaveAttribute('href', 'https://arxiv.org/html/2505.23705v1#S6.F6');
   });
 
