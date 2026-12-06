@@ -134,7 +134,7 @@
     },
     "manipulation/diffusion-policy": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-06T20:51:49Z"
+      "modified": "2026-12-06T21:21:32Z"
     },
     "manipulation/foundation-models": {
       "published": "2026-09-24T19:27:51Z",
@@ -243,7 +243,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-06T20:54:23Z"
+      "modified": "2026-12-06T21:21:32Z"
     },
     "/manipulation/": {
       "modified": "2026-11-22T12:40:49Z"
