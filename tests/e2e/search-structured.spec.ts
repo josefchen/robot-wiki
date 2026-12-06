@@ -361,12 +361,13 @@ test('a known paper title can answer while the ordinary directory is still loadi
 test('ordinary results remain available when the paper catalogue needs a retry', async ({ page }) => {
   let attempts = 0;
   await page.route('**/paper-citations.json', route => ++attempts === 1
-    ? route.fulfill({ status: 503, body: 'Unavailable' }) : route.continue());
+    ? route.fulfill({ json: { temporary: 'unavailable' } }) : route.continue());
   await page.goto(`${BASE}/search/?q=real-time%20execution%20of%20action%20chunking%20flow%20policies`);
   await expect(page.getByRole('region', { name: 'Wiki pages', exact: true }).getByRole('link').first()).toBeVisible();
   await expect(page.getByRole('note').filter({ hasText: 'Paper titles could not be checked' })).toBeVisible();
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.getByRole('status')).toContainText('arXiv:2506.07339');
+  expect(attempts).toBe(2);
 });
 
 test('a paper linked only from a company profile has no technical chapter matches', async ({ page }) => {

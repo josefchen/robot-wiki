@@ -20,6 +20,23 @@ export type PaperCitations = {
 
 let index: Promise<PaperCitations> | undefined;
 
+function readCatalogue(value: unknown): PaperCitations {
+  const record = (entry: unknown): entry is Record<string, unknown> =>
+    typeof entry === 'object' && entry !== null && !Array.isArray(entry);
+  if (record(value) && record(value.articles) && record(value.papers)) {
+    const articles = value.articles;
+    const validArticles = Object.values(articles).every(article =>
+      record(article) && typeof article.title === 'string' && typeof article.summary === 'string');
+    const validPapers = Object.values(value.papers).every(paper =>
+      record(paper) && typeof paper.title === 'string' && Array.isArray(paper.citations)
+      && paper.citations.every(citation => record(citation) && typeof citation.article === 'string'
+        && Object.hasOwn(articles, citation.article) && typeof citation.ref === 'string'
+        && (citation.version === undefined || typeof citation.version === 'string')));
+    if (validArticles && validPapers) return value as PaperCitations;
+  }
+  throw new Error('The paper citation catalogue is incomplete');
+}
+
 function titleWords(value: string): string[] {
   return value.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
 }
@@ -43,7 +60,7 @@ export function paperIdForTitle(query: string, papers: PaperCitations['papers'])
 export async function findPaperCitations(query: string, by: 'id' | 'title' = 'id') {
   index ??= fetch('/paper-citations.json').then(async (response) => {
     if (!response.ok) throw new Error('Paper citations could not load');
-    return await response.json() as PaperCitations;
+    return readCatalogue(await response.json());
   }).catch((error: unknown) => {
     index = undefined;
     throw error;
