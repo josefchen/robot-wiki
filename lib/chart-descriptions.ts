@@ -101,7 +101,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/data-scale-chart.tsx',
     route: '/data-hardware/data-bottleneck/',
     quantityNames: ['hours', 'tokens'],
-    text: 'The 7 collections range from 350 hours of DROID robot demonstrations to 402,730 hours of human video for GR00T 2. Xiaomi reports over 100,000 hours. Generalist reports over 270,000 hours for GEN-0 and over 500,000 for GEN-1. Both companies keep these collections private. A separate scale counts training tokens, from 300 billion for GPT-3 to over 15 trillion for Llama 3. Assume each rig records 7 hours per year. At that rate, 10 rigs collect 70 hours per year. The 10,000-hour goal takes 143 years. Open X-Embodiment reports no total in hours.',
+    text: 'Of the 10 recording totals, DROID, TRI lab arms and AgiBot World count physical robot runs. The other 7 count human recordings. Xiaomi reports over 100,000 hours. Generalist reports over 270,000 hours for GEN-0 and over 500,000 for GEN-1. Both companies keep these collections private. A separate scale counts training tokens, from 300 billion for GPT-3 to over 15 trillion for Llama 3. Assume each rig records 7 hours per year. At that rate, 10 rigs collect 70 hours per year. The 10,000-hour goal takes 143 years. Open X-Embodiment reports no total in hours.',
   },
   {
     component: 'GaitDiagram',
