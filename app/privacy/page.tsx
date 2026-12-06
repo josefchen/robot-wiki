@@ -68,9 +68,10 @@ export default function PrivacyPage() {
           chosen link are excluded.
         </p>
         <p className={prose}>
-          We also count how often readers open the UR3e CAD file page or the
-          GELLO UR5 controller parts list. Each count uses a fixed event name
-          and carries no additional details about the click.
+          In the Teleoperation Rigs article, we count openings of the GELLO
+          UR5 controller parts list. The 3D models guide and file register
+          also count openings of the UR3e CAD file page. Each count uses a
+          fixed event name and carries no additional details about the click.
         </p>
       </section>
 
