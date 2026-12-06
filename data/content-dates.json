@@ -182,7 +182,7 @@
     },
     "manipulation/knowledge-insulation": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-06T21:47:41Z"
+      "modified": "2026-12-06T22:51:21Z"
     },
     "manipulation/pi-line": {
       "published": "2026-08-08T21:15:16Z",
@@ -287,28 +287,28 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-06T22:12:46Z"
+      "modified": "2026-12-06T22:51:21Z"
     },
     "/manipulation/": {
-      "modified": "2026-12-06T17:53:13Z"
+      "modified": "2026-12-06T22:51:21Z"
     },
     "/classical/": {
-      "modified": "2026-12-06T17:53:13Z"
+      "modified": "2026-12-06T22:51:21Z"
     },
     "/rl-sim2real/": {
-      "modified": "2026-12-06T17:53:13Z"
+      "modified": "2026-12-06T22:51:21Z"
     },
     "/world-models/": {
-      "modified": "2026-12-06T17:53:13Z"
+      "modified": "2026-12-06T22:51:21Z"
     },
     "/frontier/": {
-      "modified": "2026-12-06T17:53:13Z"
+      "modified": "2026-12-06T22:51:21Z"
     },
     "/data-hardware/": {
-      "modified": "2026-12-06T17:53:13Z"
+      "modified": "2026-12-06T22:51:21Z"
     },
     "/adjacent/": {
-      "modified": "2026-12-06T17:53:13Z"
+      "modified": "2026-12-06T22:51:21Z"
     },
     "/now/": {
       "modified": "2026-12-06T20:43:56Z"
@@ -332,7 +332,7 @@
       "modified": "2026-12-05T05:20:20Z"
     },
     "/glossary/": {
-      "modified": "2026-12-06T22:12:46Z"
+      "modified": "2026-12-06T22:44:11Z"
     },
     "/robots-in-3d/": {
       "modified": "2026-12-06T14:59:03Z"
@@ -341,16 +341,16 @@
       "modified": "2026-12-06T21:47:41Z"
     },
     "/changes/": {
-      "modified": "2026-12-06T17:53:13Z"
+      "modified": "2026-12-06T22:51:21Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"
     },
     "/about/": {
-      "modified": "2026-12-06T17:53:13Z"
+      "modified": "2026-12-06T22:51:21Z"
     },
     "/a-z/": {
-      "modified": "2026-12-06T22:12:46Z"
+      "modified": "2026-12-06T22:51:21Z"
     }
   }
 }
