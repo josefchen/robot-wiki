@@ -26,7 +26,7 @@
     },
     "classical/grasp-planning": {
       "published": "2026-08-11T21:27:51Z",
-      "modified": "2026-11-24T01:10:36Z"
+      "modified": "2026-12-06T23:51:59Z"
     },
     "classical/kinematics": {
       "published": "2026-08-10T18:55:42Z",
@@ -243,7 +243,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-06T23:06:27Z"
+      "modified": "2026-12-06T23:51:59Z"
     },
     "/manipulation/": {
       "modified": "2026-12-06T22:27:40Z"
@@ -288,7 +288,7 @@
       "modified": "2026-11-13T05:50:10Z"
     },
     "/glossary/": {
-      "modified": "2026-12-06T22:21:06Z"
+      "modified": "2026-12-06T23:51:59Z"
     },
     "/robots-in-3d/": {
       "modified": "2026-12-06T06:39:55Z"
@@ -306,7 +306,7 @@
       "modified": "2026-11-21T00:31:14Z"
     },
     "/a-z/": {
-      "modified": "2026-12-06T22:27:40Z"
+      "modified": "2026-12-06T23:51:59Z"
     }
   }
 }
