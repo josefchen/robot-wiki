@@ -1,3 +1,4 @@
+import { ScrollRegion } from '@/components/ui/table-scroll';
 import { ColumnComparison } from '@/components/ui/comparison-field';
 
 /**
@@ -37,12 +38,9 @@ const HEADER = ['Control family', 'Mechanism', 'Demonstrated at', 'Characteristi
 export function SwarmControlTable({ className }: { className?: string }) {
   return (
     <ColumnComparison label="Compare control families by" columns={HEADER.slice(1)} className={className}>
-      <div
-        tabIndex={0}
-        role="region"
+      <ScrollRegion
         aria-label="Aerial swarm control families"
         data-brand-surface-id="surface:flat"
-        className="overflow-x-auto"
       >
         <table className="booktabs min-w-[560px] text-left">
           <caption className="sr-only">
@@ -76,7 +74,7 @@ export function SwarmControlTable({ className }: { className?: string }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollRegion>
     </ColumnComparison>
   );
 }

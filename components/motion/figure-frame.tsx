@@ -124,6 +124,8 @@ export type FigureFrameProps = HTMLAttributes<HTMLElement> & {
   heading: ReactNode;
   /** At most two visible controls, under the headline. */
   controls?: ReactNode;
+  /** Keep native HTML controls usable before hydration. JS-only inputs then disable themselves. */
+  hasNativeControls?: boolean;
   /** Every further control, inside the "Adjust more" fold. */
   adjust?: ReactNode;
   /**
@@ -156,6 +158,7 @@ export function FigureFrame({
   kicker,
   heading,
   controls,
+  hasNativeControls,
   adjust,
   adjustOpen = false,
   stage,
@@ -191,7 +194,7 @@ export function FigureFrame({
           </div>
         </div>
         {controls || adjust ? (
-          <FigureControls>
+          <FigureControls disabled={hasNativeControls ? false : undefined}>
             {controls}
             {adjust ? (
               <FigureFold kind="adjust" defaultOpen={adjustOpen} className="open:basis-full">

@@ -261,7 +261,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'comparison-matrix',
     'Comparison Matrix',
-    'Every major policy compared on eight architectural axes.',
+    'Compare planned moves, executed moves and downloadable weights.',
   ],
   [
     'manipulation',

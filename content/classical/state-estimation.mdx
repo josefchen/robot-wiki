@@ -138,7 +138,7 @@ A filter can draw a small region and still miss the aircraft. Zhao and colleague
 
 Once per second, we compared the estimate with the aircraft position measured by the cameras. We could match 2,250 of 2,256 scheduled checks. The filter sizes its region to contain 95% of positions under its Gaussian error model. Position RMSE is the root-mean-square distance between the estimate and the camera reference. Predict which column will change if you double every radius after the flight.
 
-<div role="region" aria-labelledby="does-a-95-region-contain-the-aircraft" tabIndex={0} className="my-9 max-w-full overflow-x-auto">
+<ScrollRegion aria-labelledby="does-a-95-region-contain-the-aircraft" className="my-9 max-w-full">
   <table className="booktabs text-left" aria-label="Position checks across 18 flights">
     <thead>
       <tr><th scope="col">Region</th><th scope="col">Reference inside</th><th scope="col">RMSE</th></tr>
@@ -148,7 +148,7 @@ Once per second, we compared the estimate with the aircraft position measured by
       <tr><th scope="row">Radii doubled</th><td>1,985 of 2,250 (88.2%)</td><td className="whitespace-nowrap">0.37 m</td></tr>
     </tbody>
   </table>
-</div>
+</ScrollRegion>
 
 Widening the region kept every estimated position in place, so the distance error stayed the same. The original region contained all 372 checks in one radio-anchor layout and 311 of 1,130 in another. Neighbouring seconds come from the same flight. <a href="/data/util-flight-coverage.tsv" download>Download the 18 flight results (TSV)</a>
 

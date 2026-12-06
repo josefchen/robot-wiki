@@ -7,6 +7,21 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'shift-home-workplace-terms-2026', title: 'Operator Terms',
+    authors: ['Shift'], year: 2026, venue: 'U.S. home and workplace recording agreements, 7 October',
+    url: 'https://www.joinshift.org/terms', type: 'docs',
+  },
+  {
+    id: 'shift-nyc-cleaning-terms-2026', title: 'Platform Terms',
+    authors: ['Shift'], year: 2026, venue: 'New York cleaning bookings, 3 June',
+    url: 'https://www.shiftapp.nyc/nyc-cleaning-terms', type: 'docs',
+  },
+  {
+    id: 'carrazana-cleaner-pay-2026', title: 'Women clean America’s homes. AI robots could take their jobs.',
+    authors: ['Chabeli Carrazana'], year: 2026, venue: 'The 19th, 30 November',
+    url: 'https://19thnews.org/2026/11/women-housecleaning-jobs-ai-robots/', type: 'press',
+  },
+  {
     id: '42how-glove-fit-2026', title: 'Data Collection Gloves Find Buyers, but a Major Market Remains Elusive',
     authors: ['Xiong You Di'], year: 2026, venue: '42HOW Robotics, 4 December', type: 'blog',
     url: 'https://ai.42how.com/en/article/embodied-ai-data-collection-gloves',

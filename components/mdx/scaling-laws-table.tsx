@@ -1,3 +1,4 @@
+import { ScrollRegion } from '@/components/ui/table-scroll';
 import { ColumnComparison } from '@/components/ui/comparison-field';
 import { SCALING_LAW_ROWS } from '@/lib/data-scaling';
 
@@ -13,12 +14,9 @@ const HEADER = ['Dimension', 'Effect on performance', 'Saturation', 'Source'] as
 export function ScalingLawsTable({ className }: { className?: string }) {
   return (
     <ColumnComparison label="Compare scaling results by" columns={HEADER.slice(1)} className={className}>
-      <div
-        tabIndex={0}
-        role="region"
+      <ScrollRegion
         aria-label="What to scale, by axis"
         data-brand-surface-id="surface:flat"
-        className="overflow-x-auto"
       >
         <table className="booktabs min-w-[560px] text-left">
           <thead>
@@ -44,7 +42,7 @@ export function ScalingLawsTable({ className }: { className?: string }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollRegion>
     </ColumnComparison>
   );
 }

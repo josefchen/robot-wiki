@@ -2,6 +2,80 @@ import { JSDOM } from 'jsdom';
 import { CITATIONS } from '../data/citations.ts';
 import { GR2_RESULTS } from '../lib/wbc-decomposition.ts';
 
+// The paper rounds to one decimal. Only infer a count if it is unique.
+function countFromRate(rate, total) {
+  const counts = Array.from({ length: total + 1 }, (_, n) => n)
+    .filter(n => (100 * n / total).toFixed(1) === rate);
+  if (counts.length !== 1) throw new Error('Ambiguous count for ' + rate + '% of ' + total);
+  return counts[0];
+}
+
+function pairedOutcomes(model, successRate, splitRate, attempts, pairs) {
+  if (attempts !== 2 * pairs) throw new Error('Each goal pair needs two scored attempts.');
+  const successes = countFromRate(successRate, attempts);
+  const one = countFromRate(splitRate, pairs);
+  const both = (successes - one) / 2, neither = pairs - both - one;
+  if (!Number.isInteger(both) || both < 0 || neither < 0) throw new Error('Inconsistent paired outcomes for ' + model);
+  return { model, successRate, splitRate, successes, both, one, neither };
+}
+
+export async function checkCueBridgePairs(body, read) {
+  const url = 'https://arxiv.org/html/2612.01901v1#S4.T4';
+  const dom = new JSDOM(await read(url));
+  try {
+    const section = dom.window.document.getElementById('S4.SS4');
+    const protocol = section?.textContent.match(/(\d+) rollouts, forming (\d+) within-type goal pairs/);
+    const table = section?.querySelector('[id="S4.T4"] table');
+    if (!protocol || !table) throw new Error('Missing the physical goal-pair protocol or table 4.');
+    const attempts = Number(protocol[1]), pairs = Number(protocol[2]);
+    const results = ['CueBridge-WAM w/o anchoring', 'CueBridge-WAM'].map(model => {
+      const cells = [...table.rows].find(row => row.cells[0]?.textContent.trim() === model)?.cells;
+      if (cells?.length !== 3) throw new Error('Missing physical results for ' + model);
+      const successRate = cells[1].textContent.trim(), splitRate = cells[2].textContent.trim();
+      return pairedOutcomes(model, successRate, splitRate, attempts, pairs);
+    });
+    const [without, withAnchor] = results;
+    const matches = [['Both', 'both'], ['One', 'one'], ['Neither', 'neither']].every(([label, key]) =>
+      body.includes('| ' + label + ' | ' + without[key] + ' | ' + withAnchor[key] + ' |'));
+    return { url, unit: 'completed physical requests per pair with the scene and cue type held fixed', attempts, pairs, results,
+      matches: matches && body.includes(url) && body.includes(attempts + ' attempts in ' + pairs + ' pairs') &&
+        body.includes(withAnchor.successRate + '% of the ' + attempts + ' attempts succeeded') &&
+        body.includes(withAnchor.splitRate + '% of the ' + pairs + ' pairs split') };
+  } finally {
+    dom.window.close();
+  }
+}
+
+export async function checkHumanCuePairs(body, read) {
+  const url = 'https://arxiv.org/html/2612.01901v1#S11.T9';
+  const dom = new JSDOM(await read(url));
+  try {
+    const figure = dom.window.document.getElementById('S11.T9');
+    const protocol = figure?.querySelector('figcaption')?.textContent.match(/(\d+) rollouts for SR and nine task pairs for GPIR/);
+    const rows = [...(figure?.querySelector('table')?.rows ?? [])];
+    const column = rows.length ? [...rows[0].cells].findIndex(cell => cell.textContent.trim() === 'HDem') : -1;
+    if (!protocol || column < 0) throw new Error('Missing the physical human-demonstration protocol or column in table 9.');
+    const attempts = Number(protocol[1]), pairs = 9;
+    const rates = new Map();
+    let metric;
+    for (const row of rows) {
+      const label = row.cells[0].textContent.trim();
+      if (label.startsWith('Success rate (SR)')) metric = 'success';
+      if (label.startsWith('Goal-pair inconsistency rate (GPIR)')) metric = 'split';
+      if (metric && row.cells[column]) rates.set(metric + ':' + label, row.cells[column].textContent.trim());
+    }
+    const results = ['CueBridge-WAM w/o anchoring', 'CueBridge-WAM'].map(model =>
+      pairedOutcomes(model, rates.get('success:' + model), rates.get('split:' + model), attempts, pairs));
+    const [earlier, later] = results;
+    return { url, unit: 'physical requests and same-scene pairs using recorded human videos', attempts, pairs, results,
+      matches: body.includes(url) && body.includes('from ' + earlier.successes + '/' + attempts + ' to ' + later.successes + '/' + attempts + ' requests') &&
+        body.includes('two successes rose from ' + earlier.both + ' to ' + later.both) &&
+        body.includes('two failures also rose, from ' + earlier.neither + ' to ' + later.neither) };
+  } finally {
+    dom.window.close();
+  }
+}
+
 export async function checkDexScale(body, read) {
   const url = body.match(/https:\/\/arxiv\.org\/html\/2612\.04162v\d+#S5\.SS4\b/)?.[0];
   if (!url) throw new Error('Missing the cross-engine evaluation protocol.');

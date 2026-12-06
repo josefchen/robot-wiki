@@ -62,6 +62,6 @@ describe('comparison current claim corrections', () => {
 
   it('names the table so an unset rate is not read as proof that a paper lacks one', () => {
     render(<ComparisonMatrix />);
-    expect(screen.getByRole('table')).toHaveAccessibleName(/An empty rate cell does not mean a source reports no rate/);
+    expect(screen.getByRole('table')).toHaveAccessibleName(/Read each rate with its test setup/);
   });
 });

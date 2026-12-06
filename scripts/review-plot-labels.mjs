@@ -79,10 +79,28 @@ function measureStatLabels() {
   return { stats: stats.length, fields, findings };
 }
 
+function measureTableNavigation() {
+  const findings = [];
+  let regions = 0, scrolling = 0;
+  for (const table of document.querySelectorAll('table')) {
+    if (!table.getBoundingClientRect().width || !table.checkVisibility({ visibilityProperty: true })) continue;
+    const box = table.parentElement;
+    if (!['auto', 'scroll'].includes(getComputedStyle(box).overflowX)) continue;
+    const overflows = box.scrollWidth > box.clientWidth || box.scrollHeight > box.clientHeight;
+    const named = box.getAttribute('aria-label') || document.getElementById(box.getAttribute('aria-labelledby'))?.textContent;
+    regions++;
+    if (overflows) scrolling++;
+    if (overflows ? box.tabIndex < 0 || !named?.trim() : box.tabIndex >= 0) {
+      findings.push({ kind: 'table keyboard navigation', name: named?.trim(), overflows, tabIndex: box.tabIndex });
+    }
+  }
+  return { regions, scrolling, findings };
+}
+
 export async function reviewPlotLabels(widths = [320, 360, 390, 1280]) {
   if (!existsSync('out/index.html')) return { status: 'unverified', detail: 'Static export missing' };
   const routes = globSync('**/index.html', { cwd: 'out' }).sort()
-    .filter(file => /data-figure-frame=|data-stat=/.test(readFileSync(join('out', file), 'utf8')))
+    .filter(file => /data-figure-frame=|data-stat=|<table[\s>]/.test(readFileSync(join('out', file), 'utf8')))
     .map(file => '/' + file.slice(0, -'index.html'.length));
   if (!routes.length) return { status: 'unverified', detail: 'The export contains no figure routes' };
   const server = await startStaticExportServer('out', 0);
@@ -99,9 +117,23 @@ export async function reviewPlotLabels(widths = [320, 360, 390, 1280]) {
       const figures = new Set(), withText = new Set(), findings = [];
       let placements = 0, labels = 0, smallest = null, bandTexts = 0, smallestBand = null;
       let articleStats = 0, statFields = 0;
+      let tableRegions = 0, scrollingTables = 0;
       for (const route of routes) {
         await page.goto(`http://127.0.0.1:${server.port}${route}`, { waitUntil: 'load' });
         await waitForFigureLayout(page);
+        // The first figure can hydrate before a later article table. Wait for
+        // the table wrappers themselves before testing their keyboard behavior.
+        await page.waitForFunction(() => {
+          const boxes = [...document.querySelectorAll('table')].filter(table =>
+            table.checkVisibility({ visibilityProperty: true }) && table.parentElement.matches('[role="region"][tabindex]'),
+          ).map(table => table.parentElement);
+          return !boxes.length || (history.state !== null && boxes.every(box =>
+            Object.keys(box).some(key => key.startsWith('__reactFiber$'))));
+        }, undefined, { timeout: 20000 }).catch(() => { throw new Error('Table regions did not hydrate on ' + route); });
+        const tables = await page.evaluate(measureTableNavigation);
+        tableRegions += tables.regions;
+        scrollingTables += tables.scrolling;
+        for (const finding of tables.findings) findings.push({ route, ...finding });
         const stats = await page.evaluate(measureStatLabels);
         articleStats += stats.stats;
         statFields += stats.fields;
@@ -125,7 +157,7 @@ export async function reviewPlotLabels(widths = [320, 360, 390, 1280]) {
           for (const finding of frame.findings) findings.push({ route, figure: frame.figure, ...finding });
         }
       }
-      viewports.push({ width, placements, distinctFigures: figures.size, figuresWithVisibleSvgText: withText.size, labels, smallest, bandTexts, smallestBand, articleStats, statFields, findings });
+      viewports.push({ width, placements, distinctFigures: figures.size, figuresWithVisibleSvgText: withText.size, labels, smallest, bandTexts, smallestBand, articleStats, statFields, tableRegions, scrollingTables, findings });
       await context.close();
     }
     return { status: 'checked', routes: routes.length, viewports };

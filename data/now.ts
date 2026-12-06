@@ -1418,6 +1418,17 @@ export const DEVELOPMENTS: readonly Development[] = [
     reading: { href: '/data-hardware/industrial-deployment/#who-keeps-a-service-robot-working', label: 'Follow one Miroki to its customer' },
   },
   {
+    id: 'cuebridge-paired-goals',
+    date: '2026-12-01', area: 'models',
+    what: 'Guo and colleagues gave a physical Cobot Magic two different goals from the same starting scene.',
+    means: 'A change to training raised the number of pairs in which it completed both goals from 13 to 17 out of 63',
+    doesNotMean: 'Both versions missed both goals in 24 pairs. The result combines seven kinds of goal cue',
+    sourceUrl: 'https://arxiv.org/html/2612.01901v1#S4.T4',
+    sourceTitle: 'CueBridge-WAM, physical trial pairs in table 4 (Guo and colleagues, 1 Dec 2026)',
+    sourceType: 'primary', wording: '126 rollouts, forming 63 within-type goal pairs',
+    reading: { href: '/manipulation/instruction-following/#can-a-robot-fail-both-requests-and-still-look-consistent', label: 'Count pairs in which both requests succeeded' },
+  },
+  {
     id: 'consecutive-chunks-physical-trials',
     date: '2026-12-01', area: 'models',
     what: 'A Galaxea R1 Lite arm used its recent movements to choose between competing new plans.',

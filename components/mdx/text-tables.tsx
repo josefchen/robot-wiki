@@ -1,3 +1,4 @@
+import { ScrollRegion } from '@/components/ui/table-scroll';
 import { cx } from '@/lib/utils';
 
 /**
@@ -26,12 +27,10 @@ function TextTable({
   const [, ...comparisons] = columns;
   return (
     <>
-      <div
-        tabIndex={0}
-        role="region"
+      <ScrollRegion
         aria-label={ariaLabel}
         data-brand-surface-id="surface:flat"
-        className={cx('max-w-full overflow-x-auto', wide && 'hidden md:block', className)}
+        className={cx('max-w-full', wide && 'hidden md:block', className)}
       >
         <table className="booktabs text-left max-[360px]:[&_td]:px-1! max-[360px]:[&_th]:px-1!">
           <thead>
@@ -48,7 +47,7 @@ function TextTable({
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollRegion>
       {wide && (
         <section aria-label={ariaLabel} className={cx('hidden max-md:block', className)} data-pagefind-ignore>
           {rows.map(([head, ...cells], index) => (

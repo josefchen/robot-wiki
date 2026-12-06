@@ -1,6 +1,57 @@
 import { expect, test } from '@playwright/test';
 import { waitForHydration } from './interaction-ready';
 
+for (const scripted of [true, false]) {
+  test(`a reader can compare every policy field on a phone with scripting ${scripted ? 'on' : 'off'}`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, javaScriptEnabled: scripted, viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    try {
+      const page = await context.newPage();
+      await page.goto('/manipulation/comparison-matrix/');
+      const fold = page.locator('[data-figure-frame="comparison-matrix"] details[data-figure-fold="adjust"]');
+      await fold.locator(':scope > summary').press('Enter');
+      const picker = fold.getByRole('combobox', { name: 'Compare policies by' });
+      const table = fold.getByRole('table');
+      const region = table.locator('..');
+      await expect(picker).toHaveValue('actionHorizon');
+      const fields = await picker.locator('option').allTextContents();
+      expect(fields).toHaveLength(11);
+      const rows = table.locator('tbody tr');
+      const total = await rows.count();
+      expect(total).toBeGreaterThan(1);
+      for (const field of fields.filter(text => text !== 'All columns')) {
+        await picker.selectOption({ label: field });
+        await expect(table.getByRole('columnheader')).toHaveCount(2);
+        await expect(table.getByRole('columnheader').nth(1)).toContainText(field);
+        await expect(rows).toHaveCount(total);
+        await expect(rows.first().getByRole('cell')).toHaveCount(2);
+        expect(await region.evaluate(box => box.scrollWidth <= box.clientWidth)).toBe(true);
+        if (scripted) await expect(region).toHaveAttribute('tabindex', '-1');
+      }
+      await expect(rows.first().getByRole('link').first()).toHaveAttribute('href', /^https:/);
+      await picker.selectOption({ label: 'All columns' });
+      await expect(table.getByRole('columnheader')).toHaveCount(11);
+      await expect(region).toHaveAttribute('tabindex', '0');
+      await picker.focus();
+      await page.keyboard.press('Tab');
+      await expect(region).toBeFocused();
+      await page.keyboard.press('ArrowRight');
+      await expect.poll(() => region.evaluate(box => box.scrollLeft)).toBeGreaterThan(0);
+      const search = fold.getByRole('searchbox');
+      if (scripted) {
+        await search.fill('no matching policy');
+        await expect(table).toHaveCount(0);
+        await page.getByRole('button', { name: 'Clear filters' }).press('Enter');
+        await expect(rows).toHaveCount(total);
+        await expect(picker).toHaveValue('actionHorizon');
+      } else {
+        await expect(search).toBeDisabled();
+      }
+    } finally {
+      await context.close();
+    }
+  });
+}
+
 test('each model cost is available on a phone without script and agrees with the desktop comparison', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL: test.info().project.use.baseURL });
   try {
@@ -75,6 +126,7 @@ for (const field of ['Reach', 'all']) {
       await picker.selectOption(field);
       await expect(row.getByRole('cell', { name: /700 mm.*769 mm/ })).toBeVisible();
       expect(await region.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(field === 'all');
+      await expect(region).toHaveAttribute('tabindex', field === 'all' ? '0' : '-1');
       const cite = row.getByRole('rowheader').locator(`[data-cite-id="${id}"]`);
       const marker = cite.locator('sup a');
       const note = cite.locator('[data-sidenote]');

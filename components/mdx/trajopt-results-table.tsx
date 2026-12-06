@@ -1,3 +1,4 @@
+import { ScrollRegion } from '@/components/ui/table-scroll';
 import { ColumnComparison } from '@/components/ui/comparison-field';
 
 /**
@@ -44,12 +45,9 @@ function ResultsTable({
 }) {
   return (
     <ColumnComparison label={fieldLabel} columns={MEASURES} className={className}>
-      <div
-        tabIndex={0}
-        role="region"
+      <ScrollRegion
         aria-label={ariaLabel}
         data-brand-surface-id="surface:flat"
-        className="overflow-x-auto"
       >
         <table className="booktabs min-w-[520px] text-left">
           <thead>
@@ -75,7 +73,7 @@ function ResultsTable({
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollRegion>
     </ColumnComparison>
   );
 }

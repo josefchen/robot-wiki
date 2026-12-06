@@ -30,9 +30,9 @@ type ColumnComparisonProps = {
 
 export function ColumnComparison({ label, columns, initial, className, children }: ColumnComparisonProps) {
   const headers = typeof columns === 'string' ? columns.split('\n') : columns;
-  // The CSS column positions cover an identity plus seven selectable fields.
+  // The CSS column positions cover an identity plus ten selectable fields.
   // A wider or nonrectangular comparison can still use its full scrollable table.
-  if (!headers.length || headers.length > 7) return <div className={cx('wide-measure', className)}>{children}</div>;
+  if (!headers.length || headers.length > 10) return <div className={cx('wide-measure', className)}>{children}</div>;
   const fields = headers.map(header => ({ key: header, header }));
   return (
     <div className={cx('field-comparison wide-measure', className)}>

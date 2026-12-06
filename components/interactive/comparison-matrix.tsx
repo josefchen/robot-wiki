@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { Table, type Column } from '@/components/ui';
+import { ComparisonField } from '@/components/ui/comparison-field';
+import { useHydrated } from '@/components/ui/use-hydrated';
 import {
   ControlField,
   ControlLabel,
@@ -66,12 +68,12 @@ const HIERARCHY_RANK = { none: 0, external: 1, internal: 2 } as const;
 function horizonCell(method: Method): ReactNode {
   const figure = methodHorizonFigure(method);
   const note = method.actionHorizon.note;
-  if (figure === null) return <>{NOT_DISCLOSED}{note ? <span className="block font-sans text-xs text-text-dim">{note}</span> : null}</>;
+  if (figure === null) return <>{NOT_DISCLOSED}{note ? <span className="block font-sans text-sm text-text-dim">{note}</span> : null}</>;
   return (
     <span className="tabular-nums">
       {figure}
       {note ? (
-        <span className="block font-sans text-xs text-text-dim">{note}</span>
+        <span className="block font-sans text-sm text-text-dim">{note}</span>
       ) : null}
     </span>
   );
@@ -85,7 +87,7 @@ function frequencyCell(method: Method): ReactNode {
       <>
         {NOT_DISCLOSED}
         {note ? (
-          <span className="block text-xs text-text-dim">{note}</span>
+          <span className="block text-sm text-text-dim">{note}</span>
         ) : null}
       </>
     );
@@ -94,7 +96,7 @@ function frequencyCell(method: Method): ReactNode {
     <span className="tabular-nums">
       {figure}
       {note ? (
-        <span className="block font-sans text-xs text-text-dim">{note}</span>
+        <span className="block font-sans text-sm text-text-dim">{note}</span>
       ) : null}
     </span>
   );
@@ -120,7 +122,7 @@ function MethodSources({ sources }: { sources: readonly string[] }) {
               rel="noopener noreferrer"
               data-brand-control-id="control:link-focus"
               data-method-source-id={id}
-              className={`font-sans text-xs ${STAGE_LINK}`}
+              className={`font-sans text-sm ${STAGE_LINK}`}
             >
               {citation.label}: {citation.title}
             </a>
@@ -136,7 +138,7 @@ const COLUMNS: Column<Method>[] = [
   { key: 'year', header: 'Year', sortable: true, numeric: true },
   {
     key: 'actionRepresentation',
-    header: 'Action repr.',
+    header: 'Action format',
     sortable: true,
     sortValue: (row) =>
       row.actionRepresentation === null
@@ -149,7 +151,7 @@ const COLUMNS: Column<Method>[] = [
   },
   {
     key: 'actionHorizon',
-    header: 'Horizon H/Ĥ',
+    header: 'Actions per plan',
     sortable: true,
     sortValue: (row) => row.actionHorizon.planned,
     render: horizonCell,
@@ -199,7 +201,7 @@ const COLUMNS: Column<Method>[] = [
       {row.openWeights === null ? NOT_DISCLOSED : row.openWeights
         ? <StageStatusChip variant="ok" line="solid">downloadable</StageStatusChip>
         : <StageStatusChip variant="default" line="dashed">not released</StageStatusChip>}
-      {row.weightsNote ? <span className="block font-sans text-xs text-text-dim">{row.weightsNote}</span> : null}
+      {row.weightsNote ? <span className="block font-sans text-sm text-text-dim">{row.weightsNote}</span> : null}
     </>,
   },
   {
@@ -207,6 +209,11 @@ const COLUMNS: Column<Method>[] = [
     header: 'Sources',
     render: (row) => <MethodSources sources={row.sources} />,
   },
+];
+
+const comparisonFields = [
+  ...COLUMNS.slice(1).map(({ key, header }) => ({ key, header })),
+  { key: 'all', header: 'All columns' },
 ];
 
 const WEIGHT_OPTIONS: Array<{ value: WeightsFilter; label: string }> = [
@@ -459,6 +466,7 @@ type ComparisonMatrixProps = {
 };
 
 export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
+  const hydrated = useHydrated();
   const [filters, setFilters] = useState<MethodFilters>(DEFAULT_FILTERS);
   // Remounting the table restores its internal initial sort on reset.
   const [resetCount, setResetCount] = useState(0);
@@ -501,6 +509,7 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
   }
 
   const downloadableOnly = filters.weights === 'open';
+  const methodCount = rows.length === METHODS.length ? String(rows.length) : `${rows.length} of ${METHODS.length}`;
 
   return (
     <InstrumentFigure
@@ -508,11 +517,13 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
       className={className}
       kicker="Policy comparison"
       heading="How robot policies turn observations into motion"
+      hasNativeControls
       controls={
         <button
           data-brand-control-id="control:selection"
           data-testid="matrix-downloadable-only"
           type="button"
+          disabled={!hydrated}
           aria-pressed={downloadableOnly}
           onClick={() => patchFilters({ weights: downloadableOnly ? 'all' : 'open' })}
           className={INSTRUMENT_TOGGLE_CLASS}
@@ -528,13 +539,14 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
               data-brand-control-id="control:input"
               id="matrix-filter"
               type="search"
+              disabled={!hydrated}
               value={filters.query}
               onChange={(event) => patchFilters({ query: event.target.value })}
               placeholder="name, backbone, conditioning"
               className="h-9 w-full rounded-sm border-0 bg-surface-2 px-2 font-sans text-sm text-text placeholder:text-text-dim"
             />
           </ControlField>
-          <InstrumentReset onClick={reset} className="self-end" />
+          <InstrumentReset onClick={reset} disabled={!hydrated} className="self-end" />
           <div
             role="group"
             aria-label="Filter by weights"
@@ -548,6 +560,7 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
                   key={option.value}
                   type="button"
                   aria-pressed={filters.weights === option.value}
+                  disabled={!hydrated}
                   onClick={() => patchFilters({ weights: option.value })}
                   className={INSTRUMENT_TOGGLE_CLASS}
                 >
@@ -571,6 +584,7 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
                   key={option.value}
                   type="button"
                   aria-pressed={filters.representation === option.value}
+                  disabled={!hydrated}
                   onClick={() => patchFilters({ representation: option.value })}
                   className={INSTRUMENT_TOGGLE_CLASS}
                 >
@@ -580,17 +594,18 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
             </div>
           </div>
           {rows.length > 0 ? (
-            <div className="min-w-0 basis-full">
-              <Table
-                key={resetCount}
-                // The shared table sets numeric columns in mono; in a figure
-                // mono is reserved for readouts, so every cell stays in the sans.
-                className="mt-1 [&_td]:font-sans"
-                caption={`${METHODS.length} policies across eight design choices. Horizon is predicted / executed steps; n.d. means not disclosed. An empty rate cell does not mean a source reports no rate.`}
-                columns={COLUMNS}
-                rows={rows}
-                initialSort={{ key: 'year', direction: 'asc' }}
-              />
+            <div key={resetCount} className="field-comparison min-w-0 basis-full">
+              <div className="comparison-results" data-reading-fields>
+                <ComparisonField label="Compare policies by" defaultField="actionHorizon" fields={comparisonFields} />
+                <Table
+                  className="mt-1 [&_td]:font-sans"
+                  caption={`${methodCount} policies. Under Actions per plan, 16 / 8 means the policy predicts 16 moves and uses eight before replanning. Read each rate with its test setup.`}
+                  columns={COLUMNS}
+                  compareFields
+                  rows={rows}
+                  initialSort={{ key: 'year', direction: 'asc' }}
+                />
+              </div>
             </div>
           ) : null}
         </>

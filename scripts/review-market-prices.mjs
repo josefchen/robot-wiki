@@ -11,6 +11,34 @@ const categories = [
 ];
 const dollars = text => Number(text.replaceAll(',', ''));
 
+export async function checkShiftPayUnits(body, read) {
+  const programs = CITATIONS.find(entry => entry.id === 'shift-home-workplace-terms-2026').url;
+  const reporting = CITATIONS.find(entry => entry.id === 'carrazana-cleaner-pay-2026').url;
+  const customers = CITATIONS.find(entry => entry.id === 'shift-nyc-cleaning-terms-2026').url;
+  const [terms, story, consent] = await Promise.all([read(programs), read(reporting), read(customers)]);
+  const dom = new JSDOM(terms), article = new JSDOM(story), booking = new JSDOM(consent);
+  try {
+    const home = dom.window.document.getElementById('home-recording')?.textContent ?? '';
+    const workplace = dom.window.document.getElementById('workplace-recording')?.textContent ?? '';
+    const report = article.window.document.querySelector('article')?.textContent ?? '';
+    const household = booking.window.document.querySelector('article')?.textContent ?? '';
+    const rate = report.match(/housecleaners are contractors, who Shift says are paid \$(\d+) an hour/i)?.[1];
+    if (!rate) throw new Error('The reported contractor cleaning rate needs a new reading.');
+    return { url: programs, reporting, customers, unit: 'cleaning hours, individual home clips and accepted workplace hours', cleaningUSD: Number(rate),
+      matches: home.includes('single price for the whole recording') && home.includes('payable when you accept the purchase offer') &&
+        workplace.includes('sole proprietor') && workplace.includes('rate per accepted hour of footage') &&
+        household.includes('free or discounted') && household.includes('inform any other adults present') &&
+        household.includes('dataset made available to others') && household.includes('remove it from datasets already shared is limited') &&
+        body.includes('customer must tell other adults present') && body.includes('Once it has shared the dataset, Shift says removal is limited') &&
+        body.includes('$' + rate + ' per hour of cleaning') && body.includes('one price for the whole clip') &&
+        body.includes('when the contributor accepts the offer') && body.includes('direct workplace program receives a rate per accepted hour') };
+  } finally {
+    dom.window.close();
+    article.window.close();
+    booking.window.close();
+  }
+}
+
 export async function checkDataFarmCosts(body, read) {
   const url = 'https://arxiv.org/html/2611.05320v1#S6.T4';
   const rows = await paperRows(read, url);

@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 import { cx } from '@/lib/utils';
 import { numericCellText } from './number-text';
+import { ScrollRegion } from './table-scroll';
 import { useHydrated } from './use-hydrated';
 
 export type Column<T> = {
@@ -113,22 +114,14 @@ export function Table<T extends Record<string, unknown>>({
   }
 
   return (
-    <div
-      // The overflow-x-auto wrapper is a scrollable region on narrow
-      // viewports and needs keyboard access (axe scrollable-region-focusable);
-      // same convention as the bespoke MDX tables and .katex-display.
-      // Because it is focusable it must also be named: without the region
-      // role and the caption reference a keyboard or screen-reader user
-      // lands on an anonymous scrollable box.
-      tabIndex={0}
-      role="region"
+    <ScrollRegion
       aria-labelledby={captionId}
       data-brand-surface-id="surface:flat"
       data-brand-frame-depth="1"
       data-brand-frame-interior-registered="table"
       data-article-interactive={interactiveId}
       className={cx(
-        'overflow-x-auto [container-type:inline-size]',
+        '[container-type:inline-size]',
         className,
       )}
     >
@@ -233,6 +226,6 @@ export function Table<T extends Record<string, unknown>>({
           })}
         </tbody>
       </table>
-    </div>
+    </ScrollRegion>
   );
 }

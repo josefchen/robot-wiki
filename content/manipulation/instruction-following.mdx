@@ -5,8 +5,9 @@ domain: manipulation
 slug: instruction-following
 order: 16
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-06"
 citations:
+  - cuebridge-goal-pairs-2026
   - manipscope-2026
   - instructmove-2026
   - rt1-2022
@@ -58,7 +59,7 @@ These four trials are invented. Reset both cups after each pick. Swap their posi
 | Blue | Blue | Blue | Red |
 
 <SelfCheck
-  prompt="Which robot gets both requests right from the same starting layout?"
+  prompt="Which robot gets both requests right in at least one layout?"
   options={[
     {
       value: 'a',
@@ -83,6 +84,20 @@ These four trials are invented. Reset both cups after each pick. Swap their posi
 />
 
 Notice what B does when blue is on the left. Changing the request changes its pick every time, and both picks are wrong. A test for instruction following needs the identity of the requested object and the identity of the one that moved.
+
+### Can a robot fail both requests and still look consistent?
+
+Guo and colleagues gave a physical Cobot Magic two goals from the same starting scene. They changed the object to move or its destination. Each version of their policy made **126 attempts in 63 pairs**. The pairs included seven ways to specify the goal, among them a video of a person doing the task. The model’s weights stayed fixed during each test <Cite id="cuebridge-goal-pairs-2026" />.
+
+One version used a training rule called *anchoring*. When the researchers hid the goal cue, the rule discouraged training updates that changed the predicted action. The table counts how often each version completed both goals, one goal or neither.
+
+| Goals completed in a pair | Without anchoring | With anchoring |
+| --- | --- | --- |
+| Both | 13 | 17 |
+| One | 26 | 22 |
+| Neither | 24 | 24 |
+
+The authors count a pair as inconsistent when exactly one attempt succeeds. With anchoring, 44.4% of the 126 attempts succeeded and 34.9% of the 63 pairs split. That gives 56 successful attempts. The 22 split pairs account for one success each, leaving 34 successes in **17 pairs**. Both versions failed both requests in 24 pairs. Those failures also count as consistent. [Paired trials and scoring rule, table 4](https://arxiv.org/html/2612.01901v1#S4.T4)
 
 ## What to keep fixed
 

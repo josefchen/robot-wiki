@@ -82,7 +82,10 @@
         &:has(.comparison-field option:nth-child(4):checked) tr > :nth-child(5),
         &:has(.comparison-field option:nth-child(5):checked) tr > :nth-child(6),
         &:has(.comparison-field option:nth-child(6):checked) tr > :nth-child(7),
-        &:has(.comparison-field option:nth-child(7):checked) tr > :nth-child(8) {
+        &:has(.comparison-field option:nth-child(7):checked) tr > :nth-child(8),
+        &:has(.comparison-field option:nth-child(8):checked) tr > :nth-child(9),
+        &:has(.comparison-field option:nth-child(9):checked) tr > :nth-child(10),
+        &:has(.comparison-field option:nth-child(10):checked) tr > :nth-child(11) {
           display: table-cell;
         }
       }

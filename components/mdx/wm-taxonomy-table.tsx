@@ -1,3 +1,4 @@
+import { ScrollRegion } from '@/components/ui/table-scroll';
 import { ComparisonField } from '@/components/ui/comparison-field';
 import { WM_PARADIGMS } from '@/lib/world-model-taxonomy';
 import { cx } from '@/lib/utils';
@@ -15,7 +16,7 @@ export function WmTaxonomyTable({ className }: { className?: string }) {
     <div className={cx('field-comparison', className)}>
       <div className="comparison-results">
         <ComparisonField label="Compare world models by" defaultField="predicts" fields={FIELDS} />
-        <div role="region" aria-label="Six ways to build a world model, compared" tabIndex={0} className="overflow-x-auto">
+        <ScrollRegion aria-label="Six ways to build a world model, compared">
           <table className="booktabs text-left" aria-label="World-model families">
             <thead>
               <tr>
@@ -38,7 +39,7 @@ export function WmTaxonomyTable({ className }: { className?: string }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollRegion>
       </div>
     </div>
   );

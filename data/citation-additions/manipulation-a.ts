@@ -7,6 +7,13 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'cuebridge-goal-pairs-2026',
+    title: 'CueBridge-WAM: Learning to Follow Human Demonstrations from Robot-Derived Task Contexts',
+    authors: ['Zeyu Guo', 'Cong Wan', 'Zhihui Cai', 'Jingzhou You', 'Songlin Dong', 'Zhiheng Ma', 'Xinyuan Chang', 'Tianle Shi', 'Lin Peng', 'Zeyang Zhao', 'Ming Yu', 'Jizhou Han', 'Qiang Wang', 'Chenfei Xu', 'Yihong Gong'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.01901',
+    url: 'https://arxiv.org/abs/2612.01901v1', type: 'paper',
+  },
+  {
     id: 'arise-action-edits-2026',
     title: 'ARISE: Augmented-Reality Intervention with Action Preview and Spatial Editing for Robot Policy Adaptation',
     authors: ['Yuan Fang', 'Han Xue', 'Cewu Lu', 'Chuan Wen'],

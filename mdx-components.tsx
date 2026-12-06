@@ -10,6 +10,7 @@ import {
   CodeBlock,
   Figure,
   KeyValue,
+  ScrollRegion,
   Stat,
 } from '@/components/ui';
 import { ColumnComparison, RowComparison } from '@/components/ui/comparison-field';
@@ -41,17 +42,15 @@ function ProseTable({
   className, 'data-scroll-label': scrollLabel, ...props
 }: ComponentPropsWithoutRef<'table'> & { 'data-scroll-label'?: string }) {
   return (
-    <div
-      role="region"
+    <ScrollRegion
       aria-label={scrollLabel ?? props['aria-label'] ?? 'Article table'}
-      tabIndex={0}
-      className="my-9 max-w-full overflow-x-auto"
+      className="my-9 max-w-full"
     >
       <table
         {...props}
         className={`booktabs text-left ${className ?? ''}`}
       />
-    </div>
+    </ScrollRegion>
   );
 }
 
@@ -72,6 +71,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     Card,
     ColumnComparison,
     RowComparison,
+    ScrollRegion,
     Cite: CiteRef,
     CodeBlock,
     Figure,

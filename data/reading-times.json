@@ -60,8 +60,8 @@
     "minutes": 6
   },
   "manipulation/instruction-following": {
-    "words": 1433,
-    "minutes": 7
+    "words": 1632,
+    "minutes": 8
   },
   "manipulation/testing-a-student-policy": {
     "words": 922,
@@ -172,8 +172,8 @@
     "minutes": 6
   },
   "data-hardware/data-market": {
-    "words": 4192,
-    "minutes": 21
+    "words": 4343,
+    "minutes": 22
   },
   "data-hardware/research-arms-compared": {
     "words": 1093,
@@ -264,8 +264,8 @@
     "minutes": 11
   },
   "frontier/zero-shot-and-one-shot": {
-    "words": 3031,
-    "minutes": 15
+    "words": 3114,
+    "minutes": 16
   },
   "adjacent/autonomous-vehicles": {
     "words": 2715,

@@ -7,6 +7,7 @@ order: 7
 status: published
 lastReviewed: "2026-12-06"
 citations:
+  - cuebridge-goal-pairs-2026
   - sensenova-astra-2026
   - fast-rua-2026
   - poke-aurora-2026
@@ -103,6 +104,8 @@ DemoPrior extracts a rough path from the example video and uses new camera obser
 Even the last row counts attempts by a **physical arm**. Simulation supplied its example. The banana result was six of ten with either a human or robot video. The human-video advantage in the total came from the two cube tasks. Three tasks give little basis for choosing the best teacher for a new job. [Authors' trial counts, table S5](https://arxiv.org/html/2612.06043v1#A3.T5) <Cite id="demoprior-2026" />.
 
 On December 4 the authors' public code repository contained a README. Repeating the hardware experiment still requires the policy implementation and weights. [Repository at the reviewed revision](https://github.com/Minghaoliu-1/DemoPrior/tree/3dab82a346857b0a8512551b6c3e16c8b9242ec1)
+
+Does changing the video change what the robot picks? In each of nine physical scenes, the CueBridge team used one human video to specify a goal and a different video to specify the other. A change to training raised the arm’s score from 7/18 to 9/18 requests. The number of scenes with two successes rose from 1 to 4. The number with two failures also rose, from 3 to 4. [Human-video results, table 9](https://arxiv.org/html/2612.01901v1#S11.T9) <Cite id="cuebridge-goal-pairs-2026" />. [How to count a pair of goals](/manipulation/instruction-following/#can-a-robot-fail-both-requests-and-still-look-consistent)
 
 Generalist describes GEN-1.5 using an example without changing its weights. Skild describes S1 conditioning its actions on a demonstration video. NVIDIA reports a different experiment in which it adapts GR00T 2 using up to five demonstrations on each of 50 tasks selected for learnability with five examples. Ask when the video is available to the policy, whether the trainer updates the weights, and how the authors chose the tasks <Cite id="gen-1-5-2026" /> <Cite id="skild-s1-2026" /> <Cite id="gr00t-2-2026" />.
 

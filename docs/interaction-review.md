@@ -2,6 +2,8 @@
 
 ## 6 December 2026
 
+A policy comparison now keeps a model beside the field a reader selects, including how many moves it predicts and executes. Two physical goal requests and three different ways of paying people for footage show what can go wrong when a result loses its unit. [Trials, contracts and keyboard checks](reviews/2026-12-06-paired-goals-and-policy-fields.md)
+
 An action column can contain only zeros. The data-market guide follows a seller’s release into a physical experiment that recorded which move a person edited. The tracing figure now distinguishes a periodic pullback from learning, and three related guides distinguish task cost from counting mistakes. [Release card, trial counts and checked figure](reviews/2026-12-06-correction-data.md)
 
 A ring pressed with the same force leaves different marks on three fingertips. The datasets guide now shows the marks and the external gauge together. The zero-shot guide follows a physical toy grasp through two conditions that differed in who wrote the grasp code. [Measurements, trial records and screenshots](reviews/2026-12-06-ring-and-grasp.md)

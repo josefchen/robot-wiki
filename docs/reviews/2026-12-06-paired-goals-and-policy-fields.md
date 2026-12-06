@@ -1,0 +1,27 @@
+# Two requests from the same scene
+
+The 6 December review began at editorial revision `597a5fd43d9f` and upstream main `5d8944aac852`. The public edition had 60 articles and 14 dated developments. Its two new learning-guide URLs returned 404. [Editorial reading record](../interaction-review.md)
+
+## What happens when the video changes?
+
+CueBridge’s authors gave a physical arm two different goals from the same starting scene. Across seven ways of specifying the goal, adding a training rule called anchoring raised the number of pairs with two successes from 13 to 17 out of 63. Both policies failed both requests in 24 pairs. Under the authors’ scoring rule, two failures still count as a consistent pair. The instruction-following guide shows how to recover the counts from the two reported percentages and their different denominators. [Protocol and pooled results, table 4](https://arxiv.org/html/2612.01901v1#S4.T4)
+
+Only nine pairs used videos of people. Before anchoring, the arm completed 7 of the 18 physical requests, with two successes in one scene and two failures in three. After anchoring it completed 9 of 18, with two successes in four scenes and two failures in four. The one-shot guide links this example to its counting lesson. The weekly review reads the HDem column separately and checks that each rounded percentage gives a unique integer count. [Human-video results, table 9](https://arxiv.org/html/2612.01901v1#S11.T9)
+
+## What does Shift pay for?
+
+At 17:35 UTC on 6 December, Yoni Rechtman’s 4 December essay was still the newest item in his feed. He calls a business that sells data from its ordinary work an incidental producer. Compound’s Shelby Newsad describes the extra labor and measurement a buyer can require. Shift gives the market guide a concrete way to ask who does the work, who agrees to recording and who gets paid. [Rechtman’s essay](https://99d.substack.com/p/building-an-incidental-producer) · [His X post](https://x.com/yrechtman/status/2128898274669334939) · [Newsad’s essay](https://shelbyann.substack.com/p/the-sirens-of-data-sales)
+
+The 19th reported that Shift quoted $20 per hour of cleaning for its New York contractors. Households can receive free or discounted cleaning, and the customer must inform other adults present. In Shift’s separate U.S. home-recording program, an individual receives one offer for a whole video. In its direct workplace program, a qualifying sole proprietor receives a rate per accepted hour of footage. These sources disclose neither the lab’s purchase price nor what a particular worker earned. [The 19th’s reporting](https://19thnews.org/2026/11/women-housecleaning-jobs-ai-robots/) · [Customer agreement](https://www.shiftapp.nyc/nyc-cleaning-terms) · [Operator agreements](https://www.joinshift.org/terms)
+
+## Can a reader compare two policies?
+
+On a 390-pixel phone, opening the policy matrix put an 11-column, 1,225-pixel-wide table into 308 pixels of reading space. The ACT row was as tall as its longest offscreen cell. The new default keeps each policy beside the chosen field. Selecting Actions per plan gives Diffusion Policy’s 16 predicted moves, eight executed, and the test setup. Selecting Sources exposes the papers for that same row. All columns still opens the full comparison.
+
+At 390 pixels the default now fits 308 pixels. At 1280 it fits the article’s 774-pixel column. Keyboard tests use all ten fields, open the full table and scroll with an arrow key. Search returns an empty result for a missing policy, and Clear filters restores all 24. With JavaScript off, native field selection and links work. The search and sorting controls become available after hydration. [Phone](2026-12-06-policy-fields-phone.jpg) · [Desktop](2026-12-06-policy-fields-desktop.jpg)
+
+The previous export took keyboard readers through 273 table regions that already fit at 390 pixels and 284 at 1280 across the 71 articles and five directories checked. In the revised export, eight of 282 visible table regions needed a scroll stop at 390 pixels, eleven of 282 at 320, and none of 285 at 1280. Each scrolling table had one stop and each fitting table had zero. The shared table measures its content when the page, viewport or selected column changes. Without scripting the server keeps the scroll containers reachable. The weekly review measures the default visible tables alongside figure labels at 320, 360, 390 and 1280 pixels. It waits for each visible table region to hydrate before judging its tab stop.
+
+Taste 2.0.0 at `f624f37a8c650b9cc550253104925efe4c8de246` supplied the public-page and existing-interface review. The inspector initially found a sideways-reading row and 101 small text blocks on the comparison page. The new default fits, and the inspector found one text block under 13 pixels. The shared site typography, article rules, framed figures and image density still trigger page-wide findings. The source lint also flags the ordered reading list’s rules and sequence numbers on domain pages. A browser can verify that the paper is reachable. Whether a new reader correctly interprets an unfamiliar policy still needs a reader study.
+
+Run `npm run vercel-build`, then `npm run review:corpus -- --live --out-dir /tmp/robot-wiki-review`. The table and question regressions are in `tests/e2e/table-citations.spec.ts` and `tests/e2e/article-questions.spec.ts`. [Figure-by-figure teaching questions](2026-12-04-figures.md) · [Open-project releases and licences](2026-12-05-open-initiatives.md)

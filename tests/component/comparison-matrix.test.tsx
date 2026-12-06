@@ -21,12 +21,12 @@ describe('ComparisonMatrix', () => {
   it('renders every method row across the eight axes', () => {
     render(<ComparisonMatrix />);
     expect(
-      screen.getByRole('table', { name: /eight design choices/i }),
+      screen.getByRole('table', { name: /16 moves and uses eight before replanning/i }),
     ).toBeInTheDocument();
     expect(bodyRows()).toHaveLength(METHODS.length);
     for (const header of [
-      /action repr/i,
-      /horizon/i,
+      /action format/i,
+      /actions per plan/i,
       /control hz/i,
       /backbone/i,
       /conditioning/i,
