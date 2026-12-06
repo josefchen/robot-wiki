@@ -81,7 +81,7 @@ describe('SearchInterface', () => {
       const link = await screen.findByRole('link', { name: ACT_RESULT });
       link.addEventListener('click', event => event.preventDefault(), { once: true });
       fireEvent.click(link);
-      const source = screen.getByRole('link', { name: 'Read ' + title + ' on arXiv' });
+      const source = screen.getByRole('link', { name: 'Read on arXiv, ' + title });
       source.addEventListener('click', event => event.preventDefault(), { once: true });
       fireEvent.click(source);
       expect(lookup).toHaveBeenCalledWith(title, 'title');
