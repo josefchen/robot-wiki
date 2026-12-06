@@ -150,7 +150,7 @@
     },
     "manipulation/knowledge-insulation": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T00:57:07Z"
+      "modified": "2026-12-06T22:21:06Z"
     },
     "manipulation/pi-line": {
       "published": "2026-08-08T21:15:16Z",
@@ -243,10 +243,10 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-06T21:21:32Z"
+      "modified": "2026-12-06T22:22:19Z"
     },
     "/manipulation/": {
-      "modified": "2026-11-22T12:40:49Z"
+      "modified": "2026-12-06T22:22:19Z"
     },
     "/classical/": {
       "modified": "2026-11-22T12:40:49Z"
@@ -288,7 +288,7 @@
       "modified": "2026-11-13T05:50:10Z"
     },
     "/glossary/": {
-      "modified": "2026-12-06T20:54:23Z"
+      "modified": "2026-12-06T22:21:06Z"
     },
     "/robots-in-3d/": {
       "modified": "2026-12-06T06:39:55Z"
@@ -306,7 +306,7 @@
       "modified": "2026-11-21T00:31:14Z"
     },
     "/a-z/": {
-      "modified": "2026-12-06T20:54:23Z"
+      "modified": "2026-12-06T22:22:19Z"
     }
   }
 }
