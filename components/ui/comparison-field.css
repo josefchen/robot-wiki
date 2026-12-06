@@ -120,7 +120,7 @@
 }
 
 @media screen {
-  @container row-comparison (width <= 20rem) {
+  @container row-comparison (width <= 21rem) {
     [data-row-comparison],
     [data-row-comparison] tbody,
     [data-row-comparison] tbody tr,

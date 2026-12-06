@@ -10,7 +10,12 @@ test.describe('a phone before scripts load', () => {
     const row = table.getByRole('row').filter({ has: page.getByRole('rowheader', { name: 'RialTo (2024)' }) });
     const finding = row.getByRole('cell').last();
     await expect(finding).toContainText('15 real demonstrations');
-    await expect(finding).toHaveCSS('display', 'grid');
+    for (const width of [320, 369, 375, 384, 385, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect(finding).toHaveCSS('display', width <= 384 ? 'grid' : 'table-cell');
+      expect(await table.evaluate(el => el.scrollWidth <= el.parentElement!.clientWidth + 1)).toBe(true);
+    }
+    await page.setViewportSize({ width: 320, height: 844 });
     const label = finding.locator('[data-field-label]');
     await expect(label).toHaveAttribute('data-field-label', 'Reported result');
     await expect(table.getByRole('columnheader', { name: 'Reported result' })).toHaveCount(1);
