@@ -12,7 +12,7 @@ import { checkArenaVotes, checkCanReplays, checkCartonArchive, checkCueBridgePai
 import { checkGripWorld, checkPlannerWait, checkRobotZeroSelection } from './review-world-models.mjs';
 import { checkBowlCollection, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkMoonlakeSorts, checkRetestedArrangements, checkTactileTrials, checkTouchTwin, checkWorldLabsCheckpoints } from './review-transfer-evidence.mjs';
 import { checkConsecutiveChunks, checkFastRuaRelease, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution, checkSeeingTouch, checkTianjiGrasp } from './review-execution-evidence.mjs';
-import { checkBuildVideoQuote, checkDataFarmCosts, checkEgoHomePlate, checkGelloParts, checkIndexPayout, checkKonveryCapacity, checkMarketPrices, checkPaidDelivery, checkPerceptronTimeline, checkQualifiedMinutes, checkQuoteTerms, checkReviewScores, checkScoredAttempts, checkShiftPayUnits, checkWeldingExamples } from './review-market-prices.mjs';
+import { checkBuildVideoQuote, checkClipRemoval, checkDataFarmCosts, checkEgoHomePlate, checkGelloParts, checkIndexPayout, checkKonveryCapacity, checkMarketPrices, checkPaidDelivery, checkPerceptronTimeline, checkQualifiedMinutes, checkQuoteTerms, checkReviewScores, checkScoredAttempts, checkShiftPayUnits, checkWeldingExamples } from './review-market-prices.mjs';
 import { checkAgiBotAttempts, checkArenaRecordings, checkBridgeCollection, checkBridgeStartingPositions, checkCameraFault, checkEpicNarration, checkHeirSessions, checkNestedSample, checkRoboMindCounts, checkRosettaPresses, checkSpaceGraspArchive, checkTriRecordingHours, checkWakeFields } from './review-dataset-evidence.mjs';
 import { checkSurgicalDecisions, checkSutureTrials } from './review-surgical-decisions.mjs';
 import { checkArmOrders, checkArmParts, checkCaptureViews, checkDoneSignals } from './review-capture-evidence.mjs';
@@ -283,6 +283,7 @@ export async function checkTrialCounts() {
     ['content/manipulation/instruction-following.mdx', body => checkCueBridgePairs(body, readPublic)],
     ['content/frontier/zero-shot-and-one-shot.mdx', body => checkHumanCuePairs(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkShiftPayUnits(body, readPublic)],
+    ['content/data-hardware/data-market.mdx', body => checkClipRemoval(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkQualifiedMinutes(body, readPublic)],
     ['content/manipulation/pi-line.mdx', body => checkFastSetups(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkWeldingExamples(body, readPublic)],

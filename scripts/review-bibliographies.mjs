@@ -23,12 +23,24 @@ try {
     await page.goto(new URL(route, base).href);
     await page.locator('[data-article-meta] a[href="#references-heading"]').press('Enter');
     await page.evaluate(() => document.fonts.ready);
-    const references = await page.locator('li[id^="ref-"]').evaluateAll(entries => entries.map(entry => {
+    const entries = page.locator('li[id^="ref-"]');
+    const count = await entries.count();
+    const addresses = page.getByRole('checkbox', { name: 'Show all web addresses in full' });
+    await expect(addresses).not.toBeChecked();
+    await expect(entries.locator('[data-reference-host]:visible')).toHaveCount(count);
+    await expect(entries.locator('[data-reference-url]:visible')).toHaveCount(0);
+    await addresses.press('Space');
+    await expect(addresses).toBeFocused();
+    await expect(entries.locator('[data-reference-host]:visible')).toHaveCount(0);
+    await expect(entries.locator('[data-reference-url]:visible')).toHaveCount(count);
+    const references = await entries.evaluateAll(entries => entries.map(entry => {
       const link = entry.querySelector('[data-reference-source-link]');
       const url = entry.querySelector('[data-reference-url]');
       return {
         id: entry.id.slice(4),
         link: link.getAttribute('href'),
+        host: entry.querySelector('[data-reference-host]').textContent,
+        titleSize: parseFloat(getComputedStyle(link).fontSize),
         url: url.textContent,
         font: parseFloat(getComputedStyle(url).fontSize),
         overflow: url.scrollWidth - url.clientWidth,
@@ -37,12 +49,20 @@ try {
       };
     }));
     assert(references.length > 0, route);
+    await addresses.press('Space');
+    await page.emulateMedia({ media: 'print' });
+    await expect(addresses).toBeHidden();
+    await expect(entries.locator('[data-reference-url]:visible')).toHaveCount(count);
+    await expect(entries.locator('[data-reference-host]:visible')).toHaveCount(0);
+    await page.emulateMedia({ media: 'screen' });
     let expanded = 0;
     for (const ref of references) {
       const citation = getCitation(ref.id);
       const location = `${route}#ref-${ref.id}`;
       assert(citation, location);
       assert.equal(ref.link, citation.url, location);
+      assert.equal(ref.host, new URL(citation.url).host, location);
+      assert(ref.titleSize >= 16, location);
       assert.equal(ref.url, citation.url, location);
       assert(ref.font >= 14 && ref.overflow <= 1, location);
       if (!ref.hasToggle) {

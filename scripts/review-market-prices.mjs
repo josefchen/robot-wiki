@@ -75,13 +75,33 @@ export async function checkShiftPayUnits(body, read) {
         workplace.includes('sole proprietor') && workplace.includes('rate per accepted hour of footage') &&
         household.includes('free or discounted') && household.includes('inform any other adults present') &&
         household.includes('dataset made available to others') && household.includes('remove it from datasets already shared is limited') &&
-        body.includes('customer must tell other adults present') && body.includes('Once it has shared the dataset, Shift says removal is limited') &&
+        body.includes('customer must tell other adults present') && body.includes('Once Shift shares the dataset, removal is limited') &&
         body.includes('$' + rate + ' per hour of cleaning') && body.includes('one price for the whole clip') &&
         body.includes('when the contributor accepts the offer') && body.includes('direct workplace program receives a rate per accepted hour') };
   } finally {
     dom.window.close();
     article.window.close();
     booking.window.close();
+  }
+}
+
+export async function checkClipRemoval(body, read) {
+  const url = CITATIONS.find(entry => entry.id === 'motion56-clip-removal-2026').url;
+  const dom = new JSDOM(await read(url));
+  try {
+    const main = dom.window.document.querySelector('main');
+    const decision = [...main.querySelectorAll('li')].find(item => item.textContent.includes('If we uphold your request'))?.textContent ?? '';
+    const removal = [...main.querySelectorAll('p')].find(p => p.textContent.includes('stop further licensing'))?.textContent ?? '';
+    return {
+      url, unit: 'future licences, a previous buyer’s copy and a trained model',
+      matches: decision.includes('remove the content from our library and from future licences') &&
+        decision.includes('Where our licence agreements allow') && decision.includes('delete their copies') &&
+        removal.includes('may not be technically possible to remove the influence of a single item') &&
+        body.includes('If Motion56 upholds an objection, it removes the clip from future licences') &&
+        body.includes('delete its copy if their agreement allows') && body.includes('may still influence a model already trained on it'),
+    };
+  } finally {
+    dom.window.close();
   }
 }
 

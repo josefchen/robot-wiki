@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { OutlineItem } from '@/lib/article-outline';
 
 type ArticleTocProps = {
@@ -10,7 +10,7 @@ type ArticleTocProps = {
   startId: string;
 };
 
-const BODY_HEADINGS = '[data-article-body] h2[id]';
+const ARTICLE_HEADINGS = '[data-article-body] h2[id], [data-prose-column] > section > h2[id]';
 
 /**
  * The article's contents: a sticky left rail from 1200px and a "Contents"
@@ -23,13 +23,14 @@ const BODY_HEADINGS = '[data-article-body] h2[id]';
  */
 export function ArticleToc({ items: initial, startId }: ArticleTocProps) {
   const [items, setItems] = useState<readonly OutlineItem[]>(initial);
-  const [current, setCurrent] = useState<string>(startId);
+  const [current, setCurrent] = useState<string | null>(null);
+  const rail = useRef<HTMLElement>(null);
 
   useEffect(() => {
     // Read once the hydrated body has painted, from a frame callback rather
     // than the effect body, so the rail never renders twice in one commit.
     const frame = requestAnimationFrame(() => {
-      const rendered = [...document.querySelectorAll<HTMLElement>(BODY_HEADINGS)].map(
+      const rendered = [...document.querySelectorAll<HTMLElement>(ARTICLE_HEADINGS)].map(
         (heading) => ({
           id: heading.id,
           text: (heading.getAttribute('aria-label') ?? heading.textContent ?? '').trim(),
@@ -54,6 +55,15 @@ export function ArticleToc({ items: initial, startId }: ArticleTocProps) {
         if (heading && heading.getBoundingClientRect().top <= line) active = item.id;
       }
       setCurrent(active);
+      // Keep the current link visible within a long desktop outline.
+      // Scrolling the page here would move the sentence being read.
+      const nav = rail.current;
+      if (!nav || nav.scrollHeight <= nav.clientHeight) return;
+      const link = nav.querySelector(`a[href="#${CSS.escape(active)}"]`)?.getBoundingClientRect();
+      if (!link) return;
+      const bounds = nav.getBoundingClientRect();
+      if (link.top < bounds.top) nav.scrollTop += link.top - bounds.top;
+      else if (link.bottom > bounds.bottom) nav.scrollTop += link.bottom - bounds.bottom;
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(measure);
@@ -89,7 +99,7 @@ export function ArticleToc({ items: initial, startId }: ArticleTocProps) {
 
   return (
     <div data-article-rail data-pagefind-ignore>
-      <nav aria-label="Contents" className="article-toc">
+      <nav aria-label="Contents" className="article-toc" ref={rail}>
         {list}
       </nav>
       <details className="article-contents">

@@ -1,5 +1,6 @@
 import { AuthorList } from '@/components/article/author-list';
 import { venueStatesYear } from '@/data/citations';
+import { ARTICLE_END_HEADINGS } from '@/lib/article-outline';
 import { referenceGroups } from '@/lib/reference-order';
 import type { ResolvedReference } from '@/lib/references';
 
@@ -23,9 +24,9 @@ export function References({ entries }: { entries: readonly ResolvedReference[] 
   const { cited, furtherReading } = referenceGroups(entries);
 
   return (
-    <section aria-labelledby="references-heading" className="article-references mt-16">
-      <h2 id="references-heading" className="section-h2">
-        References
+    <section aria-labelledby={ARTICLE_END_HEADINGS.references.id} className="article-references mt-16">
+      <h2 id={ARTICLE_END_HEADINGS.references.id} className="section-h2">
+        {ARTICLE_END_HEADINGS.references.text}
       </h2>
       <label className="mt-2 inline-flex min-h-9 cursor-pointer items-center gap-2 font-sans text-[14px] text-text-dim print:hidden" data-pagefind-ignore>
         <input type="checkbox" data-reference-addresses className="size-4 accent-ink" />
