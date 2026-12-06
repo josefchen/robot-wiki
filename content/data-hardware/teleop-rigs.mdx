@@ -5,12 +5,13 @@ domain: data-hardware
 slug: teleop-rigs
 order: 4
 status: published
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-06"
 citations:
   - act-aloha-2023
   - mobile-aloha-2024
   - trossen-ai-2026
   - gello-2023
+  - gello-assembly-guide
   - umi-2024
   - umi-gripper-site-2024
   - droid-2024
@@ -71,12 +72,12 @@ import { UmiCollectionRates } from '@/components/interactive/umi-collection-rate
 
 import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
-<Term id="teleoperation">Teleoperation</Term> rigs are the hardware a human interacts with to control a robot (or a stand-in for one) during data collection. While using hardware similar to the target robot results in data that transfers directly, the largest datasets of 2026 (each with more than 100,000 hours) instead came from wearable and handheld devices <Cite id="generalist-gen1-2026" /> <Cite id="xiaomi-robotics-1-2026" />.
+A <Term id="teleoperation">teleoperation</Term> rig lets a person move a robot or record a demonstration with a stand-in. For a lab with a UR5, the [GELLO controller](#gello-copies-the-arm-in-printed-parts) used \$272.18 in purchased hardware plus printed parts <Cite id="gello-assembly-guide" />. Wearable and handheld rigs can reach a different scale. Two teams collected more than 100,000 hours each with them <Cite id="generalist-gen1-2026" /> <Cite id="xiaomi-robotics-1-2026" />.
 
 <Image id="inl-hot-cell-manipulators-2006" />
 
 <div className="my-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-  <Stat label="entry rig" value="$300" note="GELLO parts BOM, arm excluded" accent />
+  <Stat label="UR5 controller" value="$272.18" note="GELLO hardware before printing" accent />
   <Stat label="UMI collection" value="111/h" note="demos per hour vs 35/h spacemouse teleop" />
   <Stat label="VR fleet scale" value="76k" note="DROID trajectories from 50 operators" />
   <Stat label="bimanual kit" value="$23,996" note="Trossen Stationary AI list price" />
@@ -100,7 +101,11 @@ Each [collector](/data-hardware/data-market/) needs a workstation. ALOHA Unleash
 
 ## GELLO copies the arm in printed parts
 
-GELLO's leader is a scaled replica of the follower built from 3D-printed links and off-the-shelf motors, with a one-to-one correspondence between its joint readings and robot commands. All parts can be procured for less than \$300, but the leader must be custom-designed for each arm. In a study with 12 participants, GELLO outperformed a 3D spacemouse and VR controllers in reliability and speed <Cite id="gello-2023" />.
+For a lab that already owns a UR5, the [GELLO parts list for one controller](https://docs.google.com/document/d/1bdvqPiW4jI5PJm6aIFizhcTuyVJZGEIgqbJe92IoyaM/mobilebasic#h.f7hzfvpx3f7v) totals \$272.18 at the authors' recorded prices. It covers seven motors, the control interface, power hub, cables, power supply, rubber bands and springs. The lab prints the arm links and gripper separately <Cite id="gello-assembly-guide" />.
+
+The other original controllers cost \$278.18 in purchased parts for xArm and \$287.20 for Franka. A later design for the YAM arm has two versions. Its [passive controller](https://docs.google.com/document/d/1bdvqPiW4jI5PJm6aIFizhcTuyVJZGEIgqbJe92IoyaM/mobilebasic#h.afxeyqlq5k6g) lists \$288.24 in hardware and its [active controller](https://docs.google.com/document/d/1bdvqPiW4jI5PJm6aIFizhcTuyVJZGEIgqbJe92IoyaM/mobilebasic#h.u7zhwockcc8q) lists \$1,349.47 <Cite id="gello-assembly-guide" />.
+
+Each GELLO leader is a scaled replica of the arm it controls. Moving a joint on the leader commands the matching joint on the robot. In a study with 12 participants, GELLO outperformed a 3D spacemouse and VR controllers in reliability and speed <Cite id="gello-2023" />.
 
 <KinematicTwin className="my-6" />
 

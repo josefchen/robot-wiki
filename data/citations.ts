@@ -52,6 +52,7 @@
  * Next.js alike.
  */
 import type { Citation } from './schemas/citation.ts';
+import { GELLO_UR5_PARTS_URL } from './teleop-rigs.ts';
 import { sourceKey } from '../lib/citation-source-key.ts';
 import { ADDITIONS as MANIPULATION_A_ADDITIONS } from './citation-additions/manipulation-a.ts';
 import { ADDITIONS as MANIPULATION_B_ADDITIONS } from './citation-additions/manipulation-b.ts';
@@ -5166,12 +5167,6 @@ export const CITATIONS: Citation[] = [
     type: 'docs',
   },
   {
-    // Verified against the arXiv abs page (2026-08-09): 5 authors. The
-    // full title ends "...for Robot Manipulators" (the source survey truncates
-    // it). The sub-$300 parts BOM comes from the paper's project site
-    // (wuphilipp.github.io/gello/). No build time is published anywhere:
-    // the "~30 minute assembly" the source survey reports appears in neither the
-    // paper nor the site, whose BOM sheet link is dead as of 2026-08-17.
     id: 'gello-2023',
     title:
       'GELLO: A General, Low-Cost, and Intuitive Teleoperation Framework for Robot Manipulators',
@@ -5180,6 +5175,15 @@ export const CITATIONS: Citation[] = [
     arxiv: '2309.13037',
     url: 'https://arxiv.org/abs/2309.13037',
     type: 'paper',
+  },
+  {
+    id: 'gello-assembly-guide',
+    title: 'GELLO Assembly Instructions',
+    authors: ['GELLO'],
+    year: 'n.d.',
+    accessedOn: '2026-12-06',
+    url: GELLO_UR5_PARTS_URL,
+    type: 'docs',
   },
   {
     // Verified against the arXiv abs page (2026-08-09): 5 authors, CoRL

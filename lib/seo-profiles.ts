@@ -551,7 +551,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Teleoperation Rig Costs: GELLO, ALOHA and UMI',
     headTerm: 'teleoperation rig',
     description:
-      'Teleoperation rig costs, from a $300 GELLO parts list to a $23,996 Trossen bimanual kit. UMI collects 111 demos an hour against 35 for spacemouse teleop.',
+      'Compare teleoperation rig costs. GELLO lists $272.18 in hardware for one UR5 controller before printing. See its parts list alongside ALOHA, UMI and VR.',
     queries: ['teleoperation rig cost', 'robot teleoperation data collection', 'ALOHA vs UMI'],
   },
   '/data-hardware/evaluation-crisis/': {

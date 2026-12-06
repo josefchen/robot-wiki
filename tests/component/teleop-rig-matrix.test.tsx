@@ -53,7 +53,10 @@ describe('TeleopRigMatrix', () => {
     const gello = rowNamed('GELLO') as HTMLElement;
     expect(
       within(gello).getAllByRole('cell')[1].textContent,
-    ).toContain('$300');
+    ).toContain('$272.18');
+    expect(within(gello).getByRole('link', { name: 'UR5 parts list' })).toHaveAttribute(
+      'href', expect.stringContaining('#h.f7hzfvpx3f7v'),
+    );
     const umi = rowNamed('UMI') as HTMLElement;
     expect(within(umi).getAllByRole('cell')[1].textContent).toContain('$371');
   });
@@ -69,7 +72,7 @@ describe('TeleopRigMatrix', () => {
     expect(costs.at(-1)).toContain('not disclosed');
     expect(costs.at(-2)).toContain('$23,995.95');
     expect(costs.some((value) => value.includes('ACT paper (2023)'))).toBe(true);
-    expect(costs[0]).toContain('$300');
+    expect(costs[0]).toContain('$272.18');
   });
 
   it('sorts rating columns with null-safe ordering', async () => {

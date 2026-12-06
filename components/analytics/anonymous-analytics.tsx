@@ -1,5 +1,8 @@
 'use client';
 
+import { useEffect } from 'react';
+import { track } from '@vercel/analytics';
+import { GELLO_UR5_PARTS_URL } from '@/data/teleop-rigs';
 import {
   Analytics,
   type BeforeSendEvent,
@@ -25,5 +28,17 @@ export function redactAnalyticsEvent(
 }
 
 export function AnonymousAnalytics() {
+  // The same parts list appears in prose, the comparison and the references.
+  useEffect(() => {
+    function onClick(event: MouseEvent) {
+      if (location.pathname.replace(/\/$/, '') !== '/data-hardware/teleop-rigs') return;
+      const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+      if (!event.defaultPrevented && link?.getAttribute('href') === GELLO_UR5_PARTS_URL) {
+        track('GELLO UR5 parts list opened');
+      }
+    }
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
   return <Analytics beforeSend={redactAnalyticsEvent} />;
 }
