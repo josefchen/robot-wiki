@@ -1,6 +1,7 @@
 'use client';
 
 import { useServerInsertedHTML } from 'next/navigation';
+import { useRef } from 'react';
 
 // A reader can activate the bibliography or a native picture link while the
 // article is still loading. Both listeners belong in the initial document.
@@ -30,10 +31,10 @@ const PAPER_HISTORY_SCRIPT = `
 })();`;
 
 export function EarlyReadingEvents() {
-  let inserted = false;
+  const inserted = useRef(false);
   useServerInsertedHTML(() => {
-    if (inserted) return null;
-    inserted = true;
+    if (inserted.current) return null;
+    inserted.current = true;
     return <script dangerouslySetInnerHTML={{ __html: AUTHOR_TOGGLE_SCRIPT + PAPER_HISTORY_SCRIPT }} />;
   });
   return null;
