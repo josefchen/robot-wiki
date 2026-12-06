@@ -710,6 +710,23 @@ describe('reader questions in prose search', () => {
     expect(await searchPagefind(lookup, 'How do quadrupeds use whole-body skills learned in simulation?')).toEqual([]);
   });
 
+  it('finds the action calibration method for robot video predictions while leaving other video searches alone', async () => {
+    const lookup = async () => ({results: []});
+    for (const query of [
+      'Does a robot video prediction follow the commanded motion?',
+      'How can I check if a generated video responds to a robot command?',
+      'WorldSimProbe local action calibration',
+    ]) {
+      const [hit] = await searchPagefind(lookup, query);
+      expect(hit.url).toBe('/world-models/generative-video/#test-action-response-before-trusting-a-video-models-rankings');
+      expect(hit.source?.url).toBe('https://arxiv.org/html/2608.09298v1#Sx3.SSx2.SSS0.Px1');
+    }
+    for (const query of ['video world model', 'how to train a video model to follow robot commands',
+      'does a video model follow camera commands', 'which video model best follows robot actions']) {
+      expect(await searchPagefind(lookup, query)).toEqual([]);
+    }
+  });
+
   it.each([
     ['robot simulator wiki', 'robot simulator'],
     ['robotic kinematics WIKI', 'robotic kinematics'],

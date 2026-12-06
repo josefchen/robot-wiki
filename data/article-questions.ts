@@ -63,6 +63,15 @@ function asksAboutRobotVision(query: string, hasPageMatch: boolean) {
   return robotPlanner && freshInput && /\b(?:fast|slow)(?:er)?\b/.test(query);
 }
 
+function asksWhetherVideoFollowsActions(query: string) {
+  const video = /\b(?:video (?:world )?models?|video predictions?|(?:predicted|generated) (?:robot )?videos?)\b/.test(query);
+  const robot = /\b(?:robots?|robotic|arms?|grippers?)\b/.test(query);
+  const control = /\b(?:actions?|commands?|commanded (?:motions?|movements?)|control inputs?)\b/.test(query);
+  const response = /\b(?:follows?|obeys?|responds? to|match(?:es)?|action (?:response|sensitivity|calibration))\b/.test(query);
+  // This passage explains an evaluation method. Model rankings and training recipes have their own results.
+  return video && robot && control && response && !/\b(?:best|better|versus|vs|train|training)\b/.test(query);
+}
+
 const questions: readonly ArticleQuestion[] = [
   {
     label: 'Why do Mars rovers drive themselves?',
@@ -122,7 +131,8 @@ const questions: readonly ArticleQuestion[] = [
     label: "How can you test whether a video world model responds to a robot's action?",
     href: '/world-models/generative-video/#test-action-response-before-trusting-a-video-models-rankings',
     searchPhrases: ['WorldSimProbe local action calibration'],
-    answerExcerpt: 'Start from the same frames and vary one robot command. WorldSimProbe compared the effects of a small and a larger change with the effects of those same commands in the simulator.',
+    related: asksWhetherVideoFollowsActions,
+    answerExcerpt: 'Start from the same frames and vary one arm command by two amounts. WorldSimProbe compared the ratio of the smaller and larger pixel changes in the model videos with the same ratio in the simulator.',
     citations: ['worldsimprobe-2026'],
     source: { label: 'WorldSimProbe action calibration test', url: WORLDSIMPROBE_CALIBRATION_URL },
   },
