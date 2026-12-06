@@ -78,11 +78,15 @@ The engine uses the friction assigned to a mug. If that value is too low, the mu
 
 RoboGen gives GPT-4 a robot and an object. The model proposes a task, describes the scene, breaks the task into steps and writes a reward function. People write the prompts and check the generated tasks <Cite id="robogen-2024" />.
 
+<RowComparison>
+
 | System | Method | Result |
 | --- | --- | --- |
 | GenSim | GPT-4 grows a benchmark tenfold, to 100+ tasks | Beat baselines by 25% on unseen real long-horizon tasks <Cite id="gensim-2023" /> |
 | RoboTwin 2.0 | Tests and repairs task code in simulation | With ten real demonstrations, the robot averaged 9% success on four tasks in clutter with unfamiliar backgrounds. Adding 1,000 simulated demonstrations raised success to 42% <Cite id="robotwin-2-2025" /> |
 | Code2Worlds-2 (Oct 2026) | A critic checks penetration, stability, forces and joint limits | Scenes exported to MuJoCo <Cite id="code2worlds-2-2026" /> |
+
+</RowComparison>
 
 <span id="holodeck-language-guided-environment-generation" />
 ## Holodeck builds rooms from prompts but does not test manipulation
@@ -102,6 +106,8 @@ Scaling the number of generated demonstrations per task for a policy on the Fran
 
 ## Generators expand a few demonstrations or one image into training data
 
+<RowComparison>
+
 | System | Starts from | Produces |
 | --- | --- | --- |
 | Isaac Lab Mimic | As little as one demonstration | Subtask segments recombined for new object poses <Cite id="isaac-lab-2025" /> |
@@ -109,6 +115,8 @@ Scaling the number of generated demonstrations per task for a policy on the Fran
 | NVIDIA, for GR00T N1 | Human demonstrations | 780,000 simulated trajectories, equal to 6,500 hours of human demonstration, in 11 hours <Cite id="gr00t-n1-2025" /> |
 | GRS | One real color-and-depth image | A matched simulation scene, with task code revised until a scripted policy succeeds <Cite id="grs-2024" /> |
 | AutoRSR (Oct 2026) | A scanned real workspace | 1,000 episodes per task; 73.3% to 86.7% real success on three tasks, comparable to π0.5 on 150 teleoperated demonstrations <Cite id="autorsr-2026" /> |
+
+</RowComparison>
 
 <span id="the-push-test" />
 ## Generative simulation borrows its physics from the engine
@@ -134,11 +142,15 @@ Support2Sim infers which objects support one another from one photograph. A spoo
 
 The placement step recovered 44 more supports. The last two stages together recovered seven more. The test measures whether a reconstructed object stays supported under simulated gravity. Predicting how it moves when a real robot pushes it requires a physical measurement. [Ablation in table 2](https://arxiv.org/html/2611.32727v1#S4.T2) · [Inspect the reconstructed scenes](https://support2sim.github.io/#scenes)
 
+<RowComparison>
+
 | System | Automates | Result |
 | --- | --- | --- |
 | Scalable Real2Sim | Collision geometry and inertia | Identified from joint-torque sensors and a camera <Cite id="scalable-real2sim-2025" /> |
 | DrEureka | Ranges for <Term id="domain-randomization">domain randomization</Term> | Built automatically <Cite id="dreureka-2024" /> |
 | Articulate-Anything | Objects with moving parts | 75% success, against 8.7% to 12.2% for prior work <Cite id="articulate-anything-2024" /> |
+
+</RowComparison>
 
 Generated goals can miss what a person wants. Eureka's task metric may not match the intended behavior, and its authors do not require validating the generated reward function with human inspection <Cite id="eureka-2024" />. The reward functions generated in Text2Reward perform as well as or better than rewards designed by human experts in 13 of 17 manipulation tasks <Cite id="text2reward-2023" />; see [reward design](/rl-sim2real/reward-design-mpc/).
 

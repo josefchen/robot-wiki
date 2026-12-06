@@ -47,3 +47,8 @@ export function ColumnComparison({ label, columns, initial, className, children 
     </div>
   );
 }
+
+/** Keep each method, finding and citation together when three columns no longer fit. */
+export function RowComparison({ children }: { children: ReactNode }) {
+  return <div className="row-comparison">{children}</div>;
+}

@@ -11,6 +11,11 @@ const comparisons = [
   ['/data-hardware/teleop-rigs/', 'Show rig column'],
   ['/frontier/competing-theses/', 'Compare the evidence by'],
   ['/rl-sim2real/motion-retargeting/', 'Compare retargeters by'],
+  ['/classical/perception/', 'Compare depth sensors by'],
+  ['/classical/state-estimation/', 'Compare learned estimators by'],
+  ['/data-hardware/data-bottleneck/', 'Compare training approaches by'],
+  ['/manipulation/pi-line/', 'Compare π models by'],
+  ['/world-models/model-based-robot-learning/', 'Compare robot training studies by'],
 ] as const;
 
 test.describe('Reading comparative results on a phone without scripting', () => {

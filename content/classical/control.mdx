@@ -5,7 +5,7 @@ domain: classical
 slug: control
 order: 3
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
   - ziegler-nichols-1942
   - tedrake-underactuated
@@ -169,12 +169,16 @@ An <Term id="admittance-control">admittance controller</Term> measures the force
 
 Learned policies are now used to specify compliance.
 
+<RowComparison>
+
 | Policy | What it learns | Result |
 | --- | --- | --- |
 | Adaptive Compliance Policy | Compliance varying in space and time, from demonstrations | Over 50% better than visuomotor baselines <Cite id="acp-2024" /> |
-| Diffusion impedance policy | Stiffness and damping online, on a KUKA LBR iiwa | <Cite id="geiger-impedance-2025" /> |
+| Diffusion impedance policy | Stiffness and damping online, on a KUKA LBR iiwa | The physical arm inserted every peg in the team’s test across several peg shapes. <Cite id="geiger-impedance-2025" /> |
 | FLORE | Force-reactive humanoid actions | 80% success, against 26.7% position-only <Cite id="flore-2026" /> |
 | ForceTwin | An object's inertia, friction and springs, from human probing | 87% of goals, against 60% with vision-language priors <Cite id="forcetwin-2026" /> |
+
+</RowComparison>
 
 Rules still won Intrinsic's 2026 workcell challenge: 90% of the highest-scoring teams used force feedback and hand-crafted control programs to insert the connector <Cite id="intrinsic-ai-for-industry-challenge-2026" />.
 

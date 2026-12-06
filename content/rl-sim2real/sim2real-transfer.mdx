@@ -5,8 +5,10 @@ domain: rl-sim2real
 slug: sim2real-transfer
 order: 4
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
+  - dextrah-rgb-2024
+  - embodichain-carton-2026
   - splatslopes-2026
   - proxy2policy-2026
   - rivian-third-dimension-2026
@@ -114,8 +116,8 @@ Lee and colleagues used a student policy with two seconds of <Term id="proprioce
 
 | The student sees | Task | Result |
 | --- | --- | --- |
-| Depth camera | Stairs and stepping stones | <Cite id="agarwal-vision-2022" /> |
-| Stereo camera | Grasping with a KUKA arm and Allegro hand | <Cite id="isaac-lab-2025" /> |
+| Depth camera | Stairs and stepping stones | The physical quadruped crossed gaps using a single forward-facing camera. <Cite id="agarwal-vision-2022" /> |
+| Stereo camera | Grasping with a KUKA arm and Allegro hand | The physical hand grasped objects with shapes and textures the student had never seen in training. <Cite id="dextrah-rgb-2024" /> |
 | Point cloud | COWBOY steers a mobile base, arm and hand to grasp objects | Averaged 91% successful grasps across 24 real scenes <Cite id="cowboy-grasping-2026" /> |
 | Camera | Rebar insertion at 1.4 mm clearance | 91.3% of real rollouts <Cite id="rebarsim-2026" /> |
 | Camera | Humanoid carrying while walking | 54 cycles, on 64 GPUs <Cite id="viral-2025" /> |
@@ -134,11 +136,11 @@ Another approach is to directly quantify model errors through <Term id="system-i
 
 | Work | What it identifies | Result |
 | --- | --- | --- |
-| Tan et al. | An actuator model, paired with randomization | <Cite id="tan-quadruped-2018" /> |
+| Tan et al. | An actuator model, paired with randomization | The real quadruped performed both gaits learned in simulation, trotting and galloping. <Cite id="tan-quadruped-2018" /> |
 | Active exploration | Choose test motions that distinguish candidate models | For the physical Go2, SPI-Active reduced yaw-jump error to 0.37 of the original simulator's baseline and body-tilt tracking error to 0.73 <Cite id="spi-active-2025" /> |
-| Miller et al. | Spot's simulator, tuned against hardware data | <Cite id="miller-spot-2025" /> |
-| Fey et al. | Complex actuation without torque sensors | <Cite id="fey-athletic-2025" /> |
-| HALO | An unknown payload's mass on a humanoid | <Cite id="halo-payload-2026" /> |
+| Miller et al. | Spot's simulator, tuned against hardware data | Spot sustained 5.2 m/s on a running track. Its default controller reached 1.6 m/s. <Cite id="miller-spot-2025" /> |
+| Fey et al. | Complex actuation without torque sensors | The physical robot lifted, threw and dragged objects with policies trained in simulation. <Cite id="fey-athletic-2025" /> |
+| HALO | An unknown payload's mass on a humanoid | With 10 kg distributed across the torso and wrists, the G1 tracked a jump more accurately. <Cite id="halo-payload-2026" /> |
 | CUE | Contact dynamics, probed where the simulation is least accurate | 72% lower billiard-ball error than the best baseline in simulation; ran on a real pool table <Cite id="cue-dynamics-2026" /> |
 
 ASAP corrects the simulator with what the robot did. It records a Unitree G1 running policies trained on <Term id="retargeting">retargeted</Term> human motion, and uses these data to learn a correction term that is added before each simulation step. The motion tracking policy is then fine-tuned in the corrected simulator. Tracking error fell from 61.2 mm to 50.2 mm on a kick motion and from 159 mm to 112 mm on LeBron James's "Silencer" celebration <Cite id="asap-2025" />.
@@ -163,7 +165,15 @@ For the T-shaped block, an operator demonstrated 160 pushes in simulation. A mot
 
 Assembly accounts for eight of the sixteen additional successes after real demonstrations. Adding the published task rows gives **86.25%** and **96.25%**. The paper prints **97.5%** as the real-trained total. Its table leaves a difference of two trials unresolved. [SplatSim hardware results, table I](https://arxiv.org/html/2409.10161v3#S4.T1)
 
+### How many physical carton demonstrations are in the archive?
+
+EmbodiChain’s carton example starts with one DROID recording of a robot moving a carton. Three cameras filmed that episode. DexForce split the motion into picking up the carton, moving it while held and putting it down. The package also contains a separately designed synthetic reference. Its attribution file identifies the DROID recording and its measured derivatives as CC BY 4.0, and the independent synthetic motion as Apache-2.0 <Cite id="embodichain-carton-2026" />.
+
+To test variations, the team replayed motions in 13 simulated layouts using six variations of the trajectory in each. With the measured motion as input, 72 of 78 simulated candidates passed the team's checks. The archive does not give a physical success rate for those variations. [Motion archive and reported counts](https://huggingface.co/datasets/DexForceAI/embodichain_data/blob/1dc67f7017587ac2a97dd7330ca1068d7fc4f966/demo/real2sim_carton/README.md) · [Layouts, variations and acceptance checks](https://github.com/DexForce/EmbodiChain/tree/510941bb06b737445c572d8c66c43e03acd6da64/examples/expansion/trajectory/real2sim_carton)
+
 ### What did other reconstructions measure?
+
+<RowComparison>
 
 | System | What it builds | Reported result |
 | --- | --- | --- |
@@ -176,6 +186,8 @@ Assembly accounts for eight of the sixteen additional successes after real demon
 | RoboRender (2026) | Photorealistic video from simulated trajectories | 71% average, about 3.6 times plain visual randomization <Cite id="roborender-2026" /> |
 | ForceTwin (2026) | Friction and springs of doors and other articulated objects | 87% goal completion on nine object and robot pairs <Cite id="forcetwin-2026" /> |
 | GRAIL (2026) | Generated scenes for humanoids; a CoRL 2026 best-paper finalist <Cite id="nvidia-corl-gr00t-2-2026" /> | 84% real pick-up success on a Unitree G1 <Cite id="grail-2026" /> |
+
+</RowComparison>
 
 NVIDIA's Newton 1.0 simulator renders meshes and Gaussian splats from one camera <Cite id="newton-manipulation-blog-2026" />. A rebuilt twin can still mislead: a ring-toss policy only achieved a 30% success rate in RoboGSim, compared to 90% on the real UR5 arm <Cite id="robogsim-2024" />. When tested in a lab environment reconstructed via 3D scanning, the correlation between real and simulated success rates for navigation policies was only 0.18, improving to 0.844 after simulator parameter tuning <Cite id="kadian-2019" />.
 
@@ -220,12 +232,16 @@ Suppose a camera records one approach to a junction. An engineer renders it agai
 
 Blending simulated trajectories with real ones improved downstream policy performance in the real world by 38% on average <Cite id="sim-real-cotraining-2025" />, primarily because it encourages compatible policy representations <Cite id="lei-cotraining-2026" />. RL training in simulation anchored on real data improves real success by 24% and 20% for OpenVLA and π0.5 respectively <Cite id="rl-co-2026" />. Other work has emphasized the importance of designing the action space, noting that it "plays a crucial role in reducing the sim-to-real gap" <Cite id="reality-gap-survey-2026" />.
 
+<RowComparison>
+
 | Lever | Example | Result |
 | --- | --- | --- |
 | Stronger regularization | SMM-AC actor-critic | On the real Franka reach, added sensor noise cut mean return from 0.61 to 0.56 at the middle SMM-AC setting. PPO fell from 0.69 to 0.19 <Cite id="smm-ac-2026" /> |
 | Simulation-aware updates and an action integrator | IndustReal | Assembly transferred to hardware <Cite id="industreal-2023" /> |
 | An identified motor-energy model | Bjelonic et al. | Three main and ten further legged robots, no dynamics randomization <Cite id="bjelonic-sim2real-2025" /> |
-| High-frequency control and targeted randomization | DeepMind soccer humanoid | <Cite id="haarnoja-soccer-2023" /> |
-| Actuators shaped to act like the simulator's | Actuator reality shaping | <Cite id="actuator-reality-shaping-2026" /> |
+| High-frequency control and targeted randomization | DeepMind soccer humanoid | The real robots recovered from falls in 63% less time than the scripted controller. <Cite id="haarnoja-soccer-2023" /> |
+| Actuators shaped to act like the simulator's | Actuator reality shaping | A seven-joint arm reached targets more accurately after training solely on the prescribed motor response. <Cite id="actuator-reality-shaping-2026" /> |
 | Joint gains picked from actuator models | ZEST | Skills onto Atlas zero-shot <Cite id="zest-2026" /> |
 | A model that matches the hardware | Atlas | Fewer fidelity issues, per Boston Dynamics <Cite id="bd-atlas-hard-work-2026" /> |
+
+</RowComparison>

@@ -36,25 +36,23 @@ describe('Gr2ResultsTable', () => {
     expect(table).toHaveTextContent('Franka Duo');
   });
 
-  it('heads the row names as tasks or categories, because whole-body and gripper rows are category averages', () => {
+  it('associates each percentage with its hardware, measurement, task and unit', () => {
     render(<Gr2ResultsTable />);
-    const headers = screen.getAllByRole('columnheader').map((th) => th.textContent?.trim());
-    expect(headers).toEqual(['Group', 'Task or category', 'Embodiment', 'Success', 'Evidence']);
-  });
-
-  it('states the vendor-reported caveat alongside the numbers', () => {
-    render(<Gr2ResultsTable />);
-    expect(screen.getByTestId('gr2-caveat')).toHaveTextContent(
-      /vendor-reported/i,
-    );
-    expect(screen.getByTestId('gr2-caveat')).toHaveTextContent(
-      /no external replication/i,
-    );
-  });
-
-  it('marks every row as vendor-reported evidence', () => {
-    render(<Gr2ResultsTable />);
-    const badges = screen.getAllByText('vendor-reported');
-    expect(badges.length).toBeGreaterThanOrEqual(1);
+    const table = screen.getByRole('table', { name: 'Gemini Robotics 2 published success rates' });
+    const captions = table.querySelectorAll('caption');
+    expect(captions).toHaveLength(1);
+    expect(captions[0]).toHaveTextContent('Google DeepMind reported these results on 30 July 2026');
+    for (const [score, setup, unit, task] of [
+      ['45.7%', 'Inspire', 'average across tasks', 'pick from floor'],
+      ['92%', 'SharpaWave', 'individual tasks', 'unscrew bulb'],
+      ['89.6%', 'Franka Duo', 'average across tasks', 'precise insertion'],
+    ]) {
+      const cell = screen.getByRole('cell', { name: score });
+      const headers = cell.getAttribute('headers')!.split(' ').map(id => document.getElementById(id));
+      expect(headers[0]).toHaveTextContent(setup);
+      expect(headers[0]).toHaveTextContent(unit);
+      expect(headers[1]).toHaveTextContent(task);
+      expect(headers[2]).toHaveTextContent('Success');
+    }
   });
 });

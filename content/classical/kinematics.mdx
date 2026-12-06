@@ -5,7 +5,7 @@ domain: classical
 slug: kinematics
 order: 1
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
   - isaaclab-tilted-heading-2026
   - lavalle-2006
@@ -85,6 +85,8 @@ $$
 The <Term id="denavit-hartenberg-parameters">Denavit-Hartenberg convention</Term> describes a robot arm using four parameters per joint: the rotation $\theta_i$ and translation $d_i$ along the joint's axis, as well as the offset $a_i$ and rotation $\alpha_i$ to the next joint's axis <Cite id="denavit-hartenberg-1955" /> <Cite id="lavalle-2006" />.
 
 <DhParameterTable className="my-6" />
+
+With all three angles at zero, the hand sits 2.30 upper-arm lengths to the right of the shoulder. Keep the elbow and wrist straight and turn the shoulder through 90°. The distance stays 2.30, and the hand now sits along the positive y axis in the arm’s plane.
 
 Unfortunately these parameters do not vary smoothly when neighboring joint axes are close to being parallel <Cite id="modern-robotics-2017" />. An alternative is Brockett's product of exponentials formula, which uses a screw motion for each joint and varies smoothly <Cite id="brockett-1984" /> <Cite id="okamura-park-1996" />.
 

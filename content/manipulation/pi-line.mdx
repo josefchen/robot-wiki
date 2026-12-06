@@ -5,7 +5,7 @@ domain: manipulation
 slug: pi-line
 order: 5
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
   - pi0-2024
   - pi0-fast-2025
@@ -70,13 +70,19 @@ The action expert conditions on features from all layers of a pretrained <Term i
 
 This is <Term id="flow-matching">flow matching</Term>, which replaced the <Term id="action-tokenization">discrete action tokens</Term> of earlier VLAs. During training, noise $\varepsilon$ is mixed with ground truth actions along a straight line, $A_t^\tau = \tau A_t + (1 - \tau)\varepsilon$, and the model learns the direction $u = A_t - \varepsilon$ <Cite id="pi0-2024" />. Flow matching has advantages over diffusion-based approaches in that straight-line paths remain valid under coarse timesteps <Cite id="rectified-flow-2022" /> and train more efficiently <Cite id="lipman-flow-matching-2022" />.
 
-| Model | Released | Backbone | Action output | Weights |
+The first report and the public weight release can have different dates. The [openpi catalog](https://github.com/Physical-Intelligence/openpi#base-models) lists the three base checkpoints below <Cite id="openpi-repo-2024" />.
+
+<ColumnComparison label="Compare π models by" initial="Weights in openpi">
+
+| Model | First report | Vision-language backbone | Action output | Weights in openpi |
 | --- | --- | --- | --- | --- |
-| π0 | October 2024 <Cite id="pi0-blog-2024" /> | PaliGemma 3B <Cite id="paligemma-2024" /> | 300M expert, 10 steps <Cite id="pi0-2024" /> | Open <Cite id="openpi-repo-2024" /> |
-| π0-FAST | January 2025 <Cite id="pi-fast-blog-2025" /> | Same as π0 <Cite id="pi0-fast-2025" /> | FAST tokens <Cite id="pi0-fast-2025" /> | Open |
-| π0.5 | April 2025 <Cite id="pi05-2025" /> | PaliGemma <Cite id="pi05-2025" /> | 300M expert, FAST tokens in training <Cite id="knowledge-insulation-paper-2025" /> | Open |
+| π0 | October 2024 <Cite id="pi0-blog-2024" /> | PaliGemma 3B <Cite id="paligemma-2024" /> | 300M expert, 10 steps <Cite id="pi0-2024" /> | `pi0_base` |
+| π0-FAST | January 2025 <Cite id="pi-fast-blog-2025" /> | Same as π0 <Cite id="pi0-fast-2025" /> | FAST tokens <Cite id="pi0-fast-2025" /> | `pi0_fast_base` |
+| π0.5 | April 2025 <Cite id="pi05-2025" /> | PaliGemma <Cite id="pi05-2025" /> | 300M expert, FAST tokens in training <Cite id="knowledge-insulation-paper-2025" /> | `pi05_base` |
 | π0.6 | November 2025 <Cite id="pi06-model-card-2025" /> | Gemma 3 4B <Cite id="gemma3-2025" /> | About 860M expert, 5 steps <Cite id="pi06-model-card-2025" /> | Not listed |
-| π0.7 | April 2026 <Cite id="pi07-2026" /> | About 5B in all <Cite id="pi07-2026" /> | 5 steps <Cite id="pi07-2026" /> | Not listed |
+| π0.7 | April 2026 <Cite id="pi07-2026" /> | Gemma 3 4B (about 5B parameters in the full model) <Cite id="pi07-2026" /> | 860M action expert, 5 steps <Cite id="pi07-2026" /> | Not listed |
+
+</ColumnComparison>
 
 ## π0: one model, seven robots
 
@@ -135,7 +141,7 @@ Also: air-fryer coaching with no new teleoperation <Cite id="pi07-blog-2026" />;
 
 ## Which checkpoints does openpi list?
 
-Physical Intelligence released openpi on 4 February 2025 <Cite id="openpi-blog-2025" />. Its checkpoint catalog, checked on 4 December 2026, lists π0, π0-FAST and π0.5, with further versions tuned for particular robots or benchmarks. π0.5's paper appeared in April 2025. The repository dates the checkpoint release to September. The catalog leaves public downloads for π0.6 and π0.7 unverified <Cite id="openpi-repo-2024" />.
+Physical Intelligence released openpi on 4 February 2025 <Cite id="openpi-blog-2025" />. Its checkpoint catalog, checked on 6 December 2026, lists π0, π0-FAST and π0.5, with further versions tuned for particular robots or benchmarks. π0.5's paper appeared in April 2025. The repository dates the checkpoint release to September. The catalog leaves public downloads for π0.6 and π0.7 unverified <Cite id="openpi-repo-2024" />.
 
 The Pi API beta, announced on 13 October 2026, offers another way to use a policy. Your robot sends observations to the lab's service and receives actions. To fine-tune a local copy, you need the weights. For a worked example of how the choice of checkpoint changes what the robot can do, see [the Franka arm comparison](/manipulation/generalist-policies/#which-checkpoint-produced-the-benchmark-score) <Cite id="pi-api-beta-2026" />.
 

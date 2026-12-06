@@ -114,3 +114,49 @@
     width: auto;
   }
 }
+
+.row-comparison {
+  container: row-comparison / inline-size;
+}
+
+@media screen {
+  @container row-comparison (width <= 20rem) {
+    [data-row-comparison],
+    [data-row-comparison] tbody,
+    [data-row-comparison] tbody tr,
+    [data-row-comparison] th[scope='row'] {
+      display: block;
+    }
+
+    [data-row-comparison] thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    [data-row-comparison] tbody tr {
+      padding-block: 0.75rem;
+    }
+
+    [data-row-comparison] tbody th[scope='row'] {
+      padding: 0 0 0.375rem;
+      font-weight: 650;
+    }
+
+    [data-row-comparison] tbody tr td {
+      display: grid;
+      grid-template-columns: minmax(0, 29%) minmax(0, 1fr);
+      gap: 0.625rem;
+      padding: 0.25rem 0;
+      text-align: left;
+    }
+
+    [data-row-comparison] [data-field-label]::before {
+      content: attr(data-field-label);
+      color: var(--muted);
+      font-size: 0.8125rem;
+    }
+  }
+}

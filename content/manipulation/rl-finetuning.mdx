@@ -5,7 +5,7 @@ domain: manipulation
 slug: rl-finetuning
 order: 9
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
   - rlinf-diffusionart-libero-2026
   - loopengine-2026
@@ -117,7 +117,7 @@ One fix makes the denoising process part of the task, with each denoising step a
 | --- | --- | --- |
 | DPPO <Cite id="dppo-2024" />, after DDPO <Cite id="ddpo-2023" /> | Denoising steps inside the decision process | Beat other diffusion RL on Robomimic <Cite id="robomimic-2021" />; 16 of 20 real table-leg assemblies |
 | ReinFlow | Learnable noise gives exact step probabilities | 82.63% less wall time than DPPO on legged locomotion <Cite id="reinflow-2025" /> |
-| FPO | PPO-style ratio from the flow-matching loss | <Cite id="fpo-2025" /> |
+| FPO | PPO-style ratio from the flow-matching loss | In simulated control tasks, it outscored Gaussian policies when one observation allowed several good actions. <Cite id="fpo-2025" /> |
 | QF3 | Adds the critic's action gradient to that loss | First <Term id="off-policy">off-policy</Term> flow RL for humanoid walking from scratch, by its authors' account; 10 times faster than FPO++ <Cite id="qf3-2026" /> |
 | pi_RL | Learned step noise for π0 <Cite id="pi0-2024" /> and π0.5 <Cite id="pi05-2025" /> | Gains on four simulation benchmarks, not on five unseen MetaWorld tasks <Cite id="pi-rl-2026" /> |
 

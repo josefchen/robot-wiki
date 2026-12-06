@@ -131,6 +131,8 @@ A world-action model (WAM) predicts future video and the robot's next actions to
 
 These results are self-reported and mostly in simulation.
 
+<RowComparison>
+
 | System | What it showed | Reported result |
 | --- | --- | --- |
 | Cosmos Policy (2026) | A video model becomes a policy without architectural changes <Cite id="cosmos-policy-2026" /> | 98.5% on LIBERO, 67.1% on RoboCasa; 82.2% on perturbed LIBERO-Plus <Cite id="wam-robustness-2026" /> |
@@ -140,6 +142,8 @@ These results are self-reported and mostly in simulation.
 | DreamCan (2026) | Plans with a few generated subgoal images <Cite id="dreamcan-2026" /> | 91.2% on LIBERO-Long, against 82.4% for evenly spaced subgoals and 92.4% for π0.5 |
 | GR00T 2 (November 2026) | NVIDIA's open WAM, built on Cosmos-Predict2.5 <Cite id="nvidia-corl-gr00t-2-2026" /> | 95% on 50 new tasks from five demonstrations each, tasks chosen partly because five sufficed <Cite id="gr00t-2-2026" /> |
 | Praxis-1 (2026) | Runway's 27-billion-parameter WAM <Cite id="runway-praxis-1-2026" /> | Open weights, Apache 2.0 license <Cite id="runway-praxis-1-open-2026" /> |
+
+</RowComparison>
 
 <span id="1x-and-odyssey-the-commercial-edges" />
 ## 1X still fails dexterous tasks, while Odyssey streams worlds live
@@ -172,6 +176,8 @@ Training latents to be easy to predict led to up to five times cheaper inference
 
 A simulator that orders policies as real trials do picks the best one before any robot runs. Pearson r = 1 is a perfect match.
 
+<RowComparison>
+
 | Simulator | Checked against | Agreement with reality |
 | --- | --- | --- |
 | RoboWorld (2026), scored by GPT-4o | 8 RoboArena policies, 4,186 rollouts | Pearson r = 0.989 <Cite id="roboworld-2026" /> |
@@ -179,6 +185,8 @@ A simulator that orders policies as real trials do picks the best one before any
 | DeepMind's Veo-based simulator (2025) | Over 1,600 real evaluations | Predicted relative policy performance <Cite id="veo-world-simulator-2025" /> |
 | Ctrl-World, tested by PolaRiS (2025) | Diverse scenes | Hallucinated in object interaction; mis-ranked policies at rank violation 0.22 <Cite id="polaris-2025" /> |
 | PhysCanvas (October 2026), vision and touch | Four real tasks | Correlation from 0.602 to 0.885 after reward-model post-training <Cite id="physcanvas-2026" /> |
+
+</RowComparison>
 
 RoboWorld's correlation is limited to eight data points <Cite id="roboworld-2026" />. Runway's study focuses on ranking, rather than absolute success prediction <Cite id="runway-gwm-robotics-eval-2026" />.
 

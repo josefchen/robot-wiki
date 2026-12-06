@@ -6,7 +6,7 @@ slug: model-based-robot-learning
 order: 6
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
   - shiftwm-bench-2026
   - leworldmodel-2026
@@ -128,6 +128,8 @@ A value-equivalent model can preserve the value of competing actions even if its
 
 A planner rolls sampled action sequences through the model, executes the best first action and replans. New goals need no retraining, at the price of many predictions per real step ([reward design and MPC](/rl-sim2real/reward-design-mpc/)). A policy can instead practice in imagination or learn from gradients through the model.
 
+<RowComparison>
+
 | Route | Example | Result |
 | --- | --- | --- |
 | Plan | Visual foresight, 2016 | A real robot pushed objects it had never seen <Cite id="deep-visual-foresight-2016" /> |
@@ -138,6 +140,8 @@ A planner rolls sampled action sequences through the model, executes the best fi
 | Imagine | Dreamer 4 | Purely offline, since robot interaction "can be unsafe and slow" <Cite id="dreamer4-2025" /> |
 | Differentiate | Stochastic Value Gradients, 2015 | Real observations limit compounding error <Cite id="stochastic-value-gradients-2015" /> |
 | Differentiate | SuperMimic (Oct 2026) | In 3 GPU-hours beat a tracker trained 7 days on 128 GPUs <Cite id="supermimic-2026" /> |
+
+</RowComparison>
 
 <span id="uncertainty-aware-models" />
 ## Uncertainty estimates keep policies from exploiting model errors
@@ -170,13 +174,17 @@ The mean rose from **47.7% to 72.7%**, but the pushing task lost 11.3 points. On
 
 ## Real robots learn useful models in minutes to hours
 
+<ColumnComparison label="Compare robot training studies by" initial="Real data">
+
 | Robot | Method | Real data | Result |
 | --- | --- | --- | --- |
-| Hand with 24 <Term id="degrees-of-freedom">degrees of freedom</Term> | PDDM | 4 h | Contact-rich manipulation <Cite id="pddm-2019" /> |
-| Quadruped | DayDreamer | 1 h | Stood up and walked <Cite id="daydreamer-2022" /> |
-| Unitree Go1 | SSRL: learned forces on known equations of motion | A few minutes | Walking gaits <Cite id="ssrl-2024" /> |
-| 11.5-ton excavator | Dynamics ensemble and sampling-based MPC | 20 min | Tracked as well as controllers trained on 100 to 150 min; sub-centimeter mean error at speed after 40 min <Cite id="excavator-mbrl-2026" /> |
-| Soft robot | Policy trained on a 6-dimensional model fit to logs | 3 h of training | Replaced an estimated 3 years on hardware <Cite id="soft-robot-assm-rl-2026" /> |
+| Hand with 24 <Term id="degrees-of-freedom">degrees of freedom</Term> <Cite id="pddm-2019" /> | PDDM | 4 h | Contact-rich manipulation |
+| Quadruped <Cite id="daydreamer-2022" /> | DayDreamer | 1 h | Stood up and walked |
+| Unitree Go1 <Cite id="ssrl-2024" /> | SSRL: learned forces on known equations of motion | A few minutes | Walking gaits |
+| 11.5-ton excavator <Cite id="excavator-mbrl-2026" /> | Dynamics ensemble and sampling-based MPC | 20 min | Tracked as well as controllers trained on 100 to 150 min; sub-centimeter mean error at speed after 40 min |
+| Soft robot <Cite id="soft-robot-assm-rl-2026" /> | Policy trained on a 6-dimensional model fit to logs | 3 h of training | Replaced an estimated 3 years on hardware |
+
+</ColumnComparison>
 
 In simulation, one TD-MPC2 model trained on up to 90 insertion tasks reached 56% zero-shot success on unseen objects, against 7% model-free <Cite id="insertion-world-models-2026" />.
 

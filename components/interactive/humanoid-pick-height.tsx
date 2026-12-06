@@ -21,10 +21,8 @@ import { MOTION_STAGE } from '@/lib/motion-tokens';
 /**
  * HumanoidPickHeight: Gemini Robotics 2's whole-body picks on Apollo 2
  * with Inspire hands, by where the object sits. Success falls the lower
- * the robot has to reach: 76.3% from a shelf, 68.4% from a table, 45.7%
- * from the floor, against 89.6% for gripper insertion on a fixed-base
- * Franka Duo. DeepMind's whole-body rates average several tasks per
- * category and are vendor-reported.
+ * the robot has to reach in these tasks. The three bars are means across
+ * categories from the Apollo 2 tests with Inspire hands.
  *
  * The one control picks the object's place. The humanoid line drawing
  * glides between its standing reach and its crouch on the motion curve
@@ -51,7 +49,6 @@ export const PICK_RATES: Record<PlaceId, number> = {
   table: rate('pick from table'),
   floor: rate('pick from floor'),
 };
-export const INSERTION_RATE = rate('precise insertion');
 
 const WIDTH = 340;
 const HEIGHT = 246;
@@ -124,7 +121,7 @@ const TICKS = [0, 50, 100] as const;
 
 function describe(place: PlaceId): string {
   const chosen = PLACES.find((p) => p.id === place)!;
-  return `Gemini Robotics 2 on Apollo 2 with Inspire hands succeeds on ${formatSuccess(PICK_RATES[place])} of whole-body picks ${chosen.words}; picks from a shelf reach ${formatSuccess(PICK_RATES.shelf)}, from a table ${formatSuccess(PICK_RATES.table)} and from the floor ${formatSuccess(PICK_RATES.floor)}, against ${formatSuccess(INSERTION_RATE)} for gripper insertion on the Franka Duo.`;
+  return `Apollo 2 with Inspire hands averaged ${formatSuccess(PICK_RATES[place])} success on picking tasks ${chosen.words}. The category averages were ${formatSuccess(PICK_RATES.shelf)} for the shelf, ${formatSuccess(PICK_RATES.table)} for the table and ${formatSuccess(PICK_RATES.floor)} for the floor.`;
 }
 
 function Furniture() {
@@ -167,23 +164,26 @@ export function HumanoidPickHeight({ className }: { className?: string }) {
   const citationFor = useCitationLookup();
   const source = citationFor('gemini-robotics-2-2026');
   const [place, setPlace] = useState<PlaceId>(DEFAULT_PLACE);
+  const chosen = PLACES.find(p => p.id === place)!;
   const index = useEasedValue(ORDER.indexOf(place));
   const accent = roleColour('highlight');
-  const muted = roleColour('reference');
-  const insertionX = f(sx(INSERTION_RATE));
 
   return (
     <InstrumentFigure
       figureId="humanoid-pick-height"
       className={className}
       kicker="Whole-body picking"
-      heading="Lower picks succeed less often; the floor is worst"
+      heading="How often did Apollo pick from each height?"
       controls={<PresetGroup label="The object sits on" presets={PLACES} value={place} onChange={setPlace} testId="pick-height-place" />}
       stage={
-        <FigureStage footer={<StageStatus>Illustrative drawing; published rates</StageStatus>}>
+        <FigureStage footer={
+          <StageStatus role="status" aria-atomic="true">
+            Apollo 2 averaged {formatSuccess(PICK_RATES[place])} success on picks {chosen.words}.
+          </StageStatus>
+        }>
           <PlotStage
             viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-            aria-label={`A humanoid robot reaching for an object ${PLACES.find((p) => p.id === place)!.words}. Bars show how often its whole-body picks succeed: ${formatSuccess(PICK_RATES.shelf)} from a shelf, ${formatSuccess(PICK_RATES.table)} from a table, ${formatSuccess(PICK_RATES.floor)} from the floor.`}
+            aria-label={`A humanoid robot reaching for an object ${chosen.words}. Bars show how often its whole-body picks succeed: ${formatSuccess(PICK_RATES.shelf)} from a shelf, ${formatSuccess(PICK_RATES.table)} from a table, ${formatSuccess(PICK_RATES.floor)} from the floor.`}
             aria-describedby={descriptionId}
             data-testid="pick-height-stage"
           >
@@ -218,14 +218,8 @@ export function HumanoidPickHeight({ className }: { className?: string }) {
               </text>
             ))}
             <text data-scene-axis="" x={BAR_RIGHT} y={AXIS_Y + 6} dy="1.5em" dominantBaseline="hanging" textAnchor="end" fontSize={CHART_TYPE.axisPx} fill={CHART_STRUCTURE.labelSecondary}>
-              picks that succeeded (%)
+              mean task success (%)
             </text>
-            <g data-series="insertion">
-              <line x1={insertionX} y1={22} x2={insertionX} y2={AXIS_Y} stroke={muted} strokeWidth={CHART_STROKE.reference} strokeDasharray={CHART_STROKE.dash} />
-              <text data-series-label-for="insertion" x={BAR_RIGHT} y={14} textAnchor="end" fontSize={CHART_TYPE.labelPx} fill="var(--role-reference-text)">
-                arm fitting {formatSuccess(INSERTION_RATE)}
-              </text>
-            </g>
             {PLACES.map((p) => {
               const y = BAR_Y[p.id];
               const chosen = p.id === place;
@@ -253,12 +247,12 @@ export function HumanoidPickHeight({ className }: { className?: string }) {
           </PlotStage>
         </FigureStage>
       }
-      caption={`Gemini Robotics 2's whole-body picks succeed ${formatSuccess(PICK_RATES.shelf)} from a shelf, ${formatSuccess(PICK_RATES.table)} from a table and ${formatSuccess(PICK_RATES.floor)} from the floor.`}
+      caption="The poses are illustrative. Each bar averages DeepMind’s picking tasks at that height with Inspire hands."
       method={
         <>
           <div>
-            Each rate averages several vendor-reported tasks on Apollo 2 with Inspire hands. The dashed line is
-            gripper insertion on the Franka Duo, a different task.
+            DeepMind grouped several tasks at each height. To measure the effect of height alone,
+            try the same object and grasp at all three heights.
           </div>
           <ChartDescription
             id={descriptionId}
@@ -267,11 +261,8 @@ export function HumanoidPickHeight({ className }: { className?: string }) {
             summary="Whole-body pick success by where the object sits"
             description={describe(place)}
             rowHeader="object sits on"
-            columns={[{ header: 'picks that succeeded (%)', numeric: true }]}
-            rows={[
-              ...PLACES.map((p) => ({ label: p.label.toLowerCase(), values: [PICK_RATES[p.id].toFixed(1)] })),
-              { label: 'gripper insertion (Franka Duo)', values: [INSERTION_RATE.toFixed(1)] },
-            ]}
+            columns={[{ header: 'mean task success (%)', numeric: true }]}
+            rows={PLACES.map(p => ({ label: p.label.toLowerCase(), values: [PICK_RATES[p.id].toFixed(1)] }))}
           />
         </>
       }

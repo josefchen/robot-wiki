@@ -799,6 +799,16 @@ export const DEVELOPMENTS: readonly Development[] = [
     reading: { href: '/data-hardware/industrial-deployment/#how-many-machines-ran-this-shift', label: 'Count the machines active on a shift' },
   },
   {
+    id: 'dexscale-cross-engine',
+    date: '2026-12-03', area: 'models',
+    what: 'Sam Mady introduced DexScale, which lets researchers change how a robot trains during a simulation run.',
+    means: 'One simulated hand kept an object at its target for 47% of steps in PhysX and 5% after switching to Newton',
+    doesNotMean: 'The authors measured time at the target in two simulators. The paper leaves physical transfer open',
+    sourceUrl: 'https://x.com/sam_s_mady/status/2128610955986616781', sourceTitle: 'Sam Mady, DexScale announcement (3 Dec 2026)',
+    sourceType: 'primary', wording: 'persistent, live editable process',
+    reading: { href: '/rl-sim2real/parallel-sim-rl/#does-a-policy-trained-in-one-simulator-work-in-another', label: 'Compare the two physics engines' },
+  },
+  {
     id: 'guided-vtla-chip-grasps',
     date: '2026-12-03', area: 'models',
     what: 'GuidedVTLA used fingertip readings to choose and adjust movements during physical ALOHA trials.',

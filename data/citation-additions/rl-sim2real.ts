@@ -7,6 +7,20 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'dexscale-liu-2025', title: 'DexScale: Automating Data Scaling for Sim2Real Generalizable Robot Control',
+    authors: ['Guiliang Liu', 'Yueci Deng', 'Runyi Zhao', 'Huayi Zhou', 'Jian Chen', 'Jietao Chen', 'Ruiyan Xu', 'Yunxin Tai', 'Kui Jia'],
+    year: 2025, venue: 'Proceedings of the 42nd International Conference on Machine Learning', url: 'https://proceedings.mlr.press/v267/liu25k.html', type: 'paper',
+  },
+  {
+    id: 'embodichain-carton-2026', title: 'Real2Sim carton resource v1', authors: ['DexForce'],
+    year: 2026, venue: 'EmbodiChain data resources', url: 'https://huggingface.co/datasets/DexForceAI/embodichain_data/blob/1dc67f7017587ac2a97dd7330ca1068d7fc4f966/demo/real2sim_carton/README.md', type: 'docs',
+  },
+  {
+    id: 'dexscale-mady-2026', title: 'DexScale: A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale',
+    authors: ['Sam Mady', 'Mohak Bhardwaj', 'Asif Rana', 'Nicholas Blauch', 'Jessica Yin', 'Jayjun Lee', 'Patrick Yin', 'Karl Van Wyk', 'Ankur Handa', 'Nathan Ratliff'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.04162', url: 'https://arxiv.org/abs/2612.04162', type: 'paper',
+  },
+  {
     id: 'moonlake-bottle-sorting', title: 'Bottle Sorting at a Recycling Plant',
     authors: ['The Moonlake Team'], year: 'n.d.', accessedOn: '2026-12-06', venue: 'Moonlake case study',
     url: 'https://www.moonlakeai.com/case-studies/bottle-sorting', type: 'blog',

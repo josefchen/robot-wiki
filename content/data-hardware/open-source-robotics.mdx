@@ -7,6 +7,9 @@ order: 11
 status: published
 lastReviewed: "2026-12-06"
 citations:
+  - dexscale-liu-2025
+  - dexscale-mady-2026
+  - embodichain-carton-2026
   - robotzero-2026
   - fast-rua-release-2026
   - open-h-embodiment-2026
@@ -239,6 +242,12 @@ Navigation papers also use the name **ORCA** for *Optimal Reciprocal Collision A
 ### Bring hardware into simulation
 
 MuJoCo provides the physics engine. Its Menagerie supplies robot models with individual asset licences. Gazebo supplies a simulator and Isaac Lab supplies robot-learning environments. A real-to-sim project such as RoboSimStudio starts from observations of a scene. To test the resulting twin, withhold a hardware measurement and check its prediction <Cite id="mujoco-2012" /> <Cite id="isaac-lab-2025" />. [MuJoCo](https://github.com/google-deepmind/mujoco) · [Menagerie](https://github.com/google-deepmind/mujoco_menagerie) · [Gazebo](https://gazebosim.org/) · [Isaac Lab](https://github.com/isaac-sim/IsaacLab) · [RoboSimStudio](https://github.com/robosimstudio/robosimstudio)
+
+### Which DexScale project has the carton example?
+
+Liu and colleagues’ 2025 DexScale project links to DexForce’s Apache-2.0 **EmbodiChain**. Its carton example includes code to turn a recorded robot motion into simulated variations. The recording and synthetic files have separate licences <Cite id="dexscale-liu-2025" /> <Cite id="embodichain-carton-2026" />. [Project and code link](https://edem-ai.github.io/dexscale.github.io/) · [Example and licence](https://github.com/DexForce/EmbodiChain/tree/510941bb06b737445c572d8c66c43e03acd6da64/examples/expansion/trajectory/real2sim_carton) · [Count the recorded and simulated attempts](/rl-sim2real/sim2real-transfer/#how-many-physical-carton-demonstrations-are-in-the-archive)
+
+Mady and colleagues use **DexScale** for a different project introduced in December 2026. It lets researchers change an ongoing training job. On 6 December its public repository contained the project site, manuscript and media. A downloadable training implementation remained unverified <Cite id="dexscale-mady-2026" />. [Published files](https://github.com/dex-scale-framework/dex-scale-framework.github.io/tree/a68440a073f71a4754f24a3027bcd12ae3a7bac9) · [Two-engine training results](/rl-sim2real/parallel-sim-rl/#does-a-policy-trained-in-one-simulator-work-in-another)
 
 Genesis World and Newton publish physics engines. If the robot needs to move an object by contact, measure how far it actually slides under the same push before trusting either simulation <Cite id="genesis-world-2026" /> <Cite id="newton-v1-8-0-2026" />. [Genesis World](https://github.com/Genesis-Embodied-AI/genesis-world) · [Newton](https://github.com/newton-physics/newton)
 

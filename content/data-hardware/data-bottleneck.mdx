@@ -5,7 +5,7 @@ domain: data-hardware
 slug: data-bottleneck
 order: 1
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
   - gpt3-2020
   - llama-3-2024
@@ -201,26 +201,31 @@ Simulation compresses months to hours, but it brings the <Term id="sim-to-real-g
 
 Generative models can also amplify small amounts of real data, as GenAug did for tabletop manipulation scenes <Cite id="genaug-2023" />. The 2026 methods:
 
+<ColumnComparison label="Compare training approaches by" initial="Reported result">
+
 | Method | Starts from | Reported result |
 | --- | --- | --- |
-| GRAIL (NVIDIA, UCLA) | 3D assets and video models | Trained only on its sequences: 84% pick-up and 90% stairs on a Unitree G1 <Cite id="grail-2026" /> |
-| HumanoidMimicGen (NVIDIA, UT Austin) | A few demonstrations, moved to new object poses | Four real tasks: 0.51 to 0.71 success <Cite id="humanoidmimicgen-2026" /> |
-| PRISM (Amazon FAR, Berkeley, CMU) | A few real videos, expanded into hundreds | Real humanoid, no real-world fine-tuning <Cite id="prism-humanoid-2026" /> |
-| DexAgent (Stanford, Columbia) | One human video | 3.5 times the baselines' success on eleven real tasks <Cite id="dexagent-2026" /> |
-| MobileVISTA (Stanford, TRI) | Demonstrations at one base pose | Base moved up to 15 cm: 13 of 25 against at most 2; at the original pose 18 of 25 against 24 and 25 <Cite id="mobilevista-2026" /> |
-| Dexterity from Supervised Play (Amazon FAR, Maryland) | 15 minutes of human play on a 22-joint hand | Cube turning: 91.4% in simulation, where PPO needed 490 times the data for 86.7%; 90.0% on the real hand <Cite id="dsp-2026" /> |
+| GRAIL (NVIDIA, UCLA) <Cite id="grail-2026" /> | 3D assets and video models | Trained only on its sequences: 84% pick-up and 90% stairs on a Unitree G1 |
+| HumanoidMimicGen (NVIDIA, UT Austin) <Cite id="humanoidmimicgen-2026" /> | A few demonstrations, moved to new object poses | Four real tasks: 0.51 to 0.71 success |
+| PRISM (Amazon FAR, Berkeley, CMU) <Cite id="prism-humanoid-2026" /> | A few real videos, expanded into hundreds | Real humanoid, no real-world fine-tuning |
+| DexAgent (Stanford, Columbia) <Cite id="dexagent-2026" /> | One human video | 3.5 times the baselines' success on eleven real tasks |
+| MobileVISTA (Stanford, TRI) <Cite id="mobilevista-2026" /> | Demonstrations at one base pose | Base moved up to 15 cm: 13 of 25 against at most 2; at the original pose 18 of 25 against 24 and 25 |
+| Dexterity from Supervised Play (Amazon FAR, Maryland) <Cite id="dsp-2026" /> | 15 minutes of human play on a 22-joint hand | Cube turning: 91.4% in simulation, where PPO needed 490 times the data for 86.7%; 90.0% on the real hand |
+
+</ColumnComparison>
 
 ## Real data stays necessary
 
 Physical Intelligence's Sergey Levine argues that real data is indispensable if robots are to generalize as broadly as language models <Cite id="levine-sporks-2025" />. A policy trained by copying suffers from <Term id="covariate-shift">covariate shift</Term> once deployed on its own: small mistakes lead it to states not seen in its training data ([behavior cloning foundations](/manipulation/bc-foundations)). Goldberg instead envisions "agentic robotics", where AI agents write and test robot programs in simulation <Cite id="goldberg-agentic-robotics-2026" />.
 
-Three 2026 papers trained real-robot policies for narrow tasks without real-robot demonstrations. Simulation won against as many as 100 real demonstrations per task. In the kitchen scenario of SimVLA, 200 real demonstrations won:
+Three studies trained policies without physical robot demonstrations, then tested them on hardware. SimVLA shows how the choice of test environment can change which training method wins.
 
-| No real-robot demonstrations | Real test | Real-robot demonstrations |
-| --- | --- | --- |
-| Zero-HLM: 66.7% from 800 simulated a task; 69% in shifted setups it also simulated | GR00T N1.7 fine-tuned for a Unitree G1, three tasks in a room reconstructed from phone photos | 46.7% from 100 a task; 23% shifted <Cite id="zero-hlm-2026" /> |
-| SimVLA: 38 of 100 in the baselines' kitchen; 35 of 80 in an unseen pantry and home | Five tasks, wheeled two-arm robot | π0.5 on 50 a task: 33 and 0; on 200: 58 and 3 <Cite id="simvla-2026" /> |
-| Apple HALO: 91% of 360 trials | Six whole-body skills, Unitree G1, six unscanned homes | No baseline <Cite id="apple-halo-2026" /> |
+| Physical test | What happened |
+| --- | --- |
+| Zero-HLM, three Unitree G1 tasks in a room reconstructed from phone photos | With 800 simulated demonstrations per task, full-task success reached 66.7% in the original room setup. Training with 100 physical demonstrations per task gave 46.7%. In the shifted setups, the counts were 69 of 100 and 23 of 100 respectively <Cite id="zero-hlm-2026" />. |
+| SimVLA, five tasks in the mock kitchen | SimVLA finished 38 of 100 trials. A π0.5 policy trained on 50 physical demonstrations per task finished 33 of 100. With 200 demonstrations per task, π0.5 finished 58 of 100 <Cite id="simvla-2026" />. |
+| SimVLA, tasks in a new pantry and home | Across these two sites, SimVLA finished 35 of 80 trials. The same two π0.5 baselines finished 0 of 80 and 3 of 80. [Trial counts for each task](https://arxiv.org/html/2610.11248v1#A8.T17) |
+| Apple HALO, six skills on a Unitree G1 | The team reported 91% success over 360 physical trials in six unscanned homes. It did not report a policy trained on physical demonstrations for comparison <Cite id="apple-halo-2026" />. |
 
 ## Count data claims in hours
 

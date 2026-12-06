@@ -16,8 +16,8 @@
     "minutes": 9
   },
   "manipulation/pi-line": {
-    "words": 1471,
-    "minutes": 7
+    "words": 1520,
+    "minutes": 8
   },
   "manipulation/generalist-policies": {
     "words": 1826,
@@ -32,11 +32,11 @@
     "minutes": 12
   },
   "manipulation/rl-finetuning": {
-    "words": 3066,
+    "words": 3081,
     "minutes": 15
   },
   "manipulation/realtime-execution": {
-    "words": 1854,
+    "words": 1886,
     "minutes": 9
   },
   "manipulation/cross-embodiment": {
@@ -68,7 +68,7 @@
     "minutes": 5
   },
   "rl-sim2real/rl-for-robotics": {
-    "words": 1481,
+    "words": 1499,
     "minutes": 7
   },
   "rl-sim2real/why-rl-locomotion": {
@@ -76,19 +76,19 @@
     "minutes": 6
   },
   "rl-sim2real/parallel-sim-rl": {
-    "words": 1221,
-    "minutes": 6
+    "words": 1363,
+    "minutes": 7
   },
   "rl-sim2real/sim2real-transfer": {
-    "words": 2795,
-    "minutes": 14
+    "words": 3040,
+    "minutes": 15
   },
   "rl-sim2real/legged-locomotion": {
     "words": 2280,
     "minutes": 11
   },
   "rl-sim2real/humanoid-wbc": {
-    "words": 1952,
+    "words": 1932,
     "minutes": 10
   },
   "rl-sim2real/motion-retargeting": {
@@ -96,7 +96,7 @@
     "minutes": 7
   },
   "rl-sim2real/reward-design-mpc": {
-    "words": 1932,
+    "words": 1959,
     "minutes": 10
   },
   "rl-sim2real/offline-rl": {
@@ -112,7 +112,7 @@
     "minutes": 10
   },
   "world-models/taxonomy": {
-    "words": 1758,
+    "words": 1773,
     "minutes": 9
   },
   "world-models/latent-dynamics": {
@@ -132,7 +132,7 @@
     "minutes": 7
   },
   "world-models/model-based-robot-learning": {
-    "words": 1665,
+    "words": 1676,
     "minutes": 8
   },
   "world-models/evaluation": {
@@ -144,7 +144,7 @@
     "minutes": 11
   },
   "data-hardware/data-bottleneck": {
-    "words": 2349,
+    "words": 2419,
     "minutes": 12
   },
   "data-hardware/datasets": {
@@ -172,8 +172,8 @@
     "minutes": 6
   },
   "data-hardware/data-market": {
-    "words": 3492,
-    "minutes": 17
+    "words": 3501,
+    "minutes": 18
   },
   "data-hardware/research-arms-compared": {
     "words": 1093,
@@ -184,7 +184,7 @@
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
-    "words": 3540,
+    "words": 3647,
     "minutes": 18
   },
   "data-hardware/robojev-success-detection": {
@@ -192,31 +192,31 @@
     "minutes": 6
   },
   "classical/kinematics": {
-    "words": 1648,
-    "minutes": 8
+    "words": 1701,
+    "minutes": 9
   },
   "classical/motion-planning": {
     "words": 1851,
     "minutes": 9
   },
   "classical/control": {
-    "words": 2013,
+    "words": 2027,
     "minutes": 10
   },
   "classical/state-estimation": {
-    "words": 2492,
-    "minutes": 12
+    "words": 2503,
+    "minutes": 13
   },
   "classical/grasp-planning": {
     "words": 2023,
     "minutes": 10
   },
   "classical/perception": {
-    "words": 2105,
+    "words": 2115,
     "minutes": 11
   },
   "classical/scene-representation": {
-    "words": 1987,
+    "words": 2000,
     "minutes": 10
   },
   "classical/calibration": {

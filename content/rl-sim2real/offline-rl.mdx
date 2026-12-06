@@ -101,12 +101,16 @@ The log holds transition tuples of the current observation, the taken action, th
 <span id="audit-the-dataset-before-choosing-a-method" />
 ## Four properties make a log usable
 
+<RowComparison>
+
 | Property | What it means | Evidence |
 | --- | --- | --- |
 | Behavior coverage | Who produced each episode | D4RL builds benchmarks from such mixtures <Cite id="d4rl-2020" /> |
 | Outcome coverage | Rewards separate success, progress and failure | COG chained four skills on a completion-only reward <Cite id="cog-2020" /> |
 | Clean transitions | Correct timestamps, episode ends and units | Mishandled time limits invalidate replay <Cite id="time-limits-2017" /> |
 | Overlap with deployment | Same cameras and control rate | PTR learned new WidowX tasks from 10 demonstrations <Cite id="ptr-2022" /> |
+
+</RowComparison>
 
 Learned reward models now supply outcomes. Robometer is trained on over a million trajectories, including failures, to provide dense rewards on mixed-quality data <Cite id="robometer-2026" />. In RoboReward, reward accuracy correlates (0.83) with downstream RL performance <Cite id="roboreward-2026" />.
 
@@ -115,6 +119,8 @@ Also: verified bridges between recorded motions <Cite id="needlework-2026" />; s
 ## Every method avoids trusting unsupported values
 
 While there are many ways to circumvent unsupported values, how a policy is extracted often matters more <Cite id="park-bottleneck-2024" />.
+
+<RowComparison>
 
 | Approach | Example | Idea and result |
 | --- | --- | --- |
@@ -125,6 +131,8 @@ While there are many ways to circumvent unsupported values, how a policy is extr
 | Pull toward the data | TD3+BC (2021) | Adds an imitation term to ordinary RL and matches more complex methods <Cite id="td3-bc-2021" /> |
 | One-step actor | Flow Q-Learning (2025) | Trains a fast one-step policy beside an expressive one <Cite id="flow-q-learning-2025" /> |
 | Scale the value function | QT-Opt (2018), Q-Transformer (2023) | QT-Opt reached 96% grasp success on unseen objects from over 580,000 real attempts <Cite id="qt-opt-2018" />; Q-Transformer predicts values one action dimension at a time <Cite id="q-transformer-2023" /> |
+
+</RowComparison>
 
 Despite having 1,000 times the data that's typical in offline RL, performance of many offline RL algorithms plateaus at levels far from optimal, and long-horizon tasks are the barrier <Cite id="horizon-reduction-2025" />.
 

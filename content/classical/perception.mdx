@@ -5,7 +5,7 @@ domain: classical
 slug: perception
 order: 6
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
   - molmo3-report-2026
   - so101-illuminance-2026
@@ -117,11 +117,15 @@ Small rotation errors become large misses: an error $\theta$ shifts a point at d
 
 Stereo triangulates features matched between two images, so a blank wall defeats it; RealSense adds a projector that paints texture onto the scene <Cite id="keselman-2017-realsense" />. Time-of-flight cameras time modulated infrared light at each pixel and fail where light arrives by several paths, as in a corner <Cite id="azure-kinect-depth-docs-2026" />.
 
+<ColumnComparison label="Compare depth sensors by" initial="Listed specification">
+
 | Sensor | Principle | Listed specification | Notes |
 | --- | --- | --- | --- |
 | RealSense D415, D43x | Active stereo | ±2% depth accuracy to 2 m, on a texture-less white target <Cite id="realsense-d400-datasheet-2026" /> | Error grows with the square of distance <Cite id="realsense-tuning-2026" /> |
 | Photoneo PhoXi L | Structured light | 0.200 mm calibration accuracy, 870 to 2150 mm range, 250 to 2750 ms per scan <Cite id="photoneo-phoxi-l-2026" /> | No target condition given for the accuracy figure |
 | Azure Kinect DK | Time of flight | Five documented causes of invalid (zero) depth <Cite id="azure-kinect-depth-docs-2026" /> | Production ended August 2023, SDK support August 2024 <Cite id="azure-kinect-sdk-retirement-2024" /> |
+
+</ColumnComparison>
 
 Neither the RealSense nor the PhoXi documents state accuracy on transparent or shiny surfaces <Cite id="realsense-d400-datasheet-2026" /> <Cite id="photoneo-phoxi-l-2026" />. Those are where depth breaks:
 

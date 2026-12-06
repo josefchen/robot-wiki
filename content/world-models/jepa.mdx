@@ -123,6 +123,8 @@ Give a feature predictor and a [video predictor](/world-models/generative-video/
 
 LeCun's group found that next-step prediction trained with anti-collapse regularization can minimize its loss function while ignoring a system's controllable unstable modes, precluding stabilization <Cite id="jepa-unstable-modes-2026" />.
 
+<RowComparison>
+
 | Work | Change | Result |
 | --- | --- | --- |
 | AD-E2E-JEPA (September 2026) | Driving planner | 100 times faster at equal planning performance; 256 trajectories over 8 frames in 0.8 s <Cite id="ad-e2e-jepa-2026" /> |
@@ -131,6 +133,8 @@ LeCun's group found that next-step prediction trained with anti-collapse regular
 | Strohm and colleagues (October 2026) | Inverse-dynamics loss makes latents action-sensitive | SLIM multi-object pushing, goal frames: four-tier mean success 0.003 to 0.35, hard tier 0.003 to 0.16, for a PushT-solving LeWorldModel <Cite id="jepa-plannable-2026" /> |
 | Σ-LeWM (November 2026) | Action-reconstruction and backward-prediction losses | Plans faster than LeWorldModel <Cite id="sigma-lewm-2026" /> |
 | LeHami | Preserves volume in the model’s representation of position and speed | When the simulated pendulum had to reach both the target position and speed, LeHami succeeded 30.4% of the time. The best LeWorldModel reached 63.6% <Cite id="lehami-2026" />. [Planning results, table 6](https://arxiv.org/html/2610.15267v2#A4.T6) |
+
+</RowComparison>
 
 <span id="the-institutional-bet-ami-labs" />
 ## LeCun's AMI Labs raised over a billion dollars for world models

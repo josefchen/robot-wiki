@@ -5,7 +5,7 @@ domain: rl-sim2real
 slug: humanoid-wbc
 order: 6
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
   - phc-2023
   - h2o-2024
@@ -146,11 +146,14 @@ Google DeepMind says the same Gemini Robotics 2 checkpoint (30 July 2026) contro
 <ExplainerFigure id="humanoid" />
 
 <span id="the-gemini-robotics-2-numbers-as-published" />
-## Whole-body skills still trail gripper skills
+<span id="whole-body-skills-still-trail-gripper-skills" />
+## What did each robot have to do?
 
-When tasked with picking an object from a shelf, table or floor, Apollo 2 managed average success rates of 76.3%, 68.4% and 45.7% respectively when equipped with Inspire hands, versus 89.6% with Franka grippers performing a precise insertion task. Success rates on single tasks with the SharpaWave hand ranged from 92% (unscrewing a light bulb) to 32% (using a dustpan). DeepMind says multi-finger manipulation "remains challenging" <Cite id="gemini-robotics-2-2026" />.
+DeepMind gave the same Gemini Robotics 2 checkpoint three hardware configurations. On Apollo 2 with Inspire hands, the shelf, table and floor results each average several picking tasks. The 89.6% insertion result came from a stationary Franka Duo with Robotiq grippers. A direct comparison of the two robots would require a task both performed under the same conditions <Cite id="gemini-robotics-2-2026" />.
 
 <HumanoidPickHeight className="my-6" />
+
+With SharpaWave hands on Apollo 2, DeepMind reported individual tasks. The robot succeeded on 92% of attempts to unscrew a light bulb and 36% of attempts to screw one in <Cite id="gemini-robotics-2-2026" />.
 
 <Gr2ResultsTable className="my-6" />
 

@@ -205,7 +205,7 @@ const words = text => text.toLocaleLowerCase('en').match(/[\p{L}\p{N}]+(?:[.’'
 // Keep this inventory separate from source paragraphs so a rendered MDX table does not count as a second author.
 const tableLocations = new Map();
 const tableRowsBySource = new Map();
-const renderedTables = { status: 'export unavailable', tables: 0, rows: 0, cells: 0, routes: [], longSentences: [], repeatedCells: [], overlapByTablePair: [] };
+const renderedTables = { status: 'export unavailable', tables: 0, rows: 0, cells: 0, routes: [], emptyFindings: [], longSentences: [], repeatedCells: [], overlapByTablePair: [] };
 function reviewTables(doc, route) {
   const tables = [...doc.querySelectorAll('main table')];
   if (!tables.length) return;
@@ -235,10 +235,14 @@ function reviewTables(doc, route) {
             el.append('\u001e');
           });
           const at = { route, table: name, index: index + 1, row: rowIndex + 1, column: headers?.[colIndex]?.textContent.trim() || colIndex + 1 };
-          if (sourceIds.size && !/^sources?$/i.test(at.column)) {
-            const claim = copy.textContent.replace(/[\s\u001e]+/g, ' ').trim();
-            if (claim) claimCells.push(claim);
+          const claim = copy.textContent.replace(/[\s\u001e]+/g, ' ').trim();
+          // A company may have no optional note. A note with a citation still needs readable text.
+          const findingColumn = /^(?:reported )?(?:results?|findings?)$/i.test(at.column);
+          const citedNote = /^notes?$/i.test(at.column) && cell.querySelector('[data-cite-id]');
+          if (!claim && (findingColumn || citedNote)) {
+            renderedTables.emptyFindings.push(at);
           }
+          if (claim && sourceIds.size && !/^sources?$/i.test(at.column)) claimCells.push(claim);
           for (const part of copy.textContent.split('\u001e')) {
             const text = part.replace(/\s+/g, ' ').trim();
             const tokens = words(text);
@@ -553,6 +557,7 @@ if (values['out-dir']) {
   if (renderedTables.status === 'checked') {
     console.log('Exported tables:', renderedTables.tables, 'tables,', renderedTables.cells, 'body cells,',
       renderedTables.longSentences.length, 'long sentences,', renderedTables.repeatedCells.length, 'repeated passages across tables');
+    for (const cell of renderedTables.emptyFindings) console.log('Missing table finding:', cell.route, cell.table, 'row', cell.row, cell.column);
     for (const pair of renderedTables.overlapByTablePair.slice(0, 3)) {
       console.log('Table pair with', pair.passages, 'shared passages:', pair.tables.map(t => t.route + ' table ' + t.index).join(' and '));
     }
@@ -590,7 +595,7 @@ if (values['out-dir']) {
 } else {
   process.stdout.write(output);
 }
-if (renderedFigures.registry?.differences.length) process.exitCode = 1;
+if (renderedFigures.registry?.differences.length || renderedTables.emptyFindings.length) process.exitCode = 1;
 if (report.proseLint.status !== 'passed' || report.liveChecks.some(result => result.status !== 'matched')) process.exitCode = 1;
 const papers = report.sourceUpdates?.papers;
 if (papers && (papers.status !== 'checked' || papers.abstractReview?.status !== 'checked' || papers.entries.some(e => e.citedOn.length && e.currentStatus === 'withdrawn'))) process.exitCode = 1;

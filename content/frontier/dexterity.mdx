@@ -125,10 +125,14 @@ Each count is a physical test of the Ego2Real policy. Success required reaching 
 
 GuidedVTLA uses recent fingertip readings in two places. A slower policy selects a movement for the current stage. During that movement, a faster policy adjusts the plan as contact changes. The researchers tested the system on a physical two-arm ALOHA robot, with 20 attempts per task <Cite id="guided-vtla-2026" />.
 
+<RowComparison>
+
 | ALOHA policy | Intact chip grasp | Finished the second chip | Finished the third fruit |
 | --- | ---: | ---: | ---: |
 | π0.5 using vision | 15 of 20 | 14 of 20 | 8 of 20 |
 | GuidedVTLA using vision and touch | 18 of 20 | 17 of 20 | 12 of 20 |
+
+</RowComparison>
 
 Each policy lost one more attempt between the intact grasp and the second chip. GuidedVTLA’s three extra completions were already visible at the first grasp. These totals do not tell us which correction saved a particular grasp. The two policies also differ in architecture. [Physical stage counts for both tasks](https://arxiv.org/html/2612.05631v1#S3.T1) · [Released code and simulation checkpoints](/data-hardware/open-source-robotics/#which-guidedvtla-tasks-have-downloadable-policies)
 
@@ -218,12 +222,16 @@ Most progress happens one task at a time. Sanctuary's 21-degree-of-freedom hydra
 
 Research systems push precision and breadth:
 
+<RowComparison>
+
 | System | Task | Result |
 | --- | --- | --- |
 | FINGR (2026) | Rubik's Cube layer turns, one real hand | 99.0% of 300 turns, against 79.7% for its base policy <Cite id="fingr-2026" /> |
 | CHORD (2026) | Two-handed tasks matched by object forces | 82.12% on 1,831 simulated tasks, then real <Cite id="chord-2026" /> |
 | EigenDEXplore (2026) | Human hand patterns guide exploration | Beat joint-space and learned baselines across hands <Cite id="eigendexplore-2026" /> |
 | Blind Baoding (2026) | Shadow Hand Lite, joint angles and binary touch | 225 consecutive half-turns; mean 34.75 turns, 5 without touch <Cite id="blind-baoding-2026" /> |
+
+</RowComparison>
 
 <Image id="fingr-cube-layer-turn-2026" />
 

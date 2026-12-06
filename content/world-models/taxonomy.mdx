@@ -138,14 +138,18 @@ A world-action model (WAM) fine-tunes a pretrained video model to predict robot 
 
 Structured world models predict objects, 3D points or facts such as "the cup is on the table".
 
+<RowComparison>
+
 | Model | Predicts | Result |
 | --- | --- | --- |
 | Interaction Networks, 2016 | Object graphs | Orbits and collisions <Cite id="interaction-networks-2016" /> |
-| OccWorld | Occupied space around a car | <Cite id="occworld-2023" /> |
+| OccWorld | Occupied space around a car | On recorded nuScenes drives, it predicted the car’s path and the surrounding 3D occupancy together. <Cite id="occworld-2023" /> |
 | PointWorld | 3D point motion | 0.1 s per step, fast enough to steer a real arm without demonstrations <Cite id="pointworld-2026" /> |
 | GPWM (Nov 2026) | Particles | 31% lower error than the best prior learned model in six domains <Cite id="gpwm-2026" /> |
 | Learned symbolic operators | Facts | "A lossy abstraction of the transition model" <Cite id="symbolic-operators-2021" /> |
 | VisualPredicator | Facts it invents | Generalizes better to unfamiliar tasks <Cite id="visualpredicator-2024" /> |
+
+</RowComparison>
 
 <span id="what-each-paradigm-is-actually-for" />
 <span id="video-models-serve-evaluation-and-data-latent-models-plan-without-images" />
