@@ -54,7 +54,7 @@ seeAlso:
 ---
 import { MotInsulation } from '@/components/interactive/mot-insulation';
 
-<Term id="knowledge-insulation">Knowledge insulation</Term> trains a robot’s vision-language backbone to predict discrete action tokens. A separate <Term id="flow-matching">flow-matching</Term> expert learns continuous actions, and its training gradients stop at the backbone. In a [drawer task in a new scene (Figure 4b)](https://arxiv.org/html/2505.23705v1#S6.F4.sf2), the insulated model picked the requested object more often than the authors’ joint-training baseline, which let those gradients through <Cite id="knowledge-insulation-paper-2025" />.
+<Term id="knowledge-insulation">Knowledge insulation</Term> trains a robot’s vision-language backbone to predict discrete action tokens. A separate <Term id="flow-matching">flow-matching</Term> expert learns continuous actions, and its training gradients stop at the backbone. In a [drawer task in a new scene (Figure 4b)](https://arxiv.org/html/2505.23705v1#S6.F4.sf2), the insulated model followed object instructions more often than the authors’ joint-training baseline, which let those gradients through <Cite id="knowledge-insulation-paper-2025" />.
 
 <Image id="pi0-fast-table-bussing-2025" />
 
