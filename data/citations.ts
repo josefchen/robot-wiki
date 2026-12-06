@@ -23845,6 +23845,8 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['Skild AI Team', 'Skild AI Team'],
   ['Skild Team', 'Skild Team'],
   ['Serve Robotics', 'Serve Robotics'],
+  ['Human Archive', 'Human Archive'],
+  ['Humyn Labs', 'Humyn Labs'],
   ['Kinetic Blocks', 'Kinetic Blocks'],
   ['The Moonlake Team', 'Moonlake'],
   ['Southern Finance', 'Southern Finance'],

@@ -7,6 +7,16 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'humyn-collection-finance-2026', title: 'Humyn Labs Raises $47M Series A to Scale Physical AI',
+    authors: ['Humyn Labs'], year: 2026, venue: 'Humyn Labs, 18 November',
+    url: 'https://humynlabs.ai/blog/humyn-labs-raises-47m-series-a-to-scale-physical-ai', type: 'press',
+  },
+  {
+    id: 'humyn-founder-interview-2026', title: 'India’s Humyn Labs raises $47M to feed US robotics companies the data they need',
+    authors: ['Jagmeet Singh'], year: 2026, venue: 'TechCrunch, 18 November',
+    url: 'https://techcrunch.com/2026/11/18/accel-backs-indias-humyn-labs-to-supply-training-data-needed-by-u-s-robotics-ai-developers/', type: 'press',
+  },
+  {
     id: 'kgen-human-data-december-2026', title: '1 Million Hours Later, Robots Still Need People',
     authors: ['KGeN'], year: 2026, venue: 'X, 4 December',
     url: 'https://x.com/KGeN_IO/status/2128807547243037083', type: 'blog',
