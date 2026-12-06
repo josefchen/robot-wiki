@@ -6,6 +6,14 @@ const file = '/images/open-x-embodiment-overview-2023.jpg';
 test('Back returns to the paper link even when it opened before the application loaded', async ({ page }) => {
   const guide = '/manipulation/pi-line/';
   const scripts = '**/_next/static/**/*.js';
+  // Some browsers put keyboard focus back on the photo link while restoring
+  // the viewport near the start of a long article.
+  await page.addInitScript(() => {
+    const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    if (navigation?.type === 'back_forward') {
+      window.addEventListener('pageshow', () => window.scrollTo({ top: 0, behavior: 'instant' }), { once: true });
+    }
+  });
   await page.route(scripts, route => route.abort());
   await page.goto(guide, { waitUntil: 'domcontentloaded' });
   const figure = page.locator('[data-image-id="pi0-fast-laundry-folding-2025"]');
@@ -15,6 +23,7 @@ test('Back returns to the paper link even when it opened before the application 
   await page.unroute(scripts);
   await page.goBack();
   await expect(link).toBeFocused();
+  await expect(link).toBeInViewport();
   await page.keyboard.press('Tab');
   await expect(figure.locator('[data-image-credit] a').first()).toBeFocused();
 });

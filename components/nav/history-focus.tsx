@@ -50,8 +50,8 @@ import { useEffect, useRef } from 'react';
  *   document returns target the restored page's h1, made script-focusable with
  *   tabindex="-1" so it never joins Tab order; #main-content (already a
  *   skip-link script target) is the fallback for pages without an h1.
- * - Focus is moved with preventScroll so it never fights the browser's own
- *   scroll restoration for the history entry.
+ * - The browser restores scroll. A paper link that has focus but ends up
+ *   outside the restored viewport is brought back into view.
  */
 
 /** The raw path+query of a URL, with one '?' when a query is present. */
@@ -95,11 +95,26 @@ function takePaperLink(): HTMLAnchorElement | null {
 }
 
 function focusRestoredPage(paperLink: HTMLAnchorElement | null = null) {
+  if (paperLink && (document.activeElement === document.body || document.activeElement === paperLink)) {
+    paperLink.focus({ preventScroll: true });
+    // Give native history restoration its turn. On long articles WebKit can
+    // restore keyboard focus while the link is several screens out of view.
+    const reveal = () => requestAnimationFrame(() => {
+      if (document.activeElement !== paperLink) return;
+      const { top, bottom } = paperLink.getBoundingClientRect();
+      if (bottom <= 0 || top >= window.innerHeight) {
+        paperLink.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+      }
+    });
+    if (document.readyState === 'complete') reveal();
+    else window.addEventListener('pageshow', reveal, { once: true });
+    return;
+  }
   // Another control claimed focus during the restore (or survived it,
   // like a sidebar link): leave it alone.
   if (document.activeElement !== document.body) return;
   const heading = document.querySelector<HTMLElement>('main h1');
-  const target = paperLink ?? heading ?? document.getElementById('main-content');
+  const target = heading ?? document.getElementById('main-content');
   if (!target) return;
   if (target === heading) heading.setAttribute('tabindex', '-1');
   target.focus({ preventScroll: true });
