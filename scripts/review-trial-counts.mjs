@@ -8,7 +8,7 @@ import { checkActChunks, checkAlarmClock, checkAnyH, checkCleo, checkImpactRefer
 import { checkCrossformerFlight, checkFrontierStops, checkLightNav, checkParkourCourses, checkRoboLineTurns, checkTiltedHeading } from './review-navigation-evidence.mjs';
 import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkGripWorld, checkPlannerWait } from './review-world-models.mjs';
-import { checkBowlCollection, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkTactileTrials } from './review-transfer-evidence.mjs';
+import { checkBowlCollection, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkMoonlakeSorts, checkTactileTrials, checkWorldLabsCheckpoints } from './review-transfer-evidence.mjs';
 import { checkConsecutiveChunks, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution } from './review-execution-evidence.mjs';
 import { checkIndexPayout, checkMarketPrices, checkPaidDelivery, checkQuoteTerms, checkReviewScores } from './review-market-prices.mjs';
 import { checkAgiBotAttempts, checkRoboMindCounts } from './review-dataset-evidence.mjs';
@@ -267,6 +267,8 @@ async function trackerMeans(body) {
 export async function checkTrialCounts() {
   const checks = [
     ['content/rl-sim2real/testing-a-digital-twin.mdx', body => checkRoboLineTurns(body, readPublic)],
+    ['content/rl-sim2real/testing-a-digital-twin.mdx', body => checkMoonlakeSorts(body, readPublic)],
+    ['content/rl-sim2real/testing-a-digital-twin.mdx', body => checkWorldLabsCheckpoints(body, readPublic)],
     ['content/rl-sim2real/choosing-robot-training-data.mdx', body => checkEditedCameraTrials(body, readPublic)],
     ['content/frontier/zero-shot-and-one-shot.mdx', body => checkHandPoseError(body, readPublic)],
     ['content/manipulation/cross-embodiment.mdx', body => checkCrossformerFlight(body, readFileSync('content/data-hardware/datasets.mdx', 'utf8'), readPublic)],

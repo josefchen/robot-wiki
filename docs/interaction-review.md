@@ -2,7 +2,7 @@
 
 ## 6 December 2026
 
-The dataset comparison now keeps each robot dataset beside the field a reader wants to check. Recounting RoboMIND’s physical runs corrected the market guide. A December X article, an export-center launch and the Fast-RUA checkpoints led to separate checks of what a buyer received and which physical trials the authors scored. [Source disagreements, reading checks and remaining tables](reviews/2026-12-06-dataset-sources.md)
+The dataset comparison now keeps each robot dataset beside the field a reader wants to check. Recounting RoboMIND’s physical runs corrected the market guide. A December X article led back to Moonlake’s simulated bottle-sorting result and the earlier policy tested on real bottles. The same review traced an export-center launch and the five Fast-RUA checkpoints. [Source disagreements, reading checks and remaining tables](reviews/2026-12-06-dataset-sources.md)
 
 ## 5 December 2026
 

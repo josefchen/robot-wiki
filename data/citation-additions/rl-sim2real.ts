@@ -7,6 +7,16 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'moonlake-bottle-sorting', title: 'Bottle Sorting at a Recycling Plant',
+    authors: ['The Moonlake Team'], year: 'n.d.', accessedOn: '2026-12-06', venue: 'Moonlake case study',
+    url: 'https://www.moonlakeai.com/case-studies/bottle-sorting', type: 'blog',
+  },
+  {
+    id: 'world-labs-checkpoint-screening-2026', title: 'Building Worlds That Train Robots',
+    authors: ['World Labs'], year: 2026, venue: 'World Labs, 28 July',
+    url: 'https://www.worldlabs.ai/blog/real-to-sim-to-real', type: 'blog',
+  },
+  {
     id: 'isaac-lab-contact-filters-2026', title: 'Resolve contact filter bodies and cloned view paths',
     authors: ['Zeng Qingcheng'], year: 2026, venue: 'Isaac Lab change and validation report',
     url: 'https://github.com/isaac-sim/IsaacLab/pull/8642', type: 'docs',

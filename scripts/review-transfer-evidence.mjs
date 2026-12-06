@@ -3,6 +3,38 @@ import { JSDOM } from 'jsdom';
 import { DEVELOPMENTS } from '../data/now.ts';
 import { paperRows } from './review-action-evidence.mjs';
 
+export async function checkMoonlakeSorts(body, read) {
+  const url = 'https://www.moonlakeai.com/case-studies/bottle-sorting';
+  const paragraphs = Array.from(JSDOM.fragment(await read(url)).querySelectorAll('p'), p => p.textContent.replace(/\s+/g, ' '));
+  const rates = paragraphs.find(p => p.includes('cleared the whole counter'))
+    ?.match(/sim-v4 cleared the whole counter (\d+)% of the time, up from (\d+)% at sim-v1/);
+  const hardware = paragraphs.find(p => p.includes('an earlier policy from the loop'));
+  const layouts = hardware?.match(/once on each of (\d+) layouts on the real robot/)?.[1];
+  const seconds = hardware?.match(/(\d+)-second budget/)?.[1];
+  const paragraph = body.split('\n\n').find(p => p.includes('<Cite id="moonlake-bottle-sorting"')) ?? '';
+  return { url, unit: 'simulated full-counter clearance and physical layouts for an earlier policy',
+    firstSimPercent: rates?.[2], fourthSimPercent: rates?.[1], physicalLayouts: layouts, seconds,
+    matches: Boolean(rates && layouts && seconds && hardware.includes('five times per layout in simulation') &&
+      paragraph.includes(`In simulation, the first policy cleared the counter in ${rates[2]}% of runs and the fourth in ${rates[1]}%`) &&
+      paragraph.includes(`an earlier policy on ${layouts} physical layouts, once per layout`) &&
+      paragraph.includes('five times each in simulation') && paragraph.includes(`${seconds}-second limit`)) };
+}
+
+export async function checkWorldLabsCheckpoints(body, read) {
+  const url = 'https://www.worldlabs.ai/blog/real-to-sim-to-real';
+  const captions = Array.from(JSDOM.fragment(await read(url)).querySelectorAll('figcaption'), c => c.textContent.replace(/\s+/g, ' '));
+  const caption = captions.find(c => c.includes('Each checkpoint is evaluated on')) ?? '';
+  const counts = caption.match(/([\d,]+) simulated trials \(([\d,]+) ID and ([\d,]+) OOD\) and ([\d,]+) real-world trials \(([\d,]+) ID and ([\d,]+) OOD\)/);
+  const paragraph = body.split('\n\n').find(p => p.includes('<Cite id="world-labs-checkpoint-screening-2026"')) ?? '';
+  if (!counts) return { url, matches: false, reason: 'Missing per-checkpoint trials in the figure caption' };
+  const [simulated, familiarSim, novelSim, physical, familiarReal, novelReal] = counts.slice(1).map(n => Number(n.replaceAll(',', '')));
+  return { url, unit: 'trials for each checkpoint, inside and outside the training conditions',
+    simulated, familiarSim, novelSim, physical, familiarReal, novelReal,
+    matches: familiarSim === novelSim && familiarReal === novelReal && 2 * familiarSim === simulated && 2 * familiarReal === physical &&
+      caption.includes('preserves policy rankings') &&
+      paragraph.includes(`each checkpoint through ${counts[1]} simulated trials and ${counts[4]} physical trials, half in familiar conditions and half in new ones`) };
+}
+
 export async function checkCubeContactPairs(body, read, story = DEVELOPMENTS.find(row => row.id === 'isaac-lab-stacked-cube-forces')) {
   const file = 'https://github.com/isaac-sim/IsaacLab/blob/061fa8bd3be5c2a51e76158bd9c8fcfec62dc47d/source/isaaclab_ov/test/sensors/test_contact_sensor.py';
   const url = file.replace('github.com', 'raw.githubusercontent.com').replace('/blob/', '/');

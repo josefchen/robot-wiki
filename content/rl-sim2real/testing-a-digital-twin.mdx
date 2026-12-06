@@ -5,8 +5,10 @@ domain: rl-sim2real
 slug: testing-a-digital-twin
 order: 10
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
+  - moonlake-bottle-sorting
+  - world-labs-checkpoint-screening-2026
   - isaac-lab-contact-filters-2026
   - roboline-2026
   - mujoco-primal-noslip-2026
@@ -156,6 +158,12 @@ The apple researchers trained two picking policies in simulation. One saw the fi
 The rig could not measure the load at the main branch and spur junction, and its magnets release differently from living tissue under bending. A separate study by Cravetz and colleagues gives an example of the next experiment. They tested two hand-designed picking controllers and a comparison method in 396 indoor trials, followed by 24 trials in a commercial orchard. Those field trials belong to the controllers used in that study. The December learned policies still need their own orchard trial <Cite id="apple-controllers-field-2026" /> <Cite id="apple-picking-twin-2026" />.
 
 SplatSim offers a physical test you can recount. Policies trained on reconstructed views picked up an apple in 38 of 40 attempts. A successful pick tells you the controller finished the task. To check the twin's contact dynamics, you would also need to compare the apple's measured path with its simulated path under the same motion <Cite id="splatsim-2024" />. [Compare all four physical tasks](/rl-sim2real/sim2real-transfer/#how-many-splatsim-trials-succeeded-on-hardware)
+
+### Did the better bottle sorter run on hardware?
+
+Moonlake rebuilt a recycling station where a robot clears bottles from a counter into a bin. In simulation, the first policy cleared the counter in 43% of runs and the fourth in 81%. Moonlake tested an earlier policy on 40 physical layouts, once per layout, and ran the same layouts five times each in simulation. Each attempt had a 60-second limit. That comparison shows which failures the twin reproduces. Moonlake gives no hardware success rate for the fourth policy <Cite id="moonlake-bottle-sorting" />.
+
+World Labs and its SceniX team asked whether a twin could pick which version of a policy to deploy. They ran each checkpoint through 2,000 simulated trials and 100 physical trials, half in familiar conditions and half in new ones. The authors report that the checkpoints ranked in the same order on hardware. A team could use that ranking to decide which version earns more robot time <Cite id="world-labs-checkpoint-screening-2026" />.
 
 ### Where did the real cable enter training?
 
