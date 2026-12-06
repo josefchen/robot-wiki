@@ -1612,6 +1612,32 @@ article > hr {
   color: var(--ink);
 }
 
+/* Readers can see the destination beside the title, open a particular
+   citation, or show every address with one native checkbox. Paper copies
+   carry full URLs without asking the reader to operate the control. */
+.article-references [data-reference-host] {
+  display: none;
+}
+
+.article-references [data-reference-id]:target::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -8px;
+  border-inline-start: 2px solid var(--ink);
+}
+
+@media screen {
+  .article-references:has([data-reference-addresses]:not(:checked))
+    [data-reference-id]:not(:target) [data-reference-host] {
+    display: inline;
+  }
+
+  .article-references:has([data-reference-addresses]:not(:checked))
+    [data-reference-id]:not(:target) [data-reference-url] {
+    display: none;
+  }
+}
+
 .prose .cite-label {
   color: var(--muted);
 }

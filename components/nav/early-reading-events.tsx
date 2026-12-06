@@ -19,6 +19,25 @@ const PAPER_HISTORY_SCRIPT = `
   window.addEventListener('pageshow', event => {
     if (event.persisted) retainReturn();
   });
+  // A reference can be several screens from the sentence that cited it.
+  // Save only links that actually navigate; a phone's first tap opens a note.
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target instanceof Element && event.target.closest('.cite-mark a, a[data-cite-reference-link]');
+    if (!link || !link.hash.startsWith('#ref-') || link.href === location.href) return;
+    const note = link.closest('.cite')?.querySelector('[data-sidenote]');
+    if (!note) return;
+    const source = { page: location.href, reference: link.href, note: note.id };
+    history.replaceState({ ...history.state, robotWikiCitation: source }, '');
+  });
+  window.addEventListener('hashchange', event => {
+    const source = history.state?.robotWikiCitation;
+    if (!source || source.page !== event.newURL || source.reference !== event.oldURL) return;
+    const mark = document.getElementById(source.note)?.closest('.cite')?.querySelector('.cite-mark a');
+    if (!mark) return;
+    mark.focus({ preventScroll: true });
+    mark.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+  });
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const selector = 'a[data-full-size-figure]';

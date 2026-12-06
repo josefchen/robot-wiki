@@ -314,6 +314,16 @@ export const ADDITIONS: Citation[] = [
     url: 'https://99d.substack.com/p/building-an-incidental-producer', type: 'blog',
   },
   {
+    id: 'johnson-archived-footage-2026', title: 'Embodied AI explained: why robots need first-person video',
+    authors: ['Ashleigh Johnson'], year: 2026, venue: 'Motion56, 3 December', type: 'blog',
+    url: 'https://motion56.com/insights/training-data/embodied-ai-explained-why-robots-need-first-person-video',
+  },
+  {
+    id: 'motion56-clip-removal-2026', title: 'Objections and takedown requests',
+    authors: ['Motion56'], year: 2026, venue: 'Updated 16 October', type: 'docs',
+    url: 'https://motion56.com/legal/objection-and-takedown',
+  },
+  {
     id: 'newsad-data-sales-2026', title: 'The Sirens of Data Sales',
     authors: ['Shelby Newsad'], year: 2026, venue: 'Biocene thoughts, 3 August',
     url: 'https://shelbyann.substack.com/p/the-sirens-of-data-sales', type: 'blog',
