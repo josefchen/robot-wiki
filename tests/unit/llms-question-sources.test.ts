@@ -25,7 +25,7 @@ describe('question sources in llms-full.txt', () => {
   it('connects the published answers to their primary sources, preserving the selected source versions', () => {
     const ids = [
       ['enav-perseverance-2026'], ['asap-2025'], ['openvla-2024'], ['pace-2026'],
-      ['helix-2025'], ['gello-2023'], ['trossen-widowx-ai-2026', 'trossen-wxai-docs-2026'],
+      ['helix-2025'], ['gello-assembly-guide', 'gello-2023'], ['trossen-widowx-ai-2026', 'trossen-wxai-docs-2026'],
       ['knowledge-insulation-paper-2025'], ['veo-world-simulator-2025', 'worldgym-2025'],
       ['modern-robotics-2017'], ['roboticscenter-seller-terms', 'ay-robots-dataset-marketplace'],
     ];

@@ -1,5 +1,6 @@
 import { JSDOM } from 'jsdom';
 import { CITATIONS } from '../data/citations.ts';
+import { GELLO_UR5_PARTS_URL, TELEOP_RIGS } from '../data/teleop-rigs.ts';
 import { DEVELOPMENTS } from '../data/now.ts';
 import { DATA_ORDERS, MINIMUM_RECORDED_HOURS, orderTotal } from '../lib/data-price-ladder.ts';
 
@@ -8,6 +9,42 @@ const categories = [
   ['Motion capture', 'Motion Capture'], ['Handheld gripper', 'Handheld Gripper'], ['Egocentric video', 'Egocentric Video'],
 ];
 const dollars = text => Number(text.replaceAll(',', ''));
+
+export async function checkGelloParts(body, read) {
+  const url = GELLO_UR5_PARTS_URL;
+  const dom = new JSDOM(await read(url));
+  try {
+    const totals = {};
+    let model;
+    for (const node of dom.window.document.querySelectorAll('h1,h2,h3,h4,table')) {
+      if (node.tagName !== 'TABLE') {
+        model = node.textContent.trim().match(/^Bill of Materials \(([^)]+)\)$/)?.[1];
+        continue;
+      }
+      if (!model) continue;
+      const rows = [...node.rows].map(row => [...row.cells].map(cell => cell.textContent.trim()));
+      const money = str => Math.round(Number(str?.replace(/[$,\s]/g, '')) * 100);
+      const items = rows.filter(row => row[1] && /^\$?\s*\d/.test(row[4]));
+      const listed = money(rows.find(row => row[0] === 'Total')?.[4]);
+      const total = items.reduce((sum, row) => sum + money(row[4]), 0);
+      const linesAgree = items.every(row => money(row[2]) * Number(row[3]) === money(row[4]));
+      totals[model] = { parts: items.length, dollars: listed / 100, matches: items.length > 0 && total === listed && linesAgree };
+      model = undefined;
+    }
+    const passages = {
+      UR5: 'totals $AMOUNT at the authors', xArm: '$AMOUNT in purchased parts for xArm',
+      Franka: '$AMOUNT for Franka', 'YAM Passive': 'lists $AMOUNT in hardware', 'YAM Active': 'lists $AMOUNT <Cite',
+    };
+    const prose = body.replaceAll('\\$', '$');
+    const matches = Object.entries(passages).every(([name, phrase]) => {
+      const row = totals[name];
+      return row?.matches && prose.includes(phrase.replace('AMOUNT', row.dollars.toLocaleString('en-US', { minimumFractionDigits: 2 })));
+    }) && totals.UR5.dollars === TELEOP_RIGS.find(rig => rig.id === 'gello').costUsd;
+    return { url, totals, unit: 'USD of purchased hardware per controller at the recorded prices', matches };
+  } finally {
+    dom.window.close();
+  }
+}
 
 export async function checkBuildVideoQuote(body, read) {
   const url = CITATIONS.find(entry => entry.id === 'build-egocentric-shop-2026').url;

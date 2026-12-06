@@ -12,7 +12,7 @@ import { checkCartonArchive, checkDexScale, checkGeminiTasks } from './review-ta
 import { checkGripWorld, checkPlannerWait, checkRobotZeroSelection } from './review-world-models.mjs';
 import { checkBowlCollection, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkMoonlakeSorts, checkTactileTrials, checkTouchTwin, checkWorldLabsCheckpoints } from './review-transfer-evidence.mjs';
 import { checkConsecutiveChunks, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution } from './review-execution-evidence.mjs';
-import { checkBuildVideoQuote, checkEgoHomePlate, checkIndexPayout, checkMarketPrices, checkPaidDelivery, checkPerceptronTimeline, checkQuoteTerms, checkReviewScores, checkScoredAttempts } from './review-market-prices.mjs';
+import { checkBuildVideoQuote, checkEgoHomePlate, checkGelloParts, checkIndexPayout, checkMarketPrices, checkPaidDelivery, checkPerceptronTimeline, checkQuoteTerms, checkReviewScores, checkScoredAttempts } from './review-market-prices.mjs';
 import { checkAgiBotAttempts, checkCameraFault, checkEpicNarration, checkHeirSessions, checkNestedSample, checkRoboMindCounts, checkTriRecordingHours } from './review-dataset-evidence.mjs';
 import { checkSurgicalDecisions, checkSutureTrials } from './review-surgical-decisions.mjs';
 import { checkArmOrders, checkArmParts, checkCaptureViews, checkDoneSignals } from './review-capture-evidence.mjs';
@@ -321,6 +321,7 @@ export async function checkTrialCounts() {
     ['content/data-hardware/datasets.mdx', body => checkNestedSample(body, readPublic)],
     ['content/data-hardware/datasets.mdx', body => checkHeirSessions(body, readPublic)],
     ['content/data-hardware/data-bottleneck.mdx', body => checkEpicNarration(body, readPublic)],
+    ['content/data-hardware/teleop-rigs.mdx', body => checkGelloParts(body, readPublic)],
     ['content/data-hardware/data-bottleneck.mdx', body => checkTriRecordingHours(body, readPublic)],
     ['content/data-hardware/open-source-robotics.mdx', body => checkCameraFault(body, readPublic)],
     ['content/frontier/zero-shot-and-one-shot.mdx', body => checkFastRuaTrials(body, readPublic)],

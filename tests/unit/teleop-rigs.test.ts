@@ -78,8 +78,9 @@ describe('TELEOP_RIGS data', () => {
   });
 
   it('honors the source-verified cost anchors', () => {
-    // GELLO: parts BOM under $300 (GELLO project site / paper).
-    expect(TELEOP_RIGS.find((r) => r.id === 'gello')?.costUsd).toBe(300);
+    const gello = TELEOP_RIGS.find((r) => r.id === 'gello');
+    expect(gello?.costUsd).toBe(272.18);
+    expect(gello?.costNote).toMatch(/UR5 controller.*printing/);
     // UMI: $73 printed gripper + $298 GoPro and accessories (paper, Sec. III).
     expect(TELEOP_RIGS.find((r) => r.id === 'umi')?.costUsd).toBe(371);
     // ALOHA-class: Trossen lists the two-armed Stationary AI at $23,995.95
@@ -114,7 +115,7 @@ describe('teleop-rig helpers', () => {
   it('maps cost to the USD figure and ratings to their rank', () => {
     const gello = TELEOP_RIGS.find((r) => r.id === 'gello');
     const vr = TELEOP_RIGS.find((r) => r.id === 'vr-teleop');
-    expect(gello && rigSortValue(gello, 'cost')).toBe(300);
+    expect(gello && rigSortValue(gello, 'cost')).toBe(272.18);
     expect(vr && rigSortValue(vr, 'cost')).toBeNull();
     for (const field of ['dataQuality', 'throughput', 'embodimentGap'] as Array<
       Exclude<TeleopRigField, 'cost'>
