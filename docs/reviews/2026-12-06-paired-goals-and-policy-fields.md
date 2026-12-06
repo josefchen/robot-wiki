@@ -2,6 +2,8 @@
 
 The 6 December review began at editorial revision `597a5fd43d9f` and upstream main `5d8944aac852`. The public edition had 60 articles and 14 dated developments. Its two new learning-guide URLs returned 404. [Editorial reading record](../interaction-review.md)
 
+The public branch advanced to `478210226d49` during verification. Its WorldSimProbe example compares two changes to the same simulated arm command. The editorial branch retains that reading and search result alongside the Odyssey and few-shot examples. On the updated public site the news section still had 14 developments and the sitemap still listed 60 articles. [Upstream action-response change](https://github.com/josefchen/robot-wiki/pull/123) · [WorldSimProbe calibration protocol](https://arxiv.org/html/2608.09298v1#Sx3.SSx2.SSS0.Px1)
+
 ## What happens when the video changes?
 
 CueBridge’s authors gave a physical arm two different goals from the same starting scene. Across seven ways of specifying the goal, adding a training rule called anchoring raised the number of pairs with two successes from 13 to 17 out of 63. Both policies failed both requests in 24 pairs. Under the authors’ scoring rule, two failures still count as a consistent pair. The instruction-following guide shows how to recover the counts from the two reported percentages and their different denominators. [Protocol and pooled results, table 4](https://arxiv.org/html/2612.01901v1#S4.T4)
@@ -26,6 +28,8 @@ At 17:42 UTC on 6 December, RobotEra added a sixth Fast-RUA checkpoint. The rele
 
 Two other repositories changed during the sweep. Neso adjusted the inference settings for a LIBERO evaluation. MuJoCo changed how it stores convex mesh edges. Neither commit included a new measured task result, so the existing benchmark and contact lessons still describe the available evidence. [Neso change](https://github.com/molinx-ai/Neso/commit/f30cfb5110214985888f988fb2d46a88d524bc2c) · [MuJoCo change](https://github.com/google-deepmind/mujoco/commit/6c84be2ee9c6ca2d3ab36b7be2adc633a8cfc1f8)
 
+A subsequent MuJoCo change at 18:19 UTC repaired a CPU solver test. It keeps the same problem repeatable when the number of simulated worlds in a batch changes. The test supplies no new physical contact measurement. [CPU solver revision](https://github.com/google-deepmind/mujoco/commit/73bdd95a45be945b32bd61c86b6baadc1cd20f6d)
+
 The 4–6 December news search also surfaced Meta’s SuperDex Unreal tools. The upstream release shipped on 1 December. Its recorder stores simulated robot state against both the simulator’s clock and elapsed wall time. This gives the open-project guide a concrete way to explain what a person records when they operate a virtual hand. [Versioned recorder guide](https://github.com/facebookresearch/project_superdex/blob/785aa3205b7934f4bf8093fb5928f909453fb330/unreal/SuperDexUnreal/Plugins/SuperDexRobotics/Source/SuperDexRecorder/README.md) · [Release assets](https://github.com/facebookresearch/project_superdex/releases/tag/v1.1.0)
 
 ## Can a reader compare two policies?
@@ -39,5 +43,7 @@ The previous export took keyboard readers through 273 table regions that already
 Of 2,485 article pairs, none shared an extended prose passage under the sweep’s matching rules. Two longer table cells repeated. The global and European funding tables both describe the same UFORCE financing. The SO-101 and G1 file tables each explain how the image shown before loading was rendered. Readers can open those tables separately, so each keeps the information needed to read it.
 
 Taste 2.0.0 at `f624f37a8c650b9cc550253104925efe4c8de246` supplied the public-page and existing-interface review. The inspector initially found a sideways-reading row and 101 small text blocks on the comparison page. The new default fits, and the inspector found one text block under 13 pixels. The shared site typography, article rules, framed figures and image density still trigger page-wide findings. The source lint also flags the ordered reading list’s rules and sequence numbers on domain pages. A browser can verify that the paper is reachable. Whether a new reader correctly interprets an unfamiliar policy still needs a reader study.
+
+The Linux headless WebKit process aborted when it tried to allocate a graphics buffer for the company directory. Opening the same market article, following its link and reading the Persona AI panel succeeded with WebKitGTK on a virtual display. Chromium and Firefox also opened the panel. The phone article keeps a direct link to HD Hyundai’s statement for readers using the site without scripts.
 
 Run `npm run vercel-build`, then `npm run review:corpus -- --live --out-dir /tmp/robot-wiki-review`. The table and question regressions are in `tests/e2e/table-citations.spec.ts` and `tests/e2e/article-questions.spec.ts`. [Figure-by-figure teaching questions](2026-12-04-figures.md) · [Open-project releases and licences](2026-12-05-open-initiatives.md)

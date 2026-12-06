@@ -70,7 +70,7 @@
     },
     "data-hardware/data-market": {
       "published": "2026-11-14T20:33:02Z",
-      "modified": "2026-12-06T18:27:02Z"
+      "modified": "2026-12-06T18:33:21Z"
     },
     "data-hardware/datasets": {
       "published": "2026-08-09T19:01:27Z",
@@ -90,7 +90,7 @@
     },
     "data-hardware/open-source-robotics": {
       "published": "2026-12-05T04:06:14Z",
-      "modified": "2026-12-06T18:27:02Z"
+      "modified": "2026-12-06T18:33:21Z"
     },
     "data-hardware/research-arms-compared": {
       "published": "2026-11-15T08:48:08Z",
@@ -262,7 +262,7 @@
     },
     "world-models/generative-video": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-06T04:54:51Z"
+      "modified": "2026-12-06T18:42:38Z"
     },
     "world-models/jepa": {
       "published": "2026-08-08T21:15:16Z",
@@ -287,7 +287,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-06T18:27:02Z"
+      "modified": "2026-12-06T18:42:38Z"
     },
     "/manipulation/": {
       "modified": "2026-12-06T17:53:13Z"
@@ -311,10 +311,10 @@
       "modified": "2026-12-06T17:53:13Z"
     },
     "/now/": {
-      "modified": "2026-12-06T18:27:02Z"
+      "modified": "2026-12-06T18:33:21Z"
     },
     "/market-map/": {
-      "modified": "2026-12-06T18:27:02Z"
+      "modified": "2026-12-06T18:33:21Z"
     },
     "/market-map/public/": {
       "modified": "2026-12-05T01:14:09Z"
@@ -332,13 +332,13 @@
       "modified": "2026-12-05T05:20:20Z"
     },
     "/glossary/": {
-      "modified": "2026-12-06T12:36:39Z"
+      "modified": "2026-12-06T18:33:21Z"
     },
     "/robots-in-3d/": {
       "modified": "2026-12-06T14:59:03Z"
     },
     "/credits/": {
-      "modified": "2026-12-06T18:27:02Z"
+      "modified": "2026-12-06T18:33:21Z"
     },
     "/changes/": {
       "modified": "2026-12-06T17:53:13Z"
@@ -350,7 +350,7 @@
       "modified": "2026-12-06T17:53:13Z"
     },
     "/a-z/": {
-      "modified": "2026-12-06T17:53:13Z"
+      "modified": "2026-12-06T18:42:38Z"
     }
   }
 }

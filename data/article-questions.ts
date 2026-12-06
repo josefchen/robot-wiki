@@ -1,5 +1,7 @@
 import { GELLO_UR5_PARTS_URL } from './teleop-rigs.ts';
 
+export const WORLDSIMPROBE_CALIBRATION_URL = 'https://arxiv.org/html/2608.09298v1#Sx3.SSx2.SSS0.Px1';
+
 export interface TableComparison {
   row: string;
   column: string;
@@ -61,6 +63,18 @@ function asksAboutRobotVision(query: string, hasPageMatch: boolean) {
   return robotPlanner && freshInput && /\b(?:fast|slow)(?:er)?\b/.test(query);
 }
 
+function asksWhetherVideoFollowsActions(query: string) {
+  const video = /\b(?:video (?:world )?models?|video predictions?|(?:predicted|generated) (?:robot )?videos?)\b/.exec(query);
+  if (!video || !/\b(?:robots?|robotic|arms?)\b/.test(query)) return false;
+  // The experiment varies an arm command. Gripper actuation, camera controls and model comparisons have other answers.
+  if (/\b(?:grippers?|camera|best|better|versus|vs|train|training)\b/.test(query)) return false;
+  const afterVideo = query.slice(video.index + video[0].length).trimStart();
+  const follows = /^(?:(?:actually|really|accurately|faithfully)\s+)*(?:follows?|obeys?|responds? to|match(?:es)?|reflects?)\s+/.exec(afterVideo);
+  if (!follows) return false;
+  const input = afterVideo.slice(follows[0].length);
+  return /^(?:(?:the|a|an|my|its|our|issued|motor|arm|robot(?:['’]s)?)\s+)*(?:actions?|commands?|commanded (?:motions?|movements?)|control inputs?)\b/.test(input);
+}
+
 const questions: readonly ArticleQuestion[] = [
   {
     label: 'Why do Mars rovers drive themselves?',
@@ -115,6 +129,15 @@ const questions: readonly ArticleQuestion[] = [
   {
     label: 'Did knowledge insulation cut the training steps needed to clear a table?',
     href: '/manipulation/knowledge-insulation/#insulation-trains-faster',
+  },
+  {
+    label: "How can you test whether a video world model responds to a robot's action?",
+    href: '/world-models/generative-video/#test-action-response-before-trusting-a-video-models-rankings',
+    searchPhrases: ['WorldSimProbe local action calibration'],
+    related: asksWhetherVideoFollowsActions,
+    answerExcerpt: 'Start from the same frames and vary one arm command by two amounts. WorldSimProbe compared the ratio of the smaller and larger pixel changes in the model videos with the same ratio in the simulator.',
+    citations: ['worldsimprobe-2026'],
+    source: { label: 'WorldSimProbe action calibration test', url: WORLDSIMPROBE_CALIBRATION_URL },
   },
   {
     label: 'Can a world model predict which robot policy will work best on a real robot?',

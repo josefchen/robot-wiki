@@ -5,7 +5,7 @@ domain: world-models
 slug: generative-video
 order: 3
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
   - cosmos-few-shot-2026
   - r3m-2022
@@ -36,6 +36,7 @@ citations:
   - fast-wam-2026
   - 1x-world-model-2026
   - world-in-world-2025
+  - worldsimprobe-2026
   - veo-world-simulator-2025
   - dreamdojo-2026
   - polaris-2025
@@ -205,6 +206,8 @@ The survey argues that visual plausibility is "only a weak proxy for control uti
 <span id="an-evaluation-ladder-for-video-models" />
 ## Test action response before trusting a video model's rankings
 
-Start with paired interventions on identical frames (change only the action). Check direction of motion, moment of contact and object identity before image quality, then lengthen the horizon, then rank policies against blinded real trials. By 1X's estimate, a 70%-accurate world model picks the better of two policies 15% apart 90% of the time <Cite id="1x-world-model-2025" />.
+Start from the same frames and change one robot command. In [WorldSimProbe’s action calibration test](https://arxiv.org/html/2608.09298v1#Sx3.SSx2.SSS0.Px1), researchers replayed a successful trajectory with the original commands and two variations. They changed one arm control by a small or a larger amount, keeping the direction, timing and random seeds fixed. They aligned the video frames and measured the mean squared difference in pixel values between each variant and its baseline. A well-calibrated model reproduces the simulator’s ratio of the smaller video change to the larger one <Cite id="worldsimprobe-2026" />.
+
+Check direction of motion, moment of contact and object identity before image quality, then lengthen the horizon, then rank policies against blinded real trials. By 1X's estimate, a 70%-accurate world model picks the better of two policies 15% apart 90% of the time <Cite id="1x-world-model-2025" />.
 
 The [evaluation guide](/world-models/evaluation/) gives the full protocol; see also [the evaluation crisis](/data-hardware/evaluation-crisis/) and the non-generative [JEPA](/world-models/jepa/).
