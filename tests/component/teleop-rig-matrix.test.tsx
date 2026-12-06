@@ -72,7 +72,7 @@ describe('TeleopRigMatrix', () => {
     expect(costs.at(-1)).toContain('not disclosed');
     expect(costs.at(-2)).toContain('$23,995.95');
     expect(costs.some((value) => value.includes('ACT paper (2023)'))).toBe(true);
-    expect(costs[0]).toContain('$300');
+    expect(costs[0]).toContain('$272.18');
   });
 
   it('sorts rating columns with null-safe ordering', async () => {

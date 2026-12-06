@@ -46,7 +46,7 @@ export default function PrivacyPage() {
           sites.
         </p>
         <p className="mt-3 font-mono text-xs text-text-dim">
-          Last updated December 5, 2026
+          Last updated December 6, 2026
         </p>
       </header>
 
@@ -66,6 +66,11 @@ export default function PrivacyPage() {
           follow a link to its original source. The category is the only
           detail recorded about the selection. Your search words and the
           chosen link are excluded.
+        </p>
+        <p className={prose}>
+          We also count how often readers open the UR3e CAD file page or the
+          GELLO UR5 controller parts list. Each count uses a fixed event name
+          and carries no additional details about the click.
         </p>
       </section>
 

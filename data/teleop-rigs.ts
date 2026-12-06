@@ -24,6 +24,9 @@ import type { TeleopRig } from './schemas/teleop-rig.ts';
 
 export type { RigRating, TeleopRig } from './schemas/teleop-rig.ts';
 
+export const GELLO_UR5_PARTS_URL =
+  'https://docs.google.com/document/d/1bdvqPiW4jI5PJm6aIFizhcTuyVJZGEIgqbJe92IoyaM/mobilebasic#h.f7hzfvpx3f7v';
+
 const ROWS: TeleopRig[] = [
   {
     id: 'aloha-workstation',
@@ -89,7 +92,7 @@ const ROWS: TeleopRig[] = [
     },
     links: [
       { label: 'GELLO paper', url: 'https://arxiv.org/abs/2309.13037' },
-      { label: 'UR5 parts list', url: 'https://docs.google.com/document/d/1bdvqPiW4jI5PJm6aIFizhcTuyVJZGEIgqbJe92IoyaM/mobilebasic#h.f7hzfvpx3f7v' },
+      { label: 'UR5 parts list', url: GELLO_UR5_PARTS_URL },
       { label: 'Project site', url: 'https://wuphilipp.github.io/gello_site/' },
     ],
     sources: ['gello-2023', 'gello-assembly-guide'],

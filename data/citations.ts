@@ -52,6 +52,7 @@
  * Next.js alike.
  */
 import type { Citation } from './schemas/citation.ts';
+import { GELLO_UR5_PARTS_URL } from './teleop-rigs.ts';
 import { sourceKey } from '../lib/citation-source-key.ts';
 import { ADDITIONS as MANIPULATION_A_ADDITIONS } from './citation-additions/manipulation-a.ts';
 import { ADDITIONS as MANIPULATION_B_ADDITIONS } from './citation-additions/manipulation-b.ts';
@@ -5181,7 +5182,7 @@ export const CITATIONS: Citation[] = [
     authors: ['GELLO project contributors'],
     year: 'n.d.',
     accessedOn: '2026-12-06',
-    url: 'https://docs.google.com/document/d/1bdvqPiW4jI5PJm6aIFizhcTuyVJZGEIgqbJe92IoyaM/mobilebasic#h.f7hzfvpx3f7v',
+    url: GELLO_UR5_PARTS_URL,
     type: 'docs',
   },
   {
