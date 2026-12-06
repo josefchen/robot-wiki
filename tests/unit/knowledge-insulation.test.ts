@@ -72,8 +72,8 @@ describe('backboneSupervision', () => {
     expect(backboneSupervision('backward', true)).toBe('fast-cross-entropy');
   });
 
-  it('is the corrupting expert gradient in the uninsulated backward pass', () => {
-    expect(backboneSupervision('backward', false)).toBe('expert-gradient');
+  it('keeps FAST supervision and adds the expert loss in the uninsulated backward pass', () => {
+    expect(backboneSupervision('backward', false)).toBe('fast-and-expert');
   });
 
   it('has no gradient supervision during the forward pass', () => {

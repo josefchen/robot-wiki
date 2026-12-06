@@ -25,7 +25,6 @@ import {
 } from '@/components/iso/figures/tray-columns';
 import {
   LAYER_COUNT,
-  backboneSupervision,
   layerStates,
   type Pass,
 } from '@/lib/knowledge-insulation';
@@ -75,7 +74,7 @@ describe('tray columns: the drawing is the model', () => {
         expect(fluidPath('expert', state.index, expert.gradient + expert.activation) !== '').toBe(state.expertActive);
       }
       expect(pose.seep).toBe(layerStates(pass, stop, step).filter((state) => state.gradientCrosses).length);
-      expect(pose.fast).toBe(backboneSupervision(pass, stop) === 'fast-cross-entropy' ? 1 : 0);
+      expect(pose.fast).toBe(pass === 'backward' ? 1 : 0);
     }
   });
 

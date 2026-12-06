@@ -231,7 +231,7 @@ export function restPose(pass: Pass, stopGradient: boolean, step: number): Pose 
     rise: pass === 'forward' ? s : 0,
     fall: pass === 'backward' ? s : 0,
     seep: states.filter((state) => state.gradientCrosses).length,
-    fast: backboneSupervision(pass, stopGradient) === 'fast-cross-entropy' ? 1 : 0,
+    fast: backboneSupervision(pass, stopGradient) !== 'none' ? 1 : 0,
     valves: states.map((state) => (state.sidewaysAttention || state.gradientCrosses ? 1 : 0)),
   };
 }

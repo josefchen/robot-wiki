@@ -87,8 +87,8 @@ type MotInsulationProps = {
 
 const SUPERVISION_LABEL: Record<string, string> = {
   none: 'no gradients (inference)',
-  'fast-cross-entropy': 'FAST-token cross-entropy only',
-  'expert-gradient': 'expert flow-matching gradient (uninsulated)',
+  'fast-cross-entropy': 'FAST-token cross-entropy',
+  'fast-and-expert': 'FAST-token cross-entropy and expert flow-matching loss',
 };
 
 const STAGE_LINK = 'underline-offset-2';
@@ -331,10 +331,11 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
         <button
           data-brand-control-id="control:selection"
           data-testid="mot-protect"
+          id="expert-gradient-switch"
           type="button"
           aria-pressed={stopGradient}
           onClick={toggleStopGradient}
-          className={INSTRUMENT_TOGGLE_CLASS}
+          className={`${INSTRUMENT_TOGGLE_CLASS} scroll-mt-24`}
         >
           Block expert gradients · {stopGradient ? 'On' : 'Off'}
         </button>
@@ -381,7 +382,7 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
             ))}
           </div>
           <InstrumentReadout className="basis-full">
-            Backbone supervision:{' '}
+            Backbone action losses:{' '}
             <span data-testid="supervision-readout">{SUPERVISION_LABEL[supervision]}</span>
           </InstrumentReadout>
           <InstrumentReset onClick={reset} />
@@ -440,7 +441,7 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
                 <g key="gauge" data-part="gradient-depth-dial">
                   {partsOf(GAUGE_ART)}
                 </g>
-                <g key="fast" data-part="fast-feed" data-testid={barrier ? 'fast-loss-label' : undefined} data-open={rest.fast > 0 ? 'true' : 'false'}>
+                <g key="fast" data-part="fast-feed" data-testid={rest.fast > 0 ? 'fast-loss-label' : undefined} data-open={rest.fast > 0 ? 'true' : 'false'}>
                   {partsOf(FAST_ART)}
                 </g>
                 <g key="valves" data-part="check-valves" data-testid={barrier ? 'gradient-barrier' : undefined}>
@@ -472,13 +473,13 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
           </div>
         </FigureStage>
       }
-      caption="With the block on, the backbone still learns to predict discrete action tokens."
+      caption="The backbone learns to predict discrete action tokens in both training settings."
       method={
         <>
           <p>
             Each column shows {LAYER_COUNT} layers. Their cross-sections compare the 2B language model
-            inside PaliGemma with the 300M action expert. With the valves shut, the backbone still
-            learns from FAST action tokens.
+            inside PaliGemma with the 300M action expert. The FAST action token loss reaches the backbone in both settings.
+            Opening the valves adds the expert’s flow-matching gradient.
           </p>
           <p>
             On table bussing, π0 needed{' '}

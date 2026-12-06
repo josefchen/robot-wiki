@@ -9,7 +9,6 @@ import { READOUT_CLEAR_MS, READOUT_SETTLE_MS } from '@/components/motion/settled
 import { needlePath } from '@/components/iso/figures/tray-columns';
 import {
   LAYER_COUNT,
-  backboneSupervision,
   gradientBarrier,
   layerStates,
   type Pass,
@@ -88,7 +87,7 @@ describe('MotInsulation', () => {
     );
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Knowledge insulation');
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      'With the block on, the backbone still learns to predict discrete action tokens.',
+      'The backbone learns to predict discrete action tokens in both training settings.',
     );
     // The one note now leads the hint under the drawing, beside the shut valves it names.
     const notes = container.querySelectorAll('[data-figure-annotation]');
@@ -143,7 +142,7 @@ describe('MotInsulation', () => {
     const feed = screen.getByTestId('fast-loss-label');
     expect(feed).toHaveAttribute('data-part', 'fast-feed');
     expect(feed).toHaveAttribute('data-open', 'true');
-    expect(screen.getByTestId('supervision-readout')).toHaveTextContent('FAST-token cross-entropy only');
+    expect(screen.getByTestId('supervision-readout')).toHaveTextContent('FAST-token cross-entropy');
     expect(screen.getByRole('meter')).toHaveAttribute('aria-valuenow', '0');
     expect(screen.queryByTestId(/gradient-cross-/)).not.toBeInTheDocument();
   });
@@ -154,7 +153,8 @@ describe('MotInsulation', () => {
     expect(stopGradientToggle()).toHaveAttribute('aria-pressed', 'false');
     expect(passButton(/backward pass/i)).toHaveAttribute('aria-pressed', 'true');
     expect(screen.queryByTestId('gradient-barrier')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('fast-loss-label')).not.toBeInTheDocument();
+    expect(screen.getByTestId('fast-loss-label')).toHaveAttribute('data-open', 'true');
+    expect(screen.getByTestId('supervision-readout')).toHaveTextContent('FAST-token cross-entropy and expert flow-matching loss');
     expect(screen.getByTestId('gradient-cross-0')).toBeInTheDocument();
     expect(screen.getByTestId('gradient-cross-0')).toHaveAttribute('data-valve', 'open');
     // At full depth the expert gradient reaches every illustrated backbone tray.
@@ -291,10 +291,10 @@ describe('MotInsulation tray columns', () => {
       const wall = ids.get('gradient-barrier');
       expect(wall !== undefined, where).toBe(barrier);
       if (wall) for (const valve of valves) expect(wall.contains(valve), where).toBe(true);
-      // The FAST-token feed is open exactly when it is what supervises the backbone.
+      // FAST tokens train the backbone on both backward passes in the matched comparison.
       const feed = svg.querySelector('[data-part="fast-feed"]')!;
-      expect(feed.getAttribute('data-open') === 'true', where).toBe(backboneSupervision(pass, stop) === 'fast-cross-entropy');
-      expect(ids.get('fast-loss-label') === (barrier ? feed : undefined), where).toBe(true);
+      expect(feed.getAttribute('data-open') === 'true', where).toBe(pass === 'backward');
+      expect(ids.get('fast-loss-label') === (pass === 'backward' ? feed : undefined), where).toBe(true);
       const crossings = states.filter((state) => state.gradientCrosses).length;
       expect(ids.get('gradient-needle')?.getAttribute('d'), where).toBe(needlePath(crossings));
       expect(screen.getByRole('meter'), where).toHaveAttribute('aria-valuenow', String(crossings));

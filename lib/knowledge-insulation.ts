@@ -96,18 +96,17 @@ export function gradientBarrier(pass: Pass, stopGradient: boolean): boolean {
 export type BackboneSupervision =
   | 'none'
   | 'fast-cross-entropy'
-  | 'expert-gradient';
+  | 'fast-and-expert';
 
 /**
- * What supervises the backbone in the current view. In the insulated
- * backward pass the only gradient reaching the backbone is the FAST-token
- * cross-entropy loss; without insulation the expert's flow-matching
- * gradient flows straight through.
+ * Action losses reaching the backbone. Both training settings use FAST tokens.
+ * Removing the block adds the expert’s flow-matching gradient (paper §6,
+ * joint-training comparison).
  */
 export function backboneSupervision(
   pass: Pass,
   stopGradient: boolean,
 ): BackboneSupervision {
   if (pass === 'forward') return 'none';
-  return stopGradient ? 'fast-cross-entropy' : 'expert-gradient';
+  return stopGradient ? 'fast-cross-entropy' : 'fast-and-expert';
 }
