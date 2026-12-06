@@ -34,7 +34,7 @@ Keyboard, reduced-motion and script-free browser checks covered both models on t
 
 The 14:46 UTC corpus sweep checked 71 articles, all 2,485 article pairs and 369 rendered tables. All 74 selected numerical claims matched their sources, including Konvery’s estimate. The repeated-sentence and shared-passage checks found no matches. The A3 store returned HTTP 403 in the rotating source-identity sample. ANSI’s catalogue links the two-part industrial-robot standard to the edition that also includes Part 3. [ANSI catalogue](https://webstore.ansi.org/standards/ria/ANSIA3R15062025)
 
-The open-project check found the same published revisions of ORCA’s hardware and simulator descriptions, the RoboJev video grader and the unrelated RoboJEV navigation project. [ORCA hardware](https://github.com/orcahand/orcahand_hardware) · [ORCA simulation files](https://github.com/orcahand/orcahand_description) · [RoboJev video grader](https://github.com/josefchen/robojev) · [RoboJEV navigation](https://github.com/lykycy123/RoboJEV)
+The open-project check found the same published revisions of ORCA’s hardware and simulator descriptions, the RoboJev video grader and the separate RoboJEV controller for a simulated Franka arm. [ORCA hardware](https://github.com/orcahand/orcahand_hardware) · [ORCA simulation files](https://github.com/orcahand/orcahand_description) · [RoboJev video grader](https://github.com/josefchen/robojev) · [RoboJEV simulator controller](https://github.com/lykycy123/RoboJEV)
 
 ## Repeating the review
 
