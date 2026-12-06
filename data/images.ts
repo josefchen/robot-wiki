@@ -3313,11 +3313,15 @@ const ARTICLE_IMAGES: SiteImage[] = [
       'Paper figure: Moo Jin Kim et al. / arXiv. Licence: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/bridgedata-v2-sink-tasks-2023.jpg',
-    alt: "Seven labelled camera frames from BridgeData V2 demonstrations in a toy kitchen sink, such as Put Carrot on Plate and Put Eggplant into Pot, each with a WidowX robot's black gripper above the toy objects.",
+    alt: 'Two starting views from the same toy sink. The open gripper hangs over a carrot in one and an eggplant in the other.',
+    paperPanels: [
+      { label: 'Put the carrot on the plate', alt: 'The black jaws are open over an orange carrot. A green plate sits beside it in the sink.', x: 512, y: 40, width: 464, height: 348 },
+      { label: 'Put the eggplant in the pot', alt: 'The jaws are open over a purple eggplant. A metal pot sits to its right in the same blue sink.', x: 1, y: 490, width: 463, height: 348 },
+    ],
     caption:
-      'Seven BridgeData V2 tasks in one toy-sink scene, such as putting a carrot on a plate, each recorded on a WidowX 250.',
+      'Look at the open jaws before either grasp. In both demonstrations the WidowX starts above the object it needs to pick up. The original figure shows five more tasks in this kitchen.',
     sourceName: 'arXiv',
-    sourceUrl: 'https://arxiv.org/abs/2406.09246',
+    sourceUrl: 'https://arxiv.org/html/2406.09246v3#A2.F8',
     creator: 'Moo Jin Kim et al.',
     licence: 'cc-by-4.0',
     licenceUrl: 'https://creativecommons.org/licenses/by/4.0',

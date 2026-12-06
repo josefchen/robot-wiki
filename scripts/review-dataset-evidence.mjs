@@ -34,6 +34,33 @@ export async function checkBridgeCollection(body, read) {
   }
 }
 
+export async function checkBridgeStartingPositions(body, read) {
+  const url = 'https://arxiv.org/html/2406.09246v3#A2.SS1.SSS2';
+  const dom = new JSDOM(await read(url));
+  try {
+    const section = dom.window.document.getElementById('A2.SS1.SSS2');
+    const paragraphs = [...section?.querySelectorAll('p') ?? []].map(p => p.textContent.replace(/\s+/g, ' '));
+    const training = paragraphs.find(p => p.includes('all training demonstrations collected in this environment'));
+    const evaluation = paragraphs.find(p => p.includes('only one task') && p.includes('at a fixed location above the sink'));
+    const reach = evaluation?.match(/in all (\d+) other tasks/);
+    if (!training || !reach) throw new Error('Check the original sink demonstrations and the OpenVLA starting positions in appendix B.1.2.');
+    const originalTasks = [...training.matchAll(/“([^”]+)”/g)].map(match => match[1]);
+    const reachingTasks = Number(reach[1]);
+    const testTasks = reachingTasks + 1;
+    return {
+      url, unit: 'training tasks at one physical sink and evaluation tasks by gripper starting position',
+      originalTasks, reachingTasks, testTasks,
+      matches: originalTasks.length === 7 && originalTasks.includes('Put Carrot on Plate') &&
+        originalTasks.includes('Put Eggplant into Pot') && training.includes('directly above the target object') &&
+        evaluation.includes('Put Eggplant into Pot (Easy Version') &&
+        body.includes('All seven tasks at this sink began with the gripper over its target') &&
+        body.includes(reachingTasks + ' of their ' + testTasks + ' test tasks began at a fixed spot above the sink'),
+    };
+  } finally {
+    dom.window.close();
+  }
+}
+
 export async function checkRosettaPresses(body, read) {
   const url = 'https://arxiv.org/html/2611.41552v1#S4.T2';
   const dom = new JSDOM(await read(url));

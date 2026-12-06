@@ -32,6 +32,7 @@ citations:
   - droid-project-page
   - bridgedata-v2-project-page
   - bridge-data-2021
+  - openvla-2024
   - agibot-world-repo
   - cc-by-nc-sa-4-0-deed
   - ego4d-2022
@@ -137,6 +138,8 @@ Single-platform collections can be bigger:
 The BridgeData V2 team used a six-degree-of-freedom WidowX 250 arm to collect 60,096 trajectories across 24 environments <Cite id="bridgedata-v2-2023" />. The authors’ [dataset breakdown](https://rail-berkeley.github.io/bridgedata/) lists 50,365 VR-teleoperated demonstrations and 9,731 scripted pick-and-place runs <Cite id="bridgedata-v2-project-page" />. The 2021 version of BridgeData showed that joint training with 50 demonstrations of a new task in a new environment doubled success on average <Cite id="bridge-data-2021" />.
 
 <Image id="bridgedata-v2-sink-tasks-2023" />
+
+All seven tasks at this sink began with the gripper over its target. When the OpenVLA team rebuilt the scene, 16 of their 17 test tasks began at a fixed spot above the sink. The arm had to reach across to the object before it could move it <Cite id="openvla-2024" />. [Training and test starting positions](https://arxiv.org/html/2406.09246v3#A2.SS1.SSS2)
 
 BridgeData V2 is available under the CC BY 4.0 license <Cite id="bridgedata-v2-project-page" /> and is included, for the most part, in OXE <Cite id="open-x-embodiment-2023" />. The paper also presents goal-conditioned <Term id="behavior-cloning">behavior cloning</Term> baselines <Cite id="bridgedata-v2-2023" />.
 
