@@ -35,13 +35,13 @@ describe('ControlLoopBudget', () => {
     );
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Control-loop budget');
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      'This example uses one command from each prediction, so the arm repeats it while the computer works.',
+      'The arm repeats its last command between predictions.',
     );
     expect(screen.getByRole('button', { name: "Robot's own computer" })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
-    expect(screen.getByTestId('control-time-comparison')).toHaveTextContent('A prediction takes 52.6 milliseconds. The controller sends a command every 20 milliseconds.');
+    expect(screen.getByTestId('control-time-comparison')).toHaveTextContent('This illustration uses one command per prediction. Each prediction takes 52.6 milliseconds. Commands go out every 20 milliseconds.');
     const timingBasis = screen.getByText(/Computer timings are predictions from VLA-Perf, a robot timing study/);
     expect(timingBasis.closest('details')).toBeNull();
     expect(timingBasis).toHaveTextContent('values for other model sizes are illustrative.');
@@ -68,7 +68,7 @@ describe('ControlLoopBudget', () => {
     );
     expect(container.querySelector('[data-readout]')).toHaveTextContent('50 of 50 beats a second get one');
     expect(verdict()).toHaveTextContent('closes at 50 Hz');
-    expect(screen.getByTestId('control-time-comparison')).toHaveTextContent('A prediction takes 6.2 milliseconds. The controller sends a command every 20 milliseconds.');
+    expect(screen.getByTestId('control-time-comparison')).toHaveTextContent('Each prediction takes 6.2 milliseconds. Commands go out every 20 milliseconds.');
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent('The computer finishes by the next controller tick.');
     expect(screen.getByTestId('hz-readout')).toHaveTextContent('163 Hz');
     // The slider still shows the robot's own computer on the teaching curve.

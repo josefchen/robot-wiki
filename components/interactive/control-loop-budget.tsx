@@ -484,15 +484,16 @@ export function ControlLoopBudget({
           data-testid="beat-feeder-stage"
         >
           <p className="mb-2 font-sans text-[14px] leading-normal text-text" data-testid="control-time-comparison">
-            A prediction takes <strong className="text-[24px] tabular-nums">{inferenceMs.toFixed(1)}</strong> milliseconds.
-            The controller sends a command every <strong className="text-[24px] tabular-nums">{CONTROL_PERIOD_MS}</strong> milliseconds.
+            This illustration uses one command per prediction. Each prediction takes{' '}
+            <strong className="text-[24px] tabular-nums">{inferenceMs.toFixed(1)}</strong> milliseconds.
+            Commands go out every <strong className="text-[24px] tabular-nums">{CONTROL_PERIOD_MS}</strong> milliseconds.
           </p>
           {stage}
         </AnatomyStage>
       }
       caption={loopCloses(inferenceMs)
-        ? 'This example uses one command from each prediction. The computer finishes by the next controller tick.'
-        : 'This example uses one command from each prediction, so the arm repeats it while the computer works. With a buffered action chunk, the controller can play the next command in the sequence.'}
+        ? 'The computer finishes by the next controller tick.'
+        : 'The arm repeats its last command between predictions. A controller with a buffered action chunk can play the remaining commands in order.'}
       method={
         <>
           <p data-testid="model-assumption-note">
