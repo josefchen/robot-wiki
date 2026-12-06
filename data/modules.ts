@@ -291,7 +291,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'knowledge-insulation',
     'Knowledge Insulation',
-    'The robot learns to predict action tokens. A drawer test checks whether it still picks the object named in an instruction.',
+    'A drawer test measures whether the robot picks the object you name.',
   ],
   [
     'manipulation',
