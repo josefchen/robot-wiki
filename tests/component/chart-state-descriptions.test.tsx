@@ -263,7 +263,7 @@ describe('state-form chart descriptions', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Pictures' }));
     const moved = container.querySelector('[data-chart-description]')?.textContent ?? '';
     expect(moved).not.toBe(text);
-    expect(moved).toMatch(/one of 2 families out of 6 that imagine the next picture/);
+    expect(moved).toMatch(/2 of the 6 examples show the next picture/);
     fireEvent.click(screen.getByRole('button', { name: /^JEPA/i }));
     expect(container.querySelector('[data-chart-description]')?.textContent).toMatch(/never pixels/);
   });

@@ -7,6 +7,12 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'robotzero-2026',
+    title: 'RobotZero: Learning Embodiment-Agnostic Action-Contact World Modeling from Human Videos',
+    authors: ['Jiayi Wu', 'Hadi Alzayer', 'Botao He', 'Zihao He', 'Cornelia Fermuller', 'Jia-Bin Huang', 'Furong Huang', 'Ruoshi Liu', 'Yiannis Aloimonos'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.03019', url: 'https://arxiv.org/abs/2612.03019', type: 'paper',
+  },
+  {
     id: 'odyssey-decoder-2026', title: 'How to train your robot, with Odyssey CEO Oliver Cameron',
     authors: ['Nilay Patel'], year: 2026, venue: 'Decoder, The Verge',
     url: 'https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation',

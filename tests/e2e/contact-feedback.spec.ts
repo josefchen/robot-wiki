@@ -66,10 +66,10 @@ test.describe('without scripts', () => {
     await expect(page.getByRole('link', { name: 'Read the scoring rule at 1:25' })).toHaveAttribute('href', /mp4#t=85$/);
   });
 
-  test('the news paths open the exact digital-twin and hardware comparisons', async ({ page }) => {
+  test('the news paths open the exact digital-twin and recorded-action comparisons', async ({ page }) => {
     for (const [id, heading, rowName] of [
       ['dexfaith-replay', 'Did the simulated object follow the filmed object?', 'Measured motion 3 cm 6 of 224'],
-      ['robotzero-contact', 'Can a robot act on a prediction about touch?', 'Vision alone 6 of 20 4 of 20'],
+      ['robotzero-contact', 'What did RobotZero select?', '590 recorded attempts'],
     ]) {
       await page.goto('/now/#what-changed');
       const row = page.locator(`[data-now-row="${id}"]`);
@@ -77,7 +77,8 @@ test.describe('without scripts', () => {
       if (await closed.count()) await closed.locator('summary').press('Enter');
       await row.getByRole('link', { name: /^Compare / }).press('Enter');
       await expect(page.getByRole('heading', { name: heading })).toBeInViewport();
-      await expect(page.getByRole('row', { name: rowName })).toBeVisible();
+      if (id === 'robotzero-contact') await expect(page.getByText(rowName, { exact: true })).toBeVisible();
+      else await expect(page.getByRole('row', { name: rowName })).toBeVisible();
     }
   });
 });

@@ -72,7 +72,7 @@
     "minutes": 7
   },
   "rl-sim2real/why-rl-locomotion": {
-    "words": 1120,
+    "words": 1155,
     "minutes": 6
   },
   "rl-sim2real/parallel-sim-rl": {
@@ -96,8 +96,8 @@
     "minutes": 7
   },
   "rl-sim2real/reward-design-mpc": {
-    "words": 1898,
-    "minutes": 9
+    "words": 1924,
+    "minutes": 10
   },
   "rl-sim2real/offline-rl": {
     "words": 1342,
@@ -112,7 +112,7 @@
     "minutes": 10
   },
   "world-models/taxonomy": {
-    "words": 1733,
+    "words": 1758,
     "minutes": 9
   },
   "world-models/latent-dynamics": {
@@ -172,8 +172,8 @@
     "minutes": 6
   },
   "data-hardware/data-market": {
-    "words": 3160,
-    "minutes": 16
+    "words": 3330,
+    "minutes": 17
   },
   "data-hardware/research-arms-compared": {
     "words": 1064,
@@ -184,8 +184,8 @@
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
-    "words": 3471,
-    "minutes": 17
+    "words": 3540,
+    "minutes": 18
   },
   "data-hardware/robojev-success-detection": {
     "words": 1110,

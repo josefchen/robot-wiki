@@ -702,6 +702,17 @@ export const DEVELOPMENTS: readonly Development[] = [
     reading: { href: '/classical/grasp-planning/#did-the-simulator-respect-its-friction-limit', label: 'Check the simulated contact force' },
   },
   {
+    id: 'rechtman-incidental-data',
+    date: '2026-12-04', area: 'money',
+    what: 'Slow Ventures’ Yoni Rechtman described how a factory could earn money licensing data from its daily work.',
+    means: 'A factory with access to workers and tools could license recordings or task tests to help fund its operations',
+    doesNotMean: 'The essay proposes a business model. A completed sale still needs a buyer, rights to the data and payment',
+    sourceUrl: 'https://99d.substack.com/p/building-an-incidental-producer',
+    sourceTitle: 'Yoni Rechtman on incidental data producers (99% Derisible, 4 Dec 2026)',
+    sourceType: 'primary', wording: 'Incidental Producers',
+    reading: { href: '/data-hardware/data-market/#can-a-factory-earn-money-from-footage-it-already-records', label: 'Follow a recording from a working car factory' },
+  },
+  {
     id: 'garg-factory-outcomes',
     date: '2026-12-04', area: 'models',
     what: 'Microagi’s Animesh Garg described three kinds of robot data he would collect beyond ordinary video.',
@@ -1353,7 +1364,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'RobotZero, action and contact forecasts (Wu and colleagues, 2 Dec 2026)',
     sourceType: 'primary',
     wording: 'offline rollout selection',
-    reading: { href: '/frontier/dexterity/#can-a-robot-act-on-a-prediction-about-touch', label: 'Compare predictions with physical grasps' },
+    reading: { href: '/world-models/taxonomy/#what-did-robotzero-select', label: 'Compare ten recorded motions' },
   },
   {
     id: 'emr-retargeting',

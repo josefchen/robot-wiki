@@ -5,8 +5,9 @@ domain: rl-sim2real
 slug: reward-design-mpc
 order: 8
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-06"
 citations:
+  - deep-visual-foresight-2016
   - rudin-2021
   - legged-gym-repo-2021
   - isaac-lab-2025
@@ -160,7 +161,7 @@ Learning-based control wins on reach and speed: simulation-trained controllers e
 
 Boston Dynamics trains an RL policy that controls Atlas to lift a fridge, where the load is sensed through the robot's own proprioception <Cite id="bd-atlas-hard-work-2026" />. In drone racing, RL outperformed optimal control because it "optimizes a better objective" and handles model error with <Term id="domain-randomization">domain randomization</Term> <Cite id="racing-rl-vs-oc-2023" />. Language-conditioned [humanoid whole-body control](/rl-sim2real/humanoid-wbc/) comes from the learned side too <Cite id="gemini-robotics-2-2026" />.
 
-On the other hand, model-based approaches do not require any task data: a whole-body iLQR baseline controller runs in real time on quadruped and humanoid hardware <Cite id="mujoco-ilqr-2026" />. Grandia and colleagues optimize the entire set of ANYmal's joints with foothold limits given by elevation maps <Cite id="grandia-2022" />, and sampling MPC discovers gaits such as trotting and galloping on a CPU <Cite id="schramm-2025" />. Friction limits are included as hard constraints in convex MPC, instead of being penalized in the reward <Cite id="di-carlo-2018" />.
+A hand-built model can run without task demonstrations. For example, a whole-body iLQR controller runs in real time on quadruped and humanoid hardware <Cite id="mujoco-ilqr-2026" />. Grandia and colleagues optimize the entire set of ANYmal's joints with foothold limits given by elevation maps <Cite id="grandia-2022" />, and sampling MPC discovers gaits such as trotting and galloping on a CPU <Cite id="schramm-2025" />. A visual planner can also compare predicted camera images with a target. Finn and Levine used this method to plan physical pushes <Cite id="deep-visual-foresight-2016" />. Convex MPC can constrain foot forces using an estimate of the available friction <Cite id="di-carlo-2018" />.
 
 The two sides share tools: Newton's hydroelastic contact draws on Drake's, TRI collaborates with Newton on solvers, and Newton serves as a physics engine in Isaac Lab <Cite id="state-of-simulation-2026" /> <Cite id="newton-manipulation-blog-2026" />. Work on a real Franka arm points out that contact sensitivity remains a main challenge for parallel sampling MPC <Cite id="dierking-2026" />.
 

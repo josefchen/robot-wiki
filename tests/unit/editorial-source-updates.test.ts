@@ -1,6 +1,10 @@
 // @vitest-environment node
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { checkSourceUpdates, collectProjects, currentPaperStatus, parseRoboticsListing, reviewDatedReadings } from '../../scripts/review-source-updates.mjs';
+import { checkSourceUpdates, gitProjectHead, collectProjects, currentPaperStatus, parseRoboticsListing, reviewDatedReadings } from '../../scripts/review-source-updates.mjs';
 import { checkGuidedTouch } from '../../scripts/review-execution-evidence.mjs';
 import { checkMarketWriting } from '../../scripts/review-market-writing.mjs';
 import { rankTableOverlap } from '../../scripts/review-table-overlap.mjs';
@@ -18,6 +22,21 @@ const atomEntry = (paper: string, summary: string) => '<entry><id>http://arxiv.o
 const atomFeed = (entries: string) => '<feed xmlns="http://www.w3.org/2005/Atom">' + entries + '</feed>';
 
 afterEach(() => vi.unstubAllGlobals());
+
+it('distinguishes empty git repositories, published revisions and a missing default branch', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'robot-wiki-source-'));
+  const git = (...args: string[]) => execFileSync('git', args, { cwd: dir, encoding: 'utf8' }).trim();
+  try {
+    git('init', '--quiet', '-b', 'main');
+    expect(await gitProjectHead(dir)).toBeNull();
+    git('-c', 'user.name=Editorial test', '-c', 'user.email=test@example.org', 'commit', '--quiet', '--allow-empty', '-m', 'Public release');
+    expect(await gitProjectHead(dir)).toBe(git('rev-parse', 'HEAD'));
+    git('symbolic-ref', 'HEAD', 'refs/heads/unpublished');
+    await expect(gitProjectHead(dir)).rejects.toThrow('advertises refs but no HEAD');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
 
 it('finds a new publisher article after a failed check even when its title never mentions data', async () => {
   const first = 'https://read.corematter.com/p/first';

@@ -627,7 +627,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/wm-disambiguator.tsx',
     route: '/world-models/taxonomy/',
     quantityNames: ['latent', 'reward'],
-    text: 'Latent dynamics (Dreamer-style), one of 3 families out of 6 that imagine a compressed summary, predicts the next latent, a reward and a continue signal, and draws pictures only during training; of the 4 uses, it serves policy learning.',
+    text: 'Latent dynamics (Dreamer-style) predicts the next latent state, reward and whether the episode continues. In this drawing, 3 of the 6 examples show a compressed summary. Example uses include policy learning.',
   },
   {
     component: 'DeploymentEconomics',

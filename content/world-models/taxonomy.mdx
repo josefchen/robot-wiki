@@ -5,8 +5,10 @@ domain: world-models
 slug: taxonomy
 order: 1
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-06"
 citations:
+  - robotzero-2026
+  - deep-visual-foresight-2016
   - world-model-survey-2026
   - dreamerv3-2023
   - tdmpc2-2023
@@ -60,15 +62,13 @@ seeAlso:
 import { WmTaxonomyTable } from '@/components/mdx/wm-taxonomy-table';
 import { WmDisambiguator } from '@/components/interactive/wm-disambiguator';
 
-Given the current state of the world, say images from a robot's cameras, and an action, say the gripper pushing a cup, a <Term id="world-model">world model</Term> makes a prediction about the next state: where the cup goes. With that prediction a robot can plan, practice in imagination and have its performance tested without risking hardware <Cite id="world-model-survey-2026" />.
+A cup sits on a table. What happens if a robot pushes it left? What if it keeps still? In this guide, a <Term id="world-model">world model</Term> takes the same starting scene and predicts what follows each possible action. Its answer might be a picture, a set of numbers or a change in the cup’s position <Cite id="world-model-survey-2026" />.
 
 <Image id="dreamerv3-open-loop-quadruped-2023" />
 
 ## A world model imagines one step at a time
 
-It takes a state, often camera images, and a candidate action, and predicts the next moment. These predictions can be chained into longer rollouts, which agents can evaluate before committing to actions. In 2018, Ha and Schmidhuber's agent trained entirely inside its "hallucinated dream" and transferred the learned policy to the real game <Cite id="ha-world-models-2018" />.
-
-Also: World Labs' split into renderers, simulators and planners <Cite id="worldlabs-taxonomy-2026" />.
+A robot can use its prediction as the starting point for another action. In Ha and Schmidhuber’s 2018 experiment, a controller practiced dodging fireballs inside a learned model. The researchers then tested it in the original video game <Cite id="ha-world-models-2018" />. World Labs distinguishes a renderer that shows a view, a simulator that predicts a change and a planner that chooses a move <Cite id="worldlabs-taxonomy-2026" />.
 
 <WmDisambiguator className="my-6" />
 
@@ -82,7 +82,7 @@ Also: World Labs' split into renderers, simulators and planners <Cite id="worldl
 <span id="the-functional-cut" />
 ## A model counts only if it predicts the effect of actions
 
-For a predictive model to be considered a world model, its predictions must depend on actions: it is not enough if it predicts a cup will slide but the trajectory of that slide does not depend on how the cup is pushed. As emphasized in a 2026 survey by Hou and colleagues, "a model does not qualify as a world model in our sense simply because it generates plausible future images or videos" <Cite id="world-model-survey-2026" />. Also: a second 2026 survey, "an action-conditioned predictive system" <Cite id="manip-wm-survey-2026" />.
+Hold the starting image fixed and change the command. If the predicted cup slides left after either command, that forecast cannot tell a planner which push to choose. Two robotics surveys use this dependence on the action to define the kind of world model a controller needs <Cite id="world-model-survey-2026" /> <Cite id="manip-wm-survey-2026" />. [Try two commands from the same image](/world-models/generative-video/#weak-action-conditioning-is-the-fields-main-bottleneck)
 
 ## A physics engine counts; a photo twin does not
 
@@ -102,7 +102,7 @@ The MuJoCo physics engine is hand-written, but given a state and an action it pr
 
 Dreamer-style methods learn a compact <Term id="latent-dynamics">latent</Term> representation of images, model its temporal dynamics, and learn policies mostly using imagined rollouts. Using one set of hyperparameters, DreamerV3 handled more than 150 tasks <Cite id="dreamerv3-2023" />.
 
-Also: the first Minecraft diamonds from scratch <Cite id="dreamerv3-nature-2025" />, an hour of quadruped training in DayDreamer <Cite id="daydreamer-2022" />, Dreamer 4 learning from unlabeled video <Cite id="dreamer4-2025" />, and [latent dynamics](/world-models/latent-dynamics/).
+DreamerV3 collected diamonds in Minecraft <Cite id="dreamerv3-nature-2025" />. DayDreamer learned to walk with a physical quadruped in about an hour <Cite id="daydreamer-2022" />. Dreamer 4 also learns dynamics from video without action labels <Cite id="dreamer4-2025" />. [See how an imagined rollout works](/world-models/latent-dynamics/).
 
 ### Decoder-free latent: no image, just value
 
@@ -112,7 +112,7 @@ TD-MPC2 predicts next latent states along with rewards and <Term id="value-funct
 
 These video generators also take actions or text prompts ([generative video](/world-models/generative-video/)). Genie 3 generates interactive worlds from text prompts at 24 frames per second, explorable in real time and largely consistent for a few minutes <Cite id="genie-3-2025" />.
 
-Also: Genie 4, which adds audio and can be controlled with Gemini <Cite id="genie-4-2026" />; Cosmos 3, which NVIDIA bills as video generator, scene reader and policy in one <Cite id="cosmos-3-2026" />.
+Genie 4 adds audio and accepts controls from Gemini <Cite id="genie-4-2026" />. NVIDIA’s Cosmos 3 combines video generation, scene interpretation and policy outputs <Cite id="cosmos-3-2026" />.
 
 ### JEPA: predict the representation, never the pixels
 
@@ -148,20 +148,27 @@ Structured world models predict objects, 3D points or facts such as "the cup is 
 | VisualPredicator | Facts it invents | Generalizes better to unfamiliar tasks <Cite id="visualpredicator-2024" /> |
 
 <span id="what-each-paradigm-is-actually-for" />
-## Video models serve evaluation and data; latent models plan without images
+<span id="video-models-serve-evaluation-and-data-latent-models-plan-without-images" />
+## How can a robot use a predicted video?
 
-Video generation models stand in for the world when a policy needs camera images. A world model based on Veo predicted the ranking of Gemini Robotics policies, checked against more than 1,600 real-world evaluation runs <Cite id="veo-world-simulator-2025" />. Planning only needs to compare outcomes and does not require generating an image, so decoder-free latent and JEPA models never draw one.
+A video predictor can guide a physical robot. In Deep Visual Foresight, the robot tried candidate pushes in its video model. It chose a push that moved a designated image point toward the target, acted, then took a fresh camera image before planning again <Cite id="deep-visual-foresight-2016" />.
 
-Also: data from Interactive World Simulator, as useful for policy training as an equal amount of real data <Cite id="interactive-world-simulator-2026" />.
+Other experiments use predicted video to evaluate a policy or supply training examples. A Veo-based evaluator compared its rankings with more than 1,600 physical trials <Cite id="veo-world-simulator-2025" />. Interactive World Simulator compared adding generated and recorded examples to policy training <Cite id="interactive-world-simulator-2026" />.
+
+### What did RobotZero select?
+
+RobotZero takes a starting view and a proposed body movement and predicts both video and contact. Its authors adapted the model with human hand recordings and used the same weights on five robot setups <Cite id="robotzero-2026" />.
+
+For six simulated kitchen tasks, the team replayed **590 recorded attempts** in 59 groups. Each group contained ten candidate motions from the same policy and starting scene. A judge watched four-second video predictions and picked one candidate. The researchers then looked up whether that attempt had succeeded in the simulator. The judge assessed contact from the video. It never saw the model’s separate contact map <Cite id="robotzero-2026" />. [Replay protocol and selection rule](https://arxiv.org/html/2612.03019v1#A3.SS5)
+
+That test asks whether a forecast helps select a good move already in a collection. Testing a controller would require sending the chosen move to the robot, observing where the objects ended up and choosing again. [RobotZero’s downloadable adapter](/data-hardware/open-source-robotics/#which-robotzero-files-can-you-download)
 
 ## Three tests before believing a world-model claim
-
-Fluent output can mask failure.
 
 | Test | Asks | Evidence |
 | --- | --- | --- |
 | Intervention | Change the action, keep history fixed | "Action-marginalized" hallucination, a future that ignores the action, is a measured failure <Cite id="wm-hallucination-2026" /> |
-| Ranking | Does the model order policies as real trials do? | The Veo evaluator compared its predictions with more than 1,600 real policy runs <Cite id="veo-world-simulator-2025" />. |
+| Ranking | Does the model order policies as real trials do? | Compare the order from predicted videos with the order from measured trials <Cite id="veo-world-simulator-2025" />. |
 | Transfer | Repeat both on new objects, contacts, viewpoints and horizons | Video models trained on simple physics failed outside their training range <Cite id="video-physical-law-2024" /> |
 
 Visual quality is the least important criterion: in six video generation models, physical understanding was "severely limited, and unrelated to visual realism" <Cite id="physics-iq-2025" />.

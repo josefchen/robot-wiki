@@ -7,6 +7,7 @@ order: 11
 status: published
 lastReviewed: "2026-12-06"
 citations:
+  - robotzero-2026
   - fast-rua-release-2026
   - open-h-embodiment-2026
   - guided-vtla-2026
@@ -242,6 +243,10 @@ MuJoCo provides the physics engine. Its Menagerie supplies robot models with ind
 Genesis World and Newton publish physics engines. If the robot needs to move an object by contact, measure how far it actually slides under the same push before trusting either simulation <Cite id="genesis-world-2026" /> <Cite id="newton-v1-8-0-2026" />. [Genesis World](https://github.com/Genesis-Embodied-AI/genesis-world) · [Newton](https://github.com/newton-physics/newton)
 
 FTC-Sim runs a school team’s FIRST Tech Challenge control code against simulated motors and sensors. Its configurable delays let a student test what happens when four wheel readings share a bus transaction. [MIT-licensed simulator](https://github.com/Springphy-AI/ftc-sim/tree/ef721ec463a010af8862e93a63a40edfe25ae2a6) · [Compare control-loop timing](/rl-sim2real/testing-a-digital-twin/#how-long-does-a-control-loop-take) <Cite id="ftc-sim-bus-2026" />
+
+### Which RobotZero files can you download?
+
+RobotZero publishes an Apache-2.0 adapter for NVIDIA’s Cosmos3-Nano base model. The download contains the adapter weights and configuration. On 6 December the code repository linked by the authors had no commits. To interpret the videos, follow how the authors scored an existing set of motions <Cite id="robotzero-2026" />. [Adapter files at the checked revision](https://huggingface.co/JiayiWuLeo/RobotZero/tree/1dc97c9f3eb0e15c1e4afd663ebb1b8b5fa1fc96) · [Authors’ code repository](https://github.com/jiayi-wu-umd/RobotZero) · [How the offline test worked](/world-models/taxonomy/#what-did-robotzero-select)
 
 ### Repeat a benchmark
 

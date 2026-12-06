@@ -70,7 +70,7 @@
     },
     "data-hardware/data-market": {
       "published": "2026-11-14T20:33:02Z",
-      "modified": "2026-12-06T01:19:11Z"
+      "modified": "2026-12-06T02:25:41Z"
     },
     "data-hardware/datasets": {
       "published": "2026-08-09T19:01:27Z",
@@ -90,7 +90,7 @@
     },
     "data-hardware/open-source-robotics": {
       "published": "2026-12-05T04:06:14Z",
-      "modified": "2026-12-05T19:36:44Z"
+      "modified": "2026-12-06T02:25:41Z"
     },
     "data-hardware/research-arms-compared": {
       "published": "2026-11-15T08:48:08Z",
@@ -234,7 +234,7 @@
     },
     "rl-sim2real/reward-design-mpc": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T01:45:52Z"
+      "modified": "2026-12-06T02:25:41Z"
     },
     "rl-sim2real/rl-for-robotics": {
       "published": "2026-08-22T21:06:38Z",
@@ -250,7 +250,7 @@
     },
     "rl-sim2real/why-rl-locomotion": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-06T01:50:41Z"
+      "modified": "2026-12-06T02:25:41Z"
     },
     "world-models/evaluation": {
       "published": "2026-09-24T19:27:51Z",
@@ -278,7 +278,7 @@
     },
     "world-models/taxonomy": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-04T10:57:54Z"
+      "modified": "2026-12-06T02:25:41Z"
     },
     "world-models/world-models-vs-simulators": {
       "published": "2026-09-24T19:27:51Z",
@@ -338,7 +338,7 @@
       "modified": "2026-12-05T03:32:11Z"
     },
     "/now/": {
-      "modified": "2026-12-05T19:36:44Z"
+      "modified": "2026-12-06T02:25:41Z"
     },
     "/playground/": {
       "modified": "2026-11-13T07:15:57Z"

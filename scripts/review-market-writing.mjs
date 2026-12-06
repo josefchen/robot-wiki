@@ -2,6 +2,7 @@ import { JSDOM } from 'jsdom';
 
 const publishers = [
   ['Slow Ventures', 'https://snailmail.slow.co/sitemap.xml', '/p/'],
+  ['Yoni Rechtman (99% Derisible)', 'https://99d.substack.com/feed', '/p/'],
   ['Sam Lessin', 'https://wlessin.com/sitemap.xml', '/newsletters/'],
   ['Core Matter', 'https://read.corematter.com/feed', '/p/'],
   ['Essence Venture Capital', 'https://essencevc.beehiiv.com/sitemap.xml', '/p/'],

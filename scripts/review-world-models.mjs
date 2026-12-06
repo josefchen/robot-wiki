@@ -2,6 +2,31 @@ import { JSDOM } from 'jsdom';
 import { DEVELOPMENTS } from '../data/now.ts';
 import { PLANNING_RESULTS_URL, PLANNING_ROUNDS, PLANNING_TRIALS, TIMED_PLANNERS } from '../lib/world-model-figures.ts';
 
+export async function checkRobotZeroSelection(body, read) {
+  const section = body.split('### What did RobotZero select?')[1]?.split(/^#{1,3} /m)[0] ?? '';
+  const url = section.match(/https:\/\/arxiv\.org\/html\/2612\.03019v\d+#A3\.SS5\b/)?.[0];
+  if (!url) throw new Error('Missing the versioned RobotZero candidate-selection protocol.');
+  const dom = new JSDOM(await read(url));
+  try {
+    const protocol = dom.window.document.getElementById('A3.SS5')?.textContent.replace(/\s+/g, ' ') ?? '';
+    const counts = protocol.match(/(\d+) candidates in (\d+) scene groups/);
+    if (!counts || !protocol.includes('same policy and original scene seed per group')) {
+      throw new Error('Could not identify the recorded pool or its grouping.');
+    }
+    const candidates = Number(counts[1]), groups = Number(counts[2]);
+    if (!groups || candidates % groups !== 0) throw new Error('Unrecognized size of the candidate groups.');
+    const perGroup = candidates / groups;
+    const article = section.replaceAll('**', '');
+    return { url, unit: 'recorded simulator attempts grouped by policy and scene', candidates, groups, perGroup,
+      matches: article.includes(candidates + ' recorded attempts') && article.includes('in ' + groups + ' groups') &&
+        perGroup === 10 && article.includes('ten candidate motions') &&
+        protocol.includes('four seconds') && article.includes('four-second video predictions') &&
+        protocol.includes('heatmap is not an input') && article.includes('judge assessed contact from the video') };
+  } finally {
+    dom.window.close();
+  }
+}
+
 export async function checkGripWorld(body, read, story = DEVELOPMENTS.find(row => row.id === 'gripworld-task-errors')) {
   const url = body.match(/https:\/\/arxiv\.org\/html\/2612\.04926v\d+#S4\.T2\b/)?.[0];
   if (!url) throw new Error('Missing the versioned GRIPWorld task results.');

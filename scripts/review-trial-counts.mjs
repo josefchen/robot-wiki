@@ -7,7 +7,7 @@ import { getImage } from '../data/images.ts';
 import { checkActChunks, checkAlarmClock, checkAnyH, checkCleo, checkImpactReference, checkSmolPretraining, checkSudoPicks } from './review-action-evidence.mjs';
 import { checkCrossformerFlight, checkFrontierStops, checkLightNav, checkParkourCourses, checkRoboLineTurns, checkTiltedHeading } from './review-navigation-evidence.mjs';
 import { checkExpoTrials } from './review-expo-ft.mjs';
-import { checkGripWorld, checkPlannerWait } from './review-world-models.mjs';
+import { checkGripWorld, checkPlannerWait, checkRobotZeroSelection } from './review-world-models.mjs';
 import { checkBowlCollection, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkMoonlakeSorts, checkTactileTrials, checkWorldLabsCheckpoints } from './review-transfer-evidence.mjs';
 import { checkConsecutiveChunks, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution } from './review-execution-evidence.mjs';
 import { checkIndexPayout, checkMarketPrices, checkPaidDelivery, checkQuoteTerms, checkReviewScores } from './review-market-prices.mjs';
@@ -267,6 +267,7 @@ async function trackerMeans(body) {
 
 export async function checkTrialCounts() {
   const checks = [
+    ['content/world-models/taxonomy.mdx', body => checkRobotZeroSelection(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkCaptureViews(body, readPublic)],
     ['content/data-hardware/robojev-success-detection.mdx', body => checkDoneSignals(body, readPublic)],
     ['content/data-hardware/hardware-taxonomy.mdx', body => checkArmOrders(body, readPublic)],

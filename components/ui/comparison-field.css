@@ -63,6 +63,11 @@
         text-align: left;
       }
 
+      .comparison-results:has(option[value='predicts']:checked) [data-table-column='predicts'],
+      .comparison-results:has(option[value='space']:checked) [data-table-column='space'],
+      .comparison-results:has(option[value='trainedOn']:checked) [data-table-column='trainedOn'],
+      .comparison-results:has(option[value='primaryUse']:checked) [data-table-column='primaryUse'],
+      .comparison-results:has(option[value='systems']:checked) [data-table-column='systems'],
       .comparison-results:has(option[value='year']:checked) [data-table-column='year'],
       .comparison-results:has(option[value='episodes']:checked) [data-table-column='episodes'],
       .comparison-results:has(option[value='hours']:checked) [data-table-column='hours'],
@@ -78,6 +83,16 @@
         display: table-cell;
       }
     }
+  }
+}
+
+@media screen and (width < 49rem) {
+  /* Keep both column names above a long pair as the reader scrolls. */
+  .paired-comparison thead {
+    position: sticky;
+    top: var(--topbar-height);
+    background: var(--paper);
+    z-index: 1;
   }
 }
 

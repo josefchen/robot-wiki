@@ -61,6 +61,22 @@ export function collectProjects(projects, text, route) {
   }
 }
 
+// An empty project page is meaningful when an author promises a code release.
+// A repository with tags or branches but a broken HEAD needs a separate check.
+export async function gitProjectHead(url) {
+  const options = { timeout: 20000, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } };
+  const head = (await exec('git', ['ls-remote', url, 'HEAD'], options)).stdout.trim();
+  if (head) {
+    const sha = head.split(/\s+/)[0];
+    if (revision.test(sha)) return sha;
+    throw new Error('Invalid HEAD revision in the response.');
+  }
+  if ((await exec('git', ['ls-remote', url], options)).stdout.trim()) {
+    throw new Error('The repository advertises refs but no HEAD.');
+  }
+  return null;
+}
+
 async function projectUpdates(projects, previous, checkedAt) {
   const known = new Map((previous ?? []).map(p => [p.url.toLowerCase(), p]));
   const entries = [...projects.values()].sort((a, b) => a.url.localeCompare(b.url));
@@ -72,10 +88,10 @@ async function projectUpdates(projects, previous, checkedAt) {
       const base = { url, citedRevisions: [...pins].sort(), routes: [...routes].sort(), prior };
       try {
         const sha = hubApi ? (await (await get(hubApi)).json()).sha :
-          (await exec('git', ['ls-remote', '--exit-code', url + '.git', 'HEAD'],
-            { timeout: 20000, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } })).stdout.split(/\s/)[0];
-        if (!revision.test(sha ?? '')) throw new Error('No default-branch revision in the response.');
-        const status = !prior ? 'baseline' : prior.sha === sha ? 'unchanged' : 'revision changed';
+          await gitProjectHead(url + '.git');
+        if (hubApi && !revision.test(sha ?? '')) throw new Error('No default-branch revision in the response.');
+        const status = prior && prior.sha !== sha ? 'revision changed' :
+          sha === null ? 'no published refs' : prior ? 'unchanged' : 'baseline';
         return { ...base, status, lastVerified: { sha, at: checkedAt } };
       } catch (error) {
         return { ...base, status: 'unverified', detail: error.message, lastVerified: prior };

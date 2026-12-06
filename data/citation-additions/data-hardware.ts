@@ -131,6 +131,21 @@ export const ADDITIONS: Citation[] = [
     url: 'https://read.corematter.com/p/state-of-physical-ai-2026', type: 'blog',
   },
   {
+    id: 'rechtman-incidental-data-2026', title: 'The secret third way to build a data business',
+    authors: ['Yoni Rechtman'], year: 2026, venue: '99% Derisible, 4 December',
+    url: 'https://99d.substack.com/p/building-an-incidental-producer', type: 'blog',
+  },
+  {
+    id: 'rechtman-data-to-deployment-2026', title: 'Data to deployment',
+    authors: ['Yoni Rechtman'], year: 2026, venue: '99% Derisible, 6 November',
+    url: 'https://99d.substack.com/p/the-economy-is-the-corpus', type: 'blog',
+  },
+  {
+    id: 'mind-rivian-factory-recordings', title: 'Our first robots are learning on the job',
+    authors: ['Mind Robotics'], year: 2026, venue: 'Company account of data collection at Rivian', accessedOn: '2026-12-06',
+    url: 'https://www.mindrobotics.com/', type: 'docs',
+  },
+  {
     id: 'quist-robot-leasing-2025', title: 'Lets Build Robots That Eat the World',
     authors: ['Will Quist'], year: 2025, venue: 'Snailmail by Slow Ventures',
     url: 'https://snailmail.slow.co/p/will-quist-lets-build-robots-that-eat-the-world', type: 'blog',
