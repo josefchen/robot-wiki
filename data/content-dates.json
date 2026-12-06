@@ -158,7 +158,7 @@
     },
     "manipulation/realtime-execution": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T01:10:36Z"
+      "modified": "2026-12-06T07:35:58Z"
     },
     "manipulation/rl-finetuning": {
       "published": "2026-08-08T21:15:16Z",
@@ -243,7 +243,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-05T23:57:26Z"
+      "modified": "2026-12-06T07:35:58Z"
     },
     "/manipulation/": {
       "modified": "2026-11-22T12:40:49Z"
