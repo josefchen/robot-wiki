@@ -177,6 +177,7 @@ describe('farm goal, dataset filter and the stage note', () => {
     const { container } = render(<DataScaleChart defaultRigs={10} defaultRate="droid-measured" />);
     const note = () => container.querySelector('[data-figure-annotation]')?.textContent ?? '';
     const description = () => container.querySelector('[data-chart-description]')?.textContent ?? '';
+    expect(description()).toContain('Of the 10 recording totals, DROID, TRI lab arms and AgiBot World count physical robot runs. The other 7 count human recordings.');
     expect(note()).toBe('10 part-time robots: 143 yearsto reach 10,000 hours');
     expect(description()).toContain('The 10,000-hour goal takes 143 years.');
     await user.click(screen.getByTestId('collection-goal-one-million'));

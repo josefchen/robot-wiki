@@ -620,8 +620,8 @@ export function DataScaleChart({
             ]}
             description={
               <>
-                The {ROBOT_POINTS.length} collections range from {ROBOT_POINTS[0].magnitude.toLocaleString('en-US')} hours of DROID robot demonstrations
-                to {ROBOT_POINTS[ROBOT_POINTS.length - 1].magnitude.toLocaleString('en-US')} hours of human video for GR00T 2.{' '}
+                Of the {ROWS.length} recording totals, DROID, TRI lab arms and AgiBot World count physical robot runs.
+                The other {ROWS.filter(row => row.kind === 'human-video').length} count human recordings.{' '}
                 Xiaomi reports {stageValue(COMPANY_POINTS[0])} hours.
                 Generalist reports {stageValue(COMPANY_POINTS[1])} hours for GEN-0 and {stageValue(COMPANY_POINTS[2])} for GEN-1.
                 Both companies keep these collections private.{' '}
