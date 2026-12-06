@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { setTimeout as delay } from 'node:timers/promises';
+import { decodeCitationHtml } from '../lib/citation-audit.ts';
 import matter from 'gray-matter';
 import { JSDOM } from 'jsdom';
 import { CITATIONS } from '../data/citations.ts';
@@ -20,6 +21,10 @@ async function readPublic(url) {
   const read = async () => {
     const response = await fetch(url, { signal: AbortSignal.timeout(45000) });
     if (!response.ok) throw new Error('HTTP ' + response.status + ' for ' + url);
+    const contentType = response.headers.get('content-type') ?? '';
+    if (/^(?:text\/html|application\/xhtml\+xml)\b/i.test(contentType)) {
+      return decodeCitationHtml(new Uint8Array(await response.arrayBuffer()), contentType);
+    }
     return response.text();
   };
   try {

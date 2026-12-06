@@ -7,6 +7,16 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'fan-egocentric-prices-2026', title: '半年从蓝海杀入红海，机器人数据生意变天了',
+    authors: ['Junchen Fan'], year: 2026, venue: '洞见新研社 via OFweek, 4 December',
+    url: 'https://robot.ofweek.com/2026-12/ART-8321205-8420-30715043.html', type: 'press',
+  },
+  {
+    id: 'kinetic-data-licence-2026', title: 'Kinetic Blocks Data Licence Agreement',
+    authors: ['Kinetic Blocks'], year: 2026, venue: 'Version 23 September, clauses 1 and 3 and annex C.1',
+    accessedOn: '2026-12-06', url: 'https://www.kineticblocks.com/agreements/dla/read', type: 'docs',
+  },
+  {
     id: 'tola-robot-data-interview-2026', title: 'Physical AI’s data boom is a race to get out of the data business',
     authors: ['Jacob Robbins'], year: 2026, venue: 'PitchBook, interviews with Sophia Lu and Yuguang Yuan',
     accessedOn: '2026-12-06',

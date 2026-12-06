@@ -115,7 +115,7 @@ Stack two cubes in a simulator. The bottom cube pushes up on the top one. The to
 
 Isaac Lab lets the cubes settle for 500 steps in each of 12 simulated environments, then checks all four pairings. An older PhysX sensor filter could return zeros when asked to monitor several nested bodies. The 5 December fix gives each matched body a column. It also rejects a filter that selects only the container holding the bodies <Cite id="isaac-lab-contact-filters-2026" />.
 
-If all four readings are zero, check which bodies the filter selected. To compare the simulated load with a real one, measure the force between two physical blocks. [Two-cube test and force checks](https://github.com/isaac-sim/IsaacLab/blob/061fa8bd3be5c2a51e76158bd9c8fcfec62dc47d/source/isaaclab_ov/test/sensors/test_contact_sensor.py#L413-L481)
+The test measures the push perpendicular to each contact surface. The top cube touches only the bottom cube, so that pair’s reading equals the top cube’s total contact push. The bottom cube also touches the floor. A filter that lists only the two cubes leaves the floor’s push out. To compare the simulated cube-to-cube reading with hardware, put a force sensor between the physical blocks. [Two-cube test and force checks](https://github.com/isaac-sim/IsaacLab/blob/061fa8bd3be5c2a51e76158bd9c8fcfec62dc47d/source/isaaclab_ov/test/sensors/test_contact_sensor.py#L413-L481)
 
 ### Who supplied the robot’s position?
 

@@ -87,7 +87,6 @@ describe('EgoScaleScaling', () => {
     expect(screen.getByTestId('loss-readout')).toHaveTextContent('0.0033');
     expect(screen.getByTestId('loss-readout')).toHaveTextContent('0.0150');
     // The completion fit exceeds 1.0, which is impossible.
-    expect(screen.getByTestId('impossible-note')).toBeInTheDocument();
     expect(screen.getByTestId('projection-summary')).toHaveTextContent(
       /impossible/i,
     );
@@ -111,8 +110,11 @@ describe('EgoScaleScaling', () => {
     fireEvent.click(screen.getByTestId('egoscale-preset-twelve'));
     expect(screen.getByTestId('horizon-readout')).toHaveTextContent('250k h');
     expect(screen.getByTestId('egoscale-preset-twelve')).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByTestId('impossible-note')).toHaveTextContent(/would pass 100%/);
+    expect(screen.getByTestId('projection-summary')).toHaveTextContent(/impossible/);
+    const marker = screen.getByTestId('horizon-marker');
+    const crossing = [marker.getAttribute('cx'), marker.getAttribute('cy')];
     setHorizon(500_000);
+    expect([marker.getAttribute('cx'), marker.getAttribute('cy')]).toEqual(crossing);
     for (const id of ['measured', 'five', 'twelve']) {
       expect(screen.getByTestId(`egoscale-preset-${id}`)).toHaveAttribute('aria-pressed', 'false');
     }
@@ -139,10 +141,9 @@ describe('EgoScaleScaling', () => {
     showLaw();
     fireEvent.change(slider(), { target: { value: String(SLIDER_MAX) } });
     expect(screen.getByTestId('horizon-readout')).toHaveTextContent('1M h');
-    expect(screen.getByTestId('impossible-note')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /reset/i, hidden: true }));
     expect(screen.getByTestId('horizon-readout')).toHaveTextContent('100k h');
-    expect(screen.queryByTestId('impossible-note')).not.toBeInTheDocument();
+    expect(screen.getByTestId('projection-summary')).not.toHaveTextContent(/impossible/);
     expect(screen.queryByTestId('measured-loss-law')).not.toBeInTheDocument();
   });
 

@@ -19,6 +19,7 @@ import { sentences } from '../lib/article-lead.ts';
 import { sourceKey } from '../lib/citation-source-key.ts';
 import { inlineCitationIds } from '../lib/references.ts';
 import { checkTrialCounts } from './review-trial-counts.mjs';
+import { reviewPlotLabels } from './review-plot-labels.mjs';
 import { rankTableOverlap } from './review-table-overlap.mjs';
 import { checkSourceUpdates, collectProjects, reviewDatedReadings } from './review-source-updates.mjs';
 
@@ -529,6 +530,7 @@ const report = {
   linkedReviewDates: reviewDatedReadings(articles, DEVELOPMENTS),
   questionCopy, newsRowReview, renderedFigures, renderedTables, tableEvidenceReview, sourceLists, briefCitationPassages, longSentences: dense.sort((a, b) => b.words - a.words),
   repeatedSentences: repeats, repeatedCitationGroups, sharedPassages: overlaps, sharedEvidence, reviewQueue,
+  plotLabels: values.live ? await reviewPlotLabels() : null,
   liveChecks: values.live ? await checkTrialCounts() : [],
   citationBylines: values.live ? await reviewCitationBylines() : null,
   sourceUpdates: values.live ? await checkSourceUpdates([...articles, newsSources], projects, previousUpdates(), now.toISOString(), sampledIds) : null,
@@ -562,6 +564,11 @@ if (values['out-dir']) {
       console.log('Table pair with', pair.passages, 'shared passages:', pair.tables.map(t => t.route + ' table ' + t.index).join(' and '));
     }
   }
+  if (report.plotLabels?.status === 'checked') {
+    for (const view of report.plotLabels.viewports) {
+      console.log('Plot labels:', view.width, 'px,', view.labels, 'visible text elements,', view.findings.length, 'to inspect');
+    }
+  } else if (report.plotLabels) console.log('Plot labels unverified:', report.plotLabels.detail);
   for (const result of report.liveChecks) console.log(basename(result.article), result.unit ?? result.detail, result.status);
   if (report.sourceUpdates) {
     const { papers, repositories, sampledPapers, marketWriting } = report.sourceUpdates;
@@ -600,3 +607,5 @@ if (report.proseLint.status !== 'passed' || report.liveChecks.some(result => res
 const papers = report.sourceUpdates?.papers;
 if (papers && (papers.status !== 'checked' || papers.abstractReview?.status !== 'checked' || papers.entries.some(e => e.citedOn.length && e.currentStatus === 'withdrawn'))) process.exitCode = 1;
 if (report.sourceUpdates?.sampledPapers.some(e => e.status === 'withdrawn')) process.exitCode = 1;
+
+if (report.plotLabels && (report.plotLabels.status !== 'checked' || report.plotLabels.viewports.some(view => view.findings.length))) process.exitCode = 1;

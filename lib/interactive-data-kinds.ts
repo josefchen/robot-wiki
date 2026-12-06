@@ -446,7 +446,7 @@ export const INTERACTIVE_DATA_CLASSIFICATION: Record<string, InteractiveDataSpec
     kind: 'source-data',
   },
   'interactive:CubeTrials': {
-    // OpenAI's Rubik's-cube trial counts: 2 of 10 with a sensor cube, 0 of 10 with vision for face angles.
+    // OpenAI's two ten-trial rows at the paper's half- and full-scramble thresholds.
     kind: 'source-data',
   },
   'interactive:DataPriceLadder': {

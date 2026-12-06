@@ -93,3 +93,39 @@ test('joint angles reproduce both positions given beside the parameter table', a
   expect(Number(await x.textContent())).toBeCloseTo(0);
   await expect(y).toHaveText('+' + reach.toFixed(2));
 });
+
+for (const width of [320, 1280]) {
+  test(`cube tallies compare the same two sensor setups at both thresholds at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/rl-sim2real/why-rl-locomotion/');
+    const figure = page.locator('[data-figure-frame="cube-trials"]');
+    const sensors = figure.locator('[data-cube-setup="Cube sensors and cameras"]');
+    const cameras = figure.locator('[data-cube-setup="Cameras alone"]');
+    for (const [target, steps, first, second] of [
+      ['Half sequence', 22, 6, 2], ['Full sequence', 43, 2, 0],
+    ] as const) {
+      const button = figure.getByRole('button', { name: target });
+      await expect(button).toBeEnabled();
+      await button.press('Enter');
+      await expect(button).toBeFocused();
+      await expect(button).toHaveAttribute('aria-pressed', 'true');
+      await expect(figure.getByRole('status')).toContainText(`at least ${steps} steps`);
+      await expect(sensors.locator('[data-reached="true"]')).toHaveCount(first);
+      await expect(cameras.locator('[data-reached="true"]')).toHaveCount(second);
+    }
+  });
+}
+
+test.describe('cube trial results without JavaScript', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 844 } });
+  test('the native disclosure contains both thresholds and sensor setups', async ({ page }) => {
+    await page.goto('/rl-sim2real/why-rl-locomotion/');
+    const figure = page.locator('[data-figure-frame="cube-trials"]');
+    await expect(figure.getByRole('button', { name: 'Half sequence' })).toBeDisabled();
+    await figure.locator('[data-figure-fold="method"] > summary').press('Enter');
+    const table = figure.getByRole('table', { name: 'Physical trials at both thresholds' });
+    await expect(table.getByRole('columnheader', { name: 'At least 22 steps' })).toBeVisible();
+    await expect(table.getByRole('row', { name: 'Cameras alone 2 of 10 0 of 10' })).toBeVisible();
+  });
+});

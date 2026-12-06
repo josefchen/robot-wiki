@@ -125,6 +125,19 @@ export async function checkQuoteTerms(body, readPublic) {
       printed: [/4,050 hours/i, /\$30,000/, /one-off licen[sc]e|per purchase/i],
     },
     {
+      id: 'fan-egocentric-prices-2026', label: 'Low-end footage sale prices and collector pay in China',
+      statements: [/最低售价从300-500元\/小时暴跌至15-20元\/小时/, /一线工人的报酬[^。]*?最低甚至只有5元\/小时/],
+      printed: [/lowest selling prices for first-person footage at RMB 15 to 20 per hour/i,
+        /reported RMB 300 to 500/i, /workers received as little as RMB 5 per hour/i],
+    },
+    {
+      id: 'kinetic-data-licence-2026', label: 'Who can sell the recordings and who can sell a trained model',
+      statements: [/one Buyer only \(exclusive\) or to any number of Buyers \(non-exclusive\)/i,
+        /Buyer owns the Models it trains/i, /allow the reconstruction of the Dataset or a substantial part of it/i,
+        /Redistribution and resale.{0,90}(?:prohibited|not permitted)/i],
+      printed: [/sell to more than one buyer/i, /sell a model it trained/i, /cannot reproduce the dataset/i, /cannot resell the recordings/i],
+    },
+    {
       id: 'fofo-construction-order-2026', label: 'Firm construction-data order and optional later orders',
       statements: [/firm purchase commitment of US\$1\.0 million/i,
         /full payment by January 15, 2027, subject to acceptance of each batch/i,

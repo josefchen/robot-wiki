@@ -24,6 +24,7 @@
  * registry is indexed by source mounts, and every entry names the published
  * route that owns its default render.
  */
+import { DEFAULT_CUBE_TARGET, describeCubeTrials } from './cube-trials.ts';
 import { describePickHeight } from './wbc-decomposition.ts';
 import { describeExecution } from './execution-modes.ts';
 import { DEFAULT_LEFT_PERCENT, describeMix } from './latency-chunking.ts';
@@ -459,7 +460,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/cube-trials.tsx',
     route: '/rl-sim2real/why-rl-locomotion/',
     quantityNames: ['trials'],
-    text: 'With a sensor cube reporting its face angles, the simulation-trained hand completed the fixed 43-subgoal scramble in 2 of 10 trials, against 0 of 10 with vision reading the face angles.',
+    text: describeCubeTrials(DEFAULT_CUBE_TARGET.steps),
   },
   {
     component: 'DemoOrSim',

@@ -2,6 +2,8 @@
 
 ## 6 December 2026
 
+A Chinese price report and a marketplace agreement distinguish an hour of filming from a sale or an hour of work. A rereading of OpenAI’s cube trials gives both sensor setups at two finish lines. The weekly sweep now measures plot labels at four reading widths. [Sources, trial counts and screenshots](reviews/2026-12-06-data-prices-and-cube-trials.md)
+
 DeepMind’s Gemini table now identifies which results average several tasks and which measure one task. A December X announcement led to two distinct projects called DexScale, including a public archive where three videos show one physical demonstration. The corpus review found and filled 17 results that previously contained only citations. All 271 visible article tables fit at both phone widths. [Measurements, source records and screenshots](reviews/2026-12-06-task-results.md)
 
 A lab can commission physical test attempts as well as buy demonstrations. XDOF’s five-model report shows why a robot’s own declaration of success needs checking. The market guide and teleoperation guide now distinguish the two purchases. Ten comparisons gained a phone view, including one that keeps a zero-shot score beside the setting where it was measured. [Source checks and desktop and phone comparisons](reviews/2026-12-06-data-evaluation.md)

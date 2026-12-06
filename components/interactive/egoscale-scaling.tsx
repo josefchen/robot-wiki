@@ -324,23 +324,14 @@ export function EgoScaleScaling({
       : ` The paper’s fitted validation loss is ${formatLoss(lawAtHorizon)} at this scale.`;
   }
 
-  // The first note names the end of the measurements and rings the last
-  // measured score; it is written from the left edge because the shaded
-  // region alone is too narrow for it at 375px.
-  const noteRow1 = scoreOffset + ASCENT;
-  const noteRow2 = noteRow1 + LINE;
-  const lastMeasuredPoint: [number, number] = [boundaryX, yScore(lastMeasured.score)];
-  // The second note, only past the crossing, sits low in the shaded region
-  // where the line never goes, and its leader climbs to the crossing.
-  const crossing: [number, number] = [xFor(impossibleHours), yScore(1)];
-  const bendNoteTop = yScore(0.43);
-  const bendLines = ['Here a straight line', 'would pass 100%:', 'impossible, so the', 'real curve must bend'];
-
-  const ringAt: [number, number] | null = pastImpossible
-    ? null
+  const noteY = scoreOffset + ASCENT + 6;
+  // A completion score tops out at 100%. Once the projection goes above it,
+  // keep the marker at the crossing and give the extrapolated value below the plot.
+  const ringAt: [number, number] = pastImpossible
+    ? [xFor(impossibleHours), yScore(1)]
     : extrapolating
       ? [horizonX, yScore(fitAtHorizon)]
-      : lastMeasuredPoint;
+      : [boundaryX, yScore(lastMeasured.score)];
 
   // The readout gives the score as the article and its prediction step
   // write it (0.89) and as a percentage, so the two always agree.
@@ -583,39 +574,20 @@ export function EgoScaleScaling({
               </DirectLabel>
             </g>
 
-            {ringAt ? (
-              <g data-selection="current horizon">
-                <circle
-                  data-testid="horizon-marker"
-                  cx={ringAt[0]}
-                  cy={ringAt[1]}
-                  r={CHART_STROKE.markerRadius + 2}
-                  fill="none"
-                  stroke={highlight}
-                  strokeWidth={CHART_STROKE.trace}
-                />
-              </g>
-            ) : null}
-
+            <circle
+              data-testid="horizon-marker"
+              cx={ringAt[0]}
+              cy={ringAt[1]}
+              r={CHART_STROKE.markerRadius + 2}
+              fill="none"
+              stroke={highlight}
+              strokeWidth={CHART_STROKE.trace}
+            />
             <StageAnnotation
               x={8}
-              y={f(noteRow1)}
-              lines={['Measurements stop at 20,000 hours;', 'everything to the right is a guess']}
-              from={[boundaryX, f(noteRow2 + 6)]}
-              target={lastMeasuredPoint}
+              y={f(noteY)}
+              lines={['Measurements end at 20,000 hours.', 'Shading shows the projected range.']}
             />
-            {pastImpossible ? (
-              <g data-testid="impossible-note">
-                <StageAnnotation
-                  x={RIGHT}
-                  y={f(bendNoteTop)}
-                  anchor="end"
-                  lines={bendLines}
-                  from={[crossing[0], f(bendNoteTop - ASCENT - 2)]}
-                  target={crossing}
-                />
-              </g>
-            ) : null}
           </PlotStage>
         </FigureStage>
       }

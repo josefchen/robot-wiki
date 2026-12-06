@@ -70,7 +70,7 @@
     },
     "data-hardware/data-market": {
       "published": "2026-11-14T20:33:02Z",
-      "modified": "2026-12-06T04:43:55Z"
+      "modified": "2026-12-06T05:44:36Z"
     },
     "data-hardware/datasets": {
       "published": "2026-08-09T19:01:27Z",
@@ -246,11 +246,11 @@
     },
     "rl-sim2real/testing-a-digital-twin": {
       "published": "2026-12-04T19:08:25Z",
-      "modified": "2026-12-05T19:26:20Z"
+      "modified": "2026-12-06T05:44:36Z"
     },
     "rl-sim2real/why-rl-locomotion": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-06T02:44:57Z"
+      "modified": "2026-12-06T05:44:36Z"
     },
     "world-models/evaluation": {
       "published": "2026-09-24T19:27:51Z",

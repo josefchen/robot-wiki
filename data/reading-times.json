@@ -40,7 +40,7 @@
     "minutes": 9
   },
   "manipulation/cross-embodiment": {
-    "words": 1645,
+    "words": 1643,
     "minutes": 8
   },
   "manipulation/knowledge-insulation": {
@@ -72,7 +72,7 @@
     "minutes": 7
   },
   "rl-sim2real/why-rl-locomotion": {
-    "words": 1172,
+    "words": 1207,
     "minutes": 6
   },
   "rl-sim2real/parallel-sim-rl": {
@@ -104,7 +104,7 @@
     "minutes": 7
   },
   "rl-sim2real/testing-a-digital-twin": {
-    "words": 2845,
+    "words": 2882,
     "minutes": 14
   },
   "rl-sim2real/choosing-robot-training-data": {
@@ -172,7 +172,7 @@
     "minutes": 6
   },
   "data-hardware/data-market": {
-    "words": 3501,
+    "words": 3628,
     "minutes": 18
   },
   "data-hardware/research-arms-compared": {
@@ -248,7 +248,7 @@
     "minutes": 14
   },
   "frontier/generalization": {
-    "words": 1625,
+    "words": 1609,
     "minutes": 8
   },
   "frontier/competing-theses": {

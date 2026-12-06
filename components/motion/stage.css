@@ -209,6 +209,15 @@ figure[data-figure-kind='official-mark'] {
   }
 }
 
+/* A 320px phone has a 272px article column. Give plots part of the
+   page gutter so their ticks keep the same reading size as on a 360px phone. */
+@media (width < 360px) {
+  [data-figure-frame]:has(> [data-figure-stage] .motion-stage-svg) {
+    margin-inline: max(-20px, calc((100vw - 360px) / 2));
+    width: auto;
+  }
+}
+
 [data-figure-frame] > [data-figure-header] {
   display: contents;
 }
