@@ -66,32 +66,33 @@ const ROWS: TeleopRig[] = [
     name: 'GELLO',
     family: 'Kinematically matched exoskeleton',
     representatives: ['GELLO for Franka, UR5 and xArm'],
-    costUsd: 300,
-    costNote: 'Parts BOM under $300; excludes the target robot arm',
+    costUsd: 272.18,
+    costNote: 'One UR5 controller, before printing or buying the robot arm',
     dataQuality: 'high',
     dataQualityNote:
       'A scaled kinematic twin of the target arm; joint readings map one-to-one onto robot commands',
     throughput: 'medium',
     throughputNote:
-      'Under $300 and assembles from printed and catalog parts, but each target arm model needs its own build',
+      'Each target arm needs a matching controller assembled from printed and catalog parts',
     embodimentGap: 'low',
     embodimentGapNote:
       'The replica shares the arm joint structure, so the operator feels the arm constraints directly',
     details: {
       cost:
-        'GELLO is built from 3D-printed links and economical off-the-shelf motors, with a parts list under $300 according to the project site. That buys the controller only: the robot arm it drives is a separate cost, so a full GELLO station costs a GELLO plus whatever the target arm costs.',
+        'The authors list $272.18 for the purchased hardware in one UR5 controller, including seven motors, cables and power electronics. Printing the links and gripper and supplying the UR5 are separate costs. The xArm list totals $278.18 and the Franka list totals $287.20.',
       dataQuality:
         'The device is constructed with the same kinematic structure as the target arm, so joint readings map directly onto robot commands with no inverse-kinematics remapping. In the paper user study with 12 participants and 5 tasks on a bimanual pair of UR5 arms, GELLO produced more reliable and more efficient demonstration collection than VR controllers or a 3D spacemouse.',
       throughput:
-        'The paper describes assembly as straightforward and requiring minimal technical expertise, and neither the paper nor the project site publishes a build time. Parts are printed or off the catalog, so duplicating a station is cheap. The constraint is universality: every new robot model needs its own kinematically matched design, and the published builds cover Franka, UR5 and xArm.',
+        'Each robot model needs a controller with matching joints. The paper describes builds for Franka, UR5 and xArm. The assembly guide also covers passive and active controllers for YAM.',
       embodimentGap:
         'Because the replica is a small-scale, kinematically equivalent version of the target arm, the operator controls it directly in joint space and can feel joint limits and singularities through the linkage, which the paper credits with more reliable teleoperation.',
     },
     links: [
       { label: 'GELLO paper', url: 'https://arxiv.org/abs/2309.13037' },
-      { label: 'Project site', url: 'https://wuphilipp.github.io/gello/' },
+      { label: 'UR5 parts list', url: 'https://docs.google.com/document/d/1bdvqPiW4jI5PJm6aIFizhcTuyVJZGEIgqbJe92IoyaM/mobilebasic#h.f7hzfvpx3f7v' },
+      { label: 'Project site', url: 'https://wuphilipp.github.io/gello_site/' },
     ],
-    sources: ['gello-2023'],
+    sources: ['gello-2023', 'gello-assembly-guide'],
   },
   {
     id: 'umi',

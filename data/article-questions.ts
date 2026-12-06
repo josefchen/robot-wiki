@@ -93,6 +93,7 @@ const questions: readonly ArticleQuestion[] = [
   {
     label: 'What did the original GELLO controllers cost in parts?',
     href: '/data-hardware/teleop-rigs/#gello-copies-the-arm-in-printed-parts',
+    citations: ['gello-assembly-guide', 'gello-2023'],
   },
   {
     label: 'How far can robot arms reach, and how precisely can they return to the same spot?',

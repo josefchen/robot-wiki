@@ -53,7 +53,10 @@ describe('TeleopRigMatrix', () => {
     const gello = rowNamed('GELLO') as HTMLElement;
     expect(
       within(gello).getAllByRole('cell')[1].textContent,
-    ).toContain('$300');
+    ).toContain('$272.18');
+    expect(within(gello).getByRole('link', { name: 'UR5 parts list' })).toHaveAttribute(
+      'href', expect.stringContaining('#h.f7hzfvpx3f7v'),
+    );
     const umi = rowNamed('UMI') as HTMLElement;
     expect(within(umi).getAllByRole('cell')[1].textContent).toContain('$371');
   });
