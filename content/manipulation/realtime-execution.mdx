@@ -65,7 +65,9 @@ seeAlso:
 import { ControlLoopBudget } from '@/components/interactive/control-loop-budget';
 import { ExecutionModes } from '@/components/interactive/execution-modes';
 
-In real-time execution, while the policy is computing what actions to perform next, the robot will continue to execute actions according to its controller's clock. If actions are issued at a rate of 50 commands a second, cameras, network communication, and the model must operate within a budget of 20 ms. How actions from different plans are spliced together impacts the robot's behavior <Cite id="real-time-chunking-2025" />.
+At 50 Hz, the robot controller sends a command every 20 ms. An action chunk gives it several commands to play while the policy computes the next chunk from a newer observation. The new chunk must arrive before the queued commands run out.
+
+In the [four-step example in Figure 3](https://arxiv.org/html/2506.07339v2#S2.F3), the controller plays four commands from the old chunk during inference. Real-Time Chunking uses those commands to guide the next chunk. The controller takes its fifth command from that new chunk <Cite id="real-time-chunking-2025" />.
 
 <Image id="rtc-candle-lighting-2025" />
 

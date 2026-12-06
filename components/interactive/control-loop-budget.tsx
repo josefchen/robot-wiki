@@ -413,7 +413,7 @@ export function ControlLoopBudget({
       figureId="control-loop-budget"
       className={className}
       kicker="Control-loop budget"
-      heading={`Choosing a move takes ${(inferenceMs / CONTROL_PERIOD_MS).toFixed(1)} times the available time`}
+      heading={`One prediction takes ${(inferenceMs / CONTROL_PERIOD_MS).toFixed(1)} times the command interval`}
       controls={
         <PresetGroup<Computer>
           label="Where the model runs"
@@ -484,14 +484,16 @@ export function ControlLoopBudget({
           data-testid="beat-feeder-stage"
         >
           <p className="mb-2 font-sans text-[14px] leading-normal text-text" data-testid="control-time-comparison">
-            Choosing a move takes <strong className="font-mono text-[24px]">{inferenceMs.toFixed(1)}</strong> milliseconds; the arm has{' '}
-            <strong className="font-mono text-[24px]">{CONTROL_PERIOD_MS}</strong> milliseconds between commands. That is{' '}
-            <strong className="font-mono text-[24px]">{(inferenceMs / CONTROL_PERIOD_MS).toFixed(1)}</strong> times the available time.
+            This illustration uses one command per prediction. Each prediction takes{' '}
+            <strong className="text-[24px] tabular-nums">{inferenceMs.toFixed(1)}</strong> milliseconds.
+            Commands go out every <strong className="text-[24px] tabular-nums">{CONTROL_PERIOD_MS}</strong> milliseconds.
           </p>
           {stage}
         </AnatomyStage>
       }
-      caption={loopCloses(inferenceMs) ? "This computer chooses a move before the next motor command is due." : `This computer takes ${(inferenceMs / CONTROL_PERIOD_MS).toFixed(1)} command intervals to choose a move; the arm must wait or reuse old orders.`}
+      caption={loopCloses(inferenceMs)
+        ? 'The computer finishes by the next controller tick.'
+        : 'The arm repeats its last command between predictions. A controller with a buffered action chunk can play the remaining commands in order.'}
       method={
         <>
           <p data-testid="model-assumption-note">

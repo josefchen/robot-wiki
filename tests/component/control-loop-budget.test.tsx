@@ -31,17 +31,17 @@ describe('ControlLoopBudget', () => {
   it('leads with the takeaway, two computer presets and the beats', () => {
     const { container } = render(<ControlLoopBudget />);
     expect(container.querySelector('[data-figure-title]')).toHaveTextContent(
-      "Choosing a move takes 2.6 times the available time",
+      'One prediction takes 2.6 times the command interval',
     );
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Control-loop budget');
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      "This computer takes 2.6 command intervals to choose a move; the arm must wait or reuse old orders.",
+      'The arm repeats its last command between predictions.',
     );
     expect(screen.getByRole('button', { name: "Robot's own computer" })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
-    expect(screen.getByTestId('control-time-comparison')).toHaveTextContent('Choosing a move takes 52.6 milliseconds; the arm has 20 milliseconds between commands. That is 2.6 times the available time.');
+    expect(screen.getByTestId('control-time-comparison')).toHaveTextContent('This illustration uses one command per prediction. Each prediction takes 52.6 milliseconds. Commands go out every 20 milliseconds.');
     const timingBasis = screen.getByText(/Computer timings are predictions from VLA-Perf, a robot timing study/);
     expect(timingBasis.closest('details')).toBeNull();
     expect(timingBasis).toHaveTextContent('values for other model sizes are illustrative.');
@@ -68,7 +68,8 @@ describe('ControlLoopBudget', () => {
     );
     expect(container.querySelector('[data-readout]')).toHaveTextContent('50 of 50 beats a second get one');
     expect(verdict()).toHaveTextContent('closes at 50 Hz');
-    expect(screen.getByTestId('control-time-comparison')).toHaveTextContent('Choosing a move takes 6.2 milliseconds; the arm has 20 milliseconds between commands. That is 0.3 times the available time.');
+    expect(screen.getByTestId('control-time-comparison')).toHaveTextContent('Each prediction takes 6.2 milliseconds. Commands go out every 20 milliseconds.');
+    expect(container.querySelector('[data-figure-caption]')).toHaveTextContent('The computer finishes by the next controller tick.');
     expect(screen.getByTestId('hz-readout')).toHaveTextContent('163 Hz');
     // The slider still shows the robot's own computer on the teaching curve.
     expect(screen.getByTestId('latency-readout')).toHaveTextContent('52.6 ms');
@@ -92,10 +93,10 @@ describe('ControlLoopBudget', () => {
   });
 
   it('misses the loop badly at the π0-L end of the slider', () => {
-    render(<ControlLoopBudget />);
+    const { container } = render(<ControlLoopBudget />);
     fireEvent.change(slider(), { target: { value: '9.1' } });
     expect(screen.getByTestId('latency-readout')).toHaveTextContent('256.4 ms');
-    expect(screen.getByTestId('control-time-comparison')).toHaveTextContent('That is 12.8 times the available time.');
+    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('One prediction takes 12.8 times the command interval');
     expect(verdict()).toHaveTextContent(/does not close/i);
     expect(screen.getByTestId('missed-readout')).toHaveTextContent('12');
   });
