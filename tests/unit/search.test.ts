@@ -35,6 +35,15 @@ describe('toSearchHits', () => {
     expect(result).toBe('<mark>Real</mark> <mark>humanoids</mark> at work');
   });
 
+  it('shows the complete authored introduction when the search window starts inside the heading', async () => {
+    const title = 'World Models vs Physics Simulators';
+    const intro = 'Learned dynamics, physics engines and hybrids compared as robot simulators.';
+    const content = title + '. ' + intro + ' MuJoCo computes the next step.';
+    const plain = 'vs Physics Simulators. ' + intro + ' MuJoCo computes the';
+    expect(await excerpt(title, plain, content, 'robot simulator'))
+      .toBe('Learned dynamics, physics engines and hybrids compared as <mark>robot</mark> <mark>simulators</mark>.');
+  });
+
   it('keeps the complete deck for a title match, including an escaped comparison and decimal', async () => {
     const plain = 'Control. A 3.5 mm gap is < 5 mm & visible. The next';
     expect(await excerpt('Control', plain, plain + ' sentence.', 'control')).toBe('A 3.5 mm gap is &lt; 5 mm &amp; visible.');
@@ -660,6 +669,8 @@ describe('reader questions in prose search', () => {
     ['robot simulator wiki', 'robot simulator'],
     ['robotic kinematics WIKI', 'robotic kinematics'],
     ['Shadow Robot on Robot Wiki', 'Shadow Robot'],
+    ['What is a robot simulator on Robot Wiki?', 'What is a robot simulator?'],
+    ['robot simulator wiki?', 'robot simulator'],
     ['Robot Wiki', 'Robot Wiki'],
     ['ROS Wiki', 'ROS Wiki'],
     ['what is a wiki', 'what is a wiki'],

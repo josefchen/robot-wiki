@@ -12,6 +12,7 @@ import {
   type KeyboardEvent,
 } from 'react';
 import { arxivPaper, findPaperCitations } from '@/lib/arxiv-search';
+import { wikiSearchSubject } from '@/lib/wiki-search-subject';
 import { IntentLink } from '@/components/ui/intent-link';
 import {
   createPagefindClient,
@@ -114,7 +115,7 @@ export function SearchInterface({
   }
 
   const trimmed = query.trim();
-  const paper = arxivPaper(trimmed);
+  const paper = arxivPaper(wikiSearchSubject(trimmed));
   const paperId = paper?.id;
   const PageResultLink = paperId ? 'a' : IntentLink;
   const [attempt, setAttempt] = useState(0);

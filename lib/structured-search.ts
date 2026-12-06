@@ -686,9 +686,17 @@ export async function createStructuredSearchClient(): Promise<StructuredSearchCl
           .filter(hit => !requested || hit.type === requested);
         return mentioned.length ? mentioned : descriptiveMatches(words, question, index, requested);
       }
-      // For a wiki-qualified topic, each directory match must cover the topic.
-      // A company called “Shadow Robot” alone cannot answer “robot simulator wiki”.
-      return toStructuredHits(index.search(query, query !== input.trim() ? { combineWith: 'AND' } : {}));
+      if (query === input.trim()) return toStructuredHits(index.search(query));
+      const matches = index.search(query, { combineWith: 'AND' });
+      // Several companies share a simulation category even when their own
+      // descriptions cover only hardware. Prefer entries that explain the match.
+      const hasTopic = words.some(word => productWord(word) !== 'robot');
+      const described = matches.filter(item => {
+        const visible = new Set(nameWords(item.title + ' ' + item.snippet).map(foldGreekToAscii).map(productWord));
+        return Object.keys(item.match).map(productWord).some(word =>
+          (!hasTopic || word !== 'robot') && visible.has(word));
+      });
+      return toStructuredHits(described.length ? described : matches);
     },
   };
 }

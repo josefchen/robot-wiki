@@ -32,8 +32,10 @@ describe('structured entity search in reader questions', () => {
       const client = await createStructuredSearchClient();
       const ids = async (query: string) => (await client.search(query)).map(hit => hit.id);
       const simulators = await ids('robot simulator wiki');
+      expect(simulators[0]).toBe('company:nvidia-robotics');
       expect(simulators).toContain('company:applied-intuition');
       expect(simulators).not.toContain('company:shadow-robot');
+      expect(simulators).not.toContain('company:xdof');
       expect((await ids('Shadow Robot on Robot Wiki'))[0]).toBe('company:shadow-robot');
       expect(await ids('Where can I buy a Swiss fishing licence?')).toEqual([]);
       expect(await ids('Swiss fishing licence application instructions')).toEqual([]);

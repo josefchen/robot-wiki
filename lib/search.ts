@@ -330,7 +330,11 @@ function resultExcerpt(entry: PagefindResultData, title: string, query: string) 
   const plain = entry.plain_excerpt;
   const content = entry.content;
   const original = entry.excerpt ?? '';
-  if (!plain || !content?.startsWith(plain) || !plain.startsWith(title)) return original;
+  if (!plain || !content?.startsWith(title)) return original;
+  // A match window can start halfway through the title. It still overlaps
+  // the introduction when the following text agrees with the start of the page.
+  const start = content.slice(0, title.length + plain.length).indexOf(plain);
+  if (start < 0 || start >= title.length || start + plain.length < title.length) return original;
 
   // Whitespace alone can join a subject to its verb in an ordinary sentence.
   const boundary = /^(?:[.!?。！？]\s*|$)/u.exec(content.slice(title.length));
@@ -343,7 +347,7 @@ function resultExcerpt(entry: PagefindResultData, title: string, query: string) 
   // Sentence segmentation preserves decimals, initials and non-Latin stops.
   const lead = firstExcerptSentence(body);
   const complete = !!lead && lead.length <= 240 && (lead === body || /[.!?。！？][”’"')\]]*$/u.test(lead));
-  const rest = plain.slice(offset).trim();
+  const rest = plain.slice(offset - start).trim();
   const terms = tokenize(query);
   const matchesTerm = (word: string, term: string) =>
     /\p{N}/u.test(term) ? word === term : word.startsWith(term);
