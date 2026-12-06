@@ -5179,7 +5179,7 @@ export const CITATIONS: Citation[] = [
   {
     id: 'gello-assembly-guide',
     title: 'GELLO Assembly Instructions',
-    authors: ['GELLO project contributors'],
+    authors: ['GELLO'],
     year: 'n.d.',
     accessedOn: '2026-12-06',
     url: GELLO_UR5_PARTS_URL,
