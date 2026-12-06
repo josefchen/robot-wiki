@@ -7,6 +7,14 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'seeingtouch-2026', title: 'SeeingTouch: Grounding Touch in Vision for Contact-Rich Manipulation',
+    authors: ['Zhiyuan Zhang', 'Md Rakibul Islam Prince', 'Katherine Pesetski', 'Davood Soleymanzadeh',
+      'Bihao Zhang', 'Jiuzhou Lei', 'Yicong Wang', 'Parth Yadav', 'Adyaa Khera', 'Cyrus Chan',
+      'Beiwen Li', 'Xiao Liang', 'Minghui Zheng', 'Yu She'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.06044',
+    url: 'https://arxiv.org/abs/2612.06044v1', type: 'paper',
+  },
+  {
     id: 'fast-rua-2026', title: 'Fast-RUA: Post-Training a Real-Time Robot-Use Agent',
     authors: ['Yanjiang Guo', 'Haodong Yan', 'Zhide Zhong', 'Tun Ban', 'Xiang Ji', 'Chenxin Liu', 'Yichen Liu', 'Qingzhou Lu', 'Yibo Ma', 'Chengming Shi', 'Qingyuan Yang', 'Puzhen Yuan', 'Shunkai Zhou', 'Xiang Zhu', 'Haoang Li', 'Jianyu Chen'],
     year: 2026, venue: 'arXiv preprint', arxiv: '2612.06021',

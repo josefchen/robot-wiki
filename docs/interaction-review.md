@@ -2,6 +2,8 @@
 
 ## 6 December 2026
 
+Balancing the load on a moving glass leaves it sliding. The two dials now let a reader see that happen. A new physical comparison follows one peg task across three fingertips and shows a data buyer which contact readings the cameras recorded. [Experiment, sources and screenshots](reviews/2026-12-06-touch-evidence.md)
+
 A kitchen recording lets a reader compare the moment a label was spoken with the twelve seconds it describes. The recording chart now gives TRI’s physical arms their own 468-hour count, and the dataset guide follows one spoken request through five labelled robot movements. [Original recordings, source counts and chart screenshots](reviews/2026-12-06-recording-labels.md)
 
 A check at a repository’s top level missed three nested samples. A camera fault hid a factory task’s ending. Readers can inspect both examples and follow each maker’s file to its licence on a small screen. [Sources, before-and-after measurements and screenshots](reviews/2026-12-06-recording-quality-and-maker-files.md)

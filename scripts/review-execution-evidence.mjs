@@ -37,6 +37,35 @@ function successes(percent, denominator) {
   return successfulTrials(percent, denominator) + ' of ' + denominator;
 }
 
+export async function checkSeeingTouch(body, read) {
+  const url = 'https://arxiv.org/html/2612.06044v1#S5.T5';
+  const { rows, denominator } = await trialTable(url, read, /(\d+) trials per method, task, and sensor/i);
+  const policy = rows.find(row => row[0] === 'SeeingTouch-WAM');
+  if (!policy || rows[0]?.slice(1, 3).join('|') !== 'Gear Assembly|Peg-in-Hole' ||
+      rows[1]?.slice(1, 7).join('|') !== 'DM-Tac|GelS.|Flexi.|DM-Tac|GelS.|Flexi.') {
+    throw new Error('SeeingTouch methods, sensors or task columns changed');
+  }
+  const labels = ['DM-Tac, used for training', 'GelSight Mini, new to the policy', 'FlexiTac, new to the policy'];
+  const results = labels.map((sensor, index) => {
+    const counts = [policy[1 + index], policy[4 + index]].map(rate => successfulTrials(rate, denominator));
+    const printed = articleCells(body, sensor);
+    return { sensor, counts, matches: counts.map(n => n + ' of ' + denominator).join('|') === printed.join('|') };
+  });
+  const unseen = results.slice(1).flatMap(row => row.counts);
+  const finished = unseen.reduce((sum, n) => sum + n, 0);
+  const attempts = denominator * unseen.length;
+  const rate = 100 * finished / attempts;
+  const datasetUrl = body.match(/https:\/\/huggingface\.co\/datasets\/ZhiyuanZhangZhiyuan\/SeeingTouch\/blob\/[a-f0-9]{40}\/release\/dataset_index\.json/)?.[0];
+  if (!datasetUrl) throw new Error('Missing revision of the SeeingTouch demonstration index');
+  const index = JSON.parse(await read(datasetUrl.replace('/blob/', '/resolve/')));
+  const split = index['peg/vision_led'];
+  return { url, datasetUrl, unit: 'hardware completions per sensor and task, and separate training and validation recordings',
+    results, finished, attempts, split, matches: results.every(row => row.matches) &&
+      rate === Number(policy[7]) && body.includes(`reported ${rate}% is **${finished} of ${attempts} attempts**`) &&
+      Boolean(split && split.episodes === split.n_train + split.n_val &&
+        body.includes(`${split.n_train} training recordings and ${split.n_val} validation recordings with the display on`)) };
+}
+
 export async function checkFastRuaTrials(body, read) {
   const url = 'https://arxiv.org/html/2612.06021v1#S4.T2';
   const { rows, denominator } = await trialTable(url, read, /(\d+) trials per task/);

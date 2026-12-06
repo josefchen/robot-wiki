@@ -11,7 +11,7 @@ import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkCartonArchive, checkDexScale, checkGeminiTasks } from './review-task-results.mjs';
 import { checkGripWorld, checkPlannerWait, checkRobotZeroSelection } from './review-world-models.mjs';
 import { checkBowlCollection, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkMoonlakeSorts, checkTactileTrials, checkTouchTwin, checkWorldLabsCheckpoints } from './review-transfer-evidence.mjs';
-import { checkConsecutiveChunks, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution } from './review-execution-evidence.mjs';
+import { checkConsecutiveChunks, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution, checkSeeingTouch } from './review-execution-evidence.mjs';
 import { checkBuildVideoQuote, checkEgoHomePlate, checkGelloParts, checkIndexPayout, checkMarketPrices, checkPaidDelivery, checkPerceptronTimeline, checkQuoteTerms, checkReviewScores, checkScoredAttempts } from './review-market-prices.mjs';
 import { checkAgiBotAttempts, checkCameraFault, checkEpicNarration, checkHeirSessions, checkNestedSample, checkRoboMindCounts, checkTriRecordingHours } from './review-dataset-evidence.mjs';
 import { checkSurgicalDecisions, checkSutureTrials } from './review-surgical-decisions.mjs';
@@ -308,6 +308,7 @@ export async function checkTrialCounts() {
     ['content/manipulation/diffusion-policy.mdx', body => checkPushTExecution(body, readPublic)],
     ['content/manipulation/realtime-execution.mdx', body => checkFrequencyCalls(body, readPublic)],
     ['content/frontier/dexterity.mdx', body => checkGuidedTouch(body, readPublic)],
+    ['content/frontier/dexterity.mdx', body => checkSeeingTouch(body, readPublic)],
     ['content/manipulation/realtime-execution.mdx', body => checkAnyH(body, readPublic)],
     ['content/frontier/reliability-gap.mdx', body => checkAlarmClock(body, readPublic)],
     ['content/manipulation/rl-finetuning.mdx', body => checkExpoTrials(body, readPublic)],

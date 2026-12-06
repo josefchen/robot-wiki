@@ -1,14 +1,18 @@
 'use client';
 
-import { useRef, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { AnimatedElement, AnimatedGroup } from '@/components/motion/animated';
-import { clamp01, smooth } from '@/components/motion/easing';
+import { clamp01 } from '@/components/motion/easing';
+import { useSceneTime, useStaticTime } from '@/components/motion/scene-context';
 import { SceneMount } from '@/components/motion/scene-mount';
 import { StageSvg } from '@/components/motion/stage';
 import { beatSpans, locate, type SceneDefinition } from '@/components/motion/timeline';
 import { LegendItem } from '@/components/ui/instrument';
 import { Dots, Line, Solid, Wire } from '@/components/iso/react/draw';
 import {
+  BALANCE_GRIP_N,
+  BALANCED_SECONDS,
+  BRAKING_SECONDS,
   EXTRA_LOAD_N,
   FINGER_PARTS,
   GLASS_MOUTH,
@@ -22,27 +26,25 @@ import {
   GRIP_HOLD_N,
   GRIP_REGRIP_N,
   PARTS,
+  RESPONSE_SECONDS,
   SIGHT,
   SLIP_DIAL_MATRIX,
   SLIP_DIAL_R,
   SLIP_FACE,
-  SLIP_MM,
   TAXELS,
   TAXEL_FRAME,
   TAXEL_MATRIX,
   VIEW_BOX,
-  catchGrip,
   fingerShift,
+  glassMotion,
   glassShift,
   gripDialDegrees,
-  holdingN,
   needlePath,
   padAt,
   plungerAt,
   slipDialDegrees,
   squeezeFor,
   threadsAt,
-  weightN,
   type Part,
   type Slot,
 } from '@/components/iso/figures/slip-test-stand';
@@ -52,8 +54,8 @@ import type { SolidPaths } from '@/components/iso/iso-kit';
  * Tactile slip: a two-finger robot hand holds a glass while a camera looks
  * on from the side. The fingers hide the contact points from the camera,
  * so when the glass slips only the fingertip sensors notice; they trigger
- * a firmer grip. The poster still is the caught slip: the glass sits 3 mm
- * lower on the stand's dial, the fingertip pads are lit and the grip dial
+ * a firmer grip. In the poster the glass rests lower on the stand's dial,
+ * the fingertip pads are lit and the grip dial
  * reads the firmer squeeze. Status: schematic.
  *
  * The stage is a slip test stand (the isometric figure kit,
@@ -69,89 +71,58 @@ export const TACTILE_SLIP_SCENE: SceneDefinition = {
   id: 'tactile-slip',
   title: 'Touch catches a slipping glass',
   kicker: 'Tactile sensing',
-  headline: 'Touch detects sliding where the fingers hide the contact',
+  headline: 'How much grip stops a sliding glass?',
   beats: [
     {
       id: 'grasp',
-      caption: 'Two pads hold the glass. The camera looks at the back of one finger, which hides the contact.',
+      caption: 'Each pad presses inward with 4 N. Friction holds the glass still. The near finger hides the contact from the camera.',
     },
     {
       id: 'slip',
       duration: 'long',
       linear: true,
-      caption: 'An extra downward pull makes the glass slide. The left dial follows the glass.',
+      caption: 'An extra 0.8 N pulls down. The glass picks up speed while the grip stays at 4 N per pad. The fingertips sense the slide.',
     },
     {
       id: 'touch',
-      caption: 'The pads sense sliding. The controller raises the grip until friction supports the load.',
+      linear: true,
+      caption: 'Friction balances the downward load. The glass keeps sliding at 45 mm/s. The left dial turns while the grip dial stays still.',
     },
     {
       id: 'recap',
+      linear: true,
       caption:
-        'The glass stops lower than it started. The left dial shows how far it slid. The right shows the force from each pad.',
+        'At 6 N per pad, friction slows the glass to a stop 3.1 mm lower. The pads keep that grip to hold it there.',
     },
   ],
 };
 
 /** The method note: what the scene is and what it does not claim. */
 export const TACTILE_SLIP_METHOD_NOTE =
-  `This schematic adds a ${EXTRA_LOAD_N} N downward pull to a held glass. Friction at both pads supports the load again as the grip increases. The ${SLIP_MM} mm travel is chosen for the drawing. The single recovery illustrates the control rule.`;
+  `The schematic uses a 300 g glass and a friction coefficient of 0.4 at each pad for both sliding and holding. A steady ${EXTRA_LOAD_N} N pull adds to the weight. The controller waits ${RESPONSE_SECONDS * 1000} ms before balancing the load, then another ${BALANCED_SECONDS * 1000} ms before braking. These chosen delays set the stopping distance. Playback slows each step. Once the glass rests, friction supports just the downward load.`;
 
 const SPANS = beatSpans(TACTILE_SLIP_SCENE.beats);
 const progress = (t: number, index: number) =>
   clamp01((t - SPANS[index].start) / SPANS[index].duration);
 
-/** The load on the grip once the slip starts: the glass's weight plus the authored extra load. */
-const LOAD_N = weightN() + EXTRA_LOAD_N;
-
-/**
- * When the rising grip catches the glass: the first moment in the third
- * beat at which two pads hold the load by friction (2 μ N ≥ load). Until
- * then the glass slides; it stops there, SLIP_MM lower.
- */
-export const CATCH_T = (() => {
-  const need = (catchGrip(LOAD_N) - GRIP_HOLD_N) / (GRIP_REGRIP_N - GRIP_HOLD_N);
-  let lo = 0;
-  let hi = 1;
-  for (let step = 0; step < 40; step += 1) {
-    const mid = (lo + hi) / 2;
-    if (smooth(mid) < need) lo = mid;
-    else hi = mid;
-  }
-  return SPANS[2].start + hi * SPANS[2].duration;
-})();
-
 const r2 = (value: number) => Number(value.toFixed(2));
 
 export function tactileSlipFrame(t: number) {
-  const correction = smooth(progress(t, 2));
-  const grip = GRIP_HOLD_N + (GRIP_REGRIP_N - GRIP_HOLD_N) * correction;
-  const start = SPANS[1].start;
-  const sliding = t > start && t < CATCH_T;
-  const slid = clamp01((t - start) / (CATCH_T - start));
-  return {
-    slip: progress(t, 1),
-    correction,
-    recap: smooth(progress(t, 3)),
-    /** Newtons each pad presses with. */
-    grip,
-    /** Whether the glass is sliding at t, and how far it has gone (mm). */
-    sliding,
-    slipMm: SLIP_MM * slid,
-    /** Whether the grip holds the load at t (it holds before the slip starts too). */
-    holds: t <= start || holdingN(grip) >= LOAD_N,
-  };
+  const beat = locate(SPANS, t).index;
+  const grip = [GRIP_HOLD_N, GRIP_HOLD_N, BALANCE_GRIP_N, GRIP_REGRIP_N][beat];
+  const slip = progress(t, 1);
+  const motion = glassMotion(
+    slip * RESPONSE_SECONDS,
+    progress(t, 2) * BALANCED_SECONDS,
+    Math.min(2 * progress(t, 3), 1) * BRAKING_SECONDS,
+  );
+  const correction = (grip - GRIP_HOLD_N) / (GRIP_REGRIP_N - GRIP_HOLD_N);
+  return { ...motion, beat, grip, slip, correction, sliding: motion.speedMmPerSecond > 0 };
 }
 
-/** The touch cells: faint at rest, flickering while the glass slides, then lit as the hand squeezes. */
+/** Highlight the contact once slip is detected, without a fictitious oscillating signal. */
 const touchOpacity = (t: number) => {
-  const frame = tactileSlipFrame(t);
-  if (t >= CATCH_T) return r2(0.6 + 0.4 * frame.correction);
-  if (frame.sliding) {
-    const u = (t - SPANS[1].start) / (CATCH_T - SPANS[1].start);
-    return r2(0.45 + 0.3 * Math.abs(Math.sin(u * Math.PI * 3.5)));
-  }
-  return 0.3;
+  return t <= SPANS[0].end ? 0.3 : 1;
 };
 
 /** The one lit part, beat by beat: the camera's line of sight, the slip dial's needle, then the fingertip pads. */
@@ -331,12 +302,30 @@ function TactileSlipStage() {
   );
 }
 
-const READOUTS = [
-  `Holding · ${GRIP_HOLD_N} N per pad`,
-  `Sliding · an extra ${EXTRA_LOAD_N} N pulls down`,
-  'Grip correction · watch the right dial',
-  `Stopped ${SLIP_MM} mm lower · final grip ${GRIP_REGRIP_N} N per pad`,
-];
+function slipReadout(t: number) {
+  const { beat, grip, slipMm, speedMmPerSecond, sliding } = tactileSlipFrame(t);
+  if (beat === 0) return `Holding · ${grip} N per pad`;
+  if (!sliding) return `Stopped ${slipMm.toFixed(1)} mm lower · ${grip} N per pad`;
+  const state = ['Holding', 'Speeding up', 'Steady speed', 'Braking'][beat];
+  const speed = speedMmPerSecond < 1 ? '<1' : String(Math.round(speedMmPerSecond));
+  return `${state} · ${r2(grip)}\u00a0N\u00a0per\u00a0pad · ${slipMm.toFixed(1)}\u00a0mm\u00a0down · ${speed}\u00a0mm/s`;
+}
+
+function SlipReadout() {
+  const time = useSceneTime();
+  const poster = useStaticTime();
+  const node = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    if (!time) return;
+    const apply = (t: number) => {
+      const reading = slipReadout(t);
+      if (node.current && node.current.textContent !== reading) node.current.textContent = reading;
+    };
+    apply(time.get());
+    return time.on('change', apply);
+  }, [time]);
+  return <span aria-live="off" ref={node}>{slipReadout(poster)}</span>;
+}
 
 export function TactileSlip({ className }: { className?: string }) {
   return (
@@ -349,13 +338,15 @@ export function TactileSlip({ className }: { className?: string }) {
         <LegendItem series="held-object" swatch={<span aria-hidden className="inline-block h-2.5 w-3 border"
           style={{ borderColor: 'var(--role-state-graphic)' }} />}>glass</LegendItem>
         <LegendItem series="contact-action" swatch={<span aria-hidden className="inline-block h-3 w-0.5"
-          style={{ backgroundColor: 'var(--role-action-graphic)' }} />}>robot fingers, with the camera aimed at one</LegendItem>
+          style={{ backgroundColor: 'var(--role-action-graphic)' }} />}>gripper fingers</LegendItem>
         <LegendItem series="contact-signal" swatch={<span aria-hidden className="inline-block size-1.5 rounded-full"
           style={{ backgroundColor: 'var(--role-measurement-graphic)' }} />}>fingertip sensor</LegendItem>
       </>}
-      readout={({ beatIndex }) => READOUTS[beatIndex] ?? READOUTS[3]}
+      readout={() => <SlipReadout />}
       statusLine="Schematic"
-      method={<p>{TACTILE_SLIP_METHOD_NOTE}</p>}
+      method={<p>{TACTILE_SLIP_METHOD_NOTE}{' '}
+        <a href="https://openstax.org/books/university-physics-volume-1/pages/6-2-friction">How friction changes when an object starts sliding, OpenStax</a>
+      </p>}
       textAlternative={`${TACTILE_SLIP_SCENE.title}. ${TACTILE_SLIP_SCENE.beats.map((beat, index) => `Beat ${index + 1}: ${beat.caption}`).join(' ')} ${TACTILE_SLIP_METHOD_NOTE}`}
     />
   );

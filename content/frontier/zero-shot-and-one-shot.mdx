@@ -132,6 +132,8 @@ To check which robot bodies and environments a policy saw during training, look 
 
 The [Neso teacher and student](/manipulation/testing-a-student-policy/#what-transferred-to-a-second-robot) both faced a new simulated robot without target training. The physical trial table reports which of them actually tried stacking bowls.
 
+A different transfer changes just the fingertip. SeeingTouch kept the gear and peg tasks and the policy weights fixed. Each new sensor still needed a way to convert its readings into a contact map the camera could see. [Compare the same two tasks on three physical sensors](/frontier/dexterity/#what-does-the-camera-see-when-the-fingertip-changes)
+
 Ai2’s Molmo 3 robot experiment held out the initial scene. Four tasks shared that scene, with ten physical attempts per task. The next question is how the same policy would fare in a second scene. [Count the lemon placements and the distinct scenes](/classical/perception/#can-a-depth-prediction-pass-and-still-miss-the-grasp)
 
 ### What did an unseen hand still have to learn?

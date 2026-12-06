@@ -5,8 +5,9 @@ domain: frontier
 slug: dexterity
 order: 2
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
+  - seeingtouch-2026
   - guided-vtla-2026
   - ego2real-tactile-2026
   - hemlock-egg-case-2026
@@ -82,7 +83,7 @@ import { TactileSlip } from '@/components/motion/scenes/tactile-slip';
 
 import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
-Dexterity is skilled <Term id="contact-rich-manipulation">contact-rich manipulation</Term>, such as reorienting an object in the hand or folding cloth. It is unsolved: the Physical Intelligence model fine-tuned on 11 manipulation tasks from Benjie Holson's Humanoid Olympics achieved an average success rate of 52% <Cite id="pi-olympics-2025" />.
+A robot picking up a key has to turn it in its grasp and line it up with the lock. Dexterity is the skill needed for this kind of <Term id="contact-rich-manipulation">contact-rich manipulation</Term>. Key use was one of 11 tasks Physical Intelligence tried in Benjie Holson’s Robot Olympics. Across the tasks, the team reported 72% average progress and 52% average success <Cite id="pi-olympics-2025" />.
 
 <Image id="uskin-tactile-allegro-hand-2021" />
 
@@ -163,14 +164,28 @@ Figure's Project Go-Big pretrains on human video, and its first result was Helix
 
 GR00T 2 tested the bet on hands. It was shown how to perform a task (lining a lab funnel with filter paper) only by watching humans perform it, and when asked to reproduce the task on a robot with two five-fingered hands, it was successful 65% of the time <Cite id="gr00t-2-2026" />.
 
-A camera can stand in for a force sensor. Haonan Chen and coworkers were able to infer the gripping force of a soft gripper by watching it deform on camera, and by using this estimated force to condition a Diffusion Policy, improved the success rate of a berry-picking task from 0% to 73.3% <Cite id="visual-predicted-force-2026" />.
+Haonan Chen and colleagues estimated grip force from the way a soft gripper bent on camera. In a berry-picking task, the policy succeeded in 73.3% of trials when it received this estimate, up from 0% without it <Cite id="visual-predicted-force-2026" />.
+
+### What does the camera see when the fingertip changes?
+
+In SeeingTouch, the robot’s camera can see a small screen attached to its gripper. The screen lights up where a fingertip sensor detects contact. Each sensor needs its own conversion from surface deformation, height or electrical resistance to the same contact map. The map shows where the pads touch. Measuring force in newtons would require calibration <Cite id="seeingtouch-2026" />. [Gripper and contact maps](https://arxiv.org/html/2612.06044v1#S3.SS1)
+
+The team trained its SeeingTouch-WAM policies using DM-Tac fingertips. They changed the sensor and repeated the same two physical tasks with the policy weights fixed.
+
+| Fingertip used in the test | Assembled the gear | Inserted the peg |
+| --- | ---: | ---: |
+| DM-Tac, used for training | 17 of 20 | 18 of 20 |
+| GelSight Mini, new to the policy | 14 of 20 | 13 of 20 |
+| FlexiTac, new to the policy | 12 of 20 | 13 of 20 |
+
+The reported 65% is **52 of 80 attempts** across the two new sensors. The released peg data include 45 training recordings and 5 validation recordings with the display on. Those are demonstrations. The table counts separate attempts by the trained robot. [Physical trials, table V](https://arxiv.org/html/2612.06044v1#S5.T5) · [Dataset index](https://huggingface.co/datasets/ZhiyuanZhangZhiyuan/SeeingTouch/blob/c144051cc9bfcdae3efc4ba94714fa8451d2621e/release/dataset_index.json) · [Which touch readings reach the policy?](/data-hardware/open-source-robotics/#which-touch-readings-reach-the-policy)
 
 <span id="the-bet-on-touch" />
 ## The bet on touch: feel contact before it moves the object
 
 Sanctuary AI's Jeremy Fishel points out that, using video alone, the robot doesn't learn it's touched anything until after that contact has moved the object <Cite id="sanctuary-tactile-2025" />. The Phoenix fingerpads developed by Sanctuary AI reportedly sense touch down to about 5 mN, compared to roughly 3 mN for a human finger <Cite id="robozaps-phoenix-2026" />. Figure 03 fingertips can sense objects as light as three grams <Cite id="figure-03-2025" />, and the company says Helix 02 marks the first set of Figure policies to make use of touch <Cite id="helix-02-2026" />.
 
-Touch beats a closer camera and lifts models above their baselines:
+Which part of the experiment used touch? Some teams recorded it during training. Others also gave the robot live readings during the test.
 
 | Work | Test | Result |
 | --- | --- | --- |

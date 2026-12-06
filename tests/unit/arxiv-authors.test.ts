@@ -53,6 +53,14 @@ describe('extractArxivId', () => {
 });
 
 describe('parseArxivAtom', () => {
+  it('keeps the consortium and its members when the feed inserts a colon as a separate author', () => {
+    const xml = '<entry><id>http://arxiv.org/abs/2607.25895v1</id>' +
+      '<author><name>Simple AI</name></author><author><name> :</name></author>' +
+      '<author><name>Yuteng Wei</name></author></entry>';
+    expect(parseArxivAtom(xml).get('2607.25895')?.authors).toEqual([
+      { given: 'Simple', family: 'AI' }, { given: 'Yuteng', family: 'Wei' },
+    ]);
+  });
   it('projects each entry into the shared CrossrefWorkRecord shape', () => {
     const records = parseArxivAtom(ACT_XML);
     expect(records.size).toBe(2);

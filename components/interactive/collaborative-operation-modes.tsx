@@ -333,6 +333,17 @@ export function CollaborativeOperationModes({ className }: { className?: string 
   const pose = useRef<CellPose>(rest);
 
   useEffect(() => {
+    const preference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (!preference) return;
+    // A hidden or busy tab may have no animation frame on which to settle the replay.
+    const settle = (event: MediaQueryListEvent) => {
+      if (event.matches) setRunState(current => current === 'running' ? 'done' : current);
+    };
+    preference.addEventListener('change', settle);
+    return () => preference.removeEventListener('change', settle);
+  }, []);
+
+  useEffect(() => {
     const r = refs.current;
     const place = (p: CellPose) => {
       pose.current = p;

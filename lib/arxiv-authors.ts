@@ -87,7 +87,8 @@ export function parseArxivAtom(xml: string, includeVersion = false): Map<string,
       const nameMatch = /<name>([\s\S]*?)<\/name>/.exec(authorRaw.split(/<\/author>/)[0] ?? authorRaw);
       if (nameMatch === null) continue;
       const name = decodeHtmlEntities(nameMatch[1]!.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
-      if (name.length > 0) authors.push(splitArxivName(name));
+      // Some consortium bylines put the colon between the team and its members in a separate name.
+      if (name.length > 0 && name !== ':') authors.push(splitArxivName(name));
     }
 
     records.set(id, {

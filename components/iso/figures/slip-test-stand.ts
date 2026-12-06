@@ -11,10 +11,9 @@
  * taxel grids fire, and the gripper's lead screw squeezes until the grip
  * holds again. The grip dial on the gripper reads the squeeze.
  *
- * The model (`gripHolds`, `catchGrip`) is the friction rule a parallel grip
- * obeys: two pads hold a load while 2 μ N is at least the load. Its values
- * (glass weight, friction, the grip before and after, the extra load and the
- * 3 mm slide) are authored for the schematic, as the scene's status says.
+ * At rest, two pads can support up to 2 μ N. During a downward slide,
+ * friction acts upward. The excess load sets the acceleration. The model
+ * uses one friction coefficient and two chosen controller delays.
  *
  * World units are millimetres: x along the line the fingers close on (the
  * camera is at +x), y toward the viewer's left, z up. Every static path is
@@ -64,17 +63,29 @@ export const GRIP_HOLD_N = 4;
 export const GRIP_REGRIP_N = 6;
 /** The extra downward load that starts the slip, newtons (authored: a knock or a top-up). */
 export const EXTRA_LOAD_N = 0.8;
-/** How far the glass slides before the grip catches it, millimetres (authored). */
-export const SLIP_MM = 3;
-
 /** The glass's weight, newtons. */
 export const weightN = (kg = GLASS_KG) => kg * G;
 /** What two pads can hold by friction at a grip of `grip` newtons each. */
 export const holdingN = (grip: number, mu = MU) => 2 * mu * grip;
-/** Whether a two-pad grip of `grip` newtons holds a downward load of `load` newtons. */
+/** Whether two pads can support this load once the glass is at rest. */
 export const gripHolds = (grip: number, load: number, mu = MU) => holdingN(grip, mu) >= load;
-/** The least grip that holds `load` newtons with two pads. */
-export const catchGrip = (load: number, mu = MU) => load / (2 * mu);
+export const LOAD_N = weightN() + EXTRA_LOAD_N;
+export const BALANCE_GRIP_N = LOAD_N / (2 * MU);
+export const RESPONSE_SECONDS = 0.025;
+export const BALANCED_SECONDS = 0.05;
+const downwardAcceleration = (LOAD_N - holdingN(GRIP_HOLD_N)) / GLASS_KG;
+const brakingAcceleration = (holdingN(GRIP_REGRIP_N) - LOAD_N) / GLASS_KG;
+const speedAtBalance = downwardAcceleration * RESPONSE_SECONDS;
+export const BRAKING_SECONDS = speedAtBalance / brakingAcceleration;
+
+/** Time spent under each force setting, in seconds. Positive motion is down. */
+export function glassMotion(accelerating: number, balanced: number, braking: number) {
+  const distance = 0.5 * downwardAcceleration * accelerating ** 2
+    + speedAtBalance * balanced
+    + (speedAtBalance - 0.5 * brakingAcceleration * braking) * braking;
+  const speed = braking >= BRAKING_SECONDS ? 0 : downwardAcceleration * accelerating - brakingAcceleration * braking;
+  return { slipMm: 1000 * distance, speedMmPerSecond: 1000 * speed };
+}
 
 // ----------------------------------------------------------------- the layout
 const BASE: Plan = { x: -124, y: -32, w: 244, d: 96, r: 8 };
