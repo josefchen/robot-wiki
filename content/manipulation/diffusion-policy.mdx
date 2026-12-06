@@ -5,7 +5,7 @@ domain: manipulation
 slug: diffusion-policy
 order: 3
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-06"
 citations:
   - diffusion-policy-2023
   - diffuser-2022
@@ -80,9 +80,11 @@ $$
 
 Training uses improved DDPM's noise schedule <Cite id="iddpm-2021" />. At test time, sampling with DDIM <Cite id="ddim-2021" /> with 10 steps on real robots takes 0.1 seconds on an Nvidia 3080 <Cite id="diffusion-policy-2023" />.
 
-## Plan sixteen moves, carry out eight
+<span id="plan-sixteen-moves-carry-out-eight" />
 
-The policy outputs $T_p$ actions, the first $T_a$ of which are executed, after which replanning occurs; typical values are 16 and 8. For a command rate of 10 Hz, the robot commits to actions for 0.8 seconds <Cite id="diffusion-policy-2023" />.
+## When the robot replans in Push-T
+
+Diffusion Policy predicted 16 actions in both [Push-T experiments](https://arxiv.org/html/2303.04137v5#A1.SS4). It executed 8 before replanning in simulation and 6 on the physical robot <Cite id="diffusion-policy-2023" />. The prediction horizon $T_p$ counts the actions in the plan. The execution horizon $T_a$ counts the actions the robot carries out before observing again. At 10 Hz, executing 8 actions takes 0.8 seconds.
 
 <RecedingHorizon className="my-6" />
 
