@@ -96,7 +96,7 @@ function ReferenceEntry({
             {citation.title}
           </a>
         </div>
-        <p className="mt-0.5 break-words font-sans text-[13px] leading-relaxed text-text-dim">
+        <div className="mt-0.5 break-words font-sans text-[13px] leading-relaxed text-text-dim">
           <AuthorList
             id={citation.id}
             authors={citation.authors}
@@ -104,8 +104,8 @@ function ReferenceEntry({
               venueStatesYear(citation) ? '' : `, ${citation.year}${citation.year === 'n.d.' ? `; accessed ${citation.accessedOn}` : ''}`
             }.`}
           />
-        </p>
-        <p className="break-all font-mono text-[12px] leading-relaxed text-text-dim">
+        </div>
+        <p data-reference-url className="break-all font-mono text-[14px] leading-relaxed text-text-dim">
           {citation.url}
         </p>
       </div>

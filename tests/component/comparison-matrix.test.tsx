@@ -46,7 +46,7 @@ describe('ComparisonMatrix', () => {
       'Gemini Robotics 1.5',
       'Gemini Robotics 2',
       'Helix 02',
-      'Skild',
+      'Skild S1',
     ]) {
       const row = rowNamed(name);
       expect(row, `missing row for ${name}`).toBeDefined();
@@ -136,9 +136,10 @@ describe('ComparisonMatrix', () => {
     expect(rowNamed('π0.7')).toBeUndefined();
     expect(rowNamed('Gemini Robotics 1.5')).toBeUndefined();
     expect(rowNamed('Helix 02')).toBeUndefined();
-    expect(rowNamed('ACT')).toBeUndefined();
-    expect(rowNamed('Diffusion Policy')).toBeUndefined();
     for (const kept of [
+      'RT-1',
+      'ACT',
+      'Diffusion Policy',
       'π0',
       'π0.5',
       'OpenVLA',
@@ -149,8 +150,8 @@ describe('ComparisonMatrix', () => {
     }
 
     await user.click(within(screen.getByRole('group', { name: 'Filter by weights' })).getByRole('button', { name: /^not disclosed$/i }));
-    expect(rowNamed('ACT')).toBeDefined();
-    expect(rowNamed('Diffusion Policy')).toBeDefined();
+    expect(rowNamed('ACT')).toBeUndefined();
+    expect(rowNamed('Diffusion Policy')).toBeUndefined();
     await user.click(screen.getByRole('button', { name: /^not released$/i }));
     // Only a method whose source says its weights are not out yet counts as
     // not released; unknown rows never do.
@@ -238,7 +239,9 @@ describe('ComparisonMatrix', () => {
     const latest = Math.max(...METHODS.map((method) => method.year ?? 0));
     const latestRows = METHODS.filter((method) => method.year === latest);
     const missing = latestRows.filter((method) => method.actionRepresentation === null);
-    expect(screen.getByText(`${missing.length} of ${latestRows.length} policies in ${latest} leave their action representation unspecified.`)).toBeInTheDocument();
+    expect(container.querySelector('[data-figure-frame]')).toHaveTextContent(
+      `${missing.length} of ${latestRows.length} matching ${latest} entries omit the action format.`,
+    );
     const missingYears = new Set(METHODS.filter((method) => method.actionRepresentation === null).map((method) => method.year));
     const [onlyYear] = missingYears;
     const stripNote = screen.queryByTestId('method-strip-note');
@@ -251,14 +254,15 @@ describe('ComparisonMatrix', () => {
     expect(cards).toHaveLength(METHODS.length);
     expect(container.querySelectorAll('[data-method-dot]')).toHaveLength(METHODS.length);
     const rt1 = container.querySelector('[data-method-card="rt-1"]');
-    expect(rt1).toHaveTextContent("numbered words");
+    expect(rt1).toHaveTextContent('action tokens');
     expect(rt1).toHaveTextContent('3 commands a second');
     expect(rt1).toHaveAttribute('id', 'method-rt-1');
     const pi0 = container.querySelector('[data-method-card="pi0"]');
-    expect(pi0).toHaveTextContent("refined move guesses");
+    expect(pi0).toHaveTextContent('refined noise');
     expect(pi0).toHaveTextContent('50 moves');
     expect(pi0).toHaveTextContent(/Download\s*yes/);
-    expect(container.querySelector('[data-method-card="skild"]')).toHaveTextContent(/Output\s*not disclosed/);
+    expect(container.querySelector('[data-method-card="skild"]')).toHaveTextContent(/Unreported\s*output format, number of planned moves, command rate, checkpoint access/);
+    expect(container.querySelector('[data-method-card="skild"]')).toHaveTextContent(/Inputs\s*one demonstration video/);
   });
 
   it('keeps the full matrix, its filters and Reset in Adjust more', () => {

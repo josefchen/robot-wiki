@@ -66,21 +66,21 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
   manipulation: {
     name: 'Manipulation & Learned Policies',
     description:
-      'Manipulation is a robot handling objects with its arms and hands, and a learned policy maps what the robot senses to its next action.',
+      'Manipulation is how robots handle objects. A learned policy uses sensor readings to choose the next move.',
     readingOrder:
-      'Behavior cloning comes first, then the models that scaled it, a curriculum and two guides.',
+      'Start with behavior cloning, then compare policies and test what they learned.',
     related: ['/frontier/generalization/', '/data-hardware/datasets/', '/world-models/'],
   },
   'rl-sim2real': {
     name: 'RL, Sim-to-Real & Locomotion',
     description:
-      'Reinforcement learning (RL) is trial-and-error training of a robot controller, usually in simulation before transfer to hardware.',
+      'Reinforcement learning (RL) is trial and error guided by rewards.',
     fact: {
       article: 'rl-sim2real/why-rl-locomotion',
-      text: 'In 2021 an ANYmal quadruped learned to walk on flat ground in under four minutes on one GPU',
+      text: 'On one GPU, a simulated ANYmal quadruped learned flat-ground walking in under four minutes',
       citationId: 'rudin-2021',
     },
-    readingOrder: 'Basics first, then locomotion and the methods behind it.',
+    readingOrder: 'Study RL, then locomotion.',
     related: [
       '/manipulation/rl-finetuning/',
       '/world-models/model-based-robot-learning/',
@@ -103,7 +103,7 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
   'data-hardware': {
     name: 'Data, Hardware & Evaluation',
     description:
-      'Data, hardware and evaluation are what robot learning runs on: training data, the robots that collect it and the tests that score results.',
+      'Robot learning data are recordings of what a robot sensed and did. Hardware collects them, and evaluation measures what the robot learned.',
     fact: {
       article: 'data-hardware/industrial-deployment',
       text: 'In 2025, 5 million industrial robots were in operation',
@@ -115,7 +115,7 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
   classical: {
     name: 'Classical Foundations',
     description:
-      'Classical robotics is the model-based stack that learned policies still run on: kinematics, planning, control, estimation, grasping, perception, mapping, calibration and ROS 2.',
+      'Classical robotics is model-based sensing, planning and control.',
     fact: {
       article: 'classical/control',
       text: "In Intrinsic's 2026 AI for Industry Challenge, 90% of the top teams in the real-workcell phase inserted the connector with rules-based routines and force-torque feedback",
@@ -196,8 +196,8 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
         bar: 'Clearance for each indication',
         record: {
           article: 'adjacent/surgical',
-          text: 'Hugo cleared for urologic procedures on December 3, 2025',
-          citationId: 'medtronic-hugo-clearance-2025',
+          text: 'Hugo gained US general-surgery clearance in November 2026',
+          citationId: 'fda-hugo-general-2026',
         },
       },
       {
@@ -225,7 +225,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'bc-foundations',
     'Behavior Cloning Foundations',
-    'Covariate shift makes naive imitation drift, and DAgger is the standard fix.',
+    'DAgger adds expert actions for states the robot reaches.',
   ],
   [
     'manipulation',
@@ -312,6 +312,18 @@ const entries: Array<[Domain, string, string, string]> = [
     'What foundation means in robotics, and what adaptation still costs.',
   ],
   [
+    'manipulation',
+    'instruction-following',
+    'Did the Robot Do as Asked?',
+    'Change the requested cup, then score a real robot’s handover.',
+  ],
+  [
+    'manipulation',
+    'testing-a-student-policy',
+    'Testing a Smaller Robot Policy',
+    'Which policy stacked bowls on hardware?',
+  ],
+  [
     'rl-sim2real',
     'rl-for-robotics',
     'RL for Robotics',
@@ -320,8 +332,8 @@ const entries: Array<[Domain, string, string, string]> = [
   [
     'rl-sim2real',
     'why-rl-locomotion',
-    'Why RL Won Locomotion but Not Manipulation',
-    'Walking is cheap to simulate; contact-rich manipulation is not.',
+    'Learning to Walk and Grasp in Simulation',
+    'Footfalls, fingertip contact and trial resets.',
   ],
   [
     'rl-sim2real',
@@ -357,13 +369,25 @@ const entries: Array<[Domain, string, string, string]> = [
     'rl-sim2real',
     'reward-design-mpc',
     'Reward Design and the MPC Debate',
-    'Hand-tuned and language-model rewards, and the MPC debate.',
+    'How policies and planners handle slippery ground.',
   ],
   [
     'rl-sim2real',
     'offline-rl',
     'Offline Reinforcement Learning for Robotics',
     'CQL and TD3+BC, and when behavior cloning is the stronger baseline.',
+  ],
+  [
+    'rl-sim2real',
+    'testing-a-digital-twin',
+    'Testing a Robot’s Digital Twin',
+    'Check predictions of force and branch movement.',
+  ],
+  [
+    'rl-sim2real',
+    'choosing-robot-training-data',
+    'Choosing Robot Training Data',
+    'Choose simulated examples for a real cube stack.',
   ],
   [
     'world-models',
@@ -386,8 +410,8 @@ const entries: Array<[Domain, string, string, string]> = [
   [
     'world-models',
     'jepa',
-    'JEPA and the Non-Generative Counterargument',
-    'V-JEPA 2 and 2.1 predict in representation space, with no pixel decoder.',
+    'How JEPA Plans a Robot Move',
+    'V-JEPA 2 compares possible arm movements with a photograph of the goal.',
   ],
   [
     'world-models',
@@ -411,7 +435,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'world-models',
     'world-models-vs-simulators',
     'World Models vs Physics Simulators',
-    'Learned dynamics, physics engines and hybrids compared as robot simulators.',
+    'When can a robot trust a simulated grasp?',
   ],
   [
     'data-hardware',
@@ -423,7 +447,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'data-hardware',
     'datasets',
     'Major Datasets',
-    'The major open robot datasets and what each collected.',
+    'Count robot attempts, camera views and hours of motion.',
   ],
   [
     'data-hardware',
@@ -468,6 +492,24 @@ const entries: Array<[Domain, string, string, string]> = [
     'Eleven research arms on control rate, LeRobot and ROS 2 support.',
   ],
   [
+    'data-hardware',
+    'scoring-task-progress',
+    'Scoring a Robot’s Progress',
+    'Score one box and recover a missing trial.',
+  ],
+  [
+    'data-hardware',
+    'open-source-robotics',
+    'Open-Source Robotics Projects',
+    'Find robot build files, model weights and tests.',
+  ],
+  [
+    'data-hardware',
+    'robojev-success-detection',
+    'How RoboJev Scores a Run',
+    'Recount the mistakes on a recorded ring placement.',
+  ],
+  [
     'classical',
     'kinematics',
     'Kinematics',
@@ -507,25 +549,43 @@ const entries: Array<[Domain, string, string, string]> = [
     'classical',
     'scene-representation',
     'Scene Representation and Mapping',
-    'From point clouds to Gaussian splats: what a robot remembers about space.',
+    'Map space with point clouds and Gaussian splats.',
   ],
   [
     'classical',
     'calibration',
     'Robot Calibration',
-    'The measurements that make sensor coordinates agree with motion.',
+    'Align sensor coordinates with robot motion.',
   ],
   [
     'classical',
     'ros2-for-ml-engineers',
     'ROS 2 for Machine Learning Engineers',
-    'ROS 2 as the production boundary around a learned policy.',
+    'Connect a learned policy to ROS 2.',
+  ],
+  [
+    'classical',
+    'active-perception-in-clutter',
+    'Active Perception in Clutter',
+    'Find hidden cherries and measure what their removal disturbs.',
+  ],
+  [
+    'classical',
+    'lighting-and-robot-vision',
+    'Robot Vision Under Changing Light',
+    'Compare lux, pixels and finished picks.',
+  ],
+  [
+    'classical',
+    'testing-robot-navigation',
+    'Testing Robot Navigation',
+    'Score two routes by their stopping points.',
   ],
   [
     'frontier',
     'reliability-gap',
     'The Reliability Gap',
-    '80% task success is a demo; 99.9% is a product.',
+    'How often must someone intervene?',
   ],
   [
     'frontier',
@@ -555,7 +615,13 @@ const entries: Array<[Domain, string, string, string]> = [
     'frontier',
     'safety-and-assurance',
     'Safety and Assurance',
-    'What ships is a verifiable safety layer around the learned policy.',
+    'How safety controllers constrain learned policies.',
+  ],
+  [
+    'frontier',
+    'zero-shot-and-one-shot',
+    'Zero-Shot and One-Shot Robot Learning',
+    'Count demonstrations and the attempts that tested them.',
   ],
   [
     'adjacent',
@@ -573,13 +639,13 @@ const entries: Array<[Domain, string, string, string]> = [
     'adjacent',
     'surgical',
     'Surgical Robotics',
-    'From da Vinci to Hugo and OTTAVA, authorized one indication at a time.',
+    'Who moves the instrument and who aims the camera?',
   ],
   [
     'adjacent',
     'space',
     'Space Robotics',
-    'Robots where repair is impossible, from Mars to orbit.',
+    'How rovers navigate Mars and station arms catch spacecraft.',
   ],
 ];
 
@@ -596,6 +662,8 @@ const PUBLISHED = new Set([
   'manipulation/diffusion-policy',
   'manipulation/generalist-policies',
   'manipulation/hierarchical',
+  'manipulation/instruction-following',
+  'manipulation/testing-a-student-policy',
   'manipulation/knowledge-insulation',
   'manipulation/robot-learning-roadmap',
   'manipulation/action-spaces',
@@ -613,6 +681,8 @@ const PUBLISHED = new Set([
   'rl-sim2real/sim2real-transfer',
   'rl-sim2real/why-rl-locomotion',
   'rl-sim2real/offline-rl',
+  'rl-sim2real/testing-a-digital-twin',
+  'rl-sim2real/choosing-robot-training-data',
   'world-models/taxonomy',
   'world-models/latent-dynamics',
   'world-models/generative-video',
@@ -630,6 +700,9 @@ const PUBLISHED = new Set([
   'data-hardware/robot-learning-stack',
   'data-hardware/data-market',
   'data-hardware/research-arms-compared',
+  'data-hardware/scoring-task-progress',
+  'data-hardware/open-source-robotics',
+  'data-hardware/robojev-success-detection',
   'classical/kinematics',
   'classical/motion-planning',
   'classical/control',
@@ -639,12 +712,16 @@ const PUBLISHED = new Set([
   'classical/scene-representation',
   'classical/calibration',
   'classical/ros2-for-ml-engineers',
+  'classical/active-perception-in-clutter',
+  'classical/lighting-and-robot-vision',
+  'classical/testing-robot-navigation',
   'frontier/reliability-gap',
   'frontier/dexterity',
   'frontier/generalization',
   'frontier/competing-theses',
   'frontier/bear-case',
   'frontier/safety-and-assurance',
+  'frontier/zero-shot-and-one-shot',
 ]);
 
 export const modules: ModuleRegistryEntry[] = entries.map(

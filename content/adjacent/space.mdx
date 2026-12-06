@@ -5,7 +5,7 @@ domain: adjacent
 slug: space
 order: 4
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-05"
 citations:
   - aegis-curiosity-2017
   - perseverance-autonomy-2023
@@ -18,6 +18,8 @@ citations:
   - orbital-express-2008
   - canadarm2-csa-2024
   - dextre-csa-2024
+  - cygnus-capture-2026
+  - cygnus-installation-2026
   - mev1-servicing-2025
   - adras-j-15m-2024
   - osam1-discontinued-2024
@@ -75,8 +77,6 @@ seeAlso:
 
 import { SpaceLatencyLadder } from '@/components/interactive/space-latency-ladder';
 
-import { OrbitalServicingTable } from '@/components/mdx/orbital-servicing-table';
-
 import { FreeFloatingArm } from '@/components/interactive/free-floating-arm';
 
 Space robotics builds and operates robots beyond Earth. Examples include planetary rovers, robotic arms on space stations, and commercial satellite servicing spacecraft, which have docked with satellites since 2020 <Cite id="mev1-servicing-2025" />. Communication with Mars takes between 4 and 20 minutes each way <Cite id="jpl-ipn-pnt-2024" />, so rovers mostly drive on their own <Cite id="enav-perseverance-2026" />.
@@ -87,7 +87,7 @@ Space robotics builds and operates robots beyond Earth. Examples include planeta
 
 A rover cannot be steered live. In his 1993 review, Sheridan noted that space <Term id="teleoperation">teleoperation</Term> had coped with time delay by not teleoperating from the ground <Cite id="sheridan-time-delay-1993" />. From 2004 NASA's Mars Exploration Rovers used onboard autonomy to drive themselves, and by October 2005 they had traveled over 11,000 m <Cite id="mer-mobility-software-2006" />. Within two years their visual odometry system had become critical for safe driving <Cite id="mer-visual-odometry-2007" />.
 
-Perseverance's AutoNav judged the terrain for 88 percent of the 17.7 km it drove in its first Mars year; Opportunity's record was 2.4 km over fourteen years <Cite id="perseverance-autonomy-2023" />. Perseverance's ENav software runs on a single-core CPU and raised daily driving by an order of magnitude <Cite id="enav-perseverance-2026" />. Since February 2026 Perseverance can [fix its own position](/classical/state-estimation/) by comparing its panoramic images against orbital images, within 25 cm in around two minutes <Cite id="mars-global-localization-2026" />.
+In its first Mars year Perseverance drove 17.7 km. AutoNav evaluated the terrain for 88 percent of that distance. Opportunity’s onboard navigation evaluated 2.4 km over its fourteen-year mission <Cite id="perseverance-autonomy-2023" />. Perseverance's ENav software runs on a single-core CPU and raised daily driving by an order of magnitude <Cite id="enav-perseverance-2026" />. Since February 2026 Perseverance can [fix its own position](/classical/state-estimation/) by comparing its panoramic images against orbital images, within 25 cm in around two minutes <Cite id="mars-global-localization-2026" />.
 
 ## Rovers that plan, choose and fly
 
@@ -99,11 +99,11 @@ On April 19, 2021, Ingenuity achieved the first powered, controlled flight on an
 
 <Image id="ingenuity-mastcam-z-closeup-2021" />
 
-Also: wheel-slip prediction from terrain <Cite id="traversability-slip-2023" />, slip detection from wheel sensors <Cite id="proprioceptive-slip-2022" />.
+In simulation, a rover planner used terrain images to estimate wheel slip before choosing a route <Cite id="traversability-slip-2023" />. Once the rover is moving, onboard motion sensors can detect slip even when its cameras see few features <Cite id="proprioceptive-slip-2022" />.
 
 ## Mars oxygen worked; lunar digging is harder
 
-<Term id="in-situ-resource-utilization">In-situ resource utilization</Term>, making supplies on site, was first demonstrated on another planet by MOXIE, which produced oxygen from the carbon dioxide in Mars' atmosphere <Cite id="moxie-sciadv-2022" />. During sixteen production runs, MOXIE produced 122 g of oxygen with a peak production rate of 12 g per hour and an oxygen purity of 98 percent, roughly twice NASA's objectives <Cite id="moxie-completion-2023" />.
+<Term id="in-situ-resource-utilization">In-situ resource utilization</Term>, making supplies on site, was first demonstrated on another planet by MOXIE, which produced oxygen from the carbon dioxide in Mars' atmosphere <Cite id="moxie-sciadv-2022" />. MOXIE produced a total of 122 grams of oxygen across 16 runs. Its peak rate of 12 grams per hour was twice NASA’s original rate goal. The oxygen was at least 98 percent pure at that rate <Cite id="moxie-completion-2023" />.
 
 <Image id="moxie-installation-perseverance-2020" />
 
@@ -115,7 +115,7 @@ In 2025, ETH Zurich's ANYmal-D and Magnecko slowed down when traversing lunar so
 
 MMX, JAXA's Phobos sample return mission, launched on October 20, 2026 <Cite id="jaxa-mmx-launch-2026" /> and carries the Idefix rover built by DLR and CNES <Cite id="dlr-idefix-2026" />. Chang'e-7, China's rover and hopper mission to the Moon's south pole, has been delayed from August 2026 <Cite id="xinhua-change7-delay-2026" /><Cite id="planetary-change7" />.
 
-Also: cave planner PLGRIM <Cite id="plgrim-2021" />, jumping legs <Cite id="mars-jumping-2023" />, ReachBot <Cite id="reachbot-melt-2024" />.
+A cave robot needs a route and a way across the gaps. PLGRIM chose where to explore in lava tubes on Earth <Cite id="plgrim-2021" />. Two Martian lava-tube concepts propose different ways to move. One would use legs to jump across gaps <Cite id="mars-jumping-2023" />. ReachBot extends limbs to grip the cave walls <Cite id="reachbot-melt-2024" />.
 
 ## In orbit, an arm pushes its own satellite
 
@@ -123,17 +123,50 @@ Also: cave planner PLGRIM <Cite id="plgrim-2021" />, jumping legs <Cite id="mars
 
 <FreeFloatingArm className="my-6" />
 
-<OrbitalServicingTable className="my-6 wide-measure" />
+### Who controlled the arm during the Cygnus arrival?
 
-ROTEX grasped free-floating objects aboard Space Shuttle Columbia in 1993 <Cite id="rotex-1993" />.
+On 1 December 2026, astronaut Jessica Watkins, assisted by Luke Delaney, used Canadarm2 to catch the Cygnus XL cargo vehicle at 2:54 a.m. Eastern time. Flight controllers in Houston then took over the same arm to position the vehicle <Cite id="cygnus-capture-2026" />. NASA recorded installation on the Unity module at 5:37 a.m. The capture and installation were two operations, 2 hours and 43 minutes apart <Cite id="cygnus-installation-2026" />.
 
-Also: ETS-VII <Cite id="ets-vii-ard-2001" /><Cite id="ets-vii-robot-2001" />, Orbital Express <Cite id="orbital-express-2008" /><Cite id="boeing-orbital-express-2007" />, Canadarm2 <Cite id="canadarm2-csa-2024" />, Dextre <Cite id="dextre-csa-2024" />, Mission Robotic Vehicle <Cite id="rsgs-mrv-launch-2026" />.
+An arm can also grasp a free-floating object, as ROTEX demonstrated on the shuttle Columbia in 1993 <Cite id="rotex-1993" />. Later missions tested how much a robot could do after reaching another spacecraft.
+
+<div role="region" aria-label="On-orbit servicing robotics milestones" tabIndex={0} className="my-6 max-w-full overflow-x-auto">
+  <table className="booktabs text-left">
+    <caption className="sr-only">What six missions reached, handled or launched.</caption>
+    <thead><tr><th scope="col" className="w-[32%]">Mission and year</th><th scope="col">What happened in orbit</th></tr></thead>
+    <tbody>
+      <tr>
+        <th scope="row">ETS-VII, 1998</th>
+        <td>Japan’s two satellites docked autonomously <Cite id="ets-vii-ard-2001" />. A separate experiment used a two-metre, six-joint arm to study how its motion turned the spacecraft <Cite id="ets-vii-robot-2001" />.</td>
+      </tr>
+      <tr>
+        <th scope="row">Orbital Express, 2007</th>
+        <td>ASTRO captured its client NextSat <Cite id="orbital-express-2008" />. It transferred fuel and placed a battery into NextSat’s power system <Cite id="boeing-orbital-express-2007" />.</td>
+      </tr>
+      <tr>
+        <th scope="row">Canadarm2, 2001<br />Dextre, 2008</th>
+        <td>The station’s 17-metre arm catches visiting vehicles and moves Dextre <Cite id="canadarm2-csa-2024" />. Dextre’s two arms replace exterior equipment, including batteries <Cite id="dextre-csa-2024" />.</td>
+      </tr>
+      <tr>
+        <th scope="row">MEV-1, 2020</th>
+        <td>Northrop Grumman’s servicer docked with Intelsat 901 and provided propulsion for five years <Cite id="mev1-servicing-2025" />.</td>
+      </tr>
+      <tr>
+        <th scope="row">ADRAS-J, 2024</th>
+        <td>Astroscale’s inspector came within 15 metres of a discarded rocket stage and backed away before contact <Cite id="adras-j-15m-2024" />.</td>
+      </tr>
+      <tr>
+        <th scope="row">Mission Robotic Vehicle, 2026</th>
+        <td>Northrop Grumman launched two servicing arms on 21 July. NASA described installing propulsion pods on client satellites as a future task <Cite id="rsgs-mrv-launch-2026" />.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 <Image id="dextre-canadarm2-iss-2017" />
 
 ## Debris does not cooperate
 
-ESA's 2026 report says active removal is necessary to stop collisions from generating additional space debris <Cite id="esa-space-environment-2026" />. ADRAS-J approached to within 15 m of a discarded upper stage, but autonomously aborted after detecting an attitude anomaly <Cite id="adras-j-15m-2024" />. Its controlled deorbit was initiated by March 2026 <Cite id="adras-j-deorbit-2026" />. Its successor ADRAS-J2 is planned to demonstrate the capture and removal of a 3 t rocket upper stage in fiscal 2027 <Cite id="adras-j2-isar-2026" />.
+ESA's 2026 report says active removal is necessary to stop collisions from generating additional space debris <Cite id="esa-space-environment-2026" />. During the close approach, ADRAS-J detected an unexpected change in orientation relative to the stage. Its collision-avoidance system triggered the retreat <Cite id="adras-j-15m-2024" />. In March 2026 Astroscale reported starting the inspector’s own deorbit. The discarded rocket stage remained in orbit <Cite id="adras-j-deorbit-2026" />. Its successor ADRAS-J2 is planned to demonstrate the capture and removal of a 3 t rocket upper stage in fiscal 2027 <Cite id="adras-j2-isar-2026" />.
 
 Not all servicing missions reach their target. NASA canceled OSAM-1, which was to refuel an unprepared satellite, in March 2024 due to technical, cost and schedule issues <Cite id="osam1-discontinued-2024" />. Plans for LINK to boost the Swift observatory were canceled in August 2026 <Cite id="swift-boost-update-2026" />, and Swift reentered the atmosphere on November 4 <Cite id="nasa-swift-reentry-2026" />.
 
@@ -141,7 +174,7 @@ On October 29, 2026 NASA issued a request for information asking industry to pro
 
 ## Space forces robots to act alone
 
-Manipulation can postpone working with no one to reset the robot; space cannot. Latencies on the order of tens of milliseconds limit a [drone's](/adjacent/drones/) safe speed <Cite id="falanga-latency-2019" />, while communication delays of minutes mean that spacecraft on Mars respond autonomously to unexpected situations <Cite id="jpl-ipn-pnt-2024" />.
+In a [drone obstacle model](/adjacent/drones/#sense-avoid), tens of milliseconds of sensing delay can use up the time available to turn <Cite id="falanga-latency-2019" />. On Mars, communication delays of minutes make spacecraft responsible for responding to unexpected situations before help from Earth arrives <Cite id="jpl-ipn-pnt-2024" />.
 
 <SpaceLatencyLadder className="my-6" />
 

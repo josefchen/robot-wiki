@@ -24,10 +24,10 @@ export type DexterousHand = {
   name: string;
   /** Company behind the hand, e.g. "Tesla". */
   maker: string;
-  /** Degrees of freedom as displayed, e.g. "22" or "10-12". */
+  /** Motion count with the design, generation, or joint-count convention attached. */
   dofDisplay: string;
-  /** Numeric sort key for DoF; ranges sort by their lower bound. */
-  dofSort: number;
+  /** Only an explicitly specified count of active motions ranks in the active-motion sort. */
+  activeMotions: number | null;
   /** Actuation approach, e.g. "Tendon-driven electric". */
   actuation: string;
   /** Tactile sensitivity as displayed; null when no figure is disclosed. */
@@ -40,7 +40,7 @@ export type DexterousHand = {
   costDisplay: string | null;
   /** Small-print second line under the price, e.g. the year or scope. */
   costNote?: string;
-  /** Numeric sort key for cost in USD-equivalent; ordering only. */
+  /** Magnitude of the quoted price for ordering. The display preserves the original currency. */
   costSort: number | null;
   /** How the maker bets dexterity will be learned. */
   bet: TrainingBet;
@@ -73,8 +73,8 @@ export const DEXTEROUS_HANDS: DexterousHand[] = [
     id: 'tesla-optimus-gen3',
     name: 'Optimus Gen 3',
     maker: 'Tesla',
-    dofDisplay: '22',
-    dofSort: 22,
+    dofDisplay: '22 proposed',
+    activeMotions: null,
     actuation: 'Tendon-driven electric, motors in the forearm',
     tactileDisplay: null,
     tactileSort: null,
@@ -82,7 +82,7 @@ export const DEXTEROUS_HANDS: DexterousHand[] = [
     costSort: null,
     bet: 'vision-only',
     tradeoff:
-      'Most degrees of freedom here and a mass-production plan behind it, but the tendon design is unproven: Musk says the patented V3 hand "didn\'t actually work" and was redesigned, and on the October 2026 earnings call Tesla named the hand one of its hardest hardware problems.',
+      'Tesla proposed 22 degrees of freedom for this tendon-driven design. Musk later said the design failed. Tesla still identified the hand as a major hardware problem in October 2026.',
     sourceId: 'droids-optimus-v3-hand-2026',
     sourceLabel: 'DROIDS',
     secondarySourceId: 'tesla-q3-2026-call',
@@ -93,11 +93,11 @@ export const DEXTEROUS_HANDS: DexterousHand[] = [
     id: 'figure-02-03',
     name: 'Figure 02/03',
     maker: 'Figure AI',
-    dofDisplay: '16',
-    dofSort: 16,
+    dofDisplay: '16 on Figure 02',
+    activeMotions: null,
     actuation: 'Actuation not disclosed',
-    tactileDisplay: '3 g',
-    tactileNote: '≈29 mN',
+    tactileDisplay: '≈29 mN on Figure 03',
+    tactileNote: 'Weight of 3 g under Earth gravity',
     tactileSort: 29.4,
     costDisplay: null,
     costSort: null,
@@ -108,14 +108,16 @@ export const DEXTEROUS_HANDS: DexterousHand[] = [
     sourceLabel: 'Figure AI',
     secondarySourceId: 'figure-02-2024',
     secondarySourceLabel: 'Figure 02 release',
-    asOf: 'Jan 2026',
+    tactileSourceId: 'figure-03-2025',
+    tactileSourceLabel: 'Figure 03 fingertips',
+    asOf: 'Dec 2026',
   },
   {
     id: 'sanctuary-phoenix',
     name: 'Phoenix hand',
     maker: 'Sanctuary AI',
-    dofDisplay: '21',
-    dofSort: 21,
+    dofDisplay: '21 on Phoenix (2024)',
+    activeMotions: null,
     actuation: 'Hydraulic, miniaturized valves',
     tactileDisplay: 'approx. 5 mN',
     tactileSort: 5,
@@ -134,14 +136,14 @@ export const DEXTEROUS_HANDS: DexterousHand[] = [
     id: 'shadow-dexterous',
     name: 'Dexterous Hand',
     maker: 'Shadow Robot',
-    dofDisplay: '20',
-    dofSort: 20,
+    dofDisplay: '20 active, 24 joints',
+    activeMotions: 20,
     actuation: 'Tendon-driven electric, 20 DC motors, 24 joints',
     tactileDisplay: 'approx. 0.2 N',
     tactileNote: '≈200 mN',
     tactileSort: 200,
     costDisplay: '€110,000',
-    costNote: '2022',
+    costNote: '2022, with support',
     costSort: 110000,
     bet: 'research-platform',
     tradeoff:
@@ -158,8 +160,8 @@ export const DEXTEROUS_HANDS: DexterousHand[] = [
     id: 'unitree-h2',
     name: 'H2 (Dex5-1 option)',
     maker: 'Unitree',
-    dofDisplay: '20 (16 active)',
-    dofSort: 20,
+    dofDisplay: '16 active, 20 total',
+    activeMotions: 16,
     actuation: 'Electric',
     tactileDisplay: null,
     tactileSort: null,
@@ -174,6 +176,45 @@ export const DEXTEROUS_HANDS: DexterousHand[] = [
     secondarySourceId: 'unitree-dex5-1-2026',
     secondarySourceLabel: 'Unitree',
     asOf: 'Jul 2026',
+  },
+  {
+    id: 'orca-v21-base',
+    name: 'ORCA v2.1 Base',
+    maker: 'ORCA Dexterity',
+    dofDisplay: '17 active, including wrist',
+    activeMotions: 17,
+    actuation: '16 tendon-driven finger motions and one belt-driven wrist',
+    tactileDisplay: 'No fingertip sensors',
+    tactileSort: null,
+    costDisplay: 'from $3,500',
+    costSort: 3500,
+    bet: 'research-platform',
+    tradeoff: 'The Base gives you the same 17 active motions as the Touch. An experiment that needs fingertip force readings requires the Touch configuration.',
+    sourceId: 'orca-v21-base-sheet',
+    sourceLabel: 'Base datasheet',
+    secondarySourceId: 'orca-v2-models',
+    secondarySourceLabel: 'ORCA prices',
+    asOf: 'Dec 2026',
+  },
+  {
+    id: 'orca-v21-touch',
+    name: 'ORCA v2.1 Touch',
+    maker: 'ORCA Dexterity',
+    dofDisplay: '17 active, including wrist',
+    activeMotions: 17,
+    actuation: '16 tendon-driven finger motions and one belt-driven wrist',
+    tactileDisplay: '0.1 N (100 mN)',
+    tactileNote: 'Minimum detectable force in the datasheet',
+    tactileSort: 100,
+    costDisplay: 'from $6,100',
+    costSort: 6100,
+    bet: 'research-platform',
+    tradeoff: 'Five fingertip modules measure force at 363 locations. ORCA publishes the mechanical files. The sensing modules use proprietary hardware and firmware.',
+    sourceId: 'orca-v21-touch-sheet',
+    sourceLabel: 'Touch datasheet',
+    secondarySourceId: 'orca-v2-models',
+    secondarySourceLabel: 'ORCA prices',
+    asOf: 'Dec 2026',
   },
 ];
 
@@ -191,7 +232,7 @@ export function defaultDirectionFor(key: HandSortKey): SortDirection {
 
 const SORT_ACCESSOR: Record<HandSortKey, (hand: DexterousHand) => number | null> =
   {
-    dof: (hand) => hand.dofSort,
+    dof: (hand) => hand.activeMotions,
     tactile: (hand) => hand.tactileSort,
     cost: (hand) => hand.costSort,
   };

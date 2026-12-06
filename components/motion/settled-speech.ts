@@ -37,19 +37,24 @@ const ACTION_EVENTS = ['click', 'keydown', 'input', 'change'] as const;
 const numbersIn = (text: string) =>
   (text.replace(/[\u2212\u2013]/g, '-').match(/-?\d[\d,]*(?:\.\d+)?/g) ?? []).map((n) => n.replace(/,/g, ''));
 
-/** Whether a slider's value text already says every number the readout prints. */
-export function valueTextCovers(valueText: string | null, readout: string): boolean {
-  if (!valueText) return false;
-  const spoken = new Set(numbersIn(valueText));
-  return numbersIn(readout).every((n) => spoken.has(n));
-}
-
 const wordsOf = (text: string) =>
   text
     .toLowerCase()
     .replace(/\.(?!\d)/g, ' ')
     .replace(/[^\p{L}\p{N}.]+/gu, ' ')
     .trim();
+
+/** A numeric value alone cannot announce a qualitative change such as loss of force closure. */
+export function valueTextCovers(valueText: string | null, readout: string): boolean {
+  if (!valueText) return false;
+  const printed = numbersIn(readout);
+  if (printed.length === 0) {
+    const words = wordsOf(readout);
+    return words.length > 0 && ` ${wordsOf(valueText)} `.includes(` ${words} `);
+  }
+  const spoken = new Set(numbersIn(valueText));
+  return printed.every((n) => spoken.has(n));
+}
 
 /**
  * Whether something already spoken says what `text` would: the same words,

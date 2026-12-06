@@ -26,7 +26,7 @@ describe('HardwareGuide', () => {
       /price/i,
       /dof/i,
       /availability/i,
-      /source/i,
+      /distinction/i,
     ]) {
       expect(
         screen.getByRole('columnheader', { name: header }),
@@ -55,7 +55,7 @@ describe('HardwareGuide', () => {
       expect(
         priceCell.textContent,
         `price without as-of note: ${priceCell.textContent}`,
-      ).toMatch(/as of (?:[A-Z][a-z]{2} \d{4}|\d{4})/);
+      ).toMatch(/as of (?:(?:\d{1,2} )?[A-Z][a-z]{2} \d{4}|\d{4})/);
     }
     // Sanity: the guide actually renders priced rows.
     const priced = bodyRows().filter(
@@ -137,7 +137,7 @@ describe('HardwareGuide', () => {
   it('composes price and availability filters conjunctively', async () => {
     const user = userEvent.setup();
     render(<HardwareGuide />);
-    await user.click(screen.getByRole('button', { name: /^\$1k to \$10k$/i }));
+    await user.click(screen.getByRole('button', { name: /^\$1k to under \$10k$/i }));
     await user.click(screen.getByRole('button', { name: /^contact sales$/i }));
 
     // Bumi ($1,400 at launch) is the only contact-sales row in the $1k-$10k
@@ -224,8 +224,8 @@ describe('HardwareGuide', () => {
     for (const button of buttons) {
       expect(button).toHaveAttribute('type', 'button');
     }
-    const groups = screen.getAllByRole('group');
-    expect(groups.length).toBe(4);
+    const filters = screen.getByRole('group', { name: 'Hardware filters' });
+    expect(within(filters).getAllByRole('group')).toHaveLength(4);
   });
 });
 

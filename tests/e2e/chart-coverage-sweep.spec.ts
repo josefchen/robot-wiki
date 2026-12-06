@@ -360,7 +360,7 @@ test.describe('descriptions are specific and unique site-wide', () => {
             const id = el.id;
             const svgs = id
               ? Array.from(
-                  document.querySelectorAll(`svg[aria-describedby="${CSS.escape(id)}"]`),
+                  document.querySelectorAll(`svg[aria-describedby~="${CSS.escape(id)}"]`),
                 )
               : [];
             const labelParts = svgs.map(
@@ -374,7 +374,16 @@ test.describe('descriptions are specific and unique site-wide', () => {
               )
               .filter(Boolean)
               .join(' ');
-            const quantitySource = `${labelParts.join(' ')} ${svgText}`.trim();
+            // Instruments can label a quantity in their data table while the
+            // drawing names the selected physical setup.
+            const chartData = svgs.length
+              ? document.getElementById(id + '-chart-data-summary')?.closest('[data-chart-data]')
+              : null;
+            const dataLabels = Array.from(
+              chartData?.querySelectorAll('thead th, dt') ?? [],
+              (label) => label.textContent ?? '',
+            ).join(' ');
+            const quantitySource = `${labelParts.join(' ')} ${svgText} ${dataLabels}`.trim();
             const sourceWords = quantitySource
               .toLowerCase()
               .split(/[^a-z0-9]+/)
@@ -435,6 +444,35 @@ test.describe('descriptions are specific and unique site-wide', () => {
   });
 });
 
+test('ROS graph connections keep their endpoints together at phone and desktop widths', async ({ page }) => {
+  await page.goto(`${BASE}/classical/ros2-for-ml-engineers/`);
+  const figure = page.locator('[data-figure-frame="ros2-policy-layout"]');
+  await openHowThisWasMade(figure);
+  const data = figure.locator('[data-chart-form="state"]');
+  const summary = data.locator('summary');
+  if (!(await data.evaluate(el => (el as HTMLDetailsElement).open))) await summary.press('Enter');
+  const list = data.locator('dl');
+  await expect(list).toHaveAccessibleName('Graph data');
+  await summary.press('Enter');
+  await expect(list).toBeHidden();
+  await summary.press('Enter');
+  await expect(list).toBeVisible();
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    const rows = await list.locator('div').evaluateAll(pairs => pairs.map(pair => {
+      const term = pair.querySelector('dt')!.getBoundingClientRect();
+      const value = pair.querySelector('dd')!.getBoundingClientRect();
+      return { valueX: value.x, termEnd: term.bottom, valueTop: value.top, termTop: term.top };
+    }));
+    expect(rows).toHaveLength(8);
+    expect(new Set(rows.map(row => row.valueX)).size).toBe(1);
+    for (const row of rows) {
+      if (width === 320) expect(row.valueTop).toBeGreaterThanOrEqual(row.termEnd);
+      else expect(row.valueTop).toBe(row.termTop);
+    }
+  }
+});
+
 test.describe('WmDisambiguator predictions are available as text', () => {
   test('each selectable paradigm exposes what it predicts', async ({ page }) => {
     await page.goto(`${BASE}/world-models/taxonomy/`, { waitUntil: 'load' });
@@ -490,5 +528,75 @@ test.describe('article routes do not scroll sideways at 375px', () => {
       { viewport: { width: 375, height: 812 } },
     );
     expect(overflows, overflows.join('\n')).toEqual([]);
+  });
+});
+
+test.describe('reading the values in a chart on a small phone', () => {
+  test.use({ viewport: { width: 320, height: 740 }, contextOptions: { reducedMotion: 'reduce' } });
+
+  test('one opening shows the speed and the gap in the same row', async ({ page }) => {
+    await page.goto(`${BASE}/classical/calibration/`);
+    const figure = page.locator('[data-figure-frame="time-offset-miss"]');
+    await openHowThisWasMade(figure);
+    const name = 'Gap on a straight pass';
+    const region = figure.getByRole('region', { name });
+    const table = region.getByRole('table', { name });
+    for (const [speed, gap] of [['0', '0'], ['50', '27.5'], ['100', '55']]) {
+      const row = table.getByRole('row').filter({ has: page.getByRole('rowheader', { name: speed, exact: true }) });
+      await expect(row.getByRole('cell')).toHaveText(gap);
+    }
+    expect(await region.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  });
+
+  test('the still leads to the same readings with scripting disabled', async ({ browser }) => {
+    const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+    try {
+      await page.goto(`${BASE}/classical/calibration/`);
+      const figure = page.locator('[data-figure-frame="time-offset-miss"]');
+      await expect(figure.getByText('This still shows 50 cm a second.', { exact: false })).toBeVisible();
+      expect(await figure.ariaSnapshot()).toContain('This still shows 50 cm a second.');
+      await expect(figure.getByRole('slider')).toHaveCount(0);
+      await expect(figure.getByRole('button', { name: 'Play the run' })).toHaveCount(0);
+      await figure.locator('[data-figure-fold="method"] > summary').press('Enter');
+      const table = figure.getByRole('table', { name: 'Gap on a straight pass' });
+      const fastest = table.getByRole('row').filter({ has: page.getByRole('rowheader', { name: '100', exact: true }) });
+      await expect(fastest.getByRole('cell')).toHaveText('55');
+    } finally {
+      await page.close();
+    }
+  });
+
+  test('scrolling to the last method keeps the task beside its result', async ({ page }) => {
+    await page.goto(`${BASE}/manipulation/rl-finetuning/`);
+    const figure = page.locator('[data-figure-frame="expo-ft-results"]');
+    await openHowThisWasMade(figure);
+    const disclosure = figure.locator('[data-chart-form="table"]');
+    const summary = disclosure.locator('summary');
+    await summary.focus();
+    if (!(await disclosure.evaluate(el => (el as HTMLDetailsElement).open))) await summary.press('Enter');
+    await page.keyboard.press('Tab');
+    const region = figure.getByRole('region', { name: 'Per-task successes out of 30' });
+    await expect(region).toBeFocused();
+    const maxScroll = await region.evaluate(el => el.scrollWidth - el.clientWidth);
+    expect(maxScroll).toBeGreaterThan(0);
+    for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowRight');
+    await expect.poll(() => region.evaluate(el => el.scrollLeft)).toBeGreaterThanOrEqual(maxScroll - 1);
+    const row = region.getByRole('row').filter({ has: page.getByRole('rowheader', { name: 'Egg Flip' }) });
+    await expect(region.getByRole('columnheader').last()).toHaveText('EXPO-FT');
+    await expect(row.getByRole('cell').last()).toHaveText('30/30');
+    const positions = await row.evaluate(el => {
+      const cells = (el as HTMLTableRowElement).cells;
+      const range = document.createRange();
+      range.selectNodeContents(cells[cells.length - 1]);
+      const value = range.getBoundingClientRect();
+      const label = cells[0].getBoundingClientRect();
+      const port = el.closest('[role="region"]')!.getBoundingClientRect();
+      return { labelLeft: label.left, labelRight: label.right, valueLeft: value.left, valueRight: value.right, portLeft: port.left, portRight: port.right };
+    });
+    expect(positions.labelLeft).toBeGreaterThanOrEqual(positions.portLeft - 1);
+    expect(positions.labelRight).toBeLessThanOrEqual(positions.valueLeft + 1);
+    expect(positions.valueRight).toBeLessThanOrEqual(positions.portRight + 1);
+    await page.keyboard.press('Tab');
+    await expect(region).not.toBeFocused();
   });
 });

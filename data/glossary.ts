@@ -23,7 +23,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     id: 'dagger',
     term: 'DAgger',
     definition:
-      'DAgger (Dataset Aggregation) is an iterative fix for covariate shift in behavior cloning. The expert labels the states the learner\'s own policy reaches, and the policy retrains on everything collected so far. Under its assumptions, cost grows linearly with task length instead of quadratically.',
+      'In DAgger (Dataset Aggregation), an expert labels the states the learner visits with the action they would take. The learner trains again on all the examples, including its own off-course views. How much a mistake costs depends on whether the expert can still recover.',
     citations: ['dagger-2011'],
   },
   {
@@ -237,11 +237,18 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     citations: ['lee-2020', 'miki-2022'],
   },
   {
+    id: 'digital-twin',
+    term: 'digital twin',
+    definition:
+      'A digital twin is a model of a specific physical system. A robot can replay the same action in the model and on the hardware to check a prediction, such as how far a drawer moves or how much force it takes to open.',
+    citations: ['twinscaler-2026', 'forcetwin-2026'],
+  },
+  {
     id: 'system-identification',
     term: 'system identification',
     definition:
-      'System identification is measuring a real robot\'s dynamics and tuning a simulator to match. Hwangbo et al. found ANYmal\'s actuators were the main mismatch and replaced their analytic model with a neural network trained on measured data.',
-    citations: ['hwangbo-2019', 'reality-gap-survey-2026'],
+      'System identification estimates how a physical system responds to an input using measured data. The fitted parameters can describe a robot’s actuator, the resistance of a door closer or the bending of a branch.',
+    citations: ['hwangbo-2019', 'forcetwin-2026', 'apple-picking-twin-2026'],
   },
   {
     id: 'retargeting',
@@ -366,7 +373,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     id: 'force-closure',
     term: 'force closure',
     definition:
-      'Force closure is the property of a grasp that can resist any push or twist on the object using contact forces inside the friction cones. For two fingers, Nguyen showed it holds exactly when the line between the contacts lies inside both cones.',
+      'A grasp has force closure when its contacts can balance a disturbance in any force or torque direction, given enough squeeze. For two point contacts with friction in the plane, Nguyen showed this holds exactly when the line between the contacts lies strictly inside both cones.',
     citations: ['nguyen-1988', 'murray-li-sastry-1994'],
   },
   {
@@ -840,14 +847,14 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     id: 'predicted-horizon',
     term: 'predicted horizon',
     definition:
-      'The predicted horizon is the number of future actions a chunked policy outputs in one inference, whether or not all of them run. It is 16 steps for Diffusion Policy and 50 for π0, one second at 50 Hz.',
+      'The predicted horizon counts the action steps in one policy output. A π0 plan holds 50 steps. The time those steps cover depends on the robot’s target rate.',
     citations: ['pi0-2024', 'diffusion-policy-2023'],
   },
   {
     id: 'committed-horizon',
     term: 'committed horizon',
     definition:
-      'The committed horizon is the number of predicted actions a robot executes before a new prediction replaces them. Diffusion Policy predicts 16 steps and executes 8; π0.7 predicts 50 and executes 15 to 25.',
+      'The committed horizon counts the steps a robot uses before replacing its plan. Diffusion Policy used eight steps in simulated Push-T and six on the physical UR5. π0.7 used either 15 or 25 steps from a 50-step plan.',
     citations: ['diffusion-policy-2023', 'pi07-2026', 'real-time-chunking-2025'],
   },
   {

@@ -9,7 +9,7 @@ import {
 } from '@/data/rounds';
 import { formatLongDate } from '@/lib/dates';
 import { cx } from '@/lib/utils';
-import { monthUnconfirmedRounds, roundsInWindow, ukAndEuropeRounds } from '@/lib/rounds';
+import { earlierRounds, monthUnconfirmedRounds, roundsInWindow, ukAndEuropeRounds } from '@/lib/rounds';
 import {
   byDateDesc,
   corporateEventText,
@@ -100,7 +100,7 @@ function RoundRow({ round, anchored }: { round: FundingEvent; anchored: boolean 
       <td className={cx(LEADS_WIDTH, round.leadInvestors.length > 0 ? 'text-text' : 'text-[13px] text-text-dim')}>
         {round.leadUnconfirmed && round.leadInvestors.length === 0 ? (
           // No named lead and an unconfirmed one: say so once, not "none named" beside it.
-          <span data-mark="lead unconfirmed" className="whitespace-nowrap font-mono text-[12px]">
+          <span data-mark="lead unconfirmed" className="whitespace-nowrap font-sans text-[12px]">
             lead unconfirmed
           </span>
         ) : (
@@ -166,9 +166,27 @@ export function MonthUnconfirmedTable() {
       minWidth={ROUND_TABLE_WIDTH}
     >
       {monthUnconfirmedRounds().map((round) => (
-        <RoundRow key={round.key} round={round} anchored={false} />
+        <RoundRow key={round.key} round={round} anchored />
       ))}
     </StaticTable>
+  );
+}
+
+export function EarlierRoundsTable() {
+  const rows = earlierRounds();
+  if (!rows.length) return null;
+  return (
+    <div className="mt-12">
+      <h3 className="mb-4 font-sans text-[16px] font-semibold leading-6 text-text">Earlier funding rounds</h3>
+      <StaticTable
+        captionId="earlier-rounds-caption"
+        caption="These rounds predate the current window. Their amounts and counts are excluded from its totals."
+        columns={ROUND_COLUMNS}
+        minWidth={ROUND_TABLE_WIDTH}
+      >
+        {rows.map((round) => <RoundRow key={round.key} round={round} anchored />)}
+      </StaticTable>
+    </div>
   );
 }
 
@@ -226,7 +244,7 @@ export function CorporateEventsTable() {
       minWidth="min-w-[60rem]"
     >
       {byDateDesc(CORPORATE_EVENTS).map((event) => (
-        <tr key={event.key} data-corporate-row={event.key} data-kind={event.kind}>
+        <tr key={event.key} id={`event-${event.key}`} data-corporate-row={event.key} data-kind={event.kind} className="scroll-mt-24 target:font-semibold">
           <EventCell
             date={eventDateText(event)}
             company={event.company}
@@ -281,7 +299,7 @@ export function InvestorsTable() {
               ))}
             </span>
           </td>
-          <td className="w-[5rem] text-right font-mono tabular-nums text-text">{row.rounds}</td>
+          <td className="w-[5rem] text-right font-sans tabular-nums text-text">{row.rounds}</td>
         </tr>
       ))}
     </StaticTable>

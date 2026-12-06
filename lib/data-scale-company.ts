@@ -1,8 +1,7 @@
 /**
  * Corpus totals companies report for their own robot models, drawn as a
- * third row kind on the data-bottleneck scale chart next to the public
- * datasets in lib/data-scaling.ts. That module stays byte-stable because the
- * audit's local-basis proofs pin its whole file.
+ * square on the data-bottleneck chart. Who made the recordings and
+ * whether a company released its full collection are separate properties.
  *
  * Sources (primary, verified 2026-10-26):
  * - Xiaomi-Robotics-1: over 100,000 hours of UMI trajectories (arXiv
@@ -16,8 +15,8 @@
  */
 import type { DataScalePoint } from './data-scaling.ts';
 
-export type CompanyScalePoint = Omit<DataScalePoint, 'kind'> & { kind: 'company' };
-export type ScaleRow = DataScalePoint | CompanyScalePoint;
+export type ScaleRow = DataScalePoint & { privateTotal?: true };
+export type CompanyScalePoint = ScaleRow & { privateTotal: true };
 
 /** Company-reported totals, ascending. */
 export const COMPANY_POINTS: CompanyScalePoint[] = [
@@ -26,7 +25,8 @@ export const COMPANY_POINTS: CompanyScalePoint[] = [
     label: 'Xiaomi',
     magnitude: 100_000,
     value: '100,000+ h',
-    kind: 'company',
+    kind: 'human-video',
+    privateTotal: true,
     estimated: true,
     cite: 'xiaomi-robotics-1-2026',
   },
@@ -35,7 +35,8 @@ export const COMPANY_POINTS: CompanyScalePoint[] = [
     label: 'GEN-0',
     magnitude: 270_000,
     value: '270,000+ h',
-    kind: 'company',
+    kind: 'human-video',
+    privateTotal: true,
     estimated: true,
     cite: 'generalist-gen0-2025',
   },
@@ -44,7 +45,8 @@ export const COMPANY_POINTS: CompanyScalePoint[] = [
     label: 'GEN-1',
     magnitude: 500_000,
     value: '500,000+ h',
-    kind: 'company',
+    kind: 'human-video',
+    privateTotal: true,
     estimated: true,
     cite: 'generalist-gen1-2026',
   },

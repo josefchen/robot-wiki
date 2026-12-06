@@ -6,11 +6,10 @@ slug: world-models-vs-simulators
 order: 8
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-05"
 citations:
   - mujoco-2012
   - isaac-lab-2025
-  - world-model-survey-2026
   - robotic-world-model-2025
   - robogsim-2024
   - robocasa-2024
@@ -18,7 +17,6 @@ citations:
   - simpler-2024
   - roboworld-2026
   - llama-3-2024
-  - llama-3-herd-2024
   - vjepa2-2025
   - cosmos-predict-2025
   - cosmos-predict2-perf-2025
@@ -61,14 +59,14 @@ import { PlannerExploit } from '@/components/interactive/planner-exploit';
 import { SimVsModelTable, WorldModelCostTable } from '@/components/mdx/text-tables';
 import { WorldModelOutputTimes } from '@/components/interactive/world-model-output-times';
 
-Learned <Term id="world-model">world models</Term> and physics simulators answer one question: what will this action do? MuJoCo computes the answer from explicit geometry, dynamics and contact rules <Cite id="mujoco-2012" />; a learned model fits it to data, and many systems combine both.
+A gripper nudges a box. Will the box slide? MuJoCo predicts the motion from the shapes, masses and contact rules you give it <Cite id="mujoco-2012" />. A learned <Term id="world-model">world model</Term> predicts what follows from examples of actions and their outcomes. A robot can use both approaches in the same simulation.
 
 <Image id="isaac-lab-assembly-sim-2025" />
 
 Hwangbo and colleagues kept ANYmal's rigid-body physics and learned an "actuator net" for its 12 joints; the result ran about a thousand times faster than real time <Cite id="hwangbo-2019" />.
 
 <SelfCheck
-  prompt="Your arm geometry is accurate, but simulated actuators respond differently from hardware. What is the most data-efficient first fix?"
+  prompt="Your simulated arm matches the measured geometry. Even after calibrating the motor parameters, its joint speeds differ from hardware under the same commands. Which change targets that error?"
   options={[
     {
       value: 'replace-all',
@@ -78,7 +76,7 @@ Hwangbo and colleagues kept ANYmal's rigid-body physics and learned an "actuator
     {
       value: 'learn-residual',
       label: 'Learn an actuator residual and keep the explicit physics',
-      why: 'This targets the measured mismatch and can be checked against held-out hardware data.'
+      why: 'Fit the remaining difference between simulated and measured joint response. Then test the correction on hardware logs you held out of the fit.'
     },
     {
       value: 'random-textures',
@@ -90,9 +88,10 @@ Hwangbo and colleagues kept ANYmal's rigid-body physics and learned an "actuator
   takeaway="Keep trusted structure explicit and learn only the error you can measure."
 />
 
-## A simulator is written down; a world model is learned
+<span id="a-simulator-is-written-down-a-world-model-is-learned" />
+## How does each predict the next state?
 
-A simulator outputs state that programs can check, such as joint angles; a renderer outputs only what a camera would see <Cite id="worldlabs-taxonomy-2026" />. MuJoCo writes bodies, constraints and contact as explicit equations and parameters <Cite id="mujoco-2012" />.
+A physics engine updates the state, including joint angles and object poses. A renderer draws the camera view from that state <Cite id="worldlabs-taxonomy-2026" />. MuJoCo writes bodies, constraints and contact as explicit equations and parameters <Cite id="mujoco-2012" />.
 
 | Engine | What it brings |
 | --- | --- |
@@ -103,37 +102,30 @@ A simulator outputs state that programs can check, such as joint angles; a rende
 
 A learned world model estimates transitions from recorded data, often in a latent or video space, and trades parameter errors for data gaps. Hansen and Wang call hallucination "inherently a data coverage issue" <Cite id="wm-hallucination-2026" />. Graph Network-based Simulators keep particles but learn their motion <Cite id="graph-network-simulator-2020" />, and GPWM (November 2026) extends this to cloth and granular materials with 31% lower error <Cite id="gpwm-2026" />.
 
-Also: the roles a 2026 survey lists <Cite id="world-model-survey-2026" />.
-
 ## Physics can be inspected; learned models must be probed
 
 <SimVsModelTable className="my-6" />
 
 <span id="what-each-representation-costs-to-run" />
-## A latent planner needs seconds per action, a video planner minutes
+<span id="a-latent-planner-needs-seconds-per-action-a-video-planner-minutes" />
+## How long does the robot wait for a decision?
 
-Physics is the cheap baseline: Isaac Gym steps thousands of environments in parallel on one GPU and trained robot tasks 100 to 1,000 times faster than CPU pipelines <Cite id="isaac-gym-2021" />.
-
-<WorldModelCostTable className="my-6" />
-
-V-JEPA 2-AC, a latent planner, takes about 16 seconds per action; a Cosmos video planner took about 4 minutes, roughly 15 times slower, both looking one step ahead <Cite id="vjepa2-2025" />. LeWorldModel plans up to 48 times faster than foundation-model world models <Cite id="leworldmodel-2026" />.
-
-Also: Llama 3 8B as the text baseline <Cite id="llama-3-2024" /> <Cite id="llama-3-herd-2024" />.
+A physical robot waiting for its next move needs the time for a complete planning call. In one test, V-JEPA 2-AC predicted the next camera view in a compressed representation. A Cosmos planner generated video. Both tried candidate moves, scored the predictions against a goal and refined the candidates ten times <Cite id="vjepa2-2025" />.
 
 <WorldModelOutputTimes className="my-6" />
 
-## Clip generators run far slower than interactive world models
+Which compute budget matters depends on what the robot needs. Isaac Gym trained policies 100 to 1,000 times faster than the CPU pipelines it compared by stepping many environments in parallel <Cite id="isaac-gym-2021" />. LeWorldModel reports up to 48 times faster planning against the model baselines in its own experiments <Cite id="leworldmodel-2026" />. Training throughput and time to choose one move answer different questions.
 
-NVIDIA measured Cosmos Predict2's 14-billion-parameter Video2World at 56 GB of graphics memory and about 85 seconds per 480p clip on a GB200 <Cite id="cosmos-predict2-perf-2025" />. A policy that calls such a generator at every step inherits that delay.
+The Llama 3 memory estimate counts the space needed for its weights. A video generator also needs working memory for the clip it is producing <Cite id="llama-3-2024" /> <Cite id="cosmos-predict-2025" />. To see how model size affects the wait, compare the two Cosmos Predict2 runs on the same GPU <Cite id="cosmos-predict2-perf-2025" />. [NVIDIA’s generation times by GPU and model](https://github.com/nvidia-cosmos/cosmos-predict2/blob/main/documentations/performance.md#inference-performance)
 
-| System | Speed |
-| --- | --- |
-| Genie 3 | 24 frames per second at 720p <Cite id="genie-3-2025" /> |
-| Interactive World Simulator | 15 frames per second for over 10 minutes on one RTX 4090 <Cite id="interactive-world-simulator-2026" /> |
-| DreamZero | 7 robot commands a second from a 14-billion-parameter video model <Cite id="dreamzero-2026" /> |
-| 3D Gaussian Splatting | About 7 ms per frame for 1 to 5 million Gaussians, with no dynamics <Cite id="3dgs-2023" /> |
+<WorldModelCostTable className="my-6" />
 
-Also: Cosmos Predict1, 4 to 14 billion parameters <Cite id="cosmos-predict-2025" />.
+<span id="clip-generators-run-far-slower-than-interactive-world-models" />
+## What does a frame rate measure?
+
+Genie 3 displays 24 frames per second at 720p. Interactive World Simulator reports 15 frames per second for over ten minutes on one RTX 4090 <Cite id="genie-3-2025" /> <Cite id="interactive-world-simulator-2026" />. A Gaussian-splat renderer can draw a new view of a captured garden in about seven milliseconds. You can move the virtual camera around the garden. Predicting where a pushed flowerpot would land requires a dynamics model <Cite id="3dgs-2023" />.
+
+DreamZero-Flash illustrates a third clock. Two GB200 GPUs generated 48 commands in about 0.15 seconds. The robot executes commands at 30 per second and can start a new prediction while playing the previous group. Its roughly seven model updates per second describe how often it can revise the motion <Cite id="dreamzero-2026" />.
 
 <Image id="gaussian-splatting-garden-2023" />
 
@@ -156,10 +148,12 @@ Learned models pick up textures, reflections, cables and clutter that are expens
 
 Residual models are the most conservative hybrid because they fit named errors, such as actuator delay <Cite id="hwangbo-2019" />. [Generative simulation](/world-models/generative-sim/) uses models to author scenes while the engine keeps contact causal.
 
+<RowComparison>
+
 | Pattern | Example | Result |
 | --- | --- | --- |
 | Learn appearance | RoboGSim | Gaussian-splat scenes on a physics engine <Cite id="robogsim-2024" /> |
-| Learn appearance | SplatSim | 86.25% zero-shot from splat-rendered images alone, against 97.5% with real data <Cite id="splatsim-2024" /> |
+| Learn appearance | SplatSim | PyBullet moved the objects. The policy used rendered images and the gripper pose, then completed 138 of 160 physical trials <Cite id="splatsim-2024" />. [Counts for each task](/rl-sim2real/sim2real-transfer/#how-many-splatsim-trials-succeeded-on-hardware) |
 | Learn appearance | AutoRSR (Oct 2026) | Automated scan to simulation; 73.3% to 86.7% real success on three tasks <Cite id="autorsr-2026" /> |
 | Learn appearance | PhysTwin | Spring-mass twins of ropes, plush toys, cloth and packages from video <Cite id="phystwin-2025" /> |
 | Learn appearance | Soft-body evaluator | Scores packing and rope-routing policies in such twins <Cite id="softbody-splat-eval-2025" /> |
@@ -167,6 +161,8 @@ Residual models are the most conservative hybrid because they fit named errors, 
 | Generate content | RoboCasa, RoboCasa365 | Large sets of everyday manipulation environments <Cite id="robocasa-2024" /> <Cite id="robocasa365-2026" /> |
 | Learn residuals | ASAP | Beat system identification and domain randomization on Unitree G1 tracking error <Cite id="asap-2025" /> |
 | Adapt on hardware | SimDist | Sim-trained, only latent dynamics updated on real data; kept improving on manipulation and quadruped walking <Cite id="simdist-2026" /> |
+
+</RowComparison>
 
 ## Evaluation must use the same real anchor
 

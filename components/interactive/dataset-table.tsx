@@ -5,7 +5,6 @@ import { Table, InstrumentReset, type Column } from '@/components/ui';
 import { DATASETS, type Dataset } from '@/data/datasets';
 import {
   datasetEmbodimentsLabel,
-  datasetSourceHost,
   formatCount,
   NOT_DISCLOSED_TEXT,
 } from '@/lib/entity-cells';
@@ -20,6 +19,8 @@ import {
   type TaskFilter,
 } from '@/lib/datasets';
 import { cx } from '@/lib/utils';
+import { useHydrated } from '@/components/ui/use-hydrated';
+import { ComparisonField } from '@/components/ui/comparison-field';
 
 /**
  * DatasetTable: the major open robot-manipulation datasets as a filterable,
@@ -34,7 +35,7 @@ import { cx } from '@/lib/utils';
  * Interactive contract: deterministic render, keyboard-operable filter
  * buttons and sort headers (aria-pressed / aria-sort), a visible row-count
  * readout, a reset control, an explicit empty state with a clear-filter
- * affordance, and horizontal scroll inside its own container at 375px.
+ * affordance, and a native field selector when the columns cannot fit.
  */
 
 const NOT_DISCLOSED: ReactNode = (
@@ -44,10 +45,10 @@ const NOT_DISCLOSED: ReactNode = (
 function countCell(value: number | null, note?: string): ReactNode {
   if (value === null) return NOT_DISCLOSED;
   return (
-    <span className="font-mono tabular-nums">
+    <span className="tabular-nums">
       {formatCount(value)}
       {note ? (
-        <span className="block font-sans text-xs text-text-dim">{note}</span>
+        <span className="block font-sans text-[13px] leading-snug text-text-dim">{note}</span>
       ) : null}
     </span>
   );
@@ -57,34 +58,35 @@ function embodimentsCell(dataset: Dataset): ReactNode {
   const label = datasetEmbodimentsLabel(dataset);
   return (
     <span>
-      <span className="font-mono tabular-nums">{label}</span>
-      <span className="block text-xs text-text-dim">
+      <span className="tabular-nums">{label}</span>
+      <span className="block text-[13px] leading-snug text-text-dim">
         {dataset.embodiments.join(', ')}
       </span>
     </span>
   );
 }
 
-function sourceCell(dataset: Dataset): ReactNode {
+function datasetLink(dataset: Dataset): ReactNode {
   return (
     <a
       data-brand-control-id="control:link-focus"
       href={dataset.url}
       target="_blank"
       rel="noopener"
-      className="font-mono text-xs text-text underline decoration-border-strong underline-offset-2 hover:decoration-text"
+      className="font-sans text-sm text-text underline decoration-border-strong underline-offset-2 hover:decoration-text"
     >
-      {datasetSourceHost(dataset)}
+      {dataset.name}
     </a>
   );
 }
 
 const COLUMNS: Column<Dataset>[] = [
-  { key: 'name', header: 'Dataset', sortable: true },
+  { key: 'name', header: 'Dataset', sortable: true, render: datasetLink },
   { key: 'year', header: 'Year', sortable: true, numeric: true },
   {
     key: 'episodes',
     header: 'Episodes',
+    cellClassName: 'min-w-40',
     sortable: true,
     numeric: true,
     sortValue: (row) => row.episodes,
@@ -124,19 +126,14 @@ const COLUMNS: Column<Dataset>[] = [
   {
     key: 'license',
     header: 'License',
-    render: (row) => row.license ?? NOT_DISCLOSED,
-  },
-  {
-    key: 'url',
-    header: 'Source',
-    render: sourceCell,
+    render: (row) => row.license ?? row.licenseNote ?? NOT_DISCLOSED,
   },
 ];
 
 const SIZE_OPTIONS: Array<{ value: SizeFilter; label: string }> = [
   { value: 'all', label: 'All sizes' },
   { value: 'under-100k', label: 'Under 100k episodes' },
-  { value: '100k-1m', label: '100k to 1M episodes' },
+  { value: '100k-1m', label: '100k to under 1M episodes' },
   { value: '1m-plus', label: '1M+ episodes' },
   { value: 'unknown', label: 'Unknown size' },
 ];
@@ -150,7 +147,7 @@ const EMBODIMENT_OPTIONS: Array<{ value: EmbodimentFilter; label: string }> = [
 const TASK_OPTIONS: Array<{ value: TaskFilter; label: string }> = [
   { value: 'all', label: 'All task counts' },
   { value: 'under-100', label: 'Under 100 tasks' },
-  { value: '100-1k', label: '100 to 1,000 tasks' },
+  { value: '100-1k', label: '100 to 999 tasks' },
   { value: '1k-plus', label: '1,000+ tasks' },
   { value: 'unknown', label: 'Unknown count' },
 ];
@@ -203,6 +200,7 @@ type DatasetTableProps = {
 };
 
 export function DatasetTable({ className }: DatasetTableProps) {
+  const hydrated = useHydrated();
   const [filters, setFilters] = useState<DatasetFilters>(
     DEFAULT_DATASET_FILTERS,
   );
@@ -229,8 +227,8 @@ export function DatasetTable({ className }: DatasetTableProps) {
   }
 
   return (
-    <div className={className} data-article-interactive="DatasetTable">
-      <div className="flex flex-wrap items-end gap-x-5 gap-y-3">
+    <div className={cx('field-comparison', className)} data-article-interactive="DatasetTable">
+      <fieldset disabled={!hydrated} aria-label="Dataset filters" className="flex min-w-0 flex-wrap items-end gap-x-5 gap-y-3 [@media(scripting:none)]:hidden">
         <FilterGroup
           label="Filter by size"
           options={SIZE_OPTIONS}
@@ -251,12 +249,12 @@ export function DatasetTable({ className }: DatasetTableProps) {
         />
 
         <div className="ml-auto flex items-center gap-3">
-          <div aria-live="polite" className="font-mono text-xs text-text-dim">
+          <div aria-live="polite" className="font-sans text-sm text-text-dim">
             {rows.length} of {DATASETS.length} datasets
           </div>
           <InstrumentReset onClick={reset} className="cursor-pointer" />
         </div>
-      </div>
+      </fieldset>
 
       {rows.length === 0 ? (
         <div
@@ -282,16 +280,19 @@ export function DatasetTable({ className }: DatasetTableProps) {
           </button>
         </div>
       ) : (
-        <Table
-          key={resetCount}
-          className="mt-4"
-          caption={`${DATASETS.length} open robot-manipulation datasets. Filter or sort them; unpublished figures read not disclosed and sort last.`}
-          columns={COLUMNS}
-          rows={rows}
-          initialSort={{ key: 'episodes', direction: 'desc' }}
-          rowAnchor={(row) => entityAnchorId('dataset', row.id)}
-          highlightedAnchor={highlightedAnchor}
-        />
+        <div key={resetCount} className="comparison-results">
+          <ComparisonField label="Compare datasets by" defaultField="episodes" fields={COLUMNS.slice(1)} />
+          <Table
+            className="mt-4"
+            caption="Robot-manipulation datasets. Each name links to its source."
+            compareFields
+            columns={COLUMNS}
+            rows={rows}
+            initialSort={{ key: 'episodes', direction: 'desc' }}
+            rowAnchor={(row) => entityAnchorId('dataset', row.id)}
+            highlightedAnchor={highlightedAnchor}
+          />
+        </div>
       )}
     </div>
   );

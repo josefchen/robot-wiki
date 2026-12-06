@@ -1,0 +1,67 @@
+project	default_branch_revision	checked_at_utc	status_since_previous_observation	cited_revisions	reading_routes
+https://github.com/AnonymousSubmit-6677/Bio-Skin-Palm	53316a258885d812a3b1f43bd3f66a6eb5a89ce4	2026-12-05T06:08:33.346Z	unchanged	53316a258885d812a3b1f43bd3f66a6eb5a89ce4	/data-hardware/open-source-robotics/
+https://github.com/ARISE-Initiative/robomimic	d309eaecc18acf4152a830a895a6984b8ac71b05	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/ARISE-Initiative/robosuite	5ce6643f3092639d08f7b0f90ed1c6a84f50552c	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/Chestnut-Robotics/aero-hand-open	7bb2f23485a7d440960c21046da642de132b7745	2026-12-05T06:08:33.346Z	unchanged	7bb2f23485a7d440960c21046da642de132b7745	/data-hardware/open-source-robotics/
+https://github.com/enactic/openarm	2d708d9362355f33cff2d430cb72c2c8e612d54a	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/Genesis-Embodied-AI/genesis-world	98a27e0588b8ea0c06c846204204f53f91189e0f	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/google-deepmind/mujoco	1d663df64cec1b9f55cf4dee7960dbf3de7af331	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/google-deepmind/mujoco_menagerie	526cc497b73413ecd990200b926be9357c6e6b26	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/google-deepmind/open_x_embodiment	4189cffa9e837eb183fb0f6ab08d94d8430ec3fe	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/haosulab/ManiSkill	62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/HexaFuture/HexaShell	8796501122f93a1517faa5b48c9e427ad8c64be5	2026-12-05T06:08:33.346Z	unchanged	8796501122f93a1517faa5b48c9e427ad8c64be5	/data-hardware/open-source-robotics/ /manipulation/hierarchical/
+https://github.com/HFTshoon/post-grasp-retrieval	69788eef57469e75ab6049d650d48d3a1d731a96	2026-12-05T06:08:33.346Z	unchanged	69788eef57469e75ab6049d650d48d3a1d731a96	/classical/active-perception-in-clutter/
+https://github.com/hshi74/toddlerbot	6258f95d23d86c02f01e6d3e6763a9986c2cf8ec	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/huggingface/lerobot	56d1c5b1829bb3f06e719f1bd80441bb117de77d	2026-12-05T06:08:33.346Z	unchanged	fe1c54594f6ba275fccf210b9f7b11f0e2324b89	/data-hardware/open-source-robotics/ /data-hardware/research-arms-compared/
+https://github.com/isaac-sim/IsaacLab	d2624ff83cf153ff798bd1474e2fae46a8cdb037	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/janChen0310/cosmos_few_shot	a69b89267b798068c61d0a6c2506f51994f0c03c	2026-12-05T06:08:33.346Z	unchanged	a69b89267b798068c61d0a6c2506f51994f0c03c	/now/#what-changed /world-models/generative-video/
+https://github.com/jess-moss/koch-v1-1	1a553e1fa7d5404b51bbd83b99b0f7eba54888e0	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/josefchen/robojev	79a5e2ff59e013e726d66166495be3e59ecf4235	2026-12-05T06:08:33.346Z	unchanged	79a5e2ff59e013e726d66166495be3e59ecf4235	/data-hardware/robojev-success-detection/
+https://github.com/Lifelong-Robot-Learning/LIBERO	8f1084e3132a39270c3a13ebe37270a43ece2a01	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/lykycy123/RoboJEV	2c920c29e5e76cc57908b3c05907d7c5d91565c1	2026-12-05T06:08:33.346Z	unchanged	2c920c29e5e76cc57908b3c05907d7c5d91565c1	/data-hardware/open-source-robotics/ /manipulation/hierarchical/
+https://github.com/microsoft/Azure-Kinect-Sensor-SDK	5f79890933e1c81e325633152b2f2799df825b8b	2026-12-05T06:08:33.346Z	unchanged	3c79d56c2aa082d62ebae6ccf217191e6d4e2cfa	/classical/perception/
+https://github.com/Minghaoliu-1/DemoPrior	3dab82a346857b0a8512551b6c3e16c8b9242ec1	2026-12-05T06:08:33.346Z	unchanged	3dab82a346857b0a8512551b6c3e16c8b9242ec1	/frontier/zero-shot-and-one-shot/
+https://github.com/molinx-ai/Neso	ed0608090fa7ba6d2c4b841a2dfc26cfa221d89e	2026-12-05T06:08:33.346Z	unchanged	ed0608090fa7ba6d2c4b841a2dfc26cfa221d89e	/manipulation/testing-a-student-policy/ /now/#what-changed
+https://github.com/newton-physics/newton	679cd47d954ad42f6e04c2e0fa5b1024382afac5	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/NVlabs/mimicgen	c0fbff22ba40060f05a917a80817f3f5c20731e7	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/octo-models/octo	241fb3514b7c40957a86d869fecb7c7fc353f540	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/openvla/openvla	c8f03f48af692657d3060c19588038c7220e9af9	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/orcahand/orca_core	4d7cd9a3820a5b566023d92d99c67e6305c0c3a4	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/orcahand/orcahand_description	78580a550c30cf03e3d984380227eeeca4d06b26	2026-12-05T06:08:33.346Z	unchanged	78580a550c30cf03e3d984380227eeeca4d06b26	/data-hardware/open-source-robotics/
+https://github.com/orcahand/orcahand_hardware	0ce26465a4f67c8ab3391cf157853ac24b1fb9c1	2026-12-05T06:08:33.346Z	unchanged	0ce26465a4f67c8ab3391cf157853ac24b1fb9c1	/data-hardware/hardware-taxonomy/ /data-hardware/open-source-robotics/
+https://github.com/Physical-Intelligence/openpi	215abfb217dbac7d5f1273282331b9b1866c0479	2026-12-05T06:08:33.346Z	unchanged	215abfb217dbac7d5f1273282331b9b1866c0479	/data-hardware/open-source-robotics/ /manipulation/action-chunking/ /manipulation/comparison-matrix/ /manipulation/generalist-policies/ /manipulation/knowledge-insulation/ /manipulation/pi-line/
+https://github.com/pollen-robotics/AmazingHand	3e8241074df3436a3044ced4881e3bb2133aa725	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/pollen-robotics/reachy_mini	77e6fbcb2c7e7486698359ff9f907721aee5cb08	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/real-stanford/diffusion_policy	5ba07ac6661db573af695b419a7947ecb704690f	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/real-stanford/universal_manipulation_interface	d095ba9590df789df5189eea5ee7e431689038a6	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/robocasa/robocasa	8471065f52d088a0070d310c0d6ed599d099089e	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/RoboDojo-Benchmark/RoboDojo	a2bf7a7e640eea2d9df9e8d8b967c809d079ad13	2026-12-05T06:08:33.346Z	unchanged	87c83151bcd040c9d22dfeb81873321b60e4f477	/data-hardware/evaluation-crisis/ /data-hardware/scoring-task-progress/
+https://github.com/robojev/robojev.github.io	14fef12041ccc022ee81eb6845b07e5d99cbdfff	2026-12-05T06:08:33.346Z	unchanged	14fef12041ccc022ee81eb6845b07e5d99cbdfff	/data-hardware/open-source-robotics/
+https://github.com/Roboparty/RoboHome	1e58741abbab8d3a298e3cbd9d9fc55a17217680	2026-12-05T06:08:33.346Z	unchanged	1e58741abbab8d3a298e3cbd9d9fc55a17217680	/now/#what-changed /rl-sim2real/choosing-robot-training-data/
+https://github.com/Roboparty/RP1	310a5c154a8c2b47851f7a8f95453e96342a2226	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/robosimstudio/robosimstudio	81f38a35c385bf8dc67485a61f7d1311d434ebe5	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/RoboTwin-Platform/RoboTwin	11702113eb0ef07d57222e2de88770d020b925c5	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/ros-navigation/navigation2	ac890cd87b8874a2ee4189816f8442c589ff32e1	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/ros2/ros2_documentation	35e1bc5cc198f3e6e67bcd9507b98a1878afbf49	2026-12-05T06:08:33.346Z	unchanged	f9143b270e5e49bcba6624eb05e1e1b316e2c391	/classical/ros2-for-ml-engineers/
+https://github.com/simpler-env/SimplerEnv	eddb5690749a1e34267807c0f7b5eede323918d7	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/snape/RVO2	81e898afb94197decfb24d482084dadcd1310dba	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/STEERIX-home/robo-jev	9a41aecff2253eadeab6b853b13436303713c7e4	2026-12-05T06:08:33.346Z	unchanged	9a41aecff2253eadeab6b853b13436303713c7e4	/data-hardware/open-source-robotics/ /manipulation/hierarchical/
+https://github.com/TheRobotStudio/SO-ARM100	141aea7bcac2744d92998e30268c413202a56f96	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/tonyzhaozh/act	742c753c0d4a5d87076c8f69e5628c79a8cc5488	2026-12-05T06:08:33.346Z	unchanged	76cf30b4fed1d72dafbc3e1c270c0839d57e8bcf	/data-hardware/open-source-robotics/ /manipulation/action-chunking/
+https://github.com/Vector-Wangel/XLeRobot	0aa185c4ee3262882ca3a569d22b7a751b12c02c	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://github.com/WilliamAlexanda/Open_Bio-Skin	2a8eb9f7d00925d3cf74218d4c2754edc8d78199	2026-12-05T06:08:33.346Z	unchanged	2a8eb9f7d00925d3cf74218d4c2754edc8d78199	/data-hardware/open-source-robotics/
+https://github.com/wuphilipp/gello_software	1b3fec5af2c0f6ea23efde888615da5871e6b6bb	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://huggingface.co/autotrust/JEV-27B-VL	9e53b8a809d2ab98e3e6a55b2b2dbf94b4c1e84a	2026-12-05T06:08:33.346Z	unchanged	9e53b8a809d2ab98e3e6a55b2b2dbf94b4c1e84a	/data-hardware/robojev-success-detection/
+https://huggingface.co/datasets/agibot-world/AgiBotWorld2026	95b159a10305a0385f369aba5d4b16242526d17b	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://huggingface.co/datasets/armnet/armnetbench_v01_robometer	087b1d4f42a4e2df4ca79a191a943a4f756865e7	2026-12-05T06:08:33.346Z	unchanged	087b1d4f42a4e2df4ca79a191a943a4f756865e7	/data-hardware/datasets/ /data-hardware/robojev-success-detection/
+https://huggingface.co/datasets/fysical/so101-lighting-autoexposure	4ebf1fff8210c68a960ec6273f274d5eaf1fd0ad	2026-12-05T06:08:33.346Z	unchanged	4ebf1fff8210c68a960ec6273f274d5eaf1fd0ad	/classical/lighting-and-robot-vision/
+https://huggingface.co/datasets/josefchen/RoboJev-evals	5605d71129e4407c85381d2cefbc3c71ed8eeb71	2026-12-05T06:08:33.346Z	unchanged	5605d71129e4407c85381d2cefbc3c71ed8eeb71	/data-hardware/open-source-robotics/ /data-hardware/robojev-success-detection/
+https://huggingface.co/datasets/molinx-ai/Neso-18K	68c367810eb45a50b61722440dd9f293f9b1e8f2	2026-12-05T06:08:33.346Z	unchanged	68c367810eb45a50b61722440dd9f293f9b1e8f2	/manipulation/testing-a-student-policy/
+https://huggingface.co/datasets/robometer/rbm-1m-ood	3f3ee69ecc0ee0db627684da7d599ec26d08175c	2026-12-05T06:08:33.346Z	unchanged	3f3ee69ecc0ee0db627684da7d599ec26d08175c	/data-hardware/robojev-success-detection/
+https://huggingface.co/datasets/sii-rhos-ai/vifailback-dataset-lerobot	619791b94f61667333fe179d471051e0bca0e06f	2026-12-05T06:08:33.346Z	unchanged	619791b94f61667333fe179d471051e0bca0e06f	/data-hardware/robojev-success-detection/
+https://huggingface.co/josefchen/RoboJev-27B	e0cf352efa857f97d929f11d60fa89e270484468	2026-12-05T06:08:33.346Z	unchanged	e089a9b69a365744b80765057d86583647af95a9 e0cf352efa857f97d929f11d60fa89e270484468	/data-hardware/open-source-robotics/ /data-hardware/robojev-success-detection/
+https://huggingface.co/lerobot/smolvla_base	5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://huggingface.co/molinx-ai/Neso-4B	76f75446e79cadde4990f2fce670cb3d394f69b4	2026-12-05T06:08:33.346Z	unchanged	76f75446e79cadde4990f2fce670cb3d394f69b4	/manipulation/testing-a-student-policy/
+https://huggingface.co/nvidia/GR00T-N1.7-3B	373d34e2723d928870157d07dc216a19a624b5bb	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/
+https://huggingface.co/Steerix-org/robo-jev-2b	3b3888583e819fcd58350ec8ccd353c53814855b	2026-12-05T06:08:33.346Z	unchanged	3b3888583e819fcd58350ec8ccd353c53814855b	/data-hardware/open-source-robotics/
+https://huggingface.co/Steerix-org/robo-jev-2b-lora	fdbff8c3c195976930061ed68eb01536f9737857	2026-12-05T06:08:33.346Z	unchanged		/data-hardware/open-source-robotics/

@@ -1,12 +1,13 @@
 'use client';
 
+import { FigureReplayButton } from '@/components/motion/figure-replay-button';
+
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { compoundingCurve, compoundedSuccessRate } from '@/lib/reliability';
 import { ChartDescription } from '@/components/ui/chart-description';
 import {
   ControlField,
   ControlLabel,
-  INSTRUMENT_SECONDARY_CONTROL_CLASS,
   INSTRUMENT_SLIDER_CLASS,
   InstrumentFigure,
   InstrumentReset,
@@ -446,10 +447,11 @@ export function ReliabilityCompounding({
   );
 
   const runButton = (
-    <button
+    <FigureReplayButton
       type="button"
       data-brand-control-id="control:secondary-action"
       data-testid="marble-run"
+      playing={running}
       onClick={() => {
         if (running) {
           setRunState('idle');
@@ -458,10 +460,9 @@ export function ReliabilityCompounding({
         // Reduced motion shows the run's end, which is the board's still pose.
         setRunState(asksForStillness() ? 'done' : 'running');
       }}
-      className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
     >
       {running ? 'Stop the run' : 'Roll the marbles'}
-    </button>
+    </FigureReplayButton>
   );
 
   return (

@@ -4,7 +4,7 @@ import { PageHeader } from '@/components/data-page/page-header';
 import { ArgumentsTable, GapsTable, OpenQuestionsTable, WhatChangedTable } from '@/components/now/now-tables';
 import { TrajectoryFigure } from '@/components/now/trajectory-figure';
 import { DELIVERY_GAPS, NOW_AS_OF } from '@/data/now';
-import { developmentsNewestFirst, resolvedTrajectories } from '@/lib/now';
+import { developmentsNewestFirst, resolvedTrajectories, VISIBLE_DEVELOPMENTS } from '@/lib/now';
 import {
   NOW_PATH,
   NOW_SECTIONS,
@@ -53,6 +53,8 @@ function Section({ id, lead, children }: { id: SectionId; lead?: string; childre
 export default function NowPage() {
   const counts = nowPageCounts();
   const trajectories = resolvedTrajectories();
+  const developments = developmentsNewestFirst();
+  const earlier = developments.slice(VISIBLE_DEVELOPMENTS);
   const heading = (id: SectionId) => `${id}-heading`;
   return (
     <div data-page-frame="frame:map" className="mx-auto w-full max-w-[60rem] px-6 pt-8 pb-24 sm:pt-12 md:px-8">
@@ -77,9 +79,17 @@ export default function NowPage() {
 
       <Section
         id="what-changed"
-        lead={`The ${counts.developments} developments between ${counts.developmentSpan}, newest first, each with what it means and what it does not.`}
+        lead={`${counts.developments} developments between ${counts.developmentSpan}, with the evidence behind each one.`}
       >
-        <WhatChangedTable rows={developmentsNewestFirst()} labelledBy={heading('what-changed')} />
+        <WhatChangedTable rows={developments.slice(0, VISIBLE_DEVELOPMENTS)} labelledBy={heading('what-changed')} />
+        {earlier.length ? (
+          <details className="mt-5">
+            <summary id="earlier-developments" className="w-fit cursor-pointer py-2 text-sm font-medium">
+              {earlier.length} earlier developments
+            </summary>
+            <WhatChangedTable rows={earlier} labelledBy="earlier-developments" />
+          </details>
+        ) : null}
       </Section>
 
       <Section

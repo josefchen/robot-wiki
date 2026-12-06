@@ -39,6 +39,8 @@ export interface WmParadigm {
   short: string;
   /** Full paradigm name used in the table. */
   name: string;
+  /** Fragment for the explanation of this family on the taxonomy page. */
+  section: string;
   /** Table cell: what the model predicts. */
   predicts: string;
   /** Table cell: the space the prediction lives in. */
@@ -49,7 +51,7 @@ export interface WmParadigm {
   primaryUse: string;
   /** Table cell: representative systems. */
   systems: string;
-  /** Which of the four uses this paradigm actually serves. */
+  /** Uses demonstrated by the examples discussed in this guide. */
   uses: WmUseId[];
   /** One-line description of what the disambiguator panel draws. */
   panelNote: string;
@@ -58,72 +60,78 @@ export interface WmParadigm {
 export const WM_PARADIGMS: WmParadigm[] = [
   {
     id: 'latent-dynamics',
+    section: 'latent-dynamics-predict-a-compact-state-dream-in-it',
     short: 'Latent dynamics',
     name: 'Latent-dynamics world model (Dreamer-style)',
-    predicts: 'Next latent state, reward and continuation (whether the episode goes on)',
-    space: 'A short learned list of numbers, part random and part fixed; turned back into pixels only in training',
-    trainedOn: "Mostly the robot's own experience; Dreamer 4 learns from video",
-    primaryUse: 'Training a policy on imagined experience, saving real trials',
+    predicts: 'Next latent state, reward and continuation',
+    space: 'Learned state with deterministic and sampled parts',
+    trainedOn: 'Observations, actions and rewards. Dreamer 4 also uses video.',
+    primaryUse: 'Train a policy on imagined experience',
     systems: 'DreamerV3, Dreamer 4, DayDreamer, Robotic World Model',
     uses: ['policy-learning'],
     panelNote: 'a latent vector, a reward scalar, and a fuzzy decoded reconstruction',
   },
   {
     id: 'decoder-free-latent',
+    section: 'decoder-free-latent-no-image-just-value',
     short: 'Decoder-free latent',
     name: 'Decoder-free latent model for planning (TD-MPC-style)',
-    predicts: 'Next latent state and reward; no reconstruction, no decoder',
-    space: 'A learned list of numbers shaped only to predict reward and value',
+    predicts: 'Next latent state and reward (no reconstruction or decoder)',
+    space: 'Compact state for predicting reward and value',
     trainedOn: "The robot's own experience",
-    primaryUse: 'Planning: try sampled action sequences in the model, act on the best',
+    primaryUse: 'Compare sampled action sequences before acting',
     systems: 'TD-MPC, TD-MPC2, Dream-MPC',
     uses: ['policy-learning', 'planning'],
     panelNote: 'a latent vector with candidate trajectories and no image at all',
   },
   {
     id: 'generative-video',
+    section: 'generative-video-predict-the-pixels',
     short: 'Generative video',
     name: 'Action-conditioned generative video model',
-    predicts: 'Future pixels, from the current frames and an action or text prompt',
-    space: 'Video pixels, or a compressed code for video',
+    predicts: 'Future pixels given the current view and a candidate action',
+    space: 'Pixels or a compressed video code',
     trainedOn: 'Internet video and robot recordings',
-    primaryUse: 'Generating training data, testing policies, further policy training, interactive worlds',
-    systems: 'Cosmos 3, Genie 3, Odyssey, Interactive World Simulator',
-    uses: ['policy-learning', 'evaluation', 'data-generation'],
+    primaryUse: 'Plan a push, generate training examples or evaluate a policy',
+    systems: 'Deep Visual Foresight, Cosmos 3, Genie 3, Interactive World Simulator',
+    uses: ['policy-learning', 'planning', 'evaluation', 'data-generation'],
     panelNote: 'a photoreal predicted video frame',
   },
   {
     id: 'jepa',
+    section: 'jepa-predict-the-representation-never-the-pixels',
     short: 'JEPA',
     name: 'Non-generative joint-embedding predictor (JEPA)',
     predicts: 'Future representation, never pixels',
-    space: 'A learned embedding, trained by predicting hidden or future parts of video',
-    trainedOn: 'Internet video, then a small set of robot video with actions',
-    primaryUse: 'Planning toward a goal image with no task-specific training',
+    space: 'Video embedding',
+    trainedOn: 'Video, then robot recordings with actions',
+    primaryUse: 'Plan toward a goal image',
     systems: 'V-JEPA, V-JEPA 2, V-JEPA 2-AC, LeWorldModel',
     uses: ['planning'],
     panelNote: 'an embedding vector and a goal-distance meter, with an explicit no-decoder marker',
   },
   {
     id: 'world-action',
+    section: 'world-action-models-imagine-and-act-in-one-network',
     short: 'World-action',
     name: 'Unified world-action model',
     predicts: 'Future frames and the next action chunks, from one backbone',
-    space: 'One shared network with separate outputs for video and actions',
+    space: 'Video and actions from a shared network',
     trainedOn: 'Robot recordings and video',
-    primaryUse: 'A policy that learns physical dynamics by also predicting video',
+    primaryUse: 'Select actions while predicting video',
     systems: 'DreamZero, Cosmos Policy, WorldVLA, GR00T 2',
     uses: ['policy-learning'],
     panelNote: 'frames and an action chunk emitted together from one backbone',
   },
   {
     id: 'symbolic',
+    section: 'structured-models-predict-objects-points-and-facts',
     short: 'Structured',
     name: 'Structured world model (objects, points and facts)',
     predicts: 'How facts (predicates), object relations, 3D points or occupied space change',
-    space: 'Lists of facts, graphs of objects, point clouds or 3D occupancy grids',
+    space: 'Facts, object graphs, point clouds or occupancy grids',
     trainedOn: 'Curated data or the output of perception',
-    primaryUse: 'Long task planning without pixel errors piling up',
+    primaryUse: 'Plan using objects and their relationships',
     systems: 'Interaction Networks, OccWorld, PointWorld, VisualPredicator',
     uses: ['planning'],
     panelNote: 'a predicate list, on(cup, table) becoming in(cup, gripper)',

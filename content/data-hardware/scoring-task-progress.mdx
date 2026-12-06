@@ -1,0 +1,118 @@
+---
+title: "Scoring a Robot’s Progress"
+description: "Score the same physical trial for progress and for a full finish. Work back from ten attempts to find what the robot actually completed."
+domain: data-hardware
+slug: scoring-task-progress
+order: 10
+status: published
+lastReviewed: "2026-12-05"
+citations:
+  - robojev-video-judge-2026
+  - simscale-2026
+  - crosswam-2026
+  - sagevla-a2-2026
+  - wet-op-bench-2026
+  - umi-bench-2026
+  - longbench-2026
+  - behavior-challenge-evaluation-2026
+  - behavior-challenge-2026
+  - behavior-2026-second-place
+  - calvin-2021
+  - furniturebench-2023
+  - softgym-2020
+  - helix-2-5-2026
+  - hugem-2026
+  - manipscope-2026
+  - phantom-success-2026
+  - robodojo-verified-2026
+  - robodojo-egg-task-2026
+  - robodojo-2026
+  - beyond-binary-success-2026
+  - optimal-stopping-2025
+  - henderson-rl-matters-2018
+  - agarwal-statistical-precipice-2021
+  - kress-gazit-evaluation-2024
+  - roboarena-2025
+  - tri-lbm-2025
+  - libero-2023
+  - libero-plus-2025
+  - simpler-2024
+  - application-oriented-evaluation-2026
+  - demoprior-2026
+seeAlso:
+  - "data-hardware/evaluation-crisis"
+  - "manipulation/instruction-following"
+  - "frontier/zero-shot-and-one-shot"
+---
+
+A robot puts two objects in a box. The third stays on the table. The job is unfinished, yet the arm did more than an arm that never picked anything up. What score would you give it? In a December 2026 experiment the researchers gave that run **50 points out of 100**. The last object was worth as much as the first two together <Cite id="crosswam-2026" />.
+
+## Score one attempt
+
+<Term id="partial-credit">Partial credit</Term> gives an unfinished run points for outcomes the scorer can verify. The CrossWAM team tested a physical robot on batches of three or four objects. In a three-object trial, delivering the first object earned 25 points, the second earned another 25 and the third earned 50. In a four-object trial, each delivery earned 25. Both jobs required every object in the box to count as one finish <Cite id="crosswam-2026" />.
+
+<SelfCheck
+  prompt="A four-object run ends with three in the box. What goes in the progress and finish columns?"
+  options={[
+    { value: 'three-finishes', label: '75 points and three finishes', why: 'Three counts objects. The finish column counts entire runs, and this run left an object on the table.' },
+    { value: 'three-quarters', label: '75 points and zero finishes', why: 'Three deliveries earn 25 points each. All four must reach the box for a finish.', anchorHref: '#recover-the-missing-trial', anchorLabel: 'Check it against ten physical trials' },
+    { value: 'zero-progress', label: 'Zero points and zero finishes', why: 'The run failed the whole job. Its three successful deliveries still count toward progress.' }
+  ]}
+  answer="three-quarters"
+  takeaway="Apply the progress rule to each delivery and the finish rule to the whole run."
+/>
+
+That choice of unit changes the meaning of a headline. Figure required a whole task to succeed in its 30-home Helix evaluation. DemoPrior counted completed physical attempts for each of its three held-out tasks. Neither finish rate tells you how far the unsuccessful runs got <Cite id="helix-2-5-2026" /> <Cite id="demoprior-2026" />.
+
+## Recover the missing trial
+
+On the training robot, an ARX X5 with its usual camera position, CrossWAM tried packing ten times. Five trials used three objects and five used four. The authors reported **90% success and 97.5 points of average progress** for this setting <Cite id="crosswam-2026" />.
+
+| Ten physical packing attempts | Points |
+| --- | ---: |
+| Total, ten times 97.5 | 975 |
+| Nine complete runs, 100 each | 900 |
+| The one unfinished run | 75 |
+
+Only a four-object trial can earn 75 points. The three-object scoring sequence jumps from 50 to 100. From the published row and its scoring rule, we can deduce that the unfinished run delivered three of four objects. The row alone cannot tell us which object remained or why the robot missed it. [Physical results and scoring rule](https://arxiv.org/html/2612.05268v1#S4.SS3) <Cite id="crosswam-2026" />.
+
+The same robot policy wiped a whiteboard on an unfamiliar Piper arm. The team graded the area wiped in 25-point increments. With the lower of the two tested camera positions, four of ten boards were fully wiped. Average progress was 62.5 points. The four finishes account for 400 of 625 points. The other six runs therefore averaged **37.5 points** <Cite id="crosswam-2026" />.
+
+<details className="mb-4">
+<summary className="w-fit min-h-11 cursor-pointer py-2 font-medium">Could three unfinished runs have scored zero?</summary>
+
+Yes. Six unfinished runs scoring **0, 0, 0, 75, 75, 75** would supply the missing 225 points. So would **25, 25, 25, 50, 50, 50**, with some cleaning on every board. These are two of the eight possible sets of six scores, even before considering their order. A zero is the lowest scoring band. The table gives no finer area measurement. To distinguish them, ask for each attempt’s score or recording. [Authors’ whiteboard results](https://arxiv.org/html/2612.05268v1#S4.T2)
+
+</details>
+
+## What earns a point?
+
+LongBench gives each verified step within a task an equal share of 100 points. UMI-Bench gives different actions different weights. In its physical stamping task a faint mark inside the target earns 20 points for the stamping stage. A clear mark earns 40 for that stage. The best tier reached counts once. The full job also asks the robot to put the stamp back upright. A photograph of the mark answers only part of the question <Cite id="longbench-2026" /> <Cite id="umi-bench-2026" />. [Stamping rubric](https://arxiv.org/html/2606.10382v1#A6.T10)
+
+The 2026 BEHAVIOR Challenge checks how many goal conditions hold at the end of a simulated household task and averages the resulting scores across 100 tasks. Its second-place team reports a mean score of **0.615** and **41.2%** full-task success on the private test. An average of 0.615 does not identify which household jobs a robot could complete alone <Cite id="behavior-challenge-evaluation-2026" /> <Cite id="behavior-challenge-2026" /> <Cite id="behavior-2026-second-place" />.
+
+Sometimes the order of the actions matters. CALVIN asks how many instructions in a chain the robot can carry out in sequence. HuGEM records whether a physical humanoid used the requested hand on the way to a basket. ManipScope changes the requested target while keeping the scene fixed. A final image of an object in a basket can leave the instruction unanswered <Cite id="calvin-2021" /> <Cite id="hugem-2026" /> <Cite id="manipscope-2026" />.
+
+The wrong scoring rule can also reward the wrong result. In RoboDojo an egg perched on the holder’s rim could earn placement credit. The revised rule checks its position more closely, and the last points require the lid closed and both arms returned. Another audit found checkers accepting incomplete work and rejecting successful work on simulated manipulation tasks. Save a borderline run so that both versions of the rule can be applied to the same actions <Cite id="robodojo-2026" /> <Cite id="robodojo-verified-2026" /> <Cite id="robodojo-egg-task-2026" /> <Cite id="phantom-success-2026" />.
+
+## Did the mug reach the hook?
+
+SimScale transferred a mug-hanging task from a simulated demonstration to real objects. A handover earned half a point. Hanging the mug and releasing it earned a whole point. In a second task, picking up a charger earned 0.3, opening the drawer earned 0.7 and closing it with the charger inside earned 1. Placing a pot upright on the cooktop and releasing it used a binary score <Cite id="simscale-2026" />. [Three physical scoring rules](https://arxiv.org/html/2611.41502v1#S2.SS1a)
+
+Try two hypothetical sets of 20 mug attempts. In one, 19 mugs end up on the hook and one attempt scores zero. In the other, 18 mugs reach the hook and two stop after the handover. Both sets score **19 points out of 20**. They leave different numbers of mugs hanging. The authors’ largest training set exceeded a 96% *task score* on each of three tasks. A pot’s score gives its finish rate directly. For mugs and chargers you need the stage counts to recover exact finishes <Cite id="simscale-2026" />. [Training scale and hardware result](https://arxiv.org/html/2611.41502v1#S3.SS2.p3)
+
+## When almost every attempt falls short
+
+SageVLA-A2 scored **2.5% full success and 22.8 points of stage progress** on six held-out WET-OP tasks in simulation. A stage can earn points only after the preceding stage has been reached. Each task gives those stages its own weights. The final check reads the resulting simulator state. The two averages do not reveal where any particular attempt stopped. A breakdown by stage or a trial recording can show whether the same stage caused repeated failures <Cite id="sagevla-a2-2026" /> <Cite id="wet-op-bench-2026" />. [Model results, table 5](https://arxiv.org/html/2612.06090v1#S5.T5) · [Benchmark scoring rules](https://arxiv.org/html/2612.05836v1#S3.SS4)
+
+Choose a test that observes the outcome you care about. FurnitureBench tests assemblies on physical hardware. SoftGym supplies simulation tasks with deformable objects. LIBERO-Plus changes conditions in LIBERO manipulation tasks. SIMPLER compares simulated evaluations with physical ones. Two percentages can share a scale while the object, disturbance and way the outcome is observed all change <Cite id="furniturebench-2023" /> <Cite id="softgym-2020" /> <Cite id="libero-2023" /> <Cite id="libero-plus-2025" /> <Cite id="simpler-2024" />.
+
+## Keep the score sheet
+
+A video judge can call an unfinished run a success. In the RoboJev-27B release, a ring insertion marked as a failure received a score of 0.74 and passed the 0.5 cutoff <Cite id="robojev-video-judge-2026" />. [Recount the false acceptances](/data-hardware/robojev-success-detection/#recount-the-so-101-decisions)
+
+Record the task, setup, finish rule, point weights and each attempt’s result before pooling the numbers. Keep separate rows for each test condition. Changing how much weight the hard conditions receive can reverse a ranking even when every underlying result stays fixed. A reader should be able to recompute the score for the mix of jobs their robot will face <Cite id="kress-gazit-evaluation-2024" /> <Cite id="application-oriented-evaluation-2026" />.
+
+To compare two policies, give them matched starting conditions. RoboArena runs pairs back to back and asks blind raters to compare them. TRI used blind, randomized physical trials and reported uncertainty. Repeated trials test variation during execution. Independently trained policies also reveal variation from training <Cite id="roboarena-2025" /> <Cite id="tri-lbm-2025" /> <Cite id="henderson-rl-matters-2018" /> <Cite id="agarwal-statistical-precipice-2021" />.
+
+Progress can help distinguish two policies that rarely finish. Snyder and colleagues developed a sequential comparison for binary outcomes, then extended the approach to partial and continuous scores. The extension can use differences between unfinished runs. A customer who needs every board clean still needs a separate finish count. For the Piper experiment that count is four of ten <Cite id="optimal-stopping-2025" /> <Cite id="beyond-binary-success-2026" /> <Cite id="crosswam-2026" />.

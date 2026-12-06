@@ -5,8 +5,11 @@ domain: adjacent
 slug: autonomous-vehicles
 order: 1
 status: published
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-06"
 citations:
+  - samsara-autonomous-segments-2026
+  - motional-supervised-vegas-2026
+  - motional-driverless-vegas-2026
   - alvinn-1988
   - no-hands-across-america-1995
   - dagger-2011
@@ -49,6 +52,7 @@ citations:
   - gaia-2-2025
   - waymo-recall-25e084-2025
   - waymo-recall-26e026-2026
+  - waymo-recall-26e086-2026
   - iihs-waymo-2026
   - ca-dmv-av-miles-2026
   - waymo-safety-hub-2026
@@ -133,7 +137,7 @@ CMU's Boss won the 2007 DARPA Urban Challenge with a three-level hierarchical pl
 
 <Image id="cmu-boss-urban-challenge-winner" />
 
-Waymo's ChauffeurNet used perturbed expert driving data along with collision-penalizing losses, since <Term id="behavior-cloning">behavior cloning</Term> on 30 million driving examples alone was insufficient <Cite id="chauffeurnet-2018" />. People working on manipulation later rediscovered the same solution to combat <Term id="covariate-shift">covariate shift</Term> ([behavior cloning foundations](/manipulation/bc-foundations/)).
+ChauffeurNet received a top-down map with the route, nearby vehicles and road boundaries. A planner trained on 30 million examples of expert driving could still leave the road when it started off course. The team added perturbed paths and trained the planner to avoid collisions and stay on the road while making progress <Cite id="chauffeurnet-2018" />. [How a driving teacher labels a recovery](/manipulation/bc-foundations/#driving-found-the-flaw-first)
 
 Control involves tracking a planned trajectory and is accomplished with techniques ranging from pure pursuit to <Term id="mpc">model-predictive control</Term>, even in cases where the planner is learned <Cite id="paden-2016" /> ([control](/classical/control/)).
 
@@ -171,6 +175,14 @@ Waymo provided 15 million rides in 2025 <Cite id="waymo-year-in-review-2025" />.
 
 Aurora reported zero collisions attributed to its system through June 2026 <Cite id="aurora-q2-2026" />, and expects more than 200 driverless trucks by the end of February 2027 <Cite id="aurora-q3-2026" />.
 
+### Which miles had a driver on board?
+
+A Las Vegas rider could book a Motional robotaxi through Uber in March 2026. A vehicle operator sat behind the wheel and watched the road <Cite id="motional-supervised-vegas-2026" />. On 2 December the partners began matching riders with cars that ran without an onboard operator. The service covered designated pickup zones on the Strip and curbside stops downtown <Cite id="motional-driverless-vegas-2026" />.
+
+Motional reported more than one million autonomous miles in Las Vegas since its founding. That history includes supervised operations. To calculate a collision rate for the new service, count the collisions and miles on driverless trips over the same period. The launch announcement gives neither total.
+
+For trucks that switch between human and autonomous driving, a whole-trip label can hide the handover. Samsara’s December 3 release lets a carrier review the segments its electronic log flags as autonomous. If a person drives the first three miles of a 20-mile test and the system drives the rest, the log should assign 17 miles to autonomous mode. Counting safety interventions would require a record of when and why someone took over <Cite id="samsara-autonomous-segments-2026" />.
+
 ### The long tail still causes recalls
 
 The <Term id="long-tail">long tail</Term> is the mass of rare situations, like police officers directing traffic through red lights, that no log holds enough of to learn from. Waymo's WOD-E2E benchmark collects 4,021 clips, totaling approximately 12 hours, of scenarios that occur less than 0.03 percent of the time <Cite id="wod-e2e-2025" />.
@@ -179,7 +191,10 @@ The <Term id="long-tail">long tail</Term> is the mass of rare situations, like p
 | --- | --- | --- |
 | Dec 2025 | Waymo recall, 3,067 vehicles | Drove on past school buses with red lights flashing <Cite id="waymo-recall-25e084-2025" /> |
 | May 2026 | Waymo recall, 3,791 vehicles | Slowed but did not stop for a flooded lane <Cite id="waymo-recall-26e026-2026" /> |
-| Nov 2026 | NHTSA query | Most school-bus incidents came after the fix <Cite id="nhtsa-rq26006-2026" /> |
+| Nov 6, 2026 | NHTSA query | Most school-bus incidents came after the fix <Cite id="nhtsa-rq26006-2026" /> |
+| Nov 19, 2026 | Waymo recall, 4,488 potentially affected driving systems | Vehicles entered closed freeway lanes <Cite id="waymo-recall-26e086-2026" /> |
+
+Waymo’s interim response to the freeway problem was to restrict where the cars drove. Its November 19 filing said a final remedy was still in development. A mile on a surface street gives the car no opportunity to show how it handles a closed freeway lane. To test a fix, count encounters with that condition and record what the car did <Cite id="waymo-recall-26e086-2026" />.
 
 Waymo's World Model, based on Genie 3, simulates lidar and camera data of rare driving scenarios, "from a tornado to a casual encounter with an elephant" <Cite id="waymo-world-model-2026" />. Similarly, Wayve's GAIA-2 generates driving videos <Cite id="gaia-2-2025" />. Whether such generative models can extrapolate beyond their training data remains to be seen ([generative video](/world-models/generative-video/)).
 
@@ -189,15 +204,21 @@ RAND estimated the amount of test driving alone needed at hundreds of millions, 
 
 <AvSafetyMiles className="my-6" />
 
-Waymo crashes far less than human drivers on the same roads.
+These studies compare Waymo with human drivers over different roads, outcomes and dates.
 
 | Study | Scope | Result |
 | --- | --- | --- |
 | Waymo, peer-reviewed, 2025 | 56.7 million rider-only miles | 96% fewer injury crashes between vehicles at intersections <Cite id="waymo-crash-rates-2025" /> |
-| Waymo safety hub | Through June 2026 | 95% fewer serious-injury crashes, 82% fewer injury crashes <Cite id="waymo-safety-hub-2026" /> |
+| Waymo safety hub | 271.329 million rider-only miles on surface streets through June 2026 | 95% fewer crashes with suspected serious injury or worse, 82% fewer with any reported injury <Cite id="waymo-safety-hub-2026" /> |
 | IIHS, independent, 2026 | Same areas as human drivers | 68% fewer police-reportable crashes per mile <Cite id="iihs-waymo-2026" /><Cite id="iihs-rise-of-machines-2026" /> |
 
-Most operators do not publish the denominator: US companies are required to report crashes, but not miles driven <Cite id="iihs-waymo-2026" />. Tesla recently included miles driven in its reporting of robotaxi collisions <Cite id="tesla-robotaxi-safety-2026" />. California said that disengagement data reported by companies cannot be used to compare companies' performance <Cite id="ca-dmv-av-miles-2026" />.
+### Which miles go with an injury count?
+
+Waymo counted **183 crashes with a reported injury** across its comparison areas. Divide by **271.329 million rider-only miles** to get **0.674 crashes per million miles**. Its human benchmark for the same mix of places was **3.774 per million**. That comparison gives the 82% reduction above. Waymo adjusts the human benchmark for injuries that go unreported and excludes freeway driving from this analysis <Cite id="waymo-safety-hub-2026" />. [Download the mileage, crash records and comparison tables](https://waymo.com/safety/impact/#downloads)
+
+The incident file includes a surface-street injury crash in Orange County, Florida. The mileage table gives no Orange County exposure. Including that crash in the numerator would give 184 while leaving the denominator unchanged. Count the crash rows when reproducing this table. Two eligible rows share a federal report ID, leaving 182 distinct IDs for the 183 rows.
+
+Federal crash reports alone do not give miles driven. Tesla has included mileage in its own robotaxi reporting. California also cautions against ranking operators by their reported disengagements <Cite id="iihs-waymo-2026" /> <Cite id="tesla-robotaxi-safety-2026" /> <Cite id="ca-dmv-av-miles-2026" />.
 
 ## Regulators set the terms
 
@@ -224,7 +245,7 @@ Driving gave robot learning four tools ([data bottleneck](/data-hardware/data-bo
 
 | Tool | What driving showed | Source |
 | --- | --- | --- |
-| <Term id="dagger">DAgger</Term> | Fixes covariate shift; errors grow linearly with task length, not quadratically | Racing-game car <Cite id="dagger-2011" /> |
+| <Term id="dagger">DAgger</Term> | An expert supplied steering for views the learner encountered. After 15 training laps the tested policy recorded zero falls | Super Tux Kart, falls per lap <Cite id="dagger-2011" /> |
 | Shared benchmarks | Set the pattern for shared datasets; Open X-Embodiment pools a million robot trajectories from 22 embodiments <Cite id="open-x-embodiment-2023" /> | Waymo Open Dataset <Cite id="waymo-open-dataset-2020" /> |
 | <Term id="scaling-law">Scaling laws</Term> | Forecasting and planning improve as a power law in compute | 447,000 hours of driving <Cite id="waymo-scaling-laws-2025" /> |
 | RL in <Term id="gaussian-splatting">Gaussian splatting</Term> | Training inside replicas of real places cuts collisions threefold | RAD <Cite id="rad-2025" /> |

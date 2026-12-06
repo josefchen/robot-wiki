@@ -12,5 +12,4 @@ export const SCENE_TARGETS: readonly SceneTarget[] = [
   { id: 'gait-support', route: '/rl-sim2real/legged-locomotion/', beats: 4 },
   { id: 'jam-overhead', route: '/data-hardware/industrial-deployment/', beats: 4 },
   { id: 'tactile-slip', route: '/frontier/dexterity/', beats: 4 },
-  { id: 'sense-avoid', route: '/adjacent/drones/', beats: 4 },
 ];

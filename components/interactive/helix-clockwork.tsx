@@ -188,7 +188,8 @@ export function HelixClockwork({ className }: { className?: string }) {
             <IsoFigure
               width={WIDTH}
               height={HEIGHT}
-              label={`A clock movement with two hands. The escape wheel's hand ticks once per control step, 1,000 times a second; every fifth tick a lever jumps the star wheel's hand, the joint target, 200 times a second. At ${elapsed} milliseconds: ${reading.steps} control steps, ${reading.targets} new joint ${reading.targets === 1 ? 'target' : 'targets'}.`}
+              label="Clockwork comparing joint target and control rates"
+              description={`A clock movement with two hands. The escape wheel's hand ticks once per control step, 1,000 times a second; every fifth tick a lever jumps the star wheel's hand, the joint target, 200 times a second. At ${elapsed} milliseconds: ${reading.steps} control steps, ${reading.targets} new joint ${reading.targets === 1 ? 'target' : 'targets'}.`}
               describedBy={drawingId}
             >
               {PARTS.map((part, index) => {

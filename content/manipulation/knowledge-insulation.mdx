@@ -1,11 +1,11 @@
 ---
 title: "Knowledge Insulation"
-description: "How a robot model can learn to move without erasing what its vision-language backbone knew, what the recipe buys, and where it falls short."
+description: "Which parts of a robot model learn from action tokens, continuous movements, images and language."
 domain: manipulation
 slug: knowledge-insulation
 order: 12
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-06"
 citations:
   - knowledge-insulation-paper-2025
   - knowledge-insulation-2025
@@ -54,23 +54,17 @@ seeAlso:
 ---
 import { MotInsulation } from '@/components/interactive/mot-insulation';
 
-<Term id="knowledge-insulation">Knowledge insulation</Term> (KI) trains a vision-language-action model so that learning to move does not erase what its pretrained backbone knew. KI trains the backbone to predict discretized actions, while a separate <Term id="flow-matching">flow-matching</Term> action expert generates continuous actions; gradients from the action expert are not back-propagated to the backbone <Cite id="knowledge-insulation-paper-2025" />.
+In <Term id="knowledge-insulation">knowledge insulation</Term> (KI), two parts of a robot model learn from a movement. The vision-language backbone predicts action tokens. A separate <Term id="flow-matching">flow-matching</Term> expert uses the backbone’s features to predict continuous movements. A stop-gradient keeps the expert’s training errors from changing the backbone. Action tokens, images and language still train it <Cite id="knowledge-insulation-paper-2025" />.
 
 <Image id="pi0-fast-table-bussing-2025" />
 
 <MotInsulation className="my-6" />
 
-<div className="my-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-  <Stat label="Training steps" value="7.5x fewer" note="π0.5 + KI versus π0, table bussing" accent />
-  <Stat label="VLM backbone" value="3B params" note="per Physical Intelligence" />
-  <Stat label="Action expert" value="300M params" note="paper configuration" />
-</div>
-
 ## KI uses action tokens and an action expert at once
 
-The first VLAs wrote actions as words: RT-2 rounds each action number to one of 256 levels, as RT-1 did <Cite id="rt1-2022" /> <Cite id="rt2-2023" />. Physical Intelligence argued that such action tokenization is not amenable to expressing fast and precise motor commands <Cite id="knowledge-insulation-2025" />, and π0 therefore augments a pretrained PaliGemma VLM <Cite id="paligemma-2024" /> <Cite id="pi0-2024" /> with a separate action expert that predicts actions in continuous action space. π0.5 used tokens first and a new flow-matching expert second <Cite id="pi05-2025" />; KI does both in one stage <Cite id="knowledge-insulation-paper-2025" />.
+The first VLAs wrote actions as words: RT-2 rounds each action number to one of 256 levels, as RT-1 did <Cite id="rt1-2022" /> <Cite id="rt2-2023" />. Physical Intelligence wanted finer control over fast movements <Cite id="knowledge-insulation-2025" />. Its π0 model paired PaliGemma with an action expert that predicts continuous movements <Cite id="paligemma-2024" /> <Cite id="pi0-2024" />. The team trained π0.5 in two stages, first with tokens and then with a new flow-matching expert <Cite id="pi05-2025" />. Knowledge insulation trains both together <Cite id="knowledge-insulation-paper-2025" />. OpenVLA also used 256 levels per action dimension <Cite id="openvla-2024" />.
 
-Also: OpenVLA's 256 levels <Cite id="openvla-2024" />.
+PaliGemma has about 3 billion parameters across vision and language. Its language model accounts for 2 billion. The separate action expert in this experiment has 300 million. The continuous-action loss trains this smaller network when insulation is on. [PaliGemma model card](https://huggingface.co/google/paligemma-3b-pt-224) · [Robot model architecture](https://arxiv.org/html/2505.23705v1#A2)
 
 ## A new expert damages the backbone
 
@@ -88,7 +82,7 @@ The compute cost of producing both outputs is about 20% higher <Cite id="knowled
 
 ## Insulation trains faster
 
-Compared to π0.5 + KI, a many-robot π0 generalist required 7.5 times as many training steps to attain comparable performance on the table-bussing task, and π0-FAST specialists required twice as much wall-clock time (autoregressive, token-by-token generation is slow). On a mobile manipulation task requiring the robot to place unseen objects into a drawer, co-training with web data was found to confer the greatest improvement in generalization <Cite id="knowledge-insulation-paper-2025" /> <Cite id="knowledge-insulation-2025" />.
+On table bussing, the π0 generalist needed 7.5 times as many training steps as π0.5 + KI to reach similar performance. The team also timed a specialist doing the task. π0-FAST took about twice as long to clear the table. That second comparison measures execution time. In a separate test, a mobile robot had to put unfamiliar objects in a drawer. Training on web data gave the largest improvement in generalization <Cite id="knowledge-insulation-paper-2025" /> <Cite id="knowledge-insulation-2025" />.
 
 The stop-gradient alone does not adapt the backbone: frozen, the paper's shirt-folding policy scores 0%. FAST supervision provides the learning signal for the backbone <Cite id="knowledge-insulation-paper-2025" />.
 
@@ -119,7 +113,7 @@ Hancock et al. at NVIDIA argue insulation should not be a default. Trained joint
 
 ## Physical Intelligence still uses it
 
-openpi releases π0.5 checkpoints trained with KI but only provides the flow-matching head <Cite id="openpi-repo-2024" />. LAP-3B blocks expert gradients and runs at 25 Hz on a gaming GPU <Cite id="lap-2026" />.
+The openpi release includes a π0.5 checkpoint trained with knowledge insulation and code for its flow-matching policy <Cite id="openpi-repo-2024" />. [See which training components a later team rebuilt](/manipulation/pi-line/#what-the-openpi-release-contains). LAP-3B also blocks expert gradients and runs at 25 Hz on a gaming GPU <Cite id="lap-2026" />.
 
 Also: LabVLA <Cite id="labvla-2026" />, Hugging Face's FineART-VLA <Cite id="fineart-2026" />, DM0's hybrid <Cite id="dm0-2026" />, a 2026 review of implementations <Cite id="stulp-full-stack-transfer-2026" />.
 

@@ -15,10 +15,10 @@ import {
 } from '@/components/motion/chart';
 import {
   AUTONOMY_LEVELS,
-  HIGHEST_CLAIMED_LEVEL,
   HIGHEST_AUTHORIZED_LEVEL,
   LADDER_SOURCES,
   LEAD_EVIDENCE,
+  SURGICAL_AUTONOMY_DESCRIPTION,
   entryAtLevel,
 } from '@/lib/surgical-autonomy-ladder';
 
@@ -54,13 +54,12 @@ const LEVEL_WORDS: Record<number, string> = {
 };
 const RESEARCH_WORDS: Record<string, string> = {
   'star-2016': 'STAR, 2016, stitching in live pigs',
-  'saeidi-2022': 'Bowel joining, 2022, live pigs',
-  'srt-h-2025': 'SRT-H, 2025, removed gallbladders',
+  'saeidi-2022': 'STAR, 2022, bowel joining in live pigs',
+  'srt-h-2025': 'SRT-H, 2025, pig tissue outside the body',
 };
 
 const CAPTION =
-  'Every FDA-authorized surgical robot sits at level 0 or 1; everything higher is research in animals or excised tissue.';
-const DESCRIPTION = `Yang and colleagues' six levels of surgical autonomy, with the systems this article covers placed on them. The teleoperated platforms the FDA has authorized, from Intuitive, CMR, Medtronic and J&J, sit at level 0, and Moon Surgical's Maestro with ScoPilot at level 1. Research demonstrations sit higher: STAR suturing live pigs in 2016 at level 2, Yang's own example; Saeidi and colleagues' 2022 laparoscopic anastomosis in live pigs at level 3, because the operator picks among plans the robot generates; and SRT-H's 2025 clipping-and-cutting experiments on excised gallbladders at level 4, as its authors place it. No system in this comparison is at level 5.`;
+  'SRT-H’s authors place their clipping and cutting experiment at level 4. They tested eight pig gallbladders outside the body.';
 
 export function SurgicalAutonomyLadder({ className }: { className?: string }) {
   const descriptionId = `${useId()}-description`;
@@ -71,14 +70,14 @@ export function SurgicalAutonomyLadder({ className }: { className?: string }) {
       figureId="surgical-autonomy-ladder"
       className={className}
       kicker="Six levels of surgical autonomy"
-      heading={`Authorized surgical robots reach level ${HIGHEST_AUTHORIZED_LEVEL}; research claims level ${HIGHEST_CLAIMED_LEVEL}`}
+      heading={`These authorized systems reach level ${HIGHEST_AUTHORIZED_LEVEL} in surgical autonomy`}
       stage={
         <FigureStage>
           <p className="font-sans text-sm leading-snug text-text">
-            Six levels, numbered 0 to 5. <strong className="font-medium">Authorized platforms here reach level 1; SRT-H&apos;s authors claim level 4</strong> for research on tissue outside a body.
+            At level 2 a person starts the robot’s task. <strong className="font-medium">At level 3 the robot proposes plans and a person chooses one.</strong>
           </p>
           <p className="font-sans text-sm leading-snug text-text">
-            Dots: platforms authorized by the US Food and Drug Administration (FDA). Crosses: research demonstrations.
+            Dots mark platforms authorized by the US Food and Drug Administration (FDA). Crosses mark research studies.
           </p>
           <PlotStage
             viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
@@ -147,23 +146,21 @@ export function SurgicalAutonomyLadder({ className }: { className?: string }) {
               );
             })}
           </PlotStage>
-          <p className="font-sans text-sm leading-snug text-text-dim">STAR: Smart Tissue Autonomous Robot. SRT-H: a learned system that plans each step in language and guides the arm. CMR: CMR Surgical, maker of Versius.</p>
-
         </FigureStage>
       }
       caption={CAPTION}
       method={
         <>
           <div>
-            Yang and colleagues proposed the six levels in 2017; the table names who placed each system. Saeidi and
-            colleagues name no level, so their level 3, the operator picking among robot plans, is this article&apos;s placement.
+            Yang and colleagues proposed the scale in 2017. STAR stands for Smart Tissue Autonomous Robot. Both pig studies used versions of STAR.
+            {' '}CMR Surgical makes Versius. The last column identifies who assigned each level.
           </div>
           <ChartDescription
             open
             id={descriptionId}
             form="table"
             summary="Each level and what sits on it"
-            description={DESCRIPTION}
+            description={SURGICAL_AUTONOMY_DESCRIPTION}
             rowHeader="level"
             columns={[{ header: 'system or study' }, { header: 'evidence' }, { header: 'placed by' }]}
             rows={RUNGS.slice()

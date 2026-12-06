@@ -17,18 +17,6 @@
 .mv-stage canvas { display: block; outline: none; }
 .mv-stage canvas:focus-visible { outline: 1px solid var(--ink); outline-offset: -1px; }
 
-.mv-centre {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 6px;
-  padding: 16px;
-  text-align: center;
-}
-.mv-centre:focus { outline: none; }
-
 /*
  * The still: the viewer's opening view rendered from the same files, at the
  * stage's own shape, so the live canvas lands on it without a shift.
@@ -54,7 +42,6 @@
 }
 .mv-summary {
   margin: 0;
-  font-family: var(--font-mono);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
@@ -68,13 +55,6 @@
   color: var(--ink);
 }
 .mv-status:focus { outline: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .mv-status[data-loading] { animation: mv-breathe 1.6s ease-in-out infinite alternate; }
-}
-@keyframes mv-breathe {
-  from { opacity: 0.65; }
-  to { opacity: 1; }
-}
 
 /* The playground's primary button and quiet text action. */
 .mv-btn {
@@ -83,7 +63,7 @@
   justify-content: center;
   min-height: 34px;
   padding: 6px 14px;
-  border: 1px solid var(--ink);
+  border: 0;
   border-radius: 0;
   background: var(--ink);
   color: var(--paper);
@@ -123,11 +103,14 @@
   color: var(--muted);
   pointer-events: none;
 }
+.mv-hint-keys,
 .mv-hint-touch { display: none; }
 @media (hover: none) {
   .mv-hint-touch { display: inline; }
   .mv-hint-mouse { display: none; }
 }
+.mv-stage:has(canvas:focus-visible) .mv-hint-keys { display: inline; }
+.mv-stage:has(canvas:focus-visible) :is(.mv-hint-mouse, .mv-hint-touch) { display: none; }
 .mv-reset {
   position: absolute;
   right: 0;
@@ -136,20 +119,9 @@
 }
 .mv-stage .mv-reset:focus-visible { outline-offset: -2px; }
 
-/* Without WebGL the message takes the playground's type, left-aligned. */
-.mv-unavailable { justify-items: start; text-align: left; }
-.mv-unavailable .pg-unavailable { display: grid; gap: 8px; }
-.mv-unavailable h2 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-.mv-unavailable p {
-  margin: 0;
-  max-width: 46ch;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--muted);
-}
+/* Keep the still legible and the recovery action beside the reason. */
+.mv-feedback { max-width: 100%; gap: 8px; background: var(--paper); }
+.mv-feedback .mv-status { padding: 3px 6px; border-inline-start: 2px solid transparent; }
+.mv-feedback .mv-text { flex-shrink: 0; padding: 0 4px; color: var(--ink); text-decoration: underline; }
+.mv-feedback .mv-status:focus-visible { border-inline-start-color: var(--ink); }
+.mv-feedback .mv-text:focus-visible { outline-offset: -1px; }

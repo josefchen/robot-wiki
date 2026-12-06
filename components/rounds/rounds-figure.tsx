@@ -1,5 +1,6 @@
 'use client';
 
+import { useHydrated } from '@/components/ui/use-hydrated';
 import { useId, useMemo, useState } from 'react';
 import { ChartDescription } from '@/components/ui/chart-description';
 import { InstrumentFigure, PlotStage } from '@/components/ui/instrument';
@@ -45,10 +46,11 @@ const DESCRIPTION = roundsFigureDescription(FACTS);
  * and US dollars up on a log scale, solid for closed rounds and hollow for
  * the rest, the largest labeled where a label fits cleanly. The list beside
  * it totals the closed rounds by market-map segment; choosing a segment
- * marks its dots in the accent. Every number is computed in
+ * draws its rounds as diamonds. Every number is computed in
  * lib/rounds-figure.ts from data/rounds.ts. Nothing animates.
  */
 export function RoundsFigure({ className }: { className?: string }) {
+  const hydrated = useHydrated();
   const descriptionId = `${useId()}-description`;
   const listLabelId = `${useId()}-segments`;
   const [segment, setSegment] = useState<MarketMapSegment>(LEAD.segment);
@@ -116,18 +118,28 @@ export function RoundsFigure({ className }: { className?: string }) {
                   {dots.map(({ round, cx: x, cy: y }) => {
                     const on = round.segment === segment;
                     const colour = on ? accent : ink;
-                    return (
+                    const mark = {
+                      'data-round': round.key,
+                      'data-hollow': round.hollow ? '' : undefined,
+                      fill: round.hollow ? MOTION_STAGE.background : colour,
+                      stroke: round.hollow ? colour : undefined,
+                      strokeWidth: round.hollow ? RING_STROKE : undefined,
+                    };
+                    return on ? (
+                      <polygon
+                        key={round.key}
+                        {...mark}
+                        data-chosen=""
+                        points={`${x},${y - DOT_R} ${x + DOT_R},${y} ${x},${y + DOT_R} ${x - DOT_R},${y}`}
+                        strokeLinejoin="round"
+                      />
+                    ) : (
                       <circle
                         key={round.key}
-                        data-round={round.key}
-                        data-hollow={round.hollow ? '' : undefined}
-                        data-chosen={on ? '' : undefined}
+                        {...mark}
                         cx={x}
                         cy={y}
                         r={DOT_R}
-                        fill={round.hollow ? MOTION_STAGE.background : colour}
-                        stroke={round.hollow ? colour : undefined}
-                        strokeWidth={round.hollow ? RING_STROKE : undefined}
                       />
                     );
                   })}
@@ -155,16 +167,17 @@ export function RoundsFigure({ className }: { className?: string }) {
             </div>
             <div className="max-sm:px-3">
               <div id={listLabelId} className="font-sans text-[12px] leading-normal text-text-dim">
-                Raised by segment; choose one to mark its dots
+                Diamonds show {chosen.label.toLowerCase()}.{hydrated ? ' Choose a segment.' : ''}
               </div>
-              <ul aria-labelledby={listLabelId} className="mt-2 border-t border-border">
+              <ul aria-labelledby={listLabelId} className="mt-2">
                 {TOTALS.map((total) => {
                   const on = total.segment === segment;
                   return (
-                    <li key={total.segment} className="border-b border-border">
+                    <li key={total.segment}>
                       <button
                         type="button"
                         data-brand-control-id="control:secondary-action"
+                        disabled={!hydrated}
                         data-segment={total.segment}
                         aria-pressed={on}
                         onClick={() => setSegment(total.segment)}
@@ -182,7 +195,7 @@ export function RoundsFigure({ className }: { className?: string }) {
                         >
                           {total.label}
                         </span>
-                        <span className="font-mono tabular-nums text-text">{formatUsd(total.usd)}</span>
+                        <span className="tabular-nums text-text">{formatUsd(total.usd)}</span>
                         <span
                           aria-hidden="true"
                           className="col-span-2 block h-[3px]"

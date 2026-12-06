@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
+import { FigureControls } from '@/components/motion/figure-controls';
 import { FoldReadoutRelay } from '@/components/motion/fold-readout-relay';
 import { cx } from '@/lib/utils';
 
@@ -24,17 +25,15 @@ import { cx } from '@/lib/utils';
  */
 
 /**
- * Frame text on three sizes: 13px for the caption block (headline, caption,
- * folds, source), 12px on the stage (legend, readout, status line) and
- * for the hidden kicker. The caption block is muted; only its "Figure N."
- * label reads in ink.
+ * Captions and folds share the editorial caption size. A stage readout
+ * uses body size so the reader can follow it as the controls change.
  */
 export const FIGURE_TEXT_CLASS = {
   kicker: 'font-sans text-[12px] leading-normal text-text-dim',
   title: 'font-sans text-[13px] leading-normal text-text-dim',
   caption: 'font-sans text-[13px] leading-normal text-text-dim',
   source: 'font-sans text-[13px] leading-normal text-text-dim',
-  stage: 'font-sans text-[12px] leading-normal text-text',
+  stage: 'font-sans text-base leading-normal text-text',
   fold: 'font-sans text-[13px] leading-normal text-text-dim',
 } as const;
 
@@ -192,17 +191,14 @@ export function FigureFrame({
           </div>
         </div>
         {controls || adjust ? (
-          <div
-            data-figure-controls=""
-            className="flex flex-wrap items-end gap-x-3 gap-y-2"
-          >
+          <FigureControls>
             {controls}
             {adjust ? (
               <FigureFold kind="adjust" defaultOpen={adjustOpen} className="open:basis-full">
                 {adjust}
               </FigureFold>
             ) : null}
-          </div>
+          </FigureControls>
         ) : null}
       </div>
       {stage}
@@ -319,8 +315,7 @@ export function StageLegend({
       data-instrument-legend=""
       data-figure-legend=""
       className={cx(
-        'flex flex-wrap items-center gap-x-4 gap-y-1',
-        FIGURE_TEXT_CLASS.stage,
+        'flex flex-wrap items-center gap-x-4 gap-y-1 font-sans text-sm leading-normal text-text-dim',
         className,
       )}
       {...props}
@@ -365,7 +360,7 @@ export function StageStatus({
   return (
     <p
       data-figure-status=""
-      className={cx('basis-full font-sans text-[12px] leading-normal text-text-dim', className)}
+      className={cx('basis-full font-sans text-sm leading-normal text-text-dim', className)}
       {...props}
     >
       {children}

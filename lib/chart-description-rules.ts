@@ -89,7 +89,7 @@ export interface ChartDescriptionProblem {
  * Compare registry defaults against descriptions grouped by rendered route.
  *
  * Keeping this pure makes the route binding mutation-testable without a
- * browser. The browser spec supplies the route map from the static export.
+ * browser. The corpus review supplies the route map from the static export.
  */
 export function validateRenderedChartDescriptionRoutes(
   entries: readonly ChartDescriptionEntry[],

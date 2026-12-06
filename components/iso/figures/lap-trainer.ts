@@ -242,6 +242,8 @@ const DWELL_S = 0.55;
 export const TASK_SECONDS = (TASK_PEGS.length + 1) * (MOVE_S + DWELL_S) + DWELL_S;
 const pegTip = (index: number): Point3 => [PEGS[index]![0], PEGS[index]![1], TIP_Z];
 export const STILL_TIP = pegTip(STILL_PEG);
+/** Back right, outside the camera's initial field of view. */
+export const FAR_TIP = pegTip(2);
 const ease = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const taskStops = (from: Point3): Point3[] => [from, ...TASK_PEGS.map(pegTip), from];
 

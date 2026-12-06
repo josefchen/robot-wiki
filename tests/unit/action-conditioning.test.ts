@@ -78,7 +78,7 @@ describe('action-conditioning model', () => {
   });
 
   it('is zero for identical actions under any conditioning', () => {
-    for (const conditioning of ['strong', 'weak'] as const) {
+    for (const conditioning of ['strong', 'weak', 'reversed'] as const) {
       expect(
         actionSensitivity({ actionA: 'lift', actionB: 'lift', conditioning }),
       ).toBeCloseTo(0, 6);

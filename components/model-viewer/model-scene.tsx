@@ -2,7 +2,7 @@
 
 import { OrbitControls } from '@react-three/drei';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   Box3,
   MeshStandardMaterial,
@@ -17,6 +17,8 @@ import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import type { URDFRobot } from 'urdf-loader';
 import { fitHome, framePoints } from '@/components/three/robot-scene';
 import { PLAYGROUND_COLORS, STAGE_LIGHTS, srgbColor, stageFov } from '@/components/three/stage-look';
+
+const MODEL_GL = { alpha: true, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true } as const;
 
 /**
  * One neutral surface for every model: the maker's binary STL files carry
@@ -53,6 +55,7 @@ export interface ModelSceneProps {
   reducedMotion: boolean;
   /** Called once, after the first frame that shows the fitted model. */
   onDrawn: () => void;
+  onStartFailure: () => void;
 }
 
 /**
@@ -91,8 +94,8 @@ function StandingModel({ robot, onPlaced }: { robot: URDFRobot; onPlaced: (box: 
 }
 
 /**
- * The ground: the playground's table disc around the model's footprint, and
- * the key light's soft shadow on a shadow-only plane.
+ * The disc marks the ground around the robot. A transparent plane catches
+ * the silhouette the model casts beyond the disc.
  */
 function Ground({ box }: { box: Box3 }) {
   const floor = useMemo(() => srgbColor(PLAYGROUND_COLORS.floor), []);
@@ -121,7 +124,7 @@ function Lights({ box }: { box: Box3 }) {
   const size = Math.max(...box.getSize(new Vector3()).toArray());
   const reach = size * 1.2;
   // The key light aims at the origin, where both URDFs put their root
-  // link; the shadow box is wide enough for a model standing off it.
+  // link. The light's projection also covers models standing off the origin.
   return (
     <>
       <hemisphereLight args={[hemisphere.sky, hemisphere.ground, hemisphere.intensity]} />
@@ -215,9 +218,10 @@ function Rig({
     onDrawn();
   });
 
+  // Install both input handlers before the first fitted frame enables the viewer.
   // Focus decides zoom and touch: the canvas takes focus from the keyboard,
   // a click or a tap; the page keeps scrolling over it until then.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!controls) return;
     const state = getState();
     const orbit = state.controls as unknown as OrbitControlsImpl;
@@ -259,7 +263,7 @@ function Rig({
   }, [controls, getState]);
 
   // Keyboard: the arrow keys turn the view, + and - zoom, as on the playground.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!controls) return;
     const canvas = gl.domElement;
     const TURN: Record<string, [number, number]> = {
@@ -311,17 +315,24 @@ function Rig({
  * the ground. Rendered on demand: nothing redraws until the reader moves
  * the view.
  */
-export default function ModelScene({ robot, label, resetToken, reducedMotion, onDrawn }: ModelSceneProps) {
+export default function ModelScene({ robot, label, resetToken, reducedMotion, onDrawn, onStartFailure }: ModelSceneProps) {
   const paper = useMemo(() => srgbColor(PLAYGROUND_COLORS.paper), []);
   const [box, setBox] = useState<Box3 | null>(null);
+  // Fiber configures its renderer asynchronously after measuring the canvas.
+  // Acquire WebGL2 on attachment, before that first measurement. Three reuses
+  // the context, and an allocation failure can return directly to the still.
+  const attachCanvas = useCallback((canvas: HTMLCanvasElement | null) => {
+    if (canvas && !canvas.getContext('webgl2', MODEL_GL)) onStartFailure();
+  }, [onStartFailure]);
   return (
     <Canvas
+      ref={attachCanvas}
       frameloop="demand"
       dpr={[1, 2]}
       flat
       shadows="percentage"
       camera={{ position: [3, 2, 3], fov: 30, near: 0.01, far: 50 }}
-      gl={{ antialias: true, preserveDrawingBuffer: true }}
+      gl={MODEL_GL}
       onCreated={(state) => {
         const canvas = state.gl.domElement;
         canvas.tabIndex = 0;

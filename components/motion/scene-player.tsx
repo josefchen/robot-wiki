@@ -80,6 +80,8 @@ export interface ScenePlayerProps {
   method?: ReactNode;
   /** Start playing on mount (used by the poster activation click). */
   autoPlayOnMount?: boolean;
+  /** Move keyboard focus from the replaced poster into the player. */
+  focusPlayOnMount?: boolean;
   /** Step once on mount (a step pressed in the poster's fold). */
   initialStep?: 1 | -1;
   /** The poster frame's anchor id, kept once the player replaces it. */
@@ -97,6 +99,7 @@ export function ScenePlayer({
   textAlternative,
   method,
   autoPlayOnMount = false,
+  focusPlayOnMount = autoPlayOnMount,
   initialStep,
   anchorId,
   className,
@@ -105,16 +108,13 @@ export function ScenePlayer({
   const spans = useMemo(() => beatSpans(scene.beats), [scene.beats]);
   const total = totalDuration(spans);
   const poster = posterTime(spans);
-  const time = useMotionValue(
-    initialStep ? stepTarget(spans, poster, initialStep) : poster,
-  );
+  const entryTime = initialStep ? stepTarget(spans, poster, initialStep) : poster;
+  const time = useMotionValue(entryTime);
   const [playing, setPlaying] = useState(autoPlayOnMount);
   // Set once a reader-started run reaches the end; it shows the hint that
   // hands the timeline to the reader.
   const [finished, setFinished] = useState(false);
-  const [beatIndex, setBeatIndex] = useState(() =>
-    Math.max(0, spans.length - 1),
-  );
+  const [beatIndex, setBeatIndex] = useState(() => locate(spans, entryTime).index);
   const [lastScrub, setLastScrub] = useState(0);
   const reducedMotion = usePrefersReducedMotion();
   const source = useSceneSource();
@@ -139,9 +139,9 @@ export function ScenePlayer({
   useEffect(() => {
     const target = initialStep === -1 ? stepBackRef.current
       : initialStep === 1 ? stepForwardRef.current
-        : autoPlayOnMount ? playButtonRef.current : null;
+        : focusPlayOnMount ? playButtonRef.current : null;
     target?.focus({ preventScroll: true });
-  }, [autoPlayOnMount, initialStep]);
+  }, [focusPlayOnMount, initialStep]);
 
   // Beat index follows the clock, but only changes at beat boundaries, so
   // captions and readouts update once per beat, never per frame.
@@ -219,14 +219,16 @@ export function ScenePlayer({
   // Mirror the clock onto the scrubber without React state per frame. The
   // guard keeps a user drag in control until their pointer settles.
   useEffect(() => {
-    return time.on('change', (t) => {
+    const sync = (t: number) => {
       const input = scrubberRef.current;
       if (input === null) return;
       if (document.activeElement === input && Date.now() - lastScrub < 250) {
         return;
       }
       input.value = String(Math.round(t));
-    });
+    };
+    sync(time.get());
+    return time.on('change', sync);
   }, [time, lastScrub]);
 
   const togglePlay = useCallback(() => {
@@ -386,7 +388,7 @@ export function ScenePlayer({
                     min={0}
                     max={total}
                     step={50}
-                    defaultValue={poster}
+                    defaultValue={entryTime}
                     onChange={(event) => {
                       setLastScrub(Date.now());
                       setFinished(false);

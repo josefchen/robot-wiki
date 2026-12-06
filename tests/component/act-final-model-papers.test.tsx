@@ -45,13 +45,13 @@ describe('ACT final model paper corrections', () => {
       expect(methodSchema.safeParse({ ...m, weightsNote: undefined }).success).toBe(false);
     }
   });
-  it('renders scoped unknowns, FAST training and discrete execution on both tables', () => {
+  it('renders distinct execution choices and separates inference time from target rate', () => {
     const view = render(<PolicyChunkingTable />);
     const pi06 = screen.getByRole('row', { name: /^π0\.6 / });
     expect(pi06).toHaveTextContent('not disclosed');
-    expect(pi06).toHaveTextContent('FAST backbone supervision during training');
+    expect(pi06).toHaveTextContent('63 ms');
     expect(pi06).not.toHaveTextContent('not released');
-    expect(screen.getByRole('row', { name: /^π0\.7 / })).toHaveTextContent('either 15 or 25');
+    expect(screen.getByRole('row', { name: /^π0\.7 / })).toHaveTextContent('15 or 25');
     view.unmount();
     render(<ComparisonMatrix />);
     expect(screen.getByRole('row', { name: /^π0.7 / })).toHaveTextContent('50 / {15, 25}');

@@ -37,9 +37,9 @@ export const RIG_FIELDS: Array<{
   },
   {
     id: 'throughput',
-    label: 'Throughput',
+    label: 'Collection scale',
     legend:
-      'How cheaply demonstration volume scales with more collectors: hardware cost and setup per additional operator.',
+      'The ratings describe how easily a team can add collectors. A timed task gives demonstrations per hour. A dataset total counts work across people and sites.',
   },
   {
     id: 'embodimentGap',

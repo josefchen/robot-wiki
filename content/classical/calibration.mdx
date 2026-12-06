@@ -6,8 +6,10 @@ slug: calibration
 order: 8
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-05"
 citations:
+  - mems-hec-2026
+  - zivid-hand-eye-verification
   - zhang-2000-calibration
   - shiu-ahmad-1989
   - tsai-lenz-1989
@@ -61,7 +63,7 @@ import { HandEyePoses } from '@/components/interactive/hand-eye-poses';
 
 import { TimeOffsetMiss } from '@/components/interactive/time-offset-miss';
 
-Calibration is about making a robot's commands and sensor readings consistent with reality by modeling, measuring, identifying and correcting errors in the system <Cite id="roth-mooring-ravani-1987" />. Any mistakes that remain after calibration will be baked into a learned policy.
+The camera puts a mug at one point on the table. The arm arrives a centimetre to its left. Calibration lets you check which measurement put the mug there before you teach the robot another grasp <Cite id="roth-mooring-ravani-1987" />.
 
 <Image id="leica-laser-tracker-ats600" />
 
@@ -71,12 +73,12 @@ Calibration is about making a robot's commands and sensor readings consistent wi
     {
       value: 'hand-eye',
       label: 'Check the hand-eye rotation and its residual',
-      why: 'A small angular transform error creates lateral position error that grows with working distance. The consistent direction is a calibration signature.'
+      why: 'A small rotation error can produce a sideways miss that grows with distance. Measure the error against a known target at several distances to test that explanation.'
     },
     {
       value: 'more-data',
       label: 'Collect more demonstrations at longer distances',
-      why: 'More data can teach a stable bias, but the distance-dependent systematic direction points to geometry. Fixing the transform removes the error for every policy and dataset.'
+      why: 'Extra demonstrations could teach the policy to compensate for a bad transform. Measuring the transform first tells you whether the camera geometry needs correcting and old recordings need reprocessing.'
     },
     {
       value: 'larger-model',
@@ -85,69 +87,83 @@ Calibration is about making a robot's commands and sensor readings consistent wi
     }
   ]}
   answer="hand-eye"
-  takeaway="Systematic, geometry-dependent misses are calibration evidence; measure the transform before changing the learner."
+  takeaway="A consistent miss gives you a calibration hypothesis. Test it with a target whose position you know."
 />
 
-## A wrong link anywhere moves the grasp
+<span id="a-wrong-link-anywhere-moves-the-grasp" />
 
-From the pixel that the policy deems to be a mug to the gripper that grabs it, there are many transformations and dynamics including <Term id="camera-intrinsics">camera intrinsics</Term>, depth information, how the camera is mounted, robot joint zero positions, tool dimensions, timing and actuator response. If the camera transform is wrong, the arm will reach in the wrong place even though FoundationPose was tracking the object <Cite id="foundationpose-2024" />.
+## Where do the camera and the hand think the box is?
 
-Also: [visual servoing](/classical/perception) <Cite id="espiau-1992" />.
+Trace two paths in the drawing. The camera locates the box from its pixels and depth. The arm locates its fingertips from the joint angles and the tool length. A tracker such as FoundationPose can locate the box in the camera's frame while a wrong camera mount still shifts the commanded grasp <Cite id="foundationpose-2024" />. [Visual servoing](/classical/perception) uses fresh images to correct motion as the arm moves <Cite id="espiau-1992" />.
 
 <CalibrationChain className="my-6" />
 
 ## The camera model must match the lens and the depth sensor
 
-Camera intrinsics describe how to associate a pixel in an image with a ray in space. These can be estimated using Zhang's method <Cite id="zhang-2000-calibration" /> by imaging a flat calibration pattern from a handful of different angles. Changes to focus or cropping require refitting intrinsics; quality of the fit is judged by reprojection error on held-out calibration images <Cite id="reproducible-intrinsics-2026" />.
+<Term id="camera-intrinsics">Camera intrinsics</Term> associate a pixel with a ray in space. Zhang's method estimates them from images of a flat pattern at different angles <Cite id="zhang-2000-calibration" />. Changing the focus can change this mapping. Cropping moves the pixel origin, so update the coordinates of the optical centre for the crop. To check the result, predict where the pattern's corners will appear in images held out of the fit and measure the pixel offsets <Cite id="reproducible-intrinsics-2026" />.
 
-The depth error of stereo methods increases with the square of the distance <Cite id="realsense-tuning-2026" />. Highly reflective objects cause saturation in images <Cite id="realsense-d400-datasheet-2026" />. The Kinect's depth error reaches about 4 cm at its maximum operating range <Cite id="khoshelham-kinect-2012" />.
+The lens matters. A fisheye bends rays strongly near the image edge. Kannala and Brandt model that bending explicitly <Cite id="kannala-brandt-2006" />. If all you have is one ordinary photograph, AnyCalib can estimate a ray for each pixel. A known target near the edge gives you a way to check the estimate <Cite id="anycalib-2025" />.
 
-Also: fisheye lenses <Cite id="kannala-brandt-2006" />, single-image AnyCalib <Cite id="anycalib-2025" />, Kinect depth distortion <Cite id="herrera-depth-color-2012" />.
+Stereo estimates depth from the shift between matching image points. For a fixed uncertainty in that shift, doubling the distance roughly quadruples the depth uncertainty <Cite id="realsense-tuning-2026" />. The original Kinect reached about 4 cm of random depth error at 5 metres <Cite id="khoshelham-kinect-2012" />. If the edge of a box in the colour image misses the edge in the depth image, check how the two cameras align. A reflective surface can also saturate the sensor <Cite id="herrera-depth-color-2012" /> <Cite id="realsense-d400-datasheet-2026" />.
 
 ## Hand-eye calibration solves AX = XB
 
-Hand-eye calibration is the problem of estimating the location of a camera mounted on a gripper. Shiu and Ahmad formulated the problem as $AX = XB$, where $A$ and $B$ are transformations due to movements of the robot arm and the camera, respectively, and $X$ is the unknown camera mount <Cite id="shiu-ahmad-1989" />. This problem has a closed-form solution presented by Tsai and Lenz <Cite id="tsai-lenz-1989" />.
+For a wrist-mounted camera, hand-eye calibration estimates the camera's position and orientation relative to the wrist. Shiu and Ahmad wrote the problem as $AX = XB$. Here $A$ and $B$ describe the same movement as measured by the arm and the camera, respectively, and $X$ describes the camera mount <Cite id="shiu-ahmad-1989" />. Tsai and Lenz and Park and Martin give closed-form solutions. Daniilidis solves for translation and rotation together using dual quaternions <Cite id="tsai-lenz-1989" /> <Cite id="park-martin-1994" /> <Cite id="daniilidis-1999" />.
 
 <Image id="baxter-gripper-wrist-camera" />
 
-It requires at least three poses about non-parallel axes <Cite id="opencv-hand-eye-docs-2026" />. Accuracy levels off at about 12 to 15 poses <Cite id="moveit-hand-eye-tutorial-2026" />.
+With a fixed board of known size, three wrist poses supply two relative motions. Their rotation axes must differ to locate the mount <Cite id="opencv-hand-eye-docs-2026" />. Compare the wrist movements below while keeping the pose count fixed. In MoveIt's tutorial, the fit typically changes little after about 12 to 15 varied samples <Cite id="moveit-hand-eye-tutorial-2026" />.
+
+<span id="compare-wrist-movements" />
 
 <HandEyePoses className="my-6" />
 
-Markerless vision-based systems now rival target-based systems by recognizing the robot itself.
+### Which motion reveals the missing height?
+
+Imagine driving a car in circles on a level floor with a camera on its roof. Raise the camera mount by ten centimetres. The camera still makes the same relative turns and travels the same distances. A solver using only those motions has no way to recover the mounting height.
+
+Song and colleagues tested this ambiguity with exact simulated poses for a vehicle with two cameras. The level drive left the height undetermined. Adding a ramp to the front camera's recording supplied a new tilt. The side camera still needed to see a place the front camera had seen earlier. The three recordings together determined all nine unknowns in this example <Cite id="mems-hec-2026" />. [The three recordings in table II](https://arxiv.org/html/2612.06050v1#S4.T2)
+
+On hardware, keep a check independent of the fit. Zivid describes detecting a target, predicting the position of a marked point in the robot's frame and comparing it with where a verification tip actually lands. A small fitting residual measures agreement among the observations used to calibrate. The gap at that marked point tests the reach that matters to the user <Cite id="zivid-hand-eye-verification" />.
+
+Some methods use images of the robot itself. Look for what the authors compared with a known position or a physical task.
 
 | Method | Result |
 | --- | --- |
-| DREAM | One image matches multi-frame offline calibration <Cite id="dream-2019" /> |
+| DREAM | Estimates camera-to-robot pose from one image. The authors compared its accuracy with an offline calibration using several frames <Cite id="dream-2019" /> |
 | Kalib | Tracks a single point on the robot <Cite id="kalib-2024" /> |
 | Hydra | 5 mm task-space accuracy, against 7 mm for classical methods <Cite id="hydra-hand-eye-2025" /> |
-| DRHeC | 88.9% grasp success on a UR5e, 46.3 points above EasyHeC <Cite id="drhec-2026" /> <Cite id="easyhec-2023" /> |
-| AnchorHEC | Wrist and fixed cameras together, 86.4% less simulated translation error <Cite id="anchorhec-2026" /> |
-
-Also: closed form by Park and Martin <Cite id="park-martin-1994" />, dual quaternions <Cite id="daniilidis-1999" />.
+| DRHeC | On 54 UR5e grasp tests, DRHeC succeeded 48 times, EasyHeC 23 and iterative Single3D 52 <Cite id="drhec-2026" /> <Cite id="easyhec-2023" /> |
+| AnchorHEC | In simulation, translation error fell 86.4% relative to reconstruction-based baselines, averaged across wrist and fixed cameras <Cite id="anchorhec-2026" /> |
 
 ## Real arms drift from their nominal kinematics
 
-CAD models do not accurately capture real-world [kinematics](/classical/kinematics) due to manufacturing errors and joint flexion <Cite id="modern-robotics-2017" />. A humanoid robot was calibrated using 31 poses, which reduced the RMS error by a factor of 2.3 <Cite id="humanoid-geometric-calibration-2025" />. OmniCalib showed that CAD camera values had errors up to 10.56 mm <Cite id="omnicalib-2026" />.
+A design drawing gives you nominal dimensions. The real arm can flex and its joint zeroes can shift <Cite id="modern-robotics-2017" />. Nguyen and colleagues fitted the TALOS humanoid using 31 postures, then had it touch a table in separate trials. The mean absolute error in the predicted gripper height fell from 9.89 mm to 4.54 mm <Cite id="humanoid-geometric-calibration-2025" />.
 
-Also: humanoid joint offsets <Cite id="humanoid-joint-offset-2026" />.
+OmniCalib estimated how far to move the left wrist camera in a different humanoid's model. The correction was 10.56 mm relative to the drawing. Testing the corrected model on a new physical target would answer the remaining question about reach accuracy <Cite id="omnicalib-2026" />. For the legs, keeping both feet planted gives another check. The model should predict the same distance and orientation between the feet as the knees bend <Cite id="humanoid-joint-offset-2026" />.
 
-## A late frame misses by speed times delay
+<span id="a-late-frame-misses-by-speed-times-delay" />
 
-A frame 50 ms late shows the gripper where it was: if the gripper moves at 10 cm per second, the grasp position would be off by 5 mm. A RealSense rig was measured to have 55 ms of camera delay <Cite id="realtime-vla-v2-2026" />. Compensating for camera delay increased policy success rate by 8.1 points <Cite id="synchec-2026" />.
+## Where was the hand when the photo was taken?
+
+On Yang and colleagues' DOS W1 rig, the RealSense D435 camera stamped a frame about 55 ms after exposure. The computer received the image another 33 ms later <Cite id="realtime-vla-v2-2026" />. The bench compares the hand at exposure with the hand at the timestamp. At a steady 50 cm/s it moves 27.5 mm between the two. Double the speed and predict the gap on a straight pass.
 
 <TimeOffsetMiss className="my-6" />
 
-Also: Kalibr time offsets <Cite id="kalibr-2013" />, IEEE 1588 clock sync <Cite id="ieee-1588-2019" />.
+Can the old photo show the hand exactly where it is now? On this rail the hand reverses direction at the same speed. Look 27.5 ms after a turn. The photo shows the hand 27.5 ms before the turn, at the same position. The gap is zero even though the frame is still 55 ms old.
+
+Correcting a timing offset can change how often a robot completes a task. In SyncHeC, Hong paired images with the corresponding joint states during both training and deployment. Each of six policy families tried six tasks from 50 starts per task. Across 1,800 matched pairs, 827 runs succeeded with the correction and 681 with the original timing. Those 3,600 executions on hardware give a gain of 8.1 percentage points <Cite id="synchec-2026" />.
+
+Check what event each timestamp records. IEEE 1588 can synchronize device clocks. A camera can still stamp a frame after exposure even when those clocks agree. Kalibr estimates a time offset between camera and inertial measurements from a moving rig <Cite id="ieee-1588-2019" /> <Cite id="kalibr-2013" />.
 
 ## Actuator response must be measured
 
-In the absence of measured actuator response, policy error and tracking error are indistinguishable. Hwangbo and colleagues learned ANYmal's actuator dynamics from measurements <Cite id="hwangbo-2019" />. Actively selecting such data (SPI-Active) improved performance over baselines by 42 to 63% in locomotion transfer <Cite id="spi-active-2025" />.
+Record what the controller asked a joint to do and how the joint actually moved. Hwangbo and colleagues used those measurements to model ANYmal's actuators <Cite id="hwangbo-2019" />. SPI-Active chose physical test movements that helped distinguish models of a quadruped. The [transfer comparison](/rl-sim2real/sim2real-transfer/#system-identification-measure-the-gap-instead) shows how the choice changed turning and body-tilt errors <Cite id="spi-active-2025" />.
 
-Also: identified inertias <Cite id="atkeson-an-hollerbach-1986" />, Franka Panda dynamics <Cite id="gaz-panda-dynamics-2019" />, periodic excitation <Cite id="swevers-excitation-1997" />.
+For an arm, a repeating test movement lets you compare torque measurements at the same point in each cycle <Cite id="swevers-excitation-1997" />. Those measurements can help estimate the inertia of the links and payload. Gaz and colleagues used measured Panda arm trajectories to identify its dynamics <Cite id="atkeson-an-hollerbach-1986" /> <Cite id="gaz-panda-dynamics-2019" />.
 
 ## Calibrations drift, so store them with their evidence
 
-Most public datasets lack extrinsics; CalibAll recovered them for about 97,000 episodes <Cite id="calib-all-2025" />. Save each calibration alongside other relevant information (robot and camera serial numbers, settings, software version, residuals). Recalibrate after collisions, tool changes, or remounts.
+DROID recorded checkerboard observations for its external cameras in each collection session. An operator could later fit the camera pose again from those images <Cite id="droid-2024" />. CalibAll estimated missing camera poses for 97,518 samples across 16 datasets. If you reuse those poses, test a few on a target whose location you know <Cite id="calib-all-2025" />.
 
-Also: DROID's per-session checkerboards <Cite id="droid-2024" />.
+Store the target observations, fitted transform and held-out errors with the robot and camera serial numbers, settings and software version. After a collision or remount, repeat the target check. The saved observations let you work out which recordings need a new transform.

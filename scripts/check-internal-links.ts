@@ -11,6 +11,7 @@ import { join, relative, sep } from 'node:path';
 import { JSDOM } from 'jsdom';
 import {
   documentHrefs,
+  documentSections,
   formatLinkProblem,
   inspectPageLinks,
   type LinkProblem,
@@ -45,18 +46,37 @@ const exists = (file: string) => {
 
 const pages = htmlFiles(root).sort();
 const problems: LinkProblem[] = [];
+const sections = new Map<string, ReturnType<typeof documentSections>>();
 let links = 0;
 for (const file of pages) {
-  const hrefs = documentHrefs(new JSDOM(readFileSync(file, 'utf8')).window.document);
+  const route = pageRoute(file);
+  const dom = new JSDOM(readFileSync(file, 'utf8'), { url: new URL(route, SITE_URL).href });
+  const hrefs = documentHrefs(dom.window.document);
+  sections.set(route, documentSections(dom.window.document));
+  dom.window.close();
   links += hrefs.length;
-  problems.push(...inspectPageLinks(pageRoute(file), hrefs, SITE_URL, exists));
+  problems.push(...inspectPageLinks(route, hrefs, SITE_URL, exists));
 }
 
 for (const problem of problems) console.error(`internal-links: ${formatLinkProblem(problem)}`);
+let fragmentLinks = 0;
+let missingFragments = 0;
+for (const [page, { links: anchors }] of sections) {
+  for (const anchor of anchors) {
+    const destination = sections.get(anchor.route);
+    if (!destination) continue; // Files such as PDFs can define their own fragment syntax.
+    fragmentLinks++;
+    if (!destination.targets.has(anchor.id)) {
+      missingFragments++;
+      console.error(`internal-links: ${page} links to ${anchor.href}, missing section in ${anchor.route}`);
+    }
+  }
+}
 const redirects = problems.filter((problem) => problem.status === 308).length;
-const failed = problems.length > 0 || pages.length === 0;
+const failed = problems.length > 0 || missingFragments > 0 || pages.length === 0;
 console.log(
   `internal-links: ${failed ? 'FAIL' : 'ok'}; ${pages.length} pages, ${links} hrefs, ` +
-    `${redirects} redirecting, ${problems.length - redirects} unresolved`,
+    `${redirects} redirecting, ${problems.length - redirects} unresolved, ` +
+    `${fragmentLinks} section links, ${missingFragments} missing targets`,
 );
 process.exit(failed ? 1 : 0);

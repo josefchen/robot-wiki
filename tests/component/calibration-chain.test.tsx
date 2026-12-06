@@ -28,17 +28,17 @@ const textsOf = (root: Element) =>
   Array.from(root.querySelectorAll('text')).map((t) => t.textContent?.trim() ?? '');
 
 describe('CalibrationChain', () => {
-  it('leads with the kicker, the takeaway headline and a one-sentence caption', () => {
+  it('uses a signed example to explain how opposite errors can cancel on one grasp', () => {
     const { container } = renderFigure();
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Camera-to-hand chain');
     expect(container.querySelector('[data-figure-title]')).toHaveTextContent(
-      'A wrong measurement anywhere makes the hand miss the box',
+      'Can two errors put the hand on target?',
     );
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      'The robot reaches what its camera sees only through these measurements, so each one must be checked.',
+      'If the camera aims a centimetre right and the hand lands a centimetre left of that aim, the errors cancel.',
     );
     expect(container.querySelector('[data-figure-status]')).toHaveTextContent(
-      'Schematic: not drawn to scale',
+      'Positions shown schematically',
     );
   });
 
@@ -92,28 +92,23 @@ describe('CalibrationChain', () => {
     expect(stage.parentElement).toHaveClass('@container');
   });
 
-  it('keeps every technical name, sourced error and caveat in the method fold', () => {
+  it('keeps the physical error, estimated mount correction, sensor noise and suggested check in distinct rows', () => {
     const { container } = renderFigure();
     const stageText = textsOf(stageOf(container)).join(' ');
-    for (const moved of ['2.3', '10.56', '4 cm', 'calibration', 'tool offset']) {
+    for (const moved of ['9.89', '10.56', '4 cm', 'calibration', 'tool offset']) {
       expect(stageText).not.toContain(moved);
     }
     const method = methodOf(container);
-    for (const kept of [
-      'set by joint readings and link lengths',
-      'set by hand-eye calibration',
-      'set by what the camera measures (depth)',
-      'set by tool offset',
-      'cut its RMS error 2.3-fold',
-      'off by up to 10.56 mm',
-      'to about 4 cm at its maximum range',
-      'touching one point with the gripper tip from several angles',
-    ]) {
-      expect(method).toHaveTextContent(kept);
-    }
-    expect(method).toHaveTextContent('1.74 degrees');
-    expect(method).toHaveTextContent('31 chosen postures');
-    expect(method).toHaveTextContent('No source here reports a measured error for the tool offset');
+    const rows = Array.from(method.querySelectorAll('tbody tr'));
+    expect(rows).toHaveLength(4);
+    const meanings = [
+      ['robot base to wrist', 'joint readings and link lengths', 'mean absolute height error fell from 9.89 mm to 4.54 mm'],
+      ['wrist to camera', 'hand-eye calibration', 'estimated a correction of 10.56 mm and 1.74 degrees'],
+      ['camera to box', 'what the camera measures (depth)', 'random depth error reached about 4 cm at a distance of 5 metres'],
+      ['wrist to hand', 'tool offset', 'Touch one fixed point with the gripper tip from several angles'],
+    ];
+    meanings.forEach((parts, i) => parts.forEach(part => expect(rows[i]).toHaveTextContent(part)));
+    expect(method).toHaveTextContent('different robots and sensors');
     const hrefs = Array.from(method.querySelectorAll('a')).map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual(records.map((record) => record.url));
   });
@@ -148,7 +143,8 @@ describe('CalibrationChain', () => {
     expect(notes[0].querySelector('circle')).toBeNull();
     const stage = stageOf(container);
     const described = stage.getAttribute('aria-describedby') ?? '';
-    expect(document.getElementById(described)).toHaveTextContent('Four calibrated links join the robot base');
+    expect(document.getElementById(described)).toHaveTextContent('The solid links locate the fingertips. The dashed links locate the box.');
+    expect(document.getElementById(described)).toHaveTextContent('cancel on one reach');
     expect(methodOf(container)).toContainElement(document.getElementById(described));
     expect(screen.getByRole('img', { name: /robot arm with a camera on its wrist/ })).toBe(stage);
   });
@@ -172,6 +168,6 @@ describe('CalibrationChain served HTML', () => {
     expect(mainViewSymbolHits(frame)).toEqual([]);
     const lines = mainViewText(frame).lines;
     expect(lines).toContain('fixed on the wrist');
-    expect(lines.some((line) => /1\.74|10\.56|2\.3-fold/.test(line))).toBe(false);
+    expect(lines.some((line) => /1\.74|10\.56|9\.89/.test(line))).toBe(false);
   });
 });

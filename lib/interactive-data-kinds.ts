@@ -446,11 +446,11 @@ export const INTERACTIVE_DATA_CLASSIFICATION: Record<string, InteractiveDataSpec
     kind: 'source-data',
   },
   'interactive:CubeTrials': {
-    // OpenAI's Rubik's-cube trial counts: 2 of 10 with a sensor cube, 0 of 10 with vision for face angles.
+    // OpenAI's two ten-trial rows at the paper's half- and full-scramble thresholds.
     kind: 'source-data',
   },
   'interactive:DataPriceLadder': {
-    // Every row of the robot data market article's four price, cost and pay tables; yuan and euros at the ECB rates of 13 November 2026.
+    // Robotics Center's listed hourly prices and ten-hour minimum for three different recordings.
     kind: 'source-data',
   },
   'interactive:DatasetRunsHours': {
@@ -478,10 +478,8 @@ export const INTERACTIVE_DATA_CLASSIFICATION: Record<string, InteractiveDataSpec
     kind: 'source-data',
   },
   'interactive:ExpoFtResults': {
-    // Every plotted count comes from the EXPO-FT paper's own table.
+    // The same measure applies across all three training runs in the budget comparison.
     kind: 'source-data',
-    leadSeriesId: 'expo-ft',
-    leadPaints: ['accent'],
   },
   'interactive:FundingHumanoidCounts': {
     // Crunchbase's yearly robotics funding totals beside the IFR and SAG humanoid counts, on separate rulers.
@@ -586,11 +584,8 @@ export const INTERACTIVE_DATA_CLASSIFICATION: Record<string, InteractiveDataSpec
     kind: 'authored-model',
   },
   'interactive:ChunkSizeCurve': {
-    // ACT ablation anchors are source data; the curve between them is an
-    // authored interpolation and is disclosed as such in its description.
-    kind: 'authored-model',
-    leadSeriesId: 'measured-rise',
-    leadPaints: ['accent'],
+    // Five source measurements. The separate calculator counts calls without predicting success.
+    kind: 'source-data',
   },
   'interactive:CollaborativeOperationModes': {
     // Mode constraints are computed live from the ISO mode definitions.

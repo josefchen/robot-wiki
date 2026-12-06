@@ -6,6 +6,60 @@
 import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
+  {
+    id: 'anyh-2026', title: 'AnyH: One Action-Chunking Policy for Any Execution Horizon',
+    authors: ['Guian Fang', 'Hai Ci', 'Mike Zheng Shou'], year: 2026,
+    venue: 'arXiv preprint', arxiv: '2612.04360', url: 'https://arxiv.org/abs/2612.04360', type: 'paper',
+  },
+  {
+    id: 'anyh-code-2026', title: 'AnyH: One Action-Chunking Policy for Any Execution Horizon',
+    authors: ['Guian Fang', 'Hai Ci', 'Mike Zheng Shou'], year: 2026, venue: 'AnyH implementation',
+    url: 'https://github.com/Enderfga/AnyH/blob/6c8be6a3eb0fbab7e5ce68a844ef231d0f6cdb4a/README.md', type: 'docs',
+  },
+  {
+    id: 'manipisa-2026', title: 'Lower Cost, Better Actions: ManipISA for Open-Weight Robot Agents',
+    authors: ['Lei Ye', 'Xin Li', 'Annan Wang', 'Zunhan Wang', 'Lei Yang', 'Ziying Song', 'Jingyang Hu',
+      'Xiaotian Chen', 'Kehua Yang', 'Chau Yuen', 'Jie Xiong', 'Hongbo Jiang'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.05002',
+    url: 'https://arxiv.org/abs/2612.05002', type: 'paper',
+  },
+  {
+    id: 'neso-2026',
+    title: 'Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning',
+    authors: [
+      'Kehan Li', 'Kun Xiang', 'Zesen Cheng', 'Pengchong Qiao', 'Minghao Zhu', 'Bohan Hou', 'Xin Li', 'Minghua Zeng',
+      'Siteng Huang', 'Yaxi Zhao', 'Xu Wang', 'Siheng Li', 'Chengju Liu', 'Jianfei Yang', 'Deli Zhao', 'Mingxiu Chen',
+    ],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.02557', url: 'https://arxiv.org/abs/2612.02557', type: 'paper',
+  },
+  {
+    id: 'neso-data-2026', title: 'Neso-18K', authors: ['MolinX Team'], year: 2026,
+    venue: 'Hugging Face dataset card',
+    url: 'https://huggingface.co/datasets/molinx-ai/Neso-18K/blob/68c367810eb45a50b61722440dd9f293f9b1e8f2/README.md', type: 'docs',
+  },
+  {
+    id: 'neso-student-2026', title: 'Neso-4B', authors: ['MolinX Team'], year: 2026,
+    venue: 'Hugging Face model card',
+    url: 'https://huggingface.co/molinx-ai/Neso-4B/blob/76f75446e79cadde4990f2fce670cb3d394f69b4/README.md', type: 'docs',
+  },
+  {
+    id: 'neso-harness-2026', title: 'Neso README', authors: ['MolinX Team'], year: 2026,
+    venue: 'MolinX evaluation harness and results on GitHub',
+    url: 'https://github.com/molinx-ai/Neso/blob/ed0608090fa7ba6d2c4b841a2dfc26cfa221d89e/README.md', type: 'docs',
+  },
+  {
+    id: 'loopengine-2026',
+    title: 'LoopEngine: Recursive Self-Improvement of Generalist Robot Policies from Deployment Rollouts',
+    authors: [
+      'Bofang Jia', 'Runxu He', 'Xinyang Song', 'Fengyin Ke',
+      'Jingbo Gao', 'Qi Zhang', 'Wei Xiao', 'Zhenyu Wu',
+      'Haichao Liu', 'Haoqian Wang', 'Shizhe Zhang', 'Jingsong Liang',
+      'Yingqi Zheng', 'Peizhi Tang', 'Minghui Lin', 'Yuquan Xue',
+      'Xiaofeng Wang', 'Zheng Zhu', 'Wanhua Li', 'Ziwei Wang',
+    ],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.06147',
+    url: 'https://arxiv.org/abs/2612.06147', type: 'paper',
+  },
   // rl-finetuning also cites gr00t-2-2026, registered in world-models.ts (project page re-read 2026-11-12).
   // rl-finetuning, 2026-11-12. arXiv Atom API read 2026-11-12 (v1 2 Nov 2026).
   {

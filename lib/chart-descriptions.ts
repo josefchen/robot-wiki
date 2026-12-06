@@ -5,12 +5,10 @@
  * authored takeaway text at the chart's DEFAULT configuration, the source
  * file, and the plotted quantity names. scripts/check-chart-descriptions.ts
  * sweeps the component tree against this registry (wiring + rules), and
- * tests/e2e/chart-description-registry.spec.ts loads every entry's route
- * from the static export and asserts the registry text equals the rendered
- * default-state description innerText, so a stale entry here fails a gate
- * naming the component instead of drifting silently.
+ * scripts/review-corpus.mjs compares each published default with the text
+ * on its owning route in the production export.
  *
- * RESIDUAL LIMIT, stated plainly. The e2e backstop pins the DEFAULT state
+ * RESIDUAL LIMIT, stated plainly. The export check pins the DEFAULT state
  * only. Per-state falsehoods (a clause that is true at the default and a
  * lie after one slider move, the class that produced the three published
  * false claims) are NOT caught by comparing registry text to the DOM:
@@ -26,8 +24,17 @@
  * registry is indexed by source mounts, and every entry names the published
  * route that owns its default render.
  */
+import { DEFAULT_CUBE_TARGET, describeCubeTrials } from './cube-trials.ts';
+import { describePickHeight } from './wbc-decomposition.ts';
+import { describeExecution } from './execution-modes.ts';
+import { DEFAULT_LEFT_PERCENT, describeMix } from './latency-chunking.ts';
 import { MODEL_BASED_LOOP_DESCRIPTION, EVALUATION_LADDER_DESCRIPTION, WORLD_MODEL_OUTPUT_DESCRIPTION } from './world-model-figures.ts';
+import { ACT_CHUNK_DESCRIPTION } from './chunk-size.ts';
+import { EXPO_DESCRIPTION } from './expo-ft-results.ts';
+import { SAFETY_RULES_DESCRIPTION } from './safety-rules-timeline.ts';
 import { DATA_PRICE_LADDER_DESCRIPTION } from './data-price-ladder.ts';
+import { SURGICAL_AUTONOMY_DESCRIPTION } from './surgical-autonomy-ladder.ts';
+import { GENERALIST_RELEASES } from './generalist-policies.ts';
 import type { ChartDescriptionEntry } from './chart-description-rules.ts';
 import { trajectoryDescription } from './now-page.ts';
 
@@ -73,7 +80,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/expo-ft-results.tsx',
     route: '/manipulation/rl-finetuning/',
     quantityNames: ['successes', 'trials'],
-    text: 'On the four shared comparison tasks EXPO-FT completes 30 of 30 trials on every task, against average successes of 18.8 for supervised finetuning, 20.5 for HG-DAgger, 19 for DSRL and 5.5 for HIL-SERL; the same paper notes HIL-SERL is highly reliable in its original evaluations and that this suite randomizes a substantially larger initial-state space, and with extra training samples HIL-SERL reaches 27 of 30 on Cube Pick and 13 of 30 on Pool Shot.',
+    text: EXPO_DESCRIPTION,
   },
   {
     component: 'ReliabilityCompounding',
@@ -86,15 +93,15 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'EgoScaleScaling',
     file: 'components/interactive/egoscale-scaling.tsx',
     route: '/frontier/generalization/',
-    quantityNames: ['loss', 'hours'],
-    text: 'The generalization prediction-step law panel is seeded past the 100 percent crossing: validation loss still falls from 0.0240 at 1k hours to 0.0150 at 20k hours, but the completion fit is already flagged as impossible at the 250k h horizon rather than drawn through 100 percent.',
+    quantityNames: ['task completion', 'hours'],
+    text: 'At 20,000 hours the measured average task completion was 71%. At 250,000 hours the completion trend exceeds 100%, an impossible result.',
   },
   {
     component: 'DataScaleChart',
     file: 'components/interactive/data-scale-chart.tsx',
     route: '/data-hardware/data-bottleneck/',
     quantityNames: ['hours', 'tokens'],
-    text: 'Demonstration hours span 350 h (DROID) to 402,730 h (GR00T 2) across 7 robot and human-video collections, and companies report unreleased totals of 100,000+ h (Xiaomi), 270,000+ h (GEN-0) and 500,000+ h (GEN-1), while pretraining tokens span 300B (GPT-3) to 15T (Llama 3), on separate rulers with no honest hour-to-token exchange rate between them; your 10-rig farm at the low-rate hypothetical rate projects 70 h per year, reaching the authored 10,000-hour target in 143 yr and the authored 1,000,000-hour target in 14,286 yr. No OXE hour estimate is supplied or plotted here.',
+    text: 'Of the 10 recording totals, DROID, TRI lab arms and AgiBot World count physical robot runs. The other 7 count human recordings. Xiaomi reports over 100,000 hours. Generalist reports over 270,000 hours for GEN-0 and over 500,000 for GEN-1. Both companies keep these collections private. A separate scale counts training tokens, from 300 billion for GPT-3 to over 15 trillion for Llama 3. Assume each rig records 7 hours per year. At that rate, 10 rigs collect 70 hours per year. The 10,000-hour goal takes 143 years. Open X-Embodiment reports no total in hours.',
   },
   {
     component: 'GaitDiagram',
@@ -124,42 +131,35 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/chunk-size-curve.tsx',
     route: '/manipulation/action-chunking/',
     quantityNames: ['success', 'chunk'],
-    text: 'Task success rises from 1% at chunk size k = 1 to the measured 44% peak at k = 100, and at the current k = 100 the curve reads 44% success against 4 closed-loop decisions per 400-step episode; the dashed estimate line past k = 100 stands in for the slight decline the ACT ablation reports at k = 200 and k = 400 without exact numbers.',
+    text: ACT_CHUNK_DESCRIPTION,
   },
   {
     component: 'CompoundingError',
     file: 'components/interactive/compounding-error.tsx',
     route: '/manipulation/bc-foundations/',
-    quantityNames: ['deviation', 'steps'],
-    text: 'The prediction-step reference panel starts at 240 steps. Its deterministic recurrence with toy error 5.0% gives 1505 units of summed deviation. Dashed curves show illustrative reference curves, epsilon T(T+1)/2 = 1446 and epsilon T = 12.0, not bounds on this trace. This is not a task-cost theorem or a source benchmark.',
+    quantityNames: ['moves', 'summed deviation'],
+    text: 'Follow the solid curve from 120 moves (370 toy units of summed deviation) to 240 moves (1505). Periodic pullback is off. The dashed curves show quadratic and linear reference values at move 240, 1446 and 12.0 respectively.',
   },
   {
     component: 'ExecutionModes',
     file: 'components/interactive/execution-modes.tsx',
     route: '/manipulation/realtime-execution/',
     quantityNames: ['velocity', 'delay'],
-    text: 'At 200 ms of inference delay the synchronous velocity trace stops for 200 ms of dead time, while the naive switch reaches a peak velocity step of 1.00 per 20 ms tick and real-time chunking reaches 0.18, both read against the illustrative 0.30 discontinuity-proxy limit; these constructed traces use arbitrary velocity units, not physical jerk or measured robot data. The five-tick linear blend is not RTC inpainting, and each trolley\'s pendulum gauge keeps its largest step on a drag pointer.',
+    text: describeExecution(200),
   },
   {
     component: 'ActionTokenization',
     file: 'components/interactive/action-tokenization.tsx',
     route: '/manipulation/vla-models/',
-    quantityNames: ['action', 'step'],
-    text: 'Along the forward/back (Δx) motion of the 16-step action chunk, the continuous command runs from 0.183 at t = 0 to 0.183 at t = 15, and at the current step 7 the value -0.056 falls in bin 120 of 255; the slider on the forward/back rack sits in that notch, the setter writes the seven racks one after another, and the chunk is a fixed synthetic example rather than measured robot data.',
-  },
-  {
-    component: 'LatencyComparisonThroughput',
-    file: 'components/interactive/latency-comparison.tsx',
-    route: '/manipulation/action-chunking/',
-    quantityNames: ['throughput', 'delay'],
-    text: 'Deterministic toy, not measured throughput: at 200 ms of added delay, the normalized toy scores are 0% for temporal ensembling, marked failed, and 100% for RTC. The experiment\'s temporal-ensembling variants triggered protective stops at its +100 and +200 ms settings; where this toy collapses between them is an assumption, not a universal latency threshold. The curve between settings and its continuation beyond +200 ms are illustrative assumptions.',
+    quantityNames: ['action', 'moment'],
+    text: 'The synthetic action sequence has 16 moments. The forward/back command starts at 0.1832 and ends at 0.1832. At moment 8, the slider on the forward/back rack sits in notch 120 for command -0.0561. The setter visits the seven racks in order to write one complete move.',
   },
   {
     component: 'LatencyComparisonTraces',
     file: 'components/interactive/latency-comparison.tsx',
     route: '/manipulation/action-chunking/',
-    quantityNames: ['action', 'mode'],
-    text: 'Across the 24-tick hand-off at 200 ms of delay the real-time chunking action stays on the committed go-left mode at 0.80 while the ensembled action leaves both valid modes, ends at 0.16 and runs into the post; the post between the two plan grooves is drawn for illustration, and the grooves are the modelled modes rather than measured actions.',
+    quantityNames: ['path', 'weight'],
+    text: describeMix(DEFAULT_LEFT_PERCENT),
   },
   {
     component: 'AdvantageScrubber',
@@ -173,7 +173,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/mpc-vs-rl.tsx',
     route: '/rl-sim2real/reward-design-mpc/',
     quantityNames: ['deviation', 'step'],
-    text: 'The robot that plans ahead runs MPC and the robot that learned by practice runs an RL policy: after a low-friction patch at step 4 the MPC base-height deviation peaks at 24.00 cm and ends at 24.00 cm while the RL policy peaks at 5.50 cm and ends at 0.07 cm; MPC compute per step re-solves iLQR against the current state at every control step, the RL policy is one network forward pass, weights fixed at training, and both traces are an illustrative teaching model rather than measured hardware data.',
+    text: 'These traces come from a teaching model. The selected surprise is “Slippery patch”. It begins at step 4. With model predictive control, the height deviation peaks at 24.00 cm and ends at 24.00 cm. With the learned policy, it peaks at 5.50 cm and ends at 0.07 cm. The first controller recalculates its plan at each step. The learned policy runs its trained network once per step.',
   },
   {
     component: 'FrictionTransfer',
@@ -194,7 +194,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/latent-imagination.tsx',
     route: '/world-models/latent-dynamics/',
     quantityNames: ['track', 'route'],
-    text: 'In this toy, the head of the track the robot imagines 15 steps ahead, at 2.0% off per step, is 0.301 units of toy deviation off the real route; each imagined section is bolted to the last imagined one, so the gap grows with every step of the 50-step range.',
+    text: "In this toy, the head of the track the robot imagines 15 steps ahead, at 2.0% off per step, is 0.301 units of toy deviation off the real route. Each new section starts from the previous imagined endpoint.",
   },
   {
     component: 'PendulumController',
@@ -208,7 +208,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/impedance-contact-lab.tsx',
     route: '/classical/control/',
     quantityNames: ['contact', 'limit'],
-    text: 'On the arm that controls its own push at press depth 2.0 mm, stiffness 800 N/m and damping 40 N·s/m, the contact peaks at 23.7 N, under the 25 N crush force, and settles at 1.6 N; the 255 N pain limit for a brief knock to a person is not reached: object intact.',
+    text: 'At 2.0 mm, the arm that controls its own push reaches a peak contact force of 23.7 N. The vial’s assumed crush limit is 25 N. It stays intact.',
   },
   {
     component: 'PerceptionErrorBudget',
@@ -236,7 +236,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/collaborative-operation-modes.tsx',
     route: '/frontier/safety-and-assurance/',
     quantityNames: ['protective separation distance', 'robot speed'],
-    text: 'At 1.00 m/s robot speed and 1.60 m/s operator approach, the protective separation distance is 1.42 m against a 1.60 m workcell: 0.32 m of operator travel, 0.10 m of robot travel before braking, 0.05 m of braking, and 0.95 m of intrusion margin and position uncertainty.',
+    text: 'At 1.00 m/s robot speed and 1.60 m/s operator approach, the protective separation distance is 1.42 m. The drawn cell allows 1.60 m. The gap includes 0.32 m of operator travel, 0.10 m before braking, 0.05 m of braking and 0.95 m of margin and position uncertainty.',
   },
   {
     component: 'SceneRepresentationLadder',
@@ -249,8 +249,8 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'GraspWrenchLabObject',
     file: 'components/interactive/grasp-wrench-lab.tsx',
     route: '/classical/grasp-planning/',
-    quantityNames: ['contacts', 'cones'],
-    text: '3 frictional contacts on the unit square at mu 0.70 open inward cones of half-angle 35.0 degrees; each contact can push along its cone but cannot pull.',
+    quantityNames: ['contacts', 'pulls'],
+    text: '3 contacts on the square at friction coefficient 0.70 have a cone half-angle of 35.0 degrees. The fingers can balance 8 of 8 centered pulls.',
   },
   {
     component: 'GraspWrenchLabWrench',
@@ -264,21 +264,21 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/calibration-chain.tsx',
     route: '/classical/calibration/',
     quantityNames: ['links', 'error'],
-    text: "Four calibrated links join the robot base to the box its camera sees: calibration cut a humanoid's error 2.3-fold, a wrist camera's drawing values were off by up to 10.56 mm and 1.74 degrees, a Kinect's depth error reaches about 4 cm, and the tool offset has no sourced error.",
+    text: 'The solid links locate the fingertips. The dashed links locate the box. A 10 mm camera error to the right and a 10 mm fingertip error to the left can cancel on one reach.',
   },
   {
     component: 'TimeOffsetMiss',
     file: 'components/interactive/time-offset-miss.tsx',
     route: '/classical/calibration/',
     quantityNames: ['speed', 'delay'],
-    text: "At a gripper speed of 50 cm a second, the 55 ms camera delay measured on a RealSense D435 rig puts the camera's beam 27.5 mm behind the gripper's pointer on the ruler; the gap is speed times delay.",
+    text: 'At a steady speed of 50 cm a second in one direction, a 55 ms camera delay puts the photographed hand 27.5 mm behind its current position. After a reversal the two positions can briefly match.',
   },
   {
     component: 'HandEyePoses',
     file: 'components/interactive/hand-eye-poses.tsx',
     route: '/classical/calibration/',
-    quantityNames: ['poses', 'uncertainty'],
-    text: "With 3 poses, the minimum OpenCV requires, the camera's place on the wrist can just be solved; the illustrative uncertainty ring then tightens with more poses, and MoveIt reports the calibration typically plateaus after about 12 or 15 samples.",
+    quantityNames: ['poses', 'axes'],
+    text: 'In this model 3 poses with turns about different axes locate the camera mount. Even 20 poses about one axis leave its height unknown. Check the fitted mount against an independent target.',
   },
   {
     component: 'OfflineValueOverreach',
@@ -306,20 +306,20 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/dataset-runs-hours.tsx',
     route: '/data-hardware/datasets/',
     quantityNames: ['runs', 'hours'],
-    text: "Five robot datasets by runs and hours: FineART 40,543 runs and 1,718 hours, DROID 76,000 runs and 350 hours, Galaxea 100,000 runs and 500 hours, RoboMIND 107,000 runs and 305.5 hours, AgiBot World 1,001,552 runs and 2,976.4 hours. AgiBot World has about 25 times FineART's runs but 1.7 times its hours, because FineART's runs average 2.5 minutes and the other four average 10 to 18 seconds.",
+    text: 'AgiBot World has about 25 times as many runs as FineART and 1.7 times as many hours. A FineART run averages 2.5 minutes. The other four datasets average 10 to 18 seconds per run.',
   },
   {
     component: 'HardwarePriceLadder',
     file: 'components/interactive/hardware-price-ladder.tsx',
     route: '/data-hardware/hardware-taxonomy/',
     quantityNames: ['prices', 'arms'],
-    text: 'Listed prices of 16 robot products on a ruler that steps by ten times: arms from $295 (SO-ARM101 Pro kit) to $70,000 (Reachy 2), humanoids from $2,490 (FF Nova) to $29,900 (Unitree H2), and robot computers from $2,999 (Jetson Thor T4000) to $4,999 (Jetson Thor T5000). EngineAI SE01, Fourier GR-3 and UBTECH Walker S2 have no maker price, and Figure 03, Atlas and Optimus 3 are not on open sale.',
+    text: 'Listed prices for arms range from $297.31 to $70,000. Humanoid prices run from $2,490 to $29,900. The Jetson modules cost $2,999 to $4,999 each in orders of at least 1,000. Each axis interval multiplies the price by ten.',
   },
   {
     component: 'DataPriceLadder',
     file: 'components/interactive/data-price-ladder.tsx',
     route: '/data-hardware/data-market/',
-    quantityNames: ['US dollars', 'pay'],
+    quantityNames: ['recorded hours', 'per hour'],
     text: DATA_PRICE_LADDER_DESCRIPTION,
   },
   {
@@ -342,14 +342,14 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/rounds/rounds-figure.tsx',
     route: '/market-map/rounds/',
     quantityNames: ['rounds', 'US dollars'],
-    text: '146 funding rounds from 24 July 2026 to 20 November 2026, placed by date and by amount in US dollars on a log scale. 131 closed rounds raised $14B; Vertical applications drew $8.1B of it in 64 rounds, the most of the six segments, and the largest closed round was Zipline at $1.5B.',
+    text: "Of 141 funding rounds from 7 August 2026 to 4 December 2026, 129 appear by date and amount in US dollars on a log scale. Across 127 closed rounds, disclosed amounts total $12.4B. Vertical applications led with $7.8B across 59 closed rounds. The largest was Zipline at $1.5B.",
   },
   {
     component: 'SafetyRulesTimeline',
     file: 'components/interactive/safety-rules-timeline.tsx',
     route: '/frontier/safety-and-assurance/',
     quantityNames: ['published', 'applies'],
-    text: "Eight robot safety rules by date: ISO 10218 parts 1 and 2 were published on 5 February 2025; the US adoption, ANSI/A3 R15.06-2025, was published with all three parts on 29 October 2025; the humanoid committee draft ISO/CD 25785-1 closed its comment period on 8 July 2026, with no date yet for its next stage; the EU's Digital Omnibus on AI entered into force on 27 July 2026; the second edition of ISO 13482, for service robots, passed its final-draft ballot on 11 November 2026; the EU Machinery Regulation, which lists machine-learning safety components, applies from 20 January 2027; the AI Act's rules for stand-alone high-risk AI apply from 2 December 2027; and its rules for high-risk AI in regulated products apply from 2 August 2028, the date by which the machinery delegated acts must apply.",
+    text: SAFETY_RULES_DESCRIPTION,
   },
   {
     component: 'HelixZeroShotSuccess',
@@ -363,7 +363,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/av-safety-miles.tsx',
     route: '/adjacent/autonomous-vehicles/',
     quantityNames: ['miles', 'deaths'],
-    text: "Miles a driverless fleet must drive with no failure to show, with 95% confidence, that its failure rate is no higher than human drivers', from Kalra and Paddock's RAND study: 275 million miles against 1.09 deaths per 100 million miles, 3.9 million against 77 reported injuries and 1.6 million against 190 reported crashes. The deaths test would take a fleet of 100 cars driving around the clock about 12.5 years. These are lower bounds that assume perfect driving.",
+    text: "Each row counts one outcome. RAND calculated 275 million miles with zero deaths, 3.9 million with zero reported injuries, or 1.6 million with zero reported crashes. A nonfatal crash can occur during the deaths test.",
   },
   {
     component: 'SpaceLatencyLadder',
@@ -377,7 +377,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/surgical-autonomy-ladder.tsx',
     route: '/adjacent/surgical/',
     quantityNames: ['level', 'surgical autonomy'],
-    text: "Yang and colleagues' six levels of surgical autonomy, with the systems this article covers placed on them. The teleoperated platforms the FDA has authorized, from Intuitive, CMR, Medtronic and J&J, sit at level 0, and Moon Surgical's Maestro with ScoPilot at level 1. Research demonstrations sit higher: STAR suturing live pigs in 2016 at level 2, Yang's own example; Saeidi and colleagues' 2022 laparoscopic anastomosis in live pigs at level 3, because the operator picks among plans the robot generates; and SRT-H's 2025 clipping-and-cutting experiments on excised gallbladders at level 4, as its authors place it. No system in this comparison is at level 5.",
+    text: SURGICAL_AUTONOMY_DESCRIPTION,
   },
   {
     component: 'DroneChampionsTimeline',
@@ -397,22 +397,22 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'HumanoidPickHeight',
     file: 'components/interactive/humanoid-pick-height.tsx',
     route: '/rl-sim2real/humanoid-wbc/',
-    quantityNames: ['picks', 'gripper insertion'],
-    text: 'Gemini Robotics 2 on Apollo 2 with Inspire hands succeeds on 45.7% of whole-body picks from the floor; picks from a shelf reach 76.3%, from a table 68.4% and from the floor 45.7%, against 89.6% for gripper insertion on the Franka Duo.',
+    quantityNames: ['picking tasks', 'category averages'],
+    text: describePickHeight(),
   },
   {
     component: 'ActuatorGap',
     file: 'components/interactive/actuator-gap.tsx',
     route: '/rl-sim2real/legged-locomotion/',
-    quantityNames: ['motor', 'step'],
-    text: 'With the ideal, instant motor model, the simulated motor differs from the real one by 10% of the move on average in this illustrative response, against 1% with the learned model; Hwangbo and colleagues report that a policy trained with an ideal motor model fails to take a single step on the real ANYmal without falling.',
+    quantityNames: ['motor', 'target'],
+    text: 'Peak overshoot. The left reference crank reaches 121% of the target angle. On the right, the instant motor reaches 100%. Both positions come from the illustration.',
   },
   {
     component: 'TerrainCurriculum',
     file: 'components/interactive/terrain-curriculum.tsx',
     route: '/rl-sim2real/legged-locomotion/',
     quantityNames: ['robots', 'levels'],
-    text: 'After round 4, the 20 illustrative robots train on levels 2 to 4 of 8; this round 13 crossed their patch and moved up, 2 covered under half the commanded distance and moved down, and 0 solved the hardest level and were sent back to a random one.',
+    text: 'After round 4, the 20 robots occupy levels 2 to 4 of 8. In this round 13 moved up after crossing their patch and 2 moved down after covering less than half the commanded distance.',
   },
   {
     component: 'RetargetingGap',
@@ -453,21 +453,21 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'ScannedTwinCheck',
     file: 'components/interactive/scanned-twin-check.tsx',
     route: '/rl-sim2real/sim2real-transfer/',
-    quantityNames: ['correlation'],
-    text: 'In a 3D-scanned lab, success in simulation correlated with success on the real robot at 0.18, because agents exploited its collision dynamics, against 0.844 after the simulation parameters were tuned; a correlation of 1 would mean simulation predicts the real result exactly.',
+    quantityNames: ['success', 'correlations'],
+    text: "Across nine navigation policies, success in simulation correlated with success on the real robot at 0.18, against 0.844 after tuning. Both measured correlations fall on the positive half of the scale. At 1, the scores lie on a rising straight line and may still differ in absolute value.",
   },  {
     component: 'CubeTrials',
     file: 'components/interactive/cube-trials.tsx',
     route: '/rl-sim2real/why-rl-locomotion/',
     quantityNames: ['trials'],
-    text: 'With a sensor cube reporting its face angles, the simulation-trained hand completed the fixed 43-subgoal scramble in 2 of 10 trials, against 0 of 10 with vision reading the face angles.',
+    text: describeCubeTrials(DEFAULT_CUBE_TARGET.steps),
   },
   {
     component: 'DemoOrSim',
     file: 'components/interactive/demo-or-sim.tsx',
     route: '/rl-sim2real/why-rl-locomotion/',
     quantityNames: ['contact model'],
-    text: 'Trained by reinforcement learning in a simulator, the policy learns against an approximate contact model whose errors reach the real robot, as when ANYmal learned to walk on flat ground in under 4 minutes of simulated training; copied from real demonstrations, it needs no contact model, as when ACT slotted a battery 80 to 90% of the time after 10 minutes of demonstrations.',
+    text: 'ANYmal learned to walk on flat ground in under 4 minutes of simulator training. Its policy relied on the simulated contact model. ACT learned from real contact during demonstrations and inserted the battery in 24 of 25 physical trials.',
   },
 
   {
@@ -475,7 +475,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/ros2-policy-layout.tsx',
     route: '/classical/ros2-for-ml-engineers/',
     quantityNames: ['nodes', 'messages'],
-    text: 'Six ROS 2 nodes run top to bottom from camera and joint drivers to the controller bridge; sensor topics use best effort, proposed actions travel reliably with the last 10 messages kept, a tf2 lookup waits up to 50 ms, and only the command gate publishes commands.',
+    text: 'In this example, 6 ROS 2 nodes connect the sensors to the motors. Sensor messages use best-effort delivery. The policy sends proposed actions reliably and keeps the last 10 messages. The command gate checks each action before it reaches the controller.',
   },
   {
     component: 'QosQueueAge',
@@ -489,7 +489,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/ros2-interfaces.tsx',
     route: '/classical/ros2-for-ml-engineers/',
     quantityNames: ['messages', 'topic'],
-    text: 'Through an action, the task manager and the fetch skill exchange 4 messages: a goal, progress updates and a result, and it can be cancelled. A topic carries 4 pictures one way, a service 2 messages and an action 4.',
+    text: "Through an action, the task manager and the cup-fetching program exchange 4 messages: a goal, progress updates and a result, and it can be canceled. A topic carries 4 pictures one way, a service 2 messages and an action 4.",
   },
   {
     component: 'RrtExplorer',
@@ -509,22 +509,22 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'CompoundingErrorRollout',
     file: 'components/interactive/compounding-error.tsx',
     route: '/manipulation/bc-foundations/',
-    quantityNames: ['rollout', 'deviation'],
-    text: 'The doubled-horizon figure keeps per-timestep prediction at 5.0 percent error across 240 steps with DAgger off, so the rollout accumulated deviation is 1505 units under the selected toy correction setting.',
+    quantityNames: ['toy slip', 'last gap'],
+    text: 'The rollout uses one move per decision and a toy slip of 5.0%. Periodic pullback is off. Across 240 moves the gaps add up to 1505 toy units. The last gap is 12.7.',
   },
   {
     component: 'RecedingHorizon',
     file: 'components/interactive/receding-horizon.tsx',
     route: '/manipulation/diffusion-policy/',
-    quantityNames: ['chunks', 'plan'],
-    text: 'A receding-horizon plan with T_p 16 and T_a 8 issues 4 chunks across the 32-step window, replanning at 1.25 Hz and committing 0.8 s per plan; the inked rows are executed while the unread 8-step tails are thrown away into the bin.',
+    quantityNames: ['plans', 'steps'],
+    text: '4 plans start in 32 steps. The reader uses 8 of 16 rows per plan, then plans again after 0.8 s. It sets aside 8 unused rows per strip.',
   },
   {
     component: 'ActionTokenizationBin',
     file: 'components/interactive/action-tokenization.tsx',
     route: '/manipulation/vla-models/',
     quantityNames: ['bin', 'action'],
-    text: 'On the Δx axis the continuous action -0.056 at step 7 falls in bin 120 of 255 and reconstructs to -0.0586 with quantization error +0.0025; the 256-bin strip is a uniform grid on [-1, 1], not a learned codebook.',
+    text: 'At moment 8 the forward/back action command -0.0561 falls in bin 120. The decoder uses the bin centre, -0.0586, a change of -0.0025 from the command. The 256 bins span -1 to 1 in equal widths.',
   },
   {
     component: 'FlowMatchingTrajectory',
@@ -538,7 +538,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/mot-insulation.tsx',
     route: '/manipulation/knowledge-insulation/',
     quantityNames: ['backbone', 'expert'],
-    text: 'Backward pass at depth 8 of 8 keeps backbone supervision on FAST-token cross-entropy only, language following at 92 of 100, and the separately reported 7.5x fewer training steps for the π0.5 + KI generalist versus π0 at similar table-bussing performance; the stop-gradient is on so expert gradients stay inside the action expert.',
+    text: 'Backward pass, 8 of 8 layers. The stop-gradient blocks updates from the expert. FAST action tokens still train the backbone. The illustrative instruction score is 92 out of 100.',
   },
   {
     component: 'CrossEmbodimentStrategies',
@@ -565,22 +565,22 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'TeacherStudent',
     file: 'components/interactive/teacher-student.tsx',
     route: '/rl-sim2real/sim2real-transfer/',
-    quantityNames: ['terrain', 'degradation'],
-    text: "At 15 percent proprioceptive degradation the student's guess of the teacher's terrain is off by 0.01 m on average, action divergence 0.02, with 3 of 24 leg readings missing; on the contour gauge each pin head is one point of the guess, set against the teacher's plate cut to the true ground.",
+    quantityNames: ['heights', 'degradation'],
+    text: "At 15 percent sensor degradation, 21 of 24 pins returned heights and 3 stayed parked. The mean absolute error across the returned heights is 0.8 cm.",
   },
   {
     component: 'WbcDecomposition',
     file: 'components/interactive/wbc-decomposition.tsx',
     route: '/rl-sim2real/humanoid-wbc/',
     quantityNames: ['layers', 'actuators'],
-    text: 'Motion-tracking RL, represented by Figure Helix 02 S0, stacks 3 control layers ending at a 1000 Hz S0 loop that drives the actuators; the note points at that bottom layer, which keeps the robot balanced, and the retargeted human motion is the interface so layers above never name a torque.',
+    text: 'Figure Helix 02 has 3 control layers. S1 sets joint targets at 200 Hz. S0 drives the actuators at 1000 Hz to maintain balance as the robot moves.',
   },
   {
     component: 'PerceptionLatency',
     file: 'components/interactive/perception-latency.tsx',
     route: '/adjacent/drones/',
     quantityNames: ['latency', 'speed'],
-    text: 'At 70 ms of perception latency and 25 m/s² lateral agility the sense-and-avoid timeline supports a maximum speed of 19.21 m/s: 70 ms is lost before control acts, 346 ms is the avoidance maneuver, and the swerve ends at the wall at 416 ms time to contact, with no margin left.',
+    text: 'At 70 ms of perception latency and 25 m/s² sideways acceleration, the model speed limit is 19.21 m/s. The delay and the 346 ms swerve use all 416 ms available, with no time to spare.',
   },
   {
     component: 'AppearancePhysicsPush',
@@ -594,55 +594,55 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/pi-generation-timeline.tsx',
     route: '/manipulation/pi-line/',
     quantityNames: ['generations', 'weights'],
-    text: 'The π line contains 7 generations, with established source months from Oct 2024 to Apr 2026. MEM has no established month and is not plotted. The downloadable bracket ends at π0.5 and marks the pinned checkpoint catalogue, not licensing; selected now is π0 (PaliGemma 3B + 300M action expert, weights downloadable) and 4 other entries have unverified availability.',
+    text: "The π line contains 7 generations, with source months from Oct 2024 to Apr 2026. π0.6-MEM, a Mar 2026 add-on to π0.6, is listed beside the timeline, not plotted. The downloadable bracket ends at π0.5 and marks the pinned checkpoint catalog, not licensing; selected now is π0 (PaliGemma 3B + 300M action expert, weights downloadable) and 4 other entries have unverified availability.",
   },
   {
     component: 'GeneralistReleaseTimeline',
     file: 'components/interactive/generalist-release-timeline.tsx',
     route: '/manipulation/generalist-policies/',
-    quantityNames: ['policy records', 'download'],
-    text: '13 of 13 selected generalist policy records are shown; selected is Helix from Figure (not disclosed, lab blog, vendor-reported). Filled nodes have a reported download; hollow, dim nodes include unavailable and not-disclosed records, and dim nodes do not establish closed licensing.',
+    quantityNames: ['records', 'month', 'checkpoint'],
+    text: `${GENERALIST_RELEASES.length} of ${GENERALIST_RELEASES.length} records are shown by source month. Currently selected is Helix from Figure. Its checkpoint is unverified. The source format is lab blog, vendor-reported.`,
   },
   {
     component: 'JepaPlanning',
     file: 'components/interactive/jepa-planning.tsx',
     route: '/world-models/jepa/',
     quantityNames: ['latent', 'distance'],
-    text: 'With 24 options tried each step, the current latent sits 0.443 from the pick goal after 2 planning steps, 55% of the starting distance of 0.813; the plane shows the walked path and the fan of 24 tried moves, and the distance strip falls from 100% to 55%.',
+    text: 'After 2 moves, the latent distance to the goal (cup in hand) is 0.443. That leaves 55% of the starting distance of 0.813. The planner compares 24 possible next moves.',
   },
   {
     component: 'ActionConditioning',
     file: 'components/interactive/action-conditioning.tsx',
     route: '/world-models/generative-video/',
     quantityNames: ['sensitivity', 'realism'],
-    text: 'With a model that listens to the action, push left and lift gripper lead to different futures across 4 imagined frames: action sensitivity is 0.419, above the 0.30 threshold, while visual realism stays 0.91 for both models.',
+    text: "With a model that follows commands, push left and push right lead to different futures across 4 imagined frames. The action sensitivity is 0.375, above the 0.30 threshold. The illustrative realism score is 0.91. Two different futures. The movements match both commands.",
   },
   {
     component: 'RewardShaping',
     file: 'components/interactive/reward-shaping.tsx',
     route: '/rl-sim2real/reward-design-mpc/',
     quantityNames: ['reward terms', 'total'],
-    text: 'The 12 weighted reward terms give an illustrative total of -5.52 per step, and the preview is a balanced trot: neither torque 0.8 nor air time 0.6 clears the 2.5 attractor bar and 2x the 1.0 velocity-tracking weight together, so the chosen rule draws a trot instead of freezing, prancing, or chattering.',
+    text: 'The 12 reward terms give an illustrative total of -5.52 per step. The model draws a balanced trot. Torque (0.8) and air time (0.6) are both below 2.5, the threshold at this velocity-tracking weight.',
   },
   {
     component: 'WmDisambiguator',
     file: 'components/interactive/wm-disambiguator.tsx',
     route: '/world-models/taxonomy/',
     quantityNames: ['latent', 'reward'],
-    text: 'Latent dynamics (Dreamer-style), one of 3 families out of 6 that imagine a compressed summary, predicts the next latent, a reward and a continue signal, and draws pictures only during training; of the 4 uses, it serves policy learning.',
+    text: 'Latent dynamics (Dreamer-style) predicts the next latent state, reward and whether the episode continues. In this drawing, 3 of the 6 examples show a compressed summary. Example uses include policy learning.',
   },
   {
     component: 'DeploymentEconomics',
     file: 'components/interactive/deployment-economics.tsx',
     route: '/data-hardware/industrial-deployment/',
-    quantityNames: ['months', 'jam-clearing'],
-    text: 'Months to pay back rise with jam-clearing time. At 99% per-pick success they go from 11.8 months with 15-second clearing to 17.3 months with 300-second clearing; at 99.9% they reach 12.1 months at 300 seconds. The current case pays back in 11.6 months.',
+    quantityNames: ['months', 'clearing'],
+    text: "A jammed cell saves less labor per month, so payback takes longer. At 99% per-pick success they go from 11.8 months with 15-second clearing to 17.3 months with 300-second clearing; at 99.9% they reach 12.1 months at 300 seconds. The current case pays back in 11.6 months.",
   },
   {
     component: 'GearRatioBench',
     file: 'components/interactive/gear-ratio-bench.tsx',
     route: '/data-hardware/hardware-taxonomy/',
-    quantityNames: ['newton-meters', 'turns a minute'],
-    text: 'With the leg, 5.8 to 1 cassette (MIT Cheetah leg actuator, one planetary stage), the teaching motor gives 14 newton-meters at the joint, enough to hold about 6 kg on a 25 cm lever, a top speed of 517 turns a minute, and a motor that feels 34 times heavier to anything pushing the joint from outside.',
+    quantityNames: ['torque', 'speed'],
+    text: 'At 5.8 to 1, peak joint torque is 14 newton-meters at rest. With the weights off, the unloaded speed is 517 turns a minute. The rotor contributes 34 times its own inertia at the joint.',
   },
 ];

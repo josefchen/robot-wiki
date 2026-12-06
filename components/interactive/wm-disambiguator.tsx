@@ -22,13 +22,11 @@ import {
 import {
   DEFAULT_PARADIGM,
   WM_PARADIGMS,
-  WM_USES,
   paradigmById,
   useLabel,
   type WmParadigm,
   type WmParadigmId,
 } from '@/lib/world-model-taxonomy';
-import { cx } from '@/lib/utils';
 
 /**
  * WmDisambiguator: what the article's six families of world model
@@ -83,40 +81,35 @@ const TAKEAWAY_NAME: Record<WmParadigmId, string> = {
 /** What each group predicts, in the words the takeaway uses. */
 const PREDICTS_PLAIN: Record<WmParadigmId, string> = {
   'latent-dynamics':
-    'predicts the next latent, a reward and a continue signal, and draws pictures only during training',
+    'predicts the next latent state, reward and whether the episode continues',
   'decoder-free-latent':
     'predicts the next latent and a reward with no decoder, so it never draws a picture',
   'generative-video':
-    'predicts future pixels, drawing the next picture from the current frames and an action or text prompt',
+    'predicts future pixels from the current view and a candidate action',
   jepa: 'predicts a future representation, never pixels, and plans by its distance to a goal representation',
   'world-action': 'predicts future frames and a chunk of next actions from one backbone',
   symbolic:
     'predicts how facts, object relations or occupied space change, such as the cup moving into the gripper',
 };
 
-/**
- * What each group's button says it predicts. These plain-words notes live
- * here, not in `WM_PARADIGMS`, because an audit proof pins the bytes of
- * `lib/world-model-taxonomy.ts` as the calculation behind the six-group count.
- */
 export const PREDICTS_NOTE: Record<WmParadigmId, string> = {
   'latent-dynamics':
-    'a compressed summary of the next moment, a reward and a continue signal, drawing pictures only during training',
+    'a learned summary, a reward and whether the episode continues',
   'decoder-free-latent': 'a compressed summary and a reward, and never a picture',
   'generative-video': 'the whole next picture, from the picture now and the action',
   jepa: 'a compressed summary that it compares with the goal, and never a picture',
   'world-action': "the next picture and the arm's next few moves, from one backbone",
-  symbolic: 'plain facts, such as the cup now being in the gripper',
+  symbolic: 'an object state, shown here as a fact about the cup',
 };
 
 /** The note on the stage for each group, two lines that fit the stage at 375px. */
 const NOTE_LINES: Record<WmParadigmId, readonly [string, string]> = {
-  'latent-dynamics': ['This model imagines only the summary;', 'it draws pictures only during training'],
+  'latent-dynamics': ['DreamerV3 imagines a learned summary.', 'A decoder helps train that summary.'],
   'decoder-free-latent': ['This model never draws the next picture;', 'it only predicts the summary'],
   'generative-video': ['This model draws the whole next picture,', 'shaped by the action it is given'],
   jepa: ['This model never draws the next picture;', "it compares its summary with the goal's"],
   'world-action': ['This model draws the next picture and', "outputs the arm's next few moves with it"],
-  symbolic: ['This model writes the next moment as', 'plain facts about the objects'],
+  symbolic: ['This example records who holds the cup.', 'Other models track positions or motion.'],
 };
 
 const W = CHART_VIEW_WIDTH;
@@ -398,56 +391,7 @@ function takeaway(p: WmParadigm): string {
   const form = FORM_OF[p.id];
   const peers = WM_PARADIGMS.filter((q) => FORM_OF[q.id] === form).length;
   const total = WM_PARADIGMS.length;
-  const share =
-    peers === 1
-      ? `the only family of the ${total} that imagines ${FORM_WORDS[form]}`
-      : `one of ${peers} families out of ${total} that imagine ${FORM_WORDS[form]}`;
-  return `${TAKEAWAY_NAME[p.id]}, ${share}, ${PREDICTS_PLAIN[p.id]}; of the ${WM_USES.length} uses, it serves ${usesInWords(p)}.`;
-}
-
-const USE_LINE = {
-  served: 'border-solid border-text text-text',
-  unserved: 'border-dashed border-border-strong text-text-dim',
-} as const;
-
-/** The four uses, split into the ones the selected group serves and the rest. */
-function UsedFor({ selected }: { selected: WmParadigm }) {
-  return (
-    <div className="grid w-full gap-1.5">
-      {[true, false].map((served) => {
-        const uses = WM_USES.filter((use) => selected.uses.includes(use.id) === served);
-        if (uses.length === 0) return null;
-        return (
-          <div key={String(served)} className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span className="font-sans text-sm text-text-dim">{served ? 'Used for' : 'Not used for'}</span>
-            {/* A role list, not a ul: the article's prose list margins
-                are unlayered and would beat any utility class here. */}
-            <div
-              role="list"
-              aria-label={served ? 'What the selected family is used for' : 'What the selected family is not used for'}
-              className="flex min-w-0 flex-1 flex-wrap gap-1.5"
-            >
-              {uses.map((use) => (
-                <div
-                  role="listitem"
-                  key={use.id}
-                  data-testid={`use-${use.id}`}
-                  data-brand-surface-id="surface:flat"
-                  data-active={served}
-                  className={cx(
-                    'rounded-none border px-2 py-0.5 font-sans text-[13px] leading-snug',
-                    served ? USE_LINE.served : USE_LINE.unserved,
-                  )}
-                >
-                  {use.label}
-                </div>
-              ))}
-            </div>
-          </div>
-        );
-      })}
-    </div>
-  );
+  return `${TAKEAWAY_NAME[p.id]} ${PREDICTS_PLAIN[p.id]}. In this drawing, ${peers} of the ${total} examples ${peers === 1 ? 'shows' : 'show'} ${FORM_WORDS[form]}. Example uses include ${usesInWords(p)}.`;
 }
 
 function Method({ selected, descriptionId }: { selected: WmParadigm; descriptionId: string }) {
@@ -455,8 +399,9 @@ function Method({ selected, descriptionId }: { selected: WmParadigm; description
   return (
     <>
       <p>
-        Left is what the robot sees now; right is the form its imagined next moment takes. Beads stand
-        for a summary in numbers, and the six-way grouping is this article&apos;s own.
+        The left side shows what the robot sees now. The right shows its forecast. Beads stand
+        for a summary in numbers. The structured example uses a fact about the cup. Other structured
+        models predict positions or occupied space. The six groups are this article&apos;s comparison.
       </p>
       <ChartDescription
         id={descriptionId}
@@ -468,7 +413,7 @@ function Method({ selected, descriptionId }: { selected: WmParadigm; description
           { label: 'family', value: selected.short },
           { label: 'imagines', value: FORM_WORDS[form] },
           { label: 'predicts', value: selected.predicts },
-          { label: 'used for', value: `${selected.uses.length} of ${WM_USES.length}: ${usesInWords(selected)}` },
+          { label: 'example uses', value: usesInWords(selected) },
         ]}
       />
     </>
@@ -542,7 +487,6 @@ export function WmDisambiguator({
               </button>
             ))}
           </div>
-          <UsedFor selected={selected} />
           <InstrumentReset onClick={() => setSelectedId(defaultParadigm)} />
         </>
       }
@@ -550,15 +494,11 @@ export function WmDisambiguator({
         <FigureStage
           footer={
             <>
-              <StageStatus>Illustrative schematic, drawn by hand</StageStatus>
-              {/* The pressed control already shows the selection, so the
-                  announcement is for assistive technology. */}
-              <InstrumentReadout data-testid="wm-live-summary" className="sr-only">
-                {'Selected: '}
-                <span data-testid="selected-readout">{selected.short}</span>
-                {`. Imagines ${FORM_WORDS[form]}. Predicts: `}
-                <span data-testid="predicts-readout">{selected.predicts}</span>
-                {`. ${selected.name}, used for ${usedFor}.`}
+              <StageStatus>Illustrative cup lift</StageStatus>
+              <InstrumentReadout data-testid="wm-live-summary" className="text-left text-sm">
+                <strong data-testid="selected-readout">{selected.short}</strong>
+                {' · '}<span data-testid="predicts-readout">{PREDICTS_NOTE[selected.id]}</span>
+                <span className="mt-1 block text-text-dim">Example uses include {usedFor}.</span>
               </InstrumentReadout>
             </>
           }
@@ -566,9 +506,9 @@ export function WmDisambiguator({
           <PanelArt id={selectedId} hidden={false} describedBy={descriptionId} />
         </FigureStage>
       }
-      caption="Two families imagine the next picture, three a summary in numbers, and one plain facts."
+      caption="The dots stand for a learned state. The structured example records which object holds the cup."
       method={<Method selected={selected} descriptionId={descriptionId} />}
-      source="Original schematic; the drawings are illustrative."
+      source="Diagram by Robot Wiki."
     >
       {/* The unselected families' drawings stay in the document, hidden and
           aria-hidden: the chart coverage sweep checks that exactly the selected one is

@@ -15,6 +15,8 @@ import {
   type PriceFilter,
 } from '@/lib/hardware';
 import { cx } from '@/lib/utils';
+import { useHydrated } from '@/components/ui/use-hydrated';
+import { ComparisonField } from '@/components/ui/comparison-field';
 
 /**
  * HardwareGuide: a filterable buyer's guide across arms, humanoids, hands,
@@ -28,7 +30,7 @@ import { cx } from '@/lib/utils';
  * Interactive contract: deterministic render, keyboard-operable filter
  * buttons and sort headers (aria-pressed / aria-sort), a visible row-count
  * readout, a reset control, an explicit empty state with a clear-filter
- * affordance, and horizontal scroll inside its own container at 375px.
+ * affordance, and a native field selector on narrow screens.
  */
 
 const NOT_DISCLOSED: ReactNode = (
@@ -56,8 +58,16 @@ const AVAILABILITY_LABELS: Record<
 function nameCell(entry: HardwareEntry): ReactNode {
   return (
     <span>
-      <span className="text-text">{entry.name}</span>
-      <span className="block text-xs text-text-dim">{entry.maker}</span>
+      <a
+        data-brand-control-id="control:link-focus"
+        href={entry.url}
+        target="_blank"
+        rel="noopener"
+        className="text-text underline decoration-border-strong underline-offset-2 hover:decoration-text"
+      >
+        {entry.name}
+      </a>
+      <span className="block text-[13px] leading-snug text-text-dim">{entry.maker}</span>
     </span>
   );
 }
@@ -69,7 +79,7 @@ function priceCell(entry: HardwareEntry): ReactNode {
     return (
       <span>
         {NOT_DISCLOSED}
-        <span className="block font-sans text-xs text-text-dim">
+        <span className="block font-sans text-[13px] leading-snug text-text-dim">
           {entry.priceNote}
         </span>
         <a
@@ -77,7 +87,7 @@ function priceCell(entry: HardwareEntry): ReactNode {
           href="https://arxiv.org/abs/2304.13705"
           target="_blank"
           rel="noopener"
-          className="block font-mono text-xs text-text underline decoration-border-strong underline-offset-2 hover:decoration-text"
+          className="block font-sans text-sm text-text underline decoration-border-strong underline-offset-2 hover:decoration-text"
         >
           ACT paper (2023)
         </a>
@@ -85,12 +95,10 @@ function priceCell(entry: HardwareEntry): ReactNode {
     );
   }
   return (
-    <span className="font-mono tabular-nums">
-      {price}
-      <span className="block font-sans text-xs text-text-dim">
-        as of {entry.priceAsOf}
-        {entry.priceNote ? ` · ${entry.priceNote}` : ''}
-      </span>
+    <span className="tabular-nums">
+      <span className="font-medium">{price}</span>
+      {entry.priceNote && <span className="block font-sans text-[13px] leading-snug text-text">{entry.priceNote}</span>}
+      <span className="block font-sans text-[13px] leading-snug text-text-dim">as of {entry.priceAsOf}</span>
     </span>
   );
 }
@@ -98,10 +106,10 @@ function priceCell(entry: HardwareEntry): ReactNode {
 function dofCell(entry: HardwareEntry): ReactNode {
   if (entry.dof === null) return NOT_DISCLOSED;
   return (
-    <span className="font-mono tabular-nums">
+    <span className="tabular-nums">
       {entry.dof}
       {entry.dofNote ? (
-        <span className="block font-sans text-xs text-text-dim">
+        <span className="block font-sans text-[13px] leading-snug text-text-dim">
           {entry.dofNote}
         </span>
       ) : null}
@@ -115,7 +123,7 @@ function availabilityCell(entry: HardwareEntry): ReactNode {
       <span>
         {NOT_DISCLOSED}
         {entry.availabilityNote ? (
-          <span className="block text-xs text-text-dim">
+          <span className="block text-[13px] leading-snug text-text-dim">
             {entry.availabilityNote}
           </span>
         ) : null}
@@ -126,25 +134,11 @@ function availabilityCell(entry: HardwareEntry): ReactNode {
     <span>
       <span>{AVAILABILITY_LABELS[entry.availability]}</span>
       {entry.availabilityNote ? (
-        <span className="block text-xs text-text-dim">
+        <span className="block text-[13px] leading-snug text-text-dim">
           {entry.availabilityNote}
         </span>
       ) : null}
     </span>
-  );
-}
-
-function sourceCell(entry: HardwareEntry): ReactNode {
-  return (
-    <a
-      data-brand-control-id="control:link-focus"
-      href={entry.url}
-      target="_blank"
-      rel="noopener"
-      className="font-mono text-xs text-text underline decoration-border-strong underline-offset-2 hover:decoration-text"
-    >
-      {new URL(entry.url).host}
-    </a>
   );
 }
 
@@ -159,6 +153,7 @@ const COLUMNS: Column<HardwareEntry>[] = [
   {
     key: 'priceUsd',
     header: 'Price (USD)',
+    cellClassName: 'min-w-40',
     sortable: true,
     numeric: true,
     sortValue: (entry) => entry.priceUsd,
@@ -178,7 +173,6 @@ const COLUMNS: Column<HardwareEntry>[] = [
     header: 'Distinction',
     render: (entry) => entry.highlight ?? NOT_DISCLOSED,
   },
-  { key: 'url', header: 'Source', render: sourceCell },
 ];
 
 const CATEGORY_OPTIONS: Array<{ value: CategoryFilter; label: string }> = [
@@ -193,8 +187,8 @@ const CATEGORY_OPTIONS: Array<{ value: CategoryFilter; label: string }> = [
 const PRICE_OPTIONS: Array<{ value: PriceFilter; label: string }> = [
   { value: 'all', label: 'All prices' },
   { value: 'under-1k', label: 'Under $1k' },
-  { value: '1k-10k', label: '$1k to $10k' },
-  { value: '10k-25k', label: '$10k to $25k' },
+  { value: '1k-10k', label: '$1k to under $10k' },
+  { value: '10k-25k', label: '$10k to under $25k' },
   { value: '25k-plus', label: '$25k and up' },
   { value: 'unlisted', label: 'No listed price' },
 ];
@@ -203,7 +197,7 @@ const DOF_OPTIONS: Array<{ value: DofFilter; label: string }> = [
   { value: 'all', label: 'Any DoF' },
   { value: 'under-10', label: 'Under 10' },
   { value: '10-30', label: '10 to 30' },
-  { value: '30-plus', label: '30+' },
+  { value: '30-plus', label: 'Over 30' },
   { value: 'unknown', label: 'Not disclosed' },
 ];
 
@@ -267,6 +261,7 @@ type HardwareGuideProps = {
 };
 
 export function HardwareGuide({ className }: HardwareGuideProps) {
+  const hydrated = useHydrated();
   const [filters, setFilters] = useState<HardwareFilters>(
     DEFAULT_HARDWARE_FILTERS,
   );
@@ -289,8 +284,8 @@ export function HardwareGuide({ className }: HardwareGuideProps) {
   }
 
   return (
-    <div className={className} data-article-interactive="HardwareGuide">
-      <div className="flex flex-wrap items-end gap-x-5 gap-y-3">
+    <div className={cx('field-comparison', className)} data-article-interactive="HardwareGuide">
+      <fieldset disabled={!hydrated} aria-label="Hardware filters" className="flex min-w-0 flex-wrap items-end gap-x-5 gap-y-3 [@media(scripting:none)]:hidden">
         <FilterGroup
           label="Filter by category"
           options={CATEGORY_OPTIONS}
@@ -317,12 +312,12 @@ export function HardwareGuide({ className }: HardwareGuideProps) {
         />
 
         <div className="ml-auto flex items-center gap-3">
-          <div aria-live="polite" className="font-mono text-xs text-text-dim">
+          <div aria-live="polite" className="font-sans text-sm text-text-dim">
             {rows.length} of {HARDWARE.length} entries
           </div>
           <InstrumentReset onClick={reset} className="cursor-pointer" />
         </div>
-      </div>
+      </fieldset>
 
       {rows.length === 0 ? (
         <div
@@ -333,7 +328,7 @@ export function HardwareGuide({ className }: HardwareGuideProps) {
           <p className="font-sans text-sm text-text">
             No hardware matches these filters.
           </p>
-          <p className="mt-1 font-sans text-xs text-text-dim">
+          <p className="mt-1 font-sans text-[13px] leading-snug text-text-dim">
             Entries without a listed price match only the &quot;No listed
             price&quot; filter; try widening the selection.
           </p>
@@ -348,14 +343,17 @@ export function HardwareGuide({ className }: HardwareGuideProps) {
           </button>
         </div>
       ) : (
-        <Table
-          key={resetCount}
-          className="mt-4"
-          caption={`${HARDWARE.length} hardware entries; filter or sort them. Unpublished figures read not disclosed, and every price is dated.`}
-          columns={COLUMNS}
-          rows={rows}
-          initialSort={{ key: 'category', direction: 'asc' }}
-        />
+        <div key={resetCount} className="comparison-results">
+          <ComparisonField label="Compare hardware by" defaultField="priceUsd" fields={COLUMNS.slice(1)} />
+          <Table
+            className="mt-4"
+            caption="Hardware entries with linked sources. Price filters use the lower end of a range."
+            compareFields
+            columns={COLUMNS}
+            rows={rows}
+            initialSort={{ key: 'category', direction: 'asc' }}
+          />
+        </div>
       )}
     </div>
   );

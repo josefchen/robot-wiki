@@ -17,15 +17,8 @@
  *
  *   v_max = ( s / (tau + 2 * sqrt(r / u)) ).
  *
- * Every constant below is a value they used in the paper's Table I case
- * study (sensing ranges 2, 5, 8 m; latencies 0.017 to 0.070 s for frame
- * and stereo cameras, microsecond-scale for the event camera; lateral
- * accelerations 10, 25, 50, 200 m/s^2; r = 0.75 m from rv = 0.25 and
- * ro = 0.50). The two sensor rows the interactive reproduces are the
- * paper's stereo-camera case (s = 8 m, tau = 0.070 s upper bound) and
- * the event-camera case (s = 8 m, tau in the milliseconds), at the
- * u = 50 m/s^2 agility column. Pure functions only; the component and
- * the tests share this model.
+ * At 8 m, Table I uses a fixed 70 ms for the slowest stereo case.
+ * The event-camera case has a different effective delay in each column.
  */
 
 /** Expanded obstacle radius r = rv + ro, in meters (paper Sec. IV-C). */
@@ -33,35 +26,25 @@ export const OBSTACLE_RADIUS_M = 0.75;
 
 /** Lateral-acceleration columns of the paper's Table I, in m/s^2. */
 export const AGILITY_STEPS = [10, 25, 50, 200] as const;
+export type Agility = (typeof AGILITY_STEPS)[number];
 export const DEFAULT_AGILITY = 25;
-
-export interface SensorSpec {
-  id: string;
-  name: string;
-  /** Sensing range s in meters. */
-  rangeM: number;
-  /** Perception latency tau in seconds. */
-  latencyS: number;
-}
+export const SENSING_RANGE_M = 8;
 
 /**
- * The paper's Table I stereo frame camera upper-bound row and its
- * event-camera counterpart at the same sensing range. The stereo
- * latency 0.070 s is the Bumblebee XB3 datasheet value the paper cites.
- * At the event camera's operating point (8 m range, u = 50 m/s^2) the paper
- * solves for the speed first and reports 31.03 m/s, then derives the
- * latency from it. Its own formula gives 8 / 31.03 - 2 sqrt(0.75 / 50) =
- * 0.0129 s, which the table prints as 0.012 s; every other event row
- * reproduces to the printed digit. 0.0129 s is used so the figure shows
- * the paper's reported 31.03 m/s rather than 31.14 m/s from the rounded
- * print.
+ * Published 8 m event-camera limits in m/s, from Table I. Recover the
+ * effective delay from each speed. The printed delay column has only
+ * millisecond precision, so rounding it first changes the speed.
  */
-export const SENSORS: SensorSpec[] = [
-  { id: 'stereo', name: 'Stereo frame camera', rangeM: 8, latencyS: 0.07 },
-  { id: 'event', name: 'Event camera', rangeM: 8, latencyS: 0.0129 },
-];
+const EVENT_SPEED_BY_AGILITY: Record<Agility, number> = {
+  10: 13.88,
+  25: 21.94,
+  50: 31.03,
+  200: 62.06,
+};
 
-export const DEFAULT_SENSOR_ID = 'stereo';
+export function eventDelayMs(agility: Agility): number {
+  return 1000 * (SENSING_RANGE_M / EVENT_SPEED_BY_AGILITY[agility] - avoidanceTimeS(agility));
+}
 
 /** Latency values offered by the latency slider, in milliseconds. */
 export const LATENCY_STEPS_MS = [0, 10, 25, 50, 70, 100, 150, 200] as const;

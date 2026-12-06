@@ -80,6 +80,13 @@ export interface CrossrefAuthorExceptionEntry {
 }
 
 export const CROSSREF_AUTHOR_EXCEPTIONS: CrossrefAuthorExceptionEntry[] = [
+  {
+    id: 'subterra-2026',
+    skip: 'author',
+    authorIndex: 3,
+    reason: 'The arXiv Atom record ends the third name at M. The abstract page includes V and the manuscript prints both initials.',
+    verified: 'Read https://arxiv.org/abs/2611.38817v1 and the byline at https://arxiv.org/html/2611.38817v1 on 2026-12-05. They list Sreeram M. V and Sreeram M.V. respectively.',
+  },
   // raibert-craig-1981 deliberately has NO entries: the 2026-08-20
   // OpenAlex display_name expansions ("Marc Raibert", "John Craig") were
   // dropped because no record transcribes a fuller byline, and the
@@ -477,23 +484,6 @@ export const CROSSREF_AUTHOR_EXCEPTIONS: CrossrefAuthorExceptionEntry[] = [
   },
 
 
-  {
-    id: 'gemini-robotics-15-2025',
-    skip: 'author-count',
-    reason:
-      'Same collective-byline convention as gemini-robotics-2025: registry "Gemini Robotics Team, Google DeepMind", feed expands to 172 named contributors.',
-    verified:
-      'arXiv feed for 2510.03342 (172 elements, first "Gemini Robotics Team") read 2026-08-20.',
-  },
-  {
-    id: 'gemini-robotics-15-2025',
-    skip: 'author',
-    authorIndex: 2,
-    reason:
-      'Registry "Google DeepMind" vs the feed\'s first named contributor at position 2; collective byline, see above.',
-    verified:
-      'arXiv feed for 2510.03342 read 2026-08-20.',
-  },
   {
     id: 'pi-rl-2026',
     skip: 'year',

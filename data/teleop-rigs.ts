@@ -37,29 +37,31 @@ const ROWS: TeleopRig[] = [
     costNote: 'Trossen AI Stationary AI list price, two arms; the ACT paper (2023) put the original ALOHA at $18k, or $20k with add-ons such as cameras',
     dataQuality: 'high',
     dataQualityNote:
-      'Leader and follower arms share kinematics; demonstrations land directly in the robot joint space at 500 Hz',
+      'The original ALOHA recorded joint-space demonstrations 50 times per second',
     throughput: 'low',
     throughputNote:
-      'One operator per fixed workstation; every additional collector costs another full rig',
+      'Each simultaneous demonstration occupies one operator and one workstation',
     embodimentGap: 'low',
     embodimentGapNote:
-      'The operator drives a kinematically identical arm, so recorded motion is the robot motion',
+      'The leader commands the corresponding follower joints. The recording keeps the commanded and observed positions distinct',
     details: {
       cost:
         'The 2023 ACT paper put the original bimanual ALOHA at $18k, or $20k after optional add-ons such as cameras. That is the authors\' build cost for one configuration, not a current vendor quote. Trossen Robotics, which renamed its ALOHA line Trossen AI, lists the bimanual Stationary AI at $23,995.95 and Mobile AI at $33,695.95, with the single-arm WidowX AI entry point at $4,545.95.',
       dataQuality:
-        'The leader arm is a twin of the follower arm, so demonstrations are recorded directly in the robot joint space with no retargeting step. The Trossen AI line runs a 500 Hz CAN FD control loop with the iNerve board and integrates LeRobot and OpenPI. On the original low-cost ALOHA hardware, ACT learned six bimanual tasks, each from about 10 minutes of demonstrations, and reached 84 to 96% final success on four of them, 64% on taping and 20% on threading a velcro tie.',
+        'The leader and follower share their joint layout. In the original ACT experiment, ALOHA recorded joint positions and actions at 50 Hz. Trossen lists a 500 Hz control frequency for its later arms. That figure describes the controller in the newer hardware.',
       throughput:
-        'Scaling an ALOHA-class fleet requires another workstation and operator; the paper\'s build cost does not establish a complete per-station budget. Mobile ALOHA collected 50 demonstrations per task for its whole-body mobile skills. No fleet-scale collection numbers are published for the family; the throughput story here is per-rig quality, not volume.',
+        'ALOHA Unleashed used 10 physical robots and a pool of 35 operators. Across eight months they recorded over 26,000 episodes on five tasks. To work out episodes per operator-hour, you would also need their time spent collecting.',
       embodimentGap:
-        'Effectively zero by construction: the operator moves the same kinematic chain the policy will run on, so the only gap is between the operator skill and the task, not between two different bodies.',
+        'A leader joint commands its matching follower joint. That makes a demonstration easy to express in robot coordinates. Under load, the follower can still lag behind the commanded position.',
     },
     links: [
-      { label: 'ACT paper', url: 'https://arxiv.org/abs/2304.13705' },
+      { label: 'ACT recording setup', url: 'https://arxiv.org/pdf/2304.13705#page=3' },
+      { label: 'ALOHA Unleashed collection', url: 'https://arxiv.org/html/2410.13126v1#S3.SS2' },
       { label: 'Trossen AI', url: 'https://www.trossenrobotics.com/ai' },
     ],
     sources: [
       'act-aloha-2023',
+      'aloha-unleashed-2024',
       'mobile-aloha-2024',
       'trossen-ai-2026',
     ],
@@ -112,19 +114,20 @@ const ROWS: TeleopRig[] = [
       '111 demonstrations an hour arranging cups, over 3 times the rate of spacemouse teleoperation',
     embodimentGap: 'medium',
     embodimentGapNote:
-      'A handheld gripper stands in for the robot gripper; latency matching and relative-trajectory actions close the gap at deployment',
+      'The handheld gripper records motion relative to its camera. The receiving arm must be able to reach the same poses',
     details: {
       cost:
         'The paper bills the 3D-printed gripper at $73 and the GoPro camera and accessories at $298, for a $371 collection rig per gripper. Deployment still needs an arm with a compatible gripper and camera setup, which the paper demonstrated on UR5 and Franka; the UMI gripper itself has an 80 mm finger stroke.',
       dataQuality:
         'A wrist-mounted GoPro with a 155-degree fisheye lens and side mirrors supplies the visual context, and SLAM recovers the gripper pose at high frequency. There is no force or tactile channel, and the recorded motion comes from a human hand holding a gripper, not from a robot. UMI answers the deployability problem with inference-time latency matching and a camera-relative trajectory action representation.',
       throughput:
-        'The paper measures throughput in 15-minute collection windows and reports the gripper more than 3 times faster than spacemouse teleoperation at 48% of human hand speed; the project site lists the rates as 111 demonstrations per hour on the cup arrangement task, against 35 per hour for teleoperation and 231 per hour for the unassisted hand. Because no robot is present, collection can start in any home or restaurant within 2 minutes.',
+        'For cup arranging, 15-minute sessions gave rates of 111 demonstrations per hour with UMI, 35 steering a robot with a spacemouse and 231 by bare hand. A second UMI collector needs a gripper and camera.',
       embodimentGap:
-        'The handheld gripper approximates a robot parallel jaw but is not one, and the human hand moves unlike any arm. UMI policies deploy zero-shot only because the interface aligns observation and action latency and represents actions relative to the camera frame; the same policy then runs on any arm with a compatible gripper and camera setup.',
+        'UMI matched the wrist-camera view, gripper and timing when moving a cup-arranging policy between arms. The same policy finished 18 of 20 attempts on a Franka FR2. The robot reached a joint limit on the two failures.',
     },
     links: [
       { label: 'UMI paper', url: 'https://arxiv.org/abs/2402.10329' },
+      { label: 'Franka cup trials', url: 'https://arxiv.org/html/2402.10329v1#S5.SS1.p4.1' },
       { label: 'Project site', url: 'https://umi-gripper.github.io/' },
     ],
     sources: ['umi-2024', 'umi-gripper-site-2024'],
@@ -154,7 +157,7 @@ const ROWS: TeleopRig[] = [
       dataQuality:
         'The operator sees the robot world in stereo and their motion is mirrored onto the robot. Fidelity rides on the retargeting layer: DROID data trained diffusion policies that beat the next-best dataset by 22% in conditions like their training data, while Open-TeleVision adds active stereoscopic rendering and Bunny-VisionPro adds low-cost haptic feedback plus collision and singularity avoidance.',
       throughput:
-        'DROID is the fleet proof: 50 operators at 13 institutions collected 76,000 trajectories totaling 350 hours over 12 months on standardized rigs. Headsets are commodity hardware and the robot stays fixed, so adding operators does not require rebuilding the station.',
+        'DROID used 18 robots and 50 collectors at 13 institutions. They recorded 76,000 trajectories over 12 months. Each site still needed a robot and cameras. The dataset counts demonstrations collected across sites.',
       embodimentGap:
         'Human hands and VR controllers share no kinematics with robot arms, so every action passes through a retargeting layer with inverse kinematics and calibration. DROID maintains calibration protocols for exactly this reason, and Bunny-VisionPro builds collision and singularity avoidance into the mapping. The retargeting is where demonstration quality is kept or lost.',
     },

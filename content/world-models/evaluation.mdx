@@ -6,8 +6,9 @@ slug: evaluation
 order: 7
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-05"
 citations:
+  - gripworld-2026
   - world-model-survey-2026
   - genie-3-2025
   - simpler-2024
@@ -71,7 +72,7 @@ World-model evaluation measures whether a <Term id="world-model">world model</Te
     {
       value: 'policy-ranking',
       label: 'Its policy ranking agrees with repeated real trials',
-      why: 'This tests the intended use directly.'
+      why: 'Compare both policies on the same task and reset conditions. If repeated hardware trials distinguish them and the model puts them in the same order, you have evidence for using it on that comparison.'
     },
     {
       value: 'sharpness',
@@ -85,7 +86,7 @@ World-model evaluation measures whether a <Term id="world-model">world model</Te
     }
   ]}
   answer="policy-ranking"
-  takeaway="A policy evaluator must preserve the real policy ordering."
+  takeaway="Agreement supports the ranking on the conditions tested. A close or uncertain hardware result can leave the ordering unresolved."
 />
 
 <span id="start-with-the-intended-use" />
@@ -95,14 +96,14 @@ The central pitfall is action indifference: predicted futures look realistic whi
 
 WorldArena evaluated 14 world models as data engines, evaluators and planners, and found a "significant perception-functionality gap" <Cite id="worldarena-2026" />. 1X saw their policy, with the weights unchanged, regress within days after subtle changes in lighting <Cite id="1x-world-model-2024" />.
 
-Also: DreamGen Bench, whose scores correlate with policy success <Cite id="dreamgen-2025" />.
+DreamGen Bench checks whether the quality of generated training videos predicts how well a policy trained on them will perform <Cite id="dreamgen-2025" />.
 
 <span id="level-1-one-step-action-sensitivity" />
 ## Level 1: open models often fail to follow a changed action
 
-A sanity check: vary one action dimension while holding the others constant and see if predictions change accordingly. Across 18,000+ test cases, WorldSimProbe found actions systematically under-realized in predictions of six open world models <Cite id="worldsimprobe-2026" />.
+Vary one action dimension from the same starting state. Measure how much the task outcome changes and in which direction. A gripper moving in empty space can leave an object still under both commands. The [worked block example](/world-models/model-based-robot-learning/#when-should-two-predictions-differ) shows when two identical predictions are accurate. Across 18,000+ test cases, WorldSimProbe found that six open world models tended to predict less motion than the commands called for <Cite id="worldsimprobe-2026" />.
 
-Also: WorldEval <Cite id="worldeval-2025" />, and WorldEcho for actions not covered by demonstrations <Cite id="worldecho-2026" />.
+WorldEcho tests commands outside the expert demonstrations. It checks whether the predicted scene stays intact and whether the robot moves as commanded <Cite id="worldecho-2026" />.
 
 <ActionConditioning defaultConditioning="weak" className="my-6" />
 
@@ -113,11 +114,15 @@ Also: WorldEval <Cite id="worldeval-2025" />, and WorldEcho for actions not cove
 
 Score grasp and slip events within each future horizon, rolling the model out with its own predictions. Fréchet Video Distance "increases only slightly with large temporal corruption" <Cite id="fvd-content-bias-2024" />.
 
+<RowComparison>
+
 | Test | Method | Finding |
 | --- | --- | --- |
 | WorldModelBench | 67,000 human labels | Catches objects resizing <Cite id="worldmodelbench-2025" /> |
 | Physical-law study | Models trained on simple physics | Copy the closest training example out of distribution <Cite id="video-physical-law-2024" /> |
 | WMEval (Oct 2026) | Same actions in Unity and the model | Error against true state <Cite id="wmeval-2026" /> |
+
+</RowComparison>
 
 <Image id="roboworld-bair-forcing-2026" />
 
@@ -129,7 +134,9 @@ WorldGym couples a video generator with a progress assessor based on a vision-la
 <span id="level-4-policy-ranking" />
 ## Level 4: the best simulators order policies as real trials do
 
-Agreement is evaluated using Pearson r (1 implies perfect agreement) and Mean Maximum Rank Violation, MMRV (lower values are better) <Cite id="runway-gwm-robotics-eval-2026" />. The STEP sequential test cuts the 10 to 50 real trials a comparison needs by up to 32% <Cite id="optimal-stopping-2025" />.
+Suppose an evaluator overestimates every policy’s success by ten percentage points. Its rankings are correct and its Pearson correlation with the real scores is still 1. Measure the error in percentage points to see the bias. Mean Maximum Rank Violation asks how badly the evaluator reverses the ordering of policies. Smaller values are better <Cite id="runway-gwm-robotics-eval-2026" />.
+
+WorldEval compared several policies and checkpoints against physical manipulation trials <Cite id="worldeval-2025" />. SIMPLER matches simulated scenes to real ones and checks whether the same policy performs well in both <Cite id="simpler-2024" />. For a comparison on hardware, RoboArena ran more than 600 paired real-robot evaluation episodes across seven policies <Cite id="roboarena-2025" />. STEP studied when there was enough evidence to stop collecting trials and reported savings of up to 32% <Cite id="optimal-stopping-2025" />.
 
 <Image id="roboarena-evaluation-2025" />
 
@@ -144,7 +151,21 @@ Agreement is evaluated using Pearson r (1 implies perfect agreement) and Mean Ma
 | PolaRiS | Physics simulator | r = 0.9 <Cite id="polaris-2025" /> |
 | X2Real | Physics simulator | r = 0.84 <Cite id="x2real-2026" /> |
 
-Even when they can correctly rank policies, simulators may fail to accurately predict absolute returns. For example, on LIBERO-Long, all three video models have an absolute relative error of over 50% when estimating the return, while RoboFQE, which predicts returns based on previously recorded trajectories, has an error less than 6% <Cite id="robofqe-2026" />.
+### How close was the evaluator on each task?
+
+GRIPWorld tested **one fixed policy** on five tasks. The authors ran 20 physical trials per task and judged 20 generated videos per task. Here are the success counts implied by their percentages <Cite id="gripworld-2026" />. [Original results and trial protocol](https://arxiv.org/html/2612.04926v1#S4.T2)
+
+| Task | Physical robot | GRIPWorld |
+| --- | --- | --- |
+| Pick up the red block | 17 of 20 | 14 of 20 |
+| Wipe the table | 15 of 20 | 18 of 20 |
+| Press the switch | 17 of 20 | 15 of 20 |
+| Open the drawer | 16 of 20 | 13 of 20 |
+| Manipulate the green bottle | 9 of 20 | 10 of 20 |
+
+Across all five tasks, the robot succeeded in **74 of 100** trials and the model predicted **70 of 100** successes. The four-point gap hides errors in opposite directions. The generated trials had three fewer drawer openings and three more table wipes. The mean absolute error across tasks was **12 percentage points**. Ranking two competing policies would require testing a second policy.
+
+For a test of predicted reward, RoboFQE estimated returns on LIBERO-Long from previously recorded trajectories. Its relative error was under 6%. Each of three video models exceeded 50% on that comparison <Cite id="robofqe-2026" />.
 
 Physics simulation sets the bar but has artifacts. For example, objects ejected in the RoboTwin simulation with one choice of collision constant, and tuning this constant improved policy success rate on tasks involving containers from 89% to 98% <Cite id="simuguard-2026" />. WorldFailBench shows that seven world models are largely unable to replicate when and why policies fail <Cite id="worldfailbench-2026" />.
 
@@ -162,7 +183,6 @@ The last test puts the model in the loop and measures the real robot.
 
 Picking the best action after seeing how every candidate turned out credits the policy for lucky outcomes. On LIBERO-Plus, researchers reran all actions proposed by Cosmos Policy 17 times and estimated that the selection explained only 24% to 52% of the apparent improvement <Cite id="wam-best-of-n-2026" />.
 
-Also: SIMPLER's sim-real correlation test <Cite id="simpler-2024" />, RoboArena's multi-lab real evaluation <Cite id="roboarena-2025" />.
 
 <span id="control-the-evaluation-shifts" />
 ## Saturated benchmarks hide robustness gaps

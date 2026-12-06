@@ -32,13 +32,13 @@ describe('KinematicTwin', () => {
     const lit = [...svg.querySelectorAll('[data-lit], [data-tone="lit"]')];
     expect(lit).toHaveLength(1);
     expect(lit[0]!.closest('[data-part]')).toHaveAttribute('data-part', 'leader');
-    expect(svg.getAttribute('aria-label')).toMatch(/shoulder reads 28 degrees and its elbow 100 degrees, and the robot's dials read the same/);
+    expect(svg).toHaveAccessibleDescription(/shoulder reads 28 degrees and its elbow 100 degrees, and the robot's dials read the same/);
   });
 
   it('describes the drawing with the method paragraph that explains the bench', () => {
     render(<KinematicTwin />);
     const svg = screen.getByTestId('twin-drawing').querySelector('svg')!;
-    expect(document.getElementById(svg.getAttribute('aria-describedby') ?? '')).toHaveTextContent(
+    expect(document.getElementById(svg.getAttribute('aria-describedby')?.split(' ')[0] ?? '')).toHaveTextContent(
       /^The drawing is a leader and its robot on one bench\./,
     );
   });

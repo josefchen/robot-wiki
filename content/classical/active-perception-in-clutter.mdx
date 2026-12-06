@@ -1,0 +1,98 @@
+---
+title: "Active Perception in Clutter"
+description: "How moving a camera or a can reveals a hidden target, and how to measure what a robot disturbs when pulling that target out."
+domain: classical
+slug: active-perception-in-clutter
+order: 10
+status: published
+lastReviewed: "2026-12-04"
+citations:
+  - bajcsy-active-perception-1988
+  - bohg-interactive-perception-2017
+  - breyer-next-view-2022
+  - zeng-pushing-grasping-2018
+  - claro-retrieval-2026
+  - post-grasp-retrieval-2026
+  - roboretriever-2025
+  - octomap-2013
+  - hartley-zisserman-2004
+  - zhang-2000-calibration
+  - tsai-lenz-1989
+  - cleargrasp-2020
+  - transcg-2022
+  - grounding-dino-2024
+  - segment-anything-2023
+  - sam2-2024
+  - foundationpose-2024
+  - cosypose-2020
+  - robopoint-2024
+  - moka-2024
+  - rekep-2024
+  - rrt-connect-2000
+  - curobo-2023
+  - contact-graspnet-2021
+  - graspnet-1billion-2020
+  - dexnet-2-2017
+  - tactile-vs-wrist-camera-2026
+  - touch-dexterous-grasping-2026
+  - bop-2020
+  - hutchinson-hager-corke-1996
+  - inbolt-gen7-2026
+seeAlso:
+  - "classical/perception"
+  - "classical/grasp-planning"
+  - "frontier/zero-shot-and-one-shot"
+---
+
+A robot is asked for the cherries. A pineapple can and a tomato sauce can stand in its way. Moving the camera might reveal the label. Moving a can might also give the gripper room. Once the fingers close on the cherries, the robot still has to get them out without dragging everything else along <Cite id="claro-retrieval-2026" /> <Cite id="post-grasp-retrieval-2026" />.
+
+## Find the can of cherries
+
+In **active perception**, the robot chooses what to observe next. A wrist camera can look past the pineapple from another angle while the cans stay put. A robot can also act on its surroundings to learn about them. In *interactive perception*, a push or a lift can reveal a hidden surface and change which grasps are possible <Cite id="bajcsy-active-perception-1988" /> <Cite id="bohg-interactive-perception-2017" />. Breyer and colleagues chose camera views that helped decide where to grasp. Zeng and colleagues taught a robot to push objects apart when that made the next grasp easier <Cite id="breyer-next-view-2022" /> <Cite id="zeng-pushing-grasping-2018" />.
+
+<Image id="claro-cherry-can" />
+
+[Inspect all seven actions in the original figure](/images/claro-cherry-can.png)
+
+The photographs come from CLARO. In this run the arm removed the pineapple can, then the tomato sauce can, then grasped the cherries. Across eight physical scenes with five attempts per scene at each clutter level, CLARO retrieved the requested object **39 times out of 40** in low clutter and **32 out of 40** in high clutter. The photograph shows one way it succeeded <Cite id="claro-retrieval-2026" />. RoboRetriever addressed a different obstacle with a single wrist camera. If a target is inside a closed container, looking from the other side can still leave the contents hidden. The robot may have to open it and look again <Cite id="roboretriever-2025" />. [CLARO hardware trials](https://arxiv.org/html/2610.24016v2#S6.T5) · [RoboRetriever task definitions](https://arxiv.org/html/2508.12916v1#Sx4.T1)
+
+## What can the next view reveal?
+
+Imagine looking down a row of cans. A valid depth reading locates the first surface on a camera ray. Space just in front of it was visible. The space behind it could contain another can. An occupancy map can keep that space unknown until a different ray reaches it <Cite id="octomap-2013" />. To combine the two observations, the robot needs to know how the camera projects a point and where the camera was for each exposure. Intrinsic calibration supplies the camera model. Hand-eye calibration relates a wrist camera to the moving arm <Cite id="hartley-zisserman-2004" /> <Cite id="zhang-2000-calibration" /> <Cite id="tsai-lenz-1989" />.
+
+A shiny or transparent object can also leave a hole in a depth image. ClearGrasp inferred missing depth from image cues, and TransCG tested depth completion and grasping on transparent objects. A filled-in surface is an estimate whose effect on clearance needs checking <Cite id="cleargrasp-2020" /> <Cite id="transcg-2022" />. In November 2026, Inbolt and Universal Robots announced a wrist camera that plugs into the Gen 7 tool flange and runs vision guidance on the robot controller. That tells an installer where the computation and cabling go. A buyer with a bin of glass bottles still needs trials on that bin <Cite id="inbolt-gen7-2026" />. [Compare camera errors at two distances](/classical/perception/#errors-add-up-across-the-pipeline)
+
+To find the cherries, a detector can search for a description and a segmentation model can mark the visible pixels. Grounding DINO accepts text, Segment Anything takes point or box prompts, and SAM 2 follows masks through video <Cite id="grounding-dino-2024" /> <Cite id="segment-anything-2023" /> <Cite id="sam2-2024" />. Estimating the can’s orientation is a further step. CosyPose combines several views, FoundationPose can estimate and track a new object, and the BOP challenge tests pose estimates against reference poses <Cite id="cosypose-2020" /> <Cite id="foundationpose-2024" /> <Cite id="bop-2020" />. An accurate pose can still leave too little room for the fingers.
+
+## Which way out moves the pile less?
+
+In *post-grasp retrieval*, the robot already holds the target and needs a way out. Seunghoon Jeong and colleagues studied this part of the task. They asked a vision-language model to judge possible directions in camera views and combined those judgments with measured geometry. Here *zero-shot* means the team used a pretrained model for this retrieval decision without training it on task demonstrations. The system still needed camera poses, depth and a feasible starting grasp. About 3% of attempts failed to reach the prescribed grasp and were excluded from the paper’s evaluation <Cite id="post-grasp-retrieval-2026" />. [Starting conditions and metrics](https://arxiv.org/html/2612.04919v1#S4.SS1.SSS2)
+
+On a physical Franka arm, every method faced the same ten scenes. The researchers tracked movement of neighbouring objects with printed markers. The table gives the authors’ average translation metric across executed trials. Their hardware table excludes planning failures from the disturbance measurements <Cite id="post-grasp-retrieval-2026" />.
+
+| Retrieval method | Finished | Neighbour movement |
+| --- | ---: | ---: |
+| Lift straight up | 6/10 | 8.02 cm |
+| One overhead view and a model | 10/10 | 17.50 cm |
+| Selected views and geometry | 10/10 | 9.39 cm |
+
+<SelfCheck
+  prompt="You need a method that finished all ten scenes and moved the neighbours less. Which row fits?"
+  options={[
+    { value: 'vertical', label: 'Lift straight up, at 8.02 cm', why: 'This had the smallest marker movement, but it got stuck four times. Only six of the ten targets came out.' },
+    { value: 'combined', label: 'Selected views and geometry, at 9.39 cm', why: 'Both this method and the overhead method finished 10/10. The marker measurements were 9.39 cm and 17.50 cm. Check new shelf layouts before assuming that difference will hold.', anchorHref: '#which-way-out-moves-the-pile-less', anchorLabel: 'Read the two physical results' },
+    { value: 'overhead', label: 'One overhead view, at 17.50 cm', why: 'It finished all ten, but its neighbours moved farther on the marker measure. Whether one view saved time is a separate question.' }
+  ]}
+  answer="combined"
+  takeaway="Keep the finish count and the effect on the rest of the shelf beside one another."
+/>
+
+The smaller movement for lifting straight up came with four stuck attempts. Between the two methods that finished every time, the difference was **8.11 cm** on this measure. The study did not isolate the effect of camera count in that hardware comparison. The model and the way its output was combined with geometry also changed <Cite id="post-grasp-retrieval-2026" />. [Physical measurements and exclusions](https://arxiv.org/html/2612.04919v1#S4.T2)
+
+## Give the camera a budget
+
+The team’s full pipeline took two initial observations and selected 15 further views for geometry. It supplied four images to the language model. Those counts describe two different uses of a camera. In a simulation comparison, selecting four inputs at random and selecting four with the full method both finished **96.2%** of attempts. Average summed neighbour translation on successful attempts was **5.334 cm** for random selection and **4.050 cm** for the full method. That comparison holds the input count fixed. Testing the same choice on a new shelf would require fresh physical trials <Cite id="post-grasp-retrieval-2026" />. [View acquisition](https://arxiv.org/html/2612.04919v1#S4.SS1.SSS4) · [Simulated comparison](https://arxiv.org/html/2612.04919v1#S4.T5)
+
+A mark in a picture can tell the robot where to look. RoboPoint predicts image locations, MOKA uses marked images to guide action, and ReKep turns keypoint relationships into constraints <Cite id="robopoint-2024" /> <Cite id="moka-2024" /> <Cite id="rekep-2024" />. To evaluate the path out, include the object the robot is carrying in the collision model. RRT-Connect searches for a path and cuRobo checks candidate motions against obstacles. Both depend on what is represented in the scene <Cite id="rrt-connect-2000" /> <Cite id="curobo-2023" />. A grasp proposal from Contact-GraspNet or Dex-Net, or a grasp score on GraspNet-1Billion, answers where the fingers could close. The shelf experiment begins where that test ends <Cite id="contact-graspnet-2021" /> <Cite id="dexnet-2-2017" /> <Cite id="graspnet-1billion-2020" />.
+
+On a new shelf, record the initial grasp failures, extra views, retrieval time, objects touched and displacement for each attempt. If the camera loses sight of the fingers, visual servoing needs a usable image signal and touch can supply a separate observation of contact. Researchers have tested tactile input with occluded wrist views and on dexterous grasps in clutter <Cite id="hutchinson-hager-corke-1996" /> <Cite id="tactile-vs-wrist-camera-2026" /> <Cite id="touch-dexterous-grasping-2026" />. The December researchers linked a code repository. At the checked revision it contained a README promising the implementation. [Repository at review](https://github.com/HFTshoon/post-grasp-retrieval/tree/69788eef57469e75ab6049d650d48d3a1d731a96)

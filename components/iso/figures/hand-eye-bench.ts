@@ -3,12 +3,9 @@
  *
  * The object is the explanation: an arm with a camera on its wrist shows a
  * checkerboard on the bench to the camera from pose after pose. Each pose taken
- * drops a peg into the pose rack along the front edge; the rack's groove after
- * the third hole is the fewest poses that solve the camera's place, and its
- * sunken strip under holes 12 to 15 is where the gains level off. An iris of
- * blades round the camera's neck is the doubt about where the camera sits on the
- * wrist: wide open below three poses, then closing with every pose, quickly at
- * first and barely at all past a dozen.
+ * drops a peg into the rack. The iris stays open until the samples include two
+ * turns about non-parallel axes. Its two states represent whether the ideal
+ * hand-eye problem can be solved. They carry no estimate of precision.
  *
  * World units: x across the bench, y toward the viewer, z up. The arm is a turret
  * with a shoulder and an elbow that put the wrist on a ray from the board's centre;
@@ -21,7 +18,6 @@ import {
   fitProjection,
   insetPlan,
   iso,
-  lineOnTop,
   onTop,
   pathOf,
   planOutline,
@@ -43,6 +39,7 @@ export const WIDTH = 640;
 export const AZIMUTH = 42;
 
 export const MAX_POSES = 20;
+export type WristTurns = 'one-axis' | 'varied';
 
 export type LiveId = 'pegs' | 'arm';
 export type Part =
@@ -101,13 +98,13 @@ const cross = (a: Point3, b: Point3): Point3 => [a[1] * b[2] - a[2] * b[1], a[2]
 
 /**
  * Where pose i looks from: a direction out of the board's centre. Around the board the poses spread over
- * 130 degrees on the viewer's side, from the arm's side round to the front; their height steps between three tilts, so the camera turns
- * about different axes from pose to pose.
+ * 130 degrees on the viewer's side. A level sweep keeps its tilt fixed and
+ * rotates about the vertical axis. The varied sequence also changes tilt.
  */
-export function poseDirection(i: number): Point3 {
+export function poseDirection(i: number, turns: WristTurns = 'varied'): Point3 {
   const t = POSE_ORDER[i]!;
   const around = (-15 + t * 130) * RADIANS;
-  const tilt = [64, 78, 54][i % 3]! * RADIANS;
+  const tilt = (turns === 'one-axis' ? 64 : [64, 78, 54][i % 3]!) * RADIANS;
   return [Math.cos(tilt) * Math.cos(around), Math.cos(tilt) * Math.sin(around), Math.sin(tilt)];
 }
 
@@ -139,7 +136,14 @@ export function armFor(look: Point3): ArmPose {
 export const poseArm = (i: number) => armFor(poseDirection(i));
 
 /** Ease between two look directions along the great circle, so the camera keeps looking at the board. */
-export function lookBetween(from: Point3, to: Point3, s: number): Point3 {
+export function lookBetween(from: Point3, to: Point3, s: number, turns: WristTurns = 'varied'): Point3 {
+  if (turns === 'one-axis') {
+    // All azimuths in this bench lie on a single arc shorter than half a turn.
+    const start = Math.atan2(from[1], from[0]);
+    const angle = start + s * (Math.atan2(to[1], to[0]) - start);
+    const radius = Math.hypot(to[0], to[1]);
+    return [radius * Math.cos(angle), radius * Math.sin(angle), to[2]];
+  }
   const a = unit(from);
   const b = unit(to);
   const angle = Math.acos(Math.max(-1, Math.min(1, dot3(a, b))));
@@ -244,18 +248,9 @@ dots([[LABEL.x + 3, LABEL.y + LABEL.d / 2, 0.8], [LABEL.x + LABEL.w - 3, LABEL.y
   }
 }
 
-// The pose rack along the front: a rail with a hole per pose, a groove after the third hole (the fewest poses
-// that solve it) and a sunken strip under holes 12 to 15 (where the gains level off). The pegs are live.
+// The rack counts recorded poses in either sequence.
 {
   solid(slab(RACK, 0, RACK_H, 4, 0.6), 'mid', { inner: sideSeam(RACK, 1.6, P, 4) });
-  const [x12] = holeAt(11);
-  const [x15] = holeAt(14);
-  const strip: Plan = { x: x12 - HOLE.pitch / 2 + 0.4, y: RACK.y + 1.2, w: x15 - x12 + HOLE.pitch - 0.8, d: RACK.d - 2.4, r: 1 };
-  put({ kind: 'fill', d: planOutline(strip, RACK_H, P), paint: 1 });
-  line(planOutline(strip, RACK_H, P), 'lo');
-  const [x3] = holeAt(2);
-  const gx = x3 + HOLE.pitch / 2;
-  line(lineOnTop([gx, RACK.y], [gx, RACK.y + RACK.d], RACK_H, P), 'mid');
   const holes: string[] = [];
   for (let k = 0; k < MAX_POSES; k++) {
     const [hx, hy] = holeAt(k);
@@ -271,6 +266,11 @@ put({ kind: 'live', id: 'arm' });
 export const PARTS: readonly Part[] = parts;
 
 // ---------------------------------------------------------------- live pieces
+/** The sampled wrist positions, projected by the same camera as the arm. */
+export function wristSamples(count: number, turns: WristTurns): Flat[] {
+  return Array.from({ length: count }, (_, i) => at(add(TARGET, scale(poseDirection(i, turns), WRIST_RANGE))));
+}
+
 /** The pegs in the first `count` holes: a short pin each, the newest one in the darker ink. */
 export function pegsFor(count: number) {
   return Array.from({ length: Math.max(0, Math.min(count, MAX_POSES)) }, (_, k) => {

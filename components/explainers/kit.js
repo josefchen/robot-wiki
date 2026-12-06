@@ -148,8 +148,22 @@ export class Stage {
     const resizeObserver = new ResizeObserver(() => this.resize());
     resizeObserver.observe(el);
     this.visible = true;
-    const viewObserver = new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; if (!e.isIntersecting) this._touchOff(); });
+    const visibleReadings = new Set();
+    const viewObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target === el) {
+          this.visible = entry.isIntersecting;
+          if (!this.visible) this._touchOff();
+        } else if (entry.isIntersecting) {
+          visibleReadings.add(entry.target);
+        } else {
+          visibleReadings.delete(entry.target);
+        }
+      }
+    });
     viewObserver.observe(el);
+    const lesson = el.closest('[data-x="explainer"]');
+    lesson?.querySelectorAll('[data-controls], [data-readout]').forEach((reading) => viewObserver.observe(reading));
     this._teardown = () => {
       scheme.removeEventListener('change', recolor);
       themeObserver.disconnect(); resizeObserver.disconnect(); viewObserver.disconnect();
@@ -161,15 +175,21 @@ export class Stage {
     const loop = (now) => {
       this._raf = requestAnimationFrame(loop);
       const dt = Math.min(0.05, (now - this._last) / 1000); this._last = now;
-      if (!this.visible) return;
+      if (!this.visible && !visibleReadings.size) return;
       this.time += dt;
       for (const tw of [...this._tweens]) tw(dt);
       for (const f of [...this._frameFns]) f(dt, this.time);
-      if (this.paused) return;
+      if (this.paused || !this.visible) return;
       const orbiting = this.controls.update();
       // Render on demand: draw only when something the reader can see has changed.
       const overlays = this._overlaySig();
       if (this._dirty || orbiting || this._changed()) {
+        // A scroll can take the canvas off screen before the observer fires.
+        const bounds = el.getBoundingClientRect();
+        if (bounds.bottom <= 0 || bounds.top >= innerHeight || bounds.right <= 0 || bounds.left >= innerWidth) {
+          this._dirty = true;
+          return;
+        }
         this._dirty = false;
         this.renderer.render(this.scene, this.camera);
         this._placeLabels();
@@ -500,7 +520,7 @@ export class Stage {
     });
     c.addEventListener('pointermove', (e) => {
       toNdc(e);
-      if (active) {
+      if (active?.enabled) {
         const p = this.ray.ray.intersectPlane(active._plane, new THREE.Vector3());
         if (p) { p.add(active._offset); const q = active.constrain ? active.constrain(p) : p; active.onMove(q); }
         return;
@@ -510,13 +530,17 @@ export class Stage {
         c.style.cursor = over ? 'grab' : (this._hoverPick?.(this.ray) ? 'pointer' : 'default');
       }
     });
+    const release = () => {
+      if (active?.enabled) active.onEnd?.();
+      active = null; down = null; this.dragging = false; this.controls.enabled = true;
+    };
     const up = (e) => {
-      if (active) { active.onEnd?.(); active = null; this.dragging = false; this.controls.enabled = true; return; }
+      if (active) { release(); return; }
       if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 5) { toNdc(e); this._clickFns.forEach((f) => f(this.ray)); }
       down = null;
     };
     c.addEventListener('pointerup', up);
-    c.addEventListener('pointercancel', () => { active = null; this.dragging = false; this.controls.enabled = true; });
+    c.addEventListener('pointercancel', release);
   }
   // Make `object` draggable. `handle` is what the pointer must hit (defaults to object).
   // plane: 'horizontal' (move on the floor plane) or 'vertical' (move in the plane facing the camera).
@@ -538,6 +562,8 @@ export class Stage {
     const leader = document.createElement('div');
     leader.className = 'tag-leader';
     leader.setAttribute('aria-hidden', 'true');
+    // A scrolled-off stage can wait a frame before it projects a new anchor.
+    el.style.visibility = leader.style.visibility = 'hidden';
     this.el.append(leader, el);
     const dirty = () => { this._labelsDirty = true; return L; };
     const L = { el, leader, at, hidden: false,
@@ -594,6 +620,7 @@ export class Stage {
     live.forEach((L, i) => {
       const { box, leader } = placed[i];
       L.el.style.transform = `translate(${Math.round(box.x)}px, ${Math.round(box.y)}px)`;
+      L.el.style.visibility = '';
       L.leader.style.visibility = leader ? '' : 'hidden';
       if (!leader) return;
       const dx = leader.x2 - leader.x1, dy = leader.y2 - leader.y1;
@@ -729,15 +756,43 @@ export class TeachUI {
     if (label) { const l = document.createElement('span'); l.className = 'ctl-label'; l.textContent = label; g.append(l); }
     this.controlsEl.append(g); return g;
   }
-  // A plain slider with named ends.
-  slider({ label, min = 0, max = 1, step = 0.01, value = 0, left = '', right = '', onInput }) {
+  // A slider with named ends, or a live value and its unit.
+  slider({ label, min = 0, max = 1, step = 0.01, value = 0, left = '', right = '', unit, onInput }) {
     const g = this._group(label); g.classList.add('ctl-slider');
     const id = `s${Math.random().toString(36).slice(2, 8)}`;
     g.insertAdjacentHTML('beforeend', `<span class="end">${left}</span><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label || left + ' to ' + right}"><span class="end">${right}</span>`);
     const input = g.querySelector('input');
     this.brand.input(input);
-    input.addEventListener('input', () => onInput?.(parseFloat(input.value)));
-    return { el: g, input, set: (v) => { input.value = v; }, show: (v = true) => { g.hidden = !v; } };
+    const reading = g.lastElementChild;
+    if (unit) {
+      g.classList.add('ctl-position');
+      reading.setAttribute('aria-hidden', 'true');
+    }
+    const set = (v) => {
+      input.value = v;
+      if (!unit) return;
+      const text = input.value + (unit === '°' ? '' : ' ') + unit;
+      if (reading.textContent === text) return;
+      reading.textContent = text;
+      input.setAttribute('aria-valuetext', text);
+    };
+    set(value);
+    input.addEventListener('input', () => { set(input.value); onInput?.(input.valueAsNumber); });
+    return { el: g, input, set, show: (v = true) => { g.hidden = !v; } };
+  }
+  // Two coordinates for the same object the reader can drag in the stage.
+  positionSliders(axes, onMove, onCommit) {
+    const controls = axes.map(({ label, min, max, step = 1, unit }) => {
+      const control = this.slider({ label, min, max, step, value: min, unit });
+      control.input.addEventListener('input', () => onMove(...controls.map(({ input }) => input.valueAsNumber)));
+      if (onCommit) control.input.addEventListener('change', onCommit);
+      control.show(false);
+      return control;
+    });
+    return {
+      set: (...values) => controls.forEach((control, i) => control.set(values[i])),
+      show: (visible = true) => controls.forEach((control) => control.show(visible)),
+    };
   }
   // Segmented choice: options [{id, label}].
   choice({ label, options, value, onChange }) {
@@ -765,7 +820,7 @@ export class TeachUI {
   predict({ question, options, answer, explain }) {
     return new Promise((resolve) => {
       const el = this.predictEl; el.hidden = false;
-      el.innerHTML = `<span class="k">Guess first</span><p class="q">${question}</p><div class="opts"></div><p class="explain" hidden></p>`;
+      el.innerHTML = `<span class="k">Guess first</span><p class="q">${question}</p><div class="opts"></div><p class="explain" tabindex="-1" hidden></p>`;
       const opts = el.querySelector('.opts'), ex = el.querySelector('.explain');
       // Words rather than tick and cross marks, which first-time readers do not always read as right and wrong.
       // A no-break space: the button is a flex box, which drops an ordinary space at the start of the span.
@@ -778,6 +833,9 @@ export class TeachUI {
         });
         ex.hidden = false;
         ex.textContent = (id === answer ? 'Right. ' : id ? 'Not quite. ' : '') + explain;
+        // Answer buttons close for this step. Read the outcome from the
+        // keyboard's current position. Skipping via Next keeps its focus.
+        if (id !== null) ex.focus();
         this._pending = null; resolve(id);
       };
       for (const o of options) {

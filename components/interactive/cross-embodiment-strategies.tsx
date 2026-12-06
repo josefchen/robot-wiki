@@ -223,8 +223,8 @@ const OVERVIEW = {
   width: CHART_VIEW_WIDTH,
   left: 4,
   labelW: 88,
-  headY: 12,
-  rowTop: 46,
+  headY: 18,
+  rowTop: 52,
   rowH: 34,
   barH: 8,
   colPad: 5,
@@ -262,9 +262,18 @@ function MiniBar({
     if (last && last.state === slot.state) last.to = slot.index + 1;
     else runs.push({ state: slot.state, from: slot.index, to: slot.index + 1 });
   }
-  const empty = runs.every((run) => run.state === 'blocked');
+  const cellId = `${strategy}:${embodimentId}`;
+  if (runs.every(run => run.state === 'blocked')) {
+    return (
+      <g data-overview-cell={cellId} data-filled="false">
+        <text x={f(x + width / 2)} y={f(y + OVERVIEW.barH / 2 + 4)} textAnchor="middle" fill={CHART_STRUCTURE.label}>
+          No input
+        </text>
+      </g>
+    );
+  }
   return (
-    <g data-overview-cell={`${strategy}:${embodimentId}`} data-filled={empty ? 'false' : 'true'}>
+    <g data-overview-cell={cellId} data-filled="true">
       <rect
         x={x}
         y={y}
@@ -294,17 +303,6 @@ function MiniBar({
           />
         ),
       )}
-      {empty ? (
-        <text
-          x={f(x + width / 2)}
-          y={f(y + OVERVIEW.barH / 2 + 4)}
-          textAnchor="middle"
-          fontSize={CHART_TYPE.tickPx}
-          fill={CHART_STRUCTURE.labelSecondary}
-        >
-          no way in
-        </text>
-      ) : null}
     </g>
   );
 }

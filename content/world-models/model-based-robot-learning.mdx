@@ -6,8 +6,10 @@ slug: model-based-robot-learning
 order: 6
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-06"
 citations:
+  - shiftwm-bench-2026
+  - leworldmodel-2026
   - dreamer-2019
   - dreamerv3-2023
   - daydreamer-2022
@@ -50,6 +52,8 @@ citations:
   - soft-robot-assm-rl-2026
   - optta-2026
   - one-step-fidelity-2026
+  - wm-action-consequences-2026
+  - whatif-2026
   - supermimic-2026
   - physcanvas-2026
   - gr00t-2-2026
@@ -71,27 +75,44 @@ The loop predicts what candidate actions would do, scores the outcomes, acts, ob
 <ModelBasedLoop className="my-6" />
 
 <SelfCheck
-  prompt="A learned dynamics model produces sharp videos but predicts nearly the same future for three different gripper actions. What is the diagnosis?"
+  prompt="A model predicts that a block stays put for three different gripper commands. What would tell you whether it missed the effect of a command?"
   options={[
     {
       value: 'useful-model',
-      label: 'The model is useful for planning because its videos look photorealistic',
-      why: 'Sharp video cannot rank actions if the rollout ignores them. The model may be a good generator and a poor control model.'
+      label: 'Check how sharp the block looks in each video',
+      why: 'A sharp image can show the block in the wrong place. It gives you no reference for where each command should have moved it.'
     },
     {
-      value: 'action-collapse',
-      label: 'The model has action-conditioning collapse and cannot support planning',
-      why: 'Planning needs different actions to produce different predicted consequences. Without that, every candidate gets the same evidence.'
+      value: 'compare-outcomes',
+      label: 'Repeat each command from matched starts and measure where the block goes',
+      why: 'If all three motions miss the block, keeping it still is accurate. If one reliably moves it, the model missed an effect that matters for this choice.',
+      anchorHref: '#when-should-two-predictions-differ',
+      anchorLabel: 'Worked example'
     },
     {
-      value: 'longer-rollout',
-      label: 'The planner needs a longer prediction horizon',
-      why: 'A longer rollout repeats the same missing action dependence.'
+      value: 'require-motion',
+      label: 'Count any two different commands with the same prediction as a failure',
+      why: 'The gripper can open or close in empty space while the block stays put in both trials. Distinct commands can have the same effect on the object.'
     }
   ]}
-  answer="action-collapse"
-  takeaway="A control model must change its prediction when the action changes."
+  answer="compare-outcomes"
+  takeaway="Judge the predicted change against the change you can measure for the same commands, starting conditions and time horizon."
 />
+
+## When should two predictions differ?
+
+Suppose the goal is to move a block sideways. Mark its starting position as zero and measure its displacement one second after each command. In this worked example positive means right. The numbers are invented to show how to read the test.
+
+| Gripper starts | Left command | Right command |
+| --- | --- | --- |
+| Out of reach | 0 cm | 0 cm |
+| In contact | −2 cm | +2 cm |
+
+A model that predicts zero twice passes the first row and fails the second. A model that swaps left and right also fails the second. Its two predictions are 4 cm apart, but it would send the planner the wrong way.
+
+On hardware, reset the scene and repeat each command to see how much the outcome varies between trials. A single trial cannot show what the unchosen command would have done on that exact attempt. The November WhatIf paper proposes cloning a simulator state and its random seed before trying each command <Cite id="whatif-2026" />.
+
+Gaggar and colleagues ran a related test in simulated pushing and peg insertion. Models with similar errors on ordinary trajectories differed in how well they predicted the response to a changed action <Cite id="wm-action-consequences-2026" />.
 
 <span id="the-model-based-decomposition" />
 ## Model-based means predicting the effect of an action
@@ -100,12 +121,14 @@ A 2026 survey defines a world model as "an action-conditioned predictive system"
 
 A <Term id="world-model">world model</Term> need not predict pixels. NTT's November 2026 model adds a physics module to a video generator, and screening actions with it raised a small robot's shelf-loading success from 73.1% to 92.3% <Cite id="ntt-physics-wm-2026" />.
 
-Also: value-equivalent models <Cite id="value-equivalence-2020" />, PILCO's probabilistic dynamics <Cite id="pilco-2015" />.
+A value-equivalent model can preserve the value of competing actions even if its predicted observations differ <Cite id="value-equivalence-2020" />. PILCO learns a probability distribution over the next state and carries that uncertainty through policy evaluation <Cite id="pilco-2015" />.
 
 <span id="two-ways-to-use-imagined-experience" />
 ## A model can plan each step or train a policy in imagination
 
 A planner rolls sampled action sequences through the model, executes the best first action and replans. New goals need no retraining, at the price of many predictions per real step ([reward design and MPC](/rl-sim2real/reward-design-mpc/)). A policy can instead practice in imagination or learn from gradients through the model.
+
+<RowComparison>
 
 | Route | Example | Result |
 | --- | --- | --- |
@@ -118,12 +141,14 @@ A planner rolls sampled action sequences through the model, executes the best fi
 | Differentiate | Stochastic Value Gradients, 2015 | Real observations limit compounding error <Cite id="stochastic-value-gradients-2015" /> |
 | Differentiate | SuperMimic (Oct 2026) | In 3 GPU-hours beat a tracker trained 7 days on 128 GPUs <Cite id="supermimic-2026" /> |
 
+</RowComparison>
+
 <span id="uncertainty-aware-models" />
 ## Uncertainty estimates keep policies from exploiting model errors
 
 A policy trained inside a model "tends to exploit regions where insufficient data is available"; ME-TRPO counters this with an ensemble of models <Cite id="me-trpo-2018" />. PETS, a probabilistic ensemble, matched model-free final performance on a simulated half-cheetah with 8 and 125 times fewer samples than SAC and PPO <Cite id="pets-2018" />.
 
-Also: short branched rollouts in MBPO <Cite id="mbpo-2019" />; for [offline RL](/rl-sim2real/offline-rl/), MOPO's uncertainty penalty <Cite id="mopo-2020" /> and MOReL's pessimistic model <Cite id="morel-2020" />.
+MBPO starts short imagined rollouts from recorded states to limit how far predictions drift <Cite id="mbpo-2019" />. In [offline RL](/rl-sim2real/offline-rl/), MOPO subtracts a penalty from uncertain rewards. MOReL sends unfamiliar state-action pairs to a low-value absorbing state <Cite id="mopo-2020" /> <Cite id="morel-2020" />.
 
 <span id="why-physical-robots-make-the-model-harder" />
 ## Robots see only part of the state
@@ -132,17 +157,34 @@ Cameras miss forces, friction and compliance; adding depth to color images impro
 
 Test-time adaptation recovers hidden factors. One frozen October 2026 video world model infers a 32-number description of friction or mass from one or two interactions. Over four real-robot tasks, its chosen actions succeeded 70.80% of the time against 26.47% without it <Cite id="t2z-2026" />.
 
-Also: OpTTA, 13.5 points more planning success under distribution shift <Cite id="optta-2026" />.
+OpTTA also reported a 13.5-point gain in planning success under changed test conditions <Cite id="optta-2026" />. A four-task experiment shows why a reader should ask which tasks improved.
+
+### What happens when friction changes mid-push?
+
+ShiftWM-Bench kept the LeWorldModel predictor frozen and changed the simulator during each episode. A stable cube grasp rotated the mapping from commands to motion. Sustained contact with a T-shaped block changed friction. The researchers tested 300 scenarios per task and repeated each with three planner seeds <Cite id="shiftwm-bench-2026" />.
+
+| Simulated task | Original planner | New search and recovery |
+| --- | --- | --- |
+| Reach a target | 53.2% | 53.8% |
+| Push a T-shaped block | 80.9% | 69.6% |
+| Grasp and move a cube | 2.3% | 76.1% |
+| Cross between rooms | 54.3% | 91.2% |
+
+The mean rose from **47.7% to 72.7%**, but the pushing task lost 11.3 points. On the cube task the original planner reached the stable grasp in just 7.0% of episodes. The new planner reached it in 84.6%. Part of the gain came before the hidden change even happened. [Task outcomes in table 2](https://arxiv.org/html/2612.01237v1#S5.T2) · [Open predictor and task checkpoints](/data-hardware/open-source-robotics/#repeat-a-benchmark) <Cite id="leworldmodel-2026" />
 
 ## Real robots learn useful models in minutes to hours
 
+<ColumnComparison label="Compare robot training studies by" initial="Real data">
+
 | Robot | Method | Real data | Result |
 | --- | --- | --- | --- |
-| Hand with 24 <Term id="degrees-of-freedom">degrees of freedom</Term> | PDDM | 4 h | Contact-rich manipulation <Cite id="pddm-2019" /> |
-| Quadruped | DayDreamer | 1 h | Stood up and walked <Cite id="daydreamer-2022" /> |
-| Unitree Go1 | SSRL: learned forces on known equations of motion | A few minutes | Walking gaits <Cite id="ssrl-2024" /> |
-| 11.5-ton excavator | Dynamics ensemble and sampling-based MPC | 20 min | Tracked as well as controllers trained on 100 to 150 min; sub-centimeter mean error at speed after 40 min <Cite id="excavator-mbrl-2026" /> |
-| Soft robot | Policy trained on a 6-dimensional model fit to logs | 3 h of training | Replaced an estimated 3 years on hardware <Cite id="soft-robot-assm-rl-2026" /> |
+| Hand with 24 <Term id="degrees-of-freedom">degrees of freedom</Term> <Cite id="pddm-2019" /> | PDDM | 4 h | Contact-rich manipulation |
+| Quadruped <Cite id="daydreamer-2022" /> | DayDreamer | 1 h | Stood up and walked |
+| Unitree Go1 <Cite id="ssrl-2024" /> | SSRL: learned forces on known equations of motion | A few minutes | Walking gaits |
+| 11.5-ton excavator <Cite id="excavator-mbrl-2026" /> | Dynamics ensemble and sampling-based MPC | 20 min | Tracked as well as controllers trained on 100 to 150 min; sub-centimeter mean error at speed after 40 min |
+| Soft robot <Cite id="soft-robot-assm-rl-2026" /> | Policy trained on a 6-dimensional model fit to logs | 3 h of training | Replaced an estimated 3 years on hardware |
+
+</ColumnComparison>
 
 In simulation, one TD-MPC2 model trained on up to 90 insertion tasks reached 56% zero-shot success on unseen objects, against 7% model-free <Cite id="insertion-world-models-2026" />.
 

@@ -8,6 +8,7 @@ import {
   PresetGroup,
   SliderRow,
 } from '@/components/ui/instrument';
+import { FigureControls } from '@/components/motion/figure-controls';
 import { AnatomyStage } from '@/components/iso/anatomy-stage';
 import { Dots, IsoFigure, Line, Solid } from '@/components/iso/react/draw';
 import { asksForStillness } from '@/components/iso/react/live';
@@ -129,12 +130,12 @@ export function ImpedancePress({ className }: { className?: string }) {
   useEffect(() => {
     if (running) return;
     if (shownRef.current === target) return;
-    const calm = typeof window.matchMedia === 'function' && asksForStillness();
     let frame = 0;
     let last = performance.now();
     const tick = (now: number) => {
       const dt = Math.min((now - last) / 1000, 1 / 30);
       last = now;
+      const calm = typeof window.matchMedia === 'function' && asksForStillness();
       let value = calm ? target : shownRef.current + (target - shownRef.current) * (1 - Math.exp(-dt / FOLLOW_SECONDS));
       if (Math.abs(target - value) < 0.004) value = target;
       show(value);
@@ -150,7 +151,8 @@ export function ImpedancePress({ className }: { className?: string }) {
     let frame = 0;
     const start = performance.now();
     const tick = (now: number) => {
-      const share = Math.min(1, (now - start) / (RUN_SECONDS * 1000));
+      const calm = typeof window.matchMedia === 'function' && asksForStillness();
+      const share = calm ? 1 : Math.min(1, (now - start) / (RUN_SECONDS * 1000));
       show(TARGET_MIN + (TARGET_MAX - TARGET_MIN) * smooth(share));
       if (share < 1) frame = requestAnimationFrame(tick);
       else {
@@ -194,7 +196,7 @@ export function ImpedancePress({ className }: { className?: string }) {
                   <span className="inline" data-testid="press-general-rule">once the surface stops the tool, push equals stiffness times target gap.</span>
                 </span>
               </p>{' '}
-            <div data-figure-controls="" data-testid="press-native-controls" className="grid min-w-0 gap-1">
+            <FigureControls data-testid="press-native-controls" className="grid min-w-0 gap-1">
             <p className="text-[16px] font-normal leading-normal" data-testid="press-chosen-settings">
                 Action:{' '}
                     <span className="inline border-b border-current" data-testid="press-action-message">
@@ -263,7 +265,7 @@ export function ImpedancePress({ className }: { className?: string }) {
           >
             {running ? 'Stop the press' : 'Run the press'}
           </button>
-            </div>{' '}
+            </FigureControls>{' '}
               <div
                 role="group"
                 aria-labelledby={`${sliderId}-controller`}
@@ -445,7 +447,8 @@ export function ImpedancePress({ className }: { className?: string }) {
                 width={WIDTH}
                 height={HEIGHT}
                 describedBy={drawingId}
-                label={`A spring press. A crosshead carries the target down a column, read on its ruler; the tool hangs from the crosshead's arm on a lit spring over the pan of a scale with a dial. ${
+                label="Spring press showing target position, stiffness and contact force"
+                description={`A spring press. A crosshead carries the target down a column, read on its ruler; the tool hangs from the crosshead's arm on a lit spring over the pan of a scale with a dial. ${
                   now > 0
                     ? `The target is past the pan, so the tool rests on it and the ${springOf(spring).label.toLowerCase()} spring is squeezed by the gap; the dial reads its push.`
                     : now < 0

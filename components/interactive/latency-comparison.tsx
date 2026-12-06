@@ -1,18 +1,10 @@
 'use client';
 
+import { FigureReplayButton } from '@/components/motion/figure-replay-button';
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ChartDescription } from '@/components/ui/chart-description';
-import {
-  ControlField,
-  ControlLabel,
-  INSTRUMENT_SECONDARY_CONTROL_CLASS,
-  INSTRUMENT_SLIDER_CLASS,
-  InstrumentFigure,
-  InstrumentReset,
-  PlotStage,
-  PresetGroup,
-  SliderEnds,
-} from '@/components/ui/instrument';
+import { ControlField, ControlLabel, INSTRUMENT_SLIDER_CLASS, InstrumentFigure, SliderEnds } from '@/components/ui/instrument';
+import { useHydrated } from '@/components/ui/use-hydrated';
 import { AnatomyStage } from '@/components/iso/anatomy-stage';
 import { LiveReadoutText } from '@/components/iso/readout-text';
 import { Dots, IsoFigure, Line } from '@/components/iso/react/draw';
@@ -38,88 +30,10 @@ import {
   runOf,
   type Part,
 } from '@/components/iso/figures/averaging-plotter';
-import {
-  CHART_STROKE,
-  CHART_VIEW_WIDTH,
-  ChartAxes,
-  DirectLabel,
-  LineTrace,
-  PointMarker,
-  type ChartPoint,
-  type PlotRect,
-} from '@/components/motion/chart';
-import {
-  HANDOFF_TICK,
-  MAX_DELAY_MS,
-  MIN_DELAY_MS,
-  MODE_VALUE,
-  TRACE_TICKS,
-  ensembleCommitWeight,
-  isValidModeAction,
-  rtcHandoffTrace,
-  rtcThroughput,
-  teActionAtHandoff,
-  teHandoffTrace,
-  teStatus,
-  teThroughput,
-  type ExecutionStatus,
-} from '@/lib/latency-chunking';
+import { DEFAULT_LEFT_PERCENT, HANDOFF_TICK, describeMix, mixedPosition, pathOutcome } from '@/lib/latency-chunking';
 
-/**
- * LatencyComparison: why averaging overlapping plans breaks when new plans
- * arrive late, and Real-Time Chunking does not.
- *
- * The stage is an averaging plotter (components/iso/figures/averaging-
- * plotter.ts): two grooves either side of a post are the two good plans,
- * go left and go right. A gantry runs along them, its followers ride one
- * groove each, and the pen sits on the beam between them at the weight
- * temporal ensembling gives the plan under way. When the late plan
- * arrives the pen slides to that weight; past about 96 ms it sits inside
- * the post's width and the stylus runs into the post. The still pose is
- * the end of the run; "Run the plotter" plays it from the start. The main
- * view offers the three delays the π0.5 experiment tested; the free delay
- * slider and Reset sit in "Adjust more"; the model, the experiment it
- * follows, the toy score against delay and both sampled tables sit in
- * "How this was made". The drawing is a qualitative model of the
- * published results (arXiv:2506.07339), labeled as such.
- */
-type LatencyComparisonProps = {
-  /** Initial injected delay in ms. Default 200, the larger tested setting. */
-  defaultDelayMs?: number;
-  className?: string;
-};
-
-type DelayPreset = 'none' | 'tenth' | 'fifth';
-const DELAY_PRESETS: ReadonlyArray<{ id: DelayPreset; ms: number; label: string }> = [
-  { id: 'none', ms: 0, label: 'None' },
-  { id: 'tenth', ms: 100, label: '+0.1 second' },
-  { id: 'fifth', ms: 200, label: '+0.2 second' },
-];
-
-const STATUS_WORDS: Record<ExecutionStatus, string> = {
-  nominal: 'works',
-  degraded: 'wobbles',
-  failed: 'fails',
-};
-
-function formatMs(value: number): string {
-  return `${Math.round(value)} ms`;
-}
-
-/** "no added delay", "+0.2 second of delay": the delay in plain words. */
-function delayWords(ms: number): string {
-  if (ms <= 0) return 'no added delay';
-  return `+${Number((ms / 1000).toFixed(3))} second of delay`;
-}
-
-/** Round to 2 decimals so SSR HTML and client hydration serialize identically. */
-const f = (v: number) => Number(v.toFixed(2));
-
-const WIDTH = CHART_VIEW_WIDTH;
-
-/** The plotter runs at this many control ticks a second, so the eye can follow the hand-off. */
+/** The replay slows the pen so the reader can follow its path. */
 export const TICKS_PER_SECOND = 7;
-/** How long the finished run holds before the figure settles back to rest. */
 const HOLD_S = 0.5;
 
 /** A geometry module's part list, with its slots filled by the live component. */
@@ -129,85 +43,13 @@ function partsOf(parts: readonly Part[], slot: (name: string) => ReactNode): Rea
 
 const still = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && asksForStillness();
 
-/* The toy score chart in "How this was made". */
-const SCORE_H = 150;
-const SCORE_PLOT: PlotRect = { left: 44, right: WIDTH - 14, top: 24, bottom: 106 };
-const SCORE_HEADROOM = 10;
-const DELAY_TICKS = [0, 50, 100, 150, 200, MAX_DELAY_MS];
-const delayX = (d: number) =>
-  f(SCORE_PLOT.left + ((d - MIN_DELAY_MS) / (MAX_DELAY_MS - MIN_DELAY_MS)) * (SCORE_PLOT.right - SCORE_PLOT.left));
-const scoreY = (p: number) =>
-  f(SCORE_PLOT.bottom - p * (SCORE_PLOT.bottom - SCORE_PLOT.top - SCORE_HEADROOM));
-
-/** The toy score of both strategies against added delay, for "How this was made". */
-function ScoreChart({ delayMs }: { delayMs: number }) {
-  const line = (score: (d: number) => number) => {
-    const points: ChartPoint[] = [];
-    for (let d = MIN_DELAY_MS; d <= MAX_DELAY_MS; d += 4) points.push([delayX(d), scoreY(score(d))]);
-    return points;
-  };
-  const playX = delayX(delayMs);
-  return (
-    <>
-      <ChartAxes
-        plot={SCORE_PLOT}
-        x={delayX}
-        y={scoreY}
-        xTicks={DELAY_TICKS}
-        yTicks={[0, 1]}
-        formatY={(v) => `${Math.round(v * 100)}%`}
-        xLabel="added delay (ms)"
-        yLabel="toy score"
-        grid={false}
-      />
-      <g data-selection="">
-        <LineTrace
-          role="highlight"
-          points={[
-            [playX, SCORE_PLOT.top],
-            [playX, SCORE_PLOT.bottom],
-          ]}
-        />
-      </g>
-      <g data-series="lc-score-rtc">
-        <LineTrace role="value" points={line(rtcThroughput)} />
-        <PointMarker x={playX} y={scoreY(rtcThroughput(delayMs))} role="value" />
-        <DirectLabel x={SCORE_PLOT.right} y={f(SCORE_PLOT.top - CHART_STROKE.tickLength)} role="value" anchor="end" seriesFor="lc-score-rtc">
-          real-time chunking
-        </DirectLabel>
-      </g>
-      <g data-series="lc-score">
-        <LineTrace role="state" points={line(teThroughput)} />
-        <PointMarker x={playX} y={scoreY(teThroughput(delayMs))} role="state" />
-        <DirectLabel x={delayX(124)} y={f(SCORE_PLOT.bottom - 8)} role="state" seriesFor="lc-score">
-          averaging plans
-        </DirectLabel>
-      </g>
-    </>
-  );
-}
-
-export function LatencyComparison({
-  defaultDelayMs = 200,
-  className,
-}: LatencyComparisonProps) {
-  // useId-derived ids: a second mount on the same page must not duplicate
-  // the input id and cross-bind its label.
-  const uid = useId();
-  const delayId = `${uid}-lc-delay`;
-  const [delayMs, setDelayMs] = useState(defaultDelayMs);
-
-  const te = teThroughput(delayMs);
-  const rtc = rtcThroughput(delayMs);
-  const status = teStatus(delayMs);
-  const offMode = !isValidModeAction(teActionAtHandoff(delayMs));
-  const preset = DELAY_PRESETS.find((p) => p.ms === delayMs)?.id ?? null;
-
-  // The plotter's run comes from the same hand-off trace the table samples:
-  // the pen's place on the beam is the executed action, and an off-plan
-  // move stops where the stylus meets the post.
-  const run = useMemo(() => runOf(delayMs), [delayMs]);
-  const weight = ensembleCommitWeight(delayMs);
+export function LatencyComparison({ className }: { className?: string }) {
+  const sliderId = useId();
+  const descriptionId = `${sliderId}-description`;
+  const interactive = useHydrated();
+  const [leftPercent, setLeftPercent] = useState(DEFAULT_LEFT_PERCENT);
+  const position = mixedPosition(leftPercent);
+  const run = useMemo(() => runOf(leftPercent), [leftPercent]);
   const [running, setRunning] = useState(false);
   const restTick = run.endTick;
   const rest = poseAt(run, restTick);
@@ -248,8 +90,8 @@ export function LatencyComparison({
               ? 'stopped at the post · '
               : 'past the post · '
             : step < HANDOFF_TICK
-              ? `tick ${step} · plan under way · `
-              : `tick ${step} · late plan averaged in · `;
+              ? `tick ${step} · following left path · `
+              : `tick ${step} · paths mixed · `;
       }
     };
     const loop = (now: number) => {
@@ -283,75 +125,16 @@ export function LatencyComparison({
     setRunning(true);
   };
 
-  function chooseDelay(ms: number) {
+  function chooseWeight(percent: number) {
     setRunning(false);
-    setDelayMs(ms);
+    setLeftPercent(percent);
   }
 
-  // Sampled from teThroughput/rtcThroughput, the two functions the
-  // score curves are drawn from.
-  const throughputRows = useMemo(
-    () =>
-      [...new Set([0, 60, 100, 140, 200, MAX_DELAY_MS, delayMs])]
-        .sort((a, b) => a - b)
-        .map((d) => ({
-          label: `${d}`,
-          values: [
-            `${Math.round(teThroughput(d) * 100)}%`,
-            `${Math.round(rtcThroughput(d) * 100)}%`,
-            teStatus(d),
-            d === delayMs ? 'playhead' : 'off',
-          ],
-        })),
-    [delayMs],
-  );
-
-  // Sampled from the same two trace functions, so a row and a drawn
-  // vertex are the same number.
-  const { traceRows, teEndAction } = useMemo(() => {
-    const tePoints = teHandoffTrace(delayMs);
-    const rtcPoints = rtcHandoffTrace(delayMs);
-    return {
-      teEndAction: tePoints.at(-1)?.action ?? 0,
-      traceRows: [0, 4, HANDOFF_TICK, 12, 18, TRACE_TICKS - 1].map((tick) => {
-        const teAction = tePoints.find((p) => p.tick === tick)?.action ?? 0;
-        const rtcAction = rtcPoints.find((p) => p.tick === tick)?.action ?? 0;
-        return {
-          label: `${tick}`,
-          values: [
-            teAction.toFixed(2),
-            rtcAction.toFixed(2),
-            isValidModeAction(teAction) ? 'on a mode' : 'off-mode',
-          ],
-        };
-      }),
-    };
-  }, [delayMs]);
-
-  // Naming the TE status keeps descriptions at delays in different regimes
-  // distinct after digit normalisation, which the site-wide uniqueness
-  // sweep compares.
-  const throughputDescription =
-    `Deterministic toy, not measured throughput: at ${formatMs(delayMs)} of added delay, ` +
-    `the normalized toy scores are ${Math.round(te * 100)}% for temporal ensembling, ` +
-    `marked ${status}, and ${Math.round(rtc * 100)}% for RTC. ` +
-    `The experiment's temporal-ensembling variants triggered protective stops at its +100 and +200 ms settings; ` +
-    `where this toy collapses between them is an assumption, not a universal latency threshold. ` +
-    `The curve between settings and its continuation beyond +200 ms are illustrative assumptions.`;
-
-  const traceDescription = `Across the ${TRACE_TICKS}-tick hand-off at ${formatMs(
-    delayMs,
-  )} of delay the real-time chunking action stays on the committed go-left mode at ${MODE_VALUE.toFixed(
-    2,
-  )} while the ensembled action ${
-    offMode
-      ? `leaves both valid modes, ends at ${teEndAction.toFixed(2)} and runs into the post`
-      : `holds within tolerance, ends at ${teEndAction.toFixed(2)} and passes the post`
-  }; the post between the two plan grooves is drawn for illustration, and the grooves are the modeled modes rather than measured actions.`;
-
-  const plotterLabel = `Averaging plotter with ${delayWords(delayMs)}: two grooves either side of a post are the two good plans, go left and go right. The pen rides a beam between them at the weight averaging keeps on the plan under way, ${weight.toFixed(2)}, so ${
-    offMode ? 'its ink heads into the post and the gantry stops there' : 'its ink stays clear of the post'
-  }; real-time chunking keeps to the go-left plan.`;
+  const comparison = [...new Set([0, 15, 50, 85, 100, leftPercent])].sort((a, b) => a - b);
+  const rows = comparison.map(percent => {
+    const value = mixedPosition(percent);
+    return { label: `${percent}%`, values: [value.toFixed(2), pathOutcome(value)] };
+  });
 
   const slotOf = (name: string): ReactNode => {
     if (name === 'ink') {
@@ -362,131 +145,39 @@ export function LatencyComparison({
         </g>
       );
     }
-    if (name === 'pointer') return <Line key="pointer" d={knobPointer(delayMs)} tone="hi" free="end" />;
+    if (name === 'pointer') return <Line key="pointer" d={knobPointer(leftPercent)} tone="hi" free="end" />;
     return null;
   };
-
-  function reset() {
-    chooseDelay(defaultDelayMs);
-  }
 
   return (
     <InstrumentFigure
       figureId="latency-comparison"
       className={className}
-      kicker="Ensembling vs real-time chunking"
-      heading="Averaging two good plans can produce one bad move"
-      controls={
-        <>
-          <PresetGroup<DelayPreset>
-            label="Thinking delay"
-            presets={DELAY_PRESETS.map(({ id, label }) => ({ id, label }))}
-            value={preset}
-            onChange={(id) => chooseDelay(DELAY_PRESETS.find((p) => p.id === id)?.ms ?? defaultDelayMs)}
-            testId="delay-preset"
-          />
-          <button
-            type="button"
-            data-brand-control-id="control:secondary-action"
-            onClick={toggleRun}
-            data-testid="lc-run"
-            className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
-          >
-            {running ? 'Stop' : 'Play'}
-          </button>
-        </>
-      }
-      adjust={
-        <>
-          <ControlField>
-            <ControlLabel htmlFor={delayId} value={delayWords(delayMs)}>
-              Thinking delay, any value
-            </ControlLabel>
-            <input
-              id={delayId}
-              type="range"
-              data-brand-control-id="control:input"
-              min={MIN_DELAY_MS}
-              max={MAX_DELAY_MS}
-              step={5}
-              value={delayMs}
-              onChange={(e) => chooseDelay(Number(e.target.value))}
-              aria-label={`Thinking delay, any value: injected inference delay, currently ${formatMs(delayMs)}`}
-              className={INSTRUMENT_SLIDER_CLASS}
-            />
-            <SliderEnds low="no delay" high={`+${MAX_DELAY_MS / 1000} second`} />
-          </ControlField>
-          <InstrumentReset onClick={reset} />
-        </>
-      }
-      caption="Averaging a late plan with the old one can hit the obstacle; keeping committed moves avoids it."
-      method={
-        <>
-          <p>
-            A qualitative model of a two-route hand-off at the experiment&apos;s +0, +100 and +200 ms delays.
-            There, temporal ensembling triggered protective stops and RTC held throughput; the toy&apos;s
-            scores between those settings are assumptions.
-          </p>
-          <div data-inset-plot><PlotStage
-            viewBox={`0 0 ${WIDTH} ${SCORE_H}`}
-            aria-label={`Toy normalized throughput scores against added inference delay, not measured task throughput. Temporal ensembling falls to zero while RTC is fixed at 100 percent by assumption. Current delay ${formatMs(delayMs)}.`}
-            aria-describedby={`${delayId}-throughput-description`}
-          >
-            <ScoreChart delayMs={delayMs} />
-          </PlotStage></div>
-          <ChartDescription
-            id={`${delayId}-throughput-description`}
-            form="table"
-            summary="Sampled toy throughput scores by added delay"
-            rowHeader="delay (ms)"
-            columns={[
-              { header: 'ensembling', numeric: true },
-              { header: 'chunking', numeric: true },
-              { header: 'ensembling status', numeric: false },
-              { header: 'playhead', numeric: false },
-            ]}
-            rows={throughputRows}
-            description={throughputDescription}
-          />
-          <ChartDescription
-            id={`${delayId}-trace-description`}
-            form="table"
-            summary="Sampled executed action across the hand-off"
-            rowHeader="tick"
-            columns={[
-              { header: 'ensembling', numeric: true },
-              { header: 'chunking', numeric: true },
-              { header: 'ensembling validity', numeric: false },
-            ]}
-            rows={traceRows}
-            description={traceDescription}
-          />
-        </>
-      }
+      kicker="Averaging two paths"
+      heading="Can two clear paths average into an obstacle?"
+      controls={interactive && <>
+        <ControlField>
+          <ControlLabel htmlFor={sliderId} value={`${leftPercent}%`}>Weight on the left path</ControlLabel>
+          <input id={sliderId} type="range" min={0} max={100} step={1} value={leftPercent}
+            data-brand-control-id="control:input" className={INSTRUMENT_SLIDER_CLASS}
+            aria-valuetext={`${leftPercent}% left, ${100 - leftPercent}% right`}
+            onChange={event => chooseWeight(Number(event.target.value))} />
+          <SliderEnds low="All right" high="All left" />
+        </ControlField>
+        <FigureReplayButton type="button" data-brand-control-id="control:secondary-action" onClick={toggleRun}
+          data-testid="lc-run" playing={running} stillText="Try 85% left, then move one step towards the middle.">
+          {running ? 'Stop' : 'Trace the path'}
+        </FigureReplayButton>
+      </>}
       stage={
-        <AnatomyStage
-          viewWidth={PLOTTER_WIDTH}
-          hint={running ? 'Blue line: the executed move, at seven ticks a second.' : offMode ? 'Blue line: the executed move. Red mark: averaging hits the obstacle.' : 'Blue line: the executed move. Two grooves: two safe plans.'}
-          readout={
-            <>
-              <LiveReadoutText ref={phaseRef} data-lc-phase="" />
-              Work rate: averaging <span data-testid="te-throughput-readout">{Math.round(te * 100)}%</span> (
-              <span data-testid="te-status-readout">{STATUS_WORDS[status]}</span>) · keep committed moves{' '}
-              <span data-testid="rtc-throughput-readout">{Math.round(rtc * 100)}%</span>
-            </>
-          }
-          status="Illustrative scores, not measured"
-          data-testid="lc-stage-frame"
-        >
-          <p className="mb-4 font-sans text-[14px] leading-normal text-text" data-testid="lc-combination">
-            {delayMs > 0 ? (
-              <><strong>Averaging the old and late plans makes a move neither chose.</strong>{' '}
-                {offMode ? 'It hits the obstacle.' : 'At this delay, it still clears the obstacle.'}</>
-            ) : (
-              <>With no delay, the robot stays on the old plan. Add delay to see averaging fail.</>
-            )}
+        <AnatomyStage viewWidth={PLOTTER_WIDTH}
+          hint="The nearer groove is the left plan and the far groove is the right plan. Blue ink traces the mixture."
+          readout={<LiveReadoutText ref={phaseRef} data-lc-phase="" />}
+          data-testid="lc-stage-frame">
+          <p className="mb-3 font-sans text-base leading-normal text-text" data-figure-readout="" aria-live="polite" aria-atomic="true">
+            With {leftPercent}% left and {100 - leftPercent}% right, the pen <strong>{pathOutcome(position)}</strong>.
           </p>
-          <IsoFigure width={PLOTTER_WIDTH} height={HEIGHT} label={plotterLabel} describedBy={`${delayId}-trace-description`}>
+          <IsoFigure width={PLOTTER_WIDTH} height={HEIGHT} label="Path weight and pen position at the post" describedBy={descriptionId}>
             <g key={running ? 'running' : 'rest'}>
               <g key="back">{partsOf(BACK_PARTS, slotOf)}</g>
               <g key="post-before" ref={postBeforeRef} display={postFirst(shown.s) ? 'inline' : 'none'}>
@@ -508,7 +199,7 @@ export function LatencyComparison({
                   GANTRY_PARTS.filter((part) => part.group === 'gantry'),
                   slotOf,
                 )}
-                <g ref={penRef} transform={penAt(shown.x)} data-testid="lc-pen" data-weight={weight.toFixed(2)}>
+                <g ref={penRef} transform={penAt(shown.x)} data-testid="lc-pen" data-weight={leftPercent / 100}>
                   {partsOf(
                     GANTRY_PARTS.filter((part) => part.group === 'pen'),
                     slotOf,
@@ -521,7 +212,16 @@ export function LatencyComparison({
           </IsoFigure>
         </AnatomyStage>
       }
-      source="Schematic of the π0.5 real-time chunking experiment, after Black, Galliker and Levine (2025, arXiv 2506.07339)."
+      caption="The post stands halfway between the two grooves. Each groove leaves enough room for the pen."
+      method={<>
+        <p>Beside the post, the left groove is at +0.80 and the right groove at −0.80.
+          Multiply each offset by its share and add. With 75% left and 25% right, the pen crosses at 0.40.
+          The pen needs an offset of at least 0.55 on either side to get past this post.</p>
+        <ChartDescription id={descriptionId} form="table" open description={describeMix(leftPercent)}
+          summary="Where does each mixture send the pen?" rowHeader="Left weight"
+          columns={[{ header: 'Position', numeric: true }, { header: 'Pen path', numeric: false }]} rows={rows} />
+      </>}
+      source={<a href="https://arxiv.org/html/2506.07339v2#S2.F2">Two routes around an obstacle, Black and colleagues, figure 2</a>}
     />
   );
 }

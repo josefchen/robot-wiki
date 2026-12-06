@@ -7,19 +7,22 @@ order: 2
 status: published
 lastReviewed: "2026-12-06"
 citations:
+  - datum-human-1m-check-2026
+  - hf-fall-open-source-2026
+  - open-humanwam-50k-card-2026
   - open-x-embodiment-2023
   - droid-2024
+  - armnetbench-v01-2026
   - cc-by-4-0-deed
   - bridgedata-v2-2023
   - agibot-world-2025
   - agibot-world-2026
+  - agibot-world-feedback-2026
   - robomind-2024
   - oxe-quality-critique-2026
-  - diversity-scaling-2025
   - nvidia-physical-ai-dataset-2025
   - rlds-2021
   - octo-2024
-  - openvla-2024
   - ario-2024
   - crossformer-2024
   - remix-2024
@@ -29,20 +32,22 @@ citations:
   - droid-project-page
   - bridgedata-v2-project-page
   - bridge-data-2021
+  - openvla-2024
   - agibot-world-repo
   - cc-by-nc-sa-4-0-deed
   - ego4d-2022
+  - heir-intent-2026
+  - heir-annotations-2026
+  - rosetta-touch-2026
   - robomind-2-2025
   - robomind-dataset-card
   - behavior-challenge-2025
-  - interndata-a1-2025
   - rh20t-2023
   - humanoid-everyday-2025
   - robocoin-2025
   - smolvla-2025
   - axis-2026
   - robocasa365-2026
-  - datasheets-for-datasets-2018
   - lerobot-dataset-v3-2025
   - fineart-2026
   - xr2-bimanual-2026
@@ -51,7 +56,6 @@ citations:
   - touchscale-dataset-card
   - transcg-2022
   - dreds-2022
-  - robonet-2019
   - contactdb-2019
   - contactpose-2020
   - dexycb-2021
@@ -82,43 +86,44 @@ import { DatasetTable } from '@/components/interactive/dataset-table';
 
 import { DatasetRunsHours } from '@/components/interactive/dataset-runs-hours';
 
-Robot learning datasets consist of observations (images from cameras, other sensor data) and actions taken by the robot. Open datasets trade breadth for consistency: <Term id="open-x-embodiment">Open X-Embodiment</Term> consists of more than a million trajectories collected using 22 robot embodiments <Cite id="open-x-embodiment-2023" />, while DROID contains 76,000 trajectories all using one robotic arm setup <Cite id="droid-2024" />.
+A robot tries to pick up a ring while three cameras watch. That gives you three videos of one attempt. A *trajectory* records what the robot sensed and did from start to finish. A useful dataset tells you which recordings belong together and whether the robot finished the task <Cite id="armnetbench-v01-2026" />.
 
 <Image id="open-x-embodiment-overview-2023" />
 
-## Count datasets in hours, not episodes
+<span id="count-datasets-in-hours-not-episodes" />
+## How many times did the robot try?
 
 <DatasetTable className="my-6 wide-measure" />
 
-A trajectory can last eight seconds or eight minutes: on average about 17 seconds in DROID and 11 seconds in AgiBot World <Cite id="droid-2024" /> <Cite id="agibot-world-2025" />. Some datasets report their size in bytes (NVIDIA's open Physical AI dataset is 15 terabytes for more than 320,000 trajectories <Cite id="nvidia-physical-ai-dataset-2025" />) or in hours (more than 1,200 hours of teleoperated data in 10,000 demonstrations for the 2025 BEHAVIOR Challenge <Cite id="behavior-challenge-2025" />).
+A trajectory lasts about 17 seconds on average in DROID and 11 seconds in AgiBot World <Cite id="droid-2024" /> <Cite id="agibot-world-2025" />. NVIDIA reports 15 terabytes for more than 320,000 trajectories <Cite id="nvidia-physical-ai-dataset-2025" />. The 2025 BEHAVIOR Challenge recorded more than 1,200 hours in 10,000 teleoperated demonstrations <Cite id="behavior-challenge-2025" />.
 
 <DatasetRunsHours className="my-6" />
 
-Also: synthetic InternData-A1, 7,433 hours <Cite id="interndata-a1-2025" />.
+ArmnetBench stores each attempt once per camera. Its single-arm files have 7,497 clips from 2,499 attempts. The two-arm files have 3,657 clips from 1,219 attempts. The full release therefore contains **3,718 attempts filmed three ways**. Keep all three views of an attempt together when splitting training and test data <Cite id="armnetbench-v01-2026" />. [See two cameras record one failed insertion](/data-hardware/robojev-success-detection/).
 
 ## Open X-Embodiment pools many labs in one format
 
-OXE (2023) is a collection of 60 datasets released by 34 labs, standardized in the RLDS episode format <Cite id="rlds-2021" />, containing more than a million trajectories and encompassing 527 skills across 22 embodiments <Cite id="open-x-embodiment-2023" />.
+In 2023, Open X-Embodiment pooled 60 datasets from 34 labs. The teams used a common episode format, RLDS <Cite id="rlds-2021" />. Together they recorded over one million real robot trajectories covering 527 skills on 22 kinds of robot <Cite id="open-x-embodiment-2023" />.
 
-Training on such a pool was particularly helpful on datasets that, on their own, are small: RT-1-X outperformed each one's original method by an average of 50%, and RT-2-X saw a roughly threefold improvement in success rate over RT-2 on tasks only demonstrated on other embodiments <Cite id="open-x-embodiment-2023" />.
+Pooling data helped in four of the five small-data settings used to test RT-1-X. In a separate test, a Google robot attempted skills that appeared only in another arm’s training data. RT-2-X succeeded 75.8% of the time, compared with 27.3% for RT-2 <Cite id="open-x-embodiment-2023" />.
 
 Later <Term id="cross-embodiment">cross-embodiment</Term> pools are larger:
 
 | Pool | Size | Source |
 | --- | --- | --- |
 | ARIO | About 3 million episodes | <Cite id="ario-2024" /> |
-| CrossFormer | 900,000 trajectories from 20 embodiments, quadcopters among them | <Cite id="crossformer-2024" /> |
+| CrossFormer | 900,000 training trajectories. The Tello quadcopter appears in a [held-out flight test](/manipulation/cross-embodiment/#what-transferred-from-a-ground-robot-to-a-quadcopter). | <Cite id="crossformer-2024" /> |
 | OXE-AugE | Over 4.4 million trajectories, adding nine robot types | <Cite id="oxe-auge-2025" /> |
 
-Federation costs consistency: datasets in OXE use different action spaces, control frequencies, camera setups and licenses, and four robot types make up more than 85% of OXE's real data <Cite id="oxe-auge-2025" />. Moritz Reuss's ICLR 2026 review of VLA papers describes OXE data as mostly low-quality <Cite id="oxe-quality-critique-2026" />. The weighting scheme in Re-Mix outperforms sampling in proportion to dataset size by 38% and RT-X's hand-picked weighting by 32% <Cite id="remix-2024" />.
+CrossFormer’s paper gives 20 training embodiments in its methods. The authors’ project page gives 30. Both give the same trajectory count. The flight protocol explicitly excludes quadcopter data from training. [Conference paper](https://proceedings.mlr.press/v270/doshi25a.html) · [Authors’ project page](https://crossformer-model.github.io/)
 
-Also: RoboNet <Cite id="robonet-2019" />; [VLA models](/manipulation/vla-models) trained on OXE, Octo <Cite id="octo-2024" /> and OpenVLA <Cite id="openvla-2024" />.
+Federation costs consistency: datasets in OXE use different action spaces, control frequencies, camera setups and licenses, and four robot types make up more than 85% of OXE's real data <Cite id="oxe-auge-2025" />. Moritz Reuss's ICLR 2026 review of VLA papers describes OXE data as mostly low-quality <Cite id="oxe-quality-critique-2026" />. The weighting scheme in Re-Mix outperforms sampling in proportion to dataset size by 38% and RT-X's hand-picked weighting by 32% <Cite id="remix-2024" />.
 
 ## DROID trades robot variety for scene variety
 
 Fifty operators in 13 institutions gathered its 76,000 trajectories in 564 scenes, all on one rig: a Franka Panda arm equipped with three cameras and [teleoperated](/data-hardware/teleop-rigs) using a Meta Quest 2 headset <Cite id="droid-2024" />. <Term id="diffusion-policy">Diffusion policies</Term> trained on DROID outperformed the second-best method by 22 percentage points in-domain and by 17 percentage points out-of-domain <Cite id="droid-2024" />.
 
-DROID received updates to include language annotations on 75,000 episodes and improved camera calibrations on 36,000 <Cite id="droid-project-page" />. DROID is released under the CC BY 4.0 license <Cite id="droid-2024" />, which allows commercial use as well as adaptation given attribution <Cite id="cc-by-4-0-deed" />.
+In December 2024 DROID added three language descriptions per recording for 95% of its successful episodes, about 75,000 episodes. In April 2025 the team released improved camera calibrations for 36,000 episodes <Cite id="droid-project-page" />. DROID is released under the CC BY 4.0 license <Cite id="droid-2024" />, which allows commercial use as well as adaptation given attribution <Cite id="cc-by-4-0-deed" />.
 
 Single-platform collections can be bigger:
 
@@ -134,21 +139,30 @@ The BridgeData V2 team used a six-degree-of-freedom WidowX 250 arm to collect 60
 
 <Image id="bridgedata-v2-sink-tasks-2023" />
 
+All seven tasks at this sink began with the gripper over its target. When the OpenVLA team rebuilt the scene, 16 of their 17 test tasks began at a fixed spot above the sink. The arm had to reach across to the object before it could move it <Cite id="openvla-2024" />. [Training and test starting positions](https://arxiv.org/html/2406.09246v3#A2.SS1.SSS2)
+
 BridgeData V2 is available under the CC BY 4.0 license <Cite id="bridgedata-v2-project-page" /> and is included, for the most part, in OXE <Cite id="open-x-embodiment-2023" />. The paper also presents goal-conditioned <Term id="behavior-cloning">behavior cloning</Term> baselines <Cite id="bridgedata-v2-2023" />.
 
 ## AgiBot World is one company's fleet data
 
 The Beta release contained 1,001,552 trajectories from AgiBot's G1 robot, totaling 2,976 hours. AgiBot reports 217 tasks and claims pretraining on AgiBot World Beta leads to a 30% performance uplift on average over OXE pretraining, a vendor figure with no independent replication <Cite id="agibot-world-2025" />. Despite having over a million trajectories, AgiBot World Beta contains less interaction than Ego4D, which contains 3,670 hours of passive video <Cite id="ego4d-2022" />.
 
-AgiBot World currently contains 1,003,672 trajectories available under a CC BY-NC-SA 4.0 license <Cite id="agibot-world-repo" />, meaning that it cannot be used commercially <Cite id="cc-by-nc-sa-4-0-deed" />. AgiBot World 2026, collected using AgiBot's newer G2 robot, is also under the same license and contains 17.5 TB, although AgiBot does not specify how many episodes or hours this corresponds to <Cite id="agibot-world-2026" />. AgiBot also [sells data](/data-hardware/data-market/) through its unit Mifeng; in April 2026, Yicai reported Mifeng's Yao Maoqing putting China's real-robot data at roughly RMB 500 to 1,000 an hour <Cite id="yicai-mifeng-2026" />.
+After additions, AgiBot’s repository lists 1,003,672 trajectories <Cite id="agibot-world-repo" />. The G2 release, AgiBot World 2026, also uses CC BY-NC-SA 4.0. Both releases restrict commercial use <Cite id="agibot-world-2026" /> <Cite id="cc-by-nc-sa-4-0-deed" />. AgiBot also [sells data through Mifeng](/data-hardware/data-market/). In April, Mifeng’s Yao Maoqing put the price of real-robot recordings in China at roughly RMB 500 to 1,000 an hour <Cite id="yicai-mifeng-2026" />.
+
+Suppose you want to see when a person stepped in to correct the G2. In the [piggy-bank task](https://huggingface.co/datasets/agibot-world/AgiBotWorld2026/tree/95b159a10305a0385f369aba5d4b16242526d17b/ReinforcementLearning/Home/task_12192), open **HG-DAgger** for runs with human corrections. **ExpertDemonstration** holds runs led by a person and **Rollout** holds the policy’s own attempts. The [sock-folding task](https://huggingface.co/datasets/agibot-world/AgiBotWorld2026/tree/95b159a10305a0385f369aba5d4b16242526d17b/ReinforcementLearning/Home/task_12190) offers only expert demonstrations at this revision. Neither folder tells us how many hours the full release contains <Cite id="agibot-world-feedback-2026" />.
 
 ## RoboMIND records four robots under one protocol
 
-RoboMIND reports 107,000 successful trajectories (305.5 hours of real and simulated data) collected while performing 479 tasks on four robots. It also releases 5,000 failed real-world trajectories with annotations describing failure causes <Cite id="robomind-2024" />. RoboMIND 2.0 (December 2025) expands on RoboMIND with over 310,000 dual-arm trajectories collected from six robot embodiments, 12,000 of which include tactile sensing <Cite id="robomind-2-2025" />.
+How many runs happened on a physical robot? The public card calls 107,000 demonstrations real-world <Cite id="robomind-dataset-card" />. The paper gives a breakdown. Across the four physical platforms the counts add up to 77,482. Another 30,035 runs took place in simulation. Together they account for the paper’s rounded 107,000 successful demonstrations and 305.5 hours. The authors also released 5,000 real failures with notes on what went wrong <Cite id="robomind-2024" />. [Counts in the paper, version 3](https://arxiv.org/html/2412.13877v3#S1)
 
-Although RoboMIND's [dataset card](https://huggingface.co/datasets/x-humanoid-robomind/RoboMIND) lists an Apache-2.0 license, downloading the data is subject to access conditions <Cite id="robomind-dataset-card" />.
+RoboMIND 2.0 expanded to over 310,000 dual-arm trajectories on six robot types in December 2025. About 12,000 include touch sensing <Cite id="robomind-2-2025" />.
 
-## The largest new releases record people
+RoboMIND’s public card lists Apache 2.0 and asks users to agree to share their Hugging Face account information before downloading files. The card does not say which terms apply specifically to v1.1 and v1.2 <Cite id="robomind-dataset-card" />.
+
+<span id="the-largest-new-releases-record-people" />
+## Who performed the recorded actions?
+
+Hugging Face reported on 30 November that the number of robotics datasets on its Hub had grown fifteenfold in a year. Only text generation had more datasets. Open-HumanWAM-50K alone drew more than 900,000 downloads in the preceding 30 days. Its videos show people manipulating objects. A download measures access to a dataset. To count robot attempts, look for recordings of a robot and an identifier for each attempt <Cite id="hf-fall-open-source-2026" /> <Cite id="open-humanwam-50k-card-2026" />. [Inspect the clip index and its fields](https://huggingface.co/datasets/DAGroup-PKU/Open-HumanWAM-50K/blob/9da483ca2e22fcd936e9f92da91806cf4de7a899/README.md)
 
 Community data now trains real models: SmolVLA was trained on community-collected data with fewer than 30,000 episodes <Cite id="smolvla-2025" />, and π0.5 saw a 5.8% increase in overall success rate when continually pretrained on AXIS, a dataset collected by the community <Cite id="axis-2026" />.
 
@@ -162,10 +176,16 @@ Community data now trains real models: SmolVLA was trained on community-collecte
 | RoboCasa365 (2026) | Simulated: 365 tasks in 2,500 kitchens, over 600 hours of human and 1,600 of synthetic demonstrations <Cite id="robocasa365-2026" /> |
 | Human-1M-100K (NVIDIA, November 2026) | 100,000 hours of egocentric work video with hand and head tracking from 41,288 collectors; CC BY 4.0 <Cite id="human-1m-100k-2026" /> |
 | HubEgo-100K v1.0 (November 2026) | 10,124 hours of head-camera video with inertial readings, 83% recorded in workplaces. CC BY 4.0 <Cite id="hubego-v1-2026" /> |
-| Open-HumanWAM-50K (2026) | 50,000 annotated hours <Cite id="open-humanwam-2026" /> |
+| Open-HumanWAM-50K (2026) | 50,000 hours of first-person human video with hand motion and task descriptions <Cite id="open-humanwam-2026" /> |
 | EgoVerse (2026) | 1,362 hours from 2,087 demonstrators <Cite id="egoverse-2026" /> |
 | TacClaw-Infinity (2026) | Over 10,000 hours of handheld recordings with fingertip touch, maker-reported <Cite id="tacclaw-infinity-2026" /> |
 | TouchScale (October 2026) | 500 hours of instructed tasks: head RGB-D and wrist video, 880-taxel touch gloves on both hands; 100 hours (15,324 episodes) posted behind access conditions, CC BY-NC 4.0 <Cite id="touchscale-2026" /> <Cite id="touchscale-dataset-card" /> |
+
+### What comes with a spoken request?
+
+HEIR recorded a person’s view, gaze and speech alongside a teleoperated robot. In test session `HEIR_S0004`, the first request is to fetch two dolls from a sofa. The person speaks from 1.93 to 3.87 seconds. The annotation lists five robot subtasks and records success at 79.97 seconds. Its final subtask is to carry both dolls to the kitchen counter <Cite id="heir-intent-2026" /> <Cite id="heir-annotations-2026" />.
+
+The download contains 300 session annotation files under CC BY 4.0. A reader can compare the wording of 1,836 requests with 6,416 labelled robot subtasks. The files give paths for the video and robot trajectories. Replaying the movements requires those separate recordings. [Session manifest](https://huggingface.co/datasets/Anonymous-HEIR123/HEIR-Dataset/blob/e2151fb58fd500c225add36a3b0ef33c2caf3d71/manifest.csv) · [Download the annotations](https://huggingface.co/datasets/Anonymous-HEIR123/HEIR-Dataset/resolve/e2151fb58fd500c225add36a3b0ef33c2caf3d71/heir_annotations.zip)
 
 ## Other datasets add senses, labels and shapes
 
@@ -186,10 +206,20 @@ RH20T provides vision, force sensing, audio and robot action data collected from
 | ABC | Parameterized curves and surfaces <Cite id="abc-models-2018" /> |
 | YCB | Real objects with scans and manipulation protocols <Cite id="ycb-models-2015" /> |
 
-## A usable dataset is legal, consistent and versioned
+### When do two touch recordings match?
 
-A dataset must be legal for its use, consistent in actions, units, frames and rates, and downloadable as versioned episodes. In LeRobot's case, episodes were initially released one per file but ran into file-system limitations, and in 2025 the format changed to files with multiple episodes <Cite id="lerobot-dataset-v3-2025" />.
+In Rosetta Touch, a robot pressed a ring against three different fingertips. A separate gauge measured the load as the robot pushed into each pad with 4.3 N and sideways with 0.7 N. Look at the three marks, then compare the force traces <Cite id="rosetta-touch-2026" />.
 
-Mixing needs one schema for observations and actions, with adapters to convert incoming datasets to that schema. It is important to keep track of which dataset an episode is from throughout training to understand if performance gains are due to real transfer or one dataset dominating <Cite id="open-x-embodiment-2023" /> <Cite id="octo-2024" /> <Cite id="remix-2024" />. The [robot-learning stack](/data-hardware/robot-learning-stack) covers the tooling.
+<Image id="rosetta-touch-ring" />
 
-Also: Datasheets for Datasets <Cite id="datasheets-for-datasets-2018" />, task variety on AgiBot World <Cite id="diversity-scaling-2025" />.
+The same force occurs twice during a press, once as the load rises and again as it falls. The gel can keep a different shape on the way back. To pair frames across sensors, the researchers matched the contact location and chose the nearest measured force **within the same phase** of the same trial.
+
+Changing the physical sensor mattered even within one model. The force predictor scored 0.95 on its original DIGIT unit and 0.62 and −0.02 on two others. These are R² scores for force normal to the pad. On the last unit, always predicting its mean test force would have done slightly better. [Held-out sensor results](https://arxiv.org/html/2611.41552v1#S5)
+
+The team reports 65,805 presses across 7 sensor units. As of 6 December, the repository contains the illustrations and offers the recordings on request. The team plans to publish the full dataset under CC BY 4.0. [Project files and access terms](https://github.com/hsp-iit/rosetta-touch/tree/1b97643019510003fb38d170ecab9680ab82de3a#access)
+
+## Where does a dataset start?
+
+Datum's 4 December check of NVIDIA’s Human-1M-100K looked for `meta/info.json` at the top of the repository. It found no file there and reported the episode count and cameras as unknown. NVIDIA puts three LeRobot samples in separate folders. Open `samples/lerobot/stereo_repair`. Its metadata describes one recording of a person working on a motorcycle brake, with 1,799 frames at 30 Hz and two camera views. Both views belong to the same episode <Cite id="datum-human-1m-check-2026" /> <Cite id="human-1m-100k-2026" />. [Datum’s checks](https://datumrobotics.ai/docs) · [Repair sample metadata](https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K/blob/7e312e654818d1e0d3ebec3b78e50ee833b429f8/samples/lerobot/stereo_repair/meta/info.json) · [Watch the 12-second preview](https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K/blob/7e312e654818d1e0d3ebec3b78e50ee833b429f8/preview/videos/demo_002_9a4d09da_main.mp4)
+
+In version 3 of the LeRobot format, several episodes can share one file <Cite id="lerobot-dataset-v3-2025" />. Read the episode index before counting demonstrations. When combining datasets, check each licence and match the action units, coordinate frames and sampling rates. Keep the source of each episode so you can test which recordings helped on a held-out task <Cite id="open-x-embodiment-2023" /> <Cite id="octo-2024" /> <Cite id="remix-2024" />. [How the robot-learning stack reads episodes](/data-hardware/robot-learning-stack)

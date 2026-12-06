@@ -5,11 +5,12 @@ domain: data-hardware
 slug: hardware-taxonomy
 order: 3
 status: published
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-06"
 citations:
   - so-arm100-repo-2026
   - seeed-so-arm101-pro-2026
-  - lerobot-pricing-2026
+  - koch-v1-1-repo-2026
+  - seeed-so-arm101-bundle-2026
   - lerobot-docs-2026
   - trossen-ai-2026
   - act-aloha-2023
@@ -49,6 +50,9 @@ citations:
   - bd-atlas-hand-2026
   - ruka-2025
   - orca-hand-2025
+  - orca-hardware-files-2026
+  - orca-v2-models
+  - orca-v21-touch-sheet
   - shadow-dexterous-hand-2026
   - digit-360-2024
   - nvidia-jetson-thor-available-2025
@@ -66,7 +70,6 @@ citations:
   - fourier-gr3-docs-2026
   - limx-oli-spec-2026
   - unitree-dex5-1-2026
-  - engineai-se01-2026
   - ff-nova-2026
   - tesla-q3-2026-update
   - lingbot-touch-2026
@@ -92,7 +95,7 @@ import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
 import { GearRatioBench } from '@/components/interactive/gear-ratio-bench';
 
-Robot-learning hardware is everything the learned policy is running on: arms, humanoids, dexterous hands, touch sensors and the computers onboard. Listed prices range from the SO-101 arm (about \$122 for the parts) <Cite id="so-arm100-repo-2026" /> to Unitree's H2 humanoid robot (\$29,900) <Cite id="unitree-h2-2026" />.
+A demo of a robot arm often shows only the follower. To record a demonstration by hand, an operator may also need a second arm to steer it. The SO-101 parts list prices one follower at \$121.94 and a leader and follower together at \$229.88 <Cite id="so-arm100-repo-2026" />. The guide covers arms, humanoids, hands, touch sensors and onboard computers.
 
 <Image id="nist-dexterous-manipulation-testbed-2013" />
 
@@ -107,19 +110,13 @@ Robot-learning hardware is everything the learned policy is running on: arms, hu
 
 ## The cheapest learning arm is 3D printed
 
-The SO-101 has six <Term id="degrees-of-freedom">degrees of freedom</Term> (DoF), and Hugging Face's LeRobot runs ACT, π0 and SmolVLA policies on it <Cite id="lerobot-docs-2026" />.
+The SO-101 has five moving arm joints and a gripper. LeRobot can record their positions while someone steers a leader arm, then replay the demonstration on the follower <Cite id="lerobot-docs-2026" />. The open Koch v1.1 design uses different motors. Its US parts lists total \$199 for the leader and \$278 for the follower <Cite id="koch-v1-1-repo-2026" />.
 
-| Arm or rig | Listed price | Notes |
-| --- | --- | --- |
-| SO-101 follower arm | \$121.94 in parts, US column | Five joints plus a gripper <Cite id="so-arm100-repo-2026" /> |
-| Seeed SO-ARM101 Pro | \$295 unassembled, \$299 assembled | <Cite id="seeed-so-arm101-pro-2026" /> |
-| Trossen WidowX AI | \$4,545.95 base | Leader and follower pair for <Term id="teleoperation">teleoperation</Term> <Cite id="trossen-widowx-ai-2026" /> |
-| Trossen AI Solo, Stationary, Mobile | \$11,385.95, \$23,995.95, \$33,695.95 | The renamed ALOHA line, with LeRobot and OpenPI <Cite id="trossen-ai-2026" /> |
-| ALOHA 2 | No published price | Open hardware, successor to the rig behind ACT <Cite id="act-aloha-2023" /> and Mobile ALOHA <Cite id="mobile-aloha-2024" /> <Cite id="aloha-2-2024" /> |
-| Hugging Face Reachy 2 | \$70,000 | Humanoid from Pollen Robotics, bought April 2025 <Cite id="hf-pollen-acquisition-2025" /> |
-| Franka Emika Panda | | Seven DoF; recorded all 76,000 DROID trajectories <Cite id="droid-2024" /> |
+**What comes in the box?** On 6 December, Seeed’s SO-101 configurator showed \$297.31 with the servo kit, printed parts and one USB camera selected <Cite id="seeed-so-arm101-bundle-2026" />. Its assembled pair started at \$299 <Cite id="seeed-so-arm101-pro-2026" />. Trossen listed one WidowX AI base arm at \$4,545.95. To buy its configured <Term id="teleoperation">teleoperation</Term> pair, add the \$4,685.95 leader and \$4,995.95 follower: \$9,681.90 before shipping or tax <Cite id="trossen-widowx-ai-2026" />.
 
-Every arm in the table is the same chain of joints; turn one to see it.
+Trossen’s Stationary AI workstation lets two hands work together <Cite id="trossen-ai-2026" />. The original ALOHA rig did this for the ACT experiments, and Mobile ALOHA added a wheeled base <Cite id="act-aloha-2023" /> <Cite id="mobile-aloha-2024" />. ALOHA 2 publishes its build design <Cite id="aloha-2-2024" />. For a single seven-joint example, the DROID team used the Franka Panda to record 76,000 trajectories <Cite id="droid-2024" />. [Compare the control interfaces on eleven research arms](/data-hardware/research-arms-compared/)
+
+In the figure, move one joint and watch which links follow it.
 
 <ExplainerFigure id="arm" />
 
@@ -134,6 +131,10 @@ Shipment counts depend on who counts:
 | Omdia | About 13,000 [shipped](/market-map) | 5,168 (39 percent) from AgiBot <Cite id="agibot-omdia-ranking-2026" />, mobile manipulators included <Cite id="agibot-omdia-2026" /> |
 | International Federation of Robotics | About 7,000 full-size (above 140 cm) sold | Often for work still requiring human teleoperation <Cite id="ifr-service-robots-2026" /> |
 | Unitree prospectus (May 2026) | Over 5,500 shipped | Excludes wheeled dual-arm robots; claims the world's highest total <Cite id="unitree-prospectus-2026" /> |
+
+### Count the joints on a G1
+
+One <Term id="degrees-of-freedom">degree of freedom</Term> is one independent motion. Unitree lists 23 powered joints on its standard G1. Each leg has six, so the two legs account for twelve of the 23. Optional waist, wrist and hand configurations change the total on the G1 EDU <Cite id="unitree-g1-2026" />.
 
 | Humanoid | Maker's listed price | Degrees of freedom |
 | --- | --- | --- |
@@ -161,13 +162,15 @@ Makers are building for volume:
 
 ## Gear ratio sets how a joint behaves
 
-The gear ratio, g, amplifies torque by a factor of g, reduces speed by a factor of g, and multiplies the motor's inertia at the joint by its square <Cite id="wensing-cheetah-actuator-2017" />. Fast [legged robots](/rl-sim2real/legged-locomotion) keep it low:
+At 100 to 1 the motor must turn 100 times for one joint revolution. This trades speed for torque. It also multiplies the rotor inertia seen at the joint by 10,000. That affects the torque needed to accelerate the joint. Friction and the gear design also matter when an external load tries to turn it <Cite id="wensing-cheetah-actuator-2017" />.
 
 | Gearing | Ratio | Example |
 | --- | --- | --- |
 | One planetary stage | 5.8 to 1 | MIT Cheetah legs: impacts push the leg back, and foot forces come from motor currents with no force sensor <Cite id="wensing-cheetah-actuator-2017" /> |
 | Two planetary stages | 36 to 1 | Every joint of the AGILOped humanoid <Cite id="agiloped-2025" /> |
 | Strain wave | 30 to 160 | Compact, no backlash; one 100 to 1 model takes up to 4.5 newton-meters at the output before its motor side turns <Cite id="harmonic-drive-csf-catalog-2026" /> |
+
+In the bench, the same motor briefly holds a weight on a horizontal lever. Take the weights off before comparing speeds. A loaded motor needs its torque-speed curve to predict how fast it will turn. [Motor operating points and reflected inertia](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-9-actuation-gearing-and-friction/)
 
 <GearRatioBench className="my-6" />
 
@@ -183,11 +186,14 @@ The gear ratio, g, amplifies torque by a factor of g, reduces speed by a factor 
 | Atlas hand (October 2026) | 13, four fingers | Fingertip and palm pressure sensors <Cite id="bd-atlas-hand-2026" /> |
 | LEAP Hand | 16 | About \$2,000 in catalog parts, open design <Cite id="leap-hand-2023" /> |
 | RUKA | Five fingers | Under \$1,300 to build <Cite id="ruka-2025" /> |
-| ORCA | 17, tendon-driven | Open, tactile, under 2,000 CHF in materials <Cite id="orca-hand-2025" /> |
+| ORCA v1 | 17, including wrist | Research hand with touch, under 2,000 CHF in materials in the original paper <Cite id="orca-hand-2025" /> |
+| ORCA v2.1 Base and Touch | 17 active on each | Base from \$3,500 without fingertip sensors. Touch from \$6,100, with a specified 0.1 N minimum <Cite id="orca-v2-models" /> <Cite id="orca-v21-touch-sheet" /> |
 | Unitree Dex5-1 | 20, 16 active | Standalone, 94 tactile sensors <Cite id="unitree-dex5-1-2026" /> |
 | Sharpa Wave | 22 active | High-resolution touch; sales enquiry, no listed price <Cite id="sharpa-wave-2026" /> |
 | Shadow Dexterous Hand | 24, from 20 motors | Commercial <Cite id="shadow-dexterous-hand-2026" /> |
 | PSYONIC Ability Hand | | A prosthesis, opened to robotics researchers in November 2022 <Cite id="psyonic-ability-hand-2022" /> |
+
+ORCA publishes printable hand parts and STEP drawings. Its Touch variant uses purchased fingertip sensing modules. A mechanical replica can have the same joints and still give a controller different observations <Cite id="orca-hardware-files-2026" />. [See which ORCA files are available](/data-hardware/open-source-robotics/#what-can-you-build-from-orcas-files) · [Maker model register](/robots-in-3d/#maker-files-official)
 
 ## Touch is the missing sensor
 
@@ -197,7 +203,7 @@ Speaking after IROS 2026, Chris Paxton of Agility Robotics argued that touch cou
 
 A 2025 outlook published by IEEE highlights the lack of standardized evaluation protocols for tactile sensors as well as challenges related to durability, hysteresis, and temperature sensitivity <Cite id="tactile-outlook-2025" />.
 
-In simulation, reducing the number of tactile sensors on XHand1 while keeping sensors at frequent contact locations led to object rotation performance comparable to configurations with a larger number of evenly spaced sensors. For grasping and lifting, sensor configurations for the Allegro and Sharpa hands that maximized task performance placed sensors to cover a wide range of potential contacts when given the largest sensor budget <Cite id="taxel-placement-2026" />.
+A hand turning an object repeatedly touches some places more than others. On the simulated XHand1, keeping sensors at those places gave rotation performance comparable to a denser, evenly spaced layout. Simulated grasp-and-lift trials on Allegro and Sharpa favored wider coverage when given the largest sensor budget <Cite id="taxel-placement-2026" />.
 
 | Sensor | What it offers |
 | --- | --- |
@@ -210,8 +216,6 @@ In simulation, reducing the number of tactile sensors on XHand1 while keeping se
 | DenseTact | 3D surface deformation from fisheye images <Cite id="densetact-2022" /> |
 | AllSight | Contact position, forces and torsion on a rounded finger <Cite id="allsight-2023" /> |
 | LingBot-Touch (Robbyant, November 2026) | Open model mapping piezoresistive, magnetic and visuotactile signals into one representation <Cite id="lingbot-touch-2026" />, pretrained on nearly 5,000 hours <Cite id="lingbot-touch-release-2026" /> |
-
-Also: ENGINEAI SE01's lidar, depth and infrared cameras <Cite id="engineai-se01-2026" />.
 
 ## Onboard compute caps the control rate
 

@@ -1,11 +1,7 @@
 'use client';
 
 /**
- * The scene pieces the poster and the live player share, so both paint the
- * same frame: the stage footer (legend, readout, status line) and the
- * timeline band. The poster draws the timeline at its end, because the
- * poster is the final frame; the player swaps in the live scrubber at the
- * same height, so activation moves nothing below the stage.
+ * The poster and player share the stage legend, numerical reading and status.
  */
 import { createContext, useContext, type ReactNode } from 'react';
 import { words } from '@/lib/figure-system-paint';
@@ -110,27 +106,6 @@ export function SceneStageFooter({
         </p>
       ) : null}
     </>
-  );
-}
-
-/**
- * The timeline at the poster's position, the end of the last beat: the
- * scrubber's 1 px track with its thumb at the right end, so the still
- * reads as a timeline rather than a rule.
- */
-export function SceneTimelineAtEnd() {
-  return (
-    <div className="block text-xs text-muted">
-      Scene timeline
-      <div
-        aria-hidden="true"
-        data-scene-timeline="poster"
-        className="relative flex h-8 items-center"
-      >
-        <span className="block h-px w-full" style={{ backgroundColor: 'var(--ink)' }} />
-        <span className="absolute right-0 block size-3 rounded-full" style={{ backgroundColor: 'var(--ink)' }} />
-      </div>
-    </div>
   );
 }
 

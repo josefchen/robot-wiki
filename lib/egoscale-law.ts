@@ -160,7 +160,7 @@ export const SLIDER_MAX = 6000;
 
 /** Slider value to hours: hours = 10^(v / 1000). */
 export function sliderToHours(value: number): number {
-  return 10 ** (value / 1000);
+  return value === SLIDER_MIN ? MEASURED_MAX_HOURS : 10 ** (value / 1000);
 }
 
 /** Hours to slider value, the inverse of sliderToHours. */

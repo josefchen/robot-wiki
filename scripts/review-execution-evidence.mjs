@@ -1,0 +1,209 @@
+import { JSDOM } from 'jsdom';
+
+import { DEVELOPMENTS } from '../data/now.ts';
+import { POLICY_SETUPS } from '../data/policy-execution.ts';
+import { paperRows } from './review-action-evidence.mjs';
+
+function articleCells(body, label) {
+  const line = body.split('\n').find(line => line.startsWith('| ' + label + ' |'));
+  return line?.split('|').slice(2, -1).map(value => value.trim()) ?? [];
+}
+
+async function trialTable(url, read, denominatorPattern) {
+  const html = await read(url);
+  const rows = await paperRows(() => html, url);
+  const dom = new JSDOM(html);
+  try {
+    const figure = dom.window.document.getElementById(new URL(url).hash.slice(1));
+    const section = figure?.closest('section');
+    if (!section) throw new Error('Missing experiment section at ' + url);
+    section.querySelectorAll('annotation').forEach(node => node.remove());
+    const denominator = Number(section.textContent.replace(/\s+/g, ' ').match(denominatorPattern)?.[1]);
+    if (!(denominator > 0)) throw new Error('Trial denominator missing near ' + url);
+    return { rows, denominator };
+  } finally {
+    dom.window.close();
+  }
+}
+
+function successfulTrials(percent, denominator) {
+  if (!/^\d+(?:\.\d+)?$/.test(percent)) throw new Error('Missing source success rate');
+  const count = Number(percent) * denominator / 100;
+  if (!Number.isInteger(count) || count > denominator) throw new Error('Rate does not give a whole trial count');
+  return count;
+}
+
+function successes(percent, denominator) {
+  return successfulTrials(percent, denominator) + ' of ' + denominator;
+}
+
+export async function checkTianjiGrasp(body, read) {
+  const url = 'https://arxiv.org/html/2610.22471v3#S11.SS6.p6.1';
+  const [columns, ...rows] = await paperRows(read, url);
+  if (columns?.[1] !== 'Trials' || columns[2] !== 'Success') throw new Error('Tianji grasp result columns changed.');
+  const model = rows.find(([task]) => task === 'Grasp the toy, grasp code written by GPT-6-Astra');
+  const human = rows.find(([task]) => task === 'Grasp the toy, human-written grasp script');
+  if (!model || !human) throw new Error('Missing one of the toy grasp conditions.');
+  const article = body.replaceAll('**', '');
+  return { url, unit: 'successful physical toy grasps / attempts, by author of grasp code',
+    model: { successful: model[2], attempts: model[1] }, human: { successful: human[2], attempts: human[1] },
+    matches: article.includes('code the model wrote, it lifted the toy in ' + model[2] + ' of ' + model[1] + ' attempts') &&
+      article.includes('script written by a person, it lifted the same toy in ' + human[2] + ' of ' + human[1] + ' attempts') };
+}
+
+export async function checkSeeingTouch(body, read) {
+  const url = 'https://arxiv.org/html/2612.06044v1#S5.T5';
+  const { rows, denominator } = await trialTable(url, read, /(\d+) trials per method, task, and sensor/i);
+  const policy = rows.find(row => row[0] === 'SeeingTouch-WAM');
+  if (!policy || rows[0]?.slice(1, 3).join('|') !== 'Gear Assembly|Peg-in-Hole' ||
+      rows[1]?.slice(1, 7).join('|') !== 'DM-Tac|GelS.|Flexi.|DM-Tac|GelS.|Flexi.') {
+    throw new Error('SeeingTouch methods, sensors or task columns changed');
+  }
+  const labels = ['DM-Tac, used for training', 'GelSight Mini, new to the policy', 'FlexiTac, new to the policy'];
+  const results = labels.map((sensor, index) => {
+    const counts = [policy[1 + index], policy[4 + index]].map(rate => successfulTrials(rate, denominator));
+    const printed = articleCells(body, sensor);
+    return { sensor, counts, matches: counts.map(n => n + ' of ' + denominator).join('|') === printed.join('|') };
+  });
+  const unseen = results.slice(1).flatMap(row => row.counts);
+  const finished = unseen.reduce((sum, n) => sum + n, 0);
+  const attempts = denominator * unseen.length;
+  const rate = 100 * finished / attempts;
+  const datasetUrl = body.match(/https:\/\/huggingface\.co\/datasets\/ZhiyuanZhangZhiyuan\/SeeingTouch\/blob\/[a-f0-9]{40}\/release\/dataset_index\.json/)?.[0];
+  if (!datasetUrl) throw new Error('Missing revision of the SeeingTouch demonstration index');
+  const index = JSON.parse(await read(datasetUrl.replace('/blob/', '/resolve/')));
+  const split = index['peg/vision_led'];
+  return { url, datasetUrl, unit: 'hardware completions per sensor and task, and separate training and validation recordings',
+    results, finished, attempts, split, matches: results.every(row => row.matches) &&
+      rate === Number(policy[7]) && body.includes(`reported ${rate}% is **${finished} of ${attempts} attempts**`) &&
+      Boolean(split && split.episodes === split.n_train + split.n_val &&
+        body.includes(`${split.n_train} training recordings and ${split.n_val} validation recordings with the display on`)) };
+}
+
+export async function checkFastRuaTrials(body, read) {
+  const url = 'https://arxiv.org/html/2612.06021v1#S4.T2';
+  const { rows, denominator } = await trialTable(url, read, /(\d+) trials per task/);
+  const tasks = rows.filter(([name]) => /^\([C-G]\)/.test(name));
+  if (tasks.length !== 5 || rows[0].slice(1).join('|') !== 'Qwen3.8-27B + Harness|Fast-RUA (Ours)') {
+    throw new Error('Fast-RUA hardware tasks or comparison columns changed');
+  }
+  const counts = tasks.map(([name, base, fast]) => ({
+    name, base: successfulTrials(base, denominator), fast: successfulTrials(fast, denominator),
+  }));
+  const attempts = tasks.length * denominator;
+  const fast = counts.reduce((sum, row) => sum + row.fast, 0);
+  const base = counts.reduce((sum, row) => sum + row.base, 0);
+  const drawer = counts.find(row => row.name.includes('Color-matched drawers'));
+  return { url, unit: 'completed physical trials on the Franka FR3', attempts, fast, base, counts,
+    matches: body.includes(fast + ' of ' + attempts) && body.includes(base + ' of ' + attempts) &&
+      body.includes(drawer?.fast + ' of ' + denominator + ' versus ' + drawer?.base + ' of ' + denominator) };
+}
+
+export async function checkPushTExecution(body, read) {
+  const url = 'https://arxiv.org/html/2303.04137v4#A1.T7';
+  const config = 'https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_cnn/config.yaml';
+  const code = 'https://raw.githubusercontent.com/real-stanford/diffusion_policy/5ba07ac6661db573af695b419a7947ecb704690f/diffusion_policy/';
+  const [html, saved, environment, policy] = await Promise.all([
+    read(url), read(config), read(code + 'env/pusht/pusht_env.py'), read(code + 'policy/diffusion_unet_lowdim_policy.py'),
+  ]);
+  const rows = await paperRows(() => html, url);
+  const dom = new JSDOM(html);
+  let physical;
+  try {
+    physical = dom.window.document.getElementById('S6.SS1')?.textContent.replace(/\s+/g, ' ') ?? '';
+  } finally {
+    dom.window.close();
+  }
+  const targetHz = Number(environment.match(/"video\.frames_per_second": (\d+)/)?.[1]);
+  const rates = physical.match(/predicts robot commands at (\d+) Hz.*?interpolated to (\d+) Hz/i);
+  if (!rates || Number(rates[1]) !== targetHz || !environment.includes("self.control_hz = self.metadata['video.frames_per_second']")) {
+    throw new Error('Push-T simulator step rate or physical interpolation rates changed');
+  }
+  if (rows[0]?.slice(2, 5).join('|') !== 'To|Ta|Tp') throw new Error('Push-T horizon columns changed');
+  const setting = key => Number(saved.match(new RegExp('^' + key + ': (\\d+)$', 'm'))?.[1]);
+  const observations = setting('n_obs_steps');
+  const actions = setting('n_action_steps');
+  const results = [
+    ['Push-T', 'simulated Push-T', 'simulation'],
+    ['Real Push-T', 'physical UR5 Push-T', 'the arm'],
+  ].map(([task, setup, location]) => {
+    const source = rows.find(row => row[0] === task);
+    const display = POLICY_SETUPS.find(row => row.policy === 'Diffusion Policy · ' + setup);
+    if (!source || !display) throw new Error('Missing Push-T setup ' + task);
+    const [history, used, plan] = source.slice(2, 5).map(Number);
+    const seconds = used / display.frequencyHz;
+    const phrase = seconds.toFixed(1) + ' seconds ' + (task === 'Push-T' ? 'in ' : 'on ') + location;
+    return { task, history, used, plan, seconds, matches: used === display.executed && plan === display.planned &&
+      history === observations && display.frequencyHz === targetHz && body.includes(phrase) &&
+      (task !== 'Push-T' || (plan === setting('horizon') && used === actions)) };
+  });
+  return { url, config, targetHz, armCommandHz: Number(rates[2]), unit: 'prediction slots, target steps used and nominal seconds between calls', results,
+    matches: results.every(row => row.matches) && /oa_step_convention: true/.test(saved) &&
+      /if self\.oa_step_convention:\s+start = To - 1\s+end = start \+ self\.n_action_steps\s+action = action_pred\[:,start:end\]/.test(policy) &&
+      body.includes(rates[2] + ' arm commands per second') && body.includes(config) &&
+      body.includes('slots **' + observations + ' through ' + (observations + actions - 1) + '**') && body.includes(url) };
+}
+
+export async function checkConsecutiveChunks(body, read, story = DEVELOPMENTS.find(s => s.id === 'consecutive-chunks-physical-trials')) {
+  const url = 'https://arxiv.org/html/2612.01298v1#S4.T4';
+  const { rows, denominator } = await trialTable(url, read, /each task over (\d+) trials/i);
+  const [headers, base, guided] = rows;
+  if (headers.join('|') !== 'Method|Cube-in-Basket|Block Stacking|Avg.' || !base[0].includes('baseline') || guided[0] !== 'Ours') {
+    throw new Error('Galaxea tasks or policy names changed');
+  }
+  const results = ['Put a cube in a basket', 'Stack blocks'].map((task, i) => {
+    const source = [base, guided].map(row => successes(row[i + 1], denominator));
+    const printed = articleCells(body, task);
+    return { task, source, printed, matches: source.join('|') === printed.join('|') };
+  });
+  return { url, unit: 'Galaxea R1 Lite physical successes by task and policy', results,
+    matches: results.every(row => row.matches) && body.includes(url) && story?.sourceUrl === url &&
+      story.means.includes('from ' + results[1].source.join(' to ') + ' varied') };
+}
+
+export async function checkGuidedTouch(body, read, story = DEVELOPMENTS.find(s => s.id === 'guided-vtla-chip-grasps')) {
+  const url = 'https://arxiv.org/html/2612.05631v1#S3.T1';
+  const { rows, denominator } = await trialTable(url, read, /over (\d+) trials per task/i);
+  const alohaStart = rows.findIndex(row => row[0].includes('Dual-Arm ALOHA'));
+  const flexivStart = rows.findIndex(row => row[0].includes('Single-Arm Flexiv'));
+  if (alohaStart < 0 || flexivStart <= alohaStart) throw new Error('Expected separate ALOHA and Flexiv results');
+  const aloha = rows.slice(alohaStart + 1, flexivStart);
+  const headings = aloha.find(row => row.includes('Second Chip'));
+  const columns = ['Intact Grasp', 'Second Chip', '3rd Fruit Blueberry'].map(name => (headings?.indexOf(name) ?? -1) + 1);
+  const start = aloha.findIndex(row => row[0] === 'Tactile-free methods');
+  const end = aloha.findIndex(row => row[0] === 'Visuo-tactile-action models');
+  if (columns.includes(0) || start < 0 || end <= start) throw new Error('Missing chip, fruit or baseline group labels');
+  const base = aloha.slice(start + 1, end).find(row => row[0].startsWith('π0.5'));
+  const guided = aloha.find(row => row[0].includes('GuidedVTLA [This paper]'));
+  const results = [[base, 'π0.5 using vision'], [guided, 'GuidedVTLA using vision and touch']].map(([row, policy]) => {
+    if (!row) throw new Error('Missing ALOHA policy ' + policy);
+    const source = columns.map(column => successes(row[column], denominator));
+    const printed = articleCells(body, policy);
+    return { policy, source, printed, matches: source.join('|') === printed.join('|') };
+  });
+  const [grasp, last] = results[1].source;
+  return { url, unit: 'reached physical task stage out of all trials for that policy and task', results,
+    matches: results.every(row => row.matches) && body.includes(url) && story?.sourceUrl === url &&
+      story.means.includes(grasp + ' initial grasps') && story.means.includes(last + ' attempts') &&
+      story.doesNotMean.includes(results[0].source[1] + ' attempts') };
+}
+
+export async function checkFrequencyCalls(body, read, story = DEVELOPMENTS.find(s => s.id === 'frequency-prefix-episode-cost')) {
+  const file = 'https://github.com/ZenAlexa/act-on-the-low-frequencies/blob/792c93640d93d5b6ac501df14722a25d1b5744c3/results/decision-adaptive-successive-refinement/openvla-oft-libero10-time-truncation-v1.json';
+  const url = file.replace('github.com', 'raw.githubusercontent.com').replace('/blob/', '/');
+  const archive = JSON.parse(await read(url));
+  if (!archive.contrasts.some(row => row.arm === 'time_4' && row.reference === 'native_full_rerun' &&
+    row.paired_episode_count === archive.episode_count_per_suite_arm)) throw new Error('Matched rerun missing');
+  const results = [['native_full_rerun', 'All eight'], ['time_4', 'First four']].map(([arm, label]) => {
+    const record = archive.summaries.find(row => row.arm === arm && row.suite === 'libero_10');
+    const source = [record.policy_calls.toLocaleString('en-US'), record.successes + ' of ' + record.episode_count];
+    const printed = articleCells(body, label);
+    return { arm, source, printed, matches: record.episode_count === archive.episode_count_per_suite_arm && source.join('|') === printed.join('|') };
+  });
+  const [calls, solved] = results[1].source;
+  const [count, total] = solved.split(' of ');
+  return { url, unit: 'policy calls and completions in matched simulated episodes', results,
+    matches: results.every(row => row.matches) && body.includes(file) &&
+      story?.means.includes(total + ' matched') && story.means.includes(calls + ' policy calls') &&
+      story.means.includes(count + ' episodes') && story.doesNotMean.includes(results[0].source[1]) };
+}

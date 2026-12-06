@@ -177,7 +177,6 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
   const citationFor = useCitationLookup();
   const citation = citationFor(KNOWLEDGE_INSULATION_CITATION_ID);
 
-  const corrupted = pass === 'backward' && !stopGradient;
   const actionColour = roleColour('action');
 
   // The drawing renders the rest pose; the loop eases from what is on screen to it.
@@ -244,19 +243,18 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
     setStep(defaultStep);
   }
 
-  const passDescription =
-    pass === 'forward'
-      ? `Forward pass at depth ${step} of ${LAYER_COUNT}. Tokens flow up both stacks; the expert attends into backbone activations at each reached layer.`
-      : stopGradient
-        ? `Backward pass at depth ${step} of ${LAYER_COUNT} with the stop-gradient on. Gradients stay inside the expert; the backbone is supervised by FAST-token cross-entropy.`
-        : `Backward pass at depth ${step} of ${LAYER_COUNT} with the stop-gradient off. Expert gradients cross into the backbone at every reached layer and the language-following score drops to ${score}.`;
+  let flow = 'The expert can read features from the backbone during the forward pass.';
+  if (pass === 'backward') {
+    if (step === 0) {
+      flow = 'The backward pass has started. The first layer has yet to receive a gradient.';
+    } else if (stopGradient) {
+      flow = 'The stop-gradient blocks updates from the expert. FAST action tokens still train the backbone.';
+    } else {
+      flow = 'Gradients from the action expert reach the backbone at each active layer.';
+    }
+  }
+  const description = `${pass === 'forward' ? 'Forward' : 'Backward'} pass, ${step} of ${LAYER_COUNT} layers. ${flow} The illustrative instruction score is ${score} out of 100.`;
 
-  // The note that used to sit at the wall now leads the hint under the drawing.
-  const note = barrier
-    ? "Shut valves stop movement lessons, so they can't overwrite what the model knows"
-    : corrupted
-      ? 'With the valves open, movement lessons seep into the language side'
-      : 'Going forward, the arm side reads what the language side sees';
   const passed = states.filter((s) => s.sidewaysAttention || s.gradientCrosses).length;
   const readout = `${pass === 'backward' ? 'Learning corrections' : 'Information flowing to the arm'} · ${step} of ${LAYER_COUNT} layers reached · ${barrier ? 'valves shut' : `${passed} valves open`}`;
 
@@ -338,7 +336,7 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
       figureId="mot-insulation"
       className={className}
       kicker="Knowledge insulation"
-      heading="Protecting language also speeds up learning robot movements"
+      heading="Which training signals reach the backbone?"
       controls={
         <button
           data-brand-control-id="control:selection"
@@ -348,7 +346,7 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
           onClick={toggleStopGradient}
           className={INSTRUMENT_TOGGLE_CLASS}
         >
-          Protect language skills: {stopGradient ? 'On' : 'Off'}
+          Block expert updates to the backbone: {stopGradient ? 'On' : 'Off'}
         </button>
       }
       adjust={
@@ -405,14 +403,14 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
           style={{ ['--anatomy-view-width' as string]: `${WIDTH}px` }}
           footer={
             <>
-              <span data-anatomy-hint="" className="font-sans text-[12px] leading-normal text-text-dim">
-                <span data-figure-annotation="">{note}</span>
+              <span data-anatomy-hint="" className="font-sans text-sm leading-normal text-text-dim">
+                <span data-figure-annotation="">{flow}</span>
               </span>
               <span
                 ref={readoutRef}
                 data-figure-readout=""
                 data-readout=""
-                className="ml-auto text-right font-mono text-[12px] leading-normal tabular-nums text-text"
+                className="ml-auto text-right font-sans text-base leading-normal tabular-nums text-text"
               >
                 {readout}
               </span>
@@ -433,7 +431,7 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
                 className="iso-svg"
                 viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
                 role="img"
-                aria-label={`Mixture-of-Transformers diagram. ${passDescription}`}
+                aria-label="Mixture-of-Transformers diagram showing the backbone and action expert"
                 aria-describedby={descriptionId}
                 focusable="false"
                 data-testid="mot-diagram"
@@ -479,7 +477,7 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
           </div>
         </FigureStage>
       }
-      caption="With the backbone shielded, π0.5 + KI matched π0 at table bussing in 7.5 times fewer steps."
+      caption="To reach comparable table-bussing performance, π0 took 7.5 times as many training steps as π0.5 with knowledge insulation."
       method={
         <>
           <p>
@@ -512,7 +510,7 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
             id={descriptionId}
             form="state"
             summary="Current MoT pass"
-            description={`${pass === 'forward' ? 'Forward' : 'Backward'} pass at depth ${step} of ${LAYER_COUNT} keeps backbone supervision on ${SUPERVISION_LABEL[supervision]}, language following at ${score} of 100, and the separately reported ${TRAINING_STEP_SPEEDUP}x fewer training steps for the π0.5 + KI generalist versus π0 at similar table-bussing performance; the stop-gradient is ${stopGradient ? 'on' : 'off'} so expert gradients ${stopGradient ? 'stay inside the action expert' : 'cross into the backbone'}.`}
+            description={description}
             states={[
               { label: 'pass', value: pass },
               { label: 'depth', value: `${step} / ${LAYER_COUNT}` },

@@ -14,7 +14,10 @@ const parsed = matter(article);
 
 describe('comparison current claim corrections', () => {
   it('shows the Bagel evaluation scope and use terms alongside its released weights', () => {
-    render(<ComparisonMatrix />);
+    const { container } = render(<ComparisonMatrix />);
+    const checkpoint = container.querySelector('[data-method-card="bagel-robotics-1"] a');
+    expect(checkpoint).toHaveTextContent('cp1000 (commercial or for-profit use requires a paid license)');
+    expect(checkpoint).toHaveAttribute('href', getCitation('bagel-robotics-checkpoint-2026')?.url);
     const row = screen.getByRole('row', { name: /^Bagel-Robotics-1 / });
     expect(row).toHaveTextContent('32 / 16');
     expect(row).toHaveTextContent('does not establish transfer across robots');

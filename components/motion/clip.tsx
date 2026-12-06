@@ -22,12 +22,13 @@
  * does. A playing clip pauses when it leaves the viewport or the tab
  * hides, matching the player contract the live scenes keep.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { FigureStage } from '@/components/motion/figure-frame';
 import {
   INSTRUMENT_PRIMARY_CONTROL_CLASS,
   InstrumentFigure,
 } from '@/components/ui/instrument';
+import { useHydrated } from '@/components/ui/use-hydrated';
 import { words } from '@/lib/figure-system-paint';
 import { getMotionClip } from '@/lib/motion-clips';
 
@@ -40,8 +41,18 @@ export interface ClipProps {
 export function Clip({ id, className }: ClipProps) {
   const clip = getMotionClip(id);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const interactive = useHydrated();
   const [posterVisible, setPosterVisible] = useState(true);
   const [playing, setPlaying] = useState(false);
+
+  // The reader may have started the native player before the scripts arrived.
+  const attachVideo = useCallback((video: HTMLVideoElement | null) => {
+    videoRef.current = video;
+    if (video) {
+      setPosterVisible(video.readyState < video.HAVE_CURRENT_DATA);
+      setPlaying(!video.paused && !video.ended);
+    }
+  }, []);
 
   const togglePlay = () => {
     const video = videoRef.current;
@@ -108,13 +119,13 @@ export function Clip({ id, className }: ClipProps) {
       kicker={clip.kicker}
       heading={clip.headline}
       controls={
-        <ClipPlayButton playing={playing} onToggle={togglePlay} />
+        interactive ? <ClipPlayButton playing={playing} onToggle={togglePlay} /> : undefined
       }
       stage={
         <FigureStage data-motion-clip-stage>
           <div className="relative">
             <video
-              ref={videoRef}
+              ref={attachVideo}
               controls
               controlsList="nodownload noremoteplayback"
               disablePictureInPicture
@@ -141,7 +152,7 @@ export function Clip({ id, className }: ClipProps) {
                 label="Captions"
               />
             </video>
-            {posterVisible && (
+            {interactive && posterVisible && (
               // Chrome can draw an idle spinner over a native poster even
               // after the PNG has loaded. Keep its controls exposed below
               // this inert still until the first frame has decoded.

@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import { Badge, Table, type Column } from '@/components/ui';
 
 /**
@@ -17,10 +17,10 @@ type MethodRow = {
   mechanism: string;
   result: string;
   evidence: EvidenceClass;
-  /** true: the named source states a code release; null: source-scoped not disclosed. */
-  open: boolean | null;
   /** Canonical source scope for this row, not inferred from available evidence. */
-  sourceIds: readonly string[];
+  sourceIds: readonly [string, ...string[]];
+  publication?: { name: string; url: string };
+  release: { name: string; url: string };
   opennessNote: string;
 };
 
@@ -29,101 +29,103 @@ const ROWS: MethodRow[] = [
     method: 'DPPO',
     year: 2024,
     mechanism:
-      'PPO over Gaussian denoising transitions in a two-layer MDP; separate environment and denoising discounts; selected final denoising steps can be fine-tuned',
+      "The reward updates the last steps that turn a noise sample into a move. The robot can keep the earlier denoising steps fixed.",
     result:
-      'Paper-specific Robomimic comparisons; zero-shot One-leg hardware transfer: 16/20 trials at 10 Hz. Not a universal sample-efficiency or wall-clock winner',
-    evidence: 'preprint',
-    // Code is announced by the paper; weights, license and repository contents are not audited here.
-    open: true,
+      'A policy trained in simulation assembled a furniture leg in 16 of 20 hardware trials at 10 Hz.',
+    evidence: 'peer-reviewed',
+    publication: { name: "ICLR 2025", url: "https://proceedings.iclr.cc/paper_files/paper/2025/hash/c0749c39aaff9e9e4c91f7118bf21b1e-Abstract-Conference.html" },
     sourceIds: ["dppo-2024"],
-    opennessNote: "DPPO v3 announces a website with code; repository contents, weights and license terms were not inspected.",
+    release: { name: "MIT code", url: "https://github.com/irom-lab/dppo/tree/cc7234ad7ff39a8f32de3af903606723a16f0648" },
+    opennessNote: "Training and evaluation scripts use separate settings. The README links pretrained policies for starting a run.",
   },
   {
     method: 'ConRFT',
     year: 2025,
     mechanism:
-      'Frozen Octo-small encoders and backbone; consistency action head with BC and Q objectives offline and online, plus human takeovers',
+      "Octo keeps its vision and language backbone fixed. Its action head learns from demonstrations and from attempts a person can correct.",
     result:
-      'Table I: 96.3% mean on 8 Franka tasks, 20 trials per task; 15 to 90 min online (the text says 45 to 90); rounded 144% relative gain over offline Cal-ConRFT',
-    evidence: 'preprint',
-    // Code is announced by the paper; weights, license and repository contents are not audited here.
-    open: true,
+      "On eight Franka tasks, the mean success rate was 96.3% over 20 trials per task. The timing table lists 15 to 90 minutes online. The text says 45 to 90.",
+    evidence: 'peer-reviewed',
+    publication: { name: "RSS 2025", url: "https://www.roboticsproceedings.org/rss21/p019.html" },
     sourceIds: ["conrft-2025"],
-    opennessNote: "ConRFT v2 states that videos and code are available on its project site; weights and license terms are not established by the inspected paper.",
+    release: { name: "Apache-2.0 code", url: "https://github.com/cccedric/conrft/tree/a779fde7fa5db5a469960a8490c100f35b41b49e" },
+    opennessNote: "The release includes Octo fine-tuning, demonstration collection and reward-classifier training scripts.",
   },
   {
     method: 'Recap (π*0.6)',
     year: 2025,
     mechanism:
-      'Negative remaining-step values with a failure penalty; reward-inclusive advantage is thresholded into a conditioning token. Supervised-style extraction still trains the action expert',
+      "A value model estimates steps remaining and penalises failure. The policy learns a label for moves that did better than expected.",
     result:
-      'Double-espresso throughput more than 2x versus offline RL + SFT; the paper\'s 90%+ summary excludes diverse laundry, and its box chart reports subtask success',
+      "The robot more than doubled successful double espressos per hour against offline RL plus imitation. The reported 90% success threshold excluded diverse laundry.",
     evidence: 'vendor-reported',
-    open: null,
     sourceIds: ["pistar06-2025","pistar06-blog-2025","pi06-model-card-2025"],
-    opennessNote: "Inspected Physical Intelligence report, companion blog and model card: checkpoint availability and model-specific license terms are not established. This is not a claim that the model is closed.",
+    release: { name: "Model card", url: "https://website.pi-asset.com/pi06star/PI06_model_card.pdf" },
+    opennessNote: "The company describes the base policy and its training. Repeating the espresso result requires the task-specific policy.",
   },
   {
     method: 'pi_RL',
-    year: 2026,
+    year: 2025,
     mechanism:
-      'Online PPO: Flow-Noise uses learned Gaussian transition noise and joint denoising-path likelihood; Flow-SDE uses transition likelihoods in a two-layer MDP',
+      "PPO updates the flow policy as its actions are denoised. The authors test both learned noise and a stochastic flow model.",
     result:
-      'In-distribution gains for π0 and π0.5 across four simulation benchmarks; out-of-distribution gains do not consistently extend to unseen MetaWorld tasks. Separate Franka transfer test; paper-reported code release, not a weight or license claim',
+      'The authors trained π0 and π0.5 on four simulation benchmarks. Gains varied on held-out MetaWorld tasks. A separate transfer test used a Franka arm.',
     evidence: 'preprint',
-    open: true,
     sourceIds: ["pi-rl-2026"],
-    opennessNote: "The printed pi_RL v3 paper states a code release; a particular downloadable weight checkpoint and its license are not established.",
+    release: { name: "Apache-2.0 code", url: "https://github.com/RLinf/RLinf/tree/a2d25716dbe1237535b666e80de29bc31c59516e" },
+    opennessNote: "RLinf supplies training and evaluation configurations. Each specifies which checkpoint to load.",
   },
   {
     method: 'Residual RL (PLD)',
     year: 2025,
     mechanism:
-      'Frozen VLA prior, off-policy residual specialists, hybrid recovery-data collection, then SFT of the generalist',
+      "Specialist policies correct actions from a fixed base policy. The base policy then learns to copy the corrections.",
     result:
-      'OpenVLA-labeled model: 99.2% across 3 LIBERO suites, 50 trials per task; Octo: 96.6% across 4 Simpler tasks; Franka: 30/30 on each of 2 tasks; YAM: at least 1 h with recovery, not 100% one-shot success',
-    evidence: 'preprint',
-    open: null,
+      "In simulation, OpenVLA reached 99.2% across three LIBERO suites and Octo reached 96.6% across four Simpler tasks. The Franka arm finished 30 of 30 trials on each of two tasks.",
+    evidence: 'peer-reviewed',
+    publication: { name: "ICLR 2026", url: "https://openreview.net/forum?id=eUGoqrZ6Ea" },
     sourceIds: ["pld-2026"],
-    opennessNote: "The inspected PLD v1 preprint does not establish a PLD code or weight release; mentions of open-source code refer to baseline models, not PLD release terms.",
+    release: { name: "Project page", url: "https://wenlixiao.com/self-improve-VLA-PLD/" },
+    opennessNote: "The authors share the paper and videos. The project page has no download for the trained policies.",
   },
   {
     method: 'HIL-SERL',
     year: 2024,
     mechanism:
-      'RLPD with demonstration and online buffers plus human corrections; Jenga whipping uses demonstrations without online corrections',
+      "The robot learns from recorded demonstrations and new attempts. A person can intervene. The Jenga experiment used demonstrations alone for human guidance.",
     result:
-      'Table 1a: 100% observed success (100 trials per task; IKEA whole assembly 10 trials); 1 to 2.5 h for nearly all tasks, 6 h for timing belt. Imitation comparison: 49.7% vs 100%, 9.6 s vs 5.4 s',
-    evidence: 'preprint',
-    open: true,
+      "Most tasks used 1 to 2.5 hours of training. Timing-belt assembly took six hours. The full IKEA assembly had 10 evaluation trials. Individual tasks had 100.",
+    evidence: 'peer-reviewed',
+    publication: { name: "Science Robotics, 2025", url: "https://doi.org/10.1126/scirobotics.ads5033" },
     sourceIds: ["hil-serl-2024"],
-    opennessNote: "The retained HIL-SERL body points to accompanying videos and code; its body revision, repository contents, weights and license terms are not independently established here.",
+    release: { name: "Apache-2.0 code", url: "https://github.com/rail-berkeley/hil-serl/tree/c32939bccb65f3b8c43a9f9add3d322d4ab0264a" },
+    opennessNote: "The release includes robot environments and examples for collecting demonstrations, training and evaluation.",
   },
   {
     method: 'EXPO-FT',
     year: 2026,
     mechanism:
-      'On-the-fly selection of the value-maximizing candidate between π0.5 action chunks and lightweight Gaussian edits, with human teleoperation corrections during online training',
+      "An editor changes short sequences proposed by π0.5. A value model chooses between the original and edited sequences. A person can correct the arm.",
     result:
-      '30/30 successes on every evaluated task, average 19.1 minutes of online robot data (eight task variants); on the four-task comparison, baselines average 5.5 to 20.5 of 30',
-    evidence: 'preprint',
-    // The paper's abstract states an open-source codebase release;
-    // repository contents, weights and license terms were not inspected.
-    open: true,
-    sourceIds: ["expo-ft-2026"],
-    opennessNote: "The EXPO-FT paper states an open-source codebase release; repository contents, weights and license terms were not inspected.",
+      'The arm finished 30 of 30 trials on each of eight task variants. It took an average of 19.1 minutes of online robot interaction per variant.',
+    evidence: 'peer-reviewed',
+    publication: { name: "CoRL 2026", url: "https://openreview.net/forum?id=U3Nmrhun8B" },
+    sourceIds: ["expo-ft-2026", "expo-ft-code-2026"],
+    release: { name: "MIT code", url: "https://github.com/pd-perry/expo-ft/tree/88e9219cb307eef56fd9f36bf66a2d1f20a9570a" },
+    opennessNote: "The examples use demonstrations from a DROID arm and a checkpoint trained for the task.",
   },
   {
     method: 'DSRL',
     year: 2025,
     mechanism:
-      'RL over a frozen diffusion policy\'s latent-noise space with black-box access to the base policy; base weights stay fixed',
+      "The policy keeps its weights fixed. A second policy chooses the starting noise that will lead to a better action.",
     result:
-      "19/30 average on EXPO-FT's four-task comparison; its own evaluation demonstrates real-world autonomous improvement of diffusion policies and pretrained generalists",
-    evidence: 'preprint',
-    open: true,
+      "In the EXPO-FT comparison, DSRL pocketed 25 of 30 pool shots and inserted 12 of 30 flowers. Its four-task average was 19 of 30.",
+    evidence: 'peer-reviewed',
+    publication: { name: "CoRL 2025", url: "https://proceedings.mlr.press/v305/wagenmaker25a.html" },
     sourceIds: ["dsrl-2025","dsrl-site-2025","dsrl-repo-2025","expo-ft-2026"],
-    opennessNote: "The DSRL project site links code for its Robomimic, Gym, WidowX and π0 experiments; the Robomimic/Gym repository links base-policy checkpoints and has no license file.",
+    release: { name: "Simulation code", url: "https://github.com/ajwagen/dsrl/tree/8d21b9cf55459f022c0e769bca1343edd9d30e5a" },
+    opennessNote: "The Robomimic and Gym repository links base policies. This revision has no licence file.",
   },
 ];
 
@@ -134,45 +136,71 @@ const EVIDENCE_BADGE: Record<EvidenceClass, ReactNode> = {
 };
 
 const COLUMNS: Column<MethodRow>[] = [
-  { key: 'method', header: 'Method', sortable: true },
-  { key: 'year', header: 'Year', sortable: true, numeric: true },
+  {
+    key: 'method', header: 'Method', sortable: true,
+    render: row => <a data-brand-control-id="control:link-focus" href={`#ref-${row.sourceIds[0]}`}>{row.method}</a>,
+  },
+  { key: 'year', header: 'First report', sortable: true, numeric: true },
   { key: 'mechanism', header: 'Mechanism' },
   { key: 'result', header: 'Headline result' },
   {
     key: 'evidence',
     header: 'Evidence',
     sortable: true,
-    render: (row) => EVIDENCE_BADGE[row.evidence],
+    render: row => (
+      <div>
+        {EVIDENCE_BADGE[row.evidence]}
+        {row.publication && <a href={row.publication.url} data-brand-control-id="control:link-focus" className="mt-1 block">{row.publication.name}</a>}
+      </div>
+    ),
   },
   {
-    key: 'open',
+    key: 'opennessNote',
     header: 'Openness',
     render: (row) => (
       <div>
-        {row.open === null ? (
-          <span className="text-text-dim">not disclosed</span>
-        ) : row.open ? (
-          <Badge variant="ok">code</Badge>
-        ) : (
-          <Badge>closed</Badge>
-        )}
+        <a href={row.release.url} data-brand-control-id="control:link-focus">{row.release.name}</a>
         <span className="mt-1 block text-sm text-text-dim">{row.opennessNote}</span>
       </div>
     ),
-    sortValue: (row) =>
-      row.open === null ? null : row.open ? 'code' : 'closed',
   },
 ];
 
+const byFirstReport = [...ROWS].sort((a, b) => a.year - b.year);
+const detailColumns = COLUMNS.filter(column => column.key !== 'method' && column.key !== 'year');
+
 export function RlMethodsTable({ className }: { className?: string }) {
+  const viewId = useId();
   return (
-    <Table
-      interactiveId="RlMethodsTable"
-      className={className}
-      caption="Eight RL fine-tuning results, each measured under its own source's protocol."
-      columns={COLUMNS}
-      rows={ROWS}
-      initialSort={{ key: 'year', direction: 'asc' }}
-    />
+    <div className={className} data-article-interactive="RlMethodsTable">
+      <input id={viewId} type="checkbox" className="peer mr-2 hidden accent-accent max-md:inline-block" data-brand-control-id="control:selection" />
+      <label htmlFor={viewId} className="hidden min-h-10 cursor-pointer items-center font-sans text-sm max-md:inline-flex">Compare methods side by side</label>
+      <div className="hidden peer-checked:block md:block">
+        <Table
+          caption="Eight training methods, with the study and files for each result."
+          columns={COLUMNS}
+          rows={ROWS}
+          initialSort={{ key: 'year', direction: 'asc' }}
+        />
+      </div>
+      <section aria-label="Results and releases by training method" className="hidden max-md:block peer-checked:hidden" data-pagefind-ignore>
+        {byFirstReport.map(row => (
+          <details key={row.method} className="my-2">
+            <summary className="cursor-pointer py-2 font-semibold">{row.method} <span className="font-normal text-text-dim">· {row.year}</span></summary>
+            <dl className="mb-2 mt-1 space-y-3">
+              {detailColumns.map(column => (
+                <div key={column.key}>
+                  <dt className="font-sans text-sm font-semibold">{column.header}</dt>
+                  <dd className="m-0 font-sans text-base leading-snug">
+                    {column.render ? column.render(row) : String(row[column.key])}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <a href={`#ref-${row.sourceIds[0]}`} data-brand-control-id="control:link-focus">Read the {row.method} study</a>
+          </details>
+        ))}
+      </section>
+    </div>
   );
 }

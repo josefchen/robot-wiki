@@ -95,7 +95,7 @@ export const MODES: readonly CollaborativeMode[] = [
     name: 'Power and force limiting',
     short: 'power + force',
     constraint:
-      'Contact between the robot and the person is permitted, and safety comes from bounding what the contact can do: the transient force of an impact is held under a biomechanical threshold stated per body region, so the collision happens but the injury does not.',
+      'Power and force limiting bounds contact with the robot. Real applications assess the body region, contact area and whether a person could be trapped. Here a spring model estimates the peak force of one brief impact.',
     readout: 'force',
   },
 ] as const;
@@ -321,20 +321,13 @@ export interface Verdict {
   separationSatisfied: boolean;
   /** True when the peak transient force stays under the shared limit. */
   forceSatisfied: boolean;
-  /** Ids of the modes this speed pair could legally run under. */
+  /** Modes whose schematic checks fit these settings. */
   satisfiedModes: ModeId[];
-  /** One sentence naming what the current settings do and do not permit. */
+  /** The two calculated comparisons for these settings. */
   summary: string;
 }
 
-/**
- * Which modes the current settings satisfy.
- *
- * Monitored stop and hand guiding are always in the satisfied set, and
- * that is the substantive claim rather than a default: neither mode
- * permits autonomous motion beside a person, so no speed setting can
- * violate them. They are the fallback the other two modes fall back TO.
- */
+/** Compare the drawn gap and the study's reference force. The other two modes are procedural. */
 export function verdict(
   robotSpeedMs: number,
   humanSpeedMs: number,
@@ -347,20 +340,10 @@ export function verdict(
   if (separationSatisfied) satisfiedModes.push('speed-separation');
   if (forceSatisfied) satisfiedModes.push('power-force');
 
-  let summary: string;
-  if (separationSatisfied && forceSatisfied) {
-    summary =
-      'Both continuous-motion modes are available at these speeds: the protective separation distance fits inside the cell, and an impact would land under the contact-force limit.';
-  } else if (separationSatisfied) {
-    summary =
-      'Speed and separation monitoring is available at these speeds, but power and force limiting is not: an impact at this robot speed would exceed the contact-force limit, so contact must be prevented rather than survived.';
-  } else if (forceSatisfied) {
-    summary =
-      'Power and force limiting is available at these speeds, but speed and separation monitoring is not: the protective separation distance no longer fits inside the cell, so the robot has to be allowed to touch the operator rather than kept away from them.';
-  } else {
-    summary =
-      'Neither continuous-motion mode is available at these speeds. The protective separation distance overruns the cell and an impact would exceed the contact-force limit, which leaves a monitored stop or hand guiding as the only options.';
-  }
+  const gap = separationSatisfied ? 'fits within' : 'exceeds';
+  const peak = forceSatisfied ? 'at or below' : 'above';
+  const summary = `The calculated gap ${gap} the drawn cell. The modeled impact is ${peak} the study reference.`;
+
   return { separationSatisfied, forceSatisfied, satisfiedModes, summary };
 }
 

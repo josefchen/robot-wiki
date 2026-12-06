@@ -264,7 +264,8 @@ export function KinematicTwin({ className }: { className?: string }) {
               width={WIDTH}
               height={HEIGHT}
               describedBy={drawingId}
-              label={`A small printed leader arm clamped to a bench beside the robot arm it drives, with the same joints. Each arm's shoulder and elbow carries a dial. The leader's shoulder reads ${reading.shoulder} degrees and its elbow ${reading.elbow} degrees, and the robot's dials read the same.`}
+              label="Leader and follower arms with matching joint dials"
+              description={`A small printed leader arm clamped to a bench beside the robot arm it drives, with the same joints. Each arm's shoulder and elbow carries a dial. The leader's shoulder reads ${reading.shoulder} degrees and its elbow ${reading.elbow} degrees, and the robot's dials read the same.`}
             >
               {PARTS.map((part, index) => {
                 if (part.kind !== 'slot') return <PartView key={index} part={part} />;
