@@ -8,6 +8,7 @@ import { DEVELOPMENTS } from '../../data/now.ts';
 import { checkSourceUpdates, gitProjectHead, collectProjects, currentPaperStatus, parseRoboticsListing, reviewDatedReadings } from '../../scripts/review-source-updates.mjs';
 import { checkGuidedTouch } from '../../scripts/review-execution-evidence.mjs';
 import { checkAriseEdits } from '../../scripts/review-action-evidence.mjs';
+import { checkRetestedArrangements } from '../../scripts/review-transfer-evidence.mjs';
 import { checkWakeFields } from '../../scripts/review-dataset-evidence.mjs';
 import { checkMarketWriting } from '../../scripts/review-market-writing.mjs';
 import { rankTableOverlap } from '../../scripts/review-table-overlap.mjs';
@@ -16,6 +17,18 @@ import { readPublic, runEvidenceChecks } from '../../scripts/review-trial-counts
 const id = '2611.12345';
 
 describe('published correction and collection units', () => {
+  it('scores both policies on the physical starts retained after correction', async () => {
+    const url = 'https://arxiv.org/html/2612.05579v1#A4.SS7';
+    const read = async () => '<section id="A4.SS7">Of the 16 cases, 12 edits are judged locally correct and 8 lead to whole-task success. ' +
+      'We evaluate on the 8 initial arrangements of the retained corrections. 3 cases change from failure to success, ' +
+      '1 succeed under both policies, 4 fail under both, and none changes from success to failure.</section>';
+    const passage = '16 failed runs on a physical arm. We kept the 8 runs that finished the task. From those same 8 starting arrangements, ' +
+      'the updated policy finished **4 of 8**. Training longer on the original data finished **1 of 8**. <Cite id="agentic-hill-climbing-2026" /> ' + url;
+    expect(await checkRetestedArrangements(passage, read)).toMatchObject({ attempts: 16, retained: 8, updated: 4, baseline: 1, matches: true });
+    expect((await checkRetestedArrangements(passage.replace('those same 8', '8 new'), read)).matches).toBe(false);
+    expect((await checkRetestedArrangements(passage.replace('4 of 8', '4 of 12'), read)).matches).toBe(false);
+  });
+
   it('keeps the cable editing method attached to its count, even if the table changes order', async () => {
     const url = 'https://arxiv.org/html/2612.00146v1#S5.T4';
     const read = async () => '<figure id="S5.T4"><figcaption>Cable Routing, round 1. Each condition has 20 rollouts.</figcaption>' +

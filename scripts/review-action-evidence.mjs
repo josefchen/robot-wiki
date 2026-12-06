@@ -3,6 +3,7 @@ import { promisify } from 'node:util';
 import { JSDOM } from 'jsdom';
 import { TRANSIENT_CONTACT_LIMIT_N } from '../lib/force-limits.ts';
 import { DEVELOPMENTS } from '../data/now.ts';
+import { CITATIONS } from '../data/citations.ts';
 import { ACT_CHUNK_FIGURE_URL, ACT_CHUNK_RUNS } from '../lib/chunk-size.ts';
 
 const exec = promisify(execFile);
@@ -159,7 +160,8 @@ export async function checkSmolPretraining(body, roadmap, read) {
 }
 
 export async function checkSudoPicks(body, read) {
-  const url = 'https://www.sudo.ai/#section-00';
+  const report = CITATIONS.find(source => source.id === 'sudo-r1-picking-2026');
+  const url = new URL('#section-00', report.url).href;
   const dom = new JSDOM(await read(url));
   try {
     const island = [...dom.window.document.querySelectorAll('astro-island[props]')]

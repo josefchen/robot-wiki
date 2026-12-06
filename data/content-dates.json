@@ -78,7 +78,7 @@
     },
     "data-hardware/evaluation-crisis": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-12-06T12:49:10Z"
+      "modified": "2026-12-06T13:11:14Z"
     },
     "data-hardware/hardware-taxonomy": {
       "published": "2026-08-09T19:01:27Z",
@@ -138,7 +138,7 @@
     },
     "frontier/zero-shot-and-one-shot": {
       "published": "2026-12-04T17:36:19Z",
-      "modified": "2026-12-06T11:12:56Z"
+      "modified": "2026-12-06T13:11:14Z"
     },
     "manipulation/action-chunking": {
       "published": "2026-08-07T21:41:23Z",
@@ -287,7 +287,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-06T12:49:10Z"
+      "modified": "2026-12-06T13:11:14Z"
     },
     "/manipulation/": {
       "modified": "2026-12-06T12:39:23Z"

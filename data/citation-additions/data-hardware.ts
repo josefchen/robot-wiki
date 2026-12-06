@@ -260,7 +260,7 @@ export const ADDITIONS: Citation[] = [
   },
   {
     id: 'sudo-r1-picking-2026', title: '#sudo R1: Teaching Robots to Act, Starting from Simulation Alone',
-    authors: ['sudo robotics team'], year: 2026, venue: 'sudo robotics', url: 'https://www.sudo.ai/', type: 'blog',
+    authors: ['sudo robotics team'], year: 2026, venue: 'sudo robotics', url: 'https://www.sudo.ai/en/blog/sudo-r1', type: 'blog',
   },
   {
     id: 'rlinf-diffusionart-libero-2026', title: 'DiffusionART on LIBERO Object and Spatial',

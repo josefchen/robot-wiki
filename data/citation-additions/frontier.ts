@@ -7,6 +7,12 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'agentic-hill-climbing-2026', title: 'Agentic Hill Climbing: Test-Time Policy Optimization for Robot Learning',
+    authors: ['Wenxuan Yuan', 'Haoyu Wang', 'Yiming Yang', 'Xiaohang Tang', 'Zhuo Sun', 'Xiaoyuan Cheng'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.05579',
+    url: 'https://arxiv.org/abs/2612.05579v1', type: 'paper',
+  },
+  {
     id: 'seeingtouch-2026', title: 'SeeingTouch: Grounding Touch in Vision for Contact-Rich Manipulation',
     authors: ['Zhiyuan Zhang', 'Md Rakibul Islam Prince', 'Katherine Pesetski', 'Davood Soleymanzadeh',
       'Bihao Zhang', 'Jiuzhou Lei', 'Yicong Wang', 'Parth Yadav', 'Adyaa Khera', 'Cyrus Chan',

@@ -23,6 +23,7 @@ citations:
   - replay-reinforce-2026
   - demoprior-2026
   - action-field-policy-2026
+  - agentic-hill-climbing-2026
   - twinscaler-2026
   - robosimready-2026
   - post-grasp-retrieval-2026
@@ -164,6 +165,8 @@ The authors ran five RLBench tasks with **40 unseen simulated camera placements*
 In **real-to-sim**, a recording or measurement from a physical setup helps build a simulated one. In **sim-to-real**, a policy trained or tested there is tried on hardware. MimicGen and SkillMimicGen reuse demonstrations to generate additional training trajectories. Randomizing the appearance or dynamics can widen the range of conditions covered by those trajectories <Cite id="mimicgen-2023" /> <Cite id="skillmimicgen-2024" /> <Cite id="tobin-2017" /> <Cite id="peng-2018" />.
 
 TwinScaler started with ten real demonstrations per task. It reconstructed the scene, replayed the actions to fit the physical behavior, and generated 300 simulated training trajectories per task in one comparison. Across eight tasks and four test conditions, mean physical success went from 38.13% for training on the ten real demonstrations to 77.19% for training on the 300 synthetic trajectories. A claim of transfer with zero *additional* target demonstrations would still need to disclose those first ten <Cite id="twinscaler-2026" />.
+
+Yuan and colleagues started from 70 failed runs on a physical arm. They used a simulation of each failed movement to choose an edit, then tried it on the arm. The team kept the 30 runs that finished the task and used them for training. From those same 30 starting arrangements, the updated policy finished **20 of 30**. Training longer on the original data finished **4 of 30**. Success from a new starting position is still an open question <Cite id="agentic-hill-climbing-2026" />. [Which physical runs entered training and testing?](https://arxiv.org/html/2612.05579v1#A4.SS7)
 
 A convincing image of a drawer can hide a bad joint. RoboSimReady tests whether reconstructed objects load, move and support robot interaction. SIMPLER compares policy behavior in simulation and on physical robots. Kadian and colleagues measured how well a simulator ranked navigation policies tested in the real world. These checks answer different questions about the same proposed shortcut <Cite id="robosimready-2026" /> <Cite id="simpler-2024" /> <Cite id="kadian-2019" />.
 

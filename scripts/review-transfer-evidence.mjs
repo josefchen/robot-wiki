@@ -3,6 +3,32 @@ import { JSDOM } from 'jsdom';
 import { DEVELOPMENTS } from '../data/now.ts';
 import { paperRows } from './review-action-evidence.mjs';
 
+export async function checkRetestedArrangements(body, read) {
+  const url = 'https://arxiv.org/html/2612.05579v1#A4.SS7';
+  const dom = new JSDOM(await read(url));
+  try {
+    const appendix = dom.window.document.getElementById('A4.SS7')?.textContent.replace(/\s+/g, ' ') ?? '';
+    const training = appendix.match(/Of the (\d+) cases, (\d+) edits are judged locally correct and (\d+) lead to whole-task success/i);
+    const selection = appendix.match(/evaluate on the (\d+) initial arrangements of the retained corrections/i);
+    const comparison = appendix.match(/(\d+) cases change from failure to success, (\d+) succeed under both policies, (\d+) fail under both, and none changes from success to failure/i);
+    if (!training || !selection || !comparison) throw new Error('Check which physical runs were kept, reset and retested.');
+    const [, attempts, locallyCorrect, retained] = training.map(Number);
+    const trials = Number(selection[1]);
+    const [, recovered, baseline, bothFailed] = comparison.map(Number);
+    const updated = recovered + baseline;
+    const passage = body.split(/\n\s*\n/).find(line => line.includes('<Cite id="agentic-hill-climbing-2026"')) ?? '';
+    const matches = attempts >= locallyCorrect && locallyCorrect >= retained && retained === trials && updated + bothFailed === trials &&
+      passage.includes('those same ' + trials + ' starting arrangements') && passage.includes(attempts + ' failed runs on a physical arm') &&
+      passage.includes('kept the ' + retained + ' runs that finished the task') && passage.includes(url) &&
+      passage.includes('updated policy finished **' + updated + ' of ' + trials + '**') &&
+      passage.includes('original data finished **' + baseline + ' of ' + trials + '**');
+    return { url, unit: 'whole-task finishes on physical starting arrangements retained for training',
+      attempts, locallyCorrect, retained, trials, updated, baseline, matches };
+  } finally {
+    dom.window.close();
+  }
+}
+
 export async function checkTouchTwin(body, read) {
   const url = 'https://arxiv.org/html/2611.17619v1';
   const html = await read(url);
