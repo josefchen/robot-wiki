@@ -153,6 +153,12 @@ export function parseCrossrefWork(json: unknown): CrossrefWork | null {
  */
 export function normalizeTitle(title: string): string {
   return title
+    // arXiv feeds include inline TeX in model names such as T$^2$Mem and π_{0.5}.
+    .replace(/\$([^$\n]+)\$/g, (_delimiters, math: string) => math
+      .replace(/\\pi\b/g, 'π')
+      .replace(/\\(?:texttt|mathrm)\{([A-Za-z0-9]+)\}/g, '$1')
+      .replace(/[_^]\{(\d+(?:\.\d+)?)\}/g, '$1')
+      .replace(/[_^](\d)/g, '$1'))
     .replace(/<[^>]*>/g, ' ')
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')

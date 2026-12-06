@@ -37,6 +37,7 @@ citations:
   - ego4d-2022
   - heir-intent-2026
   - heir-annotations-2026
+  - rosetta-touch-2026
   - robomind-2-2025
   - robomind-dataset-card
   - behavior-challenge-2025
@@ -101,7 +102,7 @@ ArmnetBench stores each attempt once per camera. Its single-arm files have 7,497
 
 ## Open X-Embodiment pools many labs in one format
 
-OXE (2023) is a collection of 60 datasets released by 34 labs, standardized in the RLDS episode format <Cite id="rlds-2021" />, containing more than a million trajectories and encompassing 527 skills across 22 embodiments <Cite id="open-x-embodiment-2023" />.
+In 2023, Open X-Embodiment pooled 60 datasets from 34 labs. The teams used a common episode format, RLDS <Cite id="rlds-2021" />. Together they recorded over one million real robot trajectories covering 527 skills on 22 kinds of robot <Cite id="open-x-embodiment-2023" />.
 
 Pooling data helped in four of the five small-data settings used to test RT-1-X. In a separate test, a Google robot attempted skills that appeared only in another arm’s training data. RT-2-X succeeded 75.8% of the time, compared with 27.3% for RT-2 <Cite id="open-x-embodiment-2023" />.
 
@@ -201,6 +202,18 @@ RH20T provides vision, force sensing, audio and robot action data collected from
 | PartNet | Part hierarchies <Cite id="partnet-2018" /> |
 | ABC | Parameterized curves and surfaces <Cite id="abc-models-2018" /> |
 | YCB | Real objects with scans and manipulation protocols <Cite id="ycb-models-2015" /> |
+
+### When do two touch recordings match?
+
+In Rosetta Touch, a robot pressed a ring against three different fingertips. A separate gauge measured the load as the robot pushed into each pad with 4.3 N and sideways with 0.7 N. Look at the three marks, then compare the force traces <Cite id="rosetta-touch-2026" />.
+
+<Image id="rosetta-touch-ring" />
+
+The same force occurs twice during a press, once as the load rises and again as it falls. The gel can keep a different shape on the way back. To pair frames across sensors, the researchers matched the contact location and chose the nearest measured force **within the same phase** of the same trial.
+
+Changing the physical sensor mattered even within one model. The force predictor scored 0.95 on its original DIGIT unit and 0.62 and −0.02 on two others. These are R² scores for force normal to the pad. On the last unit, always predicting its mean test force would have done slightly better. [Held-out sensor results](https://arxiv.org/html/2611.41552v1#S5)
+
+The team reports 65,805 presses across 7 sensor units. As of 6 December, the repository contains the illustrations and offers the recordings on request. The team plans to publish the full dataset under CC BY 4.0. [Project files and access terms](https://github.com/hsp-iit/rosetta-touch/tree/1b97643019510003fb38d170ecab9680ab82de3a#access)
 
 ## Where does a dataset start?
 

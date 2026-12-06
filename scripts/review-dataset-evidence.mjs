@@ -5,6 +5,28 @@ import { ROBOT_POINTS } from '../lib/data-scaling.ts';
 
 const hf = 'https://huggingface.co/api/datasets/';
 
+export async function checkRosettaPresses(body, read) {
+  const url = 'https://arxiv.org/html/2611.41552v1#S4.T2';
+  const dom = new JSDOM(await read(url));
+  try {
+    const doc = dom.window.document;
+    doc.querySelectorAll('annotation').forEach(node => node.remove());
+    const textAt = id => doc.getElementById(id)?.textContent.replace(/\s+/g, ' ').trim() ?? '';
+    const load = textAt('S1.F1').match(/([\d.]+) N normal and ([\d.]+) N tangential/);
+    const totals = textAt('S4.T2').match(/Total (\d+) units ([\d,]+)$/);
+    const scores = textAt('S5').match(/Two further DIGIT units fail \(normal force R2 ([\d.]+) and ([−-][\d.]+) against ([\d.]+)\)/);
+    if (!load || !totals || !scores) throw new Error('Check the Rosetta Touch ring load, trial total and held-out DIGIT results.');
+    return { url, unit: 'applied newtons, physical presses and normal-force R² on three DIGIT units',
+      normal: load[1], sideways: load[2], units: totals[1], presses: totals[2],
+      originalScore: scores[3], replacementScores: scores.slice(1, 3),
+      matches: body.includes('with ' + load[1] + ' N and sideways with ' + load[2] + ' N') &&
+        body.includes(totals[2] + ' presses across ' + totals[1] + ' sensor units') &&
+        body.includes('scored ' + scores[3] + ' on its original DIGIT unit and ' + scores[1] + ' and ' + scores[2] + ' on two others') };
+  } finally {
+    dom.window.close();
+  }
+}
+
 export async function checkHeirSessions(article, read) {
   const repo = 'https://huggingface.co/datasets/Anonymous-HEIR123/HEIR-Dataset';
   const revision = 'e2151fb58fd500c225add36a3b0ef33c2caf3d71';
@@ -121,7 +143,8 @@ export async function checkNestedSample(article, read) {
   const dom = new JSDOM(checkPage);
   try {
     const check = dom.window.document.body.textContent;
-    return { url, revision, path, samples, cameras, frames: info.total_frames, episodes: info.total_episodes, fps: info.fps,
+    return { url, unit: 'recorded episodes, camera streams, frames and frames per second', revision, path, samples, cameras,
+      frames: info.total_frames, episodes: info.total_episodes, fps: info.fps,
       matches: check.includes('2026-12-04') && check.includes('meta/info.json is missing or unreadable (404)') &&
         rootPaths.includes('samples') && !rootPaths.includes('meta') &&
         samples.length === 3 && samples.includes('samples/lerobot/stereo_repair') &&
@@ -145,7 +168,8 @@ export async function checkCameraFault(article, read) {
   const row = list.find(item => item.episode_id === episode);
   const flag = clip.data_issues.find(issue => issue.counted && issue.category === 'camera_fault' && issue.severity === 'medium');
   const medium = list.filter(item => item.max_severity === 'medium').length;
-  return { url, episode, reviewedClips: list.length, medium, flagSeconds: flag?.t_s, outcome: clip.completion.task_completed,
+  return { url, unit: 'reviewed clips, quality flags and seconds into the flagged recording', episode,
+    reviewedClips: list.length, medium, flagSeconds: flag?.t_s, outcome: clip.completion.task_completed,
     matches: clip._meta.episode_id === episode && row?.file === episode + '.json' && row.max_severity === 'medium' &&
       flag?.verified_by === 'frames' && clip.completion.task_completed === null &&
       article.includes('at ' + flag.t_s + ' seconds') && article.includes('in ' + medium + ' of the ' + list.length + ' clips') &&

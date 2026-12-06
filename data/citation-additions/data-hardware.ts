@@ -7,6 +7,11 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'rosetta-touch-2026', title: 'Rosetta Touch: a force-matched tactile dataset across sensors',
+    authors: ['Jingchao Hou', 'Gabriele M. Caddeo', 'Pasquale Marra', 'Francesco Donato', 'Raffaello Camoriano', 'Lorenzo Natale'],
+    year: 2026, arxiv: '2611.41552', url: 'https://arxiv.org/abs/2611.41552v1', type: 'paper',
+  },
+  {
     id: 'heir-intent-2026', title: 'HEIR: Harness Egocentric Intent for Human-Robot Interactions',
     authors: ['Yichi Zhang', 'Bo Wang', 'Zhenghan Zhu', 'Yutong Han', 'Jiayin Zou', 'Gao Kejun', 'Chang Liu',
       'Shaoxuan Xie', 'Chi Zhang', 'Shi Haoyang', 'Zongxuan Lai', 'Sen Cui', 'Guocai Yao', 'Miao Liu'],

@@ -35,9 +35,8 @@ export const citationSchema = z.object({
   year: z.union([z.number().int().min(1900).max(2100), z.literal('n.d.')]),
   accessedOn: z.string().date().optional(),
   venue: z.string().min(1).optional(),
-  /** Bare arXiv id, e.g. "2304.13705". When present, url must be its abs
-   *  page (unversioned, or versioned …vN for quotes that exist only in a
-   *  superseded version). */
+  /** Bare arXiv id for paper lookup. The URL normally points to its abs page.
+   *  Exact primary editions with another URL are bound to their ID in the registry tests. */
   arxiv: z
     .string()
     .regex(/^\d{4}\.\d{4,5}$/, 'arXiv ids look like 2304.13705')

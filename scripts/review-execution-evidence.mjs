@@ -37,6 +37,20 @@ function successes(percent, denominator) {
   return successfulTrials(percent, denominator) + ' of ' + denominator;
 }
 
+export async function checkTianjiGrasp(body, read) {
+  const url = 'https://arxiv.org/html/2610.22471v3#S11.SS6.p6.1';
+  const [columns, ...rows] = await paperRows(read, url);
+  if (columns?.[1] !== 'Trials' || columns[2] !== 'Success') throw new Error('Tianji grasp result columns changed.');
+  const model = rows.find(([task]) => task === 'Grasp the toy, grasp code written by GPT-6-Astra');
+  const human = rows.find(([task]) => task === 'Grasp the toy, human-written grasp script');
+  if (!model || !human) throw new Error('Missing one of the toy grasp conditions.');
+  const article = body.replaceAll('**', '');
+  return { url, unit: 'successful physical toy grasps / attempts, by author of grasp code',
+    model: { successful: model[2], attempts: model[1] }, human: { successful: human[2], attempts: human[1] },
+    matches: article.includes('code the model wrote, it lifted the toy in ' + model[2] + ' of ' + model[1] + ' attempts') &&
+      article.includes('script written by a person, it lifted the same toy in ' + human[2] + ' of ' + human[1] + ' attempts') };
+}
+
 export async function checkSeeingTouch(body, read) {
   const url = 'https://arxiv.org/html/2612.06044v1#S5.T5';
   const { rows, denominator } = await trialTable(url, read, /(\d+) trials per method, task, and sensor/i);

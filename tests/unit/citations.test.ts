@@ -21,6 +21,9 @@ const primaryBodyExceptions = [
   ['levine-hand-eye-2016', '1603.02199', 'https://arxiv.org/pdf/1603.02199v4'],
   // Exact BOP 2023 challenge report, printed arXiv v1 / 14 Mar 2024.
   ['bop-challenge-2023', '2403.09799', 'https://arxiv.org/html/2403.09799v1'],
+  // The authors link this preprint to RSS 2025 at agile.human2humanoid.com.
+  // Keep lookup by preprint ID while citing the published byline.
+  ['asap-2025', '2502.01143', 'https://doi.org/10.15607/RSS.2025.XXI.066'],
 ] as const;
 
 function hasBoundArxivUrl(c: Pick<Citation, 'id' | 'arxiv' | 'url'>): boolean {
@@ -38,6 +41,7 @@ describe('citation registry', () => {
     ['genesis-handover-2026', '2610.08003v2', 'Pascal Burkhard'],
     ['hwm-2026', '2604.03208v2', 'Adrien Bardes'],
     ['pace-2026', '2606.00537v3', 'Liang Lin'],
+    ['sensenova-astra-2026', '2610.22471v3', 'Felix Juefei-Xu'],
   ])('links %s to the edition that credits its listed author', (id, edition, author) => {
     const citation = getCitation(id);
     expect(citation?.url).toBe(`https://arxiv.org/abs/${edition}`);

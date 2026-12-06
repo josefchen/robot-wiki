@@ -148,8 +148,8 @@
     "minutes": 13
   },
   "data-hardware/datasets": {
-    "words": 2205,
-    "minutes": 11
+    "words": 2463,
+    "minutes": 12
   },
   "data-hardware/hardware-taxonomy": {
     "words": 3753,
@@ -172,7 +172,7 @@
     "minutes": 6
   },
   "data-hardware/data-market": {
-    "words": 3857,
+    "words": 3866,
     "minutes": 19
   },
   "data-hardware/research-arms-compared": {
@@ -252,7 +252,7 @@
     "minutes": 8
   },
   "frontier/competing-theses": {
-    "words": 2058,
+    "words": 2059,
     "minutes": 10
   },
   "frontier/bear-case": {
@@ -264,8 +264,8 @@
     "minutes": 11
   },
   "frontier/zero-shot-and-one-shot": {
-    "words": 2828,
-    "minutes": 14
+    "words": 2943,
+    "minutes": 15
   },
   "adjacent/autonomous-vehicles": {
     "words": 2703,

@@ -39,6 +39,24 @@ export type { SiteImage } from './schemas/image.ts';
 
 const ARTICLE_IMAGES: SiteImage[] = [
   {
+    id: 'rosetta-touch-ring',
+    figureKind: 'paper-figure',
+    legalBasis: 'cc-by',
+    attributionText: 'Paper figure: Jingchao Hou and colleagues / arXiv. Licence: CC BY 4.0.',
+    preservationPolicy: 'external-bytes-preserved',
+    file: '/images/rosetta-touch-ring.png',
+    alt: 'A ring pressed against three fingertips leaves a speckled arc, narrow concentric rings and a broad blurred ring. Their measured force curves nearly coincide.',
+    paperPanels: [
+      { label: 'Contact recorded by each fingertip', alt: 'From left to right, DIGIT shows a speckled arc, GelSight Mini shows thin concentric rings, and Daimon shows a broad bright ring.', x: 6, y: 50, width: 401, height: 168 },
+      { label: 'Force measured during each press', alt: 'Three colour traces follow nearly the same path. Normal force peaks near 4.3 newtons. The much smaller sideways force peaks near 0.7 newtons.', x: 406, y: 3, width: 309, height: 300 },
+    ],
+    caption: 'Each colour follows one fingertip. The upper curves show force into the pad (Fz). The lower curves show sideways force (|Ft|). The curves nearly overlap even though the ring leaves different marks.',
+    sourceName: 'arXiv', sourceUrl: 'https://arxiv.org/html/2611.41552v1#S1.F1',
+    creator: 'Jingchao Hou and colleagues', licence: 'cc-by-4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/4.0', retrieved: '2026-12-06',
+    width: 715, height: 308,
+  },
+  {
     id: 'so101-room-light',
     figureKind: 'paper-figure',
     legalBasis: 'cc-by',

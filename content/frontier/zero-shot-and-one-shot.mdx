@@ -7,6 +7,7 @@ order: 7
 status: published
 lastReviewed: "2026-12-06"
 citations:
+  - sensenova-astra-2026
   - fast-rua-2026
   - poke-aurora-2026
   - dexndf-2026
@@ -68,6 +69,12 @@ The form of the example matters. BC-Z accepts a video of a person or a language 
   answer="one"
   takeaway="Count examples supplied for the new task separately from the attempts used to test it."
 />
+
+### Who wrote the grasp script?
+
+SenseNova gave a two-handed Tianji M6S a toy to pick up. GPT-6 Astra saw the head camera and could call the robot’s controls. It saw no demonstration. With grasp code the model wrote, it lifted the toy in **0 of 3 attempts**. With a grasp script written by a person, it lifted the same toy in **3 of 3 attempts**. Neither condition involved training on the task <Cite id="sensenova-astra-2026" />.
+
+The team also reports a fourth attempt with model-written code and a human hint. It failed. Keeping it separate lets you compare the first two conditions and see exactly when a person stepped in. [Grasp conditions, trial counts and camera frames](https://arxiv.org/html/2610.22471v3#S11.SS6)
 
 ## One video, three held-out tasks
 

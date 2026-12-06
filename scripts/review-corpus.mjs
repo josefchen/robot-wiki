@@ -570,6 +570,10 @@ if (values['out-dir']) {
     }
   } else if (report.plotLabels) console.log('Plot labels unverified:', report.plotLabels.detail);
   for (const result of report.liveChecks) console.log(basename(result.article), result.unit ?? result.detail, result.status);
+  if (report.citationBylines?.status === 'checked') {
+    const { checked, divergences, unverified } = report.citationBylines;
+    console.log('Citation metadata:', checked, 'records compared,', divergences.length, 'differences,', unverified.length, 'unverified');
+  } else if (report.citationBylines) console.log('Citation metadata unavailable:', report.citationBylines.error);
   if (report.sourceUpdates) {
     const { papers, repositories, sampledPapers, marketWriting } = report.sourceUpdates;
     for (const outlet of marketWriting) {

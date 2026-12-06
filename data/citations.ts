@@ -2101,7 +2101,7 @@ export const CITATIONS: Citation[] = [
     ],
     year: 2026,
     arxiv: '2510.25889',
-    url: 'https://arxiv.org/abs/2510.25889',
+    url: 'https://arxiv.org/abs/2510.25889v3',
     type: 'paper',
   },
   {
@@ -3062,14 +3062,14 @@ export const CITATIONS: Citation[] = [
       'Jiashun Wang',
       'Zhengyi Luo',
       'Guanqi He',
-      // The observed v3 body spells Sobanbabu; arXiv abs metadata spells Sobanbab.
+      // The RSS proceedings give this spelling and the publication byline below.
       'Nikhil Sobanbabu',
       'Chaoyi Pan',
       'Zeji Yi',
       'Guannan Qu',
       'Kris Kitani',
-      'Jessica Hodgins',
-      'Linxi "Jim" Fan',
+      'Jessica K. Hodgins',
+      'Linxi Fan',
       'Yuke Zhu',
       'Changliu Liu',
       'Guanya Shi',
@@ -3077,7 +3077,7 @@ export const CITATIONS: Citation[] = [
     year: 2025,
     venue: 'RSS 2025',
     arxiv: '2502.01143',
-    url: 'https://arxiv.org/abs/2502.01143',
+    url: 'https://doi.org/10.15607/RSS.2025.XXI.066',
     type: 'paper',
   },
   {
@@ -23867,6 +23867,7 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['Stanford Vision and Learning Lab', 'Stanford Vision and Learning Lab'],
   ['Sunday Team', 'Sunday Team'],
   ['Symbotic Inc.', 'Symbotic'],
+  ['Team SenseNova', 'SenseNova'],
   ['Team Zipline', 'Zipline'],
   ['TechNode Feed', 'TechNode'],
   ['Tesla, Inc.', 'Tesla'],
