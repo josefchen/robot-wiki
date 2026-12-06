@@ -62,7 +62,7 @@
     },
     "data-hardware/datasets": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-11-24T01:10:36Z"
+      "modified": "2026-12-06T11:11:31Z"
     },
     "data-hardware/evaluation-crisis": {
       "published": "2026-08-09T19:01:27Z",
@@ -243,7 +243,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-06T08:41:07Z"
+      "modified": "2026-12-06T11:11:31Z"
     },
     "/manipulation/": {
       "modified": "2026-11-22T12:40:49Z"
