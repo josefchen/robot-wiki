@@ -31,22 +31,22 @@ export const hardwareEntrySchema = z.object({
   maker: z.string().min(2).max(80),
   category: hardwareCategorySchema,
   /** USD list or quoted price. Null when no public price exists. */
-  priceUsd: z.number().int().positive().nullable(),
+  priceUsd: z.number().multipleOf(0.01).positive().nullable(),
   /** Upper bound when the source gives a range; null otherwise. */
-  priceMaxUsd: z.number().int().positive().nullable(),
+  priceMaxUsd: z.number().multipleOf(0.01).positive().nullable(),
   /**
    * Free-text price context (original currency, bundle contents, discounts).
    * Must not contradict priceUsd.
    */
   priceNote: z.string().max(220).nullable(),
   /**
-   * When the price was observed, e.g. "Aug 2026" or "2023". Required
+   * When the price was observed, e.g. "6 Dec 2026", "Aug 2026" or "2023". Required
    * whenever priceUsd is set; every price in the guide carries an as-of
    * date because hardware pricing moves fast.
    */
   priceAsOf: z
     .string()
-    .regex(/^(?:[A-Z][a-z]{2} \d{4}|\d{4})$/)
+    .regex(/^(?:(?:(?:[1-9]|[12]\d|3[01]) )?[A-Z][a-z]{2} \d{4}|\d{4})$/)
     .nullable(),
   /** Degrees of freedom where the concept applies. Null when undisclosed. */
   dof: z.number().int().min(0).max(500).nullable(),

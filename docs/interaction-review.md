@@ -2,6 +2,8 @@
 
 ## 6 December 2026
 
+The hardware guide now distinguishes a follower arm, a teleoperation pair and a complete workstation. All 1,080 filter combinations were checked. KGeN’s 4 December X article led to two physical experiments that changed how the wiki explains wrist cameras and robot success signals. [Prices, original articles and reading checks](reviews/2026-12-06-arm-orders.md)
+
 The dataset comparison now keeps each robot dataset beside the field a reader wants to check. Recounting RoboMIND’s physical runs corrected the market guide. A December X article led back to Moonlake’s simulated bottle-sorting result and the earlier policy tested on real bottles. The same review traced an export-center launch and the five Fast-RUA checkpoints. [Source disagreements, reading checks and remaining tables](reviews/2026-12-06-dataset-sources.md)
 
 ## 5 December 2026

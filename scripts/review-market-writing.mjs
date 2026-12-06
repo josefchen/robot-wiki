@@ -7,6 +7,7 @@ const publishers = [
   ['Essence Venture Capital', 'https://essencevc.beehiiv.com/sitemap.xml', '/p/'],
   ['Stellaris Venture Partners', 'https://www.stellarisvp.com/sitemap.xml', '/blog/'],
   ['Kinetic Blocks', 'https://www.kineticblocks.com/newsletter', '/newsletter/', 'html'],
+  ['Mecka', 'https://www.mecka.ai/sitemap.xml', '/blog/'],
 ];
 
 // Retain all new titles. A title such as "Shovels become miners" can introduce

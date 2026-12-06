@@ -311,7 +311,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/hardware-price-ladder.tsx',
     route: '/data-hardware/hardware-taxonomy/',
     quantityNames: ['prices', 'arms'],
-    text: 'Listed prices for arms range from $295 to $70,000. Humanoid prices run from $2,490 to $29,900. The Jetson modules cost $2,999 to $4,999 each in orders of at least 1,000. Each axis interval multiplies the price by ten.',
+    text: 'Listed prices for arms range from $297.31 to $70,000. Humanoid prices run from $2,490 to $29,900. The Jetson modules cost $2,999 to $4,999 each in orders of at least 1,000. Each axis interval multiplies the price by ten.',
   },
   {
     component: 'DataPriceLadder',

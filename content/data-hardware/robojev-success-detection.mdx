@@ -5,8 +5,9 @@ domain: data-hardware
 slug: robojev-success-detection
 order: 12
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
+  - mecka-wetlabs-three-2026
   - lebox-2026
   - robojev-video-judge-2026
   - robojev-judge-weights-2026
@@ -92,6 +93,8 @@ Give the base model and RoboJev the **same ten frames and auxiliary views**. On 
 One person labelled the 200 community clips. Only 135 had a clear outcome. RoboJev correctly graded 126 of those, or **93.3%**. The 65 unclear clips remain in the release. Calibration asks how often events assigned a given probability actually occur. Before treating a score of 0.9 as a reliable acceptance rule on a new arm, check clips from that arm. If failures are rare, also count how many rejected clips really failed and how many failures slipped through <Cite id="robojev-judge-weights-2026" /> <Cite id="guo-calibration-2017" /> <Cite id="saito-precision-recall-2015" />.
 
 ## What would make it a good judge for your task?
+
+In Mecka’s 538 physical attempts, three policies signalled “done” on 222 runs. Human reviewers counted 143 full successes among those 222. Taking the stop signal as proof would have accepted 79 incomplete runs. This comparison tests the policies’ own signals. RoboJev was evaluated on a different set of recordings <Cite id="mecka-wetlabs-three-2026" />. [Inspect the graded attempts](https://www.mecka.ai/blog/wetlab-three-models#all-runs)
 
 **Write the finish rule.** On a box-packing task, a partial score can reward moving two objects even if the third stays out. A terminal judge needs the instruction to specify all three. On furniture assembly or tabletop insertion, make sure the last view shows whether the part stayed in place after release. Different jobs call for different observations <Cite id="crosswam-2026" /> <Cite id="beyond-binary-success-2026" /> <Cite id="furniturebench-2023" /> <Cite id="umi-bench-2026" /> <Cite id="application-oriented-evaluation-2026" />. [Score a partly packed box](/data-hardware/scoring-task-progress/)
 

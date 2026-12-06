@@ -13,6 +13,7 @@ import { checkConsecutiveChunks, checkFastRuaTrials, checkFrequencyCalls, checkG
 import { checkIndexPayout, checkMarketPrices, checkPaidDelivery, checkQuoteTerms, checkReviewScores } from './review-market-prices.mjs';
 import { checkAgiBotAttempts, checkRoboMindCounts } from './review-dataset-evidence.mjs';
 import { checkSurgicalDecisions, checkSutureTrials } from './review-surgical-decisions.mjs';
+import { checkArmOrders, checkArmParts, checkCaptureViews, checkDoneSignals } from './review-capture-evidence.mjs';
 
 async function readPublic(url) {
   const read = async () => {
@@ -266,6 +267,10 @@ async function trackerMeans(body) {
 
 export async function checkTrialCounts() {
   const checks = [
+    ['content/data-hardware/data-market.mdx', body => checkCaptureViews(body, readPublic)],
+    ['content/data-hardware/robojev-success-detection.mdx', body => checkDoneSignals(body, readPublic)],
+    ['content/data-hardware/hardware-taxonomy.mdx', body => checkArmOrders(body, readPublic)],
+    ['content/data-hardware/hardware-taxonomy.mdx', body => checkArmParts(body, readPublic)],
     ['content/rl-sim2real/testing-a-digital-twin.mdx', body => checkRoboLineTurns(body, readPublic)],
     ['content/rl-sim2real/testing-a-digital-twin.mdx', body => checkMoonlakeSorts(body, readPublic)],
     ['content/rl-sim2real/testing-a-digital-twin.mdx', body => checkWorldLabsCheckpoints(body, readPublic)],

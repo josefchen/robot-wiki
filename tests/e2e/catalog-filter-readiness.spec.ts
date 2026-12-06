@@ -6,6 +6,35 @@ const catalogs = [
 ];
 
 for (const javaScriptEnabled of [true, false]) {
+  test(`a phone keeps each hardware source beside the selected fact with scripting ${javaScriptEnabled ? 'on' : 'off'}`, async ({ browser, baseURL }) => {
+    const page = await browser.newPage({ baseURL, javaScriptEnabled, viewport: { width: 320, height: 760 } });
+    try {
+      await page.goto('/data-hardware/hardware-taxonomy/');
+      const guide = page.locator('[data-article-interactive="HardwareGuide"]');
+      const field = guide.getByRole('combobox', { name: 'Compare hardware by' });
+      const row = guide.getByRole('row').filter({ has: page.getByRole('link', { name: 'WidowX AI', exact: true }) });
+      const source = row.getByRole('link', { name: 'WidowX AI', exact: true });
+      for (const [key, expected] of Object.entries({
+        priceUsd: '$4,545.95', category: 'Arm', dof: '6', availability: 'Orderable', highlight: 'teleoperation',
+      })) {
+        await field.selectOption(key);
+        await source.scrollIntoViewIfNeeded();
+        await expect(source).toBeInViewport();
+        await expect(source).toHaveAttribute('href', 'https://store.trossenrobotics.com/products/widowx-ai');
+        await expect(row.locator(`[data-table-column="${key}"]`)).toBeVisible();
+        await expect(row.locator(`[data-table-column="${key}"]`)).toContainText(expected);
+        await expect(row.locator('td:visible')).toHaveCount(2);
+      }
+      const fits = await guide.locator('table').evaluate(t =>
+        t.getBoundingClientRect().width <= t.parentElement!.clientWidth + 1 &&
+        t.caption!.getBoundingClientRect().bottom <= t.tHead!.getBoundingClientRect().top + 1,
+      );
+      expect(fits).toBe(true);
+    } finally {
+      await page.close();
+    }
+  });
+
   test(`dataset names stay beside each selected field with scripting ${javaScriptEnabled ? 'on' : 'off'}`, async ({ browser, baseURL }) => {
     const page = await browser.newPage({ baseURL, javaScriptEnabled, viewport: { width: 320, height: 760 } });
     try {

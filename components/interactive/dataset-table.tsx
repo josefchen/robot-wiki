@@ -20,6 +20,7 @@ import {
 } from '@/lib/datasets';
 import { cx } from '@/lib/utils';
 import { useHydrated } from '@/components/ui/use-hydrated';
+import { ComparisonField } from '@/components/ui/comparison-field';
 
 /**
  * DatasetTable: the major open robot-manipulation datasets as a filterable,
@@ -226,7 +227,7 @@ export function DatasetTable({ className }: DatasetTableProps) {
   }
 
   return (
-    <div className={cx('dataset-comparison', className)} data-article-interactive="DatasetTable">
+    <div className={cx('field-comparison', className)} data-article-interactive="DatasetTable">
       <fieldset disabled={!hydrated} aria-label="Dataset filters" className="flex min-w-0 flex-wrap items-end gap-x-5 gap-y-3 [@media(scripting:none)]:hidden">
         <FilterGroup
           label="Filter by size"
@@ -279,15 +280,8 @@ export function DatasetTable({ className }: DatasetTableProps) {
           </button>
         </div>
       ) : (
-        <div key={resetCount} className="dataset-results">
-          <label className="dataset-field font-sans text-sm">
-            Compare datasets by
-            <select defaultValue="episodes" data-brand-control-id="control:selection">
-              {COLUMNS.slice(1).map((column) => (
-                <option key={column.key} value={column.key}>{column.header}</option>
-              ))}
-            </select>
-          </label>
+        <div key={resetCount} className="comparison-results">
+          <ComparisonField label="Compare datasets by" defaultField="episodes" fields={COLUMNS.slice(1)} />
           <Table
             className="mt-4"
             caption="Robot-manipulation datasets. Each name links to its source."

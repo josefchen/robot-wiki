@@ -88,7 +88,7 @@
     "minutes": 11
   },
   "rl-sim2real/humanoid-wbc": {
-    "words": 1917,
+    "words": 1952,
     "minutes": 10
   },
   "rl-sim2real/motion-retargeting": {
@@ -152,8 +152,8 @@
     "minutes": 10
   },
   "data-hardware/hardware-taxonomy": {
-    "words": 3638,
-    "minutes": 18
+    "words": 3753,
+    "minutes": 19
   },
   "data-hardware/teleop-rigs": {
     "words": 2473,
@@ -172,8 +172,8 @@
     "minutes": 6
   },
   "data-hardware/data-market": {
-    "words": 3034,
-    "minutes": 15
+    "words": 3101,
+    "minutes": 16
   },
   "data-hardware/research-arms-compared": {
     "words": 1064,
@@ -188,8 +188,8 @@
     "minutes": 17
   },
   "data-hardware/robojev-success-detection": {
-    "words": 1055,
-    "minutes": 5
+    "words": 1110,
+    "minutes": 6
   },
   "classical/kinematics": {
     "words": 1648,

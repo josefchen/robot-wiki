@@ -341,7 +341,7 @@ describe('filterHardware', () => {
       ...DEFAULT_HARDWARE_FILTERS,
       availability: 'buy',
     });
-    expect(buyable).toHaveLength(24);
+    expect(buyable).toHaveLength(23);
     expect(buyable.every((e) => e.availability === 'buy')).toBe(true);
 
     const preorders = filterHardware(HARDWARE, {
@@ -366,7 +366,7 @@ describe('filterHardware', () => {
       'tesla-optimus-3',
     ]);
 
-    // Composed: orderable hardware under $1k. The four entry arms plus
+    // Composed: orderable hardware under $1k. Three entry arms plus
     // the two tactile sensors with published retail prices.
     const composed = filterHardware(HARDWARE, {
       ...DEFAULT_HARDWARE_FILTERS,
@@ -379,7 +379,6 @@ describe('filterHardware', () => {
       'koch-v1-1',
       'so-101-self-build',
       'so-arm101-pro-assembled',
-      'so-arm101-pro-unassembled',
     ]);
   });
 
@@ -428,7 +427,7 @@ describe('filterHardware', () => {
 describe('formatPrice', () => {
   it('formats single prices and ranges with grouping', () => {
     const solo = HARDWARE.find((e) => e.id === 'solo-ai');
-    expect(formatPrice(solo as never)).toBe('$11,385');
+    expect(formatPrice(solo as never)).toBe('$11,385.95');
 
     const aloha = HARDWARE.find((e) => e.id === 'aloha-2');
     expect(formatPrice(aloha as never)).toBeNull();

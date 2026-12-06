@@ -7,6 +7,34 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'kgen-human-data-december-2026', title: '1 Million Hours Later, Robots Still Need People',
+    authors: ['KGeN'], year: 2026, venue: 'X, 4 December',
+    url: 'https://x.com/KGeN_IO/status/2128807547243037083', type: 'blog',
+  },
+  {
+    id: 'human-archive-hard3-2026', title: 'HARD-3: What Is the Best Data for VLAs?',
+    authors: ['Human Archive'], year: 2026, accessedOn: '2026-12-06',
+    url: 'https://www.humanarchive.ai/hard3.html', type: 'docs',
+  },
+  {
+    id: 'mecka-wetlabs-three-2026', title: 'Astra 6.2, Fable 5.2 and Qwen4 Max in the WetLabs Benchmark',
+    authors: [
+      'Harshavardhan Reddy Gajarla', 'Suraj Reddy', 'Davis Tyler-Dudley', 'Jason Kimchi', 'Matan Halevy',
+      'Brian Flynn', 'Duy Nguyen', 'Matthew Lam', 'Cam Rzadki', 'Enrique Moran', 'Kaiwen Yuan', 'Jason Chong', 'Josh Gao',
+    ], year: 2026, venue: 'Mecka, 21 November',
+    url: 'https://www.mecka.ai/blog/wetlab-three-models', type: 'docs',
+  },
+  {
+    id: 'blindsquare-sidewalk-data-2026', title: 'How delivery robots can help BlindSquare users navigate more safely',
+    authors: ['Ilkka Pirttimaa'], year: 2026, venue: 'BlindSquare, 29 October',
+    url: 'https://www.blindsquare.com/2026/10/29/how-delivery-robots-can-help-blindsquare-users-navigate-more-safely/', type: 'blog',
+  },
+  {
+    id: 'seeed-so-arm101-bundle-2026', title: 'Seeed SO-ARM101 Pro Unassembled Bundle',
+    authors: ['Seeed Studio'], year: 'n.d.', accessedOn: '2026-12-06',
+    url: 'https://www.seeedstudio.com/SO-ARM101-Pro-Unassembled-Bundle.html', type: 'docs',
+  },
+  {
     id: 'dongjiang-data-exports-2026', title: '全国首个“合规 + 金融”具身智能数据出海服务载体落地东疆',
     authors: ['Tianjin Dongjiang Comprehensive Bonded Zone'], year: 2026, venue: 'Dongjiang announcement, 3 December',
     url: 'https://www.dongjiang.gov.cn/contents/22/24537.html', type: 'press',

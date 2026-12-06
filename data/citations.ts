@@ -19078,9 +19078,9 @@ export const CITATIONS: Citation[] = [
     title: 'WidowX AI Robotic Arm',
     authors: ['Trossen Robotics'],
     year: 'n.d.',
-    accessedOn: '2026-10-13',
+    accessedOn: '2026-12-06',
     venue: 'Trossen Robotics product page',
-    url: 'https://www.trossenrobotics.com/widowx-ai',
+    url: 'https://store.trossenrobotics.com/products/widowx-ai',
     type: 'docs',
   },
   // unitree-r1-2026: added 2026-10-06 for data-hardware/hardware-taxonomy; fetched 2026-10-13 (HTTP 200).

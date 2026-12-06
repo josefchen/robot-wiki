@@ -4,7 +4,7 @@
 @import '../components/motion/stage.css';
 @import '../components/iso/iso.css';
 @import '../components/motion/scene-equation.css';
-@import '../components/interactive/dataset-table.css';
+@import '../components/ui/comparison-field.css';
 
 /*
  * Robot Wiki runtime tokens (Tailwind v4 CSS-first), the Pantheon

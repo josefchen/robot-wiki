@@ -63,6 +63,8 @@ const LABEL_PLACEMENT: Record<string, { anchor: 'start' | 'middle' | 'end'; dx: 
 };
 
 const pointKey = (p: PricedPoint) => `${p.rowId}-${p.end}`;
+const listedPrice = (point: PricedPoint) =>
+  point.rowId === 'limx-oli' ? `about ${usd(point.priceUsd)} at launch` : usd(point.priceUsd);
 
 const ARMS = rowPoints('arm');
 const HUMANOIDS = rowPoints('humanoid');
@@ -71,7 +73,7 @@ const priceRange = (points: PricedPoint[]) =>
   `${usd(points[0].priceUsd)} to ${usd(points[points.length - 1].priceUsd)}`;
 
 const HEADING = `Listed prices: arms ${usd(ARMS[0].priceUsd)} to ${usd(ARMS[ARMS.length - 1].priceUsd)}, humanoids ${usd(HUMANOIDS[0].priceUsd)} to ${usd(HUMANOIDS[HUMANOIDS.length - 1].priceUsd)}`;
-const CAPTION = 'The cheapest listed humanoid undercuts a WidowX AI arm; several humanoid makers list no price or do not sell openly.';
+const CAPTION = 'The assembled SO-101 price buys two arms. The WidowX base price buys one. Jetson module prices require orders of at least 1,000.';
 const DESCRIPTION = `Listed prices for arms range from ${priceRange(ARMS)}. Humanoid prices run from ${priceRange(HUMANOIDS)}. The Jetson modules cost ${priceRange(COMPUTERS)} each in orders of at least 1,000. Each axis interval multiplies the price by ten.`;
 
 function Strip({ index, points }: { index: number; points: PricedPoint[] }) {
@@ -193,7 +195,7 @@ export function HardwarePriceLadder({ className }: { className?: string }) {
             {LADDER_ROWS.map((row) => (
               <p key={row.id} className="m-0">
                 <span className="font-medium text-text">{row.label}{row.id === 'compute' ? ', per module at 1,000 units or more' : ''}, left to right: </span>
-                {rowPoints(row.id).map((point) => `${point.label} (${usd(point.priceUsd)})`).join('; ')}.
+                {rowPoints(row.id).map((point) => `${point.label} (${listedPrice(point)})`).join('; ')}.
               </p>
             ))}
           </div>
@@ -203,8 +205,8 @@ export function HardwarePriceLadder({ className }: { className?: string }) {
       method={
         <>
           <div>
-            Each dot is one maker or seller list price, dated in the buyer&apos;s guide above, on a ruler that steps by
-            ten. EngineAI SE01, Fourier GR-3 and UBTECH Walker S2 have no maker price, and Figure 03, Atlas and Optimus 3 are not on open sale.
+            Each step multiplies the price by ten. LimX announced a starting price of 158,000 yuan in July 2025.
+            Its dollar value is an approximate conversion at launch. EngineAI SE01, Fourier GR-3 and UBTECH Walker S2 have no maker price, and Figure 03, Atlas and Optimus 3 are not on open sale.
           </div>
           <ChartDescription
             id={descriptionId}
@@ -215,10 +217,11 @@ export function HardwarePriceLadder({ className }: { className?: string }) {
             columns={[
               { header: 'family' },
               { header: 'listed price (US dollars)', numeric: true },
+              { header: 'price date' },
             ]}
             rows={LADDER_POINTS.map((p) => ({
               label: p.label,
-              values: [p.row === 'compute' ? 'module, 1,000-unit minimum for this price' : LADDER_ROWS.find((row) => row.id === p.row)!.label.toLowerCase(), p.priceUsd.toLocaleString('en-US')],
+              values: [p.row === 'compute' ? 'module, 1,000-unit minimum for this price' : LADDER_ROWS.find((row) => row.id === p.row)!.label.toLowerCase(), listedPrice(p), p.priceAsOf],
             }))}
           />
         </>

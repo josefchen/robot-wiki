@@ -7,6 +7,9 @@ order: 8
 status: published
 lastReviewed: "2026-12-06"
 citations:
+  - kgen-human-data-december-2026
+  - human-archive-hard3-2026
+  - blindsquare-sidewalk-data-2026
   - dongjiang-data-exports-2026
   - kinetic-market-first-month-2026
   - serve-link-bedrock-2026
@@ -161,15 +164,21 @@ Nexscient says a U.S. robotics customer accepted and paid for more than 28,000 h
 
 Roughly nine in ten organizations that registered with Kinetic Blocks in its first month wanted to sell data. The marketplace says buyers and sellers exchanged samples and agreed on terms by email or Teams <Cite id="kinetic-market-first-month-2026" />.
 
-Serve Robotics announced a catalog of sidewalk recordings and named Bedrock Robotics as a customer. The product Serve identifies for Bedrock is Serve Link, which connects construction machines over Wi-Fi, cellular and satellite. Counting Bedrock as a buyer of footage would require evidence of a separate license <Cite id="serve-link-bedrock-2026" />.
+Serve Robotics announced a catalog of sidewalk recordings alongside its connectivity service. Its named customer, Bedrock Robotics, uses Serve Link to connect construction machines over Wi-Fi, cellular and satellite <Cite id="serve-link-bedrock-2026" />.
 
 In her 1 December report, Michelle Sun describes robot makers collecting their own data <Cite id="sun-physical-ai-december-2026" />. Figure built Index after vendors struggled to deliver enough varied tasks for Helix <Cite id="figure-index-2026" />. On 5 December its app page showed 28.5 million video uploads and \$35 million paid to contributors. An hourly rate also needs the duration of accepted footage <Cite id="figure-index-contributions" />. [Sun’s original X article](https://x.com/michellelsun/status/2127768892579913926)
+
+### When does a data order become a payment?
+
+On 4 December, construction group Advance JV ordered \$1 million of robot training data from HF Helios. The order calls for December batches, with full payment due by 15 January 2027 if the buyer accepts each batch. The year’s \$3 million ceiling includes up to \$2 million of optional orders. The supplier describes force readings synchronized with video and trajectories labelled by task outcome. It gives no price per hour <Cite id="fofo-construction-order-2026" />.
+
+A collection pilot is an earlier step. In its 1 December filing, workforce company Youlife named two pilot cities, Ji’an and Jiangmen, where it plans to use its vocational training network to record physical work. The filing identifies neither a paying customer nor a volume of accepted data <Cite id="youlife-collection-pilots-2026" />.
 
 ### Who can sell the footage?
 
 In its 20 August filing, 51World reported orders for more than 10,000 AperData equipment sets <Cite id="51world-aperdata-orders-2026" />. On 4 December it showed the full range, including head and wrist cameras. Founder Li Yi said partners would handle data sales <Cite id="51world-collection-partners-2026" />. An hourly footage price would require the amount paid for recordings and the hours the buyer accepted.
 
-In July 2025, Will Quist at Slow Ventures proposed financing robot leases and refurbishing the machines for resale <Cite id="quist-robot-leasing-2025" />. A lab buying footage from a leased robot has a separate question for the operator. Who has permission to license these recordings?
+In July 2025, Will Quist at Slow Ventures proposed financing robot leases and refurbishing the machines for resale <Cite id="quist-robot-leasing-2025" />. A lab buying footage from a leased robot has a separate question for the operator. Who has permission to license these recordings? Consider what the fleet actually shares. BlindSquare says Coco’s delivery robots send it obstacle observations so pedestrians can hear about a blocked pavement. The partners describe a live alert service. They disclose no sale of recordings for training <Cite id="blindsquare-sidewalk-data-2026" />.
 
 On 2 December, Tianjin’s Dongjiang zone launched a center to help companies export robot training data. It offers quality checks and help filing export paperwork. It will also explore financing leases for robots and computing equipment. Xingyi Intelligence will help test the process. The launch notice gives no price or volume for a dataset purchase <Cite id="dongjiang-data-exports-2026" />. [English account of the launch](https://en.ncsti.gov.cn/Latest/news/202612/t20261203_267361.html)
 
@@ -179,17 +188,17 @@ In Michelle Sun’s example, an operator paid \$30 an hour records for 60% of a 
 
 Stellaris Venture Partners used a different calculation in April. It assumed labs would need 100 million to 1 billion hours of first-person video over two to three years at \$15 to \$50 per hour. Multiplying the endpoints gives its forecast of \$1.5 billion to \$50 billion in spending. Both the volume and the price are assumptions <Cite id="stellaris-physical-data-forecast-2026" />.
 
-### When does a data order become a payment?
-
-On 4 December, construction group Advance JV ordered \$1 million of robot training data from HF Helios. The order calls for December batches, with full payment due by 15 January 2027 if the buyer accepts each batch. The year’s \$3 million ceiling includes up to \$2 million of optional orders. The supplier describes force readings synchronized with video and trajectories labelled by task outcome. It gives no price per hour <Cite id="fofo-construction-order-2026" />.
-
-A collection pilot is an earlier step. In its 1 December filing, workforce company Youlife named two pilot cities, Ji’an and Jiangmen, where it plans to use its vocational training network to record physical work. The filing identifies neither a paying customer nor a volume of accepted data <Cite id="youlife-collection-pilots-2026" />.
-
 ### Which recording would tell a buyer why a task failed?
 
 On 4 December, microagi’s Animesh Garg named three kinds of evidence he wants. Force readings capture contact, a completion check records whether a task finished, and factory test results can connect a small motion error to a faulty part <Cite id="garg-factory-data-2026" />.
 
 Suppose a robot tightens a cap. Video shows the rotation. A torque reading can tell you how hard it turned. A later leak test tells you whether the seal held. Keep the three records from the same attempt so you can trace a failed seal back to the motion. [What RoboJev can judge from a video](/data-hardware/robojev-success-detection/)
+
+### Is a second camera worth buying?
+
+In a 4 December X article, KGeN cited a 61% gain from wrist cameras <Cite id="kgen-human-data-december-2026" />. Human Archive’s experiment gives that number a scale. The head-camera policy finished 18 of 100 physical attempts. The head-and-wrist policy finished 29 of 100. That is 11 more completions per 100 attempts, or about 61% relative to the original 18 <Cite id="human-archive-hard3-2026" />.
+
+Both policies trained on the same human recordings and ten robot demonstrations per task. The second policy also saw the wrist view when the robot ran. It grasped the object in fewer attempts (46 versus 56), but finished more often after the grasp. A team buying wrist footage for an existing robot should check whether the robot can supply that view during use. [Results for all five tasks](https://www.humanarchive.ai/hard3.html)
 
 ### Can a buyer catch a bad recording?
 
@@ -236,7 +245,7 @@ STAR Market Daily traced Chinese orders priced in the hundreds of yuan per hour.
 | Physical Intelligence robot operator, San Francisco | \$25 | Job posting <Cite id="pi-robot-operator-posting" /> |
 | 1X senior data-collection operator, San Carlos | \$36 to \$46 | Job listing, reported <Cite id="onex-senior-operator-posting" /> |
 
-Human Archive's \$1 goes to service workers who wear camera caps on the job <Cite id="techcrunch-human-archive-2026" />, and Micro1 asks recorders for at least 10 hours of video a week <Cite id="cnn-micro1-2026" />. Jiyuan Zhihang says it can call on close to a million part-time collectors <Cite id="beijing-daily-data-collectors-2026" />.
+Micro1 asks recorders for at least 10 hours of video a week <Cite id="cnn-micro1-2026" />.
 
 Rates per approved or effective hour exclude rejected footage. NVIDIA's audit of its Human-1M collection accepted 561,000 hours and rejected 461,000 gross submitted hours over 25 delivery weeks <Cite id="human-1m-100k-2026" />.
 
@@ -294,19 +303,10 @@ South Korea opened its first humanoid data factory, with 12 humanoids at KIMM in
 
 ## Open data: the license decides commercial use
 
-The largest open sets are human video. Four of the ten below forbid commercial use, and Open-HumanWAM-50K passes on its sources' terms <Cite id="open-humanwam-50k-card-2026" />.
+A buyer looking for demonstrations to use in a commercial product has three questions.
 
-| Dataset | Size | License |
-| --- | --- | --- |
-| Build AI Egocentric-100K | 100,405 hours of factory video | Apache 2.0 <Cite id="egocentric-100k-2025" /> |
-| NVIDIA Human-1M-100K | 100,000 hours of egocentric work video | CC BY 4.0 <Cite id="human-1m-100k-2026" /> |
-| Open-HumanWAM-50K | 50,000 hours | Apache 2.0 for the project's own work; its source sets, EgoDex among them, keep their own licenses <Cite id="open-humanwam-50k-card-2026" /> |
-| Ropedia Xperience-10M | 10,000 hours | Non-commercial, access approved by hand <Cite id="xperience-10m-card-2026" /> |
-| XDOF ABC-130k | 3,590.7 hours of real two-arm teleoperation, 130,703 episodes | Apache 2.0, behind an access agreement <Cite id="abc-130k-card-2026" /> |
-| Apple EgoDex | 829 hours | CC BY-NC-ND <Cite id="egodex-repo" /> |
-| DROID | 350 hours | CC BY 4.0 <Cite id="droid-2024" /> |
-| SharpaDex | About 300 hours | CC BY-NC 4.0 <Cite id="sharpadex-v1-2026" /> |
-| AgiBot World 2026 | 17.5 TB, hours not given | CC BY-NC-SA 4.0 <Cite id="agibot-world-2026" /> |
-| RoboMIND | 77,482 physical runs and 30,035 simulated runs in the paper <Cite id="robomind-2024" /> | The public card lists Apache 2.0 and requires agreement for file access. Terms specific to v1.1 and v1.2 are unclear <Cite id="robomind-dataset-card" /> |
+**What does the license allow?** Build AI lists its factory video under Apache 2.0 <Cite id="egocentric-100k-2025" />. NVIDIA’s Human-1M-100K uses CC BY 4.0, as does DROID <Cite id="human-1m-100k-2026" /> <Cite id="droid-2024" />. Ropedia Xperience-10M, SharpaDex and AgiBot World 2026 restrict use to non-commercial purposes <Cite id="xperience-10m-card-2026" /> <Cite id="sharpadex-v1-2026" /> <Cite id="agibot-world-2026" />.
 
-XDOF calls ABC-130k the largest open-source robot teleoperation dataset; its 3,590.7 hours are about ten times DROID's 350 <Cite id="abc-130k-card-2026" /> <Cite id="droid-2024" />. [Major Datasets](/data-hardware/datasets) compares the open robot sets in detail.
+**Whose recordings are included?** Open-HumanWAM-50K licenses its own work under Apache 2.0. The recordings it draws from Apple EgoDex retain EgoDex’s non-commercial, no-derivatives terms <Cite id="open-humanwam-50k-card-2026" /> <Cite id="egodex-repo" />.
+
+**Which files can you download?** XDOF’s ABC-130k contains 3,590.7 hours of two-arm teleoperation under Apache 2.0 and requires an access agreement <Cite id="abc-130k-card-2026" />. RoboMIND’s paper counts 77,482 physical runs and 30,035 simulated runs <Cite id="robomind-2024" />. Its public card lists Apache 2.0 and gates the files. The terms for versions 1.1 and 1.2 remain unclear <Cite id="robomind-dataset-card" />. [Compare dataset sizes, robot platforms and licenses](/data-hardware/datasets/)

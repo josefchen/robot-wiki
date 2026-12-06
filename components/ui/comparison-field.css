@@ -1,0 +1,97 @@
+.field-comparison {
+  container: field-comparison / inline-size;
+}
+
+.comparison-field {
+  display: none;
+}
+
+.comparison-results .booktabs caption {
+  caption-side: top;
+  padding: 0 0 0.65rem;
+}
+
+@container field-comparison (min-width: 49rem) {
+  .comparison-results :is(th, td):not(:first-child, :last-child) {
+    padding-inline: 0.45rem;
+  }
+
+  .comparison-results [data-table-column='license'] {
+    min-width: 8rem;
+  }
+}
+
+/* Keep the same rows, source links and sort order when the reader changes
+   fields. Native selection works before hydration and with scripting off. */
+@media screen {
+  @supports selector(:has(option:checked)) {
+    @container field-comparison (width < 49rem) {
+      .comparison-field {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+      }
+
+      .comparison-field select {
+        min-height: 2.75rem;
+        padding: 0.375rem 0.5rem;
+        border: 1px solid var(--line-strong);
+        background: var(--paper);
+        color: var(--ink);
+        font: inherit;
+      }
+
+      .comparison-results table {
+        table-layout: fixed;
+      }
+
+      .comparison-results [data-table-column] {
+        display: none;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        padding-inline: 0.25rem;
+      }
+
+      .comparison-results [data-table-column='name'] {
+        display: table-cell;
+        width: 44%;
+      }
+
+      .comparison-results [data-table-column='priceUsd'] {
+        text-align: left;
+      }
+
+      .comparison-results:has(option[value='year']:checked) [data-table-column='year'],
+      .comparison-results:has(option[value='episodes']:checked) [data-table-column='episodes'],
+      .comparison-results:has(option[value='hours']:checked) [data-table-column='hours'],
+      .comparison-results:has(option[value='tasks']:checked) [data-table-column='tasks'],
+      .comparison-results:has(option[value='scenes']:checked) [data-table-column='scenes'],
+      .comparison-results:has(option[value='embodimentCount']:checked) [data-table-column='embodimentCount'],
+      .comparison-results:has(option[value='license']:checked) [data-table-column='license'],
+      .comparison-results:has(option[value='category']:checked) [data-table-column='category'],
+      .comparison-results:has(option[value='priceUsd']:checked) [data-table-column='priceUsd'],
+      .comparison-results:has(option[value='dof']:checked) [data-table-column='dof'],
+      .comparison-results:has(option[value='availability']:checked) [data-table-column='availability'],
+      .comparison-results:has(option[value='highlight']:checked) [data-table-column='highlight'] {
+        display: table-cell;
+      }
+    }
+  }
+}
+
+@media print {
+  .comparison-results .comparison-field {
+    display: none;
+  }
+
+  .comparison-results table {
+    table-layout: auto;
+  }
+
+  .comparison-results [data-table-column] {
+    display: table-cell;
+    width: auto;
+  }
+}

@@ -5,11 +5,12 @@ domain: data-hardware
 slug: hardware-taxonomy
 order: 3
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
   - so-arm100-repo-2026
   - seeed-so-arm101-pro-2026
-  - lerobot-pricing-2026
+  - koch-v1-1-repo-2026
+  - seeed-so-arm101-bundle-2026
   - lerobot-docs-2026
   - trossen-ai-2026
   - act-aloha-2023
@@ -94,7 +95,7 @@ import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
 import { GearRatioBench } from '@/components/interactive/gear-ratio-bench';
 
-Robot-learning hardware is everything the learned policy is running on: arms, humanoids, dexterous hands, touch sensors and the computers onboard. Listed prices range from the SO-101 arm (about \$122 for the parts) <Cite id="so-arm100-repo-2026" /> to Unitree's H2 humanoid robot (\$29,900) <Cite id="unitree-h2-2026" />.
+A demo of a robot arm often shows only the follower. To record a demonstration by hand, an operator may also need a second arm to steer it. The SO-101 parts list prices one follower at \$121.94 and a leader and follower together at \$229.88 <Cite id="so-arm100-repo-2026" />. The guide covers arms, humanoids, hands, touch sensors and onboard computers.
 
 <Image id="nist-dexterous-manipulation-testbed-2013" />
 
@@ -109,19 +110,13 @@ Robot-learning hardware is everything the learned policy is running on: arms, hu
 
 ## The cheapest learning arm is 3D printed
 
-The SO-101 has six <Term id="degrees-of-freedom">degrees of freedom</Term> (DoF), and Hugging Face's LeRobot runs ACT, π0 and SmolVLA policies on it <Cite id="lerobot-docs-2026" />.
+The SO-101 has five moving arm joints and a gripper. LeRobot can record their positions while someone steers a leader arm, then replay the demonstration on the follower <Cite id="lerobot-docs-2026" />. The open Koch v1.1 design uses different motors. Its US parts lists total \$199 for the leader and \$278 for the follower <Cite id="koch-v1-1-repo-2026" />.
 
-| Arm or rig | Listed price | Notes |
-| --- | --- | --- |
-| SO-101 follower arm | \$121.94 in parts, US column | Five joints plus a gripper <Cite id="so-arm100-repo-2026" /> |
-| Seeed SO-ARM101 Pro | \$295 unassembled, \$299 assembled | <Cite id="seeed-so-arm101-pro-2026" /> |
-| Trossen WidowX AI | \$4,545.95 base | Leader and follower pair for <Term id="teleoperation">teleoperation</Term> <Cite id="trossen-widowx-ai-2026" /> |
-| Trossen AI Solo, Stationary, Mobile | \$11,385.95, \$23,995.95, \$33,695.95 | The renamed ALOHA line, with LeRobot and OpenPI <Cite id="trossen-ai-2026" /> |
-| ALOHA 2 | No published price | Open hardware, successor to the rig behind ACT <Cite id="act-aloha-2023" /> and Mobile ALOHA <Cite id="mobile-aloha-2024" /> <Cite id="aloha-2-2024" /> |
-| Hugging Face Reachy 2 | \$70,000 | Humanoid from Pollen Robotics, bought April 2025 <Cite id="hf-pollen-acquisition-2025" /> |
-| Franka Emika Panda | | Seven DoF; recorded all 76,000 DROID trajectories <Cite id="droid-2024" /> |
+**What comes in the box?** On 6 December, Seeed’s SO-101 configurator showed \$297.31 with the servo kit, printed parts and one USB camera selected <Cite id="seeed-so-arm101-bundle-2026" />. Its assembled pair started at \$299 <Cite id="seeed-so-arm101-pro-2026" />. Trossen listed one WidowX AI base arm at \$4,545.95. To buy its configured <Term id="teleoperation">teleoperation</Term> pair, add the \$4,685.95 leader and \$4,995.95 follower: \$9,681.90 before shipping or tax <Cite id="trossen-widowx-ai-2026" />.
 
-Every arm in the table is the same chain of joints; turn one to see it.
+Trossen’s Stationary AI workstation lets two hands work together <Cite id="trossen-ai-2026" />. The original ALOHA rig did this for the ACT experiments, and Mobile ALOHA added a wheeled base <Cite id="act-aloha-2023" /> <Cite id="mobile-aloha-2024" />. ALOHA 2 publishes its build design <Cite id="aloha-2-2024" />. For a single seven-joint example, the DROID team used the Franka Panda to record 76,000 trajectories <Cite id="droid-2024" />. [Compare the control interfaces on eleven research arms](/data-hardware/research-arms-compared/)
+
+In the figure, move one joint and watch which links follow it.
 
 <ExplainerFigure id="arm" />
 
@@ -139,7 +134,7 @@ Shipment counts depend on who counts:
 
 ### Count the joints on a G1
 
-One degree of freedom is one independent motion. Unitree lists 23 powered joints on its standard G1. Each leg has six, so the two legs account for twelve of the 23. Optional waist, wrist and hand configurations change the total on the G1 EDU <Cite id="unitree-g1-2026" />.
+One <Term id="degrees-of-freedom">degree of freedom</Term> is one independent motion. Unitree lists 23 powered joints on its standard G1. Each leg has six, so the two legs account for twelve of the 23. Optional waist, wrist and hand configurations change the total on the G1 EDU <Cite id="unitree-g1-2026" />.
 
 | Humanoid | Maker's listed price | Degrees of freedom |
 | --- | --- | --- |
