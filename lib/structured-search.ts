@@ -21,6 +21,7 @@ import {
 import { earlierRounds, monthUnconfirmedRounds, roundsInWindow, windowMembership } from './rounds.ts';
 import { formatShortDate } from './market-map.ts';
 import { foldGreekToAscii } from './greek-transliteration.ts';
+import { wikiSearchSubject } from './wiki-search-subject.ts';
 
 export const STRUCTURED_INDEX_PATH = '/search-index.json';
 
@@ -650,8 +651,9 @@ export async function createStructuredSearchClient(): Promise<StructuredSearchCl
   let names: ReturnType<typeof entityNames> | undefined;
   let financeNames: Map<string, StructuredHit[]> | undefined;
   return {
-    async search(query: string) {
-      if (!query.trim()) return [];
+    async search(input: string) {
+      const query = wikiSearchSubject(input);
+      if (!query) return [];
       const words = nameWords(query);
       const question = words.length >= 2 && (/[?？]/u.test(query) || QUESTION_START.test(words[0]));
       const exactName = words.map(foldGreekToAscii).join(' ');
@@ -686,7 +688,27 @@ export async function createStructuredSearchClient(): Promise<StructuredSearchCl
           .filter(hit => !requested || hit.type === requested);
         return mentioned.length ? mentioned : descriptiveMatches(words, question, index, requested);
       }
-      return toStructuredHits(index.search(query));
+      if (query === input.trim()) return toStructuredHits(index.search(query));
+      const last = words.at(-1)?.toLowerCase() ?? '';
+      const type = words.length > 1 && /^(companies|methods|datasets)$/.test(last) ? catalogType(last) : undefined;
+      const topic = type ? words.slice(0, -1) : words;
+      // Keep names as typed. A regular plural can also match its singular,
+      // even when the index's fuzzy tolerance does not cover both endings.
+      const alternatives = topic.map(word => {
+        if (word.length <= 4 || !/s$/iu.test(word) || /(?:ss|us|is|ics)$/iu.test(word)) return word;
+        return { combineWith: 'OR' as const, queries: [word, word.slice(0, -1)] };
+      });
+      const matches = index.search({ combineWith: 'AND', queries: alternatives },
+        { filter: item => !type || item.type === type });
+      // Several companies share a simulation category even when their own
+      // descriptions cover only hardware. Prefer entries that explain the match.
+      const hasTopic = topic.some(word => productWord(foldGreekToAscii(word)) !== 'robot');
+      const described = matches.filter(item => {
+        const visible = new Set(nameWords(item.title + ' ' + item.snippet).map(foldGreekToAscii).map(productWord));
+        return Object.keys(item.match).map(productWord).some(word =>
+          (!hasTopic || word !== 'robot') && visible.has(word));
+      });
+      return toStructuredHits(described.length || type ? described : matches);
     },
   };
 }

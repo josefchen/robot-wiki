@@ -35,6 +35,15 @@ describe('toSearchHits', () => {
     expect(result).toBe('<mark>Real</mark> <mark>humanoids</mark> at work');
   });
 
+  it('shows the complete authored introduction when the search window starts inside the heading', async () => {
+    const title = 'World Models vs Physics Simulators';
+    const intro = 'Learned dynamics, physics engines and hybrids compared as robot simulators.';
+    const content = title + '. ' + intro + ' MuJoCo computes the next step.';
+    const plain = 'vs Physics Simulators. ' + intro + ' MuJoCo computes the';
+    expect(await excerpt(title, plain, content, 'robot simulator'))
+      .toBe('Learned dynamics, physics engines and hybrids compared as <mark>robot</mark> <mark>simulators</mark>.');
+  });
+
   it('keeps the complete deck for a title match, including an escaped comparison and decimal', async () => {
     const plain = 'Control. A 3.5 mm gap is < 5 mm & visible. The next';
     expect(await excerpt('Control', plain, plain + ' sentence.', 'control')).toBe('A 3.5 mm gap is &lt; 5 mm &amp; visible.');
@@ -654,6 +663,25 @@ describe('reader questions in prose search', () => {
     expect(lead.excerpt).toContain('HumanPlus trained a controller in simulation');
     expect(lead.source?.url).toBe('https://arxiv.org/html/2406.10454v1#S8.T5');
     expect(await searchPagefind(lookup, 'How do quadrupeds use whole-body skills learned in simulation?')).toEqual([]);
+  });
+
+  it.each([
+    ['robot simulator wiki', 'robot simulator'],
+    ['robotic kinematics WIKI', 'robotic kinematics'],
+    ['Shadow Robot on Robot Wiki', 'Shadow Robot'],
+    ['What is a robot simulator on Robot Wiki?', 'What is a robot simulator?'],
+    ['robot simulator wiki?', 'robot simulator'],
+    ['Robot Wiki', 'Robot Wiki'],
+    ['ROS Wiki', 'ROS Wiki'],
+    ['what is a wiki', 'what is a wiki'],
+    ['robot simulator wikipedia', 'robot simulator wikipedia'],
+  ])('looks up the subject of %s as %s', async (input, subject) => {
+    const terms: string[] = [];
+    await searchPagefind(async term => {
+      terms.push(term);
+      return { results: [] };
+    }, input);
+    expect(terms[0]).toBe(subject);
   });
 
   it.each(['robotic kinematics', 'robotics kinematics', 'kinematics of robotics'])(
