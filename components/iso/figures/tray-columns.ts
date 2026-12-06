@@ -13,14 +13,14 @@
  * expert draws sideways from the backbone through the open valves. Backward
  * pass: the expert's training signal (its gradient) runs down the expert
  * column tray by tray. With the protection off the valves let it through
- * into the backbone's trays and the language gauge on the backbone's head
- * falls; with it on, every valve is shut against it, and the only feed that
+ * into the backbone's trays and the dial counts the trays reached.
+ * With the block on, every valve is shut against it, and the only feed that
  * reaches the backbone is the FAST-token line into its head, through its own
  * small valve. A depth rider on a scale beside the expert marks how far the
  * pass has reached.
  *
  * Every state the drawing shows comes from lib/knowledge-insulation.ts:
- * `restPose` reads `layerStates`, `languageScore` and `backboneSupervision`,
+ * `restPose` reads `layerStates` and `backboneSupervision`,
  * and the live component eases the drawing toward that pose.
  *
  * World units: x runs from the backbone to the expert, y toward the front,
@@ -52,10 +52,8 @@ import {
 } from '../iso-kit.ts';
 import { barBetween, discAlong, plateIn, roundedOutline } from '../prism.ts';
 import {
-  LANGUAGE_SCORE_MAX,
   LAYER_COUNT,
   backboneSupervision,
-  languageScore,
   layerStates,
   type Pass,
 } from '../../../lib/knowledge-insulation.ts';
@@ -133,12 +131,12 @@ const E_WIN: [number, number] = [EXPERT.x + 4.4, EXPERT.x + EXPERT.w - 4.4];
 const BEZEL_T = 0.8;
 const BEZEL_RIM = 1.3;
 
-// The backbone's head: the language gauge and the FAST-token port on top.
+// The backbone's head carries the gradient-depth dial and the FAST-token port.
 const HEAD_TOP = Z_TOP + HEAD_H;
 export const GAUGE: Point3 = [-14, 6, HEAD_TOP + 2];
 export const GAUGE_R = 16;
 const GAUGE_H = 4.2;
-/** The gauge sweeps three quarters of a turn from 0 to 100. */
+/** The gauge sweeps three quarters of a turn across all the trays. */
 export const GAUGE_SWEEP_DEG = 270;
 const FAST_PORT: Point3 = [-40, 14, HEAD_TOP];
 const FAST_Z = HEAD_TOP + 10;
@@ -218,8 +216,6 @@ export interface Pose {
   seep: number;
   /** The FAST-token feed: 1 open and feeding the backbone's head, 0 shut. */
   fast: number;
-  /** The language gauge's reading, 0 to 100. */
-  score: number;
   /** Each valve's flap, 0 shut to 1 open. */
   valves: number[];
 }
@@ -234,9 +230,8 @@ export function restPose(pass: Pass, stopGradient: boolean, step: number): Pose 
   return {
     rise: pass === 'forward' ? s : 0,
     fall: pass === 'backward' ? s : 0,
-    seep: pass === 'backward' && !stopGradient ? s : 0,
-    fast: backboneSupervision(pass, stopGradient) === 'fast-cross-entropy' ? 1 : 0,
-    score: languageScore(pass, stopGradient, s),
+    seep: states.filter((state) => state.gradientCrosses).length,
+    fast: backboneSupervision(pass, stopGradient) !== 'none' ? 1 : 0,
     valves: states.map((state) => (state.sidewaysAttention || state.gradientCrosses ? 1 : 0)),
   };
 }
@@ -253,13 +248,13 @@ export function trayFill(pose: Pick<Pose, 'rise' | 'fall' | 'seep'>, column: Col
 /** The lever's angle above the horizontal for a flap that is `open` (0 shut, 1 open). */
 export const leverDeg = (open: number) => SHUT_DEG + (OPEN_DEG - SHUT_DEG) * clamp01(open);
 
-/** The gauge needle's direction on the head's top, as a floor direction, for a reading 0 to 100. */
-export function gaugeDirection(score: number): [number, number] {
+/** Direction of the needle for the number of backbone trays reached. */
+export function gaugeDirection(layers: number): [number, number] {
   const { sinA, cosA } = { sinA: Math.sin((AZIMUTH * Math.PI) / 180), cosA: Math.cos((AZIMUTH * Math.PI) / 180) };
   // Away from the viewer reads as up on the dial, screen-right as right.
   const up: [number, number] = [-cosA, -sinA];
   const right: [number, number] = [sinA, -cosA];
-  const beta = ((Math.min(100, Math.max(0, score)) / 100 - 0.5) * GAUGE_SWEEP_DEG * Math.PI) / 180;
+  const beta = ((clamp01(layers / LAYER_COUNT) - 0.5) * GAUGE_SWEEP_DEG * Math.PI) / 180;
   return [up[0] * Math.cos(beta) + right[0] * Math.sin(beta), up[1] * Math.cos(beta) + right[1] * Math.sin(beta)];
 }
 
@@ -324,8 +319,8 @@ export const FAST_HUB: Point3 = [TANK[0], TANK[1] + BOSS_Y + 1, FAST_VALVE_Z];
 export const leverPaths = (hub: Point3, open: number) => leverAt(hub, leverDeg(open));
 
 /** The gauge needle for a reading. */
-export function needlePath(score: number): string {
-  const [dx, dy] = gaugeDirection(score);
+export function needlePath(layers: number): string {
+  const [dx, dy] = gaugeDirection(layers);
   const z = GAUGE[2] + GAUGE_H + 0.15;
   return lineOnTop([GAUGE[0] - dx * 2.6, GAUGE[1] - dy * 2.6], [GAUGE[0] + dx * (GAUGE_R - 4.6), GAUGE[1] + dy * (GAUGE_R - 4.6)], z, P);
 }
@@ -428,7 +423,7 @@ function columnArt(column: Column): ColumnArt {
 const backbone = columnArt('backbone');
 const expert = columnArt('expert');
 
-// The language gauge on the backbone's head: puck, knurled bezel, scale, needle (live) and hub.
+// The gradient-depth dial on the backbone: puck, knurled bezel, scale, needle and hub.
 const gauge: Part[] = [];
 {
   const [cx, cy, z] = GAUGE;
@@ -443,20 +438,15 @@ const gauge: Part[] = [];
   gauge.push(lineOf(ring(cx, cy, GAUGE_R - 1.8, top, P, 72), 'lo'));
   const minor: string[] = [];
   const major: string[] = [];
-  for (let mark = 0; mark <= 100; mark += 5) {
+  for (let mark = 0; mark <= LAYER_COUNT; mark++) {
     const [dx, dy] = gaugeDirection(mark);
     const r0 = GAUGE_R - 1.8;
-    const r1 = r0 - (mark % 25 === 0 ? 2.5 : 1.5);
-    (mark % 25 === 0 ? major : minor).push(lineOnTop([cx + dx * r0, cy + dy * r0], [cx + dx * r1, cy + dy * r1], top, P));
+    const long = mark % 2 === 0;
+    const r1 = r0 - (long ? 2.5 : 1.5);
+    (long ? major : minor).push(lineOnTop([cx + dx * r0, cy + dy * r0], [cx + dx * r1, cy + dy * r1], top, P));
   }
   gauge.push(lineOf(minor.join(''), 'lo'));
   gauge.push(lineOf(major.join(''), 'mid'));
-  // The intact reading, a long mark at the scale's peak.
-  {
-    const [dx, dy] = gaugeDirection(LANGUAGE_SCORE_MAX);
-    const r0 = GAUGE_R - 1.8;
-    gauge.push(lineOf(lineOnTop([cx + dx * r0, cy + dy * r0], [cx + dx * (r0 - 2.5), cy + dy * (r0 - 2.5)], top, P), 'hi'));
-  }
   gauge.push({ kind: 'slot', name: 'needle' });
   gauge.push(solidOf(cyl(cx, cy, 1.5, top, 0.7, 16), 'hi'));
   gauge.push(dotsOf([at([cx, cy, top + 0.7])], 0.55, 'hi'));
@@ -661,14 +651,12 @@ export function stepMotion(motion: Motion, target: Pose, pass: Pass, dt: number)
     pose.valves[index] = ease(pose.valves[index]!, want, dt, 0.16);
   }
   pose.fast = ease(pose.fast, target.fast, dt, 0.4);
-  pose.score = ease(pose.score, target.score, dt, 0.55, 0.01);
   motion.rider = ease(motion.rider, riderZ(pass, pass === 'forward' ? target.rise : target.fall), dt, 0.3, 0.01);
   const settled =
     pose.rise === target.rise &&
     pose.fall === target.fall &&
     pose.seep === target.seep &&
     pose.fast === target.fast &&
-    pose.score === target.score &&
     pose.valves.every((open, index) => open === target.valves[index]) &&
     motion.rider === riderZ(pass, pass === 'forward' ? target.rise : target.fall);
   return !settled;

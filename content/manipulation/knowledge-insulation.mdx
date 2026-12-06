@@ -61,8 +61,8 @@ import { MotInsulation } from '@/components/interactive/mot-insulation';
 <MotInsulation className="my-6" />
 
 <div className="my-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-  <Stat label="Training steps" value="7.5x fewer" note="π0.5 + KI versus π0, table bussing" accent />
-  <Stat label="VLM backbone" value="3B params" note="per Physical Intelligence" />
+  <Stat label="π0 training steps" value="7.5×" note="as many as π0.5 + KI on table bussing" accent />
+  <Stat label="PaliGemma backbone" value="3B params" note="includes the 2B language model" />
   <Stat label="Action expert" value="300M params" note="paper configuration" />
 </div>
 
@@ -82,13 +82,13 @@ Also: pretrained VLAs resist forgetting between robot tasks <Cite id="vla-contin
 
 1. The action expert trains with flow matching <Cite id="lipman-flow-matching-2022" /> to predict continuous action chunks.
 2. The backbone is trained with vision-language data and FAST discrete <Term id="action-tokenization">action tokens</Term>. Similar to JPEG for images, FAST represents the motion of each joint as tokens that can be decoded into smooth waves <Cite id="pi0-fast-2025" />.
-3. A stop-gradient is applied when feeding backbone features into the action expert, to avoid back-propagating gradients to the backbone.
+3. The stop-gradient blocks the expert’s training signal at the backbone. [Toggle the block in the diagram](#expert-gradient-switch) to see which layers the gradient reaches.
 
 The compute cost of producing both outputs is about 20% higher <Cite id="knowledge-insulation-paper-2025" />.
 
 ## Insulation trains faster
 
-Compared to π0.5 + KI, a many-robot π0 generalist required 7.5 times as many training steps to attain comparable performance on the table-bussing task, and π0-FAST specialists required twice as much wall-clock time (autoregressive, token-by-token generation is slow). On a mobile manipulation task requiring the robot to place unseen objects into a drawer, co-training with web data was found to confer the greatest improvement in generalization <Cite id="knowledge-insulation-paper-2025" /> <Cite id="knowledge-insulation-2025" />.
+In the [table-bussing training comparison](https://arxiv.org/html/2505.23705v1#S6.F6), the π0 generalist needed 7.5 times as many training steps as π0.5 + KI to reach similar performance. In a separate test, π0-FAST specialists took twice as long to clear the table because they generated action tokens one at a time. On a mobile manipulation task requiring the robot to place unseen objects into a drawer, co-training with web data was found to confer the greatest improvement in generalization <Cite id="knowledge-insulation-paper-2025" /> <Cite id="knowledge-insulation-2025" />.
 
 The stop-gradient alone does not adapt the backbone: frozen, the paper's shirt-folding policy scores 0%. FAST supervision provides the learning signal for the backbone <Cite id="knowledge-insulation-paper-2025" />.
 
