@@ -62,8 +62,9 @@ export default function PrivacyPage() {
           recorded.
         </p>
         <p className={prose}>
-          On the search page we count how often readers open a result or
-          follow a link to its original source. The category is the only
+          On the search page we count how often readers open a result,
+          reach a citing chapter from a paper title, or follow a link to
+          an original source. The category is the only
           detail recorded about the selection. Your search words and the
           chosen link are excluded.
         </p>
