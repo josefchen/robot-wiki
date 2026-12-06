@@ -24,11 +24,8 @@ import {
   type Motion,
 } from '@/components/iso/figures/tray-columns';
 import {
-  LANGUAGE_SCORE_MAX,
-  LANGUAGE_SCORE_MIN,
   LAYER_COUNT,
   backboneSupervision,
-  languageScore,
   layerStates,
   type Pass,
 } from '@/lib/knowledge-insulation';
@@ -77,18 +74,18 @@ describe('tray columns: the drawing is the model', () => {
         expect(pose.valves[state.index]).toBe(state.sidewaysAttention || state.gradientCrosses ? 1 : 0);
         expect(fluidPath('expert', state.index, expert.gradient + expert.activation) !== '').toBe(state.expertActive);
       }
-      expect(pose.score).toBe(languageScore(pass, stop, step));
+      expect(pose.seep).toBe(layerStates(pass, stop, step).filter((state) => state.gradientCrosses).length);
       expect(pose.fast).toBe(backboneSupervision(pass, stop) === 'fast-cross-entropy' ? 1 : 0);
     }
   });
 
-  it('reads the gauge over three quarters of a turn, intact at the top of the model scale', () => {
+  it('gives each illustrated layer one equal division of the dial', () => {
     const step = (a: number, b: number) => Math.acos(Math.min(1, gaugeDirection(a)[0] * gaugeDirection(b)[0] + gaugeDirection(a)[1] * gaugeDirection(b)[1]));
-    // The gap between 0 and 100 is the quarter turn the scale leaves open.
-    expect(step(0, 100)).toBeCloseTo(2 * Math.PI - (GAUGE_SWEEP_DEG * Math.PI) / 180, 9);
-    expect(step(0, 50) + step(50, 100)).toBeCloseTo((GAUGE_SWEEP_DEG * Math.PI) / 180, 9);
-    // Equal score steps turn the needle by equal angles, so the needle's drop is the score's drop.
-    expect(step(LANGUAGE_SCORE_MIN, LANGUAGE_SCORE_MAX)).toBeCloseTo(((LANGUAGE_SCORE_MAX - LANGUAGE_SCORE_MIN) / 100) * (GAUGE_SWEEP_DEG * Math.PI) / 180, 9);
+    const sweep = (GAUGE_SWEEP_DEG * Math.PI) / 180;
+    expect(step(0, LAYER_COUNT)).toBeCloseTo(2 * Math.PI - sweep, 9);
+    for (let layer = 1; layer <= LAYER_COUNT; layer++) {
+      expect(step(layer - 1, layer)).toBeCloseTo(sweep / LAYER_COUNT, 9);
+    }
   });
 
   it('swings each lever from its stop to open with the flap', () => {

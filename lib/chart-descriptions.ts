@@ -538,7 +538,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/mot-insulation.tsx',
     route: '/manipulation/knowledge-insulation/',
     quantityNames: ['backbone', 'expert'],
-    text: 'Backward pass at depth 8 of 8 keeps backbone supervision on FAST-token cross-entropy only, language following at 92 of 100, and the separately reported 7.5x fewer training steps for the π0.5 + KI generalist versus π0 at similar table-bussing performance; the stop-gradient is on so expert gradients stay inside the action expert.',
+    text: 'Backward pass at depth 8 of 8. Closed valves keep the action expert’s gradient inside the slim column. Expert gradients reach 0 of 8 illustrated backbone layers.',
   },
   {
     component: 'CrossEmbodimentStrategies',
