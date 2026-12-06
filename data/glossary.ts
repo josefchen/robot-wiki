@@ -121,7 +121,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     id: 'knowledge-insulation',
     term: 'knowledge insulation',
     definition:
-      'Knowledge insulation is Physical Intelligence\'s method for teaching a vision-language model to output continuous actions without eroding what it learned in pretraining. The backbone trains on discrete action tokens, while a separate action expert, which cannot send gradients back, produces continuous actions.',
+      'Knowledge insulation trains a robot’s vision-language backbone to predict discrete action tokens. A separate expert learns to produce continuous actions. Its training gradients stop at the backbone.',
     citations: ['knowledge-insulation-paper-2025'],
   },
   {
