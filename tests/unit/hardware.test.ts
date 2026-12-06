@@ -161,7 +161,8 @@ describe('HARDWARE data', () => {
     expect(bumi?.priceNote).toContain('as reported by the press');
     expect(bumi?.priceAsOf).toBe('Oct 2025');
     const oli = HARDWARE.find((e) => e.id === 'limx-oli');
-    expect(oli?.priceNote).toContain('¥158,000');
+    expect(oli?.priceNote).toContain('158,000 yuan at launch');
+    expect(oli?.priceNote).toContain('dollar value is approximate');
     expect(oli?.priceAsOf).toBe('Jul 2025');
     expect(oli?.dof).toBe(31);
     const digit = HARDWARE.find((e) => e.id === 'agility-digit');
