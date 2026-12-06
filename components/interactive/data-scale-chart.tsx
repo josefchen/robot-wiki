@@ -98,7 +98,8 @@ function logRuler(lo: number, hi: number, x0: number, x1: number) {
 
 /* Panel A, top ruler: chatbot text in tokens, 100 billion to 100 trillion. */
 const TOKEN_X = logRuler(11, 14, LEFT, RIGHT);
-const TOKEN_TITLE_Y = f(TEXT_H);
+// Leave room for the first line's ascenders on the narrowest drawing.
+const TOKEN_TITLE_Y = f(RECORDING_LABEL_PX * TEXT_UNITS + 4);
 const TOKEN_ROWS = [TOKEN_TITLE_Y + LINE + 6, TOKEN_TITLE_Y + LINE * 2 + 10].map(f);
 const TOKEN_AXIS_Y = f(TOKEN_ROWS[1] + 14);
 const TOKEN_TICKS = [

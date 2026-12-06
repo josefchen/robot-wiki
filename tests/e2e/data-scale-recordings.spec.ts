@@ -5,6 +5,14 @@ for (const width of [320, 390, 1280]) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width, height: 860 });
     await page.goto('/data-hardware/data-bottleneck/');
+    const tokenTitle = page.getByTestId('token-ruler').locator('text').first();
+    await tokenTitle.scrollIntoViewIfNeeded();
+    await page.evaluate(() => document.fonts.ready);
+    const topInset = await tokenTitle.evaluate(node => {
+      const svg = (node as SVGTextElement).ownerSVGElement!;
+      return node.getBoundingClientRect().top - svg.getBoundingClientRect().top;
+    });
+    expect(topInset).toBeGreaterThanOrEqual(1);
     const ruler = page.getByTestId('hours-ruler');
     const figure = page.locator('figure').filter({ has: ruler });
     await figure.getByText('Adjust more', { exact: true }).press('Enter');
