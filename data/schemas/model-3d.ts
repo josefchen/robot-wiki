@@ -12,6 +12,8 @@ export const model3dSchema = z.object({
   id: slugSchema,
   maker: z.string().min(1),
   product: z.string().min(1),
+  /** A joint relationship a reader can identify in the maker's description. */
+  jointDescription: z.string().min(1),
   /** The maker's URDF file name, as it appears in the repository. */
   urdfFile: z.string().regex(/^[\w.-]+\.urdf$/),
   /** What the maker's own README calls that file. */

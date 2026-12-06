@@ -11,12 +11,36 @@ import { checkAriseEdits } from '../../scripts/review-action-evidence.mjs';
 import { checkRetestedArrangements } from '../../scripts/review-transfer-evidence.mjs';
 import { checkWakeFields } from '../../scripts/review-dataset-evidence.mjs';
 import { checkMarketWriting } from '../../scripts/review-market-writing.mjs';
+import { checkKonveryCapacity } from '../../scripts/review-market-prices.mjs';
 import { rankTableOverlap } from '../../scripts/review-table-overlap.mjs';
 import { readPublic, runEvidenceChecks } from '../../scripts/review-trial-counts.mjs';
 
 const id = '2611.12345';
 
 describe('published correction and collection units', () => {
+  const mobile = 'https://m.cls.cn/detail/2553912';
+  const desktop = 'https://www.cls.cn/detail/2553912';
+  const capacity = 'collection capacity at about 100,000 hours a month from device counts and staff time <Cite id="konvery-shift-recordings-2026" />';
+  const interview = '<p>设备数量和人员采集时间测算，具备月度约10万小时的生产能力。</p>';
+
+  it.each([new TypeError('fetch failed'), Object.assign(new Error('HTTP 503'), { status: 503 })])(
+    'reads the same interview from its desktop address after a temporary outage', async error => {
+      const read = vi.fn().mockRejectedValueOnce(error).mockResolvedValueOnce(interview);
+      expect(await checkKonveryCapacity(capacity, read)).toMatchObject({ url: mobile, verifiedUrl: desktop, monthlyHours: 100000, matches: true });
+      expect(read.mock.calls).toEqual([[mobile], [desktop]]);
+    },
+  );
+
+  it('reports changed figures, missing units, removed articles, and two unreachable editions', async () => {
+    const read = vi.fn().mockResolvedValueOnce(interview.replace('约10万', '约8万')).mockResolvedValueOnce('<p>设备数量和人员采集时间</p>')
+      .mockRejectedValueOnce(Object.assign(new Error('HTTP 404'), { status: 404 }));
+    expect(await checkKonveryCapacity(capacity, read)).toMatchObject({ verifiedUrl: mobile, monthlyHours: 80000, matches: false });
+    await expect(checkKonveryCapacity(capacity, read)).rejects.toThrow('Monthly capacity estimate');
+    await expect(checkKonveryCapacity(capacity, read)).rejects.toThrow('HTTP 404');
+    expect(read.mock.calls).toEqual([[mobile], [mobile], [mobile]]);
+    await expect(checkKonveryCapacity(capacity, async () => { throw new TypeError('fetch failed'); })).rejects.toThrow(desktop);
+  });
+
   it('scores both policies on the physical starts retained after correction', async () => {
     const url = 'https://arxiv.org/html/2612.05579v1#A4.SS7';
     const read = async () => '<section id="A4.SS7">Of the 16 cases, 12 edits are judged locally correct and 8 lead to whole-task success. ' +

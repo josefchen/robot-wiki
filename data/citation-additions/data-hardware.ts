@@ -244,6 +244,11 @@ export const ADDITIONS: Citation[] = [
     url: 'https://99d.substack.com/p/building-an-incidental-producer', type: 'blog',
   },
   {
+    id: 'newsad-data-sales-2026', title: 'The Sirens of Data Sales',
+    authors: ['Shelby Newsad'], year: 2026, venue: 'Biocene thoughts, 3 August',
+    url: 'https://shelbyann.substack.com/p/the-sirens-of-data-sales', type: 'blog',
+  },
+  {
     id: 'rechtman-data-to-deployment-2026', title: 'Data to deployment',
     authors: ['Yoni Rechtman'], year: 2026, venue: '99% Derisible, 6 November',
     url: 'https://99d.substack.com/p/the-economy-is-the-corpus', type: 'blog',

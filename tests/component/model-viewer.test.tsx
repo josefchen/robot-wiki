@@ -112,7 +112,7 @@ describe('ModelViewer', () => {
     expect(screen.queryByRole('img', { name: PROPS.alt })).toBeNull();
     expect(screen.getByTestId('model-scene')).not.toBeVisible();
     expect(still()).toBeVisible();
-    expect(screen.getByRole('status').textContent).toBe('Loading meshes, 3 of 3');
+    expect(screen.getByRole('status').textContent).toBe('Loading model parts, 3 of 3');
     expect(root().querySelector('.mv-hint')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Reset view' })).toBeNull();
 
@@ -133,22 +133,25 @@ describe('ModelViewer', () => {
     await vi.waitFor(() => expect(loader.calls).toHaveLength(1));
     expect(screen.getByRole('status').textContent).toBe(loadingText({ loaded: 0, total: 0 }));
     act(() => loader.calls[0].progress?.(2, 4));
-    expect(screen.getByRole('status').textContent).toBe('Loading meshes, 2 of 4');
+    expect(screen.getByRole('status').textContent).toBe('Loading model parts, 2 of 4');
   });
 
-  it('names how many meshes failed, draws nothing, and offers to try again', async () => {
+  it('keeps the still while reporting a mesh failure and retrying', async () => {
     render(<ModelViewer {...PROPS} />);
+    const original = still();
     fireEvent.click(screen.getByRole('button', { name: 'Load model' }));
     await vi.waitFor(() => expect(loader.calls).toHaveLength(1));
     await act(async () => loader.calls[0].settle.reject(new UrdfModelError(1, 3)));
     expect(root().getAttribute('data-state')).toBe('failed');
-    expect(screen.getByRole('status').textContent).toBe('1 of 3 mesh files did not load, so the model is not drawn.');
+    expect(screen.getByRole('status').textContent).toBe('Failed to load 1 of 3 parts.');
     expect(document.querySelector('canvas')).toBeNull();
-    // A still beside "the model is not drawn" would contradict it.
-    expect(still()).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(still()).toBe(original);
+    const retry = screen.getByRole('button', { name: 'Try again' });
+    expect(retry).toHaveAccessibleDescription('Failed to load 1 of 3 parts.');
+    fireEvent.click(retry);
     await vi.waitFor(() => expect(loader.calls).toHaveLength(2));
     expect(root().getAttribute('data-state')).toBe('loading');
+    expect(still()).toBe(original);
   });
 
   it('focuses each committed control through a failed load and retry without waiting for an animation frame', async () => {
@@ -201,7 +204,7 @@ describe('ModelViewer', () => {
   });
 
   it('says when the URDF itself did not load', () => {
-    expect(failedText({ failed: 0, meshes: 0 })).toBe('The URDF did not load, so the model is not drawn.');
+    expect(failedText({ failed: 0, meshes: 0 })).toBe('The 3D model file failed to load.');
   });
 
   it('shows the WebGL message in the stage and loads nothing without WebGL', () => {
@@ -211,6 +214,7 @@ describe('ModelViewer', () => {
     expect(root().getAttribute('data-state')).toBe('unavailable');
     expect(screen.getByTestId('webgl-unavailable')).toBeInTheDocument();
     expect(screen.getByTestId('webgl-unavailable').closest('[tabindex]')).toHaveFocus();
+    expect(still()).toBeVisible();
     expect(loader.calls).toHaveLength(0);
   });
 });

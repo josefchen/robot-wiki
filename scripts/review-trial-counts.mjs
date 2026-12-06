@@ -23,7 +23,7 @@ export async function readPublic(url, { range } = {}) {
       const reason = cause.cause?.code ?? cause.name;
       throw new TypeError(`${cause.message} for ${url} (${reason})`, { cause });
     });
-    if (!response.ok) throw new Error('HTTP ' + response.status + ' for ' + url);
+    if (!response.ok) throw Object.assign(new Error('HTTP ' + response.status + ' for ' + url), { status: response.status });
     const contentType = response.headers.get('content-type') ?? '';
     if (/^(?:text\/html|application\/xhtml\+xml)\b/i.test(contentType)) {
       return decodeCitationHtml(new Uint8Array(await response.arrayBuffer()), contentType);

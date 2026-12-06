@@ -17,18 +17,6 @@
 .mv-stage canvas { display: block; outline: none; }
 .mv-stage canvas:focus-visible { outline: 1px solid var(--ink); outline-offset: -1px; }
 
-.mv-centre {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 6px;
-  padding: 16px;
-  text-align: center;
-}
-.mv-centre:focus { outline: none; }
-
 /*
  * The still: the viewer's opening view rendered from the same files, at the
  * stage's own shape, so the live canvas lands on it without a shift.
@@ -131,20 +119,9 @@
 }
 .mv-stage .mv-reset:focus-visible { outline-offset: -2px; }
 
-/* Without WebGL the message takes the playground's type, left-aligned. */
-.mv-unavailable { justify-items: start; text-align: left; }
-.mv-unavailable .pg-unavailable { display: grid; gap: 8px; }
-.mv-unavailable h2 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-.mv-unavailable p {
-  margin: 0;
-  max-width: 46ch;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--muted);
-}
+/* Keep the still legible and the recovery action beside the reason. */
+.mv-feedback { max-width: 100%; gap: 8px; background: var(--paper); }
+.mv-feedback .mv-status { padding: 3px 6px; border-inline-start: 2px solid transparent; }
+.mv-feedback .mv-text { flex-shrink: 0; padding: 0 4px; color: var(--ink); text-decoration: underline; }
+.mv-feedback .mv-status:focus-visible { border-inline-start-color: var(--ink); }
+.mv-feedback .mv-text:focus-visible { outline-offset: -1px; }

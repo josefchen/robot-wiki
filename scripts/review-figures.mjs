@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { chromium } from 'playwright';
 import { setSlider } from '../tests/e2e/slider.ts';
 import { startStaticExportServer } from '../tests/e2e/static-export-server.ts';
-import { waitForFigureLayout, waitForFigurePaint } from './review-figure-layout.mjs';
+import { decodeFigureImages, waitForFigureLayout, waitForFigurePaint } from './review-figure-layout.mjs';
 
 const [destination, widthArg = '1280', routeFilter = '', resume] = process.argv.slice(2);
 const width = Number(widthArg);
@@ -111,8 +111,9 @@ async function review(route, exportDigest) {
         const inset = header ? Math.max(header.getBoundingClientRect().height, 0) : 0;
         window.scrollTo({ top: node.getBoundingClientRect().top + scrollY - inset - 12, behavior: 'instant' });
       });
+      const decodedImages = await decodeFigureImages(figure);
       await waitForFigurePaint(page);
-      const row = { id, file, title: await textUnder(figure, '[data-figure-title]'), initial: await readFigure(figure), description: await textUnder(figure, '[data-chart-description]'), controls: [] };
+      const row = { id, file, decodedImages, title: await textUnder(figure, '[data-figure-title]'), initial: await readFigure(figure), description: await textUnder(figure, '[data-chart-description]'), controls: [] };
       report.frames.push(row);
       await capture(cdp, figure, join(output, file));
       for (const summary of await figure.locator('summary').all()) {
@@ -181,7 +182,7 @@ try {
     if (resume === '--resume' && existsSync(saved)) {
       const previous = JSON.parse(readFileSync(saved, 'utf8'));
       if (previous.sampledAfterPaint && previous.exportDigest === exportDigest && !previous.errors.length && previous.frames.every(f =>
-        f.stateLists && f.controls.every(c => !c.issue && (!c.disabled || c.recheckedAfterControls)) && existsSync(join(output, f.file)),
+        Array.isArray(f.decodedImages) && f.stateLists && f.controls.every(c => !c.issue && (!c.disabled || c.recheckedAfterControls)) && existsSync(join(output, f.file)),
       )) continue;
     }
     const result = await review(route, exportDigest);

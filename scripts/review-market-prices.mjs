@@ -12,7 +12,21 @@ const dollars = text => Number(text.replaceAll(',', ''));
 
 export async function checkKonveryCapacity(body, read) {
   const url = CITATIONS.find(entry => entry.id === 'konvery-shift-recordings-2026').url;
-  const dom = new JSDOM(await read(url));
+  const edition = new URL(url);
+  let html;
+  try {
+    html = await read(url);
+  } catch (error) {
+    const transient = error instanceof TypeError || error.name === 'TimeoutError' || (error.status >= 500 && error.status < 600);
+    if (!transient || edition.hostname !== 'm.cls.cn') throw error;
+    edition.hostname = 'www.cls.cn';
+    try {
+      html = await read(edition.href);
+    } catch (alternateError) {
+      throw new Error(`${url}: ${error.message}. ${edition.href}: ${alternateError.message}`, { cause: alternateError });
+    }
+  }
+  const dom = new JSDOM(html);
   try {
     const paragraph = [...dom.window.document.querySelectorAll('p')].find(p => p.textContent.includes('设备数量和人员采集时间'));
     const estimate = paragraph?.textContent.match(/月度约([\d.]+)万小时的生产能力/);
@@ -20,7 +34,7 @@ export async function checkKonveryCapacity(body, read) {
     const monthlyHours = Number(estimate[1]) * 10000;
     const passage = body.split('\n').find(line => line.includes('<Cite id="konvery-shift-recordings-2026"')) ?? '';
     const printed = passage.match(/collection capacity at about ([\d,]+) hours a month from device counts and staff time/);
-    return { url, unit: 'estimated hours of collection capacity per month', monthlyHours,
+    return { url, verifiedUrl: edition.href, unit: 'estimated hours of collection capacity per month', monthlyHours,
       matches: Number.isSafeInteger(monthlyHours) && monthlyHours > 0 && monthlyHours === Number(printed?.[1].replaceAll(',', '')) };
   } finally {
     dom.window.close();

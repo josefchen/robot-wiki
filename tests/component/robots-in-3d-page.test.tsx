@@ -183,7 +183,8 @@ describe('/robots-in-3d/', () => {
     fireEvent.click(within(viewer).getByRole('button', { name: 'Load model' }));
     expect(await within(viewer).findByTestId('webgl-unavailable')).toBeInTheDocument();
     expect(viewer.getAttribute('data-state')).toBe('unavailable');
-    expect(within(viewer).getByTestId('webgl-unavailable').textContent).toContain('The 3D model needs WebGL');
+    expect(within(viewer).getByRole('status')).toHaveTextContent('Still image. WebGL is unavailable.');
+    expect(within(viewer).getByRole('img', { name: modelStill(first).alt })).toBeVisible();
     expect(viewer.querySelector('canvas')).toBeNull();
     // The other viewers stay as they were.
     for (const model of MODELS_3D.slice(1)) {

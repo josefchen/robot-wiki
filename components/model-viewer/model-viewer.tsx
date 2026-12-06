@@ -7,7 +7,6 @@ import type { MouseEvent } from 'react';
 import type { URDFRobot } from 'urdf-loader';
 import { FigureFrame, FigureStage } from '@/components/motion/figure-frame';
 import { SceneErrorBoundary } from '@/components/three/scene-error-boundary';
-import { WebGLUnavailable } from '@/components/three/webgl-unavailable';
 import type { ModelStill } from '@/lib/robots-in-3d-page';
 import { isWebGLAvailable } from '@/lib/webgl';
 import './model-viewer.css';
@@ -52,13 +51,13 @@ const prefersReducedMotion = () =>
 
 /** The status line while the files arrive. */
 export function loadingText({ loaded, total }: { loaded: number; total: number }): string {
-  return total > 0 ? `Loading meshes, ${loaded} of ${total}` : 'Loading the model';
+  return total > 0 ? `Loading model parts, ${loaded} of ${total}` : 'Loading the model';
 }
 
 /** What the frame says when the model did not assemble. */
 export function failedText({ failed, meshes }: { failed: number; meshes: number }): string {
-  if (meshes === 0) return 'The URDF did not load, so the model is not drawn.';
-  return `${failed} of ${meshes} mesh files did not load, so the model is not drawn.`;
+  if (meshes === 0) return 'The 3D model file failed to load.';
+  return `Failed to load ${failed} of ${meshes} parts.`;
 }
 
 /**
@@ -66,7 +65,8 @@ export function failedText({ failed, meshes }: { failed: number; meshes: number 
  * every state: before loading it shows the still of the opening view with
  * the model's size and "Load model" over it; then the loading line over the
  * still; then the model, with its hint and "Reset view", which replaces the
- * still once the fitted model has drawn; or the reason it is not drawn.
+ * still once the fitted model has drawn. A failed load keeps the still
+ * in place and gives the reason beside it.
  * Until that frame the canvas is mounted but hidden and the loading line
  * stays, so the still is the only picture. Nothing 3D is fetched before the
  * press. `data-state` on the root names the state and `data-drawn` appears
@@ -143,7 +143,7 @@ export function ModelViewer({ id, product, summary, heading, caption, alt, urdf,
     setDrawn(true);
   }, [rememberFocus]);
   const pending = state.kind === 'loaded' && !drawn;
-  const showStill = state.kind === 'idle' || state.kind === 'loading' || pending;
+  const live = state.kind === 'loaded' && drawn;
   const progress = state.kind === 'loading' ? state : pending ? { loaded: state.total, total: state.total } : null;
 
   return (
@@ -151,13 +151,13 @@ export function ModelViewer({ id, product, summary, heading, caption, alt, urdf,
       figureId={`model-${id}`}
       data-model-viewer={id}
       data-state={state.kind}
-      data-drawn={drawn ? '' : undefined}
+      data-drawn={live ? '' : undefined}
       heading={heading}
       caption={caption}
       stage={
         <FigureStage>
           <div ref={stageRef} className="mv-stage" data-testid="model-stage">
-            {showStill ? (
+            {!live ? (
               <picture className="mv-still">
                 <source media={still.wide.media} srcSet={still.wide.src} width={still.wide.width} height={still.wide.height} />
                 <img
@@ -202,14 +202,15 @@ export function ModelViewer({ id, product, summary, heading, caption, alt, urdf,
             ) : null}
 
             {state.kind === 'failed' ? (
-              <div className="mv-centre">
-                <p role="status" className="mv-status">
+              <div className="mv-load mv-feedback">
+                <p id={`${id}-error`} role="status" className="mv-status">
                   {failedText(state)}
                 </p>
                 <button
                   ref={focusReplacement}
                   type="button"
                   className="mv-text"
+                  aria-describedby={`${id}-error`}
                   data-brand-control-id="control:secondary-action"
                   onClick={load}
                 >
@@ -219,15 +220,17 @@ export function ModelViewer({ id, product, summary, heading, caption, alt, urdf,
             ) : null}
 
             {state.kind === 'unavailable' ? (
-              <div ref={focusReplacement} tabIndex={-1} className="mv-centre mv-unavailable">
-                <WebGLUnavailable subject="model" />
+              <div className="mv-load mv-feedback">
+                <p ref={focusReplacement} tabIndex={-1} role="status" className="mv-status" data-testid="webgl-unavailable">
+                  Still image. WebGL is unavailable.
+                </p>
               </div>
             ) : null}
 
             {state.kind === 'viewer-failed' ? (
-              <div className="mv-centre">
-                <p role="status" className="mv-status">The 3D viewer could not start.</p>
-                <button ref={focusReplacement} type="button" className="mv-text" onClick={() => window.location.reload()}>
+              <div className="mv-load mv-feedback">
+                <p id={`${id}-error`} role="status" className="mv-status">The 3D viewer could not start.</p>
+                <button ref={focusReplacement} type="button" className="mv-text" aria-describedby={`${id}-error`} onClick={() => window.location.reload()}>
                   Reload page
                 </button>
               </div>
@@ -250,6 +253,7 @@ export function ModelViewer({ id, product, summary, heading, caption, alt, urdf,
                       resetToken={resetToken}
                       reducedMotion={reducedMotion}
                       onDrawn={onDrawn}
+                      onStartFailure={onViewerError}
                     />
                   </div>
                 </SceneErrorBoundary>

@@ -3,6 +3,27 @@ export async function waitForFigurePaint(page) {
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 }
 
+// A paint can finish before Chromium decodes a visible responsive image.
+// Keep the actual selected files with the capture, and fail if one cannot draw.
+export async function decodeFigureImages(figure) {
+  return figure.locator('img:visible').evaluateAll(async images => {
+    return Promise.all(images.map(async image => {
+      let timer;
+      try {
+        await Promise.race([
+          image.decode(),
+          new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('timed out')), 15000); }),
+        ]);
+        return new URL(image.currentSrc || image.src).pathname;
+      } catch (error) {
+        throw new Error(`Could not decode figure image ${image.currentSrc || image.src}: ${error.message}`);
+      } finally {
+        clearTimeout(timer);
+      }
+    }));
+  });
+}
+
 // The two market charts initially draw a 300-unit layout. ResizeObserver
 // replaces it with a layout for the actual column after React hydrates.
 export async function waitForFigureLayout(page) {
