@@ -49,6 +49,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  referrer: 'strict-origin',
   // The '%s | Robot Wiki' template must stay in lockstep with
   // SITE_TITLE_SUFFIX in lib/search.ts, which strips the site name off
   // Pagefind result titles; the default is the SEO home title while the

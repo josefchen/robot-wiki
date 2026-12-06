@@ -514,7 +514,7 @@ export async function searchPagefind(lookup: PagefindLookup, query: string): Pro
       const lead = {
         url: question.href,
         title: article.title,
-        excerpt: escapeExcerpt(exact ? question.label : `Related question: ${question.label}`),
+        excerpt: escapeExcerpt(exact ? (question.answerExcerpt ?? question.label) : `Related question: ${question.label}`),
         ...(question.source && {source: question.source}),
       };
       const hits = exact ? strict : await ordinaryHits();

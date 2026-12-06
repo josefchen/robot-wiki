@@ -154,7 +154,7 @@
     },
     "manipulation/comparison-matrix": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T23:09:46Z"
+      "modified": "2026-12-05T23:53:12Z"
     },
     "manipulation/cross-embodiment": {
       "published": "2026-08-08T21:15:16Z",
@@ -214,7 +214,7 @@
     },
     "rl-sim2real/humanoid-wbc": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T05:01:44Z"
+      "modified": "2026-12-05T23:21:05Z"
     },
     "rl-sim2real/legged-locomotion": {
       "published": "2026-08-08T21:15:16Z",
@@ -287,31 +287,46 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-05T19:36:44Z"
+      "modified": "2026-12-05T23:57:26Z"
     },
-    "/manipulation/": {
-      "modified": "2026-12-05T13:44:23Z"
+    "/a-z/": {
+      "modified": "2026-12-05T23:50:23Z"
     },
-    "/classical/": {
-      "modified": "2026-12-05T13:44:23Z"
-    },
-    "/rl-sim2real/": {
-      "modified": "2026-12-05T13:44:23Z"
-    },
-    "/world-models/": {
-      "modified": "2026-12-05T13:44:23Z"
-    },
-    "/frontier/": {
-      "modified": "2026-12-05T13:44:23Z"
-    },
-    "/data-hardware/": {
+    "/about/": {
       "modified": "2026-12-05T13:44:23Z"
     },
     "/adjacent/": {
       "modified": "2026-12-05T13:44:23Z"
     },
-    "/now/": {
-      "modified": "2026-12-05T19:36:44Z"
+    "/changes/": {
+      "modified": "2026-12-05T13:44:23Z"
+    },
+    "/classical/": {
+      "modified": "2026-12-05T13:44:23Z"
+    },
+    "/companies/unitree/": {
+      "modified": "2026-11-21T01:40:03Z"
+    },
+    "/credits/": {
+      "modified": "2026-12-04T23:30:53Z"
+    },
+    "/data-hardware/": {
+      "modified": "2026-12-05T13:44:23Z"
+    },
+    "/editorial-policy/": {
+      "modified": "2026-11-13T03:01:06Z"
+    },
+    "/frontier/": {
+      "modified": "2026-12-05T13:44:23Z"
+    },
+    "/glossary/": {
+      "modified": "2026-12-05T23:53:12Z"
+    },
+    "/how-robots-work/": {
+      "modified": "2026-12-05T05:20:20Z"
+    },
+    "/manipulation/": {
+      "modified": "2026-12-05T13:44:23Z"
     },
     "/market-map/": {
       "modified": "2026-12-05T06:35:36Z"
@@ -322,34 +337,19 @@
     "/market-map/rounds/": {
       "modified": "2026-12-05T03:32:11Z"
     },
+    "/now/": {
+      "modified": "2026-12-05T19:36:44Z"
+    },
     "/playground/": {
       "modified": "2026-11-13T07:15:57Z"
     },
-    "/companies/unitree/": {
-      "modified": "2026-11-21T01:40:03Z"
-    },
-    "/how-robots-work/": {
-      "modified": "2026-12-05T05:20:20Z"
-    },
-    "/glossary/": {
-      "modified": "2026-12-05T19:26:20Z"
+    "/rl-sim2real/": {
+      "modified": "2026-12-05T13:44:23Z"
     },
     "/robots-in-3d/": {
       "modified": "2026-12-05T04:06:14Z"
     },
-    "/credits/": {
-      "modified": "2026-12-04T23:30:53Z"
-    },
-    "/changes/": {
-      "modified": "2026-12-05T13:44:23Z"
-    },
-    "/editorial-policy/": {
-      "modified": "2026-11-13T03:01:06Z"
-    },
-    "/about/": {
-      "modified": "2026-12-05T13:44:23Z"
-    },
-    "/a-z/": {
+    "/world-models/": {
       "modified": "2026-12-05T13:44:23Z"
     }
   }
