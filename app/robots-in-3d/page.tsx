@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/data-page/page-header';
-import { MakerFilesRegister } from '@/components/maker-model-sources/maker-files-register';
+import { MakerFilesRegister, Ur3eStepLink } from '@/components/maker-model-sources/maker-files-register';
 import { ModelRecord } from '@/components/model-viewer/model-record';
 import { ModelViewer } from '@/components/model-viewer/model-viewer';
 import { UR3E_STEP } from '@/data/maker-model-sources';
@@ -86,7 +86,7 @@ export default function RobotsIn3dPage() {
           <h3 id="cad-ur3e" className="mt-8 font-sans text-lg font-semibold text-text">UR3e CAD model</h3>
           <p className="mt-2 max-w-[40rem] text-base leading-relaxed text-text">
             For a cell layout, sign in to Universal Robots and download the{' '}
-            <a className="ink-link" href={UR3E_STEP.download}>UR3e STEP file</a> ({UR3E_STEP.filename}).
+            <Ur3eStepLink className="ink-link" href={UR3E_STEP.download}>UR3e STEP file</Ur3eStepLink> ({UR3E_STEP.filename}).
             The archive includes both versions of the robot’s M8 tool connector.
           </p>
           <p className="mt-2 max-w-[40rem] text-base leading-relaxed text-text">
