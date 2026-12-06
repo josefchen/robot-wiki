@@ -103,7 +103,7 @@ In an illustrative model, every decision succeeds with the same probability $p$ 
   <ReliabilityCompounding defaultPerStep={0.95} defaultSteps={14} minPerStepPercent={0} maxPerStepPercent={100} descriptionVariant="evaluation" className="mt-3" />
 </PredictThenReveal>
 
-The figure counts jobs that finish every step. A different question is how much a mistake costs. A missed grasp can leave a robot reaching for an empty spot on every later move. For a clone with error rate $\varepsilon$ on the expert’s states, those extra costs can scale as $T^2\varepsilon$ over $T$ moves <Cite id="dagger-2011" />. [Work through the cost bound](/manipulation/bc-foundations/#dagger-relabels-the-states-the-robot-visits)
+The figure counts jobs that finish every step. A different question is how much a mistake costs. A missed grasp can leave a robot reaching for an empty spot on every later move. For a clone with error rate $\varepsilon$ on the expert’s states, those extra costs can scale as $T^2\varepsilon$ over $T$ moves <Cite id="dagger-2011" />. [See the quadratic cost bound](/manipulation/bc-foundations/#covariate-shift-costs-up-to-tε)
 
 Benchmarks now measure long horizons directly. CALVIN scores 1,000 chains of five tasks <Cite id="calvin-2021" />, and the 2026 BEHAVIOR Challenge ranks 100 full-length household tasks with partial credit <Cite id="behavior-challenge-2026" />. Its second-placed team reports 41.2% full-task success on the private test set <Cite id="behavior-2026-second-place" />. In a physical packing test, even one unfinished run could earn 75 points. [Work out what the robot delivered](/data-hardware/scoring-task-progress/#recover-the-missing-trial).
 

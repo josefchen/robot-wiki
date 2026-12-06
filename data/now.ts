@@ -1682,7 +1682,7 @@ export const DEVELOPMENTS: readonly Development[] = [
   {
     id: 'arise-cable-edits',
     date: '2026-11-30', area: 'models',
-    what: 'ARISE let an operator move points along a robot’s planned path before it threaded a cable around a post.',
+    what: 'An ARISE operator moved points on a robot’s path before the arm carried a cable around a post.',
     means: 'After one training round, the arm finished 47 of 60 cable runs with full-path edits and 40 of 60 with endpoint edits',
     doesNotMean: 'The comparison tested one cable task. How much editing helps on other routes still needs measuring',
     sourceUrl: 'https://arxiv.org/html/2612.00146v1#S5.T4', sourceTitle: 'ARISE, cable-routing comparison (Fang et al., 30 Nov 2026)',
