@@ -26,7 +26,6 @@ describe('DatasetTable', () => {
       /tasks/i,
       /embodiments/i,
       /license/i,
-      /source/i,
     ]) {
       expect(
         screen.getByRole('columnheader', { name: header }),
@@ -68,9 +67,9 @@ describe('DatasetTable', () => {
     render(<DatasetTable />);
     const row = rowNamed('RoboMIND') as HTMLElement;
     const cells = within(row).getAllByRole('cell');
-    expect(cells[7].textContent).toBe('not disclosed');
-    expect(cells[2]).toHaveTextContent('card versions 1.1/1.2');
-    expect(cells[7]).not.toHaveTextContent(/CC BY|Apache|n\/a/);
+    expect(cells[7]).toHaveTextContent('Card lists Apache 2.0');
+    expect(cells[7]).toHaveTextContent('File access requires agreement');
+    expect(cells[7]).toHaveTextContent('Terms for v1.1 and v1.2 are unspecified');
   });
 
   it('carries at least one external source link per row', () => {
@@ -87,11 +86,9 @@ describe('DatasetTable', () => {
     render(<DatasetTable />);
     const cells = within(rowNamed('RoboMIND') as HTMLElement).getAllByRole('cell');
     expect(cells[3].firstElementChild?.firstChild?.textContent).toBe('305.5');
-    expect(cells[3]).toHaveTextContent('Paper v3: real + simulated; real-only and failure-set durations not separately reported');
-    expect(cells[2]).toHaveTextContent('107k successful, real + simulated');
-    expect(cells[2]).toHaveTextContent('5k additional real-world failures');
-    expect(cells[2]).not.toHaveTextContent('incl. 5k');
-    expect(cells[7].textContent).toBe('not disclosed');
+    expect(cells[3]).toHaveTextContent('Real and simulated runs combined');
+    expect(cells[2]).toHaveTextContent('Includes 30,035 simulated runs');
+    expect(cells[2]).toHaveTextContent('5,000 real failures are separate');
   });
 
   it('sorts published hours numerically in both directions, keeping unknowns last', async () => {
@@ -158,7 +155,7 @@ describe('DatasetTable', () => {
     const user = userEvent.setup();
     render(<DatasetTable />);
     // RoboMIND is the only 100k-1M dataset, and it is multi-platform.
-    await user.click(screen.getByRole('button', { name: /100k to 1M episodes/i }));
+    await user.click(screen.getByRole('button', { name: /100k to under 1M episodes/i }));
     await user.click(
       screen.getByRole('button', { name: /^single platform$/i }),
     );

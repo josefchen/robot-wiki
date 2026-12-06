@@ -38,6 +38,18 @@ it('finds a new publisher article after a failed check even when its title never
   expect(outlet(repeated).changes).toEqual([{ url: second, title: 'Shovels become miners', dateInIndex: null }]);
 });
 
+it('discovers a dated marketplace report in the publisher’s HTML index', async () => {
+  const index = 'https://www.kineticblocks.com/newsletter';
+  const issue = (slug: string, title: string) => `<article><time datetime="2026-12-05"></time><h3><a href="/newsletter/${slug}">${title}</a></h3></article>`;
+  const first = issue('one', 'Who registered?');
+  const read = (body: string) => async (url: string) => url === index ? body : '';
+  const prior = await checkMarketWriting(null, 'first', read(first));
+  const next = await checkMarketWriting(prior, 'second', read(first + issue('two', 'Who paid?')));
+  expect(next.find(p => p.index === index)?.changes).toEqual([
+    { url: index + '/two', title: 'Who paid?', dateInIndex: '2026-12-05' },
+  ]);
+});
+
 it('ranks shared passages once per pair, including two tables on one page', () => {
   const a = { route: '/a/', index: 1 };
   const b = { route: '/b/', index: 1 };

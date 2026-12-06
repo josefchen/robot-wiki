@@ -226,7 +226,7 @@ export function DatasetRunsHours({ className }: { className?: string }) {
         <>
           <div>
             Run length is hours times 3,600 divided by runs; the dashed line marks one-minute runs.
-            BridgeData V2 is left off because it reports no total hours.
+            RoboMIND combines physical and simulated runs. BridgeData V2 is left off because it reports no total hours.
           </div>
           <ChartDescription
             id={descriptionId}

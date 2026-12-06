@@ -5,7 +5,7 @@ domain: data-hardware
 slug: datasets
 order: 2
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
   - hf-fall-open-source-2026
   - open-humanwam-50k-card-2026
@@ -16,6 +16,7 @@ citations:
   - bridgedata-v2-2023
   - agibot-world-2025
   - agibot-world-2026
+  - agibot-world-feedback-2026
   - robomind-2024
   - oxe-quality-critique-2026
   - nvidia-physical-ai-dataset-2025
@@ -139,13 +140,17 @@ BridgeData V2 is available under the CC BY 4.0 license <Cite id="bridgedata-v2-p
 
 The Beta release contained 1,001,552 trajectories from AgiBot's G1 robot, totaling 2,976 hours. AgiBot reports 217 tasks and claims pretraining on AgiBot World Beta leads to a 30% performance uplift on average over OXE pretraining, a vendor figure with no independent replication <Cite id="agibot-world-2025" />. Despite having over a million trajectories, AgiBot World Beta contains less interaction than Ego4D, which contains 3,670 hours of passive video <Cite id="ego4d-2022" />.
 
-AgiBot World currently contains 1,003,672 trajectories available under a CC BY-NC-SA 4.0 license <Cite id="agibot-world-repo" />, meaning that it cannot be used commercially <Cite id="cc-by-nc-sa-4-0-deed" />. AgiBot World 2026, collected using AgiBot's newer G2 robot, is also under the same license and contains 17.5 TB, although AgiBot does not specify how many episodes or hours this corresponds to <Cite id="agibot-world-2026" />. AgiBot also [sells data](/data-hardware/data-market/) through its unit Mifeng; in April 2026, Yicai reported Mifeng's Yao Maoqing putting China's real-robot data at roughly RMB 500 to 1,000 an hour <Cite id="yicai-mifeng-2026" />.
+After additions, AgiBot’s repository lists 1,003,672 trajectories <Cite id="agibot-world-repo" />. The G2 release, AgiBot World 2026, also uses CC BY-NC-SA 4.0. Both releases restrict commercial use <Cite id="agibot-world-2026" /> <Cite id="cc-by-nc-sa-4-0-deed" />. AgiBot also [sells data through Mifeng](/data-hardware/data-market/). In April, Mifeng’s Yao Maoqing put the price of real-robot recordings in China at roughly RMB 500 to 1,000 an hour <Cite id="yicai-mifeng-2026" />.
+
+Suppose you want to see when a person stepped in to correct the G2. In the [piggy-bank task](https://huggingface.co/datasets/agibot-world/AgiBotWorld2026/tree/95b159a10305a0385f369aba5d4b16242526d17b/ReinforcementLearning/Home/task_12192), open **HG-DAgger** for runs with human corrections. **ExpertDemonstration** holds runs led by a person and **Rollout** holds the policy’s own attempts. The [sock-folding task](https://huggingface.co/datasets/agibot-world/AgiBotWorld2026/tree/95b159a10305a0385f369aba5d4b16242526d17b/ReinforcementLearning/Home/task_12190) offers only expert demonstrations at this revision. Neither folder tells us how many hours the full release contains <Cite id="agibot-world-feedback-2026" />.
 
 ## RoboMIND records four robots under one protocol
 
-RoboMIND reports 107,000 successful trajectories (305.5 hours of real and simulated data) collected while performing 479 tasks on four robots. It also releases 5,000 failed real-world trajectories with annotations describing failure causes <Cite id="robomind-2024" />. RoboMIND 2.0 (December 2025) expands on RoboMIND with over 310,000 dual-arm trajectories collected from six robot embodiments, 12,000 of which include tactile sensing <Cite id="robomind-2-2025" />.
+How many runs happened on a physical robot? The public card calls 107,000 demonstrations real-world <Cite id="robomind-dataset-card" />. The paper gives a breakdown. Across the four physical platforms the counts add up to 77,482. Another 30,035 runs took place in simulation. Together they account for the paper’s rounded 107,000 successful demonstrations and 305.5 hours. The authors also released 5,000 real failures with notes on what went wrong <Cite id="robomind-2024" />. [Counts in the paper, version 3](https://arxiv.org/html/2412.13877v3#S1)
 
-Although RoboMIND's [dataset card](https://huggingface.co/datasets/x-humanoid-robomind/RoboMIND) lists an Apache-2.0 license, downloading the data is subject to access conditions <Cite id="robomind-dataset-card" />.
+RoboMIND 2.0 expanded to over 310,000 dual-arm trajectories on six robot types in December 2025. About 12,000 include touch sensing <Cite id="robomind-2-2025" />.
+
+RoboMIND’s public card lists Apache 2.0 and asks users to agree to share their Hugging Face account information before downloading files. The card does not say which terms apply specifically to v1.1 and v1.2 <Cite id="robomind-dataset-card" />.
 
 <span id="the-largest-new-releases-record-people" />
 ## Who performed the recorded actions?

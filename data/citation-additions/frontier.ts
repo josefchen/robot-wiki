@@ -7,6 +7,17 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'fast-rua-2026', title: 'Fast-RUA: Post-Training a Real-Time Robot-Use Agent',
+    authors: ['Yanjiang Guo', 'Haodong Yan', 'Zhide Zhong', 'Tun Ban', 'Xiang Ji', 'Chenxin Liu', 'Yichen Liu', 'Qingzhou Lu', 'Yibo Ma', 'Chengming Shi', 'Qingyuan Yang', 'Puzhen Yuan', 'Shunkai Zhou', 'Xiang Zhu', 'Haoang Li', 'Jianyu Chen'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.06021',
+    url: 'https://arxiv.org/abs/2612.06021v1', type: 'paper',
+  },
+  {
+    id: 'fast-rua-release-2026', title: 'Fast-RUA model checkpoints and training code',
+    authors: ['RobotEra RUA Team'], year: 2026, venue: 'RobotEra, 5 December release',
+    url: 'https://github.com/roboterax/Fast-RUA/tree/c894b701983e24c369492d0bf7fb13f86ae14007', type: 'docs',
+  },
+  {
     id: 'guided-vtla-2026',
     title: 'GuidedVTLA: Where Proactive Tactile Guidance Meets Reactive Tactile Refinement',
     authors: ['Shengqi Xu', 'Guojin Zhong', 'Yutao Fan', 'Tianyi Lu', 'Yuhan Zhu', 'Yutao Ling',

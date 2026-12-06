@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { lookupDoiByline } from '@/lib/doi-byline';
 import {
   compareAuthorName,
   compareCitationAuthors,
@@ -11,6 +12,29 @@ import {
   type AuthorDivergence,
 } from '@/lib/crossref-authors';
 import { CROSSREF_AUTHOR_EXCEPTIONS } from '@/data/crossref-author-exceptions';
+
+describe('DOIs registered with DataCite', () => {
+  const doi = '10.48456/tr-696';
+  it('checks the registering agency when Crossref has no record', async () => {
+    const read = vi.fn().mockResolvedValueOnce(new Response(null, { status: 404 })).mockResolvedValueOnce(Response.json({
+      data: { id: doi, attributes: { creators: [{ givenName: 'Oliver J.', familyName: 'Woodman' }],
+        titles: [{ title: 'An introduction to inertial navigation' }], publicationYear: 2007 } },
+    }));
+    expect(await lookupDoiByline(doi, 'wiki@example.com', read)).toEqual({ source: 'DataCite',
+      record: { title: 'An introduction to inertial navigation', authors: [{ given: 'Oliver J.', family: 'Woodman' }], years: [2007] } });
+    expect(read.mock.calls[1][0]).toBe('https://api.datacite.org/dois/' + doi);
+  });
+
+  it('keeps missing records and temporary server failures unverified', async () => {
+    for (const status of [404, 503]) {
+      const read = vi.fn().mockResolvedValue(new Response(null, { status }));
+      const result = await lookupDoiByline(doi, 'wiki@example.com', read);
+      expect(result.record).toBeNull();
+      expect(result.source).toBe(status === 404 ? 'DataCite' : 'Crossref');
+      expect(read).toHaveBeenCalledTimes(status === 404 ? 2 : 1);
+    }
+  });
+});
 
 describe('givenInitials / isInitialOnlyName', () => {
   it('extracts initials from full names, dotted initials, and compounds', () => {

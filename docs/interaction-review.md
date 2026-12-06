@@ -1,5 +1,9 @@
 # Robot Wiki editorial review
 
+## 6 December 2026
+
+The dataset comparison now keeps each robot dataset beside the field a reader wants to check. Recounting RoboMIND’s physical runs corrected the market guide. A December X article, an export-center launch and the Fast-RUA checkpoints led to separate checks of what a buyer received and which physical trials the authors scored. [Source disagreements, reading checks and remaining tables](reviews/2026-12-06-dataset-sources.md)
+
 ## 5 December 2026
 
 The surgical camera used to jump to a tip outside its image. The experiment now lets a reader lose the tool, hold the camera still and bring the tip back. Following the sources corrected two FDA decisions and separated 290 individual tissue attempts from 20 complete tasks on a silicone pad. In the data market, a December hardware launch and five published Robometer outputs give buyers two different questions to ask about recordings. [Camera experiment, data rights and remaining mobile tables](reviews/2026-12-05-surgical-camera.md)

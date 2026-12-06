@@ -7,6 +7,26 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'dongjiang-data-exports-2026', title: '全国首个“合规 + 金融”具身智能数据出海服务载体落地东疆',
+    authors: ['Tianjin Dongjiang Comprehensive Bonded Zone'], year: 2026, venue: 'Dongjiang announcement, 3 December',
+    url: 'https://www.dongjiang.gov.cn/contents/22/24537.html', type: 'press',
+  },
+  {
+    id: 'serve-link-bedrock-2026', title: 'Serve Robotics Launches Physical AI Services, Opening Technology Behind Its Robot Fleets to Leading Physical AI Companies',
+    authors: ['Serve Robotics'], year: 2026, venue: 'Investor relations, 5 November',
+    url: 'https://ir.serverobotics.com/node/10031/pdf', type: 'press',
+  },
+  {
+    id: 'kinetic-market-first-month-2026', title: 'Data is digital, trust is still human: lessons from the first month of a robot data marketplace',
+    authors: ['Kinetic Blocks'], year: 2026, venue: 'Marketplace newsletter, 8 October',
+    url: 'https://www.kineticblocks.com/newsletter/trust-is-still-human', type: 'blog',
+  },
+  {
+    id: 'agibot-world-feedback-2026', title: 'AGIBOT WORLD 2026 Theme 3: Reinforcement Learning',
+    authors: ['AgiBot'], year: 2026, venue: 'AgiBot World 2026 release, revision 95b159a',
+    url: 'https://huggingface.co/datasets/agibot-world/AgiBotWorld2026/blob/95b159a10305a0385f369aba5d4b16242526d17b/ReinforcementLearning/README_THEME_3.md', type: 'docs',
+  },
+  {
     id: '51world-aperdata-orders-2026', title: 'Voluntary announcement - business update',
     authors: ['51WORLD'], year: 2026, accessedOn: '2026-12-05', venue: 'HKEX, AperData and the Union Image joint venture, 20 August',
     url: 'https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082001433.pdf', type: 'docs',

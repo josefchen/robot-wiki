@@ -24,8 +24,8 @@
     "minutes": 9
   },
   "manipulation/comparison-matrix": {
-    "words": 1463,
-    "minutes": 7
+    "words": 1579,
+    "minutes": 8
   },
   "manipulation/hierarchical": {
     "words": 2492,
@@ -148,7 +148,7 @@
     "minutes": 12
   },
   "data-hardware/datasets": {
-    "words": 1953,
+    "words": 2039,
     "minutes": 10
   },
   "data-hardware/hardware-taxonomy": {
@@ -172,8 +172,8 @@
     "minutes": 6
   },
   "data-hardware/data-market": {
-    "words": 2849,
-    "minutes": 14
+    "words": 3034,
+    "minutes": 15
   },
   "data-hardware/research-arms-compared": {
     "words": 1064,
@@ -184,7 +184,7 @@
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
-    "words": 3398,
+    "words": 3471,
     "minutes": 17
   },
   "data-hardware/robojev-success-detection": {
@@ -264,8 +264,8 @@
     "minutes": 11
   },
   "frontier/zero-shot-and-one-shot": {
-    "words": 2658,
-    "minutes": 13
+    "words": 2781,
+    "minutes": 14
   },
   "adjacent/autonomous-vehicles": {
     "words": 2690,

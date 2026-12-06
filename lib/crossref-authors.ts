@@ -283,7 +283,7 @@ export function compareCitationAuthors(
    * contradicted given names, because a preprint byline and the published
    * version's byline can legitimately differ — see lib/arxiv-authors.ts).
    */
-  sourceName: 'Crossref' | 'arXiv' = 'Crossref',
+  sourceName: 'Crossref' | 'DataCite' | 'arXiv' = 'Crossref',
 ): AuthorDivergence[] {
   const divergences: AuthorDivergence[] = [];
   const add = (kind: DivergenceKind, problem: string, authorIndex?: number): void => {

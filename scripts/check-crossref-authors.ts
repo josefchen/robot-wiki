@@ -6,7 +6,7 @@
  * names, year and title against the record, using the pure comparison in
  * lib/crossref-authors.ts:
  *
- *  - DOI-bearing urls: api.crossref.org.
+ *  - DOI-bearing urls: Crossref, then DataCite when Crossref has no record.
  *  - arxiv.org abs/pdf urls, at the revision cited: the arXiv Atom API
  *    (https://export.arxiv.org/api/query?id_list=<id>), projected by
  *    lib/arxiv-authors.ts into the same record shape, so the comparison
@@ -68,11 +68,11 @@ import {
   compareCitationAuthors,
   crossrefAuthorExceptionProblems,
   isDocumentedDivergence,
-  parseCrossrefRecord,
   type AuthorDivergence,
   type CrossrefWorkRecord,
 } from '../lib/crossref-authors.ts';
 import { extractArxivId, parseArxivAtom } from '../lib/arxiv-authors.ts';
+import { lookupDoiByline, type DoiByline } from '../lib/doi-byline.ts';
 import { CROSSREF_AUTHOR_EXCEPTIONS } from '../data/crossref-author-exceptions.ts';
 
 const CROSSREF_CACHE_DIR = join(process.cwd(), '.crossref-cache');
@@ -106,29 +106,21 @@ function parseArgs(argv: string[]): Args {
   return args;
 }
 
-async function cachedFetchWork(doi: string): Promise<{ record: CrossrefWorkRecord | null; error?: string }> {
+async function cachedFetchWork(doi: string): Promise<DoiByline> {
   await mkdir(CROSSREF_CACHE_DIR, { recursive: true });
   const cachePath = join(CROSSREF_CACHE_DIR, `${doi.replace(/\//g, '_')}.json`);
   if (cacheUsable(cachePath)) {
-    const cached = JSON.parse(await readFile(cachePath, 'utf8')) as { record: CrossrefWorkRecord | null };
-    return { record: cached.record };
+    const cached = JSON.parse(await readFile(cachePath, 'utf8')) as Partial<DoiByline>;
+    if (cached.record) return { record: cached.record, source: cached.source ?? 'Crossref' };
   }
-  const url = `https://api.crossref.org/works/${encodeURIComponent(doi)}?mailto=${MAILTO}`;
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
-    const response = await fetch(url, { signal: controller.signal, headers: { 'User-Agent': `robot-wiki-citation-audit/1.0 (mailto:${MAILTO})` } });
-    clearTimeout(timer);
-    if (!response.ok) {
-      // Don't cache failures; a later run should retry.
-      return { record: null, error: `HTTP ${response.status}` };
-    }
-    const record = parseCrossrefRecord(await response.json());
-    await writeFile(cachePath, JSON.stringify({ record, fetched: new Date().toISOString() }));
-    return { record };
-  } catch (error) {
-    return { record: null, error: error instanceof Error ? error.message : 'network error' };
+  const result = await lookupDoiByline(doi, MAILTO, url => fetch(url, {
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    headers: { 'User-Agent': `robot-wiki-citation-audit/1.0 (mailto:${MAILTO})` },
+  }));
+  if (result.record) {
+    await writeFile(cachePath, JSON.stringify({ ...result, fetched: new Date().toISOString() }));
   }
+  return result;
 }
 
 /**
@@ -274,18 +266,19 @@ async function main(): Promise<number> {
   const doiResult: SweepResult = { divergences: [], unverified: [], doiChecked: 0, arxivChecked: 0 };
   for (const citation of doiTargets) {
     const doi = extractDoi(citation.url)!;
-    const { record, error } = await cachedFetchWork(doi);
+    const { source, record, error } = await cachedFetchWork(doi);
     if (record === null) {
-      doiResult.unverified.push({ id: citation.id, source: `Crossref ${doi}`, error: error ?? 'unparseable Crossref payload' });
+      doiResult.unverified.push({ id: citation.id, source: `${source} ${doi}`, error: error ?? `unparseable ${source} payload` });
     } else {
       doiResult.doiChecked++;
       const raw: AuthorDivergence[] = compareCitationAuthors(
         { id: citation.id, authors: citation.authors, year: citation.year, title: citation.title },
         record,
+        source,
       );
       for (const d of raw) {
         if (isDocumentedDivergence(d, CROSSREF_AUTHOR_EXCEPTIONS)) continue;
-        doiResult.divergences.push({ id: citation.id, source: `Crossref ${doi}`, kind: d.kind, problem: d.problem });
+        doiResult.divergences.push({ id: citation.id, source: `${source} ${doi}`, kind: d.kind, problem: d.problem });
       }
     }
     await new Promise((r) => setTimeout(r, BETWEEN_FETCH_MS));

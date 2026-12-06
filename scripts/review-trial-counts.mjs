@@ -9,8 +9,9 @@ import { checkCrossformerFlight, checkFrontierStops, checkLightNav, checkParkour
 import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkGripWorld, checkPlannerWait } from './review-world-models.mjs';
 import { checkBowlCollection, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkTactileTrials } from './review-transfer-evidence.mjs';
-import { checkConsecutiveChunks, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution } from './review-execution-evidence.mjs';
+import { checkConsecutiveChunks, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution } from './review-execution-evidence.mjs';
 import { checkIndexPayout, checkMarketPrices, checkPaidDelivery, checkQuoteTerms, checkReviewScores } from './review-market-prices.mjs';
+import { checkAgiBotAttempts, checkRoboMindCounts } from './review-dataset-evidence.mjs';
 import { checkSurgicalDecisions, checkSutureTrials } from './review-surgical-decisions.mjs';
 
 async function readPublic(url) {
@@ -294,6 +295,9 @@ export async function checkTrialCounts() {
     ['content/adjacent/surgical.mdx', body => checkSurgicalDecisions(body, readPublic)],
     ['content/adjacent/surgical.mdx', body => checkSutureTrials(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkMarketPrices(body, readPublic)],
+    ['content/data-hardware/datasets.mdx', body => checkRoboMindCounts(body, readFileSync('content/data-hardware/data-market.mdx', 'utf8'), readPublic)],
+    ['content/data-hardware/datasets.mdx', body => checkAgiBotAttempts(body, readPublic)],
+    ['content/frontier/zero-shot-and-one-shot.mdx', body => checkFastRuaTrials(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkIndexPayout(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkReviewScores(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkPaidDelivery(body, readPublic)],

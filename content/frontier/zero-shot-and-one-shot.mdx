@@ -5,8 +5,9 @@ domain: frontier
 slug: zero-shot-and-one-shot
 order: 7
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
+  - fast-rua-2026
   - poke-aurora-2026
   - dexndf-2026
   - humanego-2026
@@ -160,6 +161,12 @@ A convincing image of a drawer can hide a bad joint. RoboSimReady tests whether 
 A zero-shot hardware test can also use a purpose-built lab stand. [See which apple-picking trials used magnets and which used living trees](/rl-sim2real/testing-a-digital-twin/#take-the-policy-back-to-hardware).
 
 SimScale started from **one human demonstration in simulation per task**. Its largest comparison trained on 16,000 simulated trajectories per task across 160 generated assets. During evaluation the robots tried five sets of physical objects per task, with 20 attempts per set. Here zero-shot transfer describes using the trained policy on those real objects. A mug handed to the second gripper earned half credit before it reached the hook <Cite id="simscale-2026" />. [Reconstruct two mug scores](/data-hardware/scoring-task-progress/#did-the-mug-reach-the-hook) · [Physical evaluation protocol](https://arxiv.org/html/2611.41502v1#S3.SS1.p2)
+
+### Which Fast-RUA tasks count toward its 70%?
+
+Fast-RUA and the base Qwen model could use the same cameras, 3D perception and motion controls on a Franka Research 3. The authors trained Fast-RUA in simulation and gave it no physical demonstrations. Across five tasks with ten physical attempts each, Fast-RUA completed 35 of 50. The base model completed 9 of 50. On the color-matched drawers the count was 5 of 10 versus 0 of 10 <Cite id="fast-rua-2026" />.
+
+The film also shows the arm solving the Tower of Hanoi and writing an answer with a marker. Those are two additional demonstrations. The five scored tasks include placing a marker in a cup and arranging number tiles. [Five-task hardware results](https://arxiv.org/html/2612.06021v1#S4.T2) · [Checkpoint for the physical arm](/data-hardware/open-source-robotics/#which-fast-rua-checkpoint-is-for-the-physical-arm)
 
 ### What did zero real demonstrations leave to do?
 

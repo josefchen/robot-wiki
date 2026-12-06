@@ -1,4 +1,5 @@
 import { JSDOM } from 'jsdom';
+
 import { DEVELOPMENTS } from '../data/now.ts';
 import { POLICY_SETUPS } from '../data/policy-execution.ts';
 import { paperRows } from './review-action-evidence.mjs';
@@ -25,11 +26,34 @@ async function trialTable(url, read, denominatorPattern) {
   }
 }
 
-function successes(percent, denominator) {
+function successfulTrials(percent, denominator) {
   if (!/^\d+(?:\.\d+)?$/.test(percent)) throw new Error('Missing source success rate');
   const count = Number(percent) * denominator / 100;
   if (!Number.isInteger(count) || count > denominator) throw new Error('Rate does not give a whole trial count');
-  return count + ' of ' + denominator;
+  return count;
+}
+
+function successes(percent, denominator) {
+  return successfulTrials(percent, denominator) + ' of ' + denominator;
+}
+
+export async function checkFastRuaTrials(body, read) {
+  const url = 'https://arxiv.org/html/2612.06021v1#S4.T2';
+  const { rows, denominator } = await trialTable(url, read, /(\d+) trials per task/);
+  const tasks = rows.filter(([name]) => /^\([C-G]\)/.test(name));
+  if (tasks.length !== 5 || rows[0].slice(1).join('|') !== 'Qwen3.8-27B + Harness|Fast-RUA (Ours)') {
+    throw new Error('Fast-RUA hardware tasks or comparison columns changed');
+  }
+  const counts = tasks.map(([name, base, fast]) => ({
+    name, base: successfulTrials(base, denominator), fast: successfulTrials(fast, denominator),
+  }));
+  const attempts = tasks.length * denominator;
+  const fast = counts.reduce((sum, row) => sum + row.fast, 0);
+  const base = counts.reduce((sum, row) => sum + row.base, 0);
+  const drawer = counts.find(row => row.name.includes('Color-matched drawers'));
+  return { url, unit: 'completed physical trials on the Franka FR3', attempts, fast, base, counts,
+    matches: body.includes(fast + ' of ' + attempts) && body.includes(base + ' of ' + attempts) &&
+      body.includes(drawer?.fast + ' of ' + denominator + ' versus ' + drawer?.base + ' of ' + denominator) };
 }
 
 export async function checkPushTExecution(body, read) {

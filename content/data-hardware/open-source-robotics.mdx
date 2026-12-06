@@ -5,8 +5,9 @@ domain: data-hardware
 slug: open-source-robotics
 order: 11
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
+  - fast-rua-release-2026
   - open-h-embodiment-2026
   - guided-vtla-2026
   - frequency-prefix-2026
@@ -207,6 +208,10 @@ The project publishes training code under Apache-2.0. The Open-H dataset card li
 Light Origins published inference code and a LightNav-0.5 checkpoint. The checkpoint includes separate action codebooks for route following and target tracking. Choose the task when loading the model so its output is decoded with the corresponding codebook <Cite id="lightnav-code-2026" />. [Inspect the checkpoint files](https://huggingface.co/LightOriginsHQ/LightNav-0.5/tree/d8381d9e445f4ac6d9c8efc5c49c2c5b1c1f825a)
 
 Both downloads use the Light License. Under its commercial terms, a user and its affiliates need a separate written licence before exceeding either **50 cumulative physical devices** or **US\$100,000 in cumulative recognised revenue**. An integrated device counts at its full sale price. The licence also specifies attribution thresholds and exceptions. The team’s evaluation and a reader’s permission to deploy the model are separate things to check <Cite id="lightnav-model-licence-2026" />. [Read the licence](https://huggingface.co/LightOriginsHQ/LightNav-0.5/blob/d8381d9e445f4ac6d9c8efc5c49c2c5b1c1f825a/LICENSE) · [Reconstruct the navigation score](/classical/testing-robot-navigation/#who-gave-the-robot-the-route)
+
+### Which Fast-RUA checkpoint is for the physical arm?
+
+Fast-RUA’s 5 December release includes training and inference code and five downloadable checkpoints. The team recommends **27B-Real** for the Franka Research 3. It trained that checkpoint in custom simulations. **27B-RL** is the checkpoint recommended for LIBERO simulation. The code and both model cards list Apache 2.0 <Cite id="fast-rua-release-2026" />. [Training code and five checkpoints](https://github.com/roboterax/Fast-RUA/tree/c894b701983e24c369492d0bf7fb13f86ae14007#model-checkpoints) · [Physical-arm weights](https://huggingface.co/Haodong082399/Fast-RUA-27B-Real/tree/77f167782d73a411d4f84646ed8eca9b7bcce2b1) · [LIBERO weights](https://huggingface.co/Haodong082399/Fast-RUA-27B-RL/tree/5b1079a212feeb20c649c516d46acc64227d5a44) · [Count the hardware trials](/frontier/zero-shot-and-one-shot/#which-fast-rua-tasks-count-toward-its-70)
 
 ### Which GuidedVTLA tasks have downloadable policies?
 

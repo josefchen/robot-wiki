@@ -518,6 +518,7 @@ const ROWS: Method[] = [
     crossEmbodimentNote: 'The published evaluation does not establish transfer across robots.',
     hierarchy: null,
     openWeights: true,
+    checkpoint: { source: 'bagel-robotics-checkpoint-2026', label: 'cp1000 (commercial or for-profit use requires a paid license)' },
     weightsNote: 'The cp1000 checkpoint is ungated. Bagel Labs Research License 1.0 covers its contributions for eligible noncommercial research. Commercial use or use by or on behalf of a for-profit organization requires a separate paid agreement.',
     sources: ['bagel-robotics-method-2026', 'bagel-robotics-policy-2026', 'bagel-robotics-checkpoint-2026', 'bagel-labs-research-license-2026'],
   },

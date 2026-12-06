@@ -47,7 +47,7 @@ const ROWS: Dataset[] = [
     tasksNote: '527 skills',
     scenes: null,
     embodimentCount: 22,
-    embodiments: ['22 platforms pooled across 34 labs'],
+    embodiments: ['Across 34 labs'],
     license: 'mixed (per constituent dataset)',
     url: 'https://robotics-transformer-x.github.io',
     sources: ['open-x-embodiment-2023'],
@@ -109,11 +109,8 @@ const ROWS: Dataset[] = [
     name: 'AgiBot World 2026',
     aka: [],
     year: 2026,
-    // The release publishes a 13.6 TB total file size (card-printed,
-    // September 2026; HF storage API reports 14,054,068,535,897 bytes as
-    // of 2026-09-16) but no
-    // episode, hour, task, or scene counts as of September 2026 (the module
-    // prose carries the file size, the table cells stay not disclosed).
+    // Theme directories list individual tasks. The card does not give totals
+    // for unique real episodes, recording hours, tasks or scenes across themes.
     episodes: null,
     hours: null,
     tasks: null,
@@ -132,12 +129,12 @@ const ROWS: Dataset[] = [
     // Paper first-submission year, not an established dataset v1.1/v1.2 release date.
     year: 2024,
     episodes: 107000,
-    episodesNote: '107k successful, real + simulated (paper v3); card versions 1.1/1.2; 5k additional real-world failures',
+    episodesNote: 'Includes 30,035 simulated runs. The 5,000 real failures are separate.',
     // Paper v3 reports 305.5 interaction hours for its 107k-trajectory
     // cohort, which mixes real-world and simulation data. This is not a
     // real-world-only duration or a duration verified for each card release.
     hours: 305.5,
-    hoursNote: 'Paper v3: real + simulated; real-only and failure-set durations not separately reported',
+    hoursNote: 'Real and simulated runs combined',
     tasks: 479,
     tasksNote: '96 object classes',
     scenes: null,
@@ -148,11 +145,8 @@ const ROWS: Dataset[] = [
       'AgileX dual-arm',
       'humanoid, dual dexterous hands',
     ],
-    // Applicable data-license field: release-specific terms for the 107k
-    // dataset (card versions 1.1/1.2) are not disclosed in the inspected public card.
-    // It displays Apache-2.0 without explicitly assigning that badge to these
-    // data releases. Access conditions were not reviewed; infer no code/model terms.
     license: null,
+    licenseNote: 'Card lists Apache 2.0. File access requires agreement. Terms for v1.1 and v1.2 are unspecified.',
     url: 'https://x-humanoid-robomind.github.io/',
     sources: ['robomind-2024'],
   },
