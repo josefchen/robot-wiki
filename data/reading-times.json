@@ -1,62 +1,62 @@
 {
   "manipulation/bc-foundations": {
-    "words": 1675,
+    "words": 1683,
     "minutes": 8
   },
   "manipulation/action-chunking": {
-    "words": 1941,
+    "words": 1957,
     "minutes": 10
   },
   "manipulation/diffusion-policy": {
-    "words": 1116,
+    "words": 1134,
     "minutes": 6
   },
   "manipulation/vla-models": {
-    "words": 1862,
+    "words": 1886,
     "minutes": 9
   },
   "manipulation/pi-line": {
-    "words": 1520,
+    "words": 1527,
     "minutes": 8
   },
   "manipulation/generalist-policies": {
-    "words": 1790,
+    "words": 1808,
     "minutes": 9
   },
   "manipulation/comparison-matrix": {
-    "words": 1545,
+    "words": 1562,
     "minutes": 8
   },
   "manipulation/hierarchical": {
-    "words": 2492,
-    "minutes": 12
+    "words": 2514,
+    "minutes": 13
   },
   "manipulation/rl-finetuning": {
-    "words": 3081,
-    "minutes": 15
+    "words": 3104,
+    "minutes": 16
   },
   "manipulation/realtime-execution": {
     "words": 1905,
     "minutes": 10
   },
   "manipulation/cross-embodiment": {
-    "words": 1643,
+    "words": 1667,
     "minutes": 8
   },
   "manipulation/knowledge-insulation": {
-    "words": 1021,
+    "words": 1028,
     "minutes": 5
   },
   "manipulation/robot-learning-roadmap": {
-    "words": 854,
+    "words": 869,
     "minutes": 4
   },
   "manipulation/action-spaces": {
-    "words": 1351,
+    "words": 1366,
     "minutes": 7
   },
   "manipulation/foundation-models": {
-    "words": 1228,
+    "words": 1252,
     "minutes": 6
   },
   "manipulation/instruction-following": {
@@ -68,15 +68,15 @@
     "minutes": 5
   },
   "rl-sim2real/rl-for-robotics": {
-    "words": 1499,
-    "minutes": 7
+    "words": 1508,
+    "minutes": 8
   },
   "rl-sim2real/why-rl-locomotion": {
     "words": 1207,
     "minutes": 6
   },
   "rl-sim2real/parallel-sim-rl": {
-    "words": 1363,
+    "words": 1380,
     "minutes": 7
   },
   "rl-sim2real/sim2real-transfer": {
@@ -96,11 +96,11 @@
     "minutes": 7
   },
   "rl-sim2real/reward-design-mpc": {
-    "words": 1959,
+    "words": 1967,
     "minutes": 10
   },
   "rl-sim2real/offline-rl": {
-    "words": 1342,
+    "words": 1356,
     "minutes": 7
   },
   "rl-sim2real/testing-a-digital-twin": {
@@ -112,43 +112,43 @@
     "minutes": 10
   },
   "world-models/taxonomy": {
-    "words": 1773,
+    "words": 1798,
     "minutes": 9
   },
   "world-models/latent-dynamics": {
-    "words": 1353,
+    "words": 1362,
     "minutes": 7
   },
   "world-models/generative-video": {
-    "words": 2156,
+    "words": 2181,
     "minutes": 11
   },
   "world-models/jepa": {
-    "words": 1423,
+    "words": 1441,
     "minutes": 7
   },
   "world-models/generative-sim": {
-    "words": 1457,
+    "words": 1472,
     "minutes": 7
   },
   "world-models/model-based-robot-learning": {
-    "words": 1676,
+    "words": 1684,
     "minutes": 8
   },
   "world-models/evaluation": {
-    "words": 1719,
+    "words": 1737,
     "minutes": 9
   },
   "world-models/world-models-vs-simulators": {
-    "words": 2109,
+    "words": 2132,
     "minutes": 11
   },
   "data-hardware/data-bottleneck": {
-    "words": 2550,
+    "words": 2566,
     "minutes": 13
   },
   "data-hardware/datasets": {
-    "words": 2542,
+    "words": 2567,
     "minutes": 13
   },
   "data-hardware/hardware-taxonomy": {
@@ -156,11 +156,11 @@
     "minutes": 19
   },
   "data-hardware/teleop-rigs": {
-    "words": 2875,
+    "words": 2883,
     "minutes": 14
   },
   "data-hardware/evaluation-crisis": {
-    "words": 2306,
+    "words": 2321,
     "minutes": 12
   },
   "data-hardware/industrial-deployment": {
@@ -168,12 +168,12 @@
     "minutes": 14
   },
   "data-hardware/robot-learning-stack": {
-    "words": 1247,
+    "words": 1259,
     "minutes": 6
   },
   "data-hardware/data-market": {
-    "words": 4487,
-    "minutes": 22
+    "words": 4584,
+    "minutes": 23
   },
   "data-hardware/research-arms-compared": {
     "words": 1093,
@@ -244,11 +244,11 @@
     "minutes": 7
   },
   "frontier/dexterity": {
-    "words": 3045,
+    "words": 3061,
     "minutes": 15
   },
   "frontier/generalization": {
-    "words": 1609,
+    "words": 1625,
     "minutes": 8
   },
   "frontier/competing-theses": {
@@ -260,7 +260,7 @@
     "minutes": 7
   },
   "frontier/safety-and-assurance": {
-    "words": 2171,
+    "words": 2187,
     "minutes": 11
   },
   "frontier/zero-shot-and-one-shot": {

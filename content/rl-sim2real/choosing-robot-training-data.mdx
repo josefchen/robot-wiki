@@ -54,8 +54,6 @@ The researchers replayed 64 of the stacks on hardware. The arm followed the reco
 
 <Image id="cube-stack-replay-2026" />
 
-[See the simulated stack and the fallen cube at full size](/images/cube-stack-replay-2026.png)
-
 There are other checks you can make before a policy learns from an example. MimicGen moves pieces of a human demonstration to new object poses. SkillMimicGen plans the motion between those pieces. RoboTwin varies the simulated scene to generate examples for two-arm robots. Each can expand the range of starting conditions in the collection <Cite id="mimicgen-2023" /> <Cite id="skillmimicgen-2024" /> <Cite id="robotwin-2-2025" />. For a scene reconstructed from a recording, TwinScaler checks whether additional demonstrations can be replayed in it. DexFaith compares the path of a grasped object with the path measured in the source video <Cite id="twinscaler-2026" /> <Cite id="dexfaith-2026" />. [Check a reconstruction against the filmed motion](/rl-sim2real/testing-a-digital-twin/#did-the-simulated-object-follow-the-filmed-object)
 
 ## Choose which examples to keep

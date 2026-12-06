@@ -56,7 +56,9 @@ type FigureProps = {
   cropFocus?: 'center' | 'top';
   /** Text for the right half of a comparison when small screens show the pairs in two rows. */
   secondPairAlt?: string;
+  fullSizeLabel?: string;
   paperPanels?: SiteImage['paperPanels'];
+  overviewOnWideScreens?: boolean;
   className?: string;
 };
 
@@ -181,7 +183,9 @@ export function Figure({
   height,
   cropFocus = 'center',
   secondPairAlt,
+  fullSizeLabel,
   paperPanels,
+  overviewOnWideScreens,
   className,
 }: FigureProps) {
   if (figureKind === 'original-schematic') {
@@ -231,28 +235,31 @@ export function Figure({
       )}
     >
       {paper && paperPanels && width && height ? (
-        <div data-paper-figure-frame="" className="grid gap-4 sm:grid-cols-2">
-          {paperPanels.map((panel) => (
-            <div key={panel.label}>
-              <div className="relative overflow-hidden" style={{ aspectRatio: `${panel.width} / ${panel.height}` }}>
-                <img
-                  src={src}
-                  alt={panel.alt}
-                  width={width}
-                  height={height}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute h-auto max-w-none"
-                  style={{
-                    width: `${100 * width / panel.width}%`,
-                    left: `${-100 * panel.x / panel.width}%`,
-                    top: `${-100 * panel.y / panel.height}%`,
-                  }}
-                />
+        <div data-paper-figure-frame="">
+          {overviewOnWideScreens && <div className="hidden sm:block">{image}</div>}
+          <div className={cx('grid gap-4', overviewOnWideScreens ? 'grid-cols-2 sm:hidden' : 'sm:grid-cols-2')}>
+            {paperPanels.map((panel) => (
+              <div key={panel.label}>
+                <div className="relative overflow-hidden" style={{ aspectRatio: `${panel.width} / ${panel.height}` }}>
+                  <img
+                    src={src}
+                    alt={panel.alt}
+                    width={width}
+                    height={height}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute h-auto max-w-none"
+                    style={{
+                      width: `${100 * width / panel.width}%`,
+                      left: `${-100 * panel.x / panel.width}%`,
+                      top: `${-100 * panel.y / panel.height}%`,
+                    }}
+                  />
+                </div>
+                <span className="mt-1 block font-sans text-sm text-text">{panel.label}</span>
               </div>
-              <span className="mt-1 block font-sans text-sm text-text">{panel.label}</span>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       ) : paper ? (
         <span
@@ -304,6 +311,18 @@ export function Figure({
       )}
       <figcaption className={FIGURE_TEXT_CLASS.caption + ' mt-2'}>
         {caption}
+        {paper && (
+          <span className="mt-1 block" data-pagefind-ignore>
+            <a
+              href={src}
+              data-full-size-figure=""
+              data-brand-control-id="control:link-focus"
+              className="inline-flex min-h-8 items-center text-sm text-link underline underline-offset-2"
+            >
+              {fullSizeLabel ?? 'Open the full-size figure'}
+            </a>
+          </span>
+        )}
       </figcaption>
       {credit ? (
         // The credit is the figure system's source line.

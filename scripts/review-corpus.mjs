@@ -12,7 +12,7 @@ import { CHART_DESCRIPTIONS } from '../lib/chart-descriptions.ts';
 import { validateRenderedChartDescriptionRoutes } from '../lib/chart-description-rules.ts';
 import { DOMAINS } from '../data/domains.ts';
 import { GLOSSARY } from '../data/glossary.ts';
-import { figureKind, IMAGES } from '../data/images.ts';
+import { figureKind, getImage, IMAGES } from '../data/images.ts';
 import { publishedModules } from '../data/modules.ts';
 import { DELIVERY_GAPS, DEVELOPMENTS, TRAJECTORIES } from '../data/now.ts';
 import { sentences } from '../lib/article-lead.ts';
@@ -296,6 +296,7 @@ function collectRenderedFigures() {
   const ids = new Set();
   let placements = 0;
   const articleImages = new Map();
+  const fullSize = { placements: 0, problems: [] };
   for (const file of globSync('**/index.html', { cwd: 'out' }).sort()) {
     const html = readFileSync(join('out', file), 'utf8');
     if (!html.includes('data-figure-frame=') && !html.includes('data-image-id=') && !html.includes('<table')) continue;
@@ -315,6 +316,15 @@ function collectRenderedFigures() {
         const id = el.getAttribute('data-image-id');
         const image = articleImages.get(id) ?? { id, kind: el.getAttribute('data-figure-kind'), locations: [] };
         image.locations.push({ href, section });
+        if (image.kind === 'paper-figure') {
+          fullSize.placements++;
+          const file = getImage(id)?.file;
+          const links = [...el.querySelectorAll('a[data-full-size-figure]')];
+          if (!file || links.length !== 1 || links[0].getAttribute('href') !== file ||
+              !links[0].textContent.trim() || !existsSync(join('out', file))) {
+            fullSize.problems.push({ id, href });
+          }
+        }
         articleImages.set(id, image);
       }
       const frames = dom.window.document.querySelectorAll('main [data-figure-frame]');
@@ -361,7 +371,7 @@ function collectRenderedFigures() {
   const byImage = [...articleImages.values()].sort((a, b) =>
     b.locations.length - a.locations.length || a.id.localeCompare(b.id));
   return { status: 'checked', routes, placements, distinctFigures: ids.size, passages: [...copy.values()], registry,
-    articleImages: { placements: byImage.reduce((sum, image) => sum + image.locations.length, 0), byImage } };
+    articleImages: { placements: byImage.reduce((sum, image) => sum + image.locations.length, 0), byImage, fullSize } };
 }
 const renderedFigures = collectRenderedFigures();
 
@@ -590,6 +600,7 @@ if (values['out-dir']) {
     console.log('Exported figures:', renderedFigures.placements, 'placements,', renderedFigures.passages.length, 'distinct texts');
     const images = renderedFigures.articleImages;
     console.log('Article stills:', images.byImage.length, 'distinct,', images.placements, 'placements');
+    console.log('Paper figure file links:', images.fullSize.placements, 'placements,', images.fullSize.problems.length, 'problems');
     for (const image of images.byImage.filter(image => image.locations.length > 1).slice(0, 3)) {
       console.log('Shared article image:', image.id, image.locations.map(place => place.href).join(' '));
     }

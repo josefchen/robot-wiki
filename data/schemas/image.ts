@@ -206,8 +206,12 @@ export const imageSchema = z
       .refine((v) => !/[—–]/.test(v), {
         message: 'alt text carries no em or en dashes',
       }),
+    /** The file link identifies what a reader can inspect in the complete figure. */
+    fullSizeLabel: z.string().min(1).optional(),
     /** For four-panel comparisons, describe the right pair when it wraps to a second row. */
     secondPairAlt: z.string().min(15).optional(),
+    /** Show the whole source on wider screens and the two selected details side by side on a phone. */
+    overviewOnWideScreens: z.boolean().optional(),
     /** Selected photographic panels in the original file, in source pixels. */
     paperPanels: z.array(z.object({
       label: z.string().min(1),

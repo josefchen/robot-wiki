@@ -2,6 +2,8 @@
 
 ## 6 December 2026
 
+An example wallet credits a contributor for 40 qualifying minutes of filming a recipe. The market guide explains how that differs from an hour worked. Across 38 articles, readers can open every paper figure at its original dimensions. On phones, two bowl-task photos now show what a wide collage hid. [Market sources, figure inventory and reading checks](reviews/2026-12-06-paper-figures.md)
+
 A robot moved the wrong bowl and won its evaluator’s vote. Readers can now watch both attempts, score them, and see how changing the judge reordered nine policies. A separate can-placement example asks whether a simulator can replay the recorded moves and whether a policy can choose its own. [Recordings, market sources and corpus review](reviews/2026-12-06-arena-votes.md)
 
 A VR controller can steer a robot and still record its joint angles. The rig guide follows a command into a recorded step, then compares teaching time with a trained robot’s physical attempts. The bench now reports the angle sent and the angle reached throughout a move. [Study, market sources and reading checks](reviews/2026-12-06-teaching-rigs.md)

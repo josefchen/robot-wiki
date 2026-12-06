@@ -36,6 +36,27 @@ export async function checkWeldingExamples(body, read) {
   }
 }
 
+export async function checkQualifiedMinutes(body, read) {
+  const url = 'https://memories.ai/upload-app#rewards';
+  const dom = new JSDOM(await read(url));
+  try {
+    const wallet = dom.window.document.getElementById('rewards');
+    const task = [...(wallet?.querySelectorAll('strong') ?? [])].find(label => label.textContent.trim() === 'Film a recipe');
+    const rewardedInCoins = [...dom.window.document.querySelectorAll('p')].some(paragraph =>
+      /Coins for every qualified minute/i.test(paragraph.textContent));
+    const row = task?.parentElement?.parentElement;
+    const minutes = Number(row?.querySelector('small')?.textContent.match(/(\d+) qualified min/i)?.[1]);
+    const coins = Number(row?.querySelector('b')?.textContent);
+    const illustrative = wallet?.textContent.includes('Example amounts.') === true;
+    return { url, unit: 'example coins per qualifying minute of a recipe recording', minutes, coins, illustrative, rewardedInCoins,
+      matches: rewardedInCoins && Number.isFinite(coins) && minutes > 0 && illustrative &&
+        body.includes(`example wallet credits ${coins} coins for ${minutes} qualifying minutes`) &&
+        body.includes('time the recorder spent setting up, filming and uploading') };
+  } finally {
+    dom.window.close();
+  }
+}
+
 export async function checkShiftPayUnits(body, read) {
   const programs = CITATIONS.find(entry => entry.id === 'shift-home-workplace-terms-2026').url;
   const reporting = CITATIONS.find(entry => entry.id === 'carrazana-cleaner-pay-2026').url;

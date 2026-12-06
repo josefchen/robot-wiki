@@ -535,6 +535,16 @@ export const ADDITIONS: Citation[] = [
     url: 'https://www.icm.unicancer.fr/fr/espace-presse/communiques-presse/le-robot-miroki-en-vedette-lors-du-microsoft-ai-tour-paris', type: 'press',
   },
   {
+    id: 'basnet-factory-access-2026', title: 'India’s Physical AI Data Boom Has a Dirty Secret',
+    authors: ['Ridhika Basnet'], year: 2026, venue: 'Analytics India Magazine, 3 December, updated 4 December',
+    url: 'https://analyticsindiamag.com/deep-tech/indias-physical-ai-data-boom-has-a-dirty-secret', type: 'press',
+  },
+  {
+    id: 'memories-upload-terms-2026', title: 'Memories Upload Terms of Service',
+    authors: ['Memories.ai'], year: 2026, venue: 'Contributor agreement, 4 October, sections 6 and 7',
+    url: 'https://upload.memories.ai/terms', type: 'docs',
+  },
+  {
     id: 'interlatent-ivy-qc-2026',
     title: 'Ivy: Video infrastructure for AI agents',
     authors: ['Interlatent'], year: 2026, venue: 'Interlatent, public video quality checks',

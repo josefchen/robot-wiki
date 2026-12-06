@@ -46,7 +46,8 @@ import { useEffect, useRef } from 'react';
  *   persistent link that survived it, a control that claimed it during
  *   render), it is left alone.
  * - While suspended (the mobile drawer holds focus), nothing moves.
- * - The target is the restored page's h1, made script-focusable with
+ * - Returning from a full-size paper figure resumes at its link. Other
+ *   document returns target the restored page's h1, made script-focusable with
  *   tabindex="-1" so it never joins Tab order; #main-content (already a
  *   skip-link script target) is the fallback for pages without an h1.
  * - Focus is moved with preventScroll so it never fights the browser's own
@@ -69,14 +70,34 @@ function normalizedKeyOf(pathname: string, search: string): string {
   return normalized ? `${pathname}?${normalized}` : pathname;
 }
 
-function focusPageHeading() {
+const PAPER_LINK = 'a[data-full-size-figure]';
+
+function rememberPaperLink(event: MouseEvent) {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>(PAPER_LINK) : null;
+  if (!link || link.target || link.hasAttribute('download')) return;
+  const index = [...document.querySelectorAll(PAPER_LINK)].indexOf(link);
+  // The entry, including its original fragment, belongs to this particular tab.
+  history.replaceState({ ...history.state, robotWikiPaperLink: { page: location.href, file: link.href, index } }, '');
+}
+
+function takePaperLink(): HTMLAnchorElement | null {
+  const state = history.state;
+  if (!state?.robotWikiPaperLink) return null;
+  const { robotWikiPaperLink: saved, ...rest } = state;
+  history.replaceState(rest, '');
+  const link = document.querySelectorAll<HTMLAnchorElement>(PAPER_LINK)[saved.index];
+  return saved.page === location.href && link?.href === saved.file ? link : null;
+}
+
+function focusRestoredPage(paperLink: HTMLAnchorElement | null = null) {
   // Another control claimed focus during the restore (or survived it,
   // like a sidebar link): leave it alone.
   if (document.activeElement !== document.body) return;
   const heading = document.querySelector<HTMLElement>('main h1');
-  const target = heading ?? document.getElementById('main-content');
+  const target = paperLink ?? heading ?? document.getElementById('main-content');
   if (!target) return;
-  if (heading) heading.setAttribute('tabindex', '-1');
+  if (target === heading) heading.setAttribute('tabindex', '-1');
   target.focus({ preventScroll: true });
 }
 
@@ -148,7 +169,16 @@ export function HistoryFocus({ suspended = false }: { suspended?: boolean }) {
       }
       return replaceState.call(this, data, unused, url);
     };
+    function onPageShow(event: PageTransitionEvent) {
+      if (!event.persisted || suspendedRef.current) return;
+      const link = takePaperLink();
+      if (link) focusRestoredPage(link);
+    }
+    document.addEventListener('click', rememberPaperLink);
+    window.addEventListener('pageshow', onPageShow);
     return () => {
+      document.removeEventListener('click', rememberPaperLink);
+      window.removeEventListener('pageshow', onPageShow);
       window.history.pushState = pushState;
       window.history.replaceState = replaceState;
     };
@@ -190,7 +220,7 @@ export function HistoryFocus({ suspended = false }: { suspended?: boolean }) {
       // when the restored route is already committed the move fires here:
       // no further commit will come to fire it.
       armed.current = false;
-      if (!suspendedRef.current) focusPageHeading();
+      if (!suspendedRef.current) focusRestoredPage();
     }
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -213,7 +243,7 @@ export function HistoryFocus({ suspended = false }: { suspended?: boolean }) {
           'back_forward' &&
         !suspended
       ) {
-        focusPageHeading();
+        focusRestoredPage(takePaperLink());
       }
       return;
     }
@@ -242,7 +272,7 @@ export function HistoryFocus({ suspended = false }: { suspended?: boolean }) {
       return;
     }
     armed.current = false;
-    if (!suspended) focusPageHeading();
+    if (!suspended) focusRestoredPage();
   }, [committedKey, suspended]);
 
   return null;
