@@ -72,7 +72,7 @@
     "minutes": 7
   },
   "rl-sim2real/why-rl-locomotion": {
-    "words": 1102,
+    "words": 1120,
     "minutes": 6
   },
   "rl-sim2real/parallel-sim-rl": {
@@ -128,7 +128,7 @@
     "minutes": 7
   },
   "world-models/generative-sim": {
-    "words": 1449,
+    "words": 1457,
     "minutes": 7
   },
   "world-models/model-based-robot-learning": {
