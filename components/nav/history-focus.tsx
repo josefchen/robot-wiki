@@ -72,20 +72,24 @@ function normalizedKeyOf(pathname: string, search: string): string {
 
 const PAPER_LINK = 'a[data-full-size-figure]';
 
-function rememberPaperLink(event: MouseEvent) {
-  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>(PAPER_LINK) : null;
-  if (!link || link.target || link.hasAttribute('download')) return;
-  const index = [...document.querySelectorAll(PAPER_LINK)].indexOf(link);
-  // The entry, including its original fragment, belongs to this particular tab.
-  history.replaceState({ ...history.state, robotWikiPaperLink: { page: location.href, file: link.href, index } }, '');
+declare global {
+  interface Window {
+    __rwReturningPaperLink?: { page: string; file: string; index: number };
+  }
 }
 
 function takePaperLink(): HTMLAnchorElement | null {
+  // The router can initialize its history state before this effect mounts.
+  // The initial document kept a copy of the entry it was returning to.
   const state = history.state;
-  if (!state?.robotWikiPaperLink) return null;
-  const { robotWikiPaperLink: saved, ...rest } = state;
-  history.replaceState(rest, '');
+  const saved = state?.robotWikiPaperLink ?? window.__rwReturningPaperLink;
+  delete window.__rwReturningPaperLink;
+  if (!saved) return null;
+  if (state?.robotWikiPaperLink) {
+    const rest = { ...state };
+    delete rest.robotWikiPaperLink;
+    history.replaceState(rest, '');
+  }
   const link = document.querySelectorAll<HTMLAnchorElement>(PAPER_LINK)[saved.index];
   return saved.page === location.href && link?.href === saved.file ? link : null;
 }
@@ -174,10 +178,8 @@ export function HistoryFocus({ suspended = false }: { suspended?: boolean }) {
       const link = takePaperLink();
       if (link) focusRestoredPage(link);
     }
-    document.addEventListener('click', rememberPaperLink);
     window.addEventListener('pageshow', onPageShow);
     return () => {
-      document.removeEventListener('click', rememberPaperLink);
       window.removeEventListener('pageshow', onPageShow);
       window.history.pushState = pushState;
       window.history.replaceState = replaceState;
@@ -239,8 +241,7 @@ export function HistoryFocus({ suspended = false }: { suspended?: boolean }) {
       // restored client-side route does, and deserves the same treatment.
       const [entry] = performance.getEntriesByType('navigation');
       if (
-        (entry as PerformanceNavigationTiming | undefined)?.type ===
-          'back_forward' &&
+        ((entry as PerformanceNavigationTiming | undefined)?.type === 'back_forward' || window.__rwReturningPaperLink) &&
         !suspended
       ) {
         focusRestoredPage(takePaperLink());

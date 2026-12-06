@@ -3,6 +3,22 @@ import { expect, test } from '@playwright/test';
 const section = '/data-hardware/datasets/#open-x-embodiment-pools-many-labs-in-one-format';
 const file = '/images/open-x-embodiment-overview-2023.jpg';
 
+test('Back returns to the paper link even when it opened before the application loaded', async ({ page }) => {
+  const guide = '/manipulation/pi-line/';
+  const scripts = '**/_next/static/**/*.js';
+  await page.route(scripts, route => route.abort());
+  await page.goto(guide, { waitUntil: 'domcontentloaded' });
+  const figure = page.locator('[data-image-id="pi0-fast-laundry-folding-2025"]');
+  const link = figure.getByRole('link', { name: 'Open both laundry setups at full size' });
+  await link.press('Enter');
+  await expect(page).toHaveURL(/\/images\/pi0-fast-laundry-folding-2025\.jpg$/);
+  await page.unroute(scripts);
+  await page.goBack();
+  await expect(link).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(figure.locator('[data-image-credit] a').first()).toBeFocused();
+});
+
 for (const javaScriptEnabled of [true, false]) {
   test.describe(javaScriptEnabled ? 'with scripts' : 'without scripts', () => {
     test.use({ javaScriptEnabled });

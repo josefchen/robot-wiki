@@ -56,8 +56,6 @@ import { MotInsulation } from '@/components/interactive/mot-insulation';
 
 In <Term id="knowledge-insulation">knowledge insulation</Term> (KI), two parts of a robot model learn from a movement. The vision-language backbone predicts action tokens. A separate <Term id="flow-matching">flow-matching</Term> expert uses the backbone’s features to predict continuous movements. A stop-gradient keeps the expert’s training errors from changing the backbone. Action tokens, images and language still train it <Cite id="knowledge-insulation-paper-2025" />.
 
-<Image id="pi0-fast-table-bussing-2025" />
-
 <MotInsulation className="my-6" />
 
 ## KI uses action tokens and an action expert at once
@@ -82,7 +80,11 @@ The compute cost of producing both outputs is about 20% higher <Cite id="knowled
 
 ## Insulation trains faster
 
-On table bussing, the π0 generalist needed 7.5 times as many training steps as π0.5 + KI to reach similar performance. The team also timed a specialist doing the task. π0-FAST took about twice as long to clear the table. That second comparison measures execution time. In a separate test, a mobile robot had to put unfamiliar objects in a drawer. Training on web data gave the largest improvement in generalization <Cite id="knowledge-insulation-paper-2025" /> <Cite id="knowledge-insulation-2025" />.
+On table bussing, the π0 generalist needed 7.5 times as many training steps as π0.5 + KI to reach similar performance. The team also timed a specialist doing the task. π0-FAST took about twice as long to clear the table <Cite id="knowledge-insulation-paper-2025" />. [Table setups from the separate FAST study](https://arxiv.org/html/2501.09747v1#A0.F13.sf1)
+
+<Image id="pi0-fast-table-bussing-2025" />
+
+In a separate test, a mobile robot had to put unfamiliar objects in a drawer. Training on web data gave the largest improvement in generalization <Cite id="knowledge-insulation-paper-2025" /> <Cite id="knowledge-insulation-2025" />.
 
 The stop-gradient alone does not adapt the backbone: frozen, the paper's shirt-folding policy scores 0%. FAST supervision provides the learning signal for the backbone <Cite id="knowledge-insulation-paper-2025" />.
 

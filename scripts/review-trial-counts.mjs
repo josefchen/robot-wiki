@@ -5,7 +5,7 @@ import matter from 'gray-matter';
 import { JSDOM } from 'jsdom';
 import { CITATIONS } from '../data/citations.ts';
 import { getImage } from '../data/images.ts';
-import { checkCoTrainingMix, checkReinforcedCoTraining, checkActChunks, checkAriseEdits, checkAlarmClock, checkAnyH, checkCleo, checkImpactReference, checkSmolPretraining, checkSudoPicks } from './review-action-evidence.mjs';
+import { checkCoTrainingMix, checkReinforcedCoTraining, checkActChunks, checkFastSetups, checkAriseEdits, checkAlarmClock, checkAnyH, checkCleo, checkImpactReference, checkSmolPretraining, checkSudoPicks } from './review-action-evidence.mjs';
 import { checkCrossformerFlight, checkFrontierStops, checkLightNav, checkParkourCourses, checkRoboLineTurns, checkTiltedHeading } from './review-navigation-evidence.mjs';
 import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkArenaVotes, checkCanReplays, checkCartonArchive, checkCueBridgePairs, checkDexScale, checkGeminiTasks, checkHumanCuePairs, checkTeachingInterfaces } from './review-task-results.mjs';
@@ -284,6 +284,7 @@ export async function checkTrialCounts() {
     ['content/frontier/zero-shot-and-one-shot.mdx', body => checkHumanCuePairs(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkShiftPayUnits(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkQualifiedMinutes(body, readPublic)],
+    ['content/manipulation/pi-line.mdx', body => checkFastSetups(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkWeldingExamples(body, readPublic)],
     ['content/rl-sim2real/parallel-sim-rl.mdx', body => checkDexScale(body, readPublic)],
     ['content/rl-sim2real/sim2real-transfer.mdx', body => checkCartonArchive(body, readPublic)],

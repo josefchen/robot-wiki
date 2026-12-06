@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { preload } from 'react-dom';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { AnonymousAnalytics } from '@/components/analytics/anonymous-analytics';
-import { AuthorToggleEarly } from '@/components/article/author-toggle-early';
+import { EarlyReadingEvents } from '@/components/nav/early-reading-events';
 import { SiteShell } from '@/components/nav/site-shell';
 import {
   ALLOW_INDEXING,
@@ -116,7 +116,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${geist.variable} ${geistMono.variable}`}
     >
       <body>
-        <AuthorToggleEarly />
+        <EarlyReadingEvents />
         {/* The skip link is the shell's first tab stop and the shell has to
             be able to take it out of the tab order while the mobile drawer
             holds focus, so SiteShell mounts it as its own first child. */}

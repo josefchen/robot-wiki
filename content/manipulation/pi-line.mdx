@@ -100,7 +100,9 @@ Also: π0 to π0.5 paused between chunks <Cite id="pi-real-time-chunking-blog-20
 
 ## π0-FAST compresses actions into tokens
 
-With per-step action tokens, neighboring tokens at high control rates are highly similar, so policies using such tokens did not make progress bussing tables at 20 Hz <Cite id="pi0-fast-2025" />. FAST instead encodes a second of actions using ideas borrowed from frequency-domain compression techniques like JPEG <Cite id="pi0-fast-2025" /> <Cite id="pi-fast-blog-2025" />.
+The baseline policy encoded actions one time step at a time. It made no progress clearing a table at 20 Hz or folding a T-shirt laid flat at 50 Hz. FAST compresses a one-second block of actions into a shorter sequence of tokens <Cite id="pi0-fast-2025" /> <Cite id="pi-fast-blog-2025" />.
+
+The basket test adds two steps before folding. The robot has to lift a garment from the pile and spread it flat <Cite id="pi0-fast-2025" />. [Follow the folding run in figure 10](https://arxiv.org/html/2501.09747v1#S6.F10)
 
 <Image id="pi0-fast-laundry-folding-2025" />
 

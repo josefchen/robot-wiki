@@ -4,9 +4,34 @@ import { JSDOM } from 'jsdom';
 import { TRANSIENT_CONTACT_LIMIT_N } from '../lib/force-limits.ts';
 import { DEVELOPMENTS } from '../data/now.ts';
 import { CITATIONS } from '../data/citations.ts';
+import { getImage } from '../data/images.ts';
 import { ACT_CHUNK_FIGURE_URL, ACT_CHUNK_RUNS } from '../lib/chunk-size.ts';
 
 const exec = promisify(execFile);
+
+export async function checkFastSetups(body, read) {
+  const url = 'https://arxiv.org/html/2501.09747v1';
+  const dom = new JSDOM(await read(url));
+  try {
+    const doc = dom.window.document;
+    const setups = doc.getElementById('A0.F13');
+    const rollout = doc.getElementById('S6.F10');
+    const label = setups?.querySelector(':scope > figcaption')?.textContent ?? '';
+    const imageFile = id => doc.getElementById(id)?.querySelector('img')?.getAttribute('src')?.split('/').pop();
+    const laundry = [...doc.querySelectorAll('p')].find(p => p.textContent.includes('five items of clothing randomly placed in a laundry hamper'));
+    const caption = getImage('pi0-fast-laundry-folding-2025')?.caption ?? '';
+    return { url, unit: 'starting layouts and garments scored in the FAST physical evaluations',
+      setups: label.trim(), tableFile: imageFile('A0.F13.sf1'), laundryFile: imageFile('A0.F13.sf5'), runFile: imageFile('S6.F10'),
+      matches: label.includes('Sampled initial configurations') &&
+        imageFile('A0.F13.sf1') === 'task_bus.jpeg' && imageFile('A0.F13.sf5') === 'task_laundry.jpeg' &&
+        rollout?.textContent.includes('on the laundry folding task') && imageFile('S6.F10') === 'quali_rollout.png' &&
+        laundry?.textContent.includes('percentage of clothing successfully folded and stacked') &&
+        caption.includes('three of five would earn 60%') && body.includes('T-shirt laid flat at 50 Hz') &&
+        body.includes(url + '#S6.F10') };
+  } finally {
+    dom.window.close();
+  }
+}
 
 export async function checkActChunks(body) {
   const { stdout } = await exec('python3', ['scripts/review-act-figure.py'], { timeout: 60_000 });

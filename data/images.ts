@@ -890,15 +890,15 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'pi0-fast-table-bussing-2025',
     figureKind: 'paper-figure',
-    fullSizeLabel: 'Open the table-clearing sequence at full size',
+    fullSizeLabel: 'Open both table setups at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Karl Pertsch et al. / arXiv. Licence: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/pi0-fast-table-bussing-2025.jpg',
-    alt: 'A strip of frames from a robot camera showing a mobile robot clearing dishes, cups and trash from a table into a bin.',
+    alt: 'Cups and dishes sit beside a clear tub, with a blue-lined trash bin in front. Dark chopsticks rest across a foil tray in both layouts.',
     caption:
-      'Table bussing is the task behind KI\'s training-cost result: a many-embodiment π0 generalist needed 7.5 times the training steps of π0.5 with KI to reach similar performance. Frames of the task from the FAST paper.',
+      'These are two starting layouts. The chopsticks lie across the foil tray in different directions. The test scores how many of 12 objects the UR5e arm sorts into the correct bin.',
     sourceName: 'arXiv',
     sourceUrl:
       'https://arxiv.org/abs/2501.09747',
@@ -975,15 +975,15 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'pi0-fast-laundry-folding-2025',
     figureKind: 'paper-figure',
-    fullSizeLabel: 'Open the laundry-folding sequence at full size',
+    fullSizeLabel: 'Open both laundry setups at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Karl Pertsch et al. / arXiv. Licence: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/pi0-fast-laundry-folding-2025.jpg',
-    alt: 'A strip of frames showing two robot arms taking a shirt from a basket, spreading it on a table and folding it.',
+    alt: 'Two grippers face a table with a laundry basket at its left edge. Folded clothes sit on the table in the first photo. The tabletop is empty in the second.',
     caption:
-      'Laundry folding is the kind of high-frequency task FAST was built for: with naive per-step tokens, policies made no progress on T-shirt folding at 50 Hz. Frames of the task from the FAST paper.',
+      'Two starting layouts for the basket task. A human reviewer scores each garment the robot folds and stacks. Finishing three of five would earn 60% on that run.',
     sourceName: 'arXiv',
     sourceUrl:
       'https://arxiv.org/abs/2501.09747',
