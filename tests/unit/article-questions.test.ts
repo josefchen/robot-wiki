@@ -27,6 +27,7 @@ describe('article question directory', () => {
       expect.stringMatching(/System 1 and System 2/), expect.stringMatching(/GELLO.*cost/),
       expect.stringMatching(/robot arms reach.*return to the same spot/),
       expect.stringMatching(/knowledge insulation.*training steps.*clear a table/),
+      expect.stringMatching(/test whether a video world model responds/),
       expect.stringMatching(/world model.*best on a real robot/),
       expect.stringMatching(/same cup with its elbow up or down/),
       expect.stringMatching(/share of a robot dataset sale/),

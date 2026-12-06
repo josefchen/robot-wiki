@@ -4,6 +4,7 @@ import { track } from '@vercel/analytics';
 import { describe, expect, it, vi } from 'vitest';
 import { AnonymousAnalytics, redactAnalyticsEvent } from '@/components/analytics/anonymous-analytics';
 import { GELLO_UR5_PARTS_URL } from '@/data/teleop-rigs';
+import { WORLDSIMPROBE_CALIBRATION_URL } from '@/data/article-questions';
 import {
   allowIndexingForEnvironment,
   enableAnalyticsForEnvironment,
@@ -13,7 +14,10 @@ vi.mock('@vercel/analytics', () => ({ track: vi.fn() }));
 vi.mock('@vercel/analytics/next', () => ({ Analytics: () => null }));
 
 describe('anonymous analytics', () => {
-  it('counts openings of the BridgeData project from Major Datasets without sending link or visitor details', () => {
+  it.each([
+    ['/data-hardware/datasets/', 'https://rail-berkeley.github.io/bridgedata/', 'BridgeData project opened'],
+    ['/world-models/generative-video/', WORLDSIMPROBE_CALIBRATION_URL, 'WorldSimProbe method opened'],
+  ])('counts a source opening from %s without sending link or visitor details', (article, source, name) => {
     const oldUrl = location.href;
     const { unmount } = render(createElement(AnonymousAnalytics));
     const link = document.createElement('a');
@@ -21,17 +25,19 @@ describe('anonymous analytics', () => {
     document.body.appendChild(link);
     vi.mocked(track).mockClear();
     try {
-      link.href = 'https://rail-berkeley.github.io/bridgedata/';
+      link.href = source;
       history.replaceState(null, '', '/data-hardware/');
       fireEvent.click(child);
-      history.replaceState(null, '', '/data-hardware/datasets/?q=example#section');
+      history.replaceState(null, '', article + '?q=example#section');
       link.search = 'other=1';
       fireEvent.click(child);
-      link.search = '';
+      link.href = source + '-other';
+      fireEvent.click(child);
+      link.href = source;
       link.addEventListener('click', event => event.preventDefault(), { once: true });
       fireEvent.click(child);
       fireEvent.click(child);
-      expect(vi.mocked(track).mock.calls).toEqual([['BridgeData project opened']]);
+      expect(vi.mocked(track).mock.calls).toEqual([[name]]);
     } finally {
       unmount();
       link.remove();

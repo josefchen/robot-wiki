@@ -26,7 +26,7 @@ describe('question sources in llms-full.txt', () => {
     const ids = [
       ['enav-perseverance-2026'], ['asap-2025'], ['openvla-2024'], ['pace-2026'],
       ['helix-2025'], ['gello-assembly-guide', 'gello-2023'], ['trossen-widowx-ai-2026', 'trossen-wxai-docs-2026'],
-      ['knowledge-insulation-paper-2025'], ['veo-world-simulator-2025', 'worldgym-2025'],
+      ['knowledge-insulation-paper-2025'], ['worldsimprobe-2026'], ['veo-world-simulator-2025', 'worldgym-2025'],
       ['modern-robotics-2017'], ['roboticscenter-seller-terms', 'ay-robots-dataset-marketplace'],
     ];
     const questions = questionsForArticles(input.articles);
