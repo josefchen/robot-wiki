@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { comparisonCell } from '../helpers/comparison-cell';
 import { TeleopRigMatrix } from '@/components/interactive/teleop-rig-matrix';
 import { TELEOP_RIGS } from '@/data/teleop-rigs';
 
@@ -20,6 +21,7 @@ describe('TeleopRigMatrix', () => {
       screen.getByRole('table', { name: /teleoperation rig families/i }),
     ).toBeInTheDocument();
     expect(bodyRows()).toHaveLength(TELEOP_RIGS.length);
+    expect(screen.getAllByRole('rowheader')).toHaveLength(TELEOP_RIGS.length);
     for (const header of [
       /rig/i,
       /cost/i,
@@ -47,18 +49,17 @@ describe('TeleopRigMatrix', () => {
     const vr = rowNamed(/VR teleoperation/) as HTMLElement;
     expect(vr).toBeDefined();
     // Cost is the second cell; no source publishes a VR system cost.
-    const cells = within(vr).getAllByRole('cell');
-    expect(cells[1].textContent).toBe('not disclosed');
+    expect(comparisonCell(vr, 'costUsd').textContent).toBe('not disclosed');
     // The verified rigs do show concrete costs.
     const gello = rowNamed('GELLO') as HTMLElement;
     expect(
-      within(gello).getAllByRole('cell')[1].textContent,
+      comparisonCell(gello, 'costUsd').textContent,
     ).toContain('$272.18');
     expect(within(gello).getByRole('link', { name: 'UR5 parts list' })).toHaveAttribute(
       'href', expect.stringContaining('#h.f7hzfvpx3f7v'),
     );
     const umi = rowNamed('UMI') as HTMLElement;
-    expect(within(umi).getAllByRole('cell')[1].textContent).toContain('$371');
+    expect(comparisonCell(umi, 'costUsd').textContent).toContain('$371');
   });
 
   it('ships sorted by cost with unknown costs last', () => {
@@ -66,7 +67,7 @@ describe('TeleopRigMatrix', () => {
     const header = screen.getByRole('columnheader', { name: /cost/i });
     expect(header).toHaveAttribute('aria-sort', 'ascending');
     const costs = bodyRows().map(
-      (row) => within(row).getAllByRole('cell')[1].textContent ?? '',
+      (row) => comparisonCell(row, 'costUsd').textContent ?? '',
     );
     // Known costs precede the one undisclosed total, VR teleoperation.
     expect(costs.at(-1)).toContain('not disclosed');
@@ -88,7 +89,7 @@ describe('TeleopRigMatrix', () => {
     // ALOHA and GELLO carry the low gap and must lead the ascending sort.
     const firstCells = bodyRows()
       .slice(0, 2)
-      .map((row) => within(row).getAllByRole('cell')[0].textContent ?? '');
+      .map((row) => within(row).getByRole('rowheader').textContent ?? '');
     expect(firstCells.join(' ')).toContain('ALOHA');
     expect(firstCells.join(' ')).toContain('GELLO');
     // Reversing keeps the comparison consistent.

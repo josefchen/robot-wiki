@@ -23,7 +23,9 @@ for (const scripted of [true, false]) {
         await expect(table.getByRole('columnheader')).toHaveCount(2);
         await expect(table.getByRole('columnheader').nth(1)).toContainText(field);
         await expect(rows).toHaveCount(total);
-        await expect(rows.first().getByRole('cell')).toHaveCount(2);
+        await expect(table.getByRole('rowheader')).toHaveCount(total);
+        await expect(rows.first().getByRole('rowheader')).toHaveText('RT-1');
+        await expect(rows.first().getByRole('cell')).toHaveCount(1);
         expect(await region.evaluate(box => box.scrollWidth <= box.clientWidth)).toBe(true);
         if (scripted) await expect(region).toHaveAttribute('tabindex', '-1');
       }

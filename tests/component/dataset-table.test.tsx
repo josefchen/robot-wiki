@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { comparisonCell } from '../helpers/comparison-cell';
 import { DatasetTable } from '@/components/interactive/dataset-table';
 import { DATASETS } from '@/data/datasets';
 
@@ -20,6 +21,7 @@ describe('DatasetTable', () => {
       screen.getByRole('table', { name: /robot-manipulation datasets/i }),
     ).toBeInTheDocument();
     expect(bodyRows()).toHaveLength(DATASETS.length);
+    expect(screen.getAllByRole('rowheader')).toHaveLength(DATASETS.length);
     for (const header of [
       /episodes/i,
       /hours/i,
@@ -46,11 +48,10 @@ describe('DatasetTable', () => {
     render(<DatasetTable />);
     const unreleased = rowNamed('AgiBot World 2026') as HTMLElement;
     expect(unreleased).toBeDefined();
-    // Episodes, hours, tasks, and scenes (cells 2-5) are all unpublished
+    // Episodes, hours, tasks, and scenes are all unpublished
     // for this row and must render the placeholder, never a number.
-    const cells = within(unreleased).getAllByRole('cell');
-    for (const index of [2, 3, 4, 5]) {
-      expect(cells[index].textContent).toBe('not disclosed');
+    for (const field of ['episodes', 'hours', 'tasks', 'scenes']) {
+      expect(comparisonCell(unreleased, field).textContent).toBe('not disclosed');
     }
     expect(
       within(unreleased).getAllByText('not disclosed').length,
@@ -66,10 +67,10 @@ describe('DatasetTable', () => {
   it('discloses RoboMIND release-specific license uncertainty without inventing permission', () => {
     render(<DatasetTable />);
     const row = rowNamed('RoboMIND') as HTMLElement;
-    const cells = within(row).getAllByRole('cell');
-    expect(cells[7]).toHaveTextContent('Card lists Apache 2.0');
-    expect(cells[7]).toHaveTextContent('File access requires agreement');
-    expect(cells[7]).toHaveTextContent('Terms for v1.1 and v1.2 are unspecified');
+    const license = comparisonCell(row, 'license');
+    expect(license).toHaveTextContent('Card lists Apache 2.0');
+    expect(license).toHaveTextContent('File access requires agreement');
+    expect(license).toHaveTextContent('Terms for v1.1 and v1.2 are unspecified');
   });
 
   it('carries at least one external source link per row', () => {
@@ -84,24 +85,26 @@ describe('DatasetTable', () => {
 
   it('renders the exact RoboMIND decimal with mixed-cohort and additional-failure notes', () => {
     render(<DatasetTable />);
-    const cells = within(rowNamed('RoboMIND') as HTMLElement).getAllByRole('cell');
-    expect(cells[3].firstElementChild?.firstChild?.textContent).toBe('305.5');
-    expect(cells[3]).toHaveTextContent('Real and simulated runs combined');
-    expect(cells[2]).toHaveTextContent('Includes 30,035 simulated runs');
-    expect(cells[2]).toHaveTextContent('5,000 real failures are separate');
+    const row = rowNamed('RoboMIND') as HTMLElement;
+    const hours = comparisonCell(row, 'hours');
+    const episodes = comparisonCell(row, 'episodes');
+    expect(hours.firstElementChild?.firstChild?.textContent).toBe('305.5');
+    expect(hours).toHaveTextContent('Real and simulated runs combined');
+    expect(episodes).toHaveTextContent('Includes 30,035 simulated runs');
+    expect(episodes).toHaveTextContent('5,000 real failures are separate');
   });
 
   it('sorts published hours numerically in both directions, keeping unknowns last', async () => {
     const user = userEvent.setup();
     render(<DatasetTable />);
     const button = screen.getByRole('button', { name: /sort by hours/i });
-    const names = () => bodyRows().map(row => within(row).getAllByRole('cell')[0].textContent);
+    const names = () => bodyRows().map(row => within(row).getByRole('rowheader').textContent);
     const unknownsLast = () => {
       expect(names().slice(3).sort()).toEqual([
         'AgiBot World 2026', 'BridgeData V2', 'Open X-Embodiment (OXE)',
       ]);
       for (const row of bodyRows().slice(3)) {
-        expect(within(row).getAllByRole('cell')[3].textContent).toBe('not disclosed');
+        expect(comparisonCell(row, 'hours').textContent).toBe('not disclosed');
       }
     };
     await user.click(button);
@@ -146,7 +149,7 @@ describe('DatasetTable', () => {
     );
     await user.click(screen.getByRole('button', { name: /under 100 tasks/i }));
     const names = bodyRows().map(
-      (row) => within(row).getAllByRole('cell')[0].textContent,
+      (row) => within(row).getByRole('rowheader').textContent,
     );
     expect(names.sort()).toEqual(['BridgeData V2', 'DROID']);
   });
@@ -189,7 +192,7 @@ describe('DatasetTable', () => {
     expect(headerCell).toHaveAttribute('aria-sort', 'descending');
     const episodes = () =>
       bodyRows().map((row) => {
-        const cell = within(row).getAllByRole('cell')[2];
+        const cell = comparisonCell(row, 'episodes');
         // Read the count's own text node, not the adjacent qualifier: a
         // digit-leading release note must not become part of the number.
         return cell.firstElementChild?.firstChild?.textContent ?? '';

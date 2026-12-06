@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { comparisonCell } from '../helpers/comparison-cell';
 import { ComparisonMatrix } from '@/components/interactive/comparison-matrix';
 import { METHODS } from '@/data/methods';
 import { renderWithCitations } from '../helpers/widget-citations';
@@ -24,6 +25,7 @@ describe('ComparisonMatrix', () => {
       screen.getByRole('table', { name: /16 moves and uses eight before replanning/i }),
     ).toBeInTheDocument();
     expect(bodyRows()).toHaveLength(METHODS.length);
+    expect(screen.getAllByRole('rowheader')).toHaveLength(METHODS.length);
     for (const header of [
       /action format/i,
       /actions per plan/i,
@@ -58,7 +60,7 @@ describe('ComparisonMatrix', () => {
     // GR1.5's robot-command rate stays unknown. Its source-scoped note
     // distinguishes the separate 5 Hz GR-ER success detector from VLA control.
     const gemini = rowNamed('Gemini Robotics 1.5') as HTMLElement;
-    const frequency = within(gemini).getAllByRole('cell')[4];
+    const frequency = comparisonCell(gemini, 'controlFrequencyHz');
     expect(within(frequency).getByText('not disclosed')).toBeInTheDocument();
     expect(frequency).toHaveTextContent('5 Hz success-detection evaluation concerns GR-ER, not the VLA control loop');
   });
@@ -73,7 +75,7 @@ describe('ComparisonMatrix', () => {
     expect(headerCell).toHaveAttribute('aria-sort', 'ascending');
     const years = () =>
       bodyRows().map((row) =>
-        Number(within(row).getAllByRole('cell')[1].textContent),
+        Number(comparisonCell(row, 'year').textContent),
       );
     expect(years()).toEqual([...years()].sort((a, b) => a - b));
 
@@ -92,7 +94,7 @@ describe('ComparisonMatrix', () => {
 
     const frequencies = () =>
       bodyRows().map(
-        (row) => within(row).getAllByRole('cell')[4].textContent ?? '',
+        (row) => comparisonCell(row, 'controlFrequencyHz').textContent ?? '',
       );
     const disclosedValues = () =>
       frequencies()
@@ -170,7 +172,7 @@ describe('ComparisonMatrix', () => {
     render(<ComparisonMatrix />);
     await user.click(screen.getByRole('button', { name: /^discrete$/i }));
     const names = bodyRows().map(
-      (row) => within(row).getAllByRole('cell')[0].textContent,
+      (row) => within(row).getByRole('rowheader').textContent,
     );
     expect(names.sort()).toEqual(['OpenVLA', 'RT-1', 'RT-2', 'π0-FAST']);
   });

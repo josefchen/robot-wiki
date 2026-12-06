@@ -206,7 +206,11 @@ const words = text => text.toLocaleLowerCase('en').match(/[\p{L}\p{N}]+(?:[.’'
 // Keep this inventory separate from source paragraphs so a rendered MDX table does not count as a second author.
 const tableLocations = new Map();
 const tableRowsBySource = new Map();
-const renderedTables = { status: 'export unavailable', tables: 0, rows: 0, cells: 0, routes: [], emptyFindings: [], longSentences: [], repeatedCells: [], overlapByTablePair: [] };
+const renderedTables = {
+  status: 'export unavailable', tables: 0, rows: 0, cells: 0, routes: [],
+  emptyFindings: [], longSentences: [], repeatedCells: [], overlapByTablePair: [],
+  fieldComparisons: { tables: 0, rows: 0, missingHeadings: [] },
+};
 function reviewTables(doc, route) {
   const tables = [...doc.querySelectorAll('main table')];
   if (!tables.length) return;
@@ -220,9 +224,20 @@ function reviewTables(doc, route) {
       doc.getElementById(table.getAttribute('aria-labelledby'))?.textContent.trim() || 'Table ' + (index + 1);
     const tableId = route + ' table ' + (index + 1);
     const headers = table.tHead?.rows[table.tHead.rows.length - 1]?.cells;
+    const hasFieldSelector = Boolean(table.closest('.comparison-results')?.querySelector('select'));
+    if (hasFieldSelector) renderedTables.fieldComparisons.tables++;
     for (const body of table.tBodies) {
       for (const [rowIndex, row] of [...body.rows].entries()) {
         renderedTables.rows++;
+        if (hasFieldSelector && row.cells.length > 1) {
+          const first = row.cells[0];
+          renderedTables.fieldComparisons.rows++;
+          if (!first.matches('th[scope="row"]') || !first.textContent.trim()) {
+            renderedTables.fieldComparisons.missingHeadings.push({
+              route, table: name, row: rowIndex + 1, firstCell: first.textContent.trim(),
+            });
+          }
+        }
         const claimCells = [];
         const sourceIds = new Set([...row.querySelectorAll('[data-cite-id], [data-method-source-id]')].map(link =>
           link.getAttribute('data-cite-id') || link.getAttribute('data-method-source-id')));
@@ -560,6 +575,9 @@ if (values['out-dir']) {
     console.log('Exported tables:', renderedTables.tables, 'tables,', renderedTables.cells, 'body cells,',
       renderedTables.longSentences.length, 'long sentences,', renderedTables.repeatedCells.length, 'repeated passages across tables');
     for (const cell of renderedTables.emptyFindings) console.log('Missing table finding:', cell.route, cell.table, 'row', cell.row, cell.column);
+    const { tables, rows, missingHeadings } = renderedTables.fieldComparisons;
+    console.log('Field comparisons:', tables, 'tables,', rows, 'rows,', missingHeadings.length, 'missing row headings');
+    for (const entry of missingHeadings) console.log('Missing comparison row heading:', entry.route, entry.table, 'row', entry.row, entry.firstCell);
     for (const pair of renderedTables.overlapByTablePair.slice(0, 3)) {
       console.log('Table pair with', pair.passages, 'shared passages:', pair.tables.map(t => t.route + ' table ' + t.index).join(' and '));
     }
@@ -607,7 +625,7 @@ if (values['out-dir']) {
 } else {
   process.stdout.write(output);
 }
-if (renderedFigures.registry?.differences.length || renderedTables.emptyFindings.length) process.exitCode = 1;
+if (renderedFigures.registry?.differences.length || renderedTables.emptyFindings.length || renderedTables.fieldComparisons.missingHeadings.length) process.exitCode = 1;
 if (report.proseLint.status !== 'passed' || report.liveChecks.some(result => result.status !== 'matched')) process.exitCode = 1;
 const papers = report.sourceUpdates?.papers;
 if (papers && (papers.status !== 'checked' || papers.abstractReview?.status !== 'checked' || papers.entries.some(e => e.citedOn.length && e.currentStatus === 'withdrawn'))) process.exitCode = 1;

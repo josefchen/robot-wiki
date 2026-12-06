@@ -23,7 +23,8 @@ for (const javaScriptEnabled of [true, false]) {
         await expect(source).toHaveAttribute('href', 'https://store.trossenrobotics.com/products/widowx-ai');
         await expect(row.locator(`[data-table-column="${key}"]`)).toBeVisible();
         await expect(row.locator(`[data-table-column="${key}"]`)).toContainText(expected);
-        await expect(row.locator('td:visible')).toHaveCount(2);
+        await expect(row.getByRole('rowheader')).toContainText('WidowX AI');
+        await expect(row.getByRole('cell')).toHaveCount(1);
       }
       const fits = await guide.locator('table').evaluate(t =>
         t instanceof HTMLTableElement &&
@@ -48,8 +49,9 @@ for (const javaScriptEnabled of [true, false]) {
       })) {
         await field.selectOption(key);
         await expect(row.getByRole('link', { name: 'DROID' })).toHaveAttribute('href', 'https://droid-dataset.github.io');
-        await expect(row.locator('td:visible')).toHaveCount(2);
-        await expect(row.locator('td:visible').last()).toContainText(value);
+        await expect(row.getByRole('rowheader')).toContainText('DROID');
+        await expect(row.getByRole('cell')).toHaveCount(1);
+        await expect(row.getByRole('cell')).toContainText(value);
         expect(await row.evaluate(tr => {
           const region = tr.closest('[role="region"]')!;
           return region.scrollWidth <= region.clientWidth + 1;

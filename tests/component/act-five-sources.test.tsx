@@ -53,7 +53,7 @@ describe('ACT five source-scoped records', () => {
     const unknown = METHODS.filter(method => method.openWeights === null);
     expect(unknown.length).toBeGreaterThan(4);
     expect(rows).toHaveLength(unknown.length);
-    expect(new Set(rows.map(row => within(row).getAllByRole('cell')[0].textContent)))
+    expect(new Set(rows.map(row => within(row).getByRole('rowheader').textContent)))
       .toEqual(new Set(unknown.map(method => method.name)));
     for (const name of ['RT-2', 'π0.6', 'π0.7', 'Helix 02']) {
       expect(unknown.some(method => method.name === name)).toBe(true);

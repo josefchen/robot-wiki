@@ -25,7 +25,7 @@ type TableProps<T> = {
   /** Visible caption; also the accessible name of the table. */
   caption: string;
   columns: Column<T>[];
-  /** Expose field keys and the active sort when a reader can hide columns. */
+  /** Keep a row heading beside the chosen field and expose the active sort. */
   compareFields?: boolean;
   rows: T[];
   initialSort?: { key: Extract<keyof T, string>; direction: 'asc' | 'desc' };
@@ -206,21 +206,25 @@ export function Table<T extends Record<string, unknown>>({
                 highlighted && 'font-semibold',
               )}
             >
-              {columns.map((column) => (
-                <td
-                  key={column.key}
-                  data-table-column={compareFields ? column.key : undefined}
-                  className={cx(
-                    'font-sans text-text',
-                    column.numeric && 'text-right tabular-nums',
-                    column.cellClassName,
-                  )}
-                >
-                  {column.numeric
-                    ? numericCellText(column.render ? column.render(row) : formatValue(row[column.key]))
-                    : column.render ? column.render(row) : formatValue(row[column.key])}
-                </td>
-              ))}
+              {columns.map((column, index) => {
+                const Cell = compareFields && index === 0 ? 'th' : 'td';
+                const value = column.render ? column.render(row) : formatValue(row[column.key]);
+                return (
+                  <Cell
+                    key={column.key}
+                    scope={Cell === 'th' ? 'row' : undefined}
+                    data-table-column={compareFields ? column.key : undefined}
+                    className={cx(
+                      'font-sans text-text',
+                      Cell === 'th' && 'text-left [font-weight:inherit]',
+                      column.numeric && 'text-right tabular-nums',
+                      column.cellClassName,
+                    )}
+                  >
+                    {column.numeric ? numericCellText(value) : value}
+                  </Cell>
+                );
+              })}
             </tr>
             );
           })}
