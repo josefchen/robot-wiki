@@ -2,7 +2,7 @@
  * Robot makers' own 3D model files: one row per maker, licence and
  * repository, for the Robots in 3D page.
  *
- * Every row was opened on MAKER_MODEL_SOURCES_AS_OF: the repository at the
+ * Each row carries its own check date: the repository at the
  * pinned commit (file tree and committer date) and the licence text at that
  * commit, read raw. none-found rows cite the maker's own GitHub account or
  * site as read that day; they record that nothing was found, not that
@@ -20,9 +20,17 @@ export type {
   ModelFormat,
 } from './schemas/maker-model-source.ts';
 
-export const MAKER_MODEL_SOURCES_AS_OF = '2026-11-15';
+export const MAKER_MODEL_SOURCES_AS_OF = '2026-12-06';
 
-const CHECKED = MAKER_MODEL_SOURCES_AS_OF;
+const CHECKED = '2026-11-15';
+
+export const UR3E_STEP = {
+  download: 'https://www.universal-robots.com/download/mechanical-e-series/ur3e/robot-step-file-ur3e-e-series/',
+  changeNotice: 'https://www.universal-robots.com/articles/ur/documentation/product-change-notification-change-to-m8-female-connector-on-the-e-series/',
+  terms: 'https://www.universal-robots.com/legal/terms-and-conditions/terms_and_conditions_for_use_of_graphical_documentation.txt',
+  filename: 'UR3e.step.zip',
+  firstFemaleSerial: '20245300905',
+};
 
 export const MAKER_MODEL_SOURCES: MakerModelSource[] = [
   {
@@ -631,6 +639,27 @@ export const MAKER_MODEL_SOURCES: MakerModelSource[] = [
       },
     ],
     note: 'Under clause 2.2 Universal Robots owns any derivative work, and each mesh folder carries the terms.',
+  },
+  {
+    id: 'ur3e-step',
+    maker: 'Universal Robots',
+    robots: ['UR3e'],
+    status: 'restricted',
+    repository: UR3E_STEP.download,
+    commit: null,
+    formats: ['STEP'],
+    licence: {
+      name: 'Universal Robots Terms and Conditions for Use of Graphical Documentation 1.01',
+      url: UR3E_STEP.terms,
+    },
+    clause: 'no one is allowed to use the Graphical Documentation to create a physical model or similar for commercial purposes',
+    checked: '2026-12-06',
+    sources: [
+      { url: UR3E_STEP.download, title: 'Universal Robots UR3e STEP download', kind: 'primary' },
+      { url: UR3E_STEP.changeNotice, title: 'Universal Robots tool connector change notice', kind: 'primary' },
+      { url: UR3E_STEP.terms, title: 'Graphical Documentation terms, clause 1.2', kind: 'primary' },
+    ],
+    note: 'The STEP archive contains both versions of the robot-side M8 tool connector.',
   },
   {
     id: 'leap-hand-v2-cad',

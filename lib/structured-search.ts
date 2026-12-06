@@ -680,6 +680,24 @@ export async function createStructuredSearchClient(): Promise<StructuredSearchCl
           index.search(exactName, {prefix: false, fuzzy: false}).length > 0;
         if (!existingTerm && !catalog.names.has(exactName)) return exactRounds;
       }
+      // A model number and CAD format name a specific file. A directory
+      // entry that matches only the ordinary word "model" cannot supply it.
+      const asksForCad = /\bcad\b/i.test(query);
+      const asksForStep = /\.step\b|\bstep\s+(?:files?|models?|downloads?)\b/i.test(query)
+        || (words.length === 2 && words.includes('STEP'));
+      if (asksForCad || asksForStep) {
+        const modelNumbers = words.map(foldGreekToAscii).filter(word =>
+          /\d/u.test(word) && /\p{L}/u.test(word) && !/^[23]d$/.test(word));
+        if (modelNumbers.length) {
+          const matches = index.search(query).filter(row => {
+            const description = row.title + ' ' + row.snippet;
+            const visible = nameWords(description).map(foldGreekToAscii);
+            const stepFile = /\bSTEP\b/.test(description) || /\.step\b|\bstep\s+(?:files?|models?|downloads?)\b/i.test(description);
+            return modelNumbers.every(model => visible.includes(model)) && (stepFile || (!asksForStep && visible.includes('cad')));
+          });
+          return toStructuredHits(matches);
+        }
+      }
       if (question || words.length >= 5) {
         const requested = requestedEntityType(words);
         const mentioned = mentionedEntities(words, await (names ??= entityNames(index)))

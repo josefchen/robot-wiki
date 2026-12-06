@@ -11,16 +11,47 @@ import {
   type PagefindResultData,
 } from '@/lib/search';
 
-function fakeResult(data: {
-  url: string;
-  meta?: { title?: string };
-  excerpt?: string;
-  content?: string;
-}): PagefindResult {
+function fakeResult(data: PagefindResultData): PagefindResult {
   return { data: () => Promise.resolve(data) };
 }
 
 describe('toSearchHits', () => {
+  it('opens a CAD guide only for the named model and file information in the matching passage', async () => {
+    const url = '/robots-in-3d/';
+    const guide = { title: 'UR3e CAD model', url: url + '#cad-ur3e',
+      excerpt: 'Download the UR3e <mark>STEP</mark> file for either M8 connector.' };
+    const response = { results: [fakeResult({ url, content: 'UR3e CAD model STEP file. UR5e URDF.',
+      sub_results: [guide] })] };
+    for (const query of ['ur3e cad model', 'UR3e STEP file']) {
+      expect((await toSearchHits(response, query))[0]).toMatchObject(guide);
+    }
+    const repeated = { ...guide, excerpt: '<mark>UR3e CAD model</mark>. Download the <mark>UR3e</mark> STEP file (UR3e.step.zip).' };
+    const result = await toSearchHits({ results: [fakeResult({ url, content: 'UR3e CAD model.', sub_results: [repeated] })] }, 'ur3e cad model');
+    expect(result[0].excerpt).toContain('Download the');
+    expect(result[0].excerpt).not.toContain('CAD model');
+    for (const query of ['UR3e URDF', 'UR5e CAD', 'CAD']) {
+      expect((await toSearchHits(response, query))[0].url).toBe(url);
+    }
+  });
+
+  it('uses the bounded CAD passage and retains extra qualifiers in a download question', async () => {
+    const url = '/robots-in-3d/';
+    const title = 'UR3e CAD model';
+    const body = 'UR3e CAD model. Download the STEP file. Choose the female connector.';
+    const content = body + ' Other files. The UR5e torch.';
+    const section = { url: url + '#cad-ur3e', title, anchor: { location: 0 }, excerpt: 'UR3e CAD model. Download the STEP file.' };
+    const data = { url, meta: { title: 'Robots in 3D' }, content: '3D ' + content, sub_results: [{ ...section, anchor: { location: 1 } }],
+      anchors: [{ element: 'h3', text: 'Other files', location: body.split(' ').length + 1 }] };
+    const result = { ...fakeResult(data), id: 'robots', score: 1 };
+    const lookup = async (q: string) => ({ results: isGenuineHit(q, data.content) ? [result] : [] });
+    for (const q of ['Where can I download the UR3e CAD model?', 'UR3e 3D CAD model', 'UR3e female connector']) {
+      expect((await searchPagefind(lookup, q))[0]?.url, q).toBe(section.url);
+    }
+    for (const q of ['UR5e CAD', 'UR3e CAD torch', 'Where can I download a UR3e CAD model without an account?']) {
+      expect((await searchPagefind(lookup, q)).find(hit => hit.url === section.url), q).toBeUndefined();
+    }
+  });
+
   async function excerpt(title: string, plain: string, content: string, query: string, sections: string[] = []) {
     const data: PagefindResultData = {
       url: '/example/', meta: { title }, content, plain_excerpt: plain,

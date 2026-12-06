@@ -1,3 +1,5 @@
+import { track } from '@vercel/analytics';
+import { TrackedUr3eStepLink } from '@/components/maker-model-sources/tracked-ur3e-step-link';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import RobotsIn3dPage, { metadata } from '@/app/robots-in-3d/page';
@@ -40,6 +42,8 @@ function renderPage() {
   return render(<RobotsIn3dPage />).container;
 }
 
+vi.mock('@vercel/analytics', () => ({ track: vi.fn() }));
+
 describe('/robots-in-3d/', () => {
   it('opens with the shared header: the title and the lead ending on the newer of the two dates', () => {
     const container = renderPage();
@@ -52,7 +56,27 @@ describe('/robots-in-3d/', () => {
     expect(robotsIn3dPageLead().startsWith(robotsIn3dLead())).toBe(true);
     expect(header?.querySelector('time')?.getAttribute('datetime')).toBe(pageAsOf());
     expect(pageAsOf() >= newestChecked() && pageAsOf() >= MAKER_MODEL_SOURCES_AS_OF).toBe(true);
-    expect(header?.querySelectorAll('nav')).toHaveLength(0);
+    expect(header?.querySelector('nav a')?.getAttribute('href')).toBe(`#${MAKER_FILES_ID}`);
+  });
+
+  it('records only the named file-page activation and preserves native navigation', () => {
+    const { getByRole } = render(<TrackedUr3eStepLink href="#test-file">STEP download</TrackedUr3eStepLink>);
+    const link = getByRole('link', { name: 'STEP download' });
+    expect(link.getAttribute('href')).toBe('#test-file');
+    expect(fireEvent.click(link)).toBe(true);
+    expect(vi.mocked(track).mock.calls).toEqual([['UR3e STEP source opened']]);
+  });
+
+  it('gives the UR3e CAD download and the serial cutoff in a searchable passage', () => {
+    const container = renderPage();
+    const heading = container.querySelector('#cad-ur3e');
+    const passage = heading?.nextElementSibling;
+    const selection = passage?.nextElementSibling;
+    expect(heading?.closest('[data-pagefind-body]')).toBeTruthy();
+    expect(text(passage ?? null)).toContain('UR3e.step.zip');
+    expect(passage?.querySelector('a')?.hostname).toBe('www.universal-robots.com');
+    expect(text(selection ?? null)).toContain('female connector model for UR3e serial number 20245300905 or higher');
+    expect(selection?.querySelector('a')?.pathname).toContain('change-to-m8-female-connector');
   });
 
   it('closes with the register below every model block: its heading, its lead, then the four tables', () => {
