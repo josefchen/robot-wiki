@@ -180,7 +180,7 @@ const COLUMNS: Column<Method>[] = [
       row.crossEmbodiment === null
         ? null
         : CROSS_EMBODIMENT_RANK[row.crossEmbodiment],
-    render: (row) => row.crossEmbodiment ?? NOT_DISCLOSED,
+    render: (row) => row.crossEmbodiment ?? row.crossEmbodimentNote ?? NOT_DISCLOSED,
   },
   {
     key: 'hierarchy',
@@ -271,6 +271,8 @@ const YEARS: number[] = (() => {
   for (let y = Math.min(...years); y <= Math.max(...years); y += 1) out.push(y);
   return out;
 })();
+
+const LATEST_YEAR = YEARS[YEARS.length - 1];
 
 /** The year every undisclosed output style falls in, when there is one. */
 const UNDISCLOSED_YEAR: number | null = (() => {
@@ -468,8 +470,7 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
   const rows = useMemo(() => filterMethods(METHODS, filters), [filters]);
   const shown = useMemo(() => new Set(rows.map((m) => m.id)), [rows]);
   const cards = BY_YEAR.filter((m) => shown.has(m.id));
-  const latestYear = YEARS[YEARS.length - 1];
-  const latest = rows.filter(m => m.year === latestYear);
+  const latest = rows.filter(m => m.year === LATEST_YEAR);
   const unspecified = latest.filter(m => m.actionRepresentation === null).length;
   const card = (method: Method) => (
     <MethodCard key={method.id} method={method} highlighted={entityAnchorId('method', method.id) === highlightedAnchor} />
@@ -506,7 +507,7 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
       figureId="comparison-matrix"
       className={className}
       kicker="Policy comparison"
-      heading="How do these policies represent motion?"
+      heading="How robot policies turn observations into motion"
       controls={
         <button
           data-brand-control-id="control:selection"
@@ -605,9 +606,9 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
           <div className="font-sans text-sm leading-snug">
             <div className="text-text-dim">
               {latest.length > 0
-                ? <><strong>{unspecified} of {latest.length}</strong> matching {latestYear} entries omit the action format.</>
-                : <>No {latestYear} policies match these filters.</>}
-              {' '}Each dot represents one policy.
+                ? <><strong>{unspecified} of {latest.length}</strong> matching {LATEST_YEAR} entries omit the action format.</>
+                : <>No {LATEST_YEAR} policies match these filters.</>}
+              {' '}Each dot represents one policy. Hollow dots mark unreported action formats.
             </div>
             <div className="@container mt-2 max-w-[520px]">
               <YearStrip shown={shown} />

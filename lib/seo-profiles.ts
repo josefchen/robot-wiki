@@ -14,6 +14,7 @@
  * lists for the page, first query first. `scripts/check-seo.ts` holds the
  * exported pages to these limits.
  */
+import { METHODS } from '../data/methods.ts';
 import { DEBUTS, PUBLIC_COMPANIES } from '../data/public-companies.ts';
 
 export interface RouteSeoProfile {
@@ -211,10 +212,10 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['generalist robot policy', 'robot foundation model companies', 'Helix vs GR00T vs Gemini Robotics'],
   },
   '/manipulation/comparison-matrix/': {
-    title: 'VLA Models Compared: 23 Policies, RT-1 to Pi0.7',
+    title: `VLA Models Compared: ${METHODS.length} Policies, RT-1 to Pi0.7`,
     headTerm: 'VLA models compared',
     description:
-      'VLA models compared in one table: 23 robot policies from RT-1 to pi0.7 on eight design choices, including action format and downloadable weights.',
+      `VLA models compared in one table: ${METHODS.length} robot policies from RT-1 to pi0.7 on eight design choices, including action format and downloadable weights.`,
     queries: ['VLA models compared', 'VLA model architecture', 'VLA architecture'],
   },
   '/manipulation/hierarchical/': {

@@ -61,6 +61,8 @@ export const methodSchema = z.object({
   backbone: z.string().min(1).nullable(),
   conditioning: z.array(z.string().min(1)),
   crossEmbodiment: triStateSchema.nullable(),
+  /** Scope of the evaluation when transfer across robots is unknown. */
+  crossEmbodimentNote: z.string().min(1).optional(),
   hierarchy: hierarchySchema.nullable(),
   /** Download availability, not license openness; null requires source scope. */
   openWeights: z.boolean().nullable(),

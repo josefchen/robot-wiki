@@ -13,6 +13,18 @@ const article = readFileSync('content/manipulation/comparison-matrix.mdx', 'utf8
 const parsed = matter(article);
 
 describe('comparison current claim corrections', () => {
+  it('shows the Bagel evaluation scope and use terms alongside its released weights', () => {
+    render(<ComparisonMatrix />);
+    const row = screen.getByRole('row', { name: /^Bagel-Robotics-1 / });
+    expect(row).toHaveTextContent('32 / 16');
+    expect(row).toHaveTextContent('does not establish transfer across robots');
+    expect(row).toHaveTextContent('eligible noncommercial research');
+    expect(row).toHaveTextContent('separate paid agreement');
+    expect(within(row).getByRole('link', { name: /Research License 1.0/ })).toHaveAttribute(
+      'href', getCitation('bagel-labs-research-license-2026')?.url,
+    );
+  });
+
   it('renders FAST DROID execution as a discrete set with its measured setting', () => {
     render(<ComparisonMatrix />);
     const row = screen.getByRole('row', { name: /^π0-FAST / });
