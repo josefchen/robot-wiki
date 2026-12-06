@@ -69,7 +69,8 @@ export default function PrivacyPage() {
         </p>
         <p className={prose}>
           In the Teleoperation Rigs article, we count openings of the GELLO
-          UR5 controller parts list. The 3D models guide and file register
+          UR5 controller parts list. In Major Datasets, we count openings
+          of the BridgeData authors’ project page. The 3D models guide and file register
           also count openings of the UR3e CAD file page. Each count uses a
           fixed event name and carries no additional details about the click.
         </p>
