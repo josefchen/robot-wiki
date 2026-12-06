@@ -1,50 +1,50 @@
 {
   "manipulation/bc-foundations": {
-    "words": 1244,
-    "minutes": 6
-  },
-  "manipulation/action-chunking": {
-    "words": 1746,
-    "minutes": 9
-  },
-  "manipulation/diffusion-policy": {
-    "words": 1032,
-    "minutes": 5
-  },
-  "manipulation/vla-models": {
-    "words": 1338,
-    "minutes": 7
-  },
-  "manipulation/pi-line": {
     "words": 1342,
     "minutes": 7
   },
+  "manipulation/action-chunking": {
+    "words": 1837,
+    "minutes": 9
+  },
+  "manipulation/diffusion-policy": {
+    "words": 1081,
+    "minutes": 5
+  },
+  "manipulation/vla-models": {
+    "words": 1445,
+    "minutes": 7
+  },
+  "manipulation/pi-line": {
+    "words": 1444,
+    "minutes": 7
+  },
   "manipulation/generalist-policies": {
-    "words": 1350,
+    "words": 1486,
     "minutes": 7
   },
   "manipulation/comparison-matrix": {
-    "words": 1637,
-    "minutes": 8
+    "words": 1817,
+    "minutes": 9
   },
   "manipulation/hierarchical": {
-    "words": 1520,
-    "minutes": 8
+    "words": 1706,
+    "minutes": 9
   },
   "manipulation/rl-finetuning": {
-    "words": 2477,
-    "minutes": 12
+    "words": 2632,
+    "minutes": 13
   },
   "manipulation/realtime-execution": {
     "words": 1418,
     "minutes": 7
   },
   "manipulation/cross-embodiment": {
-    "words": 1394,
-    "minutes": 7
+    "words": 1505,
+    "minutes": 8
   },
   "manipulation/knowledge-insulation": {
-    "words": 907,
+    "words": 982,
     "minutes": 5
   },
   "manipulation/robot-learning-roadmap": {
@@ -52,11 +52,11 @@
     "minutes": 4
   },
   "manipulation/action-spaces": {
-    "words": 1172,
-    "minutes": 6
+    "words": 1353,
+    "minutes": 7
   },
   "manipulation/foundation-models": {
-    "words": 1143,
+    "words": 1246,
     "minutes": 6
   },
   "rl-sim2real/rl-for-robotics": {
@@ -68,59 +68,59 @@
     "minutes": 6
   },
   "rl-sim2real/parallel-sim-rl": {
-    "words": 1142,
+    "words": 1209,
     "minutes": 6
   },
   "rl-sim2real/sim2real-transfer": {
-    "words": 1576,
-    "minutes": 8
+    "words": 1750,
+    "minutes": 9
   },
   "rl-sim2real/legged-locomotion": {
-    "words": 1551,
+    "words": 1658,
     "minutes": 8
   },
   "rl-sim2real/humanoid-wbc": {
-    "words": 1791,
-    "minutes": 9
+    "words": 1982,
+    "minutes": 10
   },
   "rl-sim2real/motion-retargeting": {
-    "words": 1088,
-    "minutes": 5
+    "words": 1219,
+    "minutes": 6
   },
   "rl-sim2real/reward-design-mpc": {
-    "words": 1735,
+    "words": 1899,
     "minutes": 9
   },
   "rl-sim2real/offline-rl": {
-    "words": 1278,
-    "minutes": 6
+    "words": 1342,
+    "minutes": 7
   },
   "world-models/taxonomy": {
-    "words": 1591,
-    "minutes": 8
+    "words": 1712,
+    "minutes": 9
   },
   "world-models/latent-dynamics": {
-    "words": 1205,
-    "minutes": 6
+    "words": 1317,
+    "minutes": 7
   },
   "world-models/generative-video": {
-    "words": 1616,
-    "minutes": 8
+    "words": 1763,
+    "minutes": 9
   },
   "world-models/jepa": {
-    "words": 1307,
+    "words": 1414,
     "minutes": 7
   },
   "world-models/generative-sim": {
-    "words": 1207,
-    "minutes": 6
+    "words": 1394,
+    "minutes": 7
   },
   "world-models/model-based-robot-learning": {
     "words": 1257,
     "minutes": 6
   },
   "world-models/evaluation": {
-    "words": 1349,
+    "words": 1454,
     "minutes": 7
   },
   "world-models/world-models-vs-simulators": {
@@ -128,15 +128,15 @@
     "minutes": 10
   },
   "data-hardware/data-bottleneck": {
-    "words": 1773,
-    "minutes": 9
+    "words": 1950,
+    "minutes": 10
   },
   "data-hardware/datasets": {
     "words": 1829,
     "minutes": 9
   },
   "data-hardware/hardware-taxonomy": {
-    "words": 3408,
+    "words": 3476,
     "minutes": 17
   },
   "data-hardware/teleop-rigs": {
@@ -164,24 +164,24 @@
     "minutes": 5
   },
   "classical/kinematics": {
-    "words": 1107,
+    "words": 1294,
     "minutes": 6
   },
   "classical/motion-planning": {
-    "words": 1557,
-    "minutes": 8
+    "words": 1828,
+    "minutes": 9
   },
   "classical/control": {
-    "words": 1725,
-    "minutes": 9
+    "words": 2053,
+    "minutes": 10
   },
   "classical/state-estimation": {
     "words": 2187,
     "minutes": 11
   },
   "classical/grasp-planning": {
-    "words": 1218,
-    "minutes": 6
+    "words": 1452,
+    "minutes": 7
   },
   "classical/perception": {
     "words": 1826,
@@ -192,7 +192,7 @@
     "minutes": 10
   },
   "classical/calibration": {
-    "words": 907,
+    "words": 1033,
     "minutes": 5
   },
   "classical/ros2-for-ml-engineers": {
@@ -200,16 +200,16 @@
     "minutes": 5
   },
   "frontier/reliability-gap": {
-    "words": 1050,
-    "minutes": 5
+    "words": 1153,
+    "minutes": 6
   },
   "frontier/dexterity": {
-    "words": 1748,
-    "minutes": 9
+    "words": 1949,
+    "minutes": 10
   },
   "frontier/generalization": {
-    "words": 1470,
-    "minutes": 7
+    "words": 1627,
+    "minutes": 8
   },
   "frontier/competing-theses": {
     "words": 1998,
@@ -224,19 +224,19 @@
     "minutes": 10
   },
   "adjacent/autonomous-vehicles": {
-    "words": 2097,
-    "minutes": 10
+    "words": 2286,
+    "minutes": 11
   },
   "adjacent/drones": {
-    "words": 1857,
-    "minutes": 9
+    "words": 2002,
+    "minutes": 10
   },
   "adjacent/surgical": {
-    "words": 1743,
+    "words": 1898,
     "minutes": 9
   },
   "adjacent/space": {
-    "words": 1632,
-    "minutes": 8
+    "words": 1768,
+    "minutes": 9
   }
 }
