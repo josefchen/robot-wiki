@@ -9,6 +9,27 @@ const categories = [
 ];
 const dollars = text => Number(text.replaceAll(',', ''));
 
+export async function checkScoredAttempts(body, read) {
+  const url = CITATIONS.find(entry => entry.id === 'xdof-ember-protocol-2026').url;
+  const dom = new JSDOM(await read(url));
+  try {
+    const report = [...dom.window.document.querySelectorAll('p')].map(p => p.textContent).join(' ').replace(/\s+/g, ' ');
+    const trials = report.match(/(\d+) tasks times (\d+) trials/);
+    const finished = report.match(/actually complete only ([\d.]+)% of the time/);
+    if (!trials || !finished) throw new Error('The trial protocol or completion denominator changed');
+    const passage = body.split('### What does a lab buy when it pays for a test?')[1]?.split('\n##')[0] ?? '';
+    return {
+      url, unit: 'scheduled trials per task and completed tasks among model-declared finishes',
+      tasks: Number(trials[1]), trialsPerTask: Number(trials[2]), percentCompleteWhenDeclared: Number(finished[1]),
+      matches: passage.includes(trials[2] + ' attempts per task') &&
+        passage.includes('Only ' + finished[1] + '% of the runs they ended that way met the task goal') &&
+        report.includes('evaluated five frontier models') && passage.includes('five models in its October report'),
+    };
+  } finally {
+    dom.window.close();
+  }
+}
+
 export async function checkIndexPayout(body, read) {
   const url = CITATIONS.find(c => c.id === 'figure-index-contributions').url;
   const dom = new JSDOM(await read(url));

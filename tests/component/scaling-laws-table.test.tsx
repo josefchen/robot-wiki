@@ -29,7 +29,9 @@ describe('ScalingLawsTable', () => {
   });
 
   it('renders inside its own horizontal scroll container', () => {
-    const { container } = render(<ScalingLawsTable />);
-    expect(container.firstChild).toHaveClass('overflow-x-auto');
+    render(<ScalingLawsTable />);
+    const region = screen.getByRole('region', { name: 'What to scale, by axis' });
+    expect(region).toHaveClass('overflow-x-auto');
+    expect(region).toContainElement(screen.getByRole('table'));
   });
 });

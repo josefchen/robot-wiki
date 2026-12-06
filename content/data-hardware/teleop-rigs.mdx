@@ -5,7 +5,7 @@ domain: data-hardware
 slug: teleop-rigs
 order: 4
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
   - supervise-intervene-improve-2026
   - serve-shared-space-2026
@@ -59,6 +59,7 @@ citations:
   - umi-live-2026
   - head-camera-umi-glove-2026
   - dexport-2026
+  - asrock-so101-demonstrations-2026
 seeAlso:
   - "manipulation/action-chunking"
   - "data-hardware/datasets"
@@ -78,7 +79,7 @@ With a <Term id="teleoperation">teleoperation</Term> rig, a person can steer a r
 <Image id="inl-hot-cell-manipulators-2006" />
 
 <div className="my-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-  <Stat label="entry rig" value="$300" note="GELLO parts BOM, arm excluded" accent />
+  <Stat label="GELLO controller" value="$300" note="Parts budget, target arm excluded" accent />
   <Stat label="UMI collection" value="111/h" note="demos per hour vs 35/h spacemouse teleop" />
   <Stat label="VR demonstrations" value="76k" note="DROID trajectories recorded by 50 operators" />
   <Stat label="bimanual kit" value="$23,996" note="Trossen Stationary AI list price" />
@@ -86,7 +87,7 @@ With a <Term id="teleoperation">teleoperation</Term> rig, a person can steer a r
 
 ## Every rig trades fidelity for scale
 
-<TeleopRigMatrix className="my-6 wide-measure" />
+<TeleopRigMatrix className="my-6" />
 
 Prices are not published for full VR systems. The Meta Quest 3S, which came out in 2024 for \$299.99 <Cite id="meta-quest-3s-2024" />, now starts at \$349.99 <Cite id="meta-quest-3s-page-2026" />.
 
@@ -97,6 +98,8 @@ In ALOHA, an operator controls the robot by moving leader arms that mimic the co
 <ExplainerFigure id="puppeteer" />
 
 Mobile ALOHA mounts ALOHA on a wheeled base, and co-training on data from Mobile ALOHA and static ALOHA improved its success rate by as much as 90% with 50 demonstrations per task <Cite id="mobile-aloha-2024" />. The hardware designs for ALOHA 2 have been released as open source <Cite id="aloha-2-2024" />. The two-armed Stationary AI can be purchased from Trossen for \$23,995.95 <Cite id="trossen-ai-2026" />.
+
+How many demonstrations did the collector keep? In ASRock Industrial’s SO-101 walkthrough, a person moves the leader and the follower picks up a red block. The operator started 30 episodes, discarded two and saved 28 for training. The saved clips count human demonstrations. Testing the trained policy takes a fresh set of attempts with the robot in control <Cite id="asrock-so101-demonstrations-2026" />. [Recording and review, pages 17 to 20](https://download.asrock.com/IPC/Manual/Robotics-in-a-box_AiRoboStarter.pdf#page=18)
 
 Each simultaneous leader-arm demonstration needs a [collector](/data-hardware/data-market/) and a workstation. ALOHA Unleashed's team of 35 operators used 10 robots to collect over 26,000 episodes over 8 months <Cite id="aloha-unleashed-2024" />, and the RT-1 team used 13 robots to collect about 130,000 episodes over 17 months <Cite id="rt1-2022" />.
 
@@ -213,4 +216,4 @@ The size of datasets collected using wearable technology has also increased, fro
 
 ## Pick the gap you can afford
 
-Leader arms and GELLO prioritize minimizing the gap between data collection and deployment, whereas UMI, headsets and gloves accept a bigger gap in order to collect more diverse data at scale, as DROID did <Cite id="droid-2024" />. [The Data Bottleneck](/data-hardware/data-bottleneck) discusses the advantages brought by more data collection hours.
+Choose a rig by asking where the robot has to be during collection. DROID operators wore a headset and drove a Franka arm at each site <Cite id="droid-2024" />. A UMI collector can take a gripper to a new kitchen and leave the arm in the lab. The receiving arm must still reach the poses the person recorded <Cite id="umi-2024" />. [Compare what an hour of each kind of recording buys](/data-hardware/data-market/#what-an-accepted-hour-costs)

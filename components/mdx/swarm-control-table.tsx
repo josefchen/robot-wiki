@@ -1,4 +1,4 @@
-import { cx } from '@/lib/utils';
+import { ColumnComparison } from '@/components/ui/comparison-field';
 
 /**
  * SwarmControlTable: the three control families for aerial swarms, for
@@ -36,67 +36,47 @@ const HEADER = ['Control family', 'Mechanism', 'Demonstrated at', 'Characteristi
 
 export function SwarmControlTable({ className }: { className?: string }) {
   return (
-    <div
-      // The overflow-x-auto wrapper is a scrollable region and needs
-      // keyboard access (axe scrollable-region-focusable); same pattern
-      // as lib/rehype-scrollable-math.mjs applies to .katex-display.
-      tabIndex={0}
-      role="region"
-      aria-label="Aerial swarm control families"
-      data-brand-surface-id="surface:flat"
-      className={cx(
-        'overflow-x-auto rounded-md border border-border bg-surface',
-        className,
-      )}
-    >
-      <table className="w-full min-w-[560px] border-collapse text-left">
-        <caption className="sr-only">
-          The three control families for aerial swarms: reactive flocking,
-          model-predictive control, and decentralized
-          trajectory planning, with the mechanism, the system that
-          demonstrated each, and its characteristic limit.
-        </caption>
-        <thead>
-          <tr className="border-b border-border">
-            {HEADER.map((text) => (
-              <th
-                key={text}
-                scope="col"
-                className="px-4 py-2.5 font-mono text-[11px] tracking-[0.14em] text-text-dim"
-              >
-                {text}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {ROWS.map((row) => (
-            <tr
-              key={row.family}
-              data-testid={`swarm-family-${row.family
-                .toLowerCase()
-                .replace(/[^a-z]+/g, '-')}`}
-              className="border-b border-border last:border-b-0"
-            >
-              <th
-                scope="row"
-                className="whitespace-nowrap px-4 py-2.5 align-top font-mono text-xs font-medium text-text"
-              >
-                {row.family}
-              </th>
-              <td className="px-4 py-2.5 align-top font-sans text-sm text-text">
-                {row.mechanism}
-              </td>
-              <td className="px-4 py-2.5 align-top font-sans text-sm text-text-dim">
-                {row.exemplar}
-              </td>
-              <td className="px-4 py-2.5 align-top font-sans text-sm text-text-dim">
-                {row.limit}
-              </td>
+    <ColumnComparison label="Compare control families by" columns={HEADER.slice(1)} className={className}>
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Aerial swarm control families"
+        data-brand-surface-id="surface:flat"
+        className="overflow-x-auto"
+      >
+        <table className="booktabs min-w-[560px] text-left">
+          <caption className="sr-only">
+            The three control families for aerial swarms: reactive flocking,
+            model-predictive control, and decentralized
+            trajectory planning, with the mechanism, the system that
+            demonstrated each, and its characteristic limit.
+          </caption>
+          <thead>
+            <tr>
+              {HEADER.map((text) => (
+                <th key={text} scope="col">{text}</th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {ROWS.map((row) => (
+              <tr
+                key={row.family}
+                data-testid={`swarm-family-${row.family
+                  .toLowerCase()
+                  .replace(/[^a-z]+/g, '-')}`}
+              >
+                <th scope="row" className="font-medium">
+                  {row.family}
+                </th>
+                <td>{row.mechanism}</td>
+                <td>{row.exemplar}</td>
+                <td>{row.limit}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </ColumnComparison>
   );
 }

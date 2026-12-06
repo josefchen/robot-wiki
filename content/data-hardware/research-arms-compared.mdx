@@ -63,6 +63,8 @@ Between those tiers, the AgileX PiPER, Trossen WidowX AI and UFACTORY xArm 7 lis
 
 ## Mechanics
 
+<ColumnComparison label="Compare arm specifications by" initial="Payload">
+
 | Arm | DoF | Payload | Reach | Repeatability |
 |---|---|---|---|---|
 | SO-101 | 6, gripper included | 500 g (Seeed Pro kit) <Cite id="seeed-so-arm101-pro-2026" /> | not disclosed | not disclosed |
@@ -77,7 +79,11 @@ Between those tiers, the AgileX PiPER, Trossen WidowX AI and UFACTORY xArm 7 lis
 | UR5e | 6 | 5 kg | 850 mm | ±0.03 mm, ISO 9283 <Cite id="ur5e-datasheet-2026" /> |
 | Kinova Gen3 (7 DoF) | 7 | 2.0 kg full range, 4.0 kg mid-range | 902 mm | not disclosed <Cite id="kinova-gen3-specs-2026" /> |
 
+</ColumnComparison>
+
 ## Control, software and price
+
+<ColumnComparison label="Compare arm interfaces and prices by" initial="Interface and rate">
 
 | Arm | Interface and rate | LeRobot | ROS 2 | List price, 14 Nov 2026 |
 |---|---|---|---|---|
@@ -91,6 +97,8 @@ Between those tiers, the AgileX PiPER, Trossen WidowX AI and UFACTORY xArm 7 lis
 | Franka Research 3 | Ethernet, 1 kHz Franka Control Interface <Cite id="franka-fr3-datasheet-2026" /> | one plugin, one fork <Cite id="lerobot-third-party-robots-docs-2026" /> | `franka_ros2` <Cite id="franka-ros2-repo" /> | not disclosed |
 | UR5e | Ethernet <Cite id="ur5e-datasheet-2026" />, RTDE up to 500 Hz <Cite id="ur-rtde-guide" /> | one plugin, two forks <Cite id="lerobot-third-party-robots-docs-2026" /> | UR driver <Cite id="ur-ros2-driver-repo" /> | not disclosed |
 | Kinova Gen3 | Ethernet, Kortex API, 1 kHz <Cite id="kinova-gen3-specs-2026" /> | none listed <Cite id="lerobot-third-party-robots-docs-2026" /> | Humble <Cite id="kinova-gen3-specs-2026" /> | not disclosed |
+
+</ColumnComparison>
 
 ## Papers that used these arms
 

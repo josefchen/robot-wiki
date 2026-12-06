@@ -92,7 +92,7 @@
     "minutes": 10
   },
   "rl-sim2real/motion-retargeting": {
-    "words": 1313,
+    "words": 1326,
     "minutes": 7
   },
   "rl-sim2real/reward-design-mpc": {
@@ -144,7 +144,7 @@
     "minutes": 11
   },
   "data-hardware/data-bottleneck": {
-    "words": 2338,
+    "words": 2349,
     "minutes": 12
   },
   "data-hardware/datasets": {
@@ -156,8 +156,8 @@
     "minutes": 19
   },
   "data-hardware/teleop-rigs": {
-    "words": 2473,
-    "minutes": 12
+    "words": 2568,
+    "minutes": 13
   },
   "data-hardware/evaluation-crisis": {
     "words": 2134,
@@ -172,11 +172,11 @@
     "minutes": 6
   },
   "data-hardware/data-market": {
-    "words": 3351,
+    "words": 3492,
     "minutes": 17
   },
   "data-hardware/research-arms-compared": {
-    "words": 1064,
+    "words": 1093,
     "minutes": 5
   },
   "data-hardware/scoring-task-progress": {
@@ -196,7 +196,7 @@
     "minutes": 8
   },
   "classical/motion-planning": {
-    "words": 1823,
+    "words": 1851,
     "minutes": 9
   },
   "classical/control": {
@@ -252,7 +252,7 @@
     "minutes": 8
   },
   "frontier/competing-theses": {
-    "words": 2007,
+    "words": 2058,
     "minutes": 10
   },
   "frontier/bear-case": {
@@ -268,11 +268,11 @@
     "minutes": 14
   },
   "adjacent/autonomous-vehicles": {
-    "words": 2690,
-    "minutes": 13
+    "words": 2703,
+    "minutes": 14
   },
   "adjacent/drones": {
-    "words": 2160,
+    "words": 2171,
     "minutes": 11
   },
   "adjacent/surgical": {

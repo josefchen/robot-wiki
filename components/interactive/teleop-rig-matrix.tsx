@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Table, InstrumentReset, type Column } from '@/components/ui';
+import { ColumnComparison } from '@/components/ui/comparison-field';
 import { useHydrated } from '@/components/ui/use-hydrated';
 import { TELEOP_RIGS } from '@/data/teleop-rigs';
 import type { TeleopRig } from '@/data/schemas/teleop-rig';
@@ -79,7 +80,7 @@ export function TeleopRigMatrix({ className }: TeleopRigMatrixProps) {
             ) : null}
           </span>
         ) : (
-          <span className="font-mono tabular-nums">
+          <span className="tabular-nums">
             {formatUsd(rig.costUsd)}
             {rig.costNote ? (
               <span className="block font-sans text-xs text-text-dim">
@@ -112,7 +113,7 @@ export function TeleopRigMatrix({ className }: TeleopRigMatrixProps) {
             <span>
               <span
                 data-brand-surface-id="surface:flat"
-                className="font-mono text-xs leading-none text-text"
+                className="font-sans text-xs leading-none text-text"
               >
                 {rating}
               </span>
@@ -140,7 +141,7 @@ export function TeleopRigMatrix({ className }: TeleopRigMatrixProps) {
               /* Source links sit alone in their cell rather than inside a
                   sentence, so the inline-text exception cannot cover them;
                   each link is its own 24px target. */
-              className="inline-flex min-h-6 items-center font-mono text-xs text-text underline decoration-border-strong underline-offset-2 hover:decoration-text"
+              className="inline-flex min-h-6 items-center font-sans text-xs text-text underline decoration-border-strong underline-offset-2 hover:decoration-text"
             >
               {link.label}
             </a>
@@ -192,14 +193,21 @@ export function TeleopRigMatrix({ className }: TeleopRigMatrixProps) {
         ))}
       </div>
 
-      <Table
+      <ColumnComparison
         key={resetCount}
-        className="mt-4"
-        caption={`${TELEOP_RIGS.length} teleoperation rig families. ${hydrated ? 'Select a heading to sort. Undisclosed costs sort last.' : 'Rows are ordered by cost, with the unpriced rig last.'}`}
-        columns={columns}
-        rows={TELEOP_RIGS}
-        initialSort={{ key: 'costUsd', direction: 'asc' }}
-      />
+        label="Show rig column"
+        columns={columns.slice(1).map(column => column.header)}
+        initial="Cost"
+      >
+        <Table
+          compareFields
+          className="mt-4"
+          caption={`${TELEOP_RIGS.length} teleoperation rig families.${hydrated ? ' Select a heading to sort.' : ''}`}
+          columns={columns}
+          rows={TELEOP_RIGS}
+          initialSort={{ key: 'costUsd', direction: 'asc' }}
+        />
+      </ColumnComparison>
     </div>
   );
 }

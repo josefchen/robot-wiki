@@ -12,6 +12,7 @@ import {
   KeyValue,
   Stat,
 } from '@/components/ui';
+import { ColumnComparison } from '@/components/ui/comparison-field';
 import { CopyButton } from '@/components/ui/copy-button';
 import { CiteRef } from '@/components/mdx/cite-ref';
 import { FigureReuse } from '@/components/motion/figure-reuse';
@@ -69,6 +70,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     Badge,
     Callout,
     Card,
+    ColumnComparison,
     Cite: CiteRef,
     CodeBlock,
     Figure,

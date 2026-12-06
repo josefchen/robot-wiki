@@ -7,6 +7,27 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'tola-robot-data-interview-2026', title: 'Physical AI’s data boom is a race to get out of the data business',
+    authors: ['Jacob Robbins'], year: 2026, venue: 'PitchBook, interviews with Sophia Lu and Yuguang Yuan',
+    accessedOn: '2026-12-06',
+    url: 'https://pitchbook.com/news/articles/physical-ais-data-boom-is-a-race-to-get-out-of-the-data-business', type: 'press',
+  },
+  {
+    id: 'xdof-evaluation-service-2026', title: 'XDOF Evaluations',
+    authors: ['XDOF'], year: 2026, accessedOn: '2026-12-06',
+    url: 'https://www.xdof.ai/products/evaluations', type: 'docs',
+  },
+  {
+    id: 'xdof-ember-protocol-2026', title: 'Ember-0: A benchmark for LLMs in the real world',
+    authors: ['XDOF'], year: 2026, venue: 'XDOF, 23 October',
+    url: 'https://www.xdof.ai/blog/evaluating-llms', type: 'blog',
+  },
+  {
+    id: 'asrock-so101-demonstrations-2026', title: 'RBK-100 Robotics-in-a-Box: AiRoboStarter User Manual',
+    authors: ['ASRock Industrial'], year: 2026, venue: 'User manual v1.0, 17 November, pages 17 to 20',
+    url: 'https://download.asrock.com/IPC/Manual/Robotics-in-a-box_AiRoboStarter.pdf', type: 'docs',
+  },
+  {
     id: 'humyn-collection-finance-2026', title: 'Humyn Labs Raises $47M Series A to Scale Physical AI',
     authors: ['Humyn Labs'], year: 2026, venue: 'Humyn Labs, 18 November',
     url: 'https://humynlabs.ai/blog/humyn-labs-raises-47m-series-a-to-scale-physical-ai', type: 'press',

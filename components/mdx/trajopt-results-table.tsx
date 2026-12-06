@@ -1,4 +1,4 @@
-import { cx } from '@/lib/utils';
+import { ColumnComparison } from '@/components/ui/comparison-field';
 
 /**
  * TrajOpt benchmark result tables for the motion-planning module
@@ -27,69 +27,56 @@ const FULL_BODY_ROWS: ReadonlyArray<readonly [string, string, string, string]> =
   ['OMPL LBKPIECE', '0.50', '18.7', '1.5'],
 ];
 
-const HEADER_CELL =
-  'px-4 py-2.5 font-mono text-[11px] font-medium text-text-dim';
-const ROW_HEADER =
-  'whitespace-normal px-4 py-3 align-top font-mono text-xs font-medium text-text';
-const NUMERIC_CELL =
-  'px-4 py-3 align-top font-sans text-sm leading-relaxed text-text text-right';
+const MEASURES = ['Success fraction', 'Average time (s)', 'Average normalized length'] as const;
 
 function ResultsTable({
   ariaLabel,
+  fieldLabel,
   methodHeader,
   rows,
   className,
 }: {
   ariaLabel: string;
+  fieldLabel: string;
   methodHeader: string;
   rows: ReadonlyArray<readonly [string, string, string, string]>;
   className?: string;
 }) {
   return (
-    <div
-      tabIndex={0}
-      role="region"
-      aria-label={ariaLabel}
-      data-brand-surface-id="surface:flat"
-      className={cx(
-        'overflow-x-auto rounded-md border border-border bg-surface',
-        className,
-      )}
-    >
-      <table className="w-full min-w-[520px] border-collapse text-left">
-        <thead>
-          <tr className="border-b border-border">
-            <th scope="col" className={HEADER_CELL}>
-              {methodHeader}
-            </th>
-            <th scope="col" className={cx(HEADER_CELL, 'text-right')}>
-              Success fraction
-            </th>
-            <th scope="col" className={cx(HEADER_CELL, 'text-right')}>
-              Average time (s)
-            </th>
-            <th scope="col" className={cx(HEADER_CELL, 'text-right')}>
-              Average normalized length
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(([method, success, time, length]) => (
-            <tr
-              key={method}
-              className="border-b border-border last:border-b-0"
-            >
-              <th scope="row" className={ROW_HEADER}>
-                {method}
+    <ColumnComparison label={fieldLabel} columns={MEASURES} className={className}>
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label={ariaLabel}
+        data-brand-surface-id="surface:flat"
+        className="overflow-x-auto"
+      >
+        <table className="booktabs min-w-[520px] text-left">
+          <thead>
+            <tr>
+              <th scope="col">
+                {methodHeader}
               </th>
-              <td className={NUMERIC_CELL}>{success}</td>
-              <td className={NUMERIC_CELL}>{time}</td>
-              <td className={NUMERIC_CELL}>{length}</td>
+              {MEASURES.map(measure => (
+                <th key={measure} scope="col" className="text-right">{measure}</th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {rows.map(([method, success, time, length]) => (
+              <tr key={method}>
+                <th scope="row" className="font-medium">
+                  {method}
+                </th>
+                <td className="text-right">{success}</td>
+                <td className="text-right">{time}</td>
+                <td className="text-right">{length}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </ColumnComparison>
   );
 }
 
@@ -97,6 +84,7 @@ export function TrajOptArmTable({ className }: { className?: string }) {
   return (
     <ResultsTable
       ariaLabel="TrajOpt arm benchmark results"
+      fieldLabel="Compare arm planners by"
       methodHeader="Arm method"
       rows={ARM_ROWS}
       className={className}
@@ -108,6 +96,7 @@ export function TrajOptFullBodyTable({ className }: { className?: string }) {
   return (
     <ResultsTable
       ariaLabel="TrajOpt full-body benchmark results"
+      fieldLabel="Compare full-body planners by"
       methodHeader="Full-body method"
       rows={FULL_BODY_ROWS}
       className={className}

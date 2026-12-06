@@ -34,6 +34,14 @@
         margin-top: 1.25rem;
       }
 
+      [data-reading-fields] > .comparison-field {
+        margin-bottom: 0.75rem;
+      }
+
+      [data-reading-fields] > .comparison-field + [role='region'] {
+        margin-top: 0;
+      }
+
       .comparison-field select {
         min-height: 2.75rem;
         padding: 0.375rem 0.5rem;
@@ -43,44 +51,40 @@
         font: inherit;
       }
 
-      .comparison-results table {
-        table-layout: fixed;
-      }
+      .comparison-results:not(:has(.comparison-field option[value='all']:checked)) {
+        & table {
+          width: 100%;
+          min-width: 0;
+          table-layout: fixed;
+        }
 
-      .comparison-results [data-table-column] {
-        display: none;
-        min-width: 0;
-        overflow-wrap: anywhere;
-        padding-inline: 0.25rem;
-      }
+        & tr > :where(th, td):where(:not([colspan])) {
+          display: none;
+          min-width: 0;
+          white-space: normal;
+          overflow-wrap: anywhere;
+          padding-inline: 0.25rem;
+        }
 
-      .comparison-results [data-table-column='name'] {
-        display: table-cell;
-        width: 44%;
-      }
+        & tr > :first-child:not([colspan]) {
+          display: table-cell;
+          width: 44%;
+        }
 
-      .comparison-results [data-table-column='priceUsd'] {
-        text-align: left;
-      }
+        & [data-table-column='priceUsd'],
+        & [data-table-column='costUsd'] {
+          text-align: left;
+        }
 
-      .comparison-results:has(option[value='predicts']:checked) [data-table-column='predicts'],
-      .comparison-results:has(option[value='space']:checked) [data-table-column='space'],
-      .comparison-results:has(option[value='trainedOn']:checked) [data-table-column='trainedOn'],
-      .comparison-results:has(option[value='primaryUse']:checked) [data-table-column='primaryUse'],
-      .comparison-results:has(option[value='systems']:checked) [data-table-column='systems'],
-      .comparison-results:has(option[value='year']:checked) [data-table-column='year'],
-      .comparison-results:has(option[value='episodes']:checked) [data-table-column='episodes'],
-      .comparison-results:has(option[value='hours']:checked) [data-table-column='hours'],
-      .comparison-results:has(option[value='tasks']:checked) [data-table-column='tasks'],
-      .comparison-results:has(option[value='scenes']:checked) [data-table-column='scenes'],
-      .comparison-results:has(option[value='embodimentCount']:checked) [data-table-column='embodimentCount'],
-      .comparison-results:has(option[value='license']:checked) [data-table-column='license'],
-      .comparison-results:has(option[value='category']:checked) [data-table-column='category'],
-      .comparison-results:has(option[value='priceUsd']:checked) [data-table-column='priceUsd'],
-      .comparison-results:has(option[value='dof']:checked) [data-table-column='dof'],
-      .comparison-results:has(option[value='availability']:checked) [data-table-column='availability'],
-      .comparison-results:has(option[value='highlight']:checked) [data-table-column='highlight'] {
-        display: table-cell;
+        &:has(.comparison-field option:nth-child(1):checked) tr > :nth-child(2),
+        &:has(.comparison-field option:nth-child(2):checked) tr > :nth-child(3),
+        &:has(.comparison-field option:nth-child(3):checked) tr > :nth-child(4),
+        &:has(.comparison-field option:nth-child(4):checked) tr > :nth-child(5),
+        &:has(.comparison-field option:nth-child(5):checked) tr > :nth-child(6),
+        &:has(.comparison-field option:nth-child(6):checked) tr > :nth-child(7),
+        &:has(.comparison-field option:nth-child(7):checked) tr > :nth-child(8) {
+          display: table-cell;
+        }
       }
     }
   }

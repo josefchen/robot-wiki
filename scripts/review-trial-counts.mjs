@@ -10,7 +10,7 @@ import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkGripWorld, checkPlannerWait, checkRobotZeroSelection } from './review-world-models.mjs';
 import { checkBowlCollection, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkMoonlakeSorts, checkTactileTrials, checkWorldLabsCheckpoints } from './review-transfer-evidence.mjs';
 import { checkConsecutiveChunks, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution } from './review-execution-evidence.mjs';
-import { checkIndexPayout, checkMarketPrices, checkPaidDelivery, checkQuoteTerms, checkReviewScores } from './review-market-prices.mjs';
+import { checkIndexPayout, checkMarketPrices, checkPaidDelivery, checkQuoteTerms, checkReviewScores, checkScoredAttempts } from './review-market-prices.mjs';
 import { checkAgiBotAttempts, checkRoboMindCounts } from './review-dataset-evidence.mjs';
 import { checkSurgicalDecisions, checkSutureTrials } from './review-surgical-decisions.mjs';
 import { checkArmOrders, checkArmParts, checkCaptureViews, checkDoneSignals } from './review-capture-evidence.mjs';
@@ -308,6 +308,7 @@ export async function checkTrialCounts() {
     ['content/frontier/zero-shot-and-one-shot.mdx', body => checkFastRuaTrials(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkIndexPayout(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkReviewScores(body, readPublic)],
+    ['content/data-hardware/data-market.mdx', body => checkScoredAttempts(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkPaidDelivery(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkQuoteTerms(body, readPublic)],
     ['content/frontier/zero-shot-and-one-shot.mdx', trackerMeans],

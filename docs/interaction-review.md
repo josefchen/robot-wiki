@@ -2,6 +2,8 @@
 
 ## 6 December 2026
 
+A lab can commission physical test attempts as well as buy demonstrations. XDOF’s five-model report shows why a robot’s own declaration of success needs checking. The market guide and teleoperation guide now distinguish the two purchases. Ten comparisons gained a phone view, including one that keeps a zero-shot score beside the setting where it was measured. [Source checks and desktop and phone comparisons](reviews/2026-12-06-data-evaluation.md)
+
 Slow Ventures partner Yoni Rechtman’s 4 December essay gives the data market guide a concrete question. Who would pay for a recording that a factory already uses? The world-model guide now compares ranking ten stored motions with planning a push on a physical robot. Three comparison tables fit on a phone. [Original essays, experiment protocols and reading checks](reviews/2026-12-06-world-models.md)
 
 The hardware guide now distinguishes a follower arm, a teleoperation pair and a complete workstation. All 1,080 filter combinations were checked. KGeN’s 4 December X article led to two physical experiments that changed how the wiki explains wrist cameras and robot success signals. [Prices, original articles and reading checks](reviews/2026-12-06-arm-orders.md)

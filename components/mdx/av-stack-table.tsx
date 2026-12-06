@@ -1,4 +1,4 @@
-import { cx } from '@/lib/utils';
+import { ColumnComparison } from '@/components/ui/comparison-field';
 
 /**
  * AvStackTable: the four-stage autonomous-driving pipeline for the
@@ -46,64 +46,44 @@ const HEADER = ['Stage', 'Question it answers', 'Representative methods', 'Chara
 
 export function AvStackTable({ className }: { className?: string }) {
   return (
-    <div
-      // The overflow-x-auto wrapper is a scrollable region on narrow
-      // viewports and needs keyboard access (axe scrollable-region-focusable),
-      // matching the surgical/swarm/orbital table convention.
-      tabIndex={0}
-      role="region"
-      aria-label="Autonomous driving stack stages"
-      data-brand-surface-id="surface:flat"
-      className={cx(
-        'overflow-x-auto rounded-md border border-border bg-surface',
-        className,
-      )}
-    >
-      <table className="w-full min-w-[560px] border-collapse text-left">
-        <caption className="sr-only">
-          The four stages of the autonomous-driving stack: perception,
-          prediction, planning and control, with the question each answers,
-          representative methods, and its characteristic failure.
-        </caption>
-        <thead>
-          <tr className="border-b border-border">
-            {HEADER.map((text) => (
-              <th
-                key={text}
-                scope="col"
-                className="px-4 py-2.5 font-mono text-[11px] font-medium text-text-dim"
-              >
-                {text}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {ROWS.map((row) => (
-            <tr
-              key={row.stage}
-              data-testid={`av-stage-${row.stage.toLowerCase()}`}
-              className="border-b border-border last:border-b-0"
-            >
-              <th
-                scope="row"
-                className="whitespace-nowrap px-4 py-2.5 align-top font-mono text-xs font-medium text-text"
-              >
-                {row.stage}
-              </th>
-              <td className="px-4 py-2.5 align-top font-sans text-sm text-text">
-                {row.question}
-              </td>
-              <td className="px-4 py-2.5 align-top font-sans text-sm text-text-dim">
-                {row.methods}
-              </td>
-              <td className="px-4 py-2.5 align-top font-sans text-sm text-text-dim">
-                {row.failure}
-              </td>
+    <ColumnComparison label="Compare driving stages by" columns={HEADER.slice(1)} className={className}>
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Autonomous driving stack stages"
+        data-brand-surface-id="surface:flat"
+        className="overflow-x-auto"
+      >
+        <table className="booktabs min-w-[560px] text-left">
+          <caption className="sr-only">
+            The four stages of the autonomous-driving stack: perception,
+            prediction, planning and control, with the question each answers,
+            representative methods, and its characteristic failure.
+          </caption>
+          <thead>
+            <tr>
+              {HEADER.map((text) => (
+                <th key={text} scope="col">{text}</th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {ROWS.map((row) => (
+              <tr
+                key={row.stage}
+                data-testid={`av-stage-${row.stage.toLowerCase()}`}
+              >
+                <th scope="row" className="font-medium">
+                  {row.stage}
+                </th>
+                <td>{row.question}</td>
+                <td>{row.methods}</td>
+                <td>{row.failure}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </ColumnComparison>
   );
 }
