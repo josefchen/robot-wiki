@@ -1,12 +1,12 @@
 // @vitest-environment node
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DEVELOPMENTS } from '../../data/now.ts';
 import { checkSourceUpdates, gitProjectHead, collectProjects, currentPaperStatus, parseRoboticsListing, reviewDatedReadings } from '../../scripts/review-source-updates.mjs';
-import { checkGuidedTouch } from '../../scripts/review-execution-evidence.mjs';
+import { checkGuidedTouch, checkPushTExecution } from '../../scripts/review-execution-evidence.mjs';
 import { checkAriseEdits } from '../../scripts/review-action-evidence.mjs';
 import { checkRetestedArrangements } from '../../scripts/review-transfer-evidence.mjs';
 import { checkSpaceGraspArchive, checkWakeFields } from '../../scripts/review-dataset-evidence.mjs';
@@ -16,6 +16,31 @@ import { rankTableOverlap } from '../../scripts/review-table-overlap.mjs';
 import { readPublic, runEvidenceChecks } from '../../scripts/review-trial-counts.mjs';
 
 const id = '2611.12345';
+
+it('checks the linked CNN and transformer tables against the published Push-T lesson', async () => {
+  const article = readFileSync(new URL('../../content/manipulation/diffusion-policy.mdx', import.meta.url), 'utf8');
+  const url = 'https://arxiv.org/html/2303.04137v5#A1.T8';
+  function table(extraColumn: string, armSteps: number) {
+    const rows = [
+      ['H-Param', 'Ctrl', 'To', 'Ta', 'Tp', extraColumn],
+      ['Push-T', 'Pos', 2, 8, 16, ''],
+      ['Real Push-T', 'Pos', 2, armSteps, 16, ''],
+    ];
+    return '<table>' + rows.map(row => '<tr>' + row.map(cell => '<td>' + cell + '</td>').join('') + '</tr>').join('') + '</table>';
+  }
+  const sources = (cnnSteps: number, transformerSteps: number) => async (href: string) => {
+    if (href === url) return '<figure id="A1.T8">' + table('ImgRes', cnnSteps) + table('Emb Dim', transformerSteps) +
+      '</figure><section id="S6.SS1">predicts robot commands at 10 Hz, interpolated to 125 Hz</section>';
+    if (href.endsWith('config.yaml')) return 'n_obs_steps: 2\nn_action_steps: 8\nhorizon: 16\noa_step_convention: true';
+    if (href.endsWith('pusht_env.py')) return `"video.frames_per_second": 10\nself.control_hz = self.metadata['video.frames_per_second']`;
+    if (href.endsWith('diffusion_unet_lowdim_policy.py')) return 'if self.oa_step_convention:\n start = To - 1\n end = start + self.n_action_steps\n action = action_pred[:,start:end]';
+    throw new Error('Unexpected source ' + href);
+  };
+  expect((await checkPushTExecution(article, sources(6, 6))).matches).toBe(true);
+  expect((await checkPushTExecution(article, sources(7, 6))).matches).toBe(false);
+  expect((await checkPushTExecution(article, sources(6, 7))).matches).toBe(false);
+  expect((await checkPushTExecution(article.replace(url, ''), sources(6, 6))).matches).toBe(false);
+});
 
 describe('published correction and collection units', () => {
   const mobile = 'https://m.cls.cn/detail/2553912';

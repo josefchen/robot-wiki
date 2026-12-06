@@ -129,7 +129,7 @@ export async function checkFastRuaTrials(body, read) {
 }
 
 export async function checkPushTExecution(body, read) {
-  const url = 'https://arxiv.org/html/2303.04137v4#A1.T7';
+  const url = 'https://arxiv.org/html/2303.04137v5#A1.T8';
   const config = 'https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_cnn/config.yaml';
   const code = 'https://raw.githubusercontent.com/real-stanford/diffusion_policy/5ba07ac6661db573af695b419a7947ecb704690f/diffusion_policy/';
   const [html, saved, environment, policy] = await Promise.all([
@@ -148,7 +148,14 @@ export async function checkPushTExecution(body, read) {
   if (!rates || Number(rates[1]) !== targetHz || !environment.includes("self.control_hz = self.metadata['video.frames_per_second']")) {
     throw new Error('Push-T simulator step rate or physical interpolation rates changed');
   }
-  if (rows[0]?.slice(2, 5).join('|') !== 'To|Ta|Tp') throw new Error('Push-T horizon columns changed');
+  // The paper puts the CNN and transformer tables inside one figure.
+  const split = rows.findIndex(row => row[0] === 'H-Param' && row.includes('Emb Dim'));
+  const cnn = rows.slice(0, split);
+  const transformer = rows.slice(split);
+  if (split < 1 || !cnn[0]?.includes('ImgRes') ||
+      [cnn, transformer].some(table => table[0]?.slice(2, 5).join('|') !== 'To|Ta|Tp')) {
+    throw new Error('Push-T horizon tables or columns changed');
+  }
   const setting = key => Number(saved.match(new RegExp('^' + key + ': (\\d+)$', 'm'))?.[1]);
   const observations = setting('n_obs_steps');
   const actions = setting('n_action_steps');
@@ -156,13 +163,17 @@ export async function checkPushTExecution(body, read) {
     ['Push-T', 'simulated Push-T', 'simulation'],
     ['Real Push-T', 'physical UR5 Push-T', 'the arm'],
   ].map(([task, setup, location]) => {
-    const source = rows.find(row => row[0] === task);
+    const cnnRow = cnn.find(row => row[0] === task);
+    const transformerRow = transformer.find(row => row[0] === task);
     const display = POLICY_SETUPS.find(row => row.policy === 'Diffusion Policy · ' + setup);
-    if (!source || !display) throw new Error('Missing Push-T setup ' + task);
-    const [history, used, plan] = source.slice(2, 5).map(Number);
+    if (!cnnRow || !transformerRow || !display) throw new Error('Missing Push-T setup ' + task);
+    const [history, used, plan] = cnnRow.slice(2, 5).map(Number);
+    const [transformerHistory, transformerUsed, transformerPlan] = transformerRow.slice(2, 5).map(Number);
     const seconds = used / display.frequencyHz;
     const phrase = seconds.toFixed(1) + ' seconds ' + (task === 'Push-T' ? 'in ' : 'on ') + location;
-    return { task, history, used, plan, seconds, matches: used === display.executed && plan === display.planned &&
+    return { task, history, used, plan, seconds, transformer: { history: transformerHistory, used: transformerUsed, plan: transformerPlan },
+      matches: used === display.executed && plan === display.planned &&
+      history === transformerHistory && used === transformerUsed && plan === transformerPlan &&
       history === observations && display.frequencyHz === targetHz && body.includes(phrase) &&
       (task !== 'Push-T' || (plan === setting('horizon') && used === actions)) };
   });
