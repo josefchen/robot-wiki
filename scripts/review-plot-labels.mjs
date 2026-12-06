@@ -2,6 +2,7 @@ import { existsSync, globSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
 import { startStaticExportServer } from '../tests/e2e/static-export-server.ts';
+import { waitForFigureLayout } from './review-figure-layout.mjs';
 
 // CSS font-size in an SVG is measured in drawing units. Apply its screen
 // transform before comparing the result with the wiki's reading sizes.
@@ -49,12 +50,8 @@ export async function reviewPlotLabels(widths = [320, 360, 390, 1280]) {
       let placements = 0, labels = 0, smallest = null;
       for (const route of routes) {
         await page.goto(`http://127.0.0.1:${server.port}${route}`, { waitUntil: 'load' });
-        await page.waitForFunction(() => {
-          const control = document.querySelector('main button, main input, main summary');
-          return !control || Object.keys(control).some(key => key.startsWith('__reactFiber$'));
-        });
+        await waitForFigureLayout(page);
         await page.evaluate(async () => {
-          await document.fonts.ready;
           for (const frame of document.querySelectorAll('[data-figure-frame]')) {
             frame.scrollIntoView({ block: 'center', behavior: 'instant' });
             await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));

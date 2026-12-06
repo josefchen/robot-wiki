@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { chromium } from 'playwright';
 import { setSlider } from '../tests/e2e/slider.ts';
 import { startStaticExportServer } from '../tests/e2e/static-export-server.ts';
+import { waitForFigureLayout } from './review-figure-layout.mjs';
 
 const [destination, widthArg = '1280', routeFilter = '', resume] = process.argv.slice(2);
 const width = Number(widthArg);
@@ -100,10 +101,7 @@ async function review(route, exportDigest) {
   page.on('pageerror', err => report.errors.push(String(err)));
   try {
     await page.goto('http://127.0.0.1:' + server.port + route, { waitUntil: 'load', timeout: 30000 });
-    await page.waitForFunction(() => {
-      const control = document.querySelector('main button, main input, main summary');
-      return !control || Object.keys(control).some(key => key.startsWith('__reactFiber$'));
-    }, undefined, { timeout: 20000 });
+    await waitForFigureLayout(page);
     for (const figure of await page.locator('[data-figure-frame]').all()) {
       const id = await figure.getAttribute('data-figure-frame');
       const file = (route + id).replace(/[^a-z0-9-]+/gi, '_') + '.jpg';
