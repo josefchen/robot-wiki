@@ -471,6 +471,16 @@ export function SearchInterface({
 
       {(status === 'searching' || status === 'done') && !(paperId && siteEmpty) ? (
         <div ref={resultsRef} className="mt-8 space-y-10">
+          {settled && result?.paperId && result.paperTitle ? (
+            <p className="max-w-prose text-base leading-relaxed text-text">
+              {result.paperTitle}{' '}
+              <a className="ink-link whitespace-nowrap" href={`https://arxiv.org/abs/${result.paperId}`}
+                aria-label={`Read ${result.paperTitle} on arXiv`}
+                onClick={analyticsEnabled ? () => track('Search source opened') : undefined}>
+                Read on arXiv
+              </a>
+            </p>
+          ) : null}
           <ResultsGroup
             id="prose"
             heading={paperId ? 'Citing articles' : 'Wiki pages'}
@@ -479,15 +489,9 @@ export function SearchInterface({
             noteIsError={proseFailed}
             loading={status === 'searching' && hits.length === 0}
           >
-            {paperId && settled && result?.paperTitle ? (
+            {explicitPaperId && settled && result?.paperTitle ? (
               <p className="mt-4 max-w-prose text-base leading-relaxed text-text">
-                {result.paperId ? (
-                  <a className="ink-link" href={`https://arxiv.org/abs/${result.paperId}`}
-                    aria-label={`${result.paperTitle} on arXiv`}
-                    onClick={analyticsEnabled ? () => track('Search source opened') : undefined}>
-                    {result.paperTitle}
-                  </a>
-                ) : result.paperTitle}
+                {result.paperTitle}
                 {paper?.version ? <span className="block text-sm text-text-dim">Showing citations across all versions.</span> : null}
               </p>
             ) : null}
