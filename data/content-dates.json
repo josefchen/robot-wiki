@@ -150,7 +150,7 @@
     },
     "manipulation/knowledge-insulation": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-06T22:21:06Z"
+      "modified": "2026-12-06T22:25:27Z"
     },
     "manipulation/pi-line": {
       "published": "2026-08-08T21:15:16Z",
@@ -243,7 +243,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-06T22:22:19Z"
+      "modified": "2026-12-06T22:25:27Z"
     },
     "/manipulation/": {
       "modified": "2026-12-06T22:22:19Z"
