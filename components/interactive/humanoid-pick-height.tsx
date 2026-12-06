@@ -3,7 +3,7 @@
 import { useId, useState } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { ChartDescription } from '@/components/ui/chart-description';
-import { InstrumentFigure, PlotStage, PresetGroup, type Preset } from '@/components/ui/instrument';
+import { InstrumentFigure, PlotStage, PresetGroup } from '@/components/ui/instrument';
 import { FigureStage, StageStatus } from '@/components/motion/figure-frame';
 import {
   CHART_STROKE,
@@ -15,8 +15,12 @@ import {
   roleColour,
 } from '@/components/motion/chart';
 import { useEasedValue } from '@/components/motion/use-eased-value';
-import { GR2_RESULTS, formatSuccess } from '@/lib/wbc-decomposition';
+import {
+  DEFAULT_PLACE, PICK_PLACES, PICK_RATES, describePickHeight, formatSuccess, type PickPlace,
+} from '@/lib/wbc-decomposition';
 import { MOTION_STAGE } from '@/lib/motion-tokens';
+
+export { DEFAULT_PLACE, PICK_RATES } from '@/lib/wbc-decomposition';
 
 /**
  * HumanoidPickHeight: Gemini Robotics 2's whole-body picks on Apollo 2
@@ -31,25 +35,6 @@ import { MOTION_STAGE } from '@/lib/motion-tokens';
  * The drawing is illustrative; every rate comes from lib/wbc-decomposition.
  */
 
-type PlaceId = 'shelf' | 'table' | 'floor';
-const PLACES: readonly (Preset<PlaceId> & { task: string; words: string })[] = [
-  { id: 'shelf', label: 'A shelf', task: 'pick from shelf', words: 'from a shelf' },
-  { id: 'table', label: 'A table', task: 'pick from table', words: 'from a table' },
-  { id: 'floor', label: 'The floor', task: 'pick from floor', words: 'from the floor' },
-];
-export const DEFAULT_PLACE: PlaceId = 'floor';
-
-const rate = (task: string) => {
-  const row = GR2_RESULTS.find((r) => r.task === task);
-  if (!row) throw new Error(`HumanoidPickHeight: no Gemini Robotics 2 row "${task}"`);
-  return row.success;
-};
-export const PICK_RATES: Record<PlaceId, number> = {
-  shelf: rate('pick from shelf'),
-  table: rate('pick from table'),
-  floor: rate('pick from floor'),
-};
-
 const WIDTH = 340;
 const HEIGHT = 246;
 const GROUND = 200;
@@ -62,12 +47,12 @@ const FOREARM = 27;
 
 /** Segment directions in degrees (0 is to the right, 90 straight up), one pose per place. */
 type Pose = readonly [shin: number, thigh: number, torso: number, upperArm: number, forearm: number];
-const POSES: Record<PlaceId, Pose> = {
+const POSES: Record<PickPlace, Pose> = {
   shelf: [90, 90, 86, 42, 28],
   table: [90, 90, 74, -22, -10],
   floor: [55, 160, 30, -82, -88],
 };
-const ORDER: readonly PlaceId[] = ['shelf', 'table', 'floor'];
+const ORDER: readonly PickPlace[] = ['shelf', 'table', 'floor'];
 
 const f = (v: number) => Number(v.toFixed(2));
 const rad = (deg: number) => (deg * Math.PI) / 180;
@@ -99,19 +84,19 @@ function poseAt(index: number): Pose {
 }
 
 /** Where each object sits, under the hand of its pose. */
-const OBJECT_AT: Record<PlaceId, { x: number; y: number }> = Object.fromEntries(
+const OBJECT_AT: Record<PickPlace, { x: number; y: number }> = Object.fromEntries(
   ORDER.map((id) => {
     const { hand } = joints(POSES[id]);
     return [id, { x: f(hand.x - 6), y: f(hand.y + 3) }];
   }),
-) as Record<PlaceId, { x: number; y: number }>;
+) as Record<PickPlace, { x: number; y: number }>;
 const OBJECT = 12;
 
 const BAR_LEFT = 186;
 const BAR_RIGHT = 328;
 const sx = linearScale([0, 100], [BAR_LEFT, BAR_RIGHT]);
 /** Each bar sits at the height of its object. */
-const BAR_Y: Record<PlaceId, number> = {
+const BAR_Y: Record<PickPlace, number> = {
   shelf: f(OBJECT_AT.shelf.y + OBJECT / 2),
   table: f(OBJECT_AT.table.y + OBJECT / 2),
   floor: GROUND - 18,
@@ -119,10 +104,6 @@ const BAR_Y: Record<PlaceId, number> = {
 const AXIS_Y = GROUND;
 const TICKS = [0, 50, 100] as const;
 
-function describe(place: PlaceId): string {
-  const chosen = PLACES.find((p) => p.id === place)!;
-  return `Apollo 2 with Inspire hands averaged ${formatSuccess(PICK_RATES[place])} success on picking tasks ${chosen.words}. The category averages were ${formatSuccess(PICK_RATES.shelf)} for the shelf, ${formatSuccess(PICK_RATES.table)} for the table and ${formatSuccess(PICK_RATES.floor)} for the floor.`;
-}
 
 function Furniture() {
   const ink = CHART_STRUCTURE.labelSecondary;
@@ -163,8 +144,8 @@ export function HumanoidPickHeight({ className }: { className?: string }) {
   const descriptionId = `${uid}-description`;
   const citationFor = useCitationLookup();
   const source = citationFor('gemini-robotics-2-2026');
-  const [place, setPlace] = useState<PlaceId>(DEFAULT_PLACE);
-  const chosen = PLACES.find(p => p.id === place)!;
+  const [place, setPlace] = useState<PickPlace>(DEFAULT_PLACE);
+  const chosen = PICK_PLACES.find(p => p.id === place)!;
   const index = useEasedValue(ORDER.indexOf(place));
   const accent = roleColour('highlight');
 
@@ -174,7 +155,7 @@ export function HumanoidPickHeight({ className }: { className?: string }) {
       className={className}
       kicker="Whole-body picking"
       heading="How often did Apollo pick from each height?"
-      controls={<PresetGroup label="The object sits on" presets={PLACES} value={place} onChange={setPlace} testId="pick-height-place" />}
+      controls={<PresetGroup label="The object sits on" presets={PICK_PLACES} value={place} onChange={setPlace} testId="pick-height-place" />}
       stage={
         <FigureStage footer={
           <StageStatus role="status" aria-atomic="true">
@@ -220,7 +201,7 @@ export function HumanoidPickHeight({ className }: { className?: string }) {
             <text data-scene-axis="" x={BAR_RIGHT} y={AXIS_Y + 6} dy="1.5em" dominantBaseline="hanging" textAnchor="end" fontSize={CHART_TYPE.axisPx} fill={CHART_STRUCTURE.labelSecondary}>
               mean task success (%)
             </text>
-            {PLACES.map((p) => {
+            {PICK_PLACES.map((p) => {
               const y = BAR_Y[p.id];
               const chosen = p.id === place;
               const label = `${formatSuccess(PICK_RATES[p.id])} ${p.words}`;
@@ -259,10 +240,10 @@ export function HumanoidPickHeight({ className }: { className?: string }) {
             form="table"
             open
             summary="Whole-body pick success by where the object sits"
-            description={describe(place)}
+            description={describePickHeight(place)}
             rowHeader="object sits on"
             columns={[{ header: 'mean task success (%)', numeric: true }]}
-            rows={PLACES.map(p => ({ label: p.label.toLowerCase(), values: [PICK_RATES[p.id].toFixed(1)] }))}
+            rows={PICK_PLACES.map(p => ({ label: p.label.toLowerCase(), values: [PICK_RATES[p.id].toFixed(1)] }))}
           />
         </>
       }

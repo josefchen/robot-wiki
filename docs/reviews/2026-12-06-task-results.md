@@ -8,6 +8,8 @@ In July, Google DeepMind published 11 results for the same Gemini Robotics 2 che
 
 The animated picker answers a narrower question. What success did the team report for each group of picks? Shelf, table and floor select 76.3%, 68.4% and 45.7%. The pose is illustrative. Each control identifies its active bar and announces its own value. The separate Franka insertion score formerly drawn across those bars now appears with its own tasks in the table. Comparing two of the three pictured heights still changes the set of tasks.
 
+The weekly export check caught a second reference to Franka insertion in the chart-description registry. The figure and its registered text now read the same three Apollo results and use the same description for the opening state.
+
 The kinematics table shares the figure’s three link lengths. In upper-arm lengths these are 1.00, 0.75 and 0.55. Set every angle to zero and the tip reaches (2.30, 0). Turn the shoulder through 90° with the other joints straight and the tip reaches (0, 2.30). The table names each parameter and prints its subscript. The shoulder, elbow and wrist controls let the reader check both predictions. [Arm dimensions and position calculation](../../lib/planar-fk.ts)
 
 ## One physical recording, six simulated evaluations

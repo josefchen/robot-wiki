@@ -24,6 +24,7 @@
  * registry is indexed by source mounts, and every entry names the published
  * route that owns its default render.
  */
+import { describePickHeight } from './wbc-decomposition.ts';
 import { describeExecution } from './execution-modes.ts';
 import { DEFAULT_LEFT_PERCENT, describeMix } from './latency-chunking.ts';
 import { MODEL_BASED_LOOP_DESCRIPTION, EVALUATION_LADDER_DESCRIPTION, WORLD_MODEL_OUTPUT_DESCRIPTION } from './world-model-figures.ts';
@@ -395,8 +396,8 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'HumanoidPickHeight',
     file: 'components/interactive/humanoid-pick-height.tsx',
     route: '/rl-sim2real/humanoid-wbc/',
-    quantityNames: ['picks', 'gripper insertion'],
-    text: 'Gemini Robotics 2 on Apollo 2 with Inspire hands succeeds on 45.7% of whole-body picks from the floor; picks from a shelf reach 76.3%, from a table 68.4% and from the floor 45.7%, against 89.6% for gripper insertion on the Franka Duo.',
+    quantityNames: ['picking tasks', 'category averages'],
+    text: describePickHeight(),
   },
   {
     component: 'ActuatorGap',
