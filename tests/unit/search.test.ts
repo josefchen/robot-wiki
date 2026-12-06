@@ -647,6 +647,15 @@ describe('reader questions in prose search', () => {
     }
   });
 
+  it('points the humanoid transfer question to the physical trials and their original paper', async () => {
+    const lookup = async () => ({results: []});
+    const [lead] = await searchPagefind(lookup, 'How do humanoids use whole-body skills learned in simulation?');
+    expect(lead.url).toBe('/rl-sim2real/humanoid-wbc/#trackers-reached-real-humanoids-in-2024');
+    expect(lead.excerpt).toContain('HumanPlus trained a controller in simulation');
+    expect(lead.source?.url).toBe('https://arxiv.org/html/2406.10454v1#S8.T5');
+    expect(await searchPagefind(lookup, 'How do quadrupeds use whole-body skills learned in simulation?')).toEqual([]);
+  });
+
   it.each(['robotic kinematics', 'robotics kinematics', 'kinematics of robotics'])(
     'returns the published article for the qualified title %s even when it lacks the literal phrase',
     async (query) => {

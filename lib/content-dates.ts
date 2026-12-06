@@ -101,7 +101,7 @@ export const ROUTE_SOURCES: Readonly<Record<string, readonly string[]>> = {
   } : {}),
   '/editorial-policy/': ['app/editorial-policy/page.tsx'],
   '/about/': ['app/about/page.tsx', 'data/modules.ts'],
-  '/a-z/': ['app/a-z/page.tsx', 'data/modules.ts', 'data/glossary.ts'],
+  '/a-z/': ['app/a-z/page.tsx', 'data/modules.ts', 'data/glossary.ts', 'data/article-questions.ts'],
 };
 
 /** The `lastmod` of a route that is not an article. */

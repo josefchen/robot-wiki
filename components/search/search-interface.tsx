@@ -1,6 +1,7 @@
 'use client';
 
 import { MagnifyingGlass, X } from '@phosphor-icons/react';
+import { track } from '@vercel/analytics';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
@@ -41,6 +42,7 @@ type SearchOutcome = {
 };
 
 type SearchInterfaceProps = {
+  analyticsEnabled?: boolean;
   /** Test seam: override the production Pagefind loader. */
   loadClient?: () => Promise<SearchClient>;
   /**
@@ -75,6 +77,7 @@ const ENTITY_TYPE_LABEL: Record<EntityType, string> = {
  * an index that could not load has not answered the query.
  */
 export function SearchInterface({
+  analyticsEnabled = false,
   loadClient = createPagefindClient,
   loadStructured = createStructuredSearchClient,
   debounceMs = 200,
@@ -459,6 +462,7 @@ export function SearchInterface({
                       data-brand-control-id="control:link-focus"
                       href={entry.url}
                       data-search-result
+                      onClick={analyticsEnabled ? () => track('Search result opened') : undefined}
                       onKeyDown={(event) => onResultKeyDown(event, index)}
                       className="group block px-1 py-3"
                     >
@@ -476,7 +480,9 @@ export function SearchInterface({
                       ) : null}
                     </PageResultLink>
                     {entry.source ? (
-                      <a href={entry.source.url} className="ink-link mb-2 ml-1 inline-flex min-h-11 items-center text-base">
+                      <a href={entry.source.url}
+                        onClick={analyticsEnabled ? () => track('Search source opened') : undefined}
+                        className="ink-link mb-2 ml-1 inline-flex min-h-11 items-center text-base">
                         {entry.source.label}
                       </a>
                     ) : null}
@@ -533,6 +539,7 @@ export function SearchInterface({
                       onKeyDown={(event) =>
                         onResultKeyDown(event, hits.length + index)
                       }
+                      onClick={analyticsEnabled ? () => track('Search result opened') : undefined}
                       className="group block px-1 py-3"
                     >
                       <span className="flex items-baseline justify-between gap-3">

@@ -217,7 +217,7 @@ function questionSources(input: LlmsInput, article: LlmsArticle): string[] {
   const declared = new Set<string>(data.citations ?? []);
   const lines: string[] = [];
 
-  for (const { href, label, comparison, citations, source: example } of questions) {
+  for (const { href, label, answerExcerpt, comparison, citations, source: questionSource } of questions) {
     const fragment = href.split('#')[1];
     let ids: string[];
     let answer: string[] = [];
@@ -238,6 +238,7 @@ function questionSources(input: LlmsInput, article: LlmsArticle): string[] {
     }
     if (!ids.length) throw new Error(`llms: no cited source for ${href}`);
     lines.push(`Sources for [${label}](${input.siteUrl}${href})`);
+    if (answerExcerpt) lines.push(answerExcerpt);
     lines.push(...answer);
     for (const id of ids) {
       const source = input.citation(id);
@@ -245,7 +246,7 @@ function questionSources(input: LlmsInput, article: LlmsArticle): string[] {
       const title = source.title.replace(/([\\[\]])/g, '\\$1');
       lines.push(`- [${source.label}](${articleUrl(input, article)}#ref-${id}). [${title}](${source.url})`);
     }
-    if (example) lines.push(`Accompanying code: [${example.label}](${example.url})`);
+    if (questionSource) lines.push(`[${questionSource.label}](${questionSource.url})`);
     lines.push('');
   }
   lines.push(`[All references for this article](${articleUrl(input, article)}#references-heading)`, '');

@@ -12,6 +12,7 @@ export interface QuestionSource {
 interface ArticleQuestion {
   label: string;
   href: string;
+  answerExcerpt?: string;
   searchPhrases?: readonly string[];
   citations?: readonly string[];
   comparison?: TableComparison;
@@ -66,6 +67,10 @@ const questions: readonly ArticleQuestion[] = [
   {
     label: 'How do humanoids use whole-body skills learned in simulation?',
     href: '/rl-sim2real/humanoid-wbc/#trackers-reached-real-humanoids-in-2024',
+    searchPhrases: ['How do humanoid robots transfer whole-body skills from simulation to the real robot?'],
+    answerExcerpt: 'HumanPlus trained a controller in simulation to copy human motion. On the real robot, an operator used it to demonstrate tasks for a second policy to learn.',
+    citations: ['humanplus-2024', 'asap-2025'],
+    source: { label: 'HumanPlus results by task', url: 'https://arxiv.org/html/2406.10454v1#S8.T5' },
   },
   {
     label: 'Which paper should I cite for OpenVLA?',

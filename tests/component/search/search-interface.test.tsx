@@ -1,4 +1,5 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { track } from '@vercel/analytics';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SearchClient, SearchHit } from '@/lib/search';
@@ -7,6 +8,7 @@ import type { StructuredHit } from '@/lib/structured-search';
 const mockReplace = vi.fn();
 const mockRouter = { replace: mockReplace };
 let mockParams = new URLSearchParams();
+vi.mock('@vercel/analytics', () => ({ track: vi.fn() }));
 
 vi.mock('next/navigation', () => ({
   // Stable router identity: the real useRouter() is stable across renders,
@@ -45,10 +47,27 @@ const ACT_RESULT = /^Action Chunking \(ACT and ALOHA\)/;
 
 beforeEach(() => {
   mockReplace.mockClear();
+  vi.mocked(track).mockClear();
   mockParams = new URLSearchParams();
 });
 
 describe('SearchInterface', () => {
+  it.each([false, true])('counts only the category of a reader selection when analytics is %s', async (analyticsEnabled) => {
+    mockParams = new URLSearchParams({ q: 'private search wording' });
+    const source = { label: 'Original paper', url: 'https://example.org/paper' };
+    render(<SearchInterface analyticsEnabled={analyticsEnabled}
+      loadClient={clientWith(async () => [hit({source})])}
+      loadStructured={structuredClientWith(async () => [])} debounceMs={0} />);
+    const result = await screen.findByRole('link', {name: ACT_RESULT});
+    expect(track).not.toHaveBeenCalled();
+    for (const link of [result, screen.getByRole('link', {name: source.label})]) {
+      link.addEventListener('click', event => event.preventDefault(), {once:true});
+      fireEvent.click(link);
+    }
+    expect(vi.mocked(track).mock.calls).toEqual(analyticsEnabled
+      ? [['Search result opened'], ['Search source opened']] : []);
+  });
+
   it('renders one labeled search input with an idle prompt', () => {
     render(<SearchInterface loadClient={clientWith(() => Promise.resolve([]))} />);
     expect(screen.getByRole('searchbox', { name: INPUT_NAME })).toBeInTheDocument();

@@ -100,7 +100,9 @@ Also: DeepMimic on animated characters <Cite id="deepmimic-2018" />.
 
 ## Trackers reached real humanoids in 2024
 
-H2O allowed a Unitree H1 to be piloted by a human moving in front of a commodity camera, a form of <Term id="teleoperation">teleoperation</Term> <Cite id="h2o-2024" />. HumanPlus recorded that shadowing and used <Term id="behavior-cloning">behavior cloning</Term> on up to 40 demonstrations per task, achieving task success rates ranging from 60 to 100% <Cite id="humanplus-2024" />.
+With H2O, a person could pilot a Unitree H1 by moving in front of a camera, a form of <Term id="teleoperation">teleoperation</Term> <Cite id="h2o-2024" />.
+
+HumanPlus trained a controller in simulation to copy human motion. On the real robot, an operator used it to demonstrate tasks for a second policy to learn through <Term id="behavior-cloning">behavior cloning</Term>. After 40 demonstrations of putting on a shoe, standing up and walking, the robot completed the whole task in 6 of 10 trials. Across tasks, success ranged from 60 to 100% <Cite id="humanplus-2024" />.
 
 Most trackers follow a <Term id="teacher-student-distillation">teacher-student distillation</Term> setup, where the teacher policy is trained with privileged information not available to the robot and a student policy is trained to imitate the teacher policy using joint readings <Cite id="omnih2o-2024" /> <Cite id="exbody2-2024" /> <Cite id="gmt-2025" />. With one shared setup and no fine-tuning, BeyondMimic achieves skills including cartwheels, flip-kicks and sprints on real hardware <Cite id="beyondmimic-2025" />.
 
