@@ -1,6 +1,8 @@
 import { Fragment, type ReactNode } from 'react';
 import { TableScroll } from '@/components/ui/table-scroll';
-import type { MakerModelSource } from '@/data/maker-model-sources';
+import { UR3E_STEP, type MakerModelSource } from '@/data/maker-model-sources';
+import { ENABLE_ANALYTICS } from '@/lib/site';
+import { TrackedUr3eStepLink } from './tracked-ur3e-step-link';
 import { formatShortDate } from '@/lib/market-map';
 import {
   hostedLink,
@@ -48,17 +50,21 @@ function Breakable({ text }: { text: string }) {
   );
 }
 
+// The server enables anonymous measurement only for the production build.
+export const Ur3eStepLink = ENABLE_ANALYTICS ? TrackedUr3eStepLink : 'a';
+
 function Link({ link, className, breakable }: { link: RegisterLink; className?: string; breakable?: boolean }) {
   const external = link.href.startsWith('http');
+  const Anchor = link.href === UR3E_STEP.download ? Ur3eStepLink : 'a';
   return (
-    <a
+    <Anchor
       href={link.href}
       data-brand-control-id="control:link-focus"
       className={cx('ink-link', WRAP, className)}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
     >
       {breakable ? <Breakable text={link.text} /> : link.text}
-    </a>
+    </Anchor>
   );
 }
 
