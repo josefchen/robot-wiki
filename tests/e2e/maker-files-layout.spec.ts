@@ -1,11 +1,12 @@
 import { expect, test } from '@playwright/test';
 import { UR3E_STEP } from '../../data/maker-model-sources';
 
-test.use({ javaScriptEnabled: false, reducedMotion: 'reduce' });
+test.use({ javaScriptEnabled: false });
 
 for (const width of [320, 640, 768, 1024]) {
   test(`maker files and their terms fit the reading column at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/robots-in-3d/#maker-files');
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
     const regions = page.locator('[data-register-table] [role="region"]');
