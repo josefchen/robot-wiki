@@ -327,10 +327,12 @@ test('a full paper title opens the citing chapters and preserves an unquoted sub
   await page.goto(`${BASE}/search/?q=${encodeURIComponent(title.toLowerCase())}`);
   const citing = page.getByRole('region', { name: 'Citing articles' });
   await expect(citing).toContainText(title);
-  await expect(citing.getByRole('link')).toHaveCount(2);
+  await expect(citing.getByRole('link', { name: title + ' on arXiv' })).toHaveAttribute('href', 'https://arxiv.org/abs/2507.09061');
+  const chapters = citing.locator('a[data-search-result]');
+  await expect(chapters).toHaveCount(2);
   const input = page.getByRole('searchbox', { name: 'Search the wiki' });
   await input.press('ArrowDown');
-  await expect(citing.getByRole('link').first()).toBeFocused();
+  await expect(chapters.first()).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/manipulation\/action-chunking\/#ref-zhang-chunking-exploration-2025$/);
   await expect(page.locator(':target a[href*="2507.09061"]').first()).toBeVisible();
