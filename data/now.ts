@@ -618,6 +618,16 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 
 export const DEVELOPMENTS: readonly Development[] = [
   {
+    id: 'fast-rua-qwen4', date: '2026-12-06', area: 'models',
+    what: 'RobotEra added a sixth Fast-RUA checkpoint and reported shorter model response times.',
+    means: 'The median response took less than half as long as with 27B-SFT. The new checkpoint also scored higher in the RoboLab simulator',
+    doesNotMean: 'Timing a physical task would also include the movements of the arm and gripper',
+    sourceUrl: 'https://github.com/roboterax/Fast-RUA/commit/63bcb8e23ce50c99c38305c651ac87f3634ce274',
+    sourceTitle: 'RobotEra RUA Team, public release commit (6 December UTC)',
+    sourceType: 'primary', wording: 'less than half the median inference latency',
+    reading: { href: '/data-hardware/open-source-robotics/#what-got-faster-in-the-sixth-fast-rua-checkpoint', label: 'Find the weights and see what was timed' },
+  },
+  {
     id: 'datafarm-cereal-recording', date: '2026-12-06', area: 'models',
     what: 'PyRUA-DataFarm used one recording of a robot scooping cereal to generate five new episodes.',
     means: 'The middle panel shows the physical robot. The panels on either side show the new simulated movement',

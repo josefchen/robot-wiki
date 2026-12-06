@@ -32,6 +32,11 @@ export const ADDITIONS: Citation[] = [
     url: 'https://github.com/roboterax/Fast-RUA/tree/c894b701983e24c369492d0bf7fb13f86ae14007', type: 'docs',
   },
   {
+    id: 'fast-rua-qwen4-release-2026', title: 'Fast-RUA Qwen4 checkpoint and serving setup',
+    authors: ['RobotEra RUA Team'], year: 2026, venue: 'RobotEra release record',
+    url: 'https://github.com/roboterax/Fast-RUA/commit/63bcb8e23ce50c99c38305c651ac87f3634ce274', type: 'docs',
+  },
+  {
     id: 'guided-vtla-2026',
     title: 'GuidedVTLA: Where Proactive Tactile Guidance Meets Reactive Tactile Refinement',
     authors: ['Shengqi Xu', 'Guojin Zhong', 'Yutao Fan', 'Tianyi Lu', 'Yuhan Zhu', 'Yutao Ling',

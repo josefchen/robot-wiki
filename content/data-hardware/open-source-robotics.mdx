@@ -14,6 +14,7 @@ citations:
   - embodichain-carton-2026
   - robotzero-2026
   - fast-rua-release-2026
+  - fast-rua-qwen4-release-2026
   - open-h-embodiment-2026
   - guided-vtla-2026
   - frequency-prefix-2026
@@ -155,6 +156,12 @@ The SO-101 has printable leader and follower designs. Koch version 1.1 provides 
 
 XLeRobot combines two arms with a mobile base. MABEL shows how open designs can travel between projects. Its team combined OpenArm-derived arms with ORCA-derived hands and identifies the original licences for each. [XLeRobot build](https://github.com/Vector-Wangel/XLeRobot) · [MABEL hardware and attribution](https://robotmabel.github.io/website/hardware.html)
 
+### What did the operator move in a SuperDex recording?
+
+In Meta’s SuperDex 1.1.0, a person moves their tracked hand and a virtual robot follows it in Unreal Engine. The recorder saves one file per episode. Use simulation time to measure how long the virtual grasp took. Wall-clock time tells you how long it took to record, including delays between frames. [1 December release](https://github.com/facebookresearch/project_superdex/releases/tag/v1.1.0) · [What the recorder saves](https://github.com/facebookresearch/project_superdex/blob/785aa3205b7934f4bf8093fb5928f909453fb330/unreal/SuperDexUnreal/Plugins/SuperDexRobotics/Source/SuperDexRecorder/README.md)
+
+The release supports Unreal Engine 5.5 on Windows. The standalone headset build is experimental. Meta’s own source code uses Apache 2.0, with GPLv3 for its optional mesh tool. Third-party robot assets keep their own terms. [Setup and licences](https://github.com/facebookresearch/project_superdex/tree/785aa3205b7934f4bf8093fb5928f909453fb330#license)
+
 ### Which ARX X5 attempts enter the dataset?
 
 RLinf’s December 4 release supports collecting demonstrations with two ARX X5 arms and fine-tuning π0.5 on them. Each arm gets ten numbers per target. Three specify the tool position, six encode its orientation and one controls the gripper <Cite id="rlinf-arx5-2026" />. [Release and evaluation setup](https://github.com/RLinf/RLinf/blob/e8e673a665f8ef229c8d619badc4671a028a2d7a/docs/source-en/rst_source/examples/embodied/arx5.rst)
@@ -232,6 +239,12 @@ Both downloads use the Light License. Under its commercial terms, a user and its
 ### Which Fast-RUA checkpoint is for the physical arm?
 
 Fast-RUA’s 5 December release includes training and inference code and five downloadable checkpoints. The team recommends **27B-Real** for the Franka Research 3. It trained that checkpoint in custom simulations. **27B-RL** is the checkpoint recommended for LIBERO simulation. The code and both model cards list Apache 2.0 <Cite id="fast-rua-release-2026" />. [Training code and five checkpoints](https://github.com/roboterax/Fast-RUA/tree/c894b701983e24c369492d0bf7fb13f86ae14007#model-checkpoints) · [Physical-arm weights](https://huggingface.co/Haodong082399/Fast-RUA-27B-Real/tree/77f167782d73a411d4f84646ed8eca9b7bcce2b1) · [LIBERO weights](https://huggingface.co/Haodong082399/Fast-RUA-27B-RL/tree/5b1079a212feeb20c649c516d46acc64227d5a44) · [Count the hardware trials](/frontier/zero-shot-and-one-shot/#which-fast-rua-tasks-count-toward-its-70)
+
+### What got faster in the sixth Fast-RUA checkpoint?
+
+RobotEra’s sixth checkpoint is **Qwen4-35B-A3B-SFT**. The team reports a median response time under half that of 27B-SFT and a higher success rate in the RoboLab simulator. The release gives no completion time for a physical arm using these weights <Cite id="fast-rua-qwen4-release-2026" />. [Release comparison](https://github.com/roboterax/Fast-RUA/commit/63bcb8e23ce50c99c38305c651ac87f3634ce274) · [RoboLab evaluation](https://arxiv.org/html/2612.06021v1#S4.SS2.p3)
+
+The serving example uses one B200-class GPU and a second model that proposes tokens for the first to verify. The Hugging Face download has three weight files. The ModelScope card lists Apache 2.0. [Serving setup](https://github.com/roboterax/Fast-RUA/blob/63bcb8e23ce50c99c38305c651ac87f3634ce274/serving/README.md#qwen4-35b-a3b-serving) · [Weight files](https://huggingface.co/zhide730/Fast-RUA-Qwen4-35B-A3B-SFT/tree/a7bf4e803424a40e11af8f10bb3c2283624bc07b) · [ModelScope licence](https://www.modelscope.cn/models/zhide730/Fast-RUA-Qwen4-35B-A3B-SFT/file/view/da7663bedc7b27ee7a6a41a6c704e9aca1cc0994/README.md)
 
 ### Which GuidedVTLA tasks have downloadable policies?
 

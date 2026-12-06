@@ -80,6 +80,35 @@ export async function checkSeeingTouch(body, read) {
         body.includes(`${split.n_train} training recordings and ${split.n_val} validation recordings with the display on`)) };
 }
 
+export async function checkFastRuaRelease(body, read) {
+  const story = DEVELOPMENTS.find(item => item.id === 'fast-rua-qwen4');
+  const revision = story.sourceUrl.split('/').at(-1);
+  const repo = 'https://raw.githubusercontent.com/roboterax/Fast-RUA/' + revision;
+  const model = 'zhide730/Fast-RUA-Qwen4-35B-A3B-SFT';
+  const weights = body.match(/Fast-RUA-Qwen4-35B-A3B-SFT\/tree\/([a-f0-9]{40})/)?.[1];
+  const card = body.match(/Fast-RUA-Qwen4-35B-A3B-SFT\/file\/view\/([a-f0-9]{40})/)?.[1];
+  if (!weights || !card) throw new Error('Missing Fast-RUA weights or licence revision in the guide');
+  const [release, serving, files, index, licence] = await Promise.all([
+    read(repo + '/README.md'), read(repo + '/serving/README.md'),
+    read('https://huggingface.co/api/models/' + model + '/revision/' + weights).then(JSON.parse),
+    read('https://huggingface.co/' + model + '/resolve/' + weights + '/model.safetensors.index.json').then(JSON.parse),
+    read('https://modelscope.cn/api/v1/models/' + model + '/repo?Revision=' + card + '&FilePath=README.md'),
+  ]);
+  const checkpoints = release.split('\n').filter(line => line.startsWith('| **Fast-RUA-'));
+  const claim = release.split('\n').find(line => line.startsWith('- **[') && line.includes(model));
+  const shards = [...new Set(Object.values(index.weight_map))].sort();
+  const listed = files.siblings.map(entry => entry.rfilename).filter(name => name.endsWith('.safetensors')).sort();
+  return { url: story.sourceUrl, unit: 'named checkpoints, downloadable weight shards and median model response time',
+    checkpoints: checkpoints.length, shards, licence: licence.match(/^license: (.+)$/m)?.[1],
+    matches: checkpoints.length === 6 && checkpoints.some(line => line.includes(model)) && files.sha === weights &&
+      !files.private && files.gated === false && shards.length === 3 && shards.join('|') === listed.join('|') &&
+      /^license: apache-2\.0$/m.test(licence) && claim?.includes(story.wording) && claim.includes('Fast-RUA-27B-SFT') &&
+      claim.includes('higher RoboLab success rate') && serving.includes('single B200-class GPU') &&
+      serving.includes('DFlash2 block verification') && body.includes(story.sourceUrl) &&
+      body.includes('three weight files') && body.includes('ModelScope card lists Apache 2.0') &&
+      body.includes('median response time under half that of 27B-SFT') && body.includes('RoboLab simulator') };
+}
+
 export async function checkFastRuaTrials(body, read) {
   const url = 'https://arxiv.org/html/2612.06021v1#S4.T2';
   const { rows, denominator } = await trialTable(url, read, /(\d+) trials per task/);

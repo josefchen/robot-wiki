@@ -58,6 +58,11 @@ export const ADDITIONS: Citation[] = [
     url: 'https://m.cls.cn/detail/2553912', type: 'press',
   },
   {
+    id: 'persona-welder-interview-2026', title: 'U.S. Robot Maker Sends Welding Humanoids to Korea for Training',
+    authors: ['Kim Chang-Yeong'], year: 2026, venue: 'Seoul Economic Daily, interview with Michael Patrick, 20 November',
+    url: 'https://en.sedaily.com/world/2026/11/20/us-robot-maker-sends-welding-humanoids-to-korea-for-training', type: 'press',
+  },
+  {
     id: 'rosetta-touch-2026', title: 'Rosetta Touch: a force-matched tactile dataset across sensors',
     authors: ['Jingchao Hou', 'Gabriele M. Caddeo', 'Pasquale Marra', 'Francesco Donato', 'Raffaello Camoriano', 'Lorenzo Natale'],
     year: 2026, arxiv: '2611.41552', url: 'https://arxiv.org/abs/2611.41552v1', type: 'paper',

@@ -11,8 +11,8 @@ import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkCartonArchive, checkCueBridgePairs, checkDexScale, checkGeminiTasks, checkHumanCuePairs } from './review-task-results.mjs';
 import { checkGripWorld, checkPlannerWait, checkRobotZeroSelection } from './review-world-models.mjs';
 import { checkBowlCollection, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkMoonlakeSorts, checkRetestedArrangements, checkTactileTrials, checkTouchTwin, checkWorldLabsCheckpoints } from './review-transfer-evidence.mjs';
-import { checkConsecutiveChunks, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution, checkSeeingTouch, checkTianjiGrasp } from './review-execution-evidence.mjs';
-import { checkBuildVideoQuote, checkDataFarmCosts, checkEgoHomePlate, checkGelloParts, checkIndexPayout, checkKonveryCapacity, checkMarketPrices, checkPaidDelivery, checkPerceptronTimeline, checkQuoteTerms, checkReviewScores, checkScoredAttempts, checkShiftPayUnits } from './review-market-prices.mjs';
+import { checkConsecutiveChunks, checkFastRuaRelease, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution, checkSeeingTouch, checkTianjiGrasp } from './review-execution-evidence.mjs';
+import { checkBuildVideoQuote, checkDataFarmCosts, checkEgoHomePlate, checkGelloParts, checkIndexPayout, checkKonveryCapacity, checkMarketPrices, checkPaidDelivery, checkPerceptronTimeline, checkQuoteTerms, checkReviewScores, checkScoredAttempts, checkShiftPayUnits, checkWeldingExamples } from './review-market-prices.mjs';
 import { checkAgiBotAttempts, checkBridgeCollection, checkBridgeStartingPositions, checkCameraFault, checkEpicNarration, checkHeirSessions, checkNestedSample, checkRoboMindCounts, checkRosettaPresses, checkSpaceGraspArchive, checkTriRecordingHours, checkWakeFields } from './review-dataset-evidence.mjs';
 import { checkSurgicalDecisions, checkSutureTrials } from './review-surgical-decisions.mjs';
 import { checkArmOrders, checkArmParts, checkCaptureViews, checkDoneSignals } from './review-capture-evidence.mjs';
@@ -279,6 +279,7 @@ export async function checkTrialCounts() {
     ['content/manipulation/instruction-following.mdx', body => checkCueBridgePairs(body, readPublic)],
     ['content/frontier/zero-shot-and-one-shot.mdx', body => checkHumanCuePairs(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkShiftPayUnits(body, readPublic)],
+    ['content/data-hardware/data-market.mdx', body => checkWeldingExamples(body, readPublic)],
     ['content/rl-sim2real/parallel-sim-rl.mdx', body => checkDexScale(body, readPublic)],
     ['content/rl-sim2real/sim2real-transfer.mdx', body => checkCartonArchive(body, readPublic)],
     ['content/rl-sim2real/sim2real-transfer.mdx', body => checkCoTrainingMix(body, readPublic)],
@@ -340,6 +341,7 @@ export async function checkTrialCounts() {
     ['content/data-hardware/open-source-robotics.mdx', body => checkSpaceGraspArchive(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkDataFarmCosts(body, readPublic)],
     ['content/frontier/zero-shot-and-one-shot.mdx', body => checkFastRuaTrials(body, readPublic)],
+    ['content/data-hardware/open-source-robotics.mdx', body => checkFastRuaRelease(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkIndexPayout(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkReviewScores(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkScoredAttempts(body, readPublic)],

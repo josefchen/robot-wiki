@@ -245,8 +245,8 @@ describe('citation registry', () => {
       expect(label.includes(' et al. '), label).toBe(citation.authors.length > 1);
       if (organisation) {
         expect(name).toBe(organisation);
-      } else if (first === 'Zeng Qingcheng' || first === 'Huang Nan') {
-        // The maintainer and the 36Kr reporter both publish with the family name first.
+      } else if (['Huang Nan', 'Kim Chang-Yeong', 'Zeng Qingcheng'].includes(first)) {
+        // These bylines put the family name first.
         expect(name).toBe(words[0]);
       } else {
         expect(

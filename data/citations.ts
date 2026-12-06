@@ -23905,6 +23905,7 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
  */
 const SURNAME_OVERRIDES: ReadonlyMap<string, string> = new Map([
   ['Huang Nan', 'Huang'],
+  ['Kim Chang-Yeong', 'Kim'],
   ['Zeng Qingcheng', 'Zeng'],
   ['Jared Di Carlo', 'Di Carlo'],
   ['Johnny Nuñez Cano', 'Nuñez Cano'],

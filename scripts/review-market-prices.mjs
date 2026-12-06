@@ -1,5 +1,6 @@
 import { JSDOM } from 'jsdom';
 import { CITATIONS } from '../data/citations.ts';
+import { COMPANIES } from '../data/companies.ts';
 import { GELLO_UR5_PARTS_URL, TELEOP_RIGS } from '../data/teleop-rigs.ts';
 import { DEVELOPMENTS } from '../data/now.ts';
 import { DATA_ORDERS, MINIMUM_RECORDED_HOURS, orderTotal } from '../lib/data-price-ladder.ts';
@@ -10,6 +11,30 @@ const categories = [
   ['Motion capture', 'Motion Capture'], ['Handheld gripper', 'Handheld Gripper'], ['Egocentric video', 'Egocentric Video'],
 ];
 const dollars = text => Number(text.replaceAll(',', ''));
+
+export async function checkWeldingExamples(body, read) {
+  const url = CITATIONS.find(entry => entry.id === 'persona-welder-interview-2026').url;
+  const company = COMPANIES.find(entry => entry.id === 'persona-ai');
+  const agreement = company.sources.find(source => source.url.includes('no=1030800')).url;
+  const [interviewHtml, agreementHtml] = await Promise.all([read(url), read(agreement)]);
+  const interview = new JSDOM(interviewHtml);
+  const issuer = new JSDOM(agreementHtml);
+  try {
+    const answers = [...interview.window.document.querySelectorAll('article p')].map(p => p.textContent);
+    const seam = answers.find(text => text.includes('fillet welding'));
+    const release = issuer.window.document.querySelector('section.article_column')?.textContent ?? '';
+    return { url, agreement, unit: 'customer-specific weld endpoint and scope of the shipyard agreement',
+      matches: Boolean(seam?.includes('welding the seam all the way to the end') &&
+        seam.includes('Japan and Singapore') && seam.includes('a certain gap is sometimes left') &&
+        answers.some(text => text.includes('collect data at actual welding sites')) &&
+        release.includes('조선소 현장에서 축적된 데이터') && release.includes('현장 테스트') &&
+        body.includes('some jobs in Japan and Singapore call for a gap') && body.includes('/market-map/#company-persona-ai') &&
+        company.sources.some(source => source.url === url) && company.deployments.some(text => text.includes('develop and test a shipyard welding robot'))) };
+  } finally {
+    interview.window.close();
+    issuer.window.close();
+  }
+}
 
 export async function checkShiftPayUnits(body, read) {
   const programs = CITATIONS.find(entry => entry.id === 'shift-home-workplace-terms-2026').url;
