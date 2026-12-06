@@ -82,7 +82,7 @@ Also: pretrained VLAs resist forgetting between robot tasks <Cite id="vla-contin
 
 1. The action expert trains with flow matching <Cite id="lipman-flow-matching-2022" /> to predict continuous action chunks.
 2. The backbone is trained with vision-language data and FAST discrete <Term id="action-tokenization">action tokens</Term>. Similar to JPEG for images, FAST represents the motion of each joint as tokens that can be decoded into smooth waves <Cite id="pi0-fast-2025" />.
-3. The stop-gradient blocks the expert’s training signal at the backbone. [Toggle the block in the diagram](#expert-gradient-switch) to see which layers the gradient reaches.
+3. The stop-gradient blocks the expert’s training signal at the backbone. [Toggle the block in the diagram](#expert-gradient-switch) at full depth. The dial counts the illustrated backbone layers reached by the expert’s gradient, from 0 of 8 with the block on to 8 of 8 with it off.
 
 The compute cost of producing both outputs is about 20% higher <Cite id="knowledge-insulation-paper-2025" />.
 
