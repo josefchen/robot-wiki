@@ -847,7 +847,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     id: 'committed-horizon',
     term: 'committed horizon',
     definition:
-      'The committed horizon is the number of predicted actions a robot executes before replanning. Diffusion Policy executed 8 of 16 actions in simulated Push-T and 6 of 16 on the physical robot. π0.7 predicts 50 and executes 15 to 25.',
+      'The committed horizon is the number of predicted actions a robot executes before replanning. Diffusion Policy executed 8 of 16 actions in simulated Push-T and 6 of 16 on the physical robot. π0.7 predicts 50 and executes 15 or 25.',
     citations: ['diffusion-policy-2023', 'pi07-2026', 'real-time-chunking-2025'],
   },
   {
