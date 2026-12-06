@@ -7,6 +7,7 @@ order: 11
 status: published
 lastReviewed: "2026-12-06"
 citations:
+  - spaceai-soft-grasps-2026
   - pantheon-argus-2026
   - dexscale-liu-2025
   - dexscale-mady-2026
@@ -213,6 +214,14 @@ Ai2 released Molmo 3 for visual tasks such as estimating the distance to a point
 The Open-H-Embodiment study evaluated a GR00T-H model built on GR00T N1.6 <Cite id="open-h-embodiment-2026" />. Its weights carry NVIDIA’s OneWay Noncommercial License. NVIDIA later released a GR00T-H model built on N1.7 under the NVIDIA Open Model License. Both cards describe research uses. The paper’s suturing scores belong to the earlier model. [N1.6-based weights](https://huggingface.co/nvidia/GR00T-H/tree/2143f1529a57a24ba631fcbf847944887e859488) · [N1.7-based weights](https://huggingface.co/nvidia/GR00T-H-N1.7/tree/04938f866d67568a28a7ea429216b325768ba834) · [Suturing experiments](/adjacent/surgical/#who-chose-the-next-surgical-action)
 
 The project publishes training code under Apache-2.0. The Open-H dataset card lists CC BY 4.0 for the collection of recordings. Check the terms for the artifact you plan to reuse. [Code and model licences](https://github.com/NVIDIA-Medtech/GR00T-H/tree/d8369db7c85ae0ae9f2cbd08b5ec2ca52d69af55) · [Dataset card](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-Open-H-Embodiment/blob/e29dda7cabf2a2626634c7822db27695553ae523/README.md)
+
+### How high did SpaceAI’s simulated gripper lift the sponge?
+
+SpaceAI’s OpenPhysGraspGen reads contact forces from a simulator. Version 1.0.0 of the code is Apache-2.0. The accompanying data uses CC BY-NC 4.0. It contains **2,749,581 frames from 6,733 successful simulated grasps** <Cite id="spaceai-soft-grasps-2026" />. [Code and licence](https://github.com/Official-Space-AI/OpenPhysGraspGen/tree/d25bf8c43a53fbc60e45b54fd1cf9178a62f4147) · [Dataset and terms](https://huggingface.co/datasets/Official-Space-AI/physgraspgen-dataset/blob/a2a510286b0ff9ebb6e41c0a2abea9660f031d81/README.md)
+
+In one sponge run, the front and wrist cameras each show 375 frames. The simulator logged 751 steps. The sponge’s centre rose **10.2 cm** above its starting height. For two seconds its centre stayed at least 5 cm above rest and its bottom at least 5 mm above rest. It missed the 12 cm lift test. [Front camera](https://huggingface.co/datasets/Official-Space-AI/physgraspgen-dataset/blob/a2a510286b0ff9ebb6e41c0a2abea9660f031d81/videos/front/sponge/sponge-s26266211-d3-e000.mp4) · [Wrist camera](https://huggingface.co/datasets/Official-Space-AI/physgraspgen-dataset/blob/a2a510286b0ff9ebb6e41c0a2abea9660f031d81/videos/wrist/sponge/sponge-s26266211-d3-e000.mp4) · [Inspect its trajectory](https://huggingface.co/datasets/Official-Space-AI/physgraspgen-dataset/blob/a2a510286b0ff9ebb6e41c0a2abea9660f031d81/trajectories/sponge/sponge-s26266211-d3-e000.parquet)
+
+Across the selected runs, 2,593 reached 12 cm and 2,561 held that height for four seconds. To estimate how often a physical gripper can lift a fresh sponge, count every attempt on the hardware, including drops. [How the two lift tests work](https://github.com/Official-Space-AI/OpenPhysGraspGen/blob/v1.0.0/docs/benchmark/pg-t1.md#criterion-b-12-cm-for-4-s)
 
 ### What can you run from the LightNav release?
 

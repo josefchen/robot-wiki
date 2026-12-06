@@ -36,9 +36,10 @@ export function reviewDatedReadings(articles, developments) {
   return { checked, older };
 }
 
-// Track immutable project references throughout the edition and the project
-// roots in the open-source guide. Website, organisation and Hub blog links
-// are different resources and have no repository revision to compare.
+// A branch history can move independently of the repository's default branch.
+// GitHub repository names are case insensitive, but branch names are not.
+const projectKey = (url, branch) => url.toLowerCase() + (branch ? '#' + branch : '');
+
 export function collectProjects(projects, text, route) {
   for (const match of text.matchAll(/https:\/\/(?:github\.com|huggingface\.co)\/[^\s<>)"'`]+/g)) {
     const url = new URL(match[0]);
@@ -50,11 +51,21 @@ export function collectProjects(projects, text, route) {
     const [owner, repo, action, sha] = parts;
     if (![owner, repo].every(s => s && /^[\w.-]+$/.test(s))) continue;
     const pin = ['blob', 'tree', 'raw', 'resolve', 'commit'].includes(action) && revision.test(sha ?? '') ? sha : null;
-    if (!pin && route !== '/data-hardware/open-source-robotics/') continue;
+    // The short /commits/name form can refer to a tag or a file history.
+    let branch;
+    if (!hub && action === 'commits' && sha === 'refs' && parts[4] === 'heads' && parts.length > 5) {
+      try {
+        branch = decodeURIComponent(parts.slice(5).join('/'));
+      } catch {
+        continue;
+      }
+    }
+    if (!branch && !pin && route !== '/data-hardware/open-source-robotics/') continue;
     const name = owner + '/' + repo;
     const root = url.origin + '/' + (hub && kind !== 'models' ? kind + '/' : '') + name;
-    const key = hub ? root : root.toLowerCase();
+    const key = hub ? root : projectKey(root, branch);
     const project = projects.get(key) ?? { url: root, hubApi: hub ? url.origin + '/api/' + kind + '/' + name : null, pins: new Set(), routes: new Set() };
+    if (branch) project.branch = branch;
     project.routes.add(route);
     if (pin) project.pins.add(pin);
     projects.set(key, project);
@@ -63,14 +74,16 @@ export function collectProjects(projects, text, route) {
 
 // An empty project page is meaningful when an author promises a code release.
 // A repository with tags or branches but a broken HEAD needs a separate check.
-export async function gitProjectHead(url) {
+export async function gitProjectHead(url, branch) {
   const options = { timeout: 20000, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } };
-  const head = (await exec('git', ['ls-remote', url, 'HEAD'], options)).stdout.trim();
+  const ref = branch ? 'refs/heads/' + branch : 'HEAD';
+  const head = (await exec('git', ['ls-remote', url, ref], options)).stdout.trim();
   if (head) {
-    const sha = head.split(/\s+/)[0];
-    if (revision.test(sha)) return sha;
-    throw new Error('Invalid HEAD revision in the response.');
+    const [sha, advertised] = head.split(/\s+/);
+    if (revision.test(sha) && advertised === ref) return sha;
+    throw new Error('Invalid revision in the response for ' + ref);
   }
+  if (branch) throw new Error('The repository no longer advertises ' + ref);
   if ((await exec('git', ['ls-remote', url], options)).stdout.trim()) {
     throw new Error('The repository advertises refs but no HEAD.');
   }
@@ -78,17 +91,17 @@ export async function gitProjectHead(url) {
 }
 
 async function projectUpdates(projects, previous, checkedAt) {
-  const known = new Map((previous ?? []).map(p => [p.url.toLowerCase(), p]));
+  const known = new Map((previous ?? []).map(p => [projectKey(p.url, p.branch), p]));
   const entries = [...projects.values()].sort((a, b) => a.url.localeCompare(b.url));
   const results = [];
   for (let index = 0; index < entries.length; index += 4) {
     results.push(...await Promise.all(entries.slice(index, index + 4).map(async project => {
-      const { url, hubApi, pins, routes } = project;
-      const prior = known.get(url.toLowerCase())?.lastVerified ?? null;
-      const base = { url, citedRevisions: [...pins].sort(), routes: [...routes].sort(), prior };
+      const { url, branch, hubApi, pins, routes } = project;
+      const prior = known.get(projectKey(url, branch))?.lastVerified ?? null;
+      const base = { url, ...(branch ? { branch } : {}), citedRevisions: [...pins].sort(), routes: [...routes].sort(), prior };
       try {
         const sha = hubApi ? (await (await get(hubApi)).json()).sha :
-          await gitProjectHead(url + '.git');
+          await gitProjectHead(url + '.git', branch);
         if (hubApi && !revision.test(sha ?? '')) throw new Error('No default-branch revision in the response.');
         const status = prior && prior.sha !== sha ? 'revision changed' :
           sha === null ? 'no published refs' : prior ? 'unchanged' : 'baseline';

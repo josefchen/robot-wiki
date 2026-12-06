@@ -48,6 +48,7 @@ test.describe('structured search on the static export', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     const entries = [
       ['ORCA hand', '/data-hardware/open-source-robotics/', 'article', 'What can you build from ORCA’s files?'],
+      ['OpenPhysGraspGen', '/data-hardware/open-source-robotics/#how-high-did-spaceais-simulated-gripper-lift-the-sponge', 'article', '10.2 cm'],
       ['RoboJev', '/data-hardware/robojev-success-detection/', 'article', 'The central peg is bare'],
       ['Skild S1', '/manipulation/comparison-matrix/#method-skild', '[data-method-card="skild"]', 'one demonstration video'],
     ] as const;

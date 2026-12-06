@@ -594,7 +594,8 @@ if (values['out-dir']) {
     }
     console.log('Project repositories:', repositories.length);
     for (const p of repositories.filter(p => ['unverified', 'revision changed'].includes(p.status))) {
-      console.log(p.url, p.status, p.lastVerified?.sha ?? p.detail);
+      const history = p.branch ? p.url + '/commits/refs/heads/' + p.branch.split('/').map(encodeURIComponent).join('/') : p.url;
+      console.log(history, p.status, p.lastVerified?.sha ?? p.detail);
     }
   }
   for (const entry of report.linkedReviewDates.older) {

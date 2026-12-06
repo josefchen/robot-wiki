@@ -16,6 +16,25 @@ function fakeResult(data: PagefindResultData): PagefindResult {
 }
 
 describe('toSearchHits', () => {
+  it('opens a single matching article section and retains page-level results for broader queries', async () => {
+    const url = '/data-hardware/open-source-robotics/';
+    const title = 'Open-Source Robotics Projects';
+    const section = { url: url + '#sponge', title: 'How high was the sponge lifted?',
+      anchor: { element: 'h3', id: 'sponge', location: 3 },
+      excerpt: '<mark>OpenPhysGraspGen</mark> records contact forces.', plain_excerpt: 'OpenPhysGraspGen records contact forces.' };
+    const page = { url, meta: { title }, content: title + ' OpenPhysGraspGen records contact forces.',
+      anchors: [{ element: 'div', id: 'article-start', text: '', location: 0 }], sub_results: [section] };
+    const result = async (q: string, data: PagefindResultData = page) =>
+      (await toSearchHits({ results: [fakeResult(data)] }, q))[0];
+    expect(await result('OpenPhysGraspGen')).toEqual({ url: section.url, title, excerpt: section.excerpt });
+    expect((await result('contact forces')).url).toBe(section.url);
+    expect((await result('Open-Source Robotics')).url).toBe(url);
+    expect((await result('OpenPhys')).url).toBe(url);
+    expect((await result('OpenPhysGraspGen', { ...page, sub_results: [section, { ...section, url: url + '#other' }] })).url).toBe(url);
+    expect((await result('OpenPhysGraspGen', { ...page, anchors: [] })).url).toBe(url);
+    expect((await result('OpenPhysGraspGen', { ...page, sub_results: [{ ...section, url: '/other/#sponge' }] })).url).toBe(url);
+  });
+
   it('opens a CAD guide only for the named model and file information in the matching passage', async () => {
     const url = '/robots-in-3d/';
     const guide = { title: 'UR3e CAD model', url: url + '#cad-ur3e',

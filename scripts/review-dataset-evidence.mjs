@@ -1,9 +1,40 @@
 import { JSDOM } from 'jsdom';
+import matter from 'gray-matter';
 import { csvParse } from 'd3';
 import { DATASETS } from '../data/datasets.ts';
 import { ROBOT_POINTS } from '../lib/data-scaling.ts';
 
 const hf = 'https://huggingface.co/api/datasets/';
+
+export async function checkSpaceGraspArchive(body, read) {
+  const root = 'https://huggingface.co/datasets/Official-Space-AI/physgraspgen-dataset/';
+  const revision = 'a2a510286b0ff9ebb6e41c0a2abea9660f031d81';
+  const url = root + 'resolve/' + revision + '/metadata.yaml';
+  const [manifestText, card] = await Promise.all([read(url), read(root + 'raw/' + revision + '/README.md')]);
+  const manifest = matter.engines.yaml.parse(manifestText);
+  const frameFiles = manifest.files.filter(file => file.kind === 'frames');
+  const episodes = new Set(frameFiles.map(file => file.episode_uid)).size;
+  const frames = frameFiles.reduce((sum, file) => sum + file.n_frames, 0);
+  const byPath = new Map(manifest.files.map(file => [file.path, file]));
+  const sample = 'sponge/sponge-s26266211-d3-e000';
+  const sampleFrames = byPath.get('data/' + sample + '.parquet')?.n_frames;
+  const sampleSteps = byPath.get('trajectories/' + sample + '.parquet')?.n_steps;
+  const viewsAgree = ['front', 'wrist'].every(camera =>
+    byPath.get('videos/' + camera + '/' + sample + '.mp4')?.n_frames === sampleFrames);
+  const rule = card.split('\n').find(line => line.startsWith('| B, 12 cm for 4 s |')) ?? '';
+  const counted = [...rule.matchAll(/([\d,]+)\/([\d,]+)/g)].map(match =>
+    match.slice(1).map(value => Number(value.replaceAll(',', ''))));
+  if (!sampleFrames || !sampleSteps || counted.length !== 3) throw new Error('The sponge files or three PG-T1 stage counts are missing.');
+  const [[lifted], [held]] = counted;
+  const print = n => n.toLocaleString('en-US');
+  return { url, unit: 'frames in selected simulated grasps, paired camera frames, and PG-T1 stages',
+    frames, episodes, sampleFrames, sampleSteps, lifted, held, viewsAgree,
+    matches: episodes === frameFiles.length && episodes === manifest.counts.n_episodes && frames === manifest.counts.n_frames &&
+      manifest.license === 'CC-BY-NC-4.0' && viewsAgree && counted.every(([, total]) => total === episodes) &&
+      card.includes('successful grasps only') && body.includes(print(frames) + ' frames from ' + print(episodes) + ' successful simulated grasps') &&
+      body.includes('front and wrist cameras each show ' + sampleFrames + ' frames') && body.includes('logged ' + sampleSteps + ' steps') &&
+      body.includes(print(lifted) + ' reached 12 cm and ' + print(held) + ' held that height for four seconds') };
+}
 
 export async function checkWakeFields(body, read) {
   const url = 'https://huggingface.co/datasets/wake-inc/egocentric-100h/blob/35923b0fc580096905f7df16ee4359b37008965c/README.md#at-a-glance';

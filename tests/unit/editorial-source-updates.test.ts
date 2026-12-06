@@ -9,7 +9,7 @@ import { checkSourceUpdates, gitProjectHead, collectProjects, currentPaperStatus
 import { checkGuidedTouch } from '../../scripts/review-execution-evidence.mjs';
 import { checkAriseEdits } from '../../scripts/review-action-evidence.mjs';
 import { checkRetestedArrangements } from '../../scripts/review-transfer-evidence.mjs';
-import { checkWakeFields } from '../../scripts/review-dataset-evidence.mjs';
+import { checkSpaceGraspArchive, checkWakeFields } from '../../scripts/review-dataset-evidence.mjs';
 import { checkMarketWriting } from '../../scripts/review-market-writing.mjs';
 import { checkKonveryCapacity } from '../../scripts/review-market-prices.mjs';
 import { rankTableOverlap } from '../../scripts/review-table-overlap.mjs';
@@ -107,11 +107,45 @@ it('distinguishes empty git repositories, published revisions and a missing defa
     expect(await gitProjectHead(dir)).toBeNull();
     git('-c', 'user.name=Editorial test', '-c', 'user.email=test@example.org', 'commit', '--quiet', '--allow-empty', '-m', 'Public release');
     expect(await gitProjectHead(dir)).toBe(git('rev-parse', 'HEAD'));
+    const releaseTip = git('rev-parse', 'HEAD');
+    git('branch', 'release/DataFarm');
+    git('-c', 'user.name=Editorial test', '-c', 'user.email=test@example.org', 'commit', '--quiet', '--allow-empty', '-m', 'Independent main change');
+    expect(await gitProjectHead(dir, 'release/DataFarm')).toBe(releaseTip);
+    expect(await gitProjectHead(dir)).not.toBe(releaseTip);
+    await expect(gitProjectHead(dir, 'release/datafarm')).rejects.toThrow('refs/heads/release/datafarm');
     git('symbolic-ref', 'HEAD', 'refs/heads/unpublished');
     await expect(gitProjectHead(dir)).rejects.toThrow('advertises refs but no HEAD');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+it('keeps explicit release branches separate from the default revision and from file histories', () => {
+  const projects = new Map();
+  const repo = 'https://github.com/example/robot';
+  collectProjects(projects, [repo + '/commit/' + 'a'.repeat(40), repo + '/commits/refs/heads/release/DataFarm/',
+    repo + '/commits/refs/heads/release/datafarm/', repo + '/commits/main/README.md'].join('\n'), news);
+  expect([...projects.values()].map(p => p.branch ?? 'default')).toEqual(['default', 'release/DataFarm', 'release/datafarm']);
+});
+
+it('counts two views of each simulated grasp as one sequence of frames', async () => {
+  const sample = 'sponge/sponge-s26266211-d3-e000';
+  const files = [
+    { path: 'data/' + sample + '.parquet', kind: 'frames', episode_uid: 'sponge', n_frames: 3 },
+    { path: 'trajectories/' + sample + '.parquet', kind: 'trajectory', episode_uid: 'sponge', n_steps: 6 },
+    ...['front', 'wrist'].map(camera => ({ path: 'videos/' + camera + '/' + sample + '.mp4',
+      kind: 'video', episode_uid: 'sponge', n_frames: 3 })),
+  ];
+  const card = 'successful grasps only\n| B, 12 cm for 4 s | 1/1 | 0/1 | 0/1 | 0.33 |';
+  const read = async (url: string) => url.endsWith('.yaml') ? JSON.stringify({
+    license: 'CC-BY-NC-4.0', counts: { n_episodes: 1, n_frames: 3 }, files,
+  }) : card;
+  const prose = '3 frames from 1 successful simulated grasps. The front and wrist cameras each show 3 frames. ' +
+    'The simulator logged 6 steps. 1 reached 12 cm and 0 held that height for four seconds.';
+  expect((await checkSpaceGraspArchive(prose, read)).matches).toBe(true);
+  expect((await checkSpaceGraspArchive(prose.replace('3 frames from', '6 frames from'), read)).matches).toBe(false);
+  files[3].n_frames = 2;
+  expect((await checkSpaceGraspArchive(prose, read)).matches).toBe(false);
 });
 
 it('finds a new publisher article after a failed check even when its title never mentions data', async () => {

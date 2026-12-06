@@ -35,7 +35,7 @@ export type {
   TrajectoryUnit,
 } from './schemas/now.ts';
 
-export const NOW_AS_OF = '2026-12-05';
+export const NOW_AS_OF = '2026-12-06';
 
 /** The first day the developments list covers. */
 export const DEVELOPMENTS_FROM = '2026-10-22';
@@ -617,6 +617,16 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 ];
 
 export const DEVELOPMENTS: readonly Development[] = [
+  {
+    id: 'datafarm-cereal-recording', date: '2026-12-06', area: 'models',
+    what: 'PyRUA-DataFarm used one recording of a robot scooping cereal to generate five new episodes.',
+    means: 'The middle panel shows the physical robot. The panels on either side show the new simulated movement',
+    doesNotMean: 'The team reviewed the generated footage. Measuring a trained policy would take fresh attempts on the robot',
+    sourceUrl: 'https://github.com/DAGroup-PKU/PyRUA-Lean/blob/bf52b633065d6b083aa6b339b175c5dc59313e00/README.md#demo-on-another-robot-realbot-01',
+    sourceTitle: 'PyRUA-DataFarm cereal demonstration on RealBot-01 (6 December 2026)',
+    sourceType: 'primary', wording: 'All five rendered episodes of this batch passed independent blind review.',
+    reading: { href: '/rl-sim2real/sim2real-transfer/#which-cereal-scoop-did-the-robot-perform', label: 'Identify the physical recording' },
+  },
   {
     id: 'isaac-lab-stacked-cube-forces',
     date: '2026-12-05', area: 'models',

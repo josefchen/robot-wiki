@@ -3,12 +3,34 @@ import { CITATIONS } from '../data/citations.ts';
 import { GELLO_UR5_PARTS_URL, TELEOP_RIGS } from '../data/teleop-rigs.ts';
 import { DEVELOPMENTS } from '../data/now.ts';
 import { DATA_ORDERS, MINIMUM_RECORDED_HOURS, orderTotal } from '../lib/data-price-ladder.ts';
+import { paperRows } from './review-action-evidence.mjs';
 
 const categories = [
   ['Robot teleoperation', 'Robot Teleoperation'], ['Hands and touch', 'Hands & Tactile'],
   ['Motion capture', 'Motion Capture'], ['Handheld gripper', 'Handheld Gripper'], ['Egocentric video', 'Egocentric Video'],
 ];
 const dollars = text => Number(text.replaceAll(',', ''));
+
+export async function checkDataFarmCosts(body, read) {
+  const url = 'https://arxiv.org/html/2611.05320v1#S6.T4';
+  const rows = await paperRows(read, url);
+  const meanIndex = rows.findIndex(row => row[0] === 'Mean');
+  const tasks = rows.slice(2, meanIndex);
+  if (rows[0]?.at(-1) !== 'Per hour of data' || rows[1]?.at(-1) !== '1 h/task' || tasks.length !== 5 ||
+      tasks.some(row => !row.slice(-2).every(value => /^\d+$/.test(value)))) {
+    throw new Error('Check the per-hour cost columns and five task rows in DataFarm table 4.');
+  }
+  const mean = column => Math.round(tasks.reduce((sum, row) => sum + Number(row.at(column)), 0) / tasks.length);
+  const first = mean(-1);
+  const further = mean(-2);
+  const drawer = tasks.find(row => row[0] === 'Pull drawer')?.at(-1);
+  const towel = tasks.find(row => row[0] === 'Fold towel')?.at(-1);
+  const prose = body.replaceAll('\\$', '$');
+  return { url, unit: 'calculated USD per synchronized hour for a new task and for further episodes', first, further, drawer, towel,
+    matches: Number(rows[meanIndex].at(-1)) === first && Number(rows[meanIndex].at(-2)) === further &&
+      prose.includes('$' + first + ' for the first generated hour of a task, $' + further + ' per further hour on average') &&
+      prose.includes('For the drawer the authors calculate $' + drawer + ' for that hour. Folding the towel costs $' + towel) };
+}
 
 export async function checkKonveryCapacity(body, read) {
   const url = CITATIONS.find(entry => entry.id === 'konvery-shift-recordings-2026').url;

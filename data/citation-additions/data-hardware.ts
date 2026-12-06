@@ -7,6 +7,16 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'spaceai-soft-grasps-2026', title: 'PhysGraspGen soft-object grasps 1.0.0',
+    authors: ['SpaceAI'], year: 2026, venue: 'Hugging Face dataset card, 2 December', type: 'docs',
+    url: 'https://huggingface.co/datasets/Official-Space-AI/physgraspgen-dataset/blob/a2a510286b0ff9ebb6e41c0a2abea9660f031d81/README.md',
+  },
+  {
+    id: 'pyrua-realbot-demo-2026', title: 'PyRUA-DataFarm demonstration on RealBot-01',
+    authors: ['DAGroup-PKU'], year: 2026, venue: 'DataFarm release branch, 6 December', type: 'docs',
+    url: 'https://github.com/DAGroup-PKU/PyRUA-Lean/blob/bf52b633065d6b083aa6b339b175c5dc59313e00/README.md#demo-on-another-robot-realbot-01',
+  },
+  {
     id: 'melvin-stord-recordings-2026', title: 'Inside This Logistics Unicorn’s Plan To Transform Into An AI Powerhouse',
     authors: ['Simone Melvin'], year: 2026, venue: 'Forbes, 6 December', type: 'press',
     url: 'https://www.forbes.com/sites/simonemelvin/2026/12/06/inside-this-logistics-unicorns-plan-to-transform-into-an-ai-powerhouse/',

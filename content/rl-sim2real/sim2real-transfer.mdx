@@ -7,6 +7,8 @@ order: 4
 status: published
 lastReviewed: "2026-12-06"
 citations:
+  - pyrua-datafarm-2026
+  - pyrua-realbot-demo-2026
   - dextrah-rgb-2024
   - embodichain-carton-2026
   - splatslopes-2026
@@ -170,6 +172,12 @@ Assembly accounts for eight of the sixteen additional successes after real demon
 EmbodiChain’s carton example starts with one DROID recording of a robot moving a carton. Three cameras filmed that episode. DexForce split the motion into picking up the carton, moving it while held and putting it down. The package also contains a separately designed synthetic reference. Its attribution file identifies the DROID recording and its measured derivatives as CC BY 4.0, and the independent synthetic motion as Apache-2.0 <Cite id="embodichain-carton-2026" />.
 
 To test variations, the team replayed motions in 13 simulated layouts using six variations of the trajectory in each. With the measured motion as input, 72 of 78 simulated candidates passed the team's checks. The archive does not give a physical success rate for those variations. [Motion archive and reported counts](https://huggingface.co/datasets/DexForceAI/embodichain_data/blob/1dc67f7017587ac2a97dd7330ca1068d7fc4f966/demo/real2sim_carton/README.md) · [Layouts, variations and acceptance checks](https://github.com/DexForce/EmbodiChain/tree/510941bb06b737445c572d8c66c43e03acd6da64/examples/expansion/trajectory/real2sim_carton)
+
+### Which cereal scoop did the robot perform?
+
+In the 6 December PyRUA-DataFarm clip, follow the cereal scoop in the **middle panel**. This is the physical calibration recording of a RealBot-01, stretched to match the other panels. The left shows a new motion in simulation. The right renders that motion to resemble the kitchen recording. Reviewers approved five generated episodes. The team reports no policy training on this batch <Cite id="pyrua-realbot-demo-2026" />. [Watch all three views](https://github.com/DAGroup-PKU/PyRUA-Lean/blob/bf52b633065d6b083aa6b339b175c5dc59313e00/README.md#demo-on-another-robot-realbot-01) · [DataFarm release history](https://github.com/DAGroup-PKU/PyRUA-Lean/commits/refs/heads/DataFarm/)
+
+The paper tested trained policies on five other tasks. With a new tablecloth and coloured light, policies trained on rendered episodes completed 87 of 100 physical attempts. Policies trained on the same simulated movements with randomized textures and lighting completed 21 of 100. Each task had 20 attempts per condition <Cite id="pyrua-datafarm-2026" />. [Hardware results, figure 4](https://arxiv.org/html/2611.05320v1#S6.F4) · [What a generated hour cost](/data-hardware/data-market/#collection-costs-by-method)
 
 ### What did other reconstructions measure?
 

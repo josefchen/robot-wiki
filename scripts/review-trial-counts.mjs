@@ -12,8 +12,8 @@ import { checkCartonArchive, checkDexScale, checkGeminiTasks } from './review-ta
 import { checkGripWorld, checkPlannerWait, checkRobotZeroSelection } from './review-world-models.mjs';
 import { checkBowlCollection, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkMoonlakeSorts, checkRetestedArrangements, checkTactileTrials, checkTouchTwin, checkWorldLabsCheckpoints } from './review-transfer-evidence.mjs';
 import { checkConsecutiveChunks, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution, checkSeeingTouch, checkTianjiGrasp } from './review-execution-evidence.mjs';
-import { checkBuildVideoQuote, checkEgoHomePlate, checkGelloParts, checkIndexPayout, checkKonveryCapacity, checkMarketPrices, checkPaidDelivery, checkPerceptronTimeline, checkQuoteTerms, checkReviewScores, checkScoredAttempts } from './review-market-prices.mjs';
-import { checkAgiBotAttempts, checkBridgeCollection, checkBridgeStartingPositions, checkCameraFault, checkEpicNarration, checkHeirSessions, checkNestedSample, checkRoboMindCounts, checkRosettaPresses, checkTriRecordingHours, checkWakeFields } from './review-dataset-evidence.mjs';
+import { checkBuildVideoQuote, checkDataFarmCosts, checkEgoHomePlate, checkGelloParts, checkIndexPayout, checkKonveryCapacity, checkMarketPrices, checkPaidDelivery, checkPerceptronTimeline, checkQuoteTerms, checkReviewScores, checkScoredAttempts } from './review-market-prices.mjs';
+import { checkAgiBotAttempts, checkBridgeCollection, checkBridgeStartingPositions, checkCameraFault, checkEpicNarration, checkHeirSessions, checkNestedSample, checkRoboMindCounts, checkRosettaPresses, checkSpaceGraspArchive, checkTriRecordingHours, checkWakeFields } from './review-dataset-evidence.mjs';
 import { checkSurgicalDecisions, checkSutureTrials } from './review-surgical-decisions.mjs';
 import { checkArmOrders, checkArmParts, checkCaptureViews, checkDoneSignals } from './review-capture-evidence.mjs';
 
@@ -332,6 +332,8 @@ export async function checkTrialCounts() {
     ['content/data-hardware/teleop-rigs.mdx', body => checkGelloParts(body, readPublic)],
     ['content/data-hardware/data-bottleneck.mdx', body => checkTriRecordingHours(body, readPublic)],
     ['content/data-hardware/open-source-robotics.mdx', body => checkCameraFault(body, readPublic)],
+    ['content/data-hardware/open-source-robotics.mdx', body => checkSpaceGraspArchive(body, readPublic)],
+    ['content/data-hardware/data-market.mdx', body => checkDataFarmCosts(body, readPublic)],
     ['content/frontier/zero-shot-and-one-shot.mdx', body => checkFastRuaTrials(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkIndexPayout(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkReviewScores(body, readPublic)],
