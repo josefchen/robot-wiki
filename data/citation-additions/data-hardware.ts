@@ -7,6 +7,16 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'melvin-stord-recordings-2026', title: 'Inside This Logistics Unicorn’s Plan To Transform Into An AI Powerhouse',
+    authors: ['Simone Melvin'], year: 2026, venue: 'Forbes, 6 December', type: 'press',
+    url: 'https://www.forbes.com/sites/simonemelvin/2026/12/06/inside-this-logistics-unicorns-plan-to-transform-into-an-ai-powerhouse/',
+  },
+  {
+    id: 'lobo-stord-lab-2026', title: 'Stord Labs: Building Physical Intelligence for Commerce',
+    authors: ['Chris Lobo'], year: 2026, venue: 'Stord, 26 May', type: 'blog',
+    url: 'https://www.stord.com/blog/stord-labs-building-physical-intelligence-for-commerce',
+  },
+  {
     id: 'wake-egocentric-100h-2026', title: 'Wake Egocentric 100h',
     authors: ['Wake'], year: 2026, venue: 'Hugging Face dataset card, 3 December',
     url: 'https://huggingface.co/datasets/wake-inc/egocentric-100h/blob/35923b0fc580096905f7df16ee4359b37008965c/README.md', type: 'docs',
