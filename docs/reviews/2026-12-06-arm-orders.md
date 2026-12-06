@@ -14,6 +14,8 @@ Humyn Labs’ co-founder described paying collectors daily or weekly while labs 
 
 The market guide places completed deliveries beside conditional orders and replaces its duplicate ten-row dataset table with examples of commercial-use terms, inherited licenses and download gates. The dataset comparison holds the sizes. The weekly publisher check now includes Mecka’s research posts alongside Slow Ventures and five other indexes.
 
+The corpus review also surfaced two transfer claims. RoboTwin’s 367% relative improvement came from 9% to 42% average success across four physical tasks in clutter with unfamiliar backgrounds. SimToolReal’s 120 physical trials covered 24 tasks. At run time the hand received the tool path from a human video. The two articles now give the conditions for their results. [RoboTwin Table 4](https://arxiv.org/html/2506.18088#S4.T4) · [SimToolReal’s test inputs](https://simtoolreal.github.io/)
+
 ## Following the hardware prices
 
 - The SO-101 US parts lists total $121.94 for one follower and $229.88 for both arms. Koch v1.1’s leader costs $199 in parts and its follower costs $278. [SO-101 parts at the checked revision](https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/README.md#sourcing-parts) · [Koch parts at the checked revision](https://github.com/jess-moss/koch-v1-1/blob/1a553e1fa7d5404b51bbd83b99b0f7eba54888e0/README.md)

@@ -5,7 +5,7 @@ domain: world-models
 slug: generative-sim
 order: 5
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-06"
 citations:
   - support2sim-2026
   - robogen-2024
@@ -76,12 +76,12 @@ The engine uses the friction assigned to a mug. If that value is too low, the mu
 <span id="robogen-propose-generate-learn" />
 ## RoboGen automates task proposal, but humans still inspect the results
 
-RoboGen leverages GPT-4 to propose a task given a robot and a sampled object, generate a scene description, decompose the task into sub-tasks, and devise reward functions. Human-written prompts are still required in RoboGen, and humans are needed to evaluate the generated tasks <Cite id="robogen-2024" />.
+RoboGen gives GPT-4 a robot and an object. The model proposes a task, describes the scene, breaks the task into steps and writes a reward function. People write the prompts and check the generated tasks <Cite id="robogen-2024" />.
 
 | System | Method | Result |
 | --- | --- | --- |
 | GenSim | GPT-4 grows a benchmark tenfold, to 100+ tasks | Beat baselines by 25% on unseen real long-horizon tasks <Cite id="gensim-2023" /> |
-| RoboTwin 2.0 | Repairs task code with the simulator in the loop | 367% better than 10 real demonstrations alone <Cite id="robotwin-2-2025" /> |
+| RoboTwin 2.0 | Tests and repairs task code in simulation | With ten real demonstrations, the robot averaged 9% success on four tasks in clutter with unfamiliar backgrounds. Adding 1,000 simulated demonstrations raised success to 42% <Cite id="robotwin-2-2025" /> |
 | Code2Worlds-2 (Oct 2026) | A critic checks penetration, stability, forces and joint limits | Scenes exported to MuJoCo <Cite id="code2worlds-2-2026" /> |
 
 <span id="holodeck-language-guided-environment-generation" />

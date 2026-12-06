@@ -250,7 +250,7 @@
     },
     "rl-sim2real/why-rl-locomotion": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T04:52:13Z"
+      "modified": "2026-12-06T01:50:41Z"
     },
     "world-models/evaluation": {
       "published": "2026-09-24T19:27:51Z",
@@ -258,7 +258,7 @@
     },
     "world-models/generative-sim": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T16:18:27Z"
+      "modified": "2026-12-06T01:50:41Z"
     },
     "world-models/generative-video": {
       "published": "2026-08-08T21:15:16Z",
@@ -287,7 +287,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-05T23:57:26Z"
+      "modified": "2026-12-06T01:50:41Z"
     },
     "/a-z/": {
       "modified": "2026-12-05T23:50:23Z"
