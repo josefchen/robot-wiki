@@ -137,8 +137,8 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'CompoundingError',
     file: 'components/interactive/compounding-error.tsx',
     route: '/manipulation/bc-foundations/',
-    quantityNames: ['deviation', 'steps'],
-    text: 'The prediction-step reference panel starts at 240 steps. Its deterministic recurrence with toy error 5.0% gives 1505 units of summed deviation. Dashed curves show illustrative reference curves, epsilon T(T+1)/2 = 1446 and epsilon T = 12.0, not bounds on this trace. This is not a task-cost theorem or a source benchmark.',
+    quantityNames: ['moves', 'summed deviation'],
+    text: 'Follow the solid curve from 120 moves (370 toy units of summed deviation) to 240 moves (1505). Periodic pullback is off. The dashed curves show quadratic and linear reference values at move 240, 1446 and 12.0 respectively.',
   },
   {
     component: 'ExecutionModes',
@@ -509,8 +509,8 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'CompoundingErrorRollout',
     file: 'components/interactive/compounding-error.tsx',
     route: '/manipulation/bc-foundations/',
-    quantityNames: ['rollout', 'deviation'],
-    text: 'The doubled-horizon figure keeps per-timestep prediction at 5.0 percent error across 240 steps with DAgger off, so the rollout accumulated deviation is 1505 units under the selected toy correction setting.',
+    quantityNames: ['toy slip', 'last gap'],
+    text: 'The rollout uses one move per decision and a toy slip of 5.0%. Periodic pullback is off. Across 240 moves the gaps add up to 1505 toy units. The last gap is 12.7.',
   },
   {
     component: 'RecedingHorizon',

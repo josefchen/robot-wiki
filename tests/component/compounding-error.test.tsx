@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
+import { CHART_DESCRIPTIONS } from '@/lib/chart-descriptions';
 import { seriesEncodingViolations, seriesEncodings, seriesNames } from '../helpers/series-encoding';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
@@ -71,6 +72,15 @@ describe('CompoundingError', () => {
     expect(note?.textContent).toBe('Twice the moves, about four times the total drift');
     expect(screen.getByTestId('accumulated-deviation-readout')).toHaveTextContent('1,505');
     expect(screen.getByTestId('half-deviation-readout')).toHaveTextContent('370');
+    for (const [component, idSuffix] of [
+      ['CompoundingError', 'bounds-description'],
+      ['CompoundingErrorRollout', 'rollout-description'],
+    ]) {
+      const record = CHART_DESCRIPTIONS.find(entry => entry.component === component);
+      const description = container.querySelector(`p[id$="-${idSuffix}"]`);
+      expect(record).toBeDefined();
+      expect(description?.textContent).toBe(record?.text);
+    }
     // The readout says it in plain words, from the same model sums.
     expect(container.querySelector('[data-readout]')?.textContent).toBe(
       'Toy units of drift · 370 by move 120 · 1,505 by move 240',
