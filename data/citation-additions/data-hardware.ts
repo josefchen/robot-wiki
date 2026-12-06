@@ -7,6 +7,11 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'rizlytics-episode-sample-2026', title: 'Rizlytics Lab Sample: Vial Filling and Capping',
+    authors: ['Rizlytics'], year: 2026, venue: 'Hugging Face, 26 November', type: 'docs',
+    url: 'https://huggingface.co/datasets/Rizlytics/lab-vial-filling-capping-sample/blob/48f545f3a2ef8cc0243eb00d1318ba45d97bb7c9/README.md',
+  },
+  {
     id: 'bakshi-arena-judges-2026', title: 'Judging the Robot Arena: Cheap Video-Language Models versus Human A/B Votes',
     authors: ['Soovadeep Bakshi', 'Apurba Bose'], year: 2026, arxiv: '2612.02846',
     venue: 'arXiv, 1 December', type: 'paper', url: 'https://arxiv.org/abs/2612.02846',
