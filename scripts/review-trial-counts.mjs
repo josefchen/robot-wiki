@@ -17,9 +17,12 @@ import { checkAgiBotAttempts, checkRoboMindCounts } from './review-dataset-evide
 import { checkSurgicalDecisions, checkSutureTrials } from './review-surgical-decisions.mjs';
 import { checkArmOrders, checkArmParts, checkCaptureViews, checkDoneSignals } from './review-capture-evidence.mjs';
 
-async function readPublic(url) {
+export async function readPublic(url) {
   const read = async () => {
-    const response = await fetch(url, { signal: AbortSignal.timeout(45000) });
+    const response = await fetch(url, { signal: AbortSignal.timeout(45000) }).catch(cause => {
+      const reason = cause.cause?.code ?? cause.name;
+      throw new TypeError(`${cause.message} for ${url} (${reason})`, { cause });
+    });
     if (!response.ok) throw new Error('HTTP ' + response.status + ' for ' + url);
     const contentType = response.headers.get('content-type') ?? '';
     if (/^(?:text\/html|application\/xhtml\+xml)\b/i.test(contentType)) {

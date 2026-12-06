@@ -8,8 +8,8 @@ import type { Citation } from '../schemas/citation.ts';
 export const ADDITIONS: Citation[] = [
   {
     id: 'fan-egocentric-prices-2026', title: '半年从蓝海杀入红海，机器人数据生意变天了',
-    authors: ['Junchen Fan'], year: 2026, venue: '洞见新研社 via OFweek, 4 December',
-    url: 'https://robot.ofweek.com/2026-12/ART-8321205-8420-30715043.html', type: 'press',
+    authors: ['Junchen Fan'], year: 2026, venue: '洞见新研社, 4 December, republished by The Paper on 5 December',
+    url: 'https://www.thepaper.cn/newsDetail_forward_34623524', type: 'press',
   },
   {
     id: 'kinetic-data-licence-2026', title: 'Kinetic Blocks Data Licence Agreement',

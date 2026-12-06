@@ -8,7 +8,7 @@ import { checkSourceUpdates, gitProjectHead, collectProjects, currentPaperStatus
 import { checkGuidedTouch } from '../../scripts/review-execution-evidence.mjs';
 import { checkMarketWriting } from '../../scripts/review-market-writing.mjs';
 import { rankTableOverlap } from '../../scripts/review-table-overlap.mjs';
-import { runEvidenceChecks } from '../../scripts/review-trial-counts.mjs';
+import { readPublic, runEvidenceChecks } from '../../scripts/review-trial-counts.mjs';
 
 const id = '2611.12345';
 const news = '/now/#what-changed';
@@ -22,6 +22,15 @@ const atomEntry = (paper: string, summary: string) => '<entry><id>http://arxiv.o
 const atomFeed = (entries: string) => '<feed xmlns="http://www.w3.org/2005/Atom">' + entries + '</feed>';
 
 afterEach(() => vi.unstubAllGlobals());
+
+it('records the source URL and DNS error after a retry fails', async () => {
+  const url = 'https://publisher.example/data-prices';
+  const failure = new TypeError('fetch failed', { cause: { code: 'EAI_AGAIN' } });
+  const fetcher = vi.fn().mockRejectedValue(failure);
+  vi.stubGlobal('fetch', fetcher);
+  await expect(readPublic(url)).rejects.toThrow('fetch failed for ' + url + ' (EAI_AGAIN)');
+  expect(fetcher).toHaveBeenCalledTimes(2);
+});
 
 it('distinguishes empty git repositories, published revisions and a missing default branch', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'robot-wiki-source-'));
