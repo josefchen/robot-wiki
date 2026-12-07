@@ -28,7 +28,13 @@ function followPassages(ids) {
     const cell = mark.closest('td');
     const table = cell?.closest('[data-passage-columns] table');
     const header = table?.tHead?.rows[0]?.cells[cell.cellIndex];
-    if (table && !header?.getClientRects().length) findings.push({ id, problem: 'The cited field has no visible column heading' });
+    if (table) {
+      const heading = header?.getBoundingClientRect();
+      const siteHeader = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
+      if (!heading?.height || heading.top < siteHeader - 1 || heading.bottom > innerHeight || box.bottom <= heading.bottom) {
+        findings.push({ id, problem: 'The column heading or its cited value was obscured' });
+      }
+    }
   }
   return findings;
 }

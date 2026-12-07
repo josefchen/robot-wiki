@@ -20,20 +20,30 @@
   .comparison-results [data-table-column='license'] {
     min-width: 8rem;
   }
-
-  /* A wide table can extend above the viewport when a source links into
-     a later row. Put the field name with that one linked value. */
-  [data-passage-columns] td[data-field-label]:has(.cite-mark a:target)::before {
-    content: attr(data-field-label);
-    display: block;
-    font-size: 0.875rem;
-    font-weight: 600;
-  }
 }
 
 /* Keep the same rows, source links and sort order when the reader changes
    fields. Native selection works before hydration and with scripting off. */
 @media screen {
+  /* The source may be several rows down. Keep the real column headings
+     with the linked row, including when the full table fits. */
+  @container field-comparison (min-width: 49rem) {
+    [data-passage-columns]:has(.cite-mark a:target) {
+      & > [role='region'] {
+        overflow: visible;
+      }
+      & thead {
+        position: sticky;
+        top: var(--topbar-height);
+        z-index: 1;
+        background: var(--paper);
+      }
+      & .cite-mark a:target {
+        scroll-margin-block-start: 5rem;
+      }
+    }
+  }
+
   @supports selector(:has(option:checked)) {
     @container field-comparison (width < 49rem) {
       .comparison-field {

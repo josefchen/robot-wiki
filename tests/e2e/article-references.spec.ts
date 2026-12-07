@@ -40,6 +40,23 @@ test('a deep source keeps References visible in a long desktop outline', async (
   )).toBe(true);
 });
 
+test('the full desktop table keeps its headings above a linked measurement', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 844 });
+  await page.goto('/data-hardware/research-arms-compared/#ref-koch-v1-1-repo-2026');
+  await page.getByRole('link', { name: 'First citation in the text' }).press('Enter');
+  const mark = page.locator('#cite-koch-v1-1-repo-2026');
+  await expect(mark).toBeFocused();
+  const table = page.getByRole('table').filter({ has: mark });
+  const field = table.getByRole('columnheader', { name: 'Degrees of freedom' });
+  await expect(field).toBeInViewport({ ratio: 0.99 });
+  await expect.poll(() => field.evaluate(node => {
+    const heading = node.getBoundingClientRect();
+    const topbar = document.querySelector('header')!.getBoundingClientRect();
+    const citation = document.querySelector(':target')!.getBoundingClientRect();
+    return heading.top >= topbar.bottom - 1 && heading.bottom <= citation.top;
+  })).toBe(true);
+});
+
 for (const scripting of [true, false]) {
   test(`a source opens Koch’s cited specification in a phone table with scripting ${scripting}`, async ({ browser, baseURL }) => {
     const context = await browser.newContext({ baseURL, javaScriptEnabled: scripting, viewport: { width: 390, height: 844 } });
