@@ -45,7 +45,7 @@ export function ColumnComparison({ label, columns, initial, className, children 
           defaultField={initial ?? headers[0]}
           fields={[...fields, { key: 'all', header: 'All columns' }]}
         />
-        <a href={`#${picker}`} className="comparison-resume ink-link text-sm" data-pagefind-ignore
+        <a href={`#${picker}`} className="comparison-resume hidden ink-link text-sm" data-pagefind-ignore
           data-brand-control-id="control:link-focus">Choose another column</a>
         {children}
       </div>
