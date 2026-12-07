@@ -46,6 +46,8 @@ export function AnonymousAnalytics() {
         track('Knowledge insulation drawer test opened');
       } else if (article === '/classical/grasp-planning' && href === 'https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=509') {
         track('Spatial force closure figure opened');
+      } else if (article === '/classical/grasp-planning' && href === 'https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/#video-transcript') {
+        track('Grasp lecture opened');
       }
     }
     document.addEventListener('click', onClick);
