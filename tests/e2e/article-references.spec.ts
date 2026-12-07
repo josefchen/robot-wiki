@@ -34,8 +34,34 @@ test('a deep source keeps References visible in a long desktop outline', async (
   const current = nav.getByRole('link', { name: 'References' });
   await expect(current).toHaveAttribute('aria-current', 'location');
   await expect(current).toBeInViewport({ ratio: 0.99 });
-  await expect(page.getByRole('heading', { name: 'References' })).toBeInViewport();
+  const heading = page.getByRole('heading', { name: 'References' });
+  await expect.poll(() => heading.evaluate(node =>
+    node.getBoundingClientRect().top >= (document.querySelector('header')?.getBoundingClientRect().bottom ?? 0),
+  )).toBe(true);
 });
+
+for (const scripting of [true, false]) {
+  test(`a source opens Koch’s cited specification in a phone table with scripting ${scripting}`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, javaScriptEnabled: scripting, viewport: { width: 390, height: 844 } });
+    try {
+      const page = await context.newPage();
+      await page.goto('/data-hardware/research-arms-compared/#ref-koch-v1-1-repo-2026');
+      await page.getByRole('link', { name: 'First citation in the text' }).press('Enter');
+      const table = page.getByRole('table').filter({ has: page.locator('#cite-koch-v1-1-repo-2026') });
+      await expect(table.getByRole('columnheader')).toHaveText(['Arm', 'DoF']);
+      await expect(table.getByRole('row', { name: /Koch/ })).toContainText('6 motors, gripper included');
+      await expect(page.locator('#cite-koch-v1-1-repo-2026')).toBeFocused();
+      await page.getByRole('link', { name: 'Choose another column' }).press('Enter');
+      const picker = page.getByRole('combobox', { name: 'Compare arm specifications by' });
+      await expect(picker).toBeFocused();
+      await expect(picker).toHaveValue('Payload');
+      await picker.selectOption({ label: 'Reach' });
+      await expect(table.getByRole('columnheader')).toHaveText(['Arm', 'Reach']);
+    } finally {
+      await context.close();
+    }
+  });
+}
 
 test('a reader can open the rest of a byline with scripts disabled', async ({ browser, baseURL }) => {
   const context = await browser.newContext({

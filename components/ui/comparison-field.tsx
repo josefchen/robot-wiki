@@ -1,18 +1,19 @@
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import { cx } from '@/lib/utils';
 
 type ComparisonFieldProps = {
+  id?: string;
   label: string;
   defaultField: string;
   fields: ReadonlyArray<{ key: string; header: string }>;
 };
 
 /** Native selection keeps article tables usable before hydration. */
-export function ComparisonField({ label, defaultField, fields }: ComparisonFieldProps) {
+export function ComparisonField({ id, label, defaultField, fields }: ComparisonFieldProps) {
   return (
     <label className="comparison-field font-sans text-sm">
       {label}
-      <select defaultValue={defaultField} data-brand-control-id="control:selection">
+      <select id={id} defaultValue={defaultField} data-brand-control-id="control:selection">
         {fields.map(({ key, header }) => <option key={key} value={key}>{header}</option>)}
       </select>
     </label>
@@ -29,6 +30,7 @@ type ColumnComparisonProps = {
 };
 
 export function ColumnComparison({ label, columns, initial, className, children }: ColumnComparisonProps) {
+  const picker = useId();
   const headers = typeof columns === 'string' ? columns.split('\n') : columns;
   // The CSS column positions cover an identity plus ten selectable fields.
   // A wider or nonrectangular comparison can still use its full scrollable table.
@@ -36,12 +38,15 @@ export function ColumnComparison({ label, columns, initial, className, children 
   const fields = headers.map(header => ({ key: header, header }));
   return (
     <div className={cx('field-comparison wide-measure', className)}>
-      <div className="comparison-results" data-reading-fields>
+      <div className="comparison-results" data-reading-fields data-passage-columns>
         <ComparisonField
+          id={picker}
           label={label}
           defaultField={initial ?? headers[0]}
           fields={[...fields, { key: 'all', header: 'All columns' }]}
         />
+        <a href={`#${picker}`} className="comparison-resume ink-link text-sm" data-pagefind-ignore
+          data-brand-control-id="control:link-focus">Choose another column</a>
         {children}
       </div>
     </div>

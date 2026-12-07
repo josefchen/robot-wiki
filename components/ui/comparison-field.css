@@ -2,7 +2,8 @@
   container: field-comparison / inline-size;
 }
 
-.comparison-field {
+.comparison-field,
+.comparison-resume {
   display: none;
 }
 
@@ -51,7 +52,8 @@
         font: inherit;
       }
 
-      .comparison-results:not(:has(.comparison-field option[value='all']:checked)) {
+      .comparison-results:not(:has(.comparison-field option[value='all']:checked)),
+      .comparison-results[data-passage-columns]:has(td:not(:first-child) .cite-mark a:target) {
         & table {
           width: 100%;
           min-width: 0;
@@ -76,17 +78,45 @@
           text-align: left;
         }
 
-        &:has(.comparison-field option:nth-child(1):checked) tr > :nth-child(2),
-        &:has(.comparison-field option:nth-child(2):checked) tr > :nth-child(3),
-        &:has(.comparison-field option:nth-child(3):checked) tr > :nth-child(4),
-        &:has(.comparison-field option:nth-child(4):checked) tr > :nth-child(5),
-        &:has(.comparison-field option:nth-child(5):checked) tr > :nth-child(6),
-        &:has(.comparison-field option:nth-child(6):checked) tr > :nth-child(7),
-        &:has(.comparison-field option:nth-child(7):checked) tr > :nth-child(8),
-        &:has(.comparison-field option:nth-child(8):checked) tr > :nth-child(9),
-        &:has(.comparison-field option:nth-child(9):checked) tr > :nth-child(10),
-        &:has(.comparison-field option:nth-child(10):checked) tr > :nth-child(11) {
+        &:not([data-passage-columns]:has(td:not(:first-child) .cite-mark a:target)) {
+          &:has(.comparison-field option:nth-child(1):checked) tr > :nth-child(2),
+          &:has(.comparison-field option:nth-child(2):checked) tr > :nth-child(3),
+          &:has(.comparison-field option:nth-child(3):checked) tr > :nth-child(4),
+          &:has(.comparison-field option:nth-child(4):checked) tr > :nth-child(5),
+          &:has(.comparison-field option:nth-child(5):checked) tr > :nth-child(6),
+          &:has(.comparison-field option:nth-child(6):checked) tr > :nth-child(7),
+          &:has(.comparison-field option:nth-child(7):checked) tr > :nth-child(8),
+          &:has(.comparison-field option:nth-child(8):checked) tr > :nth-child(9),
+          &:has(.comparison-field option:nth-child(9):checked) tr > :nth-child(10),
+          &:has(.comparison-field option:nth-child(10):checked) tr > :nth-child(11) {
+            display: table-cell;
+          }
+        }
+
+        /* A source link may land in a field the reader previously hid.
+           Show that field, with its header and every row, until the reader
+           returns to the native picker. This also works without scripts. */
+        &:has(td:nth-child(2) .cite-mark a:target) tr > :nth-child(2),
+        &:has(td:nth-child(3) .cite-mark a:target) tr > :nth-child(3),
+        &:has(td:nth-child(4) .cite-mark a:target) tr > :nth-child(4),
+        &:has(td:nth-child(5) .cite-mark a:target) tr > :nth-child(5),
+        &:has(td:nth-child(6) .cite-mark a:target) tr > :nth-child(6),
+        &:has(td:nth-child(7) .cite-mark a:target) tr > :nth-child(7),
+        &:has(td:nth-child(8) .cite-mark a:target) tr > :nth-child(8),
+        &:has(td:nth-child(9) .cite-mark a:target) tr > :nth-child(9),
+        &:has(td:nth-child(10) .cite-mark a:target) tr > :nth-child(10),
+        &:has(td:nth-child(11) .cite-mark a:target) tr > :nth-child(11) {
           display: table-cell;
+        }
+      }
+
+      [data-passage-columns]:has(td:not(:first-child) .cite-mark a:target) {
+        & > .comparison-field {
+          display: none;
+        }
+        & > .comparison-resume {
+          display: inline-block;
+          padding-block: 0.625rem;
         }
       }
     }

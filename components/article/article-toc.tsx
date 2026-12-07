@@ -45,6 +45,30 @@ export function ArticleToc({ items: initial, startId }: ArticleTocProps) {
   }, [initial]);
 
   useEffect(() => {
+    const target = document.querySelector<HTMLElement>(':target');
+    const body = document.querySelector('[data-article-body]');
+    if (!target?.closest('.article-references, [data-section]') || !body) return;
+    // A figure above an incoming reference can change height as it becomes
+    // interactive. Keep the linked text clear of the fixed header until the
+    // reader takes control of the page.
+    const observer = new ResizeObserver(() => {
+      const top = target.getBoundingClientRect().top;
+      const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+      if (top >= -window.innerHeight && top < inset - 1) {
+        target.scrollIntoView({ block: 'start', inline: 'nearest', behavior: 'instant' });
+      }
+    });
+    observer.observe(body);
+    const events = ['pointerdown', 'wheel', 'keydown', 'hashchange'] as const;
+    function release() {
+      observer.disconnect();
+      for (const event of events) window.removeEventListener(event, release, true);
+    }
+    for (const event of events) window.addEventListener(event, release, { capture: true, passive: true });
+    return release;
+  }, [initial]);
+
+  useEffect(() => {
     let frame = 0;
     const measure = () => {
       frame = 0;
@@ -62,8 +86,8 @@ export function ArticleToc({ items: initial, startId }: ArticleTocProps) {
       const link = nav.querySelector(`a[href="#${CSS.escape(active)}"]`)?.getBoundingClientRect();
       if (!link) return;
       const bounds = nav.getBoundingClientRect();
-      if (link.top < bounds.top) nav.scrollTop += link.top - bounds.top;
-      else if (link.bottom > bounds.bottom) nav.scrollTop += link.bottom - bounds.bottom;
+      if (link.top < bounds.top + 3) nav.scrollTop += Math.floor(link.top - bounds.top - 3);
+      else if (link.bottom > bounds.bottom - 3) nav.scrollTop += Math.ceil(link.bottom - bounds.bottom + 3);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(measure);

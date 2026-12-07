@@ -1041,7 +1041,7 @@ article > hr {
     align-self: start;
     max-height: calc(100dvh - var(--topbar-height) - 64px);
     overflow-y: auto;
-    padding-top: 4px;
+    padding-block: 4px;
     margin-top: 72px;
   }
 
