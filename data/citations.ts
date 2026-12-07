@@ -13535,8 +13535,8 @@ export const CITATIONS: Citation[] = [
     title: 'Distributions',
     authors: ['ROS 2 Project'],
     year: 2026,
-    venue: 'ROS 2 Documentation, as of 2026-10-04',
-    url: 'https://docs.ros.org/en/lyrical/Releases.html',
+    venue: 'ROS 2 documentation, release table updated 6 December',
+    url: 'https://github.com/ros2/ros2_documentation/blob/cfb1616e57c6cf4572346d4ad667c2eaca7818d9/source/Releases.rst#L133-L162',
     type: 'docs',
   },
   // ros-llm-2024: added 2026-10-06.
