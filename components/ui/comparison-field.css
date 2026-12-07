@@ -20,6 +20,15 @@
   .comparison-results [data-table-column='license'] {
     min-width: 8rem;
   }
+
+  /* A wide table can extend above the viewport when a source links into
+     a later row. Put the field name with that one linked value. */
+  [data-passage-columns] td[data-field-label]:has(.cite-mark a:target)::before {
+    content: attr(data-field-label);
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
 }
 
 /* Keep the same rows, source links and sort order when the reader changes
