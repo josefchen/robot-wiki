@@ -36,12 +36,12 @@ function followPassages(ids) {
 async function readAtWidth(browser, origin, width) {
   const context = await browser.newContext({ viewport: { width, height: 844 }, javaScriptEnabled: false, reducedMotion: 'reduce' });
   try {
-    const page = await context.newPage();
     const routes = [];
     const findings = [];
     for (const { domain, slug } of publishedModules()) {
       const route = `/${domain}/${slug}/`;
-      const response = await page.goto(origin + route, { waitUntil: 'domcontentloaded' });
+      let page = await context.newPage();
+      const response = await page.goto(origin + route);
       if (!response?.ok()) throw new Error(route + ' could not load');
       const ids = await page.locator('[data-reference-id][data-further-reading="false"]').evaluateAll(entries =>
         entries.map(entry => entry.dataset.referenceId));
@@ -50,10 +50,15 @@ async function readAtWidth(browser, origin, width) {
       // A fresh document between groups keeps the browser from coalescing a
       // burst of fragment history writes into a different reading path.
       for (let start = 0; start < ids.length; start += 24) {
-        if (start) await page.reload({ waitUntil: 'domcontentloaded' });
+        if (start) {
+          await page.close();
+          page = await context.newPage();
+          await page.goto(origin + route);
+        }
         const problems = await page.evaluate(followPassages, ids.slice(start, start + 24));
         findings.push(...problems.map(problem => ({ route, ...problem })));
       }
+      await page.close();
     }
     return { width, routes, passages: routes.reduce((count, row) => count + row.passages, 0), findings };
   } finally {
