@@ -1,5 +1,9 @@
 # Robot Wiki editorial review
 
+## 7 December 2026
+
+A dashcam clip can disappear from future licences and still influence a trained model. The data-market guide follows the supplier’s terms. A source number now leads back to the passage that cites it, including 32 phone-table citations whose columns were hidden on arrival. [Market sources, reading checks and screenshots](reviews/2026-12-07-reading-the-source.md)
+
 ## 6 December 2026
 
 An example wallet credits a contributor for 40 qualifying minutes of filming a recipe. The market guide explains how that differs from an hour worked. Across 38 articles, readers can open every paper figure at its original dimensions. On phones, two bowl-task photos now show what a wide collage hid. [Market sources, figure inventory and reading checks](reviews/2026-12-06-paper-figures.md)
