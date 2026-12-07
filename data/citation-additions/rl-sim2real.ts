@@ -7,6 +7,16 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'dataforgevla-2026', title: 'DataForgeVLA: Fully Synthetic Manipulation Demonstrations for Vision-Language-Action Training',
+    authors: ['Sergei Kurchev', 'Iaroslav Kolomiets', 'Filipp Maksimov', 'Elizaveta Semenyakina', 'Miguel Altamirano Cabrera', 'Artem Lykov', 'Dzmitry Tsetserukou'],
+    year: 2026, arxiv: '2611.34287', url: 'https://arxiv.org/abs/2611.34287', type: 'paper',
+  },
+  {
+    id: 'mujoco-kinetic-reading-2026', title: 'Fix actuator-level gravity compensation without actuators and a lagging e_kinetic sensor',
+    authors: ['Yuval Tassa'], year: 2026, venue: 'MuJoCo development commit, 7 December',
+    url: 'https://github.com/google-deepmind/mujoco/commit/39d2eb2a9f234f94fb9378ebcebe46bacf16551e', type: 'docs',
+  },
+  {
     id: 'momentum-can-replays-2026', title: 'Real2Sim benchmark, PANDA-01 can placement',
     authors: ['Momentum Research Labs'], year: 2026, venue: 'Real2Sim methodology and run records',
     url: 'https://www.real2sim.bot/#methodology', type: 'docs',

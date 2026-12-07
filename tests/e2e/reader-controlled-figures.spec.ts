@@ -187,7 +187,6 @@ const staticReplays = [
   ['adjacent/drones', 'perception-latency'],
   ['classical/calibration', 'time-offset-miss'],
   ['classical/grasp-planning', 'grasp-wrench-lab'],
-  ['classical/ros2-for-ml-engineers', 'qos-queue-age'],
   ['classical/state-estimation', 'linearization-gap'],
   ['manipulation/action-chunking', 'latency-comparison'],
   ['manipulation/bc-foundations', 'compounding-error'],
@@ -211,15 +210,39 @@ for (const [route, id] of staticReplays) {
   });
 }
 
-test('switching to reduced motion stops a queue replay already in progress', async ({ page }) => {
-  await page.goto('/classical/ros2-for-ml-engineers/');
-  const replay = page.getByTestId('qos-run');
+test('switching to reduced motion stops a grasp replay already in progress', async ({ page }) => {
+  await page.goto('/classical/grasp-planning/');
+  const replay = page.getByTestId('grasp-run');
   await waitForHydration(replay);
   await replay.press('Enter');
-  await expect(replay).toHaveText('Stop the queue');
+  await expect(replay).toHaveText('Stop the pull test');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(replay).toHaveText('Run the queue');
+  await expect(replay).toHaveText('Run the pull test');
   await expect(replay).toBeHidden();
+});
+
+test('a reader can change the backlog and capacity independently by keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/classical/ros2-for-ml-engineers/');
+  const figure = page.locator('[data-figure-frame="qos-queue-age"]');
+  const arrivals = figure.getByRole('slider', { name: 'Frames since the queue was empty' });
+  const reading = figure.locator('[data-figure-readout]');
+  await waitForHydration(arrivals);
+  await expect(reading).toContainText('Frame 1 is 300 milliseconds old');
+  await arrivals.press('Home');
+  await expect(reading).toHaveText('No frame to read yet.');
+  await arrivals.press('ArrowRight');
+  await expect(reading).toContainText('Frame 1 is 0 milliseconds old');
+  await arrivals.press('End');
+  await expect(reading).toContainText('Frame 3 is 300 milliseconds old');
+  await figure.getByRole('button', { name: 'Keep newest' }).press('Enter');
+  await expect(reading).toContainText('Frame 12 is 0 milliseconds old');
+  await expect(arrivals).toHaveValue('12');
+  await figure.locator('[data-figure-fold="method"] > summary').press('Enter');
+  const table = figure.getByRole('table');
+  await expect(table.getByRole('row', { name: 'Keep last 10 3 300' })).toBeVisible();
+  await expect(table.getByRole('row', { name: 'Keep newest 12 0' })).toBeVisible();
 });
 
 test('each displayed action command predicts its word, decoded centre and signed change', async ({ page }) => {

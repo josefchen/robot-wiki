@@ -5,8 +5,9 @@ domain: rl-sim2real
 slug: choosing-robot-training-data
 order: 11
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-07"
 citations:
+  - dataforgevla-2026
   - xiaomi-u1-edits-2026
   - lumibench-2026
   - cast-curation-2026
@@ -90,6 +91,12 @@ The team varied the initial object placements more broadly in its target simulat
   answer="selected"
   takeaway="Read the training-set label and check who chose the actions during the test."
 />
+
+### Who decided which generated clips to keep?
+
+DataForgeVLA generated 340 manipulation clips from real seed recordings. A vision-language model watched each whole clip and four overlapping sections. The charger in episode 21 passed the whole-clip check but failed the fourth section, so the team excluded it. The records give the five decisions. They do not identify what went wrong in that section <Cite id="dataforgevla-2026" />. [Rejected charger, second record](https://huggingface.co/datasets/mws-physical-ai/g1_robohamer_340_lerobot/blob/e89336a458310ae70db1146191c4805dda327b2a/filtering/rejected_video2.jsonl#L2)
+
+The filter kept 300 clips across eight objects, including 180 of an Oreo package. A policy trained on that batch picked and placed the package in **16 of 20 physical trials**. A second policy trained on 105 real Oreo demonstrations succeeded in **18 of 20**. Both started from the same pretrained model. The hardware test covered one of the eight objects <Cite id="dataforgevla-2026" />. [Dataset and decision files](https://huggingface.co/datasets/mws-physical-ai/dataforgevla-340) · [Physical trial protocol](https://arxiv.org/html/2611.34287v1#S5)
 
 ## What does the score reward?
 

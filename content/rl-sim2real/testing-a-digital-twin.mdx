@@ -5,13 +5,14 @@ domain: rl-sim2real
 slug: testing-a-digital-twin
 order: 10
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-07"
 citations:
   - momentum-can-replays-2026
   - moonlake-bottle-sorting
   - world-labs-checkpoint-screening-2026
   - isaac-lab-contact-filters-2026
   - roboline-2026
+  - mujoco-kinetic-reading-2026
   - mujoco-primal-noslip-2026
   - openamrobot-rc1-2026
   - ftc-sim-bus-2026
@@ -118,6 +119,10 @@ Stack two cubes in a simulator. The bottom cube pushes up on the top one. The to
 Isaac Lab lets the cubes settle for 500 steps in each of 12 simulated environments, then checks all four pairings. An older PhysX sensor filter could return zeros when asked to monitor several nested bodies. The 5 December fix gives each matched body a column. It also rejects a filter that selects only the container holding the bodies <Cite id="isaac-lab-contact-filters-2026" />.
 
 The test measures the push perpendicular to each contact surface. The top cube touches only the bottom cube, so that pair’s reading equals the top cube’s total contact push. The bottom cube also touches the floor. A filter that lists only the two cubes leaves the floor’s push out. To compare the simulated cube-to-cube reading with hardware, put a force sensor between the physical blocks. [Two-cube test and force checks](https://github.com/isaac-sim/IsaacLab/blob/061fa8bd3be5c2a51e76158bd9c8fcfec62dc47d/source/isaaclab_ov/test/sensors/test_contact_sensor.py#L413-L481)
+
+### Which state did the sensor read?
+
+A 2 kg mass sliding at 1 metre per second has 1 joule of kinetic energy. Double its speed and the energy rises to 4 joules. In MuJoCo 4.1.0, with energy tracking enabled, the kinetic-energy sensor still returned **1 joule** on that second calculation. Both readings had the same simulation timestamp. On 7 December the maintainers fixed the update order on the development branch. Their test checks both speeds after each forward and inverse calculation <Cite id="mujoco-kinetic-reading-2026" />. [Two-speed regression test](https://github.com/google-deepmind/mujoco/blob/39d2eb2a9f234f94fb9378ebcebe46bacf16551e/test/engine/engine_sensor_test.cc#L612-L645)
 
 ### Can video tell how hard a hand squeezes?
 

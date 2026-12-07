@@ -13,7 +13,7 @@ import { checkGripWorld, checkPlannerWait, checkRobotZeroSelection } from './rev
 import { checkBowlCollection, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkMoonlakeSorts, checkRetestedArrangements, checkTactileTrials, checkTouchTwin, checkWorldLabsCheckpoints } from './review-transfer-evidence.mjs';
 import { checkConsecutiveChunks, checkFastRuaRelease, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution, checkSeeingTouch, checkTianjiGrasp } from './review-execution-evidence.mjs';
 import { checkBuildVideoQuote, checkClipRemoval, checkDataFarmCosts, checkEgoHomePlate, checkGelloParts, checkIndexPayout, checkKonveryCapacity, checkMarketPrices, checkPaidDelivery, checkPerceptronTimeline, checkQualifiedMinutes, checkQuoteTerms, checkReviewScores, checkScoredAttempts, checkShiftPayUnits, checkWeldingExamples } from './review-market-prices.mjs';
-import { checkAgiBotAttempts, checkArenaRecordings, checkBridgeCollection, checkBridgeStartingPositions, checkCameraFault, checkEpicNarration, checkHeirSessions, checkNestedSample, checkRoboMindCounts, checkRosettaPresses, checkSpaceGraspArchive, checkTriRecordingHours, checkWakeFields } from './review-dataset-evidence.mjs';
+import { checkAgiBotAttempts, checkArenaRecordings, checkBridgeCollection, checkBridgeStartingPositions, checkCameraFault, checkEpicNarration, checkGeneratedClipDecisions, checkHeirSessions, checkNestedSample, checkRoboMindCounts, checkRosettaPresses, checkSpaceGraspArchive, checkTriRecordingHours, checkWakeFields } from './review-dataset-evidence.mjs';
 import { checkSurgicalDecisions, checkSutureTrials } from './review-surgical-decisions.mjs';
 import { checkArmOrders, checkArmParts, checkCaptureViews, checkDoneSignals } from './review-capture-evidence.mjs';
 
@@ -302,6 +302,7 @@ export async function checkTrialCounts() {
     ['content/rl-sim2real/testing-a-digital-twin.mdx', body => checkTouchTwin(body, readPublic)],
     ['content/rl-sim2real/testing-a-digital-twin.mdx', body => checkWorldLabsCheckpoints(body, readPublic)],
     ['content/rl-sim2real/choosing-robot-training-data.mdx', body => checkEditedCameraTrials(body, readPublic)],
+    ['content/rl-sim2real/choosing-robot-training-data.mdx', body => checkGeneratedClipDecisions(body, readPublic)],
     ['content/frontier/zero-shot-and-one-shot.mdx', body => checkHandPoseError(body, readPublic)],
     ['content/manipulation/cross-embodiment.mdx', body => checkCrossformerFlight(body, readFileSync('content/data-hardware/datasets.mdx', 'utf8'), readPublic)],
     ['content/classical/kinematics.mdx', body => checkTiltedHeading(body, readPublic)],

@@ -482,7 +482,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/qos-queue-age.tsx',
     route: '/classical/ros2-for-ml-engineers/',
     quantityNames: ['queue', 'age'],
-    text: 'With a camera queue that keeps the last 10 pictures and a camera sending 30 pictures a second, the model acts on a picture 0.33 seconds old; the age equals queue depth over the camera rate.',
+    text: 'A queue with room for 10 has received 10 frames at 30 frames per second. Reading frame 1 as the newest arrives gives it an age of 300 milliseconds.',
   },
   {
     component: 'Ros2Interfaces',

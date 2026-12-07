@@ -14,6 +14,7 @@ citations:
   - wake-egocentric-100h-2026
   - fan-egocentric-prices-2026
   - kinetic-data-licence-2026
+  - molmomotion-training-files-2026
   - rechtman-incidental-data-2026
   - newsad-data-sales-2026
   - melvin-stord-recordings-2026
@@ -287,7 +288,7 @@ Suppose the buyer needs two views of a grasp to agree on when the fingers close.
 
 Essence VC asked how a lab could find a particular failure among hours of recordings <Cite id="essence-episode-selection-2026" />. Eventual published a small example using the Robometer video model. It scored eight frames from each of five simulated LIBERO episodes. A final success score below 0.50 flagged two placements for review. The white bowl scored 0.49 and the chocolate pudding scored 0.16 <Cite id="eventual-daft-review-2026" />.
 
-Try a cutoff of 0.40. Only the pudding stays on the review list. The bowl recording and the robot's motion are identical at both cutoffs. A reviewer can play the ending to decide whether the bowl reached the cabinet. [Inspect the five recorded outputs](https://github.com/Eventual-Inc/daft-physical-ai/blob/d11095d2cdd982744af8ef28174195aff7eb4456/examples/rewards/demo.md#filter-with-a-daft-query)
+Try a cutoff of 0.40. Only the pudding stays on the review list. The bowl recording and the robot's motion are identical at both cutoffs. A reviewer can play the ending to decide whether the bowl reached the cabinet. [Inspect the five recorded outputs](https://github.com/Eventual-Inc/daft-physical-ai/blob/d11095d2cdd982744af8ef28174195aff7eb4456/examples/rewards/demo.md#filter-with-a-daft-query) · [Follow a rejected charger clip and the later robot trials](/rl-sim2real/choosing-robot-training-data/#who-decided-which-generated-clips-to-keep)
 
 ## Collection costs by method
 
@@ -394,8 +395,10 @@ A buyer looking for demonstrations to use in a commercial product has three ques
 
 **What does the license allow?** Build AI lists its factory video under Apache 2.0 <Cite id="egocentric-100k-2025" />. NVIDIA’s Human-1M-100K and DROID use CC BY 4.0, which allows commercial reuse with attribution <Cite id="human-1m-100k-2026" /> <Cite id="droid-2024" />. [Trace a DROID recording into a mixed-license carton archive](/rl-sim2real/sim2real-transfer/#how-many-physical-carton-demonstrations-are-in-the-archive)
 
-Ropedia Xperience-10M, SharpaDex and AgiBot World 2026 restrict use to non-commercial purposes <Cite id="xperience-10m-card-2026" /> <Cite id="sharpadex-v1-2026" /> <Cite id="agibot-world-2026" />.
+SharpaDex and AgiBot World 2026 restrict use to non-commercial purposes <Cite id="sharpadex-v1-2026" /> <Cite id="agibot-world-2026" />.
 
 **Whose recordings are included?** Open-HumanWAM-50K licenses its own work under Apache 2.0. The recordings it draws from Apple EgoDex retain EgoDex’s non-commercial, no-derivatives terms <Cite id="open-humanwam-50k-card-2026" /> <Cite id="egodex-repo" />.
 
-**Which files can you download?** XDOF’s ABC-130k contains 3,590.7 hours of two-arm teleoperation under Apache 2.0 and requires an access agreement <Cite id="abc-130k-card-2026" />. RoboMIND’s paper counts 77,482 physical runs and 30,035 simulated runs <Cite id="robomind-2024" />. Its public card lists Apache 2.0 and gates the files. The terms for versions 1.1 and 1.2 remain unclear <Cite id="robomind-dataset-card" />. [Compare dataset sizes, robot platforms and licenses](/data-hardware/datasets/)
+**Which files can you download?** Ropedia supplied first-person videos to Ai2 for MolmoMotion. You can download the paths that points in those videos followed. To watch the original hands and objects move, you need separate access from Ropedia, which approves non-commercial uses <Cite id="molmomotion-training-files-2026" /> <Cite id="xperience-10m-card-2026" />.
+
+XDOF’s ABC-130k contains 3,590.7 hours of two-arm teleoperation under Apache 2.0 and requires an access agreement <Cite id="abc-130k-card-2026" />. RoboMIND’s paper counts 77,482 physical runs and 30,035 simulated runs <Cite id="robomind-2024" />. Its public card lists Apache 2.0 and gates the files. The terms for versions 1.1 and 1.2 remain unclear <Cite id="robomind-dataset-card" />. [Compare dataset sizes, robot platforms and licenses](/data-hardware/datasets/)

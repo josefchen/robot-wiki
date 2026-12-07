@@ -7,6 +7,11 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'molmomotion-training-files-2026', title: 'MolmoMotion-1M',
+    authors: ['Allen Institute for AI'], year: 2026, venue: 'Hugging Face dataset card, 18 June',
+    url: 'https://huggingface.co/datasets/allenai/molmo-motion-1m/blob/c3dec07d796ddeccdc8f5a35bf4920b3ee044feb/README.md', type: 'docs',
+  },
+  {
     id: 'rizlytics-episode-sample-2026', title: 'Rizlytics Lab Sample: Vial Filling and Capping',
     authors: ['Rizlytics'], year: 2026, venue: 'Hugging Face, 26 November', type: 'docs',
     url: 'https://huggingface.co/datasets/Rizlytics/lab-vial-filling-capping-sample/blob/48f545f3a2ef8cc0243eb00d1318ba45d97bb7c9/README.md',

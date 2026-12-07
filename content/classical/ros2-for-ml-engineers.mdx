@@ -92,15 +92,19 @@ A policy never touches the camera or the motors: it reads typed messages and pub
 
 ## QoS decides which messages reach the policy
 
-Quality of Service (QoS) settings, inherited from DDS <Cite id="ros2-dds-design-2014" />, can make a deep reliable queue serve stale images. The default keeps 10 messages reliably; the sensor-data profile uses best effort and a smaller queue. Lifespan silently drops old messages, and endpoints with incompatible policies never connect <Cite id="ros2-qos-2026" />.
+A camera can send pictures faster than a policy reads them. The default ROS 2 Quality of Service (QoS) profile requests reliable delivery and keeps up to 10 messages. If only one picture has arrived, the queue holds one. The sensor-data profile uses best-effort delivery and a smaller queue. A lifespan setting lets messages expire, and incompatible endpoints cannot exchange messages <Cite id="ros2-qos-2026" />.
 
-ROS 2 can add 50% latency over raw DDS <Cite id="ros2-latency-2021" />. Since Kilted Kaiju (May 2025), Zenoh's `rmw_zenoh_cpp` is Tier 1 <Cite id="ros2-kilted-2025" />.
+Try a ten-place queue below. Move from ten arrivals to eleven. Which picture disappears, and why does the age of the next picture stay the same?
 
 <QosQueueAge className="my-6" />
 
 ## Every input needs two timestamps
 
-Streams arrive at different rates, so log each reading's capture and arrival times. MCAP stores a publish time and a log time per message <Cite id="mcap-spec-2026" />, and ros2_tracing splits latency by stage for 0.0033 ms per message <Cite id="ros2-tracing-2022" />. With `use_sim_time` set, ROS time follows `/clock`, so nodes that mix it with wall time see spurious timeouts <Cite id="ros2-clock-design" />.
+To find out how old a camera image was when the policy used it, subtract its capture time from its read time on the same clock. A ROS image header should carry the capture time. MCAP records when the message was published and when it was logged. If the publish time is unavailable, the format uses the log time for both fields <Cite id="mcap-spec-2026" />. [ROS image message definition](https://github.com/ros2/common_interfaces/blob/7d534f0f041c9ff108033e05790b27c48c68126a/sensor_msgs/msg/Image.msg#L1-L8)
+
+Record arrival time as well if you need to separate transit from time spent waiting. With `use_sim_time`, ROS time follows `/clock`. Subtracting a wall-clock timestamp from a simulation timestamp can give a meaningless delay <Cite id="ros2-clock-design" />.
+
+Transport also matters. ROS 2 originally built on DDS <Cite id="ros2-dds-design-2014" />. In a 2021 benchmark with default settings, sending through ROS 2 could add 50% latency over direct DDS calls. The result depended on the DDS implementation <Cite id="ros2-latency-2021" />. Bédard and colleagues measured a different cost. Turning on all ROS 2 tracing added an average of 3.3 microseconds to end-to-end message latency in their experiment <Cite id="ros2-tracing-2022" />.
 
 ## tf2 knows where every frame was, and when
 
@@ -114,7 +118,7 @@ URDF, the most common robot-description format, lists links, joints, geometry an
 
 ## rosbag2 is the experiment record
 
-rosbag2 records timestamped messages, in MCAP by default since Iron Irwini <Cite id="ros2-iron-mcap-2023" />, and since Kilted replays them in publication order <Cite id="ros2-kilted-2025" />. Training pipelines convert bags to episode formats such as RLDS <Cite id="rlds-2021" />.
+rosbag2 has recorded to MCAP by default since Iron Irwini <Cite id="ros2-iron-mcap-2023" />. Playback follows reception order by default. Kilted added `--message-order sent` to replay messages in publication order <Cite id="ros2-kilted-2025" />. Training pipelines can convert these recordings to episode formats such as RLDS <Cite id="rlds-2021" />.
 
 ## Inference stays out of the hard real-time loop
 
@@ -137,7 +141,7 @@ Nav2 coordinates planner, controller and recovery servers with a behavior tree <
 
 ## Run one ROS version and one middleware
 
-DDS implementations interoperate only in limited cases, so run one ROS version and one middleware <Cite id="ros2-middleware-vendors-2026" />. `rmw_zenoh` nodes find each other only through a running Zenoh router <Cite id="rmw-zenoh-readme-2026" />. Nodes are not guaranteed to talk across releases, which alternate yearly between five-year long-term-support versions and shorter ones <Cite id="rep-2000-2026" />.
+DDS implementations interoperate only in limited cases, so run one ROS version and one middleware <Cite id="ros2-middleware-vendors-2026" />. Kilted added Tier 1 support for the Zenoh middleware <Cite id="ros2-kilted-2025" />. `rmw_zenoh` nodes find each other only through a running Zenoh router <Cite id="rmw-zenoh-readme-2026" />. Nodes are not guaranteed to talk across releases, which alternate yearly between five-year long-term-support versions and shorter ones <Cite id="rep-2000-2026" />.
 
 | Release | Support |
 | --- | --- |
