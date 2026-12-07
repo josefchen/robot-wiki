@@ -36,11 +36,15 @@ try {
     const references = await entries.evaluateAll(entries => entries.map(entry => {
       const link = entry.querySelector('[data-reference-source-link]');
       const url = entry.querySelector('[data-reference-url]');
+      const passage = entry.querySelector('[data-reference-passage]');
       return {
         id: entry.id.slice(4),
         link: link.getAttribute('href'),
         host: entry.querySelector('[data-reference-host]').textContent,
         titleSize: parseFloat(getComputedStyle(link).fontSize),
+        furtherReading: entry.dataset.furtherReading === 'true',
+        passage: passage?.hash ?? null,
+        passageSources: passage ? [...document.querySelectorAll(passage.hash)].map(mark => mark.closest('[data-cite-id]')?.dataset.citeId) : [],
         url: url.textContent,
         font: parseFloat(getComputedStyle(url).fontSize),
         overflow: url.scrollWidth - url.clientWidth,
@@ -63,6 +67,8 @@ try {
       assert.equal(ref.link, citation.url, location);
       assert.equal(ref.host, new URL(citation.url).host, location);
       assert(ref.titleSize >= 16, location);
+      assert.equal(ref.passage, ref.furtherReading ? null : '#cite-' + ref.id, location);
+      assert.deepEqual(ref.passageSources, ref.furtherReading ? [] : [ref.id], location);
       assert.equal(ref.url, citation.url, location);
       assert(ref.font >= 14 && ref.overflow <= 1, location);
       if (!ref.hasToggle) {
@@ -98,7 +104,7 @@ try {
       }
       expanded++;
     }
-    report.push({ route, sources: references.length, expanded });
+    report.push({ route, sources: references.length, passages: references.filter(ref => ref.passage).length, expanded });
   }
   writeFileSync(output, JSON.stringify({ width, mode, routes: report }, null, 2) + '\n');
   const total = key => report.reduce((n, row) => n + row[key], 0);

@@ -7,7 +7,7 @@ import { citationLabel, citationMeta, getCitation } from '@/data/citations';
  * registry and renders the presentational Cite primitive with explicit props.
  * The primitive itself stays untouched.
  */
-export function CiteRef({ id }: { id: string }) {
+export function CiteRef({ id, firstInText }: { id: string; firstInText?: boolean }) {
   const citation = getCitation(id);
   if (!citation) {
     // Unreachable in shipped content: scripts/validate-content.ts fails the
@@ -21,6 +21,7 @@ export function CiteRef({ id }: { id: string }) {
   return (
     <Cite
       citeId={id}
+      firstInText={firstInText}
       href={citation.url}
       label={citationLabel(citation)}
       title={citation.title}

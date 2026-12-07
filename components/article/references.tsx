@@ -101,7 +101,7 @@ function ReferenceEntry({
           >
             {citation.title}
           </a>{' '}
-          <span data-reference-host data-pagefind-ignore className="ms-1 [overflow-wrap:anywhere] text-[14px] text-text-dim">
+          <span data-reference-host data-pagefind-ignore className="[overflow-wrap:anywhere] text-[14px] text-text-dim">
             {new URL(citation.url).host}
           </span>
         </div>
@@ -114,9 +114,15 @@ function ReferenceEntry({
             }.`}
           />
         </div>
-        <p data-reference-url className="break-all font-mono text-[14px] leading-relaxed text-text-dim">
+        <p data-reference-url className="[overflow-wrap:anywhere] font-sans text-[14px] leading-relaxed text-text-dim">
           {citation.url}
         </p>
+        {!furtherReading && (
+          <a href={`#cite-${citation.id}`} data-reference-passage data-pagefind-ignore
+            data-brand-control-id="control:link-focus" className="ink-link font-sans text-[14px]">
+            First citation in the text
+          </a>
+        )}
       </div>
     </li>
   );

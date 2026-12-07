@@ -18,6 +18,8 @@ type CiteProps = {
    * given.
    */
   citeId?: string;
+  /** The first authored citation of this source in the article. */
+  firstInText?: boolean;
   /**
    * In-page anchor (#ref-<id>) of this citation's entry in the article's
    * References section.
@@ -40,7 +42,7 @@ type CiteProps = {
  * Outside an article there is no numbering, and the citation renders as
  * its author-year label linked to the source.
  */
-export function Cite({ href, label, title, meta, citeId, referenceHref }: CiteProps) {
+export function Cite({ href, label, title, meta, citeId, referenceHref, firstInText }: CiteProps) {
   const noteId = useId();
   const noteRef = useRef<HTMLSpanElement>(null);
   const [open, setOpen] = useState(false);
@@ -112,6 +114,7 @@ export function Cite({ href, label, title, meta, citeId, referenceHref }: CitePr
           did before. */}
       <sup data-pagefind-ignore className="cite-mark">
         <a
+          id={firstInText ? `cite-${citeId}` : undefined}
           href={referenceHref ?? `#ref-${citeId}`}
           onClick={onMarkClick}
           aria-label={`Source ${number}`}
