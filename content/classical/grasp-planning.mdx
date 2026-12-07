@@ -5,7 +5,7 @@ domain: classical
 slug: grasp-planning
 order: 5
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-07"
 citations:
   - mujoco-friction-bound-2026
   - murray-li-sastry-1994
@@ -67,7 +67,9 @@ import { GraspWrenchLab } from '@/components/interactive/grasp-wrench-lab';
 
 import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
-The same fingers can balance a pull through the center of a block and have no leverage against a twist. Grasp planning asks where the fingers should touch and how hard they need to press. To test for <Term id="force-closure">force closure</Term>, try to find a direction in which a push or a twist can dislodge the block however firmly the fingers squeeze. A single such direction rules it out <Cite id="bicchi-kumar-2000" /> <Cite id="modern-robotics-2017" />.
+Grasp planning asks where the fingers should touch and how hard they need to press <Cite id="bicchi-kumar-2000" />. Two fingertips can balance a pull through the center of a block and still leave it free to twist. To test for <Term id="force-closure">force closure</Term>, ask whether the contacts can balance a push or twist in every direction the block can move, given enough squeeze <Cite id="modern-robotics-2017" />.
+
+With friction, two well-placed hard point contacts can suffice in the plane. Two in space leave the object free to twist about the line joining them. Lynch and Park illustrate the [planar pair on p. 490 (PDF)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=508) and a [three-contact spatial grasp on p. 491 (PDF)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=509).
 
 <Image id="care-o-bot-grasping-2010" />
 
@@ -78,10 +80,10 @@ Try the square with a finger at the middle of each edge. From the starting grasp
 ## A fingertip pushes only inside its friction cone
 
 <div className="my-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-  <Stat label="Planar point contacts with friction" value="2" note="can suffice with an antipodal pair" accent />
-  <Stat label="Spatial point contacts with friction" value="3" note="can suffice with suitable placement" />
-  <Stat label="Frictionless spatial contacts" value="7 to 12" note="seven is the lower bound. Twelve suffice without rotational symmetry." />
-  <Stat label="Dex-Net 2.0 training examples" value="6.7M" note="synthetic depth images with computed grasp labels, not robot trials" />
+  <Stat label="With friction, planar" value="2" note="fewest hard point contacts for a suitable grasp" accent />
+  <Stat label="With friction, spatial" value="3" note="fewest hard point contacts for a suitable grasp" />
+  <Stat label="Frictionless, planar" value="≥4" note="point contacts for first-order form closure" />
+  <Stat label="Frictionless, spatial" value="≥7" note="point contacts for first-order form closure" />
 </div>
 
 Contact models describe which forces a finger can exert on an object <Cite id="salisbury-roth-1983" />. A frictionless fingertip can only push perpendicular to the surface. With friction, it can also push sideways. In Coulomb’s model, the normal force $f^n$ and the friction coefficient $\mu$ set the largest sideways force $f^t$ the contact can sustain before it slips <Cite id="murray-li-sastry-1994" />.
@@ -90,7 +92,7 @@ $$
 \lVert f^t \rVert \le \mu \, f^n
 $$
 
-The contact forces allowed at a point form a cone about the inward normal direction with half-angle $\arctan \mu$, the <Term id="friction-cone">friction cone</Term>, often approximated by a pyramid to retain linearity <Cite id="murray-li-sastry-1994" /> <Cite id="prattichizzo-trinkle-2016" />. If the fingertip is soft, it can also twist about the normal direction subject to a torque limit which depends on the normal force <Cite id="murray-li-sastry-1994" />.
+The contact forces allowed at a point form a cone about the inward normal direction with half-angle $\arctan \mu$, the <Term id="friction-cone">friction cone</Term>, often approximated by a pyramid to retain linearity <Cite id="murray-li-sastry-1994" /> <Cite id="prattichizzo-trinkle-2016" />. A soft fingertip touches over a patch and can exert a twisting moment about its surface normal. Two suitably placed soft pads can therefore give force closure in space <Cite id="modern-robotics-2017" />.
 
 <ExplainerFigure id="grip" />
 
@@ -130,9 +132,11 @@ Also: convex closure tests with linear matrix inequalities <Cite id="han-trinkle
 
 A grasp has <Term id="force-closure">force closure</Term> if the contacts can apply contact forces to counteract any external wrench <Cite id="nguyen-1988" />. Force closure can be characterized geometrically in terms of the convex hull of contact wrenches: the hull must contain a small ball $B_\varepsilon(0)$ centered at the origin <Cite id="murray-li-sastry-1994" />. If the origin is on the boundary, then there exists at least one disturbance that cannot be countered by the grasp; in practice, however, even grasps with force closure can fail to counteract perturbations because of uncertainty in the friction or contact location <Cite id="zheng-qian-2005" />.
 
-Without friction, four well-placed point contacts can give first-order <Term id="form-closure">form closure</Term> to a bounded planar shape with a piecewise smooth boundary other than a circle. In space, at least seven contacts are needed. Markenscoff and colleagues showed that twelve suffice for a bounded piecewise smooth object without rotational symmetry, and seven suffice for a broad class of shapes <Cite id="markenscoff-1990" />. Friction lets suitably placed point contacts do more. Two can suffice in the plane and three in space <Cite id="modern-robotics-2017" />.
+The smallest possible grasp depends on where the fingers land. With friction, two hard point contacts can give force closure in the plane and three can do so in space <Cite id="modern-robotics-2017" />. To cover every shape in their class, Markenscoff, Ni and Papadimitriou showed that three fingers suffice in the plane and four in space with Coulomb friction <Cite id="markenscoff-1990" />. The discussion below [Table 5.3 in Murray, Li and Sastry](https://www.cds.caltech.edu/~murray/books/MLS/pdf/mls94-complete.pdf#page=249) gives a triangle and a tetrahedron at low friction as examples that need the extra contact.
 
-A necessary and sufficient condition for two-fingered grasps is given by Nguyen's <Term id="antipodal-grasp">antipodal grasp</Term> theorem: a two-fingered grasp with friction has force closure in the plane if and only if the line through the contact points is inside both friction cones <Cite id="nguyen-1988" />. On a square at $\mu = 0.7$, the half-angle of the friction cones is 35 degrees. Thus, the top-right pair does not have force closure, since the line through the contact points makes an angle of 45 degrees with both contact normals.
+Without friction, first-order <Term id="form-closure">form closure</Term> needs at least four point contacts in the plane or seven in space. Four suitably placed contacts suffice for a bounded, piecewise-smooth planar outline other than a circle. In space, Markenscoff and colleagues proved that twelve suffice for a bounded, piecewise-smooth body with no axis of continuous rotational symmetry <Cite id="markenscoff-1990" />.
+
+Nguyen’s <Term id="antipodal-grasp">antipodal grasp</Term> theorem gives a test for a planar pair. The line joining the two contacts must lie strictly inside both friction cones <Cite id="nguyen-1988" />. On the square in the simulation, the line between the top and right edge midpoints makes a 45-degree angle with each contact normal. At $\mu = 0.7$, the cones open only 35 degrees on either side of the normal, so that pair fails the test.
 
 Also: form versus force closure <Cite id="bicchi-1995" />, placing contacts <Cite id="mishra-1987" />, differentiable closure tests <Cite id="differentiable-force-closure-2021" />.
 

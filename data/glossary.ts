@@ -373,15 +373,15 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     id: 'force-closure',
     term: 'force closure',
     definition:
-      'A grasp has force closure when its contacts can balance a disturbance in any force or torque direction, given enough squeeze. For two point contacts with friction in the plane, Nguyen showed this holds exactly when the line between the contacts lies strictly inside both cones.',
-    citations: ['nguyen-1988', 'murray-li-sastry-1994'],
+      'A grasp has force closure when its contacts can balance any push or twist on the object, given enough squeeze. In the plane, two point contacts with friction achieve this exactly when the line joining them lies strictly inside both friction cones. In three dimensions, at least three hard point contacts are needed.',
+    citations: ['nguyen-1988', 'modern-robotics-2017', 'murray-li-sastry-1994'],
   },
   {
     id: 'form-closure',
     term: 'form closure',
     definition:
-      'Form closure is a grasp that holds an object by geometry alone, so it stays immobilized even with no friction. It needs at least four contacts in the plane and seven in 3D, which is why practical grasps rely on friction.',
-    citations: ['bicchi-1995', 'mishra-1987'],
+      'Form closure holds an object by the geometry of its contacts alone. First-order form closure with frictionless point contacts needs at least four contacts in the plane and seven in space. Whether a placement works depends on the contact positions and surface normals.',
+    citations: ['bicchi-1995', 'mishra-1987', 'modern-robotics-2017'],
   },
   {
     id: 'grasp-wrench-space',
