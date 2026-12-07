@@ -1,10 +1,11 @@
 'use client';
 
+import { FigureReplayButton } from '@/components/motion/figure-replay-button';
+
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { ChartDescription } from '@/components/ui/chart-description';
 import {
-  INSTRUMENT_SECONDARY_CONTROL_CLASS,
   InstrumentFigure,
   PresetGroup,
   type Preset,
@@ -331,16 +332,16 @@ export function Ros2Interfaces({ className }: { className?: string }) {
       controls={
         <div className="flex flex-wrap items-end gap-x-6 gap-y-1">
           <PresetGroup label="Way of talking" presets={CHANNELS} value={channelId} onChange={start} testId="ros2-channel" />
-          <button
+          <FigureReplayButton
             type="button"
             data-brand-control-id="control:secondary-action"
             data-pagefind-ignore
             data-testid="ros2-replay"
+            playing={play !== 0}
             onClick={() => start(channelId)}
-            className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
           >
             Replay
-          </button>
+          </FigureReplayButton>
         </div>
       }
       stage={

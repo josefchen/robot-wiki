@@ -284,9 +284,6 @@ export function BatchScale({ className }: { className?: string }) {
           curve: {trainingTimeWords(wallClockSeconds(MIN_ENVS, true))}, {trainingTimeWords(wallClockSeconds(DEFAULT_ENVS, true))}{' '}
           and {trainingTimeWords(wallClockSeconds(MAX_ENVS, true))}.
         </p>
-        <ol className="list-decimal pl-5">
-          {BATCH_SCALE_SCENE.beats.map((beat) => <li key={beat.id}>{beat.caption}</li>)}
-        </ol>
       </>}
       textAlternative={`${BATCH_SCALE_SCENE.title}. ${BATCH_SCALE_SCENE.beats.map((beat, index) => `Beat ${index + 1}: ${beat.caption}`).join(' ')}`}
     />

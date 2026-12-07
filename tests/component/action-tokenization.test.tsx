@@ -84,8 +84,8 @@ describe('ActionTokenization', () => {
     render(<ActionTokenization defaultStep={4} defaultDim={1} />);
     const value = chunk[1][4];
     const bin = binIndex(value);
-    expect(valueReadout()).toHaveTextContent(value.toFixed(3));
-    expect(binReadout()).toHaveTextContent(`slot ${bin} of 256`);
+    expect(valueReadout()).toHaveTextContent(value.toFixed(4));
+    expect(binReadout()).toHaveTextContent(`slot ${bin}`);
     expect(tokenReadout()).toHaveTextContent(`word ${bin}`);
     expect(screen.getByText(new RegExp(`token ${tokenForBin(bin)}`))).toBeInTheDocument();
   });
@@ -96,7 +96,7 @@ describe('ActionTokenization', () => {
     fireEvent.change(slider(), { target: { value: '9' } });
     const value = chunk[0][9];
     const bin = binIndex(value);
-    expect(binReadout()).toHaveTextContent(`slot ${bin} of 256`);
+    expect(binReadout()).toHaveTextContent(`slot ${bin}`);
     expect(tokenReadout()).toHaveTextContent(`word ${bin}`);
     expect(tokenReadout().textContent).not.toBe(before);
   });
@@ -124,7 +124,7 @@ describe('ActionTokenization', () => {
     render(<ActionTokenization defaultStep={4} defaultDim={0} />);
     const before = valueReadout().textContent;
     await user.click(screen.getByRole('button', { name: 'left/right' }));
-    expect(valueReadout()).toHaveTextContent(chunk[1][4].toFixed(3));
+    expect(valueReadout()).toHaveTextContent(chunk[1][4].toFixed(4));
     expect(valueReadout().textContent).not.toBe(before);
   });
 
@@ -135,12 +135,12 @@ describe('ActionTokenization', () => {
     await user.click(screen.getByRole('button', { name: 'up/down' }));
     await user.click(screen.getByRole('button', { name: /reset/i }));
     expect(slider()).toHaveValue('7');
-    expect(valueReadout()).toHaveTextContent(chunk[0][7].toFixed(3));
+    expect(valueReadout()).toHaveTextContent(chunk[0][7].toFixed(4));
   });
 
   it('labels the visualization as an illustrative model', () => {
     render(<ActionTokenization />);
-    expect(screen.getByText(/illustrative/i)).toBeInTheDocument();
+    expect(screen.getByText('Illustrative, made-up movement')).toBeInTheDocument();
   });
 
   it('glosses the seven motions on the rack stage and names the slot in the close-up', () => {
@@ -156,8 +156,7 @@ describe('ActionTokenization', () => {
     expect(hand.querySelector('[data-selection="selected motion"]')).toHaveAttribute('data-motion', 'forward/back');
     // The close-up names the slot and the word, and shows fifteen notches with the assigned one marked.
     const ruler = screen.getByRole('img', { name: /binning detail/i });
-    expect(ruler).toHaveAttribute('aria-label', expect.stringContaining(`slot ${bin} of 256,`));
-    expect(ruler).toHaveAttribute('aria-label', expect.stringContaining(`written as word ${bin}`));
+    expect(ruler).toHaveAttribute('aria-label', expect.stringContaining(`selects word ${bin}`));
     expect(ruler.querySelectorAll('[data-notch]').length).toBe(15);
     expect(ruler.querySelector('[data-selection="assigned bin"]')).toHaveAttribute('data-notch', String(bin));
   });
@@ -193,7 +192,7 @@ describe('ActionTokenization', () => {
   it('describes the traces root with a sampled table and the bin chart with a state list', () => {
     const { container } = render(<ActionTokenization />);
     const desc = container.querySelector('[data-chart-description]');
-    expect(desc?.textContent).toMatch(/slider on the forward\/back rack sits in that notch/i);
+    expect(desc?.textContent).toMatch(/slider on the forward\/back rack sits in notch 120/i);
     expect(desc?.textContent).toMatch(/action/i);
     const details = container.querySelector('details[data-chart-data]');
     expect(details).toHaveAttribute('data-chart-form', 'table');

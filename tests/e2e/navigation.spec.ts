@@ -242,7 +242,7 @@ test.describe('navigation shell', () => {
   // same humanoid scene runs. The keyboard pins moved there with it.
   test('the humanoid scene home links to is operable from the keyboard and resets', async ({ page }) => {
     await page.goto('/');
-    const entry = page.locator('main [data-also="how-robots-work"]').getByRole('link');
+    const entry = page.locator('main [data-also="how-robots-work"]').getByRole('link', { name: 'How robots work', exact: true });
     await waitForHydration(entry);
     await entry.focus();
     await page.keyboard.press('Enter');
@@ -262,7 +262,7 @@ test.describe('navigation shell', () => {
     await expect(readout).toContainText('1.32 meters');
     await scene.getByRole('button', { name: 'Next' }).focus();
     await page.keyboard.press('Enter');
-    await expect(stepText).toContainText('It has 23 motors');
+    await expect(stepText).toContainText('standard Unitree G1 has 23 joint motors');
     // Next without a guess reveals the answer and the motor tally.
     await page.keyboard.press('Enter');
     await expect(readout).toContainText('That is all 23');

@@ -4,11 +4,12 @@ import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { CitationRecordsProvider } from '@/components/article/citation-records';
-import { HandEyePoses, MAX_POSES, irisGap, tighterThanMinimum } from '@/components/interactive/hand-eye-poses';
+import { HandEyePoses } from '@/components/interactive/hand-eye-poses';
+import { CHART_DESCRIPTIONS } from '@/lib/chart-descriptions';
 import { formatViolation, inspectFigureDocument } from '@/lib/figure-system-check';
 import { mainViewSymbolHits } from '@/lib/figure-main-view';
 import { widgetCitationRecords } from '@/lib/widget-citations';
-import { GEOMETRY, IRIS_OPEN_GAP, armDrawing, armFor, pegsFor, poseDirection } from '@/components/iso/figures/hand-eye-bench';
+import { GEOMETRY, MAX_POSES, armDrawing, armFor, lookBetween, pegsFor, poseDirection } from '@/components/iso/figures/hand-eye-bench';
 
 const records = widgetCitationRecords('HandEyePoses');
 const Wrapper = ({ children }: { children: ReactNode }) => (
@@ -20,45 +21,51 @@ describe('HandEyePoses', () => {
   it('leads with the kicker, the takeaway headline and a one-sentence caption', () => {
     const { container } = renderFigure();
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Hand-eye calibration');
-    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('Camera calibration needs three poses; past twelve, little improves');
+    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('Different wrist rotations reveal where the camera sits');
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      'Three poses are the minimum to locate the camera on the wrist, and past about twelve more poses add little.',
+      'Set the count to 20 and switch wrist movements to see which sequence locates the camera.',
     );
   });
 
-  it('tightens with the square root of the motions beyond the three-pose minimum', () => {
-    expect(tighterThanMinimum(2)).toBe(0);
-    expect(tighterThanMinimum(3)).toBe(1);
-    expect(tighterThanMinimum(12)).toBeCloseTo(Math.sqrt(10));
-  });
-
-  it('opens at the minimum: three poses, just enough to solve, three pegs and the iris closing', () => {
+  it('starts with three varied poses and shows the attainable result in the static comparison', () => {
     const { container } = renderFigure();
-    expect(screen.getByTestId('hand-eye-readout')).toHaveTextContent('3 poses: minimum to locate the camera on the wrist');
+    expect(screen.getByRole('button', { name: 'Turn and tilt' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByTestId('hand-eye-readout')).toHaveTextContent('3 poses with turns about different axes locate the mount');
     expect(screen.getByTestId('hand-eye-ring')).not.toHaveAttribute('data-open');
-    expect(screen.getByTestId('hand-eye-ring')).toHaveAttribute('data-gap', irisGap(3).toFixed(3));
     expect(container.querySelectorAll('[data-peg]')).toHaveLength(3);
-    expect(container.querySelector('[data-anatomy-hint]')).toHaveTextContent('1.0 is its size at three poses');
-    // The minimum remains a numeric 1.0 reference, now explained as uncertainty.
-    const row = [...container.querySelectorAll('details[data-chart-data] tbody tr')].find((tr) => tr.querySelector('th')?.textContent === '3');
-    expect(row?.querySelector('td')).toHaveTextContent('1.0');
-    expect(screen.getByTestId('hand-eye-readout')).toHaveTextContent('relative uncertainty 1.0');
+    const example = screen.getByRole('rowheader', { name: '3 to 20', hidden: true }).closest('tr');
+    expect(example).toHaveTextContent('Offset along axis unknown');
+    expect(example).toHaveTextContent('Mount can be located');
   });
 
-  it('drives the pose count from the one slider: no iris below three poses, barely closing past twelve', () => {
+  it('holds the count fixed while a change of motion reveals the missing offset', () => {
     const { container } = renderFigure();
     const slider = screen.getByRole('slider', { name: /Camera poses/ });
-    fireEvent.change(slider, { target: { value: '2' } });
-    expect(screen.getByTestId('hand-eye-ring')).toHaveAttribute('data-open', '');
-    expect(screen.getByTestId('hand-eye-readout')).toHaveTextContent('2 poses: too few to solve');
-    expect(container.querySelector('[data-anatomy-hint]')).toHaveTextContent('Too few poses');
-    fireEvent.change(slider, { target: { value: '15' } });
-    expect(slider).toHaveAttribute('aria-valuetext', '15 poses: 3.6 times tighter than with 3');
-    expect(container.querySelectorAll('[data-peg]')).toHaveLength(15);
-    expect(container.querySelector('[data-anatomy-hint]')).toHaveTextContent('the iris barely closes further');
-    const drawing = screen.getByTestId('hand-eye-stage');
-    expect(drawing.querySelector('text, title, desc, foreignObject')).toBeNull();
-    expect(drawing.textContent).toBe('');
+    fireEvent.change(slider, { target: { value: '20' } });
+    const varied = screen.getByRole('button', { name: 'Turn and tilt' });
+    const level = screen.getByRole('button', { name: 'Turn about one axis' });
+    fireEvent.click(level);
+    expect(level).toHaveAttribute('aria-pressed', 'true');
+    expect(varied).toHaveAttribute('aria-pressed', 'false');
+    expect(slider).toHaveAttribute('aria-valuetext', '20 level poses leave the camera height unknown.');
+    expect(container.querySelectorAll('[data-peg]')).toHaveLength(20);
+    expect(screen.getByTestId('hand-eye-ring')).toHaveAttribute('data-open');
+    fireEvent.click(varied);
+    expect(slider).toHaveAttribute('aria-valuetext', '20 poses with turns about different axes locate the mount.');
+    expect(screen.getByTestId('hand-eye-ring')).not.toHaveAttribute('data-open');
+  });
+
+  it('explains why neither sequence locates the mount from one or two poses', () => {
+    renderFigure();
+    const slider = screen.getByRole('slider', { name: /Camera poses/ });
+    for (const name of ['Turn about one axis', 'Turn and tilt']) {
+      fireEvent.click(screen.getByRole('button', { name }));
+      fireEvent.change(slider, { target: { value: '1' } });
+      expect(slider).toHaveAttribute('aria-valuetext', '1 pose gives no motion to compare.');
+      fireEvent.change(slider, { target: { value: '2' } });
+      expect(slider).toHaveAttribute('aria-valuetext', '2 poses give only one turn.');
+      expect(screen.getByTestId('hand-eye-ring')).toHaveAttribute('data-open');
+    }
   });
 
   it('swings the arm to the chosen pose and closes the iris to its gap, ending on the drawing of that pose', async () => {
@@ -67,10 +74,9 @@ describe('HandEyePoses', () => {
     const slider = screen.getByRole('slider', { name: /Camera poses/ });
     fireEvent.change(slider, { target: { value: '12' } });
     const blades = () => screen.getByTestId('hand-eye-blades').getAttribute('d');
-    const target = armDrawing(armFor(poseDirection(11)), irisGap(12)).pieces.find((piece) => piece.kind === 'fill' && piece.paint === 'blades');
+    const target = armDrawing(armFor(poseDirection(11)), 0).pieces.find((piece) => piece.kind === 'fill' && piece.paint === 'blades');
     await waitFor(() => expect(blades()).toBe(target && 'd' in target ? target.d : ''), { timeout: 3000 });
-    expect(screen.getByTestId('hand-eye-ring')).toHaveAttribute('data-gap', irisGap(12).toFixed(3));
-    expect(screen.queryByRole('button', { name: /pose/i })).toBeNull();
+    expect(screen.getByTestId('hand-eye-ring')).not.toHaveAttribute('data-open');
   });
 
   it('links the minimum and the plateau to their sources and describes the stage', () => {
@@ -78,9 +84,9 @@ describe('HandEyePoses', () => {
     const hrefs = Array.from(screen.getByTestId('hand-eye-source').querySelectorAll('a')).map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual(records.map((r) => r.url));
     const stage = screen.getByRole('img', { name: /checkerboard on the bench/ });
-    expect(document.getElementById(stage.getAttribute('aria-describedby') ?? '')).toHaveTextContent(
-      'plateaus after about 12 or 15 samples',
-    );
+    const registered = CHART_DESCRIPTIONS.find((entry) => entry.component === 'HandEyePoses');
+    expect(registered).toBeDefined();
+    expect(document.getElementById(stage.getAttribute('aria-describedby') ?? '')?.textContent).toBe(registered?.text);
   });
 });
 
@@ -124,13 +130,16 @@ describe('HandEyePoses bench model', () => {
     expect(axes.size).toBeGreaterThanOrEqual(3);
   });
 
-  it('opens the iris fully below the minimum and closes it with the square root of the motions beyond it', () => {
-    expect(irisGap(1)).toBe(IRIS_OPEN_GAP);
-    expect(irisGap(2)).toBe(IRIS_OPEN_GAP);
-    expect(irisGap(3)).toBeLessThan(IRIS_OPEN_GAP);
-    for (const n of [4, 6, 12, 15, 20]) expect(irisGap(n) * tighterThanMinimum(n)).toBeCloseTo(irisGap(3), 9);
-    // Past about a dozen poses it barely closes: the last eight poses close it less than the fourth pose alone.
-    expect(irisGap(12) - irisGap(20)).toBeLessThan(irisGap(3) - irisGap(4));
+  it('keeps the level sweep at one height throughout the motion between recorded poses', () => {
+    const start = poseDirection(0, 'one-axis');
+    for (let i = 1; i < MAX_POSES; i++) {
+      const end = poseDirection(i, 'one-axis');
+      expect(end[2]).toBeCloseTo(start[2], 9);
+      const halfway = lookBetween(start, end, 0.5, 'one-axis');
+      expect(halfway[2]).toBeCloseTo(start[2], 9);
+      expect(Math.hypot(...halfway)).toBeCloseTo(1, 9);
+      expect(lookBetween(start, end, 1, 'one-axis')[0]).toBeCloseTo(end[0], 9);
+    }
     expect(pegsFor(7)).toHaveLength(7);
     expect(pegsFor(7).filter((peg) => peg.newest)).toHaveLength(1);
   });

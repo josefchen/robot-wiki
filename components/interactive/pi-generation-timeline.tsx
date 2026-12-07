@@ -4,6 +4,7 @@ import { useId, useRef, useState } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { TableScroll } from '@/components/ui';
 import { ChartDescription } from '@/components/ui/chart-description';
+import { useHydrated } from '@/components/ui/use-hydrated';
 import { InstrumentFigure, InstrumentReset, PlotStage } from '@/components/ui/instrument';
 import { FigureStage } from '@/components/motion/figure-frame';
 import {
@@ -139,6 +140,7 @@ export function PiGenerationTimeline({
   className,
 }: PiGenerationTimelineProps) {
   const uid = useId();
+  const hydrated = useHydrated();
   const descriptionId = `${uid}-description`;
   const tableCaptionId = `${uid}-table`;
   const [selectedId, setSelectedId] = useState(defaultSelected);
@@ -148,6 +150,7 @@ export function PiGenerationTimeline({
     PI_GENERATIONS.find((g) => g.id === selectedId) ?? PI_GENERATIONS[0];
   const citationFor = useCitationLookup();
   const citation = citationFor(selected.citationId);
+  const catalog = citationFor('openpi-repo-2024');
   const frontier = openWeightsFrontier();
   const behind = generationsBehind();
   const plotted = PI_GENERATIONS.filter(isPlotted);
@@ -170,6 +173,9 @@ export function PiGenerationTimeline({
   // The one place a model button is written, so every name keeps the same
   // label, pressed state and arrow-key order wherever it sits.
   const nameButton = (g: PiGeneration) => {
+    if (!hydrated) {
+      return <span key={g.id} className="inline-flex min-h-8 items-center px-1.5 font-sans text-[13px] text-text">{g.name}</span>;
+    }
     const i = PI_GENERATIONS.indexOf(g);
     return (
       <button
@@ -190,6 +196,9 @@ export function PiGenerationTimeline({
           } else if (e.key === 'ArrowLeft') {
             e.preventDefault();
             select(i - 1);
+          } else if (e.key === 'Home' || e.key === 'End') {
+            e.preventDefault();
+            select(e.key === 'Home' ? 0 : PI_GENERATIONS.length - 1);
           }
         }}
         className={NAME_CLASS}
@@ -207,27 +216,26 @@ export function PiGenerationTimeline({
       figureId="pi-generation-timeline"
       className={className}
       kicker="Physical Intelligence's models"
-      heading="A new model every few months; three can be downloaded"
+      heading="Which π models can you download from openpi?"
       controls={
         <dl className="grid basis-full gap-y-3 font-sans leading-normal text-text" data-testid="generation-download-summary">
           <div className="grid gap-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-x-4">
-            <dt><p className="text-[14px] text-text-dim">Physical Intelligence&apos;s releases</p></dt>{' '}
-            <dd><p className="text-[18px] font-semibold">A new model every few months</p></dd>{' '}
+            <dt><p className="text-[14px] text-text-dim">Downloadable checkpoints</p></dt>{' '}
+            <dd><p className="text-[18px] font-semibold">π0, π0-FAST and π0.5</p></dd>{' '}
           </div>{' '}
           <div className="grid gap-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-x-4">
-            <dt><p className="text-[14px] text-text-dim">Confirmed downloads</p></dt>{' '}
+            <dt><p className="text-[14px] text-text-dim">Hosted access</p></dt>{' '}
             <dd>
-              <p className="text-[18px] font-semibold">Only the first three models</p>{' '}
-              <p className="mt-1 text-[14px]">No later model is listed for download; the newest are offered through a hosted API.</p>
+              <p className="text-[14px]">The Pi API beta runs a model on the lab&apos;s servers and returns actions to the caller.</p>
             </dd>
           </div>
         </dl>
       }
-      adjust={
+      adjust={hydrated && (
         <InstrumentReset
           onClick={() => select(PI_GENERATIONS.findIndex((g) => g.id === defaultSelected))}
         />
-      }
+      )}
       stage={
         <FigureStage
           footer={
@@ -240,11 +248,11 @@ export function PiGenerationTimeline({
                 <span className="font-semibold text-text">{selected.name}</span>
                 <span className="text-text-dim">{selected.dateLabel}</span>
                 <span className="text-text-dim">
-                  trained model {weightsLabel(selected)}
+                  Checkpoint access · {weightsLabel(selected)}
                 </span>
               </div>
               <div className="mt-1 max-w-[65ch] text-text">{selected.plain}</div>
-              <div className="mt-1 text-text-dim">The star in π*0.6 marks π0.6 further trained through practice and coaching.</div>
+              {selected.id === 'pistar06' && <div className="mt-1 text-text-dim">The star marks π0.6 further trained through practice and coaching.</div>}
             </div>
           }
         >
@@ -252,7 +260,7 @@ export function PiGenerationTimeline({
             data-testid="generation-track"
             role="group"
             aria-label="Select a generation"
-            className="@container max-w-[520px]"
+            className="@container max-w-[520px] pt-1.5"
           >
             <div className="grid min-h-18">
               {COLUMNS.map((column) => {
@@ -269,7 +277,7 @@ export function PiGenerationTimeline({
                     <span
                       aria-hidden="true"
                       className={cx(
-                        'w-px bg-border-strong',
+                        'w-px bg-border-strong', // taste-skill-ignore: connects a staggered name to its source month on the axis.
                         column.members[0].id === 'pi07'
                           ? 'h-18 min-[320px]:h-10'
                           : raised ? 'h-10' : 'h-2',
@@ -397,12 +405,11 @@ export function PiGenerationTimeline({
           </div>
         </FigureStage>
       }
-      caption="Physical Intelligence ships a model every few months; only the first three are listed for download."
+      caption="Each point marks a publication month. The filled points identify models in openpi’s checkpoint catalog."
       method={
         <>
           <div>
-            &quot;Downloadable&quot; means listed in the openpi catalog at commit 215abfb, not
-            licensed; the pinned catalog ends at {frontier.name}.
+            The pinned catalog ends at {frontier.name}. Its checkpoint list matched the live README on 4 December 2026. Its September 2025 release notes date the π0.5 download, five months after the paper.
           </div>
           <div>
             {behind} model entries not in the pinned catalog have unverified weight availability.
@@ -414,7 +421,7 @@ export function PiGenerationTimeline({
                 architecture, contribution and source.
               </caption>
               <thead>
-                <tr className="border-b border-border-strong">
+                <tr>
                   <th scope="col" className={TABLE_HEADER_CELL}>Model</th>
                   <th scope="col" className={TABLE_HEADER_CELL}>Source month</th>
                   <th scope="col" className={TABLE_HEADER_CELL}>Weights</th>
@@ -471,7 +478,8 @@ export function PiGenerationTimeline({
             >
               {citation.label}
             </a>
-            ; download status from the openpi catalog of downloadable trained models.
+            .{' '}
+            {catalog && <a data-brand-control-id="control:link-focus" href={catalog.url} className="underline-offset-2">Check the openpi download catalog</a>}
           </span>
         ) : (
           'Download status from the openpi catalog of downloadable trained models.'

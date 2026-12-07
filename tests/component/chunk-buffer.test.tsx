@@ -60,9 +60,15 @@ describe('ChunkBuffer', () => {
   it('draws the still pose: a deck of 16 just after an answer landed, every slot full, no words in the drawing', () => {
     render(<ChunkBuffer />);
     expect(screen.getByText('13 actions bridge 250 milliseconds at 50 commands a second')).toBeInTheDocument();
-    expect(screen.getByTestId('chunk-rate-comparison')).toHaveTextContent('Gemini Robotics replies About 250 milliseconds per reply Each reply carries a chunk of actions. Robot\'s control clock Needs 50 commands each second. 13 or more actions per reply cover the wait. Fewer leave the arm idle.');
+    const comparison = screen.getByTestId('chunk-rate-comparison');
+    const timing = screen.getByTestId('chunk-timing');
+    expect(comparison).toContainElement(timing);
+    expect(comparison).toContainElement(screen.getByTestId('chunk-minimum'));
     expect(screen.getByTestId('chunk-minimum')).toHaveTextContent('13 or more actions per reply cover the wait. Fewer leave the arm idle.');
-    expect(screen.getByTestId('chunk-timing')).toHaveTextContent('Gemini Robotics replies About 250 milliseconds per reply Each reply carries a chunk of actions. Robot\'s control clock Needs 50 commands each second.');
+    expect(timing).toContainElement(screen.getByTestId('chunk-reply'));
+    expect(timing).toContainElement(screen.getByTestId('chunk-control-clock'));
+    expect(screen.getByTestId('chunk-reply')).toHaveTextContent('Gemini Robotics replies About 250 milliseconds per reply Each reply carries a chunk of actions.');
+    expect(screen.getByTestId('chunk-control-clock')).toHaveTextContent("Robot's control clock Needs 50 commands each second.");
     expect(screen.getByTestId('chunk-reply')).toBeVisible();
     expect(screen.getByTestId('chunk-control-clock')).toBeVisible();
     expect(screen.getByTestId('chunk-reply').nextElementSibling).toContainElement(screen.getByTestId('chunk-drawing'));
@@ -92,7 +98,7 @@ describe('ChunkBuffer', () => {
     expect(drawing).toHaveAttribute('data-filled', '50');
     expect(screen.getByTestId('chunk-stage-frame').querySelector('[data-readout]')).toHaveTextContent('16 per chunk · the arm never waits');
     const svg = drawing.querySelector('svg')!;
-    expect(svg).toHaveAccessibleName(/^A card feeder representing queued actions; the robot arm is not drawn\./);
+    expect(svg).toHaveAccessibleDescription(/A card feeder representing queued actions; the robot arm is not drawn\./);
     expect(screen.getByTestId('chunk-stage-frame').querySelector('[data-anatomy-hint]')).toHaveTextContent('Card feeder as action queue. Empty belt slots: moments the arm waits.');
     expect(svg.querySelectorAll('text, title, desc, foreignObject')).toHaveLength(0);
     expect(svg.textContent).toBe('');
@@ -105,7 +111,7 @@ describe('ChunkBuffer', () => {
   it('describes the drawing with the method paragraph that explains the feeder', () => {
     render(<ChunkBuffer />);
     const svg = screen.getByTestId('chunk-drawing').querySelector('svg')!;
-    expect(document.getElementById(svg.getAttribute('aria-describedby') ?? '')).toHaveTextContent(
+    expect(document.getElementById(svg.getAttribute('aria-describedby')?.split(' ')[0] ?? '')).toHaveTextContent(
       /^The feeder is that arithmetic made of parts:/,
     );
   });

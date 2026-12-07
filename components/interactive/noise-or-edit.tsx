@@ -1,7 +1,9 @@
 'use client';
 
+import { FigureReplayButton } from '@/components/motion/figure-replay-button';
+
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
-import { INSTRUMENT_SECONDARY_CONTROL_CLASS, InstrumentFigure, PresetGroup } from '@/components/ui/instrument';
+import { InstrumentFigure, PresetGroup } from '@/components/ui/instrument';
 import { AnatomyStage } from '@/components/iso/anatomy-stage';
 import { Dots, IsoFigure, Line, Solid } from '@/components/iso/react/draw';
 import { asksForStillness } from '@/components/iso/react/live';
@@ -133,7 +135,7 @@ export function NoiseOrEdit({ className }: { className?: string }) {
       controls={
         <>
           <PresetGroup<ModeId> label="What each learning method may change" presets={MODES.map((option) => ({ ...option, label: option.id === 'noise' ? 'Starting guess only (DSRL)' : 'Guess and movement edit (EXPO)' }))} value={mode} onChange={choose} testId="noise-or-edit" />
-          <button
+          <FigureReplayButton
             type="button"
             data-brand-control-id="control:secondary-action"
             data-pagefind-ignore
@@ -148,10 +150,10 @@ export function NoiseOrEdit({ className }: { className?: string }) {
               else setMotion({ kind: 'run', mode, from: poseRef.current, start: performance.now() });
             }}
             data-testid="noise-or-edit-run"
-            className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
+            onMotionReduced={() => jumpTo(mode)}
           >
             {running ? 'Stop the search' : 'Run the search'}
-          </button>
+          </FigureReplayButton>
         </>
       }
       stage={
@@ -167,7 +169,8 @@ export function NoiseOrEdit({ className }: { className?: string }) {
               width={WIDTH}
               height={HEIGHT}
               describedBy={drawingId}
-              label={`A frozen pear-shaped cam, turned by a dial, pushes a follower and a slide that carries a lit peg over a fixture plate. A darker strip on the plate marks every place the cam can put the peg; the hole lies just past it. ${
+              label="Cam and peg comparing two ways to adapt a policy"
+              description={`A frozen pear-shaped cam, turned by a dial, pushes a follower and a slide that carries a lit peg over a fixture plate. A darker strip on the plate marks every place the cam can put the peg; the hole lies just past it. ${
                 landed === 'in'
                   ? 'With the micrometer edit added, the peg has dropped into the hole.'
                   : landed === 'short'

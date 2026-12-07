@@ -1,79 +1,33 @@
-import { cx } from '@/lib/utils';
+import { LINK_LENGTHS } from '@/lib/planar-fk';
 
-/**
- * DhParameterTable: the Denavit-Hartenberg parameters of the planar 3R arm
- * shown in the module's FK visualizer. Static, server-renderable, no client
- * state. The overflow-x-auto wrapper keeps the table inside its own scroll
- * container on narrow viewports (no page-level horizontal scroll).
- */
-
-const ROWS = [
-  { joint: '1 (shoulder)', theta: 'θ1', d: '0', a: '1.00', alpha: '0' },
-  { joint: '2 (elbow)', theta: 'θ2', d: '0', a: '0.75', alpha: '0' },
-  { joint: '3 (wrist)', theta: 'θ3', d: '0', a: '0.55', alpha: '0' },
+const JOINTS = ['shoulder', 'elbow', 'wrist'];
+const PARAMETERS = [
+  ['θ', 'joint angle'], ['d', 'joint offset'], ['a', 'link length'], ['α', 'link twist'],
 ];
-
-// Four of these headers are mathematical notation, not prose labels, so the
-// header row must never carry a case transform: uppercasing would render θi as
-// ΘI and αi as ΑΙ (indistinguishable from the ai column's AI), and DH
-// convention writes d and a lowercase.
-const HEADER = ['Joint i', 'θi', 'di', 'ai', 'αi'];
 
 export function DhParameterTable({ className }: { className?: string }) {
   return (
-    <div
-      // The overflow-x-auto wrapper is a scrollable region on narrow
-      // viewports and needs keyboard access (axe scrollable-region-focusable),
-      // matching the surgical/swarm/orbital table convention.
-      tabIndex={0}
-      role="region"
-      aria-label="Denavit-Hartenberg parameters of the planar 3R arm"
-      data-brand-surface-id="surface:flat"
-      className={cx(
-        'overflow-x-auto rounded-md border border-border bg-surface',
-        className,
-      )}
-    >
-      <table className="w-full min-w-[420px] border-collapse text-left">
-        <caption className="sr-only">
-          Denavit-Hartenberg parameters of the planar three-joint arm. All
-          twists and offsets are zero, so only the link lengths and joint
-          angles remain.
+    <div className={className}>
+      <table className="booktabs text-left" aria-label="Denavit-Hartenberg parameters of the planar 3R arm">
+        <caption>
+          The link lengths (a<sub>i</sub>) use the upper arm as the unit. Offsets and twists are zero in this planar arm.
         </caption>
         <thead>
-          <tr className="border-b border-border">
-            {HEADER.map((text) => (
-              <th
-                key={text}
-                scope="col"
-                className="px-4 py-2.5 font-mono text-[11px] font-medium text-text-dim"
-              >
-                {text}
-              </th>
+          <tr>
+            <th scope="col">Joint</th>
+            {PARAMETERS.map(([symbol, meaning]) => (
+              <th key={symbol} scope="col" aria-label={symbol + 'i, ' + meaning}>{symbol}<sub>i</sub></th>
             ))}
           </tr>
         </thead>
         <tbody>
-          {ROWS.map((row) => (
-            <tr key={row.joint} className="border-b border-border last:border-b-0">
-              <th
-                scope="row"
-                className="whitespace-nowrap px-4 py-2.5 align-top font-mono text-xs font-medium text-text"
-              >
-                {row.joint}
-              </th>
-              <td className="px-4 py-2.5 align-top font-mono text-xs text-text">
-                {row.theta}
-              </td>
-              <td className="px-4 py-2.5 align-top font-mono text-xs text-text">
-                {row.d}
-              </td>
-              <td className="px-4 py-2.5 align-top font-mono text-xs text-text">
-                {row.a}
-              </td>
-              <td className="px-4 py-2.5 align-top font-mono text-xs text-text">
-                {row.alpha}
-              </td>
+          {JOINTS.map((joint, index) => (
+            <tr key={joint}>
+              <th scope="row" className="font-normal">{index + 1} ({joint})</th>
+              <td>θ<sub>{index + 1}</sub></td>
+              <td>0</td>
+              <td>{LINK_LENGTHS[index].toFixed(2)}</td>
+              <td>0</td>
             </tr>
           ))}
         </tbody>

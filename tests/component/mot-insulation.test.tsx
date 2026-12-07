@@ -147,6 +147,18 @@ describe('MotInsulation', () => {
     expect(screen.queryByTestId(/gradient-cross-/)).not.toBeInTheDocument();
   });
 
+  it('describes the active features in the forward pass and the empty backward pass', () => {
+    render(<MotInsulation />);
+    for (const blocked of [true, false]) {
+      goTo('forward', blocked, 5);
+      expect(screen.getByTestId('mot-diagram')).toHaveAccessibleDescription(/reads features from 5 of 8 illustrated backbone layers/);
+      expect(screen.getByTestId('mot-diagram')).not.toHaveAccessibleDescription(/gradient/i);
+    }
+    goTo('backward', false, 0);
+    expect(screen.getByTestId('mot-diagram')).toHaveAccessibleDescription(/first layer has yet to receive a gradient/);
+    expect(screen.getByRole('meter')).toHaveAttribute('aria-valuenow', '0');
+  });
+
   it('toggling the stop-gradient off switches to the backward view with crossing gradients and a full layer count', () => {
     render(<MotInsulation />);
     fireEvent.click(stopGradientToggle());

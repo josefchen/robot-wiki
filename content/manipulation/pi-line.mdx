@@ -5,7 +5,7 @@ domain: manipulation
 slug: pi-line
 order: 5
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-06"
 citations:
   - pi0-2024
   - pi0-fast-2025
@@ -70,13 +70,19 @@ The action expert conditions on features from all layers of a pretrained <Term i
 
 This is <Term id="flow-matching">flow matching</Term>, which replaced the <Term id="action-tokenization">discrete action tokens</Term> of earlier VLAs. During training, noise $\varepsilon$ is mixed with ground truth actions along a straight line, $A_t^\tau = \tau A_t + (1 - \tau)\varepsilon$, and the model learns the direction $u = A_t - \varepsilon$ <Cite id="pi0-2024" />. Flow matching has advantages over diffusion-based approaches in that straight-line paths remain valid under coarse timesteps <Cite id="rectified-flow-2022" /> and train more efficiently <Cite id="lipman-flow-matching-2022" />.
 
-| Model | Released | Backbone | Action output | Weights |
+The first report and the public weight release can have different dates. The [openpi catalog](https://github.com/Physical-Intelligence/openpi#base-models) lists the three base checkpoints below <Cite id="openpi-repo-2024" />.
+
+<ColumnComparison label="Compare π models by" initial="Weights in openpi">
+
+| Model | First report | Vision-language backbone | Action output | Weights in openpi |
 | --- | --- | --- | --- | --- |
-| π0 | October 2024 <Cite id="pi0-blog-2024" /> | PaliGemma 3B <Cite id="paligemma-2024" /> | 300M expert, 10 steps <Cite id="pi0-2024" /> | Open <Cite id="openpi-repo-2024" /> |
-| π0-FAST | January 2025 <Cite id="pi-fast-blog-2025" /> | Same as π0 <Cite id="pi0-fast-2025" /> | FAST tokens <Cite id="pi0-fast-2025" /> | Open |
-| π0.5 | April 2025 <Cite id="pi05-2025" /> | PaliGemma <Cite id="pi05-2025" /> | 300M expert, FAST tokens in training <Cite id="knowledge-insulation-paper-2025" /> | Open |
+| π0 | October 2024 <Cite id="pi0-blog-2024" /> | PaliGemma 3B <Cite id="paligemma-2024" /> | 300M expert, 10 steps <Cite id="pi0-2024" /> | `pi0_base` |
+| π0-FAST | January 2025 <Cite id="pi-fast-blog-2025" /> | Same as π0 <Cite id="pi0-fast-2025" /> | FAST tokens <Cite id="pi0-fast-2025" /> | `pi0_fast_base` |
+| π0.5 | April 2025 <Cite id="pi05-2025" /> | PaliGemma <Cite id="pi05-2025" /> | 300M expert, FAST tokens in training <Cite id="knowledge-insulation-paper-2025" /> | `pi05_base` |
 | π0.6 | November 2025 <Cite id="pi06-model-card-2025" /> | Gemma 3 4B <Cite id="gemma3-2025" /> | About 860M expert, 5 steps <Cite id="pi06-model-card-2025" /> | Not listed |
-| π0.7 | April 2026 <Cite id="pi07-2026" /> | About 5B in all <Cite id="pi07-2026" /> | 5 steps <Cite id="pi07-2026" /> | Not listed |
+| π0.7 | April 2026 <Cite id="pi07-2026" /> | Gemma 3 4B (about 5B parameters in the full model) <Cite id="pi07-2026" /> | 860M action expert, 5 steps <Cite id="pi07-2026" /> | Not listed |
+
+</ColumnComparison>
 
 ## π0: one model, seven robots
 
@@ -94,7 +100,9 @@ Also: π0 to π0.5 paused between chunks <Cite id="pi-real-time-chunking-blog-20
 
 ## π0-FAST compresses actions into tokens
 
-With per-step action tokens, neighboring tokens at high control rates are highly similar, so policies using such tokens did not make progress bussing tables at 20 Hz <Cite id="pi0-fast-2025" />. FAST instead encodes a second of actions using ideas borrowed from frequency-domain compression techniques like JPEG <Cite id="pi0-fast-2025" /> <Cite id="pi-fast-blog-2025" />.
+The baseline policy encoded actions one time step at a time. It made no progress clearing a table at 20 Hz or folding a T-shirt laid flat at 50 Hz. FAST compresses a one-second block of actions into a shorter sequence of tokens <Cite id="pi0-fast-2025" /> <Cite id="pi-fast-blog-2025" />.
+
+The basket test adds two steps before folding. The robot has to lift a garment from the pile and spread it flat <Cite id="pi0-fast-2025" />. [Follow the folding run in figure 10](https://arxiv.org/html/2501.09747v1#S6.F10)
 
 <Image id="pi0-fast-laundry-folding-2025" />
 
@@ -104,7 +112,9 @@ With per-step action tokens, neighboring tokens at high control rates are highly
 
 π0.5 controls mobile manipulation robots in unseen homes. It generates a language subtask ("pick up the plate"), followed by actions <Cite id="pi05-2025" />, similar to PI's Hi Robot <Cite id="hi-robot-blog-2025" />. Ablation studies show that removing data from other robots decreases task performance, and removing web data mainly hurts instruction following <Cite id="pi05-2025" />.
 
-Knowledge Insulation trains the expert and backbone simultaneously, but prevents gradients from flowing from the expert into the backbone. π0 required 7.5 times the training steps to match it on table bussing <Cite id="knowledge-insulation-paper-2025" />. While openpi trains π0.5 using Knowledge Insulation, it only releases the flow-matching heads <Cite id="openpi-repo-2024" />, so others reimplement both <Cite id="garg-self-demonstrated-control-2026" />.
+<span id="what-the-openpi-release-contains" />
+
+Knowledge insulation trains the action expert and the vision-language backbone together, while blocking the expert’s gradients from updating the backbone. On table bussing, π0 needed 7.5 times as many training steps to reach comparable performance <Cite id="knowledge-insulation-paper-2025" />. Physical Intelligence released its π0.5 checkpoint and flow-matching implementation in openpi <Cite id="openpi-repo-2024" />. Garg and colleagues rebuilt the FAST action-token training for their experiments and left out subtask generation <Cite id="garg-self-demonstrated-control-2026" />.
 
 <span id="π06-and-π06-the-line-goes-closed" />
 
@@ -129,10 +139,13 @@ MEM gives π0.6 up to fifteen minutes of memory from video and a written summary
 Also: air-fryer coaching with no new teleoperation <Cite id="pi07-blog-2026" />; [human video](/manipulation/cross-embodiment/) in π0.5, about twice as good on human-only scenarios <Cite id="pi-human-to-robot-2025" />.
 
 <span id="where-the-open-weights-stop" />
+<span id="open-weights-stop-at-π05" />
 
-## Open weights stop at π0.5
+## Which checkpoints does openpi list?
 
-openpi provides base checkpoints for π0, π0-FAST and π0.5 as well as checkpoints fine-tuned on DROID, ALOHA and LIBERO <Cite id="openpi-repo-2024" />. PI released openpi on February 4, 2025; according to PI, the openpi checkpoints can be fine-tuned using 1 to 20 hours of data to perform a variety of tasks <Cite id="openpi-blog-2025" />. π0.6 and π0.7 checkpoints are not listed on openpi; PI's most recent models have been available through the Pi API beta since October 13, 2026 <Cite id="pi-api-beta-2026" />.
+Physical Intelligence released openpi on 4 February 2025 <Cite id="openpi-blog-2025" />. Its checkpoint catalog, checked on 6 December 2026, lists π0, π0-FAST and π0.5, with further versions tuned for particular robots or benchmarks. π0.5's paper appeared in April 2025. The repository dates the checkpoint release to September. The catalog leaves public downloads for π0.6 and π0.7 unverified <Cite id="openpi-repo-2024" />.
+
+The Pi API beta, announced on 13 October 2026, offers another way to use a policy. Your robot sends observations to the lab's service and receives actions. To fine-tune a local copy, you need the weights. For a worked example of how the choice of checkpoint changes what the robot can do, see [the Franka arm comparison](/manipulation/generalist-policies/#which-checkpoint-produced-the-benchmark-score) <Cite id="pi-api-beta-2026" />.
 
 Also: DROID, 76,000 real trajectories <Cite id="droid-2024" />; LIBERO, 130 simulated tasks <Cite id="libero-2023" />; π0.5 on Jetson AGX Thor <Cite id="jetson-ai-lab-openpi-thor" />; PI's reported \$20 billion valuation talks <Cite id="bloomberg-pi-20b-2026" />.
 
@@ -147,5 +160,5 @@ Each rival ran its own comparison.
 | DeepMind's π0 re-implementation | Beat the public π0 checkpoint <Cite id="gemini-robotics-2025" /> |
 | OpenVLA-OFT | Beat π0 fine-tuned with its default recipe <Cite id="openvla-oft-2025" /> |
 | Meituan-Robotics-0 | Beat π0.5 on three real tasks under matched corrections <Cite id="meituan-mr0-2026" /> |
-| Runway Praxis-1 | 46.2% against π0.5's 28.0% on RoboLab-120 <Cite id="runway-praxis-1-open-2026" /> |
+| Runway Praxis-1 DROID | 46.2% against π0.5's 28.0% on RoboLab-120 in simulation <Cite id="runway-praxis-1-open-2026" /> |
 | GR00T 2 | Sorted 86% of conveyor items; π0.5 sorted 0% <Cite id="gr00t-2-2026" /> |

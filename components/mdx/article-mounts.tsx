@@ -134,7 +134,6 @@ export {
   GaitSupport,
   JamOverhead,
   TactileSlip,
-  SenseAvoid,
   Clip,
 } from './lazy-mounts';
 

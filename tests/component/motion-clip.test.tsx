@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { Clip } from '@/components/motion/clip';
 import { getMotionClip } from '@/lib/motion-clips';
@@ -24,6 +25,14 @@ describe('<Clip>', () => {
     expect(video).toHaveAttribute('aria-label', `${clip.title} (${clip.status})`);
     expect(video).toHaveAttribute('controls');
     expect(video).toHaveAttribute('preload', 'none');
+  });
+
+  it('leaves the native controls and picture exposed before scripts arrive', () => {
+    const html = renderToStaticMarkup(<Clip id="kalman-episode" />);
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    expect(doc.querySelector('video[controls][poster]')).not.toBeNull();
+    expect(doc.querySelector('[data-testid="motion-clip-play"]')).toBeNull();
+    expect(doc.querySelector('[data-motion-clip-poster]')).toBeNull();
   });
 
   it('never sets an autoplay attribute', () => {

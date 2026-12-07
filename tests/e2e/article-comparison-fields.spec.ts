@@ -1,0 +1,73 @@
+import { expect, test } from '@playwright/test';
+
+const comparisons = [
+  ['/adjacent/drones/', 'Compare control families by'],
+  ['/adjacent/autonomous-vehicles/', 'Compare driving stages by'],
+  ['/classical/motion-planning/', 'Compare arm planners by'],
+  ['/classical/motion-planning/', 'Compare full-body planners by'],
+  ['/data-hardware/data-bottleneck/', 'Compare scaling results by'],
+  ['/data-hardware/research-arms-compared/', 'Compare arm specifications by'],
+  ['/data-hardware/research-arms-compared/', 'Compare arm interfaces and prices by'],
+  ['/data-hardware/teleop-rigs/', 'Show rig column'],
+  ['/frontier/competing-theses/', 'Compare the evidence by'],
+  ['/rl-sim2real/motion-retargeting/', 'Compare retargeters by'],
+  ['/classical/perception/', 'Compare depth sensors by'],
+  ['/classical/state-estimation/', 'Compare learned estimators by'],
+  ['/data-hardware/data-bottleneck/', 'Compare training approaches by'],
+  ['/manipulation/pi-line/', 'Compare π models by'],
+  ['/world-models/model-based-robot-learning/', 'Compare robot training studies by'],
+] as const;
+
+test.describe('Reading comparative results on a phone without scripting', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 844 }, contextOptions: { reducedMotion: 'reduce' } });
+
+  for (const [route, label] of comparisons) {
+    test(label, async ({ page }) => {
+      await page.goto(route);
+      const regions = page.locator('[data-reading-fields]').filter({ has: page.locator('label', { hasText: label }) });
+      await expect(regions).toHaveCount(1);
+      for (const region of await regions.all()) {
+        const selector = region.getByRole('combobox', { name: label, exact: true });
+        const table = region.getByRole('table');
+        const headers = await table.locator('thead th').allTextContents();
+        const fields = await selector.locator('option').allTextContents();
+        expect(fields).toEqual([...headers.slice(1), 'All columns']);
+        const rowCount = await table.getByRole('row').count();
+
+        await selector.focus();
+        await selector.press('Home');
+        for (const [i, field] of fields.slice(0, -1).entries()) {
+          if (i > 0) await selector.press('ArrowDown');
+          await expect(table.getByRole('columnheader')).toHaveCount(2);
+          await expect(table.getByRole('columnheader').last()).toHaveText(field);
+          expect(await table.evaluate(el => el.scrollWidth <= el.parentElement!.clientWidth + 1)).toBe(true);
+          await expect(table.getByRole('row')).toHaveCount(rowCount);
+        }
+
+        await selector.press('End');
+        await expect(table.getByRole('columnheader')).toHaveCount(headers.length);
+        await selector.press('Home');
+        await page.emulateMedia({ media: 'print' });
+        await expect(selector).toBeHidden();
+        await expect(table.getByRole('columnheader')).toHaveCount(headers.length);
+        await page.emulateMedia({ media: 'screen' });
+      }
+    });
+  }
+});
+
+test('the rig comparison keeps its active sort when a different column is shown', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/data-hardware/teleop-rigs/');
+  const region = page.locator('[data-reading-fields]');
+  const selector = region.getByRole('combobox', { name: 'Show rig column' });
+  await region.getByRole('button', { name: 'Sort by Cost' }).press('Enter');
+  const row = region.getByRole('row').nth(1);
+  await expect(row).toContainText('ALOHA-class');
+  await selector.selectOption('Sources');
+  await expect(region.locator('caption')).toContainText('Sorted by cost, descending');
+  await expect(row.getByRole('link', { name: 'ACT recording setup' })).toBeVisible();
+  await page.getByRole('button', { name: 'Reset', exact: true }).first().press('Enter');
+  await expect(selector).toHaveValue('Cost');
+  await expect(row).toContainText('GELLO');
+});

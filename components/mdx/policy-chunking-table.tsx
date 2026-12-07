@@ -1,180 +1,85 @@
 'use client';
 
-import type { ReactNode } from 'react';
-import { METHODS } from '@/data/methods';
-import { Badge, Table, type Column } from '@/components/ui';
+import { useId } from 'react';
+import { Table, type Column } from '@/components/ui';
+import { POLICY_SETUPS, executedSteps, type PolicySetup } from '@/data/policy-execution';
 
-/** Reported examples, not universal deployment defaults. Source scope is visible
- * beside each value; null means applicable but not disclosed, never n/a.
- * Client boundary is required because Table columns contain render functions.
- */
-const NOT_DISCLOSED: ReactNode = <span className="text-text-dim">not disclosed</span>;
-const octo = METHODS.find((method) => method.id === 'octo')!;
-const pi0 = METHODS.find((method) => method.id === 'pi0')!;
-const model = (id: string) => METHODS.find(method => method.id === id)!;
-type PolicyRow = {
-  policy: string;
-  year: number;
-  /** Predicted action horizon H. */
-  horizon: number | null;
-  /** Control frequency in Hz (policy-side rate). */
-  frequencyHz: number | null;
-  horizonNote?: string;
-  frequencyNote?: string;
-  representation: string;
-  open: boolean | null;
-  weightsNote?: string;
-};
+const unreported = <span className="text-text-dim">not disclosed</span>;
 
-const ROWS: PolicyRow[] = [
-  {
-    policy: 'RT-1',
-    year: 2022,
-    horizon: 1,
-    frequencyHz: 3,
-    frequencyNote: 'Everyday Robots commanded control',
-    representation: '256 discrete bins per dim',
-    open: model('rt-1').openWeights,
-    weightsNote: model('rt-1').weightsNote,
-  },
-  {
-    policy: 'ACT',
-    year: 2023,
-    horizon: 100,
-    frequencyHz: 50,
-    representation: 'CVAE decoder, continuous k x 14',
-    open: model('act').openWeights,
-    weightsNote: model('act').weightsNote,
-  },
-  {
-    policy: 'Diffusion Policy',
-    year: 2023,
-    horizon: 16,
-    frequencyHz: 10,
-    representation: 'DDPM over action chunks',
-    open: true,
-  },
-  {
-    policy: 'Octo',
-    year: 2024,
-    horizon: octo.actionHorizon.planned,
-    horizonNote: 'ALOHA finetuning: executes 12 of 64; not universal',
-    frequencyHz: octo.controlFrequencyHz,
-    frequencyNote: octo.controlFrequencyNote,
-    representation: 'diffusion action head (chunked)',
-    open: true,
-  },
-  {
-    policy: 'π0',
-    year: 2024,
-    horizon: pi0.actionHorizon.planned,
-    horizonNote: 'Executes 16 on UR5e/Franka; 25 on other evaluated robots',
-    frequencyHz: pi0.controlFrequencyHz,
-    frequencyNote: pi0.controlFrequencyNote,
-    representation: 'flow matching, continuous',
-    open: true,
-  },
-  {
-    policy: 'π0.5',
-    year: 2025,
-    horizon: 50,
-    horizonNote: model('pi05').actionHorizon.note,
-    frequencyHz: 50,
-    frequencyNote: model('pi05').controlFrequencyNote,
-    representation: 'paper: flow matching + FAST supervision; openpi: flow head only',
-    open: true,
-    weightsNote: model('pi05').weightsNote,
-  },
-  {
-    policy: 'π0.6',
-    year: 2025,
-    horizon: model('pi06').actionHorizon.planned,
-    horizonNote: model('pi06').actionHorizon.note,
-    frequencyHz: model('pi06').controlFrequencyHz,
-    frequencyNote: model('pi06').controlFrequencyNote,
-    representation: 'continuous-action flow matching; FAST backbone supervision during training',
-    open: model('pi06').openWeights,
-    weightsNote: model('pi06').weightsNote,
-  },
-  {
-    policy: 'π0.7',
-    year: 2026,
-    horizon: model('pi07').actionHorizon.planned,
-    horizonNote: model('pi07').actionHorizon.note,
-    frequencyHz: model('pi07').controlFrequencyHz,
-    frequencyNote: model('pi07').controlFrequencyNote,
-    representation: 'continuous-action flow matching; FAST backbone supervision during training',
-    open: model('pi07').openWeights,
-    weightsNote: model('pi07').weightsNote,
-  },
-  {
-    policy: 'GR00T N1.7',
-    year: 2026,
-    horizon: 40,
-    frequencyHz: null,
-    frequencyNote: model('gr00t-n1-7').controlFrequencyNote,
-    horizonNote: model('gr00t-n1-7').actionHorizon.note,
-    representation: 'flow-matching DiT head, relative EEF',
-    open: true,
-    weightsNote: model('gr00t-n1-7').weightsNote,
-  },
-  {
-    policy: 'GR00T 2',
-    year: 2026,
-    horizon: null,
-    horizonNote: model('gr00t-2').actionHorizon.note,
-    frequencyHz: model('gr00t-2').controlFrequencyHz,
-    frequencyNote: model('gr00t-2').controlFrequencyNote,
-    representation: 'one diffusion transformer denoises future video and the action chunk together',
-    open: model('gr00t-2').openWeights,
-    weightsNote: model('gr00t-2').weightsNote,
-  },
-  {
-    policy: 'Helix 02',
-    year: 2026,
-    horizon: null,
-    horizonNote: model('helix-02').actionHorizon.note,
-    frequencyHz: 200,
-    representation: 'S1 joint targets (200 Hz), tracked by S0 actuator commands (1 kHz)',
-    open: model('helix-02').openWeights,
-    weightsNote: model('helix-02').weightsNote,
-  },
-];
+function executionSummary(row: PolicySetup): string {
+  const used = executedSteps(row.executed);
+  if (used === null) return 'Steps used undisclosed';
+  if (row.planned === 1 && row.executed === 1) return 'Uses the one predicted step';
+  if (row.planned === null) return `Uses ${used} ${row.executed === 1 ? 'step' : 'steps'} per call`;
+  return `Uses ${used} of ${row.planned} steps`;
+}
 
-const COLUMNS: Column<PolicyRow>[] = [
-  { key: 'policy', header: 'Policy', sortable: true },
+const columns: Column<PolicySetup>[] = [
+  {
+    key: 'policy', header: 'Policy and setup', sortable: true,
+    render: row => <a href={`/manipulation/comparison-matrix/#method-${row.methodId}`}>{row.policy}</a>,
+  },
   { key: 'year', header: 'Year', sortable: true, numeric: true },
+  { key: 'planned', header: 'Steps in plan', sortable: true, numeric: true },
   {
-    key: 'horizon',
-    header: 'Horizon H',
-    sortable: true,
+    key: 'executed',
+    header: 'Steps used',
     numeric: true,
-    render: (row) => <>{row.horizon ?? NOT_DISCLOSED}{row.horizonNote ? <span className="block font-sans text-xs text-text-dim">{row.horizonNote}</span> : null}</>,
+    render: row => executedSteps(row.executed) ?? unreported,
   },
   {
     key: 'frequencyHz',
-    header: 'Control Hz',
+    header: 'Targets per second',
     sortable: true,
+    sortValue: row => row.frequencyHz ?? row.rateChoices?.[0] ?? null,
     numeric: true,
-    render: (row) => <>{row.frequencyHz ?? NOT_DISCLOSED}{row.frequencyNote ? <span className="block font-sans text-xs text-text-dim">{row.frequencyNote}</span> : null}</>,
-  },
-  { key: 'representation', header: 'Action representation' },
-  {
-    key: 'open',
-    header: 'Weights',
-    render: (row) =>
-      <>{row.open === null ? NOT_DISCLOSED : row.open ? <Badge variant="ok">downloadable</Badge> : <Badge>not released</Badge>}{row.weightsNote ? <span className="block font-sans text-xs text-text-dim">{row.weightsNote}</span> : null}</>,
+    render: row => (
+      <>
+        {row.rateChoices?.join(' or ') ?? row.frequencyHz ?? unreported}
+        {row.rateNote && <span className="mt-1 block font-sans text-sm leading-snug text-text">{row.rateNote}</span>}
+      </>
+    ),
   },
 ];
 
-export function PolicyChunkingTable() {
+export function PolicyChunkingTable({ className }: { className?: string }) {
+  const viewId = useId();
   return (
-    <Table
-      interactiveId="PolicyChunkingTable"
-      caption="Every policy after RT-1 predicts a chunk. Each action horizon and rate is its source's own setup."
-      columns={COLUMNS}
-      rows={ROWS}
-      initialSort={{ key: 'year', direction: 'asc' }}
-    />
+    <div className={className} data-article-interactive="PolicyChunkingTable">
+      <input id={viewId} type="checkbox" className="peer mr-2 hidden accent-accent max-md:inline-block" data-brand-control-id="control:selection" />
+      <label htmlFor={viewId} className="hidden min-h-10 cursor-pointer items-center font-sans text-sm max-md:inline-flex">Use the wide table</label>
+      <div className="hidden peer-checked:block md:block">
+        <Table
+          caption="Each row compares a prediction with the steps used before the next policy call. Rates count targets sent to the controller."
+          columns={columns}
+          rows={POLICY_SETUPS}
+          initialSort={{ key: 'year', direction: 'asc' }}
+        />
+      </div>
+      <section aria-label="Steps used before the next policy call" className="hidden max-md:block peer-checked:hidden" data-pagefind-ignore>
+        <p className="my-2 font-sans text-base">Open a setup to compare its plan length and target rate.</p>
+        {POLICY_SETUPS.map(row => (
+          <details key={row.policy} className="group my-2">
+            <summary className="cursor-pointer py-2 font-semibold">
+              {row.policy}
+              <span className="block pl-4 font-normal text-text-dim group-open:hidden">
+                {executionSummary(row)}
+              </span>
+            </summary>
+            <dl className="mb-4 mt-1 grid grid-cols-[minmax(7rem,max-content)_1fr] gap-x-4 gap-y-2 pl-4 text-base leading-snug">
+              {columns.slice(1).map(column => (
+                <div key={column.key} className="contents">
+                  <dt className="font-sans">{column.header}</dt>
+                  <dd className="m-0 font-semibold">
+                    {column.render ? column.render(row) : row[column.key] == null ? unreported : String(row[column.key])}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <a className="mb-3 ml-4 inline-block" href={`/manipulation/comparison-matrix/#method-${row.methodId}`}>Policy sources and weights</a>
+          </details>
+        ))}
+      </section>
+    </div>
   );
 }

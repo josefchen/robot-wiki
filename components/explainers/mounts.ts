@@ -23,13 +23,13 @@ export const EXPLAINER_MOUNTS = {
   arm: {
     article: 'data-hardware/hardware-taxonomy',
     linkedFrom: ['classical/kinematics'],
-    caption: 'Each motor holds up every part beyond it, so the motors nearest the base need the most strength.',
+    caption: 'Stretching the arm moves its weight farther from the shoulder, so the shoulder lift must work harder.',
     cue: 'Pull the arm apart in the figure below, then guess which motor works hardest to hold it out straight.',
   },
   humanoid: {
     article: 'rl-sim2real/humanoid-wbc',
     linkedFrom: ['data-hardware/hardware-taxonomy'],
-    caption: "Most of a humanoid's motors keep it standing and walking, and its battery decides how long it can work.",
+    caption: "On the standard Unitree G1, twelve of the twenty-three joint motors move the legs.",
     cue: "Tap a body region in the figure below to see how a humanoid's motors are shared between legs, arms and hands.",
   },
   hand: {
@@ -42,31 +42,31 @@ export const EXPLAINER_MOUNTS = {
     article: 'classical/kinematics',
     linkedFrom: [],
     caption: "To reach a cup an arm must work out every joint's angle, and some spots stay out of reach.",
-    cue: "Move the shoulder slider in the figure below to trace the hand's path, then drag the cup and watch the arm work out an angle for every joint.",
+    cue: 'Turn the shoulder in the figure below, then move the cup and check which joint angles the model finds.',
   },
   upright: {
     article: 'rl-sim2real/legged-locomotion',
     linkedFrom: ['rl-sim2real/humanoid-wbc'],
-    caption: 'Four feet give a robot a wide patch to balance over and two feet a tiny one, so a pushed humanoid must step.',
+    caption: 'The same forward shift takes the standing humanoid past its front toes while the dog still has feet ahead of its weight.',
     cue: 'Push the dog and the humanoid in the figure below to see why fewer feet on the ground make balance harder.',
   },
   flying: {
     article: 'adjacent/drones',
     linkedFrom: [],
-    caption: 'A drone has no wings or rudder, so it moves and turns only by changing how fast each propeller spins.',
+    caption: 'This quadcopter tilts to redirect the lift from its four propellers.',
     cue: 'Make the drone in the figure below climb, fly forward and turn, and watch its four propeller speeds change.',
   },
   path: {
     article: 'classical/motion-planning',
     linkedFrom: [],
-    caption: 'A robot rarely knows the way around an obstacle in advance, but random safe steps grown into a tree find one.',
-    cue: 'Drag the shelf in the figure below and the tree of random safe steps regrows around it to the goal.',
+    caption: 'The planner keeps collision-free steps and traces them backward from the goal to find a path.',
+    cue: 'Move the shelf in the figure below to check whether the previous path still fits before the planner searches again.',
   },
   grip: {
     article: 'classical/grasp-planning',
     linkedFrom: [],
-    caption: 'A finger can push only at a limited slant before it slides, which is why a tilted grip lets go.',
-    cue: 'Tilt the grip in the figure below and pick a surface to find where the pinch lets go.',
+    caption: 'Compare the friction each pad can supply with the force needed to lift the block without turning it.',
+    cue: 'Set the tilt in the figure below, then vary the squeeze to find when the same contacts can lift the block.',
   },
   mug: {
     article: 'classical/scene-representation',
@@ -77,19 +77,19 @@ export const EXPLAINER_MOUNTS = {
   whereami: {
     article: 'classical/state-estimation',
     linkedFrom: [],
-    caption: 'A robot never knows exactly where it is: moving makes it less sure and each landmark it sees makes it surer.',
+    caption: 'A fresh landmark reading narrows the rover’s cloud, even when its guess moves farther from the simulated position.',
     cue: 'Drive the robot in the figure below: its cloud of doubt grows as it moves and shrinks when it spots a landmark.',
   },
   puppeteer: {
     article: 'data-hardware/teleop-rigs',
     linkedFrom: ['manipulation/bc-foundations'],
     caption: 'A person steers a copy of the arm, the robot mirrors it, and every moment becomes an example to imitate.',
-    cue: "Drag the copy's hand in the figure below and the robot arm mirrors it, recording each moment.",
+    cue: 'Move the leader hand in the figure below and record a movement to see how often the demonstration is sampled.',
   },
   worlds: {
     article: 'rl-sim2real/parallel-sim-rl',
     linkedFrom: ['rl-sim2real/sim2real-transfer'],
-    caption: 'Practice in thousands of slightly different simulated worlds makes the real world just one more variation.',
+    caption: 'Many simulated robots can train one walking policy, and a test on a real floor reveals which skills transfer.',
     cue: 'Zoom out in the figure below to see thousands of copies of one robot practice at once, then shuffle their worlds.',
   },
 } as const satisfies Record<ExplainerId, ExplainerMount>;

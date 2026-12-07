@@ -8,6 +8,12 @@ export type OutlineItem = { id: string; text: string };
  */
 export const ARTICLE_START_ID = 'article-start';
 
+export const ARTICLE_END_HEADINGS = {
+  seeAlso: { id: 'see-also-heading', text: 'See also' },
+  linkedFrom: { id: 'linked-from-heading', text: 'Linked from' },
+  references: { id: 'references-heading', text: 'References' },
+} as const;
+
 const ESCAPABLE = '\\`*_{}[]()#+-.!$';
 // Private-use stand-ins keep an escaped character out of the math and
 // emphasis rules: `\$122 to \$70,000` is two literal dollars, not a math span.

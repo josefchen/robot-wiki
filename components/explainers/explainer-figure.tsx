@@ -5,6 +5,7 @@ import { FigureFrame, FigureStage } from '@/components/motion/figure-frame';
 import { POSTER_SIZE } from './catalog';
 import { EXPLAINER_MOUNTS } from './mounts';
 import { EXPLAINER_WORDS, type ExplainerId, type ExplainerWords } from './words';
+import { LessonConclusion } from './lesson-conclusion';
 import './explainers.css';
 
 const START_LABEL = 'Start in 3D';
@@ -156,6 +157,7 @@ export function ExplainerFigure({ id }: { id: ExplainerId }) {
               </ul>
             </>
           ) : null}
+          <LessonConclusion words={words} />
           <div data-x="how" />
         </>
       }

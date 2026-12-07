@@ -202,7 +202,8 @@ export function LoopClosure({ className }: { className?: string }) {
               width={WIDTH}
               height={HEIGHT}
               describedBy={drawingId}
-              label={
+              label="Jointed map showing drift and loop closure"
+              description={
                 closed
                   ? `A jointed chain on a plotting table, a robot's map of one lap around a corridor. With each measured turn ${drift.toFixed(1)} degrees short, the loop is closed: the lit bar's socket sits on the start post, the springs at ${JOINTS} joints share ${words.lap} degrees, and the worst pose lies ${words.worstClosed} m off the plan.`
                   : `A jointed chain on a plotting table, a robot's map of one lap around a corridor. With each measured turn ${drift.toFixed(1)} degrees short, the chain swings wide of the plan and the lit bar, the camera's view of the start, misses the start post by ${words.gap} m.`

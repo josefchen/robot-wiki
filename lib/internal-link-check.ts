@@ -67,6 +67,24 @@ export function documentHrefs(document: Document): string[] {
   return [...document.querySelectorAll('[href]')].map((element) => element.getAttribute('href') ?? '');
 }
 
+/** Named destinations and links a reader can follow in the exported HTML. */
+export function documentSections(document: Document) {
+  const targets = new Set([...document.querySelectorAll('[id]')].map(node => node.id));
+  for (const anchor of document.querySelectorAll<HTMLAnchorElement>('a[name]')) targets.add(anchor.name);
+  const links: { href: string; route: string; id: string }[] = [];
+  for (const anchor of document.querySelectorAll<HTMLAnchorElement>('a[href*="#"]')) {
+    if (anchor.origin !== document.location.origin) continue;
+    // Browser text directives may follow an element ID or act on their own.
+    const fragment = anchor.hash.slice(1).split(':~:')[0];
+    if (!fragment) continue;
+    let id = fragment;
+    try { id = decodeURIComponent(fragment); } catch { /* A literal % can be part of an ID. */ }
+    if (id.toLowerCase() === 'top') continue;
+    links.push({ href: anchor.getAttribute('href')!, route: anchor.pathname, id });
+  }
+  return { targets, links };
+}
+
 /** The internal links of one page that redirect or do not resolve. */
 export function inspectPageLinks(
   page: string,

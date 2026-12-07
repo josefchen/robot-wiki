@@ -75,7 +75,7 @@ describe('chart data anchors match published numbers', () => {
     const byId = new Map(ROBOT_POINTS.map((p) => [p.id, p]));
     expect(byId.get('droid')?.magnitude).toBe(350);
     expect(byId.get('egodex')?.magnitude).toBe(829);
-    expect(byId.get('tri-lbm')?.magnitude).toBe(1700);
+    expect(byId.get('tri-lbm')?.magnitude).toBe(468);
     // AgiBot World Beta publishes 2,976.4 h alongside its million
     // trajectories; the ~100k h estimate that circulated is not the
     // dataset's own figure.
@@ -91,7 +91,7 @@ describe('chart data anchors match published numbers', () => {
     expect(byId.get('egodex')?.estimated).toBe(false);
     expect(byId.get('egoscale')?.estimated).toBe(false);
     expect(byId.get('agibot')?.estimated).toBe(false);
-    expect(byId.get('tri-lbm')?.estimated).toBe(true);
+    expect(byId.get('tri-lbm')?.estimated).toBe(false);
   });
 
   it('points are sorted ascending by magnitude and all cite a registry id', () => {
@@ -126,14 +126,15 @@ describe('formatters', () => {
     expect(formatHours(1_000_000)).toBe('1.0M h');
   });
 
-  it('formats durations, switching to months under one year', () => {
+  it('formats durations in years, months and days', () => {
     expect(formatDuration(1)).toBe('1.0 yr');
     expect(formatDuration(10)).toBe('10.0 yr');
     expect(formatDuration(100)).toBe('100 yr');
     expect(formatDuration(142.857)).toBe('143 yr');
     expect(formatDuration(14_285.7)).toBe('14,286 yr');
     expect(formatDuration(0.5)).toBe('6 mo');
-    expect(formatDuration(0.04)).toBe('1 mo');
+    expect(formatDuration(0.04)).toBe('15 d');
+    expect(formatDuration(0.02, 'long')).toBe('7 days');
   });
 
   it('formats token counts', () => {

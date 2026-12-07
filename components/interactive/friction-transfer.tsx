@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/instrument';
 import { AnatomyStage } from '@/components/iso/anatomy-stage';
 import { Dots, IsoFigure, Line, Solid } from '@/components/iso/react/draw';
-import { asksForStillness, follow, useInView, useLoop, useReadout } from '@/components/iso/react/live';
+import { follow, useInView, useLoop, useReadout } from '@/components/iso/react/live';
 import { LiveSolid, writeSolid } from '@/components/iso/live-solid';
 import {
   CARRIAGE_FRONT,
@@ -63,10 +63,8 @@ import {
  * front rack's strips.
  *
  * The numbers are the authored teaching model in lib/sim2real.ts, not
- * trained policies or robot data. Until the reader touches it, an idle
- * tour slides the plate through a few floors; it waits while the figure is
- * off screen, never runs under reduced motion, and stops for good at the
- * reader's first touch, so it never moves a floor the reader chose.
+ * trained policies or robot data. Moving the floor or changing the practice
+ * range updates both walkers for the same test.
  */
 
 /** The real floor the figure opens on: a little more slippery than the practice floor, as a real floor is never the simulated one. */
@@ -75,7 +73,7 @@ export const OPENING_REAL_MU = 0.65;
 /** The real floor in words, against the one practice floor. */
 export function floorWords(mu: number): string {
   const gap = mu - MU_TRAIN;
-  if (Math.abs(gap) < 0.025) return 'same as the practice floor';
+  if (formatMu(mu) === formatMu(MU_TRAIN)) return 'same as the practice floor';
   if (gap < -0.25) return 'much more slippery';
   if (gap < 0) return 'a bit more slippery';
   return gap > 0.25 ? 'much grippier' : 'a bit grippier';
@@ -96,24 +94,16 @@ export function readoutFor(mu: number, range: number): string {
   return `Tries without a fall: one-floor robot ${formatPct(pointSuccess(mu))}, many-floor robot ${formatPct(drSuccess(mu, range))}`;
 }
 
-/** The note under the drawing: what the dials say right now. */
-function noteFor(mu: number, range: number): string {
-  const point = pointSuccess(mu);
-  const dr = drSuccess(mu, range);
-  if (Math.abs(mu - MU_TRAIN) < 0.025) return 'On its own practice floor the one-floor robot does best';
-  if (point >= dr) return 'Close to its practice floor the one-floor robot still does best';
-  if (dr < 0.2) return 'Past every practice strip, both robots mostly fall';
-  if (Math.abs(mu - MU_TRAIN) <= range + 1e-9) return 'Off its one floor the one-floor robot falls; the many-floor robot keeps going';
-  return 'Past the front rack the many-floor robot starts to fall too';
+/** The drawing uses a 50% success threshold for each robot’s pose. */
+function poseNote(oneFloor: number, manyFloors: number): string {
+  const backStands = standsAt(oneFloor);
+  const frontStands = standsAt(manyFloors);
+  if (backStands && frontStands) return 'Both robots stand.';
+  if (!backStands && !frontStands) return 'Both robots topple.';
+  return backStands ? 'Only the one-floor robot stands.' : 'Only the many-floor robot stands.';
 }
 
-/** The idle tour: the practice floor, then floors either side, held a while each. */
-export const TOUR = [0.8, 0.55, 0.35, 0.65, 1.05, 1.35, 0.65] as const;
-const TOUR_START_MS = 1400;
-const TOUR_HOLD_MS = 3200;
-
-/** The one line under the drawing that says what to do and which robot is which. */
-export const HINT = 'Slide the blue plate, the real floor · back robot practiced on one floor · front robot practiced on the run of strips';
+export const HINT = `Move the floor slider. The back robot practiced at friction ${formatMu(MU_TRAIN)}. The front robot practiced on the range of floor strips.`;
 
 /** Each robot's share of tries without a fall, and so whether it stands. */
 const sharesAt = (mu: number, range: number): Record<Needle, number> => ({ back: pointSuccess(mu), front: drSuccess(mu, range) });
@@ -239,33 +229,7 @@ export function FrictionTransfer({
     kick();
   }, [realMu, range, kick]);
 
-  // ------------------------------------------------------------ the idle tour
-  const tourOver = useRef(false);
-  const tourStep = useRef(0);
-  const touched = () => {
-    tourOver.current = true;
-  };
-  useEffect(() => {
-    if (!visible || asksForStillness()) return;
-    let timer = 0;
-    const next = (delay: number) => {
-      timer = window.setTimeout(() => {
-        const focusInside = anchor.current?.closest('[data-figure-frame]')?.contains(document.activeElement) ?? false;
-        if (tourOver.current || focusInside) {
-          tourOver.current = true;
-          return;
-        }
-        setRealMu(TOUR[tourStep.current % TOUR.length]);
-        tourStep.current += 1;
-        next(TOUR_HOLD_MS);
-      }, delay);
-    };
-    if (!tourOver.current) next(TOUR_START_MS);
-    return () => window.clearTimeout(timer);
-  }, [visible, anchor]);
-
   function reset() {
-    touched();
     setRealMu(defaultRealMu);
     setRange(defaultRange);
   }
@@ -334,13 +298,13 @@ export function FrictionTransfer({
       figureId="friction-transfer"
       className={className}
       kicker="Domain randomization"
-      heading="One-floor robot wins on its floor; many-floor robot copes widely"
+      heading="Which robot keeps its footing as the floor changes?"
       controls={
         <ControlField>
           {/* The setting reads as one phrase: a value on its own read as a second label. */}
           <ControlLabel htmlFor={`${uid}-real-mu`} className="justify-start">
             <span>
-              Real floor: <span className="text-text">{floorWords(realMu)}</span>
+              Real floor: <span className="text-text">{formatMu(realMu)} ({floorWords(realMu)})</span>
             </span>
           </ControlLabel>
           <input
@@ -351,10 +315,7 @@ export function FrictionTransfer({
             max={Math.round(MU_MAX * 100)}
             step={1}
             value={Math.round(realMu * 100)}
-            onPointerDown={touched}
-            onKeyDown={touched}
             onChange={(e) => {
-              touched();
               setRealMu(Number(e.target.value) / 100);
             }}
             aria-label={`Real floor: ${floorWords(realMu)}; real floor friction, currently ${formatMu(realMu)}`}
@@ -378,10 +339,7 @@ export function FrictionTransfer({
               max={Math.round(DR_RANGE_MAX * 100)}
               step={5}
               value={Math.round(range * 100)}
-              onPointerDown={touched}
-              onKeyDown={touched}
               onChange={(e) => {
-                touched();
                 setRange(Number(e.target.value) / 100);
               }}
               aria-label={`Range of practice floors: ${spreadWords(range)}, ${stripsWord(floors.length)} in the front rack, plus or minus ${formatMu(range)}`}
@@ -397,12 +355,12 @@ export function FrictionTransfer({
           viewWidth={WIDTH}
           hint={HINT}
           readout={readoutFor(realMu, range)}
-          status="Illustrative teaching model, not measured robot data"
+          status="These rates come from an illustrative model of floor friction."
           data-testid="floor-test-bed"
           data-real-mu={formatMu(realMu)}
         >
           <IsoFigure width={WIDTH} height={HEIGHT} label={label} describedBy={descriptionId}>
-            <g ref={anchor} onPointerDown={touched}>
+            <g ref={anchor}>
               {PARTS.map((part, index) => {
                 if (part.kind !== 'slot') return <PartView key={index} part={part} />;
                 if (part.slot === 'rack-back') {
@@ -447,32 +405,28 @@ export function FrictionTransfer({
           </IsoFigure>
         </AnatomyStage>
       }
-      caption="Robots practice on simulated floors that never match a real floor exactly, so engineers vary the floors on purpose."
+      caption={
+        <>
+          <span data-testid="friction-note">{poseNote(point, dr)}</span>{' '}
+          The drawing tips a robot when its chance of crossing falls below 50%.
+        </>
+      }
       method={
         <>
           <p>
-            The task in this example is walking across a floor without falling, and each dial reads the share of tries
-            that end without a fall. The drawing is a floor test bed. Its scale runs from slippery at the left to grippy
-            at the right: friction {formatMu(MU_MIN)} to {formatMu(MU_MAX)}, with a slot in each rack for every 0.05.
-            A floor strip&apos;s grit shows its grip: the closer its rows of dots, the grippier it is. The back rack
-            holds the one floor the one-floor robot practiced on, friction {formatMu(MU_TRAIN)}. The front rack holds
-            the floors the many-floor robot practiced on, here {stripsWord(floors.length)} from {floorSpan(range)}, a
-            half-width of {formatMu(range)} either side of the practice floor; &quot;Adjust more&quot; widens or narrows it.
-            The blue plate on the carriage is the real floor, and its two tabs point at the same friction in both racks.
-            Each robot&apos;s chest dial reads the share of its tries that end without a fall, and a robot is drawn
-            toppled when more than half of its tries end in a fall.
+            The two tabs on the blue plate line up the robots on the same test floor. The scale runs from slippery
+            ({formatMu(MU_MIN)}) to grippy ({formatMu(MU_MAX)}) in steps of 0.05. Closer dots mark grippier strips.
+            The back rack holds one practice strip at {formatMu(MU_TRAIN)}. The front rack holds {stripsWord(floors.length)},
+            covering {floorSpan(range)}. Open “Adjust more” to change the practice range.
           </p>
-          <p data-testid="friction-note">{noteFor(realMu, range)}.</p>
           <p data-testid="ft-explanation">
-            On this real floor, friction <span data-testid="real-mu-readout">{formatMu(realMu)}</span>, the one-floor
-            robot gets through <span data-testid="point-readout">{formatPct(point)}</span> of tries and the many-floor
-            robot <span data-testid="dr-readout">{formatPct(dr)}</span>. The numbers are made-up formulas, not trained
-            policies or robot data: the one-floor robot&apos;s share is a bell around its practice floor, peak{' '}
-            {formatPct(pointSuccess(MU_TRAIN))}; the many-floor robot holds{' '}
-            <span data-testid="dr-peak-label">{formatPct(drPeak(range))}</span> across its strips and falls away past
-            them. That plateau is 0.93 minus 0.55 times the half-width, so a wider rack copes with more floors but does a
-            little worse on each: 74% at half-width 0.35 and 57% at 0.65. That cost is a local assumption, not a paper
-            result, and domain randomization has no measured universal law of this shape.
+            At friction <span data-testid="real-mu-readout">{formatMu(realMu)}</span>, the model predicts a crossing
+            rate of <span data-testid="point-readout">{formatPct(point)}</span> for the one-floor robot and{' '}
+            <span data-testid="dr-readout">{formatPct(dr)}</span> for the many-floor robot. The first peaks at{' '}
+            {formatPct(pointSuccess(MU_TRAIN))} on its practice floor. The second holds at{' '}
+            <span data-testid="dr-peak-label">{formatPct(drPeak(range))}</span> across its practice range and drops
+            outside it. The model sets that level to 0.93 minus 0.55 times the half-width. Widening the range from
+            ±0.35 to ±0.65 lowers it from 74% to 57%. This trade-off is an assumption of the example.
           </p>
           <ChartDescription
             id={descriptionId}

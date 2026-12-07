@@ -66,7 +66,9 @@ export const WIDGET_CITATION_IDS = {
   ],
   DeploymentDashboard: () => DEPLOYMENT_ROWS.map((row) => row.sourceId),
   GeneralistReleaseTimeline: () =>
-    GENERALIST_RELEASES.map((release) => release.citationId),
+    GENERALIST_RELEASES.flatMap((release) =>
+      release.accessCitationId ? [release.citationId, release.accessCitationId] : [release.citationId],
+    ),
   HandComparison: () =>
     DEXTEROUS_HANDS.flatMap((hand) =>
       [hand.sourceId, hand.secondarySourceId, hand.tactileSourceId].filter(
@@ -75,7 +77,7 @@ export const WIDGET_CITATION_IDS = {
     ),
   HierarchyTimescales: () => HIERARCHY_SYSTEMS.map((system) => system.citationId),
   MotInsulation: () => [KNOWLEDGE_INSULATION_CITATION_ID],
-  PiGenerationTimeline: () => PI_GENERATIONS.map((generation) => generation.citationId),
+  PiGenerationTimeline: () => ['openpi-repo-2024', ...PI_GENERATIONS.map((generation) => generation.citationId)],
   Ros2PolicyLayout: () => [
     'ros2-qos-2026',
     'tf2-docs-2026',

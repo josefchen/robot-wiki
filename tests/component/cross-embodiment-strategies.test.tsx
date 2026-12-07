@@ -45,6 +45,12 @@ describe('CrossEmbodimentStrategies', () => {
     expect(notes).toHaveLength(1);
     expect(notes[0].textContent).toBe("One model can learn fromhuman videos and robot moves");
     // The full strips, their readouts, the detail and Reset sit in Adjust more.
+    const blocked = [...container.querySelectorAll('[data-overview-cell][data-filled="false"]')];
+    expect(blocked).toHaveLength(2);
+    for (const cell of blocked) {
+      expect(cell).toHaveTextContent('No input');
+      expect(cell.querySelector('rect')).toBeNull();
+    }
     const adjust = container.querySelector('details[data-figure-fold="adjust"]')!;
     expect(adjust).toContainElement(screen.getByTestId('row-arm'));
     expect(adjust).toContainElement(screen.getByTestId('strategy-detail'));

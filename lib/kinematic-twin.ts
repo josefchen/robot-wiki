@@ -74,16 +74,17 @@ export function poseFor(links: Links, [x, z]: readonly [number, number]): Pose {
 /** Whole degrees, as the readout and the dials' reading show them. */
 export const degrees = (pose: Pose): Pose => ({ shoulder: Math.round(pose.shoulder), elbow: Math.round(pose.elbow) });
 
-/** The readout: the leader's two readings, which the robot is sent as they are. */
-export function readoutFor(pose: Pose): string {
-  const { shoulder, elbow } = degrees(pose);
-  return `Shoulder ${shoulder} degrees · elbow ${elbow} degrees`;
+/** The command and the reached position for each of the two joint dials. */
+export function readoutFor(leader: Pose, robot: Pose): string {
+  const sent = degrees(leader);
+  const reached = degrees(robot);
+  return `Shoulder ${sent.shoulder} sent, ${reached.shoulder} reached\nElbow ${sent.elbow} sent, ${reached.elbow} reached`;
 }
 
 /** A joint slider's value, in words; it carries both readings, as the readout does. */
 export function valueTextFor(pose: Pose): string {
   const { shoulder, elbow } = degrees(commandFor(pose));
-  return `Leader's shoulder ${shoulder} degrees and elbow ${elbow} degrees; the robot is sent ${shoulder} and ${elbow}`;
+  return `Leader setting, shoulder ${shoulder} degrees and elbow ${elbow} degrees`;
 }
 
 /** "Move the leader" plays this long, in seconds. */

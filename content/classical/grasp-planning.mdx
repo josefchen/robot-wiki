@@ -1,12 +1,13 @@
 ---
 title: "Grasp Planning"
-description: "How to tell from geometry whether finger placements can hold an object against any push: friction cones, the grasp wrench space, force closure and learned grasping."
+description: "Which pulls and twists can a robot grasp resist? Try different finger placements and friction, then compare the model's predictions with grasp experiments."
 domain: classical
 slug: grasp-planning
 order: 5
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-07"
 citations:
+  - mujoco-friction-bound-2026
   - murray-li-sastry-1994
   - modern-robotics-2017
   - nguyen-1988
@@ -30,6 +31,7 @@ citations:
   - kirkpatrick-mishra-yap-1992
   - pokorny-kragic-2013
   - firmgrasp-2026
+  - beveridge-nayar-grasp-force-2026
   - weisz-allen-2012
   - rubert-grasp-metrics-2017
   - li-sastry-1988
@@ -65,11 +67,13 @@ import { GraspWrenchLab } from '@/components/interactive/grasp-wrench-lab';
 
 import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
-Grasp planning asks where the fingers should touch an object and how hard they should press <Cite id="bicchi-kumar-2000" />. With suitable placement and enough friction, two hard point contacts can give force closure in the plane and three in space. The contacts can then resist a push or twist in any direction the object can move.
+Grasp planning asks where the fingers should touch and how hard they need to press <Cite id="bicchi-kumar-2000" />. Two fingertips can balance a pull through the center of a block and still leave it free to twist. To test for <Term id="force-closure">force closure</Term>, ask whether the contacts can balance a push or twist in every direction the block can move, given enough squeeze <Cite id="modern-robotics-2017" />.
 
-Lynch and Park illustrate the [planar grasp on p. 490 (PDF)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=508) and the [three-contact spatial grasp on p. 491 (PDF)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=509). Two point contacts in space leave the object free to twist about the line joining them.
+With friction, two well-placed hard point contacts can suffice in the plane. Two in space leave the object free to twist about the line joining them. Lynch and Park illustrate the [planar pair on p. 490 (PDF)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=508) and a [three-contact spatial grasp on p. 491 (PDF)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=509).
 
 <Image id="care-o-bot-grasping-2010" />
+
+Try the square with a finger at the middle of each edge. From the starting grasp, open **Adjust more**, choose **Add contact** once, then set **Surface friction** to zero. Predict which of the eight pulls will hold. Could the fingers also balance a twisting load?
 
 <GraspWrenchLab className="my-6" />
 
@@ -82,7 +86,7 @@ Lynch and Park illustrate the [planar grasp on p. 490 (PDF)](https://hades.mech.
   <Stat label="Frictionless, spatial" value="≥7" note="point contacts for first-order form closure" />
 </div>
 
-Contact models describe the set of forces that can be exerted by a finger on an object <Cite id="salisbury-roth-1983" />. If contacts are modeled as frictionless, then fingers can only exert forces along the surface normal; with friction modeled by Coulomb's law, the magnitude of tangential forces $f^t$ that a fingertip can exert before slipping increases proportionally to the normal force $f^n$, with proportionality constant $\mu$ <Cite id="murray-li-sastry-1994" />:
+Contact models describe which forces a finger can exert on an object <Cite id="salisbury-roth-1983" />. A frictionless fingertip can only push perpendicular to the surface. With friction, it can also push sideways. In Coulomb’s model, the normal force $f^n$ and the friction coefficient $\mu$ set the largest sideways force $f^t$ the contact can sustain before it slips <Cite id="murray-li-sastry-1994" />.
 
 $$
 \lVert f^t \rVert \le \mu \, f^n
@@ -92,11 +96,21 @@ The contact forces allowed at a point form a cone about the inward normal direct
 
 <ExplainerFigure id="grip" />
 
+How much squeeze does this lift take? The model gives the block a weight of 2 N and the plastic pads a friction coefficient of 0.3. With a 5 N squeeze per finger, each pad can supply up to 1.50 N of friction. Level fingers need 1 N each. Tilt the gripper 12° and the horizontal pushes at different heights would turn the block. Keeping it upright would take 2.32 N upward at the lower finger and 0.32 N downward at the upper one. The contact line still fits inside both cones, yet the lower finger runs out of friction.
+
+Beveridge and Nayar measured how much squeeze real produce needed. On a robot with two sensing jaws, they relaxed the grip at the tested pose until each fruit or vegetable began to slip. Across 29 items, a fixed 3 N per jaw held in 100% of the reported grasps, with a mean absolute error of 1.99 N per jaw relative to the measured minimum. Their touch-and-vision method held in 97% and reduced that error to 0.21 N. Both figures matter when an extra squeeze can bruise the object <Cite id="beveridge-nayar-grasp-force-2026" />.
+
 Cutkosky classifies grasps as either power or precision: power grasps enclose the grasped object and precision grasps contact the object using just the fingertips <Cite id="cutkosky-1989" />. Simplified force-closure analysis favors power grasps <Cite id="graspqp-2025" />.
 
 <Image id="schunk-svh-five-finger-hand" />
 
 Also: pressure spread over a contact patch <Cite id="kao-lynch-burdick-2016" />.
+
+### Did the simulator respect its friction limit?
+
+Suppose a simulated gripper holds a block. Before trusting the result, check whether the contact forces obey the simulator’s own friction rule. A MuJoCo solver could stop too soon when the numbers describing a contact had very different scales. The developers corrected this on the development branch on 5 December <Cite id="mujoco-friction-bound-2026" />.
+
+In one test, the allowed length of a force vector is one millionth in the test’s units. Ignoring the limit gives five millionths. The proposed force is **five times the limit**. The test checks that the solver brings it back to one millionth, within numerical tolerance. Predicting a slip on a real block still requires a friction coefficient measured for those surfaces. [Solver test and expected answer](https://github.com/google-deepmind/mujoco/blob/e96607583bb83807d74b74da1b792cb19e402cde/test/engine/engine_util_solve_test.cc#L109-L121)
 
 ## The grasp wrench space holds every wrench the contacts can make
 
@@ -106,7 +120,11 @@ $$
 w_i = \begin{bmatrix} f_i \\ r_i \times f_i \end{bmatrix}
 $$
 
-The <Term id="grasp-wrench-space">grasp wrench space</Term> is the convex hull of the wrenches generated by all contacts along the edges of their friction cones, at unit pressing force <Cite id="roa-suarez-2015" />. Whether or not this space contains the origin can be checked by solving a linear program <Cite id="liu-closure-lp-1999" />.
+In the four-finger example, every frictionless force points straight through the center. Opposing fingers can balance any centered pull, including a diagonal one, yet each force has zero moment about the center. All eight pins rise and the dial stays at zero. Raise friction one step to $\mu = 0.05$. Opposing fingertips can now push sideways in opposite directions, creating a turning moment with zero net force <Cite id="modern-robotics-2017" />.
+
+The dial describes the contacts at this pose. Even a small turn about the center would press the square’s faces into rigid fingertips fixed at the midpoints. Predicting how far the block moves also requires the changing contact geometry and any give in the fingers <Cite id="modern-robotics-2017" />.
+
+The <Term id="grasp-wrench-space">grasp wrench space</Term> describes the forces and torques the fingers can produce together. The figure gives the fingers a shared budget of one unit of normal force. With that budget the possible wrenches form the convex hull of the friction-cone edge wrenches and the zero wrench. Zero itself is always possible by applying no force. The test for closure asks whether the hull surrounds zero in all three planar wrench coordinates <Cite id="roa-suarez-2015" /> <Cite id="liu-closure-lp-1999" />.
 
 Also: convex closure tests with linear matrix inequalities <Cite id="han-trinkle-li-2000" />.
 
@@ -124,9 +142,9 @@ Also: form versus force closure <Cite id="bicchi-1995" />, placing contacts <Cit
 
 ## The epsilon metric scores the weakest direction
 
-Ferrari and Canny's quality $\varepsilon$ is the radius of the largest ball, centered at the origin, that fits inside the grasp wrench space <Cite id="ferrari-canny-1992" />; equivalently, it is the distance from the origin to the nearest face of the grasp wrench space <Cite id="roa-suarez-2015" />. Assuming unit pressing forces, it is the magnitude of the largest disturbance wrench in the worst direction that can be opposed by the grasp.
+Ferrari and Canny's quality $\varepsilon$ is the radius of the largest ball centered at zero that fits inside the grasp wrench space. For a closed grasp it equals the distance to the nearest face. A positive radius tells you how large a disturbance the grasp can oppose even in its weakest direction, under the chosen force budget and torque scale. Here the torque scale uses the square's half-width <Cite id="ferrari-canny-1992" /> <Cite id="roa-suarez-2015" />.
 
-The nominal score does not correlate well with how well a grasp performs. In FIRMGrasp's shake test, the probability that a successful grasp has a higher nominal margin than a failed one is 0.53, barely better than a coin flip <Cite id="firmgrasp-2026" />. The grasp that is most robust to object pose error is usually not the one that maximizes $\varepsilon$ <Cite id="weisz-allen-2012" />.
+FIRMGrasp tested what happens when the assumed friction is wrong. Its simulated shake test included 302 grasps that established contact. The nominal margin ranked a successful grasp above a failed one with probability 0.53. Accounting for uncertainty in friction raised that figure to 0.63. In a separate simulated lift, only 51 of 105 attempts established contact. Among those 51, the corresponding ranking probabilities were 0.67 and 0.78 <Cite id="firmgrasp-2026" />. Errors in object pose can also change which grasp is most robust <Cite id="weisz-allen-2012" />.
 
 Also: pyramid approximation <Cite id="pokorny-kragic-2013" />, wrench subsets <Cite id="kirkpatrick-mishra-yap-1992" />, combined metrics <Cite id="rubert-grasp-metrics-2017" />, task wrench ellipsoids <Cite id="li-sastry-1988" />, differentiable FRoGGeR <Cite id="frogger-2023" />.
 

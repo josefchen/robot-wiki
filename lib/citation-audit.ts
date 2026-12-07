@@ -14,6 +14,8 @@
  * heuristic with its thresholds.
  */
 
+import { MIMEType } from 'node:util';
+import sniffHtmlEncoding from 'html-encoding-sniffer';
 import { normalizeTitle, type ExceptedVerdict, type LinkCheckException } from './citation-links.ts';
 
 /**
@@ -38,6 +40,23 @@ export function parseArchivalCapture(url: string): ArchivalCapture | null {
   const match = ARCHIVE_CAPTURE_RE.exec(url);
   if (!match) return null;
   return { timestamp: match[1], originalUrl: match[2] };
+}
+
+/** A publisher can declare the page encoding in its response or the HTML head. */
+export function decodeCitationHtml(bytes: Uint8Array, contentType: string): string {
+  let transportLayerEncodingLabel: string | undefined;
+  try {
+    transportLayerEncodingLabel = new MIMEType(contentType).params.get('charset') ?? undefined;
+  } catch {
+    // Missing or malformed Content-Type still permits a BOM or meta declaration.
+  }
+  const encoding = sniffHtmlEncoding(bytes, { transportLayerEncodingLabel, defaultEncoding: 'UTF-8' });
+  try {
+    return new TextDecoder(encoding).decode(bytes);
+  } catch {
+    // Some legacy labels have no decoder in the installed ICU build.
+    return new TextDecoder().decode(bytes);
+  }
 }
 
 /** One hop of a redirect chain: the status and the URL that produced it. */

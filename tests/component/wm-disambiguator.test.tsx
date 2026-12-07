@@ -11,15 +11,11 @@ function panelButton(name: RegExp) {
 
 const formButton = (name: string) => screen.getByRole('button', { name });
 
-function chipFor(id: string) {
-  return screen.getByTestId(`use-${id}`);
-}
-
 const describedText = (container: HTMLElement) =>
   container.querySelector('[data-chart-description]')?.textContent ?? '';
 
 describe('WmDisambiguator', () => {
-  it('shows one visible control and keeps the six groups, their uses and a reset under "Adjust more"', () => {
+  it('offers three representations and keeps the six named examples and reset under "Adjust more"', () => {
     const { container } = render(<WmDisambiguator />);
     for (const name of ['Pictures', 'Summary', 'Plain facts']) {
       expect(formButton(name)).toBeInTheDocument();
@@ -30,9 +26,6 @@ describe('WmDisambiguator', () => {
       expect(adjust).toContainElement(panelButton(name));
     }
     expect(adjust).toContainElement(screen.getByRole('button', { name: /reset/i }));
-    for (const id of ['policy-learning', 'planning', 'evaluation', 'data-generation']) {
-      expect(adjust).toContainElement(chipFor(id));
-    }
   });
 
   it('opens on latent dynamics with the compressed summary marked and its own note', () => {
@@ -42,10 +35,9 @@ describe('WmDisambiguator', () => {
     const art = screen.getByTestId('panel-art-latent-dynamics');
     expect(art).toHaveAttribute('data-form', 'summary');
     expect(art).toHaveAttribute('role', 'img');
-    expect(art).toHaveTextContent(/This model imagines only the summary;/);
-    expect(art).toHaveTextContent(/it draws pictures only during training/);
-    expect(chipFor('policy-learning')).toHaveAttribute('data-active', 'true');
-    expect(chipFor('evaluation')).toHaveAttribute('data-active', 'false');
+    expect(art).toHaveTextContent(/DreamerV3 imagines a learned summary/);
+    expect(art).toHaveTextContent(/A decoder helps train that summary/);
+    expect(screen.getByTestId('wm-live-summary')).toHaveTextContent('Example uses include policy learning.');
     expect(screen.getByTestId('selected-readout')).toHaveTextContent(/latent dynamics/i);
   });
 
@@ -86,28 +78,20 @@ describe('WmDisambiguator', () => {
     expect(screen.getByTestId('selected-readout')).toHaveTextContent('JEPA');
     await user.click(formButton('Plain facts'));
     expect(screen.getByTestId('selected-readout')).toHaveTextContent('Structured');
-    expect(chipFor('planning')).toHaveAttribute('data-active', 'true');
+    expect(screen.getByTestId('wm-live-summary')).toHaveTextContent('Example uses include planning.');
   });
 
-  it("selecting a group highlights that group's uses", async () => {
+  it('shows what a reader can do with each forecast, including planning with predicted pixels', async () => {
     const user = userEvent.setup();
     render(<WmDisambiguator />);
     await user.click(panelButton(/generative video/i));
-    expect(panelButton(/generative video/i)).toHaveAttribute('aria-pressed', 'true');
-    expect(panelButton(/latent dynamics/i)).toHaveAttribute('aria-pressed', 'false');
-    expect(chipFor('data-generation')).toHaveAttribute('data-active', 'true');
-    expect(chipFor('evaluation')).toHaveAttribute('data-active', 'true');
-    expect(chipFor('planning')).toHaveAttribute('data-active', 'false');
-    expect(screen.getByText('Not used for')).toBeInTheDocument();
-    expect(screen.getByTestId('selected-readout')).toHaveTextContent(/generative video/i);
-  });
-
-  it('JEPA selection highlights planning and not data generation', async () => {
-    const user = userEvent.setup();
-    render(<WmDisambiguator />);
+    const summary = screen.getByTestId('wm-live-summary');
+    expect(summary).toBeVisible();
+    expect(summary).toHaveTextContent(/Generative video.*planning, evaluation and data generation/);
+    expect(screen.queryByText('Not used for')).not.toBeInTheDocument();
     await user.click(panelButton(/jepa/i));
-    expect(chipFor('planning')).toHaveAttribute('data-active', 'true');
-    expect(chipFor('data-generation')).toHaveAttribute('data-active', 'false');
+    expect(summary).toHaveTextContent(/JEPA.*Example uses include planning\./);
+    expect(panelButton(/generative video/i)).toHaveAttribute('aria-pressed', 'false');
   });
 
   it('reset restores the default selection', async () => {
@@ -118,7 +102,7 @@ describe('WmDisambiguator', () => {
     await user.click(screen.getByRole('button', { name: /reset/i }));
     expect(panelButton(/latent dynamics/i)).toHaveAttribute('aria-pressed', 'true');
     expect(formButton('Summary')).toHaveAttribute('aria-pressed', 'true');
-    expect(chipFor('policy-learning')).toHaveAttribute('data-active', 'true');
+    expect(screen.getByTestId('wm-live-summary')).toHaveTextContent('Example uses include policy learning.');
   });
 
   it('exposes what each paradigm predicts as real text', () => {
@@ -142,12 +126,12 @@ describe('WmDisambiguator', () => {
     const id = selected.getAttribute('aria-describedby');
     const desc = container.querySelector(`[id="${CSS.escape(id!)}"]`);
     expect(desc?.textContent).toMatch(/Dreamer-style/);
-    expect(desc?.textContent).toMatch(/one of 3 families out of 6 that imagine a compressed summary/);
+    expect(desc?.textContent).toMatch(/3 of the 6 examples show a compressed summary/);
     await user.click(panelButton(/jepa/i));
     expect(describedText(container)).toMatch(/never pixels/);
-    expect(describedText(container)).toMatch(/it serves planning\./);
+    expect(describedText(container)).toMatch(/Example uses include planning\./);
     await user.click(panelButton(/structured/i));
-    expect(describedText(container)).toMatch(/the only family of the 6 that imagines plain facts/);
+    expect(describedText(container)).toMatch(/1 of the 6 examples shows plain facts/);
     expect(screen.getByTestId('panel-art-symbolic')).not.toHaveAttribute('aria-hidden');
     expect(screen.getByTestId('panel-art-latent-dynamics')).toHaveAttribute('aria-hidden', 'true');
   });
@@ -156,10 +140,10 @@ describe('WmDisambiguator', () => {
     const user = userEvent.setup();
     render(<WmDisambiguator />);
     expect(screen.getByTestId('wm-live-summary')).toHaveTextContent(/policy learning/i);
-    expect(screen.getByTestId('wm-live-summary')).toHaveTextContent(/Imagines a compressed summary/);
+    expect(screen.getByTestId('wm-live-summary')).toHaveTextContent(/a learned summary, a reward/);
     await user.click(panelButton(/world-action/i));
     expect(screen.getByTestId('wm-live-summary')).toHaveTextContent(/world-action/i);
-    expect(screen.getByTestId('wm-live-summary')).toHaveTextContent(/Imagines the next picture/);
+    expect(screen.getByTestId('wm-live-summary')).toHaveTextContent(/the next picture and the arm's next few moves/);
   });
 
   it('keeps symbols and bare units out of the main view in every group', async () => {

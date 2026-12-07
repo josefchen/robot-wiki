@@ -1,0 +1,82 @@
+reading_path	figure	enabled_buttons_before	enabled_sliders_before	enabled_radios_before	enabled_search_before	visible_form_controls_after	enabled_after	static_reading_path
+/adjacent/space/	free-floating-arm	5	1	0	0	6	0	Native method and figure caption
+/adjacent/surgical/	motion-pantograph	1	1	0	0	2	0	Native method and figure caption
+/adjacent/surgical/	scope-follow	3	0	0	0	3	0	Native method and figure caption
+/classical/calibration/	hand-eye-poses	0	1	0	0	1	0	Native method and figure caption
+/classical/control/	pendulum-controller	5	3	0	0	8	0	Native method and figure caption
+/classical/control/	impedance-contact-lab	1	3	3	0	7	0	Native method and figure caption
+/classical/grasp-planning/	grasp-wrench-lab	4	4	0	0	7	0	Native method and figure caption
+/classical/kinematics/	planar-fk-arm	4	3	0	0	7	0	Native method and figure caption
+/classical/motion-planning/	rrt-explorer	3	1	0	0	4	0	Native method and figure caption
+/classical/ros2-for-ml-engineers/	ros2-interfaces	4	0	0	0	4	0	Native method and figure caption
+/classical/ros2-for-ml-engineers/	qos-queue-age	3	0	0	0	2	0	Native method and figure caption
+/classical/scene-representation/	scene-representation-ladder	6	1	0	0	7	0	Native method and figure caption
+/classical/scene-representation/	loop-closure	1	1	0	0	2	0	Native method and figure caption
+/classical/state-estimation/	clip:kalman-episode	1	0	0	0	1	0	Native method and figure caption
+/classical/state-estimation/	linearization-gap	1	1	0	0	1	0	Native method and figure caption
+/companies/unitree/	model-unitree-g1	1	0	0	0	0	0	Model photograph, accessible description and caption
+/data-hardware/data-bottleneck/	data-scale-chart	9	1	0	0	10	0	Native method and figure caption
+/data-hardware/evaluation-crisis/	reliability-compounding	5	2	0	0	7	0	Native method and figure caption
+/data-hardware/evaluation-crisis/	trial-tally	5	0	0	0	5	0	Native method and figure caption
+/data-hardware/hardware-taxonomy/	gear-ratio-bench	4	0	0	0	4	0	Native method and figure caption
+/data-hardware/industrial-deployment/	deployment-economics	3	7	0	0	10	0	Native method and figure caption
+/data-hardware/robot-learning-stack/	scene-split	4	0	0	0	4	0	Native method and figure caption
+/data-hardware/teleop-rigs/	kinematic-twin	1	2	0	0	3	0	Native method and figure caption
+/frontier/bear-case/	milestones-watchlist	13	0	0	0	13	0	Method table with status, evidence, and the condition for each of eight milestones
+/frontier/bear-case/	bear-case-lock	4	0	0	0	4	0	Native method and figure caption
+/frontier/competing-theses/	thesis-explorer	8	0	0	0	8	0	Method table with seven native supporting and contrary evidence disclosures
+/frontier/competing-theses/	helix-clockwork	1	1	0	0	2	0	Native method and figure caption
+/frontier/generalization/	scene-split	4	0	0	0	4	0	Native method and figure caption
+/frontier/generalization/	egoscale-scaling	5	1	0	0	6	0	Native method and figure caption
+/frontier/reliability-gap/	reliability-compounding	5	2	0	0	7	0	Native method and figure caption
+/frontier/reliability-gap/	deployment-dashboard	4	0	0	0	4	0	Native method and figure caption
+/frontier/safety-and-assurance/	collaborative-operation-modes	6	2	0	0	8	0	Native method and figure caption
+/frontier/safety-and-assurance/	safety-filter-fence	1	1	0	0	2	0	Native method and figure caption
+/manipulation/action-chunking/	chunk-size-curve	3	1	0	0	4	0	Native method and figure caption
+/manipulation/action-chunking/	latency-comparison	5	1	0	0	5	0	Native method and figure caption
+/manipulation/action-spaces/	impedance-press	4	1	0	0	5	0	Native method and figure caption
+/manipulation/bc-foundations/	compounding-error	7	2	0	0	8	0	Native method and figure caption
+/manipulation/comparison-matrix/	comparison-matrix	20	0	0	1	21	0	Native method and figure caption
+/manipulation/comparison-matrix/	chunk-buffer	1	1	0	0	2	0	Native method and figure caption
+/manipulation/cross-embodiment/	cross-embodiment-strategies	4	0	0	0	4	0	Native method and figure caption
+/manipulation/cross-embodiment/	hand-motion-share	3	0	0	0	3	0	Native method and figure caption
+/manipulation/diffusion-policy/	receding-horizon	4	2	0	0	5	0	Native method and figure caption
+/manipulation/hierarchical/	hierarchy-timescales	6	1	0	0	7	0	Native method and figure caption
+/manipulation/hierarchical/	keypoint-string	1	1	0	0	2	0	Native method and figure caption
+/manipulation/knowledge-insulation/	mot-insulation	4	1	0	0	5	0	Native method and figure caption
+/manipulation/pi-line/	flow-matching-trajectory	7	1	0	0	7	0	Native method and figure caption
+/manipulation/realtime-execution/	control-loop-budget	3	1	0	0	4	0	Native method and figure caption
+/manipulation/realtime-execution/	execution-modes	5	1	0	0	5	0	Native method and figure caption
+/manipulation/rl-finetuning/	noise-or-edit	3	0	0	0	3	0	Native method and figure caption
+/manipulation/robot-learning-roadmap/	delta-frame	3	1	0	0	4	0	Native method and figure caption
+/market-map/rounds/	recent-rounds	6	0	0	0	6	0	All segment totals and the figure caption
+/rl-sim2real/humanoid-wbc/	wbc-decomposition	4	0	0	0	4	0	Native method and figure caption
+/rl-sim2real/humanoid-wbc/	humanoid-pick-height	3	0	0	0	3	0	Native method and figure caption
+/rl-sim2real/humanoid-wbc/	retargeting-gap	0	1	0	0	1	0	Native method and figure caption
+/rl-sim2real/legged-locomotion/	actuator-gap	3	0	0	0	3	0	Native method and figure caption
+/rl-sim2real/legged-locomotion/	terrain-curriculum	2	0	0	0	2	0	Native method and figure caption
+/rl-sim2real/offline-rl/	offline-value-overreach	0	1	0	0	1	0	Native method and figure caption
+/rl-sim2real/offline-rl/	trajectory-stitching	2	0	0	0	2	0	Native method and figure caption
+/rl-sim2real/offline-rl/	real-robot-rl-gains	2	0	0	0	2	0	Native method and figure caption
+/rl-sim2real/parallel-sim-rl/	robots-per-gpu	3	0	0	0	3	0	Native method and figure caption
+/rl-sim2real/parallel-sim-rl/	newton-solvers	4	0	0	0	4	0	Native method and figure caption
+/rl-sim2real/reward-design-mpc/	reward-shaping	7	12	0	0	19	0	Native method and figure caption
+/rl-sim2real/reward-design-mpc/	eureka-loop	2	0	0	0	2	0	Native method and figure caption
+/rl-sim2real/reward-design-mpc/	mpc-vs-rl	5	0	0	0	5	0	Native method and figure caption
+/rl-sim2real/rl-for-robotics/	sample-efficiency-ledger	4	2	0	0	6	0	Native method and figure caption
+/rl-sim2real/rl-for-robotics/	replay-reuse	3	0	0	0	3	0	Native method and figure caption
+/rl-sim2real/rl-for-robotics/	hindsight-relabel	2	0	0	0	2	0	Native method and figure caption
+/rl-sim2real/sim2real-transfer/	friction-transfer	1	2	0	0	3	0	Native method and figure caption
+/rl-sim2real/sim2real-transfer/	teacher-student	4	1	0	0	5	0	Native method and figure caption
+/rl-sim2real/sim2real-transfer/	scanned-twin-check	2	0	0	0	2	0	Native method and figure caption
+/rl-sim2real/why-rl-locomotion/	contact-geometry	4	1	0	0	5	0	Native method and figure caption
+/rl-sim2real/why-rl-locomotion/	demo-or-sim	2	0	0	0	2	0	Native method and figure caption
+/rl-sim2real/why-rl-locomotion/	cube-trials	2	0	0	0	2	0	Native method and figure caption
+/robots-in-3d/	model-so-101	1	0	0	0	0	0	Model photograph, accessible description and caption
+/robots-in-3d/	model-unitree-g1	1	0	0	0	0	0	Model photograph, accessible description and caption
+/world-models/generative-sim/	appearance-physics-push	7	1	0	0	8	0	Native method and figure caption
+/world-models/jepa/	jepa-planning	4	1	0	0	5	0	Native method and figure caption
+/world-models/latent-dynamics/	latent-imagination	4	2	0	0	6	0	Native method and figure caption
+/world-models/model-based-robot-learning/	excavator-practice	5	0	0	0	5	0	Native method and figure caption
+/world-models/taxonomy/	wm-disambiguator	10	0	0	0	10	0	Native method and figure caption
+/world-models/world-models-vs-simulators/	planner-exploit	3	0	0	0	3	0	Native method and figure caption

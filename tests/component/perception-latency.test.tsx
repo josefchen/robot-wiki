@@ -15,9 +15,9 @@ import {
   throwShare,
   wheelDegrees,
 } from '@/components/iso/figures/latency-corridor';
-import { AGILITY_STEPS, LATENCY_STEPS_MS, SENSORS, latencyOutcome } from '@/lib/aerial-latency';
+import { AGILITY_STEPS, LATENCY_STEPS_MS, SENSING_RANGE_M, latencyOutcome } from '@/lib/aerial-latency';
 
-const SWERVES = ['Gentle', "Standard (the study's)", 'Hard', 'Extreme'];
+const SWERVES = ['10 m/s²', '25 m/s²', '50 m/s²', '200 m/s²'];
 
 function speedText() {
   return screen.getByTestId('max-speed-readout').textContent ?? '';
@@ -28,15 +28,15 @@ function avoidText() {
 }
 
 function slider() {
-  return screen.getByRole('slider', { name: /perception latency/i, hidden: true });
+  return screen.getByRole('slider', { name: /perception delay/i, hidden: true });
 }
 
 describe('PerceptionLatency', () => {
   it('renders the camera and swerve presets, the folded slider and reset, the drawing, and readouts', () => {
     render(<PerceptionLatency />);
-    expect(screen.getByText('A drone that sees faster can safely fly faster')).toBeInTheDocument();
+    expect(screen.getByText('How much distance does a camera delay use?')).toBeInTheDocument();
     expect(slider()).toBeInTheDocument();
-    for (const label of ['Ordinary camera (7 hundredths of a second)', 'Faster camera (about 1 hundredth)', ...SWERVES]) {
+    for (const label of ['Stereo (70 ms)', 'Event camera', ...SWERVES]) {
       expect(screen.getByRole('button', { name: label })).toBeInTheDocument();
     }
     expect(screen.getByRole('button', { name: /reset/i, hidden: true })).toBeInTheDocument();
@@ -55,9 +55,9 @@ describe('PerceptionLatency', () => {
     expect(speedText()).toBe('19.21 m/s');
     expect(screen.getByTestId('latency-readout').textContent).toBe('70 ms');
     expect(screen.getByTestId('speedometer-reading').textContent).toBe('about 69 km/h');
-    expect(screen.getByTestId('latency-plain-readout').textContent).toMatch(/about 1\.3 meters before its camera/);
+    expect(screen.getByTestId('latency-plain-readout').textContent).toMatch(/1\.3 m forward before detection/);
     expect(
-      screen.getByRole('button', { name: 'Ordinary camera (7 hundredths of a second)' }),
+      screen.getByRole('button', { name: 'Stereo (70 ms)' }),
     ).toHaveAttribute('aria-pressed', 'true');
   });
 
@@ -70,16 +70,27 @@ describe('PerceptionLatency', () => {
     expect(screen.getByTestId('latency-readout').textContent).toBe('150 ms');
     // Neither camera preset matches a hand-set delay.
     expect(
-      screen.getByRole('button', { name: 'Ordinary camera (7 hundredths of a second)' }),
+      screen.getByRole('button', { name: 'Stereo (70 ms)' }),
     ).toHaveAttribute('aria-pressed', 'false');
   });
 
-  it('the event camera preset sets the study latency and raises the top speed', () => {
+  it('follows the four event-camera rows and keeps a manually set delay fixed', () => {
     render(<PerceptionLatency />);
-    fireEvent.click(screen.getByRole('button', { name: 'Faster camera (about 1 hundredth)' }));
-    expect(screen.getByTestId('latency-readout').textContent).toBe('13 ms');
-    expect(screen.getByTestId('speedometer-reading').textContent).toBe('about 80 km/h');
-    expect((slider() as HTMLInputElement).value).toBe('12.9');
+    const event = screen.getByRole('button', { name: 'Event camera' });
+    fireEvent.click(event);
+    for (const [acceleration, speed, delay] of [
+      ['10', '13.88', '29'], ['25', '21.94', '18'], ['50', '31.03', '13'], ['200', '62.06', '6'],
+    ]) {
+      fireEvent.click(screen.getByRole('button', { name: `${acceleration} m/s²` }));
+      expect(event).toHaveAttribute('aria-pressed', 'true');
+      expect(speedText()).toBe(`${speed} m/s`);
+      expect(slider()).toHaveValue(delay);
+      expect(slider()).toHaveAttribute('aria-valuetext', `${delay} ms`);
+    }
+    fireEvent.change(slider(), { target: { value: '18' } });
+    fireEvent.click(screen.getByRole('button', { name: '50 m/s²' }));
+    expect(event).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByTestId('latency-readout')).toHaveTextContent('18 ms');
   });
 
   it('zero latency reaches the geometric limit of the agility', () => {
@@ -92,30 +103,30 @@ describe('PerceptionLatency', () => {
   it('the swerve selection changes the avoidance maneuver time', () => {
     render(<PerceptionLatency />);
     expect(avoidText()).toBe('346 ms');
-    fireEvent.click(screen.getByRole('button', { name: 'Extreme' }));
+    fireEvent.click(screen.getByRole('button', { name: '200 m/s²' }));
     // 2 sqrt(0.75/200) = 122 ms.
     expect(avoidText()).toBe('122 ms');
-    expect(screen.getByRole('button', { name: 'Extreme' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: '200 m/s²' })).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('reset restores the study default state', () => {
     render(<PerceptionLatency />);
     fireEvent.change(slider(), { target: { value: '0' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Hard' }));
+    fireEvent.click(screen.getByRole('button', { name: '50 m/s²' }));
     fireEvent.click(screen.getByRole('button', { name: /reset/i, hidden: true }));
     expect(speedText()).toBe('19.21 m/s');
     expect(
-      screen.getByRole('button', { name: "Standard (the study's)" }),
+      screen.getByRole('button', { name: '25 m/s²' }),
     ).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('names the sensor reference latencies and swerve units in the method', () => {
     render(<PerceptionLatency />);
     const text = document.body.textContent ?? '';
-    expect(text).toContain('Stereo frame camera 70 ms');
-    expect(text).toContain('Event camera 12.9 ms');
-    expect(screen.getByText(/maximum speed = range \/ \(latency \+ 2 sqrt\(r \/ u\)\)/)).toBeInTheDocument();
-    expect(text).toMatch(/Extreme 200 m\/s² \(about 20\.4 g\)/);
+    expect(text).toContain('Stereo uses the paper’s 70 ms case');
+    expect(text).toContain('Each acceleration selects its own 8 m row');
+    expect(screen.getByText(/Maximum speed = range \/ \(latency \+ 2 sqrt\(r \/ u\)\)/)).toBeInTheDocument();
+    expect(text).toContain('Setting a delay by hand keeps it fixed');
   });
 
   it('describes the sense-and-avoid timeline and tracks latency', () => {
@@ -125,7 +136,7 @@ describe('PerceptionLatency', () => {
     expect(id).toBeTruthy();
     const desc = container.querySelector(`[id="${CSS.escape(id!)}"]`);
     expect(desc?.textContent).toMatch(/70 ms of perception latency/);
-    expect(desc?.textContent).toMatch(/no margin left/);
+    expect(desc?.textContent).toMatch(/no time to spare/);
     fireEvent.change(slider(), { target: { value: '150' } });
     const moved = container.querySelector('[data-chart-description]')
       ?.textContent ?? '';
@@ -139,8 +150,8 @@ describe('PerceptionLatency', () => {
     const live = readout.closest('[aria-live]');
     expect(live).toHaveAttribute('aria-live', 'polite');
     expect(live).not.toHaveAttribute('aria-live', 'assertive');
-    fireEvent.click(screen.getByRole('button', { name: 'Gentle' }));
-    expect(readout.textContent).toMatch(/about 47 kilometers an hour/);
+    fireEvent.click(screen.getByRole('button', { name: '10 m/s²' }));
+    expect(readout.textContent).toMatch(/about 47 km\/h/);
   });
 
   it('draws the corridor: drone, wall, timer wheel, speed dial and the two gauge riders, with no words', () => {
@@ -181,13 +192,13 @@ describe('PerceptionLatency', () => {
     fireEvent.click(run);
     expect(run).toHaveTextContent('Stop the run');
     expect(run).not.toHaveAttribute('aria-pressed');
-    fireEvent.click(screen.getByRole('button', { name: 'Hard' }));
+    fireEvent.click(screen.getByRole('button', { name: '50 m/s²' }));
     expect(run).toHaveTextContent('Fly the corridor');
   });
 });
 
 describe('latency corridor model', () => {
-  it('ends every run at the wall with the swerve just finished, at the top safe speed', () => {
+  it('ends every run at the wall with the swerve just finished, at the model limit', () => {
     for (const ms of LATENCY_STEPS_MS) {
       for (const u of AGILITY_STEPS) {
         const { duration } = runAt(0, ms, u);
@@ -237,7 +248,7 @@ describe('latency corridor model', () => {
     // A rider set to 1 m is one gauge metre long.
     const { blind } = rig.ridersAt(0, 1, 7);
     expect(blind.outline).toBeTruthy();
-    expect(SENSORS[0].rangeM).toBe(RANGE_M);
+    expect(SENSING_RANGE_M).toBe(RANGE_M);
   });
 });
 
@@ -247,12 +258,12 @@ describe('PerceptionLatency series encoding', () => {
     expect(Object.keys(seriesEncodings(container)).sort()).toEqual(['avoidance-maneuver', 'perception-latency']);
     // The drawing carries no words, so the keys under it name both riders, each tied to its own.
     expect(RIDER_KEYS).toEqual([
-      { series: 'perception-latency', words: 'Lit: flown before the camera reports' },
-      { series: 'avoidance-maneuver', words: 'Dashed: swerve' },
+      { series: 'perception-latency', words: 'Solid: forward distance before the report' },
+      { series: 'avoidance-maneuver', words: 'Dashed: forward distance during the swerve' },
     ]);
     expect(seriesNames(container)).toEqual({
-      'perception-latency': ['Lit: flown before the camera reports'],
-      'avoidance-maneuver': ['Dashed: swerve'],
+      'perception-latency': ['Solid: forward distance before the report'],
+      'avoidance-maneuver': ['Dashed: forward distance during the swerve'],
     });
     // Like-shaped slabs end to end: the swerve's dashed outline tells them apart once the lit tint is gone.
     expect(seriesEncodings(container)['avoidance-maneuver'].geometries).toContain('dashed-line');

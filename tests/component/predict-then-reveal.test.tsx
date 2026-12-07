@@ -94,7 +94,7 @@ describe('PredictThenReveal (CommitToReveal primitive)', () => {
     expect(new Set(radios.map((r) => r.name)).size).toBe(1);
   });
 
-  it('shows the figure and the hint outside the closed disclosure, between the question and the reasoning', () => {
+  it('keeps the feedback and comparison at the question, before the always-available figure', () => {
     setup();
     const region = document.querySelector('[data-predict]') as HTMLElement;
     const reveal = region.querySelector(
@@ -117,13 +117,16 @@ describe('PredictThenReveal (CommitToReveal primitive)', () => {
     expect(hint?.textContent).toContain('95.0%');
     expect(hint?.nextElementSibling).toBe(figure);
     expect(reveal?.querySelector('[data-reveal-hint]')).toBeNull();
-    // Question, then figure, then reasoning: the prompt precedes its figure.
     const fieldset = region.querySelector(':scope > fieldset') as Node;
+    const feedback = screen.getByRole('status');
     expect(
-      fieldset.compareDocumentPosition(block as Node) & Node.DOCUMENT_POSITION_FOLLOWING,
+      fieldset.compareDocumentPosition(feedback) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(
-      (block as Node).compareDocumentPosition(reveal as Node) & Node.DOCUMENT_POSITION_FOLLOWING,
+      feedback.compareDocumentPosition(reveal as Node) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      (reveal as Node).compareDocumentPosition(block as Node) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     // The reasoning and the takeaway stay in the closed disclosure.
     expect(reveal?.querySelector('[data-takeaway]')).not.toBeNull();
@@ -171,14 +174,16 @@ describe('PredictThenReveal (CommitToReveal primitive)', () => {
     expect(document.querySelector('[data-chosen="true"]')).toBeNull();
   });
 
-  it('reveals the same payload when an option is committed', async () => {
+  it('shows the chosen reason while keeping the comparison folded and the figure visible', async () => {
     const user = userEvent.setup();
     setup();
     await user.click(screen.getByLabelText(fixture.options[1].label));
     const reveal = document.querySelector(
       '[data-predict] details[data-reveal]',
     ) as HTMLDetailsElement;
-    expect(reveal.hasAttribute('open')).toBe(true);
+    expect(reveal.open).toBe(false);
+    expect(screen.getByRole('status')).toHaveTextContent(fixture.options[1].why);
+    expect(screen.getByTestId('stub-figure')).toBeVisible();
     const takeaway = document.querySelector('[data-takeaway]');
     expect(takeaway?.textContent).toContain('coin flip after 14 decisions');
     expect(document.querySelector('[data-chosen="true"]')?.textContent).toContain(
@@ -186,9 +191,4 @@ describe('PredictThenReveal (CommitToReveal primitive)', () => {
     );
   });
 
-  it('wraps the takeaway in a polite live region', () => {
-    setup();
-    const takeaway = document.querySelector('[data-takeaway]');
-    expect(takeaway?.closest('[aria-live="polite"]')).not.toBeNull();
-  });
 });

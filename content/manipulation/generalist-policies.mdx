@@ -5,7 +5,7 @@ domain: manipulation
 slug: generalist-policies
 order: 6
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-06"
 citations:
   - gemini-robotics-2025
   - gemini-robotics-15-2025
@@ -16,7 +16,6 @@ citations:
   - helix-02-2026
   - agibot-world-2025
   - agibot-go2-2026
-  - skild-series-c-2026
   - pi05-2025
   - pi06-model-card-2025
   - pi07-2026
@@ -38,11 +37,7 @@ citations:
   - agibot-world-repo
   - acot-vla-2026
   - libero-plus-2025
-  - skild-brain-2025
-  - skild-omni-bodied-2025
   - skild-s1-2026
-  - skild-self-play-2026
-  - skild-arr-2026
   - generalist-gen0-2025
   - generalist-gen1-2026
   - gen-1-5-2026
@@ -53,6 +48,13 @@ citations:
   - gr00t-2-2026
   - agibot-go3-preview-2026
   - runway-praxis-1-open-2026
+  - praxis-1-report-2026
+  - praxis-1-base-card-2026
+  - praxis-1-droid-card-2026
+  - gr00t-2-december-access-2026
+  - gr00t-n1-checkpoint-2025
+  - gr00t-n17-checkpoint-2026
+  - openpi-repo-2024
   - apple-amp1-2026
 seeAlso:
   - "data-hardware/data-bottleneck"
@@ -62,17 +64,28 @@ seeAlso:
 
 import { GeneralistReleaseTimeline } from '@/components/interactive/generalist-release-timeline';
 
-A generalist robot policy refers to one learned model trained to perform a variety of tasks, often across multiple robot embodiments <Cite id="tri-lbm-2025" />. Efforts toward generalist robot policies include the [VLA line](/manipulation/vla-models/) and [Physical Intelligence's π models](/manipulation/pi-line/) <Cite id="pi05-2025" /> <Cite id="pi06-model-card-2025" /> <Cite id="pi07-2026" />, while the other main efforts come from Google DeepMind, NVIDIA, Figure, AgiBot, Skild AI and Generalist AI.
+A generalist policy learns to control a robot across tasks. Some policies also work on more than one robot <Cite id="tri-lbm-2025" />. Alongside the [vision-language-action policies](/manipulation/vla-models/) and [Physical Intelligence’s π models](/manipulation/pi-line/), Google DeepMind, NVIDIA, Figure, AgiBot, Skild and Generalist have published results on their own machines <Cite id="pi05-2025" /> <Cite id="pi06-model-card-2025" /> <Cite id="pi07-2026" />.
 
 <Image id="gemini-robotics-apollo-franka-2025" />
 
 ## A slow thinker and a fast mover
 
-Most of these systems split control in two: high-level decision-making, performed at a few Hz by a large model trained on web data, and low-level motor control, performed many times a second by a smaller one. Figure's Helix uses a large neural network to make decisions at 7 to 9 Hz, and a smaller model to output motor control signals at 200 Hz <Cite id="helix-2025" />. NVIDIA has released model weights for its GR00T foundation model, but most others show videos and metrics like task success rate, without saying how many times they repeated the experiment or under what terms their models can be used.
+Figure's Helix separates deciding what to do from moving the robot. Its larger model updates a representation of the task 7 to 9 times a second. Its smaller model uses that representation, images and robot state to produce control signals 200 times a second <Cite id="helix-2025" />. A demonstration shows the two working together. To try it on another robot, you would also need access to the trained controller. Figure's launch names the vision-language backbone and leaves access to the full controller unspecified.
 
-Also: the same split in GR00T <Cite id="gr00t-n1-2025" />, Gemini Robotics <Cite id="gemini-robotics-2025" />, GO-2 <Cite id="agibot-go2-2026" />, Skild <Cite id="skild-brain-2025" />.
+The figure dates each paper or announcement. Try the download filter and look up π0.5. The paper appeared in April 2025 and the lab's checkpoint release followed in September <Cite id="pi05-2025" /> <Cite id="openpi-repo-2024" />.
 
 <GeneralistReleaseTimeline className="my-6" />
+
+## Which checkpoint produced the benchmark score?
+
+Suppose you want to repeat Runway's test of a Franka arm. Its November release offers several sets of trained weights under Apache 2.0. The model host asks you to sign in and accept access conditions. Which file you choose determines whether the model can issue actions for that arm <Cite id="runway-praxis-1-open-2026" />.
+
+| Checkpoint | What happens with an observation from the robot? |
+| --- | --- |
+| Praxis-1 Base | It contains the video model and shared action layers. To turn their output into commands for a particular robot, a trainer must add and train that robot's input and output layers <Cite id="praxis-1-base-card-2026" />. |
+| Praxis-1 DROID | The trained layers for a Franka arm and Robotiq gripper are present. Given the camera views and robot state, the policy predicts 24 steps of relative hand motion and gripper commands <Cite id="praxis-1-droid-card-2026" />. |
+
+Runway's 2 December report identifies **DROID** as the checkpoint that completed **555 of 1,200 simulated episodes** on RoboLab-120. The protocol uses 120 tasks, ten attempts each. On a physical Franka, the team ran ten single-item tasks, ten attempts each. Praxis-1 finished 88 of those 100 attempts and FLUX 3 Action finished 80. The authors report a Fisher exact test of *p* = 0.18 for that difference. Those trials leave the relative hardware success rates uncertain. To estimate performance for a new job, specify the arm, gripper, task and starting conditions and count repeated attempts on that setup <Cite id="praxis-1-report-2026" />.
 
 ## Gemini Robotics discloses results, not architecture
 
@@ -84,7 +97,7 @@ For DeepMind, while the use of continuous actions is made clear, there is no men
 | --- | --- |
 | Gemini Robotics and ER, March 2025 <Cite id="gemini-robotics-2025" /> | Actions and spatial reasoning on Gemini 2.0; more than doubled other leading VLAs on a generalization benchmark <Cite id="gemini-robotics-blog-2025" /> |
 | On-Device, June 2025 <Cite id="gemini-robotics-on-device-2025" /> | DeepMind's first VLA offered for fine-tuning, to trusted testers |
-| 1.5, October 2025 <Cite id="gemini-robotics-15-2025" /> | Thinks in words between actions and transfers motions across bodies; ER 1.5 opened to developers <Cite id="gemini-robotics-15-blog-2025" /> |
+| 1.5, September 2025 <Cite id="gemini-robotics-15-blog-2025" /> | DeepMind offered the robot policy to selected partners and the ER 1.5 reasoning API to developers. The October report describes reasoning between actions and transferring movements across bodies <Cite id="gemini-robotics-15-2025" />. |
 | ER 1.6 <Cite id="gemini-robotics-er-1-6-2026" /> | Reads gauges by zooming in and using code |
 | 2, July 2026 <Cite id="gemini-robotics-2-2026" /> | One checkpoint for Apollo 2 and Franka's two arms; On-Device 2 adapts in hours from under 200 examples; ER 2 detects success on raw video <Cite id="gemini-robotics-er-2-2026" /> |
 | 2.5, November 2026 <Cite id="gemini-robotics-2-5-2026" /> | 30 to 100% higher success across 200 tasks; 96% kitting parts on Mercedes-Benz lines |
@@ -93,7 +106,9 @@ For Gemini Robotics 2 on Apollo, the success rate was 76.3% when picking from a 
 
 Also: Gemini 4 Argon, 87% on ERQA <Cite id="gemini-4-argon-robotics-2026" />; a Veo-based [world-model](/world-models/) simulator checked against 1,600 real trials <Cite id="veo-world-simulator-2025" />.
 
-## GR00T is the open humanoid line
+<span id="gr00t-is-the-open-humanoid-line" />
+
+## Which GR00T weights are available?
 
 | Release | What changed |
 | --- | --- |
@@ -103,27 +118,31 @@ Also: Gemini 4 Argon, 87% on ERQA <Cite id="gemini-4-argon-robotics-2026" />; a 
 | N1.7, April 2026 <Cite id="isaac-gr00t-repo-2026" /> | 3 billion parameters; human and robot motion as relative hand positions; 20,000 hours of EgoScale video <Cite id="egoscale-2026" />; Apache 2.0 code, NVIDIA Open Model License weights |
 | GR00T 2, November 2026 <Cite id="gr00t-2-2026" /> | A world action model: one diffusion transformer predicts video and actions |
 
+NVIDIA lists trained checkpoints for N1 and N1.7 <Cite id="gr00t-n1-checkpoint-2025" /> <Cite id="gr00t-n17-checkpoint-2026" />. On 1 December it still described GR00T 2 early access as forthcoming <Cite id="gr00t-2-december-access-2026" />. The GR00T 2 project page links public training data and gives December as the planned month for code <Cite id="gr00t-2-2026" />.
+
 GR00T 2 was pretrained on egocentric human videos (402,730 hours), data from handheld grippers (10,184 hours), and robot demonstrations (23,500 hours). On 50 tasks unseen by the target robot, it achieved a 40% success rate in the zero-shot setting and 95% after five demonstrations (tasks were chosen because five demonstrations sufficed) <Cite id="gr00t-2-2026" />.
 
 ## Figure Helix bets on human video
 
 In Helix (February 2025), S2 is a VLM pretrained on internet data that outputs a compact task representation, and S1 is a transformer policy conditioned on the task representation that predicts targets for the robot's wrists, fingers, torso, and head <Cite id="helix-2025" />. Helix 02 (January 2026) adds S0, a 1 kHz whole-body controller. Figure says this replaced 109,504 lines of hand-written C++. Figure does not report success rates on repeated trials or release terms in either blog post <Cite id="helix-02-2026" />.
 
-Figure's Index program has over 16 million uploaded videos, and Figure is committing over \$1 billion toward data and compute over the next 12 months <Cite id="figure-index-2026" />. Pretraining on Index data improved Helix 2.5's zero-shot task success rate in 30 unseen homes from 9% to 56% <Cite id="helix-2-5-2026" />.
+At its August launch, Figure reported over 16 million uploads to Index and committed over \$1 billion to data and compute together for the following 12 months <Cite id="figure-index-2026" />. In Figure’s test across 30 unseen homes, the policy pretrained on Index succeeded on 56% of tasks. With the same task-specific training and no Index pretraining, it succeeded on 9% <Cite id="helix-2-5-2026" />. [What Figure has paid contributors](/data-hardware/data-market/#who-paid-for-the-recordings)
 
 Also: navigation learned from human video alone <Cite id="figure-go-big-2025" />.
 
 ## AgiBot reports high scores without trial counts
 
-GO-1 (March 2025) learns a latent action model from consecutive video frames, which enables it to be trained on human videos without action annotations <Cite id="agibot-world-2025" />. It was open-sourced in September 2025, after the 1,003,672-trajectory AgiBot World Beta dataset <Cite id="agibot-world-repo" />.
+GO-1 learns a representation of movement from consecutive video frames, so it can train on human videos without action annotations <Cite id="agibot-world-2025" />. AgiBot released the million-trajectory World Beta dataset on 1 March 2025, the GO-1 report on 10 March and the trained model on 19 September. A reader in March could study the data and method. September brought the checkpoint needed to try the published model <Cite id="agibot-world-repo" />.
 
-In GO-2, System 2 is responsible for generating structured action sequences, which are consumed by a faster System 1. AgiBot reports 98.5% on LIBERO and 86.6% zero-shot on the disturbed LIBERO-Plus, without trial counts or versions <Cite id="agibot-go2-2026" />; typical VLAs fall there from 95% to below 30% <Cite id="libero-plus-2025" />. GO-3 Preview (November 2026) introduces future-state prediction, and AgiBot has announced plans to open-source it by the end of 2026 <Cite id="agibot-go3-preview-2026" />.
+In GO-2, System 2 is responsible for generating structured action sequences, which are consumed by a faster System 1. AgiBot reports 98.5% on LIBERO and 86.6% zero-shot on the disturbed LIBERO-Plus, without trial counts or versions <Cite id="agibot-go2-2026" />; typical VLAs fall there from 95% to below 30% <Cite id="libero-plus-2025" />. On 29 October 2026 AgiBot announced GO-3 Preview, which adds future-state prediction, and said it planned to open-source the model by year end <Cite id="agibot-go3-preview-2026" />.
 
-## Skild AI raised the most and shows the least
+<span id="skild-ai-raised-the-most-and-shows-the-least" />
 
-Skild AI announced a [Series C](/market-map/) round in January 2026, raising \$1.4 billion at a valuation above \$14 billion. It refers to its model as "omni-bodied". Skild does not release details about its model's architecture, benchmark protocol, or terms for model weights <Cite id="skild-series-c-2026" />. Given a video of a novel task (4 to 8 minutes), Skild's August 2026 S1 model achieved a 66% cumulative per-step success rate, compared to 9% for language-based task instructions <Cite id="skild-s1-2026" />.
+## How did Skild score a partially finished task?
 
-Also: 100,000 simulated robots <Cite id="skild-omni-bodied-2025" />, soccer from 140 years of simulated self-play <Cite id="skild-self-play-2026" />, over \$100 million in annual recurring revenue <Cite id="skild-arr-2026" />.
+Skild S1 watched one demonstration of an unfamiliar task. With 100,000 hours of pretraining, the video-prompted model scored 66% and the language-prompted baseline scored 9%. The tasks took four to eight minutes. Skild averaged a cumulative per-step score across tasks. A person could help the robot recover after a failure so later steps could still be graded <Cite id="skild-s1-2026" />.
+
+How many demonstrations would a weight update need to reach that score? Skild fine-tuned a separate policy at several data budgets. Its curve crossed the video-prompted model’s score at an estimated 380 episodes. That number is an interpolation. The experiment reports step scores and leaves the fraction of tasks finished without help open. [Skild’s scoring protocol and comparison](https://www.skild.ai/blogs/s1)
 
 ## Generalist AI bets on real-world data
 
@@ -135,11 +154,9 @@ Also: 100,000 simulated robots <Cite id="skild-omni-bodied-2025" />, soccer from
 
 ## Blind trials and shared benchmarks check the vendors
 
-Most results above are self-reported. RoboArena ranks policies, conducting double-blind pairwise comparisons across seven institutions and accumulating over 600 real-robot episodes <Cite id="roboarena-2025" />. TRI conducts blind and randomized evaluations with statistical confidence for its Large Behavior Models <Cite id="tri-lbm-2025" />.
+A person can prefer a policy’s grasp even when both robots finished the task. In RoboArena session 674, the evaluator preferred the policy that moved a computer mouse on its first try. The other dropped it and picked it up again <Cite id="roboarena-2025" />. [Evaluator’s notes, table 3](https://arxiv.org/html/2506.18123v2#A4.T3) · [Compare a pair where both runs failed](/data-hardware/evaluation-crisis/#can-a-robot-win-without-finishing-the-task)
 
-<Image id="roboarena-evaluation-2025" />
-
-On NVIDIA's RoboLab-120, Runway reports 46.2% for its open Praxis-1, outperforming π0.5 (28.0%) <Cite id="runway-praxis-1-open-2026" />. Commanding the arm through Apple's AMP1 harness, Gemini 4 Argon achieved 85.6% zero-shot, compared to 49.2% for BiMind v0.5, the best-performing VLA entry <Cite id="apple-amp1-2026" />.
+Apple tested a different question in simulation. Using its AMP1 control interface, Gemini 4 Argon achieved 85.6% zero-shot on RoboLab-120. BiMind v0.5, the highest-scoring VLA entry in that test, achieved 49.2% <Cite id="apple-amp1-2026" />.
 
 ## Human video transfers best after broad robot pretraining
 

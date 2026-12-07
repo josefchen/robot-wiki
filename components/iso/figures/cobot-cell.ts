@@ -885,7 +885,8 @@ export function cellRun(mode: ModeId, robotSpeed: number, humanSpeed: number): R
 
   if (mode === 'monitored-stop') {
     // The person steps out through the curtain, the robot works, the person steps back in and it stops.
-    const walk = Math.min(2, Math.max(0.5, humanSpeed));
+    if (humanSpeed <= 0) return { duration: BEAT_S, at: () => rest };
+    const walk = humanSpeed;
     const tOut = (OUTSIDE_M - STATION_M) / walk;
     const tCrossOut = (ENTRANCE_M - STATION_M) / walk;
     const leg = moveProfile(-TRAY_M, robotSpeed);

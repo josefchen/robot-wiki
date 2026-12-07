@@ -117,7 +117,7 @@ test.describe('market map visualization', () => {
     const lead = page.locator('header[data-page-header] [data-page-lead]');
     await expect(lead).toBeVisible();
     await expect(lead).toHaveText(
-      `${COMPANY_COUNT} companies in six segments, each with its latest disclosed round or status and the sources behind it, ${asOf}.`,
+      `Find the latest disclosed funding round or status for ${COMPANY_COUNT} robotics startups and established companies in six segments, ${asOf}.`,
     );
     // The Market section's three pages: this one marked, the other two linked.
     const section = page.getByRole('navigation', { name: 'Market' });
@@ -637,10 +637,10 @@ test.describe('market map visualization', () => {
     // it reflects text-transform, textContent does not.
     const cases: ReadonlyArray<{ route: string; labels: readonly string[]; openFolds?: boolean }> = [
       // The generative-video figure is one stage whose visible controls
-      // are the two video-model presets.
+      // are the video-model presets.
       {
         route: '/world-models/generative-video/',
-        labels: ['Listens to the action', 'Ignores the action'],
+        labels: ['Follows commands', 'Barely responds', 'Reverses pushes'],
       },
       // The reward-weight figure's weighted total, the Eureka replay's labels
       // and the planner figure's controller names sit in "How this was made".
@@ -682,19 +682,16 @@ test.describe('market map visualization', () => {
       // imagines; its use tags moved into "Adjust more".
       { route: '/world-models/taxonomy/', labels: ['What it imagines', 'Summary'] },
       { route: '/classical/kinematics/', labels: ['Joint i'] },
-      {
-        route: '/manipulation/generalist-policies/',
-        labels: ['Downloadable:'],
-      },
     ];
     for (const { route, labels, openFolds } of cases) {
       await page.goto(route);
       if (openFolds) {
-        const summaries = page.locator('article [data-figure-fold] > summary');
-        for (let i = 0; i < await summaries.count(); i += 1) {
-          const summary = summaries.nth(i);
-          await summary.click();
-          await expect(summary.locator('..')).toHaveJSProperty('open', true);
+        const folds = page.locator('article [data-figure-fold]');
+        for (const fold of await folds.all()) {
+          if (!(await fold.evaluate((element) => (element as HTMLDetailsElement).open))) {
+            await fold.locator(':scope > summary').press('Enter');
+          }
+          await expect(fold).toHaveJSProperty('open', true);
         }
       }
       // Match on labels that OPEN an element's rendered text. Substring
@@ -718,5 +715,9 @@ test.describe('market map visualization', () => {
         ).toHaveLength(0);
       }
     }
+    await page.goto('/manipulation/generalist-policies/');
+    await expect(page.getByTestId('generalist-downloadable-only')).toHaveText('Downloadable only', {
+      useInnerText: true,
+    });
   });
 });

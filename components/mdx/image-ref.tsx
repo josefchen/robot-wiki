@@ -27,8 +27,7 @@ const TOP_CROPPED = new Set([
  * mdx-components alias) and tsx pages render <ImageRef id="..."/>; both map
  * the id to the image registry and render the Figure primitive with the
  * caption, intrinsic dimensions, and the visible credit (creator, source,
- * licence, links) that the image contract requires. The primitive itself
- * stays untouched.
+ * licence, links) that the image contract requires.
  *
  * The figure's kind comes from the registry rather than from the file
  * extension. Extension was a lie in both directions: it credited an `.svg`
@@ -41,7 +40,7 @@ export function ImageRef({ id }: { id: string }) {
     // Unreachable in shipped content: scripts/validate-content.ts fails the
     // prebuild gate on unregistered image ids. Defensive fallback only.
     return (
-      <span className="inline-flex items-center rounded-xs border border-err px-1.5 font-mono text-[0.72em] leading-5 text-err">
+      <span className="inline-flex items-center rounded-xs border border-err px-1.5 text-[0.72em] leading-5 text-err">
         missing image: {id}
       </span>
     );
@@ -56,6 +55,10 @@ export function ImageRef({ id }: { id: string }) {
       width={image.width}
       height={image.height}
       cropFocus={TOP_CROPPED.has(image.id) ? 'top' : 'center'}
+      fullSizeLabel={image.fullSizeLabel}
+      secondPairAlt={image.secondPairAlt}
+      paperPanels={image.paperPanels}
+      overviewOnWideScreens={image.overviewOnWideScreens}
       credit={{
         kind: creditNoun(image),
         creator: image.creator,

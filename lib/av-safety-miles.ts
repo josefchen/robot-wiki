@@ -1,5 +1,5 @@
 /**
- * Miles a driverless fleet must drive with no failure at all to show, at
+ * Miles a driverless fleet must drive with zero events of the selected kind to show, at
  * 95 percent confidence, that its failure rate is no worse than human
  * drivers', from Kalra and Paddock, "Driving to Safety" (RAND RR-1478,
  * 2016, RAND's free edition of the paywalled Transportation Research
@@ -65,8 +65,12 @@ export const SAFETY_BENCHMARKS: readonly SafetyBenchmark[] = [
 
 /** Kalra and Paddock's Eq. 2: failure-free miles to show the rate at confidence C. */
 export function failureFreeMiles(per100MillionMiles: number, confidence = CONFIDENCE): number {
-  const reliability = 1 - per100MillionMiles / 1e8;
-  return Math.log(1 - confidence) / Math.log(reliability);
+  return Math.log1p(-confidence) / Math.log1p(-per100MillionMiles / 1e8);
+}
+
+/** One-sided binomial upper limit after observing zero events in this many miles. */
+export function upperRateAfterZero(miles: number, confidence = CONFIDENCE): number {
+  return -Math.expm1(Math.log1p(-confidence) / miles) * 1e8;
 }
 
 export function benchmarkOf(id: string): SafetyBenchmark {

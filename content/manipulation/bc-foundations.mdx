@@ -1,14 +1,15 @@
 ---
 title: "Behavior Cloning Foundations"
-description: "How robots learn by copying demonstrations, why small mistakes compound into failure, and how DAgger and human corrections fix it."
+description: "How robots learn by copying demonstrations, how a small slip changes what a robot sees, and what an expert can record to teach it a recovery."
 domain: manipulation
 slug: bc-foundations
 order: 1
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-06"
 citations:
   - alvinn-1988
   - dagger-2011
+  - arise-action-edits-2026
   - hg-dagger-2019
   - pistar06-blog-2025
   - act-aloha-2023
@@ -21,12 +22,10 @@ citations:
   - rajaraman-il-limits-2020
   - simchowitz-continuous-il-2025
   - implicit-bc-2021
-  - much-ado-noising-2025
   - causal-confusion-2019
   - copycat-bc-2020
   - robomimic-2021
   - lin-data-scaling-laws-2024
-  - butterfly-sgd-noise-2023
   - dart-2017
   - diffusion-meets-dagger-2024
   - bc-z-2022
@@ -41,14 +40,11 @@ citations:
   - tri-lbm-2025
   - rebarsim-2026
   - recova-2026
-  - ocbench-2026
   - stagger-hybrid-il-2024
-  - scrim-state-criticality-2026
   - data-inoculation-2026
   - i3l-2026
   - phil-proactive-correction-2026
   - pistar06-2025
-  - lazzati-why-chunking-2026
 seeAlso:
   - "data-hardware/teleop-rigs"
   - "frontier/reliability-gap"
@@ -61,9 +57,9 @@ import { CompoundingError } from '@/components/interactive/compounding-error';
 
 ## Driving found the flaw first
 
-In 1988 ALVINN steered Carnegie Mellon's Navlab van from simulated road images <Cite id="alvinn-1988" />; by 1991 it learned to drive by watching a person for under five minutes <Cite id="pomerleau-1991" />. It learned steering control from examples of good driving where the vehicle remained centered in the lane, hence there were no examples of how to steer back into the lane after leaving it. Pomerleau shifted each image into 14 off-center copies labeled with corrected steering <Cite id="pomerleau-1991" />.
+ALVINN first learned to steer from simulated road images. Later, Dean Pomerleau trained it while a person drove Carnegie Mellon’s van. A careful driver stays near the middle of the lane. That leaves the learner with few examples of how to get back there. Pomerleau shifted the training images sideways and changed the steering labels to point the van back toward the middle <Cite id="alvinn-1988" /> <Cite id="pomerleau-1991" />.
 
-Also: rotated views <Cite id="bojarski-e2e-driving-2016" />, synthetic perturbations <Cite id="chauffeurnet-2018" />.
+NVIDIA later put cameras on the left, center and right of a car. For an off-center view, the training label was the steering command that would bring the car back in two seconds. Waymo’s ChauffeurNet perturbed the vehicle’s path on a map and penalized collisions and departures from the road <Cite id="bojarski-e2e-driving-2016" /> <Cite id="chauffeurnet-2018" />. [How the driving planner used the map](/adjacent/autonomous-vehicles/#planning-needs-more-than-copying-drivers)
 
 <Image id="navlab-1-5-cmu-2017" />
 
@@ -73,7 +69,7 @@ The same applies to behaviors learned for robot arms, using ACT <Cite id="act-al
 
 ## Small errors compound
 
-Mistakes put the robot in novel situations not present in the demonstration data, making further mistakes more likely <Cite id="dagger-2011" />.
+A gripper that misses a block sees the block beside its fingers. If every demonstration showed the block between them, the robot has little guidance for its next move <Cite id="dagger-2011" />.
 
 <PredictThenReveal
   prompt="Make the task twice as long, 240 moves instead of 120, with the same 5% slip per move and nothing else changed. Roughly what happens to the total drift?"
@@ -106,13 +102,13 @@ Mistakes put the robot in novel situations not present in the demonstration data
 
 Training data come from the expert's states, but the robot acts in its own <Cite id="dagger-2011" />. Ross and Bagnell (2010) bounded the cost of this <Term id="covariate-shift">covariate shift</Term> <Cite id="ross-bagnell-2010" />.
 
-Suppose the per-step cost is in [0, 1], and the imitation learning algorithm suffers an error $\varepsilon$ in imitating the expert <Term id="policy">policy</Term> on the states visited by the expert. Then there are examples where the cost of the cloned policy over $T$ steps exceeds that of the expert policy by $T^2\varepsilon$; this bound is tight <Cite id="dagger-2011" />:
+Let each step cost between 0 and 1. Suppose the clone disagrees with the expert on a fraction $\varepsilon$ of the states the expert visits. One early slip can leave the clone paying extra at every later step. Over $T$ steps its expected total cost $J(\pi)$ exceeds the expert’s by at most $T^2\varepsilon$. Some tasks attain this quadratic scaling <Cite id="dagger-2011" />.
 
 $$
 J(\pi) \leq J(\pi^*) + T^2\varepsilon
 $$
 
-Later theory cuts both ways.
+The result changes with the task and the kind of feedback the learner receives.
 
 | Result | Setting |
 | --- | --- |
@@ -129,25 +125,35 @@ Some tasks have several right answers. Diffusion Policy, for example, learns to 
 
 Operators pause, so a policy that sees only the current frame can learn to stall <Cite id="act-aloha-2023" /> <Cite id="diffusion-policy-2023" />. Adding history can backfire, making a cloned policy worse under shift <Cite id="causal-confusion-2019" /> or copying the expert's previous action <Cite id="copycat-bc-2020" />.
 
-The number of environments and objects has a positive effect, while performance increases very little with the number of demonstrations per environment beyond a certain point <Cite id="lin-data-scaling-laws-2024" />. Performance of behavior cloning is upper bounded by the performance of the demonstrator <Cite id="robomimic-2021" />.
+If you can collect fifty more demonstrations, should you return to the same table? In two manipulation tasks, Lin and colleagues found that adding repeats eventually bought little. With 16 environment-object pairs, gains flattened around 800 demonstrations. With 32 pairs, they flattened around 1,600. Both work out to about 50 examples per pair in those tasks <Cite id="lin-data-scaling-laws-2024" />. [Compare the collection budgets in figure 7](https://arxiv.org/html/2410.18647#S4.F7)
 
-Also: generative gains traced to iterative computation <Cite id="much-ado-noising-2025" />, weighting failure-critical states <Cite id="scrim-state-criticality-2026" />, weight averaging against training noise <Cite id="butterfly-sgd-noise-2023" />, OCBench's open puzzles <Cite id="ocbench-2026" />.
+The success rate in the recordings need not be the policy’s success rate. In RoboMimic’s simulated can task, one operator recorded a successful placement and an intentional failure from each of 100 starts. Exactly half the recordings succeeded. Plain behavior cloning succeeded in 64% of evaluation attempts, averaged over three training seeds. The 50% came from how the researchers built the dataset <Cite id="robomimic-2021" />. [Can-Paired results in table 2](https://proceedings.mlr.press/v164/mandlekar22a/mandlekar22a.pdf#page=4)
 
 ## DAgger relabels the states the robot visits
 
-In Dataset Aggregation (<Term id="dagger">DAgger</Term>, 2011), the expert is tasked with labeling states visited by the learner, turning imitation learning into online learning <Cite id="dagger-2011" />. In each round the learner's policy is run and all visited states are labeled by the expert. The learner is then retrained using all the data collected so far.
+In Dataset Aggregation (<Term id="dagger">DAgger</Term>), the learner helps choose where the robot goes. An expert supplies the action they would take at each visited state. The next policy trains on the accumulated examples, including the off-centre block <Cite id="dagger-2011" />.
 
-Assuming idealized conditions, one of its policies enjoys the following bound, where $\varepsilon_N$ is the best error achievable on visited states <Cite id="dagger-2011" />. The penalty is linear in $T$ only while $u$, the extra cost of one wrong action, stays bounded.
+How expensive is one wrong move if the expert takes over immediately afterward? A sideways slip may cost two moves to undo. A dropped part may spoil the rest of the task. Let $u$ bound that extra cost, including what happens after the mistake. The penalty below scales linearly with task length only if $u$ stays bounded as the task gets longer.
 
 $$
 J(\hat{\pi}) \leq J(\pi^*) + uT\varepsilon_N + O(1)
 $$
 
-Recovery data needs no expert: DART adds noise to the demonstrator's command signals and shows an average of 62% improvement over behavior cloning when grasping in cluttered scenes <Cite id="dart-2017" />. Others generate off-course images <Cite id="diffusion-meets-dagger-2024" /> or steer operators toward the learner's likely mistakes <Cite id="data-inoculation-2026" />.
+Here $\varepsilon_N$ is the lowest average imitation loss a single candidate policy could achieve on the states from the training rounds. If the learner approaches that loss over enough rounds, one of its policies satisfies the bound <Cite id="dagger-2011" />. [Recovery cost on page 3 and the training conditions on page 4](https://proceedings.mlr.press/v15/ross11a/ross11a.pdf#page=3)
 
-## Human corrections beat more demonstrations
+DART collects recovery actions during the expert’s demonstration. It perturbs the expert’s commands, and the expert steers back on course. On cluttered grasping tasks the authors report a 62% average improvement over ordinary behavior cloning <Cite id="dart-2017" />. Others generate off-course images <Cite id="diffusion-meets-dagger-2024" /> or steer operators toward the learner's likely mistakes <Cite id="data-inoculation-2026" />.
+
+<span id="human-corrections-beat-more-demonstrations" />
+
+## What can a human correct?
 
 In HG-DAgger the person takes over to steer the robot back, and the recovery becomes training data <Cite id="hg-dagger-2019" />.
+
+### Which move did the operator change?
+
+In ARISE, a physical arm had to route a cable around three posts. The operator could see the proposed path and move a waypoint before the arm reached the post. The system kept the proposed and edited moves together. Their difference lets a learner practice changing that part of the path <Cite id="arise-action-edits-2026" />.
+
+After one training round, the team tested each editing method on 60 cable runs. Editing any waypoint led to 47 completions. Editing only the endpoint led to 40. Both groups could change the destination. Only the first could directly adjust how the cable passed an intermediate post. [Compare all four conditions in table IV](https://arxiv.org/html/2612.00146v1#S5.T4)
 
 | Method | Result |
 | --- | --- |
@@ -159,7 +165,7 @@ In HG-DAgger the person takes over to steer the robot back, and the recovery bec
 
 Vision-language-action models have been trained using corrections <Cite id="pistar06-blog-2025" /> <Cite id="pistar06-2025" /> <Cite id="sop-2026" />. DAgger distills simulation experts into camera students too: in RebarSim, plain cloning in its place cut simulated success from 96.1% to 68.9% <Cite id="rebarsim-2026" />.
 
-Also: NVIDIA's Recova correction pipeline <Cite id="recova-2026" />.
+Recova tests recovery programs in a reconstructed scene. On the robot, it checks whether a recovery restored the scene before returning control to the task policy. When its recovery options run out, a person demonstrates a way back <Cite id="recova-2026" />.
 
 <span id="where-this-leads" />
 
@@ -169,27 +175,27 @@ Also: NVIDIA's Recova correction pipeline <Cite id="recova-2026" />.
 
 GAIL <Cite id="gail-2016" /> and DARP's nearest-neighbor retrieval, 15 to 46% better than behavior cloning <Cite id="darp-2026" />, need no expert queries. HIL-SERL adds real-world RL and approaches perfect success rates within 1 to 2.5 hours of training <Cite id="hil-serl-2024" />.
 
-Also: why chunking helps <Cite id="lazzati-why-chunking-2026" />.
 
 <SelfCheck
-  prompt="A behavior-cloned pick-and-place policy demos perfectly on 20-second trials but drifts off the object within two minutes on the line. Where does the fix have to come from?"
+  prompt="After a small miss, a pick-and-place policy sees the block off-centre. Its training demonstrations never show that view. What data would teach it how to recover?"
   options={[
     {
       value: 'more-data',
-      label: 'Collect ten times more demonstrations of the same task',
-      why: 'More samples from the same expert distribution need not cover the states the learner visits after a mistake, and the worst-case bound keeps its quadratic horizon factor.'
+      label: 'Ten times as many clean demonstrations with the block centred',
+      why: 'Those runs show what to do near the expert path. They still leave the off-centre view without an example of a recovery.'
     },
     {
       value: 'chunking',
-      label: 'Commit to a chunk of 25 predicted actions per inference',
-      why: 'Chunking changes the prediction schedule, but it does not by itself supply labels for unfamiliar states.'
+      label: 'The same demonstrations grouped into chunks of 25 actions',
+      why: 'Grouping commands can change how the policy moves. It cannot add a recovery that never appears in the recordings.'
     },
     {
       value: 'visited-states',
-      label: 'Supervision on the states the policy itself visits',
-      why: 'This addresses the mismatch between training and deployment states directly. DAgger collects labels on visited states; its cost guarantee also needs the stated learning assumptions and a bounded recovery cost.'
+      label: 'Expert corrections from off-centre states the policy visits',
+      why: 'A correction pairs the unfamiliar view with a move back toward the block. DAgger collects expert labels on states reached while running the learner.',
+      cite: 'dagger-2011'
     }
   ]}
   answer="visited-states"
-  takeaway="Compounding error is a distribution problem first and a data-quantity problem second: the fix supervises the states the policy actually visits."
+  takeaway="Check where the first miss takes the policy, then collect examples that cover that part of the task."
 />

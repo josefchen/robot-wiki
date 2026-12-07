@@ -2,35 +2,43 @@
   "articles": {
     "adjacent/autonomous-vehicles": {
       "published": "2026-08-15T20:16:24Z",
-      "modified": "2026-11-24T02:03:37Z"
+      "modified": "2026-12-06T12:36:39Z"
     },
     "adjacent/drones": {
       "published": "2026-08-15T20:16:24Z",
-      "modified": "2026-11-24T02:03:37Z"
+      "modified": "2026-12-04T15:26:48Z"
     },
     "adjacent/space": {
       "published": "2026-08-15T20:16:24Z",
-      "modified": "2026-11-24T01:45:52Z"
+      "modified": "2026-12-06T17:53:13Z"
     },
     "adjacent/surgical": {
       "published": "2026-08-15T20:16:24Z",
-      "modified": "2026-11-24T01:53:18Z"
+      "modified": "2026-12-06T17:53:13Z"
+    },
+    "classical/active-perception-in-clutter": {
+      "published": "2026-12-04T22:19:54Z",
+      "modified": "2026-12-06T21:30:46Z"
     },
     "classical/calibration": {
       "published": "2026-09-24T19:27:51Z",
-      "modified": "2026-11-23T23:02:27Z"
+      "modified": "2026-12-05T05:49:33Z"
     },
     "classical/control": {
       "published": "2026-08-11T21:27:51Z",
-      "modified": "2026-11-24T00:57:07Z"
+      "modified": "2026-12-06T04:54:51Z"
     },
     "classical/grasp-planning": {
       "published": "2026-08-11T21:27:51Z",
-      "modified": "2026-12-06T23:51:59Z"
+      "modified": "2026-12-07T00:23:07Z"
     },
     "classical/kinematics": {
       "published": "2026-08-10T18:55:42Z",
-      "modified": "2026-11-24T00:25:30Z"
+      "modified": "2026-12-06T04:54:51Z"
+    },
+    "classical/lighting-and-robot-vision": {
+      "published": "2026-12-04T23:16:22Z",
+      "modified": "2026-12-06T21:30:46Z"
     },
     "classical/motion-planning": {
       "published": "2026-08-11T21:27:51Z",
@@ -38,83 +46,103 @@
     },
     "classical/perception": {
       "published": "2026-08-22T21:06:38Z",
-      "modified": "2026-11-13T07:15:57Z"
+      "modified": "2026-12-06T04:54:51Z"
     },
     "classical/ros2-for-ml-engineers": {
       "published": "2026-09-24T19:27:51Z",
-      "modified": "2026-11-21T02:13:31Z"
+      "modified": "2026-12-07T00:38:48Z"
     },
     "classical/scene-representation": {
       "published": "2026-08-22T21:06:38Z",
-      "modified": "2026-11-15T00:52:44Z"
+      "modified": "2026-12-06T04:54:51Z"
     },
     "classical/state-estimation": {
       "published": "2026-08-11T21:27:51Z",
-      "modified": "2026-11-21T00:31:14Z"
+      "modified": "2026-12-06T17:53:13Z"
+    },
+    "classical/testing-robot-navigation": {
+      "published": "2026-12-05T13:35:56Z",
+      "modified": "2026-12-05T13:42:28Z"
     },
     "data-hardware/data-bottleneck": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-11-24T01:53:18Z"
+      "modified": "2026-12-06T09:12:27Z"
     },
     "data-hardware/data-market": {
       "published": "2026-11-14T20:33:02Z",
-      "modified": "2026-11-21T00:31:14Z"
+      "modified": "2026-12-07T00:03:55Z"
     },
     "data-hardware/datasets": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-12-06T11:15:33Z"
+      "modified": "2026-12-06T23:21:24Z"
     },
     "data-hardware/evaluation-crisis": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-11-21T01:40:03Z"
+      "modified": "2026-12-06T20:43:56Z"
     },
     "data-hardware/hardware-taxonomy": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-11-24T01:21:17Z"
+      "modified": "2026-12-06T01:26:41Z"
     },
     "data-hardware/industrial-deployment": {
       "published": "2026-08-22T21:06:38Z",
-      "modified": "2026-11-21T02:13:31Z"
+      "modified": "2026-12-05T13:35:56Z"
+    },
+    "data-hardware/open-source-robotics": {
+      "published": "2026-12-05T04:06:14Z",
+      "modified": "2026-12-06T20:43:56Z"
     },
     "data-hardware/research-arms-compared": {
       "published": "2026-11-15T08:48:08Z",
-      "modified": "2026-11-15T08:48:08Z"
+      "modified": "2026-12-07T00:16:00Z"
+    },
+    "data-hardware/robojev-success-detection": {
+      "published": "2026-12-05T04:12:08Z",
+      "modified": "2026-12-06T20:43:56Z"
     },
     "data-hardware/robot-learning-stack": {
       "published": "2026-09-24T19:27:51Z",
-      "modified": "2026-11-21T01:40:03Z"
+      "modified": "2026-12-05T04:06:14Z"
+    },
+    "data-hardware/scoring-task-progress": {
+      "published": "2026-12-04T18:15:17Z",
+      "modified": "2026-12-05T04:12:08Z"
     },
     "data-hardware/teleop-rigs": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-12-06T08:41:07Z"
+      "modified": "2026-12-06T19:56:42Z"
     },
     "frontier/bear-case": {
       "published": "2026-08-12T16:33:06Z",
-      "modified": "2026-11-14T18:45:02Z"
+      "modified": "2026-12-05T11:09:25Z"
     },
     "frontier/competing-theses": {
       "published": "2026-08-12T16:33:06Z",
-      "modified": "2026-11-15T04:26:30Z"
+      "modified": "2026-12-06T11:12:56Z"
     },
     "frontier/dexterity": {
       "published": "2026-08-12T16:33:06Z",
-      "modified": "2026-11-24T00:57:07Z"
+      "modified": "2026-12-06T10:28:53Z"
     },
     "frontier/generalization": {
       "published": "2026-08-12T16:33:06Z",
-      "modified": "2026-11-23T23:35:33Z"
+      "modified": "2026-12-05T19:26:20Z"
     },
     "frontier/reliability-gap": {
       "published": "2026-08-12T16:33:06Z",
-      "modified": "2026-11-24T01:10:36Z"
+      "modified": "2026-12-06T12:36:39Z"
     },
     "frontier/safety-and-assurance": {
       "published": "2026-08-22T21:06:38Z",
-      "modified": "2026-11-14T17:34:00Z"
+      "modified": "2026-12-06T07:29:05Z"
+    },
+    "frontier/zero-shot-and-one-shot": {
+      "published": "2026-12-04T17:36:19Z",
+      "modified": "2026-12-06T17:53:13Z"
     },
     "manipulation/action-chunking": {
       "published": "2026-08-07T21:41:23Z",
-      "modified": "2026-11-23T23:35:33Z"
+      "modified": "2026-12-05T20:49:55Z"
     },
     "manipulation/action-spaces": {
       "published": "2026-09-24T19:27:51Z",
@@ -122,191 +150,207 @@
     },
     "manipulation/bc-foundations": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T00:25:30Z"
+      "modified": "2026-12-06T12:36:39Z"
     },
     "manipulation/comparison-matrix": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T23:53:12Z"
+      "modified": "2026-12-06T20:43:56Z"
     },
     "manipulation/cross-embodiment": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T01:44:11Z"
+      "modified": "2026-12-05T20:49:55Z"
     },
     "manipulation/diffusion-policy": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-06T21:21:32Z"
+      "modified": "2026-12-06T22:12:46Z"
     },
     "manipulation/foundation-models": {
       "published": "2026-09-24T19:27:51Z",
-      "modified": "2026-11-24T01:53:18Z"
+      "modified": "2026-12-05T07:27:46Z"
     },
     "manipulation/generalist-policies": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T01:21:17Z"
+      "modified": "2026-12-06T20:43:56Z"
     },
     "manipulation/hierarchical": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T01:10:36Z"
+      "modified": "2026-12-05T19:26:20Z"
+    },
+    "manipulation/instruction-following": {
+      "published": "2026-12-04T12:12:55Z",
+      "modified": "2026-12-06T17:53:13Z"
     },
     "manipulation/knowledge-insulation": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-06T23:06:27Z"
+      "modified": "2026-12-06T23:21:03Z"
     },
     "manipulation/pi-line": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T00:57:07Z"
+      "modified": "2026-12-06T21:47:41Z"
     },
     "manipulation/realtime-execution": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-06T07:35:58Z"
+      "modified": "2026-12-06T08:11:25Z"
     },
     "manipulation/rl-finetuning": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T00:57:07Z"
+      "modified": "2026-12-06T04:54:51Z"
     },
     "manipulation/robot-learning-roadmap": {
       "published": "2026-09-24T19:27:51Z",
-      "modified": "2026-11-15T03:49:27Z"
+      "modified": "2026-12-05T13:35:56Z"
+    },
+    "manipulation/testing-a-student-policy": {
+      "published": "2026-12-05T03:10:59Z",
+      "modified": "2026-12-05T03:28:57Z"
     },
     "manipulation/vla-models": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T00:57:07Z"
+      "modified": "2026-12-05T13:35:56Z"
+    },
+    "rl-sim2real/choosing-robot-training-data": {
+      "published": "2026-12-04T20:38:33Z",
+      "modified": "2026-12-06T21:30:46Z"
     },
     "rl-sim2real/humanoid-wbc": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T23:21:05Z"
+      "modified": "2026-12-06T04:54:51Z"
     },
     "rl-sim2real/legged-locomotion": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T01:44:11Z"
+      "modified": "2026-12-05T19:39:40Z"
     },
     "rl-sim2real/motion-retargeting": {
       "published": "2026-11-21T00:31:14Z",
-      "modified": "2026-11-24T01:53:18Z"
+      "modified": "2026-12-06T03:43:11Z"
     },
     "rl-sim2real/offline-rl": {
       "published": "2026-09-24T19:27:51Z",
-      "modified": "2026-11-24T01:53:18Z"
+      "modified": "2026-12-06T04:54:51Z"
     },
     "rl-sim2real/parallel-sim-rl": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T01:44:11Z"
+      "modified": "2026-12-06T04:54:51Z"
     },
     "rl-sim2real/reward-design-mpc": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T01:45:52Z"
+      "modified": "2026-12-06T04:54:51Z"
     },
     "rl-sim2real/rl-for-robotics": {
       "published": "2026-08-22T21:06:38Z",
-      "modified": "2026-11-13T07:15:57Z"
+      "modified": "2026-12-06T04:54:51Z"
     },
     "rl-sim2real/sim2real-transfer": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T01:53:18Z"
+      "modified": "2026-12-06T16:50:37Z"
+    },
+    "rl-sim2real/testing-a-digital-twin": {
+      "published": "2026-12-04T19:08:25Z",
+      "modified": "2026-12-06T21:30:46Z"
     },
     "rl-sim2real/why-rl-locomotion": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-13T07:15:57Z"
+      "modified": "2026-12-06T06:05:31Z"
     },
     "world-models/evaluation": {
       "published": "2026-09-24T19:27:51Z",
-      "modified": "2026-11-24T00:57:07Z"
+      "modified": "2026-12-06T20:43:56Z"
     },
     "world-models/generative-sim": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T00:08:22Z"
+      "modified": "2026-12-06T04:54:51Z"
     },
     "world-models/generative-video": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-06T17:47:08Z"
+      "modified": "2026-12-06T18:48:58Z"
     },
     "world-models/jepa": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T00:57:07Z"
+      "modified": "2026-12-06T04:54:51Z"
     },
     "world-models/latent-dynamics": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T01:44:11Z"
+      "modified": "2026-12-04T21:25:57Z"
     },
     "world-models/model-based-robot-learning": {
       "published": "2026-09-24T19:27:51Z",
-      "modified": "2026-11-14T15:18:44Z"
+      "modified": "2026-12-06T04:54:51Z"
     },
     "world-models/taxonomy": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-11-24T01:53:18Z"
+      "modified": "2026-12-06T04:54:51Z"
     },
     "world-models/world-models-vs-simulators": {
       "published": "2026-09-24T19:27:51Z",
-      "modified": "2026-11-13T07:15:57Z"
+      "modified": "2026-12-06T04:54:51Z"
     }
   },
   "routes": {
     "/": {
-      "modified": "2026-12-06T23:51:59Z"
+      "modified": "2026-12-07T00:38:48Z"
     },
     "/manipulation/": {
-      "modified": "2026-12-06T22:27:40Z"
+      "modified": "2026-12-06T22:51:21Z"
     },
     "/classical/": {
-      "modified": "2026-11-22T12:40:49Z"
+      "modified": "2026-12-06T22:51:21Z"
     },
     "/rl-sim2real/": {
-      "modified": "2026-11-22T12:40:49Z"
+      "modified": "2026-12-06T22:51:21Z"
     },
     "/world-models/": {
-      "modified": "2026-11-22T12:40:49Z"
+      "modified": "2026-12-06T22:51:21Z"
     },
     "/frontier/": {
-      "modified": "2026-11-22T12:40:49Z"
+      "modified": "2026-12-06T22:51:21Z"
     },
     "/data-hardware/": {
-      "modified": "2026-11-22T12:40:49Z"
+      "modified": "2026-12-06T22:51:21Z"
     },
     "/adjacent/": {
-      "modified": "2026-11-22T12:40:49Z"
+      "modified": "2026-12-06T22:51:21Z"
     },
     "/now/": {
-      "modified": "2026-11-21T01:40:03Z"
+      "modified": "2026-12-06T20:43:56Z"
     },
     "/market-map/": {
-      "modified": "2026-11-23T01:38:39Z"
+      "modified": "2026-12-06T18:33:21Z"
     },
     "/market-map/public/": {
-      "modified": "2026-11-21T01:40:03Z"
+      "modified": "2026-12-05T01:14:09Z"
     },
     "/market-map/rounds/": {
-      "modified": "2026-11-21T01:40:03Z"
+      "modified": "2026-12-05T03:32:11Z"
     },
     "/playground/": {
       "modified": "2026-11-13T07:15:57Z"
     },
     "/companies/unitree/": {
-      "modified": "2026-11-21T01:40:03Z"
+      "modified": "2026-12-06T14:59:03Z"
     },
     "/how-robots-work/": {
-      "modified": "2026-11-13T05:50:10Z"
+      "modified": "2026-12-05T05:20:20Z"
     },
     "/glossary/": {
-      "modified": "2026-12-06T23:51:59Z"
+      "modified": "2026-12-07T00:38:48Z"
     },
     "/robots-in-3d/": {
-      "modified": "2026-12-06T06:39:55Z"
+      "modified": "2026-12-06T14:59:03Z"
     },
     "/credits/": {
-      "modified": "2026-11-23T01:38:39Z"
+      "modified": "2026-12-06T21:47:41Z"
     },
     "/changes/": {
-      "modified": "2026-11-21T01:40:03Z"
+      "modified": "2026-12-06T22:51:21Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"
     },
     "/about/": {
-      "modified": "2026-11-21T00:31:14Z"
+      "modified": "2026-12-06T22:51:21Z"
     },
     "/a-z/": {
-      "modified": "2026-12-06T23:51:59Z"
+      "modified": "2026-12-07T00:23:07Z"
     }
   }
 }

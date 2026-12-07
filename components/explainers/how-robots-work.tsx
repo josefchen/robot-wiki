@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { EXPLAINER_CURRICULUM, EXPLAINER_ORDER, POSTER_SIZE } from './catalog';
 import { EXPLAINER_WORDS, type ExplainerWords } from './words';
+import { LessonConclusion } from './lesson-conclusion';
 import './explainers.css';
 
 const FIRST = EXPLAINER_ORDER[0];
@@ -60,10 +61,10 @@ export function HowRobotsWork() {
           ))}
         </nav>
 
-        <section className="explainer" data-x="explainer">
+        <section className="explainer guide-lesson" data-x="explainer">
           <header>
             <p className="kicker" data-x="kicker" />
-            <h2 data-x="question">
+            <h2 data-x="question" tabIndex={-1}>
               Loading…
             </h2>
           </header>
@@ -154,7 +155,7 @@ export function HowRobotsWork() {
             data-explainer-words
             data-pagefind-body
           >
-            <details>
+            <details open>
               <summary data-brand-control-id="control:secondary-action">
                 <h2 id="explainers-as-text">All twelve as text</h2>
               </summary>
@@ -165,7 +166,7 @@ export function HowRobotsWork() {
                     const words: ExplainerWords = EXPLAINER_WORDS[id];
                     return (
                       <article key={id} data-explainer-text={id}>
-                        <h4>
+                        <h4 id={id} tabIndex={-1}>
                           <a href={`#${id}`} data-brand-control-id="control:link-focus">
                             {words.question}
                           </a>
@@ -186,6 +187,7 @@ export function HowRobotsWork() {
                           </>
                         )}
                         <p>{words.takeaway}</p>
+                        <LessonConclusion words={words} />
                       </article>
                     );
                   })}

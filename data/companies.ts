@@ -3548,7 +3548,7 @@ const ROWS: Company[] = [
     founded: 2024,
     segment: 'humanoids',
     subSegment: 'industrial-humanoids',
-    description: 'Builds industrial humanoid robots that weld, fit and fabricate in shipyards, steel shops and energy sites; its founders came from NASA, Nauticus Robotics and Figure AI.',
+    description: 'Develops humanoids for industrial trades. Its welding team collects examples at customer sites. Its founders came from NASA, Nauticus Robotics and Figure AI.',
     approach: [
       'purpose-built-humanoid',
       'heavy-duty',
@@ -3564,7 +3564,7 @@ const ROWS: Company[] = [
     },
     status: 'private',
     deployments: [
-      'HD Hyundai shipyard agreement',
+      'HD Hyundai agreement to develop and test a shipyard welding robot',
       'POSCO Group: joint development and planned pilot deployments at its sites',
     ],
     openSource: [],
@@ -3573,6 +3573,16 @@ const ROWS: Company[] = [
         url: 'https://theaiinsider.tech/2025/05/15/persona-ai-raises-27m-oversubscribed-pre-seed/',
         title: 'Persona AI Raises $27M Oversubscribed Pre-Seed (The AI Insider, 2025-05-15)',
         asOf: '2026-08-18',
+      },
+      {
+        url: 'https://www.newswire.co.kr/newsRead.php?no=1030800',
+        title: 'HD Hyundai announces a shipyard welding development and test agreement (in Korean, 23 March 2026)',
+        asOf: '2026-12-06',
+      },
+      {
+        url: 'https://en.sedaily.com/world/2026/11/20/us-robot-maker-sends-welding-humanoids-to-korea-for-training',
+        title: 'Persona AI’s Michael Patrick describes training at welding sites (Seoul Economic Daily, 20 November 2026)',
+        asOf: '2026-12-06',
       },
       {
         url: 'https://www.therobotreport.com/persona-ai-raises-27m-develops-purpose-built-humanoid-robots/',

@@ -2,6 +2,7 @@
 
 import { LinkSimple } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
+import { useHydrated } from '@/components/ui/use-hydrated';
 
 /**
  * The copy-link control that rides on every article h2 and h3.
@@ -25,31 +26,48 @@ export function HeadingPermalink({
   headingId: string;
   headingText: string;
 }) {
-  const [copied, setCopied] = useState(false);
+  const interactive = useHydrated();
+  const [result, setResult] = useState<'idle' | 'copied' | { address: string }>('idle');
+  const addressField = useRef<HTMLInputElement>(null);
+  const attempt = useRef<symbol | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     return () => {
+      attempt.current = null;
       if (timer.current) clearTimeout(timer.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (typeof result === 'object') {
+      addressField.current?.focus();
+      addressField.current?.select();
+    }
+  }, [result]);
+
+  // The heading text is already a native link to this section.
+  if (!interactive) return null;
 
   async function copy() {
     // The origin the page reports, so a pasted link resolves for whoever
     // receives it rather than pointing at the reader's own host.
     const href = `${window.location.origin}${window.location.pathname}#${headingId}`;
+    const currentAttempt = Symbol();
+    attempt.current = currentAttempt;
+    if (timer.current) clearTimeout(timer.current);
     try {
       await navigator.clipboard.writeText(href);
-      setCopied(true);
-      if (timer.current) clearTimeout(timer.current);
-      timer.current = setTimeout(() => setCopied(false), 1600);
+      if (currentAttempt !== attempt.current) return;
+      setResult('copied');
+      timer.current = setTimeout(() => setResult('idle'), 1600);
     } catch {
-      setCopied(false);
+      if (currentAttempt === attempt.current) setResult({ address: href });
     }
   }
 
   return (
-    <span className="relative inline-flex whitespace-nowrap align-middle">
+    <>
       <button
         data-heading-permalink={headingId}
         data-pagefind-ignore
@@ -64,15 +82,22 @@ export function HeadingPermalink({
       >
         <LinkSimple size={15} aria-hidden />
       </button>
-      {copied ? (
-        <span
-          data-pagefind-ignore
-          role="status"
-          className="pointer-events-none absolute left-full top-1/2 ml-2 -translate-y-1/2 font-sans text-[11px] font-normal normal-case tracking-normal text-text-dim"
-        >
-          Copied
-        </span>
-      ) : null}
-    </span>
+      <span data-pagefind-ignore role="status" className="font-sans text-sm font-normal normal-case tracking-normal text-text-dim">
+        {result === 'copied' ? ' Copied' : ''}
+      </span>
+      {typeof result === 'object' && (
+        <label data-pagefind-ignore className="mt-2 block max-w-full font-sans text-sm font-normal normal-case tracking-normal">
+          Copy this section address
+          <input
+            ref={addressField}
+            readOnly
+            value={result.address}
+            data-brand-control-id="control:input"
+            className="mt-1 block w-full max-w-md border border-line bg-bg px-2 py-1.5 text-base text-text"
+            onFocus={(event) => event.currentTarget.select()}
+          />
+        </label>
+      )}
+    </>
   );
 }

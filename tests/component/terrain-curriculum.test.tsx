@@ -193,9 +193,9 @@ describe('TerrainCurriculum', () => {
 
   it('describes the drawing and links the paper', () => {
     renderFigure();
-    const drawing = screen.getByRole('img', { name: /terrain training table: eight bays of stairs/ });
-    expect(drawing.getAttribute('aria-label')).toMatch(new RegExp(`after round ${DEFAULT_ROUND} there are`));
-    expect(document.getElementById(drawing.getAttribute('aria-describedby') ?? '')).toHaveTextContent('covered under half the commanded distance');
+    const drawing = screen.getByRole('img', { name: /terrain training table/i });
+    expect(drawing).toHaveAccessibleDescription(new RegExp(`after round ${DEFAULT_ROUND} there are`));
+    expect(document.getElementById(drawing.getAttribute('aria-describedby')?.split(' ')[0] ?? '')).toHaveTextContent('covering less than half the commanded distance');
     expect(screen.getByTestId('curriculum-source').querySelector('a')).toHaveAttribute('href', records[0].url);
   });
 });

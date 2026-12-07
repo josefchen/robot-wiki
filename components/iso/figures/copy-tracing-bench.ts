@@ -198,7 +198,7 @@ export function halfRule(r: Rollout, half: number): string {
   return onTop([[moveX(half, r.maxSteps), GROOVE_HALF], [moveX(half, r.maxSteps), y]], ZT, P);
 }
 
-/** The teacher's corrections up to move t: one dot on the ink where each pulled the slide back. */
+/** One dot where each periodic pullback moved the slide toward the groove. */
 export function correctionPoints(r: Rollout, t: number, dagger: boolean): Flat[] {
   if (!dagger) return [];
   const points: Flat[] = [];

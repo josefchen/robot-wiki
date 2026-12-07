@@ -10,7 +10,7 @@ const REGIONS = {
   legs: { name: 'Legs', count: 12, role: 'Six per leg: three at the hip, one at the knee, two for the ankle. They carry the whole body and keep it balanced.', spec: 'The knees have the strongest motors' },
   arms: { name: 'Arms', count: 10, role: 'Five per arm: three at the shoulder, one at the elbow, one to turn the wrist.', spec: 'Each arm can carry about 2 kilograms' },
   waist: { name: 'Waist', count: 1, role: 'One motor turns the whole upper body left and right.', spec: 'Turns up to 155 degrees each way' },
-  hands: { name: 'Hands', count: 0, role: 'The standard hands have no motors. The optional three-finger hand has 7 motors each: 14 for both, more than the legs.', spec: 'Optional hand: 7 motors (thumb 3, two fingers 2 each)' },
+  hands: { name: 'Hands', count: 0, role: 'The standard hands have no motors. The G1 EDU offers a three-finger hand with 7 motors per hand, or 14 across both hands.', spec: 'Optional hand: 7 motors (thumb 3, two fingers 2 each)' },
   torso: { name: 'Torso and head', count: 0, role: 'No motors here. It holds the battery and the computer, and the head holds a depth camera and a laser scanner.', spec: 'Battery: about 2 hours per charge' },
 };
 const ORDER = ['legs', 'arms', 'waist', 'hands', 'torso'];
@@ -194,7 +194,7 @@ export default {
             await new Promise((r) => setTimeout(r, reduceMotion ? 0 : 500)); if (my !== epoch) return;
             // Then the optional three-finger hands light up beside the legs: 14 motors against 12.
             paint(['legs', 'hands'], { beads: true }); labels('legs', 'hands');
-            ui.readout('The standard G1 has <b>23</b>. Optional three-finger hands add <b>14</b>, more than the <b>12</b> in the legs. With every optional extra, a G1 has up to <b>43</b>.'); } },
+            ui.readout('The standard G1 has <b>23</b>. The G1 EDU can add <b>14</b> motors across two three-finger hands, more than the <b>12</b> in the legs. The EDU supports up to <b>43</b> joints.'); } },
       ],
       dispose() { offClick(); },
     };

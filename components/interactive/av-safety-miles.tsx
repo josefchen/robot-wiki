@@ -20,6 +20,7 @@ import {
   FLEET_YEARS,
   SAFETY_BENCHMARKS,
   benchmarkOf,
+  upperRateAfterZero,
 } from '@/lib/av-safety-miles';
 
 /**
@@ -57,11 +58,9 @@ const xFor = (miles: number) =>
   f(PLOT.left + ((Math.log10(miles) - LOG[0]) / (LOG[1] - LOG[0])) * (PLOT.right - PLOT.left));
 
 const DEATHS = benchmarkOf(FATALITY_ID);
-const INJURIES = benchmarkOf('injuries');
-const CRASHES = benchmarkOf('crashes');
-
-const CAPTION = "Driving 275 million miles without a death shows, at 95% confidence, a death rate no higher than US human drivers'.";
-const DESCRIPTION = `Miles a driverless fleet must drive with no failure to show, with 95% confidence, that its failure rate is no higher than human drivers', from Kalra and Paddock's RAND study: ${DEATHS.printedText} miles against ${DEATHS.per100MillionMiles} deaths per 100 million miles, ${INJURIES.printedText} against ${INJURIES.per100MillionMiles} reported injuries and ${CRASHES.printedText} against ${CRASHES.per100MillionMiles} reported crashes. The deaths test would take a fleet of 100 cars driving around the clock about ${FLEET_YEARS} years. These are lower bounds that assume perfect driving.`;
+const SHORT_RUN = 100e6;
+const CAPTION = "Rarer events take more miles to test against the 2013 US rate.";
+const DESCRIPTION = "Each row counts one outcome. RAND calculated 275 million miles with zero deaths, 3.9 million with zero reported injuries, or 1.6 million with zero reported crashes. A nonfatal crash can occur during the deaths test.";
 
 export function AvSafetyMiles({ className }: { className?: string }) {
   const descriptionId = `${useId()}-description`;
@@ -72,31 +71,32 @@ export function AvSafetyMiles({ className }: { className?: string }) {
     <InstrumentFigure
       figureId="av-safety-miles"
       className={className}
-      kicker="Miles needed to prove safety"
-      heading="Matching human drivers takes 275 million miles without a death"
+      kicker="Testing rare events"
+      heading="How many miles would match the 2013 US benchmark?"
       stage={
         <FigureStage>
-          <div className="grid gap-2 pb-3 font-sans leading-snug text-text" data-testid="av-confidence-summary">
-            <dl className="grid gap-2">
-              <div data-testid="av-required-run" className="grid gap-1">
-                <dt className="text-lg font-medium">Required fleet run at <span className="font-mono text-2xl">95%</span> confidence</dt>
-                <dd className="flex flex-wrap gap-x-4 font-mono text-2xl font-medium"><span>275 million miles</span>{' '}<span className="whitespace-nowrap">0 deaths</span></dd>
-              </div>
-              <div data-testid="av-upper-limit" className="grid gap-1">
-                <dt className="text-base">Calculated upper bound for this hypothetical run</dt>
-                <dd className="grid gap-2">
-                  <p className="text-lg">About <strong className="font-mono text-2xl font-medium">1.09</strong> deaths per 100 million miles</p>
-                  <p className="text-lg font-medium">No higher than the study&apos;s US human-driver benchmark</p>
-                  <p data-testid="av-confidence-coverage" className="text-sm">
-                    The true fatality rate remains unknown. In the long run, at least 95 out of 100 upper bounds from studies of the same design would reach or exceed it.
-                  </p>
-                </dd>
-              </div>
-            </dl>
+          <div className="grid gap-3 pb-4 font-sans leading-snug text-text" data-testid="av-confidence-summary">
+            <p className="text-lg font-medium">Suppose two fleets each record zero deaths.</p>
+            <table className="w-full border-collapse text-left text-sm tabular-nums">
+              <caption className="sr-only">One-sided 95% upper bounds after zero deaths</caption>
+              <thead>
+                <tr className="align-bottom">
+                  <th scope="col" className="pb-2 pr-3 font-medium">Miles driven</th>
+                  <th scope="col" className="pb-2 font-medium">95% upper bound<br />Deaths per 100 million miles</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row" className="py-2 pr-3 font-normal">100 million</th><td>{upperRateAfterZero(SHORT_RUN).toFixed(2)}</td></tr>
+                <tr><th scope="row" className="py-1 pr-3 font-normal">{DEATHS.printedText}</th><td>{upperRateAfterZero(DEATHS.printedMiles).toFixed(2)} (2013 US benchmark)</td></tr>
+              </tbody>
+            </table>
+            <p data-testid="av-confidence-coverage" className="text-sm">
+              More miles narrow the upper bound. In repeated studies of this design, at least 95% of the bounds would cover the true rate.
+            </p>
           </div>
           <PlotStage
             viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-            aria-label="Failure-free miles needed to match human death, injury and crash rates"
+            aria-label="Miles with zero events needed for each 2013 US benchmark"
             aria-describedby={descriptionId}
             data-testid="av-safety-miles-stage"
           >
@@ -141,7 +141,7 @@ export function AvSafetyMiles({ className }: { className?: string }) {
                     fontWeight={lead ? 700 : 400}
                     fill={CHART_STRUCTURE.label}
                   >
-                    {benchmark.printedText}; no {lead ? 'death' : benchmark.id === 'injuries' ? 'reported injury' : 'reported crash'}
+                    {benchmark.printedText} miles
                   </text>
                   {lead ? (
                     <text
@@ -180,7 +180,7 @@ export function AvSafetyMiles({ className }: { className?: string }) {
               fontSize={CHART_TYPE.axisPx}
               fill={CHART_STRUCTURE.labelSecondary}
             >
-              Required miles; each tick is ten times farther
+              Miles with zero events of that kind (tenfold steps)
             </text>
           </PlotStage>
 
@@ -190,17 +190,18 @@ export function AvSafetyMiles({ className }: { className?: string }) {
       method={
         <>
           <p data-testid="av-model-assumptions">
-            Each mile is an independent pass-or-fail trial against 2013 US rates, n = ln(1 − C) / ln(R), RAND&apos;s Eq. 2.
+            RAND treats each mile as an independent trial with the same chance of the event. Each row assumes zero events of its own kind.
+            A fleet could have a nonfatal crash and still qualify for the deaths row. Equation 2 gives the required mileage.
             The {FLEET_YEARS} years assume 100 cars at 25 miles per hour, around the clock.
           </p>
           <ChartDescription
             open
             id={descriptionId}
             form="table"
-            summary="Failure-free miles for each human benchmark"
+            summary="Miles with zero events of the specified kind"
             description={DESCRIPTION}
             rowHeader="human benchmark"
-            columns={[{ header: 'failure-free miles at 95% confidence', numeric: true }]}
+            columns={[{ header: 'miles with zero such events at 95% confidence', numeric: true }]}
             rows={SAFETY_BENCHMARKS.map((b) => ({ label: b.row, values: [b.printedText] }))}
           />
         </>

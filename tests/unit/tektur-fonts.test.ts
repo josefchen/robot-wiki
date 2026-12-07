@@ -73,7 +73,7 @@ describe('Tektur font delivery contract', () => {
     const globalCss = source('app/globals.css');
     const renderBoundary = source('lib/og-card-render-boundary.ts');
     // Updated for the research-page standard of 10 October 2026:
-    // web pages load DM Sans, Geist and Geist Mono through next/font/google
+    // web pages serve DM Sans locally and load Geist through next/font/google
     // and no longer load Tektur in any form; Tektur stays for the offline
     // OG renderer, whose static TTF no web source names.
     expect(layout).toContain("from 'next/font/google'");

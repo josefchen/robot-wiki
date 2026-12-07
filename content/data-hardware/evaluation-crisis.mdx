@@ -5,12 +5,16 @@ domain: data-hardware
 slug: evaluation-crisis
 order: 5
 status: published
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-06"
 citations:
+  - roboarena-bowl-pair-2025
+  - sudo-r1-picking-2026
   - maker-2025
   - tri-lbm-2025
   - diffusion-policy-2023
   - optimal-stopping-2025
+  - newcombe-independent-proportions-1998
+  - application-oriented-evaluation-2026
   - libero-2023
   - libero-plus-2025
   - simpler-2024
@@ -26,30 +30,21 @@ citations:
   - beyond-binary-success-2026
   - libero-pro-2025
   - libero-pro2-2026
-  - colosseum-2024
   - robodojo-2026
-  - robocasa365-2026
+  - robodojo-verified-2026
+  - robodojo-egg-task-2026
+  - phantom-success-2026
   - robotwin-2-2025
   - robolab-2026
   - simpler-project-page
   - simfoundry-2026
   - veo-world-simulator-2025
-  - worldeval-2025
-  - ctrl-world-2025
   - suresim-2025
-  - chatbot-arena-2024
   - autoeval-2025
-  - xpolicylab-2026
   - eval-actions-2026
   - worldoracle-2026
   - ge-sim-2-2026
   - stopwatch-2026
-  - graspnet-1billion-2020
-  - random-seeds-power-2018
-  - empirical-design-rl-2023
-  - softgym-2020
-  - furniturebench-2023
-  - safe-control-gym-2021
   - behavior-2026-second-place
   - molmospaces-commonsense-2026
   - stochastic-challenges-2026
@@ -109,11 +104,13 @@ In an illustrative model, every decision succeeds with the same probability $p$ 
   <ReliabilityCompounding defaultPerStep={0.95} defaultSteps={14} minPerStepPercent={0} maxPerStepPercent={100} descriptionVariant="evaluation" className="mt-3" />
 </PredictThenReveal>
 
-Behavior cloning compounds the same way: a policy with error rate $\varepsilon$ on the expert's states can make up to $T^2\varepsilon$ mistakes over $T$ steps of its own <Cite id="dagger-2011" />.
+The figure counts jobs that finish every step. A different question is how much a mistake costs. A missed grasp can leave a robot reaching for an empty spot on every later move. For a clone with error rate $\varepsilon$ on the expert’s states, those extra costs can scale as $T^2\varepsilon$ over $T$ moves <Cite id="dagger-2011" />. [See the quadratic cost bound](/manipulation/bc-foundations/#covariate-shift-costs-up-to-tε)
 
-Benchmarks now measure long horizons directly. CALVIN scores 1,000 chains of five tasks <Cite id="calvin-2021" />, and the 2026 BEHAVIOR Challenge ranks 100 full-length household tasks with partial credit <Cite id="behavior-challenge-2026" />. Its second-placed team reports 41.2% full-task success on the private test set <Cite id="behavior-2026-second-place" />.
+Benchmarks now measure long horizons directly. CALVIN scores 1,000 chains of five tasks <Cite id="calvin-2021" />, and the 2026 BEHAVIOR Challenge ranks 100 full-length household tasks with partial credit <Cite id="behavior-challenge-2026" />. Its second-placed team reports 41.2% full-task success on the private test set <Cite id="behavior-2026-second-place" />. In a physical packing test, even one unfinished run could earn 75 points. [Work out what the robot delivered](/data-hardware/scoring-task-progress/#recover-the-missing-trial).
 
-## Small samples cannot rank policies
+<span id="small-samples-cannot-rank-policies" />
+
+## A small sample can reverse the ranking
 
 Real trials are slow, so results rest on few. TRI tested its Large Behavior Models, multitask <Term id="diffusion-policy">Diffusion Policy</Term> models <Cite id="diffusion-policy-2023" />, in 1,800 real rollouts and over 47,000 simulated ones. Each policy got 50 real attempts per task and condition, run blind in randomized order <Cite id="tri-lbm-2025" />.
 
@@ -121,17 +118,19 @@ TRI plots the whole spread of success probabilities each policy's trials support
 
 <TrialTally className="my-6" />
 
+Reset the board and choose 300 trials. The 70% policy passes 224 times (74.7%) and the 85% policy passes 246 times (82%). Their individual intervals overlap. How much better did the second policy do? Its observed lead is 7.3 percentage points. Newcombe’s method for two independent samples gives a 95% interval of 0.7 to 13.9 points for that lead <Cite id="newcombe-independent-proportions-1998" />. Both ends are above zero. The simulation’s true gap is 15 points, so this particular interval misses its size.
+
 Deep reinforcement learning met the same problem <Cite id="henderson-rl-matters-2018" /> and answered with interval estimates and performance profiles instead of point estimates <Cite id="agarwal-statistical-precipice-2021" />.
 
 Smarter tests need fewer trials. Snyder and colleagues' sequential test STEP stops once enough evidence accumulates, using up to 32% fewer trials than two earlier sequential tests <Cite id="optimal-stopping-2025" />. A 2026 follow-up extends it to partial credit and continuous scores, with up to 70% less evaluation effort than fixed-size batches <Cite id="beyond-binary-success-2026" />.
-
-Also: training seeds and statistical power <Cite id="random-seeds-power-2018" />, experiment design in RL <Cite id="empirical-design-rl-2023" />.
 
 ## Clean benchmarks overstate
 
 On LIBERO's 130 simulated tasks <Cite id="libero-2023" />, models that score 95% fall below 30% under LIBERO-Plus's modest camera or initial-state shifts <Cite id="libero-plus-2025" />.
 
 <Image id="libero-benchmark-overview-2023" />
+
+Two policies can earn the same total and respond quite differently when the request changes. The [two-cup experiment](/manipulation/instruction-following/#two-robots-get-two-picks-right) lets you count paired trials. A [hardware handover test](/manipulation/instruction-following/#the-basket-can-hide-a-missed-handover) shows how to score the path as well as the finish.
 
 Other tests agree:
 
@@ -146,7 +145,29 @@ Other tests agree:
 
 Newer benchmarks build variation in. RoboTwin 2.0 randomizes clutter, lighting, background, table height and language <Cite id="robotwin-2-2025" />, and RoboLab's 120 tasks target the training-evaluation overlap that trivializes success rates <Cite id="robolab-2026" />. For real robots, Marc Pollefeys, Hermann Blum and colleagues propose "stochastic challenges": reproducible real scenes with randomly sampled tasks, so labs are compared on draws from one distribution <Cite id="stochastic-challenges-2026" />.
 
-Also: THE COLOSSEUM <Cite id="colosseum-2024" />, FurnitureBench <Cite id="furniturebench-2023" />, RoboCasa365 <Cite id="robocasa365-2026" />.
+The weight given to each condition can change who wins. Yang and colleagues found a pair of RoboTwin entries where one led by 14.70 points in clean scenes and trailed by 26.12 in randomized scenes. Give randomized scenes more than about 36% of the total score and the leader switches. Every underlying score stays the same <Cite id="application-oriented-evaluation-2026" />.
+
+## Who decides whether a trial passed?
+
+An egg perches on the rim of its holder. RoboDojo’s old scorer could give the robot credit there. The revised rule checks the egg’s height and whether a box enclosing it fits in the holder’s marked space <Cite id="robodojo-verified-2026" />. If the robot releases all four eggs in place and leaves the lid open, it earns 90 points. For 100, it must close the lid and return both arms to their starting poses <Cite id="robodojo-egg-task-2026" />.
+
+RoboDojo reran the WallX policy on matched starting layouts <Cite id="robodojo-verified-2026" />. Which two rows tell you what the scorer alone changed?
+
+| Simulator | Scoring rule | WallX score |
+| --- | --- | ---: |
+| Original | Original | 42.67 |
+| Updated | Original | 49.35 |
+| Updated | Revised | 49.13 |
+
+Compare the last two rows. Changing the scorer lowered WallX’s score by 0.22 points. Its 6.46-point gain from the first row to the last includes simulator repairs. Across 12 leaderboard models, changing only the scorer lowered the mean by 0.14 points. MachEmbodied-U0 passed Xiaomi Robotics 1 to take seventh place <Cite id="robodojo-verified-2026" />.
+
+A scorer can also reject a valid finish. Song and colleagues found 61 distinct scoring defects across 49 tasks in three simulated manipulation benchmarks. Of those defects, 40 accepted incomplete work and 21 rejected valid work. Estimating how often the defects affect ordinary runs would also require knowing how often each situation occurs <Cite id="phantom-success-2026" />.
+
+### Did the robot get a second try?
+
+Sudo Robotics says it trained its R1 picking system in simulation. In the company’s hour-long hardware video, **235 of 240** segments have no marked miss and five have one each. That gives **97.92%** on the first attempt. The first marked miss is in segment 88, starting at 21 minutes 37 seconds <Cite id="sudo-r1-picking-2026" />. [Sudo’s continuous picking run](https://www.sudo.ai/en/blog/sudo-r1#section-00)
+
+The adjacent “Overall Success Rate” reads 100.00%. The player calculates the first percentage from the marked misses and supplies the second as a fixed value. In segment 125 the orange object rises above the table in the closed gripper. Recounting second tries requires a rule for how far to lift each object and how long to hold it. [How the player calculates the counters](https://www.sudo.ai/_astro/video-player.BDSfI3Cp.js)
 
 ## Simulation stands in only when it tracks reality
 
@@ -162,21 +183,50 @@ World models drift over long episodes. WorldOracle (October 2026) compares five 
 | Cosmos 3 Nano | 53.99 | 26.60 <Cite id="worldoracle-2026" /> |
 | GE-Sim 2.0 (AgiBot; four authors shared with the benchmark) <Cite id="ge-sim-2-2026" /> | 73.86 | 63.33 <Cite id="worldoracle-2026" /> |
 
-Also: GraspNet-1Billion <Cite id="graspnet-1billion-2020" />, SoftGym <Cite id="softgym-2020" />, safe-control-gym <Cite id="safe-control-gym-2021" />, WorldEval <Cite id="worldeval-2025" />, Ctrl-World <Cite id="ctrl-world-2025" />.
+<span id="blind-pairwise-arenas-rank-policies-better" />
+## Can a robot win without finishing the task?
 
-## Blind pairwise arenas rank policies better
+Two policies took turns at the same DROID workbench. The instruction was to put the brown bowl on the purple plate. Policy A put the white bowl there. Policy B left both bowls where they were. [Watch A move the bowl](https://huggingface.co/datasets/RoboArena/DataDump_07-17-2026/resolve/7931db81f3f6a48a3245427f7213a4c461f92ccc/evaluation_sessions/005387dc-76ab-405e-b363-b2182a075b5c/A_pi0_droid/pi0_droid_2025_04_29_10_46_23_video_right.mp4) · [Watch B’s attempt](https://huggingface.co/datasets/RoboArena/DataDump_07-17-2026/resolve/7931db81f3f6a48a3245427f7213a4c461f92ccc/evaluation_sessions/005387dc-76ab-405e-b363-b2182a075b5c/B_paligemma_vq_droid/paligemma_vq_droid_2025_04_29_10_48_21_video_right.mp4)
+
+<SelfCheck
+  prompt="The evaluator preferred A. What goes on the score sheet?"
+  options={[
+    {
+      value: 'a-finished',
+      label: 'A won and finished the task',
+      why: 'A moved the white bowl. The instruction specified the brown one.'
+    },
+    {
+      value: 'a-preferred',
+      label: 'A won the vote. Neither run finished.',
+      why: 'The record gives both runs zero for success and progress. The evaluator entered A in a separate preference field.',
+      cite: 'roboarena-bowl-pair-2025'
+    },
+    {
+      value: 'must-tie',
+      label: 'Two failed runs count as a tied vote',
+      why: 'A tie was available. The evaluator could still prefer one attempt and chose A.'
+    }
+  ]}
+  answer="a-preferred"
+  takeaway="The finish records whether the brown bowl reached the plate. The vote records which attempt the evaluator preferred."
+/>
+
+The released score sheet identifies A as π0 and B as PaliGemma VQ <Cite id="roboarena-bowl-pair-2025" />. [Read the original score sheet](https://huggingface.co/datasets/RoboArena/DataDump_07-17-2026/blob/7931db81f3f6a48a3245427f7213a4c461f92ccc/evaluation_sessions/005387dc-76ab-405e-b363-b2182a075b5c/metadata.yaml)
 
 <Image id="roboarena-evaluation-2025" />
 
-RoboArena runs policy pairs double-blind, back-to-back from matched initial conditions, at seven universities on DROID's Franka Panda platform <Cite id="droid-2024" /> <Cite id="roboarena-2025" />. Its 612 pairwise comparisons of seven policies matched a 4,284-rollout reference ranking better than a conventional 17-task evaluation <Cite id="roboarena-2025" />.
+In RoboArena’s original study, evaluators at seven universities ran two unnamed policies back to back on a Franka Panda robot. They restored the starting scene between runs. After each of 612 comparisons, they also tested the five remaining policies on that task. All seven runs per comparison supplied the 4,284 progress scores used for the reference ranking. The paired votes came closer to that ranking than a separate test on 17 fixed tasks <Cite id="droid-2024" /> <Cite id="roboarena-2025" />. [Original experiment](https://arxiv.org/html/2506.18123v2#S5.SS1)
+
+### How did other benchmarks rank policies?
 
 RoboColosseum's rankings of five fine-tuned VLAs barely agreed across four robots' task suites (Kendall's W = 0.24), and on the three robots both tracks share, Open Track ranks poorly predicted fine-tuned ranks <Cite id="robocolosseum-2026" />.
 
 RoboChallenge cannot verify that a remotely run model matches its submitted name <Cite id="robochallenge-2025" />.
 
-Automation cuts the labor: OpenVLA's evaluation took over 2,500 rollouts and 100 human hours, while AutoEval resets and scores around the clock <Cite id="autoeval-2025" />. RACE (November 2026) ranks checkpoints without rollouts, and its real-robot rankings matched deployment success <Cite id="race-checkpoint-selection-2026" />. ArmnetBench released all 3,718 operator-labeled episodes from its seven-policy comparison, 73% of them failures <Cite id="rollout-then-recycle-2026" />.
+OpenVLA's evaluation took over 2,500 rollouts and 100 human hours. AutoEval automates resets and scoring <Cite id="autoeval-2025" />. RACE (November 2026) ranks checkpoints without rollouts, and its real-robot rankings matched deployment success <Cite id="race-checkpoint-selection-2026" />.
 
-Also: Chatbot Arena <Cite id="chatbot-arena-2024" />, XPolicyLab <Cite id="xpolicylab-2026" />.
+ArmnetBench released 600 human demonstrations and 3,118 policy attempts on physical SO-101 arms. Operators labelled 2,288 of the policy attempts as failures, about 73%. The three cameras share one outcome for each attempt. [Compare the camera and attempt counts](/data-hardware/datasets/#how-many-times-did-the-robot-try) <Cite id="rollout-then-recycle-2026" />.
 
 ## Five questions for a result table
 

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { ModuleRegistryEntry } from '@/data/schemas/module';
+import { ARTICLE_END_HEADINGS } from '@/lib/article-outline';
 import { formatLongDate } from '@/lib/dates';
 
 /**
@@ -64,7 +65,7 @@ export function ArticleHeader({
         </span>
         <span aria-hidden="true"> · </span>
         <a
-          href="#references-heading"
+          href={`#${ARTICLE_END_HEADINGS.references.id}`}
           data-header-citation-count={citationCount}
           data-brand-control-id="control:link-focus"
         >

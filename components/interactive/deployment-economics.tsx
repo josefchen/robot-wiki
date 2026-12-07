@@ -531,7 +531,7 @@ export function DeploymentEconomics({ className }: DeploymentEconomicsProps) {
               { header: 'payback at 99% success', numeric: true },
             ]}
             rows={sampleRows}
-            description={`Months to pay back rise with jam-clearing time. At 99% per-pick success they go from ${commonQuick === null ? 'never' : commonQuick.toFixed(1)} months with ${DEFAULT_INPUTS.jamClearSeconds}-second clearing to ${commonEnd[1].toFixed(1)} months with 300-second clearing; at 99.9% they reach ${rareEnd[1].toFixed(1)} months at 300 seconds. The current case pays back in ${paybackText}.`}
+            description={`A jammed cell saves less labor per month, so payback takes longer. At 99% per-pick success they go from ${commonQuick === null ? 'never' : commonQuick.toFixed(1)} months with ${DEFAULT_INPUTS.jamClearSeconds}-second clearing to ${commonEnd[1].toFixed(1)} months with 300-second clearing; at 99.9% they reach ${rareEnd[1].toFixed(1)} months at 300 seconds. The current case pays back in ${paybackText}.`}
           />
         </>
       }

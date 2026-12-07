@@ -22,7 +22,7 @@ describe('SafetyRulesTimeline', () => {
   it('keeps each rule’s date from its own record', () => {
     expect(SAFETY_RULES.map((r) => [r.id, r.date, r.citationIds])).toEqual([
       ['iso-10218', '2025-02-05', ['iso-10218-1-2025', 'iso-10218-2-2025']],
-      ['r15-06', '2025-10-29', ['a3-r1506-2025-store']],
+      ['r15-06', '2025-10-29', ['ansi-r1506-part3-action-2025', 'a3-r1506-2025-store']],
       ['iso-25785-1', '2026-07-08', ['iso-cd-25785-1']],
       ['eu-ai-omnibus', '2026-07-27', ['eu-ai-omnibus-2026']],
       ['iso-13482', '2026-11-11', ['iso-13482-revision-2026']],
@@ -51,14 +51,14 @@ describe('SafetyRulesTimeline', () => {
     expect(kicker).toBe('Robot safety rules by date');
     expect(heading).toBe('Learned safety parts come under EU law in January 2027');
     expect(caption).toBe(
-      'Industrial standards renewed in 2025; the humanoid draft has no next date; EU rules for learned safety parts start in 2027.',
+      'The EU machinery rules start in January 2027. ISO has yet to date the next stage of its draft for balancing mobile robots.',
     );
     expect(words(kicker)).toBeLessThanOrEqual(6);
     expect(words(heading)).toBeLessThanOrEqual(10);
     expect(words(caption)).toBeLessThanOrEqual(25);
     const draft = screen.getByText('No next date');
     expect(draft.closest('details')).toBeNull();
-    expect(draft.parentElement).toHaveTextContent('Humanoid safety standard remains a draft');
+    expect(draft.parentElement).toHaveTextContent('The standard for balancing industrial mobile robots is still a draft');
     expect(draft.compareDocumentPosition(screen.getByTestId('safety-rules-timeline-stage')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByText(/ISO is the international standards organization/).closest('details')).toBeNull();
     expect(screen.getByTestId('safety-summary-learning')).toHaveTextContent('January 2027');
@@ -105,14 +105,16 @@ describe('SafetyRulesTimeline', () => {
     renderFigure();
     const stage = screen.getByRole('img', { name: /Timeline of robot safety standards/ });
     const described = document.getElementById(stage.getAttribute('aria-describedby') ?? '');
-    expect(described).toHaveTextContent('closed its comment period on 8 July 2026, with no date yet for its next stage');
+    expect(described).toHaveTextContent('closed on 8 July 2026. ISO gives no date for its next stage');
     expect(described).toHaveTextContent('applies from 20 January 2027');
     expect((stage.getAttribute('aria-label') ?? '').length).toBeLessThan(described?.textContent?.length ?? 0);
     const links = [...screen.getByTestId('safety-rules-timeline-source').querySelectorAll('a')].map((a) =>
       a.getAttribute('href'),
     );
     expect(links).toEqual(SAFETY_RULE_SOURCES.map((id) => records.find((r) => r.id === id)?.url));
-    expect(links).toHaveLength(8);
+    expect(links).toHaveLength(9);
+    expect(described).toHaveTextContent('ANSI approved Part 3 on 7 October 2025');
+    expect(described).toHaveTextContent('published the three-part US edition on 29 October 2025');
   });
 });
 

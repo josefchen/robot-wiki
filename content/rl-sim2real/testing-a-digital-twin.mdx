@@ -1,0 +1,198 @@
+---
+title: "Testing a Robot’s Digital Twin"
+description: "Test a digital twin against held-out robot measurements. An apple-picking rig shows why force, branch motion and time to finish need separate checks."
+domain: rl-sim2real
+slug: testing-a-digital-twin
+order: 10
+status: published
+lastReviewed: "2026-12-06"
+citations:
+  - momentum-can-replays-2026
+  - moonlake-bottle-sorting
+  - world-labs-checkpoint-screening-2026
+  - isaac-lab-contact-filters-2026
+  - roboline-2026
+  - mujoco-primal-noslip-2026
+  - openamrobot-rc1-2026
+  - ftc-sim-bus-2026
+  - reset-one-world-2026
+  - cast-curation-2026
+  - dexfaith-2026
+  - apple-picking-twin-2026
+  - fruit-gripper-physical-twin-2024
+  - spi-active-2025
+  - cue-dynamics-2026
+  - twinscaler-2026
+  - robosimready-2026
+  - forcetwin-2026
+  - touchtwin-2026
+  - industreal-2023
+  - rebarsim-2026
+  - softbody-splat-eval-2025
+  - robogsim-2024
+  - apple-controllers-field-2026
+  - sydekick-sym1-2026
+  - splatsim-2024
+  - kadian-2019
+  - simpler-2024
+  - polaris-2025
+  - simfoundry-2026
+  - tobin-2017
+  - peng-2018
+  - hwangbo-2019
+  - miller-spot-2025
+  - robodojo-verified-2026
+  - phantom-success-2026
+  - tri-lbm-2025
+  - application-oriented-evaluation-2026
+  - kress-gazit-evaluation-2024
+  - roboarena-2025
+  - henderson-rl-matters-2018
+seeAlso:
+  - "rl-sim2real/sim2real-transfer"
+  - "frontier/zero-shot-and-one-shot"
+  - "data-hardware/scoring-task-progress"
+---
+
+A robot pulls on an apple. If a <Term id="digital-twin">digital twin</Term> predicts the force in the gripper, can it also tell you how far the branch bent? Researchers at Oregon State tried both measurements on the same pulls. Tuning the simulator brought one measurement closer to the hardware. The other stayed about as far off as before <Cite id="apple-picking-twin-2026" />.
+
+## Decide what the twin must predict
+
+The apple in this experiment hung on a laboratory rig. A wooden rod stood in for the main branch, springs supported the rod, and magnets let the stem and spur separate. A camera tracked markers on the joints. A force sensor recorded the pull. The earlier gripper study describes how this physical stand-in lets researchers vary a picking condition and repeat it <Cite id="apple-picking-twin-2026" /> <Cite id="fruit-gripper-physical-twin-2024" />.
+
+<Image id="apple-picking-proxy-2026" />
+
+The team pulled in eight directions on each of nine physical structures. They used six directions per structure to estimate the simulator’s parameters, a process called <Term id="system-identification">system identification</Term>. They set two directions aside. That left **18 held-out pulls** on the same nine structures. The test asks whether the fit carries over to a new direction. A claim about an unfamiliar tree would require measurements from a new tree <Cite id="apple-picking-twin-2026" />. [Identification method](https://arxiv.org/html/2612.03552v1#S7)
+
+## Compare the held-out pulls
+
+The baseline used the midpoint of each parameter range. The fitted twin learned from six pull directions per rig. The camera measured how far the junction moved from its starting point. The table gives means across nine rigs and three fits <Cite id="apple-picking-twin-2026" />.
+
+| Held-out measure | Baseline | Fitted |
+| --- | ---: | ---: |
+| Force error | 7.86 N | 1.52 N |
+| Junction motion error | 4.2 mm | 5.0 mm |
+| Force correlation | 0.36 | 0.62 |
+
+Force error fell by **6.34 newtons**. Mean junction motion error was **0.8 millimeters higher** after fitting. The authors describe the position errors as similar and report a spread of about 2 mm in each case. The two means alone cannot establish a reliable worsening. They do show why the lower force error is insufficient evidence that a camera will see the junction move to a more accurate location <Cite id="apple-picking-twin-2026" />. [Measured errors in table II](https://arxiv.org/html/2612.03552v1#S8.T2)
+
+The first two rows give root mean square errors. Squaring each miss gives larger errors more weight. Taking the square root of the average returns the original units, newtons or millimeters. The last row measures whether the force traces rose and fell together. A correlation near 1 means a closer match in pattern.
+
+<SelfCheck
+  prompt="Which result would you use to choose a twin for predicting branch movement?"
+  options={[
+    { value: 'force', label: 'Pull force error fell to 1.52 N', why: 'This measures the load during a pull. A model can match that load while placing the junction too far along the branch.' },
+    { value: 'position', label: 'Motion errors were 4.2 and 5.0 mm', why: 'These errors compare the predicted displacement with the camera measurements. The baseline had the smaller reported mean. More paired pulls would help establish how dependable the difference is.', anchorHref: '#compare-the-held-out-pulls', anchorLabel: 'Check the two motion errors' },
+    { value: 'time', label: 'The fitted policy picked faster', why: 'Pick time measures how long a controller took to detach the apple. Fast detachment can occur with an inaccurate prediction of branch movement.' }
+  ]}
+  answer="position"
+  takeaway="Choose a held-out measurement in the units of the prediction you need."
+/>
+
+Slow pulls also leave a blind spot. A spring can look right during a slow movement even if its simulated damping is wrong. To investigate that, repeat a pull at another speed and measure how quickly the branch settles. Other groups choose test motions specifically to distinguish candidate physical models. Examples include legged robots making informative movements and a robot choosing billiard shots where its simulation predicts the ball poorly <Cite id="apple-picking-twin-2026" /> <Cite id="spi-active-2025" /> <Cite id="cue-dynamics-2026" />.
+
+## Replay an action, then let the robot choose
+
+Momentum Research Labs gave a coding agent a recording of a Franka arm putting an orange can in a black bowl. The agent built two simulations from it. Replaying the recorded commands left the can on the counter in the first. With RoboSimStudio’s instructions, the agent built a scene where the replay put the can in the bowl. When the π0.5 policy chose its own moves, it finished neither run. The team had no comparison with the same policy in a scene already known to work <Cite id="momentum-can-replays-2026" />. [Inspect the first replay](https://www.real2sim.bot/runs.html?task=PANDA-01&model=opus55&harness=minimal) · [Inspect the RoboSimStudio replay](https://www.real2sim.bot/runs.html?task=PANDA-01&model=opus55&harness=rss)
+
+TwinScaler also tested what the robot learned in simulation. It replayed 75 of 80 additional demonstrations in its reconstructed environments. In a separate test, policies trained with 300 simulated trajectories per task averaged 77.19% physical success across eight tasks and four conditions <Cite id="twinscaler-2026" />. [Replay test and physical comparison](https://arxiv.org/html/2611.41005v1#S4.SS4)
+
+A drawer provides a quick check. Give its handle the same pull in two simulator copies. One drawer slides. The other stays shut because it has no working joint. RoboSimReady deliberately constructed broken assets like this to check whether its evaluator could detect them. Once the joint moves, there is still the effort needed to open it. ForceTwin measured how friction and closing mechanisms change the effort over the course of opening real doors and drawers <Cite id="robosimready-2026" /> <Cite id="forcetwin-2026" />. [Functioning and broken controls](https://arxiv.org/html/2612.00957v1#S4.SS3)
+
+What to measure depends on the contact. IndustReal evaluates physical assemblies and RebarSim tests insertion under geometric variation. A pose estimate that looks close can still leave a part outside the available clearance. For a rope or plush toy, log how its shape changes during contact. Work on soft-body digital twins compares simulated and physical executions on such tasks <Cite id="industreal-2023" /> <Cite id="rebarsim-2026" /> <Cite id="softbody-splat-eval-2025" />.
+
+RoboGSim shows what can disappear inside one success rate. In its ring-toss experiment, a policy trained on real robot data grasped the ring in every test on both systems. Placement was 30% in the simulator and 90% on the physical arm. Checking grasp alone would miss that gap <Cite id="robogsim-2024" />. [Grasp and placement in table 2](https://arxiv.org/html/2411.11839v2#S4.T2)
+
+### Why does a simulated arch creep?
+
+Suppose the stones in a simulated arch slide a little under their own weight. You could raise the friction coefficient, but first hold the stones and material settings fixed. Does changing how the simulator computes contact forces change the motion?
+
+MuJoCo’s maintainers tried this on their Roman arch. An optional method computes two forces together. One keeps the stones from passing through each other. The other resists sliding. They observed less creep and about **2.1 times the simulation speed**. Their house of cards ran about **1.2 times** as fast. The change landed on the development branch after version 4.1.0. The option starts switched off <Cite id="mujoco-primal-noslip-2026" />.
+
+Both observations come from simulated structures. To decide which calculation better predicts a real arch, measure how far a stone moves over the same time under the same load. Simulation speed alone cannot answer that question. [Example models and the solver trade-offs](https://github.com/google-deepmind/mujoco/blob/c571a981a6549447924cde0926f028b065726a44/doc/computation/index.rst#L1564-L1614)
+
+### Can a contact sensor read zero while one cube supports another?
+
+Stack two cubes in a simulator. The bottom cube pushes up on the top one. The top cube pushes down just as hard. Each cube’s reading against itself should be zero.
+
+Isaac Lab lets the cubes settle for 500 steps in each of 12 simulated environments, then checks all four pairings. An older PhysX sensor filter could return zeros when asked to monitor several nested bodies. The 5 December fix gives each matched body a column. It also rejects a filter that selects only the container holding the bodies <Cite id="isaac-lab-contact-filters-2026" />.
+
+The test measures the push perpendicular to each contact surface. The top cube touches only the bottom cube, so that pair’s reading equals the top cube’s total contact push. The bottom cube also touches the floor. A filter that lists only the two cubes leaves the floor’s push out. To compare the simulated cube-to-cube reading with hardware, put a force sensor between the physical blocks. [Two-cube test and force checks](https://github.com/isaac-sim/IsaacLab/blob/061fa8bd3be5c2a51e76158bd9c8fcfec62dc47d/source/isaaclab_ov/test/sensors/test_contact_sensor.py#L413-L481)
+
+### Can video tell how hard a hand squeezes?
+
+A person lifts a mug. The fingers can stay in the same place while the grip tightens. TouchTwin rebuilt human grasps in MuJoCo using video and a pressure-sensing glove. The researchers trained two contact detectors on simulated replays, then tested them on recordings held out from training. The glove readings marked the frames when the fingers touched the object. The detector trained on video-based replays missed **32.2% of frames with real contact**. With glove readings guiding the training replays, it missed **13.1%** <Cite id="touchtwin-2026" />. [Contact detection on human recordings, table 2](https://arxiv.org/html/2611.17619v1#S3.T2)
+
+The team also tested how hard a simulated hand would squeeze. A policy trained to copy finger positions applied 0.31 times the recorded force. Training on video-based replays gave 1.55 times the force. Adding glove readings to the replays brought it to 0.99 times. That last policy succeeded in 35 of 36 simulated tests with changes to the grasp, motion or object. A trial on a physical hand would test whether it can reproduce that grip. [Grip force and simulated trials, table 3](https://arxiv.org/html/2611.17619v1#S3.T3)
+
+### Who supplied the robot’s position?
+
+OpenAMRobot’s mobile robot drove to a station, raised its lift, grasped an item and retreated in Gazebo. The release records six completed mission legs. The reported position errors for those legs ranged from **0.023 to 0.041 metres**, using the simulator as the reference. One start-up attempt blocked and was repeated inside its test job <Cite id="openamrobot-rc1-2026" />. [Release results](https://github.com/openAMRobot/openamrobot-release/blob/22bc3dc402218b49b30478f7e18bbedd57f86156/release-metadata/v2.0.0-rc.1/RELEASE_NOTES.md#qualification-evidence-simulation-hosted-ci)
+
+The planner received the robot and object positions directly from Gazebo. Those six legs test whether the controllers can carry out the sequence with known positions. To test whether the robot could find the object, hide its simulator coordinates and give the planner an estimate from the camera. To measure physical accuracy, compare the robot’s estimate with a position measured on the real floor. [Robot files and software](/data-hardware/open-source-robotics/#build-and-test-a-mobile-base) · [Check the direction of Microduck’s simulated distance sensor](/data-hardware/open-source-robotics/#which-way-does-microduck-measure-distance)
+
+### Did the simulated object follow the filmed object?
+
+DexFaith reconstructed a grasp from a single camera view, using a mesh of known size to estimate the object's depth. The authors ran candidate grasps in simulation. For each of 224 confirmation clips, they compared the chosen replay first with its own reconstruction, then with the measured motion of the filmed object <Cite id="dexfaith-2026" />.
+
+| Reference for the replay | Object-position tolerance | Clips that passed |
+| --- | ---: | ---: |
+| Reconstructed motion | 10 cm | 96 of 224 |
+| Measured motion | 10 cm | 75 of 224 |
+| Measured motion | 3 cm | 6 of 224 |
+
+The position error measures the path of the object's center over the whole clip. The rules also check rotation, contact, penetration and whether the hand lifts and holds the object. The 10 cm rule allows about 29 degrees of rotation error. The 3 cm rule allows 30 degrees. A virtual grasp can therefore follow a misplaced reconstruction. A recording of the object's actual path gives you a way to catch the error before using that replay to teach a policy. [Replay definitions](https://arxiv.org/html/2612.01407v1#S3.SS1) · [Confirmation results, table 2](https://arxiv.org/html/2612.01407v1#S4.T2)
+
+### Can a robot look toward a speaker and still arrive?
+
+RoboLINE uses first-person recordings to reconstruct scenes and retarget human motion to a simulated humanoid. On the held-out Social-MP3D navigation test, the team ran the policy with and without timed turns toward a speaker. The destination stayed the same. Success required reaching within 20 cm of the goal without touching a person <Cite id="roboline-2026" />.
+
+The simulated success rate went from 53.47% without timed turns to 52.08% with them, averaged over three seeds and two schedules. The paper’s G1 demonstrations put a simulated body into real-world captures. A trial with a physical humanoid and a live moving speaker would test how well recorded audio and reconstructed geometry predict that interaction <Cite id="roboline-2026" />. [Paired navigation results](https://arxiv.org/html/2612.06297v1#S3.T1) · [Simulated G1 demonstrations](https://research.nvidia.com/labs/amri/projects/RoboLINE/)
+
+### What happens if the simulated table is too low?
+
+In RESET, a real demonstration supplied the scene, the scoring rule and the recorded motion used to check the scene. A person confirmed the scoring rule. In one test the researchers lowered the simulated table by **2 cm**. A cup-stacking program then released the cup at the right height by accident. It succeeded in 98% of practice episodes, leaving little evidence that it needed to change <Cite id="reset-one-world-2026" />.
+
+Move the program back to the simulator with the correct table height. After practice on the low table, three separate runs scored **18%, 20% and 18%** there. Practising at the correct height gave **96%**. All four scores come from simulation. In a separate hardware test of cup stacking, the program for the original xTrainer arm finished **9 of 10** attempts. The program for the Unitree G1 finished **3 of 10**. The G1 received its own robot model, camera calibration, contact offsets and simulated practice, with zero new demonstrations on that robot. [Table-height experiment](https://arxiv.org/html/2611.31894v2#S4.T3) · [Physical attempts by robot](https://arxiv.org/html/2611.31894v2#S4.T5)
+
+Subterra used a laser survey to reconstruct a tunnel. Its validation suite scores the reconstruction, while a separate experiment measures how much tunnel a simulated robot explored. [Follow the two measurements back to their sources](/classical/testing-robot-navigation/#what-carried-over-from-a-real-place)
+
+## Take the policy back to hardware
+
+A replay can also help choose training examples. In a cube-stacking experiment, 19 of 64 recorded movements that worked in simulation failed on the physical arm. The researchers used the replay outcomes to select simulated demonstrations, then tested what a policy learned from that selection <Cite id="cast-curation-2026" />. [Compare the recorded movements with the policy's own attempts](/rl-sim2real/choosing-robot-training-data/#test-the-trained-policy)
+
+The apple researchers trained two picking policies in simulation. One saw the fitted range of physical parameters, the other a broader range. Both went directly onto the robot. The authors ran three attempts per policy on each of 22 rig configurations, or **66 attempts per policy**. Reported success was 71% with the fitted range and 70% with the broader one. Median detachment times were 1.22 and 2.70 seconds, respectively. The clearest difference on this rig was how long detachment took <Cite id="apple-picking-twin-2026" />. [Physical test and its limits](https://arxiv.org/html/2612.03552v1#S8.SS4)
+
+The rig could not measure the load at the main branch and spur junction, and its magnets release differently from living tissue under bending. A separate study by Cravetz and colleagues gives an example of the next experiment. They tested two hand-designed picking controllers and a comparison method in 396 indoor trials, followed by 24 trials in a commercial orchard. Those field trials belong to the controllers used in that study. The December learned policies still need their own orchard trial <Cite id="apple-controllers-field-2026" /> <Cite id="apple-picking-twin-2026" />.
+
+SplatSim offers a physical test you can recount. Policies trained on reconstructed views picked up an apple in 38 of 40 attempts. A successful pick tells you the controller finished the task. To check the twin's contact dynamics, you would also need to compare the apple's measured path with its simulated path under the same motion <Cite id="splatsim-2024" />. [Compare all four physical tasks](/rl-sim2real/sim2real-transfer/#how-many-splatsim-trials-succeeded-on-hardware)
+
+### Did the better bottle sorter run on hardware?
+
+Moonlake rebuilt a recycling station where a robot clears bottles from a counter into a bin. In simulation, the first policy cleared the counter in 43% of runs and the fourth in 81%. Moonlake tested an earlier policy on 40 physical layouts, once per layout, and ran the same layouts five times each in simulation. Each attempt had a 60-second limit. That comparison shows which failures the twin reproduces. Moonlake gives no hardware success rate for the fourth policy <Cite id="moonlake-bottle-sorting" />.
+
+World Labs and its SceniX team asked whether a twin could pick which version of a policy to deploy. They ran each checkpoint through 2,000 simulated trials and 100 physical trials, half in familiar conditions and half in new ones. The authors report that the checkpoints ranked in the same order on hardware. A team could use that ranking to decide which version earns more robot time <Cite id="world-labs-checkpoint-screening-2026" />.
+
+### Where did the real cable enter training?
+
+Sydekick Robotics trained its SYM-1 policies in simulation. For cable insertion, the team first used interactions with a real cable and plug to tune the simulator. It also modelled the indicator light that comes on when the plug seats. The company gives no count of those calibration interactions. A reader can try pulling the plug in the browser and watch how the simulated policy responds <Cite id="sydekick-sym1-2026" />. [Cable simulator](https://sydekickrobotics.com/research/sims/cable/index.html)
+
+The company also shows a physical insertion. Its report gives no total number of hardware attempts or failed insertions. The grid of 36 robots on the same page runs a different task, righting bottles, in 36 simulated worlds. To estimate cable reliability on the factory floor, record every attempted insertion and whether the real plug seats <Cite id="sydekick-sym1-2026" />. [Physical cable demonstration](https://sydekickrobotics.com/blog/training-robots-for-the-factory-floor#cable-title)
+
+### How long does a control loop take?
+
+A FIRST Tech Challenge robot reads four wheel encoders, checks its heading and sends four motor commands. It can read the wheels one at a time or request their readings together. FTC-Sim assigns a delay to each hardware call. With its default delays, the loop adds up to **10.5 milliseconds** with separate reads and **7.5 milliseconds** with a group read <Cite id="ftc-sim-bus-2026" />. [Timing diagram](https://arxiv.org/html/2612.00691v1#S5.F6) · [Delays in the released simulator](https://github.com/Springphy-AI/ftc-sim/blob/ef721ec463a010af8862e93a63a40edfe25ae2a6/sdk/src/main/java/ftcsim/hal/Latency.java)
+
+Both numbers come from the simulator. The authors propose testing the same loop on a physical control hub. To test the predicted three-millisecond saving, record the time between successive passes for each reading mode on the same robot. Include slow passes as well as the median. A controller with an eight-millisecond deadline can miss it even when the median is below eight.
+
+## Pick the test for the next decision
+
+**Choosing between policies.** Run the same policies in simulation and on hardware. Kadian and colleagues compared nine navigation policies this way. SIMPLER, PolaRiS and SimFoundry use related comparisons for manipulation. A simulator can rank policies correctly while overestimating every one of their success rates. Compare the actual paired rates before using a predicted percentage to plan a shift <Cite id="kadian-2019" /> <Cite id="simpler-2024" /> <Cite id="polaris-2025" /> <Cite id="simfoundry-2026" />. [Work through a 20-point overestimate](/rl-sim2real/sim2real-transfer/#real-to-sim-rebuild-the-scene-keep-the-physics)
+
+**Choosing what to vary.** Random textures can test what a camera policy relies on. Randomized dynamics can test how a controller handles a different load. A mismatch in the actuator itself calls for measurements of the motor response. The ANYmal and Spot studies used real robot data to improve their simulations. Pick the perturbation that could plausibly explain the failure you saw <Cite id="tobin-2017" /> <Cite id="peng-2018" /> <Cite id="hwangbo-2019" /> <Cite id="miller-spot-2025" />.
+
+**Choosing whether a job is finished.** Run a known success and a near miss through the scorer. RoboDojo found a simulator could count an egg perched on a rim as placed. Audits of other simulated tasks found both incomplete runs accepted and successful runs rejected. Save what the robot did so a revised rule can score the same attempts <Cite id="robodojo-verified-2026" /> <Cite id="phantom-success-2026" />. [Score a robot’s progress](/data-hardware/scoring-task-progress/)
+
+Toyota Research Institute used blinded physical comparisons to test whether multitask pretraining improved manipulation. Evaluators ran the policies in randomized order from matched starting conditions without knowing which policy was active <Cite id="tri-lbm-2025" />.
+
+Before collecting results, name the hardware decision, its unit and the error that would change it. Record the starting conditions and failures. Use matched physical trials for policy comparisons, and keep repeated attempts separate from independently trained policies. These records let another reader check whether the evidence answers their question about a different robot or workplace <Cite id="application-oriented-evaluation-2026" /> <Cite id="kress-gazit-evaluation-2024" /> <Cite id="roboarena-2025" /> <Cite id="henderson-rl-matters-2018" />.

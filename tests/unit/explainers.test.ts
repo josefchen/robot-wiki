@@ -53,7 +53,7 @@ describe.each(ORDER)('the words of #%s', (id) => {
   });
 
   it('close with the concept, its own name linked into the article, and a self-check', () => {
-    expect(w.concept.href).toMatch(/^https:\/\/robot-wiki\.com\/[a-z0-9-]+\/[a-z0-9-]+\/(#[a-z0-9-]+)?$/);
+    expect(w.concept.href).toMatch(/^\/[a-z0-9-]+\/[a-z0-9-]+\/#[a-z0-9-]+$/);
     expect(w.concept.name).toContain(w.concept.term);
     expect(TERMS[id].some((t) => w.concept.term.toLowerCase().includes(t.toLowerCase())), w.concept.term).toBe(true);
     expect(w.selfCheck.q).toMatch(/\?$/);

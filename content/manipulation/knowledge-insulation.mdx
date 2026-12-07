@@ -1,6 +1,6 @@
 ---
 title: "Knowledge Insulation"
-description: "How knowledge insulation trains a robot policy and how researchers tested whether a robot could pick the object named in an instruction."
+description: "How knowledge insulation trains a robot policy and how researchers tested which object the robot tried to pick up when given an instruction."
 domain: manipulation
 slug: knowledge-insulation
 order: 12
@@ -54,23 +54,19 @@ seeAlso:
 ---
 import { MotInsulation } from '@/components/interactive/mot-insulation';
 
-<Term id="knowledge-insulation">Knowledge insulation</Term> trains a robot’s vision-language backbone to predict discrete action tokens. A separate <Term id="flow-matching">flow-matching</Term> expert learns continuous actions, and its training gradients stop at the backbone. In a [drawer task in a new scene (Figure 4b)](https://arxiv.org/html/2505.23705v1#S6.F4.sf2), the insulated model followed object instructions more often than the authors’ joint-training baseline, which let those gradients through <Cite id="knowledge-insulation-paper-2025" />.
+<Term id="knowledge-insulation">Knowledge insulation</Term> (KI) trains a robot’s vision-language backbone to predict discrete action tokens. A separate <Term id="flow-matching">flow-matching</Term> expert uses the backbone’s features to predict continuous movements. Its training gradients stop at the backbone.
 
-<Image id="pi0-fast-table-bussing-2025" />
+In a [drawer task in a new scene (Figure 4b)](https://arxiv.org/html/2505.23705v1#S6.F4.sf2), an instruction named the object to pick up. The insulated model tried to pick the named object more often than the baseline that let the expert’s gradients through.
+
+The separate [five-point task score](https://arxiv.org/html/2505.23705v1#A1.SS2.SSS1.Px1) gives one point for opening the drawer, one for each of three objects placed inside and one for closing it <Cite id="knowledge-insulation-paper-2025" />.
 
 <MotInsulation className="my-6" />
 
-<div className="my-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-  <Stat label="π0 training steps" value="7.5×" note="as many as π0.5 + KI on table bussing" accent />
-  <Stat label="PaliGemma backbone" value="3B params" note="includes the 2B language model" />
-  <Stat label="Action expert" value="300M params" note="paper configuration" />
-</div>
-
 ## KI uses action tokens and an action expert at once
 
-The first VLAs wrote actions as words: RT-2 rounds each action number to one of 256 levels, as RT-1 did <Cite id="rt1-2022" /> <Cite id="rt2-2023" />. Physical Intelligence argued that such action tokenization is not amenable to expressing fast and precise motor commands <Cite id="knowledge-insulation-2025" />, and π0 therefore augments a pretrained PaliGemma VLM <Cite id="paligemma-2024" /> <Cite id="pi0-2024" /> with a separate action expert that predicts actions in continuous action space. π0.5 used tokens first and a new flow-matching expert second <Cite id="pi05-2025" />; KI does both in one stage <Cite id="knowledge-insulation-paper-2025" />.
+The first VLAs wrote actions as words: RT-2 rounds each action number to one of 256 levels, as RT-1 did <Cite id="rt1-2022" /> <Cite id="rt2-2023" />. Physical Intelligence wanted finer control over fast movements <Cite id="knowledge-insulation-2025" />. Its π0 model paired PaliGemma with an action expert that predicts continuous movements <Cite id="paligemma-2024" /> <Cite id="pi0-2024" />. The team trained π0.5 in two stages, first with tokens and then with a new flow-matching expert <Cite id="pi05-2025" />. Knowledge insulation trains both together <Cite id="knowledge-insulation-paper-2025" />. OpenVLA also used 256 levels per action dimension <Cite id="openvla-2024" />.
 
-Also: OpenVLA's 256 levels <Cite id="openvla-2024" />.
+PaliGemma has about 3 billion parameters across vision and language. Its language model accounts for 2 billion. The separate action expert in this experiment has 300 million. The continuous-action loss trains this smaller network when insulation is on. [PaliGemma model card](https://huggingface.co/google/paligemma-3b-pt-224) · [Robot model architecture](https://arxiv.org/html/2505.23705v1#A2)
 
 ## A new expert damages the backbone
 
@@ -88,7 +84,11 @@ The compute cost of producing both outputs is about 20% higher <Cite id="knowled
 
 ## Insulation trains faster
 
-In the [table-bussing training comparison](https://arxiv.org/html/2505.23705v1#S6.F6), the π0 generalist needed 7.5 times as many training steps as π0.5 + KI to reach similar performance. In a separate test, π0-FAST specialists took twice as long to clear the table because they generated action tokens one at a time. On a mobile manipulation task requiring the robot to place unseen objects into a drawer, co-training with web data was found to confer the greatest improvement in generalization <Cite id="knowledge-insulation-paper-2025" /> <Cite id="knowledge-insulation-2025" />.
+In the [table-bussing training comparison](https://arxiv.org/html/2505.23705v1#S6.F6), the π0 generalist needed 7.5 times as many training steps as π0.5 + KI to reach similar performance. The team also timed a specialist doing the task. π0-FAST took about twice as long to clear the table <Cite id="knowledge-insulation-paper-2025" />. [Table setups from the separate FAST study](https://arxiv.org/html/2501.09747v1#A0.F13.sf1)
+
+<Image id="pi0-fast-table-bussing-2025" />
+
+In a separate test, a mobile robot had to put unfamiliar objects in a drawer. Training on web data gave the largest improvement in generalization <Cite id="knowledge-insulation-paper-2025" /> <Cite id="knowledge-insulation-2025" />.
 
 The stop-gradient alone does not adapt the backbone: frozen, the paper's shirt-folding policy scores 0%. FAST supervision provides the learning signal for the backbone <Cite id="knowledge-insulation-paper-2025" />.
 
@@ -119,7 +119,7 @@ Hancock et al. at NVIDIA argue insulation should not be a default. Trained joint
 
 ## Physical Intelligence still uses it
 
-openpi releases π0.5 checkpoints trained with KI but only provides the flow-matching head <Cite id="openpi-repo-2024" />. LAP-3B blocks expert gradients and runs at 25 Hz on a gaming GPU <Cite id="lap-2026" />.
+The openpi release includes a π0.5 checkpoint trained with knowledge insulation and code for its flow-matching policy <Cite id="openpi-repo-2024" />. [See which training components a later team rebuilt](/manipulation/pi-line/#what-the-openpi-release-contains). LAP-3B also blocks expert gradients and runs at 25 Hz on a gaming GPU <Cite id="lap-2026" />.
 
 Also: LabVLA <Cite id="labvla-2026" />, Hugging Face's FineART-VLA <Cite id="fineart-2026" />, DM0's hybrid <Cite id="dm0-2026" />, a 2026 review of implementations <Cite id="stulp-full-stack-transfer-2026" />.
 

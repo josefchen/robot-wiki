@@ -38,7 +38,7 @@ const ROWS: Milestone[] = [
       'The generalization test: a single policy succeeding across many homes it has never seen, with no per-site data, is the clearest signal that robot intelligence is actually general.',
     status: 'partial',
     statusDetail:
-      'π0.5 cleaned kitchens and bedrooms in homes that were entirely absent from its training data, and Figure reports 56% zero-shot success in 30 unseen homes against 9% without Index pretraining, a company figure with no published trial counts; neither result reaches 90% across more than ten unseen homes on standardized tasks.',
+      'π0.5 earned points for individual cleaning steps in three unfamiliar homes. Figure tested three household tasks across 30 unseen homes and counted whole tasks finished. It reports 56% success with Index pretraining and 9% from scratch. The release gives no trial counts.',
     howWeKnow:
       'A published, reproducible evaluation of one policy across more than ten unseen homes with standardized task definitions and success above 90%.',
     citationIds: ['pi05-2025', 'helix-2-5-2026'],
@@ -119,10 +119,10 @@ const ROWS: Milestone[] = [
     id: 'data-scaling-law',
     name: '100x data, proportional gain',
     whyItMatters:
-      'The scaling-law question: the bull case rests on robot performance scaling with data the way language did; a plateau would vindicate the structure-and-priors camp.',
+      'If twice as much training data yields a predictable gain, a team can estimate how much more data a task needs.',
     status: 'partial',
     statusDetail:
-      'EgoScale fit a log-linear scaling law (R² = 0.9983) between egocentric pretraining hours and validation loss, and reports downstream task completion rising from 0.30 at 1k hours to 0.71 at 20k hours; Lin et al. find a roughly power-law relationship for single-task generalization, but no success-rate scaling law across unseen environments has been published.',
+      'EgoScale increased human video from 1,000 to 20,000 hours. Its fit (R² = 0.9983) describes action prediction on held-out video. On five robot tasks, the mean completion score rose from 0.30 to 0.71. Lin and colleagues separately linked single-task generalization to the number of training environments and objects.',
     howWeKnow:
       'A systematic evaluation showing a 10 to 100x data increase producing proportional real-world success-rate improvement.',
     citationIds: ['egoscale-2026', 'lin-data-scaling-laws-2024'],

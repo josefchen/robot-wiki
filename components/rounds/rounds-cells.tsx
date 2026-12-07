@@ -70,10 +70,10 @@ export function StaticTable({
   );
 }
 
-/** A small mono word after a name: "reported", or a status that is not "closed". */
+/** A small label after a name: "reported", or a status that is not "closed". */
 export function Mark({ children }: { children: string }) {
   return (
-    <span data-mark={children} className="ml-1.5 whitespace-nowrap font-mono text-[12px] text-text-dim">
+    <span data-mark={children} className="ml-1.5 whitespace-nowrap font-sans text-[12px] text-text-dim">
       {children}
     </span>
   );
@@ -84,7 +84,7 @@ export function SecondLine({ children }: { children: ReactNode }) {
 }
 
 export function DateCell({ children }: { children: string }) {
-  return <td className="whitespace-nowrap font-mono text-[13px] tabular-nums text-text">{children}</td>;
+  return <td className="whitespace-nowrap font-sans text-[13px] tabular-nums text-text">{children}</td>;
 }
 
 /**
@@ -113,7 +113,7 @@ export function EventCell({
   return (
     <td className="w-[11rem] min-w-[9.5rem] text-text">
       <span className="flex items-center gap-2">
-        <span data-date="" className="whitespace-nowrap font-mono text-[13px] leading-5 tabular-nums">{date}</span>
+        <span data-date="" className="whitespace-nowrap font-sans text-[13px] leading-5 tabular-nums">{date}</span>
         <MarketTableMark id={logo} />
       </span>
       <span className="mt-1 block">
@@ -126,7 +126,8 @@ export function EventCell({
   );
 }
 
-function AmountLines({ text }: { text: AmountText }) {
+function AmountLines({ text, wording }: { text: AmountText; wording?: string }) {
+  if (wording) return <span className="font-sans text-[13px] text-text">{text.own}</span>;
   const unknown = text.own === 'not disclosed' || text.own === 'n/a';
   return (
     <>
@@ -145,7 +146,7 @@ function AmountLines({ text }: { text: AmountText }) {
 export function AmountCell({ event }: { event: Parameters<typeof amountText>[0] }) {
   return (
     <td data-amount="" className="text-right tabular-nums">
-      <AmountLines text={amountText(event)} />
+      <AmountLines text={amountText(event)} wording={event.amountWording} />
     </td>
   );
 }

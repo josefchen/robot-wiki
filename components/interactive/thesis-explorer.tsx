@@ -1,5 +1,6 @@
 'use client';
 
+import { useHydrated } from '@/components/ui/use-hydrated';
 import { Fragment, useId, useRef, useState } from 'react';
 import { CiteRef } from '@/components/article/citation-records';
 import { TableScroll } from '@/components/ui';
@@ -105,6 +106,30 @@ function EvidenceList({ items, headingId }: { items: Thesis['evidenceFor']; head
   );
 }
 
+function ThesisEvidence({ thesis }: { thesis: Thesis }) {
+  const evidenceId = useId();
+  return (
+    <div className="mt-3 grid gap-3 sm:grid-cols-2">
+      <div>
+        <div id={`${evidenceId}-for`} className={SECTION_LABEL}>
+          Evidence for
+        </div>
+        <div className="mt-1">
+          <EvidenceList items={thesis.evidenceFor} headingId={`${evidenceId}-for`} />
+        </div>
+      </div>
+      <div>
+        <div id={`${evidenceId}-against`} className={SECTION_LABEL}>
+          Evidence against
+        </div>
+        <div className="mt-1">
+          <EvidenceList items={thesis.evidenceAgainst} headingId={`${evidenceId}-against`} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ThesisDetail({ thesis }: { thesis: Thesis }) {
   const plain = plainFor(thesis);
   return (
@@ -116,24 +141,7 @@ function ThesisDetail({ thesis }: { thesis: Thesis }) {
     >
       <div className="font-medium text-text">{plain.name}</div>
       <div className="mt-1 max-w-[65ch] leading-relaxed text-text-dim">{thesis.claim}</div>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2">
-        <div>
-          <div id={`${thesis.id}-for`} className={SECTION_LABEL}>
-            Evidence for
-          </div>
-          <div className="mt-1">
-            <EvidenceList items={thesis.evidenceFor} headingId={`${thesis.id}-for`} />
-          </div>
-        </div>
-        <div>
-          <div id={`${thesis.id}-against`} className={SECTION_LABEL}>
-            Evidence against
-          </div>
-          <div className="mt-1">
-            <EvidenceList items={thesis.evidenceAgainst} headingId={`${thesis.id}-against`} />
-          </div>
-        </div>
-      </div>
+      <ThesisEvidence thesis={thesis} />
       <div className="mt-3">
         <div className={SECTION_LABEL}>Who backs it</div>
         <ul className={cx(STAGE_LIST, 'mt-1 gap-1')}>
@@ -153,6 +161,7 @@ function ThesisDetail({ thesis }: { thesis: Thesis }) {
 }
 
 export function ThesisExplorer({ className }: { className?: string }) {
+  const hydrated = useHydrated();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const cardButtons = useRef<Array<HTMLButtonElement | null>>([]);
   const captionId = useId();
@@ -176,7 +185,7 @@ export function ThesisExplorer({ className }: { className?: string }) {
 
   const readout = selected
     ? `7 bets, showing: ${plainFor(selected).name}`
-    : '7 bets. Tap one to read the evidence for and against.';
+    : hydrated ? '7 bets. Tap one to read the evidence for and against.' : 'Open “How this was made” for the evidence behind each bet.';
 
   return (
     <InstrumentFigure
@@ -196,7 +205,7 @@ export function ThesisExplorer({ className }: { className?: string }) {
             </StageCallout>
             <ul
               data-testid="thesis-cards"
-              aria-label="Seven bets. Tap one to read its evidence."
+              aria-label="Seven competing bets"
               className="m-0! mt-2 grid list-none grid-cols-1 gap-3 p-0! sm:grid-cols-2 md:grid-cols-3"
             >
               {THESES.map((thesis, index) => {
@@ -215,6 +224,7 @@ export function ThesisExplorer({ className }: { className?: string }) {
                         cardButtons.current[index] = el;
                       }}
                       type="button"
+                      disabled={!hydrated}
                       aria-pressed={isSelected}
                       aria-labelledby={`${captionId}-name-${thesis.id}`}
                       aria-describedby={`${captionId}-bet-${thesis.id} ${captionId}-wrong-${thesis.id}`}
@@ -227,7 +237,7 @@ export function ThesisExplorer({ className }: { className?: string }) {
                           : 'border-border-strong hover:border-text-dim',
                       )}
                     >
-                      <span aria-hidden="true" className="font-mono text-[12px] tabular-nums text-text-dim">
+                      <span aria-hidden="true" className="text-[12px] tabular-nums text-text-dim">
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       <span
@@ -258,9 +268,8 @@ export function ThesisExplorer({ className }: { className?: string }) {
       method={
         <>
           <div>
-            The grouping into seven theses is Robot Wiki&apos;s editorial reading of the field, not
-            a published taxonomy. Tap a card for its evidence; the table gives each full
-            falsification criterion.
+            Robot Wiki grouped these seven claims by the observation that would overturn each one.
+            Open the evidence beside a claim to read the sources for and against it.
           </div>
           <TableScroll labelledBy={captionId} className="pt-1">
             <table className="w-full min-w-[560px] border-collapse text-left font-sans text-sm text-text">
@@ -287,6 +296,10 @@ export function ThesisExplorer({ className }: { className?: string }) {
                       <span className="block font-medium">{thesis.name}</span>
                       <span className="block text-text-dim">{plainFor(thesis).name}</span>
                       <span className="mt-1 block text-text-dim">{thesis.claim}</span>
+                      <details className="mt-2">
+                        <summary className="cursor-pointer">Evidence for and against</summary>
+                        <ThesisEvidence thesis={thesis} />
+                      </details>
                     </th>
                     <td className={cx(TABLE_CELL, 'text-text-dim')}>
                       {thesis.proponents.join('; ')}

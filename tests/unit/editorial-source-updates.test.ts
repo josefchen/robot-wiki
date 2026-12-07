@@ -1,0 +1,335 @@
+// @vitest-environment node
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { DEVELOPMENTS } from '../../data/now.ts';
+import { checkSourceUpdates, gitProjectHead, collectProjects, currentPaperStatus, parseRoboticsListing, reviewDatedReadings } from '../../scripts/review-source-updates.mjs';
+import { checkGuidedTouch, checkPushTExecution } from '../../scripts/review-execution-evidence.mjs';
+import { checkAriseEdits } from '../../scripts/review-action-evidence.mjs';
+import { checkRetestedArrangements } from '../../scripts/review-transfer-evidence.mjs';
+import { checkSpaceGraspArchive, checkWakeFields } from '../../scripts/review-dataset-evidence.mjs';
+import { checkMarketWriting } from '../../scripts/review-market-writing.mjs';
+import { checkKonveryCapacity } from '../../scripts/review-market-prices.mjs';
+import { rankTableOverlap } from '../../scripts/review-table-overlap.mjs';
+import { readPublic, runEvidenceChecks } from '../../scripts/review-trial-counts.mjs';
+
+const id = '2611.12345';
+
+it('checks the linked CNN and transformer tables against the published Push-T lesson', async () => {
+  const article = readFileSync(new URL('../../content/manipulation/diffusion-policy.mdx', import.meta.url), 'utf8');
+  const url = 'https://arxiv.org/html/2303.04137v5#A1.T8';
+  function table(extraColumn: string, armSteps: number) {
+    const rows = [
+      ['H-Param', 'Ctrl', 'To', 'Ta', 'Tp', extraColumn],
+      ['Push-T', 'Pos', 2, 8, 16, ''],
+      ['Real Push-T', 'Pos', 2, armSteps, 16, ''],
+    ];
+    return '<table>' + rows.map(row => '<tr>' + row.map(cell => '<td>' + cell + '</td>').join('') + '</tr>').join('') + '</table>';
+  }
+  const sources = (cnnSteps: number, transformerSteps: number) => async (href: string) => {
+    if (href === url) return '<figure id="A1.T8">' + table('ImgRes', cnnSteps) + table('Emb Dim', transformerSteps) +
+      '</figure><section id="S6.SS1">predicts robot commands at 10 Hz, interpolated to 125 Hz</section>';
+    if (href.endsWith('config.yaml')) return 'n_obs_steps: 2\nn_action_steps: 8\nhorizon: 16\noa_step_convention: true';
+    if (href.endsWith('pusht_env.py')) return `"video.frames_per_second": 10\nself.control_hz = self.metadata['video.frames_per_second']`;
+    if (href.endsWith('diffusion_unet_lowdim_policy.py')) return 'if self.oa_step_convention:\n start = To - 1\n end = start + self.n_action_steps\n action = action_pred[:,start:end]';
+    throw new Error('Unexpected source ' + href);
+  };
+  expect((await checkPushTExecution(article, sources(6, 6))).matches).toBe(true);
+  expect((await checkPushTExecution(article, sources(7, 6))).matches).toBe(false);
+  expect((await checkPushTExecution(article, sources(6, 7))).matches).toBe(false);
+  expect((await checkPushTExecution(article.replace(url, ''), sources(6, 6))).matches).toBe(false);
+});
+
+describe('published correction and collection units', () => {
+  const mobile = 'https://m.cls.cn/detail/2553912';
+  const desktop = 'https://www.cls.cn/detail/2553912';
+  const capacity = 'collection capacity at about 100,000 hours a month from device counts and staff time <Cite id="konvery-shift-recordings-2026" />';
+  const interview = '<p>设备数量和人员采集时间测算，具备月度约10万小时的生产能力。</p>';
+
+  it.each([new TypeError('fetch failed'), Object.assign(new Error('HTTP 503'), { status: 503 })])(
+    'reads the same interview from its desktop address after a temporary outage', async error => {
+      const read = vi.fn().mockRejectedValueOnce(error).mockResolvedValueOnce(interview);
+      expect(await checkKonveryCapacity(capacity, read)).toMatchObject({ url: mobile, verifiedUrl: desktop, monthlyHours: 100000, matches: true });
+      expect(read.mock.calls).toEqual([[mobile], [desktop]]);
+    },
+  );
+
+  it('reports changed figures, missing units, removed articles, and two unreachable editions', async () => {
+    const read = vi.fn().mockResolvedValueOnce(interview.replace('约10万', '约8万')).mockResolvedValueOnce('<p>设备数量和人员采集时间</p>')
+      .mockRejectedValueOnce(Object.assign(new Error('HTTP 404'), { status: 404 }));
+    expect(await checkKonveryCapacity(capacity, read)).toMatchObject({ verifiedUrl: mobile, monthlyHours: 80000, matches: false });
+    await expect(checkKonveryCapacity(capacity, read)).rejects.toThrow('Monthly capacity estimate');
+    await expect(checkKonveryCapacity(capacity, read)).rejects.toThrow('HTTP 404');
+    expect(read.mock.calls).toEqual([[mobile], [mobile], [mobile]]);
+    await expect(checkKonveryCapacity(capacity, async () => { throw new TypeError('fetch failed'); })).rejects.toThrow(desktop);
+  });
+
+  it('scores both policies on the physical starts retained after correction', async () => {
+    const url = 'https://arxiv.org/html/2612.05579v1#A4.SS7';
+    const read = async () => '<section id="A4.SS7">Of the 16 cases, 12 edits are judged locally correct and 8 lead to whole-task success. ' +
+      'We evaluate on the 8 initial arrangements of the retained corrections. 3 cases change from failure to success, ' +
+      '1 succeed under both policies, 4 fail under both, and none changes from success to failure.</section>';
+    const passage = '16 failed runs on a physical arm. We kept the 8 runs that finished the task. From those same 8 starting arrangements, ' +
+      'the updated policy finished **4 of 8**. Training longer on the original data finished **1 of 8**. <Cite id="agentic-hill-climbing-2026" /> ' + url;
+    expect(await checkRetestedArrangements(passage, read)).toMatchObject({ attempts: 16, retained: 8, updated: 4, baseline: 1, matches: true });
+    expect((await checkRetestedArrangements(passage.replace('those same 8', '8 new'), read)).matches).toBe(false);
+    expect((await checkRetestedArrangements(passage.replace('4 of 8', '4 of 12'), read)).matches).toBe(false);
+  });
+
+  it('keeps the cable editing method attached to its count, even if the table changes order', async () => {
+    const url = 'https://arxiv.org/html/2612.00146v1#S5.T4';
+    const read = async () => '<figure id="S5.T4"><figcaption>Cable Routing, round 1. Each condition has 20 rollouts.</figcaption>' +
+      '<table><tr><th>Variant</th><th>Success (%)</th></tr><tr><td>ARISE, full editing</td><td>55.0</td></tr>' +
+      '<tr><td>ARISE, endpoint only</td><td>30.0</td></tr></table></figure>';
+    const text = url + ' each editing method on 20 cable runs. Editing any waypoint led to 11 completions. Editing only the endpoint led to 6.';
+    const story = { ...DEVELOPMENTS.find(entry => entry.id === 'arise-cable-edits')!,
+      means: '11 of 20 cable runs with full-path edits and 6 of 20 with endpoint edits' };
+    expect(await checkAriseEdits(text, read, story)).toMatchObject({ trials: 20, full: 11, endpoint: 6, matches: true });
+    expect((await checkAriseEdits(text.replace('led to 6.', 'led to 11.'), read, story)).matches).toBe(false);
+  });
+
+  it('keeps the commercial subset inside the total and checks what the action field contains', async () => {
+    const url = 'https://huggingface.co/datasets/wake-inc/egocentric-100h/blob/35923b0fc580096905f7df16ee4359b37008965c/README.md#at-a-glance';
+    const rows = [['Hours', '9.50'], ['Episodes', '4 (split train)'], ['Task categories', 'Commercial 1.00 h (1)'],
+      ['Hand tracking', 'observation.state and action are zero-filled'], ['Robot actions', 'Not included']];
+    const html = '<h2><a id="at-a-glance">At a glance</a></h2><div><table>' +
+      rows.map(([key, value]) => '<tr><td>' + key + '</td><td>' + value + '</td></tr>').join('') + '</table></div>';
+    const text = url + ' 9.50 hours of head-mounted phone recordings. 1.00 hours of commercial tasks across 1 of the 4 episodes. ' +
+      'columns for robot state and action, but Wake says both contain zeros throughout.';
+    expect((await checkWakeFields(text, async () => html)).matches).toBe(true);
+    expect((await checkWakeFields(text.replace('1.00 hours', '9.50 hours'), async () => html)).matches).toBe(false);
+    expect((await checkWakeFields(text, async () => html.replace('zero-filled', 'measured'))).matches).toBe(false);
+  });
+});
+const news = '/now/#what-changed';
+const guide = '/data-hardware/open-source-robotics/';
+const source = 'https://huggingface.co/datasets/example/arm';
+const listing = '<div id="dlpage"><div class="paging">Total of 1 entry</div><dl><h3>Fri, 4 Dec 2026 (1 entry)</h3>' +
+  '<dt><a title="Abstract" href="/abs/' + id + '">paper</a></dt><dd><div class="list-title">Title: One-shot pose estimation</div>' +
+  '<div class="list-comments">Withdrawn by the authors</div></dd></dl></div>';
+const record = '<link rel="canonical" href="https://arxiv.org/abs/' + id + '"><div class="submission-history">previous versions</div>';
+const atomEntry = (paper: string, summary: string) => '<entry><id>http://arxiv.org/abs/' + paper + '</id><summary>' + summary + '</summary></entry>';
+const atomFeed = (entries: string) => '<feed xmlns="http://www.w3.org/2005/Atom">' + entries + '</feed>';
+
+afterEach(() => vi.unstubAllGlobals());
+
+it('records the source URL and DNS error after a retry fails', async () => {
+  const url = 'https://publisher.example/data-prices';
+  const failure = new TypeError('fetch failed', { cause: { code: 'EAI_AGAIN' } });
+  const fetcher = vi.fn().mockRejectedValue(failure);
+  vi.stubGlobal('fetch', fetcher);
+  await expect(readPublic(url)).rejects.toThrow('fetch failed for ' + url + ' (EAI_AGAIN)');
+  expect(fetcher).toHaveBeenCalledTimes(2);
+});
+
+it('distinguishes empty git repositories, published revisions and a missing default branch', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'robot-wiki-source-'));
+  const git = (...args: string[]) => execFileSync('git', args, { cwd: dir, encoding: 'utf8' }).trim();
+  try {
+    git('init', '--quiet', '-b', 'main');
+    expect(await gitProjectHead(dir)).toBeNull();
+    git('-c', 'user.name=Editorial test', '-c', 'user.email=test@example.org', 'commit', '--quiet', '--allow-empty', '-m', 'Public release');
+    expect(await gitProjectHead(dir)).toBe(git('rev-parse', 'HEAD'));
+    const releaseTip = git('rev-parse', 'HEAD');
+    git('branch', 'release/DataFarm');
+    git('-c', 'user.name=Editorial test', '-c', 'user.email=test@example.org', 'commit', '--quiet', '--allow-empty', '-m', 'Independent main change');
+    expect(await gitProjectHead(dir, 'release/DataFarm')).toBe(releaseTip);
+    expect(await gitProjectHead(dir)).not.toBe(releaseTip);
+    await expect(gitProjectHead(dir, 'release/datafarm')).rejects.toThrow('refs/heads/release/datafarm');
+    git('symbolic-ref', 'HEAD', 'refs/heads/unpublished');
+    await expect(gitProjectHead(dir)).rejects.toThrow('advertises refs but no HEAD');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('keeps explicit release branches separate from the default revision and from file histories', () => {
+  const projects = new Map();
+  const repo = 'https://github.com/example/robot';
+  collectProjects(projects, [repo + '/commit/' + 'a'.repeat(40), repo + '/commits/refs/heads/release/DataFarm/',
+    repo + '/commits/refs/heads/release/datafarm/', repo + '/commits/main/README.md'].join('\n'), news);
+  expect([...projects.values()].map(p => p.branch ?? 'default')).toEqual(['default', 'release/DataFarm', 'release/datafarm']);
+});
+
+it('counts two views of each simulated grasp as one sequence of frames', async () => {
+  const sample = 'sponge/sponge-s26266211-d3-e000';
+  const files = [
+    { path: 'data/' + sample + '.parquet', kind: 'frames', episode_uid: 'sponge', n_frames: 3 },
+    { path: 'trajectories/' + sample + '.parquet', kind: 'trajectory', episode_uid: 'sponge', n_steps: 6 },
+    ...['front', 'wrist'].map(camera => ({ path: 'videos/' + camera + '/' + sample + '.mp4',
+      kind: 'video', episode_uid: 'sponge', n_frames: 3 })),
+  ];
+  const card = 'successful grasps only\n| B, 12 cm for 4 s | 1/1 | 0/1 | 0/1 | 0.33 |';
+  const read = async (url: string) => url.endsWith('.yaml') ? JSON.stringify({
+    license: 'CC-BY-NC-4.0', counts: { n_episodes: 1, n_frames: 3 }, files,
+  }) : card;
+  const prose = '3 frames from 1 successful simulated grasps. The front and wrist cameras each show 3 frames. ' +
+    'The simulator logged 6 steps. 1 reached 12 cm and 0 held that height for four seconds.';
+  expect((await checkSpaceGraspArchive(prose, read)).matches).toBe(true);
+  expect((await checkSpaceGraspArchive(prose.replace('3 frames from', '6 frames from'), read)).matches).toBe(false);
+  files[3].n_frames = 2;
+  expect((await checkSpaceGraspArchive(prose, read)).matches).toBe(false);
+});
+
+it('finds a new publisher article after a failed check even when its title never mentions data', async () => {
+  const first = 'https://read.corematter.com/p/first';
+  const second = 'https://read.corematter.com/p/shovels';
+  const item = (url: string, title: string) => `<item><link>${url}</link><title>${title}</title></item>`;
+  const rss = (items: string) => `<rss><channel>${items}</channel></rss>`;
+  const original = item(first, 'First issue');
+  const read = (xml: string) => async (url: string) => {
+    if (url !== 'https://read.corematter.com/feed') throw new Error('unavailable');
+    return xml;
+  };
+  const baseline = await checkMarketWriting(null, 'first', read(rss(original)));
+  const unavailable = await checkMarketWriting(baseline, 'second', read('<rss/>'));
+  const repeated = await checkMarketWriting(unavailable, 'third', read(rss(original + item(second, 'Shovels become miners'))));
+  const outlet = (rows: typeof baseline) => rows.find(row => row.publisher === 'Core Matter')!;
+  expect(outlet(unavailable).status).toBe('unverified');
+  expect(outlet(unavailable).lastVerified).toEqual(outlet(baseline).lastVerified);
+  expect(outlet(repeated).changes).toEqual([{ url: second, title: 'Shovels become miners', dateInIndex: null }]);
+});
+
+it('discovers a dated marketplace report in the publisher’s HTML index', async () => {
+  const index = 'https://www.kineticblocks.com/newsletter';
+  const issue = (slug: string, title: string) => `<article><time datetime="2026-12-05"></time><h3><a href="/newsletter/${slug}">${title}</a></h3></article>`;
+  const first = issue('one', 'Who registered?');
+  const read = (body: string) => async (url: string) => url === index ? body : '';
+  const prior = await checkMarketWriting(null, 'first', read(first));
+  const next = await checkMarketWriting(prior, 'second', read(first + issue('two', 'Who paid?')));
+  expect(next.find(p => p.index === index)?.changes).toEqual([
+    { url: index + '/two', title: 'Who paid?', dateInIndex: '2026-12-05' },
+  ]);
+});
+
+it('ranks shared passages once per pair, including two tables on one page', () => {
+  const a = { route: '/a/', index: 1 };
+  const b = { route: '/b/', index: 1 };
+  const c = { route: '/b/', index: 2 };
+  expect(rankTableOverlap([{ locations: [b, a, a, c] }, { locations: [b, a] }])).toEqual([
+    { tables: [a, b], passages: 2 },
+    { tables: [a, c], passages: 1 },
+    { tables: [b, c], passages: 1 },
+  ]);
+});
+
+it('limits simultaneous source checks and retries a failed connection without rerunning a measured mismatch', async () => {
+  const article = 'content/frontier/zero-shot-and-one-shot.mdx';
+  const calls = Array(6).fill(0);
+  let active = 0;
+  let peak = 0;
+  const checks = calls.map((_, index) => [article, async () => {
+    calls[index]++;
+    active++;
+    peak = Math.max(peak, active);
+    await new Promise(resolve => setTimeout(resolve, 5));
+    active--;
+    if (index === 1 && calls[index] === 1) throw new TypeError('fetch failed');
+    if (index === 3) throw new Error('Missing study table');
+    return { matches: index !== 2 };
+  }]);
+  const results = await runEvidenceChecks(checks);
+  expect(peak).toBe(4);
+  expect(calls).toEqual([1, 2, 1, 1, 1, 1]);
+  expect(results.map(r => r.status)).toEqual(['matched', 'matched', 'review needed', 'unverified', 'matched', 'matched']);
+  expect(results[1].retriedAfter).toBe('fetch failed');
+});
+
+describe('weekly source discovery', () => {
+  it('distinguishes the current withdrawal banner from words left in the abstract or history', () => {
+    const entry = parseRoboticsListing(listing).entries[0];
+    expect(entry).toMatchObject({ id, requestedTopic: true, withdrawalMention: true, announced: 'Fri, 4 Dec 2026' });
+    expect(currentPaperStatus(record + '<p>The first version was withdrawn.</p>', id)).toBe('no current withdrawal banner');
+    expect(currentPaperStatus(record + '<span class="error">This paper has been withdrawn by its authors</span>', id)).toBe('withdrawn');
+    expect(() => currentPaperStatus('<h1>Page unavailable</h1>', id)).toThrow();
+    expect(() => parseRoboticsListing(listing.replace('title="Abstract"', 'title="Removed"'))).toThrow();
+  });
+
+  it('tracks repository identity, tagged source revisions and all referring pages', () => {
+    const projects = new Map();
+    const pin = 'a'.repeat(40);
+    collectProjects(projects, source + '/blob/' + pin + '/README.md', news);
+    collectProjects(projects, source, guide);
+    collectProjects(projects, 'https://huggingface.co/blog/some-news', guide);
+    collectProjects(projects, 'https://github.com/example/unpinned', news);
+    expect([...projects.values()]).toHaveLength(1);
+    const [project] = projects.values();
+    expect(project.hubApi).toBe('https://huggingface.co/api/datasets/example/arm');
+    expect([...project.pins]).toEqual([pin]);
+    expect([...project.routes]).toEqual([news, guide]);
+  });
+
+  it('finds a topic only present in the matching revision of an abstract', async () => {
+    const title = listing.replace('One-shot pose estimation', 'Hand geometry')
+      .replace('Withdrawn by the authors', '').replace('paper</a>', 'paper</a><a title="View HTML" href="/html/' + id + 'v2">HTML</a>');
+    let feed = atomFeed(atomEntry(id + 'v2', 'We test zero‑shot transfer and open\nweights on a new hand.'));
+    const fetcher = vi.fn(async (url: string) => new Response(url.includes('cs.RO/recent') ? title : feed));
+    vi.stubGlobal('fetch', fetcher);
+    const first = await checkSourceUpdates([], new Map(), null, 'first');
+    expect(first.papers.abstractReview).toMatchObject({ status: 'checked', checked: 1, titleMatches: 0, additionalMatches: 1 });
+    expect(first.papers.entries?.[0]).toMatchObject({ titleTopics: [], requestedTopic: true, abstract: { version: 2, topics: ['open weights', 'zero-shot'] } });
+    expect(fetcher.mock.calls.some(([url]) => url.includes('id_list=' + id + 'v2'))).toBe(true);
+    feed = atomFeed(atomEntry(id + 'v1', 'Zero-shot') + atomEntry('2611.54321v2', 'One-shot'));
+    const stale = await checkSourceUpdates([], new Map(), first, 'repeat');
+    expect(stale.papers.abstractReview).toMatchObject({ status: 'incomplete', checked: 0, errors: [{ ids: [id] }] });
+    expect(stale.papers.entries?.[0]).toMatchObject({ change: 'unchanged', requestedTopic: null, abstract: null });
+  });
+
+  it('keeps the last verified revision through a failed poll and compares a recovery with that revision', async () => {
+    const projects = new Map();
+    collectProjects(projects, source, guide);
+    let tip: string | null = 'b'.repeat(40);
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url.includes('cs.RO/recent')) return new Response(listing);
+      if (url.startsWith('https://export.arxiv.org/api/query?')) return new Response(atomFeed(atomEntry(id + 'v1', 'Pose estimation.')));
+      if (url.endsWith('/abs/' + id)) return new Response(record + '<span class="error">This paper has been withdrawn</span>');
+      if (url === 'https://huggingface.co/api/datasets/example/arm') {
+        return tip ? Response.json({ sha: tip }) : new Response(null, { status: 503 });
+      }
+      throw new Error('Unexpected request ' + url);
+    }));
+    const articles = [{ route: news, sources: new Set(['arxiv:' + id]) }];
+    const baseline = await checkSourceUpdates(articles, projects, null, 'first', [id]);
+    expect(baseline.papers.entries?.[0]).toMatchObject({ change: 'baseline', currentStatus: 'withdrawn', citedOn: [news] });
+    expect(baseline.sampledPapers[0]).toMatchObject({ status: 'withdrawn', citedOn: [news] });
+    expect(baseline.repositories[0]).toMatchObject({ status: 'baseline', lastVerified: { sha: tip, at: 'first' } });
+    const repeat = await checkSourceUpdates(articles, projects, baseline, 'repeat');
+    expect(repeat.repositories[0].status).toBe('unchanged');
+    expect(repeat.papers.entries?.[0].change).toBe('unchanged');
+    tip = null;
+    const failed = await checkSourceUpdates(articles, projects, repeat, 'failed');
+    expect(failed.repositories[0]).toMatchObject({ status: 'unverified', lastVerified: repeat.repositories[0].lastVerified });
+    tip = 'c'.repeat(40);
+    const recovery = await checkSourceUpdates(articles, projects, failed, 'recovered');
+    expect(recovery.repositories[0]).toMatchObject({ status: 'revision changed', prior: repeat.repositories[0].lastVerified, lastVerified: { sha: tip } });
+  });
+});
+
+it('compares dated news links with the article review date at their destination', () => {
+  const articles = [{ route: guide, lastReviewed: '2026-12-04' }];
+  const item = { id: 'sensor', date: '2026-12-05', reading: { href: guide + '#sensor-direction' } };
+  expect(reviewDatedReadings(articles, [
+    item, { ...item, date: '2026-12-04' }, { ...item, reading: { href: '/companies/' } }, { date: '2026-12-05' },
+  ])).toEqual({
+    checked: 2, older: [{ story: 'sensor', date: '2026-12-05', route: guide, lastReviewed: '2026-12-04' }],
+  });
+});
+
+it('reads ALOHA touch results above the Flexiv panel even when the policy names repeat', async () => {
+  const url = 'https://arxiv.org/html/2612.05631v1#S3.T1';
+  const table = (rows: string[][]) => '<table>' + rows.map(cells =>
+    '<tr>' + cells.map(cell => '<td>' + cell + '</td>').join('') + '</tr>').join('') + '</table>';
+  const panel = (name: string, scores: string[]) => table([
+    [name], ['Intact Grasp', 'Second Chip', '3rd Fruit Blueberry'], ['Tactile-free methods'],
+    ['π0.5', '75', '70', '40'], ['Visuo-tactile-action models'], ['GuidedVTLA [This paper]', ...scores],
+  ]);
+  const read = async () => '<section><figure id="S3.T1"><figcaption>over 20 trials per task</figcaption>' +
+    panel('Dual-Arm ALOHA', ['90', '85', '60']) + panel('Single-Arm Flexiv', ['100', '60', '75']) + '</figure></section>';
+  const body = [url, '| π0.5 using vision | 15 of 20 | 14 of 20 | 8 of 20 |',
+    '| GuidedVTLA using vision and touch | 18 of 20 | 17 of 20 | 12 of 20 |'].join('\n');
+  expect((await checkGuidedTouch(body, read)).matches).toBe(true);
+  const otherArm = body.replace('18 of 20 | 17 of 20 | 12 of 20', '20 of 20 | 12 of 20 | 15 of 20');
+  expect((await checkGuidedTouch(otherArm, read)).matches).toBe(false);
+});

@@ -180,6 +180,17 @@ describe('rounds figure: what is drawn', () => {
     expect(split.belowFloor.map((e) => e.key)).toEqual(['under-floor']);
   });
 
+  it('shows the end date even when only a few days of the final month fit', () => {
+    const end = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'}).format(new Date(ROUNDS_AS_OF));
+    for (const width of [248, 342, 800]) {
+      const layout = roundsFigureLayout(width);
+      const last = layout.months.at(-1)!;
+      expect(last.text).toBe(end);
+      expect(last.box.x1).toBeLessThanOrEqual(width);
+      expect(layout.months.at(-2)!.box.x1 + 4).toBeLessThanOrEqual(last.box.x0);
+    }
+  });
+
   it('clamps a month-only row whose 15th falls after the as-of date to the as-of date', () => {
     const month = (date: string): Pick<FundingEvent, 'date' | 'datePrecision'> => ({ date, datePrecision: 'month' });
     expect(figurePlotDate(month('2026-11'), '2026-11-14')).toBe('2026-11-14');
@@ -381,14 +392,14 @@ describe('rounds figure: words computed from the rows', () => {
     expect(words(roundsFigureHeadline())).toBeLessThanOrEqual(HEADLINE_MAX_WORDS);
     expect(words(roundsFigureCaption(facts))).toBeLessThanOrEqual(CAPTION_MAX_WORDS);
     expect(roundsFigureCaption(facts)).toContain(`${facts.inWindow} rounds`);
-    expect(roundsFigureCaption(facts)).toContain(`${facts.hollowCount} `);
+    expect(roundsFigureCaption(facts)).toContain(`${figureRounds().drawn.length} have a numeric amount`);
   });
 
   it('states the label count, the floor and the clamp in the fold', () => {
     const layout = roundsFigureLayout(LAYOUTS.phone390);
     const text = methodParagraphs(facts, layout).join(' ');
     expect(text).toContain(`${layout.labels.length} largest rounds other than ceilings are labeled`);
-    expect(text).toContain(`${facts.belowFloor.length} rounds under the ${formatUsd(FLOOR_USD)} floor`);
+    expect(text).toContain(`${facts.belowFloor.length} ${facts.belowFloor.length === 1 ? 'round' : 'rounds'} under the ${formatUsd(FLOOR_USD)} floor`);
     expect(text).toContain(`${facts.monthOnly} rounds dated only to a month`);
     if (layout.firstUnplaced) expect(text).toContain(layout.firstUnplaced.label);
     expect(text).toContain(`${facts.reported} of them`);

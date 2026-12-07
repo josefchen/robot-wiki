@@ -284,3 +284,29 @@ export function gr2DexterityRange(): { min: Gr2ResultRow; max: Gr2ResultRow } {
 export function formatSuccess(success: number): string {
   return `${Number.isInteger(success) ? success : success.toFixed(1)}%`;
 }
+
+export type PickPlace = 'shelf' | 'table' | 'floor';
+export const DEFAULT_PLACE: PickPlace = 'floor';
+export const PICK_PLACES = [
+  { id: 'shelf', label: 'A shelf', words: 'from a shelf' },
+  { id: 'table', label: 'A table', words: 'from a table' },
+  { id: 'floor', label: 'The floor', words: 'from the floor' },
+] as const;
+
+function pickRate(place: PickPlace): number {
+  const task = 'pick from ' + place;
+  const row = GR2_RESULTS.find(result => result.category === 'whole-body pick' && result.task === task);
+  if (!row) throw new Error('Missing Gemini Robotics 2 picking result for ' + place);
+  return row.success;
+}
+
+export const PICK_RATES: Record<PickPlace, number> = {
+  shelf: pickRate('shelf'),
+  table: pickRate('table'),
+  floor: pickRate('floor'),
+};
+
+export function describePickHeight(place: PickPlace = DEFAULT_PLACE): string {
+  const chosen = PICK_PLACES.find(option => option.id === place)!;
+  return `Apollo 2 with Inspire hands averaged ${formatSuccess(PICK_RATES[place])} success on picking tasks ${chosen.words}. The category averages were ${formatSuccess(PICK_RATES.shelf)} for the shelf, ${formatSuccess(PICK_RATES.table)} for the table and ${formatSuccess(PICK_RATES.floor)} for the floor.`;
+}

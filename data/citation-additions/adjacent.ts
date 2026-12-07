@@ -1,12 +1,72 @@
 /**
- * Sources added to the adjacent articles in the November 2026 review.
+ * Additional primary sources for the adjacent articles.
  * Same schema and author-field policy as data/citations.ts: every entry was
  * opened and checked against the page it names.
  */
 import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
+  {
+    id: 'fda-hugo-general-2026', title: 'Hugo RAS System, 510(k) K261444',
+    authors: ['U.S. Food and Drug Administration'], year: 2026, accessedOn: '2026-12-05',
+    venue: 'FDA 510(k) decision, 13 November 2026',
+    url: 'https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K261444', type: 'docs',
+  },
+  {
+    id: 'hugo-general-indications-2026', title: 'Medtronic announces FDA clearance of general surgery procedures for the Hugo robotic-assisted surgery system',
+    authors: ['Medtronic'], year: 2026, accessedOn: '2026-12-05',
+    venue: 'Medtronic, 17 November 2026',
+    url: 'https://news.medtronic.com/2026-11-17-Medtronic-announces-FDA-clearance-of-general-surgery-procedures-for-the-Hugo-TM-robotic-assisted-surgery-RAS-system', type: 'press',
+  },
+  {
+    id: 'fda-versius-plus-gynecology-2026', title: 'Versius Surgical System (Versius Plus), 510(k) K261252',
+    authors: ['U.S. Food and Drug Administration'], year: 2026, accessedOn: '2026-12-05',
+    venue: 'FDA, 21 October 2026, indications for use, page 4',
+    url: 'https://www.accessdata.fda.gov/cdrh_docs/pdf26/K261252.pdf#page=4', type: 'docs',
+  },
+  {
+    id: 'fda-scopilot-image-2025', title: 'Maestro System, 510(k) K242323',
+    authors: ['U.S. Food and Drug Administration'], year: 2025, accessedOn: '2026-12-05',
+    venue: 'FDA, Moon Surgical submission, instrument detection and following',
+    url: 'https://www.accessdata.fda.gov/cdrh_docs/pdf24/K242323.pdf#page=9', type: 'docs',
+  },
   // autonomous-vehicles
+  {
+    id: 'cygnus-capture-2026',
+    title: 'Cygnus XL Cargo Craft Captured with Robotic Arm',
+    authors: ['Mark A. Garcia'],
+    year: 2026,
+    accessedOn: '2026-12-05',
+    venue: 'NASA International Space Station, 1 December 2026',
+    url: 'https://www.nasa.gov/blogs/spacestation/2026/12/01/cygnus-xl-cargo-craft-captured-with-robotic-arm/',
+    type: 'press',
+  },
+  {
+    id: 'cygnus-installation-2026',
+    title: 'Cygnus XL Installed on Station for Cargo Operations',
+    authors: ['Mark A. Garcia'],
+    year: 2026,
+    accessedOn: '2026-12-05',
+    venue: 'NASA International Space Station, 1 December 2026',
+    url: 'https://www.nasa.gov/blogs/spacestation/2026/12/01/cygnus-xl-installed-on-station-for-cargo-operations/',
+    type: 'press',
+  },
+  {
+    id: 'samsara-autonomous-segments-2026',
+    title: 'Samsara Expands Orchestration Layer to Autonomous Assets',
+    authors: ['Samsara'], year: 2026, venue: 'Company announcement, 3 December 2026',
+    url: 'https://www.samsara.com/company/news/press-releases/samsara-expands-orchestration-layer-to-autonomous-assets', type: 'press',
+  },
+  {
+    id: 'waymo-recall-26e086-2026',
+    title: 'Part 573 Safety Recall Report 26E086',
+    authors: ['Waymo'],
+    year: 2026,
+    accessedOn: '2026-12-04',
+    venue: 'National Highway Traffic Safety Administration, 19 November 2026',
+    url: 'https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E086-1357.pdf',
+    type: 'docs',
+  },
   {
     id: 'alphabet-q3-2026',
     title: 'Q3 2026 earnings call: Remarks from our CEO',

@@ -79,11 +79,11 @@ describe('the kinematic twin model', () => {
   });
 
   it('reads the pose in plain words, and each slider’s value text says the readout’s numbers', () => {
-    expect(readoutFor(STILL_POSE)).toBe('Shoulder 28 degrees · elbow 100 degrees');
-    expect(readoutFor({ shoulder: 21.6, elbow: 61.4 })).toBe('Shoulder 22 degrees · elbow 61 degrees');
+    expect(readoutFor(STILL_POSE, STILL_POSE)).toBe('Shoulder 28 sent, 28 reached\nElbow 100 sent, 100 reached');
+    expect(readoutFor({ shoulder: 21.6, elbow: 61.4 }, STILL_POSE)).toBe('Shoulder 22 sent, 28 reached\nElbow 61 sent, 100 reached');
     for (const pose of [STILL_POSE, REACH_POSE, FOLD_POSE]) {
-      expect(valueTextCovers(valueTextFor(pose), readoutFor(pose))).toBe(true);
-      expect(symbolHits(readoutFor(pose))).toEqual([]);
+      expect(valueTextCovers(valueTextFor(pose), readoutFor(pose, pose))).toBe(true);
+      expect(symbolHits(readoutFor(pose, pose))).toEqual([]);
     }
   });
 

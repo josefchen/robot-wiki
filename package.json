@@ -32,6 +32,7 @@
     "check:citations": "node scripts/check-citations.ts",
     "check:crossref-authors": "node scripts/check-crossref-authors.ts",
     "check:dataset-sources": "node scripts/check-dataset-sources.ts",
+    "review:corpus": "node scripts/review-corpus.mjs",
     "postinstall": "node scripts/postinstall.mjs"
   },
   "dependencies": {
@@ -70,6 +71,7 @@
     "@gltf-transform/core": "4.4.2",
     "@gltf-transform/extensions": "4.4.2",
     "@gltf-transform/functions": "4.4.2",
+    "@mdx-js/mdx": "3.1.1",
     "@playwright/test": "1.62.1",
     "@tailwindcss/postcss": "4.3.3",
     "@testing-library/jest-dom": "7.0.0",
@@ -85,6 +87,7 @@
     "eslint": "9.39.5",
     "eslint-config-next": "16.3.0",
     "fontkit": "2.0.4",
+    "html-encoding-sniffer": "6.0.0",
     "jsdom": "30.0.1",
     "pagefind": "1.5.2",
     "tailwindcss": "4.3.3",

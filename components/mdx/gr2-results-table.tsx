@@ -1,104 +1,48 @@
-import { Badge } from '@/components/ui';
-import { GR2_RESULTS, formatSuccess } from '@/lib/wbc-decomposition';
-import { cx } from '@/lib/utils';
+import { useId } from 'react';
+import { GR2_RESULTS, formatSuccess, type Gr2Category } from '@/lib/wbc-decomposition';
 
-/**
- * Gr2ResultsTable: the Gemini Robotics 2 published success-rate table for
- * the humanoid-wbc module. Static, server-renderable, no client state. Row
- * data lives in lib/wbc-decomposition.ts so the module's prose, the
- * interactive's stats, and this table share one source.
- *
- * Every figure is vendor-reported by Google DeepMind (2026-07-30) with no
- * external replication; the evidence column and the caveat below the table
- * say so next to the numbers, per the content-quality rules.
- */
+const GROUPS: { category: Gr2Category; taskUnit: string }[] = [
+  { category: 'whole-body pick', taskUnit: 'average across tasks at each height' },
+  { category: 'multi-finger dexterity', taskUnit: 'individual tasks' },
+  { category: 'gripper dexterity', taskUnit: 'average across tasks in each category' },
+];
+
 export function Gr2ResultsTable({ className }: { className?: string }) {
+  const id = useId();
+  const resultId = id + '-result';
   return (
-    <div
-      // The overflow-x-auto wrapper is a scrollable region on narrow
-      // viewports and needs keyboard access (axe scrollable-region-focusable),
-      // matching the surgical/swarm/orbital table convention.
-      tabIndex={0}
-      role="region"
-      aria-label="Gemini Robotics 2 published success rates"
-      data-brand-surface-id="surface:flat"
-      className={cx(
-        'overflow-x-auto rounded-md border border-border bg-surface',
-        className,
-      )}
-    >
-      <table className="w-full min-w-[560px] border-collapse text-left">
+    <div className={className}>
+      <table className="booktabs max-w-xl text-left" aria-label="Gemini Robotics 2 published success rates">
+        <caption>Google DeepMind reported these results on 30 July 2026 using the same model checkpoint.</caption>
         <thead>
-          <tr className="border-b border-border">
-            <th
-              scope="col"
-              className="px-4 py-2.5 font-mono text-[11px] font-medium text-text-dim"
-            >
-              Group
-            </th>
-            <th
-              scope="col"
-              className="px-4 py-2.5 font-mono text-[11px] font-medium text-text-dim"
-            >
-              {/* DeepMind's caption: whole-body and gripper bars average several tasks per skill category. */}
-              Task or category
-            </th>
-            <th
-              scope="col"
-              className="px-4 py-2.5 font-mono text-[11px] font-medium text-text-dim"
-            >
-              Embodiment
-            </th>
-            <th
-              scope="col"
-              className="px-4 py-2.5 text-right font-mono text-[11px] font-medium text-text-dim"
-            >
-              Success
-            </th>
-            <th
-              scope="col"
-              className="px-4 py-2.5 font-mono text-[11px] font-medium text-text-dim"
-            >
-              Evidence
-            </th>
+          <tr>
+            <th scope="col">Task or category</th>
+            <th scope="col" id={resultId} className="text-right">Success</th>
           </tr>
         </thead>
-        <tbody>
-          {GR2_RESULTS.map((row) => (
-            <tr
-              key={row.task}
-              data-testid={`gr2-row-${row.task.replaceAll(' ', '-')}`}
-              className="border-b border-border last:border-b-0"
-            >
-              <th
-                scope="row"
-                className="whitespace-normal px-4 py-2.5 align-top font-mono text-xs font-medium text-text"
-              >
-                {row.category}
-              </th>
-              <td className="px-4 py-2.5 align-top font-sans text-sm text-text">
-                {row.task}
-              </td>
-              <td className="px-4 py-2.5 align-top font-mono text-xs text-text-dim">
-                {row.embodiment}
-              </td>
-              <td className="px-4 py-2.5 text-right align-top font-mono text-sm text-text">
-                {formatSuccess(row.success)}
-              </td>
-              <td className="px-4 py-2.5 align-top">
-                <Badge variant="warn">vendor-reported</Badge>
-              </td>
-            </tr>
-          ))}
-        </tbody>
+        {GROUPS.map(({ category, taskUnit }, index) => {
+          const rows = GR2_RESULTS.filter(row => row.category === category);
+          const groupId = id + '-group-' + index;
+          return (
+            <tbody key={category}>
+              <tr>
+                <th id={groupId} scope="rowgroup" colSpan={2} className="text-left">
+                  {rows[0].embodiment} <span className="font-normal">· {taskUnit}</span>
+                </th>
+              </tr>
+              {rows.map(row => {
+                const taskId = id + '-' + row.task.replaceAll(' ', '-');
+                return (
+                  <tr key={row.task} data-testid={`gr2-row-${row.task.replaceAll(' ', '-')}`}>
+                    <th id={taskId} scope="row" className="font-normal">{row.task}</th>
+                    <td headers={`${groupId} ${taskId} ${resultId}`} className="text-right">{formatSuccess(row.success)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          );
+        })}
       </table>
-      <p
-        data-testid="gr2-caveat"
-        className="px-4 py-3 font-sans text-xs leading-relaxed text-text-dim"
-      >
-        Vendor-reported by Google DeepMind (30 July 2026), with no external
-        replication.
-      </p>
     </div>
   );
 }

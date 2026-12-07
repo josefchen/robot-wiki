@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { ActionConditioning } from '@/components/interactive/action-conditioning';
-import { leverCss, leverOffset, plugTransform } from '@/components/iso/figures/twin-screen-console';
+import { leverCss, leverOffset } from '@/components/iso/figures/twin-screen-console';
 
 function sensitivity(): number {
   const value = Number.parseFloat(screen.getByTestId('sensitivity-readout').textContent ?? '');
@@ -15,8 +15,8 @@ function finalBlockX(panel: 'a' | 'b'): number {
 }
 
 const model = (name: RegExp) => screen.getByRole('button', { name });
-const listens = () => model(/^listens to the action$/i);
-const ignores = () => model(/^ignores the action$/i);
+const listens = () => model(/^follows commands$/i);
+const weak = () => model(/^barely responds$/i);
 
 function adjustFold(container: HTMLElement): HTMLElement {
   return container.querySelector<HTMLElement>('[data-figure-fold="adjust"]')!;
@@ -31,7 +31,7 @@ describe('ActionConditioning', () => {
   it('shows the video-model choice, with both command pickers and reset under "Adjust more"', () => {
     const { container } = render(<ActionConditioning />);
     expect(listens()).toHaveAttribute('aria-pressed', 'true');
-    expect(ignores()).toHaveAttribute('aria-pressed', 'false');
+    expect(weak()).toHaveAttribute('aria-pressed', 'false');
     const fold = adjustFold(container);
     expect(within(fold).getByRole('group', { name: 'First command' })).toBeInTheDocument();
     expect(within(fold).getByRole('group', { name: 'Second command' })).toBeInTheDocument();
@@ -59,40 +59,58 @@ describe('ActionConditioning', () => {
     expect(screen.getByTestId('rollout-panel-a').closest('[data-anatomy-hint]')).not.toBeNull();
     expect(screen.getByTestId('lever-a').style.transform).toBe(leverCss('push-left'));
     expect(screen.getByTestId('lever-b').style.transform).toBe(leverCss('lift'));
-    expect(screen.getByRole('img', { name: /push left and lift gripper, from a video model that listens to the action/i })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /push left and lift gripper, from a video model that follows commands/i })).toBeInTheDocument();
     expect(screen.getByTestId('action-note')).toHaveTextContent(/two different futures/i);
-    expect(screen.getByTestId('action-note')).toHaveTextContent(/the model listens/i);
+    expect(screen.getByTestId('action-note')).toHaveTextContent(/movements match both commands/i);
     expect(sensitivity()).toBeCloseTo(0.419, 3);
     expect(finalBlockX('a')).not.toBe(finalBlockX('b'));
   });
 
-  it('collapses both futures when the model ignores the action, while realism stays the same', async () => {
+  it('keeps the futures close when the model barely responds, while realism stays the same', async () => {
     const user = userEvent.setup();
     render(<ActionConditioning />);
     expect(screen.getByTestId('realism-readout')).toHaveTextContent('0.91');
-    await user.click(ignores());
-    expect(ignores()).toHaveAttribute('aria-pressed', 'true');
+    const wiresAndPlugs = ['plug-a', 'plug-b'].map(id => screen.getByTestId(id).parentElement!.innerHTML);
+    await user.click(weak());
+    expect(weak()).toHaveAttribute('aria-pressed', 'true');
     expect(sensitivity()).toBeLessThan(0.3);
     expect(Math.abs(finalBlockX('a') - finalBlockX('b'))).toBeLessThan(5);
-    expect(screen.getByTestId('action-note')).toHaveTextContent(/same future/i);
-    expect(screen.getByTestId('action-note')).toHaveTextContent(/ignored the robot/i);
+    expect(screen.getByTestId('action-note')).toHaveTextContent(/futures differ slightly/i);
+    expect(screen.getByTestId('action-note')).toHaveTextContent(/mostly follow the same path/i);
     expect(screen.getByTestId('realism-readout')).toHaveTextContent('0.91');
-    // The ignoring model is the console with both plugs pulled; the meters read the same scores the method names.
-    expect(screen.getByTestId('plug-a')).not.toHaveAttribute('data-seated');
-    expect(screen.getByTestId('plug-b')).not.toHaveAttribute('data-seated');
+    expect(sensitivity()).toBeGreaterThan(0);
+    // The weak model also receives both commands. Only its response changes.
+    expect(['plug-a', 'plug-b'].map(id => screen.getByTestId(id).parentElement!.innerHTML)).toEqual(wiresAndPlugs);
     expect(screen.getByTestId('score-meters')).toHaveAttribute('data-sensitivity', '0.017');
     expect(screen.getByTestId('score-meters')).toHaveAttribute('data-realism', '0.91');
   });
 
   it('seats both plugs for the listening model, and the lever gate positions follow the commands', () => {
     const { container } = render(<ActionConditioning />);
-    expect(screen.getByTestId('plug-a')).toHaveAttribute('data-seated');
-    expect(screen.getByTestId('plug-a')).toHaveAttribute('transform', plugTransform(0));
+    expect(screen.getByTestId('plug-a').querySelector('path')).toBeInTheDocument();
     expect(screen.getByTestId('score-meters')).toHaveAttribute('data-sensitivity', '0.419');
     expect(leverOffset('push-left')[0]).toBeLessThan(0);
     expect(leverOffset('push-right')[0]).toBeGreaterThan(0);
     expect(leverOffset('lift')[1]).toBeLessThan(0);
     expect(container.querySelector('[data-readout]')).toHaveTextContent('action sensitivity 0.419 · realism 0.91');
+  });
+
+  it('exchanges the two push predictions while preserving their distance and the commanded levers', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<ActionConditioning defaultActionB="push-right" />);
+    const correct = [finalBlockX('a'), finalBlockX('b')] as const;
+    const score = sensitivity();
+    expect(correct[0]).toBeLessThan(correct[1]);
+    await user.click(model(/^reverses pushes$/i));
+    expect([finalBlockX('a'), finalBlockX('b')]).toEqual([correct[1], correct[0]]);
+    expect(sensitivity()).toBe(score);
+    expect(screen.getByTestId('lever-a')).toHaveAttribute('data-command', 'push-left');
+    expect(screen.getByTestId('action-note')).toHaveTextContent(/both blocks move opposite/i);
+    await user.click(command(container, 'Second command', /^push left$/i));
+    expect(sensitivity()).toBe(0);
+    expect(screen.getByTestId('action-note')).toHaveTextContent(/both blocks move right/i);
+    await user.click(command(container, 'First command', /^lift gripper$/i));
+    expect(screen.getByTestId('action-note')).toHaveTextContent(/gripper lifts as commanded/);
   });
 
   it('plays the imagined frames from a reader control, never on its own', async () => {
@@ -135,7 +153,7 @@ describe('ActionConditioning', () => {
   it('reset restores the default commands and the listening model', async () => {
     const user = userEvent.setup();
     const { container } = render(<ActionConditioning />);
-    await user.click(ignores());
+    await user.click(weak());
     await user.click(command(container, 'First command', /^push right$/i));
     await user.click(within(adjustFold(container)).getByRole('button', { name: /^reset$/i }));
     expect(listens()).toHaveAttribute('aria-pressed', 'true');
@@ -164,8 +182,8 @@ describe('ActionConditioning', () => {
     const desc = container.querySelector(`[id="${stage.getAttribute('aria-describedby')}"]`);
     expect(desc?.textContent).toMatch(/lead to different futures across 4 imagined frames/);
     expect(desc?.textContent).toMatch(/action sensitivity is 0\.419, above the 0\.30 threshold/);
-    await user.click(ignores());
+    await user.click(weak());
     expect(container.querySelector(`[id="${stage.getAttribute('aria-describedby')}"]`)?.textContent)
-      .toMatch(/lead to nearly the same future across 4 imagined frames: action sensitivity is 0\.017/);
+      .toMatch(/lead to nearly the same future across 4 imagined frames\. The action sensitivity is 0\.017/);
   });
 });

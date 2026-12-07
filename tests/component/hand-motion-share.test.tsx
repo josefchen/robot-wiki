@@ -31,14 +31,14 @@ describe('HandMotionShare', () => {
     const lit = [...svg.querySelectorAll('[data-lit], [data-tone="lit"]')];
     expect(lit).toHaveLength(1);
     expect(lit[0]!.closest('[data-part]')).toHaveAttribute('data-part', 'strokes');
-    expect(svg.getAttribute('aria-label')).toMatch(/straying up to 6.8 centimeters/);
+    expect(svg).toHaveAccessibleDescription(/straying up to 6.8 centimeters/);
     expect(screen.getByTestId('hand-motion-share-joints')).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('describes the drawing with the method paragraph that explains the bench', () => {
     render(<HandMotionShare />);
     const svg = screen.getByTestId('hand-motion-share-drawing').querySelector('svg')!;
-    expect(document.getElementById(svg.getAttribute('aria-describedby') ?? '')).toHaveTextContent(/^The drawing is two easels on one bench\./);
+    expect(document.getElementById(svg.getAttribute('aria-describedby')?.split(' ')[0] ?? '')).toHaveTextContent(/^The drawing is two easels on one bench\./);
   });
 
   it('sends the hand’s motion and the robot draws the same stroke; reduced motion jumps there', () => {
@@ -50,7 +50,7 @@ describe('HandMotionShare', () => {
     expect(drawing).toHaveAttribute('data-stray', '0');
     expect(drawing).toHaveAttribute('data-lever', '1');
     expect(readout()).toHaveTextContent("Hand's motion copied · same stroke");
-    expect(drawing.querySelector('svg')!.getAttribute('aria-label')).toMatch(/its lit ink lies on the same check mark/);
+    expect(drawing.querySelector('svg')!).toHaveAccessibleDescription(/its lit ink lies on the same check mark/);
   });
 
   it('draws the stroke only when asked, with no pressed state: pens back to the start, then both arms draw', async () => {

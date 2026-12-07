@@ -1,0 +1,142 @@
+---
+title: "Choosing Robot Training Data"
+description: "Choose simulated demonstrations for a real robot. Compare recorded cube stacks, data selection and fresh physical trials at a fixed training budget."
+domain: rl-sim2real
+slug: choosing-robot-training-data
+order: 11
+status: published
+lastReviewed: "2026-12-05"
+citations:
+  - xiaomi-u1-edits-2026
+  - lumibench-2026
+  - cast-curation-2026
+  - roboexpand-2026
+  - diffusion-policy-2023
+  - deminf-2025
+  - belkhale-quality-2023
+  - iwr-retrieval-2025
+  - cupid-2025
+  - demo-score-2025
+  - remix-2024
+  - mimicgen-2023
+  - skillmimicgen-2024
+  - robotwin-2-2025
+  - twinscaler-2026
+  - dexfaith-2026
+  - robohome-2026
+  - robomimic-2021
+  - lin-data-scaling-laws-2024
+  - droid-2024
+  - bridgedata-v2-2023
+  - dagger-2011
+  - hg-dagger-2019
+  - dart-2017
+  - cr-dagger-2025
+  - robodojo-verified-2026
+  - phantom-success-2026
+  - apple-picking-twin-2026
+  - simpler-2024
+  - polaris-2025
+  - tri-lbm-2025
+  - roboarena-2025
+  - henderson-rl-matters-2018
+seeAlso:
+  - "rl-sim2real/testing-a-digital-twin"
+  - "frontier/zero-shot-and-one-shot"
+  - "data-hardware/data-bottleneck"
+---
+
+Suppose you can keep 600 of 1,200 demonstrations. Every one ends with a simulated arm stacking a cube. Which 600 should teach a real arm? Shanshan Wang and colleagues tried this on a Franka robot. Replaying the recorded commands from matched starting positions gave them a clue. The real cube sometimes dropped when the simulated one stayed put <Cite id="cast-curation-2026" />.
+
+## Replay the recorded movement
+
+The researchers replayed 64 of the stacks on hardware. The arm followed the recorded commands without correcting its motion in response to the cube. **45 stacks held and 19 failed.** The researchers call the chance of success under these replay conditions *replay validity*. Each physical replay gives one observation of what those recorded commands did on the rig. Measuring whether the robot can see a new problem and correct for it requires a different experiment <Cite id="cast-curation-2026" />. [Physical replay results](https://arxiv.org/html/2612.01738v1#S3.F1)
+
+<Image id="cube-stack-replay-2026" />
+
+There are other checks you can make before a policy learns from an example. MimicGen moves pieces of a human demonstration to new object poses. SkillMimicGen plans the motion between those pieces. RoboTwin varies the simulated scene to generate examples for two-arm robots. Each can expand the range of starting conditions in the collection <Cite id="mimicgen-2023" /> <Cite id="skillmimicgen-2024" /> <Cite id="robotwin-2-2025" />. For a scene reconstructed from a recording, TwinScaler checks whether additional demonstrations can be replayed in it. DexFaith compares the path of a grasped object with the path measured in the source video <Cite id="twinscaler-2026" /> <Cite id="dexfaith-2026" />. [Check a reconstruction against the filmed motion](/rl-sim2real/testing-a-digital-twin/#did-the-simulated-object-follow-the-filmed-object)
+
+## Choose which examples to keep
+
+One possible rule is to keep the stacks most likely to survive replay. That rule could give you many nearly identical approaches to the top cube. If tomorrow's cube sits to one side, an example that approaches from there may be worth more than another straight approach.
+
+The team's method, CAST, learned to score a recorded movement using its images and the motion of the gripper. It practiced predicting replay outcomes in other simulated environments first. The 64 physical outcomes then helped it score the 1,200 candidates for this robot. To choose 600, it looked for both a high average replay score and a mix of short movements representative of the promising examples <Cite id="cast-curation-2026" />. [Selection method](https://arxiv.org/html/2612.01738v1#S4.SS4)
+
+The paper also reports a **ten-label** experiment. There the researchers used ten cube replays to adapt the scoring model and checked its ranking on the remaining 54. For the policy-training comparison below they used all 64 labels to choose the data. In both cases the policy learned its actions from simulated examples. The physical replays supplied feedback about which examples to trust <Cite id="cast-curation-2026" />. [How the two replay budgets were used](https://arxiv.org/html/2612.01738v1#S5.SS1.SSS5)
+
+## Test the trained policy
+
+Now the arm sees the cube through its cameras and chooses actions as it moves. Each row uses the same type of <Term id="policy">policy</Term> and training budget. The full-data row uses every simulated stack. Each other policy learns from 600. Coverage alone aims to preserve the original mix of views and movements. The last row gives more weight to movements likely to work on the real arm. The table converts the authors' hardware percentages to completed stacks out of 30 attempts per policy <Cite id="cast-curation-2026" /> <Cite id="diffusion-policy-2023" />.
+
+| Training examples | Real stacks (of 30) |
+| --- | ---: |
+| All 1,200 | 7 |
+| Random half | 8 |
+| Highest replay scores | 13 |
+| Coverage alone | 16 |
+| Replay scores and coverage | 21 |
+
+The policy trained using both criteria finished **13 more stacks than the random baseline** and eight more than the policy trained on replay scores alone. [Hardware policy results](https://arxiv.org/html/2612.01738v1#S5.T4)
+
+The team varied the initial object placements more broadly in its target simulator than on the real table. To predict performance with a new physical starting position, set it aside during selection and test both policies there. [Comparison conditions](https://arxiv.org/html/2612.01738v1#S5.SS1.SSS6)
+
+<SelfCheck
+  prompt="You need a success rate for the policy trained on the selected half. Which result answers that question?"
+  options={[
+    { value: 'replays', label: '45 of 64 recorded stacks held', why: 'The arm replayed fixed commands. Those outcomes helped choose the training examples. The trained policy had yet to choose an action.' },
+    { value: 'selected', label: '21 of 30 policy attempts finished', why: 'Each attempt let the trained policy choose its own actions on hardware. Its training set combined replay scores and coverage.', anchorHref: '#test-the-trained-policy', anchorLabel: 'Check the physical policy results' },
+    { value: 'full', label: '7 of 30 policy attempts finished', why: 'This is a physical policy result from the comparison that kept all 1,200 examples. Look for the row that kept the selected 600.' }
+  ]}
+  answer="selected"
+  takeaway="Read the training-set label and check who chose the actions during the test."
+/>
+
+## What does the score reward?
+
+An example can be easy to follow on video and hard to repeat on hardware. DemInf asks how much the observations tell you about the demonstrator's actions. In the cube study, splitting the 64 replays at the middle of the DemInf scores put 24 successful replays in the lower half and 21 in the higher half. Ranking the same set by CAST's replay scores put 17 successes in the lower half and 28 in the higher. Each CAST prediction in this comparison excluded that replay's own label. Neither ranking changes what happened in the 64 trials <Cite id="deminf-2025" /> <Cite id="cast-curation-2026" />. [Both rankings on the same stacks](https://arxiv.org/html/2612.01738v1#S3.F2)
+
+The evidence available to a lab determines which question it can ask. With a few demonstrations of the new task, Importance Weighted Retrieval estimates which prior examples are common in the target data relative to the source collection. With runs of a trained policy, CUPID estimates how individual training examples influence its return. Demo-SCORE learns to distinguish successful runs from unsuccessful ones and uses that distinction to filter demonstrations <Cite id="iwr-retrieval-2025" /> <Cite id="cupid-2025" /> <Cite id="demo-score-2025" />. Re-Mix changes how often whole datasets are sampled during training. A dataset can contribute less often while every demonstration in it remains available <Cite id="remix-2024" />.
+
+## Follow a box through a simulated home
+
+RoboHome starts from real floor plans. The research team gave its scene generator 20 plans and three attempts per plan. It saved 55 furnished simulated homes in 60 attempts. In the project’s comparison, move the divider across the dining table. You can see the space reserved for the furniture and then the furniture that occupies it. [Compare the two views of the same home](https://roboparty.github.io/RoboHome/#compare-slider)
+
+The group released the scene-building code on December 1. The repository includes five example floor plans. Recreating a furnished scene requires a separate furniture library <Cite id="robohome-2026" />. [Scene-generation results](https://arxiv.org/html/2611.37700v1#S6.T3) · [Release contents](https://github.com/Roboparty/RoboHome/blob/1e58741abbab8d3a298e3cbd9d9fc55a17217680/README.md#code)
+
+For box carrying, the program that *generated demonstrations* passed the simulator's checks on 86% of held-out starts. The researchers then trained each of three policies on 50 accepted examples. On 20 fresh simulated starts, ACT carried the box successfully once, π0.5 four times and GR00T N1.7 seven times. The 86% answers how reliably the program supplied a usable example. The seven completions answer how often the best of these learned policies finished the job in simulation <Cite id="robohome-2026" />. [Compare generation and policy success](https://arxiv.org/html/2611.37700v1#S6.T6)
+
+## Did training cover the new lighting?
+
+RoboExpand started from one recorded demonstration of a task. Its **real-to-sim** (real2sim) step rebuilt the scene from that recording. It then planned motions from new object positions and generated matching camera views. Each policy then trained on 80 examples per task. Across four tasks on three physical robot platforms, policies trained on the generated data finished **29 of 40** trials in the default scenes. Policies trained on raw simulator images finished **16 of 40**, and those trained on real demonstrations finished **30 of 40**. Each task contributed ten attempts. Counting one recording describes how the scene was built. The policy still learned from the expanded set <Cite id="roboexpand-2026" />. [Physical trials by task](https://arxiv.org/html/2611.36418v3#S4.T4)
+
+The authors also changed what two Astribot tasks looked like. One policy had trained on real examples from the default scene. Its counterpart had trained on synthetic examples covering the five tested appearances. Read these three conditions separately <Cite id="roboexpand-2026" />.
+
+| Physical test | Default real training | Varied synthetic training |
+| --- | ---: | ---: |
+| Hand over a cup in red light | 1/10 | 5/10 |
+| Hand over a cup with a changed background | 4/10 | 4/10 |
+| Place a lemon in clutter | 0/10 | 7/10 |
+
+Across the five conditions, the synthetic-trained policy finished nine more handovers. All nine extra finishes came under changes of lighting. This comparison changed both the image source and the appearances in training. A real-data policy trained under the same lights would let a reader test which part mattered. [All five physical conditions](https://arxiv.org/html/2611.36418v3#S4.T5)
+
+In a separate physical test a spotlight cut π0.5’s bottle adjustments from 16/16 to 1/16. Before adding red-light examples to a training set, check whether changing the colour, the direction of the light or the camera exposure reproduces the failure <Cite id="lumibench-2026" />. [Compare the spotlight with a dim room](/classical/lighting-and-robot-vision/#what-did-the-spotlight-change)
+
+## Which camera edits preserve a recorded action?
+
+A robot reaches for a piece of fruit. Change the tablecloth in the recording and the hand can still follow the same path. Move the fruit and the recorded grasp may close on air. Xiaomi’s U1 experiment edited the head camera and both wrist views together. It kept the recorded arm movements and excluded changes that would invalidate those movements <Cite id="xiaomi-u1-edits-2026" />.
+
+Both XR-1 policies trained on the same physical demonstrations. One sometimes saw edited backgrounds, lighting or distractors during training. In three unfamiliar layouts, the original policy finished **5 of 45** attempts across five tasks. The policy trained with edits finished **37 of 45**. On fruit packing alone, the counts were **0 of 9** and **8 of 9**. The robot ran the policy without an image editor at test time <Cite id="xiaomi-u1-edits-2026" />. [Counts for each task, table 5](https://arxiv.org/html/2612.01730v2#S3.T5)
+
+## Find the behavior your data misses
+
+Look at the frame just before a failed pickup. Is the cube at a pose that never appeared in training? Or did demonstrators choose different actions from there? Belkhale and colleagues studied how variation in states and disagreement in actions affect imitation. The RoboMimic experiments compared data from operators of different skill levels. Lin and colleagues varied the number of environments and objects separately from how many demonstrations they collected in each <Cite id="belkhale-quality-2023" /> <Cite id="robomimic-2021" /> <Cite id="lin-data-scaling-laws-2024" />. Large collections such as DROID and BridgeData V2 span many real scenes. Check whether they contain the particular offset, approach and recovery the robot needs <Cite id="droid-2024" /> <Cite id="bridgedata-v2-2023" />.
+
+If the grasp begins to slip and the collection contains no recoveries, selecting a different subset cannot supply that missing action. DAgger asks for expert actions in states the learned policy visits. HG-DAgger lets a human take over when intervention is needed. DART perturbs the expert's controls during collection to elicit corrections. For contact-rich work, the Compliant Residual DAgger team let a person guide the robot through corrections on hardware <Cite id="dagger-2011" /> <Cite id="hg-dagger-2019" /> <Cite id="dart-2017" /> <Cite id="cr-dagger-2025" />.
+
+## Test the decision on another setup
+
+First check what earned a success label. A cube that lands on the mat is easy to call. An egg perched on the rim of a holder fooled an earlier RoboDojo scoring rule. An audit of other manipulation benchmarks found errors in both directions. Save failed runs as well as successes so another scorer can examine them <Cite id="robodojo-verified-2026" /> <Cite id="phantom-success-2026" />.
+
+Next choose a change that matters for the job. If the question is how hard a gripper pulls, compare with measured force. If it is which policy to run, compare policy rankings on hardware. The apple-picking study did the former. SIMPLER and PolaRiS tested how well rankings in simulation carry over to real robots <Cite id="apple-picking-twin-2026" /> <Cite id="simpler-2024" /> <Cite id="polaris-2025" />.
+
+For a new cube position, give each policy matched starts and alternate or randomize the test order. The Toyota Research Institute's blinded comparisons give one model for this. RoboArena extends comparisons across physical sites. Repeat training as well as evaluation if you need to know how sensitive the result is to a training seed <Cite id="tri-lbm-2025" /> <Cite id="roboarena-2025" /> <Cite id="henderson-rl-matters-2018" />. Report how many examples you kept, how you used the hardware replays and how many fresh stacks each policy completed.

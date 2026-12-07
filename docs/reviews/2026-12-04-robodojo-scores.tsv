@@ -1,0 +1,14 @@
+solution	cohort	original_sim_original_scorer	updated_sim_original_scorer	updated_sim_revised_scorer
+Internal Code as Policy Solution	internal	79.64	83.20	79.62
+WallX	leaderboard	42.67	49.35	49.13
+Era0_Preview	leaderboard	40.09	40.42	39.95
+SANA_RWM	leaderboard	34.39	37.58	37.41
+Meituan_Robotics_0	leaderboard	21.49	26.51	26.38
+ME_Brain_1	leaderboard	22.10	22.72	22.43
+G05	leaderboard	20.80	18.18	18.15
+MachEmbodied-U0	leaderboard	17.48	17.40	17.55
+Xiaomi_Robotics_1	leaderboard	19.56	17.54	17.40
+HWM-CogWAM	leaderboard	14.24	15.55	15.47
+KinRT	leaderboard	13.70	14.76	14.62
+Pi_05	leaderboard	12.91	14.07	13.79
+Hy-Embodied-0.5-VLA-UMI	leaderboard	13.53	10.87	10.99

@@ -1,4 +1,5 @@
 import { IntentLink } from '@/components/ui/intent-link';
+import { ARTICLE_END_HEADINGS, type OutlineItem } from '@/lib/article-outline';
 import type { ArticleLinkEntry } from '@/lib/backlinks';
 
 /**
@@ -18,14 +19,12 @@ import type { ArticleLinkEntry } from '@/lib/backlinks';
  */
 
 interface ArticleLinkSectionProps {
-  headingId: string;
-  heading: string;
+  heading: OutlineItem;
   section: 'see-also' | 'linked-from';
   entries: readonly ArticleLinkEntry[];
 }
 
 function ArticleLinkSection({
-  headingId,
   heading,
   section,
   entries,
@@ -34,12 +33,12 @@ function ArticleLinkSection({
 
   return (
     <section
-      aria-labelledby={headingId}
+      aria-labelledby={heading.id}
       data-section={section}
       className="mt-16"
     >
-      <h2 id={headingId} className="section-h2">
-        {heading}
+      <h2 id={heading.id} className="section-h2">
+        {heading.text}
       </h2>
       <ul className="mt-6 list-none space-y-5">
         {entries.map((entry) => (
@@ -64,8 +63,7 @@ function ArticleLinkSection({
 export function SeeAlso({ entries }: { entries: readonly ArticleLinkEntry[] }) {
   return (
     <ArticleLinkSection
-      headingId="see-also-heading"
-      heading="See also"
+      heading={ARTICLE_END_HEADINGS.seeAlso}
       section="see-also"
       entries={entries}
     />
@@ -75,8 +73,7 @@ export function SeeAlso({ entries }: { entries: readonly ArticleLinkEntry[] }) {
 export function LinkedFrom({ entries }: { entries: readonly ArticleLinkEntry[] }) {
   return (
     <ArticleLinkSection
-      headingId="linked-from-heading"
-      heading="Linked from"
+      heading={ARTICLE_END_HEADINGS.linkedFrom}
       section="linked-from"
       entries={entries}
     />

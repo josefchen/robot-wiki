@@ -4,7 +4,7 @@ import {
   type ExplainerInstance,
   type ExplainerModule,
 } from './catalog';
-import { EXPLAINER_WORDS, type ExplainerId } from './words';
+import { conceptText, EXPLAINER_WORDS, type ExplainerId } from './words';
 
 type Box = { x: number; y: number; w: number; h: number };
 type KitStage = {
@@ -21,7 +21,6 @@ type KitStage = {
 };
 type KitUI = { predictEl: HTMLElement; _pending: (() => void) | null; reset: () => void };
 
-const SITE_ORIGIN = /^https:\/\/robot-wiki\.com(?=\/)/;
 const GL_ATTRIBUTES: WebGLContextAttributes = { alpha: true, antialias: true, depth: true, stencil: false, premultipliedAlpha: true };
 // How close to the viewport the stage must come before the 3D scene loads.
 const NEAR_MARGIN_PX = 300;
@@ -54,6 +53,7 @@ export async function startExplainers(
   const $ = <T extends HTMLElement = HTMLElement>(name: string) =>
     root.querySelector<T>(`[data-x="${name}"]`)!;
   const optional = (name: string) => root.querySelector<HTMLElement>(`[data-x="${name}"]`);
+  const guideHeading = embed ? null : optional('question');
   const stageEl = $('stage');
   const status = $('status');
   const poster = $<HTMLImageElement>('poster');
@@ -108,12 +108,14 @@ export async function startExplainers(
   const prev = $<HTMLButtonElement>('prev');
   const next = $<HTMLButtonElement>('next');
   let inst: ExplainerInstance | null = null;
+  let writtenSteps: readonly string[] = [];
   let cur = 0;
   let token = 0;
   let closed = false;
   let entering = false;
 
   function renderDots() {
+    if (dots.children.length === inst?.steps.length) return;
     dots.replaceChildren(
       ...(inst?.steps ?? []).map((_, i) => {
         const b = document.createElement('button');
@@ -128,7 +130,24 @@ export async function startExplainers(
     );
   }
 
+  function showStep(i: number, text: string, count: number) {
+    cur = i;
+    dots.querySelectorAll('button').forEach((b, k) => {
+      b.setAttribute('aria-pressed', String(k === i));
+      b.classList.toggle('done', k < i);
+    });
+    $('stepText').textContent = text;
+    prev.disabled = i === 0;
+    next.textContent = i === count - 1 ? 'Done' : 'Next';
+    $('summary').hidden = i !== count - 1;
+  }
+
   async function go(i: number) {
+    if (mounting === token && !live) {
+      // The written lesson stays usable while the scene loads. Open its latest step when ready.
+      if (i >= 0 && i < writtenSteps.length) showStep(i, writtenSteps[i], writtenSteps.length);
+      return;
+    }
     if (!inst || i < 0 || i >= inst.steps.length) return;
     const my = ++token;
     await inst.steps[cur]?.leave?.();
@@ -138,15 +157,7 @@ export async function startExplainers(
       ui.predictEl.replaceChildren();
       ui._pending = null;
     }
-    cur = i;
-    dots.querySelectorAll('button').forEach((b, k) => {
-      b.setAttribute('aria-pressed', String(k === i));
-      b.classList.toggle('done', k < i);
-    });
-    $('stepText').textContent = inst.steps[i].text;
-    prev.disabled = i === 0;
-    next.textContent = i === inst.steps.length - 1 ? 'Done' : 'Next';
-    $('summary').hidden = i !== inst.steps.length - 1;
+    showStep(i, inst.steps[i].text, inst.steps.length);
     if (stage) {
       stage.subject = null;
       stage.stopCamera();
@@ -163,7 +174,7 @@ export async function startExplainers(
   const onPrev = () => void go(cur - 1);
   const onNext = () => {
     if (live && ui?._pending) return ui._pending();
-    if (inst && cur < inst.steps.length - 1) void go(cur + 1);
+    if (cur < (inst?.steps.length ?? writtenSteps.length) - 1) void go(cur + 1);
     else $('summary').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   };
   prev.addEventListener('click', onPrev);
@@ -210,6 +221,12 @@ export async function startExplainers(
     const my = ++token;
     if (entry.id !== openId && reduce) started = false;
     openId = entry.id;
+    const words = EXPLAINER_WORDS[entry.id];
+    writtenSteps = words.steps;
+    cur = Math.min(at, writtenSteps.length - 1);
+    const runs = webgl && started && near;
+    if (runs) mounting = my;
+    if (guideHeading) guideHeading.id = entry.id;
     root.querySelectorAll<HTMLElement>('[data-rail-id]').forEach((a) => {
       a.toggleAttribute('data-current', a.dataset.railId === entry.id);
     });
@@ -219,15 +236,11 @@ export async function startExplainers(
     try {
       await old?.dispose?.();
     } catch {}
-    cur = 0;
     stage?.clear();
     ui?.reset();
-    const words = EXPLAINER_WORDS[entry.id];
     poster.src = `/explainers/posters/${entry.id}.webp`;
     poster.alt = words.steps[0];
     if (howFor !== entry.id) optional('how')?.replaceChildren();
-    const runs = webgl && started && near;
-    if (runs) mounting = my;
     showPoster(true);
     status.hidden = !runs;
     status.textContent = 'Loading…';
@@ -245,13 +258,13 @@ export async function startExplainers(
     }
     $('sentence').textContent = words.takeaway;
     const concept = $('concept');
-    const { name, term, href } = words.concept;
-    const termAt = name.lastIndexOf(term);
+    const { term, href } = words.concept;
+    const { before: lead, after: tail } = conceptText(words.concept);
     const link = document.createElement('a');
-    link.href = href.replace(SITE_ORIGIN, '');
+    link.href = href;
     link.textContent = term;
     brand.link(link);
-    concept.replaceChildren(name.slice(0, termAt), link, `${name.slice(termAt + term.length)}.`);
+    concept.replaceChildren(lead, link, `${tail}.`);
     $('checkQ').textContent = `Check yourself: ${words.selfCheck.q}`;
     $('checkA').textContent = words.selfCheck.a;
     if (mod || howFold?.open) void fillHow(entry, mod ?? undefined).catch(() => {});
@@ -263,7 +276,8 @@ export async function startExplainers(
     if (!st || !mod || !ui) {
       inst = { steps: words.steps.map((text) => ({ text })) };
       renderDots();
-      return go(Math.min(at, inst.steps.length - 1));
+      mounting = -1;
+      return go(cur);
     }
     // The scene builds behind its poster without drawing, and its shaders compile before the first
     // frame. Each piece runs in its own task so mounting never holds the page for long.
@@ -285,7 +299,7 @@ export async function startExplainers(
     status.hidden = true;
     showPoster(false);
     renderDots();
-    await go(Math.min(at, inst.steps.length - 1));
+    await go(Math.min(cur, inst.steps.length - 1));
   }
 
   // Bring the open explainer to life where the reader is, once it may run.
@@ -308,12 +322,30 @@ export async function startExplainers(
   startBtn.addEventListener('click', onStart);
 
   const onHash = () => {
+    const id = location.hash.slice(1);
+    if (id && !EXPLAINER_ORDER.some(entry => entry.id === id)) return;
     near = true;
-    void open(location.hash.slice(1));
-    const top = $('explainer').getBoundingClientRect().top + window.scrollY - 16;
-    if (window.scrollY > top) window.scrollTo({ top });
+    void open(id);
+    const explainer = $('explainer');
+    const clearance = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    if (explainer.getBoundingClientRect().top < clearance) explainer.scrollIntoView({ block: 'start', behavior: 'instant' });
   };
-  if (!embed) window.addEventListener('hashchange', onHash);
+  // Until the viewer starts, native fragments lead straight to the written lessons.
+  // Once it takes over, the active viewer heading owns the same shareable address.
+  const writtenHeadings = root.querySelectorAll<HTMLElement>('[data-explainer-text] > h4[id]');
+  const initialTarget = [...writtenHeadings].find(heading => heading.matches(':target'));
+  const writtenFold = root.querySelector<HTMLDetailsElement>('[data-explainer-words] > details');
+  const textWasOpen = writtenFold?.open;
+  for (const heading of writtenHeadings) heading.removeAttribute('id');
+  if (!embed) {
+    window.addEventListener('hashchange', onHash);
+    if (writtenFold && location.hash !== '#explainers-as-text') writtenFold.open = false;
+    if (initialTarget && guideHeading && textWasOpen) {
+      guideHeading.textContent = initialTarget.textContent;
+      guideHeading.focus({ preventScroll: true });
+      guideHeading.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
   const hook = {
     go: (i: number) => go(i),
     start: onStart,
@@ -338,6 +370,9 @@ export async function startExplainers(
     startBtn.removeEventListener('click', onStart);
     howFold?.removeEventListener('toggle', onHowToggle);
     window.removeEventListener('hashchange', onHash);
+    guideHeading?.removeAttribute('id');
+    if (writtenFold && textWasOpen !== undefined) writtenFold.open = textWasOpen;
+    for (const heading of writtenHeadings) heading.id = heading.parentElement!.dataset.explainerText!;
     prev.removeEventListener('click', onPrev);
     next.removeEventListener('click', onNext);
     void Promise.resolve(inst?.dispose?.()).catch(() => {});

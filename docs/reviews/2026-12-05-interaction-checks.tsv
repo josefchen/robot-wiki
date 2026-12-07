@@ -1,0 +1,145 @@
+Reading path	Width (CSS px)	Figures	Controls visited	Controls operated	State readings	Article questions	Answers checked	Figure IDs	Browser evidence
+/adjacent/autonomous-vehicles/	390	1	0	0	0	0	0	av-safety-miles	Same rendered figures and questions
+/adjacent/autonomous-vehicles/	1280	1	0	0	0	0	0	av-safety-miles	Same rendered figures and questions
+/adjacent/drones/	390	4	8	8	9	0	0	perception-latency, explainer-flying, drone-champions-timeline, drone-delivery-counts	Same rendered figures and questions
+/adjacent/drones/	1280	4	8	8	9	0	0	perception-latency, explainer-flying, drone-champions-timeline, drone-delivery-counts	Same rendered figures and questions
+/adjacent/space/	390	2	6	6	7	0	0	free-floating-arm, space-latency-ladder	Same rendered figures and questions
+/adjacent/space/	1280	2	6	6	7	0	0	free-floating-arm, space-latency-ladder	Same rendered figures and questions
+/adjacent/surgical/	390	3	5	5	6	0	0	motion-pantograph, scope-follow, surgical-autonomy-ladder	Same rendered figures and questions
+/adjacent/surgical/	1280	3	5	5	6	0	0	motion-pantograph, scope-follow, surgical-autonomy-ladder	Same rendered figures and questions
+/classical/active-perception-in-clutter/	390	0	0	0	0	1	3	Question only	Same rendered figures and questions
+/classical/active-perception-in-clutter/	1280	0	0	0	0	1	3	Question only	Same rendered figures and questions
+/classical/calibration/	390	3	4	4	6	1	3	calibration-chain, hand-eye-poses, time-offset-miss	Same rendered figures and questions
+/classical/calibration/	1280	3	4	4	6	1	3	calibration-chain, hand-eye-poses, time-offset-miss	Same rendered figures and questions
+/classical/control/	390	2	15	15	21	1	3	pendulum-controller, impedance-contact-lab	Same rendered figures and questions
+/classical/control/	1280	2	15	15	21	1	3	pendulum-controller, impedance-contact-lab	Same rendered figures and questions
+/classical/grasp-planning/	390	2	7	7	11	0	0	grasp-wrench-lab, explainer-grip	Same rendered figures and questions
+/classical/grasp-planning/	1280	2	7	7	11	0	0	grasp-wrench-lab, explainer-grip	Same rendered figures and questions
+/classical/kinematics/	390	2	7	7	10	0	0	planar-fk-arm, explainer-reaching	Same rendered figures and questions
+/classical/kinematics/	1280	2	7	7	10	0	0	planar-fk-arm, explainer-reaching	Same rendered figures and questions
+/classical/lighting-and-robot-vision/	390	0	0	0	0	1	3	Question only	Same rendered figures and questions
+/classical/lighting-and-robot-vision/	1280	0	0	0	0	1	3	Question only	Same rendered figures and questions
+/classical/motion-planning/	390	2	4	4	5	0	0	rrt-explorer, explainer-path	Same rendered figures and questions
+/classical/motion-planning/	1280	2	4	4	5	0	0	rrt-explorer, explainer-path	Same rendered figures and questions
+/classical/perception/	390	1	8	8	12	0	0	perception-error-budget	Same rendered figures and questions
+/classical/perception/	1280	1	8	8	12	0	0	perception-error-budget	Same rendered figures and questions
+/classical/ros2-for-ml-engineers/	390	3	6	6	6	1	3	ros2-interfaces, qos-queue-age, ros2-policy-layout	Same rendered figures and questions
+/classical/ros2-for-ml-engineers/	1280	3	6	6	6	1	3	ros2-interfaces, qos-queue-age, ros2-policy-layout	Same rendered figures and questions
+/classical/scene-representation/	390	3	9	9	11	0	0	scene-representation-ladder, explainer-mug, loop-closure	Same rendered figures and questions
+/classical/scene-representation/	1280	3	9	9	11	0	0	scene-representation-ladder, explainer-mug, loop-closure	Same rendered figures and questions
+/classical/state-estimation/	390	4	3	3	4	0	0	scene:kalman-predict-update, explainer-whereami, clip:kalman-episode, linearization-gap	Same rendered figures and questions
+/classical/state-estimation/	1280	4	3	3	4	0	0	scene:kalman-predict-update, explainer-whereami, clip:kalman-episode, linearization-gap	Same rendered figures and questions
+/companies/unitree/	390	1	0	0	0	0	0	model-unitree-g1	Same rendered figures and questions
+/companies/unitree/	1280	1	0	0	0	0	0	model-unitree-g1	Same rendered figures and questions
+/credits/	390	2	0	0	0	0	0	covariate-shift, temporal-ensembling	Same rendered figures and questions
+/credits/	1280	2	0	0	0	0	0	covariate-shift, temporal-ensembling	Same rendered figures and questions
+/data-hardware/data-bottleneck/	390	1	10	10	11	1	3	data-scale-chart	Same rendered figures and questions
+/data-hardware/data-bottleneck/	1280	1	10	10	11	1	3	data-scale-chart	Same rendered figures and questions
+/data-hardware/data-market/	390	1	0	0	0	0	0	data-price-ladder	Same rendered figures and questions
+/data-hardware/data-market/	1280	1	0	0	0	0	0	data-price-ladder	Same rendered figures and questions
+/data-hardware/datasets/	390	1	0	0	0	0	0	dataset-runs-hours	Same rendered figures and questions
+/data-hardware/datasets/	1280	1	0	0	0	0	0	dataset-runs-hours	Same rendered figures and questions
+/data-hardware/evaluation-crisis/	390	2	12	12	14	2	6	reliability-compounding, trial-tally	Same rendered figures and questions
+/data-hardware/evaluation-crisis/	1280	2	12	12	14	2	6	reliability-compounding, trial-tally	Same rendered figures and questions
+/data-hardware/hardware-taxonomy/	390	3	4	4	4	0	0	explainer-arm, gear-ratio-bench, hardware-price-ladder	Same rendered figures and questions
+/data-hardware/hardware-taxonomy/	1280	3	4	4	4	0	0	explainer-arm, gear-ratio-bench, hardware-price-ladder	Same rendered figures and questions
+/data-hardware/industrial-deployment/	390	2	11	11	18	0	0	deployment-economics, scene:jam-overhead	Same rendered figures and questions
+/data-hardware/industrial-deployment/	1280	2	11	11	18	0	0	deployment-economics, scene:jam-overhead	Same rendered figures and questions
+/data-hardware/robot-learning-stack/	390	1	4	4	4	1	3	scene-split	Same rendered figures and questions
+/data-hardware/robot-learning-stack/	1280	1	4	4	4	1	3	scene-split	Same rendered figures and questions
+/data-hardware/scoring-task-progress/	390	0	0	0	0	1	3	Question only	Same rendered figures and questions
+/data-hardware/scoring-task-progress/	1280	0	0	0	0	1	3	Question only	Same rendered figures and questions
+/data-hardware/teleop-rigs/	390	3	3	3	5	1	3	explainer-puppeteer, kinematic-twin, umi-collection-rates	Same rendered figures and questions
+/data-hardware/teleop-rigs/	1280	3	3	3	5	1	3	explainer-puppeteer, kinematic-twin, umi-collection-rates	Same rendered figures and questions
+/frontier/bear-case/	390	3	17	17	17	0	0	milestones-watchlist, funding-humanoid-counts, bear-case-lock	Same rendered figures and questions
+/frontier/bear-case/	1280	3	17	17	17	0	0	milestones-watchlist, funding-humanoid-counts, bear-case-lock	Same rendered figures and questions
+/frontier/competing-theses/	390	2	10	10	11	0	0	thesis-explorer, helix-clockwork	Same rendered figures and questions
+/frontier/competing-theses/	1280	2	10	10	11	0	0	thesis-explorer, helix-clockwork	Same rendered figures and questions
+/frontier/dexterity/	390	3	11	11	11	0	0	hand-comparison, scene:tactile-slip, explainer-hand	Same rendered figures and questions
+/frontier/dexterity/	1280	3	11	11	11	0	0	hand-comparison, scene:tactile-slip, explainer-hand	Same rendered figures and questions
+/frontier/generalization/	390	3	10	10	11	0	0	scene-split, egoscale-scaling, helix-zero-shot-success	Same rendered figures and questions
+/frontier/generalization/	1280	3	10	10	11	0	0	scene-split, egoscale-scaling, helix-zero-shot-success	Same rendered figures and questions
+/frontier/reliability-gap/	390	2	11	11	13	0	0	reliability-compounding, deployment-dashboard	Same rendered figures and questions
+/frontier/reliability-gap/	1280	2	11	11	13	0	0	reliability-compounding, deployment-dashboard	Same rendered figures and questions
+/frontier/safety-and-assurance/	390	3	10	10	13	0	0	collaborative-operation-modes, safety-filter-fence, safety-rules-timeline	Same rendered figures and questions
+/frontier/safety-and-assurance/	1280	3	10	10	13	0	0	collaborative-operation-modes, safety-filter-fence, safety-rules-timeline	Same rendered figures and questions
+/frontier/zero-shot-and-one-shot/	390	0	0	0	0	1	3	Question only	Same rendered figures and questions
+/frontier/zero-shot-and-one-shot/	1280	0	0	0	0	1	3	Question only	Same rendered figures and questions
+/manipulation/action-chunking/	390	3	9	9	11	0	0	chunk-size-curve, temporal-ensembling, latency-comparison	Same rendered figures and questions
+/manipulation/action-chunking/	1280	3	9	9	11	0	0	chunk-size-curve, temporal-ensembling, latency-comparison	Same rendered figures and questions
+/manipulation/action-spaces/	390	1	5	5	6	1	3	impedance-press	Same rendered figures and questions
+/manipulation/action-spaces/	1280	1	5	5	6	1	3	impedance-press	Same rendered figures and questions
+/manipulation/bc-foundations/	390	2	8	8	10	2	6	compounding-error, covariate-shift	Same rendered figures and questions
+/manipulation/bc-foundations/	1280	2	8	8	10	2	6	compounding-error, covariate-shift	Same rendered figures and questions
+/manipulation/comparison-matrix/	390	2	23	23	25	0	0	comparison-matrix, chunk-buffer	Same rendered figures and questions
+/manipulation/comparison-matrix/	1280	2	23	23	25	0	0	comparison-matrix, chunk-buffer	Same rendered figures and questions
+/manipulation/cross-embodiment/	390	2	7	7	7	0	0	cross-embodiment-strategies, hand-motion-share	Same rendered figures and questions
+/manipulation/cross-embodiment/	1280	2	7	7	7	0	0	cross-embodiment-strategies, hand-motion-share	Same rendered figures and questions
+/manipulation/diffusion-policy/	390	2	7	7	9	0	0	scene:diffusion-denoising, receding-horizon	Operated simulated Push-T, the physical UR5 and full execution. Checked slider bounds, replay and reduced motion.
+/manipulation/diffusion-policy/	1280	2	7	7	9	0	0	scene:diffusion-denoising, receding-horizon	Operated simulated Push-T, the physical UR5 and full execution. Checked slider bounds, replay and reduced motion.
+/manipulation/foundation-models/	390	0	0	0	0	1	3	Question only	Same rendered figures and questions
+/manipulation/foundation-models/	1280	0	0	0	0	1	3	Question only	Same rendered figures and questions
+/manipulation/generalist-policies/	390	1	25	25	25	0	0	generalist-release-timeline	Same rendered figures and questions
+/manipulation/generalist-policies/	1280	1	25	25	25	0	0	generalist-release-timeline	Same rendered figures and questions
+/manipulation/hierarchical/	390	2	9	9	11	0	0	hierarchy-timescales, keypoint-string	Same rendered figures and questions
+/manipulation/hierarchical/	1280	2	9	9	11	0	0	hierarchy-timescales, keypoint-string	Same rendered figures and questions
+/manipulation/instruction-following/	390	0	0	0	0	1	3	Question only	Same rendered figures and questions
+/manipulation/instruction-following/	1280	0	0	0	0	1	3	Question only	Same rendered figures and questions
+/manipulation/knowledge-insulation/	390	1	5	5	6	0	0	mot-insulation	Same rendered figures and questions
+/manipulation/knowledge-insulation/	1280	1	5	5	6	0	0	mot-insulation	Same rendered figures and questions
+/manipulation/pi-line/	390	2	15	15	16	0	0	flow-matching-trajectory, pi-generation-timeline	Same rendered figures and questions
+/manipulation/pi-line/	1280	2	15	15	16	0	0	flow-matching-trajectory, pi-generation-timeline	Same rendered figures and questions
+/manipulation/realtime-execution/	390	2	9	9	11	0	0	control-loop-budget, execution-modes	Same rendered figures and questions
+/manipulation/realtime-execution/	1280	2	9	9	11	0	0	control-loop-budget, execution-modes	Same rendered figures and questions
+/manipulation/rl-finetuning/	390	3	9	9	10	0	0	advantage-scrubber, expo-ft-results, noise-or-edit	Final page export
+/manipulation/rl-finetuning/	1280	3	9	9	10	0	0	advantage-scrubber, expo-ft-results, noise-or-edit	Final page export
+/manipulation/robot-learning-roadmap/	390	1	4	4	5	1	3	delta-frame	Same rendered figures and questions
+/manipulation/robot-learning-roadmap/	1280	1	4	4	5	1	3	delta-frame	Same rendered figures and questions
+/manipulation/testing-a-student-policy/	390	0	0	0	0	1	3	Question only	Final page export
+/manipulation/testing-a-student-policy/	1280	0	0	0	0	1	3	Question only	Final page export
+/manipulation/vla-models/	390	1	10	10	11	0	0	action-tokenization	Same rendered figures and questions
+/manipulation/vla-models/	1280	1	10	10	11	0	0	action-tokenization	Same rendered figures and questions
+/market-map/public/	390	1	0	0	0	0	0	public-market-map	Same rendered figures and questions
+/market-map/public/	1280	1	0	0	0	0	0	public-market-map	Same rendered figures and questions
+/market-map/rounds/	390	1	6	6	6	0	0	recent-rounds	Final page export
+/market-map/rounds/	1280	1	6	6	6	0	0	recent-rounds	Final page export
+/now/	390	1	0	0	0	0	0	now-trajectories	Same rendered figures and questions
+/now/	1280	1	0	0	0	0	0	now-trajectories	Same rendered figures and questions
+/rl-sim2real/choosing-robot-training-data/	390	0	0	0	0	1	3	Question only	Same rendered figures and questions
+/rl-sim2real/choosing-robot-training-data/	1280	0	0	0	0	1	3	Question only	Same rendered figures and questions
+/rl-sim2real/humanoid-wbc/	390	4	8	8	9	0	0	wbc-decomposition, explainer-humanoid, humanoid-pick-height, retargeting-gap	Same rendered figures and questions
+/rl-sim2real/humanoid-wbc/	1280	4	8	8	9	0	0	wbc-decomposition, explainer-humanoid, humanoid-pick-height, retargeting-gap	Same rendered figures and questions
+/rl-sim2real/legged-locomotion/	390	4	6	6	6	0	0	scene:gait-support, actuator-gap, terrain-curriculum, explainer-upright	Same rendered figures and questions
+/rl-sim2real/legged-locomotion/	1280	4	6	6	6	0	0	scene:gait-support, actuator-gap, terrain-curriculum, explainer-upright	Same rendered figures and questions
+/rl-sim2real/offline-rl/	390	3	5	5	6	1	3	offline-value-overreach, trajectory-stitching, real-robot-rl-gains	Same rendered figures and questions
+/rl-sim2real/offline-rl/	1280	3	5	5	6	1	3	offline-value-overreach, trajectory-stitching, real-robot-rl-gains	Same rendered figures and questions
+/rl-sim2real/parallel-sim-rl/	390	4	8	8	8	0	0	scene:batch-scale, explainer-worlds, robots-per-gpu, newton-solvers	Same rendered figures and questions
+/rl-sim2real/parallel-sim-rl/	1280	4	8	8	8	0	0	scene:batch-scale, explainer-worlds, robots-per-gpu, newton-solvers	Same rendered figures and questions
+/rl-sim2real/reward-design-mpc/	390	3	26	26	38	0	0	reward-shaping, eureka-loop, mpc-vs-rl	Same rendered figures and questions
+/rl-sim2real/reward-design-mpc/	1280	3	26	26	38	0	0	reward-shaping, eureka-loop, mpc-vs-rl	Same rendered figures and questions
+/rl-sim2real/rl-for-robotics/	390	3	11	11	13	0	0	sample-efficiency-ledger, replay-reuse, hindsight-relabel	Same rendered figures and questions
+/rl-sim2real/rl-for-robotics/	1280	3	11	11	13	0	0	sample-efficiency-ledger, replay-reuse, hindsight-relabel	Same rendered figures and questions
+/rl-sim2real/sim2real-transfer/	390	3	10	10	13	0	0	friction-transfer, teacher-student, scanned-twin-check	Final page export
+/rl-sim2real/sim2real-transfer/	1280	3	10	10	13	0	0	friction-transfer, teacher-student, scanned-twin-check	Final page export
+/rl-sim2real/testing-a-digital-twin/	390	0	0	0	0	1	3	Question only	Same rendered figures and questions
+/rl-sim2real/testing-a-digital-twin/	1280	0	0	0	0	1	3	Question only	Same rendered figures and questions
+/rl-sim2real/why-rl-locomotion/	390	3	9	9	10	0	0	contact-geometry, demo-or-sim, cube-trials	Same rendered figures and questions
+/rl-sim2real/why-rl-locomotion/	1280	3	9	9	10	0	0	contact-geometry, demo-or-sim, cube-trials	Same rendered figures and questions
+/robots-in-3d/	390	2	0	0	0	0	0	model-so-101, model-unitree-g1	Same rendered figures and questions
+/robots-in-3d/	1280	2	0	0	0	0	0	model-so-101, model-unitree-g1	Same rendered figures and questions
+/world-models/evaluation/	390	2	10	10	10	1	3	world-model-evaluation-ladder, action-conditioning	Same rendered figures and questions
+/world-models/evaluation/	1280	2	10	10	10	1	3	world-model-evaluation-ladder, action-conditioning	Same rendered figures and questions
+/world-models/generative-sim/	390	1	8	8	9	0	0	appearance-physics-push	Same rendered figures and questions
+/world-models/generative-sim/	1280	1	8	8	9	0	0	appearance-physics-push	Same rendered figures and questions
+/world-models/generative-video/	390	1	10	10	10	0	0	action-conditioning	Same rendered figures and questions
+/world-models/generative-video/	1280	1	10	10	10	0	0	action-conditioning	Same rendered figures and questions
+/world-models/jepa/	390	1	5	5	6	0	0	jepa-planning	Same rendered figures and questions
+/world-models/jepa/	1280	1	5	5	6	0	0	jepa-planning	Same rendered figures and questions
+/world-models/latent-dynamics/	390	1	6	6	8	0	0	latent-imagination	Same rendered figures and questions
+/world-models/latent-dynamics/	1280	1	6	6	8	0	0	latent-imagination	Same rendered figures and questions
+/world-models/model-based-robot-learning/	390	2	5	5	5	1	3	model-based-loop, excavator-practice	Same rendered figures and questions
+/world-models/model-based-robot-learning/	1280	2	5	5	5	1	3	model-based-loop, excavator-practice	Same rendered figures and questions
+/world-models/taxonomy/	390	1	10	10	10	1	3	wm-disambiguator	Same rendered figures and questions
+/world-models/taxonomy/	1280	1	10	10	10	1	3	wm-disambiguator	Same rendered figures and questions
+/world-models/world-models-vs-simulators/	390	2	3	3	3	1	3	world-model-output-times, planner-exploit	Same rendered figures and questions
+/world-models/world-models-vs-simulators/	1280	2	3	3	3	1	3	world-model-output-times, planner-exploit	Same rendered figures and questions

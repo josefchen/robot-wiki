@@ -87,7 +87,7 @@ import {
  *
  * The main view speaks in words: the gap the robot must keep, laid on the
  * floor ruler as its four parts and named under the drawing, or how hard a
- * bump pushes against the safe limit. The formula, the exact readouts in
+ * the modeled impact compares with the study reference. The formula, the exact readouts in
  * metres and newtons, the per-mode explanation and the teaching choices are
  * in "How this was made". Nothing moves until the reader runs the cell, and
  * under reduced motion a run jumps to its end.
@@ -97,7 +97,7 @@ const MODE_PRESETS: ReadonlyArray<{ id: ModeId; label: string }> = [
   { id: 'monitored-stop', label: 'Stops when you step in' },
   { id: 'hand-guiding', label: 'You guide it by hand' },
   { id: 'speed-separation', label: 'Keeps its distance' },
-  { id: 'power-force', label: 'Gentle enough to bump' },
+  { id: 'power-force', label: 'Estimates impact force' },
 ];
 
 /** "1.4 meters" style: the main view's rounded distance in words. */
@@ -159,8 +159,8 @@ function GapBar({ terms, shown }: { terms: ReturnType<typeof separationTerms>; s
   );
 }
 
-/** How hard a bump would push, against the safe limit. */
-function ForceBar({ force, shown }: { force: number; shown: boolean }) {
+/** The study behind the long mark on the force gauge. */
+function ForceBar({ shown }: { shown: boolean }) {
   return (
     <div
       data-testid="force-bar"
@@ -168,8 +168,7 @@ function ForceBar({ force, shown }: { force: number; shown: boolean }) {
       className={shown ? READOUT_BAND_CELL : `${READOUT_BAND_CELL} invisible`}
     >
       <p className="m-0 text-text-dim">
-        Bump: <span className="text-text">about {Math.round(force)} newtons</span>. Safe limit
-        (the gauge&apos;s long mark): <span className="text-text">{CONTACT_LIMIT_N} newtons</span>.
+        The dial marks the result of one experiment. <span data-testid="force-limit-label">{CONTACT_LIMIT_LABEL}</span>
       </p>
     </div>
   );
@@ -284,8 +283,8 @@ function stageReadout(mode: ModeId, phase: Phase, pose: CellPose, robotSpeed: nu
     return 'it moves only while you guide it';
   }
   if (phase === 'setup') return 'it backs off to its fixture';
-  if (phase === 'approach') return `it moves toward you at ${speedWords(robotSpeed)}`;
-  return `a bump pushes ${Math.round(force)} newtons, the limit is ${CONTACT_LIMIT_N}: ${force <= CONTACT_LIMIT_N ? 'gentle enough' : 'too hard'}`;
+  if (phase === 'approach') return `the tool approaches the pad at ${speedWords(robotSpeed)}`;
+  return `modeled peak ${Math.round(force)} newtons`;
 }
 
 const HINTS: Record<ModeId, string> = {
@@ -319,7 +318,8 @@ export function CollaborativeOperationModes({ className }: { className?: string 
   const separation = protectiveSeparationM(robotSpeed, humanSpeed);
   const force = peakContactForceN(robotSpeed);
   const outcome = verdict(robotSpeed, humanSpeed);
-  const gentleSpeed = forceLimitedSpeedMs();
+  const referenceSpeed = forceLimitedSpeedMs();
+  const walkingMode = modeId === 'speed-separation' || modeId === 'monitored-stop';
 
   // The still pose shows each mode's point; a finished run holds its last moment.
   const rest = restPose(modeId, robotSpeed, humanSpeed);
@@ -331,6 +331,17 @@ export function CollaborativeOperationModes({ className }: { className?: string 
 
   const refs = useRef<Refs>({ sled: null, rightArm: null, arm: [], speedNeedle: null, forceNeedle: null });
   const pose = useRef<CellPose>(rest);
+
+  useEffect(() => {
+    const preference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (!preference) return;
+    // A hidden or busy tab may have no animation frame on which to settle the replay.
+    const settle = (event: MediaQueryListEvent) => {
+      if (event.matches) setRunState(current => current === 'running' ? 'done' : current);
+    };
+    preference.addEventListener('change', settle);
+    return () => preference.removeEventListener('change', settle);
+  }, []);
 
   useEffect(() => {
     const r = refs.current;
@@ -354,6 +365,11 @@ export function CollaborativeOperationModes({ className }: { className?: string 
       let clock = 0;
       let shown = { phase: '' as Phase | '', lamp: '' as Lamp | '' };
       const tick = (now: number) => {
+        if (asksForStillness()) {
+          place(cell.at(cell.duration));
+          setRunState('done');
+          return;
+        }
         const dt = last ? Math.min(now - last, 64) / 1000 : 1 / 60;
         last = now;
         clock = Math.min(cell.duration, clock + dt / SLOW);
@@ -380,6 +396,10 @@ export function CollaborativeOperationModes({ className }: { className?: string 
       return;
     }
     const tick = (now: number) => {
+      if (asksForStillness()) {
+        place(target);
+        return;
+      }
       const dt = last ? Math.min(now - last, 64) / 1000 : 1 / 60;
       last = now;
       const k = 1 - Math.exp(-dt / 0.3);
@@ -423,10 +443,12 @@ export function CollaborativeOperationModes({ className }: { className?: string 
 
   const chartSummary =
     mode.readout === 'separation'
-      ? `At ${formatSpeed(robotSpeed)} robot speed and ${formatSpeed(humanSpeed)} operator approach, the protective separation distance is ${formatMetres(separation)} against a ${formatMetres(WORKCELL_SEPARATION_M)} workcell: ${formatMetres(terms.humanTravelM)} of operator travel, ${formatMetres(terms.robotReactionM)} of robot travel before braking, ${formatMetres(terms.brakingM)} of braking, and ${formatMetres(terms.marginM)} of intrusion margin and position uncertainty.`
+      ? `At ${formatSpeed(robotSpeed)} robot speed and ${formatSpeed(humanSpeed)} operator approach, the protective separation distance is ${formatMetres(separation)}. The drawn cell allows ${formatMetres(WORKCELL_SEPARATION_M)}. The gap includes ${formatMetres(terms.humanTravelM)} of operator travel, ${formatMetres(terms.robotReactionM)} before braking, ${formatMetres(terms.brakingM)} of braking and ${formatMetres(terms.marginM)} of margin and position uncertainty.`
       : mode.readout === 'force'
-        ? `At ${formatSpeed(robotSpeed)} robot speed the peak transient contact force is ${formatForce(force)} against the ${formatForce(CONTACT_LIMIT_N)} limit, so an impact with a 4 kg effective mass ${force <= CONTACT_LIMIT_N ? 'stays under' : 'exceeds'} the threshold while the ${formatMetres(separation)} separation distance the other continuous mode would need goes unused.`
-        : `Under ${mode.name.toLowerCase()} the ${formatSpeed(robotSpeed)} robot speed and ${formatSpeed(humanSpeed)} operator approach set no distance and no force budget, because the mode permits no autonomous motion beside the operator: the ${formatMetres(separation)} separation and ${formatForce(force)} impact force are what the other two modes would have to hold.`;
+        ? `The model predicts a peak of ${formatForce(force)} at ${formatSpeed(robotSpeed)}. The gauge mark is the ${formatForce(CONTACT_LIMIT_N)} study reference for a brief wedge impact on the thigh.`
+        : modeId === 'hand-guiding'
+          ? 'The arm follows the handle as the operator pushes it. When the hand stops, the arm holds its position.'
+          : 'The robot holds still while a person is inside the cell. After the person leaves, the robot can move again.';
 
   const plainReadout =
     mode.readout === 'separation'
@@ -434,9 +456,7 @@ export function CollaborativeOperationModes({ className }: { className?: string 
         ? `At this speed the robot needs a gap of about ${metresWords(separation)}; you are ${metresWords(WORKCELL_SEPARATION_M)} away, so it keeps working.`
         : `At this speed the robot needs a gap of about ${metresWords(separation)}, more than the ${metresWords(WORKCELL_SEPARATION_M)} to you, so it stops.`
       : mode.readout === 'force'
-        ? force <= CONTACT_LIMIT_N
-          ? 'A bump at this speed stays under the safe limit, so the robot may touch you.'
-          : 'A bump at this speed would push harder than the safe limit, so this mode is not allowed until the robot slows down.'
+        ? `The simulated impact reaches ${Math.round(force)} newtons, ${outcome.forceSatisfied ? 'at or below' : 'above'} the study reference.`
         : modeId === 'monitored-stop'
           ? 'The robot stands still while you are in the cell, so no gap or force limit applies.'
           : 'The robot moves only while you guide it, so no gap or force limit applies.';
@@ -552,11 +572,11 @@ export function CollaborativeOperationModes({ className }: { className?: string 
       figureId="collaborative-operation-modes"
       className={className}
       kicker="Collaborative robot safety"
-      heading="A faster robot needs a bigger gap from people"
+      heading={mode.readout === 'force' ? 'How does robot speed change the impact?' : 'How does the robot respond when someone enters?'}
       controls={
         <>
           <PresetGroup<ModeId>
-            label="How it keeps you safe"
+            label="How the workcell responds"
             presets={MODE_PRESETS}
             value={modeId}
             onChange={(id) => choose(() => setModeId(id))}
@@ -565,7 +585,7 @@ export function CollaborativeOperationModes({ className }: { className?: string 
           <ControlField className="w-full basis-full content-start sm:max-w-sm">
             <ControlLabel
               htmlFor="safety-robot-speed"
-              value={speedWords(robotSpeed, { at: DEFAULT_ROBOT_SPEED_M_S, gloss: 'a slow walk' })}
+              value={modeId === 'hand-guiding' ? 'set by the guiding hand' : speedWords(robotSpeed, { at: DEFAULT_ROBOT_SPEED_M_S, gloss: 'a slow walk' })}
             >
               Robot speed
             </ControlLabel>
@@ -577,6 +597,7 @@ export function CollaborativeOperationModes({ className }: { className?: string 
               max={ROBOT_SPEED_RANGE.max}
               step={ROBOT_SPEED_RANGE.step}
               value={robotSpeed}
+              disabled={modeId === 'hand-guiding'}
               onChange={(e) => choose(() => setRobotSpeed(Number(e.target.value)))}
               aria-label={`Robot speed, currently ${speedWords(robotSpeed)}`}
               className={INSTRUMENT_SLIDER_CLASS}
@@ -610,7 +631,7 @@ export function CollaborativeOperationModes({ className }: { className?: string 
           <ControlField className="w-full basis-full content-start sm:max-w-sm">
             <ControlLabel
               htmlFor="safety-human-speed"
-              value={speedWords(humanSpeed, { at: DEFAULT_HUMAN_SPEED_M_S, gloss: 'a brisk walk' })}
+              value={walkingMode ? speedWords(humanSpeed, { at: DEFAULT_HUMAN_SPEED_M_S, gloss: 'a brisk walk' }) : 'used in the walking modes'}
             >
               Your walking speed
             </ControlLabel>
@@ -622,6 +643,7 @@ export function CollaborativeOperationModes({ className }: { className?: string 
               max={HUMAN_SPEED_RANGE.max}
               step={HUMAN_SPEED_RANGE.step}
               value={humanSpeed}
+              disabled={!walkingMode}
               onChange={(e) => choose(() => setHumanSpeed(Number(e.target.value)))}
               aria-label={`Your walking speed (operator approach speed), currently ${speedWords(humanSpeed)}`}
               className={INSTRUMENT_SLIDER_CLASS}
@@ -646,21 +668,7 @@ export function CollaborativeOperationModes({ className }: { className?: string 
               viewBox={VIEW_BOX}
               role="img"
               focusable="false"
-              aria-label={`A robot arm at the left and a person ${formatMetres(
-                WORKCELL_SEPARATION_M,
-              )} away, under ${mode.name.toLowerCase()}. Robot speed ${formatSpeed(
-                robotSpeed,
-              )}, operator approach ${formatSpeed(humanSpeed)}. ${
-                mode.readout === 'separation'
-                  ? `Protective separation distance ${formatMetres(separation)}, ${
-                      outcome.separationSatisfied ? 'inside' : 'overrunning'
-                    } the cell.`
-                  : mode.readout === 'force'
-                    ? `Peak transient contact force ${formatForce(force)} against a ${formatForce(
-                        CONTACT_LIMIT_N,
-                      )} limit.`
-                    : 'No separation distance or contact force applies in this mode.'
-              }`}
+              aria-label={`A robot arm and test mannequin in ${mode.name.toLowerCase()} mode.${mode.readout === 'force' ? ' The gauge compares a modeled impact with the study reference.' : ''}`}
               aria-describedby={descriptionId}
             >
               {PARTS.map((part, index) =>
@@ -670,11 +678,11 @@ export function CollaborativeOperationModes({ className }: { className?: string 
           </Stage>
           <div className="grid">
             <GapBar terms={terms} shown={mode.readout === 'separation'} />
-            <ForceBar force={force} shown={mode.readout === 'force'} />
+            <ForceBar shown={mode.readout === 'force'} />
           </div>
         </AnatomyStage>
       }
-      caption="The cabinet dial shows robot speed; the dial beside the person shows contact force."
+      caption="The cabinet dial shows robot speed. The dial beside the mannequin shows the modeled impact force."
       method={
         <>
           <p data-testid="mode-constraint">
@@ -694,11 +702,11 @@ export function CollaborativeOperationModes({ className }: { className?: string 
             {mode.readout === 'force' && (
               <>
                 <Reading label="Peak transient contact force" testId="force-readout" value={formatForce(force)} />
-                <Reading label="Limit" testId="force-limit-readout" value={formatForce(CONTACT_LIMIT_N)} />
+                <Reading label="Study reference" testId="force-limit-readout" value={formatForce(CONTACT_LIMIT_N)} />
                 <Reading
-                  label="Fastest speed that stays under the limit"
+                  label="Model speed at the study reference"
                   testId="force-limited-speed"
-                  value={formatSpeed(gentleSpeed)}
+                  value={formatSpeed(referenceSpeed)}
                 />
               </>
             )}
@@ -706,11 +714,6 @@ export function CollaborativeOperationModes({ className }: { className?: string 
               <Reading label="Constraint" testId="stated-readout" value="no distance or force budget in this mode" />
             )}
           </ul>
-          {mode.readout === 'force' && (
-            <p data-testid="force-limit-label" className="text-text-dim">
-              {CONTACT_LIMIT_LABEL}
-            </p>
-          )}
           <p>
             The buttons are, in order, monitored stop, hand guiding, speed and separation monitoring, and
             power and force limiting. Runs play {SLOW} times slower than real time.
@@ -724,16 +727,24 @@ export function CollaborativeOperationModes({ className }: { className?: string 
             description={chartSummary}
             states={[
               { label: 'mode', value: mode.name },
-              { label: 'robot speed', value: formatSpeed(robotSpeed) },
-              { label: 'operator approach', value: formatSpeed(humanSpeed) },
-              { label: 'protective separation', value: formatMetres(separation) },
-              { label: 'peak contact force', value: formatForce(force) },
-              { label: 'workcell separation', value: formatMetres(WORKCELL_SEPARATION_M) },
+              ...(modeId === 'hand-guiding' ? [
+                { label: 'motion input', value: 'the operator pushes the handle' },
+                { label: 'when the hand stops', value: 'the arm holds position' },
+              ] : [{ label: 'robot speed setting', value: formatSpeed(robotSpeed) }]),
+              ...(walkingMode ? [{ label: 'operator approach', value: formatSpeed(humanSpeed) }] : []),
+              ...(mode.readout === 'separation' ? [
+                { label: 'protective separation', value: formatMetres(separation) },
+                { label: 'workcell separation', value: formatMetres(WORKCELL_SEPARATION_M) },
+              ] : []),
+              ...(mode.readout === 'force' ? [
+                { label: 'modeled peak contact force', value: formatForce(force) },
+                { label: 'study reference', value: formatForce(CONTACT_LIMIT_N) },
+              ] : []),
             ]}
           />
         </>
       }
-      source="Separation formula as restated by Marvel and Norcross; margins, speeds and the contact model are illustrative teaching choices."
+      source="Marvel and Norcross describe the separation formula. Han and colleagues measured pain onset. The workcell, speeds and contact spring are illustrative."
     />
   );
 }

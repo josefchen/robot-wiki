@@ -27,6 +27,7 @@ export const SECTOR_ORDER = [
   'foundation-models',
   'humanoids',
   'factories-warehouses',
+  'service-robots',
   'simulation-data',
   'parts-chips',
   'drones-defense',
@@ -40,6 +41,7 @@ export const SECTOR_LABELS: Record<RoundSector, string> = {
   'foundation-models': 'Robot foundation models',
   humanoids: 'Humanoids',
   'factories-warehouses': 'Factories and warehouses',
+  'service-robots': 'Service robots and fleet software',
   'simulation-data': 'Simulation and training data',
   'parts-chips': 'Parts, hands and chips',
   'drones-defense': 'Drones and defense',
@@ -54,6 +56,7 @@ export const SECTOR_SEGMENT: Record<RoundSector, MarketMapSegment> = {
   'foundation-models': 'foundation-models',
   humanoids: 'humanoids',
   'factories-warehouses': 'industrial-logistics',
+  'service-robots': 'vertical-applications',
   'simulation-data': 'simulation-tooling',
   'parts-chips': 'components-hardware',
   'drones-defense': 'vertical-applications',
@@ -66,7 +69,7 @@ export const SECTOR_SEGMENT: Record<RoundSector, MarketMapSegment> = {
 /** ISO country codes counted as Europe in the UK and Europe table. */
 export const EUROPE_COUNTRIES: ReadonlySet<string> = new Set([
   'GB', 'DE', 'FR', 'CH', 'PT', 'ES', 'BE', 'NO', 'FI', 'IS', 'EE', 'LT', 'NL', 'SE', 'DK',
-  'IT', 'IE', 'AT', 'PL', 'CZ', 'LV', 'LU', 'UA',
+  'IT', 'IE', 'AT', 'PL', 'CZ', 'LV', 'LU', 'SI', 'UA',
 ]);
 
 /** Spellings of one investor that must count as one. Keys are variants; values are the name used. */
@@ -158,7 +161,7 @@ export function toUsd(amount: number, currency: Currency): number {
 
 /** The record's amount in USD, or null when it is not disclosed. */
 export function amountUsd(event: Pick<FundingEvent, 'amount' | 'currency'>): number | null {
-  return typeof event.amount === 'number' ? toUsd(event.amount, event.currency) : null;
+  return typeof event.amount === 'number' && event.currency !== null ? toUsd(event.amount, event.currency) : null;
 }
 
 function keep(event: FundingEvent, { strict = false }: TotalsOptions): boolean {
@@ -184,6 +187,12 @@ export function closedRoundsInWindow(options: TotalsOptions = {}): FundingEvent[
 /** Month-only rows that may predate the window start; kept, flagged and never totaled. */
 export function monthUnconfirmedRounds(): FundingEvent[] {
   return ROUNDS.filter((r) => windowMembership(r) === 'unconfirmed');
+}
+
+/** Retain earlier source rows and their original public anchors as the window moves. */
+export function earlierRounds(): FundingEvent[] {
+  const start = windowStart();
+  return [...ROUNDS, ...UK_EUROPE_2026_EARLIER].filter((round) => dateSpan(round).last < start).sort(newestFirst);
 }
 
 function sumUsd(events: readonly FundingEvent[]): number {
@@ -315,20 +324,16 @@ export function ukAndEuropeRounds(): FundingEvent[] {
     .sort(newestFirst);
 }
 
-function scaled(value: number, unit: number, suffix: string): string {
-  const n = value / unit;
-  const text = Number.isInteger(n) || n >= 10 ? String(Math.round(n)) : n.toFixed(1).replace(/\.0$/, '');
-  return `${text}${suffix}`;
+/** The page's money format for totals: one decimal in billions, whole millions below. */
+export function formatTotalUsd(value: number): string {
+  if (value >= 1_000_000_000) return `$${(value / 1_000_000_000).toFixed(1)}B`;
+  return formatUsd(value);
 }
 
-/**
- * An amount in its own currency: "$1.5B" for dollars (formatUsd), "EUR 27M",
- * "CNY 1B", and thousands under one million ("GBP 585K").
- */
+const announcedAmount = new Intl.NumberFormat('en-US', { notation: 'compact', maximumSignificantDigits: 15 });
+
+/** Preserve the source figure in its own currency. The separate USD conversion is rounded. */
 export function formatMoney(amount: number, currency: Currency): string {
-  if (currency === 'USD') return formatUsd(amount);
-  if (amount >= 1_000_000_000) return `${currency} ${scaled(amount, 1_000_000_000, 'B')}`;
-  if (amount >= 1_000_000) return `${currency} ${scaled(amount, 1_000_000, 'M')}`;
-  if (amount >= 1_000) return `${currency} ${Math.round(amount / 1_000)}K`;
-  return `${currency} ${amount}`;
+  const prefix = currency === 'USD' ? '$' : `${currency} `;
+  return `${prefix}${announcedAmount.format(amount)}`;
 }
