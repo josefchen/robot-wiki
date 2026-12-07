@@ -48,7 +48,10 @@ for (const scripting of [true, false]) {
       await page.goto('/data-hardware/research-arms-compared/#ref-koch-v1-1-repo-2026');
       await page.getByRole('link', { name: 'First citation in the text' }).press('Enter');
       const table = page.getByRole('table').filter({ has: page.locator('#cite-koch-v1-1-repo-2026') });
-      await expect(table.getByRole('columnheader')).toHaveText(['Arm', 'DoF']);
+      const field = table.getByRole('columnheader', { name: 'Degrees of freedom' });
+      await expect(table.getByRole('columnheader')).toHaveText(['Arm', 'Degrees of freedom']);
+      await expect(field).toBeInViewport();
+      await expect(page.getByRole('link', { name: 'Choose another column' })).toBeInViewport();
       await expect(table.getByRole('row', { name: /Koch/ })).toContainText('6 motors, gripper included');
       await expect(page.locator('#cite-koch-v1-1-repo-2026')).toBeFocused();
       await page.getByRole('link', { name: 'Choose another column' }).press('Enter');

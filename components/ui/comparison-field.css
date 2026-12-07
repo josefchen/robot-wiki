@@ -111,12 +111,31 @@
       }
 
       [data-passage-columns]:has(td:not(:first-child) .cite-mark a:target) {
+        --return-height: 2.75rem;
+
         & > .comparison-field {
           display: none;
         }
         & > .comparison-resume {
-          display: inline-block;
-          padding-block: 0.625rem;
+          position: sticky;
+          top: var(--topbar-height);
+          z-index: 2;
+          display: flex;
+          align-items: center;
+          height: var(--return-height);
+          background: var(--paper);
+        }
+        & > [role='region'] {
+          overflow: visible;
+        }
+        & thead {
+          position: sticky;
+          top: calc(var(--topbar-height) + var(--return-height));
+          z-index: 1;
+          background: var(--paper);
+        }
+        & .cite-mark a:target {
+          scroll-margin-block-start: calc(var(--return-height) + 3rem);
         }
       }
     }

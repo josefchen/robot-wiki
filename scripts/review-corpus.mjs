@@ -20,6 +20,7 @@ import { sourceKey } from '../lib/citation-source-key.ts';
 import { inlineCitationIds } from '../lib/references.ts';
 import { checkTrialCounts } from './review-trial-counts.mjs';
 import { reviewPlotLabels } from './review-plot-labels.mjs';
+import { reviewCitationPassages } from './review-citation-passages.mjs';
 import { rankTableOverlap } from './review-table-overlap.mjs';
 import { checkSourceUpdates, collectProjects, reviewDatedReadings } from './review-source-updates.mjs';
 
@@ -574,6 +575,7 @@ const report = {
   questionCopy, newsRowReview, renderedFigures, renderedTables, tableEvidenceReview, sourceLists, briefCitationPassages, longSentences: dense.sort((a, b) => b.words - a.words),
   repeatedSentences: repeats, repeatedCitationGroups, sharedPassages: overlaps, sharedEvidence, reviewQueue,
   plotLabels: values.live ? await reviewPlotLabels() : null,
+  citationPassages: values.live ? await reviewCitationPassages() : null,
   liveChecks: values.live ? await checkTrialCounts() : [],
   citationBylines: values.live ? await reviewCitationBylines() : null,
   sourceUpdates: values.live ? await checkSourceUpdates([...articles, newsSources], projects, previousUpdates(), now.toISOString(), sampledIds) : null,
@@ -621,6 +623,11 @@ if (values['out-dir']) {
       console.log('Reading layout:', view.width, 'px,', view.labels, 'visible SVG labels,', view.bandTexts, 'figure explanation text runs,', view.statFields, 'statistic labels and notes,', view.scrollingTables, 'scrolling tables of', view.tableRegions, 'table regions,', view.findings.length, 'to inspect');
     }
   } else if (report.plotLabels) console.log('Plot labels unverified:', report.plotLabels.detail);
+  if (report.citationPassages?.status === 'checked') {
+    for (const view of report.citationPassages.viewports) {
+      console.log('Cited passages:', view.width + 'px,', view.passages, 'round trips,', view.findings.length, 'findings');
+    }
+  } else if (report.citationPassages) console.log('Cited passages unverified:', report.citationPassages.detail);
   for (const result of report.liveChecks) console.log(basename(result.article), result.unit ?? result.detail, result.status);
   if (report.citationBylines?.status === 'checked') {
     const { checked, divergences, unverified } = report.citationBylines;
@@ -666,3 +673,4 @@ if (papers && (papers.status !== 'checked' || papers.abstractReview?.status !== 
 if (report.sourceUpdates?.sampledPapers.some(e => e.status === 'withdrawn')) process.exitCode = 1;
 
 if (report.plotLabels && (report.plotLabels.status !== 'checked' || report.plotLabels.viewports.some(view => view.findings.length))) process.exitCode = 1;
+if (report.citationPassages && (report.citationPassages.status !== 'checked' || report.citationPassages.viewports.some(view => view.findings.length))) process.exitCode = 1;
