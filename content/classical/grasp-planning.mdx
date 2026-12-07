@@ -5,7 +5,7 @@ domain: classical
 slug: grasp-planning
 order: 5
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-07"
 citations:
   - murray-li-sastry-1994
   - modern-robotics-2017
@@ -65,7 +65,9 @@ import { GraspWrenchLab } from '@/components/interactive/grasp-wrench-lab';
 
 import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
-Grasp planning asks where the fingers should touch an object and how hard they should press <Cite id="bicchi-kumar-2000" />. With suitable placement and enough friction, two hard point contacts can give force closure in the plane and three in space. The contacts can then resist a push or twist in any direction the object can move.
+Grasp planning asks where the fingers should touch an object and how hard they should press <Cite id="bicchi-kumar-2000" />. With suitable placement and enough friction, two hard point contacts can give force closure in the plane and three in space <Cite id="modern-robotics-2017" />. The contacts can then resist a push or twist in any direction the object can move.
+
+In [Lynch and Park’s force-closure lecture](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/#video-transcript), select “Transcript”. The paragraph beginning “If there is nonzero friction” gives both counts.
 
 Lynch and Park illustrate the [planar grasp on p. 490 (PDF)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=508) and the [three-contact spatial grasp on p. 491 (PDF)](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=509). Two point contacts in space leave the object free to twist about the line joining them.
 
