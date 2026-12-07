@@ -76,7 +76,8 @@ export default function PrivacyPage() {
           World Models article counts openings of WorldSimProbe’s action
           calibration test. In Diffusion Policy, we count openings of the
           authors’ Push-T experiment tables. In Knowledge Insulation, we
-          count openings of the paper’s drawer test. Each count uses a
+          count openings of the paper’s drawer test. Grasp Planning counts
+          openings of Lynch and Park’s spatial force-closure figure. Each count uses a
           fixed event name and carries no additional details about the click.
         </p>
       </section>

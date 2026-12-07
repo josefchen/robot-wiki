@@ -44,6 +44,8 @@ export function AnonymousAnalytics() {
         track('Push-T experiment tables opened');
       } else if (article === '/manipulation/knowledge-insulation' && href === 'https://arxiv.org/html/2505.23705v1#S6.F4.sf2') {
         track('Knowledge insulation drawer test opened');
+      } else if (article === '/classical/grasp-planning' && href === 'https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=509') {
+        track('Spatial force closure figure opened');
       }
     }
     document.addEventListener('click', onClick);
