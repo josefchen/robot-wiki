@@ -32,6 +32,8 @@ describe('article question directory', () => {
       expect.stringMatching(/world model.*best on a real robot/),
       expect.stringMatching(/same cup with its elbow up or down/),
       expect.stringMatching(/share of a robot dataset sale/),
+      expect.stringMatching(/robot-use agent do/),
+      expect.stringMatching(/GPT-6\.3 Astra.*96 points.*2 of 120/),
     ]);
     const machineSection = buildLlmsTxt(input).split(`## ${ARTICLE_QUESTIONS_HEADING}\n\n`)[1].split('\n\n')[0];
     expect(machineSection.split('\n')).toEqual(links.map(({ label, href }, i) => {

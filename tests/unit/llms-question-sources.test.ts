@@ -29,6 +29,8 @@ describe('question sources in llms-full.txt', () => {
       ['gello-assembly-guide', 'gello-2023'], ['trossen-widowx-ai-2026', 'trossen-wxai-docs-2026'],
       ['knowledge-insulation-paper-2025'], ['worldsimprobe-2026'], ['veo-world-simulator-2025', 'worldgym-2025'],
       ['modern-robotics-2017'], ['roboticscenter-seller-terms', 'ay-robots-dataset-marketplace'],
+      ['robot-harness-study-2026', 'orchestrating-policies-2026'],
+      ['aa-robotics-2026', 'aa-robotics-astra-2026', 'six-easy-tasks-2026', 'six-easy-runs-2026'],
     ];
     const questions = questionsForArticles(input.articles);
     // A reader that only downloads the start of the digest can still follow every question.
@@ -44,6 +46,12 @@ describe('question sources in llms-full.txt', () => {
       }
       expect(full).toContain(`[All references for this article](${input.siteUrl}${href.split('#')[0]}#references-heading)`);
     }
+  });
+
+  it('keeps task points and binary outcomes beside their own sources in the article digest', () => {
+    const facts = full.split('\n## Agentic Robotics\n')[1].split('\n## ')[0].split('\n');
+    expect(facts).toContainEqual(expect.stringMatching(/AA-Robotics.*96 points out of 100.*79.*ArtificialAnlys\/status/));
+    expect(facts).toContainEqual(expect.stringMatching(/Bottle trials 10 and 17.*120 attempts.*robocurve\.org\/all-runs/));
   });
 
   it('keeps the base weights and the DROID example beside the openpi table link', () => {

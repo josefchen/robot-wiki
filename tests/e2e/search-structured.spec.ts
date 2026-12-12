@@ -44,6 +44,25 @@ async function waitForSettled(page: Page) {
 }
 
 test.describe('structured search on the static export', () => {
+  test('robot-use agents and benchmark comparisons reach different passages on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${BASE}/search/`);
+    const box = page.getByRole('searchbox', { name: 'Search the wiki' });
+    const first = page.locator('a[data-search-result]').first();
+    await box.fill('robot-use agents');
+    await expect(first).toHaveAttribute('href', '/frontier/agentic-robotics/#who-decides-how-the-arm-moves');
+    await expect(first).toContainText('movement program');
+    await box.fill('AA-Robotics vs Six Easy Tasks');
+    const anchor = '#how-can-96-points-and-two-passes-both-be-right';
+    await expect(first).toHaveAttribute('href', '/frontier/agentic-robotics/' + anchor);
+    await expect(first).toContainText('2 passes in 120 attempts');
+    await first.press('Enter');
+    await expect(page.locator(anchor)).toBeInViewport();
+    const scores = page.getByRole('table').first();
+    await expect(scores).toContainText('96 out of 100 points');
+    await expect(scores).toContainText('2 passes in 120 attempts');
+  });
+
   test('a wiki lookup leads to the subject and pi0.5 weights lead to the base model source', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${BASE}/search/`);

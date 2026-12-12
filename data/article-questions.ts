@@ -166,6 +166,20 @@ const questions: readonly ArticleQuestion[] = [
     href: '/data-hardware/data-market/#selling-robot-data',
     citations: ['roboticscenter-seller-terms', 'ay-robots-dataset-marketplace'],
   },
+  {
+    label: 'What does a robot-use agent do?',
+    href: '/frontier/agentic-robotics/#who-decides-how-the-arm-moves',
+    searchPhrases: ['robot-use agent', 'robot-use agents', 'what is a robot-use agent', 'what are robot-use agents'],
+    answerExcerpt: 'A robot-use agent looks at the scene, writes a movement program or calls a skill, then checks what changed. If the bottle hides the cap, the agent can move the bottle and look again before trying to grasp the cap.',
+    citations: ['robot-harness-study-2026', 'orchestrating-policies-2026'],
+  },
+  {
+    label: 'Why did GPT-6.3 Astra score 96 points but pass only 2 of 120 robot trials?',
+    href: '/frontier/agentic-robotics/#how-can-96-points-and-two-passes-both-be-right',
+    searchPhrases: ['GPT-6.3 Astra robotics benchmark', 'AA-Robotics vs Six Easy Tasks', 'GPT-6.3 Astra Six Easy Tasks'],
+    answerExcerpt: 'AA-Robotics gave partial credit. GPT-6.3 Astra averaged 96 points out of 100. Robocurve scored each attempt as a pass or a failure. Only bottle trials 10 and 17 passed, giving 2 passes in 120 attempts.',
+    citations: ['aa-robotics-2026', 'aa-robotics-astra-2026', 'six-easy-tasks-2026', 'six-easy-runs-2026'],
+  },
 ];
 
 export const ARTICLE_QUESTIONS_HEADING = 'Questions answered in the articles';
