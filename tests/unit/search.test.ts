@@ -807,6 +807,20 @@ describe('reader questions in prose search', () => {
     expect(terms[0]).toBe(subject);
   });
 
+  it('separates robot-use agent definitions from measured results and other model versions', async () => {
+    const search = (text: string) => searchPagefind(async () => ({ results: [] }), text);
+    expect((await search('robot-use agents'))[0]).toMatchObject({
+      url: '/frontier/agentic-robotics/#who-decides-how-the-arm-moves',
+      excerpt: expect.stringContaining('movement program'),
+    });
+    expect((await search('AA-Robotics vs Six Easy Tasks'))[0]).toMatchObject({
+      url: '/frontier/agentic-robotics/#how-can-96-points-and-two-passes-both-be-right',
+      excerpt: expect.stringMatching(/96 points out of 100.*2 passes in 120 attempts/),
+    });
+    expect(await search('GPT-6.2 Astra Six Easy Tasks')).toEqual([]);
+    expect(await search('robot-use agents jobs')).toEqual([]);
+  });
+
   it('connects checkpoint searches to openpi without stripping robot or license qualifiers', async () => {
     const search = (text: string) => searchPagefind(async () => ({ results: [] }), text);
     for (const q of ['pi0.5 weights', 'π0.5 weights', 'pi05_base', 'openpi checkpoints']) {
