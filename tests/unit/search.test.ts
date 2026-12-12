@@ -771,6 +771,10 @@ describe('reader questions in prose search', () => {
 
   it.each([
     ['how to learn robotics', 'learn robotics'],
+    ['learn robotics at home', 'learn robotics'],
+    ['How can I learn robotics online?', 'learn robotics'],
+    ['learn robotics at home with Python', 'learn robotics at home with Python'],
+    ['learn robotics programming', 'learn robotics programming'],
     ['How can I learn robotics without buying equipment?', 'learn robotics without owning a robot?'],
     ['learn robotics without buying a robot', 'learn robotics without owning a robot'],
     ['learn robotics without hardware', 'learn robotics without owning a robot'],

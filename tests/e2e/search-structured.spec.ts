@@ -44,6 +44,32 @@ async function waitForSettled(page: Page) {
 }
 
 test.describe('structured search on the static export', () => {
+  test('a wiki lookup leads to the subject and pi0.5 weights lead to the base model source', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${BASE}/search/`);
+    const box = page.getByRole('searchbox', { name: 'Search the wiki' });
+    const first = page.locator('a[data-search-result]').first();
+    for (const [query, path] of [
+      ['learn robotics at home', '/how-robots-work/'],
+      ['unitree wiki', '/companies/unitree/'],
+      ['jepa wiki', '/world-models/jepa/'],
+      ['intuitive surgical wiki', '/adjacent/surgical/'],
+      ['physical intelligence wiki', '/manipulation/pi-line/'],
+    ]) {
+      await box.fill(query);
+      await expect(first).toHaveAttribute('href', path);
+    }
+    await box.fill('pi0.5 weights');
+    const anchor = '#which-checkpoints-does-openpi-list';
+    await expect(first).toHaveAttribute('href', '/manipulation/pi-line/' + anchor);
+    await expect(first).toContainText('pi05_base');
+    await expect(page.getByRole('link', { name: /Base model checkpoints in openpi/ }))
+      .toHaveAttribute('href', 'https://github.com/Physical-Intelligence/openpi#base-models');
+    await first.press('Enter');
+    await expect(page.locator(anchor)).toBeInViewport();
+    await expect(page.locator(anchor + ' + p')).toContainText('gs://openpi-assets/checkpoints/pi05_base');
+  });
+
   test('the named open projects and S1 lead to their evidence on a phone', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     const entries = [
