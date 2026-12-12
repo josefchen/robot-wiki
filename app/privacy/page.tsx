@@ -45,8 +45,8 @@ export default function PrivacyPage() {
           only, with no advertising identifiers and no profile of you across
           sites.
         </p>
-        <p className="mt-3 font-mono text-xs text-text-dim">
-          Last updated December 6, 2026
+        <p className="mt-3 text-sm text-text-dim">
+          Last updated <time dateTime="2026-12-07">December 7, 2026</time>
         </p>
       </header>
 
@@ -77,7 +77,8 @@ export default function PrivacyPage() {
           calibration test. In Diffusion Policy, we count openings of the
           authors’ Push-T experiment tables. In Knowledge Insulation, we
           count openings of the paper’s drawer test. Grasp Planning counts
-          openings of Lynch and Park’s spatial force-closure figure. Each count uses a
+          openings of Lynch and Park’s force-closure lecture and their spatial
+          grasp figure separately. Each count uses a
           fixed event name and carries no additional details about the click.
         </p>
       </section>

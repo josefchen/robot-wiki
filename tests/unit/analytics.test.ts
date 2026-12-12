@@ -19,6 +19,7 @@ describe('anonymous analytics', () => {
     ['/world-models/generative-video/', WORLDSIMPROBE_CALIBRATION_URL, 'WorldSimProbe method opened'],
     ['/manipulation/knowledge-insulation/', 'https://arxiv.org/html/2505.23705v1#S6.F4.sf2', 'Knowledge insulation drawer test opened'],
     ['/classical/grasp-planning/', 'https://hades.mech.northwestern.edu/images/7/7f/MR.pdf#page=509', 'Spatial force closure figure opened'],
+    ['/classical/grasp-planning/', 'https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/#video-transcript', 'Grasp lecture opened'],
     ['/manipulation/diffusion-policy/', 'https://arxiv.org/html/2303.04137v5#A1.T8', 'Push-T experiment tables opened'],
   ])('counts a source opening from %s without sending link or visitor details', (article, source, name) => {
     const oldUrl = location.href;
