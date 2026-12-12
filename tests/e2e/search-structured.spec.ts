@@ -513,15 +513,22 @@ test('a paper linked only from a company profile has no technical chapter matche
   await expect(page.locator('a[href*="arxiv.org/"][href*="2509.14139"]').first()).toBeAttached();
 });
 
-test('a lesson from search lands on its question and controls on a phone', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const query of ['How do robots learn new tasks?', 'Learning from a puppeteer']) {
-    await page.goto(`${BASE}/search/?q=${encodeURIComponent(query)}`);
-    const link = page.locator('main li a').first();
-    await expect(link).toHaveAttribute('href', '/how-robots-work/#puppeteer');
-    await link.click();
-    await expect(page.locator('h2#puppeteer')).toBeInViewport();
-    await expect(page.locator('[data-x="start"]')).toBeInViewport();
-  }
-});
+for (const width of [390, 1440]) {
+  test(`a lesson from search shows the question and controls at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const query of ['How do robots learn new tasks?', 'Learning from a puppeteer']) {
+      await page.goto(`${BASE}/search/?q=${encodeURIComponent(query)}`);
+      const link = page.locator('main li a').first();
+      await expect(link).toHaveAttribute('href', '/how-robots-work/#puppeteer');
+      await link.click();
+      const question = page.locator('h2#puppeteer');
+      await expect(question).toBeInViewport();
+      await expect(page.locator('[data-x="start"]')).toBeInViewport();
+      await expect.poll(() => question.evaluate((heading) => {
+        const { top, left } = heading.getBoundingClientRect();
+        return document.elementFromPoint(left + 5, top + 5) === heading;
+      })).toBe(true);
+    }
+  });
+}
