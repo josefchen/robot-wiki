@@ -20,6 +20,11 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-12', domain: 'frontier', slug: 'agentic-robotics', note: 'Explains why two physical robot tests score Astra differently.' },
+  { date: '2026-12-12', domain: 'frontier', slug: 'zero-shot-and-one-shot', note: 'Counts simulated pours generated from one physical demonstration.' },
+  { date: '2026-12-12', domain: 'data-hardware', slug: 'data-market', note: 'Asks which recording could explain a leaking bottle.' },
+  { date: '2026-12-12', domain: 'data-hardware', slug: 'open-source-robotics', note: 'Checks how a side camera helps with blocked views.' },
+  { date: '2026-12-12', domain: 'frontier', slug: 'generalization', note: 'Distinguishes prediction error from success on a robot.' },
   { date: '2026-12-06', domain: 'manipulation', slug: 'knowledge-insulation', note: 'Shows which training signals still reach the backbone.' },
   { date: '2026-12-06', domain: 'rl-sim2real', slug: 'sim2real-transfer', note: 'Checks simulated floor readings and two physical training comparisons.' },
   { date: '2026-12-06', domain: 'data-hardware', slug: 'open-source-robotics', note: 'Traces how high a simulated gripper lifted a sponge.' },

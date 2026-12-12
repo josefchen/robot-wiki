@@ -35,7 +35,7 @@ export type {
   TrajectoryUnit,
 } from './schemas/now.ts';
 
-export const NOW_AS_OF = '2026-12-06';
+export const NOW_AS_OF = '2026-12-12';
 
 /** The first day the developments list covers. */
 export const DEVELOPMENTS_FROM = '2026-10-22';
@@ -617,6 +617,121 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 ];
 
 export const DEVELOPMENTS: readonly Development[] = [
+  {
+    id: 'six-easy-astra', date: '2026-12-12', area: 'models',
+    what: 'GPT-6.3 Astra passed two of 120 physical attempts on Six Easy Tasks, both on the bottle.',
+    means: 'Robocurve ran 20 attempts per task. Bottle trials 10 and 17 met the visible placement rule',
+    doesNotMean: 'A cap can sit on the opening without making a watertight seal',
+    sourceUrl: 'https://robocurve.org/all-runs/?leaderboard=six-easy-tasks&model=codex-gpt-6.3-astra',
+    sourceTitle: 'Robocurve, Six Easy Tasks trial archive, December 11 batch',
+    sourceType: 'primary', wording: 'six-easy-tasks-codex-gpt-6-3-astra-2026-12-11',
+    alsoCited: [{
+      sourceUrl: 'https://x.com/robocurve/status/2131789585038676179',
+      sourceTitle: 'Robocurve results, December 12 UTC',
+      sourceType: 'primary', wording: 'Both successes were capping a bottle.',
+    }],
+    reading: { href: '/frontier/agentic-robotics/#recount-the-bottle-attempts', label: 'Recount the two passes' },
+  },
+  {
+    id: 'aa-robotics-astra', date: '2026-12-12', area: 'models',
+    what: 'Artificial Analysis scored GPT-6.3 Astra at 96 out of 100 on its physical robot tasks.',
+    means: 'The research preview score rose 17 points from GPT-6.2 Astra. Partial progress earns credit',
+    doesNotMean: 'The average cannot tell us how many tasks the arm finished',
+    sourceUrl: 'https://x.com/ArtificialAnlys/status/2131542968603668871',
+    sourceTitle: 'Artificial Analysis, AA-Robotics v0.1, December 12 UTC',
+    sourceType: 'primary', wording: 'GPT-6.3 Astra scores 96 on AA-Robotics v0.1',
+    alsoCited: [{
+      sourceUrl: 'https://artificialanalysis.ai/articles/aa-robotics',
+      sourceTitle: 'Artificial Analysis scoring method',
+      sourceType: 'primary', wording: 'a partial result earns points for the progress made',
+    }],
+    reading: { href: '/frontier/agentic-robotics/#how-can-96-points-and-two-passes-both-be-right', label: 'Compare the two scoring rules' },
+  },
+  {
+    id: 'gpt-63-astra', date: '2026-12-11', area: 'models',
+    what: 'OpenAI released GPT-6.3 Astra with the ability to revisit a short piece of video in more detail.',
+    means: 'The model can use sound and motion together to investigate an event such as a dropped cap',
+    doesNotMean: 'Reviewing a recording leaves open how fast a gripper can react to a slip',
+    sourceUrl: 'https://openai.com/index/introducing-gpt-6-3-astra/',
+    sourceTitle: 'OpenAI, Introducing GPT-6.3 Astra',
+    sourceType: 'primary', wording: 'revisit a few seconds of an hour-long video at a higher frame rate',
+    reading: { href: '/frontier/agentic-robotics/#what-changed-with-gpt-63-astra', label: 'Follow a cap behind a gripper' },
+  },
+  {
+    id: 'pyrua-tower', date: '2026-12-10', area: 'models',
+    what: 'PyRUA-Coder stacked four blocks in the pictured order in seven of ten physical attempts.',
+    means: 'Two Franka arms worked from a photo taken in another room after training in simulation',
+    doesNotMean: 'The ten trials include two operator stops and one lost connection to the server',
+    sourceUrl: 'https://arxiv.org/html/2612.17172v1#S5.F10',
+    sourceTitle: 'PyRUA-Coder 1.0, figure 10',
+    sourceType: 'primary', wording: 'Seven of the ten end with the four blocks stacked in the goal order.',
+    reading: { href: '/frontier/agentic-robotics/#count-the-attempts-that-went-wrong', label: 'Account for all three failures' },
+  },
+  {
+    id: 'slow-ventures-robot-corpus', date: '2026-12-10', area: 'money',
+    what: 'Slow Ventures investor Yoni Rechtman argued that rare robot failures could command a premium.',
+    means: 'A buyer trying to fix a leak might want video paired with a test of the seal',
+    doesNotMean: 'The essay draws on conversations across the industry. It gives no sale price for that example',
+    sourceUrl: 'https://99d.substack.com/p/building-the-robot-corpus',
+    sourceTitle: 'Yoni Rechtman, There is no internet for robots',
+    sourceType: 'primary', wording: 'The value is in diversity and real-world failures.',
+    reading: { href: '/data-hardware/data-market/#which-recording-would-tell-a-buyer-why-a-task-failed', label: 'Choose the recording that explains a failure' },
+  },
+  {
+    id: 'robot-daily-exam', date: '2026-12-09', area: 'models',
+    what: 'Robot Daily Exam tested whether agents benefited from keeping notes and code overnight.',
+    means: 'Both models in the comparison did better with saved files in a simulated restaurant and supermarket',
+    doesNotMean: 'The study tested ten simulated workdays. A physical shift adds wear and unexpected interruptions',
+    sourceUrl: 'https://arxiv.org/html/2612.15352v1#S6.SS1',
+    sourceTitle: 'Robot Daily Exam, cross-day memory experiment',
+    sourceType: 'primary', wording: 'keeping the workspace (w/ memory) outperforms resetting it every night (w/o memory)',
+    reading: { href: '/frontier/agentic-robotics/#what-did-the-agent-remember-overnight', label: 'Compare the overnight resets' },
+  },
+  {
+    id: 'skild-flowdpg-cases', date: '2026-12-09', area: 'models',
+    what: 'Skild reported that two robot arms seated both earbuds correctly in 23 of 25 cases after practice.',
+    means: 'The baseline managed 16 cases and training on recorded experience raised the count to 22',
+    doesNotMean: 'Counting cases handled in an hour gives a different measure from counting correctly seated pairs',
+    sourceUrl: 'https://www.skild.ai/blogs/self-improvement-physical-world',
+    sourceTitle: 'Skild AI, Self-Improvement in the Physical World',
+    sourceType: 'primary', wording: 'Each method ran on 25 cases',
+    alsoCited: [{
+      sourceUrl: 'https://x.com/SkildAI/status/2130741433027969335',
+      sourceTitle: 'Skild AI, December 9 research announcement',
+      sourceType: 'primary', wording: 'a new method that lets robots practice on the job',
+    }],
+    reading: { href: '/frontier/agentic-robotics/#what-counted-as-a-finished-case', label: 'Check what the earbud test counted' },
+  },
+  {
+    id: 'gen-16-pretraining', date: '2026-12-08', area: 'models',
+    what: 'Generalist says it pretrained GEN-1.6 in a day using 1.4% of the computing work it spent on GEN-1.5.',
+    means: 'The company reports 15% less error on average when predicting the next action on held-out tasks',
+    doesNotMean: 'The reduction in prediction error tells us little about how many more grasps would succeed',
+    sourceUrl: 'https://generalistai.com/blog/gen-1.6',
+    sourceTitle: 'Generalist, GEN-1.6 pretraining',
+    sourceType: 'primary', wording: '1.4% of the compute in 1 day',
+    reading: { href: '/frontier/generalization/#what-got-cheaper-with-gen-16', label: 'Compare a prediction with a grasp' },
+  },
+  {
+    id: 'mecka-series-c', date: '2026-12-08', area: 'money',
+    what: 'Robot data supplier Mecka announced a $126 million funding round led by Lightspeed.',
+    means: 'Mecka put its valuation at $1.4 billion',
+    doesNotMean: 'The amount invested gives no price per accepted hour of footage',
+    sourceUrl: 'https://www.mecka.ai/news',
+    sourceTitle: 'Mecka, December 8 Series C announcement',
+    sourceType: 'primary', wording: 'Mecka’s $126M Series C, led by Lightspeed',
+    reading: { href: '/data-hardware/data-market/#sellers-split-by-collection-method', label: 'Compare the sellers and their disclosures' },
+  },
+  {
+    id: 'oneexo-water-pouring', date: '2026-12-07', area: 'models',
+    what: 'A humanoid trained on 800 simulated examples poured water in 12 of 20 physical tests.',
+    means: 'OneExo generated the examples from one demonstration of the manipulation and a reconstruction of the workspace',
+    doesNotMean: 'With 100 simulated examples from the same source, the robot managed seven pours in 20 attempts',
+    sourceUrl: 'https://arxiv.org/html/2612.10940v1#S3.T3',
+    sourceTitle: 'OneExo, table 3, water pouring',
+    sourceType: 'primary', wording: 'Sim-800 9/20 12/20 11/20 13/20',
+    reading: { href: '/frontier/zero-shot-and-one-shot/#how-many-pours-came-from-one-demonstration', label: 'Count real and simulated examples' },
+  },
   {
     id: 'fast-rua-qwen4', date: '2026-12-06', area: 'models',
     what: 'RobotEra added a sixth Fast-RUA checkpoint and reported shorter model response times.',

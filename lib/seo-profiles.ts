@@ -535,6 +535,12 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
       'Robot generalization to unseen homes, in numbers: Figure reports 56% zero-shot success for Helix 2.5 in 30 homes, against 9% when trained from scratch.',
     queries: ['robot generalization', 'zero-shot robot unseen homes', 'generalist robot policy'],
   },
+  '/frontier/agentic-robotics/': {
+    title: 'Agentic Robotics and GPT-6.3 Astra on Physical Robots',
+    headTerm: 'agentic robotics',
+    description: 'Agentic robotics explained through GPT-6.3 Astra. Compare two physical robot tests, count the bottle passes and see what a camera can prove about the cap.',
+    queries: ['agentic robotics', 'robot-use agents', 'GPT-6.3 Astra robotics'],
+  },
   '/frontier/zero-shot-and-one-shot/': {
     title: 'Zero-Shot and One-Shot Robot Learning',
     headTerm: 'one-shot robot learning',

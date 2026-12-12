@@ -1,0 +1,149 @@
+---
+title: "Agentic Robotics"
+description: "How can GPT-6.3 Astra score 96 points on one robot test and pass two of 120 attempts on another? Check the robot, the tools and the scoring rule."
+domain: frontier
+slug: agentic-robotics
+order: 8
+status: published
+lastReviewed: "2026-12-12"
+citations:
+  - flowdpg-skild-2026
+  - robot-harness-study-2026
+  - gpt-63-astra-launch-2026
+  - gpt-63-astra-model-2026
+  - aa-robotics-astra-2026
+  - six-easy-astra-2026
+  - aa-robotics-method-2026
+  - six-easy-tasks-2026
+  - six-easy-runs-2026
+  - robodojo-verified-2026
+  - robodojo-egg-task-2026
+  - justrua-2026
+  - sensenova-astra-2026
+  - ebench-astra-2026
+  - orchestrating-policies-2026
+  - cleo-robot-dev-2026
+  - robota-rsi-2026
+  - agentic-hill-climbing-2026
+  - pyrua-coder-2026
+  - fast-rua-2026
+  - fast-rua-release-2026
+  - memjev-2026
+  - fast-rua-qwen4-release-2026
+  - nvidia-astranomy-2026
+  - unified-rua-2026
+  - spec-rua-2026
+  - robot-daily-exam-2026
+  - embodied-self-improvement-2026
+  - roboarcade-completion-2026
+  - mecka-wetlabs-three-2026
+  - robojev-video-judge-2026
+seeAlso:
+  - "manipulation/hierarchical"
+  - "frontier/zero-shot-and-one-shot"
+  - "data-hardware/robojev-success-detection"
+---
+
+A robot puts a cap on a bottle and lays it on its side. The camera shows the cap in place. Should the robot stop, turn the cap again or ask someone to check the seal?
+
+A <Term id="robot-use-agent">robot-use agent</Term> makes that decision from what it can observe. It can run a short program, look at the result and change its next move. The program might close a gripper or call a controller that already knows how to pick up a bottle <Cite id="robot-harness-study-2026" />. The hard part in this example is knowing what would count as finished.
+
+## What changed with GPT-6.3 Astra?
+
+OpenAI launched GPT-6.3 Astra on December 11, 2026. The model can process sound alongside moving images and revisit a short sequence at a higher frame rate. Persistent mode lets it continue working on a single request for hours <Cite id="gpt-63-astra-launch-2026" /> <Cite id="gpt-63-astra-model-2026" />.
+
+Imagine a cap disappearing behind the gripper. A reviewer could replay the instant a clatter sounded and look for the cap falling. That could help diagnose a failed grasp. For the robot to correct the grasp in time, it would also need the right sensor feed and a response before the cap fell. Neither score below measures that delay.
+
+## How can 96 points and two passes both be right?
+
+On December 12, two teams reported physical robot results for GPT-6.3 Astra. Read the units before comparing them.
+
+| Test | What the team counted | Result |
+| --- | --- | --- |
+| AA-Robotics v0.1 | Mean task score with partial credit | **96 out of 100 points** <Cite id="aa-robotics-astra-2026" /> |
+| Six Easy Tasks | Attempts that met every scoring condition | **2 passes in 120 attempts** <Cite id="six-easy-astra-2026" /> |
+
+Artificial Analysis gives each task a score between 0 and 100. Its original eight tasks used a single arm with four cameras. A partly finished task can contribute to the average. The team reported 79 points for GPT-6.2 Astra and 96 for GPT-6.3 Astra on its research preview. You cannot recover a count of completed tasks from that 17-point gain <Cite id="aa-robotics-method-2026" /> <Cite id="aa-robotics-astra-2026" />.
+
+Robocurve gave a coding agent two arms and six minutes per attempt. The tasks included opening a padlock and putting a cap on a bottle. Each attempt earned either zero or one. A robot that only lined the cap up with the bottle earned zero <Cite id="six-easy-tasks-2026" />.
+
+### Recount the bottle attempts
+
+Open the [run archive](https://robocurve.org/all-runs/?leaderboard=six-easy-tasks&model=codex-gpt-6.3-astra). Select Six Easy Tasks and Codex GPT-6.3 Astra. In the December 11 batch, each task has 20 attempts. **Bottle trials 10 and 17** are the only passes. Both were graded automatically <Cite id="six-easy-runs-2026" />.
+
+Divide by 20 to ask how often the bottle passed. Divide by 120 to ask how often any attempt passed. That gives **10% on the bottle** and **1.7% overall**. The backpack, container, envelope, padlock and zip bag each scored zero out of 20.
+
+<SelfCheck
+  prompt="The instruction says to tighten the cap. The final photo shows it on the opening with the bottle lying on its side. What can the judge establish?"
+  options={[
+    { value: 'tight', label: 'The gripper tightened the cap fully.', why: 'The cap could sit on the opening with the threads barely engaged. A photograph cannot measure tightening torque.' },
+    { value: 'visible', label: 'The bottle and cap meet the visible placement rule.', why: 'The judge can see the cap on the opening and the bottle resting on its side.', anchorHref: '#what-would-prove-the-seal-holds', anchorLabel: 'Check the scoring rule' },
+    { value: 'sealed', label: 'The bottle will stay dry in a bag.', why: 'A still image cannot show whether liquid escapes during transport.' }
+  ]}
+  answer="visible"
+  takeaway="A passing grade tells you which conditions the judge checked."
+/>
+
+### What would prove the seal holds?
+
+Robocurve’s instruction asks for a tight cap. Its scoring rule checks the cap’s position and the bottle’s orientation <Cite id="six-easy-tasks-2026" />. If the job is packing a lunch bag, add a leak test. Specify the fill level, how long the bottle rests on its side and how much water may escape. A change to the test can change the verdict without changing the robot.
+
+The same problem shows up in simulation. A RoboDojo robot could earn credit for an egg balanced on the rim of its holder. The revised test checks the egg’s height and whether it fits inside the intended space. Full credit also requires the lid closed and both arms returned <Cite id="robodojo-verified-2026" /> <Cite id="robodojo-egg-task-2026" />.
+
+## Who decides how the arm moves?
+
+Watch what crosses the boundary between the agent and the robot. The word *agent* covers at least three different jobs.
+
+### Write a movement program
+
+A coding agent can read a camera image and write a short program for the gripper. The surrounding software, often called the *harness*, supplies the camera views, tools, limits and error messages. In a simulated RoboDojo comparison, changing the harness took the original GPT-6 Astra from 29.7 to 50.3 points <Cite id="justrua-2026" />. A larger study varied the tools and controllers across eight simulated benchmarks. The best arrangement depended on which model wrote the code and which controller ran it <Cite id="robot-harness-study-2026" />.
+
+The effect can be as simple as supplying one missing function. In a physical toy pickup test, GPT-6 Astra lifted the toy in **0 of 3 attempts** with its own code and **3 of 3** with a grasp script written by a person <Cite id="sensenova-astra-2026" />. Ask for the list of functions the model could call before crediting it with learning to grasp.
+
+### Choose a skill
+
+Suppose the cap is behind the bottle. The agent can ask a trained controller to move the bottle, look again and then request a grasp. On 26 simulated EBench tasks, the original GPT-6 Astra scored 46.7% with direct control and 56.0% when it could call InternW0-Δ <Cite id="ebench-astra-2026" />.
+
+To test the value of the planner on hardware, hold the arm and objects fixed. In one ALOHA experiment the best planner and controller combination placed **12 of 15 fruits**. A simpler hierarchy placed nine. A single policy placed three <Cite id="orchestrating-policies-2026" />. The [lesson on hierarchical control](/manipulation/hierarchical/) shows how a planner can lose track of a hidden object even when the arm can lift it.
+
+### Build the controller before the next shift
+
+A robot development agent can spend its time between attempts. Cléo built a simulator of the scene, generated demonstrations and trained a separate policy. When the physical cups landed outside the simulated range, the agent widened that range and trained again <Cite id="cleo-robot-dev-2026" />. In Robota-RSI the researchers separately tested reusing the agent’s tools and doing more training for a particular task <Cite id="robota-rsi-2026" />.
+
+Ask where the second test starts. One team used simulation to propose fixes for 70 physical failures. It trained on the 30 fixes that worked on hardware, then retested those same 30 layouts. The updated policy finished 20. More training on the original data finished four <Cite id="agentic-hill-climbing-2026" />. Move the objects to fresh positions to find out whether the correction travels.
+
+## Count the attempts that went wrong
+
+PyRUA-Coder 1.0 learned to write robot programs in simulation. The researchers gave two physical Franka arms a photograph of a four-block tower taken in another room. [Figure 10 shows ten consecutive trials](https://arxiv.org/html/2612.17172v1#S5.F10). Seven ended with the blocks in the right order <Cite id="pyrua-coder-2026" />.
+
+The operator stopped trials 1 and 2 after the blocks went astray. Trial 5 lost its connection to the model server. If you want to know how often a customer got a tower, **keep all ten attempts**. If you want to debug the grasps, set the connection failure aside and report why. The paper’s 57.1% result belongs to the RoboTwin 2.0 simulator <Cite id="pyrua-coder-2026" />.
+
+### What counted as a finished case?
+
+Skild’s FlowDPG demonstration shows two arms working through 25 earbud cases in an hour. For the comparison, the researchers tested each method on 25 cases and counted a pass when both earbuds were seated. The baseline passed 16 cases, training on recorded experience raised that to 22 and further practice on the robot raised it to 23 <Cite id="flowdpg-skild-2026" />. A count of cases handled in an hour answers a different question from a count of correctly seated pairs.
+
+The same distinction matters when a release includes a film and a table. Fast-RUA completed 35 of 50 physical attempts across five tasks. The film also shows Tower of Hanoi, which falls outside those 50 attempts <Cite id="fast-rua-2026" />. Check [which model ran on the physical arm](/data-hardware/open-source-robotics/#which-fast-rua-checkpoint-is-for-the-physical-arm) before repeating that test <Cite id="fast-rua-release-2026" />.
+
+## Which clock got faster?
+
+Measure three intervals when a cap starts to slip.
+
+1. **From the camera frame to a decision.** MemJev took a median of 158 milliseconds to choose a subgoal in simulation <Cite id="memjev-2026" />. RobotEra reports that a newer Fast-RUA checkpoint more than halved median model response time <Cite id="fast-rua-qwen4-release-2026" />. For comparison, NVIDIA measured 13.37 seconds per call for GPT-6 Astra in a different simulator <Cite id="nvidia-astranomy-2026" />. The tasks differ, so those times cannot rank the models.
+2. **From one decision to the next.** Unified-RUA can generate a trajectory directly or pause to reason and call tools <Cite id="unified-rua-2026" />. A time trace can show whether the pause came before or after the gripper made contact.
+3. **From the request to the finished job.** SpecRUA prepares likely tool calls while the robot moves. It still waits for the new observation to finish the call. Its authors report up to 19% less elapsed time on two simulated benchmarks <Cite id="spec-rua-2026" />.
+
+A camera queue can make even a fast decision stale. [Change how many frames arrive before the next read](/classical/ros2-for-ml-engineers/#qos-decides-which-messages-reach-the-policy) and check how old the next image is when the controller reads it.
+
+## What did the agent remember overnight?
+
+Robot Daily Exam runs for ten workdays in six **simulated** workplaces. The agent can leave notes and working code for tomorrow. The authors repeated the restaurant and supermarket tests with navigation tools, clearing the workspace every night. Both GPT-6.2 Astra and DeepSeek V4.1 Flash scored higher when they could keep their files <Cite id="robot-daily-exam-2026" />. [Compare the two memory settings](https://arxiv.org/html/2612.15352v1#S6.SS1)
+
+Try a second change. Move the clean cups overnight. Does the agent check the shelf before reaching for yesterday’s location? Keeping a useful script, adapting to a changed room and improving the procedure for learning new tasks are three different claims <Cite id="embodied-self-improvement-2026" />.
+
+## When should the agent stop?
+
+A robot can finish and then undo its work. In an early AA-Robotics run, GPT-6.1 Sol built a tower that met the requirement, kept adjusting it and lost the passing result <Cite id="aa-robotics-method-2026" />. Stopping too early is common too. In RoboARCade, GPT-6 Astra wrongly declared a simulated subtask complete on 24% of attempts <Cite id="roboarcade-completion-2026" />.
+
+In Mecka’s physical tests, three policies signaled completion 222 times. People accepted 143 of those attempts <Cite id="mecka-wetlabs-three-2026" />. A separate video judge can also be fooled. RoboJev gave a failed ring insertion 0.74, above its 0.5 cutoff <Cite id="robojev-video-judge-2026" />. [Recount the video judge’s decisions](/data-hardware/robojev-success-detection/#recount-the-so-101-decisions).
+
+For the bottle test, keep three records for each attempt. Save the instant the agent stopped, the judge’s decision about the photo and the result of the leak test. The first disagreement tells you where to investigate. If the judge accepts the photo and the bottle leaks, changing the planner alone leaves the faulty acceptance test in place.

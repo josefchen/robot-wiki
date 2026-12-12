@@ -5,8 +5,9 @@ domain: frontier
 slug: generalization
 order: 3
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-12"
 citations:
+  - gen-1-6-2026
   - pi05-2025
   - pi07-2026
   - pi07-blog-2026
@@ -99,7 +100,13 @@ Also: action tuning erodes reasoning <Cite id="int-act-2025" />, open VLAs miss 
 
 <Term id="cross-embodiment">Cross-embodiment</Term> transfer refers to learning on one robot and working on another. In the Open X-Embodiment project, data from 22 robot types was pooled together to see if cross-embodiment transfer would help <Cite id="open-x-embodiment-2023" />. π0.7 folds laundry on a two-armed UR5e embodiment (with no laundry data), achieving 80%, compared to 80.6% for expert teleoperators on their first attempt <Cite id="pi07-2026" />.
 
-Also: GEN-1.5 learns from one short demonstration <Cite id="gen-1-5-2026" />, Gemini Robotics On-Device 2 adapts from under 200 examples <Cite id="gemini-robotics-2-2026" />.
+GEN-1.5 learns from one short demonstration <Cite id="gen-1-5-2026" />. Gemini Robotics On-Device 2 adapts from under 200 examples <Cite id="gemini-robotics-2-2026" />.
+
+### What got cheaper with GEN-1.6?
+
+On December 8, Generalist reported that it pretrained GEN-1.6 from scratch in one day using **1.4% of the compute** it used for GEN-1.5. The new model made 15% less error on average when predicting the next action on held-out tasks <Cite id="gen-1-6-2026" />.
+
+Imagine two predictions that miss the center of a handle by slightly different distances. Both might still grasp it, or both might miss. A 15% reduction in prediction error tells you how closely the actions matched the recordings. To count successful grasps, let each model drive the arm from the same starting positions.
 
 <span id="what-these-results-do-not-demonstrate" />
 ## None of these results shows reliable, unaided success in unseen homes

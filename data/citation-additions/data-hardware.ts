@@ -7,6 +7,30 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'rechtman-robot-corpus-2026', title: 'There is no internet for robots',
+    authors: ['Yoni Rechtman'],
+    year: 2026, venue: '99% Derisible, December 10', accessedOn: '2026-12-12',
+    url: 'https://99d.substack.com/p/building-the-robot-corpus', type: 'blog',
+  },
+  {
+    id: 'mecka-series-c-2026', title: 'Series C led by Lightspeed at $1.4B',
+    authors: ['Mecka'],
+    year: 2026, venue: 'Mecka news, December 8', accessedOn: '2026-12-12',
+    url: 'https://www.mecka.ai/news', type: 'press',
+  },
+  {
+    id: 'ego2multi-code-2026', title: 'Ego2Multi code and evaluation files',
+    authors: ['Ego2Multi authors'],
+    year: 2026, venue: 'GitHub, December 8 snapshot', accessedOn: '2026-12-12',
+    url: 'https://github.com/LogSSim/Ego2Multi/tree/fab1b9975f19a6faa2c267268182e113b552118c', type: 'docs',
+  },
+  {
+    id: 'ego2multi-2026', title: 'Ego2Multi: Zero-Shot Transfer from Human Egocentric Demonstrations to Multi-View Robot Manipulation',
+    authors: ['Juyi Sheng', 'Jinquan Zhang', 'Lihao Lin', 'Yue Mo', 'Jinglei Liang', 'Haojie Zhang', 'Dongfu Yin', 'Mengyuan Liu'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.09895',
+    url: 'https://arxiv.org/abs/2612.09895v1', type: 'paper',
+  },
+  {
     id: 'molmomotion-training-files-2026', title: 'MolmoMotion-1M',
     authors: ['Allen Institute for AI'], year: 2026, venue: 'Hugging Face dataset card, 18 June',
     url: 'https://huggingface.co/datasets/allenai/molmo-motion-1m/blob/c3dec07d796ddeccdc8f5a35bf4920b3ee044feb/README.md', type: 'docs',

@@ -5,8 +5,9 @@ domain: frontier
 slug: zero-shot-and-one-shot
 order: 7
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-12"
 citations:
+  - oneexo-2026
   - cuebridge-goal-pairs-2026
   - sensenova-astra-2026
   - fast-rua-2026
@@ -74,7 +75,7 @@ The form of the example matters. BC-Z accepts a video of a person or a language 
 
 ### Who wrote the grasp script?
 
-SenseNova gave a two-handed Tianji M6S a toy to pick up. GPT-6 Astra saw the head camera and could call the robot’s controls. It saw no demonstration. With grasp code the model wrote, it lifted the toy in **0 of 3 attempts**. With a grasp script written by a person, it lifted the same toy in **3 of 3 attempts**. Neither condition involved training on the task <Cite id="sensenova-astra-2026" />.
+SenseNova gave a two-handed Tianji M6S a toy to pick up. GPT-6 Astra saw the head camera and could call the robot’s controls. It saw no demonstration. With grasp code the model wrote, it lifted the toy in **0 of 3 attempts**. With a grasp script written by a person, it lifted the same toy in **3 of 3 attempts**. Neither condition involved training on the task <Cite id="sensenova-astra-2026" />. [See what changes when the agent can call a trained skill](/frontier/agentic-robotics/#choose-a-skill).
 
 The team also reports a fourth attempt with model-written code and a human hint. It failed. Keeping it separate lets you compare the first two conditions and see exactly when a person stepped in. [Grasp conditions, trial counts and camera frames](https://arxiv.org/html/2610.22471v3#S11.SS6)
 
@@ -164,6 +165,14 @@ Suppose an overhead camera moves to the side of a button-pressing station. Wand3
 The authors ran five RLBench tasks with **40 unseen simulated camera placements**, 25 attempts per task and placement. On the 20 placements outside the training range, the button policy succeeded in **500 of 500** attempts and the pickup policy lifted the block in **253 of 500**. The five-task average there was 72.5%. Every placement still gave the camera a view of the task target and robot base. A physical test would also have to find the arm in real camera images. [Camera groups and task results, table 2](https://arxiv.org/html/2612.04817v1#S6.T2) · [Try two wrist movements at the same pose count](/classical/calibration/#compare-wrist-movements)
 
 ## Count the work that went into the simulator
+
+### How many pours came from one demonstration?
+
+For OneExo, a person supplied one physical example of the manipulation part of a task. The researchers marked the workspace and generated examples in simulation that also included walking. For each training set they tested a physical G1 humanoid at five target locations from four starting positions <Cite id="oneexo-2026" />.
+
+The robot poured water successfully in **8 of 20** tests after training on 100 real examples. With 100 simulated examples it managed **7 of 20**. With 800 simulated examples from the same single demonstration it managed **12 of 20**. Comparing 800 simulated examples with 100 real ones changes both the amount of practice and its source. [Compare the training sets and test counts](https://arxiv.org/html/2612.10940v1#S3.T3)
+
+The authors estimate an average of ten minutes of human work and 488 minutes of machine time to prepare the 800 examples per task. That estimate leaves out reconstructing the scene. One demonstration can still mean hours of preparation.
 
 In **real-to-sim**, a recording or measurement from a physical setup helps build a simulated one. In **sim-to-real**, a policy trained or tested there is tried on hardware. MimicGen and SkillMimicGen reuse demonstrations to generate additional training trajectories. Randomizing the appearance or dynamics can widen the range of conditions covered by those trajectories <Cite id="mimicgen-2023" /> <Cite id="skillmimicgen-2024" /> <Cite id="tobin-2017" /> <Cite id="peng-2018" />.
 

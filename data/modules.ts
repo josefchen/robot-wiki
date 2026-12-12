@@ -624,6 +624,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'Count demonstrations and the attempts that tested them.',
   ],
   [
+    'frontier',
+    'agentic-robotics',
+    'Agentic Robotics',
+    'Which decisions can a robot make and check for itself?',
+  ],
+  [
     'adjacent',
     'autonomous-vehicles',
     'Autonomous Vehicles',
@@ -722,6 +728,7 @@ const PUBLISHED = new Set([
   'frontier/bear-case',
   'frontier/safety-and-assurance',
   'frontier/zero-shot-and-one-shot',
+  'frontier/agentic-robotics',
 ]);
 
 export const modules: ModuleRegistryEntry[] = entries.map(

@@ -59,16 +59,16 @@ export function QosQueueAge({ className }: { className?: string }) {
       }
       stage={
         <FigureStage>
-          <StageStatus>Illustrative camera at 30 frames per second. The policy reads as the newest frame arrives.</StageStatus>
-          <dl className="mt-4 grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-3 font-sans text-sm">
+          <StageStatus>The camera sends 30 frames per second. The policy reads as the newest frame arrives.</StageStatus>
+          <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-3 font-sans text-sm">
             <dt className="text-text-dim">Dropped</dt>
             <dd className="m-0" data-qos-dropped="">{droppedText}</dd>
-            <dt className="text-text-dim">Waiting, oldest first</dt>
-            <dd className="m-0">
+            <dt className="col-span-full text-text-dim sm:col-span-1">Waiting, oldest first</dt>
+            <dd className="col-span-full m-0 sm:col-span-1">
               {waiting.length ? (
-                <ol aria-label="Frames waiting to be read" role="list" className="m-0 flex list-none flex-wrap gap-1 p-0">
+                <ol aria-label="Frames waiting to be read" role="list" className="m-0! grid max-w-96 list-none grid-cols-10 p-0! tabular-nums">
                   {waiting.map(frame => (
-                    <li key={frame} className={`min-w-7 text-center font-mono tabular-nums ${frame === next ? 'border-b-2 border-current font-bold' : ''}`}>
+                    <li key={frame} className={`m-0! p-0! ${frame === next ? 'font-bold' : 'text-text-dim'}`}>
                       {frame}<span className="sr-only">{frame === next ? ', next to read' : ''}</span>
                     </li>
                   ))}
@@ -81,7 +81,7 @@ export function QosQueueAge({ className }: { className?: string }) {
           </StageReadout>
         </FigureStage>
       }
-      caption="One frame in a ten-place queue can be fresh. Ten frames waiting can put the reader nine captures behind."
+      caption="One frame in a ten-place queue can be fresh. Once the queue fills, each new frame displaces the oldest. The ten remaining frames always span nine intervals, or 300 milliseconds."
       method={
         <>
           <div>
