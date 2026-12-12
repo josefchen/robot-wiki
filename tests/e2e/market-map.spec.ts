@@ -259,7 +259,7 @@ test.describe('market map visualization', () => {
     await expect(pi).toBeVisible();
     await expect(pi.getByRole('heading', { name: 'Physical Intelligence' })).toBeFocused();
     await expect(page).toHaveURL(/#company-physical-intelligence$/);
-    await expect(pi.getByText(/vision-language-action/)).toBeVisible();
+    await expect(pi.getByText(/openpi repository includes weights for π0, π0-FAST and π0.5/)).toBeVisible();
     // The sourced 2026 valuation displaced the earlier Series B in the latest
     // fields. The caveat keeps the closed round distinct from later talks.
     for (const field of ['amount', 'date', 'round-type', 'leads']) {
@@ -272,9 +272,10 @@ test.describe('market map visualization', () => {
     await expect(roundNote).toContainText('talks to raise at least $1B at about $20B, not yet closed');
     await expect(pi.getByRole('link', { name: 'Physical Intelligence is seeking a valuation of about $20 billion' }))
       .toHaveAttribute('href', 'https://qz.com/physical-intelligence-funding-talks-20-billion-valuation-102726');
-    // The maker's Open Sourcing π0 announcement names the repository and the
-    // releases. The field should tell readers which models they can obtain.
-    const piRelease = 'π0 and π0-FAST (weights and code)';
+    // Readers need the current base models as well as the original release.
+    const piRelease = 'openpi (code and weights for π0, π0-FAST and π0.5)';
+    await expect(pi.getByRole('link', { name: /openpi base model checkpoints/ }))
+      .toHaveAttribute('href', 'https://github.com/Physical-Intelligence/openpi#base-models');
     const piOpenSource = pi.locator('[data-field="open-source"]');
     await expect(piOpenSource).toBeVisible();
     await expect(piOpenSource).toHaveText(piRelease);

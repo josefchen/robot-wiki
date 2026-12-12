@@ -198,10 +198,10 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['robot instruction following', 'how to test whether a robot follows language'],
   },
   '/manipulation/pi-line/': {
-    title: 'Pi0, Pi0.5, Pi0.6 and Pi0.7 Explained',
+    title: 'Physical Intelligence’s Pi Line (Pi0 to Pi0.7)',
     headTerm: 'pi0',
     description:
-      'Physical Intelligence\'s pi0 line, from pi0 (October 2024) to pi0.7 (April 2026). pi0 turns noise into a 50-action chunk in 10 flow-matching steps.',
+      'Physical Intelligence publishes weights for pi0, pi0-FAST and pi0.5. Find the base checkpoints in openpi and see how the robot models work through pi0.7.',
     queries: ['pi0', 'Physical Intelligence pi0', 'pi0.5', 'pi0.6', 'pi0.7'],
   },
   '/manipulation/generalist-policies/': {
