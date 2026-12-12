@@ -25,7 +25,8 @@ describe('question sources in llms-full.txt', () => {
   it('connects the published answers to their primary sources, preserving the selected source versions', () => {
     const ids = [
       ['enav-perseverance-2026'], ['asap-2025'], ['openvla-2024'], ['pace-2026'],
-      ['helix-2025'], ['openpi-repo-2024'], ['gello-assembly-guide', 'gello-2023'], ['trossen-widowx-ai-2026', 'trossen-wxai-docs-2026'],
+      ['helix-2025'], ['openpi-repo-2024'],
+      ['gello-assembly-guide', 'gello-2023'], ['trossen-widowx-ai-2026', 'trossen-wxai-docs-2026'],
       ['knowledge-insulation-paper-2025'], ['worldsimprobe-2026'], ['veo-world-simulator-2025', 'worldgym-2025'],
       ['modern-robotics-2017'], ['roboticscenter-seller-terms', 'ay-robots-dataset-marketplace'],
     ];
@@ -43,6 +44,15 @@ describe('question sources in llms-full.txt', () => {
       }
       expect(full).toContain(`[All references for this article](${input.siteUrl}${href.split('#')[0]}#references-heading)`);
     }
+  });
+
+  it('keeps the base weights and the DROID example beside the openpi table link', () => {
+    const guide = full.slice(0, full.indexOf('\n## '));
+    const block = guide.split('Sources for [Which Physical Intelligence models can I download?]')[1]
+      .split('[All references for this article]')[0];
+    expect(block).toContain('pi05_base');
+    expect(block).toContain('pi05_droid');
+    expect(block).toContain('[Base model checkpoints in openpi](https://github.com/Physical-Intelligence/openpi#base-models)');
   });
 
   it('limits the seller-share answer to the marketplaces that disclose the fees', () => {
