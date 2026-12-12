@@ -720,8 +720,8 @@ export const DEVELOPMENTS: readonly Development[] = [
   {
     id: 'gen-16-pretraining', date: '2026-12-08', area: 'models',
     what: 'Generalist says it pretrained GEN-1.6 in a day using 1.4% of the computing work it spent on GEN-1.5.',
-    means: 'The company reports 15% less error on average when predicting the next action on held-out tasks',
-    doesNotMean: 'The reduction in prediction error tells us little about how many more grasps would succeed',
+    means: 'On recordings set aside for testing, Generalist reports a 15% drop in average prediction error for the next movement',
+    doesNotMean: 'To measure grasp success, count how many objects the arm actually picks up',
     sourceUrl: 'https://generalistai.com/blog/gen-1.6',
     sourceTitle: 'Generalist, GEN-1.6 pretraining',
     sourceType: 'primary', wording: '1.4% of the compute in 1 day',
