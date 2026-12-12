@@ -41,7 +41,7 @@ export default function HowRobotsWorkPage() {
           className="mt-3 font-serif text-[1.0625rem] leading-relaxed text-text-dim"
         >
           Learn robotics without owning a robot. Use the controls below the
-          arm to take it apart and find its six motors.
+          3D arm to take it apart and find its six motors.
         </p>
       </div>
       <HowRobotsWork />

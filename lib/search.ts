@@ -221,6 +221,18 @@ export async function toSearchHits(
     )
     .slice(0, limit)
     .map(({ entry, title, titleWeight }) => {
+      // Each question in the 3D guide has a stable address and its own
+      // steps. A page-level match can begin in the preceding lesson.
+      if (entry.url === '/how-robots-work/') {
+        const lesson = entry.sub_results?.find(section =>
+          section.anchor?.element === 'h4' && section.anchor.id &&
+          section.url === entry.url + '#' + section.anchor.id &&
+          tokenize(section.title).join(' ') === tokenize(query).join(' '));
+        if (lesson) {
+          return { url: lesson.url, title: lesson.title,
+            excerpt: escapeExcerpt(lesson.plain_excerpt?.replace(lesson.title, '').trim() || title) };
+        }
+      }
       const section = cadFileSection(entry, query) ?? (titleWeight === 0 ? matchingArticleSection(entry, title, query) : undefined);
       return section ?? { url: entry.url, title, excerpt: resultExcerpt(entry, title, query) };
     });
@@ -565,7 +577,13 @@ export async function searchPagefind(lookup: PagefindLookup, input: string): Pro
     && tokenize(subject).some(word => /\d/u.test(word) && /\p{L}/u.test(word)) ? subject : indexedQuery;
   // Preserve the full activity and its constraints. Asking how to learn
   // something needn't require the introductory words to occur on the page.
-  const topic = fileQuery.replace(/^how (?:to|(?:can|do) (?:i|we)) (?=learn\s)/iu, '');
+  const activity = fileQuery.replace(/^how (?:to|(?:can|do) (?:i|we)) (?=learn\s)/iu, '');
+  // The browser lessons need no physical kit. Only expand a complete
+  // beginner question, so e.g. "without hardware in ROS" keeps its terms.
+  const topic = activity
+    .replace(/^(?:robotics for beginners|beginner robotics)[?？]?$/iu, 'learn robotics')
+    .replace(/^(learn robotics) without (?:(?:buying|owning|having) )?(?:a |any )?(?:physical )?(?:robot|equipment|hardware)([?？]?)$/iu,
+      '$1 without owning a robot$2');
   let strict = await preferQualifiedTitle(topic, await toSearchHits(await lookup(topic), topic));
   // Papers and readers use “sim2real” for the wiki’s “sim-to-real”. Keep any
   // literal results first, and keep the reader's other terms in the lookup.
