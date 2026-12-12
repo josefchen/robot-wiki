@@ -48,7 +48,7 @@ const SITE_TITLE_SUFFIX = ` | ${PUBLIC_IDENTITY}`;
 /* The subset of the Pagefind runtime API this app consumes. */
 export interface PagefindResultData {
   url: string;
-  meta?: { title?: string; summary?: string };
+  meta?: { title?: string; summary?: string; [key: `lesson_${string}`]: string | undefined };
   anchors?: { element: string; id?: string; text: string; location: number }[];
   excerpt?: string;
   plain_excerpt?: string;
@@ -224,10 +224,17 @@ export async function toSearchHits(
       // Each question in the 3D guide has a stable address and its own
       // steps. A page-level match can begin in the preceding lesson.
       if (entry.url === '/how-robots-work/') {
+        const phrase = tokenize(query).join(' ');
+        const named = entry.anchors?.find(({ element, id }) => element === 'h4' && id &&
+          phrase && tokenize(entry.meta?.[`lesson_${id}`] ?? '').join(' ') === phrase);
+        if (named?.id) {
+          return { url: entry.url + '#' + named.id, title: entry.meta![`lesson_${named.id}`]!,
+            excerpt: escapeExcerpt(named.text) };
+        }
         const lesson = entry.sub_results?.find(section =>
           section.anchor?.element === 'h4' && section.anchor.id &&
           section.url === entry.url + '#' + section.anchor.id &&
-          tokenize(section.title).join(' ') === tokenize(query).join(' '));
+          tokenize(section.title).join(' ') === phrase);
         if (lesson) {
           return { url: lesson.url, title: lesson.title,
             excerpt: escapeExcerpt(lesson.plain_excerpt?.replace(lesson.title, '').trim() || title) };

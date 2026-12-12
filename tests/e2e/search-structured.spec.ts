@@ -512,3 +512,16 @@ test('a paper linked only from a company profile has no technical chapter matche
   await page.goto(`${BASE}/companies/unitree/`);
   await expect(page.locator('a[href*="arxiv.org/"][href*="2509.14139"]').first()).toBeAttached();
 });
+
+test('a lesson from search lands on its question and controls on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const query of ['How do robots learn new tasks?', 'Learning from a puppeteer']) {
+    await page.goto(`${BASE}/search/?q=${encodeURIComponent(query)}`);
+    const link = page.locator('main li a').first();
+    await expect(link).toHaveAttribute('href', '/how-robots-work/#puppeteer');
+    await link.click();
+    await expect(page.locator('h2#puppeteer')).toBeInViewport();
+    await expect(page.locator('[data-x="start"]')).toBeInViewport();
+  }
+});

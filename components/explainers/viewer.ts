@@ -333,7 +333,9 @@ export async function startExplainers(
   // Until the viewer starts, native fragments lead straight to the written lessons.
   // Once it takes over, the active viewer heading owns the same shareable address.
   const writtenHeadings = root.querySelectorAll<HTMLElement>('[data-explainer-text] > h4[id]');
-  const initialTarget = [...writtenHeadings].find(heading => heading.matches(':target'));
+  // Client navigation can install the fragment before these headings
+  // exist. The browser then has a hash but no CSS :target.
+  const initialTarget = [...writtenHeadings].find(heading => heading.id === location.hash.slice(1));
   const writtenFold = root.querySelector<HTMLDetailsElement>('[data-explainer-words] > details');
   const textWasOpen = writtenFold?.open;
   for (const heading of writtenHeadings) heading.removeAttribute('id');
