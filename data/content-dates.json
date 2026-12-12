@@ -287,10 +287,10 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-12T20:01:02Z"
+      "modified": "2026-12-12T20:35:24Z"
     },
     "/manipulation/": {
-      "modified": "2026-12-06T22:51:21Z"
+      "modified": "2026-12-12T20:35:24Z"
     },
     "/classical/": {
       "modified": "2026-12-06T22:51:21Z"
@@ -329,7 +329,7 @@
       "modified": "2026-12-06T14:59:03Z"
     },
     "/how-robots-work/": {
-      "modified": "2026-12-05T05:20:20Z"
+      "modified": "2026-12-12T20:35:24Z"
     },
     "/glossary/": {
       "modified": "2026-12-07T00:38:48Z"

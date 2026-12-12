@@ -31,14 +31,17 @@ export default function HowRobotsWorkPage() {
       <div data-pagefind-body className="mb-8 max-w-[68ch]">
         <h1
           data-tektur-role="page-h1"
+          data-pagefind-meta={`title:${STANDALONE_SEO_TITLES.howRobotsWork}`}
           className="font-display-page text-3xl tracking-tight text-text"
         >
           How robots work
         </h1>
-        <p className="mt-3 font-serif text-[1.0625rem] leading-relaxed text-text-dim">
-          Which motor holds an arm out straight? What changes when a rover
-          spots a landmark? Choose a lesson, predict the result, then explore
-          the model or read the steps in words.
+        <p
+          data-pagefind-meta="summary"
+          className="mt-3 font-serif text-[1.0625rem] leading-relaxed text-text-dim"
+        >
+          Learn robotics without owning a robot. Use the controls below the
+          arm to take it apart and find its six motors.
         </p>
       </div>
       <HowRobotsWork />

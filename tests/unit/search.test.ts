@@ -16,6 +16,15 @@ function fakeResult(data: PagefindResultData): PagefindResult {
 }
 
 describe('toSearchHits', () => {
+  it('uses the guide introduction for its title but keeps specific lesson matches', async () => {
+    const meta = { title: 'Learn Robotics in 3D', summary: 'Take apart an arm & find its motors.' };
+    const results = [fakeResult({ url: '/how-robots-work/', meta,
+      content: 'Learn robotics. Take apart an arm. How does a drone fly?', excerpt: 'How does a drone fly?' })];
+    const excerpt = async (q: string) => (await toSearchHits({ results }, q))[0].excerpt;
+    expect(await excerpt('learn robotics')).toBe('Take apart an arm &amp; find its motors.');
+    expect(await excerpt('drone')).toBe('How does a drone fly?');
+  });
+
   it('opens a single matching article section and retains page-level results for broader queries', async () => {
     const url = '/data-hardware/open-source-robotics/';
     const title = 'Open-Source Robotics Projects';
@@ -750,6 +759,8 @@ describe('reader questions in prose search', () => {
   });
 
   it.each([
+    ['how to learn robotics', 'learn robotics'],
+    ['How can I learn robotics without owning a robot?', 'learn robotics without owning a robot?'],
     ['robot simulator wiki', 'robot simulator'],
     ['robotic kinematics WIKI', 'robotic kinematics'],
     ['Shadow Robot on Robot Wiki', 'Shadow Robot'],
@@ -766,6 +777,17 @@ describe('reader questions in prose search', () => {
       return { results: [] };
     }, input);
     expect(terms[0]).toBe(subject);
+  });
+
+  it('uses complete definitions and public article names without dropping extra qualifiers', async () => {
+    const leading = async (query: string) =>
+      (await searchPagefind(async () => ({ results: [] }), query))[0];
+    expect(await leading('What is robot learning?')).toMatchObject({
+      url: '/manipulation/', excerpt: expect.stringContaining('Robot learning is '),
+    });
+    expect((await leading('robot learning roadmap'))?.url).toBe('/manipulation/robot-learning-roadmap/');
+    expect(await leading('What is robot learning from XQ90?')).toBeUndefined();
+    expect(await leading('robot learning roadmap 2030')).toBeUndefined();
   });
 
   it.each(['robotic kinematics', 'robotics kinematics', 'kinematics of robotics'])(

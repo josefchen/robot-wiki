@@ -48,7 +48,7 @@ const SITE_TITLE_SUFFIX = ` | ${PUBLIC_IDENTITY}`;
 /* The subset of the Pagefind runtime API this app consumes. */
 export interface PagefindResultData {
   url: string;
-  meta?: { title?: string };
+  meta?: { title?: string; summary?: string };
   anchors?: { element: string; id?: string; text: string; location: number }[];
   excerpt?: string;
   plain_excerpt?: string;
@@ -377,6 +377,12 @@ function escapeExcerpt(text: string) {
  * its short description, and half of the next sentence. Only replace that
  * kind of window. A match inside the article keeps Pagefind's own context. */
 function resultExcerpt(entry: PagefindResultData, title: string, query: string) {
+  // An explainer includes every lesson. A window across two different
+  // lessons can be misleading when the reader searched for the whole guide.
+  const summary = entry.meta?.summary?.trim();
+  if (summary && (titleWeight(query, title) === 2 || contentPhraseWeight(query, summary))) {
+    return escapeExcerpt(summary);
+  }
   const plain = entry.plain_excerpt;
   const content = entry.content;
   const original = entry.excerpt ?? '';
@@ -457,6 +463,9 @@ async function preferQualifiedTitle(query: string, hits: SearchHit[]) {
   const { publishedModules } = await import('../data/modules');
   const article = publishedModules().find((entry) => {
     const title = tokenize(entry.title).join(' ');
+    // An article's public slug may spell out the topic in the reader's
+    // words even when the heading names its audience (e.g. a curriculum).
+    if (qualifier && entry.slug.replaceAll('-', ' ') === phrase) return true;
     return qualifier ? title === (qualifier[1] ?? qualifier[2])
       : title.replace(/ for robotics$/, '') === `${validation![1]} evaluation`;
   });
@@ -554,7 +563,10 @@ export async function searchPagefind(lookup: PagefindLookup, input: string): Pro
   const subject = fileQuestion?.[1];
   const fileQuery = subject && /\b(?:cad|step|connector|flange|m8)\b/i.test(subject)
     && tokenize(subject).some(word => /\d/u.test(word) && /\p{L}/u.test(word)) ? subject : indexedQuery;
-  let strict = await preferQualifiedTitle(fileQuery, await toSearchHits(await lookup(fileQuery), fileQuery));
+  // Preserve the full activity and its constraints. Asking how to learn
+  // something needn't require the introductory words to occur on the page.
+  const topic = fileQuery.replace(/^how (?:to|(?:can|do) (?:i|we)) (?=learn\s)/iu, '');
+  let strict = await preferQualifiedTitle(topic, await toSearchHits(await lookup(topic), topic));
   // Papers and readers use “sim2real” for the wiki’s “sim-to-real”. Keep any
   // literal results first, and keep the reader's other terms in the lookup.
   if (!strict.length) {
@@ -563,9 +575,23 @@ export async function searchPagefind(lookup: PagefindLookup, input: string): Pro
       strict = await toSearchHits(await lookup(expanded), expanded, RESULT_LIMIT, /\bsim[\s\p{Pd}]+to[\s\p{Pd}]+real\b/iu);
     }
   }
+  // A domain's first sentence can directly define the entire subject.
+  // Don't reduce longer questions to a partial keyword match.
+  const definition = /^what is (.+?)[?？]?$/iu.exec(query);
+  const exact = exactSearchQuestion(query);
+  if (definition && !exact) {
+    const { DOMAIN_META, DOMAINS } = await import('../data/modules');
+    const phrase = definition[1].toLowerCase() + ' is ';
+    const domain = DOMAINS.find(key => DOMAIN_META[key].description.toLowerCase().startsWith(phrase));
+    if (domain) {
+      const url = `/${domain}/`;
+      const meta = DOMAIN_META[domain];
+      const lead = { url, title: meta.name, excerpt: escapeExcerpt(meta.description) };
+      return [lead, ...strict.filter(hit => hit.url.split('#')[0] !== url)].slice(0, RESULT_LIMIT);
+    }
+  }
   const terms = questionTerms(query);
   const ordinaryHits = () => strict.length || !terms.length ? strict : partialQuestionHits(lookup, terms);
-  const exact = exactSearchQuestion(query);
   const question = exact || relatedSearchQuestion(query, strict.length > 0);
   if (question) {
     const path = question.href.split('#')[0];
