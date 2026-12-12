@@ -121,11 +121,11 @@ export default {
     return {
       steps: [
         { text: STEP_TEXT[0],
-          enter: async () => { reset(); stage.focus(arm.root); cup.visible = false; arm.setPose(HOME); shoulder.set(HOME.shoulder_lift); tracePts.length = 0; shoulder.show(true); handLabel.show(true); ui.hint('Move the slider'); ui.readout(''); await stage.view([0.12, 0.14, 0], [0.12, 0.28, 0.8], 1); } },
+          enter: async () => { reset(); stage.focus(arm.root); cup.visible = false; arm.setPose(HOME); shoulder.set(HOME.shoulder_lift); tracePts.length = 0; shoulder.show(true); handLabel.show(true); ui.readout(''); await stage.view([0.12, 0.14, 0], [0.12, 0.28, 0.8], 1); } },
         { text: STEP_TEXT[1],
           enter: async () => { const current = reset(); stage.focus(arm.root, cup); arm.setPose(HOME); cupLabel.set('Cup').tone('focus').show(true);
             await moveCup(new THREE.Vector3(0.22, 0, 0.0)); if (current !== visit) return;
-            state = 'drag'; enableCup(); ui.hint('Move the cup by dragging or using the sliders');
+            state = 'drag'; enableCup();
             await stage.view(SIDE.t, [0.45, 0.4, 0.85], 1); } },
         { text: STEP_TEXT[2],
           enter: async () => { const current = reset(); stage.focus(arm.root, cup, cloud); state = 'idle';
@@ -148,7 +148,7 @@ export default {
           enter: async () => { reset(); stage.focus(arm.root, ghost.root, cup); state = 'idle';
             cup.position.set(0.2, 0, 0.0); arm.setPose({ ...HOME, elbow_flex: 1.2, shoulder_lift: -1.0 }); arm.solveIK(grab()); solA = arm.getPose();
             arm.setPose({ ...HOME, shoulder_lift: 0.6, elbow_flex: -1.2, wrist_flex: 1.6 }); arm.solveIK(grab(), { iterations: 60 }); solB = arm.getPose();
-            ghost.root.visible = true; sol.show(true); sol.set('a'); showSolution('a'); cupLabel.set('Same cup').tone('focus').show(true);
+            ghost.root.visible = true; sol.show(true); sol.set('a'); showSolution('a');
             await stage.view([0.12, 0.13, 0], [0.12, 0.2, 0.8], 1.1); } },
         { text: STEP_TEXT[4],
           enter: async () => { reset(); stage.focus(arm.root, cup); state = 'drag'; arm.setPose(HOME); cup.position.set(0.22, 0, 0.06); solve(); cupLabel.show(true); enableCup(); ui.hint('Move the cup by dragging or using the sliders');

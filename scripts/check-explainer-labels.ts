@@ -8,7 +8,7 @@
  * step to the last with Next, answering the guess and reading its reveal, then back to the first with
  * Back, at 1280 x 800 and at 390 x 844 with touch. At every settled step it reads each visible stage
  * label (the anchored labels, the interaction prompt and the part card) and fails when two of their
- * boxes intersect, or a box runs past the stage or is clipped by an ancestor. Each message names the
+ * boxes intersect, a box runs past the stage, or a prompt repeats a control or instruction. Each message names the
  * explainer, step, width and labels.
  *
  * --fixture puts two labels on one anchor and one beyond the stage edge on the open stage instead.
@@ -46,7 +46,7 @@ type Visit = { explainer: string; step: string; width: number; labels: StageLabe
 const visits: Visit[] = [];
 
 // Runs in the page: every visible stage label, as boxes relative to the stage.
-function readStage(): { width: number; height: number; labels: StageLabel[] } {
+function readStage(): { width: number; height: number; labels: StageLabel[]; instructions: string[] } {
   const stage = document.querySelector('[data-x="stage"]') as HTMLElement;
   const frame = stage.getBoundingClientRect();
   const shown = (el: HTMLElement) => {
@@ -78,7 +78,9 @@ function readStage(): { width: number; height: number; labels: StageLabel[] } {
         w: box.width, h: box.height, clippedBy: clipper(box) });
     }
   }
-  return { width: frame.width, height: frame.height, labels };
+  const instructions = [...column.querySelectorAll<HTMLElement>('[data-step-text], [data-controls] button')]
+    .filter(shown).flatMap((el) => el.innerText.split(/[.?!]\s+/));
+  return { width: frame.width, height: frame.height, labels, instructions };
 }
 
 type Hook = { ready: boolean; live?: boolean; busy: boolean; moving?: boolean; steps: number };

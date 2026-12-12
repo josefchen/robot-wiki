@@ -252,10 +252,8 @@ export async function startExplainers(
       status.hidden = false;
       status.textContent = NO_WEBGL;
     }
-    for (const [name, text] of [['kicker', words.kicker], ['question', words.question]] as const) {
-      const el = optional(name);
-      if (el) el.textContent = text;
-    }
+    const question = optional('question');
+    if (question) question.textContent = words.question;
     $('sentence').textContent = words.takeaway;
     const concept = $('concept');
     const { term, href } = words.concept;
@@ -265,7 +263,7 @@ export async function startExplainers(
     link.textContent = term;
     brand.link(link);
     concept.replaceChildren(lead, link, `${tail}.`);
-    $('checkQ').textContent = `Check yourself: ${words.selfCheck.q}`;
+    $('checkQ').textContent = words.selfCheck.q;
     $('checkA').textContent = words.selfCheck.a;
     if (mod || howFold?.open) void fillHow(entry, mod ?? undefined).catch(() => {});
     const idx = EXPLAINER_ORDER.indexOf(entry);

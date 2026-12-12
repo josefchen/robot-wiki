@@ -6,6 +6,16 @@ import { labelProblems, type StageLabel } from '../../lib/explainer-labels';
 type Item = { ax: number; ay: number; w: number; h: number; text: string };
 const STAGE = { width: 708, height: 443 };
 
+it('flags redundant prompts and keeps labels that locate parts or explain a new interaction', () => {
+  const stage = { ...STAGE, instructions: ['Move', 'Select a part.', 'Hand'] };
+  const check = (text: string, kind: StageLabel['kind'] = 'prompt') =>
+    labelProblems([{ text, kind, x: 10, y: 10, w: 120, h: 20 }], stage);
+  expect(check('Press Move')).toHaveLength(1);
+  expect(check('Select a part')).toHaveLength(1);
+  expect(check('Hand', 'label')).toEqual([]);
+  expect(check('Drag the hand to tilt it')).toEqual([]);
+});
+
 const asLabels = (items: Item[], boxes: { x: number; y: number; w: number; h: number }[]): StageLabel[] =>
   items.map(({ text }, i) => ({ kind: 'label', text, ...boxes[i] }));
 

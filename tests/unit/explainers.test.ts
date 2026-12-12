@@ -32,9 +32,8 @@ describe('the explainer catalog', () => {
 describe.each(ORDER)('the words of #%s', (id) => {
   const w = EXPLAINER_WORDS[id as keyof typeof EXPLAINER_WORDS];
 
-  it('ask a question under a small kicker and register one takeaway sentence', () => {
+  it('open with the question and register one takeaway sentence', () => {
     expect(w.question).toMatch(/^[A-Z].*\?$/);
-    expect(w.kicker.length).toBeLessThanOrEqual(48);
     expect(w.takeaway).toMatch(/^[A-Z][^.?!]*[.]$/);
   });
 

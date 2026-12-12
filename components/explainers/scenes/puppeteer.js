@@ -370,7 +370,7 @@ export default {
         { text: STEP_TEXT[0],
           enter: async () => {
             reset(); stage.focus(leader.root, follower.root); driver = 'drag'; drag.enable(true); syncHand(); handPosition.show();
-            leaderLabel.show(true); followerLabel.show(true); handLabel.show(true); ui.hint('Move the hand by dragging or using the sliders');
+            followerLabel.show(true); handLabel.show(true); ui.hint('Drag the hand or use the sliders');
             const current = handRevision;
             await home();
             if (current !== handRevision) return;

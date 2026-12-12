@@ -63,7 +63,6 @@ export function HowRobotsWork() {
 
         <section className="explainer guide-lesson" data-x="explainer">
           <header>
-            <p className="kicker" data-x="kicker" />
             <h2 data-x="question" tabIndex={-1}>
               Loading…
             </h2>

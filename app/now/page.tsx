@@ -64,16 +64,15 @@ function RoboticsPosts() {
       {/* A fragment on the contents lets the browser expand the list without JavaScript. */}
       <div id="robotics-on-x" className="scroll-mt-14">
         <p className="max-w-[40rem] text-[15px] leading-relaxed">
-          We picked {REVIEWED_POSTS.length} of {candidates} posts from {profiles} public accounts between{' '}
-          {formatDateSpan(from, through)}. We sorted this selection by the rounded view counts X showed on{' '}
-          {formatShortDate(through)}.
+          We reviewed {candidates} posts from {profiles} public accounts between {formatDateSpan(from, through)}.
+          Counts are rounded as of {formatShortDate(through)}.
         </p>
         <ol className="mt-2 max-w-[48rem]" role="list">
           {REVIEWED_POSTS.map(({ date, views, title, url, note, reference }) => (
             <li key={url} className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:gap-5">
               <div className="flex items-baseline justify-between text-[14px] tabular-nums sm:flex-col sm:justify-start">
-                <span className="font-medium">{views} views</span>
-                <time dateTime={date} className="text-text-dim">{formatShortDate(date)}</time>
+                <span className="font-medium">{views}<span className="sr-only"> views</span></span>
+                <time dateTime={date} className="text-text-dim">{formatShortDate(date).replace(/ \d{4}$/, '')}</time>
               </div>
               <div>
                 <SourceLink url={url} title={title} label={title} className="text-[16px] font-medium" />

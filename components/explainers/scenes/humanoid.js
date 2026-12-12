@@ -102,16 +102,14 @@ export default {
     // Labels (at most three at a time).
     const wp = (obj, off = [0, 0, 0]) => () => obj.localToWorld(new THREE.Vector3(...off));
     const L = {
-      g1: stage.label('Unitree G1', wp(H.head, [0, 0.1, 0])),
       legs: stage.label('Legs: 12 motors', wp(H.legs[0].knee, [0.08, 0, 0]), { tone: 'focus' }),
       arms: stage.label('Arms: 10 motors', wp(H.arms[1].elbow, [-0.03, 0, 0])),
       waist: stage.label('Waist: 1 motor', wp(H.waistMotor, [0, 0, 0])),
       hands: stage.label('Three-finger hands: 14 motors', wp(H.hands[1], [0, -0.05, 0]), { tone: 'focus' }),
       knee: stage.label('Knee: the strongest motor', wp(H.legs[0].knee, [0.08, 0, 0.03]), { tone: 'focus' }),
-      weight: stage.label('Weight pulling down: about 35 kilograms', () => H.com().add(new THREE.Vector3(0, 0.08, 0))),
+      weight: stage.label('Gravity pulls down', () => H.com().add(new THREE.Vector3(0, 0.08, 0))),
       battery: stage.label('Battery: about 2 hours', wp(H.battery, [0, -0.02, 0.03]), { tone: 'focus' }),
-      computer: stage.label('Computer: controls the motors', wp(H.computer, [0, 0.02, 0.02])),
-      cover: stage.label('Chest cover', () => new THREE.Box3().setFromObject(H.cover).getCenter(new THREE.Vector3())),
+      computer: stage.label('Computer', wp(H.computer, [0, 0.02, 0.02])),
     };
     const labels = (...on) => { for (const [k, l] of Object.entries(L)) l.show(on.includes(k)); };
     labels();
@@ -133,10 +131,10 @@ export default {
       model.selected = p && p !== model.selected ? p : null;
     };
     const offClick = stage.onClick((ray) => { if (tapOn) tapPart(model.pick(ray)); });
-    const tally = () => ui.readout('Motors: legs <b>12</b>, arms <b>10</b>, waist <b>1</b>. That is all <b>23</b>; the standard hands and the torso have none.');
+    const tally = () => ui.readout('That is all <b>23</b> motors. The standard hands are fixed.');
 
     const reset = () => {
-      tapOn = false; model.selected = null; ui.card(null); ui.hint(''); ui.readout('');
+      tapOn = false; model.selected = null; ui.card(null); ui.readout('');
       labels(); weight.visible = false; ctx.visible = false;
       paint([]); setCover(0); H.pose();
     };
@@ -144,8 +142,8 @@ export default {
     return {
       steps: [
         { text: STEP_TEXT[0],
-          enter: async () => { const my = ++epoch; reset(); ctx.visible = true; labels('g1'); stage.focus(H.root, ctx);
-            ui.readout('The G1, made by the company Unitree: <b>1.32 meters</b> tall, about <b>35 kilograms</b>.');
+          enter: async () => { const my = ++epoch; reset(); ctx.visible = true; stage.focus(H.root, ctx);
+            ui.readout('The Unitree G1 stands <b>1.32 meters</b> tall and weighs about <b>35 kilograms</b>.');
             // Frame the robot as it will stand once put back together, with its doorway and stairs.
             const was = model.explode; model.setExplode(0);
             const framing = stage.fit([H.root, ctx], [0.5, 0.3, 1], { margin: 0.86, duration: 1.2 });
@@ -157,17 +155,17 @@ export default {
             shot([0, 0.72, 0], [0.32, 0.18, 1], 1.15, 1.6, 1.1);
             await ui.predict({ question: 'Where do most of its 23 motors go?', answer: 'legs',
               options: [{ id: 'legs', label: 'Legs' }, { id: 'arms', label: 'Arms' }, { id: 'hands', label: 'Hands' }, { id: 'torso', label: 'Torso' }],
-              explain: 'The legs: 12 of the 23, over half. The arms have 10 and the waist 1. The standard hands are fixed, with no motors.' });
+              explain: 'Each leg needs six motors to position the hip, knee and ankle. Together the legs use more than half the motors.' });
             if (my !== epoch) return;
             paint(['legs']); labels('legs', 'arms', 'waist'); tally();
-            tapOn = true; ui.hint('Tap a part of the body'); ui.parts(ORDER.map((id) => parts.find((p) => p.id === id)), tapPart, (p) => model.selected === p); },
-          leave: () => { tapOn = false; ui.hint(''); ui.card(null); ui.parts(null); } },
+            tapOn = true; ui.parts(ORDER.map((id) => parts.find((p) => p.id === id)), tapPart, (p) => model.selected === p); },
+          leave: () => { tapOn = false; ui.card(null); ui.parts(null); } },
         { text: STEP_TEXT[2],
           enter: async () => { ++epoch; reset(); stage.focus(H.root);
             model.animateExplode(0, 0.6);
             paint(['legs']); paintMeshes(H.kneeMotors, stage.mats.focus);
             labels('knee', 'weight');
-            ui.readout('The knees have the strongest motors. Each arm can carry only about <b>2 kilograms</b>.');
+            ui.readout('Each arm can carry about <b>2 kilograms</b>.');
             const place = () => { const c = H.com(); weight.set(c, down, 0.5); };
             place(); weight.visible = true;
             shot([0, 0.64, 0], [0.85, 0.3, 1], 1.0, 1.5, 1.0);
@@ -177,10 +175,10 @@ export default {
           enter: async () => { const my = ++epoch; reset(); stage.focus(H.battery, H.computer);
             model.animateExplode(0, 0.5);
             paint(['torso'], { fade: true }); paintMeshes([H.battery], stage.mats.focus); paintMeshes([H.computer], stage.mats.dark);
-            ui.readout('One charge lasts about <b>2 hours</b>. Then a person can swap in a charged battery.');
+            ui.readout('A person can swap the depleted battery for a charged one.');
             shot([0, 1.0, 0.06], [-0.55, 0.28, 1], 0.72, 0.8, 1.0);
             await tw(1.0, (k) => setCover(k)); if (my !== epoch) return;
-            labels('battery', 'computer', 'cover'); } },
+            labels('battery', 'computer'); } },
         { text: STEP_TEXT[4],
           enter: async () => { const my = ++epoch; reset(); stage.focus(H.root);
             model.animateExplode(0, 0.5);

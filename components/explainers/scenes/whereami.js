@@ -229,7 +229,7 @@ export default {
       pin.visible = false; readCloud.visible = false; sight.visible = false; other.visible = false; before.visible = false; otherInfo = null;
       L.cloud.set('Cloud of doubt'); marks.forEach((m) => { m.visible = true; });
       hideLabels(); moveBtn.show(false); lookBtn.show(false); sensor.show(false); moveBtn.set('Move');
-      ui.readout(''); ui.hint(''); onSensor = () => {};
+      ui.readout(''); onSensor = () => {};
       return epoch;
     };
     const driveTo = async (n, animate) => { for (let i = 0; i < n; i++) { const my = epoch; await move(animate); if (my !== epoch) return false; } return true; };
@@ -258,7 +258,7 @@ export default {
             busy = true;
             for (let i = 0; i < 3; i++) { await move(true); if (my !== epoch) return; }
             say(moveText());
-            busy = false; moveBtn.show(true); ui.hint('Press Move');
+            busy = false; moveBtn.show(true);
           } },
         { text: STEP_TEXT[1],
           enter: async () => {
@@ -295,7 +295,7 @@ export default {
             };
             onSensor = compare;
             L.cloud.set('Cloud after looking').show(true); L.reading.show(true); stage.focus(cloud, other, readCloud, pin, dot);
-            sensor.set('poor'); sensor.show(true); ui.hint('Switch the sensor');
+            sensor.set('poor'); sensor.show(true);
             await compare('poor'); if (my !== epoch) return;
             await frame([0.08, 0.1, -0.22], [0.12, 1.3, 1], 0.68, 0.5, 1.0);
           },
@@ -306,7 +306,7 @@ export default {
             await look('good', { animate: false }); await move(false); if (my !== epoch) return;
             say('Move to add wheel uncertainty. Look to take a fresh landmark reading and compare its effect on the cloud and the position error.'); stage.focus(dot, ghost.root, cloud);
             L.cloud.show(true); L.truth.show(true);
-            moveBtn.show(true); lookBtn.show(true); ui.hint('Move, then Look');
+            moveBtn.show(true); lookBtn.show(true);
             await (narrow() ? frame([0.65, 0.2, -0.3], [0.1, 0.95, 1], 0.95, 0.7, 1.1) : frame([0.85, 0.2, -0.3], [0.1, 0.9, 1], 1.25, 0.7, 1.1));
           } },
       ],

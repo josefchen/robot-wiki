@@ -1,5 +1,5 @@
 /**
- * Geometry rules for the explainer stage labels, shared by the step sweep
+ * Readability rules for the explainer stage labels, shared by the step sweep
  * (scripts/check-explainer-labels.ts) and its unit tests.
  *
  * A stage label is an anchored label, the interaction prompt or the part card drawn over the stage.
@@ -21,9 +21,19 @@ const SLACK = 0.5;
 
 const name = (label: StageLabel) => `"${label.text.replace(/\s+/g, ' ').trim().slice(0, 60)}"`;
 
-export function labelProblems(labels: StageLabel[], stage: { width: number; height: number }): string[] {
+export function labelProblems(labels: StageLabel[], stage: { width: number; height: number; instructions?: string[] }): string[] {
   const problems: string[] = [];
+  const normalize = (text: string) => text.toLowerCase().trim().replace(/[.!?]+$/, '').replace(/\s+/g, ' ');
+  const instructions = new Set(stage.instructions?.map(normalize));
   for (const label of labels) {
+    // A callout can locate a named object. A prompt that just repeats
+    // the visible step or a button adds no spatial information.
+    if (label.kind === 'prompt') {
+      const prompt = normalize(label.text);
+      if (instructions.has(prompt) || instructions.has(prompt.replace(/^(press|tap|click) /, ''))) {
+        problems.push(`${name(label)} repeats an instruction or control`);
+      }
+    }
     const past = [
       ['left', -label.x],
       ['top', -label.y],

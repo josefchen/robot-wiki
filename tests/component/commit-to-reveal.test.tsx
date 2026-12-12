@@ -37,6 +37,7 @@ describe('SelfCheck (CommitToReveal primitive)', () => {
     setup();
     const fieldsets = document.querySelectorAll('fieldset');
     expect(fieldsets).toHaveLength(1);
+    expect(document.querySelector('[data-self-check]')?.firstElementChild).toBe(fieldsets[0]);
     const legend = within(fieldsets[0]).getByText(fixture.prompt);
     expect(legend.tagName).toBe('LEGEND');
     const radios = within(fieldsets[0]).getAllByRole('radio') as HTMLInputElement[];
