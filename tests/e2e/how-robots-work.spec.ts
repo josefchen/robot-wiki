@@ -48,6 +48,23 @@ test.describe('how robots work', () => {
     }
   });
 
+  test('a direct link keeps the last lesson fully visible on a narrow phone', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${ROUTE}#worlds`);
+    const current = page.locator('nav.rail [aria-current="location"]');
+    await expect(current).toHaveAttribute('data-rail-id', 'worlds');
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [390, 320, 768]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect.poll(() => current.evaluate((link) => {
+        const box = link.getBoundingClientRect();
+        const rail = link.closest('nav')!.getBoundingClientRect();
+        return box.left >= rail.left - 1 && box.right <= rail.right + 1;
+      })).toBe(true);
+    }
+  });
+
   for (const viewport of VIEWPORTS) {
     for (const { id, label } of EXPLAINER_ORDER) {
       test(`${label} teaches its steps at ${viewport.name} width`, async ({ page }, testInfo) => {
