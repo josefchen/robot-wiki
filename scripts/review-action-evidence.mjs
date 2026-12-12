@@ -255,7 +255,7 @@ export async function checkSudoPicks(body, read) {
     return { url, unit: 'company video segments with zero marked failures on the first pick',
       firstTry, segments: segments.length, percent, firstMiss: firstMiss + 1, start, playerUrl,
       matches: body.includes(url) && body.includes(firstTry + ' of ' + segments.length) && body.includes(percent + '%') &&
-        body.includes('segment ' + (firstMiss + 1)) && body.includes(timestamp) && body.includes(playerUrl) &&
+        body.includes('segment ' + (firstMiss + 1)) && body.includes(timestamp) && body.includes('supplies the second as a fixed value') &&
         player.includes('failureCount') && /attempt2:[`'"]100\.00%[`'"]\}\}/.test(player) };
   } finally {
     dom.window.close();
