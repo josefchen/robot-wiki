@@ -291,28 +291,28 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-12T23:40:56Z"
+      "modified": "2026-12-12T23:53:34Z"
     },
     "/manipulation/": {
-      "modified": "2026-12-12T22:19:30Z"
+      "modified": "2026-12-12T23:53:34Z"
     },
     "/classical/": {
-      "modified": "2026-12-12T22:19:30Z"
+      "modified": "2026-12-12T23:53:34Z"
     },
     "/rl-sim2real/": {
-      "modified": "2026-12-12T22:19:30Z"
+      "modified": "2026-12-12T23:53:34Z"
     },
     "/world-models/": {
-      "modified": "2026-12-12T22:19:30Z"
+      "modified": "2026-12-12T23:53:34Z"
     },
     "/frontier/": {
-      "modified": "2026-12-12T22:19:30Z"
+      "modified": "2026-12-12T23:53:34Z"
     },
     "/data-hardware/": {
-      "modified": "2026-12-12T22:19:30Z"
+      "modified": "2026-12-12T23:53:34Z"
     },
     "/adjacent/": {
-      "modified": "2026-12-12T22:19:30Z"
+      "modified": "2026-12-12T23:53:34Z"
     },
     "/now/": {
       "modified": "2026-12-12T22:34:46Z"
@@ -345,16 +345,16 @@
       "modified": "2026-12-12T22:03:00Z"
     },
     "/changes/": {
-      "modified": "2026-12-12T22:19:30Z"
+      "modified": "2026-12-12T23:53:34Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"
     },
     "/about/": {
-      "modified": "2026-12-12T22:19:30Z"
+      "modified": "2026-12-12T23:53:34Z"
     },
     "/a-z/": {
-      "modified": "2026-12-12T22:47:13Z"
+      "modified": "2026-12-12T23:53:34Z"
     }
   }
 }
