@@ -12,7 +12,7 @@ citations:
   - gpt-63-astra-model-2026
   - aa-robotics-astra-2026
   - six-easy-astra-2026
-  - aa-robotics-method-2026
+  - aa-robotics-2026
   - six-easy-tasks-2026
   - six-easy-runs-2026
   - robodojo-verified-2026
@@ -65,7 +65,7 @@ On December 12, two teams reported physical robot results for GPT-6.3 Astra. Rea
 | AA-Robotics v0.1 | Mean task score with partial credit | **96 out of 100 points** <Cite id="aa-robotics-astra-2026" /> |
 | Six Easy Tasks | Attempts that met every scoring condition | **2 passes in 120 attempts** <Cite id="six-easy-astra-2026" /> |
 
-Artificial Analysis gives each task a score between 0 and 100. Its original eight tasks used a single arm with four cameras. A partly finished task can contribute to the average. The team reported 79 points for GPT-6.2 Astra and 96 for GPT-6.3 Astra on its research preview. You cannot recover a count of completed tasks from that 17-point gain <Cite id="aa-robotics-method-2026" /> <Cite id="aa-robotics-astra-2026" />.
+Artificial Analysis gives each task a score between 0 and 100. Its original eight tasks used a single arm with four cameras. A partly finished task can contribute to the average. The team reported 79 points for GPT-6.2 Astra and 96 for GPT-6.3 Astra on its research preview. You cannot recover a count of completed tasks from that 17-point gain <Cite id="aa-robotics-2026" /> <Cite id="aa-robotics-astra-2026" />.
 
 Robocurve gave a coding agent two arms and six minutes per attempt. The tasks included opening a padlock and putting a cap on a bottle. Each attempt earned either zero or one. A robot that only lined the cap up with the bottle earned zero <Cite id="six-easy-tasks-2026" />.
 
@@ -150,7 +150,7 @@ Try a second change. Move the clean cups overnight. Does the agent check the she
 
 ## When should the agent stop?
 
-A robot can finish and then undo its work. In an early AA-Robotics run, GPT-6.1 Sol built a tower that met the requirement, kept adjusting it and lost the passing result <Cite id="aa-robotics-method-2026" />. Stopping too early is common too. In RoboARCade, GPT-6 Astra wrongly declared a simulated subtask complete on 24% of attempts <Cite id="roboarcade-completion-2026" />.
+A robot can finish and then undo its work. In an early AA-Robotics run, GPT-6.1 Sol built a tower that met the requirement, kept adjusting it and lost the passing result <Cite id="aa-robotics-2026" />. Stopping too early is common too. In RoboARCade, GPT-6 Astra wrongly declared a simulated subtask complete on 24% of attempts <Cite id="roboarcade-completion-2026" />.
 
 In Mecka’s physical tests, three policies signaled completion 222 times. People accepted 143 of those attempts <Cite id="mecka-wetlabs-three-2026" />. A separate video judge can also be fooled. RoboJev gave a failed ring insertion 0.74, above its 0.5 cutoff <Cite id="robojev-video-judge-2026" />. [Recount the video judge’s decisions](/data-hardware/robojev-success-detection/#recount-the-so-101-decisions).
 

@@ -35,12 +35,6 @@ export const ADDITIONS: Citation[] = [
     url: 'https://x.com/ArtificialAnlys/status/2131542968603668871', type: 'blog',
   },
   {
-    id: 'aa-robotics-method-2026', title: 'Welcome to the era of embodied AI: Introducing AA-Robotics v0.1',
-    authors: ['Artificial Analysis'],
-    year: 2026, venue: 'Artificial Analysis, October 14', accessedOn: '2026-12-12',
-    url: 'https://artificialanalysis.ai/articles/aa-robotics', type: 'blog',
-  },
-  {
     id: 'six-easy-tasks-2026', title: 'Six Easy Tasks (SET): humans 100%, AI agents 0%',
     authors: ['Christopher Leet', 'Anton de la Fuente', 'Drew Nguyen', 'Achu Menon', 'Tzu Kit Chan', 'Jay Chooi'],
     year: 2026, venue: 'Robocurve, November 25', accessedOn: '2026-12-12',
