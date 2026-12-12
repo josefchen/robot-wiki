@@ -9,7 +9,7 @@ import { checkSourceUpdates, gitProjectHead, collectProjects, currentPaperStatus
 import { checkGuidedTouch, checkPushTExecution } from '../../scripts/review-execution-evidence.mjs';
 import { checkAriseEdits } from '../../scripts/review-action-evidence.mjs';
 import { checkRetestedArrangements } from '../../scripts/review-transfer-evidence.mjs';
-import { checkSpaceGraspArchive, checkWakeFields } from '../../scripts/review-dataset-evidence.mjs';
+import { checkNestedSample, checkSpaceGraspArchive, checkWakeFields } from '../../scripts/review-dataset-evidence.mjs';
 import { checkMarketWriting } from '../../scripts/review-market-writing.mjs';
 import { checkKonveryCapacity } from '../../scripts/review-market-prices.mjs';
 import { rankTableOverlap } from '../../scripts/review-table-overlap.mjs';
@@ -153,6 +153,25 @@ it('keeps explicit release branches separate from the default revision and from 
   expect([...projects.values()].map(p => p.branch ?? 'default')).toEqual(['default', 'release/DataFarm', 'release/datafarm']);
 });
 
+it('accepts a later scan of the same root metadata gap and detects a changed verdict', async () => {
+  const article = readFileSync(new URL('../../content/data-hardware/datasets.mdx', import.meta.url), 'utf8');
+  const scan = 'Checked 2026-12-08. Episode count unavailable. No schema to read camera streams from.';
+  const missing = 'meta/info.json is missing or unreadable (404)';
+  const check = (page: string) => checkNestedSample(article, async (url: string) => {
+    if (url.startsWith('https://datumrobotics.ai/')) return page;
+    if (url.endsWith('/samples/lerobot')) return JSON.stringify(['desk_wrist', 'flower_wrist', 'repair']
+      .map(name => ({ type: 'directory', path: 'samples/lerobot/stereo_' + name })));
+    if (!url.endsWith('info.json')) return '[{"path":"samples"}]';
+    return JSON.stringify({
+      codebase_version: 'v3.0', total_episodes: 1, total_frames: 1799, fps: 30,
+      features: { 'observation.images.main_left': { dtype: 'video' }, 'observation.images.main_right': { dtype: 'video' } },
+    });
+  });
+  expect(await check(scan + missing)).toMatchObject({ checkedOn: '2026-12-08', matches: true });
+  expect((await check(scan + '<script>' + missing + '</script>Metadata found')).matches).toBe(false);
+  expect((await check(scan.replace('Episode count unavailable', '1 episode') + missing)).matches).toBe(false);
+});
+
 it('counts two views of each simulated grasp as one sequence of frames', async () => {
   const sample = 'sponge/sponge-s26266211-d3-e000';
   const files = [
@@ -202,6 +221,18 @@ it('discovers a dated marketplace report in the publisher’s HTML index', async
   expect(next.find(p => p.index === index)?.changes).toEqual([
     { url: index + '/two', title: 'Who paid?', dateInIndex: '2026-12-05' },
   ]);
+});
+
+it('finds external announcements on a supplier’s news page without repeating its research posts', async () => {
+  const index = 'https://www.mecka.ai/news';
+  const item = (kind: string, url: string) =>
+    `<a href="${url}"><span class="kind">${kind}</span><time datetime="2026-12-08"></time><h3>Funding</h3></a>`;
+  const read = (body: string) => async (url: string) => url === index ? '<main>' + body + '</main>' : '';
+  const old = item('Announcement', '/news/series-b');
+  const post = 'https://x.com/example/status/123';
+  const prior = await checkMarketWriting(null, 'first', read(old));
+  const next = await checkMarketWriting(prior, 'second', read(old + item('Research', '/blog/paper') + item('Announcement', post)));
+  expect(next.find(p => p.index === index)?.changes).toEqual([{ url: post, title: 'Funding', dateInIndex: '2026-12-08' }]);
 });
 
 it('ranks shared passages once per pair, including two tables on one page', () => {

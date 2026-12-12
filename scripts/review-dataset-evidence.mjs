@@ -331,10 +331,17 @@ export async function checkNestedSample(article, read) {
   const rootPaths = JSON.parse(root).map(entry => entry.path);
   const dom = new JSDOM(checkPage);
   try {
-    const check = dom.window.document.body.textContent;
-    return { url, unit: 'recorded episodes, camera streams, frames and frames per second', revision, path, samples, cameras,
+    const doc = dom.window.document;
+    for (const hidden of doc.querySelectorAll('script, style, template')) hidden.remove();
+    const check = doc.body.textContent.replace(/\s+/g, ' ');
+    // Datum replaces this page on each scan. Keep the scan date in the report
+    // and compare the verdict with the nested sample independently of the date.
+    const checkedOn = check.match(/Checked (\d{4}-\d{2}-\d{2})\b/)?.[1] ?? null;
+    return { url, unit: 'recorded episodes, camera streams, frames and frames per second', checkedOn, revision, path, samples, cameras,
       frames: info.total_frames, episodes: info.total_episodes, fps: info.fps,
-      matches: check.includes('2026-12-04') && check.includes('meta/info.json is missing or unreadable (404)') &&
+      matches: checkedOn !== null && checkedOn >= '2026-12-04' &&
+        check.includes('meta/info.json is missing or unreadable (404)') &&
+        check.includes('Episode count unavailable') && check.includes('No schema to read camera streams from') &&
         rootPaths.includes('samples') && !rootPaths.includes('meta') &&
         samples.length === 3 && samples.includes('samples/lerobot/stereo_repair') &&
         info.codebase_version === 'v3.0' && info.total_episodes === 1 &&
