@@ -14,7 +14,13 @@ const ORDER = ['arm', 'humanoid', 'hand', 'reaching', 'upright', 'flying', 'path
 describe('/how-robots-work/ page', () => {
   it('has the title, description and learning-resource JSON-LD', () => {
     const { container } = render(<HowRobotsWorkPage />);
-    expect(String(metadata.title)).toMatch(/^How Robots Work: /);
+    expect(metadata.title).toBe('Learn Robotics in 3D: How Robots Work');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveAttribute(
+      'data-pagefind-meta', `title:${metadata.title}`,
+    );
+    expect(container.querySelector('[data-pagefind-meta="summary"]')).toHaveTextContent(
+      'Learn robotics without owning a robot.',
+    );
     expect(String(metadata.description).length).toBeGreaterThanOrEqual(70);
     expect(String(metadata.description).length).toBeLessThanOrEqual(155);
     const ld = JSON.parse(container.querySelector('script[type="application/ld+json"]')!.textContent!);

@@ -5,6 +5,7 @@ import { HomeSearch } from '@/components/home/home-search';
 import { HowMade } from '@/components/home/how-made';
 import { LatestChanges } from '@/components/home/latest-changes';
 import { StartHere } from '@/components/home/start-here';
+import { IntentLink } from '@/components/ui/intent-link';
 import { materialAttributes } from '@/lib/site-materials';
 import { startHere } from '@/lib/featured-article';
 import { formatCount, homeCounts } from '@/lib/home-counts';
@@ -100,11 +101,18 @@ export default function Home() {
         id="contents"
         aria-labelledby="contents-heading"
         data-pagefind-body
-        className="home-frame home-section home-contents"
+        className="home-frame home-section home-contents grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 [&>.home-index]:col-span-full"
       >
         <h2 id="contents-heading" data-tektur-role="section-display" className="section-h2 home-h2">
           Contents
         </h2>
+        <IntentLink
+          href="/how-robots-work/"
+          data-brand-control-id="control:link-focus"
+          className="ink-link justify-self-end text-right"
+        >
+          Learn robotics in 3D
+        </IntentLink>
         <ContentsIndex />
       </section>
 

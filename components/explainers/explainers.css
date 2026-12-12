@@ -213,6 +213,8 @@
   .explainers .ctl-position input { width: 100%; }
   .explainers .layout { font-size: 17px; }
   .explainers .stage { aspect-ratio: 4 / 5; }
+  /* Keep the reduced-motion start button in view above the arm on phones. */
+  .explainers .guide-lesson .stage[data-mode='poster'] .start { top: 16px; bottom: auto; }
   .explainers .card { position: static; width: auto; margin-top: 8px; }
   .explainers .steps { grid-template-columns: minmax(0, 1fr); }
   .explainers .step-text { font-size: 18px; }

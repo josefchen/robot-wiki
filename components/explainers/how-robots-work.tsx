@@ -52,7 +52,7 @@ export function HowRobotsWork() {
                       data-brand-control-id="control:link-focus"
                     >
                       <span className="n">{++n}</span>
-                      <span>{label}</span>
+                      <span data-pagefind-body data-pagefind-meta={`lesson_${id}`}>{label}</span>
                     </a>
                   </li>
                 ))}

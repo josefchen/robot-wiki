@@ -79,11 +79,11 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: [],
   },
   '/how-robots-work/': {
-    title: 'How Robots Work: Interactive 3D Explainers',
+    title: 'Learn Robotics in 3D: How Robots Work',
     headTerm: 'how robots work',
     description:
-      'How robots work, in interactive 3D explainers: guess first, then drag, push or tilt a robot model to see why, with a source for every number.',
-    queries: [],
+      'Learn robotics without buying a robot. Explore how robots work in 12 free browser lessons, from moving an arm to teaching a robot to walk.',
+    queries: ['learn robotics', 'how robots work', 'robotics for beginners'],
   },
   '/glossary/': {
     title: 'Robotics Glossary: Robot Learning Terms Defined',
@@ -152,8 +152,8 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Robot Learning and Manipulation Policies',
     headTerm: 'robot learning',
     description:
-      'Guides to robot learning for manipulation: behavior cloning, action chunking, diffusion policy, VLA models, RL fine-tuning and cross-embodiment transfer.',
-    queries: ['robot learning manipulation', 'learned robot manipulation policies'],
+      'Robot learning trains robots to choose actions from examples or feedback. See how a pair of arms learned to open a cup, then compare training methods.',
+    queries: ['robot learning', 'robot learning manipulation', 'learned robot manipulation policies'],
   },
   '/manipulation/bc-foundations/': {
     title: 'Behavior Cloning, DAgger and Compounding Error',
