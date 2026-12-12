@@ -1,14 +1,14 @@
 {
   "manipulation/bc-foundations": {
-    "words": 1680,
+    "words": 1678,
     "minutes": 8
   },
   "manipulation/action-chunking": {
-    "words": 1957,
+    "words": 1955,
     "minutes": 10
   },
   "manipulation/diffusion-policy": {
-    "words": 1277,
+    "words": 1271,
     "minutes": 6
   },
   "manipulation/vla-models": {
@@ -16,7 +16,7 @@
     "minutes": 9
   },
   "manipulation/pi-line": {
-    "words": 1581,
+    "words": 1579,
     "minutes": 8
   },
   "manipulation/generalist-policies": {
@@ -76,7 +76,7 @@
     "minutes": 6
   },
   "rl-sim2real/parallel-sim-rl": {
-    "words": 1380,
+    "words": 1373,
     "minutes": 7
   },
   "rl-sim2real/sim2real-transfer": {
@@ -84,11 +84,11 @@
     "minutes": 16
   },
   "rl-sim2real/legged-locomotion": {
-    "words": 2280,
+    "words": 2274,
     "minutes": 11
   },
   "rl-sim2real/humanoid-wbc": {
-    "words": 1932,
+    "words": 1937,
     "minutes": 10
   },
   "rl-sim2real/motion-retargeting": {
@@ -152,7 +152,7 @@
     "minutes": 13
   },
   "data-hardware/hardware-taxonomy": {
-    "words": 3753,
+    "words": 3750,
     "minutes": 19
   },
   "data-hardware/teleop-rigs": {
@@ -164,7 +164,7 @@
     "minutes": 12
   },
   "data-hardware/industrial-deployment": {
-    "words": 2773,
+    "words": 2770,
     "minutes": 14
   },
   "data-hardware/robot-learning-stack": {
@@ -204,8 +204,8 @@
     "minutes": 10
   },
   "classical/state-estimation": {
-    "words": 2502,
-    "minutes": 13
+    "words": 2496,
+    "minutes": 12
   },
   "classical/grasp-planning": {
     "words": 2121,
@@ -216,7 +216,7 @@
     "minutes": 11
   },
   "classical/scene-representation": {
-    "words": 2000,
+    "words": 1998,
     "minutes": 10
   },
   "classical/calibration": {
@@ -244,7 +244,7 @@
     "minutes": 7
   },
   "frontier/dexterity": {
-    "words": 3061,
+    "words": 3049,
     "minutes": 15
   },
   "frontier/generalization": {
@@ -284,7 +284,7 @@
     "minutes": 9
   },
   "adjacent/space": {
-    "words": 1849,
+    "words": 1817,
     "minutes": 9
   }
 }

@@ -39,11 +39,25 @@ export function HowRobotsWork() {
     <div ref={root} className="explainers" data-explainers>
       <div className="layout">
         <nav className="rail" aria-label="Explainers">
-          <ol>
-            {EXPLAINER_ORDER.map(({ id, label }, index) => (
+          <button
+            type="button"
+            data-x="lessonPicker"
+            aria-expanded="false"
+            aria-controls="lesson-list"
+            className="lesson-picker"
+            data-brand-control-id="control:secondary-action"
+            hidden
+          >
+            <span data-x="lessonName" />
+            <span data-x="lessonCount" />
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+              <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+            </svg>
+          </button>
+          <ol id="lesson-list">
+            {EXPLAINER_ORDER.map(({ id, label }) => (
               <li key={id}>
                 <a href={`#${id}`} data-rail-id={id} data-brand-control-id="control:link-focus">
-                  <span className="n" aria-hidden="true">{index + 1}</span>
                   <span data-pagefind-body data-pagefind-meta={`lesson_${id}`}>{label}</span>
                 </a>
               </li>
@@ -93,7 +107,6 @@ export function HowRobotsWork() {
             />
           </div>
           <div className="steps">
-            <div className="dots" data-x="dots" data-steps />
             <p className="step-text" data-x="stepText" data-step-text aria-live="polite" />
             <div className="nav">
               <button
@@ -120,6 +133,7 @@ export function HowRobotsWork() {
           <div className="fold parts" data-parts hidden />
           <div className="readout" data-readout hidden />
           <div className="predict" data-predict hidden />
+          <div className="previews" role="group" aria-label="Lesson steps" data-x="dots" data-steps />
           <section className="summary" data-x="summary" hidden>
             <p className="sentence" data-x="sentence" />
             <p className="concept" data-x="concept" />

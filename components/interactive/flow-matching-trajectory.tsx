@@ -553,7 +553,7 @@ export function FlowMatchingTrajectory({
               'Each hop reads the field, then goes straight'
             ) : (
               <>
-                <span data-figure-annotation="">{landingNote(steps).join(' ')}</span>. Press Play.
+                <span data-figure-annotation="">{landingNote(steps).join(' ')}</span>.
               </>
             )
           }

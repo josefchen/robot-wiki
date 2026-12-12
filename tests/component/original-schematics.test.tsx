@@ -38,7 +38,7 @@ describe('original schematics on the figure stage', () => {
     expect(figure.querySelector('img')).toBeNull();
     expect(svg).toHaveAttribute('aria-label', (getImage(id) as SiteImage).alt);
     expect(svg.getAttribute('class')).toContain('motion-stage-svg');
-    expect(figure.querySelector('[data-figure-label]')!.textContent).toBe('Original schematic');
+    expect(figure.querySelector('[data-figure-source]')).toHaveTextContent(/original diagram/i);
     const caption = figure.querySelector('figcaption')!.textContent!;
     expect(caption).toBe(ORIGINAL_SCHEMATICS[id].caption);
     expect(caption.split(/\s+/).length).toBeLessThanOrEqual(20);

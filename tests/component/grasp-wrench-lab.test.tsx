@@ -98,6 +98,23 @@ describe('GraspWrenchLab', () => {
     expect(readout('grasp-epsilon-readout')).toBe('0.000');
   });
 
+  it('explains why moving the second finger can leave the result unchanged', () => {
+    render(<GraspWrenchLab />);
+    const original = readout('grasp-epsilon-readout');
+    const second = screen.getByRole('slider', { name: /contact 2 position/i });
+    fireEvent.change(second, { target: { value: '0' } });
+    expect(second).toHaveAttribute('aria-valuetext', '0.000, at the top right corner');
+    expect(readout('grasp-epsilon-readout')).toBe(original);
+    expect(screen.getByText(/Contacts 1 and 3 alone/)).toBeInTheDocument();
+    fireEvent.change(screen.getByRole('slider', { name: /contact 3 position/i }), { target: { value: '0.5' } });
+    expect(readout('grasp-epsilon-readout')).not.toBe(original);
+    // At the corner the pair still holds, with less margin. On the left
+    // edge the pair loses closure and the conditional hint must disappear.
+    expect(screen.getByText(/Contacts 1 and 3 alone/)).toBeInTheDocument();
+    fireEvent.change(screen.getByRole('slider', { name: /contact 3 position/i }), { target: { value: '0.375' } });
+    expect(screen.queryByText(/Contacts 1 and 3 alone/)).toBeNull();
+  });
+
   it('restores force closure when the pair is made antipodal again', () => {
     render(<GraspWrenchLab />);
     fireEvent.click(

@@ -45,17 +45,16 @@ describe('SpaceLatencyLadder', () => {
     const heading = container.querySelector('[data-figure-title]')?.textContent ?? '';
     const caption = container.querySelector('[data-figure-caption]')?.textContent ?? '';
     expect(kicker).toBe('Delays a robot works within');
-    expect(heading).toBe('Signals to Mars and back take 8 to 40 minutes');
+    expect(heading).toBe('Why can’t a driver on Earth steer a Mars rover?');
     expect(caption).toBe(
-      'A Mars rover waits thousands of times longer for Earth than a drone for its camera, so it acts alone.',
+      'A drone can start dodging in milliseconds. A rover waiting for a driver on Earth would lose minutes at each obstacle.',
     );
     expect(words(kicker)).toBeLessThanOrEqual(6);
     expect(words(heading)).toBeLessThanOrEqual(10);
     expect(words(caption)).toBeLessThanOrEqual(25);
-    const delay = screen.getByText('A signal to Mars and back takes 8 to 40 minutes');
+    const delay = screen.getByText('8 to 40 minutes');
     expect(delay.closest('details')).toBeNull();
-    expect(delay.parentElement).toHaveTextContent("A drone's camera reacts in hundredths of a second.");
-    expect(delay.parentElement).toHaveTextContent('a rover must act on its own');
+    expect(delay).toHaveAttribute('data-scene-readout');
     // One keyboard activation of the method fold reveals the complete table.
     expect(container.querySelector('details[data-figure-fold="method"]')).not.toHaveAttribute('open');
     expect(container.querySelector('details[data-chart-data]')).toHaveAttribute('open');
@@ -76,7 +75,7 @@ describe('SpaceLatencyLadder', () => {
     // On a log ruler a bar's width is the log of its range: Mars spans log10(5), the camera log10(70/17).
     const width = (el: Element) => Number(el.getAttribute('width'));
     expect(width(mars) / width(camera)).toBeCloseTo(Math.log10(5) / Math.log10(70 / 17), 2);
-    expect(screen.getByTestId('space-latency-mars-note')).toHaveTextContent('8 to 40 minutes round trip: rover acts on its own');
+    expect(screen.getByTestId('space-latency-mars-note')).toHaveTextContent('The rover must avoid obstacles locally.');
     expect([...document.querySelectorAll('[data-scene-readout]')].map((r) => r.textContent)).toEqual([
       '17 to 70 milliseconds',
       '2.5 seconds',

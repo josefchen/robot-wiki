@@ -37,24 +37,25 @@
 .explainers a:hover { text-decoration-color: var(--color-link); }
 .explainers :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-.explainers .layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 36px; }
-.explainers .masthead { grid-column: 1 / -1; display: grid; gap: 8px; max-width: 68ch; }
-.explainers .masthead p { margin: 0; color: var(--dim); }
-.explainers nav.rail { position: sticky; top: calc(var(--topbar-height) + 16px); align-self: start; font-family: var(--font-sans); }
-.explainers .rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
-.explainers .rail a { display: grid; grid-template-columns: 2.2ch 1fr; gap: 6px; min-height: 32px; padding: 5px 8px; border-left: 2px solid transparent; color: var(--ink); text-decoration: none; font-size: 15px; line-height: 1.3; }
-.explainers .rail a .n { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--dim); }
-.explainers .rail a:hover { background: var(--wash); }
-.explainers .rail a[data-current] { border-left-color: var(--color-active-path); background: var(--color-surface); font-weight: 600; }
+.explainers .layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 32px; }
+.explainers nav.rail { position: sticky; top: calc(var(--topbar-height) + 16px); align-self: start; font: 1rem/1.35 var(--font-sans); }
+.explainers .rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.explainers .rail a { display: block; padding: 7px 10px; color: var(--ink); text-decoration: none; }
+.explainers .rail a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.explainers .rail a[data-current] { background: var(--wash); font-weight: 650; }
+.explainers .lesson-picker { display: none; }
+@media (max-height: 720px) {
+  .explainers nav.rail { position: static; }
+}
 
 /* A fixed track stops a long slider row from widening the column past a phone screen. */
 .explainers .explainer { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; }
 .explainers .explainer header { max-width: 64ch; }
 .explainers .explainer h2 { font-family: var(--font-sans); font-weight: 600; font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
-.explainers .stage { position: relative; width: 100%; aspect-ratio: 16 / 10; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); overflow: hidden; touch-action: pan-y; }
+.explainers .stage { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; touch-action: pan-y; }
 .explainers .stage canvas { display: block; width: 100%; height: 100%; outline: none; }
-.explainers .stage canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--color-focus); }
-.explainers .status { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; font-family: var(--font-sans); font-size: 14px; color: var(--dim); pointer-events: none; }
+.explainers .stage canvas:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.explainers .status { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; font-family: var(--font-sans); font-size: 1rem; color: var(--dim); pointer-events: none; }
 /* The paper backing keeps the hint legible where the scene runs under it. */
 .explainers .hint { position: absolute; right: 12px; top: 10px; padding: 1px 6px; border-radius: 2px; background: color-mix(in srgb, var(--paper) 88%, transparent); font-family: var(--font-sans); font-size: 13px; color: var(--dim); pointer-events: none; }
 /* The poster stands in for the scene until it runs, without WebGL and in print. */
@@ -64,38 +65,49 @@
 .explainers .stage[data-mode='poster'] .tag,
 .explainers .stage[data-mode='poster'] .tag-leader { visibility: hidden; }
 .explainers .stage[data-mode='poster'] .status { inset: auto 0 0; padding: 8px 16px; background: color-mix(in srgb, var(--paper) 90%, transparent); }
-.explainers .stage .start { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--color-surface); }
+.explainers .stage .start { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--color-action); color: var(--color-on-action); }
+.explainers .stage .start:hover { background: var(--color-graphite); }
 /* The kit places each label and its leader in stage pixels (label-layout.js). */
-.explainers .tag { position: absolute; left: 0; top: 0; font-family: var(--font-sans); font-size: 13px; font-weight: 500; color: var(--ink); background: var(--color-surface); border: 1px solid var(--rule); border-radius: 2px; padding: 2px 8px; white-space: nowrap; pointer-events: none; }
-.explainers .tag-leader { position: absolute; left: 0; top: 0; height: 1px; background: var(--dim); transform-origin: 0 50%; pointer-events: none; }
-.explainers .tag.tone-focus { background: var(--color-selection); border-color: var(--ink); color: var(--ink); }
-.explainers .tag.tone-fail { border-color: var(--fail-text); color: var(--fail-text); }
-.explainers .tag.tone-ok { border-color: var(--ok-text); color: var(--ok-text); }
-.explainers .tag.tone-sense { border-color: var(--sense-text); color: var(--sense-text); }
-.explainers .tag.tone-act { border-color: var(--act-text); color: var(--act-text); }
+.explainers .tag { position: absolute; left: 0; top: 0; font-family: var(--font-sans); font-size: 13px; font-weight: 500; color: var(--ink); background: var(--color-surface); border-radius: 2px; padding: 2px 8px; white-space: nowrap; pointer-events: none; }
+.explainers .tag-leader { position: absolute; left: 0; top: 0; height: 2px; background: var(--dim); transform-origin: 0 50%; pointer-events: none; }
+.explainers .tag.tone-focus { background: var(--color-selection); color: var(--ink); font-weight: 650; }
+.explainers .tag.tone-fail { color: var(--fail-text); }
+.explainers .tag.tone-ok { color: var(--ok-text); }
+.explainers .tag.tone-sense { color: var(--sense-text); }
+.explainers .tag.tone-act { color: var(--act-text); }
 /* The part card sits over the stage's lower left; on a phone it moves below the stage. */
 .explainers .stage-wrap { position: relative; min-width: 0; }
-.explainers .card { position: absolute; left: 12px; bottom: 12px; width: min(300px, calc(100% - 24px)); background: var(--color-surface); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 12px; font-family: var(--font-sans); font-size: 14px; line-height: 1.45; display: grid; gap: 3px; }
-.explainers .card .k { font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+.explainers .card { position: absolute; left: 12px; bottom: 12px; width: min(300px, calc(100% - 24px)); background: var(--wash); padding: 10px 12px; font-family: var(--font-sans); font-size: 1rem; line-height: 1.45; display: grid; gap: 3px; }
+.explainers .card .k { font-size: 1rem; color: var(--dim); font-weight: 600; }
 .explainers .card .name { font-size: 16px; font-weight: 600; }
-.explainers .card .spec { font-family: var(--font-mono); font-size: 12.5px; color: var(--dim); }
-.explainers .card .src { font-size: 12px; color: var(--dim); }
+.explainers .card .spec { font-family: var(--font-sans); font-size: 1rem; color: var(--dim); }
+.explainers .card .src { font-size: 1rem; color: var(--dim); }
 
 .explainers .steps { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: start; }
 .explainers .dots { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px; }
-.explainers .dots button { width: 28px; height: 28px; border-radius: 2px; border: 1px solid var(--rule); background: transparent; font-family: var(--font-mono); font-size: 12px; color: var(--dim); cursor: pointer; padding: 0; }
-.explainers .dots button.done { color: var(--ink); border-color: var(--ink); }
-.explainers .dots button[aria-pressed='true'] { background: var(--wash); color: var(--ink); border-color: var(--ink); font-weight: 600; }
-.explainers .step-text { margin: 0; font-size: 19px; min-height: 2.6em; max-width: 60ch; }
+.explainers .dots button { width: 32px; height: 32px; background: transparent; font: 1rem var(--font-sans); font-variant-numeric: tabular-nums; color: var(--ink); cursor: pointer; padding: 0; }
+.explainers .dots button[aria-pressed='true'] { background: var(--color-action); color: var(--color-on-action); font-weight: 600; }
+.explainers .guide-lesson .steps { grid-template-columns: minmax(0, 1fr) auto; }
+.explainers .previews { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; margin-top: 6px; }
+.explainers .previews button { cursor: pointer; display: grid; align-content: start; text-align: start; gap: 6px; font: 1rem/1.35 var(--font-sans); padding-bottom: 6px; }
+.explainers .previews img { width: 100%; height: auto; aspect-ratio: 8 / 5; background: var(--wash); }
+.explainers .previews button[aria-pressed="true"] { font-weight: 650; }
+.explainers .previews button[aria-pressed="true"] img { outline: 2px solid var(--color-active-path); outline-offset: -2px; }
+.explainers .previews button:hover, .explainers .dots button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.explainers .guide-lesson:has(.previews:empty) .nav, .explainers .previews:empty { display: none; }
+.explainers .summary, .explainers .fold :is(p, li), .explainers .predict { max-width: 62ch; }
+.explainers .fold summary, .explainers .pager a { font-size: 1rem; font-weight: 550; }
+.explainers .step-text { margin: 0; font-size: 18px; min-height: 2.6em; max-width: 60ch; }
 .explainers .nav { display: flex; gap: 8px; }
+.explainers .guide-lesson .nav [data-prev]:disabled { visibility: hidden; }
 .explainers .btn,
-.explainers .seg { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--ink); background: transparent; border: 1px solid var(--color-border-strong); border-radius: 4px; padding: 6px 12px; cursor: pointer; }
+.explainers .seg { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; font-family: var(--font-sans); font-size: 1rem; font-weight: 550; color: var(--ink); background: var(--wash); padding: 6px 12px; cursor: pointer; }
 .explainers .btn:hover,
-.explainers .seg:hover { background: var(--wash); }
-.explainers .btn:disabled { border-color: var(--rule); background: var(--wash); color: var(--dim); cursor: not-allowed; }
-.explainers .btn.primary { background: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); }
+.explainers .seg:hover { background: var(--color-selection); }
+.explainers .btn:disabled { background: transparent; color: var(--dim); cursor: not-allowed; }
+.explainers .btn.primary { background: var(--color-action); color: var(--color-on-action); }
 .explainers .btn.primary:hover { background: var(--color-graphite); }
-.explainers .controls { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; font-family: var(--font-sans); font-size: 14px; }
+.explainers .controls { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; font-family: var(--font-sans); font-size: 1rem; }
 .explainers .controls:empty { display: none; }
 .explainers .ctl { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .explainers .ctl[hidden] { display: none; }
@@ -109,40 +121,38 @@
 .explainers .ctl-position .end:empty { display: none; }
 .explainers .ctl-position .end:last-child { min-width: 5ch; text-align: end; font-variant-numeric: tabular-nums; }
 .explainers .ctl-choice .ctl-label { margin-right: 0; }
-.explainers .seg-frame { display: inline-flex; border: 1px solid var(--color-border-strong); border-radius: 4px; overflow: hidden; }
-.explainers .seg { border: 0; border-left: 1px solid var(--rule); border-radius: 0; }
-.explainers .seg:first-child { border-left: 0; }
-.explainers .seg[aria-pressed='true'] { background: var(--wash); color: var(--ink); font-weight: 600; box-shadow: inset 0 0 0 1px var(--color-border-strong); }
-.explainers .readout { font-family: var(--font-mono); font-size: 13.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.explainers .seg-frame { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.explainers .seg[aria-pressed='true'] { background: var(--color-action); color: var(--color-on-action); font-weight: 600; }
+.explainers .readout { font-family: var(--font-sans); font-size: 1rem; color: var(--dim); font-variant-numeric: tabular-nums; }
 .explainers .readout b { color: var(--ink); font-weight: 500; }
 .explainers .readout[role='status'] { max-width: 64ch; font-family: var(--font-sans); font-size: 1rem; line-height: 1.55; color: var(--ink); }
 .explainers .readout[role='status'] b { font-weight: 650; }
-.explainers .predict { border-left: 2px solid var(--color-active-path); padding: 6px 0 6px 14px; display: grid; gap: 8px; font-family: var(--font-sans); font-size: 15px; }
+.explainers .predict { border-left: 2px solid var(--color-active-path); padding: 6px 0 6px 14px; display: grid; gap: 8px; font-family: var(--font-sans); font-size: 1rem; }
 .explainers .predict .q { margin: 0; font-family: var(--font-serif); font-size: 18px; }
 .explainers .predict .opts { display: flex; flex-wrap: wrap; gap: 8px; }
 .explainers .predict .btn.right:disabled { border-color: var(--role-value-text); color: var(--role-value-text); background: transparent; }
 .explainers .predict .btn.wrong:disabled { border-color: var(--role-constraint-text); color: var(--role-constraint-text); background: transparent; }
 .explainers .predict .explain { margin: 0; }
-.explainers .summary { display: grid; gap: 12px; border-top: 1px solid var(--rule); padding-top: 14px; }
-.explainers .summary .sentence { margin: 0; font-size: 20px; max-width: 60ch; }
-.explainers .summary .concept { font-family: var(--font-sans); font-size: 14px; color: var(--dim); margin: 0; }
-.explainers .check { font-family: var(--font-sans); font-size: 15px; display: grid; gap: 6px; }
+.explainers .summary { display: grid; gap: 12px; padding-top: 14px; }
+.explainers .summary .sentence { margin: 0; font-size: 18px; max-width: 60ch; }
+.explainers .summary .concept { font-family: var(--font-sans); font-size: 1rem; color: var(--dim); margin: 0; }
+.explainers .check { font-family: var(--font-sans); font-size: 1rem; display: grid; gap: 6px; }
 .explainers .check p { margin: 0; }
 .explainers summary { cursor: pointer; font-weight: 500; min-height: 24px; }
-.explainers .fold { font-family: var(--font-sans); font-size: 14px; color: var(--dim); border-top: 1px solid var(--rule); padding-top: 10px; }
+.explainers .fold { font-family: var(--font-sans); font-size: 1rem; color: var(--ink); padding-top: 6px; }
 .explainers .fold summary { color: var(--ink); }
 .explainers .fold ul { list-style: disc; margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .explainers .parts ol { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.explainers .parts .part { min-height: 28px; font-family: var(--font-sans); font-size: 13px; color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 4px; padding: 4px 10px; cursor: pointer; }
-.explainers .parts .part:hover { background: var(--wash); }
-.explainers .parts .part[aria-pressed='true'] { background: var(--wash); border-color: var(--ink); font-weight: 600; }
+.explainers .parts .part { min-height: 44px; font-family: var(--font-sans); font-size: 1rem; color: var(--ink); background: var(--wash); padding: 4px 10px; cursor: pointer; }
+.explainers .parts .part:hover { background: var(--color-selection); }
+.explainers .parts .part[aria-pressed='true'] { background: var(--color-action); color: var(--color-on-action); font-weight: 600; }
 .explainers .in-words summary h2 { display: inline; margin: 0; font: inherit; }
-.explainers .in-words h3 { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); margin: 18px 0 0; font-weight: 500; }
-.explainers .in-words article { margin-top: 10px; max-width: 68ch; }
-.explainers .in-words h4 { margin: 0; font-size: 15px; font-weight: 600; }
+.explainers .in-words h3 { font-size: 1.125rem; color: var(--ink); margin: 1.75rem 0 0; font-weight: 650; }
+.explainers .in-words article { margin-top: 1rem; max-width: 60ch; }
+.explainers .in-words h4 { margin: 0; font-size: 1.125rem; font-weight: 600; }
 .explainers .in-words ol { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; list-style: decimal outside; color: var(--ink); }
 .explainers .in-words p { margin: 6px 0 0; color: var(--ink); }
-.explainers .in-words h5 { margin: 8px 0 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+.explainers .in-words h5 { margin: 8px 0 0; font-size: 1rem; font-weight: 600; color: var(--ink); }
 .explainers .in-words ul { margin: 4px 0 0; padding-left: 20px; columns: 2 14ch; color: var(--ink); }
 .explainers .in-words .check { margin-top: 8px; }
 .explainers .in-words .check summary { font-size: 1em; }
@@ -154,31 +164,14 @@
   .explainers .in-words h4 { font-size: 1.125rem; }
   .explainers .in-words article + article { margin-top: 24px; }
 }
-.explainers .pager { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-sans); font-size: 14px; border-top: 1px solid var(--rule); padding-top: 12px; }
+.explainers .pager { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-sans); font-size: 1rem; padding-top: 12px; }
 .explainers .pager a { text-decoration: none; }
-.explainers .pager .lab { display: block; font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--dim); }
+.explainers .pager .lab { display: block; font-size: 1rem; color: var(--dim); }
 
-/*
- * An explainer mounted in an article is the stage of the shared figure
- * frame: the frame draws the hairline box, headline, caption and fold, so
- * the stage draws no rule of its own and the step text reads at the
- * article's prose size. Overflow stays visible so focus rings on the
- * stage's edge controls are not cut.
- */
+/* The article frame supplies its own title and navigation. */
 .explainers.in-article { font-size: 16px; line-height: 1.62; overflow: visible; }
-.explainers.in-article .stage { border-top: 0; border-bottom: 0; }
 .explainers.in-article .step-text,
 .explainers.in-article .summary .sentence { font-size: 16px; }
-/*
- * The design freeze that lets the viewer's controls keep their frozen state
- * paint covers only /how-robots-work/ and home. In an article they paint
- * hover and pressed as the figure system's own actions and tabs do. The
- * figure frame resolves --wash to paper (no tinted panels on the light
- * stage), so the viewer's hover fill would not show there; an ink-text
- * control takes a 1 px underline instead, as the figure's start action does.
- * The figure system draws every box square, so the viewer's rounded
- * controls, labels and card are squared here too.
- */
 .explainers.in-article .btn:not(.primary):not(:disabled):hover,
 .explainers.in-article .seg:hover,
 .explainers.in-article .parts .part:hover {
@@ -189,30 +182,36 @@
 .explainers.in-article :is(.btn, .seg, .seg-frame, .dots button, .parts .part, .hint, .tag, .card) { border-radius: 0; }
 .explainers.in-article .btn:active:not(:disabled) { transform: translateY(1px); }
 .explainers.in-article .stage .start:active { transform: translate(-50%, 1px); }
-.explainers.in-article .dots button:hover { color: var(--ink); border-color: var(--ink); }
-
 @container (max-width: 760px) {
-  .explainers .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .explainers nav.rail { position: static; overflow-x: auto; padding-bottom: 4px; }
-  .explainers .rail ol { display: flex; width: max-content; gap: 4px; }
-  .explainers .rail a { white-space: nowrap; grid-template-columns: auto auto; border-left: 0; border-bottom: 2px solid transparent; }
-  .explainers .rail a[data-current] { border-bottom-color: var(--color-active-path); }
-  @media (scripting: none) {
-    .explainers nav.rail { overflow: visible; }
-    .explainers .rail ol { display: grid; width: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .explainers .rail a { grid-template-columns: 2ch minmax(0, 1fr); white-space: normal; }
-  }
+  .explainers .layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .explainers nav.rail { position: static; }
+  .explainers .lesson-picker { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; min-height: 44px; padding: 9px 12px; text-align: start; background: var(--wash); cursor: pointer; }
+  .explainers .lesson-picker [data-x="lessonName"] { font-weight: 600; }
+  .explainers .lesson-picker [data-x="lessonCount"] { font-variant-numeric: tabular-nums; color: var(--dim); }
+  .explainers .lesson-picker[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .explainers .lesson-picker:not([hidden])[aria-expanded="false"] + ol { display: none; }
+  .explainers .rail ol { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+  .explainers .rail a { display: flex; align-items: center; min-height: 44px; }
 }
+@container (min-width: 761px) and (max-width: 920px) {
+  .explainers .layout { grid-template-columns: 180px minmax(0, 1fr); gap: 20px; }
+}
+
 @container (max-width: 560px) {
   .explainers .ctl-position { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr) 5ch; }
   .explainers .ctl-position input { width: 100%; }
-  .explainers .layout { font-size: 17px; }
   .explainers .stage { aspect-ratio: 4 / 5; }
   /* Keep the reduced-motion start button in view above the arm on phones. */
   .explainers .guide-lesson .stage[data-mode='poster'] .start { top: 16px; bottom: auto; }
   .explainers .card { position: static; width: auto; margin-top: 8px; }
-  .explainers .steps { grid-template-columns: minmax(0, 1fr); }
-  .explainers .step-text { font-size: 18px; }
+  .explainers .steps, .explainers .guide-lesson .steps { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .explainers .guide-lesson .stage { aspect-ratio: 1; }
+  .explainers .guide-lesson { gap: 10px; }
+  .explainers .guide-lesson .nav { justify-content: space-between; }
+  .explainers .guide-lesson .nav button { min-width: 6rem; }
+  .explainers .previews { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .explainers .previews button { grid-template-columns: minmax(0, 40%) 1fr; padding: 0; align-items: center; align-content: center; min-height: 48px; font-size: 1rem; overflow-wrap: anywhere; }
+  .explainers .previews img { height: 100%; object-fit: contain; }
   .explainers .btn,
   .explainers .seg,
   .explainers .rail a,

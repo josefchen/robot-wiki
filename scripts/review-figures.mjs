@@ -57,15 +57,21 @@ async function exercise(control, figure, hasStateList) {
   const sample = async value => {
     await waitForFigurePaint(figure.page());
     const reading = { value, readout: await readFigure(figure), description: await textUnder(figure, '[data-chart-description]') };
+    if (meta.type === 'range') reading.valueText = await control.getAttribute('aria-valuetext');
     if (hasStateList) reading.stateLists = await readStateLists(figure);
     states.push(reading);
   };
   try {
     if (meta.type === 'range') {
+      // Matching endpoints can hide a change in the middle of a range.
       for (const key of ['Home', 'End']) {
         await control.press(key);
         await sample(await control.inputValue());
       }
+      const midpoint = (Number(meta.min || 0) + Number(meta.max || 100)) / 2;
+      await setSlider(control, midpoint);
+      const actual = await control.inputValue();
+      if (!states.some(state => state.value === actual)) await sample(actual);
       // Some controls recreate the slider on change, or move its minimum
       // to avoid another contact point. Restoring with the native input
       // event lets React apply the same constraints as it does on a drag.
@@ -121,7 +127,7 @@ async function review(route, exportDigest) {
       }
       row.method = await textUnder(figure, '[data-figure-fold="method"]');
       row.stateLists = await readStateLists(figure);
-      if (/^(explainer-|model-)/.test(id)) {
+      if (await figure.evaluate(node => node.matches('[data-model-viewer]') || !!node.querySelector('[data-explainers], .explainer [data-x="stage"]'))) {
         row.viewer = 'Use the dedicated 3D walkthrough for loaded controls.';
         continue;
       }
@@ -164,7 +170,15 @@ async function review(route, exportDigest) {
         });
       }
       await quiz.locator('details[data-reveal] > summary').press('Enter');
-      report.questions.push({ prompt: await quiz.locator('legend').innerText(), choices, takeaway: await textUnder(quiz, '[data-takeaway]') });
+      const prompt = await quiz.locator('legend').innerText();
+      const takeaway = await textUnder(quiz, '[data-takeaway]');
+      if (!choices.length || !takeaway.trim() || choices.some(c => !c.checked || !c.reason.trim())) {
+        report.errors.push(`Missing answer, feedback or takeaway for “${prompt}”`);
+      }
+      if (new Set(choices.map(c => c.reason.trim())).size !== choices.length) {
+        report.errors.push(`Repeated feedback for different answers to “${prompt}”`);
+      }
+      report.questions.push({ prompt, choices, takeaway });
     }
   } catch (error) {
     report.errors.push(error.message.split('\n')[0]);
