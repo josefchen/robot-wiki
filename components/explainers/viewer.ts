@@ -216,6 +216,23 @@ export async function startExplainers(
   };
   howFold?.addEventListener('toggle', onHowToggle);
 
+  // Recheck after fonts load or the phone rotates. Only scroll the list,
+  // leaving the reader's vertical position alone.
+  const rail = root.querySelector<HTMLElement>('nav.rail');
+  function showCurrentLink() {
+    if (!rail || rail.scrollWidth <= rail.clientWidth) return;
+    const link = rail.querySelector('[aria-current]')?.getBoundingClientRect();
+    if (!link) return;
+    const bounds = rail.getBoundingClientRect();
+    if (link.left < bounds.left) rail.scrollLeft += link.left - bounds.left;
+    else if (link.right > bounds.right) rail.scrollLeft += link.right - bounds.right;
+  }
+  const railObserver = rail && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(showCurrentLink) : null;
+  if (rail && railObserver) {
+    railObserver.observe(rail);
+    if (rail.firstElementChild) railObserver.observe(rail.firstElementChild);
+  }
+
   async function open(requested: string, at = 0) {
     const entry = EXPLAINER_ORDER.find(({ id }) => id === requested) ?? EXPLAINER_ORDER[0];
     const my = ++token;
@@ -230,21 +247,10 @@ export async function startExplainers(
     root.querySelectorAll<HTMLElement>('[data-rail-id]').forEach((a) => {
       const current = a.dataset.railId === entry.id;
       a.toggleAttribute('data-current', current);
-      if (!current) {
-        a.removeAttribute('aria-current');
-        return;
-      }
-      a.setAttribute('aria-current', 'location');
-      // A direct link or Next can select an offscreen lesson on a phone.
-      // Move just the list, leaving the reader's vertical position alone.
-      const rail = a.closest('nav');
-      if (rail && rail.scrollWidth > rail.clientWidth) {
-        const bounds = rail.getBoundingClientRect();
-        const link = a.getBoundingClientRect();
-        if (link.left < bounds.left) rail.scrollLeft += link.left - bounds.left;
-        else if (link.right > bounds.right) rail.scrollLeft += link.right - bounds.right;
-      }
+      if (current) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
     });
+    showCurrentLink();
     const old = inst;
     inst = null;
     live = false;
@@ -392,6 +398,7 @@ export async function startExplainers(
     closed = true;
     token += 1;
     viewObserver.disconnect();
+    railObserver?.disconnect();
     startBtn.removeEventListener('click', onStart);
     howFold?.removeEventListener('toggle', onHowToggle);
     window.removeEventListener('hashchange', onHash);

@@ -194,12 +194,12 @@
 @container (max-width: 760px) {
   .explainers .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .explainers nav.rail { position: static; overflow-x: auto; padding-bottom: 4px; }
-  .explainers .rail ol { display: flex; gap: 4px; }
+  .explainers .rail ol { display: flex; width: max-content; gap: 4px; }
   .explainers .rail a { white-space: nowrap; grid-template-columns: auto auto; border-left: 0; border-bottom: 2px solid transparent; }
   .explainers .rail a[data-current] { border-bottom-color: var(--color-active-path); }
   @media (scripting: none) {
     .explainers nav.rail { overflow: visible; }
-    .explainers .rail ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .explainers .rail ol { display: grid; width: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .explainers .rail a { grid-template-columns: 2ch minmax(0, 1fr); white-space: normal; }
   }
 }

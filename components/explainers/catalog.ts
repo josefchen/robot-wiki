@@ -100,7 +100,7 @@ export const EXPLAINER_CURRICULUM: readonly ExplainerGroup[] = [
       },
       {
         id: 'worlds',
-        label: 'Practising in a thousand worlds',
+        label: 'Learning in simulation',
         load: () => import('./scenes/worlds.js'),
       },
     ],
