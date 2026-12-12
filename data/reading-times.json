@@ -104,11 +104,11 @@
     "minutes": 7
   },
   "rl-sim2real/testing-a-digital-twin": {
-    "words": 3132,
+    "words": 3218,
     "minutes": 16
   },
   "rl-sim2real/choosing-robot-training-data": {
-    "words": 1948,
+    "words": 2087,
     "minutes": 10
   },
   "world-models/taxonomy": {
@@ -172,8 +172,8 @@
     "minutes": 6
   },
   "data-hardware/data-market": {
-    "words": 4645,
-    "minutes": 23
+    "words": 4811,
+    "minutes": 24
   },
   "data-hardware/research-arms-compared": {
     "words": 1097,
@@ -184,8 +184,8 @@
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
-    "words": 4261,
-    "minutes": 21
+    "words": 4502,
+    "minutes": 23
   },
   "data-hardware/robojev-success-detection": {
     "words": 1258,
@@ -224,8 +224,8 @@
     "minutes": 9
   },
   "classical/ros2-for-ml-engineers": {
-    "words": 1030,
-    "minutes": 5
+    "words": 1190,
+    "minutes": 6
   },
   "classical/active-perception-in-clutter": {
     "words": 1207,
@@ -248,8 +248,8 @@
     "minutes": 15
   },
   "frontier/generalization": {
-    "words": 1625,
-    "minutes": 8
+    "words": 1724,
+    "minutes": 9
   },
   "frontier/competing-theses": {
     "words": 2059,
@@ -264,8 +264,12 @@
     "minutes": 11
   },
   "frontier/zero-shot-and-one-shot": {
-    "words": 3114,
+    "words": 3283,
     "minutes": 16
+  },
+  "frontier/agentic-robotics": {
+    "words": 1874,
+    "minutes": 9
   },
   "adjacent/autonomous-vehicles": {
     "words": 2715,
