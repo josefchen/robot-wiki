@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { comparisonCell } from '../helpers/comparison-cell';
 import { TeleopRigMatrix } from '@/components/interactive/teleop-rig-matrix';
 import { TELEOP_RIGS } from '@/data/teleop-rigs';
 
@@ -20,11 +21,12 @@ describe('TeleopRigMatrix', () => {
       screen.getByRole('table', { name: /teleoperation rig families/i }),
     ).toBeInTheDocument();
     expect(bodyRows()).toHaveLength(TELEOP_RIGS.length);
+    expect(screen.getAllByRole('rowheader')).toHaveLength(TELEOP_RIGS.length);
     for (const header of [
       /rig/i,
       /cost/i,
-      /data quality/i,
-      /throughput/i,
+      /recorded signals/i,
+      /collection scale/i,
       /embodiment gap/i,
       /sources/i,
     ]) {
@@ -47,18 +49,17 @@ describe('TeleopRigMatrix', () => {
     const vr = rowNamed(/VR teleoperation/) as HTMLElement;
     expect(vr).toBeDefined();
     // Cost is the second cell; no source publishes a VR system cost.
-    const cells = within(vr).getAllByRole('cell');
-    expect(cells[1].textContent).toBe('not disclosed');
+    expect(comparisonCell(vr, 'costUsd').textContent).toBe('not disclosed');
     // The verified rigs do show concrete costs.
     const gello = rowNamed('GELLO') as HTMLElement;
     expect(
-      within(gello).getAllByRole('cell')[1].textContent,
+      comparisonCell(gello, 'costUsd').textContent,
     ).toContain('$272.18');
     expect(within(gello).getByRole('link', { name: 'UR5 parts list' })).toHaveAttribute(
       'href', expect.stringContaining('#h.f7hzfvpx3f7v'),
     );
     const umi = rowNamed('UMI') as HTMLElement;
-    expect(within(umi).getAllByRole('cell')[1].textContent).toContain('$371');
+    expect(comparisonCell(umi, 'costUsd').textContent).toContain('$371');
   });
 
   it('ships sorted by cost with unknown costs last', () => {
@@ -66,7 +67,7 @@ describe('TeleopRigMatrix', () => {
     const header = screen.getByRole('columnheader', { name: /cost/i });
     expect(header).toHaveAttribute('aria-sort', 'ascending');
     const costs = bodyRows().map(
-      (row) => within(row).getAllByRole('cell')[1].textContent ?? '',
+      (row) => comparisonCell(row, 'costUsd').textContent ?? '',
     );
     // Known costs precede the one undisclosed total, VR teleoperation.
     expect(costs.at(-1)).toContain('not disclosed');
@@ -88,7 +89,7 @@ describe('TeleopRigMatrix', () => {
     // ALOHA and GELLO carry the low gap and must lead the ascending sort.
     const firstCells = bodyRows()
       .slice(0, 2)
-      .map((row) => within(row).getAllByRole('cell')[0].textContent ?? '');
+      .map((row) => within(row).getByRole('rowheader').textContent ?? '');
     expect(firstCells.join(' ')).toContain('ALOHA');
     expect(firstCells.join(' ')).toContain('GELLO');
     // Reversing keeps the comparison consistent.
@@ -98,94 +99,49 @@ describe('TeleopRigMatrix', () => {
     expect(header).toHaveAttribute('aria-sort', 'descending');
   });
 
-  it('highlights a dimension and shows the per-rig detail readout', async () => {
+  it('opens the comparison notes and closes the same dimension on a second press', async () => {
     const user = userEvent.setup();
     render(<TeleopRigMatrix />);
-    // Anchored: the table header also exposes a "Sort by Data quality" button.
-    const button = screen.getByRole('button', { name: /^data quality$/i });
-    expect(button).toHaveAttribute('aria-pressed', 'false');
-
-    await user.click(button);
-    expect(button).toHaveAttribute('aria-pressed', 'true');
-    const detail = screen.getByRole('region', { name: /dimension detail/i });
-    // Every rig family is described along the selected dimension.
-    for (const name of [
-      /ALOHA-class workstation/,
-      'GELLO',
-      'UMI',
-      /VR teleoperation/,
-    ]) {
-      expect(within(detail).getByText(name)).toBeInTheDocument();
+    const summary = screen.getByText('Recorded signals', { selector: 'summary' });
+    const panel = summary.closest('details')!;
+    await user.click(summary);
+    expect(panel).toHaveAttribute('open');
+    for (const rig of TELEOP_RIGS) {
+      expect(within(panel).getByText(rig.details.recording)).toBeVisible();
     }
-    expect(detail.textContent).toMatch(/joint space|kinematic|fisheye|retarget/i);
-
-    // Clicking the same dimension again returns to the overview.
-    await user.click(button);
-    expect(button).toHaveAttribute('aria-pressed', 'false');
-    expect(
-      screen.queryByRole('region', { name: /dimension detail/i }),
-    ).toBeNull();
+    expect(screen.getByRole('columnheader', { name: 'Recorded signals' })).not.toHaveAttribute('aria-sort');
+    expect(within(panel).getByText(/observation\/joint_position/)).toHaveTextContent('action_dict/joint_position');
+    expect(panel).toHaveTextContent('50 Hz');
+    expect(panel).toHaveTextContent('500 Hz control frequency');
+    await user.click(summary);
+    expect(panel).not.toHaveAttribute('open');
   });
 
-  it('marks the highlighted column with ink and weight, never a fill behind its text', async () => {
-    const user = userEvent.setup();
+  it('ties each native disclosure to the matching column', () => {
     const { container } = render(<TeleopRigMatrix />);
-    await user.click(screen.getByRole('button', { name: /^cost$/i }));
-    const headers = [...container.querySelectorAll('thead th')];
-    const column = headers.findIndex((th) => /cost/i.test(th.textContent ?? ''));
-    expect(column).toBeGreaterThanOrEqual(0);
-    const cells = [...container.querySelectorAll('tbody tr')].map((row) => row.children[column]);
-    expect(cells.length).toBeGreaterThan(0);
-    for (const cell of cells) {
-      expect(cell.className).not.toMatch(/(^|\s)bg-/);
-      expect(cell.className).toMatch(/(^|\s)font-medium(\s|$)/);
-      expect(cell.className).toMatch(/(^|\s)text-text(\s|$)/);
+    const panels = [...container.querySelectorAll('details[data-rig-field]')];
+    expect(panels).toHaveLength(4);
+    const group = panels[0].getAttribute('name');
+    expect(group).toBeTruthy();
+    for (const panel of panels) {
+      expect(panel).toHaveAttribute('name', group);
+      const key = panel.getAttribute('data-rig-field');
+      expect(container.querySelectorAll(`tbody td.rig-${key}`)).toHaveLength(TELEOP_RIGS.length);
     }
   });
 
-  it('highlights exactly one dimension at a time', async () => {
+  it('shows the measured collection totals and resets the open notes and order', async () => {
     const user = userEvent.setup();
     render(<TeleopRigMatrix />);
-    await user.click(screen.getByRole('button', { name: /^data quality$/i }));
-    await user.click(screen.getByRole('button', { name: /^throughput$/i }));
-    expect(
-      screen.getByRole('button', { name: /^data quality$/i }),
-    ).toHaveAttribute('aria-pressed', 'false');
-    expect(
-      screen.getByRole('button', { name: /^throughput$/i }),
-    ).toHaveAttribute('aria-pressed', 'true');
-    const detail = screen.getByRole('region', { name: /dimension detail/i });
-    expect(detail.textContent).toMatch(/DROID|operators|demonstrations per/i);
-  });
-
-  it('reports the visible rig count and resets to the initial state', async () => {
-    const user = userEvent.setup();
-    render(<TeleopRigMatrix />);
-    expect(
-      screen.getByText(`${TELEOP_RIGS.length} of ${TELEOP_RIGS.length} rigs`),
-    ).toBeInTheDocument();
-
-    // Disturb both the highlight and the sort.
-    await user.click(
-      screen.getByRole('button', { name: /^embodiment gap$/i }),
-    );
-    await user.click(
-      screen.getByRole('button', { name: /sort by throughput/i }),
-    );
-
-    await user.click(screen.getByRole('button', { name: /^reset$/i }));
-    expect(
-      screen.queryByRole('region', { name: /dimension detail/i }),
-    ).toBeNull();
-    for (const button of screen.getAllByRole('button', {
-      name: /cost|data quality|throughput|embodiment gap/i,
-    })) {
-      if (button.closest('thead')) continue;
-      expect(button).toHaveAttribute('aria-pressed', 'false');
-    }
-    expect(
-      screen.getByRole('columnheader', { name: /cost/i }),
-    ).toHaveAttribute('aria-sort', 'ascending');
+    const summary = screen.getByText('Collection scale', { selector: 'summary' });
+    const panel = summary.closest('details')!;
+    await user.click(summary);
+    expect(panel).toBeVisible();
+    expect(panel).toHaveTextContent('26,000 episodes');
+    await user.click(screen.getByRole('button', { name: /sort by collection scale/i }));
+    await user.click(screen.getByRole('button', { name: /reset/i }));
+    expect(panel).not.toHaveAttribute('open');
+    expect(screen.getByRole('columnheader', { name: /cost/i })).toHaveAttribute('aria-sort', 'ascending');
   });
 
   it('carries at least one external source link per row', () => {

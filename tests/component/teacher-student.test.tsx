@@ -2,18 +2,18 @@ import { act, fireEvent, screen } from '@testing-library/react';
 import { JSDOM } from 'jsdom';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
-import { HINT, NOISE_PRESETS, TOUR, TeacherStudent, WALKING, gapCm, readoutFor } from '@/components/interactive/teacher-student';
+import { HINT, TeacherStudent, WALKING, readoutFor } from '@/components/interactive/teacher-student';
 import { HEADS, LOWER_PINS, PARK, PIN_LENGTH, STOP_TIP, TRUE_Z, carriageShift, groundAt, pinRest, pinShift, pinX } from '@/components/iso/figures/contour-gauge-track';
 import { CitationRecordsProvider } from '@/components/article/citation-records';
 import { formatViolation, inspectFigureDocument } from '@/lib/figure-system-check';
 import { mainViewSymbolHits } from '@/lib/figure-main-view';
-import { DEFAULT_DEGRADATION, TERRAIN_CELLS, occludedCells, reconstructionMae } from '@/lib/sim2real';
+import { DEFAULT_DEGRADATION, TERRAIN_CELLS, occludedCells } from '@/lib/sim2real';
 import { widgetCitationRecords } from '@/lib/widget-citations';
 import { renderWithCitations } from '../helpers/widget-citations';
 
 const render = renderWithCitations('TeacherStudent');
 
-const slider = () => screen.getByRole('slider', { name: /proprioceptive degradation/i });
+const slider = () => screen.getByRole('slider', { name: /sensor degradation/i });
 const num = (id: string) => Number((screen.getByTestId(id).textContent ?? '0').replace(/[^0-9.]/g, ''));
 
 describe('contour gauge model', () => {
@@ -45,13 +45,11 @@ describe('contour gauge model', () => {
     expect(STOP_TIP + PIN_LENGTH).toBeGreaterThan(Math.max(...TRUE_Z) + PIN_LENGTH);
   });
 
-  it('reads the average gap in centimeters from the model, and tours the three presets', () => {
-    expect(gapCm(DEFAULT_DEGRADATION)).toBe((reconstructionMae(DEFAULT_DEGRADATION) * 100).toFixed(1));
-    expect(readoutFor(DEFAULT_DEGRADATION)).toBe('Guess off the real ground by 1.0 cm on average · 3 of 24 readings missing');
-    expect(readoutFor(0)).toBe('Guess matches the real ground · no readings missing');
-    expect(readoutFor(0.6)).toBe('Guess off the real ground by 8.2 cm on average · 17 of 24 readings missing');
-    expect([...TOUR].sort()).toEqual(NOISE_PRESETS.map((p) => p.id).sort());
-    expect(TOUR[TOUR.length - 1]).toBe('some');
+  it('reads the average gap in centimeters for each reader-selected noise level', () => {
+    expect(readoutFor(DEFAULT_DEGRADATION)).toBe('Heights returned for 21 of 24 pins · average height error 0.8 cm');
+    expect(readoutFor(0)).toBe('All 24 readings match the ground.');
+    expect(readoutFor(0.6)).toBe('Heights returned for 7 of 24 pins · average height error 2.8 cm');
+    expect(readoutFor(1)).toBe('All 24 readings are missing. No height error can be calculated.');
   });
 });
 
@@ -69,9 +67,9 @@ describe('TeacherStudent', () => {
     const lower = screen.getByTestId('lower-pins').children;
     expect(lower).toHaveLength(TERRAIN_CELLS);
     expect(lower[2]!.getAttribute('transform')).toBe(pinShift(rest.tip[2]!));
-    // The pin heads are the one lit part (24 heads), and the drawing carries no words.
-    expect(container.querySelectorAll('.iso-solid[data-lit]')).toHaveLength(TERRAIN_CELLS);
-    expect(screen.getByTestId('pin-heads').querySelectorAll('.iso-solid[data-lit]')).toHaveLength(TERRAIN_CELLS);
+    // The 21 returned heights are lit. The three parked heads are neutral.
+    expect(container.querySelectorAll('.iso-solid[data-lit]')).toHaveLength(21);
+    expect(screen.getByTestId('pin-heads').querySelectorAll('.iso-solid[data-lit]')).toHaveLength(21);
     expect(container.querySelectorAll('svg text')).toHaveLength(0);
     // Three lines under the drawing: the hint, the readout and the status note.
     expect(container.querySelector('[data-anatomy-hint]')).toHaveTextContent(HINT);
@@ -108,13 +106,13 @@ describe('TeacherStudent', () => {
     expect(container.querySelector('details[data-figure-fold="method"]')).toHaveTextContent('mean absolute error');
     fireEvent.change(slider(), { target: { value: '0' } });
     expect(num('mae-readout')).toBe(0);
-    expect(num('divergence-readout')).toBe(0);
-    fireEvent.change(slider(), { target: { value: '40' } });
-    const mid = num('divergence-readout');
-    expect(mid).toBeGreaterThan(0);
-    fireEvent.change(slider(), { target: { value: '90' } });
-    expect(num('divergence-readout')).toBeGreaterThan(mid);
-    expect(screen.getByTestId('occluded-readout')).not.toHaveTextContent('3/24');
+    fireEvent.change(slider(), { target: { value: '60' } });
+    expect(screen.getByTestId('mae-readout')).toHaveTextContent('2.8 cm');
+    expect(screen.getByTestId('occluded-readout')).toHaveTextContent('17/24');
+    fireEvent.change(slider(), { target: { value: '100' } });
+    expect(screen.getByTestId('mae-readout')).toHaveTextContent('unavailable');
+    expect(screen.getByTestId('occluded-readout')).toHaveTextContent('24/24');
+    expect(screen.getByRole('img')).toHaveAccessibleDescription(/mean height error is unavailable/i);
     fireEvent.click(screen.getByRole('button', { name: /reset/i }));
     expect(slider()).toHaveValue('15');
     expect(screen.getByTestId('occluded-readout')).toHaveTextContent('3/24');
@@ -122,10 +120,10 @@ describe('TeacherStudent', () => {
 
   it('describes the gauge and the model in words, and links the source of the idea', () => {
     const { container } = render(<TeacherStudent />);
-    const img = screen.getByRole('img', { name: /A contour gauge over a test track/ });
-    expect(img).toHaveAccessibleName(/3 of 24 pins did not drop, and the guess is off by 1\.0 cm on average/);
-    const description = container.querySelector(`[id="${CSS.escape(img.getAttribute('aria-describedby')!)}"]`);
-    expect(description?.textContent).toMatch(/15 percent proprioceptive degradation/);
+    const img = screen.getByRole('img', { name: /contour gauge/i });
+    expect(img).toHaveAccessibleDescription(/21 of 24 pins returned heights and 3 stayed parked/);
+    const description = container.querySelector(`[id="${CSS.escape(img.getAttribute('aria-describedby')!.split(' ')[0])}"]`);
+    expect(description?.textContent).toMatch(/15 percent sensor degradation/);
     fireEvent.change(slider(), { target: { value: '90' } });
     expect(container.querySelector('[data-chart-description]')?.textContent).toMatch(/90 percent/);
     expect(screen.getByTestId('teacher-student-sources').querySelectorAll('a')).toHaveLength(1);

@@ -65,10 +65,6 @@ export function datasetEmbodimentsLabel(dataset: Dataset): string {
     : `${dataset.embodimentCount} platforms`;
 }
 
-export function datasetSourceHost(dataset: Dataset): string {
-  return new URL(dataset.url).host;
-}
-
 /** A figure with its qualifier note, joined the way innerText joins them. */
 function cell(figure: string | null, note?: string): string {
   const head = figure ?? NOT_DISCLOSED_TEXT;
@@ -108,8 +104,7 @@ export function datasetRowCells(dataset: Dataset): string[] {
     ),
     dataset.scenes === null ? NOT_DISCLOSED_TEXT : formatCount(dataset.scenes),
     `${datasetEmbodimentsLabel(dataset)} ${dataset.embodiments.join(', ')}`,
-    dataset.license ?? NOT_DISCLOSED_TEXT,
-    datasetSourceHost(dataset),
+    dataset.license ?? dataset.licenseNote ?? NOT_DISCLOSED_TEXT,
   ];
 }
 

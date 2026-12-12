@@ -76,7 +76,7 @@ describe('SceneSplit', () => {
 
   it('describes the drawing with the method paragraph that explains the rack', () => {
     render(<SceneSplit />);
-    const id = screen.getByRole('img', { name: /Twenty episode cards/ }).getAttribute('aria-describedby');
+    const id = screen.getByRole('img', { name: /Episode cards grouped/ }).getAttribute('aria-describedby')?.split(' ')[0];
     expect(document.getElementById(id ?? '')).toHaveTextContent(/^The rack is schematic: 20 episodes, 5 recorded in each of 4 scenes/);
   });
 
@@ -94,7 +94,7 @@ describe('SceneSplit', () => {
     const raised = [...container.querySelectorAll('[data-episode][data-test]')].map((node) => Number(node.getAttribute('data-scene')));
     expect(raised).toEqual([4, 4, 4, 4, 4]);
     expect(screen.getByTestId('split-summary')).toHaveTextContent('also in training: none');
-    expect(screen.getByRole('img', { name: /Holding out scene 4 raises all 5/ })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Episode cards grouped/ })).toHaveAccessibleDescription(/Holding out scene 4 raises all 5/);
   });
 
   it('resets from "Adjust more" to the random split it opens on, cards at rest', () => {

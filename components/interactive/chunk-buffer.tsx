@@ -185,7 +185,8 @@ export function ChunkBuffer({ className }: { className?: string }) {
                     width={WIDTH}
                     height={HEIGHT}
                     describedBy={drawingId}
-                    label={`A card feeder representing queued actions; the robot arm is not drawn. A sealed box sends a deck of ${chunk} cards down a channel for every answer, one card per action; the next deck is on its way while the stack beside the upright ruler feeds the belt. A Geneva wheel moves a belt one slot every tick, and the bottom card of the deck slides onto the empty slot. ${
+                    label="Card feeder showing the queued robot actions"
+                    description={`A card feeder representing queued actions; the robot arm is not drawn. A sealed box sends a deck of ${chunk} cards down a channel for every answer, one card per action; the next deck is on its way while the stack beside the upright ruler feeds the belt. A Geneva wheel moves a belt one slot every tick, and the bottom card of the deck slides onto the empty slot. ${
                       chunk >= ENOUGH ? 'Each deck lasts until the next one lands, so every slot carries a card.' : 'Each deck runs out before the next one lands, so some slots go by empty: ticks the arm waits.'
                     }`}
                   >

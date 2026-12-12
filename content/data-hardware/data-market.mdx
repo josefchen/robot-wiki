@@ -1,12 +1,53 @@
 ---
 title: "The Robot Data Market"
-description: "Who sells robot training data and what an hour costs: China's RMB 500 to 1,000 for real-robot data, list prices elsewhere, collector wages and open licenses."
+description: "Who buys robot training data? Compare a supplier’s hourly quote with a collector’s pay, an accepted delivery and a license to reuse footage."
 domain: data-hardware
 slug: data-market
 order: 8
 status: published
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-07"
 citations:
+  - basnet-factory-access-2026
+  - memories-upload-terms-2026
+  - bakshi-arena-judges-2026
+  - 42how-glove-fit-2026
+  - wake-egocentric-100h-2026
+  - fan-egocentric-prices-2026
+  - kinetic-data-licence-2026
+  - rechtman-incidental-data-2026
+  - newsad-data-sales-2026
+  - melvin-stord-recordings-2026
+  - lobo-stord-lab-2026
+  - konvery-shift-recordings-2026
+  - persona-welder-interview-2026
+  - tola-robot-data-interview-2026
+  - xdof-evaluation-service-2026
+  - xdof-ember-protocol-2026
+  - rechtman-data-to-deployment-2026
+  - mind-rivian-factory-recordings
+  - humyn-collection-finance-2026
+  - humyn-founder-interview-2026
+  - kgen-human-data-december-2026
+  - human-archive-hard3-2026
+  - blindsquare-sidewalk-data-2026
+  - dongjiang-data-exports-2026
+  - kinetic-market-first-month-2026
+  - serve-link-bedrock-2026
+  - garg-factory-data-2026
+  - fofo-construction-order-2026
+  - youlife-collection-pilots-2026
+  - nexscient-home-video-2026
+  - padilla-market-november-2026
+  - sun-physical-ai-december-2026
+  - quist-robot-leasing-2025
+  - 51world-collection-partners-2026
+  - 51world-aperdata-orders-2026
+  - essence-episode-selection-2026
+  - eventual-daft-review-2026
+  - stellaris-physical-data-forecast-2026
+  - figure-index-contributions
+  - figure-index-2026
+  - interlatent-ivy-qc-2026
   - padilla-eidon-data-sales-2026
   - roboticscenter-seller-terms
   - ay-robots-dataset-marketplace
@@ -23,6 +64,10 @@ citations:
   - ecb-reference-rates-2026-11-13
   - roboticscenter-marketplace
   - latimes-encord-2026
+  - build-egocentric-shop-2026
+  - perceptron-egocentric-prices-2026
+  - field-motion-narration-2026
+  - egohome-release-2026
   - exylos-pricing-2026
   - unidata-datarade-egocentric
   - robopilots-providers-2026
@@ -32,6 +77,9 @@ citations:
   - globe-gig-robot-data-2026
   - mittr-micro1-gig-2026
   - bi-robot-data-labor-2026
+  - carrazana-cleaner-pay-2026
+  - shift-nyc-cleaning-terms-2026
+  - shift-home-workplace-terms-2026
   - ay-robots-pricing
   - pi-robot-operator-posting
   - onex-senior-operator-posting
@@ -61,6 +109,9 @@ citations:
   - sharpadex-v1-2026
   - agibot-world-2026
   - robomind-dataset-card
+  - robomind-2024
+  - johnson-archived-footage-2026
+  - motion56-clip-removal-2026
 seeAlso:
   - "data-hardware/data-bottleneck"
   - "data-hardware/teleop-rigs"
@@ -69,19 +120,19 @@ seeAlso:
 
 import { DataPriceLadder } from '@/components/interactive/data-price-ladder';
 
-An hour of real-robot training data sells for RMB 500 to 1,000 in three reports from China <Cite id="yicai-mifeng-2026" /> <Cite id="jiazi-data-collection-2026" /> <Cite id="huxiu-collection-centers-2026" />. Eidon’s Sam Padilla reports selling first-person video with arm motion for about \$60 an hour <Cite id="padilla-eidon-data-sales-2026" />. [The Data Bottleneck](/data-hardware/data-bottleneck) explains why demonstrations are scarce. [Teleoperation Rigs](/data-hardware/teleop-rigs) describes the recording hardware.
+A buyer can pay by the hour for first-person video or for a robot’s recorded movements <Cite id="roboticscenter-marketplace" />. To tell them apart, ask for one grasp. Which camera saw it, and which device recorded the command to close the gripper?
 
 <DataPriceLadder className="my-6" />
 
-## China prices real-robot data at RMB 500 to 1,000 an hour
+<span id="china-prices-real-robot-data-at-rmb-500-to-1000-an-hour" />
 
-Mifeng, the Beijing humanoid center and Huxiu reported that range in April, June and September respectively <Cite id="yicai-mifeng-2026" /> <Cite id="jiazi-data-collection-2026" /> <Cite id="huxiu-collection-centers-2026" />. MIIT institute researcher Li Shuai gave the same range for collection cost in November <Cite id="cls-miit-data-cost-2026" />.
+## What Chinese suppliers quote for robot recordings
+
+Mifeng’s chief executive, the Beijing humanoid center’s data lead and a Huxiu survey reported similar hourly prices in April, June and September. The Beijing center also sells by the task. In November, MIIT researcher Li Shuai gave the same range for the cost of *collecting* an hour <Cite id="cls-miit-data-cost-2026" />.
 
 | Data | Price per hour | Who stated it |
 | --- | --- | --- |
-| Real robot, sold by the hour or task | RMB 500 to 1,000 | Beijing humanoid center's data lead, reported <Cite id="jiazi-data-collection-2026" /> |
-| Real robot | RMB 500 to 1,000 | Mifeng's chief executive, reported <Cite id="yicai-mifeng-2026" /> |
-| Real robot | RMB 500 to 1,000 | Huxiu survey, reported <Cite id="huxiu-collection-centers-2026" /> |
+| Real robot | RMB 500 to 1,000 | Mifeng, Beijing humanoid center and Huxiu <Cite id="yicai-mifeng-2026" /> <Cite id="jiazi-data-collection-2026" /> <Cite id="huxiu-collection-centers-2026" /> |
 | UMI-style, no robot | RMB 300 to 400 | Huxiu survey, reported <Cite id="huxiu-collection-centers-2026" /> |
 | Simulated, synthetic | RMB 200 to 500 | Huxiu survey, reported <Cite id="huxiu-collection-centers-2026" /> |
 | Custom teleoperation, full service | RMB 800 (\$117, the authors' conversion) | Quote obtained by the PyRUA-DataFarm authors, vendor not named <Cite id="pyrua-datafarm-2026" /> |
@@ -92,29 +143,41 @@ Mifeng, the Beijing humanoid center and Huxiu reported that range in April, June
 
 At the European Central Bank's reference rates of 13 November 2026, RMB 500 to 1,000 is \$75 to \$150 <Cite id="ecb-reference-rates-2026-11-13" />.
 
+On 4 December, Fan Junchen put the lowest selling prices for first-person footage at RMB 15 to 20 per hour, down from a reported RMB 300 to 500. Some workers received as little as RMB 5 per hour. The report gives no average sale price or series of orders for the same task and recording setup <Cite id="fan-egocentric-prices-2026" />.
+
 Huxiu reports that usable time varies with operator skill, task success, scene and robot condition <Cite id="huxiu-collection-centers-2026" />. Lingyu’s Jin Ge says robot-free recordings often sell three to five times. His team fingerprints real-robot data but cannot trace the rest <Cite id="cls-data-price-investigation-2026" />. In April, Mifeng’s chief executive predicted robot-free data would fetch a third to a half of the real-robot price <Cite id="techxingqiu-data-collectors-2026" />.
 
 ## Outside China, sellers publish list prices
 
-These are list prices, rate cards and one reported ceiling <Cite id="roboticscenter-marketplace" /> <Cite id="exylos-pricing-2026" /> <Cite id="latimes-encord-2026" />.
+Robotics Center lists 26 datasets in five categories. Its standard orders start at ten recorded hours. The seller confirms availability after purchase <Cite id="roboticscenter-marketplace" />.
 
-| Seller | Data | Price per hour |
-| --- | --- | --- |
-| Robotics Center, San Francisco | Robot teleoperation | \$450 to \$1,200, list, 10-hour minimum <Cite id="roboticscenter-marketplace" /> |
-| Robotics Center | Hands and touch | \$225 to \$1,800, list <Cite id="roboticscenter-marketplace" /> |
-| Robotics Center | Motion capture | \$250 to \$900, list <Cite id="roboticscenter-marketplace" /> |
-| Robotics Center | Handheld gripper | \$375 to \$600, list <Cite id="roboticscenter-marketplace" /> |
-| Robotics Center | Egocentric video | \$90 to \$270, list <Cite id="roboticscenter-marketplace" /> |
-| Encord | Training data, kind not stated | Up to \$1,000, a ceiling, reported <Cite id="latimes-encord-2026" /> |
-| EXYLOS | Custom VR egocentric video, exclusive rights | \$30 to \$49 per accepted hour, rate card <Cite id="exylos-pricing-2026" /> |
-| Unidata, on Datarade | 4,050 hours of egocentric household video | From \$30,000 a purchase, about \$7.40 an hour by our division <Cite id="unidata-datarade-egocentric" /> |
-| RoboPilots | Teleoperation service | From \$12 per operator hour, its own list price <Cite id="robopilots-providers-2026" /> |
+| Recording | Listed price per recorded hour |
+| --- | ---: |
+| Robot teleoperation | \$450 to \$1,200 |
+| Hands and touch | \$225 to \$1,800 |
+| Motion capture | \$250 to \$900 |
+| Handheld gripper | \$375 to \$600 |
+| Egocentric video | \$90 to \$270 |
+
+The unit changes across sellers. RoboPilots lists operator time from \$12 an hour <Cite id="robopilots-providers-2026" />. EXYLOS quotes each project per *accepted* hour. The buyer and seller agree on tasks, sensors and quality checks before collection <Cite id="exylos-pricing-2026" />.
+
+Unidata describes 4,050 hours of household video and lists a one-off license from \$30,000. The listing gives no hour count for the starting offer, so ask which recordings the license covers <Cite id="unidata-datarade-egocentric" />.
+
+### What does an hour of labelled video buy?
+
+Wake’s December release contains 100.30 hours of head-mounted phone recordings. Its card counts 5.27 hours of commercial tasks across 38 of the 926 episodes. The phone measured its own motion. The dataset has columns for robot state and action, but Wake says both contain zeros throughout <Cite id="wake-egocentric-100h-2026" />. [Inspect the recorded fields](https://huggingface.co/datasets/wake-inc/egocentric-100h/blob/35923b0fc580096905f7df16ee4359b37008965c/README.md#at-a-glance) · [See what a robot recorded when an operator changed its move](/manipulation/bc-foundations/#which-move-did-the-operator-change)
+
+At its one-million-hour tier, Build AI lists stereo video at \$4 per hour. For the same footage it lists head pose at \$1.75, 3D hand pose at \$4 and dense captions at \$4 extra. Together they bring the price to **\$13.75 per video hour**. These are asking prices for that order size <Cite id="build-egocentric-shop-2026" />. [Build AI’s original price announcement](https://x.com/buildpbc/status/2123898382913802513)
+
+A lab that already has footage can pay for labels alone. Perceptron lists \$9 per video hour for a timeline of subtasks <Cite id="perceptron-egocentric-prices-2026" />. In its EgoHome benchmark, a person places a teal plate on a shelf in the first 1.74 seconds of one clip. Compare that reference time with the endpoint a labeller predicts. The release lets commercial labs evaluate models and publish scores. It excludes commercial model training <Cite id="egohome-release-2026" />. [Watch the plate placement](https://huggingface.co/datasets/PerceptronAI/EgoHome/blob/ed3c0e2927c531829bdce8dea99aca28bd78bd0d/data/test/10c6450b22fd_004.mp4)
+
+Field Motion’s 4 December collection guide offers English speech recorded while a worker performs a task, together with a timed transcript. A buyer looking for the instant a hand touches an object should ask to see the frame as well. Speech can describe a movement before or after it happens <Cite id="field-motion-narration-2026" />. [Compare a narration time with the action on camera](/data-hardware/data-bottleneck/#when-did-the-action-happen)
 
 ## Selling robot data
 
-Eidon sold in 1,000-hour batches. Padilla says the team shared samples early. Some labs wanted joint angles, others the raw inertial readings. A seller who keeps only the angles cannot later deliver raw readings <Cite id="padilla-eidon-data-sales-2026" />.
+Eidon’s Sam Padilla reports selling first-person video with arm motion for about \$60 per hour in 1,000-hour batches. Some labs wanted joint angles, others the raw inertial readings <Cite id="padilla-eidon-data-sales-2026" />. In his 8 November X article, Padilla counted 47 suppliers his team had vetted. About a quarter advertised stereo video, which records two views at once. Only two had stereo recordings ready to deliver, roughly 1,750 hours between them. Padilla said most of the others collected to order or worked under exclusive agreements <Cite id="padilla-market-november-2026" />.
 
-<div role="region" aria-labelledby="selling-robot-data" tabIndex={0} className="my-9 max-w-full overflow-x-auto">
+<ScrollRegion aria-labelledby="selling-robot-data" className="my-9 max-w-full">
   <table className="booktabs text-left" aria-label="Marketplace requirements and seller shares">
     <thead>
       <tr>
@@ -136,11 +199,95 @@ Eidon sold in 1,000-hour batches. Padilla says the team shared samples early. So
       </tr>
     </tbody>
   </table>
-</div>
+</ScrollRegion>
+
+### Who paid for the recordings?
+
+Nexscient says a U.S. robotics customer accepted and paid for more than 28,000 hours of annotated home video. Its subsidiary Flipside AI expanded a two-person paid pilot in Manila into a program across the Philippines from January through August 2026. The account gives neither an hourly price nor a test result on a robot <Cite id="nexscient-home-video-2026" />. [Company’s 2 December disclosure](https://www.sec.gov/Archives/edgar/data/1976663/000147793226007366/nexscient_8k.htm)
+
+Roughly nine in ten organizations that registered with Kinetic Blocks in its first month wanted to sell data. The marketplace says buyers and sellers exchanged samples and agreed on terms by email or Teams <Cite id="kinetic-market-first-month-2026" />.
+
+Two labs can each license the same 100 hours of footage. That makes two sales from 100 hours of filming. On Kinetic Blocks, the order says whether the supplier can sell to more than one buyer. Its Commercial Standard license lets a lab sell a model it trained, provided the model cannot reproduce the dataset or a substantial part of it. The lab cannot resell the recordings <Cite id="kinetic-data-licence-2026" />.
+
+Serve Robotics announced a catalog of sidewalk recordings alongside its connectivity service. Its named customer, Bedrock Robotics, uses Serve Link to connect construction machines over Wi-Fi, cellular and satellite <Cite id="serve-link-bedrock-2026" />.
+
+In her 1 December report, Michelle Sun describes robot makers collecting their own data <Cite id="sun-physical-ai-december-2026" />. Figure built Index after vendors struggled to deliver enough varied tasks for Helix <Cite id="figure-index-2026" />. On 5 December its app page showed 28.5 million video uploads and \$35 million paid to contributors. An hourly rate also needs the duration of accepted footage <Cite id="figure-index-contributions" />. [Sun’s original X article](https://x.com/michellelsun/status/2127768892579913926)
+
+### When does a data order become a payment?
+
+On 4 December, construction group Advance JV ordered \$1 million of robot training data from HF Helios. The order calls for December batches, with full payment due by 15 January 2027 if the buyer accepts each batch. The year’s \$3 million ceiling includes up to \$2 million of optional orders. The supplier describes force readings synchronized with video and trajectories labelled by task outcome. It gives no price per hour <Cite id="fofo-construction-order-2026" />.
+
+A collection pilot is an earlier step. In its 1 December filing, workforce company Youlife named two pilot cities, Ji’an and Jiangmen, where it plans to use its vocational training network to record physical work. The filing identifies neither a paying customer nor a volume of accepted data <Cite id="youlife-collection-pilots-2026" />.
+
+**Who covers payroll while an invoice is outstanding?** Co-founder Manish Agarwal says Humyn Labs pays workers daily or weekly, while its customers typically pay in 30 to 60 days <Cite id="humyn-founder-interview-2026" />. Humyn raised \$26 million in equity and \$21 million in debt in November <Cite id="humyn-collection-finance-2026" />. Borrowing lets the supplier pay collectors before a lab pays for their recordings.
+
+### Can a factory earn money from footage it already records?
+
+Slow Ventures’ Yoni Rechtman calls a business that can sell data alongside its everyday work an *incidental producer*. In his 4 December essay, a portfolio company could introduce a buyer to people in its network who can make new recordings. Rechtman proposes using the proceeds to fund the company’s main business <Cite id="rechtman-incidental-data-2026" />. His November interviews with more than 60 people in the data trade found no common unit for comparing deals <Cite id="rechtman-data-to-deployment-2026" />. [Rechtman’s X post](https://x.com/yrechtman/status/2128851141639151668)
+
+In India, intermediaries arrange access to factories. Modal Robotics co-founder Yashwanth B S told reporter Ridhika Basnet that some promise access they cannot secure. A factory owner may ask for an additional payment. A buyer planning a shoot needs to know who at the site has agreed to host it <Cite id="basnet-factory-access-2026" />.
+
+Compound’s Shelby Newsad described a cost of selling data on the side. If a buyer wants different measurements, a biotech firm may need new instruments and time away from its experiments <Cite id="newsad-data-sales-2026" />. [Rechtman credits Newsad’s August essay on X](https://x.com/yrechtman/status/2128898274669334939)
+
+At Stord’s Atlanta warehouse, *Forbes* reporter Simone Melvin watched a partner’s technician rehearse packing and sorting motions in sensor gloves. Stord also records employees filling orders, according to her 6 December report. It gives no buyer or sale price for the footage <Cite id="melvin-stord-recordings-2026" />. Stord’s lab can send a customer order or a computer-generated test order through the same packing process. Both can produce footage of a person handling a real parcel. To tell them apart, ask which order the recording belongs to <Cite id="lobo-stord-lab-2026" />.
+
+On 5 December, Konvery founder Yu Xu described workers wearing head cameras on shift. Her team can also record a task to order or prepare older footage for another use. In Xu’s factory example, a skilled worker picks up several screws at once while the robot is learning to pick up one. Konvery records both workers and remotely operated robots, then tests the mix in training.
+
+Xu estimated collection capacity at about 100,000 hours a month from device counts and staff time. The interview gives no count of hours a buyer accepted <Cite id="konvery-shift-recordings-2026" />. [Compare a buyer’s acceptance of 28,000 hours](#who-paid-for-the-recordings)
+
+Mind Robotics uses recordings from Rivian’s active assembly lines to train its own models. A sale to another lab would require permission to share the recordings and a buyer who paid for them <Cite id="mind-rivian-factory-recordings" />.
+
+Should a welder stop short of the end of a seam? Persona AI’s Michael Patrick says some jobs in Japan and Singapore call for a gap, while the Korean welds he described run to the end. His team collects examples at customers’ sites. A buyer needs the job specification to tell which ending a robot should learn <Cite id="persona-welder-interview-2026" />. [HD Hyundai’s project announcement](https://www.newswire.co.kr/newsRead.php?no=1030800) · [Persona AI in the company directory](/market-map/#company-persona-ai)
+
+### What does a lab buy when it pays for a test?
+
+Tola Capital’s Sophia Lu, an investor in data supplier Maxinsights, told *PitchBook* that collectors could also test customers’ models <Cite id="tola-robot-data-interview-2026" />. XDOF offers that service. A lab chooses tasks and supplies a policy. XDOF runs it on physical robots and returns each trial recording, its score and the observed failures <Cite id="xdof-evaluation-service-2026" />.
+
+For its public Ember-0 benchmark, XDOF specifies 30 attempts per task. The five models in its October report could signal when they were done. Only 57% of the runs they ended that way met the task goal <Cite id="xdof-ember-protocol-2026" />. On the T-shirt task, a reviewer can replay the ending and check whether the shirt is unfolded. Ask how many scored attempts the price covers and which tasks the robot will try. [Inspect the task scores and recorded attempts](https://benchmarks.xdof.ai/)
+
+Bakshi and Bose priced a video comparison at \$0.00014 for two Qwen3.7 Flash calls, one for each viewing order. The price covers judging two existing recordings. Someone had already run the robot twice and reset the workbench between attempts <Cite id="bakshi-arena-judges-2026" />. [What the judge got right](/data-hardware/robojev-success-detection/#can-a-video-judge-rank-two-attempts)
+
+### Who can sell the footage?
+
+In New York, Shift offers a free or discounted cleaning if the household agrees to recording. The customer must tell other adults present. Shift says customers can request removal of a session before it enters a de-identified dataset shared with others. Once Shift shares the dataset, removal is limited <Cite id="shift-nyc-cleaning-terms-2026" />.
+
+A passerby can appear in dashcam footage someone else owns. On 3 December, Motion56’s Ashleigh Johnson described licensing dashcam and bodycam recordings from content owners <Cite id="johnson-archived-footage-2026" />. If Motion56 upholds an objection, it removes the clip from future licences. It can require an earlier buyer to delete its copy if their agreement allows. Motion56 says the clip may still influence a model already trained on it <Cite id="motion56-clip-removal-2026" />.
+
+In its 20 August filing, 51World reported orders for more than 10,000 AperData equipment sets <Cite id="51world-aperdata-orders-2026" />. On 4 December it showed the full range, including head and wrist cameras. Founder Li Yi said partners would handle data sales <Cite id="51world-collection-partners-2026" />. An hourly footage price would require the amount paid for recordings and the hours the buyer accepted.
+
+In July 2025, Will Quist at Slow Ventures proposed financing robot leases and refurbishing the machines for resale <Cite id="quist-robot-leasing-2025" />. A lab buying footage from a leased robot has a separate question for the operator. Who has permission to license these recordings? Consider what the fleet actually shares. BlindSquare says Coco’s delivery robots send it obstacle observations so pedestrians can hear about a blocked pavement. The partners describe a live alert service. They disclose no sale of recordings for training <Cite id="blindsquare-sidewalk-data-2026" />.
+
+On 2 December, Tianjin’s Dongjiang zone launched a center to help companies export robot training data. It offers quality checks and help filing export paperwork. It will also explore financing leases for robots and computing equipment. Xingyi Intelligence will help test the process. The launch notice gives no price or volume for a dataset purchase <Cite id="dongjiang-data-exports-2026" />. [English account of the launch](https://en.ncsti.gov.cn/Latest/news/202612/t20261203_267361.html)
 
 ## What an accepted hour costs
 
-In Michelle Sun’s example, an operator paid \$30 an hour records for 60% of a shift. If 80% passes review, each staffed hour yields 0.48 accepted hours. Labor alone costs \$62.50 per accepted hour <Cite id="sun-robot-data-economics-2026" />.
+In Michelle Sun’s example, an operator paid \$30 an hour records for 60% of a shift. If 80% passes review, each staffed hour yields 0.48 accepted hours. Labor alone costs \$62.50 per accepted hour <Cite id="sun-robot-data-economics-2026" />. A lab choosing between collectors can also ask how often a robot trained on each batch finishes the job. [One collection-time comparison followed by physical robot trials](/data-hardware/teleop-rigs/#does-a-faster-teaching-rig-train-a-more-successful-robot)
+
+Stellaris Venture Partners used a different calculation in April. It assumed labs would need 100 million to 1 billion hours of first-person video over two to three years at \$15 to \$50 per hour. Multiplying the endpoints gives its forecast of \$1.5 billion to \$50 billion in spending. Both the volume and the price are assumptions <Cite id="stellaris-physical-data-forecast-2026" />.
+
+### Which recording would tell a buyer why a task failed?
+
+On 4 December, microagi’s Animesh Garg described three records he wants from factories. A force reading can reveal how hard a tool pressed, a completion check records whether a task finished, and inspection can tie a motion error to a faulty part <Cite id="garg-factory-data-2026" />. At a glove demonstration, 42HOW’s reporter saw that a loose fit left sensors in the wrong places on the wearer’s fingers <Cite id="42how-glove-fit-2026" />. For a sample sold as touch data, check where the sensor was on the hand and whether it recorded contact or measured force. [Inspect the contact map recorded by SeeingTouch](/frontier/dexterity/#what-does-the-camera-see-when-the-fingertip-changes) · [Compare a ring press against a force gauge](/data-hardware/datasets/#when-do-two-touch-recordings-match)
+
+Suppose a robot tightens a cap. Video shows the rotation. A torque reading can tell you how hard it turned. A later leak test tells you whether the seal held. Keep the three records from the same attempt so you can trace a failed seal back to the motion. [What adding touch revealed about a grasp](/rl-sim2real/testing-a-digital-twin/#can-video-tell-how-hard-a-hand-squeezes) · [What RoboJev can judge from a video](/data-hardware/robojev-success-detection/)
+
+### Is a second camera worth buying?
+
+In a 4 December X article, KGeN cited a 61% gain from wrist cameras <Cite id="kgen-human-data-december-2026" />. Human Archive’s experiment gives that number a scale. The head-camera policy finished 18 of 100 physical attempts. The head-and-wrist policy finished 29 of 100. That is 11 more completions per 100 attempts, or about 61% relative to the head-camera result <Cite id="human-archive-hard3-2026" />.
+
+Both policies trained on the same human recordings and ten robot demonstrations per task. The second policy also saw the wrist view when the robot ran. It grasped the object in fewer attempts (46 versus 56), but finished more often after the grasp. A team buying wrist footage for an existing robot should check whether the robot can supply that view during use. [Results for all five tasks](https://www.humanarchive.ai/hard3.html)
+
+### Can a buyer catch a bad recording?
+
+Interlatent launched Ivy on 3 December. Its public example checks recorded takes for dropped frames, cameras drifting out of sync and hands leaving the frame. The footage comes from two public datasets. The company deliberately introduced some faults. That makes it possible to check whether a detector finds a known problem <Cite id="interlatent-ivy-qc-2026" />. [Company's test batch](https://www.interlatent.com/#examples) · [Original launch](https://x.com/interlatent/status/2128573271629324688)
+
+Suppose the buyer needs two views of a grasp to agree on when the fingers close. Keep one synchronized recording and make a copy with one camera stream delayed. Give the checker both without identifying the copy. Count how often it accepts delayed footage and rejects clean footage. To estimate how often a supplier delivers unusable footage, sample incoming recordings before anyone filters them. [Replay a camera fault in a factory recording](/data-hardware/open-source-robotics/#did-the-camera-lose-sight-of-the-task)
+
+### Which clips need review?
+
+Essence VC asked how a lab could find a particular failure among hours of recordings <Cite id="essence-episode-selection-2026" />. Eventual published a small example using the Robometer video model. It scored eight frames from each of five simulated LIBERO episodes. A final success score below 0.50 flagged two placements for review. The white bowl scored 0.49 and the chocolate pudding scored 0.16 <Cite id="eventual-daft-review-2026" />.
+
+Try a cutoff of 0.40. Only the pudding stays on the review list. The bowl recording and the robot's motion are identical at both cutoffs. A reviewer can play the ending to decide whether the bowl reached the cabinet. [Inspect the five recorded outputs](https://github.com/Eventual-Inc/daft-physical-ai/blob/d11095d2cdd982744af8ef28174195aff7eb4456/examples/rewards/demo.md#filter-with-a-daft-query)
 
 ## Collection costs by method
 
@@ -151,10 +298,16 @@ Galaxea’s chief executive estimated RMB 100 to 200 million to collect a millio
 | Human-centric collection, China | RMB 50 to 100 | Galaxea's chief executive, reported <Cite id="nbd-galaxea-data-cost-2026" /> |
 | Robot-centric collection, China | About RMB 250 | Galaxea's chief executive, reported <Cite id="nbd-galaxea-data-cost-2026" /> |
 | Industry average, China | RMB 100 to 150 | Galaxea's chief executive, reported <Cite id="nbd-galaxea-data-cost-2026" /> |
-| Teleoperation labor, North America | About \$290 (\$190 to \$520), labor only | PyRUA-DataFarm authors' estimate <Cite id="pyrua-datafarm-2026" /> |
-| PyRUA-DataFarm's generated three-view data | \$107 first hour, \$81 each further hour | PyRUA-DataFarm authors, measured <Cite id="pyrua-datafarm-2026" /> |
+| Teleoperation labor, North America | About \$290 per usable hour (\$190 to \$520) | PyRUA-DataFarm authors’ labor estimate <Cite id="pyrua-datafarm-2026" /> |
+| PyRUA-DataFarm’s three synchronized camera views | \$107 for the first generated hour of a task, \$81 per further hour on average | Authors’ calculation across five tasks <Cite id="pyrua-datafarm-2026" /> |
 
-## Collectors earn a small fraction of the price
+Three views of the same simulated hour give one hour of robot motion. The first hour includes the cost of setting up the task. For the drawer the authors calculate \$79 for that hour. Folding the towel costs \$132. [Task costs, table 4](https://arxiv.org/html/2611.05320v1#S6.T4) · [Distinguish a filmed demonstration from generated views](/rl-sim2real/sim2real-transfer/#which-cereal-scoop-did-the-robot-perform)
+
+<span id="collectors-earn-a-small-fraction-of-the-price" />
+
+## What collectors earn per hour
+
+Memories.ai pays for parts of a recording. A pause or a stretch with the worker’s hands out of view can earn nothing even when the rest qualifies. Its example wallet credits 8 coins for 40 qualifying minutes of filming a recipe. To calculate earnings per hour worked, you would also need the cash value paid and the time the recorder spent setting up, filming and uploading <Cite id="memories-upload-terms-2026" />. [Company’s example wallet](https://memories.ai/upload-app#rewards)
 
 STAR Market Daily traced Chinese orders priced in the hundreds of yuan per hour. Across different projects, service firms received RMB 70 to 90 and collectors RMB 15 to 40 <Cite id="cls-data-price-investigation-2026" />.
 
@@ -175,13 +328,13 @@ STAR Market Daily traced Chinese orders priced in the hundreds of yuan per hour.
 | Physical Intelligence robot operator, San Francisco | \$25 | Job posting <Cite id="pi-robot-operator-posting" /> |
 | 1X senior data-collection operator, San Carlos | \$36 to \$46 | Job listing, reported <Cite id="onex-senior-operator-posting" /> |
 
-Human Archive's \$1 goes to service workers who wear camera caps on the job <Cite id="techcrunch-human-archive-2026" />, and Micro1 asks recorders for at least 10 hours of video a week <Cite id="cnn-micro1-2026" />. Jiyuan Zhihang says it can call on close to a million part-time collectors <Cite id="beijing-daily-data-collectors-2026" />.
+The 19th reported that Shift quoted **\$20 per hour of cleaning** for its New York contractors <Cite id="carrazana-cleaner-pay-2026" />. Shift’s U.S. home-recording agreement offers a different unit. If someone films themselves loading their dishwasher and Shift wants the video, it offers one price for the whole clip. The money becomes payable when the contributor accepts the offer. A sole proprietor recording at their own shop under Shift’s direct workplace program receives a rate per accepted hour of footage <Cite id="shift-home-workplace-terms-2026" />.
 
-Rates per approved or effective hour exclude rejected footage. NVIDIA's audit of its Human-1M collection accepted 561,000 hours and rejected 461,000 gross submitted hours over 25 delivery weeks <Cite id="human-1m-100k-2026" />.
+Micro1 asks for at least 10 hours of video a week <Cite id="cnn-micro1-2026" />. In a separate collection, NVIDIA's audit of its Human-1M collection accepted 561,000 hours and rejected 461,000 gross submitted hours over 25 delivery weeks <Cite id="human-1m-100k-2026" />.
 
 ## Sellers split by collection method
 
-Some sellers run <Term id="teleoperation">teleoperation</Term> centers where people drive real robots <Cite id="globe-gig-robot-data-2026" />; the rest record people, with wearable rigs or cameras at home and at work <Cite id="technode-genrobot-2026" /> <Cite id="cnn-micro1-2026" />.
+<RowComparison>
 
 | Seller | Method | Disclosed |
 | --- | --- | --- |
@@ -198,7 +351,9 @@ Some sellers run <Term id="teleoperation">teleoperation</Term> centers where peo
 | Mifeng (AgiBot) | MEgo rigs, no robot | Targets ten-million-hour capacity in 2026, reported <Cite id="yicai-mifeng-2026" /> |
 | JD.com | Human video in real scenes | Targets 5 million hours in a year and over 10 million in two, reported <Cite id="jd-data-center-2026" /> |
 
-Repeat buyers are few: a collection-base operator told Huxiu that many companies buy a trial batch and reorder only if training improves <Cite id="huxiu-collection-centers-2026" />. Jiangsu Data Exchange called a sale of about 25,000 records, reported in January 2026, China's first on-exchange trade of an embodied dataset; the price was not disclosed <Cite id="jiangsu-data-exchange-2026" />.
+</RowComparison>
+
+One collection-center operator told Huxiu that many customers buy a trial batch and reorder only if training improves <Cite id="huxiu-collection-centers-2026" />. Jiangsu Data Exchange called a sale of about 25,000 records, reported in January 2026, China's first on-exchange trade of an embodied dataset; the price was not disclosed <Cite id="jiangsu-data-exchange-2026" />.
 
 ## The largest corpora record people
 
@@ -235,19 +390,12 @@ South Korea opened its first humanoid data factory, with 12 humanoids at KIMM in
 
 ## Open data: the license decides commercial use
 
-The largest open sets are human video. Four of the ten below forbid commercial use, and Open-HumanWAM-50K passes on its sources' terms <Cite id="open-humanwam-50k-card-2026" />.
+A buyer looking for demonstrations to use in a commercial product has three questions.
 
-| Dataset | Size | License |
-| --- | --- | --- |
-| Build AI Egocentric-100K | 100,405 hours of factory video | Apache 2.0 <Cite id="egocentric-100k-2025" /> |
-| NVIDIA Human-1M-100K | 100,000 hours of egocentric work video | CC BY 4.0 <Cite id="human-1m-100k-2026" /> |
-| Open-HumanWAM-50K | 50,000 hours | Apache 2.0 for the project's own work; its source sets, EgoDex among them, keep their own licenses <Cite id="open-humanwam-50k-card-2026" /> |
-| Ropedia Xperience-10M | 10,000 hours | Non-commercial, access approved by hand <Cite id="xperience-10m-card-2026" /> |
-| XDOF ABC-130k | 3,590.7 hours of real two-arm teleoperation, 130,703 episodes | Apache 2.0, behind an access agreement <Cite id="abc-130k-card-2026" /> |
-| Apple EgoDex | 829 hours | CC BY-NC-ND <Cite id="egodex-repo" /> |
-| DROID | 350 hours | CC BY 4.0 <Cite id="droid-2024" /> |
-| SharpaDex | About 300 hours | CC BY-NC 4.0 <Cite id="sharpadex-v1-2026" /> |
-| AgiBot World 2026 | 17.5 TB, hours not given | CC BY-NC-SA 4.0 <Cite id="agibot-world-2026" /> |
-| RoboMIND | 107,000 trajectories | Apache 2.0, behind an access agreement <Cite id="robomind-dataset-card" /> |
+**What does the license allow?** Build AI lists its factory video under Apache 2.0 <Cite id="egocentric-100k-2025" />. NVIDIA’s Human-1M-100K and DROID use CC BY 4.0, which allows commercial reuse with attribution <Cite id="human-1m-100k-2026" /> <Cite id="droid-2024" />. [Trace a DROID recording into a mixed-license carton archive](/rl-sim2real/sim2real-transfer/#how-many-physical-carton-demonstrations-are-in-the-archive)
 
-XDOF calls ABC-130k the largest open-source robot teleoperation dataset; its 3,590.7 hours are about ten times DROID's 350 <Cite id="abc-130k-card-2026" /> <Cite id="droid-2024" />. [Major Datasets](/data-hardware/datasets) compares the open robot sets in detail.
+Ropedia Xperience-10M, SharpaDex and AgiBot World 2026 restrict use to non-commercial purposes <Cite id="xperience-10m-card-2026" /> <Cite id="sharpadex-v1-2026" /> <Cite id="agibot-world-2026" />.
+
+**Whose recordings are included?** Open-HumanWAM-50K licenses its own work under Apache 2.0. The recordings it draws from Apple EgoDex retain EgoDex’s non-commercial, no-derivatives terms <Cite id="open-humanwam-50k-card-2026" /> <Cite id="egodex-repo" />.
+
+**Which files can you download?** XDOF’s ABC-130k contains 3,590.7 hours of two-arm teleoperation under Apache 2.0 and requires an access agreement <Cite id="abc-130k-card-2026" />. RoboMIND’s paper counts 77,482 physical runs and 30,035 simulated runs <Cite id="robomind-2024" />. Its public card lists Apache 2.0 and gates the files. The terms for versions 1.1 and 1.2 remain unclear <Cite id="robomind-dataset-card" />. [Compare dataset sizes, robot platforms and licenses](/data-hardware/datasets/)

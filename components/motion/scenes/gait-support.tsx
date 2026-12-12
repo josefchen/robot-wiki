@@ -393,10 +393,6 @@ export function GaitSupport({ className }: { className?: string }) {
           The robot leaves out the bound, which sits between the trot and the hop: the front pair lands, then the
           back pair, so two feet are down for most of the stride, with a short leap in between.
         </p>
-        <p>The steps, in order:</p>
-        <ol>
-          {GAIT_SUPPORT_SCENE.beats.map((beat) => <li key={beat.id}>{beat.caption}</li>)}
-        </ol>
       </>}
       textAlternative={`${GAIT_SUPPORT_SCENE.title}. ${GAIT_SUPPORT_SCENE.beats.map((beat, index) => `Beat ${index + 1}: ${beat.caption}`).join(' ')} ${GAIT_METHOD_NOTE}`}
     />

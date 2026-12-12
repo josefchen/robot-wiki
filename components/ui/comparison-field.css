@@ -1,0 +1,233 @@
+.field-comparison {
+  container: field-comparison / inline-size;
+}
+
+.comparison-field,
+.comparison-resume {
+  display: none;
+}
+
+.comparison-results .booktabs caption {
+  caption-side: top;
+  padding: 0 0 0.65rem;
+}
+
+@container field-comparison (min-width: 49rem) {
+  .comparison-results :is(th, td):not(:first-child, :last-child) {
+    padding-inline: 0.45rem;
+  }
+
+  .comparison-results [data-table-column='license'] {
+    min-width: 8rem;
+  }
+}
+
+/* Keep the same rows, source links and sort order when the reader changes
+   fields. Native selection works before hydration and with scripting off. */
+@media screen {
+  /* The source may be several rows down. Keep the real column headings
+     with the linked row, including when the full table fits. */
+  @container field-comparison (min-width: 49rem) {
+    [data-passage-columns]:has(.cite-mark a:target) {
+      & > [role='region'] {
+        overflow: visible;
+      }
+      & thead {
+        position: sticky;
+        top: var(--topbar-height);
+        z-index: 1;
+        background: var(--paper);
+      }
+      & .cite-mark a:target {
+        scroll-margin-block-start: 5rem;
+      }
+    }
+  }
+
+  @supports selector(:has(option:checked)) {
+    @container field-comparison (width < 49rem) {
+      .comparison-field {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+      }
+
+      [data-reading-fields] > .comparison-field {
+        margin-bottom: 0.75rem;
+      }
+
+      [data-reading-fields] > .comparison-field + [role='region'] {
+        margin-top: 0;
+      }
+
+      .comparison-field select {
+        min-height: 2.75rem;
+        padding: 0.375rem 0.5rem;
+        border: 1px solid var(--line-strong);
+        background: var(--paper);
+        color: var(--ink);
+        font: inherit;
+      }
+
+      .comparison-results:not(:has(.comparison-field option[value='all']:checked)),
+      .comparison-results[data-passage-columns]:has(td:not(:first-child) .cite-mark a:target) {
+        & table {
+          width: 100%;
+          min-width: 0;
+          table-layout: fixed;
+        }
+
+        & tr > :where(th, td):where(:not([colspan])) {
+          display: none;
+          min-width: 0;
+          white-space: normal;
+          overflow-wrap: anywhere;
+          padding-inline: 0.25rem;
+        }
+
+        & tr > :first-child:not([colspan]) {
+          display: table-cell;
+          width: 44%;
+        }
+
+        & [data-table-column='priceUsd'],
+        & [data-table-column='costUsd'] {
+          text-align: left;
+        }
+
+        &:not([data-passage-columns]:has(td:not(:first-child) .cite-mark a:target)) {
+          &:has(.comparison-field option:nth-child(1):checked) tr > :nth-child(2),
+          &:has(.comparison-field option:nth-child(2):checked) tr > :nth-child(3),
+          &:has(.comparison-field option:nth-child(3):checked) tr > :nth-child(4),
+          &:has(.comparison-field option:nth-child(4):checked) tr > :nth-child(5),
+          &:has(.comparison-field option:nth-child(5):checked) tr > :nth-child(6),
+          &:has(.comparison-field option:nth-child(6):checked) tr > :nth-child(7),
+          &:has(.comparison-field option:nth-child(7):checked) tr > :nth-child(8),
+          &:has(.comparison-field option:nth-child(8):checked) tr > :nth-child(9),
+          &:has(.comparison-field option:nth-child(9):checked) tr > :nth-child(10),
+          &:has(.comparison-field option:nth-child(10):checked) tr > :nth-child(11) {
+            display: table-cell;
+          }
+        }
+
+        /* A source link may land in a field the reader previously hid.
+           Show that field, with its header and every row, until the reader
+           returns to the native picker. This also works without scripts. */
+        &:has(td:nth-child(2) .cite-mark a:target) tr > :nth-child(2),
+        &:has(td:nth-child(3) .cite-mark a:target) tr > :nth-child(3),
+        &:has(td:nth-child(4) .cite-mark a:target) tr > :nth-child(4),
+        &:has(td:nth-child(5) .cite-mark a:target) tr > :nth-child(5),
+        &:has(td:nth-child(6) .cite-mark a:target) tr > :nth-child(6),
+        &:has(td:nth-child(7) .cite-mark a:target) tr > :nth-child(7),
+        &:has(td:nth-child(8) .cite-mark a:target) tr > :nth-child(8),
+        &:has(td:nth-child(9) .cite-mark a:target) tr > :nth-child(9),
+        &:has(td:nth-child(10) .cite-mark a:target) tr > :nth-child(10),
+        &:has(td:nth-child(11) .cite-mark a:target) tr > :nth-child(11) {
+          display: table-cell;
+        }
+      }
+
+      [data-passage-columns]:has(td:not(:first-child) .cite-mark a:target) {
+        --return-height: 2.75rem;
+
+        & > .comparison-field {
+          display: none;
+        }
+        & > .comparison-resume {
+          position: sticky;
+          top: var(--topbar-height);
+          z-index: 2;
+          display: flex;
+          align-items: center;
+          height: var(--return-height);
+          background: var(--paper);
+        }
+        & > [role='region'] {
+          overflow: visible;
+        }
+        & thead {
+          position: sticky;
+          top: calc(var(--topbar-height) + var(--return-height));
+          z-index: 1;
+          background: var(--paper);
+        }
+        & .cite-mark a:target {
+          scroll-margin-block-start: calc(var(--return-height) + 3rem);
+        }
+      }
+    }
+  }
+}
+
+@media screen and (width < 49rem) {
+  /* Keep both column names above a long pair as the reader scrolls. */
+  .paired-comparison thead {
+    position: sticky;
+    top: var(--topbar-height);
+    background: var(--paper);
+    z-index: 1;
+  }
+}
+
+@media print {
+  .comparison-results .comparison-field {
+    display: none;
+  }
+
+  .comparison-results table {
+    table-layout: auto;
+  }
+
+  .comparison-results [data-table-column] {
+    display: table-cell;
+    width: auto;
+  }
+}
+
+.row-comparison {
+  container: row-comparison / inline-size;
+}
+
+@media screen {
+  @container row-comparison (width <= 21rem) {
+    [data-row-comparison],
+    [data-row-comparison] tbody,
+    [data-row-comparison] tbody tr,
+    [data-row-comparison] th[scope='row'] {
+      display: block;
+    }
+
+    [data-row-comparison] thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    [data-row-comparison] tbody tr {
+      padding-block: 0.75rem;
+    }
+
+    [data-row-comparison] tbody th[scope='row'] {
+      padding: 0 0 0.375rem;
+      font-weight: 650;
+    }
+
+    [data-row-comparison] tbody tr td {
+      display: grid;
+      grid-template-columns: minmax(0, 29%) minmax(0, 1fr);
+      gap: 0.625rem;
+      padding: 0.25rem 0;
+      text-align: left;
+    }
+
+    [data-row-comparison] [data-field-label]::before {
+      content: attr(data-field-label);
+      color: var(--muted);
+      font-size: 0.8125rem;
+    }
+  }
+}

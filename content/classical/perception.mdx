@@ -5,8 +5,10 @@ domain: classical
 slug: perception
 order: 6
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-06"
 citations:
+  - molmo3-report-2026
+  - so101-illuminance-2026
   - zhang-2000-calibration
   - tsai-lenz-1989
   - keselman-2017-realsense
@@ -76,6 +78,7 @@ citations:
   - xyz-ibd-2025
   - hartley-zisserman-2004
 seeAlso:
+  - "classical/active-perception-in-clutter"
   - "manipulation/vla-models"
   - "data-hardware/hardware-taxonomy"
 ---
@@ -90,7 +93,9 @@ Perception for manipulation turns camera and depth data into object poses in the
 
 <PerceptionErrorBudget className="my-6" />
 
-Camera placement, depth and pose errors add up at the gripper, and the placement term grows with distance. Margins are small: one reported assembly task had 0.5 mm of contact clearance <Cite id="play2perfect-2026" />.
+Keep the camera tilt at 0.5°. Tripling the distance from 0.50 to 1.50 m triples the sideways miss from about 4.4 to 13.1 mm. This measures the effect of the tilt alone. The budget also includes depth and object pose. One reported assembly task had just 0.5 mm of contact clearance <Cite id="play2perfect-2026" />.
+
+Room light and recorded brightness can change by very different amounts. In a green-ball picking test, the workspace light fell from 519 to 45 lux. The wrist-camera image dimmed about 19%, and the front-camera image only about 3% <Cite id="so101-illuminance-2026" />. [Compare the two camera views](/classical/lighting-and-robot-vision/#what-did-the-cameras-record)
 
 ## Calibration fixes what a pixel means
 
@@ -112,11 +117,15 @@ Small rotation errors become large misses: an error $\theta$ shifts a point at d
 
 Stereo triangulates features matched between two images, so a blank wall defeats it; RealSense adds a projector that paints texture onto the scene <Cite id="keselman-2017-realsense" />. Time-of-flight cameras time modulated infrared light at each pixel and fail where light arrives by several paths, as in a corner <Cite id="azure-kinect-depth-docs-2026" />.
 
+<ColumnComparison label="Compare depth sensors by" initial="Listed specification">
+
 | Sensor | Principle | Listed specification | Notes |
 | --- | --- | --- | --- |
 | RealSense D415, D43x | Active stereo | ±2% depth accuracy to 2 m, on a texture-less white target <Cite id="realsense-d400-datasheet-2026" /> | Error grows with the square of distance <Cite id="realsense-tuning-2026" /> |
 | Photoneo PhoXi L | Structured light | 0.200 mm calibration accuracy, 870 to 2150 mm range, 250 to 2750 ms per scan <Cite id="photoneo-phoxi-l-2026" /> | No target condition given for the accuracy figure |
 | Azure Kinect DK | Time of flight | Five documented causes of invalid (zero) depth <Cite id="azure-kinect-depth-docs-2026" /> | Production ended August 2023, SDK support August 2024 <Cite id="azure-kinect-sdk-retirement-2024" /> |
+
+</ColumnComparison>
 
 Neither the RealSense nor the PhoXi documents state accuracy on transparent or shiny surfaces <Cite id="realsense-d400-datasheet-2026" /> <Cite id="photoneo-phoxi-l-2026" />. Those are where depth breaks:
 
@@ -142,13 +151,27 @@ Learned models now estimate depth from ordinary images.
 
 Depth yields a <Term id="point-cloud">point cloud</Term>, an unordered set of 3D points. PointNet ignores the order by encoding each point with shared weights and pooling symmetrically <Cite id="pointnet-2017" />; PointNet++ repeats this in growing neighborhoods <Cite id="pointnet-plus-plus-2017" />.
 
-## Detectors now find any object a word can name
+An empty patch in the depth image might also be hidden by another object. Moving the camera can reveal it. If the object is physically in the way of the gripper, the arm may need to move it before picking the target. [Follow a robot looking for a can of cherries](/classical/active-perception-in-clutter/#find-the-can-of-cherries)
+
+### Can a depth prediction pass and still miss the grasp?
+
+Suppose the handle is 1.00 metre from the camera and a model predicts 1.20 metres. On Ai2’s Depth-Eval that prediction passes. The test accepts a prediction within a factor of 1.25 of the measured depth. A robot sent straight to the predicted position would overshoot the handle by 20 centimetres.
+
+Ai2’s four-billion-parameter Molmo 3 scored 83.6% by this rule, averaged across 17 datasets. That score counts depth estimates. To test manipulation, the authors used Molmo 3 inside a policy trained to command a robot arm <Cite id="molmo3-report-2026" />. [Depth metric and dataset averages](https://allenai.org/papers/molmo3#page=55)
+
+The new policy put a lemon in a white bowl in **6 of 10** physical attempts. Its predecessor managed **3 of 10**. Across four tasks the totals were **30 of 40** and **21 of 40**. All four tasks shared one initial scene, with no fine-tuning data collected there. Testing in another kitchen would tell you something these forty attempts cannot. [Real robot trials in table 9](https://allenai.org/papers/molmo3#page=13)
+
+<span id="detectors-now-find-any-object-a-word-can-name" />
+
+## Detectors can take a description of the object
 
 Classical detectors box a class list fixed at training; Mask R-CNN adds a mask to each box <Cite id="mask-rcnn-2017" />. Grounding DINO accepts any phrase, such as "the red mug on the left"; its largest model scores 52.5 AP on COCO without COCO training images <Cite id="grounding-dino-2024" />.
 
 Also: OWLv2's self-labeled web training <Cite id="owlv2-2023" />, Grounding DINO 1.5 Pro and Edge <Cite id="grounding-dino-1-5-2024" />, DINOv2's frozen features that transfer with simple heads <Cite id="dinov2-2023" />, DINOv3's sharper dense features <Cite id="dinov3-2025" />.
 
-## Segmentation gives the grasp planner exact pixels
+<span id="segmentation-gives-the-grasp-planner-exact-pixels" />
+
+## Segmentation estimates which pixels belong to the object
 
 A box around a mug also holds the table behind it, so the grasp planner needs <Term id="semantic-segmentation">per-pixel labels</Term>. Segment Anything (SAM, 2023) made masks promptable: click a point or draw a box and get a mask. It trained on 1.1 billion masks over 11 million images <Cite id="segment-anything-2023" />.
 

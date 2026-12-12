@@ -5,7 +5,7 @@ import { httpsUrlSchema, slugSchema } from './shared.ts';
  * One row of the teleop-rig comparison matrix (data/teleop-rigs.ts).
  *
  * Every row carries the four comparison dimensions the module is built
- * around: cost, data quality, throughput, and embodiment gap. Ratings use
+ * around: cost, recorded signals, collection scale, and embodiment gap. Ratings use
  * a shared low/medium/high enum whose meaning each note explains; unknown
  * figures (e.g. the VR family's system cost) are null and render as "not
  * disclosed", never as invented values.
@@ -25,9 +25,8 @@ export const teleopRigSchema = z.object({
   costUsd: z.number().positive().nullable(),
   /** Price context; may explain why a numeric USD cost is not established. */
   costNote: z.string().min(1).optional(),
-  /** How faithfully the recorded demonstrations map onto robot execution. */
-  dataQuality: rigRatingSchema,
-  dataQualityNote: z.string().min(1),
+  /** Signals saved by the named reference rig. */
+  recording: z.string().min(1),
   /** How cheaply demonstration volume scales with more collectors. */
   throughput: rigRatingSchema,
   throughputNote: z.string().min(1),
@@ -37,7 +36,7 @@ export const teleopRigSchema = z.object({
   /** Per-dimension one-paragraph detail shown by the highlight control. */
   details: z.object({
     cost: z.string().min(1),
-    dataQuality: z.string().min(1),
+    recording: z.string().min(1),
     throughput: z.string().min(1),
     embodimentGap: z.string().min(1),
   }),

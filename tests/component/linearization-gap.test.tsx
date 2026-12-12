@@ -31,13 +31,13 @@ describe('LinearizationGap', () => {
     const lit = [...svg.querySelectorAll('[data-lit], [data-tone="lit"]')];
     expect(lit.length).toBeGreaterThan(0);
     for (const part of lit) expect(part.closest('[data-part]')).toHaveAttribute('data-part', 'cursor');
-    expect(svg.getAttribute('aria-label')).toMatch(/At 30 degrees either side of the guess, a dial gauge on the rule reads 6\.8 centimeters between the rule and the arc/);
+    expect(svg).toHaveAccessibleDescription(/At 30 degrees either side of the guess, a dial gauge on the rule reads 6\.8 centimeters between the rule and the arc/);
   });
 
   it('describes the drawing with the method paragraph that explains the stand', () => {
     render(<LinearizationGap />);
     const svg = screen.getByTestId('lg-drawing').querySelector('svg')!;
-    expect(document.getElementById(svg.getAttribute('aria-describedby') ?? '')).toHaveTextContent(/^The drawing is a tangent-rule stand\./);
+    expect(document.getElementById(svg.getAttribute('aria-describedby')?.split(' ')[0] ?? '')).toHaveTextContent(/^The drawing is a tangent-rule stand\./);
   });
 
   it('sets the spread from the slider, in words, and the stops and arm jump there under reduced motion', () => {

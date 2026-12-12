@@ -53,7 +53,7 @@ import { MOTION_STAGE, MOTION_STAGE_TYPE } from '@/lib/motion-tokens';
  * rate between an hour of robot practice and a token of text exists. Panel
  * A is two rulers: chatbot corpora in tokens, and robot and human-video
  * datasets in hours, each dataset on its own row, its marker filled or open for its kind.
- * The three largest rows are company-reported totals with no data released;
+ * Three rows are company-reported totals for private human recordings;
  * they take a square marker and their value reads "over", the companies' own
  * lower bound.
  * Panel B is the farm projection: the hours a year the chosen number of
@@ -68,6 +68,7 @@ import { MOTION_STAGE, MOTION_STAGE_TYPE } from '@/lib/motion-tokens';
  */
 
 const WIDTH = CHART_VIEW_WIDTH;
+const RECORDING_LABEL_PX = 14;
 /** Stage units per CSS pixel of text on the narrowest full-size stage. */
 const TEXT_UNITS = CHART_VIEW_WIDTH / MOTION_STAGE_TYPE.fullSizeMinStagePx;
 const TEXT_H = CHART_TYPE.labelPx * TEXT_UNITS;
@@ -97,7 +98,8 @@ function logRuler(lo: number, hi: number, x0: number, x1: number) {
 
 /* Panel A, top ruler: chatbot text in tokens, 100 billion to 100 trillion. */
 const TOKEN_X = logRuler(11, 14, LEFT, RIGHT);
-const TOKEN_TITLE_Y = f(TEXT_H);
+// Leave room for the first line's ascenders on the narrowest drawing.
+const TOKEN_TITLE_Y = f(RECORDING_LABEL_PX * TEXT_UNITS + 4);
 const TOKEN_ROWS = [TOKEN_TITLE_Y + LINE + 6, TOKEN_TITLE_Y + LINE * 2 + 10].map(f);
 const TOKEN_AXIS_Y = f(TOKEN_ROWS[1] + 14);
 const TOKEN_TICKS = [
@@ -112,7 +114,7 @@ const HOURS_X0 = 120;
 const HOURS_X = logRuler(2, 6, HOURS_X0, RIGHT);
 const HOURS_TITLE_Y = f(TOKEN_AXIS_Y + TICK + LINE + 28);
 const ROW_PITCH = f(LINE + 3);
-const ROWS = [...ROBOT_POINTS, ...COMPANY_POINTS].sort((a, b) => a.magnitude - b.magnitude);
+const ROWS: ScaleRow[] = [...ROBOT_POINTS, ...COMPANY_POINTS].sort((a, b) => a.magnitude - b.magnitude);
 const rowY = (index: number) => f(HOURS_TITLE_Y + LINE + 8 + index * ROW_PITCH);
 const HOURS_AXIS_Y = f(rowY(ROWS.length - 1) + 14);
 const HOURS_TICKS = [
@@ -126,7 +128,7 @@ const HOURS_TICKS = [
 
 type RowSeries = 'robot-data' | 'human-video' | 'company-total';
 const seriesOf = (p: ScaleRow): RowSeries =>
-  p.kind === 'human-video' ? 'human-video' : p.kind === 'company' ? 'company-total' : 'robot-data';
+  p.privateTotal ? 'company-total' : p.kind === 'human-video' ? 'human-video' : 'robot-data';
 
 /* Panel B: hours a year the farm collects, 1 to 1,000,000, and the goal. */
 const FARM_X = logRuler(0, 6, LEFT, RIGHT);
@@ -144,7 +146,7 @@ const FARM_NAME_Y = f(FARM_AXIS_Y + TICK + LINE * 2);
 const HEIGHT = f(FARM_NAME_Y + 8);
 
 /** Rough stage width of a label on the narrowest stage, to keep it inside. */
-const textWidth = (text: string) => text.length * TEXT_H * 0.55;
+const textWidth = (text: string) => text.length * RECORDING_LABEL_PX * TEXT_UNITS * 0.55;
 
 /**
  * The kind of a dataset in its marker: robot data a filled dot, human video
@@ -193,19 +195,8 @@ function KindSwatch({ series }: { series: RowSeries }) {
  * estimate, "over" for a company's own lower bound.
  */
 function stageValue(p: ScaleRow): string {
-  const prefix = p.kind === 'company' ? 'over ' : p.estimated ? 'about ' : '';
+  const prefix = p.privateTotal ? 'over ' : p.estimated ? 'about ' : '';
   return `${prefix}${p.magnitude.toLocaleString('en-US')}`;
-}
-
-/** formatDuration in words: the same rounding, no unit abbreviations. */
-function durationInWords(years: number): string {
-  if (years >= 100) return `${Math.round(years).toLocaleString('en-US')} years`;
-  if (years >= 1) {
-    const value = years.toFixed(1);
-    return `${value} ${value === '1.0' ? 'year' : 'years'}`;
-  }
-  const months = Math.max(1, Math.round(years * 12));
-  return `${months} ${months === 1 ? 'month' : 'months'}`;
 }
 
 /** formatHours in words. */
@@ -223,10 +214,17 @@ type GoalId = 'ten-thousand' | 'one-million';
 const GOALS: Record<GoalId, number> = { 'ten-thousand': OXE_SCALE_HOURS, 'one-million': FRONTIER_HOURS };
 
 type KindFilter = 'all' | 'robot' | 'human-video' | 'company';
-const FILTER_SERIES: Record<Exclude<KindFilter, 'all'>, RowSeries> = {
-  robot: 'robot-data',
-  'human-video': 'human-video',
-  company: 'company-total',
+const HOURS_TITLE: Record<KindFilter, string> = {
+  all: 'Training recordings, in hours',
+  robot: 'Physical robot runs in bold, hours',
+  'human-video': 'Human recordings in bold, hours',
+  company: 'Private collections in bold, hours',
+};
+const HIGHLIGHT_TEXT: Record<KindFilter, string> = {
+  all: '',
+  robot: 'Physical robot runs are highlighted. ',
+  'human-video': 'Human recordings are highlighted, including the private collections. ',
+  company: 'Private collection totals are highlighted. ',
 };
 
 export function DataScaleChart({
@@ -290,7 +288,7 @@ export function DataScaleChart({
   const goalLabel = `goal: ${goal.toLocaleString('en-US')} hours`;
   const goalAnchor = goalX + textWidth(goalLabel) / 2 > RIGHT ? 'end' : 'middle';
   const annotationLines = [
-    `${robotsWord}: ${durationInWords(goalYears)}`,
+    `${robotsWord}: ${formatDuration(goalYears, 'long')}`,
     `to reach ${goal.toLocaleString('en-US')} hours`,
   ];
 
@@ -299,7 +297,7 @@ export function DataScaleChart({
       figureId="data-scale-chart"
       className={className}
       kicker="The data bottleneck"
-      heading={`${robotsWord} ${rigs === 1 ? 'needs' : 'need'} ${durationInWords(goalYears)} for ${goal.toLocaleString('en-US')} hours`}
+      heading={`${robotsWord} ${rigs === 1 ? 'needs' : 'need'} ${formatDuration(goalYears, 'long')} for ${goal.toLocaleString('en-US')} hours`}
       controls={
         <>
           <ControlField className="content-start">
@@ -345,9 +343,9 @@ export function DataScaleChart({
             label="Highlight datasets"
             presets={[
               { id: 'all', label: 'All' },
-              { id: 'robot', label: 'Robot data' },
-              { id: 'human-video', label: 'Human video' },
-              { id: 'company', label: 'Company totals' },
+              { id: 'robot', label: 'Physical robot runs' },
+              { id: 'human-video', label: 'Human recordings' },
+              { id: 'company', label: 'Private collections' },
             ]}
             value={kindFilter}
             onChange={setKindFilter}
@@ -367,31 +365,32 @@ export function DataScaleChart({
                   {`${hoursInWords(perYear)} a year`}
                 </StageNumber>
                 : 10,000 hours takes{' '}
-                <span data-testid="oxe-years-readout">{durationInWords(targetYears)}</span>,
+                <span data-testid="oxe-years-readout">{formatDuration(targetYears, 'long')}</span>,
                 1,000,000 hours takes{' '}
-                <span data-testid="frontier-years-readout">{durationInWords(largerTargetYears)}</span>
+                <span data-testid="frontier-years-readout">{formatDuration(largerTargetYears, 'long')}</span>
               </StageReadout>
               <InstrumentLegend className="basis-full">
                 <LegendItem series="robot-data" swatch={<KindSwatch series="robot-data" />}>
-                  robot data
+                  physical robot runs
                 </LegendItem>
                 <LegendItem series="human-video" swatch={<KindSwatch series="human-video" />}>
-                  human video
+                  human recordings
                 </LegendItem>
                 <LegendItem series="company-total" swatch={<KindSwatch series="company-total" />}>
-                  company total, not released
+                  private human recordings
                 </LegendItem>
                 <LegendItem series="farm-projection" swatch={<LegendSwatch role="value" mark="dot" />}>
                   your robots, one year
                 </LegendItem>
               </InstrumentLegend>
-              <StageStatus>Illustrative model</StageStatus>
+              <StageStatus>Farm estimate</StageStatus>
             </>
           }
         >
           <PlotStage
             viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-            aria-label={`Chatbot training text in tokens and robot practice data in hours, on separate rulers, and ${robotsWord} collecting ${hoursInWords(perYear)} a year`}
+            className="[--motion-stage-label-size:14px] [--motion-stage-axis-size:14px] [--motion-stage-readout-size:14px] [--motion-stage-tick-size:13px]"
+            aria-label={`Training text in tokens and recordings of people and robots in hours, on separate rulers, and ${robotsWord} collecting ${hoursInWords(perYear)} a year`}
             aria-describedby={descriptionId}
           >
             {/* Panel A, top: chatbot text, in tokens. */}
@@ -402,7 +401,7 @@ export function DataScaleChart({
               {LLM_POINTS.map((p, index) => {
                 const x = TOKEN_X(p.magnitude);
                 const y = TOKEN_ROWS[index];
-                const label = `${p.label}: ${p.id === 'gpt3' ? '300 billion' : '15 trillion'}`;
+                const label = `${p.label}: ${p.id === 'gpt3' ? '300 billion' : 'over 15 trillion'}`;
                 const right = x + MARKER_R + 6 + textWidth(label) <= RIGHT;
                 return (
                   <g key={p.id} data-testid={`llm-marker-${p.id}`}>
@@ -438,13 +437,13 @@ export function DataScaleChart({
             {/* Panel A, bottom: robot and human-video practice, in hours. */}
             <g data-testid="hours-ruler">
               <DirectLabel x={LEFT} y={HOURS_TITLE_Y}>
-                <tspan fontWeight={600}>Robot practice data, in hours</tspan>
+                <tspan fontWeight={600}>{HOURS_TITLE[kindFilter]}</tspan>
               </DirectLabel>
               {ROWS.map((p, index) => {
                 const x = HOURS_X(p.magnitude);
                 const y = rowY(index);
                 const series = seriesOf(p);
-                const picked = kindFilter === 'all' || FILTER_SERIES[kindFilter] === series;
+                const picked = kindFilter === 'all' || kindFilter === p.kind || (kindFilter === 'company' && p.privateTotal === true);
                 const value = stageValue(p);
                 const right = x + MARKER_R + 6 + textWidth(value) <= RIGHT;
                 return (
@@ -453,10 +452,12 @@ export function DataScaleChart({
                     data-testid={`robot-marker-${p.id}`}
                     data-series={series}
                     data-picked={picked ? 'true' : 'false'}
-                    opacity={picked ? 1 : 0.3}
+                    opacity={picked ? 1 : 0.68}
                   >
                     <DirectLabel x={NAME_X} y={f(y + MIDDLE)} seriesFor={series}>
-                      {p.label}
+                      <tspan fontWeight={picked && kindFilter !== 'all' ? 700 : undefined}>
+                        {p.id === 'gr00t-2-video' ? 'GR00T 2 video' : p.label}
+                      </tspan>
                     </DirectLabel>
                     <KindMark series={series} x={x} y={y} />
                     <DirectLabel x={right ? f(x + MARKER_R + 6) : f(x - MARKER_R - 6)} y={f(y + MIDDLE)} anchor={right ? 'start' : 'end'}>
@@ -575,16 +576,16 @@ export function DataScaleChart({
           </PlotStage>
         </FigureStage>
       }
-      caption="Robot data is tiny beside chatbot text; more robots or busier ones cut the wait."
+      caption="More rigs shorten the wait for a fixed number of recording hours. The separate text scale counts training tokens."
       method={
         <>
           <p>
-            Hours and tokens sit on separate log rulers: no honest exchange rate links them.
+            An equal step on either ruler means ten times as much. One ruler measures recording hours and the other counts text tokens.
           </p>
           <p data-testid="rate-explanation">
-            Rates and targets are authored hypothetical inputs, not a measured DROID productivity
-            rate; Xiaomi and Generalist report the &quot;over&quot; totals, and neither company has
-            released the data.
+            The farm uses hypothetical collection rates and targets. The TRI point counts its physical lab arms.
+            Xiaomi used handheld grippers and Generalist used wearables for GEN-0 and GEN-1.
+            Neither company has released these collections.
           </p>
           <p>
             Sources for each count:{' '}
@@ -604,15 +605,13 @@ export function DataScaleChart({
             summary="Datasets and corpora by scale, with the farm projection"
             rowHeader="dataset"
             columns={[
-              { header: 'demonstration hours', numeric: true },
+              { header: 'recording hours', numeric: true },
               { header: 'pretraining tokens', numeric: true },
             ]}
             rows={[
               // A dataset has no token count and a corpus no demonstration
               // hours: the house "n/a" (inapplicable), not "not disclosed".
-              // The company totals are named in the description, not here:
-              // the sampled table stays within ten rows.
-              ...ROBOT_POINTS.map((p) => ({ label: p.label, values: [p.value, 'n/a'] })),
+              ...ROWS.map((p) => ({ label: p.label, values: [p.value, 'n/a'] })),
               { label: OXE_DURATION.label, values: [OXE_DURATION.value, 'n/a'] },
               ...LLM_POINTS.map((p) => ({ label: p.label, values: ['n/a', p.value] })),
               {
@@ -622,22 +621,17 @@ export function DataScaleChart({
             ]}
             description={
               <>
-                Demonstration hours span {ROBOT_POINTS[0].value} (DROID) to{' '}
-                {ROBOT_POINTS[ROBOT_POINTS.length - 1].value} ({ROBOT_POINTS[ROBOT_POINTS.length - 1].label}) across{' '}
-                {ROBOT_POINTS.length} robot and human-video collections, and companies report unreleased totals
-                of{' '}
-                {COMPANY_POINTS.map((p, i) =>
-                  `${i === 0 ? '' : i === COMPANY_POINTS.length - 1 ? ' and ' : ', '}${p.value} (${p.label})`,
-                ).join('')},
-                while pretraining tokens span{' '}
-                {LLM_POINTS[0].value.replace(' tokens', '')} (GPT-3) to{' '}
-                {LLM_POINTS[LLM_POINTS.length - 1].value.replace(' tokens', '')} (Llama 3), on
-                separate rulers with no honest hour-to-token exchange rate between them; your{' '}
-                {formatRigs(rigs)}-rig farm at the {rate.label.toLowerCase()} rate projects{' '}
-                {formatHours(perYear)} per year, reaching the authored 10,000-hour target in{' '}
-                {formatDuration(targetYears)} and the authored 1,000,000-hour target in{' '}
-                {formatDuration(largerTargetYears)}. No OXE hour estimate is supplied or plotted
-                here.
+                Of the {ROWS.length} recording totals, DROID, TRI lab arms and AgiBot World count physical robot runs.
+                The other {ROWS.filter(row => row.kind === 'human-video').length} count human recordings.{' '}
+                Xiaomi reports {stageValue(COMPANY_POINTS[0])} hours.
+                Generalist reports {stageValue(COMPANY_POINTS[1])} hours for GEN-0 and {stageValue(COMPANY_POINTS[2])} for GEN-1.
+                Both companies keep these collections private.{' '}
+                A separate scale counts training tokens, from {LLM_POINTS[0].magnitude / 1e9} billion for GPT-3
+                to over {LLM_POINTS[1].magnitude / 1e12} trillion for Llama 3.{' '}
+                {HIGHLIGHT_TEXT[kindFilter]}Assume each rig records {rate.hoursPerRigYear.toLocaleString('en-US')} hours per year.
+                At that rate, {formatRigs(rigs)} {rigs === 1 ? 'rig collects' : 'rigs collect'} {hoursInWords(perYear)} per year.
+                The {goal.toLocaleString('en-US')}-hour goal takes {formatDuration(goalYears, 'long')}.
+                Open X-Embodiment reports no total in hours.
               </>
             }
           />

@@ -114,7 +114,7 @@ describe('FreeFloatingArm', () => {
     expect(drawing()).toHaveAttribute('data-body', 'lab');
     expect(drawing()).toHaveAttribute('data-swing', '90');
     expect(readout()).toHaveTextContent(readoutFor('lab', 1));
-    expect(readoutFor('lab', 1)).toMatch(/^Body turned 3\d degrees the other way · hand off by \d+ cm$/);
+    expect(readoutFor('lab', 1)).toMatch(/^Body turned 39 degrees the other way · hand 36 cm from the post$/);
     const svg = drawing().querySelector('svg')!;
     expect(svg.querySelectorAll('text, title, desc, foreignObject, tspan')).toHaveLength(0);
     expect(svg.querySelectorAll('[data-lit], [data-tone="lit"]')).toHaveLength(1);
@@ -132,7 +132,7 @@ describe('FreeFloatingArm', () => {
     render(<FreeFloatingArm />);
     fireEvent.click(screen.getByTestId('floating-swing'));
     expect(drawing()).toHaveAttribute('data-swing', '0');
-    expect(readout()).toHaveTextContent('Body turned 0 degrees the other way · hand off by 0 cm');
+    expect(readout()).toHaveTextContent('Body turn 0 degrees · hand 70 cm from the post');
     expect(screen.getByTestId('floating-swing')).toHaveTextContent('Swing the arm');
     fireEvent.click(screen.getByTestId('floating-swing'));
     expect(drawing()).toHaveAttribute('data-swing', '90');
@@ -149,7 +149,7 @@ describe('FreeFloatingArm', () => {
     expect(readout()).toHaveTextContent(readoutFor('ballast', 1));
     expect(Number(drawing().getAttribute('data-turn'))).toBeCloseTo(resultOf('ballast', 1).turn, 1);
     fireEvent.click(screen.getByTestId('floating-body-clamped'));
-    expect(readout()).toHaveTextContent('Body clamped, turned 0 degrees · hand on the grapple');
+    expect(readout()).toHaveTextContent('Body turn 0 degrees · hand on the post');
     expect(screen.getByRole('img', { name: /clamped to a granite air-bearing table/ })).toBeInTheDocument();
   });
 
@@ -163,6 +163,16 @@ describe('FreeFloatingArm', () => {
     fireEvent.change(slider, { target: { value: '45' } });
     expect(drawing()).toHaveAttribute('data-swing', '45');
     expect(slider).toHaveAttribute('aria-valuetext', valueTextFor('clamped', 0.5));
+    // On a bolted body the two 35 cm links form a right triangle. Half of a
+    // 90-degree swing leaves a chord of 2 r sin(22.5°) to the fixed post.
+    const radius = Math.hypot(0.35, 0.35);
+    const gap = 2 * radius * Math.sin(Math.PI / 8);
+    expect(resultOf('clamped', 0.5).miss).toBeCloseTo(gap, 10);
+    expect(readout()).toHaveTextContent('hand 38 cm from the post');
+    fireEvent.click(screen.getByTestId('floating-body-ballast'));
+    expect(drawing()).toHaveAttribute('data-swing', '45');
+    expect(readout()).toHaveTextContent('hand 49 cm from the post');
+    expect(slider).toHaveAttribute('aria-valuetext', valueTextFor('ballast', 0.5));
     const reset = [...fold.querySelectorAll('button')].filter((button) => button.textContent === 'Reset');
     expect(reset).toHaveLength(1);
     fireEvent.click(reset[0]!);

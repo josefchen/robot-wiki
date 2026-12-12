@@ -29,7 +29,7 @@
 
 export type ActionId = 'push-left' | 'push-right' | 'lift';
 
-export type Conditioning = 'strong' | 'weak';
+export type Conditioning = 'strong' | 'weak' | 'reversed';
 
 export interface SceneState {
   /** Block horizontal position, normalized 0..1 across the table. */
@@ -85,12 +85,19 @@ export const INTENT_FINAL: SceneState = { blockX: 0.3, gripperY: 0.4 };
 
 /**
  * Effective action strength. Strong conditioning tracks the action exactly;
- * weak conditioning retains a whisper of it (4%) so the futures are near
- * zero apart rather than bit-identical.
+ * weak conditioning retains 4% of it. The reversed model responds at full
+ * strength after exchanging the meanings of the two push commands.
  */
 export const CONDITIONING_STRENGTH: Record<Conditioning, number> = {
   strong: 1,
   weak: 0.04,
+  reversed: 1,
+};
+
+const REVERSED_COMMAND: Record<ActionId, ActionId> = {
+  'push-left': 'push-right',
+  'push-right': 'push-left',
+  lift: 'lift',
 };
 
 /** Number of predicted frames drawn per rollout (after the initial frame). */
@@ -137,10 +144,11 @@ export function finalState(
   conditioning: Conditioning,
 ): SceneState {
   const c = CONDITIONING_STRENGTH[conditioning];
-  const truth = GROUND_TRUTH_FINAL[action];
+  const predictedCommand = conditioning === 'reversed' ? REVERSED_COMMAND[action] : action;
+  const target = GROUND_TRUTH_FINAL[predictedCommand];
   return {
-    blockX: clamp01(lerp(INTENT_FINAL.blockX, truth.blockX, c)),
-    gripperY: clamp01(lerp(INTENT_FINAL.gripperY, truth.gripperY, c)),
+    blockX: clamp01(lerp(INTENT_FINAL.blockX, target.blockX, c)),
+    gripperY: clamp01(lerp(INTENT_FINAL.gripperY, target.gripperY, c)),
   };
 }
 

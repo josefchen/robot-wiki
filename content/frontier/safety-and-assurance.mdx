@@ -5,8 +5,9 @@ domain: frontier
 slug: safety-and-assurance
 order: 6
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-06"
 citations:
+  - miit-humanoid-projects-2026
   - iso-12100
   - iso-10218-1-2025
   - iso-10218-2-2025
@@ -40,8 +41,8 @@ citations:
   - wcbf-hyper-redundant-2026
   - iso-iec-tr-5469-2024
   - hartmann-iso-10218-2026
-  - rr-ansi-r1506-2026
   - a3-r1506-2025-store
+  - ansi-r1506-part3-action-2025
   - agility-digit-5-2026
   - brooks-scorecard-2026
   - layne-robot-fatalities-2023
@@ -97,9 +98,9 @@ ISO/TS 15066 defines four ways to share space, NIST's Marvel and Norcross summar
 
 Separation monitoring assumes a person heads straight for the robot at up to 2,000 mm/s unless measured, in an equation Marvel and Norcross call a rough approximation <Cite id="marvel-norcross-2017" />.
 
-Force limits come from measured pain. Haddadin and colleagues measured it with crash tests in 2009 <Cite id="haddadin-2009" />, and Han and colleagues' 37-subject impactor tests give limits by body region ([contact forces](/classical/control/)) <Cite id="han-force-pain-2024" />.
+Haddadin and colleagues used robot crash tests to study injury risk <Cite id="haddadin-2009" />. Han and colleagues asked 37 people when an impact first hurt. For a brief wedge impact on the thigh, their fitted 75th-percentile pain threshold was 255 N. Some participants felt pain at lower forces. The [contact experiment](/classical/control/) uses that result as a reference <Cite id="han-force-pain-2024" />.
 
-Also: ISO/TS 15066 <Cite id="iso-ts-15066" />, folded into ISO 10218 in 2025 <Cite id="hartmann-iso-10218-2026" />.
+The 2025 revision of ISO 10218 incorporated guidance on collaborative applications from ISO/TS 15066 <Cite id="iso-ts-15066" /> <Cite id="hartmann-iso-10218-2026" />.
 
 <span id="the-stack-the-standards-actually-form" />
 ## Risk assessment comes first, and a compliant robot does not make a compliant cell
@@ -113,7 +114,7 @@ ISO 10218-1 makes the robot the manufacturer's obligation, and ISO 10218-2 makes
 | ISO 12100 | Machinery risk assessment | 2010; revision drafted <Cite id="iso-12100" /> |
 | ISO 10218-1 | Robot | 2025 <Cite id="iso-10218-1-2025" /> |
 | ISO 10218-2 | Robot application and cell | 2025 <Cite id="iso-10218-2-2025" /> |
-| ANSI/A3 R15.06 | US adoption; Part 3 for users | Part 3 approved October 7, 2025 <Cite id="a3-r1506-2025-store" /> <Cite id="rr-ansi-r1506-2026" /> |
+| ANSI/A3 R15.06 | US adoption; Part 3 for users | ANSI approved Part 3 on October 7, 2025 <Cite id="ansi-r1506-part3-action-2025" />. A3 published all three parts together on October 29 <Cite id="a3-r1506-2025-store" /> |
 | ISO/TS 15066 | Collaborative operation | 2016; awaiting revision <Cite id="iso-ts-15066" /> |
 | IEC 61508-1 | Generic functional safety | 2010 <Cite id="iec-61508-1-2010" /> |
 | ISO 13849-1 | Machine safety controls | 2023 <Cite id="iso-13849-1-2023" /> |
@@ -124,6 +125,12 @@ ISO 10218-1 makes the robot the manufacturer's obligation, and ISO 10218-2 makes
 | ISO/CD 25785-1 | Balancing mobile robots, including bipeds | Committee draft <Cite id="iso-cd-25785-1" /> |
 | ISO 13482 | Service robots | 2014; new edition coming <Cite id="iso-13482-2014" /> <Cite id="iso-13482-revision-2026" /> |
 
+### Has the humanoid standard taken effect?
+
+On 2 December 2026 China’s Ministry of Industry and Information Technology invited comments on starting **nine standards projects** for humanoid robots. Item 5 covers ethical design and item 7 covers sensitive personal information. The plan assigns each an 18-month drafting period. The notice gives 3 to 9 December as the public comment period <Cite id="miit-humanoid-projects-2026" />. [Consultation notice](https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e6808e5ec55a46578b6992e7836c4e78.html) · [Project list, items 5 and 7](https://www.miit.gov.cn/cms_files/filemanager/1226211233/attach/202611/b832f7923a304758a897f33b2128c9f4.pdf)
+
+Those dates tell a reader when to comment. To establish a binding requirement for a particular robot, look for the published standard, its scope and its effective date.
+
 ## Safety controls carry rated integrity levels, and an emergency stop cannot detect a hazard
 
 <Term id="functional-safety">Functional safety</Term> grades the control system that enforces these requirements: IEC 61508 by <Term id="safety-integrity-level">safety integrity level</Term> <Cite id="iec-61508-1-2010" />, and ISO 13849-1, for machinery, by <Term id="performance-level">performance level</Term> <Cite id="iso-13849-1-2023" />.
@@ -133,11 +140,14 @@ An <Term id="emergency-stop">emergency stop</Term> cannot detect a hazard; someo
 <Image id="emergency-stop-siemens-2006" />
 
 <span id="the-humanoid-gap-and-the-standard-that-is-not-finished" />
-### The humanoid standard is still a committee draft at stage 30.60
+<span id="the-humanoid-standard-is-still-a-committee-draft-at-stage-3060" />
+### Which robots does the balancing standard cover?
 
-Humanoids fall, and industrial standards never planned for it. ISO/CD 25785-1, for actively balancing robots, closed comments on 8 July 2026 and still sat at stage 30.60 in November <Cite id="iso-cd-25785-1" />. ISO 13482's second edition, for service robots, passed its final-draft ballot on 11 November 2026 <Cite id="iso-13482-revision-2026" />.
+An industrial mobile robot that needs active control to stay upright can fall when that control fails. ISO/CD 25785-1 covers this risk, including on robots with legs or wheels. Committee comments closed on 8 July 2026. On 5 December ISO still listed the draft at stage 30.60 and gave no date for the next stage <Cite id="iso-cd-25785-1" />.
 
-Each humanoid runs under its own risk assessment: South Korea exempted 20 Robros humanoids from fence rules on that condition <Cite id="korea-humanoid-sandbox-2026" />. Their safety is disputed:
+Service robots have a separate standard. The final vote on the second edition of ISO 13482 closed on 11 November 2026. On 5 December ISO listed it as under publication <Cite id="iso-13482-revision-2026" />.
+
+South Korea granted 20 Robros humanoids an exemption from fence rules, conditional on a risk assessment <Cite id="korea-humanoid-sandbox-2026" />. Manufacturers and independent observers disagree about how safely humanoids can work around people.
 
 | Who | Claim |
 | --- | --- |

@@ -1,11 +1,116 @@
 /**
- * Sources added to the world-models articles in the November 2026 review.
+ * Sources added to the world-models articles during editorial review.
  * Same schema and author-field policy as data/citations.ts: every entry was
  * opened and checked against the page it names.
  */
 import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
+  {
+    id: 'robotzero-2026',
+    title: 'RobotZero: Learning Embodiment-Agnostic Action-Contact World Modeling from Human Videos',
+    authors: ['Jiayi Wu', 'Hadi Alzayer', 'Botao He', 'Zihao He', 'Cornelia Fermuller', 'Jia-Bin Huang', 'Furong Huang', 'Ruoshi Liu', 'Yiannis Aloimonos'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.03019', url: 'https://arxiv.org/abs/2612.03019', type: 'paper',
+  },
+  {
+    id: 'odyssey-decoder-2026', title: 'How to train your robot, with Odyssey CEO Oliver Cameron',
+    authors: ['Nilay Patel'], year: 2026, venue: 'Decoder, The Verge',
+    url: 'https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation',
+    type: 'press',
+  },
+  {
+    id: 'support2sim-2026', title: 'Support2Sim: Visually Faithful Real2Sim with Stable Object Supports',
+    authors: ['Samarth Chopra', 'Ankit Prabhu', 'Akshayan Nagarajah', 'Sumer Murthy', 'Pratik Chaudhari', 'Vijay Kumar'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2611.32727', url: 'https://arxiv.org/abs/2611.32727', type: 'paper',
+  },
+  {
+    id: 'cosmos-few-shot-2026',
+    title: 'Cosmos as a Few-Shot Robot Learner',
+    authors: ['Zhuoyang Chen', 'Jiahang Cao', 'Hanzhong Guo', 'Qihao Zheng', 'Chunfeng Song', 'Ping Luo', 'Andrew F. Luo'],
+    year: 2026, venue: 'Do Robots Need World Models? workshop, CoRL', arxiv: '2612.05803',
+    url: 'https://arxiv.org/abs/2612.05803', type: 'paper',
+  },
+  {
+    id: 'praxis-1-report-2026',
+    title: 'Praxis-1: From Video Pretraining to Robot Control',
+    authors: [
+      'Aarush Gupta', 'Anastasis Germanidis', 'Andy Chen', 'Anton Pankratov', 'Áron Filkey',
+      'Baptiste Bellot-Gurlet', 'Cindy Wang', 'Cole Garry', 'Daniel Mendelevitch', 'Ethan Rosenthal',
+      'Georgy Savva', 'Hui Zhang', 'Jill Couser', 'Jimei Yang', 'Kyra Mozley', 'Lucas Kabela',
+      'Omar El Khalifi', 'Oscar Fossey', 'Pablo Pernías', 'Pedro Gengo', 'Piero Esposito',
+      'Rik Heijdens', 'Tarek Ayed', 'Thomas Rossi', 'Wei Zhang', 'Yassine Tahi', 'Ziyi Tang',
+    ],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2612.04352',
+    url: 'https://arxiv.org/abs/2612.04352',
+    type: 'paper',
+  },
+  {
+    id: 'praxis-1-base-card-2026',
+    title: 'Praxis-1 Base',
+    authors: ['Runway'],
+    year: 2026,
+    venue: 'Hugging Face model card',
+    url: 'https://huggingface.co/runwayml/praxis-1-base',
+    type: 'docs',
+  },
+  {
+    id: 'praxis-1-droid-card-2026',
+    title: 'Praxis-1 DROID',
+    authors: ['Runway'],
+    year: 2026,
+    venue: 'Hugging Face model card',
+    url: 'https://huggingface.co/runwayml/praxis-1-droid',
+    type: 'docs',
+  },
+  {
+    id: 'gr00t-2-december-access-2026',
+    title: 'NVIDIA Open Models Advance Frontier for Enterprises and Industries',
+    authors: ['NVIDIA'],
+    year: 2026,
+    venue: 'NVIDIA Newsroom',
+    url: 'https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries',
+    type: 'press',
+  },
+  {
+    id: 'gr00t-n1-checkpoint-2025',
+    title: 'GR00T-N1-2B',
+    authors: ['NVIDIA'],
+    year: 2025,
+    venue: 'Hugging Face model card',
+    url: 'https://huggingface.co/nvidia/GR00T-N1-2B',
+    type: 'docs',
+  },
+  {
+    id: 'gr00t-n17-checkpoint-2026',
+    title: 'GR00T-N1.7-3B',
+    authors: ['NVIDIA'],
+    year: 2026,
+    venue: 'Hugging Face model card',
+    url: 'https://huggingface.co/nvidia/GR00T-N1.7-3B',
+    type: 'docs',
+  },
+  {
+    id: 'whatif-2026',
+    title: 'WhatIf: Counterfactual World Models over Action-Grounded Causal Graphs for Robotic Manipulation',
+    authors: ['Xu Yang', 'Kailai Sun', 'Qianchuan Zhao'],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2611.33745',
+    url: 'https://arxiv.org/abs/2611.33745',
+    type: 'paper',
+  },
+  {
+    id: 'wm-action-consequences-2026',
+    title: 'Does Your World Model Know Actions Have Consequences?',
+    authors: ['Ayush Gaggar', 'Jared Berry', 'Todd D. Murphey'],
+    year: 2026,
+    venue: 'Do Robots Need World Models? workshop, CoRL',
+    arxiv: '2611.15048',
+    url: 'https://arxiv.org/abs/2611.15048',
+    type: 'paper',
+  },
   // Google DeepMind blog, dated October 27, 2026, byline "Raia Hadsell, Diego Rivas and Hang Qi", fetched 2026-11-12:
   // research preview for trusted testers, native audio, Gemini steering; "visual details and object permanence can
   // still shift or drift over time".

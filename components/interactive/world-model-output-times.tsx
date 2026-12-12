@@ -2,28 +2,21 @@
 
 import { useId } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
-import { ChartDescription } from '@/components/ui/chart-description';
-import { InstrumentFigure, PlotStage } from '@/components/ui/instrument';
+import { roleColour } from '@/components/motion/chart';
 import { FigureStage } from '@/components/motion/figure-frame';
-import { CHART_STROKE, CHART_STRUCTURE, CHART_TYPE, DirectLabel, PointMarker, roleColour } from '@/components/motion/chart';
-import { outputTimeX, WORLD_MODEL_OUTPUT_DESCRIPTION, WORLD_MODEL_OUTPUT_SOURCES, WORLD_MODEL_OUTPUT_TIMES } from '@/lib/world-model-figures';
+import { ChartDescription } from '@/components/ui/chart-description';
+import { InstrumentFigure } from '@/components/ui/instrument';
+import {
+  OTHER_OUTPUT_TIMES,
+  PLANNING_RESULTS_URL,
+  PLANNING_ROUNDS,
+  PLANNING_TRIALS,
+  TIMED_PLANNERS,
+  WORLD_MODEL_OUTPUT_DESCRIPTION,
+} from '@/lib/world-model-figures';
 
-const TICKS = [0.01, 0.1, 1, 10, 100] as const;
-const ROW = 58;
-const AXIS = 374;
-const round = (n: number) => Number(n.toFixed(3));
+const longestWait = Math.max(...TIMED_PLANNERS.map(planner => planner.seconds));
 
-/** Plain output roles; the complete published workload names stay in the method table. */
-const OUTPUT_ROLE: Record<string, string> = {
-  '3dgs': 'Single image',
-  dreamzero: 'Group of robot moves',
-  '1xwm': 'Five seconds of predicted moves',
-  vjepa2: 'One chosen move',
-  predict2: 'Video clip',
-  'cosmos-planner': 'One chosen move',
-};
-
-/** Different output units are labeled on every row; the axis measures elapsed seconds only. */
 export function WorldModelOutputTimes({ className }: { className?: string }) {
   const descriptionId = `${useId()}-description`;
   const citationFor = useCitationLookup();
@@ -31,66 +24,63 @@ export function WorldModelOutputTimes({ className }: { className?: string }) {
     <InstrumentFigure
       figureId="world-model-output-times"
       className={className}
-      kicker="Time to the stated output"
-      heading="Different outputs need different waits and hardware"
+      heading="How long did each planner take to choose one move?"
       stage={
-        <FigureStage footer={
-          <p className="font-sans text-sm leading-snug text-text-dim">
-            An action chunk is a group of upcoming moves; 14B means 14 billion parameters.
-          </p>
-        }>
-          <PlotStage className="mx-auto max-w-xl" viewBox="0 0 340 416" aria-label="Reported time per frame, action or clip" aria-describedby={descriptionId} data-testid="world-model-output-times-stage">
-            <g stroke={CHART_STRUCTURE.grid} strokeWidth={CHART_STROKE.structure}>
-              {TICKS.map(tick => <line key={tick} x1={round(outputTimeX(tick))} x2={round(outputTimeX(tick))} y1="4" y2={AXIS} />)}
-            </g>
-            {WORLD_MODEL_OUTPUT_TIMES.map((row, i) => {
-              const y = 16 + i * ROW;
-              const pointY = y + 36;
-              const x = round(outputTimeX(row.seconds));
-              const highlighted = row.id === 'cosmos-planner';
-              return (
-                <g key={row.id} data-series={row.id} data-testid={`output-time-${row.id}`} data-seconds={row.seconds} data-time-kind={row.kind}>
-                  <DirectLabel x={12} y={y} seriesFor={row.id}>
-                    <tspan fontWeight={600}>{OUTPUT_ROLE[row.id]}</tspan> · {row.id === 'cosmos-planner' ? '' : row.id === '3dgs' ? 'method: ' : 'model: '}{row.label}
-                  </DirectLabel>
-                  <text x="12" y={y + 17} fontSize={CHART_TYPE.labelPx} fill={CHART_STRUCTURE.labelSecondary}>Chips: {row.hardware}</text>
-                  {row.kind === 'upper-bound' ? (
-                    <path d={`M${x + 8} ${pointY - 4} L${x} ${pointY} L${x + 8} ${pointY + 4}`} fill="none" stroke={roleColour('measurement')} strokeWidth={CHART_STROKE.trace} />
-                  ) : <PointMarker x={x} y={pointY} role={highlighted ? 'highlight' : 'measurement'} />}
-                  {['3dgs', 'vjepa2', 'cosmos-planner'].includes(row.id) ? (
-                    <text x={row.id === '3dgs' ? x + 16 : x - 8} y={pointY + 4} textAnchor={row.id === '3dgs' ? 'start' : 'end'}
-                      fontSize={CHART_TYPE.readoutPx} fill={highlighted ? roleColour('highlight') : CHART_STRUCTURE.label} data-scene-readout="">
-                      {row.displayedTime}
-                    </text>
-                  ) : null}
-                </g>
-              );
-            })}
-            <line x1="12" x2="328" y1={AXIS} y2={AXIS} stroke={CHART_STRUCTURE.axes} strokeWidth={CHART_STROKE.structure} data-chart-axes="" />
-            {TICKS.map((tick, i) => <text key={tick} x={round(outputTimeX(tick))} y={AXIS + 15} textAnchor={i === 0 ? 'start' : 'middle'} fontSize={CHART_TYPE.tickPx} fill={CHART_STRUCTURE.labelSecondary} data-scene-tick="">{tick}</text>)}
-            <text x="12" y="405" fontSize={CHART_TYPE.axisPx} fill={CHART_STRUCTURE.labelSecondary}>Seconds, each tick is ten times longer</text>
-          </PlotStage>
-
+        <FigureStage>
+          <p className="font-sans text-base text-text">Both planners looked one move ahead on the same RTX 4090 GPU. Each searched for {PLANNING_ROUNDS} rounds.</p>
+          <div role="list" aria-label="Planning time per action" aria-describedby={descriptionId}
+            data-testid="world-model-output-times-stage" className="mt-5 grid gap-5 font-sans">
+            {TIMED_PLANNERS.map(planner => (
+              <div role="listitem" key={planner.id} data-planner={planner.id} className="grid min-w-0 gap-1">
+                <div className="flex flex-wrap justify-between gap-x-3 text-base font-semibold text-text">
+                  <span>{planner.label}</span>
+                  <span className="tabular-nums">{planner.seconds} seconds</span>
+                </div>
+                <div aria-hidden="true" data-chart-mark="bar" data-chart-role="measurement" className="my-1 h-2"
+                  style={{ backgroundColor: roleColour('measurement'), width: `${100 * planner.seconds / longestWait}%` }} />
+                <p className="text-sm leading-normal text-text">
+                  {planner.samples} candidate moves per round
+                </p>
+              </div>
+            ))}
+          </div>
         </FigureStage>
       }
-      caption="On one RTX 4090 the latent planner picks a move in 16 seconds, the video planner in 4 minutes."
+      caption="Both grasped the box in 2 of 10 trials. V-JEPA 2-AC placed the cup in 8 of 10, Cosmos in 0 of 10."
       method={
         <>
-          <div>
-            V-JEPA 2-AC predicts numerical descriptions of camera views after chosen moves.
-            Times are as reported, on a log axis; the outputs differ, so the chart cannot rank simulator efficiency.
-          </div>
+          <p>Each bar starts at zero and ends when the planner returns one action.
+            The paper reports four minutes for Cosmos, or 240 seconds. The two runs used different numbers of candidate moves.</p>
           <ChartDescription
-            open id={descriptionId} form="table" summary="Every timing, workload and source" description={WORLD_MODEL_OUTPUT_DESCRIPTION}
-            rowHeader="system" columns={[{ header: 'time' }, { header: 'output and hardware' }, { header: 'measurement scope' }]}
-            rows={WORLD_MODEL_OUTPUT_TIMES.map(row => ({ label: row.label, values: [row.displayedTime, `${row.output}; ${row.hardware}`, row.note] }))}
+            open id={descriptionId} form="table" summary="Planning budget and physical robot results"
+            description={WORLD_MODEL_OUTPUT_DESCRIPTION} rowHeader="Measurement"
+            columns={TIMED_PLANNERS.map(row => ({ header: row.label, numeric: true }))}
+            rows={[
+              { label: 'Seconds for one action', values: TIMED_PLANNERS.map(row => row.seconds) },
+              { label: 'Candidates per round', values: TIMED_PLANNERS.map(row => row.samples) },
+              { label: `Box grasps in ${PLANNING_TRIALS} trials`, values: TIMED_PLANNERS.map(row => row.boxGrasps) },
+              { label: `Cup placements in ${PLANNING_TRIALS} trials`, values: TIMED_PLANNERS.map(row => row.cupPlacements) },
+            ]}
           />
+          <div>
+            <p className="font-sans text-sm font-semibold text-text">What other timing reports measured</p>
+            <dl className="mt-2 grid gap-3 font-sans text-sm leading-relaxed">
+              {OTHER_OUTPUT_TIMES.map(row => {
+                const source = citationFor(row.citationId);
+                return (
+                  <div key={row.id}>
+                    <dt className="font-medium text-text">{row.label}</dt>
+                    <dd>{row.note}{source && <> <a data-brand-control-id="control:link-focus" href={source.url} target="_blank" rel="noopener">{source.label}</a>.</>}</dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </div>
         </>
       }
-      source={<span>{WORLD_MODEL_OUTPUT_SOURCES.map((id, i) => {
-        const source = citationFor(id);
-        return <span key={id}>{i ? '; ' : null}{source ? <a data-brand-control-id="control:link-focus" href={source.url} target="_blank" rel="noopener">{source.label}</a> : id}</span>;
-      })}.</span>}
+      source={<a data-brand-control-id="control:link-focus" href={PLANNING_RESULTS_URL} target="_blank" rel="noopener">
+        V-JEPA 2 physical robot results, table 3
+      </a>}
     />
   );
 }

@@ -85,13 +85,13 @@ describe('HelixClockwork', () => {
     const lit = [...svg.querySelectorAll('[data-tone="lit"]')];
     expect(lit).toHaveLength(1);
     expect(lit[0].closest('[data-testid="clockwork-s1-hand"]')).not.toBeNull();
-    expect(svg.getAttribute('aria-label')).toMatch(/1,000 times a second/);
+    expect(svg).toHaveAccessibleDescription(/1,000 times a second/);
   });
 
   it('describes the drawing with the method paragraph that explains the clock movement', () => {
     render(<HelixClockwork />);
     const svg = screen.getByTestId('clockwork-drawing').querySelector('svg')!;
-    expect(document.getElementById(svg.getAttribute('aria-describedby') ?? '')).toHaveTextContent(
+    expect(document.getElementById(svg.getAttribute('aria-describedby')?.split(' ')[0] ?? '')).toHaveTextContent(
       /^The drawing is a clock movement doing the same counting\./,
     );
   });

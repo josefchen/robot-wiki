@@ -1,11 +1,133 @@
 /**
- * Sources added to the frontier articles in the November 2026 review.
+ * Additional sources for the frontier articles.
  * Same schema and author-field policy as data/citations.ts: every entry was
  * opened and checked against the page it names.
  */
 import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
+  {
+    id: 'agentic-hill-climbing-2026', title: 'Agentic Hill Climbing: Test-Time Policy Optimization for Robot Learning',
+    authors: ['Wenxuan Yuan', 'Haoyu Wang', 'Yiming Yang', 'Xiaohang Tang', 'Zhuo Sun', 'Xiaoyuan Cheng'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.05579',
+    url: 'https://arxiv.org/abs/2612.05579v1', type: 'paper',
+  },
+  {
+    id: 'seeingtouch-2026', title: 'SeeingTouch: Grounding Touch in Vision for Contact-Rich Manipulation',
+    authors: ['Zhiyuan Zhang', 'Md Rakibul Islam Prince', 'Katherine Pesetski', 'Davood Soleymanzadeh',
+      'Bihao Zhang', 'Jiuzhou Lei', 'Yicong Wang', 'Parth Yadav', 'Adyaa Khera', 'Cyrus Chan',
+      'Beiwen Li', 'Xiao Liang', 'Minghui Zheng', 'Yu She'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.06044',
+    url: 'https://arxiv.org/abs/2612.06044v1', type: 'paper',
+  },
+  {
+    id: 'fast-rua-2026', title: 'Fast-RUA: Post-Training a Real-Time Robot-Use Agent',
+    authors: ['Yanjiang Guo', 'Haodong Yan', 'Zhide Zhong', 'Tun Ban', 'Xiang Ji', 'Chenxin Liu', 'Yichen Liu', 'Qingzhou Lu', 'Yibo Ma', 'Chengming Shi', 'Qingyuan Yang', 'Puzhen Yuan', 'Shunkai Zhou', 'Xiang Zhu', 'Haoang Li', 'Jianyu Chen'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.06021',
+    url: 'https://arxiv.org/abs/2612.06021v1', type: 'paper',
+  },
+  {
+    id: 'fast-rua-release-2026', title: 'Fast-RUA model checkpoints and training code',
+    authors: ['RobotEra RUA Team'], year: 2026, venue: 'RobotEra, 5 December release',
+    url: 'https://github.com/roboterax/Fast-RUA/tree/c894b701983e24c369492d0bf7fb13f86ae14007', type: 'docs',
+  },
+  {
+    id: 'fast-rua-qwen4-release-2026', title: 'Fast-RUA Qwen4 checkpoint and serving setup',
+    authors: ['RobotEra RUA Team'], year: 2026, venue: 'RobotEra release record',
+    url: 'https://github.com/roboterax/Fast-RUA/commit/63bcb8e23ce50c99c38305c651ac87f3634ce274', type: 'docs',
+  },
+  {
+    id: 'guided-vtla-2026',
+    title: 'GuidedVTLA: Where Proactive Tactile Guidance Meets Reactive Tactile Refinement',
+    authors: ['Shengqi Xu', 'Guojin Zhong', 'Yutao Fan', 'Tianyi Lu', 'Yuhan Zhu', 'Yutao Ling',
+      'Zhiying Du', 'Shunlin Lu', 'Ziyi Ye', 'Zuxuan Wu', 'Yu-Gang Jiang'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.05631',
+    url: 'https://arxiv.org/abs/2612.05631', type: 'paper',
+  },
+  {
+    id: 'poke-aurora-2026', title: 'Poke-Aurora: From Physical Experience to Zero-Shot Manipulation',
+    authors: ['Pokebot'], year: 2026, venue: 'Pokebot',
+    url: 'https://www.pokebot.com/aurora', type: 'blog',
+  },
+  {
+    id: 'memjev-2026', title: 'MemJev: Training Jev for Hierarchical Action Policy with Recurrent Visual Memory',
+    authors: ['Jangho Park', 'Beomsu Kim', 'Gihyun Kwon', 'Jong Chul Ye'], year: 2026, venue: 'arXiv preprint',
+    arxiv: '2611.35688', url: 'https://arxiv.org/abs/2611.35688', type: 'paper',
+  },
+  {
+    id: 'lebox-2026', title: 'LeBox: A Self-Resetting, Self-Scoring Task Board for Low-Cost Real-World Evaluation of Robot Manipulation Policies',
+    authors: ['Simon Cowling'], year: 2026, venue: 'arXiv design paper',
+    arxiv: '2612.02474', url: 'https://arxiv.org/abs/2612.02474', type: 'paper',
+  },
+  {
+    id: 'roboline-2026', title: 'RoboLINE: Learning Interaction-Aware Navigation from Egocentric Human Videos',
+    authors: ['Mingfei Chen', 'Amrita Mazumdar', 'Elie Aljalbout', 'Alperen Degirmenci', 'Shengze Wang', "Claudia D'Arpino",
+      'Christian Jacobsen', 'Yashraj Narang', 'Eli Shlizerman', 'Shalini De Mello', 'Koki Nagano'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.06297', url: 'https://arxiv.org/abs/2612.06297', type: 'paper',
+  },
+  {
+    id: 'dexndf-2026', title: 'DexNDF: Object-Aware Geometric Dexterous Hand Priors',
+    authors: ['Zuhao Liu', 'Tolga Birdal'], year: 2026, venue: 'arXiv preprint',
+    arxiv: '2612.06306', url: 'https://arxiv.org/abs/2612.06306', type: 'paper',
+  },
+  {
+    id: 'ego2real-tactile-2026', title: 'Ego2Real: Learning Bimanual Dexterous Manipulation from Egocentric Visuo-Tactile Demonstrations',
+    authors: ['Ange Bao', 'Haishan Zhang', 'Lingzi Xie', 'Shuang Li', 'Pei Zhao', 'Ling Shi', 'Bidan Huang'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2611.32101', url: 'https://arxiv.org/abs/2611.32101', type: 'paper',
+  },
+  {
+    id: 'miit-humanoid-projects-2026',
+    title: 'Public consultation on nine proposed mandatory national standards projects for humanoid robots',
+    authors: ['Ministry of Industry and Information Technology of China'], year: 2026,
+    url: 'https://www.miit.gov.cn/jgsj/kjs/jscx/bzgf/art/2026/art_e6808e5ec55a46578b6992e7836c4e78.html',
+    venue: 'MIIT Department of Science and Technology', type: 'docs',
+  },
+  {
+    id: 'humanego-2026', title: 'HumanEgo: Zero-Shot Robot Learning from Minutes of Human Egocentric Videos',
+    authors: ['Zhi (Leo) Wang', 'Botao He', 'Kelin Yu', 'Seungjae Lee', 'Ruohan Gao', 'Furong Huang', 'Yiannis Aloimonos'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2605.24934', url: 'https://arxiv.org/abs/2605.24934', type: 'paper',
+  },
+  {
+    id: 'cleo-robot-dev-2026', title: 'From Robot-Use To Robot-Dev Agents',
+    authors: ['Junyi Zhang', 'Wenli Xiao', 'Zihan Wang', 'Jiaxin Ge', 'Chuyao Fu', 'Haozhe Jiang', 'Ken Zheng',
+      'Shaofeng Yin', 'Xiuyu Li', 'Pieter Abbeel', 'Guanya Shi', 'Trevor Darrell', 'Angjoo Kanazawa', 'Haiwen Feng'],
+    year: 2026, venue: 'Cléo project report', url: 'https://cleo.blog/', type: 'blog',
+  },
+  {
+    id: 'knowing-when-to-yield-2026', title: 'Knowing When to Yield: An Anatomy of Runtime Failure Alarms for Chunked Diffusion Policies',
+    authors: ['Rui Zhu', 'Gaoyuan Du', 'Ivy Liang', 'Ruixuan Liu', 'Jian Cui', 'Xurui Li',
+      'Chen Xiong', 'Zihao Wang', 'Chenchao Zhao', 'Yuchu Liu', 'Haixu Tang'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.02664', url: 'https://arxiv.org/abs/2612.02664', type: 'paper',
+  },
+  {
+    id: 'zero-tracker-2026', title: 'Zero-Tracker: Enabling Zero-Shot Cross-Embodiment Whole-Body Tracking via Dual-Space Jacobian Transformers',
+    authors: ['Yifei Huang', 'Yazhao Yang', 'Zhihui Cai', 'Xiaolong Wu', 'Weijia Li', 'Tianle Shi', 'Ji Jin',
+      'Zihao Liu', 'Jianzhuang Zhao', 'Songlin Dong', 'Xinyuan Chang', 'Yihong Gong', 'Dian Shen', 'Zhiheng Ma'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.05294',
+    url: 'https://arxiv.org/abs/2612.05294', type: 'paper',
+  },
+  {
+    id: 'demoflow-2026', title: 'DemoFlow: From One Demonstration to Unseen Interactions via 3D Flow',
+    authors: ['Sangjun Noh', 'Dongwoo Nam', 'Seunghyeok Hyun', 'Kangmin Kim', 'Kyoobin Lee'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2611.40688', url: 'https://arxiv.org/abs/2611.40688', type: 'paper',
+  },
+  {
+    id: 'wand3d-2026',
+    title: 'Wand3D: Arm-as-Wand Calibration and Canonical 3D Lifting for Camera-Transferable Robot Manipulation',
+    authors: ['Cheng Niu', 'Sheng-Jen Hsieh'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.04817',
+    url: 'https://arxiv.org/abs/2612.04817', type: 'paper',
+  },
+  {
+    id: 'wait-failure-prediction-2026',
+    title: 'Introspective Features for Failure Prediction in Vision-Language-Action Models',
+    authors: ['Ziyao Shangguan', 'Ann Song', 'Tesca Fitzgerald'],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2612.06308',
+    url: 'https://arxiv.org/abs/2612.06308',
+    type: 'paper',
+  },
   // reliability-gap and industrial-deployment
   {
     // Dated 2026-09-30; gives no count of robots retired.
@@ -368,20 +490,20 @@ export const ADDITIONS: Citation[] = [
     id: 'sensenova-astra-2026',
     title: 'Has GPT-6-Astra Achieved Embodied Intelligence?',
     authors: [
-      'SenseNova', 'Joint Research Team', 'Zhongang Cai', 'Ziang Cao', 'Tailai Chen', 'Han Chong Chua', 'Linjun Dai',
+      'Team SenseNova', 'Joint Research Team', 'Zhongang Cai', 'Ziang Cao', 'Tailai Chen', 'Han Chong Chua', 'Linjun Dai',
       'Hanming Deng', 'Hokin Deng', 'Haiwen Diao', 'Chenjing Ding', 'Weichen Fan', 'Xiao Fu', 'Zerui Gong',
       'Chenyang Gu', 'Zexin He', 'Zhi Hou', 'Bo Li', 'Qinyue Li', 'Quanzhou Li', 'Xiaowan Li', 'Zhichao Liao',
       'Dahua Lin', 'Zilong Lin', 'Bo Liu', 'Chunxiao Liu', 'Pengfei Liu', 'Tianqi Liu', 'Ziwei Liu', 'Chen Change Loy',
       'Lewei Lu', 'Jiapeng Luo', 'Yuexiao Ma', 'Liang Pan', 'Xingang Pan', 'Oscar Qian', 'Ziyi Shang', 'Yuyao Shao',
       'Dawei Su', 'Dacheng Tao', 'Qingyi Tao', 'Quan Wang', 'Ruisi Wang', 'Xiaogang Wang', 'Ziyi Wang', 'Beichen Wen',
-      'Donghao Wu', 'Jiaxu Wu', 'Silei Wu', 'Xiaoming Wu', 'Zhonghua Wu', 'Hongcan Xiao', 'Weiye Xu',
+      'Donghao Wu', 'Jiaxu Wu', 'Silei Wu', 'Xiaoming Wu', 'Zhonghua Wu', 'Hongcan Xiao', 'Felix Juefei-Xu', 'Weiye Xu',
       'Atsushi Yamashita', 'Lei Yang', 'Zhe Yang', 'Baiqiao Yin', 'Wanqi Yin', 'Hanfei Zhao', 'Tianbo Zhong',
       'Long Zhuo', 'Jing Zuo',
     ],
     year: 2026,
     venue: 'arXiv preprint',
     arxiv: '2610.22471',
-    url: 'https://arxiv.org/abs/2610.22471',
+    url: 'https://arxiv.org/abs/2610.22471v3',
     type: 'paper',
   },
   {

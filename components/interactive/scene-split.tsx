@@ -1,8 +1,9 @@
 'use client';
 
+import { FigureReplayButton } from '@/components/motion/figure-replay-button';
+
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import {
-  INSTRUMENT_SECONDARY_CONTROL_CLASS,
   InstrumentFigure,
   InstrumentReset,
   PresetGroup,
@@ -184,16 +185,16 @@ export function SceneSplit({
       controls={
         <div className="flex flex-wrap items-end gap-x-6 gap-y-1">
           <PresetGroup label="The split" presets={SPLITS} value={mode} onChange={choose} testId="split-mode" />
-          <button
+          <FigureReplayButton
             type="button"
             data-brand-control-id="control:secondary-action"
             data-pagefind-ignore
             data-testid="split-run"
+            onMotionReduced={() => start(mode)}
             onClick={() => start(mode)}
-            className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
           >
             Run the split
-          </button>
+          </FigureReplayButton>
         </div>
       }
       adjust={<InstrumentReset onClick={reset} />}
@@ -208,7 +209,8 @@ export function SceneSplit({
           <IsoFigure
             width={WIDTH}
             height={HEIGHT}
-            label={
+            label="Episode cards grouped by training and test scene"
+            description={
               mode === 'random'
                 ? `Twenty episode cards stand in a channel, five from each of four scenes, each printed with its scene's shape. A random split raises ${TEST_SIZE} cards, from ${scenesWord(testScenes.length)}, against the test rail; each of those scenes still has cards down in training.`
                 : `Twenty episode cards stand in a channel, five from each of four scenes, each printed with its scene's shape. Holding out scene 4 raises all ${PER_SCENE} of its cards against the test rail and leaves none of its shape in training.`

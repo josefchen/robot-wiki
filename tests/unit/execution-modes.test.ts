@@ -8,8 +8,10 @@ import {
   executedTrace,
   modeShift,
   oldPlanVelocity,
+  newPlanVelocity,
   passesJerkLimit,
   pauseTicks,
+  replyTick,
   peakDeltaV,
 } from '@/lib/execution-modes';
 
@@ -25,10 +27,10 @@ describe('executedTrace', () => {
     }
   });
 
-  it('follows the old plan before the hand-off in every mode', () => {
+  it('follows the old plan until braking starts or the reply is available', () => {
     for (const mode of ['synchronous', 'naive', 'rtc'] as const) {
       const trace = executedTrace(mode, 160);
-      for (let t = 0; t < HANDOFF_TICK; t += 1) {
+      for (let t = 0; t < (mode === 'synchronous' ? HANDOFF_TICK - 4 : replyTick(160)); t += 1) {
         expect(trace[t].v).toBeCloseTo(oldPlanVelocity(t), 6);
       }
     }
@@ -50,11 +52,22 @@ describe('executedTrace', () => {
     }
   });
 
-  it('naive mode jumps instantly by the mode shift at the hand-off', () => {
-    const trace = executedTrace('naive', 200);
-    const jump = trace[HANDOFF_TICK].v - trace[HANDOFF_TICK - 1].v;
-    expect(jump).toBeGreaterThan(0.9);
-    expect(modeShift(200)).toBeCloseTo(1.0, 6);
+  it('both moving strategies wait on the same clock for the first usable reply', () => {
+    for (let delay = 10; delay <= 200; delay += 10) {
+      const arrival = 8 + Math.ceil(delay / 20);
+      expect(replyTick(delay)).toBe(arrival);
+      for (const mode of ['rtc','naive'] as const) {
+        const trace = executedTrace(mode, delay);
+        for (let tick = 0; tick < arrival; tick++) expect(trace[tick].v).toBeCloseTo(oldPlanVelocity(tick));
+        expect(trace[arrival].v - oldPlanVelocity(arrival)).toBeCloseTo(modeShift(delay) / (mode === 'rtc' ? 5 : 1));
+      }
+      for (const mode of ['synchronous', 'naive', 'rtc'] as const) {
+        const settled = executedTrace(mode, delay).slice(arrival + 4);
+        for (const point of settled) expect(point.v).toBeCloseTo(newPlanVelocity(point.tick, delay));
+      }
+      const stopped = executedTrace('synchronous', delay).filter(p => p.v === 0);
+      expect(stopped.map(p => p.tick)).toEqual(Array.from({length: arrival - 8}, (_, i) => i + 8));
+    }
   });
 
   it('rtc mode never jumps harder than the blend allows', () => {

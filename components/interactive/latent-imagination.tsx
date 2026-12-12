@@ -26,7 +26,7 @@ import {
 } from '@/components/motion/chart';
 import { AnatomyStage } from '@/components/iso/anatomy-stage';
 import { Dots, IsoFigure, Line, Solid, Wire } from '@/components/iso/react/draw';
-import { asksForStillness } from '@/components/iso/react/live';
+import { usePrefersReducedMotion } from '@/components/motion/use-reduced-motion';
 import {
   HEIGHT as BENCH_HEIGHT,
   PHONE_FIT,
@@ -57,7 +57,7 @@ import {
  * reliability estimates; the shaded 3 to 16 step band in the method chart
  * marks the look-ahead the cited papers use. The sliders redraw the bench at once;
  * "Lay the track" lays it again section by section and is the only motion,
- * which reduced motion skips.
+ * which readers can advance one section at a time with reduced motion.
  */
 type ImaginationMode = 'decoder' | 'decoder-free';
 
@@ -153,7 +153,12 @@ function PartView({ part }: { part: Part }) {
   );
 }
 
-const calm = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && asksForStillness();
+type TrackProgress = { step: number; automatic: boolean } | null;
+
+function nextSection(progress: TrackProgress, horizon: number, automatic: boolean): TrackProgress {
+  const step = (progress?.step ?? 0) + 1;
+  return step < horizon ? { step, automatic } : null;
+}
 
 export function LatentImagination({
   defaultHorizon = DEFAULT_HORIZON,
@@ -169,7 +174,9 @@ export function LatentImagination({
   const [epsilonPercent, setEpsilonPercent] = useState(defaultEpsilon * 100);
   const [mode, setMode] = useState<ImaginationMode>('decoder');
   // While the track is laid again, how many sections are down; null when the bench shows the whole look-ahead.
-  const [laying, setLaying] = useState<number | null>(null);
+  const [laying, setLaying] = useState<TrackProgress>(null);
+  const reducedMotion = usePrefersReducedMotion();
+  const shown = laying?.step ?? horizon;
 
   const epsilon = epsilonPercent / 100;
   const fullDeviation = useMemo(() => imagineDeviation({ epsilon, horizon: MAX_HORIZON }), [epsilon]);
@@ -178,7 +185,7 @@ export function LatentImagination({
   const errorWords = `${epsilonPercent.toFixed(1)}% off per step`;
 
   const sampleRows = useMemo(() => {
-    const steps = [...new Set([0, 10, 20, 30, 40, MAX_HORIZON, horizon])].sort((a, b) => a - b);
+    const steps = [...new Set([0, 10, 20, 30, 40, MAX_HORIZON, horizon, shown])].sort((a, b) => a - b);
     return steps.map((t) => ({
       label: `${t}`,
       values: [
@@ -188,10 +195,10 @@ export function LatentImagination({
           : t < TYPICAL_HORIZON[0]
             ? 'before'
             : 'past',
-        t === horizon ? 'playhead' : 'off',
+        t === shown ? 'playhead' : 'off',
       ],
     }));
-  }, [fullDeviation, horizon]);
+  }, [fullDeviation, horizon, shown]);
 
   const descriptionText = `In this deterministic toy, latent deviation grows from 0 at step 0 to ${formatUnits(deviationNow)} units at the current ${horizon}-step horizon under the ${epsilonPercent.toFixed(1)}% one-step-error input. The shaded band marks ${TYPICAL_HORIZON[0]} to ${TYPICAL_HORIZON[1]} steps, the look-ahead published latent models use; the curve is a toy, not a measured error.`;
 
@@ -209,29 +216,31 @@ export function LatentImagination({
   // "Lay the track": the sections go down one at a time, each from the end of the last; once the last
   // section is down the bench is back at rest.
   useEffect(() => {
-    if (laying === null) return;
+    if (!laying?.automatic || reducedMotion) return;
     const timer = window.setTimeout(
-      () => setLaying((n) => (n === null || n + 1 >= horizon ? null : n + 1)),
+      () => setLaying((current) => current?.automatic ? nextSection(current, horizon, true) : current),
       LAY_STEP_S * 1000,
     );
     return () => window.clearTimeout(timer);
-  }, [laying, horizon]);
+  }, [laying, horizon, reducedMotion]);
 
   function layTrack() {
-    if (laying !== null) {
-      setLaying(null);
-      return;
+    if (reducedMotion) {
+      setLaying((current) => nextSection(current, horizon, false));
+    } else {
+      setLaying((current) => current?.automatic ? null : { step: 1, automatic: true });
     }
-    // A one-step horizon is already fully laid, so there is nothing to lay.
-    if (calm() || horizon <= 1) return;
-    setLaying(1);
   }
 
-  const shown = laying ?? horizon;
+  let replayLabel = 'Lay the track';
+  if (horizon === 1) replayLabel = 'One step shown';
+  else if (reducedMotion) replayLabel = `Show step ${(laying?.step ?? 0) + 1} of ${horizon}`;
+  else if (laying?.automatic) replayLabel = 'Stop laying';
+
   const shownDeviation = fullDeviation[shown] ?? 0;
-  const gap = offsetOf(deviationNow);
-  const stopped = stoppedByHub(deviationNow);
-  const lines = noteLines(horizon, gap, stopped);
+  const gap = offsetOf(shownDeviation);
+  const stopped = stoppedByHub(shownDeviation);
+  const lines = noteLines(shown, gap, stopped);
   const parts = benchParts({
     deviation: fullDeviation,
     laid: shown,
@@ -240,11 +249,11 @@ export function LatentImagination({
     visibleGap: VISIBLE_GAP,
   });
   // TD-MPC2 shows its drift as reward error, so the stage says that number too.
-  const rewardWords = mode === 'decoder-free' ? ` · reward error ${formatUnits(rewardError)}` : '';
+  const rewardWords = mode === 'decoder-free' ? ` · reward error ${formatUnits(REWARD_ERROR_GAIN * shownDeviation)}` : '';
   const readout =
     laying === null
       ? `${stepsWord(horizon)} ahead · ${formatUnits(deviationNow)} toy units off the route${rewardWords}`
-      : `laying step ${shown} of ${horizon} · ${formatUnits(shownDeviation)} toy units off the route`;
+      : `${laying.automatic && !reducedMotion ? 'laying step' : 'Step'} ${shown} of ${horizon} · ${formatUnits(shownDeviation)} toy units off the route${rewardWords}`;
 
   const rolloutStage = (
     <AnatomyStage
@@ -259,7 +268,7 @@ export function LatentImagination({
         width={BENCH_WIDTH}
         height={BENCH_HEIGHT}
         fit={PHONE_FIT}
-        label={`A robot's imagined track ${stepsWord(horizon)} ahead, at ${errorWords}, ending ${formatUnits(deviationNow)} units of toy deviation off the real route`}
+        label={`A robot's imagined track ${stepsWord(shown)} ahead, at ${errorWords}, ending ${formatUnits(shownDeviation)} units of toy deviation off the real route`}
         describedBy={rolloutDescriptionId}
       >
         {parts.map((part, index) => (
@@ -291,7 +300,7 @@ export function LatentImagination({
       {horizon < MAX_HORIZON ? (
         <path data-series="deviation" data-chart-role="state" d={path(fullDeviation.slice(horizon).map((d, i) => [stepX(horizon + i), deviationY(d)] as ChartPoint))} fill="none" stroke={state} strokeWidth={CHART_STROKE.reference} strokeDasharray={CHART_STROKE.dash} />
       ) : null}
-      <circle data-chart-mark="playhead" data-chart-role="highlight" cx={stepX(horizon)} cy={deviationY(deviationNow)} r={CHART_STROKE.markerRadius + 2} fill="none" stroke={highlight} strokeWidth={CHART_STROKE.trace} />
+      <circle data-chart-mark="playhead" data-chart-role="highlight" cx={stepX(shown)} cy={deviationY(shownDeviation)} r={CHART_STROKE.markerRadius + 2} fill="none" stroke={highlight} strokeWidth={CHART_STROKE.trace} />
     </PlotStage>
   );
 
@@ -350,11 +359,12 @@ export function LatentImagination({
           <button
             type="button"
             data-brand-control-id="control:secondary-action"
+            disabled={horizon === 1}
             onClick={layTrack}
             data-testid="lay-track"
             className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
           >
-            {laying !== null ? 'Stop laying' : 'Lay the track'}
+            {replayLabel}
           </button>
         </>
       }
@@ -424,11 +434,11 @@ export function LatentImagination({
             form="state"
             open
             summary="Current imagined track"
-            description={`In this toy, the head of the track the robot imagines ${stepsWord(horizon)} ahead, at ${errorWords}, is ${formatUnits(deviationNow)} units of toy deviation off the real route; each imagined section is bolted to the last imagined one, so the gap grows with every step of the ${MAX_HORIZON}-step range.`}
+            description={`In this toy, the head of the track the robot imagines ${stepsWord(shown)} ahead, at ${errorWords}, is ${formatUnits(shownDeviation)} units of toy deviation off the real route. Each new section starts from the previous imagined endpoint.`}
             states={[
-              { label: 'how far ahead', value: stepsWord(horizon) },
+              { label: 'how far ahead', value: stepsWord(shown) },
               { label: 'error per step', value: `${epsilonPercent.toFixed(1)}%` },
-              { label: 'how far off', value: formatUnits(deviationNow) },
+              { label: 'how far off', value: formatUnits(shownDeviation) },
               { label: 'model', value: MODEL_LABEL[mode] },
             ]}
           />

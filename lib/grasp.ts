@@ -1,7 +1,7 @@
 /**
  * Planar grasp wrench-space model for the grasp-planning module.
  *
- * The grasped object is a unit square (half side 1) centered at the origin,
+ * The grasped object is a square (half side 1) centered at the origin,
  * gripped by frictional point contacts that slide along its perimeter. Each
  * contact obeys the Coulomb friction model with coefficient mu: the contact
  * force must stay inside a cone of half-angle arctan(mu) around the inward
@@ -9,7 +9,8 @@
  * two edge rays f = n +/- mu * t at unit normal force. Mapping those rays
  * through the grasp map (appending the moment tau = r x f about the
  * object's center) gives the primitive contact wrenches, and the grasp
- * wrench space is their convex hull in the 3D wrench space (fx, fy, tau).
+ * wrench space is their convex hull with zero in (fx, fy, tau) when the
+ * normal forces sum to at most one unit.
  * Torque is expressed per unit of the object's half side, so force and
  * moment share one scale.
  *
@@ -280,8 +281,8 @@ export function analyzeGrasp(positions: number[], mu: number): GraspAnalysis {
 export function suggestContactPosition(existing: number[]): number {
   let bestS = 0;
   let bestScore = -1;
-  for (let step = 0; step < 100; step += 1) {
-    const s = step / 100;
+  for (let step = 0; step * CONTACT_POSITION_STEP <= CONTACT_POSITION_MAX; step += 1) {
+    const s = Number((step * CONTACT_POSITION_STEP).toFixed(3));
     let score = Number.POSITIVE_INFINITY;
     for (const e of existing) {
       const d = Math.abs(s - (((e % 1) + 1) % 1));
@@ -292,7 +293,7 @@ export function suggestContactPosition(existing: number[]): number {
       bestS = s;
     }
   }
-  return Number(bestS.toFixed(2));
+  return bestS;
 }
 
 /**
@@ -331,6 +332,7 @@ const COEFFICIENT_TOL = 1e-9;
  * solves decide it with no iteration.
  */
 export function inWrenchCone(generators: readonly Vec3[], w: Vec3): boolean {
+  if (w.x === 0 && w.y === 0 && w.z === 0) return true;
   const n = generators.length;
   for (let i = 0; i < n; i += 1) {
     for (let j = i + 1; j < n; j += 1) {

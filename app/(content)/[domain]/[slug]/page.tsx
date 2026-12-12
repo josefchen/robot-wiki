@@ -6,7 +6,7 @@ import type { ComponentType } from 'react';
 import { ArticleHeader } from '@/components/article/article-header';
 import { ArticleToc } from '@/components/article/article-toc';
 import { CitationNumbersProvider } from '@/components/article/citation-numbers';
-import { ARTICLE_START_ID, articleOutline } from '@/lib/article-outline';
+import { ARTICLE_END_HEADINGS, ARTICLE_START_ID, articleOutline } from '@/lib/article-outline';
 import { ArticleEnd } from '@/components/article/article-end';
 import { MathStylesheet } from '@/components/article/math-stylesheet';
 import { LinkedFrom, SeeAlso } from '@/components/article/article-links';
@@ -210,6 +210,9 @@ export default async function ModulePage({ params }: { params: Params }) {
     references.map(({ citation }, index) => [citation.id, index + 1]),
   );
   const outline = articleOutline(body);
+  if (seeAlsoEntries.length) outline.push(ARTICLE_END_HEADINGS.seeAlso);
+  if (linkedFromEntries.length) outline.push(ARTICLE_END_HEADINGS.linkedFrom);
+  if (references.length) outline.push(ARTICLE_END_HEADINGS.references);
 
   return (
     // data-pagefind-body scopes the prose search index to the module

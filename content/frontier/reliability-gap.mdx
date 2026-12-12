@@ -5,8 +5,9 @@ domain: frontier
 slug: reliability-gap
 order: 1
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-06"
 citations:
+  - knowing-when-to-yield-2026
   - bessemer-robotics-2026
   - pistar06-blog-2025
   - rl-100-2025
@@ -25,6 +26,7 @@ citations:
   - rapolicy-2026
   - generalist-gen1-2026
   - fail-detect-2025
+  - wait-failure-prediction-2026
   - sentinel-2024
   - hg-dagger-2019
   - 1x-neo-2026
@@ -76,9 +78,13 @@ Success of a task requires success in each step: if each step is independently s
 
 <FigureReuse className="-mt-4" href="/data-hardware/evaluation-crisis/" page="Evaluation crisis">Here the calculator sets the per-step bar a deployment must clear; the curve is taught in</FigureReuse>
 
-## Each mistake makes the next one likelier
+<span id="each-mistake-makes-the-next-one-likelier" />
 
-When the robot slips, it is in a state that was not covered by its training data, so it is more likely to slip again, leading to <Term id="compounding-error">compounding error</Term>. An imitator can make as many as $T^2\varepsilon$ errors over $T$ steps, where $\varepsilon$ is its error in each step <Cite id="dagger-2011" />, and for smooth imitation policies of continuous actions, error can grow "exponentially larger" as the horizon increases <Cite id="simchowitz-continuous-il-2025" />.
+## How can one slip spoil later moves?
+
+A 20-move assembly can contain at most 20 wrong moves. If the first move knocks a part out of place, all 19 later moves can incur a cost. This is <Term id="compounding-error">compounding error</Term>. The clone faces situations it rarely saw in the demonstrations, and the extra cost can grow with the square of task length <Cite id="dagger-2011" />. [Work through one recovery](/manipulation/bc-foundations/#dagger-relabels-the-states-the-robot-visits)
+
+Continuous control can behave differently. Simchowitz and colleagues constructed systems where a smooth, deterministic imitator’s error on its own runs exceeds its error on the expert’s states by a factor that grows exponentially with task length <Cite id="simchowitz-continuous-il-2025" />.
 
 GR00T 2's report says that a robot arm trained on about 20 demonstrations to assemble a toy truck fully completed the task in 1 out of 10 trials, despite receiving a progress score of 81 out of 100 <Cite id="gr00t-2-2026" />.
 
@@ -102,12 +108,22 @@ Formal proof is computationally challenging, as current methods scale poorly: Ha
 | RAPolicy (2026) | Five jointly trained tasks from 52% to 88% <Cite id="rapolicy-2026" /> |
 | GEN-1 (2026) | 99% on fine-tuned tasks, against 64% for GEN-0 <Cite id="generalist-gen1-2026" /> |
 
-On SenseNova's eight real robots, with no robot-specific training, GPT-6 Astra had 17 out of 18 successes on pick-and-place tasks involving rigid objects, 2 out of 4 on cloth folding with one arm, 9 out of 23 on navigation-and-search tasks, and 0 out of 11 on plug insertions; hardware faults ended some trials <Cite id="sensenova-astra-2026" />.
+SenseNova tested GPT-6 Astra on eight physical robots without robot-specific training. It picked up and placed rigid objects in 17 of 18 attempts. It folded cloth with one arm in 2 of 4 attempts and completed 9 of 23 navigation-and-search trials. In 11 plug insertions across three platforms, it succeeded zero times. Hardware faults ended some trials <Cite id="sensenova-astra-2026" />.
 
 <span id="runtime-monitors-make-failures-visible-and-human-help-rescues-episodes" />
 ## Monitors flag failures, and help fixes them
 
-A runtime monitor flags failures as they start. FAIL-Detect learns to predict when a behavior is likely to fail "from successful training data alone" <Cite id="fail-detect-2025" />, and Sentinel's two detectors complement each other to detect 18% more failures than either detector <Cite id="sentinel-2024" />. ASIMOV-Agentic, proposed by DeepMind, verifies if the actions satisfy requirements around payload, reach and safety <Cite id="asimov-agentic-2026" />, and Gemini Robotics ER 2 is DeepMind's safest model in such tests <Cite id="gemini-robotics-2-2026" />.
+FAIL-Detect learns from successful runs and can raise an alarm during a new attempt <Cite id="fail-detect-2025" />. Sentinel compares successive plans and also checks task progress on video. Used together, its two detectors caught 18% more failures than either alone <Cite id="sentinel-2024" />.
+
+DeepMind’s ASIMOV-Agentic benchmark asks whether a proposed action fits a robot’s payload and reach. Other cases ask the agent to seek human input when it lacks enough information <Cite id="asimov-agentic-2026" /> <Cite id="gemini-robotics-2-2026" />.
+
+How early is early enough to help? In LIBERO simulations, Shangguan and colleagues set a monitor to target false alarms on 10% of successful episodes. For the π0.5 policy, the first alarm came an average of 13.1% of the way through the failures it caught <Cite id="wait-failure-prediction-2026" />. Missed failures are outside that average. To choose a monitor for a robot, ask how often it catches a failure and whether the time left is enough to recover.
+
+### Could a clock predict the failure?
+
+In three simulated manipulation benchmarks, successful episodes could stop early. Failed ones often reached the time limit. Zhu and colleagues ranked completed runs by duration alone. The score was at least 0.997 on a scale where 1 means every failed run ranks above every success <Cite id="knowing-when-to-yield-2026" />. A monitor on a live robot only knows how long the run has lasted so far.
+
+To test an early warning, pick the same decision point for every run. Keep the runs still in progress and use only information available by then. Record which later failed and how much time was left to intervene. That comparison tests whether the robot could have asked for help while it still mattered. [Duration baseline in table 1](https://arxiv.org/html/2612.02664v1#S5.T1) · [Timing of handoffs](https://arxiv.org/html/2612.02664v1#A10.T13)
 
 | Fix | Method |
 | --- | --- |

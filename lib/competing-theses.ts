@@ -121,7 +121,7 @@ const ROWS: Thesis[] = [
     proponents: ['NVIDIA (Cosmos 3, GR00T 2)', 'Meta (V-JEPA 2)'],
     evidenceFor: [
       {
-        text: 'V-JEPA 2 plans zero-shot reaching, grasping, and pick-and-place on Franka arms in unseen labs after action-conditioned post-training on less than 62 hours of unlabeled robot video.',
+        text: 'V-JEPA 2-AC learned from under 62 hours of video paired with arm pose and gripper state. On Franka arms in two new labs it grasped the cup in 13 of 20 attempts and the box in 5 of 20.',
         citationIds: ['vjepa2-2025'],
       },
       {
@@ -159,7 +159,7 @@ const ROWS: Thesis[] = [
     ],
     evidenceFor: [
       {
-        text: 'π*0.6 with Recap more than doubled throughput and reached the 90%+ success range on all tasks except diverse laundry after RL on the robot\'s own experience; on laundry the first Recap iteration already lifts the success rate over 90%, and box assembly finishes at about 90% for folding and labeling.',
+        text: 'After one round of Recap, π*0.6 folded and stacked T-shirts or shorts in over 90% of trials. A harder test scored button-up shirts after training on 11 garment types. On that test the robot more than doubled successful folds per hour and still finished fewer than 90% of trials.',
         citationIds: ['pistar06-2025'],
       },
       {
@@ -269,7 +269,7 @@ const ROWS: Thesis[] = [
     ],
     evidenceFor: [
       {
-        text: 'NVIDIA ran GPT-6 Astra zero-shot on the simulated RoboLab-120 benchmark: in a persistent Codex session it reached 74.8% success against 51.0% for Lakeside, the best policy in the comparison. Each successful episode cost USD 36.40 in API tokens, and the simulator paused while the model thought.',
+        text: 'On simulated RoboLab-120 tasks, GPT-6 Astra in a persistent Codex session reached 74.8% success. Lakeside reached 51.0%. The simulator paused while Astra chose a move. Among successful episodes with usage records, the estimated API cost averaged USD 36.40.',
         citationIds: ['nvidia-astranomy-2026'],
       },
       {
@@ -283,7 +283,7 @@ const ROWS: Thesis[] = [
     ],
     evidenceAgainst: [
       {
-        text: "ZAP, a small open vision-language model taught motion entirely in simulation with no real robot data, reaches 96.7% on real tasks, matching GPT-6 Astra in the same harness while running 3x faster and 17x cheaper, and 74.0% against Astra's 72.2% on a bimanual adaptation of RoboLab-120.",
+        text: 'ZAP learned robot motion in simulation. With the same tools on the same physical robot, ZAP and GPT-6 Astra each finished 29 of 30 trials. ZAP took 146 seconds per task on average and Astra took 397. On the two-arm simulated benchmark they scored 74.0% and 72.2%.',
         citationIds: ['zap-2026'],
       },
       {

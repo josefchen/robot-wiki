@@ -16,24 +16,22 @@ import {
 } from '@/lib/robots-in-3d-page';
 import { cx } from '@/lib/utils';
 
-const ROW = 'border-b border-border last:border-b-0';
-const HEAD = 'text-left text-[13px] font-semibold';
-const DIM = 'text-[13px] leading-[1.45] text-text-dim';
-const MONO = 'font-mono text-[13px] tabular-nums';
-const WRAP = '[overflow-wrap:break-word]';
+const HEAD = 'text-left text-sm font-semibold';
+const DIM = 'text-sm leading-normal text-text-dim';
+const WRAP = '[overflow-wrap:anywhere]';
 const SUBHEAD = 'mt-12 font-sans text-[16px] font-semibold leading-6 text-text';
 /**
- * On a phone each table shows two columns. The maker and formats move to
+ * In a narrow reading column each table shows two columns. The maker and formats move to
  * lines in the robots cell, an official row's licence under its repository,
  * the checked date under the page read, and a restricted row's licence and
  * clause or a no-licence row's note to a full-width row directly below, so
  * every table fits its frame and each value stays with its maker.
  */
-const WIDE_ONLY = 'hidden sm:table-cell';
-const PHONE_ONLY = 'sm:hidden';
-/** The first and last cells a phone shows keep the table's edge padding. */
-const PHONE_FIRST = 'max-sm:pl-1!';
-const PHONE_LAST = 'max-sm:pr-1!';
+const WIDE_ONLY = 'hidden lg:table-cell';
+const COMPACT_ONLY = 'lg:hidden';
+/** The first and last cells a compact table shows keep the table's edge padding. */
+const COMPACT_FIRST = 'max-lg:pl-1!';
+const COMPACT_LAST = 'max-lg:pr-1!';
 
 /** An address or repository name, breakable after each slash, underscore and dot. */
 function Breakable({ text }: { text: string }) {
@@ -80,7 +78,7 @@ function Robots({ row, formats }: { row: MakerModelSource; formats: boolean }) {
   const hosted = hostedLink(row);
   return (
     <>
-      <span data-phone-maker="" data-phone-only="" className={cx('mb-1 block font-semibold', PHONE_ONLY)}>
+      <span data-phone-maker="" data-phone-only="" className={cx('mb-1 block font-semibold', COMPACT_ONLY)}>
         {row.maker}
       </span>
       {row.robots.map((name, index) => (
@@ -91,7 +89,7 @@ function Robots({ row, formats }: { row: MakerModelSource; formats: boolean }) {
         </Fragment>
       ))}
       {formats ? (
-        <span data-phone-only="" className={cx(MONO, 'mt-1 block text-text-dim', PHONE_ONLY)}>
+        <span data-phone-only="" className={cx(DIM, 'mt-1 block', COMPACT_ONLY)}>
           {row.formats.join(', ')}
         </span>
       ) : null}
@@ -111,18 +109,18 @@ function Repository({ row, licence }: { row: MakerModelSource; licence: boolean 
   const licenceTo = licence ? licenceLink(row) : null;
   return (
     <>
-      <Link link={link} className={MONO} breakable />
+      <Link link={link} breakable={Boolean(row.commit)} />
       <span className={cx(DIM, 'mt-1 block')}>
         {commit && row.commit ? (
           <>
-            <span className={MONO}>{commit}</span>, <DateText iso={row.commit.date} />
+            <code>{commit}</code>, <DateText iso={row.commit.date} />
           </>
         ) : (
-          'no commit'
+          <>Checked <DateText iso={row.checked} /></>
         )}
       </span>
       {licenceTo ? (
-        <span data-phone-only="" className={cx('mt-2 block', PHONE_ONLY)}>
+        <span data-phone-only="" className={cx('mt-2 block', COMPACT_ONLY)}>
           <Link link={licenceTo} />
         </span>
       ) : null}
@@ -140,28 +138,33 @@ type Column = {
 const maker: Column = { key: 'maker', header: 'Maker', className: cx(WIDE_ONLY, 'w-[8rem]'), cell: (row) => row.maker };
 const robotsHeader = (
   <>
-    <span className={PHONE_ONLY}>Maker, robots</span>
-    <span className="hidden sm:inline">Robots</span>
+    <span className={COMPACT_ONLY}>Maker and models</span>
+    <span className="hidden lg:inline">Robots</span>
   </>
 );
-/** The robots cell, with the formats on a line of their own on a phone when the table lists them. */
+/** The robots cell, with the formats on a line of their own in a compact table when the table lists them. */
 const robots = (formats: boolean): Column => ({
   key: 'robots',
   header: robotsHeader,
-  className: cx(PHONE_FIRST, 'min-w-[8rem] sm:min-w-[10rem]'),
+  className: cx(COMPACT_FIRST, 'min-w-0 sm:min-w-[8rem] lg:min-w-[10rem]'),
   cell: (row) => <Robots row={row} formats={formats} />,
 });
 const formats: Column = {
   key: 'formats',
   header: 'Formats',
   className: cx(WIDE_ONLY, 'whitespace-nowrap'),
-  cell: (row) => <span className={MONO}>{row.formats.join(', ')}</span>,
+  cell: (row) => row.formats.join(', '),
 };
-/** The repository is the last column a phone shows; `licence` adds the licence under it there. */
+/** The repository is the last column a compact table shows; `licence` adds the licence under it there. */
 const repository = (licence: boolean): Column => ({
   key: 'repository',
-  header: 'Repository',
-  className: cx(PHONE_LAST, 'min-w-[9rem] sm:min-w-[10rem]'),
+  header: licence ? (
+    <>
+      <span className={COMPACT_ONLY}>Source and licence</span>
+      <span className="hidden lg:inline">Source</span>
+    </>
+  ) : 'Source',
+  className: cx(COMPACT_LAST, 'min-w-0 sm:min-w-[9rem] lg:min-w-[10rem]'),
   cell: (row) => <Repository row={row} licence={licence} />,
 });
 const licence: Column = {
@@ -173,14 +176,14 @@ const licence: Column = {
     return link ? <Link link={link} /> : null;
   },
 };
-const Clause = ({ row }: { row: MakerModelSource }) => <span className={DIM}>“{row.clause}”</span>;
+const Clause = ({ row }: { row: MakerModelSource }) => <>“{row.clause}”</>;
 const clause: Column = {
   key: 'clause',
   header: 'Limiting clause',
   className: cx(WIDE_ONLY, 'min-w-[15rem]'),
   cell: (row) => <Clause row={row} />,
 };
-const Note = ({ row }: { row: MakerModelSource }) => <span className={DIM}>{row.note}</span>;
+const Note = ({ row }: { row: MakerModelSource }) => <>{row.note}</>;
 const note: Column = {
   key: 'note',
   header: 'What was read',
@@ -190,15 +193,15 @@ const note: Column = {
 const pageRead: Column = {
   key: 'page',
   header: 'Page read',
-  className: cx(PHONE_LAST, 'min-w-[9rem] sm:min-w-[12rem]'),
+  className: cx(COMPACT_LAST, 'min-w-[9rem] lg:min-w-[12rem]'),
   cell: (row) => (
     <>
       {pagesReadLinks(row).map((link) => (
         <span key={link.href} className="block">
-          <Link link={link} className={MONO} breakable />
+          <Link link={link} />
         </span>
       ))}
-      <span data-phone-only="" className={cx(DIM, 'mt-1 block', PHONE_ONLY)}>
+      <span data-phone-only="" className={cx(DIM, 'mt-1 block', COMPACT_ONLY)}>
         Checked <DateText iso={row.checked} />
       </span>
     </>
@@ -213,15 +216,15 @@ const checked: Column = {
 
 type TableLayout = {
   columns: Column[];
-  /** What a phone shows the full width of the table, directly under the row. */
-  phoneDetail?: (row: MakerModelSource) => ReactNode;
+  /** What a narrow column shows the full width of the table, directly under the row. */
+  compactDetail?: (row: MakerModelSource) => ReactNode;
 };
 
 const LAYOUTS: Record<RegisterTable['status'], TableLayout> = {
   official: { columns: [maker, robots(true), formats, repository(true), licence] },
   restricted: {
     columns: [maker, robots(true), formats, repository(false), licence, clause],
-    phoneDetail: (row) => {
+    compactDetail: (row) => {
       const link = licenceLink(row);
       return (
         <>
@@ -233,15 +236,15 @@ const LAYOUTS: Record<RegisterTable['status'], TableLayout> = {
       );
     },
   },
-  'no-licence': { columns: [maker, robots(false), repository(false), note], phoneDetail: (row) => <Note row={row} /> },
+  'no-licence': { columns: [maker, robots(false), repository(false), note], compactDetail: (row) => <Note row={row} /> },
   'none-found': { columns: [maker, robots(false), pageRead, checked] },
 };
 
-/** A row's hidden columns, the full width of the table, on a phone only. */
-function PhoneDetailRow({ row, span, last, children }: { row: MakerModelSource; span: number; last: boolean; children: ReactNode }) {
+/** A row's hidden columns, the full width of the table, in the compact layout. */
+function CompactDetailRow({ row, span, children }: { row: MakerModelSource; span: number; children: ReactNode }) {
   return (
-    <tr data-phone-only="" data-register-detail={row.id} className={cx(PHONE_ONLY, !last && 'border-b border-border')}>
-      <td colSpan={span} className={cx('text-[14px] pt-0!', PHONE_FIRST, PHONE_LAST)}>
+    <tr data-phone-only="" data-register-detail={row.id} className={COMPACT_ONLY}>
+      <td colSpan={span} className={cx('text-base pt-0!', COMPACT_FIRST, COMPACT_LAST)}>
         {children}
       </td>
     </tr>
@@ -250,7 +253,7 @@ function PhoneDetailRow({ row, span, last, children }: { row: MakerModelSource; 
 
 /** One status's rows as a booktabs table in its own scroll region, under a heading with its count. */
 function RegisterStatusTable({ table }: { table: RegisterTable }) {
-  const { columns, phoneDetail } = LAYOUTS[table.status];
+  const { columns, compactDetail } = LAYOUTS[table.status];
   return (
     <div data-register-table={table.status}>
       <h3 id={table.id} className={SUBHEAD}>
@@ -268,34 +271,28 @@ function RegisterStatusTable({ table }: { table: RegisterTable }) {
             </tr>
           </thead>
           <tbody>
-            {table.rows.map((row, index) => {
-              const last = index === table.rows.length - 1;
-              // With a detail row under it on a phone, the row's rule moves below that.
-              const rule = phoneDetail ? (last ? undefined : 'border-b border-border max-sm:border-b-0') : ROW;
-              return (
-                <Fragment key={row.id}>
-                  <tr data-register-row={row.id} className={rule}>
-                    {columns.map((column) => (
-                      <td key={column.key} className={cx('text-[14px]', column.className)}>
-                        {column.cell(row)}
-                      </td>
-                    ))}
-                  </tr>
-                  {phoneDetail ? (
-                    <PhoneDetailRow row={row} span={columns.length} last={last}>
-                      {phoneDetail(row)}
-                    </PhoneDetailRow>
-                  ) : null}
-                </Fragment>
-              );
-            })}
+            {table.rows.map((row) => (
+              <Fragment key={row.id}>
+                <tr data-register-row={row.id}>
+                  {columns.map((column) => (
+                    <td key={column.key} className={cx('text-base', column.className)}>
+                      {column.cell(row)}
+                    </td>
+                  ))}
+                </tr>
+                {compactDetail ? (
+                  <CompactDetailRow row={row} span={columns.length}>
+                    {compactDetail(row)}
+                  </CompactDetailRow>
+                ) : null}
+              </Fragment>
+            ))}
           </tbody>
         </table>
       </TableScroll>
     </div>
   );
 }
-
 
 /** The register's four tables, in the order registerTables() gives them. */
 export function MakerFilesRegister({ tables }: { tables: readonly RegisterTable[] }) {

@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { comparisonCell } from '../helpers/comparison-cell';
 import { ComparisonMatrix } from '@/components/interactive/comparison-matrix';
 import { METHODS } from '@/data/methods';
 import { renderWithCitations } from '../helpers/widget-citations';
@@ -21,12 +22,13 @@ describe('ComparisonMatrix', () => {
   it('renders every method row across the eight axes', () => {
     render(<ComparisonMatrix />);
     expect(
-      screen.getByRole('table', { name: /eight design choices/i }),
+      screen.getByRole('table', { name: /16 moves and uses eight before replanning/i }),
     ).toBeInTheDocument();
     expect(bodyRows()).toHaveLength(METHODS.length);
+    expect(screen.getAllByRole('rowheader')).toHaveLength(METHODS.length);
     for (const header of [
-      /action repr/i,
-      /horizon/i,
+      /action format/i,
+      /actions per plan/i,
       /control hz/i,
       /backbone/i,
       /conditioning/i,
@@ -46,7 +48,7 @@ describe('ComparisonMatrix', () => {
       'Gemini Robotics 1.5',
       'Gemini Robotics 2',
       'Helix 02',
-      'Skild',
+      'Skild S1',
     ]) {
       const row = rowNamed(name);
       expect(row, `missing row for ${name}`).toBeDefined();
@@ -58,7 +60,7 @@ describe('ComparisonMatrix', () => {
     // GR1.5's robot-command rate stays unknown. Its source-scoped note
     // distinguishes the separate 5 Hz GR-ER success detector from VLA control.
     const gemini = rowNamed('Gemini Robotics 1.5') as HTMLElement;
-    const frequency = within(gemini).getAllByRole('cell')[4];
+    const frequency = comparisonCell(gemini, 'controlFrequencyHz');
     expect(within(frequency).getByText('not disclosed')).toBeInTheDocument();
     expect(frequency).toHaveTextContent('5 Hz success-detection evaluation concerns GR-ER, not the VLA control loop');
   });
@@ -73,7 +75,7 @@ describe('ComparisonMatrix', () => {
     expect(headerCell).toHaveAttribute('aria-sort', 'ascending');
     const years = () =>
       bodyRows().map((row) =>
-        Number(within(row).getAllByRole('cell')[1].textContent),
+        Number(comparisonCell(row, 'year').textContent),
       );
     expect(years()).toEqual([...years()].sort((a, b) => a - b));
 
@@ -92,7 +94,7 @@ describe('ComparisonMatrix', () => {
 
     const frequencies = () =>
       bodyRows().map(
-        (row) => within(row).getAllByRole('cell')[4].textContent ?? '',
+        (row) => comparisonCell(row, 'controlFrequencyHz').textContent ?? '',
       );
     const disclosedValues = () =>
       frequencies()
@@ -136,9 +138,10 @@ describe('ComparisonMatrix', () => {
     expect(rowNamed('π0.7')).toBeUndefined();
     expect(rowNamed('Gemini Robotics 1.5')).toBeUndefined();
     expect(rowNamed('Helix 02')).toBeUndefined();
-    expect(rowNamed('ACT')).toBeUndefined();
-    expect(rowNamed('Diffusion Policy')).toBeUndefined();
     for (const kept of [
+      'RT-1',
+      'ACT',
+      'Diffusion Policy',
       'π0',
       'π0.5',
       'OpenVLA',
@@ -149,8 +152,8 @@ describe('ComparisonMatrix', () => {
     }
 
     await user.click(within(screen.getByRole('group', { name: 'Filter by weights' })).getByRole('button', { name: /^not disclosed$/i }));
-    expect(rowNamed('ACT')).toBeDefined();
-    expect(rowNamed('Diffusion Policy')).toBeDefined();
+    expect(rowNamed('ACT')).toBeUndefined();
+    expect(rowNamed('Diffusion Policy')).toBeUndefined();
     await user.click(screen.getByRole('button', { name: /^not released$/i }));
     // Only a method whose source says its weights are not out yet counts as
     // not released; unknown rows never do.
@@ -169,7 +172,7 @@ describe('ComparisonMatrix', () => {
     render(<ComparisonMatrix />);
     await user.click(screen.getByRole('button', { name: /^discrete$/i }));
     const names = bodyRows().map(
-      (row) => within(row).getAllByRole('cell')[0].textContent,
+      (row) => within(row).getByRole('rowheader').textContent,
     );
     expect(names.sort()).toEqual(['OpenVLA', 'RT-1', 'RT-2', 'π0-FAST']);
   });
@@ -238,7 +241,9 @@ describe('ComparisonMatrix', () => {
     const latest = Math.max(...METHODS.map((method) => method.year ?? 0));
     const latestRows = METHODS.filter((method) => method.year === latest);
     const missing = latestRows.filter((method) => method.actionRepresentation === null);
-    expect(screen.getByText(`${missing.length} of ${latestRows.length} policies in ${latest} leave their action representation unspecified.`)).toBeInTheDocument();
+    expect(container.querySelector('[data-figure-frame]')).toHaveTextContent(
+      `${missing.length} of ${latestRows.length} matching ${latest} entries omit the action format.`,
+    );
     const missingYears = new Set(METHODS.filter((method) => method.actionRepresentation === null).map((method) => method.year));
     const [onlyYear] = missingYears;
     const stripNote = screen.queryByTestId('method-strip-note');
@@ -251,14 +256,15 @@ describe('ComparisonMatrix', () => {
     expect(cards).toHaveLength(METHODS.length);
     expect(container.querySelectorAll('[data-method-dot]')).toHaveLength(METHODS.length);
     const rt1 = container.querySelector('[data-method-card="rt-1"]');
-    expect(rt1).toHaveTextContent("numbered words");
+    expect(rt1).toHaveTextContent('action tokens');
     expect(rt1).toHaveTextContent('3 commands a second');
     expect(rt1).toHaveAttribute('id', 'method-rt-1');
     const pi0 = container.querySelector('[data-method-card="pi0"]');
-    expect(pi0).toHaveTextContent("refined move guesses");
+    expect(pi0).toHaveTextContent('refined noise');
     expect(pi0).toHaveTextContent('50 moves');
     expect(pi0).toHaveTextContent(/Download\s*yes/);
-    expect(container.querySelector('[data-method-card="skild"]')).toHaveTextContent(/Output\s*not disclosed/);
+    expect(container.querySelector('[data-method-card="skild"]')).toHaveTextContent(/Unreported\s*output format, number of planned moves, command rate, checkpoint access/);
+    expect(container.querySelector('[data-method-card="skild"]')).toHaveTextContent(/Inputs\s*one demonstration video/);
   });
 
   it('keeps the full matrix, its filters and Reset in Adjust more', () => {

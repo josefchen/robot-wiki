@@ -65,11 +65,7 @@ export function roundAnchor(key: string): string {
   return `round-${key}`;
 }
 
-/** The page's money format for totals: one decimal in billions, whole millions below. */
-export function formatTotalUsd(value: number): string {
-  if (value >= 1_000_000_000) return `$${(value / 1_000_000_000).toFixed(1)}B`;
-  return formatUsd(value);
-}
+export { formatTotalUsd } from './rounds.ts';
 
 export function lowerFirst(text: string): string {
   return text.charAt(0).toLowerCase() + text.slice(1);
@@ -84,10 +80,7 @@ export function count(n: number, one: string, many: string): string {
  * header closes it on the as-of date.
  */
 export function roundsLeadSentence(): string {
-  return (
-    `Robotics funding rounds, listings, acquisitions and shutdowns in the last ${ROUNDS_WINDOW_DAYS} days, ` +
-    'each sourced'
-  );
+  return `Robotics funding over ${ROUNDS_WINDOW_DAYS} days, alongside selected listings, acquisitions and shutdowns`;
 }
 
 export interface HeadlineFacts {
@@ -140,7 +133,7 @@ export function coverageText(): string {
     `For rounds announced through 14 November 2026, coverage is strongest above ${high} outside China. ` +
     `Between ${mid} and ${high}, it is stronger in the United States and Europe than in China. ` +
     'Smaller rounds and additions after 14 November are selected examples. Totals sum disclosed amounts, including estimates. ' +
-    'Deal counts include rounds with undisclosed amounts.'
+    'A round with no numeric amount counts once and adds no dollars to the sum.'
   );
 }
 
@@ -212,11 +205,12 @@ export interface AmountText {
 
 /** An amount in its own currency with the USD conversion beside it when that differs. */
 export function amountText(
-  event: Pick<FundingEvent, 'currency' | 'amountIsFloor' | 'amountIsApproximate' | 'note'> & {
+  event: Pick<FundingEvent, 'currency' | 'amountWording' | 'amountIsFloor' | 'amountIsApproximate' | 'note'> & {
     amount: FundingEvent['amount'] | CorporateEvent['amount'];
   },
 ): AmountText {
-  if (typeof event.amount !== 'number') return { own: event.amount, usd: null };
+  if (typeof event.amount !== 'number') return { own: event.amountWording ?? event.amount, usd: null };
+  if (event.currency === null) throw new Error('A disclosed amount needs a currency');
   const prefix = amountIsCeiling(event)
     ? 'up to '
     : event.amountIsFloor
@@ -270,8 +264,9 @@ export function roundsTableLead(): string {
 }
 
 /** The heading and sentence over the month-only rows that may predate the window. */
-export function monthUnconfirmedText(): { heading: string; sentence: string } {
+export function monthUnconfirmedText(): { heading: string; sentence: string } | null {
   const rows = monthUnconfirmedRounds();
+  if (!rows.length) return null;
   const months = [...new Set(rows.map((r) => r.date))].sort();
   const names = months.map((m) => {
     const [y, mo] = m.split('-').map(Number);

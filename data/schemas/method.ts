@@ -66,12 +66,17 @@ export const methodSchema = z.object({
   hierarchy: hierarchySchema.nullable(),
   /** Download availability, not license openness; null requires source scope. */
   openWeights: z.boolean().nullable(),
+  /** A trained artifact readers can inspect from the short comparison card. */
+  checkpoint: z.object({ source: slugSchema, label: z.string().min(1) }).optional(),
   weightsNote: z.string().min(1).optional(),
   /** Citation registry IDs backing this row. */
   sources: z.array(slugSchema).min(1),
 }).refine((method) => method.openWeights !== null || Boolean(method.weightsNote), {
   message: 'Unknown weight availability requires a source-scoped note',
   path: ['weightsNote'],
+}).refine((method) => !method.checkpoint || (method.openWeights === true && method.sources.includes(method.checkpoint.source)), {
+  message: 'A linked checkpoint must be downloadable and have a registered source on this row',
+  path: ['checkpoint'],
 });
 
 export type ActionRepresentation = z.infer<typeof actionRepresentationSchema>;

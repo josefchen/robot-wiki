@@ -1,8 +1,8 @@
 'use client';
 
+import { FigureReplayButton } from '@/components/motion/figure-replay-button';
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import {
-  INSTRUMENT_SECONDARY_CONTROL_CLASS,
   INSTRUMENT_SLIDER_CLASS,
   InstrumentFigure,
   SliderRow,
@@ -158,16 +158,17 @@ export function LinearizationGap({ className }: { className?: string }) {
               className={INSTRUMENT_SLIDER_CLASS}
             />
           </SliderRow>
-          <button
+          <FigureReplayButton
             type="button"
             data-brand-control-id="control:secondary-action"
             data-pagefind-ignore
             onClick={swing}
             data-testid="lg-swing"
-            className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
+            playing={swinging}
+            stillText="Both endpoints show how far the straight prediction misses."
           >
             {swinging ? 'Stop the arm' : 'Swing the arm'}
-          </button>
+          </FigureReplayButton>
         </>
       }
       stage={
@@ -183,7 +184,8 @@ export function LinearizationGap({ className }: { className?: string }) {
               width={WIDTH}
               height={HEIGHT}
               describedBy={drawingId}
-              label={`An arm swinging over an upright protractor, with a straight rule touching its arc at the guess. At ${spread} degrees either side of the guess, a dial gauge on the rule reads ${miss.toFixed(1)} centimeters between the rule and the arc.`}
+              label="Arm arc and tangent showing linearization error"
+              description={`An arm swinging over an upright protractor, with a straight rule touching its arc at the guess. At ${spread} degrees either side of the guess, a dial gauge on the rule reads ${miss.toFixed(1)} centimeters between the rule and the arc.`}
             >
               {PARTS.map((part, index) => {
                 if (part.kind !== 'slot') return <PartView key={index} part={part} />;

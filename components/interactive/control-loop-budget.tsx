@@ -323,7 +323,7 @@ export function ControlLoopBudget({
   const firstTokens = first.pose.pockets;
   const stage = (
     <div ref={rootRef} data-testid="beat-feeder" data-beat={first.pose.beat} data-fresh={String(first.pose.fresh)} onPointerEnter={() => hold(true)} onPointerLeave={() => hold(false)}>
-      <IsoFigure width={WIDTH} height={HEIGHT} label={drawingLabel(inferenceMs)} describedBy={descriptionId} fit={PHONE_FIT}>
+      <IsoFigure width={WIDTH} height={HEIGHT} label="Beat feeder comparing inference time with the control budget" description={drawingLabel(inferenceMs)} describedBy={descriptionId} fit={PHONE_FIT}>
         {PARTS.map((part, index) => {
           if (part.kind !== 'slot') return <PartView key={index} part={part} />;
           switch (part.slot) {

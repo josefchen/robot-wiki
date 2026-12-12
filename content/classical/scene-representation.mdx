@@ -5,7 +5,7 @@ domain: classical
 slug: scene-representation
 order: 7
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-06"
 citations:
   - moravec-elfes-1985
   - curless-levoy-1996
@@ -177,7 +177,7 @@ Learned SLAM keeps the classical skeleton and swaps in learned parts:
 
 | System | What is learned or new | Note |
 | --- | --- | --- |
-| DROID-SLAM (2021) | Iterates pose and per-pixel depth through a dense bundle-adjustment layer | <Cite id="droid-slam-2021" /> |
+| DROID-SLAM (2021) | Iterates pose and per-pixel depth through a dense bundle-adjustment layer | Trained on single-camera video. Adding stereo or depth at test time improved tracking. <Cite id="droid-slam-2021" /> |
 | iMAP (2021) | A scene-specific network trained from scratch on a handheld RGB-D stream | Tracks at 10 Hz, maps at 2 Hz <Cite id="imap-2021" /> |
 | NICE-SLAM (2022) | Hierarchical feature grids with pretrained decoders | Multi-room apartment, no loop closure <Cite id="nice-slam-2022" /> |
 | SplaTAM (2023) | RGB-D mapping with 3D Gaussians | Silhouette mask marks mapped areas <Cite id="splatam-2023" /> |

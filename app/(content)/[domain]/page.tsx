@@ -1,3 +1,4 @@
+import { ScrollRegion } from '@/components/ui/table-scroll';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -76,11 +77,9 @@ function EvidenceTable({ rows }: { rows: readonly DomainEvidenceRow[] }) {
       </h2>
       {/* The heading names the scroll region alone: naming the section too
           would give the page two regions with the same name. */}
-      <div
-        role="region"
+      <ScrollRegion
         aria-labelledby="evidence-bar"
-        tabIndex={0}
-        className="mt-4 max-w-full overflow-x-auto"
+        className="mt-4 max-w-full"
       >
         <table className="booktabs min-w-[600px] text-left">
           <thead>
@@ -112,7 +111,7 @@ function EvidenceTable({ rows }: { rows: readonly DomainEvidenceRow[] }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollRegion>
     </section>
   );
 }

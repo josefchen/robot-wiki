@@ -75,9 +75,9 @@ describe('DATASETS data', () => {
   it('keeps RoboMIND release-specific terms unknown rather than promoting a badge', () => {
     const row = DATASETS.find(d => d.id === 'robomind');
     expect(row?.license).toBeNull();
-    expect(row?.episodesNote).toBe('107k successful, real + simulated (paper v3); card versions 1.1/1.2; 5k additional real-world failures');
+    expect(row?.episodesNote).toContain('5,000 real failures are separate');
     expect(row?.hours).toBe(305.5);
-    expect(row?.hoursNote).toBe('Paper v3: real + simulated; real-only and failure-set durations not separately reported');
+    expect(row?.hoursNote).toBe('Real and simulated runs combined');
   });
 
   it('honors the source-verified anchor values', () => {

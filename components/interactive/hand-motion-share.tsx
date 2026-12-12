@@ -172,7 +172,8 @@ export function HandMotionShare({ className }: { className?: string }) {
               width={WIDTH}
               height={HEIGHT}
               describedBy={drawingId}
-              label={`A mannequin arm draws a check mark on its easel while a robot arm with shorter links copies it on another, through a copy box set to send the person's ${
+              label="Human and robot arms copying a drawn check mark"
+              description={`A mannequin arm draws a check mark on its easel while a robot arm with shorter links copies it on another, through a copy box set to send the person's ${
                 copy === 'joints'
                   ? `joint angles. The robot's lit ink comes out smaller and skewed, straying up to ${stray} centimeters from the check mark placed at its start.`
                   : "hand motion. The robot finds its own joint angles, and its lit ink lies on the same check mark."

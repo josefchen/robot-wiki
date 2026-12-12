@@ -130,6 +130,8 @@ interface IsoFigureProps {
   width: number;
   height: number;
   label: string;
+  /** Visual detail and current readings announced after the short accessible name. */
+  description?: string;
   /**
    * Id of the element that describes the drawing in words: the figure's chart description, or, for a
    * drawing with no data behind it, the method paragraph that explains how to read the drawing.
@@ -144,7 +146,9 @@ interface IsoFigureProps {
   children: React.ReactNode;
 }
 
-export function IsoFigure({ width, height, label, describedBy, fit, className, children }: IsoFigureProps) {
+export function IsoFigure({ width, height, label, description, describedBy, fit, className, children }: IsoFigureProps) {
+  const detailId = React.useId();
+  const descriptionIds = [describedBy, description && detailId].filter(Boolean).join(" ") || undefined;
   return (
     <Stage className={className ? `iso-stage ${className}` : "iso-stage"}>
       <svg
@@ -152,13 +156,14 @@ export function IsoFigure({ width, height, label, describedBy, fit, className, c
         viewBox={`0 0 ${width} ${height}`}
         role="img"
         aria-label={label}
-        aria-describedby={describedBy}
+        aria-describedby={descriptionIds}
         focusable="false"
         data-phone-fit={fit ? "" : undefined}
         style={fit ? ({ "--iso-fit-aspect": fit.aspect, "--iso-fit-transform": fit.transform } as React.CSSProperties) : undefined}
       >
         {fit ? <g className="iso-fit">{children}</g> : children}
       </svg>
+      {description ? <span id={detailId} hidden>{description}</span> : null}
     </Stage>
   );
 }

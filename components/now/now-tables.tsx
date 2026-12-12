@@ -12,6 +12,7 @@ import {
   gapReported,
   gapSources,
   questionReported,
+  sourceHost,
   stated,
 } from '@/lib/now-page';
 import { cx } from '@/lib/utils';
@@ -73,19 +74,23 @@ function NowTable({ labelledBy, note, children }: { labelledBy: string; note: bo
 
 /** "What changed": newest first, what happened, what it means and does not mean, the source. */
 export function WhatChangedTable({ rows, labelledBy }: { rows: readonly Development[]; labelledBy: string }) {
-  const sources = (row: Development) => (
-    <>
-      <SourceLink url={row.sourceUrl} title={row.sourceTitle} />
-      {(row.alsoCited ?? []).map((cited) => (
-        <span key={cited.sourceUrl}>
-          , <SourceLink url={cited.sourceUrl} title={cited.sourceTitle} />
+  const sources = (row: Development) => {
+    const reports = [row, ...(row.alsoCited ?? [])];
+    const hosts = reports.map(report => sourceHost(report.sourceUrl));
+    return reports.map((report, index) => {
+      const sharedHost = hosts.indexOf(hosts[index]) !== hosts.lastIndexOf(hosts[index]);
+      const label = report.sourceLabel ?? (sharedHost ? report.sourceTitle : undefined);
+      return (
+        <span key={report.sourceUrl}>
+          {index > 0 ? ', ' : null}
+          <SourceLink url={report.sourceUrl} title={report.sourceTitle} label={label} />
         </span>
-      ))}
-    </>
-  );
+      );
+    });
+  };
   return (
     <NowTable labelledBy={labelledBy} note={rows.some(developmentReported)}>
-      <thead>
+      <thead className="max-sm:sr-only">
         <tr>
           <th scope="col" className={cx(HEAD, 'hidden w-[7.5rem] sm:table-cell')}>Date</th>
           <th scope="col" className={HEAD}>What happened</th>
@@ -95,18 +100,21 @@ export function WhatChangedTable({ rows, labelledBy }: { rows: readonly Developm
       </thead>
       <tbody>
         {rows.map((row) => (
-          <tr key={row.id} data-now-row={row.id} className={ROW}>
+          <tr key={row.id} data-now-row={row.id} className={cx(ROW, 'max-sm:grid max-sm:grid-cols-1 max-sm:gap-2 max-sm:py-4')}>
             <td className="hidden sm:table-cell">
               <DateText iso={row.date} />
             </td>
-            <td>
+            <td className="max-sm:p-0! max-sm:text-base max-sm:font-medium">
               <DateText iso={row.date} className="mb-1 block sm:hidden" />
               {row.what}
               <Reported when={developmentReported(row)} />
             </td>
-            <td className={DIM}>
+            <td className="text-[15px] leading-[1.5] text-text max-sm:p-0!">
               <span className="block">{row.means}.</span>
-              <span className="mt-1 block">Does not mean: {row.doesNotMean}.</span>
+              <span className="mt-1 block text-text-dim">{row.doesNotMean}.</span>
+              {row.reading ? (
+                <a className="ink-link mt-2 inline-block" href={row.reading.href}>{row.reading.label}</a>
+              ) : null}
               <span className="mt-1 block sm:hidden">{sources(row)}</span>
             </td>
             <td className="hidden text-[13px] sm:table-cell">{sources(row)}</td>

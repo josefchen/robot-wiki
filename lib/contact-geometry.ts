@@ -137,47 +137,39 @@ export interface MdpRow {
 export const MDP_ROWS: MdpRow[] = [
   {
     key: 'observation-sufficiency',
-    property: 'Observation sufficiency',
-    locomotion:
-      'Body sensing (joint positions and velocities, an inertial sensor) plus an optional terrain height scan is nearly sufficient; body state is directly measured.',
-    manipulation:
-      'Object pose, geometry, mass, friction, and deformability are not measured; they must be inferred from pixels.',
+    property: 'What can the robot sense?',
+    locomotion: 'Joint encoders measure leg motion. An inertial sensor measures body rotation and acceleration.',
+    manipulation: 'A camera can estimate the part’s pose. A force sensor or a test push can reveal resistance to motion.',
   },
   {
     key: 'contact-structure',
-    property: 'Contact structure',
-    locomotion:
-      'A small number of near-point foot-ground contacts, mostly against a rigid, high-friction substrate.',
-    manipulation:
-      'Many simultaneous, geometrically intricate contacts between non-convex parts at tight tolerance.',
+    property: 'Where does it touch?',
+    locomotion: 'A foot supports the body on a patch of ground.',
+    manipulation: 'Fingers touch the part, and the part can also rub against its fixture.',
   },
   {
     key: 'contact-error-sensitivity',
-    property: 'Sensitivity to contact-model error',
-    locomotion:
-      'Fast feedback (50 to 1,000 Hz) and a stable gait absorb modeling error.',
-    manipulation:
-      'Insertion and assembly failures are irreversible on a millimeter scale; the policy cannot settle back into a stable pattern.',
+    property: 'What if contact is misjudged?',
+    locomotion: 'A walker may recover from a slip on the next step.',
+    manipulation: 'A peg can catch on the rim. Inserting it may require backing out and realigning.',
   },
   {
     key: 'reward-density',
-    property: 'Reward density',
-    locomotion: 'Dense: track a commanded body velocity.',
-    manipulation: 'Sparse: did the connector seat?',
+    property: 'When is progress measurable?',
+    locomotion: 'A speed-tracking reward compares actual and requested speed at every step.',
+    manipulation: 'A detector that fires when a connector seats gives one success signal at the end.',
   },
   {
     key: 'environment-authoring',
-    property: 'Environment authoring cost',
-    locomotion:
-      'Terrain is generated height maps, essentially free.',
-    manipulation:
-      'Every task needs new assets with correct physics parameters; "SimReady asset" pipelines exist as a commercial category for this reason.',
+    property: 'What must the simulator represent?',
+    locomotion: 'A height map can describe uneven, firm ground.',
+    manipulation: 'An insertion model needs the part and socket shapes, their clearance and a contact model.',
   },
   {
     key: 'episode-reset',
-    property: 'Episode reset',
-    locomotion: 'Free in simulation, cheap on hardware.',
-    manipulation: 'Real resets need a human or a second robot.',
+    property: 'How does another trial start?',
+    locomotion: 'The simulator can restore a standing pose. A fallen physical robot may need help getting up.',
+    manipulation: 'The simulator can restore the parts. On hardware someone or something must put them back.',
   },
 ];
 

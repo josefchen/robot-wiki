@@ -21,6 +21,7 @@ describe('ChartDescription state form', () => {
     expect(details).toHaveAttribute('data-chart-form', 'state');
     expect(details?.querySelector('table')).toBeNull();
     expect(details?.querySelectorAll('dl')).toHaveLength(1);
+    expect(details?.querySelector('dl')).toHaveAttribute('aria-labelledby', details?.querySelector('summary')?.id);
     expect(details?.querySelectorAll('dt')).toHaveLength(3);
     expect(details?.querySelectorAll('dd')).toHaveLength(3);
     expect(container.querySelector('#state-desc')?.textContent).toMatch(/Kp 25.0/);

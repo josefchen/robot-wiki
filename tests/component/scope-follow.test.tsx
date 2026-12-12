@@ -16,13 +16,13 @@ describe('ScopeFollow', () => {
   it('reads out in words, from the same rule that moves the scope', () => {
     expect(readoutFor('follow', true)).toBe('Follows the tip · tip in view · Level 1');
     expect(readoutFor('placed', false)).toBe('Held still · tip out of view · Level 0');
-    expect(CAMERA_MODES.map((mode) => mode.label)).toEqual(['Surgeon places it', 'Follows the tip']);
+    expect(CAMERA_MODES.map((mode) => mode.label)).toEqual(['Hold camera still', 'Follows the tip']);
     expect(inView(STILL_POSE.aim, STILL_POSE.tip)).toBe(true);
   });
 
   it('draws the still pose: following on, the lit pool round the tip, no words in the drawing', () => {
     render(<ScopeFollow />);
-    expect(screen.getByText('At level 1 the robot takes over only the camera')).toBeInTheDocument();
+    expect(screen.getByText('Can the camera follow a tool outside its picture?')).toBeInTheDocument();
     const drawing = screen.getByTestId('scope-drawing');
     expect(drawing).toHaveAttribute('data-mode', 'follow');
     expect(drawing).toHaveAttribute('data-seen', 'yes');
@@ -37,15 +37,37 @@ describe('ScopeFollow', () => {
     expect(svg.querySelectorAll('[data-lit]')).toHaveLength(0);
     expect(svg.querySelectorAll('[data-tone="lit"]')).toHaveLength(1);
     expect(svg.querySelector('[data-part="pool"] [data-tone="lit"]')).not.toBeNull();
-    expect(svg.getAttribute('aria-label')).toMatch(/keeps the scope aimed at the right instrument tip/);
+    expect(svg).toHaveAccessibleDescription(/camera follows the visible tip/);
   });
 
   it('describes the drawing with the method paragraph that explains the trainer', () => {
     render(<ScopeFollow />);
     const svg = screen.getByTestId('scope-drawing').querySelector('svg')!;
-    expect(document.getElementById(svg.getAttribute('aria-describedby') ?? '')).toHaveTextContent(
-      /^The drawing is a box trainer: two instruments and a robot-held laparoscope enter through fixed ports/,
+    expect(document.getElementById(svg.getAttribute('aria-describedby')?.split(' ')[0] ?? '')).toHaveTextContent(
+      /^The lit patch is the camera image/,
     );
+  });
+
+  it('holds the view when a follow request arrives with the tool outside the image', () => {
+    reduceMotion();
+    render(<ScopeFollow />);
+    const drawing = screen.getByTestId('scope-drawing');
+    const put = screen.getByTestId('scope-place-tip');
+    const aim = drawing.getAttribute('data-aim');
+    fireEvent.click(screen.getByTestId('scope-mode-placed'));
+    fireEvent.click(put);
+    expect(drawing).toHaveAttribute('data-seen', 'no');
+    fireEvent.click(screen.getByTestId('scope-mode-follow'));
+    expect(drawing).toHaveAttribute('data-aim', aim);
+    expect(drawing).toHaveAttribute('data-seen', 'no');
+    expect(screen.getByTestId('scope-stage-frame').querySelector('[data-readout]')).toHaveTextContent('camera waiting');
+    const marker = drawing.querySelector('[data-tip-marker]')!;
+    const farPoint = [marker.getAttribute('cx'), marker.getAttribute('cy')];
+    expect(put).toHaveTextContent('Return tip to start');
+    fireEvent.click(put);
+    expect([marker.getAttribute('cx'), marker.getAttribute('cy')]).not.toEqual(farPoint);
+    expect(drawing).toHaveAttribute('data-seen', 'yes');
+    expect(drawing).toHaveAttribute('data-mode', 'follow');
   });
 
   it('holds the scope still when the surgeon places it, and the drill takes the tip out of view and back', async () => {

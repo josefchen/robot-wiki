@@ -27,18 +27,24 @@ function segmentButtons(): HTMLButtonElement[] {
 }
 
 function chosenKeys(container: HTMLElement): string[] {
-  return [...container.querySelectorAll('circle[data-chosen]')].map((c) => c.getAttribute('data-round')!).sort();
+  return [...container.querySelectorAll('polygon[data-chosen]')].map((mark) => mark.getAttribute('data-round')!).sort();
 }
 
 describe('RoundsFigure', () => {
-  it('draws one dot per drawn round, hollow for the rounds not closed', () => {
+  it('draws one mark per round and keeps status legible on both shapes', () => {
     const { container } = render(<RoundsFigure />);
-    const dots = container.querySelectorAll('circle[data-round]');
-    expect(dots).toHaveLength(DRAWN.length);
-    expect(container.querySelectorAll('circle[data-hollow]')).toHaveLength(DRAWN.filter((r) => r.hollow).length);
+    const marks = container.querySelectorAll('[data-round]');
+    const selected = leadingSegment().segment;
+    expect(marks).toHaveLength(DRAWN.length);
+    for (const round of DRAWN) {
+      const mark = container.querySelector(`[data-round="${round.key}"]`)!;
+      expect(mark.localName).toBe(round.segment === selected ? 'polygon' : 'circle');
+      expect(mark.hasAttribute('stroke')).toBe(round.hollow);
+      expect(mark.hasAttribute('data-hollow')).toBe(round.hollow);
+    }
   });
 
-  it('opens on the segment that drew the most, with its dots in the accent', () => {
+  it('opens on the segment that drew the most, with its rounds drawn as diamonds', () => {
     const { container } = render(<RoundsFigure />);
     const lead = leadingSegment();
     const pressed = segmentButtons().filter((b) => b.getAttribute('aria-pressed') === 'true');
@@ -54,6 +60,7 @@ describe('RoundsFigure', () => {
       await user.click(segmentButtons().find((b) => b.dataset.segment === segment)!);
       expect(chosenKeys(container)).toEqual(DRAWN.filter((r) => r.segment === segment).map((r) => r.key).sort());
       const total = TOTALS.find((t) => t.segment === segment)!;
+      expect(screen.getByText(`Diamonds show ${total.label.toLowerCase()}. Choose a segment.`)).toBeTruthy();
       expect(screen.getByTestId('rounds-figure-readout').textContent).toBe(readoutText(total));
       expect(segmentButtons().filter((b) => b.getAttribute('aria-pressed') === 'true')).toHaveLength(1);
     }

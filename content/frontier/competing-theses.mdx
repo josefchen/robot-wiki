@@ -5,7 +5,7 @@ domain: frontier
 slug: competing-theses
 order: 4
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-05"
 citations:
   - brooks-better-lesson-2019
   - sutton-bitter-lesson-2019
@@ -15,6 +15,7 @@ citations:
   - karcini-position-2026
   - bessemer-robotics-2026
   - egoscale-2026
+  - pi05-2025
   - pi07-2026
   - pi07-blog-2026
   - pistar06-2025
@@ -35,7 +36,6 @@ citations:
   - dreamzero-2026
   - hil-serl-2024
   - 1x-neo-2026
-  - levine-sporks-2025
   - generalist-gen1-2026
   - amazon-million-robots-2025
   - adcock-figure-livestream-2026
@@ -94,7 +94,7 @@ The scaling thesis: grow data and model size, and general intelligence follows, 
 | EgoScale | Validation loss falls on a <Term id="scaling-law">log-linear line</Term> (R² = 0.9983) with human-video hours; the full recipe lifts success 54% on a 22-degree-of-freedom hand <Cite id="egoscale-2026" /> |
 | GR00T 2 | With robot data fixed, its full human-video set lifts real success from 18% to 41%, with no leveling off <Cite id="gr00t-2-2026" /> |
 | Figure Index pretraining | Zero-shot success in 30 unseen homes from 9% to 56% <Cite id="helix-2-5-2026" /> |
-| Lin et al. (2024) | Single-task success follows "a roughly power-law relationship with the number of environments and objects" <Cite id="lin-data-scaling-laws-2024" /> |
+| Lin et al. (2024) | Across the tested imitation tasks, adding new settings or objects helped more than collecting extra repetitions in the same setting <Cite id="lin-data-scaling-laws-2024" /> |
 
 ## Brooks and Goldberg cite engineered priors and a 100,000-year data gap
 
@@ -124,7 +124,7 @@ The world-model thesis: learn [how the world changes](/world-models/taxonomy/), 
 | --- | --- |
 | GR00T 2 | NVIDIA's world action model, released November 2026 <Cite id="gr00t-2-2026" /> |
 | DreamZero | Over 2x better generalization to new tasks and environments than leading VLAs <Cite id="dreamzero-2026" /> |
-| V-JEPA 2 | Zero-shot pick-and-place in unseen labs after under 62 hours of unlabeled robot video <Cite id="vjepa2-2025" /> |
+| V-JEPA 2 | Pick-and-place in two new labs after learning from under 62 hours of video paired with arm pose and gripper state <Cite id="vjepa2-2025" /> |
 | Hierarchical world model | Real pick-and-place from a goal image 70% of the time, against 0% single-level <Cite id="hwm-2026" /> |
 | RoboJEPA | Prediction error follows a power law in compute, across 12 embodiments <Cite id="robojepa-2026" /> |
 
@@ -138,7 +138,7 @@ The RL thesis: pretrain on demonstrations, then close the reliability gap with r
 | Method | Result |
 | --- | --- |
 | HIL-SERL | Near-perfect success after 1 to 2.5 hours of training <Cite id="hil-serl-2024" /> |
-| π*0.6 with Recap | Throughput more than doubled; 90%+ on every task but diverse laundry <Cite id="pistar06-2025" /> |
+| π*0.6 with Recap | More than twice as many double espressos and button-up folds per hour after training on robot attempts <Cite id="pistar06-2025" /> |
 | RL-100 | 100% across 1,000 evaluation episodes on eight tasks <Cite id="rl-100-2025" /> |
 | ENPIRE | Coding agents run the improvement loop; 99% on dexterous tasks <Cite id="enpire-2026" /> |
 | 96 robots pooling executions | Phone packaging from 79.2% to 98.3% <Cite id="collective-experience-learning-2026" /> |
@@ -160,8 +160,6 @@ Neither Agility's 65,000+ Digit hours <Cite id="agility-nasdaq-listing-2026" /> 
 
 Opponents say teleoperation cannot scale: "you'll never get the scale or diversity you need from teleop alone," Zeromatter's Ian Glow tells Bessemer <Cite id="bessemer-robotics-2026" />. Jim Fan expects <Term id="egocentric-video">egocentric human video</Term>, which already has a scaling law, to replace it <Cite id="fan-robotics-end-game-2026" /> <Cite id="egoscale-2026" />.
 
-Also: Sergey Levine on surrogate data as "a lousy spoon with holes" <Cite id="levine-sporks-2025" />.
-
 Generalist reports base models "trained without any robot data" that reach 99% average success with "only 1 hour of robot data" per task <Cite id="generalist-gen1-2026" />. The bridge thesis fails if autonomous policies pass 99% success trained without any teleoperation data.
 
 <span id="humanoid-versus-task-specific" />
@@ -180,13 +178,17 @@ Brooks argues articulated fingers lack the robustness, force and lifetime for in
 
 The general-model thesis: a general AI model, given a harness, controls a robot without robot training data. OpenAI disbanded its stand-alone robotics team for that reason, Fortune reports <Cite id="fortune-openai-robotics-2026" />.
 
-| Who measured | Setting | Result | Caveat |
-| --- | --- | --- | --- |
-| NVIDIA | Simulation, RoboLab-120 | GPT-6 Astra 74.8%, against 51.0% for Lakeside, the best policy compared <Cite id="nvidia-astranomy-2026" /> | Pick-and-place only; 13.37 s per call; USD 36.40 per successful episode |
-| Artificial Analysis | Real 6-axis arm, eight tabletop tasks | Astra first, 69.4 of 100 <Cite id="aa-robotics-2026" /> | About 30 minutes a task, against 20 s for a person |
-| RoboColosseum authors | Real, 124 sites, 5,699 blinded pairwise trials | Frontier agents "rival specialized VLA policies" <Cite id="robocolosseum-2026" /> | "All systems struggle to complete open-world tasks reliably" |
-| SenseNova joint team | Real, eight robot configurations | Astra: rigid pick-and-place 17 of 18, plug insertion 0 of 11 <Cite id="sensenova-astra-2026" /> | Few trials; hardware faults ended runs |
-| ZAP authors | Real tasks; bimanual RoboLab-120 | A small open VLM, its motion taught only in simulation, matches Astra: 96.7% real, 74.0% against 72.2% <Cite id="zap-2026" /> | Authors' own harness; 3x faster and 17x cheaper than Astra |
+<ColumnComparison label="Compare the evidence by" initial="Test and result">
+
+| Who measured | Test and result | Limit |
+| --- | --- | --- |
+| NVIDIA | In the RoboLab-120 simulation, GPT-6 Astra’s agentic policy succeeded 74.8% of the time. Lakeside reached 51.0% <Cite id="nvidia-astranomy-2026" />. | Pick-and-place only. Astra averaged 13.37 seconds per call. Its estimated token cost was USD 36.40 per successful episode. |
+| Artificial Analysis | On eight tabletop tasks with a physical six-axis arm, Astra ranked first with a score of 69.4 out of 100 <Cite id="aa-robotics-2026" />. | Astra averaged about 30 minutes per task. A person averaged 20 seconds. |
+| RoboColosseum authors | In 5,699 blinded comparisons across 124 physical sites, the judges rated frontier agents about as highly as specialist robot policies <Cite id="robocolosseum-2026" />. | Robots in both groups struggled to finish open-world tasks reliably. |
+| SenseNova joint team | On physical hardware, Astra completed 17 of 18 rigid pick-and-place trials and none of 11 plug insertions <Cite id="sensenova-astra-2026" />. | The team supplied different instructions and tools on each platform. [Who wrote the grasp script?](/frontier/zero-shot-and-one-shot/#who-wrote-the-grasp-script) |
+| ZAP authors | On ten tasks with a physical two-arm robot, ZAP and Astra each finished 29 of 30 trials using the same tools <Cite id="zap-2026" />. | Estimated mean cost per task was USD 0.29 for ZAP and USD 4.87 for Astra. |
+
+</ColumnComparison>
 
 A model's score is a model-plus-harness score: JustRUA's harness alone lifts GPT-6 Astra on RoboDojo from 29.7 to 50.3 <Cite id="justrua-2026" />. The thesis fails if small models with no real robot data match it on a broad task set, or if contact-rich real tasks stay near zero.
 

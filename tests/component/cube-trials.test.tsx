@@ -5,7 +5,8 @@ import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { CitationRecordsProvider } from '@/components/article/citation-records';
-import { CubeTrials, SENSING, SUBGOALS, TRIALS } from '@/components/interactive/cube-trials';
+import { CubeTrials } from '@/components/interactive/cube-trials';
+import { CUBE_RUNS, CUBE_TARGETS, runsReaching } from '@/lib/cube-trials';
 import { formatViolation, inspectFigureDocument } from '@/lib/figure-system-check';
 import { mainViewSymbolHits } from '@/lib/figure-main-view';
 import { widgetCitationRecords } from '@/lib/widget-citations';
@@ -17,45 +18,42 @@ const Wrapper = ({ children }: { children: ReactNode }) => (
 const renderFigure = () => render(<CubeTrials />, { wrapper: Wrapper });
 
 describe('CubeTrials', () => {
-  it('leads with the kicker, the takeaway headline and a one-sentence caption', () => {
+  it('tells the reader what both setups measured with cameras', () => {
     const { container } = renderFigure();
-    expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Sim-trained dexterity');
-    expect(container.querySelector('[data-figure-title]')).toHaveTextContent("Simulation training led to at most two real solves");
-    expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      "Trained in simulation, the hand solved the real cube in 2 of 10 trials with internal sensors, none with cameras.",
-    );
+    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('How far did the hand get');
+    expect(container.querySelector('[data-figure-caption]')).toHaveTextContent('Cameras tracked the cube in both setups');
   });
 
-  it("keeps the paper's counts", () => {
-    expect([TRIALS, SUBGOALS]).toEqual([10, 43]);
-    expect(SENSING.map((s) => [s.id, s.solved])).toEqual([
-      ['sensor', 2],
-      ['vision', 0],
-    ]);
+  it('recounts both thresholds from the two sorted trial lists in table 21', () => {
+    const counts = CUBE_RUNS.map(run => {
+      expect(run.steps).toHaveLength(10);
+      return CUBE_TARGETS.map(target => runsReaching(run.steps, target.steps));
+    });
+    expect(counts).toEqual([[6, 2], [2, 0]]);
   });
 
-  it('opens on the sensor cube and empties the tally with the one preset row', () => {
+  it('keeps both setups visible when the reader changes the threshold', () => {
     const { container } = renderFigure();
-    expect(screen.getByTestId('cube-stage')).toHaveAttribute('data-solved', '2');
-    expect(container.querySelectorAll('[data-trial]')).toHaveLength(10);
-    expect(container.querySelectorAll('[data-trial][data-solved]')).toHaveLength(2);
-    expect(container.querySelector('[data-figure-annotation]')).toHaveTextContent("After simulation: 2 of 10 real trials solved");
-    const vision = screen.getByTestId('cube-sensing-vision');
-    fireEvent.click(vision);
-    expect(vision).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByTestId('cube-stage')).toHaveAttribute('data-solved', '0');
-    expect(container.querySelectorAll('[data-trial][data-solved]')).toHaveLength(0);
-    expect(container.querySelector('[data-figure-annotation]')).toHaveTextContent("After simulation: 0 of 10 real trials solved");
+    const rows = [...container.querySelectorAll('[data-cube-setup]')];
+    const filled = () => rows.map(row => row.querySelectorAll('[data-reached="true"]').length);
+    expect(rows.map(row => row.querySelectorAll('[data-trial]').length)).toEqual([10, 10]);
+    expect(filled()).toEqual([2, 0]);
+    fireEvent.click(screen.getByRole('button', { name: 'Half sequence' }));
+    expect(screen.getByRole('status')).toHaveTextContent('at least 22 steps');
+    expect(filled()).toEqual([6, 2]);
+    fireEvent.click(screen.getByRole('button', { name: 'Full sequence' }));
+    expect(filled()).toEqual([2, 0]);
   });
 
-  it('describes the stage and links the paper', () => {
-    renderFigure();
-    const stage = screen.getByRole('img', { name: /Ten squares, one per trial/ });
-    expect(document.getElementById(stage.getAttribute('aria-describedby') ?? '')).toHaveTextContent(
-      'completed the fixed 43-subgoal scramble in 2 of 10 trials',
-    );
-    const links = [...screen.getByTestId('cube-source').querySelectorAll('a')].map((a) => a.getAttribute('href'));
-    expect(links).toEqual(records.map((r) => r.url));
+  it('describes the active threshold and serves the full results with the paper', () => {
+    const { container } = renderFigure();
+    const stage = screen.getByRole('img', { name: /Ten physical trials per row/ });
+    expect(document.getElementById(stage.getAttribute('aria-describedby') ?? '')).toHaveTextContent('at least 43 steps');
+    const data = [...container.querySelectorAll('[data-chart-form="table"] tbody tr')].map(row =>
+      [...row.querySelectorAll('td')].map(cell => cell.textContent));
+    expect(data).toEqual([['6 of 10', '2 of 10'], ['2 of 10', '0 of 10']]);
+    const links = [...screen.getByTestId('cube-source').querySelectorAll('a')].map(a => a.getAttribute('href'));
+    expect(links).toEqual(records.map(record => record.url));
   });
 });
 

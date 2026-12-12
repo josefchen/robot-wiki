@@ -68,14 +68,11 @@ export function Stat({ label, value, note, accent, className }: StatProps) {
       >
         {value}
       </div>
-      <div className="mt-1 font-sans text-xs text-text-dim [overflow-wrap:anywhere]">
+      <div className="mt-1 font-sans text-sm font-medium text-text [overflow-wrap:anywhere]">
         {labelText(label)}
       </div>
-      {/* The note is the dim token at full strength, not a fainter step off
-          it. An 80% wash of dim measured 4.0:1 at 11px, and the third tier
-          of hierarchy here is already carried by the size drop. */}
       {note ? (
-        <div className="mt-0.5 font-sans text-[11px] text-text-dim">
+        <div className="mt-0.5 font-sans text-[13px] leading-normal text-text-dim [overflow-wrap:anywhere]">
           {note}
         </div>
       ) : null}

@@ -5,8 +5,11 @@ domain: rl-sim2real
 slug: legged-locomotion
 order: 5
 status: published
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-05"
 citations:
+  - fauna-lab-sprout-2026
+  - visir-parkour-2026
+  - asimov-locomotion-2026
   - hwangbo-2019
   - lee-2020
   - miki-2022
@@ -24,6 +27,7 @@ citations:
   - anymal-parkour-2023
   - agarwal-vision-2022
   - walk-these-ways-2022
+  - wieber-legged-robots-2016
   - alexander-1984
   - margolis-rapid-2022
   - siekmann-2020
@@ -48,7 +52,6 @@ citations:
   - rubiks-quadruped-2026
   - bd-atlas-on-a-roll-2026
   - agility-digit-5-2026
-  - agility-nasdaq-2026
   - fcts-parkour-2026
   - polymorph-2026
   - space-quadruped-rl-2026
@@ -81,19 +84,21 @@ import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
 ## Each quadruped result removed hand engineering
 
-In 2019 Hwangbo and colleagues replaced idealized actuators in simulation with a neural network model fit to match the behavior of ANYmal's real motors. Policies trained with idealized or analytical motor models couldn't take one step on ANYmal without falling <Cite id="hwangbo-2019" />.
+A walking controller tells a joint where to go. How much torque will the motor actually deliver? Hwangbo and colleagues measured ANYmal’s joints and trained a network to answer that question. It used the position error and speed at three times, ten milliseconds apart <Cite id="hwangbo-2019" />.
 
 <ActuatorGap className="my-6" />
+
+The bench shows crank **angles**. On ANYmal, the researchers tested predicted **torque** against the torque recorded while their locomotion policies ran. The instant model’s error was **5.74 newton-meters**. The network’s was **0.966 newton-meters**. Policies trained with the instant model or a hand-tuned model fell on their first step. The network-trained policy walked <Cite id="hwangbo-2019" />. [Actuator measurements and hardware trials](https://arxiv.org/pdf/1901.08652#page=9)
 
 In 2020 Lee and colleagues showed that quadruped locomotion policies could be deployed blind: a student trained only in simulation on rigid terrain, given as input two seconds of <Term id="proprioception">proprioceptive</Term> history, allowed ANYmal to traverse mud, snow, rubble and vegetation <Cite id="lee-2020" />. RMA was deployed on Unitree's A1 quadruped with no fine-tuning <Cite id="rma-2021" />; the [sim-to-real module](/rl-sim2real/sim2real-transfer) covers such training.
 
 Miki and colleagues augmented Lee and colleagues' method with access to a terrain map, using a learned gating mechanism to fall back on proprioception when the terrain map is misleading. This allowed ANYmal to complete the 2.2 km, 120 m elevation gain hike up Etzel in 78 minutes (76 estimated by the planner) without falling <Cite id="miki-2022" />.
 
-Also: terrain under the hind feet from one front camera <Cite id="agarwal-vision-2022" />.
+Agarwal and colleagues used the history from a single forward-facing camera to infer terrain the hind feet were about to reach <Cite id="agarwal-vision-2022" />.
 
 Training became fast. Rudin and colleagues trained flat-ground locomotion in less than four minutes on one GPU, and locomotion on uneven terrain for 4,096 simulated ANYmals in less than twenty minutes <span className="max-sm:[&_[role=tooltip]]:-left-4"><Cite id="rudin-2021" /></span>. They also introduced a learning <Term id="curriculum-learning">curriculum</Term> inspired by games: simulated robots that walk over a terrain tile are moved to a more difficult tile, and robots that fail are moved to an easier tile. The environment has been open-sourced as `legged_gym` <Cite id="legged-gym-repo-2021" />.
 
-Also: 20 minutes on one consumer GPU, then a lunar-analog site <Cite id="space-quadruped-rl-2026" />.
+Naik and colleagues later trained a policy in about 20 minutes on a consumer GPU and took the robot to a lunar-analog test site <Cite id="space-quadruped-rl-2026" />.
 
 <TerrainCurriculum className="my-6" />
 
@@ -108,9 +113,19 @@ Agile skills and new bodies followed.
 | FCTS (2026) | Builds terrain where the policy last failed | 85.8% on a medium course, against 28.4% for the best baseline <Cite id="fcts-parkour-2026" /> |
 | PolyMorph (2026) | One policy for two, three and four legs | Real quadrupeds, no per-robot retraining <Cite id="polymorph-2026" /> |
 
+### Can the robot see where to put its feet?
+
+On a single line of stepping stones, a small depth error can put a foot in a gap. Wang and colleagues compared two ways to train and run the same kind of walking policy on an A2 quadruped. One trained on deliberately corrupted depth images and used filtered camera depth on the robot. ViSiR-Parkour trained on clean simulated depth and used a learned stereo estimator on the robot <Cite id="visir-parkour-2026" />.
+
+Each method had five physical attempts on each of twelve courses. Both cleared the stairs five times. On the single line of stones the baseline cleared **0 of 5** and ViSiR cleared **4 of 5**. Across all courses the counts were **33 of 60** and **53 of 60**. Training images and the deployed depth estimator changed together, so the gain measures their combined effect. [Hardware results by course, table VII](https://arxiv.org/html/2611.39105v2#S7.T7)
+
+The team also filmed outdoor obstacles. Those clips show where the robot went. The twelve-course comparison supplies the repeated attempts. [Outdoor cases and project videos](https://visir-parkour.github.io/)
+
 ## A gait is a timing pattern
 
 A gait is a pattern of footfall timing: when each leg lands relative to the others, and its duty factor, the fraction of a stride it spends down. Animals of different sizes move alike when their Froude numbers (speed squared divided by gravity times hip height) are the same <Cite id="alexander-1984" />. Walk These Ways commands a gait as three foot-pair offsets plus a frequency: (0.5, 0, 0) trots, (0, 0.5, 0) bounds, (0, 0, 0) pronks <Cite id="walk-these-ways-2022" />.
+
+Look down at the feet touching a level floor. The smallest convex outline around their contact points is the <Term id="support-polygon">support polygon</Term>. A robot standing still needs its center of mass over this area. Raising one foot changes the outline. A robot already moving may need to take another step to catch itself <Cite id="wieber-legged-robots-2016" />.
 
 <ExplainerFigure id="upright" />
 
@@ -138,11 +153,25 @@ Walk Like This (Disney Research Zurich and ETH Zurich, October 2026) takes style
 
 Reward design mattered little for a simulated MIT Humanoid running. Different reward formulations led to similar performance with <Term id="ppo">PPO</Term> <Cite id="ppo-2017" /> fixed, over ten runs per design, and potential-based reward shaping was less sensitive to its weights <span className="max-sm:[&_[role=tooltip]]:-translate-x-[64px]"><Cite id="mit-humanoid-rewards-2023" /></span>.
 
+### Can one walking policy control three builds?
+
+Menlo Research ran one walking policy on three independently assembled Asimov 1 humanoids. None needed its own policy tuning. The team also recorded forward walking on tile, wood decking, carpet and a rubber mat <Cite id="asimov-locomotion-2026" />. [Physical floor tests](https://arxiv.org/html/2612.03747v1#S4.SS4)
+
+Two motors work together to tilt each foot forward or sideways. What happens if you copy the simulated ankle settings straight onto those motors? With the same policy and speed commands, the physical ankle rolled through a different angle each stride than the simulated ankle. Accounting for the linkage cut that difference from 0.0995 to 0.0200 radians walking forward and from 0.0773 to 0.0139 walking backward. The authors measured five walking clips per setting and direction. [Ankle measurements in figure 4](https://arxiv.org/html/2612.03747v1#S4.SS1)
+
+A separate experiment asked how much variation to use in training. At the measured 13-millisecond motor delay, policies trained with ranges informed by the hardware tracked speed with an error of 0.170 m/s, against 0.187 m/s with broader ranges. Both numbers come from a MuJoCo simulation averaged across three training runs. [Simulated speed errors in table III](https://arxiv.org/html/2612.03747v1#S4.T3)
+
+### What should a walking robot do when someone guides its arm?
+
+Sprout’s standard walking policy learns to keep its commanded speed when a push disturbs its balance. Fauna’s second training task moves the waist, arms and grippers without telling the policy which joints are being moved. It rewards smooth changes in the way the joints actually move. A robot following that rule can give way as someone guides its arm <Cite id="fauna-lab-sprout-2026" />.
+
+To compare the two policies, apply the same disturbance in simulation and trace how far the arm moves while the feet keep stepping. The released configurations and checkpoints let a reader try that comparison. Measuring the force a person feels requires a physical contact measurement. [Compliant-walk setup](https://github.com/Fauna-Robotics/fauna-lab/blob/2b22b3c7a5f67bb9c74bec8d7ddc3f6b5e8bd551/src/fauna_lab/envs/configs/walk/compliant.py) · [Both walking checkpoints](https://github.com/Fauna-Robotics/fauna-lab/tree/2b22b3c7a5f67bb9c74bec8d7ddc3f6b5e8bd551/assets/checkpoints)
+
 ## Industry ships learned controllers
 
 Spot now runs a learned policy in addition to its model-based controller (which once evaluated dozens of <Term id="mpc">model-predictive control</Term> plans in under a millisecond). Boston Dynamics says Spot falls less with the learned controller, even on extremely slick surfaces, and that they evaluate policies by running them on an internal fleet for over 2,000 hours per week <Cite id="bd-spot-rl-2024" />.
 
-Also: model-based control with MuJoCo inside the optimizer <Cite id="mujoco-ilqr-2026" />.
+A model-based alternative runs MuJoCo inside the optimizer to predict the next part of the gait <Cite id="mujoco-ilqr-2026" />.
 
 Atlas learns its skills, mostly in simulation.
 
@@ -157,7 +186,7 @@ Atlas learns its skills, mostly in simulation.
 
 The controller for Agility's Digit contains under one million parameters and trains in three or four days despite simulating decades of experience; the resulting policies transfer zero-shot to the real robot <Cite id="agility-wbc-2025" />. Agility's Digit 5 (15 September 2026) benefits from more than 65,000 hours of real-world experience and lifts up to 50 lb (22.7 kg) <Cite id="agility-digit-5-2026" />.
 
-Also: Agility on Nasdaq <Cite id="agility-nasdaq-2026" />, Figure's S0 climbing stairs from camera input <Cite id="figure-s0-2026" />.
+Figure demonstrated its S0 controller climbing stairs from camera input <Cite id="figure-s0-2026" />.
 
 <span id="what-the-lineage-does-not-solve" />
 ## Contact remains the hard part

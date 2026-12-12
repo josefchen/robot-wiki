@@ -56,7 +56,7 @@ describe('TELEOP_RIGS data', () => {
 
   it('populates all four comparison dimensions for every row', () => {
     for (const rig of TELEOP_RIGS) {
-      expect(rig.dataQualityNote.length).toBeGreaterThan(0);
+      expect(rig.recording.length).toBeGreaterThan(0);
       expect(rig.throughputNote.length).toBeGreaterThan(0);
       expect(rig.embodimentGapNote.length).toBeGreaterThan(0);
       for (const field of RIG_FIELDS) {
@@ -102,8 +102,8 @@ describe('teleop-rig helpers', () => {
     const ids = RIG_FIELDS.map((field) => field.id).sort();
     expect(ids).toEqual([
       'cost',
-      'dataQuality',
       'embodimentGap',
+      'recording',
       'throughput',
     ]);
     for (const field of RIG_FIELDS) {
@@ -117,8 +117,8 @@ describe('teleop-rig helpers', () => {
     const vr = TELEOP_RIGS.find((r) => r.id === 'vr-teleop');
     expect(gello && rigSortValue(gello, 'cost')).toBe(272.18);
     expect(vr && rigSortValue(vr, 'cost')).toBeNull();
-    for (const field of ['dataQuality', 'throughput', 'embodimentGap'] as Array<
-      Exclude<TeleopRigField, 'cost'>
+    for (const field of ['throughput', 'embodimentGap'] as Array<
+      Exclude<TeleopRigField, 'cost' | 'recording'>
     >) {
       for (const rig of TELEOP_RIGS) {
         const value = rigSortValue(rig, field);

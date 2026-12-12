@@ -502,7 +502,7 @@ export function Ros2PolicyLayout({ className }: { className?: string }) {
             id={descriptionId}
             form="state"
             summary="Graph data"
-            description="Six ROS 2 nodes run top to bottom from camera and joint drivers to the controller bridge; sensor topics use best effort, proposed actions travel reliably with the last 10 messages kept, a tf2 lookup waits up to 50 ms, and only the command gate publishes commands."
+            description="In this example, 6 ROS 2 nodes connect the sensors to the motors. Sensor messages use best-effort delivery. The policy sends proposed actions reliably and keeps the last 10 messages. The command gate checks each action before it reaches the controller."
             states={ALL_EDGES.map((edge) => ({
               label: edge.id.replace(/-/g, ' '),
               value: edge.note ? `${edge.kind}; ${edge.note}` : edge.kind,

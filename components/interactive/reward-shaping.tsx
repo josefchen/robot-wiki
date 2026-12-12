@@ -137,21 +137,18 @@ function attractorTakeaway(
   weights: Weights,
   total: string,
 ): string {
-  const n = TERMS.length;
+  const score = `The ${TERMS.length} reward terms give an illustrative total of ${total} per step.`;
+  if (behaviorId === 'chatter') {
+    return `${score} At an action-rate weight of ${formatWeight(weights.actionRate)}, the model draws jittering legs.`;
+  }
+  const threshold = Math.max(ATTRACTOR_WEIGHT_MIN, ATTRACTOR_DOMINANCE_RATIO * weights.velTrack);
   if (behaviorId === 'frozen') {
-    return `The ${n} weighted reward terms give an illustrative total of ${total} per step, and the preview is the freeze attractor: torque ${formatWeight(weights.torque)} now outweighs velocity tracking, so the chosen rule draws a stationary pose, not a trained optimum.`;
+    return `${score} The torque weight (${formatWeight(weights.torque)}) reaches the current threshold of ${formatWeight(threshold)}, so the model draws a stationary robot.`;
   }
   if (behaviorId === 'prancing') {
-    return `The ${n} weighted reward terms give an illustrative total of ${total} per step, and the preview is the prance attractor: foot air time ${formatWeight(weights.airTime)} now outweighs velocity tracking, so the chosen rule draws bouncing in place, not a trained policy.`;
+    return `${score} The foot air-time weight (${formatWeight(weights.airTime)}) reaches the current threshold of ${formatWeight(threshold)}, so the model draws a robot bouncing in place.`;
   }
-  if (behaviorId === 'chatter') {
-    return `The ${n} weighted reward terms give an illustrative total of ${total} per step, and the preview is the chatter attractor: action-rate is only ${formatWeight(weights.actionRate)}, so the chosen rule draws vibration, not a measured control frequency.`;
-  }
-  // The balanced regime's real exit condition is relative: a term leaves
-  // balanced only when it BOTH clears ATTRACTOR_WEIGHT_MIN and reaches
-  // ATTRACTOR_DOMINANCE_RATIO x velTrack. High velTrack keeps heavy
-  // penalties balanced, so an absolute "below 2.5" claim would be false.
-  return `The ${n} weighted reward terms give an illustrative total of ${total} per step, and the preview is a balanced trot: neither torque ${formatWeight(weights.torque)} nor air time ${formatWeight(weights.airTime)} clears the ${ATTRACTOR_WEIGHT_MIN} attractor bar and ${ATTRACTOR_DOMINANCE_RATIO}x the ${formatWeight(weights.velTrack)} velocity-tracking weight together, so the chosen rule draws a trot instead of freezing, prancing, or chattering.`;
+  return `${score} The model draws a balanced trot. Torque (${formatWeight(weights.torque)}) and air time (${formatWeight(weights.airTime)}) are both below ${formatWeight(threshold)}, the threshold at this velocity-tracking weight.`;
 }
 
 /**
@@ -521,7 +518,7 @@ export function RewardShaping({ className }: { className?: string }) {
               role="img"
               focusable="false"
               data-testid="quad-preview"
-              aria-label={`Rollout preview: ${behavior.status}. ${behavior.description}`}
+              aria-label={`Quadruped rollout preview: ${behavior.status}`}
               aria-describedby={descriptionId}
             >
               {RUNS.map((run, index) =>
@@ -539,12 +536,13 @@ export function RewardShaping({ className }: { className?: string }) {
           </div>
         </AnatomyStage>
       }
-      caption="A robot learning by trial and error does whatever earns points, so the scoring rules decide its walk."
+      caption="All twelve weights contribute to the example score. Four of them determine which walk the drawing shows."
       method={
         <>
           <p>
-            A local teaching model, not a trained robot: the score is a weighted sum of twelve illustrative reward
-            terms. Fixed rules on the torque, air-time and action-rate weights pick the drawn walk.
+            All twelve weights change the example score. An action-rate weight of 0.2 or less makes the legs jitter.
+            Otherwise, torque can make the robot stand still and foot air time can make it bounce. Either weight must
+            reach both {ATTRACTOR_WEIGHT_MIN} and {ATTRACTOR_DOMINANCE_RATIO} times the velocity-tracking weight. If both qualify, torque wins.
           </p>
           <InstrumentReadout className="flex flex-wrap gap-x-4 gap-y-1">
             <span>

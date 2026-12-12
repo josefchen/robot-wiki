@@ -17,18 +17,8 @@
  * the components, because the gate runs under Node, prebuild, no bundler,
  * while the components build their live descriptions from props and state
  * at render time). The registry is compared against the rendered DOM by
- * tests/e2e/chart-description-registry.spec.ts: it loads every entry's
- * route from the static export and asserts the registry text equals the
- * rendered DEFAULT-state description innerText, with the population
- * derived from the registry itself (all entries, never a hand-maintained
- * route subset). That backstop pins the DEFAULT state only; per-state
- * truth comes from deriving the varying clause at render time inside the
- * component, which this Node gate cannot see.
- *
- * Exits non-zero on any finding. Proved by mutation: a removed
- * description, banned opener, one-digit description and
- * a digit-normalised duplicate each fail the gate naming the component,
- * and the restored tree passes.
+ * scripts/review-corpus.mjs, which compares the current production export
+ * with every registered route and checks that unmounted entries stay absent.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';

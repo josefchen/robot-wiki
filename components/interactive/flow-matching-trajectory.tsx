@@ -1,11 +1,11 @@
 'use client';
 
+import { FigureReplayButton } from '@/components/motion/figure-replay-button';
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { ChartDescription } from '@/components/ui/chart-description';
 import {
   ControlField,
   ControlLabel,
-  INSTRUMENT_SECONDARY_CONTROL_CLASS,
   INSTRUMENT_SLIDER_CLASS,
   INSTRUMENT_TOGGLE_CLASS,
   InstrumentFigure,
@@ -492,15 +492,16 @@ export function FlowMatchingTrajectory({
               testId="fm-preset"
             />
           </div>
-          <button
+          <FigureReplayButton
             type="button"
             data-brand-control-id="control:secondary-action"
             onClick={toggleRun}
             data-testid="fm-run"
-            className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
+            playing={running}
+            stillText="Choose the number of steps and compare the final position."
           >
             {running ? 'Stop' : 'Play'}
-          </button>
+          </FigureReplayButton>
         </>
       }
       adjust={

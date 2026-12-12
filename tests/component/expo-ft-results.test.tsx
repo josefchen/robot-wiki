@@ -1,66 +1,43 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import {
-  BAR_THICKNESS,
-  ExpoFtResults,
-  GROUPS,
-  METHODS,
-  barLength,
-  barTop,
-  panelLeft,
-} from '@/components/interactive/expo-ft-results';
+import { ExpoFtResults } from '@/components/interactive/expo-ft-results';
 
 describe('ExpoFtResults', () => {
-  it('leads with the plain headline, kicker, caption and one note on the EXPO-FT row', () => {
-    const { container } = render(<ExpoFtResults />);
-    expect(container.querySelector('[data-figure-title]')).toHaveTextContent(
-      'EXPO-FT beats the alternatives on all four tasks',
-    );
-    expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent(
-      'EXPO-FT vs four other methods',
-    );
-    expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      'copying demonstrations alone managed 14 to 23 of 30',
-    );
-    const notes = container.querySelectorAll('[data-figure-annotation]');
-    expect(notes).toHaveLength(1);
-    expect(notes[0].textContent).toBe('Best on all four tasks: 30 of 30');
-    expect(container.querySelector('details[data-figure-fold="adjust"]')).toBeNull();
-  });
-
-  it('gives each method a plain description under its name', () => {
+  it('compares standard and extended training on the two physical tasks tested at both budgets', () => {
     render(<ExpoFtResults />);
-    const stage = screen.getByRole('img');
-    expect(stage).toHaveTextContent('supervised copying of examples');
-    expect(stage).toHaveTextContent('copies human corrections');
-    expect(stage).toHaveTextContent('learns which starting noise works');
-    expect(stage).toHaveTextContent('learns from tries and human corrections');
-    expect(stage).toHaveTextContent('learns small edits to each move');
+    const stage = screen.getByRole('table', { name: 'Successes in 30 robot trials' });
+    expect(stage).toHaveAccessibleDescription(/0 to 27 successes on cube picking and from 1 to 13 on pool shots/);
+    expect(within(stage).getAllByRole('columnheader').map(node => node.textContent))
+      .toEqual(['Training run', 'Cube Pick', 'Pool Shot']);
+    const rows = within(stage).getAllByRole('row').slice(1);
+    const expected = [[0, 1], [27, 13], [30, 30]];
+    expect(rows.map(row => within(row).getByRole('rowheader').textContent)).toEqual(['HIL-SERL', 'HIL-SERL with more data', 'EXPO-FT']);
+    for (const [i, row] of rows.entries()) {
+      const cells = within(row).getAllByRole('cell');
+      for (const [j, cell] of cells.entries()) {
+        expect(Number(cell.textContent)).toBe(expected[i][j]);
+        const mark = cell.querySelector<HTMLElement>('[data-chart-mark="bar"]')!;
+        expect(parseFloat(mark.style.width)).toBeCloseTo(100 * expected[i][j] / 30);
+        expect(mark).toHaveAttribute('aria-hidden', 'true');
+      }
+    }
   });
 
-  it('draws every published count at its recomputed bar geometry, EXPO-FT at full strength', () => {
+  it('preserves all six columns of the paper, including zero and the two unreported runs', () => {
     const { container } = render(<ExpoFtResults />);
-    METHODS.forEach((method, mi) => {
-      GROUPS.forEach((_, gi) => {
-        const group = screen.getByTestId(`expo-ft-bar-${method.id}-${gi}`);
-        expect(group).toHaveTextContent(String(method.values[gi]));
-        const rect = group.querySelector('rect')!;
-        expect(Number(rect.getAttribute('x'))).toBe(panelLeft(gi));
-        expect(Number(rect.getAttribute('y'))).toBe(barTop(mi));
-        expect(Number(rect.getAttribute('width'))).toBe(barLength(method.values[gi]));
-        expect(Number(rect.getAttribute('height'))).toBe(BAR_THICKNESS);
-        expect(rect.getAttribute('fill-opacity')).toBe(method.id === 'expo-ft' ? '1' : '0.4');
-      });
-    });
-    expect(container.querySelector('[data-expo-lead-row]')).not.toBeNull();
-  });
-
-  it('keeps the full table, with the HIL-SERL caveat, in How this was made', () => {
-    const { container } = render(<ExpoFtResults />);
-    const method = container.querySelector('details[data-figure-fold="method"]')!;
-    expect(method.querySelector('[data-chart-description]')?.textContent).toMatch(
-      /randomizes a substantially larger initial-state space/,
-    );
-    expect(method.querySelectorAll('[data-chart-data] tbody tr')).toHaveLength(GROUPS.length);
+    const fold = container.querySelector('details[data-figure-fold="method"]')!;
+    const table = fold.querySelector('table')!;
+    expect(fold.querySelector('details[data-chart-data]')).toHaveAttribute('open');
+    expect([...table.tHead!.rows[0].cells].map(cell => cell.textContent)).toEqual([
+      'Task', 'SFT on π0.5', 'HG-DAgger', 'DSRL', 'HIL-SERL', 'HIL-SERL with more data', 'EXPO-FT',
+    ]);
+    expect([...table.tBodies[0].rows].map(row => [...row.cells].map(cell => cell.textContent))).toEqual([
+      ['Egg Flip', '16/30', '18/30', '15/30', '13/30', 'Unreported', '30/30'],
+      ['Cube Pick', '22/30', '26/30', '24/30', '0/30', '27/30', '30/30'],
+      ['Pool Shot', '23/30', '14/30', '25/30', '1/30', '13/30', '30/30'],
+      ['Flower Insertion', '14/30', '24/30', '12/30', '8/30', 'Unreported', '30/30'],
+    ]);
+    expect(fold).toHaveTextContent('HG-DAgger copies human corrections');
+    expect(screen.getByRole('link', { name: 'Dong and colleagues, physical trials in table 1' })).toHaveAttribute('href', 'https://arxiv.org/html/2605.25477v2#S5.T1');
   });
 });

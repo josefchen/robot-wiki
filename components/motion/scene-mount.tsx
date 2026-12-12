@@ -6,9 +6,8 @@
  * Code-splitting: each scene loads through the article's lazy mount. The
  * placeholder is the poster frame, which prerenders the scene's final frame
  * server-side inside the same figure frame (header, stage with its
- * legend, readout and timeline, caption). The poster draws the timeline at
- * its end and the player swaps in the live scrubber at the same height, so
- * activation moves nothing the reader is looking at.
+ * legend, readout and caption). The poster labels the final still. The
+ * timeline becomes available when the reader activates the player.
  *
  * No autoplay, ever: the poster's play control is the click. Under reduced
  * motion the click activates the scene paused on the poster still; the
@@ -22,6 +21,7 @@ import {
   type SceneDefinition,
 } from './timeline';
 import { usePrefersReducedMotion } from './use-reduced-motion';
+import { useHydrated } from '@/components/ui/use-hydrated';
 import {
   InstrumentReset,
   INSTRUMENT_PRIMARY_CONTROL_CLASS,
@@ -31,7 +31,6 @@ import { FigureFrame, FigureStage } from './figure-frame';
 import {
   SceneReadout,
   SceneStageFooter,
-  SceneTimelineAtEnd,
   sceneBeatWords,
   sceneFigureId,
   useSceneSource,
@@ -73,10 +72,12 @@ export function SceneMount({
   const className = anchorId
     ? ['scroll-mt-16 lg:scroll-mt-4', frameClassName].filter(Boolean).join(' ')
     : frameClassName;
+  const canPlay = useHydrated();
   const [active, setActive] = useState(false);
   const [autoPlay, setAutoPlay] = useState(false);
   const [initialStep, setInitialStep] = useState<1 | -1 | undefined>();
-  const descriptionId = `${useId()}-motion-poster-alt`;
+  const instanceId = useId();
+  const descriptionId = `${instanceId}-motion-poster-alt`;
   const reducedMotion = usePrefersReducedMotion();
   const source = useSceneSource();
   const poster = posterTime(beatSpans(scene.beats));
@@ -102,6 +103,20 @@ export function SceneMount({
     playing: false,
     beatLabel: `${beatCount} / ${beatCount}`,
   };
+  const stepsId = `${scene.id}-steps-${instanceId}`;
+  const sceneMethod = (
+    <>
+      <ol
+        id={stepsId}
+        aria-label={`${scene.title}, written steps`}
+        tabIndex={-1}
+        className="list-decimal space-y-1 pl-5 text-base leading-relaxed text-text"
+      >
+        {scene.beats.map((beat) => <li key={beat.id}>{beat.caption}</li>)}
+      </ol>
+      {method}
+    </>
+  );
   const posterView = (
     <FigureFrame
       as="div"
@@ -115,23 +130,27 @@ export function SceneMount({
       className={className}
       kicker={scene.kicker}
       heading={scene.headline ?? scene.title}
-      controls={
+      controls={canPlay ? (
         <button
           data-brand-control-id="control:secondary-action"
           data-pagefind-ignore
           data-testid="motion-poster"
           type="button"
           onClick={activate}
-          aria-label={`Play the motion scene: ${scene.title}`}
+          aria-label={`${reducedMotion ? 'Open player for' : 'Play'} the motion scene: ${scene.title}`}
           className={INSTRUMENT_PRIMARY_CONTROL_CLASS}
         >
-          Play
+          {reducedMotion ? 'Open player' : 'Play'}
         </button>
-      }
+      ) : (
+        <a href={`#${stepsId}`} className={INSTRUMENT_SECONDARY_CONTROL_CLASS}>
+          Read the {beatCount} steps
+        </a>
+      )}
       // The poster's fold holds the same transport as the player's. A step
       // activates the player one beat away; reset finds the poster already
       // at its settle still.
-      adjust={
+      adjust={canPlay && (
         <>
           <button
             data-brand-control-id="control:secondary-action"
@@ -158,7 +177,7 @@ export function SceneMount({
             aria-label="Reset the scene to its poster still"
           />
         </>
-      }
+      )}
       stage={
         <StaticTimeProvider value={poster}>
           <FigureStage
@@ -169,7 +188,7 @@ export function SceneMount({
                 statusLine={statusLine}
               />
             }
-            timeline={<SceneTimelineAtEnd />}
+            timeline={<p className="flex min-h-12 items-center text-sm text-muted">Still from step {beatCount} of {beatCount}</p>}
           >
             <div data-motion-stage="">{stage}</div>
           </FigureStage>
@@ -179,7 +198,7 @@ export function SceneMount({
       // reader is looking at, in the same slot the live caption uses.
       caption={posterBeat.caption}
       captionProps={{ 'data-testid': 'motion-caption' }}
-      method={method}
+      method={sceneMethod}
       source={source}
     >
       <div id={descriptionId} className="sr-only" hidden>
@@ -197,8 +216,9 @@ export function SceneMount({
       readout={readout}
       statusLine={statusLine}
       textAlternative={textAlternative}
-      method={method}
+      method={sceneMethod}
       autoPlayOnMount={autoPlay}
+      focusPlayOnMount
       initialStep={initialStep}
       anchorId={anchorId}
       className={className}

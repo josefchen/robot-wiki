@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { FigureReplayButton } from '@/components/motion/figure-replay-button';
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ChartDescription } from '@/components/ui';
 import {
   ControlField,
@@ -23,7 +24,7 @@ import {
 import { AnatomyStage } from '@/components/iso/anatomy-stage';
 import { Dots, Line, Solid } from '@/components/iso/react/draw';
 import { Stage, asksForStillness } from '@/components/iso/react/live';
-import { dotsSvg, lineSvg, solidSvg } from '@/components/iso/iso-kit';
+import { convexHull, dotsSvg, lineSvg, solidSvg, type Flat } from '@/components/iso/iso-kit';
 import {
   EPSILON_FULL,
   HEIGHT as OBJECT_H,
@@ -36,6 +37,7 @@ import {
   modelPointAt,
   needleDegrees,
   needlePath,
+  pullDirection,
   sceneOf,
   shiftBy,
   type Group,
@@ -52,6 +54,7 @@ import {
   PUSH_COUNT,
   analyzeGrasp,
   contactPositionFromPoint,
+  inWrenchCone,
   pushAngle,
   resistedPushes,
   suggestContactPosition,
@@ -132,15 +135,8 @@ export function testAt(t: number): { station: number; angle: number; pull: numbe
 /** The world angle of station `k` on the rim, unwrapped so the carriage walks one way round. */
 const stationAngle = (k: number) => -pushAngle(k);
 
-/** The surface slider's value in words. */
-function surfaceWords(mu: number) {
-  if (mu < 0.25) return 'slippery';
-  if (mu < 0.5) return 'a little slippery';
-  if (mu < 0.8) return 'fairly rough';
-  return 'very rough';
-}
+const PULL_DIRECTIONS = ['right', 'top right', 'top', 'top left', 'left', 'bottom left', 'bottom', 'bottom right'];
 
-/** The readout at rest: what the eight test pulls show right now. */
 /** The square's edge a contact sits on, by its perimeter position (counterclockwise from the top-right corner). */
 export function edgeName(s: number): string {
   const quarters = s * 4;
@@ -149,12 +145,12 @@ export function edgeName(s: number): string {
 }
 
 export function noteText(closed: boolean, slipping: number) {
-  if (closed) return 'Pulls from every direction are resisted: the grip holds';
-  if (slipping === 0) return 'Every pull is resisted, but a twist can turn the block: the grip fails';
-  return `${slipping} of ${PUSH_COUNT} pulls ${slipping === 1 ? 'slips' : 'slip'} free: the grip fails`;
+  if (closed) return 'The grip resists all eight pulls and also resists twisting';
+  if (slipping === 0) return 'All eight centered pulls hold. A pure torque is unbalanced at this pose.';
+  return `${slipping} of ${PUSH_COUNT} centered pulls cannot be balanced.`;
 }
 
-/** The zero-wrench ring: solid in the value colour inside the hull, dashed outside. */
+/** The zero-wrench ring is solid only in the three-dimensional interior. */
 function ringPaint(closed: boolean) {
   return {
     fill: 'none',
@@ -232,6 +228,11 @@ export function GraspWrenchLab({ className }: { className?: string }) {
 
   const analysis = useMemo(() => analyzeGrasp(contacts, mu), [contacts, mu]);
   const resisted = useMemo(() => resistedPushes(analysis.primitives), [analysis]);
+  // A clockwise external couple needs a positive (counterclockwise) reaction, and vice versa.
+  const twists = useMemo(() => ({
+    clockwise: inWrenchCone(analysis.primitives, { x: 0, y: 0, z: 1 }),
+    counterclockwise: inWrenchCone(analysis.primitives, { x: 0, y: 0, z: -1 }),
+  }), [analysis]);
   // Stations not yet reached in a running test keep their pins down; at rest every station is tested.
   const testedNow = testing ? tested : PUSH_COUNT;
   const shownHeld = useMemo(() => resisted.map((held, k) => held && k < testedNow), [resisted, testedNow]);
@@ -246,23 +247,19 @@ export function GraspWrenchLab({ className }: { className?: string }) {
     return list;
   }, [scene]);
 
-  // Facets sorted far to near for painter rendering; each facet's points
-  // are angle-sorted around their centroid to form the projected polygon.
+  // Draw only the boundary of each projected face, including a flat or linear hull.
+  // The origin and coincident cone edges can be interior points of a face.
   const facets = useMemo(() => {
-    if (!analysis.hull.fullDim) return [];
-    return analysis.hull.facets
-      .map((facet) => {
-        const pts = facet.points.map((i) => ({
-          x: wrX(analysis.hullPoints[i]),
-          y: wrY(analysis.hullPoints[i]),
-          d: depth(analysis.hullPoints[i]),
-        }));
-        const mx = pts.reduce((sum, p) => sum + p.x, 0) / pts.length;
-        const my = pts.reduce((sum, p) => sum + p.y, 0) / pts.length;
-        pts.sort((a, b) => Math.atan2(a.y - my, a.x - mx) - Math.atan2(b.y - my, b.x - mx));
+    const { hull, hullPoints } = analysis;
+    const faces = hull.fullDim
+      ? hull.facets.map((facet) => facet.points.map((i) => hullPoints[i]))
+      : [hullPoints];
+    return faces
+      .map((face) => {
+        const boundary = convexHull(face.map((p): Flat => [wrX(p), wrY(p)]));
         return {
-          points: pts.map((p) => `${p.x},${p.y}`).join(' '),
-          depth: pts.reduce((sum, p) => sum + p.d, 0) / pts.length,
+          points: boundary.map(([x, y]) => `${x},${y}`).join(' '),
+          depth: face.reduce((sum, p) => sum + depth(p), 0) / face.length,
         };
       })
       .sort((a, b) => b.depth - a.depth);
@@ -276,6 +273,8 @@ export function GraspWrenchLab({ className }: { className?: string }) {
   const note = noteText(closed, slipping);
   // At rest the carriage stands at the first station whose pull slips, or at a clear station facing the viewer.
   const restStation = restStationFor(contacts, resisted);
+  const restCarriage = useMemo(() => carriageSvg(stationAngle(restStation)), [restStation]);
+  const restInFront = carriageInFront(pullDirection(restStation));
 
   const blockRef = useRef<SVGGElement>(null);
   const backRef = useRef<SVGGElement>(null);
@@ -285,11 +284,6 @@ export function GraspWrenchLab({ className }: { className?: string }) {
     () => svgRef.current?.closest('[data-anatomy-stage]')?.querySelector<HTMLElement>('[data-readout]') ?? null,
     [],
   );
-  const resistedRef = useRef(resisted);
-  useLayoutEffect(() => {
-    resistedRef.current = resisted;
-  }, [resisted]);
-
   /**
    * Put the carriage at `angle` and, once it stands at `station`, the cord
    * taut from that station's eye bolt to its gauge, with the block nudged by
@@ -320,7 +314,7 @@ export function GraspWrenchLab({ className }: { className?: string }) {
         setTesting(false);
         return;
       }
-      const held = resistedRef.current[station];
+      const held = resisted[station];
       place(angle, held ? 0 : NUDGE * pull, pull > 0 ? station : null);
       const finished = pull > 0.5 || t - station * (TRAVEL_S + PULL_S) > TRAVEL_S + PULL_S / 2 ? station + 1 : station;
       if (finished !== shown) {
@@ -328,12 +322,13 @@ export function GraspWrenchLab({ className }: { className?: string }) {
         setTested(finished);
       }
       const readout = readoutEl();
-      if (readout) readout.textContent = `pull ${station + 1} of ${PUSH_COUNT} · ${pull > 0 ? (held ? 'held' : 'slips') : 'moving to its station'}`;
+      const status = `Pull ${station + 1} of ${PUSH_COUNT} · ${PULL_DIRECTIONS[station]} · ${pull > 0 ? (held ? 'held' : 'unbalanced') : 'moving to its station'}`;
+      if (readout && readout.textContent !== status) readout.textContent = status;
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [testing, place, readoutEl]);
+  }, [testing, resisted, place, readoutEl]);
 
   // At rest: every station tested, the carriage at its rest station, the readout says what the pulls show.
   useEffect(() => {
@@ -354,12 +349,16 @@ export function GraspWrenchLab({ className }: { className?: string }) {
     setTesting(true);
   };
 
-  const addContact = () =>
+  const addContact = () => {
+    setTesting(false);
     setContacts((c) =>
       c.length >= MAX_CONTACTS ? c : [...c, suggestContactPosition(c)],
     );
-  const removeContact = () =>
+  };
+  const removeContact = () => {
+    setTesting(false);
     setContacts((c) => (c.length > MIN_CONTACTS ? c.slice(0, -1) : c));
+  };
   const reset = () => {
     setTesting(false);
     setMu(DEFAULT_MU);
@@ -388,33 +387,38 @@ export function GraspWrenchLab({ className }: { className?: string }) {
   const controls = (
     <>
       <ControlField>
-        <ControlLabel htmlFor="grasp-mu" value={surfaceWords(mu)}>
-          How rough the surface is
+        <ControlLabel htmlFor="grasp-mu" value={`μ ${mu.toFixed(2)}`}>
+          Surface friction
         </ControlLabel>
         <input
           id="grasp-mu"
           type="range"
           data-brand-control-id="control:input"
-          min={0.05}
+          min={0}
           max={1.0}
           step={0.05}
           value={mu}
-          onChange={(e) => setMu(Number(e.target.value))}
-          aria-label={`How rough the surface is: friction coefficient mu, currently ${mu.toFixed(2)}`}
+          onChange={(e) => {
+            setTesting(false);
+            setMu(Number(e.target.value));
+          }}
+          aria-label="Surface friction coefficient"
+          aria-valuetext={mu === 0 ? '0, frictionless' : mu.toFixed(2)}
           className={INSTRUMENT_SLIDER_CLASS}
         />
-        <SliderEnds low="slippery" high="rough" />
+        <SliderEnds low="frictionless" high="rough" />
       </ControlField>
-      <button
+      <FigureReplayButton
         type="button"
         data-brand-control-id="control:secondary-action"
         data-pagefind-ignore
         data-testid="grasp-run"
         onClick={toggleTest}
-        className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
+        playing={testing}
+        stillText="The table shows the results of all eight pulls."
       >
         {testing ? 'Stop the pull test' : 'Run the pull test'}
-      </button>
+      </FigureReplayButton>
     </>
   );
 
@@ -441,12 +445,14 @@ export function GraspWrenchLab({ className }: { className?: string }) {
         max={CONTACT_POSITION_MAX}
         step={CONTACT_POSITION_STEP}
         value={s}
-        onChange={(e) =>
+        onChange={(e) => {
+          setTesting(false);
           setContacts((c) =>
             c.map((v, idx) => (idx === i ? Number(e.target.value) : v)),
-          )
-        }
-        aria-label={`Contact ${i + 1} position along the object perimeter, currently ${s.toFixed(3)}, ${edgeName(s) === 'corner' ? 'on a corner' : `on the ${edgeName(s)} edge`}`}
+          );
+        }}
+        aria-label={`Contact ${i + 1} position along the object perimeter`}
+        aria-valuetext={`${s.toFixed(3)}, ${edgeName(s) === 'corner' ? 'on a corner' : `on the ${edgeName(s)} edge`}`}
         className={INSTRUMENT_SLIDER_CLASS}
       />
     </ControlField>
@@ -459,7 +465,9 @@ export function GraspWrenchLab({ className }: { className?: string }) {
         className="iso-svg"
         viewBox={`0 0 ${OBJECT_W} ${OBJECT_H}`}
         role="img"
-        aria-label={`A square block on a round test table, held by ${contacts.length} fingertips; a cord pulls it toward ${PUSH_COUNT} stations in turn, and ${PUSH_COUNT - slipping} of ${PUSH_COUNT} pulls are resisted.`}
+        aria-label={testing
+          ? `Testing the square block. ${testedNow} of ${PUSH_COUNT} centered pulls complete.`
+          : `Square block held by ${contacts.length} fingertips. ${PUSH_COUNT - slipping} of ${PUSH_COUNT} centered pulls resisted.`}
         aria-describedby={objectDescriptionId}
         focusable="false"
         data-testid="grasp-object-view"
@@ -490,8 +498,11 @@ export function GraspWrenchLab({ className }: { className?: string }) {
           }
           const slot = run.parts[0];
           if (slot.kind !== 'slot') return null;
-          if (slot.name === 'carriage-back') return <g key="carriage-back" ref={backRef} />;
-          if (slot.name === 'carriage-front') return <g key="carriage-front" ref={frontRef} />;
+          if (slot.name === 'carriage-back' || slot.name === 'carriage-front') {
+            const front = slot.name === 'carriage-front';
+            return <g key={slot.name} ref={front ? frontRef : backRef} data-carriage={front ? 'front' : 'back'}
+              dangerouslySetInnerHTML={{ __html: front === restInFront ? restCarriage : '' }} />;
+          }
           if (slot.name === 'cord') {
             return <g key="cord" ref={cordRef} data-testid="grasp-cord" dangerouslySetInnerHTML={{ __html: cordSvg(restStation, [0, 0]) }} />;
           }
@@ -597,7 +608,7 @@ export function GraspWrenchLab({ className }: { className?: string }) {
       figureId="grasp-wrench-lab"
       className={className}
       kicker="Grasp quality (force closure)"
-      heading="Three well-placed fingers hold firm against any push"
+      heading="Which directions can these contacts resist?"
       controls={controls}
       adjust={
         <>
@@ -630,8 +641,10 @@ export function GraspWrenchLab({ className }: { className?: string }) {
           />
           <div data-inset-plot className="basis-full space-y-1">
             <div className="font-sans text-sm text-text-dim">
-              The same grip as forces and twists: each dot is one edge of a friction cone. The grip holds while
-              the ring where the axes cross sits inside the shaded hull.
+              Each dot combines a fingertip force with its turning moment. The ring marks zero force and zero moment.{' '}
+              {closed ? 'The shaded hull surrounds the ring in all three dimensions.'
+                : analysis.hull.fullDim ? 'The ring lies on the surface of the hull. The contacts cannot balance every load.'
+                : 'The hull has no volume. Some loads are unbalanced even when the ring looks enclosed in this view.'}
             </div>
             {wrenchView}
           </div>
@@ -640,7 +653,9 @@ export function GraspWrenchLab({ className }: { className?: string }) {
       stage={
         <AnatomyStage
           viewWidth={OBJECT_W}
-          hint={testing ? 'Pulling toward each station in turn' : 'Drag a finger; inside its wedge a finger can push without slipping'}
+          hint={testing ? 'A pin rises when the fingers balance that pull.' : mu === 0
+            ? 'Each finger can push along its line. The dot marks the center.'
+            : 'Drag a finger. Its wedge shows the directions it can push without slipping.'}
           readout={note}
           status="Schematic, computed for an ideal block"
           data-testid="grasp-stage-frame"
@@ -648,13 +663,14 @@ export function GraspWrenchLab({ className }: { className?: string }) {
           {objectView}
         </AnatomyStage>
       }
-      caption="Top, right and bottom fingers resist pulls from every direction; without the bottom one, some pulls win."
+      caption="A raised pin marks a pull through the center that the fingers can balance. The dial also accounts for twists."
       method={
         <>
           <p>
-            Each fingertip pushes inside a friction cone of half-angle arctan μ, and force closure holds when the
-            origin sits strictly inside the hull of the cones&apos; edge wrenches. The dial shows the Ferrari-Canny
-            quality, ε = 0.444 for the three-finger grasp at μ 0.70.
+            The eight pulls pass through the center and exert zero torque. The twist tests apply a couple, a torque with zero net force.
+            The drawn displacement marks an unbalanced pull. Each test allows as much squeezing force as needed. For the dial, the fingers share one unit of
+            normal force, and torque is divided by the square&apos;s half-width. Its Ferrari-Canny margin is ε = 0.444
+            for the starting grasp. At a corner the model uses the inward normal of the next edge counterclockwise.
           </p>
           <InstrumentReadout>
             <span className="text-text-dim">contacts</span>{' '}
@@ -669,16 +685,13 @@ export function GraspWrenchLab({ className }: { className?: string }) {
           <ChartDescription
             id={objectDescriptionId}
             form="state"
-            summary="Current object contacts and cones"
-            description={`${contacts.length} frictional contacts on the unit square at mu ${mu.toFixed(2)} open inward cones of half-angle ${halfAngle} degrees; each contact can push along its cone but cannot pull.`}
+            summary="Contact forces and centered pulls"
+            description={`${contacts.length} contacts on the square at friction coefficient ${mu.toFixed(2)} have a cone half-angle of ${halfAngle} degrees. The fingers can balance ${PUSH_COUNT - slipping} of ${PUSH_COUNT} centered pulls.`}
             states={[
               { label: 'contacts', value: String(contacts.length) },
               { label: 'mu', value: mu.toFixed(2) },
               { label: 'cone half-angle', value: `${halfAngle}°` },
-              {
-                label: 'regime',
-                value: closed ? 'push-only cones, closed grasp' : 'push-only cones, open grasp',
-              },
+              { label: 'centered pulls held', value: slipping === 0 ? 'all eight' : PULL_DIRECTIONS.filter((_, i) => resisted[i]).join(', ') || 'none' },
             ]}
           />
           <ChartDescription
@@ -689,8 +702,9 @@ export function GraspWrenchLab({ className }: { className?: string }) {
             states={[
               { label: 'force closure', value: closed ? 'yes' : 'no' },
               { label: 'epsilon', value: analysis.epsilon.toFixed(3) },
-              { label: 'origin', value: closed ? 'inside the hull' : 'outside the hull' },
-              { label: 'contacts', value: String(contacts.length) },
+              { label: 'origin', value: closed ? 'strictly inside the hull' : 'on the boundary in three dimensions' },
+              { label: 'clockwise twist', value: twists.clockwise ? 'held' : 'unbalanced at this pose' },
+              { label: 'counterclockwise twist', value: twists.counterclockwise ? 'held' : 'unbalanced at this pose' },
             ]}
           />
         </>

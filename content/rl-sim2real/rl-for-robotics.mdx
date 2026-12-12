@@ -5,7 +5,7 @@ domain: rl-sim2real
 slug: rl-for-robotics
 order: 1
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-06"
 citations:
   - sutton-barto-2018
   - rudin-2021
@@ -162,7 +162,7 @@ A simulated episode restarts itself <Cite id="autonomous-rl-2022" />; a real one
 | Method | Approach | Result |
 | --- | --- | --- |
 | Zhu et al. | Raw sensors, no instrumented rewards, no human resets | A D'Claw hand trained unattended <Cite id="real-world-rl-ingredients-2020" /> |
-| Leave No Trace | A learned reset policy that aborts before irreversible states | <Cite id="leave-no-trace-2017" /> |
+| Leave No Trace | A learned reset policy that aborts before irreversible states | Learning when to stop an attempt reduced the number of times a person had to reset the task. <Cite id="leave-no-trace-2017" /> |
 | VaPRL | Practice from chosen starting points | Fewer interventions in simulated tasks <Cite id="vaprl-2021" /> |
 | MTRF | <Term id="reset-free-learning">Reset-free</Term> chaining of tasks | Valve and pipe tasks on a hand, no manual resets <Cite id="reset-free-rl-2021" /> |
 | FIND | A vision-language agent picks the next task from the scene | Eight real tasks from 55% to 71.9%; 456 episodes in six hours with 30 interventions <Cite id="find-2026" /> |

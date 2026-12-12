@@ -167,7 +167,8 @@ export function BearCaseLock({ className }: { className?: string }) {
             <IsoFigure
               width={WIDTH}
               height={HEIGHT}
-              label={`A pin-tumbler lock cut open in front of its four pin stacks, one per premise of the bear case. ${onLine} of 4 pins sit on the shear line; the plug ${turned ? 'has turned and the bolt is drawn back' : 'is held and the bolt stays in its keeper'}.`}
+              label="Four premises represented by a pin-tumbler lock"
+              description={`A pin-tumbler lock cut open in front of its four pin stacks, one per premise of the bear case. ${onLine} of 4 pins sit on the shear line; the plug ${turned ? 'has turned and the bolt is drawn back' : 'is held and the bolt stays in its keeper'}.`}
               describedBy={drawingId}
             >
               {PARTS.map((part, index) => {

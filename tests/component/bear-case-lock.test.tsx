@@ -81,13 +81,13 @@ describe('BearCaseLock', () => {
     const lit = [...svg.querySelectorAll('[data-lit]')];
     expect(lit.length).toBeGreaterThan(0);
     for (const solid of lit) expect(['plug', 'face']).toContain(solid.closest('[data-part]')?.getAttribute('data-part'));
-    expect(svg.getAttribute('aria-label')).toMatch(/0 of 4 pins sit on the shear line/);
+    expect(svg).toHaveAccessibleDescription(/0 of 4 pins sit on the shear line/);
   });
 
   it('describes the drawing with the method paragraph that explains the lock', () => {
     render(<BearCaseLock />);
     const svg = screen.getByTestId('bear-lock-drawing').querySelector('svg')!;
-    expect(document.getElementById(svg.getAttribute('aria-describedby') ?? '')).toHaveTextContent(
+    expect(document.getElementById(svg.getAttribute('aria-describedby')?.split(' ')[0] ?? '')).toHaveTextContent(
       /^The drawing is a pin-tumbler lock cut open in front of its pins, one stack per premise\./,
     );
   });

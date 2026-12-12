@@ -33,14 +33,14 @@ describe('NoiseOrEdit', () => {
     const lit = [...svg.querySelectorAll('[data-lit], [data-tone="lit"]')];
     expect(lit.length).toBeGreaterThanOrEqual(1);
     for (const node of lit) expect(node.closest('[data-part]')).toHaveAttribute('data-part', 'peg');
-    expect(svg.getAttribute('aria-label')).toMatch(/the peg has dropped onto the strip, short of the hole/);
+    expect(svg).toHaveAccessibleDescription(/the peg has dropped onto the strip, short of the hole/);
     expect(screen.getByTestId('noise-or-edit-noise')).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('describes the drawing with the method paragraph that explains the bench', () => {
     render(<NoiseOrEdit />);
     const svg = screen.getByTestId('noise-or-edit-drawing').querySelector('svg')!;
-    expect(document.getElementById(svg.getAttribute('aria-describedby') ?? '')).toHaveTextContent(/^The drawing is that difference on a cam bench\./);
+    expect(document.getElementById(svg.getAttribute('aria-describedby')?.split(' ')[0] ?? '')).toHaveTextContent(/^The drawing is that difference on a cam bench\./);
   });
 
   it('adds the edit and drops the peg in the hole; reduced motion jumps there', () => {
@@ -52,7 +52,7 @@ describe('NoiseOrEdit', () => {
     expect(drawing).toHaveAttribute('data-edit', String(LEARNED_EDIT));
     expect(drawing).toHaveAttribute('data-landed', 'in');
     expect(readout()).toHaveTextContent('Noise and an edit · peg in the hole');
-    expect(drawing.querySelector('svg')!.getAttribute('aria-label')).toMatch(/the peg has dropped into the hole/);
+    expect(drawing.querySelector('svg')!).toHaveAccessibleDescription(/the peg has dropped into the hole/);
     fireEvent.click(screen.getByTestId('noise-or-edit-noise'));
     expect(drawing).toHaveAttribute('data-edit', '0');
     expect(drawing).toHaveAttribute('data-landed', 'short');

@@ -107,6 +107,11 @@
 .explainers .ctl-slider { flex: 1 1 300px; }
 .explainers .ctl-slider input { flex: 1; min-width: 0; min-height: 24px; accent-color: var(--color-ink); }
 .explainers .ctl .end { color: var(--dim); white-space: nowrap; }
+.explainers .ctl-position { gap: 8px; }
+.explainers .ctl-position .ctl-label { color: var(--ink); }
+.explainers .ctl-position input { min-height: 44px; }
+.explainers .ctl-position .end:empty { display: none; }
+.explainers .ctl-position .end:last-child { min-width: 5ch; text-align: end; font-variant-numeric: tabular-nums; }
 .explainers .ctl-choice .ctl-label { margin-right: 0; }
 .explainers .seg-frame { display: inline-flex; border: 1px solid var(--color-border-strong); border-radius: 4px; overflow: hidden; }
 .explainers .seg { border: 0; border-left: 1px solid var(--rule); border-radius: 0; }
@@ -114,6 +119,8 @@
 .explainers .seg[aria-pressed='true'] { background: var(--wash); color: var(--ink); font-weight: 600; box-shadow: inset 0 0 0 1px var(--color-border-strong); }
 .explainers .readout { font-family: var(--font-mono); font-size: 13.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
 .explainers .readout b { color: var(--ink); font-weight: 500; }
+.explainers .readout[role='status'] { max-width: 64ch; font-family: var(--font-sans); font-size: 1rem; line-height: 1.55; color: var(--ink); }
+.explainers .readout[role='status'] b { font-weight: 650; }
 .explainers .predict { border-left: 2px solid var(--color-active-path); padding: 6px 0 6px 14px; display: grid; gap: 8px; font-family: var(--font-sans); font-size: 15px; }
 .explainers .predict .q { margin: 0; font-family: var(--font-serif); font-size: 18px; }
 .explainers .predict .opts { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -137,10 +144,20 @@
 .explainers .in-words h3 { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); margin: 18px 0 0; font-weight: 500; }
 .explainers .in-words article { margin-top: 10px; max-width: 68ch; }
 .explainers .in-words h4 { margin: 0; font-size: 15px; font-weight: 600; }
-.explainers .in-words ol { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; color: var(--ink); }
+.explainers .in-words ol { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; list-style: decimal outside; color: var(--ink); }
 .explainers .in-words p { margin: 6px 0 0; color: var(--ink); }
 .explainers .in-words h5 { margin: 8px 0 0; font-size: 14px; font-weight: 600; color: var(--ink); }
 .explainers .in-words ul { margin: 4px 0 0; padding-left: 20px; columns: 2 14ch; color: var(--ink); }
+.explainers .in-words .check { margin-top: 8px; }
+.explainers .in-words .check summary { font-size: 1em; }
+/* A failed script request leaves the same usable reading path as a browser with scripts off. */
+.explainers .guide-lesson:has(> header > [data-x='question']:not([id])) > :not(.in-words),
+.explainers .steps:has(> .dots:empty) > :is(.dots, .nav) { display: none; }
+.explainers .steps:has(> .dots:empty) { grid-template-columns: minmax(0, 1fr); }
+@media (scripting: none) {
+  .explainers .in-words h4 { font-size: 1.125rem; }
+  .explainers .in-words article + article { margin-top: 24px; }
+}
 .explainers .pager { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-sans); font-size: 14px; border-top: 1px solid var(--rule); padding-top: 12px; }
 .explainers .pager a { text-decoration: none; }
 .explainers .pager .lab { display: block; font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--dim); }
@@ -185,8 +202,15 @@
   .explainers .rail ol { display: flex; gap: 4px; }
   .explainers .rail a { white-space: nowrap; grid-template-columns: auto auto; border-left: 0; border-bottom: 2px solid transparent; }
   .explainers .rail a[data-current] { border-bottom-color: var(--color-active-path); }
+  @media (scripting: none) {
+    .explainers nav.rail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; overflow: visible; }
+    .explainers .rail ol { display: grid; }
+    .explainers .rail a { grid-template-columns: 2ch minmax(0, 1fr); white-space: normal; }
+  }
 }
 @container (max-width: 560px) {
+  .explainers .ctl-position { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr) 5ch; }
+  .explainers .ctl-position input { width: 100%; }
   .explainers .layout { font-size: 17px; }
   .explainers .stage { aspect-ratio: 4 / 5; }
   .explainers .card { position: static; width: auto; margin-top: 8px; }

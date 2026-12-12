@@ -32,13 +32,13 @@ describe('ExcavatorPractice', () => {
     expect(svg.querySelector('[data-ink]')!.getAttribute('d')).toBe(boardMarks(practiceOf('twenty'), STILL_S).ink);
     expect(svg.querySelectorAll('[data-guess]')).toHaveLength(ENSEMBLE_MEMBERS);
     expect(svg.querySelector('[data-needle]')!.getAttribute('d')).toBe(needleAt(20));
-    expect(svg.getAttribute('aria-label')).toMatch(/reads 20 minutes of practice, against a band at the 100 to 150 minutes/);
+    expect(svg).toHaveAccessibleDescription(/reads 20 minutes of practice, against a band at the 100 to 150 minutes/);
   });
 
   it('describes the drawing with the method paragraph that explains the excavator', () => {
     render(<ExcavatorPractice />);
     const svg = screen.getByTestId('excavator-drawing').querySelector('svg')!;
-    expect(document.getElementById(svg.getAttribute('aria-describedby') ?? '')).toHaveTextContent(
+    expect(document.getElementById(svg.getAttribute('aria-describedby')?.split(' ')[0] ?? '')).toHaveTextContent(
       /^The drawing shows the learning loop on a practice yard:/,
     );
   });

@@ -155,13 +155,13 @@ describe('WbcDecomposition', () => {
     const id = img.getAttribute('aria-describedby');
     expect(id).toBeTruthy();
     const desc = container.querySelector(`[id="${CSS.escape(id!)}"]`);
-    expect(desc?.textContent).toMatch(/Motion-tracking RL/);
+    expect(desc?.textContent).toMatch(/Figure Helix 02/);
     expect(desc?.textContent).toMatch(/1000 Hz/);
     fireEvent.click(approachButton(/^nvidia gr00t and sonic$/i));
     const moved = container.querySelector('[data-chart-description]')
       ?.textContent ?? '';
-    expect(moved).toMatch(/Latent-action hierarchy/);
-    expect(moved).not.toMatch(/Motion-tracking RL/);
+    expect(moved).toMatch(/GR00T N1.7.*compact movement codes/);
+    expect(moved).not.toMatch(/Figure Helix 02/);
   });
 
   it('exposes an accessible svg label that tracks the selected approach', async () => {

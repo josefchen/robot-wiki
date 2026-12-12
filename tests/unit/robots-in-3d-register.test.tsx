@@ -170,17 +170,17 @@ describe('each row’s cells', () => {
       return text(copy);
     });
   const phoneLines = (td: Element) => [...td.querySelectorAll('[data-phone-only]')].map(text);
-  const columnHidden = (td: Element) => /\bhidden\b.*\bsm:table-cell\b/.test(td.className);
-  const phoneOnly = (node: Element) => /(^|\s)sm:hidden(\s|$)/.test(node.className);
+  const columnHidden = (td: Element) => /\bhidden\b.*\blg:table-cell\b/.test(td.className);
+  const phoneOnly = (node: Element) => /(^|\s)lg:hidden(\s|$)/.test(node.className);
 
   it('repeat the maker above the robots for a phone and keep the maker column for wider screens', () => {
     for (const row of rows) {
       const [makerCell, robotsCell] = rowOf(row.id).querySelectorAll('td');
-      expect(makerCell.className, row.id).toMatch(/\bhidden\b.*\bsm:table-cell\b/);
+      expect(makerCell.className, row.id).toMatch(/\bhidden\b.*\blg:table-cell\b/);
       expect(text(makerCell)).toBe(row.maker);
       const phone = robotsCell.querySelector('[data-phone-maker]')!;
       expect(text(phone), row.id).toBe(row.maker);
-      expect(phone.className, row.id).toContain('sm:hidden');
+      expect(phone.className, row.id).toContain('lg:hidden');
     }
   });
 
@@ -235,7 +235,7 @@ describe('each row’s cells', () => {
       expect(robots.startsWith(row.robots.join(', ')), row.id).toBe(true);
       expect(formats).toBe(row.formats.join(', '));
       expect(repository).toContain(repositoryLink(row)!.text);
-      expect(repository).toContain(row.commit ? `${registerShortCommit(row)}, ${formatShortDate(row.commit.date)}` : 'no commit');
+      expect(repository).toContain(row.commit ? `${registerShortCommit(row)}, ${formatShortDate(row.commit.date)}` : `Checked ${formatShortDate(row.checked)}`);
       expect(licence).toBe(row.licence!.name);
       const anchor = rowOf(row.id).querySelector(`a[href="${licenceLink(row)!.href}"]`);
       expect(anchor?.textContent, row.id).toBe(row.licence!.name);
@@ -245,6 +245,11 @@ describe('each row’s cells', () => {
   it('link a git repository at its pinned commit and a download page as itself', () => {
     for (const row of rows.filter((r) => r.repository)) {
       const link = repositoryLink(row)!;
+      if (!row.commit) {
+        const source = row.sources.find(page => page.url === row.repository);
+        expect(link.text).toBe(source?.title ?? displayAddress(row.repository!));
+        expect(rowOf(row.id).querySelector(`time[datetime="${row.checked}"]`)).not.toBeNull();
+      }
       expect(link.href).toBe(row.commit ? `${row.repository}/tree/${row.commit.hash}` : row.repository);
       expect(rowOf(row.id).querySelector(`a[href="${link.href}"]`), row.id).not.toBeNull();
       if (row.commit) expect(registerShortCommit(row)).toBe(row.commit.hash.slice(0, 8));

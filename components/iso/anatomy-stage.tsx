@@ -15,7 +15,7 @@ import { numberText } from '@/components/ui/number-text';
  * so the stage keeps only the drawing and the band under it: the keys to
  * the drawing's marks and the interaction hint at the left and the live
  * readout aligned to the text edge (on a phone, on its own line under the
- * hint; components/iso/iso.css), in 12 px sans with mono numerals, then the
+ * hint; components/iso/iso.css), in the shared figure text styles, then the
  * status line that says how the figure was
  * made. The readout carries `data-readout`, which the kit's `useReadout`
  * writes each frame without a re-render.
@@ -131,7 +131,7 @@ export function AnatomyStage({ keys, story, hint, readout, status, viewWidth, cl
               data-instrument-legend=""
               data-figure-legend=""
               data-anatomy-keys=""
-              className="flex flex-wrap gap-x-4 font-sans text-[12px] leading-normal text-text-dim"
+              className="flex flex-wrap gap-x-4 font-sans text-sm leading-normal text-text-dim"
             >
               {keys.map((key) => (
                 <span key={key.words} data-legend-item="" data-legend-series={key.series}>
@@ -141,14 +141,14 @@ export function AnatomyStage({ keys, story, hint, readout, status, viewWidth, cl
             </span>
           ) : null}
           {story}
-          <span data-anatomy-hint="" className="font-sans text-[12px] leading-normal text-text-dim">
+          <span data-anatomy-hint="" className="font-sans text-sm leading-normal text-text-dim">
             {hint}
           </span>
           <span
             ref={readoutRef}
             data-figure-readout=""
             data-readout=""
-            className="text-left font-sans text-[12px] leading-normal tabular-nums text-text"
+            className="text-left font-sans text-base leading-normal tabular-nums text-text"
           >
             {plainReadout ? readout : numberText(readout)}
           </span>

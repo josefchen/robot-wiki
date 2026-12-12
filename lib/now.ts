@@ -115,6 +115,7 @@ export type ResolvedEnd = {
   value: number;
   display: string;
   sources: Cited[];
+  episodes?: { successes: number; total: number };
 };
 
 export type ResolvedTrajectory = Omit<Trajectory, 'earlier' | 'later' | 'alongside'> & {
@@ -134,6 +135,7 @@ function resolveEnd(trajectory: Trajectory, end: TrajectoryEnd): ResolvedEnd {
     value: endValue(end),
     display: formatEnd(trajectory, end),
     sources: endSources(end),
+    ...(end.basis === 'stated' && end.episodes ? { episodes: end.episodes } : {}),
   };
 }
 
@@ -154,6 +156,9 @@ export function resolveTrajectory(trajectory: Trajectory): ResolvedTrajectory {
 export function resolvedTrajectories(rows: readonly Trajectory[] = TRAJECTORIES): ResolvedTrajectory[] {
   return rows.map(resolveTrajectory);
 }
+
+/** Keep a full page of recent news visible before the earlier records. */
+export const VISIBLE_DEVELOPMENTS = 16;
 
 /** Developments newest first; rows on one day keep the data's order. */
 export function developmentsNewestFirst(rows: readonly Development[] = DEVELOPMENTS): Development[] {

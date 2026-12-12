@@ -1,9 +1,11 @@
 @import 'tailwindcss';
+@import './dm-sans.css';
 @import 'katex/dist/katex.min.css';
 @import '../components/motion/motion-tokens.css';
 @import '../components/motion/stage.css';
 @import '../components/iso/iso.css';
 @import '../components/motion/scene-equation.css';
+@import '../components/ui/comparison-field.css';
 
 /*
  * Robot Wiki runtime tokens (Tailwind v4 CSS-first), the Pantheon
@@ -19,6 +21,7 @@
  * live in lib/design-tokens.ts.
  */
 :root {
+  --font-dm-sans: 'DM Sans', 'DM Sans Fallback';
   --paper: #fafaf8;
   --paper-deep: #f0f3f6;
   --ink: #1c1c1a;
@@ -1038,7 +1041,7 @@ article > hr {
     align-self: start;
     max-height: calc(100dvh - var(--topbar-height) - 64px);
     overflow-y: auto;
-    padding-top: 4px;
+    padding-block: 4px;
     margin-top: 72px;
   }
 
@@ -1342,6 +1345,27 @@ article > hr {
   padding-right: 4px;
 }
 
+/* Give prose tables more room for each field on narrow phones. */
+@media screen and (max-width: 30rem) {
+  :is([data-article-body], .row-comparison) > [role='region'] > .booktabs :is(th, td):not(:first-child) {
+    padding-left: 0.375rem;
+  }
+
+  :is([data-article-body], .row-comparison) > [role='region'] > .booktabs :is(th, td):not(:last-child) {
+    padding-right: 0.375rem;
+  }
+}
+
+@media screen and (max-width: 22rem) {
+  [data-article-body] > [role='region'] > .booktabs :is(th, td):not(:first-child) {
+    padding-left: 0.25rem;
+  }
+
+  [data-article-body] > [role='region'] > .booktabs :is(th, td):not(:last-child) {
+    padding-right: 0.25rem;
+  }
+}
+
 .booktabs thead th {
   border-bottom: 1px solid var(--line-strong);
   color: var(--ink);
@@ -1357,6 +1381,11 @@ article > hr {
   padding-bottom: 12px;
 }
 
+/* A model and its compact licence row share one table entry. Separate the next maker at its first row. */
+.booktabs tr[data-register-row] ~ tr[data-register-row] {
+  border-block-start: 1px solid var(--color-border);
+}
+
 .booktabs caption {
   caption-side: bottom;
   padding-top: 12px;
@@ -1369,6 +1398,15 @@ article > hr {
 .booktabs [data-best],
 .booktabs [data-best] > * {
   font-weight: 600;
+}
+
+/* The open comparison note marks its matching column even without scripting. */
+[data-article-interactive="TeleopRigMatrix"]:has([data-rig-field="cost"][open]) .rig-cost,
+[data-article-interactive="TeleopRigMatrix"]:has([data-rig-field="recording"][open]) .rig-recording,
+[data-article-interactive="TeleopRigMatrix"]:has([data-rig-field="throughput"][open]) .rig-throughput,
+[data-article-interactive="TeleopRigMatrix"]:has([data-rig-field="embodimentGap"][open]) .rig-embodimentGap {
+  color: var(--ink);
+  font-weight: 500;
 }
 
 .booktabs .group-separator {
@@ -1572,6 +1610,38 @@ article > hr {
 .cite-label:hover,
 .prose .cite-label:hover {
   color: var(--ink);
+}
+
+/* Readers can see the destination beside the title, open a particular
+   citation, or show every address with one native checkbox. Paper copies
+   carry full URLs without asking the reader to operate the control. */
+.article-references [data-reference-host],
+.article-references [data-reference-passage] {
+  display: none;
+}
+
+.article-references [data-reference-id]:target::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -8px;
+  border-inline-start: 2px solid var(--ink);
+}
+
+@media screen {
+  .article-references [data-reference-id]:target [data-reference-passage] {
+    display: inline-block;
+    padding-block: 3px;
+  }
+
+  .article-references:has([data-reference-addresses]:not(:checked))
+    [data-reference-id]:not(:target) [data-reference-host] {
+    display: inline;
+  }
+
+  .article-references:has([data-reference-addresses]:not(:checked))
+    [data-reference-id]:not(:target) [data-reference-url] {
+    display: none;
+  }
 }
 
 .prose .cite-label {

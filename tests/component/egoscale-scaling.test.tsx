@@ -54,12 +54,12 @@ describe('EgoScaleScaling', () => {
     // Completion fit at 100k: 0.89, still below the 0.90 solved bar.
     expect(screen.getByTestId('completion-fit-readout')).toHaveTextContent('0.89');
     expect(screen.getByTestId('completion-fit-readout')).toHaveTextContent(
-      /below the solved bar/i,
+      /below the 90% reference line/i,
     );
     // The stage readout says the same value in plain words.
     expect(screen.getByTestId('completion-readout')).toHaveTextContent('0.89, or 89%');
     expect(screen.getByTestId('completion-readout')).toHaveTextContent(
-      /still below the bar for solved/i,
+      /below the 90% reference line/i,
     );
   });
 
@@ -74,7 +74,7 @@ describe('EgoScaleScaling', () => {
     expect(screen.getByTestId('projection-summary')).toHaveTextContent(
       /the most the study measured/i,
     );
-    expect(screen.getByTestId('completion-readout')).toHaveTextContent('71% of each task (a score of 0.71)');
+    expect(screen.getByTestId('completion-readout')).toHaveTextContent('71% (a score of 0.71)');
     expect(container.querySelector('[data-series-label-for="completion-fit"]')).toHaveTextContent('completion fit');
     expect(seriesEncodingViolations(container)).toEqual([]);
   });
@@ -87,7 +87,6 @@ describe('EgoScaleScaling', () => {
     expect(screen.getByTestId('loss-readout')).toHaveTextContent('0.0033');
     expect(screen.getByTestId('loss-readout')).toHaveTextContent('0.0150');
     // The completion fit exceeds 1.0, which is impossible.
-    expect(screen.getByTestId('impossible-note')).toBeInTheDocument();
     expect(screen.getByTestId('projection-summary')).toHaveTextContent(
       /impossible/i,
     );
@@ -96,14 +95,14 @@ describe('EgoScaleScaling', () => {
   it('crosses the solved bar between 100k and 200k hours', () => {
     render(<EgoScaleScaling />);
     expect(screen.getByTestId('completion-fit-readout')).toHaveTextContent(
-      /below the solved bar/i,
+      /below the 90% reference line/i,
     );
     setHorizon(200_000);
     expect(screen.getByTestId('completion-fit-readout')).toHaveTextContent('0.97');
     expect(screen.getByTestId('completion-fit-readout')).toHaveTextContent(
-      /past the solved bar/i,
+      /at or above the 90% reference line/i,
     );
-    expect(screen.getByTestId('completion-readout')).toHaveTextContent('0.97, or 97%, past the bar for solved');
+    expect(screen.getByTestId('completion-readout')).toHaveTextContent('0.97, or 97%, above the 90% reference line');
   });
 
   it('moves between the three presets and leaves them all unpressed off-preset', () => {
@@ -111,8 +110,11 @@ describe('EgoScaleScaling', () => {
     fireEvent.click(screen.getByTestId('egoscale-preset-twelve'));
     expect(screen.getByTestId('horizon-readout')).toHaveTextContent('250k h');
     expect(screen.getByTestId('egoscale-preset-twelve')).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByTestId('impossible-note')).toHaveTextContent(/would pass 100%/);
+    expect(screen.getByTestId('projection-summary')).toHaveTextContent(/impossible/);
+    const marker = screen.getByTestId('horizon-marker');
+    const crossing = [marker.getAttribute('cx'), marker.getAttribute('cy')];
     setHorizon(500_000);
+    expect([marker.getAttribute('cx'), marker.getAttribute('cy')]).toEqual(crossing);
     for (const id of ['measured', 'five', 'twelve']) {
       expect(screen.getByTestId(`egoscale-preset-${id}`)).toHaveAttribute('aria-pressed', 'false');
     }
@@ -139,22 +141,26 @@ describe('EgoScaleScaling', () => {
     showLaw();
     fireEvent.change(slider(), { target: { value: String(SLIDER_MAX) } });
     expect(screen.getByTestId('horizon-readout')).toHaveTextContent('1M h');
-    expect(screen.getByTestId('impossible-note')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /reset/i, hidden: true }));
     expect(screen.getByTestId('horizon-readout')).toHaveTextContent('100k h');
-    expect(screen.queryByTestId('impossible-note')).not.toBeInTheDocument();
+    expect(screen.getByTestId('projection-summary')).not.toHaveTextContent(/impossible/);
     expect(screen.queryByTestId('measured-loss-law')).not.toBeInTheDocument();
   });
 
-  it('exposes an accessible chart description that tracks the horizon', () => {
-    render(<EgoScaleScaling />);
-    const svg = screen.getByRole('img');
-    expect(svg).toHaveAttribute('aria-label', expect.stringContaining('100k'));
+  it.each([100_000, 250_000])('describes the current horizon across presets from a %i-hour start', (start) => {
+    render(<EgoScaleScaling defaultHorizonHours={start} />);
+    const chart = screen.getByRole('img');
+    setHorizon(20_000);
+    expect(chart).toHaveAccessibleDescription('At 20,000 hours the measured average task completion was 71%.');
+    setHorizon(100_000);
+    expect(chart).toHaveAccessibleDescription(/100,000 hours the completion trend predicts 89%/);
+    setHorizon(250_000);
+    expect(chart).toHaveAccessibleDescription(/250,000 hours the completion trend exceeds 100%/);
     setHorizon(1_000_000);
-    expect(screen.getByRole('img')).toHaveAttribute(
-      'aria-label',
-      expect.stringContaining('1M'),
-    );
+    showLaw();
+    expect(chart).toHaveAccessibleDescription(/1 million hours.*exceeds 100%.*validation loss would be 0.0033.*0.0150/);
+    setHorizon(20_000);
+    expect(chart).toHaveAccessibleDescription(/71%.*fitted validation loss is 0.0150 at this scale/);
   });
 
   it('states the validation-loss caveat and the band status in "How this was made"', () => {
@@ -180,7 +186,7 @@ describe('EgoScaleScaling', () => {
       /impossible/i,
     );
     expect(screen.getByTestId('projection-summary')).toHaveTextContent(
-      'At 250k hours a straight line would pass 100% (a score of 1.00), which is impossible.',
+      'At 250k hours a straight line would reach 100.01% task completion, which is impossible.',
     );
   });
 

@@ -112,7 +112,11 @@ describe('PerceptionErrorBudget served HTML', () => {
     const frame = new JSDOM(html).window.document.querySelector('[data-figure-frame]')!;
     expect(mainViewSymbolHits(frame)).toEqual([]);
     const { lines } = mainViewText(frame);
-    expect(lines).toContain('Slide the target away: the same tilt misses by more0.5 degrees at 0.50 meters · misses by 4.4 millimeters');
+    expect(frame.querySelector('input, button')).toBeNull();
+    expect(frame.querySelector('[data-perception-comparison]')?.textContent).toContain(
+      '4.4 millimeters at 0.50 meters and by 13.1 millimeters at 1.50 meters',
+    );
+    expect(lines).toContain('Camera tilt at the nearer target0.5 degrees at 0.50 meters · misses by 4.4 millimeters');
     expect(lines.some((line) => line.includes('root-sum-of-squares'))).toBe(false);
   });
 });

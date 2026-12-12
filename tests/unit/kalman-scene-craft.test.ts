@@ -203,7 +203,7 @@ describe('Kalman estimating rail scene craft', () => {
     expect(KALMAN_READOUTS).toHaveLength(SPANS.length);
     for (const line of KALMAN_READOUTS) expect(symbolHits(line), line).toEqual([]);
     expect(KALMAN_READOUTS[3]).toBe(`0.03 plus 62% of the way to 0.82 is 0.52`);
-    expect(KALMAN_READOUTS[4]).toBe('Jaws either side: guess 1.27 · reading 1.00 · blend 0.79');
+    expect(KALMAN_READOUTS[4]).toBe('Actual position 1.09 · reading missed by 0.27 · blend missed by 0.57');
   });
 
   it('writes the filter\'s own numbers, and they satisfy the rule they stand for', () => {

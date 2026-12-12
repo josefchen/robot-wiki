@@ -5,7 +5,7 @@ domain: manipulation
 slug: cross-embodiment
 order: 11
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-05"
 citations:
   - act-aloha-2023
   - pi0-2024
@@ -102,11 +102,17 @@ A gripper and a humanoid hand need different commands in one model. Actions have
 | Model | How it shares actions |
 | --- | --- |
 | Octo <Cite id="octo-2024" /> | One hand-motion format across 25 <Term id="open-x-embodiment">OXE</Term> datasets, small heads for new robots |
-| CrossFormer <Cite id="crossformer-2024" /> | Trains on 900K unaligned trajectories from 20 embodiments |
+| CrossFormer <Cite id="crossformer-2024" /> | Four sets of output weights produce commands for different kinds of movement. Ground and aerial navigation use the same set. |
 | HPT <Cite id="hpt-2024" /> | Maps each robot's sensors to a few shared tokens, across 52 datasets |
 | X-VLA <Cite id="x-vla-2025" /> | A learned prompt per data source tells the model which robot it is reading |
 | LAP <Cite id="lap-2026" /> | Low-level actions as words: over 50% average zero-shot success on unseen robots, about twice the strongest prior <Term id="vision-language-action-model">VLAs</Term> |
 | CIALLO <Cite id="ciallo-2026" /> | Adapts from one recording of 10 seconds or less; beat fully fine-tuned π0 on two real arms, 76.7% to 70.0%, with 20 demonstrations per task |
+
+### What transferred from a ground robot to a quadcopter?
+
+CrossFormer’s wheeled robot followed a route by predicting a point ahead of it on the ground. The researchers gave a Tello quadcopter the same two-dimensional waypoint commands and held its height fixed. The policy had seen no quadcopter training data. It could reuse the navigation inputs and outputs on a new body <Cite id="crossformer-2024" />.
+
+The authors tested three locations, with one flight per location for each policy. They scored the fraction of intermediate destinations reached. A flight that stops halfway can earn partial credit. The experiment leaves open how the robot would do if it also had to choose its altitude. [Flight protocol and scoring, pages 6 and 7](https://raw.githubusercontent.com/mlresearch/v270/main/assets/doshi25a/doshi25a.pdf#page=6)
 
 ## Motion Transfer: one checkpoint, three robots
 
@@ -140,7 +146,9 @@ A latent action is a learned code for the change between two video frames. LAPA 
 
 ## Recipes for learning from people
 
-EgoMimic treated human and robot data alike and observed that an hour of additional hand data helps more than one of robot data <Cite id="egomimic-2024" />. Physical Intelligence fine-tuned π0.5 <Cite id="pi05-2025" /> on human data (treating 3D hand positions as actions) along with robot data that is relevant to the task. It reports about twice the performance on four tasks that only have human demonstrations, without specifying the number of trials <Cite id="pi-human-to-robot-2025" />.
+EgoMimic used the same model of glasses for the human view and the robot’s main camera. Its policy learned from tracked hand positions and robot end-effector positions <Cite id="egomimic-2024" />. [How the bowl task scored progress](/data-hardware/data-bottleneck/#what-did-an-extra-hour-of-demonstrations-buy)
+
+Physical Intelligence fine-tuned π0.5 <Cite id="pi05-2025" /> on human data (treating 3D hand positions as actions) along with robot data that is relevant to the task. It reports about twice the performance on four tasks that only have human demonstrations, without specifying the number of trials <Cite id="pi-human-to-robot-2025" />.
 
 <Image id="phantom-human-video-robot-2025" />
 

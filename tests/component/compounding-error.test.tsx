@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
+import { CHART_DESCRIPTIONS } from '@/lib/chart-descriptions';
 import { seriesEncodingViolations, seriesEncodings, seriesNames } from '../helpers/series-encoding';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
@@ -39,7 +40,7 @@ describe('CompoundingError', () => {
     const { container } = render(<CompoundingError />);
     expect(container.querySelector('[data-figure-kicker]')?.textContent).toBe('Compounding error');
     expect(container.querySelector('[data-figure-title]')?.textContent).toBe(
-      'Twice the task: about four times as far off course',
+      'How drift adds up along a path',
     );
     const groups = container.querySelectorAll(':scope [data-figure-controls] > [data-preset-group]');
     expect(groups).toHaveLength(2);
@@ -47,7 +48,7 @@ describe('CompoundingError', () => {
     expect(screen.getByRole('button', { name: 'Twice as long (240 moves)' })).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByRole('button', { name: 'One move at a time' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: '25 moves per plan' })).toHaveAttribute('aria-pressed', 'false');
-    expect(screen.getByRole('button', { name: 'A teacher corrects it' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('button', { name: 'Pull back every 20 moves' })).toHaveAttribute('aria-pressed', 'false');
     const adjust = within(fold(container, 'adjust'));
     expect(adjust.getByRole('slider', { name: /per-step error/i })).toBeInTheDocument();
     expect(adjust.getByRole('slider', { name: /episode horizon/i })).toBeInTheDocument();
@@ -68,25 +69,39 @@ describe('CompoundingError', () => {
   it('annotates the doubled task as about four times the drift at the article mount', () => {
     const { container } = render(<CompoundingError defaultSteps={240} />);
     const note = container.querySelector('[data-figure-stage] [data-figure-annotation]');
-    expect(note?.textContent).toBe('Twice as long:about four times as far off course');
+    expect(note?.textContent).toBe('Twice the moves, about four times the total drift');
     expect(screen.getByTestId('accumulated-deviation-readout')).toHaveTextContent('1,505');
     expect(screen.getByTestId('half-deviation-readout')).toHaveTextContent('370');
+    for (const [component, idSuffix] of [
+      ['CompoundingError', 'bounds-description'],
+      ['CompoundingErrorRollout', 'rollout-description'],
+    ]) {
+      const record = CHART_DESCRIPTIONS.find(entry => entry.component === component);
+      const description = container.querySelector(`p[id$="-${idSuffix}"]`);
+      expect(record).toBeDefined();
+      expect(description?.textContent).toBe(record?.text);
+    }
     // The readout says it in plain words, from the same model sums.
     expect(container.querySelector('[data-readout]')?.textContent).toBe(
-      '240 moves · drift 1,505 toy units · the first 120 moves drift 370',
+      'Toy units of drift · 370 by move 120 · 1,505 by move 240',
     );
     expect(screen.getByTestId('robot-gripper')).toBeInTheDocument();
-    expect(container.querySelector('[data-figure-stage]')?.textContent).toContain('Groove: demonstrated path');
+    expect(container.querySelector('[data-figure-stage]')?.textContent).toContain('The groove marks the demonstrated path');
   });
 
-  it('a teacher keeps the drift growing only about as fast as the task', async () => {
+  it('distinguishes the sum from the last gap when the toy pulls the trace back', async () => {
     const user = userEvent.setup();
     const { container } = render(<CompoundingError defaultSteps={240} />);
-    await user.click(screen.getByRole('button', { name: 'A teacher corrects it' }));
+    await user.click(screen.getByRole('button', { name: 'Pull back every 20 moves' }));
     const note = container.querySelector('[data-figure-stage] [data-figure-annotation]');
-    expect(note?.textContent).toBe('Twice as long:about twice as far off course');
-    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('Twice the task: about twice as far off course');
-    expect(container.querySelector('[data-figure-caption]')).toHaveTextContent('about twice as far off course');
+    expect(note?.textContent).toBe('Twice the moves, about twice the total drift');
+    expect(container.querySelector('[data-figure-stage]')).toHaveTextContent('At each dot the gap shrinks by 75%.');
+    const last = screen.getByTestId('final-deviation-readout').textContent;
+    expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(`At the last move the trace is ${last} toy units from the groove.`);
+    const state = container.querySelector('details[data-chart-form="state"]');
+    expect(state).toHaveTextContent('75% every 20 moves');
+    expect(state).not.toHaveTextContent('DAgger');
+    expect(fold(container, 'method')).toHaveTextContent('training again on those labels');
   });
 
   it('increases the accumulated deviation as the error slider moves up', () => {
@@ -121,13 +136,13 @@ describe('CompoundingError', () => {
     expect(screen.getByRole('button', { name: 'One move at a time' })).toHaveAttribute('aria-pressed', 'false');
   });
 
-  it('the teacher drops the deviation readout and marks each correction', async () => {
+  it('the pullback drops the deviation readout and marks each correction', async () => {
     const user = userEvent.setup();
     const { container } = render(<CompoundingError />);
     const plain = readout();
-    await user.click(screen.getByRole('button', { name: 'A teacher corrects it' }));
+    await user.click(screen.getByRole('button', { name: 'Pull back every 20 moves' }));
     expect(readout()).toBeLessThan(plain);
-    expect(screen.getByRole('button', { name: 'A teacher corrects it' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Pull back every 20 moves' })).toHaveAttribute('aria-pressed', 'true');
     expect(container.querySelectorAll('[data-part="teacher-corrections"] [data-correction]')).toHaveLength(6);
   });
 
@@ -138,7 +153,7 @@ describe('CompoundingError', () => {
     fireEvent.change(screen.getByRole('slider', { name: /episode horizon/i }), {
       target: { value: '240' },
     });
-    await user.click(screen.getByRole('button', { name: 'A teacher corrects it' }));
+    await user.click(screen.getByRole('button', { name: 'Pull back every 20 moves' }));
     await user.click(screen.getByRole('button', { name: /reset/i }));
     expect(screen.getByTestId('accumulated-deviation-readout')).toHaveTextContent(initial ?? '');
     expect(screen.getByRole('slider', { name: /episode horizon/i })).toHaveValue('120');
@@ -159,7 +174,7 @@ describe('CompoundingError', () => {
     const table = container.querySelector('details[data-chart-data][data-chart-form="table"]');
     const desc = table?.previousElementSibling;
     expect(desc?.textContent).toMatch(/dashed curves/i);
-    expect(desc?.textContent).toMatch(/deviation/i);
+    expect(desc?.textContent).toMatch(/adds up the gap at each move/i);
     expect(table).toBeTruthy();
     expect(table?.querySelectorAll('tbody tr').length).toBe(6);
     const boundsImg = screen.getByRole('img', { name: /illustrative reference curves/i });
@@ -182,14 +197,14 @@ describe('CompoundingError', () => {
     expect(labText.length).toBeGreaterThan(60);
     expect(predText.length).toBeGreaterThan(60);
     expect(norm(labText)).not.toBe(norm(predText));
-    expect(predText).toMatch(/prediction-step reference panel/i);
+    expect(predText).toMatch(/follow the solid curve from 120 moves/i);
   });
 
   it('draws the copy-tracing bench: the slide sits at the model drift, the wash is split at half the task', () => {
     const { container } = render(<CompoundingError defaultSteps={240} />);
     const svg = container.querySelector('[data-anatomy-drawing] svg')!;
     expect(svg).toHaveAccessibleName(/copy-tracing bench/i);
-    expect(svg).toHaveAccessibleName(/slips of 5\.0 percent over 240 steps add up to 1505 units of drift/);
+    expect(svg).toHaveAccessibleDescription(/toy slip of 5\.0%.*across 240 moves the gaps add up to 1505 toy units/i);
     expect(svg.querySelectorAll('text, title, desc, foreignObject')).toHaveLength(0);
     expect(svg.querySelectorAll('[data-series]')).toHaveLength(0);
     expect(screen.getByTestId('drift-first-half').getAttribute('d')).toMatch(/^M/);
@@ -207,7 +222,7 @@ describe('CompoundingError', () => {
     fireEvent.click(run);
     expect(run).toHaveTextContent("Play the run");
     fireEvent.click(run);
-    fireEvent.click(screen.getByRole('button', { name: 'A teacher corrects it' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Pull back every 20 moves' }));
     expect(run).toHaveTextContent("Play the run");
   });
 });

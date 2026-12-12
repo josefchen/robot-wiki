@@ -7,16 +7,18 @@ engineers moving into robotics.
 
 ## What is inside
 
-- **57 articles** across seven domains: manipulation and learned policies, RL
+- **Articles across seven domains** cover manipulation and learned policies, RL
   and sim-to-real, world models, data and hardware, classical foundations,
   frontier problems and adjacent fields.
 - **About a hundred interactive figures**, twelve 3D explainers on
   [How robots work](https://robot-wiki.com/how-robots-work/) and a
   [playground](https://robot-wiki.com/playground/) for the SO-101 arm.
-- **1,800 sources** in one registry. Every number points to a paper, an
-  official document or a dataset card. Unknown values say "not disclosed".
-- **A market map** of 119 robotics companies, each with a source link, and a
-  glossary of 162 cited terms.
+- **Sources** for the articles include papers, technical reports, customer
+  accounts and dataset cards. The home page counts articles, sources and
+  glossary terms from the current edition.
+- **A market map** links robotics companies to their sources. The dated
+  [robotics overview](https://robot-wiki.com/now/) tracks releases, field
+  results and company developments.
 
 ## Run it
 

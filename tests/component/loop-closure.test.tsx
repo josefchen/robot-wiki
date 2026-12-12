@@ -31,13 +31,13 @@ describe('LoopClosure', () => {
     const lit = [...svg.querySelectorAll('[data-lit], [data-tone="lit"]')];
     expect(lit).toHaveLength(2);
     for (const part of lit) expect(part.closest('[data-part]')).toHaveAttribute('data-part', 'chain');
-    expect(svg.getAttribute('aria-label')).toMatch(/misses the start post by 2\.6 m/);
+    expect(svg).toHaveAccessibleDescription(/misses the start post by 2\.6 m/);
   });
 
   it('describes the drawing with the method paragraph that explains the table', () => {
     render(<LoopClosure />);
     const svg = screen.getByTestId('lc-drawing').querySelector('svg')!;
-    expect(document.getElementById(svg.getAttribute('aria-describedby') ?? '')).toHaveTextContent(/^The drawing is a chain-map table\./);
+    expect(document.getElementById(svg.getAttribute('aria-describedby')?.split(' ')[0] ?? '')).toHaveTextContent(/^The drawing is a chain-map table\./);
   });
 
   it('closes and opens the loop at once under reduced motion, in words', () => {
@@ -52,7 +52,7 @@ describe('LoopClosure', () => {
     expect(button).toHaveTextContent('Open the loop');
     expect(readout()).toHaveTextContent('Closed · 14 joints share 21 degrees · worst pose 0.12 m off');
     expect(slider()).toHaveAttribute('aria-valuetext', valueTextFor(1.5, true));
-    expect(drawing.querySelector('svg')!.getAttribute('aria-label')).toMatch(/the loop is closed: the lit bar's socket sits on the start post/);
+    expect(drawing.querySelector('svg')!).toHaveAccessibleDescription(/the loop is closed: the lit bar's socket sits on the start post/);
     fireEvent.change(slider(), { target: { value: '0.5' } });
     expect(drawing).toHaveAttribute('data-drift', '0.5');
     expect(drawing).toHaveAttribute('data-share', '1');

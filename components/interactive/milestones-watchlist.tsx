@@ -1,5 +1,6 @@
 'use client';
 
+import { useHydrated } from '@/components/ui/use-hydrated';
 import { useId, useRef, useState } from 'react';
 import { CiteRef } from '@/components/article/citation-records';
 import { TableScroll } from '@/components/ui';
@@ -129,6 +130,7 @@ function MilestoneDetail({ milestone }: { milestone: Milestone }) {
 }
 
 export function MilestonesWatchlist({ className }: { className?: string }) {
+  const hydrated = useHydrated();
   const [filter, setFilter] = useState<MilestoneFilter>('all');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const tileButtons = useRef<Array<HTMLButtonElement | null>>([]);
@@ -204,7 +206,7 @@ export function MilestonesWatchlist({ className }: { className?: string }) {
             ) : (
               <ul
                 data-testid="watchlist-tiles"
-                aria-label="Milestones. Tap one to read the evidence behind its status."
+                aria-label={hydrated ? "Milestones. Select one to read the evidence behind its status." : "Milestone status"}
                 className="m-0! mt-3 grid list-none grid-cols-1 gap-x-6 gap-y-3 p-0! sm:grid-cols-2 md:grid-cols-4"
               >
                 {visible.map((milestone, index) => {
@@ -225,6 +227,7 @@ export function MilestonesWatchlist({ className }: { className?: string }) {
                           tileButtons.current[index] = el;
                         }}
                         type="button"
+                        disabled={!hydrated}
                         aria-pressed={isSelected}
                         aria-labelledby={nameId}
                         aria-describedby={statusId}
@@ -235,7 +238,7 @@ export function MilestonesWatchlist({ className }: { className?: string }) {
                           isSelected ? 'border-text' : 'border-border-strong hover:border-text-dim',
                         )}
                       >
-                        <span aria-hidden="true" className="shrink-0 font-mono text-[12px] tabular-nums text-text-dim">
+                        <span aria-hidden="true" className="shrink-0 text-[12px] tabular-nums text-text-dim">
                           {String(MILESTONES.findIndex((m) => m.id === milestone.id) + 1).padStart(2, '0')}
                         </span>
                         <span className="flex min-w-0 flex-col gap-1">

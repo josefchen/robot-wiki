@@ -35,7 +35,7 @@ export const LADDER_ROWS: readonly { id: LadderRow; label: string }[] = [
 ];
 
 const POINTS: readonly LadderPoint[] = [
-  { rowId: 'so-arm101-pro-unassembled', label: 'SO-ARM101 Pro kit', row: 'arm', end: 'low', citationId: 'seeed-so-arm101-pro-2026' },
+  { rowId: 'so-arm101-pro-unassembled', label: 'SO-ARM101 Pro kit', row: 'arm', end: 'low', citationId: 'seeed-so-arm101-bundle-2026' },
   { rowId: 'so-arm101-pro-assembled', label: 'SO-ARM101 Pro, assembled', row: 'arm', end: 'low', citationId: 'seeed-so-arm101-pro-2026' },
   { rowId: 'widowx-ai', label: 'WidowX AI', row: 'arm', end: 'low', citationId: 'trossen-widowx-ai-2026' },
   { rowId: 'solo-ai', label: 'Solo AI', row: 'arm', end: 'low', citationId: 'trossen-ai-2026' },

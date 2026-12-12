@@ -125,9 +125,9 @@ describe('MpcVsRl', () => {
     const user = userEvent.setup();
     const { container } = render(<MpcVsRl />);
     const desc = container.querySelector('[data-chart-description]');
-    expect(desc?.textContent).toMatch(/both traces are an illustrative teaching model/i);
-    expect(desc?.textContent).toMatch(/re-solves iLQR/i);
-    expect(desc?.textContent).toMatch(/forward pass/i);
+    expect(desc?.textContent).toMatch(/traces come from a teaching model/i);
+    expect(desc?.textContent).toMatch(/recalculates its plan/i);
+    expect(desc?.textContent).toMatch(/runs its trained network once per step/i);
     const details = container.querySelector('details[data-chart-data]');
     expect(details).toHaveAttribute('data-chart-form', 'table');
     expect(details?.querySelectorAll('tbody tr').length).toBe(6);
@@ -144,7 +144,7 @@ describe('MpcVsRl', () => {
     for (const name of ['Heavy backpack', 'Sideways shove']) {
       await user.click(surprise(name));
       expect(svg.getAttribute('aria-label')).toMatch(/the robot that plans ahead .*, the robot that learned by practice /);
-      expect(desc()).toMatch(/^The robot that plans ahead runs MPC and the robot that learned by practice runs an RL policy: after a /);
+      expect(desc()).toContain(`The selected surprise is “${name}”`);
     }
   });
 });

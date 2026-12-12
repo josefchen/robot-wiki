@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { comparisonCell } from '../helpers/comparison-cell';
 import { HardwareGuide } from '@/components/interactive/hardware-guide';
 import { HARDWARE } from '@/data/hardware';
 
@@ -20,13 +21,14 @@ describe('HardwareGuide', () => {
       screen.getByRole('table', { name: /hardware entries/i }),
     ).toBeInTheDocument();
     expect(bodyRows()).toHaveLength(HARDWARE.length);
+    expect(screen.getAllByRole('rowheader')).toHaveLength(HARDWARE.length);
     for (const header of [
       /entry/i,
       /category/i,
       /price/i,
       /dof/i,
       /availability/i,
-      /source/i,
+      /distinction/i,
     ]) {
       expect(
         screen.getByRole('columnheader', { name: header }),
@@ -37,7 +39,7 @@ describe('HardwareGuide', () => {
   it('shows all five hardware families in the rendered rows', () => {
     render(<HardwareGuide />);
     const categoryCells = bodyRows().map(
-      (row) => within(row).getAllByRole('cell')[1].textContent,
+      (row) => comparisonCell(row, 'category').textContent,
     );
     for (const label of ['Arm', 'Humanoid', 'Hand', 'Sensor', 'Compute']) {
       expect(
@@ -50,17 +52,17 @@ describe('HardwareGuide', () => {
   it('carries an as-of note on every listed price', () => {
     render(<HardwareGuide />);
     for (const row of bodyRows()) {
-      const priceCell = within(row).getAllByRole('cell')[2];
+      const priceCell = comparisonCell(row, 'priceUsd');
       if (within(priceCell).queryByText('not disclosed', { exact: true })) continue;
       expect(
         priceCell.textContent,
         `price without as-of note: ${priceCell.textContent}`,
-      ).toMatch(/as of (?:[A-Z][a-z]{2} \d{4}|\d{4})/);
+      ).toMatch(/as of (?:(?:\d{1,2} )?[A-Z][a-z]{2} \d{4}|\d{4})/);
     }
     // Sanity: the guide actually renders priced rows.
     const priced = bodyRows().filter(
       (row) =>
-        !within(within(row).getAllByRole('cell')[2]).queryByText('not disclosed', { exact: true }),
+        !within(comparisonCell(row, 'priceUsd')).queryByText('not disclosed', { exact: true }),
     );
     expect(priced.length).toBeGreaterThan(10);
   });
@@ -70,18 +72,17 @@ describe('HardwareGuide', () => {
     // Tesla publishes no Optimus 3 price or DoF.
     const optimus = rowNamed(/Tesla Optimus 3/) as HTMLElement;
     expect(optimus).toBeDefined();
-    const cells = within(optimus).getAllByRole('cell');
-    expect(cells[2].textContent).toBe('not disclosed'); // price
-    expect(cells[3].textContent).toBe('not disclosed'); // DoF
+    expect(comparisonCell(optimus, 'priceUsd').textContent).toBe('not disclosed'); // price
+    expect(comparisonCell(optimus, 'dof').textContent).toBe('not disclosed'); // DoF
 
     // Boston Dynamics publishes no Atlas price.
     const atlas = rowNamed(/Atlas \(Electric\)/) as HTMLElement;
-    expect(within(atlas).getAllByRole('cell')[2].textContent).toBe(
+    expect(comparisonCell(atlas, 'priceUsd').textContent).toBe(
       'not disclosed',
     );
     // Atlas DoF is published: 56, not undisclosed.
     expect(
-      within(atlas).getAllByRole('cell')[3].textContent,
+      comparisonCell(atlas, 'dof').textContent,
     ).toMatch(/^56/);
   });
 
@@ -102,7 +103,7 @@ describe('HardwareGuide', () => {
     expect(bodyRows()).toHaveLength(15);
     expect(
       bodyRows().every(
-        (row) => within(row).getAllByRole('cell')[1].textContent === 'Humanoid',
+        (row) => comparisonCell(row, 'category').textContent === 'Humanoid',
       ),
     ).toBe(true);
 
@@ -120,7 +121,7 @@ describe('HardwareGuide', () => {
     expect(
       bodyRows().every(
         (row) =>
-          within(within(row).getAllByRole('cell')[2]).queryByText('not disclosed', { exact: true }) !== null,
+          within(comparisonCell(row, 'priceUsd')).queryByText('not disclosed', { exact: true }) !== null,
       ),
     ).toBe(true);
 
@@ -137,7 +138,7 @@ describe('HardwareGuide', () => {
   it('composes price and availability filters conjunctively', async () => {
     const user = userEvent.setup();
     render(<HardwareGuide />);
-    await user.click(screen.getByRole('button', { name: /^\$1k to \$10k$/i }));
+    await user.click(screen.getByRole('button', { name: /^\$1k to under \$10k$/i }));
     await user.click(screen.getByRole('button', { name: /^contact sales$/i }));
 
     // Bumi ($1,400 at launch) is the only contact-sales row in the $1k-$10k
@@ -194,7 +195,7 @@ describe('HardwareGuide', () => {
     });
     const prices = () =>
       bodyRows().map(
-        (row) => within(row).getAllByRole('cell')[2].textContent ?? '',
+        (row) => comparisonCell(row, 'priceUsd').textContent ?? '',
       );
     const known = () =>
       prices()
@@ -224,8 +225,8 @@ describe('HardwareGuide', () => {
     for (const button of buttons) {
       expect(button).toHaveAttribute('type', 'button');
     }
-    const groups = screen.getAllByRole('group');
-    expect(groups.length).toBe(4);
+    const filters = screen.getByRole('group', { name: 'Hardware filters' });
+    expect(within(filters).getAllByRole('group')).toHaveLength(4);
   });
 });
 
@@ -233,7 +234,7 @@ describe('HardwareGuide', () => {
 it('keeps the ACT paper ALOHA build cost beside an undisclosed USD cell with its own source', () => {
   render(<HardwareGuide />);
   const row = rowNamed('ALOHA 2')!;
-  const price = within(row).getAllByRole('cell')[2];
+  const price = comparisonCell(row, 'priceUsd');
   expect(within(price).getByText('not disclosed', { exact: true })).toBeInTheDocument();
   expect(price).toHaveTextContent('the original ALOHA bimanual setup cost $18k, $20k with optional add-ons such as cameras');
   expect(price).toHaveTextContent('no ALOHA 2 price published');

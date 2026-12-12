@@ -36,6 +36,13 @@ export const LINK_CHECK_EXCEPTIONS: LinkCheckException[] = [
     verifiedOn: '2026-09-23',
   },
   {
+    id: 'olivaw-seed-2026',
+    covers: ['title-mismatch'],
+    reason: 'The publisher uses its name, “b2venture”, as the HTML title of this story. The article heading gives the registered title.',
+    verifiedBy: 'Retrieved the registered URL on 4 December 2026. It returned HTTP 200. The visible heading is “Why We Invested in Olivaw”. The story is dated 3 December 2026 and its opening paragraph identifies b2venture as lead investor alongside xdeck and DnA Ventures.',
+    verifiedOn: '2026-12-04',
+  },
+  {
     id: 'gsn-standard-v3',
     covers: ['title-mismatch'],
     reason:

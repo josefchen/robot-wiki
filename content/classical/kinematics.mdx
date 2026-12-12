@@ -5,8 +5,9 @@ domain: classical
 slug: kinematics
 order: 1
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-06"
 citations:
+  - isaaclab-tilted-heading-2026
   - lavalle-2006
   - whitney-1969
   - modern-robotics-2017
@@ -85,6 +86,8 @@ The <Term id="denavit-hartenberg-parameters">Denavit-Hartenberg convention</Term
 
 <DhParameterTable className="my-6" />
 
+With all three angles at zero, the hand sits 2.30 upper-arm lengths to the right of the shoulder. Keep the elbow and wrist straight and turn the shoulder through 90°. The distance stays 2.30, and the hand now sits along the positive y axis in the arm’s plane.
+
 Unfortunately these parameters do not vary smoothly when neighboring joint axes are close to being parallel <Cite id="modern-robotics-2017" />. An alternative is Brockett's product of exponentials formula, which uses a screw motion for each joint and varies smoothly <Cite id="brockett-1984" /> <Cite id="okamura-park-1996" />.
 
 <Image id="puma-560-nasa-ames" />
@@ -117,6 +120,10 @@ Inverse kinematics refers to the process of computing the joints $q$ so that the
 
 <ExplainerFigure id="reaching" />
 
+Try the forward line first. At 56 cm from the model origin the cup is 52.1 cm horizontally from the base joint. Adding the lengths from that joint to the gripper tip gives an upper bound of 47.8 cm, even if every link could point straight at the cup. That proves this target is beyond the modeled arm <Cite id="so-arm100-repo-2026" />.
+
+A mark on the forward line means the tip finished within 1 cm of a tested target, 2.5 cm above the rim of the 6 cm cup. Grasping the cup would also require suitable finger orientation and contact. Keep the distance fixed and turn the cup around the base. The base joint has a turning limit, and the numerical solver depends on its starting pose. If a solve stops short, another starting pose can sometimes reach the same target <Cite id="modern-robotics-2017" /> <Cite id="trac-ik-2015" />.
+
 A closed-form solution exists for six-joint arms with concurrent wrist axes <Cite id="modern-robotics-2017" />. In fact, the inverse kinematics of any six-joint revolute arm can be formulated in terms of one polynomial that can be solved in 11 ms on average <Cite id="raghavan-roth-1993" /> <Cite id="manocha-canny-1994" />. A general iterative solution can be formulated in terms of the distance $\Delta x$ to the goal pose <Cite id="modern-robotics-2017" />:
 
 $$
@@ -137,9 +144,7 @@ $$
 
 ACT's [action chunks](/manipulation/action-chunking) represent 14 joint targets for two arms <Cite id="act-aloha-2023" />, and OpenVLA predicts a 7-dimensional hand action <Cite id="openvla-2024" />. Across 13,000 real rollouts, relative actions helped, actions in joint space led to more stable policies and actions in hand space generalized better <Cite id="action-space-design-2026" />.
 
-For networks, 5D and 6D rotations are continuous, unlike quaternions or Euler angles <Cite id="rotation-continuity-2018" />.
-
-Also: Diffusion Policy <Cite id="diffusion-policy-2023" />, GR00T N1 <Cite id="gr00t-n1-2025" />, GR00T N1.7 <Cite id="isaac-gr00t-repo-2026" />.
+Two nearly identical wrist poses can have very different Euler-angle labels near the wrap from 180 to −180 degrees. Zhou and colleagues describe continuous five- and six-number representations that a network can learn instead <Cite id="rotation-continuity-2018" />. The [action-space guide](/manipulation/action-spaces/) compares what Diffusion Policy and the GR00T models predict <Cite id="diffusion-policy-2023" /> <Cite id="gr00t-n1-2025" /> <Cite id="isaac-gr00t-repo-2026" />.
 
 ## Coordinate frames are an API
 
@@ -147,4 +152,15 @@ A hand [action](/manipulation/action-spaces) must include the frame, units, rota
 
 Geometry must be consistent across machines. LeRobot [calibrates](/classical/calibration) SO-101 robot arms so that the same pose gives the same readings, allowing policies trained on data from one robot to be deployed to another <Cite id="lerobot-so101-docs-2026" />. In the <Term id="teleoperation">teleoperation</Term> setup presented in GELLO, the leader arm copies the structure of the target robot arm <Cite id="gello-2023" />.
 
-Also: tf <Cite id="tf-library-2013" />, humanoid retargeting <Cite id="gmr-retargeting-2025" />.
+The ROS tf library keeps track of transforms between named frames <Cite id="tf-library-2013" />. [Motion retargeting](/rl-sim2real/motion-retargeting/) has a further problem. A human wrist may reach a point that a shorter robot arm cannot <Cite id="gmr-retargeting-2025" />.
+
+### Which way does a tilted robot face?
+
+Point a robot’s forward axis south, then roll it onto its side around that axis. Its forward arrow still points south on the floor map. Take east as zero degrees and north as positive 90 degrees. Isaac Lab Mimic uses this heading to steer and to place obstacles on a map <Cite id="isaaclab-tilted-heading-2026" />.
+
+| Robot pose | Heading on the floor map | Vertical part of the rotation vector |
+| --- | ---: | ---: |
+| Facing south, upright | −90° | −90° |
+| Facing south, rolled 90° | −90° | −69.3° |
+
+A rotation vector describes one turn about a tilted axis. Its vertical component gives the correct heading in the upright example. After the roll, using that component would put the end of a one-meter forward arrow about 36 cm from its intended point on the map. That distance comes from the two angles. Isaac Lab’s 5 December regression test checks the tilted pose and its forward direction in simulation. [Tilted pose and expected map direction](https://github.com/isaac-sim/IsaacLab/blob/6601e9dad387c76709bbc4a79f5ecc4161dc8b98/source/isaaclab_mimic/test/test_navigation_geometry.py#L111-L120)

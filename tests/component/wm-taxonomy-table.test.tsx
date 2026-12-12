@@ -10,16 +10,16 @@ describe('WmTaxonomyTable', () => {
     expect(rows).toHaveLength(6);
   });
 
-  it('names each paradigm identifiably', () => {
+  it('links each family to its article explanation and names the five fields', () => {
     render(<WmTaxonomyTable />);
-    expect(screen.getByText(/Dreamer-style/)).toBeInTheDocument();
-    expect(screen.getByText(/TD-MPC-style/)).toBeInTheDocument();
-    expect(
-      screen.getByText(/Action-conditioned generative video/),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/joint-embedding/)).toBeInTheDocument();
-    expect(screen.getByText(/Unified world-action/)).toBeInTheDocument();
-    expect(screen.getByText(/Structured world model/)).toBeInTheDocument();
+    for (const family of WM_PARADIGMS) {
+      expect(screen.getByRole('link', { name: family.short })).toHaveAttribute('href', '#' + family.section);
+    }
+    const selector = screen.getByRole('combobox', { name: 'Compare world models by' });
+    expect(selector).toHaveValue('predicts');
+    expect([...selector.querySelectorAll('option')].map((option) => option.textContent)).toEqual([
+      'Prediction', 'Representation', 'Training data', 'Example use', 'Systems',
+    ]);
   });
 
   it('populates the required cells for every row', () => {

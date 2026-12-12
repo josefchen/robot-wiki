@@ -5,7 +5,7 @@ domain: adjacent
 slug: drones
 order: 2
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-04"
 citations:
   - high-speed-flight-2021
   - swift-drone-racing-2023
@@ -28,6 +28,8 @@ citations:
   - vins-mono-2018
   - px4-2015
   - falanga-event-avoidance-2020
+  - chassagnol-pixel-latency-2025
+  - akanbi-collision-urgency-2026
   - racevla-2025
   - cognitivedrone-2025
   - deep-drone-acrobatics-2020
@@ -66,7 +68,6 @@ import { DroneDeliveryCounts } from '@/components/interactive/drone-delivery-cou
 
 import { PerceptionLatency } from '@/components/interactive/perception-latency';
 import { SwarmControlTable } from '@/components/mdx/swarm-control-table';
-import { SenseAvoid } from '@/components/motion/scenes/sense-avoid';
 
 import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
@@ -74,11 +75,28 @@ Aerial robotics builds and controls flying robots, ranging from delivery drones 
 
 <Image id="racing-quadrotor-minion-220-2016" />
 
-In one obstacle-avoidance study, the model’s speed limit varied with the camera’s delay and detection range <Cite id="falanga-latency-2019" />.
+When a camera reports an obstacle, the drone has already used some of the distance in which it could turn. In the figure, try changing sideways acceleration with the event camera selected. The model recalculates both speed and detection delay because the obstacle moves across the image at a different rate <Cite id="falanga-latency-2019" />.
 
 <PerceptionLatency className="my-6" />
 
-<SenseAvoid className="my-6" />
+<section id="sense-avoid" aria-labelledby="what-if-speed-stays-fixed">
+
+## What if speed stays fixed?
+
+  <p>Suppose it travels at 16 m/s and the obstacle comes into view 8 m ahead. That gives it half a second. The swerve in the 25 m/s² model takes 346 ms. Predict which delay leaves enough time.</p>
+  <div className="my-6">
+    <table className="booktabs text-left" aria-label="Time available for the same swerve at 16 meters per second">
+      <thead>
+        <tr><th scope="col">Delay</th><th scope="col">Time left</th><th scope="col">Margin</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">70 ms</th><td>430 ms</td><td className="whitespace-nowrap">84 ms to spare</td></tr>
+        <tr><th scope="row">200 ms</th><td>300 ms</td><td className="whitespace-nowrap">46 ms short</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The drone travels another 2.08 m during the extra 130 ms of waiting. To check either prediction in flight, a researcher would need to record when the obstacle was detected and how the aircraft moved.</p>
+</section>
 
 ## Flight simulates well
 
@@ -104,23 +122,28 @@ However, champion policies often crash immediately when deployed on a new track;
 
 ## The autonomy stack on a flying robot
 
-Autonomous flight requires a state estimator that does not rely on GPS. <Term id="visual-inertial-odometry">Visual-inertial odometry</Term> fuses one camera and a low-cost <Term id="imu">IMU</Term> into the pose and velocity the controller needs <Cite id="vins-mono-2018" /><Cite id="swift-drone-racing-2023" />. Inner-loop control on drones is often performed on PX4 since microcontrollers provide much lower latencies compared to Linux-based solutions <Cite id="px4-2015" />.
+A quadrotor corrects a tilt by changing the thrust of its rotors. Its attitude controller compares the estimated orientation with the requested one. In PX4 the inner loop uses angular velocity to correct the rotation <Cite id="mahony-multirotor-2012" /> <Cite id="px4-2015" />.
+
+Indoors, a drone may also need to estimate its position without GPS. <Term id="visual-inertial-odometry">Visual-inertial odometry</Term> fuses one camera and a low-cost <Term id="imu">IMU</Term> into the pose and velocity the controller needs <Cite id="vins-mono-2018" /><Cite id="swift-drone-racing-2023" />. Inner-loop control on drones is often performed on PX4 since microcontrollers provide much lower latencies compared to Linux-based solutions <Cite id="px4-2015" />.
 
 <Image id="dji-mavic-pro-in-flight" />
 
 ### Perception latency bounds the whole system
 
-The reaction time of a flying robot is limited by the latency of its perception. Obstacles detected at a distance $s$ when flying with velocity $v$ can only be avoided if $s/v - \tau$ (where $\tau$ is the latency) is larger than the time required to execute an evasive maneuver <Cite id="falanga-latency-2019" />. Event cameras only report changes in brightness per pixel and do not suffer from frame latency.
+At forward speed $v$, an obstacle entering sensing range $s$ is $s/v$ seconds away. A detection delay $\tau$ leaves $s/v - \tau$ seconds to move sideways. In the study’s model, the speed limit is the point where the maneuver uses every remaining instant. The calculation assumes a known obstacle size and an unobstructed sideways path <Cite id="falanga-latency-2019" />.
 
-| Camera | Sideways acceleration | Speed in the study’s model |
+| Sideways acceleration | Stereo, 70 ms | Event camera |
 | --- | --- | --- |
-| Stereo, 70 ms, 8 m range | 25 m/s² | About 19 m/s <Cite id="falanga-latency-2019" /> |
-| Stereo, 70 ms, 8 m range | 50 m/s² | About 25 m/s |
-| Event, 8 m range | 10 m/s² | 7% faster |
-| Event, 8 m range | 50 m/s² | 22% faster, 31.03 against 25.40 m/s |
-| Event against fastest stereo | 200 m/s² | 7 to 12% faster |
+| 10 m/s² | 12.95 m/s | 13.88 m/s |
+| 25 m/s² | 19.21 m/s | 21.94 m/s |
+| 50 m/s² | 25.40 m/s | 31.03 m/s |
+| 200 m/s² | 41.56 m/s | 62.06 m/s |
 
-In 2020 an event-camera quadrotor was able to avoid fast-moving obstacles using only onboard computation and perception <Cite id="falanga-event-avoidance-2020" />.
+These are the calculated limits at 8 m in Table I. Each event-camera row has its own delay. At 50 m/s² the model gives 31.03 m/s with the event camera and 25.40 m/s with the 70 ms stereo case. The authors’ physical experiment used a ball entering a 2 m sensing range <Cite id="falanga-latency-2019" />.
+
+An event camera reports changes in brightness at individual pixels. Bench measurements on three cameras found that the time to report a pixel change depends on lighting, camera settings and how many pixels respond <Cite id="chassagnol-pixel-latency-2025" />. A robot must then recognize the obstacle. In a separate hardware study, Falanga and colleagues reported 3.5 ms for their algorithm and demonstrated avoidance at relative speeds up to 10 m/s. That speed describes how fast the obstacle and aircraft approached one another <Cite id="falanga-event-avoidance-2020" />.
+
+A November 2026 study replayed a head-on ball encounter in two simulators. Each produced a successful dodge in a single run. The authors leave repeated trials, other approach angles and hardware tests open <Cite id="akanbi-collision-urgency-2026" />.
 
 Also: perception-aware control PAMPC <Cite id="pampc-2018" />.
 

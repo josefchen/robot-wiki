@@ -1,8 +1,10 @@
-import type { ReactNode } from 'react';
+'use client';
+
+import { useLayoutEffect, useRef, type ComponentPropsWithoutRef } from 'react';
 import { scrollRegionAttributes } from '@/lib/scroll-region.mjs';
 import { cx } from '@/lib/utils';
 
-type ScrollRegionProps = {
+type ScrollRegionProps = Omit<ComponentPropsWithoutRef<'div'>, 'tabIndex' | 'role'> & {
   /**
    * The id of an element whose text already names the content, such as a
    * table's own `<caption>` or a code sample's title bar. The region
@@ -13,38 +15,42 @@ type ScrollRegionProps = {
   labelledBy?: string;
   /** A name for content that has no visible label of its own. */
   label?: string;
-  className?: string;
-  children: ReactNode;
 };
 
-/**
- * A horizontal scroll container, with the three attributes that make it
- * usable without a pointer.
- *
- * Content wider than the reading column has to scroll inside its own box or
- * it widens the document; a box that scrolls has to be reachable by
- * keyboard or everything past its right edge is unreachable; and a box that
- * takes focus has to say what it is, or the keyboard reader lands on
- * something that announces nothing. Four interactive comparison tables
- * shipped with a bare `overflow-x-auto` div and none of the three, which is
- * invisible to an axe run at desktop width because the box only overflows
- * at 375px. Display equations and fenced code samples then shipped with the
- * tab stop and no name, which is the same defect one step along.
- *
- * `lib/scroll-region.mjs` owns the attributes, because the other two call
- * sites are a rehype pass that cannot import a React component.
- */
+/** Give keyboard readers a named scroll container when content exceeds the column. */
 export function ScrollRegion({
   labelledBy,
   label,
   className,
   children,
+  ...props
 }: ScrollRegionProps) {
-  const attributes = labelledBy
-    ? scrollRegionAttributes({ labelledBy })
-    : scrollRegionAttributes({ label: label ?? '' });
+  const nameId = labelledBy ?? props['aria-labelledby'];
+  const attributes = nameId
+    ? scrollRegionAttributes({ labelledBy: nameId })
+    : scrollRegionAttributes({ label: label ?? props['aria-label'] ?? '' });
+  const region = useRef<HTMLDivElement>(null);
+
+  // The server leaves the tab stop available for script-free scrolling.
+  // The table can change width independently when a reader changes columns.
+  useLayoutEffect(() => {
+    const box = region.current;
+    if (!box || typeof ResizeObserver === 'undefined') return;
+    const updateTabStop = () => {
+      if (box.clientWidth > 0) {
+        const canScroll = box.scrollWidth > box.clientWidth || box.scrollHeight > box.clientHeight;
+        box.tabIndex = canScroll ? 0 : -1;
+      }
+    };
+    updateTabStop();
+    const observer = new ResizeObserver(updateTabStop);
+    observer.observe(box);
+    for (const child of box.children) observer.observe(child);
+    return () => observer.disconnect();
+  }, [children]);
+
   return (
-    <div {...attributes} className={cx('overflow-x-auto', className)}>
+    <div {...props} {...attributes} ref={region} className={cx('overflow-x-auto', className)}>
       {children}
     </div>
   );

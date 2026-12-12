@@ -31,14 +31,14 @@ describe('DeltaFrame', () => {
     const lit = [...svg.querySelectorAll('[data-lit], [data-tone="lit"]')];
     expect(lit).toHaveLength(1);
     expect(lit[0]!.closest('[data-part]')).toHaveAttribute('data-part', 'ink');
-    expect(svg.getAttribute('aria-label')).toMatch(/read in the table's frame, running along the rails and ending 5 centimeters off it/);
+    expect(svg).toHaveAccessibleDescription(/read in the table's frame, running along the rails and ending 5 centimeters off it/);
     expect(screen.getByTestId('delta-frame-table')).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('describes the drawing with the method paragraph that explains the plotter', () => {
     render(<DeltaFrame />);
     const svg = screen.getByTestId('delta-frame-drawing').querySelector('svg')!;
-    expect(document.getElementById(svg.getAttribute('aria-describedby') ?? '')).toHaveTextContent(/^The drawing is a pen plotter\./);
+    expect(document.getElementById(svg.getAttribute('aria-describedby')?.split(' ')[0] ?? '')).toHaveTextContent(/^The drawing is a pen plotter\./);
   });
 
   it('turns the tool from the slider, in words: square to the table the two frames agree', () => {

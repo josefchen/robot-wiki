@@ -48,19 +48,19 @@ describe('PiGenerationTimeline', () => {
     expect(list.querySelector('[data-status], [data-state], [data-ui-state]')).toBeNull();
   });
 
-  it('opens on its takeaway with no symbols in the headline', () => {
+  it('names the downloadable models and explains the hosted alternative', () => {
     const { container } = render(<PiGenerationTimeline />);
     expect(
       container.querySelector('[data-figure-title]'),
-    ).toHaveTextContent('A new model every few months; three can be downloaded');
+    ).toHaveTextContent('Which π models can you download from openpi?');
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent(
       "Physical Intelligence's models",
     );
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      'only the first three are listed for download',
+      'filled points identify models in openpi',
     );
     const summary = screen.getByTestId('generation-download-summary');
-    expect(summary).toHaveTextContent("Physical Intelligence's releases A new model every few months Confirmed downloads Only the first three models No later model is listed for download; the newest are offered through a hosted API.");
+    expect(summary).toHaveTextContent("Downloadable checkpoints π0, π0-FAST and π0.5 Hosted access The Pi API beta runs a model on the lab's servers and returns actions to the caller.");
     expect(summary.closest('details')).toBeNull();
     expect(summary.tagName).toBe('DL');
     expect(within(summary).getAllByRole('term')).toHaveLength(2);
@@ -114,10 +114,11 @@ describe('PiGenerationTimeline', () => {
     const detail = screen.getByTestId('generation-detail');
     expect(detail).toHaveTextContent('π0.7');
     expect(detail).toHaveTextContent('Apr 2026');
-    expect(detail).toHaveTextContent(/trained model unverified/i);
+    expect(detail).toHaveTextContent(/checkpoint access · unverified/i);
     const sourceLine = screen.getByTestId('generation-source');
     expect(sourceLine).toHaveTextContent(/^Source for π0\.7:/);
-    const source = within(sourceLine).getByRole('link');
+    const [source, catalog] = within(sourceLine).getAllByRole('link');
+    expect(catalog.getAttribute('href')).toContain('Physical-Intelligence/openpi/blob/');
     expect(source).toHaveAttribute(
       'href',
       'https://www.pi.website/download/pi07.pdf',

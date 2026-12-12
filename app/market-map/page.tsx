@@ -46,7 +46,7 @@ export default function MarketMapPage() {
       <div data-pagefind-body {...materialAttributes('paper')} className="material-paper">
         <PageHeader
           title={title}
-          lead={`${COMPANIES.length} companies in six segments, each with its latest disclosed round or status and the sources behind it`}
+          lead={`Find the latest disclosed funding round or status for ${COMPANIES.length} robotics startups and established companies in six segments`}
           asOf={MARKET_MAP_AS_OF}
           section={{ ...MARKET_SECTION, current: '/market-map/' }}
         />

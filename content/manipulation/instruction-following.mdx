@@ -1,0 +1,150 @@
+---
+title: "Did the Robot Do as Asked?"
+description: "Test robot instruction following by changing which cup the arm should pick. Compare choosing the right object with finishing the job and using the requested hand."
+domain: manipulation
+slug: instruction-following
+order: 16
+status: published
+lastReviewed: "2026-12-06"
+citations:
+  - cuebridge-goal-pairs-2026
+  - manipscope-2026
+  - instructmove-2026
+  - rt1-2022
+  - rt2-2023
+  - bc-z-2022
+  - vima-2022
+  - octo-2024
+  - libero-2023
+  - calvin-2021
+  - libero-plus-2025
+  - benchmarking-manipulation-assumptions-2026
+  - robotwin-2-2025
+  - libero-cf-2026
+  - encoded-grounding-gap-2026
+  - instructions-retrieve-trajectories-2026
+  - clipport-2021
+  - robopoint-2024
+  - peract-2022
+  - hugem-2026
+  - roboinf-2026
+  - finevla-2026
+  - rt-h-2024
+  - bridgedata-v2-2023
+  - instruction-trajectory-mismatches-2026
+  - counteralign-2026
+  - rcva-2026
+  - saycan-2022
+  - voxposer-2023
+  - langsteer-2026
+  - simpler-2024
+  - roboarena-2025
+seeAlso:
+  - "manipulation/vla-models"
+  - "data-hardware/evaluation-crisis"
+  - "manipulation/hierarchical"
+---
+
+Put a red cup and a blue cup within reach. Ask for the red cup. The robot picks it up. It might have followed your words, or it might always reach left. Put the cups back in the same places and ask for blue. The two explanations now predict different picks. Researchers use this change of request to test which object a robot chooses <Cite id="manipscope-2026" /> <Cite id="instructmove-2026" />.
+
+## Two robots get two picks right
+
+These four trials are invented. Reset both cups after each pick. Swap their positions after the first two trials. Read down each robot’s column. When does its pick match the request?
+
+| Cup on left | Request | A picks | B picks |
+| --- | --- | --- | --- |
+| Red | Red | Red | Red |
+| Red | Blue | Red | Blue |
+| Blue | Red | Blue | Blue |
+| Blue | Blue | Blue | Red |
+
+<SelfCheck
+  prompt="Which robot gets both requests right in at least one layout?"
+  options={[
+    {
+      value: 'a',
+      label: 'Robot A only',
+      why: 'A always picks the cup on the left. That earns one correct pick in each layout.'
+    },
+    {
+      value: 'b',
+      label: 'Robot B only',
+      why: 'With red on the left, B picks red when asked for red and blue when asked for blue. It reverses both answers in the other layout.',
+      anchorHref: '#two-robots-get-two-picks-right',
+      anchorLabel: 'Read the four picks'
+    },
+    {
+      value: 'both',
+      label: 'Both robots',
+      why: 'Each gets two of four picks right. A splits those wins across layouts. Both of B’s wins occur with red on the left.'
+    }
+  ]}
+  answer="b"
+  takeaway="Counting picks gives both robots two out of four. Counting layouts with both requests correct gives B one and A zero."
+/>
+
+Notice what B does when blue is on the left. Changing the request changes its pick every time, and both picks are wrong. A test for instruction following needs the identity of the requested object and the identity of the one that moved.
+
+### Can a robot fail both requests and still look consistent?
+
+Guo and colleagues gave a physical Cobot Magic two goals from the same starting scene. They changed the object to move or its destination. Each version of their policy made **126 attempts in 63 pairs**. The pairs included seven ways to specify the goal, among them a video of a person doing the task. The model’s weights stayed fixed during each test <Cite id="cuebridge-goal-pairs-2026" />.
+
+One version used a training rule called *anchoring*. When the researchers hid the goal cue, the rule discouraged training updates that changed the predicted action. The table counts how often each version completed both goals, one goal or neither.
+
+| Goals completed in a pair | Without anchoring | With anchoring |
+| --- | --- | --- |
+| Both | 13 | 17 |
+| One | 26 | 22 |
+| Neither | 24 | 24 |
+
+The authors count a pair as inconsistent when exactly one attempt succeeds. With anchoring, 44.4% of the 126 attempts succeeded and 34.9% of the 63 pairs split. That gives 56 successful attempts. The 22 split pairs account for one success each, leaving 34 successes in **17 pairs**. Both versions failed both requests in 24 pairs. Those failures also count as consistent. [Paired trials and scoring rule, table 4](https://arxiv.org/html/2612.01901v1#S4.T4)
+
+## What to keep fixed
+
+Give the robot two reachable targets and specify a request that singles out each one. Hold the camera and the initial arm pose fixed while you change the request. Then swap the objects and repeat. Swapping tests whether the robot uses the object's color or its place. Rewording “pick up the red cup” as “lift the red cup” tests a different prediction. The chosen cup should stay the same. InstructMove builds scenes with several plausible choices. LIBERO-Plus tests changes including the wording and the camera view <Cite id="instructmove-2026" /> <Cite id="libero-plus-2025" />.
+
+A new sentence can also ask for a new skill. RT-1 tested familiar and unseen instructions on physical robots. RT-2 asked robots to use knowledge from image and text training to interpret new requests. Both are reasons to try unfamiliar words. To tell whether a word selects the cup, keep the required lift within the robot’s repertoire <Cite id="rt1-2022" /> <Cite id="rt2-2023" />.
+
+Record what else conveyed the goal. BC-Z can take a video of a person doing the task. Octo accepts a goal image as an alternative to text. VIMA can put pictures inside the prompt itself. If a picture already identifies the red cup, changing the words alone can give the robot two conflicting requests <Cite id="bc-z-2022" /> <Cite id="octo-2024" /> <Cite id="vima-2022" />.
+
+## Count a choice separately from a finish
+
+In ManipScope, researchers replayed ten starting layouts in each of ten simulated scenes built with RoboTwin 2.0. They asked for each candidate object in turn. On these picking tasks, the first candidate to move at least 5 cm counted as the robot's choice. Choosing a block could earn credit even if the robot later dropped it <Cite id="manipscope-2026" /> <Cite id="robotwin-2-2025" />.
+
+The ten checkpoints shared the same 100 layouts. Across those **1,000 tests, 39 passed every request**. How hard is a perfect set by chance? With two candidates, flipping a fair coin for each pick gives a one-in-four chance of getting both requests right. With three candidates, three independent guesses get all three right only once in 27 sets on average. Across the study’s mix of scenes the chance score was about 16%. A robot that always picks the same object scores zero on this measure. These numbers describe this simulation and this rule for observing a choice <Cite id="manipscope-2026" />.
+
+The score also depends on what the benchmark lets a robot infer from the scene. LIBERO varies tasks across suites, while CALVIN chains together tasks given in words in simulation <Cite id="libero-2023" /> <Cite id="calvin-2021" />. An independent audit trained a model without a language encoder and obtained high LIBERO scores. LIBERO-CF tests other feasible requests on the same scene and scores contact with the newly requested object. Read the event definition when comparing its results with ManipScope. A fingertip can brush a cup without moving it 5 cm <Cite id="benchmarking-manipulation-assumptions-2026" /> <Cite id="libero-cf-2026" />.
+
+## The right object can still end up on the floor
+
+Watch where the arm heads, which object it moves and where the object ends up. Jiang and colleagues changed the requested target in six physical scenes. Their π0.5 approached or attempted the newly requested object in 10.8% of trials and completed the job with it in 5.8%. In the same trials it completed the job with the originally requested object in 74.2%. The authors scored the old and new targets separately <Cite id="encoded-grounding-gap-2026" />.
+
+A missed lift after a correct pick gives you a different place to look. CLIPort separates identifying what the request refers to from locating a precise pick and placement. RoboPoint predicts points in an image that satisfy spatial instructions. PerAct predicts a gripper action in a three-dimensional grid. Comparing a pointing response with the object the hand actually moves can help locate the error <Cite id="clipport-2021" /> <Cite id="robopoint-2024" /> <Cite id="peract-2022" />. A change in arm motion by itself settles little. In a separate study, changing the words sometimes triggered another familiar trajectory even when that trajectory also missed the requested goal <Cite id="instructions-retrieve-trajectories-2026" />.
+
+## The basket can hide a missed handover
+
+In the December HuGEM preprint, a physical Unitree G1 worked at a table with its lower body fixed. On each of 12 setups, the researchers gave two instructions. One asked for a direct move into the basket. The other asked the robot to pick up the same object with the opposite hand and pass it across. The starting layout and the basket were the same. A person reset the objects between attempts. The robot had up to three attempts per condition <Cite id="hugem-2026" />.
+
+Each row covers 24 conditions. The last column counts a finish in the basket **with every requested detail**. The counts come from [the paper’s results table](https://arxiv.org/html/2612.05026v1#S4.T6) <Cite id="hugem-2026" />.
+
+| Training instructions | In basket | As requested |
+| --- | --- | --- |
+| Detailed only | 22/24 | 22/24 |
+| Mixed, standard budget | 23/24 | 15/24 |
+| Mixed, double budget | 24/24 | 12/24 |
+
+“Mixed” means the training examples included both brief goals and detailed requests. The double-budget policy saw both descriptions of every recording and took twice as many training steps <Cite id="hugem-2026" />.
+
+All 24 conditions in the last row end at the right basket. A photograph of the final layout cannot tell you which 12 followed the request. You need a record of which hand picked the object up and whether it passed to the other hand. The paper gives conditions passed within its retry rule. First-attempt success would need a separate count <Cite id="hugem-2026" />.
+
+RoboInF checks the order of events and contacts in simulation when several routes reach the same end state. FineVLA labels details such as the arm and approach direction in demonstrations. RT-H lets a person correct a movement by specifying an intermediate action. Each makes it possible to ask what happened before the object arrived <Cite id="roboinf-2026" /> <Cite id="finevla-2026" /> <Cite id="rt-h-2024" />.
+
+## What to try after a wrong pick
+
+First read the demonstration label alongside the recording. BridgeData V2 supports learning from language descriptions or goal images. A clip of a successful blue-cup lift paired with the words “pick up red” would teach the wrong association. One study audited mismatched instructions in robot data. CounterAlign deliberately pairs actions with mismatched instructions as negative training examples. The same pairing has opposite meanings depending on its training label <Cite id="bridgedata-v2-2023" /> <Cite id="instruction-trajectory-mismatches-2026" /> <Cite id="counteralign-2026" />.
+
+You can also change what a policy sees during training. RCVA edited the objects in recorded images together with their instructions while retaining compatible arm movements. Its authors tested the resulting policies on hardware with three competing objects in view and reported target choice separately from task completion <Cite id="rcva-2026" />.
+
+Or supply the target explicitly and see whether the arm can finish. SayCan checks which named skills a robot can execute. VoxPoser turns language into spatial maps for planning. LangSteer uses such maps to steer a policy at execution time. If the arm succeeds after someone points out the cup, that establishes something about its ability to carry out the lift. Test the unaided choice again to measure progress on interpreting the request <Cite id="saycan-2022" /> <Cite id="voxposer-2023" /> <Cite id="langsteer-2026" />.
+
+For a physical claim, repeat the paired requests on hardware and record the resets. SIMPLER compared simulated runs with physical ones for specified setups. RoboArena uses blinded pairwise comparisons on real robots to rank policies across varied settings <Cite id="simpler-2024" /> <Cite id="roboarena-2025" />. For the two-cup question, the most informative entry in the log is small enough to write by hand. With the cups put back in the same places, what did the robot pick when you asked for the other one?

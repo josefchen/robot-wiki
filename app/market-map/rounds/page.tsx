@@ -5,6 +5,7 @@ import { RoundsFigure } from '@/components/rounds/rounds-figure';
 import { ContextLines, MonthRow, RoundsHeadline } from '@/components/rounds/rounds-summary';
 import {
   CorporateEventsTable,
+  EarlierRoundsTable,
   EuropeInvestorsTable,
   InvestorsTable,
   ListingsTable,
@@ -67,7 +68,7 @@ function Section({
 }
 
 export default function RecentRoundsPage() {
-  const july = monthUnconfirmedText();
+  const uncertain = monthUnconfirmedText();
   return (
     <div
       data-page-frame="frame:map"
@@ -99,6 +100,11 @@ export default function RecentRoundsPage() {
 
       <Section id="timeline">
         <RoundsFigure />
+        <p className={LEAD}>
+          Two closed rounds illustrate the gaps. <a className="underline" href="#round-olivaw-2026-12-03">Olivaw</a> gave no amount.
+          {' '}<a className="underline" href="#round-sunrising-ai-2026-11-30">SunRising AI</a> reported several hundred million yuan.
+          Neither supplies a number to plot.
+        </p>
       </Section>
 
       <Section id="by-month" lead="Closed rounds by calendar month, borderline rows left out, as in the total above.">
@@ -110,16 +116,21 @@ export default function RecentRoundsPage() {
         <div className="mt-6">
           <RoundsTable />
         </div>
-        <h3 className={SUBHEAD}>{july.heading}</h3>
-        <p className={LEAD}>{july.sentence}</p>
-        <div className="mt-6">
-          <MonthUnconfirmedTable />
-        </div>
+        {uncertain && (
+          <>
+            <h3 className={SUBHEAD}>{uncertain.heading}</h3>
+            <p className={LEAD}>{uncertain.sentence}</p>
+            <div className="mt-6">
+              <MonthUnconfirmedTable />
+            </div>
+          </>
+        )}
+        <EarlierRoundsTable />
       </Section>
 
       <Section
         id="listings-and-exits"
-        lead="Stock market listings and company sales are not venture rounds and stay out of every total."
+        lead="These selected listings, sales and shutdowns from 2026 are recorded separately from venture funding."
       >
         <h3 className={SUBHEAD}>Listings</h3>
         <div className="mt-4">

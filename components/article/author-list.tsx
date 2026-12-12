@@ -51,40 +51,42 @@ export function AuthorList({
     setExpanded(true);
   }, [id]);
 
-  if (authors.length <= AUTHORS_SHOWN) {
-    return (
-      <>
-        <span data-author-names>{authors.join(', ')}</span>
-        {trailing}
-      </>
-    );
-  }
-
   const hidden = authors.length - AUTHORS_SHOWN;
+  const names = hidden > 0 && !expanded
+    ? `${authors.slice(0, AUTHORS_SHOWN).join(', ')}, and ${hidden} more`
+    : authors.join(', ');
 
   return (
     <>
-      <span data-author-names>
-        {expanded
-          ? authors.join(', ')
-          : `${authors.slice(0, AUTHORS_SHOWN).join(', ')}, and ${hidden} more`}
-      </span>
-      {trailing}{' '}
-      <button
-        data-brand-control-id="control:secondary-action"
-        data-author-toggle={id}
-        type="button"
-        aria-expanded={expanded}
-        onClick={() => setExpanded((value) => !value)}
-        // No colour transition: the control re-renders on toggle, and a
-        // tweened colour is sampled mid-flight by contrast checkers (and by a
-        // reader) as a near-black button against the dark surface.
-        className="inline-flex min-h-6 cursor-pointer items-center font-sans text-[13px] text-text-dim underline decoration-dotted decoration-border-strong underline-offset-[3px] hover:text-text hover:decoration-text-dim"
-      >
-        {expanded
-          ? `Show ${AUTHORS_SHOWN} authors`
-          : `Show all ${authors.length} authors`}
-      </button>
+      <p>
+        <span data-author-names>{names}</span>
+        {trailing}
+        {hidden > 0 && (
+          <>{' '}
+            <button
+              data-brand-control-id="control:secondary-action"
+              data-author-toggle={id}
+              type="button"
+              aria-expanded={expanded}
+              onClick={() => setExpanded((value) => !value)}
+              // Keep the control's ink steady while the byline reflows.
+              className="inline-flex min-h-6 cursor-pointer items-center font-sans text-[13px] text-text-dim underline decoration-dotted decoration-border-strong underline-offset-[3px] hover:text-text hover:decoration-text-dim [@media(scripting:none)]:hidden"
+            >
+              {expanded ? `Show ${AUTHORS_SHOWN} authors` : `Show all ${authors.length} authors`}
+            </button>
+          </>
+        )}
+      </p>
+      {hidden > 0 && (
+        <noscript>
+          <details className="mt-1">
+            <summary className="min-h-6 cursor-pointer underline decoration-dotted underline-offset-[3px]">
+              {hidden} remaining {hidden === 1 ? 'author' : 'authors'}
+            </summary>
+            <span>{authors.slice(AUTHORS_SHOWN).join(', ')}</span>
+          </details>
+        </noscript>
+      )}
     </>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ChartDescription } from '@/components/ui/chart-description';
+import { useHydrated } from '@/components/ui/use-hydrated';
 import {
   ControlField,
   ControlLabel,
@@ -42,8 +43,8 @@ import { cx } from '@/lib/utils';
  * Conditioning illustrates a requested distribution, not guaranteed removal
  * of a failure. Numeric calculations are unchanged.
  *
- * The stage draws one numbered marker per step, the value score as "chance this
- * ends well" with worded ends, and one note: the arc from the failed lock
+ * The stage draws one numbered marker per step, the illustrative score
+ * with worded ends, and one note: the arc from the failed lock
  * back to the crooked grip. It settles at the end of the episode; Play runs
  * it from the start. A two-way toggle swaps the attempt for what the robot
  * learns from it; the execution view and the time slider sit in
@@ -93,7 +94,7 @@ const STEP_NAME: Record<string, string> = {
   outcome: 'No coffee',
 };
 
-const NOTE_LINES = ['Tag each step: shaded hurts, clear helps;', 'crooked grip caused failure 20 seconds later'] as const;
+const NOTE_LINES = ['The lock fails 20 seconds', 'after the crooked grip'] as const;
 
 /** Round to 2 decimals so SSR HTML and client hydration serialize identically. */
 const f = (v: number) => Number(v.toFixed(2));
@@ -139,12 +140,7 @@ const stepNumber = (id: string) => {
   return index === -1 ? STEP_ORDER.length + 1 : index + 1;
 };
 
-/**
- * The step marker, drawn in a 24-unit box: the step's number in the mono
- * face, like a numbered list, the same mark for every step, so the drawing
- * stays a diagram rather than a row of pictograms. A step that hurt reads
- * in ink, the others muted.
- */
+/** Number the same five steps in the timeline and both lists. */
 function StepIcon({ id, bad = false }: { id: string; bad?: boolean }): ReactNode {
   return (
     <text
@@ -156,16 +152,15 @@ function StepIcon({ id, bad = false }: { id: string; bad?: boolean }): ReactNode
       fontSize={CHART_TYPE.readoutPx}
       fill={bad ? CHART_STRUCTURE.label : CHART_STRUCTURE.labelSecondary}
     >
-      {String(stepNumber(id)).padStart(2, '0')}
+      {stepNumber(id)}
     </text>
   );
 }
 
-/** The step number for the HTML views, in the mono face like a numbered list. */
 function InlineStepIcon({ id, bad }: { id: string; bad: boolean }) {
   return (
-    <span aria-hidden="true" data-step-number="" className={cx('w-6 shrink-0 font-mono text-[13px] tabular-nums', bad ? 'text-text' : 'text-text-dim')}>
-      {String(stepNumber(id)).padStart(2, '0')}
+    <span aria-hidden="true" data-step-number="" className={cx('w-6 shrink-0 text-sm tabular-nums', bad ? 'text-text' : 'text-text-dim')}>
+      {stepNumber(id)}
     </span>
   );
 }
@@ -176,6 +171,7 @@ export function AdvantageScrubber({ className }: { className?: string }) {
   const [playhead, setPlayhead] = useState(EPISODE_LENGTH_S);
   const [playing, setPlaying] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
+  const hydrated = useHydrated();
   const frame = useRef<number | null>(null);
 
   const tagged = taggedSegments();
@@ -187,6 +183,7 @@ export function AdvantageScrubber({ className }: { className?: string }) {
   const highlight = roleColour('highlight');
   const failureSeen = playhead >= CREDIT_ASSIGNMENT.failureAtS;
   const settled = playhead >= EPISODE_LENGTH_S;
+  const atGrip = view === 'episode' && playhead === CREDIT_ASSIGNMENT.blamedAtS;
   // A view switch swaps the whole stage, so the reader who made it hears one sentence for the new view.
   const [viewNote, setViewNote] = useState('');
 
@@ -222,13 +219,22 @@ export function AdvantageScrubber({ className }: { className?: string }) {
     stop();
     setView('episode');
     if (reducedMotion) {
-      setPlayhead(EPISODE_LENGTH_S);
+      const instant = atGrip ? CREDIT_ASSIGNMENT.failureAtS : CREDIT_ASSIGNMENT.blamedAtS;
+      setPlayhead(instant);
+      setViewNote(atGrip
+        ? `At ${instant} seconds the handle fails to lock.`
+        : `At ${instant} seconds the gripper holds the handle at an angle.`);
       return;
     }
+    const motionPreference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     setPlaying(true);
     setPlayhead(0);
     const start = performance.now();
     const step = (now: number) => {
+      if (motionPreference?.matches) {
+        stop();
+        return;
+      }
       const progress = Math.min(1, (now - start) / PLAY_MS);
       setPlayhead(Math.round(progress * EPISODE_LENGTH_S * 2) / 2);
       if (progress < 1) {
@@ -318,6 +324,11 @@ export function AdvantageScrubber({ className }: { className?: string }) {
     setPlayhead(EPISODE_LENGTH_S);
   }
 
+  const comparisonLabel = atGrip
+    ? `Show failure at ${CREDIT_ASSIGNMENT.failureAtS} s`
+    : `Show grip at ${CREDIT_ASSIGNMENT.blamedAtS} s`;
+  const playbackLabel = playing ? 'Pause' : 'Play';
+
   // Declared ahead of the plot: the accessible-name baseline seals
   // aria-label expressions by their order in this file.
   const controls = (
@@ -329,7 +340,7 @@ export function AdvantageScrubber({ className }: { className?: string }) {
         onClick={playing ? stop : play}
         className={INSTRUMENT_TOGGLE_CLASS}
       >
-        {playing ? 'Pause' : 'Play'}
+        {reducedMotion ? comparisonLabel : playbackLabel}
       </button>
       <PresetGroup<string>
         label="Show"
@@ -528,7 +539,7 @@ export function AdvantageScrubber({ className }: { className?: string }) {
         fontSize={CHART_TYPE.tickPx}
         fill={CHART_STRUCTURE.labelSecondary}
       >
-        likely
+        higher
       </text>
       <text
         x={PLOT.left + 2}
@@ -536,7 +547,7 @@ export function AdvantageScrubber({ className }: { className?: string }) {
         fontSize={CHART_TYPE.tickPx}
         fill={CHART_STRUCTURE.labelSecondary}
       >
-        unlikely
+        lower
       </text>
 
       {/* Value trace: the full episode faint, the elapsed part at trace weight,
@@ -550,7 +561,7 @@ export function AdvantageScrubber({ className }: { className?: string }) {
           fill={valueColour}
           fontWeight={600}
         >
-          Chance this ends well
+          Illustrative value score
         </text>
         <polyline
           points={tracePoints(EPISODE_LENGTH_S)}
@@ -655,9 +666,9 @@ export function AdvantageScrubber({ className }: { className?: string }) {
     <div data-testid="execution-view" className="px-1 pt-2 pb-3 font-sans text-sm">
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="text-text-dim">Asked for</span>
-        <span className="font-mono text-[13px] text-text">task: make espresso</span>
+        <span className="font-medium text-text">task: make espresso</span>
         <span aria-hidden="true" className="text-text-dim">·</span>
-        <span className="font-mono text-[13px] text-text">advantage: high</span>
+        <span className="font-medium text-text">advantage: high</span>
       </div>
       <p className="mt-2 max-w-[65ch] leading-relaxed text-text-dim">
         When it runs, the robot is asked to act like its &ldquo;helped&rdquo; examples. The default
@@ -693,9 +704,9 @@ export function AdvantageScrubber({ className }: { className?: string }) {
       figureId="advantage-scrubber"
       className={className}
       kicker="Advantage tags"
-      heading="Helping and hurting tags reveal the earlier crooked grip"
-      controls={controls}
-      adjust={adjust}
+      heading="When did the grip go wrong?"
+      controls={hydrated ? controls : undefined}
+      adjust={hydrated ? adjust : undefined}
       stage={
         <FigureStage>
           {/* The attempt's drawing stays mounted under the other views, invisible
@@ -719,12 +730,12 @@ export function AdvantageScrubber({ className }: { className?: string }) {
           </span>
         </FigureStage>
       }
-      caption="Tagging each step as helping or hurting traces the failed handle lock to a crooked grip 20 seconds earlier."
+      caption="The handle sits crooked at 12 s and fails to lock at 32 s. Shaded steps lose score in this invented episode."
       method={
         <>
           <div>
-            Advantage is the change in value score across a step, the chance the attempt ends well,
-            starting at V = 30 on an arbitrary scale.
+            The toy starts at V = 30 on an arbitrary scale. Each tag uses the score at the end
+            of the step minus the score at its start.
           </div>
           <ul className="m-0! grid list-none gap-1.5 p-0!" data-testid="advantage-steps">
             {tagged.map((segment) => (
@@ -739,8 +750,10 @@ export function AdvantageScrubber({ className }: { className?: string }) {
             ))}
           </ul>
           <div>
-            The episode follows the Recap blog&apos;s portafilter example; its scores and timings are
-            illustrative, and Recap&apos;s own estimator is more involved.
+            Recap’s value function uses remaining steps and a penalty for failed attempts. It
+            includes rewards when estimating advantage and uses a task-specific threshold to assign
+            the label. This example assigns
+            the crooked grip as the cause. A score drop on its own would leave that cause open.
           </div>
           {description}
         </>

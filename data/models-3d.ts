@@ -22,6 +22,7 @@ export const MODELS_3D: Model3d[] = [
     id: 'so-101',
     maker: 'The Robot Studio',
     product: 'SO-101',
+    jointDescription: 'The wrist rolls the whole gripper. A separate joint pivots one jaw.',
     urdfFile: 'so101_new_calib.urdf',
     makerLabel: 'New Calibration (Default)',
     repository: 'https://github.com/TheRobotStudio/SO-ARM100',
@@ -43,6 +44,7 @@ export const MODELS_3D: Model3d[] = [
     id: 'unitree-g1',
     maker: 'Unitree Robotics',
     product: 'Unitree G1',
+    jointDescription: 'Each wrist rolls its whole hand. This G1 model has no finger joints.',
     urdfFile: 'g1_23dof_rev_1_0.urdf',
     makerLabel:
       'g1_23dof_rev_1_0: mode_machine 4; 12 leg, 1 waist and 10 arm degrees of freedom; no hand joints',

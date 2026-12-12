@@ -25,15 +25,15 @@ describe('RecedingHorizon', () => {
     expect(predictedSlider()).toHaveAttribute('aria-label');
     expect(executedSlider()).toHaveAttribute('aria-label');
     expect(
-      screen.getByRole('img', { name: /receding horizon/i }),
+      screen.getByRole('img', { name: /tape reader for plan length and steps used/i }),
     ).toBeInTheDocument();
     expect(screen.getByTestId('rh-replan-readout')).toBeInTheDocument();
     expect(screen.getByTestId('rh-commit-readout')).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: /rethink every 0.8 seconds/i }),
+      screen.getByRole('button', { name: /simulated push-t/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: /never rethink/i }),
+      screen.getByRole('button', { name: /use all 32 steps/i }),
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /reset/i })).toBeInTheDocument();
   });
@@ -70,6 +70,7 @@ describe('RecedingHorizon', () => {
     render(<RecedingHorizon />);
     fireEvent.change(predictedSlider(), { target: { value: '4' } });
     expect(executedSlider()).toHaveValue('4');
+    expect(executedSlider()).toHaveAttribute('max', '4');
     expect(screen.getByTestId('rh-commit-readout')).toHaveTextContent('0.4 s');
   });
 
@@ -82,7 +83,7 @@ describe('RecedingHorizon', () => {
     fireEvent.change(predictedSlider(), { target: { value: '4' } });
     expect(predictedSlider()).toHaveAttribute('aria-valuetext', '4 steps planned, 4 acted on');
     // The acted-on value readout the clamp changed prints only numbers the operated slider says.
-    expect(container.querySelector('label[for="rh-ta"] [data-figure-control-value]')!.textContent).toBe('4 steps');
+    expect(container.querySelector(`label[for="${executedSlider().id}"] [data-figure-control-value]`)!.textContent).toBe('4 steps');
   });
 
   it('distinguishes committed actions from predicted ones in the plan', () => {
@@ -107,10 +108,11 @@ describe('RecedingHorizon', () => {
     // The read rows of each plan are inked, eight a plan.
     for (const read of screen.getAllByTestId('rh-committed')) expect(read).toHaveAttribute('data-rows', '8');
     expect(screen.getByTestId('rh-ink')).toHaveAttribute('d', expect.stringMatching(/^M/));
-    const stage = screen.getByRole('img', { name: /receding horizon/i });
-    expect(stage).toHaveAttribute('aria-label', expect.stringContaining('bins the 8 unread rows'));
-    expect(stage).toHaveAttribute('aria-label', expect.stringContaining('4 plans per 32-step window'));
-    expect(container.querySelector('[data-readout]')).toHaveTextContent('plans 1.6 seconds ahead');
+    const stage = screen.getByRole('img', { name: /tape reader for plan length and steps used/i });
+    expect(stage).toHaveAccessibleName('Tape reader for plan length and steps used');
+    expect(stage).toHaveAccessibleDescription(/4 plans start in 32 steps/);
+    expect(stage).toHaveAccessibleDescription(/8 unused rows/);
+    expect(container.querySelector('[data-readout]')).toHaveTextContent('8 of 16 steps used');
   });
 
   it('opens on the point: the last plan cut at the reader, with Run the reader', () => {
@@ -126,21 +128,24 @@ describe('RecedingHorizon', () => {
   it('the presets load named configurations', async () => {
     const user = userEvent.setup();
     const { container } = render(<RecedingHorizon />);
-    const heading = container.querySelector('[data-figure-title]');
-    expect(heading).toHaveTextContent('Plan 1.6 seconds ahead; act on 0.8 seconds, then rethink');
-    await user.click(screen.getByRole('button', { name: /never rethink/i }));
+    const reading = container.querySelector('[data-chart-description]');
+    expect(reading).toHaveTextContent('uses 8 of 16 rows');
+    await user.click(screen.getByRole('button', { name: 'Physical UR5' }));
+    expect(reading).toHaveTextContent('uses 6 of 16 rows');
+    expect(reading).toHaveTextContent('plans again after 0.6 s');
+    await user.click(screen.getByRole('button', { name: /use all 32 steps/i }));
     expect(predictedSlider()).toHaveValue('32');
     expect(executedSlider()).toHaveValue('32');
-    expect(heading).toHaveTextContent('Follow all 3.2 seconds without replanning');
+    expect(reading).toHaveTextContent('plans again after 3.2 s');
     expect(screen.getByTestId('rh-replan-readout')).toHaveTextContent(
       '0.31 times a second',
     );
     await user.click(
-      screen.getByRole('button', { name: /rethink every 0.8 seconds/i }),
+      screen.getByRole('button', { name: /simulated push-t/i }),
     );
     expect(predictedSlider()).toHaveValue('16');
     expect(executedSlider()).toHaveValue('8');
-    expect(heading).toHaveTextContent('Plan 1.6 seconds ahead; act on 0.8 seconds, then rethink');
+    expect(reading).toHaveTextContent('uses 8 of 16 rows');
     expect(screen.getByTestId('rh-replan-readout')).toHaveTextContent(
       '1.25 times a second',
     );
@@ -164,18 +169,18 @@ describe('RecedingHorizon', () => {
     const read = () =>
       container.querySelector('[data-chart-description]')?.textContent ?? '';
     // Default 16/8: every chunk carries an 8-step outlined tail.
-    expect(read()).toMatch(/thrown away/);
-    expect(read()).toMatch(/8-step tails/);
+    expect(read()).toMatch(/sets aside/);
+    expect(read()).toMatch(/8 unused rows/);
     // State 1: T_a raised to T_p; every tail is zero steps wide, so no
     // outlined tail exists to throw away and the clause must say so.
     fireEvent.change(executedSlider(), { target: { value: '16' } });
     expect(screen.queryAllByTestId('rh-predicted')).toHaveLength(0);
-    expect(read()).not.toMatch(/thrown away/);
-    expect(read()).toMatch(/open-loop/);
+    expect(read()).not.toMatch(/sets aside/);
+    expect(read()).toMatch(/uses every row/);
     // State 2: back below T_p, the discarded tails return.
     fireEvent.change(executedSlider(), { target: { value: '8' } });
-    expect(read()).toMatch(/8-step tails/);
-    expect(read()).toMatch(/thrown away/);
+    expect(read()).toMatch(/8 unused rows/);
+    expect(read()).toMatch(/sets aside/);
   });
 
 describe('RecedingHorizon tape reader model', () => {

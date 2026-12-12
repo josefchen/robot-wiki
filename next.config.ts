@@ -49,6 +49,7 @@ const withMDX = createMDX({
       // (chips never occur in math or code); grouped with the other local
       // plugins.
       path.join(process.cwd(), 'lib/rehype-cite-punctuation.mjs'),
+      path.join(process.cwd(), 'lib/rehype-citation-anchors.mjs'),
       // Links the first prose mention of each glossary term to its
       // /glossary/#<id> entry. The registry rides in the options, so the
       // compiled articles change whenever a term is added or renamed.

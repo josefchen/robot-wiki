@@ -49,17 +49,19 @@ describe('world-model taxonomy model', () => {
   it('TD-MPC row states there is no reconstruction or decoder', () => {
     const p = paradigmById('decoder-free-latent');
     expect(p.predicts).toMatch(/no reconstruction/i);
-    expect(p.predicts).toMatch(/no decoder/i);
+    expect(p.predicts).toMatch(/no reconstruction or decoder/i);
     expect(p.systems).toMatch(/TD-MPC2/);
     expect(p.systems).toMatch(/Dream-MPC/);
     expect(p.primaryUse).toMatch(/sampled action sequences/);
     expect(p.panelNote).not.toMatch(/MPPI/);
   });
 
-  it('generative-video row predicts future pixels conditioned on action or text', () => {
+  it('generative-video row connects action-conditioned forecasts to physical planning', () => {
     const p = paradigmById('generative-video');
     expect(p.predicts).toMatch(/future pixels/i);
-    expect(p.predicts).toMatch(/action\/text|action or text/i);
+    expect(p.predicts).toMatch(/candidate action/i);
+    expect(p.uses).toContain('planning');
+    expect(p.systems).toContain('Deep Visual Foresight');
     expect(p.systems).toMatch(/Cosmos/);
     expect(p.systems).toMatch(/Genie/);
   });

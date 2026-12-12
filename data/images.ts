@@ -39,6 +39,109 @@ export type { SiteImage } from './schemas/image.ts';
 
 const ARTICLE_IMAGES: SiteImage[] = [
   {
+    id: 'rosetta-touch-ring',
+    figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the fingertip marks and force curves at full size',
+    legalBasis: 'cc-by',
+    attributionText: 'Paper figure: Jingchao Hou and colleagues / arXiv. Licence: CC BY 4.0.',
+    preservationPolicy: 'external-bytes-preserved',
+    file: '/images/rosetta-touch-ring.png',
+    alt: 'A ring pressed against three fingertips leaves a speckled arc, narrow concentric rings and a broad blurred ring. Their measured force curves nearly coincide.',
+    paperPanels: [
+      { label: 'Contact recorded by each fingertip', alt: 'From left to right, DIGIT shows a speckled arc, GelSight Mini shows thin concentric rings, and Daimon shows a broad bright ring.', x: 6, y: 50, width: 401, height: 168 },
+      { label: 'Force measured during each press', alt: 'Three colour traces follow nearly the same path. Normal force peaks near 4.3 newtons. The much smaller sideways force peaks near 0.7 newtons.', x: 406, y: 3, width: 309, height: 300 },
+    ],
+    caption: 'Each colour follows one fingertip. The upper curves show force into the pad (Fz). The lower curves show sideways force (|Ft|). The curves nearly overlap even though the ring leaves different marks.',
+    sourceName: 'arXiv', sourceUrl: 'https://arxiv.org/html/2611.41552v1#S1.F1',
+    creator: 'Jingchao Hou and colleagues', licence: 'cc-by-4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/4.0', retrieved: '2026-12-06',
+    width: 715, height: 308,
+  },
+  {
+    id: 'so101-room-light',
+    figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the full photograph, including the training cameras',
+    legalBasis: 'cc-by',
+    attributionText: 'Paper figure: Simon Cowling / arXiv. Licence: CC BY 4.0.',
+    preservationPolicy: 'external-bytes-preserved',
+    file: '/images/so101-room-light.jpg',
+    alt: 'The same starting placement under two light settings. The front camera still shows three coloured balls. A bright patch in the wrist view disappears when the room is dimmed.',
+    paperPanels: [
+      { label: 'Front camera, normal light', alt: 'Two red balls and one green ball sit on a pale grid. The green ball stands farther back than the nearest red ball.', x: 8, y: 300, width: 320, height: 240 },
+      { label: 'Front camera, low light', alt: 'The same three balls remain visible from the front. The floor appears greyer. The shaded patch beside the green ball has softer edges.', x: 8, y: 570, width: 320, height: 240 },
+      { label: 'Wrist camera, normal light', alt: 'Viewed past the gripper, a bright patch on the right nearly washes out the floor grid beside the green ball.', x: 336, y: 300, width: 320, height: 240 },
+      { label: 'Wrist camera, low light', alt: 'The floor on the right is darker. Grid lines are visible beside the green ball, and the gripper is in the foreground.', x: 336, y: 570, width: 320, height: 240 },
+    ],
+    caption: 'First frames for the same ball placement in two ACT evaluation runs. Compare the floor beside the green ball in the wrist views. The original figure also shows the training scene.',
+    sourceName: 'arXiv', sourceUrl: 'https://arxiv.org/html/2611.13810v1#S3.F2',
+    creator: 'Simon Cowling', licence: 'cc-by-4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/4.0', retrieved: '2026-12-04',
+    width: 664, height: 818,
+  },
+  // The versioned arXiv article states “License: CC BY 4.0”. Figure 3 credits the authors.
+  {
+    id: 'claro-cherry-can',
+    figureKind: 'paper-figure',
+    fullSizeLabel: 'Inspect all seven actions in the original figure',
+    legalBasis: 'cc-by',
+    attributionText: 'Paper figure: Sungsu Kim and colleagues / arXiv. Licence: CC BY 4.0.',
+    preservationPolicy: 'external-bytes-preserved',
+    file: '/images/claro-cherry-can.png',
+    alt: 'A Franka gripper lifts a pineapple can from the pile. After the tomato sauce can also moves, a green box marks the exposed can of cherries.',
+    paperPanels: [
+      { label: 'Grasping the pineapple can', alt: 'A gripper closes around the yellow pineapple can above the red tomato sauce can.', x: 1590, y: 255, width: 535, height: 365 },
+      { label: 'Cherries exposed after two removals', alt: 'The pineapple and tomato sauce cans are gone. A green box locates the exposed red can of cherries.', x: 900, y: 1200, width: 535, height: 365 },
+    ],
+    caption: 'Two frames from the same physical trial. Between them, the arm removed the tomato sauce can. The green box marks the cherries before the final grasp.',
+    sourceName: 'arXiv', sourceUrl: 'https://arxiv.org/html/2610.24016v2#S6.F3',
+    creator: 'Sungsu Kim and colleagues', licence: 'cc-by-4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/4.0', retrieved: '2026-12-04',
+    width: 2868, height: 1884,
+  },
+  {
+    id: 'cube-stack-replay-2026',
+    figureKind: 'paper-figure',
+    fullSizeLabel: 'See the simulated stack and the fallen cube at full size',
+    legalBasis: 'cc-by',
+    attributionText: 'Paper figure: Shanshan Wang and colleagues / arXiv. Licence: CC BY 4.0.',
+    preservationPolicy: 'external-bytes-preserved',
+    file: '/images/cube-stack-replay-2026.png',
+    alt: 'The virtual and real arms start with a cube beside a stack. After the same commands the virtual cube rests on the stack. The real cube lies on the mat.',
+    secondPairAlt: 'After replay, the simulated cube sits on the stack and the physical cube lies on the mat.',
+    caption: 'The first pair shows the matched starting positions. In the second pair the simulated cube stays on the stack, while the physical cube has dropped onto the red mat.',
+    sourceName: 'arXiv',
+    sourceUrl: 'https://arxiv.org/html/2612.01738v1#S3.F1',
+    creator: 'Shanshan Wang and colleagues',
+    licence: 'cc-by-4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/4.0',
+    retrieved: '2026-12-04',
+    width: 1994,
+    height: 484,
+  },
+  {
+    id: 'apple-picking-proxy-2026',
+    figureKind: 'paper-figure',
+    fullSizeLabel: 'Inspect the marked joints at full size',
+    legalBasis: 'cc-by',
+    attributionText: 'Paper figure: Abhinav Jain, Stefan Lee and Cindy Grimm / arXiv. Licence: CC BY 4.0.',
+    preservationPolicy: 'external-bytes-preserved',
+    file: '/images/apple-picking-proxy-2026.png',
+    alt: 'A tagged apple hangs from a printed stem on a wooden rod. Arrows mark the detachable connections. A second photograph shows the springs supporting the rod.',
+    caption: 'The wooden rod stands in for the main branch. Magnets release at the marked joints, and the black and white tags let a camera measure how far each joint moves during a pull.',
+    sourceName: 'arXiv',
+    sourceUrl: 'https://arxiv.org/html/2612.03552v1#S2.F3',
+    creator: 'Abhinav Jain, Stefan Lee and Cindy Grimm',
+    licence: 'cc-by-4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/4.0',
+    retrieved: '2026-12-04',
+    width: 1300,
+    height: 931,
+    // Figure 3 is the authors’ labelled photograph of the physical proxy.
+    // The versioned HTML states “License: CC BY 4.0”. The abstract page’s
+    // “view license” links to http://creativecommons.org/licenses/by/4.0/.
+    // Original PNG from /html/2612.03552v1/images/proxy_s.png, unchanged.
+  },
+  {
     id: 'atlas-darpa-frontview-2013',
     figureKind: 'photograph',
     legalBasis: 'public-domain',
@@ -184,6 +287,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'aloha-2-workcell-2024',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the ALOHA 2 workcell at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Tony Z. Zhao et al. / arXiv. Licence: CC BY 4.0.',
@@ -213,6 +317,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'aloha-unleashed-tasks-2024',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the five two-handed tasks at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Tony Z. Zhao et al. / arXiv. Licence: CC BY 4.0.',
@@ -242,6 +347,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'action-space-study-platforms-2026',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the two arm setups at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Yuchun Feng et al. / arXiv. Licence: CC BY 4.0.',
@@ -271,6 +377,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'adaptive-compliance-tasks-2024',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Inspect the stiffness directions at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Yifan Hou et al. / arXiv. Licence: CC BY 4.0.',
@@ -301,6 +408,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'droid-robot-platform-2024',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the DROID recording rig at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Alexander Khazatsky et al. / arXiv. Licence: CC BY 4.0.',
@@ -356,6 +464,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'octo-evaluation-setups-2024',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Compare the Octo test setups at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Octo Model Team / arXiv. Licence: CC BY 4.0.',
@@ -385,6 +494,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'roboarena-evaluation-2025',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Follow the votes through the full-size figure',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Pranav Atreya et al. / arXiv. Licence: CC BY 4.0.',
@@ -392,7 +502,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/roboarena-evaluation-2025.jpg',
     alt: 'A diagram of RoboArena: a pool of generalist policies feeds a ring of photographed robot workstations, each running pairwise comparisons on its own task, which aggregate into a ranked score table.',
     caption:
-      'RoboArena ranks policies from double-blind pairwise trials that many evaluators run on their own scenes and tasks. More than 600 real-robot episodes on the DROID platform ranked seven generalist policies.',
+      'Each workbench receives two unnamed policies. The evaluator sets a task, runs both policies and votes. Votes from all the sites determine the ranking at right.',
     sourceName: 'arXiv',
     sourceUrl:
       'https://arxiv.org/abs/2506.18123',
@@ -414,6 +524,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'gemini-robotics-apollo-franka-2025',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the Apollo and Franka trials at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Gemini Robotics Team / arXiv. Licence: CC BY 4.0.',
@@ -443,6 +554,12 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'open-x-embodiment-overview-2023',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the task collage at full size',
+    overviewOnWideScreens: true,
+    paperPanels: [
+      { label: 'Jaco Play', alt: 'A black bowl is beside a white plate and a blue dish rack.', x: 82, y: 297, width: 119, height: 96 },
+      { label: 'Bridge', alt: 'A gripper reaches toward a metal bowl on a wooden counter beside a red-handled knife.', x: 1103, y: 271, width: 119, height: 96 },
+    ],
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Open X-Embodiment Collaboration / arXiv. Licence: CC BY 4.0.',
@@ -450,7 +567,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/open-x-embodiment-overview-2023.jpg',
     alt: 'An infographic framed by robot dataset thumbnails reading 1M episodes from 311 scenes, 34 research labs across 21 institutions, 22 embodiments, 527 skills and 60 datasets.',
     caption:
-      'Open X-Embodiment pooled robot data into one training set: 1M episodes from 60 datasets, 22 embodiments and 527 skills, contributed by 34 labs at 21 institutions.',
+      'Jaco Play asks for a black bowl in a dish rack. Bridge asks for a bowl on the right side of a table.',
     sourceName: 'arXiv',
     sourceUrl:
       'https://arxiv.org/abs/2310.08864',
@@ -471,6 +588,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'egoscale-human-to-robot-2026',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Trace the EgoScale training stages at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Ruijie Zheng et al. / arXiv. Licence: CC BY 4.0.',
@@ -501,6 +619,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'phantom-human-video-robot-2025',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'See how Phantom replaces the hand at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Marion Lepert et al. / arXiv. Licence: CC BY 4.0.',
@@ -529,6 +648,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'aloha-unleashed-shirt-rollout-2024',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Follow the shirt onto the hanger at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Tony Z. Zhao et al. / arXiv. Licence: CC BY 4.0.',
@@ -558,6 +678,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'dp3-real-robot-setup-2024',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the objects and depth-camera setup at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Yanjie Ze et al. / arXiv. Licence: CC BY 4.0.',
@@ -587,6 +708,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'robocat-embodiments-2023',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Compare RoboCat’s robot hands at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Konstantinos Bousmalis et al. / arXiv. Licence: CC BY 4.0.',
@@ -616,6 +738,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'gr00t-n1-gr1-tasks-2025',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the GR-1 task sequences at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: NVIDIA et al. / arXiv. Licence: CC BY 4.0.',
@@ -646,6 +769,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'cosmos-policy-aloha-2026',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the four physical ALOHA tasks at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Moo Jin Kim et al. / arXiv. Licence: CC BY 4.0.',
@@ -675,6 +799,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'gemini-robotics-aloha-dexterous-2025',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Inspect the two grippers at work at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Gemini Robotics Team / arXiv. Licence: CC BY 4.0.',
@@ -704,6 +829,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'rt-h-language-corrections-2024',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Compare the corrected motions at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Suneel Belkhale et al. / arXiv. Licence: CC BY 4.0.',
@@ -733,6 +859,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'hamster-2d-paths-2025',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Inspect the gripper paths at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Yi Li et al. / arXiv. Licence: CC BY 4.0.',
@@ -763,14 +890,15 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'pi0-fast-table-bussing-2025',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open both table setups at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Karl Pertsch et al. / arXiv. Licence: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/pi0-fast-table-bussing-2025.jpg',
-    alt: 'A strip of frames from a robot camera showing a mobile robot clearing dishes, cups and trash from a table into a bin.',
+    alt: 'Cups and dishes sit beside a clear tub, with a blue-lined trash bin in front. Dark chopsticks rest across a foil tray in both layouts.',
     caption:
-      'Table bussing is the task behind KI\'s training-cost result: a many-embodiment π0 generalist needed 7.5 times the training steps of π0.5 with KI to reach similar performance. Frames of the task from the FAST paper.',
+      'These are two starting layouts. The chopsticks lie across the foil tray in different directions. The test scores how many of 12 objects the UR5e arm sorts into the correct bin.',
     sourceName: 'arXiv',
     sourceUrl:
       'https://arxiv.org/abs/2501.09747',
@@ -847,14 +975,15 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'pi0-fast-laundry-folding-2025',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open both laundry setups at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Karl Pertsch et al. / arXiv. Licence: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/pi0-fast-laundry-folding-2025.jpg',
-    alt: 'A strip of frames showing two robot arms taking a shirt from a basket, spreading it on a table and folding it.',
+    alt: 'Two grippers face a table with a laundry basket at its left edge. Folded clothes sit on the table in the first photo. The tabletop is empty in the second.',
     caption:
-      'Laundry folding is the kind of high-frequency task FAST was built for: with naive per-step tokens, policies made no progress on T-shirt folding at 50 Hz. Frames of the task from the FAST paper.',
+      'Two starting layouts for the basket task. A human reviewer scores each garment the robot folds and stacks. Finishing three of five would earn 60% on that run.',
     sourceName: 'arXiv',
     sourceUrl:
       'https://arxiv.org/abs/2501.09747',
@@ -930,6 +1059,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'hil-serl-tasks-2024',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the four reinforcement-learning tasks at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Jianlan Luo et al. / arXiv. Licence: CC BY 4.0.',
@@ -960,6 +1090,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'pld-gpu-insertion-2025',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Inspect the card insertion at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Wenli Xiao et al. / arXiv. Licence: CC BY 4.0.',
@@ -990,6 +1121,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'conrft-real-world-tasks-2025',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the eight contact tasks at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Yuhui Chen et al. / arXiv. Licence: CC BY 4.0.',
@@ -1046,6 +1178,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'droid-in-the-wild-scenes-2024',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Compare the nine DROID settings at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Alexander Khazatsky et al. / arXiv. Licence: CC BY 4.0.',
@@ -1075,6 +1208,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'robocasa-kitchens-2024',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Inspect the simulated kitchens at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Soroush Nasiriany et al. / arXiv. Licence: CC BY 4.0.',
@@ -1106,6 +1240,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'dreamerv3-open-loop-quadruped-2023',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Compare the predicted and recorded frames at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Danijar Hafner et al. / arXiv. Licence: CC BY 4.0.',
@@ -1135,6 +1270,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'gaussian-splatting-garden-2023',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Inspect the garden rendering at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Bernhard Kerbl et al. / arXiv. Licence: CC BY 4.0.',
@@ -1165,6 +1301,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'tdmpc2-task-grid-2023',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the grid of starting states at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Nicklas Hansen et al. / arXiv. Licence: CC BY 4.0.',
@@ -1251,6 +1388,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'roboworld-synthetic-scenes-2026',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the generated robot scenes at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Byeongguk Jeon et al. / arXiv. Licence: CC BY 4.0.',
@@ -1281,6 +1419,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'gr1-video-prediction-2023',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Compare GR-1’s predictions with the recordings at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Hongtao Wu et al. / arXiv. Licence: CC BY 4.0.',
@@ -1310,6 +1449,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'gr2-multitask-settings-2024',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the GR-2 test setups at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Chi-Lam Cheang et al. / arXiv. Licence: CC BY 4.0.',
@@ -1340,6 +1480,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'roboworld-contact-failures-2026',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Inspect the object after contact at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Byeongguk Jeon et al. / arXiv. Licence: CC BY 4.0.',
@@ -1370,6 +1511,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'vjepa2-pick-place-goals-2025',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Compare the start and goal images at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Mido Assran et al. / arXiv. Licence: CC BY 4.0.',
@@ -1400,6 +1542,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'vjepa2-overview-2025',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the V-JEPA 2 training diagram at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Mido Assran et al. / arXiv. Licence: CC BY 4.0.',
@@ -1429,6 +1572,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'simpler-real-vs-sim-2024',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Compare SIMPLER’s real and simulated workspaces at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Xuanlin Li et al. / arXiv. Licence: CC BY 4.0.',
@@ -1458,6 +1602,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'roboworld-bair-forcing-2026',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Inspect how the BAIR predictions drift at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Byeongguk Jeon et al. / arXiv. Licence: CC BY 4.0.',
@@ -1488,6 +1633,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'robocasa-object-library-2024',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the RoboCasa object collection at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Soroush Nasiriany et al. / arXiv. Licence: CC BY 4.0.',
@@ -1517,6 +1663,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'isaac-lab-assembly-sim-2025',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the simulated assembly tasks at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: NVIDIA et al. / arXiv. Licence: CC BY 4.0.',
@@ -1547,6 +1694,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'isaac-lab-assembly-real-2025',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Inspect the finished physical assemblies at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: NVIDIA et al. / arXiv. Licence: CC BY 4.0.',
@@ -2252,6 +2400,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'isaac-gym-shadow-hand-envs-2021',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the parallel Shadow Hand simulations at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Viktor Makoviychuk et al. / arXiv. Licence: CC BY 4.0.',
@@ -2278,6 +2427,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'mujoco-playground-environments-2025',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the MuJoCo Playground robots at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Kevin Zakka et al. / arXiv. Licence: CC BY 4.0.',
@@ -2329,6 +2479,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'isaac-gym-anymal-terrain-2021',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Compare the stairs and slopes at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Viktor Makoviychuk et al. / arXiv. Licence: CC BY 4.0.',
@@ -2380,6 +2531,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'isaac-gym-allegro-envs-2021',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the parallel Allegro hand simulations at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Viktor Makoviychuk et al. / arXiv. Licence: CC BY 4.0.',
@@ -2404,6 +2556,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'isaac-gym-trifinger-env-2021',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Inspect the TriFinger arena at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Viktor Makoviychuk et al. / arXiv. Licence: CC BY 4.0.',
@@ -2428,6 +2581,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'simpler-visual-matching-2024',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Compare the camera-matching stages at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Xuanlin Li et al. / arXiv. Licence: CC BY 4.0.',
@@ -2693,6 +2847,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 't-rex-bimanual-tactile-setup-2026',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Inspect the gloves, hands and cameras at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Dantong Niu et al. / arXiv. Licence: CC BY 4.0.',
@@ -2721,6 +2876,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'fingr-cube-layer-turn-2026',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Follow one cube turn at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Yutong Liang et al. / arXiv. Licence: CC BY 4.0.',
@@ -2747,6 +2903,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'droid-cook-lentils-rollouts-2024',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Compare the three kitchen trials at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Alexander Khazatsky et al. / arXiv. Licence: CC BY 4.0.',
@@ -2775,6 +2932,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'egoscale-robot-platforms-2026',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Compare EgoScale’s two robot hands at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Ruijie Zheng et al. / arXiv. Licence: CC BY 4.0.',
@@ -2857,6 +3015,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'wcbf-hyper-redundant-robot-2026',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Inspect the five bending segments at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Zijian Cai et al. / arXiv. Licence: CC BY 4.0.',
@@ -2886,6 +3045,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'knowno-ask-for-help-2023',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Inspect the two bowl choices at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Allen Z. Ren et al. / arXiv. Licence: CC BY 4.0.',
@@ -3089,7 +3249,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/moxie-installation-perseverance-2020.jpg',
     alt: 'Technicians in white cleanroom suits lower a gold-coloured box, the MOXIE oxygen experiment, into the open chassis of the Perseverance rover in a clean room.',
     caption:
-      "Mars 2020 team members install MOXIE in Perseverance's chassis. On Mars it made 122 grams of oxygen from atmospheric carbon dioxide across sixteen runs, about twice NASA's original production goals.",
+      "Technicians lower MOXIE into Perseverance before launch. In its final run on Mars, on 7 August 2023, the instrument made 9.8 grams of oxygen.",
     sourceName: 'Wikimedia Commons',
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:PIA23154_MOXIE_experience_is_installed_into_the_chassis_of_the_Mars_rover_Perseverance.jpg',
@@ -3181,6 +3341,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'umi-test-environments-2024',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the eight gripper-camera views at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Fanqi Lin et al. / arXiv. Licence: CC BY 4.0.',
@@ -3210,16 +3371,21 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'bridgedata-v2-sink-tasks-2023',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Open all seven BridgeData tasks at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Moo Jin Kim et al. / arXiv. Licence: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/bridgedata-v2-sink-tasks-2023.jpg',
-    alt: "Seven labelled camera frames from BridgeData V2 demonstrations in a toy kitchen sink, such as Put Carrot on Plate and Put Eggplant into Pot, each with a WidowX robot's black gripper above the toy objects.",
+    alt: 'Two starting views from the same toy sink. The open gripper hangs over a carrot in one and an eggplant in the other.',
+    paperPanels: [
+      { label: 'Put the carrot on the plate', alt: 'The black jaws are open over an orange carrot. A green plate sits beside it in the sink.', x: 512, y: 40, width: 464, height: 348 },
+      { label: 'Put the eggplant in the pot', alt: 'The jaws are open over a purple eggplant. A metal pot sits to its right in the same blue sink.', x: 1, y: 490, width: 463, height: 348 },
+    ],
     caption:
-      'Seven BridgeData V2 tasks in one toy-sink scene, such as putting a carrot on a plate, each recorded on a WidowX 250.',
+      'Look at the open jaws before either grasp. In both demonstrations the WidowX starts above the object it needs to pick up. The original figure shows five more tasks in this kitchen.',
     sourceName: 'arXiv',
-    sourceUrl: 'https://arxiv.org/abs/2406.09246',
+    sourceUrl: 'https://arxiv.org/html/2406.09246v3#A2.F8',
     creator: 'Moo Jin Kim et al.',
     licence: 'cc-by-4.0',
     licenceUrl: 'https://creativecommons.org/licenses/by/4.0',
@@ -3241,6 +3407,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'libero-benchmark-overview-2023',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Compare the LIBERO task suites at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Bo Liu et al. / arXiv. Licence: CC BY 4.0.',
@@ -3389,6 +3556,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'openvla-overview-2024',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Follow the OpenVLA training diagram at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Moo Jin Kim et al. / arXiv. Licence: CC BY 4.0.',
@@ -3414,6 +3582,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'droid-camera-calibration-2024',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Inspect the projected arm outlines at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Alexander Khazatsky et al. / arXiv. Licence: CC BY 4.0.',
@@ -3421,7 +3590,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/droid-camera-calibration-2024.jpg',
     alt: 'A grid of DROID camera frames from different scenes, each with a purple mask of the robot arm rendered over the real arm in the image.',
     caption:
-      "DROID frames with the robot's mesh rendered from the estimated camera-to-base transform. Where the mask covers the real arm, the calibration holds; a moved camera shows as a mask that misses.",
+      "The purple arm is a projection from DROID’s estimated camera pose. Compare its edges with the real arm. An offset is a reason to check the calibration.",
     sourceName: 'arXiv',
     sourceUrl: 'https://arxiv.org/abs/2403.12945',
     creator: 'Alexander Khazatsky et al.',
@@ -3471,6 +3640,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
   {
     id: 'umi-handheld-grippers-2024',
     figureKind: 'paper-figure',
+    fullSizeLabel: 'Compare the four handheld grippers at full size',
     legalBasis: 'cc-by',
     attributionText:
       'Paper figure: Fanqi Lin et al. / arXiv. Licence: CC BY 4.0.',

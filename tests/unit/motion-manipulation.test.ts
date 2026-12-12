@@ -1,5 +1,6 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { JSDOM } from 'jsdom';
 import { describe, expect, it } from 'vitest';
 import { ActionTokenization } from '@/components/interactive/action-tokenization';
 import { FlowMatchingTrajectory } from '@/components/interactive/flow-matching-trajectory';
@@ -12,19 +13,18 @@ import {
 } from '@/lib/action-tokenization';
 import { endpointDispersion, generateFlowField, PI0_STEPS } from '@/lib/flow-matching';
 
-const escapeMarkup = (text: string) =>
-  text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-
 describe('manipulation merged figures', () => {
-  it('shows the former decode beats in the tokenization lab at its default step', () => {
-    // Beats: the step-7 value, its bin of 256, and seven tokens in decode order.
+  it('shows the command, bin and seven words in writing order at the default moment', () => {
     const chunk = generateActionChunk();
     const value = chunk[0][7];
     const tokens = ACTION_DIMS.map((_, i) => tokenForBin(binIndex(chunk[i][7])));
     const markup = renderToStaticMarkup(createElement(ActionTokenization));
-    expect(markup).toContain(`${ACTION_DIMS[0].label} = ${value.toFixed(3)}`);
-    expect(markup).toContain(`bin ${binIndex(value)} of ${BIN_COUNT - 1}`);
-    expect(markup).toContain(`token ${escapeMarkup(tokens[0])}`);
+    const doc = new JSDOM(markup).window.document;
+    expect(doc.querySelector('[data-testid="tok-value-readout"]')?.textContent).toBe(value.toFixed(4));
+    expect(doc.querySelector('[data-testid="tok-bin-readout"]')?.textContent).toBe(`slot ${binIndex(value)}`);
+    const method = doc.querySelector('[data-figure-fold="method"]')?.textContent;
+    expect(method).toContain(`${BIN_COUNT} equal bins`);
+    expect(method).toContain(`At moment 8, the forward/back command ${value.toFixed(4)} becomes token ${tokens[0]}`);
     // The main view writes each token as its word number, in decode order.
     const stream = markup.slice(
       markup.indexOf('data-testid="token-stream"'),
@@ -37,7 +37,7 @@ describe('manipulation merged figures', () => {
       expect(at, word).toBeGreaterThan(-1);
       cursor = at + 1;
     }
-    expect(markup).toContain(`${ACTION_DIMS.length} sequential decodes per control step`);
+    expect(method).toContain(`${ACTION_DIMS.length} sequential decodes per move`);
   });
 
   it('reaches the former transport beats from the step presets', () => {

@@ -1,11 +1,13 @@
+import Link from 'next/link';
 import { ChartDescription } from '@/components/ui/chart-description';
-import { FigureFrame, FigureStage, FIGURE_TEXT_CLASS, StageLegend } from '@/components/motion/figure-frame';
+import { FigureFrame, FigureStage, StageLegend } from '@/components/motion/figure-frame';
 import { motionRoleVar } from '@/lib/motion-tokens';
 import type { ResolvedEnd, ResolvedTrajectory } from '@/lib/now';
 import {
   endNote,
   figureSourceCount,
   trajectoryDescription,
+  trajectoryGroups,
   trajectoryHeadline,
   trajectoryPositions,
   trajectorySources,
@@ -19,6 +21,7 @@ const DESCRIPTION_ID = 'now-trajectories-description';
 
 const EARLIER_STROKE = motionRoleVar('measurement', 'graphic');
 const NOW_FILL = motionRoleVar('highlight', 'graphic');
+const COUNT = new Intl.NumberFormat('en-US');
 
 /** The earlier end: a cross, the measurement marker. */
 function CrossGlyph() {
@@ -73,43 +76,45 @@ function EndLabel({
   which,
   showLabel,
   align,
+  series,
 }: {
   end: ResolvedEnd;
   which: 'earlier' | 'later';
   showLabel: boolean;
   align: 'start' | 'end';
+  series: boolean;
 }) {
   return (
     <div
       data-trajectory-end={which}
-      className={cx('min-w-0 max-w-[60%]', align === 'end' ? 'text-right' : 'text-left')}
+      className={cx('min-w-0', align === 'end' ? 'text-right' : 'text-left')}
     >
-      <div className="font-mono text-[13px] tabular-nums leading-5 text-text">
-        <span className="mr-1.5 inline-block align-[-0.5px]">
-          {which === 'earlier' ? <CrossGlyph /> : <DotGlyph />}
-        </span>
-        {end.display}
-      </div>
-      <time dateTime={end.date} className={cx(FIGURE_TEXT_CLASS.kicker, 'block')}>
+      <time dateTime={end.date} className="block text-sm leading-5 text-text-dim">
+        <span className="sr-only">{which === 'earlier' ? 'Earlier' : 'Later'}: </span>
         {end.period}
       </time>
+      <div data-end-value="" className="mt-1 font-sans text-base font-semibold tabular-nums leading-5 text-text">
+        {series ? <span className="mr-1.5 inline-block align-[1px]">
+          {which === 'earlier' ? <CrossGlyph /> : <DotGlyph />}
+        </span> : null}
+        {end.display}
+      </div>
+      {end.episodes ? <div className="mt-1 text-sm leading-5 text-text">{COUNT.format(end.episodes.successes)} of {COUNT.format(end.episodes.total)} episodes</div> : null}
       {end.basis === 'computed' ? (
-        <div className={FIGURE_TEXT_CLASS.kicker}>
+        <div className="mt-1 text-sm leading-5 text-text-dim">
           <SourceTypeMark type={end.basis} />
           {end.label === end.period ? null : <> {end.label}</>}
         </div>
       ) : showLabel ? (
-        <div className={FIGURE_TEXT_CLASS.kicker}>{end.label}</div>
+        <div className="mt-1 text-sm leading-5 text-text-dim">{end.label}</div>
       ) : null}
     </div>
   );
 }
 
 function TrajectoryRow({ row }: { row: ResolvedTrajectory }) {
-  // Labels read left to right in the order the marks sit on the track.
-  const ends = row.direction === 'down'
-    ? ([['later', row.later], ['earlier', row.earlier]] as const)
-    : ([['earlier', row.earlier], ['later', row.later]] as const);
+  const series = row.kind === 'series';
+  const reversed = series && row.direction === 'down';
   // A stated end's label shows only where it adds to its period and differs between the ends.
   const showLabel = (end: ResolvedEnd) =>
     end.basis === 'stated' &&
@@ -120,29 +125,24 @@ function TrajectoryRow({ row }: { row: ResolvedTrajectory }) {
   return (
     <li
       data-trajectory={row.id}
-      data-direction={row.direction}
+      id={row.id}
+      data-direction={series ? row.direction : undefined}
       className="min-w-0 border-t border-border py-4 first:border-t-0 first:pt-0 md:[&:nth-child(2)]:border-t-0 md:[&:nth-child(2)]:pt-0"
     >
-      <div className="font-sans text-[14px] leading-5 text-text">
+      <div className="font-sans text-base font-medium leading-6 text-text">
         {row.title}
         {reported ? <> <SourceTypeMark type="reported" /></> : null}
       </div>
-      {row.ratio ? <div className={FIGURE_TEXT_CLASS.kicker}>{row.ratio.text}</div> : null}
-      <div className="mt-3 px-[6px]">
+      {row.ratio ? <div className="text-sm leading-5 text-text-dim">{row.ratio.text}</div> : null}
+      {series ? <div className="mt-3 px-[6px]">
         <Track row={row} />
+      </div> : null}
+      <div className={cx('mt-2 grid grid-cols-2 items-start gap-4', reversed && '[&>:first-child]:col-start-2 [&>:last-child]:col-start-1 [&>:last-child]:row-start-1')}>
+        <EndLabel end={row.earlier} which="earlier" series={series} showLabel={showLabel(row.earlier)} align={reversed ? 'end' : 'start'} />
+        <EndLabel end={row.later} which="later" series={series} showLabel={showLabel(row.later)} align={reversed || !series ? 'start' : 'end'} />
       </div>
-      <div className="mt-2 flex items-start justify-between gap-4">
-        {ends.map(([which, end], index) => (
-          <EndLabel
-            key={which}
-            end={end}
-            which={which}
-            showLabel={showLabel(end)}
-            align={index === 0 ? 'start' : 'end'}
-          />
-        ))}
-      </div>
-      <div className={cx(FIGURE_TEXT_CLASS.kicker, 'mt-2')}>{row.caveat}</div>
+      <p className="mt-3 text-sm leading-5 text-text">{row.caveat}</p>
+      {row.reading ? <Link href={row.reading.href} className="ink-link mt-1 inline-block py-1 text-sm">{row.reading.label}</Link> : null}
     </li>
   );
 }
@@ -165,7 +165,7 @@ function MethodEnd({ row, which, value }: { row: ResolvedTrajectory; which: 'ear
   const noteLinked = note !== null && !sources.some((source) => source.sourceUrl === note.sourceUrl);
   return (
     <li data-method-end={which}>
-      {which === 'earlier' ? 'Earlier' : 'Now'}: <span className="font-mono tabular-nums">{value.display}</span>,{' '}
+      {which === 'earlier' ? 'Earlier' : 'Later'}: <span className="tabular-nums">{value.display}</span>,{' '}
       <span data-method-when="">{methodWhen(value)}</span>.{' '}
       {sources.map((source, index) => (
         <span key={source.sourceUrl}>
@@ -224,35 +224,38 @@ function MethodRow({ row }: { row: ResolvedTrajectory }) {
  */
 export function TrajectoryFigure({ rows }: { rows: readonly ResolvedTrajectory[] }) {
   const reported = rows.some((row) => trajectorySources(row).some((source) => source.sourceType === 'reported'));
+  const groups = trajectoryGroups(rows);
+  const ordered = groups.flatMap((group) => group.rows);
   return (
     <FigureFrame
       figureId={TRAJECTORY_FIGURE_ID}
+      aria-describedby={DESCRIPTION_ID}
       heading={trajectoryHeadline(rows)}
       stage={
         <FigureStage>
-          <StageLegend data-trajectory-legend="" className="mb-5">
-            <span className="inline-flex items-center gap-1.5">
-              <CrossGlyph /> Earlier value
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <DotGlyph /> Latest value
-            </span>
-          </StageLegend>
-          <ol
-            aria-describedby={DESCRIPTION_ID}
-            className="grid grid-cols-1 gap-x-10 md:grid-cols-2"
-          >
-            {rows.map((row) => (
-              <TrajectoryRow key={row.id} row={row} />
-            ))}
-          </ol>
+          {groups.map((group) => (
+            <section key={group.kind} aria-labelledby={`now-${group.kind}-heading`} className="mb-9 last:mb-0">
+              <h3 id={`now-${group.kind}-heading`} className="mb-2 font-sans text-lg font-semibold text-text">{group.title}</h3>
+              {group.kind === 'series' ? (
+                <StageLegend data-trajectory-legend="" className="mb-4">
+                  <span className="inline-flex items-center gap-1.5"><CrossGlyph /> Earlier value</span>
+                  <span className="inline-flex items-center gap-1.5"><DotGlyph /> Later value</span>
+                </StageLegend>
+              ) : (
+                <p className="mb-4 max-w-prose text-sm leading-5 text-text">Each pair comes from different models, experiments or counting rules. Read what each number includes.</p>
+              )}
+              <ol className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
+                {group.rows.map((row) => <TrajectoryRow key={row.id} row={row} />)}
+              </ol>
+            </section>
+          ))}
         </FigureStage>
       }
-      caption="Each row runs from zero on its own scale, so read each row's direction rather than comparing lengths across rows."
+      caption="Arrows connect repeated measures on a scale that starts at zero for each row. The other pairs compare what different reports counted."
       method={
         <>
           <div>
-            Each row is scaled from zero to its larger end. A computed end is derived from the stated inputs
+            Each arrow uses its own scale from zero to the larger value. A computed end is derived from the stated inputs
             its sources give: a value implied by a stated growth rate, a sum of stated hours, a share of
             stated hours, the days between two dated posts, or GPUs times days times 24 hours.
             {reported ? (
@@ -272,16 +275,16 @@ export function TrajectoryFigure({ rows }: { rows: readonly ResolvedTrajectory[]
             columns={[
               { header: 'Earlier' },
               { header: 'Earlier period' },
-              { header: 'Now' },
+              { header: 'Later' },
               { header: 'Later period' },
             ]}
-            rows={rows.map((row) => ({
-              label: row.title,
+            rows={ordered.map((row) => ({
+              label: `${row.title} (${row.kind === 'series' ? 'over time' : 'across reports'})`,
               values: [row.earlier.display, row.earlier.period, row.later.display, row.later.period],
             }))}
           />
           <ol className="space-y-3">
-            {rows.map((row) => (
+            {ordered.map((row) => (
               <MethodRow key={row.id} row={row} />
             ))}
           </ol>

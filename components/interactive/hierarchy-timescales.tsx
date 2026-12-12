@@ -1,12 +1,13 @@
 'use client';
 
+import { FigureReplayButton } from '@/components/motion/figure-replay-button';
+
 import { useEffect, useId, useRef, useState } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { ChartDescription } from '@/components/ui/chart-description';
 import {
   ControlField,
   ControlLabel,
-  INSTRUMENT_SECONDARY_CONTROL_CLASS,
   INSTRUMENT_SLIDER_CLASS,
   InstrumentFigure,
   InstrumentReset,
@@ -191,15 +192,16 @@ export function HierarchyTimescales({
               setPlayhead(HORIZON_MS);
             }}
           />
-          <button
+          <FigureReplayButton
             type="button"
             data-brand-control-id="control:secondary-action"
             data-testid="hierarchy-play"
+            playing={playing}
+            stillText="Use Adjust more to read the counts at another time."
             onClick={() => (playing ? stop() : play())}
-            className={`${INSTRUMENT_SECONDARY_CONTROL_CLASS} self-end`}
           >
             {playing ? 'Pause' : 'Play the 2 seconds'}
-          </button>
+          </FigureReplayButton>
         </>
       }
       adjust={

@@ -527,7 +527,7 @@ describe('ImpedancePress', () => {
     const lit = [...svg.querySelectorAll('[data-tone="lit"], [data-lit]')];
     expect(lit).toHaveLength(3);
     for (const node of lit) expect(node.closest('[data-part]')).toHaveAttribute('data-part', 'tool-low');
-    expect(svg.getAttribute('aria-label')).toMatch(/medium spring is squeezed/);
+    expect(svg).toHaveAccessibleDescription(/medium spring is squeezed/);
     const nativeActions = [...relationship.closest('figure')!.querySelectorAll('button, input, summary')];
     expect(nativeActions).toHaveLength(6);
     expect(nativeActions.map((node) => node.tagName)).toEqual(['BUTTON', 'BUTTON', 'BUTTON', 'INPUT', 'BUTTON', 'SUMMARY']);
@@ -538,7 +538,7 @@ describe('ImpedancePress', () => {
   it('describes the drawing with the method paragraph that explains the press', () => {
     render(<ImpedancePress />);
     const svg = screen.getByTestId('press-drawing').querySelector('svg')!;
-    expect(document.getElementById(svg.getAttribute('aria-describedby') ?? '')).toHaveTextContent(
+    expect(document.getElementById(svg.getAttribute('aria-describedby')?.split(' ')[0] ?? '')).toHaveTextContent(
       /^The press is that law made of parts:/,
     );
   });
@@ -651,7 +651,7 @@ describe('ImpedancePress', () => {
       expect(screen.getByTestId('press-gap-guide')).toHaveAttribute('data-gap', '0');
       expect(screen.queryByTestId('press-gap-target-line')).not.toBeInTheDocument();
       expect(screen.getByTestId('press-gap-statement')).toHaveTextContent('Tool and target meet at the surface. Marked target gap: 0 ruler marks.');
-      expect(drawing.querySelector('svg')).toHaveAccessibleName(/The target meets the pan, so the tool just touches it and the dial reads nothing\./);
+      expect(drawing.querySelector('svg')).toHaveAccessibleDescription(/The target meets the pan, so the tool just touches it and the dial reads nothing\./);
     } finally {
       vi.useRealTimers();
     }

@@ -20,11 +20,11 @@ describe('AdvantageScrubber', () => {
   it('leads with Play and a two-way toggle; the execution view, slider, readouts and reset sit in Adjust more', () => {
     const { container } = render(<AdvantageScrubber />);
     expect(container.querySelector('[data-figure-title]')).toHaveTextContent(
-      'Helping and hurting tags reveal the earlier crooked grip',
+      'When did the grip go wrong?',
     );
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Advantage tags');
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      "Tagging each step as helping or hurting traces the failed handle lock to a crooked grip 20 seconds earlier.",
+      "The handle sits crooked at 12 s and fails to lock at 32 s. Shaded steps lose score in this invented episode.",
     );
     expect(screen.getByRole('button', { name: /^play$/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^the attempt$/i })).toHaveAttribute('aria-pressed', 'true');
@@ -46,15 +46,15 @@ describe('AdvantageScrubber', () => {
     const steps = container.querySelectorAll('[data-step]');
     expect(steps).toHaveLength(EPISODE_SEGMENTS.length);
     const stage = screen.getByRole('img');
-    expect(stage).toHaveTextContent('Chance this ends well');
-    expect(stage).toHaveTextContent('likely');
-    expect(stage).toHaveTextContent('unlikely');
+    expect(stage).toHaveTextContent('Illustrative value score');
+    expect(stage).toHaveTextContent('higher');
+    expect(stage).toHaveTextContent('lower');
     expect(stage).toHaveTextContent('Crooked');
     expect(stage).not.toHaveTextContent(/V = /);
     const notes = container.querySelectorAll('[data-figure-annotation]');
     expect(notes).toHaveLength(1);
     expect(notes[0].textContent).toBe(
-      "Tag each step: shaded hurts, clear helps;crooked grip caused failure 20 seconds later",
+      "The lock fails 20 secondsafter the crooked grip",
     );
   });
 
@@ -68,6 +68,27 @@ describe('AdvantageScrubber', () => {
         screen.getByTestId(`segment-row-${segment.id}`),
       ).toBeInTheDocument();
       expect(method).toContainElement(screen.getByTestId(`segment-row-${segment.id}`));
+    }
+  });
+
+  it('compares the earlier grip and later failure without running motion', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query.includes('reduce'),
+      addEventListener() {},
+      removeEventListener() {},
+    }));
+    try {
+      const user = userEvent.setup();
+      render(<AdvantageScrubber />);
+      await user.click(screen.getByRole('button', { name: 'Show grip at 12 s' }));
+      expect(screen.getByTestId('time-readout')).toHaveTextContent('12.0 s');
+      expect(screen.getByRole('status')).toHaveTextContent('holds the handle at an angle');
+      await user.click(screen.getByRole('button', { name: 'Show failure at 32 s' }));
+      expect(screen.getByTestId('time-readout')).toHaveTextContent('32.0 s');
+      expect(screen.getByRole('status')).toHaveTextContent('handle fails to lock');
+      expect(screen.getByRole('button', { name: 'Show grip at 12 s' })).toBeEnabled();
+    } finally {
+      vi.unstubAllGlobals();
     }
   });
 
@@ -97,7 +118,7 @@ describe('AdvantageScrubber', () => {
     render(<AdvantageScrubber />);
     const credit = screen.getByTestId('credit-annotation');
     expect(credit).toHaveTextContent(/crooked grip/i);
-    expect(credit).toHaveTextContent(/Tag each step: shaded hurts, clear helps;crooked grip caused failure 20 seconds later/i);
+    expect(credit).toHaveTextContent(/The lock fails 20 secondsafter the crooked grip/i);
     scrubTo(20);
     expect(screen.queryByTestId('credit-annotation')).not.toBeInTheDocument();
   });

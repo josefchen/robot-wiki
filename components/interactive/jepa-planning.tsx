@@ -268,7 +268,6 @@ export function JepaPlanning({
   const exhausted = steps >= MAX_STEPS;
   // The fan on the table: the moves the head tries now, from where it stands; none once it has stopped.
   const next = reached || exhausted ? null : planStep({ state: current, goal: goal.point, stepIndex: steps, candidateCount });
-  const fanCount = next ? next.candidates.length : 0;
   const gaps = history.map((p) => (100 * goalDistance(p, goal.point)) / initialDistance);
   const gapNow = Math.round(gaps[steps]);
 
@@ -315,7 +314,8 @@ export function JepaPlanning({
     </g>
   );
 
-  const note = `Each step tries ${candidateCount} moves and keeps the one closest to the goal`;
+  const stopReason = reached ? 'The planner reached the goal tolerance.' : `The ${MAX_STEPS}-move budget ran out before the goal.`;
+  const note = next ? `Each step tries ${candidateCount} moves and keeps the one closest to the goal` : stopReason;
   const plane = (
     <AnatomyStage
       viewWidth={TABLE_WIDTH}
@@ -325,7 +325,7 @@ export function JepaPlanning({
           {note}
         </span>
       }
-      readout={reached ? `goal reached after ${steps} moves` : `move ${steps} · ${gapNow}% of the distance left · ${candidateCount} tried`}
+      readout={reached ? `goal reached after ${steps} moves` : exhausted ? `${steps} moves used · ${gapNow}% of the distance left` : `move ${steps} · ${gapNow}% of the distance left · ${candidateCount} tried`}
       status="Illustrative toy, not learned features"
       data-testid="jepa-planning-stage"
       data-source-step={steps}
@@ -380,7 +380,8 @@ export function JepaPlanning({
     </PlotStage>
   );
 
-  const description = `With ${candidateCount} options tried each step, the current latent sits ${formatDistance(distance)} from the ${goalId} goal after ${steps} planning steps, ${gapNow}% of the starting distance of ${formatDistance(initialDistance)}; the plane shows the walked path ${next ? `and the fan of ${fanCount} tried moves` : 'and the head stopped at the goal'}, and the distance strip falls from 100% to ${gapNow}%.`;
+  const decision = next ? `The planner compares ${next.candidates.length} possible next moves.` : stopReason;
+  const description = `After ${steps} ${steps === 1 ? 'move' : 'moves'}, the latent distance to the goal (${GOAL_WORDS[goalId]}) is ${formatDistance(distance)}. That leaves ${gapNow}% of the starting distance of ${formatDistance(initialDistance)}. ${decision}`;
 
   return (
     <InstrumentFigure
@@ -447,7 +448,7 @@ export function JepaPlanning({
           <p>
             The distance is now <span data-testid="distance-readout">{formatDistance(distance)}</span> after{' '}
             <span data-testid="step-readout">{steps}</span> planning steps, against {formatDistance(initialDistance)} at
-            the start; the paper scores 800 sampled moves a step (arXiv:2506.09985, Section 3.2).
+            the start. On the physical arm, V-JEPA 2-AC scored 800 candidate moves in each of ten rounds before choosing one move.
           </p>
           <div data-inset-plot>{strip}</div>
           <ChartDescription

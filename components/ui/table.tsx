@@ -3,6 +3,8 @@
 import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 import { cx } from '@/lib/utils';
 import { numericCellText } from './number-text';
+import { ScrollRegion } from './table-scroll';
+import { useHydrated } from './use-hydrated';
 
 export type Column<T> = {
   /** Key into the row record. */
@@ -23,6 +25,8 @@ type TableProps<T> = {
   /** Visible caption; also the accessible name of the table. */
   caption: string;
   columns: Column<T>[];
+  /** Keep a row heading beside the chosen field and expose the active sort. */
+  compareFields?: boolean;
   rows: T[];
   initialSort?: { key: Extract<keyof T, string>; direction: 'asc' | 'desc' };
   className?: string;
@@ -42,8 +46,7 @@ function formatValue(value: unknown): ReactNode {
     // owner has not published it. A column whose empty cells mean "not
     // applicable" instead (a live readout before the first solve, a
     // genuinely inapplicable field) must pass an explicit render with its
-    // own placeholder — see PolicyChunkingTable's deliberately mixed
-    // column for the worked example.
+    // own placeholder.
     return <span className="text-text-dim">not disclosed</span>;
   }
   // No locale grouping by default: it mangles years (2023 -> 2,023).
@@ -60,6 +63,7 @@ function formatValue(value: unknown): ReactNode {
 export function Table<T extends Record<string, unknown>>({
   caption,
   columns,
+  compareFields,
   rows,
   initialSort,
   className,
@@ -69,6 +73,7 @@ export function Table<T extends Record<string, unknown>>({
 }: TableProps<T>) {
   const [sort, setSort] = useState<SortState | null>(initialSort ?? null);
   const captionId = useId();
+  const hydrated = useHydrated();
 
   useEffect(() => {
     if (!highlightedAnchor) return;
@@ -109,22 +114,14 @@ export function Table<T extends Record<string, unknown>>({
   }
 
   return (
-    <div
-      // The overflow-x-auto wrapper is a scrollable region on narrow
-      // viewports and needs keyboard access (axe scrollable-region-focusable);
-      // same convention as the bespoke MDX tables and .katex-display.
-      // Because it is focusable it must also be named: without the region
-      // role and the caption reference a keyboard or screen-reader user
-      // lands on an anonymous scrollable box.
-      tabIndex={0}
-      role="region"
+    <ScrollRegion
       aria-labelledby={captionId}
       data-brand-surface-id="surface:flat"
       data-brand-frame-depth="1"
       data-brand-frame-interior-registered="table"
       data-article-interactive={interactiveId}
       className={cx(
-        'overflow-x-auto [container-type:inline-size]',
+        '[container-type:inline-size]',
         className,
       )}
     >
@@ -139,6 +136,9 @@ export function Table<T extends Record<string, unknown>>({
               keeps every caption line readable without scrolling sideways. */}
           <span className="sticky left-0 block max-w-[100cqw]">
             {caption}
+            {compareFields && sort && (
+              <> Sorted by {columns.find((column) => column.key === sort.key)?.header.toLowerCase()}, {sort.direction === 'asc' ? 'ascending' : 'descending'}.</>
+            )}
           </span>
         </caption>
         <thead>
@@ -148,6 +148,7 @@ export function Table<T extends Record<string, unknown>>({
               return (
                 <th
                   key={column.key}
+                  data-table-column={compareFields ? column.key : undefined}
                   scope="col"
                   aria-sort={
                     isSorted
@@ -161,7 +162,7 @@ export function Table<T extends Record<string, unknown>>({
                     column.numeric ? 'text-right' : 'text-left',
                   )}
                 >
-                  {column.sortable ? (
+                  {column.sortable && hydrated ? (
                     <button
                       type="button"
                       onClick={() => toggleSort(column.key)}
@@ -205,25 +206,30 @@ export function Table<T extends Record<string, unknown>>({
                 highlighted && 'font-semibold',
               )}
             >
-              {columns.map((column) => (
-                <td
-                  key={column.key}
-                  className={cx(
-                    'font-sans text-text',
-                    column.numeric && 'text-right tabular-nums',
-                    column.cellClassName,
-                  )}
-                >
-                  {column.numeric
-                    ? numericCellText(column.render ? column.render(row) : formatValue(row[column.key]))
-                    : column.render ? column.render(row) : formatValue(row[column.key])}
-                </td>
-              ))}
+              {columns.map((column, index) => {
+                const Cell = compareFields && index === 0 ? 'th' : 'td';
+                const value = column.render ? column.render(row) : formatValue(row[column.key]);
+                return (
+                  <Cell
+                    key={column.key}
+                    scope={Cell === 'th' ? 'row' : undefined}
+                    data-table-column={compareFields ? column.key : undefined}
+                    className={cx(
+                      'font-sans text-text',
+                      Cell === 'th' && 'text-left [font-weight:inherit]',
+                      column.numeric && 'text-right tabular-nums',
+                      column.cellClassName,
+                    )}
+                  >
+                    {column.numeric ? numericCellText(value) : value}
+                  </Cell>
+                );
+              })}
             </tr>
             );
           })}
         </tbody>
       </table>
-    </div>
+    </ScrollRegion>
   );
 }

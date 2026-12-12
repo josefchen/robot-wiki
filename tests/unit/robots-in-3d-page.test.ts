@@ -246,7 +246,7 @@ describe('each record', () => {
     expect(formatMegabytes(1_830_000)).toBe('1.8 MB');
     expect(formatMegabytes(12_400_000)).toBe('12 MB');
     for (const model of MODELS_3D) {
-      expect(modelSummary(model)).toBe(`${grouped(model.meshCount)} meshes, ${formatMegabytes(model.shippedBytes)}`);
+      expect(modelSummary(model)).toBe(`${grouped(model.meshCount)} mesh files, ${formatMegabytes(model.shippedBytes)}`);
     }
   });
 });

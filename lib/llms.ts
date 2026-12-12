@@ -174,7 +174,8 @@ export function buildLlmsTxt(input: LlmsInput): string {
 
 /** Read a labelled comparison cell and use the source IDs cited in its own row. */
 function comparisonTable(input: LlmsInput, lines: readonly string[], comparison: TableComparison, passageUrl: string): string[] {
-  const cells = (line: string) => line.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(cell => cell.trim());
+  const cells = (line: string) => line.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/)
+    .map(cell => cell.replace(CITE, '').trim());
   const rows: Array<{ value: string; ids: string[] }> = [];
   for (const block of lines.join('\n').split(/\n\s*\n/)) {
     const table = block.trim().split('\n');

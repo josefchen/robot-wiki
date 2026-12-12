@@ -20,7 +20,7 @@
  *
  * The sliders set what the filter BELIEVES about the noise (sigmaQ, sigmaR);
  * the world's actual noise (SIGMA_A_TRUE, SIGMA_R_TRUE) is fixed. The
- * defaults are matched, so the default run is a well-tuned filter.
+ * default noise scales match. The filter omits the world's spring and damping.
  *
  * References: Kalman's 1960 recursion (doi:10.1115/1.3662552) in the form
  * given by Thrun, Burgard, and Fox, Probabilistic Robotics, ch. 3.

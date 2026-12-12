@@ -72,21 +72,29 @@ describe('GearRatioBench model', () => {
 describe('GearRatioBench', () => {
   it('opens on the leg cassette with its readout', () => {
     const { container } = render(<GearRatioBench />);
-    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('Gearing down trades speed and give for torque');
-    expect(container.querySelector('[data-readout]')).toHaveTextContent(readoutFor(driveOf('leg')));
+    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('What changes when you gear a motor down?');
+    expect(container.querySelector('[data-readout]')).toHaveTextContent(readoutFor(driveOf('leg'), true));
     expect(screen.getByTestId('gear-drive-leg')).toHaveAttribute('aria-pressed', 'true');
     expect(container.querySelectorAll('.iso-solid[data-lit]')).toHaveLength(1);
     expect(container.querySelectorAll('svg text')).toHaveLength(0);
-    expect(container.querySelector('[data-anatomy-hint]')).toHaveTextContent('Blue lever is the joint · weights 5 kg · dials: speed and push-back');
+    expect(container.querySelector('[data-anatomy-hint]')).toHaveTextContent('Each weight is 5 kg, hung 25 cm from the joint');
   });
 
   it('swaps to the strain-wave cassette and reads its torque, speed and push-back', () => {
     const { container } = render(<GearRatioBench />);
     fireEvent.click(screen.getByTestId('gear-drive-arm'));
     expect(screen.getByTestId('gear-drive-arm')).toHaveAttribute('aria-pressed', 'true');
-    expect(container.querySelector('[data-readout]')).toHaveTextContent('188 newton-meters at the joint · 30 turns a minute · motor feels 10,000 times heavier');
+    expect(container.querySelector('[data-readout]')).toHaveTextContent('Holding 75 kg at rest · peak torque 188 newton-meters');
     expect(screen.getByTestId('gear-cassette')).toHaveAttribute('data-drive', 'arm');
-    expect(screen.getByRole('img', { name: /holds 15 weights of 5 kg/ })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Gear bench holding 75 kg at rest' })).toBeInTheDocument();
+    expect(screen.getByTestId('gear-lever').querySelectorAll('.iso-solid')).toHaveLength(leverSvg(0, 15).match(/class="iso-solid"/g)!.length);
+    fireEvent.click(screen.getByRole('button', { name: 'Turn the empty joint' }));
+    expect(screen.getByTestId('gear-lever').querySelectorAll('.iso-solid')).toHaveLength(leverSvg(0, 0).match(/class="iso-solid"/g)!.length);
+    expect(container.querySelector('[data-readout]')).toHaveTextContent('Unloaded speed 30 turns a minute');
+    fireEvent.click(screen.getByTestId('gear-drive-leg'));
+    expect(container.querySelector('[data-readout]')).toHaveTextContent('Unloaded speed 517 turns a minute');
+    fireEvent.click(screen.getByRole('button', { name: 'Show the loaded lever' }));
+    expect(screen.getByTestId('gear-lever').querySelectorAll('.iso-solid')).toHaveLength(leverSvg(0, 1).match(/class="iso-solid"/g)!.length);
   });
 
   it('describes the drawing with a table of all three cassettes', () => {

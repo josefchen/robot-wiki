@@ -47,6 +47,7 @@ import { fetchCrossrefWork } from '../lib/crossref-client.ts';
 import {
   applyTitleMismatchException,
   compareTitles,
+  decodeCitationHtml,
   extractHtmlTitle,
   formatRedirectChain,
   isAuditFailure,
@@ -299,9 +300,7 @@ async function auditOne(
           }
         }
       } else {
-        const html = new TextDecoder('utf-8', { fatal: false }).decode(
-          await readCapped(attempt.response.body, HTML_READ_CAP_BYTES),
-        );
+        const html = decodeCitationHtml(await readCapped(attempt.response.body, HTML_READ_CAP_BYTES), contentType);
         const title = extractHtmlTitle(html);
         if (title) {
           result.fetchedTitle = title;

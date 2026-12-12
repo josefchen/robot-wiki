@@ -115,9 +115,9 @@ describe('JepaPlanning', () => {
     expect(plane.getAttribute('aria-describedby')).toBe(trace.getAttribute('aria-describedby'));
     const id = plane.getAttribute('aria-describedby');
     const desc = container.querySelector(`[id="${CSS.escape(id!)}"]`);
-    expect(desc?.textContent).toMatch(/With 24 options tried each step/);
+    expect(desc?.textContent).toMatch(/compares 24 possible next moves/);
     fireEvent.change(slider(), { target: { value: '8' } });
-    expect(describedText(container)).toMatch(/With 8 options tried each step/);
+    expect(describedText(container)).toMatch(/compares 8 possible next moves/);
   });
 
   it('opens with planning steps already taken, so the path and the fan are on the plane', async () => {
@@ -126,12 +126,12 @@ describe('JepaPlanning', () => {
     expect(screen.getByTestId('step-readout')).toHaveTextContent(String(OPENING_STEPS));
     expect(screen.getByTestId('walked-path')).toBeInTheDocument();
     expect(screen.getByTestId('candidate-fan')).toBeInTheDocument();
-    expect(describedText(container)).toMatch(/walked path and the fan of 24 tried moves/);
-    expect(describedText(container)).toMatch(new RegExp(`after ${OPENING_STEPS} planning steps`));
+    expect(describedText(container)).toMatch(/compares 24 possible next moves/);
+    expect(describedText(container)).toMatch(new RegExp(`After ${OPENING_STEPS} moves`));
     await user.click(planButton());
-    expect(describedText(container)).toMatch(new RegExp(`after ${OPENING_STEPS + 1} planning steps`));
+    expect(describedText(container)).toMatch(new RegExp(`After ${OPENING_STEPS + 1} moves`));
     await user.click(screen.getByRole('button', { name: /reset/i }));
-    expect(describedText(container)).toMatch(new RegExp(`after ${OPENING_STEPS} planning steps`));
+    expect(describedText(container)).toMatch(new RegExp(`After ${OPENING_STEPS} moves`));
   });
 
   it('the stage note names the options count, and the lit feeler is the kept move', () => {
@@ -209,6 +209,15 @@ describe('JepaPlanning', () => {
     }
   });
 
+  it('reports a spent move budget while the model is still outside the goal', () => {
+    const { container } = render(<JepaPlanning defaultCandidates={4} />);
+    for (let i = 0; i < 12 && planButton().getAttribute('aria-disabled') !== 'true'; i++) fireEvent.click(planButton());
+    expect(planButton()).toHaveAttribute('aria-disabled', 'true');
+    expect(container.querySelector('[data-readout]')).toHaveTextContent('12 moves used · 20% of the distance left');
+    expect(describedText(container)).toContain('The 12-move budget ran out before the goal');
+    expect(screen.queryByTestId('candidate-fan')).toBeNull();
+  });
+
   it('reads the distance left on the stage readout and stops the fan once the goal is reached', async () => {
     const user = userEvent.setup();
     const { container } = render(<JepaPlanning />);
@@ -223,6 +232,7 @@ describe('JepaPlanning', () => {
     expect(screen.queryByTestId('candidate-fan')).toBeNull();
     const reached = container.querySelector('[data-readout]')?.textContent;
     expect(reached).toMatch(/goal reached after \d+ moves/);
+    expect(describedText(container)).toMatch(/reached the goal tolerance/);
     await user.click(planButton());
     expect(container.querySelector('[data-readout]')?.textContent).toBe(reached);
   });

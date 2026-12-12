@@ -49,7 +49,7 @@ const SITE_TITLE_SUFFIX = ` | ${PUBLIC_IDENTITY}`;
 export interface PagefindResultData {
   url: string;
   meta?: { title?: string };
-  anchors?: { element: string; text: string; location: number }[];
+  anchors?: { element: string; id?: string; text: string; location: number }[];
   excerpt?: string;
   plain_excerpt?: string;
   sub_results?: {
@@ -57,7 +57,7 @@ export interface PagefindResultData {
     url: string;
     excerpt?: string;
     plain_excerpt?: string;
-    anchor?: { location: number };
+    anchor?: { element?: string; id?: string; location: number };
   }[];
   content?: string;
 }
@@ -220,10 +220,26 @@ export async function toSearchHits(
         a.index - b.index,
     )
     .slice(0, limit)
-    .map(({ entry, title }) => {
-      const section = cadFileSection(entry, query);
+    .map(({ entry, title, titleWeight }) => {
+      const section = cadFileSection(entry, query) ?? (titleWeight === 0 ? matchingArticleSection(entry, title, query) : undefined);
       return section ?? { url: entry.url, title, excerpt: resultExcerpt(entry, title, query) };
     });
+}
+
+/** A single matching article heading can take the reader straight to the
+ * passage shown in the excerpt. Pagefind also returns sub-results for
+ * approximate matches and non-article pages. Keep those at page level. */
+function matchingArticleSection(entry: PagefindResultData, title: string, query: string): SearchHit | undefined {
+  if (entry.sub_results?.length !== 1 || !entry.anchors?.some(anchor => anchor.id === 'article-start')) return;
+  const [section] = entry.sub_results;
+  const anchor = section.anchor;
+  if (!anchor?.id || (anchor.element !== 'h2' && anchor.element !== 'h3') ||
+      section.url !== entry.url + '#' + anchor.id || !section.excerpt || !section.plain_excerpt) return;
+  const phrase = tokenize(query).join(' ');
+  const passage = ' ' + tokenize(section.plain_excerpt).join(' ') + ' ';
+  if (phrase && passage.includes(' ' + phrase + ' ')) {
+    return { url: section.url, title, excerpt: section.excerpt };
+  }
 }
 
 /** The long model register gives CAD selection guides an anchor of the
@@ -449,7 +465,7 @@ async function preferQualifiedTitle(query: string, hits: SearchHit[]) {
   const url = `/${article.domain}/${article.slug}/`;
   const lead = hits.find((hit) => hit.url === url)
     ?? { url, title: article.title, excerpt: escapeExcerpt(article.summary) };
-  return [lead, ...hits.filter((hit) => hit.url !== url)].slice(0, RESULT_LIMIT);
+  return [lead, ...hits.filter((hit) => hit.url.split('#')[0] !== url)].slice(0, RESULT_LIMIT);
 }
 
 // Only the policy-ranking experiment has been checked for these alternate

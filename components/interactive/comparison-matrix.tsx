@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { Table, type Column } from '@/components/ui';
+import { ComparisonField } from '@/components/ui/comparison-field';
+import { useHydrated } from '@/components/ui/use-hydrated';
 import {
   ControlField,
   ControlLabel,
@@ -66,12 +68,12 @@ const HIERARCHY_RANK = { none: 0, external: 1, internal: 2 } as const;
 function horizonCell(method: Method): ReactNode {
   const figure = methodHorizonFigure(method);
   const note = method.actionHorizon.note;
-  if (figure === null) return <>{NOT_DISCLOSED}{note ? <span className="block font-sans text-xs text-text-dim">{note}</span> : null}</>;
+  if (figure === null) return <>{NOT_DISCLOSED}{note ? <span className="block font-sans text-sm text-text-dim">{note}</span> : null}</>;
   return (
     <span className="tabular-nums">
       {figure}
       {note ? (
-        <span className="block font-sans text-xs text-text-dim">{note}</span>
+        <span className="block font-sans text-sm text-text-dim">{note}</span>
       ) : null}
     </span>
   );
@@ -85,7 +87,7 @@ function frequencyCell(method: Method): ReactNode {
       <>
         {NOT_DISCLOSED}
         {note ? (
-          <span className="block text-xs text-text-dim">{note}</span>
+          <span className="block text-sm text-text-dim">{note}</span>
         ) : null}
       </>
     );
@@ -94,7 +96,7 @@ function frequencyCell(method: Method): ReactNode {
     <span className="tabular-nums">
       {figure}
       {note ? (
-        <span className="block font-sans text-xs text-text-dim">{note}</span>
+        <span className="block font-sans text-sm text-text-dim">{note}</span>
       ) : null}
     </span>
   );
@@ -120,7 +122,7 @@ function MethodSources({ sources }: { sources: readonly string[] }) {
               rel="noopener noreferrer"
               data-brand-control-id="control:link-focus"
               data-method-source-id={id}
-              className={`font-sans text-xs ${STAGE_LINK}`}
+              className={`font-sans text-sm ${STAGE_LINK}`}
             >
               {citation.label}: {citation.title}
             </a>
@@ -136,7 +138,7 @@ const COLUMNS: Column<Method>[] = [
   { key: 'year', header: 'Year', sortable: true, numeric: true },
   {
     key: 'actionRepresentation',
-    header: 'Action repr.',
+    header: 'Action format',
     sortable: true,
     sortValue: (row) =>
       row.actionRepresentation === null
@@ -149,7 +151,7 @@ const COLUMNS: Column<Method>[] = [
   },
   {
     key: 'actionHorizon',
-    header: 'Horizon H/Ĥ',
+    header: 'Actions per plan',
     sortable: true,
     sortValue: (row) => row.actionHorizon.planned,
     render: horizonCell,
@@ -199,7 +201,7 @@ const COLUMNS: Column<Method>[] = [
       {row.openWeights === null ? NOT_DISCLOSED : row.openWeights
         ? <StageStatusChip variant="ok" line="solid">downloadable</StageStatusChip>
         : <StageStatusChip variant="default" line="dashed">not released</StageStatusChip>}
-      {row.weightsNote ? <span className="block font-sans text-xs text-text-dim">{row.weightsNote}</span> : null}
+      {row.weightsNote ? <span className="block font-sans text-sm text-text-dim">{row.weightsNote}</span> : null}
     </>,
   },
   {
@@ -207,6 +209,11 @@ const COLUMNS: Column<Method>[] = [
     header: 'Sources',
     render: (row) => <MethodSources sources={row.sources} />,
   },
+];
+
+const comparisonFields = [
+  ...COLUMNS.slice(1).map(({ key, header }) => ({ key, header })),
+  { key: 'all', header: 'All columns' },
 ];
 
 const WEIGHT_OPTIONS: Array<{ value: WeightsFilter; label: string }> = [
@@ -236,9 +243,9 @@ const REPRESENTATION_OPTIONS: Array<{
 type OutputStyle = 'codes' | 'numbers' | 'noise' | 'undisclosed';
 
 const OUTPUT_STYLES: Array<{ id: OutputStyle; label: string }> = [
-  { id: 'codes', label: 'numbered words' },
-  { id: 'numbers', label: 'movement amounts' },
-  { id: 'noise', label: 'refined move guesses' },
+  { id: 'codes', label: 'action tokens' },
+  { id: 'numbers', label: 'direct values' },
+  { id: 'noise', label: 'refined noise' },
   { id: 'undisclosed', label: NOT_DISCLOSED_TEXT },
 ];
 
@@ -273,8 +280,6 @@ const YEARS: number[] = (() => {
 })();
 
 const LATEST_YEAR = YEARS[YEARS.length - 1];
-const LATEST_METHODS = METHODS.filter((method) => method.year === LATEST_YEAR);
-const LATEST_UNDISCLOSED = LATEST_METHODS.filter((method) => method.actionRepresentation === null).length;
 
 /** The year every undisclosed output style falls in, when there is one. */
 const UNDISCLOSED_YEAR: number | null = (() => {
@@ -405,12 +410,18 @@ function YearStrip({ shown }: { shown: ReadonlySet<string> }) {
 
 function MethodCard({ method, highlighted }: { method: Method; highlighted: boolean }) {
   const anchor = entityAnchorId('method', method.id);
-  const facts: Array<[string, string]> = [
-    ['Output', STYLE_LABEL[outputStyle(method)]],
-    ['Plans ahead', plansAhead(method)],
-    ['Speed', speed(method)],
-    ['Download', download(method)],
+  const citationFor = useCitationLookup();
+  const checkpoint = method.checkpoint && citationFor(method.checkpoint.source);
+  const facts: Array<[label: string, value: ReactNode, subject: string]> = [
+    ['Output', STYLE_LABEL[outputStyle(method)], 'output format'],
+    ['Plans ahead', plansAhead(method), 'number of planned moves'],
+    ['Speed', speed(method), 'command rate'],
+    ['Download', checkpoint && method.checkpoint
+      ? <a href={checkpoint.url} data-brand-control-id="control:link-focus" className={STAGE_LINK}>{method.checkpoint.label}</a>
+      : download(method), 'checkpoint access'],
   ];
+  const disclosed = facts.filter(([, value]) => value !== NOT_DISCLOSED_TEXT);
+  const missing = facts.filter(([, value]) => value === NOT_DISCLOSED_TEXT).map(([, , subject]) => subject);
   return (
     <li
       id={anchor}
@@ -418,8 +429,8 @@ function MethodCard({ method, highlighted }: { method: Method; highlighted: bool
       data-method-card={method.id}
       data-highlighted={highlighted || undefined}
       className={cx(
-        'm-0! scroll-mt-24 border-l pl-3',
-        highlighted ? '[border-color:var(--accent)]' : 'border-transparent',
+        'm-0! scroll-mt-24 px-1',
+        highlighted && 'bg-surface-2',
       )}
     >
       <div className="flex items-baseline gap-2">
@@ -427,12 +438,24 @@ function MethodCard({ method, highlighted }: { method: Method; highlighted: bool
         <span className="text-text-dim">{method.year ?? NOT_DISCLOSED_TEXT}</span>
       </div>
       <dl className="m-0 mt-0.5 grid grid-cols-[auto_1fr] gap-x-2">
-        {facts.map(([term, value]) => (
+        {method.conditioning.length > 0 ? (
+          <div className="contents">
+            <dt className="text-text-dim">Inputs</dt>
+            <dd className="m-0 text-text">{methodConditioningText(method)}</dd>
+          </div>
+        ) : null}
+        {disclosed.map(([term, value]) => (
           <div key={term} className="contents">
             <dt className="text-text-dim">{term}</dt>
             <dd className="m-0 text-text">{value}</dd>
           </div>
         ))}
+        {missing.length > 0 ? (
+          <div className="contents">
+            <dt className="text-text-dim">Unreported</dt>
+            <dd className="m-0 text-text">{missing.join(', ')}</dd>
+          </div>
+        ) : null}
       </dl>
     </li>
   );
@@ -443,6 +466,7 @@ type ComparisonMatrixProps = {
 };
 
 export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
+  const hydrated = useHydrated();
   const [filters, setFilters] = useState<MethodFilters>(DEFAULT_FILTERS);
   // Remounting the table restores its internal initial sort on reset.
   const [resetCount, setResetCount] = useState(0);
@@ -454,12 +478,19 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
   const rows = useMemo(() => filterMethods(METHODS, filters), [filters]);
   const shown = useMemo(() => new Set(rows.map((m) => m.id)), [rows]);
   const cards = BY_YEAR.filter((m) => shown.has(m.id));
+  const latest = rows.filter(m => m.year === LATEST_YEAR);
+  const unspecified = latest.filter(m => m.actionRepresentation === null).length;
+  const card = (method: Method) => (
+    <MethodCard key={method.id} method={method} highlighted={entityAnchorId('method', method.id) === highlightedAnchor} />
+  );
 
   // A search result links to a method's card; bring it into view once the
   // hash is read after mount.
   useEffect(() => {
     if (!highlightedAnchor) return;
     const target = document.getElementById(highlightedAnchor);
+    const more = target?.closest('details');
+    if (more) more.open = true;
     if (!target || typeof target.scrollIntoView !== 'function') return;
     target.scrollIntoView({ block: 'center', inline: 'nearest' });
   }, [highlightedAnchor]);
@@ -478,6 +509,7 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
   }
 
   const downloadableOnly = filters.weights === 'open';
+  const methodCount = rows.length === METHODS.length ? String(rows.length) : `${rows.length} of ${METHODS.length}`;
 
   return (
     <InstrumentFigure
@@ -485,11 +517,13 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
       className={className}
       kicker="Policy comparison"
       heading="How robot policies turn observations into motion"
+      hasNativeControls
       controls={
         <button
           data-brand-control-id="control:selection"
           data-testid="matrix-downloadable-only"
           type="button"
+          disabled={!hydrated}
           aria-pressed={downloadableOnly}
           onClick={() => patchFilters({ weights: downloadableOnly ? 'all' : 'open' })}
           className={INSTRUMENT_TOGGLE_CLASS}
@@ -505,13 +539,14 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
               data-brand-control-id="control:input"
               id="matrix-filter"
               type="search"
+              disabled={!hydrated}
               value={filters.query}
               onChange={(event) => patchFilters({ query: event.target.value })}
               placeholder="name, backbone, conditioning"
-              className="h-9 w-full rounded-none border-0 border-b bg-transparent px-0 font-sans text-[13px] text-text [border-color:var(--line-strong)] placeholder:text-text-dim"
+              className="h-9 w-full rounded-sm border-0 bg-surface-2 px-2 font-sans text-sm text-text placeholder:text-text-dim"
             />
           </ControlField>
-          <InstrumentReset onClick={reset} className="self-end" />
+          <InstrumentReset onClick={reset} disabled={!hydrated} className="self-end" />
           <div
             role="group"
             aria-label="Filter by weights"
@@ -525,6 +560,7 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
                   key={option.value}
                   type="button"
                   aria-pressed={filters.weights === option.value}
+                  disabled={!hydrated}
                   onClick={() => patchFilters({ weights: option.value })}
                   className={INSTRUMENT_TOGGLE_CLASS}
                 >
@@ -548,6 +584,7 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
                   key={option.value}
                   type="button"
                   aria-pressed={filters.representation === option.value}
+                  disabled={!hydrated}
                   onClick={() => patchFilters({ representation: option.value })}
                   className={INSTRUMENT_TOGGLE_CLASS}
                 >
@@ -557,17 +594,18 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
             </div>
           </div>
           {rows.length > 0 ? (
-            <div className="min-w-0 basis-full">
-              <Table
-                key={resetCount}
-                // The shared table sets numeric columns in mono; in a figure
-                // mono is reserved for readouts, so every cell stays in the sans.
-                className="mt-1 [&_td]:font-sans"
-                caption={`${METHODS.length} policies across eight design choices. Horizon is predicted / executed steps; n.d. means not disclosed. An empty rate cell does not mean a source reports no rate.`}
-                columns={COLUMNS}
-                rows={rows}
-                initialSort={{ key: 'year', direction: 'asc' }}
-              />
+            <div key={resetCount} className="field-comparison min-w-0 basis-full">
+              <div className="comparison-results" data-reading-fields>
+                <ComparisonField label="Compare policies by" defaultField="actionHorizon" fields={comparisonFields} />
+                <Table
+                  className="mt-1 [&_td]:font-sans"
+                  caption={`${methodCount} policies. Under Actions per plan, 16 / 8 means the policy predicts 16 moves and uses eight before replanning. Read each rate with its test setup.`}
+                  columns={COLUMNS}
+                  compareFields
+                  rows={rows}
+                  initialSort={{ key: 'year', direction: 'asc' }}
+                />
+              </div>
             </div>
           ) : null}
         </>
@@ -582,13 +620,16 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
         >
           <div className="font-sans text-sm leading-snug">
             <div className="text-text-dim">
-              <span className="font-semibold text-text">{LATEST_UNDISCLOSED} of {LATEST_METHODS.length} policies in {LATEST_YEAR} leave their action representation unspecified.</span>
+              {latest.length > 0
+                ? <><strong>{unspecified} of {latest.length}</strong> matching {LATEST_YEAR} entries omit the action format.</>
+                : <>No {LATEST_YEAR} policies match these filters.</>}
+              {' '}Each dot represents one policy. Hollow dots mark unreported action formats.
             </div>
             <div className="@container mt-2 max-w-[520px]">
               <YearStrip shown={shown} />
             </div>
             <div className="mt-2 text-text-dim">
-              Numbered words select movement levels; movement amounts give values directly; refined move guesses repeatedly improve a random starting move.
+              A token selects a motion from a set. Direct values specify the motion numerically. A diffusion or flow policy starts with noise and refines it into an action.
             </div>
             {rows.length === 0 ? (
               <div role="status" data-state="empty" className="mt-4">
@@ -608,37 +649,30 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
                 </button>
               </div>
             ) : (
-              <>
-                <div className="mt-4 text-text-dim">
-                  Figures as each source reports them, often for one test setup.
-                </div>
+              <div data-testid="method-cards" className="mt-4">
                 <ul
-                  data-testid="method-cards"
-                  className="m-0! mt-2 grid list-none grid-cols-1 gap-x-6 gap-y-3 p-0! sm:grid-cols-2"
+                  className="m-0! grid list-none grid-cols-1 gap-x-6 gap-y-3 p-0! sm:grid-cols-2"
                 >
-                  {cards.map((method) => (
-                    <MethodCard
-                      key={method.id}
-                      method={method}
-                      highlighted={entityAnchorId('method', method.id) === highlightedAnchor}
-                    />
-                  ))}
+                  {cards.slice(0, 3).map(card)}
                 </ul>
-              </>
+                {cards.length > 3 && (
+                  <details className="mt-3">
+                    <summary className="w-fit cursor-pointer py-2 font-semibold text-text">{cards.length - 3} more policies</summary>
+                    <ul className="m-0! grid list-none grid-cols-1 gap-x-6 gap-y-3 p-0! sm:grid-cols-2">
+                      {cards.slice(3).map(card)}
+                    </ul>
+                  </details>
+                )}
+              </div>
             )}
           </div>
         </FigureStage>
       }
-      caption="Each dot represents a policy. Hollow dots mark entries whose sources leave the action representation unspecified."
+      caption="Each rate belongs to one test setup. Adjust more lists hardware, inputs and how many actions run before replanning."
       method={
         <>
           <div>
-            Tokens read as &quot;numbered words&quot;, continuous outputs as &quot;movement amounts&quot;,
-            and diffusion or flow as &quot;refined move guesses&quot;.
-          </div>
-          <div>
-            &quot;Download&quot; means availability, not license terms; unpublished cells read{' '}
-            {NOT_DISCLOSED_TEXT} and sort last.
+            A download can be a policy trained for a single simulated task. Check the model card for the input format, robot and license. Unreported values sort last.
           </div>
         </>
       }

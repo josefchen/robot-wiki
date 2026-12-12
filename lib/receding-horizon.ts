@@ -2,16 +2,15 @@
  * Receding-horizon control math for the Diffusion Policy interactive. Pure
  * functions, unit-tested in tests/unit/receding-horizon.test.ts.
  *
- * Receding horizon (arXiv:2303.04137): the policy predicts T_p future
- * actions, executes the first T_a of them, then replans, warm-starting from
- * the previous prediction. The tail past T_a is never executed; it is the
- * part that gets revised on the next inference.
+ * The tape represents one prediction window. After T_a executed steps the
+ * policy plans again from its latest observations.
  */
 
-/** The published Diffusion Policy configuration. */
+/** CNN Push-T horizons in Chi et al., RSS 2023, appendix table VI. */
 export const DIFFUSION_POLICY_HORIZON = { tp: 16, ta: 8 } as const;
+export const UR5_PUSH_T_HORIZON = { tp: 16, ta: 6 } as const;
 
-/** Policy command rate in the standard configuration (10 Hz, interpolated to 125 Hz on the UR5). */
+/** Target steps per second in these two Push-T setups. */
 export const CONTROL_HZ = 10;
 
 export interface HorizonChunk {

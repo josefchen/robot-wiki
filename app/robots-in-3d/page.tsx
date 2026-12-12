@@ -94,6 +94,10 @@ export default function RobotsIn3dPage() {
             Earlier arms have the male connector. The{' '}
             <a className="ink-link" href={UR3E_STEP.changeNotice}>connector change notice</a> shows both tool flanges.
           </p>
+          <p className="mt-2 max-w-[40rem] text-base leading-relaxed text-text">
+            The <a className="ink-link" href={UR3E_STEP.terms}>maker’s terms</a> allow digital layouts and
+            prohibit using these files to make a physical model for commercial purposes.
+          </p>
         </div>
         <MakerFilesRegister tables={registerTables()} />
       </section>

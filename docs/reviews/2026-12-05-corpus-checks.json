@@ -1,0 +1,336 @@
+{
+  "generatedAt": "2026-12-05T05:31:09.704Z",
+  "revision": "846f1c6d9d1b1f6d59f551e9d57f1b987f969ae0",
+  "changedInputs": "",
+  "coverage": {
+    "articles": 70,
+    "pairs": 2415,
+    "glossaryDefinitions": 163,
+    "developments": 64,
+    "trajectories": 10,
+    "deliveryGaps": 13,
+    "figureCaptions": 132,
+    "blocks": 3459
+  },
+  "proseLint": {
+    "status": "passed",
+    "exportModifiedAt": "2026-12-05T05:28:11.104Z",
+    "coverage": [
+      "prose-lint: placeholder + rendered-prose sweep over 96 exported HTML files",
+      "prose-lint: marker lint over 70 MDX files"
+    ]
+  },
+  "published": {
+    "upstreamMain": "3a543a60b5c5d0f3739117f22dbe561670521abe",
+    "publicNews": {
+      "url": "https://robot-wiki.com/now/",
+      "lastModified": "Sat, 05 Dec 2026 04:18:06 GMT",
+      "developments": 14
+    }
+  },
+  "liveChecks": [
+    {
+      "article": "content/data-hardware/robojev-success-detection.mdx",
+      "status": "matched",
+      "url": "https://huggingface.co/datasets/josefchen/RoboJev-evals/resolve/5605d71129e4407c85381d2cefbc3c71ed8eeb71/benchmark.jsonl",
+      "unit": "accepted successes / actual successes, rejected failures / actual failures at threshold 0.5",
+      "results": [
+        {
+          "label": "SO-101 benchmark",
+          "source": [
+            106,
+            111,
+            149,
+            157
+          ],
+          "printed": [
+            106,
+            111,
+            149,
+            157
+          ],
+          "matches": true
+        },
+        {
+          "label": "Unseen lab and robot setups",
+          "source": [
+            183,
+            263,
+            170,
+            196
+          ],
+          "printed": [
+            183,
+            263,
+            170,
+            196
+          ],
+          "matches": true
+        },
+        {
+          "label": "Community clips with a clear label",
+          "source": [
+            56,
+            60,
+            70,
+            75
+          ],
+          "printed": [
+            56,
+            60,
+            70,
+            75
+          ],
+          "matches": true
+        }
+      ],
+      "matches": true
+    },
+    {
+      "article": "content/data-hardware/datasets.mdx",
+      "status": "matched",
+      "url": "https://huggingface.co/datasets/armnet/armnetbench_v01_robometer/raw/087b1d4f42a4e2df4ca79a191a943a4f756865e7/README.md",
+      "unit": "camera clips / recorded attempts",
+      "views": 3,
+      "results": [
+        {
+          "label": "single-arm",
+          "source": [
+            7497,
+            2499
+          ],
+          "printed": [
+            7497,
+            2499
+          ],
+          "matches": true
+        },
+        {
+          "label": "two-arm",
+          "source": [
+            3657,
+            1219
+          ],
+          "printed": [
+            3657,
+            1219
+          ],
+          "matches": true
+        }
+      ],
+      "summed": 3718,
+      "printedTotal": 3718,
+      "matches": true
+    },
+    {
+      "article": "content/manipulation/hierarchical.mdx",
+      "status": "matched",
+      "url": "https://raw.githubusercontent.com/HexaFuture/HexaShell/8796501122f93a1517faa5b48c9e427ad8c64be5/README.md",
+      "unit": "successful physical episodes / episodes attempted",
+      "results": [
+        {
+          "label": "PiPER-X episodes",
+          "source": [
+            76,
+            90
+          ],
+          "printed": [
+            76,
+            90
+          ],
+          "matches": true
+        },
+        {
+          "label": "Franka episodes",
+          "source": [
+            41,
+            50
+          ],
+          "printed": [
+            41,
+            50
+          ],
+          "matches": true
+        },
+        {
+          "label": "pouring on the first try and after retries",
+          "source": [
+            3,
+            10,
+            10,
+            10
+          ],
+          "printed": [
+            3,
+            10,
+            10,
+            10
+          ],
+          "matches": true
+        }
+      ],
+      "matches": true
+    }
+  ],
+  "sourceIdentity": [
+    {
+      "id": "knowledge-insulation-paper-2025",
+      "verdict": "live",
+      "titleComparison": "match"
+    },
+    {
+      "id": "openpi-repo-2024",
+      "verdict": "live",
+      "titleComparison": "match"
+    },
+    {
+      "id": "garg-self-demonstrated-control-2026",
+      "verdict": "live",
+      "titleComparison": "match"
+    },
+    {
+      "id": "simtoolreal-2026",
+      "verdict": "live",
+      "titleComparison": "match"
+    },
+    {
+      "id": "gensim-2023",
+      "verdict": "live",
+      "titleComparison": "match"
+    },
+    {
+      "id": "osha-otm-robots",
+      "verdict": "live",
+      "titleComparison": "match"
+    },
+    {
+      "id": "a3-r1506-2025-store",
+      "verdict": "blocked",
+      "titleComparison": "unavailable"
+    },
+    {
+      "id": "gait-2026",
+      "verdict": "live",
+      "titleComparison": "match"
+    },
+    {
+      "id": "robocolosseum-2026",
+      "verdict": "live",
+      "titleComparison": "match"
+    },
+    {
+      "id": "high-speed-flight-2021",
+      "verdict": "live",
+      "titleComparison": "match"
+    }
+  ],
+  "reviewQueue": [
+    {
+      "route": "/manipulation/pi-line/",
+      "claim": "Knowledge insulation trains the action expert and the vision-language backbone together, while blocking the expert’s gradients from updating the backbone. On table bussing, π0 needed 7.5 times as many training steps to reach comparable performance. Physical Intelligence released its π0.5 checkpoint and flow-matching implementation in openpi. Garg and colleagues rebuilt the FAST action-token training for their experiments and left out subtask generation.",
+      "sources": [
+        {
+          "title": "Knowledge Insulating Vision-Language-Action Models: Train Fast, Run Fast, Generalize Better",
+          "url": "https://arxiv.org/abs/2505.23705"
+        },
+        {
+          "title": "openpi",
+          "url": "https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/README.md"
+        },
+        {
+          "title": "Fine-Tuning VLAs with Self-Demonstrated Generative Control for Multi-Task Manipulation",
+          "url": "https://arxiv.org/abs/2608.19490"
+        }
+      ]
+    },
+    {
+      "route": "/rl-sim2real/why-rl-locomotion/",
+      "claim": "SimToolReal | One policy over procedural tools, zero-shot on 24 real tasks",
+      "sources": [
+        {
+          "title": "SimToolReal: An Object-Centric Policy for Zero-Shot Dexterous Tool Manipulation",
+          "url": "https://arxiv.org/abs/2602.16863"
+        }
+      ]
+    },
+    {
+      "route": "/world-models/generative-sim/",
+      "claim": "GenSim | GPT-4 grows a benchmark tenfold, to 100+ tasks | Beat baselines by 25% on unseen real long-horizon tasks",
+      "sources": [
+        {
+          "title": "GenSim: Generating Robotic Simulation Tasks via Large Language Models",
+          "url": "https://arxiv.org/abs/2310.01361"
+        }
+      ]
+    },
+    {
+      "route": "/data-hardware/industrial-deployment/",
+      "claim": "OSHA’s technical manual describes how the systems integrator documents the risk assessment and passes it to the employer before commissioning. The manual cites the 2012 US standard. The 2025 edition covers cell integration in Part 2 and use of the cell in Part 3. Compare the editions.",
+      "sources": [
+        {
+          "title": "OSHA Technical Manual, Section IV: Chapter 4, Industrial Robot Systems and Industrial Robot System Safety",
+          "url": "https://www.osha.gov/otm/section-4-safety-hazards/chapter-4"
+        },
+        {
+          "title": "ANSI/A3 R15.06-2025 (Parts 1&2) & ANSI/A3 R15.06-3-2025 (Part 3) American National Standard for Industrial Robots and Robot Systems: Safety Requirements",
+          "url": "https://www.automate.org/store/products/ansi-a3-r15-06-2025-american-national-standard-for-industrial-robots-and-robot-systems-safety-requirements-pdf-download"
+        }
+      ]
+    },
+    {
+      "route": "/classical/state-estimation/",
+      "claim": "GAIT (2026) | Legged-robot state without an explicit contact estimator | Beat contact-aided model-based methods on a Unitree Go1",
+      "sources": [
+        {
+          "title": "GAIT: Legged Robot Proprioceptive State Estimation with Attention over Inertial-Leg Tokens",
+          "url": "https://arxiv.org/abs/2606.14160"
+        }
+      ]
+    },
+    {
+      "route": "/frontier/competing-theses/",
+      "claim": "RoboColosseum authors | Real, 124 sites, 5,699 blinded pairwise trials | Frontier agents \"rival specialized VLA policies\" | \"All systems struggle to complete open-world tasks reliably\"",
+      "sources": [
+        {
+          "title": "RoboColosseum: Evaluating Physical Intelligence at Scale In-The-Wild",
+          "url": "https://arxiv.org/abs/2611.02497"
+        }
+      ]
+    },
+    {
+      "route": "/adjacent/drones/",
+      "claim": "Loquercio et al. (2021) | Same recipe, depth images to paths | Forests, snow and collapsed buildings with no extra training",
+      "sources": [
+        {
+          "title": "Learning High-Speed Flight in the Wild",
+          "url": "https://arxiv.org/abs/2110.05113"
+        }
+      ]
+    }
+  ],
+  "evidenceOverlap": [
+    {
+      "left": "/manipulation/generalist-policies/",
+      "right": "/manipulation/comparison-matrix/",
+      "sharedSources": 26,
+      "fractionOfUnion": 0.37142857142857144
+    },
+    {
+      "left": "/data-hardware/evaluation-crisis/",
+      "right": "/data-hardware/scoring-task-progress/",
+      "sharedSources": 18,
+      "fractionOfUnion": 0.3103448275862069
+    },
+    {
+      "left": "/manipulation/vla-models/",
+      "right": "/manipulation/comparison-matrix/",
+      "sharedSources": 20,
+      "fractionOfUnion": 0.2857142857142857
+    }
+  ],
+  "citationLists": {
+    "remaining": 131,
+    "pages": 44,
+    "listsWithOtherPassagesForEverySource": 30
+  }
+}

@@ -68,6 +68,51 @@ export type { Citation } from './schemas/citation.ts';
 
 export const CITATIONS: Citation[] = [
   {
+    id: 'motional-supervised-vegas-2026',
+    title: 'Uber and Motional Launch Robotaxi Service in Las Vegas',
+    authors: ['Motional', 'Uber'],
+    year: 2026,
+    venue: 'Joint operator announcement, 13 March 2026',
+    url: 'https://motional.com/news/uber-and-motional-launch-robotaxi-service-las-vegas',
+    type: 'press',
+  },
+  {
+    id: 'motional-driverless-vegas-2026',
+    title: 'Motional Robotaxis Now Fully Driverless on Uber in Las Vegas',
+    authors: ['Motional', 'Uber'],
+    year: 2026,
+    venue: 'Joint operator announcement, 2 December 2026',
+    url: 'https://motional.com/news/motional-robotaxis-now-fully-driverless-uber-las-vegas',
+    type: 'press',
+  },
+  {
+    id: 'gripworld-2026',
+    title: 'GRIPWorld: Interaction-Aware Robot World Modeling with Single-Pass Geometric Guidance',
+    authors: ['Bin Han', 'Zhexin Zhang', 'Zhixin Wu', 'Yangyang Xu', 'Jun Yu'],
+    year: 2026,
+    arxiv: '2612.04926',
+    url: 'https://arxiv.org/abs/2612.04926v1',
+    type: 'paper',
+  },
+  {
+    id: 'shiftwm-bench-2026',
+    title: 'ShiftWM-Bench: Planning with Frozen Latent World Models under Hidden Within-Episode Dynamics Shifts',
+    authors: ['Xu-Jing Ye', 'Yuan-Gen Wang'],
+    year: 2026,
+    arxiv: '2612.01237',
+    url: 'https://arxiv.org/abs/2612.01237v1',
+    type: 'paper',
+  },
+  {
+    id: 'anchor-runtime-2026',
+    title: 'ANCHOR: An Executive Runtime Harness for Zero-Shot Vision-Language Navigation and Mobile Manipulation',
+    authors: ['Aathman Tharmasanthiran', 'Robin M. A. Eshraghi', 'Jayanth Srinivasa', 'Akshay Jajoo', 'Upinder Kaur'],
+    year: 2026,
+    arxiv: '2612.02981',
+    url: 'https://arxiv.org/abs/2612.02981v1',
+    type: 'paper',
+  },
+  {
     id: 'act-reference-2023',
     title: 'ACT reference implementation: imitate_episodes.py (76cf30b)',
     authors: ['tonyzhaozh'],
@@ -268,8 +313,8 @@ export const CITATIONS: Citation[] = [
       'Mykel J. Kochenderfer',
     ],
     year: 2019,
-    // Retained landing and PDF identify v2, 11 March 2019; no ICRA venue proof.
-    venue: 'arXiv v2 (11 March 2019)',
+    // The ICRA proceedings record is DOI 10.1109/ICRA.2019.8793698.
+    venue: 'IEEE International Conference on Robotics and Automation (ICRA)',
     arxiv: '1810.02890',
     url: 'https://arxiv.org/abs/1810.02890',
     type: 'paper',
@@ -2056,7 +2101,7 @@ export const CITATIONS: Citation[] = [
     ],
     year: 2026,
     arxiv: '2510.25889',
-    url: 'https://arxiv.org/abs/2510.25889',
+    url: 'https://arxiv.org/abs/2510.25889v3',
     type: 'paper',
   },
   {
@@ -3017,14 +3062,14 @@ export const CITATIONS: Citation[] = [
       'Jiashun Wang',
       'Zhengyi Luo',
       'Guanqi He',
-      // The observed v3 body spells Sobanbabu; arXiv abs metadata spells Sobanbab.
+      // The RSS proceedings give this spelling and the publication byline below.
       'Nikhil Sobanbabu',
       'Chaoyi Pan',
       'Zeji Yi',
       'Guannan Qu',
       'Kris Kitani',
-      'Jessica Hodgins',
-      'Linxi "Jim" Fan',
+      'Jessica K. Hodgins',
+      'Linxi Fan',
       'Yuke Zhu',
       'Changliu Liu',
       'Guanya Shi',
@@ -3032,7 +3077,7 @@ export const CITATIONS: Citation[] = [
     year: 2025,
     venue: 'RSS 2025',
     arxiv: '2502.01143',
-    url: 'https://arxiv.org/abs/2502.01143',
+    url: 'https://doi.org/10.15607/RSS.2025.XXI.066',
     type: 'paper',
   },
   {
@@ -7615,7 +7660,7 @@ export const CITATIONS: Citation[] = [
     // Live-verified against the FDA database record (2026-08-16): 510(k)
     // K252111, cleared 16 December 2025, trade name "Versius Surgical
     // System (Versius Plus)", applicant CMR Surgical Limited. Backs the
-    // Versius Plus December 2025 clearance in lib/surgical-systems.ts.
+    // December 2025 Versius Plus entry in the surgical article.
     id: 'versius-plus-510k-2025',
     title: '510(k) K252111: Versius Surgical System (Versius Plus)',
     authors: ['U.S. Food and Drug Administration'],
@@ -7628,7 +7673,7 @@ export const CITATIONS: Citation[] = [
     // Live-verified against the FDA database record (2026-08-16): 510(k)
     // K240598, cleared 3 June 2024, trade name "Maestro System (REF100)",
     // applicant Moon Surgical. Backs the commercial Maestro June 2024
-    // clearance in lib/surgical-systems.ts.
+    // clearance in the surgical article.
     id: 'maestro-commercial-510k-2024',
     title: '510(k) K240598: Maestro System (REF100)',
     authors: ['U.S. Food and Drug Administration'],
@@ -7705,7 +7750,7 @@ export const CITATIONS: Citation[] = [
     authors: ['NASA Jet Propulsion Laboratory'],
     year: 2023,
     venue: 'NASA/JPL news, 6 September 2023',
-    url: 'https://www.jpl.nasa.gov/news/nasas-oxygen-generating-experiment-moxie-completes-mars-mission/',
+    url: 'https://www.nasa.gov/missions/mars-2020-perseverance/perseverance-rover/nasas-oxygen-generating-experiment-moxie-completes-mars-mission/',
     type: 'press',
   },
   {
@@ -8193,8 +8238,7 @@ export const CITATIONS: Citation[] = [
   },
   {
     // arXiv 2303.05499 read 2026-08-22: 12 authors, submitted 2023-03-09.
-    // DBLP indexes the published version at ECCV 2024, so the registry
-    // year is 2024 and the preprint year is deliberately not used.
+    // ECVA's ECCV proceedings list all twelve authors, paper 6319.
     id: 'grounding-dino-2024',
     title:
       'Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection',
@@ -8213,7 +8257,7 @@ export const CITATIONS: Citation[] = [
       'Lei Zhang',
     ],
     year: 2024,
-    venue: 'arXiv 2024',
+    venue: 'European Conference on Computer Vision (ECCV)',
     arxiv: '2303.05499',
     url: 'https://arxiv.org/abs/2303.05499',
     type: 'paper',
@@ -10151,17 +10195,14 @@ export const CITATIONS: Citation[] = [
     url: 'https://arxiv.org/abs/2401.16013',
     type: 'paper',
   },
-  // lai-action-chunking-2022: added 2026-10-06.
-  // PsyArXiv preprint; title, authors and 2022 from Crossref; abstract read via the OSF API on
-  // 2026-10-04: "The action sequence can become a ``chunk'' when individual actions are grouped
-  // together and executed as one unit, making them more efficient to store and execute.".
+  // Keep the original preprint citation ID for existing reference links.
   {
     id: 'lai-action-chunking-2022',
     title: 'Action chunking as conditional policy compression',
     authors: ['Lucy Lai', 'Ann Zixiang Huang', 'Samuel J. Gershman'],
-    year: 2022,
-    venue: 'PsyArXiv',
-    url: 'https://doi.org/10.31234/osf.io/z8yrv',
+    year: 2025,
+    venue: 'Cognition',
+    url: 'https://doi.org/10.1016/j.cognition.2025.106201',
     type: 'paper',
   },
   // dehp-2026: added 2026-10-06.
@@ -13494,8 +13535,8 @@ export const CITATIONS: Citation[] = [
     title: 'Distributions',
     authors: ['ROS 2 Project'],
     year: 2026,
-    venue: 'ROS 2 Documentation, as of 2026-10-04',
-    url: 'https://docs.ros.org/en/lyrical/Releases.html',
+    venue: 'ROS 2 documentation, release table updated 6 December',
+    url: 'https://github.com/ros2/ros2_documentation/blob/cfb1616e57c6cf4572346d4ad667c2eaca7818d9/source/Releases.rst#L133-L162',
     type: 'docs',
   },
   // ros-llm-2024: added 2026-10-06.
@@ -19041,9 +19082,9 @@ export const CITATIONS: Citation[] = [
     title: 'WidowX AI Robotic Arm',
     authors: ['Trossen Robotics'],
     year: 'n.d.',
-    accessedOn: '2026-10-13',
+    accessedOn: '2026-12-06',
     venue: 'Trossen Robotics product page',
-    url: 'https://www.trossenrobotics.com/widowx-ai',
+    url: 'https://store.trossenrobotics.com/products/widowx-ai',
     type: 'docs',
   },
   // unitree-r1-2026: added 2026-10-06 for data-hardware/hardware-taxonomy; fetched 2026-10-13 (HTTP 200).
@@ -19915,6 +19956,24 @@ export const CITATIONS: Citation[] = [
     year: 2020,
     venue: 'Science Robotics 5(40):eaaz9712',
     url: 'https://doi.org/10.1126/scirobotics.aaz9712',
+    type: 'paper',
+  },
+  {
+    id: 'chassagnol-pixel-latency-2025',
+    title: 'Pixel Latency Measurements of Event Cameras',
+    authors: ['Rémi V. Chassagnol', 'Timothy J. Blattner', 'Maritoni Litorja', 'Peter Bajcsy'],
+    year: 2025,
+    venue: 'IEEE Transactions on Instrumentation and Measurement 74',
+    url: 'https://doi.org/10.1109/TIM.2025.3623767',
+    type: 'paper',
+  },
+  {
+    id: 'akanbi-collision-urgency-2026',
+    title: 'Event-Camera Sensor-Driven Collision Urgency Estimation and Reactive Avoidance for Autonomous UAV Navigation',
+    authors: ['Ibrahim Akanbi', 'Michael Ayomoh'],
+    year: 2026,
+    venue: 'Engineering Proceedings 163(1), 124',
+    url: 'https://doi.org/10.3390/engproc2026163124',
     type: 'paper',
   },
   // racevla-2025: added 2026-10-06; re-read 2026-10-14.
@@ -21001,7 +21060,7 @@ export const CITATIONS: Citation[] = [
     id: 'primoretarget-2026',
     title: 'PriMoRetarget: Humanoid Motion Transfer Through Prioritized Motion Retargeting',
     authors: [
-      'Nicholas Ioannidis', 'Dun Yang', 'Max Smith', 'Tue Vu', 'Ziyu Zhang', 'Shayegan Omidshafiei', 'Xue Bin Peng',
+      'Nicholas Ioannidis', 'Dun Yang', 'Max Smith', 'Tue Vu', 'Ziyu Zhang', 'Ali Agha', 'Shayegan Omidshafiei', 'Xue Bin Peng',
     ],
     year: 2026,
     arxiv: '2610.12642',
@@ -21040,11 +21099,11 @@ export const CITATIONS: Citation[] = [
   // (HTTP 200; v1 11 Oct 2026). Courant Institute, New York University; Brown University; AMI Labs.
   {
     id: 'lehami-2026',
-    title: 'LeHami: Symplectic Latent Dynamics for World Models',
+    title: 'LeHami: Symplectic Latent Dynamics Toward Long-Horizon Rollouts in World Models',
     authors: ['Romina Yalovetzky', 'Randall Balestriero', 'Yann LeCun'],
     year: 2026,
     arxiv: '2610.15267',
-    url: 'https://arxiv.org/abs/2610.15267',
+    url: 'https://arxiv.org/abs/2610.15267v2',
     type: 'paper',
   },
   // caster-2026: added 2026-10-21. arXiv abstract page and PDF read
@@ -21342,6 +21401,13 @@ export const CITATIONS: Citation[] = [
     venue: 'AgiBot press release, 2026-01-08',
     url: 'https://www.agibot.com/article/231/detail/33.html',
     type: 'press',
+  },
+  {
+    id: 'ansi-r1506-part3-action-2025',
+    title: 'ANSI Standards Action, Vol. 56, No. 42',
+    authors: ['American National Standards Institute'],
+    year: 2025, venue: 'Standards Action, 17 October, page 21',
+    url: 'https://share.ansi.org/Shared%20Documents/Standards%20Action/2025-PDFs/SAV5642.pdf#page=21', type: 'docs',
   },
   // a3-r1506-2025-store: added 2026-10-26 (frontier/safety-and-assurance). A3 store
   // page read 2026-10-26 through a browser fetch (HTTP 200; curl gets 403): "Published with all three
@@ -23672,6 +23738,13 @@ export function getCitation(id: string): Citation | undefined {
  * an unlisted organisation byline.
  */
 export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
+  ['ASRock Industrial', 'ASRock Industrial'],
+  ['AI Habitat', 'AI Habitat'],
+  ['Habitat-Lab contributors', 'Habitat-Lab'],
+  ['GEODE dataset contributors', 'GEODE'],
+  ['Light Origins', 'Light Origins'],
+  ['Mind Robotics', 'Mind Robotics'],
+  ['Momentum Research Labs', 'Momentum Research Labs'],
   ['1X AI Team', '1X AI Team'],
   ['1X Technologies', '1X Technologies'],
   ['Advanced Machine Intelligence (AMI Labs)', 'AMI Labs'],
@@ -23681,7 +23754,9 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['ALOHA 2 Team', 'ALOHA 2 Team'],
   ['Amazon FAR', 'Amazon FAR'],
   ['Amazon Staff', 'Amazon'],
+  ['Applied Impact Robotics', 'Applied Impact Robotics'],
   ['Artificial Analysis', 'Artificial Analysis'],
+  ['American National Standards Institute', 'ANSI'],
   ['Association for Advancing Automation', 'A3'],
   ['Astroscale Japan', 'Astroscale'],
   ['AutoStore Holdings Ltd.', 'AutoStore'],
@@ -23693,9 +23768,11 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['Cailian Press', 'Cailian Press'],
   ['California DMV', 'California DMV'],
   ['Canadian Space Agency', 'Canadian Space Agency'],
+  ['Chestnut Robotics', 'Chestnut Robotics'],
   ['CMR Surgical', 'CMR Surgical'],
   ['Cognex Corporation', 'Cognex'],
   ['Creative Commons', 'Creative Commons'],
+  ['Diffusion Policy project', 'Diffusion Policy'],
   ['DROID Dataset Team', 'DROID Dataset Team'],
   ['Dyna Robotics', 'Dyna Robotics'],
   ['European Central Bank', 'ECB'],
@@ -23707,6 +23784,7 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['Federal Motor Carrier Safety Administration', 'FMCSA'],
   ['FF EAI Robotics Ecosystem Inc.', 'FF EAI Robotics'],
   ['Figure AI', 'Figure AI'],
+  ['Flexion Team', 'Flexion'],
   ['Franka Robotics', 'Franka Robotics'],
   ['Galbot Team', 'Galbot Team'],
   ['GEAR Team', 'GEAR Team'],
@@ -23715,6 +23793,8 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['Generalist Team', 'Generalist Team'],
   ['Genesis AI', 'Genesis AI'],
   ['Google DeepMind', 'Google DeepMind'],
+  ['Google Research', 'Google Research'],
+  ['Hang Feng Technology Innovation Co., Ltd.', 'Hang Feng'],
   ['Harmonic Drive LLC', 'Harmonic Drive'],
   ['Hugging Face', 'Hugging Face'],
   ['IEEE Standards Association', 'IEEE Standards Association'],
@@ -23732,6 +23812,7 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['Meta AI', 'Meta AI'],
   ['Moon Surgical', 'Moon Surgical'],
   ['MoveIt Maintainers', 'MoveIt Maintainers'],
+  ['MolinX Team', 'MolinX'],
   ['NASA Jet Propulsion Laboratory', 'NASA Jet Propulsion Laboratory'],
   ['National Highway Traffic Safety Administration', 'NHTSA'],
   ['Nav2 Project', 'Nav2 Project'],
@@ -23748,12 +23829,19 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['ONNX Project Contributors', 'ONNX'],
   ['Open X-Embodiment Collaboration', 'Open X-Embodiment Collaboration'],
   ['Open-H-Embodiment Consortium', 'Open-H-Embodiment Consortium'],
+  ['ORCA Dexterity', 'ORCA Dexterity'],
   ['Physical Intelligence', 'Physical Intelligence'],
   ['PickNik Robotics', 'PickNik Robotics'],
+  ['Pollen Robotics', 'Pollen Robotics'],
   ['Pony AI Inc.', 'Pony AI'],
   ['PrimeBot Research Institute', 'PrimeBot'],
   ['PyTorch Contributors', 'PyTorch'],
+  ['Rapyuta Robotics', 'Rapyuta Robotics'],
+  ['2M & Associés', '2M & Associés'],
+  ['Institut du Cancer de Montpellier', 'Institut du Cancer de Montpellier'],
+  ['RoboDojo Team', 'RoboDojo Team'],
   ['Robotics and AI Institute', 'RAI Institute'],
+  ['RobotEra RUA Team', 'RobotEra RUA Team'],
   ['Robotics Center', 'Robotics Center'],
   ['Rocking Robots', 'Rocking Robots'],
   ['ROS 2 Project', 'ROS 2 Project'],
@@ -23764,22 +23852,34 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['Seeed Studio', 'Seeed Studio'],
   ['Shadow Robot', 'Shadow Robot'],
   ['Sharpa Robotics', 'Sharpa Robotics'],
+  ['Sii-RHOS AI', 'Sii-RHOS AI'],
+  ['Steerix Robotics', 'Steerix Robotics'],
+  ['sudo robotics team', 'sudo robotics'],
+  ['Sunrise Robotics', 'Sunrise Robotics'],
   ['Simple AI', 'Simple AI'],
   ['Skild AI Team', 'Skild AI Team'],
   ['Skild Team', 'Skild Team'],
+  ['Serve Robotics', 'Serve Robotics'],
+  ['Human Archive', 'Human Archive'],
+  ['Humyn Labs', 'Humyn Labs'],
+  ['Kinetic Blocks', 'Kinetic Blocks'],
+  ['The Moonlake Team', 'Moonlake'],
   ['Southern Finance', 'Southern Finance'],
   ['Stanford Vision and Learning Lab', 'Stanford Vision and Learning Lab'],
   ['Sunday Team', 'Sunday Team'],
   ['Symbotic Inc.', 'Symbotic'],
+  ['Team SenseNova', 'SenseNova'],
   ['Team Zipline', 'Zipline'],
   ['TechNode Feed', 'TechNode'],
   ['Tesla, Inc.', 'Tesla'],
+  ['Youlife Group Inc.', 'Youlife'],
   ['The Linux Foundation', 'The Linux Foundation'],
   ['The Planetary Society', 'The Planetary Society'],
   ['The Robot Report Staff', 'The Robot Report'],
   ['The Robot Report', 'The Robot Report'],
   ['The Standard', 'The Standard'],
   ['The Waymo Team', 'Waymo'],
+  ['Tianjin Dongjiang Comprehensive Bonded Zone', 'Tianjin Dongjiang'],
   ['TRI LBM Team', 'TRI LBM Team'],
   ['Trossen Robotics', 'Trossen Robotics'],
   ['TU Delft', 'TU Delft'],
@@ -23800,11 +23900,14 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
 ]);
 
 /**
- * Person bylines whose surname is more than the last word. A particle
+ * Person bylines whose surname differs from the last word. A particle
  * heuristic is unsafe: "Jared Di Carlo" is "Di Carlo", but "Di Huang" is
  * "Huang".
  */
 const SURNAME_OVERRIDES: ReadonlyMap<string, string> = new Map([
+  ['Huang Nan', 'Huang'],
+  ['Kim Chang-Yeong', 'Kim'],
+  ['Zeng Qingcheng', 'Zeng'],
   ['Jared Di Carlo', 'Di Carlo'],
   ['Johnny Nuñez Cano', 'Nuñez Cano'],
   ['Ruben D. Salas Parra', 'Salas Parra'],

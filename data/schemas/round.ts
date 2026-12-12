@@ -15,16 +15,17 @@ export const NOT_DISCLOSED = 'not disclosed';
 export const NOT_APPLICABLE = 'n/a';
 
 /** ISO 4217 codes the rows use. Every one except EUR has an ECB rate in data/fx-rates.ts. */
-export const currencySchema = z.enum(['USD', 'EUR', 'GBP', 'CNY', 'JPY', 'KRW', 'INR', 'HKD']);
+export const currencySchema = z.enum(['USD', 'EUR', 'GBP', 'CNY', 'JPY', 'KRW', 'INR', 'HKD', 'AUD']);
 
 /**
- * The ten sector ids of the rounds data. lib/rounds.ts maps each one to a
- * market-map segment; five of them share `vertical-applications`.
+ * The sector ids of the rounds data. lib/rounds.ts maps each one to a
+ * market-map segment.
  */
 export const roundSectorSchema = z.enum([
   'foundation-models',
   'humanoids',
   'factories-warehouses',
+  'service-robots',
   'simulation-data',
   'parts-chips',
   'drones-defense',
@@ -71,7 +72,9 @@ const fundingEventObjectSchema = z
     /** Round as named by the source (Series A, Seed, IPO), or "not disclosed". */
     round: textOrAbsent,
     amount: amountSchema,
-    currency: currencySchema,
+    /** Qualitative size when the source names a currency but gives no numeric amount. */
+    amountWording: z.string().trim().min(1).optional(),
+    currency: currencySchema.nullable(),
     /** Valuation as the source words it, or "not disclosed". */
     valuation: textOrAbsent,
     /** Lead or co-lead investors the source names; empty when none is named. */
@@ -109,6 +112,16 @@ function refineFundingEvent(event: FundingEventShape, ctx: z.RefinementCtx): voi
       code: z.ZodIssueCode.custom,
       path: ['date'],
       message: `${event.key}: date ${event.date} does not match precision ${event.datePrecision}`,
+    });
+  }
+  if (typeof event.amount === 'number' && event.currency === null) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['currency'], message: 'A disclosed amount needs a currency' });
+  }
+  if (event.amountWording && (typeof event.amount === 'number' || event.currency === null)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['amountWording'],
+      message: 'Qualitative wording needs a known currency and no numeric amount',
     });
   }
   const flagged = event.amountIsFloor || event.includesDebt || event.leadUnconfirmed;

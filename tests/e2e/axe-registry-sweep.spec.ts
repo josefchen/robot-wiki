@@ -165,19 +165,23 @@ test.describe('registry-driven axe + console sweep', () => {
     for (const route of ['/', '/manipulation/action-chunking/']) {
       await page.goto(`${BASE}${route}`);
       await page.waitForLoadState('networkidle');
-      const fonts = await page.evaluate(() => ({
-        display: getComputedStyle(document.querySelector('h1') ?? document.body).fontFamily,
-        sans: getComputedStyle(document.body).fontFamily,
-        prose: getComputedStyle(
-          document.querySelector('.prose[data-pagefind-body] p, .prose p') ?? document.body,
-        ).fontFamily,
-        mono: getComputedStyle(
-          document.querySelector('pre, code, .font-mono') ?? document.body,
-        ).fontFamily,
-      }));
+      const fonts = await page.evaluate(() => {
+        const monoText = document.querySelector('pre, code, .font-mono');
+        return {
+          display: getComputedStyle(document.querySelector('h1') ?? document.body).fontFamily,
+          sans: getComputedStyle(document.body).fontFamily,
+          prose: getComputedStyle(
+            document.querySelector('.prose[data-pagefind-body] p, .prose p') ?? document.body,
+          ).fontFamily,
+          mono: monoText ? getComputedStyle(monoText).fontFamily : '',
+        };
+      });
       expect(fonts.display, `${route} H1 uses DM Sans`).toMatch(/^"?DM Sans"?,/);
       expect(fonts.sans, `${route} UI text uses Geist`).toMatch(/^"?Geist"?,/);
-      expect(fonts.mono, `${route} code uses Geist Mono`).toMatch(/^"?Geist Mono"?,/);
+      // The home index may have no code or monospaced numerals to sample.
+      if (route !== '/' || fonts.mono) {
+        expect(fonts.mono, `${route} code uses Geist Mono`).toMatch(/^"?Geist Mono"?,/);
+      }
       if (route !== '/') {
         expect(fonts.prose, `${route} prose uses Geist`).toMatch(/^"?Geist"?,/);
       }

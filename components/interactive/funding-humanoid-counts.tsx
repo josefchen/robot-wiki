@@ -42,8 +42,8 @@ const YEAR_X = 2;
 // The rulers stop at 200 of 340 so the partial-year readout fits on a phone,
 // where stage text keeps its CSS size while the viewBox shrinks.
 const FUND = { left: 40, right: 200, max: 20, ticks: [0, 10, 20] as const };
-const FUND_TITLE_Y = 12;
-const FUND_TOP = 22;
+const FUND_TITLE_Y = 18;
+const FUND_TOP = 28;
 const FUND_PITCH = 19;
 const FUND_BAR = 11;
 const FUND_AXIS_Y = FUND_TOP + FUNDING_BY_YEAR.length * FUND_PITCH;

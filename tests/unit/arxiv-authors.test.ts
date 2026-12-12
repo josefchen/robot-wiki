@@ -28,6 +28,16 @@ const ACT_XML = `<?xml version='1.0' encoding='UTF-8'?>
 </feed>`;
 
 describe('extractArxivId', () => {
+  it('preserves an explicitly cited version when looking up its byline', () => {
+    expect(extractArxivId('https://arxiv.org/abs/2604.07672v1', true)).toBe('2604.07672v1');
+    const entry = (v: number) => '<entry><id>http://arxiv.org/abs/2604.07672v' + v +
+      '</id><title>Motion &amp; control ' + v + '</title><author><name>Pat O&apos;Connor</name></author></entry>';
+    const editions = parseArxivAtom('<feed>' + entry(1) + entry(2) + '</feed>', true);
+    expect(editions.get('2604.07672v1')?.title).toBe('Motion & control 1');
+    expect(editions.get('2604.07672v2')?.authors[0]?.family).toBe("O'Connor");
+    expect(editions.has('2604.07672')).toBe(false);
+  });
+
   it('pulls the bare id out of abs and pdf urls, ignoring versions', () => {
     expect(extractArxivId('https://arxiv.org/abs/2304.13705')).toBe('2304.13705');
     expect(extractArxivId('https://arxiv.org/abs/1011.0686v2')).toBe('1011.0686');
@@ -43,6 +53,14 @@ describe('extractArxivId', () => {
 });
 
 describe('parseArxivAtom', () => {
+  it('keeps the consortium and its members when the feed inserts a colon as a separate author', () => {
+    const xml = '<entry><id>http://arxiv.org/abs/2607.25895v1</id>' +
+      '<author><name>Simple AI</name></author><author><name> :</name></author>' +
+      '<author><name>Yuteng Wei</name></author></entry>';
+    expect(parseArxivAtom(xml).get('2607.25895')?.authors).toEqual([
+      { given: 'Simple', family: 'AI' }, { given: 'Yuteng', family: 'Wei' },
+    ]);
+  });
   it('projects each entry into the shared CrossrefWorkRecord shape', () => {
     const records = parseArxivAtom(ACT_XML);
     expect(records.size).toBe(2);

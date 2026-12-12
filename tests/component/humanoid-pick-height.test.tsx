@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { CitationRecordsProvider } from '@/components/article/citation-records';
-import { INSERTION_RATE, PICK_RATES, HumanoidPickHeight } from '@/components/interactive/humanoid-pick-height';
+import { PICK_RATES, HumanoidPickHeight } from '@/components/interactive/humanoid-pick-height';
 import { formatViolation, inspectFigureDocument } from '@/lib/figure-system-check';
 import { mainViewSymbolHits } from '@/lib/figure-main-view';
 import { widgetCitationRecords } from '@/lib/widget-citations';
@@ -20,16 +20,18 @@ describe('HumanoidPickHeight', () => {
     const { container } = renderFigure();
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Whole-body picking');
     expect(container.querySelector('[data-figure-title]')).toHaveTextContent(
-      'Lower picks succeed less often; the floor is worst',
+      'How often did Apollo pick from each height?',
     );
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      "Gemini Robotics 2's whole-body picks succeed 76.3% from a shelf, 68.4% from a table and 45.7% from the floor.",
+      "The poses are illustrative. Each bar averages DeepMind’s picking tasks at that height with Inspire hands.",
     );
   });
 
   it('reads the published rates from the shared Gemini Robotics 2 rows', () => {
     expect(PICK_RATES).toEqual({ shelf: 76.3, table: 68.4, floor: 45.7 });
-    expect(INSERTION_RATE).toBe(89.6);
+    const { container } = renderFigure();
+    expect(container.querySelector('[data-series="insertion"]')).toBeNull();
+    expect(screen.getByRole('img')).toHaveAccessibleDescription(/averaged 45.7% success/);
   });
 
   it('opens on the floor pick with every bar in view, and moves with the one preset row', () => {
@@ -40,6 +42,7 @@ describe('HumanoidPickHeight', () => {
     const shelf = screen.getByTestId('pick-height-place-shelf');
     fireEvent.click(shelf);
     expect(shelf).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('status')).toHaveTextContent('76.3% success on picks from a shelf');
     expect(screen.getByTestId('pick-bar-shelf')).toHaveAttribute('data-chosen', 'yes');
     expect(screen.getByTestId('pick-object-shelf')).toHaveAttribute('data-chosen', 'yes');
     expect(container.querySelector('[data-figure-annotation]')).toHaveTextContent('76.3% from a shelf');
@@ -50,7 +53,7 @@ describe('HumanoidPickHeight', () => {
     renderFigure();
     const stage = screen.getByRole('img', { name: /humanoid robot reaching/ });
     const described = document.getElementById(stage.getAttribute('aria-describedby') ?? '');
-    expect(described).toHaveTextContent('45.7% of whole-body picks from the floor');
+    expect(described).toHaveTextContent('45.7% success on picking tasks from the floor');
     expect(screen.getByTestId('pick-height-source').querySelector('a')).toHaveAttribute('href', records[0].url);
   });
 });

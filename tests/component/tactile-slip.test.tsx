@@ -2,19 +2,17 @@ import { render, screen } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import {
-  CATCH_T,
   TACTILE_SLIP_SCENE,
   TactileSlip,
   tactileSlipFrame,
 } from '@/components/motion/scenes/tactile-slip';
 import { beatSpans, posterTime } from '@/components/motion/timeline';
 import {
+  BALANCE_GRIP_N,
   EXTRA_LOAD_N,
   GRIP_HOLD_N,
   GRIP_REGRIP_N,
   MU,
-  SLIP_MM,
-  catchGrip,
   glassShift,
   gripHolds,
   holdingN,
@@ -33,27 +31,29 @@ describe('the slip test stand model', () => {
     expect(gripHolds(GRIP_HOLD_N, load)).toBe(false);
     expect(gripHolds(GRIP_REGRIP_N, load)).toBe(true);
     // The least grip that holds the load sits between the two settings.
-    expect(catchGrip(load)).toBeGreaterThan(GRIP_HOLD_N);
-    expect(catchGrip(load)).toBeLessThan(GRIP_REGRIP_N);
-    expect(gripHolds(catchGrip(load), load)).toBe(true);
-    expect(gripHolds(catchGrip(load) - 1e-6, load)).toBe(false);
+    expect(BALANCE_GRIP_N).toBeCloseTo(4.67875, 6);
+    expect(gripHolds(BALANCE_GRIP_N, load)).toBe(true);
+    expect(gripHolds(BALANCE_GRIP_N - 1e-6, load)).toBe(false);
   });
 
-  it('slides from the start of the slip beat until the rising grip catches the load, then stops 3 mm lower', () => {
-    expect(CATCH_T).toBeGreaterThan(SPANS[2].start);
-    expect(CATCH_T).toBeLessThan(SPANS[2].end);
+  it('maintains downward speed at force balance and brakes before staying at rest', () => {
     expect(tactileSlipFrame(SPANS[0].end).slipMm).toBe(0);
-    expect(tactileSlipFrame(SPANS[1].end).sliding).toBe(true);
-    expect(tactileSlipFrame(SPANS[1].end).holds).toBe(false);
-    // At the catch the friction just passes the load: no sooner, no later.
-    const before = tactileSlipFrame(CATCH_T - 1);
-    const after = tactileSlipFrame(CATCH_T + 1);
-    expect(before.holds).toBe(false);
-    expect(after.holds).toBe(true);
-    expect(after.sliding).toBe(false);
-    expect(tactileSlipFrame(CATCH_T).slipMm).toBeCloseTo(SLIP_MM, 9);
-    expect(tactileSlipFrame(posterTime(SPANS)).slipMm).toBe(SLIP_MM);
-    // The slide only grows.
+    const moving = tactileSlipFrame(SPANS[1].end);
+    expect(moving.speedMmPerSecond).toBeCloseTo(45.25, 6);
+    expect(moving.slipMm).toBeCloseTo(0.565625, 6);
+    const balanced = tactileSlipFrame(SPANS[2].end);
+    expect(holdingN(balanced.grip)).toBeCloseTo(weightN() + EXTRA_LOAD_N, 9);
+    expect(balanced.speedMmPerSecond).toBe(moving.speedMmPerSecond);
+    expect(balanced.slipMm).toBeCloseTo(2.828125, 6);
+    const braking = tactileSlipFrame(SPANS[3].start + SPANS[3].duration / 4);
+    expect(braking.grip).toBe(GRIP_REGRIP_N);
+    expect(braking.speedMmPerSecond).toBeCloseTo(balanced.speedMmPerSecond / 2, 6);
+    expect(braking.slipMm).toBeGreaterThan(balanced.slipMm);
+    const rest = tactileSlipFrame(SPANS[3].start + SPANS[3].duration / 2);
+    expect(rest.sliding).toBe(false);
+    expect(rest.speedMmPerSecond).toBe(0);
+    expect(rest.slipMm).toBeCloseTo(3.119, 3);
+    expect(tactileSlipFrame(posterTime(SPANS)).slipMm).toBe(rest.slipMm);
     let last = 0;
     for (let t = 0; t <= posterTime(SPANS); t += 25) {
       const mm = tactileSlipFrame(t).slipMm;
@@ -74,7 +74,7 @@ describe('the slip test stand model', () => {
 });
 
 describe('TactileSlip stage (the slip test stand)', () => {
-  it('draws the poster as the caught slip: the glass 3 mm lower, the pads lit, both dials reading the model', () => {
+  it('draws the resting glass and both dial needles at their final model values', () => {
     const { container } = render(<TactileSlip />);
     const stage = container.querySelector('[data-motion-stage] svg')!;
     expect(stage).not.toBeNull();
@@ -94,12 +94,12 @@ describe('TactileSlip stage (the slip test stand)', () => {
       expect(node.getAttribute('fill')).toBe('var(--role-measurement-stage)');
       expect(node.getAttribute('opacity')).toBe('1');
     }
-    // The glass has slid the model's 3 mm on the poster.
-    expect(stage.querySelector('[data-scene-part="glass"]')!.getAttribute('transform')).toBe(glassShift(SLIP_MM));
-    // The slip dial's needle reads 3 mm; the grip dial's reads 6 newtons.
+    const distance = tactileSlipFrame(posterTime(SPANS)).slipMm;
+    expect(stage.querySelector('[data-scene-part="glass"]')!.getAttribute('transform')).toBe(glassShift(distance));
     const needles = [...stage.querySelectorAll('[data-scene-part$="-dial"] g[transform^="rotate"]')].map((node) => node.getAttribute('transform'));
-    expect(needles).toContain(`rotate(${slipDialDegrees(SLIP_MM)})`);
-    expect(slipDialDegrees(SLIP_MM)).toBeCloseTo(216, 9);
+    expect(needles).toContain(`rotate(${Number(slipDialDegrees(distance).toFixed(2))})`);
+    expect(needles).toContain('rotate(67.5)');
+    expect(screen.getByTestId('motion-readout')).toHaveTextContent('Stopped 3.1 mm lower · 6 N per pad');
     // One lit part on the poster: the two fingertip pads, as one set.
     const lit = [...stage.querySelectorAll('[data-tone="lit"]')];
     expect(lit).toHaveLength(2);

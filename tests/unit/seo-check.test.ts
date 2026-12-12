@@ -1,6 +1,7 @@
 import { JSDOM } from 'jsdom';
 import { describe, expect, it } from 'vitest';
 import {
+  documentSections,
   inspectPageLinks,
   internalPathname,
   resolveExportPath,
@@ -31,6 +32,22 @@ const page = ({
       `</head><body><main>${body}</main></body></html>`,
   ).window.document;
 const rules = (violations: { rule: SeoRule }[]) => violations.map((v) => v.rule);
+
+it('checks native lesson targets and resolves encoded or relative section links in the reader’s page', () => {
+  const dom = new JSDOM(
+    '<noscript><span id="rover">Rover</span></noscript><a name="old"></a><a href="#rover">Here</a>' +
+    '<a href="../article/#caf%C3%A9:~:text=cup">There</a><a href="#missing">Stale</a>' +
+    '<a href="#top">Top</a><a href="#:~:text=reading">Text</a><a href="https://other.test/#remote">External</a>',
+    { url: SITE + '/guide/' },
+  );
+  const { targets, links } = documentSections(dom.window.document);
+  expect([...targets].sort()).toEqual(['old', 'rover']);
+  expect(links.map(({ route, id }) => [route, id])).toEqual([
+    ['/guide/', 'rover'], ['/article/', 'café'], ['/guide/', 'missing'],
+  ]);
+  expect(targets.has('missing')).toBe(false);
+  dom.window.close();
+});
 
 describe('SEO check', () => {
   it('passes a page that meets every rule', () => {

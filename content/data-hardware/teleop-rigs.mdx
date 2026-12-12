@@ -1,12 +1,17 @@
 ---
 title: "Teleoperation Rigs"
-description: "Leader-follower arms, GELLO replicas, UMI handheld grippers, gloves and VR headsets compared on cost, data quality, throughput and embodiment gap."
+description: "Leader-follower arms, GELLO replicas, UMI handheld grippers, gloves and VR headsets compared by cost, recorded signals, collection scale and how motion transfers to the robot."
 domain: data-hardware
 slug: teleop-rigs
 order: 4
 status: published
 lastReviewed: "2026-12-06"
 citations:
+  - gu-public-robot-teaching-2026
+  - droid-recording-fields
+  - gello-recording-code
+  - supervise-intervene-improve-2026
+  - serve-shared-space-2026
   - act-aloha-2023
   - mobile-aloha-2024
   - trossen-ai-2026
@@ -58,6 +63,7 @@ citations:
   - umi-live-2026
   - head-camera-umi-glove-2026
   - dexport-2026
+  - asrock-so101-demonstrations-2026
 seeAlso:
   - "manipulation/action-chunking"
   - "data-hardware/datasets"
@@ -72,32 +78,70 @@ import { UmiCollectionRates } from '@/components/interactive/umi-collection-rate
 
 import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
-A <Term id="teleoperation">teleoperation</Term> rig lets a person move a robot or record a demonstration with a stand-in. For a lab with a UR5, the [GELLO controller](#gello-copies-the-arm-in-printed-parts) used \$272.18 in purchased hardware plus printed parts <Cite id="gello-assembly-guide" />. Wearable and handheld rigs can reach a different scale. Two teams collected more than 100,000 hours each with them <Cite id="generalist-gen1-2026" /> <Cite id="xiaomi-robotics-1-2026" />.
+A <Term id="teleoperation">teleoperation</Term> rig lets a person move a robot or record a demonstration with a stand-in. A lab with a UR5 can build a [GELLO controller](#gello-copies-the-arm-in-printed-parts) from \$272.18 in purchased hardware plus printed parts <Cite id="gello-assembly-guide" />. Xiaomi recorded over 100,000 hours with handheld grippers. Generalist reports more than half a million hours with wearables <Cite id="xiaomi-robotics-1-2026" /> <Cite id="generalist-gen1-2026" />.
 
 <Image id="inl-hot-cell-manipulators-2006" />
 
 <div className="my-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
   <Stat label="UR5 controller" value="$272.18" note="GELLO hardware before printing" accent />
   <Stat label="UMI collection" value="111/h" note="demos per hour vs 35/h spacemouse teleop" />
-  <Stat label="VR fleet scale" value="76k" note="DROID trajectories from 50 operators" />
+  <Stat label="VR demonstrations" value="76k" note="DROID trajectories recorded by 50 operators" />
   <Stat label="bimanual kit" value="$23,996" note="Trossen Stationary AI list price" />
 </div>
 
-## Every rig trades fidelity for scale
+<span id="every-rig-trades-fidelity-for-scale" />
 
-<TeleopRigMatrix className="my-6 wide-measure" />
+## What does each rig record?
 
-Prices are not published for full VR systems. The Meta Quest 3S, which came out in 2024 for \$299.99 <Cite id="meta-quest-3s-2024" />, now starts at \$349.99 <Cite id="meta-quest-3s-page-2026" />.
+<TeleopRigMatrix className="my-6" />
+
+The VR row covers several setups. The headset alone accounts for part of the cost. The Meta Quest 3S, which came out in 2024 for \$299.99 <Cite id="meta-quest-3s-2024" />, now starts at \$349.99 <Cite id="meta-quest-3s-page-2026" />.
 
 ## Leader arms record in the robot's own joints
 
-In ALOHA, an operator controls the robot by moving leader arms that mimic the configuration of the robot arms. Because of this, teleoperated demonstrations are given directly in terms of the robot's joint positions. ACT, the [action-chunking](/manipulation/action-chunking) policy built for it, learned six two-handed tasks from around 10 minutes of demonstration data each and achieved 84 to 96% success on four of them. The setup costs \$18k (\$20k including cameras and add-ons) <Cite id="act-aloha-2023" />.
+In ALOHA, the operator moves two leader arms. Their joint angles supply the commands, and sensors measure the follower arms’ positions. The dataset keeps both. ACT, the [action-chunking](/manipulation/action-chunking) policy built for it, learned six two-handed tasks from around 10 minutes of demonstration data each and achieved 84 to 96% success on four of them. The setup costs \$18k (\$20k including cameras and add-ons) <Cite id="act-aloha-2023" />.
 
 <ExplainerFigure id="puppeteer" />
 
 Mobile ALOHA mounts ALOHA on a wheeled base, and co-training on data from Mobile ALOHA and static ALOHA improved its success rate by as much as 90% with 50 demonstrations per task <Cite id="mobile-aloha-2024" />. The hardware designs for ALOHA 2 have been released as open source <Cite id="aloha-2-2024" />. The two-armed Stationary AI can be purchased from Trossen for \$23,995.95 <Cite id="trossen-ai-2026" />.
 
-Each [collector](/data-hardware/data-market/) needs a workstation. ALOHA Unleashed's team of 35 operators used 10 robots to collect over 26,000 episodes over 8 months <Cite id="aloha-unleashed-2024" />, and the RT-1 team used 13 robots to collect about 130,000 episodes over 17 months <Cite id="rt1-2022" />.
+How many demonstrations did the collector keep? In ASRock Industrial’s SO-101 walkthrough, a person moves the leader and the follower picks up a red block. The operator started 30 episodes, discarded two and saved 28 for training. The saved clips count human demonstrations. Testing the trained policy takes a fresh set of attempts with the robot in control <Cite id="asrock-so101-demonstrations-2026" />. [Recording and review, pages 17 to 20](https://download.asrock.com/IPC/Manual/Robotics-in-a-box_AiRoboStarter.pdf#page=18)
+
+Each simultaneous leader-arm demonstration needs a [collector](/data-hardware/data-market/) and a workstation. ALOHA Unleashed's team of 35 operators used 10 robots to collect over 26,000 episodes over 8 months <Cite id="aloha-unleashed-2024" />, and the RT-1 team used 13 robots to collect about 130,000 episodes over 17 months <Cite id="rt1-2022" />.
+
+## Which robots got help?
+
+Recording a whole demonstration keeps the operator with one robot. In **fleet supervision**, one person watches several robots and can step in when a job goes wrong. In a December study, 24 people each supervised one, three, six and nine simulated arms assembling T-shaped blocks. To take over, the operator used a physical arm to guide the selected simulated arm. The other cells kept working <Cite id="supervise-intervene-improve-2026" />.
+
+The researchers scheduled incidents at a target rate of 0.4 per arm per minute. Adding arms gave the operator more trouble to handle as well as more cells to watch. [How the incidents were scheduled](https://arxiv.org/html/2612.02316v1#S4.SS2)
+
+Suppose two arms need help at once. The operator reaches one while the other times out. The second arm still counts when the team asks **what share of needs got help**. Only the first arm has an observed wait from the need arising until a person takes control. These are the study's estimates for each fleet size. The waits are geometric means among the needs reached. [Fleet results, figure 7](https://arxiv.org/html/2612.02316v1#S5.F7)
+
+| Arms watched | Needs reached | Wait among those reached |
+| ---: | ---: | ---: |
+| 1 | 95.7% | 6.6 s |
+| 3 | 53.0% | 17.7 s |
+| 6 | 23.4% | 22.0 s |
+| 9 | 15.6% | 21.1 s |
+
+<SelfCheck
+  prompt="The wait fell from 22.0 to 21.1 seconds between six and nine arms. In which fleet did a larger share of recorded needs reach a person?"
+  options={[
+    { value: 'nine', label: 'Nine arms', why: 'The shorter wait describes only the needs that reached a person. At nine arms that group represented 15.6% of recorded needs.' },
+    { value: 'six', label: 'Six arms', why: 'The operator reached an estimated 23.4% of needs at six arms and 15.6% at nine. Both percentages include the uncovered needs in their denominator.', anchorHref: '#which-robots-got-help', anchorLabel: 'Compare the coverage estimates' },
+    { value: 'tie', label: 'Both reached the same share', why: 'Similar waits among the arms helped can accompany different numbers left waiting. Read the middle column for each fleet.' }
+  ]}
+  answer="six"
+  takeaway="Count every recorded need when you ask how much of the fleet got help."
+/>
+
+Across 95 study blocks, 756 of 2,663 recorded needs reached human control. The researchers also counted tasks that passed the first check after the operator let go, per minute of study time. That rate rose from an estimated 0.80 with one arm to 1.05 with nine. The statistical comparison across all fleet sizes was inconclusive. To staff a physical picking shift, measure when each need arose, when help began and which picks were still waiting at shift end. [What the team counted](https://arxiv.org/html/2612.02316v1#S4.SS3) · [Limits of the simulation study](https://arxiv.org/html/2612.02316v1#S8)
+
+### Interventions on a sidewalk route
+
+Serve Robotics reported a one-third reduction in human interventions early in its December sidewalk model rollout. In difficult, crowded environments it also reported that speed rose by more than 50%. The release gives relative changes. To plan an operator’s shift, ask for interventions per robot-hour before and after the rollout, the duration of each intervention and how often requests arrived together <Cite id="serve-shared-space-2026" />. [Serve’s public post](https://x.com/ServeRobotics/status/2128152740488774077)
+
+For example, a drop from six calls to four and a drop from sixty to forty are both one third. If each call occupies an operator for three minutes, the later totals are twelve minutes and two hours respectively. These are hypothetical shifts. The time saved on Serve’s actual routes depends on its starting rate, exposure and call lengths.
 
 ## GELLO copies the arm in printed parts
 
@@ -105,13 +149,23 @@ For a lab that already owns a UR5, the [GELLO parts list for one controller](htt
 
 The other original controllers cost \$278.18 in purchased parts for xArm and \$287.20 for Franka. A later design for the YAM arm has two versions. Its [passive controller](https://docs.google.com/document/d/1bdvqPiW4jI5PJm6aIFizhcTuyVJZGEIgqbJe92IoyaM/mobilebasic#h.afxeyqlq5k6g) lists \$288.24 in hardware and its [active controller](https://docs.google.com/document/d/1bdvqPiW4jI5PJm6aIFizhcTuyVJZGEIgqbJe92IoyaM/mobilebasic#h.u7zhwockcc8q) lists \$1,349.47 <Cite id="gello-assembly-guide" />.
 
-Each GELLO leader is a scaled replica of the arm it controls. Moving a joint on the leader commands the matching joint on the robot. In a study with 12 participants, GELLO outperformed a 3D spacemouse and VR controllers in reliability and speed <Cite id="gello-2023" />.
+Each GELLO leader is a scaled replica of its robot. Turning a joint on the small arm sets the target angle for the same joint on the large arm. GELLO’s recorder saves the command alongside the robot’s measurements <Cite id="gello-recording-code" />.
 
 <KinematicTwin className="my-6" />
 
-Exoskeletons work too. A policy learned with only AirExo-2 data performed roughly on par with one learned using teleoperation <Cite id="airexo-2-2025" />. HOMIE's \$500 humanoid cockpit completes tasks in half the time of prior systems <Cite id="homie-2025" />.
-
 Leader arms can also take corrections. With JoyLo+, GELLO-style leaders are motorized and follow the running policy until an operator grabs a grip. Parts for two R1 Pro leaders cost around \$2,515. On four household tasks, each policy trained on 100 corrective trajectories. Success rose by an average of 81 percentage points from baseline, 30 points more than with 100 extra demonstrations per task <Cite id="i3l-2026" />.
+
+A wearable leader can also record while the robot stays in the lab. With 50 demonstrations from people wearing AirExo-2, the trained robot finished the steak-serving task in five of ten physical attempts <Cite id="airexo-2-2025" />. [Test task](https://arxiv.org/html/2503.03081v3#S4.SS2.SSS0.Px2.p1) · [Trial count](https://arxiv.org/html/2503.03081v3#A3.SS1.SSS0.Px3.p1)
+
+HOMIE’s \$500 cockpit uses an arm exoskeleton and gloves to steer a humanoid. Its comparison with OpenTeleVision timed the person operating the robot on four tasks, including pushing a scanner button to read a barcode <Cite id="homie-2025" />. [The four timed tasks](https://arxiv.org/html/2502.13013v2#S4.SS3.SSS1.p2)
+
+### Does a faster teaching rig train a more successful robot?
+
+GELLO’s original study timed 12 people using two UR5 arms. Across five tasks, they completed more attempts with GELLO than with VR controllers or 3D mice. Among the attempts that succeeded, GELLO also had shorter completion times <Cite id="gello-2023" />. [Tasks and timings](https://wuphilipp.github.io/gello_site/gello_9_18.pdf#page=6)
+
+Gu and colleagues tested what the robot learned. Twelve older adults each used both GELLO and VR to teach a Franka arm to put a toy lion in a basket. After practice, each person recorded five successful demonstrations per interface. Teaching took about 14 minutes with GELLO and 16 minutes with VR on average <Cite id="gu-public-robot-teaching-2026" />. [What counted as a demonstration](https://arxiv.org/html/2612.02385v1#S3.SS2.p4.1)
+
+The researchers trained a separate policy from each person’s demonstrations with each interface. Each policy got ten physical attempts. Across the older participants, mean success was 62.5% with GELLO data and 69.2% with VR data. The study found no clear difference in robot success between interfaces, either in this group or in the separate study of 24 younger adults. [Training and test protocol](https://arxiv.org/html/2612.02385v1#S3.SS6) · [Teaching time and robot success](https://arxiv.org/html/2612.02385v1#S4.p10.1)
 
 ## UMI takes the robot out of collection
 
@@ -121,7 +175,7 @@ The operator holds a 3D-printed two-finger gripper with a wrist-mounted GoPro, a
 
 <Image id="umi-handheld-grippers-2024" />
 
-Since actions are represented relative to the camera and timed to align with the robot's delays, policies trained with UMI data can be deployed with no retraining on any arm with a compatible gripper and camera setup. A limitation of UMI is that it cannot record force data <Cite id="umi-2024" />.
+UMI expresses actions relative to the wrist camera and accounts for delays when sending commands to a new arm. The researchers ran the same trained cup-arranging policy on a Franka FR2. It placed the cup upright on its saucer, with the handle within 15° of facing left, in **18 of 20 physical attempts**. The arm hit a joint limit in the other two. A new arm needs enough reach for the recorded movement as well as compatible hardware. The original gripper records motion and video and has no force sensor <Cite id="umi-2024" />. [Cross-robot cup trials](https://arxiv.org/html/2402.10329v1#S5.SS1.p4.1)
 
 | Force add-on | Result |
 | --- | --- |
@@ -129,7 +183,7 @@ Since actions are represented relative to the camera and timed to align with the
 | FOMI | Object forces reach the hand without force sensors; about 29% more efficient than the best handheld baseline <Cite id="fomi-2026" /> |
 | FACTR 2 | Force feedback on commodity arms from estimated joint torques <Cite id="factr-2-2026" /> |
 
-Handheld data trains well:
+The first two studies below tested trained policies. The last two counted training data.
 
 | Handheld corpus | Result |
 | --- | --- |
@@ -146,7 +200,7 @@ Handheld data trains well:
 
 ## VR headsets scale across sites
 
-In VR teleoperation, a <Term id="retargeting">retargeting</Term> layer is used to command a robot using poses from a VR controller or the operator's tracked hands. The [DROID](/data-hardware/datasets) dataset was collected using VR teleoperation with Quest 2 headsets by 50 operators at 13 institutions, totaling 350 hours and 76,000 trajectories. <Term id="diffusion-policy">Diffusion policies</Term> co-trained on DROID outperformed the next-best method by 22 percentage points in success rate in familiar conditions <Cite id="droid-2024" />.
+In VR teleoperation, a <Term id="retargeting">retargeting</Term> system maps a controller or tracked hand onto the robot. A DROID recording stores the joint angles the controller requested and the angles the robot reached <Cite id="droid-recording-fields" />. The [DROID](/data-hardware/datasets) dataset was collected using VR teleoperation with Quest 2 headsets by 50 operators at 13 institutions, totaling 350 hours and 76,000 trajectories. <Term id="diffusion-policy">Diffusion policies</Term> co-trained on DROID outperformed the next-best method by 22 percentage points in success rate in familiar conditions <Cite id="droid-2024" />.
 
 | System | What it adds |
 | --- | --- |
@@ -157,9 +211,9 @@ In VR teleoperation, a <Term id="retargeting">retargeting</Term> layer is used t
 
 Apple Vision Pro launched at \$3,499 <Cite id="apple-visionpro-price-2024" />, and the M5 model launched in October 2025 with no change in price <Cite id="apple-vision-pro-m5-2025" />.
 
-Camera-based systems track the user's bare hand instead. Since human and robot arms do not share kinematic structures, every action must pass through calibration and <Term id="inverse-kinematics">inverse kinematics</Term> to map hand poses to joint angles. [HumanPlus](/rl-sim2real/humanoid-wbc) imitates human actions using one RGB camera and achieves 60 to 100% success rates with up to 40 demonstrations <Cite id="humanplus-2024" />.
+Where does the hand tracker sit? DexPilot uses depth cameras to track a bare hand. Holo-Dex uses the tracker built into a headset and lets the operator practise tasks such as turning an object in the robot’s fingers <Cite id="dexpilot-2019" /> <Cite id="holo-dex-2022" />.
 
-Also: DexPilot <Cite id="dexpilot-2019" />, TeachNet <Cite id="teachnet-2018" />, AnyTeleop <Cite id="anyteleop-2023" />, Holo-Dex <Cite id="holo-dex-2022" />.
+The mapping can change with the robot. AnyTeleop supports several arm, hand and camera setups <Cite id="anyteleop-2023" />. TeachNet learns to predict the angles of a Shadow robot hand straight from a depth image of a person’s hand <Cite id="teachnet-2018" />. [HumanPlus](/rl-sim2real/humanoid-wbc) tracks the person’s body with one RGB camera to control a humanoid <Cite id="humanplus-2024" />.
 
 ## Gloves bring the fingers, and force makes them precise
 
@@ -174,8 +228,12 @@ Also: DexPilot <Cite id="dexpilot-2019" />, TeachNet <Cite id="teachnet-2018" />
 
 FOMO-Dex integrates a force controller into the mapping between a glove and a robot hand: operators logged 30.7 minutes of successful screwdriving per hour, against 12.4 with stiff control. Its cloned policies achieve an average of 6.3 screw turns per episode (compared to 0.6 turns) <Cite id="fomo-dex-2026" />. PanTact equips a demonstrator with patches that sense force applied to their forearms and knees, and a Unitree G1 then embraced a bulky object in 17 of 20 trials <Cite id="pantact-2026" />.
 
-Boston Dynamics argues that data from wearables is only a proxy for dexterity in a robot hand and that reinforcement learning in simulation is essential <Cite id="bd-atlas-hand-2026" />. EgoMimic reports that collecting an additional hour of hand data is more effective than collecting an additional hour of robot data <Cite id="egomimic-2024" />. The size of datasets collected using wearable technology has also increased, from 829 hours in Apple's EgoDex <Cite id="egodex-2025" /> to over 270,000 hours for Generalist's GEN-0 <Cite id="generalist-gen0-2025" />.
+Boston Dynamics argues that data from wearables is only a proxy for dexterity in a robot hand and that reinforcement learning in simulation is essential <Cite id="bd-atlas-hand-2026" />.
+
+In EgoMimic, the human collector could repeat the bowl task about 23 times a minute. Packing groceries required more time to reset and yielded two demonstrations a minute <Cite id="egomimic-2024" />. [What the extra bowl demonstrations bought](/data-hardware/data-bottleneck/#what-did-an-extra-hour-of-demonstrations-buy)
+
+The size of datasets collected using wearable technology has also increased, from 829 hours in Apple's EgoDex <Cite id="egodex-2025" /> to over 270,000 hours for Generalist's GEN-0 <Cite id="generalist-gen0-2025" />.
 
 ## Pick the gap you can afford
 
-Leader arms and GELLO prioritize minimizing the gap between data collection and deployment, whereas UMI, headsets and gloves accept a bigger gap in order to collect more diverse data at scale, as DROID did <Cite id="droid-2024" />. [The Data Bottleneck](/data-hardware/data-bottleneck) discusses the advantages brought by more data collection hours.
+Choose a rig by asking where the robot has to be during collection. DROID operators wore a headset and drove a Franka arm at each site <Cite id="droid-2024" />. A UMI collector can take a gripper to a new kitchen and leave the arm in the lab. The receiving arm must still reach the poses the person recorded <Cite id="umi-2024" />. [Compare what an hour of each kind of recording buys](/data-hardware/data-market/#what-an-accepted-hour-costs)

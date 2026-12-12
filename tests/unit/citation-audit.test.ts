@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   applyTitleMismatchException,
   compareTitles,
+  decodeCitationHtml,
   decodeHtmlEntities,
   extractHtmlTitle,
   formatRedirectChain,
@@ -63,7 +64,26 @@ describe('formatRedirectChain', () => {
   });
 });
 
+describe('citation page encoding', () => {
+  const gbk = Buffer.from([0xca, 0xfd, 0xbe, 0xdd]); // 数据
+  it('uses the response charset ahead of a conflicting HTML declaration', () => {
+    const bytes = Buffer.concat([Buffer.from('<meta charset="utf-8"><title>'), gbk, Buffer.from('</title>')]);
+    expect(extractHtmlTitle(decodeCitationHtml(bytes, 'text/html; charset="GBK"'))).toBe('数据');
+  });
+  it('recognizes a meta declaration, a byte-order mark and unlabelled UTF-8', () => {
+    const bytes = Buffer.concat([Buffer.from('<meta charset=gbk><title>'), gbk, Buffer.from('</title>')]);
+    expect(extractHtmlTitle(decodeCitationHtml(bytes, 'text/html'))).toBe('数据');
+    expect(decodeCitationHtml(Buffer.from('\ufeff資料'), 'text/html; charset=GBK')).toBe('資料');
+    expect(decodeCitationHtml(Buffer.from('données'), '')).toBe('données');
+  });
+});
+
 describe('compareTitles', () => {
+  it('compares the original Chinese title, including when a publisher appends its name', () => {
+    expect(compareTitles('半年从蓝海杀入红海，机器人数据生意变天了', '半年从蓝海杀入红海，机器人数据生意变天了 - OFweek机器人网', 'press')).toBe('match');
+    expect(compareTitles('机器人数据生意变天了', '工业传感器怎么测力 - OFweek机器人网', 'press')).toBe('mismatch');
+  });
+
   it('matches an exact arXiv abs title', () => {
     expect(
       compareTitles(

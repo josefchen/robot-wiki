@@ -1,0 +1,261 @@
+import { csvParse } from 'd3';
+import { JSDOM } from 'jsdom';
+import { DEVELOPMENTS } from '../data/now.ts';
+import { paperRows } from './review-action-evidence.mjs';
+
+export async function checkRetestedArrangements(body, read) {
+  const url = 'https://arxiv.org/html/2612.05579v1#A4.SS7';
+  const dom = new JSDOM(await read(url));
+  try {
+    const appendix = dom.window.document.getElementById('A4.SS7')?.textContent.replace(/\s+/g, ' ') ?? '';
+    const training = appendix.match(/Of the (\d+) cases, (\d+) edits are judged locally correct and (\d+) lead to whole-task success/i);
+    const selection = appendix.match(/evaluate on the (\d+) initial arrangements of the retained corrections/i);
+    const comparison = appendix.match(/(\d+) cases change from failure to success, (\d+) succeed under both policies, (\d+) fail under both, and none changes from success to failure/i);
+    if (!training || !selection || !comparison) throw new Error('Check which physical runs were kept, reset and retested.');
+    const [, attempts, locallyCorrect, retained] = training.map(Number);
+    const trials = Number(selection[1]);
+    const [, recovered, baseline, bothFailed] = comparison.map(Number);
+    const updated = recovered + baseline;
+    const passage = body.split(/\n\s*\n/).find(line => line.includes('<Cite id="agentic-hill-climbing-2026"')) ?? '';
+    const matches = attempts >= locallyCorrect && locallyCorrect >= retained && retained === trials && updated + bothFailed === trials &&
+      passage.includes('those same ' + trials + ' starting arrangements') && passage.includes(attempts + ' failed runs on a physical arm') &&
+      passage.includes('kept the ' + retained + ' runs that finished the task') && passage.includes(url) &&
+      passage.includes('updated policy finished **' + updated + ' of ' + trials + '**') &&
+      passage.includes('original data finished **' + baseline + ' of ' + trials + '**');
+    return { url, unit: 'whole-task finishes on physical starting arrangements retained for training',
+      attempts, locallyCorrect, retained, trials, updated, baseline, matches };
+  } finally {
+    dom.window.close();
+  }
+}
+
+export async function checkTouchTwin(body, read) {
+  const url = 'https://arxiv.org/html/2611.17619v1';
+  const html = await read(url);
+  // This version places each caption in a separate figure after its table.
+  const [contact, policy] = await Promise.all(['S3.p4.1', 'S3.p6.1'].map(id =>
+    paperRows(() => html, url + '#' + id)));
+  if (contact[0]?.[2] !== 'missed' || contact[1]?.[2] !== 'contact↓' ||
+      policy[0]?.slice(2).join('|') !== 'grip vs.|simulated' || policy[1]?.slice(2).join('|') !== 'recording|test↑') {
+    throw new Error('TouchTwin contact denominator or simulated policy columns changed');
+  }
+  const touched = 'touch-grounded replays (ours)';
+  const vision = 'vision-based replays';
+  const column = (rows, label, i) => {
+    const value = rows.find(row => row[0] === label)?.[i];
+    if (!value) throw new Error('Missing TouchTwin condition ' + label);
+    return value;
+  };
+  const missed = [vision, touched].map(label => column(contact, label, 2));
+  const grip = ['observed finger pose', vision, touched].map(label => column(policy, label, 2));
+  const trials = column(policy, touched, 3);
+  const passage = body.split('### Can video tell how hard a hand squeezes?')[1]?.split('\n###')[0] ?? '';
+  return { url, unit: 'missed human contact frames, simulated grip relative to the recording, and successful simulated tests',
+    missed, grip, trials, matches: passage.includes(url + '#S3.T2') && passage.includes(url + '#S3.T3') &&
+      passage.includes(missed[0] + ' of frames with real contact') && passage.includes('it missed **' + missed[1]) &&
+      passage.includes('copy finger positions applied ' + grip[0]) && passage.includes('video-based replays gave ' + grip[1]) &&
+      passage.includes('glove readings to the replays brought it to ' + grip[2]) &&
+      passage.includes(trials.replace('/', ' of ') + ' simulated tests') };
+}
+
+export async function checkMoonlakeSorts(body, read) {
+  const url = 'https://www.moonlakeai.com/case-studies/bottle-sorting';
+  const paragraphs = Array.from(JSDOM.fragment(await read(url)).querySelectorAll('p'), p => p.textContent.replace(/\s+/g, ' '));
+  const rates = paragraphs.find(p => p.includes('cleared the whole counter'))
+    ?.match(/sim-v4 cleared the whole counter (\d+)% of the time, up from (\d+)% at sim-v1/);
+  const hardware = paragraphs.find(p => p.includes('an earlier policy from the loop'));
+  const layouts = hardware?.match(/once on each of (\d+) layouts on the real robot/)?.[1];
+  const seconds = hardware?.match(/(\d+)-second budget/)?.[1];
+  const paragraph = body.split('\n\n').find(p => p.includes('<Cite id="moonlake-bottle-sorting"')) ?? '';
+  return { url, unit: 'simulated full-counter clearance and physical layouts for an earlier policy',
+    firstSimPercent: rates?.[2], fourthSimPercent: rates?.[1], physicalLayouts: layouts, seconds,
+    matches: Boolean(rates && layouts && seconds && hardware.includes('five times per layout in simulation') &&
+      paragraph.includes(`In simulation, the first policy cleared the counter in ${rates[2]}% of runs and the fourth in ${rates[1]}%`) &&
+      paragraph.includes(`an earlier policy on ${layouts} physical layouts, once per layout`) &&
+      paragraph.includes('five times each in simulation') && paragraph.includes(`${seconds}-second limit`)) };
+}
+
+export async function checkWorldLabsCheckpoints(body, read) {
+  const url = 'https://www.worldlabs.ai/blog/real-to-sim-to-real';
+  const captions = Array.from(JSDOM.fragment(await read(url)).querySelectorAll('figcaption'), c => c.textContent.replace(/\s+/g, ' '));
+  const caption = captions.find(c => c.includes('Each checkpoint is evaluated on')) ?? '';
+  const counts = caption.match(/([\d,]+) simulated trials \(([\d,]+) ID and ([\d,]+) OOD\) and ([\d,]+) real-world trials \(([\d,]+) ID and ([\d,]+) OOD\)/);
+  const paragraph = body.split('\n\n').find(p => p.includes('<Cite id="world-labs-checkpoint-screening-2026"')) ?? '';
+  if (!counts) return { url, matches: false, reason: 'Missing per-checkpoint trials in the figure caption' };
+  const [simulated, familiarSim, novelSim, physical, familiarReal, novelReal] = counts.slice(1).map(n => Number(n.replaceAll(',', '')));
+  return { url, unit: 'trials for each checkpoint, inside and outside the training conditions',
+    simulated, familiarSim, novelSim, physical, familiarReal, novelReal,
+    matches: familiarSim === novelSim && familiarReal === novelReal && 2 * familiarSim === simulated && 2 * familiarReal === physical &&
+      caption.includes('preserves policy rankings') &&
+      paragraph.includes(`each checkpoint through ${counts[1]} simulated trials and ${counts[4]} physical trials, half in familiar conditions and half in new ones`) };
+}
+
+export async function checkCubeContactPairs(body, read, story = DEVELOPMENTS.find(row => row.id === 'isaac-lab-stacked-cube-forces')) {
+  const file = 'https://github.com/isaac-sim/IsaacLab/blob/061fa8bd3be5c2a51e76158bd9c8fcfec62dc47d/source/isaaclab_ov/test/sensors/test_contact_sensor.py';
+  const url = file.replace('github.com', 'raw.githubusercontent.com').replace('/blob/', '/');
+  const source = await read(url);
+  const code = source.split('def test_cube_stack_contact_filtering(')[1]?.split('\n@pytest.mark.parametrize')[0] ?? '';
+  const environments = Number(code.match(/num_envs = (\d+)/)?.[1]);
+  const steps = Number(code.match(/for _ in range\((\d+)\):\s+_perform_sim_step/)?.[1]);
+  const dimensions = code.match(/forces\.shape == \(num_envs, (\d+), (\d+), 3\)/);
+  const pairs = dimensions ? Number(dimensions[1]) * Number(dimensions[2]) : 0;
+  const opposite = code.includes('assert_close(forces[:, 0, 1], -forces[:, 1, 0])');
+  const noSelfForce = code.includes('count_nonzero(forces[:, 0, 0]) == torch.count_nonzero(forces[:, 1, 1]) == 0');
+  const supportsLoad = code.includes('torch.all(forces[:, 1, 0, 2] > 1)');
+  if (!environments || !steps || !pairs) throw new Error('Missing cloned cube-stack test or force matrix dimensions');
+  return { url, unit: 'assertions in the upstream simulator test', environments, steps, pairs, opposite, noSelfForce, supportsLoad,
+    matches: opposite && noSelfForce && supportsLoad && pairs === 4 && body.includes(file) &&
+      body.includes('for ' + steps + ' steps in each of ' + environments + ' simulated environments') &&
+      body.includes('checks all four pairings') && body.includes('reading against itself should be zero') &&
+      story?.sourceUrl === 'https://github.com/isaac-sim/IsaacLab/pull/8642' && story.means.includes('equal and opposite') };
+}
+
+export async function checkBowlCollection(body, read) {
+  const url = 'https://arxiv.org/html/2410.24221v1#S4.T2';
+  const html = await read(url);
+  const rows = await paperRows(() => html, url);
+  const row = rows.find(r => r[0] === 'Object-in-Bowl');
+  if (rows[0]?.join('|') !== 'Task|H|H|H|R|R|R' || rows[1]?.join('|') !== '|#|min|#/min|#|min|#/min' || !row) {
+    throw new Error('Bowl collection columns changed');
+  }
+  const perHour = [1, 4].map(i => Number(row[i]) * 60 / Number(row[i + 1]));
+  const dom = new JSDOM(html);
+  try {
+    const results = dom.window.document.getElementById('S4.SS2')?.textContent.replace(/\s+/g, ' ') ?? '';
+    const score = results.match(/2 hours of robot data and 1 hour of human data.*?ACT trained on 3 hours of robot data \((\d+) vs (\d+) points\)/i);
+    if (!score) throw new Error('Three-hour EgoMimic and ACT comparison missing');
+    const [human, robot] = perHour.map(n => n.toLocaleString('en-US'));
+    const [, combined, teleoperated] = score;
+    return { url, unit: 'demonstrations collected per hour and physical bowl-task points at equal collection time', perHour,
+      points: [Number(combined), Number(teleoperated)], matches: body.includes(url) &&
+        body.includes('about ' + human + ' examples in an hour') && body.includes('Teleoperating the robot yielded about ' + robot) &&
+        body.includes('EgoMimic scored ' + combined + ' points') && body.includes('ACT trained on three hours of robot data scored ' + teleoperated) };
+  } finally {
+    dom.window.close();
+  }
+}
+
+function printedRow(body, label) {
+  const row = body.split('\n').find(line => line.startsWith('| ' + label + ' |')) ?? '';
+  return [...row.matchAll(/(\d+) of (\d+)/g)].map(match => match[1] + '/' + match[2]);
+}
+
+export async function checkEditedCameraTrials(body, read, story = DEVELOPMENTS.find(row => row.id === 'xiaomi-u1-physical-edits')) {
+  const url = 'https://arxiv.org/html/2612.01730v2#S3.T5';
+  const [groups, columns, ...rows] = await paperRows(read, url);
+  if (groups?.slice(-3).join('|') !== 'ID|OOD|Overall' || !columns[2]?.startsWith('SR')) {
+    throw new Error('The U1 table no longer identifies the held-out full-task success column.');
+  }
+  const totals = [[0, 0], [0, 0]];
+  const perTask = {};
+  for (let i = 0; i < rows.length && rows[i][0] !== 'Average'; i += 2) {
+    const [base, edited] = rows.slice(i, i + 2);
+    if (base[1] !== 'Base' || edited?.[0] !== 'Aug') throw new Error('Expected paired U1 policies at ' + base[0]);
+    const counts = [base[4], edited[3]].map(cell => cell?.match(/\((\d+)\/(\d+)\)$/)?.slice(1).map(Number));
+    if (counts.some(pair => !pair || !pair[1] || pair[0] > pair[1])) throw new Error('Missing U1 trial counts at ' + base[0]);
+    counts.forEach((pair, policy) => { totals[policy][0] += pair[0]; totals[policy][1] += pair[1]; });
+    perTask[base[0]] = counts;
+  }
+  const fruit = perTask['Pack Fruit (6)'];
+  if (!fruit || Object.keys(perTask).length !== 5) throw new Error('The five tested U1 tasks have changed.');
+  const passage = body.split('\n\n').find(p => p.includes(url))?.replaceAll('**', '') ?? '';
+  const countsMatch = (text, pattern, counts) => text?.match(pattern)?.slice(1).map(Number).join('/') === counts.join('/');
+  return { url, unit: 'successful physical attempts / attempts in unfamiliar layouts, original and edited-data policies',
+    perTask, totals, matches: story?.sourceUrl === url &&
+      countsMatch(passage, /original policy finished (\d+) of (\d+)\b/, totals[0]) &&
+      countsMatch(passage, /trained with edits finished (\d+) of (\d+)\b/, totals[1]) &&
+      countsMatch(passage, /fruit packing alone, the counts were (\d+) of (\d+) and (\d+) of (\d+)\b/, fruit.flat()) &&
+      countsMatch(story.means, /original recordings finished (\d+) of (\d+)\b/, totals[0]) &&
+      countsMatch(story.means, /edited views raised the count to (\d+) of (\d+)\b/, totals[1]) };
+}
+
+export async function checkHandPoseError(body, read) {
+  const url = 'https://arxiv.org/html/2612.06306v1#S4.T6';
+  const [header, ...rows] = await paperRows(read, url);
+  const column = header?.findIndex(cell => /MPJPE\s*\(mm\)/.test(cell)) ?? -1;
+  if (column < 0) throw new Error('No joint-position error column in millimetres in the Sharpa table.');
+  const source = ['Noisy', 'Denoised'].map(label => Number.parseFloat(rows.find(row => row[0] === label)?.[column]));
+  const passage = body.split('\n\n').find(p => p.includes('<Cite id="dexndf-2026"')) ?? '';
+  const printed = [...passage.matchAll(/(\d+(?:\.\d+)?)\s*mm\b/g)].map(match => Number(match[1]));
+  return { url, unit: 'mean position error per joint in noisy and denoised Sharpa poses, millimetres', source, printed,
+    matches: passage.includes(url) && printed.length === 2 && source.every((value, index) => Number.isFinite(value) && value === printed[index]) };
+}
+
+export async function checkIntendedSupports(body, read, story = DEVELOPMENTS.find(row => row.id === 'support2sim-supports')) {
+  const url = 'https://arxiv.org/html/2611.32727v1#S4.T2';
+  const rows = await paperRows(read, url);
+  if (!rows[0]?.[2]?.startsWith('Supports')) throw new Error('Support-count column missing from the ablation.');
+  const stages = [
+    ['SAM3D + FP', 'Initial object poses'],
+    ['+ Graph-guided seating', 'Place objects against their inferred supports'],
+    ['+ Coarse-to-fine refiner', 'Also search and refine the poses'],
+  ];
+  const results = stages.map(([stage, label]) => {
+    const source = rows.find(row => row[0] === stage)?.[2];
+    const [printed] = printedRow(body, label);
+    return { stage, source, printed, matches: /^\d+\/[1-9]\d*$/.test(source ?? '') && printed === source };
+  });
+  const digest = [results[0], results[2]].every(row => row.source && story?.means.includes(row.source.replace('/', ' of ')));
+  return { url, unit: 'intended supports realized after ten simulated seconds', results,
+    matches: results.every(row => row.matches) && story?.sourceUrl === url && digest };
+}
+
+export async function checkTactileTrials(body, read, story = DEVELOPMENTS.find(row => row.id === 'ego2real-glove-contact')) {
+  const url = 'https://arxiv.org/html/2611.32101v1#S4.T2';
+  const rows = await paperRows(read, url);
+  if (rows[0]?.join('|') !== 'Method|Tac-Refine|Bottle Handover|Box Rotation' ||
+      !rows[1]?.[0]?.startsWith('SR') || !rows[1]?.[2]?.startsWith('SR')) {
+    throw new Error('Physical trial tasks or success-count columns changed.');
+  }
+  const results = [['×', 'Without contact-based correction'], ['✓', 'With contact-based correction']].map(([mark, label]) => {
+    const row = rows.find(row => row[0] === 'Ego2Real' && row[1] === mark);
+    const source = row && [row[2], row[4]];
+    const printed = printedRow(body, label);
+    return { label, source, printed, matches: printed.length === 2 && source?.every((s, i) => s === printed[i]) === true };
+  });
+  const digest = results.every(r => r.source && story?.means.includes(r.source[0].replace('/', ' of ')));
+  return { url, unit: 'completed physical tasks per attempt, bottle and box scored separately', results,
+    matches: results.every(row => row.matches) && story?.sourceUrl === url && digest };
+}
+
+export async function checkInjuryExposure(body, read) {
+  const url = 'https://waymo.com/safety/impact/';
+  const dom = new JSDOM(await read(url), { url });
+  let files;
+  try {
+    const links = [...dom.window.document.querySelectorAll('a[href]')].map(link => new URL(link.href));
+    files = [1, 2, 3].map(number => {
+      const file = links.find(link => link.origin === 'https://storage.googleapis.com' &&
+        link.pathname.includes('/safety-impact-data/CSV' + number + '%20') && link.pathname.endsWith('.csv'));
+      if (!file) throw new Error('Missing public crash or mileage file CSV' + number);
+      return file.href;
+    });
+  } finally {
+    dom.window.close();
+  }
+  const [mileage, incidents, comparisons] = await Promise.all(files.map(async file => csvParse(await read(file))));
+  const outcome = comparisons.filter(row => row['Benchmark Comparison'] === 'Any-injury-reported' &&
+    row['Grouping Type'] === 'All Crashes' && row['Conflict Partner Type Group'] === 'All Crashes');
+  const all = 'All Locations (mileage blended)';
+  const pooled = outcome.find(row => row['County Name'] === all);
+  const miles = Number(mileage.find(row => row['County Name'] === all)?.['Waymo RO Miles (Millions)']);
+  if (!pooled || !(miles > 0)) throw new Error('The pooled, adjusted injury comparison or mileage total is missing.');
+  const areas = new Set(outcome.map(row => row['County Name']));
+  const surfaces = incidents.filter(row => row['Road Type'] === 'Surface Street' &&
+    row['Is Any-Injury-Reported'] === 'True' && row['Is NHTSA Reportable In-Transport'] === 'True');
+  const matched = surfaces.filter(row => areas.has(row.County));
+  const reportIds = new Set(matched.map(row => row['SGO Report ID']));
+  const benchmark = Number(pooled['Benchmark IPMM']);
+  const rate = matched.length / miles;
+  const reduction = Math.round((1 - rate / benchmark) * 100);
+  const excluded = surfaces.filter(row => !areas.has(row.County)).map(row => [row.County, row.State]);
+  const figures = [matched.length + ' crashes with a reported injury', miles + ' million rider-only miles',
+    rate.toFixed(3) + ' crashes per million miles', benchmark.toFixed(3) + ' per million', reduction + '% reduction',
+    'would give ' + surfaces.length, reportIds.size + ' distinct IDs for the ' + matched.length + ' rows'];
+  return { url, files, unit: 'surface-street crashes with a reported injury per million rider-only miles in benchmark areas',
+    count: matched.length, distinctReportIds: reportIds.size, miles, rate, benchmark, reduction, excluded,
+    matches: matched.length > 0 && matched.length === Number(pooled['Waymo Count']) &&
+      Math.abs(rate - Number(pooled['Waymo IPMM'])) < 0.00001 && figures.every(value => body.includes(value)) &&
+      excluded.length === 1 && excluded[0][0] === 'Orange' && excluded[0][1] === 'Florida' &&
+      body.includes('Orange County, Florida') && files.every(file => file.includes('202606')) && body.includes('June 2026') };
+}

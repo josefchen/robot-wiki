@@ -105,16 +105,16 @@ describe('RewardShaping', () => {
     fireEvent.change(slider(/torque/i), { target: { value: '40' } });
     expect(
       container.querySelector('[data-chart-description]')?.textContent,
-    ).toMatch(/freeze attractor/);
+    ).toMatch(/stationary robot/);
     fireEvent.change(slider(/torque/i), { target: { value: '8' } });
     fireEvent.change(slider(/foot air time/i), { target: { value: '40' } });
     expect(
       container.querySelector('[data-chart-description]')?.textContent,
-    ).toMatch(/prance attractor/);
+    ).toMatch(/bouncing in place/);
     fireEvent.change(slider(/action-rate/i), { target: { value: '0' } });
     expect(
       container.querySelector('[data-chart-description]')?.textContent,
-    ).toMatch(/chatter attractor/);
+    ).toMatch(/jittering legs/);
   });
 
   it('stays balanced at torque 4.0 with velTrack 4.0 and states the relative threshold', () => {
@@ -128,7 +128,7 @@ describe('RewardShaping', () => {
     const desc =
       container.querySelector('[data-chart-description]')?.textContent ?? '';
     expect(desc).toMatch(
-      /neither torque 4\.0 nor air time 0\.6 clears the 2\.5 attractor bar and 2x the 4\.0 velocity-tracking weight together/,
+      /Torque \(4\.0\) and air time \(0\.6\) are both below 8\.0/,
     );
     expect(desc).not.toMatch(/stay below/);
   });

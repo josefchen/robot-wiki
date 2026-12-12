@@ -7,7 +7,7 @@
  * PaLM-E overwrites least-used tokens. The toy preserves its existing math.
  */
 
-/** Uniform bins per action dimension (RT-1, RT-2, OpenVLA all use 256). */
+/** Equal-width intervals in this teaching grid. OpenVLA's released decoder takes centres between 256 edges. */
 export const BIN_COUNT = 256;
 
 /** Fixed illustrative range; not fitted OpenVLA quantile statistics. */

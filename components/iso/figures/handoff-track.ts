@@ -2,22 +2,9 @@
  * The hand-off test track for ExecutionModes, drawn with the isometric kit.
  *
  * The object is the explanation. Three trolleys run side by side on three
- * lanes, each commanded by the same plan. At the gate a new plan arrives
- * late, and each lane hands it over its own way: the back trolley pauses
- * (slows to rest, waits out the delay, starts again), the middle one
- * lurches (switches to the new speed in one tick) and the front one blends
- * (keeps the moves already under way, then eases over). Each trolley
- * carries a pendulum gauge on a quadrant plate: the bob (the one lit set)
- * swings with the speed step of each tick, a drag pointer keeps the
- * largest swing, and two long ticks mark the 0.30 limit. The still pose is
- * the end of the run: the pausing trolley sits behind, the lurching one's
- * drag pointer stands past the limit, the blending one's stays inside it.
- *
- * World units: the trolleys run toward +x, the lanes are apart in y, z is
- * up. A trolley's travel is its commanded speed summed tick by tick,
- * scaled so the longest run fills the lane. The gauge face is the plate's
- * near (+y) face; angles are measured from straight down, a speed step of
- * 1 per tick swinging the bob 40 degrees.
+ * lanes. A beam marks where the two moving trolleys request a new plan.
+ * The waiting trolley brakes before the request. A gauge follows each
+ * commanded speed change and a drag pointer holds the peak.
  */
 import {
   cylinder as kitCylinder,
@@ -113,7 +100,7 @@ export function peakStep(trace: readonly TracePoint[]): number {
 /** The bob's angle from straight down, in radians, for a speed step: speeding up swings it back (toward -x). */
 export const swingOf = (step: number) => (-Math.max(-SCALE_MAX, Math.min(SCALE_MAX, step)) * DEG_PER_STEP * Math.PI) / 180;
 
-/** Where the gate stands: every trolley's x at the hand-off tick (the plans agree until then). */
+/** Position of the moving trolleys when they request the next plan. The waiting trolley brakes before this point. */
 export const GATE_X = trolleyX(executedTrace('naive', 0), HANDOFF_TICK);
 
 // ---------------------------------------------------------------- layout

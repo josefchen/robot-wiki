@@ -46,11 +46,12 @@ import { useEffect, useRef } from 'react';
  *   persistent link that survived it, a control that claimed it during
  *   render), it is left alone.
  * - While suspended (the mobile drawer holds focus), nothing moves.
- * - The target is the restored page's h1, made script-focusable with
+ * - Returning from a full-size paper figure resumes at its link. Other
+ *   document returns target the restored page's h1, made script-focusable with
  *   tabindex="-1" so it never joins Tab order; #main-content (already a
  *   skip-link script target) is the fallback for pages without an h1.
- * - Focus is moved with preventScroll so it never fights the browser's own
- *   scroll restoration for the history entry.
+ * - The browser restores scroll. A paper link that has focus but ends up
+ *   outside the restored viewport is brought back into view.
  */
 
 /** The raw path+query of a URL, with one '?' when a query is present. */
@@ -69,14 +70,53 @@ function normalizedKeyOf(pathname: string, search: string): string {
   return normalized ? `${pathname}?${normalized}` : pathname;
 }
 
-function focusPageHeading() {
+const PAPER_LINK = 'a[data-full-size-figure]';
+
+declare global {
+  interface Window {
+    __rwReturningPaperLink?: { page: string; file: string; index: number };
+  }
+}
+
+function takePaperLink(): HTMLAnchorElement | null {
+  // The router can initialize its history state before this effect mounts.
+  // The initial document kept a copy of the entry it was returning to.
+  const state = history.state;
+  const saved = state?.robotWikiPaperLink ?? window.__rwReturningPaperLink;
+  delete window.__rwReturningPaperLink;
+  if (!saved) return null;
+  if (state?.robotWikiPaperLink) {
+    const rest = { ...state };
+    delete rest.robotWikiPaperLink;
+    history.replaceState(rest, '');
+  }
+  const link = document.querySelectorAll<HTMLAnchorElement>(PAPER_LINK)[saved.index];
+  return saved.page === location.href && link?.href === saved.file ? link : null;
+}
+
+function focusRestoredPage(paperLink: HTMLAnchorElement | null = null) {
+  if (paperLink && (document.activeElement === document.body || document.activeElement === paperLink)) {
+    paperLink.focus({ preventScroll: true });
+    // Give native history restoration its turn. On long articles WebKit can
+    // restore keyboard focus while the link is several screens out of view.
+    const reveal = () => requestAnimationFrame(() => {
+      if (document.activeElement !== paperLink) return;
+      const { top, bottom } = paperLink.getBoundingClientRect();
+      if (bottom <= 0 || top >= window.innerHeight) {
+        paperLink.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+      }
+    });
+    if (document.readyState === 'complete') reveal();
+    else window.addEventListener('pageshow', reveal, { once: true });
+    return;
+  }
   // Another control claimed focus during the restore (or survived it,
   // like a sidebar link): leave it alone.
   if (document.activeElement !== document.body) return;
   const heading = document.querySelector<HTMLElement>('main h1');
   const target = heading ?? document.getElementById('main-content');
   if (!target) return;
-  if (heading) heading.setAttribute('tabindex', '-1');
+  if (target === heading) heading.setAttribute('tabindex', '-1');
   target.focus({ preventScroll: true });
 }
 
@@ -148,7 +188,14 @@ export function HistoryFocus({ suspended = false }: { suspended?: boolean }) {
       }
       return replaceState.call(this, data, unused, url);
     };
+    function onPageShow(event: PageTransitionEvent) {
+      if (!event.persisted || suspendedRef.current) return;
+      const link = takePaperLink();
+      if (link) focusRestoredPage(link);
+    }
+    window.addEventListener('pageshow', onPageShow);
     return () => {
+      window.removeEventListener('pageshow', onPageShow);
       window.history.pushState = pushState;
       window.history.replaceState = replaceState;
     };
@@ -190,7 +237,7 @@ export function HistoryFocus({ suspended = false }: { suspended?: boolean }) {
       // when the restored route is already committed the move fires here:
       // no further commit will come to fire it.
       armed.current = false;
-      if (!suspendedRef.current) focusPageHeading();
+      if (!suspendedRef.current) focusRestoredPage();
     }
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -209,11 +256,10 @@ export function HistoryFocus({ suspended = false }: { suspended?: boolean }) {
       // restored client-side route does, and deserves the same treatment.
       const [entry] = performance.getEntriesByType('navigation');
       if (
-        (entry as PerformanceNavigationTiming | undefined)?.type ===
-          'back_forward' &&
+        ((entry as PerformanceNavigationTiming | undefined)?.type === 'back_forward' || window.__rwReturningPaperLink) &&
         !suspended
       ) {
-        focusPageHeading();
+        focusRestoredPage(takePaperLink());
       }
       return;
     }
@@ -242,7 +288,7 @@ export function HistoryFocus({ suspended = false }: { suspended?: boolean }) {
       return;
     }
     armed.current = false;
-    if (!suspended) focusPageHeading();
+    if (!suspended) focusRestoredPage();
   }, [committedKey, suspended]);
 
   return null;

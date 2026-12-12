@@ -65,15 +65,15 @@ export const SAFETY_RULES: readonly SafetyRule[] = [
     id: 'r15-06',
     label: 'US adoption, ANSI/A3 R15.06-2025, three parts',
     row: 'ANSI/A3 R15.06-2025, parts 1 to 3',
-    event: 'published',
+    event: 'three-part edition published',
     date: '2025-10-29',
     dateText: '29 October 2025',
-    citationIds: ['a3-r1506-2025-store'],
+    citationIds: ['ansi-r1506-part3-action-2025', 'a3-r1506-2025-store'],
   },
   {
     id: HUMANOID_DRAFT_ID,
-    label: 'Humanoid draft ISO/CD 25785-1',
-    row: 'ISO/CD 25785-1, the humanoid draft',
+    label: 'Balancing mobile robots, ISO/CD 25785-1',
+    row: 'ISO/CD 25785-1, balancing industrial mobile robots',
     event: 'comment period closed; next stage not dated',
     date: '2026-07-08',
     dateText: '8 July 2026',
@@ -143,3 +143,14 @@ export function ruleOf(id: string): SafetyRule {
   if (!rule) throw new Error(`safety-rules-timeline: no rule "${id}"`);
   return rule;
 }
+
+export const SAFETY_RULES_DESCRIPTION = [
+  `ISO published both parts of its industrial robot standard on ${ruleOf('iso-10218').dateText}.`,
+  `ANSI approved Part 3 on 7 October 2025. A3 published the three-part US edition on ${ruleOf('r15-06').dateText}.`,
+  `Comments on the draft for balancing industrial mobile robots closed on ${ruleOf(HUMANOID_DRAFT_ID).dateText}. ISO gives no date for its next stage.`,
+  `The EU changed its AI Act timetable on ${ruleOf(OMNIBUS_ID).dateText}.`,
+  `The revised service-robot standard passed its final ballot on ${ruleOf(SERVICE_ROBOT_ID).dateText}.`,
+  `The EU Machinery Regulation applies from ${ruleOf(MACHINERY_RULE_ID).dateText}. It covers certain safety components that learn from data.`,
+  `The AI Act rules for stand-alone high-risk systems apply from ${ruleOf(STANDALONE_AI_ID).dateText}.`,
+  `For high-risk AI in regulated products, the date is ${ruleOf(AI_ACT_ID).dateText}. The related machinery rules must apply by then.`,
+].join(' ');

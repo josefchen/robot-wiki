@@ -5,8 +5,13 @@ domain: manipulation
 slug: hierarchical
 order: 8
 status: published
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-05"
 citations:
+  - memjev-2026
+  - manipisa-2026
+  - opencap-audit-2026
+  - steerix-robo-jev-2026
+  - robojev-gate-evaluation-2026
   - saycan-2022
   - code-as-policies-2022
   - moka-2024
@@ -55,7 +60,7 @@ citations:
   - apple-amp1-2026
   - chunkact-2026
   - aw0-agentic-wam-2026
-  - goldberg-agentic-robotics-2026
+  - hexashell-2026
   - gemini-robotics-2-5-2026
   - gr00t-2-2026
   - auriga-2026
@@ -88,6 +93,31 @@ Inner Monologue closes the loop by feeding the language model with language feed
 
 In Code as Policies (2022), a language model outputs Python code which uses provided perception and control functions, writing any missing functions recursively, without the ability to test the correctness of the program ahead of time. In deployment on real robots, many task failures were attributed to inaccurate object detections <Cite id="code-as-policies-2022" />. In VoxPoser, the planner likewise generates code, which queries a <Term id="vision-language-model">VLM</Term> to generate 3D maps of permissible and non-permissible locations for the robot arm <Cite id="voxposer-2023" />.
 
+### What information did the program get?
+
+OpenCaP asked 21 open-weight models to write programs for four simulated tasks, including stacking two cubes. For each task the programs faced the same 30 starting scenes. The table counts successful runs out of attempts <Cite id="opencap-audit-2026" />.
+
+| Program input | Four tasks | Cube stacking |
+| --- | --- | --- |
+| Simulator poses | 669 of 2,520 | 309 of 630 |
+| Sensors and a worked example | 71 of 2,520 | 0 of 630 |
+| Sensors without the example | 8 of 2,520 | 0 of 630 |
+
+In the first row, programs could ask for an object’s exact position and command the arm to move there. In the second they had camera images and masks, lower-level motion commands, and no helper to convert a mask into a 3D position. Only the last two rows isolate the effect of the worked example. [Outcomes by starting scene](https://github.com/forall-labs/OpenCaP/blob/5f04f3cde2487314f1110c4192a21b0b05e08d2f/paper/figures/data/cells.json)
+
+<SelfCheck
+  prompt="The generated programs never stacked the cubes using sensors. How could you test whether those sensors and controls were sufficient?"
+  options={[
+    { value: 'poses', label: 'Give the program the exact cube positions', why: 'That would bypass the step whose feasibility you want to test.' },
+    { value: 'reference', label: 'Run a hand-written stacker with the same sensors and controls', why: 'A working reference program shows that the interface provides enough information to stack the cubes.' },
+    { value: 'more-scenes', label: 'Repeat the failed program on the same scenes', why: 'Another failure would still leave two explanations open. The program could be wrong, or the interface could be insufficient.' }
+  ]}
+  answer="reference"
+  takeaway="The hand-written stacker succeeded in 90 of 90 simulated runs. It used a geometric grasp rule on the same 30 starting scenes, repeated three times."
+/>
+
+The paper gives the grasp rule and results for each [reference program in table 3](https://arxiv.org/html/2612.02930v1#A2.T3).
+
 ## Coding agents return
 
 In late 2026, planners that write code became agents that test and repair their programs.
@@ -98,7 +128,23 @@ In late 2026, planners that write code became agents that test and repair their 
 | RAX <Cite id="rax-2026" /> | Explores online without demonstrations and compiles what worked into programs | 37.4 points over the best prior learned policy, using over \$100,000 of API credits |
 | Apple AMP1 <Cite id="apple-amp1-2026" /> | Lets a generalist model command the arm with no grasping or placing skills | Gemini 4 Argon: 85.6% zero-shot on RoboLab-120, top VLA 49.2%; Claude Opus 5.5: 104 of 108 real trials |
 
-Also: SimEX <Cite id="simex-2026" />, CoEvolve <Cite id="coevolve-2026" />, ChunkAct <Cite id="chunkact-2026" />, ASENA <Cite id="asena-2026" />, EmbodiedSWE <Cite id="embodiedswe-2026" />, RoboHarn-Evo <Cite id="roboharn-evo-2026" />, AW-0 <Cite id="aw0-agentic-wam-2026" />, Ken Goldberg on agentic robotics <Cite id="goldberg-agentic-robotics-2026" />.
+What can the planner change after a mistake?
+
+- **Where it tests a change.** SimEX uses a physical trial to correct its simulator, then tests repairs there. EmbodiedSWE turns a working simulated solution into examples for training another policy <Cite id="simex-2026" /> <Cite id="embodiedswe-2026" />.
+- **What it remembers.** ASENA saves navigation notes and skills. RoboHarn-Evo keeps track of which subtask to try and how to move an object. CoEvolve revises the code that coordinates robots with fixed motor skills <Cite id="asena-2026" /> <Cite id="roboharn-evo-2026" /> <Cite id="coevolve-2026" />.
+- **How it issues commands.** ChunkAct sends a sequence of commands at once and returns control on failure. AW-0 generates code alongside predicted video and motor commands <Cite id="chunkact-2026" /> <Cite id="aw0-agentic-wam-2026" />.
+
+### How does a planner know it missed?
+
+In one simulated RoboDojo sweeping task, ManipISA aimed a gripper at a broom. After the move, the arm was 38.7 millimeters from its target and its orientation was off by seven degrees. The runtime returned the error and fresh camera images. The planner located the broom again, revised its grasp and swept three blocks into the dustpan <Cite id="manipisa-2026" />. [Follow the sequence in figure 3](https://arxiv.org/html/2612.05002v1#S3.F3)
+
+The team scheduled ten starts for each of 42 tasks. It reran 18 attempts after usage logs went missing and included the originals and reruns in the reported 32.65% success rate across 438 attempts. The paper also reports about \$0.46 in model API charges per success. That calculation divides token charges by successes and leaves out simulator and GPU costs. The maintainers released the controller code but say the complete attempt logs and rerun mapping are unavailable <Cite id="manipisa-2026" />. [Results and counting rules](https://arxiv.org/html/2612.05002v1#S4.T1) · [Release contents](https://github.com/Harbara-Ai/ManipISA/blob/7bd54e9865866b24d63c9a008ea2b8139dc1b564/docs/RELEASE_SCOPE.md)
+
+### When does a retry count as a success?
+
+HexaShell lets a model look at camera images, send a short program to the robot and inspect the result <Cite id="hexashell-2026" />. In ten bowl-pouring trials on a Franka arm, a person judged three successful on the first try. The other seven succeeded after the agent resumed. Both 3/10 and 10/10 describe the same experiment.
+
+The judge also changes what a score means. A person judged the Franka across five tasks, with 41 successes in 50 trials. A second model supervised the two-arm PiPER-X runs, which the team reported as 76 successes in 90 trials. The researchers changed supervision instructions between episodes and did not release the supervisor. [Task counts and judging procedure](https://github.com/HexaFuture/HexaShell/blob/8796501122f93a1517faa5b48c9e427ad8c64be5/README.md#real-robots)
 
 A planner can stop a subtask before the robot has finished it. In the RoboARCade simulator, planners using GPT-6 Astra and Claude Opus 5 wrongly declared success on 24% and 39% of attempted subtasks, respectively, both using the same vision-based interface for controlling a gripper <Cite id="roboarcade-completion-2026" />.
 
@@ -142,6 +188,12 @@ To cope with the slow computation speed of large VLMs (a few times a second, too
 
 π0.7 can condition on subgoal images generated by a world model <Cite id="pi07-2026" />. Planning with a world model (VISTA) improved the performance of the same VLA in novel scenarios from 14% to 69% <Cite id="vista-2026" />.
 
+### Which container hides the red cube?
+
+Two containers swap places after covering a red cube and a green cube. By the time the robot has to choose, the cubes are hidden. MemJev keeps a fixed-size memory of earlier frames and uses it to tell a separate controller which container to lift. In the paper’s example it chose the red cube. Two other planners chose the green one <Cite id="memjev-2026" />. [Watch the container swap](https://memjev.github.io/) · [Recorded choices, figure 6](https://arxiv.org/html/2611.35688v1#A3.F6)
+
+The researchers kept the controller fixed across 16 simulated RoboMME tasks and averaged success over three seeds. MemJev scored 57.3%, MemER 42.5% and Qwen-VL subgoals 33.8%. The median MemJev decision took 158 ms. That times the choice of a subgoal. The arm still has to execute it. As of 5 December the project repository contained the README and figures, with the implementation listed as forthcoming <Cite id="memjev-2026" />. [Repository at review](https://github.com/jhq1234/MemJev/tree/0c9317fc441d56497e27e757e158a0e6bdef8166)
+
 ## Orchestrators call the policy like a tool
 
 Gemini Robotics 1.5 introduced an ER 1.5 model that serves as an orchestrator <Cite id="gemini-robotics-15-2025" />. In the Gemini Robotics developer release, Gemini Robotics ER can be used as an orchestrator for a VLA policy or other developer-defined functions <Cite id="gemini-robotics-er-15-dev-2025" />. In [Gemini Robotics 2](/manipulation/generalist-policies/), ER 2 is used in concert with the VLA for tasks spanning several minutes <Cite id="gemini-robotics-2-2026" />, and achieves 57.4% on progress classification <Cite id="gemini-robotics-er-2-2026" />. Gemini Robotics ER has also been used to monitor the progress of a kitting task while Gemini Robotics 2.5 controls the hands of Apollo 2, achieving a 96% success rate in a proof of concept with Mercedes-Benz <Cite id="gemini-robotics-2-5-2026" />.
@@ -149,6 +201,8 @@ Gemini Robotics 1.5 introduced an ER 1.5 model that serves as an orchestrator <C
 NVIDIA's GR00T 2 uses a reasoning agent to direct GR00T's world action model, calling it as a tool, and repairs dropped parts with code skills. In this setup, a YAM robot arm completed 97 or 98 of 100 assemblies of each of three toys, compared to 71 to 84 when using GR00T's policy directly <Cite id="gr00t-2-2026" />.
 
 Robo-COP uses an orchestrator to fine-tune the VLA during deployment, only accepting policy updates if the updated VLA performs better on the skills that Robo-COP targets, increasing success on three real-world tasks from 38.3% to 50.0% <Cite id="robo-cop-2026" />.
+
+Steerix’s robo-jev answers typed questions about the robot’s state. The executor turns the decisions into motion. A separate RoboJEV experiment used TypeSafe Jev and a simulated arm. The model and a rule controller each finished ten peg insertions in ten attempts. With an obstacle gate the two controllers finished five and eight trials respectively. A well-aligned object can still leave an arm link in the gate’s path <Cite id="steerix-robo-jev-2026" /> <Cite id="robojev-gate-evaluation-2026" />. [Compare the code, weights and trials](/data-hardware/open-source-robotics/#which-robojev-is-which)
 
 ## Neither design has won
 

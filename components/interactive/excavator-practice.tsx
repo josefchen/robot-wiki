@@ -232,7 +232,8 @@ export function ExcavatorPractice({ className }: { className?: string }) {
               width={WIDTH}
               height={HEIGHT}
               describedBy={drawingId}
-              label={`A walking excavator traces a path engraved on a board beside it; a stylus on its shovel inks where the shovel went, and ${ENSEMBLE_MEMBERS} faint lines ahead of it are its learned models' guesses. The trainer's dial reads ${practice.minutes} minutes of practice, against a band at the ${EARLIER_MINUTES.from} to ${EARLIER_MINUTES.to} minutes earlier controllers were given. ${practice.reads}.`}
+              label="Excavator tracking a reference path after practice"
+              description={`A walking excavator traces a path engraved on a board beside it; a stylus on its shovel inks where the shovel went, and ${ENSEMBLE_MEMBERS} faint lines ahead of it are its learned models' guesses. The trainer's dial reads ${practice.minutes} minutes of practice, against a band at the ${EARLIER_MINUTES.from} to ${EARLIER_MINUTES.to} minutes earlier controllers were given. ${practice.reads}.`}
             >
               {RUNS.map((run) => ('slot' in run ? slots[run.slot] : run.parts))}
             </IsoFigure>

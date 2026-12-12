@@ -4,9 +4,8 @@ import { useId, useState } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { ChartDescription } from '@/components/ui/chart-description';
 import { InstrumentFigure, PlotStage, PresetGroup, type Preset } from '@/components/ui/instrument';
-import { FigureStage, StageStatus } from '@/components/motion/figure-frame';
+import { FigureStage, StageReadout } from '@/components/motion/figure-frame';
 import { CHART_STROKE, CHART_STRUCTURE, CHART_TYPE, StageAnnotation, roleColour } from '@/components/motion/chart';
-import { useEasedValue } from '@/components/motion/use-eased-value';
 
 /**
  * ScannedTwinCheck: a 3D-scanned copy of a lab is not automatically a
@@ -15,10 +14,8 @@ import { useEasedValue } from '@/components/motion/use-eased-value';
  * 0.18, because agents exploited the simulator's collision dynamics. After
  * they tuned the simulation parameters the correlation rose to 0.844.
  *
- * The one control picks the simulator. The bar glides between the two
- * published correlations on the motion curve, with the other value kept
- * as a dashed reference; reduced motion jumps. Both values are the
- * paper's.
+ * Selecting a simulator places the bar at its measured correlation and
+ * marks the other measurement with a dashed line.
  */
 
 type SimId = 'scanned' | 'tuned';
@@ -47,7 +44,7 @@ const STATEMENT: Record<SimId, string> = {
 function describe(id: SimId): string {
   const sim = SIMS.find((s) => s.id === id)!;
   const other = SIMS.find((s) => s.id !== id)!;
-  return `In a 3D-scanned lab, success in simulation correlated with success on the real robot at ${sim.text}, ${sim.note}, against ${other.text} ${id === 'scanned' ? 'after the simulation parameters were tuned' : 'as first scanned'}; a correlation of 1 means a perfect positive straight-line relationship between the two score sets, which may still have different scales or offsets.`;
+  return `Across nine navigation policies, success in simulation correlated with success on the real robot at ${sim.text}, against ${other.text} ${id === 'scanned' ? 'after tuning' : 'before tuning'}. Both measured correlations fall on the positive half of the scale. At 1, the scores lie on a rising straight line and may still differ in absolute value.`;
 }
 
 export function ScannedTwinCheck({ className }: { className?: string }) {
@@ -58,22 +55,31 @@ export function ScannedTwinCheck({ className }: { className?: string }) {
   const [simId, setSimId] = useState<SimId>(DEFAULT_SIM);
   const sim = SIMS.find((s) => s.id === simId)!;
   const other = SIMS.find((s) => s.id !== simId)!;
-  const shown = useEasedValue(sim.correlation);
   const accent = roleColour('highlight');
-  const end = f(sx(shown));
+  const end = f(sx(sim.correlation));
 
   return (
     <InstrumentFigure
       figureId="scanned-twin-check"
       className={className}
       kicker="Real-to-sim evaluation"
-      heading="A scanned twin predicted the real robot only after tuning"
+      heading="Tuning improved the link between simulated and real success"
       controls={<PresetGroup label="The scanned lab's simulator" presets={SIMS} value={simId} onChange={setSimId} testId="twin-sim" />}
       stage={
-        <FigureStage footer={<StageStatus>Correlations as reported</StageStatus>}>
+        <FigureStage
+          footer={
+            <>
+              <StageReadout>The measured correlation is {sim.text}.</StageReadout>
+              <p className="mt-1 basis-full text-sm leading-relaxed">
+                Suppose three policies succeed on hardware 20%, 40% and 60% of the time. A simulator scores
+                them at 40%, 60% and 80%. Their correlation is 1 even though every simulated rate is 20 percentage points high.
+              </p>
+            </>
+          }
+        >
           <PlotStage
             viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-            aria-label={`A bar from 0 to 1 showing how well simulated success predicts real success: ${sim.text} with the simulator ${sim.label.toLowerCase()}, against ${other.text} ${simId === 'scanned' ? 'once tuned' : 'as scanned'}.`}
+            aria-label="Simulated and physical success across nine policies"
             aria-describedby={descriptionId}
             data-testid="twin-stage"
             data-correlation={sim.text}
@@ -118,21 +124,22 @@ export function ScannedTwinCheck({ className }: { className?: string }) {
               0, no linear link
             </text>
             <text x={RIGHT} y={AXIS_Y + 18} textAnchor="end" fontSize={CHART_TYPE.tickPx} fill={CHART_STRUCTURE.labelSecondary}>
-              1, perfect linear match
+              1, perfect upward line
             </text>
             <text x={WIDTH / 2} y={HEIGHT - 6} textAnchor="middle" fontSize={CHART_TYPE.axisPx} fill={CHART_STRUCTURE.labelSecondary}>
-              Correlation: strength of a straight-line relationship
+              Correlation of simulated and real success rates
             </text>
           </PlotStage>
         </FigureStage>
       }
-      caption="A 3D-scanned lab predicted real robot success poorly, a correlation of 0.18, until tuning raised it to 0.844."
+      caption="Across nine navigation policies, the correlation between simulated and physical success rates rose from 0.18 to 0.844 after tuning."
       method={
         <>
           <div>
-            Kadian and colleagues compared agents&apos; scores in a 3D-scanned copy of a lab with their scores on the
-            real robot; agents exploited the simulator&apos;s collision dynamics until tuning fixed them. The bar is the
-            chosen simulator&apos;s correlation, the dashed line the other&apos;s.
+            Kadian and colleagues tested the same nine navigation policies in a scanned lab and on a real robot.
+            They changed how the simulator handled collisions and movement noise. The bar shows the selected
+            setting and the dashed line marks the other. Both correlations are positive. The full scale runs from
+            −1 to 1, with −1 describing a perfectly downward-sloping line.
           </div>
           <ChartDescription
             id={descriptionId}

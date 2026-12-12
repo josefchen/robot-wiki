@@ -136,7 +136,7 @@ describe('chart primitives on the light page stage', () => {
     expect(items.map((i) => i.getAttribute('data-legend-series'))).toEqual([
       'state', 'reference', 'measurement', 'value', 'constraint', 'state',
     ]);
-    expect(legend.className).toContain('text-[12px]');
+    expect(legend).toHaveClass('text-sm');
   });
 
   it('paints only token colours, on at most three text sizes of at least 11 px', () => {

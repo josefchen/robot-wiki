@@ -5,8 +5,9 @@ domain: rl-sim2real
 slug: motion-retargeting
 order: 7
 status: published
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-04"
 citations:
+  - emr-retargeting-2026
   - omniretarget-2025
   - gmr-retargeting-2025
   - smpl-2015
@@ -73,6 +74,8 @@ In the GMR study, PHC's <Cite id="phc-2023" /> retargeted versions of two dancin
 
 ## Methods compared
 
+<ColumnComparison label="Compare retargeters by" initial="Preserves">
+
 | Method | Input | Robot | Preserves | Reported result (protocol) | Code, licence |
 | --- | --- | --- | --- | --- | --- |
 | H2O (2024) | AMASS mocap | Unitree H1 | 12 joint positions | Tracking success 72.5% with filtering, 67.9% without (simulation, uncleaned AMASS) <Cite id="h2o-2024" /> | CC BY-NC 4.0 (non-commercial) <Cite id="human2humanoid-repo-2024" /> |
@@ -82,9 +85,13 @@ In the GMR study, PHC's <Cite id="phc-2023" /> retargeted versions of two dancin
 | OmniRetarget (2025) | Mocap (OMOMO, LAFAN1, in-house) | Unitree G1 | Contacts and spatial relations with objects and terrain | Max penetration 1.34 cm, GMR 8.50 cm; RL success 82.20%, GMR 50.83% (OMOMO box carrying, simulation) <Cite id="omniretarget-2025" /> | Apache-2.0 <Cite id="holosoma-repo-2025" />; dataset MIT <Cite id="omniretarget-dataset-2025" /> |
 | PriMoRetarget (2026) | Mocap (LAFAN1, OMOMO, Inter-X <Cite id="inter-x-2023" />, in-house) | Unitree G1; also DR02, H1-2, T1 | Feet, then contacts, then pose | Contact 96.9%, OmniRetarget 86.4%; RL success 100.0%, OmniRetarget 99.1% (OMOMO large-box motions; one PPO <Cite id="ppo-2017" /> policy per motion on a simulated G1, 0.5 m failure) <Cite id="primoretarget-2026" /> | Not released <Cite id="primoretarget-2026" /> |
 
+</ColumnComparison>
+
 ## Where the numbers disagree
 
 Foot skating on LAFAN1 <Cite id="lafan1-2021" />: OmniRetarget reports zero for its own output <Cite id="omniretarget-2025" />, whereas PriMoRetarget measures that output sliding at 9.4 cm/s, the highest among the three methods it tests, compared to 1.2 cm/s for the mocap data <Cite id="primoretarget-2026" />. Downstream tracking performance on OMOMO <Cite id="omomo-2023" />: OmniRetarget reports a 50.83% success rate for GMR, whereas PriMoRetarget reports 79.8% for GMR <Cite id="omniretarget-2025" /> <Cite id="primoretarget-2026" />. Since the papers have defined stance, selected motions and trained trackers differently, their numbers cannot rank methods across papers.
+
+Lu and colleagues give a reason to ask exactly how a paper counts floor contact. In their December preprint they checked whether a retargeted foot crossed the floor, frame by frame. For EMR, the deepest crossing across three walking-motion datasets and models of the Unitree G1 and H2 was 1.4 mm. A score that counts only crossings deeper than 10 mm can therefore read zero while the foot still goes through the floor. Both numbers describe the geometry of the reference motion. To measure balance, a robot would have to track it <Cite id="emr-retargeting-2026" />.
 
 ## What to use when
 

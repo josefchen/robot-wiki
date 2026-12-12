@@ -5,6 +5,7 @@ import {
   classifyStatus,
   extractDoi,
   isUnexplained,
+  normalizeTitle,
   parseCrossrefWork,
   shouldFallbackToGet,
   shouldRetryStatus,
@@ -17,6 +18,22 @@ import {
 import { crossrefApiUrl } from '@/lib/crossref-client';
 import { CITATIONS } from '@/data/citations';
 import { LINK_CHECK_EXCEPTIONS } from '@/data/link-check-exceptions';
+
+describe('inline model names in citation titles', () => {
+  it.each([
+    ['T$^2$Mem', 'T²Mem'],
+    ['$\\pi^3$', 'π³'],
+    ['$π_{0.5}$', 'π0.5'],
+    ['$π_\\texttt{RL}$', 'π_RL'],
+  ])('matches %s to its printed title %s', (markup, printed) => {
+    expect(normalizeTitle(markup)).toBe(normalizeTitle(printed));
+  });
+
+  it('keeps different model powers and versions distinct', () => {
+    expect(normalizeTitle('T$^3$Mem')).not.toBe(normalizeTitle('T²Mem'));
+    expect(normalizeTitle('$π_{0.6}$')).not.toBe(normalizeTitle('π0.5'));
+  });
+});
 
 describe('classifyStatus', () => {
   it('treats 2xx as live', () => {

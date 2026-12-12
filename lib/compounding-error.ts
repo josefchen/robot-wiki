@@ -23,7 +23,7 @@ export interface RolloutParams {
   mode: PredictionMode;
   /** Chunk length k; only used when mode is 'chunk'. */
   chunkSize: number;
-  /** When true, an expert relabels visited states every DAGGER_INTERVAL steps. */
+  /** Enables a fixed periodic pullback of the simulated gap. */
   dagger: boolean;
 }
 
@@ -35,10 +35,10 @@ export interface RolloutParams {
  */
 export const COMPOUNDING_GAIN = 0.01;
 
-/** Steps between expert relabeling rounds when the DAgger toggle is on. */
+/** Moves between automatic pullbacks in the toy model. */
 export const DAGGER_INTERVAL = 20;
 
-/** Fraction of the current deviation each relabeling round removes. */
+/** Fraction of the current deviation each pullback removes. */
 export const DAGGER_CORRECTION = 0.75;
 
 /**
@@ -56,7 +56,7 @@ export function expertY(t: number): number {
  *
  * - per-step mode makes a decision every step; chunk mode only every
  *   chunkSize steps, so its deviation is pointwise dominated by per-step.
- * - DAgger corrections only ever shrink the deviation, so the corrected
+ * - Fixed pullbacks only ever shrink the deviation, so the corrected
  *   rollout is pointwise dominated by the uncorrected one.
  *
  * Increments use the off-distribution amplification epsilon * (1 + gain * d),

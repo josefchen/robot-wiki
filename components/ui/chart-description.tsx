@@ -34,18 +34,13 @@ import { NumberText } from './number-text';
  *   micro-label (the design checks cap those at 5 per audited page).
  * - The disclosure carries no border of its own (the design checks count
  *   full-width horizontal rules against a 2-per-article budget).
- * - Tables use min-w-[480px] inside the padded panel, not the house
- *   min-w-[560px]: the prose column is about 690px at 1440px and p-4/sm:p-5
- *   leaves about 543px, so the table scrolls inside its own overflow
- *   container instead of breaking the page width. There are
- *   no .prose table styles in globals.css, so the styles are carried here.
- * - Every size sits on the figure type scale (12 px headers, 14 px cells),
- *   in the brand sans.
+ * - Short tables fit the reading column. Wider tables scroll within their
+ *   named region and keep the row label visible while comparing values.
  * - Zero em-dashes and en-dashes: the prose lint is zero tolerance.
  */
 
 export interface ChartSampleColumn {
-  /** Column header text. Keep it short; it renders as mono micro-type. */
+  /** Column heading in the figure's sans face. */
   header: string;
   /** Right-align the column and render values in tabular mono. */
   numeric?: boolean;
@@ -94,7 +89,8 @@ type ChartDescriptionProps = {
 };
 
 const HEADER_CELL =
-  'px-3 py-2 text-left font-sans text-xs font-medium text-text-dim';
+  'px-2 py-2 text-left font-sans text-sm font-medium text-text sm:px-3';
+const ROW_LABEL = 'sticky left-0 bg-[var(--paper)]';
 
 export function ChartDescription({
   description,
@@ -137,29 +133,34 @@ export function ChartDescription({
       <details
         data-chart-data
         data-chart-form={form}
+        className={form === 'state' ? '@container' : undefined}
         data-pagefind-ignore
         open={open || undefined}
       >
         <summary
           id={summaryId}
           data-brand-control-id="control:secondary-action"
-          className="inline-flex min-h-6 cursor-pointer select-none items-center font-sans text-sm font-medium text-text-dim transition-colors hover:text-text"
+          className="list-item min-h-8 w-fit max-w-full cursor-pointer select-none content-center font-sans text-sm font-medium text-text-dim transition-colors hover:text-text"
         >
           {summary ?? 'Chart data'}
         </summary>
         {form === 'table' ? (
           <TableScroll labelledBy={summaryId} className="mt-2">
-            <table className="w-full min-w-[480px] border-collapse text-left">
+            <table data-ui="" aria-labelledby={summaryId} className="w-full border-collapse text-left">
               <thead>
                 <tr className="border-b border-border">
-                  <th scope="col" className={HEADER_CELL}>
+                  <th scope="col" className={cx(HEADER_CELL, ROW_LABEL)}>
                     {rowHeader}
                   </th>
                   {columns!.map((column) => (
                     <th
                       key={column.header}
                       scope="col"
-                      className={cx(HEADER_CELL, column.numeric && 'text-right')}
+                      className={cx(
+                        HEADER_CELL,
+                        column.numeric && 'text-right',
+                        columns!.length >= 3 && !column.numeric && 'min-w-28',
+                      )}
                     >
                       {column.header}
                     </th>
@@ -169,14 +170,14 @@ export function ChartDescription({
               <tbody>
                 {rows!.map((row) => (
                   <tr key={row.label} className="border-b border-border last:border-b-0">
-                    <th scope="row" className={HEADER_CELL}>
+                    <th scope="row" className={cx(HEADER_CELL, ROW_LABEL)}>
                       <NumberText>{row.label}</NumberText>
                     </th>
                     {row.values.map((value, i) => (
                       <td
                         key={i}
                         className={cx(
-                          'px-3 py-2 font-sans text-sm text-text',
+                          'px-2 py-2 font-sans text-sm text-text sm:px-3',
                           columns![i]?.numeric && 'text-right tabular-nums',
                         )}
                       >
@@ -189,13 +190,11 @@ export function ChartDescription({
             </table>
           </TableScroll>
         ) : (
-          <dl className="mt-2 flex flex-col gap-1.5 font-sans text-sm sm:flex-row sm:flex-wrap sm:gap-x-6">
+          <dl aria-labelledby={summaryId} className="mt-2 grid gap-y-2 font-sans text-sm @min-[18rem]:grid-cols-[fit-content(42%)_minmax(0,1fr)] @min-[18rem]:gap-x-4">
             {states!.map((state) => (
-              <div key={state.label} className="flex items-baseline gap-2">
-                <dt className="font-sans text-xs text-text-dim">
-                  {state.label}
-                </dt>
-                <dd className="font-sans text-sm tabular-nums text-text"><NumberText>{state.value}</NumberText></dd>
+              <div key={state.label} className="grid min-w-0 @min-[18rem]:col-span-2 @min-[18rem]:grid-cols-subgrid">
+                <dt className="text-text-dim">{state.label}</dt>
+                <dd className="min-w-0 tabular-nums text-text"><NumberText>{state.value}</NumberText></dd>
               </div>
             ))}
           </dl>

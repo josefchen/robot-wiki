@@ -21,20 +21,20 @@ function rowOrder(): string[] {
     .map((el) => (el.getAttribute('data-testid') ?? '').replace('hand-row-', ''));
 }
 
-const DEFAULT_ORDER = ['sanctuary-phoenix', 'figure-02-03', 'shadow-dexterous'];
+const DEFAULT_ORDER = ['sanctuary-phoenix', 'figure-02-03', 'orca-v21-touch', 'shadow-dexterous'];
 
 describe('HandComparison', () => {
   it('leads with a plain-words claim and keeps the sort presets visible', () => {
     render(<HandComparison />);
     expect(
-      screen.getByText('Only Shadow publishes both touch sensitivity and price'),
+      screen.getByText('Two hands list both a price and a touch threshold'),
     ).toBeInTheDocument();
     const sort = screen.getByRole('group', { name: 'Sort by' });
-    for (const label of ['Most joints', 'Lightest touch felt', 'Lowest price']) {
+    for (const label of ['Active motions', 'Lightest touch felt', 'Lowest price']) {
       expect(within(sort).getByRole('button', { name: label })).toBeInTheDocument();
     }
     expect(screen.getByTestId('hand-gap-note')).toHaveTextContent(
-      "Gray means the maker hasn't published it. Only Shadow shows both.",
+      'A smaller force means a lighter touch.',
     );
   });
 
@@ -82,7 +82,7 @@ describe('HandComparison', () => {
     expect(tableGaps).toHaveLength(5);
     // Shadow's card shows both a touch value and a hand price.
     const shadowCard = within(screen.getByTestId('hand-card-shadow-dexterous'));
-    expect(shadowCard.getByText('about 20 grams')).toBeInTheDocument();
+    expect(shadowCard.getByText('approx. 0.2 N')).toBeInTheDocument();
     expect(shadowCard.getByText('€110,000')).toBeInTheDocument();
     expect(screen.queryByText('n/a', { exact: true })).not.toBeInTheDocument();
   });
@@ -98,54 +98,53 @@ describe('HandComparison', () => {
 
   it('captions why the gap matters, with the disclosure counts the data carries', () => {
     render(<HandComparison />);
-    const tactile = DEXTEROUS_HANDS.filter((hand) => hand.tactileDisplay).length;
-    const cost = DEXTEROUS_HANDS.filter((hand) => hand.costDisplay).length;
-    const both = DEXTEROUS_HANDS.filter((hand) => hand.tactileDisplay && hand.costDisplay);
-    // The headline and callout claim only Shadow publishes both; a data
-    // change that breaks this must rewrite them.
-    expect([tactile, cost, both.length]).toEqual([3, 2, 1]);
-    expect(both[0]?.id).toBe('shadow-dexterous');
+    const both = DEXTEROUS_HANDS.filter((hand) =>
+      hand.tactileSort !== null && hand.costDisplay && hand.costNote !== 'whole robot',
+    );
+    expect(both.map((hand) => hand.id)).toEqual(['shadow-dexterous', 'orca-v21-touch']);
+    expect(within(screen.getByTestId('hand-card-orca-v21-base')).getByText('No fingertip sensors')).toBeVisible();
     expect(
       screen.getByText(
-        'Counts are independent joint motions, passive ones included; active means motor-driven.',
+        /Shadow drives 20 motions across 24 joints/,
       ),
     ).toHaveAttribute('data-figure-caption');
   });
 
   it('opens sorted by lightest touch felt', () => {
     render(<HandComparison />);
-    expect(cardOrder().slice(0, 3)).toEqual(DEFAULT_ORDER);
+    expect(cardOrder().slice(0, 4)).toEqual(DEFAULT_ORDER);
     // Hands without a disclosed threshold fill the end.
-    expect(cardOrder().slice(3)).toEqual(['tesla-optimus-gen3', 'unitree-h2']);
+    expect(cardOrder().slice(4)).toEqual(['tesla-optimus-gen3', 'unitree-h2', 'orca-v21-base']);
     expect(rowOrder()).toEqual(cardOrder());
     expect(screen.getByRole('button', { name: 'Lightest touch felt' })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
     expect(screen.getByTestId('hand-comparison-readout')).toHaveTextContent(
-      '5 hands, lightest touch felt first',
+      '7 hands, lightest touch felt first',
     );
     expect(
       screen.getByRole('columnheader', { name: /tactile threshold/i, hidden: true }),
     ).toHaveAttribute('aria-sort', 'ascending');
   });
 
-  it('sorts by most joints, and the reverse toggle flips the order', async () => {
+  it('reverses the documented active counts and keeps that sort selected', async () => {
     const user = userEvent.setup();
     render(<HandComparison />);
-    await user.click(screen.getByRole('button', { name: 'Most joints' }));
-    expect(cardOrder()[0]).toBe('tesla-optimus-gen3');
+    await user.click(screen.getByRole('button', { name: 'Active motions' }));
+    expect(cardOrder().slice(0, 4)).toEqual(['shadow-dexterous', 'orca-v21-base', 'orca-v21-touch', 'unitree-h2']);
     expect(
-      screen.getByRole('columnheader', { name: /dof/i, hidden: true }),
+      screen.getByRole('columnheader', { name: /joint motions/i, hidden: true }),
     ).toHaveAttribute('aria-sort', 'descending');
     expect(screen.getByTestId('hand-comparison-readout')).toHaveTextContent(
-      'most ways to move first',
+      'most active motions first, unspecified counts last',
     );
     await user.click(screen.getByRole('button', { name: 'Reverse the order', hidden: true }));
-    expect(cardOrder()[0]).toBe('figure-02-03');
-    expect(screen.getByRole('button', { name: 'Most joints' })).toHaveAttribute(
+    expect(cardOrder().slice(0, 4)).toEqual(['unitree-h2', 'orca-v21-base', 'orca-v21-touch', 'shadow-dexterous']);
+    expect(rowOrder()).toEqual(cardOrder());
+    expect(screen.getByRole('button', { name: 'Active motions' })).toHaveAttribute(
       'aria-pressed',
-      'false',
+      'true',
     );
   });
 
@@ -153,7 +152,7 @@ describe('HandComparison', () => {
     const user = userEvent.setup();
     render(<HandComparison />);
     await user.click(screen.getByRole('button', { name: 'Lowest price' }));
-    expect(cardOrder()[0]).toBe('shadow-dexterous');
+    expect(cardOrder().slice(0, 3)).toEqual(['orca-v21-base', 'orca-v21-touch', 'shadow-dexterous']);
     expect(cardOrder()).toContain('unitree-h2');
     expect(cardOrder().indexOf('unitree-h2')).toBeGreaterThan(0);
     expect(screen.getByTestId('hand-comparison-readout')).toHaveTextContent(
@@ -199,7 +198,7 @@ describe('HandComparison', () => {
     const priceSort = screen.getByRole('button', { name: 'Lowest price' });
     priceSort.focus();
     await user.keyboard('{Enter}');
-    expect(cardOrder()[0]).toBe('shadow-dexterous');
+    expect(cardOrder().slice(0, 3)).toEqual(['orca-v21-base', 'orca-v21-touch', 'shadow-dexterous']);
 
     const shadow = DEXTEROUS_HANDS.find((h) => h.id === 'shadow-dexterous');
     const toggle = screen.getByRole('button', {
@@ -224,16 +223,16 @@ describe('HandComparison', () => {
       hidden: true,
     });
     await user.click(toggle);
-    expect(cardOrder()[0]).toBe('shadow-dexterous');
+    expect(cardOrder().slice(0, 3)).toEqual(['orca-v21-base', 'orca-v21-touch', 'shadow-dexterous']);
 
     await user.click(screen.getByRole('button', { name: /reset/i, hidden: true }));
-    expect(cardOrder().slice(0, 3)).toEqual(DEFAULT_ORDER);
+    expect(cardOrder().slice(0, 4)).toEqual(DEFAULT_ORDER);
     expect(toggle).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByTestId('hand-comparison-selection')).toHaveTextContent(
       /select hands to compare/i,
     );
     expect(screen.getByTestId('hand-comparison-readout')).toHaveTextContent(
-      '5 hands, lightest touch felt first',
+      '7 hands, lightest touch felt first',
     );
     expect(screen.getByTestId('hand-comparison-readout')).not.toHaveTextContent(/selected/);
   });

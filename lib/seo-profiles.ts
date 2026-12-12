@@ -61,7 +61,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Robotics Funding Rounds of the Last 120 Days',
     headTerm: 'robotics funding rounds',
     description:
-      'Robotics funding rounds of the last 120 days, with listings, acquisitions and shutdowns: amounts, lead investors and a source for every row.',
+      'Browse 120 days of robotics funding rounds by amount, lead investor and source, plus selected listings, acquisitions and shutdowns from the year.',
     queries: [],
   },
   '/playground/': {
@@ -173,7 +173,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Diffusion Policy Explained (Chi et al., 2023)',
     headTerm: 'diffusion policy',
     description:
-      'Diffusion Policy turns random noise into robot actions step by step. In simulation it averaged a 46.9% relative gain over the best earlier method per task.',
+      'Diffusion Policy turns random noise into robot actions step by step. Its simulated benchmark gain includes both task success and target-area coverage.',
     queries: ['diffusion policy', 'diffusion policy robotics', 'diffusion policy paper'],
   },
   '/manipulation/vla-models/': {
@@ -182,6 +182,20 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     description:
       'A vision-language-action model (VLA) is a vision-language model taught to output robot moves. OpenVLA-OFT took OpenVLA from 4.2 to 109.7 actions a second.',
     queries: ['what is a VLA model', 'vision-language-action model', 'VLA model', 'OpenVLA'],
+  },
+  '/manipulation/testing-a-student-policy/': {
+    title: 'Policy Distillation in Robotics',
+    headTerm: 'policy distillation in robotics',
+    description:
+      'Test policy distillation in robotics by comparing a student and its teacher on two simulators, then checking which policy stacked bowls on a physical arm.',
+    queries: ['policy distillation in robotics', 'can a student robot policy replace its teacher', 'Neso robot policy'],
+  },
+  '/manipulation/instruction-following/': {
+    title: 'Robot Instruction Following With Two Cups',
+    headTerm: 'robot instruction following',
+    description:
+      'Test robot instruction following with two cups. See how choosing the requested object, finishing a task and using the requested hand give different scores.',
+    queries: ['robot instruction following', 'how to test whether a robot follows language'],
   },
   '/manipulation/pi-line/': {
     title: 'Pi0, Pi0.5, Pi0.6 and Pi0.7 Explained',
@@ -302,6 +316,24 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
       'Robot grasp planning: friction cones, grasp wrench space, force closure and the Ferrari-Canny metric, plus learned grasp generators and datasets.',
     queries: ['grasp planning', 'force closure grasp'],
   },
+  '/classical/active-perception-in-clutter/': {
+    title: 'Active Perception in Clutter',
+    headTerm: 'active perception',
+    description: 'Learn how active perception helps a robot find a hidden can, then compare what moved around the gripper in ten physical retrieval trials.',
+    queries: ['active perception in robotics', 'robot retrieval in clutter', 'post-grasp retrieval'],
+  },
+  '/classical/testing-robot-navigation/': {
+    title: 'Testing Robot Navigation',
+    headTerm: 'robot navigation',
+    description: 'Test robot navigation by where a robot stops and how far it travels. Score two routes and check the evidence behind LightNav and Frontier-as-Token.',
+    queries: ['testing robot navigation', 'navigation success weighted by path length', 'ObjectNav stopping rule'],
+  },
+  '/classical/lighting-and-robot-vision/': {
+    title: 'Robot Vision Under Changing Light',
+    headTerm: 'robot vision',
+    description: 'See how changing light affects robot vision. Compare two cameras on one arm, then see how often it finished a task in a dim room or a spotlight.',
+    queries: ['robot vision under changing light', 'robot camera exposure', 'lighting robustness in robot manipulation'],
+  },
   '/classical/perception/': {
     title: 'Robot Perception for Manipulation: 6D Pose',
     headTerm: 'robot perception',
@@ -400,6 +432,18 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
       'Offline RL for robots: CQL, IQL, TD3+BC, Q-Transformer and offline-to-online fine-tuning, with a rule for when behavior cloning is the better baseline.',
     queries: ['offline reinforcement learning robotics', 'offline RL vs behavior cloning'],
   },
+  '/rl-sim2real/testing-a-digital-twin/': {
+    title: 'Testing a Robot’s Digital Twin',
+    headTerm: 'digital twin',
+    description: 'Test a robot’s digital twin against real pulls. Compare force error, branch movement and picking time before trusting predictions about another robot.',
+    queries: ['robot digital twin validation', 'real-to-sim validation', 'testing a digital twin against hardware'],
+  },
+  '/rl-sim2real/choosing-robot-training-data/': {
+    title: 'Choosing Robot Training Data That Transfers',
+    headTerm: 'robot training data',
+    description: 'Choose robot training data by checking which simulated actions succeed on hardware. Compare replay labels with 30 fresh physical cube-stacking trials.',
+    queries: ['robot training data', 'robot demonstration selection', 'sim-to-real data curation'],
+  },
   '/world-models/': {
     title: 'World Models for Robotics: Types, Uses, Limits',
     headTerm: 'world models',
@@ -432,7 +476,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'JEPA World Models for Robots: V-JEPA 2',
     headTerm: 'JEPA world models',
     description:
-      'JEPA world models predict embeddings, not pixels. V-JEPA 2 and 2.1, LeWorldModel and SkyJEPA results, AMI Labs, and the case against generation.',
+      'JEPA world models compare possible moves with a goal image. See how often V-JEPA 2 grasped a cup and a box in two physical labs.',
     queries: ['JEPA world model', 'V-JEPA 2', 'JEPA vs generative'],
   },
   '/world-models/generative-sim/': {
@@ -490,6 +534,12 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     description:
       'Robot generalization to unseen homes, in numbers: Figure reports 56% zero-shot success for Helix 2.5 in 30 homes, against 9% when trained from scratch.',
     queries: ['robot generalization', 'zero-shot robot unseen homes', 'generalist robot policy'],
+  },
+  '/frontier/zero-shot-and-one-shot/': {
+    title: 'Zero-Shot and One-Shot Robot Learning',
+    headTerm: 'one-shot robot learning',
+    description: 'How to read zero-shot and one-shot robot learning results. Count demonstrations, weight updates and physical attempts when a robot sees a new task or arm.',
+    queries: ['one-shot robot learning', 'zero-shot robot transfer', 'robot learning from one video'],
   },
   '/frontier/competing-theses/': {
     title: 'VLAs vs World Models: How Robots Scale',
@@ -554,6 +604,12 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
       'Compare teleoperation rig costs. GELLO lists $272.18 in hardware for one UR5 controller before printing. See its parts list alongside ALOHA, UMI and VR.',
     queries: ['teleoperation rig cost', 'robot teleoperation data collection', 'ALOHA vs UMI'],
   },
+  '/data-hardware/scoring-task-progress/': {
+    title: 'Robot Task Progress and Full Success',
+    headTerm: 'robot task progress',
+    description: 'Robot task progress and finish rates measure different outcomes. Use ten physical packing trials to recover a missing score, then compare a simulated test.',
+    queries: ['robot task progress', 'partial credit in robotics', 'robot task success rate'],
+  },
   '/data-hardware/evaluation-crisis/': {
     title: 'Robot Policy Evaluation and Benchmarks',
     headTerm: 'robot policy evaluation',
@@ -574,6 +630,18 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     description:
       'The robot learning stack as seven contracts: calibration, episode capture, dataset schema, training, sim and real evaluation, and ROS 2 serving.',
     queries: ['robot learning pipeline', 'MLOps for robotics'],
+  },
+  '/data-hardware/robojev-success-detection/': {
+    title: 'RoboJev-27B and Robot Success Detection',
+    headTerm: 'RoboJev-27B',
+    description: 'Recount how RoboJev-27B judged 268 robot attempts from video. Compare its errors with the base model on the same camera views and on unseen robot setups.',
+    queries: ['RoboJev-27B', 'robot success detection', 'RoboJev open weights', 'robot video evaluation'],
+  },
+  '/data-hardware/open-source-robotics/': {
+    title: 'Open-Source Robotics Projects',
+    headTerm: 'open-source robotics projects',
+    description: 'Find open-source robotics projects by the files they release. Compare ORCA hand designs, RoboJev weights, LeRobot training tools and robot datasets.',
+    queries: ['open-source robotics projects', 'ORCA open source robot hand', 'robo-jev and RoboJEV', 'open robot hardware and policy weights'],
   },
   '/data-hardware/research-arms-compared/': {
     title: 'Robotic Arms for Research: SO-101 to Franka FR3',

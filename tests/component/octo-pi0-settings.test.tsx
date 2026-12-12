@@ -32,11 +32,12 @@ describe('Octo v2 and pi0 v4 reported settings', () => {
     const octo = screen.getByRole('row', { name: /^Octo / });
     expect(octo).toHaveTextContent('64');
     expect(octo).toHaveTextContent('12');
-    expect(octo).toHaveTextContent('ALOHA finetuning');
+    expect(octo).toHaveTextContent('ALOHA pen uncapping');
     expect(octo).toHaveTextContent('not disclosed');
-    const pi0 = screen.getByRole('row', { name: /^π0 2024/ });
-    expect(pi0).toHaveTextContent('UR5e/Franka');
-    expect(pi0).toHaveTextContent('50 Hz');
+    const pi0 = screen.getByRole('row', { name: /^π0 · UR5e and Franka/ });
+    expect(within(pi0).getAllByRole('cell').slice(2).map(cell => cell.textContent)).toEqual(['50', '16', '20']);
+    const other = screen.getByRole('row', { name: /^π0 · other robots/ });
+    expect(within(other).getAllByRole('cell').slice(2).map(cell => cell.textContent)).toEqual(['50', '25', '50']);
     expect(within(screen.getByRole('table')).queryByText('n/a')).not.toBeInTheDocument();
   });
   it('carries settings qualifications into the shared model table', () => {

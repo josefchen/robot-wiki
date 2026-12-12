@@ -33,6 +33,7 @@ export function SourceLink({
   label?: string;
   className?: string;
 }) {
+  const visibleLabel = label ?? sourceHost(url);
   return (
     <a
       href={url}
@@ -42,8 +43,8 @@ export function SourceLink({
       data-brand-control-id="control:link-focus"
       className={cx('ink-link break-words', className)}
     >
-      {label ?? sourceHost(url)}
-      <span className="sr-only">: {title}</span>
+      {visibleLabel}
+      {visibleLabel !== title ? <span className="sr-only">: {title}</span> : null}
     </a>
   );
 }

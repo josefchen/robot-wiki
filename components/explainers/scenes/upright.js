@@ -164,7 +164,7 @@ export default {
     const arrows = [shapes.arrow(stage, 'ink', 0.016), shapes.arrow(stage, 'ink', 0.016)];
     arrows.forEach((a) => { a.visible = false; stage.world.add(a); });
     const ARROW = 0.32, fwd = new THREE.Vector3(1, 0, 0);
-    const outLabel = stage.label('Outside its patch: it must step', () => humGear.com3.clone().add(new THREE.Vector3(0, 0.62, 0)), { tone: 'fail' }).show(false);
+    const outLabel = stage.label('Balance point outside the patch', () => humGear.com3.clone().add(new THREE.Vector3(0, 0.62, 0)), { tone: 'fail' }).show(false);
     const standStill = () => { Object.assign(S, { dogShift: 0, lean: 0, stepK: 0, settle: 0, alarm: false }); outLabel.show(false); poseAll(); };
     const LEAN = (() => { // lean angle that carries the humanoid's balance point SHIFT metres forward
       const base = hum.com(new THREE.Vector3()).x; let lo = 0, hi = 0.6;
@@ -244,9 +244,9 @@ export default {
         { text: STEP_TEXT[2],
           enter: async () => { const my = ++epoch; reset(); stage.focus(dog.root, hum.root); gearsShow({ dot: true, patch: true }); gears.forEach((g) => { g.dot.scale.setScalar(1); g.patchOk.opacity = 0.3; });
             shot(...WIDE(), 0.9);
-            await ui.predict({ question: 'Push both. Which one must take a step to stay up?', answer: 'humanoid',
+            await ui.predict({ question: 'Whose balance point passes the front edge of its support patch?', answer: 'humanoid',
               options: [{ id: 'dog', label: 'The dog' }, { id: 'humanoid', label: 'The humanoid' }, { id: 'both', label: 'Both' }],
-              explain: 'The dog\'s balance point stays inside its big patch. The humanoid\'s leaves its small patch, so it steps forward to catch itself.' });
+              explain: 'The humanoid crosses its front edge. The dog stays inside its patch. The humanoid’s scripted step extends its patch forward under its weight.' });
             if (my !== epoch) return;
             await push(); if (my !== epoch) return;
             pushBtn.show(true); tapOn = true; ui.hint('Tap a robot to push it'); },

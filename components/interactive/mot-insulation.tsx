@@ -239,14 +239,20 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
     setStep(defaultStep);
   }
 
-  const note = pass === 'forward'
-    ? 'On the forward pass, the expert reads activations from the backbone.'
-    : barrier
-      ? 'Closed valves keep the action expert’s gradient inside the slim column.'
-      : 'With the block off, the gradient can cross into the wide column at each active layer.';
+  let note = 'With the block off, the gradient can cross into the wide column at each active layer.';
+  if (pass === 'forward') {
+    const active = states.filter(layer => layer.sidewaysAttention).length;
+    note = `The expert reads features from ${active} of ${LAYER_COUNT} illustrated backbone layers. The switch applies during the backward pass.`;
+  } else if (step === 0) {
+    note = 'The backward pass has started. The first layer has yet to receive a gradient.';
+  } else if (barrier) {
+    note = 'Closed valves keep the action expert’s gradient inside the slim column.';
+  }
   const layerCount = `Expert gradients reach ${rest.seep} of ${LAYER_COUNT} illustrated backbone layers.`;
   const readout = `${pass === 'forward' ? 'Forward pass' : barrier ? 'Block on' : 'Block off'} · ${layerCount}`;
-  const passDescription = `${pass === 'forward' ? 'Forward' : 'Backward'} pass at depth ${step} of ${LAYER_COUNT}. ${note} ${layerCount}`;
+  const passDescription = pass === 'forward'
+    ? `Forward pass at depth ${step} of ${LAYER_COUNT}. ${note}`
+    : `Backward pass at depth ${step} of ${LAYER_COUNT}. ${note} ${layerCount}`;
 
   /** A geometry module's part list: its static art, built once, with the slots filled from the rest pose. */
   const partsOf = (art: readonly Art[]): ReactNode[] => art.map((node, index) => (typeof node === 'string' ? slotNode(node, index) : node));
@@ -404,11 +410,11 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
                 aria-valuemax={LAYER_COUNT}
                 aria-valuenow={rest.seep}
                 aria-valuetext={readout}
-                className="basis-full font-sans text-[14px] font-medium leading-normal tabular-nums text-text"
+                className="basis-full font-sans text-base font-medium leading-normal tabular-nums text-text"
               >
                 <span data-testid="gradient-readout">{readout}</span>
               </span>
-              <span data-anatomy-hint="" className="basis-full font-sans text-[12px] leading-normal text-text-dim">
+              <span data-anatomy-hint="" className="basis-full font-sans text-sm leading-normal text-text-dim">
                 <span data-figure-annotation="">{note}</span>
               </span>
               <span ref={announcerRef} role="status" data-anatomy-announcer="" data-pagefind-ignore className="sr-only" />
@@ -427,7 +433,7 @@ export function MotInsulation({ defaultStep = LAYER_COUNT, className }: MotInsul
                 className="iso-svg"
                 viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
                 role="img"
-                aria-label={`Mixture-of-Transformers diagram. ${passDescription}`}
+                aria-label="Mixture-of-Transformers diagram showing the backbone and action expert"
                 aria-describedby={descriptionId}
                 focusable="false"
                 data-testid="mot-diagram"

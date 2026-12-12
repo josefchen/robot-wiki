@@ -1,10 +1,10 @@
 'use client';
 
+import { FigureReplayButton } from '@/components/motion/figure-replay-button';
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { ChartDescription } from '@/components/ui/chart-description';
 import {
-  INSTRUMENT_SECONDARY_CONTROL_CLASS,
   InstrumentFigure,
   PresetGroup,
   type Preset,
@@ -298,20 +298,21 @@ export function QosQueueAge({ className }: { className?: string }) {
       figureId="qos-queue-age"
       className={className}
       kicker="Quality of Service"
-      heading="Ten queued pictures make the robot's view ⅓ second old"
+      heading="A full queue can leave the robot watching older pictures"
       controls={
         <div className="flex flex-wrap items-end gap-x-6 gap-y-1">
           <PresetGroup label="Queue keeps" presets={QUEUES} value={queue} onChange={choose} testId="qos-queue" />
-          <button
+          <FigureReplayButton
             type="button"
             data-brand-control-id="control:secondary-action"
             data-pagefind-ignore
             data-testid="qos-run"
             onClick={toggleRun}
-            className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
+            playing={running}
+            stillText="The blue frame is the picture delivered from this full queue."
           >
             {running ? 'Stop the queue' : 'Run the queue'}
-          </button>
+          </FigureReplayButton>
         </div>
       }
       stage={
@@ -357,7 +358,7 @@ export function QosQueueAge({ className }: { className?: string }) {
           </IsoFigure>
         </AnatomyStage>
       }
-      caption="At 30 pictures a second, a ten-picture queue hands the policy a view a third of a second old."
+      caption="At 30 pictures per second, using the oldest picture in this full ten-frame queue means acting on a view a third of a second old."
       method={
         <>
           <div>

@@ -157,8 +157,8 @@ describe('ReplayReuse', () => {
 
   it('describes the drawing and links both sources', () => {
     renderFigure();
-    const drawing = screen.getByRole('img', { name: /A card reader/ });
-    expect(document.getElementById(drawing.getAttribute('aria-describedby') ?? '')).toHaveTextContent('only the newest batch, 1 of 6');
+    const drawing = screen.getByRole('img', { name: /card reader/i });
+    expect(document.getElementById(drawing.getAttribute('aria-describedby')?.split(' ')[0] ?? '')).toHaveTextContent('only the newest batch, 1 of 6');
     const links = [...screen.getByTestId('replay-source').querySelectorAll('a')].map((a) => a.getAttribute('href'));
     expect(links).toEqual(records.map((r) => r.url));
   });

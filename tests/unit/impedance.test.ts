@@ -9,7 +9,6 @@ import {
   steadyStateForce,
   type LabParams,
 } from '@/lib/impedance';
-import { TRANSIENT_CONTACT_LIMIT_N } from '@/lib/force-limits';
 
 const at = (over: Partial<LabParams>): LabParams => ({ ...DEFAULT_PARAMS, ...over });
 
@@ -40,19 +39,6 @@ describe('impedance contact lab physics', () => {
     expect(soft.peakForceN).not.toBe(hard.peakForceN);
   });
 
-  it('stiffness extremes bracket the transient contact-force limit', () => {
-    // Softer-than-default K stays far under the limit; maximum K with
-    // maximum depth blows past 255 N: the limit line is a reachable
-    // outcome, not decoration.
-    const soft = simulateContact(at({ stiffnessKNPerM: 400 }));
-    const hard = simulateContact(at({
-      stiffnessKNPerM: SLIDER_SPECS.stiffness.max,
-      depthM: SLIDER_SPECS.depth.max,
-    }));
-    expect(soft.peakForceN).toBeLessThan(TRANSIENT_CONTACT_LIMIT_N);
-    expect(hard.peakForceN).toBeGreaterThan(TRANSIENT_CONTACT_LIMIT_N);
-  });
-
   it('damping damps: higher D lowers the peak force', () => {
     const light = simulateContact(at({ dampingNPerM: 10 }));
     const heavy = simulateContact(at({ dampingNPerM: 400 }));
@@ -79,37 +65,31 @@ describe('impedance contact lab physics', () => {
     expect(run.steps.some((s) => s.forceN > 0)).toBe(true);
   });
 
-  it('outcome classification covers all four states', () => {
-    expect(classifyOutcome(at({ hardware: 'position' }), simulateContact(at({ hardware: 'position' } as LabParams)))).toBe('unbounded');
-    const gentle = simulateContact(at({ depthM: 0.0005, stiffnessKNPerM: 200 }));
-    expect(classifyOutcome(at({ depthM: 0.0005, stiffnessKNPerM: 200 }), gentle)).toBe('success');
-    // Crush: steady force above the crush limit without the peak crossing
-    // the transient line. A deep, stiff, well-damped torque-mode command
-    // does exactly that (steady near 90 N, peak near 220 N in the
-    // calibrated plant).
-    const crushParams = at({ hardware: 'torque', depthM: 0.006, stiffnessKNPerM: 15000, dampingNPerM: 400 });
-    const crushRun = simulateContact(crushParams);
-    expect(crushRun.steadyForceN).toBeGreaterThan(CRUSH_LIMIT_N);
-    expect(crushRun.peakForceN).toBeLessThan(TRANSIENT_CONTACT_LIMIT_N);
-    expect(classifyOutcome(crushParams, crushRun)).toBe('crushed');
-    // A first bump past the crush limit breaks the object even when the
-    // settled force would be well under it.
-    const bumpParams = at({ stiffnessKNPerM: 1500 });
-    const bumpRun = simulateContact(bumpParams);
-    expect(bumpRun.steadyForceN).toBeLessThan(CRUSH_LIMIT_N);
-    expect(bumpRun.peakForceN).toBeGreaterThan(CRUSH_LIMIT_N);
-    expect(classifyOutcome(bumpParams, bumpRun)).toBe('crushed');
-    // The default first bump stays just under it.
-    const defaultRun = simulateContact(DEFAULT_PARAMS);
-    expect(defaultRun.peakForceN).toBeGreaterThan(0.8 * CRUSH_LIMIT_N);
-    expect(classifyOutcome(DEFAULT_PARAMS, defaultRun)).toBe('success');
-    const harsh = simulateContact(at({
-      stiffnessKNPerM: SLIDER_SPECS.stiffness.max,
-      depthM: SLIDER_SPECS.depth.max,
-    }));
-    expect(classifyOutcome(at({
-      stiffnessKNPerM: SLIDER_SPECS.stiffness.max,
-      depthM: SLIDER_SPECS.depth.max,
-    }), harsh)).toBe('over-limit');
+  it('ramps prescribed depth to a finite wall force independent of both disabled gains', () => {
+    for (const [depthM, force, outcome] of [
+      [SLIDER_SPECS.depth.min, 20, 'success'], [0.0000625, 25, 'crushed'],
+      [0.0001, 40, 'crushed'], [0.002, 800, 'crushed'], [SLIDER_SPECS.depth.max, 2400, 'crushed'],
+    ] as const) {
+      const params = at({ hardware: 'position', depthM });
+      const run = simulateContact(params);
+      expect(run.steps[0]?.forceN).toBe(0);
+      expect(run.steps[100]?.forceN).toBeCloseTo(force / 2);
+      expect(run.steps[200]?.forceN).toBeCloseTo(force);
+      expect(run.peakForceN).toBeCloseTo(force);
+      expect(run.steadyForceN).toBeCloseTo(force);
+      expect(classifyOutcome(run)).toBe(outcome);
+      expect(simulateContact({ ...params, stiffnessKNPerM: 20000, dampingNPerM: 0 })).toEqual(run);
+    }
+  });
+
+  it('counts the peak even when the arm rebounds below the crush force', () => {
+    const run = simulateContact(at({ stiffnessKNPerM: 1500, dampingNPerM: 0 }));
+    expect(run.peakForceN).toBeGreaterThan(CRUSH_LIMIT_N);
+    expect(run.steadyForceN).toBeLessThan(CRUSH_LIMIT_N);
+    expect(run.steps.at(-1)?.state.t).toBeCloseTo(0.6);
+    expect(run.steps.at(-1)?.forceN).not.toBeCloseTo(run.steadyForceN);
+    expect(run.steps.at(-1)?.peakForceN).toBe(run.peakForceN);
+    expect(classifyOutcome(run)).toBe('crushed');
+    expect(classifyOutcome(simulateContact(DEFAULT_PARAMS))).toBe('success');
   });
 });

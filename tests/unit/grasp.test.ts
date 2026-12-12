@@ -11,6 +11,7 @@ import {
   primitiveWrenches,
   pushAngle,
   resistedPushes,
+  suggestContactPosition,
 } from '@/lib/grasp';
 
 /**
@@ -254,6 +255,7 @@ describe('inWrenchCone and resistedPushes', () => {
   const y = { x: 0, y: 1, z: 0 };
 
   it('accepts non-negative mixes of the generators and nothing else', () => {
+    expect(inWrenchCone([x], { x: 0, y: 0, z: 0 })).toBe(true);
     expect(inWrenchCone([x, y], { x: 2, y: 3, z: 0 })).toBe(true);
     expect(inWrenchCone([x, y], { x: 2, y: 0, z: 0 })).toBe(true);
     expect(inWrenchCone([x, y], { x: -1, y: 1, z: 0 })).toBe(false);
@@ -265,6 +267,23 @@ describe('inWrenchCone and resistedPushes', () => {
     const { primitives, forceClosure } = analyzeGrasp(DEFAULT_CONTACTS, DEFAULT_MU);
     expect(forceClosure).toBe(true);
     expect(resistedPushes(primitives)).toEqual(Array(PUSH_COUNT).fill(true));
+  });
+
+  it('balances every centered pull with four frictionless midpoints while both pure twists escape', () => {
+    const left = suggestContactPosition(DEFAULT_CONTACTS);
+    expect(left).toBe(0.375);
+    const positions = [...DEFAULT_CONTACTS, left];
+    const smooth = analyzeGrasp(positions, 0);
+    expect(smooth.primitives.every((w) => w.z === 0)).toBe(true);
+    expect(resistedPushes(smooth.primitives)).toEqual(Array(PUSH_COUNT).fill(true));
+    expect(smooth.forceClosure).toBe(false);
+    expect(smooth.epsilon).toBe(0);
+    const rough = analyzeGrasp(positions, 0.05);
+    for (const z of [-1, 1]) {
+      expect(inWrenchCone(smooth.primitives, { x: 0, y: 0, z })).toBe(false);
+      expect(inWrenchCone(rough.primitives, { x: 0, y: 0, z })).toBe(true);
+    }
+    expect(rough.epsilon).toBeCloseTo(0.05, 9);
   });
 
   it('resists only the pushes into the fingers once the grip is open', () => {

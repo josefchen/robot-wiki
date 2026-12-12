@@ -21,16 +21,17 @@
  * author-list shape difference, because a preprint byline and the
  * published version's byline can legitimately differ.
  */
+import { decodeHtmlEntities } from './citation-audit.ts';
 import type { CrossrefWorkRecord } from './crossref-authors.ts';
 
 /**
- * Extract the bare arXiv id from a registry URL, ignoring any version
- * suffix. Returns null for URLs that are not arxiv.org abs/pdf pages.
+ * Extract the arXiv id from an abstract or PDF URL. A caller checking an
+ * exact revision can retain its version suffix.
  */
-export function extractArxivId(url: string | undefined): string | null {
+export function extractArxivId(url: string | undefined, includeVersion = false): string | null {
   if (url === undefined) return null;
-  const match = /arxiv\.org\/(?:abs|pdf)\/(\d{4}\.\d{4,5})(?:v\d+)?/i.exec(url);
-  return match ? match[1]! : null;
+  const match = /arxiv\.org\/(?:abs|pdf)\/(\d{4}\.\d{4,5})(v\d+)?/i.exec(url);
+  return match ? match[1]! + (includeVersion ? match[2] ?? '' : '') : null;
 }
 
 /** Split one Atom `<name>` into given/family at the last token. */
@@ -54,10 +55,8 @@ export function isPublishedVenue(citation: { venue?: string }): boolean {
 }
 
 /**
- * Parse an arXiv Atom feed into a map of bare-id -> work record, the shape
- * lib/crossref-authors.ts's comparison consumes. Ids are version-stripped
- * (both feed keys and entry ids), so a registry `…v3` URL and the API's
- * `…v3` entry id agree with the bare registry id. A requested id with no
+ * Parse an arXiv Atom feed into work records keyed by id. Use the version
+ * in the key for a batch of exact revisions. A requested id with no
  * entry in the feed simply maps to nothing; the sweep reports it as
  * unverified rather than letting it pass vacuously.
  *
@@ -66,18 +65,18 @@ export function isPublishedVenue(citation: { venue?: string }): boolean {
  * tag we read is a distinct literal (`<entry>`, `<id>`, `<title>`,
  * `<published>`, `<author>`, `<name>`).
  */
-export function parseArxivAtom(xml: string): Map<string, CrossrefWorkRecord> {
+export function parseArxivAtom(xml: string, includeVersion = false): Map<string, CrossrefWorkRecord> {
   const records = new Map<string, CrossrefWorkRecord>();
   for (const entryRaw of xml.split(/<entry>/).slice(1)) {
     const entry = entryRaw.split(/<\/entry>/)[0] ?? entryRaw;
 
-    const idMatch = /<id>\s*https?:\/\/arxiv\.org\/abs\/(\d{4}\.\d{4,5})(?:v\d+)?\s*<\/id>/.exec(entry);
+    const idMatch = /<id>\s*https?:\/\/arxiv\.org\/abs\/(\d{4}\.\d{4,5})(v\d+)?\s*<\/id>/.exec(entry);
     if (idMatch === null) continue;
-    const id = idMatch[1]!;
+    const id = idMatch[1]! + (includeVersion ? idMatch[2] ?? '' : '');
 
     const titleMatch = /<title>([\s\S]*?)<\/title>/.exec(entry);
     const title = titleMatch
-      ? titleMatch[1]!.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
+      ? decodeHtmlEntities(titleMatch[1]!.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim()
       : undefined;
 
     const publishedMatch = /<published>(\d{4})-\d{2}-\d{2}T/.exec(entry);
@@ -87,8 +86,9 @@ export function parseArxivAtom(xml: string): Map<string, CrossrefWorkRecord> {
     for (const authorRaw of entry.split(/<author>/).slice(1)) {
       const nameMatch = /<name>([\s\S]*?)<\/name>/.exec(authorRaw.split(/<\/author>/)[0] ?? authorRaw);
       if (nameMatch === null) continue;
-      const name = nameMatch[1]!.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-      if (name.length > 0) authors.push(splitArxivName(name));
+      const name = decodeHtmlEntities(nameMatch[1]!.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+      // Some consortium bylines put the colon between the team and its members in a separate name.
+      if (name.length > 0 && name !== ':') authors.push(splitArxivName(name));
     }
 
     records.set(id, {

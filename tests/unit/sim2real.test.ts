@@ -11,12 +11,9 @@ import {
   POINT_PEAK,
   TERRAIN,
   TERRAIN_CELLS,
-  actionDivergence,
   drCurvePoints,
   drPeak,
   drSuccess,
-  formatDivergence,
-  formatMeters,
   formatMu,
   formatPct,
   occludedCells,
@@ -24,7 +21,7 @@ import {
   pointSuccess,
   proprioReadings,
   reconstruction,
-  reconstructionMae,
+  terrainReadingSummary,
   terrainColor,
 } from '@/lib/sim2real';
 
@@ -85,6 +82,10 @@ describe('sim2real friction model', () => {
     expect(formatMu(DEFAULT_REAL_MU)).toBe('0.80');
     expect(formatPct(0.97)).toBe('97%');
     expect(formatPct(0.7375)).toBe('74%');
+    expect(formatPct(drSuccess(0.5, 0.2))).toBe('just under 50%');
+    expect(formatPct(0.5)).toBe('50%');
+    expect(formatPct(0)).toBe('0%');
+    expect(formatPct(pointSuccess(1.5))).toBe('under 1%');
   });
 });
 
@@ -100,22 +101,23 @@ describe('sim2real teacher-student model', () => {
     for (let i = 0; i < TERRAIN_CELLS; i++) {
       expect(recon[i]).toBeCloseTo(TERRAIN[i], 10);
     }
-    expect(reconstructionMae(0)).toBe(0);
-    expect(actionDivergence(0)).toBe(0);
+    expect(terrainReadingSummary(0)).toEqual({ observed: 24, missing: 0, meanError: 0 });
   });
 
-  it('reconstruction error and action divergence rise strictly with degradation', () => {
-    const steps = [0, 0.25, 0.5, 0.75, 1];
-    let prevMae = -1;
-    let prevDiv = -1;
-    for (const d of steps) {
-      const mae = reconstructionMae(d);
-      const div = actionDivergence(d);
-      expect(mae).toBeGreaterThan(prevMae);
-      expect(div).toBeGreaterThan(prevDiv);
-      prevMae = mae;
-      prevDiv = div;
+  it('computes the gap only where a pin returned a height, including an empty sample', () => {
+    for (let step = 0; step <= 100; step++) {
+      const level = step / 100;
+      const missing = occludedCells(level);
+      const estimates = reconstruction(level);
+      expect(estimates.map(height => height === null)).toEqual(missing);
+      const errors = estimates.flatMap((height, i) => height === null ? [] : [Math.abs(height - TERRAIN[i]!)]);
+      const summary = terrainReadingSummary(level);
+      expect(summary.observed).toBe(errors.length);
+      expect(summary.missing).toBe(TERRAIN_CELLS - errors.length);
+      if (errors.length) expect(summary.meanError).toBeCloseTo(errors.reduce((sum, value) => sum + value, 0) / errors.length, 10);
+      else expect(summary.meanError).toBeNull();
     }
+    expect(terrainReadingSummary(1)).toEqual({ observed: 0, missing: 24, meanError: null });
   });
 
   it('occluded cells appear monotonically as degradation rises', () => {
@@ -149,10 +151,6 @@ describe('sim2real teacher-student model', () => {
     expect(luminance(low)).toBeGreaterThan(luminance(high));
   });
 
-  it('formats meters and divergence for the readouts', () => {
-    expect(formatMeters(0.0732)).toBe('0.07 m');
-    expect(formatDivergence(0.314)).toBe('0.31');
-  });
 
   it('default degradation is low but nonzero', () => {
     expect(DEFAULT_DEGRADATION).toBeGreaterThan(0);

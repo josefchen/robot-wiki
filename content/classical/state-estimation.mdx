@@ -1,11 +1,11 @@
 ---
 title: "State Estimation"
-description: "How a robot turns noisy, intermittent sensor readings into an estimate of where it is, with honest uncertainty: Bayes and Kalman filters, the EKF and factor graphs."
+description: "How robots estimate position from noisy sensors, how to check a Kalman filter against motion capture, and when to use a smoother."
 domain: classical
 slug: state-estimation
 order: 4
 status: published
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-06"
 citations:
   - kalman-1960-filter
   - mcgee-schmidt-1985
@@ -54,6 +54,8 @@ citations:
   - lag-io-2026
   - contact-flow-filter-2026
   - human-humanoid-inertial-2026
+  - util-uwb-flights-2024
+  - wrap-localization-2026
 seeAlso:
   - "rl-sim2real/legged-locomotion"
   - "adjacent/autonomous-vehicles"
@@ -88,6 +90,8 @@ $$
 
 The integral is rarely computable, so each practical filter approximates it <Cite id="thrun-2005" />. The bootstrap particle filter carries the belief as a cloud of samples and works with any motion or sensor model <Cite id="gordon-salmond-smith-1993" />.
 
+Start the rover in the figure below. At step 2, answer the landmark question and press **Look** twice more without moving. Each sighting adds fresh, independent noise. On the third sighting, the cloud covers 67% of its previous area, yet the guess moves from 5.0 cm to 5.5 cm away from the simulated rover. The filter can report its uncertainty. To measure the actual miss, [compare the estimate with an independent position reference](#does-a-95-region-contain-the-aircraft).
+
 <ExplainerFigure id="whereami" />
 
 ## The Kalman filter is exact for linear models
@@ -106,7 +110,9 @@ $$
 K_t = \bar{\Sigma}_t C_t^{\top} \left( C_t \bar{\Sigma}_t C_t^{\top} + R_t \right)^{-1}, \qquad \mu_t = \bar{\mu}_t + K_t \left( z_t - C_t \bar{\mu}_t \right)
 $$
 
-The gain is the prediction's uncertainty over the total: a trusted model gets a small gain, a precise sensor a gain near one. Under linear-Gaussian assumptions this is the minimum-variance estimator, and with white non-Gaussian noise the best linear one <Cite id="kalman-1960-filter" />. Also: Kalman and Bucy's continuous-time version <Cite id="kalman-bucy-1961" />, the square-root version that flew in Apollo <Cite id="mcgee-schmidt-1985" />.
+For a direct reading of one position coordinate, the gain is the predicted variance divided by the sum of predicted and sensor variances. The more precise the sensor, the farther the estimate moves toward its reading. Under linear-Gaussian assumptions this is the minimum-variance estimator, and with white non-Gaussian noise the best linear one <Cite id="kalman-1960-filter" />. Also: Kalman and Bucy's continuous-time version <Cite id="kalman-bucy-1961" />, the square-root version that flew in Apollo <Cite id="mcgee-schmidt-1985" />.
+
+The shrinking cloud assumes the sighting supplies new information. If you send the very same camera frame twice, the second copy adds no observation. Treating its error as independent would shrink the reported uncertainty again <Cite id="thrun-2005" />.
 
 <Clip id="kalman-episode" className="my-6" />
 
@@ -125,6 +131,26 @@ Where the model curves sharply across the uncertainty, $\Sigma$ stops describing
 | Contact-aided invariant EKF | For legged robots, linearized error and observation models that do not depend on the estimate <Cite id="hartley-inekf-2019" /> |
 | EqVIO | The same symmetry idea for visual-inertial odometry <Cite id="eqvio-2022" /> |
 | Iterated EKF | Relinearizes several times per update; runs FAST-LIO2 at up to 100 Hz outdoors <Cite id="fast-lio2-2021" /> |
+
+### Does a 95% region contain the aircraft?
+
+A filter can draw a small region and still miss the aircraft. Zhao and colleagues recorded indoor quadrotor flights with radio and inertial sensors. Ten motion-capture cameras supplied an independent position reference <Cite id="util-uwb-flights-2024" />. We replayed the baseline filter from Jang and colleagues on the 18 recordings they held out of training <Cite id="wrap-localization-2026" />.
+
+Once per second, we compared the estimate with the aircraft position measured by the cameras. We could match 2,250 of 2,256 scheduled checks. The filter sizes its region to contain 95% of positions under its Gaussian error model. Position RMSE is the root-mean-square distance between the estimate and the camera reference. Predict which column will change if you double every radius after the flight.
+
+<ScrollRegion aria-labelledby="does-a-95-region-contain-the-aircraft" className="my-9 max-w-full">
+  <table className="booktabs text-left" aria-label="Position checks across 18 flights">
+    <thead>
+      <tr><th scope="col">Region</th><th scope="col">Reference inside</th><th scope="col">RMSE</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Original 95%</th><td>1,331 of 2,250 (59.2%)</td><td className="whitespace-nowrap">0.37 m</td></tr>
+      <tr><th scope="row">Radii doubled</th><td>1,985 of 2,250 (88.2%)</td><td className="whitespace-nowrap">0.37 m</td></tr>
+    </tbody>
+  </table>
+</ScrollRegion>
+
+Widening the region kept every estimated position in place, so the distance error stayed the same. The original region contained all 372 checks in one radio-anchor layout and 311 of 1,130 in another. Neighbouring seconds come from the same flight. <a href="/data/util-flight-coverage.tsv" download>Download the 18 flight results (TSV)</a>
 
 ## Smoothers keep the whole trajectory
 
@@ -157,16 +183,20 @@ Also: Smith, Self and Cheeseman's stochastic map <Cite id="smith-1990" />, Rao-B
 
 Learning mostly enters as a measurement with its own uncertainty, which the filter or graph weighs like any other sensor.
 
+<ColumnComparison label="Compare learned estimators by" initial="What is learned">
+
 | System | What is learned | Reported result |
 | --- | --- | --- |
-| TLIO (2020) | Displacement and its uncertainty from IMU data | Fused in an EKF <Cite id="tlio-2020" /> |
-| MAC-VO (2024) | Per-keypoint uncertainty | Weights pose optimization <Cite id="mac-vo-2024" /> |
-| AirIO (2025) | IMU correction for aerial robots | Paired with an uncertainty-aware EKF <Cite id="airio-2025" /> |
-| Human and humanoid inertial encoder (2026) | Body velocity from inertial readings, learned from human recordings and motion retargeted to robots | Mean velocity error of 0.099 m/s on a physical Unitree G1 with no real-robot training trajectories <Cite id="human-humanoid-inertial-2026" /> |
-| Backprop KF (2016) | The whole filter | Trained end to end from raw observations <Cite id="backprop-kf-2016" /> |
-| Mesh MCL (2026) | Particle-filter observation model matching LiDAR scans to a building mesh, trained on simulated scans | Beat diffusion-based and ScanContext++ baselines on real construction sites, 18 ms per call <Cite id="mesh-mcl-construction-2026" /> |
-| ContactFlowFilter (2026) | Flow-matching proposal for contact estimation | 0.36 cm real-world error for one contact, 0.69 ms per step <Cite id="contact-flow-filter-2026" /> |
-| GAIT (2026) | Legged-robot state without an explicit contact estimator | Beat contact-aided model-based methods on a Unitree Go1 <Cite id="gait-2026" /> |
+| TLIO (2020) <Cite id="tlio-2020" /> | Displacement and its uncertainty from IMU data | Fused in an EKF |
+| MAC-VO (2024) <Cite id="mac-vo-2024" /> | Per-keypoint uncertainty | Weights pose optimization |
+| AirIO (2025) <Cite id="airio-2025" /> | IMU correction for aerial robots | Paired with an uncertainty-aware EKF |
+| Human and humanoid inertial encoder (2026) <Cite id="human-humanoid-inertial-2026" /> | Body velocity from inertial readings, learned from human recordings and motion retargeted to robots | Mean velocity error of 0.099 m/s on a physical Unitree G1 with no real-robot training trajectories |
+| Backprop KF (2016) <Cite id="backprop-kf-2016" /> | The whole filter | Trained end to end from raw observations |
+| Mesh MCL (2026) <Cite id="mesh-mcl-construction-2026" /> | Particle-filter observation model matching LiDAR scans to a building mesh, trained on simulated scans | Beat diffusion-based and ScanContext++ baselines on real construction sites, 18 ms per call |
+| ContactFlowFilter (2026) <Cite id="contact-flow-filter-2026" /> | Flow-matching proposal for contact estimation | 0.36 cm real-world error for one contact, 0.69 ms per step |
+| GAIT (2026) <Cite id="gait-2026" /> | Legged-robot state without an explicit contact estimator | Beat contact-aided model-based methods on a Unitree Go1 |
+
+</ColumnComparison>
 
 Learned estimators can train without ground truth. Qiu, Abbeel, Shi and colleagues trained inertial odometry with no velocity or position labels, refining targets with a pose graph. On six datasets its velocity error came within 0.07 m/s of a supervised twin <Cite id="ssio-2026" />.
 

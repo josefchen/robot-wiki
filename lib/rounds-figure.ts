@@ -32,6 +32,7 @@ import {
   SECTOR_SEGMENT,
   amountUsd,
   closedRoundsInWindow,
+  formatTotalUsd,
   countsByStatus,
   plotDate,
   reportedSourceCount,
@@ -250,21 +251,17 @@ const STATUS_WORDS: Record<RoundStatus, string> = {
   announced: 'announced',
 };
 
-export function hollowStatusText(facts: RoundsFigureFacts): string {
-  return listText(facts.hollow.map((h) => STATUS_WORDS[h.status])).replace(/ and /, ' or ');
-}
-
 /** The headline: the segment that drew the most, at most ten words. */
 export function roundsFigureHeadline(): string {
   const lead = leadingSegment();
-  return `${lead.label} drew the most money: ${formatUsd(lead.usd)} of ${formatUsd(totalRaisedUsd())}`;
+  return `${lead.label} drew the most money: ${formatUsd(lead.usd)} of ${formatTotalUsd(totalRaisedUsd())}`;
 }
 
 /** The caption sentence, at most 25 words. */
 export function roundsFigureCaption(facts: RoundsFigureFacts = roundsFigureFacts()): string {
   return (
-    `${facts.inWindow} rounds from ${formatLongDate(facts.start)} to ${formatLongDate(facts.asOf)}: ` +
-    `${facts.closed} closed, drawn solid; ${facts.hollowCount} ${hollowStatusText(facts)}, drawn hollow.`
+    `Of ${facts.inWindow} rounds, ${facts.drawn} have a numeric amount of ${formatUsd(FLOOR_USD)} or more. ` +
+    'Solid marks show closed rounds. Hollow marks show other statuses.'
   );
 }
 
@@ -272,11 +269,10 @@ export function roundsFigureCaption(facts: RoundsFigureFacts = roundsFigureFacts
 export function roundsFigureDescription(facts: RoundsFigureFacts = roundsFigureFacts()): string {
   const lead = leadingSegment();
   return (
-    `${facts.inWindow} funding rounds from ${formatLongDate(facts.start)} to ${formatLongDate(facts.asOf)}, ` +
-    `placed by date and by amount in US dollars on a log scale. ${facts.closed} closed rounds raised ` +
-    `${formatUsd(facts.totalUsd)}; ${lead.label} drew ${formatUsd(lead.usd)} of it in ${lead.rounds} rounds, ` +
-    `the most of the six segments, and the largest closed round was ${facts.largestClosed.company} at ` +
-    `${formatUsd(facts.largestClosed.usd)}.`
+    `Of ${facts.inWindow} funding rounds from ${formatLongDate(facts.start)} to ${formatLongDate(facts.asOf)}, ` +
+    `${facts.drawn} appear by date and amount in US dollars on a log scale. Across ${facts.closed} closed rounds, ` +
+    `disclosed amounts total ${formatTotalUsd(facts.totalUsd)}. ${lead.label} led with ${formatUsd(lead.usd)} ` +
+    `across ${lead.rounds} closed rounds. The largest was ${facts.largestClosed.company} at ${formatUsd(facts.largestClosed.usd)}.`
   );
 }
 
@@ -358,11 +354,12 @@ export function methodParagraphs(
       ? `; ${count(facts.clamped, 'row', 'rows')} whose 15th falls after ${formatLongDate(facts.asOf)} ${facts.clamped === 1 ? 'sits' : 'sit'} on that date`
       : '';
   return [
-    `One dot per round dated ${formatLongDate(facts.start)} to ${formatLongDate(facts.asOf)}, ` +
-      `${facts.inWindow} in all: the date across, the amount in US dollars up on a log scale. ` +
-      `Solid dots are the ${facts.closed} closed rounds, ${facts.reported} of them known from a press or newsletter report ` +
-      `and not a primary source. Hollow dots are the ${facts.hollowCount} not closed: ${listText(hollow)}.`,
-    `Not drawn: ${count(facts.undisclosed, 'round', 'rounds')} with no disclosed amount and ` +
+    `The table covers ${facts.inWindow} rounds from ${formatLongDate(facts.start)} to ${formatLongDate(facts.asOf)}. ` +
+      `The chart places ${facts.drawn} of them by date across and US dollar amount up a log scale. ` +
+      `Solid marks represent closed rounds. The table counts ${facts.closed} closes, ` +
+      `${facts.reported} of them documented by a press or newsletter report. ` +
+      `Hollow marks represent other statuses. The table records ${listText(hollow)}.`,
+    `The chart omits ${count(facts.undisclosed, 'round', 'rounds')} without a numeric amount and ` +
       `${count(floorNames.length, 'round', 'rounds')} under the ${formatUsd(FLOOR_USD)} floor` +
       `${floorNames.length > 0 ? ` (${listText(floorNames)})` : ''}. They stay in the tables, and the closed ones in the totals.`,
     `${count(facts.monthOnly, 'round', 'rounds')} dated only to a month ${facts.monthOnly === 1 ? 'sits' : 'sit'} on its 15th${clamped}.`,
@@ -491,8 +488,8 @@ export const DOT_R = 3.5;
 export const RING_STROKE = 1.25;
 /** Below this chart width the figure is the phone layout. */
 export const PHONE_MAX_WIDTH = 600;
-/** The width drawn before the chart is measured, and the narrowest it is drawn. */
-export const CHART_WIDTH = { fallback: 880, minimum: 300 } as const;
+/** Start with the phone layout so company names have room before the browser measures the plot. */
+export const CHART_WIDTH = { fallback: 300, minimum: 300 } as const;
 export const LABEL_CAP = { phone: 5, desktop: 10 } as const;
 
 /** A dot's painted extent, ring included. */
@@ -662,9 +659,14 @@ export function roundsFigureLayout(
     };
   });
 
-  // Months: a line at each month start inside the window, the name centred in its span.
+  // Centre full month names in their spans. The last tick always gives the closing date.
   const months: AxisText[] = [];
   const monthLines: number[] = [];
+  const baseline = axisY + 18;
+  const [, endMonth, endDay] = asOf.split('-').map(Number);
+  const closingText = `${endDay} ${SHORT_MONTHS[endMonth - 1]}`;
+  const closingX = x(asOf);
+  const closingBox = textBox(closingText, closingX, baseline, TICK_PX, 'end');
   let [yy, mm] = start.split('-').map(Number);
   for (;;) {
     const first = `${yy}-${String(mm).padStart(2, '0')}-01`;
@@ -674,12 +676,15 @@ export function roundsFigureLayout(
     const from = first < start ? start : first;
     const to = next > asOf ? asOf : next;
     if (first > start) monthLines.push(x(first));
-    const text = SHORT_MONTHS[mm - 1];
-    const cxm = (x(from) + x(to)) / 2;
-    const baseline = axisY + 18;
-    const box = textBox(text, cxm, baseline, TICK_PX, 'middle');
-    if (x(to) - x(from) >= box.x1 - box.x0 + 4) months.push({ text, x: cxm, y: baseline, anchor: 'middle', box });
-    if (next > asOf) break;
+    if (next > asOf) {
+      months.push({ text: closingText, x: closingX, y: baseline, anchor: 'end', box: closingBox });
+      break;
+    }
+    const month = SHORT_MONTHS[mm - 1];
+    const labelRight = Math.min(x(to), closingBox.x0 - 4);
+    const centre = (x(from) + labelRight) / 2;
+    const box = textBox(month, centre, baseline, TICK_PX, 'middle');
+    if (labelRight - x(from) >= box.x1 - box.x0 + 4) months.push({ text: month, x: centre, y: baseline, anchor: 'middle', box });
     [yy, mm] = [nextY, nextM];
   }
 

@@ -83,9 +83,20 @@ describe('the cobot cell model', () => {
     }
   });
 
+  it('holds the person and tool still when nobody walks out of the monitored cell', () => {
+    const { out } = samples('monitored-stop', 1, 0);
+    for (const { pose } of out) {
+      expect(pose.personX).toBe(STATION_M);
+      expect(pose.toolSpeed).toBe(0);
+      expect(pose.stopped).toBe(true);
+    }
+    const slowWalk = cellRun('monitored-stop', 1, 0.05).at(1);
+    expect(slowWalk.personX - STATION_M).toBeCloseTo(0.05, 9);
+  });
+
   it('holds a monitored stop while the person is inside the cell', () => {
     for (const robot of [0.5, 1, 2]) {
-      for (const human of [0, 1, 1.6, 2]) {
+      for (const human of [0.05, 0.25, 1, 1.6, 2]) {
         const { out } = samples('monitored-stop', robot, human);
         let crossedIn = false;
         let movedOutside = false;

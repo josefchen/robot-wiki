@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- static export serves plain images */
+import type { CSSProperties } from 'react';
 import {
   FIGURE_TEXT_CLASS,
   FigureFrame,
@@ -8,7 +9,7 @@ import { LogoMark } from '@/components/ui/logo-mark';
 import { ORIGINAL_SCHEMATICS } from '@/components/ui/original-schematics';
 import { MARK_PLACEMENT, markGeometry, markInk } from '@/lib/market-map-marks';
 import { cx } from '@/lib/utils';
-import type { FigureKind } from '@/data/schemas/image';
+import type { FigureKind, SiteImage } from '@/data/schemas/image';
 
 /**
  * Structured credit carried by a licensed content image. Rendered as a visible line inside the figure subtree with
@@ -53,6 +54,11 @@ type FigureProps = {
    * subject's head sits in the top half, which a centred crop would cut.
    */
   cropFocus?: 'center' | 'top';
+  /** Text for the right half of a comparison when small screens show the pairs in two rows. */
+  secondPairAlt?: string;
+  fullSizeLabel?: string;
+  paperPanels?: SiteImage['paperPanels'];
+  overviewOnWideScreens?: boolean;
   className?: string;
 };
 
@@ -176,6 +182,10 @@ export function Figure({
   width,
   height,
   cropFocus = 'center',
+  secondPairAlt,
+  fullSizeLabel,
+  paperPanels,
+  overviewOnWideScreens,
   className,
 }: FigureProps) {
   if (figureKind === 'original-schematic') {
@@ -186,10 +196,11 @@ export function Figure({
   const mark = figureKind === 'official-mark';
   const photo = figureKind === 'photograph';
   const paper = figureKind === 'paper-figure';
+  const pairAspect = paper && secondPairAlt && width && height ? `${width / 2} / ${height}` : undefined;
   // A multi-panel paper figure at least twice as wide as it is tall takes the
   // full measure, so its panels and labels stay legible; any other paper
   // figure takes the photograph width.
-  const wide = paper && !!width && !!height && width >= 2 * height;
+  const wide = paper && !!width && !!height && (Boolean(paperPanels) || width >= 2 * height);
   const image = (
     <img
       src={src}
@@ -204,6 +215,7 @@ export function Figure({
         photo && 'h-full w-full rounded-md border border-border object-cover',
         photo && cropFocus === 'top' && 'object-top',
         paper && 'h-auto w-full border border-border bg-white',
+        pairAspect && 'max-sm:aspect-(--paper-pair-aspect) max-sm:object-cover max-sm:object-left',
       )}
     />
   );
@@ -222,9 +234,54 @@ export function Figure({
         className,
       )}
     >
-      {paper ? (
-        <span data-paper-figure-frame="" className="block w-full">
+      {paper && paperPanels && width && height ? (
+        <div data-paper-figure-frame="">
+          {overviewOnWideScreens && <div className="hidden sm:block">{image}</div>}
+          <div className={cx('grid gap-4', overviewOnWideScreens ? 'grid-cols-2 sm:hidden' : 'sm:grid-cols-2')}>
+            {paperPanels.map((panel) => (
+              <div key={panel.label}>
+                <div className="relative overflow-hidden" style={{ aspectRatio: `${panel.width} / ${panel.height}` }}>
+                  <img
+                    src={src}
+                    alt={panel.alt}
+                    width={width}
+                    height={height}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute h-auto max-w-none"
+                    style={{
+                      width: `${100 * width / panel.width}%`,
+                      left: `${-100 * panel.x / panel.width}%`,
+                      top: `${-100 * panel.y / panel.height}%`,
+                    }}
+                  />
+                </div>
+                <span className="mt-1 block font-sans text-sm text-text">{panel.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : paper ? (
+        <span
+          data-paper-figure-frame=""
+          className="block w-full"
+          style={pairAspect ? { '--paper-pair-aspect': pairAspect } as CSSProperties : undefined}
+        >
           {image}
+          {pairAspect && (
+            <img
+              aria-hidden="true"
+              data-paper-second-pair=""
+              src={src}
+              alt={secondPairAlt}
+              width={width && width / 2}
+              height={height}
+              loading="lazy"
+              decoding="async"
+              className="mt-2 block w-full object-cover object-right sm:hidden"
+              style={{ aspectRatio: pairAspect }}
+            />
+          )}
         </span>
       ) : mark ? (
         // A company mark is drawn plate-less in the one secondary ink, sized
@@ -254,6 +311,18 @@ export function Figure({
       )}
       <figcaption className={FIGURE_TEXT_CLASS.caption + ' mt-2'}>
         {caption}
+        {paper && (
+          <span className="mt-1 block" data-pagefind-ignore>
+            <a
+              href={src}
+              data-full-size-figure=""
+              data-brand-control-id="control:link-focus"
+              className="inline-flex min-h-8 items-center text-sm text-link underline underline-offset-2"
+            >
+              {fullSizeLabel ?? 'Open the full-size figure'}
+            </a>
+          </span>
+        )}
       </figcaption>
       {credit ? (
         // The credit is the figure system's source line.

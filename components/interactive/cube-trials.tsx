@@ -2,116 +2,93 @@
 
 import { useId, useState } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
+import { CHART_STROKE, CHART_STRUCTURE, DirectLabel, roleColour } from '@/components/motion/chart';
+import { FigureStage, StageStatus } from '@/components/motion/figure-frame';
 import { ChartDescription } from '@/components/ui/chart-description';
-import { InstrumentFigure, PlotStage, PresetGroup, type Preset } from '@/components/ui/instrument';
-import { FigureStage } from '@/components/motion/figure-frame';
-import { CHART_STROKE, CHART_STRUCTURE, CHART_TYPE, DirectLabel, StageAnnotation, roleColour } from '@/components/motion/chart';
-import { useEasedValue } from '@/components/motion/use-eased-value';
-import { MOTION_STAGE } from '@/lib/motion-tokens';
-
-/**
- * CubeTrials: how often the best-known exception actually worked. OpenAI's
- * Rubik's-cube policy, trained in simulation with automatic domain
- * randomization for a modified Shadow hand, completed one fixed
- * 43-subgoal scramble in 2 of 10 trials when a sensor cube reported its
- * face angles, and in 0 of 10 when vision read them.
- *
- * The one control picks how the face angles were read. The tally of ten
- * trials fills or empties on the motion curve; reduced motion jumps. The
- * squares are a tally, not the order of the trials. Both counts are the
- * paper's.
- */
-
-type SensingId = 'sensor' | 'vision';
-export const SENSING: readonly (Preset<SensingId> & { solved: number; phrase: string })[] = [
-  { id: 'sensor', label: "The cube's own sensors", solved: 2, phrase: 'a sensor cube reporting its face angles' },
-  { id: 'vision', label: 'Cameras', solved: 0, phrase: 'vision reading the face angles' },
-];
-export const TRIALS = 10;
-export const SUBGOALS = 43;
-export const DEFAULT_SENSING: SensingId = 'sensor';
+import { InstrumentFigure, PlotStage, PresetGroup } from '@/components/ui/instrument';
+import { CUBE_RUNS, CUBE_TARGETS, DEFAULT_CUBE_TARGET, describeCubeTrials, runsReaching } from '@/lib/cube-trials';
 
 const WIDTH = 340;
-const HEIGHT = 112;
 const CELL = 26;
 const GAP = 6;
-const LEFT = (WIDTH - (TRIALS * CELL + (TRIALS - 1) * GAP)) / 2;
-const TOP = 44;
-const f = (v: number) => Number(v.toFixed(2));
-
-function describe(id: SensingId): string {
-  const s = SENSING.find((x) => x.id === id)!;
-  const other = SENSING.find((x) => x.id !== id)!;
-  return `With ${s.phrase}, the simulation-trained hand completed the fixed ${SUBGOALS}-subgoal scramble in ${s.solved} of ${TRIALS} trials, against ${other.solved} of ${TRIALS} with ${other.phrase}.`;
-}
+const LEFT = (WIDTH - (CUBE_RUNS[0].steps.length * (CELL + GAP) - GAP)) / 2;
 
 export function CubeTrials({ className }: { className?: string }) {
-  const uid = useId();
-  const descriptionId = `${uid}-description`;
+  const descriptionId = useId();
   const citationFor = useCitationLookup();
   const source = citationFor('openai-rubiks-cube-2019');
-  const [sensingId, setSensingId] = useState<SensingId>(DEFAULT_SENSING);
-  const sensing = SENSING.find((s) => s.id === sensingId)!;
-  const shown = useEasedValue(sensing.solved);
-  const accent = roleColour('highlight');
+  const [targetId, setTargetId] = useState<(typeof CUBE_TARGETS)[number]['id']>(DEFAULT_CUBE_TARGET.id);
+  const target = CUBE_TARGETS.find(option => option.id === targetId)!;
 
   return (
     <InstrumentFigure
       figureId="cube-trials"
       className={className}
       kicker="Sim-trained dexterity"
-      heading="Simulation training led to at most two real solves"
-      controls={<PresetGroup label="How far each cube face has turned, read by" presets={SENSING} value={sensingId} onChange={setSensingId} testId="cube-sensing" />}
+      heading="How far did the hand get with each sensor setup?"
+      controls={<PresetGroup label="How much of the scramble?" presets={CUBE_TARGETS} value={targetId} onChange={setTargetId} testId="cube-target" />}
       stage={
-        <FigureStage>
+        <FigureStage footer={
+          <StageStatus role="status" aria-atomic="true">
+            Each filled square marks a run that reached at least {target.steps} steps.
+            <span className="sr-only"> {describeCubeTrials(target.steps)}</span>
+          </StageStatus>
+        }>
           <PlotStage
-            viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-            aria-label={`Ten squares, one per trial of the same scramble: ${sensing.solved} of ${TRIALS} filled, the trials the hand finished with ${sensing.phrase}.`}
+            viewBox={`0 0 ${WIDTH} 140`}
+            aria-label="Ten physical trials per row, ordered by steps completed"
             aria-describedby={descriptionId}
             data-testid="cube-stage"
-            data-solved={sensing.solved}
           >
-            <StageAnnotation x={LEFT} y={16} lines={[`After simulation: ${sensing.solved} of ${TRIALS} real trials solved`]} />
             <g data-series="trials">
-              {Array.from({ length: TRIALS }, (_, k) => {
-                const fill = Math.max(0, Math.min(1, shown - k));
-                const solved = k < sensing.solved;
-                const x = LEFT + k * (CELL + GAP);
+              {CUBE_RUNS.map((run, row) => {
+                const top = 30 + row * 69;
                 return (
-                  <g key={k} data-trial={k + 1} data-solved={solved || undefined}>
-                    <rect x={f(x)} y={TOP} width={CELL} height={CELL} fill={MOTION_STAGE.background} stroke={CHART_STRUCTURE.axes} strokeWidth={CHART_STROKE.structure} />
-                    {fill > 0 ? (
-                      <rect data-chart-role="highlight" x={f(x)} y={TOP} width={CELL} height={CELL} fill={accent} opacity={f(fill)} />
-                    ) : null}
+                  <g key={run.label} data-cube-setup={run.label}>
+                    <DirectLabel x={LEFT} y={top - 9} seriesFor="trials">{run.label}</DirectLabel>
+                    <DirectLabel x={WIDTH - LEFT} y={top - 9} anchor="end">
+                      {runsReaching(run.steps, target.steps)} of {run.steps.length}
+                    </DirectLabel>
+                    {run.steps.map((steps, i) => (
+                      <rect
+                        key={i}
+                        data-trial={i + 1}
+                        data-reached={steps >= target.steps}
+                        x={LEFT + i * (CELL + GAP)}
+                        y={top}
+                        width={CELL}
+                        height={CELL}
+                        fill={steps >= target.steps ? roleColour('highlight') : 'none'}
+                        stroke={steps >= target.steps ? roleColour('highlight') : CHART_STRUCTURE.axes}
+                        strokeWidth={CHART_STROKE.structure}
+                      />
+                    ))}
                   </g>
                 );
               })}
-              <DirectLabel x={LEFT} y={TOP + CELL + 22} seriesFor="trials">
-                filled: finished all {SUBGOALS} steps of the scramble
-              </DirectLabel>
             </g>
-            <text x={LEFT} y={TOP + CELL + 40} fontSize={CHART_TYPE.labelPx} fill="var(--role-reference-text)">
-              a tally, not trial order
-            </text>
           </PlotStage>
         </FigureStage>
       }
-      caption="Trained in simulation, the hand solved the real cube in 2 of 10 trials with internal sensors, none with cameras."
+      caption="Cameras tracked the cube in both setups. The first also read the face angles from sensors inside the cube."
       method={
         <>
           <div>
-            OpenAI trained the policy in simulation with automatic domain randomization and ran it on a modified Shadow
-            hand, on one fixed{` ${SUBGOALS}`}-subgoal scramble. Each square is one trial; filled squares finished.
+            The hand started with a solved cube. To reach the fixed scramble, it had to rotate faces 26 times
+            and flip the cube 17 times. The researchers counted 22 steps as halfway and 43 as a full sequence.
+            After 43 they reversed the moves, up to a limit of 50. Each row ranks the ten runs by steps completed.
           </div>
           <ChartDescription
             id={descriptionId}
             form="table"
             open
-            summary="Trials that finished the scramble"
-            description={describe(sensingId)}
-            rowHeader="face angles read by"
-            columns={[{ header: `trials finished (of ${TRIALS})`, numeric: true }]}
-            rows={SENSING.map((s) => ({ label: s.label, values: [String(s.solved)] }))}
+            summary="Physical trials at both thresholds"
+            description={describeCubeTrials(target.steps)}
+            rowHeader="Sensor setup"
+            columns={CUBE_TARGETS.map(option => ({ header: `At least ${option.steps} steps`, numeric: true }))}
+            rows={CUBE_RUNS.map(run => ({
+              label: run.label, values: CUBE_TARGETS.map(option => `${runsReaching(run.steps, option.steps)} of ${run.steps.length}`),
+            }))}
           />
         </>
       }
@@ -121,10 +98,7 @@ export function CubeTrials({ className }: { className?: string }) {
             <a data-brand-control-id="control:link-focus" href={source.url} target="_blank" rel="noopener" className="underline-offset-2">
               {source.label}
             </a>
-          ) : (
-            'OpenAI'
-          )}
-          .
+          ) : 'OpenAI'} (tables 6 and 21).
         </span>
       }
     />

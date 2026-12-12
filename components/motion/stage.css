@@ -209,6 +209,15 @@ figure[data-figure-kind='official-mark'] {
   }
 }
 
+/* A 320px phone has a 272px article column. Give plots part of the
+   page gutter so their ticks keep the same reading size as on a 360px phone. */
+@media (width < 360px) {
+  [data-figure-frame]:has(> [data-figure-stage] .motion-stage-svg) {
+    margin-inline: max(-20px, calc((100vw - 360px) / 2));
+    width: auto;
+  }
+}
+
 [data-figure-frame] > [data-figure-header] {
   display: contents;
 }
@@ -217,6 +226,19 @@ figure[data-figure-kind='official-mark'] {
   order: 0;
   margin-bottom: 16px;
   color: var(--muted);
+}
+
+[data-figure-controls]:disabled:has(:is(input, button, select)):not(:has([data-figure-still])) > [data-figure-starting-settings] {
+  display: block;
+}
+
+@media (scripting: none) {
+  [data-figure-controls] > [data-figure-still] {
+    display: block;
+  }
+  [data-figure-controls]:has(> [data-figure-still]) > :not([data-figure-still]) {
+    display: none;
+  }
 }
 
 [data-figure-frame] > [data-figure-stage] {
@@ -355,25 +377,21 @@ details[data-figure-fold='method']:not([open])::details-content {
   line-height: 1.5;
 }
 
-/*
- * The stage bands: legend, readout and status line under the drawing.
- * Twelve pixels, ink for the one status line or readout, muted for the
- * label that says how the figure was made.
- */
+/* Keep the result the reader changes larger than its key and provenance. */
 [data-figure-frame] [data-figure-stage-band] {
-  font-size: 12px;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
 [data-figure-frame] [data-figure-status],
 [data-figure-frame] [data-scene-status] {
-  font-size: 12px;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: var(--muted);
 }
 
 [data-figure-frame] [data-figure-readout] {
-  font-size: 12px;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--ink);
 }
@@ -384,7 +402,7 @@ details[data-figure-fold='method']:not([open])::details-content {
 }
 
 [data-figure-frame] :is([data-figure-legend], [data-instrument-legend]) {
-  font-size: 12px;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
@@ -615,6 +633,10 @@ details[data-figure-fold='method']:not([open])::details-content {
   font-size: 13px;
   font-weight: 400;
   cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figure-action[data-replay-motion] { display: none; }
 }
 
 .figure-action:hover {

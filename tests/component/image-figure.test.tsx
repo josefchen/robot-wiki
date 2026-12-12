@@ -4,7 +4,7 @@ import { FIGURE_TEXT_CLASS } from '@/components/motion/figure-frame';
 import { Figure } from '@/components/ui/figure';
 import { ORIGINAL_SCHEMATICS } from '@/components/ui/original-schematics';
 import { ImageRef } from '@/components/mdx/image-ref';
-import { getImage, licenceLabel, type SiteImage } from '@/data/images';
+import { figureKind, getImage, IMAGES, licenceLabel, type SiteImage } from '@/data/images';
 import { MARK_PLACEMENT } from '@/lib/market-map-marks';
 
 /**
@@ -172,6 +172,22 @@ describe('figure treatment by kind', () => {
       expect(document.querySelector('[data-image-credit]')!.textContent, id).toMatch(/^Paper figure: /);
       unmount();
     }
+  });
+
+  it('gives each paper figure one named link to the full file, including panel excerpts', () => {
+    const paperFigures = IMAGES.filter(image => figureKind(image) === 'paper-figure');
+    const names = new Set<string>();
+    for (const image of paperFigures) {
+      const { container, unmount } = render(<ImageRef id={image.id} />);
+      const links = container.querySelectorAll('a[data-full-size-figure]');
+      expect(links, image.id).toHaveLength(1);
+      expect(links[0], image.id).toHaveAccessibleName(image.fullSizeLabel);
+      expect(links[0], image.id).toHaveAttribute('href', image.file);
+      expect(image.fullSizeLabel, image.id).toBeTruthy();
+      names.add(links[0].textContent!);
+      unmount();
+    }
+    expect(names.size).toBe(paperFigures.length);
   });
 
   it('keeps the caption and sets the credit in the source-metadata face', () => {

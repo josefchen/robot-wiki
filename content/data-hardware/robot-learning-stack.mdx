@@ -6,7 +6,7 @@ slug: robot-learning-stack
 order: 7
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-11-20"
+lastReviewed: "2026-12-05"
 citations:
   - open-x-embodiment-2023
   - droid-2024
@@ -36,6 +36,7 @@ citations:
   - roboarena-2025
   - autoeval-2025
   - robodojo-2026
+  - robodojo-verified-2026
   - beyond-binary-success-2026
   - ros2-science-robotics-2022
   - intrinsic-core-2026
@@ -62,6 +63,7 @@ citations:
 seeAlso:
   - "data-hardware/evaluation-crisis"
   - "data-hardware/teleop-rigs"
+  - "data-hardware/open-source-robotics"
   - "manipulation/realtime-execution"
 ---
 
@@ -74,7 +76,7 @@ A robot-learning system turns recorded physical events into a trained policy, an
 Machine learning systems pay heavy maintenance costs for data dependencies, configuration and hidden feedback loops <Cite id="hidden-technical-debt-2015" />. Treat the stack as seven contracts, each a handoff with a saved artifact and a test, and every failure traces to one boundary.
 
 <SelfCheck
-  prompt="Which dataset record is sufficient to reconstruct one policy transition after the camera mount and training code change?"
+  prompt="The wrist camera has been remounted. You want to reprocess an earlier episode with a new alignment rule. Which record lets you put its images, states and commands back on the original timeline?"
   options={[
     {
       value: 'video-only',
@@ -88,12 +90,12 @@ Machine learning systems pay heavy maintenance costs for data dependencies, conf
     },
     {
       value: 'versioned-episode',
-      label: 'Versioned raw streams with actions, transforms and calibration',
-      why: 'This preserves the evidence needed to reconstruct features, audit alignment and migrate preprocessing while keeping provenance.'
+      label: 'Raw timestamped streams, clock offsets and the calibration used for that episode',
+      why: 'The original times let you align an observation with its command again. The saved transform puts that observation in the frame the robot used before the camera moved.'
     }
   ]}
   answer="versioned-episode"
-  takeaway="Store raw, timed and versioned context to rebuild a transition; pixels alone let you watch it."
+  takeaway="Keep the original clocks, commands and calibration alongside a processed training example."
 />
 
 
@@ -157,6 +159,8 @@ Papers often report success rates without run counts, initial conditions or succ
 | AutoEval | Evaluation around the clock <Cite id="autoeval-2025" /> |
 | RoboDojo | 42 simulated and 18 real-world tasks <Cite id="robodojo-2026" /> |
 | Sequential testing | Stops early, cutting effort by up to 70% <Cite id="beyond-binary-success-2026" /> |
+
+Save the policy checkpoint, starting layouts, simulator version, assets and scoring code. Two runs can start with an egg in the same place and end differently when the simulated contacts change. To measure the effect of a new scorer, keep the simulator and assets fixed. [Compare WallX under two scoring rules](/data-hardware/evaluation-crisis/#who-decides-whether-a-trial-passed) in the RoboDojo rerun <Cite id="robodojo-verified-2026" />.
 
 ## Contract 7: a gate stands between policy and motors
 

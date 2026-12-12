@@ -1,7 +1,7 @@
 // A stylised hand with two looks:
 //   'human'  a jointed mannequin hand: four fingers and a thumb, round knuckles at every joint.
 //   'robot'  a LEAP-style robot hand: three fingers and a thumb, a motor block at every joint (16 in all).
-// makeHand(stage) -> { root, digits, setStyle, setLittle, setPose, getPose, tipWorld, solve, knuckles, motors, sensors, ... }
+// await makeHand(stage, breathe) -> { root, digits, setStyle, setLittle, setPose, getPose, tipWorld, solve, knuckles, motors, sensors, ... }
 //
 // Local frame: the wrist is at the origin, the fingers point along +y, the palm faces +z, the thumb is on the -x side.
 // Every joint turns about one local axis: 'z' swings a finger sideways, 'x' bends it toward the palm.
@@ -21,7 +21,7 @@ const LIMITS = {
   thumb: [[-0.5, 1.1], [-0.4, 1.4], [-0.3, 1.2], [-0.3, 1.5]],
 };
 
-export function makeHand(stage) {
+export async function makeHand(stage, breathe) {
   const M = stage.mats;
   const root = new THREE.Group();
   const hand = new THREE.Group(); root.add(hand);
@@ -85,6 +85,8 @@ export function makeHand(stage) {
     ms.forEach((m) => { robot.push(m); if (d.name !== 'little') motors.push({ mesh: m, digit: d.name }); });
 
     digits[d.name] = { def: d, base, joints, tip, groups, r, human: [...hLinks], robot: [...rLinks, rTip], motors: ms, endGroup: end, len: d.len };
+    // Rounded motor housings are expensive to mesh. Give input and paint a turn between digits.
+    await breathe();
   }
 
   // Touch sensors: a dense patch of dots over each fingertip's pad (robot look only).

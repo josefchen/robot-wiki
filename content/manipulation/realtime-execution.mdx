@@ -7,6 +7,8 @@ order: 10
 status: published
 lastReviewed: "2026-12-06"
 citations:
+  - frequency-prefix-2026
+  - anyh-2026
   - act-aloha-2023
   - pi0-2024
   - pi06-model-card-2025
@@ -106,25 +108,60 @@ Offloading inference helps only on a fast network: π0 takes 38.7 ms when offloa
 
 Chunks follow the demonstration motions closely, but exhibit delayed responses <Cite id="bidirectional-decoding-2024" />. Executing chunks synchronously leads to stop-and-go motions as the robot waits for new actions to be generated, motions unlike the training data <Cite id="real-time-chunking-2025" />. π0 executes 16 or 25 out of each 50 predicted actions <Cite id="pi0-2024" />; before RTC, PI employed synchronous execution for π0, π0-FAST <Cite id="pi0-fast-2025" />, and π0.5 <Cite id="pi-real-time-chunking-blog-2025" />.
 
-Switching chunks without pausing results in jerky behavior since the next chunk was generated based on an outdated observation <Cite id="real-time-chunking-2025" />. <Term id="temporal-ensembling">Temporal ensembling</Term>, introduced in ACT, averages the overlapping actions <Cite id="act-aloha-2023" />. Both variants of temporal ensembling caused the robot to trigger its protective stop when additional latencies of 100 and 200 ms were introduced <Cite id="real-time-chunking-2025" />.
+A robot requests a plan at tick 8. Each tick lasts 20 ms. If computing takes 200 ms, ten more ticks pass before the controller can use the reply at tick 18. While it waits, it can pause or use moves it has already planned. In the figure both moving trolleys execute identical commands until that reply arrives. After the reply, one switches in a single tick and the other blends over five. The waiting trolley accelerates from rest. All three finish on the same new plan.
 
-RTC does not require retraining and computes the next chunk while the current one is being executed; the actions that will be executed during the computation are kept fixed, and the remaining actions are inpainted <Cite id="real-time-chunking-2025" /> <Cite id="pi-real-time-chunking-blog-2025" /> <Cite id="lerobot-rtc-docs" />. Across six π0.5 tasks, RTC maintained throughput with added delays of up to 200 ms, and lit matches with total delays over 300 ms <Cite id="real-time-chunking-2025" />.
+ACT’s <Term id="temporal-ensembling">temporal ensembling</Term> averages overlapping predictions. Real-Time Chunking (RTC) uses a different operation. The generator keeps the old moves that must run during inference and fills in the rest of the chunk while taking account of the earlier plan. The trolleys’ linear blend illustrates a gradual switch. RTC generates the replacement commands by inpainting <Cite id="act-aloha-2023" /> <Cite id="real-time-chunking-2025" /> <Cite id="pi-real-time-chunking-blog-2025" /> <Cite id="lerobot-rtc-docs" />.
 
 <ExecutionModes className="my-6" />
 
+Black and colleagues tested six tasks on physical robots. Even at zero *added* delay, computing and delivering a plan took time. The authors measured an average of 108.76 ms on the stationary setup and 138.98 ms on the mobile one, across 50 calls each. [Timing measurements](https://arxiv.org/html/2506.07339v2#A1.T2)
+
+At each added delay they scored task throughput as the fraction of a task completed divided by the episode duration, then averaged across episodes. A robot can earn partial credit and take longer to finish. The authors report that RTC maintained throughput through 200 ms of added delay. Both averaging variants triggered protective stops at the two higher settings. [Physical evaluation, figure 6](https://arxiv.org/html/2506.07339v2#S4.F6)
+
+
 ## Later methods correct for the stale view
+
+<RowComparison>
 
 | Method | Fix | Result |
 | --- | --- | --- |
 | VLASH | Rolls the robot's state forward to execution time | Up to 11.8 times lower reaction latency than synchronous <Cite id="vlash-2025" /> |
 | A2C2 | Adds a small correction at every step | 23 points over RTC <Cite id="a2c2-2025" /> |
-| FutureRTC | Predicts the camera view at execution time | <Cite id="futurertc-2026" /> |
+| FutureRTC | Predicts the camera view at execution time | On hardware, the arm finished tasks sooner under inference delays and moved more smoothly between chunks. <Cite id="futurertc-2026" /> |
 | DASH | Runs its action head separately from the vision-language model | On the RoboTwin simulator, RTX 4090 timing supported 20 Hz for 0.8B to 8B backbones. Synchronous control fell from 9.7 to 4.1 Hz <Cite id="dash-asynchronous-2026" /> |
-| Event-triggered inference | Replans when the scene changes | <Cite id="event-triggered-vla-2026" /> |
+| Event-triggered inference | Replans when the scene changes | Averaged 95% success across static and changing real-world tests, 55 percentage points above the best baseline. <Cite id="event-triggered-vla-2026" /> |
 | SmolVLA <Cite id="smolvla-2025" /> | Asynchronous inference | About twice as fast on a local network <Cite id="lerobot-async-inference-2025" /> |
 | ChunkTrust | Chooses how many actions to play before replanning | 6.80 points on 50 RoboTwin 2.0 tasks <Cite id="robotwin-2-2025" />; 50.4% to 57.5% on four real tasks <Cite id="chunktrust-2026" /> |
 
+</RowComparison>
+
 Asynchronous replanning only helps as long as there is always a non-empty queue of actions <Cite id="libero-dynamic-2026" />.
+
+### What if the next plan arrives late?
+
+A Franka arm picked an object up and placed it in a static scene. It moved 15 times per second. Fang and colleagues added a fixed delay to each run and tested policies that supplied a different number of moves before replanning. AnyH accepted a new requested length from a rule that used the delay <Cite id="anyh-2026" />.
+
+| Moves per plan | 0.2 s added delay | 0.5 s | 1.0 s |
+| --- | --- | --- | --- |
+| Fixed at 8 | 20/20 | 4/20 | 0/20 |
+| Fixed at 16 | 19/20 | 19/20 | 2/20 |
+| Fixed at 32 | 16/20 | 17/20 | 18/20 |
+| Chosen from the delay | 20/20 | 20/20 | 19/20 |
+
+Each cell counts completed physical trials out of 20. The delay rule finished 59 of 60. Eight moves worked at the shortest delay, but the queue ran empty at the longest. In a separate simulation, a conveyor carried the object onward while the arm waited. [Hardware results in table 5](https://arxiv.org/html/2612.04360v1#S4.T5) · [Conveyor protocol](https://arxiv.org/html/2612.04360v1#S4.SS3)
+
+### What if only half the plan reaches the robot?
+
+Wang and colleagues tested two meanings of “half” in simulation. A sender can transmit only the slow-changing parts of the trajectory’s frequency representation. The receiver can reconstruct a command for every step. A different choice is to execute the first four of eight moves and immediately ask the policy for more <Cite id="frequency-prefix-2026" />.
+
+On the ten long LIBERO tasks, shortening execution increased how often OpenVLA-OFT had to run. Compare both rows from the same software runtime.
+
+| Moves used per call | Policy calls over 500 episodes | Successful episodes |
+| ---: | ---: | ---: |
+| All eight | 17,071 | 465 of 500 |
+| First four | 36,782 | 437 of 500 |
+
+Each shortened message carried fewer action values, yet those 500 episodes required more than twice as many predictions. The repository also preserves an earlier full-length run with 469 successes. Using that run would change the apparent drop. [Paired simulation results and rerun](https://github.com/ZenAlexa/act-on-the-low-frequencies/blob/792c93640d93d5b6ac501df14722a25d1b5744c3/results/decision-adaptive-successive-refinement/openvla-oft-libero10-time-truncation-v1.json)
 
 ## Policies can learn to expect delay
 
@@ -143,4 +180,4 @@ Also: GR00T N1.6 uses test-time and train-time RTC <Cite id="gr00t-n1-6-2025" />
 | One-Step Diffusion Policy | 1.5 Hz to 62 Hz action prediction <Cite id="one-step-diffusion-2024" /> |
 | Consistency Policy | An order of magnitude faster than the fastest alternative, at competitive success <Cite id="consistency-policy-2024" /> |
 | FASTER | One denoising step for the immediate reaction <Cite id="faster-flow-vla-2026" /> |
-| PD-VLA, for token VLAs | 2.52 times the execution frequency <Cite id="pd-vla-2025" /> |
+| PD-VLA, for token VLAs | 2.52 times the baseline frequency on simulated seven-degree-of-freedom arms <Cite id="pd-vla-2025" /> |

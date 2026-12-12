@@ -70,7 +70,10 @@ describe('DatasetRunsHours', () => {
     renderFigure();
     const stage = screen.getByRole('img', { name: /Recorded runs against recorded hours/ });
     const described = document.getElementById(stage.getAttribute('aria-describedby') ?? '');
-    expect(described).toHaveTextContent('AgiBot World 1,001,552 runs and 2,976.4 hours');
+    expect(described).toHaveTextContent('25 times as many runs as FineART and 1.7 times as many hours');
+    const row = screen.getByRole('rowheader', { name: 'AgiBot World', hidden: true }).closest('tr');
+    expect(row).toHaveTextContent('1,001,552');
+    expect(row).toHaveTextContent('2,976.4');
     expect((stage.getAttribute('aria-label') ?? '').length).toBeLessThan(described?.textContent?.length ?? 0);
     const links = [...screen.getByTestId('dataset-runs-hours-source').querySelectorAll('a')].map((a) => a.getAttribute('href'));
     expect(links).toEqual(records.map((r) => r.url));

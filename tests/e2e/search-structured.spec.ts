@@ -44,6 +44,57 @@ async function waitForSettled(page: Page) {
 }
 
 test.describe('structured search on the static export', () => {
+  test('the named open projects and S1 lead to their evidence on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const entries = [
+      ['ORCA hand', '/data-hardware/open-source-robotics/', 'article', 'What can you build from ORCA’s files?'],
+      ['OpenPhysGraspGen', '/data-hardware/open-source-robotics/#how-high-did-spaceais-simulated-gripper-lift-the-sponge', 'article', '10.2 cm'],
+      ['RoboJev', '/data-hardware/robojev-success-detection/', 'article', 'The central peg is bare'],
+      ['Skild S1', '/manipulation/comparison-matrix/#method-skild', '[data-method-card="skild"]', 'one demonstration video'],
+    ] as const;
+    for (const [query, href, selector, observation] of entries) {
+      await page.goto(`${BASE}/search/`);
+      await page.getByRole('searchbox', { name: 'Search the wiki' }).fill(query);
+      const result = page.locator(`a[data-search-result][href^="${href}"]`).first();
+      await result.focus();
+      await result.press('Enter');
+      await page.waitForURL(url => (url.pathname + url.hash).startsWith(href));
+      await expect(page.locator(selector).first()).toContainText(observation);
+    }
+  });
+
+  test('robotics startups leads to the sourced company directory', async ({ page }) => {
+    await page.goto(`${BASE}/search/`);
+    await page.getByRole('searchbox', { name: 'Search the wiki' }).fill('robotics startups');
+    const pages = page.getByRole('region', { name: 'Wiki pages' });
+    await pages.locator('[data-search-result][href="/market-map/"]').click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Market Map' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Company sources (JSON)' })).toBeVisible();
+  });
+
+  test('real2sim finds scene reconstruction and a worked physical evaluation', async ({ page }) => {
+    await page.goto(`${BASE}/search/`);
+    await page.getByRole('searchbox', { name: 'Search the wiki' }).fill('real2sim');
+    const results = page.getByRole('region', { name: 'Wiki pages' });
+    await expect(results.locator('[data-search-result][href^="/rl-sim2real/sim2real-transfer/"]')).toBeVisible();
+    const example = results.locator('[data-search-result][href^="/rl-sim2real/choosing-robot-training-data/"]');
+    await example.press('Enter');
+    await expect(page.locator('article')).toContainText('rebuilt the scene from that recording');
+    await expect(page.locator('article')).toContainText('29 of 40');
+  });
+
+  test('the research term replay validity finds its recorded-command experiment', async ({ page }) => {
+    await page.goto(`${BASE}/search/`);
+    const box = page.getByRole('searchbox', { name: 'Search the wiki' });
+    await box.fill('replay validity');
+    const result = page.getByRole('region', { name: 'Wiki pages' }).locator('[data-search-result]').first();
+    await expect(result).toHaveAttribute('href', '/rl-sim2real/choosing-robot-training-data/');
+    await box.press('ArrowDown');
+    await expect(result).toBeFocused();
+    await result.press('Enter');
+    await expect(page.locator('article')).toContainText('chance of success under these replay conditions');
+  });
+
   test('the cup search opens the elbow-up and elbow-down passage by keyboard', async ({page}) => {
     await page.goto(`${BASE}/search/?q=two%20elbow%20poses%20reach%20the%20same%20cup`);
     const box = page.getByRole('searchbox');
@@ -119,14 +170,98 @@ test.describe('structured search on the static export', () => {
     const group = page.getByRole('region', {name: 'Companies, methods and datasets'});
     const result = group.getByRole('link', {name: /^O-ID funding/});
     await expect(result).toHaveCount(1);
-    await expect(result).toContainText('Pre-seed · Closed · Reported');
+    await expect(result).toContainText('Pre-seed · Closed');
+    await expect(result).not.toContainText('Reported');
     await result.focus();
     await result.press('Enter');
     const row = page.locator('#round-o-id-2026-09-24');
     await expect(row).toBeVisible();
     await expect(row).toContainText('$1.2M');
-    await expect(row.locator('[data-source-link]')).toHaveAttribute('href', /techinasia\.com\//);
+    await expect(row.locator('[data-source-link]')).toHaveAttribute('href', /techstars\.com\//);
   });
+
+  test('a named lookup keeps an older round and identifies its period', async ({page}) => {
+    await page.goto(`${BASE}/search/?q=Hadrian%20funding`);
+    const result = page.getByRole('link', {name: /^Hadrian funding/}).filter({hasText: 'Earlier round'});
+    await result.press('Enter');
+    await page.waitForURL('**/market-map/rounds/#round-hadrian-2026-08-06');
+    const target = page.locator('#round-hadrian-2026-08-06');
+    await expect(target).toBeInViewport({timeout: 20_000});
+    await expect(target.locator('[data-source-link]')).toBeVisible();
+  });
+
+  test('a reader already focused on a source keeps it through hydration', async ({page}) => {
+    let release!: () => void;
+    const gate = new Promise<void>(resolve => { release = resolve; });
+    await page.route('**/_next/static/chunks/*.js', async route => {
+      await gate;
+      await route.continue();
+    });
+    const source = page.locator('#round-o-id-2026-09-24 a[data-source-link]');
+    try {
+      await page.goto(`${BASE}/market-map/rounds/`, {waitUntil: 'commit'});
+      await source.focus();
+      await expect(source).toBeFocused();
+    } finally { release(); }
+    const toggle = page.getByRole('button', {name: 'Show the 30 newest'});
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true', {timeout: 20_000});
+    await expect(source).toBeFocused();
+    await expect(source).toBeVisible();
+  });
+
+  test('all funding sources and investor deep links work with scripts disabled', async ({browser}) => {
+    const context = await browser.newContext({javaScriptEnabled: false, viewport: {width: 390, height: 844}});
+    try {
+      const page = await context.newPage();
+      await page.goto(`${BASE}/market-map/rounds/`);
+      await expect(page.locator('[data-rounds-fold-control] button:visible')).toHaveCount(0);
+      for (const id of ['rounds-folded', 'uk-europe-folded']) {
+        const sources = page.locator(`tbody#${id} a[data-source-link]`);
+        const count = await sources.count();
+        expect(count).toBeGreaterThan(0);
+        await expect(page.locator(`tbody#${id} a[data-source-link]:visible`)).toHaveCount(count);
+      }
+      const source = page.locator('#round-o-id-2026-09-24 a[data-source-link]');
+      await page.goto(`${BASE}/market-map/rounds/#round-o-id-2026-09-24`);
+      await expect(source).toBeVisible();
+      await source.focus();
+      await expect(source).toBeFocused();
+    } finally { await context.close(); }
+  });
+
+  for (const chart of [
+    {name: 'Funding timeline', route: '/market-map/rounds/', plot: 'rounds-figure-plot', labels: '[data-chart-label]'},
+    {name: 'Public company map', route: '/market-map/public/', plot: 'public-market-map-plot', labels: 'text'},
+  ]) {
+    test(`${chart.name} labels fit before the browser measures the chart`, async ({browser}) => {
+      const context = await browser.newContext({javaScriptEnabled: false});
+      try {
+        const page = await context.newPage();
+        for (const width of [320, 390, 1280]) {
+          await page.setViewportSize({width, height: 844});
+          await page.goto(`${BASE}${chart.route}`);
+          await expect.poll(() => page.evaluate(() => document.fonts.status)).toBe('loaded');
+          const problems = await page.getByTestId(chart.plot).evaluate((svg, selector) => {
+            const bounds = svg.getBoundingClientRect();
+            const labels = Array.from(svg.querySelectorAll(selector));
+            const boxes = labels.map(label => label.getBoundingClientRect());
+            if (!labels.length) return ['No company labels'];
+            return labels.flatMap((label, index) => {
+              const box = boxes[index];
+              const clipped = box.left < bounds.left - 1 || box.right > bounds.right + 1;
+              // Adjacent lines can share a fractional CSS pixel after SVG scaling.
+              const overlaps = boxes.slice(index + 1).some(other =>
+                Math.min(box.right, other.right) - Math.max(box.left, other.left) > 0.5 &&
+                Math.min(box.bottom, other.bottom) - Math.max(box.top, other.top) > 0.5,
+              );
+              return clipped || overlaps ? [label.textContent] : [];
+            });
+          }, chart.labels);
+          expect(problems, `${chart.name} at ${width}px`).toEqual([]);
+        }
+      } finally { await context.close(); }
+    });
+  }
 
   test('financial questions identify the whole company being asked about', async ({page}) => {
     await page.goto(`${BASE}/search`);

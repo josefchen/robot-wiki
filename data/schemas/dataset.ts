@@ -32,6 +32,8 @@ export const datasetSchema = z.object({
   /** Platform names, or a short description when the count is large. */
   embodiments: z.array(z.string().min(1)).min(1),
   license: z.string().min(1).nullable(),
+  /** What the public card establishes when the terms for this cohort are unknown. */
+  licenseNote: z.string().min(1).optional(),
   url: httpsUrlSchema,
   /** Citation registry IDs backing this row. */
   sources: z.array(slugSchema).min(1),

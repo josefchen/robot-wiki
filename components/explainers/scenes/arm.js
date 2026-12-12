@@ -1,5 +1,5 @@
 // Body 1: The arm. Takeaway: a robot arm is a chain; each motor moves everything after it,
-// so the motors nearest the base work hardest.
+// reaching out increases the turning force the shoulder lift supplies against gravity.
 import { ExplodedModel, lerp } from '../kit.js';
 import { loadSO101, SO101_NAMES } from '../models/so101.js';
 import { EXPLAINER_WORDS } from '../words.ts';
@@ -37,7 +37,7 @@ export default {
       if (frame.length) parts.push({ id: link, kind: '3D-printed part', name: linkName[link] || link, role: 'Plastic structure. It carries the motors after it.', objects: frame.map((v) => v.holder) });
       if (servo.length) {
         const j = motorOf[link];
-        const p = { id: j, kind: `Motor ${motors.length + 1} of 6`, name: SO101_NAMES[j], listName: `${SO101_NAMES[j]} motor`, role: 'Turns one joint. It also carries every part after it.', spec: 'Feetech STS3215 · 55 grams', src: 'Feetech; LeRobot SO-101 guide', objects: servo.map((v) => v.holder), joint: j };
+        const p = { id: j, kind: `Motor ${motors.length + 1} of 6`, name: SO101_NAMES[j], listName: `${SO101_NAMES[j]} motor`, role: j === 'shoulder_pan' ? 'Turns the arm sideways about a vertical axis.' : 'Moves the links beyond this joint.', spec: 'Feetech STS3215 · 55 grams', src: 'Feetech; LeRobot SO-101 guide', objects: servo.map((v) => v.holder), joint: j };
         parts.push(p); motors.push(p);
       }
     }
@@ -61,7 +61,7 @@ export default {
       const top = [...motors].sort((a, b) => tau[b.joint] - tau[a.joint]).slice(0, 3);
       loadLabels.forEach((l) => l.remove()); loadLabels.length = 0;
       for (const m of top) loadLabels.push(stage.label(`${m.name}: ${share(tau[m.joint])}`, () => model.center(m), { tone: m === top[0] ? 'act' : 'plain' }));
-      ui.readout(`Each number is how much of its full strength a motor uses just to hold the arm still; the harder it works, the stronger its color. The shoulder lift uses <b>${share(tau.shoulder_lift)}</b>. The unlabelled motors hold almost nothing.`);
+      ui.readout(`The model estimates the torque needed to hold the empty arm still. The shoulder lift needs <b>${share(tau.shoulder_lift)}</b> of the motor’s 1.9 N·m stall torque. Watch the percentages change as you tuck the arm in.`);
     };
     const clearLoads = () => { paintLoad(false); loadLabels.forEach((l) => l.remove()); loadLabels.length = 0; ui.readout(''); };
 
@@ -102,7 +102,7 @@ export default {
             await stage.view([0.2, 0.14, 0.02], [0.28, 0.3, 1.0], 1.0);
             await ui.predict({ question: 'Which motor works hardest?', answer: 'shoulder_lift',
               options: [{ id: 'gripper', label: 'Gripper' }, { id: 'wrist_flex', label: 'Wrist bend' }, { id: 'elbow_flex', label: 'Elbow' }, { id: 'shoulder_lift', label: 'Shoulder lift' }],
-              explain: 'The shoulder lift holds up everything after it, far out from its joint. Now tuck the arm in and see its number drop.' });
+              explain: 'The weight of the outstretched links pulls hardest around the shoulder lift. Tuck the arm in and watch its holding load drop.' });
             reach.show(true); showLoads(); ui.hint('Move the slider');
           },
           leave: () => { ui.hint(''); } },

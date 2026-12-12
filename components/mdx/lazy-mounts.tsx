@@ -365,9 +365,6 @@ export const JamOverhead = dynamic(() =>
 export const TactileSlip = dynamic(() =>
   import('@/components/motion/scenes/tactile-slip').then((m) => m.TactileSlip),
 );
-export const SenseAvoid = dynamic(() =>
-  import('@/components/motion/scenes/sense-avoid').then((m) => m.SenseAvoid),
-);
 
 // The clip player: no scene model or rAF loop, just a native video under
 // the instrument chrome; still its own chunk so a page with no clip

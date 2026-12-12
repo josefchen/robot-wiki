@@ -1,0 +1,212 @@
+---
+title: "Zero-Shot and One-Shot Robot Learning"
+description: "Count the demonstrations, updates and physical attempts behind a robot learning claim. See what happened when an arm learned from one human video."
+domain: frontier
+slug: zero-shot-and-one-shot
+order: 7
+status: published
+lastReviewed: "2026-12-06"
+citations:
+  - cuebridge-goal-pairs-2026
+  - sensenova-astra-2026
+  - fast-rua-2026
+  - poke-aurora-2026
+  - dexndf-2026
+  - humanego-2026
+  - cleo-robot-dev-2026
+  - simplevla-rl-2025
+  - anchor-runtime-2026
+  - zero-tracker-2026
+  - demoflow-2026
+  - wand3d-2026
+  - agentic-data-curation-2026
+  - simscale-2026
+  - replay-reinforce-2026
+  - demoprior-2026
+  - action-field-policy-2026
+  - agentic-hill-climbing-2026
+  - twinscaler-2026
+  - robosimready-2026
+  - post-grasp-retrieval-2026
+  - bc-z-2022
+  - vima-2022
+  - octo-2024
+  - gen-1-5-2026
+  - skild-s1-2026
+  - gr00t-2-2026
+  - mimicgen-2023
+  - skillmimicgen-2024
+  - tobin-2017
+  - peng-2018
+  - simpler-2024
+  - kadian-2019
+  - libero-2023
+  - calvin-2021
+  - robotwin-2-2025
+  - robocasa-2024
+  - roboarena-2025
+  - manipscope-2026
+  - hugem-2026
+seeAlso:
+  - "frontier/generalization"
+  - "manipulation/instruction-following"
+  - "rl-sim2real/sim2real-transfer"
+---
+
+A robot watches a person place a banana on a plate. You move the plate, give the robot the banana and let it try ten times. **One** counts the example the robot saw. **Ten** counts the attempts you used to measure what it learned. A December 2026 study ran this test with a physical UR5 arm <Cite id="demoprior-2026" />.
+
+## What did the robot see before the first attempt?
+
+A *shot* is an example supplied for the target being tested. In one-shot imitation the robot might receive one video of a new task. In <Term id="zero-shot-transfer">zero-shot transfer</Term> to a new arm it might receive zero demonstrations **on that arm**, after learning the task on another. To compare two claims, write down the target, the examples, any changes to model weights and the number of independently scored attempts <Cite id="demoprior-2026" /> <Cite id="action-field-policy-2026" />.
+
+The form of the example matters. BC-Z accepts a video of a person or a language instruction. VIMA can put pictures of objects into the prompt. Octo can take a goal image. A picture of a banana on a plate shows the desired end state. A demonstration can also show how to approach, grasp and release the banana <Cite id="bc-z-2022" /> <Cite id="vima-2022" /> <Cite id="octo-2024" />.
+
+<SelfCheck
+  prompt="The arm sees one human video, keeps its weights fixed and makes ten scored attempts. How many task examples did it receive?"
+  options={[
+    { value: 'none', label: 'Zero', why: 'The weights stayed fixed, but the video supplied an example of the target task.' },
+    { value: 'one', label: 'One', why: 'The video is the one example. The ten attempts measure execution.', anchorHref: '#one-video-three-held-out-tasks', anchorLabel: 'Check the physical trials' },
+    { value: 'ten', label: 'Ten', why: 'Ten is the number of scored attempts. The robot received the same single example for that task.' }
+  ]}
+  answer="one"
+  takeaway="Count examples supplied for the new task separately from the attempts used to test it."
+/>
+
+### Who wrote the grasp script?
+
+SenseNova gave a two-handed Tianji M6S a toy to pick up. GPT-6 Astra saw the head camera and could call the robot’s controls. It saw no demonstration. With grasp code the model wrote, it lifted the toy in **0 of 3 attempts**. With a grasp script written by a person, it lifted the same toy in **3 of 3 attempts**. Neither condition involved training on the task <Cite id="sensenova-astra-2026" />.
+
+The team also reports a fourth attempt with model-written code and a human hint. It failed. Keeping it separate lets you compare the first two conditions and see exactly when a person stepped in. [Grasp conditions, trial counts and camera frames](https://arxiv.org/html/2610.22471v3#S11.SS6)
+
+## One video, three held-out tasks
+
+DemoPrior extracts a rough path from the example video and uses new camera observations to refine what the arm does. At test time the weights stay fixed. The team tested three object and destination combinations left out of its UR5 training set. They ran ten attempts per combination for each source of video <Cite id="demoprior-2026" />.
+
+| Example video | Physical finishes |
+| --- | --- |
+| Robot | 14/30 |
+| Human | 19/30 |
+| Generated | 12/30 |
+| Simulated | 14/30 |
+
+<details className="mb-4 max-sm:[&_:is(th,td)]:px-1!">
+<summary className="w-fit min-h-11 cursor-pointer py-2 font-medium">Compare the three tasks</summary>
+
+| Example | Cube into drawer | Banana onto plate | Cube onto plate |
+| --- | --- | --- | --- |
+| Robot | 4/10 | 6/10 | 4/10 |
+| Human | 6/10 | 6/10 | 7/10 |
+| Generated | 3/10 | 5/10 | 4/10 |
+| Simulated | 3/10 | 5/10 | 6/10 |
+
+</details>
+
+Even the last row counts attempts by a **physical arm**. Simulation supplied its example. The banana result was six of ten with either a human or robot video. The human-video advantage in the total came from the two cube tasks. Three tasks give little basis for choosing the best teacher for a new job. [Authors' trial counts, table S5](https://arxiv.org/html/2612.06043v1#A3.T5) <Cite id="demoprior-2026" />.
+
+On December 4 the authors' public code repository contained a README. Repeating the hardware experiment still requires the policy implementation and weights. [Repository at the reviewed revision](https://github.com/Minghaoliu-1/DemoPrior/tree/3dab82a346857b0a8512551b6c3e16c8b9242ec1)
+
+Does changing the video change what the robot picks? In each of nine physical scenes, the CueBridge team used one human video to specify a goal and a different video to specify the other. A change to training raised the arm’s score from 7/18 to 9/18 requests. The number of scenes with two successes rose from 1 to 4. The number with two failures also rose, from 3 to 4. [Human-video results, table 9](https://arxiv.org/html/2612.01901v1#S11.T9) <Cite id="cuebridge-goal-pairs-2026" />. [How to count a pair of goals](/manipulation/instruction-following/#can-a-robot-fail-both-requests-and-still-look-consistent)
+
+Generalist describes GEN-1.5 using an example without changing its weights. Skild describes S1 conditioning its actions on a demonstration video. NVIDIA reports a different experiment in which it adapts GR00T 2 using up to five demonstrations on each of 50 tasks selected for learnability with five examples. Ask when the video is available to the policy, whether the trainer updates the weights, and how the authors chose the tasks <Cite id="gen-1-5-2026" /> <Cite id="skild-s1-2026" /> <Cite id="gr00t-2-2026" />.
+
+A frozen model can also supply features to a new action predictor. In a simulated kitchen, changing the task from opening a microwave to turning a burner knob reversed which of two predictors won after five examples. [Compare their attempts on all three kitchen tasks](/world-models/generative-video/#which-weights-change-after-five-demonstrations)
+
+### Which thirty attempts taught the robot?
+
+Pokebot’s Poke-Aurora report describes two experiments. The team first tested tasks with unfamiliar objects without supplying demonstrations for those objects. For six harder two-arm tasks, it then collected **30 demonstrations per task** to fine-tune each model. The researchers ran **30 new evaluation trials per model per task**. Dispensing toothpaste succeeded in 66.7% of Poke-Aurora’s trials and 6.7% of π0.5’s. Those are results after fine-tuning. Pokebot offers the model through its hosted RoboAPI <Cite id="poke-aurora-2026" />. [Publisher’s two evaluation protocols](https://www.pokebot.com/aurora)
+
+### How much practice followed the demonstration?
+
+In *Replay and Reinforce*, a person showed a robot one peg insertion. The researchers then gave it a USB plug. Replaying the peg movement inserted the plug **0 times in 10 attempts**. The robot could improve by trying actions on the physical connector and learning from the outcome. After practice, it inserted the plug **10 times in 10 attempts**. The starting position varied by up to 2 mm <Cite id="replay-reinforce-2026" />.
+
+The human provided one source demonstration and zero USB demonstrations. The researchers report 10 to 30 minutes of physical training across their task setups. Those ten scored USB attempts came **after** training. To find out how often a newly unpacked robot would succeed on its first try, you would need to test it before that practice. [Training protocol and physical results, table I](https://arxiv.org/html/2612.02847v1#S6.T1)
+
+In SimpleVLA-RL, “one” counted the expert demonstration for each task. Each of four LIBERO suites contained ten tasks. After copying those examples, OpenVLA-OFT averaged **48.9%** success. It reached **96.9%** after further practice with rewards in simulation. The test used 50 held-out scenarios per task. A robot acting immediately after watching a single example would face a different test <Cite id="simplevla-rl-2025" />. [Compare both stages of training](https://arxiv.org/html/2509.09674v1#S5.T5)
+
+### Can edits to one demonstration teach a different drawer?
+
+DemoFlow recorded one two-arm demonstration per task, then edited the 3D motion of points and the robot hands to create training examples. Moving a drawer changes which way the hands must travel. Training on that variation gives the policy more than the single motion in the original recording <Cite id="demoflow-2026" />.
+
+On a physical robot, training from one recording plus edits led to **22 successful drawer trials out of 25**. Training from 25 unedited demonstrations led to **11 out of 25**. For Lego disassembly the corresponding counts were 15 and four. The Lego method also trained the model to distinguish the requested pair of bricks. One model supplied all 25 trials in each condition. Training another model from a different source recording would test how much the choice of the first demonstration matters. [Physical results for all four tasks](https://arxiv.org/html/2611.40688v1#S4.T5)
+
+### Can a robot learn a task from a person alone?
+
+HumanEgo trained on about **45 human demonstrations per task**, recorded with head-worn cameras. The robot had zero demonstrations of its own. Serving bread counted as a success when the bread came to rest on the plate. Across four physical tasks, with 40 attempts per task, the authors report 92.5% mean success after 30 minutes of human video per task and 75% after 15 minutes <Cite id="humanego-2026" />. [Physical trial protocol](https://arxiv.org/html/2605.24934#S4) · [Which tasks have public files?](/data-hardware/open-source-robotics/#record-a-human-demonstration)
+
+## The arm can be new while the task is familiar
+
+The Action Field Policy learned on an xArm7. The researchers then ran it on a Dobot CR5A with a different gripper. They supplied a robot model, joint readings, camera calibration and a gripper offset. They supplied **zero target-arm demonstrations**. Both arms attempted the same four tasks 50 times each <Cite id="action-field-policy-2026" />.
+
+On ring placement the source arm succeeded in 37 of 50 attempts and the target arm in 31 of 50. A reader sees **84%** if the denominator is the source arm’s 37 successes and **62%** if it is the target arm’s 50 attempts. Both numbers describe the same transfer. For someone planning to place rings with the new arm, 31 of 50 is the observed finish count. [Hardware results, table III](https://arxiv.org/html/2612.01430v1#S4.T3) <Cite id="action-field-policy-2026" />.
+
+To check which robot bodies and environments a policy saw during training, look up its demonstrations in the [dataset guide](/data-hardware/datasets/).
+
+The [Neso teacher and student](/manipulation/testing-a-student-policy/#what-transferred-to-a-second-robot) both faced a new simulated robot without target training. The physical trial table reports which of them actually tried stacking bowls.
+
+A different transfer changes just the fingertip. SeeingTouch kept the gear and peg tasks and the policy weights fixed. Each new sensor still needed a way to convert its readings into a contact map the camera could see. [Compare the same two tasks on three physical sensors](/frontier/dexterity/#what-does-the-camera-see-when-the-fingertip-changes)
+
+Ai2’s Molmo 3 robot experiment held out the initial scene. Four tasks shared that scene, with ten physical attempts per task. The next question is how the same policy would fare in a second scene. [Count the lemon placements and the distinct scenes](/classical/perception/#can-a-depth-prediction-pass-and-still-miss-the-grasp)
+
+### What did an unseen hand still have to learn?
+
+DexNDF received zero demonstrations of a Sharpa hand touching objects. The researchers kept the shared model fixed and trained a small adapter for the new hand. They matched fingertip positions calculated from each hand’s joint angles. On noisy Sharpa poses, the average error in joint positions fell from **18.4 mm to 14.6 mm**. The authors leave testing on a physical hand for future work <Cite id="dexndf-2026" />. [Hand-pose measurements in table 6](https://arxiv.org/html/2612.06306v1#S4.T6)
+
+### Can the same controller move a different humanoid?
+
+Zero-Tracker trained on six simulated robot bodies. It then tried to follow reference motions on 27 more without training on those bodies. The controller still received each robot’s joint geometry and mass information. Every test ran in MuJoCo <Cite id="zero-tracker-2026" />.
+
+Average the 27 held-out rows in the paper’s table C.2. Tracking success was **76.2% on SEED-200** and **30.4% on LAFAN-60**, which includes more agile motions. On SEED-200 alone, the simulated Unitree G1 scored 96.5% and the Apptronik Apollo 11.5%. A reader choosing a controller for the Apollo would miss that difference by looking only at the average. Testing whether the real Apollo can follow a particular motion still requires a hardware trial <Cite id="zero-tracker-2026" />. [Per-robot results in table C.2](https://arxiv.org/html/2612.05294v1#A3.T2) · [Authors’ motion viewer](https://zero-tracker.github.io/#videos)
+
+### What did the robot see after the camera moved?
+
+Suppose an overhead camera moves to the side of a button-pressing station. Wand3D trained a separate policy for each task, then kept its weights fixed across camera placements. There were no task demonstrations from the new view. The robot did collect **50 frames** during one arm sweep per placement. Joint readings told it where three points on the arm were in space. Matching them to the image located the camera. With the camera fixed during the task, the policy could look up the same spot on the table in both the wrist and external images <Cite id="wand3d-2026" />.
+
+The authors ran five RLBench tasks with **40 unseen simulated camera placements**, 25 attempts per task and placement. On the 20 placements outside the training range, the button policy succeeded in **500 of 500** attempts and the pickup policy lifted the block in **253 of 500**. The five-task average there was 72.5%. Every placement still gave the camera a view of the task target and robot base. A physical test would also have to find the arm in real camera images. [Camera groups and task results, table 2](https://arxiv.org/html/2612.04817v1#S6.T2) · [Try two wrist movements at the same pose count](/classical/calibration/#compare-wrist-movements)
+
+## Count the work that went into the simulator
+
+In **real-to-sim**, a recording or measurement from a physical setup helps build a simulated one. In **sim-to-real**, a policy trained or tested there is tried on hardware. MimicGen and SkillMimicGen reuse demonstrations to generate additional training trajectories. Randomizing the appearance or dynamics can widen the range of conditions covered by those trajectories <Cite id="mimicgen-2023" /> <Cite id="skillmimicgen-2024" /> <Cite id="tobin-2017" /> <Cite id="peng-2018" />.
+
+TwinScaler started with ten real demonstrations per task. It reconstructed the scene, replayed the actions to fit the physical behavior, and generated 300 simulated training trajectories per task in one comparison. Across eight tasks and four test conditions, mean physical success went from 38.13% for training on the ten real demonstrations to 77.19% for training on the 300 synthetic trajectories. A claim of transfer with zero *additional* target demonstrations would still need to disclose those first ten <Cite id="twinscaler-2026" />.
+
+Yuan and colleagues started from 70 failed runs on a physical arm. They used a simulation of each failed movement to choose an edit, then tried it on the arm. The team kept the 30 runs that finished the task and used them for training. From those same 30 starting arrangements, the updated policy finished **20 of 30**. Training longer on the original data finished **4 of 30**. Success from a new starting position is still an open question <Cite id="agentic-hill-climbing-2026" />. [Which physical runs entered training and testing?](https://arxiv.org/html/2612.05579v1#A4.SS7)
+
+A convincing image of a drawer can hide a bad joint. RoboSimReady tests whether reconstructed objects load, move and support robot interaction. SIMPLER compares policy behavior in simulation and on physical robots. Kadian and colleagues measured how well a simulator ranked navigation policies tested in the real world. These checks answer different questions about the same proposed shortcut <Cite id="robosimready-2026" /> <Cite id="simpler-2024" /> <Cite id="kadian-2019" />.
+
+A zero-shot hardware test can also use a purpose-built lab stand. [See which apple-picking trials used magnets and which used living trees](/rl-sim2real/testing-a-digital-twin/#take-the-policy-back-to-hardware).
+
+SimScale started from **one human demonstration in simulation per task**. Its largest comparison trained on 16,000 simulated trajectories per task across 160 generated assets. During evaluation the robots tried five sets of physical objects per task, with 20 attempts per set. Here zero-shot transfer describes using the trained policy on those real objects. A mug handed to the second gripper earned half credit before it reached the hook <Cite id="simscale-2026" />. [Reconstruct two mug scores](/data-hardware/scoring-task-progress/#did-the-mug-reach-the-hook) · [Physical evaluation protocol](https://arxiv.org/html/2611.41502v1#S3.SS1.p2)
+
+### Which Fast-RUA tasks count toward its 70%?
+
+Fast-RUA and the base Qwen model could use the same cameras, 3D perception and motion controls on a Franka Research 3. The authors trained Fast-RUA in simulation and gave it no physical demonstrations. Across five tasks with ten physical attempts each, Fast-RUA completed 35 of 50. The base model completed 9 of 50. On the color-matched drawers the count was 5 of 10 versus 0 of 10 <Cite id="fast-rua-2026" />.
+
+The film also shows the arm solving the Tower of Hanoi and writing an answer with a marker. Those are two additional demonstrations. The five scored tasks include placing a marker in a cup and arranging number tiles. [Five-task hardware results](https://arxiv.org/html/2612.06021v1#S4.T2) · [Checkpoint for the physical arm](/data-hardware/open-source-robotics/#which-fast-rua-checkpoint-is-for-the-physical-arm)
+
+### What did zero real demonstrations leave to do?
+
+Zhu and colleagues built a simulated copy of each of two physical tasks, then varied the lights, objects and starting poses during training. On the real robot the policy inserted a plate on **20 of 20 attempts** and put tape in a drawer on **19 of 20**. The team supplied zero real demonstrations and did no physical fine-tuning. It had already built a simulator for each job. The researchers traced the missed drawer attempt to the tape sliding deeper into the gripper than it did in simulation <Cite id="agentic-data-curation-2026" />. [The two hardware tests](https://arxiv.org/html/2612.06252v1#S4.T4)
+
+If the next job uses another type of tape, measure how far it slides during a grasp and run the same test again. A different team started its drawer model from one image and awarded half credit for putting the tape inside. [Work out how often that drawer closed](/rl-sim2real/sim2real-transfer/#how-many-drawers-did-the-robot-close)
+
+### When did real pickups change the simulator?
+
+Cléo built a simulator from one observation of the physical scene. It generated demonstrations there and trained a policy to copy them. No person demonstrated the task. The real robot still supplied feedback. When cups landed beyond the range used in simulation, Cléo widened that range before training again <Cite id="cleo-robot-dev-2026" />.
+
+The first policy picked up an object in **11 of 60 physical attempts**. The sixth succeeded in **53 of 60**. That included 29 of 30 attempts on the easier objects and 24 of 30 on the harder ones, which included keys, a bracelet and pliers. The sixth policy also succeeded in 66 of 70 simulated attempts using different objects. To measure first-time transfer, set aside a fresh object before using any of its failures to revise the simulator. [Pickup results by version and difficulty](https://cleo.blog/#pickup)
+
+### Does a partially completed task count as success?
+
+ANCHOR used a vision-language model to choose actions in five simulated household tasks without task-specific policy training. Tidying a bedroom earned a mean partial-completion score of 0.465, compared with 0.132 for the baseline. A score of 0.465 means the robot met some of the task conditions. To find out how many bedrooms it finished, count trials that met every condition <Cite id="anchor-runtime-2026" />.
+
+Four tasks were adapted for the robot. Changes included the placement of firewood and the size of the bed. Both systems faced the same adapted instances. Across all five tasks they averaged 67.3% and 26.6% of the available partial-completion score. [Task definitions and scores in table III](https://arxiv.org/html/2612.02981v1#S4.T3)
+
+A navigation policy can search an unfamiliar building and see the requested object, yet fail when it stops on the wrong side of a wall. Frontier-as-Token changed how a robot checked a possible sighting before stopping. [Compare the zero-shot stopping rules](/classical/testing-robot-navigation/#why-would-a-robot-stop-too-soon)
+
+## Design a test that could change your mind
+
+Start from the banana and plate. Hold the request fixed and move the plate to test a new layout. Then keep the layout and request the cube to test whether the robot uses the instruction. Score which object it picked and whether it reached the requested destination. ManipScope makes paired requests in the same scene. HuGEM separates reaching a goal from using the hand the instruction specified <Cite id="manipscope-2026" /> <Cite id="hugem-2026" />.
+
+Choose a test bed that changes the thing you care about. LIBERO supplies controlled task suites, CALVIN chains language instructions, RoboCasa builds simulated kitchens and RoboTwin varies simulated bimanual tasks. RoboArena evaluates policies on physical robots at different sites <Cite id="libero-2023" /> <Cite id="calvin-2021" /> <Cite id="robocasa-2024" /> <Cite id="robotwin-2-2025" /> <Cite id="roboarena-2025" />. Report whether a failed attempt could supply feedback for the next one and whether a person reset the scene. A first-attempt score and a score after practice answer different questions. If the robot stops halfway, keep its progress score alongside the finish count. [Score a held-out task in simulation](/data-hardware/scoring-task-progress/#when-almost-every-attempt-falls-short).
+
+Zero-shot retrieval can also start with the target already in the gripper. In a December study, two methods both withdrew the object in ten physical scenes. Measuring movement of the neighbours distinguished the two results <Cite id="post-grasp-retrieval-2026" />. [Read what happened to the rest of the shelf](/classical/active-perception-in-clutter/#which-way-out-moves-the-pile-less)

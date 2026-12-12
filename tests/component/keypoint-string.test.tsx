@@ -31,7 +31,7 @@ describe('KeypointString', () => {
   it('describes the drawing with the method paragraph that explains the frame', () => {
     render(<KeypointString />);
     const svg = screen.getByTestId('keypoint-drawing').querySelector('svg')!;
-    expect(document.getElementById(svg.getAttribute('aria-describedby') ?? '')).toHaveTextContent(
+    expect(document.getElementById(svg.getAttribute('aria-describedby')?.split(' ')[0] ?? '')).toHaveTextContent(
       /^The frame is that geometry made of parts, after Dürer's drawing machine\./,
     );
   });

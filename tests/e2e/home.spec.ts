@@ -85,6 +85,24 @@ function countMicroLabels(page: Page): Promise<number> {
   });
 }
 
+test('the display font preloads its Latin file once and loads its accented characters', async ({ page }) => {
+  await page.goto('/');
+  const fonts = await page.evaluate(async () => {
+    const latin = await document.fonts.load('400 32px "DM Sans"', 'Robot Wiki');
+    const extended = await document.fonts.load('600 20px "DM Sans"', 'Ž');
+    const preloads = [...document.querySelectorAll<HTMLLinkElement>('link[rel="preload"][as="font"]')]
+      .map(link => link.href).filter(url => url.includes('/fonts/dm-sans/'));
+    const requests = performance.getEntriesByType('resource').map(entry => entry.name)
+      .filter(url => url.includes('/fonts/dm-sans/'));
+    return { loaded: [...latin, ...extended].map(face => face.status), preloads, requests };
+  });
+  expect(fonts.loaded).toEqual(['loaded', 'loaded']);
+  expect(fonts.preloads).toHaveLength(1);
+  expect(fonts.preloads[0]).toMatch(/-latin\.woff2$/);
+  expect(fonts.requests.filter(url => url === fonts.preloads[0])).toHaveLength(1);
+  expect(fonts.requests.filter(url => url.endsWith('-latin-ext.woff2'))).toHaveLength(1);
+});
+
 test.describe('home page', () => {
   test('renders the Robot Wiki wordmark heading', async ({ page }) => {
     await page.goto('/');
@@ -326,15 +344,23 @@ test.describe('home page', () => {
       await expect(link).toBeVisible();
       expect(await link.getAttribute('href')).toMatch(href);
     }
-    // The market map's entry also links the recent rounds page under it.
-    const rounds = also.getByRole('link', { name: 'Recent rounds', exact: true });
-    await expect(rounds).toBeVisible();
-    expect(await rounds.getAttribute('href')).toMatch(/^\/market-map\/rounds\/?$/);
-    await expect(also.getByRole('link')).toHaveCount(7);
+    for (const [name, href] of [
+      ['Robots in 3D', '/robots-in-3d/'],
+      ['Recent rounds', '/market-map/rounds/'],
+      ['Public robotics companies', '/market-map/public/'],
+      ['Unitree Robotics', '/companies/unitree/'],
+    ] as const) {
+      const related = also.getByRole('link', { name, exact: true });
+      await expect(related).toBeVisible();
+      await expect(related).toHaveAttribute('href', href);
+    }
+    await expect(also.getByRole('link')).toHaveCount(10);
     // Six entries, a line of text under each, and no picture.
     await expect(also.getByRole('listitem')).toHaveCount(6);
     expect(await also.getByRole('img').count()).toBe(0);
-    for (const line of await also.locator('li > p').allInnerTexts()) {
+    const descriptions = also.locator('li > p:first-of-type');
+    await expect(descriptions).toHaveCount(6);
+    for (const line of await descriptions.allInnerTexts()) {
       expect(line.split(/\s+/).length).toBeGreaterThan(5);
     }
   });
@@ -520,9 +546,9 @@ test.describe('home page', () => {
     const about = page.locator('#main-content');
     expect((await about.textContent()) ?? '').not.toMatch(/atlas/i);
     const guide = page.getByRole('region', { name: 'Reading the wiki' });
-    await expect(guide.getByText(/reading order/i).first()).toBeVisible();
+    await expect(guide).toContainText('within a domain later articles assume the earlier ones');
     await expect(guide.getByText(/prerequisite/i).first()).toBeVisible();
-    await expect(guide.getByText(/citation chip/i).first()).toBeVisible();
+    await expect(guide).toContainText('Each citation links to its source');
     await guide
       .getByRole('link', { name: 'Action Chunking (ACT and ALOHA)', exact: true })
       .click();

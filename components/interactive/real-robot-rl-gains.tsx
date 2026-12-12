@@ -37,7 +37,7 @@ const PHASES: readonly Preset<PhaseId>[] = [
 export const DEFAULT_PHASE: PhaseId = 'after';
 
 const WIDTH = 340;
-const HEIGHT = 238;
+const HEIGHT = 248;
 const PLOT_LEFT = 116;
 const PLOT_RIGHT = 328;
 const ROW_TOP = 34;
