@@ -255,7 +255,7 @@ test.describe('home front page', () => {
     expect(response?.status(), href).toBe(200);
   });
 
-  test('carries no scene and loads no 3D kit: the explainers are one text link with their count', async ({
+  test('links to the 3D lessons from Contents and the directory without loading a scene or the 3D kit', async ({
     page,
   }) => {
     const kit: string[] = [];
@@ -286,8 +286,8 @@ test.describe('home front page', () => {
       ).toBe(false);
     }
     const links = page.locator('main a[href="/how-robots-work/"]');
-    await expect(links).toHaveCount(1);
-    await expect(links).toHaveText('How robots work');
+    await expect(links).toHaveCount(2);
+    await expect(links).toHaveText(['Learn robotics in 3D', 'How robots work']);
     await expect(page.locator('main [data-also="how-robots-work"]')).toContainText(
       `${EXPLAINER_ORDER.length} short explainers you can turn in 3D.`,
     );

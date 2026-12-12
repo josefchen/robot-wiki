@@ -66,9 +66,13 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
   manipulation: {
     name: 'Manipulation & Learned Policies',
     description:
-      'Manipulation is how robots handle objects. A learned policy uses sensor readings to choose the next move.',
-    readingOrder:
-      'Start with behavior cloning, then compare policies and test what they learned.',
+      'Robot learning is training robots to choose actions from examples or feedback.',
+    fact: {
+      article: 'manipulation/action-chunking',
+      text: 'Two robot arms learned to open a condiment cup from human demonstrations',
+      citationId: 'act-aloha-2023',
+    },
+    readingOrder: 'Start with behavior cloning.',
     related: ['/frontier/generalization/', '/data-hardware/datasets/', '/world-models/'],
   },
   'rl-sim2real': {
@@ -297,7 +301,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'robot-learning-roadmap',
     'Robot Learning Curriculum for ML Engineers',
-    'A dependency-ordered route from supervised learning to real robot policies.',
+    'From coordinate frames to a first policy experiment.',
   ],
   [
     'manipulation',

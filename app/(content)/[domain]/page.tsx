@@ -187,11 +187,15 @@ export default async function DomainLandingPage({
       <div data-pagefind-body>
         {/* The discovery representative surface declares its material. */}
         <header {...materialAttributes('paper')} className="mb-16 material-paper">
-          <h1 data-tektur-role="page-h1" className="display-h1">
+          <h1
+            data-tektur-role="page-h1"
+            data-pagefind-meta={domain === 'manipulation' ? `title:${domainSeoTitle(domain)}` : undefined}
+            className="display-h1"
+          >
             {meta.name}
           </h1>
           <p className="page-lead mt-[30px]">
-            {meta.description}
+            <span data-pagefind-meta="summary">{meta.description}</span>
             {meta.fact ? (
               <>
                 {' '}

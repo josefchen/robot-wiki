@@ -184,6 +184,9 @@ test.describe('home page', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
     await insideFirstViewport(search, 'search box on a phone', 844);
+    const lesson = contents.getByRole('link', { name: 'Learn robotics in 3D' });
+    await expect(lesson).toHaveAttribute('href', '/how-robots-work/');
+    await insideFirstViewport(lesson, 'first robotics lesson on a phone', 844);
     await insideFirstViewport(firstDomain.locator('.contents-name'), 'first field name on a phone', 844);
     await insideFirstViewport(firstDomain.getByRole('listitem').first(), 'first article on a phone', 844);
   });
