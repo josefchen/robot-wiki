@@ -105,7 +105,7 @@
 }
 
 /*
- * A single boundary groups a figure with its controls and caption.
+ * Space groups each figure with its controls and caption.
  * The heading comes first in the DOM. Flex order places it directly
  * under the drawing as the first line of the visible caption.
  */
@@ -150,10 +150,10 @@ figure[data-figure-kind='official-mark'] {
   display: flex;
   flex-direction: column;
   margin-block: 32px 40px;
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: 0;
   background: none;
-  padding: 24px 24px 18px;
+  padding: 0;
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 13px;
@@ -173,8 +173,8 @@ figure[data-figure-kind='official-mark'] {
   figure[data-figure-kind='photograph'],
   figure[data-figure-kind='paper-figure'],
   figure[data-figure-kind='official-mark'] {
-    padding: 16px 16px 14px;
-    margin-block: 28px 32px;
+    padding: 0 12px;
+    margin-block: 32px 40px;
   }
 
   /* Spend the frame's side padding on the drawing, as anatomy stages do.
@@ -302,8 +302,7 @@ figure[data-figure-kind] > [data-image-credit] a[href] {
   text-underline-offset: 2px;
 }
 
-/* Photographs, paper figures and marks: the picture sits square inside the
-   box above the caption block. A paper figure is shown whole,
+/* Photographs, paper figures and marks sit above the caption block. A paper figure is shown whole,
    uncropped, on its own white ground. */
 figure[data-figure-kind] > [data-photo-frame],
 figure[data-figure-kind] > [data-photo-frame] img {
