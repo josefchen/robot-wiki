@@ -243,6 +243,8 @@ test('a reader can change the backlog and capacity independently by keyboard', a
   const table = figure.getByRole('table');
   await expect(table.getByRole('row', { name: 'Keep last 10 3 300' })).toBeVisible();
   await expect(table.getByRole('row', { name: 'Keep newest 12 0' })).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 740 });
+  expect(await table.evaluate(t => t.getBoundingClientRect().width - t.parentElement!.clientWidth)).toBeLessThanOrEqual(1);
 });
 
 test('each displayed action command predicts its word, decoded centre and signed change', async ({ page }) => {

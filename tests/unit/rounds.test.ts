@@ -317,9 +317,12 @@ describe('totals', () => {
   it('reconciles the disclosed USD rounds against the November snapshot', () => {
     const usdOnly = closedRoundsInWindow().filter((r) => r.currency === 'USD');
     const previous = 13_646_800_000;
-    const entered = 100_000_000 + 6_000_000 + 48_000_000 + 40_000_000 + 43_000_000 + 5_000_000;
-    const left = 1_918_550_000;
+    const entered = 100_000_000 + 6_000_000 + 48_000_000 + 40_000_000 + 43_000_000 + 5_000_000 + 126_000_000;
+    // The December 12 window also drops Cambridge Aerospace, Neros, Noosphere and Alloy.
+    const left = 1_918_550_000 + 300_000_000 + 250_000_000 + 10_250_000 + 8_000_000;
     expect(total(usdOnly)).toBe(previous + entered - left);
+    expect(usdOnly.filter(row => row.company === 'Mecka AI').map(row => [row.round, row.amount]))
+      .toEqual(expect.arrayContaining([['Series B', 60_000_000], ['Series C', 126_000_000]]));
     const byKey = new Map(closedRoundsInWindow().map((row) => [row.company, row]));
     expect(byKey.get('Applied Impact Robotics')).toMatchObject({ amount: 5_000_000, leadInvestors: ['Chrysalix Venture Capital'], valuation: 'not disclosed' });
     expect(byKey.get('MegaRobo')).toMatchObject({ date: '2026-11-18', amountIsApproximate: 'nearly', leadInvestors: [] });
@@ -407,7 +410,6 @@ describe('UK and Europe', () => {
       [
         'aqura-systems',
         'bioliberty',
-        'cambridge-aerospace',
         'cloudnc',
         'danu',
         'extend-robotics',

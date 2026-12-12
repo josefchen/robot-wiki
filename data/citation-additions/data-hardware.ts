@@ -7,6 +7,11 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'unitree-robot-skills-2026', title: 'Unitree RobotSkills',
+    authors: ['Unitree Robotics'], year: 2026, venue: 'GitHub, December 12 snapshot', accessedOn: '2026-12-12',
+    url: 'https://github.com/unitreerobotics/unitree_robotskills/tree/8385ad7a61231e981c3d51e15f08530927affc29', type: 'docs',
+  },
+  {
     id: 'rechtman-robot-corpus-2026', title: 'There is no internet for robots',
     authors: ['Yoni Rechtman'],
     year: 2026, venue: '99% Derisible, December 10', accessedOn: '2026-12-12',

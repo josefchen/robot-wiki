@@ -658,6 +658,21 @@ export const DEVELOPMENTS: readonly Development[] = [
     reading: { href: '/frontier/agentic-robotics/#what-changed-with-gpt-63-astra', label: 'Follow a cap behind a gripper' },
   },
   {
+    id: 'unitree-robot-skills', date: '2026-12-11', area: 'models',
+    what: 'Unitree released RobotSkills, a library of instructions and tools for robot agents.',
+    means: 'The public files cover 18 skills, including navigation shared by two robots',
+    doesNotMean: 'Unitree says six R1-D household skills still await full hardware testing',
+    sourceUrl: 'https://github.com/unitreerobotics/unitree_robotskills/tree/8385ad7a61231e981c3d51e15f08530927affc29',
+    sourceTitle: 'Unitree RobotSkills, December 12 snapshot',
+    sourceType: 'primary', wording: 'End-to-end hardware validation of the six R1-D household skills is pending.',
+    alsoCited: [{
+      sourceUrl: 'https://x.com/UnitreeRobotics/status/2131336838388515136',
+      sourceTitle: 'Unitree release announcement, December 11',
+      sourceType: 'primary', wording: 'Unitree RobotSkills: Fully Open-Sourced, Continuously Updated',
+    }],
+    reading: { href: '/data-hardware/open-source-robotics/#which-unitree-skills-have-run-on-hardware', label: 'Inspect one household skill' },
+  },
+  {
     id: 'pyrua-tower', date: '2026-12-10', area: 'models',
     what: 'PyRUA-Coder stacked four blocks in the pictured order in seven of ten physical attempts.',
     means: 'Two Franka arms worked from a photo taken in another room after training in simulation',
@@ -932,6 +947,16 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceType: 'primary',
     wording: 'more than 2,600 machines installed or in production across 25 countries',
     reading: { href: '/data-hardware/industrial-deployment/#how-many-machines-ran-this-shift', label: 'Count the machines active on a shift' },
+  },
+  {
+    id: 'sunday-memo-folding', date: '2026-12-03', area: 'deployments',
+    what: 'Sunday says Memo folded laundry without remote control for 99.8% of task time in 20 homes.',
+    means: 'The company counted time across 121 folding missions involving 1,860 garments',
+    doesNotMean: 'Even a brief intervention could leave a mission dependent on a person',
+    sourceUrl: 'https://www.sunday.ai/blog/beta',
+    sourceTitle: 'Sunday Robotics, Bringing Intelligence Home',
+    sourceType: 'primary', wording: 'without teleoperator control for 99.8% of task time',
+    reading: { href: '/frontier/agentic-robotics/#what-does-998-measure', label: 'Distinguish time from unaided missions' },
   },
   {
     id: 'dexscale-cross-engine',

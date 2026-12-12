@@ -7,7 +7,6 @@ order: 8
 status: published
 lastReviewed: "2026-12-12"
 citations:
-  - flowdpg-skild-2026
   - robot-harness-study-2026
   - gpt-63-astra-launch-2026
   - gpt-63-astra-model-2026
@@ -26,6 +25,7 @@ citations:
   - robota-rsi-2026
   - agentic-hill-climbing-2026
   - pyrua-coder-2026
+  - flowdpg-skild-2026
   - fast-rua-2026
   - fast-rua-release-2026
   - memjev-2026
@@ -33,6 +33,8 @@ citations:
   - nvidia-astranomy-2026
   - unified-rua-2026
   - spec-rua-2026
+  - unitree-avatar-guardian-2026
+  - sunday-memo-beta-2026
   - robot-daily-exam-2026
   - embodied-self-improvement-2026
   - roboarcade-completion-2026
@@ -98,7 +100,7 @@ Watch what crosses the boundary between the agent and the robot. The word *agent
 
 A coding agent can read a camera image and write a short program for the gripper. The surrounding software, often called the *harness*, supplies the camera views, tools, limits and error messages. In a simulated RoboDojo comparison, changing the harness took the original GPT-6 Astra from 29.7 to 50.3 points <Cite id="justrua-2026" />. A larger study varied the tools and controllers across eight simulated benchmarks. The best arrangement depended on which model wrote the code and which controller ran it <Cite id="robot-harness-study-2026" />.
 
-The effect can be as simple as supplying one missing function. In a physical toy pickup test, GPT-6 Astra lifted the toy in **0 of 3 attempts** with its own code and **3 of 3** with a grasp script written by a person <Cite id="sensenova-astra-2026" />. Ask for the list of functions the model could call before crediting it with learning to grasp.
+The effect can be as simple as supplying one missing function. In a physical toy pickup test, GPT-6 Astra lifted the toy in **0 of 3 attempts** with its own code and **3 of 3** with a grasp script written by a person <Cite id="sensenova-astra-2026" />. Ask for the list of functions the model could call before crediting it with learning to grasp. [Inspect the instructions in Unitree’s skill library](/data-hardware/open-source-robotics/#which-unitree-skills-have-run-on-hardware).
 
 ### Choose a skill
 
@@ -133,6 +135,12 @@ Measure three intervals when a cap starts to slip.
 3. **From the request to the finished job.** SpecRUA prepares likely tool calls while the robot moves. It still waits for the new observation to finish the call. Its authors report up to 19% less elapsed time on two simulated benchmarks <Cite id="spec-rua-2026" />.
 
 A camera queue can make even a fast decision stale. [Change how many frames arrive before the next read](/classical/ros2-for-ml-engineers/#qos-decides-which-messages-reach-the-policy) and check how old the next image is when the controller reads it.
+
+### What does 99.8% measure?
+
+Two robot announcements used the same number. Unitree reported a **maximum synchronization rate of 99.8%** for its Guardian teleoperation system. A person supplies the movement. The company also reported a minimum delay of 80 milliseconds <Cite id="unitree-avatar-guardian-2026" />.
+
+Sunday reported that Memo spent **99.8% of folding time without a remote operator** across 121 laundry missions in 20 homes. The families came from its beta waitlist <Cite id="sunday-memo-beta-2026" />. A short intervention in every mission and a long intervention in one mission could take the same total time. To count unaided missions, ask how many needed any help at all.
 
 ## What did the agent remember overnight?
 

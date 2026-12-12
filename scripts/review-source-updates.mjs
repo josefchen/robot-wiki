@@ -6,7 +6,7 @@ import { checkMarketWriting } from './review-market-writing.mjs';
 
 const exec = promisify(execFile);
 const recentUrl = 'https://arxiv.org/list/cs.RO/recent?show=2000';
-const focus = /\b(?:zero[- ]shot|one[- ]shot|few[- ]shot|sim[- ]to[- ]real|real[- ]to[- ]sim|sim2real|real2sim|digital twins?|open[- ](?:source|hardware|weights?)|startups?)\b/gi;
+const focus = /\b(?:zero[- ]shot|one[- ]shot|few[- ]shot|sim[- ]to[- ]real|real[- ]to[- ]sim|sim2real|real2sim|digital twins?|open[- ](?:source|hardware|weights?)|startups?|agentic|robot[- ](?:use|dev(?:elopment)?)(?: agents?)?|coding agents?|embodied agents?|(?:robot|policy|skill) orchestration|(?:py|spec|just|fast|flash|unified|open)?-?rua|robot daily exam|aa-robotics|robodojo|robocurve|gpt[- ]?6(?:\.\d+)? astra)\b/gi;
 const revision = /^[a-f0-9]{40}$/i;
 
 function topicTerms(text) {

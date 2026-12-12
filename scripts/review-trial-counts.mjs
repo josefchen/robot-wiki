@@ -10,7 +10,7 @@ import { checkCrossformerFlight, checkFrontierStops, checkLightNav, checkParkour
 import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkArenaVotes, checkCanReplays, checkCartonArchive, checkCueBridgePairs, checkDexScale, checkGeminiTasks, checkHumanCuePairs, checkTeachingInterfaces } from './review-task-results.mjs';
 import { checkGripWorld, checkPlannerWait, checkRobotZeroSelection } from './review-world-models.mjs';
-import { checkBowlCollection, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkMoonlakeSorts, checkRetestedArrangements, checkTactileTrials, checkTouchTwin, checkWorldLabsCheckpoints } from './review-transfer-evidence.mjs';
+import { checkBowlCollection, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkMoonlakeSorts, checkRetestedArrangements, checkSixEasyTasks, checkTactileTrials, checkTouchTwin, checkWorldLabsCheckpoints } from './review-transfer-evidence.mjs';
 import { checkConsecutiveChunks, checkFastRuaRelease, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution, checkSeeingTouch, checkTianjiGrasp } from './review-execution-evidence.mjs';
 import { checkBuildVideoQuote, checkClipRemoval, checkDataFarmCosts, checkEgoHomePlate, checkGelloParts, checkIndexPayout, checkKonveryCapacity, checkMarketPrices, checkPaidDelivery, checkPerceptronTimeline, checkQualifiedMinutes, checkQuoteTerms, checkReviewScores, checkScoredAttempts, checkShiftPayUnits, checkWeldingExamples } from './review-market-prices.mjs';
 import { checkAgiBotAttempts, checkArenaRecordings, checkBridgeCollection, checkBridgeStartingPositions, checkCameraFault, checkEpicNarration, checkGeneratedClipDecisions, checkHeirSessions, checkNestedSample, checkRoboMindCounts, checkRosettaPresses, checkSpaceGraspArchive, checkTriRecordingHours, checkWakeFields } from './review-dataset-evidence.mjs';
@@ -338,6 +338,7 @@ export async function checkTrialCounts() {
     ['content/data-hardware/datasets.mdx', body => checkHeirSessions(body, readPublic)],
     ['content/manipulation/bc-foundations.mdx', body => checkAriseEdits(body, readPublic)],
     ['content/frontier/zero-shot-and-one-shot.mdx', body => checkRetestedArrangements(body, readPublic)],
+    ['content/frontier/agentic-robotics.mdx', body => checkSixEasyTasks(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkWakeFields(body, readPublic)],
     ['content/data-hardware/datasets.mdx', body => checkRosettaPresses(body, readPublic)],
     ['content/data-hardware/datasets.mdx', body => checkBridgeCollection(body, readPublic)],

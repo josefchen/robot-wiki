@@ -591,25 +591,25 @@ const entries: Array<[Domain, string, string, string]> = [
     'frontier',
     'dexterity',
     'Dexterity',
-    'Contact-rich manipulation, touch sensing, in-hand reorientation and deformables.',
+    'How touch guides a grasp.',
   ],
   [
     'frontier',
     'generalization',
     'Generalization',
-    "From pi0.5's three unseen homes to Helix 2.5's 30.",
+    "Can a robot handle unfamiliar homes?",
   ],
   [
     'frontier',
     'competing-theses',
     'Competing Theses',
-    'Seven bets on how robot intelligence gets built.',
+    'Seven bets on robot learning.',
   ],
   [
     'frontier',
     'bear-case',
     'The Bear Case',
-    'Why this could be another robotics winter.',
+    'Could robotics funding dry up?',
   ],
   [
     'frontier',
@@ -627,7 +627,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'frontier',
     'agentic-robotics',
     'Agentic Robotics',
-    'Which decisions can a robot make and check for itself?',
+    'What can a robot verify?',
   ],
   [
     'adjacent',

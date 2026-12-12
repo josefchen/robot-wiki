@@ -7,6 +7,7 @@ order: 11
 status: published
 lastReviewed: "2026-12-12"
 citations:
+  - unitree-robot-skills-2026
   - ego2multi-code-2026
   - ego2multi-2026
   - roboarena-july-snapshot-2026
@@ -245,6 +246,12 @@ Across the selected runs, 2,593 reached 12 cm and 2,561 held that height for fou
 Light Origins published inference code and a LightNav-0.5 checkpoint. The checkpoint includes separate action codebooks for route following and target tracking. Choose the task when loading the model so its output is decoded with the corresponding codebook <Cite id="lightnav-code-2026" />. [Inspect the checkpoint files](https://huggingface.co/LightOriginsHQ/LightNav-0.5/tree/d8381d9e445f4ac6d9c8efc5c49c2c5b1c1f825a)
 
 Both downloads use the Light License. Under its commercial terms, a user and its affiliates need a separate written licence before exceeding either **50 cumulative physical devices** or **US\$100,000 in cumulative recognised revenue**. An integrated device counts at its full sale price. The licence also specifies attribution thresholds and exceptions. The team’s evaluation and a reader’s permission to deploy the model are separate things to check <Cite id="lightnav-model-licence-2026" />. [Read the licence](https://huggingface.co/LightOriginsHQ/LightNav-0.5/blob/d8381d9e445f4ac6d9c8efc5c49c2c5b1c1f825a/LICENSE) · [Reconstruct the navigation score](/classical/testing-robot-navigation/#who-gave-the-robot-the-route)
+
+### Which Unitree skills have run on hardware?
+
+Unitree released RobotSkills on December 11. Its [skill directory](https://github.com/unitreerobotics/unitree_robotskills/tree/8385ad7a61231e981c3d51e15f08530927affc29/skills) contains 18 entries. Seventeen have a top-level instruction file called `SKILL.md`. The shared navigation package has a README instead. The library uses Apache-2.0 and preserves separate licenses for bundled third-party code <Cite id="unitree-robot-skills-2026" />.
+
+Look up the R1-D skill for putting an empty bottle in a bin. The files tell an agent how to approach the task. Unitree says full hardware validation is still pending for six R1-D household skills. To estimate reliability, ask for the number of attempts on the chosen robot and how many ended with the bottle in the bin. [Check how to count a physical attempt](/frontier/agentic-robotics/#count-the-attempts-that-went-wrong).
 
 ### Which Fast-RUA checkpoint is for the physical arm?
 

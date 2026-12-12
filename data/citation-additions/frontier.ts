@@ -7,6 +7,16 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'sunday-memo-beta-2026', title: 'Bringing Intelligence Home',
+    authors: ['Sunday Team'], year: 2026, venue: 'Sunday Robotics, December 3', accessedOn: '2026-12-12',
+    url: 'https://www.sunday.ai/blog/beta', type: 'blog',
+  },
+  {
+    id: 'unitree-avatar-guardian-2026', title: 'Unitree Embodied Avatar V3.0 Guardian',
+    authors: ['Unitree Robotics'], year: 2026, venue: 'X, November 27', accessedOn: '2026-12-12',
+    url: 'https://x.com/UnitreeRobotics/status/2126265784045584442', type: 'blog',
+  },
+  {
     id: 'gpt-63-astra-launch-2026', title: 'Introducing GPT-6.3 Astra',
     authors: ['OpenAI'],
     year: 2026, venue: 'OpenAI, December 11', accessedOn: '2026-12-12',

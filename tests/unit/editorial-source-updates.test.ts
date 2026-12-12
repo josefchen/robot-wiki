@@ -8,7 +8,7 @@ import { DEVELOPMENTS } from '../../data/now.ts';
 import { checkSourceUpdates, gitProjectHead, collectProjects, currentPaperStatus, parseRoboticsListing, reviewDatedReadings } from '../../scripts/review-source-updates.mjs';
 import { checkGuidedTouch, checkPushTExecution } from '../../scripts/review-execution-evidence.mjs';
 import { checkAriseEdits } from '../../scripts/review-action-evidence.mjs';
-import { checkRetestedArrangements } from '../../scripts/review-transfer-evidence.mjs';
+import { checkRetestedArrangements, checkSixEasyTasks } from '../../scripts/review-transfer-evidence.mjs';
 import { checkNestedSample, checkSpaceGraspArchive, checkWakeFields } from '../../scripts/review-dataset-evidence.mjs';
 import { checkMarketWriting } from '../../scripts/review-market-writing.mjs';
 import { checkKonveryCapacity } from '../../scripts/review-market-prices.mjs';
@@ -114,6 +114,47 @@ const atomEntry = (paper: string, summary: string) => '<entry><id>http://arxiv.o
 const atomFeed = (entries: string) => '<feed xmlns="http://www.w3.org/2005/Atom">' + entries + '</feed>';
 
 afterEach(() => vi.unstubAllGlobals());
+
+it('finds agent and harness papers without requiring a transfer or release keyword', () => {
+  for (const title of ['Agentic robotics', 'Robot‑Use Agents', 'Robot-Dev Agents', 'GPT-6.3 Astra', 'SpecRUA: speculative control', 'Policy orchestration']) {
+    const { entries } = parseRoboticsListing(listing.replace('One-shot pose estimation', title));
+    expect(entries[0].requestedTopic, title).toBe(true);
+  }
+  expect(parseRoboticsListing(listing.replace('One-shot pose estimation', 'Gripper geometry')).entries[0].requestedTopic).toBe(false);
+});
+
+it('recounts the named Robocurve release and rejects duplicated attempts, changed grading and shifted passes', async () => {
+  const article = readFileSync(new URL('../../content/frontier/agentic-robotics.mdx', import.meta.url), 'utf8');
+  const tasks = ['Backpack', 'Bottle', 'Container', 'Envelope', 'Padlock', 'Ziplock'];
+  const runs = tasks.flatMap(task => Array.from({ length: 20 }, (_, i) => ({
+    task, trial: i + 1, score: Number(task === 'Bottle' && [10, 17].includes(i + 1)), id: task + i,
+    grading: task === 'Backpack' && i < 15 ? 'Human-labeled' : 'Autograded', mode: 'fast', effort: 'high',
+    model: 'codex-gpt-6.3-astra', benchmark: 'six-easy-tasks-v1', source: 'six-easy-tasks-codex-gpt-6-3-astra-2026-12-11',
+  })));
+  runs.push({ ...runs[0], source: 'later-batch', score: 1 });
+  function archive() {
+    const fields = Object.keys(runs[0]) as Array<keyof typeof runs[number]>;
+    const columns = fields.map(field => {
+      const values = runs.map(row => row[field]);
+      const dictionary = [...new Set(values)];
+      return field === 'id' || field === 'score' ? { values } : { dictionary, indices: values.map(value => dictionary.indexOf(value)) };
+    });
+    return '<script id="runs-data" type="application/json">' + JSON.stringify({ fields, columns, count: runs.length }) + '</script>';
+  }
+  const check = () => checkSixEasyTasks(article, archive);
+  expect(await check()).toMatchObject({ matches: true, trials: 120, passes: 2, bottleTrials: [10, 17] });
+  runs[1].trial = 1;
+  expect((await check()).matches).toBe(false);
+  runs[1].trial = 2;
+  runs[29].grading = 'Human-labeled';
+  expect((await check()).matches).toBe(false);
+  runs[29].grading = 'Autograded';
+  runs[29].score = 0;
+  runs[30].score = 1;
+  expect((await check()).matches).toBe(false);
+  await expect(checkSixEasyTasks(article, () => '<p>Unavailable</p>')).rejects.toThrow('Missing Robocurve');
+});
+
 
 it('records the source URL and DNS error after a retry fails', async () => {
   const url = 'https://publisher.example/data-prices';

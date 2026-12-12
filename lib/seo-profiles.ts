@@ -536,7 +536,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['robot generalization', 'zero-shot robot unseen homes', 'generalist robot policy'],
   },
   '/frontier/agentic-robotics/': {
-    title: 'Agentic Robotics and GPT-6.3 Astra on Physical Robots',
+    title: 'Agentic Robotics and GPT-6.3 Astra',
     headTerm: 'agentic robotics',
     description: 'Agentic robotics explained through GPT-6.3 Astra. Compare two physical robot tests, count the bottle passes and see what a camera can prove about the cap.',
     queries: ['agentic robotics', 'robot-use agents', 'GPT-6.3 Astra robotics'],

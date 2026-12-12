@@ -76,12 +76,12 @@ export function QosQueueAge({ className }: { className?: string }) {
               ) : 'Queue empty'}
             </dd>
           </dl>
-          <StageReadout className="mt-4" aria-atomic="true">
+          <StageReadout className="pt-3" aria-atomic="true">
             {next === null ? 'No frame to read yet.' : `Frame ${next} is ${age} milliseconds old at this read.`}
           </StageReadout>
         </FigureStage>
       }
-      caption="One frame in a ten-place queue can be fresh. Once the queue fills, each new frame displaces the oldest. The ten remaining frames always span nine intervals, or 300 milliseconds."
+      caption="One frame in a ten-place queue can be fresh. Ten frames span nine intervals, or 300 milliseconds at this rate."
       method={
         <>
           <div>
@@ -91,7 +91,7 @@ export function QosQueueAge({ className }: { className?: string }) {
           </div>
           <ChartDescription form="table" open description={describe(arrivals, history.capacity)}
             summary={`Compare both capacities after ${arrivals} ${arrivals === 1 ? 'arrival' : 'arrivals'}`}
-            rowHeader="Queue capacity" columns={[{ header: 'Frame to read' }, { header: 'Age (milliseconds)', numeric: true }]}
+            rowHeader="Queue" columns={[{ header: 'Next frame' }, { header: 'Age (ms)', numeric: true }]}
             rows={HISTORY.map(option => {
               const reading = queueAtRead(arrivals, option.capacity);
               return { label: option.label, values: [reading.next ?? 'None', reading.age ?? 'No reading'] };

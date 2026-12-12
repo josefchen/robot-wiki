@@ -3,6 +3,60 @@ import { JSDOM } from 'jsdom';
 import { DEVELOPMENTS } from '../data/now.ts';
 import { paperRows } from './review-action-evidence.mjs';
 
+// Robocurve adds other models and reruns to this archive. Recount the named
+// release in full so a changed mode or a duplicate cannot quietly drop out.
+export async function checkSixEasyTasks(body, read) {
+  const url = 'https://robocurve.org/all-runs/';
+  const source = 'six-easy-tasks-codex-gpt-6-3-astra-2026-12-11';
+  const dom = new JSDOM(await read(url));
+  try {
+    const data = dom.window.document.getElementById('runs-data')?.textContent;
+    if (!data) throw new Error('Missing Robocurve trial archive.');
+    const { fields, columns, count } = JSON.parse(data);
+    const column = name => {
+      const field = columns[fields.indexOf(name)];
+      if (!field || !Number.isSafeInteger(count) || (field.values ?? field.indices)?.length !== count) {
+        throw new Error('Incomplete Robocurve column: ' + name);
+      }
+      return i => field.values ? field.values[i] : field.dictionary[field.indices[i]];
+    };
+    const batch = column('source');
+    const names = ['id', 'model', 'benchmark', 'mode', 'effort', 'task', 'trial', 'score', 'grading'];
+    const getters = names.map(name => [name, column(name)]);
+    const runs = [];
+    for (let i = 0; i < count; i++) {
+      if (batch(i) === source) runs.push(Object.fromEntries(getters.map(([name, get]) => [name, get(i)])));
+    }
+    if (!runs.length) throw new Error('Missing Six Easy Tasks release ' + source);
+    const tasks = ['Backpack', 'Bottle', 'Container', 'Envelope', 'Padlock', 'Ziplock'];
+    const perTask = 20;
+    const trials = runs.length;
+    const passes = runs.filter(row => row.score === 1);
+    const bottleTrials = passes.filter(row => row.task === 'Bottle').map(row => row.trial).sort((a, b) => a - b);
+    const auto = runs.filter(row => row.grading === 'Autograded').length;
+    const valid = runs.every(row => row.id && row.benchmark === 'six-easy-tasks-v1' &&
+      row.model === 'codex-gpt-6.3-astra' && row.mode === 'fast' && row.effort === 'high' &&
+      tasks.includes(row.task) && Number.isInteger(row.trial) && row.trial >= 1 && row.trial <= perTask &&
+      [0, 1].includes(row.score) && ['Autograded', 'Human-labeled'].includes(row.grading));
+    const complete = trials === tasks.length * perTask && new Set(runs.map(row => row.id)).size === trials &&
+      new Set(runs.map(row => row.task + ':' + row.trial)).size === trials;
+    const story = DEVELOPMENTS.find(row => row.id === 'six-easy-astra');
+    const matches = valid && complete && passes.length === 2 && bottleTrials.join(',') === '10,17' &&
+      passes.every(row => row.grading === 'Autograded') && auto === 105 &&
+      body.includes(story.sourceUrl) && story.wording === source &&
+      story.what.includes('two of ' + trials + ' physical attempts') &&
+      body.includes(passes.length + ' passes in ' + trials + ' attempts') &&
+      [body, story.means].every(text => text.includes('Bottle trials ' + bottleTrials.join(' and '))) &&
+      body.includes('Both were graded automatically') && body.includes('each task has ' + perTask + ' attempts') &&
+      body.includes(100 * bottleTrials.length / perTask + '% on the bottle') &&
+      body.includes((100 * passes.length / trials).toFixed(1) + '% overall');
+    return { url, source, unit: 'scored attempts on physical robot arms', trials, auto, passes: passes.length, bottleTrials, matches };
+  } finally {
+    dom.window.close();
+  }
+}
+
+
 export async function checkRetestedArrangements(body, read) {
   const url = 'https://arxiv.org/html/2612.05579v1#A4.SS7';
   const dom = new JSDOM(await read(url));
