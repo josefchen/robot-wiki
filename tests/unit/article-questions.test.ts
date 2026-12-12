@@ -24,7 +24,8 @@ describe('article question directory', () => {
     expect(links.map(({ label }) => label)).toEqual([
       expect.stringMatching(/Mars rovers/), expect.stringMatching(/humanoids.*whole-body/),
       expect.stringMatching(/cite.*OpenVLA/), expect.stringMatching(/PACE.*moves/),
-      expect.stringMatching(/System 1 and System 2/), expect.stringMatching(/GELLO.*cost/),
+      expect.stringMatching(/System 1 and System 2/), expect.stringMatching(/Physical Intelligence.*download/),
+      expect.stringMatching(/GELLO.*cost/),
       expect.stringMatching(/robot arms reach.*return to the same spot/),
       expect.stringMatching(/knowledge insulation.*training steps.*clear a table/),
       expect.stringMatching(/test whether a video world model responds/),
