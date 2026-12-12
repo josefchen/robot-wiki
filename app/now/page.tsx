@@ -77,7 +77,7 @@ function RoboticsPosts() {
               <div>
                 <SourceLink url={url} title={title} label={title} className="text-[16px] font-medium" />
                 <p className="mt-1.5 text-[15px] leading-relaxed">
-                  {note}{reference && <> <SourceLink {...reference} label={reference.title} /></>}
+                  {reference && <><SourceLink {...reference} label={reference.title} />{' '}</>}{note}
                 </p>
               </div>
             </li>

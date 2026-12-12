@@ -102,7 +102,7 @@ export default {
             await stage.view([0.2, 0.14, 0.02], [0.28, 0.3, 1.0], 1.0);
             await ui.predict({ question: 'Which motor works hardest?', answer: 'shoulder_lift',
               options: [{ id: 'gripper', label: 'Gripper' }, { id: 'wrist_flex', label: 'Wrist bend' }, { id: 'elbow_flex', label: 'Elbow' }, { id: 'shoulder_lift', label: 'Shoulder lift' }],
-              explain: 'Gravity has the most leverage at the shoulder. Tuck the arm in to shorten the lever arm.' });
+              explain: 'The shoulder supports the weight of every link beyond it. Tuck the arm in to see how much less torque it needs.' });
             reach.show(true); showLoads();
           } },
         { text: STEP_TEXT[3],
