@@ -233,11 +233,11 @@ export const ADDITIONS: Citation[] = [
     year: 2026, venue: 'arXiv preprint', arxiv: '2612.02664', url: 'https://arxiv.org/abs/2612.02664', type: 'paper',
   },
   {
-    id: 'zero-tracker-2026', title: 'Zero-Tracker: Enabling Zero-Shot Cross-Embodiment Whole-Body Tracking via Dual-Space Jacobian Transformers',
+    id: 'zero-tracker-2026', title: 'Zero-Tracker: Enabling Zero-Shot Cross-Embodiment Humanoid Whole-Body Tracking via Dual-Space Jacobian Transformers',
     authors: ['Yifei Huang', 'Yazhao Yang', 'Zhihui Cai', 'Xiaolong Wu', 'Weijia Li', 'Tianle Shi', 'Ji Jin',
       'Zihao Liu', 'Jianzhuang Zhao', 'Songlin Dong', 'Xinyuan Chang', 'Yihong Gong', 'Dian Shen', 'Zhiheng Ma'],
     year: 2026, venue: 'arXiv preprint', arxiv: '2612.05294',
-    url: 'https://arxiv.org/abs/2612.05294', type: 'paper',
+    url: 'https://arxiv.org/abs/2612.05294v2', type: 'paper',
   },
   {
     id: 'demoflow-2026', title: 'DemoFlow: From One Demonstration to Unseen Interactions via 3D Flow',

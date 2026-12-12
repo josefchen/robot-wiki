@@ -6,7 +6,7 @@ slug: evaluation
 order: 7
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-12"
 citations:
   - gripworld-2026
   - world-model-survey-2026
@@ -101,7 +101,7 @@ DreamGen Bench checks whether the quality of generated training videos predicts 
 <span id="level-1-one-step-action-sensitivity" />
 ## Level 1: open models often fail to follow a changed action
 
-Vary one action dimension from the same starting state. Measure how much the task outcome changes and in which direction. A gripper moving in empty space can leave an object still under both commands. The [worked block example](/world-models/model-based-robot-learning/#when-should-two-predictions-differ) shows when two identical predictions are accurate. Across 18,000+ test cases, WorldSimProbe found that six open world models tended to predict less motion than the commands called for <Cite id="worldsimprobe-2026" />.
+Vary one action dimension from the same starting state. Measure how much the task outcome changes and in which direction. A gripper moving in empty space can leave an object still under both commands. The [worked block example](/world-models/model-based-robot-learning/#when-should-two-predictions-differ) shows when two identical predictions are accurate. In WorldSimProbe’s LIBERO test, a larger command usually caused a larger change in the predicted video. The size of that change still mattered. For the larger command change, BWM produced 26% of the simulator’s response and Ctrl-World produced 105% at the median <Cite id="worldsimprobe-2026" />. [Check the response curves](https://arxiv.org/html/2608.09298v2#S5.SS1.SSS1)
 
 WorldEcho tests commands outside the expert demonstrations. It checks whether the predicted scene stays intact and whether the robot moves as commanded <Cite id="worldecho-2026" />.
 
@@ -181,7 +181,15 @@ The last test puts the model in the loop and measures the real robot.
 | Learning in video rollouts | WEVO | On three physical G1 tasks, success averaged 23.3% before reinforcement learning, 75.0% after training in the video model and 48.3% after training on the robot. Each policy ran 20 trials per task <Cite id="wevo-2026" /> |
 | Action-observation post-training | World-in-World | Beat a stronger pretrained generator <Cite id="world-in-world-2025" /> |
 
-Picking the best action after seeing how every candidate turned out credits the policy for lucky outcomes. On LIBERO-Plus, researchers reran all actions proposed by Cosmos Policy 17 times and estimated that the selection explained only 24% to 52% of the apparent improvement <Cite id="wam-best-of-n-2026" />.
+### Does the better action still win on a fresh attempt?
+
+In LIBERO-Plus, researchers tried 17 different continuations after each candidate move from Cosmos Policy. Pick the winner using 16 and score it on the one you saved. That kept **24% of the apparent gain** from picking the best single run. Using all 17 to choose and score the winner kept 52%. The second calculation gives credit for good luck <Cite id="wam-best-of-n-2026" />. [Compare the two estimates in figure 4](https://arxiv.org/html/2610.37196v2#S5.F4)
+
+### What if the customer moves the target?
+
+WorldSimProbe used six video models to generate training data for four simulated tasks. The researchers changed the goal, for example by moving the landing spot. Each policy trained on generated examples of **both goals**. The video models had learned from the original goals alone.
+
+On the familiar goals, policies trained with BWM and Ctrl-World averaged 80.0% and 79.3% success. On the changed goals, the averages were **25.8% and 50.8%** respectively <Cite id="worldsimprobe-2026" />. The team tested the policies in simulators. If you expect customers to move the target, the second comparison is more useful. [Compare the two goals in figure 6](https://arxiv.org/html/2608.09298v2#S5.SS4)
 
 
 <span id="control-the-evaluation-shifts" />

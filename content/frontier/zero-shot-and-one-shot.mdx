@@ -154,9 +154,13 @@ DexNDF received zero demonstrations of a Sharpa hand touching objects. The resea
 
 ### Can the same controller move a different humanoid?
 
-Zero-Tracker trained on six simulated robot bodies. It then tried to follow reference motions on 27 more without training on those bodies. The controller still received each robot’s joint geometry and mass information. Every test ran in MuJoCo <Cite id="zero-tracker-2026" />.
+Zero-Tracker trained on six simulated robot bodies. In MuJoCo it then tried to follow reference motions on 27 other bodies. The controller received each robot’s joint geometry and mass information, even for robots it had never trained on <Cite id="zero-tracker-2026" />.
 
-Average the 27 held-out rows in the paper’s table C.2. Tracking success was **76.2% on SEED-200** and **30.4% on LAFAN-60**, which includes more agile motions. On SEED-200 alone, the simulated Unitree G1 scored 96.5% and the Apptronik Apollo 11.5%. A reader choosing a controller for the Apollo would miss that difference by looking only at the average. Testing whether the real Apollo can follow a particular motion still requires a hardware trial <Cite id="zero-tracker-2026" />. [Per-robot results in table C.2](https://arxiv.org/html/2612.05294v1#A3.T2) · [Authors’ motion viewer](https://zero-tracker.github.io/#videos)
+Average the 27 held-out rows in the paper’s table C.2. Tracking success was **76.2% on SEED-200** and **30.4% on LAFAN-60**, which includes more agile motions. On SEED-200 alone, the simulated Unitree G1 scored 96.5% and the Apptronik Apollo 11.5%. [Compare the simulated robots in table C.2](https://arxiv.org/html/2612.05294v2#A3.T2)
+
+The December 9 revision adds **ten trials on one physical Unitree G1**. It walked, turned and danced on rubber matting. The authors report that all ten runs finished without a fall or human help. Training used the six other bodies. The simulator delayed commands by 22 milliseconds and varied floor friction <Cite id="zero-tracker-2026" />. [Read the physical test protocol](https://arxiv.org/html/2612.05294v2#A5.SS4.p2.1) · [See the motions](https://arxiv.org/html/2612.05294v2#S4.F7)
+
+Could you now predict how often a real Apollo would finish the dance? All ten hardware trials used the G1. To answer the Apollo question, the next test has to change the robot.
 
 ### What did the robot see after the camera moved?
 

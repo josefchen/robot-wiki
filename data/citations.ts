@@ -17768,22 +17768,18 @@ export const CITATIONS: Citation[] = [
     url: 'https://arxiv.org/abs/2603.15759',
     type: 'paper',
   },
-  // worldsimprobe-2026: added 2026-10-06 for world-models/evaluation (WorldSimProbe, 2026-10-08).
-  // arXiv 2608.09298 abstract (v1 10 Aug 2026): "supplied actions must induce corresponding agent motion, and
-  // environment responses must be grounded in that realized motion", "We evaluate six open-source ACWMs on more than
-  // 18,000 instances across RoboTwin, ManiSkill, and LIBERO" and "World-SimProbe reveals systematic action-realization
-  // degradation across control variation".
+  // Version 2, December 10. The original calibration link remains pinned to version 1.
   {
     id: 'worldsimprobe-2026',
     title: 'WorldSimProbe: Diagnosing Simulator Faithfulness in Action-Conditioned World Models for Embodied Manipulation',
     authors: [
-      'Peterson Co', 'Sicheng Hu', 'Chunxuan Jiao', 'Hongyang Cheng', 'Yulin Luo', 'Yijie Xu', 'Sixiang Chen', 'Zhongxia Zhao',
+      'Peterson Co', 'Sicheng Hu', 'Chunxuan Jiao', 'Ning Chen', 'Hongyang Cheng', 'Yulin Luo', 'Yijie Xu', 'Sixiang Chen', 'Zhongxia Zhao',
       'Zihao Wang', 'DaFeng Chi', 'Peidong Liu', 'YuTong Chen', 'Henghua Liu', 'Zhihao Yuan', 'Huizhu Jia', 'Yuzheng Zhuang',
       'Tianle Zhang', 'Liang Lin', 'Huajie Tan', 'Shanghang Zhang',
     ],
     year: 2026,
     arxiv: '2608.09298',
-    url: 'https://arxiv.org/abs/2608.09298',
+    url: 'https://arxiv.org/abs/2608.09298v2',
     type: 'paper',
   },
   // levjepa-2026: added 2026-10-06 for world-models/jepa (LeVJEPA, 2026-10-08).

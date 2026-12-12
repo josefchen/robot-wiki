@@ -38,7 +38,7 @@ These are 19 editorial picks from 98 distinct in-window post links surfaced by C
 
 ## How to repeat the review
 
-The upstream and public baseline was [d7e1ef2b8](https://github.com/josefchen/robot-wiki/commit/d7e1ef2b80b7353518c931c68a8f0500520490f0). A body and figure comparison covered the 71 public articles and 115 news items. The next edition adds an [agentic robotics guide](../../content/frontier/agentic-robotics.mdx), a question about the bottle judge and twelve news items. [Open projects](../../content/data-hardware/open-source-robotics.mdx) distinguishes code, training data and measured hardware outcomes. [The data market](../../content/data-hardware/data-market.mdx) distinguishes funding, forecasts and purchase prices.
+The upstream and public baseline was [d7e1ef2b8](https://github.com/josefchen/robot-wiki/commit/d7e1ef2b80b7353518c931c68a8f0500520490f0). A body and figure comparison covered the 71 public articles and 115 news items. The next edition adds an [agentic robotics guide](../../content/frontier/agentic-robotics.mdx), a question about the bottle judge and fourteen news items. [Open projects](../../content/data-hardware/open-source-robotics.mdx) distinguishes code, training data and measured hardware outcomes. [The data market](../../content/data-hardware/data-market.mdx) distinguishes funding, forecasts and purchase prices.
 
 * Query the [arXiv API](https://export.arxiv.org/api/query?search_query=cat%3Acs.RO%20AND%20submittedDate%3A%5B202611210000%20TO%20202612122359%5D&sortBy=submittedDate&sortOrder=descending&max_results=100) in batches of 100. At review time there were 1,850 unique records. The newest returned submission was dated December 10. Later announcements can change that population. An initial title and abstract screen flagged 130 robot-agent candidates. The categories overlap and include false positives. Full-text checks concentrated on work with named tasks, scoring rules and clear simulation or hardware boundaries.
 * For X, revisit the linked posts and publisher profiles. Record the main post’s views separately from likes and replies. Exclude unrelated results, deduplicate by status ID and keep the capture date with the count. The reach of a post has no weight in a reliability estimate.
@@ -51,6 +51,14 @@ The upstream and public baseline was [d7e1ef2b8](https://github.com/josefchen/ro
 * [Playground’s December 12 entry](https://www.withplayground.ai/leaderboard/models/gpt-6-3-astra) places GPT-6.3 Astra first of three on Six Easy Tasks and first of 44 overall. The third input to its rating is [EFE-98](https://www.withplayground.ai/leaderboard/benchmarks/efe-98), a simulation. In [the sensitivity analysis](https://www.withplayground.ai/leaderboard/methodology), find the row that omits each benchmark in turn. Without EFE-98 the model loses eligibility. The index reuses both physical results, so counting it as another physical test would count the same evidence twice.
 * [e2RUA Table 5](https://arxiv.org/html/2612.10501v1#S5.T5) shows 15, 6 and 19 successes for GPT-6.1 Sol in revisions 3, 4 and 5 on the 100 simulated refinement cases. Both later revisions descend from revision 3. The separate group of 25 cases tests transfer.
 * [Kinex Table 2](https://arxiv.org/html/2612.12448v1#S5.T2) compares physical bowl stacking on three layouts. Read the wall time column for Kinex Basic and Code-as-Policy. The faster program was developed in simulation before these timed runs.
+
+## What did the first submission miss?
+
+A submission-date search misses new versions of older papers. Two changed titles and a new coauthor led to these checks against the December 9 and 10 revisions.
+
+* [Zero-Tracker, table C.2](https://arxiv.org/html/2612.05294v2#A3.T2) still gives the same two averages across 27 simulated bodies. [Appendix E.4](https://arxiv.org/html/2612.05294v2#A5.SS4.p2.1) adds ten physical runs. Each used a Unitree G1 on rubber matting. The December 3 entry describes the original simulation result, and the December 9 item covers the hardware test.
+* [WorldSimProbe, section 5.4](https://arxiv.org/html/2608.09298v2#S5.SS4) shifts the goal for the video generator. Both policy training sets contain both goals. In the appendix, subtract 25.8 from 50.8 to recover the 25 percentage point gap. The revised paper adds Ning Chen to the byline.
+* [Selectable Headroom, figure 4](https://arxiv.org/html/2610.37196v2#S5.F4) separates two estimates. For Cosmos Policy on LIBERO-Plus, choosing on 16 continuations and testing on the remaining one retained 24% of the apparent gain. Choosing and scoring on the same 17 retained 52%. These numbers answer different questions.
 
 ## What would change the reading?
 

@@ -5,7 +5,7 @@ domain: world-models
 slug: generative-video
 order: 3
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-12"
 citations:
   - cosmos-few-shot-2026
   - r3m-2022
@@ -206,7 +206,7 @@ The survey argues that visual plausibility is "only a weak proxy for control uti
 <span id="an-evaluation-ladder-for-video-models" />
 ## Test action response before trusting a video model's rankings
 
-Start from the same frames and change one robot command. In [WorldSimProbe’s action calibration test](https://arxiv.org/html/2608.09298v1#Sx3.SSx2.SSS0.Px1), researchers replayed a successful trajectory with the original commands and two variations. They changed one arm control by a small or a larger amount, keeping the direction, timing and random seeds fixed. They aligned the video frames and measured the mean squared difference in pixel values between each variant and its baseline. A well-calibrated model reproduces the simulator’s ratio of the smaller video change to the larger one <Cite id="worldsimprobe-2026" />.
+Start from the same frames and change one robot command. In [WorldSimProbe’s original action calibration test](https://arxiv.org/html/2608.09298v1#Sx3.SSx2.SSS0.Px1), researchers replayed a successful trajectory with the original commands and two variations. They changed one arm control by a small or a larger amount, keeping the direction, timing and random seeds fixed. They aligned the video frames and measured the mean squared difference in pixel values between each variant and its baseline. Suppose the simulator gives changes of 2 and 10 and the model gives 1 and 5. Both ratios equal 0.2, even though the model halves each response. The revised study checks the size of the response separately <Cite id="worldsimprobe-2026" />. [Compare the large changes in two models](/world-models/evaluation/#level-1-one-step-action-sensitivity)
 
 Check direction of motion, moment of contact and object identity before image quality, then lengthen the horizon, then rank policies against blinded real trials. By 1X's estimate, a 70%-accurate world model picks the better of two policies 15% apart 90% of the time <Cite id="1x-world-model-2025" />.
 
