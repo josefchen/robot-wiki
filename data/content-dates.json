@@ -291,28 +291,28 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-12T20:59:19Z"
+      "modified": "2026-12-12T21:06:28Z"
     },
     "/manipulation/": {
-      "modified": "2026-12-12T20:54:01Z"
+      "modified": "2026-12-12T21:06:28Z"
     },
     "/classical/": {
-      "modified": "2026-12-12T20:54:01Z"
+      "modified": "2026-12-12T21:06:28Z"
     },
     "/rl-sim2real/": {
-      "modified": "2026-12-12T20:54:01Z"
+      "modified": "2026-12-12T21:06:28Z"
     },
     "/world-models/": {
-      "modified": "2026-12-12T20:54:01Z"
+      "modified": "2026-12-12T21:06:28Z"
     },
     "/frontier/": {
-      "modified": "2026-12-12T20:54:01Z"
+      "modified": "2026-12-12T21:06:28Z"
     },
     "/data-hardware/": {
-      "modified": "2026-12-12T20:54:01Z"
+      "modified": "2026-12-12T21:06:28Z"
     },
     "/adjacent/": {
-      "modified": "2026-12-12T20:54:01Z"
+      "modified": "2026-12-12T21:06:28Z"
     },
     "/now/": {
       "modified": "2026-12-12T20:54:01Z"
@@ -333,7 +333,7 @@
       "modified": "2026-12-06T14:59:03Z"
     },
     "/how-robots-work/": {
-      "modified": "2026-12-12T20:35:24Z"
+      "modified": "2026-12-12T21:01:39Z"
     },
     "/glossary/": {
       "modified": "2026-12-12T20:59:19Z"
@@ -345,16 +345,16 @@
       "modified": "2026-12-06T21:47:41Z"
     },
     "/changes/": {
-      "modified": "2026-12-12T20:54:01Z"
+      "modified": "2026-12-12T21:06:28Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"
     },
     "/about/": {
-      "modified": "2026-12-12T20:54:01Z"
+      "modified": "2026-12-12T21:06:28Z"
     },
     "/a-z/": {
-      "modified": "2026-12-12T20:54:01Z"
+      "modified": "2026-12-12T21:06:28Z"
     }
   }
 }
