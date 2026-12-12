@@ -24,7 +24,7 @@
     "minutes": 9
   },
   "manipulation/comparison-matrix": {
-    "words": 1562,
+    "words": 1554,
     "minutes": 8
   },
   "manipulation/hierarchical": {
@@ -120,7 +120,7 @@
     "minutes": 7
   },
   "world-models/generative-video": {
-    "words": 2210,
+    "words": 2254,
     "minutes": 11
   },
   "world-models/jepa": {
@@ -132,7 +132,7 @@
     "minutes": 7
   },
   "world-models/model-based-robot-learning": {
-    "words": 1683,
+    "words": 1684,
     "minutes": 8
   },
   "world-models/evaluation": {
@@ -156,7 +156,7 @@
     "minutes": 19
   },
   "data-hardware/teleop-rigs": {
-    "words": 2882,
+    "words": 2885,
     "minutes": 14
   },
   "data-hardware/evaluation-crisis": {
@@ -244,7 +244,7 @@
     "minutes": 7
   },
   "frontier/dexterity": {
-    "words": 3049,
+    "words": 3046,
     "minutes": 15
   },
   "frontier/generalization": {
@@ -252,7 +252,7 @@
     "minutes": 9
   },
   "frontier/competing-theses": {
-    "words": 2059,
+    "words": 2057,
     "minutes": 10
   },
   "frontier/bear-case": {
