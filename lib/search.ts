@@ -588,7 +588,7 @@ export async function searchPagefind(lookup: PagefindLookup, input: string): Pro
   // The browser lessons need no physical kit. Only expand a complete
   // beginner question, so e.g. "without hardware in ROS" keeps its terms.
   const topic = activity
-    .replace(/^(?:robotics for beginners|beginner robotics)[?？]?$/iu, 'learn robotics')
+    .replace(/^(?:robotics for beginners|beginner robotics|learn robotics (?:at home|online))[?？]?$/iu, 'learn robotics')
     .replace(/^(learn robotics) without (?:(?:buying|owning|having) )?(?:a |any )?(?:physical )?(?:robot|equipment|hardware)([?？]?)$/iu,
       '$1 without owning a robot$2');
   let strict = await preferQualifiedTitle(topic, await toSearchHits(await lookup(topic), topic));

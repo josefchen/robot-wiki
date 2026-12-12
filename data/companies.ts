@@ -37,7 +37,7 @@ const ROWS: Company[] = [
     founded: 2024,
     segment: 'foundation-models',
     subSegment: 'generalist-manipulation-policies',
-    description: 'Builds vision-language-action models for robots (π0 to π0.7), open-sourced the code and weights of π0, and opened a Pi API beta for hosted fine-tuning and inference in October 2026.',
+    description: 'Builds robot models that turn images and instructions into actions. Its openpi repository includes weights for π0, π0-FAST and π0.5. The Pi API offers hosted training and inference.',
     approach: [
       'vla',
       'flow-matching-action-expert',
@@ -63,9 +63,14 @@ const ROWS: Company[] = [
     status: 'private',
     deployments: [],
     openSource: [
-      'π0 and π0-FAST (weights and code)',
+      'openpi (code and weights for π0, π0-FAST and π0.5)',
     ],
     sources: [
+      {
+        url: 'https://github.com/Physical-Intelligence/openpi#base-models',
+        title: 'Physical Intelligence’s openpi base model checkpoints',
+        asOf: '2026-12-12',
+      },
       {
         url: 'https://www.therobotreport.com/physical-intelligence-raises-600m-advance-robot-foundation-models/',
         title: 'Physical Intelligence raises $600M to advance robot foundation models',

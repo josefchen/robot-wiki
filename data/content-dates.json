@@ -190,7 +190,7 @@
     },
     "manipulation/pi-line": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-06T21:47:41Z"
+      "modified": "2026-12-12T22:03:00Z"
     },
     "manipulation/realtime-execution": {
       "published": "2026-08-08T21:15:16Z",
@@ -291,10 +291,10 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-12T21:40:38Z"
+      "modified": "2026-12-12T22:03:00Z"
     },
     "/manipulation/": {
-      "modified": "2026-12-12T21:06:28Z"
+      "modified": "2026-12-12T22:03:00Z"
     },
     "/classical/": {
       "modified": "2026-12-12T21:06:28Z"
@@ -318,7 +318,7 @@
       "modified": "2026-12-12T21:40:38Z"
     },
     "/market-map/": {
-      "modified": "2026-12-06T18:33:21Z"
+      "modified": "2026-12-12T22:03:00Z"
     },
     "/market-map/public/": {
       "modified": "2026-12-05T01:14:09Z"
@@ -345,7 +345,7 @@
       "modified": "2026-12-06T21:47:41Z"
     },
     "/changes/": {
-      "modified": "2026-12-12T21:06:28Z"
+      "modified": "2026-12-12T22:03:00Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"
@@ -354,7 +354,7 @@
       "modified": "2026-12-12T21:06:28Z"
     },
     "/a-z/": {
-      "modified": "2026-12-12T21:06:28Z"
+      "modified": "2026-12-12T22:03:00Z"
     }
   }
 }

@@ -252,8 +252,8 @@ const entries: Array<[Domain, string, string, string]> = [
   [
     'manipulation',
     'pi-line',
-    'The Pi Line',
-    'From pi0 to pi0.7, with flow-matching action experts and FAST tokenization.',
+    'Physical Intelligence’s Pi\u00a0Line',
+    'How pi0 through pi0.7 control robots and where to download the pi0.5 weights.',
   ],
   [
     'manipulation',

@@ -1,11 +1,11 @@
 ---
-title: "The Pi Line"
-description: "How Physical Intelligence's π0 to π0.7 turn a vision-language model into a robot controller, what each generation added, and which weights are open."
+title: "Physical Intelligence’s Pi\u00a0Line"
+description: "How Physical Intelligence’s π models turn camera images and instructions into robot actions, and where to download the π0.5 base weights."
 domain: manipulation
 slug: pi-line
 order: 5
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-12"
 citations:
   - pi0-2024
   - pi0-fast-2025
@@ -58,7 +58,9 @@ seeAlso:
 import { FlowMatchingTrajectory } from '@/components/interactive/flow-matching-trajectory';
 import { PiGenerationTimeline } from '@/components/interactive/pi-generation-timeline';
 
-The π line is Physical Intelligence's series of [vision-language-action models](/manipulation/vla-models/), ranging from π0 (October 2024) to π0.7 (April 2026) <Cite id="pi0-blog-2024" /> <Cite id="pi07-2026" />. Each combines a vision-language model pretrained on internet-scale data with a smaller "action expert" that outputs short action chunks <Cite id="pi0-2024" />.
+Physical Intelligence builds [vision-language-action models](/manipulation/vla-models/) for robots. Given camera images and an instruction, π0 predicts the next 50 actions <Cite id="pi0-2024" />. The company introduced π0 in October 2024 and π0.7 in April 2026 <Cite id="pi0-blog-2024" /> <Cite id="pi07-2026" />.
+
+You can download the weights for π0, π0-FAST and π0.5 from [openpi’s base model table](https://github.com/Physical-Intelligence/openpi#base-models). To fine-tune π0.5, start with `gs://openpi-assets/checkpoints/pi05_base` <Cite id="openpi-repo-2024" />.
 
 <Image id="pi06-espresso-2025" />
 
@@ -143,7 +145,9 @@ Also: air-fryer coaching with no new teleoperation <Cite id="pi07-blog-2026" />;
 
 ## Which checkpoints does openpi list?
 
-Physical Intelligence released openpi on 4 February 2025 <Cite id="openpi-blog-2025" />. Its checkpoint catalog, checked on 6 December 2026, lists π0, π0-FAST and π0.5, with further versions tuned for particular robots or benchmarks. π0.5's paper appeared in April 2025. The repository dates the checkpoint release to September. The catalog leaves public downloads for π0.6 and π0.7 unverified <Cite id="openpi-repo-2024" />.
+The openpi README runs its inference example with `pi05_droid`, a checkpoint already tuned on the [DROID dataset](/data-hardware/datasets/). To train on your own data from the base model, use `gs://openpi-assets/checkpoints/pi05_base` <Cite id="openpi-repo-2024" />.
+
+Physical Intelligence released openpi on February 4, 2025 <Cite id="openpi-blog-2025" />. The π0.5 paper appeared in April 2025 <Cite id="pi05-2025" />. The weights followed in September. As of December 12, 2026, the openpi catalog lists no base checkpoints for π0.6 or π0.7 <Cite id="openpi-repo-2024" />.
 
 The Pi API beta, announced on 13 October 2026, offers another way to use a policy. Your robot sends observations to the lab's service and receives actions. To fine-tune a local copy, you need the weights. For a worked example of how the choice of checkpoint changes what the robot can do, see [the Franka arm comparison](/manipulation/generalist-policies/#which-checkpoint-produced-the-benchmark-score) <Cite id="pi-api-beta-2026" />.
 

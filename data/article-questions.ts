@@ -107,6 +107,14 @@ const questions: readonly ArticleQuestion[] = [
     },
   },
   {
+    label: 'Which Physical Intelligence models can I download?',
+    href: '/manipulation/pi-line/#which-checkpoints-does-openpi-list',
+    searchPhrases: ['openpi checkpoints', 'pi0.5 weights', 'π0.5 weights', 'pi0.5 download', 'pi05_base'],
+    answerExcerpt: 'The openpi repository lists base weights for π0, π0-FAST and π0.5. To fine-tune π0.5, use pi05_base. The pi05_droid checkpoint already includes training on DROID.',
+    citations: ['openpi-repo-2024'],
+    source: { label: 'Base model checkpoints in openpi', url: 'https://github.com/Physical-Intelligence/openpi#base-models' },
+  },
+  {
     label: 'What did the original GELLO controllers cost in parts?',
     href: '/data-hardware/teleop-rigs/#gello-copies-the-arm-in-printed-parts',
     searchPhrases: ['GELLO controller cost', 'GELLO UR5 controller cost'],

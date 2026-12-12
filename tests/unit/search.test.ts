@@ -771,6 +771,10 @@ describe('reader questions in prose search', () => {
 
   it.each([
     ['how to learn robotics', 'learn robotics'],
+    ['learn robotics at home', 'learn robotics'],
+    ['How can I learn robotics online?', 'learn robotics'],
+    ['learn robotics at home with Python', 'learn robotics at home with Python'],
+    ['learn robotics programming', 'learn robotics programming'],
     ['How can I learn robotics without buying equipment?', 'learn robotics without owning a robot?'],
     ['learn robotics without buying a robot', 'learn robotics without owning a robot'],
     ['learn robotics without hardware', 'learn robotics without owning a robot'],
@@ -785,6 +789,13 @@ describe('reader questions in prose search', () => {
     ['robot simulator wiki?', 'robot simulator'],
     ['Robot Wiki', 'Robot Wiki'],
     ['ROS Wiki', 'ROS Wiki'],
+    ['physical intelligence wiki', 'physical intelligence'],
+    ['Physical Intelligence WIKI?', 'Physical Intelligence'],
+    ['Intuitive Surgical wiki', 'Intuitive Surgical'],
+    ['unitree wiki', 'unitree'],
+    ['JEPA wiki?', 'JEPA'],
+    ['unitree wiki funding', 'unitree wiki funding'],
+    ['physical intelligence wiki funding', 'physical intelligence wiki funding'],
     ['what is a wiki', 'what is a wiki'],
     ['robot simulator wikipedia', 'robot simulator wikipedia'],
   ])('looks up the subject of %s as %s', async (input, subject) => {
@@ -794,6 +805,20 @@ describe('reader questions in prose search', () => {
       return { results: [] };
     }, input);
     expect(terms[0]).toBe(subject);
+  });
+
+  it('connects checkpoint searches to openpi without stripping robot or license qualifiers', async () => {
+    const search = (text: string) => searchPagefind(async () => ({ results: [] }), text);
+    for (const q of ['pi0.5 weights', 'π0.5 weights', 'pi05_base', 'openpi checkpoints']) {
+      expect((await search(q))[0]).toMatchObject({
+        url: '/manipulation/pi-line/#which-checkpoints-does-openpi-list',
+        excerpt: expect.stringContaining('pi05_base'),
+        source: { url: 'https://github.com/Physical-Intelligence/openpi#base-models' },
+      });
+    }
+    for (const q of ['pi0.5 weights license', 'pi0.5 weights for ALOHA', 'pi0.7 weights']) {
+      expect(await search(q)).toEqual([]);
+    }
   });
 
   it('uses complete definitions and public article names without dropping extra qualifiers', async () => {
