@@ -607,7 +607,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'frontier',
     'competing-theses',
     'Competing Theses',
-    'Would more data, better planning or a different body help a robot learn a new task?'
+    'Do robots need more data, better planning or different bodies?'
   ],
   [
     'frontier',
