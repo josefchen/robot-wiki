@@ -100,7 +100,7 @@ export function QosQueueAge({ className }: { className?: string }) {
       }
       source={
         <span data-testid="qos-source">
-          {source ? <a data-brand-control-id="control:link-focus" href={source.url} target="_blank" rel="noopener" className="underline-offset-2">
+          {source ? <a data-brand-control-id="control:link-focus" href={source.url} target="_blank" rel="noopener" className="inline-flex min-h-8 items-center underline-offset-2">
             ROS 2 queue settings
           </a> : 'ROS 2 queue settings'}
         </span>

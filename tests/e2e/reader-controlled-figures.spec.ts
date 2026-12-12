@@ -229,6 +229,9 @@ test('a reader can change the backlog and capacity independently by keyboard', a
   const arrivals = figure.getByRole('slider', { name: 'Frames since the queue was empty' });
   const reading = figure.locator('[data-figure-readout]');
   await waitForHydration(arrivals);
+  const source = figure.getByRole('link', { name: 'ROS 2 queue settings' });
+  await expect(source).toBeVisible();
+  expect(await source.evaluate(a => a.getBoundingClientRect().height)).toBeGreaterThanOrEqual(24);
   await expect(reading).toContainText('Frame 1 is 300 milliseconds old');
   await arrivals.press('Home');
   await expect(reading).toHaveText('No frame to read yet.');
