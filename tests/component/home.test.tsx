@@ -234,7 +234,8 @@ describe('Home page', () => {
       expect(time?.textContent).toBe(readableDate(change.date));
       expect(time?.textContent).toMatch(/^\d{1,2} [A-Z][a-z]{2} \d{4}$/);
       const link = within(item).getByRole('link');
-      expect(link).toHaveTextContent(change.title);
+      // Assert the actual title, including intentional nonbreaking spaces.
+      expect(link.textContent).toBe(change.title);
       expect(path(link.getAttribute('href'))).toBe(`/${change.domain}/${change.slug}`);
       expect(item.querySelector('[data-latest-note]')?.textContent).toBe(change.note);
     });

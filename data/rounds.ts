@@ -35,10 +35,29 @@ export type {
   SourceType,
 } from './schemas/round.ts';
 
-export const ROUNDS_AS_OF = '2026-12-04';
+export const ROUNDS_AS_OF = '2026-12-12';
 
 /** Rounds of any status: closed, unconfirmed and talks. */
 export const ROUNDS: readonly FundingEvent[] = [
+  {
+    key: 'mecka-ai-2026-12-08',
+    company: 'Mecka AI',
+    status: 'closed',
+    sourceType: 'primary',
+    date: '2026-12-08',
+    datePrecision: 'day',
+    round: 'Series C',
+    amount: 126_000_000,
+    currency: 'USD',
+    valuation: 'USD 1.4B',
+    leadInvestors: ['Lightspeed Venture Partners'],
+    city: 'not disclosed',
+    country: 'not disclosed',
+    sector: 'simulation-data',
+    whatTheyBuild: 'human motion data from body sensors to train robots',
+    sourceUrl: 'https://www.mecka.ai/news',
+    sourceTitle: 'Series C led by Lightspeed at $1.4B',
+  },
   {
     key: 'applied-impact-robotics-2026-12-01',
     company: 'Applied Impact Robotics',
@@ -2553,7 +2572,7 @@ export const ROUNDS: readonly FundingEvent[] = [
     whatTheyBuild: 'human motion data from body sensors to train robots',
     sourceUrl: 'https://techcrunch.com/2026/10/07/robot-data-startup-mecka-ai-nabs-60m-from-sequoia',
     sourceTitle: 'Robot data startup Mecka AI nabs $60M from Sequoia',
-    note: 'A USD 60M raise was also reported on 1 June 2026, possibly the same round.',
+    note: 'Mecka lists a separate USD 60M announcement on June 1 and names October 7 as its Series B.',
   },
   {
     key: 'parallel-systems-2026-10-07',

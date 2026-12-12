@@ -13,6 +13,13 @@ import type { GlossaryTerm } from './schemas/glossary';
  */
 export const GLOSSARY: readonly GlossaryTerm[] = [
   {
+    id: 'robot-use-agent',
+    term: 'robot-use agent',
+    definition:
+      'A robot-use agent observes a scene, chooses a tool or writes a program to move the robot, then checks what changed before deciding what to do next. The tools can range from a gripper command to an entire trained skill.',
+    citations: ['robot-harness-study-2026', 'pyrua-coder-2026'],
+  },
+  {
     id: 'behavior-cloning',
     term: 'behavior cloning',
     definition:

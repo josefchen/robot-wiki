@@ -7,6 +7,139 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'sunday-memo-beta-2026', title: 'Bringing Intelligence Home',
+    authors: ['Sunday Team'], year: 2026, venue: 'Sunday Robotics, December 3', accessedOn: '2026-12-12',
+    url: 'https://www.sunday.ai/blog/beta', type: 'blog',
+  },
+  {
+    id: 'unitree-avatar-guardian-2026', title: 'Unitree Embodied Avatar V3.0 Guardian',
+    authors: ['Unitree Robotics'], year: 2026, venue: 'X, November 27', accessedOn: '2026-12-12',
+    url: 'https://x.com/UnitreeRobotics/status/2126265784045584442', type: 'blog',
+  },
+  {
+    id: 'gpt-63-astra-launch-2026', title: 'Introducing GPT-6.3 Astra',
+    authors: ['OpenAI'],
+    year: 2026, venue: 'OpenAI, December 11', accessedOn: '2026-12-12',
+    url: 'https://openai.com/index/introducing-gpt-6-3-astra/', type: 'blog',
+  },
+  {
+    id: 'gpt-63-astra-model-2026', title: 'GPT-6.3 Astra Model',
+    authors: ['OpenAI'],
+    year: 2026, venue: 'OpenAI API documentation', accessedOn: '2026-12-12',
+    url: 'https://developers.openai.com/api/docs/models/gpt-6.3-astra', type: 'docs',
+  },
+  {
+    id: 'aa-robotics-astra-2026', title: 'GPT-6.3 Astra on AA-Robotics v0.1',
+    authors: ['Artificial Analysis'],
+    year: 2026, venue: 'X, December 12 UTC', accessedOn: '2026-12-12',
+    url: 'https://x.com/ArtificialAnlys/status/2131542968603668871', type: 'blog',
+  },
+  {
+    id: 'six-easy-tasks-2026', title: 'Six Easy Tasks (SET): humans 100%, AI agents 0%',
+    authors: ['Christopher Leet', 'Anton de la Fuente', 'Drew Nguyen', 'Achu Menon', 'Tzu Kit Chan', 'Jay Chooi'],
+    year: 2026, venue: 'Robocurve, November 25', accessedOn: '2026-12-12',
+    url: 'https://robocurve.org/blog/six-easy-tasks/', type: 'blog',
+  },
+  {
+    id: 'six-easy-runs-2026', title: 'All Runs: Six Easy Tasks, Codex GPT-6.3 Astra',
+    authors: ['Robocurve'],
+    year: 2026, venue: 'Robocurve trial archive, December 11 batch', accessedOn: '2026-12-12',
+    url: 'https://robocurve.org/all-runs/?leaderboard=six-easy-tasks&model=codex-gpt-6.3-astra', type: 'docs',
+  },
+  {
+    id: 'six-easy-astra-2026', title: 'Codex GPT-6.3 Astra results on Six Easy Tasks',
+    authors: ['Robocurve'],
+    year: 2026, venue: 'X, December 12 UTC', accessedOn: '2026-12-12',
+    url: 'https://x.com/robocurve/status/2131789585038676179', type: 'blog',
+  },
+  {
+    id: 'playground-astra-2026', title: 'GPT-6.3 Astra: Benchmarks, cost and time',
+    authors: ['Playground'], year: 2026, venue: 'Robot Intelligence Index', accessedOn: '2026-12-12',
+    url: 'https://www.withplayground.ai/leaderboard/models/gpt-6-3-astra', type: 'docs',
+  },
+  {
+    id: 'playground-efe-2026', title: 'EFE-98: Leaderboard, tasks and rubrics',
+    authors: ['Playground'], year: 2026, venue: 'Robot Intelligence Index', accessedOn: '2026-12-12',
+    url: 'https://www.withplayground.ai/leaderboard/benchmarks/efe-98', type: 'docs',
+  },
+  {
+    id: 'playground-methods-2026', title: 'Robot Intelligence Index Methodology',
+    authors: ['Playground'], year: 2026, venue: 'Robot Intelligence Index', accessedOn: '2026-12-12',
+    url: 'https://www.withplayground.ai/leaderboard/methodology', type: 'docs',
+  },
+  {
+    id: 'e2rua-2026', title: 'e2RUA: Evaluating and Evolving Vision-Language Robot-Use Agents',
+    authors: ['Bohua Zhang', 'Weimin Ouyang', 'Yi Zhang', 'Xiaobao Wei', 'Jiajun Cao', 'Kai Tang', 'Jixian Wu', 'Jing Xie', 'Ziyi Wang', 'Zhimo Song', 'Tinghao Wang', 'Zhiyuan Qin', 'Yong Dai', 'Jingming Zhang', 'Shiji Zhou', 'Fangyuan Zhao', 'Xiaozhu Ju', 'Jian Tang', 'Shanghang Zhang'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.10501',
+    url: 'https://arxiv.org/abs/2612.10501v1', type: 'paper',
+  },
+  {
+    id: 'kinex-2026', title: 'Kinex: One Self-Improving Agent for Every Robot',
+    authors: ['Chenxiao Gao', 'Rushi Qiang', 'Haitong Ma', 'Yizhou Zhao', 'Huijie Tang', 'Yuyang Zhang', 'Lening Li', 'Na Li', 'Bo Dai'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.12448',
+    url: 'https://arxiv.org/abs/2612.12448v1', type: 'paper',
+  },
+  {
+    id: 'flowdpg-skild-2026', title: 'Self-Improvement in the Physical World',
+    authors: ['Skild AI'],
+    year: 2026, venue: 'Skild AI research', accessedOn: '2026-12-12',
+    url: 'https://www.skild.ai/blogs/self-improvement-physical-world', type: 'blog',
+  },
+  {
+    id: 'gen-1-6-2026', title: 'GEN-1.6 / Accelerating Pretraining',
+    authors: ['Generalist Team'],
+    year: 2026, venue: 'Generalist, December 8', accessedOn: '2026-12-12',
+    url: 'https://generalistai.com/blog/gen-1.6', type: 'blog',
+  },
+  {
+    id: 'robot-harness-study-2026', title: 'Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents',
+    authors: ['Yuxiang Lai', 'Jike Zhong', 'Yu-Jhe Li', 'Lan Wang', 'Chengzhi Liu', 'Youbao Tang', 'Ming Li', 'Xi Xiao', 'Xiaofeng Yang', 'Liang Zhao', 'Zheda Mai', 'Ruixi Fan'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2611.34778',
+    url: 'https://arxiv.org/abs/2611.34778v1', type: 'paper',
+  },
+  {
+    id: 'robota-rsi-2026', title: 'Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents',
+    authors: ['Yunze Liu', 'Jing Wang', 'Jin Cao', 'Haonan Ge', 'Wenkun He', 'Zhuoyang Zhang', 'Dantong Niu', 'Yunong Liu', 'Boyi Li', 'Zhen Dong', 'Yuke Zhu', 'Linxi "Jim" Fan', 'Song Han', 'Han Cai'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.13193',
+    url: 'https://arxiv.org/abs/2612.13193v1', type: 'paper',
+  },
+  {
+    id: 'pyrua-coder-2026', title: 'PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent',
+    authors: ['Ruiyang Si', 'Guodong Lv', 'Jiayu Huang', 'Haoqing Wang', 'Xiaoyi Zhang', 'Kewei Zhang', 'Feixiang Ruan', 'Yintianrun Zhang', 'Yufan Deng', 'Yichen Liu', 'Xu Huang', 'Ye Huang', 'Yihao Zhang', 'Hao Chen', 'Shukai Gong', 'Duomin Wang', 'Haiwen Feng', 'Xiuyu Li', 'Zhen Dong', 'Daquan Zhou'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.17172',
+    url: 'https://arxiv.org/abs/2612.17172v1', type: 'paper',
+  },
+  {
+    id: 'unified-rua-2026', title: 'Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent',
+    authors: ['Dijia Zhan', 'Zhuo Li', 'Songhua Yang', 'Xuemiao Xu', 'Jie Tang'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.16356',
+    url: 'https://arxiv.org/abs/2612.16356v1', type: 'paper',
+  },
+  {
+    id: 'spec-rua-2026', title: 'SpecRUA: Speculative Robot-Use Agents',
+    authors: ['Yu-Yang Qian', 'Xinghao Xie', 'Yuanbo Yang', 'Lanxiang Hu', 'Shaoxiong Duan', 'Hao Zhang', 'Peng Zhao'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.14929',
+    url: 'https://arxiv.org/abs/2612.14929v1', type: 'paper',
+  },
+  {
+    id: 'robot-daily-exam-2026', title: 'Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work',
+    authors: ['Jiaji Deng', 'Hao Chen', 'Yue Wu', 'Zhaoyang Liu', 'Bolin Ding'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.15352',
+    url: 'https://arxiv.org/abs/2612.15352v1', type: 'paper',
+  },
+  {
+    id: 'embodied-self-improvement-2026', title: 'Recursive Self-Improvement in Embodied Agents: What the Robot Experiments Show',
+    authors: ['Zhaoqing He', 'Hang Li', 'Xian Pu', 'Li Wang'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.06775',
+    url: 'https://arxiv.org/abs/2612.06775v1', type: 'paper',
+  },
+  {
+    id: 'oneexo-2026', title: 'OneExo: From One Demonstration to Generalizable Humanoid Loco-Manipulation with Exocentric Imagination',
+    authors: ['Xuhang Chen', 'Yinghao Li', 'Zhizhao Liang', 'Yuanxiao Liu', 'Tianyu Li', 'Dan Niu', 'Yi-Lin Wei', 'Wei-Shi Zheng'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.10940',
+    url: 'https://arxiv.org/abs/2612.10940v1', type: 'paper',
+  },
+  {
     id: 'agentic-hill-climbing-2026', title: 'Agentic Hill Climbing: Test-Time Policy Optimization for Robot Learning',
     authors: ['Wenxuan Yuan', 'Haoyu Wang', 'Yiming Yang', 'Xiaohang Tang', 'Zhuo Sun', 'Xiaoyuan Cheng'],
     year: 2026, venue: 'arXiv preprint', arxiv: '2612.05579',
@@ -100,11 +233,11 @@ export const ADDITIONS: Citation[] = [
     year: 2026, venue: 'arXiv preprint', arxiv: '2612.02664', url: 'https://arxiv.org/abs/2612.02664', type: 'paper',
   },
   {
-    id: 'zero-tracker-2026', title: 'Zero-Tracker: Enabling Zero-Shot Cross-Embodiment Whole-Body Tracking via Dual-Space Jacobian Transformers',
+    id: 'zero-tracker-2026', title: 'Zero-Tracker: Enabling Zero-Shot Cross-Embodiment Humanoid Whole-Body Tracking via Dual-Space Jacobian Transformers',
     authors: ['Yifei Huang', 'Yazhao Yang', 'Zhihui Cai', 'Xiaolong Wu', 'Weijia Li', 'Tianle Shi', 'Ji Jin',
       'Zihao Liu', 'Jianzhuang Zhao', 'Songlin Dong', 'Xinyuan Chang', 'Yihong Gong', 'Dian Shen', 'Zhiheng Ma'],
     year: 2026, venue: 'arXiv preprint', arxiv: '2612.05294',
-    url: 'https://arxiv.org/abs/2612.05294', type: 'paper',
+    url: 'https://arxiv.org/abs/2612.05294v2', type: 'paper',
   },
   {
     id: 'demoflow-2026', title: 'DemoFlow: From One Demonstration to Unseen Interactions via 3D Flow',

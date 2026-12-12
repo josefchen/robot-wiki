@@ -1,12 +1,11 @@
 /**
- * The words of every explainer: its kicker, question headline, registered
+ * The words of every explainer: its question, registered
  * takeaway, step texts in order, the concept its last step names, and its
  * self-check. Scenes read their step texts from here and the page serves them
  * as text, so each explainer can be read, searched and printed without WebGL.
  * It imports nothing, so Node scripts can load it as is.
  */
 export type ExplainerWords = {
-  kicker: string;
   question: string;
   takeaway: string;
   steps: readonly string[];
@@ -28,14 +27,13 @@ export function conceptText({ name, term }: ExplainerWords['concept']) {
 
 export const EXPLAINER_WORDS = {
   arm: {
-    kicker: 'Robot anatomy · the arm',
     question: 'What is a robot arm made of?',
     takeaway:
       'Stretching the arm moves the weight of its links farther from the shoulder, so the shoulder lift needs more turning force.',
     steps: [
       'This small robot arm has six motors (highlighted), one at each joint, where the arm bends or turns.',
-      'Pull it apart. Plastic parts and motors take turns, from the base to the gripper. Tap any part to see what it does.',
-      'The base turns the arm sideways. Other joints lift parts against gravity. With the arm stretched out, which motor works hardest to stop it sagging?',
+      'Pull the arm apart. Motors alternate with plastic links. Select a part to see what it does.',
+      'The base turns the arm sideways. The lifting joints work against gravity. Stretch the arm out and compare their loads.',
       'Tucking the arm brings its weight closer to the shoulder and reduces the effort needed to hold the kinematic chain still.',
     ],
     concept: {
@@ -54,15 +52,14 @@ export const EXPLAINER_WORDS = {
     ],
   },
   humanoid: {
-    kicker: 'Robot anatomy · the humanoid',
     question: 'Where do a humanoid robot\'s motors go?',
     takeaway:
       'The standard Unitree G1 uses 12 of its 23 joint motors in its legs, and the EDU version offers hands with seven motors each.',
     steps: [
       'A humanoid is shaped like us so it can use our doors, stairs and tools.',
-      'This standard Unitree G1 has 23 joint motors. Guess which part of its body has the most.',
-      'The legs carry the whole body, about 35 kilograms, and keep it from falling, so they get the strongest motors.',
-      'The chest cover swings open: the battery and computer sit inside. One charge lasts only about two hours, which limits its working time.',
+      'This standard Unitree G1 has 23 joint motors. After your guess, select a body part to inspect its motors.',
+      'The knees have to straighten the legs under the weight of the whole robot. That takes more torque than lifting an arm.',
+      'The chest cover opens to reveal the battery and computer. How could the robot keep working after its battery runs low?',
       'Each independent movement is a degree of freedom. The standard hands are fixed. Each optional hand on the G1 EDU has seven motors.',
     ],
     concept: {
@@ -78,7 +75,6 @@ export const EXPLAINER_WORDS = {
     parts: ['Legs', 'Arms', 'Waist', 'Hands', 'Torso and head'],
   },
   hand: {
-    kicker: 'Robot anatomy · the hand',
     question: 'Why are robot hands so hard?',
     takeaway:
       'A human hand packs about 20 ways to move and dense touch into a small space; most robots use a simple two-finger clamp instead and lose most of that.',
@@ -101,13 +97,12 @@ export const EXPLAINER_WORDS = {
     },
   },
   reaching: {
-    kicker: 'Robot arms · reaching',
     question: 'How does a robot arm reach a cup?',
     takeaway:
       'The robot works backwards from where the hand must go to an angle for every joint, and some places it simply cannot reach.',
     steps: [
       'An arm only controls its joints. Turn the shoulder and the hand swings in an arc.',
-      'Move the cup. The arm aims 2.5 cm above its rim. Which joint angles put the tip there?',
+      'Drag the cup or use the sliders. Which joint angles put the tip 2.5 cm above the rim?',
       'The cup moves to 56 cm straight ahead of the model origin. The base joint sits 3.9 cm along that line.',
       'Some places can be reached two ways: elbow up or elbow down. The faint arm shows the other way.',
       'Turning joints to see where the hand goes is forward kinematics. Working backwards from the hand to the joints is inverse kinematics.',
@@ -124,7 +119,6 @@ export const EXPLAINER_WORDS = {
     },
   },
   upright: {
-    kicker: 'Legged robots · balance',
     question: 'Why are two legs harder than four?',
     takeaway:
       'Foot placement determines where a stationary robot can balance, and taking a step changes that area.',
@@ -147,12 +141,11 @@ export const EXPLAINER_WORDS = {
     },
   },
   flying: {
-    kicker: 'Drones · flying',
     question: 'How does a drone steer with no wings or rudder?',
     takeaway:
       'Only by changing its four propeller speeds: speed up the back pair to tilt and fly forward, and speed up one spinning pair to turn.',
     steps: [
-      'Four motors, a battery and a flight computer. Seen from above, two propellers spin clockwise and two counter-clockwise.',
+      'Select a part to inspect it. From above, two propellers spin clockwise and two spin counterclockwise.',
       'A level drone hovers when the four propellers together push up as hard as gravity pulls down. More thrust starts a climb.',
       'Now fly forward. No propeller points forward, so something else has to push it that way.',
       'Each propeller twists the drone against its spin. Speed up the clockwise pair and their twist wins: the drone turns counter-clockwise.',
@@ -171,7 +164,6 @@ export const EXPLAINER_WORDS = {
     parts: ['Frame', 'Motors', 'Propellers', 'Battery', 'Flight computer'],
   },
   path: {
-    kicker: 'Motion planning · finding a path',
     question: 'How does a robot get around obstacles?',
     takeaway:
       'It samples points, checks each short move for collisions and follows a branch if one reaches the goal.',
@@ -180,7 +172,7 @@ export const EXPLAINER_WORDS = {
       'Pick a random point. Step a short way toward it from the closest spot already reached. Keep the step only if it hits nothing.',
       'Repeat thousands of times. The kept steps form a tree. Some branches reach around the shelf, while others stop against it.',
       'When a branch reaches the goal, follow it back to the start. Then cut every corner where a straight shortcut is safe.',
-      'Move the shelf. Does the previous path still fit? A rapidly-exploring random tree grows around the shelf in its new position.',
+      'Drag the shelf or use the sliders. Does the old path still fit? A rapidly-exploring random tree searches for a new route.',
     ],
     concept: {
       name: 'Growing a tree of random safe steps is called a rapidly-exploring random tree',
@@ -194,7 +186,6 @@ export const EXPLAINER_WORDS = {
     },
   },
   grip: {
-    kicker: 'Grasping · holding without slipping',
     question: 'Why do robots drop things?',
     takeaway:
       'A pinch holds when the fingers can support the weight and keep the block from turning with the friction their squeeze provides.',
@@ -217,7 +208,6 @@ export const EXPLAINER_WORDS = {
     },
   },
   mug: {
-    kicker: 'Scene representation · four ways to see a mug',
     question: 'What does a robot actually see?',
     takeaway:
       'It stores the world as dots, cubes, a skin or soft blobs, and each one trades detail against speed and memory.',
@@ -240,15 +230,14 @@ export const EXPLAINER_WORDS = {
     },
   },
   whereami: {
-    kicker: 'State estimation · knowing where you are',
     question: 'Does a robot know where it is?',
     takeaway:
       'A fresh landmark reading narrows the rover’s uncertainty, even when that particular reading moves its guess farther from the rover.',
     steps: [
-      'It drives by counting wheel turns. The cloud grows with distance because the wheels can slip in either direction.',
+      'Move the rover. It counts wheel turns to estimate distance. The cloud grows because the wheels can slip.',
       'Now its camera spots a landmark: a sign it already knows, at a known place on its map.',
-      'A poorer camera shrinks the cloud less. The robot blends its own guess with the landmark\'s, trusting whichever has less doubt.',
-      'This Kalman filter gets a fresh reading each time you look. Compare its shrinking cloud with the distance between the guess and the rover.',
+      'Compare the two sensors. A more precise reading pulls the estimate closer to the landmark’s prediction and shrinks the cloud further.',
+      'Move, then look. The Kalman filter uses each reading to update the estimate. How far is it from the rover now?',
     ],
     concept: {
       name: 'Blending a guess with imperfect readings, trusting whichever has less doubt, is called a Kalman filter',
@@ -262,7 +251,6 @@ export const EXPLAINER_WORDS = {
     },
   },
   puppeteer: {
-    kicker: 'Robot learning · teleoperation',
     question: 'How do robots learn new tasks?',
     takeaway:
       'As a person steers the leader arm, the follower copies its joints and records the camera views and positions that make up a demonstration.',
@@ -284,13 +272,12 @@ export const EXPLAINER_WORDS = {
     },
   },
   worlds: {
-    kicker: 'Robot learning · simulation',
     question: 'How do robots learn to walk without breaking?',
     takeaway:
       'Training on varied simulated floors can help a robot handle a new floor, and a hardware trial tests how much transfers.',
     steps: [
       'This animation illustrates training. Falls and restarts follow a script. In training, the learner uses the results of earlier attempts to change its next actions.',
-      'Now run 4,096 copies at once on one computer. All their tries train one shared brain, so every fall teaches it.',
+      'Zoom out to 4,096 robots on one computer. Their attempts all help train the same walking policy.',
       'Make every world a little different: slippery or grippy ground, heavier bodies, random shoves. Shuffle to deal new worlds.',
       'One tile stands for a hardware test. Compare the two example walkers on a floor that differs from the one the first walker practiced on.',
       'Massively parallel simulation produces many attempts at once, and domain randomization varies their conditions. A hardware test checks what transfers.',

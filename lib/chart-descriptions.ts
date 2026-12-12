@@ -342,7 +342,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/rounds/rounds-figure.tsx',
     route: '/market-map/rounds/',
     quantityNames: ['rounds', 'US dollars'],
-    text: "Of 141 funding rounds from 7 August 2026 to 4 December 2026, 129 appear by date and amount in US dollars on a log scale. Across 127 closed rounds, disclosed amounts total $12.4B. Vertical applications led with $7.8B across 59 closed rounds. The largest was Zipline at $1.5B.",
+    text: "Of 138 funding rounds from 15 August 2026 to 12 December 2026, 126 appear by date and amount in US dollars on a log scale. Across 124 closed rounds, disclosed amounts total $11.9B. Vertical applications led with $7.2B across 57 closed rounds. The largest was Zipline at $1.5B.",
   },
   {
     component: 'SafetyRulesTimeline',
@@ -482,7 +482,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/qos-queue-age.tsx',
     route: '/classical/ros2-for-ml-engineers/',
     quantityNames: ['queue', 'age'],
-    text: 'With a camera queue that keeps the last 10 pictures and a camera sending 30 pictures a second, the model acts on a picture 0.33 seconds old; the age equals queue depth over the camera rate.',
+    text: 'A queue with room for 10 has received 10 frames at 30 frames per second. Reading frame 1 as the newest arrives gives it an age of 300 milliseconds.',
   },
   {
     component: 'Ros2Interfaces',

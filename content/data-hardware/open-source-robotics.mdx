@@ -5,8 +5,11 @@ domain: data-hardware
 slug: open-source-robotics
 order: 11
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-12"
 citations:
+  - unitree-robot-skills-2026
+  - ego2multi-code-2026
+  - ego2multi-2026
   - roboarena-july-snapshot-2026
   - bakshi-arena-judges-2026
   - spaceai-soft-grasps-2026
@@ -178,6 +181,12 @@ GELLO maps the joints of a small leader arm onto a robot. UMI records handheld g
 
 HumanEgo releases 61 human recordings each for serving bread and watering flowers. Its public weights cover serving bread. The simulator can run that policy on a replica of the two-arm rig <Cite id="humanego-2026" />. The code uses PolyForm Noncommercial 1.0.0 and the recordings use CC BY-NC 4.0. [Code and licence](https://github.com/TX-Leo/HumanEgo/blob/320a5a629db8f026511bc31bc04467c569e0b02b/LICENSE) · [Recording inventory](https://huggingface.co/datasets/Leo-TX/HumanEgo/blob/f0aa87fade6a41316d65322512f56f066dec62e3/README.md) · [Checkpoint files](https://huggingface.co/Leo-TX/HumanEgo/tree/9d14cb0f7dfbfdba47e83925c9db3ab9b37cca2b) · [Physical trial results](/frontier/zero-shot-and-one-shot/#can-a-robot-learn-a-task-from-a-person-alone)
 
+### Can a side camera rescue a blocked view?
+
+In Ego2Multi, a person wore one camera and demonstrated each task 50 times. The team replayed the movements in simulation to generate side views. The physical robot needed calibrated cameras at both angles. With the front view obstructed, an xArm stacked blocks in **1 of 40** attempts using the front view alone and **23 of 40** with the second view <Cite id="ego2multi-2026" />. [Check the physical trials](https://arxiv.org/html/2612.09895v1#S4.SS3)
+
+The [public files](https://github.com/LogSSim/Ego2Multi/tree/fab1b9975f19a6faa2c267268182e113b552118c) include a results file with 99 successes in 100 attempts at placing a lemon in a ring. That row describes a **simulated** arm with two views. The repository had no top-level license on December 12. Check the separate terms on the bundled HumanEgo material before reusing it <Cite id="ego2multi-code-2026" />.
+
 ### Did the camera lose sight of the task?
 
 Pantheon’s Argus reads recorded video and, when available, robot state. It timestamps suspected faults so someone can replay them. The annotation software uses Apache-2.0 <Cite id="pantheon-argus-2026" />. [Code and licence](https://github.com/Pantheon-Industries-Inc/argus/tree/1085e027ea8be774c1f655001537d94c5bf403eb)
@@ -237,6 +246,12 @@ Across the selected runs, 2,593 reached 12 cm and 2,561 held that height for fou
 Light Origins published inference code and a LightNav-0.5 checkpoint. The checkpoint includes separate action codebooks for route following and target tracking. Choose the task when loading the model so its output is decoded with the corresponding codebook <Cite id="lightnav-code-2026" />. [Inspect the checkpoint files](https://huggingface.co/LightOriginsHQ/LightNav-0.5/tree/d8381d9e445f4ac6d9c8efc5c49c2c5b1c1f825a)
 
 Both downloads use the Light License. Under its commercial terms, a user and its affiliates need a separate written licence before exceeding either **50 cumulative physical devices** or **US\$100,000 in cumulative recognised revenue**. An integrated device counts at its full sale price. The licence also specifies attribution thresholds and exceptions. The team’s evaluation and a reader’s permission to deploy the model are separate things to check <Cite id="lightnav-model-licence-2026" />. [Read the licence](https://huggingface.co/LightOriginsHQ/LightNav-0.5/blob/d8381d9e445f4ac6d9c8efc5c49c2c5b1c1f825a/LICENSE) · [Reconstruct the navigation score](/classical/testing-robot-navigation/#who-gave-the-robot-the-route)
+
+### Which Unitree skills have run on hardware?
+
+Unitree released RobotSkills on December 11. Its [skill directory](https://github.com/unitreerobotics/unitree_robotskills/tree/8385ad7a61231e981c3d51e15f08530927affc29/skills) contains 18 entries. Seventeen have a top-level instruction file called `SKILL.md`. The shared navigation package has a README instead. The library uses Apache-2.0 and preserves separate licenses for bundled third-party code <Cite id="unitree-robot-skills-2026" />.
+
+Look up the R1-D skill for putting an empty bottle in a bin. The files tell an agent how to approach the task. Unitree says full hardware validation is still pending for six R1-D household skills. To estimate reliability, ask for the number of attempts on the chosen robot and how many ended with the bottle in the bin. [Check how to count a physical attempt](/frontier/agentic-robotics/#count-the-attempts-that-went-wrong).
 
 ### Which Fast-RUA checkpoint is for the physical arm?
 

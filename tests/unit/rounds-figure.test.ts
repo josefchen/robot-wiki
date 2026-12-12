@@ -255,7 +255,9 @@ describe('rounds figure: labels', () => {
       expect(layout.firstUnplaced?.key).not.toBe(largest.key);
       expect(outrankingCeilings(layout).map((r) => r.key)).toContain(largest.key);
       expect(labelsText(layout)).toContain(
-        `rounds other than ceilings are labeled with company and amount`,
+        layout.labels.length === 1
+          ? 'the largest round other than ceilings is labeled with company and amount'
+          : layout.labels.length + ' largest rounds other than ceilings are labeled with company and amount',
       );
       expect(labelsText(layout)).toContain(
         `${largest.company} (up to ${formatUsd(amount)}) would rank among them but carries no label, because ${reason}.`,

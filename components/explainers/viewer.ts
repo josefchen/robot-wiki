@@ -228,7 +228,22 @@ export async function startExplainers(
     if (runs) mounting = my;
     if (guideHeading) guideHeading.id = entry.id;
     root.querySelectorAll<HTMLElement>('[data-rail-id]').forEach((a) => {
-      a.toggleAttribute('data-current', a.dataset.railId === entry.id);
+      const current = a.dataset.railId === entry.id;
+      a.toggleAttribute('data-current', current);
+      if (!current) {
+        a.removeAttribute('aria-current');
+        return;
+      }
+      a.setAttribute('aria-current', 'location');
+      // A direct link or Next can select an offscreen lesson on a phone.
+      // Move just the list, leaving the reader's vertical position alone.
+      const rail = a.closest('nav');
+      if (rail && rail.scrollWidth > rail.clientWidth) {
+        const bounds = rail.getBoundingClientRect();
+        const link = a.getBoundingClientRect();
+        if (link.left < bounds.left) rail.scrollLeft += link.left - bounds.left;
+        else if (link.right > bounds.right) rail.scrollLeft += link.right - bounds.right;
+      }
     });
     const old = inst;
     inst = null;
@@ -252,10 +267,8 @@ export async function startExplainers(
       status.hidden = false;
       status.textContent = NO_WEBGL;
     }
-    for (const [name, text] of [['kicker', words.kicker], ['question', words.question]] as const) {
-      const el = optional(name);
-      if (el) el.textContent = text;
-    }
+    const question = optional('question');
+    if (question) question.textContent = words.question;
     $('sentence').textContent = words.takeaway;
     const concept = $('concept');
     const { term, href } = words.concept;
@@ -265,7 +278,7 @@ export async function startExplainers(
     link.textContent = term;
     brand.link(link);
     concept.replaceChildren(lead, link, `${tail}.`);
-    $('checkQ').textContent = `Check yourself: ${words.selfCheck.q}`;
+    $('checkQ').textContent = words.selfCheck.q;
     $('checkA').textContent = words.selfCheck.a;
     if (mod || howFold?.open) void fillHow(entry, mod ?? undefined).catch(() => {});
     const idx = EXPLAINER_ORDER.indexOf(entry);

@@ -87,7 +87,7 @@ describe('rounds data', () => {
   });
 
   it('retains the sourced records of each kind across window changes', () => {
-    expect(ROUNDS.filter((r) => r.status === 'closed')).toHaveLength(162);
+    expect(ROUNDS.filter((r) => r.status === 'closed')).toHaveLength(163);
     expect(ROUNDS.filter((r) => r.status === 'announced')).toHaveLength(3);
     expect(ROUNDS.filter((r) => r.status === 'unconfirmed')).toHaveLength(4 - 1);
     expect(ROUNDS.filter((r) => r.status === 'talks')).toHaveLength(9);
@@ -205,8 +205,8 @@ describe('rounds data', () => {
 
 describe('the window', () => {
   it('includes exactly 120 calendar dates, through the as-of date', () => {
-    expect(ROUNDS_AS_OF).toBe('2026-12-04');
-    expect(windowStart()).toBe('2026-08-07');
+    expect(ROUNDS_AS_OF).toBe('2026-12-12');
+    expect(windowStart()).toBe('2026-08-15');
     expect(windowStart('2026-03-01', 1)).toBe('2026-03-01');
   });
 
@@ -228,10 +228,10 @@ describe('the window', () => {
   it('classifies both ends of the refreshed 120-day window', () => {
     expect(windowMembership({ date: '2026-08', datePrecision: 'month' })).toBe('unconfirmed');
     expect(windowMembership({ date: '2026-09', datePrecision: 'month' })).toBe('in');
-    expect(windowMembership({ date: '2026-08-06', datePrecision: 'day' })).toBe('out');
-    expect(windowMembership({ date: '2026-08-07', datePrecision: 'day' })).toBe('in');
-    expect(windowMembership({ date: '2026-12-04', datePrecision: 'day' })).toBe('in');
-    expect(windowMembership({ date: '2026-12-05', datePrecision: 'day' })).toBe('out');
+    expect(windowMembership({ date: '2026-08-14', datePrecision: 'day' })).toBe('out');
+    expect(windowMembership({ date: '2026-08-15', datePrecision: 'day' })).toBe('in');
+    expect(windowMembership({ date: '2026-12-12', datePrecision: 'day' })).toBe('in');
+    expect(windowMembership({ date: '2026-12-13', datePrecision: 'day' })).toBe('out');
   });
 
   it('keeps month-only boundary records and the archive readable outside current totals', () => {
@@ -317,9 +317,12 @@ describe('totals', () => {
   it('reconciles the disclosed USD rounds against the November snapshot', () => {
     const usdOnly = closedRoundsInWindow().filter((r) => r.currency === 'USD');
     const previous = 13_646_800_000;
-    const entered = 100_000_000 + 6_000_000 + 48_000_000 + 40_000_000 + 43_000_000 + 5_000_000;
-    const left = 1_918_550_000;
+    const entered = 100_000_000 + 6_000_000 + 48_000_000 + 40_000_000 + 43_000_000 + 5_000_000 + 126_000_000;
+    // The December 12 window also drops Cambridge Aerospace, Neros, Noosphere and Alloy.
+    const left = 1_918_550_000 + 300_000_000 + 250_000_000 + 10_250_000 + 8_000_000;
     expect(total(usdOnly)).toBe(previous + entered - left);
+    expect(usdOnly.filter(row => row.company === 'Mecka AI').map(row => [row.round, row.amount]))
+      .toEqual(expect.arrayContaining([['Series B', 60_000_000], ['Series C', 126_000_000]]));
     const byKey = new Map(closedRoundsInWindow().map((row) => [row.company, row]));
     expect(byKey.get('Applied Impact Robotics')).toMatchObject({ amount: 5_000_000, leadInvestors: ['Chrysalix Venture Capital'], valuation: 'not disclosed' });
     expect(byKey.get('MegaRobo')).toMatchObject({ date: '2026-11-18', amountIsApproximate: 'nearly', leadInvestors: [] });
@@ -407,7 +410,6 @@ describe('UK and Europe', () => {
       [
         'aqura-systems',
         'bioliberty',
-        'cambridge-aerospace',
         'cloudnc',
         'danu',
         'extend-robotics',

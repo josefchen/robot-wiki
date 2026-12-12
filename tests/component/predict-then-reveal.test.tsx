@@ -58,12 +58,13 @@ function setup() {
 }
 
 describe('PredictThenReveal (CommitToReveal primitive)', () => {
-  it('renders the data-predict region, not the self-check hook, with the Guess first kicker', () => {
+  it('opens the prediction region with the question', () => {
     setup();
     const region = document.querySelector('[data-predict]');
     expect(region).not.toBeNull();
     expect(document.querySelector('[data-self-check]')).toBeNull();
-    expect(region?.querySelector(':scope > p')?.textContent).toBe('Guess first');
+    expect(region?.firstElementChild?.tagName).toBe('FIELDSET');
+    expect(region?.firstElementChild?.firstElementChild?.tagName).toBe('LEGEND');
   });
 
   it('paints no panel of its own, so the figure sits on the page ground', () => {

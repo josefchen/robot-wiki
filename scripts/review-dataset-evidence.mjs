@@ -6,6 +6,41 @@ import { ROBOT_POINTS } from '../lib/data-scaling.ts';
 
 const hf = 'https://huggingface.co/api/datasets/';
 
+export async function checkGeneratedClipDecisions(body, read) {
+  const root = 'https://huggingface.co/datasets/mws-physical-ai/g1_robohamer_340_lerobot/resolve/e89336a458310ae70db1146191c4805dda327b2a/filtering/';
+  const url = 'https://arxiv.org/html/2611.34287v1';
+  const [acceptedText, rejectedText, paper] = await Promise.all([
+    read(root + 'accepted_video2.jsonl'), read(root + 'rejected_video2.jsonl'), read(url),
+  ]);
+  const rows = text => text.trim().split('\n').map(line => JSON.parse(line));
+  const accepted = rows(acceptedText);
+  const rejected = rows(rejectedText);
+  const decisions = [...accepted, ...rejected];
+  const charger = rejected.find(row => row.index === 21);
+  const objects = accepted.map(row => {
+    const [batch, sample] = row.record.__hf_record_prefix.split('/').slice(-2);
+    return batch === 'batch_200_oreo_grasp' ? 'oreo' : sample.split('_')[0];
+  });
+  const oreos = objects.filter(name => name === 'oreo').length;
+  const doc = new JSDOM(paper);
+  try {
+    const trials = doc.window.document.getElementById('S5')?.textContent.replace(/\s+/g, ' ') ?? '';
+    return { url, manifests: root, accepted: accepted.length, rejected: rejected.length, acceptedOreo: oreos,
+      unit: 'generated clips, video judgments and physical trials on the Oreo package',
+      matches: new Set(decisions.map(row => row.index)).size === decisions.length &&
+        accepted.every(row => row.accepted_video && row.video_score === 1 && row.video_audit_scores.join(',') === '1,1,1,1') &&
+        rejected.every(row => !row.accepted_video && [row.video_score, ...row.video_audit_scores].includes(0)) &&
+        charger?.record.__hf_record_prefix.endsWith('/charger_00_v1') && charger.video_score === 1 &&
+        charger.video_audit_scores.join(',') === '1,1,1,0' && body.includes('episode 21 passed the whole-clip check but failed the fourth section') &&
+        body.includes('generated ' + decisions.length + ' manipulation clips') && body.includes('kept ' + accepted.length + ' clips across eight objects') &&
+        new Set(objects).size === 8 && body.includes('including ' + oreos + ' of an Oreo package') &&
+        trials.includes('16/20') && trials.includes('18/20') && trials.includes('105 real teleoperated Oreo episodes') &&
+        body.includes('16 of 20 physical trials') && body.includes('18 of 20') && body.includes('105 real Oreo demonstrations') };
+  } finally {
+    doc.window.close();
+  }
+}
+
 export async function checkArenaRecordings(projects, lesson, read) {
   const repo = 'RoboArena/DataDump_07-17-2026';
   const revision = '7931db81f3f6a48a3245427f7213a4c461f92ccc';
@@ -296,10 +331,17 @@ export async function checkNestedSample(article, read) {
   const rootPaths = JSON.parse(root).map(entry => entry.path);
   const dom = new JSDOM(checkPage);
   try {
-    const check = dom.window.document.body.textContent;
-    return { url, unit: 'recorded episodes, camera streams, frames and frames per second', revision, path, samples, cameras,
+    const doc = dom.window.document;
+    for (const hidden of doc.querySelectorAll('script, style, template')) hidden.remove();
+    const check = doc.body.textContent.replace(/\s+/g, ' ');
+    // Datum replaces this page on each scan. Keep the scan date in the report
+    // and compare the verdict with the nested sample independently of the date.
+    const checkedOn = check.match(/Checked (\d{4}-\d{2}-\d{2})\b/)?.[1] ?? null;
+    return { url, unit: 'recorded episodes, camera streams, frames and frames per second', checkedOn, revision, path, samples, cameras,
       frames: info.total_frames, episodes: info.total_episodes, fps: info.fps,
-      matches: check.includes('2026-12-04') && check.includes('meta/info.json is missing or unreadable (404)') &&
+      matches: checkedOn !== null && checkedOn >= '2026-12-04' &&
+        check.includes('meta/info.json is missing or unreadable (404)') &&
+        check.includes('Episode count unavailable') && check.includes('No schema to read camera streams from') &&
         rootPaths.includes('samples') && !rootPaths.includes('meta') &&
         samples.length === 3 && samples.includes('samples/lerobot/stereo_repair') &&
         info.codebase_version === 'v3.0' && info.total_episodes === 1 &&

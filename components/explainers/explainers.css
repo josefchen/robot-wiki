@@ -40,19 +40,16 @@
 .explainers .layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 36px; }
 .explainers .masthead { grid-column: 1 / -1; display: grid; gap: 8px; max-width: 68ch; }
 .explainers .masthead p { margin: 0; color: var(--dim); }
-.explainers .kicker,
-.explainers .rail h2 { font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); margin: 0; font-weight: 500; }
-
-.explainers nav.rail { position: sticky; top: 16px; align-self: start; display: grid; gap: 18px; font-family: var(--font-sans); }
-.explainers .rail ol { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 1px; }
+.explainers nav.rail { position: sticky; top: calc(var(--topbar-height) + 16px); align-self: start; font-family: var(--font-sans); }
+.explainers .rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
 .explainers .rail a { display: grid; grid-template-columns: 2.2ch 1fr; gap: 6px; min-height: 32px; padding: 5px 8px; border-left: 2px solid transparent; color: var(--ink); text-decoration: none; font-size: 15px; line-height: 1.3; }
-.explainers .rail a .n { font-family: var(--font-mono); font-size: 12px; color: var(--dim); padding-top: 2px; }
+.explainers .rail a .n { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--dim); }
 .explainers .rail a:hover { background: var(--wash); }
 .explainers .rail a[data-current] { border-left-color: var(--color-active-path); background: var(--color-surface); font-weight: 600; }
 
 /* A fixed track stops a long slider row from widening the column past a phone screen. */
 .explainers .explainer { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; }
-.explainers .explainer header { display: grid; gap: 4px; max-width: 64ch; }
+.explainers .explainer header { max-width: 64ch; }
 .explainers .explainer h2 { font-family: var(--font-sans); font-weight: 600; font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
 .explainers .stage { position: relative; width: 100%; aspect-ratio: 16 / 10; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); overflow: hidden; touch-action: pan-y; }
 .explainers .stage canvas { display: block; width: 100%; height: 100%; outline: none; }
@@ -79,8 +76,7 @@
 /* The part card sits over the stage's lower left; on a phone it moves below the stage. */
 .explainers .stage-wrap { position: relative; min-width: 0; }
 .explainers .card { position: absolute; left: 12px; bottom: 12px; width: min(300px, calc(100% - 24px)); background: var(--color-surface); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 12px; font-family: var(--font-sans); font-size: 14px; line-height: 1.45; display: grid; gap: 3px; }
-.explainers .card .k,
-.explainers .predict .k { font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+.explainers .card .k { font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
 .explainers .card .name { font-size: 16px; font-weight: 600; }
 .explainers .card .spec { font-family: var(--font-mono); font-size: 12.5px; color: var(--dim); }
 .explainers .card .src { font-size: 12px; color: var(--dim); }
@@ -197,14 +193,13 @@
 
 @container (max-width: 760px) {
   .explainers .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .explainers nav.rail { position: static; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
-  .explainers nav.rail > div { flex: 0 0 auto; }
+  .explainers nav.rail { position: static; overflow-x: auto; padding-bottom: 4px; }
   .explainers .rail ol { display: flex; gap: 4px; }
   .explainers .rail a { white-space: nowrap; grid-template-columns: auto auto; border-left: 0; border-bottom: 2px solid transparent; }
   .explainers .rail a[data-current] { border-bottom-color: var(--color-active-path); }
   @media (scripting: none) {
-    .explainers nav.rail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; overflow: visible; }
-    .explainers .rail ol { display: grid; }
+    .explainers nav.rail { overflow: visible; }
+    .explainers .rail ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .explainers .rail a { grid-template-columns: 2ch minmax(0, 1fr); white-space: normal; }
   }
 }

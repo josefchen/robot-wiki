@@ -508,7 +508,7 @@ export const ADDITIONS: Citation[] = [
   },
   {
     id: 'wam-best-of-n-2026',
-    title: 'How Much Can Best-of-N Help a World Action Model? Measuring Selectable Headroom and Realizing It in Closed Loop',
+    title: 'Selectable Headroom: How Much Best-of-N Can Gain in World Action Models and Where to Find It',
     authors: [
       'Haojia Gao', 'Yue Cao', 'Yumin Liu', 'Haohua Que', 'Mingkai Liu', 'Guanqiu Guo', 'Zhuo Zou',
       'Bokui Chen', 'Xueqian Wang',
@@ -516,7 +516,7 @@ export const ADDITIONS: Citation[] = [
     year: 2026,
     venue: 'arXiv preprint',
     arxiv: '2610.37196',
-    url: 'https://arxiv.org/abs/2610.37196',
+    url: 'https://arxiv.org/abs/2610.37196v2',
     type: 'paper',
   },
   {

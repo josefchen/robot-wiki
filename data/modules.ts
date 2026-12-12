@@ -595,25 +595,25 @@ const entries: Array<[Domain, string, string, string]> = [
     'frontier',
     'dexterity',
     'Dexterity',
-    'Contact-rich manipulation, touch sensing, in-hand reorientation and deformables.',
+    'How touch guides a grasp.',
   ],
   [
     'frontier',
     'generalization',
     'Generalization',
-    "From pi0.5's three unseen homes to Helix 2.5's 30.",
+    "Can a robot handle unfamiliar homes?",
   ],
   [
     'frontier',
     'competing-theses',
     'Competing Theses',
-    'Seven bets on how robot intelligence gets built.',
+    'Seven bets on robot learning.',
   ],
   [
     'frontier',
     'bear-case',
     'The Bear Case',
-    'Why this could be another robotics winter.',
+    'Could robotics funding dry up?',
   ],
   [
     'frontier',
@@ -626,6 +626,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'zero-shot-and-one-shot',
     'Zero-Shot and One-Shot Robot Learning',
     'Count demonstrations and the attempts that tested them.',
+  ],
+  [
+    'frontier',
+    'agentic-robotics',
+    'Agentic Robotics',
+    'What can a robot verify?',
   ],
   [
     'adjacent',
@@ -726,6 +732,7 @@ const PUBLISHED = new Set([
   'frontier/bear-case',
   'frontier/safety-and-assurance',
   'frontier/zero-shot-and-one-shot',
+  'frontier/agentic-robotics',
 ]);
 
 export const modules: ModuleRegistryEntry[] = entries.map(

@@ -102,8 +102,6 @@ function ChoiceReason({ option, answer }: { option: CommitOption; answer: string
 
 /** Props shared by every commit-to-reveal surface. */
 export interface CommitToRevealProps {
-  /** Kicker above the prompt, sentence case, names the affordance. */
-  kicker: string;
   /** The question. Rendered as the fieldset legend. */
   prompt: string;
   /** Exactly three labelled options. */
@@ -136,7 +134,6 @@ type CommitToRevealInternalProps = CommitToRevealProps & {
 };
 
 export function CommitToReveal({
-  kicker,
   prompt,
   options,
   answer,
@@ -179,8 +176,7 @@ export function CommitToReveal({
         className,
       )}
     >
-      <p className="text-sm font-medium text-text-dim">{kicker}</p>
-      <fieldset ref={fieldsetRef} className="mt-3">
+      <fieldset ref={fieldsetRef}>
         <legend id={`${uid}-prompt`} className="font-display text-[16px] font-semibold leading-snug">
           {prompt}
         </legend>
@@ -294,12 +290,12 @@ export function CommitToReveal({
  * Authored in MDX as the last block of the article prose. No score, no
  * counter, no streak, no celebration: one commit, one reveal.
  */
-export function SelfCheck(props: Omit<CommitToRevealProps, 'kicker'>) {
-  return <CommitToReveal kicker="Self-check" {...props} />;
+export function SelfCheck(props: CommitToRevealProps) {
+  return <CommitToReveal {...props} />;
 }
 
 /**
- * The prediction step: an optional "Guess first" question above a figure.
+ * The prediction step: an optional question above a figure.
  * The interactive itself is passed as children, mounted at the
  * configuration that answers the prompt, with a required revealHint
  * naming that configuration and a required takeaway the figure settles;
@@ -309,15 +305,12 @@ export function SelfCheck(props: Omit<CommitToRevealProps, 'kicker'>) {
  * The figure remains available whether or not the reader guesses.
  */
 export function PredictThenReveal(
-  props: Omit<
-    CommitToRevealProps,
-    'kicker' | 'children' | 'revealHint'
-  > & {
+  props: Omit<CommitToRevealProps, 'children' | 'revealHint'> & {
     /** The figure, mounted at the configuration that answers the prompt. */
     children: ReactNode;
     /** One line naming the mounted configuration, rendered above the figure. */
     revealHint: ReactNode;
   },
 ) {
-  return <CommitToReveal kicker="Guess first" region="predict" {...props} />;
+  return <CommitToReveal region="predict" {...props} />;
 }

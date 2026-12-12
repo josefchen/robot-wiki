@@ -412,7 +412,7 @@ export default {
     const live = (e, fn) => (k) => { if (e === epoch) fn(k); };
     const reset = () => {
       epoch++; lastEp.fill(-1);
-      zoom.show(false); shuffleBtn.show(false); ui.hint(''); ui.readout('');
+      zoom.show(false); shuffleBtn.show(false); ui.readout('');
       [firstLabel, fellLabel, realLabel, oneLabel, manyLabel].forEach((l) => l.show(false));
       onHero = null; hero.script = null; stopContrast(); frame.visible = false;
       U.uDim.value = 0; U.uOthers.value = 1; heroShown = true;
@@ -443,7 +443,7 @@ export default {
             firstLabel.show(true);
             A = heroView(); B = gridView();
             await go(A, 0.6); applyV(0);
-            zoom.show(true); zoom.set(0); ui.hint('Slide to zoom out');
+            zoom.show(true); zoom.set(0);
             const e = epoch;
             await tween(2.6, live(e, (k) => { applyV(k); zoom.set(k); }));
             tween(7, live(e, (k) => { failRate = lerp(0.6, 0.1, k); }));

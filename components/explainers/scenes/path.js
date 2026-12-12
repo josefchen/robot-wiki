@@ -299,7 +299,7 @@ export default {
       treeMat.opacity = TREE_OPACITY; tree.visible = true;
       gripper.position.set(...START); gripper.setOpen(1); gripper.visible = true; ghost.visible = true;
       drag?.enable(false); position.show(false); cancelAnimationFrame(pendingCheck); pendingCheck = null;
-      ui.hint(''); ui.readout(''); another.show(false); busy = false;
+      ui.readout(''); another.show(false); busy = false;
       return epoch;
     };
     // Steps 1 to 4 always show the first tree, with the shelf in its first place.
@@ -421,7 +421,7 @@ export default {
               if ((await playTry(i, pace, my, { label: i < 2 || last })) === null) return;
               next = i + 1;
             }
-            another.show(true); ui.hint('Tap for another try');
+            another.show(true);
           } },
         { text: STEP_TEXT[2],
           enter: async () => {
@@ -473,10 +473,9 @@ export default {
             markBlocked();
             if (!(await wait(0.3, my))) return;
             position.set(shelfAt.x * 100, shelfAt.z * 100); position.show(); drag.enable(true);
-            ui.hint('Move the shelf by dragging or using the sliders');
             await replan(my);
           },
-          leave: () => { epoch++; drag.enable(false); position.show(false); cancelAnimationFrame(pendingCheck); pendingCheck = null; ui.hint(''); } },
+          leave: () => { epoch++; drag.enable(false); position.show(false); cancelAnimationFrame(pendingCheck); pendingCheck = null; } },
       ],
       dispose() { drag.remove(); if (pendingCheck) cancelAnimationFrame(pendingCheck); },
     };

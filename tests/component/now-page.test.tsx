@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import NowPage from '@/app/now/page';
 import { DELIVERY_GAPS, NOW_AS_OF, TRAJECTORIES } from '@/data/now';
 import { NOW_ARGUMENTS, OPEN_QUESTIONS } from '@/data/now-debates';
+import { POST_REVIEW, REVIEWED_POSTS } from '@/data/now-posts';
 import { developmentsNewestFirst, formatGapValue, resolvedTrajectories } from '@/lib/now';
 import { isSourced } from '@/lib/now-debates';
 import {
@@ -108,12 +109,43 @@ describe('/now/', () => {
   it('keeps the newest 16 in view and groups older developments in a named disclosure', () => {
     const section = renderPage().querySelector('#what-changed')!;
     expect(section.querySelector('table')?.querySelectorAll('[data-now-row]')).toHaveLength(16);
-    const archive = section.querySelector('details')!;
+    const archive = section.querySelector('#earlier-developments')!.closest('details')!;
     expect(archive).not.toHaveAttribute('open');
     expect(archive.querySelector('summary')).toHaveTextContent(`${developmentsNewestFirst().length - 16} earlier developments`);
     expect(archive.querySelector('[role="region"]')).toHaveAttribute('aria-labelledby', 'earlier-developments');
     expect(section.querySelector('[data-now-row="demoprior-one-video"] a.ink-link'))
       .toHaveAttribute('href', '/frontier/zero-shot-and-one-shot/#one-video-three-held-out-tasks');
+  });
+
+  it('keeps the dated X selection separate from the news count and links to each original post', () => {
+    const posts = renderPage().querySelector('#what-changed #robotics-on-x')!;
+    const disclosure = posts.closest('details')!;
+    expect(disclosure).not.toHaveAttribute('open');
+    expect(disclosure.querySelector('summary')).toHaveTextContent(`${REVIEWED_POSTS.length} robotics posts on X`);
+    expect(posts.querySelector('[data-now-row]')).toBeNull();
+    const rows = [...posts.querySelectorAll('li')];
+    expect(rows).toHaveLength(REVIEWED_POSTS.length);
+    const ids = new Set<string>();
+    let previous = Infinity;
+    for (const [i, row] of rows.entries()) {
+      const post = REVIEWED_POSTS[i];
+      const [link, reference] = row.querySelectorAll('a');
+      expect(link.href).toBe(post.url);
+      expect(link.textContent).toBe(post.title);
+      expect(reference?.href).toBe(post.reference?.url);
+      expect(row).toHaveTextContent(post.note);
+      const id = /^https:\/\/x\.com\/\w+\/status\/(\d+)$/.exec(link.href)![1];
+      ids.add(id);
+      // An X status ID encodes its UTC publication time in the high bits.
+      const utc = new Date(Number(BigInt(id) >> BigInt(22)) + 1288834974657).toISOString().slice(0, 10);
+      expect(row.querySelector('time')?.dateTime).toBe(utc);
+      expect(utc >= POST_REVIEW.from && utc <= POST_REVIEW.through).toBe(true);
+      expect(post.views).toMatch(/^\d+(?:\.\d+)?[KM]$/);
+      const views = parseFloat(post.views) * (post.views.endsWith('M') ? 1e6 : 1e3);
+      expect(views).toBeLessThanOrEqual(previous);
+      previous = views;
+    }
+    expect(ids.size).toBe(REVIEWED_POSTS.length);
   });
 
   it('draws one figure row per trajectory with two dated, labelled ends and a source link', () => {

@@ -5,11 +5,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DEVELOPMENTS } from '../../data/now.ts';
-import { checkSourceUpdates, gitProjectHead, collectProjects, currentPaperStatus, parseRoboticsListing, reviewDatedReadings } from '../../scripts/review-source-updates.mjs';
+import { checkSourceUpdates, gitProjectHead, collectProjects, currentPaperStatus, parseRoboticsListing, reviewCitedRevisions, reviewDatedReadings } from '../../scripts/review-source-updates.mjs';
 import { checkGuidedTouch, checkPushTExecution } from '../../scripts/review-execution-evidence.mjs';
 import { checkAriseEdits } from '../../scripts/review-action-evidence.mjs';
-import { checkRetestedArrangements } from '../../scripts/review-transfer-evidence.mjs';
-import { checkSpaceGraspArchive, checkWakeFields } from '../../scripts/review-dataset-evidence.mjs';
+import { checkChangedGoals, checkRetestedArrangements, checkRobotIndex, checkSixEasyTasks, checkTrackerTransfer } from '../../scripts/review-transfer-evidence.mjs';
+import { checkNestedSample, checkSpaceGraspArchive, checkWakeFields } from '../../scripts/review-dataset-evidence.mjs';
 import { checkMarketWriting } from '../../scripts/review-market-writing.mjs';
 import { checkKonveryCapacity } from '../../scripts/review-market-prices.mjs';
 import { rankTableOverlap } from '../../scripts/review-table-overlap.mjs';
@@ -115,6 +115,107 @@ const atomFeed = (entries: string) => '<feed xmlns="http://www.w3.org/2005/Atom"
 
 afterEach(() => vi.unstubAllGlobals());
 
+it('finds agent and harness papers without requiring a transfer or release keyword', () => {
+  for (const title of ['Agentic robotics', 'Robot‑Use Agents', 'Robot-Dev Agents', 'GPT-6.3 Astra', 'SpecRUA: speculative control', 'Policy orchestration']) {
+    const { entries } = parseRoboticsListing(listing.replace('One-shot pose estimation', title));
+    expect(entries[0].requestedTopic, title).toBe(true);
+  }
+  expect(parseRoboticsListing(listing.replace('One-shot pose estimation', 'Gripper geometry')).entries[0].requestedTopic).toBe(false);
+});
+
+it('recounts the named Robocurve release and rejects duplicated attempts, changed grading and shifted passes', async () => {
+  const article = readFileSync(new URL('../../content/frontier/agentic-robotics.mdx', import.meta.url), 'utf8');
+  const tasks = ['Backpack', 'Bottle', 'Container', 'Envelope', 'Padlock', 'Ziplock'];
+  const runs = tasks.flatMap(task => Array.from({ length: 20 }, (_, i) => ({
+    task, trial: i + 1, score: Number(task === 'Bottle' && [10, 17].includes(i + 1)), id: task + i,
+    grading: task === 'Backpack' && i < 15 ? 'Human-labeled' : 'Autograded', mode: 'fast', effort: 'high',
+    model: 'codex-gpt-6.3-astra', benchmark: 'six-easy-tasks-v1', source: 'six-easy-tasks-codex-gpt-6-3-astra-2026-12-11',
+  })));
+  runs.push({ ...runs[0], source: 'later-batch', score: 1 });
+  function archive() {
+    const fields = Object.keys(runs[0]) as Array<keyof typeof runs[number]>;
+    const columns = fields.map(field => {
+      const values = runs.map(row => row[field]);
+      const dictionary = [...new Set(values)];
+      return field === 'id' || field === 'score' ? { values } : { dictionary, indices: values.map(value => dictionary.indexOf(value)) };
+    });
+    return '<script id="runs-data" type="application/json">' + JSON.stringify({ fields, columns, count: runs.length }) + '</script>';
+  }
+  const check = () => checkSixEasyTasks(article, archive);
+  expect(await check()).toMatchObject({ matches: true, trials: 120, passes: 2, bottleTrials: [10, 17] });
+  runs[1].trial = 1;
+  expect((await check()).matches).toBe(false);
+  runs[1].trial = 2;
+  runs[29].grading = 'Human-labeled';
+  expect((await check()).matches).toBe(false);
+  runs[29].grading = 'Autograded';
+  runs[29].score = 0;
+  runs[30].score = 1;
+  expect((await check()).matches).toBe(false);
+  await expect(checkSixEasyTasks(article, () => '<p>Unavailable</p>')).rejects.toThrow('Missing Robocurve');
+});
+
+
+it('keeps the two goal columns separate and computes their gap to the published precision', async () => {
+  const page = readFileSync(new URL('../../content/world-models/evaluation.mdx', import.meta.url), 'utf8');
+  const table = `<div id="A13.SS0.SSS0.Px2.p2.p1"><table>
+    <tr><th>Source</th><th>Standard goal</th><th>OOD goal</th></tr>
+    <tr><td>BWM</td><td>80.0</td><td>25.8</td></tr>
+    <tr><td>Ctrl-World</td><td>79.3</td><td>50.8</td></tr></table></div>`;
+  await expect(checkChangedGoals(page, () => table)).resolves.toMatchObject({ matches: true, gap: 25 });
+  await expect(checkChangedGoals(page, () => table.replace('50.8', '25.8'))).resolves.toMatchObject({ matches: false });
+  await expect(checkChangedGoals(page, () => table.replace('Standard goal', 'All goals'))).rejects.toThrow('goal columns');
+});
+
+it('requires a G1 hardware record in addition to the simulated body results', async () => {
+  const page = readFileSync(new URL('../../content/frontier/zero-shot-and-one-shot.mdx', import.meta.url), 'utf8');
+  const rows = Array.from({ length: 27 }, (_, i) => {
+    const [name, score] = i === 0 ? ['Unitree G1', '96.5'] : i === 1 ? ['Apptronik Apollo', '11.5'] : ['Body ' + i, '77.98'];
+    return `<tr><td>${i < 11 ? 'Core-11' : 'Comm-16'}</td><td>${name}</td><td>${score}</td><td>30.4</td></tr>`;
+  });
+  const table = `<div id="A3.T2"><table><tr></tr><tr><th></th><th></th><th>SEED</th><th>LAFAN</th></tr>${rows.join('')}</table></div>`;
+  const protocol = '<p id="A5.SS4.p2">Across 10 untethered physical trials on rubber matting, all 10/10 trials completed cleanly without falling or human intervention.</p>';
+  await expect(checkTrackerTransfer(page, () => table + protocol)).resolves.toMatchObject({ matches: true, simulated: 27, hardwareTrials: 10 });
+  await expect(checkTrackerTransfer(page, () => table)).resolves.toMatchObject({ matches: false });
+  await expect(checkTrackerTransfer(page, () => table + protocol.replace('10/10', '9/10'))).resolves.toMatchObject({ matches: false });
+});
+
+it('finds revised preprints outside the new listings and retains the last version across an outage', async () => {
+  const id = '2612.05294';
+  const routes = ['/frontier/zero-shot-and-one-shot/', '/now/#what-changed'];
+  const articles = routes.map(route => ({ route, sources: new Set(['arxiv:' + id, 'url:example.com']) }));
+  const urls = ['https://arxiv.org/abs/' + id + 'v1'];
+  const snapshot = (version: number) => vi.fn(async () => ({
+    verified: version ? new Map([[id, { version }]]) : new Map(),
+    errors: version ? [] : [{ ids: [id], detail: 'unavailable' }],
+  }));
+  const read = snapshot(2);
+  const first = await reviewCitedRevisions(articles, urls, null, read);
+  expect(read).toHaveBeenCalledWith([{ id }]);
+  expect(first.changes).toEqual([{ id, from: 1, to: 2, url: 'https://arxiv.org/abs/' + id + 'v2', routes }]);
+  const failed = await reviewCitedRevisions(articles, [], first, snapshot(0));
+  expect(failed).toMatchObject({ checked: 0, versions: { [id]: 2 }, changes: [] });
+  const recovered = await reviewCitedRevisions(articles, [], failed, snapshot(2));
+  expect(recovered.changes).toEqual([]);
+  expect((await reviewCitedRevisions(articles, [], recovered, snapshot(3))).changes).toHaveLength(1);
+});
+
+it('flags changes to the models, benchmarks and scores behind the dated Astra ranking', async () => {
+  const article = readFileSync(new URL('../../content/frontier/agentic-robotics.mdx', import.meta.url), 'utf8');
+  const html = `<p>GPT-6.3 Astra ranks #1 of 44 overall.</p>
+    <a href="/leaderboard/benchmarks/efe-98">EFE-98</a>
+    <a href="/leaderboard/benchmarks/efe-98">EFE-98 Pass rate <span>86.7</span><span>1 / 13</span></a>
+    <a href="/leaderboard/benchmarks/six-easy-tasks">Six Easy Tasks Overall <span>1.7</span><span>1 / 3</span></a>
+    <a href="/leaderboard/benchmarks/aa-robotics">AA-Robotics Overall <span>96.0</span><span>1 / 11</span></a>`;
+  const compare = (snapshot: string) => checkRobotIndex(article, () => snapshot);
+  await expect(compare(html)).resolves.toMatchObject({ matches: true, rank: 1, models: 44 });
+  for (const changed of [html.replace('44', '45'), html.replace('86.7', '87.7'), html.replace('1 / 3', '2 / 3'),
+    html + '<a href="/leaderboard/benchmarks/new">New <span>15</span><span>1 / 2</span></a>']) {
+    await expect(compare(changed)).resolves.toMatchObject({ matches: false });
+  }
+  await expect(compare('<p>Unavailable</p>')).rejects.toThrow('Missing Astra ranking');
+});
+
 it('records the source URL and DNS error after a retry fails', async () => {
   const url = 'https://publisher.example/data-prices';
   const failure = new TypeError('fetch failed', { cause: { code: 'EAI_AGAIN' } });
@@ -151,6 +252,25 @@ it('keeps explicit release branches separate from the default revision and from 
   collectProjects(projects, [repo + '/commit/' + 'a'.repeat(40), repo + '/commits/refs/heads/release/DataFarm/',
     repo + '/commits/refs/heads/release/datafarm/', repo + '/commits/main/README.md'].join('\n'), news);
   expect([...projects.values()].map(p => p.branch ?? 'default')).toEqual(['default', 'release/DataFarm', 'release/datafarm']);
+});
+
+it('accepts a later scan of the same root metadata gap and detects a changed verdict', async () => {
+  const article = readFileSync(new URL('../../content/data-hardware/datasets.mdx', import.meta.url), 'utf8');
+  const scan = 'Checked 2026-12-08. Episode count unavailable. No schema to read camera streams from.';
+  const missing = 'meta/info.json is missing or unreadable (404)';
+  const check = (page: string) => checkNestedSample(article, async (url: string) => {
+    if (url.startsWith('https://datumrobotics.ai/')) return page;
+    if (url.endsWith('/samples/lerobot')) return JSON.stringify(['desk_wrist', 'flower_wrist', 'repair']
+      .map(name => ({ type: 'directory', path: 'samples/lerobot/stereo_' + name })));
+    if (!url.endsWith('info.json')) return '[{"path":"samples"}]';
+    return JSON.stringify({
+      codebase_version: 'v3.0', total_episodes: 1, total_frames: 1799, fps: 30,
+      features: { 'observation.images.main_left': { dtype: 'video' }, 'observation.images.main_right': { dtype: 'video' } },
+    });
+  });
+  expect(await check(scan + missing)).toMatchObject({ checkedOn: '2026-12-08', matches: true });
+  expect((await check(scan + '<script>' + missing + '</script>Metadata found')).matches).toBe(false);
+  expect((await check(scan.replace('Episode count unavailable', '1 episode') + missing)).matches).toBe(false);
 });
 
 it('counts two views of each simulated grasp as one sequence of frames', async () => {
@@ -202,6 +322,18 @@ it('discovers a dated marketplace report in the publisher’s HTML index', async
   expect(next.find(p => p.index === index)?.changes).toEqual([
     { url: index + '/two', title: 'Who paid?', dateInIndex: '2026-12-05' },
   ]);
+});
+
+it('finds external announcements on a supplier’s news page without repeating its research posts', async () => {
+  const index = 'https://www.mecka.ai/news';
+  const item = (kind: string, url: string) =>
+    `<a href="${url}"><span class="kind">${kind}</span><time datetime="2026-12-08"></time><h3>Funding</h3></a>`;
+  const read = (body: string) => async (url: string) => url === index ? '<main>' + body + '</main>' : '';
+  const old = item('Announcement', '/news/series-b');
+  const post = 'https://x.com/example/status/123';
+  const prior = await checkMarketWriting(null, 'first', read(old));
+  const next = await checkMarketWriting(prior, 'second', read(old + item('Research', '/blog/paper') + item('Announcement', post)));
+  expect(next.find(p => p.index === index)?.changes).toEqual([{ url: post, title: 'Funding', dateInIndex: '2026-12-08' }]);
 });
 
 it('ranks shared passages once per pair, including two tables on one page', () => {

@@ -218,7 +218,7 @@ export default {
       epoch++; strobe = null; narrate = null; lastMsg = ''; suffix = ''; gustOn = false; follow = false;
       release?.(); release = null; ended = null;
       sim.reset(p); applyPose();
-      hideLabels(); ui.readout(''); ui.hint(''); ui.card(null);
+      hideLabels(); ui.readout(''); ui.card(null);
       showThrust(false); weight.visible = false; yawArc.visible = false; gust.visible = false;
       spinArcs.forEach((a) => { a.visible = false; a.setRole('ref'); });
       ghosts.forEach((g) => { g.root.visible = false; });
@@ -278,7 +278,7 @@ export default {
       if (!(await rewind(HOME, 0))) return;
       await view;
       if (my !== epoch || tok !== gustToken) return;
-      tryIt.set(null); ui.hint('');
+      tryIt.set(null);
       ghosts.forEach((gh) => { gh.root.visible = false; });
       spinArcs.forEach((a) => { a.visible = false; });
       gust.visible = true; L.gust.show(true); gustOn = true; narrate = describe;
@@ -302,7 +302,7 @@ export default {
         { text: STEP_TEXT[0],
           enter: async () => {
             const my = reset(HOME); spinning(false); stage.focus(quad.root);
-            tapMode = 'parts'; stage.hoverPick((ray) => model.pick(ray)); ui.hint('Tap a part');
+            tapMode = 'parts'; stage.hoverPick((ray) => model.pick(ray));
             ui.parts(partsList, tapPart, (p) => model.selected === p);
             frame([0, 0.6, 0], [0.75, 0.6, 1], 0.36, 0.25, 1.1);
             await model.animateExplode(1, 0.9); if (my !== epoch) return;
@@ -313,7 +313,7 @@ export default {
             spinArcs.forEach((a) => { a.visible = true; });
             L.cw.show(true); L.ccw.show(true);
           },
-          leave: () => { tapMode = null; model.select(null); ui.card(null); ui.hint(''); ui.parts(null); } },
+          leave: () => { tapMode = null; model.select(null); ui.card(null); ui.parts(null); } },
 
         { text: STEP_TEXT[1],
           enter: async () => {

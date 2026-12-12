@@ -3,6 +3,139 @@ import { JSDOM } from 'jsdom';
 import { DEVELOPMENTS } from '../data/now.ts';
 import { paperRows } from './review-action-evidence.mjs';
 
+// A change in coverage can move a model off the index without a new robot run.
+// Flag changes for a dated follow-up. Never replace the historical trial count.
+export async function checkRobotIndex(body, read) {
+  const url = 'https://www.withplayground.ai/leaderboard/models/gpt-6-3-astra';
+  const dom = new JSDOM(await read(url));
+  try {
+    const doc = dom.window.document;
+    const summary = [...doc.querySelectorAll('p')].find(p => p.textContent.includes('GPT-6.3 Astra') && p.textContent.includes('overall'));
+    const overall = summary?.textContent.match(/ranks #([0-9]+) of ([0-9]+) overall/);
+    const rows = [...doc.querySelectorAll('a[href^="/leaderboard/benchmarks/"]')]
+      .filter(link => link.children.length >= 2)
+      .map(link => {
+        const name = link.getAttribute('href').split('/').at(-1);
+        const rank = link.lastElementChild.textContent.trim().match(/^(\d+)\s*\/\s*(\d+)$/);
+        const score = link.lastElementChild.previousElementSibling.textContent.trim();
+        if (!rank || !score || !Number.isFinite(Number(score))) throw new Error('Check the index row for ' + name);
+        return { name, score: Number(score), rank: Number(rank[1]), models: Number(rank[2]) };
+      });
+    if (!overall || !rows.length) throw new Error('Missing Astra ranking or benchmark rows.');
+    const first = (name, score, models) => rows.some(row =>
+      row.name === name && row.rank === 1 && row.score === score && row.models === models);
+    const matches = overall[1] === '1' && overall[2] === '44' && rows.length === 3 &&
+      first('six-easy-tasks', 1.7, 3) && first('aa-robotics', 96, 11) && first('efe-98', 86.7, 13) &&
+      body.includes('first among three models') && body.includes('first among 44 models') &&
+      body.includes('Astra passed 86.7% of those simulated tests') &&
+      body.includes('GPT-6.3 Astra dropped out and GPT-6.2 Astra took first place');
+    return { url, unit: 'December 12 coverage and rank on the Robot Intelligence Index',
+      rank: Number(overall[1]), models: Number(overall[2]), rows, matches };
+  } finally {
+    dom.window.close();
+  }
+}
+
+// Robocurve adds other models and reruns to this archive. Recount the named
+// release in full so a changed mode or a duplicate cannot quietly drop out.
+export async function checkSixEasyTasks(body, read) {
+  const url = 'https://robocurve.org/all-runs/';
+  const source = 'six-easy-tasks-codex-gpt-6-3-astra-2026-12-11';
+  const dom = new JSDOM(await read(url));
+  try {
+    const data = dom.window.document.getElementById('runs-data')?.textContent;
+    if (!data) throw new Error('Missing Robocurve trial archive.');
+    const { fields, columns, count } = JSON.parse(data);
+    const column = name => {
+      const field = columns[fields.indexOf(name)];
+      if (!field || !Number.isSafeInteger(count) || (field.values ?? field.indices)?.length !== count) {
+        throw new Error('Incomplete Robocurve column: ' + name);
+      }
+      return i => field.values ? field.values[i] : field.dictionary[field.indices[i]];
+    };
+    const batch = column('source');
+    const names = ['id', 'model', 'benchmark', 'mode', 'effort', 'task', 'trial', 'score', 'grading'];
+    const getters = names.map(name => [name, column(name)]);
+    const runs = [];
+    for (let i = 0; i < count; i++) {
+      if (batch(i) === source) runs.push(Object.fromEntries(getters.map(([name, get]) => [name, get(i)])));
+    }
+    if (!runs.length) throw new Error('Missing Six Easy Tasks release ' + source);
+    const tasks = ['Backpack', 'Bottle', 'Container', 'Envelope', 'Padlock', 'Ziplock'];
+    const perTask = 20;
+    const trials = runs.length;
+    const passes = runs.filter(row => row.score === 1);
+    const bottleTrials = passes.filter(row => row.task === 'Bottle').map(row => row.trial).sort((a, b) => a - b);
+    const auto = runs.filter(row => row.grading === 'Autograded').length;
+    const valid = runs.every(row => row.id && row.benchmark === 'six-easy-tasks-v1' &&
+      row.model === 'codex-gpt-6.3-astra' && row.mode === 'fast' && row.effort === 'high' &&
+      tasks.includes(row.task) && Number.isInteger(row.trial) && row.trial >= 1 && row.trial <= perTask &&
+      [0, 1].includes(row.score) && ['Autograded', 'Human-labeled'].includes(row.grading));
+    const complete = trials === tasks.length * perTask && new Set(runs.map(row => row.id)).size === trials &&
+      new Set(runs.map(row => row.task + ':' + row.trial)).size === trials;
+    const story = DEVELOPMENTS.find(row => row.id === 'six-easy-astra');
+    const matches = valid && complete && passes.length === 2 && bottleTrials.join(',') === '10,17' &&
+      passes.every(row => row.grading === 'Autograded') && auto === 105 &&
+      body.includes(story.sourceUrl) && story.wording === source &&
+      story.what.includes('two of ' + trials + ' physical attempts') &&
+      body.includes(passes.length + ' passes in ' + trials + ' attempts') &&
+      [body, story.means].every(text => text.includes('Bottle trials ' + bottleTrials.join(' and '))) &&
+      body.includes('Both were graded automatically') && body.includes('each task has ' + perTask + ' attempts') &&
+      body.includes(100 * bottleTrials.length / perTask + '% on the bottle') &&
+      body.includes((100 * passes.length / trials).toFixed(1) + '% overall');
+    return { url, source, unit: 'scored attempts on physical robot arms', trials, auto, passes: passes.length, bottleTrials, matches };
+  } finally {
+    dom.window.close();
+  }
+}
+
+
+export async function checkTrackerTransfer(body, read) {
+  const story = DEVELOPMENTS.find(entry => entry.id === 'zero-tracker-physical-g1');
+  const url = story.sourceUrl;
+  const dom = new JSDOM(await read(url));
+  try {
+    const doc = dom.window.document;
+    doc.querySelectorAll('annotation').forEach(node => node.remove());
+    const rows = [...doc.querySelectorAll('[id="A3.T2"] tr')].map(row =>
+      [...row.cells].map(c => c.textContent.trim()));
+    if (rows[1]?.slice(2, 4).join('/') !== 'SEED/LAFAN') throw new Error('Check the Zero-Tracker columns in table C.2.');
+    const heldOut = rows.filter(row => ['Core-11', 'Comm-16'].includes(row[0]));
+    const means = [2, 3].map(i => (heldOut.reduce((sum, row) => sum + Number(row[i]), 0) / heldOut.length).toFixed(1));
+    const protocol = doc.getElementById('A5.SS4.p2')?.textContent.replace(/\s+/g, ' ') ?? '';
+    const physical = protocol.match(/Across (\d+) untethered physical trials on rubber matting.*all (\d+)\s*\/\s*(\d+)/);
+    const matches = heldOut.length === 27 && means.join('/') === '76.2/30.4' &&
+      ['Unitree G1', 'Apptronik Apollo'].every((name, i) =>
+        heldOut.find(row => row[1].startsWith(name))?.[2] === ['96.5', '11.5'][i]) &&
+      physical?.slice(1).join('/') === '10/10/10' && protocol.includes(story.wording) &&
+      body.includes('76.2% on SEED-200') && body.includes('30.4% on LAFAN-60') &&
+      body.includes('ten trials on one physical Unitree G1') && body.includes(url) &&
+      story.what.includes('ten completed trials') && !body.includes('Every test ran in MuJoCo');
+    return { url, unit: 'simulated bodies and physical trials on a single G1',
+      simulated: heldOut.length, means, hardwareTrials: Number(physical?.[1]), matches };
+  } finally {
+    dom.window.close();
+  }
+}
+
+export async function checkChangedGoals(body, read) {
+  const url = 'https://arxiv.org/html/2608.09298v2#A13.SS0.SSS0.Px2.p2.p1';
+  const rows = await paperRows(read, url);
+  const pair = name => rows.find(row => row[0] === name)?.slice(1);
+  const bwm = pair('BWM');
+  const ctrl = pair('Ctrl-World');
+  if (!bwm || !ctrl || rows[0]?.slice(1).join('/') !== 'Standard goal/OOD goal') {
+    throw new Error('Check both WorldSimProbe goal columns in appendix M.');
+  }
+  const story = DEVELOPMENTS.find(entry => entry.id === 'worldsimprobe-new-goals');
+  const gap = Number((Number(ctrl[1]) - Number(bwm[1])).toFixed(1));
+  return { url, unit: 'policy success percentages on original and changed goals', bwm, ctrl, gap,
+    matches: bwm.join('/') === '80.0/25.8' && ctrl.join('/') === '79.3/50.8' &&
+      body.includes(bwm[0] + '% and ' + ctrl[0] + '%') && body.includes(bwm[1] + '% and ' + ctrl[1] + '%') &&
+      body.includes('both goals') && body.includes(story.sourceUrl) &&
+      story.what.includes(gap + ' percentage points') && story.means.includes('25.8% and 50.8%') };
+}
+
 export async function checkRetestedArrangements(body, read) {
   const url = 'https://arxiv.org/html/2612.05579v1#A4.SS7';
   const dom = new JSDOM(await read(url));

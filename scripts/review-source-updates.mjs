@@ -6,7 +6,7 @@ import { checkMarketWriting } from './review-market-writing.mjs';
 
 const exec = promisify(execFile);
 const recentUrl = 'https://arxiv.org/list/cs.RO/recent?show=2000';
-const focus = /\b(?:zero[- ]shot|one[- ]shot|few[- ]shot|sim[- ]to[- ]real|real[- ]to[- ]sim|sim2real|real2sim|digital twins?|open[- ](?:source|hardware|weights?)|startups?)\b/gi;
+const focus = /\b(?:zero[- ]shot|one[- ]shot|few[- ]shot|sim[- ]to[- ]real|real[- ]to[- ]sim|sim2real|real2sim|digital twins?|open[- ](?:source|hardware|weights?)|startups?|agentic|robot[- ](?:use|dev(?:elopment)?)(?: agents?)?|coding agents?|embodied agents?|(?:robot|policy|skill) orchestration|(?:py|spec|just|fast|flash|unified|open)?-?rua|robot daily exam|aa-robotics|robodojo|robocurve|gpt[- ]?6(?:\.\d+)? astra)\b/gi;
 const revision = /^[a-f0-9]{40}$/i;
 
 function topicTerms(text) {
@@ -238,7 +238,42 @@ async function recentRobotics(articles, previous) {
   }
 }
 
-export async function checkSourceUpdates(articles, projects, previous, checkedAt, sampledIds = []) {
+// A revision can add hardware trials while keeping the old submission date,
+// title and byline. Query unversioned IDs even when an article cites v1.
+export async function reviewCitedRevisions(articles, urls, previous, lookup = reviewAbstracts) {
+  const routes = new Map();
+  for (const page of articles) {
+    for (const source of page.sources) {
+      const id = source.match(/^arxiv:(\d{4}\.\d{4,5})$/)?.[1];
+      if (!id) continue;
+      if (!routes.has(id)) routes.set(id, new Set());
+      routes.get(id).add(page.route);
+    }
+  }
+  const pins = new Map();
+  for (const url of urls) {
+    const pin = url.match(/arxiv\.org\/(?:abs|pdf|html)\/(\d{4}\.\d{4,5})v(\d+)\b/);
+    if (pin) pins.set(pin[1], Math.max(pins.get(pin[1]) ?? 0, Number(pin[2])));
+  }
+  const ids = [...routes.keys()].sort();
+  const { verified, errors } = await lookup(ids.map(id => ({ id })));
+  const versions = {};
+  const changes = [];
+  for (const id of ids) {
+    const current = verified.get(id)?.version;
+    const prior = previous?.versions?.[id];
+    const baseline = Math.max(prior ?? 0, pins.get(id) ?? 0);
+    if (current && baseline && current > baseline) {
+      changes.push({ id, from: baseline, to: current, url: 'https://arxiv.org/abs/' + id + 'v' + current,
+        routes: [...routes.get(id)] });
+    }
+    // Preserve the last comparable version through a missing or stale response.
+    if (current || prior) versions[id] = Math.max(prior ?? 0, current ?? 0);
+  }
+  return { expected: ids.length, checked: verified.size, versions, changes, errors };
+}
+
+export async function checkSourceUpdates(articles, projects, previous, checkedAt, sampledIds = [], citationUrls) {
   const [papers, repositories, marketWriting] = await Promise.all([
     recentRobotics(articles, previous?.papers), projectUpdates(projects, previous?.repositories, checkedAt),
     checkMarketWriting(previous?.marketWriting, checkedAt, async url => (await get(url)).text()),
@@ -249,5 +284,10 @@ export async function checkSourceUpdates(articles, projects, previous, checkedAt
     const citedOn = articles.filter(a => a.sources.has('arxiv:' + id)).map(a => a.route);
     sampledPapers.push({ ...result, citedOn });
   }
-  return { papers, sampledPapers, repositories, marketWriting };
+  let citedRevisions;
+  if (citationUrls) {
+    await wait(3100);
+    citedRevisions = await reviewCitedRevisions(articles, citationUrls, previous?.citedRevisions);
+  }
+  return { papers, sampledPapers, repositories, marketWriting, citedRevisions };
 }

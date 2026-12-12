@@ -61,7 +61,7 @@ export default {
       const top = [...motors].sort((a, b) => tau[b.joint] - tau[a.joint]).slice(0, 3);
       loadLabels.forEach((l) => l.remove()); loadLabels.length = 0;
       for (const m of top) loadLabels.push(stage.label(`${m.name}: ${share(tau[m.joint])}`, () => model.center(m), { tone: m === top[0] ? 'act' : 'plain' }));
-      ui.readout(`The model estimates the torque needed to hold the empty arm still. The shoulder lift needs <b>${share(tau.shoulder_lift)}</b> of the motor’s 1.9 N·m stall torque. Watch the percentages change as you tuck the arm in.`);
+      ui.readout('Each percentage compares the torque needed to hold the empty arm still with the motor’s 1.9 N·m stall torque.');
     };
     const clearLoads = () => { paintLoad(false); loadLabels.forEach((l) => l.remove()); loadLabels.length = 0; ui.readout(''); };
 
@@ -84,14 +84,14 @@ export default {
           enter: async () => { stage.focus(arm.root); clearLoads(); explode.show(false); reach.show(false); tapOn = false; ui.card(null); await model.animateExplode(0, 0.6); model.highlight(motors, 'focus'); home(); } },
         { text: STEP_TEXT[1],
           enter: async () => {
-            clearLoads(); model.select(null); reach.show(false); explode.show(true); tapOn = true; ui.hint('Tap a part'); ui.parts(parts, tapPart, (p) => model.selected === p);
+            clearLoads(); model.select(null); reach.show(false); explode.show(true); tapOn = true; ui.parts(parts, tapPart, (p) => model.selected === p);
             // Frame the arm as it will be once apart, so the camera pulls back while the parts separate.
             model.setExplode(0.6);
             const framing = stage.fit([arm.root], stage.camera.position.clone().sub(stage.controls.target), { margin: 0.8, duration: 1.1 });
             model.setExplode(0);
             await Promise.all([framing, model.animateExplode(0.6, 1.1)]); explode.set(0.6);
           },
-          leave: () => { ui.hint(''); ui.card(null); ui.parts(null); model.select(null); tapOn = false; } },
+          leave: () => { ui.card(null); ui.parts(null); model.select(null); tapOn = false; } },
         { text: STEP_TEXT[2],
           enter: async () => {
             stage.focus(arm.root); explode.show(false); model.select(null);
@@ -102,10 +102,9 @@ export default {
             await stage.view([0.2, 0.14, 0.02], [0.28, 0.3, 1.0], 1.0);
             await ui.predict({ question: 'Which motor works hardest?', answer: 'shoulder_lift',
               options: [{ id: 'gripper', label: 'Gripper' }, { id: 'wrist_flex', label: 'Wrist bend' }, { id: 'elbow_flex', label: 'Elbow' }, { id: 'shoulder_lift', label: 'Shoulder lift' }],
-              explain: 'The weight of the outstretched links pulls hardest around the shoulder lift. Tuck the arm in and watch its holding load drop.' });
-            reach.show(true); showLoads(); ui.hint('Move the slider');
-          },
-          leave: () => { ui.hint(''); } },
+              explain: 'The shoulder supports the weight of every link beyond it. Tuck the arm in to see how much less torque it needs.' });
+            reach.show(true); showLoads();
+          } },
         { text: STEP_TEXT[3],
           enter: async () => { stage.focus(arm.root); reach.show(false); clearLoads(); model.select(null); ui.predictEl.hidden = true;
             arm.setPose(blend(0.45)); reach.set(0.45);

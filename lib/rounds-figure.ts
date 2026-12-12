@@ -325,7 +325,7 @@ export function labelsText(
   const n = layout.labels.length;
   const others = layout.dots.some((d) => d.round.ceiling) ? ' other than ceilings' : '';
   const placed =
-    `At this width the ${count(n, 'largest round', 'largest rounds')}${others} ` +
+    `At this width the ${n === 1 ? 'largest round' : n + ' largest rounds'}${others} ` +
     `${n === 1 ? 'is' : 'are'} labeled with company and amount`;
   const ceilings = outrankingCeilings(layout);
   const one = ceilings.length === 1;

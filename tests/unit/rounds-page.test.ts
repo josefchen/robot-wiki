@@ -65,7 +65,7 @@ describe('headline totals', () => {
     const facts = headlineFacts();
     const text = headlineText(facts);
     expect(text.strict).toBe(
-      `raised in ${facts.closedStrict} closed rounds from 7 August 2026 to 4 December 2026`,
+      `raised in ${facts.closedStrict} closed rounds from 15 August 2026 to 12 December 2026`,
     );
     expect(text.full).toBe(`with the ${facts.borderline} closed rounds marked borderline robotics`);
     expect(text.reported).toContain(`${facts.reported} of the ${facts.closed} closed rounds`);
@@ -126,8 +126,8 @@ describe('month row', () => {
 
   it('marks only the months the window cuts', () => {
     const cells = monthCells();
-    expect(cells[0]).toMatchObject({ name: 'August 2026', span: 'from 7 August' });
-    expect(cells.at(-1)).toMatchObject({ name: 'December 2026', span: 'to 4 December' });
+    expect(cells[0]).toMatchObject({ name: 'August 2026', span: 'from 15 August' });
+    expect(cells.at(-1)).toMatchObject({ name: 'December 2026', span: 'to 12 December' });
     expect(cells.slice(1, -1).every((c) => c.span === null)).toBe(true);
   });
 });
