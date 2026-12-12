@@ -14,7 +14,7 @@ import { SITE_URL } from '@/lib/site';
 /** A link's address as the site serves it: the build adds the closing slash. */
 const route = (link: Element | null) => (link?.getAttribute('href') ?? '').replace(/\/?$/, '/');
 
-const text = (node: Element | null) => (node?.textContent ?? '').replace(/\s+/g, ' ').trim();
+const text = (node: Element | null) => (node?.textContent ?? '').replace(/[ \t\r\n]+/g, ' ').trim();
 
 function renderPage() {
   const { container } = render(<ChangesPage />);

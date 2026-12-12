@@ -53,8 +53,10 @@ describe('search titles', () => {
       const leads = [profile.headTerm, profile.queries[0], h1s.get(route)].filter(
         (lead): lead is string => Boolean(lead),
       );
+      // Headings can keep words together visually, e.g. “Pi Line”.
+      const searchText = (text: string) => text.replaceAll('\u00a0', ' ').toLowerCase();
       expect(
-        leads.some((lead) => profile.title.toLowerCase().startsWith(lead.toLowerCase())),
+        leads.some((lead) => searchText(profile.title).startsWith(searchText(lead))),
         `${route}: "${profile.title}" starts with one of ${leads.map((lead) => `"${lead}"`).join(', ')}`,
       ).toBe(true);
     }
