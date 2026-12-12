@@ -59,7 +59,7 @@ describe('the card feeder drawing', () => {
 describe('ChunkBuffer', () => {
   it('draws the still pose: a deck of 16 just after an answer landed, every slot full, no words in the drawing', () => {
     render(<ChunkBuffer />);
-    expect(screen.getByText('13 actions bridge 250 milliseconds at 50 commands a second')).toBeInTheDocument();
+    expect(screen.getByText('When does the arm run out of commands?')).toBeInTheDocument();
     const comparison = screen.getByTestId('chunk-rate-comparison');
     const timing = screen.getByTestId('chunk-timing');
     expect(comparison).toContainElement(timing);

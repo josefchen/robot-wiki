@@ -48,7 +48,7 @@ const UMI = rateOf(UMI_RATE_ID);
 const HAND = rateOf('bare-hand');
 const TELEOP = rateOf('spacemouse');
 
-const CAPTION = `Arranging cups, the UMI gripper recorded ${UMI} demonstrations an hour: about three times spacemouse teleoperation, half the bare hand.`;
+const CAPTION = `The gripper recorded ${(UMI / TELEOP).toFixed(1)} times as many demonstrations per hour as the controller. The bare hand was faster but recorded no robot data.`;
 const DESCRIPTION = `Demonstrations recorded per hour on UMI's cup-arrangement task: ${HAND} by bare hand with no robot, ${UMI} with the UMI handheld gripper and ${TELEOP} by spacemouse teleoperation of a robot. The UMI gripper ran at ${Math.round((UMI / HAND) * 100)} percent of bare-hand speed and ${(UMI / TELEOP).toFixed(1)} times the teleoperation rate.`;
 
 export function UmiCollectionRates({ className }: { className?: string }) {
@@ -61,7 +61,7 @@ export function UmiCollectionRates({ className }: { className?: string }) {
       figureId="umi-collection-rates"
       className={className}
       kicker="Demonstrations per hour"
-      heading="A handheld gripper records three times faster than teleoperation"
+      heading="How quickly can one person record cup demonstrations?"
       stage={
         <FigureStage>
           <p className="m-0 font-sans text-sm text-text-dim">UMI means Universal Manipulation Interface: a handheld gripper that records demonstrations.</p>

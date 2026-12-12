@@ -181,7 +181,7 @@ export function ExcavatorPractice({ className }: { className?: string }) {
       figureId="excavator-practice"
       className={className}
       kicker="Learning on the machine"
-      heading={practice.id === 'twenty' ? '20 minutes matched controllers trained on 100 to 150 minutes' : practice.reads.replace(' · ', ': ')}
+      heading="How accurately can the shovel follow a timed path?"
       controls={
         <>
           <PresetGroup<PracticeId>
@@ -240,14 +240,17 @@ export function ExcavatorPractice({ className }: { className?: string }) {
           </div>
         </AnatomyStage>
       }
-      caption="Learning a model of its own arm, the excavator needed 20 minutes to match controllers trained on 100 to 150."
+      caption={practice.id === 'twenty'
+        ? 'After 20 minutes, the shovel averaged 2.7 cm from its scheduled position. Its average distance from the path itself was 1.1 cm.'
+        : 'Compare the spread of the five predictions. These paths are sketches. Select 20 minutes for measured errors.'}
       method={
         <>
           <p id={drawingId}>
             The drawing shows the learning loop on a practice yard: five learned models guess the shovel&apos;s next move,
-            and a sampling-based planner picks commands through them. After 20 minutes the mean path error was
-            2.7 cm, against 2.8 and 4.5 cm for earlier controllers; the 3- and 10-minute misses are drawn, not
-            measured.
+            and a sampling-based planner picks commands through them. A shovel can follow the curve exactly and still arrive late.
+            The timed error compares its position with where it should be at that instant. Earlier controllers
+            averaged 2.8 cm after 100 minutes of training and 4.5 cm after 150 minutes on a different excavator.
+            The 3- and 10-minute paths are sketches.
           </p>
         </>
       }

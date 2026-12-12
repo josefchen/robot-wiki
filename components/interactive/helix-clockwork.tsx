@@ -9,7 +9,7 @@ import {
 } from '@/components/ui/instrument';
 import { AnatomyStage } from '@/components/iso/anatomy-stage';
 import { Dots, IsoFigure, Line, Solid } from '@/components/iso/react/draw';
-import { asksForStillness } from '@/components/iso/react/live';
+import { usePrefersReducedMotion } from '@/components/motion/use-reduced-motion';
 import {
   HAND_POSTS,
   HEIGHT,
@@ -42,7 +42,7 @@ import {
  *
  * The still pose is 7 milliseconds in. "Run the clock" plays the 20
  * milliseconds slowed down; the slider sets the moment by hand. Reduced
- * motion jumps to the end.
+ * motion advances to the next joint target without interpolating.
  */
 
 /** How much slower than real time the run plays: 1 millisecond takes this many seconds' worth of milliseconds. */
@@ -91,6 +91,7 @@ function Hand({ hand, degrees, lit, testId }: { hand: typeof S0_HAND; degrees: n
 export function HelixClockwork({ className }: { className?: string }) {
   const sliderId = useId();
   const drawingId = `${useId()}-drawing`;
+  const reduced = usePrefersReducedMotion();
   const [ms, setMs] = useState(STILL_MS);
   const [running, setRunning] = useState(false);
   /** Where a run starts: set by the run button when it starts one, so the effect reads it once. */
@@ -105,6 +106,10 @@ export function HelixClockwork({ className }: { className?: string }) {
     const from = runFrom.current;
     const start = performance.now();
     const tick = (now: number) => {
+      if (reduced) {
+        setRunning(false);
+        return;
+      }
       const next = Math.min(SPAN_MS, from + (now - start) / SLOWDOWN);
       setMs(next);
       if (next < SPAN_MS) frame = requestAnimationFrame(tick);
@@ -112,7 +117,7 @@ export function HelixClockwork({ className }: { className?: string }) {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [running]);
+  }, [running, reduced]);
 
   const elapsed = Math.floor(ms + 1e-9);
   const valueText = `${elapsed} milliseconds: ${reading.steps} control steps and ${reading.targets} new joint ${reading.targets === 1 ? 'target' : 'targets'}`;
@@ -122,7 +127,7 @@ export function HelixClockwork({ className }: { className?: string }) {
       figureId="helix-clockwork"
       className={className}
       kicker="Hierarchical control"
-      heading="Helix 02: 1,000 control steps, 200 joint targets per second"
+      heading="What happens between joint targets in Helix 02?"
       controls={
         <>
           <SliderRow
@@ -154,9 +159,9 @@ export function HelixClockwork({ className }: { className?: string }) {
                 setRunning(false);
                 return;
               }
-              // Reduced motion jumps to the end of the 20 milliseconds instead of running the clock.
-              if (typeof window.matchMedia === 'function' && asksForStillness()) setMs(SPAN_MS);
-              else {
+              if (reduced) {
+                setMs(ms >= SPAN_MS ? 0 : (reading.targets + 1) * 1000 / S1_HZ);
+              } else {
                 runFrom.current = ms >= SPAN_MS ? 0 : ms;
                 setRunning(true);
               }
@@ -164,26 +169,24 @@ export function HelixClockwork({ className }: { className?: string }) {
             data-testid="clockwork-run"
             className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
           >
-            {running ? 'Stop the clock' : 'Run the clock'}
+            {running ? 'Stop the clock' : !reduced ? 'Run the clock' : ms >= SPAN_MS ? 'Back to zero' : 'Next joint target'}
           </button>
         </>
       }
       stage={
         <AnatomyStage
           viewWidth={WIDTH}
-          hint={running ? `Running ${SLOWDOWN} times slower than real time` : "Lit hand: 200 joint targets a second. Other hand: 1,000 control steps."}
+          hint={running
+            ? 'Count the dark hand’s ticks between jumps of the blue hand.'
+            : 'Compare 9 and 10 milliseconds. Which hand moves on both ticks?'}
           readout={readoutFor(ms)}
-          status={`Schematic, ${SLOWDOWN} times slower`}
+          status={reduced ? 'Schematic' : `Schematic, ${SLOWDOWN} times slower`}
           data-testid="clockwork-stage-frame"
         >
-          <div className="grid gap-2 pb-4 font-sans text-[14px] leading-normal text-text" data-testid="clockwork-rate-comparison">
-            <p><strong className="text-[16px]">Helix 02</strong> is the company Figure&apos;s system for controlling robots.</p>
-            <p>
-              Dark hand: <strong className="font-mono text-[24px]">{S0_HZ.toLocaleString('en-US')}</strong> whole-body control steps each second;{' '}
-              blue hand: <strong className="font-mono text-[24px]">{S1_HZ}</strong> joint targets each second.
-            </p>
-            <p><strong>{STEPS_PER_TARGET} control steps for each new joint target.</strong> A joint target says where a joint should move.</p>
-          </div>
+          <p className="pb-3 font-sans text-base leading-normal text-text" data-testid="clockwork-rate-comparison">
+            The dark hand counts whole-body control steps ({S0_HZ.toLocaleString('en-US')} per second).
+            The blue hand counts new joint targets ({S1_HZ} per second).
+          </p>
           <div data-testid="clockwork-drawing" data-ms={r2(ms)} data-steps={reading.steps} data-targets={reading.targets}>
             <IsoFigure
               width={WIDTH}
@@ -220,7 +223,7 @@ export function HelixClockwork({ className }: { className?: string }) {
           </div>
         </AnatomyStage>
       }
-      caption={`Helix 02 sets joint targets ${S1_HZ} times a second; its whole-body controller acts ${S0_HZ.toLocaleString('en-US')} times, ${STEPS_PER_TARGET} steps per target.`}
+      caption={`A target tells a joint where to move. The controller adjusts balance and contact ${STEPS_PER_TARGET} times before the next target arrives.`}
       method={
         <>
           <p>

@@ -128,9 +128,11 @@ ByteDance's GR-1 is trained to predict future images and actions simultaneously,
 <span id="world-action-models-as-policies" />
 ## World-action models now run as closed-loop robot policies
 
-A world-action model (WAM) predicts future video and the robot's next actions together. NVIDIA's DreamZero is a 14-billion-parameter video model capable of controlling a real robot seven times a second, and it has been shown to more than double the generalization performance of state-of-the-art [VLAs](/manipulation/vla-models/) <Cite id="dreamzero-2026" />. Fast-WAM traces the gain to video training: skipping video generation at test time stays competitive, while dropping video co-training costs far more <Cite id="fast-wam-2026" />.
+A world-action model (WAM) learns to predict video and robot actions together. NVIDIA’s DreamZero uses a 14-billion-parameter video model to control a robot seven times a second. On familiar tasks with new objects in new surroundings, the AgiBot G1 averaged 62.2% task progress with DreamZero. The strongest pretrained [VLA](/manipulation/vla-models/) baseline averaged 27.4%. The score gives credit for completing part of a task <Cite id="dreamzero-2026" />.
 
-These results are self-reported and mostly in simulation.
+Does the robot have to generate that video while it moves? The Fast-WAM team tested this separately. Their policy stayed competitive when it skipped video generation during a run. Removing video prediction from training hurt performance much more <Cite id="fast-wam-2026" />.
+
+The teams below used different tests, mostly in simulation. Compare each result with its baseline on the same task.
 
 <RowComparison>
 
