@@ -90,6 +90,52 @@ export async function checkSixEasyTasks(body, read) {
 }
 
 
+export async function checkTrackerTransfer(body, read) {
+  const story = DEVELOPMENTS.find(entry => entry.id === 'zero-tracker-physical-g1');
+  const url = story.sourceUrl;
+  const dom = new JSDOM(await read(url));
+  try {
+    const doc = dom.window.document;
+    doc.querySelectorAll('annotation').forEach(node => node.remove());
+    const rows = [...doc.querySelectorAll('[id="A3.T2"] tr')].map(row =>
+      [...row.cells].map(c => c.textContent.trim()));
+    if (rows[1]?.slice(2, 4).join('/') !== 'SEED/LAFAN') throw new Error('Check the Zero-Tracker columns in table C.2.');
+    const heldOut = rows.filter(row => ['Core-11', 'Comm-16'].includes(row[0]));
+    const means = [2, 3].map(i => (heldOut.reduce((sum, row) => sum + Number(row[i]), 0) / heldOut.length).toFixed(1));
+    const protocol = doc.getElementById('A5.SS4.p2')?.textContent.replace(/\s+/g, ' ') ?? '';
+    const physical = protocol.match(/Across (\d+) untethered physical trials on rubber matting.*all (\d+)\s*\/\s*(\d+)/);
+    const matches = heldOut.length === 27 && means.join('/') === '76.2/30.4' &&
+      ['Unitree G1', 'Apptronik Apollo'].every((name, i) =>
+        heldOut.find(row => row[1].startsWith(name))?.[2] === ['96.5', '11.5'][i]) &&
+      physical?.slice(1).join('/') === '10/10/10' && protocol.includes(story.wording) &&
+      body.includes('76.2% on SEED-200') && body.includes('30.4% on LAFAN-60') &&
+      body.includes('ten trials on one physical Unitree G1') && body.includes(url) &&
+      story.what.includes('ten completed trials') && !body.includes('Every test ran in MuJoCo');
+    return { url, unit: 'simulated bodies and physical trials on a single G1',
+      simulated: heldOut.length, means, hardwareTrials: Number(physical?.[1]), matches };
+  } finally {
+    dom.window.close();
+  }
+}
+
+export async function checkChangedGoals(body, read) {
+  const url = 'https://arxiv.org/html/2608.09298v2#A13.SS0.SSS0.Px2.p2.p1';
+  const rows = await paperRows(read, url);
+  const pair = name => rows.find(row => row[0] === name)?.slice(1);
+  const bwm = pair('BWM');
+  const ctrl = pair('Ctrl-World');
+  if (!bwm || !ctrl || rows[0]?.slice(1).join('/') !== 'Standard goal/OOD goal') {
+    throw new Error('Check both WorldSimProbe goal columns in appendix M.');
+  }
+  const story = DEVELOPMENTS.find(entry => entry.id === 'worldsimprobe-new-goals');
+  const gap = Number((Number(ctrl[1]) - Number(bwm[1])).toFixed(1));
+  return { url, unit: 'policy success percentages on original and changed goals', bwm, ctrl, gap,
+    matches: bwm.join('/') === '80.0/25.8' && ctrl.join('/') === '79.3/50.8' &&
+      body.includes(bwm[0] + '% and ' + ctrl[0] + '%') && body.includes(bwm[1] + '% and ' + ctrl[1] + '%') &&
+      body.includes('both goals') && body.includes(story.sourceUrl) &&
+      story.what.includes(gap + ' percentage points') && story.means.includes('25.8% and 50.8%') };
+}
+
 export async function checkRetestedArrangements(body, read) {
   const url = 'https://arxiv.org/html/2612.05579v1#A4.SS7';
   const dom = new JSDOM(await read(url));

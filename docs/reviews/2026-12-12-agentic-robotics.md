@@ -54,7 +54,7 @@ The upstream and public baseline was [d7e1ef2b8](https://github.com/josefchen/ro
 
 ## What did the first submission miss?
 
-A submission-date search misses new versions of older papers. Two changed titles and a new coauthor led to these checks against the December 9 and 10 revisions.
+A submission-date search misses new versions of older papers. Two changed titles and a new coauthor led to these checks against the December 9 and 10 revisions. The weekly review now looks up current version numbers for the preprints cited in articles and the news table. It retains the previous number through failed lookups and names the pages to revisit when a revision appears.
 
 * [Zero-Tracker, table C.2](https://arxiv.org/html/2612.05294v2#A3.T2) still gives the same two averages across 27 simulated bodies. [Appendix E.4](https://arxiv.org/html/2612.05294v2#A5.SS4.p2.1) adds ten physical runs. Each used a Unitree G1 on rubber matting. The December 3 entry describes the original simulation result, and the December 9 item covers the hardware test.
 * [WorldSimProbe, section 5.4](https://arxiv.org/html/2608.09298v2#S5.SS4) shifts the goal for the video generator. Both policy training sets contain both goals. In the appendix, subtract 25.8 from 50.8 to recover the 25 percentage point gap. The revised paper adds Ning Chen to the byline.

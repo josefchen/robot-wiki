@@ -552,14 +552,16 @@ function previousUpdates() {
   const files = readdirSync(dir).filter(f => /^corpus-[\dTZ.-]+\.json$/.test(f)).sort().reverse();
   let repositories;
   let marketWriting;
+  let citedRevisions;
   for (const file of files) {
     const prior = JSON.parse(readFileSync(join(dir, file), 'utf8')).sourceUpdates;
     if (!prior) continue;
     repositories ??= prior.repositories;
     marketWriting ??= prior.marketWriting;
-    if (prior.papers.status === 'checked') return { repositories, marketWriting, papers: prior.papers };
+    citedRevisions ??= prior.citedRevisions;
+    if (prior.papers.status === 'checked') return { repositories, marketWriting, citedRevisions, papers: prior.papers };
   }
-  return { repositories, marketWriting, papers: null };
+  return { repositories, marketWriting, citedRevisions, papers: null };
 }
 
 const sampledIds = reviewQueue.flatMap(q => q.sources.map(s => sourceKey(citations.get(s.id))))
@@ -578,7 +580,7 @@ const report = {
   citationPassages: values.live ? await reviewCitationPassages() : null,
   liveChecks: values.live ? await checkTrialCounts() : [],
   citationBylines: values.live ? await reviewCitationBylines() : null,
-  sourceUpdates: values.live ? await checkSourceUpdates([...articles, newsSources], projects, previousUpdates(), now.toISOString(), sampledIds) : null,
+  sourceUpdates: values.live ? await checkSourceUpdates([...articles, newsSources], projects, previousUpdates(), now.toISOString(), sampledIds, CITATIONS.map(c => c.url)) : null,
   sourceIdentity: values.live ? await identifySources() : [],
   published: values.live ? await publishedBaseline() : null,
   proseLint: await proseFindings(),
@@ -635,6 +637,12 @@ if (values['out-dir']) {
   } else if (report.citationBylines) console.log('Citation metadata unavailable:', report.citationBylines.error);
   if (report.sourceUpdates) {
     const { papers, repositories, sampledPapers, marketWriting } = report.sourceUpdates;
+    const revisions = report.sourceUpdates.citedRevisions;
+    if (revisions) {
+      console.log('Cited preprint versions:', revisions.checked, 'of', revisions.expected, 'checked');
+      for (const update of revisions.changes) console.log('Compare with v' + update.from, update.url, update.routes.join(', '));
+      for (const error of revisions.errors) console.log('Preprint versions to retry:', error.ids.join(', '), error.detail);
+    }
     for (const outlet of marketWriting) {
       console.log('Market writing:', outlet.publisher, outlet.status, outlet.detail ?? (outlet.changes.length + ' new or revised articles'));
       for (const entry of outlet.changes ?? []) console.log(entry.title ?? entry.url, entry.dateInIndex, entry.url);
@@ -669,6 +677,7 @@ if (values['out-dir']) {
 if (renderedFigures.registry?.differences.length || renderedTables.emptyFindings.length || renderedTables.fieldComparisons.missingHeadings.length) process.exitCode = 1;
 if (report.proseLint.status !== 'passed' || report.liveChecks.some(result => result.status !== 'matched')) process.exitCode = 1;
 const papers = report.sourceUpdates?.papers;
+if (report.sourceUpdates?.citedRevisions?.errors.length) process.exitCode = 1;
 if (papers && (papers.status !== 'checked' || papers.abstractReview?.status !== 'checked' || papers.entries.some(e => e.citedOn.length && e.currentStatus === 'withdrawn'))) process.exitCode = 1;
 if (report.sourceUpdates?.sampledPapers.some(e => e.status === 'withdrawn')) process.exitCode = 1;
 

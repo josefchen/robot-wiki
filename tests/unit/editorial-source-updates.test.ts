@@ -5,10 +5,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DEVELOPMENTS } from '../../data/now.ts';
-import { checkSourceUpdates, gitProjectHead, collectProjects, currentPaperStatus, parseRoboticsListing, reviewDatedReadings } from '../../scripts/review-source-updates.mjs';
+import { checkSourceUpdates, gitProjectHead, collectProjects, currentPaperStatus, parseRoboticsListing, reviewCitedRevisions, reviewDatedReadings } from '../../scripts/review-source-updates.mjs';
 import { checkGuidedTouch, checkPushTExecution } from '../../scripts/review-execution-evidence.mjs';
 import { checkAriseEdits } from '../../scripts/review-action-evidence.mjs';
-import { checkRetestedArrangements, checkRobotIndex, checkSixEasyTasks } from '../../scripts/review-transfer-evidence.mjs';
+import { checkChangedGoals, checkRetestedArrangements, checkRobotIndex, checkSixEasyTasks, checkTrackerTransfer } from '../../scripts/review-transfer-evidence.mjs';
 import { checkNestedSample, checkSpaceGraspArchive, checkWakeFields } from '../../scripts/review-dataset-evidence.mjs';
 import { checkMarketWriting } from '../../scripts/review-market-writing.mjs';
 import { checkKonveryCapacity } from '../../scripts/review-market-prices.mjs';
@@ -155,6 +155,50 @@ it('recounts the named Robocurve release and rejects duplicated attempts, change
   await expect(checkSixEasyTasks(article, () => '<p>Unavailable</p>')).rejects.toThrow('Missing Robocurve');
 });
 
+
+it('keeps the two goal columns separate and computes their gap to the published precision', async () => {
+  const page = readFileSync(new URL('../../content/world-models/evaluation.mdx', import.meta.url), 'utf8');
+  const table = `<div id="A13.SS0.SSS0.Px2.p2.p1"><table>
+    <tr><th>Source</th><th>Standard goal</th><th>OOD goal</th></tr>
+    <tr><td>BWM</td><td>80.0</td><td>25.8</td></tr>
+    <tr><td>Ctrl-World</td><td>79.3</td><td>50.8</td></tr></table></div>`;
+  await expect(checkChangedGoals(page, () => table)).resolves.toMatchObject({ matches: true, gap: 25 });
+  await expect(checkChangedGoals(page, () => table.replace('50.8', '25.8'))).resolves.toMatchObject({ matches: false });
+  await expect(checkChangedGoals(page, () => table.replace('Standard goal', 'All goals'))).rejects.toThrow('goal columns');
+});
+
+it('requires a G1 hardware record in addition to the simulated body results', async () => {
+  const page = readFileSync(new URL('../../content/frontier/zero-shot-and-one-shot.mdx', import.meta.url), 'utf8');
+  const rows = Array.from({ length: 27 }, (_, i) => {
+    const [name, score] = i === 0 ? ['Unitree G1', '96.5'] : i === 1 ? ['Apptronik Apollo', '11.5'] : ['Body ' + i, '77.98'];
+    return `<tr><td>${i < 11 ? 'Core-11' : 'Comm-16'}</td><td>${name}</td><td>${score}</td><td>30.4</td></tr>`;
+  });
+  const table = `<div id="A3.T2"><table><tr></tr><tr><th></th><th></th><th>SEED</th><th>LAFAN</th></tr>${rows.join('')}</table></div>`;
+  const protocol = '<p id="A5.SS4.p2">Across 10 untethered physical trials on rubber matting, all 10/10 trials completed cleanly without falling or human intervention.</p>';
+  await expect(checkTrackerTransfer(page, () => table + protocol)).resolves.toMatchObject({ matches: true, simulated: 27, hardwareTrials: 10 });
+  await expect(checkTrackerTransfer(page, () => table)).resolves.toMatchObject({ matches: false });
+  await expect(checkTrackerTransfer(page, () => table + protocol.replace('10/10', '9/10'))).resolves.toMatchObject({ matches: false });
+});
+
+it('finds revised preprints outside the new listings and retains the last version across an outage', async () => {
+  const id = '2612.05294';
+  const routes = ['/frontier/zero-shot-and-one-shot/', '/now/#what-changed'];
+  const articles = routes.map(route => ({ route, sources: new Set(['arxiv:' + id, 'url:example.com']) }));
+  const urls = ['https://arxiv.org/abs/' + id + 'v1'];
+  const snapshot = (version: number) => vi.fn(async () => ({
+    verified: version ? new Map([[id, { version }]]) : new Map(),
+    errors: version ? [] : [{ ids: [id], detail: 'unavailable' }],
+  }));
+  const read = snapshot(2);
+  const first = await reviewCitedRevisions(articles, urls, null, read);
+  expect(read).toHaveBeenCalledWith([{ id }]);
+  expect(first.changes).toEqual([{ id, from: 1, to: 2, url: 'https://arxiv.org/abs/' + id + 'v2', routes }]);
+  const failed = await reviewCitedRevisions(articles, [], first, snapshot(0));
+  expect(failed).toMatchObject({ checked: 0, versions: { [id]: 2 }, changes: [] });
+  const recovered = await reviewCitedRevisions(articles, [], failed, snapshot(2));
+  expect(recovered.changes).toEqual([]);
+  expect((await reviewCitedRevisions(articles, [], recovered, snapshot(3))).changes).toHaveLength(1);
+});
 
 it('flags changes to the models, benchmarks and scores behind the dated Astra ranking', async () => {
   const article = readFileSync(new URL('../../content/frontier/agentic-robotics.mdx', import.meta.url), 'utf8');
