@@ -228,7 +228,22 @@ export async function startExplainers(
     if (runs) mounting = my;
     if (guideHeading) guideHeading.id = entry.id;
     root.querySelectorAll<HTMLElement>('[data-rail-id]').forEach((a) => {
-      a.toggleAttribute('data-current', a.dataset.railId === entry.id);
+      const current = a.dataset.railId === entry.id;
+      a.toggleAttribute('data-current', current);
+      if (!current) {
+        a.removeAttribute('aria-current');
+        return;
+      }
+      a.setAttribute('aria-current', 'location');
+      // A direct link or Next can select an offscreen lesson on a phone.
+      // Move just the list, leaving the reader's vertical position alone.
+      const rail = a.closest('nav');
+      if (rail && rail.scrollWidth > rail.clientWidth) {
+        const bounds = rail.getBoundingClientRect();
+        const link = a.getBoundingClientRect();
+        if (link.left < bounds.left) rail.scrollLeft += link.left - bounds.left;
+        else if (link.right > bounds.right) rail.scrollLeft += link.right - bounds.right;
+      }
     });
     const old = inst;
     inst = null;

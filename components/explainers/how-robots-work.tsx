@@ -35,30 +35,20 @@ export function HowRobotsWork() {
     };
   }, []);
 
-  let n = 0;
   return (
     <div ref={root} className="explainers" data-explainers>
       <div className="layout">
         <nav className="rail" aria-label="Explainers">
-          {EXPLAINER_CURRICULUM.map(({ group, items }) => (
-            <div key={group}>
-              <h2>{group}</h2>
-              <ol>
-                {items.map(({ id, label }) => (
-                  <li key={id}>
-                    <a
-                      href={`#${id}`}
-                      data-rail-id={id}
-                      data-brand-control-id="control:link-focus"
-                    >
-                      <span className="n">{++n}</span>
-                      <span data-pagefind-body data-pagefind-meta={`lesson_${id}`}>{label}</span>
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          ))}
+          <ol>
+            {EXPLAINER_ORDER.map(({ id, label }, index) => (
+              <li key={id}>
+                <a href={`#${id}`} data-rail-id={id} data-brand-control-id="control:link-focus">
+                  <span className="n" aria-hidden="true">{index + 1}</span>
+                  <span data-pagefind-body data-pagefind-meta={`lesson_${id}`}>{label}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
         </nav>
 
         <section className="explainer guide-lesson" data-x="explainer">

@@ -39,9 +39,9 @@ test.describe('how robots work', () => {
     await expect(page).toHaveTitle(/How Robots Work/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('How robots work');
     const rail = page.getByRole('navigation', { name: 'Explainers' });
-    await expect(rail.getByRole('heading', { level: 2 })).toHaveText(
-      EXPLAINER_CURRICULUM.map(({ group }) => group),
-    );
+    await expect(rail.getByRole('heading')).toHaveCount(0);
+    await expect(rail.locator('ol')).toHaveCount(1);
+    await expect(page.locator('[data-explainer-words] h3')).toHaveText(EXPLAINER_CURRICULUM.map(({ group }) => group));
     await expect(rail.getByRole('link')).toHaveCount(EXPLAINER_ORDER.length);
     for (const { id, label } of EXPLAINER_ORDER) {
       await expect(rail.locator(`a[href="#${id}"]`)).toHaveText(new RegExp(label));
@@ -58,6 +58,7 @@ test.describe('how robots work', () => {
         const steps = await waitForScene(page);
         expect(steps).toBeGreaterThan(1);
         await expect(page.locator(`[data-rail-id="${id}"]`)).toHaveAttribute('data-current', '');
+        await expect(page.locator('nav.rail [aria-current="location"]')).toHaveAttribute('data-rail-id', id);
         await expect(page.locator('[data-x="question"]')).not.toHaveText(/Loading/);
         const canvas = page.locator('[data-x="stage"] canvas');
         await expect(canvas).toBeVisible();
