@@ -18,9 +18,11 @@ describe('/how-robots-work/ page', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveAttribute(
       'data-pagefind-meta', `title:${metadata.title}`,
     );
-    expect(container.querySelector('[data-pagefind-meta="summary"]')).toHaveTextContent(
-      'Learn robotics without owning a robot.',
-    );
+    const summary = container.querySelector('[data-pagefind-meta="summary"]');
+    expect(summary).toHaveTextContent('Learn robotics without owning a robot.');
+    expect(summary).toHaveClass('sr-only');
+    const transcript = screen.getByRole('heading', { level: 2, name: 'All twelve as text' });
+    expect(summary).toHaveTextContent(transcript.textContent);
     expect(String(metadata.description).length).toBeGreaterThanOrEqual(70);
     expect(String(metadata.description).length).toBeLessThanOrEqual(155);
     const ld = JSON.parse(container.querySelector('script[type="application/ld+json"]')!.textContent!);
@@ -29,12 +31,15 @@ describe('/how-robots-work/ page', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('How robots work');
   });
 
-  it('lists the twelve explainers in curriculum order under the five groups', () => {
+  it('lists all twelve lessons once in the rail and groups their transcripts by subject', () => {
     render(<HowRobotsWorkPage />);
     expect(EXPLAINER_CURRICULUM.map(({ group }) => group)).toEqual(GROUPS);
     expect(EXPLAINER_ORDER.map(({ id }) => id)).toEqual(ORDER);
     const rail = screen.getByRole('navigation', { name: 'Explainers' });
-    expect(within(rail).getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(GROUPS);
+    expect(within(rail).queryAllByRole('heading')).toHaveLength(0);
+    expect(within(rail).getAllByRole('list')).toHaveLength(1);
+    const written = screen.getByRole('region', { name: 'All twelve as text' });
+    expect(within(written).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(GROUPS);
     expect(within(rail).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(ORDER.map((id) => `#${id}`));
   });
 

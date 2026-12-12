@@ -25,9 +25,8 @@ export default function HowRobotsWorkPage() {
           __html: howRobotsWorkJsonLd(STANDALONE_SEO_DESCRIPTIONS.howRobotsWork),
         }}
       />
-      {/* The explainer column below is filled in the browser from the open
-          scene and changes on every step, so the index takes the heading,
-          the introduction and the explainers' served text instead. */}
+      {/* A direct link can open any lesson. Keep the search summary and
+          screen reader directions independent of the active 3D scene. */}
       <div data-pagefind-body className="mb-8 max-w-[68ch]">
         <h1
           data-tektur-role="page-h1"
@@ -36,12 +35,9 @@ export default function HowRobotsWorkPage() {
         >
           How robots work
         </h1>
-        <p
-          data-pagefind-meta="summary"
-          className="mt-3 font-serif text-[1.0625rem] leading-relaxed text-text-dim"
-        >
-          Learn robotics without owning a robot. Use the controls below the
-          3D arm to take it apart and find its six motors.
+        <p data-pagefind-meta="summary" className="sr-only">
+          Learn robotics without owning a robot. Find the written lessons
+          under “All twelve as text”.
         </p>
       </div>
       <HowRobotsWork />
