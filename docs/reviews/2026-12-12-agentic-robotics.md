@@ -46,6 +46,12 @@ The upstream and public baseline was [d7e1ef2b8](https://github.com/josefchen/ro
 * Run `npm run vercel-build` and `node scripts/review-corpus.mjs --live --out-dir /tmp/robot-wiki-editorial`. The weekly checks detect changes to that batch, mismatches in the article and news item, and new work on agentic control, tools, robot-use agents and transfer. The review collects leads for a person to verify before publication.
 * At 390 and 1280 pixels, follow the first Six Easy Tasks link from the news table, choose each response, compare the reasons, follow the archive citation and return. At 320 pixels without scripts, open the answer list and follow the citation backlink. Change the ROS camera queue from one slot to ten, then try every arrival count from 0 through 12. A queue at capacity spans nine frame intervals. Reading immediately takes the oldest retained frame. The empty queue must show no age.
 
+## Three comparisons to reproduce
+
+* [Playground’s December 12 entry](https://www.withplayground.ai/leaderboard/models/gpt-6-3-astra) places GPT-6.3 Astra first of three on Six Easy Tasks and first of 44 overall. The third input to its rating is [EFE-98](https://www.withplayground.ai/leaderboard/benchmarks/efe-98), a simulation. In [the sensitivity analysis](https://www.withplayground.ai/leaderboard/methodology), find the row that omits each benchmark in turn. Without EFE-98 the model loses eligibility. The index reuses both physical results, so counting it as another physical test would count the same evidence twice.
+* [e2RUA Table 5](https://arxiv.org/html/2612.10501v1#S5.T5) shows 15, 6 and 19 successes for GPT-6.1 Sol in revisions 3, 4 and 5 on the 100 simulated refinement cases. Both later revisions descend from revision 3. The separate group of 25 cases tests transfer.
+* [Kinex Table 2](https://arxiv.org/html/2612.12448v1#S5.T2) compares physical bowl stacking on three layouts. Read the wall time column for Kinex Basic and Code-as-Policy. The faster program was developed in simulation before these timed runs.
+
 ## What would change the reading?
 
 Look for the task-level GPT-6.3 scores on AA-Robotics, a seal test on the bottle, an intervention count by laundry mission, and physical trial tables for Unitree’s six pending household skills. New scores on a different harness or model version should get a separate row. A useful market update would document a purchase with acceptance terms and a price per usable hour of failure footage.

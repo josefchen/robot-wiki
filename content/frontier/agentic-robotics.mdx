@@ -15,10 +15,14 @@ citations:
   - aa-robotics-2026
   - six-easy-tasks-2026
   - six-easy-runs-2026
+  - playground-astra-2026
+  - playground-efe-2026
+  - playground-methods-2026
   - robodojo-verified-2026
   - robodojo-egg-task-2026
   - justrua-2026
   - sensenova-astra-2026
+  - e2rua-2026
   - ebench-astra-2026
   - orchestrating-policies-2026
   - cleo-robot-dev-2026
@@ -33,6 +37,7 @@ citations:
   - nvidia-astranomy-2026
   - unified-rua-2026
   - spec-rua-2026
+  - kinex-2026
   - unitree-avatar-guardian-2026
   - sunday-memo-beta-2026
   - robot-daily-exam-2026
@@ -94,6 +99,14 @@ Robocurve’s instruction asks for a tight cap. Its scoring rule checks the cap�
 
 The same problem shows up in simulation. A RoboDojo robot could earn credit for an egg balanced on the rim of its holder. The revised test checks the egg’s height and whether it fits inside the intended space. Full credit also requires the lid closed and both arms returned <Cite id="robodojo-verified-2026" /> <Cite id="robodojo-egg-task-2026" />.
 
+### How can two passes earn first place?
+
+On December 12, Playground ranked GPT-6.3 Astra **first among three models** on Six Easy Tasks. The best score was still 1.7%. Its [overall ranking](https://www.withplayground.ai/leaderboard/models/gpt-6-3-astra) put Astra first among 44 models <Cite id="playground-astra-2026" />.
+
+That rating combined the two physical tests above with one simulation, EFE-98. Astra passed 86.7% of those simulated tests <Cite id="playground-efe-2026" />.
+
+What happens if you leave out EFE-98? Playground requires both a physical test and a simulation to qualify. When the team reran the ranking without EFE-98, GPT-6.3 Astra dropped out and GPT-6.2 Astra took first place <Cite id="playground-methods-2026" />. The bottle results stayed exactly the same.
+
 ## Who decides how the arm moves?
 
 Watch what crosses the boundary between the agent and the robot. The word *agent* covers at least three different jobs.
@@ -103,6 +116,8 @@ Watch what crosses the boundary between the agent and the robot. The word *agent
 A coding agent can read a camera image and write a short program for the gripper. The surrounding software, often called the *harness*, supplies the camera views, tools, limits and error messages. In a simulated RoboDojo comparison, changing the harness took the original GPT-6 Astra from 29.7 to 50.3 points <Cite id="justrua-2026" />. A larger study varied the tools and controllers across eight simulated benchmarks. The best arrangement depended on which model wrote the code and which controller ran it <Cite id="robot-harness-study-2026" />.
 
 The effect can be as simple as supplying one missing function. In a physical toy pickup test, GPT-6 Astra lifted the toy in **0 of 3 attempts** with its own code and **3 of 3** with a grasp script written by a person <Cite id="sensenova-astra-2026" />. Ask for the list of functions the model could call before crediting it with learning to grasp. [Inspect the instructions in Unitree’s skill library](/data-hardware/open-source-robotics/#which-unitree-skills-have-run-on-hardware).
+
+With the third version of e2RUA’s tools, GPT-6.1 Sol finished 15 of 100 simulated cases. The fourth added a pickup routine and visual guides. GPT-6.1 Sol finished only six cases. The agent revising the tools went back to version three and added skills and feedback about whether the gripper held anything. This version finished 19 cases. [Check the parent column in Table 5](https://arxiv.org/html/2612.10501v1#S5.T5) before crediting the pickup routine <Cite id="e2rua-2026" />.
 
 ### Choose a skill
 
@@ -135,6 +150,8 @@ Measure three intervals when a cap starts to slip.
 1. **From the camera frame to a decision.** MemJev took a median of 158 milliseconds to choose a subgoal in simulation <Cite id="memjev-2026" />. RobotEra reports that a newer Fast-RUA checkpoint more than halved median model response time <Cite id="fast-rua-qwen4-release-2026" />. For comparison, NVIDIA measured 13.37 seconds per call for GPT-6 Astra in a different simulator <Cite id="nvidia-astranomy-2026" />. The tasks differ, so those times cannot rank the models.
 2. **From one decision to the next.** Unified-RUA can generate a trajectory directly or pause to reason and call tools <Cite id="unified-rua-2026" />. A time trace can show whether the pause came before or after the gripper made contact.
 3. **From the request to the finished job.** SpecRUA prepares likely tool calls while the robot moves. It still waits for the new observation to finish the call. Its authors report up to 19% less elapsed time on two simulated benchmarks <Cite id="spec-rua-2026" />.
+
+Kinex shows why the clock matters. With GPT-6.2 Astra making decisions during the run, a physical robot stacked bowls in 217 seconds on average. A program developed in simulation ran without calling the model and averaged 69.3 seconds. [Both methods succeeded on all three layouts](https://arxiv.org/html/2612.12448v1#S5.T2) <Cite id="kinex-2026" />. The shorter time leaves out the work of writing and testing the program.
 
 A camera queue can make even a fast decision stale. [Change how many frames arrive before the next read](/classical/ros2-for-ml-engineers/#qos-decides-which-messages-reach-the-policy) and check how old the next image is when the controller reads it.
 

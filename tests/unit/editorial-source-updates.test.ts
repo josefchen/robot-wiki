@@ -8,7 +8,7 @@ import { DEVELOPMENTS } from '../../data/now.ts';
 import { checkSourceUpdates, gitProjectHead, collectProjects, currentPaperStatus, parseRoboticsListing, reviewDatedReadings } from '../../scripts/review-source-updates.mjs';
 import { checkGuidedTouch, checkPushTExecution } from '../../scripts/review-execution-evidence.mjs';
 import { checkAriseEdits } from '../../scripts/review-action-evidence.mjs';
-import { checkRetestedArrangements, checkSixEasyTasks } from '../../scripts/review-transfer-evidence.mjs';
+import { checkRetestedArrangements, checkRobotIndex, checkSixEasyTasks } from '../../scripts/review-transfer-evidence.mjs';
 import { checkNestedSample, checkSpaceGraspArchive, checkWakeFields } from '../../scripts/review-dataset-evidence.mjs';
 import { checkMarketWriting } from '../../scripts/review-market-writing.mjs';
 import { checkKonveryCapacity } from '../../scripts/review-market-prices.mjs';
@@ -155,6 +155,22 @@ it('recounts the named Robocurve release and rejects duplicated attempts, change
   await expect(checkSixEasyTasks(article, () => '<p>Unavailable</p>')).rejects.toThrow('Missing Robocurve');
 });
 
+
+it('flags changes to the models, benchmarks and scores behind the dated Astra ranking', async () => {
+  const article = readFileSync(new URL('../../content/frontier/agentic-robotics.mdx', import.meta.url), 'utf8');
+  const html = `<p>GPT-6.3 Astra ranks #1 of 44 overall.</p>
+    <a href="/leaderboard/benchmarks/efe-98">EFE-98</a>
+    <a href="/leaderboard/benchmarks/efe-98">EFE-98 Pass rate <span>86.7</span><span>1 / 13</span></a>
+    <a href="/leaderboard/benchmarks/six-easy-tasks">Six Easy Tasks Overall <span>1.7</span><span>1 / 3</span></a>
+    <a href="/leaderboard/benchmarks/aa-robotics">AA-Robotics Overall <span>96.0</span><span>1 / 11</span></a>`;
+  const compare = (snapshot: string) => checkRobotIndex(article, () => snapshot);
+  await expect(compare(html)).resolves.toMatchObject({ matches: true, rank: 1, models: 44 });
+  for (const changed of [html.replace('44', '45'), html.replace('86.7', '87.7'), html.replace('1 / 3', '2 / 3'),
+    html + '<a href="/leaderboard/benchmarks/new">New <span>15</span><span>1 / 2</span></a>']) {
+    await expect(compare(changed)).resolves.toMatchObject({ matches: false });
+  }
+  await expect(compare('<p>Unavailable</p>')).rejects.toThrow('Missing Astra ranking');
+});
 
 it('records the source URL and DNS error after a retry fails', async () => {
   const url = 'https://publisher.example/data-prices';

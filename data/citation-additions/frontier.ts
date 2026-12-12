@@ -53,6 +53,33 @@ export const ADDITIONS: Citation[] = [
     url: 'https://x.com/robocurve/status/2131789585038676179', type: 'blog',
   },
   {
+    id: 'playground-astra-2026', title: 'GPT-6.3 Astra: Benchmarks, cost and time',
+    authors: ['Playground'], year: 2026, venue: 'Robot Intelligence Index', accessedOn: '2026-12-12',
+    url: 'https://www.withplayground.ai/leaderboard/models/gpt-6-3-astra', type: 'docs',
+  },
+  {
+    id: 'playground-efe-2026', title: 'EFE-98: Leaderboard, tasks and rubrics',
+    authors: ['Playground'], year: 2026, venue: 'Robot Intelligence Index', accessedOn: '2026-12-12',
+    url: 'https://www.withplayground.ai/leaderboard/benchmarks/efe-98', type: 'docs',
+  },
+  {
+    id: 'playground-methods-2026', title: 'Robot Intelligence Index Methodology',
+    authors: ['Playground'], year: 2026, venue: 'Robot Intelligence Index', accessedOn: '2026-12-12',
+    url: 'https://www.withplayground.ai/leaderboard/methodology', type: 'docs',
+  },
+  {
+    id: 'e2rua-2026', title: 'e2RUA: Evaluating and Evolving Vision-Language Robot-Use Agents',
+    authors: ['Bohua Zhang', 'Weimin Ouyang', 'Yi Zhang', 'Xiaobao Wei', 'Jiajun Cao', 'Kai Tang', 'Jixian Wu', 'Jing Xie', 'Ziyi Wang', 'Zhimo Song', 'Tinghao Wang', 'Zhiyuan Qin', 'Yong Dai', 'Jingming Zhang', 'Shiji Zhou', 'Fangyuan Zhao', 'Xiaozhu Ju', 'Jian Tang', 'Shanghang Zhang'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.10501',
+    url: 'https://arxiv.org/abs/2612.10501v1', type: 'paper',
+  },
+  {
+    id: 'kinex-2026', title: 'Kinex: One Self-Improving Agent for Every Robot',
+    authors: ['Chenxiao Gao', 'Rushi Qiang', 'Haitong Ma', 'Yizhou Zhao', 'Huijie Tang', 'Yuyang Zhang', 'Lening Li', 'Na Li', 'Bo Dai'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.12448',
+    url: 'https://arxiv.org/abs/2612.12448v1', type: 'paper',
+  },
+  {
     id: 'flowdpg-skild-2026', title: 'Self-Improvement in the Physical World',
     authors: ['Skild AI'],
     year: 2026, venue: 'Skild AI research', accessedOn: '2026-12-12',

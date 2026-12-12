@@ -3,6 +3,39 @@ import { JSDOM } from 'jsdom';
 import { DEVELOPMENTS } from '../data/now.ts';
 import { paperRows } from './review-action-evidence.mjs';
 
+// A change in coverage can move a model off the index without a new robot run.
+// Flag changes for a dated follow-up. Never replace the historical trial count.
+export async function checkRobotIndex(body, read) {
+  const url = 'https://www.withplayground.ai/leaderboard/models/gpt-6-3-astra';
+  const dom = new JSDOM(await read(url));
+  try {
+    const doc = dom.window.document;
+    const summary = [...doc.querySelectorAll('p')].find(p => p.textContent.includes('GPT-6.3 Astra') && p.textContent.includes('overall'));
+    const overall = summary?.textContent.match(/ranks #([0-9]+) of ([0-9]+) overall/);
+    const rows = [...doc.querySelectorAll('a[href^="/leaderboard/benchmarks/"]')]
+      .filter(link => link.children.length >= 2)
+      .map(link => {
+        const name = link.getAttribute('href').split('/').at(-1);
+        const rank = link.lastElementChild.textContent.trim().match(/^(\d+)\s*\/\s*(\d+)$/);
+        const score = link.lastElementChild.previousElementSibling.textContent.trim();
+        if (!rank || !score || !Number.isFinite(Number(score))) throw new Error('Check the index row for ' + name);
+        return { name, score: Number(score), rank: Number(rank[1]), models: Number(rank[2]) };
+      });
+    if (!overall || !rows.length) throw new Error('Missing Astra ranking or benchmark rows.');
+    const first = (name, score, models) => rows.some(row =>
+      row.name === name && row.rank === 1 && row.score === score && row.models === models);
+    const matches = overall[1] === '1' && overall[2] === '44' && rows.length === 3 &&
+      first('six-easy-tasks', 1.7, 3) && first('aa-robotics', 96, 11) && first('efe-98', 86.7, 13) &&
+      body.includes('first among three models') && body.includes('first among 44 models') &&
+      body.includes('Astra passed 86.7% of those simulated tests') &&
+      body.includes('GPT-6.3 Astra dropped out and GPT-6.2 Astra took first place');
+    return { url, unit: 'December 12 coverage and rank on the Robot Intelligence Index',
+      rank: Number(overall[1]), models: Number(overall[2]), rows, matches };
+  } finally {
+    dom.window.close();
+  }
+}
+
 // Robocurve adds other models and reruns to this archive. Recount the named
 // release in full so a changed mode or a duplicate cannot quietly drop out.
 export async function checkSixEasyTasks(body, read) {
