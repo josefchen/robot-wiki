@@ -3,12 +3,16 @@ import type { ReactNode } from 'react';
 import { PageHeader } from '@/components/data-page/page-header';
 import { ArgumentsTable, GapsTable, OpenQuestionsTable, WhatChangedTable } from '@/components/now/now-tables';
 import { TrajectoryFigure } from '@/components/now/trajectory-figure';
+import { SourceLink } from '@/components/now/source-mark';
 import { DELIVERY_GAPS, NOW_AS_OF } from '@/data/now';
+import { POST_REVIEW, REVIEWED_POSTS } from '@/data/now-posts';
+import { formatShortDate } from '@/lib/market-map';
 import { developmentsNewestFirst, resolvedTrajectories, VISIBLE_DEVELOPMENTS } from '@/lib/now';
 import {
   NOW_PATH,
   NOW_SECTIONS,
   NOW_TITLE,
+  formatDateSpan,
   nowPageCounts,
   questionsWithArguments,
   standaloneArguments,
@@ -50,6 +54,41 @@ function Section({ id, lead, children }: { id: SectionId; lead?: string; childre
   );
 }
 
+function RoboticsPosts() {
+  const { from, through, profiles, candidates } = POST_REVIEW;
+  return (
+    <details className="mt-3">
+      <summary className="w-fit cursor-pointer py-3 text-[15px] font-medium">
+        {REVIEWED_POSTS.length} robotics posts on X, by views
+      </summary>
+      {/* A fragment on the contents lets the browser expand the list without JavaScript. */}
+      <div id="robotics-on-x" className="scroll-mt-14">
+        <p className="max-w-[40rem] text-[15px] leading-relaxed">
+          We picked {REVIEWED_POSTS.length} of {candidates} posts from {profiles} public accounts between{' '}
+          {formatDateSpan(from, through)}. We sorted this selection by the rounded view counts X showed on{' '}
+          {formatShortDate(through)}.
+        </p>
+        <ol className="mt-2 max-w-[48rem]" role="list">
+          {REVIEWED_POSTS.map(({ date, views, title, url, note, reference }) => (
+            <li key={url} className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:gap-5">
+              <div className="flex items-baseline justify-between text-[14px] tabular-nums sm:flex-col sm:justify-start">
+                <span className="font-medium">{views} views</span>
+                <time dateTime={date} className="text-text-dim">{formatShortDate(date)}</time>
+              </div>
+              <div>
+                <SourceLink url={url} title={title} label={title} className="text-[16px] font-medium" />
+                <p className="mt-1.5 text-[15px] leading-relaxed">
+                  {note}{reference && <> <SourceLink {...reference} label={reference.title} /></>}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </details>
+  );
+}
+
 export default function NowPage() {
   const counts = nowPageCounts();
   const trajectories = resolvedTrajectories();
@@ -81,6 +120,7 @@ export default function NowPage() {
         id="what-changed"
         lead={`${counts.developments} developments between ${counts.developmentSpan}, with the evidence behind each one.`}
       >
+        <RoboticsPosts />
         <WhatChangedTable rows={developments.slice(0, VISIBLE_DEVELOPMENTS)} labelledBy={heading('what-changed')} />
         {earlier.length ? (
           <details className="mt-5">
