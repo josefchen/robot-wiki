@@ -227,7 +227,7 @@ export async function startExplainers(
     if (link.left < bounds.left) rail.scrollLeft += link.left - bounds.left;
     else if (link.right > bounds.right) rail.scrollLeft += link.right - bounds.right;
   }
-  const railObserver = rail ? new ResizeObserver(showCurrentLink) : null;
+  const railObserver = rail && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(showCurrentLink) : null;
   if (rail && railObserver) {
     railObserver.observe(rail);
     if (rail.firstElementChild) railObserver.observe(rail.firstElementChild);
