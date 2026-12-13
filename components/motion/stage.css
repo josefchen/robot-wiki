@@ -98,27 +98,16 @@
   }
 }
 
-/* A citation chip inside a figure is words, so it reads in the frame's
-   sans at the caption size rather than the prose chip's small mono. */
+/* Keep figure citations distinct from numeric readouts. */
 [data-figure-frame] [data-cite-id] > span {
   font-family: var(--font-sans);
   font-size: 13px;
 }
 
 /*
- * The figure frame (figure standard of 10 October 2026).
- *
- * Every figure is a 1 px hairline box with no fill, no radius and no
- * shadow. Inside it, in reading order on the page: the controls, the
- * drawing, a hairline rule, then the caption block, which opens with
- * "Figure N." in ink and continues in muted 13 px sans. N counts the
- * figures of one page (one article), in document order, with a CSS
- * counter, so the served HTML, hydration and every lazy mount agree.
- *
- * The header keeps its place in the DOM (title and controls first, so the
- * figure-system check and assistive technology read the same structure);
- * it only stops being a box, and flex order lays the title out under the
- * rule as the start of the caption block.
+ * Space groups each figure with its controls and caption.
+ * The heading comes first in the DOM. Flex order places it directly
+ * under the drawing as the first line of the visible caption.
  */
 /* main and the article are size containers, and container-type implies
    style containment: a counter reset on the container itself does not
@@ -161,11 +150,10 @@ figure[data-figure-kind='official-mark'] {
   display: flex;
   flex-direction: column;
   margin-block: 32px 40px;
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: 0;
   background: none;
-  box-shadow: none;
-  padding: 24px 24px 18px;
+  padding: 0;
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 13px;
@@ -185,8 +173,8 @@ figure[data-figure-kind='official-mark'] {
   figure[data-figure-kind='photograph'],
   figure[data-figure-kind='paper-figure'],
   figure[data-figure-kind='official-mark'] {
-    padding: 16px 16px 14px;
-    margin-block: 28px 32px;
+    padding: 0 12px;
+    margin-block: 32px 40px;
   }
 
   /* Spend the frame's side padding on the drawing, as anatomy stages do.
@@ -250,8 +238,6 @@ figure[data-figure-kind='official-mark'] {
   order: 2;
   display: block;
   margin-top: 18px;
-  border-top: 1px solid var(--line);
-  padding-top: 14px;
 }
 
 [data-figure-frame] > [data-figure-caption] {
@@ -270,25 +256,18 @@ figure[data-figure-kind='official-mark'] {
   order: 6;
 }
 
-/* The technical name stays for assistive technology and the record; the
-   caption block carries the figure's words on the page. */
-[data-figure-frame] [data-figure-kicker] {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* The caption block reads as one muted paragraph: the headline, then the
-   caption sentence straight under it. Only "Figure N." is ink. */
+/* Keep explanations on the reading scale and reserve small type for data. */
 [data-figure-frame] [data-figure-title],
+[data-figure-frame] > [data-figure-caption],
 figure[data-figure-kind] > figcaption {
-  font-size: 13px;
+  font-size: 1rem;
   line-height: 1.5;
   font-weight: 400;
-  color: var(--muted);
+  color: var(--ink);
+}
+
+[data-figure-frame] [data-figure-title] {
+  font-weight: 600;
 }
 
 [data-figure-frame] [data-figure-title]::before,
@@ -304,10 +283,9 @@ figure[data-figure-kind='official-mark'] > figcaption::before {
   content: none;
 }
 
-[data-figure-frame] > [data-figure-caption],
 [data-figure-frame] > [data-figure-source],
 figure[data-figure-kind] > [data-image-credit] {
-  font-size: 13px;
+  font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -324,8 +302,7 @@ figure[data-figure-kind] > [data-image-credit] a[href] {
   text-underline-offset: 2px;
 }
 
-/* Photographs, paper figures and marks: the picture sits square inside the
-   box, then the rule, then the caption block. A paper figure is shown whole,
+/* Photographs, paper figures and marks sit above the caption block. A paper figure is shown whole,
    uncropped, on its own white ground. */
 figure[data-figure-kind] > [data-photo-frame],
 figure[data-figure-kind] > [data-photo-frame] img {
@@ -340,15 +317,13 @@ figure[data-figure-kind='photograph'] > figcaption,
 figure[data-figure-kind='paper-figure'] > figcaption,
 figure[data-figure-kind='official-mark'] > figcaption {
   margin-top: 18px;
-  border-top: 1px solid var(--line);
-  padding-top: 14px;
 }
 
 /* The method fold: a quiet muted line with a hairline chevron. */
 [data-figure-frame] > details > summary,
 [data-figure-frame] [data-figure-controls] details > summary {
-  min-height: 32px;
-  font-size: 13px;
+  min-height: 44px;
+  font-size: 1rem;
   font-weight: 400;
   color: var(--muted);
 }
@@ -397,7 +372,7 @@ details[data-figure-fold='method']:not([open])::details-content {
 }
 
 [data-figure-frame] [data-figure-number] {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 400;
 }
 
@@ -408,7 +383,7 @@ details[data-figure-fold='method']:not([open])::details-content {
 
 /*
  * Controls. A slider is a 1 px ink track with a 12 px ink thumb; the value
- * beside its label reads in the mono face. Toggles and presets are text
+ * beside its label uses tabular figures. Toggles and presets are text
  * tabs: muted at rest, ink with a 1 px underline when chosen, separated by
  * hairlines, never a filled pill. Focus is a 1 px ink outline offset 2 px,
  * for the keyboard only.
@@ -530,9 +505,8 @@ details[data-figure-fold='method']:not([open])::details-content {
 }
 
 [data-figure-frame] :is(button, summary, input, select, a):focus-visible {
-  outline: 1px solid var(--ink);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
-  box-shadow: none;
 }
 
 [data-figure-frame] select {
@@ -545,8 +519,8 @@ details[data-figure-fold='method']:not([open])::details-content {
 }
 
 [data-figure-control-value] {
-  font-family: var(--font-mono);
-  font-size: 13px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
 }

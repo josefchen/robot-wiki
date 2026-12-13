@@ -115,7 +115,7 @@ test('switching sensor quality twice keeps the last choice while the camera move
   const rover = page.locator('.guide-lesson');
   await expect(rover.locator('canvas')).toBeVisible();
   await expect(rover.locator('[data-x="status"]')).toBeHidden();
-  await rover.getByRole('button', { name: 'Step 3', exact: true }).press('Enter');
+  await rover.getByRole('button', { name: 'Step 3, Sensor precision', exact: true }).press('Enter');
   const good = rover.getByRole('button', { name: 'Good', exact: true });
   const poor = rover.getByRole('button', { name: 'Poor', exact: true });
   const reading = rover.getByRole('status');

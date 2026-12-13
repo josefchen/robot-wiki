@@ -106,7 +106,7 @@ export function ChunkBuffer({ className }: { className?: string }) {
       figureId="chunk-buffer"
       className={className}
       kicker="Action chunks"
-      heading={`${ENOUGH} actions bridge ${ANSWER_MS} milliseconds at ${TICKS_PER_SECOND} commands a second`}
+      heading="When does the arm run out of commands?"
       controls={
         <>
           <SliderRow
@@ -156,7 +156,7 @@ export function ChunkBuffer({ className }: { className?: string }) {
         <AnatomyStage
           viewWidth={WIDTH}
           hint="Card feeder as action queue. Empty belt slots: moments the arm waits."
-          readout={`${readoutFor(chunk)} · ${ENOUGH} or more cover the wait`}
+          readout={readoutFor(chunk)}
           status={pose.left > 0 ? 'Cards left; illustrative, slowed 20×' : 'Holder empty; illustrative, slowed 20×'}
           data-testid="chunk-stage-frame"
         >
@@ -167,7 +167,7 @@ export function ChunkBuffer({ className }: { className?: string }) {
             >
               <div className="order-1 grid min-w-0 max-w-full gap-1 [flex:1_1_min-content] [overflow-wrap:break-word]" data-testid="chunk-reply">
                 <p className="text-[16px] font-semibold">Gemini Robotics replies</p>{' '}
-                <p className="text-[18px]">About <strong className="font-mono text-[24px]">{ANSWER_MS}</strong> milliseconds per reply</p>{' '}
+                <p className="text-[18px]">About <strong className="tabular-nums text-[24px]">{ANSWER_MS}</strong> milliseconds per reply</p>{' '}
                 <p className="text-[14px]">Each reply carries a chunk of actions.</p>
               </div>{' '}
               <div className="order-3 min-w-0 basis-full @min-[44em]/feeder:order-2 @min-[44em]/feeder:[flex:2_1_18rem]">
@@ -203,27 +203,27 @@ export function ChunkBuffer({ className }: { className?: string }) {
               </div>
               <div className="order-2 grid min-w-0 max-w-full gap-1 [flex:1_1_min-content] [overflow-wrap:break-word] @min-[44em]/feeder:order-3" data-testid="chunk-control-clock">
                 <p className="text-[16px] font-semibold">Robot&apos;s control clock</p>{' '}
-                <p className="text-[18px]">Needs <strong className="font-mono text-[24px]">{TICKS_PER_SECOND}</strong> commands each second.</p>
+                <p className="text-[18px]">Needs <strong className="tabular-nums text-[24px]">{TICKS_PER_SECOND}</strong> commands each second.</p>
               </div>
             </div>{' '}
             <div className="grid min-w-0 gap-1 @min-[44em]/feeder:mx-auto @min-[44em]/feeder:w-1/2" data-testid="chunk-minimum">
-              <p className="text-[18px]"><strong className="font-mono text-[24px]">{ENOUGH}</strong> or more actions per reply cover the wait.</p>{' '}
+              <p className="text-[18px]"><strong className="tabular-nums text-[24px]">{ENOUGH}</strong> or more actions per reply cover the wait.</p>{' '}
               <p className="text-[16px]">Fewer leave the arm idle.</p>
             </div>
           </div>
         </AnatomyStage>
       }
-      caption="Replies take about 250 ms and the arm needs 50 commands a second: 13 queued actions cover the wait."
+      caption="Compare 12 and 13 cards. Each covers 20 milliseconds, so the twelfth runs out 10 milliseconds before the next reply."
       method={
         <>
           <div className="grid gap-1" data-testid="chunk-derived-minimum">
             <p className="text-[14px] text-text-dim">Derived from the reported timing (ms = milliseconds):</p>{' '}
-            <p className="text-[14px]">One action every <span className="font-mono">{TICK_MS} ms</span></p>{' '}
+            <p className="text-[14px]">One action every <span className="tabular-nums">{TICK_MS} ms</span></p>{' '}
             <p className="text-[14px]">
-              <span className="font-mono"><span className="inline-block whitespace-nowrap">{ANSWER_MS} ms</span>{' '}<span className="inline-block whitespace-nowrap">÷ {TICK_MS} ms</span>{' '}<span className="inline-block whitespace-nowrap">= {TICKS_PER_ANSWER}</span></span> action intervals
+              <span className="tabular-nums"><span className="inline-block whitespace-nowrap">{ANSWER_MS} ms</span>{' '}<span className="inline-block whitespace-nowrap">÷ {TICK_MS} ms</span>{' '}<span className="inline-block whitespace-nowrap">= {TICKS_PER_ANSWER}</span></span> action intervals
             </p>{' '}
             <p className="text-[18px]">
-              Round up <span className="inline-block whitespace-nowrap">→ <strong className="font-mono text-[24px]">{ENOUGH}</strong></span> actions per reply cover the wait
+              Round up <span className="inline-block whitespace-nowrap">→ <strong className="tabular-nums text-[24px]">{ENOUGH}</strong></span> actions per reply cover the wait
             </p>{' '}
           </div>{' '}
           <p id={drawingId}>

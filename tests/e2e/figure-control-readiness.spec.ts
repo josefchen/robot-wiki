@@ -125,3 +125,28 @@ test('the spring press finishes its current run when the reader chooses reduced 
   const target = press.getByRole('slider');
   await expect(target).toHaveValue(await target.getAttribute('max') as string);
 });
+
+test('the next claim stays in view when the previous evidence closes', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/frontier/competing-theses/');
+  const claims = page.getByTestId('thesis-cards').getByRole('button');
+  await expect(claims).toHaveCount(7);
+  await claims.first().scrollIntoViewIfNeeded();
+  await expect(claims.first()).toBeEnabled();
+  await claims.first().press('Enter');
+  await expect(page.getByTestId('thesis-detail')).toBeVisible();
+  for (let i = 1; i < 7; i++) {
+    await claims.nth(i - 1).press('ArrowDown');
+    const next = claims.nth(i);
+    await expect(next).toBeFocused();
+    await expect(next).toHaveAttribute('aria-expanded', 'true');
+    await expect(next).toBeInViewport({ ratio: 0.99 });
+    await expect.poll(() => next.evaluate((button) => {
+      const top = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
+      return button.getBoundingClientRect().top >= top;
+    })).toBe(true);
+  }
+  await claims.last().press('Space');
+  await expect(page.getByTestId('thesis-detail')).toHaveCount(0);
+  await expect(claims.last()).toBeFocused();
+});

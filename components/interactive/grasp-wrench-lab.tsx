@@ -144,6 +144,12 @@ export function edgeName(s: number): string {
   return ['top', 'left', 'bottom', 'right'][Math.floor(quarters) % 4]!;
 }
 
+function contactLocation(s: number) {
+  const edge = edgeName(s);
+  if (edge !== 'corner') return `on the ${edge} edge`;
+  return `at the ${['top right', 'top left', 'bottom left', 'bottom right'][Math.round(s * 4) % 4]} corner`;
+}
+
 export function noteText(closed: boolean, slipping: number) {
   if (closed) return 'The grip resists all eight pulls and also resists twisting';
   if (slipping === 0) return 'All eight centered pulls hold. A pure torque is unbalanced at this pose.';
@@ -266,6 +272,10 @@ export function GraspWrenchLab({ className }: { className?: string }) {
   }, [analysis]);
 
   const closed = analysis.forceClosure;
+  // Test the same grip without the second finger. A result that does not
+  // change as that finger moves can be a physical consequence of the other two.
+  const pairHolds = useMemo(() => contacts.length === 3
+    && analyzeGrasp([contacts[0], contacts[2]], mu).forceClosure, [contacts, mu]);
   const slipping = resisted.filter((held) => !held).length;
   const state = roleColour('state');
   const action = roleColour('action');
@@ -415,7 +425,7 @@ export function GraspWrenchLab({ className }: { className?: string }) {
         data-testid="grasp-run"
         onClick={toggleTest}
         playing={testing}
-        stillText="The table shows the results of all eight pulls."
+        stillText="All eight pulls are shown at once."
       >
         {testing ? 'Stop the pull test' : 'Run the pull test'}
       </FigureReplayButton>
@@ -431,7 +441,7 @@ export function GraspWrenchLab({ className }: { className?: string }) {
             <span data-testid={`grasp-contact-${i + 1}-value`}>
               {s.toFixed(3)}
             </span>
-            {` · ${edgeName(s)}`}
+            {` ${contactLocation(s)}`}
           </>
         }
       >
@@ -452,7 +462,7 @@ export function GraspWrenchLab({ className }: { className?: string }) {
           );
         }}
         aria-label={`Contact ${i + 1} position along the object perimeter`}
-        aria-valuetext={`${s.toFixed(3)}, ${edgeName(s) === 'corner' ? 'on a corner' : `on the ${edgeName(s)} edge`}`}
+        aria-valuetext={`${s.toFixed(3)}, ${contactLocation(s)}`}
         className={INSTRUMENT_SLIDER_CLASS}
       />
     </ControlField>
@@ -612,6 +622,11 @@ export function GraspWrenchLab({ className }: { className?: string }) {
       controls={controls}
       adjust={
         <>
+          <p className="basis-full text-base text-text" aria-live="polite">
+            {pairHolds
+              ? 'Contacts 1 and 3 alone can resist all eight pulls. Move contact 3 toward a corner and watch the dial.'
+              : 'Positions increase counterclockwise from the top right corner. Each quarter turn puts a finger at the next corner.'}
+          </p>
           {contactFields}
           <button
             data-brand-control-id="control:secondary-action"
@@ -689,6 +704,7 @@ export function GraspWrenchLab({ className }: { className?: string }) {
             description={`${contacts.length} contacts on the square at friction coefficient ${mu.toFixed(2)} have a cone half-angle of ${halfAngle} degrees. The fingers can balance ${PUSH_COUNT - slipping} of ${PUSH_COUNT} centered pulls.`}
             states={[
               { label: 'contacts', value: String(contacts.length) },
+              ...contacts.map((s, i) => ({ label: `contact ${i + 1}`, value: `${s.toFixed(3)} ${contactLocation(s)}` })),
               { label: 'mu', value: mu.toFixed(2) },
               { label: 'cone half-angle', value: `${halfAngle}°` },
               { label: 'centered pulls held', value: slipping === 0 ? 'all eight' : PULL_DIRECTIONS.filter((_, i) => resisted[i]).join(', ') || 'none' },

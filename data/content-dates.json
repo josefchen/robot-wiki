@@ -122,7 +122,7 @@
     },
     "frontier/competing-theses": {
       "published": "2026-08-12T16:33:06Z",
-      "modified": "2026-12-06T11:12:56Z"
+      "modified": "2026-12-12T23:40:56Z"
     },
     "frontier/dexterity": {
       "published": "2026-08-12T16:33:06Z",
@@ -266,7 +266,7 @@
     },
     "world-models/generative-video": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-12T21:40:38Z"
+      "modified": "2026-12-12T23:40:56Z"
     },
     "world-models/jepa": {
       "published": "2026-08-08T21:15:16Z",
@@ -291,28 +291,28 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-12T22:47:13Z"
+      "modified": "2026-12-12T23:57:27Z"
     },
     "/manipulation/": {
-      "modified": "2026-12-12T22:19:30Z"
+      "modified": "2026-12-12T23:57:27Z"
     },
     "/classical/": {
-      "modified": "2026-12-12T22:19:30Z"
+      "modified": "2026-12-12T23:57:27Z"
     },
     "/rl-sim2real/": {
-      "modified": "2026-12-12T22:19:30Z"
+      "modified": "2026-12-12T23:57:27Z"
     },
     "/world-models/": {
-      "modified": "2026-12-12T22:19:30Z"
+      "modified": "2026-12-12T23:57:27Z"
     },
     "/frontier/": {
-      "modified": "2026-12-12T22:19:30Z"
+      "modified": "2026-12-12T23:57:27Z"
     },
     "/data-hardware/": {
-      "modified": "2026-12-12T22:19:30Z"
+      "modified": "2026-12-12T23:57:27Z"
     },
     "/adjacent/": {
-      "modified": "2026-12-12T22:19:30Z"
+      "modified": "2026-12-12T23:57:27Z"
     },
     "/now/": {
       "modified": "2026-12-12T22:34:46Z"
@@ -333,7 +333,7 @@
       "modified": "2026-12-06T14:59:03Z"
     },
     "/how-robots-work/": {
-      "modified": "2026-12-12T22:53:22Z"
+      "modified": "2026-12-12T23:31:13Z"
     },
     "/glossary/": {
       "modified": "2026-12-12T21:40:38Z"
@@ -345,16 +345,16 @@
       "modified": "2026-12-12T22:03:00Z"
     },
     "/changes/": {
-      "modified": "2026-12-12T22:19:30Z"
+      "modified": "2026-12-12T23:57:27Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"
     },
     "/about/": {
-      "modified": "2026-12-12T22:19:30Z"
+      "modified": "2026-12-12T23:57:27Z"
     },
     "/a-z/": {
-      "modified": "2026-12-12T22:47:13Z"
+      "modified": "2026-12-12T23:57:27Z"
     }
   }
 }

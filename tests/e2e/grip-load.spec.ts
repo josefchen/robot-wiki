@@ -40,7 +40,7 @@ test('the reader keeps the chosen surface and can find a marginal lift', async (
   await page.goto('/how-robots-work/#grip');
   const lesson = page.locator('[data-x="explainer"]');
   const button = (name: string) => lesson.getByRole('button', { name, exact: true });
-  await button('Step 4').press('Enter');
+  await button('Step 4, Change surfaces').press('Enter');
   const ice = button('Ice');
   const tilt = lesson.getByRole('slider', { name: 'Tilt' });
   const squeeze = lesson.getByRole('slider', { name: 'Squeeze per finger' });
@@ -53,7 +53,7 @@ test('the reader keeps the chosen surface and can find a marginal lift', async (
   await expect(reading).toContainText('0.50 N');
   await button('Rubber').press('Enter');
   await expect(reading).toContainText('Holds.');
-  await button('Step 5').press('Enter');
+  await button('Step 5, Test the load').press('Enter');
   await expect(tilt).toHaveValue('0');
   await ice.press('Enter');
   await squeeze.press('End');

@@ -57,8 +57,8 @@ describe('motion scene mount', () => {
     expect(poster).toHaveAccessibleName(/play the motion scene: kalman filter/i);
     // The poster frame carries the full chrome statically: the stage svg
     // at the final frame and the recap caption, with no scrubber. Play is
-    // the one control in the header; the step and reset controls wait in
-    // the closed "Adjust more" fold, and none of them is disabled.
+    // the one control in the header; the poster is already at the end, so only
+    // stepping back is useful in the closed "Adjust more" fold.
     expect(screen.getByTestId('motion-caption')).toHaveTextContent(/The jaws show the model’s uncertainty/i);
     expect(screen.queryByTestId('motion-scrubber')).not.toBeInTheDocument();
     expect((poster as HTMLButtonElement).disabled).toBe(false);
@@ -66,9 +66,8 @@ describe('motion scene mount', () => {
     expect(fold.open).toBe(false);
     expect(fold.querySelector('summary')).toHaveTextContent('Adjust more');
     expect(fold).not.toContainElement(poster);
-    for (const name of [/step back one beat/i, /step forward one beat/i, /reset the scene/i]) {
-      expect(fold).toContainElement(screen.getByRole('button', { name }));
-    }
+    expect(fold).toContainElement(screen.getByRole('button', { name: /step back one beat/i }));
+    expect(fold.querySelectorAll('button')).toHaveLength(1);
     const disabled = screen
       .getAllByRole('button')
       .filter((button) => (button as HTMLButtonElement).disabled);

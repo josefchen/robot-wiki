@@ -17,9 +17,9 @@ const card = (id: string) =>
   screen.getByRole('button', { name: plainThesisName(id) });
 
 describe('ThesisExplorer', () => {
-  it('draws seven bet cards with plain names, the bet and a "wrong if" line', () => {
+  it('names each claim once and keeps its evidence in the disclosure', () => {
     render(<ThesisExplorer />);
-    expect(screen.getByText('Seven competing bets on how robots will get smart')).toBeInTheDocument();
+    expect(screen.getByText('What result would change each prediction?')).toBeInTheDocument();
     expect(screen.getAllByTestId(/^thesis-card-/)).toHaveLength(7);
     expect(
       [
@@ -35,18 +35,14 @@ describe('ThesisExplorer', () => {
     for (const thesis of THESES) {
       const scope = within(screen.getByTestId(`thesis-card-${thesis.id}`));
       expect(scope.getByRole('button', { name: plainThesisName(thesis.id) })).toBeInTheDocument();
-      expect(scope.getByText(/wrong/)).toHaveAttribute('data-thesis-wrong-if');
-      // Updated for the figure standard of 10 October 2026: a card
-      // carries its number in the mono face and no pictogram.
-      const card = screen.getByTestId(`thesis-card-${thesis.id}`);
-      expect(card.querySelector('svg')).toBeNull();
-      expect(card).toHaveTextContent(String(THESES.indexOf(thesis) + 1).padStart(2, '0'));
+      expect(scope.getByRole('button')).toHaveAttribute('aria-expanded', 'false');
+      expect(scope.queryByText(/^0[1-7]$/)).toBeNull();
     }
     expect(screen.getByTestId('thesis-wrong-if-note')).toHaveTextContent(
-      'Seven expert bets on generally capable robots; each names what would prove it wrong',
+      'Select a claim to compare the evidence for and against it.',
     );
     expect(screen.getByTestId('thesis-readout')).toHaveTextContent(
-      '7 bets. Tap one to read the evidence for and against.',
+      'All claims closed',
     );
   });
 
@@ -73,11 +69,11 @@ describe('ThesisExplorer', () => {
     expect(screen.queryByTestId('thesis-detail')).not.toBeInTheDocument();
     const thesis = thesisById(DEFAULT_THESIS_ID);
     await user.click(card(thesis.id));
-    expect(card(thesis.id)).toHaveAttribute('aria-pressed', 'true');
+    expect(card(thesis.id)).toHaveAttribute('aria-expanded', 'true');
 
     const detail = screen.getByTestId('thesis-detail');
     const scope = within(detail);
-    expect(scope.getByText(thesis.claim)).toBeInTheDocument();
+    expect(scope.queryByText(thesis.claim)).toBeNull();
     for (const proponent of thesis.proponents) {
       expect(scope.getByText(proponent)).toBeInTheDocument();
     }
@@ -90,7 +86,7 @@ describe('ThesisExplorer', () => {
     expect(scope.getByText(thesis.falsification)).toBeInTheDocument();
     expect(scope.getByText(/evidence for/i)).toBeInTheDocument();
     expect(scope.getByText(/evidence against/i)).toBeInTheDocument();
-    expect(scope.getByText(/wrong if/i)).toBeInTheDocument();
+    expect(scope.getByText(/challenge this claim/i)).toBeInTheDocument();
   });
 
   it('switches the detail view when another card is tapped', async () => {
@@ -100,8 +96,8 @@ describe('ThesisExplorer', () => {
     const target = thesisById('world-model-training');
     await user.click(card(target.id));
 
-    expect(card(target.id)).toHaveAttribute('aria-pressed', 'true');
-    expect(card(DEFAULT_THESIS_ID)).toHaveAttribute('aria-pressed', 'false');
+    expect(card(target.id)).toHaveAttribute('aria-expanded', 'true');
+    expect(card(DEFAULT_THESIS_ID)).toHaveAttribute('aria-expanded', 'false');
     const detail = screen.getByTestId('thesis-detail');
     expect(detail).toHaveTextContent(target.falsification);
     for (const item of target.evidenceFor) {
@@ -109,7 +105,7 @@ describe('ThesisExplorer', () => {
     }
     expect(detail).not.toHaveTextContent(thesisById(DEFAULT_THESIS_ID).falsification);
     expect(screen.getByTestId('thesis-readout')).toHaveTextContent(
-      `showing: ${plainThesisName(target.id)}`,
+      `Evidence for and against ${plainThesisName(target.id)}`,
     );
   });
 
@@ -137,38 +133,42 @@ describe('ThesisExplorer', () => {
     render(<ThesisExplorer />);
     card('end-to-end-vla').focus();
     await user.keyboard('{Enter}');
-    expect(card('end-to-end-vla')).toHaveAttribute('aria-pressed', 'true');
+    expect(card('end-to-end-vla')).toHaveAttribute('aria-expanded', 'true');
     await user.keyboard('{ArrowDown}');
-    expect(card('hierarchical-planner')).toHaveAttribute('aria-pressed', 'true');
+    expect(card('hierarchical-planner')).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByTestId('thesis-detail')).toHaveTextContent(
       thesisById('hierarchical-planner').falsification,
     );
     await user.keyboard('{ArrowRight}');
-    expect(card('world-model-training')).toHaveAttribute('aria-pressed', 'true');
+    expect(card('world-model-training')).toHaveAttribute('aria-expanded', 'true');
     await user.keyboard('{ArrowUp}');
+    expect(card('hierarchical-planner')).toHaveAttribute('aria-expanded', 'true');
     await user.keyboard('{Enter}');
-    expect(card('hierarchical-planner')).toHaveAttribute('aria-pressed', 'true');
+    expect(card('hierarchical-planner')).toHaveAttribute('aria-expanded', 'false');
     await user.keyboard('{End}');
-    expect(card('general-model-policy')).toHaveAttribute('aria-pressed', 'true');
+    expect(card('general-model-policy')).toHaveAttribute('aria-expanded', 'true');
     await user.keyboard('{Home}');
-    expect(card('end-to-end-vla')).toHaveAttribute('aria-pressed', 'true');
+    expect(card('end-to-end-vla')).toHaveAttribute('aria-expanded', 'true');
   });
 
-  it('reset under "Adjust more" closes the open card', async () => {
+  it('the selected claim shows its evidence in place and can be closed again', async () => {
     const user = userEvent.setup();
     render(<ThesisExplorer />);
     await user.click(card('form-factor'));
-    expect(card('form-factor')).toHaveAttribute('aria-pressed', 'true');
+    expect(card('form-factor')).toHaveAttribute('aria-expanded', 'true');
 
-    const reset = screen.getByRole('button', { name: /reset/i, hidden: true });
-    expect(reset.closest('details')).not.toBeNull();
-    await user.click(reset);
+    const selected = card('form-factor');
+    const evidence = document.getElementById(selected.getAttribute('aria-controls')!);
+    expect(evidence).toContainElement(screen.getByTestId('thesis-detail'));
+    expect(selected.nextElementSibling).toBe(evidence);
+    await user.click(selected);
+    expect(selected).toHaveFocus();
     for (const thesis of THESES) {
-      expect(card(thesis.id)).toHaveAttribute('aria-pressed', 'false');
+      expect(card(thesis.id)).toHaveAttribute('aria-expanded', 'false');
     }
     expect(screen.queryByTestId('thesis-detail')).not.toBeInTheDocument();
     expect(screen.getByTestId('thesis-readout')).toHaveTextContent(
-      '7 bets. Tap one to read the evidence for and against.',
+      'All claims closed',
     );
   });
 });

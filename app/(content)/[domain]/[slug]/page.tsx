@@ -180,15 +180,6 @@ export default async function ModulePage({ params }: { params: Params }) {
   const readingTime =
     measured?.minutes ?? readingTimeMinutes(wordCount);
 
-  // One hairline separates the prose from the generated wiki apparatus
-  // (See also / Linked from / References); the apparatus sections divide
-  // themselves with spacing and heading hierarchy, not repeated rules, so
-  // an article carries at most two full-width rules.
-  const hasApparatus =
-    seeAlsoEntries.length > 0 ||
-    linkedFromEntries.length > 0 ||
-    references.length > 0;
-
   // The breadcrumb trail: Home and the domain are real
   // links (the domain crumb is what makes /<domain>/ reachable from every
   // article), the article itself is the non-linked trailing crumb. The
@@ -281,26 +272,6 @@ export default async function ModulePage({ params }: { params: Params }) {
           <Content />
         </CitationNumbersProvider>
       </div>
-      {hasApparatus ? (
-        <hr
-          aria-hidden="true"
-          data-registration-device
-          data-brand-device-id="device:section-rule"
-          // The rule starts where the prose column starts, not where the
-          // article element starts: the article carries the page gutter, so
-          // anchoring to it declared an alignment the rule never had.
-          data-brand-anchor-selector="[data-pagefind-body]"
-          data-brand-device-edge="left"
-          data-brand-anchor-edge="left"
-          // The motif names the device it is (a section rule, not a dot
-          // grid), with the registry purpose and the mounting module, so
-          // the rule reads as purposeful rather than as a bare mark.
-          data-brand-motif="section-rule"
-          data-brand-purpose="section-start-or-apparatus-boundary"
-          data-brand-owner="app/(content)/[domain]/[slug]/page.tsx"
-          className="pointer-events-none mt-14 border-border"
-        />
-      ) : null}
       <SeeAlso entries={seeAlsoEntries} />
       <LinkedFrom entries={linkedFromEntries} />
       <References entries={references} />

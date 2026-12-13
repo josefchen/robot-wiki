@@ -29,12 +29,11 @@ import { cx } from '@/lib/utils';
  * uses body size so the reader can follow it as the controls change.
  */
 export const FIGURE_TEXT_CLASS = {
-  kicker: 'font-sans text-[12px] leading-normal text-text-dim',
-  title: 'font-sans text-[13px] leading-normal text-text-dim',
-  caption: 'font-sans text-[13px] leading-normal text-text-dim',
-  source: 'font-sans text-[13px] leading-normal text-text-dim',
+  title: 'font-sans text-base font-semibold leading-normal text-text',
+  caption: 'font-sans text-base leading-normal text-text',
+  source: 'font-sans text-[0.9375rem] leading-normal text-text-dim',
   stage: 'font-sans text-base leading-normal text-text',
-  fold: 'font-sans text-[13px] leading-normal text-text-dim',
+  fold: 'font-sans text-base leading-normal text-text-dim',
 } as const;
 
 /** The exact summaries of the two folds the frame owns. */
@@ -44,7 +43,7 @@ export const FIGURE_FOLD_LABEL = {
 } as const;
 
 const FOLD_SUMMARY_CLASS =
-  'inline-flex min-h-8 cursor-pointer select-none list-none items-center gap-2 font-sans text-[13px] text-text-dim transition-colors hover:text-text [&::-webkit-details-marker]:hidden';
+  'inline-flex min-h-11 cursor-pointer select-none list-none items-center gap-2 font-sans text-base text-text-dim transition-colors hover:text-text [&::-webkit-details-marker]:hidden';
 
 /** A hairline chevron: no glyph, so the summary's text is its label alone. */
 function FoldMarker() {
@@ -185,7 +184,7 @@ export function FigureFrame({
       <div data-figure-header="" className="flex flex-col gap-y-2">
         <div data-figure-heading="" className="flex flex-col gap-y-0.5">
           {kicker ? (
-            <div data-figure-kicker="" className={FIGURE_TEXT_CLASS.kicker}>
+            <div data-figure-kicker="" className="sr-only">
               {kicker}
             </div>
           ) : null}
@@ -380,7 +379,7 @@ export function StageNumber({
   return (
     <span
       data-figure-number=""
-      className={cx('font-mono tabular-nums', className)}
+      className={cx('font-sans tabular-nums', className)}
       {...props}
     >
       {children}

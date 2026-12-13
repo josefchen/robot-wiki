@@ -4,7 +4,7 @@ import {
   type ExplainerInstance,
   type ExplainerModule,
 } from './catalog';
-import { conceptText, EXPLAINER_WORDS, type ExplainerId } from './words';
+import { conceptText, EXPLAINER_WORDS, STEP_TITLES, stepPoster, type ExplainerId } from './words';
 
 type Box = { x: number; y: number; w: number; h: number };
 type KitStage = {
@@ -65,7 +65,7 @@ export async function startExplainers(
   let webgl = true;
   let started = !reduce && !embed;
   let live = false;
-  let openId = '';
+  let openId: ExplainerId = EXPLAINER_ORDER[0].id;
   // The token of the open() call that is bringing its explainer to life, so it is not started twice.
   let mounting = -1;
   const nearViewport = () => {
@@ -115,23 +115,54 @@ export async function startExplainers(
   let entering = false;
 
   function renderDots() {
-    if (dots.children.length === inst?.steps.length) return;
+    // Remounting the same scene after Start must preserve keyboard focus. Two
+    // different lessons can have the same number of steps but different previews.
+    if (dots.dataset.lesson === openId && dots.children.length === inst?.steps.length) return;
+    dots.dataset.lesson = openId;
+    const previews = dots.classList.contains('previews');
     dots.replaceChildren(
       ...(inst?.steps ?? []).map((_, i) => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.textContent = String(i + 1);
-        b.setAttribute('aria-label', `Step ${i + 1}`);
+        const title = STEP_TITLES[openId][i];
+        if (previews) {
+          const image = document.createElement('img');
+          image.alt = '';
+          image.src = stepPoster(openId, i);
+          image.width = 320;
+          image.height = 200;
+          b.append(image, title);
+          b.setAttribute('aria-label', `Step ${i + 1}, ${title}`);
+        } else {
+          b.textContent = String(i + 1);
+          b.setAttribute('aria-label', `Step ${i + 1}`);
+          b.setAttribute('aria-description', title);
+          b.title = title;
+        }
         b.setAttribute('aria-pressed', 'false');
         brand.selection(b);
-        b.addEventListener('click', () => void go(i));
+        b.addEventListener('click', () => {
+          void go(i);
+          if (previews && stageEl.getBoundingClientRect().top < 0) {
+            stageEl.scrollIntoView({ block: 'start', behavior: 'instant' });
+          }
+        });
         return b;
       }),
     );
   }
 
+  function setPoster(id: ExplainerId, step: number, text: string) {
+    const src = stepPoster(id, step);
+    // Reassigning an unchanged src can interrupt a pending decode during hydration.
+    if (poster.getAttribute('src') !== src) poster.src = src;
+    poster.alt = text;
+  }
+
   function showStep(i: number, text: string, count: number) {
     cur = i;
+    // The same still serves print, reduced motion before Start and the no-WebGL path.
+    setPoster(openId, i, text);
     dots.querySelectorAll('button').forEach((b, k) => {
       b.setAttribute('aria-pressed', String(k === i));
       b.classList.toggle('done', k < i);
@@ -175,7 +206,7 @@ export async function startExplainers(
   const onNext = () => {
     if (live && ui?._pending) return ui._pending();
     if (cur < (inst?.steps.length ?? writtenSteps.length) - 1) void go(cur + 1);
-    else $('summary').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    else $('summary').scrollIntoView({ block: 'nearest', behavior: reduce ? 'instant' : 'smooth' });
   };
   prev.addEventListener('click', onPrev);
   next.addEventListener('click', onNext);
@@ -216,22 +247,28 @@ export async function startExplainers(
   };
   howFold?.addEventListener('toggle', onHowToggle);
 
-  // Recheck after fonts load or the phone rotates. Only scroll the list,
-  // leaving the reader's vertical position alone.
+  // The list stays open until the viewer is ready. With no script the same
+  // anchors go directly to the written versions, even on a narrow screen.
   const rail = root.querySelector<HTMLElement>('nav.rail');
-  function showCurrentLink() {
-    if (!rail || rail.scrollWidth <= rail.clientWidth) return;
-    const link = rail.querySelector('[aria-current]')?.getBoundingClientRect();
-    if (!link) return;
-    const bounds = rail.getBoundingClientRect();
-    if (link.left < bounds.left) rail.scrollLeft += link.left - bounds.left;
-    else if (link.right > bounds.right) rail.scrollLeft += link.right - bounds.right;
-  }
-  const railObserver = rail && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(showCurrentLink) : null;
-  if (rail && railObserver) {
-    railObserver.observe(rail);
-    if (rail.firstElementChild) railObserver.observe(rail.firstElementChild);
-  }
+  const picker = optional('lessonPicker');
+  const closePicker = () => picker?.setAttribute('aria-expanded', 'false');
+  const togglePicker = () => picker?.setAttribute('aria-expanded', String(picker.getAttribute('aria-expanded') !== 'true'));
+  const onRailKey = (event: KeyboardEvent) => {
+    if (event.key === 'Escape' && picker?.getAttribute('aria-expanded') === 'true') {
+      closePicker();
+      picker.focus();
+    }
+  };
+  const onRailClick = (event: MouseEvent) => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
+        !(event.target instanceof Element) || !event.target.closest('[data-rail-id]') ||
+        picker?.getAttribute('aria-expanded') !== 'true') return;
+    closePicker();
+    guideHeading?.focus({ preventScroll: true });
+  };
+  picker?.addEventListener('click', togglePicker);
+  rail?.addEventListener('keydown', onRailKey);
+  rail?.addEventListener('click', onRailClick);
 
   async function open(requested: string, at = 0) {
     const entry = EXPLAINER_ORDER.find(({ id }) => id === requested) ?? EXPLAINER_ORDER[0];
@@ -250,7 +287,11 @@ export async function startExplainers(
       if (current) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
-    showCurrentLink();
+    if (picker) {
+      $('lessonName').textContent = entry.label;
+      $('lessonCount').textContent = `${EXPLAINER_ORDER.indexOf(entry) + 1} of ${EXPLAINER_ORDER.length}`;
+      picker.hidden = false;
+    }
     const old = inst;
     inst = null;
     live = false;
@@ -259,8 +300,7 @@ export async function startExplainers(
     } catch {}
     stage?.clear();
     ui?.reset();
-    poster.src = `/explainers/posters/${entry.id}.webp`;
-    poster.alt = words.steps[0];
+    setPoster(entry.id, cur, words.steps[cur]);
     if (howFor !== entry.id) optional('how')?.replaceChildren();
     showPoster(true);
     status.hidden = !runs;
@@ -398,7 +438,10 @@ export async function startExplainers(
     closed = true;
     token += 1;
     viewObserver.disconnect();
-    railObserver?.disconnect();
+    picker?.removeEventListener('click', togglePicker);
+    rail?.removeEventListener('keydown', onRailKey);
+    rail?.removeEventListener('click', onRailClick);
+    if (picker) picker.hidden = true;
     startBtn.removeEventListener('click', onStart);
     howFold?.removeEventListener('toggle', onHowToggle);
     window.removeEventListener('hashchange', onHash);

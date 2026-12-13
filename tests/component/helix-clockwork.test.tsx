@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { HelixClockwork, STILL_MS, readoutFor } from '@/components/interactive/helix-clockwork';
 import {
   S0_HZ,
@@ -70,7 +70,7 @@ describe('the Helix clockwork model', () => {
 describe('HelixClockwork', () => {
   it('draws the still pose at 7 milliseconds: the S0 hand on its seventh division, the lit S1 hand on its first mark', () => {
     render(<HelixClockwork />);
-    expect(screen.getByText("Helix 02: 1,000 control steps, 200 joint targets per second")).toBeInTheDocument();
+    expect(screen.getByText("What happens between joint targets in Helix 02?")).toBeInTheDocument();
     const drawing = screen.getByTestId('clockwork-drawing');
     expect(drawing).toHaveAttribute('data-steps', '7');
     expect(drawing).toHaveAttribute('data-targets', '1');
@@ -119,6 +119,22 @@ describe('HelixClockwork', () => {
     expect(run).not.toHaveAttribute('aria-pressed');
     fireEvent.click(run);
     expect(run).toHaveTextContent('Run the clock');
+  });
+
+  it('steps to the next target and can restart without motion', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+    try {
+      render(<HelixClockwork />);
+      const advance = screen.getByRole('button', { name: 'Next joint target' });
+      for (const ms of [10, 15, 20]) {
+        fireEvent.click(advance);
+        expect(screen.getByTestId('clockwork-drawing')).toHaveAttribute('data-ms', String(ms));
+      }
+      fireEvent.click(screen.getByRole('button', { name: 'Back to zero' }));
+      expect(screen.getByTestId('clockwork-drawing')).toHaveAttribute('data-ms', '0');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('server-renders the still pose it hydrates', () => {

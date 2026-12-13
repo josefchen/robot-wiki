@@ -277,7 +277,7 @@ export function HandComparison({ className }: { className?: string }) {
           </div>
         </FigureStage>
       }
-      caption="Shadow drives 20 motions across 24 joints. Both ORCA hands drive 17. Only the Touch senses fingertip force. Unitree lists 16 active motions."
+      caption="Shadow drives 20 motions across 24 joints. Both ORCA models drive 17 motions, but only the Touch measures fingertip force."
       method={
         <>
           <p>

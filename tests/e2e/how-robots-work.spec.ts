@@ -48,20 +48,61 @@ test.describe('how robots work', () => {
     }
   });
 
-  test('a direct link keeps the last lesson fully visible on a narrow phone', async ({ page }) => {
+  test('a direct link opens a compact lesson chooser that works at the narrowest width', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${ROUTE}#worlds`);
-    const current = page.locator('nav.rail [aria-current="location"]');
-    await expect(current).toHaveAttribute('data-rail-id', 'worlds');
+    const rail = page.getByRole('navigation', { name: 'Explainers' });
+    const picker = rail.getByRole('button');
+    await expect(picker).toHaveAccessibleName(/Learning in simulation.*12 of 12/);
+    await expect(rail.getByRole('link')).toHaveCount(0);
     await page.evaluate(() => document.fonts.ready);
     for (const width of [390, 320, 768]) {
       await page.setViewportSize({ width, height: 844 });
-      await expect.poll(() => current.evaluate((link) => {
-        const box = link.getBoundingClientRect();
-        const rail = link.closest('nav')!.getBoundingClientRect();
-        return box.left >= rail.left - 1 && box.right <= rail.right + 1;
-      })).toBe(true);
+      await expect(picker).toBeVisible();
+      await picker.press('Enter');
+      await expect(rail.getByRole('link')).toHaveCount(12);
+      await expect(rail.locator('[aria-current="location"]')).toHaveAttribute('data-rail-id', 'worlds');
+      expect(await rail.evaluate((r) => r.scrollWidth - r.clientWidth)).toBeLessThanOrEqual(1);
+      await rail.getByRole('link').last().press('Escape');
+      await expect(picker).toBeFocused();
+      await expect(picker).toHaveAttribute('aria-expanded', 'false');
+    }
+    await picker.press('Space');
+    await rail.getByRole('link', { name: 'The arm', exact: true }).press('Enter');
+    await expect(picker).toHaveAccessibleName(/The arm.*1 of 12/);
+    await expect(picker).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('[data-x="question"]')).toBeFocused();
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(rail.getByRole('link')).toHaveCount(12);
+    await expect(picker).toBeHidden();
+  });
+
+  test('each still and preview follows its step before WebGL starts, even on equal-length lessons', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(ROUTE);
+    const poster = page.locator('[data-x="poster"]');
+    const previews = page.getByRole('group', { name: 'Lesson steps' });
+    for (const { id } of EXPLAINER_ORDER) {
+      await page.evaluate((name) => { location.hash = name; }, id);
+      await expect(previews).toHaveAttribute('data-lesson', id);
+      const steps = EXPLAINER_WORDS[id].steps;
+      const buttons = previews.getByRole('button');
+      await expect(buttons).toHaveCount(steps.length);
+      for (let i = 0; i < steps.length; i++) {
+        const button = buttons.nth(i);
+        await expect(button).toHaveAccessibleName(new RegExp('^Step ' + (i + 1) + ', .+'));
+        await button.press('Enter');
+        await expect(button).toHaveAttribute('aria-pressed', 'true');
+        const src = '/explainers/posters/' + id + (i > 0 ? '-' + (i + 1) : '') + '.webp';
+        await expect(poster).toHaveAttribute('src', src);
+        await expect(poster).toHaveAttribute('alt', steps[i]);
+        await expect(button.locator('img')).toHaveAttribute('src', src);
+        await poster.evaluate((image: HTMLImageElement) => image.decode());
+      }
+      await expect(page.locator('[data-x="stage"] canvas')).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     }
   });
 

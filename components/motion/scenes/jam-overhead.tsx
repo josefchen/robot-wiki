@@ -85,7 +85,7 @@ export const JAM_OVERHEAD_SCENE: SceneDefinition = {
     },
     {
       id: 'recap',
-      caption: `Even at 99% success, slow fixes use ${SLOW_JAM_MINUTES} minutes an hour. Counters: picks per hour; small dials: seconds per fix.`,
+      caption: 'The small dials show seconds per fix. Watch how the pick count falls as the time spent fixing jams grows.',
     },
   ],
 };
@@ -339,7 +339,7 @@ export function JamOverhead({ className }: { className?: string }) {
   return (
     <SceneMount
       scene={JAM_OVERHEAD_SCENE}
-      stage={<><p className="m-0 font-sans text-sm text-text" data-figure-annotation="">Same 99% pick success; slow fixes consume {SLOW_JAM_MINUTES} minutes per hour.</p><JamOverheadStage /></>}
+      stage={<><p className="m-0 font-sans text-sm text-text" data-figure-annotation="">Each ring records one hour. The pen moves inward while the robot is stopped.</p><JamOverheadStage /></>}
       anchorId="jam-overhead"
       className={className}
       legend={<>

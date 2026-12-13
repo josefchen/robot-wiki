@@ -120,16 +120,8 @@ describe('figure treatment by kind', () => {
     );
     expect(figure).toHaveAttribute('data-figure-frame', 'covariate-shift');
 
-    const label = figure.querySelector('[data-figure-label]')!;
-    expect(label.textContent).toBe('Original schematic');
-    // A word label, so the sans at the 12 px stage size (figure standard
-    // of 10 October 2026; it was 14 px); mono is
-    // kept for numeric readouts.
-    expect(label.className).toContain('font-sans');
-    expect(label.className).toContain('text-[12px]');
-    // The label is on the stage, so it reads as the drawing's own label
-    // rather than as another line of body prose.
-    expect(surface.contains(label)).toBe(true);
+    expect(surface.querySelector('[data-figure-label]')).toBeNull();
+    expect(figure.querySelector('[data-figure-source]')).toHaveTextContent(/original diagram/i);
   });
 
   it('leaves a photograph on the page surface with no schematic claim', () => {

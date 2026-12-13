@@ -29,11 +29,11 @@ describe('UmiCollectionRates', () => {
     const { container } = renderFigure();
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Demonstrations per hour');
     expect(container.querySelector('[data-figure-title]')).toHaveTextContent(
-      'A handheld gripper records three times faster than teleoperation',
+      'How quickly can one person record cup demonstrations?',
     );
     const caption = container.querySelector('[data-figure-caption]')?.textContent ?? '';
     expect(caption).toBe(
-      "Arranging cups, the UMI gripper recorded 111 demonstrations an hour: about three times spacemouse teleoperation, half the bare hand.",
+      "The gripper recorded 3.2 times as many demonstrations per hour as the controller. The bare hand was faster but recorded no robot data.",
     );
     expect(caption.split(/\s+/).length).toBeLessThanOrEqual(25);
   });

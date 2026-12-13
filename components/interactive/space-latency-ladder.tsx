@@ -65,7 +65,7 @@ const MOON = delayOf(MOON_ID);
 const MARS = delayOf(MARS_ID);
 
 const CAPTION =
-  'A Mars rover waits thousands of times longer for Earth than a drone for its camera, so it acts alone.';
+  'A drone can start dodging in milliseconds. A rover waiting for a driver on Earth would lose minutes at each obstacle.';
 const DESCRIPTION = `Three delays on a compressed scale. The labeled ticks are one second, one minute and one hour: each is 60 times the previous one. A drone's stereo camera needs ${CAMERA.readout} from an obstacle coming into view to the start of a dodge, by Falanga and colleagues' bounds. A signal to the Moon and back takes ${MOON.readout}, and to Mars and back ${MARS.readout}, twice JPL's one-way ${MARS_ONE_WAY_MINUTES[0]} to ${MARS_ONE_WAY_MINUTES[1]} minutes. JPL says the Mars delay rules out driving a rover from Earth and motivates autonomy.`;
 
 export function SpaceLatencyLadder({ className }: { className?: string }) {
@@ -77,12 +77,9 @@ export function SpaceLatencyLadder({ className }: { className?: string }) {
       figureId="space-latency-ladder"
       className={className}
       kicker="Delays a robot works within"
-      heading="Signals to Mars and back take 8 to 40 minutes"
+      heading="Why can’t a driver on Earth steer a Mars rover?"
       stage={
         <FigureStage>
-          <p className="font-sans text-sm leading-snug text-text">
-            A drone&apos;s camera reacts in hundredths of a second. <strong className="font-medium">A signal to Mars and back takes 8 to 40 minutes</strong>, so a rover must act on its own.
-          </p>
           <PlotStage
             viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
             aria-label="Drone camera delay against round trips to the Moon and Mars"
@@ -145,7 +142,7 @@ export function SpaceLatencyLadder({ className }: { className?: string }) {
               fontSize={CHART_TYPE.labelPx}
               fill={roleColour('highlight')}
             >
-              8 to 40 minutes round trip: rover acts on its own
+              The rover must avoid obstacles locally.
             </text>
             {TICKS.map((t) => (
               <text

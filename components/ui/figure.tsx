@@ -62,17 +62,6 @@ type FigureProps = {
   className?: string;
 };
 
-/**
- * The visible label a first-party diagram opens with.
- *
- * A drawing that is not a reproduction of a published figure has to say so, or
- * a reader has no way to tell an explanatory sketch from a mapping somebody
- * measured. The credit line already names Robot Wiki as the creator, but it
- * sits below the caption in small type and reads as attribution; this reads
- * as a classification, which is what the row asks for.
- */
-const SCHEMATIC_LABEL = 'Original schematic';
-
 const CREDIT_LINK_CLASS =
   'underline decoration-border-strong underline-offset-2 transition-colors hover:decoration-text';
 
@@ -153,12 +142,6 @@ function SchematicFigure({
       heading={schematic.heading}
       stage={
         <FigureStage>
-          <span
-            data-figure-label
-            className="block pb-2 font-sans text-[12px] leading-normal text-text-dim"
-          >
-            {SCHEMATIC_LABEL}
-          </span>
           {schematic.draw(alt, captionId)}
         </FigureStage>
       }
@@ -166,7 +149,7 @@ function SchematicFigure({
       captionProps={{ id: captionId }}
       method={schematic.method}
       source={
-        credit ? <CreditLine credit={credit} className={FIGURE_TEXT_CLASS.source} /> : undefined
+        credit ? <CreditLine credit={credit} className={FIGURE_TEXT_CLASS.source} /> : 'Original diagram by Robot Wiki'
       }
     />
   );

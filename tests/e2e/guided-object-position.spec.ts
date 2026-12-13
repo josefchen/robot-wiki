@@ -29,7 +29,7 @@ for (const article of [false, true]) {
 
     test('cup distance and angle operate the reaching experiment', async ({ page }) => {
       await openScene(page, 'reaching', article);
-      await page.getByRole('button', { name: 'Step 2', exact: true }).press('Enter');
+      await page.getByRole('button', { name: /^Step 2(?:,|$)/ }).press('Enter');
       const distance = page.getByRole('slider', { name: 'Cup distance' });
       const angle = page.getByRole('slider', { name: 'Cup angle' });
       const reading = page.locator('.explainers [data-readout]');
@@ -43,18 +43,18 @@ for (const article of [false, true]) {
       await expect(angle).toHaveAttribute('aria-valuetext', '-180°');
       await angle.press('End');
       await expect(angle).toHaveAttribute('aria-valuetext', '180°');
-      await page.getByRole('button', { name: 'Step 3', exact: true }).press('Enter');
+      await page.getByRole('button', { name: /^Step 3(?:,|$)/ }).press('Enter');
       await expect(angle).toBeHidden();
       await page.locator('.explainers [data-predict]').getByRole('button', { name: 'No', exact: true }).press('Enter');
       await expect(distance).toHaveAttribute('aria-valuetext', '56 cm');
       await expect(page.locator('.explainers [data-predict] .explain')).toContainText('less than 48 cm');
-      await page.getByRole('button', { name: 'Step 4', exact: true }).press('Enter');
+      await page.getByRole('button', { name: /^Step 4(?:,|$)/ }).press('Enter');
       await expect(distance).toBeHidden();
     });
 
     test('moving either shelf coordinate checks the route before growing a new tree', async ({ page }) => {
       await openScene(page, 'path', article);
-      await page.getByRole('button', { name: 'Step 5', exact: true }).press('Enter');
+      await page.getByRole('button', { name: /^Step 5(?:,|$)/ }).press('Enter');
       const side = page.getByRole('slider', { name: 'Shelf sideways' });
       const depth = page.getByRole('slider', { name: 'Shelf depth' });
       const reading = page.locator('.explainers [data-readout]');
@@ -66,7 +66,7 @@ for (const article of [false, true]) {
         await expect(reading).toContainText(/The previous path (hits the moved shelf|stays clear)/);
         await expect(reading).toContainText(/New tree|No path found/);
       }
-      await page.getByRole('button', { name: 'Step 4', exact: true }).press('Enter');
+      await page.getByRole('button', { name: /^Step 4(?:,|$)/ }).press('Enter');
       await expect(depth).toBeHidden();
     });
 
@@ -86,7 +86,7 @@ for (const article of [false, true]) {
       await expect(reading).toContainText(/Follower tip 2[6-9] cm out, 1[3-5] cm high/);
       await setSlider(height, 1.7);
       await expect(reading).toContainText('Block on its mark.');
-      await page.getByRole('button', { name: 'Step 2', exact: true }).press('Enter');
+      await page.getByRole('button', { name: /^Step 2(?:,|$)/ }).press('Enter');
       await page.getByRole('button', { name: 'Record again' }).press('Enter');
       await reach.press('ArrowRight');
       await expect(reading).toContainText(/Recording [1-9]\d* modeled samples/);

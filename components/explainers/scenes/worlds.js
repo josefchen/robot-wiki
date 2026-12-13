@@ -384,7 +384,7 @@ export default {
 
     const firstLabel = stage.label('The first robot', () => hero.q.root.position.clone().add(V(0, 0.75, 0)), { tone: 'plain' }).show(false);
     const fellLabel = stage.label('Fell, so it resets', () => hero.q.root.position.clone().add(V(0, 0.55, 0)), { tone: 'fail' }).show(false);
-    const realLabel = stage.label('The real world', () => realC.clone().add(V(TILE_SIZE / 2, 0.02, -0.25)), { tone: 'focus' }).show(false);
+    const realLabel = stage.label('Test floor', () => realC.clone().add(V(TILE_SIZE / 2, 0.02, -0.25)), { tone: 'focus' }).show(false);
     const oneLabel = stage.label('One world', () => one.root.position.clone().add(V(0, 0.62, 0)), { tone: 'plain' }).show(false);
     const manyLabel = stage.label('4,096 worlds', () => many.root.position.clone().add(V(0, 0.62, 0)), { tone: 'focus' }).show(false);
 
@@ -432,7 +432,8 @@ export default {
               const fell = st.fall > 0.2;
               fellLabel.show(fell);
               const n = ((hero.tries - 1) % 3) + 1;
-              const msg = fell ? `Attempt <b>${n}</b>: it fell. It starts over and keeps what it learned.` : (st.tw >= WALK - 0.01 ? `Attempt <b>${n}</b>: it made it across.` : `Attempt <b>${n}</b>: walking…`);
+              const outcome = fell ? 'fell' : st.tw >= WALK - 0.01 ? 'crossed the floor' : 'walking';
+              const msg = `Attempt <b>${n}</b> of 3 · ${outcome}`;
               if (msg !== last) { ui.readout(msg); last = msg; }
             };
             await go(heroView());
@@ -454,10 +455,11 @@ export default {
             heroShown = false; shuffleBtn.show(true);
             const swatch = (w, h, bg) => `<i style="display:inline-block;width:${w}px;height:${h}px;border-radius:3px;vertical-align:middle;margin-right:6px;background:${bg}"></i>`;
             ui.readout([
-              `${swatch(52, 10, 'linear-gradient(90deg, color-mix(in srgb-linear, var(--focus) 16%, var(--paper)), color-mix(in srgb-linear, var(--focus) 72%, var(--paper)))')}slippery to grippy ground`,
-              `${swatch(12, 10, 'color-mix(in srgb-linear, var(--clay) 40%, var(--dark))')}darker body: heavier`,
-              `${swatch(18, 4, 'var(--ink)')}arrow: a random shove, every 10 seconds`,
-              `${swatch(12, 10, 'var(--fail)')}red: it fell and starts over`,
+              `${swatch(14, 12, 'color-mix(in srgb-linear, var(--focus) 16%, var(--paper))')}less grip`,
+              `${swatch(14, 12, 'color-mix(in srgb-linear, var(--focus) 72%, var(--paper))')}more grip`,
+              `${swatch(14, 12, 'color-mix(in srgb-linear, var(--clay) 40%, var(--dark))')}heavier body`,
+              `${swatch(18, 4, 'var(--ink)')}shove every ${PUSH_EVERY} seconds`,
+              `${swatch(14, 12, 'var(--fail)')}fall and reset`,
             ].map((s) => `<span style="white-space:nowrap">${s}</span>`).join(' · '));
             const from = U.uRand.value;
             tween(1.2, live(epoch, (k) => { U.uRand.value = lerp(from, 1, k); }));

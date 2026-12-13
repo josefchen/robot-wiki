@@ -23,7 +23,6 @@ import {
 import { usePrefersReducedMotion } from './use-reduced-motion';
 import { useHydrated } from '@/components/ui/use-hydrated';
 import {
-  InstrumentReset,
   INSTRUMENT_PRIMARY_CONTROL_CLASS,
   INSTRUMENT_SECONDARY_CONTROL_CLASS,
 } from '@/components/ui/instrument';
@@ -75,7 +74,7 @@ export function SceneMount({
   const canPlay = useHydrated();
   const [active, setActive] = useState(false);
   const [autoPlay, setAutoPlay] = useState(false);
-  const [initialStep, setInitialStep] = useState<1 | -1 | undefined>();
+  const [initialStep, setInitialStep] = useState<-1 | undefined>();
   const instanceId = useId();
   const descriptionId = `${instanceId}-motion-poster-alt`;
   const reducedMotion = usePrefersReducedMotion();
@@ -92,9 +91,9 @@ export function SceneMount({
   };
   // A step pressed in the poster's fold activates the player paused, one
   // beat away from the poster, with the fold still open.
-  const activateStep = (delta: 1 | -1) => {
+  const stepBack = () => {
     setActive(true);
-    setInitialStep(delta);
+    setInitialStep(-1);
   };
 
   const posterState = {
@@ -147,36 +146,18 @@ export function SceneMount({
           Read the {beatCount} steps
         </a>
       )}
-      // The poster's fold holds the same transport as the player's. A step
-      // activates the player one beat away; reset finds the poster already
-      // at its settle still.
+      // The poster already shows the last frame. Only stepping back changes it.
       adjust={canPlay && (
-        <>
-          <button
-            data-brand-control-id="control:secondary-action"
-            data-pagefind-ignore
-            type="button"
-            onClick={() => activateStep(-1)}
-            aria-label="Step back one beat"
-            className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
-          >
-            Step back
-          </button>
-          <button
-            data-brand-control-id="control:secondary-action"
-            data-pagefind-ignore
-            type="button"
-            onClick={() => activateStep(1)}
-            aria-label="Step forward one beat"
-            className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
-          >
-            Step forward
-          </button>
-          <InstrumentReset
-            onClick={() => {}}
-            aria-label="Reset the scene to its poster still"
-          />
-        </>
+        <button
+          data-brand-control-id="control:secondary-action"
+          data-pagefind-ignore
+          type="button"
+          onClick={stepBack}
+          aria-label="Step back one beat"
+          className={INSTRUMENT_SECONDARY_CONTROL_CLASS}
+        >
+          Step back
+        </button>
       )}
       stage={
         <StaticTimeProvider value={poster}>
@@ -188,7 +169,6 @@ export function SceneMount({
                 statusLine={statusLine}
               />
             }
-            timeline={<p className="flex min-h-12 items-center text-sm text-muted">Still from step {beatCount} of {beatCount}</p>}
           >
             <div data-motion-stage="">{stage}</div>
           </FigureStage>

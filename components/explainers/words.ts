@@ -31,7 +31,7 @@ export const EXPLAINER_WORDS = {
     takeaway:
       'Stretching the arm moves the weight of its links farther from the shoulder, so the shoulder lift needs more turning force.',
     steps: [
-      'This small robot arm has six motors (highlighted), one at each joint, where the arm bends or turns.',
+      'Each motor drives one joint. Count the six motors from the base to the gripper.',
       'Pull the arm apart. Motors alternate with plastic links. Select a part to see what it does.',
       'The base turns the arm sideways. The lifting joints work against gravity. Stretch the arm out and compare their loads.',
       'Tucking the arm brings its weight closer to the shoulder and reduces the effort needed to hold the kinematic chain still.',
@@ -56,7 +56,7 @@ export const EXPLAINER_WORDS = {
     takeaway:
       'The standard Unitree G1 uses 12 of its 23 joint motors in its legs, and the EDU version offers hands with seven motors each.',
     steps: [
-      'A humanoid is shaped like us so it can use our doors, stairs and tools.',
+      'Compare the robot’s shoulders with the doorway and its legs with the stairs. Its proportions limit where it can go.',
       'This standard Unitree G1 has 23 joint motors. After your guess, select a body part to inspect its motors.',
       'The knees have to straighten the legs under the weight of the whole robot. That takes more torque than lifting an arm.',
       'The chest cover opens to reveal the battery and computer. How could the robot keep working after its battery runs low?',
@@ -79,7 +79,7 @@ export const EXPLAINER_WORDS = {
     takeaway:
       'A human hand packs about 20 ways to move and dense touch into a small space; most robots use a simple two-finger clamp instead and lose most of that.',
     steps: [
-      'Most robots hold things with a simple clamp: two fingers and one motor. It can only open and close.',
+      'One motor moves both fingers of this gripper. They open and close together.',
       'Your hand packs about 20 ways to move into a small space: each finger bends at three joints and swings sideways at the knuckle.',
       'A robot hand that copies yours can have a motor at every joint. This one has 16, where the clamp has one.',
       'Touch sensors in your fingertips help you notice a slip. The simple clamp in this scene has no fingertip sensors to detect one.',
@@ -212,7 +212,7 @@ export const EXPLAINER_WORDS = {
     takeaway:
       'It stores the world as dots, cubes, a skin or soft blobs, and each one trades detail against speed and memory.',
     steps: [
-      'A depth camera also measures how far away each point is. Each point becomes a dot, but only on the side it sees.',
+      'A depth camera measures distance. Each dot marks a surface it can see. The back of the mug has no dots.',
       'Cubes split space into a grid. Each box is either part of the mug or empty. Blocky, but simple.',
       'A mesh joins surface points into small flat triangles. Their shape helps the robot choose where its fingers could touch the mug.',
       'Soft blobs overlap into one surface. Each blob can also carry color, so together they can look like a photo.',
@@ -276,10 +276,10 @@ export const EXPLAINER_WORDS = {
     takeaway:
       'Training on varied simulated floors can help a robot handle a new floor, and a hardware trial tests how much transfers.',
     steps: [
-      'This animation illustrates training. Falls and restarts follow a script. In training, the learner uses the results of earlier attempts to change its next actions.',
-      'Zoom out to 4,096 robots on one computer. Their attempts all help train the same walking policy.',
-      'Make every world a little different: slippery or grippy ground, heavier bodies, random shoves. Shuffle to deal new worlds.',
-      'One tile stands for a hardware test. Compare the two example walkers on a floor that differs from the one the first walker practiced on.',
+      'These three attempts follow a script. In training, a fall ends one attempt. The learner can use that result to adjust its next actions.',
+      'Zoom out to see 4,096 copies. In training, one walking policy can learn from all their attempts at once.',
+      'Shuffle the worlds. Look for differences in floor grip, body mass and the direction of each shove.',
+      'Compare two walkers on a new floor. Only one trained on varied surfaces. Their scripted results illustrate what a hardware test would check.',
       'Massively parallel simulation produces many attempts at once, and domain randomization varies their conditions. A hardware test checks what transfers.',
     ],
     concept: {
@@ -296,3 +296,23 @@ export const EXPLAINER_WORDS = {
 } as const satisfies Record<string, ExplainerWords>;
 
 export type ExplainerId = keyof typeof EXPLAINER_WORDS;
+
+/** Destinations for direct step selection. Leave the outcome of a prediction open. */
+export const STEP_TITLES = {
+  arm: ['Find the motors', 'Pull it apart', 'Compare loads', 'Tuck the arm in'],
+  humanoid: ['Body shape', 'Count motors', 'Knee torque', 'Power supply', 'Hand motion'],
+  hand: ['Simple clamp', 'Finger joints', 'Robot hand', 'Detect slip', 'Turn a key'],
+  reaching: ['Turn a joint', 'Move the cup', 'Reach limit', 'Two poses', 'Solve backwards'],
+  upright: ['Balance point', 'Foot contact', 'Push a robot', 'Take a step', 'Recover balance'],
+  flying: ['Rotor pairs', 'Hover', 'Fly forward', 'Turn in place', 'Recover from a gust'],
+  path: ['Blocked path', 'Try a point', 'Grow the tree', 'Shorten the path', 'Move the shelf'],
+  grip: ['Lift a block', 'Friction cone', 'Tilt the grip', 'Change surfaces', 'Test the load'],
+  mug: ['Depth points', 'Cubes', 'Triangles', 'Soft blobs', 'Compare shapes'],
+  whereami: ['Wheel estimate', 'Find a landmark', 'Sensor precision', 'Combine readings'],
+  puppeteer: ['Guide the hand', 'Record samples', 'Scripted run', 'Control or learn'],
+  worlds: ['One walker', 'Parallel trials', 'Vary conditions', 'Test transfer', 'Compare scales'],
+} as const satisfies { [K in ExplainerId]: readonly string[] & { length: (typeof EXPLAINER_WORDS)[K]['steps']['length'] } };
+
+export function stepPoster(id: ExplainerId, index: number) {
+  return `/explainers/posters/${id}${index === 0 ? '' : `-${index + 1}`}.webp`;
+}

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function HowRobotsWorkPage() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-6 py-8">
+    <div className="mx-auto w-full max-w-6xl px-5 py-5 sm:px-6 sm:py-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -27,7 +27,7 @@ export default function HowRobotsWorkPage() {
       />
       {/* A direct link can open any lesson. Keep the search summary and
           screen reader directions independent of the active 3D scene. */}
-      <div data-pagefind-body className="mb-8 max-w-[68ch]">
+      <div data-pagefind-body className="mb-4 max-w-[68ch]">
         <h1
           data-tektur-role="page-h1"
           data-pagefind-meta={`title:${STANDALONE_SEO_TITLES.howRobotsWork}`}

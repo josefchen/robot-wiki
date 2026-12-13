@@ -190,9 +190,9 @@ export function ChartDescription({
             </table>
           </TableScroll>
         ) : (
-          <dl aria-labelledby={summaryId} className="mt-2 grid gap-y-2 font-sans text-sm @min-[18rem]:grid-cols-[fit-content(42%)_minmax(0,1fr)] @min-[18rem]:gap-x-4">
+          <dl aria-labelledby={summaryId} className="mt-2 grid gap-y-2 font-sans text-sm @min-[19rem]:grid-cols-[fit-content(42%)_minmax(0,1fr)] @min-[19rem]:gap-x-4">
             {states!.map((state) => (
-              <div key={state.label} className="grid min-w-0 @min-[18rem]:col-span-2 @min-[18rem]:grid-cols-subgrid">
+              <div key={state.label} className="grid min-w-0 @min-[19rem]:col-span-2 @min-[19rem]:grid-cols-subgrid">
                 <dt className="text-text-dim">{state.label}</dt>
                 <dd className="min-w-0 tabular-nums text-text"><NumberText>{state.value}</NumberText></dd>
               </div>

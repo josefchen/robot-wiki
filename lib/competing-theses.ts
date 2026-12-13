@@ -68,7 +68,7 @@ const ROWS: Thesis[] = [
       },
     ],
     falsification:
-      'A plateau in real-world success rate despite a 10x increase in training data, with no architectural change.',
+      'Keep the model design fixed and give it ten times as much training data. Its success rate on real robots stays flat.',
     falsificationSignal: '10x more data, no gain',
   },
   {
@@ -110,7 +110,7 @@ const ROWS: Thesis[] = [
       },
     ],
     falsification:
-      'A flat end-to-end model with no high-level inference pass outperforming the best hierarchical system on long-horizon tasks.',
+      'On long tasks, a single model without a separate planning step beats the best system that splits planning from action.',
     falsificationSignal: 'flat model beats hierarchy',
   },
   {
@@ -144,7 +144,7 @@ const ROWS: Thesis[] = [
       },
     ],
     falsification:
-      'World-model training failing to improve real-world contact-rich task performance beyond what VLA scaling alone achieves.',
+      'On physical tasks that require contact, training with a world model adds no benefit over scaling up the vision-language-action model alone.',
     falsificationSignal: 'no gain beyond VLA scaling',
   },
   {
@@ -182,7 +182,7 @@ const ROWS: Thesis[] = [
       },
     ],
     falsification:
-      'RL-finetuned specialists consistently failing to generalize to unseen tasks or environments without another round of per-task training.',
+      'After reinforcement learning, the robot still needs separate training for every new task or setting.',
     falsificationSignal: 'specialists stay specialists',
   },
   {
@@ -220,7 +220,7 @@ const ROWS: Thesis[] = [
       },
     ],
     falsification:
-      'Autonomous policies reaching better than 99% success trained without any teleoperation data, which removes the bridge\'s reason to exist.',
+      'A robot trained without any human steering data succeeds on more than 99% of attempts.',
     falsificationSignal: '>99% with zero teleop data',
   },
   {
@@ -254,7 +254,7 @@ const ROWS: Thesis[] = [
       },
     ],
     falsification:
-      'Task-specific robots consistently beating humanoids on cost per task and reliability in the same applications kills the humanoid side; a humanoid reaching cost-per-task parity with purpose-built systems across a broad task range kills the task-specific side.',
+      'A specialist wins if it consistently does the same job more cheaply and reliably. A humanoid challenges that advantage if it matches the cost per job across many tasks.',
     falsificationSignal: 'cost-per-task parity test',
   },
   {
@@ -292,7 +292,7 @@ const ROWS: Thesis[] = [
       },
     ],
     falsification:
-      'A small model with no real robot data matching the general model across a broad task set at a fraction of its cost, or contact-rich real tasks such as insertion staying near zero as general models improve.',
+      'A small model trained without real robot data matches the general model across many tasks at far lower cost. A second warning sign is near-zero success at inserting a plug even as the model improves on other tasks.',
     falsificationSignal: 'small sim-trained model matches it',
   },
 ];

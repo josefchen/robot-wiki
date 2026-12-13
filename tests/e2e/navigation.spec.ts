@@ -260,6 +260,8 @@ test.describe('navigation shell', () => {
       { timeout: 45_000 },
     );
     await expect(readout).toContainText('1.32 meters');
+    await expect(stepText).toContainText(/shoulders.*doorway.*legs.*stairs/);
+    const firstStep = await stepText.innerText();
     await scene.getByRole('button', { name: 'Next' }).focus();
     await page.keyboard.press('Enter');
     await expect(stepText).toContainText('standard Unitree G1 has 23 joint motors');
@@ -268,7 +270,7 @@ test.describe('navigation shell', () => {
     await expect(readout).toContainText('That is all 23');
     await scene.getByRole('button', { name: 'Step 1' }).focus();
     await page.keyboard.press('Enter');
-    await expect(stepText).toHaveText('A humanoid is shaped like us so it can use our doors, stairs and tools.');
+    await expect(stepText).toHaveText(firstStep);
     await expect(readout).toContainText('1.32 meters');
   });
 
