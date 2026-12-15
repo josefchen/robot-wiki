@@ -152,7 +152,7 @@
     "minutes": 13
   },
   "data-hardware/hardware-taxonomy": {
-    "words": 3750,
+    "words": 3741,
     "minutes": 19
   },
   "data-hardware/teleop-rigs": {
@@ -184,7 +184,7 @@
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
-    "words": 4570,
+    "words": 4591,
     "minutes": 23
   },
   "data-hardware/robojev-success-detection": {
@@ -268,7 +268,7 @@
     "minutes": 17
   },
   "frontier/agentic-robotics": {
-    "words": 2304,
+    "words": 2418,
     "minutes": 12
   },
   "adjacent/autonomous-vehicles": {
