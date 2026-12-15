@@ -26,10 +26,28 @@ test('a prediction explains the focused choice before the experiment on a phone'
   const evidence = question.getByRole('link', { name: 'horizon arithmetic' });
   await expect(evidence).toBeFocused();
   await expect(evidence).toHaveAttribute('href', '#what-the-success-rate-hides-the-horizon');
-  await page.keyboard.press('Tab');
-  await expect(comparison.locator('summary')).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(choices.last()).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  const summary = comparison.locator('summary');
+  await expect(summary).toBeFocused();
+  const before = await summary.boundingBox();
   await page.keyboard.press('Enter');
-  await expect(comparison.locator('[data-correct=true]')).toContainText('Your pick. Best answer.');
+  await expect(summary).toBeFocused();
+  await expect(summary).toBeInViewport();
+  expect((await summary.boundingBox())?.y).toBeCloseTo(before!.y, 0);
+  await expect(feedback).toBeHidden();
+  await expect(question.locator('[data-reason]:visible')).toHaveCount(3);
+  await expect(question.locator('[data-correct=true]')).toContainText('Best answer. ');
+  await expect(question.locator('fieldset').getByText(/48\.8%/).filter({ visible: true })).toHaveCount(1);
+  await expect(evidence).toHaveCount(1);
+  await expect(choices.last()).toBeChecked();
+  await choices.first().press('Space');
+  await expect(choices.first()).toBeChecked();
+  await summary.press('Enter');
+  await expect(feedback).toBeVisible();
+  await expect(feedback).toContainText('every decision right');
+  await expect(question.locator('[data-reason]:visible')).toHaveCount(0);
   await expect(page.locator('[data-self-check] input:checked')).toHaveCount(0);
 });
 
@@ -43,7 +61,9 @@ test('a reader can compare all answers and follow the worked example without scr
     const comparison = question.locator('details[data-reveal]');
     await expect(comparison.locator('[data-takeaway]')).toBeHidden();
     await comparison.locator('summary').press('Enter');
-    await expect(comparison.locator('[data-correct=true]')).toContainText('Best answer. Repeat each command');
+    await expect(question.locator('[data-correct=true]')).toContainText('Best answer.');
+    await expect(question.getByText(/^Repeat each command/)).toHaveCount(1);
+    await expect(question.locator('[data-reason]:visible')).toHaveCount(3);
     await expect(question.locator('input:checked')).toHaveCount(0);
     await comparison.locator('summary').press('Enter');
     const choices = question.getByRole('radio');
@@ -56,7 +76,8 @@ test('a reader can compare all answers and follow the worked example without scr
     await expect(nativeReason).toHaveCount(1);
     await expect(nativeReason).toContainText('Why this fits.');
     await comparison.locator('summary').press('Enter');
-    await comparison.getByRole('link', { name: 'Worked example' }).click();
+    await expect(nativeReason).toHaveCount(0);
+    await question.getByRole('link', { name: 'Worked example' }).click();
     await expect(page).toHaveURL(/#when-should-two-predictions-differ$/);
     await expect(page.getByRole('heading', { name: 'When should two predictions differ?' })).toBeInViewport();
   } finally {
@@ -88,6 +109,10 @@ test('keeps the early choice and a manually opened comparison across hydration',
     await expect(question.locator('[data-native-choice-feedback]')).toHaveCount(0);
     await expect(choice).toBeChecked();
     await expect(question.locator('details[data-reveal]')).toHaveAttribute('open');
+    await expect(question.locator('[data-choice-feedback]')).toBeHidden();
+    await expect(question.locator('[data-reason]:visible')).toHaveCount(3);
+    await summary.press('Enter');
+    await expect(question.locator('[data-choice-feedback]')).toBeVisible();
     expect(errors).toEqual([]);
   } finally {
     allowScripts();

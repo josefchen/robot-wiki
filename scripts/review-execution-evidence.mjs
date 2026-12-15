@@ -109,6 +109,76 @@ export async function checkFastRuaRelease(body, read) {
       body.includes('median response time under half that of 27B-SFT') && body.includes('RoboLab simulator') };
 }
 
+export async function checkSelfShot(body, read) {
+  const url = 'https://arxiv.org/html/2612.20074v1#S4.T7';
+  const { rows, denominator } = await trialTable(url, read, /(\d+) layouts per task/);
+  if (rows[0]?.slice(0, 3).join('|') !== 'Task|Zero-shot|Self-Shot') throw new Error('Check the Self-Shot columns');
+  const tasks = [
+    ['Arrange 2 × 2', 'Make a two-by-two square'],
+    ['Stack Four Cubes', 'Stack four cubes'],
+    ['Sort Cubes by Language', 'Sort cubes by instruction'],
+  ].map(([name, label]) => {
+    const row = rows.find(cells => cells[0] === name);
+    const counts = [successfulTrials(row?.[1], denominator), successfulTrials(row?.[2], denominator)];
+    const printed = articleCells(body, label);
+    return { name, counts, matches: printed.join('|') === counts.map(n => n + ' of ' + denominator).join('|') };
+  });
+  const totals = [0, 1].map(i => tasks.reduce((sum, task) => sum + task.counts[i], 0));
+  const story = DEVELOPMENTS.find(d => d.id === 'self-shot-cubes');
+  const attempts = denominator * tasks.length;
+  return { url, unit: 'finished physical layouts, zero-shot then Self-Shot', denominator, tasks, totals,
+    matches: tasks.every(t => t.matches) && body.includes(url) && story?.sourceUrl === url &&
+      story.what.includes(totals[1] + ' of ' + attempts) && story.what.includes('from ' + totals[0] + ' without') &&
+      body.includes('missed ' + (denominator - tasks[1].counts[1]) + ' of ' + denominator) };
+}
+
+// Table 4 reports one decimal place. Recover a count only when that display
+// identifies exactly one possible numerator for the stated number of trials.
+function countFromTenth(rate, attempts) {
+  const counts = Array.from({ length: attempts + 1 }, (_, n) => n)
+    .filter(n => (100 * n / attempts).toFixed(1) === rate);
+  if (counts.length !== 1) throw new Error('Ambiguous or impossible count for ' + rate + '% of ' + attempts);
+  return counts[0];
+}
+
+export async function checkBasketTrials(body, read) {
+  const url = 'https://arxiv.org/html/2612.21930v1#S4.T4';
+  const html = await read(url);
+  const rows = await paperRows(() => html, url);
+  const dom = new JSDOM(html);
+  try {
+    const text = dom.window.document.body.textContent.replace(/\s+/g, ' ');
+    const trials = text.match(/six-object comparison uses (\d+) ID trials per policy/i);
+    const heldOut = text.match(/(\d+) held-out-object trials/);
+    if (!trials || !heldOut || rows[1]?.slice(5).join('|') !== 'ID|OOD (Env.)|OOD (Obj.)') {
+      throw new Error('Check the six-product trial counts and success columns');
+    }
+    const familiar = Number(trials[1]);
+    const novel = Number(heldOut[1]);
+    const results = [
+      ['Real (teleop.)', 'human', '≈4 h', 'About 4 operator-hours'],
+      ['Sim', 'simulated', '≈45 min', 'About 45 minutes on 8 GPUs'],
+    ].map(([source, label, time, printedTime]) => {
+      const row = rows.find(cells => cells[1] === source);
+      if (row?.[0] !== '6') throw new Error('Expected six products for ' + source);
+      const printed = articleCells(body, row[2] + ' ' + label + ' demonstrations');
+      const successes = countFromTenth(row[5], familiar);
+      const unseen = countFromTenth(row[7], novel);
+      return { source, successes, unseen, matches: row[3] === time && printed[0] === printedTime &&
+        printed[1] === successes + ' of ' + familiar };
+    });
+    const [real, sim] = results;
+    const story = DEVELOPMENTS.find(d => d.id === 'inspatio-basket');
+    return { url, unit: 'basket successes in the familiar setup and with held-out objects', familiar, novel, results,
+      matches: results.every(r => r.matches) && body.includes(url) && text.includes('eight RTX PRO 5000 GPUs') &&
+        body.includes(sim.unseen + ' of ' + novel + '** trials after simulation training and **' + real.unseen + ' of ' + novel) &&
+        story?.sourceUrl === url && story.what.includes(sim.successes + ' of ' + familiar) &&
+        story.means.includes(real.successes + ' successes in ' + familiar) };
+  } finally {
+    dom.window.close();
+  }
+}
+
 export async function checkFastRuaTrials(body, read) {
   const url = 'https://arxiv.org/html/2612.06021v1#S4.T2';
   const { rows, denominator } = await trialTable(url, read, /(\d+) trials per task/);

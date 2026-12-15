@@ -1,6 +1,6 @@
 {
   "manipulation/bc-foundations": {
-    "words": 1678,
+    "words": 1668,
     "minutes": 8
   },
   "manipulation/action-chunking": {
@@ -52,7 +52,7 @@
     "minutes": 4
   },
   "manipulation/action-spaces": {
-    "words": 1365,
+    "words": 1369,
     "minutes": 7
   },
   "manipulation/foundation-models": {
@@ -144,7 +144,7 @@
     "minutes": 11
   },
   "data-hardware/data-bottleneck": {
-    "words": 2564,
+    "words": 2561,
     "minutes": 13
   },
   "data-hardware/datasets": {
@@ -152,7 +152,7 @@
     "minutes": 13
   },
   "data-hardware/hardware-taxonomy": {
-    "words": 3750,
+    "words": 3741,
     "minutes": 19
   },
   "data-hardware/teleop-rigs": {
@@ -160,7 +160,7 @@
     "minutes": 14
   },
   "data-hardware/evaluation-crisis": {
-    "words": 2315,
+    "words": 2309,
     "minutes": 12
   },
   "data-hardware/industrial-deployment": {
@@ -172,8 +172,8 @@
     "minutes": 6
   },
   "data-hardware/data-market": {
-    "words": 4811,
-    "minutes": 24
+    "words": 4957,
+    "minutes": 25
   },
   "data-hardware/research-arms-compared": {
     "words": 1097,
@@ -184,7 +184,7 @@
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
-    "words": 4502,
+    "words": 4591,
     "minutes": 23
   },
   "data-hardware/robojev-success-detection": {
@@ -200,7 +200,7 @@
     "minutes": 9
   },
   "classical/control": {
-    "words": 2025,
+    "words": 2019,
     "minutes": 10
   },
   "classical/state-estimation": {
@@ -264,12 +264,12 @@
     "minutes": 11
   },
   "frontier/zero-shot-and-one-shot": {
-    "words": 3340,
+    "words": 3388,
     "minutes": 17
   },
   "frontier/agentic-robotics": {
-    "words": 2167,
-    "minutes": 11
+    "words": 2418,
+    "minutes": 12
   },
   "adjacent/autonomous-vehicles": {
     "words": 2715,

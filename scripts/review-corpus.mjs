@@ -627,7 +627,7 @@ if (values['out-dir']) {
   } else if (report.plotLabels) console.log('Plot labels unverified:', report.plotLabels.detail);
   if (report.citationPassages?.status === 'checked') {
     for (const view of report.citationPassages.viewports) {
-      console.log('Cited passages:', view.width + 'px,', view.passages, 'round trips,', view.findings.length, 'findings');
+      console.log('Cited passages:', view.width + 'px,', view.passages, 'round trips,', view.questions, 'questions,', view.findings.length, 'findings');
     }
   } else if (report.citationPassages) console.log('Cited passages unverified:', report.citationPassages.detail);
   for (const result of report.liveChecks) console.log(basename(result.article), result.unit ?? result.detail, result.status);

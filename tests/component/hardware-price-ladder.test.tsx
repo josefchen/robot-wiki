@@ -25,8 +25,8 @@ describe('hardware price ladder data', () => {
       expect(point.priceUsd, point.label).toBe(point.end === 'high' ? row.priceMaxUsd : row.priceUsd);
     }
     expect(LADDER_POINTS.map((p) => [p.label, p.priceUsd])).toEqual([
-      ['SO-ARM101 Pro kit', 297.31],
       ['SO-ARM101 Pro, assembled', 299],
+      ['SO-ARM101 Pro kit', 309.80],
       ['FF Nova', 2490],
       ['Jetson Thor T4000', 2999],
       ['WidowX AI', 4545.95],
@@ -69,10 +69,10 @@ describe('hardware price ladder data', () => {
 });
 
 describe('HardwarePriceLadder', () => {
-  it('leads with both price ranges and retains the named unpriced-product disclosures', () => {
+  it('compares the endpoints and retains the named unpriced-product disclosures', () => {
     const { container } = renderFigure();
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Maker list prices');
-    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('Listed prices: arms $297.31 to $70,000, humanoids $2,490 to $29,900');
+    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('The highest arm price is about 234 times the lowest');
     const caption = container.querySelector('[data-figure-caption]')?.textContent ?? '';
     expect(caption).toBe(
       'The assembled SO-101 price buys two arms. The WidowX base price buys one. Jetson module prices require orders of at least 1,000.',
@@ -86,7 +86,7 @@ describe('HardwarePriceLadder', () => {
     expect(screen.getByTestId('price-strip-arm').querySelectorAll('circle')).toHaveLength(rowPoints('arm').length);
     expect(screen.getByTestId('price-strip-humanoid').querySelectorAll('circle')).toHaveLength(7);
     expect(screen.getByTestId('price-strip-compute').querySelectorAll('circle')).toHaveLength(2);
-    expect(screen.getByTestId('price-label-so-arm101-pro-unassembled-low')).toHaveTextContent('SO-ARM101 Pro kit$297.31');
+    expect(screen.getByTestId('price-label-so-arm101-pro-assembled-low')).toHaveTextContent('SO-ARM101 Pro, assembled$299');
     expect(screen.getByTestId('price-label-reachy-2-low')).toHaveTextContent('Reachy 2$70,000');
     expect(screen.getByTestId('price-label-ff-nova-low')).toHaveTextContent('FF Nova$2,490');
     expect(screen.queryByTestId('price-label-unitree-r1-low')).toBeNull();
@@ -95,13 +95,34 @@ describe('HardwarePriceLadder', () => {
     expect(screen.getAllByTestId(/^price-tick-/).map((el) => el.textContent)).toEqual(['$100', '$1,000', '$10,000', '$100,000']);
   });
 
+  it('separates close prices without moving a point along the price axis', () => {
+    renderFigure();
+    for (const row of ['arm', 'humanoid', 'compute']) {
+      const circles = [...screen.getByTestId('price-strip-' + row).querySelectorAll('circle')];
+      const numbers = circles.map(dot => ['cx', 'cy', 'r'].map(key => Number(dot.getAttribute(key))));
+      for (const [index, [x, y, r]] of numbers.entries()) {
+        for (const [otherX, otherY, otherR] of numbers.slice(index + 1)) {
+          expect(otherX).toBeGreaterThanOrEqual(x);
+          expect(Math.hypot(otherX - x, otherY - y)).toBeGreaterThan(r + otherR);
+        }
+      }
+    }
+  });
+
   it('describes the stage in a name shorter than its description and links each maker page once', () => {
     renderFigure();
     const stage = screen.getByRole('img', { name: /Listed prices of arms, humanoids and robot computers/ });
     const described = document.getElementById(stage.getAttribute('aria-describedby') ?? '');
     expect(described).toHaveTextContent('Humanoid prices run from $2,490 to $29,900.');
     expect(described).toHaveTextContent('$2,999 to $4,999 each in orders of at least 1,000');
-    expect(screen.getByTestId('hardware-price-dot-key')).toHaveTextContent('per module at 1,000 units or more');
+    const table = screen.getByText('All 16 prices and dates').closest('details')!;
+    expect(table.open).toBe(false);
+    expect(table.closest('[data-figure-method]')).toBeNull();
+    expect(table.querySelectorAll('tbody tr')).toHaveLength(LADDER_POINTS.length);
+    expect(table).toHaveTextContent('$309.80');
+    expect(table).toHaveTextContent('1,000-unit minimum');
+    expect(table.querySelectorAll('thead th')).toHaveLength(3);
+    expect(table.querySelector('tbody tr')?.lastElementChild).toHaveTextContent('15 Dec 2026');
     expect((stage.getAttribute('aria-label') ?? '').length).toBeLessThan(described?.textContent?.length ?? 0);
     const links = [...screen.getByTestId('hardware-price-ladder-source').querySelectorAll('a')].map((a) => a.getAttribute('href'));
     expect(links).toEqual(records.map((r) => r.url));

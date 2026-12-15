@@ -99,7 +99,7 @@ describe('PredictThenReveal (CommitToReveal primitive)', () => {
     setup();
     const region = document.querySelector('[data-predict]') as HTMLElement;
     const reveal = region.querySelector(
-      ':scope > details[data-reveal]',
+      ':scope > fieldset > details[data-reveal]',
     ) as HTMLDetailsElement | null;
     expect(reveal).not.toBeNull();
     expect(reveal?.hasAttribute('open')).toBe(false);
@@ -118,20 +118,19 @@ describe('PredictThenReveal (CommitToReveal primitive)', () => {
     expect(hint?.textContent).toContain('95.0%');
     expect(hint?.nextElementSibling).toBe(figure);
     expect(reveal?.querySelector('[data-reveal-hint]')).toBeNull();
-    const fieldset = region.querySelector(':scope > fieldset') as Node;
     const feedback = screen.getByRole('status');
     expect(
-      fieldset.compareDocumentPosition(feedback) & Node.DOCUMENT_POSITION_FOLLOWING,
+      (reveal as Node).compareDocumentPosition(region.querySelector('label')!) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(
-      feedback.compareDocumentPosition(reveal as Node) & Node.DOCUMENT_POSITION_FOLLOWING,
+      region.querySelector('label')!.compareDocumentPosition(feedback) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(
-      (reveal as Node).compareDocumentPosition(block as Node) & Node.DOCUMENT_POSITION_FOLLOWING,
+      feedback.compareDocumentPosition(block as Node) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
-    // The reasoning and the takeaway stay in the closed disclosure.
+    // Only the takeaway sits inside the disclosure. Each reason sits by its answer.
     expect(reveal?.querySelector('[data-takeaway]')).not.toBeNull();
-    expect(reveal?.querySelectorAll('[data-reason]')).toHaveLength(3);
+    expect(region.querySelectorAll('label + [data-reason]')).toHaveLength(3);
   });
 
   it('keeps the figure operable without answering', () => {

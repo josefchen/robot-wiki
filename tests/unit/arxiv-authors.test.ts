@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  abstractConfirmsByline,
   extractArxivId,
   isPublishedVenue,
   parseArxivAtom,
@@ -155,4 +156,15 @@ describe('compareCitationAuthors against an arXiv record (the red-phase defect s
       ),
     ).toEqual([]);
   });
+});
+
+it('accepts a missing suffix only with the full ordered byline of the same abstract', () => {
+  const tags = '<meta name="citation_arxiv_id" content="1803.09010">' +
+    '<meta name="citation_author" content="Daumé III, Hal"><meta name="citation_author" content="S V, Jyothir">';
+  const names = ['Hal Daumé III', 'Jyothir S V'];
+  expect(abstractConfirmsByline(tags, '1803.09010', names)).toBe(true);
+  expect(abstractConfirmsByline(tags, '1803.09010v1', names)).toBe(false);
+  expect(abstractConfirmsByline(tags, '1803.09010', names.slice(1))).toBe(false);
+  expect(abstractConfirmsByline(tags, '1803.09010', ['Hal Daumé IV', 'Jyothir S V'])).toBe(false);
+  expect(abstractConfirmsByline(tags, '1803.09010', [...names].reverse())).toBe(false);
 });

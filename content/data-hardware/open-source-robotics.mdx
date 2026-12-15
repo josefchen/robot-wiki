@@ -5,8 +5,10 @@ domain: data-hardware
 slug: open-source-robotics
 order: 11
 status: published
-lastReviewed: "2026-12-12"
+lastReviewed: "2026-12-15"
 citations:
+  - inspatio-objects-2026
+  - inspatio-code-2026
   - unitree-robot-skills-2026
   - ego2multi-code-2026
   - ego2multi-2026
@@ -189,7 +191,7 @@ The [public files](https://github.com/LogSSim/Ego2Multi/tree/fab1b9975f19a6faa2c
 
 ### Did the camera lose sight of the task?
 
-Pantheon’s Argus reads recorded video and, when available, robot state. It timestamps suspected faults so someone can replay them. The annotation software uses Apache-2.0 <Cite id="pantheon-argus-2026" />. [Code and licence](https://github.com/Pantheon-Industries-Inc/argus/tree/1085e027ea8be774c1f655001537d94c5bf403eb)
+Pantheon’s Argus marks suspected faults in recorded video so a reviewer can replay the moment the camera lost sight of the task <Cite id="pantheon-argus-2026" />. The [project page](https://pantheon.inc/argus) describes the checks. Its GitHub link returned 404 on December 15, so a new user may need to ask Pantheon for the code.
 
 Open the factory clip below. At 140 seconds the worker is holding a small frame at the bench. Argus flags a camera fault at 153.5 seconds. By 164 seconds the camera faces overhead fixtures. The episode leaves the worker’s task outcome unassigned. Pantheon found a medium-severity issue in 10 of the 112 clips it selected from Egocentric-100K. [Play the annotated clip](https://pantheon.inc/data-board/?ds=egocentric100k&ep=episode_factory_197_worker_022_0138.json) · [Episode labels](https://d2j8yqjgvx2cuf.cloudfront.net/20261001-c2a8ee64/data/ep/episode_factory_197_worker_022_0138.json)
 
@@ -292,6 +294,12 @@ Navigation papers also use the name **ORCA** for *Optimal Reciprocal Collision A
 ### Bring hardware into simulation
 
 MuJoCo provides the physics engine. Its Menagerie supplies robot models with individual asset licences. Gazebo supplies a simulator and Isaac Lab supplies robot-learning environments. A real-to-sim project such as RoboSimStudio starts from observations of a scene. To test the resulting twin, withhold a hardware measurement and check its prediction <Cite id="mujoco-2012" /> <Cite id="isaac-lab-2025" />. [MuJoCo](https://github.com/google-deepmind/mujoco) · [Menagerie](https://github.com/google-deepmind/mujoco_menagerie) · [Gazebo](https://gazebosim.org/) · [Isaac Lab](https://github.com/isaac-sim/IsaacLab) · [RoboSimStudio](https://github.com/robosimstudio/robosimstudio)
+
+### Can you replay the InSpatio demonstrations?
+
+The December 14 [R2S2R download](https://huggingface.co/datasets/inspatio/R2S2R) contains **1,218 object models** under CC BY 4.0 and zero recorded episodes <Cite id="inspatio-objects-2026" />. Open the cookie box package and you can inspect its shape. To see how a gripper picked it up, you would need a trajectory.
+
+InSpatio also publishes [the simulation code](https://github.com/inspatio/InSpatio-R2S2R) under Apache 2.0 <Cite id="inspatio-code-2026" />. [Compare simulated and human demonstrations on six products](/data-hardware/data-market/#what-did-45-minutes-of-simulation-buy).
 
 ### Which DexScale project has the carton example?
 

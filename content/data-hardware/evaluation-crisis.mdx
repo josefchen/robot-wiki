@@ -87,19 +87,19 @@ In an illustrative model, every decision succeeds with the same probability $p$ 
     {
       value: 'fifty',
       label: 'About 50, since 95% leaves little room for error',
-      why: 'The loss is multiplicative: by 50 decisions the product is 7.7%.'
+      why: 'By decision 50, only 7.7% of jobs have made it through every step.'
     },
     {
       value: 'fourteen',
       label: 'About 14, because the loss compounds at every step',
-      why: "0.95 to the 14th is 48.8%, so the job is a coin flip by decision 14 and at 21.5% by decision 30.",
+      why: "After 13 decisions, 51.3% of jobs are still on track. Multiply by 0.95 once more and 48.8% remain.",
       anchorHref: '#what-the-success-rate-hides-the-horizon',
       anchorLabel: 'horizon arithmetic',
     }
   ]}
   answer="fourteen"
-  revealHint='At 95.0% per step over 14 steps, 48.8% of jobs go right. Drag "How many steps the job has" and watch it fall.'
-  takeaway="At 95% per step, the task is a coin flip after 14 decisions and down to 21.5% after 30."
+  revealHint="Keep the chance per step at 95%. Move the length slider one step at a time across the halfway point."
+  takeaway="Each extra step puts another 5% of the jobs still on track at risk."
 >
   <ReliabilityCompounding defaultPerStep={0.95} defaultSteps={14} minPerStepPercent={0} maxPerStepPercent={100} descriptionVariant="evaluation" className="mt-3" />
 </PredictThenReveal>

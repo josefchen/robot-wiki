@@ -7,6 +7,22 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'inspatio-r2s2r-2026', title: 'InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation',
+    authors: ['InSpatio Team', 'Bo Xu', 'Buqing Nie', 'Chupeng Liu', 'Guofeng Zhang', 'Haomin Liu', 'Haoyang Li', 'Haoyu Ji', 'Heng Zhang', 'Jialin Liu', 'Miaoyue Wang', 'Nan Wang', 'Qianfan Shen', 'Shuang Chen', 'Weijian Xie', 'Yantong Hao', 'Yicheng Zhu', 'Yifu Wang', 'Yinchen Tian', 'Yuhang Chen', 'Zihao Yuan'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.21930',
+    url: 'https://arxiv.org/abs/2612.21930v1', type: 'paper',
+  },
+  {
+    id: 'inspatio-objects-2026', title: 'R2S2R object library',
+    authors: ['InSpatio'], year: 2026, venue: 'Hugging Face, December 14 release', accessedOn: '2026-12-15',
+    url: 'https://huggingface.co/datasets/inspatio/R2S2R/blob/e414456f9b8093061ccc71eb9566d352448c4d61/README.md', type: 'docs',
+  },
+  {
+    id: 'inspatio-code-2026', title: 'InSpatio-R2S2R',
+    authors: ['InSpatio'], year: 2026, venue: 'GitHub, December 15 snapshot', accessedOn: '2026-12-15',
+    url: 'https://github.com/inspatio/InSpatio-R2S2R/tree/4a076bbc238db27791240d719d78ae33aec5048a', type: 'docs',
+  },
+  {
     id: 'unitree-robot-skills-2026', title: 'Unitree RobotSkills',
     authors: ['Unitree Robotics'], year: 2026, venue: 'GitHub, December 12 snapshot', accessedOn: '2026-12-12',
     url: 'https://github.com/unitreerobotics/unitree_robotskills/tree/8385ad7a61231e981c3d51e15f08530927affc29', type: 'docs',
@@ -253,7 +269,7 @@ export const ADDITIONS: Citation[] = [
   },
   {
     id: 'seeed-so-arm101-bundle-2026', title: 'Seeed SO-ARM101 Pro Unassembled Bundle',
-    authors: ['Seeed Studio'], year: 'n.d.', accessedOn: '2026-12-06',
+    authors: ['Seeed Studio'], year: 'n.d.', accessedOn: '2026-12-15',
     url: 'https://www.seeedstudio.com/SO-ARM101-Pro-Unassembled-Bundle.html', type: 'docs',
   },
   {

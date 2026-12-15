@@ -83,8 +83,8 @@ Control refers to the usage of feedback to achieve tracking of some reference, s
     }
   ]}
   answer="mgl-threshold"
-  revealHint="Too gentle releases the pole at Kp = 9.5. Open Adjust more to change the derivative gain Kd. Strong enough repeats the release at Kp = 25."
-  takeaway="At these settings, proportional gain changes the resting lean. Damping changes how the pole gets there."
+  revealHint="Start with Too gentle. In Adjust more, raise Kd and repeat the release. Compare the final lean, then try Strong enough."
+  takeaway="Damping resists motion. Once the pole stops, damping contributes no torque."
 >
   <PendulumController defaultKp={9.5} className="mt-3" />
 </PredictThenReveal>

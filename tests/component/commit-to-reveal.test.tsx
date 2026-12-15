@@ -71,14 +71,19 @@ describe('SelfCheck (CommitToReveal primitive)', () => {
     expect(correct?.dataset.correct).toBe('true');
   });
 
-  it('serves the reasoning inside a closed disclosure with no blur or hiding gate', () => {
+  it('pairs each served explanation with the original radio label', () => {
     setup();
     const reveal = document.querySelector(
       '[data-self-check] details[data-reveal]',
     ) as HTMLDetailsElement;
     expect(reveal.hasAttribute('open')).toBe(false);
     // Present in the document (no-JS reachable), closed at rest.
-    expect(reveal.textContent).toContain(fixture.options[0].why);
+    for (const option of fixture.options) {
+      const label = screen.getByLabelText(option.label).closest('label')!;
+      expect(label.nextElementSibling).toHaveAttribute('data-reason', option.value);
+      expect(label.nextElementSibling).toHaveTextContent(option.why);
+      expect(screen.getAllByText(option.label)).toHaveLength(1);
+    }
     expect(reveal.className).not.toMatch(/blur|invisible|opacity-0/);
     expect(reveal.querySelector('summary')).not.toBeNull();
   });
@@ -113,41 +118,21 @@ describe('SelfCheck (CommitToReveal primitive)', () => {
     expect(radios.every((r) => !r.disabled && !r.readOnly)).toBe(true);
   });
 
-  it('marks the correct row unconditionally and the reader pick only after a commit', async () => {
+  it('distinguishes the best explanation from the checked radio without repeating the label', async () => {
     const user = userEvent.setup();
     setup();
-    const rows = () =>
-      [...document.querySelectorAll('[data-reason]')] as HTMLElement[];
-    const correct = () => rows().find((r) => r.dataset.reason === fixture.answer)!;
-
-    // The correct-row marking is attribute driven, so it is present
-    // before any commit (the closed disclosure is what hides it) and
-    // needs no effect to appear for the reader who declines to guess.
-    expect(correct().dataset.correct).toBe('true');
-    expect(correct()).toHaveTextContent(`Best answer. ${fixture.options[1].label}`);
-    expect(correct().className).toMatch(/data-\[correct=true\]:/);
-    // Nothing is marked as the reader's pick yet.
-    expect(document.querySelectorAll('[data-selected="true"]')).toHaveLength(0);
-    expect(document.querySelectorAll('[data-pick-marker]')).toHaveLength(0);
-
-    // A wrong commit marks the reader's own row, distinctly from the
-    // correct row, and puts a neutral marker on it.
-    const wrong = fixture.options.find((o) => o.value !== fixture.answer)!;
-    await user.click(screen.getByLabelText(wrong.label));
-    const selected = rows().filter((r) => r.dataset.selected === 'true');
-    expect(selected).toHaveLength(1);
-    expect(selected[0].dataset.reason).toBe(wrong.value);
-    expect(selected[0].querySelectorAll('[data-pick-marker]')).toHaveLength(1);
-    expect(correct().dataset.selected).toBeUndefined();
-    expect(correct().querySelectorAll('[data-pick-marker]')).toHaveLength(0);
-
-    // Committing to the correct option puts both marks on one row,
-    // still individually detectable.
-    await user.click(screen.getByLabelText(fixture.options[1].label));
-    expect(correct().dataset.correct).toBe('true');
-    expect(correct().dataset.selected).toBe('true');
-    expect(correct().querySelectorAll('[data-pick-marker]')).toHaveLength(1);
-    expect(document.querySelectorAll('[data-pick-marker]')).toHaveLength(1);
+    const best = document.querySelector('[data-reason][data-correct="true"]')!;
+    expect(best).toHaveAttribute('data-reason', fixture.answer);
+    expect(best).toHaveTextContent(`Best answer. ${fixture.options[1].why}`);
+    expect(best).not.toHaveTextContent(fixture.options[1].label);
+    for (const option of fixture.options) {
+      const radio = screen.getByRole('radio', { name: option.label });
+      await user.click(radio);
+      expect(radio).toBeChecked();
+      expect(screen.getAllByRole('radio', { checked: true })).toHaveLength(1);
+      expect(document.querySelectorAll('[data-reason][data-correct="true"]')).toHaveLength(1);
+      expect(document.querySelector('[data-self-check]')).not.toHaveTextContent('Your pick.');
+    }
   });
 
   it('never renders a verdict word inside the region', async () => {
@@ -183,7 +168,7 @@ describe('SelfCheck (CommitToReveal primitive)', () => {
     expect(radios.every((r) => !r.checked)).toBe(true);
   });
 
-  it('offers the selected source or experiment as the next tab stop with the comparison closed', async () => {
+  it('offers only the selected source or experiment beside the live feedback', async () => {
     const user = userEvent.setup();
     const [first, second, third] = fixture.options;
     render(<SelfCheck {...fixture} options={[
@@ -192,21 +177,18 @@ describe('SelfCheck (CommitToReveal primitive)', () => {
       third,
     ]} />);
     const comparison = document.querySelector('details[data-reveal]');
-    const directLinks = () => Array.from(document.querySelectorAll('[data-self-check] a'))
-      .filter(link => !link.closest('details'));
+    const directLinks = () => screen.getByRole('status').parentElement!.querySelectorAll('a');
     expect(directLinks()).toHaveLength(0);
     await user.click(screen.getByLabelText(first.label));
-    await user.tab();
-    expect(document.activeElement).toHaveAttribute('href', '#ref-study');
+    expect(directLinks()[0]).toHaveAttribute('href', '#ref-study');
     await user.click(screen.getByLabelText(second.label));
     expect(directLinks()).toHaveLength(1);
-    await user.tab();
-    expect(document.activeElement).toHaveAttribute('href', '#experiment');
-    expect(screen.getByRole('status')).not.toContainElement(document.activeElement as HTMLElement);
+    expect(directLinks()[0]).toHaveAttribute('href', '#experiment');
+    expect(screen.getByRole('status')).not.toContainElement(directLinks()[0]);
     await user.click(screen.getByLabelText(third.label));
     expect(directLinks()).toHaveLength(0);
     expect(comparison).not.toHaveAttribute('open');
-    expect(comparison?.querySelectorAll('a')).toHaveLength(2);
+    expect(document.querySelectorAll('[data-reason] a')).toHaveLength(2);
   });
 
   it('starts with an empty status, announces only the chosen explanation and writes no storage', async () => {

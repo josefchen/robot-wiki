@@ -5,8 +5,10 @@ domain: frontier
 slug: agentic-robotics
 order: 8
 status: published
-lastReviewed: "2026-12-12"
+lastReviewed: "2026-12-15"
 citations:
+  - atomharness-2026
+  - self-shot-2026
   - robot-harness-study-2026
   - gpt-63-astra-launch-2026
   - gpt-63-astra-model-2026
@@ -70,7 +72,7 @@ On December 12, two teams reported physical robot results for GPT-6.3 Astra. Rea
 | AA-Robotics v0.1 | Mean task score with partial credit | **96 out of 100 points** <Cite id="aa-robotics-astra-2026" /> |
 | Six Easy Tasks | Attempts that met every scoring condition | **2 passes in 120 attempts** <Cite id="six-easy-astra-2026" /> |
 
-On AA-Robotics v0.1, GPT-6.3 Astra averaged 96 points out of 100, up from 79 for GPT-6.2 Astra <Cite id="aa-robotics-astra-2026" />. Artificial Analysis used a single arm with four cameras for its original eight tasks. A partly finished task can earn points <Cite id="aa-robotics-2026" />. The 17-point gain alone cannot tell you how many tasks the robot finished.
+On AA-Robotics, GPT-6.3 Astra earned 96 points out of 100, up from 79 for GPT-6.2 Astra <Cite id="aa-robotics-astra-2026" />. Artificial Analysis used a single arm with four cameras for its original eight tasks. A partly finished task can earn points <Cite id="aa-robotics-2026" />. The 17-point gain alone cannot tell you how many tasks the robot finished.
 
 Robocurve gave a coding agent two arms and six minutes per attempt. The tasks included opening a padlock and putting a cap on a bottle. Each attempt earned either zero or one. A robot that only lined the cap up with the bottle earned zero <Cite id="six-easy-tasks-2026" />.
 
@@ -90,7 +92,7 @@ Divide by 20 to ask how often the bottle passed. Divide by 120 to ask how often 
     { value: 'sealed', label: 'The bottle will stay dry in a bag.', why: 'A still image cannot show whether liquid escapes during transport.' }
   ]}
   answer="visible"
-  takeaway="A passing grade tells you which conditions the judge checked."
+  takeaway="A loose cap and a tight one can look identical from above. To check the seal, measure how much water escapes."
 />
 
 ### What would prove the seal holds?
@@ -117,13 +119,19 @@ A coding agent can read a camera image and write a short program for the gripper
 
 The effect can be as simple as supplying one missing function. In a physical toy pickup test, GPT-6 Astra lifted the toy in **0 of 3 attempts** with its own code and **3 of 3** with a grasp script written by a person <Cite id="sensenova-astra-2026" />. Ask for the list of functions the model could call before crediting it with learning to grasp. [Inspect the instructions in Unitree’s skill library](/data-hardware/open-source-robotics/#which-unitree-skills-have-run-on-hardware).
 
-With the third version of e2RUA’s tools, GPT-6.1 Sol finished 15 of 100 simulated cases. The fourth added a pickup routine and visual guides. GPT-6.1 Sol finished only six cases. The agent revising the tools went back to version three and added skills and feedback about whether the gripper held anything. This version finished 19 cases. [Check the parent column in Table 5](https://arxiv.org/html/2612.10501v1#S5.T5) before crediting the pickup routine <Cite id="e2rua-2026" />.
+With the third version of e2RUA’s tools, GPT-6.1 Sol finished 15 of 100 simulated cases. The fourth added a pickup routine and visual guides. GPT-6.1 Sol finished only six cases. The agent revising the tools went back to version three and added skills and feedback about whether the gripper held anything. This version finished 19 cases. [Check which version each change built on](https://arxiv.org/html/2612.10501v1#S5.T5) before crediting the pickup routine <Cite id="e2rua-2026" />.
 
 ### Choose a skill
 
 Suppose the cap is behind the bottle. The agent can ask a trained controller to move the bottle, look again and then request a grasp. On 26 simulated EBench tasks, the original GPT-6 Astra scored 46.7% with direct control and 56.0% when it could call InternW0-Δ <Cite id="ebench-astra-2026" />.
 
 To test the value of the planner on hardware, hold the arm and objects fixed. In one ALOHA experiment the best planner and controller combination placed **12 of 15 fruits**. A simpler hierarchy placed nine. A single policy placed three <Cite id="orchestrating-policies-2026" />. The [lesson on hierarchical control](/manipulation/hierarchical/) shows how a planner can lose track of a hidden object even when the arm can lift it.
+
+### When does the robot need to ask again?
+
+AtomHarness breaks a plan into moves with a visible result, such as getting the gripper above an object. A controller executes the move. If the check fails, the robot asks a language model how to recover <Cite id="atomharness-2026" />.
+
+The paper’s sevenfold reduction in model calls compares systems using different language models. [Hold the model fixed](https://arxiv.org/html/2612.22959v1#S4.T3) and the comparison changes. On ten long LIBERO-PRO tasks with GPT-6 Astra on both sides, Harness VLA averaged **29.8 calls per attempt** and AtomHarness **9.2**. Those rows give no success rates. Fewer calls alone cannot tell you whether a physical arm would finish sooner.
 
 ### Build the controller before the next shift
 
@@ -133,7 +141,7 @@ Ask where the second test starts. One team used simulation to propose fixes for 
 
 ## Count the attempts that went wrong
 
-PyRUA-Coder 1.0 learned to write robot programs in simulation. The researchers gave two physical Franka arms a photograph of a four-block tower taken in another room. [Figure 10 shows ten consecutive trials](https://arxiv.org/html/2612.17172v1#S5.F10). Seven ended with the blocks in the right order <Cite id="pyrua-coder-2026" />.
+PyRUA-Coder 1.0 learned to write robot programs in simulation. The researchers gave two physical Franka arms a photograph of a four-block tower taken in another room. In seven of [ten consecutive trials](https://arxiv.org/html/2612.17172v1#S5.F10), the blocks ended up in the right order <Cite id="pyrua-coder-2026" />.
 
 The operator stopped trials 1 and 2 after the blocks went astray. Trial 5 lost its connection to the model server. If you want to know how often a customer got a tower, **keep all ten attempts**. If you want to debug the grasps, set the connection failure aside and report why. The paper’s 57.1% result belongs to the RoboTwin 2.0 simulator <Cite id="pyrua-coder-2026" />.
 
@@ -166,6 +174,20 @@ Sunday reported that Memo spent **99.8% of folding time without a remote operato
 Robot Daily Exam runs for ten workdays in six **simulated** workplaces. The agent can leave notes and working code for tomorrow. The authors repeated the restaurant and supermarket tests with navigation tools, clearing the workspace every night. Both GPT-6.2 Astra and DeepSeek V4.1 Flash scored higher when they could keep their files <Cite id="robot-daily-exam-2026" />. [Compare the two memory settings](https://arxiv.org/html/2612.15352v1#S6.SS1)
 
 Try a second change. Move the clean cups overnight. Does the agent check the shelf before reaching for yesterday’s location? Keeping a useful script, adapting to a changed room and improving the procedure for learning new tasks are three different claims <Cite id="embodied-self-improvement-2026" />.
+
+### Can a failed attempt teach the next one?
+
+A robot can move one block correctly and still fail the task. In [a simulated number puzzle](https://arxiv.org/html/2612.20074v1#S4.F4), Self-Shot kept useful moves from a failed attempt. The agent could see those examples when it tried again. Its model weights stayed fixed <Cite id="self-shot-2026" />.
+
+Zhao and colleagues also tried this on a physical Franka Panda arm. A person reset the scene and recorded the outcome after each attempt. The agent never saw those grades. Both versions faced the same 20 layouts per task.
+
+| Task | Finished with no examples | Finished with Self-Shot |
+| --- | --- | --- |
+| Make a two-by-two square | 6 of 20 | 9 of 20 |
+| Stack four cubes | 1 of 20 | 3 of 20 |
+| Sort cubes by instruction | 9 of 20 | 11 of 20 |
+
+[Stacking success tripled](https://arxiv.org/html/2612.20074v1#S4.T7), from 5% to 15%. That amounts to **two extra stacks**. The arm still missed 17 of 20.
 
 ## When should the agent stop?
 
