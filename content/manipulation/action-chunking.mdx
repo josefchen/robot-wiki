@@ -80,7 +80,7 @@ In their model, a policy plans a chunk by simulating its actions. The simulation
 
 With these assumptions, [Theorem 1](https://arxiv.org/html/2507.09061v5#Thmtheorem1) applies if the robot executes a sufficiently long chunk before replanning. It bounds expected trajectory error by a multiple of expected action error on expert trajectories. That multiple is independent of task length. The authors separately measured success in a [tool-hanging simulation (Figure 5)](https://arxiv.org/html/2507.09061v5#S3.F5).
 
-In the first plot (100 demonstrations), follow the solid green line labelled “Prediction horizon 16”. In the tool-hanging simulation, success rose from about 36% with one move executed to 62% with eight, then fell to 44% with all 16 <Cite id="zhang-chunking-exploration-2025" />.
+In the first plot (100 demonstrations), follow the solid green line labelled “Prediction horizon 16”. In the tool-hanging simulation, success rose from about 36% with one move executed to 62% with eight, then fell to 44% with all 16 moves <Cite id="zhang-chunking-exploration-2025" />.
 
 These are approximate readings from the graph. [Appendix E.2](https://arxiv.org/html/2507.09061v5#A5.SS2) describes three independently trained models per setting, with 50 trials each. Eight moves worked best among the lengths tested for this setup.
 
