@@ -68,19 +68,19 @@ With [action chunking](#can-chunks-limit-error), a robot policy predicts several
 
 ## Can chunks limit error?
 
-If a robot predicts 16 moves and replans after the first, its **prediction horizon** is 16 steps and its **execution horizon** is one step <Cite id="zhang-chunking-exploration-2025" />. It still calls the policy at every step. ACT can combine overlapping predictions for the same move <Cite id="act-aloha-2023" />.
+Predicting more moves alone gives no guarantee against compounding error. If a robot predicts 16 moves and replans after the first, its **prediction horizon** is 16 steps and its **execution horizon** is one step <Cite id="zhang-chunking-exploration-2025" />. It still calls the policy at every step. ACT can combine overlapping predictions for the same move <Cite id="act-aloha-2023" />.
 
 A small error can move a robot into a state its demonstrations never covered. In [behavior cloning](/manipulation/bc-foundations/), the worst-case **extra task cost** can grow quadratically with the number of steps. <Term id="dagger">DAgger</Term> asks an expert what to do in states the learner actually visits <Cite id="dagger-2011" />.
 
 Simchowitz and colleagues compared a policy’s error when it controls the robot with its error on expert demonstrations. For smooth, deterministic policies with continuous actions, this **error ratio** can grow exponentially with task length <Cite id="simchowitz-continuous-il-2025" />.
 
-Predicting more moves alone cannot rule out this kind of compounding error. Zhang and colleagues ask how much a change in the starting state or in one command can affect later states. They assume that the upper bound on this effect shrinks exponentially over time. This must hold when the robot follows fixed commands (open-loop control) and when the expert controls it <Cite id="zhang-chunking-exploration-2025" />.
+Zhang and colleagues ask how much a change in the starting state or in one command can affect later states. They assume that the upper bound on this effect shrinks exponentially over time. This must hold when the robot follows fixed commands (open-loop control) and when the expert controls it <Cite id="zhang-chunking-exploration-2025" />.
 
 In their model, a policy plans a chunk by simulating its actions. The simulation must satisfy the same stability condition. For both the expert and each planning policy, the action can change by at most a fixed multiple of the change in state.
 
 With these assumptions, [Theorem 1](https://arxiv.org/html/2507.09061v5#Thmtheorem1) applies if the robot executes a sufficiently long chunk before replanning. It bounds expected trajectory error by a multiple of expected action error on expert trajectories. That multiple is independent of task length. The authors separately measured success in a [tool-hanging simulation (Figure 5)](https://arxiv.org/html/2507.09061v5#S3.F5).
 
-Follow the green line in the panel with 100 demonstrations. The prediction horizon stays at 16 moves. In the tool-hanging simulation, success rose from about 36% with one move executed to 62% with eight, then fell to 44% with all 16 <Cite id="zhang-chunking-exploration-2025" />.
+In the first plot (100 demonstrations), follow the solid green line labelled “Prediction horizon 16”. In the tool-hanging simulation, success rose from about 36% with one move executed to 62% with eight, then fell to 44% with all 16 <Cite id="zhang-chunking-exploration-2025" />.
 
 These are approximate readings from the graph. [Appendix E.2](https://arxiv.org/html/2507.09061v5#A5.SS2) describes three independently trained models per setting, with 50 trials each. Eight moves worked best among the lengths tested for this setup.
 
