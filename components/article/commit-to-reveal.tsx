@@ -13,9 +13,8 @@ import { cx } from '@/lib/utils';
  *
  * A native radio group keeps focus on the reader's choice. Only that
  * choice's explanation is announced. Its evidence links follow in the tab order.
- * The native disclosure serves the
- * complete comparison, including the best answer and sources, even
- * before hydration or when a reader skips the question.
+ * Opening the native disclosure adds reasons beside the same radio labels.
+ * CSS keeps the two views mutually exclusive even before hydration.
  *
  * Stable data hooks are part of this component's API: data-self-check on
  * the self-check region, data-predict on the prediction-step region,
@@ -111,8 +110,7 @@ export interface CommitToRevealProps {
   /** The author's one-sentence settlement, revealed with the reasoning. */
   takeaway: ReactNode;
   /**
-   * Control over the revealed payload. SelfCheck renders its own
-   * reasoning list; a prediction step passes a figure as children and
+   * Optional material for the comparison. A prediction step passes a figure and
    * a hint naming its mounted configuration.
    */
   children?: ReactNode;
@@ -180,7 +178,22 @@ export function CommitToReveal({
         <legend id={`${uid}-prompt`} className="font-display text-[16px] font-semibold leading-snug">
           {prompt}
         </legend>
-        <div className="mt-4 flex flex-col gap-1">
+        {/* The toggle stays put when the answers expand. A reader can open
+            it before hydration, so React must leave its open state alone. */}
+        <details suppressHydrationWarning data-reveal="" className="peer mt-2">
+          <summary
+            data-brand-control-id="control:secondary-action"
+            className="min-h-11 cursor-pointer py-2 font-sans text-[15px] font-medium text-text-dim hover:text-text"
+          >
+            Compare the answers
+          </summary>
+          {!predict && revealHint ? <div data-reveal-hint="">{revealHint}</div> : null}
+          {predict ? null : children}
+          <p data-takeaway="" className="mb-3 max-w-prose text-[16px] font-medium">
+            {takeaway}
+          </p>
+        </details>
+        <div className="flex flex-col gap-1 peer-open:[&_[data-reason]]:block peer-open:[&_[data-native-choice-feedback]]:hidden">
           {options.map((option) => (
             <Fragment key={option.value}>
               <label
@@ -198,10 +211,21 @@ export function CommitToReveal({
                 />
                 <span>{option.label}</span>
               </label>
+              <div
+                data-reason={option.value}
+                data-correct={option.value === answer ? 'true' : undefined}
+                className="mb-2 ml-6 hidden max-w-prose text-[15px] leading-relaxed text-text-dim data-[correct=true]:text-text"
+              >
+                {option.value === answer ? <strong className="text-ok">Best answer. </strong> : null}
+                <span>
+                  {option.why}
+                  <ChoiceEvidence option={option} />
+                </span>
+              </div>
               {!hydrated && (
                 <p
                   data-native-choice-feedback={option.value}
-                  className="order-last mt-2 hidden max-w-prose text-[16px] leading-relaxed [label:has(input:checked)+&]:block"
+                  className="order-last mt-2 hidden max-w-prose text-[16px] leading-relaxed [label:has(input:checked)+div+&]:block"
                 >
                   <ChoiceReason option={option} answer={answer} />
                 </p>
@@ -209,72 +233,17 @@ export function CommitToReveal({
             </Fragment>
           ))}
         </div>
-      </fieldset>
-      <div role="status" aria-atomic="true" data-choice-feedback="">
-        {picked ? (
-          <div className="mt-3 max-w-prose text-[16px] leading-relaxed">
-            <ChoiceReason option={picked} answer={answer} />
+        <div className="peer-open:hidden">
+          <div role="status" aria-atomic="true" data-choice-feedback="">
+            {picked ? (
+              <div className="mt-3 max-w-prose text-[16px] leading-relaxed">
+                <ChoiceReason option={picked} answer={answer} />
+              </div>
+            ) : null}
           </div>
-        ) : null}
-      </div>
-      {picked ? <ChoiceEvidence option={picked} /> : null}
-      {/* The served disclosure opens natively before script arrives, and the
-          open attribute that leaves is the reader's state, not a server/client
-          difference: the client render never sets it, so it would be reported
-          as a hydration mismatch on every early open. */}
-      <details
-        suppressHydrationWarning
-        data-reveal=""
-        className="mt-2 text-[15px]"
-      >
-        <summary
-          data-brand-control-id="control:secondary-action"
-          // `font-sans` is explicit rather than inherited: controls are
-          // Geist wherever they mount.
-          className="min-h-11 cursor-pointer py-2 font-sans font-medium text-text-dim hover:text-text"
-        >
-          Compare the answers
-        </summary>
-        <div className="max-w-prose">
-          {predict ? null : (
-            <>
-              {revealHint ? <div data-reveal-hint="">{revealHint}</div> : null}
-              {children}
-            </>
-          )}
-          <ul className="mt-2 grid gap-2">
-            {options.map((option) => (
-              <li
-                key={option.value}
-                data-reason={option.value}
-                data-correct={option.value === answer ? 'true' : undefined}
-                data-selected={
-                  chosen === option.value ? 'true' : undefined
-                }
-                className={cx(
-                  'group/reason grid gap-0.5 text-text-dim',
-                  'data-[correct=true]:text-text',
-                )}
-              >
-                <span className="font-medium group-data-[correct=true]/reason:font-bold group-data-[correct=true]/reason:text-ok">
-                  {chosen === option.value ? (
-                    <span data-pick-marker="">Your pick. </span>
-                  ) : null}
-                  {option.value === answer ? 'Best answer. ' : ''}
-                  {option.label}
-                </span>
-                <span>
-                  {option.why}
-                  <ChoiceEvidence option={option} />
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p data-takeaway="" className="mt-4 font-medium">
-            {takeaway}
-          </p>
+          {picked ? <ChoiceEvidence option={picked} /> : null}
         </div>
-      </details>
+      </fieldset>
       {predict ? (
         <div data-predict-figure="" className="mt-4">
           {revealHint ? <div data-reveal-hint="" className="text-sm text-text-dim">{revealHint}</div> : null}
