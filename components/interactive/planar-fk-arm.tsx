@@ -174,7 +174,7 @@ export function PlanarFkArm({ className }: { className?: string }) {
       figureId="planar-fk-arm"
       className={className}
       kicker="Forward kinematics"
-      heading="Turn the shoulder and everything beyond it swings along"
+      heading="The shoulder turns the whole arm"
       controls={
         <>
           <PresetGroup label="Pose the whole arm" presets={POSES} value={pose} onChange={choosePose} testId="fk-pose" />

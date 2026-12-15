@@ -852,7 +852,7 @@ describe('reader questions in prose search', () => {
       const hits = await searchPagefind(async () => ({ results: [] }), query);
       expect(hits).toEqual([{
         url: '/classical/kinematics/', title: 'Kinematics',
-        excerpt: 'Where does the hand land when the elbow turns?',
+        excerpt: 'Where will the hand land?',
       }]);
     },
   );
@@ -949,7 +949,7 @@ describe('reader questions in prose search', () => {
       }],
     });
     expect((await searchPagefind(lookup, query))[0].excerpt)
-      .toBe('Where does the hand land when the elbow turns?');
+      .toBe('Where will the hand land?');
   });
 
   it('uses the complete heading for a matching table and excludes later sections', async () => {

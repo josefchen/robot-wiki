@@ -49,6 +49,16 @@ describe('question sources in llms-full.txt', () => {
     }
   });
 
+  it('distinguishes the calculated position from the joint limit in the two arm answers', () => {
+    const guide = full.slice(0, full.indexOf('\n## '));
+    const forward = guide.split('Sources for [How do you calculate the hand position')[1].split('Sources for [')[0];
+    const inverse = guide.split('Sources for [Can a robot reach the same cup')[1].split('[All references for this article]')[0];
+    expect(forward).toContain('1.30 units right');
+    expect(forward).toContain('Kinematics.html#Canonical-examples');
+    expect(inverse).toContain('−14.9°');
+    expect(inverse).toContain('InverseKinematics.html#2R-manipulator');
+  });
+
   it('keeps task points and binary outcomes beside their own sources in the article digest', () => {
     const facts = full.split('\n## Agentic Robotics\n')[1].split('\n## ')[0].split('\n');
     expect(facts).toContainEqual(expect.stringMatching(/AA-Robotics.*96 points out of 100.*79.*ArtificialAnlys\/status/));
