@@ -618,6 +618,16 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 
 export const DEVELOPMENTS: readonly Development[] = [
   {
+    id: 'atomharness-calls', date: '2026-12-14', area: 'models',
+    what: 'On ten simulated tasks, AtomHarness averaged 9.2 calls to GPT-6 Astra per attempt against 29.8 for Harness VLA.',
+    means: 'The model plans the task and helps after a failed move. A controller can carry out the steps in between',
+    doesNotMean: 'The two rows omit success rates. A robot can also make fewer calls by giving up early',
+    sourceUrl: 'https://arxiv.org/html/2612.22959v1#S4.T3',
+    sourceTitle: 'AtomHarness, table 3, ten long LIBERO-PRO tasks with the same model',
+    sourceType: 'primary', wording: '29.8 calls and reads 2.7M input tokens per episode',
+    reading: { href: '/frontier/agentic-robotics/#when-does-the-robot-need-to-ask-again', label: 'Compare the model calls' },
+  },
+  {
     id: 'inspatio-basket', date: '2026-12-14', area: 'models',
     what: 'An arm trained in simulation put the requested product in a real basket in 58 of 60 trials.',
     means: 'InSpatio trained the same policy on human demonstrations of the six products and counted 59 successes in 60 trials',

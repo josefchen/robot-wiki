@@ -7,6 +7,7 @@ order: 8
 status: published
 lastReviewed: "2026-12-15"
 citations:
+  - atomharness-2026
   - self-shot-2026
   - robot-harness-study-2026
   - gpt-63-astra-launch-2026
@@ -125,6 +126,12 @@ With the third version of e2RUA’s tools, GPT-6.1 Sol finished 15 of 100 simula
 Suppose the cap is behind the bottle. The agent can ask a trained controller to move the bottle, look again and then request a grasp. On 26 simulated EBench tasks, the original GPT-6 Astra scored 46.7% with direct control and 56.0% when it could call InternW0-Δ <Cite id="ebench-astra-2026" />.
 
 To test the value of the planner on hardware, hold the arm and objects fixed. In one ALOHA experiment the best planner and controller combination placed **12 of 15 fruits**. A simpler hierarchy placed nine. A single policy placed three <Cite id="orchestrating-policies-2026" />. The [lesson on hierarchical control](/manipulation/hierarchical/) shows how a planner can lose track of a hidden object even when the arm can lift it.
+
+### When does the robot need to ask again?
+
+AtomHarness breaks a plan into moves with a visible result, such as getting the gripper above an object. A controller executes the move. If the check fails, the robot asks a language model how to recover <Cite id="atomharness-2026" />.
+
+The paper’s sevenfold reduction in model calls compares systems using different language models. [Hold the model fixed](https://arxiv.org/html/2612.22959v1#S4.T3) and the comparison changes. On ten long LIBERO-PRO tasks with GPT-6 Astra on both sides, Harness VLA averaged **29.8 calls per attempt** and AtomHarness **9.2**. Those rows give no success rates. Fewer calls alone cannot tell you whether a physical arm would finish sooner.
 
 ### Build the controller before the next shift
 
