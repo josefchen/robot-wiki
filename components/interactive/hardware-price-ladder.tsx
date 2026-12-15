@@ -26,8 +26,7 @@ import {
  * HardwarePriceLadder: the prices makers and sellers list for the guide's
  * arms, humanoids and robot computers, one strip per family on a ruler that
  * steps by ten times from $100 to $100,000. Only each strip's cheapest and
- * dearest product is named beside a dot; the visible key names every dot. The
- * chart is static: no controls, no state, no motion.
+ * dearest product is named beside a dot; the adjacent table lists every price and date.
  */
 
 const WIDTH = CHART_VIEW_WIDTH;
@@ -73,18 +72,35 @@ const COMPUTERS = rowPoints('compute');
 const priceRange = (points: PricedPoint[]) =>
   `${usd(points[0].priceUsd)} to ${usd(points[points.length - 1].priceUsd)}`;
 
-const HEADING = `Listed prices: arms ${usd(ARMS[0].priceUsd)} to ${usd(ARMS[ARMS.length - 1].priceUsd)}, humanoids ${usd(HUMANOIDS[0].priceUsd)} to ${usd(HUMANOIDS[HUMANOIDS.length - 1].priceUsd)}`;
+const armRatio = Math.round(ARMS[ARMS.length - 1].priceUsd / ARMS[0].priceUsd);
+const HEADING = `The highest arm price is about ${armRatio} times the lowest`;
 const CAPTION = 'The assembled SO-101 price buys two arms. The WidowX base price buys one. Jetson module prices require orders of at least 1,000.';
 const DESCRIPTION = `Listed prices for arms range from ${priceRange(ARMS)}. Humanoid prices run from ${priceRange(HUMANOIDS)}. The Jetson modules cost ${priceRange(COMPUTERS)} each in orders of at least 1,000. Each axis interval multiplies the price by ten.`;
 
+// Keep x on the price scale. Separate neighbours vertically when their
+// circles would obscure each other, including at the two ends of a row.
+function dotOffsets(points: PricedPoint[]) {
+  const separation = 2 * MARKER_R + CHART_STROKE.structure + 1;
+  const offsets: number[] = [];
+  for (let start = 0; start < points.length;) {
+    let end = start + 1;
+    while (end < points.length && xFor(points[end].priceUsd) - xFor(points[end - 1].priceUsd) < separation) end++;
+    const centre = (start + end - 1) / 2;
+    for (let i = start; i < end; i++) offsets.push((i - centre) * separation);
+    start = end;
+  }
+  return offsets;
+}
+
 function Strip({ index, points }: { index: number; points: PricedPoint[] }) {
+  const offsets = dotOffsets(points);
   const y0 = rowTop(index);
   const stripY = y0 + STRIP_DY;
   const ends = [points[0], points[points.length - 1]];
   return (
     <g data-testid={`price-strip-${LADDER_ROWS[index].id}`} data-series={LADDER_ROWS[index].id}>
       <DirectLabel x={PLOT_LEFT} y={y0} seriesFor={LADDER_ROWS[index].id}>
-        <tspan fontWeight={600}>{LADDER_ROWS[index].label}: {usd(points[0].priceUsd)} to {usd(points[points.length - 1].priceUsd)}</tspan>
+        <tspan fontWeight={600}>{LADDER_ROWS[index].label}</tspan>
       </DirectLabel>
       <line
         x1={PLOT_LEFT}
@@ -94,7 +110,7 @@ function Strip({ index, points }: { index: number; points: PricedPoint[] }) {
         stroke={CHART_STRUCTURE.grid}
         strokeWidth={CHART_STROKE.structure}
       />
-      {points.map((p) => (
+      {points.map((p, i) => (
         <circle
           key={pointKey(p)}
           data-testid={`price-point-${pointKey(p)}`}
@@ -102,7 +118,7 @@ function Strip({ index, points }: { index: number; points: PricedPoint[] }) {
           data-chart-mark="dot"
           data-chart-role="measurement"
           cx={xFor(p.priceUsd)}
-          cy={stripY}
+          cy={stripY + offsets[i]}
           r={MARKER_R}
           fill={roleColour('measurement')}
           stroke={MOTION_STAGE.background}
@@ -114,13 +130,13 @@ function Strip({ index, points }: { index: number; points: PricedPoint[] }) {
         const x = f(xFor(p.priceUsd) + place.dx);
         return (
           <g key={pointKey(p)} data-testid={`price-label-${pointKey(p)}`}>
-            <DirectLabel x={x} y={stripY + 18} anchor={place.anchor}>
+            <DirectLabel x={x} y={stripY + 22} anchor={place.anchor}>
               {p.label}
             </DirectLabel>
             <text
               data-scene-readout=""
               x={x}
-              y={stripY + 32}
+              y={stripY + 36}
               textAnchor={place.anchor}
               fontSize={CHART_TYPE.readoutPx}
               fill={CHART_STRUCTURE.labelSecondary}
@@ -148,7 +164,7 @@ export function HardwarePriceLadder({ className }: { className?: string }) {
       stage={
         <FigureStage>
           <p className="m-0 font-sans text-sm text-text-dim">
-            Each dot is one listed price. The labels name the lowest and highest price in each row.
+            Each step to the right multiplies the price by ten. Dots stack where prices are close.
           </p>
           <PlotStage
             viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
@@ -192,27 +208,10 @@ export function HardwarePriceLadder({ className }: { className?: string }) {
               listed price, US dollars
             </text>
           </PlotStage>
-          <div className="font-sans text-sm text-text-dim" data-testid="hardware-price-dot-key">
-            {LADDER_ROWS.map((row) => (
-              <p key={row.id} className="m-0">
-                <span className="font-medium text-text">{row.label}{row.id === 'compute' ? ', per module at 1,000 units or more' : ''}, left to right: </span>
-                {rowPoints(row.id).map((point) => `${point.label} (${listedPrice(point)})`).join('; ')}.
-              </p>
-            ))}
-          </div>
-        </FigureStage>
-      }
-      caption={CAPTION}
-      method={
-        <>
-          <div>
-            Each step multiplies the price by ten. LimX announced a starting price of 158,000 yuan in July 2025.
-            Its dollar value is an approximate conversion at launch. EngineAI SE01, Fourier GR-3 and UBTECH Walker S2 have no maker price, and Figure 03, Atlas and Optimus 3 are not on open sale.
-          </div>
           <ChartDescription
             id={descriptionId}
             form="table"
-            summary="Every listed price on the ladder"
+            summary={`All ${LADDER_POINTS.length} prices and dates`}
             description={DESCRIPTION}
             rowHeader="product"
             columns={[
@@ -225,7 +224,14 @@ export function HardwarePriceLadder({ className }: { className?: string }) {
               values: [p.row === 'compute' ? 'module, 1,000-unit minimum for this price' : LADDER_ROWS.find((row) => row.id === p.row)!.label.toLowerCase(), listedPrice(p), p.priceAsOf],
             }))}
           />
-        </>
+        </FigureStage>
+      }
+      caption={CAPTION}
+      method={
+        <div>
+          LimX announced a starting price of 158,000 yuan in July 2025.
+          Its dollar value is an approximate conversion at launch. EngineAI SE01, Fourier GR-3 and UBTECH Walker S2 have no maker price, and Figure 03, Atlas and Optimus 3 are not on open sale.
+        </div>
       }
       source={
         <span data-testid="hardware-price-ladder-source">

@@ -84,5 +84,5 @@ export function rowPoints(row: LadderRow): PricedPoint[] {
 }
 
 export function usd(value: number): string {
-  return `$${value.toLocaleString('en-US')}`;
+  return `$${value.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(value) ? 0 : 2 })}`;
 }
