@@ -165,14 +165,7 @@ export function CommitToReveal({
       data-predict={predict ? '' : undefined}
       aria-labelledby={`${uid}-prompt`}
       data-brand-surface-id="surface:flat"
-      className={cx(
-        // A prediction step carries a figure, and a figure draws on the page
-        // ground, so the step paints no panel of its own.
-        predict
-          ? 'my-6'
-          : 'my-9 border-y border-border py-5 sm:py-6',
-        className,
-      )}
+      className={cx(predict ? 'my-6' : 'my-10', className)}
     >
       <fieldset ref={fieldsetRef}>
         <legend id={`${uid}-prompt`} className="font-display text-[16px] font-semibold leading-snug">
@@ -189,7 +182,7 @@ export function CommitToReveal({
           </summary>
           {!predict && revealHint ? <div data-reveal-hint="">{revealHint}</div> : null}
           {predict ? null : children}
-          <p data-takeaway="" className="mb-2 mt-2 max-w-prose text-[16px] font-medium">
+          <p data-takeaway="" className="mb-2 max-w-prose pt-2 text-[16px] font-medium">
             {takeaway}
           </p>
         </details>
