@@ -24,6 +24,10 @@ On the four prediction exercises, try the suggested change before reading the an
 
 ## Byline decisions
 
+The ROAT link follows the latest revision. [Version 1](https://arxiv.org/html/2612.00919v1) printed DengPing Fan. [Version 2](https://arxiv.org/html/2612.00919v2) prints Deng-Ping Fan. Figure 10 still reports 20 physical trials for each task and configuration.
+
+Three other differences come from the way the indexes render names. The papers print [Weijia Li](https://arxiv.org/html/2610.41354), [Mahmoud Assran](https://arxiv.org/html/2506.09985) and [Soowan Park (박수완)](https://arxiv.org/html/2511.04831). Keep those spellings.
+
 The two Cosmos records now include the contributors listed after NVIDIA on the [platform paper](https://arxiv.org/abs/2501.03575) and [interactive simulation paper](https://arxiv.org/abs/2611.06627). The abstract and Atom lists agreed in order after removing the standalone colon. When Atom drops a terminal name such as III, the check now requires a match to the complete, ordered author list on the same abstract. It leaves pinned versions alone.
 
 Keep the other differences visible for review. For example, [the Gemini Robotics author list](https://arxiv.org/html/2510.03342v3) includes Robert Baruch. [The πRL byline](https://arxiv.org/html/2510.25889v3) includes Bingwen Wei and Jiakai Zhou. The [Hanley paper's PubMed listing](https://pubmed.ncbi.nlm.nih.gov/6827763/) credits both Hanley and Lippman-Hand. Replacing those names with the shorter metadata records would drop authors.
