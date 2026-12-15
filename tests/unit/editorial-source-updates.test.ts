@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DEVELOPMENTS } from '../../data/now.ts';
 import { checkSourceUpdates, gitProjectHead, collectProjects, currentPaperStatus, parseRoboticsListing, reviewCitedRevisions, reviewDatedReadings } from '../../scripts/review-source-updates.mjs';
-import { checkGuidedTouch, checkPushTExecution } from '../../scripts/review-execution-evidence.mjs';
+import { checkBasketTrials, checkGuidedTouch, checkPushTExecution, checkSelfShot } from '../../scripts/review-execution-evidence.mjs';
 import { checkAriseEdits } from '../../scripts/review-action-evidence.mjs';
 import { checkChangedGoals, checkRetestedArrangements, checkRobotIndex, checkSixEasyTasks, checkTrackerTransfer } from '../../scripts/review-transfer-evidence.mjs';
 import { checkNestedSample, checkSpaceGraspArchive, checkWakeFields } from '../../scripts/review-dataset-evidence.mjs';
@@ -16,6 +16,37 @@ import { rankTableOverlap } from '../../scripts/review-table-overlap.mjs';
 import { readPublic, runEvidenceChecks } from '../../scripts/review-trial-counts.mjs';
 
 const id = '2611.12345';
+
+function sourceTable(id: string, protocol: string, rows: string[][]) {
+  const table = rows.map(row => '<tr>' + row.map(cell => '<td>' + cell + '</td>').join('') + '</tr>');
+  return '<section>' + protocol + '<figure id="' + id + '"><table>' + table.join('') + '</table></figure></section>';
+}
+
+it('counts cube layouts per task even when an error leaves the total unchanged', async () => {
+  const body = readFileSync('content/frontier/agentic-robotics.mdx', 'utf8');
+  const paper = () => sourceTable('S4.T7', '20 layouts per task', [
+    ['Task', 'Zero-shot', 'Self-Shot', 'Δ'],
+    ['Arrange 2 × 2', '30', '45'], ['Stack Four Cubes', '5', '15'], ['Sort Cubes by Language', '45', '55'],
+  ]);
+  expect(await checkSelfShot(body, paper)).toMatchObject({ matches: true, totals: [16, 23] });
+  const swapped = body.replace('| 9 of 20 |', '| 8 of 20 |').replace('| 3 of 20 |', '| 4 of 20 |');
+  expect((await checkSelfShot(swapped, paper)).matches).toBe(false);
+  await expect(checkSelfShot(body, () => paper().replace('20 layouts', '21 layouts'))).rejects.toThrow('whole trial');
+});
+
+it('separates familiar and held-out products when recovering counts from rounded rates', async () => {
+  const body = readFileSync('content/data-hardware/data-market.mdx', 'utf8');
+  const paper = () => sourceTable('S4.T4', 'The six-object comparison uses 60 ID trials per policy. ' +
+    'Also 40 held-out-object trials. Collection on eight RTX PRO 5000 GPUs.', [
+    ['Training data'], ['Objects', 'Source', '#Demos', 'Time', 'Cycle', 'ID', 'OOD (Env.)', 'OOD (Obj.)'],
+    ['6', 'Real (teleop.)', '180', '≈4 h', '19.5', '98.3', '95.5', '90.0'],
+    ['6', 'Sim', '1,200', '≈45 min', '12.0', '96.7', '90.9', '92.5'],
+  ]);
+  expect(await checkBasketTrials(body, paper)).toMatchObject({ matches: true, familiar: 60, novel: 40 });
+  expect((await checkBasketTrials(body.replace('37 of 40', '36 of 40'), paper)).matches).toBe(false);
+  expect((await checkBasketTrials(body.replace('8 GPUs', '1 GPU'), paper)).matches).toBe(false);
+  await expect(checkBasketTrials(body, () => paper().replace('98.3', '98.4'))).rejects.toThrow('impossible');
+});
 
 it('checks the linked CNN and transformer tables against the published Push-T lesson', async () => {
   const article = readFileSync(new URL('../../content/manipulation/diffusion-policy.mdx', import.meta.url), 'utf8');

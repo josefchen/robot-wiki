@@ -11,7 +11,7 @@ import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkArenaVotes, checkCanReplays, checkCartonArchive, checkCueBridgePairs, checkDexScale, checkGeminiTasks, checkHumanCuePairs, checkTeachingInterfaces } from './review-task-results.mjs';
 import { checkGripWorld, checkPlannerWait, checkRobotZeroSelection } from './review-world-models.mjs';
 import { checkBowlCollection, checkChangedGoals, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkMoonlakeSorts, checkRetestedArrangements, checkRobotIndex, checkSixEasyTasks, checkTactileTrials, checkTouchTwin, checkTrackerTransfer, checkWorldLabsCheckpoints } from './review-transfer-evidence.mjs';
-import { checkConsecutiveChunks, checkFastRuaRelease, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution, checkSeeingTouch, checkTianjiGrasp } from './review-execution-evidence.mjs';
+import { checkBasketTrials, checkSelfShot, checkConsecutiveChunks, checkFastRuaRelease, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution, checkSeeingTouch, checkTianjiGrasp } from './review-execution-evidence.mjs';
 import { checkBuildVideoQuote, checkClipRemoval, checkDataFarmCosts, checkEgoHomePlate, checkGelloParts, checkIndexPayout, checkKonveryCapacity, checkMarketPrices, checkPaidDelivery, checkPerceptronTimeline, checkQualifiedMinutes, checkQuoteTerms, checkReviewScores, checkScoredAttempts, checkShiftPayUnits, checkWeldingExamples } from './review-market-prices.mjs';
 import { checkAgiBotAttempts, checkArenaRecordings, checkBridgeCollection, checkBridgeStartingPositions, checkCameraFault, checkEpicNarration, checkGeneratedClipDecisions, checkHeirSessions, checkNestedSample, checkRoboMindCounts, checkRosettaPresses, checkSpaceGraspArchive, checkTriRecordingHours, checkWakeFields } from './review-dataset-evidence.mjs';
 import { checkSurgicalDecisions, checkSutureTrials } from './review-surgical-decisions.mjs';
@@ -340,6 +340,8 @@ export async function checkTrialCounts() {
     ['content/frontier/zero-shot-and-one-shot.mdx', body => checkRetestedArrangements(body, readPublic)],
     ['content/frontier/zero-shot-and-one-shot.mdx', body => checkTrackerTransfer(body, readPublic)],
     ['content/world-models/evaluation.mdx', body => checkChangedGoals(body, readPublic)],
+    ['content/frontier/agentic-robotics.mdx', body => checkSelfShot(body, readPublic)],
+    ['content/data-hardware/data-market.mdx', body => checkBasketTrials(body, readPublic)],
     ['content/frontier/agentic-robotics.mdx', body => checkSixEasyTasks(body, readPublic)],
     ['content/frontier/agentic-robotics.mdx', body => checkRobotIndex(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkWakeFields(body, readPublic)],
