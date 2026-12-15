@@ -619,7 +619,7 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 export const DEVELOPMENTS: readonly Development[] = [
   {
     id: 'atomharness-calls', date: '2026-12-14', area: 'models',
-    what: 'On ten simulated tasks, AtomHarness averaged 9.2 calls to GPT-6 Astra per attempt against 29.8 for Harness VLA.',
+    what: 'On ten simulated tasks, AtomHarness averaged 9.2 GPT-6 Astra calls per attempt versus 29.8 for Harness VLA.',
     means: 'The model plans the task and helps after a failed move. A controller can carry out the steps in between',
     doesNotMean: 'The two rows omit success rates. A robot can also make fewer calls by giving up early',
     sourceUrl: 'https://arxiv.org/html/2612.22959v1#S4.T3',
