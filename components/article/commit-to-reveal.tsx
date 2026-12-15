@@ -170,7 +170,7 @@ export function CommitToReveal({
         // ground, so the step paints no panel of its own.
         predict
           ? 'my-6'
-          : 'my-9 border border-border p-5 sm:px-6 sm:py-6',
+          : 'my-9 border-y border-border py-5 sm:py-6',
         className,
       )}
     >
@@ -189,11 +189,11 @@ export function CommitToReveal({
           </summary>
           {!predict && revealHint ? <div data-reveal-hint="">{revealHint}</div> : null}
           {predict ? null : children}
-          <p data-takeaway="" className="mb-3 max-w-prose text-[16px] font-medium">
+          <p data-takeaway="" className="mb-2 mt-2 max-w-prose text-[16px] font-medium">
             {takeaway}
           </p>
         </details>
-        <div className="flex flex-col gap-1 peer-open:[&_[data-reason]]:block peer-open:[&_[data-native-choice-feedback]]:hidden">
+        <div className="flex flex-col gap-1 peer-open:[&_[data-reason]]:block peer-open:[&_label]:font-medium peer-open:[&_[data-native-choice-feedback]]:hidden">
           {options.map((option) => (
             <Fragment key={option.value}>
               <label
@@ -214,7 +214,7 @@ export function CommitToReveal({
               <div
                 data-reason={option.value}
                 data-correct={option.value === answer ? 'true' : undefined}
-                className="mb-2 ml-6 hidden max-w-prose text-[15px] leading-relaxed text-text-dim data-[correct=true]:text-text"
+                className="mb-3 -mt-1 ml-6 hidden max-w-prose text-[15px] leading-relaxed text-text-dim data-[correct=true]:text-text"
               >
                 {option.value === answer ? <strong className="text-ok">Best answer. </strong> : null}
                 <span>

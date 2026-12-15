@@ -39,7 +39,7 @@ test('a prediction explains the focused choice before the experiment on a phone'
   await expect(feedback).toBeHidden();
   await expect(question.locator('[data-reason]:visible')).toHaveCount(3);
   await expect(question.locator('[data-correct=true]')).toContainText('Best answer. ');
-  await expect(question.getByText(/48\.8%/).filter({ visible: true })).toHaveCount(1);
+  await expect(question.locator('fieldset').getByText(/48\.8%/).filter({ visible: true })).toHaveCount(1);
   await expect(evidence).toHaveCount(1);
   await expect(choices.last()).toBeChecked();
   await choices.first().press('Space');

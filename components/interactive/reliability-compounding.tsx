@@ -119,7 +119,7 @@ type ReliabilityCompoundingProps = {
 };
 
 const HEADLINES: Record<Variant, string> = {
-  evaluation: 'At 95% per step, half of 14-step jobs fail',
+  evaluation: 'How many jobs survive every step?',
   prediction: 'At 95% per step, half of 14-step jobs fail',
   reliability: 'Get each step 95% right, and long jobs mostly fail',
   home: 'Get each step 95% right, and long jobs mostly fail',

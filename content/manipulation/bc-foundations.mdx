@@ -76,8 +76,8 @@ A gripper that misses a block sees the block beside its fingers. If every demons
   options={[
     {
       value: 'quadruples',
-      label: 'It roughly quadruples in this toy over the displayed range',
-      why: 'The recurrence gives about 370 units at 120 steps and 1505 at 240 steps: persistent drift accumulates roughly quadratically over this range.',
+      label: 'It roughly quadruples',
+      why: 'Total drift grows from about 370 units to 1,505. A slip carries forward, so the robot spends more moves off course on the longer path.',
       cite: 'dagger-2011'
     },
     {
@@ -88,12 +88,12 @@ A gripper that misses a block sees the block beside its fingers. If every demons
     {
       value: 'e-folds',
       label: 'It grows a hundredfold or more, because each error amplifies the next',
-      why: 'The recurrence does amplify errors, but its gain is small at these settings: the ratio is about four.'
+      why: 'Each move amplifies earlier errors only slightly. A hundredfold increase would take the total past 37,000 units.'
     }
   ]}
   answer="quadruples"
-  revealHint="On the twice-as-long task the total drift reads 1505 units. Press Short task (120 moves) and it falls to about a quarter."
-  takeaway="In this toy, doubling the horizon roughly quadruples summed deviation."
+  revealHint="Switch between 120 and 240 moves at 5% slip. Divide the longer task’s total drift by the shorter task’s."
+  takeaway="An early slip can add to the drift at every later step."
 >
   <CompoundingError defaultEpsilon={0.05} defaultSteps={240} className="mt-3" />
 </PredictThenReveal>

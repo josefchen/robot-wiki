@@ -64,7 +64,7 @@ An action space defines the numeric outputs from a policy as well as the control
 <Image id="action-space-study-platforms-2026" />
 
 <SelfCheck
-  prompt="A policy must move between two arms of different sizes, each with a stable controller for tool motion. Which action format shares best?"
+  prompt="A policy must move between two arms of different sizes, each with a stable controller for tool motion. Which command can both arms interpret the same way?"
   options={[
     {
       value: 'joint-position',
@@ -83,7 +83,7 @@ An action space defines the numeric outputs from a policy as well as the control
     }
   ]}
   answer="cartesian-delta"
-  takeaway="Relative tool motion shares best when each robot can execute it."
+  takeaway="Ask both grippers to move one centimetre up. The joint angles can differ even when the tips trace the same path."
 />
 
 ## The contract has four parts
