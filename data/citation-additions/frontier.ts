@@ -7,6 +7,12 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'self-shot-2026', title: 'Self-Shot In-Context Learning for Robot-Use Agents',
+    authors: ['Qihao Zhao', 'Zeyang Guan', 'Yangyu Huang', 'Yalun Dai', 'Lingao Xiao', 'Rui Gong', 'Haozhe Du', 'Xuehui Yu', 'Hao Li', 'Yunqi Cao', 'Luming Zhan', 'Ye Lu', 'Haowen Bai', 'Scarlett Li', 'Kim-Hui Yap'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.20074',
+    url: 'https://arxiv.org/abs/2612.20074v1', type: 'paper',
+  },
+  {
     id: 'sunday-memo-beta-2026', title: 'Bringing Intelligence Home',
     authors: ['Sunday Team'], year: 2026, venue: 'Sunday Robotics, December 3', accessedOn: '2026-12-12',
     url: 'https://www.sunday.ai/blog/beta', type: 'blog',

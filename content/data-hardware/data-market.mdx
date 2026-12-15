@@ -5,8 +5,9 @@ domain: data-hardware
 slug: data-market
 order: 8
 status: published
-lastReviewed: "2026-12-12"
+lastReviewed: "2026-12-15"
 citations:
+  - inspatio-r2s2r-2026
   - mecka-series-c-2026
   - rechtman-robot-corpus-2026
   - basnet-factory-access-2026
@@ -309,6 +310,28 @@ Galaxea’s chief executive estimated RMB 100 to 200 million to collect a millio
 | PyRUA-DataFarm’s three synchronized camera views | \$107 for the first generated hour of a task, \$81 per further hour on average | Authors’ calculation across five tasks <Cite id="pyrua-datafarm-2026" /> |
 
 Three views of the same simulated hour give one hour of robot motion. The first hour includes the cost of setting up the task. For the drawer the authors calculate \$79 for that hour. Folding the towel costs \$132. [Task costs, table 4](https://arxiv.org/html/2611.05320v1#S6.T4) · [Distinguish a filmed demonstration from generated views](/rl-sim2real/sim2real-transfer/#which-cereal-scoop-did-the-robot-perform)
+
+### What did 45 minutes of simulation buy?
+
+InSpatio fine-tuned two versions of the same π0.5 policy to pick one of six products and put it in a basket. One learned from a person controlling the arm. The other learned in simulation. The researchers then checked whether the requested product ended up in the real basket <Cite id="inspatio-r2s2r-2026" />.
+
+| Training data | Collection time | Successes in the familiar setup |
+| --- | --- | --- |
+| 180 human demonstrations | About 4 operator-hours | 59 of 60 |
+| 1,200 simulated demonstrations | About 45 minutes on 8 GPUs | 58 of 60 |
+
+The order reversed on [unfamiliar products](https://arxiv.org/html/2612.21930v1#S4.T4). The arm succeeded in **37 of 40** trials after simulation training and **36 of 40** after human demonstrations. A single pickup separates the two in each comparison.
+
+<SelfCheck
+  prompt="A supplier bills for all eight GPUs for the full 45 minutes. What belongs on the invoice?"
+  options={[
+    { value: 'elapsed', label: '0.75 GPU-hours', why: 'That covers one GPU for 45 minutes. Seven more ran alongside it.' },
+    { value: 'total', label: '6 GPU-hours', why: 'Each GPU ran for three quarters of an hour. Eight times three quarters gives six.', cite: 'inspatio-r2s2r-2026' },
+    { value: 'minutes', label: '360 GPU-hours', why: 'Eight times 45 gives 360 GPU-minutes. Divide by 60 to bill by the hour.' }
+  ]}
+  answer="total"
+  takeaway="To compare costs, price the GPU time and count the human hours spent building and checking the simulation."
+/>
 
 <span id="collectors-earn-a-small-fraction-of-the-price" />
 

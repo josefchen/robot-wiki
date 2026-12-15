@@ -35,7 +35,7 @@ export type {
   TrajectoryUnit,
 } from './schemas/now.ts';
 
-export const NOW_AS_OF = '2026-12-12';
+export const NOW_AS_OF = '2026-12-15';
 
 /** The first day the developments list covers. */
 export const DEVELOPMENTS_FROM = '2026-10-22';
@@ -617,6 +617,26 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 ];
 
 export const DEVELOPMENTS: readonly Development[] = [
+  {
+    id: 'inspatio-basket', date: '2026-12-14', area: 'models',
+    what: 'An arm trained in simulation put the requested product in a real basket in 58 of 60 trials.',
+    means: 'InSpatio trained the same policy on human demonstrations of the six products and counted 59 successes in 60 trials',
+    doesNotMean: 'Generating the simulated examples took 45 minutes on eight GPUs. The bill also depends on the work of building the scene',
+    sourceUrl: 'https://arxiv.org/html/2612.21930v1#S4.T4',
+    sourceTitle: 'InSpatio-R2S2R, table 4 and collection times',
+    sourceType: 'primary', wording: 'one fewer success in 60 ID trials',
+    reading: { href: '/data-hardware/data-market/#what-did-45-minutes-of-simulation-buy', label: 'Calculate the GPU time' },
+  },
+  {
+    id: 'self-shot-cubes', date: '2026-12-12', area: 'models',
+    what: 'A robot arm finished 23 of 60 cube trials with examples from its own attempts, up from 16 without them.',
+    means: 'Self-Shot can save a useful move even when the full attempt fails',
+    doesNotMean: 'Stacking success tripled, but that means three finished stacks instead of one in 20 attempts',
+    sourceUrl: 'https://arxiv.org/html/2612.20074v1#S4.T7',
+    sourceTitle: 'Self-Shot In-Context Learning for Robot-Use Agents, table 7',
+    sourceType: 'primary', wording: '16 to 23 of 60 episodes',
+    reading: { href: '/frontier/agentic-robotics/#can-a-failed-attempt-teach-the-next-one', label: 'Count the completed layouts' },
+  },
   {
     id: 'six-easy-astra', date: '2026-12-12', area: 'models',
     what: 'GPT-6.3 Astra passed two of 120 physical attempts on Six Easy Tasks, both on the bottle.',
