@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { chromium } from 'playwright';
 import { setSlider } from '../tests/e2e/slider.ts';
 import { startStaticExportServer } from '../tests/e2e/static-export-server.ts';
-import { decodeFigureImages, waitForFigureLayout, waitForFigurePaint } from './review-figure-layout.mjs';
+import { decodeFigureImages, modelStillPainted, waitForFigureLayout, waitForFigurePaint } from './review-figure-layout.mjs';
 
 const [destination, widthArg = '1280', routeFilter = '', resume] = process.argv.slice(2);
 const width = Number(widthArg);
@@ -37,13 +37,20 @@ function readStateLists(figure) {
     })),
   })));
 }
-async function capture(cdp, figure, file) {
+async function capture(cdp, figure, file, isModel) {
   const clip = await figure.evaluate(node => {
     const r = node.getBoundingClientRect();
     return { x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: r.height, scale: 1 };
   });
-  const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 78, captureBeyondViewport: true, clip });
-  writeFileSync(file, Buffer.from(data, 'base64'));
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 78, captureBeyondViewport: true, clip });
+    if (!isModel || await figure.evaluate(modelStillPainted, data)) {
+      writeFileSync(file, Buffer.from(data, 'base64'));
+      return;
+    }
+    await waitForFigurePaint(figure.page());
+  }
+  throw new Error('Blank model preview in ' + file);
 }
 async function exercise(control, figure, hasStateList) {
   const meta = await control.evaluate(node => ({
@@ -121,7 +128,9 @@ async function review(route, exportDigest) {
       await waitForFigurePaint(page);
       const row = { id, file, decodedImages, title: await textUnder(figure, '[data-figure-title]'), initial: await readFigure(figure), description: await textUnder(figure, '[data-chart-description]'), controls: [] };
       report.frames.push(row);
-      await capture(cdp, figure, join(output, file));
+      const isModel = decodedImages.some(path => path.startsWith('/models/'));
+      await capture(cdp, figure, join(output, file), isModel);
+      if (isModel) row.modelStillPainted = true;
       for (const summary of await figure.locator('summary').all()) {
         if (await summary.isVisible() && !await summary.evaluate(n => n.parentElement.open)) await summary.press('Enter');
       }
@@ -196,7 +205,8 @@ try {
     if (resume === '--resume' && existsSync(saved)) {
       const previous = JSON.parse(readFileSync(saved, 'utf8'));
       if (previous.sampledAfterPaint && previous.exportDigest === exportDigest && !previous.errors.length && previous.frames.every(f =>
-        Array.isArray(f.decodedImages) && f.stateLists && f.controls.every(c => !c.issue && (!c.disabled || c.recheckedAfterControls)) && existsSync(join(output, f.file)),
+        Array.isArray(f.decodedImages) && (!f.decodedImages.some(path => path.startsWith('/models/')) || f.modelStillPainted) &&
+        f.stateLists && f.controls.every(c => !c.issue && (!c.disabled || c.recheckedAfterControls)) && existsSync(join(output, f.file)),
       )) continue;
     }
     const result = await review(route, exportDigest);

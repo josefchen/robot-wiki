@@ -15,3 +15,7 @@ The corpus review found 63 paragraphs headed “Also” in 28 articles. Four mor
 When a reference list appears in the weekly report, read the paragraphs before and after it. Identify the decision or distinction each paper helps the reader make. Merge claims already explained nearby. The openpi checkpoint section, for example, now describes what data the weights saw and where inference runs. A report of valuation talks had interrupted those instructions.
 
 The weekly check follows the current ∇Mimic abstract. If its matched comparison changes, read the new experiment before updating either duration. The review also flags lists introduced by “Related work”, “Further reading” and similar labels for an editor to read in context.
+
+## Empty model previews
+
+One desktop capture showed the load button and caption with blank space where the G1 should appear. Chromium had already decoded the image. The capture script now checks the pixels in the upper part of each model preview, away from the controls. It waits for a new paint and retries a blank capture. A previous capture without this check needs a fresh visit when resuming the review.
