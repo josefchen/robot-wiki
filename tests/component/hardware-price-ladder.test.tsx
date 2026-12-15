@@ -121,6 +121,8 @@ describe('HardwarePriceLadder', () => {
     expect(table.querySelectorAll('tbody tr')).toHaveLength(LADDER_POINTS.length);
     expect(table).toHaveTextContent('$309.80');
     expect(table).toHaveTextContent('1,000-unit minimum');
+    expect(table.querySelectorAll('thead th')).toHaveLength(3);
+    expect(table.querySelector('tbody tr')?.lastElementChild).toHaveTextContent('15 Dec 2026');
     expect((stage.getAttribute('aria-label') ?? '').length).toBeLessThan(described?.textContent?.length ?? 0);
     const links = [...screen.getByTestId('hardware-price-ladder-source').querySelectorAll('a')].map((a) => a.getAttribute('href'));
     expect(links).toEqual(records.map((r) => r.url));

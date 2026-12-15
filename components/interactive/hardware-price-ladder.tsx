@@ -64,7 +64,7 @@ const LABEL_PLACEMENT: Record<string, { anchor: 'start' | 'middle' | 'end'; dx: 
 
 const pointKey = (p: PricedPoint) => `${p.rowId}-${p.end}`;
 const listedPrice = (point: PricedPoint) =>
-  point.rowId === 'limx-oli' ? `about ${usd(point.priceUsd)} at launch` : usd(point.priceUsd);
+  point.rowId === 'limx-oli' ? `≈${usd(point.priceUsd)}` : usd(point.priceUsd);
 
 const ARMS = rowPoints('arm');
 const HUMANOIDS = rowPoints('humanoid');
@@ -213,15 +213,14 @@ export function HardwarePriceLadder({ className }: { className?: string }) {
             form="table"
             summary={`All ${LADDER_POINTS.length} prices and dates`}
             description={DESCRIPTION}
-            rowHeader="product"
+            rowHeader="Product"
             columns={[
-              { header: 'family' },
-              { header: 'listed price (US dollars)', numeric: true },
-              { header: 'price date' },
+              { header: 'Price (USD)', numeric: true },
+              { header: 'Date' },
             ]}
             rows={LADDER_POINTS.map((p) => ({
-              label: p.label,
-              values: [p.row === 'compute' ? 'module, 1,000-unit minimum for this price' : LADDER_ROWS.find((row) => row.id === p.row)!.label.toLowerCase(), listedPrice(p), p.priceAsOf],
+              label: p.row === 'compute' ? `${p.label} (1,000-unit minimum)` : p.label,
+              values: [listedPrice(p), p.priceAsOf],
             }))}
           />
         </FigureStage>
