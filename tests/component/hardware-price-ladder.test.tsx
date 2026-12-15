@@ -25,8 +25,8 @@ describe('hardware price ladder data', () => {
       expect(point.priceUsd, point.label).toBe(point.end === 'high' ? row.priceMaxUsd : row.priceUsd);
     }
     expect(LADDER_POINTS.map((p) => [p.label, p.priceUsd])).toEqual([
-      ['SO-ARM101 Pro kit', 297.31],
       ['SO-ARM101 Pro, assembled', 299],
+      ['SO-ARM101 Pro kit', 309.80],
       ['FF Nova', 2490],
       ['Jetson Thor T4000', 2999],
       ['WidowX AI', 4545.95],
@@ -72,7 +72,7 @@ describe('HardwarePriceLadder', () => {
   it('leads with both price ranges and retains the named unpriced-product disclosures', () => {
     const { container } = renderFigure();
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Maker list prices');
-    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('Listed prices: arms $297.31 to $70,000, humanoids $2,490 to $29,900');
+    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('Listed prices: arms $299 to $70,000, humanoids $2,490 to $29,900');
     const caption = container.querySelector('[data-figure-caption]')?.textContent ?? '';
     expect(caption).toBe(
       'The assembled SO-101 price buys two arms. The WidowX base price buys one. Jetson module prices require orders of at least 1,000.',
@@ -86,7 +86,7 @@ describe('HardwarePriceLadder', () => {
     expect(screen.getByTestId('price-strip-arm').querySelectorAll('circle')).toHaveLength(rowPoints('arm').length);
     expect(screen.getByTestId('price-strip-humanoid').querySelectorAll('circle')).toHaveLength(7);
     expect(screen.getByTestId('price-strip-compute').querySelectorAll('circle')).toHaveLength(2);
-    expect(screen.getByTestId('price-label-so-arm101-pro-unassembled-low')).toHaveTextContent('SO-ARM101 Pro kit$297.31');
+    expect(screen.getByTestId('price-label-so-arm101-pro-assembled-low')).toHaveTextContent('SO-ARM101 Pro, assembled$299');
     expect(screen.getByTestId('price-label-reachy-2-low')).toHaveTextContent('Reachy 2$70,000');
     expect(screen.getByTestId('price-label-ff-nova-low')).toHaveTextContent('FF Nova$2,490');
     expect(screen.queryByTestId('price-label-unitree-r1-low')).toBeNull();

@@ -53,6 +53,7 @@ const rowTop = (index: number) => TOP + index * ROW_H;
 
 /** Where each strip's end labels sit from their dot, clear of the other end and the stage edge. */
 const LABEL_PLACEMENT: Record<string, { anchor: 'start' | 'middle' | 'end'; dx: number }> = {
+  'so-arm101-pro-assembled': { anchor: 'start', dx: -4 },
   'so-arm101-pro-unassembled': { anchor: 'start', dx: -4 },
   'reachy-2': { anchor: 'end', dx: 4 },
   'ff-nova': { anchor: 'end', dx: 4 },

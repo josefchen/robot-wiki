@@ -326,7 +326,12 @@ The order reversed on [unfamiliar products](https://arxiv.org/html/2612.21930v1#
   prompt="A supplier bills for all eight GPUs for the full 45 minutes. What belongs on the invoice?"
   options={[
     { value: 'elapsed', label: '0.75 GPU-hours', why: 'That covers one GPU for 45 minutes. Seven more ran alongside it.' },
-    { value: 'total', label: '6 GPU-hours', why: 'Each GPU ran for three quarters of an hour. Eight times three quarters gives six.', cite: 'inspatio-r2s2r-2026' },
+    {
+      value: 'total',
+      label: '6 GPU-hours',
+      why: 'Each GPU ran for three quarters of an hour. Eight times three quarters gives six.',
+      cite: 'inspatio-r2s2r-2026'
+    },
     { value: 'minutes', label: '360 GPU-hours', why: 'Eight times 45 gives 360 GPU-minutes. Divide by 60 to bill by the hour.' }
   ]}
   answer="total"

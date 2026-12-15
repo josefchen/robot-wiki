@@ -19078,7 +19078,7 @@ export const CITATIONS: Citation[] = [
     title: 'WidowX AI Robotic Arm',
     authors: ['Trossen Robotics'],
     year: 'n.d.',
-    accessedOn: '2026-12-06',
+    accessedOn: '2026-12-15',
     venue: 'Trossen Robotics product page',
     url: 'https://store.trossenrobotics.com/products/widowx-ai',
     type: 'docs',

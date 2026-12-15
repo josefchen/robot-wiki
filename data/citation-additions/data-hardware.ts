@@ -269,7 +269,7 @@ export const ADDITIONS: Citation[] = [
   },
   {
     id: 'seeed-so-arm101-bundle-2026', title: 'Seeed SO-ARM101 Pro Unassembled Bundle',
-    authors: ['Seeed Studio'], year: 'n.d.', accessedOn: '2026-12-06',
+    authors: ['Seeed Studio'], year: 'n.d.', accessedOn: '2026-12-15',
     url: 'https://www.seeedstudio.com/SO-ARM101-Pro-Unassembled-Bundle.html', type: 'docs',
   },
   {

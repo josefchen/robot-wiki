@@ -68,13 +68,14 @@ export async function checkArmOrders(body, read) {
   const offers = new Map(product.offers.offers.map(o => [o.name, o.price]));
   const china = offers.get('China Warehouse'), germany = offers.get('Germany Warehouse'), us = offers.get('United States Warehouse');
   const pair = (Math.round(leader * 100) + Math.round(follower * 100)) / 100;
-  const paragraph = body.split('\n\n').find(p => p.includes('**What comes in the box?**'))?.replaceAll('\\$', '$') ?? '';
+  const paragraph = body.split('**What comes in the box?**')[1]?.split('\n\n').slice(0, 2).join(' ').replaceAll('\\$', '$') ?? '';
   return { url, additionalSources: [kit.url, assembled.url], unit: 'USD per selected build, assembled warehouse pair and individual arm variant',
     base, leader, follower, pair, total, warehouses: Object.fromEntries(offers), matches:
       base === widow.priceUsd && [leader, follower].every(value => widow.priceNote.includes(money(value))) &&
       total === kit.priceUsd && parts.every(([, , price]) => kit.priceNote.includes(money(Number(price), 2)) || kit.priceNote.includes(money(Number(price)) + ' ')) &&
       china === germany && china === assembled.priceUsd && us === assembled.priceMaxUsd && doc.textContent.includes('includes both the leader and follower arms') &&
-      [base, leader, follower, total, china].every(value => paragraph.includes(money(value))) && paragraph.includes(money(pair, 2)) };
+      [base, leader, follower, china, us].every(value => paragraph.includes(money(value))) && paragraph.includes(money(pair, 2)) &&
+      paragraph.includes(money(total, 2)) && total > china && paragraph.includes(money(total - china, 2) + ' above') };
 }
 
 export async function checkArmParts(body, read) {
