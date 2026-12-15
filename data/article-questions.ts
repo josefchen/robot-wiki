@@ -152,6 +152,23 @@ const questions: readonly ArticleQuestion[] = [
     href: '/world-models/evaluation/#level-4-the-best-simulators-order-policies-as-real-trials-do',
   },
   {
+    label: 'How do you calculate the hand position of a two-link robot arm?',
+    href: '/classical/kinematics/#how-do-you-calculate-the-hand-position',
+    searchPhrases: [
+      'two link arm forward kinematics', 'two link robot arm forward kinematics',
+      'forward kinematics example', 'two link forward kinematics', '2 link arm forward kinematics',
+    ],
+    related: (query, hasPageMatch) => !hasPageMatch
+      && /\b(?:two|2)[ -]link (?:robot )?arm\b/.test(query)
+      && /\bjoint angles?\b/.test(query)
+      && /\b(?:hand|tip|end[ -]effector)\b/.test(query)
+      && /\b(?:where|position|coordinates)\b/.test(query)
+      && !/\b(?:inverse|ik|torque|jacobian|velocity|dynamics)\b/.test(query),
+    answerExcerpt: 'Measure the shoulder angle from the right. Add the elbow turn to get the second link’s direction. With lengths 1 and 1.30 and turns of 90° and −90°, the hand ends up 1.30 units right and 1 unit ahead of the shoulder.',
+    citations: ['hauser-planar-kinematics'],
+    source: { label: 'Two-link equation in Robotic Systems', url: 'https://motion.cs.illinois.edu/RoboticSystems/Kinematics.html#Canonical-examples' },
+  },
+  {
     label: 'Can a robot reach the same cup with its elbow up or down?',
     href: '/classical/kinematics/#inverse-kinematics-has-many-answers-or-none',
     searchPhrases: [

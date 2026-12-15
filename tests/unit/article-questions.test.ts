@@ -30,6 +30,7 @@ describe('article question directory', () => {
       expect.stringMatching(/knowledge insulation.*training steps.*clear a table/),
       expect.stringMatching(/test whether a video world model responds/),
       expect.stringMatching(/world model.*best on a real robot/),
+      expect.stringMatching(/hand position of a two-link robot arm/),
       expect.stringMatching(/same cup with its elbow up or down/),
       expect.stringMatching(/share of a robot dataset sale/),
       expect.stringMatching(/robot-use agent do/),

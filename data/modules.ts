@@ -517,7 +517,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'classical',
     'kinematics',
     'Kinematics',
-    "How joint angles place a robot's hand, and the reverse.",
+    'Where does the hand land when the elbow turns?',
   ],
   [
     'classical',

@@ -57,8 +57,9 @@ const GESTURE_GAP_MS = 600;
 const EASE_S = 0.32;
 const REACH = totalReach(LINK_LENGTHS);
 
-type PoseId = 'up' | 'out' | 'tuck';
+type PoseId = 'right-angle' | 'up' | 'out' | 'tuck';
 const POSES: readonly (Preset<PoseId> & { angles: readonly number[] })[] = [
+  { id: 'right-angle', label: 'Right angle', angles: [90, -90, 0] },
   { id: 'up', label: 'Reach up', angles: [95, -10, -5] },
   { id: 'out', label: 'Reach out', angles: [30, -20, -10] },
   { id: 'tuck', label: 'Tuck in', angles: [100, -140, -60] },
@@ -77,7 +78,8 @@ export function readoutFor(angles: readonly number[]): string {
   const { x, y } = planarForwardKinematics(LINK_LENGTHS, angles).effector;
   const across = Math.abs(x) < 0.005 ? 'level with the shoulder' : `${Math.abs(x).toFixed(2)} ${x < 0 ? 'left' : 'right'}`;
   const out = Math.abs(y) < 0.005 ? 'level' : `${Math.abs(y).toFixed(2)} ${y < 0 ? 'back' : 'out'}`;
-  return `Shoulder ${Math.round(angles[0])} degrees · hand ${across}, ${out} from the shoulder, in upper-arm lengths`;
+  const [shoulder, elbow, wrist] = angles.map(Math.round);
+  return `Shoulder ${shoulder}, elbow ${elbow}, wrist ${wrist} degrees · hand ${across}, ${out} from the shoulder, in upper-arm lengths`;
 }
 
 /** The figure's moving parts, grouped so the arm's links and pen keep their test ids. */
@@ -270,7 +272,7 @@ export function PlanarFkArm({ className }: { className?: string }) {
           </Stage>
         </AnatomyStage>
       }
-      caption="A robot works out where its hand is by adding up each joint's turn, from shoulder to fingertip."
+      caption="Add the joint turns to find the direction of each link. Then follow each link in that direction for its full length."
       method={
         <>
           <p>

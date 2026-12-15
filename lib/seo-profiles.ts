@@ -282,11 +282,11 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['classical robotics', 'robotics fundamentals for ML engineers'],
   },
   '/classical/kinematics/': {
-    title: 'Robot Kinematics: FK, IK and the Jacobian',
+    title: 'Robot Kinematics Explained With a Two-Link Arm',
     headTerm: 'robot kinematics',
     description:
-      'Forward and inverse robot kinematics for arms: transforms, DH parameters, the Jacobian, singularities and IK solvers, with a live arm.',
-    queries: ['robot kinematics', 'forward and inverse kinematics'],
+      'Try forward and inverse robot kinematics on a two-link arm. Calculate hand position from joint angles and see how the Jacobian relates speeds.',
+    queries: ['robot kinematics', 'robotic kinematics', 'forward and inverse kinematics'],
   },
   '/classical/motion-planning/': {
     title: 'Robot Motion Planning: RRT, RRT* and TrajOpt',

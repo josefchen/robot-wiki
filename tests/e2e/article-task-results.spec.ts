@@ -66,6 +66,21 @@ test('the three pick settings announce the corresponding Apollo task average', a
   await expect(figure.locator('[data-testid^="pick-bar-"]')).toHaveCount(3);
 });
 
+test('the right-angle example predicts both hand positions on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/classical/kinematics/#how-do-you-calculate-the-hand-position');
+  const arm = page.locator('[data-figure-frame="planar-fk-arm"]');
+  const rightAngle = arm.getByRole('button', { name: 'Right angle' });
+  await rightAngle.press('Enter');
+  await expect(rightAngle).toHaveAttribute('aria-pressed', 'true');
+  await expect(arm.locator('[data-readout]')).toContainText('1.30 right, 1.00 out');
+  await arm.locator('#fk-joint-1').press('Home');
+  await expect(arm.locator('[data-readout]')).toContainText('1.00 right, 1.30 back');
+  await expect(rightAngle).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByRole('link', { name: /Hauser’s derivation/ })).toHaveAttribute('href', 'https://motion.cs.illinois.edu/RoboticSystems/Kinematics.html#Canonical-examples');
+});
+
 test('joint angles reproduce both positions given beside the parameter table', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/classical/kinematics/');

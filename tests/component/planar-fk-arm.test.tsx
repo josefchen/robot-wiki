@@ -107,8 +107,8 @@ describe('arm plotting table model', () => {
   });
 
   it('reads the pose in plain words', () => {
-    expect(readoutFor([...DEFAULT_ANGLES_DEG])).toBe('Shoulder 110 degrees · hand 0.45 right, 1.89 out from the shoulder, in upper-arm lengths');
-    expect(readoutFor([150, -45, -35])).toMatch(/^Shoulder 150 degrees · hand \d\.\d\d left, \d\.\d\d out from the shoulder, in upper-arm lengths$/);
+    expect(readoutFor([...DEFAULT_ANGLES_DEG])).toBe('Shoulder 110, elbow -45, wrist -35 degrees · hand 0.45 right, 1.89 out from the shoulder, in upper-arm lengths');
+    expect(readoutFor([150, -45, -35])).toMatch(/^Shoulder 150, elbow -45, wrist -35 degrees · hand \d\.\d\d left, \d\.\d\d out from the shoulder, in upper-arm lengths$/);
     for (const angles of [[...DEFAULT_ANGLES_DEG], [0, 180, 0], [180, -90, 0]]) {
       expect(symbolHits(readoutFor(angles))).toEqual([]);
     }
@@ -247,6 +247,16 @@ describe('PlanarFkArm', () => {
     const svg = container.querySelector('svg.iso-svg')!;
     expect(svg.querySelectorAll('text, title, desc, foreignObject')).toHaveLength(0);
     expect(svg.textContent).toBe('');
+  });
+
+  it('lets a reader check the two-link example and turn only the shoulder', async () => {
+    const user = userEvent.setup();
+    render(<PlanarFkArm />);
+    await user.click(screen.getByRole('button', { name: 'Right angle' }));
+    expect([1, 2, 3].map(i => readout(`fk-theta-${i}`))).toEqual(['90°', '-90°', '0°']);
+    expect([readout('fk-ee-x'), readout('fk-ee-y')]).toEqual(['+1.30', '+1.00']);
+    fireEvent.change(screen.getByRole('slider', { name: /shoulder joint/i }), { target: { value: '0' } });
+    expect([readout('fk-ee-x'), readout('fk-ee-y')]).toEqual(['+1.00', '-1.30']);
   });
 
   it('keeps the pose before a preset faint and marks the preset chosen', async () => {
