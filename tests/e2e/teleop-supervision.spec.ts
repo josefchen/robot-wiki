@@ -80,9 +80,11 @@ for (const scripts of [true, false]) {
         await evidence.press('Enter');
         await expect(page.locator('#which-robots-got-help')).toBeInViewport();
       } else {
-        const written = question.locator('details');
-        await written.locator('summary').press('Enter');
-        await expect(written.getByText(/Both percentages include/)).toBeVisible();
+        await question.locator('[data-reveal] > summary').press('Enter');
+        const reason = question.locator('[data-reason="six"][data-correct]');
+        await expect(reason.getByText(/Both percentages include/)).toBeVisible();
+        await reason.getByRole('link', { name: 'Compare the coverage estimates' }).press('Enter');
+        await expect(page.locator('#which-robots-got-help')).toBeInViewport();
       }
     });
   });
