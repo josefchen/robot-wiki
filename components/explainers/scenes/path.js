@@ -399,7 +399,9 @@ export default {
             const k = firstHit(C, ...START, ...GRASP);
             const a = V(START), b = V(GRASP), hit = a.clone().lerp(b, k);
             straightRest.update([hit, b]); straightRest.visible = true;
-            OVER();
+            // Show both shelves before the gripper moves. The shared camera can
+            // start inside a shelf or at the scale of the previous lesson.
+            OVER(0);
             if (!(await wait(0.3, my))) return;
             setTube(straight, [a, hit]); reveal(straight, 0); straight.material.setRole('focus');
             if (!(await anim(0.9, (e) => { reveal(straight, e); gripper.position.lerpVectors(a, hit, e); }, my))) return;

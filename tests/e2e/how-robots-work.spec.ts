@@ -18,6 +18,22 @@ function collectErrors(page: Page) {
   return errors;
 }
 
+// Read the next painted view once. Retrying until a camera flight finishes
+// would miss a collision hidden off screen or a question shown too soon.
+async function expectSubjectInFrame(page: Page) {
+  const margin = await page.evaluate(async () => {
+    await new Promise(requestAnimationFrame);
+    const { subject } = (window as unknown as {
+      __explainer: { subject: { x: number; y: number; w: number; h: number } | null };
+    }).__explainer;
+    if (!subject || subject.w <= 0 || subject.h <= 0) throw new Error('Missing lesson subject');
+    const stage = document.querySelector<HTMLElement>('[data-x="stage"]')!;
+    return Math.min(subject.x, subject.y, stage.clientWidth - subject.x - subject.w,
+      stage.clientHeight - subject.y - subject.h);
+  });
+  expect(margin, 'the entire example should already be in the stage').toBeGreaterThanOrEqual(-1);
+}
+
 async function waitForScene(page: Page) {
   await page.waitForFunction(
     () => {
@@ -114,6 +130,7 @@ test.describe('how robots work', () => {
         await page.setViewportSize({ width: viewport.width, height: viewport.height });
         await page.goto(`${ROUTE}#${id}`);
         const steps = await waitForScene(page);
+        if (id === 'path') await expectSubjectInFrame(page);
         expect(steps).toBeGreaterThan(1);
         await expect(page.locator(`[data-rail-id="${id}"]`)).toHaveAttribute('data-current', '');
         await expect(page.locator('nav.rail [aria-current="location"]')).toHaveAttribute('data-rail-id', id);
@@ -146,11 +163,20 @@ test.describe('how robots work', () => {
           );
           if (await predict.isVisible()) {
             sawPredict = true;
+            if (id === 'mug') {
+              await expectSubjectInFrame(page);
+              await expect(page.locator('[data-readout]')).toHaveText(/dots.*cubes.*triangles.*soft blobs/);
+            }
             await page.screenshot({ path: testInfo.outputPath(`${id}-${viewport.name}-predict.png`) });
             await predict.locator('.opts button').first().click();
             await expect(predict.locator('.explain')).toBeVisible();
             await expect(predict.locator('.explain')).toBeFocused();
             await expect(predict.locator('.opts button').first()).toBeDisabled();
+            if (id === 'mug') {
+              const result = page.locator('[data-readout]');
+              await expect(result).toHaveText(/The outlines mark the [1-9]\d* empty cells/);
+              await expect(result).not.toContainText('Left to right');
+            }
           }
           if (i < steps - 1) {
             await next.click();
