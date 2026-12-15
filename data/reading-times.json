@@ -1,7 +1,7 @@
 {
   "manipulation/bc-foundations": {
-    "words": 1668,
-    "minutes": 8
+    "words": 1726,
+    "minutes": 9
   },
   "manipulation/action-chunking": {
     "words": 2196,
@@ -16,11 +16,11 @@
     "minutes": 9
   },
   "manipulation/pi-line": {
-    "words": 1579,
+    "words": 1656,
     "minutes": 8
   },
   "manipulation/generalist-policies": {
-    "words": 1808,
+    "words": 1860,
     "minutes": 9
   },
   "manipulation/comparison-matrix": {
@@ -28,7 +28,7 @@
     "minutes": 8
   },
   "manipulation/hierarchical": {
-    "words": 2513,
+    "words": 2550,
     "minutes": 13
   },
   "manipulation/rl-finetuning": {
@@ -36,7 +36,7 @@
     "minutes": 16
   },
   "manipulation/realtime-execution": {
-    "words": 1905,
+    "words": 1916,
     "minutes": 10
   },
   "manipulation/cross-embodiment": {
@@ -44,15 +44,15 @@
     "minutes": 8
   },
   "manipulation/knowledge-insulation": {
-    "words": 1070,
-    "minutes": 5
+    "words": 1126,
+    "minutes": 6
   },
   "manipulation/robot-learning-roadmap": {
-    "words": 868,
-    "minutes": 4
+    "words": 918,
+    "minutes": 5
   },
   "manipulation/action-spaces": {
-    "words": 1369,
+    "words": 1400,
     "minutes": 7
   },
   "manipulation/foundation-models": {
@@ -68,7 +68,7 @@
     "minutes": 5
   },
   "rl-sim2real/rl-for-robotics": {
-    "words": 1508,
+    "words": 1537,
     "minutes": 8
   },
   "rl-sim2real/why-rl-locomotion": {
@@ -76,7 +76,7 @@
     "minutes": 6
   },
   "rl-sim2real/parallel-sim-rl": {
-    "words": 1373,
+    "words": 1409,
     "minutes": 7
   },
   "rl-sim2real/sim2real-transfer": {
@@ -88,7 +88,7 @@
     "minutes": 11
   },
   "rl-sim2real/humanoid-wbc": {
-    "words": 1937,
+    "words": 2094,
     "minutes": 10
   },
   "rl-sim2real/motion-retargeting": {
@@ -100,7 +100,7 @@
     "minutes": 10
   },
   "rl-sim2real/offline-rl": {
-    "words": 1355,
+    "words": 1461,
     "minutes": 7
   },
   "rl-sim2real/testing-a-digital-twin": {
@@ -112,15 +112,15 @@
     "minutes": 10
   },
   "world-models/taxonomy": {
-    "words": 1797,
+    "words": 1815,
     "minutes": 9
   },
   "world-models/latent-dynamics": {
-    "words": 1362,
+    "words": 1402,
     "minutes": 7
   },
   "world-models/generative-video": {
-    "words": 2254,
+    "words": 2280,
     "minutes": 11
   },
   "world-models/jepa": {
@@ -168,8 +168,8 @@
     "minutes": 14
   },
   "data-hardware/robot-learning-stack": {
-    "words": 1258,
-    "minutes": 6
+    "words": 1344,
+    "minutes": 7
   },
   "data-hardware/data-market": {
     "words": 4957,
@@ -192,31 +192,31 @@
     "minutes": 6
   },
   "classical/kinematics": {
-    "words": 2100,
+    "words": 2175,
     "minutes": 11
   },
   "classical/motion-planning": {
-    "words": 1851,
-    "minutes": 9
+    "words": 2015,
+    "minutes": 10
   },
   "classical/control": {
     "words": 2019,
     "minutes": 10
   },
   "classical/state-estimation": {
-    "words": 2496,
-    "minutes": 12
+    "words": 2537,
+    "minutes": 13
   },
   "classical/grasp-planning": {
-    "words": 2121,
+    "words": 2282,
     "minutes": 11
   },
   "classical/perception": {
-    "words": 2115,
+    "words": 2183,
     "minutes": 11
   },
   "classical/scene-representation": {
-    "words": 1998,
+    "words": 2020,
     "minutes": 10
   },
   "classical/calibration": {
@@ -240,15 +240,15 @@
     "minutes": 5
   },
   "frontier/reliability-gap": {
-    "words": 1384,
+    "words": 1407,
     "minutes": 7
   },
   "frontier/dexterity": {
-    "words": 3046,
-    "minutes": 15
+    "words": 3102,
+    "minutes": 16
   },
   "frontier/generalization": {
-    "words": 1724,
+    "words": 1748,
     "minutes": 9
   },
   "frontier/competing-theses": {
@@ -256,11 +256,11 @@
     "minutes": 10
   },
   "frontier/bear-case": {
-    "words": 1368,
+    "words": 1386,
     "minutes": 7
   },
   "frontier/safety-and-assurance": {
-    "words": 2187,
+    "words": 2258,
     "minutes": 11
   },
   "frontier/zero-shot-and-one-shot": {
@@ -272,11 +272,11 @@
     "minutes": 12
   },
   "adjacent/autonomous-vehicles": {
-    "words": 2715,
+    "words": 2758,
     "minutes": 14
   },
   "adjacent/drones": {
-    "words": 2169,
+    "words": 2236,
     "minutes": 11
   },
   "adjacent/surgical": {
