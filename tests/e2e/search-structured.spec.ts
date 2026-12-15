@@ -44,6 +44,21 @@ async function waitForSettled(page: Page) {
 }
 
 test.describe('structured search on the static export', () => {
+  test('the execution horizon result links to the tool-hanging study on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${BASE}/search/?q=prediction%20horizon%20vs%20execution%20horizon`);
+    const lead = page.locator('a[data-search-result]').first();
+    await expect(lead).toHaveAttribute('href', '/manipulation/action-chunking/#can-chunks-limit-error');
+    await expect(lead).toContainText('execute just one');
+    const source = 'https://arxiv.org/html/2507.09061v5#S3.F5';
+    await expect(page.getByRole('link', { name: 'Tool-hanging results in Figure 5' })).toHaveAttribute('href', source);
+    await lead.press('Enter');
+    await expect(page.locator('#can-chunks-limit-error')).toBeInViewport();
+    const result = page.getByRole('link', { name: /tool-hanging simulation.*Figure 5/i });
+    await expect(result).toHaveAttribute('href', source);
+    await expect(result.locator('..')).toContainText('the robot executes a sufficiently long chunk before replanning');
+  });
+
   test('robot-use agents and benchmark comparisons reach different passages on a phone', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${BASE}/search/`);

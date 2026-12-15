@@ -103,7 +103,7 @@ const questions: readonly ArticleQuestion[] = [
       'prediction horizon vs execution horizon', 'action chunking execution horizon',
       'action chunking compounding error', 'action chunking and exploratory data collection yield exponential improvements in behavior cloning for continuous control',
     ],
-    answerExcerpt: 'The execution horizon counts the moves used before replanning. A robot can predict 16 and execute just one. In a tool-hanging simulation, the same 16-move predictor succeeded about 36% of the time with one move executed, 62% with eight and 44% with all 16.',
+    answerExcerpt: 'The execution horizon counts the moves used before replanning. A robot can predict 16 and execute just one. In a tool-hanging simulation with 16 moves predicted, success was about 36% with one move executed, 62% with eight and 44% with all 16.',
     citations: ['zhang-chunking-exploration-2025', 'act-aloha-2023'],
     source: { label: 'Tool-hanging results in Figure 5', url: 'https://arxiv.org/html/2507.09061v5#S3.F5' },
   },

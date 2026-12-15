@@ -86,6 +86,13 @@ describe('question sources in llms-full.txt', () => {
   });
 
   const chunking = input.articles.find((a) => a.slug === 'action-chunking')!;
+  it('pairs the execution horizon with Zhang’s tool-hanging figure rather than the ACT curve', () => {
+    const guide = full.slice(0, full.indexOf('\n## '));
+    const block = guide.split('Sources for [If a robot predicts 16 moves')[1].split('[All references for this article]')[0];
+    expect(block).toMatch(/predict 16 and execute just one.*tool-hanging simulation.*36%.*62%.*44%/);
+    expect(block).toContain('https://arxiv.org/html/2507.09061v5#S3.F5');
+    expect(block).not.toContain('pace-2026');
+  });
   const arms = input.articles.find((a) => a.slug === 'research-arms-compared')!;
 
   it('prints the current reach from the selected row next to each manufacturer source', () => {
