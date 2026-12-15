@@ -330,7 +330,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'roat-2026',
     title: 'Residual Ordered Action Tokenization',
-    authors: ['Kai Zhao', 'Zhixing Yang', 'Qihua Wu', 'Yaying Lei', 'Pudu He', 'Haoran Jiang', 'Enquan Yang', 'Wubang Yuan', 'DengPing Fan', 'Dan Zeng'],
+    authors: ['Kai Zhao', 'Zhixing Yang', 'Qihua Wu', 'Yaying Lei', 'Pudu He', 'Haoran Jiang', 'Enquan Yang', 'Wubang Yuan', 'Deng-Ping Fan', 'Dan Zeng'],
     year: 2026,
     venue: 'arXiv preprint',
     arxiv: '2612.00919',
