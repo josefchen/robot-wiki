@@ -39,6 +39,9 @@ test('changing the motion preference holds the timed track at its displayed step
   const figure = page.locator('[data-figure-frame="latent-imagination"]');
   const button = figure.getByTestId('lay-track');
   const readout = figure.locator('[data-readout]');
+  // The exported fieldset stays disabled until the animation can accept a key.
+  await expect(button).toBeEnabled();
+  await expect(button).toHaveAccessibleName('Lay the track');
   const start = new Date('2026-12-04T14:00:00Z');
   await page.clock.install({ time: start });
   await page.clock.pauseAt(new Date(start.getTime() + 1000));
