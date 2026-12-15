@@ -71,7 +71,7 @@ import {
   type AuthorDivergence,
   type CrossrefWorkRecord,
 } from '../lib/crossref-authors.ts';
-import { extractArxivId, parseArxivAtom } from '../lib/arxiv-authors.ts';
+import { abstractConfirmsByline, extractArxivId, parseArxivAtom } from '../lib/arxiv-authors.ts';
 import { lookupDoiByline, type DoiByline } from '../lib/doi-byline.ts';
 import { CROSSREF_AUTHOR_EXCEPTIONS } from '../data/crossref-author-exceptions.ts';
 
@@ -175,6 +175,25 @@ interface SweepResult {
   arxivChecked: number;
 }
 
+// Consult the same paper's abstract only for a truncated final name.
+// Never replace a versioned record with metadata from the latest paper.
+async function verifyTruncatedName(id: string, authors: readonly string[]): Promise<boolean> {
+  if (!/^\d{4}\.\d{4,5}$/.test(id)) return false;
+  const path = join(ARXIV_CACHE_DIR, id + '.html');
+  try {
+    if (cacheUsable(path)) return abstractConfirmsByline(await readFile(path, 'utf8'), id, authors);
+    await new Promise(resolve => setTimeout(resolve, BETWEEN_ARXIV_MS));
+    const response = await fetch('https://arxiv.org/abs/' + id, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+    if (!response.ok) return false;
+    const html = await response.text();
+    if (!abstractConfirmsByline(html, id, authors)) return false;
+    await writeFile(path, html);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function sweepArxiv(
   targets: { id: string; arxivId: string }[],
 ): Promise<SweepResult> {
@@ -212,6 +231,8 @@ async function sweepArxiv(
       );
       for (const d of raw) {
         if (isDocumentedDivergence(d, CROSSREF_AUTHOR_EXCEPTIONS)) continue;
+        if (d.kind === 'author-mismatch' && d.authorIndex && /\s(?:III|IV|Jr\.?|[A-Z])$/.test(citation.authors[d.authorIndex - 1]!) &&
+            await verifyTruncatedName(target.arxivId, citation.authors)) continue;
         result.divergences.push({ id: citation.id, source: `arXiv ${target.arxivId}`, kind: d.kind, problem: d.problem });
       }
     }

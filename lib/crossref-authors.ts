@@ -118,6 +118,7 @@ function nameKey(name: string): string {
     .replace(/ü/g, 'ue')
     .replace(/ß/g, 'ss')
     .replace(/[‘’]/g, "'")
+    .replace(/[“”]/g, '"')
     .replace(/[‐‑]/g, '-')
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -193,6 +194,8 @@ export function compareAuthorName(
   crossref: CrossrefAuthor,
   sourceName: string = 'Crossref',
 ): string | null {
+  // Compare the whole name before tokenising quoted nicknames into initials.
+  if (nameKey(registered) === nameKey([crossref.given, crossref.family].filter(Boolean).join(' '))) return null;
   const { given: registeredGiven, family: registeredFamily } = splitRegisteredName(
     registered,
     crossref.family,

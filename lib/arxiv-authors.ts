@@ -34,6 +34,20 @@ export function extractArxivId(url: string | undefined, includeVersion = false):
   return match ? match[1]! + (includeVersion ? match[2] ?? '' : '') : null;
 }
 
+/**
+ * Atom can drop a final initial or suffix, turning "Hal Daumé III" into
+ * "Hal Daumé". The abstract's citation_author tags retain those parts.
+ * Use that second record only if every author matches in printed order.
+ */
+export function abstractConfirmsByline(html: string, id: string, authors: readonly string[]): boolean {
+  const tags = [...html.matchAll(/<meta\s+name="citation_(arxiv_id|author)"\s+content="([^"]+)"/g)];
+  const source = tags.find(tag => tag[1] === 'arxiv_id')?.[2];
+  if (source !== id || authors.length === 0) return false;
+  const names = tags.filter(tag => tag[1] === 'author').map(tag =>
+    decodeHtmlEntities(tag[2]!).split(', ').reverse().join(' ').trim());
+  return names.length === authors.length && names.every((name, index) => name === authors[index]);
+}
+
 /** Split one Atom `<name>` into given/family at the last token. */
 function splitArxivName(name: string): { family: string; given?: string } {
   const tokens = name.trim().split(/\s+/);

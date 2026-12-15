@@ -72,6 +72,12 @@ describe('compareAuthorName', () => {
     expect(compareAuthorName('Gerd Hirzinger', { family: 'Hirzinger', given: 'G.' })).toBeNull();
   });
 
+  it('matches the same quoted nickname in both typographic styles', () => {
+    const byline = { family: 'Fan', given: 'Linxi "Jim"' };
+    expect(compareAuthorName('Linxi “Jim” Fan', byline)).toBeNull();
+    expect(compareAuthorName('Lina “Jim” Fan', byline)).not.toBeNull();
+  });
+
   it('matches multi-word family names on the last two tokens (Di Carlo)', () => {
     expect(compareAuthorName('Jared Di Carlo', { family: 'Di Carlo', given: 'Jared' })).toBeNull();
   });
