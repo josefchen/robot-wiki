@@ -129,7 +129,9 @@ Different approaches have been proposed in the literature for <Term id="point-cl
 
 A pedestrian could cross the road or wait, and the average of the two is neither. VectorNet encodes lanes and tracks as line segments and matches image-based predictors using over 70 percent fewer parameters <Cite id="vectornet-2020" />. MotionLM predicts the motions of multiple agents by encoding them as tokens, like words <Cite id="motionlm-2023" />.
 
-Also: multi-future predictors MultiPath <Cite id="multipath-2019" />, LaneGCN <Cite id="lanegcn-2020" />, Trajectron++ <Cite id="trajectron-plus-plus-2020" />, Wayformer <Cite id="wayformer-2022" />, Motion Transformer <Cite id="motion-transformer-2022" />.
+A car approaching a junction might turn or continue straight. MultiPath starts with several possible paths <Cite id="multipath-2019" />. LaneGCN uses the connections between lanes <Cite id="lanegcn-2020" />. Trajectron++ can rule out motions the vehicle cannot execute <Cite id="trajectron-plus-plus-2020" />.
+
+Wayformer uses attention to combine the scene inputs <Cite id="wayformer-2022" />. Motion Transformer first predicts possible destinations, then refines the route to each one <Cite id="motion-transformer-2022" />.
 
 ### Planning needs more than copying drivers
 

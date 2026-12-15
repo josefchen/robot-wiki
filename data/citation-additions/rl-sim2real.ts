@@ -606,9 +606,8 @@ export const ADDITIONS: Citation[] = [
     url: 'https://arxiv.org/abs/2610.24241',
     type: 'paper',
   },
-  // humanoid-wbc, 2026-11-12. arXiv Atom API read 2026-11-12 (v1 30 Oct 2026): exact simulator gradients with
-  // per-sample clipping; on "all 40 LAFAN1 clips with one policy on one GPU", reaches "the score reported by the
-  // state-of-the-art world-model method, 0.82, in 20 minutes instead of 1.2 h". Simulation results.
+  // The November 27 revision compares two simulated runs at 0.890 with
+  // matching physics and GPU. The 0.866 target uses another baseline.
   {
     id: 'nabla-mimic-2026',
     title: '∇Mimic: Ultra-Efficient Humanoid Control with Differentiable Simulation',

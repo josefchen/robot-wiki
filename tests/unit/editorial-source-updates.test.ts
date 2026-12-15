@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DEVELOPMENTS } from '../../data/now.ts';
 import { checkSourceUpdates, gitProjectHead, collectProjects, currentPaperStatus, parseRoboticsListing, reviewCitedRevisions, reviewDatedReadings } from '../../scripts/review-source-updates.mjs';
-import { checkBasketTrials, checkGuidedTouch, checkPushTExecution, checkSelfShot } from '../../scripts/review-execution-evidence.mjs';
+import { checkBasketTrials, checkNablaTracking, checkGuidedTouch, checkPushTExecution, checkSelfShot } from '../../scripts/review-execution-evidence.mjs';
 import { checkAriseEdits } from '../../scripts/review-action-evidence.mjs';
 import { checkChangedGoals, checkRetestedArrangements, checkRobotIndex, checkSixEasyTasks, checkTrackerTransfer } from '../../scripts/review-transfer-evidence.mjs';
 import { checkNestedSample, checkSpaceGraspArchive, checkWakeFields } from '../../scripts/review-dataset-evidence.mjs';
@@ -21,6 +21,17 @@ function sourceTable(id: string, protocol: string, rows: string[][]) {
   const table = rows.map(row => '<tr>' + row.map(cell => '<td>' + cell + '</td>').join('') + '</tr>');
   return '<section>' + protocol + '<figure id="' + id + '"><table>' + table.join('') + '</table></figure></section>';
 }
+
+it('keeps both training times tied to the matched GPU and score', async () => {
+  const body = readFileSync('content/rl-sim2real/humanoid-wbc.mdx', 'utf8');
+  const abstract = '<blockquote class="abstract">40 LAFAN1 clips with one policy on one GPU. It reaches 0.866 in 5.3 minutes. It reaches 0.890, the plateau of an open-source world-model tracker trained in the same physics on the same GPU, in 17 minutes instead of 2.6 h.</blockquote>';
+  const read = () => abstract;
+  expect(await checkNablaTracking(body, read)).toMatchObject({ matches: true, score: '0.890', factor: 9 });
+  for (const wrong of ['0.866 in 17 minutes', '0.890 in 5.3 minutes']) {
+    expect((await checkNablaTracking(body.replace('0.890 in 17 minutes', wrong), read)).matches).toBe(false);
+  }
+  await expect(checkNablaTracking(body, () => abstract.replace('same GPU', 'other GPU'))).rejects.toThrow('matched GPU');
+});
 
 it('counts cube layouts per task even when an error leaves the total unchanged', async () => {
   const body = readFileSync('content/frontier/agentic-robotics.mdx', 'utf8');

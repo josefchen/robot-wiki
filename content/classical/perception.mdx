@@ -167,7 +167,9 @@ The new policy put a lemon in a white bowl in **6 of 10** physical attempts. Its
 
 Classical detectors box a class list fixed at training; Mask R-CNN adds a mask to each box <Cite id="mask-rcnn-2017" />. Grounding DINO accepts any phrase, such as "the red mug on the left"; its largest model scores 52.5 AP on COCO without COCO training images <Cite id="grounding-dino-2024" />.
 
-Also: OWLv2's self-labeled web training <Cite id="owlv2-2023" />, Grounding DINO 1.5 Pro and Edge <Cite id="grounding-dino-1-5-2024" />, DINOv2's frozen features that transfer with simple heads <Cite id="dinov2-2023" />, DINOv3's sharper dense features <Cite id="dinov3-2025" />.
+For a detector that takes text, OWLv2 learned from automatically labelled web images <Cite id="owlv2-2023" />. Grounding DINO 1.5 offers Pro and Edge versions for different compute budgets <Cite id="grounding-dino-1-5-2024" />.
+
+DINOv2 and DINOv3 have similar names but a different job. They supply visual features. You can train a small prediction head on frozen DINOv2 features <Cite id="dinov2-2023" />. DINOv3 aims to preserve fine spatial detail for tasks such as segmentation <Cite id="dinov3-2025" />.
 
 <span id="segmentation-gives-the-grasp-planner-exact-pixels" />
 
@@ -225,7 +227,7 @@ The BOP benchmark scores pose methods on seven core datasets from 0 to 100 <Cite
 | Time per image, best unseen method against GPose2023 | 24.9 s against 2.7 s; 2D detection is the bottleneck <Cite id="bop-2024" /> |
 | Metallic, symmetric, shiny bin-picking parts (XYZ-IBD, a 2025 industrial track) | Marked drop from household objects <Cite id="xyz-ibd-2025" /> |
 
-Also: BOP 2020's physically based synthetic training images <Cite id="bop-2020" />.
+Training photos can come from a renderer. The BOP 2020 challenge tested pose estimation with synthetic images that modelled how light interacts with objects <Cite id="bop-2020" />.
 
 ## Visual servoing steers by the image
 
@@ -243,4 +245,4 @@ When the robot misses the mug, the detector may be fine and the camera mount may
 
 Vision-language-action (VLA) policies fold the pipeline into their weights: Gemini Robotics runs on a reasoning model that detects, points and predicts grasps and 3D boxes <Cite id="gemini-robotics-2025" />. Such a policy needs no CAD model for a new object, but when it misses a grasp by 8 mm there is no hand-eye estimate to re-solve. MolmoAct keeps geometry visible, drawing editable trajectory traces before it acts <Cite id="molmoact-2025" />.
 
-Also: Gemini Robotics-ER 1.6, a planner that calls VLAs as tools <Cite id="gemini-robotics-er-1-6-2026" />.
+A planner can keep the arm controller separate. Gemini Robotics-ER 1.6 can call a vision-language-action model to carry out a step in its plan <Cite id="gemini-robotics-er-1-6-2026" />.

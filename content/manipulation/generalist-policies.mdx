@@ -104,7 +104,7 @@ For DeepMind, while the use of continuous actions is made clear, there is no men
 
 For Gemini Robotics 2 on Apollo, the success rate was 76.3% when picking from a shelf and 45.7% when picking from the floor (number of trials not specified) <Cite id="gemini-robotics-2-2026" />.
 
-Also: Gemini 4 Argon, 87% on ERQA <Cite id="gemini-4-argon-robotics-2026" />; a Veo-based [world-model](/world-models/) simulator checked against 1,600 real trials <Cite id="veo-world-simulator-2025" />.
+On ERQA, Gemini 4 Argon answered 87% of embodied reasoning questions correctly <Cite id="gemini-4-argon-robotics-2026" />. The Veo [world simulator](/world-models/) study tested a different prediction. Would policies that ranked well in simulation also rank well on hardware? The team ran over 1,600 physical evaluations across eight checkpoints and five tasks <Cite id="veo-world-simulator-2025" />.
 
 <span id="gr00t-is-the-open-humanoid-line" />
 
@@ -128,7 +128,7 @@ In Helix (February 2025), S2 is a VLM pretrained on internet data that outputs a
 
 At its August launch, Figure reported over 16 million uploads to Index and committed over \$1 billion to data and compute together for the following 12 months <Cite id="figure-index-2026" />. In Figure’s test across 30 unseen homes, the policy pretrained on Index succeeded on 56% of tasks. With the same task-specific training and no Index pretraining, it succeeded on 9% <Cite id="helix-2-5-2026" />. [What Figure has paid contributors](/data-hardware/data-market/#who-paid-for-the-recordings)
 
-Also: navigation learned from human video alone <Cite id="figure-go-big-2025" />.
+In an earlier navigation study, Figure trained Helix to follow routes using human video without robot demonstrations of those routes <Cite id="figure-go-big-2025" />. The home manipulation result above includes task-specific robot practice.
 
 ## AgiBot reports high scores without trial counts
 

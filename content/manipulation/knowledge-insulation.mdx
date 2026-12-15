@@ -72,7 +72,7 @@ PaliGemma has about 3 billion parameters across vision and language. Its languag
 
 Gradients from a fresh action expert are detrimental to the pretrained backbone, resulting in slower convergence and worse language following: π0 picks up trash when asked to place a spoon in the trash bin <Cite id="knowledge-insulation-paper-2025" />. More broadly, fine-tuning with a new randomly initialized output head distorts pretrained features <Cite id="kumar-finetuning-distorts-2022" />; in the context of VLAs, ChatVLA has referred to this effect as spurious forgetting <Cite id="chatvla-2025" />.
 
-Also: pretrained VLAs resist forgetting between robot tasks <Cite id="vla-continual-forgetting-2026" />.
+What happens to an earlier robot skill when a policy learns a new one? In a continual learning study, pretrained VLAs retained old skills better than smaller policies trained from scratch <Cite id="vla-continual-forgetting-2026" />.
 
 ## The recipe: two outputs and a stop-gradient
 
@@ -121,7 +121,9 @@ Hancock et al. at NVIDIA argue insulation should not be a default. Trained joint
 
 The openpi release includes a π0.5 checkpoint trained with knowledge insulation and code for its flow-matching policy <Cite id="openpi-repo-2024" />. [See which training components a later team rebuilt](/manipulation/pi-line/#what-the-openpi-release-contains). LAP-3B also blocks expert gradients and runs at 25 Hz on a gaming GPU <Cite id="lap-2026" />.
 
-Also: LabVLA <Cite id="labvla-2026" />, Hugging Face's FineART-VLA <Cite id="fineart-2026" />, DM0's hybrid <Cite id="dm0-2026" />, a 2026 review of implementations <Cite id="stulp-full-stack-transfer-2026" />.
+LabVLA adds an action expert after training on action tokens <Cite id="labvla-2026" />. DM0 decides which gradients to block according to the training data <Cite id="dm0-2026" />.
+
+FineART-VLA pairs actions with detailed annotations of two-handed tasks <Cite id="fineart-2026" />. When comparing implementations, check how the team trained each component and which parts it reused <Cite id="stulp-full-stack-transfer-2026" />.
 
 <Image id="pi06-box-building-2025" />
 

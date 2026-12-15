@@ -86,7 +86,7 @@ Computing an exact representation of that space is intractable: deciding whether
 
 Constraints make sampling harder. For a robot holding a tray level, the configurations at which the tray is level form a very small subset of its space and are unlikely to be found by random sampling <Cite id="kingston-constraints-2018" />. MCVAMP uses vector instructions on CPUs to project many sampled configurations onto that subset at once <Cite id="mcvamp-2026" />, and ReVAMP performs inverse kinematics analytically to sample directly from it <Cite id="revamp-2026" />.
 
-Also: Canny's roadmap <Cite id="solovey-complexity-2020" />.
+Canny’s roadmap reduces the search to a network of curves through free space. Its construction preserves the connections between regions that a planner needs to find a path <Cite id="solovey-complexity-2020" />.
 
 ## Sampling planners grow graphs through free space
 
@@ -96,7 +96,7 @@ The probabilistic roadmap (PRM) builds a graph of sampled collision-free posture
 
 RRT-Connect grows trees from both the start and goal configurations, stopping when the trees connect <Cite id="rrt-connect-2000" />. RRT-Connect led a 2023 comparison on six manipulation problems <Cite id="orthey-review-2023" />. These planners are probabilistically complete, meaning that if a solution exists, the probability of finding a solution approaches one as sampling continues <Cite id="lavalle-2006" />. Karaman and Frazzoli proved this for RRT and a simplified version of PRM <Cite id="karaman-frazzoli-2011" />.
 
-Also: kinodynamic RRT <Cite id="lavalle-kuffner-2001" />, FLASK <Cite id="flask-2026" />, OMPL <Cite id="ompl-2012" />, OMPL 2.0 <Cite id="ompl-2-2026" />.
+A car can pass through two nearby positions yet be going too fast to make the turn between them. A kinodynamic RRT grows its tree using controls and the vehicle dynamics <Cite id="lavalle-kuffner-2001" />. FLASK uses a property called differential flatness to construct feasible motions for systems that have it <Cite id="flask-2026" />. OMPL provides implementations of sampling planners <Cite id="ompl-2012" />. Record the library version when comparing runs <Cite id="ompl-2-2026" />.
 
 ## Parallel hardware keeps sampling ahead
 
@@ -153,7 +153,9 @@ Given only one initial guess, TrajOpt solved fewer arm problems than either OMPL
 
 Deployments use a two-stage approach: a feasible path is first found using a sampling-based planner and then improved using shortcutting, the process of connecting path points with shorter collision-free segments, which is the cheapest way of improving a path <Cite id="ratliff-2009" /> <Cite id="hauser-shortcut-2010" />.
 
-Also: Hamiltonian Monte Carlo CHOMP <Cite id="chomp-ijrr-2013" />, gradient-free STOMP <Cite id="stomp-2011" />, TrajOpt on Atlas <Cite id="trajopt-ijrr-2014" />, cuRobo on a gantry <Cite id="industrial-curobo-2025" />, MR-POP <Cite id="mr-pop-2026" />.
+If the planner can evaluate a path but has no gradient, STOMP can try noisy variations and use their costs to update it <Cite id="stomp-2011" />. CHOMP can use Hamiltonian Monte Carlo to explore alternatives <Cite id="chomp-ijrr-2013" />.
+
+The robot also changes the problem. TrajOpt planned motions for Atlas <Cite id="trajopt-ijrr-2014" />. A cuRobo study added a seventh axis by mounting the arm on a gantry <Cite id="industrial-curobo-2025" />. MR. POP plans for multiple robots that must avoid one another <Cite id="mr-pop-2026" />.
 
 ## Learned planners trade guarantees for speed
 
@@ -161,7 +163,7 @@ Motion Policy Networks were trained on more than 3 million planning problems in 
 
 Ariadne learns from valid postures alone. Trained as one planner per scene, it averaged a 53.3% success rate against 44.7% for RRT on planning tasks for two seven-joint arms <Cite id="ariadne-2026" />.
 
-Also: Neural Motion Planning <Cite id="neural-mp-2024" />, receding-horizon MPC <Cite id="mayne-2000" />, Diffusion Policy <Cite id="diffusion-policy-2023" />, [MPC against learned policies](/rl-sim2real/reward-design-mpc).
+How far does a robot get before it looks again? Neural MP predicts robot motion from the scene <Cite id="neural-mp-2024" />. A model predictive controller replans from the latest state <Cite id="mayne-2000" />. Diffusion Policy can also execute just the start of a predicted sequence <Cite id="diffusion-policy-2023" />. [Compare what the two controllers recompute](/rl-sim2real/reward-design-mpc/).
 
 ## A plan is only as safe as its execution
 

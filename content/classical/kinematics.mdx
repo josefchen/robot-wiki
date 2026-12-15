@@ -119,7 +119,7 @@ Unfortunately these parameters do not vary smoothly when neighboring joint axes 
 
 A URDF description defines the axis and origin of each joint. Most robots come with a URDF definition <Cite id="urdf-dataset-2023" />, like the SO-101 robot arm used in the [3D playground](/playground) <Cite id="so-arm100-repo-2026" />.
 
-Also: modified DH <Cite id="corke-dh-2007" />, URDF 1.2 <Cite id="urdfdom-versions-2026" />, Pinocchio 4.1 <Cite id="pinocchio-4-1-2026" />.
+If two programs disagree about the hand position, check where each one placed the joint frames. Standard and modified DH use different conventions <Cite id="corke-dh-2007" />. For a URDF model, record both the file format version <Cite id="urdfdom-versions-2026" /> and the library version, such as Pinocchio 4.1 <Cite id="pinocchio-4-1-2026" />.
 
 ## The Jacobian maps joint speed to hand speed
 
@@ -133,11 +133,11 @@ The transpose of the Jacobian relates hand force $F$ to joint torques, $\tau = J
 
 ## At a singularity the arm loses a direction
 
-When an arm is fully stretched out, it cannot move its hand farther out, and nearby joint speeds blow up. Mathematically, this situation corresponds to the Jacobian losing rank and is referred to as a singularity <Cite id="modern-robotics-2017" />.
+A fully extended arm cannot reach any farther. Just before full extension, keeping a constant outward hand speed would require rapidly increasing joint speeds. Mathematically, this situation corresponds to the Jacobian losing rank and is referred to as a singularity <Cite id="modern-robotics-2017" />.
 
 In a seven-joint arm, the extra degrees of freedom can be used for other purposes such as staying away from joint limits using the pseudoinverse $J^{+}$ <Cite id="modern-robotics-2017" />. However, the pseudoinverse becomes ill-conditioned near singularities <Cite id="buss-ik-survey-2009" />. Using the damped least squares method instead results in only small movements of the joints at the cost of a slight error in hand position <Cite id="wampler-1986" />.
 
-Also: manipulability <Cite id="yoshikawa-1985" />, task priority <Cite id="siciliano-slotine-1991" />, singularity-robust inverses <Cite id="nakamura-hanafusa-1986" />.
+A manipulability measure summarizes how freely the hand can move <Cite id="yoshikawa-1985" />. Near full extension, a controller can give reaching priority over a secondary goal such as keeping the elbow low <Cite id="siciliano-slotine-1991" />. With a singularity-robust inverse, watch which direction of hand motion the controller sacrifices first <Cite id="nakamura-hanafusa-1986" />.
 
 ## Inverse kinematics has many answers, or none
 

@@ -97,13 +97,13 @@ An action space defines the numeric outputs from a policy as well as the control
 
 A label alone does not fix it. In Open X-Embodiment, the same seven action values could correspond to absolute positions, relative positions, or velocities <Cite id="open-x-embodiment-2023" />. Just changing the scale of the action space (joint positions) changes median task success by 0.645 to 1.000 across three Factory assembly tasks <Cite id="factory-2022" /> <Cite id="same-label-interface-2026" />.
 
-Also: DROID's recorded action spaces <Cite id="droid-2024" />, robosuite <Cite id="robosuite-2020" />.
+Before replaying a DROID episode <Cite id="droid-2024" /> in robosuite <Cite id="robosuite-2020" />, compare the recorded action with the controller input. A joint position and a change in joint position can have exactly the same array shape.
 
 ## Joint actions are simple but tied to one robot
 
-Joint actions tell each of the robot's motors where to go. The same angle at the shoulder joint would result in different positions for different robot arms. ACT predicts sequences ("chunks") of absolute joint position and gripper actions for bimanual manipulation with two ViperX arms <Cite id="act-aloha-2023" />. In RL-based locomotion, specifying actions as joint angles (with local feedback) instead of raw torques improved sample efficiency and locomotion ability <Cite id="peng-action-space-2016" />.
+ACT predicts a sequence of joint positions and gripper commands for two ViperX arms <Cite id="act-aloha-2023" />. In RL-based locomotion, specifying actions as joint angles (with local feedback) instead of raw torques improved sample efficiency and locomotion ability <Cite id="peng-action-space-2016" />.
 
-Also: [joint-to-tool kinematics](/classical/kinematics/) <Cite id="modern-robotics-2017" />.
+Hold two arms straight out from the same base. Give one a forearm 10 cm longer than the other. The joint angles match, yet the tools end up 10 cm apart. [Forward kinematics](/classical/kinematics/#how-do-you-calculate-the-hand-position) gives the tool position for any bend <Cite id="modern-robotics-2017" />.
 
 ## Tool motion can be shared across arms
 

@@ -109,6 +109,30 @@ export async function checkFastRuaRelease(body, read) {
       body.includes('median response time under half that of 27B-SFT') && body.includes('RoboLab simulator') };
 }
 
+// The abstract compares multiple target scores. Keep only the comparison
+// where both trackers use the same physics and GPU.
+export async function checkNablaTracking(body, read) {
+  const url = 'https://arxiv.org/abs/2610.41654';
+  const dom = new JSDOM(await read(url));
+  try {
+    const abstract = dom.window.document.querySelector('blockquote.abstract')?.textContent.replace(/\s+/g, ' ');
+    const clips = abstract?.match(/(\d+) LAFAN1 clips with one policy on one GPU/);
+    const comparison = abstract?.match(/reaches (0\.\d+), the plateau of an open-source world-model tracker trained in the same physics on the same GPU, in ([\d.]+) minutes instead of ([\d.]+) h\b/);
+    if (!clips || !comparison) throw new Error('Check the matched GPU comparison in the current ∇Mimic abstract');
+    const [, score, minutes, hours] = comparison;
+    const [result] = articleCells(body, '∇Mimic (2026), through the simulator');
+    const factor = Math.round(60 * Number(hours) / Number(minutes));
+    return { url, unit: 'time to reach the same tracking score on one GPU', score, minutes, hours, factor,
+      matches: Boolean(result?.includes(clips[1] + ' LAFAN1 clips') &&
+        result.includes('reached ' + score + ' in ' + minutes + ' minutes') &&
+        result.includes(hours + ' hours with the same physics and GPU') &&
+        body.includes('convert ' + hours + ' hours to ' + (60 * Number(hours)) + ' minutes') &&
+        body.includes('about ' + factor + ' times as long')) };
+  } finally {
+    dom.window.close();
+  }
+}
+
 export async function checkSelfShot(body, read) {
   const url = 'https://arxiv.org/html/2612.20074v1#S4.T7';
   const { rows, denominator } = await trialTable(url, read, /(\d+) layouts per task/);

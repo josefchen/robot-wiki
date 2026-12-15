@@ -160,7 +160,7 @@ RoboPoint trains a VLM to predict such points, outperforming GPT-4o: 46.77% agai
 
 In HAMSTER, a VLM predicts a coarse 2D path for the gripper, improving performance by 20 points on average compared to OpenVLA across seven kinds of generalization <Cite id="hamster-2025" />.
 
-Also: Gemini Robotics-ER's points and grasps <Cite id="gemini-robotics-2025" />, RT-Trajectory's motion sketches <Cite id="rt-trajectory-2023" />, RoboBrain 2.5's 3D keypoints <Cite id="robobrain-25-2026" />.
+What should the planner send to the arm? Gemini Robotics-ER can indicate a point or a grasp <Cite id="gemini-robotics-2025" />. RT-Trajectory draws the path to follow <Cite id="rt-trajectory-2023" />. RoboBrain 2.5 can specify keypoints in three dimensions <Cite id="robobrain-25-2026" />.
 
 ## A VLA can reason before it acts
 
@@ -168,7 +168,7 @@ ECoT trains a <Term id="vision-language-action-model">VLA</Term> to first predic
 
 CoT-VLA uses an imagined future image as an visual goal and outperforms the strongest previously proposed VLA by 17% on physical robot tasks <Cite id="cot-vla-2025" />. MolmoAct predicts an editable trajectory trace before acting, reaching an 86.6% success rate on LIBERO <Cite id="molmoact-2025" />. A 2026 study from Toyota Research Institute finds that in its simulation environment, conditioning actions on chain-of-thought style intermediate reasoning does not improve performance <Cite id="lbm-cotraining-2026" />.
 
-Also: RT-H's language motions <Cite id="rt-h-2024" />, ACoT-VLA's reference trajectories <Cite id="acot-vla-2026" />.
+RT-H breaks an instruction into short motions expressed in words <Cite id="rt-h-2024" />. ACoT-VLA supplies a reference trajectory <Cite id="acot-vla-2026" />. Only the trajectory specifies the shape of the intended path directly.
 
 ## Two speeds in one system
 
