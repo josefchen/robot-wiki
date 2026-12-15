@@ -122,7 +122,7 @@ Fix success, failure, reset and timeout before the main run, and report trial co
 
 Test success under controlled changes: LIBERO-Plus perturbs LIBERO <Cite id="libero-2023" /> tasks in seven ways, such as viewpoint and lighting <Cite id="libero-plus-2025" />.
 
-Also: SIMPLER's sim-to-real correlation <Cite id="simpler-2024" />; RoboArena's double-blind rankings <Cite id="roboarena-2025" />.
+SIMPLER asks whether simulated scores track real robot performance <Cite id="simpler-2024" />. RoboArena compares policies on physical robots in double-blind trials <Cite id="roboarena-2025" />. Use the first to screen candidates and the second to check their order on hardware.
 
 ## Stage 7: RL needs rewards and resets
 
@@ -132,7 +132,7 @@ Domain randomization varies the simulation until reality looks like one more var
 
 Online RL needs safe exploration, automatic resets and cheap evaluation, which SERL bundles <Cite id="serl-2024" />. Without them, use <Term id="imitation-learning">imitation learning</Term> or offline RL on logged data <Cite id="offline-rl-tutorial-2020" />. With them, real-arm [RL fine-tuning](/manipulation/rl-finetuning/) hit 100% on precise tasks in 1 to 2.5 hours <Cite id="hil-serl-2024" />.
 
-Also: SimpleVLA-RL, 48.9% to 96.9% on LIBERO from one demonstration per task <Cite id="simplevla-rl-2025" />.
+One demonstration per task can be the starting budget. With that much supervised training, OpenVLA-OFT averaged 48.9% across four LIBERO suites. After further practice with SimpleVLA-RL it averaged 96.9% <Cite id="simplevla-rl-2025" />. The extra attempts took place in simulation.
 
 ## The sequence: data, harness, baseline, then scale
 

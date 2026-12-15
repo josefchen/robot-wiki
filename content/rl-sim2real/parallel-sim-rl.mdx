@@ -81,7 +81,7 @@ Isaac Gym (2021) reported 2 to 3 orders of magnitude speedup compared to simulat
 
 <RobotsPerGpu className="my-6" />
 
-Also: the `legged_gym` environment <span className="max-sm:[&_[role=tooltip]]:-left-32"><Cite id="legged-gym-repo-2021" /></span>.
+To reproduce the walking experiment, check the terrain and rewards in `legged_gym` <span className="max-sm:[&_[role=tooltip]]:-left-32"><Cite id="legged-gym-repo-2021" /></span> before comparing training times.
 
 ## More environments help until something else bottlenecks
 
@@ -125,7 +125,7 @@ Throughput is the selling point, and most performance numbers are self-reported 
 
 Contact models are improving too. Newton handles detailed CAD meshes and hydroelastic contact, a contact model that results in forces being distributed over a patch instead of at a single point <Cite id="newton-manipulation-blog-2026" /> <Cite id="elandt-2019" />. Isaac Sim 6.1 <Cite id="isaac-sim-v6-1-0-2026" /> added hydroelastic contact to its experimental Newton integration <Cite id="isaac-sim-6-1-release-notes-2026" /> the same day as Newton 1.6.0 <Cite id="newton-v1-6-0-2026" />.
 
-Also: Newton grew from Warp's deprecated simulation module <Cite id="nvidia-warp-repo-2026" />.
+Older examples may import `warp.sim`. NVIDIA retired that module as it moved simulation development to Newton <Cite id="nvidia-warp-repo-2026" />.
 
 ## Does a policy trained in one simulator work in another?
 
@@ -145,4 +145,4 @@ Batched execution in Isaac Lab and Genesis adds significant variability between 
 
 SHAC differentiates through the simulator and was able to train more than 17 times faster than the best established RL on muscle-driven locomotion <Cite id="shac-2022" />. Schwarke and colleagues report the first sim-to-real transfer for legged locomotion using a policy trained exclusively in a differentiable simulator <Cite id="schwarke-2024" />. For Newton, the main backend states "Differentiability via Warp is not yet available" <Cite id="mujoco-warp-repo-2026" />.
 
-Also: per-solver gradients in Newton <Cite id="newton-repo-2026" /> <Cite id="state-of-simulation-2026" />, beta <Term id="system-identification">system identification</Term> in Isaac Sim 6.1 <Cite id="isaac-sim-6-1-release-notes-2026" />, Drake as the "gold standard" for rigorous numerics <Cite id="state-of-simulation-2026" />.
+In Newton, check which solver computes the contact forces before relying on gradients <Cite id="newton-repo-2026" />. For fitting a simulator to measurements, Isaac Sim 6.1 added beta <Term id="system-identification">system identification</Term> tools <Cite id="isaac-sim-6-1-release-notes-2026" />. NVIDIA’s survey points to Drake for trajectory optimization with contact constraints <Cite id="state-of-simulation-2026" />.

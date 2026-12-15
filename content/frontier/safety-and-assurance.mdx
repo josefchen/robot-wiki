@@ -202,13 +202,13 @@ An argument built to conclude safety usually does. Koopman argues from [autonomo
 
 <Term id="conformal-prediction">Conformal prediction</Term> turns a model's output into a set of answers that contains the right one at a guaranteed rate, if new data resemble the calibration data <Cite id="vovk-conformal-2022" /> <Cite id="angelopoulos-conformal-2021" />. KnowNo uses it so a robot planner asks for help when unsure <Cite id="knowno-2023" />. The guarantees are aggregate, never per decision.
 
-Also: risk control <Cite id="conformal-risk-2022" />, risk-controlling sets <Cite id="risk-prediction-sets-2021" />, coverage under drift <Cite id="adaptive-conformal-2021" />.
+Conformal risk control bounds an expected loss under its assumptions <Cite id="conformal-risk-2022" />. Risk-controlling prediction sets add a confidence requirement for the risk bound <Cite id="risk-prediction-sets-2021" />. When data change over time, adaptive conformal methods track coverage across the sequence <Cite id="adaptive-conformal-2021" />.
 
 <Image id="knowno-ask-for-help-2023" />
 
 <Term id="out-of-distribution-detection">Out-of-distribution detection</Term> asks whether an observation resembles the training data. A fast anomaly detector can trigger a fallback while slower reasoning catches up <Cite id="sinha-anomaly-2024" />, and predictor failures can be caught with guaranteed error rates <Cite id="farid-failure-2022" />.
 
-Also: learned rejection <Cite id="selectivenet-2019" />, energy scores <Cite id="energy-ood-2020" />.
+SelectiveNet learns when to decline a prediction <Cite id="selectivenet-2019" />. An energy score can flag an unfamiliar input <Cite id="energy-ood-2020" />. In either case the robot still needs a rule for what to do next.
 
 DeepMind's ASIMOV benchmarks semantic safety, such as judging whether a person is close enough to stop <Cite id="asimov-agentic-2026" />. Gemini Robotics ER 2 follows safety instructions 97.9% of the time <Cite id="gemini-robotics-er2-2026" />, and Gemini 4 Argon resists 99.5% of disguised unsafe requests <Cite id="gemini-robotics-2-5-2026" />.
 
@@ -228,4 +228,4 @@ From 20 January 2027, the EU Machinery Regulation lists "safety components with 
 
 Certification needs a language that states a manipulation task's safety requirement precisely enough to check <Cite id="luckcuck-formal-2019" />. It needs a humanoid standard past committee draft <Cite id="iso-cd-25785-1" />, and a published assurance case for a deployed learned system <Cite id="amlas-2021" />.
 
-Also: evidence-based trust criteria <Cite id="trustworthy-physical-ai-2026" />.
+One proposed test of trust asks whether people can understand the robot’s behavior and judge its abilities accurately <Cite id="trustworthy-physical-ai-2026" />. A successful task alone answers neither question.

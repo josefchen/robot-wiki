@@ -169,7 +169,7 @@ Delay can be simulated during training, which performs better than inpainting fo
 
 Chronos Policy annotates observations and actions with timestamps and randomizes both in training. On a simulated conveyor pick-and-place task with up to 200 ms of delay, Chronos Policy retains a 76.4% success rate while Diffusion Policy <Cite id="diffusion-policy-2023" /> falls to 1.8% <Cite id="chronos-policy-2026" />. [Real-Time EXPO-FT](/manipulation/rl-finetuning/) introduces a fast edit policy that corrects the action based on the latest observation, improving performance on four dynamic real-world tasks from 42% to 97% success <Cite id="realtime-expo-ft-2026" />.
 
-Also: GR00T N1.6 uses test-time and train-time RTC <Cite id="gr00t-n1-6-2025" />; Helix offsets training inputs by its latency gap <Cite id="helix-2025" />.
+GR00T N1.6 supports real-time chunking at training time and at inference <Cite id="gr00t-n1-6-2025" />. Helix shifts the training inputs to reproduce the delay the controller will face on the robot <Cite id="helix-2025" />.
 
 ## Fewer denoising steps make faster chunks
 

@@ -180,13 +180,13 @@ export default {
     // Bake a soft, photo-like shade into each blob: light from above, darker inside the cup, a hint of glaze.
     const L = new THREE.Vector3(0.45, 0.85, 0.35).normalize(), Hh = new THREE.Vector3(0.45, 0.85, 0.35).add(new THREE.Vector3(-0.3, 0.45, 1).normalize()).normalize();
     const tintSplats = () => {
-      const base = stage.colors.clay, shadow = stage.colors.dark, c = new THREE.Color();
+      const base = stage.colors.clay, unlitClay = stage.colors.dark, c = new THREE.Color();
       for (let i = 0; i < SPLATS; i++) {
         const nx = splatNrm[i * 3], ny = splatNrm[i * 3 + 1], nz = splatNrm[i * 3 + 2];
         const x = splatPos[i * 3], z = splatPos[i * 3 + 2], inside = Math.hypot(x, z) < 0.0365 && splatPos[i * 3 + 1] > 0.007 && nx * x + nz * z < 0;
         const lam = Math.max(0, nx * L.x + ny * L.y + nz * L.z);
         let k = 0.58 + 0.42 * lam; if (inside) k *= 0.55 + 0.45 * (splatPos[i * 3 + 1] / 0.095);
-        c.copy(shadow).lerp(base, clamp(k + (splatJit[i] - 0.5) * 0.03, 0, 1.1));
+        c.copy(unlitClay).lerp(base, clamp(k + (splatJit[i] - 0.5) * 0.03, 0, 1.1));
         const spec = Math.abs(ny) < 0.5 ? Math.pow(Math.max(0, nx * Hh.x + ny * Hh.y + nz * Hh.z), 40) * 0.45 : 0;
         c.r = Math.min(1, c.r + spec); c.g = Math.min(1, c.g + spec); c.b = Math.min(1, c.b + spec);
         splatTint.set([c.r, c.g, c.b], i * 3);
@@ -396,22 +396,21 @@ export default {
             stage.focus(() => FORMS.flatMap((f) => mugPts(groups[f].position)));
             labels.forEach((l) => l.show(false));
             place('row'); rig.visible = false; dotsPts.geometry.setDrawRange(0, Infinity);
-            const from = { ...amount };
-            const lookRow = () => fitLook(FORMS.flatMap((f) => mugPts(groups[f].position)), tall() ? [0, 1.0, 1] : [0, 0.42, 1], 1.0, 0.86);
-            lookRow();
-            anim(0.8, (k) => FORMS.forEach((f) => setAmount(f, lerp(from[f], 1, k))), my);
+            // A reader can answer immediately. Show all four representations
+            // together, even when jumping straight here from a single mug.
+            FORMS.forEach((f) => setAmount(f, 1));
+            fitLook(FORMS.flatMap((f) => mugPts(groups[f].position)), tall() ? [0, 1.0, 1] : [0, 0.42, 1], 0, 0.86);
             ui.readout(lineup());
             await ui.predict({ question: 'Which version lets the fingertip look up whether its next cell contains part of the mug?', answer: 'cubes',
               options: [{ id: 'dots', label: 'Dots' }, { id: 'cubes', label: 'Cubes' }, { id: 'skin', label: 'Skin' }, { id: 'blobs', label: 'Blobs' }],
               explain: 'Cubes. The fingertip looks up each cell it enters and stops at the first marked cell. A whole arm takes up many cells along its path.' });
             if (!alive(my)) return;
             // Reveal: a fingertip moves toward the cube mug, asking one cube at a time, and stops at the first full one.
-            // The other three fade back so the cubes carry the answer.
-            const fade = tall() ? { dots: 0, skin: 0, blobs: 0 } : { dots: 0.15, skin: 0.12, blobs: 0.04 }, was = { ...amount };
-            anim(0.6, (k) => Object.keys(fade).forEach((f) => setAmount(f, lerp(was[f], fade[f], k))), my);
+            FORMS.forEach((f) => setAmount(f, f === 'cubes' ? 1 : 0));
+            ui.readout('Each cell is 1 cm across. Count the empty cells the fingertip crosses.');
             const c = cubes.position.clone();
             stage.focus(() => [...mugPts(c), ...boxPts([0.03, 0.05, 0.14], [0.05, 0.07, 0.17], c)]);
-            fitLook([...mugPts(c), ...boxPts([0.03, 0.05, 0.14], [0.05, 0.07, 0.17], c)], tall() ? [1, 0.8, 0.3] : [-0.3, 0.45, 1], 0.9, 0.8);
+            fitLook([...mugPts(c), ...boxPts([0.03, 0.05, 0.14], [0.05, 0.07, 0.17], c)], tall() ? [1, 0.8, 0.3] : [-0.3, 0.45, 1], 0, 0.8);
             const a = new THREE.Vector3(c.x + 0.045, 0.062, c.z + 0.16), b = new THREE.Vector3(c.x + 0.004, 0.062, c.z);
             let stopAt = 1;
             for (let k = 0; k <= 1; k += 0.002) { const q = cellOf(a.clone().lerp(b, k)); if (cellIndex.has(q.join(','))) { stopAt = k + 0.004; break; } }
@@ -428,7 +427,7 @@ export default {
               }
               lastK = k;
             }, my))) return;
-            ui.readout(`${lineup()}<br>The fingertip checks one cube at a time. Outlined: the <b>${empty}</b> empty cubes it passed. Red: the first full one, so it stops before touching the mug.`);
+            ui.readout(`The outlines mark the <b>${empty}</b> empty cells the fingertip crossed. The dark cube is the first occupied cell. That’s where the fingertip stopped.`);
           } },
       ],
       dispose() { offFrame(); },

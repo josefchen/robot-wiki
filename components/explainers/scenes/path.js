@@ -246,9 +246,9 @@ export default {
 
     // ----- Labels (at most three at once) -----
     const startLabel = stage.label('Start', () => V(START).add(new THREE.Vector3(0, 0.075, 0))).show(false);
-    const goalLabel = stage.label('Goal: the can', () => V(GRASP).add(new THREE.Vector3(0, 0.07, 0))).show(false);
+    const goalLabel = stage.label('Can', () => V(GRASP).add(new THREE.Vector3(0, 0.07, 0))).show(false);
     let hitAt = null;
-    const hitLabel = stage.label('Hits the shelf', () => hitAt, { tone: 'fail' }).show(false);
+    const hitLabel = stage.label('Blocked', () => hitAt, { tone: 'fail' }).show(false);
     const pointLabel = stage.label('Random point', () => (sampleDot.visible ? sampleDot.position : null), { tone: 'focus' }).show(false);
     let skipAt = null;
     const skipLabel = stage.label('Would hit: skipped', () => skipAt, { tone: 'fail' }).show(false);
@@ -362,7 +362,7 @@ export default {
       if (t.goal < 0) { ui.readout(`${previous} No path found in <b>${fmt(t.nTries)}</b> tries. A gap may still be open. Move the shelf to try again.`); return; }
       buildRoute();
       oldPath.visible = false; treeMat.opacity = 0.4;
-      // The new path takes the focus colour of the shelf's label, the step's one colour; a blocked path is red.
+      // Highlight the new path only if it clears the shelf.
       setTube(smooth, route.pts); smooth.material.setRole('focus'); reveal(smooth, 0);
       pathLabel.set('New path').tone('focus'); pathAt = route.curve.getPointAt(0.12); pathLabel.show(true);
       const when = ms < 1 ? 'under 1 millisecond' : `${Math.round(ms)} milliseconds`;
@@ -399,13 +399,16 @@ export default {
             const k = firstHit(C, ...START, ...GRASP);
             const a = V(START), b = V(GRASP), hit = a.clone().lerp(b, k);
             straightRest.update([hit, b]); straightRest.visible = true;
-            OVER();
+            // Show both shelves before the gripper moves. The shared camera can
+            // start inside a shelf or at the scale of the previous lesson.
+            OVER(0);
             if (!(await wait(0.3, my))) return;
             setTube(straight, [a, hit]); reveal(straight, 0); straight.material.setRole('focus');
             if (!(await anim(0.9, (e) => { reveal(straight, e); gripper.position.lerpVectors(a, hit, e); }, my))) return;
             straight.material.setRole('fail');
+            startLabel.show(false);
             hitAt = hit.clone().add(new THREE.Vector3(0, 0.08, 0)); hitLabel.show(true);
-            ui.readout(`Straight there is <b>${a.distanceTo(b).toFixed(2)} meters</b>, but it is blocked after <b>${a.distanceTo(hit).toFixed(2)} meters</b>.`);
+            ui.readout(`The can is <b>${a.distanceTo(b).toFixed(2)} m</b> from the start. The gripper hits the shelf after <b>${a.distanceTo(hit).toFixed(2)} m</b>.`);
           } },
         { text: STEP_TEXT[1],
           enter: async () => {

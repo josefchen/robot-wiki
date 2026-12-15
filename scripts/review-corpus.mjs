@@ -381,7 +381,7 @@ const sourceLists = [];
 const briefCitationPassages = [];
 const dense = [];
 for (const block of blocks) {
-  if (/^also\s*:/i.test(block.text)) {
+  if (/^(?:also|see also|more papers|related (?:work|papers|research)|further reading)\s*:/i.test(block.text)) {
     const references = (block.ids ?? []).map(id => {
       const cite = citations.get(id);
       return { id, url: cite.url, otherPassages: passagesBySource.get(sourceKey(cite)) ?? [] };

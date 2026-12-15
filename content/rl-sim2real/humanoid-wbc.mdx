@@ -94,7 +94,7 @@ In motion tracking, reference motions are recorded from humans and mapped onto t
 
 PHC imitated 98.9% of 11,313 clips from AMASS (15 motion-capture datasets) <Cite id="amass-2019" /> <Cite id="phc-2023" />. One HOVER policy can control walking velocity or arm joint angles without retraining <Cite id="hover-2024" />. The same SONIC controller can be steered by either a human or a vision-language-action model <Cite id="sonic-2025" />.
 
-Also: DeepMimic on animated characters <Cite id="deepmimic-2018" />.
+DeepMimic trained animated characters to follow motion clips <Cite id="deepmimic-2018" />. A push takes the character off the recorded path. Recovering from that push tests what it learned beyond replaying the clip.
 
 <Image id="motion-capture-session-hyderabad-2026" />
 
@@ -119,17 +119,19 @@ Most trackers follow a <Term id="teacher-student-distillation">teacher-student d
 | HumanUP (2025) | G1 | Gets up from lying face up or face down <Cite id="humanup-2025" /> |
 | ZEST (2026) | Atlas, G1, Spot | Skills from motion capture, video and animation <Cite id="zest-2026" /> |
 
-## Three companies split deciding from balancing
+<span id="three-companies-split-deciding-from-balancing" />
 
-A tracker will keep the robot upright but won't make decisions. On simulated HumanoidBench, a hierarchical method built on top of robust skills outperforms flat reinforcement learning <Cite id="humanoidbench-2024" />. In 2026, Figure, NVIDIA and Google DeepMind drew the line between decision making and balancing differently.
+## Who controls balance?
 
-Also: language models over a controller, LeVERB <Cite id="leverb-2025" /> and WholeBodyVLA <Cite id="wholebodyvla-2025" />.
+A motion tracker can keep the robot [upright](/how-robots-work/#upright) while a planner chooses where to walk. On simulated HumanoidBench, a hierarchical method built on top of robust skills outperforms flat reinforcement learning <Cite id="humanoidbench-2024" />. In 2026, Figure, NVIDIA and Google DeepMind drew the line between decision making and balancing differently.
+
+If the instruction is “walk to the table,” which part of the system decides how to move each joint? LeVERB <Cite id="leverb-2025" /> and WholeBodyVLA <Cite id="wholebodyvla-2025" /> both translate visual and language input into commands for a lower-level controller.
 
 ### Figure Helix 02: three layers
 
 In Figure’s Helix 02, S2 interprets the scene and instruction. S1 sets whole-body joint targets 200 times a second. S0 drives the motors 1,000 times a second to follow those targets. Figure trained S0, a 10-million-parameter network, on more than 1,000 hours of retargeted human motion in over 200,000 parallel simulated environments <Cite id="helix-02-2026" />. In a later test in 30 previously unseen homes, Helix 2.5 reached 56% success after human-behavior pretraining. Models trained from scratch reached 9% <Cite id="helix-2-5-2026" />.
 
-Also: S0 with camera input <Cite id="figure-s0-2026" />.
+Figure later gave S0 a view of the ground. A stereo model turns images from the head cameras into a 3D representation of the terrain <Cite id="figure-s0-2026" />.
 
 ### NVIDIA GR00T and SONIC: a VLA steering a separate controller
 
@@ -169,11 +171,11 @@ A tracker needs a planner to design its motions, and the planner works best thro
 | ResGAC (2026) | Compliant force control plus a learned correction | 90% on real peg-in-hole, against 50% for SONIC <Cite id="resgac-2026" /> |
 | Whole-Body Dexterity (2026) | A human steers a G1 that braces a basketball or box against its body | Completed 45 of 50 trials, against 9 with direct motion retargeting and 2 with SONIC <Cite id="wbd-2026" /> |
 
-Also: planners from human video <Cite id="hdmi-2025" />, the terrain ahead <Cite id="wbc-motion-gen-2026" />, agent-written skill code <Cite id="metatron-2026" /> and human poses <Cite id="workhorse-2026" />.
+HDMI learns from human video <Cite id="hdmi-2025" />. Workhorse trains a planner and a tracker separately on the same recorded human poses <Cite id="workhorse-2026" />. A terrain-aware planner can change the reference motion as the ground changes <Cite id="wbc-motion-gen-2026" />. METATRON lets a program specify where individual body parts should go <Cite id="metatron-2026" />.
 
 Perception is the next limit. Many demos of sports-related tasks still use external motion tracking systems to sense the position of the ball, as pointed out by Chris Paxton of Agility Robotics <Cite id="paxton-robot-sports-2026" />. Visuomotor policies trained only in simulation walked to and picked up objects in new environments 73.3% of the time <Cite id="fetchman-2026" />.
 
-Also: 54 camera-only work cycles <Cite id="viral-2025" />, 106-shot table tennis <Cite id="hitter-2025" />, tennis rallies <Cite id="latent-tennis-2026" />, Atlas moving a 100-pound fridge <Cite id="bd-atlas-hard-work-2026" />.
+VIRAL completed up to 54 consecutive work cycles <Cite id="viral-2025" />. HITTER managed up to 106 consecutive shots in table tennis <Cite id="hitter-2025" />. Both are longest runs. A tennis rally counts shots <Cite id="latent-tennis-2026" />. For a lift, Boston Dynamics reports a different limit. Atlas carried a loaded mini-fridge weighing over 100 pounds <Cite id="bd-atlas-hard-work-2026" />.
 
 ## Retargeting loses information
 
@@ -183,12 +185,14 @@ Since the human and robot proportions are different, copying the human joint ang
 
 Two October 2026 methods fix retargeting. PriMoRetarget places the feet, then contacts, then the pose. A simulated Unitree G1 trained with motions retargeted by PriMoRetarget tracks 93.6% of motions, in comparison to the best baseline's 72.8% <Cite id="primoretarget-2026" />. EmbodyHOI checks reach during generation, cutting G1 wrist error from 8.9 cm to 0.6 cm at 32 times the sampling cost <Cite id="embodyhoi-2026" />.
 
-## Training is getting cheaper; balance has no settled home
+<span id="training-is-getting-cheaper-balance-has-no-settled-home" />
+
+## How long did it take to reach the same score?
 
 | Method | Result |
 | --- | --- |
-| SuperMimic (2026), through a differentiable <Term id="world-model">world model</Term> | Passed SONIC's score in 3 hours on one GPU; SONIC took 7 days on 128 <Cite id="supermimic-2026" /> |
-| ∇Mimic (2026), through the simulator | Best world-model score on 40 LAFAN1 clips in 20 minutes instead of 1.2 hours <Cite id="nabla-mimic-2026" /> |
-| LooperMuscle (2026) | Near <Term id="ppo">PPO</Term> in about 45 minutes; PPO needs about 6 hours <Cite id="loopermuscle-2026" /> |
+| SuperMimic (2026), through a differentiable <Term id="world-model">world model</Term> | Beat the baseline after 3 hours on one GPU. The baseline trained for 7 days on 128 GPUs <Cite id="supermimic-2026" /> |
+| ∇Mimic (2026), through the simulator | On 40 LAFAN1 clips, ∇Mimic reached 0.890 in 17 minutes. An open-source world-model tracker reached that score in 2.6 hours with the same physics and GPU <Cite id="nabla-mimic-2026" /> |
+| LooperMuscle (2026) | Closed part of the gap to <Term id="ppo">PPO</Term> in about 45 minutes. PPO scored higher after about 6 hours <Cite id="loopermuscle-2026" /> |
 
-Figure and NVIDIA put [balance](/how-robots-work/#upright) and contact under the foundation model (behind joint targets or a latent command) <Cite id="helix-02-2026" /> <Cite id="isaac-gr00t-repo-2026" /> <Cite id="gr00t-2-2026" />, while DeepMind has them within one policy <Cite id="gemini-robotics-2-2026" />.
+For the ∇Mimic comparison, convert 2.6 hours to 156 minutes. At the same target score the other tracker took about 9 times as long. You cannot do that calculation for LooperMuscle because the two runs ended at different scores.

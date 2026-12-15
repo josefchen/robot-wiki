@@ -80,7 +80,9 @@ In DreamerV3 the world model consists of a Recurrent State-Space Model (RSSM), w
 
 In Dreamer, an actor and critic are trained using only imagined rollouts initialized from real states <Cite id="dreamer-2019" />. DreamerV2 was the first agent trained in a world model that reached human-level performance on the Atari benchmark consisting of 55 games <Cite id="dreamerv2-2020" />.
 
-Also: training inside a dream <Cite id="ha-world-models-2018" />, PlaNet <Cite id="planet-2018" />, Embed to Control <Cite id="e2c-2015" />, <Term id="transformer">transformer</Term> cores in IRIS <Cite id="iris-world-model-2022" /> and TransDreamer <Cite id="transdreamer-2022" />.
+World Models trains a controller inside a learned environment <Cite id="ha-world-models-2018" />. PlaNet compares possible futures while choosing an action <Cite id="planet-2018" />. Embed to Control learns a space where a linear model works locally <Cite id="e2c-2015" />.
+
+IRIS <Cite id="iris-world-model-2022" /> and TransDreamer <Cite id="transdreamer-2022" /> use a <Term id="transformer">transformer</Term> to relate observations and actions across time.
 
 ## DreamerV3 ran 150 tasks on one configuration
 
@@ -122,7 +124,7 @@ Hierarchy stretches the reach:
 
 Scale does not remove the errors: a 350-million-parameter model trained on 427 hours of data spanning 210 tasks still exhibited hallucinations <Cite id="wm-hallucination-2026" />.
 
-Also: short branched rollouts in MBPO <Cite id="mbpo-2019" />, per-example horizons in STEVE <Cite id="steve-2018" />.
+MBPO starts short imagined runs from states the robot actually visited <Cite id="mbpo-2019" />. STEVE combines predictions of several lengths, giving less weight to uncertain estimates <Cite id="steve-2018" />.
 
 <span id="successors-and-open-limits" />
 ## Simulation-trained world models now transfer to real legged robots

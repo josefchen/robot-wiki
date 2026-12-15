@@ -139,7 +139,7 @@ Off-policy methods used data better but ran slower by the clock, so most GPU-sim
 
 Q-Transformer beat earlier offline and imitation methods on a large real-robot suite <Cite id="q-transformer-2023" />.
 
-Also: offline pretraining that speeds up later learning, PTR <Cite id="ptr-2022" />, Cal-QL <Cite id="cal-ql-2023" />, RLPD <Cite id="rlpd-2023" />.
+PTR <Cite id="ptr-2022" /> and Cal-QL <Cite id="cal-ql-2023" /> start with recorded data before the robot collects new attempts. RLPD mixes recorded and fresh transitions as the robot learns <Cite id="rlpd-2023" />.
 
 ### On demonstrations, behavior cloning often wins
 
@@ -180,7 +180,7 @@ The recipe starts from a few demonstrations, learns off-policy on the robot and 
 | ReF-HIL (2026) | 90% success after 18 to 63 minutes of active training <Cite id="ref-hil-2026" /> |
 | ACCRUE (2026) | 31.0% to 68.5% less training time on assembly sequences <Cite id="accrue-2026" /> |
 
-Also: Stork on learning beyond imitation <Cite id="stork-beyond-imitation-2026" />.
+Stork points out what the extra attempts buy. After imitating a person, the robot can try different actions and learn from their outcomes <Cite id="stork-beyond-imitation-2026" />.
 
 ## Generalist policies are the next target
 

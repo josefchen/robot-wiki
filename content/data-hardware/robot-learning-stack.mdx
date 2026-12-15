@@ -170,7 +170,9 @@ Real-time chunking computes the next action chunk while the current one runs <Ci
 
 The RAI Institute's Exploy packs a PyTorch policy's observation code, network and action processing into one ONNX file and checks numerical equivalence before hardware runs <Cite id="exploy-2026" />. A TensorRT engine works by default only with the TensorRT version that built it <Cite id="tensorrt-engine-compatibility-2026" />.
 
-Also: ONNX graph versioning <Cite id="onnx-ir-spec" />, ONNX Runtime execution providers <Cite id="onnx-runtime-architecture" />, Intrinsic Core under Apache 2.0 <Cite id="intrinsic-core-2026" />, Qualcomm's PickNik deal <Cite id="qualcomm-picknik-2026" />.
+If a model loads on one machine and fails on another, check the ONNX graph version <Cite id="onnx-ir-spec" /> and which execution provider runs each operation <Cite id="onnx-runtime-architecture" />.
+
+For the control software, check who maintains the code and what you may reuse. Intrinsic released Core under Apache 2.0 <Cite id="intrinsic-core-2026" />. When Qualcomm announced its agreement to acquire PickNik, it said MoveIt 1 and 2 would remain open <Cite id="qualcomm-picknik-2026" />.
 
 ## Failures go back into the dataset
 
@@ -183,6 +185,12 @@ A policy's actions shape its future observations, breaking the independence assu
 | LoopWAM | Three deploy-and-train rounds: 23.67% to 43.33% RoboChallenge success <Cite id="loopwam-2026" /> |
 | Mulligan | 10 to 34 points higher on three real tasks, over 2,550 blinded episodes <Cite id="mulligan-2026" /> |
 
-## A small team needs six pieces
+<span id="a-small-team-needs-six-pieces" />
 
-Start with immutable versioned episode files, one versioned conversion command, a checkpoint registry and a deterministic offline test batch <Cite id="lerobot-dataset-v3-2025" /> <Cite id="hidden-technical-debt-2015" />. Add an evaluation sheet linked to episode IDs <Cite id="kress-gazit-evaluation-2024" /> and a policy process kept apart from the gate approving its commands <Cite id="lerobot-paper-2026" /> <Cite id="safety-filter-2023" />.
+## Can a teammate reproduce a failed run?
+
+Start with the episode ID on the evaluation sheet. It should lead to the original recording and its version <Cite id="lerobot-dataset-v3-2025" />. Keep the conversion command alongside it so a teammate can rebuild the training input <Cite id="hidden-technical-debt-2015" />.
+
+Look up the exact checkpoint and replay a fixed batch of inputs. Record the starting conditions and what counted as a pass <Cite id="kress-gazit-evaluation-2024" />.
+
+Compare the action the policy proposed <Cite id="lerobot-paper-2026" /> with the one the controller received. A separate filter may have changed the command before it reached the robot <Cite id="safety-filter-2023" />.

@@ -3,6 +3,28 @@ export async function waitForFigurePaint(page) {
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 }
 
+// Under load the compositor can return the empty backdrop even after decode().
+// Inspect the saved pixels inside the model image, clear of the button and caption.
+export async function modelStillPainted(node, jpeg) {
+  const still = node.querySelector('[data-model-still]');
+  if (!still) return true;
+  const frame = node.getBoundingClientRect();
+  const box = still.getBoundingClientRect();
+  if (!box.width || !box.height) return false;
+  const bytes = Uint8Array.from(atob(jpeg), char => char.charCodeAt(0));
+  const image = await createImageBitmap(new Blob([bytes], { type: 'image/jpeg' }));
+  try {
+    const ctx = new OffscreenCanvas(32, 32).getContext('2d');
+    ctx.drawImage(image, box.left - frame.left, box.top - frame.top, box.width, box.height * 0.75, 0, 0, 32, 32);
+    const pixels = ctx.getImageData(0, 0, 32, 32).data;
+    // Both robot stills are shaded grey on a uniform paper background.
+    const reds = pixels.filter((_, index) => index % 4 === 0);
+    return Math.max(...reds) - Math.min(...reds) > 16;
+  } finally {
+    image.close();
+  }
+}
+
 // A paint can finish before Chromium decodes a visible responsive image.
 // Keep the actual selected files with the capture, and fail if one cannot draw.
 export async function decodeFigureImages(figure) {

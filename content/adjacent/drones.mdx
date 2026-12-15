@@ -106,7 +106,7 @@ A quadrotor in open air touches nothing. The system is differentially flat, mean
 
 Classical approaches use a trajectory planner to generate a smooth trajectory <Cite id="mellinger-minimum-snap-2011" /> followed by a geometry-based tracking controller <Cite id="lee-se3-control-2010" />. In 2021 autonomous planners producing time-optimal trajectories beat professional pilots <Cite id="foehn-time-optimal-2021" />. Neural-Fly learns a model of aerodynamic effects offline, and fine-tunes a small number of coefficients online to accommodate changes in wind <Cite id="neural-fly-2022" />.
 
-Also: simulators Flightmare <Cite id="flightmare-2020" />, FlightGoggles <Cite id="flightgoggles-2019" />, AirSim <Cite id="airsim-2017" />.
+After a turn, where is the drone and what does its camera see? Flightmare can run physics and rendering at different rates <Cite id="flightmare-2020" />. FlightGoggles can feed a simulated view to a real drone in flight <Cite id="flightgoggles-2019" />. AirSim models both the vehicle and its sensors <Cite id="airsim-2017" />.
 
 ## Learned controllers beat the champions
 
@@ -145,7 +145,7 @@ An event camera reports changes in brightness at individual pixels. Bench measur
 
 A November 2026 study replayed a head-on ball encounter in two simulators. Each produced a successful dodge in a single run. The authors leave repeated trials, other approach angles and hardware tests open <Cite id="akanbi-collision-urgency-2026" />.
 
-Also: perception-aware control PAMPC <Cite id="pampc-2018" />.
+A quick turn can move the target out of view. PAMPC plans the flight path with two camera goals in mind. Keep the target visible and slow its motion across the image <Cite id="pampc-2018" />.
 
 Language-driven flight is far slower.
 
@@ -189,9 +189,9 @@ These drones coordinate through shared paths or learned behavior. In Ukraine, ja
 
 ## Delivery drones fly at commercial scale
 
-Drones have what manipulation lacks: commercial fleets. Zipline reports that its drones have flown close to 150 million miles autonomously since 2016, making over 3 million deliveries <Cite id="zipline-safety-facts" />. In June 2026, Wing surpassed one million deliveries <Cite id="wing-walmart-2026" />, and in November 2026 Walmart surpassed 2 million deliveries by drone and agreed to add 300 Zipline sites <Cite id="walmart-zipline-300-2026" />.
+Zipline reports more than three million deliveries since 2016 <Cite id="zipline-safety-facts" />. Wing passed one million in June 2026 <Cite id="wing-walmart-2026" />. Walmart uses both carriers. Adding its total to theirs would count some trips twice.
 
-Also: Walmart's first million <Cite id="walmart-drone-1m-2026" />, Zipline's \$1.5 billion raise <Cite id="zipline-raise-2026" />.
+Walmart reported its first million drone deliveries in May <Cite id="walmart-drone-1m-2026" /> and its second in November 2026, when it announced plans for 300 more Zipline sites <Cite id="walmart-zipline-300-2026" />. Zipline separately announced \$1.5 billion in funding for expansion <Cite id="zipline-raise-2026" />.
 
 <DroneDeliveryCounts className="my-6" />
 

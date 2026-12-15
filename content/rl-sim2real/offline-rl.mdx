@@ -114,7 +114,7 @@ The log holds transition tuples of the current observation, the taken action, th
 
 Learned reward models now supply outcomes. Robometer is trained on over a million trajectories, including failures, to provide dense rewards on mixed-quality data <Cite id="robometer-2026" />. In RoboReward, reward accuracy correlates (0.83) with downstream RL performance <Cite id="roboreward-2026" />.
 
-Also: verified bridges between recorded motions <Cite id="needlework-2026" />; see [datasets](/data-hardware/datasets) and the [robot-learning stack](/data-hardware/robot-learning-stack).
+Two recordings show the end of a reach and the start of a lift. Can the hand get from one pose to the other? NEEDLEWORK checks short connecting motions before joining clips <Cite id="needlework-2026" />. When building a [dataset](/data-hardware/datasets/), keep track of which transitions the [training pipeline](/data-hardware/robot-learning-stack/) added.
 
 ## Every method avoids trusting unsupported values
 
@@ -144,7 +144,7 @@ For clean expert demonstrations, behavior cloning is the better default: Robomim
 
 Reliable values are what make offline RL pay. In Robo-ValueRL, reliable values let offline RL scale better than imitation learning across 240 hours of demonstration data and over 3,000 rollouts <Cite id="robo-valuerl-2026" />. In a November 2026 chess-playing study using an SO-101 robot arm, RECAP-style advantage conditioning <Cite id="pistar06-2025" />, filtered behavior cloning and residual RL did not outperform plain behavior cloning <Cite id="chess-vla-adaptation-2026" />.
 
-Also: per-subtask values <Cite id="seeq-2026" />; the [behavior-cloning guide](/manipulation/bc-foundations).
+A robot may complete a grasp and fail the subsequent lift. SeeQ estimates the value of an action for the current subtask <Cite id="seeq-2026" />. A [behavior cloning](/manipulation/bc-foundations/) baseline tests whether copying the demonstrated action would already suffice.
 
 <span id="an-evaluation-protocol-that-does-not-flatter-the-critic" />
 ## The critic cannot grade itself
@@ -153,7 +153,7 @@ Checkpoints selected based on highest predicted value are misleading. Offline RL
 
 Simulation counts only where its link to hardware is measured, as in SIMPLER's paired real evaluations <Cite id="simpler-2024" />. SCORE constrains the policy learned in simulation to remain in the distribution of behaviors exhibited by a policy trained on real data, improving success rates on eight dexterous tasks from 37.8% to 89.9% on the real robot (compared to 59.5% for the strongest baseline) <Cite id="score-2026" />.
 
-Also: RvS, a simple conditioned baseline <Cite id="rvs-2021" />; EDAC's ensemble penalty <Cite id="edac-2021" />.
+RvS learns to choose actions given a desired outcome <Cite id="rvs-2021" />. EDAC learns several value estimates and encourages them to disagree on actions the data cover poorly <Cite id="edac-2021" />.
 
 <Image id="simpler-visual-matching-2024" />
 
@@ -163,7 +163,7 @@ Physical trials are the final test, with protocols fixed before policy identitie
 
 Pessimistic critics are hard to fine-tune; Cal-QL makes a one-line change to CQL to calibrate the value function and wins on 9 out of 11 benchmarks <Cite id="cal-ql-2023" />. Naively pretrained value functions often aren't much better than random initialization <Cite id="dong-q-pretrain-2026" />.
 
-Also: offline data mixed online <Cite id="rlpd-2023" />, offline data dropped <Cite id="wsrl-2024" />, an exploration bonus from logs <Cite id="offline-empowerment-2026" />.
+Once the robot starts collecting fresh attempts, RLPD keeps mixing in old data <Cite id="rlpd-2023" />. WSRL uses a few fresh runs to recalibrate the value function and discards the old data <Cite id="wsrl-2024" />. A third option is to learn an exploration bonus from the logs <Cite id="offline-empowerment-2026" />.
 
 | On real robots | Result |
 | --- | --- |

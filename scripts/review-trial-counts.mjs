@@ -11,7 +11,7 @@ import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkArenaVotes, checkCanReplays, checkCartonArchive, checkCueBridgePairs, checkDexScale, checkGeminiTasks, checkHumanCuePairs, checkTeachingInterfaces } from './review-task-results.mjs';
 import { checkGripWorld, checkPlannerWait, checkRobotZeroSelection } from './review-world-models.mjs';
 import { checkBowlCollection, checkChangedGoals, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkMoonlakeSorts, checkRetestedArrangements, checkRobotIndex, checkSixEasyTasks, checkTactileTrials, checkTouchTwin, checkTrackerTransfer, checkWorldLabsCheckpoints } from './review-transfer-evidence.mjs';
-import { checkBasketTrials, checkSelfShot, checkConsecutiveChunks, checkFastRuaRelease, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution, checkSeeingTouch, checkTianjiGrasp } from './review-execution-evidence.mjs';
+import { checkBasketTrials, checkNablaTracking, checkSelfShot, checkConsecutiveChunks, checkFastRuaRelease, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution, checkSeeingTouch, checkTianjiGrasp } from './review-execution-evidence.mjs';
 import { checkBuildVideoQuote, checkClipRemoval, checkDataFarmCosts, checkEgoHomePlate, checkGelloParts, checkIndexPayout, checkKonveryCapacity, checkMarketPrices, checkPaidDelivery, checkPerceptronTimeline, checkQualifiedMinutes, checkQuoteTerms, checkReviewScores, checkScoredAttempts, checkShiftPayUnits, checkWeldingExamples } from './review-market-prices.mjs';
 import { checkAgiBotAttempts, checkArenaRecordings, checkBridgeCollection, checkBridgeStartingPositions, checkCameraFault, checkEpicNarration, checkGeneratedClipDecisions, checkHeirSessions, checkNestedSample, checkRoboMindCounts, checkRosettaPresses, checkSpaceGraspArchive, checkTriRecordingHours, checkWakeFields } from './review-dataset-evidence.mjs';
 import { checkSurgicalDecisions, checkSutureTrials } from './review-surgical-decisions.mjs';
@@ -292,6 +292,7 @@ export async function checkTrialCounts() {
     ['content/rl-sim2real/sim2real-transfer.mdx', body => checkCoTrainingMix(body, readPublic)],
     ['content/rl-sim2real/sim2real-transfer.mdx', body => checkReinforcedCoTraining(body, readPublic)],
     ['content/rl-sim2real/humanoid-wbc.mdx', body => checkGeminiTasks(body, readPublic)],
+    ['content/rl-sim2real/humanoid-wbc.mdx', body => checkNablaTracking(body, readPublic)],
     ['content/world-models/taxonomy.mdx', body => checkRobotZeroSelection(body, readPublic)],
     ['content/data-hardware/data-market.mdx', body => checkCaptureViews(body, readPublic)],
     ['content/data-hardware/robojev-success-detection.mdx', body => checkDoneSignals(body, readPublic)],

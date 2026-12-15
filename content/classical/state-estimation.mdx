@@ -177,7 +177,7 @@ Dellaert and Kaess's Square Root SAM solves it for the <Term id="slam">SLAM</Ter
 
 Factor-graph optimization is the de facto standard, yet EKF systems match it when linearization is accurate, windows slide and inconsistency is handled <Cite id="cadena-2016" />. The MSCKF keeps 3D features out of its state and is optimal up to linearization errors <Cite id="msckf-2007" />; OKVIS finds nonlinear optimization more accurate and tractable through sparsity <Cite id="okvis-2014" />.
 
-Also: Smith, Self and Cheeseman's stochastic map <Cite id="smith-1990" />, Rao-Blackwellized grid mapping with one map per particle <Cite id="grisetti-gmapping-2007" />.
+Two map estimates can share an error in the robot’s position. A stochastic map keeps track of those correlations <Cite id="smith-1990" />. In a particle filter, each candidate path can instead carry its own occupancy grid <Cite id="grisetti-gmapping-2007" />.
 
 ## Learned parts enter as measurements
 
@@ -202,7 +202,7 @@ Learned estimators can train without ground truth. Qiu, Abbeel, Shi and colleagu
 
 An ETH Zurich group read humanoid joint angles from video with a decoder trained only on 128,000 synthetic images. On three real robots its error was 18 to 32% below the best baseline <Cite id="humanoidpose-2026" />.
 
-Also: [latent-dynamics world models](/world-models/latent-dynamics) as learned belief states, PlaNet <Cite id="planet-2018" />, DreamerV3 <Cite id="dreamerv3-nature-2025" />.
+A robot can also learn what to remember from images and past actions. PlaNet uses that state to plan <Cite id="planet-2018" />. DreamerV3 uses imagined sequences of states to train a policy <Cite id="dreamerv3-nature-2025" />. [Follow one imagined rollout](/world-models/latent-dynamics/).
 
 ## Timing is part of the state
 

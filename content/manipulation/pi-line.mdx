@@ -45,7 +45,6 @@ citations:
   - gemini-robotics-2025
   - openvla-oft-2025
   - pi-api-beta-2026
-  - bloomberg-pi-20b-2026
   - meituan-mr0-2026
   - runway-praxis-1-open-2026
   - gr00t-2-2026
@@ -96,7 +95,7 @@ The first report and the public weight release can have different dates. The [op
   <Stat label="demonstrations" value="~10k h" note="7 robot configurations, 68 tasks; plus OXE data" />
 </div>
 
-Also: π0 to π0.5 paused between chunks <Cite id="pi-real-time-chunking-blog-2025" />; real-time chunking removed the pause <Cite id="real-time-chunking-2025" />.
+PI’s early π0, π0-FAST and π0.5 runs paused while the next chunk was computed <Cite id="pi-real-time-chunking-blog-2025" />. Real-time chunking starts that computation while the arm is still moving <Cite id="real-time-chunking-2025" />.
 
 <span id="π0-fast-tokens-done-right" />
 
@@ -126,7 +125,9 @@ Knowledge insulation trains the action expert and the vision-language backbone t
 
 π*0.6 introduces Recap, a method that trains a value function to predict if an action (collected from demonstrations, human corrections or autonomous rollouts) will improve task progress, and biases the policy toward actions predicted as improvements <Cite id="pistar06-2025" />. In practice, relative to a system trained with offline RL followed by policy fine-tuning on human demonstrations, this more than doubled task throughput for making espresso and doing laundry and roughly halved task failure rates <Cite id="pistar06-2025" />.
 
-Also: the espresso failure case <Cite id="pistar06-blog-2025" />, Recap's nearest relative CFGRL <Cite id="cfgrl-2025" />, RL on flow-based π models <Cite id="pi-rl-2026" />, partner deployments <Cite id="pi-partner-2026" />.
+An espresso attempt can fail after several correct moves <Cite id="pistar06-blog-2025" />. How should the next run change? CFGRL studies how guidance can shift a diffusion policy toward better actions <Cite id="cfgrl-2025" />. π_RL updates a flow policy with fresh rollouts <Cite id="pi-rl-2026" />.
+
+One of PI’s partners, Weave, filmed π0.6 folding laundry in a San Francisco laundromat <Cite id="pi-partner-2026" />.
 
 ## Memory and practice run on the robot
 
@@ -138,7 +139,7 @@ MEM gives π0.6 up to fifteen minutes of memory from video and a written summary
 
 π0.7 folded laundry on a two-armed UR5e with no laundry data from it, matching experienced teleoperators' task progress on its first try <Cite id="pi07-2026" />.
 
-Also: air-fryer coaching with no new teleoperation <Cite id="pi07-blog-2026" />; [human video](/manipulation/cross-embodiment/) in π0.5, about twice as good on human-only scenarios <Cite id="pi-human-to-robot-2025" />.
+For the air fryer, a person coached π0.7 through the steps in words <Cite id="pi07-blog-2026" />. In the π0.5 [human video](/manipulation/cross-embodiment/) study, people supplied examples during training <Cite id="pi-human-to-robot-2025" />. The timing of that help changes what the robot has to do on its own.
 
 <span id="where-the-open-weights-stop" />
 <span id="open-weights-stop-at-π05" />
@@ -151,7 +152,7 @@ Physical Intelligence released openpi on February 4, 2025 <Cite id="openpi-blog-
 
 The Pi API beta, announced on 13 October 2026, offers another way to use a policy. Your robot sends observations to the lab's service and receives actions. To fine-tune a local copy, you need the weights. For a worked example of how the choice of checkpoint changes what the robot can do, see [the Franka arm comparison](/manipulation/generalist-policies/#which-checkpoint-produced-the-benchmark-score) <Cite id="pi-api-beta-2026" />.
 
-Also: DROID, 76,000 real trajectories <Cite id="droid-2024" />; LIBERO, 130 simulated tasks <Cite id="libero-2023" />; π0.5 on Jetson AGX Thor <Cite id="jetson-ai-lab-openpi-thor" />; PI's reported \$20 billion valuation talks <Cite id="bloomberg-pi-20b-2026" />.
+The checkpoint names refer to different kinds of practice. DROID contains 76,000 physical demonstrations <Cite id="droid-2024" />. LIBERO has 130 simulated tasks <Cite id="libero-2023" />. For local inference, NVIDIA shows how to run π0.5 on Jetson AGX Thor <Cite id="jetson-ai-lab-openpi-thor" />.
 
 <PiGenerationTimeline className="my-6" />
 

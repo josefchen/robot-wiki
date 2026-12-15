@@ -123,7 +123,9 @@ The result changes with the task and the kind of feedback the learner receives.
 
 Some tasks have several right answers. Diffusion Policy, for example, learns to navigate around the block from either side in the Push-T task <Cite id="diffusion-policy-2023" />. Energy-based implicit policies often beat mean-squared-error ones <Cite id="implicit-bc-2021" />.
 
-Operators pause, so a policy that sees only the current frame can learn to stall <Cite id="act-aloha-2023" /> <Cite id="diffusion-policy-2023" />. Adding history can backfire, making a cloned policy worse under shift <Cite id="causal-confusion-2019" /> or copying the expert's previous action <Cite id="copycat-bc-2020" />.
+A person may pause halfway through a reach. Two consecutive images then look the same, even though the right action changes from waiting to moving again <Cite id="act-aloha-2023" /> <Cite id="diffusion-policy-2023" />.
+
+Adding history gives the policy another way to go wrong. It can mistake a past action for the reason to move <Cite id="causal-confusion-2019" /> and copy that action even after the scene changes <Cite id="copycat-bc-2020" />.
 
 If you can collect fifty more demonstrations, should you return to the same table? In two manipulation tasks, Lin and colleagues found that adding repeats eventually bought little. With 16 environment-object pairs, gains flattened around 800 demonstrations. With 32 pairs, they flattened around 1,600. Both work out to about 50 examples per pair in those tasks <Cite id="lin-data-scaling-laws-2024" />. [Compare the collection budgets in figure 7](https://arxiv.org/html/2410.18647#S4.F7)
 
@@ -163,7 +165,9 @@ After one training round, the team tested each editing method on 60 cable runs. 
 | RaC <Cite id="rac-2025" /> | Imitation plateaued despite thousands of demonstrations; corrections beat the prior best with 10 times less collection |
 | PHIL, Nov 2026 <Cite id="phil-proactive-correction-2026" /> | Shows operators the planned motion: 70.3% mean success from five correction episodes, against 44.0% for HG-DAgger |
 
-Vision-language-action models have been trained using corrections <Cite id="pistar06-blog-2025" /> <Cite id="pistar06-2025" /> <Cite id="sop-2026" />. DAgger distills simulation experts into camera students too: in RebarSim, plain cloning in its place cut simulated success from 96.1% to 68.9% <Cite id="rebarsim-2026" />.
+In π*0.6, people correct the robot during practice <Cite id="pistar06-blog-2025" />. Training combines those corrections with demonstrations and the robot’s own attempts <Cite id="pistar06-2025" />. SOP sends interventions from several robots to a shared learner <Cite id="sop-2026" />.
+
+A simulator can supply corrections too. In RebarSim, the policy learned from an expert on states it reached itself. It succeeded in 96.1% of simulated trials. With behavior cloning alone it succeeded in 68.9% <Cite id="rebarsim-2026" />.
 
 Recova tests recovery programs in a reconstructed scene. On the robot, it checks whether a recovery restored the scene before returning control to the task policy. When its recovery options run out, a person demonstrates a way back <Cite id="recova-2026" />.
 

@@ -41,19 +41,19 @@ export default {
     const hum = buildHumanoid(stage); hum.root.position.x = HUM_X; hum.root.rotation.y = Math.PI / 2; stage.world.add(hum.root);
     await breathe();
     dog.pose(); hum.pose();
-    // Looks: 'solid', or fade the bodies to ghosts keeping only the feet ('feet') or the legs ('legs') solid.
-    const keep = { feet: new Set(), legs: new Set() };
-    const mark = (set, objs) => objs.forEach((o) => o.traverse((m) => { if (m.isMesh) set.add(m); }));
-    mark(keep.feet, [...hum.legs.map((l) => l.foot), ...dog.legs.map((l) => l.foot)]);
-    mark(keep.legs, [...hum.legGroups, ...dog.legs.map((l) => l.abd)]);
+    // Keep the feet solid when the legs would hide the spot on the floor.
+    const feet = new Set();
+    for (const leg of [...hum.legs, ...dog.legs]) {
+      leg.foot.traverse((m) => { if (m.isMesh) feet.add(m); });
+    }
     const bodyMeshes = [];
     [hum.root, dog.root].forEach((r) => r.traverse((m) => { if (m.isMesh && !m.userData.handMotor) { m.userData.base0 = m.material; bodyMeshes.push(m); } }));
     const look = (mode) => bodyMeshes.forEach((m) => {
-      const solid = mode === 'solid' || keep[mode]?.has(m);
+      const solid = mode === 'solid' || feet.has(m);
       m.material = solid ? m.userData.base0 : stage.mats.ref; m.castShadow = solid;
     });
 
-    // ---- Balance gear: dot, drop line, shadow spot, support patch ----
+    // ---- Balance gear: dot, drop line, floor projection, support patch ----
     const S = { dogShift: 0, lean: 0, stepK: 0, settle: 0, gait: false, gt: 0, dogSwing: null, humSwing: null };
     const comDot = () => {
       const g = new THREE.Group();
@@ -116,13 +116,14 @@ export default {
     };
 
     // Gait: the dog trots in place (diagonal pairs), the humanoid marches in place, swaying over the standing foot.
+    const stride = 1.2, stanceDuration = stride / 4, afterContact = 0.04;
     const gaitPose = (t) => {
       const pd = (t / 0.9) % 1;
       const pairA = pd >= 0.5, liftD = 0.075 * Math.sin(Math.PI * ((pd % 0.5) / 0.5));
       S.dogSwing = [pairA, !pairA, !pairA, pairA]; // FL, FR, HL, HR
       const feet = dog.STAND().map((f, i) => ({ ...f, y: S.dogSwing[i] ? liftD : 0 }));
       dog.pose({ body: { y: DOG.bodyY + 0.006 * Math.cos(4 * Math.PI * pd) }, feet });
-      const ph = (t / 1.2) % 1;
+      const ph = (t / stride) % 1;
       const sw = (a) => { const u = (ph - a) / 0.34; return u > 0 && u < 1 ? Math.sin(Math.PI * u) : 0; };
       const lL = sw(0.08), lR = sw(0.58);
       S.humSwing = [lL > 0, lR > 0];
@@ -130,12 +131,41 @@ export default {
       gears.forEach((g) => g.update());
     };
 
-    let lastCount = '';
+    // Hold each stance for inspection. A quarter of the humanoid's 1.2 s cycle
+    // alternates between double support and standing on one foot.
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let walking = false, lastStance = '';
+    const showStance = () => {
+      gaitPose(S.gt);
+      const foot = S.humSwing[0] ? 'right foot' : S.humSwing[1] ? 'left foot' : 'both feet';
+      const stance = `${foot}|${dogGear.inside}|${humGear.inside}`;
+      if (stance === lastStance) return;
+      lastStance = stance;
+      const position = (g) => g.inside ? 'inside' : 'outside';
+      ui.readout(`Dog, two feet · spot <b>${position(dogGear)}</b><br>Humanoid, ${foot} · spot <b>${position(humGear)}</b>`);
+    };
+    const setWalking = (play) => {
+      walking = play && !motion.matches;
+      playWalk.set(walking ? 'Pause walk' : 'Play walk');
+    };
+    const nextStance = ui.button('Next stance', () => {
+      setWalking(false);
+      // Sample just after contact so the two swinging paws have left the floor.
+      S.gt = (Math.floor(S.gt / stanceDuration) + 1) * stanceDuration + afterContact;
+      showStance();
+    });
+    const playWalk = ui.button('Play walk', () => setWalking(!walking));
+    const syncWalk = () => {
+      setWalking(false);
+      nextStance.show(S.gait);
+      if (motion.matches && document.activeElement === playWalk.btn) nextStance.btn.focus();
+      playWalk.show(S.gait && !motion.matches);
+    };
+    syncWalk();
+    motion.addEventListener('change', syncWalk);
     stage.onFrame((dt) => {
       if (S.gait) {
-        S.gt += reduceMotion ? 0 : dt; gaitPose(S.gt);
-        const n = `${S.dogSwing.filter((x) => !x).length}|${S.humSwing.filter((x) => !x).length}`;
-        if (n !== lastCount) { lastCount = n; const [d, h] = n.split('|'); ui.readout(`Feet on the ground: dog <b>${d}</b> of 4, humanoid <b>${h}</b> of 2.<br>A red spot is outside the patch: the robot tips until its next foot lands.`); }
+        if (walking) { S.gt += dt; showStance(); }
       } else gears.forEach((g) => g.update());
     });
 
@@ -217,7 +247,7 @@ export default {
     labels();
 
     const reset = () => {
-      S.gait = false; S.dogSwing = S.humSwing = null; S.gt = 0; lastCount = '';
+      S.gait = false; S.dogSwing = S.humSwing = null; S.gt = 0; lastStance = '';
       tapOn = false; pushBtn.show(false); ui.hint(''); ui.readout('');
       arrows.forEach((a) => { a.visible = false; }); pushing = false;
       standStill(); labels(); look('solid');
@@ -253,9 +283,9 @@ export default {
           leave: () => { tapOn = false; pushBtn.show(false); ui.hint(''); } },
         { text: STEP_TEXT[3],
           enter: async () => { const my = ++epoch; reset(); stage.focus(dog.root, hum.root); gearsShow({ dot: true, patch: true }); gears.forEach((g) => { g.dot.scale.setScalar(1); g.patchOk.opacity = 0.3; });
-            S.gait = true; look('legs');
-            await stage.fit([dog.root, hum.root], FLOOR()[1], { margin: 0.8, duration: 1.0 }); if (my !== epoch) return; },
-          leave: () => { S.gait = false; S.dogSwing = S.humSwing = null; standStill(); look('solid'); } },
+            S.gait = true; S.gt = afterContact; look('feet'); syncWalk(); showStance();
+            await stage.fit([dog.root, hum.root], [0.25, 3, 1], { margin: 0.84, duration: 1.0 }); if (my !== epoch) return; },
+          leave: () => { S.gait = false; syncWalk(); S.dogSwing = S.humSwing = null; standStill(); look('solid'); } },
         { text: STEP_TEXT[4],
           enter: async () => { const my = ++epoch; reset(); stage.focus(dog.root, hum.root); gearsShow({ dot: true, patch: true }); gears.forEach((g) => { g.dot.scale.setScalar(1); g.patchOk.opacity = 0.3; });
             labels('named');
@@ -264,7 +294,7 @@ export default {
             await shot(...WIDE(), 1.0); if (my !== epoch) return; },
           leave: () => { tapOn = false; pushBtn.show(false); ui.hint(''); } },
       ],
-      dispose() { offClick(); },
+      dispose() { motion.removeEventListener('change', syncWalk); offClick(); },
     };
   },
 };
