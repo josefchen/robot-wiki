@@ -1,12 +1,14 @@
 ---
 title: "Kinematics"
-description: "How joint angles place a robot's hand and how to run that map backwards: transforms, Denavit-Hartenberg parameters, the Jacobian, singularities and IK solvers."
+description: "Calculate a robot hand’s position from joint angles, check it on a moving arm and work backwards with inverse kinematics. Includes the Jacobian and singularities."
 domain: classical
 slug: kinematics
 order: 1
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-15"
 citations:
+  - hauser-planar-kinematics
+  - hauser-planar-inverse
   - isaaclab-tilted-heading-2026
   - lavalle-2006
   - whitney-1969
@@ -60,11 +62,34 @@ import { DhParameterTable } from '@/components/mdx/dh-parameter-table';
 
 import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
-Kinematics describes the geometry of robot motion. <Term id="forward-kinematics">Forward kinematics</Term> is the problem of finding the pose of the hand given the joint angles, and <Term id="inverse-kinematics">inverse kinematics</Term> is the problem of finding joint angles for a desired hand pose. There might be no solution, one solution or many solutions <Cite id="modern-robotics-2017" />.
+Robot kinematics describes motion using geometry. Forward kinematics starts with the joint angles and finds where the hand is and which way it points. Inverse kinematics starts with a target and asks which joint angles would put the hand there <Cite id="modern-robotics-2017" />.
 
-<Image id="ur16e-cobot-arm-2020" />
+## How do you calculate the hand position?
+
+Measure the shoulder angle from the right. Each other joint turns relative to the link before it. Counterclockwise turns are positive.
+
+Select **Right angle** below. The shoulder turns 90°, placing the elbow 1 unit ahead. The elbow turns −90°, so the forearm points right again. With the wrist straight, the forearm and hand reach 0.75 + 0.55 = 1.30 units right. The hand lands at **(1.30, 1.00)**, measured from the shoulder.
 
 <PlanarFkArm className="my-6" />
+
+Move only the shoulder to 0°. The upper arm now points right. The elbow still turns −90°, so the second link points back. The hand lands at **(1.00, −1.30)**.
+
+### The two-link formula
+
+With the wrist straight, the forearm and hand act as one link. Call the two lengths $L_1$ and $L_2$. The first link points at the shoulder angle $q_1$. To get the second link’s direction, add the elbow turn $q_2$ to the shoulder angle <Cite id="hauser-planar-kinematics" />.
+
+Multiply each length by the cosine of its direction for the distance right and by the sine for the distance ahead. Add the distances along each axis.
+
+$$
+\begin{aligned}
+x &= L_1\cos q_1 + L_2\cos(q_1+q_2) \\
+y &= L_1\sin q_1 + L_2\sin(q_1+q_2)
+\end{aligned}
+$$
+
+See the equation above Figure 2 in [Kris Hauser’s derivation](https://motion.cs.illinois.edu/RoboticSystems/Kinematics.html#Canonical-examples). Set the base offset $L_0$ to zero because we started at the shoulder. Bend the wrist and the hand needs its own term at the sum of all three angles.
+
+<Image id="ur16e-cobot-arm-2020" />
 
 ## Forward kinematics has one answer, found by multiplication
 
@@ -74,7 +99,7 @@ $$
 T = \begin{bmatrix} R & p \\ 0 & 1 \end{bmatrix}
 $$
 
-Multiplying the link transformation matrices, one for each joint, starting at the base and ending at the tool frame, gives the pose of the gripper relative to the base <Cite id="modern-robotics-2017" />:
+Start at the base and multiply the link transformations in order. The result gives the gripper’s position and orientation relative to the base. This is <Term id="forward-kinematics">forward kinematics</Term> <Cite id="modern-robotics-2017" />.
 
 $$
 T_0^{n}(q) = T_0^1(q_1)\,T_1^2(q_2)\,\cdots\,T_{n-1}^{n}(q_n)
@@ -116,7 +141,13 @@ Also: manipulability <Cite id="yoshikawa-1985" />, task priority <Cite id="sicil
 
 ## Inverse kinematics has many answers, or none
 
-Inverse kinematics refers to the process of computing the joints $q$ so that the forward kinematics $k(q)$ achieves a target pose $x_d$. Some poses may be unreachable, while others may have an elbow-up and elbow-down solution, and with seven joints, infinitely many solutions <Cite id="modern-robotics-2017" />.
+Put a cup 1.30 units right and 1.00 unit ahead of the shoulder. Keep the wrist straight. Can the elbow bend either way and still put the hand at the cup?
+
+[The two-link inverse calculation](https://motion.cs.illinois.edu/RoboticSystems/InverseKinematics.html#2R-manipulator) gives two elbow angles for this position, −90° and +90° <Cite id="hauser-planar-inverse" />. The first needs a shoulder angle of 90°, the **Right angle** pose above. The second needs about −14.9°. The shoulder slider stops at 0°, so only the first solution fits this arm.
+
+Move the cup 2.40 units from the shoulder and no choice of angles will work. The three links reach only 2.30 units even when straight.
+
+Finding joint angles $q$ that give a target pose $k(q) = x_d$ is called <Term id="inverse-kinematics">inverse kinematics</Term>. A target can have no solution, one solution or many <Cite id="modern-robotics-2017" />.
 
 <ExplainerFigure id="reaching" />
 

@@ -7,6 +7,20 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'hauser-planar-inverse',
+    title: 'Robotic Systems, Chapter 6. Inverse Kinematics',
+    authors: ['Kris Hauser'], year: 'n.d.', accessedOn: '2026-12-15',
+    venue: 'University of Illinois Urbana-Champaign, Analytical IK in 2D, 2R manipulator',
+    url: 'https://motion.cs.illinois.edu/RoboticSystems/InverseKinematics.html#2R-manipulator', type: 'docs',
+  },
+  {
+    id: 'hauser-planar-kinematics',
+    title: 'Robotic Systems, Chapter 5. Robot Kinematics',
+    authors: ['Kris Hauser'], year: 'n.d.', accessedOn: '2026-12-15',
+    venue: 'University of Illinois Urbana-Champaign, Canonical examples, Figure 2',
+    url: 'https://motion.cs.illinois.edu/RoboticSystems/Kinematics.html#Canonical-examples', type: 'docs',
+  },
+  {
     id: 'nav2-composite-progress-2026', title: 'CompositeProgressChecker, a progress checker made of nested progress checker plugins',
     authors: ['Guillaume Doisy'], year: 2026, venue: 'Navigation2 change 6902',
     url: 'https://github.com/ros-navigation/navigation2/commit/d72deff728be47c5ecc417417f12ce8415a44118', type: 'docs',

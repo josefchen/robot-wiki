@@ -852,10 +852,24 @@ describe('reader questions in prose search', () => {
       const hits = await searchPagefind(async () => ({ results: [] }), query);
       expect(hits).toEqual([{
         url: '/classical/kinematics/', title: 'Kinematics',
-        excerpt: "How joint angles place a robot's hand, and the reverse.",
+        excerpt: 'Where will the hand land?',
       }]);
     },
   );
+
+  it('links a two-link position question to the calculation and leaves inverse and velocity questions alone', async () => {
+    const ask = (text: string) => searchPagefind(async () => ({ results: [] }), text);
+    for (const q of ['forward kinematics example', 'Where is the tip of a 2-link arm given the joint angles?']) {
+      expect((await ask(q))[0]).toMatchObject({
+        url: '/classical/kinematics/#how-do-you-calculate-the-hand-position',
+        excerpt: expect.stringContaining('1.30 units right'),
+        source: { url: 'https://motion.cs.illinois.edu/RoboticSystems/Kinematics.html#Canonical-examples' },
+      });
+    }
+    for (const q of ['2 link arm inverse kinematics', 'hand position and velocity from joint angles for a two-link arm', 'forward kinematics example with six joints']) {
+      expect(await ask(q)).toEqual([]);
+    }
+  });
 
   it('keeps a full phrase title ahead of a qualified match and rejects unrelated qualifiers', async () => {
     const query = 'robotic kinematics';
@@ -935,7 +949,7 @@ describe('reader questions in prose search', () => {
       }],
     });
     expect((await searchPagefind(lookup, query))[0].excerpt)
-      .toBe("How joint angles place a robot's hand, and the reverse.");
+      .toBe('Where will the hand land?');
   });
 
   it('uses the complete heading for a matching table and excludes later sections', async () => {

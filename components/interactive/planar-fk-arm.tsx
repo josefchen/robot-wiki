@@ -57,8 +57,9 @@ const GESTURE_GAP_MS = 600;
 const EASE_S = 0.32;
 const REACH = totalReach(LINK_LENGTHS);
 
-type PoseId = 'up' | 'out' | 'tuck';
+type PoseId = 'right-angle' | 'up' | 'out' | 'tuck';
 const POSES: readonly (Preset<PoseId> & { angles: readonly number[] })[] = [
+  { id: 'right-angle', label: 'Right angle', angles: [90, -90, 0] },
   { id: 'up', label: 'Reach up', angles: [95, -10, -5] },
   { id: 'out', label: 'Reach out', angles: [30, -20, -10] },
   { id: 'tuck', label: 'Tuck in', angles: [100, -140, -60] },
@@ -76,8 +77,9 @@ const samePose = (a: readonly number[], b: readonly number[]) => a.every((v, i) 
 export function readoutFor(angles: readonly number[]): string {
   const { x, y } = planarForwardKinematics(LINK_LENGTHS, angles).effector;
   const across = Math.abs(x) < 0.005 ? 'level with the shoulder' : `${Math.abs(x).toFixed(2)} ${x < 0 ? 'left' : 'right'}`;
-  const out = Math.abs(y) < 0.005 ? 'level' : `${Math.abs(y).toFixed(2)} ${y < 0 ? 'back' : 'out'}`;
-  return `Shoulder ${Math.round(angles[0])} degrees · hand ${across}, ${out} from the shoulder, in upper-arm lengths`;
+  const out = Math.abs(y) < 0.005 ? 'level' : `${Math.abs(y).toFixed(2)} ${y < 0 ? 'back' : 'ahead'}`;
+  const [shoulder, elbow, wrist] = angles.map(Math.round);
+  return `Shoulder ${shoulder}, elbow ${elbow}, wrist ${wrist} degrees · hand ${across}, ${out} in upper-arm lengths`;
 }
 
 /** The figure's moving parts, grouped so the arm's links and pen keep their test ids. */
@@ -132,6 +134,7 @@ export function PlanarFkArm({ className }: { className?: string }) {
   }, [angles]);
 
 
+  // Both readouts describe the selected pose. Only the drawing eases towards it.
   const { effector } = planarForwardKinematics(LINK_LENGTHS, angles);
   const turnDeg = angles[0] - ghost[0];
   const onlyShoulderTurned = turnDeg !== 0 && angles[1] === ghost[1] && angles[2] === ghost[2];
@@ -171,7 +174,7 @@ export function PlanarFkArm({ className }: { className?: string }) {
       figureId="planar-fk-arm"
       className={className}
       kicker="Forward kinematics"
-      heading="Turn the shoulder and everything beyond it swings along"
+      heading="The shoulder turns the whole arm"
       controls={
         <>
           <PresetGroup label="Pose the whole arm" presets={POSES} value={pose} onChange={choosePose} testId="fk-pose" />
@@ -229,7 +232,7 @@ export function PlanarFkArm({ className }: { className?: string }) {
         <AnatomyStage
           viewWidth={WIDTH}
           hint="Faint lines: the pose before the turn. Curve: the pen's path"
-          readout={readoutFor(shown)}
+          readout={readoutFor(angles)}
           status="Schematic; grid square: half a link"
           data-testid="fk-stage-frame"
         >
@@ -270,7 +273,7 @@ export function PlanarFkArm({ className }: { className?: string }) {
           </Stage>
         </AnatomyStage>
       }
-      caption="A robot works out where its hand is by adding up each joint's turn, from shoulder to fingertip."
+      caption="Add the joint turns to find the direction of each link. Then follow each link in that direction for its full length."
       method={
         <>
           <p>

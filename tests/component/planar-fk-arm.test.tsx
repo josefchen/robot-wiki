@@ -107,8 +107,8 @@ describe('arm plotting table model', () => {
   });
 
   it('reads the pose in plain words', () => {
-    expect(readoutFor([...DEFAULT_ANGLES_DEG])).toBe('Shoulder 110 degrees · hand 0.45 right, 1.89 out from the shoulder, in upper-arm lengths');
-    expect(readoutFor([150, -45, -35])).toMatch(/^Shoulder 150 degrees · hand \d\.\d\d left, \d\.\d\d out from the shoulder, in upper-arm lengths$/);
+    expect(readoutFor([...DEFAULT_ANGLES_DEG])).toBe('Shoulder 110, elbow -45, wrist -35 degrees · hand 0.45 right, 1.89 ahead in upper-arm lengths');
+    expect(readoutFor([150, -45, -35])).toMatch(/^Shoulder 150, elbow -45, wrist -35 degrees · hand \d\.\d\d left, \d\.\d\d ahead in upper-arm lengths$/);
     for (const angles of [[...DEFAULT_ANGLES_DEG], [0, 180, 0], [180, -90, 0]]) {
       expect(symbolHits(readoutFor(angles))).toEqual([]);
     }
@@ -249,6 +249,16 @@ describe('PlanarFkArm', () => {
     expect(svg.textContent).toBe('');
   });
 
+  it('lets a reader check the two-link example and turn only the shoulder', async () => {
+    const user = userEvent.setup();
+    render(<PlanarFkArm />);
+    await user.click(screen.getByRole('button', { name: 'Right angle' }));
+    expect([1, 2, 3].map(i => readout(`fk-theta-${i}`))).toEqual(['90°', '-90°', '0°']);
+    expect([readout('fk-ee-x'), readout('fk-ee-y')]).toEqual(['+1.30', '+1.00']);
+    fireEvent.change(screen.getByRole('slider', { name: /shoulder joint/i }), { target: { value: '0' } });
+    expect([readout('fk-ee-x'), readout('fk-ee-y')]).toEqual(['+1.00', '-1.30']);
+  });
+
   it('keeps the pose before a preset faint and marks the preset chosen', async () => {
     const user = userEvent.setup();
     const { container } = render(<PlanarFkArm />);
@@ -275,6 +285,9 @@ describe('PlanarFkArm', () => {
       const mid = Number(arm()!.split(' ')[0]);
       expect(mid).toBeGreaterThan(110);
       expect(mid).toBeLessThan(150);
+      // The diagram is still moving, but the reader already chose this position.
+      expect(container.querySelector('[data-readout]')?.textContent).toBe(readoutFor([150, -45, -35]));
+      expect(readout('fk-theta-1')).toBe('150°');
       await act(async () => { vi.advanceTimersByTime(3000); });
       expect(arm()).toBe('150.0 -45.0 -35.0');
       expect(container.querySelector('[data-readout]')?.textContent).toBe(readoutFor([150, -45, -35]));

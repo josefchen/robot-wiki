@@ -9,6 +9,18 @@ import {
 const UNIT = [1, 1, 1];
 
 describe('planarForwardKinematics', () => {
+  it('reaches the cup from two elbow bends when the shoulder limit is removed', () => {
+    const bearing = Math.atan2(1, 1.3) * 180 / Math.PI;
+    // Reflect the first upper arm across the line from the shoulder to the cup.
+    const reflected = 2 * bearing - 90;
+    expect(reflected).toBeCloseTo(-14.9, 1);
+    for (const angles of [[90, -90, 0], [reflected, 90, 0]]) {
+      const { effector } = planarForwardKinematics(LINK_LENGTHS, angles);
+      expect(effector.x).toBeCloseTo(1.30, 10);
+      expect(effector.y).toBeCloseTo(1.00, 10);
+    }
+  });
+
   it('lays a fully extended arm along the +x axis at zero angles', () => {
     const { pivots, effector } = planarForwardKinematics(UNIT, [0, 0, 0]);
     expect(pivots).toHaveLength(3);
