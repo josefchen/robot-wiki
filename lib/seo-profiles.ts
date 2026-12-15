@@ -166,7 +166,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Action Chunking with Transformers (ACT), PACE',
     headTerm: 'action chunking',
     description:
-      'Action chunking has a robot policy predict a burst of moves at once. In ACT\'s simulation, success rose from 1% at chunk size 1 to 44% at 100.',
+      'Action chunking lets a robot predict several moves at once. See how many it executes before replanning and how ACT combines overlapping predictions.',
     queries: ['action chunking', 'action chunking with transformers', 'ACT ALOHA', 'PACE phase-aware chunk execution'],
   },
   '/manipulation/diffusion-policy/': {

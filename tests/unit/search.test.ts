@@ -696,6 +696,18 @@ describe('reader questions in prose search', () => {
     }
   });
 
+  it('keeps the tool-hanging study separate from the ACT and PACE results', async () => {
+    const ask = (text: string) => searchPagefind(async () => ({results: []}), text);
+    for (const query of ['prediction horizon vs execution horizon', 'action chunking execution horizon']) {
+      expect((await ask(query))[0]).toMatchObject({
+        url: '/manipulation/action-chunking/#can-chunks-limit-error',
+        excerpt: expect.stringMatching(/predict 16 and execute just one.*36%.*62%.*44%/),
+        source: { url: 'https://arxiv.org/html/2507.09061v5#S3.F5' },
+      });
+    }
+    expect(await ask('action chunking execution horizon for diffusion policy')).toEqual([]);
+  });
+
   it('returns the exact directory passage without issuing word-by-word lookups', async () => {
     const query = 'Can a robot reach the same cup with its elbow up or down?';
     const lookup = async (word: string) => {
