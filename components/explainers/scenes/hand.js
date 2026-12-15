@@ -16,15 +16,18 @@ const GOAL = -90 * DEG;                            // the key's goal: a quarter 
 const RELAX = { index: [0.06, 0.12, 0.2, 0.12], middle: [0, 0.1, 0.18, 0.1], ring: [-0.05, 0.12, 0.2, 0.12], little: [-0.1, 0.14, 0.22, 0.14], thumb: [-0.25, 0.35, 0.15, 0.1] };
 
 // A flat key: bow and toothed blade in the local xy plane, blade hanging along -y, thickness along z.
-function makeKey(mat) {
-  const g = new THREE.Group();
+function keyGeometry() {
   const ext = { depth: 0.0022, bevelEnabled: true, bevelThickness: 0.0004, bevelSize: 0.0005, bevelSegments: 2, curveSegments: 28 };
   const bow = new THREE.Shape(); bow.absarc(0, 0, 0.0125, 0, Math.PI * 2, false);
   const hole = new THREE.Path(); hole.absarc(0, 0.0045, 0.0033, 0, Math.PI * 2, true); bow.holes.push(hole);
   const blade = new THREE.Shape();
   const P = [[-0.0045, -0.009], [0.0045, -0.009], [0.0045, -0.017], [0.0028, -0.021], [0.0045, -0.025], [0.0022, -0.029], [0.0045, -0.033], [0.0026, -0.037], [0.0045, -0.041], [0.0032, -0.046], [0.0, -0.05], [-0.0036, -0.047], [-0.0036, -0.017], [-0.0045, -0.016]];
   blade.moveTo(...P[0]); P.slice(1).forEach((p) => blade.lineTo(...p)); blade.closePath();
-  const meshes = [bow, blade].map((s) => { const geo = new THREE.ExtrudeGeometry(s, ext); geo.translate(0, 0, -0.0011); return shapes.mesh(geo, mat); });
+  return [bow, blade].map((s) => new THREE.ExtrudeGeometry(s, ext).translate(0, 0, -0.0011));
+}
+function makeKey(parts, mat) {
+  const g = new THREE.Group();
+  const meshes = parts.map((geo) => shapes.mesh(geo, mat));
   g.add(...meshes);
   g.setMat = (m) => meshes.forEach((x) => { x.material = m; });
   return g;
@@ -87,8 +90,12 @@ export default {
     // ---------- The clamp ----------
     const grip = makeGripper(stage, { pad: 'flat', fingerLength: 0.08 });
     stage.world.add(grip.root);
-    const gripKey = makeKey(M.clay); grip.root.add(gripKey); keyTurn(gripKey, 0);
-    const gripGhost = makeKey(M.ref); grip.root.add(gripGhost); keyTurn(gripGhost, GOAL); gripGhost.position.y = KEY_DROP;
+    await breathe();
+    // The four keys differ only in pose and material. Extrude the bow and
+    // blade once per scene, then give each copy its own movable meshes.
+    const keyParts = keyGeometry();
+    const gripKey = makeKey(keyParts, M.clay); grip.root.add(gripKey); keyTurn(gripKey, 0);
+    const gripGhost = makeKey(keyParts, M.ref); grip.root.add(gripGhost); keyTurn(gripGhost, GOAL); gripGhost.position.y = KEY_DROP;
     gripGhost.traverse((o) => { o.castShadow = false; });
     await breathe();
 
@@ -97,8 +104,8 @@ export default {
     await breathe();
     const mount = shapes.mesh(shapes.cylinder(0.04, 0.008, 40), M.dark); mount.position.y = -0.043; hand.root.add(mount);
     stage.world.add(hand.root);
-    const handKey = makeKey(M.clay); hand.hand.add(handKey); handKey.position.copy(Q); keyTurn(handKey, 0);
-    const handGhost = makeKey(M.ref); hand.hand.add(handGhost); handGhost.position.copy(Q); keyTurn(handGhost, GOAL);
+    const handKey = makeKey(keyParts, M.clay); hand.hand.add(handKey); handKey.position.copy(Q); keyTurn(handKey, 0);
+    const handGhost = makeKey(keyParts, M.ref); hand.hand.add(handGhost); handGhost.position.copy(Q); keyTurn(handGhost, GOAL);
     handGhost.traverse((o) => { o.castShadow = false; });
     const keyMats = { plain: M.focus, ok: stage.material('ok'), fail: stage.material('fail') };
     await breathe();

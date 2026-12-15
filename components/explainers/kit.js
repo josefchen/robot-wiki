@@ -51,9 +51,14 @@ function supportPoints(geo) {
   const n = SUPPORT_DIRS.length, top = new Float64Array(n).fill(-Infinity), at = new Uint32Array(n);
   for (let i = 0; i < pos.count; i += 1) {
     const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
-    for (let k = 0; k < n; k += 1) {
-      const [a, b, c] = SUPPORT_DIRS[k], d = a * x + b * y + c * z;
+    // The cube directions are in lexicographic order, so opposite directions
+    // occupy mirrored indices. One projection gives both extrema. Strict
+    // comparisons keep the first vertex on a tie, including on flat faces.
+    for (let k = 0; k < n / 2; k += 1) {
+      const dir = SUPPORT_DIRS[k], opposite = n - 1 - k;
+      const d = dir[0] * x + dir[1] * y + dir[2] * z;
       if (d > top[k]) { top[k] = d; at[k] = i; }
+      if (-d > top[opposite]) { top[opposite] = -d; at[opposite] = i; }
     }
   }
   const points = [...new Set(at)].map((i) => new THREE.Vector3().fromBufferAttribute(pos, i));
@@ -77,7 +82,7 @@ export const slicer = () => {
 };
 
 const TOKENS = ['clay', 'dark', 'focus', 'fail', 'ok', 'sense', 'act', 'ref', 'ghost', 'ink', 'dim', 'paper'];
-// The face each material side casts its shadow with, as three's shadow pass picks it.
+// Match the faces Three.js uses to cast shadows for each material side.
 const SHADOW_SIDE = { [THREE.FrontSide]: THREE.BackSide, [THREE.BackSide]: THREE.FrontSide, [THREE.DoubleSide]: THREE.DoubleSide };
 
 export class Stage {
@@ -113,7 +118,7 @@ export class Stage {
     const fill = new THREE.DirectionalLight(0xffffff, 0.65);
     fill.position.set(-0.8, 0.5, -0.7);
     this.scene.add(fill);
-    // The shadow catcher hides nothing, so it writes no depth. Across a 400 m plane, depth is too coarse
+    // The floor only receives shadows, so it writes no depth. Across a 400 m plane, depth is too coarse
     // in software renderers, and floor overlays a millimetre above it lost the depth test in patches.
     this.floorMat = new THREE.ShadowMaterial({ opacity: 0.13, depthWrite: false });
     this.floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), this.floorMat);
@@ -205,9 +210,8 @@ export class Stage {
   // Without KHR_parallel_shader_compile, any call that reads GPU state waits until the queued shader
   // work is done, and a first frame that met every new program at once would stall for a long time.
   // So the compile commands are queued, a fence reports (between tasks) when the GPU has worked
-  // through them, and each program's first use then runs in a task of its own. The shadow pass draws
-  // with a depth material whose program depends on the object drawn; twins of the shadow casters,
-  // compiled into a render target, ask for the same programs.
+  // through them, and each program's first use then runs in a task of its own. To warm the depth
+  // materials too, compile a twin of each object that casts shadows into a render target.
   async warm() {
     const r = this.renderer, gl = r.getContext();
     const twins = new THREE.Object3D();
