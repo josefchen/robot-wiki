@@ -26,7 +26,7 @@
     },
     "classical/control": {
       "published": "2026-08-11T21:27:51Z",
-      "modified": "2026-12-06T04:54:51Z"
+      "modified": "2026-12-15T13:44:27Z"
     },
     "classical/grasp-planning": {
       "published": "2026-08-11T21:27:51Z",
@@ -66,11 +66,11 @@
     },
     "data-hardware/data-bottleneck": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-12-06T09:12:27Z"
+      "modified": "2026-12-15T13:44:27Z"
     },
     "data-hardware/data-market": {
       "published": "2026-11-14T20:33:02Z",
-      "modified": "2026-12-12T20:45:57Z"
+      "modified": "2026-12-15T13:41:10Z"
     },
     "data-hardware/datasets": {
       "published": "2026-08-09T19:01:27Z",
@@ -78,7 +78,7 @@
     },
     "data-hardware/evaluation-crisis": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-12-12T20:01:02Z"
+      "modified": "2026-12-15T13:44:27Z"
     },
     "data-hardware/hardware-taxonomy": {
       "published": "2026-08-09T19:01:27Z",
@@ -90,7 +90,7 @@
     },
     "data-hardware/open-source-robotics": {
       "published": "2026-12-05T04:06:14Z",
-      "modified": "2026-12-12T20:54:01Z"
+      "modified": "2026-12-15T13:41:10Z"
     },
     "data-hardware/research-arms-compared": {
       "published": "2026-11-15T08:48:08Z",
@@ -110,11 +110,11 @@
     },
     "data-hardware/teleop-rigs": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-12-06T19:56:42Z"
+      "modified": "2026-12-15T13:44:27Z"
     },
     "frontier/agentic-robotics": {
       "published": "2026-12-12T20:45:57Z",
-      "modified": "2026-12-12T22:47:13Z"
+      "modified": "2026-12-15T13:48:43Z"
     },
     "frontier/bear-case": {
       "published": "2026-08-12T16:33:06Z",
@@ -142,7 +142,7 @@
     },
     "frontier/zero-shot-and-one-shot": {
       "published": "2026-12-04T17:36:19Z",
-      "modified": "2026-12-12T21:40:38Z"
+      "modified": "2026-12-15T13:41:10Z"
     },
     "manipulation/action-chunking": {
       "published": "2026-08-07T21:41:23Z",
@@ -150,11 +150,11 @@
     },
     "manipulation/action-spaces": {
       "published": "2026-09-24T19:27:51Z",
-      "modified": "2026-11-24T00:57:07Z"
+      "modified": "2026-12-15T13:44:27Z"
     },
     "manipulation/bc-foundations": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-06T12:36:39Z"
+      "modified": "2026-12-15T13:44:27Z"
     },
     "manipulation/comparison-matrix": {
       "published": "2026-08-08T21:15:16Z",
@@ -206,7 +206,7 @@
     },
     "manipulation/testing-a-student-policy": {
       "published": "2026-12-05T03:10:59Z",
-      "modified": "2026-12-05T03:28:57Z"
+      "modified": "2026-12-15T13:44:27Z"
     },
     "manipulation/vla-models": {
       "published": "2026-08-08T21:15:16Z",
@@ -230,7 +230,7 @@
     },
     "rl-sim2real/offline-rl": {
       "published": "2026-09-24T19:27:51Z",
-      "modified": "2026-12-06T04:54:51Z"
+      "modified": "2026-12-15T13:44:27Z"
     },
     "rl-sim2real/parallel-sim-rl": {
       "published": "2026-08-08T21:15:16Z",
@@ -291,31 +291,31 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-15T13:45:38Z"
+      "modified": "2026-12-15T13:48:43Z"
     },
     "/manipulation/": {
-      "modified": "2026-12-12T23:57:27Z"
+      "modified": "2026-12-15T13:45:38Z"
     },
     "/classical/": {
       "modified": "2026-12-15T13:45:38Z"
     },
     "/rl-sim2real/": {
-      "modified": "2026-12-12T23:57:27Z"
+      "modified": "2026-12-15T13:45:38Z"
     },
     "/world-models/": {
-      "modified": "2026-12-12T23:57:27Z"
+      "modified": "2026-12-15T13:45:38Z"
     },
     "/frontier/": {
-      "modified": "2026-12-12T23:57:27Z"
+      "modified": "2026-12-15T13:45:38Z"
     },
     "/data-hardware/": {
-      "modified": "2026-12-12T23:57:27Z"
+      "modified": "2026-12-15T13:45:38Z"
     },
     "/adjacent/": {
-      "modified": "2026-12-12T23:57:27Z"
+      "modified": "2026-12-15T13:45:38Z"
     },
     "/now/": {
-      "modified": "2026-12-12T22:34:46Z"
+      "modified": "2026-12-15T13:41:10Z"
     },
     "/market-map/": {
       "modified": "2026-12-12T22:03:00Z"
@@ -336,7 +336,7 @@
       "modified": "2026-12-12T23:31:13Z"
     },
     "/glossary/": {
-      "modified": "2026-12-12T21:40:38Z"
+      "modified": "2026-12-15T13:41:10Z"
     },
     "/robots-in-3d/": {
       "modified": "2026-12-06T14:59:03Z"
