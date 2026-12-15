@@ -34,7 +34,7 @@
     },
     "classical/kinematics": {
       "published": "2026-08-10T18:55:42Z",
-      "modified": "2026-12-06T04:54:51Z"
+      "modified": "2026-12-15T13:45:38Z"
     },
     "classical/lighting-and-robot-vision": {
       "published": "2026-12-04T23:16:22Z",
@@ -291,13 +291,13 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-12T23:57:27Z"
+      "modified": "2026-12-15T13:45:38Z"
     },
     "/manipulation/": {
       "modified": "2026-12-12T23:57:27Z"
     },
     "/classical/": {
-      "modified": "2026-12-12T23:57:27Z"
+      "modified": "2026-12-15T13:45:38Z"
     },
     "/rl-sim2real/": {
       "modified": "2026-12-12T23:57:27Z"
@@ -345,16 +345,16 @@
       "modified": "2026-12-12T22:03:00Z"
     },
     "/changes/": {
-      "modified": "2026-12-12T23:57:27Z"
+      "modified": "2026-12-15T13:45:38Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"
     },
     "/about/": {
-      "modified": "2026-12-12T23:57:27Z"
+      "modified": "2026-12-15T13:45:38Z"
     },
     "/a-z/": {
-      "modified": "2026-12-12T23:57:27Z"
+      "modified": "2026-12-15T13:45:38Z"
     }
   }
 }
