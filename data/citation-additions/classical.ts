@@ -7,6 +7,13 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'hauser-planar-inverse',
+    title: 'Robotic Systems, Chapter 6. Inverse Kinematics',
+    authors: ['Kris Hauser'], year: 'n.d.', accessedOn: '2026-12-15',
+    venue: 'University of Illinois Urbana-Champaign, Analytical IK in 2D, 2R manipulator',
+    url: 'https://motion.cs.illinois.edu/RoboticSystems/InverseKinematics.html#2R-manipulator', type: 'docs',
+  },
+  {
     id: 'hauser-planar-kinematics',
     title: 'Robotic Systems, Chapter 5. Robot Kinematics',
     authors: ['Kris Hauser'], year: 'n.d.', accessedOn: '2026-12-15',

@@ -77,9 +77,9 @@ const samePose = (a: readonly number[], b: readonly number[]) => a.every((v, i) 
 export function readoutFor(angles: readonly number[]): string {
   const { x, y } = planarForwardKinematics(LINK_LENGTHS, angles).effector;
   const across = Math.abs(x) < 0.005 ? 'level with the shoulder' : `${Math.abs(x).toFixed(2)} ${x < 0 ? 'left' : 'right'}`;
-  const out = Math.abs(y) < 0.005 ? 'level' : `${Math.abs(y).toFixed(2)} ${y < 0 ? 'back' : 'out'}`;
+  const out = Math.abs(y) < 0.005 ? 'level' : `${Math.abs(y).toFixed(2)} ${y < 0 ? 'back' : 'ahead'}`;
   const [shoulder, elbow, wrist] = angles.map(Math.round);
-  return `Shoulder ${shoulder}, elbow ${elbow}, wrist ${wrist} degrees · hand ${across}, ${out} from the shoulder, in upper-arm lengths`;
+  return `Shoulder ${shoulder}, elbow ${elbow}, wrist ${wrist} degrees · hand ${across}, ${out} in upper-arm lengths`;
 }
 
 /** The figure's moving parts, grouped so the arm's links and pen keep their test ids. */
@@ -134,6 +134,7 @@ export function PlanarFkArm({ className }: { className?: string }) {
   }, [angles]);
 
 
+  // Both readouts describe the selected pose. Only the drawing eases towards it.
   const { effector } = planarForwardKinematics(LINK_LENGTHS, angles);
   const turnDeg = angles[0] - ghost[0];
   const onlyShoulderTurned = turnDeg !== 0 && angles[1] === ghost[1] && angles[2] === ghost[2];
@@ -231,7 +232,7 @@ export function PlanarFkArm({ className }: { className?: string }) {
         <AnatomyStage
           viewWidth={WIDTH}
           hint="Faint lines: the pose before the turn. Curve: the pen's path"
-          readout={readoutFor(shown)}
+          readout={readoutFor(angles)}
           status="Schematic; grid square: half a link"
           data-testid="fk-stage-frame"
         >

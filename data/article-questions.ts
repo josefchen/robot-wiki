@@ -176,7 +176,9 @@ const questions: readonly ArticleQuestion[] = [
       'Two elbow poses reach the same cup. Does one local joint-speed calculation tell me all the poses?',
       'Can the gripper reach the same cup with the elbow bent the other way?',
     ],
-    citations: ['modern-robotics-2017'],
+    answerExcerpt: 'An unconstrained two-link arm can often reach the same point with the elbow bent either way. Joint limits can rule out one solution. In the cup example, the second solution needs a shoulder angle of about −14.9°, below the slider’s 0° limit.',
+    citations: ['modern-robotics-2017', 'hauser-planar-inverse'],
+    source: { label: 'Two-link inverse calculation', url: 'https://motion.cs.illinois.edu/RoboticSystems/InverseKinematics.html#2R-manipulator' },
   },
   {
     label: 'What share of a robot dataset sale does the seller receive?',

@@ -28,7 +28,7 @@ describe('question sources in llms-full.txt', () => {
       ['helix-2025'], ['openpi-repo-2024'],
       ['gello-assembly-guide', 'gello-2023'], ['trossen-widowx-ai-2026', 'trossen-wxai-docs-2026'],
       ['knowledge-insulation-paper-2025'], ['worldsimprobe-2026'], ['veo-world-simulator-2025', 'worldgym-2025'],
-      ['hauser-planar-kinematics'], ['modern-robotics-2017'],
+      ['hauser-planar-kinematics'], ['modern-robotics-2017', 'hauser-planar-inverse'],
       ['roboticscenter-seller-terms', 'ay-robots-dataset-marketplace'],
       ['robot-harness-study-2026', 'orchestrating-policies-2026'],
       ['aa-robotics-2026', 'aa-robotics-astra-2026', 'six-easy-tasks-2026', 'six-easy-runs-2026'],

@@ -107,8 +107,8 @@ describe('arm plotting table model', () => {
   });
 
   it('reads the pose in plain words', () => {
-    expect(readoutFor([...DEFAULT_ANGLES_DEG])).toBe('Shoulder 110, elbow -45, wrist -35 degrees · hand 0.45 right, 1.89 out from the shoulder, in upper-arm lengths');
-    expect(readoutFor([150, -45, -35])).toMatch(/^Shoulder 150, elbow -45, wrist -35 degrees · hand \d\.\d\d left, \d\.\d\d out from the shoulder, in upper-arm lengths$/);
+    expect(readoutFor([...DEFAULT_ANGLES_DEG])).toBe('Shoulder 110, elbow -45, wrist -35 degrees · hand 0.45 right, 1.89 ahead in upper-arm lengths');
+    expect(readoutFor([150, -45, -35])).toMatch(/^Shoulder 150, elbow -45, wrist -35 degrees · hand \d\.\d\d left, \d\.\d\d ahead in upper-arm lengths$/);
     for (const angles of [[...DEFAULT_ANGLES_DEG], [0, 180, 0], [180, -90, 0]]) {
       expect(symbolHits(readoutFor(angles))).toEqual([]);
     }
@@ -285,6 +285,9 @@ describe('PlanarFkArm', () => {
       const mid = Number(arm()!.split(' ')[0]);
       expect(mid).toBeGreaterThan(110);
       expect(mid).toBeLessThan(150);
+      // The diagram is still moving, but the reader already chose this position.
+      expect(container.querySelector('[data-readout]')?.textContent).toBe(readoutFor([150, -45, -35]));
+      expect(readout('fk-theta-1')).toBe('150°');
       await act(async () => { vi.advanceTimersByTime(3000); });
       expect(arm()).toBe('150.0 -45.0 -35.0');
       expect(container.querySelector('[data-readout]')?.textContent).toBe(readoutFor([150, -45, -35]));

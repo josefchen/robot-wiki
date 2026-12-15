@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { waitForHydration } from './interaction-ready';
 
 test.describe('a phone before scripts load', () => {
   test.use({ javaScriptEnabled: false });
@@ -72,9 +73,10 @@ test('the right-angle example predicts both hand positions on a phone', async ({
   await page.goto('/classical/kinematics/#how-do-you-calculate-the-hand-position');
   const arm = page.locator('[data-figure-frame="planar-fk-arm"]');
   const rightAngle = arm.getByRole('button', { name: 'Right angle' });
+  await waitForHydration(rightAngle);
   await rightAngle.press('Enter');
   await expect(rightAngle).toHaveAttribute('aria-pressed', 'true');
-  await expect(arm.locator('[data-readout]')).toContainText('1.30 right, 1.00 out');
+  await expect(arm.locator('[data-readout]')).toContainText('1.30 right, 1.00 ahead');
   await arm.locator('#fk-joint-1').press('Home');
   await expect(arm.locator('[data-readout]')).toContainText('1.00 right, 1.30 back');
   await expect(rightAngle).toHaveAttribute('aria-pressed', 'false');
@@ -86,7 +88,7 @@ test('joint angles reproduce both positions given beside the parameter table', a
   await page.goto('/classical/kinematics/');
   const figure = page.locator('[data-figure-frame="planar-fk-arm"]');
   const reachOut = figure.getByRole('button', { name: 'Reach out' });
-  await expect(reachOut).toBeEnabled();
+  await waitForHydration(reachOut);
   await reachOut.press('Enter');
   const fold = figure.locator('details').filter({ has: page.locator('#fk-joint-2') });
   if (await fold.getAttribute('open') === null) await fold.locator('summary').press('Enter');
