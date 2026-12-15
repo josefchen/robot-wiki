@@ -50,6 +50,42 @@ async function waitForScene(page: Page) {
 }
 
 test.describe('how robots work', () => {
+  test('the reader can compare support on either foot and stop walking with reduced motion', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`${ROUTE}#upright`);
+    await page.locator('[data-x="start"]').press('Enter');
+    await waitForScene(page);
+    await page.getByRole('button', { name: 'Step 4, Take a step' }).press('Enter');
+    const step = page.getByRole('button', { name: 'Next stance' });
+    const play = page.getByRole('button', { name: 'Play walk' });
+    const result = page.locator('[data-readout]');
+    await expect(play).toBeHidden();
+    await expect(result).toContainText('both feet');
+    for (const stance of ['right foot', 'both feet', 'left foot', 'both feet']) {
+      await step.press('Enter');
+      await expect(result).toContainText(stance);
+      await expect(result).toContainText('Dog, two feet · spot inside');
+      await expect(result).toContainText(stance === 'both feet' ? 'both feet · spot inside' : 'foot · spot outside');
+    }
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await play.press('Enter');
+    await expect(result).toContainText(/right foot|left foot/);
+    await page.getByRole('button', { name: 'Pause walk' }).press('Enter');
+    await expect(play).toBeVisible();
+    await play.press('Enter');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(step).toBeFocused();
+    await expect(play).toBeHidden();
+    const held = await result.innerText();
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await expect(play).toBeVisible();
+    await expect(result).toHaveText(held, { useInnerText: true });
+    await page.locator('[data-x="next"]').press('Enter');
+    await expect(step).toBeHidden();
+    await expect(play).toBeHidden();
+  });
+
   test('route metadata, heading and contents rail', async ({ page }) => {
     await page.goto(ROUTE);
     await expect(page).toHaveTitle(/How Robots Work/);

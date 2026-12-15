@@ -427,7 +427,7 @@ export default {
               }
               lastK = k;
             }, my))) return;
-            ui.readout(`The outlines mark the <b>${empty}</b> empty cells the fingertip crossed. It stopped at the first occupied cell, shown in red.`);
+            ui.readout(`The outlines mark the <b>${empty}</b> empty cells the fingertip crossed. The dark cube is the first occupied cell. That’s where the fingertip stopped.`);
           } },
       ],
       dispose() { offFrame(); },
