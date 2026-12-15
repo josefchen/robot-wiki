@@ -25,6 +25,7 @@ describe('question sources in llms-full.txt', () => {
   it('connects the published answers to their primary sources, preserving the selected source versions', () => {
     const ids = [
       ['enav-perseverance-2026'], ['asap-2025'], ['openvla-2024'], ['pace-2026'],
+      ['zhang-chunking-exploration-2025', 'act-aloha-2023'],
       ['helix-2025'], ['openpi-repo-2024'],
       ['gello-assembly-guide', 'gello-2023'], ['trossen-widowx-ai-2026', 'trossen-wxai-docs-2026'],
       ['knowledge-insulation-paper-2025'], ['worldsimprobe-2026'], ['veo-world-simulator-2025', 'worldgym-2025'],
@@ -110,9 +111,11 @@ describe('question sources in llms-full.txt', () => {
     ...chunking,
     source: [
       '---',
-      'citations: [pace-2026, asap-2025]',
+      'citations: [pace-2026, asap-2025, zhang-chunking-exploration-2025, act-aloha-2023]',
       '---',
       'A timing study asks when to plan again.',
+      '## Can chunks limit error?',
+      'The separate execution study <Cite id="zhang-chunking-exploration-2025" /> and ACT <Cite id="act-aloha-2023" />.',
       source,
     ].join('\n\n'),
   });

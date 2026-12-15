@@ -97,6 +97,17 @@ const questions: readonly ArticleQuestion[] = [
     href: '/manipulation/action-chunking/#chunk-size-trades-error-against-reaction-time',
   },
   {
+    label: 'If a robot predicts 16 moves, how many does it actually use?',
+    href: '/manipulation/action-chunking/#can-chunks-limit-error',
+    searchPhrases: [
+      'prediction horizon vs execution horizon', 'action chunking execution horizon',
+      'action chunking compounding error', 'action chunking and exploratory data collection yield exponential improvements in behavior cloning for continuous control',
+    ],
+    answerExcerpt: 'The execution horizon counts the moves used before replanning. A robot can predict 16 and execute just one. In a tool-hanging simulation, the same 16-move predictor succeeded about 36% of the time with one move executed, 62% with eight and 44% with all 16.',
+    citations: ['zhang-chunking-exploration-2025', 'act-aloha-2023'],
+    source: { label: 'Tool-hanging results in Figure 5', url: 'https://arxiv.org/html/2507.09061v5#S3.F5' },
+  },
+  {
     label: 'What do System 1 and System 2 do in a humanoid robot?',
     href: '/manipulation/hierarchical/#two-speeds-in-one-system',
     searchPhrases: ['System 1 System 2', 'System 1 and System 2 robotics'],

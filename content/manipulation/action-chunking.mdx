@@ -5,7 +5,7 @@ domain: manipulation
 slug: action-chunking
 order: 2
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-15"
 citations:
   - dagger-2011
   - act-aloha-2023
@@ -60,15 +60,27 @@ import { ChunkSizeCurve } from '@/components/interactive/chunk-size-curve';
 import { LatencyComparison } from '@/components/interactive/latency-comparison';
 import { PolicyChunkingTable } from '@/components/mdx/policy-chunking-table';
 
-With <Term id="action-chunking">action chunking</Term>, a robot policy predicts a short burst of future actions, a chunk, instead of one move at a time <Cite id="act-aloha-2023" />.
+With [action chunking](#can-chunks-limit-error), a robot policy predicts several moves at once. The robot can execute just the first move or several of them before asking for a new plan <Cite id="act-aloha-2023" />.
 
 <Image id="aloha-unleashed-tasks-2024" />
 
-## Fewer decisions, fewer slips
+<span id="fewer-decisions-fewer-slips" />
 
-A small error can move a robot into a state its demonstrations never covered. In [behavior cloning](/manipulation/bc-foundations/), the worst-case cost of these errors can grow quadratically with the number of steps. <Term id="dagger">DAgger</Term> asks an expert what to do in states the learner actually visits <Cite id="dagger-2011" />. A different choice is how often to consult the policy. Executing ten predicted moves before asking again takes one policy call. ACT can also predict ten moves at every step and combine the overlapping predictions <Cite id="act-aloha-2023" />.
+## Can chunks limit error?
 
-For imitation with smooth, deterministic policies and continuous actions, compounding error can grow exponentially <Cite id="simchowitz-continuous-il-2025" />, and action chunking prevents this in stable systems <Cite id="zhang-chunking-exploration-2025" />. Three studies from 2026 found that this picture is incomplete.
+If a robot predicts 16 moves and replans after the first, its **prediction horizon** is 16 steps and its **execution horizon** is one step <Cite id="zhang-chunking-exploration-2025" />. It still calls the policy at every step. ACT can combine overlapping predictions for the same move <Cite id="act-aloha-2023" />.
+
+A small error can move a robot into a state its demonstrations never covered. In [behavior cloning](/manipulation/bc-foundations/), the worst-case **extra task cost** can grow quadratically with the number of steps. <Term id="dagger">DAgger</Term> asks an expert what to do in states the learner actually visits <Cite id="dagger-2011" />.
+
+Simchowitz and colleagues compared a policy’s error when it controls the robot with its error on expert demonstrations. For smooth, deterministic policies with continuous actions, this **error ratio** can grow exponentially with task length <Cite id="simchowitz-continuous-il-2025" />.
+
+Predicting more moves alone cannot rule out this kind of compounding error. Zhang and colleagues ask how much a change in the starting state or in one command can affect later states. They assume that the upper bound on this effect shrinks exponentially over time. This must hold when the robot follows fixed commands (open-loop control) and when the expert controls it <Cite id="zhang-chunking-exploration-2025" />.
+
+In their model, a policy plans a chunk by simulating its actions. The simulation must satisfy the same stability condition. For both the expert and each planning policy, the action can change by at most a fixed multiple of the change in state.
+
+With these assumptions, [Theorem 1](https://arxiv.org/html/2507.09061v5#Thmtheorem1) applies if the robot executes a sufficiently long chunk before replanning. It bounds expected trajectory error by a multiple of expected action error on expert trajectories. That multiple is independent of task length. The authors separately measured success in a [tool-hanging simulation (Figure 5)](https://arxiv.org/html/2507.09061v5#S3.F5).
+
+Follow the green line for the model trained on 100 demonstrations to predict 16 moves. In the tool-hanging simulation, success rose from about 36% with one move executed to 62% with eight, then fell to 44% with all 16 <Cite id="zhang-chunking-exploration-2025" />. Eight worked best among the settings tested for that model.
 
 | Study | Finding |
 | --- | --- |
