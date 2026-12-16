@@ -14,10 +14,12 @@ import {
   TimelineTable,
 } from '@/components/company-profile/profile-tables';
 import { SubHeading } from '@/components/company-profile/profile-parts';
+import { CompanyBriefPage } from '@/components/company-brief/brief-page';
 import { ModelViewer } from '@/components/model-viewer/model-viewer';
 import { MODELS_3D } from '@/data/models-3d';
+import { briefCompany, companyBrief, isCompanyBriefSlug } from '@/lib/company-brief-page';
+import { companyPageSlugs } from '@/lib/company-page-links';
 import {
-  COMPANY_PROFILES,
   PROFILE_SECTIONS,
   companyProfile,
   companyProfilePath,
@@ -40,20 +42,21 @@ type Params = Promise<{ slug: string }>;
 export const dynamicParams = false;
 
 export function generateStaticParams(): Array<{ slug: string }> {
-  return COMPANY_PROFILES.map((profile) => ({ slug: profile.slug }));
+  return companyPageSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
-  const profile = companyProfile(slug);
+  // The page's h1: the profile's company, or the brief's market-map name.
+  const name = isCompanyBriefSlug(slug) ? briefCompany(companyBrief(slug)).name : companyProfile(slug).company.name;
   const seo = routeSeoProfile(companyProfilePath(slug));
   return {
     title: seo.title,
     description: seo.description,
     // Full card blocks restated: a route-level object replaces the layout's
     // for the same key. og:title is the rendered h1.
-    openGraph: routeOpenGraph(profile.company.name),
-    twitter: routeTwitter(profile.company.name),
+    openGraph: routeOpenGraph(name),
+    twitter: routeTwitter(name),
   };
 }
 
@@ -82,9 +85,10 @@ function Section({
 
 export default async function CompanyProfilePage({ params }: { params: Params }) {
   const { slug } = await params;
-  const profile = companyProfile(slug);
   const path = companyProfilePath(slug);
   const seo = routeSeoProfile(path);
+  if (isCompanyBriefSlug(slug)) return <CompanyBriefPage brief={companyBrief(slug)} description={seo.description} />;
+  const profile = companyProfile(slug);
   const leads = sectionLeads(profile);
   const modelProducts = profile.products.filter((product) => product.viewerModelId);
   return (
