@@ -20909,8 +20909,8 @@ export const CITATIONS: Citation[] = [
     id: 'imprint-2026',
     title: 'Memory Without Curation: Learning Multi-Stream Latent Memory for Robot Policies',
     authors: [
-      'Yilin Wu', 'Rutav Shah', 'Shuaiyi Huang', 'Sumedh A. Sontakke', 'Andrea Bajcsy', 'Max Simchowitz', 'Guanya Shi',
-      'Homanga Bharadhwaj',
+      'Yilin Wu', 'Rutav Shah', 'Shuaiyi Huang', 'Sumedh A. Sontakke', 'Homanga Bharadhwaj', 'Andrea Bajcsy',
+      'Max Simchowitz', 'Guanya Shi',
     ],
     year: 2026,
     arxiv: '2610.14406',
