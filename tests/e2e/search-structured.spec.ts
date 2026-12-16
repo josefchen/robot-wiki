@@ -53,7 +53,7 @@ test.describe('structured search on the static export', () => {
     await box.fill('cross embodiment learning');
     await expect(first).toHaveAttribute('href', path);
     await box.fill('LEGATO: Cross-Embodiment Imitation Using a Grasping Tool');
-    const anchor = '#what-did-legato-transfer';
+    const anchor = '#how-legato-works';
     await expect(first).toHaveAttribute('href', path + '#ref-legato-2025');
     await expect(first).toContainText('16 of 20');
     const answer = page.getByRole('link', { name: 'What did LEGATO transfer between robots?' });

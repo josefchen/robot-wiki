@@ -193,7 +193,7 @@ const questions: readonly ArticleQuestion[] = [
   },
   {
     label: 'What did LEGATO transfer between robots?',
-    href: '/manipulation/cross-embodiment/#what-did-legato-transfer',
+    href: '/manipulation/cross-embodiment/#how-legato-works',
     searchPhrases: [
       'LEGATO', 'LEGATO robot', 'LEGATO gripper', 'LEGATO Panda', 'LEGATO cross embodiment',
       'LEGATO: Cross-Embodiment Imitation Using a Grasping Tool',

@@ -739,7 +739,7 @@ describe('reader questions in prose search', () => {
     for (const q of ['LEGATO', 'LEGATO: Cross-Embodiment Imitation Using a Grasping Tool',
       'What could the robots reuse from LEGATO demonstrations?']) {
       expect((await ask(q))[0]).toMatchObject({
-        url: path + '#what-did-legato-transfer',
+        url: path + '#how-legato-works',
         excerpt: expect.stringMatching(/robot-to-robot test ran in simulation.*human demonstrations.*16 of 20/),
         source: { url: 'https://arxiv.org/html/2411.03682v3#S4.SS5' },
       });
