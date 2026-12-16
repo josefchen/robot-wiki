@@ -20,6 +20,7 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-16', domain: 'frontier', slug: 'quadruped-robots', note: 'New overview of quadruped robots' },
   { date: '2026-12-16', domain: 'frontier', slug: 'humanoid-robots', note: 'New overview of humanoid makers, training and deployments.' },
   { date: '2026-12-16', domain: 'data-hardware', slug: 'tactile-sensing', note: 'New overview of robot touch sensors and their measured gains.' },
   { date: '2026-12-16', domain: 'data-hardware', slug: 'actuators-and-motors', note: 'New overview of joint motors, gearing and force limits.' },
