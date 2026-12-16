@@ -730,6 +730,25 @@ describe('reader questions in prose search', () => {
     }
   });
 
+  it('sends cross-embodiment topics to the guide and LEGATO comparisons to the experiment', async () => {
+    const ask = (text: string) => searchPagefind(async () => ({ results: [] }), text);
+    const path = '/manipulation/cross-embodiment/';
+    for (const q of ['cross embodiment learning', 'cross-embodiment transfer', 'cross embodiment data']) {
+      expect((await ask(q))[0]?.url).toBe(path);
+    }
+    for (const q of ['LEGATO', 'LEGATO: Cross-Embodiment Imitation Using a Grasping Tool',
+      'What could the robots reuse from LEGATO demonstrations?']) {
+      expect((await ask(q))[0]).toMatchObject({
+        url: path + '#how-legato-works',
+        excerpt: expect.stringMatching(/robot-to-robot test ran in simulation.*human demonstrations.*16 of 20/),
+        source: { url: 'https://arxiv.org/html/2411.03682v3#S4.SS5' },
+      });
+    }
+    for (const q of ['legato violin', 'LEGATO gripper wiring', 'cross embodiment data license']) {
+      expect(await ask(q)).toEqual([]);
+    }
+  });
+
   it('returns the exact directory passage without issuing word-by-word lookups', async () => {
     const query = 'Can a robot reach the same cup with its elbow up or down?';
     const lookup = async (word: string) => {

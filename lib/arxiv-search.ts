@@ -1,3 +1,4 @@
+import { exactSearchQuestion } from '../data/article-questions';
 import { wikiSearchSubject } from './wiki-search-subject';
 
 /** A complete modern arXiv identifier or an arxiv.org paper URL. */
@@ -69,15 +70,22 @@ export async function findPaperCitations(query: string, by: 'id' | 'title' = 'id
   const { articles, papers } = await index;
   const id = by === 'id' ? query : paperIdForTitle(query, papers);
   const paper = id ? papers[id] : undefined;
+  // Keep the reference as the primary destination. A reviewed answer can
+  // accompany it only in the chapter that cites this exact paper.
+  const question = paper && exactSearchQuestion(paper.title);
   return {
     id: paper ? id : undefined,
     title: paper?.title,
     hits: (paper?.citations ?? []).map(({ article, ref, version }) => {
       const { title, summary } = articles[article];
-      const text = version ? `${summary} This article cites ${version}.` : summary;
+      const answer = question && question.href.startsWith(article + '#') && question.citations?.includes(ref)
+        ? question : undefined;
+      const description = answer?.answerExcerpt ?? summary;
+      const text = version ? `${description} This article cites ${version}.` : description;
       return {
         url: `${article}#ref-${ref}`,
         title,
+        ...(answer && { source: { label: answer.label, url: answer.href } }),
         // The shared result list also accepts Pagefind's HTML highlights.
         excerpt: text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'),
       };

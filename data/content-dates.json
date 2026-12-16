@@ -174,7 +174,7 @@
     },
     "manipulation/cross-embodiment": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T20:49:55Z"
+      "modified": "2026-12-16T00:42:29Z"
     },
     "manipulation/diffusion-policy": {
       "published": "2026-08-08T21:15:16Z",
@@ -303,7 +303,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-16T00:37:29Z"
+      "modified": "2026-12-16T00:42:29Z"
     },
     "/manipulation/": {
       "modified": "2026-12-16T00:37:29Z"
@@ -366,7 +366,7 @@
       "modified": "2026-12-16T00:37:29Z"
     },
     "/a-z/": {
-      "modified": "2026-12-16T00:37:29Z"
+      "modified": "2026-12-16T00:42:29Z"
     }
   }
 }

@@ -246,11 +246,11 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['real-time chunking', 'real-time execution of action chunking flow policies', 'VLA inference latency', 'robot policy control frequency'],
   },
   '/manipulation/cross-embodiment/': {
-    title: 'Cross-Embodiment Learning for Robot Policies',
+    title: 'Cross-Embodiment Learning With LEGATO and RT-X',
     headTerm: 'cross-embodiment learning',
     description:
-      'Cross-embodiment learning trains one policy on many robots and human video: padded actions, soft prompts, relative end-effector actions and human data.',
-    queries: ['cross-embodiment robot learning', 'human video to robot transfer'],
+      'Cross-embodiment learning lets robots share demonstrations. See how LEGATO transferred gripper motions and which trials used a physical Panda arm.',
+    queries: ['cross-embodiment learning', 'cross-embodiment robot learning', 'human video to robot transfer', 'LEGATO gripper'],
   },
   '/manipulation/knowledge-insulation/': {
     title: 'Knowledge Insulation by Physical Intelligence',

@@ -91,6 +91,13 @@ export const ADDITIONS: Citation[] = [
     url: 'https://arxiv.org/abs/2612.19197v1', type: 'paper',
   },
   {
+    id: 'legato-2025',
+    title: 'LEGATO: Cross-Embodiment Imitation Using a Grasping Tool',
+    authors: ['Mingyo Seo', 'H. Andy Park', 'Shenli Yuan', 'Yuke Zhu', 'Luis Sentis'],
+    year: 2025, venue: 'IEEE Robotics and Automation Letters',
+    arxiv: '2411.03682', url: 'https://arxiv.org/abs/2411.03682v3', type: 'paper',
+  },
+  {
     id: 'anyh-2026', title: 'AnyH: One Action-Chunking Policy for Any Execution Horizon',
     authors: ['Guian Fang', 'Hai Ci', 'Mike Zheng Shou'], year: 2026,
     venue: 'arXiv preprint', arxiv: '2612.04360', url: 'https://arxiv.org/abs/2612.04360', type: 'paper',
