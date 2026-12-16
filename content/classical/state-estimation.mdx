@@ -1,11 +1,11 @@
 ---
 title: "State Estimation"
-description: "How robots estimate position from noisy sensors, how to check a Kalman filter against motion capture, and when to use a smoother."
+description: "How robots estimate their state from noisy sensors with Bayes filters, Kalman filters, factor-graph smoothers and learned measurements."
 domain: classical
 slug: state-estimation
 order: 4
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-16"
 citations:
   - kalman-1960-filter
   - mcgee-schmidt-1985
@@ -39,8 +39,6 @@ citations:
   - tartan-imu-2025
   - gait-2026
   - mast3r-slam-2024
-  - planet-2018
-  - dreamerv3-nature-2025
   - li-mourikis-temporal-2014
   - li-rolling-shutter-2013
   - openvins-2020
@@ -55,7 +53,6 @@ citations:
   - contact-flow-filter-2026
   - human-humanoid-inertial-2026
   - util-uwb-flights-2024
-  - wrap-localization-2026
 seeAlso:
   - "rl-sim2real/legged-locomotion"
   - "adjacent/autonomous-vehicles"
@@ -68,7 +65,7 @@ import { LinearizationGap } from '@/components/interactive/linearization-gap';
 
 import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
-State estimation turns noisy, biased and intermittent sensor readings into a robot's state, such as its [configuration](/classical/kinematics) or speed, plus its uncertainty <Cite id="thrun-2005" />. [Planning](/classical/motion-planning) and [control](/classical/control) assume that state is known.
+State estimation turns noisy, biased and intermittent sensor readings into a robot's state, such as its [configuration](/classical/kinematics/) or speed, plus its uncertainty <Cite id="thrun-2005" />. Planning and control assume that state is known.
 
 <Image id="apollo-imu-draper-2019" />
 
@@ -76,7 +73,7 @@ State estimation turns noisy, biased and intermittent sensor readings into a rob
 
 ## Every estimator predicts, then corrects
 
-A robot's wheels say it has rolled 10 m down a corridor, but wheels slip, so its belief spreads. Then its laser sees a doorway known to be at 9.6 m, and the belief snaps tight. The predict step pushes the belief $bel(x_t)$ through a motion model, given the command $u_t$ <Cite id="thrun-2005" />:
+A robot's wheels report 10 m down a corridor, but wheels slip, so its belief spreads. Its laser then sees a doorway known to be at 9.6 m, and the belief snaps tight. The predict step pushes the belief $bel(x_t)$ through a motion model, given the command $u_t$ <Cite id="thrun-2005" />:
 
 $$
 \overline{bel}(x_t) = \int p(x_t \mid u_t, x_{t-1}) \, bel(x_{t-1}) \, dx_{t-1}
@@ -90,8 +87,6 @@ $$
 
 The integral is rarely computable, so each practical filter approximates it <Cite id="thrun-2005" />. The bootstrap particle filter carries the belief as a cloud of samples and works with any motion or sensor model <Cite id="gordon-salmond-smith-1993" />.
 
-Start the rover in the figure below. At step 2, answer the landmark question and press **Look** twice more without moving. Each sighting adds fresh, independent noise. On the third sighting, the cloud covers 67% of its previous area, yet the guess moves from 5.0 cm to 5.5 cm away from the simulated rover. The filter can report its uncertainty. To measure the actual miss, [compare the estimate with an independent position reference](#does-a-95-region-contain-the-aircraft).
-
 <ExplainerFigure id="whereami" />
 
 ## The Kalman filter is exact for linear models
@@ -104,21 +99,21 @@ $$
 x_t = A_t x_{t-1} + B_t u_t + w_t, \qquad z_t = C_t x_t + v_t
 $$
 
-$A_t$ and $B_t$ say how the state evolves under the command, $C_t$ what the sensor reads, and the noises $w_t$ and $v_t$ have covariances $Q_t$ and $R_t$. A Gaussian belief stays Gaussian, so the filter tracks only a mean $\mu$ and covariance $\Sigma$. The update blends prediction and measurement through the Kalman gain $K_t$ <Cite id="thrun-2005" />:
+The noises $w_t$ and $v_t$ have covariances $Q_t$ and $R_t$. A Gaussian belief stays Gaussian, so the filter tracks only a mean $\mu$ and covariance $\Sigma$, blending prediction and measurement through the Kalman gain $K_t$ <Cite id="thrun-2005" />:
 
 $$
 K_t = \bar{\Sigma}_t C_t^{\top} \left( C_t \bar{\Sigma}_t C_t^{\top} + R_t \right)^{-1}, \qquad \mu_t = \bar{\mu}_t + K_t \left( z_t - C_t \bar{\mu}_t \right)
 $$
 
-For a direct reading of one position coordinate, the gain is the predicted variance divided by the sum of predicted and sensor variances. The more precise the sensor, the farther the estimate moves toward its reading. Under linear-Gaussian assumptions this is the minimum-variance estimator, and with white non-Gaussian noise the best linear one <Cite id="kalman-1960-filter" />. Also: Kalman and Bucy's continuous-time version <Cite id="kalman-bucy-1961" />, the square-root version that flew in Apollo <Cite id="mcgee-schmidt-1985" />.
+For a direct reading of one coordinate, the gain is the predicted variance over the sum of both variances. A precise sensor pulls the estimate toward its reading. Under linear-Gaussian assumptions this is the minimum-variance estimator; with white non-Gaussian noise it is the best linear one <Cite id="kalman-1960-filter" />. Kalman and Bucy extended it to continuous time <Cite id="kalman-bucy-1961" />, and a square-root form flew on Apollo <Cite id="mcgee-schmidt-1985" />.
 
-The shrinking cloud assumes the sighting supplies new information. If you send the very same camera frame twice, the second copy adds no observation. Treating its error as independent would shrink the reported uncertainty again <Cite id="thrun-2005" />.
+The update assumes each measurement carries independent noise. Fusing the same camera frame twice shrinks the reported uncertainty with no new information <Cite id="thrun-2005" />.
 
 <Clip id="kalman-episode" className="my-6" />
 
 ## The extended Kalman filter linearizes, and can grow overconfident
 
-Real robots are nonlinear: joint angles enter through sines and cosines, so the models become $x_t = g(x_{t-1}, u_t) + w_t$ and $z_t = h(x_t) + v_t$. The extended Kalman filter (EKF) replaces $g$ and $h$ at each step by their <Term id="jacobian">Jacobians</Term> at the current estimate. The mean moves through the true models; only the uncertainty takes the straight-line route <Cite id="thrun-2005" />.
+Joint angles enter through sines and cosines, so real models are nonlinear: $x_t = g(x_{t-1}, u_t) + w_t$ and $z_t = h(x_t) + v_t$. The extended Kalman filter (EKF) replaces $g$ and $h$ at each step by their <Term id="jacobian">Jacobians</Term> at the current estimate. The mean moves through the true models; only the uncertainty takes the straight-line route <Cite id="thrun-2005" />.
 
 Where the model curves sharply across the uncertainty, $\Sigma$ stops describing the true error, and the filter grows overconfident and can diverge <Cite id="mcgee-schmidt-1985" /><Cite id="dellaert-kaess-2006" />. Julier and Uhlmann found the EKF reliable only for systems almost linear over one update <Cite id="julier-uhlmann-2004" />. Li and Mourikis proved standard EKF visual-inertial odometry inconsistent: its Jacobians make it underestimate its uncertainty <Cite id="li-mourikis-2013" />.
 
@@ -132,29 +127,13 @@ Where the model curves sharply across the uncertainty, $\Sigma$ stops describing
 | EqVIO | The same symmetry idea for visual-inertial odometry <Cite id="eqvio-2022" /> |
 | Iterated EKF | Relinearizes several times per update; runs FAST-LIO2 at up to 100 Hz outdoors <Cite id="fast-lio2-2021" /> |
 
-### Does a 95% region contain the aircraft?
+<span id="does-a-95-region-contain-the-aircraft" />
 
-A filter can draw a small region and still miss the aircraft. Zhao and colleagues recorded indoor quadrotor flights with radio and inertial sensors. Ten motion-capture cameras supplied an independent position reference <Cite id="util-uwb-flights-2024" />. We replayed the baseline filter from Jang and colleagues on the 18 recordings they held out of training <Cite id="wrap-localization-2026" />.
-
-Once per second, we compared the estimate with the aircraft position measured by the cameras. We could match 2,250 of 2,256 scheduled checks. The filter sizes its region to contain 95% of positions under its Gaussian error model. Position RMSE is the root-mean-square distance between the estimate and the camera reference. Predict which column will change if you double every radius after the flight.
-
-<ScrollRegion aria-labelledby="does-a-95-region-contain-the-aircraft" className="my-9 max-w-full">
-  <table className="booktabs text-left" aria-label="Position checks across 18 flights">
-    <thead>
-      <tr><th scope="col">Region</th><th scope="col">Reference inside</th><th scope="col">RMSE</th></tr>
-    </thead>
-    <tbody>
-      <tr><th scope="row">Original 95%</th><td>1,331 of 2,250 (59.2%)</td><td className="whitespace-nowrap">0.37 m</td></tr>
-      <tr><th scope="row">Radii doubled</th><td>1,985 of 2,250 (88.2%)</td><td className="whitespace-nowrap">0.37 m</td></tr>
-    </tbody>
-  </table>
-</ScrollRegion>
-
-Widening the region kept every estimated position in place, so the distance error stayed the same. The original region contained all 372 checks in one radio-anchor layout and 311 of 1,130 in another. Neighbouring seconds come from the same flight. <a href="/data/util-flight-coverage.tsv" download>Download the 18 flight results (TSV)</a>
+Overconfidence shows only against an independent reference, such as the ten motion-capture cameras recorded alongside UTIL's radio and inertial quadrotor flights <Cite id="util-uwb-flights-2024" />.
 
 ## Smoothers keep the whole trajectory
 
-A filter forgets: once it passes a pose, that pose is frozen into a Gaussian, so a later place recognition cannot fix the path in between. Smoothing uses later measurements to improve earlier estimates, and Rauch, Tung and Striebel showed in 1965 that it reduces errors <Cite id="rauch-tung-striebel-1965" />. It can also relinearize, though nonlinear optimization has no guarantee of a global minimum <Cite id="dellaert-kaess-2006" /><Cite id="cadena-2016" />.
+A filter freezes each past pose into a Gaussian, so a later place recognition cannot fix the path in between. Smoothing uses later measurements to improve earlier estimates, which Rauch, Tung and Striebel showed reduces error in 1965 <Cite id="rauch-tung-striebel-1965" />. It can relinearize, without a guaranteed global minimum <Cite id="dellaert-kaess-2006" /><Cite id="cadena-2016" />.
 
 The posterior over the trajectory $X$ factors into one term per constraint, $p(X \mid Z) \propto \prod_i \phi_i(X_i)$. Drawn as a graph, this is a <Term id="factor-graph">factor graph</Term> <Cite id="kschischang-2001" />. With Gaussian noise, the best trajectory fits every measurement $z_i$, weighted by its uncertainty $\Sigma_i$, as sparse least squares <Cite id="dellaert-kaess-2006" />:
 
@@ -168,20 +147,20 @@ Dellaert and Kaess's Square Root SAM solves it for the <Term id="slam">SLAM</Ter
 | --- | --- |
 | iSAM | Updates only the part a new measurement touches <Cite id="kaess-2008" /> |
 | iSAM2 | Reorders and relinearizes incrementally on a tree; a large loop closure can cost a full solve <Cite id="kaess-2012" /> |
-| GTSAM | The open library <Cite id="gtsam-2026" />; version 4.3 (September 2026) adds experimental GPU optimization and legged-robot estimators <Cite id="gtsam-4-3-2026" /> |
+| GTSAM | The open library <Cite id="gtsam-2026" />; version 4.3 (2026) adds experimental GPU optimization and legged-robot estimators <Cite id="gtsam-4-3-2026" /> |
 | IMU preintegration | Collapses a few to hundreds of IMU readings between keyframes into one factor <Cite id="forster-2017" /> |
 | LIO-SAM | LiDAR odometry, IMU preintegration and loop closures in one iSAM2 graph <Cite id="lio-sam-2020" /> |
 | LAG-IO (2026) | Body and leg IMUs plus joint encoders in a sliding window, for quadrupeds <Cite id="lag-io-2026" /> |
 
-## Filters and smoothers now compete closely
+<span id="filters-and-smoothers-now-compete-closely" />
 
-Factor-graph optimization is the de facto standard, yet EKF systems match it when linearization is accurate, windows slide and inconsistency is handled <Cite id="cadena-2016" />. The MSCKF keeps 3D features out of its state and is optimal up to linearization errors <Cite id="msckf-2007" />; OKVIS finds nonlinear optimization more accurate and tractable through sparsity <Cite id="okvis-2014" />.
+Filters still compete. Factor graphs are the de facto standard, yet EKF systems match them with accurate linearization, sliding windows and handled inconsistency <Cite id="cadena-2016" />. The MSCKF keeps 3D features out of its state and is optimal up to linearization error <Cite id="msckf-2007" />; OKVIS finds nonlinear optimization more accurate and tractable through sparsity <Cite id="okvis-2014" />.
 
-Two map estimates can share an error in the robot’s position. A stochastic map keeps track of those correlations <Cite id="smith-1990" />. In a particle filter, each candidate path can instead carry its own occupancy grid <Cite id="grisetti-gmapping-2007" />.
+Two map estimates can share an error in the robot's position, which a stochastic map tracks as a correlation <Cite id="smith-1990" />. In a particle filter, each candidate path can carry its own occupancy grid instead <Cite id="grisetti-gmapping-2007" />.
 
 ## Learned parts enter as measurements
 
-Learning mostly enters as a measurement with its own uncertainty, which the filter or graph weighs like any other sensor.
+A learned model usually supplies a measurement and its uncertainty, which the filter or graph weighs like any sensor.
 
 <ColumnComparison label="Compare learned estimators by" initial="What is learned">
 
@@ -195,19 +174,15 @@ Learning mostly enters as a measurement with its own uncertainty, which the filt
 | Mesh MCL (2026) <Cite id="mesh-mcl-construction-2026" /> | Particle-filter observation model matching LiDAR scans to a building mesh, trained on simulated scans | Beat diffusion-based and ScanContext++ baselines on real construction sites, 18 ms per call |
 | ContactFlowFilter (2026) <Cite id="contact-flow-filter-2026" /> | Flow-matching proposal for contact estimation | 0.36 cm real-world error for one contact, 0.69 ms per step |
 | GAIT (2026) <Cite id="gait-2026" /> | Legged-robot state without an explicit contact estimator | Beat contact-aided model-based methods on a Unitree Go1 |
+| Self-supervised inertial odometry (2026) <Cite id="ssio-2026" /> | Velocity, with pose-graph targets instead of labels | Within 0.07 m/s of a supervised twin on six datasets |
+| HumanoidPose (2026) <Cite id="humanoidpose-2026" /> | Humanoid joint angles from video, from 128,000 synthetic images | 18 to 32% below the best baseline's error on three real robots |
 
 </ColumnComparison>
 
-Learned estimators can train without ground truth. Qiu, Abbeel, Shi and colleagues trained inertial odometry with no velocity or position labels, refining targets with a pose graph. On six datasets its velocity error came within 0.07 m/s of a supervised twin <Cite id="ssio-2026" />.
-
-An ETH Zurich group read humanoid joint angles from video with a decoder trained only on 128,000 synthetic images. On three real robots its error was 18 to 32% below the best baseline <Cite id="humanoidpose-2026" />.
-
-A robot can also learn what to remember from images and past actions. PlaNet uses that state to plan <Cite id="planet-2018" />. DreamerV3 uses imagined sequences of states to train a policy <Cite id="dreamerv3-nature-2025" />. [Follow one imagined rollout](/world-models/latent-dynamics/).
-
 ## Timing is part of the state
 
-Visual-inertial fusion needs each measurement's exact sampling time, and the camera-IMU offset can itself be estimated as a state <Cite id="li-mourikis-temporal-2014" />. Most consumer cameras have rolling shutters that capture each pixel row at a slightly different moment <Cite id="li-rolling-shutter-2013" />. Also: OpenVINS's in-filter offset calibration <Cite id="openvins-2020" />, Kalibr's offsets to a fraction of the shortest measurement period <Cite id="kalibr-2013" />.
+Visual-inertial fusion needs each measurement's exact sampling time, and the camera-IMU offset can itself be estimated as a state <Cite id="li-mourikis-temporal-2014" />. OpenVINS estimates it inside the filter <Cite id="openvins-2020" />, and Kalibr calibrates it offline to a fraction of the shortest measurement period <Cite id="kalibr-2013" />. Most consumer cameras have rolling shutters that capture each pixel row at a slightly different moment <Cite id="li-rolling-shutter-2013" />.
 
-Compute is timing too. On a drone's computer, the LiDAR odometry most accurate on a workstation silently dropped up to two-thirds of its input while its readings looked normal <Cite id="matos-lio-benchmark-2026" />.
+Compute is timing too. On a drone's computer, the LiDAR odometry most accurate on a workstation silently dropped up to two-thirds of its input while its output looked normal <Cite id="matos-lio-benchmark-2026" />.
 
-Residuals that keep pointing one way signal calibration or timing bias, since random noise averages out. Confirming it takes ground truth, such as the RTK-GNSS and total-station references of GrandTour, which its authors call the largest open legged-robot dataset <Cite id="grandtour-2026" />. The [calibration guide](/classical/calibration) covers temporal residuals.
+Residuals that keep pointing one way signal calibration or timing bias. Confirming it takes ground truth, such as GrandTour's RTK-GNSS and total-station references for legged robots <Cite id="grandtour-2026" />.
