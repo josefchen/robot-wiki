@@ -1,11 +1,11 @@
 ---
 title: "RL Fine-Tuning of Policies"
-description: "How reinforcement learning turns a robot policy's own attempts into reliability, which recipes work on real robots, and what they still cost."
+description: "How reinforcement learning turns a pretrained robot policy's own attempts into higher success, and which recipes work on real robots."
 domain: manipulation
 slug: rl-finetuning
 order: 9
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-16"
 citations:
   - rlinf-diffusionart-libero-2026
   - loopengine-2026
@@ -15,21 +15,17 @@ citations:
   - pi-rl-2026
   - pistar06-2025
   - pistar06-blog-2025
-  - pi06-model-card-2025
   - hil-serl-2024
   - pld-2026
   - rldg-2024
   - rl-vla-generalization-2025
   - expo-ft-2026
-  - expo-ft-code-2026
   - expo-2025
   - dsrl-2025
   - realtime-expo-ft-2026
   - perry-dong-post-training-2026
-  - prefpi-2026
   - ppo-2017
   - lipman-flow-matching-2022
-  - ire-vla-2025
   - ddpo-2023
   - reinflow-2025
   - fpo-2025
@@ -48,7 +44,6 @@ citations:
   - simplevla-rl-2025
   - roboreward-2026
   - pi07-2026
-  - seeq-2026
   - enpire-2026
   - qf3-2026
   - mulligan-2026
@@ -79,7 +74,7 @@ import { AdvantageScrubber } from '@/components/interactive/advantage-scrubber';
 import { ExpoFtResults } from '@/components/interactive/expo-ft-results';
 import { RlMethodsTable } from '@/components/mdx/rl-methods-table';
 
-In <Term id="reinforcement-learning">reinforcement learning</Term>, a robot tries a task and earns a reward for the outcome. Fine-tuning uses those attempts to update a policy that already knows some moves. A robot trained on demonstrations can make a small error and reach a position its teacher never showed it <Cite id="dagger-2011" />.
+RL fine-tuning improves a pretrained robot policy with <Term id="reinforcement-learning">reinforcement learning</Term>. The robot attempts a task, each attempt earns a reward, and the policy shifts toward what worked. Imitation alone lets small errors carry the robot into states its demonstrations never showed <Cite id="dagger-2011" />. Practice on those states turns occasional success into reliable success <Cite id="pistar06-blog-2025" />.
 
 <Image id="hil-serl-tasks-2024" />
 
@@ -91,69 +86,61 @@ In <Term id="reinforcement-learning">reinforcement learning</Term>, a robot trie
 
 ## Practice turns attempts into training data
 
-RL rewards each episode with some metric of performance, often a success detector or human judgment. A <Term id="value-function">value function</Term> estimates how well things are going; a step that leaves the robot better off than expected has positive advantage, and training pushes the policy toward it. On a real robot, a person also resets the scene and takes over before a mistake does damage <Cite id="hil-serl-2024" />.
+Each episode earns a reward, often from a success detector or a person. A <Term id="value-function">value function</Term> estimates how well the task is going. A step that leaves the robot better off than expected has positive advantage, and training pushes the policy toward it. On a real robot, a person also resets the scene and takes over before a mistake does damage <Cite id="hil-serl-2024" />.
 
 <AdvantageScrubber className="my-6" />
 
-To test whether the grip caused the failed lock on a real machine, try a straight grip and repeat the same insertion. The Recap authors give the earlier grasp as one possible explanation for the trouble seating the handle. Their value model counts steps toward completion and penalizes failed attempts <Cite id="pistar06-blog-2025" /> <Cite id="pistar06-2025" />.
+<span id="what-can-a-failed-attempt-teach" />
 
-## What can a failed attempt teach?
+A failed attempt teaches by comparison. In LoopEngine, a miss from a start where two of three other attempts succeeded gets a weight of minus two thirds, shared by every action in that attempt.
 
-Imagine the arm misses a nesting doll. From the same starting layout, two of its three other attempts succeeded. In the first round of LoopEngine, those other outcomes give a reference of two thirds. The failed attempt scores zero, so its actions get a relative weight of **minus two thirds**. Every decision in that attempt gets the same signal. The comparison says the run fared poorly. To locate a bad grasp you still need a recording or a test that changes the grasp <Cite id="loopengine-2026" />. [How the reference is calculated](https://arxiv.org/html/2612.06147v1#S3.SS2)
-
-Bofang Jia and colleagues first trained the policy to imitate its own successful runs, then updated it using the comparisons. From the second round onward they also included the previous round’s outcomes for the same start in the reference. In RoboTwin simulation, π0.5 averaged 83.65% before further training, 85.57% after imitating successes alone and 89.34% with LoopEngine. All three numbers average 50 tasks across clean and randomised scenes <Cite id="loopengine-2026" />. [Simulated comparison](https://arxiv.org/html/2612.06147v1#S4.T2)
-
-On a physical PiPER arm, a π0.5 policy trained specifically to nest dolls finished **4 of 20** attempts at unfamiliar placements before LoopEngine and **13 of 20** afterward. Success required all dolls inside the largest one. A Long-WAM policy trained across four tasks finished **0 of 20** nesting trials at those placements both times. The hardware comparison measures the whole training procedure. The success-only comparison above took place in simulation <Cite id="loopengine-2026" />. [Physical trial results](https://arxiv.org/html/2612.06147v1#A4.T11) · [Task finish rules](https://arxiv.org/html/2612.06147v1#A4.T9)
+On a physical PiPER arm, a π0.5 policy nested dolls at unfamiliar placements in 4 of 20 attempts before LoopEngine and 13 of 20 after. In RoboTwin simulation, π0.5 averaged 83.65% before, 85.57% after imitating its own successes and 89.34% with LoopEngine <Cite id="loopengine-2026" />.
 
 ## Diffusion and flow policies hide their probabilities
 
-Standard RL such as <Term id="ppo">PPO</Term> raises the probability of actions that did well, so it needs each action's probability <Cite id="ppo-2017" />. <Term id="flow-matching">Flow-matching</Term> policies optimize by fitting a velocity field along predetermined probability trajectories <Cite id="lipman-flow-matching-2022" />, making it infeasible to determine the probability of the taken action <Cite id="pi-rl-2026" />. Online RL on large VLAs is also unstable and needs more compute than most local machines have <Cite id="ire-vla-2025" />.
-
-## Each denoising step can become a decision
-
-One fix makes the denoising process part of the task, with each denoising step a decision. The reward only comes at the end, but the probability of the denoising chain is easy to compute (a product of Gaussians).
+Standard RL such as <Term id="ppo">PPO</Term> raises the probability of actions that did well, so it needs each action's probability <Cite id="ppo-2017" />. <Term id="flow-matching">Flow-matching</Term> policies learn a velocity field instead <Cite id="lipman-flow-matching-2022" />, which makes the probability of a sampled action intractable <Cite id="pi-rl-2026" />. One fix treats each denoising step as a decision. The reward still comes at the end, but the chain's probability is a product of Gaussians.
 
 | Method | Trick | Result |
 | --- | --- | --- |
 | DPPO <Cite id="dppo-2024" />, after DDPO <Cite id="ddpo-2023" /> | Denoising steps inside the decision process | Beat other diffusion RL on Robomimic <Cite id="robomimic-2021" />; 16 of 20 real table-leg assemblies |
 | ReinFlow | Learnable noise gives exact step probabilities | 82.63% less wall time than DPPO on legged locomotion <Cite id="reinflow-2025" /> |
-| FPO | PPO-style ratio from the flow-matching loss | In simulated control tasks, it outscored Gaussian policies when one observation allowed several good actions. <Cite id="fpo-2025" /> |
-| QF3 | Adds the critic's action gradient to that loss | First <Term id="off-policy">off-policy</Term> flow RL for humanoid walking from scratch, by its authors' account; 10 times faster than FPO++ <Cite id="qf3-2026" /> |
+| FPO | PPO-style ratio from the flow-matching loss | Beat Gaussian policies in simulated control when one observation allowed several good actions <Cite id="fpo-2025" /> |
+| QF3 | Adds the critic's action gradient to that loss | <Term id="off-policy">Off-policy</Term> flow RL for humanoid walking from scratch; 10 times faster than FPO++ <Cite id="qf3-2026" /> |
 | pi_RL | Learned step noise for π0 <Cite id="pi0-2024" /> and π0.5 <Cite id="pi05-2025" /> | Gains on four simulation benchmarks, not on five unseen MetaWorld tasks <Cite id="pi-rl-2026" /> |
 
 <span id="recap-conditioning-instead-of-gradients" />
 
-## Recap conditions the policy instead of computing gradients
-
-Recap, the method behind π*0.6, sidesteps the probability problem. A value function predicts steps remaining to success, and each action is labeled "Advantage: positive" or "Advantage: negative" in the prompt. Good and bad data both train the policy, and at deployment it is asked for the positive version <Cite id="pistar06-2025" />.
-
-The target is given by a KL-regularized RL policy improvement step, resulting in an improved policy that upweights actions with high advantages under the reference policy:
+Recap, the method behind π*0.6, conditions the policy instead. A value function predicts steps remaining to success, and each action is labeled "Advantage: positive" or "Advantage: negative" in the prompt. At deployment the policy is asked for the positive version <Cite id="pistar06-2025" />. This reaches the KL-regularized improvement target without gradients through the action probability:
 
 $$
 \hat{\pi}(a \mid o) \propto \pi_{\mathrm{ref}}(a \mid o)\,\exp\!\left(A^{\pi_{\mathrm{ref}}}(o,a)/\beta_{\mathrm{KL}}\right).
 $$
 
-Advantage-weighted regression fits it in two supervised steps <Cite id="awr-2019" />. Recap instead reaches it by conditioning. Randomly dropping the conditioning label during training enables inference with classifier-free guidance <Cite id="pistar06-2025" /> <Cite id="cfg-2022" />, and using a guidance weight larger than one leans further toward the positive label. Knowledge insulation stops the gradient of the action expert's loss from backpropagating into the backbone <Cite id="pi06-model-card-2025" />.
+Advantage-weighted regression fits the same target in two supervised steps <Cite id="awr-2019" />. Dropping the label at random during training allows classifier-free guidance, and a guidance weight above one leans further toward the positive label <Cite id="cfg-2022" />.
 
-Against offline RL followed by fine-tuning on demonstrations, on-robot learning more than doubled the number of successful espresso and laundry tasks completed per hour and approximately halved the number of failures <Cite id="pistar06-2025" />. In one case the system made espresso for "13 hours straight" (with human-provided reward labels, interventions and resets) <Cite id="pistar06-blog-2025" />.
+Against offline RL plus demonstration fine-tuning, Recap more than doubled successful espresso and laundry tasks per hour and roughly halved failures <Cite id="pistar06-2025" />. Physical Intelligence also trains a small policy for the precise phase of a task, such as seating a plug, which ran up to three times faster across four tasks <Cite id="rlt-2026" />.
 
-On a cable-insertion task, picking up the plug and seating it in the socket take different skills. Physical Intelligence trained a small policy for the precise phase. Across four tasks the fastest such phase sped up threefold. The team also counted successful completions per ten minutes <Cite id="rlt-2026" />. [The π models](/manipulation/pi-line/)
+## Real-robot RL works with a person on hand
 
-## A person on hand makes real-robot RL work
-
-HIL-SERL runs RL on the physical robot from 20 to 30 demonstrations, with a person who can take over, building on SERL <Cite id="serl-2024" /> and RLPD <Cite id="rlpd-2023" />. After 1 to 2.5 hours of training, HIL-SERL succeeded in all evaluation trials for almost all tasks. HG-DAgger <Cite id="hg-dagger-2019" />, which learns by imitation from the human corrections, achieves an average performance of 49.7% <Cite id="hil-serl-2024" />.
+HIL-SERL runs RL on the physical robot from 20 to 30 demonstrations, with a person who can take over, building on SERL <Cite id="serl-2024" /> and RLPD <Cite id="rlpd-2023" />. After 1 to 2.5 hours it succeeded in every evaluation trial on almost all tasks. HG-DAgger <Cite id="hg-dagger-2019" />, which imitates the human corrections, averaged 49.7% <Cite id="hil-serl-2024" />.
 
 | Method | Setup | Result |
 | --- | --- | --- |
 | ConRFT | Consistency head <Cite id="consistency-policy-2024" /> on frozen Octo-small, Cal-QL critic <Cite id="cal-ql-2023" />, then human takeovers | 96.3% on eight tasks after 15 to 90 min online <Cite id="conrft-2025" /> |
 | PA-RL | OpenVLA <Cite id="openvla-2024" />, no takeovers | 40% to 70% in 40 real minutes <Cite id="pa-rl-2024" /> |
 | Mulligan | Supervised rounds start where the policy failed | 10 to 34 points over HG-DAgger on three real tasks <Cite id="mulligan-2026" /> |
+| RL-100 | One PPO-style objective, offline and online | 1000 of 1000 episodes on eight real tasks <Cite id="rl-100-2025" /> |
+| GR00T 2 | Real-arm RL on task success alone | Three insertions from 40 to 76% up to 88 to 96% <Cite id="gr00t-2-2026" /> |
+| LWD | 16 dual-arm robots, offline to online | 95% across eight real tasks <Cite id="lwd-2026" /> |
+| SOP | One, two or four robots send attempts and corrections to one learner | Time to 80% success fell from 173.6 minutes with one robot to 71.7 with four <Cite id="sop-2026" /> |
+| Collective Experience Learning | 96 robots, success or failure labels only | 93.3 to 99.2% on five tasks, on robots outside the data <Cite id="collective-experience-learning-2026" /> |
+| ACCRUE | Carries actor and critic from task to task | 31.0 to 68.5% less training on later tasks <Cite id="accrue-2026" /> |
 
-Background: [RL for Robotics](/rl-sim2real/rl-for-robotics/) and [parallel simulation RL](/rl-sim2real/parallel-sim-rl/).
+<Image id="conrft-real-world-tasks-2025" />
 
-## Small RL helpers can teach the generalist
+## Small helpers can correct a frozen generalist
 
-Another route leaves the large model alone and trains something small, like residual RL's correction to a fixed controller <Cite id="residual-rl-2018" />. PLD keeps the VLA frozen while learning residual RL policies on top of it to recover from states encountered with the frozen VLA, and then distills data collected with the residual RL policies back into the VLA <Cite id="pld-2026" />.
+Another route leaves the large model fixed and trains something small, like residual RL's correction to a fixed controller <Cite id="residual-rl-2018" />. PLD learns residual policies that recover from the frozen VLA's mistakes, then distills their data back into the VLA <Cite id="pld-2026" />.
 
 <Image id="pld-gpu-insertion-2025" />
 
@@ -165,59 +152,30 @@ Another route leaves the large model alone and trains something small, like resi
 | RLDG, HIL-SERL data for OpenVLA and Octo <Cite id="octo-2024" /> | 20 of 20 assemblies, against 12 of 20 from human demonstrations <Cite id="rldg-2024" /> |
 | REPAIR, critic-weighted specialist actions | 30 of 30 on each of six real tasks <Cite id="repair-vla-distill-2026" /> |
 
-## EXPO-FT edits actions toward higher value
-
-EXPO trains a small policy to edit the actions proposed by a larger one. EXPO-FT applies that idea to π0.5 on a real arm. The robot tries a short sequence of moves, and a person can correct it during training <Cite id="expo-2025" /> <Cite id="expo-ft-2026" />.
-
-What did the often-quoted **19.1 minutes** cover? The authors averaged online robot interaction across 8 task variants. Cube picking used 14 minutes after 10 demonstrations. The cube moved to a new starting position between episodes. The timing leaves out collecting those demonstrations and setting up the robot <Cite id="expo-ft-2026" />. [Online minutes by task](https://arxiv.org/html/2605.25477v2#S5.T2) · [Cube setup and success rule](https://arxiv.org/html/2605.25477v2#A3.SS1.SSS0.Px6)
+EXPO trains a small policy to edit the actions a large one proposes <Cite id="expo-2025" />. EXPO-FT applies it to π0.5 on a real arm with human corrections. Online interaction averaged 19.1 minutes across eight task variants, not counting demonstration collection or setup <Cite id="expo-ft-2026" />.
 
 <ExpoFtResults className="my-6" />
 
-HIL-SERL learned from scratch, with more varied starts here than in its original evaluation. The cube could begin anywhere on the work surface. For pool shots, the black ball started along a line. Even if the robot pocketed it, sinking the white ball cost the run <Cite id="expo-ft-2026" /> <Cite id="hil-serl-2024" />. [Pool success rule](https://arxiv.org/html/2605.25477v2#A3.SS1.SSS0.Px8) · [Four-task comparison](https://arxiv.org/html/2605.25477v2#S5.T1)
-
-DSRL keeps the pretrained policy fixed and learns which noise to give it. An action the policy can already produce may become much easier to find. EXPO can also change the action after the policy proposes it <Cite id="dsrl-2025" /> <Cite id="perry-dong-post-training-2026" />.
+DSRL keeps the policy fixed and learns which starting noise to feed it, so it can only find actions the policy can already produce. EXPO can change the action after it is proposed <Cite id="dsrl-2025" /> <Cite id="perry-dong-post-training-2026" />.
 
 <NoiseOrEdit className="my-6" />
 
-Real-Time EXPO-FT lets the editor see a newer camera image while the robot executes a sequence. The authors report success rising from 42% to 97% across four moving tasks <Cite id="realtime-expo-ft-2026" />. The [public training code](https://github.com/pd-perry/expo-ft/tree/88e9219cb307eef56fd9f36bf66a2d1f20a9570a) includes separate scripts for picking a stationary or moving object. It asks the reader to collect demonstrations and train the starting checkpoint <Cite id="expo-ft-code-2026" />.
-
-SeeQ predicts the current subtask so it can score candidate actions for that stage <Cite id="seeq-2026" />. PrefPI starts with pairs of attempts and learns which the trainer prefers. After three rounds of feedback on a physical arm, the maximum height of a carried object rose from 10.7 to 19.8 cm <Cite id="prefpi-2026" />. [Object paths in figure 1](https://arxiv.org/html/2609.40165v1#S0.F1)
+Real-Time EXPO-FT shows the editor a newer camera image during execution and raised success on four moving-object tasks from 42% to 97% <Cite id="realtime-expo-ft-2026" />.
 
 ## No ranking holds across papers
 
-Check what counted as a success and whether the robot acted in simulation or on hardware. Then look at the demonstrations and practice each policy had before the test.
+Success rules, simulation or hardware, and the demonstrations and practice before each test differ from paper to paper.
 
 <RlMethodsTable className="my-6 wide-measure" />
 
-### Which training round counts?
+<span id="which-training-round-counts" />
 
-RLinf trained two π₀ policies on the same ten simulated LIBERO Spatial tasks. The first method grouped attempts with the same starting state. The second grouped actions taken in similar states. Each evaluation covered 500 attempts <Cite id="rlinf-diffusionart-libero-2026" />.
-
-At round 200 the first method reached the task goal in **370 of 500** attempts and the second in **363 of 500**. Reaching it once earned credit. Compare their best rounds and the order reverses. The first peaked at **375** in round 190, the second at **388** in round 170. [How the simulator records success](https://github.com/RLinf/RLinf/blob/64d6d0b0804ada59898f90e72b8ca978004392e0/rlinf/envs/sim/libero/libero_env.py#L804-L814)
-
-To keep an earlier policy, turn on checkpoint saving before training. The supplied setup records the scores but leaves saving off. The team trained each method once. Repeating both runs would show how often the order holds. [Results and checkpoint settings](https://github.com/RLinf/RLinf/blob/64d6d0b0804ada59898f90e72b8ca978004392e0/docs/source-en/rst_source/examples/diffusion_art.rst)
-
-## RL now ships in foundation models and fleets
-
-| System | Setup | Result |
-| --- | --- | --- |
-| RL-100 | One PPO-style objective, offline and online | 1000 of 1000 episodes on eight real tasks <Cite id="rl-100-2025" /> |
-| GR00T 2 | Real-arm RL on task success alone | Three insertions from 40 to 76% up to 88 to 96% <Cite id="gr00t-2-2026" /> |
-| LWD | 16 dual-arm robots, offline to online | 95% across eight real tasks <Cite id="lwd-2026" /> |
-| SOP | One, two or four robots send attempts and human corrections to one learner | Time to reach 80% success fell from 173.6 minutes with one robot to 71.7 with four <Cite id="sop-2026" />. [Table I](https://arxiv.org/html/2601.03044v1#S5.T1) |
-| Collective Experience Learning | 96 robots, success or failure labels only | 93.3 to 99.2% on five tasks, on robots outside the data <Cite id="collective-experience-learning-2026" /> |
-| ACCRUE | Carries actor and critic from task to task | 31.0 to 68.5% less training on later tasks <Cite id="accrue-2026" /> |
-
-<Image id="conrft-real-world-tasks-2025" />
+Even one paper's ranking depends on the checkpoint chosen. RLinf trained two π₀ policies with different grouping methods on ten simulated LIBERO Spatial tasks, scoring 500 attempts per evaluation. At round 200 the first succeeded 370 times and the second 363. At their best rounds the order reversed: 375 against 388. Each method was trained once <Cite id="rlinf-diffusionart-libero-2026" />.
 
 <span id="what-rl-actually-buys-and-the-caveats" />
 
 ## RL's generalization gains are mostly simulated
 
-Evidence that RL generalizes better than supervised fine-tuning comes mostly from simulation. For instance, in simulated pick-and-place, Liu et al. found that PPO outperformed three other training objectives (including GRPO <Cite id="grpo-2024" />) and generalized better than supervised fine-tuning <Cite id="rl-vla-generalization-2025" />. Value-based recipes increased success rates on held-out tasks by up to 58 points in simulation, given a large enough number of training tasks; otherwise, the models suffered from forgetting <Cite id="generalist-rl-improvement-2026" />.
+In simulated pick-and-place, PPO beat three other objectives, including GRPO <Cite id="grpo-2024" />, and generalized better than supervised fine-tuning <Cite id="rl-vla-generalization-2025" />. Value-based recipes raised held-out success by up to 58 points in simulation when trained on enough tasks, and forgot otherwise <Cite id="generalist-rl-improvement-2026" />. SimpleVLA-RL lifted OpenVLA-OFT's average on four simulated LIBERO suites from 91.0% to 99.1% <Cite id="openvla-oft-2025" /> <Cite id="simplevla-rl-2025" />.
 
-On the four simulated LIBERO suites, OpenVLA-OFT averaged 91.0% success after imitation. Further training with SimpleVLA-RL raised that average to 99.1% <Cite id="openvla-oft-2025" /> <Cite id="simplevla-rl-2025" />. A [second experiment](/frontier/zero-shot-and-one-shot/#how-much-practice-followed-the-demonstration) cut the number of examples used for imitation. [Full-data results](https://arxiv.org/html/2509.09674v1#S4.T2)
-
-Much of the cost lies outside the algorithm. There is not a vision-language model that can provide good robot rewards across tasks <Cite id="roboreward-2026" />, and naive fine-tuning of VLAs does not work without resetting the scene <Cite id="cronos-2026" />. Coding agents now automate resets, rollouts and checks: ENPIRE's agents trained policies to perform tasks such as fastening a zip tie with a 99% success rate <Cite id="enpire-2026" />.
-
-Physical Intelligence says π0.7 runs an espresso machine with no additional tuning, performing on par with models that were specifically RL-finetuned on this task <Cite id="pi07-2026" />.
+Much of the cost lies outside the algorithm. No vision-language model yet gives good robot rewards across tasks <Cite id="roboreward-2026" />, and naive VLA fine-tuning fails without scene resets <Cite id="cronos-2026" />. ENPIRE's coding agents automate resets, rollouts and checks, and trained a zip-tie fastening policy to 99% success <Cite id="enpire-2026" />. Physical Intelligence says π0.7 runs an espresso machine without extra tuning, on par with models RL-fine-tuned for it <Cite id="pi07-2026" />.
