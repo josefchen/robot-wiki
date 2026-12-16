@@ -30,6 +30,7 @@ describe('question sources in llms-full.txt', () => {
       ['gello-assembly-guide', 'gello-2023'], ['trossen-widowx-ai-2026', 'trossen-wxai-docs-2026'],
       ['knowledge-insulation-paper-2025'], ['worldsimprobe-2026'], ['veo-world-simulator-2025', 'worldgym-2025'],
       ['hauser-planar-kinematics'], ['modern-robotics-2017', 'hauser-planar-inverse'],
+      ['legato-2025'],
       ['roboticscenter-seller-terms', 'ay-robots-dataset-marketplace'],
       ['libero-plus-cvpr-2026'],
       ['robot-harness-study-2026', 'orchestrating-policies-2026'],
@@ -59,6 +60,14 @@ describe('question sources in llms-full.txt', () => {
     expect(block).toContain('CVPR_2026_paper.pdf#page=5');
     expect(block).not.toContain('59.7%');
     expect(block).not.toContain('arxiv.org/abs/2510.13626');
+  });
+
+  it('separates simulated cross-robot transfer from the human demonstrations used on Panda', () => {
+    const guide = full.slice(0, full.indexOf('\n## '));
+    const block = guide.split('Sources for [What did LEGATO transfer between robots?]')[1].split('[All references for this article]')[0];
+    expect(block).toMatch(/robot-to-robot test ran in simulation.*physical Panda arm.*human demonstrations.*16 of 20/);
+    expect(block).toContain('https://arxiv.org/html/2411.03682v3#S4.SS5');
+    expect(full.split('## Learning Across Robots\n')[1].split('\n## ')[0]).toMatch(/16 of 20.*13 of 20.*14 of 20/);
   });
 
   it('distinguishes the calculated position from the joint limit in the two arm answers', () => {

@@ -1,12 +1,13 @@
 ---
-title: "Cross-Embodiment Transfer"
-description: "How one robot policy learns from many bodies and from human video: action interfaces, Motion Transfer, latent actions and human-to-robot recipes."
+title: "Learning Across Robots"
+description: "How cross-embodiment learning transfers a skill between robots. See how LEGATO shares a gripper, which tests used a physical arm and where transfer failed."
 domain: manipulation
 slug: cross-embodiment
 order: 11
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-16"
 citations:
+  - legato-2025
   - act-aloha-2023
   - pi0-2024
   - octo-2024
@@ -68,7 +69,9 @@ import { HandMotionShare } from '@/components/interactive/hand-motion-share';
 
 import { CrossEmbodimentStrategies } from '@/components/interactive/cross-embodiment-strategies';
 
-<Term id="cross-embodiment">Cross-embodiment transfer</Term> refers to either training one policy using data collected across embodiments that have different joints, controls and cameras, or transferring a policy to an unseen embodiment. No robot has enough data alone. Efforts such as Open X-Embodiment aggregate data across 22 embodiments <Cite id="open-x-embodiment-2023" />, and human video adds a body whose actions must be estimated <Cite id="egoscale-2026" />.
+Cross-embodiment learning lets a robot learn from demonstrations made with a different body. A human and a robot can both close a lid, but the robot cannot replay the person’s joint angles. [LEGATO](#what-did-legato-transfer) records what the gripper sees and how it moves <Cite id="legato-2025" />.
+
+Training on several robots and testing on a new robot answer different questions. Open X-Embodiment pooled data from 22 robot types. The RT-X experiments used nine of them <Cite id="open-x-embodiment-2023" />. Learning from human video adds another problem. The learner must estimate the person’s actions <Cite id="egoscale-2026" />.
 
 <Image id="open-x-embodiment-overview-2023" />
 
@@ -80,6 +83,18 @@ import { CrossEmbodimentStrategies } from '@/components/interactive/cross-embodi
   <Stat label="GR00T 2 human video" value="402,730 h" note="First-person pretraining video, beside 23,500 h of robot teleoperation; NVIDIA, Nov 2026" />
   <Stat label="gain from human data" value="about 2×" note="Physical Intelligence; four scenarios seen only in human data" />
 </div>
+
+## What did LEGATO transfer?
+
+A person holds a gripper with two cameras and uses it to put a cup on a shelf. Later, a robot holds the same tool. The policy uses the camera images and its recent commands to choose where to move the gripper and when to open or close it <Cite id="legato-2025" />.
+
+The [gripper handle](https://arxiv.org/html/2411.03682v3#S4.SS1) fits the robot holding it. A controller solves [inverse kinematics](/classical/kinematics/#inverse-kinematics-has-many-answers-or-none) for that robot’s joints. The shared part is the motion of the tool. Each robot still needs a way to reach the requested pose.
+
+### Which tests used a physical robot?
+
+For the [physical Panda trials](https://arxiv.org/html/2411.03682v3#S4.SS5), Seo and colleagues trained policies on **human demonstrations**. The arm closed the lid in 16 of 20 attempts, put the cup on the shelf in 13 of 20 and put the ladle away in 14 of 20 <Cite id="legato-2025" />.
+
+The [robot-to-robot comparison](https://arxiv.org/html/2411.03682v3#S4.SS4) ran in simulation. The team collected 150 lid-closing demonstrations per robot by teleoperation. They trained on one robot’s demonstrations at a time and tested across robots. The Panda and Google Robot policies each did better on another simulated body than on the one that supplied their demonstrations <Cite id="legato-2025" />.
 
 ## Human video now outweighs robot data
 

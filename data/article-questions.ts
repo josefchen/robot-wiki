@@ -192,6 +192,19 @@ const questions: readonly ArticleQuestion[] = [
     source: { label: 'Two-link inverse calculation', url: 'https://motion.cs.illinois.edu/RoboticSystems/InverseKinematics.html#2R-manipulator' },
   },
   {
+    label: 'What did LEGATO transfer between robots?',
+    href: '/manipulation/cross-embodiment/#what-did-legato-transfer',
+    searchPhrases: [
+      'LEGATO', 'LEGATO robot', 'LEGATO gripper', 'LEGATO Panda', 'LEGATO cross embodiment',
+      'LEGATO: Cross-Embodiment Imitation Using a Grasping Tool',
+    ],
+    related: (query, hasPageMatch) => !hasPageMatch && /\blegato\b/.test(query)
+      && /\brobots?\b/.test(query) && /\b(?:transfer|reuse|demonstrations?)\b/.test(query),
+    answerExcerpt: 'LEGATO shares a tool and a policy for moving it. Each robot solves for its own joint angles. The robot-to-robot test ran in simulation. A physical Panda arm trained from human demonstrations closed a lid in 16 of 20 trials.',
+    citations: ['legato-2025'],
+    source: { label: 'Panda trials in Section IV-E', url: 'https://arxiv.org/html/2411.03682v3#S4.SS5' },
+  },
+  {
     label: 'What share of a robot dataset sale does the seller receive?',
     href: '/data-hardware/data-market/#selling-robot-data',
     citations: ['roboticscenter-seller-terms', 'ay-robots-dataset-marketplace'],

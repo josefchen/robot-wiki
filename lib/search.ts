@@ -469,6 +469,15 @@ function firstExcerptSentence(body: string): string {
 const sentenceBreaks = typeof Intl.Segmenter === 'function'
   ? new Intl.Segmenter('en', { granularity: 'sentence' }) : undefined;
 
+// Only a complete expression can stand in for a published article's short name.
+const topicSlugs = new Map([
+  ['vla model', 'vla-models'],
+  ['vla models', 'vla-models'],
+  ['cross embodiment data', 'cross-embodiment'],
+  ['cross embodiment learning', 'cross-embodiment'],
+  ['cross embodiment transfer', 'cross-embodiment'],
+]);
+
 /** An exact article title can be qualified by the site's subject, as in
  * "robotic kinematics" or "kinematics of robotics". Body matches can miss the
  * article when its author calls a robot a hand or an arm. */
@@ -478,11 +487,11 @@ async function preferQualifiedTitle(query: string, hits: SearchHit[]) {
   // "Validation data" asks for evidence about a named subject. Only map it
   // when that subject has an entire published evaluation article.
   const validation = /^(.+) (?:validation|evaluation) (?:data|results|evidence)$/.exec(phrase);
-  const vla = /^vla models?$/.test(phrase);
-  if ((!qualifier && !validation && !vla) || hits.some((hit) => titleWeight(query, hit.title) === 2)) return hits;
+  const topicSlug = topicSlugs.get(phrase);
+  if ((!qualifier && !validation && !topicSlug) || hits.some((hit) => titleWeight(query, hit.title) === 2)) return hits;
   const { publishedModules } = await import('../data/modules');
   const article = publishedModules().find((entry) => {
-    if (vla) return entry.slug === 'vla-models';
+    if (topicSlug) return entry.slug === topicSlug;
     const title = tokenize(entry.title).join(' ');
     // An article's public slug may spell out the topic in the reader's
     // words even when the heading names its audience (e.g. a curriculum).
