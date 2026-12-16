@@ -67,6 +67,10 @@
     "words": 921,
     "minutes": 5
   },
+  "manipulation/bimanual-manipulation": {
+    "words": 2049,
+    "minutes": 10
+  },
   "rl-sim2real/rl-for-robotics": {
     "words": 1537,
     "minutes": 8
@@ -191,6 +195,10 @@
     "words": 1257,
     "minutes": 6
   },
+  "data-hardware/robot-interventions": {
+    "words": 1893,
+    "minutes": 9
+  },
   "classical/kinematics": {
     "words": 2175,
     "minutes": 11
@@ -240,7 +248,7 @@
     "minutes": 5
   },
   "frontier/reliability-gap": {
-    "words": 1407,
+    "words": 1418,
     "minutes": 7
   },
   "frontier/dexterity": {
@@ -270,6 +278,10 @@
   "frontier/agentic-robotics": {
     "words": 2418,
     "minutes": 12
+  },
+  "frontier/robot-memory": {
+    "words": 1814,
+    "minutes": 9
   },
   "adjacent/autonomous-vehicles": {
     "words": 2758,
