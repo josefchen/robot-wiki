@@ -916,6 +916,7 @@
   line-height: 0.93;
   letter-spacing: -0.025em;
   color: var(--ink);
+  text-wrap: balance;
   overflow-wrap: break-word;
   hyphens: auto;
 }

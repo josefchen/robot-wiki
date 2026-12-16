@@ -100,6 +100,10 @@
       "published": "2026-12-05T04:12:08Z",
       "modified": "2026-12-06T20:43:56Z"
     },
+    "data-hardware/robot-interventions": {
+      "published": "2026-12-16T00:37:29Z",
+      "modified": "2026-12-16T00:37:29Z"
+    },
     "data-hardware/robot-learning-stack": {
       "published": "2026-09-24T19:27:51Z",
       "modified": "2026-12-15T14:43:44Z"
@@ -114,7 +118,7 @@
     },
     "frontier/agentic-robotics": {
       "published": "2026-12-12T20:45:57Z",
-      "modified": "2026-12-15T14:09:20Z"
+      "modified": "2026-12-16T00:37:29Z"
     },
     "frontier/bear-case": {
       "published": "2026-08-12T16:33:06Z",
@@ -134,7 +138,11 @@
     },
     "frontier/reliability-gap": {
       "published": "2026-08-12T16:33:06Z",
-      "modified": "2026-12-15T14:43:44Z"
+      "modified": "2026-12-16T00:37:29Z"
+    },
+    "frontier/robot-memory": {
+      "published": "2026-12-16T00:37:29Z",
+      "modified": "2026-12-16T00:37:29Z"
     },
     "frontier/safety-and-assurance": {
       "published": "2026-08-22T21:06:38Z",
@@ -155,6 +163,10 @@
     "manipulation/bc-foundations": {
       "published": "2026-08-08T21:15:16Z",
       "modified": "2026-12-15T14:43:44Z"
+    },
+    "manipulation/bimanual-manipulation": {
+      "published": "2026-12-16T00:37:29Z",
+      "modified": "2026-12-16T00:37:29Z"
     },
     "manipulation/comparison-matrix": {
       "published": "2026-08-08T21:15:16Z",
@@ -182,7 +194,7 @@
     },
     "manipulation/instruction-following": {
       "published": "2026-12-04T12:12:55Z",
-      "modified": "2026-12-06T17:53:13Z"
+      "modified": "2026-12-16T00:37:29Z"
     },
     "manipulation/knowledge-insulation": {
       "published": "2026-08-08T21:15:16Z",
@@ -291,28 +303,28 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-16T00:42:29Z"
+      "modified": "2026-12-16T00:47:27Z"
     },
     "/manipulation/": {
-      "modified": "2026-12-16T00:36:06Z"
+      "modified": "2026-12-16T00:47:27Z"
     },
     "/classical/": {
-      "modified": "2026-12-15T13:45:38Z"
+      "modified": "2026-12-16T00:47:27Z"
     },
     "/rl-sim2real/": {
-      "modified": "2026-12-15T13:45:38Z"
+      "modified": "2026-12-16T00:47:27Z"
     },
     "/world-models/": {
-      "modified": "2026-12-15T13:45:38Z"
+      "modified": "2026-12-16T00:47:27Z"
     },
     "/frontier/": {
-      "modified": "2026-12-15T13:45:38Z"
+      "modified": "2026-12-16T00:47:27Z"
     },
     "/data-hardware/": {
-      "modified": "2026-12-16T00:20:33Z"
+      "modified": "2026-12-16T00:47:27Z"
     },
     "/adjacent/": {
-      "modified": "2026-12-15T13:45:38Z"
+      "modified": "2026-12-16T00:47:27Z"
     },
     "/now/": {
       "modified": "2026-12-15T14:10:25Z"
@@ -333,10 +345,10 @@
       "modified": "2026-12-06T14:59:03Z"
     },
     "/how-robots-work/": {
-      "modified": "2026-12-12T23:31:13Z"
+      "modified": "2026-12-15T15:26:54Z"
     },
     "/glossary/": {
-      "modified": "2026-12-16T00:20:33Z"
+      "modified": "2026-12-16T00:44:10Z"
     },
     "/robots-in-3d/": {
       "modified": "2026-12-06T14:59:03Z"
@@ -345,16 +357,16 @@
       "modified": "2026-12-12T22:03:00Z"
     },
     "/changes/": {
-      "modified": "2026-12-16T00:36:06Z"
+      "modified": "2026-12-16T00:47:27Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"
     },
     "/about/": {
-      "modified": "2026-12-16T00:36:06Z"
+      "modified": "2026-12-16T00:47:27Z"
     },
     "/a-z/": {
-      "modified": "2026-12-16T00:42:29Z"
+      "modified": "2026-12-16T00:47:27Z"
     }
   }
 }

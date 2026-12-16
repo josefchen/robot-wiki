@@ -35,6 +35,7 @@ describe('question sources in llms-full.txt', () => {
       ['libero-plus-cvpr-2026'],
       ['robot-harness-study-2026', 'orchestrating-policies-2026'],
       ['aa-robotics-2026', 'aa-robotics-astra-2026', 'six-easy-tasks-2026', 'six-easy-runs-2026'],
+      ['clock-memory-2026', 'robomme-2026'], ['knowing-when-to-yield-2026'], ['duobench-2026'],
     ];
     const questions = questionsForArticles(input.articles);
     // A reader that only downloads the start of the digest can still follow every question.

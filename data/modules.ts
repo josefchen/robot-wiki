@@ -66,7 +66,7 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
   manipulation: {
     name: 'Manipulation & Learned Policies',
     description:
-      'Robot learning is training robots to choose actions from examples or feedback.',
+      'Robot learning is how machines acquire skills from examples or feedback.',
     fact: {
       article: 'manipulation/action-chunking',
       text: 'Two robot arms learned to open a condiment cup from human demonstrations',
@@ -107,7 +107,7 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
   'data-hardware': {
     name: 'Data, Hardware & Evaluation',
     description:
-      'Robot learning data are recordings of what a robot sensed and did. Hardware collects them, and evaluation measures what the robot learned.',
+      'Robot learning data are records of what robots sensed and did. Tests measure what they learned.',
     fact: {
       article: 'data-hardware/industrial-deployment',
       text: 'In 2025, 5 million industrial robots were in operation',
@@ -135,13 +135,13 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
   frontier: {
     name: 'Frontier & Open Problems',
     description:
-      'Frontier problems are the open questions that keep robot demos from becoming products: reliability, dexterity, generalization and safety.',
+      'Frontier problems are gaps between a successful demonstration and reliable work in unfamiliar places.',
     fact: {
       article: 'data-hardware/industrial-deployment',
       text: 'About 7,000 full-size humanoids were sold in 2025',
       citationId: 'ifr-service-robots-2026',
     },
-    readingOrder: 'The reliability gap comes first, then ways to close it.',
+    readingOrder: 'Start with the reliability gap.',
     related: [
       '/data-hardware/evaluation-crisis/',
       '/data-hardware/industrial-deployment/',
@@ -241,7 +241,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'diffusion-policy',
     'Diffusion Policy',
-    'Visuomotor control as conditional denoising over action sequences, with receding-horizon execution.',
+    'How camera images guide a robot from noise to motion.',
   ],
   [
     'manipulation',
@@ -307,7 +307,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'action-spaces',
     'Action Spaces for Robot Learning',
-    'What each action representation gives the learner and asks of the controller.',
+    'Joint angles or gripper poses?',
   ],
   [
     'manipulation',
@@ -326,6 +326,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'testing-a-student-policy',
     'Testing a Smaller Robot Policy',
     'Which policy stacked bowls on hardware?',
+  ],
+  [
+    'manipulation',
+    'bimanual-manipulation',
+    'Bimanual Manipulation',
+    'When can the first hand let go?',
   ],
   [
     'rl-sim2real',
@@ -514,6 +520,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'Recount the mistakes on a recorded ring placement.',
   ],
   [
+    'data-hardware',
+    'robot-interventions',
+    'A Robot Asks for Help',
+    'How many jobs must the operator save?',
+  ],
+  [
     'classical',
     'kinematics',
     'Kinematics',
@@ -634,6 +646,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'What can a robot verify?',
   ],
   [
+    'frontier',
+    'robot-memory',
+    'Robot Memory',
+    'Did the arm count pickups or just keep time?',
+  ],
+  [
     'adjacent',
     'autonomous-vehicles',
     'Autonomous Vehicles',
@@ -674,6 +692,7 @@ const PUBLISHED = new Set([
   'manipulation/hierarchical',
   'manipulation/instruction-following',
   'manipulation/testing-a-student-policy',
+  'manipulation/bimanual-manipulation',
   'manipulation/knowledge-insulation',
   'manipulation/robot-learning-roadmap',
   'manipulation/action-spaces',
@@ -713,6 +732,7 @@ const PUBLISHED = new Set([
   'data-hardware/scoring-task-progress',
   'data-hardware/open-source-robotics',
   'data-hardware/robojev-success-detection',
+  'data-hardware/robot-interventions',
   'classical/kinematics',
   'classical/motion-planning',
   'classical/control',
@@ -733,6 +753,7 @@ const PUBLISHED = new Set([
   'frontier/safety-and-assurance',
   'frontier/zero-shot-and-one-shot',
   'frontier/agentic-robotics',
+  'frontier/robot-memory',
 ]);
 
 export const modules: ModuleRegistryEntry[] = entries.map(

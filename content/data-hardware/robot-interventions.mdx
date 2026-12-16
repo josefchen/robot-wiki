@@ -1,0 +1,148 @@
+---
+title: "A Robot Asks for Help"
+description: "When robots ask for help, a higher success rate can hide work passed to a person. Reconstruct 150 attempts and count how many rescues would break even."
+domain: data-hardware
+slug: robot-interventions
+order: 13
+status: published
+lastReviewed: "2026-12-16"
+citations:
+  - knowing-when-to-yield-2026
+  - armada-2025
+  - safe-failure-2025
+  - wait-failure-prediction-2026
+  - protoask-2026
+  - sentinel-2024
+  - robot-watchdog-2026
+  - fail-detect-2025
+  - foresight-monitor-2026
+  - vsas-2026
+  - doremi-robot-2023
+  - reflect-robot-2023
+  - failing-robot-ask-2026
+  - ditto-x-2026
+  - knowno-2023
+  - human-cost-recovery-2026
+  - adaptive-intervention-2026
+  - successive-failure-2026
+  - backtrack-vla-2026
+  - resettle-2026
+  - recova-2026
+  - dagger-2011
+  - sirius-2022
+  - sleeve-2026
+  - phil-proactive-correction-2026
+  - arise-action-edits-2026
+  - hil-serl-2024
+  - ref-hil-2026
+  - phantom-success-2026
+  - sunday-memo-beta-2026
+seeAlso:
+  - "frontier/reliability-gap"
+  - "manipulation/bc-foundations"
+  - "data-hardware/teleop-rigs"
+  - "manipulation/instruction-following"
+---
+
+A robot finishes 64% of its jobs. Add a failure alarm and the reported success rate climbs to 72.4%. Did the team get more work done?
+
+The two percentages come from a simulated pushing task. The second rate leaves out the jobs the alarm would send to a person <Cite id="knowing-when-to-yield-2026" />.
+
+## How many rescues would break even?
+
+In Push-T a robot pushes a T-shaped block onto a target. Rui Zhu and colleagues ran a trained controller, recorded what happened and asked when an alarm would have interrupted it. Because they let the runs play out, they knew which interruptions would have cut short an eventual success <Cite id="knowing-when-to-yield-2026" />.
+
+Take the first Push-T controller in [the decision experiment](https://arxiv.org/html/2612.02664v1#S5.T3). The researchers set aside half of 300 runs to tune the alarm, using only successes from that half. On the 150 test runs, the alarm would have left 70% of the jobs with the robot. That share is called *coverage* <Cite id="knowing-when-to-yield-2026" />.
+
+| Jobs | Attempts | Robot finishes if left alone |
+| --- | ---: | ---: |
+| Kept by the robot | 105 | 76 |
+| Flagged for help | 45 | 20 |
+| All jobs | 150 | 96 |
+
+You can recover the counts from the reported rates. The robot finished 64% of 150, or 96 jobs. It kept 105 and finished 72.4% of those, which rounds back to 76. Subtract 76 from 96. **Twenty of the 45 flagged jobs would have succeeded anyway.**
+
+<SelfCheck
+  prompt="An operator takes all 45 flagged jobs. The robot completes 76 of the other jobs. How many must the operator finish, at minimum, to beat the robot working alone?"
+  options={[
+    { value: 'twenty', label: '20', why: 'That gives the team 96 finishes, exactly the original total.' },
+    { value: 'twentyone', label: '21', why: 'The team needs 97 finishes. Subtract the 76 the robot supplied.', anchorHref: '#the-missing-measurement', anchorLabel: 'Allow for the time it takes to help' },
+    { value: 'twentyfive', label: '25', why: 'That would give the team 101 finishes. It is more than the smallest improvement.' }
+  ]}
+  answer="twentyone"
+  takeaway="An operator can lose a job the robot would have finished. The alarm sends a mixture of recoverable mistakes and ordinary runs."
+/>
+
+### The missing measurement
+
+Nobody took over those 45 jobs in the study. The researchers explored possible outcomes by assigning a success probability to the fallback. At an assumed 60%, the helper would finish 27 in expectation. Together the team would finish 103 of 150, about 68.7% <Cite id="knowing-when-to-yield-2026" />.
+
+Now put a clock on that example. Suppose 150 unassisted jobs take 150 minutes and the operator adds 30 seconds to each flagged job. Assume the line waits for every answer. The unassisted robot finishes 96 jobs in 150 minutes, or 38.4 per hour. The assisted team expects 103 in 172.5 minutes, about 35.8 per hour. Seven extra completions cost more than 22 minutes.
+
+If a second station can keep working while the first waits, the operator still spends 22.5 minutes helping. How much production that costs depends on when the calls arrive. ARMADA runs several robots in parallel and uses a detector to request attention <Cite id="armada-2025" />. Ask for the times of the requests as well as their total. Two short calls can still collide.
+
+## Could the robot know in time?
+
+Suppose an operator needs four seconds to open a camera feed and two more to take control. A warning five seconds before the last chance to intervene counts as a correct prediction. It still comes a second too late.
+
+To judge an alarm on a video, cover the rest of the timeline. Mark the first frame when you would call. Then uncover the recording and mark the last frame when the proposed help could still have worked. The gap between the marks is the time available to respond. A later alert can still help explain the failure.
+
+The SAFE study records how early its detector raises the alarm as well as which runs it flags <Cite id="safe-failure-2025" />. WAIT looks for signs inside the controller, including how it responds to changes in the scene <Cite id="wait-failure-prediction-2026" />. For either approach, check whether waiting a fixed number of seconds would have done as well on the [same unfinished runs](/frontier/reliability-gap/#could-a-clock-predict-the-failure).
+
+Calling at every hesitation catches more trouble and consumes more operator time. The ProtoAsk team gave two systems the same 10% allowance for missed interventions across three laboratory protocols. Their system made 41.5% fewer requests for review than one that asked at random <Cite id="protoask-2026" />. The comparison depends on who decided which moments needed review.
+
+## What should the operator see?
+
+Suppose a robot keeps reaching toward a drawer. The hand could be missing the handle, pulling against a stuck drawer or opening the wrong drawer with great precision. Sending the same cropped camera view in all three cases wastes the operator’s first question.
+
+### The arm keeps changing its mind
+
+Compare two successive plans for the same instant. Sentinel checks whether predictions agree over time and separately uses a vision model to judge progress. A steady reach for the wrong drawer can look consistent all the way to the handle <Cite id="sentinel-2024" />. A detector that follows the positions of objects can instead show whether the handle moved relative to the cabinet <Cite id="robot-watchdog-2026" />.
+
+FAIL-Detect can learn what a normal run looks like from successful attempts alone <Cite id="fail-detect-2025" />. Others, such as Foresight, train on the final outcome of each attempt <Cite id="foresight-monitor-2026" />. Even a correct label for the whole job leaves open the exact frame when the gripper lost contact. Preserve the view just before the alert.
+
+### The arm keeps repeating itself
+
+A controller can get stuck producing much the same action while looking at the same patch of the scene. One detector waits for both the visual representation and the controller’s attention to change very little over successive decisions <Cite id="vsas-2026" />. Compare two frames far enough apart to see whether the gap under the drawer has grown.
+
+Slow progress can resemble a loop. A useful check for a multistep plan is a condition that should still hold, such as the object remaining in the gripper during a carry. DoReMi asks a language model to propose conditions and checks them against the scene <Cite id="doremi-robot-2023" />. REFLECT organizes the preceding events into a history a model can use to explain a failure <Cite id="reflect-robot-2023" />. A live alert needs the evidence available up to the call. A later explanation can use the whole run.
+
+### The picture leaves two plausible causes
+
+In one study, researchers introduced faults in simulation so they knew the cause. For slips during a lift, a classifier using wrist and gripper readings identified the cause 98.6% of the time. The two-frame camera classifier scored 44.2%. For a different fault, failing to locate the target, a pair of pictures was enough for 91% accuracy <Cite id="failing-robot-ask-2026" />.
+
+If the operator is taking over with something already in the hand, send contact information too. DITTO-X gives the operator feedback about contact at the fingertips and forces at the joints. The person can feel a change in grip even when the hand blocks the camera <Cite id="ditto-x-2026" />.
+
+Sometimes the uncertainty is in the order itself. Which drawer did the speaker mean? KnowNo produces a set of possible next actions and can ask for clarification when several remain <Cite id="knowno-2023" />. The [instruction guide](/manipulation/instruction-following/) shows how to score an object choice separately from the movement.
+
+Ask a person to choose a drawer, point out a handle or take control. Those requests take different amounts of effort. A study of assistive robots estimated which part of the system was responsible before deciding whether to ask a user for help <Cite id="human-cost-recovery-2026" />. A navigation study trained a request policy on past interventions and then tested it with novice and expert operators <Cite id="adaptive-intervention-2026" />. Count the time it takes your intended operator to understand and answer the question.
+
+When should the robot stop asking? In a study of a social robot, the machine misunderstood each participant three times before acknowledging them. Models watching the participants often mistook their reactions to the repair for another error. If that signal triggered requests, an operator might get a second call about a problem already fixed <Cite id="successive-failure-2026" />.
+
+## Would a retry have worked?
+
+Return to the same starting situations and vary what the alarm triggers. Keep the time limit and the number of allowed attempts fixed. Count a retry against the original job so that the hardest objects cannot disappear from the result.
+
+Drawing another movement from the same controller is cheap to try in simulation. Across 2,000 paired episodes in one Push-T test, the change in success was just a quarter of a percentage point. The 95% interval ran from a loss of 2.4 points to a gain of 2.9. The experiment could not establish that this retry rule helped <Cite id="knowing-when-to-yield-2026" />.
+
+Changing the starting position gives the controller a different view. Backtrack retraces recent arm motion before returning control to the same policy <Cite id="backtrack-vla-2026" />. Reversing the wrist path after a handle slips does not put the drawer back where it started.
+
+A demonstration can supply an alternative. RESETTLE looks for persistent disagreement between proposed movements, retrieves an example of the same task and applies a correction <Cite id="resettle-2026" />. Recova develops recovery routines in a reconstruction of the workspace and then revises them on hardware <Cite id="recova-2026" />. If the recovery used practice on a replica, include that preparation time in the comparison.
+
+## Who learned from the interruption?
+
+An intervention during training can make the next robot better even if it slows this one down. In [DAgger](/manipulation/bc-foundations/), an expert can label what to do at states a learner reaches on its own <Cite id="dagger-2011" />. With <Term id="teleoperation">teleoperation</Term>, an operator can also steer the robot through a correction. The training record should say where control changed hands <Cite id="sirius-2022" />.
+
+In SLEEVE, a robot learning from rewards asks for help when its estimate of how well things will turn out stops improving over a window of moves. In four simulated tasks the person or the robot decided when to switch. The same scripted expert supplied the corrections either way <Cite id="sleeve-2026" />.
+
+On a wiping task one human operator got a higher success rate with fewer expert steps. A repetitive wipe can look like a lack of progress. On the simulated nut assembly task, letting the expert finish every job it took over used **1.7 times as many expert steps** and produced a worse final policy than returning control earlier. The researchers tested what the robot had learned with the expert switched off <Cite id="sleeve-2026" />.
+
+There is also a choice about when to record the correction. With PHIL a person can reject a proposed movement before the robot starts it. The old and new actions then share a starting state <Cite id="phil-proactive-correction-2026" />. ARISE shows the planned path over the workspace so the operator can edit just the part that misses <Cite id="arise-action-edits-2026" />. If the operator waits for the drawer to jam before intervening, the corrected path begins in a different scene.
+
+In HIL-SERL, a person can take over during practice and the robot can learn from the resulting movements <Cite id="hil-serl-2024" />. A learner can also use successful human examples to estimate how promising a move is <Cite id="ref-hil-2026" />. In either case, preserve the final observation and check the scorer. An automatic checker can accept a state that violates the instruction <Cite id="phantom-success-2026" />.
+
+## What to put in the shift log
+
+Keep one row per requested job, including jobs that timed out in the queue. Record the first alert, who answered, when control returned and who finished the job. Keep operator minutes alongside machine minutes.
+
+Suppose a remote operator makes ten brief corrections during a day of folding laundry. Sunday reports the share of folding **time** without a remote operator in its home trial <Cite id="sunday-memo-beta-2026" />. To recover the share of **loads** that finished unaided, you would need to group those corrections by load. All ten interventions might belong to the same difficult sweater.

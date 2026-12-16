@@ -13,6 +13,13 @@ import type { GlossaryTerm } from './schemas/glossary';
  */
 export const GLOSSARY: readonly GlossaryTerm[] = [
   {
+    id: 'bimanual-manipulation',
+    term: 'bimanual manipulation',
+    definition:
+      'Bimanual manipulation uses two hands or grippers for one task. One can hold a lid open while the other reaches inside. Lifting a pot by both handles requires the hands to share the load.',
+    citations: ['duobench-2026', 'bicoord-2026'],
+  },
+  {
     id: 'robot-use-agent',
     term: 'robot-use agent',
     definition:

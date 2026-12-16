@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DEVELOPMENTS } from '../../data/now.ts';
 import { checkSourceUpdates, gitProjectHead, collectProjects, currentPaperStatus, parseRoboticsListing, reviewCitedRevisions, reviewDatedReadings } from '../../scripts/review-source-updates.mjs';
-import { checkBasketTrials, checkNablaTracking, checkGuidedTouch, checkPushTExecution, checkSelfShot } from '../../scripts/review-execution-evidence.mjs';
+import { checkBasketTrials, checkCubeHandoffs, checkFlaggedJobs, checkPausedPickups, checkNablaTracking, checkGuidedTouch, checkPushTExecution, checkSelfShot } from '../../scripts/review-execution-evidence.mjs';
 import { checkAriseEdits } from '../../scripts/review-action-evidence.mjs';
 import { checkChangedGoals, checkRetestedArrangements, checkRobotIndex, checkSixEasyTasks, checkTrackerTransfer } from '../../scripts/review-transfer-evidence.mjs';
 import { checkNestedSample, checkSpaceGraspArchive, checkWakeFields } from '../../scripts/review-dataset-evidence.mjs';
@@ -21,6 +21,42 @@ function sourceTable(id: string, protocol: string, rows: string[][]) {
   const table = rows.map(row => '<tr>' + row.map(cell => '<td>' + cell + '</td>').join('') + '</tr>');
   return '<section>' + protocol + '<figure id="' + id + '"><table>' + table.join('') + '</table></figure></section>';
 }
+
+it('counts single pickups once and separates recorded pauses from hidden ones', async () => {
+  const body = readFileSync('content/frontier/robot-memory.mdx', 'utf8');
+  const read = () => sourceTable('S3.T1', '', [
+    ['Task', 'Condition', 'K=1', '2', '3', '4', '5'],
+    ['PickX.', 'No event', '16/16', '10/10', '11/12', '6/6', '4/6'],
+    ['Pause', '16/16', '0/10', '0/12', '0/6', '0/6'],
+    ['Fidget', '16/16', '0/10', '0/12', '0/6', '0/6'],
+    ['Pause, hidden', '16/16', '10/10', '11/12', '5/6', '3/6'],
+  ]);
+  expect((await checkPausedPickups(body, read)).matches).toBe(true);
+  expect((await checkPausedPickups(body.replace('0 of 34', '0 of 50'), read)).matches).toBe(false);
+  await expect(checkPausedPickups(body, () => read().replace('PickX.', 'SwingX.'))).rejects.toThrow('PickXtimes');
+});
+
+it('recovers successes among flagged jobs from the test half only', async () => {
+  const body = readFileSync('content/data-hardware/robot-interventions.mdx', 'utf8');
+  const read = () => sourceTable('S5.T3', '300 episodes per seed; episode-level 50/50 calibration/test split', [
+    ['run'], ['run', 'policy', 'cov.', 'retained'], ['PT-strong', 'full autonomy', '1.00', '.640'],
+    ['timeout'], ['alarm α=.3', '0.70', '.724 [.64,.81]'],
+  ]);
+  expect((await checkFlaggedJobs(body, read)).matches).toBe(true);
+  expect((await checkFlaggedJobs(body.replace('45 | 20', '45 | 25'), read)).matches).toBe(false);
+  await expect(checkFlaggedJobs(body, () => read().replace('0.70', '0.7'))).rejects.toThrow('Ambiguous');
+});
+
+it('reconstructs the unique cube handoff counts and rejects inconsistent stage rates', async () => {
+  const body = readFileSync('content/manipulation/bimanual-manipulation.mdx', 'utf8');
+  const read = () => sourceTable('A1.T4', 'Real-world results, 15 rollouts per cell', [
+    ['Task', 'ACT', 'π0.5', 'X-VLA'],
+    ['Transfer-Cube', '0', '0', 'pick cube', '40 [20,64]', '0.53', 'hand over (0.67)'],
+  ]);
+  expect(await checkCubeHandoffs(body, read)).toMatchObject({ matches: true, counts: [15, 11, 9, 6, 6] });
+  expect((await checkCubeHandoffs(body.replace('touched it | 9', 'touched it | 15'), read)).matches).toBe(false);
+  await expect(checkCubeHandoffs(body, () => read().replace('0.67', '0.01'))).rejects.toThrow('uniquely');
+});
 
 it('keeps both training times tied to the matched GPU and score', async () => {
   const body = readFileSync('content/rl-sim2real/humanoid-wbc.mdx', 'utf8');
