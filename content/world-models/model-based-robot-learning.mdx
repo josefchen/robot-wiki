@@ -1,19 +1,18 @@
 ---
 title: "Model-Based Robot Learning"
-description: "How a robot learns a model of how the world responds to its actions, uses it to plan or practice, and when model errors cost more than they save."
+description: "A robot learns how the world responds to its actions, then plans or practices with that model to save real robot time."
 domain: world-models
 slug: model-based-robot-learning
 order: 6
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-16"
 citations:
   - shiftwm-bench-2026
   - leworldmodel-2026
   - dreamer-2019
   - dreamerv3-2023
   - daydreamer-2022
-  - tdmpc-2022
   - tdmpc2-2023
   - robotic-world-model-2025
   - mujoco-2012
@@ -26,7 +25,6 @@ citations:
   - manip-wm-survey-2026
   - value-equivalence-2020
   - deep-visual-foresight-2016
-  - newt-2025
   - dreamer4-2025
   - me-trpo-2018
   - pets-2018
@@ -44,7 +42,6 @@ citations:
   - asap-2025
   - reset-free-driving-2026
   - pointworld-2026
-  - simdist-2026
   - t2z-2026
   - pia-2026
   - stochastic-value-gradients-2015
@@ -75,12 +72,12 @@ The loop predicts what candidate actions would do, scores the outcomes, acts, ob
 <ModelBasedLoop className="my-6" />
 
 <SelfCheck
-  prompt="A model predicts that a block stays put for three different gripper commands. What would tell you whether it missed the effect of a command?"
+  prompt="A model predicts that a block stays put for three different gripper commands. What would show whether it missed the effect of a command?"
   options={[
     {
       value: 'useful-model',
       label: 'Check how sharp the block looks in each video',
-      why: 'A sharp image can show the block in the wrong place. It gives you no reference for where each command should have moved it.'
+      why: 'A sharp image can show the block in the wrong place. It gives no reference for where each command should have moved it.'
     },
     {
       value: 'compare-outcomes',
@@ -96,30 +93,22 @@ The loop predicts what candidate actions would do, scores the outcomes, acts, ob
     }
   ]}
   answer="compare-outcomes"
-  takeaway="Judge the predicted change against the change you can measure for the same commands, starting conditions and time horizon."
+  takeaway="Judge the predicted change against the measured change for the same commands, starting conditions and time horizon."
 />
 
-## When should two predictions differ?
+<span id="when-should-two-predictions-differ" />
+## Two predictions should differ only when real outcomes differ
 
-Suppose the goal is to move a block sideways. Mark its starting position as zero and measure its displacement one second after each command. In this worked example positive means right. The numbers are invented to show how to read the test.
+A gripper out of reach leaves a block still under a left or a right command, so identical predictions are correct. In contact, the block moves opposite ways, and a model that predicts no motion, or swaps the directions, sends the planner wrong.
 
-| Gripper starts | Left command | Right command |
-| --- | --- | --- |
-| Out of reach | 0 cm | 0 cm |
-| In contact | −2 cm | +2 cm |
-
-A model that predicts zero twice passes the first row and fails the second. A model that swaps left and right also fails the second. Its two predictions are 4 cm apart, but it would send the planner the wrong way.
-
-On hardware, reset the scene and repeat each command to see how much the outcome varies between trials. A single trial cannot show what the unchosen command would have done on that exact attempt. The November WhatIf paper proposes cloning a simulator state and its random seed before trying each command <Cite id="whatif-2026" />.
-
-Gaggar and colleagues ran a related test in simulated pushing and peg insertion. Models with similar errors on ordinary trajectories differed in how well they predicted the response to a changed action <Cite id="wm-action-consequences-2026" />.
+On hardware, one trial cannot show what the unchosen command would have done. WhatIf (2026) clones a simulator state and its random seed before trying each command <Cite id="whatif-2026" />. In simulated pushing and peg insertion, models with similar errors on ordinary trajectories differed in how well they predicted the response to a changed action <Cite id="wm-action-consequences-2026" />.
 
 <span id="the-model-based-decomposition" />
 ## Model-based means predicting the effect of an action
 
 A 2026 survey defines a world model as "an action-conditioned predictive system" <Cite id="manip-wm-survey-2026" />. Classical model-predictive control (MPC) takes it from explicit physics such as MuJoCo <Cite id="mujoco-2012" />; model-based learning fits some or all of it to data.
 
-A <Term id="world-model">world model</Term> need not predict pixels. NTT's November 2026 model adds a physics module to a video generator, and screening actions with it raised a small robot's shelf-loading success from 73.1% to 92.3% <Cite id="ntt-physics-wm-2026" />.
+A <Term id="world-model">world model</Term> need not predict pixels. NTT's 2026 model adds a physics module to a video generator; screening actions with it raised a small robot's shelf-loading success from 73.1% to 92.3% <Cite id="ntt-physics-wm-2026" />.
 
 A value-equivalent model can preserve the value of competing actions even if its predicted observations differ <Cite id="value-equivalence-2020" />. PILCO learns a probability distribution over the next state and carries that uncertainty through policy evaluation <Cite id="pilco-2015" />.
 
@@ -155,13 +144,14 @@ MBPO starts short imagined rollouts from recorded states to limit how far predic
 
 Cameras miss forces, friction and compliance; adding depth to color images improved fabric-folding success by 80% <Cite id="visuospatial-foresight-2020" />. Hansen and Wang call world-model hallucination "inherently a data coverage issue" and adapt a model to unseen simulated environments with 50 trajectories <Cite id="wm-hallucination-2026" />.
 
-Test-time adaptation recovers hidden factors. One frozen October 2026 video world model infers a 32-number description of friction or mass from one or two interactions. Over four real-robot tasks, its chosen actions succeeded 70.80% of the time against 26.47% without it <Cite id="t2z-2026" />.
+Test-time adaptation recovers hidden factors. One frozen 2026 video world model infers a 32-number description of friction or mass from one or two interactions. Over four real-robot tasks, its chosen actions succeeded 70.80% of the time against 26.47% without it <Cite id="t2z-2026" />.
 
-OpTTA also reported a 13.5-point gain in planning success under changed test conditions <Cite id="optta-2026" />. A four-task experiment shows why a reader should ask which tasks improved.
+OpTTA reported a 13.5-point gain in planning success under changed test conditions <Cite id="optta-2026" />.
 
-### What happens when friction changes mid-push?
+<span id="what-happens-when-friction-changes-mid-push" />
+### Recovery planning helps on average but not on every task
 
-ShiftWM-Bench kept the LeWorldModel predictor frozen and changed the simulator during each episode. A stable cube grasp rotated the mapping from commands to motion. Sustained contact with a T-shaped block changed friction. The researchers tested 300 scenarios per task and repeated each with three planner seeds <Cite id="shiftwm-bench-2026" />.
+ShiftWM-Bench froze the LeWorldModel predictor <Cite id="leworldmodel-2026" /> and changed the simulator mid-episode. A stable cube grasp rotated the mapping from commands to motion, and sustained contact with a T-shaped block changed friction. Each task ran 300 scenarios with three planner seeds <Cite id="shiftwm-bench-2026" />.
 
 | Simulated task | Original planner | New search and recovery |
 | --- | --- | --- |
@@ -170,7 +160,7 @@ ShiftWM-Bench kept the LeWorldModel predictor frozen and changed the simulator d
 | Grasp and move a cube | 2.3% | 76.1% |
 | Cross between rooms | 54.3% | 91.2% |
 
-The mean rose from **47.7% to 72.7%**, but the pushing task lost 11.3 points. On the cube task the original planner reached the stable grasp in just 7.0% of episodes. The new planner reached it in 84.6%. Part of the gain came before the hidden change even happened. [Task outcomes in table 2](https://arxiv.org/html/2612.01237v1#S5.T2) · [Open predictor and task checkpoints](/data-hardware/open-source-robotics/#repeat-a-benchmark) <Cite id="leworldmodel-2026" />
+The mean rose from 47.7% to 72.7%, but pushing lost 11.3 points. Much of the cube gain came before the change: the new planner reached the stable grasp in 84.6% of episodes, against 7.0% <Cite id="shiftwm-bench-2026" />.
 
 ## Real robots learn useful models in minutes to hours
 
@@ -192,7 +182,7 @@ In simulation, one TD-MPC2 model trained on up to 90 insertion tasks reached 56%
 
 ## Model error is task-weighted
 
-A two-millimeter error does not matter in free space and decides the outcome at a tight connector. One-step likelihood "is not always correlated with control performance" <Cite id="objective-mismatch-2020" />, and in one 2026 latent model it was uncorrelated with planning success across 15 checkpoints <Cite id="one-step-fidelity-2026" />. Test action consistency and task usefulness instead <Cite id="world-model-survey-2026" />, using the [evaluation guide](/world-models/evaluation/).
+A two-millimeter error does not matter in free space and decides the outcome at a tight connector. One-step likelihood "is not always correlated with control performance" <Cite id="objective-mismatch-2020" />, and in one 2026 latent model it was uncorrelated with planning success across 15 checkpoints <Cite id="one-step-fidelity-2026" />. A 2026 survey recommends testing action consistency and task usefulness instead <Cite id="world-model-survey-2026" />; see [world-model evaluation](/world-models/evaluation/).
 
 <span id="neural-simulators-and-hybrid-models" />
 ## Neural and hybrid simulators now train real-robot policies
@@ -212,6 +202,6 @@ Hybrids keep known physics and learn what it misses. TossingBot learns correctio
 <span id="when-to-choose-model-based-learning" />
 ## Model-based learning pays off when real interaction is expensive
 
-Choose it when goals change faster than dynamics and planning fits the time per step. Plan with a model only once its action rankings track real ones. In a 2026 agile-driving study SAC won in simulation, yet "only TD-MPC2 consistently outperforms the MPPI baseline on the physical platform" <Cite id="reset-free-driving-2026" />.
+It suits tasks whose goals change faster than their dynamics, where planning fits the time per step. A model is ready for planning once its action rankings track real ones. In a 2026 agile-driving study SAC won in simulation, yet "only TD-MPC2 consistently outperforms the MPPI baseline on the physical platform" <Cite id="reset-free-driving-2026" />.
 
-Toyota Research Institute and UC San Diego (October 2026) pretrained a racing world model in simulation and corrected it on the real car. With 44 minutes of real data, all 8 runs on one track succeeded, with a best sector of 49.55 s against 52.47 s for MPC. A run on real data alone was stopped for safety <Cite id="pia-2026" />.
+In 2026, Toyota Research Institute and UC San Diego pretrained a racing world model in simulation and corrected it on the real car. With 44 minutes of real data, all 8 runs on one track succeeded, with a best sector of 49.55 s against 52.47 s for MPC. A run on real data alone was stopped for safety <Cite id="pia-2026" />.
