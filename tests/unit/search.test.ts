@@ -708,6 +708,28 @@ describe('reader questions in prose search', () => {
     expect(await ask('action chunking execution horizon for diffusion policy')).toEqual([]);
   });
 
+  it('takes a LIBERO-Plus comparison to the published camera results and respects other qualifiers', async () => {
+    const ask = (text: string) => searchPagefind(async () => ({ results: [] }), text);
+    for (const query of ['LIBERO-Plus', 'libero plus camera', 'OpenVLA-OFT vs UniVLA']) {
+      expect((await ask(query))[0]).toMatchObject({
+        url: '/data-hardware/evaluation-crisis/#what-happens-when-the-camera-moves',
+        excerpt: expect.stringMatching(/OpenVLA-OFT scored 56\.4% and UniVLA 1\.8%.*46\.2% to 31\.9%/),
+        source: { url: 'https://openaccess.thecvf.com/content/CVPR2026/papers/Fei_LIBERO-Plus_A_Progressive_Robustness_Benchmark_for_Visual-Language-Action_Models_CVPR_2026_paper.pdf#page=5' },
+      });
+    }
+    for (const q of ['LIBERO-PRO', 'LIBERO-Plus camera π0', 'VLA models for drones', 'robot policy evaluation services']) {
+      expect(await ask(q)).toEqual([]);
+    }
+  });
+
+  it('finds named articles without body hits for the title or the VLA abbreviation', async () => {
+    const ask = (text: string) => searchPagefind(async () => ({ results: [] }), text);
+    expect((await ask('robot policy evaluation'))[0]?.url).toBe('/data-hardware/evaluation-crisis/');
+    for (const q of ['VLA models', 'VLA model']) {
+      expect((await ask(q))[0]?.url).toBe('/manipulation/vla-models/');
+    }
+  });
+
   it('returns the exact directory passage without issuing word-by-word lookups', async () => {
     const query = 'Can a robot reach the same cup with its elbow up or down?';
     const lookup = async (word: string) => {

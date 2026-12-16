@@ -5,7 +5,7 @@ domain: manipulation
 slug: vla-models
 order: 4
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-16"
 citations:
   - rt1-2022
   - rt2-2023
@@ -32,7 +32,7 @@ citations:
   - pi0-2024
   - pd-vla-2025
   - libero-2023
-  - libero-plus-2025
+  - libero-plus-cvpr-2026
   - roboarena-2025
   - simpler-2024
   - gr00t-n1-2025
@@ -145,7 +145,7 @@ If a model advertises fewer tokens, ask what the controller can execute when tho
 
 ## High benchmark scores hide brittleness
 
-Models achieving LIBERO benchmark scores of 95% see their performance drop below 30% when presented with modest changes, such as a new camera angle, and frequently disregard the provided instructions <Cite id="libero-plus-2025" />. Different works use varying action spaces, data and evaluation protocols, so their numbers rarely compare <Cite id="rt2-2023" /> <Cite id="openvla-2024" />.
+Which policy would you choose if the camera moved? On the LIBERO-Plus camera test, OpenVLA-OFT succeeded 56.4% of the time and UniVLA 1.8%. [Changing the arm’s starting pose](/data-hardware/evaluation-crisis/#what-happens-when-the-camera-moves) put UniVLA ahead instead <Cite id="libero-plus-cvpr-2026" />. Comparisons across papers also depend on action spaces, training data and evaluation protocols <Cite id="rt2-2023" /> <Cite id="openvla-2024" />.
 
 To test whether a change of wording changes the chosen object, give the arm a second reachable target. Reset the same scene and ask for the other one. Try the [two-cup instruction test](/manipulation/instruction-following/#two-robots-get-two-picks-right).
 

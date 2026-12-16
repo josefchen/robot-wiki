@@ -56,7 +56,7 @@
     "minutes": 7
   },
   "manipulation/foundation-models": {
-    "words": 1251,
+    "words": 1252,
     "minutes": 6
   },
   "manipulation/instruction-following": {
@@ -160,8 +160,8 @@
     "minutes": 14
   },
   "data-hardware/evaluation-crisis": {
-    "words": 2309,
-    "minutes": 12
+    "words": 2508,
+    "minutes": 13
   },
   "data-hardware/industrial-deployment": {
     "words": 2770,
@@ -248,7 +248,7 @@
     "minutes": 16
   },
   "frontier/generalization": {
-    "words": 1748,
+    "words": 1768,
     "minutes": 9
   },
   "frontier/competing-theses": {

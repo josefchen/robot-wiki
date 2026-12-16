@@ -1,11 +1,11 @@
 ---
-title: "The Evaluation Crisis"
-description: "A robot success rate hides trial count, uncertainty, task length and scorer, and benchmark scores of 95% fall below 30% under modest shifts."
+title: "Robot Policy Evaluation"
+description: "How to read a robot success rate. Compare trial counts, task length and LIBERO-Plus results when the camera or the arm starts in a different place."
 domain: data-hardware
 slug: evaluation-crisis
 order: 5
 status: published
-lastReviewed: "2026-12-12"
+lastReviewed: "2026-12-16"
 citations:
   - roboarena-bowl-pair-2025
   - sudo-r1-picking-2026
@@ -17,6 +17,7 @@ citations:
   - application-oriented-evaluation-2026
   - libero-2023
   - libero-plus-2025
+  - libero-plus-cvpr-2026
   - simpler-2024
   - roboarena-2025
   - robochallenge-2025
@@ -62,12 +63,14 @@ seeAlso:
 import { ReliabilityCompounding } from '@/components/interactive/reliability-compounding';
 import { TrialTally } from '@/components/interactive/trial-tally';
 
-The evaluation crisis is the gap between the success rates robot papers report and what those rates can establish. A <Term id="success-rate">success rate</Term> folds trial count, task length, scene setup and scorer into one number, and papers often omit the number of runs, initial conditions or success criteria <Cite id="kress-gazit-evaluation-2024" />.
+Robot policy evaluation measures how well a robot completes a task under specified conditions. To interpret a success rate, check how many attempts the robot made, where it started and who decided which attempts counted <Cite id="kress-gazit-evaluation-2024" />.
+
+Two policies scored above 95% in the original simulation. After [a change of camera view](#what-happens-when-the-camera-moves), OpenVLA-OFT scored 56.4% and UniVLA scored 1.8% <Cite id="libero-plus-cvpr-2026" />.
 
 <div className="my-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
   <Stat label="real rollouts" value="1,800" note="TRI LBM evaluation, blind A/B" accent />
   <Stat label="pairwise comparisons" value="612" note="RoboArena, seven universities" />
-  <Stat label="benchmark collapse" value="<30%" note="LIBERO-Plus, from 95% under modest shifts" />
+  <Stat label="UniVLA with a new view" value="1.8%" note="LIBERO-Plus, down from 95.2% in simulation" />
 </div>
 
 ## Long tasks multiply small risks
@@ -124,21 +127,39 @@ Deep reinforcement learning met the same problem <Cite id="henderson-rl-matters-
 
 Smarter tests need fewer trials. Snyder and colleagues' sequential test STEP stops once enough evidence accumulates, using up to 32% fewer trials than two earlier sequential tests <Cite id="optimal-stopping-2025" />. A 2026 follow-up extends it to partial credit and continuous scores, with up to 70% less evaluation effort than fixed-size batches <Cite id="beyond-binary-success-2026" />.
 
-## Clean benchmarks overstate
+<span id="clean-benchmarks-overstate" />
 
-On LIBERO's 130 simulated tasks <Cite id="libero-2023" />, models that score 95% fall below 30% under LIBERO-Plus's modest camera or initial-state shifts <Cite id="libero-plus-2025" />.
+## What happens when the camera moves?
+
+On LIBERO-Plus, changing the camera view cut OpenVLA-OFT’s success rate from **97.1% to 56.4%** and UniVLA’s from **95.2% to 1.8%** <Cite id="libero-plus-cvpr-2026" />.
+
+| Simulated test | OpenVLA-OFT | UniVLA |
+| --- | ---: | ---: |
+| Original setup | 97.1% | 95.2% |
+| New camera view | 56.4% | 1.8% |
+| New arm pose | 31.9% | 46.2% |
+
+OpenVLA-OFT beat UniVLA by 54.6 percentage points on the camera test. When the arm started in a different pose, UniVLA finished 14.3 points ahead.
+
+A lower original score can still win that comparison. π0-fast started at 85.5% and scored 65.1% on the camera test, above both models in the table <Cite id="libero-plus-cvpr-2026" />.
+
+Open [Table 2 of the CVPR paper](https://openaccess.thecvf.com/content/CVPR2026/papers/Fei_LIBERO-Plus_A_Progressive_Robustness_Benchmark_for_Visual-Language-Action_Models_CVPR_2026_paper.pdf#page=5) on PDF page 5. Read across the first line for each model. **Camera** covers changes to the camera’s position, orientation or field of view. **Robot** changes the arm’s starting pose. The arrows on the next line show the drop from the original score.
+
+An earlier version of the same paper reports 59.7% for OpenVLA-OFT and 4.3% for UniVLA in [Table 1 of the preprint](https://arxiv.org/html/2510.13626v3#S2.T1) <Cite id="libero-plus-2025" />. Use the same table for both models when comparing scores.
+
+The original LIBERO collection has 130 simulated tasks across four suites <Cite id="libero-2023" />. The figure below shows what those tasks ask the robot to do.
 
 <Image id="libero-benchmark-overview-2023" />
 
 Two policies can earn the same total and respond quite differently when the request changes. The [two-cup experiment](/manipulation/instruction-following/#two-robots-get-two-picks-right) lets you count paired trials. A [hardware handover test](/manipulation/instruction-following/#the-basket-can-hide-a-missed-handover) shows how to score the path as well as the finish.
 
-Other tests agree:
+### What else can change the result?
 
 | Benchmark | Finding |
 | --- | --- |
 | LIBERO, kNN baseline (November 2026) | Retrieving nearby demonstrations and reusing their action chunks scores 91.7% without training and drops least under LIBERO-Plus <Cite id="knn-vla-libero-2026" /> |
 | LIBERO-RIG (October 2026) | Rig changes alone (camera mount, calibration, gains, control rate) cut eight VLAs' pooled success from 93.2% to 76.7% at middle severity, 50.9% at highest severity <Cite id="libero-rig-2026" /> |
-| LIBERO-PRO | Models above 90% on standard LIBERO fall to 0.0% in its generalized setting <Cite id="libero-pro-2025" /> |
+| LIBERO-PRO | OpenVLA and π0 reached zero success at large object displacements in the [position test](https://arxiv.org/html/2510.03827v2#S2.F4) <Cite id="libero-pro-2025" /> |
 | LIBERO-Pro2.0 | Changing conditions mid-task reversed two policies’ ranking in simulation. FastWAM fell from 97.8% to 70.1% success, while π0.5 went from 93.3% to 73.8% <Cite id="libero-pro2-2026" /> |
 | RoboDojo | Best of 30 policies, July 2026: score 21.98 standard, 1.57 randomized <Cite id="robodojo-2026" /> |
 | MolmoSpaces-CommonSense (October 2026) | Zero-shot generalists lose over half their success as distractors increase, and act on the wrong object 30% of the time in clutter <Cite id="molmospaces-commonsense-2026" /> |

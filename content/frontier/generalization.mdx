@@ -5,7 +5,7 @@ domain: frontier
 slug: generalization
 order: 3
 status: published
-lastReviewed: "2026-12-12"
+lastReviewed: "2026-12-16"
 citations:
   - gen-1-6-2026
   - pi05-2025
@@ -23,7 +23,7 @@ citations:
   - star-gen-2025
   - gen-1-5-2026
   - generalist-gen1-2026
-  - libero-plus-2025
+  - libero-plus-cvpr-2026
   - colosseum-2024
   - libero-pro-2025
   - dreamzero-2026
@@ -111,15 +111,15 @@ Imagine two predictions that miss the center of a handle by slightly different d
 <span id="what-these-results-do-not-demonstrate" />
 ## None of these results shows reliable, unaided success in unseen homes
 
-π0.5's headline results are reported in three held-out homes, with ten trials per task in each <Cite id="pi05-2025" /> ([The Reliability Gap](/frontier/reliability-gap/), [The Evaluation Crisis](/data-hardware/evaluation-crisis/)). GEN-1 reported a 99% <Term id="success-rate">success</Term> rate on fine-tuned tasks <Cite id="generalist-gen1-2026" />. In neither case did the authors show 95% success on a wide range of tasks in novel environments.
+π0.5's headline results are reported in three held-out homes, with ten trials per task in each <Cite id="pi05-2025" /> ([The Reliability Gap](/frontier/reliability-gap/), [Robot Policy Evaluation](/data-hardware/evaluation-crisis/)). GEN-1 reported a 99% <Term id="success-rate">success</Term> rate on fine-tuned tasks <Cite id="generalist-gen1-2026" />. In neither case did the authors show 95% success on a wide range of tasks in novel environments.
 
 Benchmark scores hide brittleness:
 
-| Benchmark | Under modest perturbation |
+| Benchmark | What changed in simulation |
 | --- | --- |
-| LIBERO-Plus | 95% falls "below 30%" <Cite id="libero-plus-2025" /> |
+| LIBERO-Plus | After [camera changes](/data-hardware/evaluation-crisis/#what-happens-when-the-camera-moves), OpenVLA-OFT fell from 97.1% to 56.4% and UniVLA from 95.2% to 1.8% <Cite id="libero-plus-cvpr-2026" /> |
 | Colosseum | Down 30 to 50% <Cite id="colosseum-2024" /> |
-| LIBERO-PRO | Over 90% "collapses to 0.0%" <Cite id="libero-pro-2025" /> |
+| LIBERO-PRO | [Moving the target object](https://arxiv.org/html/2510.03827v2#S2.F4) far enough reduced OpenVLA and π0 success to zero <Cite id="libero-pro-2025" /> |
 
 Harder suites are improving: BEHAVIOR Challenge full-task success rose from 12% to 48% in a year <Cite id="behavior-challenge-2026" /> <Cite id="behavior-challenge-2026-results" />.
 

@@ -78,7 +78,7 @@
     },
     "data-hardware/evaluation-crisis": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-12-15T13:44:27Z"
+      "modified": "2026-12-16T00:25:19Z"
     },
     "data-hardware/hardware-taxonomy": {
       "published": "2026-08-09T19:01:27Z",
@@ -130,7 +130,7 @@
     },
     "frontier/generalization": {
       "published": "2026-08-12T16:33:06Z",
-      "modified": "2026-12-15T14:43:44Z"
+      "modified": "2026-12-16T00:20:33Z"
     },
     "frontier/reliability-gap": {
       "published": "2026-08-12T16:33:06Z",
@@ -170,7 +170,7 @@
     },
     "manipulation/foundation-models": {
       "published": "2026-09-24T19:27:51Z",
-      "modified": "2026-12-05T07:27:46Z"
+      "modified": "2026-12-16T00:20:33Z"
     },
     "manipulation/generalist-policies": {
       "published": "2026-08-08T21:15:16Z",
@@ -210,7 +210,7 @@
     },
     "manipulation/vla-models": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T13:35:56Z"
+      "modified": "2026-12-16T00:20:33Z"
     },
     "rl-sim2real/choosing-robot-training-data": {
       "published": "2026-12-04T20:38:33Z",
@@ -291,7 +291,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-15T14:43:44Z"
+      "modified": "2026-12-16T00:25:19Z"
     },
     "/manipulation/": {
       "modified": "2026-12-15T13:45:38Z"
@@ -309,7 +309,7 @@
       "modified": "2026-12-15T13:45:38Z"
     },
     "/data-hardware/": {
-      "modified": "2026-12-15T13:45:38Z"
+      "modified": "2026-12-16T00:20:33Z"
     },
     "/adjacent/": {
       "modified": "2026-12-15T13:45:38Z"
@@ -336,7 +336,7 @@
       "modified": "2026-12-12T23:31:13Z"
     },
     "/glossary/": {
-      "modified": "2026-12-15T14:06:55Z"
+      "modified": "2026-12-16T00:20:33Z"
     },
     "/robots-in-3d/": {
       "modified": "2026-12-06T14:59:03Z"
@@ -345,16 +345,16 @@
       "modified": "2026-12-12T22:03:00Z"
     },
     "/changes/": {
-      "modified": "2026-12-15T13:45:38Z"
+      "modified": "2026-12-16T00:20:33Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"
     },
     "/about/": {
-      "modified": "2026-12-15T13:45:38Z"
+      "modified": "2026-12-16T00:20:33Z"
     },
     "/a-z/": {
-      "modified": "2026-12-15T14:04:38Z"
+      "modified": "2026-12-16T00:24:47Z"
     }
   }
 }

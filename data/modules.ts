@@ -468,8 +468,8 @@ const entries: Array<[Domain, string, string, string]> = [
   [
     'data-hardware',
     'evaluation-crisis',
-    'The Evaluation Crisis',
-    'What a success rate hides, from trial count to scorer.',
+    'Robot Policy Evaluation',
+    'What does a success rate tell you?',
   ],
   [
     'data-hardware',
