@@ -16,7 +16,7 @@ const title = 'Glossary';
 
 const workedExamples = new Map([
   ['action-chunking', {
-    href: '/manipulation/action-chunking/#real-time-chunking-keeps-the-committed-moves',
+    href: '/manipulation/action-chunking/#overlapping-chunks-are-averaged-or-inpainted',
     label: 'Which moves can the robot still change?',
   }],
   ['inverse-kinematics', {

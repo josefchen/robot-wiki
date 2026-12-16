@@ -104,7 +104,7 @@ const questions: readonly ArticleQuestion[] = [
       'action chunking compounding error', 'action chunking and exploratory data collection yield exponential improvements in behavior cloning for continuous control',
     ],
     answerExcerpt: 'The execution horizon counts the moves used before replanning. A robot can predict 16 and execute just one. In a tool-hanging simulation with 16 moves predicted, success was about 36% with one move executed, 62% with eight and 44% with all 16.',
-    citations: ['zhang-chunking-exploration-2025', 'act-aloha-2023'],
+    citations: ['zhang-chunking-exploration-2025'],
     source: { label: 'Tool-hanging results in Figure 5', url: 'https://arxiv.org/html/2507.09061v5#S3.F5' },
   },
   {
@@ -234,7 +234,7 @@ const questions: readonly ArticleQuestion[] = [
     label: 'Why did GPT-6.3 Astra score 96 points but pass only 2 of 120 robot trials?',
     href: '/frontier/agentic-robotics/#scores-depend-on-how-each-attempt-is-counted',
     searchPhrases: ['GPT-6.3 Astra robotics benchmark', 'AA-Robotics vs Six Easy Tasks', 'GPT-6.3 Astra Six Easy Tasks'],
-    answerExcerpt: 'Both Six Easy Tasks passes were bottle-capping trials, 2 of 20. The backpack, container, envelope, padlock and zip bag each scored 0 of 20.',
+    answerExcerpt: 'AA-Robotics gave partial credit, and GPT-6.3 Astra averaged 96 of 100 points. Six Easy Tasks counted each attempt as a pass or a failure, and the model passed 2 of 120 attempts, both on bottle capping.',
     citations: ['aa-robotics-2026', 'aa-robotics-astra-2026', 'six-easy-tasks-2026', 'six-easy-runs-2026'],
   },
   {

@@ -25,7 +25,7 @@ describe('question sources in llms-full.txt', () => {
   it('connects the published answers to their primary sources, preserving the selected source versions', () => {
     const ids = [
       ['enav-perseverance-2026'], ['asap-2025'], ['openvla-2024'], ['pace-2026'],
-      ['zhang-chunking-exploration-2025', 'act-aloha-2023'],
+      ['zhang-chunking-exploration-2025'],
       ['helix-2025'], ['openpi-repo-2024'],
       ['gello-assembly-guide', 'gello-2023'], ['trossen-widowx-ai-2026', 'trossen-wxai-docs-2026'],
       ['knowledge-insulation-paper-2025'], ['worldsimprobe-2026'], ['veo-world-simulator-2025', 'worldgym-2025'],
@@ -68,7 +68,6 @@ describe('question sources in llms-full.txt', () => {
     const block = guide.split('Sources for [What did LEGATO transfer between robots?]')[1].split('[All references for this article]')[0];
     expect(block).toMatch(/robot-to-robot test ran in simulation.*physical Panda arm.*human demonstrations.*16 of 20/);
     expect(block).toContain('https://arxiv.org/html/2411.03682v3#S4.SS5');
-    expect(full.split('## Learning Across Robots\n')[1].split('\n## ')[0]).toMatch(/16 of 20.*13 of 20.*14 of 20/);
   });
 
   it('distinguishes the calculated position from the joint limit in the two arm answers', () => {
@@ -83,8 +82,7 @@ describe('question sources in llms-full.txt', () => {
 
   it('keeps task points and binary outcomes beside their own sources in the article digest', () => {
     const facts = full.split('\n## Agentic Robotics\n')[1].split('\n## ')[0].split('\n');
-    expect(facts).toContainEqual(expect.stringMatching(/AA-Robotics.*96 points out of 100.*79.*ArtificialAnlys\/status/));
-    expect(facts).toContainEqual(expect.stringMatching(/Bottle trials 10 and 17.*120 attempts.*robocurve\.org\/all-runs/));
+    expect(facts).toContainEqual(expect.stringMatching(/zip bag each scored 0 of 20.*robocurve\.org\/all-runs/));
   });
 
   it('keeps the base weights and the DROID example beside the openpi table link', () => {

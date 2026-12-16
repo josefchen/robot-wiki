@@ -166,7 +166,7 @@ it.each([
   },
   {
     id: 'action-chunking', label: 'Which moves can the robot still change?',
-    route: '/manipulation/action-chunking', fragment: 'real-time-chunking-keeps-the-committed-moves',
+    route: '/manipulation/action-chunking', fragment: 'overlapping-chunks-are-averaged-or-inpainted',
     sourceId: 'act-aloha-2023', sourceUrl: 'https://arxiv.org/abs/2304.13705',
   },
 ])('links $id to its worked section and keeps its original source', ({ id, label, route, fragment, sourceId, sourceUrl }) => {
