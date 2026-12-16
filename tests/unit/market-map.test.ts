@@ -390,7 +390,7 @@ describe('timelineEvents', () => {
     expect(new Set(events.map((event) => event.companyId)).size).toBe(events.length);
     expect(events.find((event) => event.companyId === 'pollen-robotics')?.date).toBe('2025-04-14');
     expect(events.find((event) => event.companyId === 'anduril')?.date).toBe('2026-05-13');
-    expect(events.some((event) => event.companyId === 'fox-robotics')).toBe(false);
+    expect(events.find((event) => event.companyId === 'fox-robotics')?.date).toBe('2026-01-31');
     expect(events.some((event) => event.companyId === 'leju-robotics')).toBe(false);
     expect(events.some((event) => event.companyId === 'coco-robotics')).toBe(false);
     expect(events.find((event) => event.companyId === 'starship-technologies')?.date).toBe('2025-10-15');
