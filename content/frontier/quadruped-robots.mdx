@@ -1,0 +1,105 @@
+---
+title: "Quadruped Robots"
+description: "The four-legged robots from Boston Dynamics, ANYbotics, Unitree and DEEP Robotics, with their specifications, prices, sales, uses and limits."
+domain: frontier
+slug: quadruped-robots
+order: 9
+status: published
+lastReviewed: "2026-12-16"
+citations:
+  - counterpoint-quadruped-h1-2026
+  - idc-quadruped-1h26-deep-2026
+  - sag-quadruped-1h-2026
+  - aix-36kr-quadruped-2026
+  - unitree-go2-page
+  - ieee-spot-on-sale-2020
+  - bloomberg-police-spot-2025
+  - bd-spot-product-page
+  - bd-spot-specifications
+  - anymal-d-specifications
+  - anymal-x-brochure
+  - unitree-b2-page
+  - deep-robotics-x30-page
+  - ghost-vision-60-page
+  - hwangbo-2019
+  - miki-2022
+  - bd-spot-rl-2024
+  - miller-spot-2025
+  - techcrunch-anybotics-2024
+  - anymal-x-delivery-2026
+  - anymal-x-page
+  - bd-globalfoundries-spot-2026
+  - autoinspect-2024
+  - tyndall-robot-dogs-2020
+  - daydreamer-2022
+  - rubiks-quadruped-2026
+  - luna-legged-2026
+  - bd-spot-arm-specifications
+  - fcc-covered-list-robots-2026
+  - fcc-da-26-1130
+  - robopair-2024
+  - iso-cd-25785-1
+seeAlso:
+  - "rl-sim2real/legged-locomotion"
+  - "frontier/humanoid-robots"
+  - "manipulation/mobile-manipulation"
+  - "data-hardware/industrial-deployment"
+---
+
+A quadruped robot is a robot that walks on four legs, such as Boston Dynamics' Spot, ANYbotics' ANYmal and Unitree's Go2. Counterpoint counted 46,000 shipped in 2025 and IDC about 58,000 <Cite id="counterpoint-quadruped-h1-2026" /> <Cite id="idc-quadruped-1h26-deep-2026" />. In IDC's first-half 2026 count, consumer and research models are about 60% of units, but industrial models earn over two-thirds of revenue <Cite id="idc-quadruped-1h26-deep-2026" />.
+
+<Image id="spot-boston-dynamics-2023" />
+
+## Chinese makers ship most of the units
+
+For the first half of 2026, Smart Analytics Global (SAG) estimates about 26,000 units shipped, Counterpoint nearly 35,000 and IDC over 49,000 <Cite id="sag-quadruped-1h-2026" /> <Cite id="counterpoint-quadruped-h1-2026" /> <Cite id="idc-quadruped-1h26-deep-2026" />. Counterpoint leaves out entry-level products built only as children's companions <Cite id="counterpoint-quadruped-h1-2026" />.
+
+Chinese vendors held over 90% of the 2025 market by Counterpoint's count, and about 93% of first-half 2026 shipments by SAG's <Cite id="counterpoint-quadruped-h1-2026" /> <Cite id="sag-quadruped-1h-2026" />. Unitree led both counts in that half, at 37% and 52% <Cite id="counterpoint-quadruped-h1-2026" /> <Cite id="sag-quadruped-1h-2026" />. It sold about 23,000 quadrupeds in 2025 at an average price of 30,300 yuan, 36Kr reports <Cite id="aix-36kr-quadruped-2026" />.
+
+Industrial machines cost far more. DEEP Robotics sold 681 of its Jueying X series in 2025 at 287,500 yuan each, nearly ten times Unitree's average <Cite id="aix-36kr-quadruped-2026" />. Unitree's Go2 starts at \$1,600 <Cite id="unitree-go2-page" />, while Spot went on sale in 2020 at \$74,500 for the base kit <Cite id="ieee-spot-on-sale-2020" />.
+
+Bloomberg put Spot's starting price at around \$100,000 in 2025, when Boston Dynamics said roughly 2,000 were in operation <Cite id="bloomberg-police-spot-2025" />. The company's product page claims over 1,500 in customer hands <Cite id="bd-spot-product-page" />.
+
+The table gives the makers' own figures.
+
+| Machine | Maker | Weight; payload | Runtime |
+| --- | --- | --- | --- |
+| Spot | Boston Dynamics | 33.8 kg; up to 20.43 kg <Cite id="bd-spot-specifications" /> | About 90 min, 60 powering payloads <Cite id="bd-spot-specifications" /> |
+| ANYmal D | ANYbotics | 50 kg; 10 kg, or 15 kg at reduced performance <Cite id="anymal-d-specifications" /> | 90 to 120 min <Cite id="anymal-d-specifications" /> |
+| ANYmal X | ANYbotics | 92 kg <Cite id="anymal-x-brochure" /> | Over 3 h <Cite id="anymal-x-brochure" /> |
+| Go2 | Unitree | About 15 kg; about 7 to 8 kg <Cite id="unitree-go2-page" /> | About 1 to 2 h <Cite id="unitree-go2-page" /> |
+| B2 | Unitree | About 60 kg; over 40 kg while walking <Cite id="unitree-b2-page" /> | 4 to 6 h <Cite id="unitree-b2-page" /> |
+| X30 | DEEP Robotics | About 56 kg; 20 kg <Cite id="deep-robotics-x30-page" /> | About 4 h unloaded, 2.5 h loaded <Cite id="deep-robotics-x30-page" /> |
+| Vision 60 | Ghost Robotics | 51 kg; 10 kg <Cite id="ghost-vision-60-page" /> | 3.15 h walking at 0.9 m/s <Cite id="ghost-vision-60-page" /> |
+
+## Learned controllers do the walking
+
+ETH Zurich's ANYmal moved [simulation-trained walking policies](/rl-sim2real/legged-locomotion/) to hardware in 2019 <Cite id="hwangbo-2019" /> and hiked 2.2 km of alpine trail in 2022 <Cite id="miki-2022" />. Spot runs a learned policy alongside its model-based controller, and Boston Dynamics reports fewer falls with it <Cite id="bd-spot-rl-2024" />. With its simulator [tuned against hardware data](/rl-sim2real/sim2real-transfer/), a learned policy ran Spot at over 5.2 m/s, triple the stock controller's top speed <Cite id="miller-spot-2025" />.
+
+## Inspection is the main paid work
+
+36Kr attributes the earlier sales of quadrupeds to a simpler job, reaching places and sensing, where [humanoids](/frontier/humanoid-robots/) must also handle objects <Cite id="aix-36kr-quadruped-2026" />. ANYbotics reported close to 200 ANYmals deployed by December 2024, in oil and gas, mining, power, utilities and metals <Cite id="techcrunch-anybotics-2024" />. Customers include gold miner Iamgold and steelmaker Stelco, and the largest orders approach 20 robots <Cite id="techcrunch-anybotics-2024" />.
+
+ANYbotics calls ANYmal X, delivered from October 2026, the first legged robot built for explosive atmospheres <Cite id="anymal-x-delivery-2026" />. It is ATEX-certified for gas Zones 1 and 2 but not for Zone 0 or hydrogen, and it charges outside the hazardous area <Cite id="anymal-x-page" />. BP, Shell, Equinor, PETRONAS and others tested it across hundreds of missions from 2023 <Cite id="anymal-x-delivery-2026" />.
+
+Counterpoint ranks DEEP Robotics second in industrial quadruped shipments, at 26%, with an early lead in power utilities and fire response <Cite id="counterpoint-quadruped-h1-2026" />. 36Kr reports an internal State Grid plan to buy 5,000 inspection robot dogs in 2026 on a 1.5 billion yuan budget <Cite id="aix-36kr-quadruped-2026" />.
+
+Most deployment figures come from vendors and their customers. Boston Dynamics and GlobalFoundries report two Singapore Spots walked nearly 900 km and ran over 90,000 inspections from April 2026, with 99% mission success <Cite id="bd-globalfoundries-spot-2026" />.
+
+Researchers running the AutoInspect system on a Spot published their own logs. Over 49 days at a test facility it completed 84 missions and 673 of 730 inspection actions, with 25 interventions, 12 minor <Cite id="autoinspect-2024" />. It walked 13.6 km in 13 hours of mission time, and at the JET fusion reactor it ran 81 missions in 35 days <Cite id="autoinspect-2024" />.
+
+## Police, soldiers, labs and consumers buy the rest
+
+More than 60 bomb squads and SWAT teams in the US and Canada use Spot, according to Boston Dynamics data given to Bloomberg <Cite id="bloomberg-police-spot-2025" />. The Massachusetts State Police paid about \$250,000 for each of its two, add-ons included, and human operators still make decisions <Cite id="bloomberg-police-spot-2025" />. In 2020 Tyndall Air Force Base demonstrated semi-autonomous Ghost Robotics quadrupeds for base patrols along set paths <Cite id="tyndall-robot-dogs-2020" />.
+
+Research labs use the same machines. With a world model, a Unitree A1 learned to get up and walk in about an hour <Cite id="daydreamer-2022" />. In 2026 an ANYmal D solved a 0.4 m Rubik's Cube with its feet <Cite id="rubiks-quadruped-2026" />, and in 2025 ANYmal D slowed on [lunar soil simulant](/adjacent/space/) from sinkage, slip, dust and harsh light <Cite id="luna-legged-2026" />.
+
+Consumers are the largest segment in SAG's count, about 45% of first-half 2026 shipments <Cite id="sag-quadruped-1h-2026" />. Entertainment, education and research took over 70% of Unitree's shipments in that half, per Counterpoint <Cite id="counterpoint-quadruped-h1-2026" />.
+
+## Batteries, payloads and arms set the limits
+
+36Kr puts consumer quadrupeds at 1 to 2 hours of battery and industrial ones at 3 to 5 <Cite id="aix-36kr-quadruped-2026" />. It adds that obstacle crossing and climbing weaken as load rises <Cite id="aix-36kr-quadruped-2026" />. Most industrial robot dogs still rely on remote control or preset routes <Cite id="aix-36kr-quadruped-2026" />.
+
+Spot's [arm](/manipulation/mobile-manipulation/) weighs 8 kg and lifts up to 11 kg, but only 5 kg continuously at 500 mm extension <Cite id="bd-spot-arm-specifications" />. The explosion-protected ANYmal X weighs 92 kg <Cite id="anymal-x-brochure" />, against 50 kg for ANYmal D <Cite id="anymal-d-specifications" />. ANYmal D is rated for industrial stairs up to 45° with rises up to 230 mm <Cite id="anymal-d-specifications" />.
+
+Since July 2026 the FCC's Covered List has blocked new US authorization of foreign-made mobile robots, quadrupeds included; exemptions come case by case <Cite id="fcc-covered-list-robots-2026" /> <Cite id="fcc-da-26-1130" />. RoboPAIR jailbroke language-model robots, a deployed Unitree Go2 among them <Cite id="robopair-2024" />. The [safety standard](/frontier/safety-and-assurance/) for actively balancing robots, ISO/CD 25785-1, is still a committee draft <Cite id="iso-cd-25785-1" />.

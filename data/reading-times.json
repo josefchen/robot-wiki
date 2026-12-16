@@ -52,7 +52,7 @@
     "minutes": 5
   },
   "manipulation/action-spaces": {
-    "words": 1400,
+    "words": 1463,
     "minutes": 7
   },
   "manipulation/foundation-models": {
@@ -108,8 +108,8 @@
     "minutes": 10
   },
   "rl-sim2real/offline-rl": {
-    "words": 1461,
-    "minutes": 7
+    "words": 1565,
+    "minutes": 8
   },
   "rl-sim2real/robot-simulators": {
     "words": 1253,
@@ -270,6 +270,10 @@
   "frontier/humanoid-robots": {
     "words": 1216,
     "minutes": 6
+  },
+  "frontier/quadruped-robots": {
+    "words": 1092,
+    "minutes": 5
   },
   "adjacent/autonomous-vehicles": {
     "words": 1966,

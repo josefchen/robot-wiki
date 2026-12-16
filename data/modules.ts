@@ -634,6 +634,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'Which humanoids exist, what they cost and what deployments show.',
   ],
   [
+    'frontier',
+    'quadruped-robots',
+    'Quadruped Robots',
+    'Where robot dogs work and what they cost.',
+  ],
+  [
     'adjacent',
     'autonomous-vehicles',
     'Autonomous Vehicles',
@@ -733,6 +739,7 @@ const PUBLISHED = new Set([
   'frontier/safety-and-assurance',
   'frontier/agentic-robotics',
   'frontier/humanoid-robots',
+  'frontier/quadruped-robots',
 ]);
 
 export const modules: ModuleRegistryEntry[] = entries.map(

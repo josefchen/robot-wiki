@@ -27,6 +27,12 @@ export interface RouteSeoProfile {
 }
 
 export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
+  '/frontier/quadruped-robots/': {
+    title: 'Quadruped Robots: Spot, ANYmal and Go2',
+    headTerm: 'quadruped robots',
+    description: 'Quadruped robots compared: Spot, ANYmal, Unitree Go2 and B2, what they cost and where they inspect plants and sites.',
+    queries: ['quadruped robots', 'robot dog', 'Spot robot', 'ANYmal', 'Unitree Go2'],
+  },
   '/frontier/humanoid-robots/': {
     title: 'Humanoid Robots: Makers, Prices and Deployments',
     headTerm: 'humanoid robots',

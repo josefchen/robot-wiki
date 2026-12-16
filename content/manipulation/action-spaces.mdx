@@ -6,50 +6,50 @@ slug: action-spaces
 order: 14
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-16"
 citations:
-  - modern-robotics-2017
-  - act-aloha-2023
-  - diffusion-policy-2023
-  - real-time-chunking-2025
-  - rt2-2023
-  - openvla-2024
-  - martin-martin-2019
-  - khatib-1987
-  - pi0-fast-2025
-  - isaac-gr00t-repo-2026
-  - franka-fci-docs
   - open-x-embodiment-2023
+  - factory-2022
+  - same-label-interface-2026
   - droid-2024
   - robosuite-2020
+  - act-aloha-2023
   - peng-action-space-2016
+  - modern-robotics-2017
+  - khatib-1987
   - rotation-continuity-2018
-  - gr00t-n1-6-2025
   - umi-2024
+  - gr00t-n1-6-2025
+  - isaac-gr00t-repo-2026
   - vla-scaling-alignment-2026
+  - franka-fci-docs
   - levine-visuomotor-2015
+  - factr-2-2026
   - hogan-1985
   - varin-action-spaces-2019
+  - martin-martin-2019
   - acp-2024
-  - beast-2025
-  - openvla-oft-2025
-  - helix-2025
-  - knowledge-insulation-paper-2025
-  - action-space-design-2026
-  - factr-2-2026
-  - t-rex-2026
+  - diffusion-policy-2023
+  - real-time-chunking-2025
   - gen-1-5-2026
   - helix-02-2026
-  - lap-2026
-  - discrete-actions-2026
-  - rl-action-spaces-2026
-  - same-label-interface-2026
+  - gr00t-2-2026
+  - t-rex-2026
   - ode-policy-2026
+  - rt2-2023
+  - openvla-2024
+  - beast-2025
+  - pi0-fast-2025
   - reat-2026
-  - factory-2022
-  - robocasa-2024
-  - paligemma-2024
   - libero-2023
+  - actioncodec2-2026
+  - openvla-oft-2025
+  - knowledge-insulation-paper-2025
+  - paligemma-2024
+  - robocasa-2024
+  - discrete-actions-2026
+  - action-space-design-2026
+  - rl-action-spaces-2026
 seeAlso:
   - "manipulation/knowledge-insulation"
   - "frontier/dexterity"
@@ -83,7 +83,7 @@ An action space defines the numeric outputs from a policy as well as the control
     }
   ]}
   answer="cartesian-delta"
-  takeaway="Ask both grippers to move one centimetre up. The joint angles can differ even when the tips trace the same path."
+  takeaway="Ask both grippers to move one centimeter up. The joint angles can differ even when the tips trace the same path."
 />
 
 ## The contract has four parts
@@ -140,6 +140,7 @@ An <Term id="action-chunking">action chunk</Term> predicts several steps per inf
 | --- | --- |
 | GEN-1.5 <Cite id="gen-1-5-2026" /> | 100 Hz trajectories |
 | Helix 02 <Cite id="helix-02-2026" /> | 1 kHz joint commands beneath 200 Hz targets |
+| GR00T 2 Turbo <Cite id="gr00t-2-2026" /> | On a Unitree G1, plans 1.6 s chunks of whole-body motion tokens about once per second; the SONIC controller executes them at 50 Hz |
 | T-Rex <Cite id="t-rex-2026" /> | Touch drives a variable-rate policy; over 30% above the strongest baseline on 12 delicate tasks |
 | ODE Policy <Cite id="ode-policy-2026" /> | Integrates each command from the last, so the trajectory is continuous |
 
@@ -152,9 +153,9 @@ RT-2 <Cite id="rt2-2023" /> and OpenVLA discretize actions into language tokens 
 | BEAST <Cite id="beast-2025" /> | Fixed-length B-spline tokens that decode in parallel |
 | FAST <Cite id="pi0-fast-2025" /> | Compresses a chunk's frequency components; far beats per-number rounding, with a universal tokenizer from 1M real trajectories |
 | ReAT <Cite id="reat-2026" /> | Builds each token from the error earlier ones leave; 4 tokens beat 8-token baselines on LIBERO <Cite id="libero-2023" /> |
-| LAP <Cite id="lap-2026" /> | Writes tool motions as short phrases |
+| ActionCodec2 <Cite id="actioncodec2-2026" /> | Streams each step as it decodes, so state feedback can enter mid-chunk; 8.8 tokens per second for 15 Hz tool motion, where one token per number needs 105 |
 
-OpenVLA-OFT demonstrated that continuous actions along with parallel decoding of actions increase performance (on LIBERO, from 76.5% to 97.1% success) <Cite id="openvla-oft-2025" />. Figure says Helix outputs continuous control <Cite id="helix-2025" />. Naive implementations that simply add continuous action experts to a VLA slow down training and negatively impact knowledge transfer, which [knowledge insulation](/manipulation/knowledge-insulation/) fixes <Cite id="knowledge-insulation-paper-2025" />.
+OpenVLA-OFT demonstrated that continuous actions along with parallel decoding of actions increase performance (on LIBERO, from 76.5% to 97.1% success) <Cite id="openvla-oft-2025" />. NVIDIA's GR00T 2 uses one diffusion transformer to denoise future video and a chunk of joint targets together <Cite id="gr00t-2-2026" />. Naive implementations that simply add continuous action experts to a VLA slow down training and negatively impact knowledge transfer, which [knowledge insulation](/manipulation/knowledge-insulation/) fixes <Cite id="knowledge-insulation-paper-2025" />.
 
 One study evaluated swapping in different action heads on a PaliGemma-based <Cite id="paligemma-2024" /> VLA, reporting results over five random seeds in the simulated RoboCasa environment <Cite id="robocasa-2024" /> <Cite id="discrete-actions-2026" />.
 

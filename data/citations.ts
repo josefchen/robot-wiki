@@ -23780,6 +23780,8 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['Baidu, Inc.', 'Baidu'],
   ['Beijing Daily', 'Beijing Daily'],
   ['Boston Dynamics', 'Boston Dynamics'],
+  ['DEEP Robotics', 'DEEP Robotics'],
+  ['Ghost Robotics', 'Ghost Robotics'],
   ['Build AI', 'Build AI'],
   ['Cailian Press', 'Cailian Press'],
   ['California DMV', 'California DMV'],
