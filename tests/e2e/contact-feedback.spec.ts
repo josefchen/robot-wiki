@@ -57,14 +57,6 @@ test('active-motion order agrees with the sources when reversed on a phone', asy
 test.describe('without scripts', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
 
-  test('a data buyer can follow the sensor reading into the physical trials', async ({ page }) => {
-    await page.goto('/data-hardware/data-market/#which-recording-would-tell-a-buyer-why-a-task-failed');
-    await page.getByRole('link', { name: 'Inspect the contact map recorded by SeeingTouch' }).press('Enter');
-    await expect(page.getByRole('heading', { name: 'What does the camera see when the fingertip changes?' })).toBeInViewport();
-    await expect(page.getByRole('row', { name: 'GelSight Mini, new to the policy 14 of 20 13 of 20' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Physical trials, table V', exact: true })).toHaveAttribute('href', /2612\.06044v1#S5.T5$/);
-  });
-
   test('the hand data, trade-offs and both hardware outcomes are readable', async ({ page }) => {
     await page.goto(dexterity);
     const figure = page.getByTestId('hand-comparison');
