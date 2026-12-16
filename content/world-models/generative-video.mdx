@@ -1,11 +1,11 @@
 ---
 title: "Generative Video World Models"
-description: "Video generators that take a robot's action as input: how they train, test and now drive robots, and why ignoring the action is their main flaw."
+description: "Video generators that take a robot action as input and predict the camera view, used to train, test and run robot policies."
 domain: world-models
 slug: generative-video
 order: 3
 status: published
-lastReviewed: "2026-12-12"
+lastReviewed: "2026-12-16"
 citations:
   - cosmos-few-shot-2026
   - r3m-2022
@@ -27,7 +27,6 @@ citations:
   - unisim-2023
   - physics-iq-2025
   - google-project-genie-2026
-  - waymo-world-model-2026
   - gr-3-2025
   - dreamzero-2026
   - cosmos-policy-2026
@@ -38,7 +37,6 @@ citations:
   - world-in-world-2025
   - worldsimprobe-2026
   - veo-world-simulator-2025
-  - dreamdojo-2026
   - polaris-2025
   - rise-2026
   - 1x-world-model-2025
@@ -49,13 +47,11 @@ citations:
   - dreamcan-2026
   - aim-2026
   - cosmos-predict2-5-2025
-  - diamond-world-model-2024
   - genie-4-2026
   - gr00t-2-2026
   - runway-praxis-1-open-2026
   - odyssey-3-2026
   - cosmos3-interactive-sim-2026
-  - predictable-latents-2026
   - worldecho-2026
   - physcanvas-2026
   - nvidia-corl-gr00t-2-2026
@@ -67,43 +63,32 @@ seeAlso:
 
 import { ActionConditioning } from '@/components/interactive/action-conditioning';
 
-A generative video [world model](/world-models/taxonomy/) is a video generation model that also conditions on an action, in order to model what a camera would see if the robot were to take that action. These models can be used as a stand-in for the real world to train and evaluate robot policies, and some of these models double as the policy themselves <Cite id="world-model-survey-2026" />.
+A generative video [world model](/world-models/taxonomy/) is a video generator that also takes a robot action as input and predicts what the camera would see if the robot took that action. These models stand in for the real world to train and evaluate robot policies, and some double as the policy <Cite id="world-model-survey-2026" />.
 
 <Image id="gr1-video-prediction-2023" />
 
-Policies learned using only interactions with UniSim transferred zero-shot to control real robots <Cite id="unisim-2023" />. However, "visual realism does not imply physical understanding": a video prediction model may learn to produce photorealistic rollouts that ignore the agent's actions <Cite id="physics-iq-2025" />.
+Policies trained only inside UniSim transferred zero-shot to real robots <Cite id="unisim-2023" />. But "visual realism does not imply physical understanding": a model can render photorealistic rollouts that ignore the agent's actions <Cite id="physics-iq-2025" />.
 
 <span id="compare-predicted-pushes" />
 <ActionConditioning defaultActionB="push-right" className="my-6" />
 
-<div className="my-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
-  <Stat label="Genie 3" value="24 fps" note="DeepMind-reported: 720p, a few minutes" accent />
-  <Stat label="IWS interaction" value=">10 min" note="reported; up to 15 fps on one GPU" />
-  <Stat label="RoboWorld ranking match" value="0.989" note="correlation with real rankings, 8 policies" />
-</div>
-
 <span id="cosmos-3-the-omni-model" />
 ## Cosmos 3 replaces a stack of separate models with one omni-model
 
-NVIDIA says building a home robot from separate planner, policy and action-prediction models is "fragmented" and "computationally wasteful" <Cite id="cosmos-3-2026" />. On May 31, 2026, NVIDIA released Cosmos 3, which does planning, policy and action prediction in one model <Cite id="nvidia-cosmos-3-launch-2026" />.
+NVIDIA released Cosmos 3 in May 2026 to do planning, policy and action prediction in one model instead of three <Cite id="nvidia-cosmos-3-launch-2026" />. A <Term id="vision-language-model">vision-language</Term> reasoner feeds a video, audio and action generator. The model predicts video from actions, actions from video, or both jointly as a policy <Cite id="cosmos-3-2026" />. Open checkpoints that simulate YAM and AgiBot two-arm robots followed in November 2026 <Cite id="cosmos3-interactive-sim-2026" />.
 
-It consists of a <Term id="vision-language-model">vision-language</Term> reasoner and a video, audio and action generator, enabling prediction of video conditioned on actions, actions conditioned on video, or both jointly as a policy <Cite id="cosmos-3-2026" />. In November 2026, open checkpoints that simulate YAM and AgiBot two-arm embodiments were released <Cite id="cosmos3-interactive-sim-2026" />.
+<span id="which-weights-change-after-five-demonstrations" />
+### Frozen Cosmos and R3M features win different tasks
 
-Cosmos 3 followed Predict2.5 <Cite id="cosmos-predict2-5-2025" />.
+Chen and colleagues trained a small action predictor from five demonstrations on frozen Cosmos3-Nano-16B features, against the same predictor on frozen R3M features <Cite id="cosmos-few-shot-2026" /> <Cite id="r3m-2022" />. Each cell counts successes in 150 simulated Franka Kitchen attempts.
 
-### Which weights change after five demonstrations?
-
-Suppose the next job is opening a microwave door. Chen and colleagues kept the weights of Cosmos3-Nano-16B fixed. They fed its internal signals and the current robot state to a small predictor, then trained that predictor to imitate five recorded demonstrations. They repeated the experiment using a frozen R3M model to extract features from the camera image. Both action predictors received robot state. Every trial in this comparison ran in simulation <Cite id="cosmos-few-shot-2026" /> <Cite id="r3m-2022" />.
-
-The table counts successful attempts in the Franka Kitchen simulator. Each row has **150 attempts per method**. The researchers drew three sets of five demonstrations and tested each trained predictor 50 times. A new draw of demonstrations changed the training data.
-
-| Kitchen task | Cosmos action features | R3M features |
+| Kitchen task | Cosmos features | R3M features |
 | --- | ---: | ---: |
 | Open microwave | 150/150 | 117/150 |
 | Turn burner knob | 80/150 | 147/150 |
 | Move kettle | 67/150 | 67/150 |
 
-Which predictor would you try for the microwave? Change the job to turning the burner knob and the ranking reverses. Across ten tasks, the paper gives **each of three benchmarks equal weight**. The five-example difference was just 0.1 percentage points in favour of Cosmos, with a standard deviation of 6.4 points across the three draws. At 25 demonstrations R3M led by 5.6 points on that same comparison. To choose a controller for a real kitchen, repeat the chosen task on the arm with the same starting conditions and rule for success. [Authors' trial counts](https://github.com/janChen0310/cosmos_few_shot/blob/a69b89267b798068c61d0a6c2506f51994f0c03c/results/closed_loop.csv) · [Benchmark differences, table 3](https://arxiv.org/html/2612.05803v1#A1.T3)
+Across ten tasks on three benchmarks, Cosmos led by 0.1 percentage points at five demonstrations (standard deviation 6.4 points). At 25 demonstrations R3M led by 5.6 points <Cite id="cosmos-few-shot-2026" />.
 
 <span id="genie-2-and-genie-3-interactive-worlds" />
 ## Genie 3 renders worlds at 24 fps that hold for a few minutes
@@ -116,23 +101,21 @@ Which predictor would you try for the microwave? Change the job to turning the b
 | Project Genie | January 2026, AI Ultra subscribers | Sessions capped at 60 seconds per world <Cite id="project-genie-2026" /><Cite id="google-project-genie-2026" /> |
 | Genie 4 | October 2026, trusted testers | Adds audio and text steering by Gemini; simulated Apptronik's Apollo humanoid playing checkers <Cite id="genie-4-2026" /> |
 
-Genie 3 demonstrated a <Term id="world-model">world model</Term> capable of simulating the effects of navigation actions issued by a SIMA agent, despite not being explicitly provided with SIMA's goal. Manipulation using a robot was not explored in this context <Cite id="genie-3-2025" />. Genie 4's object permanence drifts over longer sessions <Cite id="genie-4-2026" />.
+Genie 3 simulated the effects of navigation actions from a SIMA agent without being given the agent's goal. Its authors did not test robot manipulation <Cite id="genie-3-2025" />. Genie 4's object permanence drifts over longer sessions <Cite id="genie-4-2026" />.
 
 <span id="gr-1-to-gr-3-video-pre-training-for-manipulation" />
 ## GR-1 and GR-2 built on video pre-training; GR-3 switched to a VLA
 
-ByteDance's GR-1 is trained to predict future images and actions simultaneously, which improves the success rate on the CALVIN benchmark from 88.9% to 94.9%, and on unseen scenes from 53.3% to 85.4% <Cite id="gr-1-2023" />. GR-2 is pretrained on 38 million video clips from the internet, and reports an average success rate of 97.7% on more than 100 tasks <Cite id="gr-2-2024" />; GR-3 switched to a vision-language-action design <Cite id="gr-3-2025" />.
+ByteDance's GR-1 predicts future images and actions together. That raised success on the CALVIN benchmark from 88.9% to 94.9%, and on unseen scenes from 53.3% to 85.4% <Cite id="gr-1-2023" />. GR-2 pretrains on 38 million internet video clips and reports 97.7% average success on more than 100 tasks <Cite id="gr-2-2024" />. GR-3 switched to a vision-language-action design <Cite id="gr-3-2025" />.
 
 <Image id="gr2-multitask-settings-2024" />
 
 <span id="world-action-models-as-policies" />
 ## World-action models now run as closed-loop robot policies
 
-A world-action model (WAM) learns to predict video and robot actions together. NVIDIA’s DreamZero uses a 14-billion-parameter video model to control a robot seven times a second. On familiar tasks with new objects in new surroundings, the AgiBot G1 averaged 62.2% task progress with DreamZero. The strongest pretrained [VLA](/manipulation/vla-models/) baseline averaged 27.4%. The score gives credit for completing part of a task <Cite id="dreamzero-2026" />.
+A world-action model (WAM) predicts video and robot actions together. NVIDIA's DreamZero, a 14-billion-parameter video model, controls a robot seven times a second. On familiar tasks with new objects and scenes, an AgiBot G1 averaged 62.2% task progress with DreamZero, against 27.4% for the strongest pretrained [VLA](/manipulation/vla-models/) baseline <Cite id="dreamzero-2026" />.
 
-Does the robot have to generate that video while it moves? The Fast-WAM team tested this separately. Their policy stayed competitive when it skipped video generation during a run. Removing video prediction from training hurt performance much more <Cite id="fast-wam-2026" />.
-
-The teams below used different tests, mostly in simulation. Compare each result with its baseline on the same task.
+Fast-WAM stayed competitive when it skipped video generation at run time, but removing video prediction from training cost far more <Cite id="fast-wam-2026" />. The results below are self-reported and mostly in simulation.
 
 <RowComparison>
 
@@ -143,7 +126,7 @@ The teams below used different tests, mostly in simulation. Compare each result 
 | OpenWAM (October 2026) | Pretrains on over 10,000 hours of robot video <Cite id="openwam-2026" /> | LIBERO-Long success from 68.4% to 97.8% |
 | Long-WAM (2026) | Longer memory helps only if the video model was pretrained frame by frame <Cite id="long-wam-2026" /> | RoboCasa from 63.3% to 78.7%; real moving-cup stacking 95%, against none of 20 for π0.5 and Fast-WAM |
 | DreamCan (2026) | Plans with a few generated subgoal images <Cite id="dreamcan-2026" /> | 91.2% on LIBERO-Long, against 82.4% for evenly spaced subgoals and 92.4% for π0.5 |
-| GR00T 2 (November 2026) | NVIDIA's open WAM, built on Cosmos-Predict2.5 <Cite id="nvidia-corl-gr00t-2-2026" /> | 95% on 50 new tasks from five demonstrations each, tasks chosen partly because five sufficed <Cite id="gr00t-2-2026" /> |
+| GR00T 2 (November 2026) | NVIDIA's open WAM, built on Cosmos-Predict2.5 <Cite id="nvidia-corl-gr00t-2-2026" /> <Cite id="cosmos-predict2-5-2025" /> | 95% on 50 new tasks from five demonstrations each, tasks chosen partly because five sufficed <Cite id="gr00t-2-2026" /> |
 | Praxis-1 (2026) | Runway's 27-billion-parameter WAM <Cite id="runway-praxis-1-2026" /> | Open weights, Apache 2.0 license <Cite id="runway-praxis-1-open-2026" /> |
 
 </RowComparison>
@@ -151,29 +134,24 @@ The teams below used different tests, mostly in simulation. Compare each result 
 <span id="1x-and-odyssey-the-commercial-edges" />
 ## 1X still fails dexterous tasks, while Odyssey streams worlds live
 
-1X's NEO policy further fine-tunes a 14-billion-parameter video model with 900 hours of human egocentric video and 70 hours of robot data. NEO achieves a 0% success rate over 30 runs for each task of drawing a smiley and pouring cereal. It takes NEO 11 seconds to generate 5 seconds of video <Cite id="1x-world-model-2026" />.
+1X's NEO policy fine-tunes a 14-billion-parameter video model on 900 hours of human egocentric video and 70 hours of robot data. It succeeded in none of 30 runs at drawing a smiley and none of 30 at pouring cereal, and takes 11 seconds to generate 5 seconds of video <Cite id="1x-world-model-2026" />.
 
-In Odyssey-2, new frames are generated every 50 milliseconds based on previous frames and user inputs <Cite id="odyssey-2-2025" />. A driving policy trained on 20 simulated hours in a frozen Odyssey-3 transfers to real driving in the streets of India, driving about 77% as far between safety-driver interventions as a model trained with real driving data, using Odyssey's definition of intervention <Cite id="odyssey-3-2026" />.
+Odyssey-2 generates a new frame every 50 milliseconds from previous frames and user input <Cite id="odyssey-2-2025" />. A driving policy trained for 20 simulated hours in a frozen Odyssey-3 drove about 77% as far between interventions on Indian streets as one trained on real data <Cite id="odyssey-3-2026" />.
 
-### What examples does Odyssey need for a new robot?
-
-In a 5 December interview, Odyssey CEO Oliver Cameron described giving the model examples of the new robot and its camera viewpoints, sometimes including tasks it can perform. He called that setup few-shot. He described learning from one example or none as a future goal. The interview gives no fixed example count or trial-by-trial result on a held-out body. A comparison across two arms would need both numbers for each arm <Cite id="odyssey-decoder-2026" />. [How to count the examples in a transfer test](/frontier/zero-shot-and-one-shot/)
+<span id="what-examples-does-odyssey-need-for-a-new-robot" />
+Odyssey adapts to a new robot from a few examples of that robot and its camera viewpoints. Learning from one example or none remains a goal <Cite id="odyssey-decoder-2026" />.
 
 <span id="the-conditioning-problem" />
 ## Weak action conditioning is the field's main bottleneck
 
-Video models still produce futures that are "semantically plausible or intention-consistent, but not necessarily faithful to the physical consequences of the candidate action", and a 2026 survey names weak action conditioning the main bottleneck <Cite id="world-model-survey-2026" />. In closed-loop tests, improving action controllability was more important than increasing visual fidelity, and post-training with action-observation pairs outperformed improving the underlying video generation model <Cite id="world-in-world-2025" />.
+A 2026 survey names weak action conditioning the main bottleneck. Generated futures are often "semantically plausible or intention-consistent, but not necessarily faithful to the physical consequences of the candidate action" <Cite id="world-model-survey-2026" />. In closed-loop tests, action controllability mattered more than visual fidelity, and post-training on action-observation pairs beat a better base video model <Cite id="world-in-world-2025" />.
 
-Expert demonstrations vary their actions so little that a model can ignore them, and WorldEcho found such models break on unfamiliar actions <Cite id="worldecho-2026" />. A Princeton and Columbia group proved that how much actions influence next states caps what any model can learn. In a pushing task in simulation, they showed that 500 action-influential episodes in addition to 3,000 episodes of expert data performed as well as 300,000 episodes of expert data when it comes to following gripper commands <Cite id="aim-2026" />.
-
-DIAMOND trained an Atari agent inside a diffusion model <Cite id="diamond-world-model-2024" />. The test was how well the agent played the game after training. For a gripper, the equivalent test is whether the policy can pick up the real object.
+Expert demonstrations vary their actions so little that a model can learn to ignore them, and WorldEcho found such models break on unfamiliar actions <Cite id="worldecho-2026" />. A Princeton and Columbia group proved that how much actions influence next states caps what any model can learn. In a simulated pushing task, 3,000 expert episodes plus 500 action-influential ones matched 300,000 expert episodes at following gripper commands <Cite id="aim-2026" />.
 
 <span id="does-it-work-as-a-simulator-the-evidence-both-ways" />
 ## In IWS tests, generated demonstrations rivalled real ones for two policies
 
-The Interactive World Simulator (IWS) is a <Term id="latent-dynamics">latent dynamics</Term> model capable of generating stable interactions with 128-by-128-pixel observations for more than 10 minutes at up to 15 frames per second on one RTX 4090 GPU. Policies trained only on the simulator's data perform on par with those trained on real data: Diffusion Policy achieves an 87.9% success rate (compared to 90.3% with real data), and ACT reaches 76.2% (versus 73.6% with real data) <Cite id="interactive-world-simulator-2026" />.
-
-Training latents to be easy to predict led to up to five times cheaper inference as well as 15% to 24% lower errors over long horizons and out of distribution <Cite id="predictable-latents-2026" />.
+The Interactive World Simulator (IWS) is a <Term id="latent-dynamics">latent dynamics</Term> model. It sustains stable interaction at 128 by 128 pixels for more than 10 minutes, at up to 15 frames per second on one RTX 4090 GPU. Policies trained only on its data matched those trained on real data: Diffusion Policy reached 87.9% success against 90.3%, and ACT 76.2% against 73.6% <Cite id="interactive-world-simulator-2026" />.
 
 ## Some video simulators rank policies in real-world order, others do not
 
@@ -191,8 +169,6 @@ A simulator that orders policies as real trials do picks the best one before any
 
 </RowComparison>
 
-RoboWorld's correlation is limited to eight data points <Cite id="roboworld-2026" />. Runway's study focuses on ranking, rather than absolute success prediction <Cite id="runway-gwm-robotics-eval-2026" />.
-
 <Image id="roboworld-contact-failures-2026" />
 
 ## Generated experience trains real policies, but contact-rich tasks stay open
@@ -203,13 +179,11 @@ RoboWorld's correlation is limited to eight data points <Cite id="roboworld-2026
 | GRAIL | Over 20,000 humanoid sequences from 3D assets and video models | 84% at picking up objects, 90% at climbing stairs on a Unitree G1 <Cite id="grail-2026" /> |
 | CASTER | A video of a person, then a robot motion optimized in a digital twin | 76.6% zero-shot over 12 Franka tasks, against 42.5% for copying the object path <Cite id="caster-2026" /> |
 
-The survey argues that visual plausibility is "only a weak proxy for control utility", and that tactile sensing is critical because cameras miss friction, stiffness, and contact stability. World-model-based policies are far more computationally expensive than <Term id="vision-language-action-model">VLAs</Term>, and autoregressive generation introduces latency <Cite id="world-model-survey-2026" />.
+The 2026 survey calls visual plausibility "only a weak proxy for control utility"; cameras miss friction, stiffness and contact stability. World-model policies also cost far more compute than <Term id="vision-language-action-model">VLAs</Term>, and autoregressive generation adds latency <Cite id="world-model-survey-2026" />.
 
 <span id="an-evaluation-ladder-for-video-models" />
 ## Test action response before trusting a video model's rankings
 
-Start from the same frames and change one robot command. In [WorldSimProbe’s original action calibration test](https://arxiv.org/html/2608.09298v1#Sx3.SSx2.SSS0.Px1), researchers replayed a successful trajectory with the original commands and two variations. They changed one arm control by a small or a larger amount, keeping the direction, timing and random seeds fixed. They aligned the video frames and measured the mean squared difference in pixel values between each variant and its baseline. Suppose the simulator gives changes of 2 and 10 and the model gives 1 and 5. Both ratios equal 0.2, even though the model halves each response. The revised study checks the size of the response separately <Cite id="worldsimprobe-2026" />. [Compare the large changes in two models](/world-models/evaluation/#level-1-one-step-action-sensitivity)
+The test starts from the same frames and changes only the action. WorldSimProbe varied one arm command by a small and a larger amount and measured the pixel change each caused. It compared the ratio of the two changes with the same ratio in a simulator. A model that halves every response still matches that ratio, so the revised study also checks response size <Cite id="worldsimprobe-2026" />.
 
-Check direction of motion, moment of contact and object identity before image quality, then lengthen the horizon, then rank policies against blinded real trials. By 1X's estimate, a 70%-accurate world model picks the better of two policies 15% apart 90% of the time <Cite id="1x-world-model-2025" />.
-
-The [evaluation guide](/world-models/evaluation/) gives the full protocol; see also [the evaluation crisis](/data-hardware/evaluation-crisis/) and the non-generative [JEPA](/world-models/jepa/).
+Direction of motion, moment of contact and object identity come before image quality, then longer horizons, then policy rankings against blinded real trials. By 1X's estimate, a 70%-accurate world model picks the better of two policies 15% apart 90% of the time <Cite id="1x-world-model-2025" />. The [evaluation article](/world-models/evaluation/) gives the full protocol.

@@ -57,7 +57,7 @@ test('active-motion order agrees with the sources when reversed on a phone', asy
 test.describe('without scripts', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
 
-  test('the hand data, trade-offs and both hardware outcomes are readable', async ({ page }) => {
+  test('the hand data and trade-offs are readable', async ({ page }) => {
     await page.goto(dexterity);
     const figure = page.getByTestId('hand-comparison');
     await expect(figure.getByRole('button')).toHaveCount(0);
@@ -67,26 +67,8 @@ test.describe('without scripts', () => {
     await expect(figure.getByTestId('hand-row-orca-v21-base')).toContainText('No fingertip sensors');
     await expect(figure.getByTestId('hand-row-orca-v21-touch')).toContainText('0.1 N (100 mN)');
     await expect(figure.getByRole('link', { name: 'Touch datasheet' })).toHaveAttribute('href', /v2.1-touch-datasheet.pdf/);
-    const trials = page.getByRole('table').filter({ hasText: 'What guided the grasp' });
-    await expect(trials.getByRole('row', { name: 'Vision with predicted-contact guidance 15 of 20 14 of 20' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Read the scoring rule at 1:25' })).toHaveAttribute('href', /mp4#t=85$/);
   });
 
-  test('the news paths open the exact digital-twin and recorded-action comparisons', async ({ page }) => {
-    for (const [id, heading, rowName] of [
-      ['dexfaith-replay', 'Did the simulated object follow the filmed object?', 'Measured motion 3 cm 6 of 224'],
-      ['robotzero-contact', 'What did RobotZero select?', '590 recorded attempts'],
-    ]) {
-      await page.goto('/now/#what-changed');
-      const row = page.locator(`[data-now-row="${id}"]`);
-      const closed = page.locator('#what-changed details:not([open])').filter({ has: row });
-      if (await closed.count()) await closed.locator('summary').press('Enter');
-      await row.getByRole('link', { name: /^Compare / }).press('Enter');
-      await expect(page.getByRole('heading', { name: heading })).toBeInViewport();
-      if (id === 'robotzero-contact') await expect(page.getByText(rowName, { exact: true })).toBeVisible();
-      else await expect(page.getByRole('row', { name: rowName })).toBeVisible();
-    }
-  });
 });
 
 test('the workcell compares a modeled impact with the study and settles an active replay', async ({ page }) => {

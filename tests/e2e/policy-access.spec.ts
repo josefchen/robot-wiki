@@ -146,15 +146,14 @@ test('each filter offers a card and source for every matching timeline row', asy
 test.describe('checkpoint evidence with scripts disabled', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
 
-  test('both articles expose their sources and lead to the checkpoint experiment', async ({ page }) => {
+  test('both articles expose their sources', async ({ page }) => {
     await page.goto('/manipulation/pi-line/');
     const family = page.locator('[data-figure-frame="pi-generation-timeline"]');
     await expect(family.getByRole('button')).toHaveCount(0);
     await family.locator('[data-figure-fold="method"] > summary').press('Enter');
     await expect(family.getByTestId('generation-row-pi06')).toContainText('unverified');
     await expect(family.getByRole('link', { name: /openpi download catalog/ })).toHaveAttribute('href', /Physical-Intelligence\/openpi\/blob\//);
-    await page.getByRole('link', { name: 'the Franka arm comparison' }).press('Enter');
-    await expect(page.locator('h2#which-checkpoint-produced-the-benchmark-score')).toBeInViewport();
+    await page.goto('/manipulation/generalist-policies/');
     const catalog = page.locator('[data-figure-frame="generalist-release-timeline"]');
     await expect(catalog.getByRole('button')).toHaveCount(0);
     await catalog.locator('[data-figure-fold="method"] > summary').press('Enter');

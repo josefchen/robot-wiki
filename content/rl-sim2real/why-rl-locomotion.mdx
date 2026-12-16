@@ -1,11 +1,11 @@
 ---
 title: "Learning to Walk and Grasp in Simulation"
-description: "How foot placement, fingertip contact and resetting a trial affect reinforcement learning on real robots."
+description: "Why reinforcement learning in simulation transfers readily to walking robots, and why contact makes grasping and assembly harder."
 domain: rl-sim2real
 slug: why-rl-locomotion
 order: 2
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-16"
 citations:
   - rudin-2021
   - reality-gap-survey-2026
@@ -50,7 +50,7 @@ import { DemoOrSim } from '@/components/interactive/demo-or-sim';
 
 import { CubeTrials } from '@/components/interactive/cube-trials';
 
-A quadruped can practise thousands of footfalls in simulation and use the resulting <Term id="reinforcement-learning">reinforcement learning</Term> (RL) policy on a real floor <Cite id="hwangbo-2019" />. A hand can learn in simulation too. When a peg catches on the rim of a hole, a small error in the simulated contact can change whether the part goes in. That changes which practice trials teach the robot something it can use on hardware <Cite id="reality-gap-survey-2026" />.
+<Term id="reinforcement-learning">Reinforcement learning</Term> (RL) in simulation transfers more easily to walking than to grasping. A quadruped can practice thousands of footfalls in simulation and run the policy on a real floor <Cite id="hwangbo-2019" />. For a hand, a small error in simulated contact, such as a peg catching on a rim, decides whether the part goes in <Cite id="reality-gap-survey-2026" />.
 
 <Image id="anymal-x-offshore-stairs-2022" />
 
@@ -96,7 +96,7 @@ A small error can grow as an object rolls across several fingers <Cite id="regri
 | System | Result |
 | --- | --- |
 | OpenAI hand (2018) | Finger gaiting without demonstrations <Cite id="openai-dactyl-2018" /> |
-| OpenAI Rubik's cube | A physical hand completed a fixed 43-step scramble in two of ten trials when sensors inside the cube reported face angles <Cite id="openai-rubiks-cube-2019" /> |
+| OpenAI Rubik's cube | A physical hand solved a fixed 43-step scramble in 2 of 10 trials, with sensors inside the cube reporting face angles <Cite id="openai-rubiks-cube-2019" /> |
 | Visual Dexterity | Reorients novel shapes in about 7 s (median) on hardware under \$5,000 <Cite id="visual-dexterity-2022" /> |
 | DextrAH-RGB | A camera grasping policy distilled from a privileged teacher, [transferred](/rl-sim2real/sim2real-transfer/) <Cite id="dextrah-rgb-2024" /> <Cite id="isaac-lab-2025" /> |
 
@@ -109,9 +109,9 @@ A small error can grow as an object rolls across several fingers <Cite id="regri
 | Play2Perfect | 60% at 0.5 mm clearance <Cite id="play2perfect-2026" /> |
 | Joint sensing only (2026) | Unseen pegs inserted in 73% of real trials <Cite id="blind-precise-assembly-2026" /> |
 | Insertion world model | 56% on unseen parts against 7% without, in simulation <Cite id="insertion-world-models-2026" /> |
-| SimToolReal | A hand trained on simulated tools followed a tool path from a human video. The authors tested it in 120 physical trials across 24 tasks without task-specific training <Cite id="simtoolreal-2026" /> |
+| SimToolReal | Followed tool paths from human video; 120 physical trials across 24 tasks, no task-specific training <Cite id="simtoolreal-2026" /> |
 
-## Robots built to be simulated
+## Some robots are designed to be easy to simulate
 
 Boston Dynamics builds Atlas from rotary actuators "much easier to represent well in simulation" <Cite id="bd-atlas-hard-work-2026" />. Its 13-degree-of-freedom hand uses rigid backdrivable drives so it can be simulated accurately <Cite id="bd-atlas-hand-2026" />. NVIDIA's SimReady standard specifies each asset's physical properties, such as mass and friction <Cite id="nvidia-simready-2026" />.
 

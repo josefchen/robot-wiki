@@ -80,7 +80,6 @@ test('the right-angle example predicts both hand positions on a phone', async ({
   await arm.locator('#fk-joint-1').press('Home');
   await expect(arm.locator('[data-readout]')).toContainText('1.00 right, 1.30 back');
   await expect(rightAngle).toHaveAttribute('aria-pressed', 'false');
-  await expect(page.getByRole('link', { name: /Hauser’s derivation/ })).toHaveAttribute('href', 'https://motion.cs.illinois.edu/RoboticSystems/Kinematics.html#Canonical-examples');
 });
 
 test('joint angles reproduce both positions given beside the parameter table', async ({ page }) => {

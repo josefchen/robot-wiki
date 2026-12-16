@@ -1,11 +1,11 @@
 ---
 title: "Humanoid Whole-Body Control"
-description: "How humanoid robots learn to move every joint at once by copying human motion, and how Figure, NVIDIA and Google DeepMind split the work in 2026."
+description: "How humanoid robots learn to move every joint at once by tracking human motion, and where Figure, NVIDIA and Google DeepMind put balance."
 domain: rl-sim2real
 slug: humanoid-wbc
 order: 6
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-16"
 citations:
   - phc-2023
   - h2o-2024
@@ -41,7 +41,6 @@ citations:
   - bd-atlas-hard-work-2026
   - gmr-retargeting-2025
   - hitter-2025
-  - latent-tennis-2026
   - paxton-robot-sports-2026
   - gr00t-n1-7-release-2026
   - zest-2026
@@ -76,7 +75,7 @@ import { RetargetingGap } from '@/components/interactive/retargeting-gap';
 
 import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
-<Term id="whole-body-control">Humanoid whole-body control</Term> refers to controlling all the actuators of a humanoid robot at once (from ankle to fingertips) so that it can perform behaviors such as walking while keeping balance and manipulating objects with its hands. The leading approach is to train a policy in simulation to imitate human motion data <Term id="retargeting">retargeted</Term> to humanoid robots <Cite id="omniretarget-2025" />.
+<Term id="whole-body-control">Humanoid whole-body control</Term> commands every actuator of a humanoid at once, from ankles to fingertips. The robot keeps its balance while it walks and handles objects. The leading method trains a policy in simulation to imitate human motion <Term id="retargeting">retargeted</Term> to the robot's body <Cite id="omniretarget-2025" />.
 
 <Image id="atlas-electric-hyundai-goyang-2026" />
 
@@ -90,11 +89,9 @@ import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
 ## Motion tracking turns human clips into a motor layer
 
-In motion tracking, reference motions are recorded from humans and mapped onto the robot's skeleton, and then the robot imitates them without falling, using <Term id="reinforcement-learning">reinforcement learning</Term> in simulation. For H2O, motions which could not be tracked by the simulated imitator were first discarded <Cite id="h2o-2024" /> <Cite id="pulse-2023" />.
+Motion tracking records human motion, maps it onto the robot's skeleton, and trains the robot with <Term id="reinforcement-learning">reinforcement learning</Term> in simulation to follow it without falling. H2O first discarded the clips its simulated imitator could not track <Cite id="h2o-2024" /> <Cite id="pulse-2023" />. PHC imitated 98.9% of 11,313 clips from AMASS, which pools 15 motion-capture datasets <Cite id="amass-2019" /> <Cite id="phc-2023" />.
 
-PHC imitated 98.9% of 11,313 clips from AMASS (15 motion-capture datasets) <Cite id="amass-2019" /> <Cite id="phc-2023" />. One HOVER policy can control walking velocity or arm joint angles without retraining <Cite id="hover-2024" />. The same SONIC controller can be steered by either a human or a vision-language-action model <Cite id="sonic-2025" />.
-
-DeepMimic trained animated characters to follow motion clips <Cite id="deepmimic-2018" />. A push takes the character off the recorded path. Recovering from that push tests what it learned beyond replaying the clip.
+One HOVER policy commands walking velocity or arm joint angles without retraining <Cite id="hover-2024" />. SONIC can be steered by a human or by a vision-language-action model <Cite id="sonic-2025" />. DeepMimic trained animated characters to follow motion clips; recovering from a push off the recorded path shows learning beyond replay <Cite id="deepmimic-2018" />.
 
 <Image id="motion-capture-session-hyderabad-2026" />
 
@@ -104,7 +101,7 @@ With H2O, a person could pilot a Unitree H1 by moving in front of a camera, a fo
 
 HumanPlus trained a controller in simulation to copy human motion. On the real robot, an operator used it to demonstrate tasks for a second policy to learn through <Term id="behavior-cloning">behavior cloning</Term>. After 40 demonstrations of putting on a shoe, standing up and walking, the robot completed the whole task in 6 of 10 trials. Across tasks, success ranged from 60 to 100% <Cite id="humanplus-2024" />.
 
-Most trackers follow a <Term id="teacher-student-distillation">teacher-student distillation</Term> setup, where the teacher policy is trained with privileged information not available to the robot and a student policy is trained to imitate the teacher policy using joint readings <Cite id="omnih2o-2024" /> <Cite id="exbody2-2024" /> <Cite id="gmt-2025" />. With one shared setup and no fine-tuning, BeyondMimic achieves skills including cartwheels, flip-kicks and sprints on real hardware <Cite id="beyondmimic-2025" />.
+Most trackers use <Term id="teacher-student-distillation">teacher-student distillation</Term>: a teacher trained with privileged simulator state is imitated by a student that reads only joint sensors <Cite id="omnih2o-2024" /> <Cite id="exbody2-2024" /> <Cite id="gmt-2025" />. With one shared setup and no fine-tuning, BeyondMimic performs cartwheels, flip-kicks and sprints on real hardware <Cite id="beyondmimic-2025" />.
 
 | System | Robot | What it added |
 | --- | --- | --- |
@@ -112,7 +109,7 @@ Most trackers follow a <Term id="teacher-student-distillation">teacher-student d
 | ExBody (2024) | H1 | Upper body imitates, legs follow a velocity <Cite id="exbody-2024" /> |
 | ExBody2 (2024) | G1 | Walks, squats and dances <Cite id="exbody2-2024" /> |
 | KungfuBot (2025) | G1 | One policy per motion; Tai Chi with the base held fixed <Cite id="kungfubot-2025" /> |
-| ASAP (2025) | G1 | Jumps, after correcting the simulator with real data ([sim-to-real](/rl-sim2real/sim2real-transfer)) <Cite id="asap-2025" /> |
+| ASAP (2025) | G1 | Jumps, after correcting the simulator with real data <Cite id="asap-2025" /> |
 | TWIST (2025) | G1 | One network for teleoperated whole-body skills <Cite id="twist-2025" /> |
 | GMT (2025) | G1 | One controller for many motions <Cite id="gmt-2025" /> |
 | KungfuBot2 (2025) | G1 | Minute-long skill sequences in one policy <Cite id="kungfubot2-2025" /> |
@@ -121,47 +118,44 @@ Most trackers follow a <Term id="teacher-student-distillation">teacher-student d
 
 <span id="three-companies-split-deciding-from-balancing" />
 
-## Who controls balance?
+## Companies split deciding from balancing in different places
 
-A motion tracker can keep the robot [upright](/how-robots-work/#upright) while a planner chooses where to walk. On simulated HumanoidBench, a hierarchical method built on top of robust skills outperforms flat reinforcement learning <Cite id="humanoidbench-2024" />. In 2026, Figure, NVIDIA and Google DeepMind drew the line between decision making and balancing differently.
-
-If the instruction is “walk to the table,” which part of the system decides how to move each joint? LeVERB <Cite id="leverb-2025" /> and WholeBodyVLA <Cite id="wholebodyvla-2025" /> both translate visual and language input into commands for a lower-level controller.
+A motion tracker can keep the robot [upright](/how-robots-work/#upright) while a planner chooses where to go. On simulated HumanoidBench, a hierarchy built on robust skills outperforms flat reinforcement learning <Cite id="humanoidbench-2024" />. LeVERB <Cite id="leverb-2025" /> and WholeBodyVLA <Cite id="wholebodyvla-2025" /> both turn visual and language input into commands for a lower-level controller.
 
 ### Figure Helix 02: three layers
 
-In Figure’s Helix 02, S2 interprets the scene and instruction. S1 sets whole-body joint targets 200 times a second. S0 drives the motors 1,000 times a second to follow those targets. Figure trained S0, a 10-million-parameter network, on more than 1,000 hours of retargeted human motion in over 200,000 parallel simulated environments <Cite id="helix-02-2026" />. In a later test in 30 previously unseen homes, Helix 2.5 reached 56% success after human-behavior pretraining. Models trained from scratch reached 9% <Cite id="helix-2-5-2026" />.
+In Figure's Helix 02, S2 interprets the scene and instruction. S1 sets whole-body joint targets 200 times a second, and S0 drives the motors 1,000 times a second. S0 is a 10-million-parameter network trained on more than 1,000 hours of retargeted human motion in over 200,000 parallel simulated environments <Cite id="helix-02-2026" />.
 
-Figure later gave S0 a view of the ground. A stereo model turns images from the head cameras into a 3D representation of the terrain <Cite id="figure-s0-2026" />.
+In 30 unseen homes, Helix 2.5 reached 56% success after human-behavior pretraining, against 9% from scratch <Cite id="helix-2-5-2026" />. A later S0 sees the ground through a stereo model on the head cameras <Cite id="figure-s0-2026" />.
 
 ### NVIDIA GR00T and SONIC: a VLA steering a separate controller
 
-GR00T N1.7 is a <Term id="vision-language-action-model">vision-language-action model</Term> (VLA) with 3 billion parameters that has been made available in early access since 18 April 2026 <Cite id="gr00t-n1-7-release-2026" />. GR00T N1.7 generates sequences of <Term id="latent-action">latent action</Term> tokens, which are decoded by NVIDIA's separate whole-body controller, GEAR-SONIC, 50 times a second into joint commands <Cite id="isaac-gr00t-repo-2026" /> <Cite id="groot-wbc-2026" />. SONIC was trained on 700 hours of motion capture and saw continual performance gains as its size was scaled up from 1.2 million to 42 million parameters <Cite id="sonic-2025" />.
+GR00T N1.7, a 3-billion-parameter <Term id="vision-language-action-model">vision-language-action model</Term> (VLA) in early access since April 2026 <Cite id="gr00t-n1-7-release-2026" />, emits <Term id="latent-action">latent action</Term> tokens. NVIDIA's separate whole-body controller, GEAR-SONIC, decodes them into joint commands 50 times a second <Cite id="isaac-gr00t-repo-2026" /> <Cite id="groot-wbc-2026" />. SONIC learned from 700 hours of motion capture and kept improving as it grew from 1.2 million to 42 million parameters <Cite id="sonic-2025" />.
 
-GR00T 2 (November 2026) maintains the split: its 2-billion-parameter Turbo variant steers SONIC from the G1's onboard computer and served popcorn in all 48 trials <Cite id="gr00t-2-2026" />.
+In GR00T 2 (November 2026), the 2-billion-parameter Turbo variant steers SONIC from the G1's onboard computer and served popcorn in all 48 trials <Cite id="gr00t-2-2026" />.
 
 <Image id="unitree-robots-japan-mobility-show-2025" />
 
 ### Google DeepMind Gemini Robotics 2: one model, feet to fingertips
 
-Google DeepMind says the same Gemini Robotics 2 checkpoint (30 July 2026) controls Apptronik's Apollo 2 "from feet to fingertips", as well as a two-armed Franka Duo. It learns to control a new two-armed robot in a few hours, from fewer than 200 examples in most cases <Cite id="gemini-robotics-2-2026" />. Gemini Robotics 2.5 (10 November 2026) kitted car parts, achieving 96% in a proof of concept with Mercedes-Benz <Cite id="gemini-robotics-2-5-2026" />.
+One Gemini Robotics 2 checkpoint (July 2026) controls Apptronik's Apollo 2 "from feet to fingertips" and a two-armed Franka Duo. It learns a new two-armed robot in a few hours, in most cases from fewer than 200 examples <Cite id="gemini-robotics-2-2026" />. Gemini Robotics 2.5 (November 2026) kitted car parts at 96% in a proof of concept with Mercedes-Benz <Cite id="gemini-robotics-2-5-2026" />.
 
 <ExplainerFigure id="humanoid" />
 
 <span id="the-gemini-robotics-2-numbers-as-published" />
 <span id="whole-body-skills-still-trail-gripper-skills" />
-## What did each robot have to do?
 
-DeepMind gave the same Gemini Robotics 2 checkpoint three hardware configurations. On Apollo 2 with Inspire hands, the shelf, table and floor results each average several picking tasks. The 89.6% insertion result came from a stationary Franka Duo with Robotiq grippers. A direct comparison of the two robots would require a task both performed under the same conditions <Cite id="gemini-robotics-2-2026" />.
+The published Gemini Robotics 2 scores come from different bodies. Apollo 2's shelf, table and floor results each average several picking tasks with Inspire hands. The 89.6% insertion result came from a stationary Franka Duo with Robotiq grippers <Cite id="gemini-robotics-2-2026" />.
 
 <HumanoidPickHeight className="my-6" />
 
-With SharpaWave hands on Apollo 2, DeepMind reported individual tasks. The robot succeeded on 92% of attempts to unscrew a light bulb and 36% of attempts to screw one in <Cite id="gemini-robotics-2-2026" />.
+With SharpaWave hands, Apollo 2 unscrewed a light bulb in 92% of attempts and screwed one in on 36% <Cite id="gemini-robotics-2-2026" />.
 
 <Gr2ResultsTable className="my-6" />
 
 ## A tracker needs a planner
 
-A tracker needs a planner to design its motions, and the planner works best through the tracker. In SWAP, letting the planner drive the joints directly dropped success from 88.3% to 17.4% <Cite id="swap-2026" />.
+The planner designs the motion and works best through the tracker. In SWAP, letting the planner drive the joints directly dropped success from 88.3% to 17.4% <Cite id="swap-2026" />.
 
 | Method | How it plans | Result |
 | --- | --- | --- |
@@ -169,30 +163,28 @@ A tracker needs a planner to design its motions, and the planner works best thro
 | FIBER (2026) | 5 Hz plans over a frozen 50 Hz controller | 42.0% in simulation, against 11.6% replayed and 95.4% for experts <Cite id="fiber-2026" /> |
 | OneSteer (2026) | Task costs steer the tracker | Passed under a 1.1 m bar in 4 of 5 real tries <Cite id="onesteer-2026" /> |
 | ResGAC (2026) | Compliant force control plus a learned correction | 90% on real peg-in-hole, against 50% for SONIC <Cite id="resgac-2026" /> |
-| Whole-Body Dexterity (2026) | A human steers a G1 that braces a basketball or box against its body | Completed 45 of 50 trials, against 9 with direct motion retargeting and 2 with SONIC <Cite id="wbd-2026" /> |
+| Whole-Body Dexterity (2026) | A human steers a G1 that braces a basketball or box against its body | 45 of 50 trials, against 9 with direct retargeting and 2 with SONIC <Cite id="wbd-2026" /> |
 
-HDMI learns from human video <Cite id="hdmi-2025" />. Workhorse trains a planner and a tracker separately on the same recorded human poses <Cite id="workhorse-2026" />. A terrain-aware planner can change the reference motion as the ground changes <Cite id="wbc-motion-gen-2026" />. METATRON lets a program specify where individual body parts should go <Cite id="metatron-2026" />.
+HDMI learns from human video <Cite id="hdmi-2025" />. Workhorse trains a planner and a tracker separately on the same recorded human poses <Cite id="workhorse-2026" />. A terrain-aware planner can change the reference motion as the ground changes <Cite id="wbc-motion-gen-2026" />. METATRON lets a program specify where individual body parts go <Cite id="metatron-2026" />.
 
-Perception is the next limit. Many demos of sports-related tasks still use external motion tracking systems to sense the position of the ball, as pointed out by Chris Paxton of Agility Robotics <Cite id="paxton-robot-sports-2026" />. Visuomotor policies trained only in simulation walked to and picked up objects in new environments 73.3% of the time <Cite id="fetchman-2026" />.
+Perception is the next limit. Many sports demos still sense the ball with external motion capture, as Chris Paxton of Agility Robotics points out <Cite id="paxton-robot-sports-2026" />. Visuomotor policies trained only in simulation walked to and picked up objects in new environments 73.3% of the time <Cite id="fetchman-2026" />.
 
-VIRAL completed up to 54 consecutive work cycles <Cite id="viral-2025" />. HITTER managed up to 106 consecutive shots in table tennis <Cite id="hitter-2025" />. Both are longest runs. A tennis rally counts shots <Cite id="latent-tennis-2026" />. For a lift, Boston Dynamics reports a different limit. Atlas carried a loaded mini-fridge weighing over 100 pounds <Cite id="bd-atlas-hard-work-2026" />.
+The longest reported runs are 54 consecutive work cycles for VIRAL <Cite id="viral-2025" /> and 106 consecutive table-tennis shots for HITTER <Cite id="hitter-2025" />. Atlas carried a loaded mini-fridge weighing over 100 pounds <Cite id="bd-atlas-hard-work-2026" />.
 
 ## Retargeting loses information
 
-Since the human and robot proportions are different, copying the human joint angles would result in unrealistic robot motions (the robot's feet floating in the air or penetrating the ground). A [motion retargeter](/rl-sim2real/motion-retargeting/) aims to remove such artifacts. These errors are especially problematic for tracking long or fast motions <Cite id="gmr-retargeting-2025" />. Motions with noise in the reference led one team to use a curriculum in which the robot learned to recover from falls <Cite id="robust-tracking-2026" />.
+Human and robot proportions differ, so copied human joint angles leave the robot's feet floating or sinking into the ground. A [motion retargeter](/rl-sim2real/motion-retargeting/) removes such artifacts. They hurt most on long or fast motions <Cite id="gmr-retargeting-2025" />. Noisy reference motions led one team to a curriculum in which the robot learned to recover from falls <Cite id="robust-tracking-2026" />.
 
 <RetargetingGap className="my-6" />
 
-Two October 2026 methods fix retargeting. PriMoRetarget places the feet, then contacts, then the pose. A simulated Unitree G1 trained with motions retargeted by PriMoRetarget tracks 93.6% of motions, in comparison to the best baseline's 72.8% <Cite id="primoretarget-2026" />. EmbodyHOI checks reach during generation, cutting G1 wrist error from 8.9 cm to 0.6 cm at 32 times the sampling cost <Cite id="embodyhoi-2026" />.
+PriMoRetarget places the feet, then contacts, then the pose. A simulated Unitree G1 trained on its motions tracks 93.6% of them, against 72.8% for the best baseline <Cite id="primoretarget-2026" />. EmbodyHOI checks reach during generation, cutting G1 wrist error from 8.9 cm to 0.6 cm at 32 times the sampling cost <Cite id="embodyhoi-2026" />.
 
 <span id="training-is-getting-cheaper-balance-has-no-settled-home" />
 
-## How long did it take to reach the same score?
+## Differentiable training reaches tracking scores in hours
 
 | Method | Result |
 | --- | --- |
-| SuperMimic (2026), through a differentiable <Term id="world-model">world model</Term> | Beat the baseline after 3 hours on one GPU. The baseline trained for 7 days on 128 GPUs <Cite id="supermimic-2026" /> |
-| ∇Mimic (2026), through the simulator | On 40 LAFAN1 clips, ∇Mimic reached 0.890 in 17 minutes. An open-source world-model tracker reached that score in 2.6 hours with the same physics and GPU <Cite id="nabla-mimic-2026" /> |
-| LooperMuscle (2026) | Closed part of the gap to <Term id="ppo">PPO</Term> in about 45 minutes. PPO scored higher after about 6 hours <Cite id="loopermuscle-2026" /> |
-
-For the ∇Mimic comparison, convert 2.6 hours to 156 minutes. At the same target score the other tracker took about 9 times as long. You cannot do that calculation for LooperMuscle because the two runs ended at different scores.
+| SuperMimic (2026), through a differentiable <Term id="world-model">world model</Term> | Beat the baseline after 3 hours on one GPU; the baseline trained for 7 days on 128 GPUs <Cite id="supermimic-2026" /> |
+| ∇Mimic (2026), through the simulator | Reached 0.890 on 40 LAFAN1 clips in 17 minutes; an open-source world-model tracker took 2.6 hours, with the same physics and GPU <Cite id="nabla-mimic-2026" /> |
+| LooperMuscle (2026) | Closed part of the gap to <Term id="ppo">PPO</Term> in about 45 minutes; PPO scored higher after about 6 hours <Cite id="loopermuscle-2026" /> |

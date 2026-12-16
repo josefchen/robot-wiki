@@ -1,23 +1,16 @@
 ---
 title: "Sim-to-Real Transfer"
-description: "How robots trained in simulation are made to work in the real world: randomize the simulator, distill a teacher, measure the robot, rebuild the scene."
+description: "How policies trained in simulation are made to work on physical robots, and how a digital twin is checked against the real one."
 domain: rl-sim2real
 slug: sim2real-transfer
 order: 4
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-16"
 citations:
   - pyrua-datafarm-2026
-  - pyrua-realbot-demo-2026
   - dextrah-rgb-2024
-  - embodichain-carton-2026
-  - splatslopes-2026
-  - proxy2policy-2026
-  - rivian-third-dimension-2026
   - apple-picking-twin-2026
   - twinscaler-2026
-  - robosimready-2026
-  - flexion-fuse-2026
   - tobin-2017
   - peng-2018
   - openai-rubiks-cube-2019
@@ -29,7 +22,6 @@ citations:
   - splatsim-2024
   - robogsim-2024
   - reality-gap-survey-2026
-  - newton-manipulation-blog-2026
   - jakobi-1995
   - openai-dactyl-2018
   - spi-active-2025
@@ -70,6 +62,9 @@ citations:
   - rl-co-2026
   - nvidia-corl-gr00t-2-2026
   - cowboy-grasping-2026
+  - world-labs-checkpoint-screening-2026
+  - cast-curation-2026
+  - dexfaith-2026
 seeAlso:
   - "classical/calibration"
   - "classical/state-estimation"
@@ -81,7 +76,7 @@ import { TeacherStudent } from '@/components/interactive/teacher-student';
 
 import { ScannedTwinCheck } from '@/components/interactive/scanned-twin-check';
 
-An arm learns to push a block across a simulated table. On the real table the block sticks, or the wrist camera sees it a few pixels to the left. How much of the original training survives? A physical trial tests the transfer. Changing the simulated friction, measuring the real arm or adapting the policy each addresses a different cause of failure <Cite id="reality-gap-survey-2026" />.
+Sim-to-real transfer is running a policy trained in simulation on a physical robot. Simulators are fast and cheap but never exact, so the policy meets friction, delays and images it never saw. Four method families narrow the gap: randomize the simulator, distill a privileged teacher, identify the real dynamics, and rebuild real scenes in simulation <Cite id="reality-gap-survey-2026" />.
 
 <Image id="isaac-gym-anymal-real-stairs-2021" />
 
@@ -89,63 +84,55 @@ An arm learns to push a block across a simulated table. On the real table the bl
 
 ## Domain randomization makes reality one more variation
 
-<Term id="domain-randomization">Domain randomization</Term> refers to randomly perturbing aspects of the simulator during training such that the real environment becomes one more instance of perturbed dynamics or appearance. In 1995 Jakobi and colleagues observed that sim-to-real transfer was dependent on the amount of noise added in simulation <Cite id="jakobi-1995" />. Tobin and colleagues randomized texture, illumination and camera pose, and showed that an object localization network trained only on those images could localize objects to about 1.5 cm in real webcam images <Cite id="tobin-2017" />.
+<Term id="domain-randomization">Domain randomization</Term> perturbs the simulator during training so that the real world becomes one more variation of dynamics or appearance. In 1995 Jakobi and colleagues found that transfer depended on how much noise the simulation added <Cite id="jakobi-1995" />. Tobin and colleagues randomized texture, lighting and camera pose. A network trained only on those images located objects to about 1.5 cm in real webcam images <Cite id="tobin-2017" />.
 
-Peng and colleagues randomized the physics instead, from link mass to sensor noise, over [that range of worlds](/how-robots-work/#worlds). A recurrent policy was learned purely in simulation and then pushed a puck to targets with a real Fetch arm <Cite id="peng-2018" />. Subsequent theoretical work showed why it's important for the policy to maintain a memory of recent history <Cite id="chen-dr-theory-2021" />.
+Peng and colleagues randomized the physics instead, from link mass to sensor noise, over [that range of worlds](/how-robots-work/#worlds). A recurrent policy trained only in simulation pushed a puck to targets with a real Fetch arm <Cite id="peng-2018" />. Later theory shows why the policy needs a memory of recent history <Cite id="chen-dr-theory-2021" />.
 
-Randomizing the appearance and friction of OpenAI's robot hand allowed a policy trained in simulation to transfer to the physical hand <Cite id="openai-dactyl-2018" />. In their follow-up work on learning to solve a Rubik's cube, OpenAI increases the randomization ranges as the policy improves, a <Term id="curriculum-learning">curriculum</Term> <Cite id="openai-rubiks-cube-2019" />.
+Randomized appearance and friction let OpenAI's hand policy move from simulation to the physical hand <Cite id="openai-dactyl-2018" />. For the Rubik's cube follow-up, OpenAI widened the ranges as the policy improved, a <Term id="curriculum-learning">curriculum</Term> <Cite id="openai-rubiks-cube-2019" />.
 
 <Image id="mujoco-playground-franka-block-2025" />
 
-Isaac Lab, the [GPU-parallel training framework](/rl-sim2real/parallel-sim-rl), includes domain randomization as a configurable curriculum <Cite id="isaac-lab-2025" />. Poorly tuned ranges "can lead to overly conservative policies" <Cite id="spi-active-2025" />.
+Isaac Lab, the [GPU-parallel training framework](/rl-sim2real/parallel-sim-rl/), configures randomization as a curriculum <Cite id="isaac-lab-2025" />. Poorly tuned ranges "can lead to overly conservative policies" <Cite id="spi-active-2025" />.
 
 <span id="teacher-student-distillation-privilege-in-proprioception-out" />
 ## Teacher-student distillation: train with privileges, deploy without
 
-<Term id="teacher-student-distillation">Teacher-student distillation</Term> splits learning in two. A teacher learns with privileged simulator information, such as exact terrain, and is then distilled into a student policy that only has access to onboard sensing. This idea was used for driving in Learning by Cheating <Cite id="learning-by-cheating-2019" />, after asymmetric actor-critic, where only the critic is allowed to see the true state <Cite id="asymmetric-ac-2017" />.
-
-Lee and colleagues used a student policy with two seconds of <Term id="proprioception">proprioceptive</Term> input history to walk ANYmal over mud, snow and rubble <Cite id="lee-2020" />.
+<Term id="teacher-student-distillation">Teacher-student distillation</Term> splits learning in two. A teacher learns with privileged simulator state, such as exact terrain, and is distilled into a student that sees only onboard sensors. Learning by Cheating applied it to driving <Cite id="learning-by-cheating-2019" />, after asymmetric actor-critic let only the critic see the true state <Cite id="asymmetric-ac-2017" />. Lee and colleagues' student used two seconds of <Term id="proprioception">proprioceptive</Term> history to walk ANYmal over mud, snow and rubble <Cite id="lee-2020" />.
 
 | The student sees | Task | Result |
 | --- | --- | --- |
-| Depth camera | Stairs and stepping stones | The physical quadruped crossed gaps using a single forward-facing camera. <Cite id="agarwal-vision-2022" /> |
-| Stereo camera | Grasping with a KUKA arm and Allegro hand | The physical hand grasped objects with shapes and textures the student had never seen in training. <Cite id="dextrah-rgb-2024" /> |
-| Point cloud | COWBOY steers a mobile base, arm and hand to grasp objects | Averaged 91% successful grasps across 24 real scenes <Cite id="cowboy-grasping-2026" /> |
+| Depth camera | Stairs and stepping stones | A physical quadruped crossed gaps with one forward camera <Cite id="agarwal-vision-2022" /> |
+| Stereo camera | Grasping with a KUKA arm and Allegro hand | Grasped objects with shapes and textures unseen in training <Cite id="dextrah-rgb-2024" /> |
+| Point cloud | COWBOY grasping with a mobile base, arm and hand | 91% average grasp success across 24 real scenes <Cite id="cowboy-grasping-2026" /> |
 | Camera | Rebar insertion at 1.4 mm clearance | 91.3% of real rollouts <Cite id="rebarsim-2026" /> |
-| Camera | Humanoid carrying while walking | 54 cycles, on 64 GPUs <Cite id="viral-2025" /> |
+| Camera | Humanoid carrying while walking | 54 cycles, trained on 64 GPUs <Cite id="viral-2025" /> |
 
-RMA estimates relevant properties of the current environment from sensory history. On the A1, the environment estimator receives half a second of history and updates 10 times per second, allowing the robot to adapt in less than a second without fine-tuning <Cite id="rma-2021" />. UP-OSI earlier learned to predict parameters of a dynamics model from recent history and used them to condition one universal policy <Cite id="up-osi-2017" />.
+RMA estimates environment properties from sensor history. On the A1 its estimator reads half a second of history and updates 10 times per second, so the robot adapts in under a second without fine-tuning <Cite id="rma-2021" />. UP-OSI earlier predicted dynamics parameters from recent history and fed them to one universal policy <Cite id="up-osi-2017" />.
 
 <TeacherStudent className="my-6" />
 
-Set sensor degradation to 60%, then 90%. The average height error falls from 2.8 cm to 0.4 cm. At the first setting seven pins return a height. At the second only two do. The other 22 pins stay parked. A smaller error across the surviving readings tells you little about the missing ground.
-
-A separate [robot policy distillation experiment](/manipulation/testing-a-student-policy/#what-transferred-to-a-second-robot) compares what two policies actually did after moving to a different simulated arm.
-
 ## System identification: measure the gap instead
 
-Another approach is to directly quantify model errors through <Term id="system-identification">system identification</Term> instead of averaging them out through randomization. Hwangbo and colleagues use a neural network learned from ANYmal's real data to model its elastic actuator dynamics. They show that RL policies trained with ideal or analytical actuator models fail to even take a step on the real robot without falling <Cite id="hwangbo-2019" />.
+<Term id="system-identification">System identification</Term> measures model error instead of averaging it out. Hwangbo and colleagues fit a neural network to ANYmal's real actuator data. Policies trained with ideal or analytical actuator models fell before completing a step on the real robot <Cite id="hwangbo-2019" />.
 
 | Work | What it identifies | Result |
 | --- | --- | --- |
-| Tan et al. | An actuator model, paired with randomization | The real quadruped performed both gaits learned in simulation, trotting and galloping. <Cite id="tan-quadruped-2018" /> |
-| Active exploration | Choose test motions that distinguish candidate models | For the physical Go2, SPI-Active reduced yaw-jump error to 0.37 of the original simulator's baseline and body-tilt tracking error to 0.73 <Cite id="spi-active-2025" /> |
-| Miller et al. | Spot's simulator, tuned against hardware data | Spot sustained 5.2 m/s on a running track. Its default controller reached 1.6 m/s. <Cite id="miller-spot-2025" /> |
-| Fey et al. | Complex actuation without torque sensors | The physical robot lifted, threw and dragged objects with policies trained in simulation. <Cite id="fey-athletic-2025" /> |
-| HALO | An unknown payload's mass on a humanoid | With 10 kg distributed across the torso and wrists, the G1 tracked a jump more accurately. <Cite id="halo-payload-2026" /> |
+| Tan et al. | An actuator model, paired with randomization | The real quadruped trotted and galloped as in simulation <Cite id="tan-quadruped-2018" /> |
+| SPI-Active | Test motions that separate candidate models | Go2 yaw-jump error cut to 0.37 of the baseline simulator's, body-tilt error to 0.73 <Cite id="spi-active-2025" /> |
+| Miller et al. | Spot's simulator, tuned against hardware data | 5.2 m/s on a running track; the default controller reached 1.6 m/s <Cite id="miller-spot-2025" /> |
+| Fey et al. | Complex actuation without torque sensors | The physical robot lifted, threw and dragged objects <Cite id="fey-athletic-2025" /> |
+| HALO | An unknown payload's mass on a humanoid | G1 jump tracking improved with 10 kg on torso and wrists <Cite id="halo-payload-2026" /> |
 | CUE | Contact dynamics, probed where the simulation is least accurate | 72% lower billiard-ball error than the best baseline in simulation; ran on a real pool table <Cite id="cue-dynamics-2026" /> |
 
-ASAP corrects the simulator with what the robot did. It records a Unitree G1 running policies trained on <Term id="retargeting">retargeted</Term> human motion, and uses these data to learn a correction term that is added before each simulation step. The motion tracking policy is then fine-tuned in the corrected simulator. Tracking error fell from 61.2 mm to 50.2 mm on a kick motion and from 159 mm to 112 mm on LeBron James's "Silencer" celebration <Cite id="asap-2025" />.
+ASAP corrects the simulator with logged robot behavior. It records a Unitree G1 running policies trained on <Term id="retargeting">retargeted</Term> human motion and learns a correction added before each simulation step. Tracking is then fine-tuned in the corrected simulator. Error fell from 61.2 mm to 50.2 mm on a kick and from 159 mm to 112 mm on LeBron James's "Silencer" celebration <Cite id="asap-2025" />.
 
-HumanoidNDM fine-tunes G1 humanoid tracking online without using motion capture by learning a dynamics model using onboard sensing <Cite id="humanoid-ndm-2026" />. Swift's champion-level drone racing also combined simulated RL with real data <Cite id="swift-drone-racing-2023" />.
+HumanoidNDM fine-tunes G1 tracking online with a dynamics model learned from onboard sensing <Cite id="humanoid-ndm-2026" />. Swift's champion-level drone racing also combined simulated RL with real data <Cite id="swift-drone-racing-2023" />.
 
 ## Real-to-sim: rebuild the scene, keep the physics
 
-**Real-to-sim**, often written **real2sim**, starts with a physical scene. SplatSim used photographs of the workbench, robot and objects to generate camera views. PyBullet computed the motion and contact. The policy received those views along with the gripper's position and orientation <Cite id="splatsim-2024" />.
+Real-to-sim, or real2sim, rebuilds a physical scene in simulation, often as photorealistic Gaussian splats over a conventional physics engine. SplatSim rendered camera views from photographs of the workbench, robot and objects, while PyBullet computed motion and contact. Each policy was tested 40 times per task on the physical arm <Cite id="splatsim-2024" />.
 
-### How many SplatSim trials succeeded on hardware?
-
-For the T-shaped block, an operator demonstrated 160 pushes in simulation. A motion planner supplied the simulated demonstrations for the other three tasks. The team trained a separate comparison policy from demonstrations on the real robot. They then tested each training method on the physical arm, 40 times per task <Cite id="splatsim-2024" />.
+<span id="how-many-splatsim-trials-succeeded-on-hardware" />
 
 | Physical task | Trained in simulation | Trained on the robot |
 | --- | ---: | ---: |
@@ -153,32 +140,23 @@ For the T-shaped block, an operator demonstrated 160 pushes in simulation. A mot
 | Pick up the apple | 38 of 40 | 40 of 40 |
 | Put the orange on the plate | 36 of 40 | 38 of 40 |
 | Assemble the parts | 28 of 40 | 36 of 40 |
-| Sum of task rows | **138 of 160** | **154 of 160** |
+| Sum of task rows | 138 of 160 | 154 of 160 |
 
-Assembly accounts for eight of the sixteen additional successes after real demonstrations. Adding the published task rows gives **86.25%** and **96.25%**. The paper prints **97.5%** as the real-trained total. Its table leaves a difference of two trials unresolved. [SplatSim hardware results, table I](https://arxiv.org/html/2409.10161v3#S4.T1)
-
-### How many physical carton demonstrations are in the archive?
-
-EmbodiChain’s carton example starts with one DROID recording of a robot moving a carton. Three cameras filmed that episode. DexForce split the motion into picking up the carton, moving it while held and putting it down. The package also contains a separately designed synthetic reference. Its attribution file identifies the DROID recording and its measured derivatives as CC BY 4.0, and the independent synthetic motion as Apache-2.0 <Cite id="embodichain-carton-2026" />.
-
-To test variations, the team replayed motions in 13 simulated layouts using six variations of the trajectory in each. With the measured motion as input, 72 of 78 simulated candidates passed the team's checks. The archive does not give a physical success rate for those variations. [Motion archive and reported counts](https://huggingface.co/datasets/DexForceAI/embodichain_data/blob/1dc67f7017587ac2a97dd7330ca1068d7fc4f966/demo/real2sim_carton/README.md) · [Layouts, variations and acceptance checks](https://github.com/DexForce/EmbodiChain/tree/510941bb06b737445c572d8c66c43e03acd6da64/examples/expansion/trajectory/real2sim_carton)
-
-### Which cereal scoop did the robot perform?
-
-In the 6 December PyRUA-DataFarm clip, follow the cereal scoop in the **middle panel**. This is the physical calibration recording of a RealBot-01, stretched to match the other panels. The left shows a new motion in simulation. The right renders that motion to resemble the kitchen recording. Reviewers approved five generated episodes. The team reports no policy training on this batch <Cite id="pyrua-realbot-demo-2026" />. [Watch all three views](https://github.com/DAGroup-PKU/PyRUA-Lean/blob/bf52b633065d6b083aa6b339b175c5dc59313e00/README.md#demo-on-another-robot-realbot-01) · [DataFarm release history](https://github.com/DAGroup-PKU/PyRUA-Lean/commits/refs/heads/DataFarm/)
-
-The paper tested trained policies on five other tasks. With a new tablecloth and coloured light, policies trained on rendered episodes completed 87 of 100 physical attempts. Policies trained on the same simulated movements with randomized textures and lighting completed 21 of 100. Each task had 20 attempts per condition <Cite id="pyrua-datafarm-2026" />. [Hardware results, figure 4](https://arxiv.org/html/2611.05320v1#S6.F4) · [What a generated hour cost](/data-hardware/data-market/#collection-costs-by-method)
-
-### What did other reconstructions measure?
+<span id="which-cereal-scoop-did-the-robot-perform" />
+<span id="did-the-humanoid-stay-on-its-feet" />
+<span id="testing-a-reconstructed-drawer" />
+<span id="how-many-drawers-did-the-robot-close" />
 
 <RowComparison>
 
 | System | What it builds | Reported result |
 | --- | --- | --- |
-| RialTo (2024) | Scanned scenes for training a policy | With disturbances on the real plate rack, adding 15 real demonstrations during training doubled the success rate compared with adding simulated examples <Cite id="rialto-2024" /> |
+| RialTo (2024) | Scanned scenes for training a policy | Under disturbances, 15 real demonstrations doubled success compared with simulated examples <Cite id="rialto-2024" /> |
 | PolaRiS (2025) | Test environments from short video scans | Tracks real generalist-policy performance better than benchmarks <Cite id="polaris-2025" /> |
 | Soft-body splats (2025) | Deformable twins from real videos | Simulated rollouts correlate strongly with real ones <Cite id="softbody-splat-eval-2025" /> |
 | SimFoundry (2026) | Automated scene generation | 0.911 mean correlation with real results, 7 tasks, 5 policy types <Cite id="simfoundry-2026" /> |
+| PyRUA-DataFarm (2026) | Simulated motions rendered to match a real kitchen | 87 of 100 physical attempts under a new tablecloth and colored light; 21 of 100 with randomized textures <Cite id="pyrua-datafarm-2026" /> |
+| TwinScaler (2026) | Physics fitted to recorded actions | 75 of 80 held-out replays; 77.19% physical success over eight tasks <Cite id="twinscaler-2026" /> |
 | ZeroBot (2026) | Meshes from a single image | 87% real success after 119 seconds of training on average <Cite id="zerobot-2026" /> |
 | AutoRSR (2026) | Assets from scanned workspaces | 73.3 to 86.7% real success, comparable to π0.5 on 150 demonstrations <Cite id="autorsr-2026" /> |
 | RoboRender (2026) | Photorealistic video from simulated trajectories | 71% average, about 3.6 times plain visual randomization <Cite id="roborender-2026" /> |
@@ -187,62 +165,39 @@ The paper tested trained policies on five other tasks. With a new tablecloth and
 
 </RowComparison>
 
-NVIDIA's Newton 1.0 simulator renders meshes and Gaussian splats from one camera <Cite id="newton-manipulation-blog-2026" />. A rebuilt twin can still mislead: a ring-toss policy only achieved a 30% success rate in RoboGSim, compared to 90% on the real UR5 arm <Cite id="robogsim-2024" />. When tested in a lab environment reconstructed via 3D scanning, the correlation between real and simulated success rates for navigation policies was only 0.18, improving to 0.844 after simulator parameter tuning <Cite id="kadian-2019" />.
+In RoboSimStudio, humans and coding agents edit a simulator's solver, contact model and physical parameters. Agents rebuilt a two-armed sponge wipe from a smartphone video in about an hour, and a policy improved there completed the wipe on the real robot <Cite id="robosimstudio-2026" />.
 
-In RoboSimStudio, both humans and coding agents can modify the solver, contact model and physical parameters of simulators. Agents were able to recreate a two-armed sponge-wiping task in simulation from a smartphone video in about an hour, and a policy improved there completed the wipe on the real robot <Cite id="robosimstudio-2026" />.
+## A digital twin is judged on held-out real measurements
+
+A <Term id="digital-twin">digital twin</Term> is a simulator fitted to one physical robot and scene. It is checked against real measurements left out of the fit, in the units of the prediction it must make. Fitting can close one gap and leave another. A twin can also rank policies correctly while misjudging their success rates.
+
+| Twin | Real check | Gap |
+| --- | --- | --- |
+| Apple-picking rig | 18 held-out pulls on nine branch rigs | Fitting cut force error from 7.86 N to 1.52 N; branch motion error went from 4.2 to 5.0 mm <Cite id="apple-picking-twin-2026" /> |
+| RoboGSim | One ring-toss policy in the twin and on a UR5 | Grasp 100% in both; placement 30% simulated, 90% real <Cite id="robogsim-2024" /> |
+| Kadian et al. | Nine navigation policies in a scanned lab | Sim-real success correlation 0.18, then 0.844 after tuning <Cite id="kadian-2019" /> |
+| World Labs | Policy checkpoints, 2,000 simulated and 100 physical trials each | Same ranking on hardware <Cite id="world-labs-checkpoint-screening-2026" /> |
+| CAST | 64 recorded movements that succeeded in simulation | 19 failed on the physical arm <Cite id="cast-curation-2026" /> |
+| DexFaith | 224 grasp replays against the filmed object's path | 75 within 10 cm, 6 within 3 cm <Cite id="dexfaith-2026" /> |
 
 <ScannedTwinCheck className="my-6" />
-
-### Did the humanoid stay on its feet?
-
-SplatSlopes rebuilt outdoor paths from camera recordings. The researchers used the colour reconstruction for appearance and a separate mesh for contact. They labelled ground materials such as grass and pavement and assigned them friction coefficients. The recorded colour tells the simulator what a surface looks like. Assigning friction also tells it how easily a simulated foot can slip <Cite id="splatslopes-2026" />.
-
-At a commanded speed of 1 metre per second, the original walking policy passed 67.2% of simulated trials on the reconstructed Physics site. After practice there with colour and depth, it passed 92.5%. Each condition had 400 simulated attempts. Success meant reaching within 2 metres of the goal and remaining upright for another four seconds under a stop command. [Simulated trials by site and speed](https://arxiv.org/pdf/2612.03074v1#page=15)
-
-On a physical Unitree G1, the team compared the original policy and a policy adapted on Physics. They used the same starting points and the same speed command at two outdoor sites. The authors describe fewer falls with the adapted policy and show examples. They give no tally of physical attempts or falls. A paired count at each site would let a reader compare the improvement outdoors with the one in the reconstructed scene. [Hardware comparison](https://arxiv.org/pdf/2612.03074v1#page=9)
-
-### Testing a reconstructed drawer
-
-For a drawer, a convincing photograph tells you where the handle is. Replaying a pull also tests the joint and its resistance. RoboSimReady scores reconstruction and executable robot tests separately. In its 45-minute evaluation the best overall score among six agents was 43 out of 100. That is a composite across rooms, objects and demonstrations <Cite id="robosimready-2026" />.
-
-An apple-picking rig gives two ways to check the same replay. The fitted simulator reproduced the pull force more closely, while the error in predicted branch movement remained about the same. [Compare the two held-out measurements](/rl-sim2real/testing-a-digital-twin/#compare-the-held-out-pulls) <Cite id="apple-picking-twin-2026" />.
-
-TwinScaler fitted the physical behavior using recorded actions. With the models and controllers fixed, it successfully replayed 75 of 80 additional demonstrations in simulation. The return trip to hardware was a separate experiment. Policies trained with 300 synthetic trajectories per task achieved 77.19% mean physical success across eight tasks and four conditions. [How to count the real demonstrations behind this result](/frontier/zero-shot-and-one-shot/#count-the-work-that-went-into-the-simulator) <Cite id="twinscaler-2026" />.
-
-Flexion's December 3 release illustrates a third quantity. It reports about 300 robot-years of simulated practice per day for its FUSE training system. That figure counts parallel simulation time. To estimate how often a skill will work on a particular physical arm, a reader also needs the task, the test conditions and the number of hardware attempts <Cite id="flexion-fuse-2026" />.
-
-### How many drawers did the robot close?
-
-Proxy2Policy started with one calibrated colour and depth image of each workspace. From that still it built a simplified scene for planning motions and generated wrist-camera views for those motions. It produced **100 training demonstrations per task**. The physical test used an AgileX Piper arm with a policy trained on those demonstrations <Cite id="proxy2policy-2026" />.
-
-In 20 attempts the arm put the tape inside the drawer 14 times. It also closed the drawer on 10 of those attempts. Placement earned half a point and closure earned the other half. The score was **12 points out of 20**. If your job requires a closed drawer, the result was **10 completed jobs out of 20**. The paper's 73.8% average across four tasks includes that partial credit. [Hardware results and drawer stages](https://arxiv.org/html/2612.00289v1#A3.T5.fig2)
-
-The input photograph showed where the objects started. A one-shot demonstration video can also show what a person did with them. [Count the examples a different robot saw](/frontier/zero-shot-and-one-shot/#one-video-three-held-out-tasks)
-
-### How many road approaches did the cameras record?
-
-In October 2026 Rivian acquired Third Dimension AI, whose software reconstructs real driving scenes and lets engineers vary them in simulation. The announcement describes the tool and leaves its prediction error on held-out drives unreported <Cite id="rivian-third-dimension-2026" />.
-
-Suppose a camera records one approach to a junction. An engineer renders it again with three different shadows. The four views still represent **one recorded approach**. To test the reconstruction, reserve a separate drive through the junction. Compare the image position of the same lane marking at matched camera poses. If the marking shifts between the simulated and recorded images, there is a geometry or camera error to investigate before using the different lighting conditions to evaluate a driving policy. [Acquisition record](/market-map/rounds/#event-rivian-third-dimension-2026-10-22)
 
 <span id="the-levers-nobody-demos" />
 ## Data mix and hardware also decide transfer
 
-Maddukuri and colleagues tested six tasks on a Panda arm and a GR-1 humanoid. Average physical success rose from **45.3% with real demonstrations alone to 83.2% with real and simulated demonstrations**, about 38 percentage points. The authors tested three training checkpoints and used the best result for each task. Closing the Panda’s door improved from 10% to 100%. Moving a milk container on the GR-1 improved from 50% to 80% <Cite id="sim-real-cotraining-2025" />. [Six task results](https://arxiv.org/html/2503.24361v2#S4.T1) · [How the checkpoints were evaluated](https://arxiv.org/html/2503.24361v2#S8.SS8)
+Co-training mixes simulated and real demonstrations. On six tasks with a Panda arm and a GR-1 humanoid, average physical success rose from 45.3% with real demonstrations alone to 83.2% with both. Closing the Panda's door went from 10% to 100% <Cite id="sim-real-cotraining-2025" />.
 
-A separate four-task experiment asked what reinforcement learning in simulation added to supervised training on the same mix of real and simulated demonstrations. Mean physical success rose from **40.0% to 64.0% for OpenVLA** and **45.9% to 66.1% for π0.5**, gains of 24.0 and 20.2 percentage points. The authors tested one trained checkpoint in two sessions <Cite id="rl-co-2026" />. [Four task results and training conditions](https://arxiv.org/html/2602.12628v5#S5.T1)
-
-Lei and colleagues studied how a policy represents the two sources of data. They found that the learned features can align across simulation and hardware while retaining information about which domain an example came from <Cite id="lei-cotraining-2026" />.
+Adding simulated RL to the same mix raised mean physical success on four tasks from 40.0% to 64.0% for OpenVLA and from 45.9% to 66.1% for π0.5 <Cite id="rl-co-2026" />. Learned features align across simulation and hardware yet still encode which domain an example came from <Cite id="lei-cotraining-2026" />.
 
 <RowComparison>
 
 | Lever | Example | Result |
 | --- | --- | --- |
-| Stronger regularization | SMM-AC actor-critic | On the real Franka reach, added sensor noise cut mean return from 0.61 to 0.56 at the middle SMM-AC setting. PPO fell from 0.69 to 0.19 <Cite id="smm-ac-2026" /> |
+| Stronger regularization | SMM-AC actor-critic | Real Franka reach under sensor noise: return 0.61 to 0.56, against 0.69 to 0.19 for PPO <Cite id="smm-ac-2026" /> |
 | Simulation-aware updates and an action integrator | IndustReal | Assembly transferred to hardware <Cite id="industreal-2023" /> |
 | An identified motor-energy model | Bjelonic et al. | Three main and ten further legged robots, no dynamics randomization <Cite id="bjelonic-sim2real-2025" /> |
-| High-frequency control and targeted randomization | DeepMind soccer humanoid | The real robots recovered from falls in 63% less time than the scripted controller. <Cite id="haarnoja-soccer-2023" /> |
-| Actuators shaped to act like the simulator's | Actuator reality shaping | A seven-joint arm reached targets more accurately after training solely on the prescribed motor response. <Cite id="actuator-reality-shaping-2026" /> |
+| High-frequency control and targeted randomization | DeepMind soccer humanoid | Real robots recovered from falls in 63% less time than the scripted controller <Cite id="haarnoja-soccer-2023" /> |
+| Actuators shaped to act like the simulator's | Actuator reality shaping | A seven-joint arm reached targets more accurately <Cite id="actuator-reality-shaping-2026" /> |
 | Joint gains picked from actuator models | ZEST | Skills onto Atlas zero-shot <Cite id="zest-2026" /> |
 | A model that matches the hardware | Atlas | Fewer fidelity issues, per Boston Dynamics <Cite id="bd-atlas-hard-work-2026" /> |
 

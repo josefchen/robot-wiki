@@ -167,7 +167,7 @@ Boston Dynamics trains an RL policy that controls Atlas to lift a fridge, where 
 
 A hand-built model can run without task demonstrations. For example, a whole-body iLQR controller runs in real time on quadruped and humanoid hardware <Cite id="mujoco-ilqr-2026" />. Grandia and colleagues optimize the entire set of ANYmal's joints with foothold limits given by elevation maps <Cite id="grandia-2022" />, and sampling MPC discovers gaits such as trotting and galloping on a CPU <Cite id="schramm-2025" />. A visual planner can also compare predicted camera images with a target. Finn and Levine used this method to plan physical pushes <Cite id="deep-visual-foresight-2016" />. Convex MPC can constrain foot forces using an estimate of the available friction <Cite id="di-carlo-2018" />.
 
-The two sides share tools: Newton's hydroelastic contact draws on Drake's, TRI collaborates with Newton on solvers, and Newton serves as a physics engine in Isaac Lab <Cite id="state-of-simulation-2026" /> <Cite id="newton-manipulation-blog-2026" />. Work on a real Franka arm points out that contact sensitivity remains a main challenge for parallel sampling MPC <Cite id="dierking-2026" />.
+The two sides share tools: Newton's hydroelastic contact draws on Drake's, TRI collaborates with Newton on solvers, and Newton is a physics engine in Isaac Lab <Cite id="state-of-simulation-2026" /> <Cite id="newton-manipulation-blog-2026" />. Work on a real Franka arm points out that contact sensitivity remains a main challenge for parallel sampling MPC <Cite id="dierking-2026" />.
 
 <MpcVsRl className="my-6" />
 

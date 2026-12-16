@@ -1,11 +1,11 @@
 ---
 title: "Surgical Robotics"
-description: "Who moves the instruments, who aims the camera, and which uses the FDA authorized."
+description: "How surgical robots follow the surgeon, which systems and uses the FDA has authorized, and how far research autonomy has reached."
 domain: adjacent
 slug: surgical
 order: 3
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-16"
 citations:
   - yang-autonomy-2017
   - star-suturing-2016
@@ -31,7 +31,6 @@ citations:
   - chang-dv5-colorectal-2025
   - cmr-45000-patients-2026
   - medtronic-hugo-clearance-2025
-  - medtronic-hugo-first-us-2026
   - medtronic-hugo-510k-2026
   - fda-hugo-general-2026
   - hugo-general-indications-2026
@@ -65,25 +64,25 @@ import { ScopeFollow } from '@/components/interactive/scope-follow';
 
 import { SurgicalAutonomyLadder } from '@/components/interactive/surgical-autonomy-ladder';
 
-During <Term id="minimally-invasive-surgery">minimally invasive surgery</Term>, a surgeon can move an instrument through a small opening while watching its tip on a screen. On a teleoperated robot, the surgeon chooses where the tip goes. A separate arm can hold the camera and, on some systems, follow an instrument the surgeon selects <Cite id="attanasio-autonomy-2021" /> <Cite id="fda-scopilot-image-2025" />.
+Surgical robots hold and move instruments inside the body during <Term id="minimally-invasive-surgery">minimally invasive surgery</Term>. On a teleoperated robot, the surgeon chooses where each instrument tip goes and watches it on a screen. A separate arm can hold the camera and, on some systems, follow an instrument the surgeon selects <Cite id="attanasio-autonomy-2021" /> <Cite id="fda-scopilot-image-2025" />.
 
 <Image id="da-vinci-xi-patient-cart-2018" />
 
 ## The robot moves only as the surgeon moves
 
-In the da Vinci, hand controllers manipulated by the surgeon at a console move robotic arms at the patient's side, which scale the motion down, filter tremor and bend inside the body.
+On the da Vinci, the surgeon works hand controllers at a console. Arms at the patient's side scale the motion down, filter tremor and bend inside the body.
 
 <MotionPantograph className="my-6" />
 
-Such systems were classified as level 0 (out of six) by Yang and colleagues because the motions performed are those of the surgeon, albeit scaled down <Cite id="yang-autonomy-2017" />. In level 1 the robotic system provides assistance, whereas in level 2 the robot autonomously accomplishes a task <Cite id="attanasio-autonomy-2021" />.
+Yang and colleagues rank such systems level 0 of six, because every motion is the surgeon's, scaled down <Cite id="yang-autonomy-2017" />. At level 1 the robot assists; at level 2 it performs a task on its own <Cite id="attanasio-autonomy-2021" />.
 
 <Image id="da-vinci-xi-surgeon-console-vesoul-2023" />
 
-In 1988, Kwoh and colleagues used a robot to position a guide for a brain biopsy using CT images <Cite id="kwoh-ct-robot-1988" />. In 2001 a surgeon in New York operated a robot in Strasbourg. The distance changed how the commands reached the instruments. The surgeon still chose each movement <Cite id="marescaux-telesurgery-2001" />.
+In 1988 Kwoh and colleagues used a robot to position a guide for a CT-guided brain biopsy <Cite id="kwoh-ct-robot-1988" />. In 2001 a surgeon in New York operated a robot in Strasbourg; the distance changed how commands reached the instruments, but the surgeon still chose each movement <Cite id="marescaux-telesurgery-2001" />.
 
 ## Da Vinci 5 lets the surgeon feel force
 
-With compatible da Vinci 5 instruments, the hand controllers let the surgeon feel the force at the tip <Cite id="davinci5-clearance-2024" />. Studies measured both the force applied and what happened to patients afterward.
+With compatible da Vinci 5 instruments, the hand controllers transmit the force at the tip <Cite id="davinci5-clearance-2024" />. With feedback on, surgeons apply less force.
 
 | Study | Scope | Finding |
 | --- | --- | --- |
@@ -93,9 +92,9 @@ With compatible da Vinci 5 instruments, the hand controllers let the surgeon fee
 
 <span id="the-challengers-compete-on-fit" />
 
-## Which part of the operation does the robot control?
+## Commercial systems compete on fit
 
-The first four systems below let the surgeon command the instruments from a console. This guide places those movements at level 0 on Yang's scale. With Maestro, the surgeon can ask the camera to follow a tool. That assistance is level 1 <Cite id="yang-autonomy-2017" />.
+In the first four systems below, the surgeon commands the instruments from a console: level 0 on Yang's scale. Maestro can have the camera follow a tool, which is level 1 assistance <Cite id="yang-autonomy-2017" />.
 
 <ScrollRegion aria-label="Commercial surgical robot systems compared" className="my-6 max-w-full">
   <table className="booktabs text-left">
@@ -104,43 +103,48 @@ The first four systems below let the surgeon command the instruments from a cons
     <tbody>
       <tr>
         <th scope="row">Intuitive da Vinci</th>
-        <td>On da Vinci 5 the surgeon can feel instrument forces at the console. Its March 2024 clearance was followed in January 2026 by clearance for selected cardiac procedures <Cite id="davinci5-clearance-2024" /> <Cite id="davinci5-cardiac-2026" />.</td>
+        <td>On da Vinci 5 the surgeon feels instrument forces at the console. Cleared in 2024, it added selected cardiac procedures in 2026 <Cite id="davinci5-clearance-2024" /> <Cite id="davinci5-cardiac-2026" />.</td>
       </tr>
       <tr>
         <th scope="row">CMR Versius</th>
-        <td>The bedside arms move separately. The original US authorization covered gallbladder removal <Cite id="cmr-versius-authorization-2024" />. Versius Plus added near-infrared imaging in 2025 <Cite id="versius-plus-510k-2025" />. On 21 October 2026 the FDA cleared additional gynecologic uses, including total hysterectomy for benign disease in patients aged 22 and older <Cite id="fda-versius-plus-gynecology-2026" />.</td>
+        <td>The bedside arms move separately. The first US authorization, in 2024, covered gallbladder removal <Cite id="cmr-versius-authorization-2024" />. Versius Plus added near-infrared imaging in 2025 <Cite id="versius-plus-510k-2025" /> and gynecologic uses in 2026, including total hysterectomy for benign disease from age 22 <Cite id="fda-versius-plus-gynecology-2026" />.</td>
       </tr>
       <tr>
         <th scope="row">Medtronic Hugo</th>
-        <td>A surgeon controls the modular arms from an open console. The FDA cleared urologic use on 3 December 2025 <Cite id="medtronic-hugo-clearance-2025" /> and general surgery on 13 November 2026 <Cite id="fda-hugo-general-2026" />. Medtronic lists gallbladder removal and hernia repair among the new uses <Cite id="hugo-general-indications-2026" />.</td>
+        <td>A surgeon controls modular arms from an open console. The FDA cleared urologic use in 2025 <Cite id="medtronic-hugo-clearance-2025" /> and general surgery in 2026 <Cite id="fda-hugo-general-2026" />, including gallbladder removal and hernia repair <Cite id="hugo-general-indications-2026" />.</td>
       </tr>
       <tr>
         <th scope="row">J&amp;J OTTAVA</th>
-        <td>The arms are built into the operating table, so staff can reposition the patient while the arms stay connected. The July 2026 US authorization covers upper abdominal laparoscopic surgery in adults <Cite id="jnj-ottava-2026" />.</td>
+        <td>The arms are built into the operating table, so staff can reposition the patient with the arms connected. Its 2026 US authorization covers upper abdominal laparoscopic surgery in adults <Cite id="jnj-ottava-2026" />.</td>
       </tr>
       <tr>
         <th scope="row">Moon Surgical Maestro</th>
-        <td>Two arms hold standard laparoscopic instruments <Cite id="maestro-commercial-510k-2024" />. With ScoPilot the surgeon selects a tool visible in the camera image. The arm aims the camera as the surgeon moves the tool <Cite id="fda-scopilot-image-2025" />.</td>
+        <td>Two arms hold standard laparoscopic instruments <Cite id="maestro-commercial-510k-2024" />. With ScoPilot the surgeon selects a tool in the camera image, and the arm aims the camera as the tool moves <Cite id="fda-scopilot-image-2025" />.</td>
       </tr>
     </tbody>
   </table>
 </ScrollRegion>
 
-An installed system can serve many patients. Intuitive reported 11,106 da Vinci systems at the end of 2025 and 12,094 on 30 September 2026 <Cite id="intuitive-q4-2025" /> <Cite id="intuitive-q3-2026" />. CMR counted patients instead. It reported 45,000 treated worldwide in March 2026 <Cite id="cmr-45000-patients-2026" />. A study in Michigan measured adoption a third way, as the share of common operations performed robotically <Cite id="sheetz-adoption-2020" />.
+Companies report adoption in different units.
 
-A published case series describes one surgeon using Maestro without a human assistant in 30 patients <Cite id="maestro-tavac-2023" />. The surgeon still moved the instruments. ScoPilot, cleared later, can take over aiming the camera on request <Cite id="scopilot-clearance-2025" />.
+| Measure | Figure | Source |
+| --- | --- | --- |
+| Installed da Vinci systems, end of 2025 | 11,106 | Intuitive <Cite id="intuitive-q4-2025" /> |
+| Installed da Vinci systems, September 2026 | 12,094 | Intuitive <Cite id="intuitive-q3-2026" /> |
+| Patients treated with Versius worldwide, March 2026 | 45,000 | CMR <Cite id="cmr-45000-patients-2026" /> |
+| Share of nearly 10 million major US operations done robotically, 2024 | About 2.5% | CMR <Cite id="cmr-versius-authorization-2024" /> |
+
+A Michigan study measured adoption a third way, as the share of common operations performed robotically <Cite id="sheetz-adoption-2020" />.
+
+One surgeon used Maestro without a human assistant in 30 patients, still moving the instruments <Cite id="maestro-tavac-2023" />. ScoPilot, cleared later, takes over aiming the camera on request <Cite id="scopilot-clearance-2025" />.
 
 <ScopeFollow className="my-6" />
 
-## Reliability is the bar
+## Autonomy works only in animals and on the bench
 
-Suppose that after each successful step the next has a 95 percent chance of success. The chance of finishing all 30 is then about 21.5 percent. [Calculate the effect of one more step](/frontier/reliability-gap/). Reports submitted to the FDA between 2000 and 2013 for robotic surgery systems identified 8,061 malfunctions, 1,391 injuries and 144 deaths <Cite id="alemzadeh-adverse-events-2016" />. In the ROLARR trial, which studied 471 patients undergoing surgery for rectal cancer, there was no significant reduction in conversion to open surgery with robotic assistance (8.1 versus 12.2 percent) <Cite id="rolarr-2017" />.
+Long sequences punish small error rates: at 95% per step, a 30-step task finishes 21.5% of the time ([reliability gap](/frontier/reliability-gap/)).
 
-<span id="autonomy-works-only-in-animals-and-on-the-bench" />
-
-## Who chose the next surgical action?
-
-In a 2022 study, the robot proposed plans and the operator chose one. In the SRT-H experiment, a learned planner issued instructions to the arm and could correct its own errors. The team tested one phase of gallbladder surgery on tissue outside the body <Cite id="saeidi-laparoscopic-2022" /> <Cite id="srt-h-2025" />. [How a planner guides a second policy](/manipulation/hierarchical/)
+In a 2022 study the robot proposed plans and an operator chose one <Cite id="saeidi-laparoscopic-2022" />. In SRT-H a learned planner instructed the arm and corrected its own errors, on one phase of gallbladder surgery on excised tissue <Cite id="srt-h-2025" />. It is a [hierarchical policy](/manipulation/hierarchical/).
 
 <RowComparison>
 
@@ -153,28 +157,25 @@ In a 2022 study, the robot proposed plans and the operator chose one. In the SRT
 | AGRO-SUVIDE (2026) | Coding agent retrying failed skills; debridement on the da Vinci Research Kit, 340 trials, one demonstration | 85 percent single-fragment success; 60 percent for three in a row, 95 percent with one intervention <Cite id="agro-suvide-2026" /> |
 | ThERMO (2026) | Thermal-camera speed control; virtual-tumor margin cuts, ex vivo pig tongues | Thermal injury 52 percent below 2 mm/s cutting; margin error 59 percent below clinician-derived 7 mm/s speed <Cite id="thermo-electrosurgery-2026" /> |
 | GR00T-H (2026) | Separate subtasks on excised pig tissue | About 64 percent success across 29 subtasks, with 10 attempts each (290 attempts in total) <Cite id="open-h-embodiment-2026" /> |
+| GR00T-H (2026) | Whole SutureBot task on a silicone pad | 5 of 20 trials finished the full sequence <Cite id="open-h-embodiment-2026" /> |
 | SimRetract (2026) | Arm takes a retractor from the surgeon's hand on an abdominal phantom, trained only in simulation | 90 percent grasped and 78 percent held retraction, of 50 surgeon-set poses <Cite id="simretract-2026" /> |
 
 </RowComparison>
 
 <SurgicalAutonomyLadder className="my-6" />
 
-<span id="regulators-clear-one-procedure-at-a-time" />
+## Regulators clear one procedure at a time
 
-## What does an FDA clearance cover?
+Reports to the FDA from 2000 to 2013 on robotic surgery systems listed 8,061 malfunctions, 1,391 injuries and 144 deaths <Cite id="alemzadeh-adverse-events-2016" />. In the ROLARR trial of 471 rectal-cancer patients, robotic assistance did not significantly reduce conversion to open surgery (8.1 versus 12.2 percent) <Cite id="rolarr-2017" />.
 
-A clearance specifies the device, its allowed uses and any patient restrictions. In the Versius Plus submission, the table comparing the earlier and later versions lists the same hardware. What changed was the list of procedures for which it could be used. The indications give a minimum age of 22 <Cite id="fda-versius-plus-gynecology-2026" />.
+A clearance names the device, its allowed uses and any patient limits. Versius Plus kept the same hardware; its 2026 clearance changed the list of procedures and set a minimum age of 22 <Cite id="fda-versius-plus-gynecology-2026" />. Hugo needed a separate application to add general surgery to urology <Cite id="medtronic-hugo-510k-2026" />.
 
-Hugo's first US patient case followed its urology clearance <Cite id="medtronic-hugo-first-us-2026" />. Medtronic then submitted a separate general-surgery application <Cite id="medtronic-hugo-510k-2026" />. The November FDA decision records when those additional uses were cleared <Cite id="fda-hugo-general-2026" />.
-
-Yang and colleagues argue that if robots become highly autonomous they will be practicing medicine and should be licensed like surgeons. Full premarket approval is expensive (tens of millions of dollars more) and time-consuming (years more) compared to the 510(k) process, which requires showing equivalence <Cite id="yang-autonomy-2017" />. For Haidegger, a major barrier is the lack of benchmarks for measuring autonomy <Cite id="haidegger-autonomy-2019" /> ([safety and assurance](/frontier/safety-and-assurance/)).
+Yang and colleagues argue that highly autonomous robots would be practicing medicine and should be licensed like surgeons. Full premarket approval costs tens of millions of dollars and years more than the 510(k) route, which requires showing equivalence <Cite id="yang-autonomy-2017" />. Haidegger names the lack of benchmarks for autonomy as a major barrier <Cite id="haidegger-autonomy-2019" /> ([safety and assurance](/frontier/safety-and-assurance/)).
 
 ## Surgery offers open hardware and recorded operations
 
-The da Vinci Research Kit provides access to all levels of control for decommissioned, first-generation da Vinci arms <Cite id="dvrk-research-kit-2014" />. The three-armed ARTS surgical robot is open and can be constructed for approximately \$137,000 using off-the-shelf components, according to its developers <Cite id="arts-surgical-platform-2026" />. SRT showed that imitation learning works with the da Vinci's approximate joint-level kinematic states as long as relative actions are predicted, which may allow clinical da Vinci data to be used without correction <Cite id="srt-2024" />. ImitateCholec adds about 20 hours and 18,000 demonstrations from 34 ex vivo cholecystectomies <Cite id="imitatecholec-2026" />.
+The da Vinci Research Kit opens every level of control on decommissioned first-generation da Vinci arms <Cite id="dvrk-research-kit-2014" />. The open three-armed ARTS robot can be built from off-the-shelf parts for about \$137,000, its developers say <Cite id="arts-surgical-platform-2026" />.
 
-In a separate experiment on a silicone pad, GR00T-H finished the whole SutureBot task in 5 of 20 trials. The researchers counted a run as successful only if the robot finished the sequence <Cite id="open-h-embodiment-2026" />. [Which GR00T-H weights did the study test?](/data-hardware/open-source-robotics/#which-gr00t-h-weights-did-the-study-test)
+SRT showed that imitation learning works with the da Vinci's approximate joint readings if it predicts relative actions. Clinical da Vinci data may then be usable without correction <Cite id="srt-2024" />. ImitateCholec adds about 20 hours and 18,000 demonstrations from 34 ex vivo cholecystectomies <Cite id="imitatecholec-2026" />.
 
-The labels determine which question a model can answer about a recording <Cite id="maier-hein-sds-2022" />. JIGSAWS marks individual surgical gestures <Cite id="jigsaws-benchmark-2017" />. EndoNet identifies the phase of an operation <Cite id="endonet-2016" />. CholecT50 labels an instrument, its action and the tissue or object it acts on together <Cite id="cholect50-benchmarking-2022" />.
-
-How much evidence is enough to certify autonomy in [autonomous vehicles](/adjacent/autonomous-vehicles/), [drones](/adjacent/drones/) and [space robotics](/adjacent/space/) is an open question.
+The labels decide which question a model can answer about a recording <Cite id="maier-hein-sds-2022" />. JIGSAWS marks individual gestures <Cite id="jigsaws-benchmark-2017" />. EndoNet identifies the phase of an operation <Cite id="endonet-2016" />. CholecT50 labels an instrument, its action and its target together <Cite id="cholect50-benchmarking-2022" />.

@@ -1,11 +1,11 @@
 ---
 title: "Kinematics"
-description: "Calculate a robot hand’s position from joint angles, check it on a moving arm and work backwards with inverse kinematics. Includes the Jacobian and singularities."
+description: "How joint angles set a robot hand's pose, how inverse kinematics finds joint angles for a target, and what the Jacobian and singularities mean."
 domain: classical
 slug: kinematics
 order: 1
 status: published
-lastReviewed: "2026-12-15"
+lastReviewed: "2026-12-16"
 citations:
   - hauser-planar-kinematics
   - hauser-planar-inverse
@@ -15,7 +15,6 @@ citations:
   - modern-robotics-2017
   - so-arm100-repo-2026
   - act-aloha-2023
-  - isaac-gr00t-repo-2026
   - denavit-hartenberg-1955
   - corke-dh-2007
   - okamura-park-1996
@@ -32,10 +31,8 @@ citations:
   - pyroki-2025
   - ikflow-2021
   - openvla-2024
-  - diffusion-policy-2023
   - action-space-design-2026
   - rl-action-spaces-2026
-  - gr00t-n1-2025
   - gr00t-n1-6-2025
   - latent-action-diffusion-2025
   - rotation-continuity-2018
@@ -62,23 +59,15 @@ import { DhParameterTable } from '@/components/mdx/dh-parameter-table';
 
 import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
-Robot kinematics describes motion using geometry. Forward kinematics starts with the joint angles and finds where the hand is and which way it points. Inverse kinematics starts with a target and asks which joint angles would put the hand there <Cite id="modern-robotics-2017" />.
+Robot kinematics describes motion with geometry alone. <Term id="forward-kinematics">Forward kinematics</Term> takes the joint angles and finds where the hand is and which way it points. <Term id="inverse-kinematics">Inverse kinematics</Term> takes a target pose and finds joint angles that reach it <Cite id="modern-robotics-2017" />.
 
 ## How do you calculate the hand position?
 
-Measure the shoulder angle from the right. Each other joint turns relative to the link before it. Counterclockwise turns are positive.
-
-Select **Right angle** below. The shoulder turns 90°, placing the elbow 1 unit ahead. The elbow turns −90°, so the forearm points right again. With the wrist straight, the forearm and hand reach 0.75 + 0.55 = 1.30 units right. The hand lands at **(1.30, 1.00)**, measured from the shoulder.
+Each joint angle is measured from the link before it, counterclockwise positive. In the **Right angle** pose, the shoulder turns 90° and puts the elbow 1 unit ahead. The elbow turns −90°, so forearm and hand point right for 0.75 + 0.55 = 1.30 units. The hand lands at (1.30, 1.00).
 
 <PlanarFkArm className="my-6" />
 
-Move only the shoulder to 0°. The upper arm now points right. The elbow still turns −90°, so the second link points back. The hand lands at **(1.00, −1.30)**.
-
-### The two-link formula
-
-With the wrist straight, the forearm and hand act as one link. Call the two lengths $L_1$ and $L_2$. The first link points at the shoulder angle $q_1$. To get the second link’s direction, add the elbow turn $q_2$ to the shoulder angle <Cite id="hauser-planar-kinematics" />.
-
-Multiply each length by the cosine of its direction for the distance right and by the sine for the distance ahead. Add the distances along each axis.
+With the wrist straight, forearm and hand act as one link. For link lengths $L_1$ and $L_2$, shoulder angle $q_1$ and elbow turn $q_2$, the second link points at $q_1 + q_2$ <Cite id="hauser-planar-kinematics" />:
 
 $$
 \begin{aligned}
@@ -87,19 +76,19 @@ y &= L_1\sin q_1 + L_2\sin(q_1+q_2)
 \end{aligned}
 $$
 
-See the equation above Figure 2 in [Kris Hauser’s derivation](https://motion.cs.illinois.edu/RoboticSystems/Kinematics.html#Canonical-examples). Set the base offset $L_0$ to zero because we started at the shoulder. Bend the wrist and the hand needs its own term at the sum of all three angles.
+A bent wrist adds a third term at the sum of all three angles.
 
 <Image id="ur16e-cobot-arm-2020" />
 
 ## Forward kinematics has one answer, found by multiplication
 
-[The arm is a chain](/how-robots-work/#arm) of rigid links connected by joints. The pose of each link is described relative to the frame of the previous link by one transformation matrix $T$ that describes the rotation $R$ and translation $p$ <Cite id="modern-robotics-2017" />:
+[An arm is a chain](/how-robots-work/#arm) of rigid links joined by joints. One matrix $T$ gives each link's rotation $R$ and translation $p$ relative to the link before it <Cite id="modern-robotics-2017" />:
 
 $$
 T = \begin{bmatrix} R & p \\ 0 & 1 \end{bmatrix}
 $$
 
-Start at the base and multiply the link transformations in order. The result gives the gripper’s position and orientation relative to the base. This is <Term id="forward-kinematics">forward kinematics</Term> <Cite id="modern-robotics-2017" />.
+Multiplying them from the base outward gives the gripper's pose <Cite id="modern-robotics-2017" />:
 
 $$
 T_0^{n}(q) = T_0^1(q_1)\,T_1^2(q_2)\,\cdots\,T_{n-1}^{n}(q_n)
@@ -107,55 +96,43 @@ $$
 
 ## Four numbers per joint describe an arm
 
-The <Term id="denavit-hartenberg-parameters">Denavit-Hartenberg convention</Term> describes a robot arm using four parameters per joint: the rotation $\theta_i$ and translation $d_i$ along the joint's axis, as well as the offset $a_i$ and rotation $\alpha_i$ to the next joint's axis <Cite id="denavit-hartenberg-1955" /> <Cite id="lavalle-2006" />.
+The <Term id="denavit-hartenberg-parameters">Denavit-Hartenberg convention</Term> uses four parameters per joint: rotation $\theta_i$ and translation $d_i$ along the joint axis, and offset $a_i$ and twist $\alpha_i$ to the next axis <Cite id="denavit-hartenberg-1955" /> <Cite id="lavalle-2006" />.
 
 <DhParameterTable className="my-6" />
 
-With all three angles at zero, the hand sits 2.30 upper-arm lengths to the right of the shoulder. Keep the elbow and wrist straight and turn the shoulder through 90°. The distance stays 2.30, and the hand now sits along the positive y axis in the arm’s plane.
-
-Unfortunately these parameters do not vary smoothly when neighboring joint axes are close to being parallel <Cite id="modern-robotics-2017" />. An alternative is Brockett's product of exponentials formula, which uses a screw motion for each joint and varies smoothly <Cite id="brockett-1984" /> <Cite id="okamura-park-1996" />.
+The parameters jump when neighboring axes are nearly parallel <Cite id="modern-robotics-2017" />. Brockett's product of exponentials assigns each joint a screw motion and varies smoothly instead <Cite id="brockett-1984" /> <Cite id="okamura-park-1996" />. Standard and modified DH place joint frames differently, a common cause of programs disagreeing about the hand position <Cite id="corke-dh-2007" />.
 
 <Image id="puma-560-nasa-ames" />
 
-A URDF description defines the axis and origin of each joint. Most robots come with a URDF definition <Cite id="urdf-dataset-2023" />, like the SO-101 robot arm used in the [3D playground](/playground) <Cite id="so-arm100-repo-2026" />.
-
-If two programs disagree about the hand position, check where each one placed the joint frames. Standard and modified DH use different conventions <Cite id="corke-dh-2007" />. For a URDF model, record both the file format version <Cite id="urdfdom-versions-2026" /> and the library version, such as Pinocchio 4.1 <Cite id="pinocchio-4-1-2026" />.
+Most robots ship a URDF file that defines each joint's axis and origin <Cite id="urdf-dataset-2023" />, such as the SO-101 arm in the [3D playground](/playground) <Cite id="so-arm100-repo-2026" />. Results depend on the URDF format version <Cite id="urdfdom-versions-2026" /> and the library reading it, such as Pinocchio 4.1 <Cite id="pinocchio-4-1-2026" />.
 
 ## The Jacobian maps joint speed to hand speed
 
-The <Term id="jacobian">Jacobian</Term> $J(q)$ relates joint velocities to hand velocity. Column $i$ of the Jacobian gives the hand velocity resulting from unit velocity of joint $i$ with all other joints held still <Cite id="modern-robotics-2017" /> <Cite id="siciliano-robotics-2009" />:
+The <Term id="jacobian">Jacobian</Term> $J(q)$ maps joint velocities to hand velocity. Column $i$ is the hand velocity from unit speed at joint $i$ with the others still <Cite id="modern-robotics-2017" /> <Cite id="siciliano-robotics-2009" />:
 
 $$
 \dot{x} = J(q)\,\dot{q}
 $$
 
-The transpose of the Jacobian relates hand force $F$ to joint torques, $\tau = J^{T}F$ <Cite id="modern-robotics-2017" />. Whitney's 1969 resolved-rate control scheme makes use of the inverse of the Jacobian <Cite id="whitney-1969" />.
+Its transpose maps hand force $F$ to joint torques, $\tau = J^{T}F$ <Cite id="modern-robotics-2017" />. Whitney's 1969 resolved-rate control inverts it to command hand velocity <Cite id="whitney-1969" />.
 
-## At a singularity the arm loses a direction
+<span id="at-a-singularity-the-arm-loses-a-direction" />
 
-A fully extended arm cannot reach any farther. Just before full extension, keeping a constant outward hand speed would require rapidly increasing joint speeds. Mathematically, this situation corresponds to the Jacobian losing rank and is referred to as a singularity <Cite id="modern-robotics-2017" />.
+At a singularity the arm loses a direction. A fully stretched arm cannot reach farther, and holding an outward hand speed just short of full extension demands ever faster joints. The Jacobian loses rank there <Cite id="modern-robotics-2017" />. A manipulability measure scores how freely the hand can move <Cite id="yoshikawa-1985" />.
 
-In a seven-joint arm, the extra degrees of freedom can be used for other purposes such as staying away from joint limits using the pseudoinverse $J^{+}$ <Cite id="modern-robotics-2017" />. However, the pseudoinverse becomes ill-conditioned near singularities <Cite id="buss-ik-survey-2009" />. Using the damped least squares method instead results in only small movements of the joints at the cost of a slight error in hand position <Cite id="wampler-1986" />.
+A seven-joint arm spends its extra freedom through the pseudoinverse $J^{+}$, for example to avoid joint limits <Cite id="modern-robotics-2017" />. Task priority ranks reaching above such goals <Cite id="siciliano-slotine-1991" />.
 
-A manipulability measure summarizes how freely the hand can move <Cite id="yoshikawa-1985" />. Near full extension, a controller can give reaching priority over a secondary goal such as keeping the elbow low <Cite id="siciliano-slotine-1991" />. With a singularity-robust inverse, watch which direction of hand motion the controller sacrifices first <Cite id="nakamura-hanafusa-1986" />.
+Near singularities the pseudoinverse becomes ill-conditioned <Cite id="buss-ik-survey-2009" />. Damped least squares trades slight hand error for small joint motion <Cite id="wampler-1986" />. Singularity-robust inverses choose which hand direction to give up <Cite id="nakamura-hanafusa-1986" />.
 
 ## Inverse kinematics has many answers, or none
 
-Put a cup 1.30 units right and 1.00 unit ahead of the shoulder. Keep the wrist straight. Can the elbow bend either way and still put the hand at the cup?
-
-[The two-link inverse calculation](https://motion.cs.illinois.edu/RoboticSystems/InverseKinematics.html#2R-manipulator) gives two elbow angles for this position, −90° and +90° <Cite id="hauser-planar-inverse" />. The first needs a shoulder angle of 90°, the **Right angle** pose above. The second needs about −14.9°. The shoulder slider stops at 0°, so only the first solution fits this arm.
-
-Move the cup 2.40 units from the shoulder and no choice of angles will work. The three links reach only 2.30 units even when straight.
-
-Finding joint angles $q$ that give a target pose $k(q) = x_d$ is called <Term id="inverse-kinematics">inverse kinematics</Term>. A target can have no solution, one solution or many <Cite id="modern-robotics-2017" />.
+A target pose $x_d = k(q)$ can have no solution, one or many <Cite id="modern-robotics-2017" />. For a cup 1.30 units right and 1.00 ahead of the shoulder, the two-link solution gives elbow angles of −90° and +90° <Cite id="hauser-planar-inverse" />. They need shoulder angles of 90° and about −14.9°. The shoulder stops at 0°, so only the first fits. At 2.40 units no solution exists, since the straight arm reaches 2.30.
 
 <ExplainerFigure id="reaching" />
 
-Try the forward line first. At 56 cm from the model origin the cup is 52.1 cm horizontally from the base joint. Adding the lengths from that joint to the gripper tip gives an upper bound of 47.8 cm, even if every link could point straight at the cup. That proves this target is beyond the modeled arm <Cite id="so-arm100-repo-2026" />.
+On the SO-101, a cup 52.1 cm from the base joint lies beyond the 47.8 cm sum of the link lengths <Cite id="so-arm100-repo-2026" />. Numerical solvers also depend on their starting pose; a solve that stops short can succeed from another start <Cite id="trac-ik-2015" />.
 
-A mark on the forward line means the tip finished within 1 cm of a tested target, 2.5 cm above the rim of the 6 cm cup. Grasping the cup would also require suitable finger orientation and contact. Keep the distance fixed and turn the cup around the base. The base joint has a turning limit, and the numerical solver depends on its starting pose. If a solve stops short, another starting pose can sometimes reach the same target <Cite id="modern-robotics-2017" /> <Cite id="trac-ik-2015" />.
-
-A closed-form solution exists for six-joint arms with concurrent wrist axes <Cite id="modern-robotics-2017" />. In fact, the inverse kinematics of any six-joint revolute arm can be formulated in terms of one polynomial that can be solved in 11 ms on average <Cite id="raghavan-roth-1993" /> <Cite id="manocha-canny-1994" />. A general iterative solution can be formulated in terms of the distance $\Delta x$ to the goal pose <Cite id="modern-robotics-2017" />:
+Six-joint arms with intersecting wrist axes have closed-form solutions <Cite id="modern-robotics-2017" />. Any six-joint revolute arm reduces to one polynomial, solved in 11 ms on average <Cite id="raghavan-roth-1993" /> <Cite id="manocha-canny-1994" />. Iterative solvers step toward the goal by the pose error $\Delta x$ <Cite id="modern-robotics-2017" />:
 
 $$
 \Delta q = J^{+}(q)\,\Delta x
@@ -171,27 +148,18 @@ $$
 | cuRoboV2 (2026) | GPU | 99.6% collision-free on a humanoid with 48 degrees of freedom; prior methods failed entirely <Cite id="curobo-v2-2026" /> |
 | IKFlow (2021) | Learned sampler | 2,000 solutions in under 10 ms, within 10 mm and 2 degrees <Cite id="ikflow-2021" /> |
 
-## Learned policies inherit this geometry
-
-ACT's [action chunks](/manipulation/action-chunking) represent 14 joint targets for two arms <Cite id="act-aloha-2023" />, and OpenVLA predicts a 7-dimensional hand action <Cite id="openvla-2024" />. Across 13,000 real rollouts, relative actions helped, actions in joint space led to more stable policies and actions in hand space generalized better <Cite id="action-space-design-2026" />.
-
-Two nearly identical wrist poses can have very different Euler-angle labels near the wrap from 180 to −180 degrees. Zhou and colleagues describe continuous five- and six-number representations that a network can learn instead <Cite id="rotation-continuity-2018" />. The [action-space guide](/manipulation/action-spaces/) compares what Diffusion Policy and the GR00T models predict <Cite id="diffusion-policy-2023" /> <Cite id="gr00t-n1-2025" /> <Cite id="isaac-gr00t-repo-2026" />.
-
 ## Coordinate frames are an API
 
-A hand [action](/manipulation/action-spaces) must include the frame, units, rotation representation and whether it is relative. Under REP 103, ROS coordinate frames are right-handed with x forward, y left and z up <Cite id="rep-103-2010" />, and REP 105 distinguishes the `odom` frame, which can drift, from the `map` frame, which can jump <Cite id="rep-105-2010" />.
+A hand [action](/manipulation/action-spaces/) must state its frame, units, rotation representation and whether it is relative. Euler angles jump at the wrap from 180° to −180°; five- and six-number rotations are continuous and easier for networks to learn <Cite id="rotation-continuity-2018" />.
 
-Geometry must be consistent across machines. LeRobot [calibrates](/classical/calibration) SO-101 robot arms so that the same pose gives the same readings, allowing policies trained on data from one robot to be deployed to another <Cite id="lerobot-so101-docs-2026" />. In the <Term id="teleoperation">teleoperation</Term> setup presented in GELLO, the leader arm copies the structure of the target robot arm <Cite id="gello-2023" />.
+ROS frames are right-handed with x forward, y left and z up under REP 103 <Cite id="rep-103-2010" />. REP 105 separates the `odom` frame, which drifts, from the `map` frame, which can jump <Cite id="rep-105-2010" />. The tf library tracks transforms between named frames <Cite id="tf-library-2013" />.
 
-The ROS tf library keeps track of transforms between named frames <Cite id="tf-library-2013" />. [Motion retargeting](/rl-sim2real/motion-retargeting/) has a further problem. A human wrist may reach a point that a shorter robot arm cannot <Cite id="gmr-retargeting-2025" />.
+LeRobot [calibrates](/classical/calibration/) SO-101 arms so the same pose gives the same readings on every unit <Cite id="lerobot-so101-docs-2026" />. GELLO's leader arm copies the target arm's structure <Cite id="gello-2023" />. Retargeting fails where a human wrist reaches a point a shorter robot arm cannot <Cite id="gmr-retargeting-2025" />.
 
-### Which way does a tilted robot face?
+<span id="learned-policies-inherit-this-geometry" />
 
-Point a robot’s forward axis south, then roll it onto its side around that axis. Its forward arrow still points south on the floor map. Take east as zero degrees and north as positive 90 degrees. Isaac Lab Mimic uses this heading to steer and to place obstacles on a map <Cite id="isaaclab-tilted-heading-2026" />.
+Learned policies inherit these choices. ACT's [action chunks](/manipulation/action-chunking/) hold 14 joint targets for two arms <Cite id="act-aloha-2023" />, while OpenVLA predicts a 7-dimensional hand action <Cite id="openvla-2024" />. Across 13,000 real rollouts, joint-space actions gave more stable policies and hand-space actions generalized better <Cite id="action-space-design-2026" />.
 
-| Robot pose | Heading on the floor map | Vertical part of the rotation vector |
-| --- | ---: | ---: |
-| Facing south, upright | −90° | −90° |
-| Facing south, rolled 90° | −90° | −69.3° |
+<span id="which-way-does-a-tilted-robot-face" />
 
-A rotation vector describes one turn about a tilted axis. Its vertical component gives the correct heading in the upright example. After the roll, using that component would put the end of a one-meter forward arrow about 36 cm from its intended point on the map. That distance comes from the two angles. Isaac Lab’s 5 December regression test checks the tilted pose and its forward direction in simulation. [Tilted pose and expected map direction](https://github.com/isaac-sim/IsaacLab/blob/6601e9dad387c76709bbc4a79f5ecc4161dc8b98/source/isaaclab_mimic/test/test_navigation_geometry.py#L111-L120)
+Facing south and rolled 90° about its forward axis, a robot still heads −90° on the floor map. The vertical part of its rotation vector reads −69.3°, which misplaces the tip of a 1 m forward arrow by about 36 cm. Isaac Lab Mimic steers and places obstacles by the projected forward arrow instead <Cite id="isaaclab-tilted-heading-2026" />.

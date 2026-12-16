@@ -1,17 +1,15 @@
 ---
 title: "Control"
-description: "PID, LQR, MPC, whole-body QP, and the compliance half: impedance, admittance, and hybrid force control, with a live inverted-pendulum lab and a contact-force lab you can push past its limits."
+description: "How robots use feedback: PID, LQR, model-predictive control, whole-body QPs, and impedance and force control beneath learned policies."
 domain: classical
 slug: control
 order: 3
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-16"
 citations:
   - ziegler-nichols-1942
   - tedrake-underactuated
-  - garcia-1989
   - mayne-2000
-  - qin-badgwell-2003
   - di-carlo-2018
   - mujoco-ilqr-2026
   - khatib-1987
@@ -27,7 +25,6 @@ citations:
   - han-force-pain-2024
   - fbs-2020
   - berkeley-humanoid-2024
-  - koenemann-2015
   - neunert-2018
   - dial-mpc-2024
   - escande-2014
@@ -37,13 +34,9 @@ citations:
   - acp-2024
   - geiger-impedance-2025
   - peng-action-space-2016
-  - mujoco-playground-2025
-  - pi0-2024
   - real-time-chunking-2025
-  - gemini-robotics-2025
   - safety-filter-2023
   - ishihara-2024
-  - dierking-2026
   - forcetwin-2026
   - intrinsic-ai-for-industry-challenge-2026
   - martin-martin-2019
@@ -58,12 +51,12 @@ seeAlso:
 import { PendulumController } from '@/components/interactive/pendulum-controller';
 import { ImpedanceContactLab } from '@/components/interactive/impedance-contact-lab';
 
-Control refers to the usage of feedback to achieve tracking of some reference, such as a [motion plan](/classical/motion-planning), in the presence of disturbances and model inaccuracies <Cite id="fbs-2020" />. This idea pervades even learned policies.
+Control is the use of feedback to make a system track a reference, such as a [motion plan](/classical/motion-planning), despite disturbances and model error <Cite id="fbs-2020" />. A controller compares the measured state with the target and commands the actuators. Learned policies send their actions through such a loop.
 
 <Image id="centrifugal-governor-queen-street-mill" />
 
 <PredictThenReveal
-  prompt="In this pendulum lab the integral gain is zero. At Kp = 9.5 the pole leans under its payload. What happens if you turn up the damping and let it settle?"
+  prompt="In this pendulum lab the integral gain is zero. At Kp = 9.5 the pole leans under its payload. What happens when the damping rises and the pole settles?"
   options={[
     {
       value: 'mgl-threshold',
@@ -97,51 +90,33 @@ Control refers to the usage of feedback to achieve tracking of some reference, s
 
 ## PID corrects the error now, its history and its trend
 
-A PID controller takes a reference $r$, compares it to a measured process variable $y$ and produces a control action based on the difference, or error $e(t) = r(t) - y(t)$, according to the following control law <Cite id="fbs-2020" />
+A PID controller compares a reference $r$ with a measured variable $y$ and acts on the error $e(t) = r(t) - y(t)$ <Cite id="fbs-2020" />:
 
 $$
 u(t) = K_p\, e(t) + K_i \int_0^{t} e(\tau)\, d\tau + K_d\, \frac{de}{dt}
 $$
 
-The proportional term reacts to the current error, the integral term removes any steady offset and the derivative term reduces overshoot. One way to tune PID controllers is through the Ziegler-Nichols rule (from 1942) where the controller gains are increased until the system starts to oscillate and then backed off a bit <Cite id="ziegler-nichols-1942" />. Out of over 11,000 process controllers surveyed, 97% were found to be PID controllers <Cite id="fbs-2020" />.
+$K_p$ reacts to the current error, $K_i$ removes steady offset and $K_d$ damps overshoot. The 1942 Ziegler-Nichols rule raises the gains until the loop oscillates, then backs them off <Cite id="ziegler-nichols-1942" />. In a survey of over 11,000 process controllers, 97% were PID <Cite id="fbs-2020" />.
 
-Consider the dynamics of balancing a pole upright using a motor at its base <Cite id="tedrake-underactuated" />
+A motor at the base of a pole of mass $m$ and length $\ell$ holds it upright only if $K_p > m g \ell$. Below that gain, gravity outweighs the correction <Cite id="tedrake-underactuated" />.
 
-$$
-\ddot{\theta} = \frac{g}{\ell} \sin\theta + \frac{u + \tau_{bias}}{m \ell^2}
-$$
+## LQR and MPC price error against effort
 
-where $\theta$ is the pole's angle from vertical, $m$ its mass, $\ell$ its length, $u$ the torque from the motor, and $\tau_{bias}$ an additional bias torque from a payload. Around the upright pose, the loop can balance the pole only if $K_p > m g \ell$, because the proportional gain has to overcome gravity <Cite id="tedrake-underactuated" />.
+The linear quadratic regulator (LQR) finds the optimal feedback $u = -Kx$ for a linear system. It minimizes the cost $x^{\top} Q x + u^{\top} R u$, where $Q$ and $R$ weight state error against effort. LQR stabilizes only near its operating point, so a pole swing-up uses energy shaping until LQR catches it near the top <Cite id="tedrake-underactuated" />.
 
-## LQR prices error against effort
-
-The linear quadratic regulator (LQR) solves for the optimal feedback controller $u = -Kx$ of a linear system $\dot{x} = Ax + Bu$ by minimizing the cost <Cite id="tedrake-underactuated" />
-
-$$
-J = \int_0^{\infty} \left( x^{\top} Q x + u^{\top} R u \right) dt
-$$
-
-where $Q$ and $R$ represent the relative cost of state error and control effort, respectively. LQR is only guaranteed to stabilize the system locally: swinging a pole up to the top requires shaping the energy of the system, and LQR can take over once the pole is near the top <Cite id="tedrake-underactuated" />.
-
-## MPC re-plans at every step
-
-<Term id="mpc">Model-predictive control</Term> repeatedly solves the following optimal control problem for the next $N$ inputs, where $f$ represents the dynamics of the system and $\mathcal{U}$ and $\mathcal{X}$ represent constraints on the control and state respectively <Cite id="mayne-2000" />:
+<Term id="mpc">Model-predictive control</Term> solves a finite version over the next $N$ inputs, with dynamics $f$ and constraint sets $\mathcal{U}$ and $\mathcal{X}$ <Cite id="mayne-2000" />:
 
 $$
 \min_{u_0, \dots, u_{N-1}} \; \sum_{k=0}^{N-1} \left( x_k^{\top} Q x_k + u_k^{\top} R u_k \right) \quad \text{s.t.} \quad x_{k+1} = f(x_k, u_k), \; u_k \in \mathcal{U}, \; x_k \in \mathcal{X}
 $$
 
-MPC computes a sequence of actions and executes the first. At the next tick it measures the robot again and plans from that state. This lets it correct a prediction that drifted from the measured motion <Cite id="tedrake-underactuated" /> <Cite id="di-carlo-2018" />. The planner can enforce friction and torque constraints as it solves <Cite id="neunert-2018" />.
-
-Convex MPC solved control problems in less than a millisecond on the MIT Cheetah 3 <Cite id="di-carlo-2018" />. DIAL-MPC outperformed RL policies on quadruped climbing by 50% without any training <Cite id="dial-mpc-2024" />.
-
-The same pattern took hold in refineries, where several control inputs affect the same process <Cite id="garcia-1989" /> <Cite id="qin-badgwell-2003" />. Researchers on the HRP-2 humanoid used it to coordinate the whole body <Cite id="koenemann-2015" />. [Compare MPC and a learned walking policy](/rl-sim2real/reward-design-mpc).
+MPC executes the first action, measures the robot again and re-plans, which corrects drifting predictions <Cite id="tedrake-underactuated" /> <Cite id="di-carlo-2018" />. Torque limits and friction cones enter as constraints <Cite id="neunert-2018" />. Convex MPC solved in under a millisecond on the MIT Cheetah 3 <Cite id="di-carlo-2018" />. Without any training, DIAL-MPC beat RL policies on quadruped climbing by 50% <Cite id="dial-mpc-2024" />.
 
 ## A whole-body QP turns every goal into torques each tick
 
-Khatib developed a controller that computes torques to follow hand trajectories, writing the dynamics in terms of the hand's motion. Hand velocities are related to joint velocities through the [kinematic](/classical/kinematics) <Term id="jacobian">Jacobian</Term> <Cite id="khatib-1987" />. Sentis and Khatib used a prioritized task space where contact and joint limits take precedence over the posture task, which acts in the leftover <Term id="degrees-of-freedom">degrees of freedom</Term> <Cite id="sentis-khatib-2005" />.
+Khatib's controller computes the torques that make the hand follow a trajectory, through the [kinematic](/classical/kinematics) <Term id="jacobian">Jacobian</Term> that maps joint to hand velocities <Cite id="khatib-1987" />. Sentis and Khatib put contact and joint limits first and let posture act in the leftover <Term id="degrees-of-freedom">degrees of freedom</Term> <Cite id="sentis-khatib-2005" />.
 
-Weighted whole-body control is formulated as a quadratic program (QP) solved at each time step:
+Whole-body control solves a weighted quadratic program (QP) every tick:
 
 $$
 \begin{aligned}
@@ -151,57 +126,51 @@ $$
 \end{aligned}
 $$
 
-Here, each task is a weighted error over the joint accelerations $\ddot{q}$, joint torques $\tau$, and contact forces $f$; the robot dynamics are a constraint in the optimization, and contact forces are constrained to lie in the friction cones $\mathcal{F}$ <Cite id="kuindersma-2015" />.
+Each task is a weighted error over joint accelerations $\ddot{q}$, torques $\tau$ and contact forces $f$. The robot dynamics are a constraint, and contact forces stay inside the friction cones $\mathcal{F}$ <Cite id="kuindersma-2015" />. A hierarchical QP enforces strict order, so contact always wins over reaching <Cite id="escande-2014" />.
 
 <Image id="atlas-darpa-testing-2013" />
 
-Figure's Helix 02 uses a whole-body controller that runs at 1 kHz to handle balance and contact <Cite id="helix-02-2026" />, and Boston Dynamics uses VR teleoperation on Atlas together with MPC-based whole-body control to collect data <Cite id="bd-atlas-lbm-2025" />. Learned and model-based <Term id="whole-body-control">whole-body control</Term> both ship.
-
-If maintaining contact must always take priority over reaching a target, a hierarchical QP can enforce that order <Cite id="escande-2014" />. [See how a walking controller allocates the work](/rl-sim2real/humanoid-wbc).
+Learned and model-based <Term id="whole-body-control">whole-body control</Term> both ship. Figure's Helix 02 balances with a 1 kHz whole-body controller <Cite id="helix-02-2026" />. Boston Dynamics teleoperates Atlas over MPC-based whole-body control to collect data <Cite id="bd-atlas-lbm-2025" />.
 
 ## Impedance control makes contact a design variable
 
-Suppose a robot plans to wipe a table and estimates its surface 2 mm too low. Contact force then depends on how far the arm presses and how much the arm and table yield. In Hogan’s <Term id="impedance-control">impedance control</Term>, programmed stiffness and damping shape that response <Cite id="hogan-1985" />.
+A robot wiping a table it places 2 mm too low presses into it. The force depends on how far the arm pushes and how much arm and table yield. Hogan's <Term id="impedance-control">impedance control</Term> programs the stiffness and damping of that response <Cite id="hogan-1985" />.
 
-An <Term id="admittance-control">admittance controller</Term> measures the force at the wrist and commands motion in response. It can use an existing position-controlled arm with a force sensor. Ott and colleagues combined impedance and admittance control to handle different contact conditions <Cite id="ott-2010" />.
+An <Term id="admittance-control">admittance controller</Term> measures wrist force and commands the motion it implies, so it runs on a position-controlled arm with a force sensor. Ott and colleagues combined the two <Cite id="ott-2010" />. <Term id="hybrid-force-position-control">Hybrid force/position control</Term> controls position along free directions and force along constrained ones <Cite id="mason-1981" /> <Cite id="raibert-craig-1981" />.
 
-<Term id="hybrid-force-position-control">Hybrid force/position control</Term> uses position control in unconstrained directions and force control in constrained directions <Cite id="mason-1981" /> <Cite id="raibert-craig-1981" />.
-
-Learned policies are now used to specify compliance.
+Learned policies now set compliance.
 
 <RowComparison>
 
 | Policy | What it learns | Result |
 | --- | --- | --- |
 | Adaptive Compliance Policy | Compliance varying in space and time, from demonstrations | Over 50% better than visuomotor baselines <Cite id="acp-2024" /> |
-| Diffusion impedance policy | Stiffness and damping online, on a KUKA LBR iiwa | The physical arm inserted every peg in the team’s test across several peg shapes. <Cite id="geiger-impedance-2025" /> |
+| Diffusion impedance policy | Stiffness and damping online, on a KUKA LBR iiwa | Inserted every test peg, across several shapes, on the physical arm <Cite id="geiger-impedance-2025" /> |
 | FLORE | Force-reactive humanoid actions | 80% success, against 26.7% position-only <Cite id="flore-2026" /> |
 | ForceTwin | An object's inertia, friction and springs, from human probing | 87% of goals, against 60% with vision-language priors <Cite id="forcetwin-2026" /> |
 
 </RowComparison>
 
-Rules still won Intrinsic's 2026 workcell challenge: 90% of the highest-scoring teams used force feedback and hand-crafted control programs to insert the connector <Cite id="intrinsic-ai-for-industry-challenge-2026" />.
+Hand-crafted control still won Intrinsic's 2026 workcell challenge: 90% of top-scoring teams inserted the connector with force feedback and hand-written programs <Cite id="intrinsic-ai-for-industry-challenge-2026" />.
 
 ## The hardware decides what force control is possible
 
-Consider two ways to sense a load. A wrist sensor measures the force directly. A <Term id="series-elastic-actuator">series elastic actuator</Term> puts a spring between the motor and the load. Its deflection gives an estimate of the transmitted force, and the spring can absorb a shock <Cite id="pratt-williamson-1995" />.
+A <Term id="series-elastic-actuator">series elastic actuator</Term> puts a spring between motor and load, whose deflection gives the force and which absorbs shocks <Cite id="pratt-williamson-1995" />.
 
 <Image id="baxter-rethink-innorobo-2015" />
 
-<Term id="backdrivability">Backdrivability</Term> describes how readily a load at the joint can turn the drive. The Franka interface accepts torque commands at 1 kHz, which lets a programmer implement Cartesian impedance <Cite id="franka-fci-docs" />. Universal Robots exposes a force mode through its controller <Cite id="ur-force-mode-docs" />.
+<Term id="backdrivability">Backdrivability</Term> is how readily a load at the joint turns the drive. The Franka interface accepts 1 kHz torque commands, enough for Cartesian impedance <Cite id="franka-fci-docs" />; Universal Robots offers a force mode <Cite id="ur-force-mode-docs" />.
 
-In the press below, the object acts like a spring with stiffness 400 newtons per millimeter. With the stiff arm selected, a 0.05 mm indentation requires 20 newtons. Double the depth to 0.10 mm and the force reaches 40 newtons. The assumed vial threshold is 25 newtons.
+In the press below, the object is a 400 N/mm spring. With the stiff arm, a 0.05 mm indentation takes 20 N and 0.10 mm takes 40 N; the assumed vial threshold is 25 N.
 
-For a person, body region and contact geometry matter. Han and colleagues measured the 75th-percentile pain threshold for a brief wedge impact at 255 N on the thigh and 167.8 N on the shoulder <Cite id="han-force-pain-2024" />. [How collaborative robot applications are assessed](/frontier/safety-and-assurance/).
+For people, Han and colleagues measured 75th-percentile pain thresholds for a brief wedge impact of 255 N on the thigh and 167.8 N on the shoulder <Cite id="han-force-pain-2024" />.
 
 <ImpedanceContactLab className="my-6" />
 
 ## The controller under a policy is part of its interface
 
-A learned [action](/manipulation/action-spaces) must be passed through some form of controller to be transformed into motor commands. The type, rate and limits of this controller are part of the interface. Different action types influence learning performance, robustness and the resulting movement quality <Cite id="peng-action-space-2016" />. In VICES, the RL policy can choose its own level of compliance <Cite id="martin-martin-2019" />.
+A learned [action](/manipulation/action-spaces) reaches the motors through a controller whose type, rate and limits are part of the policy's interface. The action type changes learning performance, robustness and motion quality <Cite id="peng-action-space-2016" />. In VICES the RL policy also chooses its own compliance <Cite id="martin-martin-2019" />.
 
-Berkeley Humanoid executes different components of its control stack at different frequencies: 50 Hz for policy execution, 1 kHz for state estimation, and 25 kHz for PD control <Cite id="berkeley-humanoid-2024" />. In a 3-billion-parameter VLA, processing the inputs takes 46 ms <Cite id="real-time-chunking-2025" />. As such, deadlines, bounds and safety filters sit outside the model <Cite id="safety-filter-2023" />.
+Berkeley Humanoid runs its policy at 50 Hz, state estimation at 1 kHz and PD control at 25 kHz <Cite id="berkeley-humanoid-2024" />. A 3-billion-parameter VLA takes 46 ms to process its inputs <Cite id="real-time-chunking-2025" />, so deadlines, bounds and safety filters sit outside the model <Cite id="safety-filter-2023" />.
 
-## Model error is the open problem
-
-MPC keeps a [sim-to-real](/rl-sim2real/sim2real-transfer) gap even when it re-solves against the [measured state](/classical/state-estimation) <Cite id="mujoco-ilqr-2026" />. Some works augment MPC with a learned residual model <Cite id="ishihara-2024" /> or incorporate online inertia estimation to handle a carried payload <Cite id="foster-wbmpc-payload-2026" />, and Boston Dynamics' Spot leverages RL to complement its MPC-based controller <Cite id="bd-spot-rl-2024" />.
+Model error is the open problem. MPC keeps a [sim-to-real](/rl-sim2real/sim2real-transfer) gap even when it re-solves from the measured state <Cite id="mujoco-ilqr-2026" />. One fix adds a learned residual model <Cite id="ishihara-2024" />, another estimates a carried payload's inertia online <Cite id="foster-wbmpc-payload-2026" />. Boston Dynamics' Spot pairs RL with its MPC-based controller <Cite id="bd-spot-rl-2024" />.

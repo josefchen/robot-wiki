@@ -1,14 +1,16 @@
 ---
 title: "Perception for Manipulation"
-description: "How a robot turns camera pixels into object poses it can grasp: calibration, depth sensing and its failures, open-vocabulary detection, segmentation, pose and servoing."
+description: "How a robot turns camera pixels into object poses it can grasp: calibration, depth sensing, lighting, detection, segmentation, pose and servoing."
 domain: classical
 slug: perception
 order: 6
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-16"
 citations:
   - molmo3-report-2026
   - so101-illuminance-2026
+  - lumibench-2026
+  - lira-bench-2026
   - zhang-2000-calibration
   - tsai-lenz-1989
   - keselman-2017-realsense
@@ -44,7 +46,6 @@ citations:
   - daniilidis-1999
   - opencv-hand-eye-docs-2026
   - enebuse-2022
-  - realsense-spinout-2025
   - foundationstereo-2025
   - depth-pro-2024
   - prompt-depth-anything-2024
@@ -73,7 +74,6 @@ citations:
   - azure-kinect-sdk-retirement-2024
   - fast-foundationstereo-2025
   - sam3-1-2026
-  - cognex-realsense-2026
   - bop-2025-challenge
   - xyz-ibd-2025
   - hartley-zisserman-2004
@@ -85,7 +85,7 @@ seeAlso:
 
 import { PerceptionErrorBudget } from '@/components/interactive/perception-error-budget';
 
-Perception for manipulation turns camera and depth data into object poses in the robot's frame, so [grasp planning](/classical/grasp-planning) can compute grasps against them. Done well, it lets a robot grasp known household objects in clutter <Cite id="dope-2018" />.
+Perception for manipulation turns camera and depth data into object poses in the robot's frame, so [grasp planning](/classical/grasp-planning/) can compute grasps against them. Done well, it lets a robot grasp known household objects in clutter <Cite id="dope-2018" />.
 
 <Image id="realsense-d435-depth-camera" />
 
@@ -93,15 +93,13 @@ Perception for manipulation turns camera and depth data into object poses in the
 
 <PerceptionErrorBudget className="my-6" />
 
-Keep the camera tilt at 0.5°. Tripling the distance from 0.50 to 1.50 m triples the sideways miss from about 4.4 to 13.1 mm. This measures the effect of the tilt alone. The budget also includes depth and object pose. One reported assembly task had just 0.5 mm of contact clearance <Cite id="play2perfect-2026" />.
+Camera placement, depth and pose errors add up at the gripper. A 0.5° camera tilt misses by about 4.4 mm at 0.50 m and 13.1 mm at 1.50 m. One reported assembly task had 0.5 mm of contact clearance <Cite id="play2perfect-2026" />.
 
-Room light and recorded brightness can change by very different amounts. In a green-ball picking test, the workspace light fell from 519 to 45 lux. The wrist-camera image dimmed about 19%, and the front-camera image only about 3% <Cite id="so101-illuminance-2026" />. [Compare the two camera views](/classical/lighting-and-robot-vision/#what-did-the-cameras-record)
-
-## Calibration fixes what a pixel means
+<span id="calibration-fixes-what-a-pixel-means" />
 
 A camera's <Term id="camera-intrinsics">intrinsics</Term> describe how it projects the world onto its sensor: focal length in pixels, image center and lens distortion <Cite id="hartley-zisserman-2004" />. Zhang's 2000 method recovers them from a flat printed pattern shown at a few unmeasured angles <Cite id="zhang-2000-calibration" />.
 
-### Hand-eye calibration places the camera on the robot
+<span id="hand-eye-calibration-places-the-camera-on-the-robot" />
 
 <Term id="hand-eye-calibration">Hand-eye calibration</Term> finds where the camera sits on the robot. Shiu and Ahmad cast it as $AX = XB$: move the arm by $A$, watch a fixed target shift by $B$, solve for the mount $X$ <Cite id="shiu-ahmad-1989" />.
 
@@ -111,7 +109,7 @@ A camera's <Term id="camera-intrinsics">intrinsics</Term> describe how it projec
 | Park and Martin (1994) | Exact and least-squares solutions from Lie theory <Cite id="park-martin-1994" /> |
 | OpenCV | Defaults to Tsai and Lenz; needs two motions about non-parallel axes, and many more are better <Cite id="opencv-hand-eye-docs-2026" /> |
 
-Small rotation errors become large misses: an error $\theta$ shifts a point at distance $d$ by about $d \tan \theta$, so one degree costs 17 mm at 1 m. Tsai and Lenz's error analysis gives 0.4 mm from 3 milliradians at 5 inches <Cite id="tsai-lenz-1989" />.
+An angle error $\theta$ shifts a point at distance $d$ by about $d \tan \theta$, so one degree costs 17 mm at 1 m <Cite id="tsai-lenz-1989" />. Accuracy depends on sensor noise and on how widely the arm moves during [calibration](/classical/calibration/) <Cite id="enebuse-2022" />.
 
 ## Every depth sensor fails on some surface
 
@@ -127,7 +125,7 @@ Stereo triangulates features matched between two images, so a blank wall defeats
 
 </ColumnComparison>
 
-Neither the RealSense nor the PhoXi documents state accuracy on transparent or shiny surfaces <Cite id="realsense-d400-datasheet-2026" /> <Cite id="photoneo-phoxi-l-2026" />. Those are where depth breaks:
+Neither datasheet states accuracy on transparent or shiny surfaces, where depth breaks <Cite id="realsense-d400-datasheet-2026" /> <Cite id="photoneo-phoxi-l-2026" />. A surface lost from one viewpoint can reappear from another <Cite id="azure-kinect-depth-docs-2026" />.
 
 | Surface | What goes wrong |
 | --- | --- |
@@ -135,8 +133,6 @@ Neither the RealSense nor the PhoXi documents state accuracy on transparent or s
 | Shiny | Saturates the image; the D400f lists this as mitigated <Cite id="realsense-d400-datasheet-2026" /> |
 | Dark | Signal too weak, so Azure Kinect discards the pixel <Cite id="azure-kinect-depth-docs-2026" /> |
 | Fences, wire grids | Two equally good stereo matches, rejected as zero depth <Cite id="realsense-tuning-2026" /> |
-
-A surface lost from one viewpoint can reappear from another <Cite id="azure-kinect-depth-docs-2026" />. Also: RealSense's 2025 spin-out from Intel <Cite id="realsense-spinout-2025" />, Cognex's 2026 deal to buy it for about \$500 million <Cite id="cognex-realsense-2026" />.
 
 <Image id="kinect-xbox-one-sensor" />
 
@@ -149,43 +145,54 @@ Learned models now estimate depth from ordinary images.
 | Fast-FoundationStereo | Over 10 times faster at close to the same zero-shot accuracy <Cite id="fast-foundationstereo-2025" /> |
 | Prompt Depth Anything | Sparse readings from low-cost LiDAR as a metric prompt <Cite id="prompt-depth-anything-2024" /> |
 
+<span id="can-a-depth-prediction-pass-and-still-miss-the-grasp" />
+
+A depth benchmark can pass predictions a gripper would miss. Ai2's Depth-Eval accepts estimates within a factor of 1.25, so 1.20 m for a handle at 1.00 m passes, a 20 cm miss. Molmo 3 scored 83.6% by this rule across 17 datasets <Cite id="molmo3-report-2026" />.
+
 Depth yields a <Term id="point-cloud">point cloud</Term>, an unordered set of 3D points. PointNet ignores the order by encoding each point with shared weights and pooling symmetrically <Cite id="pointnet-2017" />; PointNet++ repeats this in growing neighborhoods <Cite id="pointnet-plus-plus-2017" />.
 
-An empty patch in the depth image might also be hidden by another object. Moving the camera can reveal it. If the object is physically in the way of the gripper, the arm may need to move it before picking the target. [Follow a robot looking for a can of cherries](/classical/active-perception-in-clutter/#find-the-can-of-cherries)
+## Local light breaks policies that dimming spares
 
-### Can a depth prediction pass and still miss the grasp?
+Uniform dimming barely moved one arm's results. With room light cut from 519 to 45 lux and auto-exposure on, an SO-101's wrist image dimmed about 19% and its front image about 3%. Four policies placed a ball 20 times in 40 under normal light and 19 under low light <Cite id="so101-illuminance-2026" />.
 
-Suppose the handle is 1.00 metre from the camera and a model predicts 1.20 metres. On Ai2’s Depth-Eval that prediction passes. The test accepts a prediction within a factor of 1.25 of the measured depth. A robot sent straight to the predicted position would overshoot the handle by 20 centimetres.
+With auto-exposure off, LumiBench found a spotlight far worse than dimming. π0.5 finished these physical tasks out of 16 <Cite id="lumibench-2026" />:
 
-Ai2’s four-billion-parameter Molmo 3 scored 83.6% by this rule, averaged across 17 datasets. That score counts depth estimates. To test manipulation, the authors used Molmo 3 inside a policy trained to command a robot arm <Cite id="molmo3-report-2026" />. [Depth metric and dataset averages](https://allenai.org/papers/molmo3#page=55)
+| Task | Usual light | Dim | Spotlight |
+| --- | ---: | ---: | ---: |
+| Adjust bottle | 16 | 14 | 1 |
+| Strike block | 14 | 1 | 0 |
+| Stack cube | 10 | 8 | 0 |
 
-The new policy put a lemon in a white bowl in **6 of 10** physical attempts. Its predecessor managed **3 of 10**. Across four tasks the totals were **30 of 40** and **21 of 40**. All four tasks shared one initial scene, with no fine-tuning data collected there. Testing in another kitchen would tell you something these forty attempts cannot. [Real robot trials in table 9](https://allenai.org/papers/molmo3#page=13)
+Simulation understated the loss: the bottle task fell 62 points in simulation and about 94 on hardware <Cite id="lumibench-2026" />. In LiRA-Bench, shadows cut laptop closing on a PiPER arm from 22 of 30 to 17 and 11 <Cite id="lira-bench-2026" />.
 
 <span id="detectors-now-find-any-object-a-word-can-name" />
-
-## Detectors can take a description of the object
-
-Classical detectors box a class list fixed at training; Mask R-CNN adds a mask to each box <Cite id="mask-rcnn-2017" />. Grounding DINO accepts any phrase, such as "the red mug on the left"; its largest model scores 52.5 AP on COCO without COCO training images <Cite id="grounding-dino-2024" />.
-
-For a detector that takes text, OWLv2 learned from automatically labelled web images <Cite id="owlv2-2023" />. Grounding DINO 1.5 offers Pro and Edge versions for different compute budgets <Cite id="grounding-dino-1-5-2024" />.
-
-DINOv2 and DINOv3 have similar names but a different job. They supply visual features. You can train a small prediction head on frozen DINOv2 features <Cite id="dinov2-2023" />. DINOv3 aims to preserve fine spatial detail for tasks such as segmentation <Cite id="dinov3-2025" />.
-
-<span id="segmentation-gives-the-grasp-planner-exact-pixels" />
+<span id="detectors-can-take-a-description-of-the-object" />
 
 ## Segmentation estimates which pixels belong to the object
 
-A box around a mug also holds the table behind it, so the grasp planner needs <Term id="semantic-segmentation">per-pixel labels</Term>. Segment Anything (SAM, 2023) made masks promptable: click a point or draw a box and get a mask. It trained on 1.1 billion masks over 11 million images <Cite id="segment-anything-2023" />.
+Open-vocabulary detectors accept any phrase, such as "the red mug on the left", where classical detectors box a class list fixed at training.
+
+| Model | Finds |
+| --- | --- |
+| Mask R-CNN (2017) | Fixed classes, with a mask per box <Cite id="mask-rcnn-2017" /> |
+| OWLv2 (2023) | Any phrase, learned from automatically labeled web images <Cite id="owlv2-2023" /> |
+| Grounding DINO (2024) | Any phrase; 52.5 AP on COCO without COCO training images <Cite id="grounding-dino-2024" /> |
+| Grounding DINO 1.5 (2024) | Pro and Edge sizes for different compute <Cite id="grounding-dino-1-5-2024" /> |
+| DINOv2, DINOv3 | Visual features that other heads build on <Cite id="dinov2-2023" /> <Cite id="dinov3-2025" /> |
+
+<span id="segmentation-gives-the-grasp-planner-exact-pixels" />
+
+A box around a mug also holds the table behind it, so the grasp planner needs <Term id="semantic-segmentation">per-pixel labels</Term>. Segment Anything (SAM, 2023) made masks promptable by a click or a box. It trained on 1.1 billion masks over 11 million images <Cite id="segment-anything-2023" />.
 
 | Model | Adds |
 | --- | --- |
 | SAM 2 | Video, with a streaming memory <Cite id="sam2-2024" /> |
 | SAM 3 | Every instance matching a noun phrase or example image <Cite id="sam3-2025" /> |
-| SAM 3.1 (March 2026) | 16 objects per pass, 32 frames per second on one H100, up from 16 <Cite id="sam3-1-2026" /> |
+| SAM 3.1 (2026) | 16 objects per pass, 32 frames per second on one H100, up from 16 <Cite id="sam3-1-2026" /> |
 | Grounded SAM | Grounding DINO boxes as SAM prompts <Cite id="grounded-sam-2024" /> |
 | CNOS | Unseen objects, by matching DINOv2 features of SAM masks to CAD renders <Cite id="cnos-2023" /> |
 
-<Term id="promptable-segmentation">Promptable segmentation</Term> also feeds [keypoint interfaces](/manipulation/hierarchical), where a vision-language model (VLM) picks points and classical code acts on them.
+<Term id="promptable-segmentation">Promptable segmentation</Term> also feeds [keypoint interfaces](/manipulation/hierarchical/), where a vision-language model (VLM) picks points and classical code acts on them.
 
 | System | Points from | Action from |
 | --- | --- | --- |
@@ -209,16 +216,16 @@ A box around a mug also holds the table behind it, so the grasp planner needs <T
 | Any6D (2025) | One RGB-D view, no CAD model | Pose from a single anchor view <Cite id="any6d-2025" /> |
 | SAM 3D (2025) | One image | Infers geometry, texture and layout, including unseen surfaces <Cite id="sam3d-2025" /> |
 
-A pose claim means what its metric means. Hinterstoisser and colleagues place the object's model points at the true pose $(R,T)$ and at the estimate $(\tilde R,\tilde T)$ and average the gaps <Cite id="hinterstoisser-2012" />:
+Hinterstoisser and colleagues score a pose by placing the object's model points at the true pose $(R,T)$ and the estimate $(\tilde R,\tilde T)$ and averaging the gaps <Cite id="hinterstoisser-2012" />:
 
 $$
 m = \operatorname{avg}_{x \in \mathcal M}
 \lVert (Rx+T)-(\tilde R x+\tilde T) \rVert
 $$
 
-An estimate counts as correct when $m$ is under 0.1 of the object's diameter. A cup looks the same at many rotations, so the <Term id="add-s-metric">symmetry-aware pose error</Term> matches each point to its nearest neighbor <Cite id="hinterstoisser-2012" />. CosyPose handles symmetry across several images <Cite id="cosypose-2020" />.
+An estimate is correct when $m$ is under 0.1 of the object's diameter. A cup looks the same at many rotations, so the <Term id="add-s-metric">symmetry-aware pose error</Term> matches each point to its nearest neighbor <Cite id="hinterstoisser-2012" />. CosyPose resolves symmetry across several images <Cite id="cosypose-2020" />.
 
-The BOP benchmark scores pose methods on seven core datasets from 0 to 100 <Cite id="bop-challenge-2023" />. Unseen objects now score close to seen ones; speed still separates them.
+The BOP benchmark scores pose methods on seven core datasets from 0 to 100 <Cite id="bop-challenge-2023" />. Unseen objects now score close to seen ones; speed still separates them. Its 2020 challenge trained on physically based synthetic renders <Cite id="bop-2020" />.
 
 | BOP result | Value |
 | --- | --- |
@@ -227,22 +234,12 @@ The BOP benchmark scores pose methods on seven core datasets from 0 to 100 <Cite
 | Time per image, best unseen method against GPose2023 | 24.9 s against 2.7 s; 2D detection is the bottleneck <Cite id="bop-2024" /> |
 | Metallic, symmetric, shiny bin-picking parts (XYZ-IBD, a 2025 industrial track) | Marked drop from household objects <Cite id="xyz-ibd-2025" /> |
 
-Training photos can come from a renderer. The BOP 2020 challenge tested pose estimation with synthetic images that modelled how light interacts with objects <Cite id="bop-2020" />.
-
 ## Visual servoing steers by the image
 
-<Term id="visual-servoing">Visual servoing</Term> closes the loop on vision: the robot keeps moving until the image looks right. Image-based servoing (IBVS) drives image features to where they should appear; position-based servoing (PBVS) drives an estimated pose to its goal <Cite id="hutchinson-hager-corke-1996" />. Espiau, Chaumette and Rives tied feature motion to camera velocity, $\dot{s} = L_s v_c$ <Cite id="espiau-1992" />; that matrix needs depth and intrinsics <Cite id="chaumette-hutchinson-2006" />.
+<Term id="visual-servoing">Visual servoing</Term> moves the robot until the image looks right. Image-based servoing (IBVS) drives image features to their target positions; position-based servoing (PBVS) drives an estimated pose to its goal <Cite id="hutchinson-hager-corke-1996" />. Espiau, Chaumette and Rives tied feature motion to camera velocity, $\dot{s} = L_s v_c$ <Cite id="espiau-1992" />; that matrix needs depth and intrinsics <Cite id="chaumette-hutchinson-2006" />.
 
-Large moves can trap IBVS in local minima or singularities; PBVS can lose features from view, and its pose error sets the final accuracy <Cite id="chaumette-hutchinson-2006" />. Also: switching and planning fixes <Cite id="chaumette-hutchinson-2007" />, a CNN pose estimate inside a PBVS law <Cite id="bateux-2018" />.
+Large moves can trap IBVS in local minima; PBVS can lose features from view <Cite id="chaumette-hutchinson-2006" />. Switching schemes and path planning address both <Cite id="chaumette-hutchinson-2007" />, and a CNN pose estimate can drive PBVS <Cite id="bateux-2018" />. EyeRobot 2.0 aims a stereo camera by learned gaze; with wrist views blocked it succeeded 48% of the time against 22% for wrist-camera policies <Cite id="eyerobot-2-2026" />.
 
-Learned gaze can aim the camera. EyeRobot 2.0 swivels a stereo camera's views to fixate a 3D point and beat passive stereo by 40%. When a held object hid the wrist views, it succeeded 48% of the time against 22% for wrist-camera policies <Cite id="eyerobot-2-2026" />.
+<span id="end-to-end-models-absorb-the-pipeline" />
 
-## Separate model error from geometric error
-
-When the robot misses the mug, the detector may be fine and the camera mount may have moved. Hand-eye accuracy depends on sensor noise and on how widely the arm moved during calibration <Cite id="enebuse-2022" />. Check each stage on its own: the [calibration guide](/classical/calibration) lists checks after a remount, and the [ROS 2 guide](/classical/ros2-for-ml-engineers) shows where images, transforms and timestamps meet.
-
-## End-to-end models absorb the pipeline
-
-Vision-language-action (VLA) policies fold the pipeline into their weights: Gemini Robotics runs on a reasoning model that detects, points and predicts grasps and 3D boxes <Cite id="gemini-robotics-2025" />. Such a policy needs no CAD model for a new object, but when it misses a grasp by 8 mm there is no hand-eye estimate to re-solve. MolmoAct keeps geometry visible, drawing editable trajectory traces before it acts <Cite id="molmoact-2025" />.
-
-A planner can keep the arm controller separate. Gemini Robotics-ER 1.6 can call a vision-language-action model to carry out a step in its plan <Cite id="gemini-robotics-er-1-6-2026" />.
+Vision-language-action policies fold the pipeline into their weights. Gemini Robotics detects, points and predicts grasps and 3D boxes in one reasoning model <Cite id="gemini-robotics-2025" />. A missed grasp then leaves no hand-eye estimate to re-solve. MolmoAct draws editable trajectory traces before acting <Cite id="molmoact-2025" />; Gemini Robotics-ER 1.6 calls an action model per plan step <Cite id="gemini-robotics-er-1-6-2026" />.

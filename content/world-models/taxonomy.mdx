@@ -1,11 +1,11 @@
 ---
 title: "What Is a World Model?"
-description: "A world model predicts what happens when a robot acts. What counts as one, six ways to build one, and three tests for any world-model claim."
+description: "A world model predicts what happens when a robot acts: what counts as one, six ways to build one, and three tests for any claim."
 domain: world-models
 slug: taxonomy
 order: 1
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-16"
 citations:
   - robotzero-2026
   - deep-visual-foresight-2016
@@ -24,11 +24,7 @@ citations:
   - manip-wm-survey-2026
   - dreamerv3-nature-2025
   - dreamer4-2025
-  - newt-2025
-  - google-project-genie-2026
-  - odyssey-2-2025
   - vjepa-2024
-  - vjepa-2-1-2026
   - leworldmodel-2026
   - nvidia-wam-blog-2026
   - dreamzero-2026
@@ -37,7 +33,6 @@ citations:
   - visualpredicator-2024
   - physgaussian-2023
   - marble-2025
-  - amd-world-labs-2026
   - veo-world-simulator-2025
   - interactive-world-simulator-2026
   - wm-hallucination-2026
@@ -50,7 +45,6 @@ citations:
   - gr00t-2-2026
   - nvidia-corl-gr00t-2-2026
   - runway-praxis-1-open-2026
-  - last05-2026
   - gpwm-2026
   - sigma-lewm-2026
 seeAlso:
@@ -62,27 +56,20 @@ seeAlso:
 import { WmTaxonomyTable } from '@/components/mdx/wm-taxonomy-table';
 import { WmDisambiguator } from '@/components/interactive/wm-disambiguator';
 
-A cup sits on a table. What happens if a robot pushes it left? What if it keeps still? In this guide, a <Term id="world-model">world model</Term> takes the same starting scene and predicts what follows each possible action. Its answer might be a picture, a set of numbers or a change in the cup’s position <Cite id="world-model-survey-2026" />.
+A <Term id="world-model">world model</Term> predicts the next state of the world from the current state and an action, such as where a cup goes when a gripper pushes it. The prediction can be an image, a set of numbers or an object's new position. A robot uses it to plan, practice in imagination and test policies <Cite id="world-model-survey-2026" />.
 
 <Image id="dreamerv3-open-loop-quadruped-2023" />
 
 ## A world model imagines one step at a time
 
-A robot can use its prediction as the starting point for another action. In Ha and Schmidhuber’s 2018 experiment, a controller practiced dodging fireballs inside a learned model. The researchers then tested it in the original video game <Cite id="ha-world-models-2018" />. World Labs distinguishes a renderer that shows a view, a simulator that predicts a change and a planner that chooses a move <Cite id="worldlabs-taxonomy-2026" />.
+Each prediction can be the starting point for the next action, so predictions chain into longer rollouts. In Ha and Schmidhuber's 2018 experiment, a controller practiced dodging fireballs inside a learned model, then played the original video game <Cite id="ha-world-models-2018" />. World Labs distinguishes a renderer that shows a view, a simulator that predicts a change and a planner that chooses a move <Cite id="worldlabs-taxonomy-2026" />.
 
 <WmDisambiguator className="my-6" />
-
-<div className="my-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-  <Stat label="ways to build one" value="6" note="from pixels to plain facts" accent />
-  <Stat label="DreamerV3 tasks" value="150+" note="one fixed configuration" />
-  <Stat label="TD-MPC2 size" value="317M" note="parameters in one agent for 80 tasks" />
-  <Stat label="V-JEPA 2 video" value=">1M" note="hours watched before any robot data" />
-</div>
 
 <span id="the-functional-cut" />
 ## A model counts only if it predicts the effect of actions
 
-Hold the starting image fixed and change the command. If the predicted cup slides left after either command, that forecast cannot tell a planner which push to choose. Two robotics surveys use this dependence on the action to define the kind of world model a controller needs <Cite id="world-model-survey-2026" /> <Cite id="manip-wm-survey-2026" />. [Try two commands from the same image](/world-models/generative-video/#weak-action-conditioning-is-the-fields-main-bottleneck)
+If the predicted cup slides left whichever push the robot makes, the forecast cannot tell a planner which push to choose. Two 2026 robotics surveys define a world model by this dependence on the action. Plausible future images alone do not qualify <Cite id="world-model-survey-2026" /> <Cite id="manip-wm-survey-2026" />.
 
 ## A physics engine counts; a photo twin does not
 
@@ -100,25 +87,25 @@ The MuJoCo physics engine is hand-written, but given a state and an action it pr
 
 ### Latent dynamics: predict a compact state, dream in it
 
-Dreamer-style methods learn a compact <Term id="latent-dynamics">latent</Term> representation of images, model its temporal dynamics, and learn policies mostly using imagined rollouts. Using one set of hyperparameters, DreamerV3 handled more than 150 tasks <Cite id="dreamerv3-2023" />.
+Dreamer-style methods compress images into a <Term id="latent-dynamics">latent</Term> state, learn how it changes, and train policies mostly on imagined rollouts. Using one set of hyperparameters, DreamerV3 handled more than 150 tasks <Cite id="dreamerv3-2023" />.
 
-DreamerV3 collected diamonds in Minecraft <Cite id="dreamerv3-nature-2025" />. DayDreamer learned to walk with a physical quadruped in about an hour <Cite id="daydreamer-2022" />. Dreamer 4 also learns dynamics from video without action labels <Cite id="dreamer4-2025" />. [See how an imagined rollout works](/world-models/latent-dynamics/).
+DreamerV3 collected diamonds in Minecraft <Cite id="dreamerv3-nature-2025" />. DayDreamer taught a physical quadruped to walk in about an hour <Cite id="daydreamer-2022" />. Dreamer 4 also learns dynamics from video without action labels <Cite id="dreamer4-2025" />. See [latent dynamics](/world-models/latent-dynamics/).
 
 ### Decoder-free latent: no image, just value
 
-TD-MPC2 predicts next latent states along with rewards and <Term id="value-function">value</Term> estimates. During planning, TD-MPC2 samples action sequences and rolls them out in the learned model. One agent learned 80 tasks across different robot embodiments <Cite id="tdmpc2-2023" />.
+TD-MPC2 predicts next latent states along with rewards and <Term id="value-function">value</Term> estimates. During planning, TD-MPC2 samples action sequences and rolls them out in the learned model. One 317-million-parameter agent learned 80 tasks across different robot embodiments <Cite id="tdmpc2-2023" />.
 
 ### Generative video: predict the pixels
 
 These video generators also take actions or text prompts ([generative video](/world-models/generative-video/)). Genie 3 generates interactive worlds from text prompts at 24 frames per second, explorable in real time and largely consistent for a few minutes <Cite id="genie-3-2025" />.
 
-Genie 4 adds audio and accepts controls from Gemini <Cite id="genie-4-2026" />. NVIDIA’s Cosmos 3 combines video generation, scene interpretation and policy outputs <Cite id="cosmos-3-2026" />.
+Genie 4 adds audio and accepts controls from Gemini <Cite id="genie-4-2026" />. NVIDIA's Cosmos 3 combines video generation, scene interpretation and policy outputs <Cite id="cosmos-3-2026" />.
 
 ### JEPA: predict the representation, never the pixels
 
-A joint-embedding predictive architecture (JEPA) predicts an abstract description of the future, keeping a moving object's path and ignoring each leaf on a tree <Cite id="vjepa2-2025" />. After training on more than a million hours of video without action labels and less than 62 hours of robot video, an action-conditioned version of V-JEPA 2 picked and placed objects zero-shot in two unseen labs <Cite id="vjepa2-2025" />.
+A joint-embedding predictive architecture (JEPA) predicts an abstract description of the future, keeping a moving object's path and ignoring each leaf on a tree <Cite id="vjepa2-2025" />. V-JEPA 2 trained on more than a million hours of unlabeled video, then on less than 62 hours of robot video. Its action-conditioned version picked and placed objects zero-shot in two unseen labs <Cite id="vjepa2-2025" />.
 
-V-JEPA predicts features of hidden parts of a video <Cite id="vjepa-2024" />. LeWorldModel learns its features and its predictor together from pixels <Cite id="leworldmodel-2026" />. Σ-LeWM uses an information measure to shape the learned representation <Cite id="sigma-lewm-2026" />. [See what a JEPA predicts](/world-models/jepa/).
+V-JEPA predicts features of hidden parts of a video <Cite id="vjepa-2024" />. LeWorldModel learns its features and its predictor together from pixels <Cite id="leworldmodel-2026" />. Σ-LeWM uses an information measure to shape the learned representation <Cite id="sigma-lewm-2026" />. See [JEPA](/world-models/jepa/).
 
 ### World-action models: imagine and act in one network
 
@@ -143,7 +130,7 @@ Structured world models predict objects, 3D points or facts such as "the cup is 
 | Model | Predicts | Result |
 | --- | --- | --- |
 | Interaction Networks, 2016 | Object graphs | Orbits and collisions <Cite id="interaction-networks-2016" /> |
-| OccWorld | Occupied space around a car | On recorded nuScenes drives, it predicted the car’s path and the surrounding 3D occupancy together. <Cite id="occworld-2023" /> |
+| OccWorld | Occupied space around a car | The car's path and surrounding 3D occupancy together, on recorded nuScenes drives <Cite id="occworld-2023" /> |
 | PointWorld | 3D point motion | 0.1 s per step, fast enough to steer a real arm without demonstrations <Cite id="pointworld-2026" /> |
 | GPWM (Nov 2026) | Particles | 31% lower error than the best prior learned model in six domains <Cite id="gpwm-2026" /> |
 | Learned symbolic operators | Facts | "A lossy abstraction of the transition model" <Cite id="symbolic-operators-2021" /> |
@@ -153,19 +140,16 @@ Structured world models predict objects, 3D points or facts such as "the cup is 
 
 <span id="what-each-paradigm-is-actually-for" />
 <span id="video-models-serve-evaluation-and-data-latent-models-plan-without-images" />
-## How can a robot use a predicted video?
+## Predicted video can plan, rank policies or supply data
 
-A video predictor can guide a physical robot. In Deep Visual Foresight, the robot tried candidate pushes in its video model. It chose a push that moved a designated image point toward the target, acted, then took a fresh camera image before planning again <Cite id="deep-visual-foresight-2016" />.
+In Deep Visual Foresight, a robot tried candidate pushes in its video model and chose the one that moved a designated image point toward the target. It acted, took a fresh camera image and planned again <Cite id="deep-visual-foresight-2016" />.
 
-Other experiments use predicted video to evaluate a policy or supply training examples. A Veo-based evaluator compared its rankings with more than 1,600 physical trials <Cite id="veo-world-simulator-2025" />. Interactive World Simulator compared adding generated and recorded examples to policy training <Cite id="interactive-world-simulator-2026" />.
+Other experiments use predicted video to evaluate a policy or supply training examples. A Veo-based evaluator compared its rankings with more than 1,600 physical trials <Cite id="veo-world-simulator-2025" />. Interactive World Simulator data trained policies about as well as recorded data <Cite id="interactive-world-simulator-2026" />.
 
-### What did RobotZero select?
+<span id="what-did-robotzero-select" />
+RobotZero predicts both video and contact from a starting view and a proposed body movement. Adapted with human hand recordings, the same weights ran on five robot setups <Cite id="robotzero-2026" />.
 
-RobotZero takes a starting view and a proposed body movement and predicts both video and contact. Its authors adapted the model with human hand recordings and used the same weights on five robot setups <Cite id="robotzero-2026" />.
-
-For six simulated kitchen tasks, the team replayed **590 recorded attempts** in 59 groups. Each group contained ten candidate motions from the same policy and starting scene. A judge watched four-second video predictions and picked one candidate. The researchers then looked up whether that attempt had succeeded in the simulator. The judge assessed contact from the video. It never saw the model’s separate contact map <Cite id="robotzero-2026" />. [Replay protocol and selection rule](https://arxiv.org/html/2612.03019v1#A3.SS5)
-
-That test asks whether a forecast helps select a good move already in a collection. Testing a controller would require sending the chosen move to the robot, observing where the objects ended up and choosing again. [RobotZero’s downloadable adapter](/data-hardware/open-source-robotics/#which-robotzero-files-can-you-download)
+On six simulated kitchen tasks, the team replayed 590 recorded attempts in 59 groups of ten candidate motions. A judge watched four-second video predictions and picked one candidate per group, assessing contact from the video alone. That tests selection from a fixed set; closed-loop control would send the chosen move to the robot and plan again <Cite id="robotzero-2026" />.
 
 ## Three tests before believing a world-model claim
 
@@ -177,10 +161,10 @@ That test asks whether a forecast helps select a good move already in a collecti
 
 Visual quality is the least important criterion: in six video generation models, physical understanding was "severely limited, and unrelated to visual realism" <Cite id="physics-iq-2025" />.
 
-Next: [evaluation guide](/world-models/evaluation/), [model-based robot learning](/world-models/model-based-robot-learning/), [world models versus simulators](/world-models/world-models-vs-simulators/).
+The [evaluation article](/world-models/evaluation/) gives the full test protocol.
 
 <SelfCheck
-  prompt="A vendor shows a static Gaussian splat of a workcell. You can move the camera around a cup. What evidence would show that the system also predicts the effect of a robot pushing the cup?"
+  prompt="A vendor shows a static Gaussian splat of a workcell, with a camera that moves around a cup. What evidence would show that the system also predicts the effect of a robot pushing the cup?"
   options={[
     {
       value: 'yes-world-model',
@@ -191,7 +175,7 @@ Next: [evaluation guide](/world-models/evaluation/), [model-based robot learning
     {
       value: 'tested-push',
       label: 'Predicted cup motion that matches measured pushes from the same setup',
-      why: 'This tests how the cup responds to a command. An attached physics engine or a learned model could supply the motion. The camera demonstration alone tells you nothing about which is present.'
+      why: 'This tests how the cup responds to a command. An attached physics engine or a learned model could supply the motion. The camera demonstration alone shows neither.'
     },
     {
       value: 'only-learned',

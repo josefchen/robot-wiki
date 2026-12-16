@@ -1,11 +1,11 @@
 ---
 title: "Motion Planning"
-description: "How robots find collision-free motions: configuration space, sampling planners such as RRT and RRT*, trajectory optimizers such as CHOMP and TrajOpt, and GPU planners."
+description: "How robots find collision-free motions with configuration space, sampling planners such as RRT, trajectory optimizers and GPU planners."
 domain: classical
 slug: motion-planning
 order: 2
 status: published
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-16"
 citations:
   - lozano-perez-1983
   - kavraki-1996
@@ -19,7 +19,6 @@ citations:
   - ompl-2012
   - solovey-complexity-2020
   - mcvamp-2026
-  - flask-2026
   - rrt-connect-2000
   - orthey-review-2023
   - vamp-2023
@@ -30,16 +29,12 @@ citations:
   - bit-star-2017
   - aorrtc-2025
   - gcs-2022
-  - chomp-ijrr-2013
   - stomp-2011
   - trajopt-ijrr-2014
   - curobo-2023
-  - industrial-curobo-2025
-  - mr-pop-2026
   - hauser-shortcut-2010
   - moveit-trajectory-processing-2026
   - moveit-time-parameterization-2026
-  - moveit-pro-10-1-2026
   - mpinets-2022
   - neural-mp-2024
   - deep-reactive-policy-2025
@@ -50,14 +45,18 @@ citations:
   - curobo-v2-2026
   - neural-motion-planner-survey-2026
   - ariadne-2026
-  - curobo-v2-fast-2026
-  - moveit-pro-10-2-2026
   - prismplan-2026
   - revamp-2026
   - va-mrmp-2026
   - solovey-rrt-star-2020
   - reif-1979
   - kingston-constraints-2018
+  - habitat-objectnav-rules-2022
+  - nav-metrics-2018
+  - stopwatch-2026
+  - frontier-as-token-2026
+  - robothor-2020
+  - kadian-2019
 seeAlso:
   - "manipulation/realtime-execution"
   - "data-hardware/industrial-deployment"
@@ -72,7 +71,7 @@ import {
 
 import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
-Motion planning is the problem of computing a collision-free motion that takes a robot from its current posture to a goal, a sequence of joint angles that [kinematics](/classical/kinematics) turns into poses <Cite id="lavalle-2006" />. Sampling planners construct a path by connecting random collision-free postures, and trajectory optimizers start with an initial trajectory and optimize the whole motion until it is smooth and collision-free <Cite id="ratliff-2009" /> <Cite id="schulman-2013" />.
+Motion planning computes a collision-free motion from a robot's current posture to a goal, as a sequence of joint angles that [kinematics](/classical/kinematics/) turns into poses <Cite id="lavalle-2006" />. Sampling planners connect random collision-free postures into a path. Trajectory optimizers refine a whole motion until it is smooth and clear <Cite id="ratliff-2009" /> <Cite id="schulman-2013" />.
 
 <Image id="pr2-willow-garage-2010" />
 
@@ -80,27 +79,25 @@ Motion planning is the problem of computing a collision-free motion that takes a
 
 ## In configuration space the robot is a point
 
-A configuration $q$ specifies all of the robot's joint values as one point in <Term id="configuration-space">configuration space</Term>, so a seven-joint arm is a point in 7 dimensions. Configurations at which the robot collides with an obstacle are in $\mathcal{C}_{obs}$, and all other configurations are in the free space $\mathcal{C}_{free} = \mathcal{C} \setminus \mathcal{C}_{obs}$. A collision-free path is then a path that only passes through free space <Cite id="lozano-perez-1983" />.
+A configuration $q$ holds all joint values as one point in <Term id="configuration-space">configuration space</Term>, so a seven-joint arm is a point in 7 dimensions. Colliding configurations form $\mathcal{C}_{obs}$; the rest form free space $\mathcal{C}_{free} = \mathcal{C} \setminus \mathcal{C}_{obs}$. A collision-free path stays in free space <Cite id="lozano-perez-1983" />.
 
-Computing an exact representation of that space is intractable: deciding whether a path exists, known as the generalized mover's problem, is PSPACE-hard <Cite id="reif-1979" />, and remains so even in the basic version with unbounded <Term id="degrees-of-freedom">degrees of freedom</Term> <Cite id="lavalle-2006" />. Sampling planners avoid representing the space, and instead ask a collision checker whether particular postures and short paths are collision-free <Cite id="lavalle-2006" />.
+Deciding whether a path exists, the generalized mover's problem, is PSPACE-hard <Cite id="reif-1979" />, even with unbounded <Term id="degrees-of-freedom">degrees of freedom</Term> in its basic form <Cite id="lavalle-2006" />. Canny's roadmap reduces the search to a network of curves <Cite id="solovey-complexity-2020" />. Sampling planners skip exact representation and query a collision checker instead <Cite id="lavalle-2006" />.
 
-Constraints make sampling harder. For a robot holding a tray level, the configurations at which the tray is level form a very small subset of its space and are unlikely to be found by random sampling <Cite id="kingston-constraints-2018" />. MCVAMP uses vector instructions on CPUs to project many sampled configurations onto that subset at once <Cite id="mcvamp-2026" />, and ReVAMP performs inverse kinematics analytically to sample directly from it <Cite id="revamp-2026" />.
-
-Canny’s roadmap reduces the search to a network of curves through free space. Its construction preserves the connections between regions that a planner needs to find a path <Cite id="solovey-complexity-2020" />.
+Postures that hold a tray level form a tiny subset that random sampling rarely hits <Cite id="kingston-constraints-2018" />. MCVAMP projects many samples onto it at once with CPU vector instructions <Cite id="mcvamp-2026" />, and ReVAMP samples it directly through analytic inverse kinematics <Cite id="revamp-2026" />.
 
 ## Sampling planners grow graphs through free space
 
-The probabilistic roadmap (PRM) builds a graph of sampled collision-free postures once, which can then be used to answer many planning queries via graph search <Cite id="kavraki-1996" />. In the rapidly-exploring random tree (RRT), one tree is grown from the start by extending the node closest to a randomly sampled configuration toward that configuration and, if the extension is collision-free, adding the new node to the tree <Cite id="lavalle-1998" />. Because the frontier nodes are closest to unexplored space, the tree is pulled outward.
+A probabilistic roadmap (PRM) samples free postures into a graph once and answers many queries by graph search <Cite id="kavraki-1996" />. The rapidly-exploring random tree (RRT) extends its node nearest a random sample toward that sample and keeps the step if it is free <Cite id="lavalle-1998" />. Frontier nodes lie nearest unexplored space, so the tree is pulled outward.
 
 <ExplainerFigure id="path" />
 
-RRT-Connect grows trees from both the start and goal configurations, stopping when the trees connect <Cite id="rrt-connect-2000" />. RRT-Connect led a 2023 comparison on six manipulation problems <Cite id="orthey-review-2023" />. These planners are probabilistically complete, meaning that if a solution exists, the probability of finding a solution approaches one as sampling continues <Cite id="lavalle-2006" />. Karaman and Frazzoli proved this for RRT and a simplified version of PRM <Cite id="karaman-frazzoli-2011" />.
+RRT-Connect grows trees from start and goal until they meet <Cite id="rrt-connect-2000" />. It led a 2023 comparison on six manipulation problems <Cite id="orthey-review-2023" />. These planners are probabilistically complete: if a path exists, the chance of finding it approaches one <Cite id="karaman-frazzoli-2011" />. OMPL implements the common ones <Cite id="ompl-2012" /> <Cite id="ompl-2-2026" />.
 
-A car can pass through two nearby positions yet be going too fast to make the turn between them. A kinodynamic RRT grows its tree using controls and the vehicle dynamics <Cite id="lavalle-kuffner-2001" />. FLASK uses a property called differential flatness to construct feasible motions for systems that have it <Cite id="flask-2026" />. OMPL provides implementations of sampling planners <Cite id="ompl-2012" />. Record the library version when comparing runs <Cite id="ompl-2-2026" />.
+A kinodynamic RRT extends with controls and vehicle dynamics, so a car never meets a turn too fast to take <Cite id="lavalle-kuffner-2001" />.
 
-## Parallel hardware keeps sampling ahead
+<span id="parallel-hardware-keeps-sampling-ahead" />
 
-Kinematics and collision checking take much of a planner's time, and both can be parallelized. On a GPU, sampling-based planning solved about 90% of feasible dual-arm planning problems with 14 joints in 2 seconds, while no search or optimization-based planner was able to solve a third of these problems <Cite id="prismplan-2026" />.
+Collision checks and kinematics dominate run time and parallelize well. GPU sampling solved about 90% of feasible 14-joint dual-arm problems in 2 seconds; no search or optimization planner solved a third <Cite id="prismplan-2026" />.
 
 | Planner | Hardware | Reported result |
 | --- | --- | --- |
@@ -112,13 +109,13 @@ Kinematics and collision checking take much of a planner's time, and both can be
 
 ## RRT\* rewires its way to the optimal path
 
-Even in empty space, RRT's best path almost surely converges to a suboptimal one <Cite id="karaman-frazzoli-2011" />. RRT\* improves on this by rewiring: each new node takes the cheapest free parent among its neighbors, and neighbors switch to the new node if it is cheaper for them to do so, within a radius <Cite id="karaman-frazzoli-2011" />
+RRT's best path almost surely converges to a suboptimal one, even in empty space. RRT\* rewires: each new node takes the cheapest free parent among its neighbors, and neighbors switch to it when cheaper, within a radius <Cite id="karaman-frazzoli-2011" />
 
 $$
 r_n = \min\!\left\{\eta,\; \gamma\left(\frac{\log n}{n}\right)^{1/d}\right\},
 $$
 
-where $n$ is the number of nodes in the tree, $d$ is the dimension of the space being searched, $\eta$ is a maximum allowable step size, and $\gamma$ is a constant larger than a lower bound that depends on the volume of free space. The best cost then converges to the optimal cost with probability one, requiring order $n\log n$ work <Cite id="karaman-frazzoli-2011" />. In 2020 Solovey and colleagues showed that the original proof has a gap, and the corrected proof suggests a larger rewiring radius, on the order of $(\log n/n)^{1/(d+1)}$ <Cite id="solovey-rrt-star-2020" />.
+with $n$ nodes, dimension $d$, maximum step $\eta$ and a constant $\gamma$ set by free-space volume. The best cost converges to the optimum with probability one, at order $n\log n$ work <Cite id="karaman-frazzoli-2011" />. A 2020 correction of the proof calls for a larger radius, of order $(\log n/n)^{1/(d+1)}$ <Cite id="solovey-rrt-star-2020" />.
 
 | Planner | How it improves paths faster |
 | --- | --- |
@@ -129,48 +126,38 @@ where $n$ is the number of nodes in the tree, $d$ is the dimension of the space 
 
 ## Trajectory optimization pushes a whole motion clear
 
-<Term id="trajectory-optimization">Trajectory optimization</Term> refers to approaches in which the unknown to be solved for is an entire trajectory and the objective function contains terms for jerkiness, obstacle proximity and the task. CHOMP and TrajOpt can move trajectories away from obstacles given initial guesses that pass through them, albeit with no guarantee of success <Cite id="ratliff-2009" /> <Cite id="schulman-2013" />. Graphs of Convex Sets casts planning as a mixed-integer program and can usually extract a globally optimal trajectory by rounding the solution of a tight relaxation <Cite id="gcs-2022" />.
+<Term id="trajectory-optimization">Trajectory optimization</Term> solves for a whole trajectory against costs for jerk, obstacle proximity and the task. CHOMP and TrajOpt can push a colliding initial guess clear, without guarantee <Cite id="ratliff-2009" /> <Cite id="schulman-2013" />. Graphs of Convex Sets poses planning as a mixed-integer program and usually recovers a globally optimal trajectory by rounding a tight relaxation <Cite id="gcs-2022" />.
 
-In CHOMP, a trajectory is parameterized by a sequence of waypoints $\xi$, and the cost function is a smoothness term plus an obstacle term <Cite id="ratliff-2009" />:
+CHOMP parameterizes a trajectory by waypoints $\xi$ and sums a smoothness and an obstacle cost <Cite id="ratliff-2009" />:
 
 $$
 \mathcal U(\xi)=f_{\mathrm{prior}}(\xi)+f_{\mathrm{obs}}(\xi)
 $$
 
-Each gradient step makes changes smoothly over the entire trajectory. CHOMP was used to compute trajectories for six joints of a Barrett WAM arm and succeeded in 99 of 105 test cases <Cite id="ratliff-2009" />.
+On six joints of a Barrett WAM arm, CHOMP succeeded in 99 of 105 test cases <Cite id="ratliff-2009" />. STOMP needs no gradient and updates from the costs of noisy variations <Cite id="stomp-2011" />.
 
-TrajOpt solves a sequence of convex optimization problems inside a trust region, augmenting the objective with increasing penalty terms until the hard constraints are satisfied. Its collision penalty $\max(d_{\mathrm{safe}}-\operatorname{sd},\,0)$ covers the swept volume between consecutive waypoints, so collisions between waypoints are caught <Cite id="schulman-2013" />.
+TrajOpt solves a sequence of convex problems in a trust region, raising penalties until hard constraints hold. Its collision penalty $\max(d_{\mathrm{safe}}-\operatorname{sd},\,0)$ covers the swept volume between waypoints <Cite id="schulman-2013" />. It later planned motions for Atlas <Cite id="trajopt-ijrr-2014" />.
 
 <Image id="atlas-vrc-simulation-2013" />
 
-Its 2013 simulated benchmark consisted of 198 problems for the arm of the PR2 robot and 96 problems for its full body <Cite id="schulman-2013" />.
+The 2013 benchmark had 198 PR2 arm problems and 96 full-body problems. With one initial guess TrajOpt solved fewer arm problems than either OMPL planner; with several it solved the most <Cite id="schulman-2013" />.
 
 <TrajOptArmTable className="my-6" />
 
-Given only one initial guess, TrajOpt solved fewer arm problems than either OMPL planner; given multiple initial guesses, it solved the most <Cite id="schulman-2013" />.
-
 <TrajOptFullBodyTable className="my-6" />
 
-Deployments use a two-stage approach: a feasible path is first found using a sampling-based planner and then improved using shortcutting, the process of connecting path points with shorter collision-free segments, which is the cheapest way of improving a path <Cite id="ratliff-2009" /> <Cite id="hauser-shortcut-2010" />.
+<span id="a-plan-is-only-as-safe-as-its-execution" />
 
-If the planner can evaluate a path but has no gradient, STOMP can try noisy variations and use their costs to update it <Cite id="stomp-2011" />. CHOMP can use Hamiltonian Monte Carlo to explore alternatives <Cite id="chomp-ijrr-2013" />.
-
-The robot also changes the problem. TrajOpt planned motions for Atlas <Cite id="trajopt-ijrr-2014" />. A cuRobo study added a seventh axis by mounting the arm on a gantry <Cite id="industrial-curobo-2025" />. MR. POP plans for multiple robots that must avoid one another <Cite id="mr-pop-2026" />.
+Deployed systems usually sample a feasible path, then shorten it by shortcutting <Cite id="hauser-shortcut-2010" />. Time-Optimal Trajectory Generation assigns the fastest timing within velocity and acceleration limits <Cite id="totg-2012" />, as MoveIt 2 recommends <Cite id="moveit-trajectory-processing-2026" />. Ruckig adds jerk limits <Cite id="ruckig-2021" /> <Cite id="moveit-time-parameterization-2026" />. Under a 3 kg payload, cuRoboV2 executed 99.7% of motions against 72 to 77% for baselines <Cite id="curobo-v2-2026" />.
 
 ## Learned planners trade guarantees for speed
 
-Motion Policy Networks were trained on more than 3 million planning problems in more than 500,000 [environments](/world-models/generative-sim) <Cite id="mpinets-2022" />, yet neural planners often fail in unseen settings <Cite id="neural-motion-planner-survey-2026" />. In Deep Reactive Policy, the authors replaced their AIT\* expert with the GPU-based planner cuRobo to scale to 10 million expert trajectories <Cite id="deep-reactive-policy-2025" />.
+Motion Policy Networks trained on over 3 million problems in over 500,000 environments <Cite id="mpinets-2022" />. Neural planners still often fail in unseen settings <Cite id="neural-motion-planner-survey-2026" />. Deep Reactive Policy generated 10 million expert trajectories with cuRobo <Cite id="deep-reactive-policy-2025" />. Trained per scene on valid postures alone, Ariadne averaged 53.3% success against 44.7% for RRT on two seven-joint arms <Cite id="ariadne-2026" />.
 
-Ariadne learns from valid postures alone. Trained as one planner per scene, it averaged a 53.3% success rate against 44.7% for RRT on planning tasks for two seven-joint arms <Cite id="ariadne-2026" />.
+Reactive planners act on the latest observation. Neural MP predicts motion from the scene <Cite id="neural-mp-2024" />. Model predictive control replans from the latest state <Cite id="mayne-2000" />, and Diffusion Policy executes only the start of each predicted sequence <Cite id="diffusion-policy-2023" />.
 
-How far does a robot get before it looks again? Neural MP predicts robot motion from the scene <Cite id="neural-mp-2024" />. A model predictive controller replans from the latest state <Cite id="mayne-2000" />. Diffusion Policy can also execute just the start of a predicted sequence <Cite id="diffusion-policy-2023" />. [Compare what the two controllers recompute](/rl-sim2real/reward-design-mpc/).
+## Navigation is scored by where the robot stops
 
-## A plan is only as safe as its execution
+Under Habitat's 2022 ObjectNav rules, a run succeeds only if the robot calls STOP within 1 m of a visible target object <Cite id="habitat-objectnav-rules-2022" />. Success weighted by Path Length (SPL) scores a failure zero. A success scores the shortest route over the longer of that route and the path traveled <Cite id="nav-metrics-2018" />.
 
-A deployable planner needs up-to-date information on the robot model, current state, collision geometry and limits, and a [controller](/classical/control) that can execute the result; the path must be checked against the latest collision geometry to be safe. The [ROS 2 guide](/classical/ros2-for-ml-engineers) maps these onto the runtime.
-
-A planner's path has no clock. Time-Optimal Trajectory Generation can be used to generate the fastest possible timing given velocity and acceleration limits <Cite id="totg-2012" />, as recommended by MoveIt 2 <Cite id="moveit-trajectory-processing-2026" />, and the result can be smoothed with the jerk-limited trajectory generator Ruckig <Cite id="ruckig-2021" /> <Cite id="moveit-time-parameterization-2026" />.
-
-Payloads change what is executable. cuRoboV2 reports a 99.7% execution success rate under a 3 kg payload, outperforming baseline planners at 72 to 77% <Cite id="curobo-v2-2026" />. Fast planning of such motions with cuRoboV2-Fast takes 4.4 ms on an RTX 5090 <Cite id="curobo-v2-fast-2026" />.
-
-Validators fail too. MoveIt Pro 10.1.0 fixed a bug that allowed a colliding trajectory to be marked collision-free <Cite id="moveit-pro-10-1-2026" />. In MoveIt Pro 10.2.0, all trajectories are re-validated, resulting in 7 to 12 times less residual tunneling on PickNik's tunneling benchmark <Cite id="moveit-pro-10-2-2026" />.
+Policies fail at the stop: StopWatch found them passing visible targets or misjudging distance <Cite id="stopwatch-2026" />. On 2,000 simulated HM3D episodes, Frontier-as-Token's multi-frame stop check scored 63.2% success and 0.348 SPL, against 58.4% and 0.312 for a single-frame decision <Cite id="frontier-as-token-2026" />. RoboTHOR pairs physical rooms with simulated twins to test whether policy rankings survive the move to hardware <Cite id="robothor-2020" /> <Cite id="kadian-2019" />.

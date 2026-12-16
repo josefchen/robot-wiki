@@ -154,5 +154,62 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/manipulation/testing-a-student-policy/:rest*",
+      "destination": "/manipulation/generalist-policies/",
+      "permanent": true
+    },
+    {
+      "source": "/data-hardware/scoring-task-progress/:rest*",
+      "destination": "/data-hardware/evaluation-crisis/",
+      "permanent": true
+    },
+    {
+      "source": "/data-hardware/robojev-success-detection/:rest*",
+      "destination": "/data-hardware/evaluation-crisis/",
+      "permanent": true
+    },
+    {
+      "source": "/manipulation/instruction-following/:rest*",
+      "destination": "/data-hardware/evaluation-crisis/",
+      "permanent": true
+    },
+    {
+      "source": "/classical/testing-robot-navigation/:rest*",
+      "destination": "/classical/motion-planning/",
+      "permanent": true
+    },
+    {
+      "source": "/classical/lighting-and-robot-vision/:rest*",
+      "destination": "/classical/perception/",
+      "permanent": true
+    },
+    {
+      "source": "/rl-sim2real/testing-a-digital-twin/:rest*",
+      "destination": "/rl-sim2real/sim2real-transfer/",
+      "permanent": true
+    },
+    {
+      "source": "/rl-sim2real/choosing-robot-training-data/:rest*",
+      "destination": "/data-hardware/data-bottleneck/",
+      "permanent": true
+    },
+    {
+      "source": "/frontier/zero-shot-and-one-shot/:rest*",
+      "destination": "/frontier/generalization/",
+      "permanent": true
+    },
+    {
+      "source": "/frontier/robot-memory/:rest*",
+      "destination": "/manipulation/hierarchical/",
+      "permanent": true
+    },
+    {
+      "source": "/data-hardware/robot-interventions/:rest*",
+      "destination": "/frontier/reliability-gap/",
+      "permanent": true
+    }
   ]
 }

@@ -1,11 +1,11 @@
 ---
 title: "Knowledge Insulation"
-description: "How knowledge insulation trains a robot policy and how researchers tested which object the robot tried to pick up when given an instruction."
+description: "How knowledge insulation trains a robot policy's action expert without erasing what its vision-language backbone knows."
 domain: manipulation
 slug: knowledge-insulation
 order: 12
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-16"
 citations:
   - knowledge-insulation-paper-2025
   - knowledge-insulation-2025
@@ -29,7 +29,6 @@ citations:
   - instructvla-2025
   - lap-2026
   - labvla-2026
-  - stulp-full-stack-transfer-2026
   - apt-action-expert-pretraining-2026
   - anchor-align-2026
   - uam-forgetting-2026
@@ -41,7 +40,6 @@ citations:
   - dm0-2026
   - gradient-routing-mot-vla-2026
   - g0-5-2026
-  - fineart-2026
   - gr00t-2-2026
   - rt1-2022
   - gemma3-2025
@@ -54,43 +52,41 @@ seeAlso:
 ---
 import { MotInsulation } from '@/components/interactive/mot-insulation';
 
-<Term id="knowledge-insulation">Knowledge insulation</Term> (KI) trains a robot’s vision-language backbone to predict discrete action tokens. A separate <Term id="flow-matching">flow-matching</Term> expert uses the backbone’s features to predict continuous movements. Its training gradients stop at the backbone.
-
-In a [drawer task in a new scene (Figure 4b)](https://arxiv.org/html/2505.23705v1#S6.F4.sf2), an instruction named the object to pick up. The insulated model tried to pick the named object more often than the baseline that let the expert’s gradients through.
-
-The separate [five-point task score](https://arxiv.org/html/2505.23705v1#A1.SS2.SSS1.Px1) gives one point for opening the drawer, one for each of three objects placed inside and one for closing it <Cite id="knowledge-insulation-paper-2025" />.
+<Term id="knowledge-insulation">Knowledge insulation</Term> (KI) trains a vision-language-action model so that learning to move does not erase what its pretrained backbone knew. The backbone learns to predict discrete action tokens. A separate <Term id="flow-matching">flow-matching</Term> expert reads its features and predicts continuous actions, and the expert's gradients stop at the backbone <Cite id="knowledge-insulation-paper-2025" />.
 
 <MotInsulation className="my-6" />
 
 ## KI uses action tokens and an action expert at once
 
-The first VLAs wrote actions as words: RT-2 rounds each action number to one of 256 levels, as RT-1 did <Cite id="rt1-2022" /> <Cite id="rt2-2023" />. Physical Intelligence wanted finer control over fast movements <Cite id="knowledge-insulation-2025" />. Its π0 model paired PaliGemma with an action expert that predicts continuous movements <Cite id="paligemma-2024" /> <Cite id="pi0-2024" />. The team trained π0.5 in two stages, first with tokens and then with a new flow-matching expert <Cite id="pi05-2025" />. Knowledge insulation trains both together <Cite id="knowledge-insulation-paper-2025" />. OpenVLA also used 256 levels per action dimension <Cite id="openvla-2024" />.
+The first VLAs wrote actions as words: RT-2 rounds each action number to one of 256 levels, as RT-1 did <Cite id="rt1-2022" /> <Cite id="rt2-2023" />. OpenVLA does the same <Cite id="openvla-2024" />.
 
-PaliGemma has about 3 billion parameters across vision and language. Its language model accounts for 2 billion. The separate action expert in this experiment has 300 million. The continuous-action loss trains this smaller network when insulation is on. [PaliGemma model card](https://huggingface.co/google/paligemma-3b-pt-224) · [Robot model architecture](https://arxiv.org/html/2505.23705v1#A2)
+Physical Intelligence argued that tokens cannot express fast, precise motor commands <Cite id="knowledge-insulation-2025" />. π0 paired PaliGemma with an action expert that predicts continuous actions <Cite id="paligemma-2024" /> <Cite id="pi0-2024" />. π0.5 trained in two stages, tokens first and a new flow-matching expert second <Cite id="pi05-2025" />. KI trains both in one stage <Cite id="knowledge-insulation-paper-2025" />.
+
+PaliGemma has about 3 billion parameters, 2 billion of them in its language model <Cite id="paligemma-2024" />. The action expert in the KI experiments has 300 million <Cite id="knowledge-insulation-paper-2025" />.
 
 ## A new expert damages the backbone
 
-Gradients from a fresh action expert are detrimental to the pretrained backbone, resulting in slower convergence and worse language following: π0 picks up trash when asked to place a spoon in the trash bin <Cite id="knowledge-insulation-paper-2025" />. More broadly, fine-tuning with a new randomly initialized output head distorts pretrained features <Cite id="kumar-finetuning-distorts-2022" />; in the context of VLAs, ChatVLA has referred to this effect as spurious forgetting <Cite id="chatvla-2025" />.
+Gradients from a freshly initialized action expert slow training and degrade language following. Asked to put a spoon in the trash bin, π0 picks up trash <Cite id="knowledge-insulation-paper-2025" />. Fine-tuning with a new random output head distorts pretrained features in general <Cite id="kumar-finetuning-distorts-2022" />; ChatVLA calls the VLA case spurious forgetting <Cite id="chatvla-2025" />.
 
-What happens to an earlier robot skill when a policy learns a new one? In a continual learning study, pretrained VLAs retained old skills better than smaller policies trained from scratch <Cite id="vla-continual-forgetting-2026" />.
+Between robot tasks, forgetting is milder. In a continual learning study, pretrained VLAs kept old skills better than smaller policies trained from scratch <Cite id="vla-continual-forgetting-2026" />.
 
 ## The recipe: two outputs and a stop-gradient
 
 1. The action expert trains with flow matching <Cite id="lipman-flow-matching-2022" /> to predict continuous action chunks.
-2. The backbone is trained with vision-language data and FAST discrete <Term id="action-tokenization">action tokens</Term>. Similar to JPEG for images, FAST represents the motion of each joint as tokens that can be decoded into smooth waves <Cite id="pi0-fast-2025" />.
-3. The stop-gradient blocks the expert’s training signal at the backbone. [Toggle the block in the diagram](#expert-gradient-switch) at full depth. The dial counts the illustrated backbone layers reached by the expert’s gradient, from 0 of 8 with the block on to 8 of 8 with it off.
+2. The backbone trains on vision-language data and FAST discrete <Term id="action-tokenization">action tokens</Term>. Like JPEG for images, FAST encodes each joint's motion as tokens that decode into smooth waves <Cite id="pi0-fast-2025" />.
+3. A stop-gradient blocks the expert's training signal at the backbone.
 
-The compute cost of producing both outputs is about 20% higher <Cite id="knowledge-insulation-paper-2025" />.
+Producing both outputs costs about 20% more compute <Cite id="knowledge-insulation-paper-2025" />.
 
 ## Insulation trains faster
 
-In the [table-bussing training comparison](https://arxiv.org/html/2505.23705v1#S6.F6), the π0 generalist needed 7.5 times as many training steps as π0.5 + KI to reach similar performance. The team also timed a specialist doing the task. π0-FAST took about twice as long to clear the table <Cite id="knowledge-insulation-paper-2025" />. [Table setups from the separate FAST study](https://arxiv.org/html/2501.09747v1#A0.F13.sf1)
+On table bussing, the π0 generalist needed 7.5 times as many training steps as π0.5 with KI to reach similar performance. A π0-FAST specialist took about twice as long to clear the table <Cite id="knowledge-insulation-paper-2025" />.
 
 <Image id="pi0-fast-table-bussing-2025" />
 
-In a separate test, a mobile robot had to put unfamiliar objects in a drawer. Training on web data gave the largest improvement in generalization <Cite id="knowledge-insulation-paper-2025" /> <Cite id="knowledge-insulation-2025" />.
+In a new scene, a mobile robot put unfamiliar objects in a drawer. The insulated model picked the object named in the instruction more often than a model that let the expert's gradients through. Web data gave the largest gain in generalization <Cite id="knowledge-insulation-paper-2025" /> <Cite id="knowledge-insulation-2025" />.
 
-The stop-gradient alone does not adapt the backbone: frozen, the paper's shirt-folding policy scores 0%. FAST supervision provides the learning signal for the backbone <Cite id="knowledge-insulation-paper-2025" />.
+The stop-gradient alone does not adapt the backbone: with the backbone frozen, the paper's shirt-folding policy scores 0%. FAST supervision supplies the backbone's learning signal <Cite id="knowledge-insulation-paper-2025" />.
 
 ## Outside tests are mixed
 
@@ -102,7 +98,7 @@ The stop-gradient alone does not adapt the backbone: frozen, the paper's shirt-f
 | Knowledge retention across seven VLAs <Cite id="act2answer-2026" /> | Co-training on visual question answering goes with better retention |
 | TRI, 89 policies <Cite id="lbm-cotraining-2026" /> | Robot-only training cost the backbone its ability to generate language |
 
-Hancock et al. at NVIDIA argue insulation should not be a default. Trained jointly from the start, letting expert gradients reach the backbone raised closed-loop driving progress by 17 to 40% <Cite id="gradient-routing-mot-vla-2026" />.
+Hancock and colleagues at NVIDIA argue insulation should not be the default. When the model trains jointly from the start, letting expert gradients reach the backbone raised closed-loop driving progress by 17 to 40% <Cite id="gradient-routing-mot-vla-2026" />.
 
 ## Others protect the backbone differently
 
@@ -116,15 +112,13 @@ Hancock et al. at NVIDIA argue insulation should not be a default. Trained joint
 | Helix <Cite id="helix-2025" /> | Lets its fast policy's gradients into the backbone |
 | HybridVLA <Cite id="hybridvla-2025" /> | Trains discrete and diffusion action prediction together |
 | InstructVLA <Cite id="instructvla-2025" /> | A mixture of experts on vision-language and robot data |
+| LabVLA <Cite id="labvla-2026" /> | Adds an action expert after training on action tokens |
+| DM0 <Cite id="dm0-2026" /> | Chooses which gradients to block by training data |
 
 ## Physical Intelligence still uses it
 
-The openpi release includes a π0.5 checkpoint trained with knowledge insulation and code for its flow-matching policy <Cite id="openpi-repo-2024" />. [See which training components a later team rebuilt](/manipulation/pi-line/#what-the-openpi-release-contains). LAP-3B also blocks expert gradients and runs at 25 Hz on a gaming GPU <Cite id="lap-2026" />.
-
-LabVLA adds an action expert after training on action tokens <Cite id="labvla-2026" />. DM0 decides which gradients to block according to the training data <Cite id="dm0-2026" />.
-
-FineART-VLA pairs actions with detailed annotations of two-handed tasks <Cite id="fineart-2026" />. When comparing implementations, check how the team trained each component and which parts it reused <Cite id="stulp-full-stack-transfer-2026" />.
+The openpi release includes a π0.5 checkpoint trained with KI and code for its flow-matching policy <Cite id="openpi-repo-2024" />. The π0.6 model card lists a Gemma 3 4B backbone <Cite id="gemma3-2025" /> that predicts FAST tokens and an expert of about 860M parameters whose gradients are kept out <Cite id="pi06-model-card-2025" />. π0.7 keeps the recipe <Cite id="pi07-2026" />. LAP-3B also blocks expert gradients and runs at 25 Hz on a gaming GPU <Cite id="lap-2026" />.
 
 <Image id="pi06-box-building-2025" />
 
-The π0.6 model card lists a Gemma 3 4B backbone <Cite id="gemma3-2025" /> that predicts FAST tokens, and an expert of about 860M parameters whose gradients are kept out <Cite id="pi06-model-card-2025" />; π0.7 keeps the recipe <Cite id="pi07-2026" />. G0.5 instead predicts reasoning and action tokens using one decoder <Cite id="g0-5-2026" />. GR00T 2 predicts actions and videos using one diffusion transformer <Cite id="gr00t-2-2026" />.
+Other labs merge the two outputs instead. G0.5 predicts reasoning and action tokens with one decoder <Cite id="g0-5-2026" />. GR00T 2 predicts actions and video with one diffusion transformer <Cite id="gr00t-2-2026" />.

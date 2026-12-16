@@ -1,11 +1,11 @@
 ---
 title: "Massively Parallel Sim RL"
-description: "Isaac Lab, Newton, MuJoCo Warp, MJX and Brax: GPU-parallel environments and the wall-clock economics of robot policy training."
+description: "How GPU simulators such as Isaac Lab, Newton, MuJoCo Warp and Brax run thousands of robot worlds at once to train policies in minutes."
 domain: rl-sim2real
 slug: parallel-sim-rl
 order: 3
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-16"
 citations:
   - dexscale-mady-2026
   - rudin-2021
@@ -33,7 +33,6 @@ citations:
   - newton-repo-2026
   - isaac-sim-v6-1-0-2026
   - isaac-sim-6-1-release-notes-2026
-  - newton-v1-6-0-2026
   - vbd-2024
   - elandt-2019
   - mjwarp-docs-2026
@@ -75,17 +74,17 @@ import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
 ## In 2021 physics moved onto the GPU
 
-Isaac Gym (2021) reported 2 to 3 orders of magnitude speedup compared to simulators running on CPUs while sending observations to networks running on GPUs, by running the neural network and physics simulation on one GPU <Cite id="isaac-gym-2021" />. Rudin and colleagues scaled from 128 robots, typical for CPU-based simulation, to 16,384 on one workstation GPU <Cite id="rudin-2021" />.
+Isaac Gym (2021) ran the neural network and the physics on one GPU. It reported a speedup of 2 to 3 orders of magnitude over CPU simulators feeding networks on a GPU <Cite id="isaac-gym-2021" />. Rudin and colleagues scaled from 128 robots, typical for CPU-based simulation, to 16,384 on one workstation GPU <Cite id="rudin-2021" />.
 
 <ExplainerFigure id="worlds" />
 
 <RobotsPerGpu className="my-6" />
 
-To reproduce the walking experiment, check the terrain and rewards in `legged_gym` <span className="max-sm:[&_[role=tooltip]]:-left-32"><Cite id="legged-gym-repo-2021" /></span> before comparing training times.
+Its terrain and rewards are open source in `legged_gym` <span className="max-sm:[&_[role=tooltip]]:-left-32"><Cite id="legged-gym-repo-2021" /></span>.
 
 ## More environments help until something else bottlenecks
 
-On a Franka drawer task the authors of Isaac Lab found that a workstation with an RTX 5090 performs almost as well as a server with two data-center GPUs, which they attribute to bottlenecks on the CPU <Cite id="isaac-lab-2025" />. At a fixed batch size, adding robots beyond a certain point had a negative effect on Rudin's policy <Cite id="rudin-2021" />, and SAPG found that PPO performance saturates <Cite id="sapg-2024" />.
+On a Franka drawer task, a workstation with one RTX 5090 performed almost as well as a server with two data-center GPUs. Isaac Lab's authors attribute this to CPU bottlenecks <Cite id="isaac-lab-2025" />. At a fixed batch size, adding robots past a point hurt Rudin's policy <Cite id="rudin-2021" />, and SAPG found that PPO performance saturates <Cite id="sapg-2024" />.
 
 Newer methods push past that limit.
 
@@ -98,7 +97,7 @@ Newer methods push past that limit.
 
 ## Two software lines now meet in Newton
 
-NVIDIA's line runs from Isaac Gym to Orbit and Isaac Lab. Google DeepMind's line builds on MuJoCo <Cite id="mujoco-2012" />, which was open-sourced in 2022 <Cite id="mujoco-overview-docs-2026" /> and also has versions known as MJX and MuJoCo Warp that run on accelerators <Cite id="mjx-docs-2026" /> <Cite id="mjwarp-docs-2026" />. The latter is the main backend for Newton, from Disney Research, Google DeepMind and NVIDIA <Cite id="newton-lf-2025" /> <Cite id="newton-repo-2026" />.
+NVIDIA's line runs from Isaac Gym to Orbit and Isaac Lab. Google DeepMind's line builds on MuJoCo <Cite id="mujoco-2012" />, open source since 2022 <Cite id="mujoco-overview-docs-2026" />. Its accelerator versions are MJX and MuJoCo Warp <Cite id="mjx-docs-2026" /> <Cite id="mjwarp-docs-2026" />. MuJoCo Warp is the main backend for Newton, from Disney Research, Google DeepMind and NVIDIA <Cite id="newton-lf-2025" /> <Cite id="newton-repo-2026" />.
 
 | Tool | Released | What it does |
 | --- | --- | --- |
@@ -107,12 +106,12 @@ NVIDIA's line runs from Isaac Gym to Orbit and Isaac Lab. Google DeepMind's line
 | MuJoCo Playground | 2025 | Open sim-to-real framework on MuJoCo XLA (MJX) for legged robots, hands and arms <Cite id="mujoco-playground-2025" /> |
 | Newton 1.0 | March 2026 | Several solvers behind one API, from rigid bodies to cloth (VBD <Cite id="vbd-2024" />) and continuum materials <Cite id="newton-manipulation-blog-2026" /> <Cite id="state-of-simulation-2026" /> |
 | mjlab | 2026 | Isaac Lab's environment API on MuJoCo Warp physics <Cite id="mjlab-2026" /> |
-| Isaac Lab 3.0 | Early access 16 September, release 20 October 2026 | One task API over PhysX or Newton <Cite id="isaac-lab-3-ea-2026" /> <Cite id="isaac-lab-3-0-2026" /> |
-| MuJoCo 4.0 | 6 November 2026 | Speculative contacts stop thin, fast objects passing through each other; 6 to 9 times faster stair climbing and thin-object grasping, CPU only so far <Cite id="mujoco-4-2026" /> |
+| Isaac Lab 3.0 | Early access September, release October 2026 | One task API over PhysX or Newton <Cite id="isaac-lab-3-ea-2026" /> <Cite id="isaac-lab-3-0-2026" /> |
+| MuJoCo 4.0 | November 2026 | Speculative contacts stop thin, fast objects passing through each other; 6 to 9 times faster stair climbing and thin-object grasping, CPU only so far <Cite id="mujoco-4-2026" /> |
 
 <Image id="mujoco-playground-environments-2025" />
 
-Throughput is the selling point, and most performance numbers are self-reported by the vendors.
+Most throughput figures are self-reported by vendors.
 
 | System | Reported throughput |
 | --- | --- |
@@ -123,13 +122,15 @@ Throughput is the selling point, and most performance numbers are self-reported 
 
 <NewtonSolvers className="my-6" />
 
-Contact models are improving too. Newton handles detailed CAD meshes and hydroelastic contact, a contact model that results in forces being distributed over a patch instead of at a single point <Cite id="newton-manipulation-blog-2026" /> <Cite id="elandt-2019" />. Isaac Sim 6.1 <Cite id="isaac-sim-v6-1-0-2026" /> added hydroelastic contact to its experimental Newton integration <Cite id="isaac-sim-6-1-release-notes-2026" /> the same day as Newton 1.6.0 <Cite id="newton-v1-6-0-2026" />.
+Newton handles detailed CAD meshes and hydroelastic contact, which spreads contact force over a patch instead of a single point <Cite id="newton-manipulation-blog-2026" /> <Cite id="elandt-2019" />. Isaac Sim 6.1 <Cite id="isaac-sim-v6-1-0-2026" /> added hydroelastic contact to its experimental Newton integration <Cite id="isaac-sim-6-1-release-notes-2026" />.
 
-Older examples may import `warp.sim`. NVIDIA retired that module as it moved simulation development to Newton <Cite id="nvidia-warp-repo-2026" />.
+NVIDIA retired the `warp.sim` module, used by older examples, when it moved simulation development to Newton <Cite id="nvidia-warp-repo-2026" />.
 
-## Does a policy trained in one simulator work in another?
+<span id="does-a-policy-trained-in-one-simulator-work-in-another" />
 
-In DexScale, researchers trained a simulated KUKA arm with an Allegro hand to move a grasped object to a target. The episode kept running after the object first reached the target. At each step, the team checked whether the object was still within tolerance. The percentages below count **evaluation steps**. A hand that reaches the target and immediately drops the object earns fewer of those steps than one that holds it there <Cite id="dexscale-mady-2026" />.
+## A policy trained in one simulator can fail in another
+
+DexScale trained a simulated KUKA arm with an Allegro hand to move a grasped object to a target and hold it there. Scores are the share of evaluation steps with the object within tolerance <Cite id="dexscale-mady-2026" />.
 
 | Training simulator | Tested in PhysX | Tested in Newton |
 | --- | --- | --- |
@@ -137,12 +138,12 @@ In DexScale, researchers trained a simulated KUKA arm with an Allegro hand to mo
 | Newton only | 27% | 35% |
 | Both engines | 45% | 38% |
 
-Training on both engines raised the Newton result from 5% to 38% compared with the PhysX-only policy. The team ran this test entirely in simulation. A physical arm would provide a third test. [Evaluation method and Figure 9](https://arxiv.org/html/2612.04162v1#S5.SS4)
+Training on both engines raised the Newton score from 5% to 38% with little loss in PhysX. All tests ran in simulation.
 
 ## Repeatability and gradients are the open problems
 
-Batched execution in Isaac Lab and Genesis adds significant variability between runs and environments, even with identical initial conditions <Cite id="gpusimbench-2026" />, while Steel lists run-to-run determinism as a feature <Cite id="newton-v1-8-0-2026" />. In Isaac Lab, <Term id="domain-randomization">domain randomization</Term> of mass and friction is still done on the CPU <Cite id="isaac-lab-2025" />.
+Batched execution in Isaac Lab and Genesis adds significant variability between runs and environments, even with identical initial conditions <Cite id="gpusimbench-2026" />. Steel lists run-to-run determinism as a feature <Cite id="newton-v1-8-0-2026" />. In Isaac Lab, <Term id="domain-randomization">domain randomization</Term> of mass and friction is still done on the CPU <Cite id="isaac-lab-2025" />.
 
-SHAC differentiates through the simulator and was able to train more than 17 times faster than the best established RL on muscle-driven locomotion <Cite id="shac-2022" />. Schwarke and colleagues report the first sim-to-real transfer for legged locomotion using a policy trained exclusively in a differentiable simulator <Cite id="schwarke-2024" />. For Newton, the main backend states "Differentiability via Warp is not yet available" <Cite id="mujoco-warp-repo-2026" />.
+SHAC differentiates through the simulator and trained more than 17 times faster than the best established RL on muscle-driven locomotion <Cite id="shac-2022" />. Schwarke and colleagues report the first sim-to-real transfer for legged locomotion using a policy trained exclusively in a differentiable simulator <Cite id="schwarke-2024" />. For Newton, the main backend states "Differentiability via Warp is not yet available" <Cite id="mujoco-warp-repo-2026" />.
 
-In Newton, check which solver computes the contact forces before relying on gradients <Cite id="newton-repo-2026" />. For fitting a simulator to measurements, Isaac Sim 6.1 added beta <Term id="system-identification">system identification</Term> tools <Cite id="isaac-sim-6-1-release-notes-2026" />. NVIDIA’s survey points to Drake for trajectory optimization with contact constraints <Cite id="state-of-simulation-2026" />.
+Newton's gradients depend on which solver computes the contact forces <Cite id="newton-repo-2026" />. For fitting a simulator to measurements, Isaac Sim 6.1 added beta <Term id="system-identification">system identification</Term> tools <Cite id="isaac-sim-6-1-release-notes-2026" />. NVIDIA’s survey points to Drake for trajectory optimization with contact constraints <Cite id="state-of-simulation-2026" />.

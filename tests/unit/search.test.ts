@@ -863,12 +863,12 @@ describe('reader questions in prose search', () => {
   it('separates robot-use agent definitions from measured results and other model versions', async () => {
     const search = (text: string) => searchPagefind(async () => ({ results: [] }), text);
     expect((await search('robot-use agents'))[0]).toMatchObject({
-      url: '/frontier/agentic-robotics/#who-decides-how-the-arm-moves',
+      url: '/frontier/agentic-robotics/#agents-write-programs-call-skills-or-train-controllers',
       excerpt: expect.stringContaining('movement program'),
     });
     expect((await search('AA-Robotics vs Six Easy Tasks'))[0]).toMatchObject({
-      url: '/frontier/agentic-robotics/#how-can-96-points-and-two-passes-both-be-right',
-      excerpt: expect.stringMatching(/96 points out of 100.*2 passes in 120 attempts/),
+      url: '/frontier/agentic-robotics/#scores-depend-on-how-each-attempt-is-counted',
+      excerpt: expect.stringMatching(/96 of 100 points.*passed 2 of 120 attempts/),
     });
     expect(await search('GPT-6.2 Astra Six Easy Tasks')).toEqual([]);
     expect(await search('robot-use agents jobs')).toEqual([]);

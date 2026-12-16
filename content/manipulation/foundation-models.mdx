@@ -1,6 +1,6 @@
 ---
 title: "Foundation Models for Robotics"
-description: "What robotics foundation models pretrain, what transfers, how VLA and world-action families differ, and which adaptation costs remain after scale."
+description: "What robot foundation models pretrain on, how they adapt to new tasks, how their families differ, and what pretraining saves."
 domain: manipulation
 slug: foundation-models
 order: 15
@@ -21,6 +21,7 @@ citations:
   - open-x-embodiment-2023
   - robocat-2023
   - gen-1-5-2026
+  - skild-s1-2026
   - openvla-oft-2025
   - pi05-2025
   - r3m-2022
@@ -47,44 +48,43 @@ seeAlso:
   - "manipulation/generalist-policies"
   - "data-hardware/data-bottleneck"
 ---
-A robot that has never seen your pencil pouch may learn to unzip it from one demonstration. What did the demonstration change? Some robots watch an example before they act. Others use it to update the model’s weights. Both rely on a foundation model, a model pretrained on broad data so that its learning can carry over to new tasks <Cite id="bommasani-foundation-models-2021" /> <Cite id="gen-1-5-2026" />.
+A robot foundation model is pretrained on broad data so that what it learns carries over to new tasks <Cite id="bommasani-foundation-models-2021" />. The data can include web images and text, robot recordings and human video. A new task is taught either by prompting the model with a short demonstration or by fine-tuning its weights <Cite id="gen-1-5-2026" />.
 
 <Image id="robocat-embodiments-2023" />
 
-## Four things a claim must name
+## A result depends on what the model has seen
 
-First ask what the model has already seen. Open X-Embodiment brings together recordings from 22 robot embodiments <Cite id="open-x-embodiment-2023" />. A task can be new to one arm and familiar from another. Then ask what the model predicts, what commands reach the robot, and what the experimenters supplied for the new task.
+Open X-Embodiment pools recordings from 22 robot embodiments <Cite id="open-x-embodiment-2023" />, so a task new to one arm can be familiar from another. A transfer claim depends on the pretraining data, what the model predicts, which commands reach the robot, and what the experimenters supplied for the new task.
 
 ## Models differ most in what a new task costs
 
-| What changes? | What the builders measured |
-| --- | --- |
-| **Prompt.** GEN-1.5 takes 3 to 12 seconds of recorded observations and actions. Its weights stay fixed. | Average success was 59% across ten physical tasks. Unzipping a pencil pouch is one example <Cite id="gen-1-5-2026" />. |
-| **Weights.** GR00T 2 fine-tunes on demonstrations from the target robot. | On 50 Dexter tasks, success was 40% with no examples, 71% with one and 95% with five. The team selected tasks that reached at least 80% after five <Cite id="gr00t-2-2026" />. |
-| **Pretraining history.** Two versions of RoboCat each learned from 500 new demonstrations per task. | The earlier version succeeded 36% of the time on previously unseen tasks. The version pretrained on more varied tasks more than doubled that rate <Cite id="robocat-2023" />. |
-
-Skild S1 takes a video prompt too, but its 66% measures progress through the steps of unfamiliar tasks. A person could help after a failure so the next step could be scored. [How Skild scored the runs](/manipulation/generalist-policies/#how-did-skild-score-a-partially-finished-task)
+| Adapts through | Model and setup | Result |
+| --- | --- | --- |
+| Prompt, weights fixed | GEN-1.5, given 3 to 12 seconds of recorded observations and actions | 59% average success on ten physical tasks, such as unzipping a pencil pouch <Cite id="gen-1-5-2026" /> |
+| Prompt, weights fixed | Skild S1, shown one video demonstration of an unfamiliar task | 66% average step progress, against 9% with a language prompt; a person could help after a failure <Cite id="skild-s1-2026" /> |
+| Fine-tuned weights | GR00T 2 on 50 Dexter tasks, selected to reach at least 80% after five examples | 40% with no examples, 71% with one, 95% with five <Cite id="gr00t-2-2026" /> |
+| Pretraining history | Two RoboCat versions, 500 new demonstrations per task | The version pretrained on more varied tasks more than doubled the earlier 36% on unseen tasks <Cite id="robocat-2023" /> |
 
 <SelfCheck
-  prompt="You have 50 demonstrations of a new task. Which comparison would tell you how much pretraining helped?"
+  prompt="A lab has 50 demonstrations of a new task. Which comparison shows how much pretraining helped?"
   options={[
     { value: 'parameter-count', label: 'Test two pretrained models of different sizes', why: 'Both models have prior training. A difference could come from their size or their training history.' },
     { value: 'training-tasks', label: 'Compare the new task with a familiar training task', why: 'The tasks could differ in difficulty even if pretraining made no difference.' },
     { value: 'bounded-adaptation', label: 'Train matching models on the same 50 examples, one starting from scratch', why: 'The two models get the same new data. Only one benefits from prior training.' }
   ]}
   answer="bounded-adaptation"
-  takeaway="Use the same robot, starting scenes and success rule for both models. A gap on that test measures what pretraining bought at a budget of 50 demonstrations."
+  takeaway="With the same robot, starting scenes and success rule for both models, the gap measures what pretraining bought at a budget of 50 demonstrations."
 />
 
 ## Vision-language-action models start from web knowledge
 
-RT-2 co-trained a vision-language model on web and robot data and used special tokens to represent actions <Cite id="rt2-2023" />. π0 adds an action expert for continuous actions <Cite id="pi0-2024" />, while π0.5 emphasizes task diversity as key to its generalization <Cite id="pi05-2025" />.
+RT-2 co-trained a vision-language model on web and robot data and wrote actions as special tokens <Cite id="rt2-2023" />. π0 adds an action expert for continuous actions <Cite id="pi0-2024" />. π0.5 credits its generalization mainly to task diversity <Cite id="pi05-2025" />.
 
-The actions a model learned in pretraining may still need adjustment. OpenVLA-OFT raised OpenVLA’s average success from 76.5% to 97.1% on four simulated LIBERO suites <Cite id="openvla-2024" /> <Cite id="openvla-oft-2025" />.
+Pretrained actions may still need adjustment. OpenVLA-OFT raised OpenVLA's average success from 76.5% to 97.1% on four simulated LIBERO suites <Cite id="openvla-2024" /> <Cite id="openvla-oft-2025" />.
 
 ## Memory lets a policy use the past
 
-Policies that condition only on the current observation cannot solve tasks that require remembering previously observed information.
+A policy that sees only the current observation cannot solve tasks that depend on something seen earlier.
 
 | Model | Memory | Result |
 | --- | --- | --- |
@@ -97,34 +97,36 @@ Policies that condition only on the current observation cannot solve tasks that 
 
 GR00T N1 couples a vision-language model with a diffusion-based action generator <Cite id="gr00t-n1-2025" />. LeVERB sends learned commands to a separate whole-body controller <Cite id="leverb-2025" />.
 
-Human video can help a robot recognize what to do in a new home. In 30 unseen homes, Figure reports 56% zero-shot success for Helix 2.5 after pretraining on its Index human videos, against 9% for a model trained from scratch <Cite id="helix-2-5-2026" />. In a proof of concept with Mercedes-Benz, Gemini Robotics 2.5 achieved a 96% success rate kitting parts on Apptronik's Apollo 2 <Cite id="gemini-robotics-2-5-2026" />.
+Human video helps a robot recognize what to do in a new home. In 30 unseen homes, Figure reports 56% zero-shot success for Helix 2.5 pretrained on its Index human videos, against 9% for a model trained from scratch <Cite id="helix-2-5-2026" />. In a proof of concept with Mercedes-Benz, Gemini Robotics 2.5 kitted parts on Apptronik's Apollo 2 with 96% success <Cite id="gemini-robotics-2-5-2026" />.
 
 <Image id="gr00t-n1-gr1-tasks-2025" />
 
 ## World models learn how scenes change
 
-V-JEPA 2 was trained on more than 1M hours of video from the internet, then on less than 62 hours of DROID robot video to learn the effect of actions <Cite id="vjepa2-2025" />. Dreamer 4, trained inside such a model, was the first agent to obtain diamonds in Minecraft purely from recorded data <Cite id="dreamer4-2025" />.
+V-JEPA 2 trained on more than 1M hours of internet video, then on under 62 hours of DROID robot video to learn the effect of actions <Cite id="vjepa2-2025" />. Dreamer 4, trained inside such a model, was the first agent to obtain diamonds in Minecraft purely from recorded data <Cite id="dreamer4-2025" />.
 
 <Image id="cosmos-policy-aloha-2026" />
 
-Cosmos Policy starts from NVIDIA’s Cosmos video model and learns to choose robot actions. Its reported 98.5% success was measured on the simulated LIBERO benchmark <Cite id="cosmos-predict-2025" /> <Cite id="cosmos-policy-2026" />. An encoder can play a narrower role. R3M learns a visual representation from Ego4D human video that a separate control policy can use <Cite id="r3m-2022" /> <Cite id="ego4d-2022" />.
+Cosmos Policy starts from NVIDIA's Cosmos video model and learns to choose robot actions; it reports 98.5% success on the simulated LIBERO benchmark <Cite id="cosmos-predict-2025" /> <Cite id="cosmos-policy-2026" />. An encoder can play a narrower role. R3M learns a visual representation from Ego4D human video for a separate control policy <Cite id="r3m-2022" /> <Cite id="ego4d-2022" />.
 
 ## World action models predict video and actions together
 
-A world action model predicts future video alongside the actions that produce it. DreamZero reports more than twice the average task progress of the vision-language-action models it compared on unfamiliar tasks and environments <Cite id="dreamzero-2026" />. Giving its frozen policy a retrieved demonstration raised success from 47.0% to 56.3% on three DROID-Sim tasks <Cite id="robota-embed-2026" />. The [world model guide](/world-models/taxonomy/) explains what predicted video can show. For a physical benchmark, follow [one Praxis-1 checkpoint through 1,200 trials](/manipulation/generalist-policies/#which-checkpoint-produced-the-benchmark-score) <Cite id="runway-praxis-1-open-2026" /> <Cite id="robolab-2026" />.
+A world action model predicts future video alongside the actions that produce it. DreamZero reports more than twice the average task progress of the vision-language-action models it compared on unfamiliar tasks and environments <Cite id="dreamzero-2026" />. Giving its frozen policy a retrieved demonstration raised success from 47.0% to 56.3% on three DROID-Sim tasks <Cite id="robota-embed-2026" />. Runway's open Praxis-1 DROID checkpoint scored 46.2% against π0.5's 28.0% on the simulated RoboLab-120 <Cite id="runway-praxis-1-open-2026" /> <Cite id="robolab-2026" />.
 
 ## Pretraining saves data but does not remove the need
 
-In Toyota Research Institute's blind, randomized trials, pretrained policies matched from-scratch ones with 3 to 5 times less data <Cite id="tri-lbm-2025" />. Generalist's GEN-1, pretrained with over half a million hours of human data, achieved on average 99% success on three tasks with about an hour of robot data for each task, whereas training from scratch achieved 19% <Cite id="generalist-gen1-2026" />.
+In Toyota Research Institute's blind, randomized trials, pretrained policies matched from-scratch ones with 3 to 5 times less data <Cite id="tri-lbm-2025" />. Generalist's GEN-1, pretrained on over half a million hours of human data, averaged 99% success on three tasks with about an hour of robot data each. Training from scratch reached 19% <Cite id="generalist-gen1-2026" />.
 
-A model can also lose an ability during training. In experiments with large behavior models, training on robot actions alone weakened the backbone’s visual and language understanding <Cite id="lbm-cotraining-2026" />. One approach protects what the model already knows while it learns to issue commands <Cite id="knowledge-insulation-paper-2025" />. [How knowledge insulation works](/manipulation/knowledge-insulation/)
+Training can also remove abilities. In large behavior model experiments, training on robot actions alone weakened the backbone's visual and language understanding <Cite id="lbm-cotraining-2026" />. [Knowledge insulation](/manipulation/knowledge-insulation/) protects what the model knows while it learns to issue commands <Cite id="knowledge-insulation-paper-2025" />.
 
-## How the families compare
+## The families differ in what they output
 
-Imagine opening a drawer. A <Term id="vision-language-action-model">vision-language-action model</Term> can issue a command to pull the handle. A video model can show what the drawer might look like after a pull. To use that prediction for control, a planner still has to choose the pull. A world action model can produce the action and the predicted view together. “Humanoid” tells you which body stands in front of the drawer. You still need to ask which of those outputs its controller receives.
+| Family | Output | Opening a drawer |
+| --- | --- | --- |
+| <Term id="vision-language-action-model">Vision-language-action model</Term> | Robot commands | Issues the pull on the handle |
+| Video world model | Predicted frames | Shows the drawer after a pull; a planner still chooses the pull |
+| World action model | Commands and predicted frames | Produces the pull and the predicted view together |
 
 ## Single scores hide brittleness
 
-Try changing one part of the scene while keeping the goal fixed. On LIBERO-Plus, UniVLA scored 95.2% in the original setup, 1.8% with camera changes and 46.2% with new arm starting poses <Cite id="libero-plus-cvpr-2026" />. [Compare the same tests for OpenVLA-OFT](/data-hardware/evaluation-crisis/#what-happens-when-the-camera-moves).
-
-Moving the object tests a different skill. In [LIBERO-PRO’s position test](https://arxiv.org/html/2510.03827v2#S2.F4), OpenVLA and π0 stopped succeeding at large displacements <Cite id="libero-pro-2025" />. In the OpenCaP study, you can [count how many programs still worked when they had to locate the cubes themselves](/manipulation/hierarchical/#what-information-did-the-program-get).
+On LIBERO-Plus, UniVLA scored 95.2% in the original setup, 1.8% with camera changes and 46.2% with new arm starting poses <Cite id="libero-plus-cvpr-2026" />. Moving the object tests a different skill: in LIBERO-PRO's position test, OpenVLA and π0 stopped succeeding at large displacements <Cite id="libero-pro-2025" />.

@@ -66,8 +66,6 @@ describe('article question directory', () => {
   });
 
   it.each([
-    ['robot-memory', '2611.14488v1#S3.T1'],
-    ['robot-interventions', '2612.02664v1#S5.T3'],
     ['bimanual-manipulation', '2606.11901v2#A1.T4'],
   ])('links the %s answer to the table used for its trial counts', (slug, table) => {
     const chapter = input.articles.find(article => article.slug === slug)!;

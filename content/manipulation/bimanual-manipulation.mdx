@@ -1,9 +1,9 @@
 ---
 title: "Bimanual Manipulation"
-description: "Bimanual manipulation depends on when one hand can let go. Delay a microphone handoff, trace a cube transfer and compare two ways to crush an egg."
+description: "How two-armed robots are built and trained from leader-follower demonstrations, what they achieve, and why handoffs and release still fail."
 domain: manipulation
 slug: bimanual-manipulation
-order: 18
+order: 16
 status: published
 lastReviewed: "2026-12-16"
 citations:
@@ -37,18 +37,53 @@ citations:
   - hantoken-2026
   - kitting-collaboration-2026
   - robotwin-2-2025
+  - aloha-unleashed-2024
+  - gello-2023
+  - so-arm100-repo-2026
+  - openarm-docs-2026
+  - orchestrating-policies-2026
 seeAlso:
   - "manipulation/action-chunking"
-  - "manipulation/instruction-following"
-  - "data-hardware/scoring-task-progress"
+  - "data-hardware/evaluation-crisis"
   - "classical/grasp-planning"
 ---
 
-In <Term id="bimanual-manipulation">bimanual manipulation</Term>, two hands work on one task. Pass a microphone to someone who stops halfway through reaching for it. Your hand waits. A robot trained on smooth handoffs can open its fingers right on schedule and drop the microphone.
+<Term id="bimanual-manipulation">Bimanual manipulation</Term> is manipulation with two robot arms on one task, such as one hand holding, steadying or passing an object while the other acts on it. Most learned bimanual policies imitate <Term id="teleoperation">teleoperated</Term> demonstrations, recorded by a person moving leader arms that follower arms copy <Cite id="act-aloha-2023" />.
 
-## Delay the receiving hand
+## Leader and follower arms record most demonstrations
 
-Hyeongmin Lee and colleagues trained the left arm of a YAM robot on 50 demonstrations per task. A person drove the other arm, pausing for eight seconds before resuming. The team compared two versions of the controller for the left arm. Both learned from demonstrations with pauses <Cite id="collaparte-2026" />.
+ALOHA set the pattern. A demonstrator moves two small leader arms, and two ViperX follower arms copy them joint for joint while four cameras record. Each action has 14 numbers: six joints and a gripper per arm <Cite id="act-aloha-2023" />. GELLO maps a small leader arm's joints onto a larger robot in the same way <Cite id="gello-2023" />.
+
+Other rigs leave the robot out of the recording. A headset can track both human hands <Cite id="bunny-visionpro-2024" />, and handheld grippers such as UMI-Live capture demonstrations away from the robot <Cite id="umi-live-2026" />.
+
+| Rig or dataset | What it adds | Cost or scale |
+| --- | --- | --- |
+| SO-101 | Printable leader and follower arms | \$229.88 in parts per pair <Cite id="so-arm100-repo-2026" /> |
+| OpenArm 2.0 | Seven-joint arms | US\$6,500 bill of materials for two arms <Cite id="openarm-docs-2026" /> |
+| ALOHA 2 | Published hardware designs and a simulator model <Cite id="aloha-2-2024" /> | Low-cost two-arm workcell |
+| Mobile ALOHA | Wheeled base under both arms <Cite id="mobile-aloha-2024" /> | Whole-body teleoperation |
+| TacClaw-Infinity | Fingertip signals on the same clock as images and gripper paths <Cite id="tacclaw-infinity-2026" /> | Tactile recordings |
+| RoboMIND 2.0 | Bimanual mobile demonstrations | Over 310,000 physical trajectories, 12,000 with touch <Cite id="robomind-2-2025" /> |
+| RoboCOIN | Demonstrations across robot designs <Cite id="robocoin-2025" /> | Cross-robot |
+| RoboTwin 2.0 | Randomized simulated dual-arm tasks <Cite id="robotwin-2-2025" /> | Generated |
+
+## Training adds action chunks and a model of the other arm
+
+ACT, trained on ALOHA data, predicts an <Term id="action-chunking">action chunk</Term> of future moves for both arms. It also learns a style variable for how demonstrators vary. Without it, success on human demonstrations fell from 35.3% to 2% <Cite id="act-aloha-2023" />. FineART labels the phases of a demonstration, such as the transfer <Cite id="fineart-2026" />, and HanToken matches finger joints across hand designs <Cite id="hantoken-2026" />.
+
+Coordination can be built into the policy. Duo lets each arm's prediction draw on the other arm's predicted movements <Cite id="duo-coordination-2026" />. DynaMAC treats the opposite arm as a moving part of the scene <Cite id="dynamac-2026" />. PA-BiCoop assigns leading and supporting roles that can switch mid-task, and BiCoord tests such switches over several steps <Cite id="pa-bicoop-2026" /> <Cite id="bicoord-2026" />.
+
+EquiBim trains on mirrored scenes and mirrored actions <Cite id="equibim-2026" />. BiCompoDiff plans grasps and regrasps together with arm motion, and planners can also score the relationship between two poses <Cite id="bicompodiff-2026" /> <Cite id="symbolic-bimanual-costs-2026" />.
+
+## Two-arm policies learn dexterous tasks
+
+ACT learned to open a translucent condiment cup from 10 minutes of demonstrations <Cite id="act-aloha-2023" />. ALOHA Unleashed scaled the recipe to more than 26,000 demonstrations for 5 dexterous tasks <Cite id="aloha-unleashed-2024" />. On a real ALOHA, the best hierarchical policy placed 12 of 15 fruits, against 3 for a flat VLA <Cite id="orchestrating-policies-2026" />.
+
+Cloth needs both hands, because pulling them apart exposes fabric and bringing them together creates slack. FlingBot flings a garment open to maximize covered area <Cite id="flingbot-2021" />. Cloth Funnels brings it into a consistent position and orientation <Cite id="cloth-funnels-2022" />, and SpeedFolding then folds along given lines <Cite id="speedfolding-2022" />.
+
+## Handoffs fail at the release
+
+A chunk recorded just before the second hand grips already contains the first hand opening. When a human-driven partner arm on a YAM robot paused for eight seconds, π0.5 began opening about 0.6 seconds into the pause, inside a 1.92-second chunk. Fermata-hold trains the waiting hand to keep its pose during such pauses. At normal pace both versions finished 40 of 60 attempts <Cite id="collaparte-2026" />.
 
 | Task with an eight-second pause | Original π0.5 | With Fermata-hold |
 | --- | ---: | ---: |
@@ -56,78 +91,14 @@ Hyeongmin Lee and colleagues trained the left arm of a YAM robot on 50 demonstra
 | Lift a pot | 5 of 20 | 11 of 20 |
 | Stack three blocks | 5 of 20 | 4 of 20 |
 | All attempts | 13 of 60 | 30 of 60 |
+<span id="where-does-a-handoff-end" />
 
-The team ran two rounds of ten physical attempts per cell <Cite id="collaparte-2026" />. At the usual pace both controllers finished 40 of 60 attempts. With a delay, the microphone alone accounted for 12 of the 17 extra finishes. Stacking lost one.
+DuoBench scores a cube transfer in four stages: pickup, both grippers touching, the second gripper taking it, and release in a bowl. On the physical robot, π0.5 finished 6 of 15 attempts. By the stage scores, 9 attempts reached a shared grip and 6 of those 9 transfers worked. ACT finished none of its 15, failing mostly at the pickup <Cite id="duobench-2026" />. The [evaluation guide](/data-hardware/evaluation-crisis/) covers stage-based scoring.
 
-### How a demonstration teaches a premature release
+Handoffs to people add timing and intent. The grip a person needs depends on what they will do with the tool <Cite id="genesis-handover-2026" />, and predicting where their hand will move sets when the two can meet <Cite id="human-handover-reach-2026" />. Filming 32 participants packing kits with a robot exposed failures that solo evaluations miss <Cite id="kitting-collaboration-2026" />.
 
-With <Term id="action-chunking">action chunking</Term>, a controller predicts several moves together <Cite id="act-aloha-2023" />. Just before contact, the first hand is waiting in the picture. The recorded future already includes opening the fingers.
+## Force between the hands breaks fragile objects
 
-In the simulated microphone test, π0.5 began opening about 0.6 seconds into a pause. One prediction covered 1.92 seconds. Fermata-hold replaces the release in training examples taken during a wait with the waiting pose. When the first four predicted actions hold the pose, the controller [executes just those four](/manipulation/action-chunking/) and looks again <Cite id="collaparte-2026" />.
+Two grippers can crush an object separately or by pressing together. Ten people used the PHABS teleoperation device to hand a simulated egg between two grippers. Feeling their own pinch cut crushes within a gripper from 33% to 6% of trials. Feedback on both forces cut crushes from pressing the hands together from 18% to 2%, but only 39% of attempts then reached the shared grip <Cite id="phabs-2026" />.
 
-## Where does a handoff end?
-
-In DuoBench, the first gripper picks up a cube. Both grippers touch it. The second takes it, then releases it in a bowl. Each event earns one stage <Cite id="duobench-2026" />.
-
-On hardware, π0.5 finished six of 15 attempts. The same paper gives the transfer stage a pass rate of 0.67 <Cite id="duobench-2026" />.
-
-<SelfCheck
-  prompt="The transfer stage has a 67% pass rate. Which set of attempts belongs in the denominator?"
-  options={[
-    { value: 'arrivals', label: 'Attempts that reached the transfer stage', why: 'Only a cube held between the grippers is available to transfer. A failed pickup never tests release.', anchorHref: '#count-the-arrivals', anchorLabel: 'Check the stage scores' },
-    { value: 'all', label: 'All 15 attempts', why: 'That denominator measures success from the start of the job. It includes cubes that never left the table.' },
-    { value: 'bowl', label: 'Only the six that ended in the bowl', why: 'That selection has already excluded every failed transfer. It cannot reveal how often the receiver lost the cube.' }
-  ]}
-  answer="arrivals"
-  takeaway="It takes a second observation after release to tell whether the receiver kept the cube."
-/>
-
-### Count the arrivals
-
-A third number in DuoBench gives away how many cubes reached each stage <Cite id="duobench-2026" />. Average progress was 0.53. Fifteen attempts at four stages each make 60 possible stage completions. Only **32 out of 60** rounds to 0.53.
-
-Six cubes reached the bowl, so at least six changed hands. With at most 15 attempts, the only fractions that round to 0.67 with at least six passes are 6/9, 8/12 and 10/15.
-
-Try 8/12. Twelve shared grips require at least 12 pickups. Add eight transfers and six finishes for 38 stages. The 10/15 case needs even more. That leaves six transfers from nine shared grips. Subtract 9, 6 and 6 from 32 to recover the pickups.
-
-| Milestone | Attempts still in |
-| --- | ---: |
-| Started | 15 |
-| Picked up the cube | 11 |
-| Both grippers touched it | 9 |
-| Second hand took it | 6 |
-| Released it in the bowl | 6 |
-
-Pickup lost the most attempts, four. Transfer lost the largest fraction of attempts that [reached that stage](/data-hardware/scoring-task-progress/), three of nine.
-
-## Two ways to break an egg
-
-Pinch a paper cup with each hand. Now keep the pinches light and push the hands together. The cup can buckle either way.
-
-In PHABS, ten people operated two simulated grippers. A handoff counted once both held an egg with more than 0.2 newtons of grip force each without crushing it. The first hand could still be holding on <Cite id="phabs-2026" />.
-
-Feeling their own pinch helped operators reduce grip crushes from 33% to 6%. Adding feedback about pressure between hands complicates the picture. With both signals, crushes from pressing the hands together fell to 2%, against 18% without feedback. Yet only 39% reached the shared grip with both signals. Most pressing accidents happened after that point. Fewer eggs reached the risky part of the task <Cite id="phabs-2026" />.
-
-To check a physical grasp, pair joint positions with force readings <Cite id="cooperative-bimanual-grasp-2026" />. Marks inside a soft fingertip reveal deformation after contact <Cite id="tactile-cues-study-2026" />. Instrumented gloves can reveal touches hidden from a camera <Cite id="ego2real-tactile-2026" />.
-
-## What does the other arm contribute?
-
-**Support.** If one hand holds a door open, measure the gap while the other passes through <Cite id="duobench-2026" />. Roles can switch over several steps <Cite id="bicoord-2026" />. To test a controller that assigns lead and support <Cite id="pa-bicoop-2026" />, mirror the task <Cite id="equibim-2026" />. Remember to mirror the hinge too.
-
-**Carrying.** If both hands miss a pot’s handles by five centimeters to the left, their spacing is still right. If each misses five centimeters toward the center, the gap is ten centimeters too small. The average error per hand is identical. A planner can penalize bad spacing <Cite id="symbolic-bimanual-costs-2026" />. Duo lets each arm’s prediction use the other’s predicted moves <Cite id="duo-coordination-2026" />. Vary one arm’s pace to test how the other responds <Cite id="dynamac-2026" />.
-
-**Leaving room.** Fingers covering a peg’s tip can prevent insertion. Plan the next grip backward from the socket <Cite id="bicompodiff-2026" />. For a person receiving a tool, intended use determines which surfaces must stay clear <Cite id="genesis-handover-2026" />. Predicting the person’s reach helps decide when to meet <Cite id="human-handover-reach-2026" />.
-
-## What changes with a shirt?
-
-FlingBot measures how much table the fabric covers <Cite id="flingbot-2021" />. A shirt can cover the same area upside down. Cloth Funnels brings garments toward a consistent pose <Cite id="cloth-funnels-2022" />. SpeedFolding takes fold lines as input <Cite id="speedfolding-2022" />. Draw the intended line and check where each cuff will land.
-
-## What to keep in a demonstration
-
-Find the first frame where the receiving fingers close. DuoBench pairs a command with the observation that follows it <Cite id="duobench-2026" />. That picture can reveal the answer a learner was supposed to predict.
-
-- **Geometry.** Check the opening against the gripper design <Cite id="aloha-2-2024" />. Include motion of the base <Cite id="mobile-aloha-2024" />. Headsets track human hands <Cite id="bunny-visionpro-2024" />, while handheld grippers can require camera reconstruction afterward <Cite id="umi-live-2026" />. Put both hands in [one coordinate system](/classical/calibration/).
-- **Contact.** Match fingertip signals to images and paths <Cite id="tacclaw-infinity-2026" />. Of over 310,000 physical trajectories in RoboMIND 2.0, 12,000 include extra touch data <Cite id="robomind-2-2025" />.
-- **Transfer.** Locate the handoff in an annotated demonstration <Cite id="fineart-2026" />. Across robot designs <Cite id="robocoin-2025" />, check that both grippers fit at once. For articulated hands, match joints by finger and position along it <Cite id="hantoken-2026" />.
-
-Record who controlled the partner. A 32-person packing study compared human and robot partners <Cite id="kitting-collaboration-2026" />. A simulator such as RoboTwin 2.0 can vary the scene <Cite id="robotwin-2-2025" />. Keep the scene fixed for one test and delay the receiver. When the first hand opens, is anything underneath the microphone?
+Touch sensing can give a learned policy these forces. One dataset pairs finger positions, images and force readings for two-handed grasps of large objects <Cite id="cooperative-bimanual-grasp-2026" />. Marker motion inside a soft fingertip is most informative once contact begins <Cite id="tactile-cues-study-2026" />, and glove sensors reconstruct finger contacts hidden from the camera <Cite id="ego2real-tactile-2026" />.

@@ -32,7 +32,7 @@ it('finds agent and harness papers without requiring a transfer or release keywo
 
 it('finds revised preprints outside the new listings and retains the last version across an outage', async () => {
   const id = '2612.05294';
-  const routes = ['/frontier/zero-shot-and-one-shot/', '/now/#what-changed'];
+  const routes = ['/frontier/generalization/', '/now/#what-changed'];
   const articles = routes.map(route => ({ route, sources: new Set(['arxiv:' + id, 'url:example.com']) }));
   const urls = ['https://arxiv.org/abs/' + id + 'v1'];
   const snapshot = (version: number) => vi.fn(async () => ({
