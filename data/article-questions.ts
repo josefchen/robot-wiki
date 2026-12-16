@@ -206,7 +206,7 @@ const questions: readonly ArticleQuestion[] = [
   },
   {
     label: 'What share of a robot dataset sale does the seller receive?',
-    href: '/data-hardware/data-market/#selling-robot-data',
+    href: '/data-hardware/data-market/#buyers-pay-for-accepted-hours',
     citations: ['roboticscenter-seller-terms', 'ay-robots-dataset-marketplace'],
   },
   {
