@@ -115,7 +115,7 @@ The update assumes each measurement carries independent noise. Fusing the same c
 
 Joint angles enter through sines and cosines, so real models are nonlinear: $x_t = g(x_{t-1}, u_t) + w_t$ and $z_t = h(x_t) + v_t$. The extended Kalman filter (EKF) replaces $g$ and $h$ at each step by their <Term id="jacobian">Jacobians</Term> at the current estimate. The mean moves through the true models; only the uncertainty takes the straight-line route <Cite id="thrun-2005" />.
 
-Where the model curves sharply across the uncertainty, $\Sigma$ stops describing the true error, and the filter grows overconfident and can diverge <Cite id="mcgee-schmidt-1985" /><Cite id="dellaert-kaess-2006" />. Julier and Uhlmann found the EKF reliable only for systems almost linear over one update <Cite id="julier-uhlmann-2004" />. Li and Mourikis proved standard EKF visual-inertial odometry inconsistent: its Jacobians make it underestimate its uncertainty <Cite id="li-mourikis-2013" />.
+Where the model curves sharply across the uncertainty, $\Sigma$ stops describing the true error, and the filter grows overconfident and can diverge <Cite id="mcgee-schmidt-1985" /><Cite id="dellaert-kaess-2006" />. Julier and Uhlmann found the EKF reliable only for systems almost linear over one update <Cite id="julier-uhlmann-2004" />. Li and Mourikis proved standard EKF [visual-inertial odometry](/classical/slam-and-localization/) inconsistent: its Jacobians make it underestimate its uncertainty <Cite id="li-mourikis-2013" />.
 
 <LinearizationGap className="my-6" />
 
