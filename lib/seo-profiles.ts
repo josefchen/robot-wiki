@@ -15,7 +15,9 @@
  * exported pages to these limits.
  */
 import { METHODS } from '../data/methods.ts';
+import { COMPANY_BRIEFS } from '../data/company-briefs/index.ts';
 import { DEBUTS, PUBLIC_COMPANIES } from '../data/public-companies.ts';
+import { briefHeadTerm, companyPagePath } from './company-pages.ts';
 
 export interface RouteSeoProfile {
   title: string;
@@ -126,6 +128,14 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
       'Unitree Robotics in sourced tables: product prices and specs, results and units sold, its Shanghai listing, shareholders, timeline and security flaws.',
     queries: [],
   },
+  // The short company profiles: title and description from each brief, the
+  // head term its company's market-map name (lib/company-pages.ts).
+  ...Object.fromEntries(
+    COMPANY_BRIEFS.map((brief) => [
+      companyPagePath(brief.slug),
+      { title: brief.title, headTerm: briefHeadTerm(brief), description: brief.description, queries: [] },
+    ]),
+  ),
   '/how-robots-work/': {
     title: 'Learn Robotics in 3D: How Robots Work',
     headTerm: 'how robots work',

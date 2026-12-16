@@ -170,6 +170,16 @@ describe('/market-map/public/', () => {
     expect(within(row).getByRole('link', { name: 'Unitree Robotics' })).toHaveAttribute('href', '/companies/unitree/');
   });
 
+  it('links each row whose company has a short profile, under the name the table prints', () => {
+    const page = renderPage();
+    const link = (selector: string, name: string) =>
+      within(page.querySelector<HTMLElement>(selector)!).getByRole('link', { name });
+    expect(link('[data-listed-row="tesla"]', 'Tesla')).toHaveAttribute('href', '/companies/tesla-optimus/');
+    expect(link('[data-ipo-row="galbot"]', 'Galbot')).toHaveAttribute('href', '/companies/galbot/');
+    expect(link('[data-debut-row="unitree-robotics"]', 'Unitree Robotics')).toHaveAttribute('href', '/companies/unitree/');
+    expect(within(page.querySelector<HTMLElement>('[data-listed-row="intuitive-surgical"]')!).queryByRole('link', { name: 'Intuitive Surgical' })).toBeNull();
+  });
+
   it('names what each reported exposure rests on, profile or press', () => {
     const hosts = new Set(
       PUBLIC_COMPANIES.filter((c) => c.exposureSource?.type === 'reported').map(

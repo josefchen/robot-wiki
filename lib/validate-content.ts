@@ -70,6 +70,7 @@ import {
 } from '../data/schemas/glossary.ts';
 import { imageSchema, type SiteImage } from '../data/schemas/image.ts';
 import { internalLinkTargets, normalizeInternalPath } from './backlinks.ts';
+import { COMPANY_BRIEF_PATHS } from './company-pages.ts';
 import { hasSynthesisMarker, referencedImageIds } from './images.ts';
 import { inlineCitationIds } from './references.ts';
 import { inlineTermIds } from './glossary.ts';
@@ -126,6 +127,7 @@ const DEFAULT_STATIC_ROUTES = [
   '/market-map/rounds',
   '/playground',
   '/companies/unitree',
+  ...COMPANY_BRIEF_PATHS.map((path) => path.slice(0, -1)),
   '/how-robots-work',
   '/glossary',
   '/robots-in-3d',

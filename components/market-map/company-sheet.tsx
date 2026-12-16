@@ -39,6 +39,8 @@ type CompanySheetProps = {
   /** Bumped by every selection a reader makes; each bump moves focus in. */
   focusRequest: number;
   onClose: () => void;
+  /** The company's profile page, when it has one. */
+  profileHref?: string;
 };
 
 /**
@@ -57,7 +59,7 @@ type CompanySheetProps = {
  * Close button and the browser's Back button all close it (MarketMap owns
  * that, and returns focus to whatever opened it).
  */
-export function CompanySheet({ company, focusRequest, onClose }: CompanySheetProps) {
+export function CompanySheet({ company, focusRequest, onClose, profileHref }: CompanySheetProps) {
   const headingId = `${useId()}-company`;
   const panelRef = useRef<HTMLDivElement>(null);
   const phone = useSyncExternalStore(subscribePhone, isPhone, () => false);
@@ -110,7 +112,9 @@ export function CompanySheet({ company, focusRequest, onClose }: CompanySheetPro
     };
   }, [phone]);
 
-  const detail = <CompanyDetail company={company} headingId={headingId} onClose={onClose} />;
+  const detail = (
+    <CompanyDetail company={company} headingId={headingId} onClose={onClose} profileHref={profileHref} />
+  );
 
   if (phone) {
     return (

@@ -94,26 +94,21 @@ function SourceName({ company, url }: { company: Company; url: string }) {
 
 /**
  * Everything the market map knows about one company, with each figure next
- * to the source it rests on. Each source is linked once, in the numbered
- * Sources list, with the date it was last read. The latest round's figures
- * name the round's own source (lib/market-map.ts roundSource) and its date,
- * and a round caveat or a homepage that is also a listed source names it by
- * number in plain text. They do not link to it again, and they do not jump
- * to it with an in-page anchor, since the URL hash holds the sheet open.
+ * to the source it rests on: the name, segment and description, then the
+ * record (CompanyRecord below). `profileHref` is the company's profile page,
+ * when it has one, linked under the description.
  */
 export function CompanyDetail({
   company,
   headingId,
   onClose,
+  profileHref,
 }: {
   company: Company;
   headingId: string;
   onClose: () => void;
+  profileHref?: string;
 }) {
-  const round = company.latestRound;
-  const source = roundSource(company);
-  const websiteSource = company.website ? sourceNumber(company, company.website) : 0;
-  const withheld = withheldMark(company.logo);
   const place = [company.hq.city, company.hq.country].filter(Boolean).join(', ');
   const context = [
     SEGMENT_LABELS[company.segment],
@@ -149,14 +144,66 @@ export function CompanyDetail({
       </div>
 
       <p className="mt-5 font-sans text-[15px] leading-[1.6] text-text">{company.description}</p>
+      {profileHref ? (
+        <p className="mt-3 font-sans text-[14px] leading-5">
+          <a
+            data-company-profile-link
+            data-brand-control-id="control:link-focus"
+            href={profileHref}
+            aria-label={`${company.name} profile`}
+            className={linkClass}
+          >
+            Profile
+          </a>
+        </p>
+      ) : null}
 
+      <CompanyRecord company={company} headingId={headingId} />
+    </article>
+  );
+}
+
+/**
+ * The market map's record of one company: the latest round, the company's
+ * facts, the numbered Sources list and the logo credit. The market map's
+ * sheet renders it under the company's name (CompanyDetail), and a company
+ * profile page under its "Market record" heading. Each source is linked
+ * once, in the numbered Sources list, with the date it was last read. The
+ * latest round's figures name the round's own source (lib/market-map.ts
+ * roundSource) and its date, and a round caveat or a homepage that is also
+ * a listed source names it by number in plain text. They do not link to it
+ * again, and they do not jump to it with an in-page anchor, since on the
+ * map the URL hash holds the sheet open.
+ *
+ * `headingId` prefixes the ids of the record's three headings, and
+ * `headingLevel` sets their level: h3 under the sheet's h2 and under the
+ * profile section's h2.
+ */
+export function CompanyRecord({
+  company,
+  headingId,
+  headingLevel = 'h3',
+}: {
+  company: Company;
+  headingId: string;
+  headingLevel?: 'h3' | 'h4';
+}) {
+  const Heading = headingLevel;
+  const round = company.latestRound;
+  const source = roundSource(company);
+  const websiteSource = company.website ? sourceNumber(company, company.website) : 0;
+  const withheld = withheldMark(company.logo);
+  const place = [company.hq.city, company.hq.country].filter(Boolean).join(', ');
+
+  return (
+    <>
       <section aria-labelledby={`${headingId}-round`} className="mt-7">
-        <h3
+        <Heading
           id={`${headingId}-round`}
           className="border-b border-border-strong pb-2 font-display text-[14px] leading-5 font-semibold text-text"
         >
           Latest round
-        </h3>
+        </Heading>
         <dl className="font-sans text-[14px] leading-5">
           <Row term="Status" field="status">
             {companyStatusLabel(company)}
@@ -217,12 +264,12 @@ export function CompanyDetail({
       </section>
 
       <section aria-labelledby={`${headingId}-company`} className="mt-7">
-        <h3
+        <Heading
           id={`${headingId}-company`}
           className="border-b border-border-strong pb-2 font-display text-[14px] leading-5 font-semibold text-text"
         >
           Company
-        </h3>
+        </Heading>
         <dl className="font-sans text-[14px] leading-5">
           <Row term="Total raised" field="total-raised">
             <Money company={company} field="totalRaisedUsd" value={company.totalRaisedUsd} />
@@ -277,12 +324,12 @@ export function CompanyDetail({
       </section>
 
       <section aria-labelledby={`${headingId}-sources`} className="mt-7">
-        <h3
+        <Heading
           id={`${headingId}-sources`}
           className="border-b border-border-strong pb-2 font-display text-[14px] leading-5 font-semibold text-text"
         >
           Sources
-        </h3>
+        </Heading>
         <ol className="font-sans text-[14px] leading-5">
           {company.sources.map((entry, index) => (
             <li key={entry.url} className="grid grid-cols-[1.5rem_minmax(0,1fr)] py-[7px]">
@@ -327,6 +374,6 @@ export function CompanyDetail({
           )}
         </p>
       ) : null}
-    </article>
+    </>
   );
 }

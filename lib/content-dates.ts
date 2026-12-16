@@ -1,4 +1,6 @@
 import { CHANGES_PATH, changesAreIndexable } from './changes-page.ts';
+import { COMPANY_BRIEFS } from '../data/company-briefs/index.ts';
+import { companyPagePath } from './company-pages.ts';
 import dates from '../data/content-dates.json' with { type: 'json' };
 
 /**
@@ -83,6 +85,25 @@ export const ROUTE_SOURCES: Readonly<Record<string, readonly string[]>> = {
     'lib/company-profile-page.ts',
     'data/company-profiles/unitree.ts',
   ],
+  // A brief renders the market map's record and lists the articles whose
+  // prose names the company, so the content tree dates it too.
+  ...Object.fromEntries(
+    COMPANY_BRIEFS.map((brief) => [
+      companyPagePath(brief.slug),
+      [
+        'app/companies/[slug]/page.tsx',
+        'components/company-brief',
+        'components/market-map/company-card.tsx',
+        'lib/company-brief-page.ts',
+        `data/company-briefs/${brief.slug}.ts`,
+        'data/company-briefs/match-terms.ts',
+        'data/companies.ts',
+        'data/citations.ts',
+        'data/modules.ts',
+        'content',
+      ],
+    ]),
+  ),
   '/how-robots-work/': ['app/how-robots-work/page.tsx', 'components/explainers'],
   '/glossary/': ['app/glossary/page.tsx', 'data/glossary.ts', 'data/citations.ts'],
   '/robots-in-3d/': [

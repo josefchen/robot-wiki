@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { PageHeader } from '@/components/data-page/page-header';
 import { MarketMap } from '@/components/market-map/market-map';
 import { COMPANIES } from '@/data/companies';
+import { companyPageHrefs } from '@/lib/company-page-links';
 import { MARKET_MAP_AS_OF } from '@/lib/market-map';
 import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
 import { materialAttributes } from '@/lib/site-materials';
@@ -80,7 +81,7 @@ export default function MarketMapPage() {
         </p>
       </div>
       <div className="mt-8">
-        <MarketMap companies={COMPANIES} />
+        <MarketMap companies={COMPANIES} profileHrefs={companyPageHrefs()} />
       </div>
     </div>
   );

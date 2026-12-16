@@ -12,7 +12,8 @@ import {
   roundSource,
 } from '@/lib/market-map';
 import type { Company } from '@/data/schemas/company';
-import { CompanyDetail } from '@/components/market-map/company-card';
+import { CompanyDetail, CompanyRecord } from '@/components/market-map/company-card';
+import { companyPageHrefs } from '@/lib/company-page-links';
 import { MarketMap } from '@/components/market-map/market-map';
 
 const COMPANY_COUNT = COMPANIES.length;
@@ -743,6 +744,35 @@ describe('MarketMap', () => {
     expect(tiles().length).toBeGreaterThan(0);
     expect(tiles().length).toBeLessThan(COMPANY_COUNT);
   }, TIMEOUT);
+
+  it('links a company that has a profile page from its sheet, and no other', async () => {
+    const user = userEvent.setup();
+    render(<MarketMap companies={COMPANIES} profileHrefs={companyPageHrefs()} />);
+    await user.click(tile('figure-ai'));
+    const figure = sheet('Figure AI');
+    expect(within(figure).getByRole('link', { name: 'Figure AI profile' })).toHaveAttribute('href', '/companies/figure-ai/');
+    await user.click(tile('unitree-robotics'));
+    expect(within(sheet('Unitree Robotics')).getByRole('link', { name: 'Unitree Robotics profile' })).toHaveAttribute(
+      'href',
+      '/companies/unitree/',
+    );
+    const without = COMPANIES.find((company) => !companyPageHrefs()[company.id])!;
+    await user.click(tile(without.id));
+    expect(sheet(without.name).querySelector('[data-company-profile-link]')).toBeNull();
+  }, TIMEOUT);
+
+  it('renders the record a profile page shows exactly as the sheet does', () => {
+    const company = COMPANIES.find((row) => row.id === 'figure-ai')!;
+    const { container: detail } = render(<CompanyDetail company={company} headingId="record" onClose={() => {}} />);
+    const { container: record } = render(<CompanyRecord company={company} headingId="record" />);
+    const sheetRecord = [...detail.querySelector('[data-company-detail]')!.children].filter((node) =>
+      node.matches('section, [data-logo-credit]'),
+    );
+    expect(sheetRecord.map((node) => node.outerHTML).join('')).toBe(record.innerHTML);
+    // The heading level is the caller's.
+    const { container: deeper } = render(<CompanyRecord company={company} headingId="deeper" headingLevel="h4" />);
+    expect(deeper.querySelectorAll('h4')).toHaveLength(3);
+  });
 
   it('relaxes filters that exclude the company named in the hash', async () => {
     window.history.replaceState(
