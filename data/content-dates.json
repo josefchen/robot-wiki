@@ -162,7 +162,7 @@
     },
     "manipulation/cross-embodiment": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-05T20:49:55Z"
+      "modified": "2026-12-16T00:39:15Z"
     },
     "manipulation/diffusion-policy": {
       "published": "2026-08-08T21:15:16Z",
@@ -291,10 +291,10 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-16T00:25:19Z"
+      "modified": "2026-12-16T00:39:15Z"
     },
     "/manipulation/": {
-      "modified": "2026-12-15T13:45:38Z"
+      "modified": "2026-12-16T00:36:06Z"
     },
     "/classical/": {
       "modified": "2026-12-15T13:45:38Z"
@@ -345,16 +345,16 @@
       "modified": "2026-12-12T22:03:00Z"
     },
     "/changes/": {
-      "modified": "2026-12-16T00:20:33Z"
+      "modified": "2026-12-16T00:36:06Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"
     },
     "/about/": {
-      "modified": "2026-12-16T00:20:33Z"
+      "modified": "2026-12-16T00:36:06Z"
     },
     "/a-z/": {
-      "modified": "2026-12-16T00:24:47Z"
+      "modified": "2026-12-16T00:36:06Z"
     }
   }
 }
