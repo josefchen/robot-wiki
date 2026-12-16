@@ -6,7 +6,7 @@ slug: foundation-models
 order: 15
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-16"
 citations:
   - rt2-2023
   - openvla-2024
@@ -28,7 +28,7 @@ citations:
   - cosmos-predict-2025
   - cosmos-policy-2026
   - tri-lbm-2025
-  - libero-plus-2025
+  - libero-plus-cvpr-2026
   - libero-pro-2025
   - ecomem-2026
   - helix-2-5-2026
@@ -125,4 +125,6 @@ Imagine opening a drawer. A <Term id="vision-language-action-model">vision-langu
 
 ## Single scores hide brittleness
 
-Try changing the camera or the starting pose while keeping the goal fixed. VLAs that report near 95% success rates on LIBERO drop below 30% with minor changes in camera or start positions <Cite id="libero-plus-2025" />. Some models obtain greater than 90% success rate on LIBERO but degrade to 0.0% on LIBERO-PRO <Cite id="libero-pro-2025" />. The OpenCaP study gives another way to spot a fragile result. You can [count how many programs still worked when they had to locate the cubes themselves](/manipulation/hierarchical/#what-information-did-the-program-get).
+Try changing one part of the scene while keeping the goal fixed. On LIBERO-Plus, UniVLA scored 95.2% in the original setup, 1.8% with camera changes and 46.2% with new arm starting poses <Cite id="libero-plus-cvpr-2026" />. [Compare the same tests for OpenVLA-OFT](/data-hardware/evaluation-crisis/#what-happens-when-the-camera-moves).
+
+Moving the object tests a different skill. In [LIBERO-PRO’s position test](https://arxiv.org/html/2510.03827v2#S2.F4), OpenVLA and π0 stopped succeeding at large displacements <Cite id="libero-pro-2025" />. In the OpenCaP study, you can [count how many programs still worked when they had to locate the cubes themselves](/manipulation/hierarchical/#what-information-did-the-program-get).

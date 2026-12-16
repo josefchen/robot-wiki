@@ -617,11 +617,11 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['robot task progress', 'partial credit in robotics', 'robot task success rate'],
   },
   '/data-hardware/evaluation-crisis/': {
-    title: 'Robot Policy Evaluation and Benchmarks',
+    title: 'Robot Policy Evaluation and Benchmark Scores',
     headTerm: 'robot policy evaluation',
     description:
-      'Why robot policy evaluation success rates mislead: trial counts, horizon length, LIBERO-Plus robustness, sim proxies and real-robot arenas like RoboArena.',
-    queries: ['robot learning benchmarks', 'how to evaluate robot policies'],
+      'Robot policy evaluation starts with what counts as success. Compare LIBERO-Plus scores when the camera moves or the arm starts in a different pose.',
+    queries: ['robot policy evaluation', 'robot learning benchmarks', 'how to evaluate robot policies', 'LIBERO-Plus'],
   },
   '/data-hardware/industrial-deployment/': {
     title: 'Industrial Robot Deployment: 2026 Stats and ROI',

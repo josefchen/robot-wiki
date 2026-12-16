@@ -44,6 +44,36 @@ async function waitForSettled(page: Page) {
 }
 
 test.describe('structured search on the static export', () => {
+  test('the LIBERO comparison keeps camera and arm changes in separate rows on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${BASE}/search/`);
+    const box = page.getByRole('searchbox', { name: 'Search the wiki' });
+    const first = page.locator('a[data-search-result]').first();
+    await box.fill('VLA models');
+    await expect(first).toHaveAttribute('href', '/manipulation/vla-models/');
+    await box.fill('robot policy evaluation');
+    const article = '/data-hardware/evaluation-crisis/';
+    await expect(first).toHaveAttribute('href', article);
+    await box.fill('libero plus camera');
+    const id = '#what-happens-when-the-camera-moves';
+    await expect(first).toHaveAttribute('href', article + id);
+    await expect(page.getByRole('link', { name: 'LIBERO-Plus results in Table 2' }))
+      .toHaveAttribute('href', 'https://openaccess.thecvf.com/content/CVPR2026/papers/Fei_LIBERO-Plus_A_Progressive_Robustness_Benchmark_for_Visual-Language-Action_Models_CVPR_2026_paper.pdf#page=5');
+    await first.press('Enter');
+    await expect(page.locator(id)).toBeInViewport();
+    const table = page.getByRole('table').filter({ hasText: 'Camera view changed' });
+    const rows = table.getByRole('row');
+    for (const [i, cells] of [
+      ['Simulated test', 'OpenVLA-OFT', 'UniVLA'],
+      ['Original setup', '97.1%', '95.2%'],
+      ['Camera view changed', '56.4%', '1.8%'],
+      ['Arm started in a different pose', '31.9%', '46.2%'],
+    ].entries()) {
+      await expect(rows.nth(i).locator('th, td')).toHaveText(cells);
+    }
+    await expect(page.locator('#clean-benchmarks-overstate')).toHaveCount(1);
+  });
+
   test('the execution horizon result links to the tool-hanging study on a phone', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${BASE}/search/?q=prediction%20horizon%20vs%20execution%20horizon`);

@@ -478,13 +478,15 @@ async function preferQualifiedTitle(query: string, hits: SearchHit[]) {
   // "Validation data" asks for evidence about a named subject. Only map it
   // when that subject has an entire published evaluation article.
   const validation = /^(.+) (?:validation|evaluation) (?:data|results|evidence)$/.exec(phrase);
-  if ((!qualifier && !validation) || hits.some((hit) => titleWeight(query, hit.title) === 2)) return hits;
+  const vla = /^vla models?$/.test(phrase);
+  if ((!qualifier && !validation && !vla) || hits.some((hit) => titleWeight(query, hit.title) === 2)) return hits;
   const { publishedModules } = await import('../data/modules');
   const article = publishedModules().find((entry) => {
+    if (vla) return entry.slug === 'vla-models';
     const title = tokenize(entry.title).join(' ');
     // An article's public slug may spell out the topic in the reader's
     // words even when the heading names its audience (e.g. a curriculum).
-    if (qualifier && entry.slug.replaceAll('-', ' ') === phrase) return true;
+    if (qualifier && (title === phrase || entry.slug.replaceAll('-', ' ') === phrase)) return true;
     return qualifier ? title === (qualifier[1] ?? qualifier[2])
       : title.replace(/ for robotics$/, '') === `${validation![1]} evaluation`;
   });

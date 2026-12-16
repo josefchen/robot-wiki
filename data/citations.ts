@@ -5377,9 +5377,8 @@ export const CITATIONS: Citation[] = [
   },
   {
     // Verified against the arXiv abs page (2026-08-09): 13 authors.
-    // Perturbations across seven dimensions drop models from 95% to below
-    // 30% success under modest camera-viewpoint and initial-state shifts,
-    // and the models largely ignore the language instructions.
+    // Section 2 reports an earlier diagnostic. Use libero-plus-cvpr-2026
+    // for published scores and keep the Camera and Robot columns separate.
     id: 'libero-plus-2025',
     title:
       'LIBERO-Plus: In-depth Robustness Analysis of Vision-Language-Action Models',

@@ -197,6 +197,17 @@ const questions: readonly ArticleQuestion[] = [
     citations: ['roboticscenter-seller-terms', 'ay-robots-dataset-marketplace'],
   },
   {
+    label: 'Does 95% success on LIBERO carry over to a new camera view?',
+    href: '/data-hardware/evaluation-crisis/#what-happens-when-the-camera-moves',
+    searchPhrases: [
+      'LIBERO-Plus', 'LIBERO-Plus camera', 'LIBERO-Plus results', 'LIBERO-Plus Table 2',
+      'LIBERO benchmark camera change', 'OpenVLA-OFT vs UniVLA', 'LIBERO-Plus camera viewpoint',
+    ],
+    answerExcerpt: 'Both policies scored above 95% in the original simulation. On the LIBERO-Plus camera test, OpenVLA-OFT scored 56.4% and UniVLA 1.8%. Changing the arm’s starting pose put UniVLA ahead, 46.2% to 31.9%.',
+    citations: ['libero-plus-cvpr-2026'],
+    source: { label: 'LIBERO-Plus results in Table 2', url: 'https://openaccess.thecvf.com/content/CVPR2026/papers/Fei_LIBERO-Plus_A_Progressive_Robustness_Benchmark_for_Visual-Language-Action_Models_CVPR_2026_paper.pdf#page=5' },
+  },
+  {
     label: 'What does a robot-use agent do?',
     href: '/frontier/agentic-robotics/#who-decides-how-the-arm-moves',
     searchPhrases: ['robot-use agent', 'robot-use agents', 'what is a robot-use agent', 'what are robot-use agents'],

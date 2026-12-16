@@ -7,6 +7,16 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'libero-plus-cvpr-2026',
+    title: 'LIBERO-Plus: A Progressive Robustness Benchmark for Visual-Language-Action Models',
+    authors: [
+      'Senyu Fei', 'Siyin Wang', 'Junhao Shi', 'Zihao Dai', 'Jikun Cai', 'Pengfang Qian', 'Li Ji',
+      'Xinzhe He', 'Shiduo Zhang', 'Zhaoye Fei', 'Jinlan Fu', 'Jingjing Gong', 'Xipeng Qiu',
+    ],
+    year: 2026, venue: 'CVPR 2026, Table 2, p. 38578',
+    url: 'https://openaccess.thecvf.com/content/CVPR2026/papers/Fei_LIBERO-Plus_A_Progressive_Robustness_Benchmark_for_Visual-Language-Action_Models_CVPR_2026_paper.pdf#page=5', type: 'paper',
+  },
+  {
     id: 'inspatio-r2s2r-2026', title: 'InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation',
     authors: ['InSpatio Team', 'Bo Xu', 'Buqing Nie', 'Chupeng Liu', 'Guofeng Zhang', 'Haomin Liu', 'Haoyang Li', 'Haoyu Ji', 'Heng Zhang', 'Jialin Liu', 'Miaoyue Wang', 'Nan Wang', 'Qianfan Shen', 'Shuang Chen', 'Weijian Xie', 'Yantong Hao', 'Yicheng Zhu', 'Yifu Wang', 'Yinchen Tian', 'Yuhang Chen', 'Zihao Yuan'],
     year: 2026, venue: 'arXiv preprint', arxiv: '2612.21930',

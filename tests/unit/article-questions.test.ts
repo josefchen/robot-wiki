@@ -34,6 +34,7 @@ describe('article question directory', () => {
       expect.stringMatching(/hand position of a two-link robot arm/),
       expect.stringMatching(/same cup with its elbow up or down/),
       expect.stringMatching(/share of a robot dataset sale/),
+      expect.stringMatching(/95% success on LIBERO.*camera view/),
       expect.stringMatching(/robot-use agent do/),
       expect.stringMatching(/GPT-6\.3 Astra.*96 points.*2 of 120/),
     ]);
