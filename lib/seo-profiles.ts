@@ -155,6 +155,12 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
       'Robot learning trains robots to choose actions from examples or feedback. See how a pair of arms learned to open a cup, then compare training methods.',
     queries: ['robot learning', 'robot learning manipulation', 'learned robot manipulation policies'],
   },
+  '/manipulation/bimanual-manipulation/': {
+    title: 'Bimanual Manipulation and Robot Handoffs',
+    headTerm: 'bimanual manipulation',
+    description: 'Bimanual manipulation depends on when one hand can let go. Delay a microphone handoff, trace a cube transfer and compare two ways to crush an egg.',
+    queries: ['bimanual manipulation', 'dual arm robot coordination', 'robot handoff timing'],
+  },
   '/manipulation/bc-foundations/': {
     title: 'Behavior Cloning, DAgger and Compounding Error',
     headTerm: 'behavior cloning',
@@ -514,6 +520,12 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
       'Robot learning open problems, ranked by evidence: the reliability gap, dexterity, generalization, competing scaling bets, the bear case and robot safety.',
     queries: ['open problems in robot learning', 'robotics challenges 2026'],
   },
+  '/frontier/robot-memory/': {
+    title: 'Robot Memory and the Five-Second Pause',
+    headTerm: 'robot memory',
+    description: 'Robot memory can look like counting until the arm has to wait. Test it with a five-second pause, a hidden block and a deliberately wrong answer.',
+    queries: ['robot memory', 'memory in robot learning', 'RoboMME counting test'],
+  },
   '/frontier/reliability-gap/': {
     title: 'Robot Reliability Gap: 80% Demo, 99.9% Product',
     headTerm: 'robot reliability',
@@ -574,6 +586,12 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     description:
       'Where robot learning data comes from, the arms, humanoids and rigs that collect it, and how to read robot learning benchmark claims.',
     queries: ['robot learning data and hardware'],
+  },
+  '/data-hardware/robot-interventions/': {
+    title: 'When Robots Ask for Help and What It Costs',
+    headTerm: 'when robots ask for help',
+    description: 'When robots ask for help, a higher success rate can hide work passed to a person. Reconstruct 150 attempts and count how many rescues would break even.',
+    queries: ['when robots ask for help', 'human intervention in robotics', 'robot failure detection'],
   },
   '/data-hardware/data-bottleneck/': {
     title: 'Robot Learning Data Bottleneck: Hours vs Tokens',

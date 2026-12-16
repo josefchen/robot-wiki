@@ -1,0 +1,167 @@
+---
+title: "Bimanual Manipulation"
+description: "Bimanual manipulation depends on when one hand can let go. Delay a microphone handoff, trace a cube transfer and compare two ways to crush an egg."
+domain: manipulation
+slug: bimanual-manipulation
+order: 18
+status: published
+lastReviewed: "2026-12-16"
+citations:
+  - collaparte-2026
+  - act-aloha-2023
+  - duobench-2026
+  - phabs-2026
+  - cooperative-bimanual-grasp-2026
+  - tactile-cues-study-2026
+  - ego2real-tactile-2026
+  - bicoord-2026
+  - pa-bicoop-2026
+  - equibim-2026
+  - symbolic-bimanual-costs-2026
+  - duo-coordination-2026
+  - dynamac-2026
+  - bicompodiff-2026
+  - genesis-handover-2026
+  - human-handover-reach-2026
+  - flingbot-2021
+  - cloth-funnels-2022
+  - speedfolding-2022
+  - aloha-2-2024
+  - mobile-aloha-2024
+  - bunny-visionpro-2024
+  - umi-live-2026
+  - tacclaw-infinity-2026
+  - robomind-2-2025
+  - fineart-2026
+  - robocoin-2025
+  - hantoken-2026
+  - kitting-collaboration-2026
+  - robotwin-2-2025
+seeAlso:
+  - "manipulation/action-chunking"
+  - "manipulation/instruction-following"
+  - "data-hardware/scoring-task-progress"
+  - "classical/grasp-planning"
+---
+
+Pass a microphone to someone who stops halfway through reaching for it. Your hand waits. A robot trained on smooth handoffs can open its fingers right on schedule and drop the microphone.
+
+In <Term id="bimanual-manipulation">bimanual manipulation</Term>, two hands work on one task. Before the first gripper opens, can it tell whether the other one has a firm hold?
+
+## Delay the receiving hand
+
+Hyeongmin Lee and colleagues trained the left arm of a YAM robot from 50 demonstrations per task. A person drove the other arm. In one test the person stopped for eight seconds, then resumed. The operator aimed for the object but otherwise stuck to the demonstrated motion, even when the left arm made a mistake <Cite id="collaparte-2026" />.
+
+The researchers tried two versions of the same controller. Both learned from demonstrations with pauses. For the second, they changed the target moves during each pause so the hand would stay put.
+
+| Task with an eight-second pause | Original π0.5 | With Fermata-hold |
+| --- | ---: | ---: |
+| Pass a microphone | 3 of 20 | 15 of 20 |
+| Lift a pot | 5 of 20 | 11 of 20 |
+| Stack three blocks | 5 of 20 | 4 of 20 |
+| All attempts | 13 of 60 | 30 of 60 |
+
+The team ran two rounds of ten physical attempts per cell. [Check the percentages for both timings](https://arxiv.org/html/2612.17541v2#S5.T4). At the usual pace both controllers finished 40 of 60 attempts. On the delayed runs, the microphone alone accounted for 12 of the 17 extra finishes. Stacking got one fewer <Cite id="collaparte-2026" />.
+
+### How a demonstration teaches a premature release
+
+With <Term id="action-chunking">action chunking</Term>, a controller learns to predict several moves together <Cite id="act-aloha-2023" />. Start the training example just before the second hand makes contact. The first hand is waiting in the picture, but the recorded future already includes opening the fingers.
+
+At playback the usual opening time may arrive before the other hand does. In the simulated microphone test, π0.5 began opening about 0.6 seconds into a pause. A single prediction in that experiment covered 1.92 seconds <Cite id="collaparte-2026" />.
+
+Fermata-hold changes the lesson. For training examples taken during a wait, the hand keeps its waiting pose in place of the move that would end the wait. When the next few predicted moves keep the hand still, it executes just those moves and looks again <Cite id="collaparte-2026" />. The [action chunking guide](/manipulation/action-chunking/) explains how much of a prediction a robot can still revise.
+
+## Where does a handoff end?
+
+A cube has to get from one side of a table to a bowl on the other. In DuoBench, the first gripper picks up the cube. Then both grippers touch it. The second gripper takes it, then places and releases it in the bowl. Each of those four events advances the score by one stage <Cite id="duobench-2026" />.
+
+On the physical robot, π0.5 finished six of 15 attempts. The paper also gives the transfer stage a pass rate of 0.67 <Cite id="duobench-2026" />. Both numbers can be right.
+
+<SelfCheck
+  prompt="The transfer stage has a 67% pass rate. Which set of attempts belongs in the denominator?"
+  options={[
+    { value: 'arrivals', label: 'Attempts that reached the transfer stage', why: 'Only a cube held between the grippers is available to transfer. A failed pickup never tests release.', anchorHref: '#count-the-arrivals', anchorLabel: 'Check the stage scores' },
+    { value: 'all', label: 'All 15 attempts', why: 'That denominator measures success from the start of the job. It includes cubes that never left the table.' },
+    { value: 'bowl', label: 'Only the six that ended in the bowl', why: 'That selection has already excluded every failed transfer. It cannot reveal how often the receiver lost the cube.' }
+  ]}
+  answer="arrivals"
+  takeaway="It takes a second observation after release to tell whether the receiver kept the cube."
+/>
+
+### Count the arrivals
+
+There is a third number in [the physical results](https://arxiv.org/html/2606.11901v2#A1.T4). The average progress score is 0.53. Each attempt can earn four stages. Across 15 attempts that makes 60 possible stage completions. Only **32 out of 60** rounds to 0.53 <Cite id="duobench-2026" />.
+
+Six cubes reached the bowl, so at least six changed hands. With at most 15 attempts, the only fractions that round to 0.67 and have at least six passes are 6/9, 8/12 and 10/15.
+
+Try 8/12. Twelve shared grips would require at least 12 pickups. Add eight transfers and six finishes and you already have 38 stages. The 10/15 case needs even more. That leaves six transfers out of nine shared grips. Subtract 9, 6 and 6 from 32 and you get 11 pickups.
+
+| Milestone | Attempts still in |
+| --- | ---: |
+| Started | 15 |
+| Picked up the cube | 11 |
+| Both grippers touched it | 9 |
+| Second hand took it | 6 |
+| Released it in the bowl | 6 |
+
+These counts follow from the rounded scores and [the four milestones](https://arxiv.org/html/2606.11901v2#A5.T6). They tell you where to look in a recording. The pickup lost the most attempts, four. The transfer lost the largest fraction of the attempts that got that far, three of nine.
+
+For another controller in that table, ACT, the weakest stage was the pickup. None of its 15 attempts finished. Fixing when it lets go would leave the first problem untouched. The [task progress guide](/data-hardware/scoring-task-progress/) shows how to find the last stage a robot reached.
+
+A different experiment used a simulated egg. Ten people operated two grippers through a device called PHABS. The researchers counted a handoff as soon as both grippers held the egg with more than 0.2 newtons of grip force each, provided the egg had escaped a grip crush. The first hand could still be holding it <Cite id="phabs-2026" />.
+
+That stopping rule makes sense for a study of squeezing. It would give no answer to a warehouse operator who wants to know how often a carton survives release.
+
+## Two ways to break an egg
+
+Try holding a paper cup with both hands. Pinch the rim with each thumb and index finger. Now keep the pinches light and push your hands together. The cup can buckle either way.
+
+The PHABS experiment separated force within each gripper from force between the two grippers. When the operators could feel their own pinch, the share of trials in which a gripper crushed the egg fell from 33% to 6%. The share that reached the shared grip went from 71% to 62%. The study could not establish a difference in that second outcome <Cite id="phabs-2026" />.
+
+Giving people both kinds of force feedback produced a tempting result. Crushes from pressing the hands together fell to 2%, compared with 18% without feedback. But only 39% of attempts reached the shared grip with both signals. Most pressing accidents happened after that point. Fewer eggs reached the part of the task where that accident could happen <Cite id="phabs-2026" />.
+
+How could you check pressure on a physical object? One approach collects finger positions, camera observations and force readings during two-handed grasps of large objects <Cite id="cooperative-bimanual-grasp-2026" />. A camera inside a soft fingertip can track tiny marks as its surface deforms. Tracking that motion proved especially useful once contact was established in a study that separated individual touch signals <Cite id="tactile-cues-study-2026" />. Another puts touch sensors on the demonstrator’s gloves. Their readings can help reconstruct which fingers were touching during a motion partly hidden from the camera <Cite id="ego2real-tactile-2026" />. Two identical wrist poses can hide very different pressures at the thumb.
+
+## What does the other arm contribute?
+
+Cover one arm in the video and ask which part of the job becomes impossible to judge.
+
+### Holding the work still
+
+If one arm holds a spring-loaded door open, look at the door gap while the other arm passes through. A still hand may be doing the most important work. DuoBench groups this kind of support separately from tasks where the two arms sort objects in parallel <Cite id="duobench-2026" />.
+
+The roles can switch. One hand steadies a container, the other removes the lid, then the free hand holds a bag open for pouring. BiCoord tests changes of role over several steps <Cite id="bicoord-2026" />. PA-BiCoop assigns a leading and a supporting role that can change during the task <Cite id="pa-bicoop-2026" />. To test that assignment, move the container to the opposite side and watch which hand reaches first. EquiBim trains on the relationship between mirrored scenes and mirrored actions <Cite id="equibim-2026" />. For a door, remember to mirror the hinge too. Swapping the arms alone leaves the handle on the old side.
+
+### Carrying one object together
+
+For a pot with rigid handles, measure the distance between the grippers as well as the height of the pot. Both hands can be five centimeters too far left and still agree on the spacing. If each is five centimeters too far toward the center, the gap is ten centimeters too small. An average error of five centimeters per hand hides that difference.
+
+The choice of what to measure goes into the controller too. A planner can assign a cost to a bad relationship between two poses <Cite id="symbolic-bimanual-costs-2026" />. A learned controller such as Duo lets the prediction for each arm draw directly on the other arm’s predicted movements <Cite id="duo-coordination-2026" />. DynaMAC treats the opposite arm as a moving part of the task. Changing one arm’s pace tests whether the other responds to it <Cite id="dynamac-2026" />.
+
+### Leaving room for the next grip
+
+A peg can arrive at the second hand pointing the right way, yet be impossible to insert because the receiving fingers cover its tip. Plan backward from the socket. Which surfaces have to stay clear? Can the second hand reach the remaining ones while the first hand is still there? BiCompoDiff plans grasps and changes of grip together with the arm motions <Cite id="bicompodiff-2026" />.
+
+The same issue arises when passing a tool to a person. The grip a person needs depends on what they plan to do with it <Cite id="genesis-handover-2026" />. Predicting where the person’s hand will move answers a separate question about when the two can meet <Cite id="human-handover-reach-2026" />.
+
+## What changes with a shirt?
+
+A shirt has no fixed handle spacing. Bringing both hands together can create slack. Moving them apart can expose a sleeve that was tucked underneath. To tell which happened, inspect the cloth as well as the hands.
+
+FlingBot measures how much surface the fabric covers after the robot flings it open <Cite id="flingbot-2021" />. A shirt can cover the same area upside down on the table. Cloth Funnels aims to bring the garment into a consistent position and orientation for the next move <Cite id="cloth-funnels-2022" />. SpeedFolding takes fold lines as input <Cite id="speedfolding-2022" />. To test readiness for that last step, draw the intended fold line on the image. Check where each cuff will land.
+
+## What to keep in a demonstration
+
+Start with the recording of the microphone pass. Find the frame where the receiving fingers first close. Then check what a learner could have known one frame earlier. If the recording contains the operator’s view after a motion, do not treat it as the picture that prompted that motion. DuoBench pairs each command with the observation that follows it <Cite id="duobench-2026" />.
+
+With ALOHA a demonstrator drives a pair of follower arms using a second pair of arms <Cite id="act-aloha-2023" />. ALOHA 2 publishes hardware designs and a simulator model, so a researcher can check the gripper geometry against the recorded opening <Cite id="aloha-2-2024" />. With Mobile ALOHA the base moves too. A hand can approach a cabinet while barely moving relative to the robot’s shoulders <Cite id="mobile-aloha-2024" />.
+
+A headset can track both human hands <Cite id="bunny-visionpro-2024" />. Handheld grippers such as UMI-Live let people demonstrate away from the robot, with the camera paths reconstructed afterward <Cite id="umi-live-2026" />. To compare those recordings, first express both hands in the same coordinate system. The [calibration guide](/classical/calibration/) explains how a camera measurement becomes a point the arm can reach.
+
+If you need the instant of contact, look for a shared clock. TacClaw-Infinity records fingertip signals alongside images and gripper paths <Cite id="tacclaw-infinity-2026" />. A dataset name alone can be misleading. RoboMIND 2.0 reports over 310,000 physical trajectories, of which 12,000 have extra touch data <Cite id="robomind-2-2025" />.
+
+FineART annotates parts of bimanual demonstrations, so you can start with the transfer itself <Cite id="fineart-2026" />. When sampling across robot designs in RoboCOIN, check that the receiving gripper can close on the object while the giver is still holding it <Cite id="robocoin-2025" />. With articulated hands, matching joint numbers across designs can give different motions. HanToken uses finger identity and the joint’s position along the finger to match them <Cite id="hantoken-2026" />.
+
+Finally, check who controlled the partner. In a study with 32 participants packing kits, the researchers filmed people working with a robot and with another person. The recordings let them classify failures that solo evaluations leave out <Cite id="kitting-collaboration-2026" />.
+
+A simulator such as RoboTwin 2.0 can generate variations in the scene <Cite id="robotwin-2-2025" />. Keep the scene fixed for one more test. Give the receiving arm a delay that never appeared in the demonstrations. Advance the recording to the instant the first hand opens. Is there anything underneath the microphone?

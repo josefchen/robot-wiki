@@ -221,6 +221,27 @@ const questions: readonly ArticleQuestion[] = [
     answerExcerpt: 'AA-Robotics gave partial credit. GPT-6.3 Astra averaged 96 points out of 100. Robocurve scored each attempt as a pass or a failure. Only bottle trials 10 and 17 passed, giving 2 passes in 120 attempts.',
     citations: ['aa-robotics-2026', 'aa-robotics-astra-2026', 'six-easy-tasks-2026', 'six-easy-runs-2026'],
   },
+  {
+    label: 'How can you test whether a robot counts pickups or watches the clock?',
+    href: '/frontier/robot-memory/#the-five-second-pause',
+    searchPhrases: ['robot memory test', 'RoboMME counting', 'PickXtimes'],
+    answerExcerpt: 'Pause the robot twice for five seconds without changing the cube. It completed 47 of 50 simulated runs normally, 16 with the pauses recorded and 45 when its memory skipped them.',
+    citations: ['clock-memory-2026', 'robomme-2026'],
+  },
+  {
+    label: 'When does asking a person for help improve the robot’s results?',
+    href: '/data-hardware/robot-interventions/#how-many-rescues-would-break-even',
+    searchPhrases: ['robot intervention rate', 'robot handoff to operator', 'Push-T alarm'],
+    answerExcerpt: 'In one set of 150 simulated runs, 20 of the 45 jobs flagged for help would have succeeded unaided. A helper would need 21 finishes to improve the total, before accounting for time.',
+    citations: ['knowing-when-to-yield-2026'],
+  },
+  {
+    label: 'How can a robot pass two thirds of its handoffs and finish only 40% of jobs?',
+    href: '/manipulation/bimanual-manipulation/#where-does-a-handoff-end',
+    searchPhrases: ['robot cube handoff', 'DuoBench Transfer-Cube'],
+    answerExcerpt: 'Only nine of the 15 cube attempts reached a shared grip. Six of those nine transfers worked, and all six cubes reached the bowl.',
+    citations: ['duobench-2026'],
+  },
 ];
 
 export const ARTICLE_QUESTIONS_HEADING = 'Questions answered in the articles';

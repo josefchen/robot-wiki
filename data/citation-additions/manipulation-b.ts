@@ -7,6 +7,90 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'collaparte-2026', title: 'Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners',
+    authors: ['Hyeongmin Lee', 'Seonghu Jeon', 'Sunghwan Hong', 'Jaeyoon Jung', 'Suhwan Choi', 'Jin Hyeon Kim', 'Seungryong Kim', 'Yunsung Lee'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.17541',
+    url: 'https://arxiv.org/abs/2612.17541v2', type: 'paper',
+  },
+  {
+    id: 'duobench-2026', title: 'DuoBench: A Reproducible Benchmark for Bimanual Manipulation in Simulation and the Real World',
+    authors: ['Tobias Jülg', 'Seongjin Bien', 'Simon Hilber', 'Yannik Blei', 'Pierre Krack', 'Maximilian Li', 'Sven Parusel', 'Rudolf Lioutikov', 'Florian Walter', 'Wolfram Burgard'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2606.11901',
+    url: 'https://arxiv.org/abs/2606.11901v2', type: 'paper',
+  },
+  {
+    id: 'phabs-2026', title: 'PHABS: A Handheld Haptic Device for Force-Annotated Bimanual Teleoperation Data',
+    authors: ['Calvin Joyce', 'Vela Benedicto', 'Jake Honma', 'Thejo Tattala', 'Florian Richter', 'Tania Morimoto', 'Ananya Rao', 'Michael Yip'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.20216',
+    url: 'https://arxiv.org/abs/2612.20216v1', type: 'paper',
+  },
+  {
+    id: 'cooperative-bimanual-grasp-2026', title: 'Learning Cooperative Bimanual Dexterous Grasp of Large Objects with Tactile Sensing',
+    authors: ['Ziming Li', 'Mingxuan Wu', 'Jiaqi Zhang', 'Hongfei Li', 'Yan Gan', 'Deqiang Ouyang', 'Ning Wang'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2608.10383',
+    url: 'https://arxiv.org/abs/2608.10383v3', type: 'paper',
+  },
+  {
+    id: 'bicoord-2026', title: 'BiCoord: A Bimanual Manipulation Benchmark towards Long-Horizon Spatial-Temporal Coordination',
+    authors: ['Xingyu Peng', 'Chen Gao', 'Liankai Jin', 'Annan Li', 'Si Liu'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2604.05831',
+    url: 'https://arxiv.org/abs/2604.05831v1', type: 'paper',
+  },
+  {
+    id: 'pa-bicoop-2026', title: 'PA-BiCoop: A Primary-Auxiliary Cooperative Framework for General Bimanual Manipulation',
+    authors: ['Bai Qicheng', 'Wang Ziru', 'Ma Teli', 'Dai Guang', 'Wang Jingdong', 'Wang Mengmeng'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2606.28192',
+    url: 'https://arxiv.org/abs/2606.28192v1', type: 'paper',
+  },
+  {
+    id: 'equibim-2026', title: 'EquiBim: Learning Symmetry-Equivariant Policy for Bimanual Manipulation',
+    authors: ['Zhiyuan Zhang', 'Aditya Mohan', 'Seungho Han', 'Wan Shou', 'Dongyi Wang', 'Yu She'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2603.08541',
+    url: 'https://arxiv.org/abs/2603.08541v3', type: 'paper',
+  },
+  {
+    id: 'symbolic-bimanual-costs-2026', title: 'Closed-Loop Symbolic Cost Learning for Bimanual Trajectory Optimization',
+    authors: ['Alinjar Dan', 'Iryna Hurova', 'Arun Kumar Singh', 'Karl Kruusamäe'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.18632',
+    url: 'https://arxiv.org/abs/2612.18632v1', type: 'paper',
+  },
+  {
+    id: 'duo-coordination-2026', title: 'Duo: Towards Spatiotemporal Action Coordination in Bimanual Policies',
+    authors: ['Zhimu Zhou', 'Yuqi Yang', 'Yixin Lin', 'Junsen Zhang', 'Jian Zhao', 'Jiayu Zhong', 'Jiaxun Sun', 'Bingxin Wang', 'Binhua Zuo', 'Bo Zhao'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2611.32108',
+    url: 'https://arxiv.org/abs/2611.32108v1', type: 'paper',
+  },
+  {
+    id: 'dynamac-2026', title: 'One Hand Watches The Other: Dynamic Multi-Agent Cooperation for Sample-Efficient Bimanual Manipulation in Dynamic Environments',
+    authors: ['Jan Ole von Hartz', 'Abhinav Valada', 'Joschka Boedecker'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2607.22119',
+    url: 'https://arxiv.org/abs/2607.22119v1', type: 'paper',
+  },
+  {
+    id: 'bicompodiff-2026', title: 'Grasp, Handover, Rotate: Bimanual Object Reorientation via Compositional Diffusion and Energy-Based Optimization',
+    authors: ['Wun Lam Yeung', 'Wenjun Liu', 'Yui Cheung Yu', 'Zhengyan Lambo Qin', 'Qijin She', 'Heng Li', 'Ziqi Wang', 'Ping Tan'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2607.21341',
+    url: 'https://arxiv.org/abs/2607.21341v1', type: 'paper',
+  },
+  {
+    id: 'human-handover-reach-2026', title: 'Modeling Direction-Conditioned Human Reaching Prediction for Object Handover',
+    authors: ['Muhammad Akmal Mohammed Zaffir', 'Sumitaka Honji', 'Takahiro Wada'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.21302',
+    url: 'https://arxiv.org/abs/2612.21302v1', type: 'paper',
+  },
+  {
+    id: 'hantoken-2026', title: 'HanToken: Compact Visuomotor Policies for Bimanual Dexterous Imitation',
+    authors: ['Yanan Zhou', 'Zhaoyan Qian', 'Zihao Li', 'Weiming Zhi'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.12561',
+    url: 'https://arxiv.org/abs/2612.12561v1', type: 'paper',
+  },
+  {
+    id: 'kitting-collaboration-2026', title: 'Human-Robot Collaboration Performance and Failure Taxonomy in Generative Visuomotor Models',
+    authors: ['Amanuel Ergogo', 'Grant Henderson', 'Miguel Mateo Osorio Vela', 'Vidhi Mudaliar', 'Zhao Han'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.19197',
+    url: 'https://arxiv.org/abs/2612.19197v1', type: 'paper',
+  },
+  {
     id: 'anyh-2026', title: 'AnyH: One Action-Chunking Policy for Any Execution Horizon',
     authors: ['Guian Fang', 'Hai Ci', 'Mike Zheng Shou'], year: 2026,
     venue: 'arXiv preprint', arxiv: '2612.04360', url: 'https://arxiv.org/abs/2612.04360', type: 'paper',

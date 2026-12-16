@@ -37,6 +37,9 @@ describe('article question directory', () => {
       expect.stringMatching(/95% success on LIBERO.*camera view/),
       expect.stringMatching(/robot-use agent do/),
       expect.stringMatching(/GPT-6\.3 Astra.*96 points.*2 of 120/),
+      expect.stringMatching(/robot counts pickups/),
+      expect.stringMatching(/asking a person for help/),
+      expect.stringMatching(/two thirds of its handoffs/),
     ]);
     const machineSection = buildLlmsTxt(input).split(`## ${ARTICLE_QUESTIONS_HEADING}\n\n`)[1].split('\n\n')[0];
     expect(machineSection.split('\n')).toEqual(links.map(({ label, href }, i) => {
