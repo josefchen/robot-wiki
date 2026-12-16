@@ -20,6 +20,14 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-16', domain: 'frontier', slug: 'humanoid-robots', note: 'New overview of humanoid makers, training and deployments.' },
+  { date: '2026-12-16', domain: 'data-hardware', slug: 'tactile-sensing', note: 'New overview of robot touch sensors and their measured gains.' },
+  { date: '2026-12-16', domain: 'data-hardware', slug: 'actuators-and-motors', note: 'New overview of joint motors, gearing and force limits.' },
+  { date: '2026-12-16', domain: 'rl-sim2real', slug: 'robot-simulators', note: 'New overview comparing physics simulators for robot learning.' },
+  { date: '2026-12-16', domain: 'classical', slug: 'slam-and-localization', note: 'New overview of mapping, odometry and loop closure.' },
+  { date: '2026-12-16', domain: 'manipulation', slug: 'mobile-manipulation', note: 'New overview of mobile manipulators in homes and warehouses.' },
+  { date: '2026-12-16', domain: 'manipulation', slug: 'gemini-robotics', note: 'New page on Google DeepMind\'s Gemini Robotics models.' },
+  { date: '2026-12-16', domain: 'manipulation', slug: 'nvidia-gr00t', note: 'New page on NVIDIA\'s GR00T models and Isaac stack.' },
   { date: '2026-12-16', domain: 'data-hardware', slug: 'evaluation-crisis', note: 'Takes in task scoring, success detectors and instruction tests.' },
   { date: '2026-12-16', domain: 'frontier', slug: 'reliability-gap', note: 'Takes in the page on robots asking for help.' },
   { date: '2026-12-16', domain: 'manipulation', slug: 'hierarchical', note: 'Takes in the page on robot memory.' },

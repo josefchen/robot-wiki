@@ -1,0 +1,150 @@
+---
+title: "Humanoid Robots"
+description: "The main humanoid robots, their prices and production plans, how they learn to walk and handle objects, and what deployments show."
+domain: frontier
+slug: humanoid-robots
+order: 8
+status: published
+lastReviewed: "2026-12-16"
+citations:
+  - ifr-service-robots-2026
+  - agibot-omdia-ranking-2026
+  - agibot-omdia-2026
+  - sag-humanoid-shipments-q3-2026
+  - brooks-dexterity-2025
+  - noetix-bumi-2025
+  - bjnews-noetix-bumi-2025
+  - noetix-bumi-page-2026
+  - unitree-r1-2026
+  - unitree-g1-2026
+  - unitree-h2-2026
+  - 1x-order-2026
+  - 1x-neo-factory-2026
+  - bd-atlas-2026
+  - bd-rmac-2026
+  - figure-03-2025
+  - figure-botq-2025
+  - agility-digit-5-2026
+  - agility-nasdaq-listing-2026
+  - tesla-q3-2026-update
+  - tesla-q3-2026-call
+  - gemini-robotics-2-2026
+  - ubtech-walker-s2-2026
+  - ubtech-interim-2026
+  - fourier-gr3-docs-2026
+  - seo-2025
+  - agility-wbc-2025
+  - asap-2025
+  - asimov-locomotion-2026
+  - bd-atlas-hard-work-2026
+  - omniretarget-2025
+  - beyondmimic-2025
+  - helix-02-2026
+  - gmr-retargeting-2025
+  - paxton-robot-sports-2026
+  - helix-2025
+  - gr00t-n1-7-release-2026
+  - isaac-gr00t-repo-2026
+  - groot-wbc-2026
+  - gr00t-2-2026
+  - helix-2-5-2026
+  - pi-olympics-2025
+  - holson-pi-deep-dive-2026
+  - bi-agility-ipo-2026
+  - figure-bmw-production-2025
+  - forbes-adcock-figure-2026
+  - figure-f02-decommission-2026
+  - bi-figure-livestream-2026
+  - gemini-robotics-2-5-2026
+  - morgan-stanley-pr-problem-2026
+  - bessemer-robotics-2026
+  - hanley-zero-numerators-1983
+  - unitree-prospectus-2026
+  - hurst-spectrum-2026
+  - iso-cd-25785-1
+  - fcc-covered-list-robots-2026
+seeAlso:
+  - "rl-sim2real/humanoid-wbc"
+  - "rl-sim2real/legged-locomotion"
+  - "frontier/dexterity"
+  - "data-hardware/industrial-deployment"
+---
+
+A humanoid robot is a robot shaped like a person, with a head, a torso, two arms and usually two legs. It is built to work in buildings and with tools designed for people. The International Federation of Robotics counts about 7,000 full-size humanoids sold in 2025, often for work that still requires human teleoperation <Cite id="ifr-service-robots-2026" />.
+
+<Image id="atlas-electric-hyundai-goyang-2026" />
+
+## Makers build for volume before the work is proven
+
+Shipment counts depend on the counter. Omdia counts about 13,000 humanoids shipped in 2025, 5,168 of them from AgiBot <Cite id="agibot-omdia-ranking-2026" />, with mobile manipulators included <Cite id="agibot-omdia-2026" />. SAG estimates 16,500 shipped in the third quarter of 2026, up 347% on a year earlier <Cite id="sag-humanoid-shipments-q3-2026" />.
+
+Rodney Brooks argues that purpose-built machines win on cost and reliability for any prespecified task <Cite id="brooks-dexterity-2025" />.
+
+Prices and plans below are the makers' own statements ([hardware taxonomy](/data-hardware/hardware-taxonomy/)).
+
+| Maker | Robot | What the sources state |
+| --- | --- | --- |
+| Noetix | Bumi | ¥9,998, about \$1,400, presale from October 2025 <Cite id="noetix-bumi-2025" /> <Cite id="bjnews-noetix-bumi-2025" />; 21 degrees of freedom <Cite id="noetix-bumi-page-2026" /> |
+| Unitree | R1 AIR and R1 | \$4,900 and \$5,900 <Cite id="unitree-r1-2026" /> |
+| Unitree | G1 | \$13,500 base; 23 powered joints on the standard model <Cite id="unitree-g1-2026" /> |
+| Unitree | H2 | \$29,900 <Cite id="unitree-h2-2026" /> |
+| 1X | NEO | \$20,000 or \$499 a month, US deliveries from 2026 <Cite id="1x-order-2026" />; capacity for 10,000 a year as of April 2026 <Cite id="1x-neo-factory-2026" /> |
+| Boston Dynamics | Atlas (electric) | 56 degrees of freedom <Cite id="bd-atlas-2026" />; 25,000 units planned for Hyundai plants and a US factory for 30,000 robots a year <Cite id="bd-rmac-2026" /> |
+| Figure | Figure 03 | Designed for high-volume manufacturing <Cite id="figure-03-2025" />; BotQ's first line makes up to 12,000 a year <Cite id="figure-botq-2025" /> |
+| Agility | Digit 5 | Lifts up to 50 lb (22.7 kg), generally available by the end of 2027 <Cite id="agility-digit-5-2026" />; over \$300 million in orders subject to contract milestones <Cite id="agility-nasdaq-listing-2026" /> |
+| Tesla | Optimus | Production began on high-volume Fremont lines, with no unit count or customers <Cite id="tesla-q3-2026-update" />; outside deliveries expected around the end of 2027 <Cite id="tesla-q3-2026-call" /> |
+| Apptronik | Apollo 2 | Driven "from feet to fingertips" by one Gemini Robotics 2 checkpoint <Cite id="gemini-robotics-2-2026" /> |
+| UBTECH | Walker S2 | Swaps its own battery within three minutes, the company says <Cite id="ubtech-walker-s2-2026" />; UBTECH sold 921 full-size humanoids in the first half of 2026 <Cite id="ubtech-interim-2026" /> |
+| Fourier | GR-3 | Up to 55 actuators, counting optional 12-DoF hands <Cite id="fourier-gr3-docs-2026" /> |
+
+## Walking policies are trained in simulation
+
+Humanoids inherited their [legged locomotion](/rl-sim2real/legged-locomotion/) recipe from quadrupeds. FastSAC trains humanoid walking in 15 minutes on one gaming GPU <Cite id="seo-2025" />.
+
+Agility's Digit controller has under one million parameters and trains in three or four days while simulating decades of experience. Its policies transfer zero-shot to the real robot <Cite id="agility-wbc-2025" />.
+
+ASAP narrows the [sim-to-real gap](/rl-sim2real/sim2real-transfer/) by aligning its simulator with rollouts recorded on a Unitree G1 <Cite id="asap-2025" />. Modeling Asimov 1's two-motor ankle linkage cut its forward-walking ankle-roll gap between simulation and hardware from 0.0995 to 0.0200 rad <Cite id="asimov-locomotion-2026" />. Boston Dynamics builds Atlas from rotary actuators "much easier to represent well in simulation" <Cite id="bd-atlas-hard-work-2026" />.
+
+## Whole-body controllers imitate human motion
+
+[Whole-body control](/rl-sim2real/humanoid-wbc/) commands every joint at once, so the robot keeps its balance while it walks and handles objects. The common method trains a policy in simulation to imitate human motion [retargeted](/rl-sim2real/motion-retargeting/) to the robot's body <Cite id="omniretarget-2025" />.
+
+BeyondMimic performs cartwheels, flip-kicks and sprints on real hardware with one shared setup and no fine-tuning <Cite id="beyondmimic-2025" />. Figure's S0 layer, a 10-million-parameter network, trained on more than 1,000 hours of retargeted human motion in over 200,000 parallel simulated environments <Cite id="helix-02-2026" />.
+
+Human and robot proportions differ, so copied joint angles leave the robot's feet floating or sinking. These artifacts hurt most on long or fast motions <Cite id="gmr-retargeting-2025" />. Many sports demos still sense the ball with external motion capture, as Chris Paxton of Agility Robotics points out <Cite id="paxton-robot-sports-2026" />.
+
+## Generalist models steer the body from above
+
+Figure's [Helix](/manipulation/generalist-policies/) splits control in two. A 7-billion-parameter vision-language model updates 7 to 9 times a second. A smaller policy sets wrist, finger, torso and head targets 200 times a second <Cite id="helix-2025" />.
+
+NVIDIA's GR00T N1.7 is a 3-billion-parameter <Term id="vision-language-action-model">vision-language-action model</Term> in early access since April 2026 <Cite id="gr00t-n1-7-release-2026" />. It emits latent action tokens, which the separate GEAR-SONIC controller decodes into joint commands 50 times a second <Cite id="isaac-gr00t-repo-2026" /> <Cite id="groot-wbc-2026" />.
+
+GR00T 2 (November 2026) pretrained on 402,730 hours of first-person human video, 10,184 of handheld-gripper data and 23,500 of robot demonstrations <Cite id="gr00t-2-2026" />. Pretrained on Figure's Index human videos, Helix 2.5 succeeded on 56% of tasks in 30 unseen homes, against 9% from scratch <Cite id="helix-2-5-2026" />.
+
+One Gemini Robotics 2 checkpoint controls Apollo 2 and a two-armed Franka Duo. On Apollo it picked from a shelf 76.3% of the time and from the floor 45.7%, with no trial count <Cite id="gemini-robotics-2-2026" />.
+
+On 11 tasks from Benjie Holson's Humanoid Olympics, Physical Intelligence's fine-tuned model reached 52% average success <Cite id="pi-olympics-2025" />. It won the key event by passing the keys between two grippers <Cite id="holson-pi-deep-dive-2026" />.
+
+## Deployments report hours, not success rates
+
+Agility reports 65,000+ operational hours for Digit and about 98% accuracy while on-task over 100,000 totes at one GXO site <Cite id="agility-digit-5-2026" />. Its 2025 revenue was \$1.8 million against a \$138.1 million net loss <Cite id="bi-agility-ipo-2026" />.
+
+Over 11 months at BMW, Figure reported 1,250+ hours and 90,000+ parts but no achieved rate against its 99%+ per-shift success target <Cite id="figure-bmw-production-2025" />. BMW told Forbes only one Figure robot worked at a time <Cite id="forbes-adcock-figure-2026" />, and the F.02 fleet was retired by September 2026 <Cite id="figure-f02-decommission-2026" />.
+
+Figure's 200-hour livestreamed logistics run published no success rate <Cite id="helix-2-5-2026" />, and a stuck robot was reset during it <Cite id="bi-figure-livestream-2026" />.
+
+Gemini Robotics 2.5 kitted car parts on Apollo 2 at 96% in a proof of concept with Mercedes-Benz <Cite id="gemini-robotics-2-5-2026" />. Atlas has trained at a Georgia plant since September 2026 to sequence parts for Hyundai, with component assembly expected by 2030 <Cite id="bd-rmac-2026" />.
+
+Morgan Stanley says investors "are increasingly looking for tangible evidence of real-world return on investment" <Cite id="morgan-stanley-pr-problem-2026" /> ([industrial deployment](/data-hardware/industrial-deployment/)).
+
+## Reliability, hands, cost and safety remain open
+
+Bessemer Venture Partners puts a demo at 80% success and a product at 99.9% <Cite id="bessemer-robotics-2026" />. With zero failures in n trials, the 95% upper bound on the failure rate is about 3/n <Cite id="hanley-zero-numerators-1983" />. Showing 99.9% therefore takes about 3,000 straight successes ([reliability gap](/frontier/reliability-gap/)).
+
+Elon Musk calls the hand the hardest problem and ties outside Optimus deliveries to fixing it <Cite id="tesla-q3-2026-call" />. With SharpaWave hands, Apollo 2 unscrewed a light bulb in 92% of attempts and screwed one in on 36% <Cite id="gemini-robotics-2-2026" /> ([dexterity](/frontier/dexterity/)).
+
+Unitree's revenue rose 68.49% year on year in the first quarter of 2026, while adjusted net profit fell 52.55% <Cite id="unitree-prospectus-2026" />.
+
+Insurers and regulators kept Digit 4 behind barriers. Digit 5 sets down its load, sits and cuts motor power before a person can touch it. Its added bulk means it can no longer run or jump <Cite id="hurst-spectrum-2026" />.
+
+The humanoid standard ISO/CD 25785-1 is still a committee draft <Cite id="iso-cd-25785-1" />. Since July 2026, the FCC's Covered List has blocked new US authorization for foreign-made mobile robots, including humanoids <Cite id="fcc-covered-list-robots-2026" /> ([safety and assurance](/frontier/safety-and-assurance/)).

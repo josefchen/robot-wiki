@@ -63,6 +63,18 @@
     "words": 880,
     "minutes": 4
   },
+  "manipulation/mobile-manipulation": {
+    "words": 1134,
+    "minutes": 6
+  },
+  "manipulation/gemini-robotics": {
+    "words": 1239,
+    "minutes": 6
+  },
+  "manipulation/nvidia-gr00t": {
+    "words": 1437,
+    "minutes": 7
+  },
   "rl-sim2real/rl-for-robotics": {
     "words": 1537,
     "minutes": 8
@@ -92,12 +104,16 @@
     "minutes": 6
   },
   "rl-sim2real/reward-design-mpc": {
-    "words": 1967,
+    "words": 1966,
     "minutes": 10
   },
   "rl-sim2real/offline-rl": {
     "words": 1461,
     "minutes": 7
+  },
+  "rl-sim2real/robot-simulators": {
+    "words": 1253,
+    "minutes": 6
   },
   "world-models/taxonomy": {
     "words": 1683,
@@ -171,6 +187,14 @@
     "words": 1225,
     "minutes": 6
   },
+  "data-hardware/tactile-sensing": {
+    "words": 1156,
+    "minutes": 6
+  },
+  "data-hardware/actuators-and-motors": {
+    "words": 1240,
+    "minutes": 6
+  },
   "classical/kinematics": {
     "words": 1522,
     "minutes": 8
@@ -211,6 +235,10 @@
     "words": 834,
     "minutes": 4
   },
+  "classical/slam-and-localization": {
+    "words": 1279,
+    "minutes": 6
+  },
   "frontier/reliability-gap": {
     "words": 1337,
     "minutes": 7
@@ -238,6 +266,10 @@
   "frontier/agentic-robotics": {
     "words": 1075,
     "minutes": 5
+  },
+  "frontier/humanoid-robots": {
+    "words": 1216,
+    "minutes": 6
   },
   "adjacent/autonomous-vehicles": {
     "words": 1966,

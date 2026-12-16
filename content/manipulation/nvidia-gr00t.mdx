@@ -1,0 +1,136 @@
+---
+title: "NVIDIA GR00T and Isaac"
+description: "NVIDIA's GR00T robot foundation models from N1 to GR00T 2, with the Isaac simulators, Cosmos video models and Jetson Thor computers around them."
+domain: manipulation
+slug: nvidia-gr00t
+order: 19
+status: published
+lastReviewed: "2026-12-16"
+citations:
+  - gr00t-n1-2025
+  - gr00t-2-2026
+  - isaac-gym-2021
+  - orbit-2023
+  - isaac-lab-2025
+  - gr00t-n1-checkpoint-2025
+  - gr00t-n1-5-2025
+  - gaussian-action-readout-2026
+  - gr00t-n1-6-2025
+  - nvidia-gtc-gr00t-n2-2026
+  - gr00t-n1-7-release-2026
+  - isaac-gr00t-repo-2026
+  - gr00t-n17-checkpoint-2026
+  - groot-wbc-2026
+  - nvidia-corl-gr00t-2-2026
+  - cosmos-predict2-5-2025
+  - gr00t-2-december-access-2026
+  - open-h-embodiment-2026
+  - helix-2025
+  - sonic-2025
+  - fan-robotics-end-game-2026
+  - dreamzero-2026
+  - isaac-lab-3-ea-2026
+  - isaac-lab-3-0-2026
+  - gpusimbench-2026
+  - cosmos-transfer1-2025
+  - cosmos-interactive-sim-2026
+  - nvidia-cosmos-3-launch-2026
+  - cosmos3-interactive-sim-2026
+  - egoscale-2026
+  - human-1m-100k-2026
+  - flora-2026
+  - zero-hlm-2026
+  - wam-robustness-2026
+  - cosmos-policy-2026
+  - jetson-thor-2026
+  - nvidia-jetson-thor-available-2025
+  - nvidia-jetson-faq
+  - jetson-ai-lab-openpi-thor
+  - vla-hwbench-2026
+  - world-model-survey-2026
+  - cosmos-predict2-perf-2025
+seeAlso:
+  - "manipulation/generalist-policies"
+  - "manipulation/vla-models"
+  - "world-models/generative-video"
+  - "rl-sim2real/parallel-sim-rl"
+---
+
+NVIDIA GR00T is a family of robot foundation models. Its releases run from the GR00T N1 vision-language-action model of March 2025 to the GR00T 2 world action model of November 2026 <Cite id="gr00t-n1-2025" /> <Cite id="gr00t-2-2026" />. Isaac is NVIDIA's line of GPU robot simulators, from Isaac Gym to Isaac Lab <Cite id="isaac-gym-2021" /> <Cite id="orbit-2023" /> <Cite id="isaac-lab-2025" />.
+
+<Image id="gr00t-n1-gr1-tasks-2025" />
+
+## GR00T moved from a VLA to a world action model
+
+| Release | What it adds | Weights, speed or result |
+| --- | --- | --- |
+| N1, March 2025 <Cite id="gr00t-n1-2025" /> | Vision-language model plus a diffusion action module; body-specific encoders <Cite id="gr00t-n1-2025" /> | Open 2-billion-parameter checkpoint <Cite id="gr00t-n1-checkpoint-2025" />; language at 10 Hz, actions at 120 Hz; a 16-action chunk in 63.9 ms <Cite id="gr00t-n1-2025" /> |
+| N1.5 | Freezes the whole vision-language backbone <Cite id="gr00t-n1-5-2025" /> | 68 ms per policy call on an RTX 4090, 43 ms with Gaussian Action Readout, measured by its authors <Cite id="gaussian-action-readout-2026" /> |
+| N1.6 | Unfreezes the top 4 layers; actions relative to the current state for most bodies; real-time chunking <Cite id="gr00t-n1-6-2025" /> | Beat N1.5 in simulation and on three real robots, NVIDIA reports <Cite id="gr00t-n1-6-2025" /> |
+| N2 preview, March 2026 <Cite id="nvidia-gtc-gr00t-n2-2026" /> | Built on DreamZero <Cite id="nvidia-gtc-gr00t-n2-2026" /> |  |
+| N1.7, April 2026, early access <Cite id="gr00t-n1-7-release-2026" /> | 3 billion parameters; human and robot motion as relative hand positions <Cite id="isaac-gr00t-repo-2026" /> | Apache 2.0 code, NVIDIA Open Model License weights <Cite id="gr00t-n17-checkpoint-2026" />; latent action tokens for the GEAR-SONIC controller at 50 Hz <Cite id="groot-wbc-2026" /> |
+| GR00T 2, November 2026 <Cite id="gr00t-2-2026" /> | One diffusion transformer predicts video and actions; built on Cosmos-Predict2.5 <Cite id="nvidia-corl-gr00t-2-2026" /> <Cite id="cosmos-predict2-5-2025" /> | Early access still forthcoming in December 2026 <Cite id="gr00t-2-december-access-2026" />; 2-billion-parameter Turbo on a Unitree G1's onboard Thor, 124 ms per 1.6-second chunk, planned about once a second for a 50 Hz controller <Cite id="gr00t-2-2026" /> |
+
+Released weights can differ from the ones a paper measured. The published suturing scores of GR00T-H, a surgical model, belong to its N1.6-based version <Cite id="open-h-embodiment-2026" />.
+
+## N1 split reasoning and motion across two speeds
+
+GR00T N1 pairs a slow <Term id="vision-language-model">vision-language model</Term> for scene understanding with a fast diffusion model for motion <Cite id="gr00t-n1-2025" />. Its language side runs at 10 Hz and its action module at 120 Hz <Cite id="gr00t-n1-2025" />. Figure's Helix uses the same [two-speed split](/manipulation/hierarchical/), with a 7 to 9 Hz model over a 200 Hz policy <Cite id="helix-2025" />.
+
+Each release changed [how much of the backbone trains](/manipulation/knowledge-insulation/). N1 froze its language part, N1.5 froze all of it, and N1.6 unfroze the top 4 layers <Cite id="gr00t-n1-2025" /> <Cite id="gr00t-n1-5-2025" /> <Cite id="gr00t-n1-6-2025" />. With N1.5, language following on a real GR-1 humanoid rose from 46.6% to 93.3% <Cite id="gr00t-n1-5-2025" />.
+
+N1.6 predicts actions relative to the current state for most bodies. NVIDIA says this is smoother and more accurate, though errors build up on small datasets <Cite id="gr00t-n1-6-2025" />. N1.7 shares relative end-effector motion between [humans and robots](/manipulation/cross-embodiment/) <Cite id="isaac-gr00t-repo-2026" />.
+
+On humanoids, N1.7 emits <Term id="latent-action">latent action</Term> tokens. NVIDIA's GEAR-SONIC [whole-body controller](/rl-sim2real/humanoid-wbc/) decodes them into joint commands 50 times a second <Cite id="isaac-gr00t-repo-2026" /> <Cite id="groot-wbc-2026" />. SONIC learned from 700 hours of motion capture <Cite id="sonic-2025" />.
+
+## GR00T 2 predicts video and actions together
+
+GR00T 2 is a <Term id="world-action-model">world action model</Term>, in which one diffusion transformer predicts actions and video <Cite id="gr00t-2-2026" />. It builds on NVIDIA's Cosmos-Predict2.5 [video model](/world-models/generative-video/) <Cite id="nvidia-corl-gr00t-2-2026" /> <Cite id="cosmos-predict2-5-2025" />.
+
+A reasoning agent directs the model and repairs dropped parts with code skills. NVIDIA post-trains GR00T 2 on real robots and inside a world model <Cite id="gr00t-2-2026" />. NVIDIA's Jim Fan argues that world action models will replace VLAs <Cite id="fan-robotics-end-game-2026" />.
+
+The earlier N2 preview built on DreamZero, a 14-billion-parameter video model that controls a robot seven times a second <Cite id="nvidia-gtc-gr00t-n2-2026" /> <Cite id="dreamzero-2026" />.
+
+## Isaac, Cosmos and human video supply the data
+
+GR00T N1 mixed real and simulated robot data. For it, NVIDIA generated 780,000 simulated trajectories, equal to 6,500 hours of human demonstration, in 11 hours <Cite id="gr00t-n1-2025" />. Isaac Lab Mimic, one of several [data generators](/world-models/generative-sim/), recombines subtask segments from as little as one demonstration for new object poses <Cite id="isaac-lab-2025" />.
+
+Isaac Gym (2021) ran network and physics [on one GPU](/rl-sim2real/parallel-sim-rl/), reporting a 2 to 3 orders of magnitude speedup over CPU simulators <Cite id="isaac-gym-2021" />. Orbit, a framework on Isaac Sim, became Isaac Lab <Cite id="orbit-2023" /> <Cite id="isaac-lab-2025" />. Isaac Lab 3.0, released in October 2026, runs one task API over PhysX or Newton <Cite id="isaac-lab-3-ea-2026" /> <Cite id="isaac-lab-3-0-2026" />.
+
+NVIDIA reports Isaac Lab 3.0 with Newton at up to 2.5 times the throughput of Isaac Lab 2.3 with PhysX on camera-based dexterity <Cite id="nvidia-corl-gr00t-2-2026" />. GPUSimBench found that batched execution in Isaac Lab adds significant variability between runs, even with identical initial conditions <Cite id="gpusimbench-2026" />.
+
+Cosmos-Transfer1 generates only appearance, from segmentation, depth and edge maps <Cite id="cosmos-transfer1-2025" />. A November 2026 Cosmos framework renders from an external simulator's physical state, so the engine keeps the dynamics <Cite id="cosmos-interactive-sim-2026" />.
+
+NVIDIA released Cosmos 3 in May 2026 to do planning, policy and action prediction in one model instead of three <Cite id="nvidia-cosmos-3-launch-2026" />. Open checkpoints that simulate YAM and AgiBot two-arm robots followed in November 2026 <Cite id="cosmos3-interactive-sim-2026" />.
+
+N1.7 pretrained on 20,000 hours of EgoScale first-person video <Cite id="isaac-gr00t-repo-2026" />. Across EgoScale models trained on 1,000 to 20,000 hours, average task completion on hardware rose from 0.30 to 0.71 <Cite id="egoscale-2026" />.
+
+GR00T 2 pretrained on 402,730 hours of first-person human video, 10,184 hours from handheld grippers and 23,500 hours of teleoperation. [Robot teleoperation](/data-hardware/data-bottleneck/) is 5.4% of those 436,414 hours <Cite id="gr00t-2-2026" />.
+
+NVIDIA opened 100,000 of the video hours as Human-1M-100K under CC BY 4.0 <Cite id="human-1m-100k-2026" />. NVIDIA runs FLORA, which labels GR00T training data, at up to 200,000 hours a day on 512 GB300 GPUs <Cite id="flora-2026" />.
+
+## NVIDIA measured most of these results itself
+
+| Test | Measured by | Result |
+| --- | --- | --- |
+| GR00T 2, 50 tasks new to the Dexter robot | NVIDIA | 40% with no Dexter demonstrations, 71% after one, 95% after five <Cite id="gr00t-2-2026" /> |
+| GR00T 2, YAM arm trained only on UMI or DexUMI data, conveyor sorting | NVIDIA | 86% of objects, against 28% for N1.7 and 0% for π0.5 <Cite id="gr00t-2-2026" /> <Cite id="nvidia-corl-gr00t-2-2026" /> |
+| GR00T 2 with its repairing agent, three toy assemblies on a YAM arm | NVIDIA | 97 or 98 of 100 each, against 71 to 84 with the policy alone <Cite id="gr00t-2-2026" /> |
+| GR00T 2, real-arm RL on three insertions | NVIDIA | From 40 to 76% after supervised post-training up to 88 to 96% <Cite id="gr00t-2-2026" /> |
+| GR00T 2, filter-paper funnel lining taught only by gloved people | NVIDIA | 65% on a two-handed robot <Cite id="gr00t-2-2026" /> |
+| DreamZero on an AgiBot G1, familiar tasks with new objects and scenes | NVIDIA | 62.2% task progress, against 27.4% for the strongest pretrained VLA <Cite id="dreamzero-2026" /> |
+| N1.7 on a Unitree G1, three tasks, 100 real demonstrations each | Zero-HLM's authors | 46.7%, 23% in shifted setups; Zero-HLM from 800 simulated demonstrations, 66.7% and 69% <Cite id="zero-hlm-2026" /> |
+| Cosmos Policy on perturbed LIBERO-Plus, in simulation | A robustness study | 82.2% <Cite id="wam-robustness-2026" />, against 98.5% its authors report on LIBERO <Cite id="cosmos-policy-2026" /> |
+| GR00T-H, surgical subtasks and suturing | GR00T-H's authors | About 64% across 29 subtasks on excised pig tissue, 10 attempts each; 5 of 20 full SutureBot sequences on a silicone pad <Cite id="open-h-embodiment-2026" /> |
+
+NVIDIA chose the 50 [few-shot tasks](/frontier/generalization/) because five Dexter demonstrations reached at least 80%, so the 95% "is high partly by construction" <Cite id="gr00t-2-2026" />. [Progress scores](/frontier/reliability-gap/) can hide failure. In the same report, a toy-truck policy trained on about 20 demonstrations scored 81 of 100 for progress but finished 1 of 10 trials <Cite id="gr00t-2-2026" />.
+
+The human-video gain rests on one training run per setting. With 45% of samples from Dexter, more human video raised its finish rate from 27% to 41%, over 216 attempts per model <Cite id="gr00t-2-2026" />.
+
+## Jetson Thor runs the policy on the robot
+
+Jetson Thor has up to 7.5 times the AI compute of Jetson Orin <Cite id="jetson-thor-2026" /> <Cite id="nvidia-jetson-thor-available-2025" />. The T5000 module delivers 2,070 sparse FP4 TFLOPS with 128 GB of memory at 40 to 130 W <Cite id="jetson-thor-2026" />. The developer kit cost \$3,499 at its August 2025 launch and now costs \$5,499 <Cite id="nvidia-jetson-thor-available-2025" /> <Cite id="nvidia-jetson-faq" />.
+
+NVIDIA also runs π0.5 on Jetson AGX Thor, in about 132 ms or 49 ms at reduced precision <Cite id="jetson-ai-lab-openpi-thor" />. Across 18 open VLAs on Thor, VLA-HWBench found size explained at most 15% of latency differences. Few-step flow models kept up with the [control rate](/manipulation/realtime-execution/) and token-by-token decoders did not <Cite id="vla-hwbench-2026" />.
+
+World-model policies cost far more compute than VLAs <Cite id="world-model-survey-2026" />. NVIDIA measured Cosmos Predict2's 14-billion-parameter Video2World at about 85 seconds per 480p clip on a GB200 <Cite id="cosmos-predict2-perf-2025" />.
