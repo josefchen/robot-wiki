@@ -20,6 +20,15 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-16', domain: 'data-hardware', slug: 'evaluation-crisis', note: 'Takes in task scoring, success detectors and instruction tests.' },
+  { date: '2026-12-16', domain: 'frontier', slug: 'reliability-gap', note: 'Takes in the page on robots asking for help.' },
+  { date: '2026-12-16', domain: 'manipulation', slug: 'hierarchical', note: 'Takes in the page on robot memory.' },
+  { date: '2026-12-16', domain: 'frontier', slug: 'generalization', note: 'Takes in the page on zero-shot and one-shot transfer.' },
+  { date: '2026-12-16', domain: 'data-hardware', slug: 'data-bottleneck', note: 'Takes in the page on choosing robot training data.' },
+  { date: '2026-12-16', domain: 'rl-sim2real', slug: 'sim2real-transfer', note: 'Takes in the page on testing a digital twin.' },
+  { date: '2026-12-16', domain: 'classical', slug: 'perception', note: 'Takes in the page on lighting and robot vision.' },
+  { date: '2026-12-16', domain: 'classical', slug: 'motion-planning', note: 'Takes in the page on testing robot navigation.' },
+  { date: '2026-12-16', domain: 'manipulation', slug: 'generalist-policies', note: 'Takes in the page on testing a distilled student policy.' },
   { date: '2026-12-16', domain: 'data-hardware', slug: 'data-market', note: 'Rewritten around prices, collector pay, sellers and licenses.' },
   { date: '2026-12-16', domain: 'data-hardware', slug: 'open-source-robotics', note: 'Rewritten as an overview of open releases and their licenses.' },
   { date: '2026-12-12', domain: 'frontier', slug: 'agentic-robotics', note: 'Explains why two physical robot tests score Astra differently.' },

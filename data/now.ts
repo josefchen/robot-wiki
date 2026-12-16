@@ -2311,7 +2311,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     id: 'robojev-video-judge',
     date: '2026-10-24',
     area: 'models',
-    what: 'Josef Chen published a video judge for checking whether a robot finished a task.',
+    what: 'Josef Chen, this wiki’s editor, published a video judge that checks whether a robot finished a task.',
     means: 'At the released cutoff it accepted 106 of 111 successes and eight of 157 failures on the SO-101',
     doesNotMean: 'On 459 recordings from unseen setups, the ten-frame base model ranked outcomes slightly better',
     sourceUrl: 'https://arxiv.org/abs/2610.33718',

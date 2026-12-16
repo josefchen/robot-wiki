@@ -158,7 +158,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
   '/manipulation/bimanual-manipulation/': {
     title: 'Bimanual Manipulation and Robot Handoffs',
     headTerm: 'bimanual manipulation',
-    description: 'Bimanual manipulation depends on when one hand can let go. Delay a microphone handoff, trace a cube transfer and compare two ways to crush an egg.',
+    description: 'Bimanual manipulation: how two-arm robots learn from paired arms, why handoffs fail at the release, and how squeezing breaks fragile objects.',
     queries: ['bimanual manipulation', 'dual arm robot coordination', 'robot handoff timing'],
   },
   '/manipulation/bc-foundations/': {
@@ -596,8 +596,8 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
   '/data-hardware/open-source-robotics/': {
     title: 'Open-Source Robotics Projects',
     headTerm: 'open-source robotics projects',
-    description: 'Find open-source robotics projects by the files they release. Compare ORCA hand designs, RoboJev weights, LeRobot training tools and robot datasets.',
-    queries: ['open-source robotics projects', 'ORCA open source robot hand', 'robo-jev and RoboJEV', 'open robot hardware and policy weights'],
+    description: 'Open-source robotics projects by what they release: robot software and simulators, hardware designs, dataset licenses and model weights.',
+    queries: ['open-source robotics projects', 'ORCA open source robot hand', 'open robot hardware and policy weights'],
   },
   '/data-hardware/research-arms-compared/': {
     title: 'Robotic Arms for Research: SO-101 to Franka FR3',
