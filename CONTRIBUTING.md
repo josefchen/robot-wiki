@@ -27,6 +27,10 @@ jargon in `<Term id="..." />` and give new terms a cited definition in
 References, backlinks, reading time and "See also" are generated; set only
 `seeAlso` in the front matter.
 
+Keep it short. An article opens with what the thing is in at most 60 words
+and stays under 1,000 prose words. Put each claim first with one proof, and
+link sources through `<Cite>`, not inline. The build enforces this.
+
 ## Add a figure
 
 Figures live in `components/interactive/` and follow [docs/design.md](docs/design.md).

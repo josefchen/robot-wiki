@@ -8,7 +8,8 @@ Every check here fails when a reader would get something wrong.
 
 1. Before the export (`prebuild`): content validation (schemas, citations,
    glossary, images, author years, and that each home and hub fact's article
-   cites its source inline), the prose lint over article source, chart
+   cites its source inline), the article budget, the prose lint over article
+   source, chart
    descriptions, motion color tokens, and glyph coverage of the card fonts.
 2. `next build` writes the static export. Reading times are measured from the
    rendered prose; if they moved, the export is built once more.
@@ -18,6 +19,21 @@ Every check here fails when a reader would get something wrong.
    generation.
 4. Last: no callout or aside box in any article, and at least 30 distinct
    sources per article.
+
+## The article budget
+
+`scripts/check-article-budget.ts` holds every article to:
+
+- at most 1,000 prose words and a lead of at most 60 words;
+- sources only through `<Cite>`: no outside links and no commit-pinned
+  links in the prose;
+- at most three "you" or "your";
+- no day-precise dates such as "5 December". Those belong on Robotics now
+  and Recent changes.
+
+Articles that were over a limit when it arrived carry a ceiling in
+`data/article-budget-ceilings.json`. A ceiling only goes down. After cutting
+an article, run `node scripts/check-article-budget.ts --tighten`.
 
 ## Tests
 
