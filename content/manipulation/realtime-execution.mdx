@@ -1,13 +1,12 @@
 ---
 title: "Real-Time Execution"
-description: "Why robots act on plans made a fraction of a second ago, where the milliseconds go, and how policies switch smoothly from one plan to the next."
+description: "How robots keep moving while a policy computes its next actions: where the milliseconds go and how one plan hands over to the next."
 domain: manipulation
 slug: realtime-execution
 order: 10
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-16"
 citations:
-  - frequency-prefix-2026
   - anyh-2026
   - act-aloha-2023
   - pi0-2024
@@ -65,9 +64,7 @@ seeAlso:
 import { ControlLoopBudget } from '@/components/interactive/control-loop-budget';
 import { ExecutionModes } from '@/components/interactive/execution-modes';
 
-At 50 Hz, the robot controller sends a command every 20 ms. An action chunk gives it several commands to play while the policy computes the next chunk from a newer observation. The new chunk must arrive before the queued commands run out.
-
-In the [four-step example in Figure 3](https://arxiv.org/html/2506.07339v2#S2.F3), the controller plays four commands from the old chunk during inference. Real-Time Chunking uses those commands to guide the next chunk. The controller takes its fifth command from that new chunk <Cite id="real-time-chunking-2025" />.
+Real-time execution keeps a robot moving while its policy computes the next actions. The controller plays queued commands from an <Term id="action-chunking">action chunk</Term> on its own clock, one every 20 ms at 50 Hz, while the policy plans from a newer observation. The new chunk must arrive before the queue runs out <Cite id="real-time-chunking-2025" />.
 
 <Image id="rtc-candle-lighting-2025" />
 
@@ -81,13 +78,13 @@ In the [four-step example in Figure 3](https://arxiv.org/html/2506.07339v2#S2.F3
 
 ## Large policies need more than one tick
 
-For large policies, inference exceeds 20 ms; predicting an <Term id="action-chunking">action chunk</Term> of multiple actions alleviates this problem, as the robot executes these actions while the next chunk is being computed <Cite id="real-time-chunking-2025" />. Gemini Robotics has a latency of around 250 ms via the cloud but still controls the robot at 50 Hz using a locally deployed action decoder <Cite id="gemini-robotics-2025" />. GR00T N1 decouples language at 10 Hz from actions at 120 Hz <Cite id="gr00t-n1-2025" />.
+Large policies take longer than 20 ms to infer, so the robot plays a chunk while the next one is computed <Cite id="real-time-chunking-2025" />. Gemini Robotics has about 250 ms of cloud latency but controls the robot at 50 Hz through a local action decoder <Cite id="gemini-robotics-2025" />. GR00T N1 runs language at 10 Hz and actions at 120 Hz <Cite id="gr00t-n1-2025" />.
 
-Following previously generated actions costs most when environments or tasks are dynamic: in VLALagBench, success rates dropped by nearly half with 100 ms of latency in tasks involving moving objects <Cite id="vla-lagbench-2026" />. With a mobile robot running π0.5 <Cite id="pi05-2025" />, the team implementing <Term id="real-time-chunking">Real-Time Chunking</Term> (RTC) found that running the policy accounted for 96.89 ms, resizing images added 11.22 ms, and network latency contributed 21.20 ms <Cite id="real-time-chunking-2025" />.
+Stale actions cost most when objects move. In VLALagBench, 100 ms of latency nearly halved success on tasks with moving objects <Cite id="vla-lagbench-2026" />. On a mobile robot running π0.5 <Cite id="pi05-2025" />, the policy took 96.89 ms, image resizing 11.22 ms and the network 21.20 ms <Cite id="real-time-chunking-2025" />.
 
 ## Onboard computers are the bottleneck
 
-VLA-Perf predicts that even on Jetson Thor <Cite id="jetson-thor-2026" />, with up to 7.5 times the AI compute of its predecessor Orin <Cite id="nvidia-jetson-thor-available-2025" />, π0 can run at 19 Hz at most <Cite id="vla-perf-2026" />.
+VLA-Perf predicts that π0 runs at 19 Hz at most on Jetson Thor <Cite id="vla-perf-2026" />, which has up to 7.5 times the AI compute of Orin <Cite id="jetson-thor-2026" /> <Cite id="nvidia-jetson-thor-available-2025" />.
 
 <Image id="jetson-agx-orin-auledas-2024" />
 
@@ -100,24 +97,19 @@ VLA-Perf predicts that even on Jetson Thor <Cite id="jetson-thor-2026" />, with 
 | OpenVLA, 7B parameters | RTX 4090 | About 6 Hz <Cite id="openvla-2024" />; 26 times the throughput with OFT's parallel decoding <Cite id="openvla-oft-2025" /> |
 | Fast-in-Slow | Eight-action chunks | 117.7 Hz control <Cite id="fast-in-slow-2025" /> |
 
-Latency is affected more by how a model generates actions than by the model size. Among 18 open VLAs on Jetson Thor, model size accounted for up to 15% of latency differences; few-step flow models kept up with the control rate, whereas token-by-token decoders did not <Cite id="vla-hwbench-2026" />. π0.5 quantized to 4-bit maintains 94.04% success on LIBERO-10 on Thor <Cite id="flashrt-pai-2026" />.
+How a model generates actions matters more than its size. Across 18 open VLAs on Jetson Thor, size explained at most 15% of latency differences. Few-step flow models kept up with the control rate and token-by-token decoders did not <Cite id="vla-hwbench-2026" />. π0.5 quantized to 4 bits keeps 94.04% success on LIBERO-10 on Thor <Cite id="flashrt-pai-2026" />.
 
-Offloading inference helps only on a fast network: π0 takes 38.7 ms when offloaded to an RTX 4090 over WiFi 6, compared to 52.6 ms on Jetson Thor and 55.7 ms over 5G <Cite id="vla-perf-2026" />. Physical Intelligence reported connectivity problems with its early cloud API partners <Cite id="pi-api-beta-2026" />.
+Offloading helps only on a fast network. π0 takes 38.7 ms on an RTX 4090 over WiFi 6, 52.6 ms on Jetson Thor and 55.7 ms over 5G <Cite id="vla-perf-2026" />. Physical Intelligence reported connectivity problems with early partners on its cloud API <Cite id="pi-api-beta-2026" />.
 
 ## Inpainting switches chunks without pauses or jerks
 
-Chunks follow the demonstration motions closely, but exhibit delayed responses <Cite id="bidirectional-decoding-2024" />. Executing chunks synchronously leads to stop-and-go motions as the robot waits for new actions to be generated, motions unlike the training data <Cite id="real-time-chunking-2025" />. π0 executes 16 or 25 out of each 50 predicted actions <Cite id="pi0-2024" />; before RTC, PI employed synchronous execution for π0, π0-FAST <Cite id="pi0-fast-2025" />, and π0.5 <Cite id="pi-real-time-chunking-blog-2025" />.
+Chunks track demonstrations closely but react late <Cite id="bidirectional-decoding-2024" />. Synchronous execution waits for each new chunk, producing stop-and-go motion unlike the training data <Cite id="real-time-chunking-2025" />. π0 executes 16 or 25 of each 50 predicted actions <Cite id="pi0-2024" />; PI ran π0, π0-FAST <Cite id="pi0-fast-2025" /> and π0.5 synchronously before RTC <Cite id="pi-real-time-chunking-blog-2025" />.
 
-A robot requests a plan at tick 8. Each tick lasts 20 ms. If computing takes 200 ms, ten more ticks pass before the controller can use the reply at tick 18. While it waits, it can pause or use moves it has already planned. In the figure both moving trolleys execute identical commands until that reply arrives. After the reply, one switches in a single tick and the other blends over five. The waiting trolley accelerates from rest. All three finish on the same new plan.
-
-ACT’s <Term id="temporal-ensembling">temporal ensembling</Term> averages overlapping predictions. Real-Time Chunking (RTC) uses a different operation. The generator keeps the old moves that must run during inference and fills in the rest of the chunk while taking account of the earlier plan. The trolleys’ linear blend illustrates a gradual switch. RTC generates the replacement commands by inpainting <Cite id="act-aloha-2023" /> <Cite id="real-time-chunking-2025" /> <Cite id="pi-real-time-chunking-blog-2025" /> <Cite id="lerobot-rtc-docs" />.
+With 20 ms ticks and 200 ms of inference, a plan requested at tick 8 arrives at tick 18. Until then the robot pauses or plays moves it already planned. ACT's <Term id="temporal-ensembling">temporal ensembling</Term> averages overlapping predictions <Cite id="act-aloha-2023" />. <Term id="real-time-chunking">Real-Time Chunking</Term> (RTC) needs no retraining: it freezes the moves that will run during inference and inpaints the rest of the chunk <Cite id="real-time-chunking-2025" /> <Cite id="pi-real-time-chunking-blog-2025" /> <Cite id="lerobot-rtc-docs" />.
 
 <ExecutionModes className="my-6" />
 
-Black and colleagues tested six tasks on physical robots. Even at zero *added* delay, computing and delivering a plan took time. The authors measured an average of 108.76 ms on the stationary setup and 138.98 ms on the mobile one, across 50 calls each. [Timing measurements](https://arxiv.org/html/2506.07339v2#A1.T2)
-
-At each added delay they scored task throughput as the fraction of a task completed divided by the episode duration, then averaged across episodes. A robot can earn partial credit and take longer to finish. The authors report that RTC maintained throughput through 200 ms of added delay. Both averaging variants triggered protective stops at the two higher settings. [Physical evaluation, figure 6](https://arxiv.org/html/2506.07339v2#S4.F6)
-
+Black and colleagues tested six π0.5 tasks on physical robots. Base delay averaged 108.76 ms on the static setup and 138.98 ms on the mobile one. RTC held task throughput through 200 ms of added delay and lit matches with total delays over 300 ms. Both temporal-ensembling variants triggered protective stops at 100 and 200 ms <Cite id="real-time-chunking-2025" />.
 
 ## Later methods correct for the stale view
 
@@ -127,19 +119,21 @@ At each added delay they scored task throughput as the fraction of a task comple
 | --- | --- | --- |
 | VLASH | Rolls the robot's state forward to execution time | Up to 11.8 times lower reaction latency than synchronous <Cite id="vlash-2025" /> |
 | A2C2 | Adds a small correction at every step | 23 points over RTC <Cite id="a2c2-2025" /> |
-| FutureRTC | Predicts the camera view at execution time | On hardware, the arm finished tasks sooner under inference delays and moved more smoothly between chunks. <Cite id="futurertc-2026" /> |
-| DASH | Runs its action head separately from the vision-language model | On the RoboTwin simulator, RTX 4090 timing supported 20 Hz for 0.8B to 8B backbones. Synchronous control fell from 9.7 to 4.1 Hz <Cite id="dash-asynchronous-2026" /> |
-| Event-triggered inference | Replans when the scene changes | Averaged 95% success across static and changing real-world tests, 55 percentage points above the best baseline. <Cite id="event-triggered-vla-2026" /> |
+| FutureRTC | Predicts the camera view at execution time | Finished hardware tasks sooner under delay, with smoother chunk transitions <Cite id="futurertc-2026" /> |
+| DASH | Runs its action head separately from the vision-language model | 20 Hz for 0.8B to 8B backbones on RoboTwin with an RTX 4090; synchronous control fell from 9.7 to 4.1 Hz <Cite id="dash-asynchronous-2026" /> |
+| Event-triggered inference | Replans when the scene changes | 95% average real-world success, 55 points above the best baseline <Cite id="event-triggered-vla-2026" /> |
 | SmolVLA <Cite id="smolvla-2025" /> | Asynchronous inference | About twice as fast on a local network <Cite id="lerobot-async-inference-2025" /> |
 | ChunkTrust | Chooses how many actions to play before replanning | 6.80 points on 50 RoboTwin 2.0 tasks <Cite id="robotwin-2-2025" />; 50.4% to 57.5% on four real tasks <Cite id="chunktrust-2026" /> |
 
 </RowComparison>
 
-Asynchronous replanning only helps as long as there is always a non-empty queue of actions <Cite id="libero-dynamic-2026" />.
+Asynchronous replanning helps only while the action queue never empties <Cite id="libero-dynamic-2026" />.
 
-### What if the next plan arrives late?
+<span id="what-if-the-next-plan-arrives-late" />
 
-A Franka arm picked an object up and placed it in a static scene. It moved 15 times per second. Fang and colleagues added a fixed delay to each run and tested policies that supplied a different number of moves before replanning. AnyH accepted a new requested length from a rule that used the delay <Cite id="anyh-2026" />.
+### Longer plans cover longer delays
+
+Fang and colleagues added a fixed delay to a Franka pick-and-place running at 15 moves per second and varied how many moves each plan supplied. AnyH chose the length from the delay; it finished 59 of 60 trials <Cite id="anyh-2026" />.
 
 | Moves per plan | 0.2 s added delay | 0.5 s | 1.0 s |
 | --- | --- | --- | --- |
@@ -148,32 +142,19 @@ A Franka arm picked an object up and placed it in a static scene. It moved 15 ti
 | Fixed at 32 | 16/20 | 17/20 | 18/20 |
 | Chosen from the delay | 20/20 | 20/20 | 19/20 |
 
-Each cell counts completed physical trials out of 20. The delay rule finished 59 of 60. Eight moves worked at the shortest delay, but the queue ran empty at the longest. In a separate simulation, a conveyor carried the object onward while the arm waited. [Hardware results in table 5](https://arxiv.org/html/2612.04360v1#S4.T5) · [Conveyor protocol](https://arxiv.org/html/2612.04360v1#S4.SS3)
-
-### What if only half the plan reaches the robot?
-
-Wang and colleagues tested two meanings of “half” in simulation. A sender can transmit only the slow-changing parts of the trajectory’s frequency representation. The receiver can reconstruct a command for every step. A different choice is to execute the first four of eight moves and immediately ask the policy for more <Cite id="frequency-prefix-2026" />.
-
-On the ten long LIBERO tasks, shortening execution increased how often OpenVLA-OFT had to run. Compare both rows from the same software runtime.
-
-| Moves used per call | Policy calls over 500 episodes | Successful episodes |
-| ---: | ---: | ---: |
-| All eight | 17,071 | 465 of 500 |
-| First four | 36,782 | 437 of 500 |
-
-Each shortened message carried fewer action values, yet those 500 episodes required more than twice as many predictions. The repository also preserves an earlier full-length run with 469 successes. Using that run would change the apparent drop. [Paired simulation results and rerun](https://github.com/ZenAlexa/act-on-the-low-frequencies/blob/792c93640d93d5b6ac501df14722a25d1b5744c3/results/decision-adaptive-successive-refinement/openvla-oft-libero10-time-truncation-v1.json)
+<span id="what-if-only-half-the-plan-reaches-the-robot" />
 
 ## Policies can learn to expect delay
 
-Delay can be simulated during training, which performs better than inpainting for large delays and avoids the additional compute required during inference <Cite id="training-time-rtc-2025" />. π0.7 is trained with up to 240 ms of delay <Cite id="pi07-2026" />, and Soft RTC reduces jerk by 9.6% compared to its hard counterpart for large delays <Cite id="soft-rtc-2026" />.
+Simulating delay during training beats inpainting at large delays and adds no inference compute <Cite id="training-time-rtc-2025" />. π0.7 trains with up to 240 ms of delay <Cite id="pi07-2026" />. Soft RTC cuts jerk by 9.6% against hard RTC at large delays <Cite id="soft-rtc-2026" />.
 
-Chronos Policy annotates observations and actions with timestamps and randomizes both in training. On a simulated conveyor pick-and-place task with up to 200 ms of delay, Chronos Policy retains a 76.4% success rate while Diffusion Policy <Cite id="diffusion-policy-2023" /> falls to 1.8% <Cite id="chronos-policy-2026" />. [Real-Time EXPO-FT](/manipulation/rl-finetuning/) introduces a fast edit policy that corrects the action based on the latest observation, improving performance on four dynamic real-world tasks from 42% to 97% success <Cite id="realtime-expo-ft-2026" />.
+Chronos Policy timestamps observations and actions and randomizes both in training. On a simulated conveyor task with up to 200 ms of delay, it keeps 76.4% success while Diffusion Policy <Cite id="diffusion-policy-2023" /> falls to 1.8% <Cite id="chronos-policy-2026" />. [Real-Time EXPO-FT](/manipulation/rl-finetuning/) adds a fast edit policy that corrects each action from the latest observation. It raised success on four dynamic real tasks from 42% to 97% <Cite id="realtime-expo-ft-2026" />.
 
-GR00T N1.6 supports real-time chunking at training time and at inference <Cite id="gr00t-n1-6-2025" />. Helix shifts the training inputs to reproduce the delay the controller will face on the robot <Cite id="helix-2025" />.
+GR00T N1.6 supports real-time chunking in training and at inference <Cite id="gr00t-n1-6-2025" />. Helix shifts its training inputs by the delay the controller faces on the robot <Cite id="helix-2025" />.
 
 ## Fewer denoising steps make faster chunks
 
-π0 <Cite id="pi0-2024" /> and π0.6 <Cite id="pi06-model-card-2025" /> use 10 and 5 denoising steps per chunk respectively, while the minimal variant of π0.7 takes 38 ms on one H100 <Cite id="pi07-2026" />. Distillation and parallel decoding cut further.
+π0 uses 10 denoising steps per chunk <Cite id="pi0-2024" /> and π0.6 uses 5 <Cite id="pi06-model-card-2025" />. The minimal π0.7 variant takes 38 ms on one H100 <Cite id="pi07-2026" />. Distillation and parallel decoding cut further.
 
 | Method | Gain |
 | --- | --- |
