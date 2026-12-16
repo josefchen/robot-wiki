@@ -68,8 +68,8 @@
     "minutes": 5
   },
   "manipulation/bimanual-manipulation": {
-    "words": 2049,
-    "minutes": 10
+    "words": 1111,
+    "minutes": 6
   },
   "rl-sim2real/rl-for-robotics": {
     "words": 1537,
@@ -196,8 +196,8 @@
     "minutes": 6
   },
   "data-hardware/robot-interventions": {
-    "words": 1893,
-    "minutes": 9
+    "words": 1038,
+    "minutes": 5
   },
   "classical/kinematics": {
     "words": 2175,
@@ -280,8 +280,8 @@
     "minutes": 12
   },
   "frontier/robot-memory": {
-    "words": 1814,
-    "minutes": 9
+    "words": 1156,
+    "minutes": 6
   },
   "adjacent/autonomous-vehicles": {
     "words": 2758,

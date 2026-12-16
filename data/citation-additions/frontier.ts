@@ -15,7 +15,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'clock-memory-2026', title: 'Is Your Robot\'s Memory Just a Clock? Temporal Shortcuts in Memory-Augmented VLA Policies',
     authors: ['Chubin Zhang', 'Bo An'],
-    year: 2026, venue: 'arXiv preprint', arxiv: '2611.14488',
+    year: 2026, venue: 'arXiv preprint, Table 1', arxiv: '2611.14488',
     url: 'https://arxiv.org/abs/2611.14488v1', type: 'paper',
   },
   {
@@ -45,7 +45,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'dexmem-2026', title: 'DexMem: Powering Dexterity with Visual and Tactile Memory',
     authors: ['Haiyang Sun', 'Haoxiao Wang', 'Junming Chen', 'Jingkun Yi', 'Minrui Huang', 'Wenyou Yi', 'Tianle Liang', 'Hao Chen', 'Zhou Zhao'],
-    year: 2026, venue: 'arXiv preprint', arxiv: '2612.21537',
+    year: 2026, venue: 'arXiv preprint, Tables 3 and 8', arxiv: '2612.21537',
     url: 'https://arxiv.org/abs/2612.21537v1', type: 'paper',
   },
   {
@@ -63,7 +63,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'memorydp-2026', title: 'MemoryDP: Memory-Augmented Causal Diffusion Policy for State-Ambiguous Manipulation',
     authors: ['Zhiwei Yang', 'Qingda Hu', 'Ke Wu', 'Ziheng Qiu', 'Shanshuai Yuan', 'Jieru Zhao', 'Wenchao Ding'],
-    year: 2026, venue: 'arXiv preprint', arxiv: '2612.20459',
+    year: 2026, venue: 'arXiv preprint, Table VI', arxiv: '2612.20459',
     url: 'https://arxiv.org/abs/2612.20459v1', type: 'paper',
   },
   {
@@ -374,7 +374,7 @@ export const ADDITIONS: Citation[] = [
     id: 'knowing-when-to-yield-2026', title: 'Knowing When to Yield: An Anatomy of Runtime Failure Alarms for Chunked Diffusion Policies',
     authors: ['Rui Zhu', 'Gaoyuan Du', 'Ivy Liang', 'Ruixuan Liu', 'Jian Cui', 'Xurui Li',
       'Chen Xiong', 'Zihao Wang', 'Chenchao Zhao', 'Yuchu Liu', 'Haixu Tang'],
-    year: 2026, venue: 'arXiv preprint', arxiv: '2612.02664', url: 'https://arxiv.org/abs/2612.02664', type: 'paper',
+    year: 2026, venue: 'arXiv preprint, Table 3', arxiv: '2612.02664', url: 'https://arxiv.org/abs/2612.02664', type: 'paper',
   },
   {
     id: 'zero-tracker-2026', title: 'Zero-Tracker: Enabling Zero-Shot Cross-Embodiment Humanoid Whole-Body Tracking via Dual-Space Jacobian Transformers',
