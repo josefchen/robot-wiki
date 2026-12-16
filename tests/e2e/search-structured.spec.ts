@@ -54,9 +54,14 @@ test.describe('structured search on the static export', () => {
     await expect(first).toHaveAttribute('href', path);
     await box.fill('LEGATO: Cross-Embodiment Imitation Using a Grasping Tool');
     const anchor = '#what-did-legato-transfer';
-    await expect(first).toHaveAttribute('href', path + anchor);
+    await expect(first).toHaveAttribute('href', path + '#ref-legato-2025');
     await expect(first).toContainText('16 of 20');
-    await first.press('Enter');
+    const answer = page.getByRole('link', { name: 'What did LEGATO transfer between robots?' });
+    await expect(answer).toHaveAttribute('href', path + anchor);
+    await first.focus();
+    await page.keyboard.press('Tab');
+    await expect(answer).toBeFocused();
+    await answer.press('Enter');
     await expect(page.locator(anchor)).toBeInViewport();
     await expect(page.getByRole('link', { name: 'physical Panda trials' }))
       .toHaveAttribute('href', 'https://arxiv.org/html/2411.03682v3#S4.SS5');
