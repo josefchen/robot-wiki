@@ -139,9 +139,11 @@ On LIBERO-Plus, changing the camera view cut OpenVLA-OFT’s success rate from *
 | New camera view | 56.4% | 1.8% |
 | New arm pose | 31.9% | 46.2% |
 
-The order reverses when the arm starts in a different pose. OpenVLA-OFT leads by 54.6 percentage points on the camera test. UniVLA leads by 14.3 points on the starting-pose test.
+OpenVLA-OFT beat UniVLA by 54.6 percentage points on the camera test. When the arm started in a different pose, UniVLA finished 14.3 points ahead.
 
-In [Table 2 of the CVPR paper](https://openaccess.thecvf.com/content/CVPR2026/papers/Fei_LIBERO-Plus_A_Progressive_Robustness_Benchmark_for_Visual-Language-Action_Models_CVPR_2026_paper.pdf#page=5), read across the first line for each model. **Camera** covers changes to the camera’s position, orientation or field of view. **Robot** changes the arm’s starting pose. The arrows on the next line show the drop from the original score.
+A lower original score can still win that comparison. π0-fast started at 85.5% and scored 65.1% on the camera test, above both models in the table <Cite id="libero-plus-cvpr-2026" />.
+
+Open [Table 2 of the CVPR paper](https://openaccess.thecvf.com/content/CVPR2026/papers/Fei_LIBERO-Plus_A_Progressive_Robustness_Benchmark_for_Visual-Language-Action_Models_CVPR_2026_paper.pdf#page=5) on PDF page 5. Read across the first line for each model. **Camera** covers changes to the camera’s position, orientation or field of view. **Robot** changes the arm’s starting pose. The arrows on the next line show the drop from the original score.
 
 An earlier version of the same paper reports 59.7% for OpenVLA-OFT and 4.3% for UniVLA in [Table 1 of the preprint](https://arxiv.org/html/2510.13626v3#S2.T1) <Cite id="libero-plus-2025" />. Use the same table for both models when comparing scores.
 
