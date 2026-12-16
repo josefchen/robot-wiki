@@ -1,16 +1,15 @@
 ---
 title: "Action Chunking (ACT and ALOHA)"
-description: "Why robot policies predict a burst of future moves instead of one, and how ACT made it standard."
+description: "Why robot policies predict a sequence of future moves at once, how ACT made it standard, and how chunk length trades error against reaction time."
 domain: manipulation
 slug: action-chunking
 order: 2
 status: published
-lastReviewed: "2026-12-15"
+lastReviewed: "2026-12-16"
 citations:
   - dagger-2011
   - act-aloha-2023
   - consecutive-action-chunks-2026
-  - diffusion-policy-2023
   - act-reference-2023
   - anyh-2026
   - lerobot-act-cube-checkpoint-2024
@@ -20,14 +19,9 @@ citations:
   - pi-real-time-chunking-blog-2025
   - octo-2024
   - pi0-2024
-  - openpi-repo-2024
   - rt1-2022
-  - pi05-2025
-  - isaac-gr00t-repo-2026
-  - helix-02-2026
   - pi06-model-card-2025
   - pi07-2026
-  - lai-action-chunking-2022
   - simchowitz-continuous-il-2025
   - zhang-chunking-exploration-2025
   - bidirectional-decoding-2024
@@ -38,7 +32,6 @@ citations:
   - lerobot-rtc-docs
   - a2c2-2025
   - remac-2026
-  - gr00t-n1-2025
   - gemini-robotics-2025
   - aloha-unleashed-2024
   - q-chunking-2025
@@ -60,7 +53,7 @@ import { ChunkSizeCurve } from '@/components/interactive/chunk-size-curve';
 import { LatencyComparison } from '@/components/interactive/latency-comparison';
 import { PolicyChunkingTable } from '@/components/mdx/policy-chunking-table';
 
-With [action chunking](#can-chunks-limit-error), a robot policy predicts several moves at once. The robot can execute just the first move or several of them before asking for a new plan <Cite id="act-aloha-2023" />.
+Action chunking is a policy design in which a robot predicts a sequence of future moves, a chunk, from one observation. The robot executes the first move or several of them, then plans again from a new observation <Cite id="act-aloha-2023" />.
 
 <Image id="aloha-unleashed-tasks-2024" />
 
@@ -68,35 +61,23 @@ With [action chunking](#can-chunks-limit-error), a robot policy predicts several
 
 ## Can chunks limit error?
 
-Predicting more moves alone gives no guarantee against compounding error. If a robot predicts 16 moves and replans after the first, its **prediction horizon** is 16 steps and its **execution horizon** is one step <Cite id="zhang-chunking-exploration-2025" />. It still calls the policy at every step. ACT can combine overlapping predictions for the same move <Cite id="act-aloha-2023" />.
+A small error can carry a robot into a state its demonstrations never covered. In [behavior cloning](/manipulation/bc-foundations/), the worst-case extra cost can grow quadratically with the number of steps. <Term id="dagger">DAgger</Term> fixes this by asking an expert what to do in the states the learner visits <Cite id="dagger-2011" />. For smooth, deterministic policies with continuous actions, the error can grow exponentially with task length <Cite id="simchowitz-continuous-il-2025" />.
 
-A small error can move a robot into a state its demonstrations never covered. In [behavior cloning](/manipulation/bc-foundations/), the worst-case **extra task cost** can grow quadratically with the number of steps. <Term id="dagger">DAgger</Term> asks an expert what to do in states the learner actually visits <Cite id="dagger-2011" />.
+Chunking separates two numbers. A robot that predicts 16 moves and replans after one has a prediction horizon of 16 and an execution horizon of one.
 
-Simchowitz and colleagues compared a policy’s error when it controls the robot with its error on expert demonstrations. For smooth, deterministic policies with continuous actions, this **error ratio** can grow exponentially with task length <Cite id="simchowitz-continuous-il-2025" />.
-
-Zhang and colleagues ask how much a change in the starting state or in one command can affect later states. They assume that the upper bound on this effect shrinks exponentially over time. This must hold when the robot follows fixed commands (open-loop control) and when the expert controls it <Cite id="zhang-chunking-exploration-2025" />.
-
-In their model, a policy plans a chunk by simulating its actions. The simulation must satisfy the same stability condition. For both the expert and each planning policy, the action can change by at most a fixed multiple of the change in state.
-
-With these assumptions, [Theorem 1](https://arxiv.org/html/2507.09061v5#Thmtheorem1) applies if the robot executes a sufficiently long chunk before replanning. It bounds expected trajectory error by a multiple of expected action error on expert trajectories. That multiple is independent of task length. The authors separately measured success in a [tool-hanging simulation (Figure 5)](https://arxiv.org/html/2507.09061v5#S3.F5).
-
-In the first plot (100 demonstrations), follow the solid green line labelled “Prediction horizon 16”. In the tool-hanging simulation, success rose from about 36% with one move executed to 62% with eight, then fell to 44% with all 16 moves <Cite id="zhang-chunking-exploration-2025" />.
-
-These are approximate readings from the graph. [Appendix E.2](https://arxiv.org/html/2507.09061v5#A5.SS2) describes three independently trained models per setting, with 50 trials each. Eight moves worked best among the lengths tested for this setup.
+Under stability assumptions on the expert and the system, executing a long enough chunk before replanning bounds trajectory error independently of task length. In a tool-hanging simulation with 16 moves predicted, success was about 36% with one move executed, 62% with eight and 44% with all 16 <Cite id="zhang-chunking-exploration-2025" />.
 
 | Study | Finding |
 | --- | --- |
-| Lazzati, Levine et al., Aug 2026 <Cite id="lazzati-why-chunking-2026" /> | Chunks gain by drawing on earlier observations and acting like an ensemble, not from shorter horizons or smoother motion |
-| Zeng, Tedrake et al., Aug 2026 <Cite id="open-loop-revisited-2026" /> | Open-loop stretches mainly help short-memory policies; with enough memory, replanning every step did best |
-| Goyal, Oct 2026 <Cite id="chunking-stability-measure-2026" /> | Across twelve tasks, few states reliably shrink injected errors |
-
-People also learn sequences. In a key-press experiment, participants learned which key went with each picture. Repeated transitions let an earlier picture help predict the next response <Cite id="lai-action-chunking-2022" />.
+| Lazzati, Levine et al., 2026 <Cite id="lazzati-why-chunking-2026" /> | Chunks gain by drawing on earlier observations and acting like an ensemble, not from shorter horizons or smoother motion |
+| Zeng, Tedrake et al., 2026 <Cite id="open-loop-revisited-2026" /> | Open-loop stretches mainly help short-memory policies; with enough memory, replanning every step did best |
+| Goyal, 2026 <Cite id="chunking-stability-measure-2026" /> | Across twelve tasks, few states reliably shrink injected errors |
 
 ## ACT made chunking standard
 
-Action Chunking with Transformers (ACT, 2023) came with ALOHA, a low-cost two-arm [teleoperation rig](/data-hardware/teleop-rigs/), and learned to open a translucent condiment cup from 10 minutes of demonstrations <Cite id="act-aloha-2023" />.
+Action Chunking with Transformers (ACT, 2023) came with ALOHA, a low-cost two-arm [teleoperation rig](/data-hardware/teleop-rigs/). It learned to open a translucent condiment cup from 10 minutes of demonstrations <Cite id="act-aloha-2023" />.
 
-Action chunks are compressed into a style variable in order to deal with variations between demonstrations, as humans are not able to repeat actions exactly the same way. Thus, ACT is a <Term id="cvae">conditional variational autoencoder</Term>. At test time this variable is set to zero. Without this component, ACT performs worse (2% instead of 35.3% success on human demonstrations) <Cite id="act-aloha-2023" />.
+People never repeat a motion exactly, so ACT compresses each chunk's variation into a style variable and is trained as a <Term id="cvae">conditional variational autoencoder</Term>. At test time the variable is set to zero. Without it, success on human demonstrations fell from 35.3% to 2% <Cite id="act-aloha-2023" />.
 
 <Image id="aloha-2-workcell-2024" />
 
@@ -107,35 +88,29 @@ Action chunks are compressed into a style variable in order to deal with variati
 | Training loss | L1 reconstruction plus KL on the style latent |
 | Model size | About 80M parameters |
 
+Mobile ALOHA put the recipe on a wheeled two-arm robot, and co-training with static ALOHA data raised its success <Cite id="mobile-aloha-2024" />. ALOHA Unleashed trained policies for 5 tasks from more than 26,000 real demonstrations <Cite id="aloha-unleashed-2024" />.
+
 ## Chunk size trades error against reaction time
 
 <ChunkSizeCurve className="my-6" />
 
-At 50 moves per second, a 100-move chunk lasts two seconds. If the peg slips after the first move, a policy that finishes the chunk waits almost two seconds to use a new image. ACT can instead predict another chunk at every move and combine overlapping predictions. Zhao and colleagues switched this off for the [chunk-length experiment](https://www.roboticsproceedings.org/rss19/p016.pdf#page=11) <Cite id="act-aloha-2023" />.
+At 50 moves per second, a 100-move chunk lasts two seconds. If the peg slips after the first move, a policy that finishes the chunk waits almost two seconds to use a new image <Cite id="act-aloha-2023" />. Longer chunks carry the robot through a familiar sequence; shorter ones correct a slip sooner <Cite id="bidirectional-decoding-2024" />. The best horizon also varies between flow-based policies <Cite id="autohorizon-2026" />.
 
-Longer chunks can carry the robot through a familiar sequence. A shorter one lets it correct a slip sooner <Cite id="bidirectional-decoding-2024" />. Flow-based policies also vary in which horizon works best <Cite id="autohorizon-2026" />.
+Choosing the length on the fly with PACE raised success on real ALOHA and Franka tasks from 50.7% to 70.4% <Cite id="pace-2026" />. Mixture of Horizons blends lengths through a learned gate <Cite id="moh-2025" />, and AnyH takes the requested length as an input <Cite id="anyh-2026" />. In a π0.5 study on two simulation benchmarks and three real tasks, predicting about one second ahead worked best. Keeping successive chunks continuous mattered more than lowest latency <Cite id="vla-reactive-execution-2026" />.
 
-Dynamically choosing the length increased the success rate on real ALOHA and Franka tasks from 50.7% to 70.4% when using PACE <Cite id="pace-2026" />. Mixture of Horizons blends lengths through a learned gate <Cite id="moh-2025" />. AnyH takes the requested length as an input. Its [Franka delay experiment](/manipulation/realtime-execution/#what-if-the-next-plan-arrives-late) tests what happens when the arm needs more moves to cover the wait <Cite id="anyh-2026" />.
+A chunk can also arrive in pieces. ActionCodec2 releases the first move as soon as its coordinates are decoded, so the arm need not wait for the whole chunk <Cite id="actioncodec2-2026" />. The [action-token example](/manipulation/vla-models/#when-can-the-robot-make-its-first-move) shows how.
 
-A π0.5 study compared two simulation benchmarks and three tasks on real robots. Predicting about one second ahead worked best, but the optimal number of timesteps to play back depended on the checkpoint. Keeping successive chunks continuous helped more than choosing the lowest-latency method <Cite id="vla-reactive-execution-2026" />.
+## Overlapping chunks are averaged or inpainted
 
-A chunk can also arrive in pieces. ActionCodec2 releases the first move as soon as its coordinates are complete. In the authors’ 20 Hz LIBERO simulation, an empty command queue meant the simulator kept advancing with zero motion until that first move arrived <Cite id="actioncodec2-2026" />. The [action-token example](/manipulation/vla-models/#when-can-the-robot-make-its-first-move) shows why two words can specify part of one move or a rough plan for a whole sequence.
-
-## Overlapping chunks are averaged into one action
-
-Switching abruptly between chunks will cause jerky arm movements. In the original implementation, ACT uses <Term id="temporal-ensembling">temporal ensembling</Term>. That is, it makes a prediction every time step and then averages the predictions that overlap in time (with exponentially decaying weights $w_i = \exp(-m \cdot i)$, favoring older predictions, where $m = 0.01$ and $i = 0$ is the oldest prediction) <Cite id="act-reference-2023" />. The optimal decay hyperparameter varies by task <Cite id="bidirectional-decoding-2024" />.
+Switching abruptly between chunks makes the arm jerk. ACT's <Term id="temporal-ensembling">temporal ensembling</Term> predicts at every step and averages the overlapping predictions, with weights $w_i = \exp(-m \cdot i)$ that favor older predictions, $m = 0.01$ <Cite id="act-reference-2023" />. The best decay varies by task <Cite id="bidirectional-decoding-2024" />.
 
 <Image id="temporal-ensembling" />
 
-## Real-Time Chunking keeps the committed moves
-
-Suppose one plan passes to the left of a post and the next passes to the right. An even average can send the robot straight into the post. Try giving all the weight to either plan, then splitting it equally <Cite id="bidirectional-decoding-2024" />. The figure lets you choose the weights.
+Averaging can fail outright. If one plan passes left of a post and the next passes right, an even average drives into the post <Cite id="bidirectional-decoding-2024" />.
 
 <LatencyComparison className="my-6" />
 
-In a separate physical experiment, Black and colleagues added 100 or 200 ms to inference. Both temporal-ensembling variants oscillated enough to trigger the arms’ protective stop. The paper records oscillation as the cause. [Real-time chunking](/manipulation/realtime-execution/#inpainting-switches-chunks-without-pauses-or-jerks) keeps the moves that must already run while planning the rest <Cite id="real-time-chunking-2025" /> <Cite id="pi-real-time-chunking-blog-2025" />.
-
-With moving objects, background replanning helped only while planned actions never ran out <Cite id="libero-dynamic-2026" />. RTC is supported in LeRobot <Cite id="lerobot-rtc-docs" />.
+With 100 or 200 ms added to inference, both temporal-ensembling variants oscillated enough to trigger the arms' protective stop. [Real-time chunking](/manipulation/realtime-execution/) keeps the moves already committed and plans the rest <Cite id="real-time-chunking-2025" /> <Cite id="pi-real-time-chunking-blog-2025" />. LeRobot supports it <Cite id="lerobot-rtc-docs" />. With moving objects, background replanning helped only while planned actions never ran out <Cite id="libero-dynamic-2026" />.
 
 | Method | What it does |
 | --- | --- |
@@ -143,19 +118,17 @@ With moving objects, background replanning helped only while planned actions nev
 | REMAC <Cite id="remac-2026" /> | Corrects chunks to match what the cameras now see |
 | A2C2 <Cite id="a2c2-2025" /> | Per-step corrections; beats RTC by 23 points in the Kinetix simulator |
 | PTS <Cite id="path-preserving-time-scaling-2026" /> | Replays each planned path faster: π0.5 throughput up 33% on LIBERO under added latency, no retraining |
-| ODEAction, Nov 2026 <Cite id="odeaction-2026" /> | Drops chunk boundaries; a learned differential equation generates each action from the last |
+| ODEAction, 2026 <Cite id="odeaction-2026" /> | Drops chunk boundaries; a learned differential equation generates each action from the last |
 
 <span id="every-major-policy-now-chunks" />
 
 ## How often does the robot replan?
 
-RT-1 and the original OpenVLA predict one action from each observation <Cite id="rt1-2022" /> <Cite id="openvla-2024" />. A longer prediction leaves a choice. Octo predicted 64 steps while learning to uncap a pen on ALOHA. In the test it used 12 steps before looking again <Cite id="octo-2024" />.
+RT-1 and the original OpenVLA predict one action per observation <Cite id="rt1-2022" /> <Cite id="openvla-2024" />. Octo predicted 64 steps while learning to uncap a pen on ALOHA and used 12 before looking again <Cite id="octo-2024" />. LeRobot's simulated ACT cube-transfer checkpoint plans and executes 100 steps, with temporal ensembling off <Cite id="lerobot-act-cube-checkpoint-2024" />.
 
 <PolicyChunkingTable className="my-6" />
 
-Try the two ACT rows. With overlapping predictions on ALOHA, ACT combines estimates for the current move and calls the policy again at the next step <Cite id="act-aloha-2023" />. LeRobot’s simulated cube-transfer checkpoint sets both the plan length and the number of steps to use to 100, with temporal ensembling switched off <Cite id="lerobot-act-cube-checkpoint-2024" />. [Saved checkpoint settings](https://huggingface.co/lerobot/act_aloha_sim_transfer_cube_human/blob/27aff44aa5fdde6442ecfbb38cfa41d6a8edbd4f/config.json)
-
-For π0, count steps and divide by the target rate. The UR5e and Franka used 16 steps at 20 Hz, or 0.8 seconds. The other robots used **more steps but less time**, 25 at 50 Hz, or 0.5 seconds <Cite id="pi0-2024" />. π0.7 reports two execution choices, 15 or 25, without assigning them to a particular robot <Cite id="pi07-2026" />. [Compare the Push-T simulation with the physical arm](/manipulation/diffusion-policy/#when-does-the-robot-look-again) · [Find a policy’s action format or downloadable weights](/manipulation/comparison-matrix/#narrow-the-field-before-comparing-scores)
+π0 executed 16 steps at 20 Hz on the UR5e and Franka, 0.8 seconds, and 25 steps at 50 Hz on the other robots, 0.5 seconds <Cite id="pi0-2024" />. π0.7 reports execution lengths of 15 or 25 <Cite id="pi07-2026" />.
 
 | System | Time per prediction | Detail |
 | --- | --- | --- |
@@ -163,19 +136,15 @@ For π0, count steps and divide by the target rate. The UR5e and Franka used 16 
 | GR00T 2 Turbo (2026) | 124 ms on a Unitree G1 <Cite id="gr00t-2-2026" /> | 1.6-second chunks about once a second, run at 50 Hz |
 | Gemini Robotics (2025) | About 250 ms end to end <Cite id="gemini-robotics-2025" /> | Several actions per chunk, effectively 50 Hz |
 
-### Can the next plan undo a grasp?
+<span id="can-the-next-plan-undo-a-grasp" />
 
-A fresh plan can steer an arm away from the block it has just lined up to grasp. Zhang and colleagues trained a predictor to flag replans where the policy might choose widely different movements. When the flag fired, they compared candidate plans with a reference based on the arm’s recent actions. The team timed the model on the physical setup. A guided call with ten candidates averaged 131.74 ms in the model core. One ordinary call took 84.14 ms <Cite id="consecutive-action-chunks-2026" />.
+A fresh plan can steer the arm away from a block it has just lined up to grasp. Zhang and colleagues flag replans where the policy might switch to a very different movement, then pick the candidate closest to the arm's recent actions. A guided call with ten candidates took 131.74 ms, against 84.14 ms for an ordinary call <Cite id="consecutive-action-chunks-2026" />.
 
 | Physical task on the Galaxea R1 Lite | Ordinary π0.5 | With history guidance |
 | --- | ---: | ---: |
 | Put a cube in a basket | 32 of 50 | 40 of 50 |
 | Stack blocks | 28 of 50 | 38 of 50 |
 
-Both policies used the right arm. The team collected 100 demonstrations per task to fine-tune π0.5 before scoring these attempts. The two tasks provide evidence about an arm handling blocks with unfamiliar starting placements. [Hardware trials](https://arxiv.org/html/2612.01298v1#S4.T4) · [Timing the ordinary and guided calls](https://arxiv.org/html/2612.01298v1#A6.T6)
-
 <span id="where-the-idea-travels-next" />
 
-## Chunking moved to mobile robots and RL
-
-Mobile ALOHA put the recipe on a wheeled two-arm robot, and co-training with static ALOHA data raised its success <Cite id="mobile-aloha-2024" />. Scaling data further, ALOHA Unleashed collected more than 26,000 real robot demonstrations to train policies for 5 tasks <Cite id="aloha-unleashed-2024" />. In [RL fine-tuning](/manipulation/rl-finetuning/), Q-chunking learns values over whole chunks for better exploration <Cite id="q-chunking-2025" />.
+In [RL fine-tuning](/manipulation/rl-finetuning/), Q-chunking learns values over whole chunks for better exploration <Cite id="q-chunking-2025" />.
