@@ -1,0 +1,133 @@
+---
+title: "Tactile Sensing"
+description: "How robots measure contact, force and slip through fingertips and skin, which sensors exist, and what touch adds to learned policies."
+domain: data-hardware
+slug: tactile-sensing
+order: 11
+status: published
+lastReviewed: "2026-12-16"
+citations:
+  - paxton-iros-2026
+  - robomind-2-2025
+  - bicchi-kumar-2000
+  - murray-li-sastry-1994
+  - sanctuary-tactile-2025
+  - macefield-touch-2022
+  - brooks-dexterity-2025
+  - beveridge-nayar-grasp-force-2026
+  - tactile-vs-wrist-camera-2026
+  - hydroshear-2026
+  - geltip-2021
+  - densetact-2022
+  - reskin-2021
+  - anyskin-2024
+  - bd-atlas-hand-2026
+  - helix-02-2026
+  - lingbot-touch-2026
+  - lingbot-touch-release-2026
+  - digit-sensor-2020
+  - tactile-outlook-2025
+  - digit-360-2024
+  - meta-fair-touch-2024
+  - gelslim3-2021
+  - allsight-2023
+  - orca-v21-touch-sheet
+  - orca-v2-models
+  - unitree-dex5-1-2026
+  - unitree-g1-2026
+  - robozaps-phoenix-2026
+  - figure-03-2025
+  - sharpa-wave-2026
+  - droid-2024
+  - agibot-world-2025
+  - roboticscenter-marketplace
+  - touchscale-2026
+  - sharpadex-v1-2026
+  - tacclaw-infinity-2026
+  - holson-olympics-2025
+  - ditto-x-2026
+  - tactile-cues-study-2026
+  - ego2real-tactile-2026
+  - fact-2026
+  - foretac-2026
+  - blind-baoding-2026
+  - t-rex-2026
+  - gemini-robotics-2-2026
+  - orca-v21-base-sheet
+  - rosetta-touch-2026
+  - seeingtouch-2026
+  - visual-predicted-force-2026
+seeAlso:
+  - "frontier/dexterity"
+  - "data-hardware/hardware-taxonomy"
+  - "data-hardware/datasets"
+  - "classical/grasp-planning"
+---
+
+<Term id="tactile-sensing">Tactile sensing</Term> is measuring where a robot's fingertips, palm or skin touch an object, how hard they press and whether it slips. Chris Paxton of Agility Robotics argues it matters most for multi-fingered hands, whose fingers hide contacts from cameras <Cite id="paxton-iros-2026" />. Of RoboMIND 2.0's more than 310,000 dual-arm trajectories, about 12,000 include touch <Cite id="robomind-2-2025" />.
+
+<Image id="uskin-tactile-allegro-hand-2021" />
+
+## A closed hand hides contact from cameras
+
+[Grasp planning](/classical/grasp-planning/) chooses where fingers touch and how hard they press, so the object cannot slip or twist free <Cite id="bicchi-kumar-2000" />. In Coulomb's friction model, the normal force and friction coefficient cap the sideways force a contact carries before slip <Cite id="murray-li-sastry-1994" />. With video alone, Sanctuary AI's Jeremy Fishel notes, a robot learns of contact only after it has moved the object <Cite id="sanctuary-tactile-2025" />.
+
+The human hand contains some 17,000 low-threshold <Term id="mechanoreceptor">mechanoreceptors</Term>, about 1,000 in each fingertip <Cite id="macefield-touch-2022" />. With anesthetized fingertips, a person in Roland Johansson's lab took four times as long to light a match <Cite id="brooks-dexterity-2025" />.
+
+Touch also sets grip force. Across 29 fruits and vegetables, a fixed 3 N squeeze per jaw held every grasp but averaged 1.99 N above the measured minimum. Beveridge and Nayar's touch-and-vision method held 97% and cut that error to 0.21 N <Cite id="beveridge-nayar-grasp-force-2026" />.
+
+With the wrist camera occluded, touch still gives a separate observation of contact <Cite id="tactile-vs-wrist-camera-2026" /> ([active perception in clutter](/classical/active-perception-in-clutter/)). A tactile sensor can also expose slip that the camera misses <Cite id="hydroshear-2026" />.
+
+## Sensors film soft skin, track magnets or read pressure
+
+Several visuotactile fingers film their own soft surface. GelTip films a soft finger from its base and sees contacts inside and outside the gripper <Cite id="geltip-2021" />. DenseTact recovers 3D surface deformation from fisheye images <Cite id="densetact-2022" />.
+
+ReSkin adds a replaceable magnetic skin to a robot fingertip <Cite id="reskin-2021" />. AnySkin is the first uncalibrated tactile sensor reported to carry learned policies across replacement skins <Cite id="anyskin-2024" />.
+
+Robot makers now build touch in. Boston Dynamics' Atlas hand carries fingertip and palm pressure sensors <Cite id="bd-atlas-hand-2026" />, and Figure's Helix 02 reads fingertip tactile sensors <Cite id="helix-02-2026" />. Robbyant's open LingBot-Touch model maps piezoresistive, magnetic and visuotactile signals into one representation <Cite id="lingbot-touch-2026" />, pretrained on nearly 5,000 hours <Cite id="lingbot-touch-release-2026" />.
+
+| Sensor or hand | What the source states | Price or access |
+| --- | --- | --- |
+| DIGIT (Meta FAIR) | Open fingertip sensor <Cite id="digit-sensor-2020" /> | \$350 <Cite id="tactile-outlook-2025" /> |
+| GelSight Mini | | \$500 <Cite id="tactile-outlook-2025" /> |
+| Digit 360 | About 8.3 million sensing points; pressing and sliding forces resolved to 1.01 and 1.27 mN in the most sensitive region tested <Cite id="digit-360-2024" /> | Made by GelSight under a Meta partnership announced in October 2024 <Cite id="meta-fair-touch-2024" /> |
+| GelSlim 3.0 | Shape, force distribution and the onset of slip in a compact finger <Cite id="gelslim3-2021" /> | |
+| AllSight | Contact position, forces and torsion on a rounded finger <Cite id="allsight-2023" /> | |
+| ORCA v2.1 Touch hand | 363 sensing locations across five fingertips, forces down to 0.1 N <Cite id="orca-v21-touch-sheet" /> | From \$6,100; sensor modules and firmware proprietary <Cite id="orca-v2-models" /> |
+| Unitree Dex5-1 hand | 94 tactile sensors; 20 DoF, 16 active <Cite id="unitree-dex5-1-2026" /> | Sold standalone <Cite id="unitree-dex5-1-2026" /> |
+| Unitree Dex3-1 hand | Optional tactile array <Cite id="unitree-g1-2026" /> | Option on the G1 EDU <Cite id="unitree-g1-2026" /> |
+| Sanctuary Phoenix | Fingerpads reportedly sense about 5 mN; a human finger senses roughly 3 mN <Cite id="robozaps-phoenix-2026" /> | |
+| Figure 03 hand | Senses objects as light as 3 g, company-stated <Cite id="figure-03-2025" /> | |
+| Sharpa Wave hand | 22 active DoF, high-resolution touch <Cite id="sharpa-wave-2026" /> | Price on inquiry <Cite id="sharpa-wave-2026" /> |
+
+## Touch data is scarce next to camera data
+
+DROID's Franka arms carry three cameras and no tactile sensors <Cite id="droid-2024" />. AgiBot World's humanoids add visuo-tactile sensors to their cameras <Cite id="agibot-world-2025" />. Robotics Center lists hand and touch recordings at \$225 to \$1,800 per hour <Cite id="roboticscenter-marketplace" />.
+
+The TouchScale [dataset](/data-hardware/datasets/) recorded 500 hours of instructed tasks with 880-taxel touch gloves on both hands <Cite id="touchscale-2026" />. SharpaDex holds 28,993 teleoperated episodes, about 300 hours, on two touch-sensing dexterous hands <Cite id="sharpadex-v1-2026" />. TacClaw-Infinity reports over 10,000 hours of handheld recordings with fingertip touch <Cite id="tacclaw-infinity-2026" />.
+
+In the <Term id="teleoperation">teleoperation</Term> rigs Holson saw, operators could open and close a gripper but felt no force. That limited task precision to 1 to 3 cm <Cite id="holson-olympics-2025" />. DITTO-X feeds joint force and fingertip contact back to the operator and beats a commercial glove on quality and throughput <Cite id="ditto-x-2026" /> ([teleoperation rigs](/data-hardware/teleop-rigs/)).
+
+## Adding touch raises measured success
+
+In 720 real-robot trials, a 2026 study measured 57.8% success without touch and 78.9% with it <Cite id="tactile-cues-study-2026" />. On three contact-rich tasks with identical data and architecture, finger tactile arrays added 31.7 to 60.0 points and wrist cameras 18.3 to 28.3 <Cite id="tactile-vs-wrist-camera-2026" />.
+
+Ego2Real corrected human demonstrations with glove contact and raised a physical [bimanual](/manipulation/bimanual-manipulation/) bottle handover from 2 of 15 to 12 of 15 <Cite id="ego2real-tactile-2026" />. Trained on about 2,000 hours of tactile-glove demonstrations, FACT reached 41.4% on seven two-handed tasks, against 1.4% for π0.5 on the same data <Cite id="fact-2026" />.
+
+Predicting contact, ForeTac kept a physical chip grasp within force limits in 14 of 20 trials, against 4 of 20 for the baseline <Cite id="foretac-2026" />. In Blind Baoding, a Shadow Hand Lite given binary touch with its joint angles averaged 34.75 turns, against 5 without touch <Cite id="blind-baoding-2026" />.
+
+T-Rex, a touch-reading <Term id="vision-language-action-model">vision-language-action model</Term>, beat its strongest baseline by over 30% on 12 delicate-force tasks <Cite id="t-rex-2026" />. Robbyant reports that LingBot-Touch raised four policies by 14 to 26 points <Cite id="lingbot-touch-release-2026" />.
+
+Touch does not finish the job. Gemini Robotics 2 drives a tactile 22-degree-of-freedom SharpaWave hand. It unscrewed a light bulb in 92% of attempts but reached 32 to 44% on other [multi-finger tasks](/frontier/dexterity/) <Cite id="gemini-robotics-2-2026" />.
+
+## Cost, wear and calibration keep touch rare
+
+ORCA sells its v2.1 Touch hand from \$6,100 and the Base, without fingertip sensors, from \$3,500; both share 17 active motions <Cite id="orca-v21-base-sheet" /> <Cite id="orca-v21-touch-sheet" />. The Touch's sensor modules are proprietary, so a printed copy of the [open design](/data-hardware/open-source-robotics/) has the joints but not the touch <Cite id="orca-v2-models" />.
+
+A 2025 IEEE outlook notes that tactile sensors lack standard evaluation protocols and suffer from wear, hysteresis and temperature drift <Cite id="tactile-outlook-2025" />.
+
+Readings do not transfer between sensor units. Rosetta Touch pressed a ring into 7 fingertip sensors 65,805 times. A normal-force predictor scored an R² of 0.95 on its original DIGIT unit and 0.62 and −0.02 on two others <Cite id="rosetta-touch-2026" />.
+
+On DM-Tac fingertips, SeeingTouch's policy assembled a gear in 17 of 20 attempts and inserted a peg in 18 of 20 <Cite id="seeingtouch-2026" />. With GelSight Mini or FlexiTac swapped in and the weights fixed, it finished 52 of 80 gear and peg attempts.
+
+Tesla moved Optimus to a "vision-only approach" <Cite id="brooks-dexterity-2025" />. Haonan Chen and colleagues estimated grip force from how a soft gripper bent on camera, lifting a berry-picking policy from 0% to 73.3% <Cite id="visual-predicted-force-2026" />. T-Rex's authors note that most VLAs still "overlook the tactile modality" <Cite id="t-rex-2026" />.
