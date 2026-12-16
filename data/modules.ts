@@ -288,8 +288,8 @@ const entries: Array<[Domain, string, string, string]> = [
   [
     'manipulation',
     'cross-embodiment',
-    'Cross-Embodiment Transfer',
-    'How one policy learns from many robot bodies and from humans.',
+    'Learning Across Robots',
+    'Can two robots share a demonstration?',
   ],
   [
     'manipulation',
