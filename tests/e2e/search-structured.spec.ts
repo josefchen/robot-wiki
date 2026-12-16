@@ -121,7 +121,7 @@ test.describe('structured search on the static export', () => {
     await expect(first).toContainText('passed 2 of 120 attempts');
     await first.press('Enter');
     await expect(page.locator(anchor)).toBeInViewport();
-    const scores = page.getByRole('table').first();
+    const scores = page.getByRole('table').filter({ hasText: 'AA-Robotics' });
     await expect(scores).toContainText('96 of 100 points');
     await expect(scores).toContainText('2 passes in 120 attempts');
   });
