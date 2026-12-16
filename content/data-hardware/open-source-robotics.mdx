@@ -108,7 +108,9 @@ Unitree's RobotSkills library, released in 2026 under Apache-2.0, holds 18 skill
 <span id="what-happens-when-one-tendon-spans-two-branches" />
 <span id="which-way-does-microduck-measure-distance" />
 
-## Hardware designs open the mechanics; sensors can stay closed
+<span id="build-hardware-or-record-a-demonstration" />
+
+## An open hand design can use proprietary sensors
 
 <span id="what-can-you-build-from-orcas-files" />
 
@@ -134,7 +136,9 @@ ALOHA records two-handed demonstrations with leader and follower arms, and Mobil
 
 Terms can conflict inside one repository. The Bio-Skin tactile sensor's hardware license file names CERN-OHL-S 2.0, while its README allows noncommercial use only <Cite id="bio-skin-build-files-2025" />. Some hardware arrives after the paper: the Bio-Skin-Palm preprint promises its hardware, firmware and fabrication instructions on publication <Cite id="bio-skin-palm-2026" />.
 
-## Dataset licenses split between attribution and noncommercial terms
+<span id="train-a-policy-from-public-data" />
+
+## Which datasets allow commercial use?
 
 Attribution and permissive licenses allow commercial training. Noncommercial terms forbid it, and share-alike terms bind derived data to the same license. Open X-Embodiment pools separately collected datasets, so each source keeps its own terms and users credit each one <Cite id="open-x-embodiment-2023" />. One project can mix terms. DexForce's EmbodiChain turns a recorded robot motion into simulated variations under Apache-2.0, while the recording and synthetic files carry separate licenses <Cite id="dexscale-liu-2025" /> <Cite id="embodichain-carton-2026" />.
 
@@ -158,7 +162,7 @@ Attribution and permissive licenses allow commercial training. Noncommercial ter
 
 The collection tool decides which attempts enter a dataset. RLinf's tool for two ARX X5 arms saves attempts the operator marks as successes and discards failures. Its evaluation mode scores both <Cite id="rlinf-arx5-2026" />. Recorded video also carries faults. Pantheon's Argus annotator found a medium-severity issue in 10 of the 112 Egocentric-100K clips it selected <Cite id="pantheon-argus-2026" />.
 
-## Released weights run a model; retraining needs more
+## What else does retraining require?
 
 A checkpoint lets a lab run a <Term id="vision-language-action-model">vision-language-action model</Term>. Repeating its training also takes the code, the data mixture and the recipe. Octo and OpenVLA publish pretrained generalist policies; Octo was trained on 800,000 Open X-Embodiment trajectories <Cite id="octo-2024" /> <Cite id="openvla-2024" />. Physical Intelligence's openpi releases π0.5 checkpoints and flow-matching code, and LeRobot's SmolVLA a base checkpoint with an adaptation recipe <Cite id="openpi-repo-2024" /> <Cite id="smolvla-2025" />.
 

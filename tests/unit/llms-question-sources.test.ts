@@ -31,7 +31,7 @@ describe('question sources in llms-full.txt', () => {
       ['knowledge-insulation-paper-2025'], ['worldsimprobe-2026'], ['veo-world-simulator-2025', 'worldgym-2025'],
       ['hauser-planar-kinematics'], ['modern-robotics-2017', 'hauser-planar-inverse'],
       ['legato-2025'],
-      ['roboticscenter-seller-terms', 'ay-robots-dataset-marketplace'],
+      ['roboticscenter-seller-terms', 'ay-robots-sourcing', 'ay-robots-earnings'],
       ['libero-plus-cvpr-2026'],
       ['robot-harness-study-2026', 'orchestrating-policies-2026'],
       ['aa-robotics-2026', 'aa-robotics-astra-2026', 'six-easy-tasks-2026', 'six-easy-runs-2026'],
@@ -96,11 +96,14 @@ describe('question sources in llms-full.txt', () => {
     expect(block).toContain('[Base model checkpoints in openpi](https://github.com/Physical-Intelligence/openpi#base-models)');
   });
 
-  it('limits the seller-share answer to the marketplaces that disclose the fees', () => {
+  it('cites the seller agreement, dataset fee and payout terms separately', () => {
     const market = input.articles.find((article) => article.slug === 'data-market')!;
     const guide = buildLlmsFullTxt({ ...input, articles: [market] });
     const block = guide.split('Sources for [What share')[1].split('[All references for this article]')[0];
-    expect(block.split('\n').filter((line) => line.startsWith('- ['))).toHaveLength(2);
+    expect(block.split('\n').filter((line) => line.startsWith('- ['))).toHaveLength(3);
+    expect(block).toContain('https://www.roboticscenter.ai/marketplace/sell');
+    expect(block).toContain('https://www.ay-robots.com/data-sourcing');
+    expect(block).toContain('https://www.ay-robots.com/compute-for-data');
     expect(block).not.toContain('Robotics Data is a Broken Business');
     const source = market.source.replace('<Cite id="roboticscenter-seller-terms" />', '');
     expect(() => buildLlmsFullTxt({ ...input, articles: [{ ...market, source }] })).toThrow(/question source .* missing from/);

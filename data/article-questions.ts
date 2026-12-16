@@ -206,8 +206,11 @@ const questions: readonly ArticleQuestion[] = [
   },
   {
     label: 'What share of a robot dataset sale does the seller receive?',
-    href: '/data-hardware/data-market/#buyers-pay-for-accepted-hours',
-    citations: ['roboticscenter-seller-terms', 'ay-robots-dataset-marketplace'],
+    href: '/data-hardware/data-market/#selling-robot-data',
+    searchPhrases: ['robot dataset seller fees', 'AY-Robots seller fees', 'Robotics Center seller share'],
+    answerExcerpt: 'Robotics Center and the seller agree on a share for each dataset. AY-Robots keeps 10% of the sale price. On a €100 sale the seller earns €90 before taxes. Payouts start at €10.',
+    citations: ['roboticscenter-seller-terms', 'ay-robots-sourcing', 'ay-robots-earnings'],
+    source: { label: 'Robotics Center seller terms', url: 'https://www.roboticscenter.ai/marketplace/sell' },
   },
   {
     label: 'Does 95% success on LIBERO carry over to a new camera view?',

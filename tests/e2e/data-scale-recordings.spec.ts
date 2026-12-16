@@ -37,4 +37,3 @@ for (const width of [320, 390, 1280]) {
     await expect(selected).toHaveCount(10);
   });
 }
-

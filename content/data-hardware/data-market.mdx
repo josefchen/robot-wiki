@@ -36,6 +36,8 @@ citations:
   - padilla-eidon-data-sales-2026
   - roboticscenter-seller-terms
   - ay-robots-dataset-marketplace
+  - ay-robots-sourcing
+  - ay-robots-earnings
   - sun-robot-data-economics-2026
   - yicai-mifeng-2026
   - jiazi-data-collection-2026
@@ -107,6 +109,7 @@ The robot data market sells recorded demonstrations for training robot policies:
 <DataPriceLadder className="my-6" />
 
 <span id="china-prices-real-robot-data-at-rmb-500-to-1000-an-hour" />
+<span id="what-chinese-suppliers-quote-for-robot-recordings" />
 
 ## Chinese suppliers quote RMB 500 to 1,000 per real-robot hour
 
@@ -130,7 +133,7 @@ Robot-free data sells for less and is harder to trace. Lingyu's Jin Ge says robo
 
 The unit of sale differs by seller. Robotics Center prices recorded hours with a ten-hour minimum <Cite id="roboticscenter-marketplace" />. EXYLOS prices accepted hours against tasks, sensors and checks agreed before collection <Cite id="exylos-pricing-2026" />. RoboPilots prices operator time <Cite id="robopilots-providers-2026" />. Yoni Rechtman's interviews with more than 60 people in the trade found no common unit for comparing deals <Cite id="rechtman-data-to-deployment-2026" />.
 
-| Seller | Data | Price per hour |
+| Seller | Data | Price per hour unless noted |
 | --- | --- | --- |
 | Robotics Center | Robot teleoperation | \$450 to \$1,200, list <Cite id="roboticscenter-marketplace" /> |
 | Robotics Center | Hands and touch | \$225 to \$1,800, list |
@@ -141,7 +144,7 @@ The unit of sale differs by seller. Robotics Center prices recorded hours with a
 | Build AI | Stereo egocentric video, one-million-hour tier | \$4; \$13.75 with head pose, hand pose and captions <Cite id="build-egocentric-shop-2026" /> |
 | Perceptron | Subtask timeline on a lab's own video | \$9 per video hour <Cite id="perceptron-egocentric-prices-2026" /> |
 | RoboPilots | Teleoperation service | From \$12 per operator hour <Cite id="robopilots-providers-2026" /> |
-| Unidata | License to 4,050 hours of household video | From \$30,000 per license, hours not stated <Cite id="unidata-datarade-egocentric" /> |
+| Unidata | Household video, 4,050 hours in the full dataset | Licenses start at \$30,000. The listing omits how many hours that buys <Cite id="unidata-datarade-egocentric" /> |
 
 Stock ready to ship is scarce. Of 47 suppliers Eidon's team vetted in 2026, about a quarter advertised stereo video. Only two had stereo recordings ready, about 1,750 hours between them; most others collected to order or worked under exclusive agreements <Cite id="padilla-market-november-2026" />.
 
@@ -149,14 +152,18 @@ Stock ready to ship is scarce. Of 47 suppliers Eidon's team vetted in 2026, abou
 
 ## Buyers pay for accepted hours
 
-A collector is paid per staffed hour, a buyer per accepted hour. In Michelle Sun's example, an operator paid \$30 an hour records for 60% of a shift. If 80% passes review, labor alone costs \$62.50 per accepted hour <Cite id="sun-robot-data-economics-2026" />. NVIDIA's Human-1M collection accepted 561,000 hours and rejected 461,000 gross submitted hours over 25 delivery weeks <Cite id="human-1m-100k-2026" />.
+A lab can pay an operator for a whole shift and sell only the footage that passes review. In Michelle Sun's example, the operator earns \$30 an hour and records for 60% of the shift. If 80% of the footage passes, each paid hour produces 0.48 accepted hours. Dividing \$30 by 0.48 gives **\$62.50 in labor per accepted hour** <Cite id="sun-robot-data-economics-2026" />.
 
-<span id="selling-robot-data" />
+Over 25 delivery weeks, NVIDIA's Human-1M collection accepted 561,000 hours and rejected 461,000 hours of submissions <Cite id="human-1m-100k-2026" />.
 
-| Marketplace | Seller submits | Seller's share |
-| --- | --- | --- |
-| Robotics Center | Sample, tasks, hours, robot and sensors; 100 episodes per task; distribution rights; no personal data | 65% of each sale <Cite id="roboticscenter-seller-terms" /> |
-| AY-Robots | Archived LeRobot dataset, price set by the seller | 90%, as platform credit <Cite id="ay-robots-dataset-marketplace" /> |
+## Selling robot data
+
+| Marketplace | What the seller earns |
+| --- | --- |
+| Robotics Center | The seller and the marketplace agree on a share for each dataset before listing. Listing is free <Cite id="roboticscenter-seller-terms" />. |
+| AY-Robots | On a €100 dataset sale, the platform keeps €10 and the seller earns €90 before taxes <Cite id="ay-robots-sourcing" />. |
+
+AY-Robots lists recordings in LeRobot format <Cite id="ay-robots-dataset-marketplace" />. A seller can request a payout once earnings reach €10. Training credit has a separate balance <Cite id="ay-robots-earnings" />.
 
 Buyers test before they commit. Some labs wanted Eidon's joint angles, others its raw inertial readings <Cite id="padilla-eidon-data-sales-2026" />. Many Chinese buyers take a trial batch and reorder only if training improves <Cite id="huxiu-collection-centers-2026" />. Sellers outnumber buyers: about nine in ten organizations that joined Kinetic Blocks in its first month wanted to sell <Cite id="kinetic-market-first-month-2026" />.
 
@@ -178,6 +185,7 @@ Payment follows acceptance. HF Helios's \$1 million order from Advance JV pays i
 | Wrist camera, Human Archive | Value of a second view | 29 of 100 completions with it, 18 without <Cite id="human-archive-hard3-2026" /> |
 
 <span id="collectors-earn-a-small-fraction-of-the-price" />
+<span id="what-collectors-earn-per-hour" />
 
 ## Collectors keep a small share of the price
 
@@ -255,6 +263,8 @@ Some sellers run teleoperation centers where people drive real robots <Cite id="
 | JD.com | Human video in real scenes | Targets 5 million hours in a year, over 10 million in two <Cite id="jd-data-center-2026" /> |
 
 </RowComparison>
+
+<span id="the-largest-corpora-record-people" />
 
 The largest training corpora follow the same split.
 
