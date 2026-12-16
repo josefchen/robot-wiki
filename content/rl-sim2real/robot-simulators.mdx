@@ -1,0 +1,131 @@
+---
+title: "Robot Simulators"
+description: "What robot simulators compute, what they are used for, how MuJoCo, Isaac Lab, Newton and others compare, and where contact limits them."
+domain: rl-sim2real
+slug: robot-simulators
+order: 10
+status: published
+lastReviewed: "2026-12-16"
+citations:
+  - mujoco-2012
+  - acosta-2021
+  - worldlabs-taxonomy-2026
+  - isaac-lab-2025
+  - tobin-2017
+  - dreds-2022
+  - wm-hallucination-2026
+  - physics-iq-2025
+  - rudin-2021
+  - haarnoja-walk-2019
+  - rai-atlas-rl-2025
+  - gr00t-n1-2025
+  - mimicgen-2023
+  - contact-graspnet-2021
+  - robogen-2024
+  - sim-real-cotraining-2025
+  - tri-lbm-2025
+  - orbit-2023
+  - mujoco-overview-docs-2026
+  - newton-lf-2025
+  - newton-repo-2026
+  - mujoco-4-2026
+  - mjx-docs-2026
+  - mjwarp-docs-2026
+  - mujoco-playground-2025
+  - newton-manipulation-blog-2026
+  - mujoco-warp-repo-2026
+  - isaac-lab-3-0-2026
+  - state-of-simulation-2026
+  - elandt-2019
+  - newton-v1-8-0-2026
+  - skild-steel-2026
+  - genesis-world-2026
+  - gpusimbench-2026
+  - maniskill3-2024
+  - splatsim-2024
+  - brax-2021
+  - robocasa-2024
+  - isaac-gym-2021
+  - sapg-2024
+  - beukman-2026
+  - fazeli-2017
+  - factory-2022
+  - mujoco-friction-bound-2026
+  - dexscale-mady-2026
+  - hwangbo-2019
+  - reality-gap-survey-2026
+  - simpler-2024
+  - simfoundry-2026
+  - polaris-2025
+  - x2real-2026
+  - runway-gwm-robotics-eval-2026
+  - so101-bench-2026
+  - simuguard-2026
+  - phantom-success-2026
+seeAlso:
+  - "rl-sim2real/parallel-sim-rl"
+  - "rl-sim2real/sim2real-transfer"
+  - "world-models/world-models-vs-simulators"
+  - "data-hardware/evaluation-crisis"
+---
+
+A robot simulator is software that predicts how a robot and its surroundings move from written-down shapes, masses and contact rules <Cite id="mujoco-2012" />. Simulators train control policies, generate demonstrations and score policies before hardware trials. Dynamic contact is the bottleneck of most simulators <Cite id="acosta-2021" />.
+
+<Image id="isaac-lab-assembly-sim-2025" />
+
+## A simulator steps physics and draws sensor data
+
+A physics engine updates the state, such as joint angles and object poses, and a renderer draws camera views from that state <Cite id="worldlabs-taxonomy-2026" />. MuJoCo writes bodies, constraints and contact as explicit equations and parameters <Cite id="mujoco-2012" />. Isaac Lab bundles GPU simulation, sensors, tasks and batched environments for robot learning <Cite id="isaac-lab-2025" />.
+
+Tobin and colleagues trained a network only on renders with randomized texture, lighting and camera pose. It located objects in real webcam images to about 1.5 cm <Cite id="tobin-2017" />. DREDS simulates depth-camera noise to train depth repair <Cite id="dreds-2022" />.
+
+A learned [world model](/world-models/world-models-vs-simulators/) predicts what follows an action from recorded data instead of written equations. Hansen and Wang call its hallucination "inherently a data coverage issue" <Cite id="wm-hallucination-2026" />. Across six video generators, physical understanding was "severely limited, and unrelated to visual realism" <Cite id="physics-iq-2025" />.
+
+## Training, data generation and testing are the main uses
+
+For [reinforcement learning](/rl-sim2real/rl-for-robotics/), simulation steps thousands of robots at once and resets them, while hardware spends real time and wear on every step <Cite id="rudin-2021" /> <Cite id="haarnoja-walk-2019" />. The RAI Institute's Atlas policies tracked human motion after about 150 million simulator runs per maneuver and transferred zero-shot <Cite id="rai-atlas-rl-2025" />.
+
+NVIDIA generated 780,000 simulated trajectories for GR00T N1, equal to 6,500 hours of human demonstration, in 11 hours <Cite id="gr00t-n1-2025" />. MimicGen grew about 200 human demonstrations to over 50,000 <Cite id="mimicgen-2023" />, and Contact-GraspNet trained on 17 million simulated grasps <Cite id="contact-graspnet-2021" />. In [generative simulation](/world-models/generative-sim/), RoboGen has GPT-4 propose a task, describe the scene and write a reward function <Cite id="robogen-2024" />.
+
+Adding simulated to real demonstrations raised average physical success on six Panda arm and GR-1 humanoid tasks from 45.3% to 83.2% <Cite id="sim-real-cotraining-2025" />. For testing, TRI ran its Large Behavior Models in over 47,000 simulated rollouts alongside 1,800 real ones <Cite id="tri-lbm-2025" />.
+
+## NVIDIA and Google DeepMind lines meet in Newton
+
+NVIDIA's line runs from Isaac Gym to Orbit, a framework on Isaac Sim that became Isaac Lab <Cite id="orbit-2023" /> <Cite id="isaac-lab-2025" />. Google DeepMind's line builds on MuJoCo, open source since 2022 <Cite id="mujoco-overview-docs-2026" />. MuJoCo Warp, one of its accelerator versions, is the main backend for Newton, from Disney Research, Google DeepMind and NVIDIA <Cite id="newton-lf-2025" /> <Cite id="newton-repo-2026" />.
+
+| Simulator | Strength | Reported speed, license or limit |
+| --- | --- | --- |
+| MuJoCo (Google DeepMind line) | Explicit equations for bodies, constraints and contact <Cite id="mujoco-2012" /> | 4.0 (November 2026) runs stair climbing and thin-object grasping 6 to 9 times faster, CPU only so far <Cite id="mujoco-4-2026" /> |
+| MJX and MuJoCo Warp | MuJoCo on accelerators <Cite id="mjx-docs-2026" /> <Cite id="mjwarp-docs-2026" />; MuJoCo Playground, an open sim-to-real framework on MJX for legged robots, hands and arms <Cite id="mujoco-playground-2025" /> | MuJoCo Warp 252x MJX on locomotion and 475x on manipulation, NVIDIA's figures with setup unstated <Cite id="newton-manipulation-blog-2026" />; "Differentiability via Warp is not yet available" <Cite id="mujoco-warp-repo-2026" /> |
+| Isaac Sim and Isaac Lab (NVIDIA) | GPU-parallel environments with configurable domain randomization <Cite id="isaac-lab-2025" />; Isaac Lab 3.0 runs one task interface over PhysX or Newton <Cite id="isaac-lab-3-0-2026" /> | NVIDIA reports 1.6 million steps a second on a Franka cabinet task with eight GPUs <Cite id="isaac-lab-2025" /> |
+| Newton (Disney Research, Google DeepMind, NVIDIA) | Several solvers behind one API, from rigid bodies to cloth and continuum materials <Cite id="newton-manipulation-blog-2026" /> <Cite id="state-of-simulation-2026" />; hydroelastic contact spreads force over a patch <Cite id="elandt-2019" /> | Open, at the Linux Foundation since 2025 <Cite id="newton-lf-2025" />; Skild AI's experimental Steel solver, added in 1.8.0 <Cite id="newton-v1-8-0-2026" />, ran 3.8x PhysX over 20 benchmarks in Skild's own tests <Cite id="skild-steel-2026" /> |
+| Genesis World | Physics engine for robot simulation <Cite id="genesis-world-2026" /> | Batched execution, as in Isaac Lab, adds variability between runs and environments even from identical initial conditions <Cite id="gpusimbench-2026" /> |
+| Drake | Trajectory optimization with contact constraints, per NVIDIA's survey <Cite id="state-of-simulation-2026" /> | Newton's hydroelastic contact draws on Drake's <Cite id="state-of-simulation-2026" /> |
+| ManiSkill3 | Manipulation, with physics and rendering run in parallel on the GPU <Cite id="maniskill3-2024" /> | Sim-trained cube picking on a Koch arm, 22 of 24 real trials <Cite id="maniskill3-2024" /> |
+| PyBullet | Motion and contact under SplatSim's photorealistic renders <Cite id="splatsim-2024" /> | SplatSim policies trained in simulation completed 138 of 160 physical trials <Cite id="splatsim-2024" /> |
+| Brax (Google, 2021) | Physics and learning compiled together in JAX <Cite id="brax-2021" /> | Policies in minutes <Cite id="brax-2021" /> |
+| robosuite | Base of RoboCasa's kitchen manipulation tasks <Cite id="robocasa-2024" /> | A RoboCasa Franka Panda policy rose from 26.3% to 47.6% success on unseen objects across 24 basic tasks, from 100 to 3,000 generated demonstrations per task <Cite id="robocasa-2024" /> |
+
+## GPUs run thousands of robot worlds at once
+
+Isaac Gym (2021) ran the physics and the neural network on one GPU. It reported a speedup of two to three orders of magnitude over CPU simulators feeding networks on a GPU <Cite id="isaac-gym-2021" />. Rudin and colleagues scaled [parallel simulation](/rl-sim2real/parallel-sim-rl/) from 128 robots, typical for CPU simulation, to 16,384 on one workstation GPU <Cite id="rudin-2021" />.
+
+At a fixed batch size, adding robots past a point hurt Rudin's policy <Cite id="rudin-2021" />, and SAPG found that PPO performance saturates <Cite id="sapg-2024" />. Beukman and colleagues kept improving up to one trillion transitions with over a million environments <Cite id="beukman-2026" />.
+
+## Contact modeling sets the gap to reality
+
+In one validation study, three simulators missed elastic impacts <Cite id="acosta-2021" />. Rigid-body contact models hit a task-specific accuracy ceiling <Cite id="fazeli-2017" />. Factory simulates 1,000 nut-and-bolt interactions at once and still calls assembly contact a longstanding challenge <Cite id="factory-2022" />.
+
+MuJoCo's solver could exceed the Coulomb friction cone when contact quantities had very different scales, and its developers corrected this in 2026 <Cite id="mujoco-friction-bound-2026" />. MuJoCo 4.0's <Term id="speculative-contact">speculative contacts</Term> stop thin, fast objects passing through each other <Cite id="mujoco-4-2026" />.
+
+In DexScale's simulated tests, a KUKA arm with an Allegro hand trained only in PhysX scored 47% in PhysX but 5% in Newton. Training on both engines raised the Newton score to 38% <Cite id="dexscale-mady-2026" />.
+
+The <Term id="sim-to-real-gap">sim-to-real gap</Term> also comes from actuators. ANYmal policies trained with ideal or analytical actuator models fell before completing a step on the real robot <Cite id="hwangbo-2019" />. Four method families narrow the gap, namely randomization, privileged teachers, <Term id="system-identification">system identification</Term> and rebuilt real scenes, as [sim-to-real transfer](/rl-sim2real/sim2real-transfer/) details <Cite id="reality-gap-survey-2026" />.
+
+## Simulated scores rank policies better than they predict success
+
+SIMPLER matches real backgrounds and textures and fits its simulated controller by system identification. One WidowX comparison still ranked policies wrongly <Cite id="simpler-2024" />. SimFoundry reports a 0.911 mean correlation with real results over 7 tasks, PolaRiS r = 0.9 and X2Real r = 0.84 <Cite id="simfoundry-2026" /> <Cite id="polaris-2025" /> <Cite id="x2real-2026" />.
+
+Pearson correlation misses bias, since an evaluator that overestimates every policy by ten percentage points still scores r = 1 <Cite id="runway-gwm-robotics-eval-2026" />. On SO-101 Bench, simulation and the physical arm ranked all five tested policies in the same order on 45 matched layouts. Simulation overstated their success by 9 to 31 percentage points <Cite id="so101-bench-2026" />.
+
+The simulator and scorer are part of the result. In RoboTwin, one collision constant ejected objects, and tuning it raised success on container tasks from 89% to 98% <Cite id="simuguard-2026" />. Song and colleagues found 61 scoring defects in three [simulated benchmarks](/data-hardware/evaluation-crisis/), 40 of which accepted incomplete work <Cite id="phantom-success-2026" />.
