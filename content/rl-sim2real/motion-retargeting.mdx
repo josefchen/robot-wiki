@@ -1,11 +1,11 @@
 ---
 title: "Motion Retargeting for Humanoid Robots"
-description: "Motion retargeting maps human motion onto a humanoid's body. How GMR, OmniRetarget, NMR, UMR and PriMoRetarget work, the errors they leave and which to use."
+description: "Motion retargeting maps human motion onto a humanoid's joints. How the main methods work, the errors they leave and how their results compare."
 domain: rl-sim2real
 slug: motion-retargeting
 order: 7
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-16"
 citations:
   - emr-retargeting-2026
   - omniretarget-2025
@@ -48,54 +48,70 @@ seeAlso:
   - "data-hardware/teleop-rigs"
 ---
 
-<Term id="retargeting">Motion retargeting</Term> is the problem of converting human motion, either obtained with motion capture or estimated from video, into joint trajectories for a robot whose proportions and joint limits differ from the performer's. For humanoids, the output is the kinematic reference a [tracking policy](/rl-sim2real/humanoid-wbc/) learns to follow with reinforcement learning <Cite id="omniretarget-2025" />. Imperfections in that reference make the policy fail more often <Cite id="gmr-retargeting-2025" />.
+<Term id="retargeting">Motion retargeting</Term> converts human motion, from motion capture or video, into joint trajectories for a robot whose proportions and joint limits differ from the performer's. For humanoids, the output is the kinematic reference a [tracking policy](/rl-sim2real/humanoid-wbc/) learns to follow with reinforcement learning <Cite id="omniretarget-2025" />. Flaws in that reference make the policy fail more often <Cite id="gmr-retargeting-2025" />.
 
-## What a retargeter solves
+## A retargeter matches key points under joint limits
 
-H2O establishes a correspondence between 12 human and humanoid joints. Human and robot bodies are aligned in a common rest pose and the SMPL body shape <Cite id="smpl-2015" /> is fitted to the Unitree H1 <Cite id="unitree-h1-2026" />. It then minimizes the 12 joint-position differences with Adam <Cite id="h2o-2024" />.
+H2O pairs 12 human and humanoid joints. It aligns both bodies in a common rest pose, fits the SMPL body shape <Cite id="smpl-2015" /> to the Unitree H1 <Cite id="unitree-h1-2026" />, and minimizes the 12 joint-position differences with Adam <Cite id="h2o-2024" />.
 
-GMR defines a weighted correspondence between key human and robot bodies in terms of position and orientation. The two rest poses are aligned and the upper and lower body are scaled separately. A differential inverse kinematics problem with joint limits is then solved. In the first stage body orientations and end-effector positions are matched, and in the second stage the positions of all key bodies are matched, starting each frame from the previous one. To remove floating and ground penetration, the height of the lowest body is subtracted <Cite id="gmr-retargeting-2025" />.
+GMR weights a correspondence between key human and robot bodies by position and orientation. It aligns the rest poses and scales the upper and lower body separately. It then solves differential inverse kinematics with joint limits in two stages.
 
-## The errors it leaves
+The first matches body orientations and end-effector positions; the second matches all key-body positions, starting each frame from the previous one. Subtracting the lowest body's height removes floating and ground penetration <Cite id="gmr-retargeting-2025" />.
 
-A kinematic fit does not take into account dynamics and, unless specified in the objective, contact. Typical failures are foot sliding, ground penetration, self-collisions, object penetration, discontinuities in joint positions between consecutive frames, and hand contacts the robot no longer makes.
+## A kinematic fit leaves physical errors
 
-In the GMR study, PHC's <Cite id="phc-2023" /> retargeted versions of two dancing sequences penetrated the ground, by 60 cm in one case. The retargeted stop-and-go running sequence from ProtoMotions <Cite id="protomotions-repo-2024" /> suffered from leg self-intersections, and GMR's own output had discontinuities in joint positions on one 10-second segment, less than 2% of the dataset. BeyondMimic <Cite id="beyondmimic-2025" /> policies trained on either PHC dance clip achieved a 0% success rate in IsaacSim rollouts without domain randomization, in comparison to 100% for policies trained on GMR's data. Policies trained on Unitree's closed-source retargets performed even better, with the lowest values on all three tracking-error metrics <Cite id="gmr-retargeting-2025" />.
+A kinematic fit ignores dynamics and, unless the objective names it, contact. Typical failures are foot sliding, ground penetration, self-collisions, object penetration, discontinuities in joint positions between consecutive frames, and hand contacts the robot no longer makes.
 
-## Four families
+In the GMR study, PHC's <Cite id="phc-2023" /> retargets of two dance sequences penetrated the ground, by 60 cm in one case. ProtoMotions' <Cite id="protomotions-repo-2024" /> stop-and-go running retarget had leg self-intersections. GMR's own output jumped in joint position on one 10-second segment, under 2% of the dataset.
 
-**Kinematic optimisation.** H2O and GMR only consider matching the motion to the human, without accounting for objects or terrain. GMR's repository describes retargeting "in real time on CPU" <Cite id="gmr-repo-2025" />.
+BeyondMimic <Cite id="beyondmimic-2025" /> policies trained on either PHC dance clip succeeded 0% of the time in IsaacSim rollouts without domain randomization, against 100% for policies trained on GMR's data. Policies trained on Unitree's closed-source retargets had the lowest error on all three tracking metrics <Cite id="gmr-retargeting-2025" />.
 
-**Learned retargeting.** NMR learns to predict G1 motions from SMPL motions using a CNN-Transformer architecture. It trains on around 30,000 motion pairs, where the G1 motions are made physically consistent using RL tracking policies trained per motion cluster. On 82 AMASS sequences, its output had no frame with a joint step above 0.5 rad (compared to 56 for GMR), and 431 self-collision frames (compared to 947) <Cite id="nmr-retargeting-2026" />. UMR learns only the correspondence: a point-cloud network predicts where each human surface point should be mapped to on the robot in a T-pose. A constrained Gauss-Newton solver then fits every frame under joint limits and floor clearance. G1 policies trained on its references achieved a success rate of 99.28% on a carrying task, compared to 82.89% with OmniRetarget's, but performed worse on a chair task, 75.24% compared to 79.67% <Cite id="umr-retargeting-2026" />.
+## Four families handle feasibility differently
 
-**Interaction-preserving retargeting.** OmniRetarget builds an interaction mesh with tetrahedrons connecting the key joints with points sampled from the object and environment, and minimizes the Laplacian deformation between the meshes of the human and the robot. Collision avoidance, joint and velocity limits and foot sticking are hard constraints; a foot is in stance when its source horizontal velocity falls below 1 cm/s. G1 policies trained on its data with five reward terms and no curriculum performed loco-manipulation and parkour skills of up to 30 seconds <Cite id="omniretarget-2025" />. PriMoRetarget considers a prioritization rather than weighting of objectives <Cite id="primoretarget-2026" />; how well a G1 tracks its two-person retargets is on the [whole-body control page](/rl-sim2real/humanoid-wbc/#retargeting-loses-information).
+**Kinematic optimization.** H2O and GMR match the motion to the human only, without objects or terrain. GMR's repository describes retargeting "in real time on CPU" <Cite id="gmr-repo-2025" />.
 
-**Filter, then let RL absorb the rest.** H2O filters AMASS motions by learning a privileged imitation policy on every retargeted clip and keeps the motions that can be tracked. Out of 10k AMASS sequences <Cite id="amass-2019" />, H2O is able to track roughly 8.5k <Cite id="h2o-2024" />. OmniH2O builds on H2O's retargeting and augments its motions with variations that lock the lower body into either a squatting or standing pose <Cite id="omnih2o-2024" />. ASAP filters earlier: motions are reconstructed from human video using TRAM <Cite id="tram-2024" />, tracked using MaskedMimic <Cite id="maskedmimic-2024" /> in IsaacGym <Cite id="isaac-gym-2021" />, and only kept if they can be tracked. They are then retargeted in two stages. ASAP's later [delta-action correction](/rl-sim2real/sim2real-transfer/) accounts for dynamics in the simulator and does not alter the references <Cite id="asap-2025" />.
+**Learned retargeting.** NMR predicts G1 motions from SMPL motions with a CNN-Transformer. It trains on about 30,000 motion pairs whose G1 side is made physically consistent by RL tracking policies trained per motion cluster. On 82 AMASS sequences its output had no frame with a joint step above 0.5 rad, against 56 for GMR, and 431 self-collision frames, against 947 <Cite id="nmr-retargeting-2026" />.
+
+UMR learns only the correspondence. A point-cloud network predicts where each human surface point maps on the robot in a T-pose. A constrained Gauss-Newton solver then fits every frame under joint limits and floor clearance. G1 policies trained on its references succeeded 99.28% of the time on a carrying task, against 82.89% with OmniRetarget's, but 75.24% against 79.67% on a chair task <Cite id="umr-retargeting-2026" />.
+
+**Interaction-preserving retargeting.** OmniRetarget builds an interaction mesh of tetrahedrons linking key joints to points sampled from the object and environment. It minimizes the Laplacian deformation between the human and robot meshes. Collision avoidance, joint and velocity limits and foot sticking are hard constraints; a foot is in stance when its source horizontal velocity falls below 1 cm/s.
+
+G1 policies trained on its data with five reward terms and no curriculum performed loco-manipulation and parkour skills of up to 30 seconds <Cite id="omniretarget-2025" />.
+
+PriMoRetarget ranks objectives by priority instead of weighting them; [whole-body control](/rl-sim2real/humanoid-wbc/#retargeting-loses-information) gives its G1 tracking result <Cite id="primoretarget-2026" />.
+
+**Filter, then let RL absorb the rest.** H2O trains a privileged imitation policy on every retargeted AMASS clip. It keeps the motions it can track, roughly 8,500 of 10,000 sequences <Cite id="amass-2019" /> <Cite id="h2o-2024" />. OmniH2O adds variations that lock the lower body in a squatting or standing pose <Cite id="omnih2o-2024" />.
+
+ASAP filters earlier. It reconstructs motions from human video with TRAM <Cite id="tram-2024" />, tracks them with MaskedMimic <Cite id="maskedmimic-2024" /> in IsaacGym <Cite id="isaac-gym-2021" />, keeps only trackable ones, then retargets in two stages. Its later [delta-action correction](/rl-sim2real/sim2real-transfer/) handles dynamics in the simulator and leaves the references unchanged <Cite id="asap-2025" />.
 
 ## Methods compared
 
 <ColumnComparison label="Compare retargeters by" initial="Preserves">
 
-| Method | Input | Robot | Preserves | Reported result (protocol) | Code, licence |
+| Method | Input | Robot | Preserves | Reported result (protocol) | Code, license |
 | --- | --- | --- | --- | --- | --- |
 | H2O (2024) | AMASS mocap | Unitree H1 | 12 joint positions | Tracking success 72.5% with filtering, 67.9% without (simulation, uncleaned AMASS) <Cite id="h2o-2024" /> | CC BY-NC 4.0 (non-commercial) <Cite id="human2humanoid-repo-2024" /> |
 | GMR (2025) | Mocap (SMPL-X <Cite id="smplx-2019" />, BVH, FBX); video via GVHMR <Cite id="gvhmr-2024" /> | Unitree G1 <Cite id="unitree-g1-2026" /> | Key-body positions and orientations | Mean root-relative body error 28.1 mm; PHC 40.2, ProtoMotions 33.2, Unitree 23.2 (21 LAFAN1 clips, BeyondMimic, IsaacSim) <Cite id="gmr-retargeting-2025" /> | MIT <Cite id="gmr-repo-2025" /> |
-| NMR (2026) | SMPL motion | Unitree G1 | Human motion similarity, trained on RL-tracked feasible targets | Frames with a joint step over 0.5 rad: 0, GMR 56; self-collision frames: 431, GMR 947 (82 AMASS sequences) <Cite id="nmr-retargeting-2026" /> | Inference code and weights; code licence not disclosed <Cite id="nmr-repo-2026" /> |
+| NMR (2026) | SMPL motion | Unitree G1 | Human motion similarity, trained on RL-tracked feasible targets | Frames with a joint step over 0.5 rad: 0, GMR 56; self-collision frames: 431, GMR 947 (82 AMASS sequences) <Cite id="nmr-retargeting-2026" /> | Inference code and weights; code license not disclosed <Cite id="nmr-repo-2026" /> |
 | UMR (2026) | Surface meshes: SMPL-X, SOMA <Cite id="soma-2026" />, MimicKit <Cite id="mimickit-2025" /> characters, a scanned human | Unitree G1; five humanoids of 0.75 to 1.83 m shown | Surface positions and orientations, contacts | RL success: carry 99.28%, OmniRetarget 82.89%; chair 75.24%, OmniRetarget 79.67% (OmniContact <Cite id="omnicontact-2026" /> and OmniRetarget protocols) <Cite id="umr-retargeting-2026" /> | MIT <Cite id="umr-repo-2026" /> |
 | OmniRetarget (2025) | Mocap (OMOMO, LAFAN1, in-house) | Unitree G1 | Contacts and spatial relations with objects and terrain | Max penetration 1.34 cm, GMR 8.50 cm; RL success 82.20%, GMR 50.83% (OMOMO box carrying, simulation) <Cite id="omniretarget-2025" /> | Apache-2.0 <Cite id="holosoma-repo-2025" />; dataset MIT <Cite id="omniretarget-dataset-2025" /> |
 | PriMoRetarget (2026) | Mocap (LAFAN1, OMOMO, Inter-X <Cite id="inter-x-2023" />, in-house) | Unitree G1; also DR02, H1-2, T1 | Feet, then contacts, then pose | Contact 96.9%, OmniRetarget 86.4%; RL success 100.0%, OmniRetarget 99.1% (OMOMO large-box motions; one PPO <Cite id="ppo-2017" /> policy per motion on a simulated G1, 0.5 m failure) <Cite id="primoretarget-2026" /> | Not released <Cite id="primoretarget-2026" /> |
 
 </ColumnComparison>
 
-## Where the numbers disagree
+## Papers disagree on the same metrics
 
-Foot skating on LAFAN1 <Cite id="lafan1-2021" />: OmniRetarget reports zero for its own output <Cite id="omniretarget-2025" />, whereas PriMoRetarget measures that output sliding at 9.4 cm/s, the highest among the three methods it tests, compared to 1.2 cm/s for the mocap data <Cite id="primoretarget-2026" />. Downstream tracking performance on OMOMO <Cite id="omomo-2023" />: OmniRetarget reports a 50.83% success rate for GMR, whereas PriMoRetarget reports 79.8% for GMR <Cite id="omniretarget-2025" /> <Cite id="primoretarget-2026" />. Since the papers have defined stance, selected motions and trained trackers differently, their numbers cannot rank methods across papers.
+On LAFAN1 <Cite id="lafan1-2021" />, OmniRetarget reports zero foot skating for its own output <Cite id="omniretarget-2025" />. PriMoRetarget measures that output sliding at 9.4 cm/s, the highest of the three methods it tests, against 1.2 cm/s for the mocap data <Cite id="primoretarget-2026" />.
 
-Lu and colleagues give a reason to ask exactly how a paper counts floor contact. In their December preprint they checked whether a retargeted foot crossed the floor, frame by frame. For EMR, the deepest crossing across three walking-motion datasets and models of the Unitree G1 and H2 was 1.4 mm. A score that counts only crossings deeper than 10 mm can therefore read zero while the foot still goes through the floor. Both numbers describe the geometry of the reference motion. To measure balance, a robot would have to track it <Cite id="emr-retargeting-2026" />.
+For tracking on OMOMO <Cite id="omomo-2023" />, OmniRetarget reports 50.83% success for GMR and PriMoRetarget reports 79.8% <Cite id="omniretarget-2025" /> <Cite id="primoretarget-2026" />. The papers define stance, select motions and train trackers differently, so their numbers cannot rank methods across papers.
 
-## What to use when
+Floor-contact scores depend on the threshold. Lu and colleagues' EMR checks frame by frame whether a retargeted foot crosses the floor. Its deepest crossing across three walking datasets, on G1 and H2 models, was 1.4 mm. A score that counts only crossings deeper than 10 mm reads zero while the foot still goes through the floor <Cite id="emr-retargeting-2026" />.
 
-- One performer and no objects: GMR (MIT), configured for Unitree, Booster, Fourier and other humanoids <Cite id="gmr-repo-2025" />.
-- Objects or terrain: OmniRetarget, implemented in holosoma (Apache-2.0) from Amazon FAR, with an MIT-licensed dataset <Cite id="holosoma-repo-2025" /> <Cite id="omniretarget-dataset-2025" />.
-- Two humans in contact: PriMoRetarget reports better contact preservation than GMR, OmniRetarget and PHC (but code is not publicly available as of 14 November 2026) <Cite id="primoretarget-2026" />.
-- Any source: use a simulated tracker to filter out bad clips before training, either after (H2O) or before (ASAP, MIT code) retargeting <Cite id="h2o-2024" /> <Cite id="asap-2025" /> <Cite id="asap-repo-2025" />.
+## Each method suits a kind of motion
+
+| Motion | Method | Code |
+| --- | --- | --- |
+| One performer, no objects | GMR, configured for Unitree, Booster, Fourier and other humanoids <Cite id="gmr-repo-2025" /> | MIT |
+| Objects or terrain | OmniRetarget, implemented in Amazon FAR's holosoma <Cite id="holosoma-repo-2025" /> <Cite id="omniretarget-dataset-2025" /> | Apache-2.0; dataset MIT |
+| Two humans in contact | PriMoRetarget, which reports better contact preservation than GMR, OmniRetarget and PHC <Cite id="primoretarget-2026" /> | Not released |
+| Any source | A simulated tracker filters bad clips, after retargeting (H2O) or before it (ASAP) <Cite id="h2o-2024" /> <Cite id="asap-2025" /> <Cite id="asap-repo-2025" /> | ASAP: MIT |
