@@ -203,7 +203,7 @@ const questions: readonly ArticleQuestion[] = [
       'LIBERO-Plus', 'LIBERO-Plus camera', 'LIBERO-Plus results', 'LIBERO-Plus Table 2',
       'LIBERO benchmark camera change', 'OpenVLA-OFT vs UniVLA', 'LIBERO-Plus camera viewpoint',
     ],
-    answerExcerpt: 'Both policies scored above 95% in the original simulation. On the LIBERO-Plus camera test, OpenVLA-OFT scored 56.4% and UniVLA 1.8%. Changing the arm’s starting pose put UniVLA ahead, 46.2% to 31.9%.',
+    answerExcerpt: 'On the LIBERO-Plus camera test, OpenVLA-OFT scored 56.4% and UniVLA 1.8%. Both had scored above 95% in the original simulation. Changing the arm’s starting pose put UniVLA ahead, 46.2% to 31.9%.',
     citations: ['libero-plus-cvpr-2026'],
     source: { label: 'LIBERO-Plus results in Table 2', url: 'https://openaccess.thecvf.com/content/CVPR2026/papers/Fei_LIBERO-Plus_A_Progressive_Robustness_Benchmark_for_Visual-Language-Action_Models_CVPR_2026_paper.pdf#page=5' },
   },

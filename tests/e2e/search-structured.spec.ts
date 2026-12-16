@@ -61,13 +61,13 @@ test.describe('structured search on the static export', () => {
       .toHaveAttribute('href', 'https://openaccess.thecvf.com/content/CVPR2026/papers/Fei_LIBERO-Plus_A_Progressive_Robustness_Benchmark_for_Visual-Language-Action_Models_CVPR_2026_paper.pdf#page=5');
     await first.press('Enter');
     await expect(page.locator(id)).toBeInViewport();
-    const table = page.getByRole('table').filter({ hasText: 'Camera view changed' });
+    const table = page.getByRole('table').filter({ hasText: 'New camera view' });
     const rows = table.getByRole('row');
     for (const [i, cells] of [
       ['Simulated test', 'OpenVLA-OFT', 'UniVLA'],
       ['Original setup', '97.1%', '95.2%'],
-      ['Camera view changed', '56.4%', '1.8%'],
-      ['Arm started in a different pose', '31.9%', '46.2%'],
+      ['New camera view', '56.4%', '1.8%'],
+      ['New arm pose', '31.9%', '46.2%'],
     ].entries()) {
       await expect(rows.nth(i).locator('th, td')).toHaveText(cells);
     }

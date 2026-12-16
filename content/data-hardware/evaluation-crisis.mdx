@@ -136,14 +136,14 @@ On LIBERO-Plus, changing the camera view cut OpenVLA-OFT’s success rate from *
 | Simulated test | OpenVLA-OFT | UniVLA |
 | --- | ---: | ---: |
 | Original setup | 97.1% | 95.2% |
-| Camera view changed | 56.4% | 1.8% |
-| Arm started in a different pose | 31.9% | 46.2% |
+| New camera view | 56.4% | 1.8% |
+| New arm pose | 31.9% | 46.2% |
 
 The order reverses when the arm starts in a different pose. OpenVLA-OFT leads by 54.6 percentage points on the camera test. UniVLA leads by 14.3 points on the starting-pose test.
 
 In [Table 2 of the CVPR paper](https://openaccess.thecvf.com/content/CVPR2026/papers/Fei_LIBERO-Plus_A_Progressive_Robustness_Benchmark_for_Visual-Language-Action_Models_CVPR_2026_paper.pdf#page=5), read across the first line for each model. **Camera** covers changes to the camera’s position, orientation or field of view. **Robot** changes the arm’s starting pose. The arrows on the next line show the drop from the original score.
 
-[Table 1 in the earlier preprint](https://arxiv.org/html/2510.13626v3#S2.T1) reports 59.7% for OpenVLA-OFT and 4.3% for UniVLA on the camera test <Cite id="libero-plus-2025" />. These are from an earlier version of the same paper. Use the same table for both models when comparing scores.
+An earlier version of the same paper reports 59.7% for OpenVLA-OFT and 4.3% for UniVLA in [Table 1 of the preprint](https://arxiv.org/html/2510.13626v3#S2.T1) <Cite id="libero-plus-2025" />. Use the same table for both models when comparing scores.
 
 The original LIBERO collection has 130 simulated tasks across four suites <Cite id="libero-2023" />. The figure below shows what those tasks ask the robot to do.
 
@@ -151,7 +151,7 @@ The original LIBERO collection has 130 simulated tasks across four suites <Cite 
 
 Two policies can earn the same total and respond quite differently when the request changes. The [two-cup experiment](/manipulation/instruction-following/#two-robots-get-two-picks-right) lets you count paired trials. A [hardware handover test](/manipulation/instruction-following/#the-basket-can-hide-a-missed-handover) shows how to score the path as well as the finish.
 
-Other tests agree:
+### What else can change the result?
 
 | Benchmark | Finding |
 | --- | --- |
