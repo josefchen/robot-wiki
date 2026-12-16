@@ -159,7 +159,7 @@ Other fields serve a planner directly.
 
 ## SLAM builds the map and the position together
 
-A robot in an unknown kitchen needs a map to localize and a position to map, so simultaneous localization and mapping (SLAM) builds both. A sensor-specific front end turns measurements into constraints on poses and landmarks; a back end solves for the most likely map and trajectory <Cite id="cadena-2016" />. Square Root SAM solves it as one sparse least-squares problem <Cite id="dellaert-kaess-2006" />, and iSAM2 updates it incrementally <Cite id="kaess-2012" />.
+A robot in an unknown kitchen needs a map to localize and a position to map, so simultaneous [localization](/classical/slam-and-localization/) and mapping (SLAM) builds both. A sensor-specific front end turns measurements into constraints on poses and landmarks; a back end solves for the most likely map and trajectory <Cite id="cadena-2016" />. Square Root SAM solves it as one sparse least-squares problem <Cite id="dellaert-kaess-2006" />, and iSAM2 updates it incrementally <Cite id="kaess-2012" />.
 
 <Image id="velodyne-hdl64-lidar-2009" />
 

@@ -76,7 +76,7 @@ import { TeacherStudent } from '@/components/interactive/teacher-student';
 
 import { ScannedTwinCheck } from '@/components/interactive/scanned-twin-check';
 
-Sim-to-real transfer is running a policy trained in simulation on a physical robot. Simulators are fast and cheap but never exact, so the policy meets friction, delays and images it never saw. Four method families narrow the gap: randomize the simulator, distill a privileged teacher, identify the real dynamics, and rebuild real scenes in simulation <Cite id="reality-gap-survey-2026" />.
+Sim-to-real transfer is running a policy trained in simulation on a physical robot. Simulators are fast and cheap but never exact, so the policy meets friction, delays and images it never saw. Four method families narrow the gap: randomize the [simulator](/rl-sim2real/robot-simulators/), distill a privileged teacher, identify the real dynamics, and rebuild real scenes in simulation <Cite id="reality-gap-survey-2026" />.
 
 <Image id="isaac-gym-anymal-real-stairs-2021" />
 
@@ -113,7 +113,7 @@ RMA estimates environment properties from sensor history. On the A1 its estimato
 
 ## System identification: measure the gap instead
 
-<Term id="system-identification">System identification</Term> measures model error instead of averaging it out. Hwangbo and colleagues fit a neural network to ANYmal's real actuator data. Policies trained with ideal or analytical actuator models fell before completing a step on the real robot <Cite id="hwangbo-2019" />.
+<Term id="system-identification">System identification</Term> measures model error instead of averaging it out. Hwangbo and colleagues fit a neural network to ANYmal's real [actuator](/data-hardware/actuators-and-motors/) data. Policies trained with ideal or analytical actuator models fell before completing a step on the real robot <Cite id="hwangbo-2019" />.
 
 | Work | What it identifies | Result |
 | --- | --- | --- |

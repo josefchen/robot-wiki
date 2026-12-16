@@ -148,7 +148,7 @@ Integrity levels attach to safety functions with a verifiable specification and 
 <span id="the-pattern-a-verifiable-layer-wrapping-an-unverifiable-one" />
 ### A verifiable safety filter can wrap an unverifiable policy
 
-Shipped systems put a simple, verifiable mechanism with override authority between policy and actuators <Cite id="iso-iec-tr-5469-2024" />. The formal version is the safety filter: a <Term id="control-barrier-function">control barrier function</Term> defines the states the system must stay inside and turns staying there into a constraint on each command <Cite id="ames-cbf-2019" />. Filters change a proposed input as little as necessary <Cite id="wabersich-safety-filters-2023" />.
+Shipped systems put a simple, verifiable mechanism with override authority between policy and [actuators](/data-hardware/actuators-and-motors/) <Cite id="iso-iec-tr-5469-2024" />. The formal version is the safety filter: a <Term id="control-barrier-function">control barrier function</Term> defines the states the system must stay inside and turns staying there into a constraint on each command <Cite id="ames-cbf-2019" />. Filters change a proposed input as little as necessary <Cite id="wabersich-safety-filters-2023" />.
 
 | Variant | How it intervenes |
 | --- | --- |
@@ -193,7 +193,7 @@ An argument built to conclude safety usually does. Koopman argues from autonomou
 | SelectiveNet | Learns when to decline a prediction <Cite id="selectivenet-2019" /> |
 | Energy score | Flags an unfamiliar input <Cite id="energy-ood-2020" /> |
 
-Semantic safety is now benchmarked. DeepMind's ASIMOV tests judgments such as whether a person is close enough to stop <Cite id="asimov-agentic-2026" />. Gemini Robotics ER 2 follows safety instructions 97.9% of the time <Cite id="gemini-robotics-er2-2026" />, and Gemini 4 Argon resists 99.5% of disguised unsafe requests <Cite id="gemini-robotics-2-5-2026" />. Inspect Robots evaluates capability and safety of language models driving real arms <Cite id="inspect-robots-2026" />.
+Semantic safety is now benchmarked. DeepMind's ASIMOV tests judgments such as whether a person is close enough to stop <Cite id="asimov-agentic-2026" />. [Gemini Robotics](/manipulation/gemini-robotics/) ER 2 follows safety instructions 97.9% of the time <Cite id="gemini-robotics-er2-2026" />, and Gemini 4 Argon resists 99.5% of disguised unsafe requests <Cite id="gemini-robotics-2-5-2026" />. Inspect Robots evaluates capability and safety of language models driving real arms <Cite id="inspect-robots-2026" />.
 
 Implied harm slips through. In 700 simulated runs on five LIBERO tasks, π0.5 completed ordinary tasks requested for harmful reasons as often as harmless controls. Text guards that catch blunt requests let up to 95% of implied-harm runs finish unflagged <Cite id="implied-harm-vla-2026" />.
 
