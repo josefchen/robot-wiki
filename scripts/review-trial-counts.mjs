@@ -11,7 +11,7 @@ import { checkExpoTrials } from './review-expo-ft.mjs';
 import { checkArenaVotes, checkCanReplays, checkCartonArchive, checkCueBridgePairs, checkDexScale, checkGeminiTasks, checkHumanCuePairs, checkTeachingInterfaces } from './review-task-results.mjs';
 import { checkGripWorld, checkPlannerWait, checkRobotZeroSelection } from './review-world-models.mjs';
 import { checkBowlCollection, checkChangedGoals, checkCubeContactPairs, checkEditedCameraTrials, checkHandPoseError, checkInjuryExposure, checkIntendedSupports, checkMoonlakeSorts, checkRetestedArrangements, checkRobotIndex, checkSixEasyTasks, checkTactileTrials, checkTouchTwin, checkTrackerTransfer, checkWorldLabsCheckpoints } from './review-transfer-evidence.mjs';
-import { checkBasketTrials, checkNablaTracking, checkSelfShot, checkConsecutiveChunks, checkFastRuaRelease, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution, checkSeeingTouch, checkTianjiGrasp } from './review-execution-evidence.mjs';
+import { checkBasketTrials, checkCubeHandoffs, checkFlaggedJobs, checkPausedPickups, checkNablaTracking, checkSelfShot, checkConsecutiveChunks, checkFastRuaRelease, checkFastRuaTrials, checkFrequencyCalls, checkGuidedTouch, checkPushTExecution, checkSeeingTouch, checkTianjiGrasp } from './review-execution-evidence.mjs';
 import { checkBuildVideoQuote, checkClipRemoval, checkDataFarmCosts, checkEgoHomePlate, checkGelloParts, checkIndexPayout, checkKonveryCapacity, checkMarketPrices, checkPaidDelivery, checkPerceptronTimeline, checkQualifiedMinutes, checkQuoteTerms, checkReviewScores, checkScoredAttempts, checkShiftPayUnits, checkWeldingExamples } from './review-market-prices.mjs';
 import { checkAgiBotAttempts, checkArenaRecordings, checkBridgeCollection, checkBridgeStartingPositions, checkCameraFault, checkEpicNarration, checkGeneratedClipDecisions, checkHeirSessions, checkNestedSample, checkRoboMindCounts, checkRosettaPresses, checkSpaceGraspArchive, checkTriRecordingHours, checkWakeFields } from './review-dataset-evidence.mjs';
 import { checkSurgicalDecisions, checkSutureTrials } from './review-surgical-decisions.mjs';
@@ -276,6 +276,9 @@ async function trackerMeans(body) {
 
 export async function checkTrialCounts() {
   const checks = [
+    ['content/frontier/robot-memory.mdx', body => checkPausedPickups(body, readPublic)],
+    ['content/data-hardware/robot-interventions.mdx', body => checkFlaggedJobs(body, readPublic)],
+    ['content/manipulation/bimanual-manipulation.mdx', body => checkCubeHandoffs(body, readPublic)],
     ['content/rl-sim2real/testing-a-digital-twin.mdx', body => checkCanReplays(body, readPublic)],
     ['content/data-hardware/robojev-success-detection.mdx', body => checkArenaVotes(body, readFileSync('content/data-hardware/data-market.mdx', 'utf8'), readPublic)],
     ['content/data-hardware/open-source-robotics.mdx', body => checkArenaRecordings(body, readFileSync('content/data-hardware/evaluation-crisis.mdx', 'utf8'), readPublic)],

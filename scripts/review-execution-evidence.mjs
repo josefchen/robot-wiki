@@ -341,3 +341,85 @@ export async function checkFrequencyCalls(body, read, story = DEVELOPMENTS.find(
       story?.means.includes(total + ' matched') && story.means.includes(calls + ' policy calls') &&
       story.means.includes(count + ' episodes') && story.doesNotMean.includes(results[0].source[1]) };
 }
+
+// Match the task as well as the condition. Both tasks use the same row labels.
+export async function checkPausedPickups(body, read) {
+  const url = 'https://arxiv.org/html/2611.14488v1#S3.T1';
+  const [header, first, pause, , hidden] = await paperRows(read, url);
+  if (header.slice(2).join() !== 'K=1,2,3,4,5' || first[0] !== 'PickX.' ||
+      first[1] !== 'No event' || pause[0] !== 'Pause' || hidden[0] !== 'Pause, hidden') {
+    throw new Error('Missing PickXtimes conditions or pickup counts');
+  }
+  function totals(row) {
+    const counts = row.slice(-5).map(pair => {
+      if (!/^\d+\/\d+$/.test(pair)) throw new Error('Missing PickXtimes count');
+      return pair.split('/').map(Number);
+    });
+    return [0, 1].map(start => [0, 1].map(i =>
+      counts.slice(start).reduce((sum, pair) => sum + pair[i], 0)).join(' of '));
+  }
+  const completed = {
+    'Normal run, no pause': totals(first),
+    'Both pauses recorded': totals(pause),
+    'Both pauses omitted': totals(hidden),
+  };
+  return { url, unit: 'simulated completions, all requests and requests for at least two pickups', completed,
+    matches: Object.entries(completed).every(([label, counts]) => articleCells(body, label).join() === counts.join()) };
+}
+
+// The table prints proportions at different precision. Keep that precision
+// and decline to infer a count if two possible numerators round the same way.
+function countFromShare(share, attempts) {
+  const fraction = share.match(/^(?:0?\.|1\.)(\d+)$/)?.[1];
+  if (!fraction || !Number.isInteger(attempts) || attempts < 1) throw new Error('Missing share or trial count');
+  const counts = Array.from({ length: attempts + 1 }, (_, n) => n)
+    .filter(n => (n / attempts).toFixed(fraction.length) === share.replace(/^\./, '0.'));
+  if (counts.length !== 1) throw new Error('Ambiguous or impossible count for ' + share + ' of ' + attempts);
+  return counts[0];
+}
+
+export async function checkFlaggedJobs(body, read) {
+  const url = 'https://arxiv.org/html/2612.02664v1#S5.T3';
+  const html = await read(url);
+  const episodes = Number(html.match(/(\d+) episodes per seed;\s*episode-level 50\/50 calibration\/test split/)?.[1]);
+  const [, header, robot, , alarm] = await paperRows(() => html, url);
+  if (header.slice(2, 4).join() !== 'cov.,retained' || robot[0] !== 'PT-strong' ||
+      robot[1] !== 'full autonomy' || alarm[0] !== 'alarm α=.3') throw new Error('Missing Push-T comparison');
+  const attempts = episodes / 2;
+  const successes = countFromShare(robot[3], attempts);
+  const kept = countFromShare(alarm[1], attempts);
+  const retained = countFromShare(alarm[2].split(' ')[0], kept);
+  const jobs = {
+    'All jobs': [attempts, successes],
+    'Kept by the robot': [kept, retained],
+    'Flagged for help': [attempts - kept, successes - retained],
+  };
+  return { url, unit: 'Push-T test jobs and successes if uninterrupted', jobs,
+    matches: Object.entries(jobs).every(([label, counts]) => articleCells(body, label).join() === counts.join()) };
+}
+
+export async function checkCubeHandoffs(body, read) {
+  const url = 'https://arxiv.org/html/2606.11901v2#A1.T4';
+  const { rows, denominator } = await trialTable(url, read, /Real-world results, (\d+) rollouts per cell/);
+  const cube = rows.find(([task]) => task === 'Transfer-Cube');
+  const rate = cube?.[6]?.match(/^hand over \((0\.\d\d)\)$/)?.[1];
+  if (rows[0][2] !== 'π0.5' || !rate) throw new Error('Missing π0.5 transfer stage');
+  const placed = successfulTrials(cube[4].split(' ')[0], denominator);
+  const stages = countFromShare(cube[5], denominator * 4);
+  // Each attempt passes through the four milestones in order. Infer the
+  // first stage from the sum, then test feasibility and the conditional rate.
+  const solutions = [];
+  for (let both = placed; both <= denominator; both++) {
+    for (let passed = placed; passed <= both; passed++) {
+      const lifted = stages - placed - both - passed;
+      if (both <= lifted && lifted <= denominator && (passed / both).toFixed(2) === rate) {
+        solutions.push([denominator, lifted, both, passed, placed]);
+      }
+    }
+  }
+  if (solutions.length !== 1) throw new Error('Stage counts are not uniquely determined');
+  const labels = ['Started', 'Picked up the cube', 'Both grippers touched it', 'Second hand took it', 'Released it in the bowl'];
+  const counts = solutions[0];
+  return { url, unit: 'physical cube attempts reaching each milestone', stages, counts,
+    matches: labels.every((label, i) => articleCells(body, label).join() === String(counts[i])) };
+}
