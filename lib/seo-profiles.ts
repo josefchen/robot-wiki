@@ -25,6 +25,54 @@ export interface RouteSeoProfile {
 }
 
 export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
+  '/frontier/humanoid-robots/': {
+    title: 'Humanoid Robots: Makers, Prices and Deployments',
+    headTerm: 'humanoid robots',
+    description: 'Humanoid robots compared: makers, prices and production plans, how they learn to walk and handle objects, and what factory deployments report.',
+    queries: ['humanoid robots', 'humanoid robot companies', 'humanoid robot price'],
+  },
+  '/data-hardware/tactile-sensing/': {
+    title: 'Tactile Sensing for Robots: Sensors and Results',
+    headTerm: 'tactile sensing',
+    description: 'Tactile sensing for robots: how fingertips and skin measure contact, force and slip, which sensors exist, and what touch adds to learned policies.',
+    queries: ['tactile sensing robotics', 'robot tactile sensor', 'visuotactile policy'],
+  },
+  '/data-hardware/actuators-and-motors/': {
+    title: 'Robot Actuators: Motors, Gearing and Safety',
+    headTerm: 'robot actuators',
+    description: 'Robot actuators: how motors and gearing trade torque, speed and backdrivability, and how joint models carry policies from simulation to hardware.',
+    queries: ['robot actuators', 'quasi direct drive actuator', 'series elastic actuator'],
+  },
+  '/rl-sim2real/robot-simulators/': {
+    title: 'Robot Simulators: MuJoCo, Isaac Lab and Newton',
+    headTerm: 'robot simulators',
+    description: 'Robot simulators compared: what MuJoCo, Isaac Lab, Newton and others compute, what they are used for, and where contact modeling limits them.',
+    queries: ['robot simulator', 'mujoco vs isaac lab', 'physics simulator for robotics'],
+  },
+  '/classical/slam-and-localization/': {
+    title: 'SLAM and Localization: How Robots Map and Track',
+    headTerm: 'SLAM',
+    description: 'SLAM and localization: how robots map unknown places while tracking their position, from odometry and factor graphs to loop closure and learned SLAM.',
+    queries: ['slam robotics', 'visual inertial odometry', 'lidar slam'],
+  },
+  '/manipulation/mobile-manipulation/': {
+    title: 'Mobile Manipulation: Platforms and Home Trials',
+    headTerm: 'mobile manipulation',
+    description: 'Mobile manipulation: how robots that move their base and arms in one task are built and trained, and what trials in homes and warehouses measure.',
+    queries: ['mobile manipulation', 'mobile manipulator robot', 'household robot policy'],
+  },
+  '/manipulation/gemini-robotics/': {
+    title: 'Gemini Robotics: DeepMind\'s Robot Models',
+    headTerm: 'Gemini Robotics',
+    description: 'Gemini Robotics, Google DeepMind\'s robot models: each release, how a reasoning model plans for an action model, what trials measured and who has access.',
+    queries: ['gemini robotics', 'gemini robotics er', 'deepmind robot model'],
+  },
+  '/manipulation/nvidia-gr00t/': {
+    title: 'NVIDIA GR00T: Robot Foundation Models',
+    headTerm: 'NVIDIA GR00T',
+    description: 'NVIDIA GR00T robot foundation models from N1 to GR00T 2, with the Isaac simulators, Cosmos video models and Jetson Thor computers around them.',
+    queries: ['nvidia gr00t', 'gr00t n1', 'isaac gr00t'],
+  },
   '/now/': {
     title: 'Robotics Now: Trends, Changes, Open Questions',
     headTerm: 'robotics now',

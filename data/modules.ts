@@ -322,6 +322,24 @@ const entries: Array<[Domain, string, string, string]> = [
     'When can the first hand let go?',
   ],
   [
+    'manipulation',
+    'mobile-manipulation',
+    'Mobile Manipulation',
+    'Robots that move their base and arms in one task.',
+  ],
+  [
+    'manipulation',
+    'gemini-robotics',
+    'Gemini Robotics',
+    'Google DeepMind\'s planning and action models for robots.',
+  ],
+  [
+    'manipulation',
+    'nvidia-gr00t',
+    'NVIDIA GR00T and Isaac',
+    'NVIDIA\'s robot foundation models and the stack around them.',
+  ],
+  [
     'rl-sim2real',
     'rl-for-robotics',
     'RL for Robotics',
@@ -374,6 +392,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'offline-rl',
     'Offline Reinforcement Learning for Robotics',
     'CQL and TD3+BC, and when behavior cloning is the stronger baseline.',
+  ],
+  [
+    'rl-sim2real',
+    'robot-simulators',
+    'Robot Simulators',
+    'MuJoCo, Isaac Lab, Newton and others, and where contact limits them.',
   ],
   [
     'world-models',
@@ -484,6 +508,18 @@ const entries: Array<[Domain, string, string, string]> = [
     'Find robot build files, model weights and tests.',
   ],
   [
+    'data-hardware',
+    'tactile-sensing',
+    'Tactile Sensing',
+    'What touch measures and what it adds to a policy.',
+  ],
+  [
+    'data-hardware',
+    'actuators-and-motors',
+    'Actuators and Motors',
+    'How a joint\'s motor and gearing shape control, learning and safety.',
+  ],
+  [
     'classical',
     'kinematics',
     'Kinematics',
@@ -544,6 +580,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'Find hidden cherries and measure what their removal disturbs.',
   ],
   [
+    'classical',
+    'slam-and-localization',
+    'SLAM and Localization',
+    'How a robot maps a place while tracking where it is.',
+  ],
+  [
     'frontier',
     'reliability-gap',
     'The Reliability Gap',
@@ -584,6 +626,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'agentic-robotics',
     'Agentic Robotics',
     'What can a robot verify?',
+  ],
+  [
+    'frontier',
+    'humanoid-robots',
+    'Humanoid Robots',
+    'Which humanoids exist, what they cost and what deployments show.',
   ],
   [
     'adjacent',
@@ -633,6 +681,9 @@ const PUBLISHED = new Set([
   'manipulation/realtime-execution',
   'manipulation/rl-finetuning',
   'manipulation/vla-models',
+  'manipulation/mobile-manipulation',
+  'manipulation/gemini-robotics',
+  'manipulation/nvidia-gr00t',
   'rl-sim2real/humanoid-wbc',
   'rl-sim2real/motion-retargeting',
   'rl-sim2real/legged-locomotion',
@@ -642,6 +693,7 @@ const PUBLISHED = new Set([
   'rl-sim2real/sim2real-transfer',
   'rl-sim2real/why-rl-locomotion',
   'rl-sim2real/offline-rl',
+  'rl-sim2real/robot-simulators',
   'world-models/taxonomy',
   'world-models/latent-dynamics',
   'world-models/generative-video',
@@ -660,6 +712,8 @@ const PUBLISHED = new Set([
   'data-hardware/data-market',
   'data-hardware/research-arms-compared',
   'data-hardware/open-source-robotics',
+  'data-hardware/tactile-sensing',
+  'data-hardware/actuators-and-motors',
   'classical/kinematics',
   'classical/motion-planning',
   'classical/control',
@@ -670,6 +724,7 @@ const PUBLISHED = new Set([
   'classical/calibration',
   'classical/ros2-for-ml-engineers',
   'classical/active-perception-in-clutter',
+  'classical/slam-and-localization',
   'frontier/reliability-gap',
   'frontier/dexterity',
   'frontier/generalization',
@@ -677,6 +732,7 @@ const PUBLISHED = new Set([
   'frontier/bear-case',
   'frontier/safety-and-assurance',
   'frontier/agentic-robotics',
+  'frontier/humanoid-robots',
 ]);
 
 export const modules: ModuleRegistryEntry[] = entries.map(
