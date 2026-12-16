@@ -15,6 +15,7 @@ for (const width of [390, 1280]) {
     if (width === 390) await cite.locator('[data-cite-reference-link]').press('Enter');
     const entry = page.locator(`#ref-${id}`);
     await expect(entry).toBeFocused();
+    await expect(entry).toBeInViewport();
     await expect(entry.locator('[data-reference-url]')).toBeVisible();
     await expect(page.locator('.article-toc a[href="#references-heading"]')).toHaveAttribute('aria-current', 'location');
     await page.keyboard.press('Tab');
