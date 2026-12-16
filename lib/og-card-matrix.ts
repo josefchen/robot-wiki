@@ -1,4 +1,5 @@
 import { publishedModules } from '../data/modules.ts';
+import { COMPANY_BRIEF_PATHS } from './company-pages.ts';
 import { SITE_CARD_PATH, articleCardPath } from './og-cards.ts';
 
 /**
@@ -31,6 +32,7 @@ export const SITE_CARD_DESTINATIONS = [
   '/market-map/rounds/',
   '/playground/',
   '/companies/unitree/',
+  ...COMPANY_BRIEF_PATHS,
   '/how-robots-work/',
   '/glossary/',
   '/robots-in-3d/',

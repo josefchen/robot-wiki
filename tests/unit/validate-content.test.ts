@@ -7,6 +7,7 @@ import { modules } from '@/data/modules';
 import { DOMAINS } from '@/data/domains';
 import { CITATIONS } from '@/data/citations';
 import { GLOSSARY } from '@/data/glossary';
+import { COMPANY_BRIEFS } from '@/data/company-briefs';
 import type { ModuleRegistryEntry } from '@/data/schemas/module';
 import type { Citation } from '@/data/schemas/citation';
 import type { GlossaryTerm } from '@/data/schemas/glossary';
@@ -218,6 +219,14 @@ describe('validateContent (fixtures)', () => {
       'action-chunking',
       `${frontmatter()}\n[home](/) and [search](/search) and [self](/manipulation/action-chunking) and [arxiv](https://arxiv.org/abs/2304.13705).\n`,
     );
+    expect(run()).toEqual([]);
+  });
+
+  it('accepts links to every company page, the profile and each brief', () => {
+    const links = ['unitree', ...COMPANY_BRIEFS.map((brief) => brief.slug)]
+      .map((slug) => `[${slug}](/companies/${slug}/)`)
+      .join(' ');
+    writeModule('manipulation', 'action-chunking', `${frontmatter()}\n${links}\n`);
     expect(run()).toEqual([]);
   });
 

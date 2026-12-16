@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DOMAINS, publishedModules } from '../../data/modules';
+import { COMPANY_BRIEFS } from '../../data/company-briefs';
 import { startStaticExportServer, type StaticExportServer } from './static-export-server';
 
 /**
@@ -51,6 +52,7 @@ const ROUTES: string[] = [
   '/market-map/rounds/',
   '/playground/',
   '/companies/unitree/',
+  ...COMPANY_BRIEFS.map((brief) => `/companies/${brief.slug}/`),
   '/how-robots-work/',
   '/search/',
   '/glossary/',
@@ -245,6 +247,7 @@ test.describe('responsive viewports', () => {
     ['/market-map/rounds/', 'recent rounds'],
     ['/playground/', 'playground'],
     ['/companies/unitree/', 'company profile'],
+    ['/companies/figure-ai/', 'company brief'],
   ];
 
   for (const [width, height] of [
