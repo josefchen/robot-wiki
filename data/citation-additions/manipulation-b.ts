@@ -9,13 +9,13 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'collaparte-2026', title: 'Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners',
     authors: ['Hyeongmin Lee', 'Seonghu Jeon', 'Sunghwan Hong', 'Jaeyoon Jung', 'Suhwan Choi', 'Jin Hyeon Kim', 'Seungryong Kim', 'Yunsung Lee'],
-    year: 2026, venue: 'arXiv preprint', arxiv: '2612.17541',
+    year: 2026, venue: 'arXiv preprint, Table 4', arxiv: '2612.17541',
     url: 'https://arxiv.org/abs/2612.17541v2', type: 'paper',
   },
   {
     id: 'duobench-2026', title: 'DuoBench: A Reproducible Benchmark for Bimanual Manipulation in Simulation and the Real World',
     authors: ['Tobias Jülg', 'Seongjin Bien', 'Simon Hilber', 'Yannik Blei', 'Pierre Krack', 'Maximilian Li', 'Sven Parusel', 'Rudolf Lioutikov', 'Florian Walter', 'Wolfram Burgard'],
-    year: 2026, venue: 'arXiv preprint', arxiv: '2606.11901',
+    year: 2026, venue: 'arXiv preprint, Tables 4 and 6', arxiv: '2606.11901',
     url: 'https://arxiv.org/abs/2606.11901v2', type: 'paper',
   },
   {

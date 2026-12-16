@@ -69,11 +69,6 @@
   "/manipulation/testing-a-student-policy/": {
     "externalLinks": 3
   },
-  "/manipulation/bimanual-manipulation/": {
-    "proseWords": 1845,
-    "externalLinks": 3,
-    "secondPerson": 8
-  },
   "/rl-sim2real/why-rl-locomotion/": {
     "leadWords": 68
   },
@@ -200,11 +195,6 @@
     "secondPerson": 4,
     "dayDates": 1
   },
-  "/data-hardware/robot-interventions/": {
-    "proseWords": 1747,
-    "externalLinks": 1,
-    "secondPerson": 4
-  },
   "/classical/kinematics/": {
     "proseWords": 1453,
     "externalLinks": 3,
@@ -290,11 +280,6 @@
     "externalLinks": 12,
     "secondPerson": 7,
     "dayDates": 4
-  },
-  "/frontier/robot-memory/": {
-    "proseWords": 1615,
-    "externalLinks": 3,
-    "secondPerson": 4
   },
   "/adjacent/autonomous-vehicles/": {
     "proseWords": 1535,

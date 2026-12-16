@@ -44,15 +44,11 @@ seeAlso:
   - "manipulation/action-chunking"
 ---
 
-A robot has to pick up a cube three times, then press a button. After the first pickup, someone pauses it. When it starts again, how many pickups does it still owe?
-
-Two. If every pickup in the training videos takes about the same time, a robot can learn a shortcut. It can press after the usual number of seconds.
+Robot memory lets an earlier observation change what a robot does now. An arm has to pick up a cube three times, then press a button. Pause it after the first pickup. It still owes two. An arm that learned the usual duration of three pickups might press early.
 
 ## The five-second pause
 
-On a simulated task called PickXtimes, the requested count ranges from one to five. The robot gets credit for finishing the right number of transfers and pressing the button. The task comes from RoboMME, a set of tests for robots that need information from earlier in a run <Cite id="robomme-2026" />.
-
-Chubin Zhang and colleagues inserted two five-second pauses into the test. They used a released version of MME-VLA called FrameSamp-Modul. In one condition, the robot kept recording the still scene. In another, the same pauses took place, but the robot’s memory skipped those frames and its time stamps stopped advancing <Cite id="clock-memory-2026" />.
+In RoboMME’s simulated PickXtimes task, the requested count ranges from one to five <Cite id="robomme-2026" />. Chubin Zhang and colleagues inserted two five-second pauses. In one test the controller kept recording the still scene. In another, its memory skipped the paused frames and its time stamps stopped advancing. They tested FrameSamp-Modul, a version of MME-VLA <Cite id="clock-memory-2026" />.
 
 | What went into memory | Completed | Completed, 2+ pickups |
 | --- | ---: | ---: |
@@ -60,15 +56,13 @@ Chubin Zhang and colleagues inserted two five-second pauses into the test. They 
 | Both pauses recorded | 16 of 50 | 0 of 34 |
 | Both pauses omitted | 45 of 50 | 29 of 34 |
 
-[Add up the rows for PickXtimes](https://arxiv.org/html/2611.14488v1#S3.T1). The 16 successes with pauses have something in common. **Every one was a request for a single pickup.** The robot could still move the cube. Almost all the failures came from pressing the button too soon <Cite id="clock-memory-2026" />.
+**All 16 successes with recorded pauses were requests for one pickup.** Almost every failure came from pressing the button too soon.
 
-Perhaps all those identical frames confused the controller. So the researchers also made the wrist turn back and forth. The pictures changed, the count stayed put and the robot failed all 34 requests for multiple pickups again. These were scripted interruptions in one simulator. They leave open how often ordinary delays cause the same mistake on hardware <Cite id="clock-memory-2026" />.
+Were the identical pictures confusing? The researchers made the wrist turn back and forth during the delays. The pictures changed, the count stayed put and the arm again failed all 34 requests for multiple pickups <Cite id="clock-memory-2026" />. How often ordinary delays cause this mistake on hardware remains open.
 
 ## The same picture can require two moves
 
-Put a block on the left pad. Move it to the center and press a button. The instruction is to return the block to its starting pad. Repeat from the right. At the button press, a photograph can look the same in both runs. The correct return moves point in opposite directions. This is the idea behind Put Back Block in RMBench <Cite id="rmbench-2026" />.
-
-How would you tell whether a robot used that first view?
+Put a block on the left pad. Move it to the center and press a button. The robot must return the block to its starting pad. Repeat from the right. At the button press, identical views call for opposite moves. RMBench uses this idea in Put Back Block <Cite id="rmbench-2026" />.
 
 <SelfCheck
   prompt="The robot returns the block to the left pad after watching it start there. Which repeat would tell you most about its memory?"
@@ -83,15 +77,15 @@ How would you tell whether a robot used that first view?
 
 ### Swap the history
 
-Match the wrist camera and joint angles too. A slightly bent elbow can give away which side the arm came from. In the Counterfactual Memory Audit, researchers brought simulated tasks to an identical present, then changed the history supplied to a fixed <Term id="policy">policy</Term>. They checked whether the action changed **in the right direction**. A random lurch would also make two actions look different <Cite id="counterfactual-memory-audit-2026" />.
+Match the wrist camera and joint angles too. A bent elbow can give away the starting side. In the Counterfactual Memory Audit, researchers changed the history supplied to a fixed <Term id="policy">policy</Term> while holding the present still in simulation. They checked whether the action changed **in the right direction**. A random lurch would also produce a different action <Cite id="counterfactual-memory-audit-2026" />.
 
-Keep a version where the answer stays visible. If the arm misses that one too, check the grasp and the camera first. Ten of the 90 tasks in MIKASA-Robo-VLA serve as controls that can be solved from the current view <Cite id="mikasa-robo-vla-2026" />. HIDE separates recalling an earlier state from counting repetitions. An arm that returns the block correctly might still press the button early <Cite id="hide-memory-2026" />.
+Try leaving the destination visible. If the robot misses again, check the grasp and camera first. Ten of MIKASA-Robo-VLA’s 90 tasks serve as visible controls <Cite id="mikasa-robo-vla-2026" />. HIDE separates recall from counting <Cite id="hide-memory-2026" />. A robot that returns the block correctly might still press early.
 
 ## Did the robot forget or fumble?
 
-A cup hides a block. Someone shuffles the cups. The hand touches the right cup but slips while lifting it. A score of zero for the whole task loses the most useful observation, the first touch.
+A block hides under a cup. Someone shuffles the cups. The robot touches the right one but drops it. A single failure score loses the evidence that it remembered.
 
-In a DexMem experiment, researchers gave the same controller a written record of the answer. They could change that record without changing the controller. Here is what happened in simulation <Cite id="dexmem-2026" />.
+In the DexMem simulation, researchers changed the written answer supplied to the same controller on two tasks <Cite id="dexmem-2026" />.
 
 | Record supplied to SimpleMemVLA | Find the cup | Report the count |
 | --- | ---: | ---: |
@@ -99,46 +93,38 @@ In a DexMem experiment, researchers gave the same controller a written record of
 | Correct fact rephrased | 20 of 30 | 13 of 30 |
 | Plausible wrong fact | 0 of 30 | 0 of 30 |
 
-When the record lied, the hand followed the wrong answer all 30 times on each task. The team checked first cup contact and which key the robot pressed. Rewording the truth also cost successes. Even an accurate record can fail at the point where the controller reads it. The researchers matched starting conditions and random seeds for the wrong and rephrased records. The ordinary wording came from an earlier evaluation <Cite id="dexmem-2026" />.
+With a false record the robot chose the wrong cup or key every time. Even rephrasing the truth cost successes. The researchers matched starting conditions and random seeds for those two tests. The usual wording came from an earlier evaluation. On hardware, without supplied answers, SimpleMemVLA finished 18 of 30 cup searches and three of 30 counting trials <Cite id="dexmem-2026" />.
 
-The [physical trials in the same paper](https://arxiv.org/html/2612.21537v1#S4.T8) ask a harder question. Without being handed the answer, SimpleMemVLA completed 18 of 30 cup searches and three of 30 counting trials <Cite id="dexmem-2026" />.
-
-For a new test, record which cup the robot first saw, which one it chose after the shuffle and whether it lifted that cup. MEMOBench supplies checks during a task, including checks on whether the memory changed when it should <Cite id="memobench-2026" />. To isolate recall further, MeMoREval lets an agent see events before it learns which questions it will have to answer. It gets no fresh look when the questions arrive <Cite id="memoreval-2026" />.
+To locate the mistake, check the record after each shuffle, as MEMOBench checks updates during tasks <Cite id="memobench-2026" />. To isolate recall, MeMoREval withholds the questions until the scene disappears <Cite id="memoreval-2026" />.
 
 ## The clue disappears before the move
 
-In an experiment on a physical Piper arm, a cup briefly covered a red or green button. Someone removed it. The arm had to tap blue, then tap whichever button the cup had covered. A record of its own blue tap tells the arm nothing about the cup <Cite id="memorydp-2026" />.
+A cup briefly covers a red or green button. A Piper arm must tap blue, then tap the button the cup covered. The blue tap alone gives no clue.
 
-MemoryDP earned 87.5% on the cup task over 20 trials. A robot cannot finish 17.5 runs. The team averaged the scores for individual taps. On a different arm, the NERO, they counted complete trials. Its 85% on a cup shuffle does mean 17 finishes in 20 attempts. [Check the two score definitions](https://arxiv.org/html/2612.20459v1#S5.T6) before comparing the arms <Cite id="memorydp-2026" />.
+MemoryDP scored 87.5% over 20 physical trials. A robot cannot finish 17.5 runs. The researchers averaged scores for individual taps. On a different arm, NERO, they counted complete cup shuffles. Its 85% really means 17 finishes in 20 attempts <Cite id="memorydp-2026" />.
 
-A robot can sometimes appear to remember a cue because it planned a long sequence while the cue was still visible. Give it a reason to replan after the cue disappears. In experiments that varied how much history a controller saw, the advantage of executing long sequences disappeared when enough history was available <Cite id="open-loop-revisited-2026" />. The [action chunking guide](/manipulation/action-chunking/) shows how to tell when the arm makes a fresh decision.
+The robot might have planned both taps while the cup was visible. Force a fresh decision after removal. In one study, the advantage of executing longer [action sequences](/manipulation/action-chunking/) disappeared once the controller saw enough history <Cite id="open-loop-revisited-2026" />.
 
 ### Which moment should the robot save?
 
-Imagine reviewing a recording of a miss. Pause on the last frame where the cup is still visible. Can you find that frame in what the controller kept?
+Find the last frame showing the cup. Can the controller still use it after tapping blue?
 
-- **Save a picture.** MomentMem uses a model to select frames for a second model that moves the arm <Cite id="momentmem-2026" />. One way to decide when to save is to watch for a change of plan <Cite id="replanmem-2026" />. If the cup disappears while the plan stays the same, look for evidence that the selection rule kept the earlier view.
-- **Keep two sets of pictures.** PrediMem keeps recent views alongside selected older ones <Cite id="robomemarena-2026" />. That lets the robot see where its hand is now and what was under the cup. As the collection grows, the problem shifts to finding the right picture. RAEM indexes images by what they depict, so two views of the same event can be neighbors even when they came far apart in time <Cite id="raem-memory-2026" />.
-- **Write down a fact.** A record such as “cup covered green” is easy to inspect. ECoMEM separates the part that updates such records from the part that reads them for control <Cite id="ecomem-2026" />. In a kitchen demonstration from Physical Intelligence, the running account distinguishes holding a potato masher from having put it on the counter <Cite id="mem-blog-2026" />. A command to remove the cup can arrive before it moves. RoboMemo uses recent commands to anticipate when to look for evidence of a change <Cite id="robomemo-2026" />.
-
-Some robots keep a fixed amount of working memory. MemJev updates a compact state as images arrive. It consults a temporary copy to decide which object or subtask to choose, leaving the original state available for the next question <Cite id="memjev-2026" />. You cannot open that state like a folder of pictures. You can ask it about the covered button once before the blue tap and again just after.
-
-IMPRINT learns to reconstruct several streams of past observations <Cite id="imprint-2026" />. Mem4Act trains on questions about the past as well as visual details from selected frames <Cite id="mem4act-2026" />. T²Mem learns what to retain from the actions in demonstrations, without separate labels specifying what to remember <Cite id="t2mem-2026" />. The pause test is especially useful when a demonstrator’s timing predicts the next action.
+- **Pictures.** MomentMem selects frames for a second model that moves the arm <Cite id="momentmem-2026" />. Saving at a change of plan <Cite id="replanmem-2026" /> can miss a cup that disappears midplan. PrediMem keeps older views alongside recent ones <Cite id="robomemarena-2026" />. RAEM retrieves images by content, so similar events can be neighbors even when recorded far apart in time <Cite id="raem-memory-2026" />.
+- **Notes.** A line like “cup covered green” is easy to inspect. ECoMEM separates updating notes from reading them <Cite id="ecomem-2026" />. A kitchen demonstration distinguishes holding a masher from putting it down <Cite id="mem-blog-2026" />. RoboMemo uses commands to anticipate when to check for changes <Cite id="robomemo-2026" />. A request to remove the cup can precede the movement.
+- **A compressed record.** MemJev consults a temporary copy of its working memory <Cite id="memjev-2026" />. Test it before and after the blue tap. Different training tasks reward different skills. A model can learn by reconstructing past observations <Cite id="imprint-2026" />, answering questions about selected frames <Cite id="mem4act-2026" /> or predicting demonstrated actions without labels that say what to remember <Cite id="t2mem-2026" />.
 
 ## When the scene changes
 
-Suppose a person moves the cup after the robot looks away. “Green” is still the right answer to *which button did it cover?* It may be wrong for *where is the cup now?*
+Move the cup. Green still answers *which button did it cover?* It may give the wrong location now. Ledger groups sightings by where an object came to rest <Cite id="ledger-2026" />. GraphGit also records who moved it <Cite id="graphgit-2026" />.
 
-Ledger groups sightings of the same object by where it came to rest <Cite id="ledger-2026" />. GraphGit records changes and who made them. That distinction matters if the robot gets credit only for blocks it put in a bin itself <Cite id="graphgit-2026" />.
+A humanoid can tag a view with its estimated position <Cite id="forget-me-not-2026" />. A drone can retain compressed geometry <Cite id="rememgeo-2026" />. Return by a different route and compare the predicted obstacle position with a fresh measurement. A [mapping error](/classical/scene-representation/) can shift the obstacle too.
 
-Moving the camera creates a similar problem. A humanoid can tag a view with its estimated position when it saw the obstacle <Cite id="forget-me-not-2026" />. A drone can learn to carry a compressed account of the geometry it flew past <Cite id="rememgeo-2026" />. To check either, turn the robot away and bring it back by a different route. Compare the location it predicts with a fresh measurement. The [mapping guide](/classical/scene-representation/) explains how errors in the robot’s own position can shift the object on its map.
-
-WorldMemory uses one model to recall past views and predict future ones <Cite id="worldmemory-2026" />. DuplexWAM keeps the first and recent frames at full resolution and summarizes intermediate views <Cite id="duplexwam-2026" />. Put the decisive cue in the middle of the run. Ask where the cup was before asking for a movie of what happens next.
+WorldMemory recalls past views and predicts future ones <Cite id="worldmemory-2026" />. DuplexWAM preserves first and recent frames in detail while summarizing the middle <Cite id="duplexwam-2026" />. Put the cue halfway through a run and test recall there.
 
 ## What survives a restart?
 
-In Robot Daily Exam, an agent can leave notes and working code for its next day in a simulated workplace <Cite id="robot-daily-exam-2026" />. Keeping a route to the supply closet could save a search tomorrow. Keeping yesterday’s count of pickups could spoil the first job.
+In Robot Daily Exam, agents keep notes and code across simulated workdays <Cite id="robot-daily-exam-2026" />. A route to the supply closet could save tomorrow’s search. Yesterday’s pickup count could spoil the first job.
 
-One team tested the difference on household tasks described entirely in text. After 500 training tasks the researchers froze each store of notes and gave the agent 134 tasks in unfamiliar rooms. Across three runs it solved 50.5% with a small wiki, 49.5% with a graph of facts and 11.4% with no stored notes. Much of the gain came from knowing where to look. Those numbers measure planning in a text environment. There was no arm to drop a cup <Cite id="homewiki-2026" />.
+On 134 household tasks in unfamiliar rooms, a text agent solved 50.5% with a small wiki, 49.5% with a graph of facts and 11.4% without notes, averaged over three runs <Cite id="homewiki-2026" />. That experiment tested planning in text. There was no arm to drop a cup.
 
-To test a restart on the block task, finish a run that starts on the left. Start the next one on the right. Before the cube moves, check that the robot can still find the two pads. After it presses the button, watch which pad it reaches for.
+On the block task, finish one run on the left and start the next on the right. Watch which way the arm reaches. A memory useful ten seconds ago can now cause the error.
