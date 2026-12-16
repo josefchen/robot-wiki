@@ -92,7 +92,7 @@ test('a reader can open the rest of a byline with scripts disabled', async ({ br
   });
   try {
     const page = await context.newPage();
-    await page.goto('/manipulation/instruction-following/');
+    await page.goto('/data-hardware/evaluation-crisis/');
     await page.locator('[data-article-meta] a[href="#references-heading"]').press('Enter');
     await expect(page).toHaveURL(/#references-heading$/);
     const addresses = page.getByRole('checkbox', { name: 'Show all web addresses in full' });
@@ -114,7 +114,7 @@ test('a reader can open the rest of a byline with scripts disabled', async ({ br
     await disclosure.press('Space');
     await expect(finalAuthor).toBeHidden();
     await expect(entry.locator('[data-reference-source-link]')).toHaveAttribute('href', 'https://arxiv.org/abs/2611.27305');
-    await page.goto('/manipulation/instruction-following/#ref-manipscope-2026');
+    await page.goto('/data-hardware/evaluation-crisis/#ref-manipscope-2026');
     await entry.getByRole('link', { name: 'First citation in the text' }).press('Enter');
     const passage = page.locator('[data-article-body] #cite-manipscope-2026');
     await expect(passage).toBeFocused();

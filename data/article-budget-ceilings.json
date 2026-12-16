@@ -60,15 +60,6 @@
     "externalLinks": 1,
     "secondPerson": 4
   },
-  "/manipulation/instruction-following/": {
-    "proseWords": 1441,
-    "leadWords": 65,
-    "externalLinks": 2,
-    "secondPerson": 7
-  },
-  "/manipulation/testing-a-student-policy/": {
-    "externalLinks": 3
-  },
   "/rl-sim2real/why-rl-locomotion/": {
     "leadWords": 68
   },
@@ -94,20 +85,6 @@
   },
   "/rl-sim2real/motion-retargeting/": {
     "leadWords": 62,
-    "dayDates": 1
-  },
-  "/rl-sim2real/testing-a-digital-twin/": {
-    "proseWords": 2892,
-    "externalLinks": 24,
-    "pinnedLinks": 5,
-    "secondPerson": 7,
-    "dayDates": 2
-  },
-  "/rl-sim2real/choosing-robot-training-data/": {
-    "proseWords": 1819,
-    "externalLinks": 16,
-    "pinnedLinks": 2,
-    "secondPerson": 8,
     "dayDates": 1
   },
   "/world-models/taxonomy/": {
@@ -167,20 +144,6 @@
   "/data-hardware/research-arms-compared/": {
     "dayDates": 1
   },
-  "/data-hardware/scoring-task-progress/": {
-    "proseWords": 1125,
-    "leadWords": 65,
-    "externalLinks": 6,
-    "secondPerson": 4
-  },
-  "/data-hardware/robojev-success-detection/": {
-    "proseWords": 1051,
-    "leadWords": 73,
-    "externalLinks": 12,
-    "pinnedLinks": 2,
-    "secondPerson": 4,
-    "dayDates": 1
-  },
   "/classical/kinematics/": {
     "proseWords": 1453,
     "externalLinks": 3,
@@ -222,18 +185,6 @@
     "externalLinks": 7,
     "pinnedLinks": 1
   },
-  "/classical/lighting-and-robot-vision/": {
-    "proseWords": 1126,
-    "externalLinks": 7,
-    "pinnedLinks": 1,
-    "dayDates": 1
-  },
-  "/classical/testing-robot-navigation/": {
-    "leadWords": 67,
-    "externalLinks": 3,
-    "secondPerson": 4,
-    "dayDates": 2
-  },
   "/frontier/reliability-gap/": {
     "externalLinks": 2
   },
@@ -253,13 +204,6 @@
     "proseWords": 1195,
     "externalLinks": 2,
     "dayDates": 8
-  },
-  "/frontier/zero-shot-and-one-shot/": {
-    "proseWords": 3141,
-    "externalLinks": 22,
-    "pinnedLinks": 1,
-    "secondPerson": 6,
-    "dayDates": 2
   },
   "/frontier/agentic-robotics/": {
     "proseWords": 2149,

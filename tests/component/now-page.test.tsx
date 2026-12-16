@@ -113,8 +113,6 @@ describe('/now/', () => {
     expect(archive).not.toHaveAttribute('open');
     expect(archive.querySelector('summary')).toHaveTextContent(`${developmentsNewestFirst().length - 16} earlier developments`);
     expect(archive.querySelector('[role="region"]')).toHaveAttribute('aria-labelledby', 'earlier-developments');
-    expect(section.querySelector('[data-now-row="demoprior-one-video"] a.ink-link'))
-      .toHaveAttribute('href', '/frontier/zero-shot-and-one-shot/#one-video-three-held-out-tasks');
   });
 
   it('keeps the dated X selection separate from the news count and links to each original post', () => {

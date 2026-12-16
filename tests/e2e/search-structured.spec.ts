@@ -164,7 +164,6 @@ test.describe('structured search on the static export', () => {
     const entries = [
       ['ORCA hand', '/data-hardware/open-source-robotics/', 'article', 'ORCA Dexterity publishes STEP parts'],
       ['OpenPhysGraspGen', '/data-hardware/open-source-robotics/', 'article', '6,733 successful simulated grasps'],
-      ['RoboJev', '/data-hardware/robojev-success-detection/', 'article', 'The central peg is bare'],
       ['Skild S1', '/manipulation/comparison-matrix/#method-skild', '[data-method-card="skild"]', 'one demonstration video'],
     ] as const;
     for (const [query, href, selector, observation] of entries) {
@@ -185,29 +184,6 @@ test.describe('structured search on the static export', () => {
     await pages.locator('[data-search-result][href="/market-map/"]').click();
     await expect(page.getByRole('heading', { level: 1, name: 'Market Map' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Company sources (JSON)' })).toBeVisible();
-  });
-
-  test('real2sim finds scene reconstruction and a worked physical evaluation', async ({ page }) => {
-    await page.goto(`${BASE}/search/`);
-    await page.getByRole('searchbox', { name: 'Search the wiki' }).fill('real2sim');
-    const results = page.getByRole('region', { name: 'Wiki pages' });
-    await expect(results.locator('[data-search-result][href^="/rl-sim2real/sim2real-transfer/"]')).toBeVisible();
-    const example = results.locator('[data-search-result][href^="/rl-sim2real/choosing-robot-training-data/"]');
-    await example.press('Enter');
-    await expect(page.locator('article')).toContainText('rebuilt the scene from that recording');
-    await expect(page.locator('article')).toContainText('29 of 40');
-  });
-
-  test('the research term replay validity finds its recorded-command experiment', async ({ page }) => {
-    await page.goto(`${BASE}/search/`);
-    const box = page.getByRole('searchbox', { name: 'Search the wiki' });
-    await box.fill('replay validity');
-    const result = page.getByRole('region', { name: 'Wiki pages' }).locator('[data-search-result]').first();
-    await expect(result).toHaveAttribute('href', '/rl-sim2real/choosing-robot-training-data/');
-    await box.press('ArrowDown');
-    await expect(result).toBeFocused();
-    await result.press('Enter');
-    await expect(page.locator('article')).toContainText('chance of success under these replay conditions');
   });
 
   test('the cup search opens the elbow-up and elbow-down passage by keyboard', async ({page}) => {

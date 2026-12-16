@@ -317,18 +317,6 @@ const entries: Array<[Domain, string, string, string]> = [
   ],
   [
     'manipulation',
-    'instruction-following',
-    'Did the Robot Do as Asked?',
-    'Change the requested cup, then score a real robot’s handover.',
-  ],
-  [
-    'manipulation',
-    'testing-a-student-policy',
-    'Testing a Smaller Robot Policy',
-    'Which policy stacked bowls on hardware?',
-  ],
-  [
-    'manipulation',
     'bimanual-manipulation',
     'Bimanual Manipulation',
     'When can the first hand let go?',
@@ -386,18 +374,6 @@ const entries: Array<[Domain, string, string, string]> = [
     'offline-rl',
     'Offline Reinforcement Learning for Robotics',
     'CQL and TD3+BC, and when behavior cloning is the stronger baseline.',
-  ],
-  [
-    'rl-sim2real',
-    'testing-a-digital-twin',
-    'Testing a Robot’s Digital Twin',
-    'Check predictions of force and branch movement.',
-  ],
-  [
-    'rl-sim2real',
-    'choosing-robot-training-data',
-    'Choosing Robot Training Data',
-    'Choose simulated examples for a real cube stack.',
   ],
   [
     'world-models',
@@ -503,27 +479,9 @@ const entries: Array<[Domain, string, string, string]> = [
   ],
   [
     'data-hardware',
-    'scoring-task-progress',
-    'Scoring a Robot’s Progress',
-    'Score one box and recover a missing trial.',
-  ],
-  [
-    'data-hardware',
     'open-source-robotics',
     'Open-Source Robotics Projects',
     'Find robot build files, model weights and tests.',
-  ],
-  [
-    'data-hardware',
-    'robojev-success-detection',
-    'How RoboJev Scores a Run',
-    'Recount the mistakes on a recorded ring placement.',
-  ],
-  [
-    'data-hardware',
-    'robot-interventions',
-    'A Robot Asks for Help',
-    'How many jobs must the operator save?',
   ],
   [
     'classical',
@@ -586,18 +544,6 @@ const entries: Array<[Domain, string, string, string]> = [
     'Find hidden cherries and measure what their removal disturbs.',
   ],
   [
-    'classical',
-    'lighting-and-robot-vision',
-    'Robot Vision Under Changing Light',
-    'Compare lux, pixels and finished picks.',
-  ],
-  [
-    'classical',
-    'testing-robot-navigation',
-    'Testing Robot Navigation',
-    'Score two routes by their stopping points.',
-  ],
-  [
     'frontier',
     'reliability-gap',
     'The Reliability Gap',
@@ -635,21 +581,9 @@ const entries: Array<[Domain, string, string, string]> = [
   ],
   [
     'frontier',
-    'zero-shot-and-one-shot',
-    'Zero-Shot and One-Shot Robot Learning',
-    'Count demonstrations and the attempts that tested them.',
-  ],
-  [
-    'frontier',
     'agentic-robotics',
     'Agentic Robotics',
     'What can a robot verify?',
-  ],
-  [
-    'frontier',
-    'robot-memory',
-    'Robot Memory',
-    'Did the arm count pickups or just keep time?',
   ],
   [
     'adjacent',
@@ -690,8 +624,6 @@ const PUBLISHED = new Set([
   'manipulation/diffusion-policy',
   'manipulation/generalist-policies',
   'manipulation/hierarchical',
-  'manipulation/instruction-following',
-  'manipulation/testing-a-student-policy',
   'manipulation/bimanual-manipulation',
   'manipulation/knowledge-insulation',
   'manipulation/robot-learning-roadmap',
@@ -710,8 +642,6 @@ const PUBLISHED = new Set([
   'rl-sim2real/sim2real-transfer',
   'rl-sim2real/why-rl-locomotion',
   'rl-sim2real/offline-rl',
-  'rl-sim2real/testing-a-digital-twin',
-  'rl-sim2real/choosing-robot-training-data',
   'world-models/taxonomy',
   'world-models/latent-dynamics',
   'world-models/generative-video',
@@ -729,10 +659,7 @@ const PUBLISHED = new Set([
   'data-hardware/robot-learning-stack',
   'data-hardware/data-market',
   'data-hardware/research-arms-compared',
-  'data-hardware/scoring-task-progress',
   'data-hardware/open-source-robotics',
-  'data-hardware/robojev-success-detection',
-  'data-hardware/robot-interventions',
   'classical/kinematics',
   'classical/motion-planning',
   'classical/control',
@@ -743,17 +670,13 @@ const PUBLISHED = new Set([
   'classical/calibration',
   'classical/ros2-for-ml-engineers',
   'classical/active-perception-in-clutter',
-  'classical/lighting-and-robot-vision',
-  'classical/testing-robot-navigation',
   'frontier/reliability-gap',
   'frontier/dexterity',
   'frontier/generalization',
   'frontier/competing-theses',
   'frontier/bear-case',
   'frontier/safety-and-assurance',
-  'frontier/zero-shot-and-one-shot',
   'frontier/agentic-robotics',
-  'frontier/robot-memory',
 ]);
 
 export const modules: ModuleRegistryEntry[] = entries.map(
