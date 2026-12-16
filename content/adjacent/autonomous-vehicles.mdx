@@ -1,15 +1,12 @@
 ---
 title: "Autonomous Vehicles"
-description: "How self-driving software works, why scale has not solved driving, and what robot learning took from it."
+description: "How self-driving software senses, predicts, plans and steers, how far robotaxi fleets have scaled, and what robot learning took from driving."
 domain: adjacent
 slug: autonomous-vehicles
 order: 1
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-16"
 citations:
-  - samsara-autonomous-segments-2026
-  - motional-supervised-vegas-2026
-  - motional-driverless-vegas-2026
   - alvinn-1988
   - no-hands-across-america-1995
   - dagger-2011
@@ -25,11 +22,9 @@ citations:
   - kalra-paddock-2016
   - ntsb-uber-2019
   - waymo-crash-rates-2025
-  - koopman-safe-enough-2026
   - waymo-world-model-2026
   - vla-ad-survey-2026
   - open-x-embodiment-2023
-  - genie-3-2025
   - paxton-autonomous-trucks-2026
   - pomerleau-1991
   - stanley-2006
@@ -105,49 +100,48 @@ import { AvSafetyMiles } from '@/components/interactive/av-safety-miles';
 
 import { AvStackTable } from '@/components/mdx/av-stack-table';
 
-The software controlling self-driving cars and trucks is tasked with sensing the surroundings, predicting the actions of other road users, planning a trajectory and controlling the steering. Waymo's robotaxis, as of October 2026, have driven more than 300 million fully autonomous miles <Cite id="alphabet-q3-2026" />. Unlike many areas neighboring robot learning, autonomous driving already has fleets in operation, recalls and a public crash record.
+Autonomous-vehicle software drives a car or truck without a person at the controls. It senses the surroundings, predicts what other road users will do, plans a trajectory and steers along it. Waymo's robotaxis had driven more than 300 million fully autonomous miles by October 2026 <Cite id="alphabet-q3-2026" />.
 
 <Image id="waymo-jaguar-ipace-san-francisco-2023" />
 
 ## Driving splits into four stages
 
-Production pipelines for self-driving cars and trucks consist of separate components: perception, prediction, planning and control <Cite id="uniad-2023" /><Cite id="paden-2016" />.
+Production systems run perception, prediction, planning and control as separate components <Cite id="uniad-2023" /> <Cite id="paden-2016" />.
 
 <AvStackTable className="my-6" />
 
-Learning to drive was demonstrated as early as 1988 with ALVINN <Cite id="alvinn-1988" />, which could be trained in five minutes by 1991 <Cite id="pomerleau-1991" />. Other learning-based drivers include RALPH, which crossed the US in 1995 <Cite id="no-hands-across-america-1995" />, and Stanley in 2005 <Cite id="stanley-2006" />.
+Learned driving is old. ALVINN steered a vehicle in 1988 <Cite id="alvinn-1988" /> and trained in five minutes by 1991 <Cite id="pomerleau-1991" />. RALPH steered across the US in 1995 <Cite id="no-hands-across-america-1995" />, and Stanley won the DARPA Grand Challenge in 2005 <Cite id="stanley-2006" />.
 
-### Perception fuses every sensor
-
-Waymo aggregates <Term id="lidar">lidar</Term>, radar and camera measurements over time <Cite id="waymo-foundation-model-2025" />, noting that no single sensor is enough <Cite id="waymo-ai-lessons-2026" />. Camera-only BEVFormer achieves comparable performance to lidar-based methods on the nuScenes test set <Cite id="bevformer-2022" />.
-
-Different approaches have been proposed in the literature for <Term id="point-cloud">point-cloud</Term> detection, including PointPillars <Cite id="pointpillars-2018" />, PV-RCNN <Cite id="pv-rcnn-2019" /> and CenterPoint <Cite id="centerpoint-2020" />.
+Perception fuses every sensor. Waymo aggregates <Term id="lidar">lidar</Term>, radar and camera measurements over time, because no single sensor is enough <Cite id="waymo-foundation-model-2025" /> <Cite id="waymo-ai-lessons-2026" />. Camera-only BEVFormer matches lidar-based methods on the nuScenes test set <Cite id="bevformer-2022" />.
 
 <Image id="waymo-roof-sensor-suite-2025" />
 
-### Prediction keeps several futures
+Prediction keeps several futures. A pedestrian may cross or wait, and the average of the two is neither.
 
-A pedestrian could cross the road or wait, and the average of the two is neither. VectorNet encodes lanes and tracks as line segments and matches image-based predictors using over 70 percent fewer parameters <Cite id="vectornet-2020" />. MotionLM predicts the motions of multiple agents by encoding them as tokens, like words <Cite id="motionlm-2023" />.
+| Model | Stage | Idea |
+| --- | --- | --- |
+| PointPillars <Cite id="pointpillars-2018" /> | Perception | <Term id="point-cloud">Point-cloud</Term> detection |
+| PV-RCNN <Cite id="pv-rcnn-2019" /> | Perception | Point-cloud detection |
+| CenterPoint <Cite id="centerpoint-2020" /> | Perception | Point-cloud detection |
+| MultiPath <Cite id="multipath-2019" /> | Prediction | Starts from several candidate paths |
+| VectorNet <Cite id="vectornet-2020" /> | Prediction | Lanes and tracks as line segments; over 70% fewer parameters than image-based predictors |
+| LaneGCN <Cite id="lanegcn-2020" /> | Prediction | Uses the connections between lanes |
+| Trajectron++ <Cite id="trajectron-plus-plus-2020" /> | Prediction | Rules out motions the vehicle cannot execute |
+| Wayformer <Cite id="wayformer-2022" /> | Prediction | Attention over all scene inputs |
+| Motion Transformer <Cite id="motion-transformer-2022" /> | Prediction | Predicts destinations, then refines each route |
+| MotionLM <Cite id="motionlm-2023" /> | Prediction | Multi-agent motion as tokens, like words |
 
-A car approaching a junction might turn or continue straight. MultiPath starts with several possible paths <Cite id="multipath-2019" />. LaneGCN uses the connections between lanes <Cite id="lanegcn-2020" />. Trajectron++ can rule out motions the vehicle cannot execute <Cite id="trajectron-plus-plus-2020" />.
+## Planning needs more than copying drivers
 
-Wayformer uses attention to combine the scene inputs <Cite id="wayformer-2022" />. Motion Transformer first predicts possible destinations, then refines the route to each one <Cite id="motion-transformer-2022" />.
-
-### Planning needs more than copying drivers
-
-CMU's Boss won the 2007 DARPA Urban Challenge with a three-level hierarchical planner that consisted of mission, behavior and motion planners <Cite id="boss-urban-challenge-2008" />. Such a decomposition is also used in Paden's survey <Cite id="paden-2016" /> ([motion planning](/classical/motion-planning/)).
+CMU's Boss won the 2007 DARPA Urban Challenge with mission, behavior and motion planners stacked in three levels <Cite id="boss-urban-challenge-2008" />.
 
 <Image id="cmu-boss-urban-challenge-winner" />
 
-ChauffeurNet received a top-down map with the route, nearby vehicles and road boundaries. A planner trained on 30 million examples of expert driving could still leave the road when it started off course. The team added perturbed paths and trained the planner to avoid collisions and stay on the road while making progress <Cite id="chauffeurnet-2018" />. [How a driving teacher labels a recovery](/manipulation/bc-foundations/#driving-found-the-flaw-first)
+<Term id="behavior-cloning">Behavior cloning</Term> alone fails. ChauffeurNet trained on 30 million examples of expert driving still left the road once it drifted off course. Perturbed paths and losses for collisions and road departures fixed it <Cite id="chauffeurnet-2018" />. Manipulation later adopted the same cure for <Term id="covariate-shift">covariate shift</Term> ([behavior cloning foundations](/manipulation/bc-foundations/)).
 
-Control involves tracking a planned trajectory and is accomplished with techniques ranging from pure pursuit to <Term id="mpc">model-predictive control</Term>, even in cases where the planner is learned <Cite id="paden-2016" /> ([control](/classical/control/)).
+Control tracks the planned trajectory with methods from pure pursuit to <Term id="mpc">model-predictive control</Term>, even when the planner is learned <Cite id="paden-2016" />.
 
-### Simple planners still match end-to-end networks
-
-Information is inevitably lost when passing information between modules, so <Term id="end-to-end-driving">end-to-end</Term> approaches have been developed that jointly train the modules, while modular systems are easier to debug <Cite id="e2e-ad-survey-2024" />. UniAD trains all four as one network <Cite id="uniad-2023" />, and EMMA predicts driving outputs as text <Cite id="emma-2024" />.
-
-In closed-loop evaluation, a planner that relies on rule-based prior knowledge won the 2023 nuPlan planning challenge <Cite id="nuplan-2021" /><Cite id="dauner-misconceptions-2023" />, and in NAVSIM evaluation the simple TransFuser performed on par with UniAD <Cite id="navsim-2024" />.
+<Term id="end-to-end-driving">End-to-end</Term> networks train the stages jointly and lose less information between modules; modular stacks are easier to debug <Cite id="e2e-ad-survey-2024" />. UniAD trains all four stages as one network <Cite id="uniad-2023" />. Simple planners still keep up: a rule-based planner won the 2023 nuPlan challenge <Cite id="nuplan-2021" /> <Cite id="dauner-misconceptions-2023" />, and in NAVSIM the simple TransFuser matched UniAD <Cite id="navsim-2024" />.
 
 | Benchmark | Year | What it tests |
 | --- | --- | --- |
@@ -165,48 +159,34 @@ In closed-loop evaluation, a planner that relies on rule-based prior knowledge w
 
 ## Robotaxis run at scale
 
-Waymo provided 15 million rides in 2025 <Cite id="waymo-year-in-review-2025" />. Different companies use different metrics.
+Waymo gave 15 million rides in 2025 <Cite id="waymo-year-in-review-2025" />. Operators report scale in different units.
 
 | Operator | Service | Reported scale |
 | --- | --- | --- |
-| Waymo | 15 major US cities, October 2026 <Cite id="alphabet-q3-2026" /> | 271.3 million rider-only miles through June 2026 <Cite id="waymo-safety-hub-2026" /> |
-| Tesla | Miami, Orlando and Tampa from July 2026 <Cite id="tesla-q2-2026-update" />; Cybercab in Austin from September 3 <Cite id="tesla-q3-2026-update" /> | Nearly two million unsupervised miles by end of September 2026 <Cite id="tesla-q3-2026-update" /> |
-| Baidu Apollo Go | 28 cities, August 2026 <Cite id="baidu-q2-2026" /> | Over 240 million fully driverless kilometers <Cite id="baidu-q2-2026" /> |
-| Pony.ai | Robotaxi fleet <Cite id="pony-q2-2026" /> | 1,975 vehicles by June 2026 <Cite id="pony-q2-2026" /> |
-| Aurora | Driverless trucks, Dallas to Houston, since May 2025 <Cite id="aurora-driverless-launch-2025" /> | Over 500,000 commercial driverless miles by September 2026 <Cite id="aurora-q3-2026" /> |
+| Waymo | 15 major US cities, 2026 <Cite id="alphabet-q3-2026" /> | 271.3 million rider-only miles through June 2026 <Cite id="waymo-safety-hub-2026" /> |
+| Tesla | Miami, Orlando and Tampa <Cite id="tesla-q2-2026-update" />; Cybercab in Austin, 2026 <Cite id="tesla-q3-2026-update" /> | Nearly 2 million unsupervised miles by September 2026 <Cite id="tesla-q3-2026-update" /> |
+| Baidu Apollo Go | 28 cities, 2026 <Cite id="baidu-q2-2026" /> | Over 240 million fully driverless kilometers <Cite id="baidu-q2-2026" /> |
+| Pony.ai | Robotaxi fleet | 1,975 vehicles by June 2026 <Cite id="pony-q2-2026" /> |
+| Aurora | Driverless trucks, Dallas to Houston, since 2025 <Cite id="aurora-driverless-launch-2025" /> | Over 500,000 commercial driverless miles by September 2026 <Cite id="aurora-q3-2026" /> |
 
-Aurora reported zero collisions attributed to its system through June 2026 <Cite id="aurora-q2-2026" />, and expects more than 200 driverless trucks by the end of February 2027 <Cite id="aurora-q3-2026" />.
+Aurora reported zero collisions attributed to its system through June 2026 <Cite id="aurora-q2-2026" />. It expects more than 200 driverless trucks by early 2027 <Cite id="aurora-q3-2026" />.
 
-### Which miles had a driver on board?
-
-A Las Vegas rider could book a Motional robotaxi through Uber in March 2026. A vehicle operator sat behind the wheel and watched the road <Cite id="motional-supervised-vegas-2026" />. On 2 December the partners began matching riders with cars that ran without an onboard operator. The service covered designated pickup zones on the Strip and curbside stops downtown <Cite id="motional-driverless-vegas-2026" />.
-
-Motional reported more than one million autonomous miles in Las Vegas since its founding. That history includes supervised operations. To calculate a collision rate for the new service, count the collisions and miles on driverless trips over the same period. The launch announcement gives neither total.
-
-For trucks that switch between human and autonomous driving, a whole-trip label can hide the handover. Samsara’s December 3 release lets a carrier review the segments its electronic log flags as autonomous. If a person drives the first three miles of a 20-mile test and the system drives the rest, the log should assign 17 miles to autonomous mode. Counting safety interventions would require a record of when and why someone took over <Cite id="samsara-autonomous-segments-2026" />.
-
-### The long tail still causes recalls
-
-The <Term id="long-tail">long tail</Term> is the mass of rare situations, like police officers directing traffic through red lights, that no log holds enough of to learn from. Waymo's WOD-E2E benchmark collects 4,021 clips, totaling approximately 12 hours, of scenarios that occur less than 0.03 percent of the time <Cite id="wod-e2e-2025" />.
+The <Term id="long-tail">long tail</Term> still causes recalls. It is the mass of rare situations, such as police waving traffic through red lights, that no log holds enough of. Waymo's WOD-E2E benchmark collects 4,021 clips, about 12 hours, of scenarios rarer than 0.03% of driving <Cite id="wod-e2e-2025" />.
 
 | Date | Action | Defect |
 | --- | --- | --- |
-| Dec 2025 | Waymo recall, 3,067 vehicles | Drove on past school buses with red lights flashing <Cite id="waymo-recall-25e084-2025" /> |
+| Dec 2025 | Waymo recall, 3,067 vehicles | Drove past school buses with red lights flashing <Cite id="waymo-recall-25e084-2025" /> |
 | May 2026 | Waymo recall, 3,791 vehicles | Slowed but did not stop for a flooded lane <Cite id="waymo-recall-26e026-2026" /> |
-| Nov 6, 2026 | NHTSA query | Most school-bus incidents came after the fix <Cite id="nhtsa-rq26006-2026" /> |
-| Nov 19, 2026 | Waymo recall, 4,488 potentially affected driving systems | Vehicles entered closed freeway lanes <Cite id="waymo-recall-26e086-2026" /> |
+| Nov 2026 | NHTSA query | Most school-bus incidents came after the fix <Cite id="nhtsa-rq26006-2026" /> |
+| Nov 2026 | Waymo recall, 4,488 driving systems | Entered closed freeway lanes; routes restricted until a final remedy <Cite id="waymo-recall-26e086-2026" /> |
 
-Waymo’s interim response to the freeway problem was to restrict where the cars drove. Its November 19 filing said a final remedy was still in development. A mile on a surface street gives the car no opportunity to show how it handles a closed freeway lane. To test a fix, count encounters with that condition and record what the car did <Cite id="waymo-recall-26e086-2026" />.
-
-Waymo's World Model, based on Genie 3, simulates lidar and camera data of rare driving scenarios, "from a tornado to a casual encounter with an elephant" <Cite id="waymo-world-model-2026" />. Similarly, Wayve's GAIA-2 generates driving videos <Cite id="gaia-2-2025" />. Whether such generative models can extrapolate beyond their training data remains to be seen ([generative video](/world-models/generative-video/)).
+Generative simulators target the tail. Waymo's World Model, built on Genie 3, renders lidar and camera data for rare scenes <Cite id="waymo-world-model-2026" />. Wayve's GAIA-2 generates driving video <Cite id="gaia-2-2025" />.
 
 ## Proving safety is a measurement problem
 
-RAND estimated the amount of test driving alone needed at hundreds of millions, and in some cases hundreds of billions, of miles <Cite id="kalra-paddock-2016" />. Mobileye has proposed Responsibility-Sensitive Safety, which models safe distances explicitly instead <Cite id="rss-2017" />. Koopman adds accountability and no risk hot spots to "safe enough" <Cite id="koopman-safe-enough-2026" />.
+Test driving alone would need hundreds of millions of miles, in some cases hundreds of billions, RAND estimated <Cite id="kalra-paddock-2016" />. Mobileye's Responsibility-Sensitive Safety models safe distances explicitly instead <Cite id="rss-2017" />.
 
 <AvSafetyMiles className="my-6" />
-
-These studies compare Waymo with human drivers over different roads, outcomes and dates.
 
 | Study | Scope | Result |
 | --- | --- | --- |
@@ -214,36 +194,28 @@ These studies compare Waymo with human drivers over different roads, outcomes an
 | Waymo safety hub | 271.329 million rider-only miles on surface streets through June 2026 | 95% fewer crashes with suspected serious injury or worse, 82% fewer with any reported injury <Cite id="waymo-safety-hub-2026" /> |
 | IIHS, independent, 2026 | Same areas as human drivers | 68% fewer police-reportable crashes per mile <Cite id="iihs-waymo-2026" /><Cite id="iihs-rise-of-machines-2026" /> |
 
-### Which miles go with an injury count?
+Waymo's 82% comes from 183 injury crashes over 271.329 million miles: 0.674 per million, against a human benchmark of 3.774. The benchmark adds unreported injuries and excludes freeways <Cite id="waymo-safety-hub-2026" />.
 
-Waymo counted **183 crashes with a reported injury** across its comparison areas. Divide by **271.329 million rider-only miles** to get **0.674 crashes per million miles**. Its human benchmark for the same mix of places was **3.774 per million**. That comparison gives the 82% reduction above. Waymo adjusts the human benchmark for injuries that go unreported and excludes freeway driving from this analysis <Cite id="waymo-safety-hub-2026" />. [Download the mileage, crash records and comparison tables](https://waymo.com/safety/impact/#downloads)
+<span id="which-miles-had-a-driver-on-board" />
 
-The incident file includes a surface-street injury crash in Orange County, Florida. The mileage table gives no Orange County exposure. Including that crash in the numerator would give 184 while leaving the denominator unchanged. Count the crash rows when reproducing this table. Two eligible rows share a federal report ID, leaving 182 distinct IDs for the 183 rows.
+The denominator is the gap. US operators must report crashes but not miles <Cite id="iihs-waymo-2026" />. Tesla now publishes robotaxi mileage with its collisions <Cite id="tesla-robotaxi-safety-2026" />. California says reported disengagements cannot rank operators <Cite id="ca-dmv-av-miles-2026" />.
 
-Federal crash reports alone do not give miles driven. Tesla has included mileage in its own robotaxi reporting. California also cautions against ranking operators by their reported disengagements <Cite id="iihs-waymo-2026" /> <Cite id="tesla-robotaxi-safety-2026" /> <Cite id="ca-dmv-av-miles-2026" />.
+In 2018 an Uber test car killed a pedestrian in Tempe, Arizona. It detected her 5.6 seconds before impact, kept reclassifying her and left braking to an operator who was watching TV <Cite id="ntsb-uber-2019" />. In 2023 a driverless Cruise car dragged a pedestrian about 20 feet. Cruise paid a \$1.5 million penalty for omitting that from its reports <Cite id="nhtsa-cruise-consent-2024" />, and GM stopped funding its robotaxis in 2024 <Cite id="gm-cruise-refocus-2024" />.
 
 ## Regulators set the terms
 
-There are six levels of driving automation, numbered 0 to 5, defined in SAE J3016 <Cite id="sae-j3016-2021" />. Waymo has referred to the progression from level 2 driver assist systems to fully autonomous driving as "a false summit" <Cite id="waymo-ai-lessons-2026" />. All deployed level 4 systems operate within an <Term id="operational-design-domain">operational design domain</Term>, a defined set of roads, places, driving speeds and weather conditions.
+SAE J3016 defines six levels of automation, 0 to 5 <Cite id="sae-j3016-2021" />. Waymo calls the climb from level 2 driver assistance to full autonomy "a false summit" <Cite id="waymo-ai-lessons-2026" />. Every deployed level 4 system runs inside an <Term id="operational-design-domain">operational design domain</Term>: set roads, speeds and weather.
 
-| Date | Regulator | Rule |
+| Year | Regulator | Rule |
 | --- | --- | --- |
-| June 2026 | UNECE | First global rule for driverless systems: credible virtual tests and a <Term id="safety-case">safety case</Term> <Cite id="un-ads-regulation-2026" /><Cite id="unece-ads-press-2026" /> |
-| March 2026 | NHTSA | Proposed standards for cars without manual controls; streamlined crash reporting <Cite id="nhtsa-av-framework-2026" /> |
-| July 2026 | NHTSA | Zoox robotaxi exempt from parts of eight standards, up to 2,500 a year for two years <Cite id="nhtsa-zoox-exemption-2026" /> |
-| October 2026 | FMCSA | Level 4 trucks may use cab-mounted beacons for five years <Cite id="fmcsa-aurora-beacons-2026" /> |
+| 2026 | UNECE | First global rule for driverless systems: credible virtual tests and a <Term id="safety-case">safety case</Term> <Cite id="un-ads-regulation-2026" /><Cite id="unece-ads-press-2026" /> |
+| 2026 | NHTSA | Proposed standards for cars without manual controls; streamlined crash reporting <Cite id="nhtsa-av-framework-2026" /> |
+| 2026 | NHTSA | Zoox robotaxi exempt from parts of eight standards, up to 2,500 a year for two years <Cite id="nhtsa-zoox-exemption-2026" /> |
+| 2026 | FMCSA | Level 4 trucks may use cab-mounted beacons for five years <Cite id="fmcsa-aurora-beacons-2026" /> |
 
-Aurora completed its safety case prior to operating vehicles without a safety driver <Cite id="aurora-driverless-launch-2025" />. Zoox started accepting paying customers in Las Vegas <Cite id="amazon-q3-2026" />. Chris Paxton pointed out trucks require much longer distances to come to a stop and, if unmanned, could not set up the roadside warning devices that regulations required <Cite id="paxton-autonomous-trucks-2026" />.
-
-## Uber and Cruise failed on public roads
-
-Uber's self-driving test car fatally struck a pedestrian in Tempe, Arizona in 2018. The pedestrian was walking alongside her bicycle at night. The car did not detect her until 5.6 seconds before impact and kept switching between different classifications for her; emergency braking was left to a human operator who was watching TV <Cite id="ntsb-uber-2019" />. Every layer failed at once ([reliability gap](/frontier/reliability-gap/)).
-
-In 2023, a driverless Cruise car dragged a pedestrian about 20 feet. Cruise accepted a \$1.5 million penalty for not including that in its crash reports <Cite id="nhtsa-cruise-consent-2024" />, and GM stopped funding Cruise's robotaxis that December <Cite id="gm-cruise-refocus-2024" />.
+Aurora completed a safety case before removing the safety driver <Cite id="aurora-driverless-launch-2025" />. Zoox carries paying riders in Las Vegas <Cite id="amazon-q3-2026" />. Trucks need far longer stopping distances, and an empty cab cannot set out the warning devices the rules required <Cite id="paxton-autonomous-trucks-2026" />.
 
 ## Robot learning borrowed driving's tools
-
-Driving gave robot learning four tools ([data bottleneck](/data-hardware/data-bottleneck/)).
 
 | Tool | What driving showed | Source |
 | --- | --- | --- |
@@ -252,24 +224,16 @@ Driving gave robot learning four tools ([data bottleneck](/data-hardware/data-bo
 | <Term id="scaling-law">Scaling laws</Term> | Forecasting and planning improve as a power law in compute | 447,000 hours of driving <Cite id="waymo-scaling-laws-2025" /> |
 | RL in <Term id="gaussian-splatting">Gaussian splatting</Term> | Training inside replicas of real places cuts collisions threefold | RAD <Cite id="rad-2025" /> |
 
-## Driving models are becoming VLAs
+Driving models are becoming <Term id="vision-language-action-model">vision-language-action models</Term>. EMMA is one whose body is a car, predicting driving outputs as text <Cite id="emma-2024" />. Many pair a slow vision-language model with fast execution, like [hierarchical](/manipulation/hierarchical/) manipulation policies <Cite id="vla-ad-survey-2026" />.
 
-EMMA is a <Term id="vision-language-action-model">vision-language-action model</Term> whose body is a car <Cite id="emma-2024" />. Driving VLAs are single networks or dual systems, where a slow vision-language model informs fast execution <Cite id="vla-ad-survey-2026" />, analogous to [hierarchical](/manipulation/hierarchical/) models for manipulation.
-
-Waymo couples a driving model trained with Gemini with a fast sensor-fusion encoder <Cite id="waymo-foundation-model-2025" /> ([knowledge insulation](/manipulation/knowledge-insulation/)). NVIDIA's Alpamayo-R1 runs onboard with a latency of 99 ms <Cite id="alpamayo-r1-2025" />. In NVIDIA's own closed-loop simulation (AlpaSim), Alpamayo 2 Edge, a 2B-parameter model targeting DRIVE AGX Thor with open weights (OpenMDW-1.1), achieved 15.15 km driving distance per at-fault incident (evaluated over 875 scenarios with three rollouts each) <Cite id="alpamayo-2-edge-2026" />.
+Waymo couples a Gemini-trained driving model with a fast sensor-fusion encoder <Cite id="waymo-foundation-model-2025" />. NVIDIA's Alpamayo-R1 runs onboard at 99 ms latency <Cite id="alpamayo-r1-2025" />. Its 2B-parameter Alpamayo 2 Edge drove 15.15 km per at-fault incident over 875 simulated scenarios <Cite id="alpamayo-2-edge-2026" />.
 
 These models do not reliably act on what they see or say.
 
-| Study, October 2026 | Test | Finding |
+| Study, 2026 | Test | Finding |
 | --- | --- | --- |
 | MIT CSAIL <Cite id="mind-temporal-gap-2026" /> | 200 clips of a car reversing | Six video-language models answered "forward" every time, until fine-tuned |
 | Cercola, Pavone and colleagues <Cite id="cercola-binding-gap-2026" /> | NVIDIA Alpamayo-1.5 | Hazards shape its path; its own speed history sets its speed |
 | Manalu and colleagues <Cite id="manalu-reasoning-coupling-2026" /> | Four driving VLAs | Rewriting the reasoning moved paths far less than blanking the camera |
 
-## Contact does not transfer
-
-Control of a car boils down to two controls, speed and steering, and there are mature models of tire dynamics. Controlling a manipulator involves dozens of coordinated joints and making and breaking contact. Control that works for tracking a car <Cite id="paden-2016" /> has no clean purchase on a manipulator ([why RL won locomotion](/rl-sim2real/why-rl-locomotion/)).
-
-Waymo argues that replaying data in an open-loop fashion is not enough <Cite id="waymo-ai-lessons-2026" />, but many manipulation papers still report results on short-horizon tasks with few rollouts ([evaluation crisis](/data-hardware/evaluation-crisis/)). A driving simulator has no contact to model, and Waymo says its World Model helps it scale safely <Cite id="waymo-world-model-2026" />. Genie-class models for robots still offer a narrow range of actions <Cite id="genie-3-2025" />.
-
-Open: whether driving VLAs converge on hierarchical manipulation <Cite id="vla-ad-survey-2026" />, and whether robotics adopts driving's safety cases, from RSS <Cite id="rss-2017" /> to credibility rules for virtual tests <Cite id="unece-ads-press-2026" />. [Drones](/adjacent/drones/) covers flight, where a sim-trained policy has beaten human champions.
+Contact does not transfer. A car has two controls, speed and steering, and mature tire models <Cite id="paden-2016" />. A manipulator has dozens of joints that make and break contact, so car-tracking control has no clean purchase on it ([why RL won locomotion](/rl-sim2real/why-rl-locomotion/)).
