@@ -1,12 +1,12 @@
 ---
 title: "ROS 2 for Machine Learning Engineers"
-description: "ROS 2 explained as the runtime boundary around a learned robot policy: nodes, topics, services, actions, QoS, tf2, rosbag2, URDF, MoveIt and a production inference layout."
+description: "ROS 2 as the runtime around a learned robot policy: messages, QoS, timestamps, frames, recording and where inference runs."
 domain: classical
 slug: ros2-for-ml-engineers
 order: 9
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-12-12"
+lastReviewed: "2026-12-16"
 citations:
   - ros2-lyrical-2026
   - ros2-interfaces-2026
@@ -92,19 +92,17 @@ A policy never touches the camera or the motors: it reads typed messages and pub
 
 ## QoS decides which messages reach the policy
 
-A camera can send pictures faster than a policy reads them. The default ROS 2 Quality of Service (QoS) profile requests reliable delivery and keeps up to 10 messages. If only one picture has arrived, the queue holds one. The sensor-data profile uses best-effort delivery and a smaller queue. A lifespan setting lets messages expire, and incompatible endpoints cannot exchange messages <Cite id="ros2-qos-2026" />.
-
-Try a ten-place queue below. Move from ten arrivals to eleven. Which picture disappears, and why does the age of the next picture stay the same?
+A camera can publish faster than a policy reads. The default ROS 2 Quality of Service (QoS) profile requests reliable delivery and keeps up to 10 messages. The sensor-data profile uses best-effort delivery and a smaller queue. A lifespan setting lets messages expire, and endpoints with incompatible settings cannot exchange messages <Cite id="ros2-qos-2026" />. In the ten-place queue below, an eleventh arrival pushes out the oldest picture.
 
 <QosQueueAge className="my-6" />
 
+Transport adds its own delay. ROS 2 originally built on DDS <Cite id="ros2-dds-design-2014" />. In a 2021 benchmark with default settings, sending through ROS 2 could add 50% latency over direct DDS calls, depending on the DDS implementation <Cite id="ros2-latency-2021" />. Turning on all ROS 2 tracing added an average of 3.3 microseconds to end-to-end message latency <Cite id="ros2-tracing-2022" />.
+
 ## Every input needs two timestamps
 
-To find out how old a camera image was when the policy used it, subtract its capture time from its read time on the same clock. A ROS image header should carry the capture time. MCAP records when the message was published and when it was logged. If the publish time is unavailable, the format uses the log time for both fields <Cite id="mcap-spec-2026" />. [ROS image message definition](https://github.com/ros2/common_interfaces/blob/7d534f0f041c9ff108033e05790b27c48c68126a/sensor_msgs/msg/Image.msg#L1-L8)
+A camera image's age at use is its read time minus its capture time, on one clock. MCAP records each message's publish time and log time, and uses the log time for both when the publish time is unavailable <Cite id="mcap-spec-2026" />. Arrival time separates transit from time spent in a queue. With `use_sim_time`, ROS time follows `/clock`, so subtracting a wall-clock stamp from a simulation stamp gives a meaningless delay <Cite id="ros2-clock-design" />.
 
-Record arrival time as well if you need to separate transit from time spent waiting. With `use_sim_time`, ROS time follows `/clock`. Subtracting a wall-clock timestamp from a simulation timestamp can give a meaningless delay <Cite id="ros2-clock-design" />.
-
-Transport also matters. ROS 2 originally built on DDS <Cite id="ros2-dds-design-2014" />. In a 2021 benchmark with default settings, sending through ROS 2 could add 50% latency over direct DDS calls. The result depended on the DDS implementation <Cite id="ros2-latency-2021" />. Bédard and colleagues measured a different cost. Turning on all ROS 2 tracing added an average of 3.3 microseconds to end-to-end message latency in their experiment <Cite id="ros2-tracing-2022" />.
+rosbag2 has recorded to MCAP by default since Iron Irwini <Cite id="ros2-iron-mcap-2023" />. Playback follows reception order by default, and Kilted added `--message-order sent` to replay in publication order <Cite id="ros2-kilted-2025" />. Training pipelines convert these recordings to episode formats such as RLDS <Cite id="rlds-2021" />.
 
 ## tf2 knows where every frame was, and when
 
@@ -112,42 +110,34 @@ tf2 keeps a time-buffered tree of frames and transforms data between any two at 
 
 REP 105 defines `odom` as a drifting frame and lets `map` poses jump <Cite id="rep-105-2010" />; camera optical frames take an `_optical` suffix and their own axes <Cite id="rep-103-2010" />. A policy trained on <Term id="end-effector">end-effector</Term> motions in the base frame cannot take tool-frame motions <Cite id="modern-robotics-2017" />.
 
-## URDF and MoveIt give the policy a robot model
-
 URDF, the most common robot-description format, lists links, joints, geometry and limits <Cite id="urdf-dataset-2023" />. MoveIt 2's planning scene adds world geometry for kinematics and collision checks <Cite id="moveit-planning-scene-2026" />.
-
-## rosbag2 is the experiment record
-
-rosbag2 has recorded to MCAP by default since Iron Irwini <Cite id="ros2-iron-mcap-2023" />. Playback follows reception order by default. Kilted added `--message-order sent` to replay messages in publication order <Cite id="ros2-kilted-2025" />. Training pipelines can convert these recordings to episode formats such as RLDS <Cite id="rlds-2021" />.
 
 ## Inference stays out of the hard real-time loop
 
-Run inference outside the hard real-time loop unless its worst case fits, and keep page faults, dynamic allocation and blocking locks out of that loop <Cite id="ros2-realtime-docs-2026" />.
+Inference runs outside the hard real-time loop unless its worst case fits. That loop excludes page faults, dynamic allocation and blocking locks <Cite id="ros2-realtime-docs-2026" />.
 
 | Part | ROS 2 piece |
 | --- | --- |
 | Controller bridge | ros2_control <Cite id="ros2-control-docs-2026" /> |
 | Supervisor | Managed nodes, which change state only on request or error <Cite id="ros2-lifecycle-design-2015" /> |
 | Executor | Lyrical's EventsCBGExecutor: less CPU overhead, an unbounded event queue <Cite id="ros2-executors-2026" /> |
-| GPU messages | `rosidl::Buffer` keeps byte arrays in GPU memory <Cite id="ros2-buffer-backends-2026" />, since host round trips cost latency and bandwidth <Cite id="isaac-ros-rosidl-buffer-2026" />; NVIDIA deprecated NITROS for it on 21 September 2026 <Cite id="isaac-ros-nitros-2026" /> |
+| GPU messages | `rosidl::Buffer` keeps byte arrays in GPU memory <Cite id="ros2-buffer-backends-2026" />, since host round trips cost latency and bandwidth <Cite id="isaac-ros-rosidl-buffer-2026" />; NVIDIA deprecated NITROS for it in September 2026 <Cite id="isaac-ros-nitros-2026" /> |
 
 <Ros2PolicyLayout className="my-6" />
 
-## Navigation uses the same architecture
-
-Nav2 coordinates planner, controller and recovery servers with a behavior tree <Cite id="nav2-2020" />. Its costmap takes plugins for AI outputs <Cite id="nav2-costmap-2d-2026" />, so a learned local controller can reuse a classical one's costmap, goals and fallback. Also: the Smac Planner's motion-constrained search <Cite id="smac-planner-2024" />.
+Navigation follows the same layout. Nav2 coordinates planner, controller and recovery servers with a behavior tree <Cite id="nav2-2020" />. Its costmap takes plugins for AI outputs <Cite id="nav2-costmap-2d-2026" />, so a learned local controller can reuse a classical one's costmap, goals and fallback. The Smac Planner adds motion-constrained search <Cite id="smac-planner-2024" />.
 
 <Image id="clearpath-jackal-ugv-2020" />
 
-## Run one ROS version and one middleware
+## Releases and middlewares do not mix freely
 
-DDS implementations interoperate only in limited cases, so run one ROS version and one middleware <Cite id="ros2-middleware-vendors-2026" />. Kilted added Tier 1 support for the Zenoh middleware <Cite id="ros2-kilted-2025" />. `rmw_zenoh` nodes find each other only through a running Zenoh router <Cite id="rmw-zenoh-readme-2026" />. Nodes are not guaranteed to talk across releases, which alternate yearly between five-year long-term-support versions and shorter ones <Cite id="rep-2000-2026" />.
+DDS implementations interoperate only in limited cases, so a system runs one ROS version and one middleware <Cite id="ros2-middleware-vendors-2026" />. Kilted added Tier 1 support for the Zenoh middleware <Cite id="ros2-kilted-2025" />. `rmw_zenoh` nodes find each other only through a running Zenoh router <Cite id="rmw-zenoh-readme-2026" />. Nodes are not guaranteed to talk across releases, which alternate yearly between five-year long-term-support versions and shorter ones <Cite id="rep-2000-2026" />.
 
 | Release | Support |
 | --- | --- |
-| Lyrical Luth, long-term support | Shipped 22 May 2026 <Cite id="ros2-lyrical-2026" />, supported until May 2031 <Cite id="ros2-distributions-2026" /> |
+| Lyrical Luth, long-term support | Shipped May 2026 <Cite id="ros2-lyrical-2026" />, supported until May 2031 <Cite id="ros2-distributions-2026" /> |
 | Jazzy Jalisco | Supported until May 2029 <Cite id="ros2-distributions-2026" /> |
 | Humble Hawksbill | Supported until May 2027 <Cite id="ros2-distributions-2026" /> |
-| Kilted Kaiju | Support ended 30 November 2026 <Cite id="ros2-distributions-2026" /> |
+| Kilted Kaiju | Support ended November 2026 <Cite id="ros2-distributions-2026" /> |
 | Makoa Mata-mata | Planned for May 2027 <Cite id="ros2-makoa-boss-2026" /> |
 | Noetic, the last ROS 1 | Ended May 2025 <Cite id="noetic-eol-2025" /> |
