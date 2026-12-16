@@ -157,57 +157,57 @@
   ],
   "redirects": [
     {
-      "source": "/manipulation/testing-a-student-policy/:rest*",
+      "source": "/manipulation/testing-a-student-policy/(.*)",
       "destination": "/manipulation/generalist-policies/",
       "permanent": true
     },
     {
-      "source": "/data-hardware/scoring-task-progress/:rest*",
+      "source": "/data-hardware/scoring-task-progress/(.*)",
       "destination": "/data-hardware/evaluation-crisis/",
       "permanent": true
     },
     {
-      "source": "/data-hardware/robojev-success-detection/:rest*",
+      "source": "/data-hardware/robojev-success-detection/(.*)",
       "destination": "/data-hardware/evaluation-crisis/",
       "permanent": true
     },
     {
-      "source": "/manipulation/instruction-following/:rest*",
+      "source": "/manipulation/instruction-following/(.*)",
       "destination": "/data-hardware/evaluation-crisis/",
       "permanent": true
     },
     {
-      "source": "/classical/testing-robot-navigation/:rest*",
+      "source": "/classical/testing-robot-navigation/(.*)",
       "destination": "/classical/motion-planning/",
       "permanent": true
     },
     {
-      "source": "/classical/lighting-and-robot-vision/:rest*",
+      "source": "/classical/lighting-and-robot-vision/(.*)",
       "destination": "/classical/perception/",
       "permanent": true
     },
     {
-      "source": "/rl-sim2real/testing-a-digital-twin/:rest*",
+      "source": "/rl-sim2real/testing-a-digital-twin/(.*)",
       "destination": "/rl-sim2real/sim2real-transfer/",
       "permanent": true
     },
     {
-      "source": "/rl-sim2real/choosing-robot-training-data/:rest*",
+      "source": "/rl-sim2real/choosing-robot-training-data/(.*)",
       "destination": "/data-hardware/data-bottleneck/",
       "permanent": true
     },
     {
-      "source": "/frontier/zero-shot-and-one-shot/:rest*",
+      "source": "/frontier/zero-shot-and-one-shot/(.*)",
       "destination": "/frontier/generalization/",
       "permanent": true
     },
     {
-      "source": "/frontier/robot-memory/:rest*",
+      "source": "/frontier/robot-memory/(.*)",
       "destination": "/manipulation/hierarchical/",
       "permanent": true
     },
     {
-      "source": "/data-hardware/robot-interventions/:rest*",
+      "source": "/data-hardware/robot-interventions/(.*)",
       "destination": "/frontier/reliability-gap/",
       "permanent": true
     }
