@@ -1,13 +1,14 @@
 ---
 title: "Hardware Taxonomy"
-description: "Arms, humanoids, hands, tactile sensors and edge compute for robot learning, with dated maker prices, disclosed DoF counts and the gaps vendors leave."
+description: "Arms, humanoids, hands, touch sensors and onboard computers for robot learning, with listed prices and joint counts."
 domain: data-hardware
 slug: hardware-taxonomy
 order: 3
 status: published
-lastReviewed: "2026-12-15"
+lastReviewed: "2026-12-16"
 citations:
   - so-arm100-repo-2026
+  - modern-robotics-2017
   - seeed-so-arm101-pro-2026
   - koch-v1-1-repo-2026
   - seeed-so-arm101-bundle-2026
@@ -34,7 +35,6 @@ citations:
   - bjnews-noetix-bumi-2025
   - trossen-widowx-ai-2026
   - aloha-2-2024
-  - hf-pollen-acquisition-2025
   - agibot-omdia-2026
   - agibot-omdia-ranking-2026
   - ifr-service-robots-2026
@@ -95,7 +95,7 @@ import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
 import { GearRatioBench } from '@/components/interactive/gear-ratio-bench';
 
-A demo of a robot arm often shows only the follower. To record a demonstration by hand, an operator may also need a second arm to steer it. The SO-101 parts list prices one follower at \$121.94 and a leader and follower together at \$229.88 <Cite id="so-arm100-repo-2026" />. The guide covers arms, humanoids, hands, touch sensors and onboard computers.
+Robot-learning hardware is what a learned policy runs on: arms, humanoids, dexterous hands, touch sensors and onboard computers. Listed prices run from about \$122 in parts for one SO-101 arm <Cite id="so-arm100-repo-2026" /> to \$29,900 for Unitree's H2 humanoid <Cite id="unitree-h2-2026" />.
 
 <Image id="nist-dexterous-manipulation-testbed-2013" />
 
@@ -110,15 +110,18 @@ A demo of a robot arm often shows only the follower. To record a demonstration b
 
 ## The cheapest learning arm is 3D printed
 
-The SO-101 has five moving arm joints and a gripper. LeRobot can record their positions while someone steers a leader arm, then replay the demonstration on the follower <Cite id="lerobot-docs-2026" />. The open Koch v1.1 design uses different motors. Its US parts lists total \$199 for the leader and \$278 for the follower <Cite id="koch-v1-1-repo-2026" />.
+The SO-101 has five arm joints and a gripper. LeRobot records their positions while an operator steers a leader arm, then replays the demonstration on the follower <Cite id="lerobot-docs-2026" />. Recording by hand needs a second arm as the leader.
 
-**What comes in the box?** On December 15, Seeed listed an assembled SO-101 pair for \$299 from China or Germany and \$316.99 from its US warehouse <Cite id="seeed-so-arm101-pro-2026" />. The unassembled bundle showed \$309.80 for the selected servo kit, printed parts and one USB camera <Cite id="seeed-so-arm101-bundle-2026" />. That puts the parts \$10.80 above the lowest assembled price. Check the advertised discount and shipping at checkout.
+| Arm or rig | Listed price | Notes |
+| --- | --- | --- |
+| SO-101, parts | \$121.94 for one follower, \$229.88 for a leader and follower | Five joints plus a gripper <Cite id="so-arm100-repo-2026" /> |
+| Seeed SO-101 pair | \$299 assembled from China or Germany, \$316.99 from the US; \$309.80 as a parts bundle | <Cite id="seeed-so-arm101-pro-2026" /> <Cite id="seeed-so-arm101-bundle-2026" /> |
+| Koch v1.1, parts | \$199 leader, \$278 follower | Different motors <Cite id="koch-v1-1-repo-2026" /> |
+| Trossen WidowX AI | \$4,545.95 base arm; \$9,681.90 for a leader and follower | <Term id="teleoperation">Teleoperation</Term> pair <Cite id="trossen-widowx-ai-2026" /> |
+| Trossen Stationary AI | \$23,995.95 | Two-arm workstation <Cite id="trossen-ai-2026" /> |
+| Franka Panda | | Seven joints; recorded all 76,000 DROID trajectories <Cite id="droid-2024" /> |
 
-Trossen listed one WidowX AI base arm at \$4,545.95. Its <Term id="teleoperation">teleoperation</Term> pair costs \$9,681.90 before shipping or tax. That buys the \$4,685.95 leader and the \$4,995.95 follower <Cite id="trossen-widowx-ai-2026" />.
-
-Trossen’s Stationary AI workstation lets two hands work together <Cite id="trossen-ai-2026" />. The original ALOHA rig did this for the ACT experiments, and Mobile ALOHA added a wheeled base <Cite id="act-aloha-2023" /> <Cite id="mobile-aloha-2024" />. ALOHA 2 publishes its build design <Cite id="aloha-2-2024" />. For a single seven-joint example, the DROID team used the Franka Panda to record 76,000 trajectories <Cite id="droid-2024" />. [Compare the control interfaces on eleven research arms](/data-hardware/research-arms-compared/)
-
-In the figure, move one joint and watch which links follow it.
+The original ALOHA rig ran the ACT experiments, and Mobile ALOHA added a wheeled base <Cite id="act-aloha-2023" /> <Cite id="mobile-aloha-2024" />. ALOHA 2 publishes its build design <Cite id="aloha-2-2024" />. [Research Arms Compared](/data-hardware/research-arms-compared/) lists the control interfaces of eleven research arms.
 
 <ExplainerFigure id="arm" />
 
@@ -162,9 +165,9 @@ Makers are building for volume:
 
 <Image id="atlas-darpa-frontview-2013" />
 
-## Gear ratio sets how a joint behaves
+### Gear ratio sets how a joint behaves
 
-At 100 to 1 the motor must turn 100 times for one joint revolution. This trades speed for torque. It also multiplies the rotor inertia seen at the joint by 10,000. That affects the torque needed to accelerate the joint. Friction and the gear design also matter when an external load tries to turn it <Cite id="wensing-cheetah-actuator-2017" />.
+At 100 to 1 the motor turns 100 times for one joint revolution, trading speed for torque. The ratio also multiplies the rotor inertia seen at the joint by 10,000, which raises the torque needed to accelerate it. Friction and gear design decide how easily an external load turns the joint back <Cite id="wensing-cheetah-actuator-2017" />.
 
 | Gearing | Ratio | Example |
 | --- | --- | --- |
@@ -172,7 +175,7 @@ At 100 to 1 the motor must turn 100 times for one joint revolution. This trades 
 | Two planetary stages | 36 to 1 | Every joint of the AGILOped humanoid <Cite id="agiloped-2025" /> |
 | Strain wave | 30 to 160 | Compact, no backlash; one 100 to 1 model takes up to 4.5 newton-meters at the output before its motor side turns <Cite id="harmonic-drive-csf-catalog-2026" /> |
 
-In the bench, the same motor briefly holds a weight on a horizontal lever. Take the weights off before comparing speeds. A loaded motor needs its torque-speed curve to predict how fast it will turn. [Motor operating points and reflected inertia](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-9-actuation-gearing-and-friction/)
+Under load, a geared motor's speed follows its torque-speed curve <Cite id="modern-robotics-2017" />.
 
 <GearRatioBench className="my-6" />
 
@@ -191,19 +194,19 @@ In the bench, the same motor briefly holds a weight on a horizontal lever. Take 
 | ORCA v1 | 17, including wrist | Research hand with touch, under 2,000 CHF in materials in the original paper <Cite id="orca-hand-2025" /> |
 | ORCA v2.1 Base and Touch | 17 active on each | Base from \$3,500 without fingertip sensors. Touch from \$6,100, with a specified 0.1 N minimum <Cite id="orca-v2-models" /> <Cite id="orca-v21-touch-sheet" /> |
 | Unitree Dex5-1 | 20, 16 active | Standalone, 94 tactile sensors <Cite id="unitree-dex5-1-2026" /> |
-| Sharpa Wave | 22 active | High-resolution touch; sales enquiry, no listed price <Cite id="sharpa-wave-2026" /> |
+| Sharpa Wave | 22 active | High-resolution touch; price on inquiry <Cite id="sharpa-wave-2026" /> |
 | Shadow Dexterous Hand | 24, from 20 motors | Commercial <Cite id="shadow-dexterous-hand-2026" /> |
 | PSYONIC Ability Hand | | A prosthesis, opened to robotics researchers in November 2022 <Cite id="psyonic-ability-hand-2022" /> |
 
-ORCA publishes printable hand parts and STEP drawings. Its Touch variant uses purchased fingertip sensing modules. A mechanical replica can have the same joints and still give a controller different observations <Cite id="orca-hardware-files-2026" />. [See which ORCA files are available](/data-hardware/open-source-robotics/#what-can-you-build-from-orcas-files) · [Maker model register](/robots-in-3d/#maker-files-official)
+ORCA publishes [printable hand parts](/data-hardware/open-source-robotics/#what-can-you-build-from-orcas-files) and STEP drawings, and its Touch variant uses purchased fingertip sensing modules. A replica with the same joints can still give a controller different observations <Cite id="orca-hardware-files-2026" />.
 
 ## Touch is the missing sensor
 
-Generalist policies learn mostly from cameras and <Term id="proprioception">proprioception</Term>, the robot's sense of its own joints. The Franka robots in DROID are equipped with three cameras but do not have tactile sensors <Cite id="droid-2024" />, whereas the humanoid robots in AgiBot World are equipped with cameras and visuo-tactile sensors <Cite id="agibot-world-2025" />.
+Generalist policies learn mostly from cameras and <Term id="proprioception">proprioception</Term>, the robot's sense of its own joints. DROID's Franka arms carry three cameras and no tactile sensors <Cite id="droid-2024" />. AgiBot World's humanoids add visuo-tactile sensors to their cameras <Cite id="agibot-world-2025" />.
 
-Speaking after IROS 2026, Chris Paxton of Agility Robotics argued that touch could matter more for multi-fingered hands than for grippers, since fingers obscure the contacts cameras are meant to observe. Paxton characterized commercially available tendon-driven hands as progress toward making dexterity "an intelligence problem, instead of a hardware design problem" <Cite id="paxton-iros-2026" />.
+Chris Paxton of Agility Robotics argues that touch matters more for multi-fingered hands than for grippers, because fingers hide the contacts cameras would observe <Cite id="paxton-iros-2026" />.
 
-A 2025 outlook published by IEEE highlights the lack of standardized evaluation protocols for tactile sensors as well as challenges related to durability, hysteresis, and temperature sensitivity <Cite id="tactile-outlook-2025" />.
+A 2025 IEEE outlook notes that tactile sensors lack standard evaluation protocols and suffer from wear, hysteresis and temperature drift <Cite id="tactile-outlook-2025" />.
 
 A hand turning an object repeatedly touches some places more than others. On the simulated XHand1, keeping sensors at those places gave rotation performance comparable to a denser, evenly spaced layout. Simulated grasp-and-lift trials on Allegro and Sharpa favored wider coverage when given the largest sensor budget <Cite id="taxel-placement-2026" />.
 
@@ -217,11 +220,11 @@ A hand turning an object repeatedly touches some places more than others. On the
 | GelTip | Films a soft finger from its base, seeing contacts inside and outside the gripper <Cite id="geltip-2021" /> |
 | DenseTact | 3D surface deformation from fisheye images <Cite id="densetact-2022" /> |
 | AllSight | Contact position, forces and torsion on a rounded finger <Cite id="allsight-2023" /> |
-| LingBot-Touch (Robbyant, November 2026) | Open model mapping piezoresistive, magnetic and visuotactile signals into one representation <Cite id="lingbot-touch-2026" />, pretrained on nearly 5,000 hours <Cite id="lingbot-touch-release-2026" /> |
+| LingBot-Touch (Robbyant, 2026) | Open model mapping piezoresistive, magnetic and visuotactile signals into one representation <Cite id="lingbot-touch-2026" />, pretrained on nearly 5,000 hours <Cite id="lingbot-touch-release-2026" /> |
 
 ## Onboard compute caps the control rate
 
-The frequency with which policies can take actions is controlled by the robot's onboard computer. VLA-Perf's analytical model predicts that π0 runs 19.0 times a second on Jetson Thor, 32.2 on an RTX 4090, and 314.4 on a B100 GPU <Cite id="vla-perf-2026" /> ([real-time execution](/manipulation/realtime-execution)).
+The onboard computer caps how often a policy can act. VLA-Perf's analytical model predicts that π0 runs 19.0 times a second on Jetson Thor, 32.2 on an RTX 4090, and 314.4 on a B100 GPU <Cite id="vla-perf-2026" /> ([real-time execution](/manipulation/realtime-execution)).
 
 | Platform | What it offers |
 | --- | --- |
@@ -237,4 +240,4 @@ The frequency with which policies can take actions is controlled by the robot's 
 
 <HardwarePriceLadder className="my-6" />
 
-Since July 28, 2026, mobile robots made abroad, including humanoids and quadrupeds, cannot get FCC authorization for sale in the US because of the FCC's Covered List (but can still be sold if already authorized) <Cite id="fcc-covered-list-robots-2026" />. Husqvarna's September 9 exemptions followed Department of War conditional approval <Cite id="fcc-da-26-957" />. October exemptions <Cite id="fcc-da-26-1130" /> included ATI Motors' Sherpa Mecha <Cite id="fcc-da-26-1181" />.
+Since July 2026, the FCC's Covered List has blocked new US authorization for foreign-made mobile robots, including humanoids and quadrupeds; robots already authorized can still be sold <Cite id="fcc-covered-list-robots-2026" />. The FCC grants exemptions case by case <Cite id="fcc-da-26-1130" />. Husqvarna's followed conditional Department of War approval <Cite id="fcc-da-26-957" />, and another covered ATI Motors' Sherpa Mecha <Cite id="fcc-da-26-1181" />.
