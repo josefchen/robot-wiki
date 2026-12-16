@@ -959,6 +959,16 @@ export const ADDITIONS: Citation[] = [
     type: 'docs',
   },
   {
+    id: 'cc-training-guide',
+    title: 'Using CC-Licensed Works for AI Training',
+    authors: ['Creative Commons'],
+    year: 2025,
+    accessedOn: '2026-12-16',
+    venue: 'Creative Commons',
+    url: 'https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/',
+    type: 'docs',
+  },
+  {
     id: 'ay-robots-sourcing',
     title: 'List the robot data you source instead of trading around it',
     authors: ['AY-Robots'],
