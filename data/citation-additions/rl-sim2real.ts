@@ -1018,4 +1018,30 @@ export const ADDITIONS: Citation[] = [
     url: 'https://arxiv.org/abs/2309.16237',
     type: 'paper',
   },
+  // ovogo-2026: offline-rl, read 2026-12-16; arXiv v1 23 Nov 2026, no comment or venue. HTML section 5.3: UR5e arm
+  // with an INSPIRE dexterous hand, pi0.5 fine-tuned on 50 demonstrations then 100 rollouts for offline post-training,
+  // 20 real-robot trials per method; OVOGO 45% to 80%, RECAP and LWD 65%.
+  {
+    id: 'ovogo-2026',
+    title: 'OVOGO: Offline Value-Guided On-Policy Generative Optimization for Flow-Based Vision-Language-Action Models',
+    authors: ['Rongzheng Yang', 'Jiaming Guo', 'Yuxuan Guo', 'Zihao Zhang', 'Yunkai Gao', 'Siming Lan', 'Shaohui Peng', 'Rui Zhang', 'Tianyun Ma', 'Xing Hu', 'Yunji Chen'],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2611.30477',
+    url: 'https://arxiv.org/abs/2611.30477',
+    type: 'paper',
+  },
+  // depo-2026: offline-rl, read 2026-12-16; arXiv v1 9 Dec 2026, no comment or venue. HTML section VI-B: Franka FR3,
+  // pi0.5 SFT on 50 teleoperated demonstrations; dynamics model and value function pretrained on them; OOD dishrack
+  // 96.7% (29/30) in 75 minutes, socket 73.3% (22/30) in 54 minutes; strongest baseline Q-VGM 56.7% and 13.3%.
+  {
+    id: 'depo-2026',
+    title: 'Efficient Real-World RL Post-Training in OOD Environments',
+    authors: ['Fan Yang', 'Ziqian Wang', 'Jialan Wu', 'Dmitry Berenson'],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2612.15351',
+    url: 'https://arxiv.org/abs/2612.15351',
+    type: 'paper',
+  },
 ];

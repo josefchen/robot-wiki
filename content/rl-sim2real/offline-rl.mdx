@@ -6,53 +6,54 @@ slug: offline-rl
 order: 9
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-11-13"
+lastReviewed: "2026-12-16"
 citations:
   - offline-rl-tutorial-2020
-  - cql-2020
-  - iql-2022
-  - td3-bc-2021
-  - q-transformer-2023
-  - offline-rl-vs-bc-2022
-  - robomimic-2021
-  - rlpd-2023
   - bear-2019
   - real-orl-2022
   - d4rl-2020
   - cog-2020
   - time-limits-2017
   - ptr-2022
+  - robometer-2026
+  - roboreward-2026
+  - needlework-2026
   - park-bottleneck-2024
+  - cql-2020
   - rankq-2026
+  - iql-2022
+  - co-rft-2025
+  - q-chunking-2025
+  - td3-bc-2021
   - flow-q-learning-2025
   - qt-opt-2018
+  - q-transformer-2023
   - horizon-reduction-2025
+  - robomimic-2021
+  - offline-rl-vs-bc-2022
   - robo-valuerl-2026
-  - co-rft-2025
+  - pistar06-2025
+  - chess-vla-adaptation-2026
+  - ovogo-2026
+  - seeq-2026
   - paine-hparam-2020
   - offline-rl-workflow-2021
-  - rvs-2021
-  - edac-2021
   - simpler-2024
   - score-2026
+  - robofqe-2026
   - tri-lbm-2025
   - trifinger-offline-2023
   - cal-ql-2023
-  - wsrl-2024
   - dong-q-pretrain-2026
-  - pa-rl-2024
-  - pistar06-2025
-  - bora-2026
-  - needlework-2026
-  - seeq-2026
-  - q-chunking-2025
-  - lwd-2026
-  - q2rl-2026
+  - rlpd-2023
+  - wsrl-2024
   - offline-empowerment-2026
-  - robometer-2026
-  - roboreward-2026
+  - pa-rl-2024
+  - lwd-2026
   - value-as-memory-2026
-  - chess-vla-adaptation-2026
+  - depo-2026
+  - flowdpg-skild-2026
+  - bora-2026
 seeAlso:
   - "world-models/model-based-robot-learning"
   - "data-hardware/evaluation-crisis"
@@ -142,7 +143,9 @@ For clean expert demonstrations, behavior cloning is the better default: Robomim
 
 <TrajectoryStitching className="my-6" />
 
-Reliable values are what make offline RL pay. In Robo-ValueRL, reliable values let offline RL scale better than imitation learning across 240 hours of demonstration data and over 3,000 rollouts <Cite id="robo-valuerl-2026" />. In a November 2026 chess-playing study using an SO-101 robot arm, RECAP-style advantage conditioning <Cite id="pistar06-2025" />, filtered behavior cloning and residual RL did not outperform plain behavior cloning <Cite id="chess-vla-adaptation-2026" />.
+Reliable values are what make offline RL pay. In Robo-ValueRL, reliable values let offline RL scale better than imitation learning across 240 hours of demonstration data and over 3,000 rollouts <Cite id="robo-valuerl-2026" />.
+
+In a November 2026 chess-playing study using an SO-101 robot arm, RECAP-style advantage conditioning <Cite id="pistar06-2025" />, filtered behavior cloning and residual RL did not outperform plain behavior cloning <Cite id="chess-vla-adaptation-2026" />. On a UR5e arm with a dexterous hand, OVOGO's offline training on 100 rollouts raised π0.5 block stacking from 45% to 80%. The authors' RECAP baseline reached 65%, with 20 trials per method <Cite id="ovogo-2026" />.
 
 A robot may complete a grasp and fail the subsequent lift. SeeQ estimates the value of an action for the current subtask <Cite id="seeq-2026" />. A [behavior cloning](/manipulation/bc-foundations/) baseline tests whether copying the demonstrated action would already suffice.
 
@@ -153,7 +156,7 @@ Checkpoints selected based on highest predicted value are misleading. Offline RL
 
 Simulation counts only where its link to hardware is measured, as in SIMPLER's paired real evaluations <Cite id="simpler-2024" />. SCORE constrains the policy learned in simulation to remain in the distribution of behaviors exhibited by a policy trained on real data, improving success rates on eight dexterous tasks from 37.8% to 89.9% on the real robot (compared to 59.5% for the strongest baseline) <Cite id="score-2026" />.
 
-RvS learns to choose actions given a desired outcome <Cite id="rvs-2021" />. EDAC learns several value estimates and encourages them to disagree on actions the data cover poorly <Cite id="edac-2021" />.
+RoboFQE fits a separate evaluator to logged trajectories instead of rolling policies out. On an SO-101 arm, its block-stacking success estimates for three policies had 7.5% absolute relative error, against 10.3% to 24.5% for video world models <Cite id="robofqe-2026" />.
 
 <Image id="simpler-visual-matching-2024" />
 
@@ -170,7 +173,8 @@ Once the robot starts collecting fresh attempts, RLPD keeps mixing in old data <
 | PA-RL (2024) | OpenVLA from 40% to 70% success in 40 minutes, with Cal-QL <Cite id="pa-rl-2024" /> |
 | LWD (2026) | 95% average over eight tasks on 16 two-armed robots <Cite id="lwd-2026" /> |
 | Value as Memory (2026) | 32.8% over matched offline training on long tasks <Cite id="value-as-memory-2026" /> |
-| Q2RL (2026) | Values from a cloned policy, then switches between cloned and RL actions <Cite id="q2rl-2026" /> |
+| DEPO (2026) | π0.5 on a Franka FR3 rose from near zero to 96.7% (29 of 30) on a shifted, rotated dishrack in 75 minutes, against 56.7% for the best baseline; value and dynamics models came from 50 demonstrations in the original setup <Cite id="depo-2026" /> |
+| FlowDPG (2026) | Skild AI reports two Franka arms seating both earbuds in 64% of 25 AirPods cases after behavior cloning, 88% after offline RL and 92% after online RL <Cite id="flowdpg-skild-2026" /> |
 | BORA (2026) | Updates a small residual network on a frozen VLA <Cite id="bora-2026" /> |
 
 See [RL fine-tuning](/manipulation/rl-finetuning).
