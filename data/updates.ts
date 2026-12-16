@@ -20,6 +20,8 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-16', domain: 'data-hardware', slug: 'data-market', note: 'Rewritten around prices, collector pay, sellers and licenses.' },
+  { date: '2026-12-16', domain: 'data-hardware', slug: 'open-source-robotics', note: 'Rewritten as an overview of open releases and their licenses.' },
   { date: '2026-12-12', domain: 'frontier', slug: 'agentic-robotics', note: 'Explains why two physical robot tests score Astra differently.' },
   { date: '2026-12-12', domain: 'frontier', slug: 'zero-shot-and-one-shot', note: 'Counts simulated pours generated from one physical demonstration.' },
   { date: '2026-12-12', domain: 'data-hardware', slug: 'data-market', note: 'Asks which recording could explain a leaking bottle.' },
