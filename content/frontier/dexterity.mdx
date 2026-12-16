@@ -1,11 +1,11 @@
 ---
 title: "Dexterity"
-description: "Contact-rich manipulation, the robot touch gap, and the rival bets on touch and on video to close it."
+description: "Dexterity is contact-rich manipulation such as turning a key in the hand, and the field splits between learning it from video and adding touch."
 domain: frontier
 slug: dexterity
 order: 2
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-16"
 citations:
   - seeingtouch-2026
   - guided-vtla-2026
@@ -48,7 +48,6 @@ citations:
   - fingr-2026
   - tacdyn-wam-2026
   - bd-atlas-hand-2026
-  - unitree-dex5-1-2026
   - eigendexplore-2026
   - visual-predicted-force-2026
   - fingers-as-legs-2026
@@ -83,14 +82,19 @@ import { TactileSlip } from '@/components/motion/scenes/tactile-slip';
 
 import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
-A robot picking up a key has to turn it in its grasp and line it up with the lock. Dexterity is the skill needed for this kind of <Term id="contact-rich-manipulation">contact-rich manipulation</Term>. Key use was one of 11 tasks Physical Intelligence tried in Benjie Holson’s Robot Olympics. Across the tasks, the team reported 72% average progress and 52% average success <Cite id="pi-olympics-2025" />.
+Dexterity is skilled <Term id="contact-rich-manipulation">contact-rich manipulation</Term>, such as reorienting an object in the hand or folding cloth. It is unsolved. On 11 tasks from Benjie Holson's Humanoid Olympics, Physical Intelligence's fine-tuned model reached 72% average progress and 52% average success <Cite id="pi-olympics-2025" />.
 
 <Image id="uskin-tactile-allegro-hand-2021" />
 
-By 1961 Heinrich Ernst had stacked blocks at MIT with a computer-controlled hand <Cite id="brooks-dexterity-2025" />. A camera may see the block move while the fingers hide the patch where it starts to slip. A fingertip sensor measures contact there. The controller can use that signal to change the grip. [How a controller sets the response to contact](/classical/control)
+The problem is old: by 1961 Heinrich Ernst had stacked blocks at MIT with a computer-controlled hand <Cite id="brooks-dexterity-2025" />. Grip force and slip decide success, but once the fingers close, a camera cannot see inside the grasp. A fingertip sensor measures contact there, and [impedance control](/classical/control) shapes the response.
+
+<span id="what-solved-would-look-like" />
+
+Holson's bar for solved is one policy doing his fifteen tasks in unseen homes within ten times his own time, with no per-task data and published success rates <Cite id="holson-olympics-2025" />. Per-task medals came fast: nearly all his first challenges fell within three months <Cite id="holson-olympics-part2-2026" />.
 
 <span id="compare-hand-configurations" />
-ORCA’s two v2.1 hands have the same 17 active motions. The Base has no fingertip sensors. The Touch can register 0.1 N at its fingertips. Sort by active motions, then by lightest touch, to see where the two configurations go <Cite id="orca-v21-base-sheet" /> <Cite id="orca-v21-touch-sheet" /> <Cite id="orca-v2-models" />. [ORCA’s open files and purchased sensors](/data-hardware/open-source-robotics/#what-can-you-build-from-orcas-files)
+
+ORCA's two v2.1 hands share 17 active motions. The Base has no fingertip sensors; the Touch registers 0.1 N at its fingertips <Cite id="orca-v21-base-sheet" /> <Cite id="orca-v21-touch-sheet" /> <Cite id="orca-v2-models" />.
 
 <HandComparison className="my-6" />
 
@@ -107,85 +111,29 @@ ORCA’s two v2.1 hands have the same 17 active motions. The Base has no fingert
 
 The human hand contains some 17,000 low-threshold <Term id="mechanoreceptor">mechanoreceptors</Term>, about 1,000 of them in each fingertip <Cite id="macefield-touch-2022" />. With anesthetized fingertips, a person in Roland Johansson's lab took four times as long to light a match. Robots, Brooks notes, "will need a sense of touch, and a level of touch sensing that no one has yet built in the lab" <Cite id="brooks-dexterity-2025" />.
 
-On the rigs Holson observed, operators could open and close a gripper but could not feel its grip. He estimated that those <Term id="teleoperation">teleoperation</Term> setups could position it to within 1 to 3 cm <Cite id="holson-olympics-2025" />.
-
-ReSkin puts a replaceable magnetic layer on the robot’s fingertip. A tactile glove can instead measure the contact a person makes while teaching a task <Cite id="reskin-2021" /> <Cite id="tactile-outlook-2025" />.
-
-### Whose fingers felt the bottle?
-
-For Ego2Real, a person wearing tactile gloves passed a bottle between their hands. A camera recorded the demonstration. Fingertip contact helped the researchers correct the estimated hand positions before training the robot policy in simulation <Cite id="ego2real-tactile-2026" />.
-
-| How the demonstration was reconstructed | Bottle handovers completed | Box rotations completed |
-| --- | ---: | ---: |
-| Without contact-based correction | 2 of 15 | 0 of 15 |
-| With contact-based correction | 12 of 15 | 15 of 15 |
-
-Each count is a physical test of the Ego2Real policy. Success required reaching the fourth and final task milestone. A second method, REGRIND, also completed all 15 box rotations with corrected demonstrations, but managed only two bottle handovers. The bottle test distinguished the policies even when both received the same contact information. [Hardware counts and task milestones](https://arxiv.org/html/2611.32101v1#S4.T2)
-
-### Can a good first grasp still lose the second chip?
-
-GuidedVTLA uses recent fingertip readings in two places. A slower policy selects a movement for the current stage. During that movement, a faster policy adjusts the plan as contact changes. The researchers tested the system on a physical two-arm ALOHA robot, with 20 attempts per task <Cite id="guided-vtla-2026" />.
-
-<RowComparison>
-
-| ALOHA policy | Intact chip grasp | Finished the second chip | Finished the third fruit |
-| --- | ---: | ---: | ---: |
-| π0.5 using vision | 15 of 20 | 14 of 20 | 8 of 20 |
-| GuidedVTLA using vision and touch | 18 of 20 | 17 of 20 | 12 of 20 |
-
-</RowComparison>
-
-Each policy lost one more attempt between the intact grasp and the second chip. GuidedVTLA’s three extra completions were already visible at the first grasp. These totals do not tell us which correction saved a particular grasp. The two policies also differ in architecture. [Physical stage counts for both tasks](https://arxiv.org/html/2612.05631v1#S3.T1) · [Released code and simulation checkpoints](/data-hardware/open-source-robotics/#which-guidedvtla-tasks-have-downloadable-policies)
-
-### Can a robot act on a prediction about touch?
-
-Squeezing harder can save a slipping glass and crush a fragile chip. In October, the ForeTac researchers tested a robot on the chip grasp. Starting from the same diffusion policy, they let it predict what each candidate action would feel like. A score learned from good and bad contact examples steered the next movement. Each setup got 20 physical attempts <Cite id="foretac-2026" />.
-
-| What guided the grasp | Finished the grasp | Finished within the contact limits |
-| --- | ---: | ---: |
-| Vision alone | 6 of 20 | 4 of 20 |
-| Vision with current fingertip readings added | 8 of 20 | 7 of 20 |
-| Vision with predicted-contact guidance | 15 of 20 | 14 of 20 |
-
-One of the 15 completed grasps in the last row missed the stricter test. Both columns use all 20 attempts. The stricter rule also requires keeping contact within the preset force and contact-loss limits. The authors trained the touch prediction and scoring models before these trials. [ForeTac scoring rules and physical trials](https://arxiv.org/pdf/2610.18118v2#page=5)
-
-Recovery calls for a disturbance during the task. In June, the TacForeSight researchers changed the height of a surface during wiping and changed the angle during card swiping. In their comparison with the predicted touch features removed, the arm recovered **and** finished 3 of 20 attempts on each task. With those features, it finished 17 of 20 disturbed wipes and 18 of 20 disturbed swipes. The training set included examples of recovering from disturbances <Cite id="tacforesight-2026" />. [Wiping and card-swiping trials](https://arxiv.org/html/2606.11184v1#S4.T3)
-
-### What counted as picking up the egg?
-
-Hemlock, a startup that collects force data from a wearable bracelet, fine-tuned π0.5 twice on nine minutes of a person picking up an egg. With video alone the robot lifted an egg without cracking it in **1 of 10 trials**. With the bracelet signal added to the training data, it did so in **10 of 10**. That is the company's scoring rule. One filmed baseline attempt lifts the egg and then lets it roll away intact. Placing the egg on the dish would require a second check <Cite id="hemlock-egg-case-2026" />. [Watch the slipping egg at 0:36](https://hemlock.inc/media/hemlock_egg_case_study_dark_v11.mp4#t=36) · [Read the scoring rule at 1:25](https://hemlock.inc/media/hemlock_egg_case_study_dark_v11.mp4#t=85)
+Teleoperators lack touch too. In the <Term id="teleoperation">teleoperation</Term> rigs Holson saw, operators could open and close a gripper but felt no force, which limited task precision to 1 to 3 cm <Cite id="holson-olympics-2025" />. ReSkin adds a replaceable magnetic skin to a robot fingertip; a tactile glove records a teacher's contact <Cite id="reskin-2021" /> <Cite id="tactile-outlook-2025" />.
 
 <span id="the-bet-against-touch" />
 ## The bet on video: learn hands by watching people
 
-The "scaling bet" is the claim that with enough video of human hands performing tasks, robots can learn dexterity without new sensors. Brooks argues that speech and image learning succeeded with carefully designed input modalities, and learning dexterity will require appropriate modalities <Cite id="brooks-dexterity-2025" />.
+The "scaling bet" holds that enough video of human hands can teach dexterity without new sensors. Brooks counters that speech and image learning succeeded with designed input modalities, and dexterity will need its own <Cite id="brooks-dexterity-2025" />.
 
-Figure's Project Go-Big pretrains on human video, and its first result was Helix walking from egocentric human video alone <Cite id="figure-go-big-2025" />. Tesla moved Optimus to a "vision-only approach", in which workers are tasked with performing activities such as folding a t-shirt while wearing rigs outfitted with five cameras <Cite id="brooks-dexterity-2025" />.
+Figure's Project Go-Big pretrains on human video; its first result was Helix walking from egocentric human video alone <Cite id="figure-go-big-2025" />. Tesla moved Optimus to a "vision-only approach", with workers folding shirts while wearing five-camera rigs <Cite id="brooks-dexterity-2025" />.
 
-GR00T 2 tested the bet on hands. It was shown how to perform a task (lining a lab funnel with filter paper) only by watching humans perform it, and when asked to reproduce the task on a robot with two five-fingered hands, it was successful 65% of the time <Cite id="gr00t-2-2026" />.
+GR00T 2 learned to line a lab funnel with filter paper only from human video, then did it on a robot with two five-fingered hands 65% of the time <Cite id="gr00t-2-2026" />.
 
-Haonan Chen and colleagues estimated grip force from the way a soft gripper bent on camera. In a berry-picking task, the policy succeeded in 73.3% of trials when it received this estimate, up from 0% without it <Cite id="visual-predicted-force-2026" />.
+If Figure or Tesla show household dexterity learned from video, the missing touch sensing was a temporary hardware limit <Cite id="brooks-dexterity-2025" /> <Cite id="figure-go-big-2025" />.
 
-### What does the camera see when the fingertip changes?
+A camera can stand in for a force sensor. Haonan Chen and colleagues estimated a soft gripper's grip force from how it bent on camera. With that estimate, a berry-picking policy rose from 0% to 73.3% success <Cite id="visual-predicted-force-2026" />.
 
-In SeeingTouch, the robot’s camera can see a small screen attached to its gripper. The screen lights up where a fingertip sensor detects contact. Each sensor needs its own conversion from surface deformation, height or electrical resistance to the same contact map. The map shows where the pads touch. Measuring force in newtons would require calibration <Cite id="seeingtouch-2026" />. [Gripper and contact maps](https://arxiv.org/html/2612.06044v1#S3.SS1)
+<span id="what-does-the-camera-see-when-the-fingertip-changes" />
 
-The team trained its SeeingTouch-WAM policies using DM-Tac fingertips. They changed the sensor and repeated the same two physical tasks with the policy weights fixed.
-
-| Fingertip used in the test | Assembled the gear | Inserted the peg |
-| --- | ---: | ---: |
-| DM-Tac, used for training | 17 of 20 | 18 of 20 |
-| GelSight Mini, new to the policy | 14 of 20 | 13 of 20 |
-| FlexiTac, new to the policy | 12 of 20 | 13 of 20 |
-
-The reported 65% is **52 of 80 attempts** across the two new sensors. The released peg data include 45 training recordings and 5 validation recordings with the display on. Those are demonstrations. The table counts separate attempts by the trained robot. [Physical trials, table V](https://arxiv.org/html/2612.06044v1#S5.T5) · [Dataset index](https://huggingface.co/datasets/ZhiyuanZhangZhiyuan/SeeingTouch/blob/c144051cc9bfcdae3efc4ba94714fa8451d2621e/release/dataset_index.json) · [Which touch readings reach the policy?](/data-hardware/open-source-robotics/#which-touch-readings-reach-the-policy)
+SeeingTouch mounts a small screen on the gripper that lights up where a fingertip sensor detects contact <Cite id="seeingtouch-2026" />. Trained on DM-Tac fingertips, its policy assembled a gear in 17 of 20 attempts and inserted a peg in 18 of 20. With GelSight Mini or FlexiTac swapped in and the weights fixed, it finished 52 of 80 gear and peg attempts.
 
 <span id="the-bet-on-touch" />
 ## The bet on touch: feel contact before it moves the object
 
-Sanctuary AI's Jeremy Fishel points out that, using video alone, the robot doesn't learn it's touched anything until after that contact has moved the object <Cite id="sanctuary-tactile-2025" />. The Phoenix fingerpads developed by Sanctuary AI reportedly sense touch down to about 5 mN, compared to roughly 3 mN for a human finger <Cite id="robozaps-phoenix-2026" />. Figure 03 fingertips can sense objects as light as three grams <Cite id="figure-03-2025" />, and the company says Helix 02 marks the first set of Figure policies to make use of touch <Cite id="helix-02-2026" />.
-
-Which part of the experiment used touch? Some teams recorded it during training. Others also gave the robot live readings during the test.
+Sanctuary AI's Jeremy Fishel notes that with video alone, a robot learns of contact only after it has moved the object <Cite id="sanctuary-tactile-2025" />. Sanctuary's Phoenix fingerpads reportedly sense about 5 mN, against roughly 3 mN for a human finger <Cite id="robozaps-phoenix-2026" />. Helix 02 is Figure's first policy family to use touch <Cite id="helix-02-2026" />.
 
 | Work | Test | Result |
 | --- | --- | --- |
@@ -202,40 +150,50 @@ Which part of the experiment used touch? Some teams recorded it during training.
 
 <Image id="t-rex-bimanual-tactile-setup-2026" />
 
-### What helps when a plug catches?
+<span id="whose-fingers-felt-the-bottle" />
+<span id="can-a-good-first-grasp-still-lose-the-second-chip" />
+<span id="can-a-robot-act-on-a-prediction-about-touch" />
+<span id="what-counted-as-picking-up-the-egg" />
 
-A plug can miss its socket by less than a millimeter. The FINEST team changed two things independently on a physical Flexiv arm. They showed it either straight insertions or demonstrations that explored the contact, and they either supplied or withheld wrist force and torque readings. The arm attempted a triangular fitting, a USB Type-C connector and a peg-and-gear assembly 20 times each in each setting <Cite id="finest-insertion-2026" />.
+On physical robots, each row compares the same task with and without touch.
 
-| What the arm learned from | Without wrist readings | With wrist readings |
-| --- | --- | --- |
-| Straight insertions | 10 of 60 finished | 14 of 60 finished |
-| Exploratory insertions | 31 of 60 finished | 40 of 60 finished |
+| Work | Physical task | Baseline | With touch |
+| --- | --- | --- | --- |
+| Ego2Real (2026) | Bottle handover, demonstrations corrected by glove contact | 2 of 15 | 12 of 15 <Cite id="ego2real-tactile-2026" /> |
+| Ego2Real (2026) | Box rotation | 0 of 15 | 15 of 15 |
+| GuidedVTLA (2026), against π0.5 | Second chip picked intact, ALOHA | 14 of 20 | 17 of 20 <Cite id="guided-vtla-2026" /> |
+| GuidedVTLA (2026), against π0.5 | Third fruit | 8 of 20 | 12 of 20 |
+| ForeTac (2026) | Chip grasp within force limits, predicted contact | 4 of 20 | 14 of 20 <Cite id="foretac-2026" /> |
+| TacForeSight (2026) | Wiping and card swiping after a disturbance, predicted touch features | 3 of 20 each | 17 and 18 of 20 <Cite id="tacforesight-2026" /> |
+| Hemlock (2026) | Egg lifted uncracked, π0.5 on nine minutes of data, force bracelet | 1 of 10 | 10 of 10, company's rule <Cite id="hemlock-egg-case-2026" /> |
 
-After exploratory demonstrations, giving the policy the wrist readings added nine finishes in these 60 attempts. Changing the demonstrations while keeping the sensor off added 21. On the peg-and-gear task, even the combination finished only 10 of 20 attempts. The wrist measured forces on the arm as a whole. Locating contact at a particular fingertip requires different evidence. [Physical trial results, table V](https://arxiv.org/html/2612.04960v1#S4.T5)
+<span id="what-helps-when-a-plug-catches" />
 
-Touch does not finish the job. Gemini Robotics 2 drives a tactile 22-degree-of-freedom SharpaWave hand, unscrewing a light bulb with 92% success but achieving 32 to 44% success rates on other multi-finger tasks <Cite id="gemini-robotics-2-2026" />.
+Demonstrations that explore contact can matter more than the sensor. FINEST ran three insertions 20 times each on a physical Flexiv arm. With straight-insertion demonstrations, wrist force readings raised finishes from 10 to 14 of 60; with exploratory ones, from 31 to 40. Switching to exploratory demonstrations without the sensor added 21 <Cite id="finest-insertion-2026" />.
+
+Touch does not finish the job. Gemini Robotics 2 drives a tactile 22-degree-of-freedom SharpaWave hand: 92% success unscrewing a light bulb, 32 to 44% on other multi-finger tasks <Cite id="gemini-robotics-2-2026" />.
 
 <span id="five-hands-five-bets" />
 ## Every hand trades articulation, touch and price differently
 
-Tesla proposed 22 <Term id="degrees-of-freedom">degrees of freedom</Term> for a tendon-driven hand. Musk said of the V3 design "this one didn't actually work" <Cite id="teslarati-optimus-hand-2026" /> <Cite id="droids-optimus-v3-hand-2026" />, and he tied outside Optimus deliveries around the end of 2027 to solving it <Cite id="tesla-q3-2026-call" />. Sanctuary's Phoenix hand has demonstrated in-hand manipulation <Cite id="sanctuary-inhand-2024" />.
+| Hand | Articulation | Sensing | Price |
+| --- | --- | --- | --- |
+| Tesla Optimus V3 | 22 <Term id="degrees-of-freedom">degrees of freedom</Term>, tendon-driven, proposed <Cite id="teslarati-optimus-hand-2026" /> | | |
+| Shadow Dexterous Hand | Research benchmark for two decades | Over 100 sensors at up to 1 kHz <Cite id="shadow-dexterous-hand-2026" /> | €110,000 with support, 2022 <Cite id="shadow-hand-cost-2022" /> |
+| Sanctuary Phoenix | 21 degrees of freedom, hydraulic <Cite id="sanctuary-inhand-2024" /> | About 5 mN, reported <Cite id="robozaps-phoenix-2026" /> | |
+| Boston Dynamics Atlas | 13 actuated, built to simulate accurately for RL <Cite id="bd-atlas-hand-2026" /> | Palm and fingertips | |
+| Figure 02 | 16 per hand <Cite id="figure-02-2024" /> | | |
+| Figure 03 | | Senses objects as light as 3 g <Cite id="figure-03-2025" /> | |
+| Unitree H2 Plus | Five-fingered Sharpa hands <Cite id="unitree-h2-plus-announcement" /> | | On request <Cite id="unitree-h2-plus-store" />; base H2 \$29,900 <Cite id="unitree-h2-2026" /> |
 
-Shadow's Dexterous Hand packs more than 100 sensors sampling at up to 1 kHz and has been the research benchmark for two decades <Cite id="shadow-dexterous-hand-2026" />. It cost €110,000 with support in 2022 <Cite id="shadow-hand-cost-2022" />. Unitree's H2 Plus has five-fingered Sharpa hands <Cite id="unitree-h2-plus-announcement" /> (\$29,900 for the base H2 model <Cite id="unitree-h2-2026" />). Pricing for the H2 Plus is available upon contacting Unitree's sales team <Cite id="unitree-h2-plus-store" />.
-
-Boston Dynamics equipped Atlas with a hand with touch sensing in the palm and fingertips. This hand, with 13 actuated degrees of freedom, is designed to be accurately simulatable for reinforcement learning <Cite id="bd-atlas-hand-2026" />. At ETH Zurich, researchers showed how a 738 g robot consisting of nothing but a WUJI hand can crawl using its fingers <Cite id="fingers-as-legs-2026" />.
-
-Figure 02 has 16 degrees of freedom per hand <Cite id="figure-02-2024" />. That count tells you how many independent motions the hand allows. How would the controller tell which way to move a plug that has caught on the socket?
+Musk said of the Optimus V3 hand "this one didn't actually work" <Cite id="droids-optimus-v3-hand-2026" /> and tied outside Optimus deliveries around the end of 2027 to fixing it <Cite id="tesla-q3-2026-call" />. A hand can also be the whole robot: at ETH Zurich, a 738 g WUJI hand crawls on its fingers <Cite id="fingers-as-legs-2026" />.
 
 <span id="in-hand-manipulation" />
 ## In-hand manipulation separates a hand from a gripper
 
-<Term id="in-hand-manipulation">In-hand manipulation</Term> refers to the task of reorienting an object while holding it (without placing it on a surface). In Holson's "Use a key" event, a keyring is placed in the robot's hand and the robot is tasked with inserting and turning the correct key <Cite id="holson-olympics-2025" />. The winning solution from Physical Intelligence passed the keys between two grippers and completed the task in about five times human time <Cite id="holson-pi-deep-dive-2026" />.
+<Term id="in-hand-manipulation">In-hand manipulation</Term> is reorienting an object while holding it, without setting it down. In Holson's "Use a key" event, the robot gets a keyring and must insert and turn the correct key <Cite id="holson-olympics-2025" />. Physical Intelligence won by passing the keys between two grippers, at about five times human time <Cite id="holson-pi-deep-dive-2026" />. Most other progress comes one task at a time.
 
 <ExplainerFigure id="hand" />
-
-Most progress happens one task at a time. Sanctuary's 21-degree-of-freedom hydraulic hands can manipulate objects by reorienting them <Cite id="sanctuary-inhand-2024" />, even when an additional 500 g mass is attached <Cite id="sanctuary-hydraulic-rl-2025" />. Figure's Helix 02 is capable of performing tasks such as unscrewing bottle caps and pushing out a precise volume (5 ml) from a syringe (although success rates are not reported) <Cite id="helix-02-2026" />.
-
-Research systems push precision and breadth:
 
 <RowComparison>
 
@@ -245,19 +203,19 @@ Research systems push precision and breadth:
 | CHORD (2026) | Two-handed tasks matched by object forces | 82.12% on 1,831 simulated tasks, then real <Cite id="chord-2026" /> |
 | EigenDEXplore (2026) | Human hand patterns guide exploration | Beat joint-space and learned baselines across hands <Cite id="eigendexplore-2026" /> |
 | Blind Baoding (2026) | Shadow Hand Lite, joint angles and binary touch | 225 consecutive half-turns; mean 34.75 turns, 5 without touch <Cite id="blind-baoding-2026" /> |
+| Sanctuary (2025) | Hydraulic hand reorients objects | Works with an added 500 g mass <Cite id="sanctuary-hydraulic-rl-2025" /> |
+| Helix 02 (2026) | Unscrews bottle caps, pushes 5 ml from a syringe | No success rates reported <Cite id="helix-02-2026" /> |
+| Dexonomy (2025) | Grasp synthesis | One human template per grasp type, refined in simulation <Cite id="dexonomy-2025" /> |
+| Task wrench boundary (2023) | Grasp synthesis | Grasps chosen for task forces such as turning knobs <Cite id="task-wrench-boundary-2023" /> |
 
 </RowComparison>
 
 <Image id="fingr-cube-layer-turn-2026" />
 
-Other works focus on generating finger poses for grasps. Dexonomy refines one human template per grasp type in simulation <Cite id="dexonomy-2025" />, and Chen and colleagues synthesize grasps for task forces such as turning knobs <Cite id="task-wrench-boundary-2023" />.
-
 <span id="deformables-and-the-long-tail" />
 ## Soft objects have endless states
 
-While a block can only rest on one of its six sides, a towel can be crumpled into far more positions than any estimator can list. Holson's tasks include hanging a shirt with one sleeve inside out and wiping peanut butter off the robot's own hand <Cite id="holson-olympics-2025" />.
-
-Cloth methods either start by removing some of the mess, or by modifying the forces at play:
+A towel can crumple into more configurations than any estimator can list. Holson's tasks include hanging a shirt with one sleeve inside out and wiping peanut butter off the robot's own hand <Cite id="holson-olympics-2025" />. Cloth methods either remove some of the mess first or change the forces at play.
 
 | Method | Move |
 | --- | --- |
@@ -267,13 +225,6 @@ Cloth methods either start by removing some of the mess, or by modifying the for
 | DextAIRity (2022) | Adds directed airflow to grasping <Cite id="dextairity-2022" /> |
 | RoboCook (2023) | Graph networks model tools on soft objects <Cite id="robocook-2023" /> |
 
-RL-100 ran a juicing robot in a mall for about seven hours without failure <Cite id="rl-100-2025" />, and TRACE traces about 90% of tangled cable length correctly, against 60% before <Cite id="trace-cables-2026" />.
+RL-100 ran a juicing robot in a mall for about seven hours without failure <Cite id="rl-100-2025" />. TRACE traces about 90% of tangled cable length correctly, against 60% before <Cite id="trace-cables-2026" />.
 
-The π0.7 demonstrations include folding laundry and operating an espresso machine <Cite id="pi07-2026" />. A towel can slip through a pinch. A filter handle can enter its slot and still fail to lock.
-
-In Holson's Olympics, a model based on Physical Intelligence's π0.6 won gold medals in three of five categories, achieving 72% task progress (compared to 9% for a VLM baseline) <Cite id="pi-olympics-2025" />.
-
-<span id="what-solved-would-look-like" />
-## What solved would look like
-
-Dexterity is solved when one policy does Holson's fifteen tasks in unseen homes within ten times his own time, with no per-task data and published success rates <Cite id="holson-olympics-2025" />. Per-task medals came fast: nearly all his first challenges fell within three months, prompting him to post harder challenges such as separating an egg yolk <Cite id="holson-olympics-part2-2026" />. If Figure or Tesla demonstrate household dexterity learned from videos, lack of tactile sensing was a temporary hardware limitation <Cite id="brooks-dexterity-2025" /> <Cite id="figure-go-big-2025" />.
+π0.7 folds laundry and operates an espresso machine <Cite id="pi07-2026" />. In Holson's Olympics, a π0.6-based model won gold in three of five categories with 72% task progress, against 9% for a VLM baseline <Cite id="pi-olympics-2025" />.
