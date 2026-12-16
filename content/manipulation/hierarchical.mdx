@@ -1,17 +1,17 @@
 ---
 title: "Hierarchical Approaches"
-description: "Why robots split deciding what to do from deciding how to move, from SayCan and Code as Policies to two-speed models and 2026 coding agents."
+description: "How hierarchical robot policies split deciding what to do from how to move, from skill planners and code to two-speed models and memory."
 domain: manipulation
 slug: hierarchical
 order: 8
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-16"
 citations:
   - memjev-2026
+  - robomme-2026
+  - clock-memory-2026
   - manipisa-2026
   - opencap-audit-2026
-  - steerix-robo-jev-2026
-  - robojev-gate-evaluation-2026
   - saycan-2022
   - code-as-policies-2022
   - moka-2024
@@ -20,26 +20,15 @@ citations:
   - ecot-2024
   - hi-robot-2025
   - pi05-2025
-  - gemini-robotics-15-2025
   - helix-02-2026
   - agibot-go2-2026
-  - pi07-2026
   - mem-2026
-  - simex-2026
-  - embodiedswe-2026
-  - roboharn-evo-2026
-  - asena-2026
   - gemini-robotics-2-2026
   - huang-zero-shot-planners-2022
-  - inner-monologue-2022
   - text2motion-2023
   - voxposer-2023
   - rt-trajectory-2023
   - hamster-2025
-  - gemini-robotics-2025
-  - robobrain-25-2026
-  - rt-h-2024
-  - cot-vla-2025
   - molmoact-2025
   - helix-2025
   - gr00t-n1-2025
@@ -50,18 +39,10 @@ citations:
   - orchestrating-policies-2026
   - fast-plans-2026
   - rpg-2026
-  - enpire-2026
   - lbm-cotraining-2026
-  - seeq-2026
   - robo-cop-2026
   - rax-2026
-  - coevolve-2026
-  - acot-vla-2026
   - apple-amp1-2026
-  - chunkact-2026
-  - aw0-agentic-wam-2026
-  - hexashell-2026
-  - gemini-robotics-2-5-2026
   - gr00t-2-2026
   - auriga-2026
   - ebench-astra-2026
@@ -77,25 +58,21 @@ import { KeypointString } from '@/components/interactive/keypoint-string';
 
 import { HierarchyTimescales } from '@/components/interactive/hierarchy-timescales';
 
-Hierarchical robot architectures decouple the *what* (decisions about tasks or subtasks) from the *how* (low-level motor control). Historically, hierarchical approaches in robotics have involved a planner that selects skills <Cite id="saycan-2022" />. More recently, the high level is either integrated into the policy, as in π0.5 <Cite id="pi05-2025" />, or kept separate, as in Gemini Robotics ER 2 <Cite id="gemini-robotics-2-2026" />.
+A hierarchical robot policy separates deciding what to do, the task or next subtask, from deciding how to move. Early systems used a language model to choose skills from a library <Cite id="saycan-2022" />. Newer systems either train both levels into one network, as π0.5 does <Cite id="pi05-2025" />, or keep a separate planner, as Gemini Robotics ER 2 does <Cite id="gemini-robotics-2-2026" />.
 
 <Image id="rt-h-language-corrections-2024" />
 
 <HierarchyTimescales className="my-6" />
 
-## SayCan: the planner picks a skill
+## Language planners pick skills or write programs
 
-A language model can generate reasonable-sounding but unrealizable plans <Cite id="saycan-2022" />, and zero-shot generated plans often fail to map to admissible robot actions <Cite id="huang-zero-shot-planners-2022" />. SayCan scores each skill in a library twice: the language model rates it as the next step, and a learned <Term id="affordance">affordance</Term> value estimates whether it can succeed from here. The product picks the skill, and the loop repeats until "done" wins <Cite id="saycan-2022" />.
+A language model can write plausible plans that a robot cannot carry out <Cite id="saycan-2022" /> <Cite id="huang-zero-shot-planners-2022" />. SayCan scores each skill twice: the language model rates it as the next step, and a learned <Term id="affordance">affordance</Term> value estimates whether it can succeed from here. The product picks the skill <Cite id="saycan-2022" />. Text2Motion checks whole skill sequences for geometric feasibility and solved 82% of long-horizon problems, against 13% for earlier language planners <Cite id="text2motion-2023" />.
 
-Inner Monologue closes the loop by feeding the language model with language feedback, such as success detection <Cite id="inner-monologue-2022" />. Text2Motion validates entire sequences of skills for their geometric feasibility and achieves a success rate of 82% in long-horizon manipulation problems, whereas earlier language planners achieved 13% <Cite id="text2motion-2023" />.
+In Code as Policies (2022), the model writes Python that calls perception and control functions. Many real-robot failures came from wrong object detections <Cite id="code-as-policies-2022" />. VoxPoser's code asks a <Term id="vision-language-model">VLM</Term> for 3D maps of where the arm may go <Cite id="voxposer-2023" />.
 
-## Code as Policies: the planner writes programs
+<span id="what-information-did-the-program-get" />
 
-In Code as Policies (2022), a language model outputs Python code which uses provided perception and control functions, writing any missing functions recursively, without the ability to test the correctness of the program ahead of time. In deployment on real robots, many task failures were attributed to inaccurate object detections <Cite id="code-as-policies-2022" />. In VoxPoser, the planner likewise generates code, which queries a <Term id="vision-language-model">VLM</Term> to generate 3D maps of permissible and non-permissible locations for the robot arm <Cite id="voxposer-2023" />.
-
-### What information did the program get?
-
-OpenCaP asked 21 open-weight models to write programs for four simulated tasks, including stacking two cubes. For each task the programs faced the same 30 starting scenes. The table counts successful runs out of attempts <Cite id="opencap-audit-2026" />.
+The interface sets what a program can achieve. OpenCaP had 21 open-weight models write programs for four simulated tasks, each from the same 30 starting scenes. The programs stacked cubes from simulator poses but never from sensors alone, while a hand-written stacker using those sensors succeeded in 90 of 90 runs <Cite id="opencap-audit-2026" />.
 
 | Program input | Four tasks | Cube stacking |
 | --- | --- | --- |
@@ -103,24 +80,9 @@ OpenCaP asked 21 open-weight models to write programs for four simulated tasks, 
 | Sensors and a worked example | 71 of 2,520 | 0 of 630 |
 | Sensors without the example | 8 of 2,520 | 0 of 630 |
 
-In the first row, programs could ask for an object’s exact position and command the arm to move there. In the second they had camera images and masks, lower-level motion commands, and no helper to convert a mask into a 3D position. Only the last two rows isolate the effect of the worked example. [Outcomes by starting scene](https://github.com/forall-labs/OpenCaP/blob/5f04f3cde2487314f1110c4192a21b0b05e08d2f/paper/figures/data/cells.json)
+## Coding agents test and repair their programs
 
-<SelfCheck
-  prompt="The generated programs never stacked the cubes using sensors. How could you test whether those sensors and controls were sufficient?"
-  options={[
-    { value: 'poses', label: 'Give the program the exact cube positions', why: 'That would bypass the step whose feasibility you want to test.' },
-    { value: 'reference', label: 'Run a hand-written stacker with the same sensors and controls', why: 'A working reference program shows that the interface provides enough information to stack the cubes.' },
-    { value: 'more-scenes', label: 'Repeat the failed program on the same scenes', why: 'Another failure would still leave two explanations open. The program could be wrong, or the interface could be insufficient.' }
-  ]}
-  answer="reference"
-  takeaway="The hand-written stacker succeeded in 90 of 90 simulated runs. It used a geometric grasp rule on the same 30 starting scenes, repeated three times."
-/>
-
-The paper gives the grasp rule and results for each [reference program in table 3](https://arxiv.org/html/2612.02930v1#A2.T3).
-
-## Coding agents return
-
-In late 2026, planners that write code became agents that test and repair their programs.
+By late 2026, planners that write code had become agents that run, check and revise their programs.
 
 | System | What the agent does | Result |
 | --- | --- | --- |
@@ -128,51 +90,27 @@ In late 2026, planners that write code became agents that test and repair their 
 | RAX <Cite id="rax-2026" /> | Explores online without demonstrations and compiles what worked into programs | 37.4 points over the best prior learned policy, using over \$100,000 of API credits |
 | Apple AMP1 <Cite id="apple-amp1-2026" /> | Lets a generalist model command the arm with no grasping or placing skills | Gemini 4 Argon: 85.6% zero-shot on RoboLab-120, top VLA 49.2%; Claude Opus 5.5: 104 of 108 real trials |
 
-What can the planner change after a mistake?
+<span id="how-does-a-planner-know-it-missed" />
 
-- **Where it tests a change.** SimEX uses a physical trial to correct its simulator, then tests repairs there. EmbodiedSWE turns a working simulated solution into examples for training another policy <Cite id="simex-2026" /> <Cite id="embodiedswe-2026" />.
-- **What it remembers.** ASENA saves navigation notes and skills. RoboHarn-Evo keeps track of which subtask to try and how to move an object. CoEvolve revises the code that coordinates robots with fixed motor skills <Cite id="asena-2026" /> <Cite id="roboharn-evo-2026" /> <Cite id="coevolve-2026" />.
-- **How it issues commands.** ChunkAct sends a sequence of commands at once and returns control on failure. AW-0 generates code alongside predicted video and motor commands <Cite id="chunkact-2026" /> <Cite id="aw0-agentic-wam-2026" />.
+The agent needs to know when it missed. After a simulated grasp at a broom, ManipISA's runtime reported that the arm was 38.7 millimeters and seven degrees off target and returned fresh images. The planner located the broom again and finished the sweep. Across 438 attempts it succeeded 32.65% of the time, at about \$0.46 of API charges per success <Cite id="manipisa-2026" />.
 
-### How does a planner know it missed?
+Planners also declare success too early. In the RoboARCade simulator, GPT-6 Astra and Claude Opus 5 did so on 24% and 39% of subtasks <Cite id="roboarcade-completion-2026" />.
 
-In one simulated RoboDojo sweeping task, ManipISA aimed a gripper at a broom. After the move, the arm was 38.7 millimeters from its target and its orientation was off by seven degrees. The runtime returned the error and fresh camera images. The planner located the broom again, revised its grasp and swept three blocks into the dustpan <Cite id="manipisa-2026" />. [Follow the sequence in figure 3](https://arxiv.org/html/2612.05002v1#S3.F3)
+## Points, paths and reasoning sit between plan and motion
 
-The team scheduled ten starts for each of 42 tasks. It reran 18 attempts after usage logs went missing and included the originals and reruns in the reported 32.65% success rate across 438 attempts. The paper also reports about \$0.46 in model API charges per success. That calculation divides token charges by successes and leaves out simulator and GPU costs. The maintainers released the controller code but say the complete attempt logs and rerun mapping are unavailable <Cite id="manipisa-2026" />. [Results and counting rules](https://arxiv.org/html/2612.05002v1#S4.T1) · [Release contents](https://github.com/Harbara-Ai/ManipISA/blob/7bd54e9865866b24d63c9a008ea2b8139dc1b564/docs/RELEASE_SCOPE.md)
-
-### When does a retry count as a success?
-
-HexaShell lets a model look at camera images, send a short program to the robot and inspect the result <Cite id="hexashell-2026" />. In ten bowl-pouring trials on a Franka arm, a person judged three successful on the first try. The other seven succeeded after the agent resumed. Both 3/10 and 10/10 describe the same experiment.
-
-The judge also changes what a score means. A person judged the Franka across five tasks, with 41 successes in 50 trials. A second model supervised the two-arm PiPER-X runs, which the team reported as 76 successes in 90 trials. The researchers changed supervision instructions between episodes and did not release the supervisor. [Task counts and judging procedure](https://github.com/HexaFuture/HexaShell/blob/8796501122f93a1517faa5b48c9e427ad8c64be5/README.md#real-robots)
-
-A planner can stop a subtask before the robot has finished it. In the RoboARCade simulator, planners using GPT-6 Astra and Claude Opus 5 wrongly declared success on 24% and 39% of attempted subtasks, respectively, both using the same vision-based interface for controlling a gripper <Cite id="roboarcade-completion-2026" />.
-
-## Keypoints: the planner points
-
-From 2024, vision-language models handed the controller points in the image marking where to grasp, move and place. MOKA asks the VLM to select grasp, function and target points from a set of marked points in the image, and converts them into the robot's coordinate frame using depth from its [perception pipeline](/classical/perception/), without estimating full 6-DoF object pose <Cite id="moka-2024" />.
+From 2024, vision-language models began handing the controller image points for grasping and placing. MOKA has the VLM pick marked points and lifts them into the robot frame with depth, without estimating full object pose <Cite id="moka-2024" />. RoboPoint trains a VLM to predict such points and chose a point inside the target region 46.77% of the time, against 29.06% for GPT-4o <Cite id="robopoint-2024" />.
 
 <Image id="hamster-2d-paths-2025" />
 
-RoboPoint trains a VLM to predict such points, outperforming GPT-4o: 46.77% against 29.06% success on selecting a point within the target region on 100 real images from Where2Place. When deployed on a robot, depth information and a [motion planner](/classical/motion-planning/) are leveraged <Cite id="robopoint-2024" />. ReKep uses GPT-4o to generate keypoint-based constraints that a solver converts into revised robot arm trajectories <Cite id="rekep-2024" />.
-
 <KeypointString className="my-6" />
 
-In HAMSTER, a VLM predicts a coarse 2D path for the gripper, improving performance by 20 points on average compared to OpenVLA across seven kinds of generalization <Cite id="hamster-2025" />.
+HAMSTER's VLM draws a coarse 2D gripper path and beat OpenVLA by 20 points on average across seven kinds of generalization <Cite id="hamster-2025" />. RT-Trajectory also conditions on a drawn path <Cite id="rt-trajectory-2023" />. ReKep turns keypoint constraints into arm trajectories through a solver <Cite id="rekep-2024" />.
 
-What should the planner send to the arm? Gemini Robotics-ER can indicate a point or a grasp <Cite id="gemini-robotics-2025" />. RT-Trajectory draws the path to follow <Cite id="rt-trajectory-2023" />. RoboBrain 2.5 can specify keypoints in three dimensions <Cite id="robobrain-25-2026" />.
-
-## A VLA can reason before it acts
-
-ECoT trains a <Term id="vision-language-action-model">VLA</Term> to first predict the plan, the current subtask, boxes for objects, and the gripper's position, before its action tokens. Over 314 trials per approach, ECoT outperforms OpenVLA trained with the same data by 28 points on average (64% against 30% success when the camera is moved to a new viewpoint). To reduce the latency introduced by reasoning, ECoT reuses the high-level reasoning for five steps <Cite id="ecot-2024" />.
-
-CoT-VLA uses an imagined future image as an visual goal and outperforms the strongest previously proposed VLA by 17% on physical robot tasks <Cite id="cot-vla-2025" />. MolmoAct predicts an editable trajectory trace before acting, reaching an 86.6% success rate on LIBERO <Cite id="molmoact-2025" />. A 2026 study from Toyota Research Institute finds that in its simulation environment, conditioning actions on chain-of-thought style intermediate reasoning does not improve performance <Cite id="lbm-cotraining-2026" />.
-
-RT-H breaks an instruction into short motions expressed in words <Cite id="rt-h-2024" />. ACoT-VLA supplies a reference trajectory <Cite id="acot-vla-2026" />. Only the trajectory specifies the shape of the intended path directly.
+A VLA can also reason before it acts. ECoT predicts the plan, subtask, object boxes and gripper position before its actions. With the camera moved, it succeeded 64% of the time against 30% for OpenVLA trained on the same data <Cite id="ecot-2024" />. MolmoAct predicts an editable trajectory first and reached 86.6% on LIBERO <Cite id="molmoact-2025" />. In TRI's simulation study, chain-of-thought reasoning did not improve actions <Cite id="lbm-cotraining-2026" />.
 
 ## Two speeds in one system
 
-To cope with the slow computation speed of large VLMs (a few times a second, too slow for fingers), a common practice since 2025 is to pair a slow reasoning model with a fast motor model:
+Large VLMs run a few times per second, too slow for fingers, so many systems since 2025 pair a slow reasoning model with a fast motor model.
 
 | System | High level | Low level |
 | --- | --- | --- |
@@ -184,31 +122,23 @@ To cope with the slow computation speed of large VLMs (a few times a second, too
 
 <Image id="gr00t-n1-gr1-tasks-2025" />
 
-π0.5 integrates both levels into a single network, first predicting a language subtask and then predicting actions conditioned on it <Cite id="pi05-2025" />. Hi Robot uses a high-level VLM to translate open-ended instructions and spoken corrections into simple commands that condition a low-level π0, with the high-level VLM re-running at 1 Hz <Cite id="hi-robot-2025" />. In π0.6-MEM the high level additionally generates an updated memory summary <Cite id="mem-2026" />.
+π0.5 runs both levels in one network: it predicts a language subtask, then actions conditioned on it <Cite id="pi05-2025" />. Hi Robot's high-level VLM reruns at 1 Hz and turns open-ended instructions and spoken corrections into simple commands for a low-level π0 <Cite id="hi-robot-2025" />. Planning with a world model, VISTA raised the same VLA's success in novel scenes from 14% to 69% <Cite id="vista-2026" />.
 
-π0.7 can condition on subgoal images generated by a world model <Cite id="pi07-2026" />. Planning with a world model (VISTA) improved the performance of the same VLA in novel scenarios from 14% to 69% <Cite id="vista-2026" />.
+## Memory carries a task past what the camera sees
 
-### Which container hides the red cube?
+A policy that sees only the current frame cannot count completed pickups or recall which cup hides a cube. In π0.6-MEM, the high level writes an updated memory summary as the task runs <Cite id="mem-2026" />. MemJev keeps a fixed-size memory of earlier frames and uses it to choose subtasks for a fixed controller. On 16 simulated RoboMME memory tasks it scored 57.3%, against 42.5% for MemER <Cite id="memjev-2026" /> <Cite id="robomme-2026" />.
 
-Two containers swap places after covering a red cube and a green cube. By the time the robot has to choose, the cubes are hidden. MemJev keeps a fixed-size memory of earlier frames and uses it to tell a separate controller which container to lift. In the paper’s example it chose the red cube. Two other planners chose the green one <Cite id="memjev-2026" />. [Watch the container swap](https://memjev.github.io/) · [Recorded choices, figure 6](https://arxiv.org/html/2611.35688v1#A3.F6)
-
-The researchers kept the controller fixed across 16 simulated RoboMME tasks and averaged success over three seeds. MemJev scored 57.3%, MemER 42.5% and Qwen-VL subgoals 33.8%. The median MemJev decision took 158 ms. That times the choice of a subgoal. The arm still has to execute it. As of 5 December the project repository contained the README and figures, with the implementation listed as forthcoming <Cite id="memjev-2026" />. [Repository at review](https://github.com/jhq1234/MemJev/tree/0c9317fc441d56497e27e757e158a0e6bdef8166)
-
-## Orchestrators call the policy like a tool
-
-Gemini Robotics 1.5 introduced an ER 1.5 model that serves as an orchestrator <Cite id="gemini-robotics-15-2025" />. In the Gemini Robotics developer release, Gemini Robotics ER can be used as an orchestrator for a VLA policy or other developer-defined functions <Cite id="gemini-robotics-er-15-dev-2025" />. In [Gemini Robotics 2](/manipulation/generalist-policies/), ER 2 is used in concert with the VLA for tasks spanning several minutes <Cite id="gemini-robotics-2-2026" />, and achieves 57.4% on progress classification <Cite id="gemini-robotics-er-2-2026" />. Gemini Robotics ER has also been used to monitor the progress of a kitting task while Gemini Robotics 2.5 controls the hands of Apollo 2, achieving a 96% success rate in a proof of concept with Mercedes-Benz <Cite id="gemini-robotics-2-5-2026" />.
-
-NVIDIA's GR00T 2 uses a reasoning agent to direct GR00T's world action model, calling it as a tool, and repairs dropped parts with code skills. In this setup, a YAM robot arm completed 97 or 98 of 100 assemblies of each of three toys, compared to 71 to 84 when using GR00T's policy directly <Cite id="gr00t-2-2026" />.
-
-Robo-COP uses an orchestrator to fine-tune the VLA during deployment, only accepting policy updates if the updated VLA performs better on the skills that Robo-COP targets, increasing success on three real-world tasks from 38.3% to 50.0% <Cite id="robo-cop-2026" />.
-
-Steerix’s robo-jev answers typed questions about the robot’s state. The executor turns the decisions into motion. A separate RoboJEV experiment used TypeSafe Jev and a simulated arm. The model and a rule controller each finished ten peg insertions in ten attempts. With an obstacle gate the two controllers finished five and eight trials respectively. A well-aligned object can still leave an arm link in the gate’s path <Cite id="steerix-robo-jev-2026" /> <Cite id="robojev-gate-evaluation-2026" />. [Compare the code, weights and trials](/data-hardware/open-source-robotics/#which-robojev-is-which)
+Memory can also learn the wrong cue. On a RoboMME counting task, one policy completed 47 of 50 runs normally but 16 of 50 when two five-second pauses entered its memory. All 16 were single pickups. Skipping the paused frames restored 45 of 50 <Cite id="clock-memory-2026" />. The policy had timed the task instead of counting.
 
 ## Neither design has won
 
-On a real ALOHA robot, the best hierarchy placed 12 out of 15 fruits, in contrast to 9 for a naive hierarchy and 3 for a flat VLA <Cite id="orchestrating-policies-2026" />. Hierarchies implemented within a single network can suffer from slow inference: planning waypoints token by token required 57 VLM forward passes until the authors cut latency 8.7-fold <Cite id="fast-plans-2026" />.
+On a real ALOHA robot, the best hierarchy placed 12 of 15 fruits, against 9 for a naive hierarchy and 3 for a flat VLA <Cite id="orchestrating-policies-2026" />. A hierarchy inside one network can be slow: planning waypoints token by token took 57 VLM forward passes until the authors cut latency 8.7-fold <Cite id="fast-plans-2026" />.
 
-When given a stronger harness or trained policy to perform its motions, GPT-6 Astra does better in simulation:
+Orchestrators call the policy like a tool. Gemini Robotics ER does this for a VLA or developer functions <Cite id="gemini-robotics-er-15-dev-2025" />. ER 2 scores 57.4% on progress classification <Cite id="gemini-robotics-er-2-2026" />.
+
+GR00T 2's reasoning agent directs its world action model and repairs dropped parts with code skills. A YAM arm then completed 97 or 98 of 100 assemblies of each of three toys, against 71 to 84 with the policy alone <Cite id="gr00t-2-2026" />. Robo-COP fine-tunes the VLA during deployment and raised success on three real tasks from 38.3% to 50.0% <Cite id="robo-cop-2026" />.
+
+GPT-6 Astra does better in simulation when a stronger harness or trained policy performs its motions.
 
 | Study | Setup | Success |
 | --- | --- | --- |
