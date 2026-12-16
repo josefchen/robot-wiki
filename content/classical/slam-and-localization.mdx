@@ -1,0 +1,141 @@
+---
+title: "SLAM and Localization"
+description: "How robots map unknown places while tracking their own position in them, from odometry and factor graphs to loop closure and learned SLAM."
+domain: classical
+slug: slam-and-localization
+order: 11
+status: published
+lastReviewed: "2026-12-16"
+citations:
+  - cadena-2016
+  - smith-1990
+  - grisetti-gmapping-2007
+  - dellaert-kaess-2006
+  - mars-global-localization-2026
+  - mesh-mcl-construction-2026
+  - vins-mono-2018
+  - forster-2017
+  - rauch-tung-striebel-1965
+  - orb-slam-2015
+  - kaess-2012
+  - lowry-2016-place-recognition
+  - dbow2-2012
+  - gnc-2019
+  - anyloc-2023
+  - orb-slam3-2021
+  - dso-2018
+  - msckf-2007
+  - okvis-2014
+  - fast-lio2-2021
+  - lio-sam-2020
+  - cartographer-2016
+  - droid-slam-2021
+  - imap-2021
+  - vggt-slam-2-2026
+  - f2-slam-2026
+  - jpl-ipn-pnt-2024
+  - enav-perseverance-2026
+  - mer-mobility-software-2006
+  - mer-visual-odometry-2007
+  - micro-drone-swarm-2022
+  - spectrum-ukraine-autonomy-2026
+  - kitti-benchmark-2012
+  - ifr-service-robots-2026
+  - layered-costmaps-2014
+  - nav2-2020
+  - nav2-costmap-2d-2026
+  - umi-2024
+  - umi-live-2026
+  - ingenuity-investigation-2024
+  - proprioceptive-slip-2022
+  - li-mourikis-temporal-2014
+  - li-rolling-shutter-2013
+  - matos-lio-benchmark-2026
+  - li-mourikis-2013
+  - util-uwb-flights-2024
+  - grandtour-2026
+  - tlio-2020
+  - mac-vo-2024
+  - ssio-2026
+  - nice-slam-2022
+  - splatam-2023
+  - mast3r-slam-2024
+  - vggt-slam-2025
+  - geles-pixels-2024
+  - miki-2022
+seeAlso:
+  - "classical/state-estimation"
+  - "classical/scene-representation"
+  - "adjacent/space"
+  - "adjacent/drones"
+---
+
+<Term id="slam">Simultaneous localization and mapping</Term> (SLAM) is the estimation of a robot's path and a map of unknown surroundings at the same time. A front end turns sensor data into constraints, and a back end solves for the most likely map and trajectory <Cite id="cadena-2016" />. Localization in a known map only matches new readings against a map built earlier.
+
+<Image id="velodyne-hdl64-lidar-2009" />
+
+## SLAM couples the map to the position
+
+Two map estimates can share an error in the robot's position, and a stochastic map tracks that shared error as a correlation <Cite id="smith-1990" />. In a particle filter, each candidate path can instead carry its own <Term id="occupancy-grid">occupancy grid</Term> <Cite id="grisetti-gmapping-2007" />. Square Root SAM solves the trajectory and landmark map together as one sparse least-squares problem <Cite id="dellaert-kaess-2006" />.
+
+Perseverance localizes in a known map by matching its panoramas to orbital images <Cite id="mars-global-localization-2026" />. A particle filter on construction sites matches lidar scans to the building mesh <Cite id="mesh-mcl-construction-2026" />.
+
+## Odometry drifts and loop closure corrects it
+
+Odometry chains relative motion from wheels, inertial sensors, cameras or lidar, and every odometry method drifts <Cite id="cadena-2016" />. <Term id="visual-inertial-odometry">Visual-inertial odometry</Term> fuses one camera and a low-cost <Term id="imu">IMU</Term> into pose and velocity without GPS <Cite id="vins-mono-2018" />. IMU preintegration collapses a few to hundreds of inertial readings between keyframes into one factor <Cite id="forster-2017" />.
+
+The back end is a [filter or a smoother](/classical/state-estimation/). Smoothing uses later measurements to improve earlier estimates <Cite id="rauch-tung-striebel-1965" /> and can relinearize, without a guaranteed global minimum <Cite id="dellaert-kaess-2006" />. <Term id="factor-graph">Factor graphs</Term> are the de facto standard, yet EKF systems match them with accurate linearization, sliding windows and handled inconsistency <Cite id="cadena-2016" />.
+
+Returning to a mapped place pulls the whole trajectory back into line <Cite id="cadena-2016" />. ORB-SLAM checks each <Term id="loop-closure">loop closure</Term> geometrically, then spreads the correction with pose-graph optimization <Cite id="orb-slam-2015" />. In iSAM2, a large loop closure can cost a full solve <Cite id="kaess-2012" />.
+
+<Term id="place-recognition">Place recognition</Term> proposes the loops, and it fails in two directions. One place changes with light and season, and different places look alike <Cite id="lowry-2016-place-recognition" />. A false match can corrupt the back end, while a missed one only loses information <Cite id="cadena-2016" />.
+
+DBoW2 rejects look-alikes that fail geometric checks <Cite id="dbow2-2012" />. Graduated non-convexity sharpens a robust objective step by step and needed no initial guess in the problems tested <Cite id="gnc-2019" />. AnyLoc builds place descriptors from a frozen vision model <Cite id="anyloc-2023" />.
+
+## Main systems differ by sensor and estimator
+
+| System | Family | Method | Reported result |
+| --- | --- | --- | --- |
+| ORB-SLAM, ORB-SLAM3 | Visual; ORB-SLAM3 adds stereo, RGB-D and visual-inertial modes <Cite id="orb-slam3-2021" /> | ORB features, local bundle adjustment, loops proposed by DBoW2 <Cite id="orb-slam-2015" /> | Low texture is ORB-SLAM3's main failure <Cite id="orb-slam3-2021" /> |
+| Direct Sparse Odometry | Visual, direct | Minimizes brightness error <Cite id="dso-2018" /> | Uses any gradient, even on near-blank walls <Cite id="dso-2018" /> |
+| MSCKF | Visual-inertial filter | Kalman filter that keeps 3D features out of its state <Cite id="msckf-2007" /> | Optimal up to linearization error <Cite id="msckf-2007" /> |
+| OKVIS | Visual-inertial optimization | Keyframe-based nonlinear optimization <Cite id="okvis-2014" /> | Finds nonlinear optimization more accurate, and tractable through sparsity <Cite id="okvis-2014" /> |
+| FAST-LIO2 | Lidar-inertial filter | Iterated EKF, relinearized several times per update <Cite id="fast-lio2-2021" /> | Up to 100 Hz outdoors <Cite id="fast-lio2-2021" /> |
+| LIO-SAM | Lidar-inertial graph | Lidar odometry, IMU preintegration and loop closures in one iSAM2 graph <Cite id="lio-sam-2020" /> | |
+| Cartographer | 2D lidar | Matches scans to submaps <Cite id="cartographer-2016" /> | |
+| DROID-SLAM (2021) | Learned | Dense bundle-adjustment layer over pose and per-pixel depth, trained on single-camera video <Cite id="droid-slam-2021" /> | Adding stereo or depth at test time improved tracking <Cite id="droid-slam-2021" /> |
+| iMAP (2021) | Neural field | Scene network trained from scratch on a handheld RGB-D stream <Cite id="imap-2021" /> | Tracks at 10 Hz, maps at 2 Hz <Cite id="imap-2021" /> |
+| VGGT-SLAM 2.0 (2026) | Feed-forward 3D | Redesigned factor graph <Cite id="vggt-slam-2-2026" /> | About 23% less pose error on TUM; online on a ground robot's Jetson Thor <Cite id="vggt-slam-2-2026" /> |
+| F² SLAM (2026) | Feed-forward 3D | Feed-forward geometry as persistent factors in one dense bundle adjustment <Cite id="f2-slam-2026" /> | 0.002 m trajectory error uncalibrated on Replica, against 0.030 m for VGGT-SLAM 2.0 <Cite id="f2-slam-2026" /> |
+| Mars Global Localization (2026) | Known map, Perseverance | Panoramas matched to orbital images <Cite id="mars-global-localization-2026" /> | Within 25 cm in about two minutes <Cite id="mars-global-localization-2026" /> |
+| Mesh MCL (2026) | Known map, learned | Particle filter matching lidar scans to a building mesh, observation model trained on simulated scans <Cite id="mesh-mcl-construction-2026" /> | Beat diffusion-based and ScanContext++ baselines on real construction sites, 18 ms per call <Cite id="mesh-mcl-construction-2026" /> |
+
+The results come from different tests, from TUM and Replica to Mars and construction sites, so the rows do not rank the systems.
+
+## SLAM and localization run from Mars to warehouses
+
+A signal to Mars takes 4 to 20 minutes each way <Cite id="jpl-ipn-pnt-2024" />, so rovers mostly drive themselves <Cite id="enav-perseverance-2026" />. NASA's [Mars Exploration Rovers](/adjacent/space/) drove themselves from 2004 <Cite id="mer-mobility-software-2006" />, and within two years visual odometry had become critical to safe driving <Cite id="mer-visual-odometry-2007" />.
+
+Ten palm-sized drones flew through a bamboo forest with no external positioning <Cite id="micro-drone-swarm-2022" />. In Ukraine, jamming pushes military [drones](/adjacent/drones/) to navigate by terrain <Cite id="spectrum-ukraine-autonomy-2026" />. For [road vehicles](/adjacent/autonomous-vehicles/), KITTI's 2012 benchmark includes odometry <Cite id="kitti-benchmark-2012" />.
+
+Transport robots were 117,500 of the almost 250,000 professional service robots sold in 2025 <Cite id="ifr-service-robots-2026" />. Nav2, the [ROS 2](/classical/ros2-for-ml-engineers/) navigation stack, plans on a layered <Term id="costmap">costmap</Term> that stacks the static map, sensed obstacles and inflation <Cite id="layered-costmaps-2014" /><Cite id="nav2-2020" />. Its `track_unknown_space` option defaults to false, which treats unknown space as free <Cite id="nav2-costmap-2d-2026" />.
+
+The [UMI handheld gripper](/data-hardware/teleop-rigs/) recovers its path from a wrist-mounted GoPro by SLAM, in a \$371 rig <Cite id="umi-2024" />. UMI-Live puts lidar-inertial sensing and compute in the gripper, with no external tracking, and records demonstrations away from the robot <Cite id="umi-live-2026" />.
+
+## Weak texture, timing and overconfidence cause failures
+
+Ingenuity's final crash most likely came from terrain with too few features for its navigation <Cite id="ingenuity-investigation-2024" />. Onboard motion sensors detect a rover's slip even when cameras see few features <Cite id="proprioceptive-slip-2022" />.
+
+Visual-inertial fusion needs each measurement's exact sampling time, and the [camera-IMU offset](/classical/calibration/) can be estimated as a state <Cite id="li-mourikis-temporal-2014" />. Most consumer cameras have rolling shutters that capture each pixel row at a slightly different moment <Cite id="li-rolling-shutter-2013" />. On a drone's computer, the lidar odometry most accurate on a workstation silently dropped up to two-thirds of its input <Cite id="matos-lio-benchmark-2026" />.
+
+Li and Mourikis proved standard EKF visual-inertial odometry inconsistent, because its Jacobians make it underestimate its uncertainty <Cite id="li-mourikis-2013" />. Overconfidence shows only against an independent reference, such as the motion-capture cameras recorded alongside UTIL's quadrotor flights <Cite id="util-uwb-flights-2024" />. Confirming calibration or timing bias takes ground truth, such as GrandTour's RTK-GNSS and total-station references for legged robots <Cite id="grandtour-2026" />.
+
+## Learned models replace parts of the pipeline
+
+TLIO learns displacement and its uncertainty from IMU data and fuses them in an EKF <Cite id="tlio-2020" />. MAC-VO learns per-keypoint uncertainty that weights pose optimization <Cite id="mac-vo-2024" />. Self-supervised inertial odometry, trained on pose-graph targets instead of labels, came within 0.07 m/s of a supervised twin on six datasets <Cite id="ssio-2026" />.
+
+Neural-field and splat SLAM optimize the [map](/classical/scene-representation/) itself. NICE-SLAM's hierarchical feature grids covered a multi-room apartment without loop closure <Cite id="nice-slam-2022" />, and SplaTAM maps RGB-D input with 3D Gaussians <Cite id="splatam-2023" />.
+
+MASt3R-SLAM adds tracking, fusion, loop closure and global optimization to a learned two-view reconstruction prior <Cite id="mast3r-slam-2024" />. VGGT-SLAM aligns submaps with projective transforms from an uncalibrated monocular camera <Cite id="vggt-slam-2025" />.
+
+Learned controllers can also skip or distrust the estimate. A reinforcement-learning drone policy flew through gates at up to 40 km/h from pixels, with no state estimator <Cite id="geles-pixels-2024" />. ANYmal's [terrain map](/rl-sim2real/legged-locomotion/) feeds a learned gate that falls back on proprioception when the map misleads <Cite id="miki-2022" />.
