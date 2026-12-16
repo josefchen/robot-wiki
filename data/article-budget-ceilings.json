@@ -1,0 +1,316 @@
+{
+  "/manipulation/bc-foundations/": {
+    "proseWords": 1033,
+    "externalLinks": 4
+  },
+  "/manipulation/action-chunking/": {
+    "proseWords": 1275,
+    "externalLinks": 7,
+    "pinnedLinks": 1
+  },
+  "/manipulation/diffusion-policy/": {
+    "externalLinks": 4,
+    "pinnedLinks": 1
+  },
+  "/manipulation/vla-models/": {
+    "proseWords": 1267,
+    "leadWords": 61,
+    "externalLinks": 1
+  },
+  "/manipulation/pi-line/": {
+    "externalLinks": 3,
+    "secondPerson": 4,
+    "dayDates": 3
+  },
+  "/manipulation/generalist-policies/": {
+    "proseWords": 1109,
+    "externalLinks": 2,
+    "secondPerson": 4,
+    "dayDates": 6
+  },
+  "/manipulation/comparison-matrix/": {
+    "secondPerson": 7,
+    "dayDates": 1
+  },
+  "/manipulation/hierarchical/": {
+    "proseWords": 1734,
+    "externalLinks": 9,
+    "pinnedLinks": 4,
+    "dayDates": 1
+  },
+  "/manipulation/rl-finetuning/": {
+    "proseWords": 1525,
+    "externalLinks": 13,
+    "pinnedLinks": 3
+  },
+  "/manipulation/realtime-execution/": {
+    "proseWords": 1084,
+    "externalLinks": 6,
+    "pinnedLinks": 1
+  },
+  "/manipulation/cross-embodiment/": {
+    "proseWords": 1019,
+    "externalLinks": 4
+  },
+  "/manipulation/knowledge-insulation/": {
+    "externalLinks": 6
+  },
+  "/manipulation/foundation-models/": {
+    "leadWords": 61,
+    "externalLinks": 1,
+    "secondPerson": 4
+  },
+  "/manipulation/instruction-following/": {
+    "proseWords": 1441,
+    "leadWords": 65,
+    "externalLinks": 2,
+    "secondPerson": 7
+  },
+  "/manipulation/testing-a-student-policy/": {
+    "externalLinks": 3
+  },
+  "/manipulation/bimanual-manipulation/": {
+    "proseWords": 1845,
+    "externalLinks": 3,
+    "secondPerson": 8
+  },
+  "/rl-sim2real/why-rl-locomotion/": {
+    "leadWords": 68
+  },
+  "/rl-sim2real/parallel-sim-rl/": {
+    "externalLinks": 1
+  },
+  "/rl-sim2real/sim2real-transfer/": {
+    "proseWords": 2027,
+    "leadWords": 63,
+    "externalLinks": 12,
+    "pinnedLinks": 3,
+    "dayDates": 2
+  },
+  "/rl-sim2real/legged-locomotion/": {
+    "proseWords": 1444,
+    "externalLinks": 8,
+    "pinnedLinks": 2,
+    "dayDates": 1
+  },
+  "/rl-sim2real/humanoid-wbc/": {
+    "proseWords": 1108,
+    "dayDates": 3
+  },
+  "/rl-sim2real/motion-retargeting/": {
+    "leadWords": 62,
+    "dayDates": 1
+  },
+  "/rl-sim2real/testing-a-digital-twin/": {
+    "proseWords": 2892,
+    "externalLinks": 24,
+    "pinnedLinks": 5,
+    "secondPerson": 7,
+    "dayDates": 2
+  },
+  "/rl-sim2real/choosing-robot-training-data/": {
+    "proseWords": 1819,
+    "externalLinks": 16,
+    "pinnedLinks": 2,
+    "secondPerson": 8,
+    "dayDates": 1
+  },
+  "/world-models/taxonomy/": {
+    "externalLinks": 1
+  },
+  "/world-models/generative-video/": {
+    "proseWords": 1372,
+    "leadWords": 62,
+    "externalLinks": 3,
+    "pinnedLinks": 1,
+    "dayDates": 2
+  },
+  "/world-models/generative-sim/": {
+    "externalLinks": 2,
+    "dayDates": 1
+  },
+  "/world-models/model-based-robot-learning/": {
+    "externalLinks": 1
+  },
+  "/world-models/evaluation/": {
+    "externalLinks": 4
+  },
+  "/world-models/world-models-vs-simulators/": {
+    "externalLinks": 1
+  },
+  "/data-hardware/data-bottleneck/": {
+    "proseWords": 1385,
+    "leadWords": 69,
+    "externalLinks": 6,
+    "pinnedLinks": 1
+  },
+  "/data-hardware/datasets/": {
+    "proseWords": 1535,
+    "externalLinks": 16,
+    "pinnedLinks": 7,
+    "secondPerson": 4,
+    "dayDates": 3
+  },
+  "/data-hardware/hardware-taxonomy/": {
+    "externalLinks": 1,
+    "dayDates": 3
+  },
+  "/data-hardware/teleop-rigs/": {
+    "proseWords": 1736,
+    "externalLinks": 17
+  },
+  "/data-hardware/evaluation-crisis/": {
+    "proseWords": 1662,
+    "externalLinks": 7,
+    "pinnedLinks": 1
+  },
+  "/data-hardware/industrial-deployment/": {
+    "proseWords": 1966,
+    "externalLinks": 1,
+    "dayDates": 9
+  },
+  "/data-hardware/data-market/": {
+    "proseWords": 3584,
+    "externalLinks": 17,
+    "pinnedLinks": 3,
+    "secondPerson": 7,
+    "dayDates": 22
+  },
+  "/data-hardware/research-arms-compared/": {
+    "dayDates": 1
+  },
+  "/data-hardware/scoring-task-progress/": {
+    "proseWords": 1125,
+    "leadWords": 65,
+    "externalLinks": 6,
+    "secondPerson": 4
+  },
+  "/data-hardware/open-source-robotics/": {
+    "proseWords": 4211,
+    "externalLinks": 155,
+    "pinnedLinks": 77,
+    "secondPerson": 9,
+    "dayDates": 16
+  },
+  "/data-hardware/robojev-success-detection/": {
+    "proseWords": 1051,
+    "leadWords": 73,
+    "externalLinks": 12,
+    "pinnedLinks": 2,
+    "secondPerson": 4,
+    "dayDates": 1
+  },
+  "/data-hardware/robot-interventions/": {
+    "proseWords": 1747,
+    "externalLinks": 1,
+    "secondPerson": 4
+  },
+  "/classical/kinematics/": {
+    "proseWords": 1453,
+    "externalLinks": 3,
+    "pinnedLinks": 1,
+    "dayDates": 1
+  },
+  "/classical/motion-planning/": {
+    "proseWords": 1334,
+    "leadWords": 62
+  },
+  "/classical/control/": {
+    "proseWords": 1193
+  },
+  "/classical/state-estimation/": {
+    "proseWords": 1223
+  },
+  "/classical/grasp-planning/": {
+    "proseWords": 1713,
+    "leadWords": 61,
+    "externalLinks": 5,
+    "pinnedLinks": 1,
+    "dayDates": 1
+  },
+  "/classical/perception/": {
+    "proseWords": 1222,
+    "externalLinks": 2
+  },
+  "/classical/calibration/": {
+    "proseWords": 1168,
+    "externalLinks": 1,
+    "secondPerson": 9
+  },
+  "/classical/ros2-for-ml-engineers/": {
+    "externalLinks": 1,
+    "pinnedLinks": 1
+  },
+  "/classical/active-perception-in-clutter/": {
+    "proseWords": 1008,
+    "externalLinks": 7,
+    "pinnedLinks": 1
+  },
+  "/classical/lighting-and-robot-vision/": {
+    "proseWords": 1126,
+    "externalLinks": 7,
+    "pinnedLinks": 1,
+    "dayDates": 1
+  },
+  "/classical/testing-robot-navigation/": {
+    "leadWords": 67,
+    "externalLinks": 3,
+    "secondPerson": 4,
+    "dayDates": 2
+  },
+  "/frontier/reliability-gap/": {
+    "externalLinks": 2
+  },
+  "/frontier/dexterity/": {
+    "proseWords": 1955,
+    "externalLinks": 10,
+    "pinnedLinks": 1
+  },
+  "/frontier/generalization/": {
+    "proseWords": 1094,
+    "dayDates": 1
+  },
+  "/frontier/bear-case/": {
+    "dayDates": 1
+  },
+  "/frontier/safety-and-assurance/": {
+    "proseWords": 1195,
+    "externalLinks": 2,
+    "dayDates": 8
+  },
+  "/frontier/zero-shot-and-one-shot/": {
+    "proseWords": 3141,
+    "externalLinks": 22,
+    "pinnedLinks": 1,
+    "secondPerson": 6,
+    "dayDates": 2
+  },
+  "/frontier/agentic-robotics/": {
+    "proseWords": 2149,
+    "externalLinks": 12,
+    "secondPerson": 7,
+    "dayDates": 4
+  },
+  "/frontier/robot-memory/": {
+    "proseWords": 1615,
+    "externalLinks": 3,
+    "secondPerson": 4
+  },
+  "/adjacent/autonomous-vehicles/": {
+    "proseWords": 1535,
+    "leadWords": 62,
+    "externalLinks": 1,
+    "dayDates": 3
+  },
+  "/adjacent/drones/": {
+    "proseWords": 1130,
+    "dayDates": 1
+  },
+  "/adjacent/surgical/": {
+    "dayDates": 1
+  },
+  "/adjacent/space/": {
+    "proseWords": 1056,
+    "dayDates": 5
+  }
+}

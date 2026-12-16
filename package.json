@@ -18,7 +18,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "validate:content": "node scripts/validate-content.ts && node scripts/lint-prose.ts --source-only && node scripts/check-chart-descriptions.ts && node scripts/check-motion-tokens.ts",
+    "validate:content": "node scripts/validate-content.ts && node scripts/check-article-budget.ts && node scripts/lint-prose.ts --source-only && node scripts/check-chart-descriptions.ts && node scripts/check-motion-tokens.ts",
     "generate:motion-tokens": "node scripts/generate-motion-tokens.ts",
     "generate:motion-equations": "node scripts/generate-motion-equations.ts",
     "generate:motion-clips": "node scripts/generate-motion-clips.ts",
