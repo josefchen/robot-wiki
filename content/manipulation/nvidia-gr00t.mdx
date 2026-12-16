@@ -62,14 +62,14 @@ NVIDIA GR00T is a family of robot foundation models. Its releases run from the G
 
 ## GR00T moved from a VLA to a world action model
 
-| Release | First report | What it adds | Weights and license | Robot, timing or result |
-| --- | --- | --- | --- | --- |
-| N1 | March 2025 <Cite id="gr00t-n1-2025" /> | Vision-language model plus a diffusion action module; body-specific encoders <Cite id="gr00t-n1-2025" /> | Open 2-billion-parameter checkpoint <Cite id="gr00t-n1-checkpoint-2025" /> | Language at 10 Hz, actions at 120 Hz; a 16-action chunk in 63.9 ms <Cite id="gr00t-n1-2025" /> |
-| N1.5 | | Freezes the whole vision-language backbone <Cite id="gr00t-n1-5-2025" /> | | 68 ms per policy call on an RTX 4090, 43 ms with Gaussian Action Readout, measured by its authors <Cite id="gaussian-action-readout-2026" /> |
-| N1.6 | | Unfreezes the top 4 layers; actions relative to the current state for most bodies; real-time chunking <Cite id="gr00t-n1-6-2025" /> | | Beat N1.5 in simulation and on three real robots, NVIDIA reports <Cite id="gr00t-n1-6-2025" /> |
-| N2 preview | March 2026 <Cite id="nvidia-gtc-gr00t-n2-2026" /> | Built on DreamZero <Cite id="nvidia-gtc-gr00t-n2-2026" /> | | |
-| N1.7 | April 2026, early access <Cite id="gr00t-n1-7-release-2026" /> | 3 billion parameters; human and robot motion as relative hand positions <Cite id="isaac-gr00t-repo-2026" /> | Apache 2.0 code, NVIDIA Open Model License weights <Cite id="gr00t-n17-checkpoint-2026" /> | Latent action tokens for the GEAR-SONIC controller at 50 Hz <Cite id="groot-wbc-2026" /> |
-| GR00T 2 | November 2026 <Cite id="gr00t-2-2026" /> | One diffusion transformer predicts video and actions; built on Cosmos-Predict2.5 <Cite id="nvidia-corl-gr00t-2-2026" /> <Cite id="cosmos-predict2-5-2025" /> | Early access still forthcoming in December 2026 <Cite id="gr00t-2-december-access-2026" /> | 2-billion-parameter Turbo on a Unitree G1's onboard Thor, 124 ms per 1.6-second chunk, planned about once a second for a 50 Hz controller <Cite id="gr00t-2-2026" /> |
+| Release | What it adds | Weights, speed or result |
+| --- | --- | --- |
+| N1, March 2025 <Cite id="gr00t-n1-2025" /> | Vision-language model plus a diffusion action module; body-specific encoders <Cite id="gr00t-n1-2025" /> | Open 2-billion-parameter checkpoint <Cite id="gr00t-n1-checkpoint-2025" />; language at 10 Hz, actions at 120 Hz; a 16-action chunk in 63.9 ms <Cite id="gr00t-n1-2025" /> |
+| N1.5 | Freezes the whole vision-language backbone <Cite id="gr00t-n1-5-2025" /> | 68 ms per policy call on an RTX 4090, 43 ms with Gaussian Action Readout, measured by its authors <Cite id="gaussian-action-readout-2026" /> |
+| N1.6 | Unfreezes the top 4 layers; actions relative to the current state for most bodies; real-time chunking <Cite id="gr00t-n1-6-2025" /> | Beat N1.5 in simulation and on three real robots, NVIDIA reports <Cite id="gr00t-n1-6-2025" /> |
+| N2 preview, March 2026 <Cite id="nvidia-gtc-gr00t-n2-2026" /> | Built on DreamZero <Cite id="nvidia-gtc-gr00t-n2-2026" /> |  |
+| N1.7, April 2026, early access <Cite id="gr00t-n1-7-release-2026" /> | 3 billion parameters; human and robot motion as relative hand positions <Cite id="isaac-gr00t-repo-2026" /> | Apache 2.0 code, NVIDIA Open Model License weights <Cite id="gr00t-n17-checkpoint-2026" />; latent action tokens for the GEAR-SONIC controller at 50 Hz <Cite id="groot-wbc-2026" /> |
+| GR00T 2, November 2026 <Cite id="gr00t-2-2026" /> | One diffusion transformer predicts video and actions; built on Cosmos-Predict2.5 <Cite id="nvidia-corl-gr00t-2-2026" /> <Cite id="cosmos-predict2-5-2025" /> | Early access still forthcoming in December 2026 <Cite id="gr00t-2-december-access-2026" />; 2-billion-parameter Turbo on a Unitree G1's onboard Thor, 124 ms per 1.6-second chunk, planned about once a second for a 50 Hz controller <Cite id="gr00t-2-2026" /> |
 
 Released weights can differ from the ones a paper measured. The published suturing scores of GR00T-H, a surgical model, belong to its N1.6-based version <Cite id="open-h-embodiment-2026" />.
 

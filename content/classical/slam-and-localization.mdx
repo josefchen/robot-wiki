@@ -94,21 +94,21 @@ DBoW2 rejects look-alikes that fail geometric checks <Cite id="dbow2-2012" />. G
 
 ## Main systems differ by sensor and estimator
 
-| System | Family | Method | Reported result |
-| --- | --- | --- | --- |
-| ORB-SLAM, ORB-SLAM3 | Visual; ORB-SLAM3 adds stereo, RGB-D and visual-inertial modes <Cite id="orb-slam3-2021" /> | ORB features, local bundle adjustment, loops proposed by DBoW2 <Cite id="orb-slam-2015" /> | Low texture is ORB-SLAM3's main failure <Cite id="orb-slam3-2021" /> |
-| Direct Sparse Odometry | Visual, direct | Minimizes brightness error <Cite id="dso-2018" /> | Uses any gradient, even on near-blank walls <Cite id="dso-2018" /> |
-| MSCKF | Visual-inertial filter | Kalman filter that keeps 3D features out of its state <Cite id="msckf-2007" /> | Optimal up to linearization error <Cite id="msckf-2007" /> |
-| OKVIS | Visual-inertial optimization | Keyframe-based nonlinear optimization <Cite id="okvis-2014" /> | Finds nonlinear optimization more accurate, and tractable through sparsity <Cite id="okvis-2014" /> |
-| FAST-LIO2 | Lidar-inertial filter | Iterated EKF, relinearized several times per update <Cite id="fast-lio2-2021" /> | Up to 100 Hz outdoors <Cite id="fast-lio2-2021" /> |
-| LIO-SAM | Lidar-inertial graph | Lidar odometry, IMU preintegration and loop closures in one iSAM2 graph <Cite id="lio-sam-2020" /> | |
-| Cartographer | 2D lidar | Matches scans to submaps <Cite id="cartographer-2016" /> | |
-| DROID-SLAM (2021) | Learned | Dense bundle-adjustment layer over pose and per-pixel depth, trained on single-camera video <Cite id="droid-slam-2021" /> | Adding stereo or depth at test time improved tracking <Cite id="droid-slam-2021" /> |
-| iMAP (2021) | Neural field | Scene network trained from scratch on a handheld RGB-D stream <Cite id="imap-2021" /> | Tracks at 10 Hz, maps at 2 Hz <Cite id="imap-2021" /> |
-| VGGT-SLAM 2.0 (2026) | Feed-forward 3D | Redesigned factor graph <Cite id="vggt-slam-2-2026" /> | About 23% less pose error on TUM; online on a ground robot's Jetson Thor <Cite id="vggt-slam-2-2026" /> |
-| F² SLAM (2026) | Feed-forward 3D | Feed-forward geometry as persistent factors in one dense bundle adjustment <Cite id="f2-slam-2026" /> | 0.002 m trajectory error uncalibrated on Replica, against 0.030 m for VGGT-SLAM 2.0 <Cite id="f2-slam-2026" /> |
-| Mars Global Localization (2026) | Known map, Perseverance | Panoramas matched to orbital images <Cite id="mars-global-localization-2026" /> | Within 25 cm in about two minutes <Cite id="mars-global-localization-2026" /> |
-| Mesh MCL (2026) | Known map, learned | Particle filter matching lidar scans to a building mesh, observation model trained on simulated scans <Cite id="mesh-mcl-construction-2026" /> | Beat diffusion-based and ScanContext++ baselines on real construction sites, 18 ms per call <Cite id="mesh-mcl-construction-2026" /> |
+| System | Family | Method and reported result |
+| --- | --- | --- |
+| ORB-SLAM, ORB-SLAM3 | Visual; ORB-SLAM3 adds stereo, RGB-D and visual-inertial modes <Cite id="orb-slam3-2021" /> | ORB features, local bundle adjustment, loops proposed by DBoW2 <Cite id="orb-slam-2015" />; low texture is ORB-SLAM3's main failure <Cite id="orb-slam3-2021" /> |
+| Direct Sparse Odometry | Visual, direct | Minimizes brightness error <Cite id="dso-2018" />; uses any gradient, even on near-blank walls <Cite id="dso-2018" /> |
+| MSCKF | Visual-inertial filter | Kalman filter that keeps 3D features out of its state <Cite id="msckf-2007" />; optimal up to linearization error <Cite id="msckf-2007" /> |
+| OKVIS | Visual-inertial optimization | Keyframe-based nonlinear optimization <Cite id="okvis-2014" />; its authors find nonlinear optimization more accurate, and tractable through sparsity <Cite id="okvis-2014" /> |
+| FAST-LIO2 | Lidar-inertial filter | Iterated EKF, relinearized several times per update <Cite id="fast-lio2-2021" />; up to 100 Hz outdoors <Cite id="fast-lio2-2021" /> |
+| LIO-SAM | Lidar-inertial graph | Lidar odometry, IMU preintegration and loop closures in one iSAM2 graph <Cite id="lio-sam-2020" /> |
+| Cartographer | 2D lidar | Matches scans to submaps <Cite id="cartographer-2016" /> |
+| DROID-SLAM (2021) | Learned | Dense bundle-adjustment layer over pose and per-pixel depth, trained on single-camera video <Cite id="droid-slam-2021" />; adding stereo or depth at test time improved tracking <Cite id="droid-slam-2021" /> |
+| iMAP (2021) | Neural field | Scene network trained from scratch on a handheld RGB-D stream <Cite id="imap-2021" />; tracks at 10 Hz, maps at 2 Hz <Cite id="imap-2021" /> |
+| VGGT-SLAM 2.0 (2026) | Feed-forward 3D | Redesigned factor graph <Cite id="vggt-slam-2-2026" />; about 23% less pose error on TUM; online on a ground robot's Jetson Thor <Cite id="vggt-slam-2-2026" /> |
+| F² SLAM (2026) | Feed-forward 3D | Feed-forward geometry as persistent factors in one dense bundle adjustment <Cite id="f2-slam-2026" />; 0.002 m trajectory error uncalibrated on Replica, against 0.030 m for VGGT-SLAM 2.0 <Cite id="f2-slam-2026" /> |
+| Mars Global Localization (2026) | Known map, Perseverance | Panoramas matched to orbital images <Cite id="mars-global-localization-2026" />; within 25 cm in about two minutes <Cite id="mars-global-localization-2026" /> |
+| Mesh MCL (2026) | Known map, learned | Particle filter matching lidar scans to a building mesh, observation model trained on simulated scans <Cite id="mesh-mcl-construction-2026" />; beat diffusion-based and ScanContext++ baselines on real construction sites, 18 ms per call <Cite id="mesh-mcl-construction-2026" /> |
 
 The results come from different tests, from TUM and Replica to Mars and construction sites, so the rows do not rank the systems.
 
