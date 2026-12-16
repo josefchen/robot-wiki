@@ -4,7 +4,7 @@ import { ListedTable } from './listed-table';
 import { NumberText } from '@/components/ui/number-text';
 import { ANNUAL_REVENUE, type AnnualRevenue } from '@/data/public-company-annual-revenue';
 import { PUBLIC_COMPANIES_AS_OF } from '@/data/public-companies';
-import { COMPANY_PROFILES, companyProfilePath } from '@/lib/company-profile-page';
+import { companyPageHrefForName } from '@/lib/company-page-links';
 import { formatShortDate } from '@/lib/market-map';
 import { marketValueSourceLine } from '@/lib/public-companies';
 import {
@@ -33,9 +33,17 @@ const REPORTED_NOTE =
 const NUMBER_CELL = 'text-right tabular-nums';
 const DATE_CELL = 'whitespace-nowrap font-mono text-[13px] tabular-nums text-text';
 
-const profileByName = new Map(
-  COMPANY_PROFILES.map((profile) => [profile.company.name, companyProfilePath(profile.slug)]),
-);
+/** A company's name, linked to its profile page when it has one. */
+function CompanyName({ name }: { name: string }) {
+  const href = companyPageHrefForName(name);
+  return href ? (
+    <a className="ink-link" href={href}>
+      {name}
+    </a>
+  ) : (
+    <>{name}</>
+  );
+}
 
 function FiscalRevenue({ revenue }: { revenue: AnnualRevenue | undefined }) {
   if (!revenue) return <span className="text-text-dim">No figure</span>;
@@ -62,9 +70,7 @@ export function ListedCompaniesTable() {
       row: (
         <tr key={company.id} data-listed-row={company.id}>
           <td className="w-[12rem] min-w-[10rem] text-text">
-            {profileByName.has(company.name) ? (
-              <a className="ink-link" href={profileByName.get(company.name)}>{company.name}</a>
-            ) : company.name}
+            <CompanyName name={company.name} />
             <SecondLine>
               <span className="font-mono">{company.ticker}</span> {company.exchange}
             </SecondLine>
@@ -181,7 +187,7 @@ export function IpoWatchTable() {
             className={cx(ruled && '[&>td]:border-t [&>td]:border-border')}
           >
             <td className="w-[15rem] min-w-[11rem] text-text">
-              <span>{row.name}{reported ? <Mark>reported</Mark> : null}</span>
+              <span><CompanyName name={row.name} />{reported ? <Mark>reported</Mark> : null}</span>
               <SecondLine>
                 <span className="flex flex-wrap items-center gap-x-2">
                   <span>{row.ticker ? <span className="font-mono">{row.ticker} </span> : null}{row.exchange}</span>
@@ -246,7 +252,7 @@ export function SinceListingTable() {
       {debutRows().map(({ debut, listed, offer, close, change, changeText, raised, raisedKind, reported }) => (
         <tr key={debut.id} data-debut-row={debut.id}>
           <td className="w-[15rem] min-w-[10.5rem] text-text">
-            {debut.name}
+            <CompanyName name={debut.name} />
             {reported ? <Mark>reported</Mark> : null}
             <SecondLine>
               <span className="font-mono">{debut.ticker}</span> {debut.exchange}
