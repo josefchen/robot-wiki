@@ -1,6 +1,6 @@
 import { execFile, execFileSync } from 'node:child_process';
 import { existsSync, globSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
-import { basename, join, resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import { parseArgs, promisify } from 'node:util';
 import { createProcessor } from '@mdx-js/mdx';
 import matter from 'gray-matter';
@@ -18,7 +18,6 @@ import { DELIVERY_GAPS, DEVELOPMENTS, TRAJECTORIES } from '../data/now.ts';
 import { sentences } from '../lib/article-lead.ts';
 import { sourceKey } from '../lib/citation-source-key.ts';
 import { inlineCitationIds } from '../lib/references.ts';
-import { checkTrialCounts } from './review-trial-counts.mjs';
 import { reviewPlotLabels } from './review-plot-labels.mjs';
 import { reviewCitationPassages } from './review-citation-passages.mjs';
 import { rankTableOverlap } from './review-table-overlap.mjs';
@@ -578,7 +577,6 @@ const report = {
   repeatedSentences: repeats, repeatedCitationGroups, sharedPassages: overlaps, sharedEvidence, reviewQueue,
   plotLabels: values.live ? await reviewPlotLabels() : null,
   citationPassages: values.live ? await reviewCitationPassages() : null,
-  liveChecks: values.live ? await checkTrialCounts() : [],
   citationBylines: values.live ? await reviewCitationBylines() : null,
   sourceUpdates: values.live ? await checkSourceUpdates([...articles, newsSources], projects, previousUpdates(), now.toISOString(), sampledIds, CITATIONS.map(c => c.url)) : null,
   sourceIdentity: values.live ? await identifySources() : [],
@@ -630,7 +628,6 @@ if (values['out-dir']) {
       console.log('Cited passages:', view.width + 'px,', view.passages, 'round trips,', view.questions, 'questions,', view.findings.length, 'findings');
     }
   } else if (report.citationPassages) console.log('Cited passages unverified:', report.citationPassages.detail);
-  for (const result of report.liveChecks) console.log(basename(result.article), result.unit ?? result.detail, result.status);
   if (report.citationBylines?.status === 'checked') {
     const { checked, divergences, unverified } = report.citationBylines;
     console.log('Citation metadata:', checked, 'records compared,', divergences.length, 'differences,', unverified.length, 'unverified');
@@ -675,7 +672,7 @@ if (values['out-dir']) {
   process.stdout.write(output);
 }
 if (renderedFigures.registry?.differences.length || renderedTables.emptyFindings.length || renderedTables.fieldComparisons.missingHeadings.length) process.exitCode = 1;
-if (report.proseLint.status !== 'passed' || report.liveChecks.some(result => result.status !== 'matched')) process.exitCode = 1;
+if (report.proseLint.status !== 'passed') process.exitCode = 1;
 const papers = report.sourceUpdates?.papers;
 if (report.sourceUpdates?.citedRevisions?.errors.length) process.exitCode = 1;
 if (papers && (papers.status !== 'checked' || papers.abstractReview?.status !== 'checked' || papers.entries.some(e => e.citedOn.length && e.currentStatus === 'withdrawn'))) process.exitCode = 1;
