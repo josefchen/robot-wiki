@@ -40,7 +40,7 @@ describe('article question directory', () => {
       expect.stringMatching(/GPT-6\.3 Astra.*96 points.*2 of 120/),
       expect.stringMatching(/robot counts pickups/),
       expect.stringMatching(/asking a person for help/),
-      expect.stringMatching(/two thirds of its handoffs/),
+      expect.stringMatching(/two thirds of its cube handoffs/),
     ]);
     const machineSection = buildLlmsTxt(input).split(`## ${ARTICLE_QUESTIONS_HEADING}\n\n`)[1].split('\n\n')[0];
     expect(machineSection.split('\n')).toEqual(links.map(({ label, href }, i) => {
@@ -63,6 +63,21 @@ describe('article question directory', () => {
     const answerStart = lines.findIndex(line => line.startsWith('Sources for [How do humanoids'));
     expect(lines[answerStart + 2]).toContain('#ref-humanplus-2024');
     expect(lines[answerStart + 3]).toContain('#ref-asap-2025');
+  });
+
+  it.each([
+    ['robot-memory', '2611.14488v1#S3.T1'],
+    ['robot-interventions', '2612.02664v1#S5.T3'],
+    ['bimanual-manipulation', '2606.11901v2#A1.T4'],
+  ])('links the %s answer to the table used for its trial counts', (slug, table) => {
+    const chapter = input.articles.find(article => article.slug === slug)!;
+    const [question] = questionsForArticles([chapter]);
+    const url = `https://arxiv.org/html/${table}`;
+    expect(question.source?.url).toBe(url);
+    const guide = buildLlmsFullTxt({ ...input, articles: [chapter] });
+    const passage = guide.split(`Sources for [${question.label}]`)[1].split('\n\n')[0];
+    expect(passage).toContain(question.answerExcerpt);
+    expect(passage).toContain(`[${question.source?.label}](${url})`);
   });
 
   it('lands each question on a published article heading or a cited paper', () => {

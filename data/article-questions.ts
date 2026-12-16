@@ -238,22 +238,28 @@ const questions: readonly ArticleQuestion[] = [
     label: 'How can you test whether a robot counts pickups or watches the clock?',
     href: '/frontier/robot-memory/#the-five-second-pause',
     searchPhrases: ['robot memory test', 'RoboMME counting', 'PickXtimes'],
-    answerExcerpt: 'Pause the robot twice for five seconds without changing the cube. It completed 47 of 50 simulated runs normally, 16 with the pauses recorded and 45 when its memory skipped them.',
+    answerExcerpt: 'In the PickXtimes simulation the robot finished 47 of 50 runs. Two five-second pauses cut that to 16 of 50. When its memory skipped the paused frames, it finished 45 of 50.',
     citations: ['clock-memory-2026', 'robomme-2026'],
+    source: { label: 'PickXtimes counts in Table 1', url: 'https://arxiv.org/html/2611.14488v1#S3.T1' },
   },
   {
     label: 'When does asking a person for help improve the robot’s results?',
     href: '/data-hardware/robot-interventions/#how-many-rescues-would-break-even',
     searchPhrases: ['robot intervention rate', 'robot handoff to operator', 'Push-T alarm'],
-    answerExcerpt: 'In one set of 150 simulated runs, 20 of the 45 jobs flagged for help would have succeeded unaided. A helper would need 21 finishes to improve the total, before accounting for time.',
+    answerExcerpt: 'For the first Push-T controller, the alarm flagged 45 of 150 simulated runs. The reported rates imply that 20 of those runs would have succeeded unaided. A helper needs at least 21 finishes to improve the total, before accounting for time.',
     citations: ['knowing-when-to-yield-2026'],
+    source: { label: 'Push-T rates in Table 3', url: 'https://arxiv.org/html/2612.02664v1#S5.T3' },
   },
   {
-    label: 'How can a robot pass two thirds of its handoffs and finish only 40% of jobs?',
+    label: 'How can a robot pass two thirds of its cube handoffs and finish only 40% of jobs?',
     href: '/manipulation/bimanual-manipulation/#where-does-a-handoff-end',
-    searchPhrases: ['robot cube handoff', 'DuoBench Transfer-Cube'],
-    answerExcerpt: 'Only nine of the 15 cube attempts reached a shared grip. Six of those nine transfers worked, and all six cubes reached the bowl.',
+    searchPhrases: [
+      'robot cube handoff', 'DuoBench Transfer-Cube',
+      'How can a robot pass two thirds of its handoffs and finish only 40% of jobs?',
+    ],
+    answerExcerpt: 'DuoBench’s rounded scores imply that π0.5 reached a shared grip in nine of 15 physical cube trials. Six of those nine handoffs worked. All six cubes reached the bowl.',
     citations: ['duobench-2026'],
+    source: { label: 'DuoBench physical trials in Table 4', url: 'https://arxiv.org/html/2606.11901v2#A1.T4' },
   },
 ];
 
