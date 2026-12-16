@@ -70,7 +70,7 @@
     },
     "data-hardware/data-market": {
       "published": "2026-11-14T20:33:02Z",
-      "modified": "2026-12-15T14:00:46Z"
+      "modified": "2026-12-16T01:39:42Z"
     },
     "data-hardware/datasets": {
       "published": "2026-08-09T19:01:27Z",
@@ -90,7 +90,7 @@
     },
     "data-hardware/open-source-robotics": {
       "published": "2026-12-05T04:06:14Z",
-      "modified": "2026-12-15T14:00:46Z"
+      "modified": "2026-12-16T01:39:42Z"
     },
     "data-hardware/research-arms-compared": {
       "published": "2026-11-15T08:48:08Z",
@@ -303,7 +303,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-16T01:08:04Z"
+      "modified": "2026-12-16T01:39:42Z"
     },
     "/manipulation/": {
       "modified": "2026-12-16T00:47:27Z"
@@ -357,7 +357,7 @@
       "modified": "2026-12-12T22:03:00Z"
     },
     "/changes/": {
-      "modified": "2026-12-16T00:47:27Z"
+      "modified": "2026-12-16T01:22:01Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"
@@ -366,7 +366,7 @@
       "modified": "2026-12-16T00:47:27Z"
     },
     "/a-z/": {
-      "modified": "2026-12-16T01:02:17Z"
+      "modified": "2026-12-16T01:39:42Z"
     }
   }
 }

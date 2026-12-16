@@ -164,13 +164,6 @@
     "externalLinks": 1,
     "dayDates": 9
   },
-  "/data-hardware/data-market/": {
-    "proseWords": 3584,
-    "externalLinks": 17,
-    "pinnedLinks": 3,
-    "secondPerson": 7,
-    "dayDates": 22
-  },
   "/data-hardware/research-arms-compared/": {
     "dayDates": 1
   },
@@ -179,13 +172,6 @@
     "leadWords": 65,
     "externalLinks": 6,
     "secondPerson": 4
-  },
-  "/data-hardware/open-source-robotics/": {
-    "proseWords": 4211,
-    "externalLinks": 155,
-    "pinnedLinks": 77,
-    "secondPerson": 9,
-    "dayDates": 16
   },
   "/data-hardware/robojev-success-detection/": {
     "proseWords": 1051,

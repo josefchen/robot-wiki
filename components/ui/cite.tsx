@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
 import { useCitationNumber } from '@/components/article/citation-numbers';
 
 type CiteProps = {
@@ -50,19 +50,14 @@ export function Cite({ href, label, title, meta, citeId, referenceHref, firstInT
   const idAttribute = citeId ? { 'data-cite-id': citeId } : {};
   const description = meta ? `${title}. ${meta}.` : `${title}.`;
 
-  useEffect(() => {
-    if (!open) return;
-    const frame = requestAnimationFrame(() => {
-      const note = noteRef.current;
-      if (!note) return;
-      const float = getComputedStyle(note).float;
-      if (float === 'left' || float === 'right') return;
-      // Revealing an inline source can add lines below the phone viewport.
-      // Keep the whole note visible without moving keyboard focus. An
-      // instant nearest-edge scroll also respects reduced-motion readers.
-      note.scrollIntoView?.({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
-    });
-    return () => cancelAnimationFrame(frame);
+  useLayoutEffect(() => {
+    const note = noteRef.current;
+    if (!open || !note) return;
+    const float = getComputedStyle(note).float;
+    if (float === 'left' || float === 'right') return;
+    // Reveal the note before the reader can follow its Full reference link.
+    // A delayed scroll can pull the page back after focus reaches the source.
+    note.scrollIntoView?.({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
   }, [open]);
 
   if (number === undefined) {

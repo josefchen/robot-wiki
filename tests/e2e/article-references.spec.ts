@@ -7,7 +7,7 @@ for (const width of [390, 1280]) {
     await page.goto('/data-hardware/data-market/');
     // The price table cites Huxiu repeatedly. Returning to its first use
     // would put the reader on a different price, even on the same page.
-    const id = width === 390 ? 'huxiu-collection-centers-2026' : 'rechtman-incidental-data-2026';
+    const id = width === 390 ? 'huxiu-collection-centers-2026' : 'sun-robot-data-economics-2026';
     const cite = page.locator(`[data-article-body] [data-cite-id="${id}"]`).nth(width === 390 ? 1 : 0);
     const mark = cite.locator('.cite-mark a');
     await waitForHydration(mark);
@@ -15,6 +15,7 @@ for (const width of [390, 1280]) {
     if (width === 390) await cite.locator('[data-cite-reference-link]').press('Enter');
     const entry = page.locator(`#ref-${id}`);
     await expect(entry).toBeFocused();
+    await expect(entry).toBeInViewport();
     await expect(entry.locator('[data-reference-url]')).toBeVisible();
     await expect(page.locator('.article-toc a[href="#references-heading"]')).toHaveAttribute('aria-current', 'location');
     await page.keyboard.press('Tab');

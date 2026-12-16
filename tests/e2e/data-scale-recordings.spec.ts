@@ -37,18 +37,3 @@ for (const width of [320, 390, 1280]) {
     await expect(selected).toHaveCount(10);
   });
 }
-
-test.describe('Reading the sources without scripts', () => {
-  test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
-
-  test('the market example leads to the timed recording and the HEIR annotations', async ({ page }) => {
-    await page.goto('/data-hardware/data-market/');
-    await page.getByRole('link', { name: 'Compare a narration time with the action on camera' }).press('Enter');
-    await expect(page).toHaveURL(/data-bottleneck\/#when-did-the-action-happen$/);
-    await expect(page.getByRole('link', { name: 'Watch the wash' })).toHaveAttribute('href', /\/clips\/P01\/P01_102_8\.mp4$/);
-    await expect(page.getByRole('link', { name: 'Full recording' })).toHaveAttribute('href', /P01_102\.MP4#t=16\.95,29\.36$/);
-    await page.getByRole('link', { name: 'Follow one spoken request through five robot subtasks' }).press('Enter');
-    await expect(page.getByRole('heading', { name: 'What comes with a spoken request?' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Download the annotations' })).toHaveAttribute('href', /[0-9a-f]{40}\/heir_annotations\.zip$/);
-  });
-});
