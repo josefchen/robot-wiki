@@ -325,19 +325,19 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'mobile-manipulation',
     'Mobile Manipulation',
-    'Robots that move their base and arms in one task.',
+    'Robots that drive and grasp in one task.',
   ],
   [
     'manipulation',
     'gemini-robotics',
     'Gemini Robotics',
-    'Google DeepMind\'s planning and action models for robots.',
+    'Google DeepMind\'s robot models.',
   ],
   [
     'manipulation',
     'nvidia-gr00t',
     'NVIDIA GR00T and Isaac',
-    'NVIDIA\'s robot foundation models and the stack around them.',
+    'NVIDIA\'s robot models and simulators.',
   ],
   [
     'rl-sim2real',
