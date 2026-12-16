@@ -1522,6 +1522,11 @@ const ROWS: Company[] = [
         title: '1X Announces Strategic Partnership with EQT (up to 10,000 humanoids across EQT portfolio companies, 2026-2030)',
         asOf: '2026-08-18',
       },
+      {
+        url: 'https://www.humanoidsdaily.com/news/1x-neo-developers-december-runtime-2026-bornich',
+        title: '1X Will Ship NEO to Developers in December, Plans Weekly Leaderboard and Live Robot Runs',
+        asOf: '2026-12-16',
+      },
     ],
     confidence: 'medium',
     absent: {
@@ -1673,6 +1678,11 @@ const ROWS: Company[] = [
         url: 'https://apptronik.com/news-collection/apptronik-closes-over-935-million-series-a',
         title: 'Apptronik Closes Over $935 Million Series A',
         asOf: '2026-08-18',
+      },
+      {
+        url: 'https://apptronik.com/news-collection/gxo-and-apptronik-expand-partnership-to-scale-humanoid-deployment',
+        title: 'GXO and Apptronik Expand Partnership to Scale Humanoid Deployment',
+        asOf: '2026-12-16',
       },
     ],
     confidence: 'high',
@@ -4854,6 +4864,11 @@ const ROWS: Company[] = [
         title: 'Chef Robotics brings in $43M (Series A: $20.6M equity + $22.5M debt; total capital $65.6M)',
         asOf: '2026-08-18',
       },
+      {
+        url: 'https://www.chefrobotics.ai/post/chef-robotics-advances-physical-ai-for-food-manipulation-with-the-nvidia-isaac-platform',
+        title: 'Chef Robotics Advances Physical AI for Food Manipulation with the NVIDIA Isaac platform',
+        asOf: '2026-12-16',
+      },
     ],
     confidence: 'high',
     absent: {
@@ -6113,6 +6128,11 @@ const ROWS: Company[] = [
         url: 'https://techcrunch.com/2022/09/27/avidbots-maker-of-autonomous-industrial-cleaning-robots-nabs-70m/',
         title: 'Avidbots, maker of autonomous industrial cleaning robots, nabs $70M (TechCrunch)',
         asOf: '2026-08-18',
+      },
+      {
+        url: 'https://avidbots.com/news/joint-statement-brain-corp-and-avidbots-announce-resolution-of-patent-litigation/',
+        title: 'JOINT STATEMENT: Brain Corp and Avidbots Announce Resolution of Patent Litigation',
+        asOf: '2026-12-16',
       },
     ],
     confidence: 'high',
@@ -8486,7 +8506,7 @@ const ROWS: Company[] = [
     latestRound: {
       type: 'Acquisition',
       amountUsd: null,
-      date: null,
+      date: '2026-01-31',
       valuationUsd: null,
       leadInvestors: [
         'Symbotic',
@@ -8503,6 +8523,16 @@ const ROWS: Company[] = [
         title: 'Symbotic acquires Fox Robotics',
         asOf: '2026-08-06',
       },
+      {
+        url: 'https://www.marketscreener.com/news/symbotic-inc-acquired-fox-robotics-inc-ce7e5adbde8ef221',
+        title: 'Symbotic Inc. acquired Fox Robotics, Inc.',
+        asOf: '2026-12-16',
+      },
+      {
+        url: 'https://www.sec.gov/Archives/edgar/data/1837240/000183724026000049/sym-20260926.htm',
+        title: 'Symbotic Inc. Form 10-K, annual report for the fiscal year ended September 26, 2026',
+        asOf: '2026-12-16',
+      },
     ],
     confidence: 'medium',
     absent: {
@@ -8518,9 +8548,6 @@ const ROWS: Company[] = [
         state: 'not-disclosed',
       },
       'round.amountUsd': {
-        state: 'not-disclosed',
-      },
-      'round.date': {
         state: 'not-disclosed',
       },
       'round.valuationUsd': {
