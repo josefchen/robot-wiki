@@ -1,0 +1,128 @@
+---
+title: "Actuators and Motors"
+description: "The motors and gearing that drive robot joints, their trade-offs in torque, backdrivability and cost, and how they shape learning and safety."
+domain: data-hardware
+slug: actuators-and-motors
+order: 12
+status: published
+lastReviewed: "2026-12-16"
+citations:
+  - wensing-cheetah-actuator-2017
+  - hwangbo-2019
+  - modern-robotics-2017
+  - harmonic-drive-csf-catalog-2026
+  - seeed-so-arm101-pro-2026
+  - koch-v1-1-repo-2026
+  - so-arm100-repo-2026
+  - agiloped-2025
+  - pratt-williamson-1995
+  - franka-fr3-datasheet-2026
+  - franka-fci-docs
+  - ur5e-datasheet-2026
+  - factr-2-2026
+  - trossen-vx300s-specs
+  - openarm-docs-2026
+  - kinova-gen3-specs-2026
+  - ur-rtde-guide
+  - bd-atlas-hand-2026
+  - shadow-dexterous-hand-2026
+  - shadow-hand-cost-2022
+  - sanctuary-inhand-2024
+  - teslarati-optimus-hand-2026
+  - sanctuary-hydraulic-rl-2025
+  - droids-optimus-v3-hand-2026
+  - tesla-q3-2026-call
+  - bd-atlas-hard-work-2026
+  - brooks-dexterity-2025
+  - rudin-2021
+  - tan-quadruped-2018
+  - bjelonic-sim2real-2025
+  - asimov-locomotion-2026
+  - actuator-reality-shaping-2026
+  - zest-2026
+  - peng-action-space-2016
+  - berkeley-humanoid-2024
+  - helix-02-2026
+  - tedrake-underactuated
+  - neunert-2018
+  - marvel-norcross-2017
+  - iso-ts-15066
+  - hartmann-iso-10218-2026
+  - han-force-pain-2024
+  - iso-iec-tr-5469-2024
+  - hurst-spectrum-2026
+seeAlso:
+  - "data-hardware/hardware-taxonomy"
+  - "classical/control"
+  - "rl-sim2real/sim2real-transfer"
+  - "frontier/safety-and-assurance"
+---
+
+An actuator is the drive that moves a robot joint, typically an electric motor with a gearbox. Its gearing trades speed for torque and decides how easily an outside load turns the joint back <Cite id="wensing-cheetah-actuator-2017" />. On ANYmal, policies trained with ideal or analytical actuator models fell before completing a step on the real robot <Cite id="hwangbo-2019" />.
+
+<Image id="baxter-rethink-innorobo-2015" />
+
+## Gear ratio multiplies torque and reflected inertia
+
+At 100 to 1, the motor turns 100 times for one joint revolution. The ratio also multiplies the rotor inertia seen at the joint by 10,000, which raises the torque needed to accelerate it <Cite id="wensing-cheetah-actuator-2017" />. Under load, a geared motor's speed follows its torque-speed curve <Cite id="modern-robotics-2017" />.
+
+<Term id="backdrivability">Backdrivability</Term> is how readily a load at the joint turns the drive. Harmonic Drive's strain-wave gears span 30 to 1 through 160 to 1, compact and without backlash. One 100 to 1 model takes up to 4.5 N·m at its output before its motor side turns <Cite id="harmonic-drive-csf-catalog-2026" />.
+
+[Low-cost learning arms](/data-hardware/research-arms-compared/) run on bus servos. The SO-101 uses STS3215 servos over UART <Cite id="seeed-so-arm101-pro-2026" />, and the Koch v1.1 runs Dynamixel servos on a serial bus <Cite id="koch-v1-1-repo-2026" />. A leader and follower cost \$229.88 in SO-101 parts <Cite id="so-arm100-repo-2026" /> against \$477 for a Koch pair <Cite id="koch-v1-1-repo-2026" />.
+
+## Low ratios, springs and torque sensors give a joint a force signal
+
+A quasi-direct drive keeps the gear ratio low, like the single 5.8 to 1 planetary stage in the MIT Cheetah leg <Cite id="wensing-cheetah-actuator-2017" />. Impacts push that leg back, and foot forces come from motor currents with no force sensor <Cite id="wensing-cheetah-actuator-2017" />. The AGILOped humanoid instead uses two planetary stages, 36 to 1, at every joint <Cite id="agiloped-2025" />.
+
+A <Term id="series-elastic-actuator">series elastic actuator</Term> puts a spring between motor and load. The spring's deflection gives the force, and it absorbs shocks <Cite id="pratt-williamson-1995" />.
+
+The Franka Research 3 has link-side torque sensors in all seven joints <Cite id="franka-fr3-datasheet-2026" />. Its interface accepts 1 kHz torque commands, enough for Cartesian [impedance control](/classical/control/) <Cite id="franka-fci-docs" />. The UR5e senses force only at its tool flange <Cite id="ur5e-datasheet-2026" />, and FACTR 2 estimates external joint torques without force sensors <Cite id="factr-2-2026" />.
+
+| Joint or actuator | Drive | Stated figures |
+| --- | --- | --- |
+| MIT Cheetah leg | One planetary stage, 5.8 to 1 | Foot forces from motor currents, no force sensor <Cite id="wensing-cheetah-actuator-2017" /> |
+| AGILOped humanoid | Two planetary stages, 36 to 1 | Same ratio at every joint <Cite id="agiloped-2025" /> |
+| Harmonic Drive CSF reducer | Strain wave, 30 to 160 to 1 | A 100 to 1 model takes up to 4.5 N·m at the output before its motor side turns <Cite id="harmonic-drive-csf-catalog-2026" /> |
+| SO-101 arm | STS3215 bus servos over UART | 500 g payload in the Seeed Pro kit <Cite id="seeed-so-arm101-pro-2026" />; \$121.94 in parts for one follower <Cite id="so-arm100-repo-2026" /> |
+| ViperX 300 S arm | Dynamixel bus at 1 Mbps | 750 g working payload <Cite id="trossen-vx300s-specs" /> |
+| OpenArm 2.0 arm | CAN FD at 1 kHz | 4.1 kg nominal and 6.0 kg peak payload; US\$6,500 bill of materials for two arms <Cite id="openarm-docs-2026" /> |
+| Franka Research 3 arm | Link-side torque sensors in all seven joints | 1 kHz control interface, 3 kg payload <Cite id="franka-fr3-datasheet-2026" /> |
+| Kinova Gen3 arm, 7 DoF | 1 kHz low-level torque control | 2.0 kg payload over the full range <Cite id="kinova-gen3-specs-2026" /> |
+| UR5e arm | Force sensing only at the tool flange | 5 kg payload <Cite id="ur5e-datasheet-2026" />; RTDE up to 500 Hz <Cite id="ur-rtde-guide" /> |
+| ANYmal legs | Learned actuator network for 12 joints | Torque error 0.966 N·m, against 5.74 N·m for an instantaneous model <Cite id="hwangbo-2019" /> |
+| Atlas hand | Rigid backdrivable drives | 13 degrees of freedom <Cite id="bd-atlas-hand-2026" /> |
+| Shadow Dexterous Hand | 20 motors | 24 degrees of freedom <Cite id="shadow-dexterous-hand-2026" />; €110,000 with support in 2022 <Cite id="shadow-hand-cost-2022" /> |
+| Sanctuary Phoenix hand | Hydraulic | 21 degrees of freedom <Cite id="sanctuary-inhand-2024" /> |
+| Tesla Optimus V3 hand | Tendon-driven, proposed | 22 degrees of freedom <Cite id="teslarati-optimus-hand-2026" /> |
+
+## Hands use hydraulics, tendons and many motors
+
+Dexterous hands range from the Shadow Dexterous Hand, with 20 motors for 24 <Term id="degrees-of-freedom">degrees of freedom</Term> <Cite id="shadow-dexterous-hand-2026" />, to Sanctuary's hydraulic Phoenix <Cite id="sanctuary-inhand-2024" />. In 2025 Sanctuary's hydraulic hand reoriented objects, also with an added 500 g mass <Cite id="sanctuary-hydraulic-rl-2025" />.
+
+Tesla's proposed Optimus V3 hand is tendon-driven <Cite id="teslarati-optimus-hand-2026" />. Musk said of it "this one didn't actually work" <Cite id="droids-optimus-v3-hand-2026" /> and tied outside Optimus deliveries around the end of 2027 to fixing it <Cite id="tesla-q3-2026-call" />.
+
+Boston Dynamics builds Atlas from rotary actuators "much easier to represent well in simulation" <Cite id="bd-atlas-hard-work-2026" />. Its hand uses rigid backdrivable drives so it can be simulated accurately <Cite id="bd-atlas-hand-2026" />. Rodney Brooks argues that articulated [fingers](/frontier/dexterity/) lack the robustness, force and lifetime for industry <Cite id="brooks-dexterity-2025" />.
+
+## Measured actuator models carry policies from simulation to hardware
+
+Hwangbo and colleagues fit a neural network to ANYmal's measured joints. It predicts delivered torque from position error and speed at three instants, 10 ms apart. Rigid-body physics plus this "actuator net" for 12 joints ran about a thousand times faster than real time <Cite id="hwangbo-2019" />.
+
+In 2021 an ANYmal learned [flat-ground walking](/rl-sim2real/legged-locomotion/) in under four minutes on one GPU <Cite id="rudin-2021" />. Its policy needed only proprioception, 108 terrain-height samples and a learned actuator model <Cite id="rudin-2021" />. Tan and colleagues paired an actuator model with randomization, and their real quadruped trotted and galloped as in simulation <Cite id="tan-quadruped-2018" />.
+
+Bjelonic and colleagues transferred policies to three main and ten further legged robots with an identified motor-energy model and no dynamics randomization <Cite id="bjelonic-sim2real-2025" />. On the Asimov 1 humanoid, modeling its two-motor ankle linkage cut the simulation-to-hardware ankle-roll gap from 0.0995 to 0.0200 rad in forward walking <Cite id="asimov-locomotion-2026" />.
+
+Other [sim-to-real](/rl-sim2real/sim2real-transfer/) work adjusts the robot instead of the simulator. Actuator reality shaping makes real actuators act like the simulator's, and a seven-joint arm then reached targets more accurately <Cite id="actuator-reality-shaping-2026" />. ZEST picks joint gains from actuator models and moved skills onto Atlas zero-shot <Cite id="zest-2026" />.
+
+## Gains, rates and torque limits sit between policy and motor
+
+In RL locomotion, joint-angle actions with local feedback improved sample efficiency and locomotion ability over raw torques <Cite id="peng-action-space-2016" />. Berkeley Humanoid runs its policy at 50 Hz, state estimation at 1 kHz and PD control at 25 kHz <Cite id="berkeley-humanoid-2024" />. In Figure's Helix 02, S1 sets whole-body joint targets 200 times a second and S0 drives the motors 1,000 times a second <Cite id="helix-02-2026" />.
+
+A motor at the base of a pole holds it upright only if its proportional gain exceeds mass times gravity times pole length <Cite id="tedrake-underactuated" />. In model-predictive control, torque limits and friction cones enter as constraints <Cite id="neunert-2018" />.
+
+## Safety standards cap force and speed
+
+Under ISO/TS 15066, <Term id="power-and-force-limiting">power and force limiting</Term> allows contact but bounds it, and <Term id="speed-and-separation-monitoring">speed and separation monitoring</Term> keeps a computed distance <Cite id="marvel-norcross-2017" />. That monitoring assumes a person approaches at up to 2,000 mm/s unless measured <Cite id="marvel-norcross-2017" />. The 2025 revision of ISO 10218 absorbed this collaborative guidance <Cite id="iso-ts-15066" /> <Cite id="hartmann-iso-10218-2026" />.
+
+Han and colleagues tested 37 people. For a brief wedge impact, 75th-percentile pain thresholds were 255 N on the thigh and 167.8 N on the shoulder <Cite id="han-force-pain-2024" />. [Shipped systems](/frontier/safety-and-assurance/) put a simple, verifiable mechanism with override authority between policy and actuators <Cite id="iso-iec-tr-5469-2024" />.
+
+Insurers and regulators kept Digit 4 behind barriers. Digit 5 therefore sets down its load, sits and cuts motor power before a person can touch it. The added bulk means it can no longer run or jump <Cite id="hurst-spectrum-2026" />.
