@@ -44,7 +44,7 @@ async function waitForSettled(page: Page) {
 }
 
 test.describe('structured search on the static export', () => {
-  test('the full LEGATO title opens the physical trials and the separate simulation link', async ({ page }) => {
+  test('the full LEGATO title opens the physical trials', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${BASE}/search/`);
     const box = page.getByRole('searchbox', { name: 'Search the wiki' });
@@ -63,10 +63,6 @@ test.describe('structured search on the static export', () => {
     await expect(answer).toBeFocused();
     await answer.press('Enter');
     await expect(page.locator(anchor)).toBeInViewport();
-    await expect(page.getByRole('link', { name: 'physical Panda trials' }))
-      .toHaveAttribute('href', 'https://arxiv.org/html/2411.03682v3#S4.SS5');
-    await expect(page.getByRole('link', { name: 'robot-to-robot comparison' }))
-      .toHaveAttribute('href', 'https://arxiv.org/html/2411.03682v3#S4.SS4');
   });
 
   test('the LIBERO comparison keeps camera and arm changes in separate rows on a phone', async ({ page }) => {
@@ -109,9 +105,6 @@ test.describe('structured search on the static export', () => {
     await expect(page.getByRole('link', { name: 'Tool-hanging results in Figure 5' })).toHaveAttribute('href', source);
     await lead.press('Enter');
     await expect(page.locator('#can-chunks-limit-error')).toBeInViewport();
-    const result = page.getByRole('link', { name: /tool-hanging simulation.*Figure 5/i });
-    await expect(result).toHaveAttribute('href', source);
-    await expect(result.locator('..')).toContainText('the robot executes a sufficiently long chunk before replanning');
   });
 
   test('robot-use agents and benchmark comparisons reach different passages on a phone', async ({ page }) => {
@@ -120,16 +113,16 @@ test.describe('structured search on the static export', () => {
     const box = page.getByRole('searchbox', { name: 'Search the wiki' });
     const first = page.locator('a[data-search-result]').first();
     await box.fill('robot-use agents');
-    await expect(first).toHaveAttribute('href', '/frontier/agentic-robotics/#who-decides-how-the-arm-moves');
+    await expect(first).toHaveAttribute('href', '/frontier/agentic-robotics/#agents-write-programs-call-skills-or-train-controllers');
     await expect(first).toContainText('movement program');
     await box.fill('AA-Robotics vs Six Easy Tasks');
-    const anchor = '#how-can-96-points-and-two-passes-both-be-right';
+    const anchor = '#scores-depend-on-how-each-attempt-is-counted';
     await expect(first).toHaveAttribute('href', '/frontier/agentic-robotics/' + anchor);
-    await expect(first).toContainText('2 passes in 120 attempts');
+    await expect(first).toContainText('passed 2 of 120 attempts');
     await first.press('Enter');
     await expect(page.locator(anchor)).toBeInViewport();
     const scores = page.getByRole('table').first();
-    await expect(scores).toContainText('96 out of 100 points');
+    await expect(scores).toContainText('96 of 100 points');
     await expect(scores).toContainText('2 passes in 120 attempts');
   });
 

@@ -79,7 +79,7 @@ test('a reader can compare all answers and follow the worked example without scr
     await expect(nativeReason).toHaveCount(0);
     await question.getByRole('link', { name: 'Worked example' }).click();
     await expect(page).toHaveURL(/#when-should-two-predictions-differ$/);
-    await expect(page.getByRole('heading', { name: 'When should two predictions differ?' })).toBeInViewport();
+    await expect(page.getByRole('heading', { name: 'Two predictions should differ only when real outcomes differ' })).toBeInViewport();
   } finally {
     await context.close();
   }

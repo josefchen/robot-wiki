@@ -155,7 +155,7 @@ export const EXPLAINER_WORDS = {
       name: 'Keeping the drone at a chosen tilt by constantly adjusting motor speeds is called attitude control',
       term: 'attitude control',
       article: 'Drones and Aerial Robotics',
-      href: '/adjacent/drones/#the-autonomy-stack-on-a-flying-robot',
+      href: '/adjacent/drones/#perception-latency-bounds-the-whole-system',
     },
     selfCheck: {
       q: 'Why do two propellers spin one way and two the other?',

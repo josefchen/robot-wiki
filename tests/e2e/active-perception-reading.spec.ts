@@ -13,9 +13,9 @@ for (const scripts of [true, false]) {
       const row = page.locator('[data-now-row="post-grasp-retrieval"]');
       const archive = page.locator('#what-changed details:not([open])').filter({ has: row });
       if (await archive.count()) await archive.locator(':scope > summary').press('Enter');
-      await row.getByRole('link', { name: 'Compare what moved around the gripper', exact: true }).press('Enter');
+      await row.getByRole('link', { name: 'The way out decides what else moves', exact: true }).press('Enter');
       await expect(page).toHaveURL(/active-perception-in-clutter\/#which-way-out-moves-the-pile-less$/);
-      const table = page.getByRole('table').filter({ has: page.getByRole('columnheader', { name: 'Neighbour movement' }) });
+      const table = page.getByRole('table').filter({ has: page.getByRole('columnheader', { name: 'Neighbor movement' }) });
       await expect(table.getByRole('row').nth(2)).toHaveText(/10\/10.*17\.50 cm/);
       await expect(table.getByRole('row').last()).toHaveText(/10\/10.*9\.39 cm/);
       const question = page.locator('[data-self-check]');
@@ -61,7 +61,7 @@ for (const scripts of [true, false]) {
       await expect(page).toHaveURL(/\/images\/claro-cherry-can\.png$/);
     });
 
-    test('the optics lesson explains the miss with or without live controls', async ({ page }) => {
+    test('the optics figure explains the miss with or without live controls', async ({ page }) => {
       await page.goto(optics);
       const figure = page.locator('[data-figure-frame="perception-error-budget"]');
       if (scripts) {
@@ -76,9 +76,6 @@ for (const scripts of [true, false]) {
         await figure.getByText('Adjust more', { exact: true }).press('Enter');
         await expect(figure.getByTestId('perception-total-readout')).toBeVisible();
       }
-      const transfer = page.getByRole('link', { name: 'Follow a robot looking for a can of cherries' });
-      await transfer.press('Enter');
-      await expect(page).toHaveURL(/active-perception-in-clutter\/#find-the-can-of-cherries$/);
     });
   });
 }

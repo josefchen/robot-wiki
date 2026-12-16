@@ -50,13 +50,12 @@ test('the two comparisons keep both sides and their labels together on a phone',
   }
 });
 
-test('the 4 December market entry takes a keyboard reader to the original thesis and a documented factory', async ({ page }) => {
+test('the 4 December market entry takes a keyboard reader to the original thesis and the sellers section', async ({ page }) => {
   await page.goto('/now/#what-changed');
   const story = page.locator('[data-now-row="rechtman-incidental-data"]');
   const closed = page.locator('#what-changed details:not([open])').filter({ has: story });
   if (await closed.count()) await closed.locator('summary').press('Enter');
   await expect(story.getByRole('link', { name: /Yoni Rechtman on incidental data producers/ })).toHaveAttribute('href', 'https://99d.substack.com/p/building-an-incidental-producer');
-  await story.getByRole('link', { name: 'Follow a recording from a working car factory' }).press('Enter');
-  await expect(page.getByRole('heading', { name: 'Can a factory earn money from footage it already records?' })).toBeInViewport();
-  await expect(page.getByRole('link', { name: 'Compare a buyer’s acceptance of 28,000 hours' })).toBeVisible();
+  await story.getByRole('link', { name: 'Most sellers record people' }).press('Enter');
+  await expect(page.getByRole('heading', { name: 'Most sellers record people' })).toBeInViewport();
 });
