@@ -1,6 +1,6 @@
 ---
 title: "Generalization"
-description: "What π0.5, π0.7 and GR00T 2 show about robots in unseen settings, and why no scaling law yet predicts success there."
+description: "Generalization is how well a robot policy works in rooms, objects and robots it never trained on, and why no law yet predicts it."
 domain: frontier
 slug: generalization
 order: 3
@@ -50,6 +50,13 @@ citations:
   - behavior-challenge-2026-results
   - behavior-challenge-2026
   - pi-api-beta-2026
+  - demoprior-2026
+  - replay-reinforce-2026
+  - action-field-policy-2026
+  - fast-rua-2026
+  - agentic-data-curation-2026
+  - zero-tracker-2026
+  - twinscaler-2026
 seeAlso:
   - "manipulation/generalist-policies"
   - "manipulation/foundation-models"
@@ -61,7 +68,7 @@ import { EgoScaleScaling } from '@/components/interactive/egoscale-scaling';
 import { HelixZeroShotSuccess } from '@/components/interactive/helix-zero-shot-success';
 import { SceneSplit } from '@/components/interactive/scene-split';
 
-Robot policies that generalize perform well in new environments (unseen rooms, clutter, and objects) despite the <Term id="distribution-shift">distribution shift</Term>, without additional data from these new domains <Cite id="droid-2024" />. Generalization determines whether a learned policy can be deployed in every home or has to be retrained for each new one.
+A robot policy generalizes when it performs well in rooms, clutter and objects it never trained on, despite the <Term id="distribution-shift">distribution shift</Term> and without new data from those places <Cite id="droid-2024" />. Generalization decides whether one learned policy can work in every home or must be retrained for each.
 
 <Image id="droid-cook-lentils-rollouts-2024" />
 
@@ -70,7 +77,7 @@ Robot data comes from few places. According to DROID's authors, even the most ge
 <span id="what-pi05-demonstrated" />
 ## π0.5 cleaned three unseen homes, trained mostly on other data
 
-Physical Intelligence's <Term id="vision-language-action-model">vision-language-action model</Term> π0.5 was able to clean kitchens and bedrooms in homes it had never seen before. Only about 400 hours of its data came from mobile robots in real homes. A model trained on the test homes themselves scored about the same as the 104-location model that never saw them <Cite id="pi05-2025" />.
+Physical Intelligence's <Term id="vision-language-action-model">vision-language-action model</Term> π0.5 cleaned kitchens and bedrooms in homes it had never seen. Only about 400 hours of its data came from mobile robots in real homes. A model trained on the test homes themselves scored about the same as the 104-location model that never saw them <Cite id="pi05-2025" />.
 
 <SceneSplit initialSplit="holdout" className="my-6" />
 
@@ -78,11 +85,7 @@ Physical Intelligence's <Term id="vision-language-action-model">vision-language-
 
 ## Knowing what is easier than knowing how
 
-An unfamiliar arm and an unfamiliar task are different tests. The [guide to zero-shot and one-shot robot learning](/frontier/zero-shot-and-one-shot/) works through both, including ten physical attempts per task after a single human video.
-
-RT-2 showed that models pretrained on the web learn concepts that transfer to new situations ("the spatula" in a novel kitchen) <Cite id="rt2-2023" />. However, grasping "the spatula" with a specific robot gripper requires additional robot learning. Robot action training can overwrite knowledge from the web. Physical Intelligence found that naively adding an action expert "significantly harms both training speed and knowledge transfer" <Cite id="knowledge-insulation-paper-2025" />.
-
-Earlier designs split the problem differently, and none won outright:
+RT-2 showed that web pretraining teaches concepts that carry to new scenes, such as "the spatula" in a novel kitchen <Cite id="rt2-2023" />. Grasping that spatula with a particular gripper still takes robot learning, and action training can overwrite web knowledge. Physical Intelligence found that naively adding an action expert "significantly harms both training speed and knowledge transfer" <Cite id="knowledge-insulation-paper-2025" />.
 
 | Approach | Works |
 | --- | --- |
@@ -91,87 +94,81 @@ Earlier designs split the problem differently, and none won outright:
 | 3D scene input, precision against compute | PerAct, RVT, Act3D, GNFactor <Cite id="peract-2022" /> <Cite id="rvt-2023" /> <Cite id="act3d-2023" /> <Cite id="gnfactor-2023" /> |
 | No representation wins every task | CortexBench <Cite id="vc1-2023" /> |
 
-Watch where the first mistake happens. A policy can aim for the right object and miss the grasp <Cite id="int-act-2025" />. It can also grasp cleanly and pick the wrong object because it misunderstood the request <Cite id="star-gen-2025" />.
+The two kinds of failure look different. A policy can aim for the right object and miss the grasp <Cite id="int-act-2025" />, or grasp cleanly and pick the wrong object because it misread the request <Cite id="star-gen-2025" />.
 
 <span id="what-pi07-adds" />
 ## π0.7 recombines trained skills and transfers them to new robots
 
-π0.7 ([The Pi Line](/manipulation/pi-line/)) recombines previously learned skills to perform new tasks. Asked to load an air fryer, it "makes a reasonable attempt" without "finishing it fully" <Cite id="pi07-blog-2026" />. Language coaching gets it there, and these language coaching interactions train a new policy that can perform the task without any additional <Term id="teleoperation">teleoperation</Term> demonstrations <Cite id="pi07-2026" />.
+π0.7 ([The Pi Line](/manipulation/pi-line/)) recombines learned skills to perform new tasks. Asked to load an air fryer, it "makes a reasonable attempt" without "finishing it fully" <Cite id="pi07-blog-2026" />. Language coaching gets it there, and the coaching sessions train a new policy that does the task without further <Term id="teleoperation">teleoperation</Term> demonstrations <Cite id="pi07-2026" />.
 
-<Term id="cross-embodiment">Cross-embodiment</Term> transfer refers to learning on one robot and working on another. In the Open X-Embodiment project, data from 22 robot types was pooled together to see if cross-embodiment transfer would help <Cite id="open-x-embodiment-2023" />. π0.7 folds laundry on a two-armed UR5e embodiment (with no laundry data), achieving 80%, compared to 80.6% for expert teleoperators on their first attempt <Cite id="pi07-2026" />.
+<Term id="cross-embodiment">Cross-embodiment</Term> transfer means learning on one robot and working on another. Open X-Embodiment pooled data from 22 robot types to test it <Cite id="open-x-embodiment-2023" />. π0.7 folds laundry on a two-armed UR5e with no laundry data from that robot at 80% success, against 80.6% for expert teleoperators on their first attempt. Its ablations show transfer falling as the robots differ more <Cite id="pi07-2026" />.
 
-GEN-1.5 learns from one short demonstration <Cite id="gen-1-5-2026" />. Gemini Robotics On-Device 2 adapts from under 200 examples <Cite id="gemini-robotics-2-2026" />.
+<span id="what-got-cheaper-with-gen-16" />
 
-### What got cheaper with GEN-1.6?
+Generalist pretrained GEN-1.6 in one day with 1.4% of GEN-1.5's compute, and it made 15% less error predicting the next action on held-out tasks <Cite id="gen-1-6-2026" />. Prediction error measures how closely actions match recordings; only trials on an arm count completed grasps.
 
-On December 8, Generalist reported that it pretrained GEN-1.6 from scratch in one day using **1.4% of the compute** it used for GEN-1.5. The new model made 15% less error on average when predicting the next action on held-out tasks <Cite id="gen-1-6-2026" />.
+<span id="zero-shot-and-one-shot" />
+## Zero-shot and one-shot transfer hold when little changes
 
-Imagine two predictions that miss the center of a handle by slightly different distances. Both might still grasp it, or both might miss. A 15% reduction in prediction error tells you how closely the actions matched the recordings. To count successful grasps, let each model drive the arm from the same starting positions.
+A *shot* is an example of the target task. In <Term id="zero-shot-transfer">zero-shot transfer</Term> the robot gets none on the target; in one-shot learning it gets one.
+
+GEN-1.5 learns from one short demonstration <Cite id="gen-1-5-2026" />, and Gemini Robotics On-Device 2 adapts from under 200 examples <Cite id="gemini-robotics-2-2026" />. Transfer breaks when contact or body motion changes. "Zero" can also hide upstream work: TwinScaler's synthetic training data started from ten real demonstrations per task <Cite id="twinscaler-2026" />.
+
+| Transfer | Examples on the target | Result |
+| --- | --- | --- |
+| One video guides a fixed UR5 policy on three held-out tasks | 1 human or robot video | 19 of 30 from human video, 14 of 30 from robot video <Cite id="demoprior-2026" /> |
+| Peg insertion replayed on a USB plug | 1 peg demonstration | 0 of 10; 10 of 10 after 10 to 30 minutes of practice <Cite id="replay-reinforce-2026" /> |
+| xArm7 policy run on a Dobot CR5A | 0 | 31 of 50 ring placements, against 37 of 50 on the source arm <Cite id="action-field-policy-2026" /> |
+| Fast-RUA, trained only in simulation, on a Franka | 0 | 35 of 50 across five tasks; base model 9 of 50 <Cite id="fast-rua-2026" /> |
+| Simulator built per task, randomized lights and objects | 0 | 20 of 20 plate insertions, 19 of 20 tape placements <Cite id="agentic-data-curation-2026" /> |
+| Zero-Tracker on 27 unseen simulated humanoids | 0 | 76.2% tracking on SEED-200, 30.4% on agile LAFAN-60; G1 96.5%, Apollo 11.5% <Cite id="zero-tracker-2026" /> |
+| GR00T 2 on 50 tasks new to its robot | 0, then 5 | 40%, then 95%; tasks chosen as learnable from five, so 95% "is high partly by construction" <Cite id="gr00t-2-2026" /> |
 
 <span id="what-these-results-do-not-demonstrate" />
 ## None of these results shows reliable, unaided success in unseen homes
 
-π0.5's headline results are reported in three held-out homes, with ten trials per task in each <Cite id="pi05-2025" /> ([The Reliability Gap](/frontier/reliability-gap/), [Robot Policy Evaluation](/data-hardware/evaluation-crisis/)). GEN-1 reported a 99% <Term id="success-rate">success</Term> rate on fine-tuned tasks <Cite id="generalist-gen1-2026" />. In neither case did the authors show 95% success on a wide range of tasks in novel environments.
-
-Benchmark scores hide brittleness:
+π0.5's headline results come from three held-out homes with ten trials per task in each <Cite id="pi05-2025" />. GEN-1 reported 99% <Term id="success-rate">success</Term> on fine-tuned tasks <Cite id="generalist-gen1-2026" />. Neither showed 95% success on a wide range of tasks in new environments ([The Reliability Gap](/frontier/reliability-gap/)).
 
 | Benchmark | What changed in simulation |
 | --- | --- |
-| LIBERO-Plus | After [camera changes](/data-hardware/evaluation-crisis/#what-happens-when-the-camera-moves), OpenVLA-OFT fell from 97.1% to 56.4% and UniVLA from 95.2% to 1.8% <Cite id="libero-plus-cvpr-2026" /> |
+| LIBERO-Plus | After camera changes, OpenVLA-OFT fell from 97.1% to 56.4% and UniVLA from 95.2% to 1.8% <Cite id="libero-plus-cvpr-2026" /> |
 | Colosseum | Down 30 to 50% <Cite id="colosseum-2024" /> |
-| LIBERO-PRO | [Moving the target object](https://arxiv.org/html/2510.03827v2#S2.F4) far enough reduced OpenVLA and π0 success to zero <Cite id="libero-pro-2025" /> |
+| LIBERO-PRO | Moving the target object far enough cut OpenVLA and π0 success to zero <Cite id="libero-pro-2025" /> |
 
 Harder suites are improving: BEHAVIOR Challenge full-task success rose from 12% to 48% in a year <Cite id="behavior-challenge-2026" /> <Cite id="behavior-challenge-2026-results" />.
 
-DreamZero's authors found that VLAs "struggle to generalize to unseen physical motions in novel environments", while a video world action model generalizes over 2x better <Cite id="dreamzero-2026" />. Physics transfers worse than meaning, because new objects bring new contact ([Dexterity](/frontier/dexterity/)).
-
-GR00T 2 succeeded zero-shot in 40% of trials on 50 tasks new to its robot. Performance increases to 95% success when provided with five demonstrations for each task. The 50 were picked from tasks it learns from five, so 95% "is high partly by construction" <Cite id="gr00t-2-2026" />.
-
-Transfer effectiveness depends on similarity between source and target embodiments. Ablations on π0.7 illustrate how performance in cross-embodiment settings decreases with increasing differences between embodiments <Cite id="pi07-2026" />. EgoScale shows cross-embodiment transfer from a 22-<Term id="degrees-of-freedom">degree-of-freedom</Term> source hand to simpler target hands <Cite id="egoscale-2026" />.
+Physics transfers worse than meaning, because new objects bring new contact ([Dexterity](/frontier/dexterity/)). DreamZero's authors found that VLAs "struggle to generalize to unseen physical motions in novel environments", while a video world action model generalizes over 2x better <Cite id="dreamzero-2026" />. EgoScale transfers from a 22-<Term id="degrees-of-freedom">degree-of-freedom</Term> source hand to simpler target hands <Cite id="egoscale-2026" />.
 
 <Image id="egoscale-robot-platforms-2026" />
 
 <span id="the-scaling-evidence-and-what-it-measures" />
-## EgoScale's law holds from 1k to 20k hours of human video
+<span id="egoscales-law-holds-from-1k-to-20k-hours-of-human-video" />
+## Scaling laws predict proxies, not success in unseen homes
 
-EgoScale collected 20,854 hours of action-labelled <Term id="egocentric-video">first-person human video</Term>. The team trained five models on subsets from 1,000 to 20,000 hours. More video reduced the error in predicting wrist and hand movements on held-out human recordings. After further training on robot data, average task completion on hardware rose from 0.30 to 0.71 across those five scales <Cite id="egoscale-2026" />.
+EgoScale collected 20,854 hours of action-labeled <Term id="egocentric-video">first-person human video</Term> and trained five models on 1,000 to 20,000 hours. More video lowered the error in predicting wrist and hand motion on held-out recordings. After robot training, average task completion on hardware rose from 0.30 to 0.71 across those scales <Cite id="egoscale-2026" />.
 
 <EgoScaleScaling defaultHorizonHours={250_000} className="my-6" />
 
-The paper fits its scaling law to prediction error. The dashed line in the chart is the wiki’s fit to task completion. Extend it to about 250,000 hours and it predicts more than 100% completion. Lin et al. tested a different way to collect more varied training data. They varied the number of environments and objects and measured performance in unseen settings <Cite id="egoscale-2026" /> <Cite id="lin-data-scaling-laws-2024" />.
+The paper fits its law to prediction error. The dashed line is the wiki's fit to task completion; extended to about 250,000 hours, it predicts more than 100% <Cite id="egoscale-2026" />.
 
-In GR00T 2, including all its human video data (keeping the amount of robot data fixed) increased the success rate on unseen tasks from 18% to 41% on the real robot without showing signs of saturation <Cite id="gr00t-2-2026" />.
+In GR00T 2, adding all its human video with robot data fixed raised real-robot success on unseen tasks from 18% to 41%, with no sign of saturation <Cite id="gr00t-2-2026" />. GR00T N1 mixed real and simulated robot data; N1.7 pretrained on 20,000 hours of EgoScale video <Cite id="gr00t-n1-2025" /> <Cite id="isaac-gr00t-repo-2026" />.
 
-GR00T N1 mixed real and simulated robot data. Its successor N1.7 used 20,000 hours of EgoScale video during pretraining. Follow the [cross-embodiment example](/manipulation/cross-embodiment/) to see what transfers when the robot’s body changes <Cite id="gr00t-n1-2025" /> <Cite id="isaac-gr00t-repo-2026" />.
-
-## No published law yet predicts real-world success in unseen settings
-
-The laws that exist predict proxies:
-
-| Work | What it predicts |
+| Work | What it measures or predicts |
 | --- | --- |
 | GEN-0, 270,000 hours | "Next-action prediction error" <Cite id="generalist-gen0-2025" /> |
 | Figure, human to humanoid | Robot-action prediction <Cite id="helix-2-5-2026" /> |
 | TRI, blind randomized trials | Gains with scale and diversity, no law fitted <Cite id="tri-lbm-2025" /> |
-
-The data keeps growing:
-
-| Source | Claim |
-| --- | --- |
 | AgiBot World | "Predictable performance scaling with increased data volume" <Cite id="agibot-world-2025" /> |
 | Gemini Robotics 2.5 | Practice in simulated twins; 30 to 100% higher success on 200 tasks <Cite id="gemini-robotics-2-5-2026" /> |
 | Xiaomi Robotics 1 | Over 100k hours from UMI grippers <Cite id="umi-2024" />; better results in unseen settings <Cite id="xiaomi-robotics-1-2026" /> |
-
-If you can collect one more day of demonstrations, should the robot repeat a familiar task or try a new one? In Shi et al.’s experiments, adding different tasks helped generalization more than collecting more examples per task <Cite id="diversity-scaling-2025" />.
+| Lin et al. | Performance in unseen settings as environments and objects vary <Cite id="lin-data-scaling-laws-2024" /> |
+| Shi et al. | New tasks help generalization more than more examples per task <Cite id="diversity-scaling-2025" /> |
 
 <span id="what-solved-would-look-like" />
 <span id="no-system-yet-meets-the-solved-bar-of-90-across-dozens-of-unseen-homes" />
-## How would you test 90% success in unfamiliar homes?
 
-Suppose a customer requires a robot to finish over 90% of its jobs in unfamiliar homes. Keep every test home out of training. Give the same policy the same tasks across dozens of homes. Report how many jobs it finished in each home and how many it attempted. If the operator fine-tunes the policy on a customer’s examples, as Physical Intelligence’s API supports, count that as a separate test <Cite id="pi-api-beta-2026" />.
-
-Figure reported 56% zero-shot success across three whole-body tasks in 30 previously unseen homes. Removing its Index pretraining stage brought the score to 9%. Figure gave the percentages without the trial counts, so readers cannot recover the number of successful attempts <Cite id="helix-2-5-2026" />.
+The bar for solved is over 90% of jobs finished across dozens of homes held out of training, counted per home. Fine-tuning on a customer's examples, which Physical Intelligence's API supports, is a separate test <Cite id="pi-api-beta-2026" />. Figure reported 56% zero-shot success on three whole-body tasks in 30 unseen homes, and 9% without its Index pretraining stage, without trial counts <Cite id="helix-2-5-2026" />.
 
 <HelixZeroShotSuccess className="my-6" />
 
-EgoScale gives partial credit for finishing a stage of a task. A policy could reach and grasp an object on every attempt, yet never put it down in the right place. Its average completion score would then be positive even with zero successful trials. Testing the 90% criterion above would require counting whole-task successes in held-out homes <Cite id="egoscale-2026" />.
+EgoScale's completion score gives partial credit per stage, so a policy that grasps every time but never places can score above zero with no finished task <Cite id="egoscale-2026" />.
