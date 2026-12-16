@@ -37,6 +37,12 @@ import { GridView } from './grid-view';
 
 type MarketMapProps = {
   companies: readonly Company[];
+  /**
+   * Each company's profile page, by company id, for the companies that have
+   * one. Resolved on the server (lib/company-page-links.ts), so the profile
+   * registries never reach the browser.
+   */
+  profileHrefs?: Readonly<Record<string, string>>;
 };
 
 /*
@@ -96,7 +102,7 @@ function isTextEntry(target: EventTarget | null): boolean {
   );
 }
 
-export function MarketMap({ companies }: MarketMapProps) {
+export function MarketMap({ companies, profileHrefs = {} }: MarketMapProps) {
   const url = useSyncExternalStore(subscribeUrl, getUrlSnapshot, getServerUrlSnapshot);
   const hashAt = url.indexOf('#');
   const search = hashAt === -1 ? url : url.slice(0, hashAt);
@@ -347,7 +353,12 @@ export function MarketMap({ companies }: MarketMapProps) {
       </div>
 
       {selected ? (
-        <CompanySheet company={selected} focusRequest={focusRequest} onClose={closeSelection} />
+        <CompanySheet
+          company={selected}
+          focusRequest={focusRequest}
+          onClose={closeSelection}
+          profileHref={profileHrefs[selected.id]}
+        />
       ) : null}
     </div>
   );
