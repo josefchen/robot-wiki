@@ -638,6 +638,16 @@ export const DEVELOPMENTS: readonly Development[] = [
     reading: { href: '/world-models/evaluation/#paired-trials', label: 'Which attempts did the model get wrong?' },
   },
   {
+    id: 'glassbench-depth', date: '2026-12-14', area: 'models',
+    what: 'In GlassBench, a depth camera often measured the surface behind the glass.',
+    means: 'On transparent objects in 2,049 TransCG images, the RealSense L515 returned a depth for 95.6% of pixels. Of those readings, 68.6% missed by more than 5%',
+    doesNotMean: 'These figures describe pixels on transparent objects. They give no failure rate for robot grasps',
+    sourceUrl: 'https://arxiv.org/html/2612.22514v1#S4.T1',
+    sourceTitle: 'GlassBench, table I (Adhikari)',
+    sourceType: 'primary', wording: '68.6% of what it returns is wrong',
+    reading: { href: '/classical/perception/#glass-depth', label: 'A camera can see the table through the glass' },
+  },
+  {
     id: 'atomharness-calls', date: '2026-12-14', area: 'models',
     what: 'On ten simulated tasks, AtomHarness averaged 9.2 GPT-6 Astra calls per attempt versus 29.8 for Harness VLA.',
     means: 'The model plans the task and helps after a failed move. A controller can carry out the steps in between',

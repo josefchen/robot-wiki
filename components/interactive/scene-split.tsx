@@ -52,8 +52,8 @@ export function readoutFor(mode: SplitMode): string {
 
 const explanations: Record<SplitMode, string> = {
   random: 'This draw picks recordings from three scenes. All three also appear in training.',
-  holdout: 'All five hexagons are up. The robot has no training recordings from scene 4.',
-  swap: 'One hexagon went back into training in exchange for a triangle. Both shapes now appear in both sets.',
+  holdout: 'All five crosses are up, so the robot has no training recordings from scene 4.',
+  swap: 'Swap one cross for a triangle and both shapes appear in training and testing.',
 };
 
 /** How long the run takes to drop every card, then the gap before and between each test card's lift, in seconds. */
@@ -192,7 +192,7 @@ export function SceneSplit({
       stage={
         <AnatomyStage
           viewWidth={WIDTH}
-          hint="Raised cards are for testing. Lower cards are for training. Each shape marks one scene."
+          hint="Raised cards mark tests, lower cards mark training. Matching shapes mean the same scene."
           readout={readoutFor(mode)}
           status="Schematic"
           data-testid="split-stage-frame"
@@ -231,7 +231,9 @@ export function SceneSplit({
                       </g>
                       <g ref={(el) => { cardRefs.current[k] = el; }} transform={liftShift(initial[k])}>
                         <Solid paths={card.card} tone="hi" />
-                        <Line d={card.print} tone="hi" />
+                        {test.includes(k)
+                          ? <path d={card.print} fill="var(--anatomy-hi)" />
+                          : <Line d={card.print} tone="hi" />}
                         <Line d={card.rules} tone="faint" free />
                       </g>
                     </g>

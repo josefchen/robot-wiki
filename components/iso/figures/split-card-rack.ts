@@ -8,7 +8,7 @@
  * raises that card against the test rail (the one lit part). The raised
  * cards are the test set; the cards left in the channel are the training
  * set. The seeded draw mixes three scenes. A whole-scene split raises all
- * five hexagons. Swapping one for a triangle leaves both shapes in training.
+ * five crosses. Swapping one for a triangle leaves both shapes in training.
  *
  * World units are about a millimetre: x along the channel, y toward the
  * viewer, z up. Every static path is built once here; the cards and their
@@ -148,7 +148,7 @@ export const PIN_CLIP = pathOf([at([-400, 0, FLOOR_H]), at([400, 0, FLOOR_H]), [
 export const liftShift = (share: number) => translateAlong(P, [0, 0, LIFT * share]);
 
 // ------------------------------------------------------------ the cards
-/** The outline of scene `scene`'s shape, in a face's own (u right, v up) units: a disc, a square, a triangle, a hexagon. */
+/** The outline of scene `scene`'s shape, in a face's own (u right, v up) units: a disc, a square, a triangle, a cross. */
 export function sceneShape(scene: number, r: number): Flat[] {
   const polygon = (count: number, radius: number, turn: number) =>
     Array.from({ length: count }, (_, k) => {
@@ -158,7 +158,13 @@ export function sceneShape(scene: number, r: number): Flat[] {
   if (scene === 1) return polygon(32, r, 0);
   if (scene === 2) return polygon(4, r * 1.2, Math.PI / 4);
   if (scene === 3) return polygon(3, r * 1.3, Math.PI / 2);
-  return polygon(6, r * 1.1, 0);
+  // At phone width a hexagon and a circle become indistinguishable.
+  const arm = r * 0.4;
+  const tip = r * 1.1;
+  return [
+    [-arm, tip], [arm, tip], [arm, arm], [tip, arm], [tip, -arm], [arm, -arm],
+    [arm, -tip], [-arm, -tip], [-arm, -arm], [-tip, -arm], [-tip, arm], [-arm, arm],
+  ];
 }
 
 /** A shape drawn on the face y = `y`, centred at (x, z). */
@@ -179,7 +185,7 @@ export function cardParts(k: number): CardParts {
   return {
     pin: cyl(x, 0, 1.3, z - LIFT, LIFT + 0.2, 16),
     card: slab({ x: x - CARD_W / 2, y: -CARD_T / 2, w: CARD_W, d: CARD_T, r: 0.4 }, z, CARD_H, 2, 0.3),
-    print: onFace(sceneShape(sceneOf(k), 3.6), x, face, z + 22),
+    print: onFace(sceneShape(sceneOf(k), 4.3), x, face, z + 22),
     rules: [8.5, 6].map((h) => pathOf([at([x - 3.6, face, z + h]), at([x + (h > 7 ? 3.6 : 1.6), face, z + h])])).join(''),
   };
 }

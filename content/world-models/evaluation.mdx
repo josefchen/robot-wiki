@@ -218,7 +218,7 @@ RoboLab-120 adds visual, procedural and relational perturbations to 120 tasks <C
 <span id="leakage-and-circularity" />
 ## Disjoint data and blind trials guard against leakage
 
-World models can be pretrained on video from benchmark environments. Ctrl-World is trained on DROID (564 scenes) <Cite id="ctrl-world-2025" /> <Cite id="droid-2024" />, the same data as the top policy in Runway's RoboArena ranking <Cite id="runway-gwm-robotics-eval-2026" />. TRI ran blind, randomized trials <Cite id="tri-lbm-2025" />, and X2Real keeps "strictly disjoint training-evaluation pipelines" <Cite id="x2real-2026" />.
+Check [scene IDs](/data-hardware/robot-learning-stack/#scene-leakage) even when the training videos and test trials come from different collections. Ctrl-World is trained on DROID (564 scenes) <Cite id="ctrl-world-2025" /> <Cite id="droid-2024" />, the same data as the top policy in Runway's RoboArena ranking <Cite id="runway-gwm-robotics-eval-2026" />. TRI ran blind, randomized trials <Cite id="tri-lbm-2025" />, and X2Real keeps "strictly disjoint training-evaluation pipelines" <Cite id="x2real-2026" />.
 
 <span id="the-minimum-credible-report" />
 ## A credible report pins the benchmark version and the real anchor

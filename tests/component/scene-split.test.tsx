@@ -102,7 +102,7 @@ describe('SceneSplit', () => {
     const raised = [...container.querySelectorAll('[data-episode][data-test]')].map((node) => Number(node.getAttribute('data-scene')));
     expect(raised).toEqual([4, 4, 4, 4, 4]);
     expect(screen.getByTestId('split-summary')).toHaveTextContent('also in training: none');
-    expect(screen.getByRole('img', { name: /Episode cards grouped/ })).toHaveAccessibleDescription(/All five hexagons are up/);
+    expect(screen.getByRole('img', { name: /Episode cards grouped/ })).toHaveAccessibleDescription(/All five crosses are up/);
   });
 
   it('changes only one test recording but loses every unseen example, then resets to the held-out scene', () => {
@@ -117,7 +117,7 @@ describe('SceneSplit', () => {
     expect(raised()).toEqual(SWAP_TEST);
     expect(container.querySelector('[data-readout]')).toHaveTextContent('0 of 5 test recordings');
     expect(screen.getByTestId('split-summary')).toHaveTextContent('Scenes also in training: 3, 4');
-    expect(screen.getByRole('img', { name: /Episode cards grouped/ })).toHaveAccessibleDescription(/Both shapes/);
+    expect(screen.getByRole('img', { name: /Episode cards grouped/ })).toHaveAccessibleDescription(/both shapes/);
     fireEvent.click(screen.getByText('Reset'));
     expect(raised()).toEqual(before);
     expect(screen.getByTestId('split-mode-holdout')).toHaveAttribute('aria-pressed', 'true');

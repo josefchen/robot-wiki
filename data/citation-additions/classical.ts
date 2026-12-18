@@ -6,6 +6,17 @@
 import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
+  // Table I. TransCG L515 uses rendered depths as the reference on the mask.
+  {
+    id: 'glassbench-2026',
+    title: 'Diagnosing Silent Depth Failures on Transparent Objects',
+    authors: ['Yajan Adhikari'],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2612.22514',
+    url: 'https://arxiv.org/abs/2612.22514v1',
+    type: 'paper',
+  },
   {
     id: 'hauser-planar-inverse',
     title: 'Robotic Systems, Chapter 6. Inverse Kinematics',
