@@ -1,11 +1,11 @@
 ---
 title: "Generalization"
-description: "Generalization is how well a robot policy works in rooms, objects and robots it never trained on, and why no law yet predicts it."
+description: "How researchers test a robot in a new kitchen, what counts as a new task and why a training curve cannot predict success at home."
 domain: frontier
 slug: generalization
 order: 3
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-18"
 citations:
   - gen-1-6-2026
   - pi05-2025
@@ -68,20 +68,23 @@ import { EgoScaleScaling } from '@/components/interactive/egoscale-scaling';
 import { HelixZeroShotSuccess } from '@/components/interactive/helix-zero-shot-success';
 import { SceneSplit } from '@/components/interactive/scene-split';
 
-A robot policy generalizes when it performs well in rooms, clutter and objects it never trained on, despite the <Term id="distribution-shift">distribution shift</Term> and without new data from those places <Cite id="droid-2024" />. Generalization decides whether one learned policy can work in every home or must be retrained for each.
+A robot policy generalizes when a skill it learned still works after something changes. A robot trained to put dishes away might face a new kitchen, a new kind of dish or both. The test has to specify which change, or <Term id="distribution-shift">distribution shift</Term>, the robot faces <Cite id="droid-2024" />.
 
 <Image id="droid-cook-lentils-rollouts-2024" />
 
-Robot data comes from few places. According to DROID's authors, even the most general policies are "mostly trained on data collected in a small number of environments" <Cite id="droid-2024" />.
-
 <span id="what-pi05-demonstrated" />
-## π0.5 cleaned three unseen homes, trained mostly on other data
+<span id="π05-cleaned-three-unseen-homes-trained-mostly-on-other-data" />
+## Did the robot train in this kitchen?
 
-Physical Intelligence's <Term id="vision-language-action-model">vision-language-action model</Term> π0.5 cleaned kitchens and bedrooms in homes it had never seen. Only about 400 hours of its data came from [mobile robots](/manipulation/mobile-manipulation/) in real homes. A model trained on the test homes themselves scored about the same as the 104-location model that never saw them <Cite id="pi05-2025" />.
+Physical Intelligence tested its <Term id="vision-language-action-model">vision-language-action model</Term> π0.5 in three real homes left out of training. The researchers scored the [mobile robots](/manipulation/mobile-manipulation/) on progress. Putting half the dishes in the sink earned about half the points for that task <Cite id="pi05-2025" />.
+
+In a separate experiment in mock rooms, the team varied the number of training locations from 3 to 104. On four chores, the model trained in 104 other locations scored about as well on average as a comparison model trained in the test rooms themselves <Cite id="pi05-2025" />.
+
+Suppose each shape below stands for a kitchen. Switch from “Scene 4 only” to “One swap.” How many test recordings still show a kitchen the robot has never seen?
 
 <SceneSplit initialSplit="holdout" className="my-6" />
 
-<FigureReuse className="-mt-4" href="/data-hardware/robot-learning-stack/" page="The Robot Learning Stack">Here the rack shows what unseen has to mean: every card from the test homes is held out of training. The split is taught in</FigureReuse>
+<FigureReuse className="-mt-4" href="/data-hardware/robot-learning-stack/" page="The Robot Learning Stack">To test a new home, group its kitchen and bedrooms together. See the split rule in</FigureReuse>
 
 ## Knowing what is easier than knowing how
 
@@ -127,7 +130,7 @@ GEN-1.5 learns from one short demonstration <Cite id="gen-1-5-2026" />, and Gemi
 <span id="what-these-results-do-not-demonstrate" />
 ## None of these results shows reliable, unaided success in unseen homes
 
-π0.5's headline results come from three held-out homes with ten trials per task in each <Cite id="pi05-2025" />. GEN-1 reported 99% <Term id="success-rate">success</Term> on fine-tuned tasks <Cite id="generalist-gen1-2026" />. Neither showed 95% success on a wide range of tasks in new environments ([The Reliability Gap](/frontier/reliability-gap/)).
+Ten trials per task in each of three homes give repeated measurements at just three addresses <Cite id="pi05-2025" />. GEN-1 reported 99% <Term id="success-rate">success</Term> on fine-tuned tasks <Cite id="generalist-gen1-2026" />. Neither showed 95% success on a wide range of tasks in new environments ([The Reliability Gap](/frontier/reliability-gap/)).
 
 | Benchmark | What changed in simulation |
 | --- | --- |
@@ -143,7 +146,8 @@ Physics transfers worse than meaning, because new objects bring new contact ([De
 
 <span id="the-scaling-evidence-and-what-it-measures" />
 <span id="egoscales-law-holds-from-1k-to-20k-hours-of-human-video" />
-## Scaling laws predict proxies, not success in unseen homes
+<span id="scaling-laws-predict-proxies-not-success-in-unseen-homes" />
+## What does a scaling law predict?
 
 EgoScale collected 20,854 hours of action-labeled <Term id="egocentric-video">first-person human video</Term> and trained five models on 1,000 to 20,000 hours. More video lowered the error in predicting wrist and hand motion on held-out recordings. After robot training, average task completion on hardware rose from 0.30 to 0.71 across those scales <Cite id="egoscale-2026" />.
 

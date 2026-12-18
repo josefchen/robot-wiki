@@ -5,8 +5,9 @@ domain: world-models
 slug: generative-video
 order: 3
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-18"
 citations:
+  - twintrial-2026
   - cosmos-few-shot-2026
   - r3m-2022
   - cosmos-3-2026
@@ -155,11 +156,11 @@ The Interactive World Simulator (IWS) is a <Term id="latent-dynamics">latent dyn
 
 ## Some video simulators rank policies in real-world order, others do not
 
-A simulator that orders policies as real trials do picks the best one before any robot runs. Pearson r = 1 is a perfect match.
+Suppose three policies succeed on 20%, 40% and 80% of real attempts and a simulator predicts 10%, 20% and 40%. It ranks them correctly, with a Pearson correlation of 1, even though every estimate is half the real rate. Checking [individual trials](/world-models/evaluation/#paired-trials) takes a separate test <Cite id="twintrial-2026" />.
 
 <RowComparison>
 
-| Simulator | Checked against | Agreement with reality |
+| Simulator | Checked against | Result |
 | --- | --- | --- |
 | RoboWorld (2026), scored by GPT-4o | 8 RoboArena policies, 4,186 rollouts | Pearson r = 0.989 <Cite id="roboworld-2026" /> |
 | Runway GWM-Robotics (February 2026), human graders | 8 RoboArena policies, 1,450 rollouts | Pearson r = 0.95 on progress scores <Cite id="runway-gwm-robotics-eval-2026" /> |

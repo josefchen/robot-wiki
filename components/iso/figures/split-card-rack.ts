@@ -1,5 +1,5 @@
 /**
- * The split card rack for SplitRiffle, drawn with the isometric kit.
+ * The split card rack for SceneSplit, drawn with the isometric kit.
  *
  * The object is the explanation: twenty episode cards stand in a channel,
  * five recorded in each of four scenes, and each card is printed with its
@@ -7,9 +7,8 @@
  * split definition: wherever it has a hole, a lift pin rises through it and
  * raises that card against the test rail (the one lit part). The raised
  * cards are the test set; the cards left in the channel are the training
- * set. A random split raises cards from three or four scenes, and each of
- * those scenes still has cards down in training; holding out scene 4 raises
- * that whole group and leaves no card of its shape behind.
+ * set. The seeded draw mixes three scenes. A whole-scene split raises all
+ * five hexagons. Swapping one for a triangle leaves both shapes in training.
  *
  * World units are about a millimetre: x along the channel, y toward the
  * viewer, z up. Every static path is built once here; the cards and their
@@ -48,7 +47,7 @@ export const ELEVATION = 30;
 export const SCENES = 4;
 export const PER_SCENE = 5;
 export const EPISODES = SCENES * PER_SCENE;
-/** The test set's size in both splits: a quarter of the episodes. */
+/** The test set's size in all three splits: a quarter of the episodes. */
 export const TEST_SIZE = 5;
 export const sceneOf = (episode: number) => Math.floor(episode / PER_SCENE) + 1;
 
@@ -77,8 +76,18 @@ export const RANDOM_TEST: readonly number[] = (() => {
 /** Holding out scene 4: its five episodes are the test set. */
 export const HOLDOUT_TEST: readonly number[] = Array.from({ length: PER_SCENE }, (_, k) => (SCENES - 1) * PER_SCENE + k);
 
-export type SplitMode = 'random' | 'holdout';
-export const testSetOf = (mode: SplitMode) => (mode === 'random' ? RANDOM_TEST : HOLDOUT_TEST);
+/** Trade the last recording of scene 4 for the first of scene 3. */
+export const SWAP_TEST: readonly number[] = [(SCENES - 2) * PER_SCENE, ...HOLDOUT_TEST.slice(0, -1)];
+
+const TEST_SETS = { random: RANDOM_TEST, holdout: HOLDOUT_TEST, swap: SWAP_TEST };
+export type SplitMode = keyof typeof TEST_SETS;
+export const testSetOf = (mode: SplitMode) => TEST_SETS[mode];
+
+/** The question is about recordings, so count episodes, not distinct scenes. */
+export function unseenCount(test: readonly number[]): number {
+  const { leaked } = leakOf(test);
+  return test.filter((k) => !leaked.includes(sceneOf(k))).length;
+}
 
 /** The scenes in the test set, and those of them the training set also holds. */
 export function leakOf(test: readonly number[]) {
@@ -271,10 +280,10 @@ screws([[LABEL.x + 4, LABEL.y + LABEL.d / 2, 0.8], [LABEL.x + LABEL.w - 4, LABEL
 
 export const PARTS: readonly Part[] = parts;
 
-/** The selector knob and its pointer, set to a split: back for random, forward for hold-out. */
+/** The selector knob and its pointer, set to a split: one position for each preset. */
 export function knobParts(mode: SplitMode): { knob: SolidPaths; pointer: string } {
   const cx = CHANNEL.x + CHANNEL.w + 8;
-  const a = ((mode === 'random' ? 200 : 340) * Math.PI) / 180;
+  const a = ({ random: 200, holdout: 270, swap: 340 }[mode] * Math.PI) / 180;
   return {
     knob: cyl(cx, 0, 3.4, 18, 3.4, 24, 0.3),
     pointer: onTop([[cx, 0], [cx + 3.2 * Math.cos(a), 3.2 * Math.sin(a)]], 21.4, P),

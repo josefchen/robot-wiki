@@ -6,8 +6,9 @@ slug: evaluation
 order: 7
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-18"
 citations:
+  - twintrial-2026
   - gripworld-2026
   - world-model-survey-2026
   - simpler-2024
@@ -57,34 +58,11 @@ import { EvalShiftTable } from '@/components/mdx/text-tables';
 import { ActionConditioning } from '@/components/interactive/action-conditioning';
 import { WorldModelEvaluationLadder } from '@/components/interactive/world-model-evaluation-ladder';
 
-World-model evaluation measures whether a <Term id="world-model">world model</Term> can back up the robot decision it drives. Perception metrics do not measure this: on Physics-IQ, physical understanding was "unrelated to visual realism" <Cite id="physics-iq-2025" />.
+World-model evaluation tests what a <Term id="world-model">world model</Term> can predict about a robot. A video can look convincing while the gripper misses the object. The Physics-IQ authors found little connection between visual realism and physical understanding <Cite id="physics-iq-2025" />.
 
 <Image id="simpler-real-vs-sim-2024" />
 
 <WorldModelEvaluationLadder className="my-6" />
-
-<SelfCheck
-  prompt="Which result best validates a video world model for choosing between two robot policies?"
-  options={[
-    {
-      value: 'policy-ranking',
-      label: 'Its policy ranking agrees with repeated real trials',
-      why: 'Same task, same resets: if repeated hardware trials separate the two policies and the model orders them the same way, the model is fit for that comparison.'
-    },
-    {
-      value: 'sharpness',
-      label: 'Its frames score highest on perceptual sharpness',
-      why: 'Sharp frames do not show that the model preserves action consequences.'
-    },
-    {
-      value: 'long-video',
-      label: 'It can generate the longest uninterrupted video',
-      why: 'Duration helps only if errors stay bounded and actions stay causal.'
-    }
-  ]}
-  answer="policy-ranking"
-  takeaway="Agreement supports the ranking on the conditions tested. A close or uncertain hardware result can leave the ordering unresolved."
-/>
 
 <span id="start-with-the-intended-use" />
 ## Perception scores miss function, so each use needs its own test
@@ -133,13 +111,13 @@ WorldGym couples a video generator with a vision-language progress assessor, and
 <span id="level-4-policy-ranking" />
 ## Level 4: the best simulators order policies as real trials do
 
-Pearson r measures agreement with real scores, and 1 is perfect. It misses bias: an evaluator that overestimates every policy by ten percentage points still scores r = 1. Mean Maximum Rank Violation (MMRV) measures how badly the evaluator reverses the policy order; lower is better <Cite id="runway-gwm-robotics-eval-2026" />.
+Pearson correlation measures how closely simulated and real scores follow a straight line. If several policies score differently and the simulator adds ten percentage points to every score, the correlation is still 1. Mean Maximum Rank Violation (MMRV) measures the cost of reversing the order of two policies. Lower is better <Cite id="runway-gwm-robotics-eval-2026" />.
 
 WorldEval compared policy checkpoints against physical trials, and SIMPLER runs the same policies in matched simulated and physical scenes <Cite id="worldeval-2025" /> <Cite id="simpler-2024" />. The real anchor itself needs a definition: a pairwise preference vote can favor a run that missed the task <Cite id="roboarena-2025" />.
 
 The STEP sequential test stops collecting real trials once the evidence suffices, saving up to 32% <Cite id="optimal-stopping-2025" />.
 
-| Evaluator | Kind | Agreement with real trials |
+| Evaluator | Kind | Comparison with real trials |
 | --- | --- | --- |
 | Veo, 8 Gemini Robotics checkpoints | World model | MMRV 0.03 on 80 pairs of scenes and instructions in nominal conditions. Veo underpredicted absolute success <Cite id="veo-world-simulator-2025" /> |
 | WorldGym | World model | r = 0.78 <Cite id="worldgym-2025" /> |
@@ -163,7 +141,45 @@ GRIPWorld tested one fixed policy on five tasks, with 20 physical trials and 20 
 | Open the drawer | 16 of 20 | 13 of 20 |
 | Manipulate the green bottle | 9 of 20 | 10 of 20 |
 
-The robot succeeded in 74 of 100 trials and the model predicted 70. The four-point gap hides errors in both directions, such as three fewer drawer openings and three more table wipes. The mean absolute error per task was 12 percentage points.
+The two totals differ by four successes, 74 on hardware and 70 in simulation. The task counts differ by 3, 3, 2, 3 and 1. That works out to an average gap of 2.4 successes per 20 attempts, or 12 percentage points <Cite id="gripworld-2026" />.
+
+<span id="paired-trials" />
+### Which attempts did the model get wrong?
+
+The totals alone cannot show which attempts went wrong. In TwinTrial, the world model Ego-100k generated a replay of each real attempt from the starting images and the robot's recorded motion. In one trial the robot put a green block on a white plate. In the replay the plate stayed empty <Cite id="twintrial-2026" />.
+
+A video judge scored all 419 replays. Averaged over seven tasks, the scores put the three policies in the right order. The operator's labels for individual attempts reveal what that ranking hides <Cite id="twintrial-2026" />.
+
+| Real outcome | Replay passed | Replay failed |
+| --- | ---: | ---: |
+| 278 successes | 92 | 186 |
+| 141 failures | 7 | 134 |
+
+<SelfCheck
+  prompt="Of the attempts the robot actually failed, how often did the replay get credit?"
+  options={[
+    {
+      value: 'all',
+      label: '7 of 419',
+      why: 'That counts false successes among all attempts, including the 278 the robot completed.'
+    },
+    {
+      value: 'failures',
+      label: '7 of 141',
+      why: 'Start with the 141 real failures. The judge passed seven of their replays, about 5%.',
+      cite: 'twintrial-2026'
+    },
+    {
+      value: 'passes',
+      label: '7 of 99',
+      why: 'The judge passed 99 replays. This answers a different question. Of those passes, how many were wrong?'
+    }
+  ]}
+  answer="failures"
+  takeaway="Most mistakes went the other way. The judge failed 186 replays of real successes."
+/>
+
+The replay and the real outcome disagreed 193 times. On the original robot videos, the same judge agreed with the operator 97.1% of the time. These figures apply to replay. A policy acting on generated images can take a different path <Cite id="twintrial-2026" />.
 
 Ranking well is not predicting returns. On LIBERO-Long, three video models each had a relative return error above 50%, while RoboFQE, which estimates returns from recorded trajectories, stayed under 6% <Cite id="robofqe-2026" />.
 
