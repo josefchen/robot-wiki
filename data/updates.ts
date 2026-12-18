@@ -20,6 +20,19 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-18', domain: 'data-hardware', slug: 'hardware-taxonomy', note: 'Why a hand can have more joints than motors.' },
+  { date: '2026-12-18', domain: 'data-hardware', slug: 'tactile-sensing', note: 'How a fingertip feels the weight of three grams.' },
+  { date: '2026-12-18', domain: 'frontier', slug: 'dexterity', note: 'What the price of a humanoid hand covers.' },
+  { date: '2026-12-18', domain: 'world-models', slug: 'jepa', note: 'How clutter and lighting affect simulated grasping.' },
+  { date: '2026-12-18', domain: 'manipulation', slug: 'nvidia-gr00t', note: 'What NVIDIA reported at the N2 preview.' },
+  { date: '2026-12-18', domain: 'classical', slug: 'grasp-planning', note: 'Why a suction cup can seal and still slip.' },
+  { date: '2026-12-18', domain: 'classical', slug: 'perception', note: 'How glass fools a depth camera.' },
+  { date: '2026-12-18', domain: 'frontier', slug: 'generalization', note: 'One swap puts a test kitchen in training.' },
+  { date: '2026-12-18', domain: 'data-hardware', slug: 'robot-learning-stack', note: 'How to check for overlap between training and test scenes.' },
+  { date: '2026-12-18', domain: 'data-hardware', slug: 'data-bottleneck', note: 'When a camera misses the clue behind a successful move.' },
+  { date: '2026-12-18', domain: 'world-models', slug: 'evaluation', note: 'Check the verdicts on 419 paired robot trials.' },
+  { date: '2026-12-18', domain: 'world-models', slug: 'generative-video', note: 'How perfect correlation can hide a large error.' },
+  { date: '2026-12-18', domain: 'manipulation', slug: 'mobile-manipulation', note: 'Separated the home trials from the mock room experiment.' },
   { date: '2026-12-16', domain: 'frontier', slug: 'quadruped-robots', note: 'New overview of quadruped robots' },
   { date: '2026-12-16', domain: 'frontier', slug: 'humanoid-robots', note: 'New overview of humanoid makers, training and deployments.' },
   { date: '2026-12-16', domain: 'data-hardware', slug: 'tactile-sensing', note: 'New overview of robot touch sensors and their measured gains.' },

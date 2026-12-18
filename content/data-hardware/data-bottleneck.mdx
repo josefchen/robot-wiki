@@ -5,8 +5,9 @@ domain: data-hardware
 slug: data-bottleneck
 order: 1
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-18"
 citations:
+  - focus-observability-2026
   - gpt3-2020
   - llama-3-2024
   - fineweb-2024
@@ -212,7 +213,7 @@ Sergey Levine argues that real data stays indispensable for broad generalization
 
 ## Choosing data can beat adding data
 
-Which examples go in matters as much as how many. CAST replayed 64 simulated cube stacks on a real Franka arm: 45 held and 19 failed. It learned to predict replay success and kept a half of the collection that was both likely to work and varied <Cite id="cast-curation-2026" />. Selection cannot supply an action the collection lacks. Recoveries come from collecting expert actions in the states the policy visits <Cite id="dagger-2011" />.
+CAST replayed 64 simulated cube stacks on a real Franka arm: 45 held and 19 failed. It learned to predict replay success and kept the half of the collection that was both likely to work and varied <Cite id="cast-curation-2026" />. Selection cannot supply an action the collection lacks. Recoveries come from collecting expert actions in the states the policy visits <Cite id="dagger-2011" />.
 
 | Study | Training data | Physical result |
 | --- | --- | --- |
@@ -220,3 +221,12 @@ Which examples go in matters as much as how many. CAST replayed 64 simulated cub
 | Xiaomi U1, XR-1 policy | Real demonstrations with camera edits that keep the recorded arm motion | 37 of 45 in unfamiliar layouts, against 5 of 45 without edits <Cite id="xiaomi-u1-edits-2026" /> |
 | RoboExpand, four tasks on three robots | 80 examples per task generated from one recording | 29 of 40, against 30 with real demonstrations and 16 with raw simulator images <Cite id="roboexpand-2026" /> |
 | DataForgeVLA, packaged-snack pick and place | 180 generated clips kept by a vision-language model filter | 16 of 20, against 18 of 20 with 105 real demonstrations <Cite id="dataforgevla-2026" /> |
+
+<span id="what-the-camera-missed" />
+### When should the robot push the plug?
+
+An Ethernet plug can sit just outside the port twice in one attempt. On the way in, the robot should push. After a miss, it may need to back up. A single frame can look the same both times <Cite id="focus-observability-2026" />.
+
+FOCUS checks whether an earlier image or another camera angle changes which move a predictor expects. A big change suggests the robot's usual view leaves out a clue. FOCUS ranks demonstrations with fewer such gaps higher.
+
+Gao and colleagues kept the top 60% and trained for the same number of updates. Success rose by 20.5 percentage points over training on all the data, averaged across both ways of ranking and six tasks. Four tasks used real robots and two used simulation. A random 60% did worse than the full set <Cite id="focus-observability-2026" />.

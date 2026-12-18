@@ -64,7 +64,7 @@
     "minutes": 4
   },
   "manipulation/mobile-manipulation": {
-    "words": 1134,
+    "words": 1122,
     "minutes": 6
   },
   "manipulation/gemini-robotics": {
@@ -72,7 +72,7 @@
     "minutes": 6
   },
   "manipulation/nvidia-gr00t": {
-    "words": 1437,
+    "words": 1456,
     "minutes": 7
   },
   "rl-sim2real/rl-for-robotics": {
@@ -124,12 +124,12 @@
     "minutes": 7
   },
   "world-models/generative-video": {
-    "words": 1714,
+    "words": 1735,
     "minutes": 9
   },
   "world-models/jepa": {
-    "words": 1441,
-    "minutes": 7
+    "words": 1507,
+    "minutes": 8
   },
   "world-models/generative-sim": {
     "words": 1298,
@@ -140,7 +140,7 @@
     "minutes": 8
   },
   "world-models/evaluation": {
-    "words": 1749,
+    "words": 1883,
     "minutes": 9
   },
   "world-models/world-models-vs-simulators": {
@@ -148,7 +148,7 @@
     "minutes": 10
   },
   "data-hardware/data-bottleneck": {
-    "words": 1926,
+    "words": 2056,
     "minutes": 10
   },
   "data-hardware/datasets": {
@@ -156,8 +156,8 @@
     "minutes": 9
   },
   "data-hardware/hardware-taxonomy": {
-    "words": 3568,
-    "minutes": 18
+    "words": 3442,
+    "minutes": 17
   },
   "data-hardware/teleop-rigs": {
     "words": 1917,
@@ -172,7 +172,7 @@
     "minutes": 8
   },
   "data-hardware/robot-learning-stack": {
-    "words": 1344,
+    "words": 1417,
     "minutes": 7
   },
   "data-hardware/data-market": {
@@ -188,7 +188,7 @@
     "minutes": 6
   },
   "data-hardware/tactile-sensing": {
-    "words": 1156,
+    "words": 1208,
     "minutes": 6
   },
   "data-hardware/actuators-and-motors": {
@@ -212,12 +212,12 @@
     "minutes": 11
   },
   "classical/grasp-planning": {
-    "words": 1422,
-    "minutes": 7
+    "words": 1540,
+    "minutes": 8
   },
   "classical/perception": {
-    "words": 1841,
-    "minutes": 9
+    "words": 1926,
+    "minutes": 10
   },
   "classical/scene-representation": {
     "words": 2020,
@@ -244,11 +244,11 @@
     "minutes": 7
   },
   "frontier/dexterity": {
-    "words": 2026,
+    "words": 2088,
     "minutes": 10
   },
   "frontier/generalization": {
-    "words": 1607,
+    "words": 1619,
     "minutes": 8
   },
   "frontier/competing-theses": {
@@ -272,7 +272,7 @@
     "minutes": 6
   },
   "frontier/quadruped-robots": {
-    "words": 1092,
+    "words": 1095,
     "minutes": 5
   },
   "adjacent/autonomous-vehicles": {

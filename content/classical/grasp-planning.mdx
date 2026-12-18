@@ -1,12 +1,13 @@
 ---
 title: "Grasp Planning"
-description: "How a robot decides where its fingers touch and how hard they press, from friction cones and force closure to learned grasp planners."
+description: "How a robot chooses where to grip, how hard to squeeze and where a suction cup can seal and support the load."
 domain: classical
 slug: grasp-planning
 order: 5
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-18"
 citations:
+  - dexnet-3-2017
   - mujoco-friction-bound-2026
   - murray-li-sastry-1994
   - modern-robotics-2017
@@ -67,7 +68,7 @@ import { GraspWrenchLab } from '@/components/interactive/grasp-wrench-lab';
 
 import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
-Grasp planning chooses where the fingers touch an object and how hard they press, so the object cannot slip or twist free <Cite id="bicchi-kumar-2000" />. Its central test, <Term id="force-closure">force closure</Term>, asks whether the contacts can balance a push or twist in every direction, given enough squeeze <Cite id="modern-robotics-2017" />.
+Grasp planning chooses where a gripper should touch an object and what forces will keep it from slipping or twisting free <Cite id="bicchi-kumar-2000" />. For fingers, <Term id="force-closure">force closure</Term> asks whether enough squeeze can resist a push or twist in any direction <Cite id="modern-robotics-2017" />.
 
 <Image id="care-o-bot-grasping-2010" />
 
@@ -136,12 +137,21 @@ The nominal score barely predicts success. In FIRMGrasp's simulated shake test o
 
 Other scores weight the task. A task wrench ellipsoid favors the forces a job needs, such as a strong pull on a handle <Cite id="li-sastry-1988" />. Pyramid resolution shifts $\varepsilon$ <Cite id="pokorny-kragic-2013" />, wrench subsets cut its cost <Cite id="kirkpatrick-mishra-yap-1992" />, and FRoGGeR optimizes a minimum-weight score instead <Cite id="frogger-2023" />. Rubert and colleagues compared metrics by how well they predict real lifts <Cite id="rubert-grasp-metrics-2017" />.
 
-## Learned grasping is trained on these tests
+<span id="suction-grasps" />
+## A suction cup can seal and still lose the load
+
+A suction cup needs an unbroken seal around its rim. It also has to resist the twist from the object's weight. Dex-Net 3.0 checks both before choosing where the cup should land <Cite id="dexnet-3-2017" />.
+
+Imagine lifting a flat lid that weighs 10 newtons. Place the cup 5 cm to one side of the center of mass and gravity exerts 0.5 newton meters of torque about the cup. Halving that offset halves the torque. Moving the cup over a ridge could spoil the seal even closer to the center <Cite id="murray-li-sastry-1994" /> <Cite id="dexnet-3-2017" />.
+
+<span id="learned-grasping-is-trained-on-these-tests" />
+## How planners learn from simulated grasps
 
 Dex-Net 2.0 labeled 6.7 million synthetic depth images as good when expected $\varepsilon$ exceeded 0.002 under pose and friction uncertainty. Choosing the most robust grasp that was also collision-free and [reachable](/classical/kinematics/), it succeeded in 94% of 100 trials on 40 novel household objects <Cite id="dexnet-2-2017" />.
 
 | System | Reported result |
 | --- | --- |
+| Dex-Net 3.0 | Suction succeeded on 98% of attempts with simple objects and 58% with objects that offered few suction sites <Cite id="dexnet-3-2017" /> |
 | Dex-Net 4.0 (2019) | Cleared bins of up to 25 novel objects with over 95% reliability, over 300 mean picks per hour <Cite id="dexnet-4-2019" /> |
 | Contact-GraspNet (2021) | Trained on 17 million simulated grasps; over 90% success on unseen objects in clutter <Cite id="contact-graspnet-2021" /> |
 | AnyGrasp (2022) | Cleared bins of over 300 unseen objects, 93.3% success, over 900 mean picks per hour <Cite id="anygrasp-2022" /> |

@@ -5,8 +5,9 @@ domain: classical
 slug: perception
 order: 6
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-18"
 citations:
+  - glassbench-2026
   - molmo3-report-2026
   - so101-illuminance-2026
   - lumibench-2026
@@ -125,18 +126,25 @@ Stereo triangulates features matched between two images, so a blank wall defeats
 
 </ColumnComparison>
 
-Neither datasheet states accuracy on transparent or shiny surfaces, where depth breaks <Cite id="realsense-d400-datasheet-2026" /> <Cite id="photoneo-phoxi-l-2026" />. A surface lost from one viewpoint can reappear from another <Cite id="azure-kinect-depth-docs-2026" />.
+<Image id="kinect-xbox-one-sensor" />
+
+Accuracy on a white target tells little about glass or polished metal <Cite id="realsense-d400-datasheet-2026" /> <Cite id="photoneo-phoxi-l-2026" />. A surface lost from one viewpoint can reappear from another <Cite id="azure-kinect-depth-docs-2026" />.
 
 | Surface | What goes wrong |
 | --- | --- |
-| Transparent | Reads as a noisy copy of the surface behind; ClearGrasp rebuilds depth from predicted normals, masks and edges <Cite id="cleargrasp-2020" /> |
+| Transparent | The camera can see the surface behind the object. ClearGrasp estimates depth from surface angles, masks and edges <Cite id="cleargrasp-2020" /> |
 | Shiny | Saturates the image; the D400f lists this as mitigated <Cite id="realsense-d400-datasheet-2026" /> |
 | Dark | Signal too weak, so Azure Kinect discards the pixel <Cite id="azure-kinect-depth-docs-2026" /> |
 | Fences, wire grids | Two equally good stereo matches, rejected as zero depth <Cite id="realsense-tuning-2026" /> |
 
-<Image id="kinect-xbox-one-sensor" />
+<span id="glass-depth" />
+### A camera can see the table through the glass
 
-Learned models now estimate depth from ordinary images.
+A depth camera can leave a hole where a glass stands or report a distance all the way to the table. A filter that fills holes leaves that second error in place.
+
+GlassBench checked 2,049 TransCG images from a RealSense L515. Just 4.4% of pixels on transparent objects lacked a depth reading. Of the remaining readings, 68.6% missed the reference depth by more than 5%. Among those wrong readings, the median error was 5.8 cm too far <Cite id="glassbench-2026" />.
+
+### Depth from an ordinary camera
 
 | Model | What it does |
 | --- | --- |

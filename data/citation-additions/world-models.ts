@@ -6,6 +6,19 @@
 import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
+  // Open loop. Tables S2 and S10 give 278 of 419 and 186 of 278.
+  // Table 3 gives 53.9% agreement (226 of 419) and 5.0% of 141 failures.
+  // The three-policy ranking is in S5, separate from Table 3's 21 cells.
+  {
+    id: 'twintrial-2026',
+    title: 'Correlation Is Not Agreement: Rethinking World Models as Robot Policy Evaluators',
+    authors: ['Qin Zhao', 'Haobo Li', 'Yanhong Zeng', 'Xinyang Wang', 'Zeyu Lou', 'Yujun Shen', 'Bo Dai'],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2612.26425',
+    url: 'https://arxiv.org/abs/2612.26425v1',
+    type: 'paper',
+  },
   {
     id: 'robotzero-2026',
     title: 'RobotZero: Learning Embodiment-Agnostic Action-Contact World Modeling from Human Videos',

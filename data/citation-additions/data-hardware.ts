@@ -6,6 +6,17 @@
 import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
+  // Figure 4 and sections 5.1, 5.3 and 5.5. Both variants, macro average over six tasks.
+  {
+    id: 'focus-observability-2026',
+    title: 'What Your Policy Cannot See: Robot Data Curation via Observability Estimation',
+    authors: ['Tian Gao', 'Zhengxu Yan', 'Anubha Mahajan', 'Rohan Tan Bhowmik', 'Joey Hejna', 'Dorsa Sadigh', 'Chelsea Finn'],
+    year: 2026,
+    venue: 'arXiv preprint',
+    arxiv: '2612.29411',
+    url: 'https://arxiv.org/abs/2612.29411v1',
+    type: 'paper',
+  },
   {
     id: 'libero-plus-cvpr-2026',
     title: 'LIBERO-Plus: A Progressive Robustness Benchmark for Visual-Language-Action Models',

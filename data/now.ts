@@ -35,7 +35,7 @@ export type {
   TrajectoryUnit,
 } from './schemas/now.ts';
 
-export const NOW_AS_OF = '2026-12-15';
+export const NOW_AS_OF = '2026-12-18';
 
 /** The first day the developments list covers. */
 export const DEVELOPMENTS_FROM = '2026-10-22';
@@ -617,6 +617,36 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 ];
 
 export const DEVELOPMENTS: readonly Development[] = [
+  {
+    id: 'focus-camera-view', date: '2026-12-17', area: 'models',
+    what: 'FOCUS kept 60% of demonstrations by checking what the robot could see.',
+    means: 'Success rose by 20.5 percentage points over training on the full set, averaged across two selection methods and six tasks. A random cut hurt performance',
+    doesNotMean: 'Four tasks ran on hardware and two in simulation. The team trained one policy per condition',
+    sourceUrl: 'https://arxiv.org/html/2612.29411v1#S5.F4',
+    sourceTitle: 'FOCUS, figure 4 and section 5.3 (Gao and colleagues)',
+    sourceType: 'primary', wording: 'averaged across tasks and variants',
+    reading: { href: '/data-hardware/data-bottleneck/#what-the-camera-missed', label: 'When should the robot push the plug?' },
+  },
+  {
+    id: 'twintrial-replays', date: '2026-12-16', area: 'models',
+    what: 'Ego-100k ranked three policies correctly but missed 193 of 419 individual verdicts in TwinTrial.',
+    means: 'The video judge counted 186 real successes as failures in replay. It gave credit for seven failed attempts',
+    doesNotMean: 'The replays follow measured robot motion. A policy choosing its next move from the generated video can take a different path',
+    sourceUrl: 'https://arxiv.org/html/2612.26425v1#S4.T3',
+    sourceTitle: 'TwinTrial, figure 1 and tables 3, S2, S5 and S10 (Zhao and colleagues)',
+    sourceType: 'primary', wording: 'almost all false failures',
+    reading: { href: '/world-models/evaluation/#paired-trials', label: 'Which replays were wrong?' },
+  },
+  {
+    id: 'glassbench-depth', date: '2026-12-14', area: 'models',
+    what: 'In GlassBench, a depth camera often measured the surface behind the glass.',
+    means: 'On transparent objects in 2,049 TransCG images, the RealSense L515 returned a depth for 95.6% of pixels. Of those readings, 68.6% missed by more than 5%',
+    doesNotMean: 'These figures describe pixels on transparent objects. They give no failure rate for robot grasps',
+    sourceUrl: 'https://arxiv.org/html/2612.22514v1#S4.T1',
+    sourceTitle: 'GlassBench, table I (Adhikari)',
+    sourceType: 'primary', wording: '68.6% of what it returns is wrong',
+    reading: { href: '/classical/perception/#glass-depth', label: 'A camera can see the table through the glass' },
+  },
   {
     id: 'atomharness-calls', date: '2026-12-14', area: 'models',
     what: 'On ten simulated tasks, AtomHarness averaged 9.2 GPT-6 Astra calls per attempt versus 29.8 for Harness VLA.',

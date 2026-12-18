@@ -5,7 +5,7 @@ domain: frontier
 slug: dexterity
 order: 2
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-18"
 citations:
   - seeingtouch-2026
   - guided-vtla-2026
@@ -176,17 +176,18 @@ Touch does not finish the job. [Gemini Robotics](/manipulation/gemini-robotics/)
 <span id="five-hands-five-bets" />
 ## Every hand trades articulation, touch and price differently
 
-| Hand | Articulation | Sensing | Price |
-| --- | --- | --- | --- |
-| Tesla Optimus V3 | 22 <Term id="degrees-of-freedom">degrees of freedom</Term>, tendon-driven, proposed <Cite id="teslarati-optimus-hand-2026" /> | | |
-| Shadow Dexterous Hand | Research benchmark for two decades | Over 100 sensors at up to 1 kHz <Cite id="shadow-dexterous-hand-2026" /> | €110,000 with support, 2022 <Cite id="shadow-hand-cost-2022" /> |
-| Sanctuary Phoenix | 21 degrees of freedom, hydraulic <Cite id="sanctuary-inhand-2024" /> | About 5 mN, reported <Cite id="robozaps-phoenix-2026" /> | |
-| Boston Dynamics Atlas | 13 actuated, built to simulate accurately for RL <Cite id="bd-atlas-hand-2026" /> | Palm and fingertips | |
-| Figure 02 | 16 per hand <Cite id="figure-02-2024" /> | | |
-| Figure 03 | | Senses objects as light as 3 g <Cite id="figure-03-2025" /> | |
-| Unitree H2 Plus | Five-fingered Sharpa hands <Cite id="unitree-h2-plus-announcement" /> | | On request <Cite id="unitree-h2-plus-store" />; base H2 \$29,900 <Cite id="unitree-h2-2026" /> |
+An extra joint can help a finger wrap around a key. A sensor can tell the controller when the key starts to slip. A count of <Term id="degrees-of-freedom">degrees of freedom</Term> describes only the first capability. The same motion can have another use. Researchers at ETH Zurich made a 738 g WUJI hand crawl on its fingers <Cite id="fingers-as-legs-2026" />.
 
-Musk said of the Optimus V3 hand "this one didn't actually work" <Cite id="droids-optimus-v3-hand-2026" /> and tied outside Optimus deliveries around the end of 2027 to fixing it <Cite id="tesla-q3-2026-call" />. A hand can also be the whole robot: at ETH Zurich, a 738 g WUJI hand crawls on its fingers <Cite id="fingers-as-legs-2026" />.
+| Hand | What can move or sense contact? |
+| --- | --- |
+| Shadow Dexterous Hand | 20 motors drive 24 joints. Over 100 sensors sample at up to 1 kHz <Cite id="shadow-dexterous-hand-2026" />. |
+| Sanctuary Phoenix | A hydraulic hand with 21 degrees of freedom <Cite id="sanctuary-inhand-2024" />. Fingerpads can detect slip, according to RoboZaps <Cite id="robozaps-phoenix-2026" />. |
+| Boston Dynamics Atlas | 13 actuated degrees of freedom, with pressure sensors in the palm and fingertips <Cite id="bd-atlas-hand-2026" />. |
+| Figure 02 and 03 | Figure lists 16 degrees of freedom per hand for 02 <Cite id="figure-02-2024" />. For 03 it reports fingertip sensitivity to the weight of 3 g <Cite id="figure-03-2025" />. |
+
+Tesla described a 22-degree-of-freedom tendon drive for Optimus V3 <Cite id="teslarati-optimus-hand-2026" />. Elon Musk later said the design failed <Cite id="droids-optimus-v3-hand-2026" /> and tied outside deliveries to fixing it <Cite id="tesla-q3-2026-call" />.
+
+A 2022 quote of €110,000 covered a Shadow hand with support <Cite id="shadow-hand-cost-2022" />. Unitree's \$29,900 buys a base H2 robot <Cite id="unitree-h2-2026" />. The H2 Plus with five-fingered Sharpa hands <Cite id="unitree-h2-plus-announcement" /> requires a separate quote <Cite id="unitree-h2-plus-store" />.
 
 <span id="in-hand-manipulation" />
 ## In-hand manipulation separates a hand from a gripper

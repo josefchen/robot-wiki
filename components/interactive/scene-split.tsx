@@ -30,43 +30,31 @@ import {
   sceneOf,
   stripHoles,
   testSetOf,
+  unseenCount,
   type Part,
   type SplitMode,
 } from '@/components/iso/figures/split-card-rack';
 
-/**
- * SceneSplit: why a test set must hold out whole scenes, drawn as a split
- * card rack (components/iso/figures/split-card-rack.ts).
- *
- * Twenty episode cards stand in a channel, five recorded in each of four
- * scenes, each printed with its scene's shape. A punched program strip is
- * the split definition: under every hole a lift pin raises that card
- * against the test rail (the one lit part). A random split of episodes
- * raises cards from several scenes, and each of those scenes still has
- * cards down in training, so the test checks scenes the model has seen.
- * Holding out scene 4 raises its whole group and leaves no card of its
- * shape in training. Picking a split, or "Run the split", drops the cards
- * and raises the new test set one card at a time; reduced motion jumps.
- * Reset, in "Adjust more", stops a run and puts the rack back as served:
- * the starting split (random unless the mount asks for the held-out one),
- * its test cards raised.
- *
- * Schematic: twenty illustrative episodes and one seeded random draw. The
- * rule is the article's: split by the factor you claim to generalize across.
- */
+/** Compare the same five test slots across a seeded draw, a held-out
+ * scene and a one-card exchange. Only the changed cards move between
+ * splits. Replay and reduced motion end on the same five raised cards. */
 
 export const SPLITS: readonly Preset<SplitMode>[] = [
-  { id: 'random', label: 'Random episodes' },
-  { id: 'holdout', label: 'Hold out scene 4' },
+  { id: 'random', label: 'Random draw' },
+  { id: 'holdout', label: 'Scene 4 only' },
+  { id: 'swap', label: 'One swap' },
 ];
 
-const scenesWord = (count: number) => (count === 1 ? '1 scene' : `${count} scenes`);
 export function readoutFor(mode: SplitMode): string {
-  const { testScenes, leaked } = leakOf(testSetOf(mode));
-  return mode === 'random'
-    ? `Random episodes · test cards from ${scenesWord(testScenes.length)} · ${leaked.length === testScenes.length ? `all ${leaked.length}` : leaked.length} also in training`
-    : `Scene 4 held out · test cards from ${scenesWord(testScenes.length)} · ${leaked.length === 0 ? 'none' : leaked.length} in training`;
+  const test = testSetOf(mode);
+  return `${unseenCount(test)} of ${test.length} test recordings come from an unseen scene.`;
 }
+
+const explanations: Record<SplitMode, string> = {
+  random: 'This draw picks recordings from three scenes. All three also appear in training.',
+  holdout: 'All five crosses are up, so the robot has no training recordings from scene 4.',
+  swap: 'Swap one cross for a triangle and both shapes appear in training and testing.',
+};
 
 /** How long the run takes to drop every card, then the gap before and between each test card's lift, in seconds. */
 const DROP_S = 0.35;
@@ -141,7 +129,7 @@ export function SceneSplit({
     });
   };
 
-  const start = (next: SplitMode) => {
+  const start = (next: SplitMode, replay = false) => {
     cancelAnimationFrame(frame.current);
     const from = [...lifts.current];
     if (typeof window.matchMedia === 'function' && asksForStillness()) {
@@ -149,13 +137,16 @@ export function SceneSplit({
       place(lifts.current);
       return;
     }
+    const target = restLifts(next);
     let begin = 0;
     const tick = (now: number) => {
       if (!begin) begin = now;
       const t = (now - begin) / 1000;
-      lifts.current = from.map((share, k) => liftAt(k, t, next, share));
+      lifts.current = from.map((share, k) =>
+        replay ? liftAt(k, t, next, share) : share + (target[k] - share) * smooth(t / RAISE_S),
+      );
       place(lifts.current);
-      if (t < RUN_S) frame.current = requestAnimationFrame(tick);
+      if (t < (replay ? RUN_S : RAISE_S)) frame.current = requestAnimationFrame(tick);
       else frame.current = 0;
     };
     frame.current = requestAnimationFrame(tick);
@@ -180,20 +171,20 @@ export function SceneSplit({
     <InstrumentFigure
       figureId="scene-split"
       className={className}
-      kicker="Splitting by scene"
-      heading="Test on scenes the model never trained on"
+      kicker="Training and testing"
+      heading="Has the robot seen this scene?"
       controls={
         <div className="flex flex-wrap items-end gap-x-6 gap-y-1">
-          <PresetGroup label="The split" presets={SPLITS} value={mode} onChange={choose} testId="split-mode" />
+          <PresetGroup label="Five test recordings" presets={SPLITS} value={mode} onChange={choose} testId="split-mode" />
           <FigureReplayButton
             type="button"
             data-brand-control-id="control:secondary-action"
             data-pagefind-ignore
             data-testid="split-run"
             onMotionReduced={() => start(mode)}
-            onClick={() => start(mode)}
+            onClick={() => start(mode, true)}
           >
-            Run the split
+            Replay split
           </FigureReplayButton>
         </div>
       }
@@ -201,7 +192,7 @@ export function SceneSplit({
       stage={
         <AnatomyStage
           viewWidth={WIDTH}
-          hint="Raised against the lit rail: the test set; a card's shape is its scene"
+          hint="Raised cards mark tests, lower cards mark training. Matching shapes mean the same scene."
           readout={readoutFor(mode)}
           status="Schematic"
           data-testid="split-stage-frame"
@@ -210,11 +201,7 @@ export function SceneSplit({
             width={WIDTH}
             height={HEIGHT}
             label="Episode cards grouped by training and test scene"
-            description={
-              mode === 'random'
-                ? `Twenty episode cards stand in a channel, five from each of four scenes, each printed with its scene's shape. A random split raises ${TEST_SIZE} cards, from ${scenesWord(testScenes.length)}, against the test rail; each of those scenes still has cards down in training.`
-                : `Twenty episode cards stand in a channel, five from each of four scenes, each printed with its scene's shape. Holding out scene 4 raises all ${PER_SCENE} of its cards against the test rail and leaves none of its shape in training.`
-            }
+            description={explanations[mode]}
             describedBy={drawingId}
           >
             <defs>
@@ -244,7 +231,9 @@ export function SceneSplit({
                       </g>
                       <g ref={(el) => { cardRefs.current[k] = el; }} transform={liftShift(initial[k])}>
                         <Solid paths={card.card} tone="hi" />
-                        <Line d={card.print} tone="hi" />
+                        {test.includes(k)
+                          ? <path d={card.print} fill="var(--anatomy-hi)" />
+                          : <Line d={card.print} tone="hi" />}
                         <Line d={card.rules} tone="faint" free />
                       </g>
                     </g>
@@ -255,18 +244,20 @@ export function SceneSplit({
           </IsoFigure>
         </AnatomyStage>
       }
-      caption="Hold out whole scenes; a random split leaves every test scene in training."
+      caption={explanations[mode]}
       method={
         <>
           <p id={drawingId}>
-            The rack is schematic: {EPISODES} episodes, {PER_SCENE} recorded in each of {SCENES} scenes, and a test set
-            of {TEST_SIZE}. Of the {RANDOM_DRAWS.toLocaleString('en-US')} ways to draw {TEST_SIZE} test episodes, only{' '}
-            {DRAWS_HOLDING_A_SCENE_OUT} take a whole scene.
+            Each card represents one of {EPISODES} recordings, {PER_SCENE} per scene. The four shapes stand for scenes
+            1 to {SCENES}, from left to right. Each split raises {TEST_SIZE} cards. A scene counts as unseen only if
+            every card with its shape is raised.
           </p>
           <p data-testid="split-summary">
-            {mode === 'random'
-              ? `This split: test scenes ${testScenes.join(', ')}; also in training: ${leaked.join(', ')}.`
-              : `This split: test scene ${testScenes.join(', ')}; also in training: none.`}
+            Test scenes: {testScenes.join(', ')}. Scenes also in training: {leaked.join(', ') || 'none'}.
+          </p>
+          <p>
+            The random draw stays fixed for comparison. Only {DRAWS_HOLDING_A_SCENE_OUT} of the{' '}
+            {RANDOM_DRAWS.toLocaleString('en-US')} possible sets of {TEST_SIZE} cards contain a whole scene.
           </p>
         </>
       }
