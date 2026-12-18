@@ -5,7 +5,7 @@ domain: data-hardware
 slug: tactile-sensing
 order: 11
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-18"
 citations:
   - paxton-iros-2026
   - robomind-2-2025
@@ -86,19 +86,19 @@ ReSkin adds a replaceable magnetic skin to a robot fingertip <Cite id="reskin-20
 
 Robot makers now build touch in. Boston Dynamics' Atlas hand carries fingertip and palm pressure sensors <Cite id="bd-atlas-hand-2026" />, and Figure's Helix 02 reads fingertip tactile sensors <Cite id="helix-02-2026" />. Robbyant's open LingBot-Touch model maps piezoresistive, magnetic and visuotactile signals into one representation <Cite id="lingbot-touch-2026" />, pretrained on nearly 5,000 hours <Cite id="lingbot-touch-release-2026" />.
 
-| Sensor or hand | What the source states | Price or access |
+Consider a jar lid turning between two fingers. Did the skin begin to slide, or did it twist with the lid? GelSlim 3.0 measures shape, force distribution and the onset of slip <Cite id="gelslim3-2021" />. AllSight estimates contact position, force and twisting torque on a rounded finger <Cite id="allsight-2023" />.
+
+| Sensor or hand | What it senses | Price or access |
 | --- | --- | --- |
-| DIGIT (Meta FAIR) | Open fingertip sensor <Cite id="digit-sensor-2020" /> | \$350 <Cite id="tactile-outlook-2025" /> |
-| GelSight Mini | | \$500 <Cite id="tactile-outlook-2025" /> |
+| DIGIT (Meta FAIR) | Open optical fingertip sensor <Cite id="digit-sensor-2020" /> | \$350 <Cite id="tactile-outlook-2025" /> |
+| GelSight Mini | Optical fingertip sensor | \$500 <Cite id="tactile-outlook-2025" /> |
 | Digit 360 | About 8.3 million sensing points; pressing and sliding forces resolved to 1.01 and 1.27 mN in the most sensitive region tested <Cite id="digit-360-2024" /> | Made by GelSight under a Meta partnership announced in October 2024 <Cite id="meta-fair-touch-2024" /> |
-| GelSlim 3.0 | Shape, force distribution and the onset of slip in a compact finger <Cite id="gelslim3-2021" /> | |
-| AllSight | Contact position, forces and torsion on a rounded finger <Cite id="allsight-2023" /> | |
 | ORCA v2.1 Touch hand | 363 sensing locations across five fingertips, forces down to 0.1 N <Cite id="orca-v21-touch-sheet" /> | From \$6,100; sensor modules and firmware proprietary <Cite id="orca-v2-models" /> |
 | Unitree Dex5-1 hand | 94 tactile sensors; 20 DoF, 16 active <Cite id="unitree-dex5-1-2026" /> | Sold standalone <Cite id="unitree-dex5-1-2026" /> |
 | Unitree Dex3-1 hand | Optional tactile array <Cite id="unitree-g1-2026" /> | Option on the G1 EDU <Cite id="unitree-g1-2026" /> |
-| Sanctuary Phoenix | Fingerpads reportedly sense about 5 mN; a human finger senses roughly 3 mN <Cite id="robozaps-phoenix-2026" /> | |
-| Figure 03 hand | Senses objects as light as 3 g, company-stated <Cite id="figure-03-2025" /> | |
 | Sharpa Wave hand | 22 active DoF, high-resolution touch <Cite id="sharpa-wave-2026" /> | Price on inquiry <Cite id="sharpa-wave-2026" /> |
+
+Figure says a Figure 03 fingertip can feel the weight of 3 g <Cite id="figure-03-2025" />. Under Earth's gravity that is about 29 millinewtons if one fingertip supports the whole load. RoboZaps reports about 5 millinewtons for a Phoenix fingerpad <Cite id="robozaps-phoenix-2026" />. Ranking the sensors would require the same contact area, force direction and test procedure.
 
 ## Touch data is scarce next to camera data
 
@@ -118,7 +118,7 @@ Predicting contact, ForeTac kept a physical chip grasp within force limits in 14
 
 T-Rex, a touch-reading <Term id="vision-language-action-model">vision-language-action model</Term>, beat its strongest baseline by over 30% on 12 delicate-force tasks <Cite id="t-rex-2026" />. Robbyant reports that LingBot-Touch raised four policies by 14 to 26 points <Cite id="lingbot-touch-release-2026" />.
 
-Touch does not finish the job. Gemini Robotics 2 drives a tactile 22-degree-of-freedom SharpaWave hand. It unscrewed a light bulb in 92% of attempts but reached 32 to 44% on other [multi-finger tasks](/frontier/dexterity/) <Cite id="gemini-robotics-2-2026" />.
+Even with the same tactile hand, [multi-finger tasks](/frontier/dexterity/) vary in difficulty. Gemini Robotics 2 unscrewed a bulb in 92% of trials with a SharpaWave hand. Success on other tasks with that hand ranged from 32 to 44% <Cite id="gemini-robotics-2-2026" />.
 
 ## Cost, wear and calibration keep touch rare
 

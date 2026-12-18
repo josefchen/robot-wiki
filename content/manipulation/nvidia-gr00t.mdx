@@ -5,7 +5,7 @@ domain: manipulation
 slug: nvidia-gr00t
 order: 19
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-18"
 citations:
   - gr00t-n1-2025
   - gr00t-2-2026
@@ -67,7 +67,7 @@ NVIDIA GR00T is a family of robot foundation models. Its releases run from the G
 | N1, March 2025 <Cite id="gr00t-n1-2025" /> | Vision-language model plus a diffusion action module; body-specific encoders <Cite id="gr00t-n1-2025" /> | Open 2-billion-parameter checkpoint <Cite id="gr00t-n1-checkpoint-2025" />; language at 10 Hz, actions at 120 Hz; a 16-action chunk in 63.9 ms <Cite id="gr00t-n1-2025" /> |
 | N1.5 | Freezes the whole vision-language backbone <Cite id="gr00t-n1-5-2025" /> | 68 ms per policy call on an RTX 4090, 43 ms with Gaussian Action Readout, measured by its authors <Cite id="gaussian-action-readout-2026" /> |
 | N1.6 | Unfreezes the top 4 layers; actions relative to the current state for most bodies; real-time chunking <Cite id="gr00t-n1-6-2025" /> | Beat N1.5 in simulation and on three real robots, NVIDIA reports <Cite id="gr00t-n1-6-2025" /> |
-| N2 preview, March 2026 <Cite id="nvidia-gtc-gr00t-n2-2026" /> | Built on DreamZero <Cite id="nvidia-gtc-gr00t-n2-2026" /> |  |
+| N2 preview, March 2026 | Built on DreamZero | At the preview, NVIDIA reported first place among generalist policies on MolmoSpaces and RoboArena <Cite id="nvidia-gtc-gr00t-n2-2026" /> |
 | N1.7, April 2026, early access <Cite id="gr00t-n1-7-release-2026" /> | 3 billion parameters; human and robot motion as relative hand positions <Cite id="isaac-gr00t-repo-2026" /> | Apache 2.0 code, NVIDIA Open Model License weights <Cite id="gr00t-n17-checkpoint-2026" />; latent action tokens for the GEAR-SONIC controller at 50 Hz <Cite id="groot-wbc-2026" /> |
 | GR00T 2, November 2026 <Cite id="gr00t-2-2026" /> | One diffusion transformer predicts video and actions; built on Cosmos-Predict2.5 <Cite id="nvidia-corl-gr00t-2-2026" /> <Cite id="cosmos-predict2-5-2025" /> | Early access still forthcoming in December 2026 <Cite id="gr00t-2-december-access-2026" />; 2-billion-parameter Turbo on a Unitree G1's onboard Thor, 124 ms per 1.6-second chunk, planned about once a second for a 50 Hz controller <Cite id="gr00t-2-2026" /> |
 
@@ -101,7 +101,7 @@ NVIDIA reports Isaac Lab 3.0 with Newton at up to 2.5 times the throughput of Is
 
 Cosmos-Transfer1 generates only appearance, from segmentation, depth and edge maps <Cite id="cosmos-transfer1-2025" />. A November 2026 Cosmos framework renders from an external simulator's physical state, so the engine keeps the dynamics <Cite id="cosmos-interactive-sim-2026" />.
 
-NVIDIA released Cosmos 3 in May 2026 to do planning, policy and action prediction in one model instead of three <Cite id="nvidia-cosmos-3-launch-2026" />. Open checkpoints that simulate YAM and AgiBot two-arm robots followed in November 2026 <Cite id="cosmos3-interactive-sim-2026" />.
+In May 2026, NVIDIA introduced Cosmos 3 for planning and action prediction <Cite id="nvidia-cosmos-3-launch-2026" />. Its November [simulation checkpoints](/world-models/generative-video/) predict how a scene changes when a policy or a human with a joystick moves the two arms of a YAM or AgiBot robot <Cite id="cosmos3-interactive-sim-2026" />.
 
 N1.7 pretrained on 20,000 hours of EgoScale first-person video <Cite id="isaac-gr00t-repo-2026" />. Across EgoScale models trained on 1,000 to 20,000 hours, average task completion on hardware rose from 0.30 to 0.71 <Cite id="egoscale-2026" />.
 

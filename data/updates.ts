@@ -20,6 +20,11 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-18', domain: 'data-hardware', slug: 'hardware-taxonomy', note: 'Why a hand can have more joints than motors.' },
+  { date: '2026-12-18', domain: 'data-hardware', slug: 'tactile-sensing', note: 'How a fingertip feels the weight of three grams.' },
+  { date: '2026-12-18', domain: 'frontier', slug: 'dexterity', note: 'What the price of a humanoid hand covers.' },
+  { date: '2026-12-18', domain: 'world-models', slug: 'jepa', note: 'How clutter and lighting affect simulated grasping.' },
+  { date: '2026-12-18', domain: 'manipulation', slug: 'nvidia-gr00t', note: 'What NVIDIA reported at the N2 preview.' },
   { date: '2026-12-18', domain: 'classical', slug: 'grasp-planning', note: 'Why a suction cup can seal and still slip.' },
   { date: '2026-12-18', domain: 'classical', slug: 'perception', note: 'How glass fools a depth camera.' },
   { date: '2026-12-18', domain: 'frontier', slug: 'generalization', note: 'One swap puts a test kitchen in training.' },

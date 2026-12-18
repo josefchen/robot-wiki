@@ -5,7 +5,7 @@ domain: world-models
 slug: jepa
 order: 4
 status: published
-lastReviewed: "2026-12-05"
+lastReviewed: "2026-12-18"
 citations:
   - vjepa-2024
   - vjepa2-2025
@@ -95,13 +95,17 @@ In the reported one-step planning setup, the planner samples 800 candidate actio
 
 ## Robot results do not yet separate the two camps
 
-On the LIBERO simulation benchmark, policies trained with JEPA achieve comparable performance to video policies. The same trend can be observed on its perturbed version, LIBERO-Plus.
+On the original LIBERO benchmark, each policy below solves at least 96% of the simulated tasks. Change the lighting or add clutter and all three miss more often. LIBERO-Plus tests how much of the original performance survives such changes <Cite id="wam-robustness-2026" />.
 
-| Model (approach) | LIBERO | LIBERO-Plus |
+| Policy | LIBERO success | LIBERO-Plus success |
 | --- | --- | --- |
-| VLA-JEPA, JEPA-VLA (JEPA) <Cite id="vla-jepa-2026" /> <Cite id="jepa-vla-2026" /> | 97.2, 96.4 <Cite id="world-model-survey-2026" /> | |
-| Cosmos Policy, LingBot-VA, Say-Dream-ACT (video) | 98.5, 98.5, 98.1 <Cite id="world-model-survey-2026" /> | Cosmos Policy 82.2 <Cite id="wam-robustness-2026" /> |
-| JEPA-WAM (JEPA) | | 79.2 without large-scale robot pretraining, 86.3 built on π0.5 <Cite id="jepa-wam-2026" /> |
+| VLA-JEPA <Cite id="vla-jepa-2026" /> | 97.2% | 77.9% <Cite id="wam-robustness-2026" /> |
+| Cosmos Policy | 98.5% | 82.2% <Cite id="wam-robustness-2026" /> |
+| JEPA-WAM | 96.7% | 79.2% <Cite id="jepa-wam-2026" /> |
+
+The first two rows come from one study. The JEPA-WAM team ran a separate experiment without large-scale robot policy pretraining. A closer comparison in that paper holds the starting policy fixed. Adding the JEPA objective to pretrained π0.5 raised its LIBERO-Plus success from 84.5% to 86.3% <Cite id="jepa-wam-2026" />.
+
+The order of the initials matters. JEPA-VLA <Cite id="jepa-vla-2026" /> is a separate policy. Its LIBERO score in the survey is 96.4% <Cite id="world-model-survey-2026" />.
 
 La-JEPA learns compact policies using features from V-JEPA 2.1 and achieves performance on par with π0.5 on four real-robot tasks <Cite id="la-jepa-2026" />. Fast-WAM finds improvements stem from video co-training more than future generation, leaving it unclear whether JEPA offers advantages in general <Cite id="fast-wam-2026" />. SkyJEPA flew a quadrotor outdoors with an onboard JEPA-style model, transferred zero-shot from simulation <Cite id="skyjepa-2026" />.
 
