@@ -144,11 +144,11 @@ GRIPWorld tested one fixed policy on five tasks, with 20 physical trials and 20 
 The two totals differ by four successes, 74 on hardware and 70 in simulation. The task counts differ by 3, 3, 2, 3 and 1. That works out to an average gap of 2.4 successes per 20 attempts, or 12 percentage points <Cite id="gripworld-2026" />.
 
 <span id="paired-trials" />
-### Which attempts did the model get wrong?
+### Which replays were wrong?
 
-The totals alone cannot show which attempts went wrong. In TwinTrial, the world model Ego-100k generated a replay of each real attempt from the starting images and the robot's recorded motion. In one trial the robot put a green block on a white plate. In the replay the plate stayed empty <Cite id="twintrial-2026" />.
+TwinTrial compared individual attempts. The world model Ego-100k replayed each one from its starting images and the robot's recorded motion. In one trial the robot put a green block on a white plate. In the replay the plate stayed empty <Cite id="twintrial-2026" />.
 
-A video judge scored all 419 replays. Averaged over seven tasks, the scores put the three policies in the right order. The operator's labels for individual attempts reveal what that ranking hides <Cite id="twintrial-2026" />.
+A video judge scored all 419 replays. The averages across seven tasks ranked the three policies correctly. The operator had also labeled each real attempt <Cite id="twintrial-2026" />.
 
 | Real outcome | Replay passed | Replay failed |
 | --- | ---: | ---: |

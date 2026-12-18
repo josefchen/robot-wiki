@@ -126,6 +126,8 @@ Stereo triangulates features matched between two images, so a blank wall defeats
 
 </ColumnComparison>
 
+<Image id="kinect-xbox-one-sensor" />
+
 Accuracy on a white target tells little about glass or polished metal <Cite id="realsense-d400-datasheet-2026" /> <Cite id="photoneo-phoxi-l-2026" />. A surface lost from one viewpoint can reappear from another <Cite id="azure-kinect-depth-docs-2026" />.
 
 | Surface | What goes wrong |
@@ -140,9 +142,7 @@ Accuracy on a white target tells little about glass or polished metal <Cite id="
 
 A depth camera can leave a hole where a glass stands or report a distance all the way to the table. A filter that fills holes leaves that second error in place.
 
-In 2,049 TransCG images, the RealSense L515 returned no depth for just 4.4% of the pixels on transparent objects. Of the readings it did return, 68.6% missed the reference depth by more than 5%. Among those wrong readings, the median error was 5.8 cm too far <Cite id="glassbench-2026" />.
-
-<Image id="kinect-xbox-one-sensor" />
+GlassBench checked 2,049 TransCG images from a RealSense L515. Just 4.4% of pixels on transparent objects lacked a depth reading. Of the remaining readings, 68.6% missed the reference depth by more than 5%. Among those wrong readings, the median error was 5.8 cm too far <Cite id="glassbench-2026" />.
 
 ### Depth from an ordinary camera
 

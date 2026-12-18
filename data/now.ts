@@ -635,7 +635,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://arxiv.org/html/2612.26425v1#S4.T3',
     sourceTitle: 'TwinTrial, figure 1 and tables 3, S2, S5 and S10 (Zhao and colleagues)',
     sourceType: 'primary', wording: 'almost all false failures',
-    reading: { href: '/world-models/evaluation/#paired-trials', label: 'Which attempts did the model get wrong?' },
+    reading: { href: '/world-models/evaluation/#paired-trials', label: 'Which replays were wrong?' },
   },
   {
     id: 'glassbench-depth', date: '2026-12-14', area: 'models',
