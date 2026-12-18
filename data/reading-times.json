@@ -72,7 +72,7 @@
     "minutes": 6
   },
   "manipulation/nvidia-gr00t": {
-    "words": 1437,
+    "words": 1456,
     "minutes": 7
   },
   "rl-sim2real/rl-for-robotics": {
@@ -128,8 +128,8 @@
     "minutes": 9
   },
   "world-models/jepa": {
-    "words": 1441,
-    "minutes": 7
+    "words": 1507,
+    "minutes": 8
   },
   "world-models/generative-sim": {
     "words": 1298,
@@ -156,8 +156,8 @@
     "minutes": 9
   },
   "data-hardware/hardware-taxonomy": {
-    "words": 3568,
-    "minutes": 18
+    "words": 3442,
+    "minutes": 17
   },
   "data-hardware/teleop-rigs": {
     "words": 1917,
@@ -188,7 +188,7 @@
     "minutes": 6
   },
   "data-hardware/tactile-sensing": {
-    "words": 1156,
+    "words": 1208,
     "minutes": 6
   },
   "data-hardware/actuators-and-motors": {
@@ -244,7 +244,7 @@
     "minutes": 7
   },
   "frontier/dexterity": {
-    "words": 2026,
+    "words": 2088,
     "minutes": 10
   },
   "frontier/generalization": {
