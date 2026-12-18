@@ -6,6 +6,16 @@
 import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
+  {
+    id: 'dexnet-3-2017',
+    title: 'Dex-Net 3.0: Computing Robust Robot Vacuum Suction Grasp Targets in Point Clouds using a New Analytic Model and Deep Learning',
+    authors: ['Jeffrey Mahler', 'Matthew Matl', 'Xinyu Liu', 'Albert Li', 'David Gealy', 'Ken Goldberg'],
+    year: 2017,
+    venue: 'arXiv preprint',
+    arxiv: '1709.06670',
+    url: 'https://arxiv.org/abs/1709.06670v2',
+    type: 'paper',
+  },
   // Table I. TransCG L515 uses rendered depths as the reference on the mask.
   {
     id: 'glassbench-2026',

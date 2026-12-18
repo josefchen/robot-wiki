@@ -20,6 +20,7 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-18', domain: 'classical', slug: 'grasp-planning', note: 'Why a suction cup can seal and still slip.' },
   { date: '2026-12-18', domain: 'classical', slug: 'perception', note: 'How glass fools a depth camera.' },
   { date: '2026-12-18', domain: 'frontier', slug: 'generalization', note: 'One swap puts a test kitchen in training.' },
   { date: '2026-12-18', domain: 'data-hardware', slug: 'robot-learning-stack', note: 'How to check for overlap between training and test scenes.' },
