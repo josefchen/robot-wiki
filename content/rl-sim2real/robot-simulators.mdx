@@ -5,7 +5,7 @@ domain: rl-sim2real
 slug: robot-simulators
 order: 10
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-19"
 citations:
   - mujoco-2012
   - acosta-2021
@@ -93,12 +93,14 @@ Adding simulated to real demonstrations raised average physical success on six P
 
 NVIDIA's line runs from Isaac Gym to Orbit, a framework on Isaac Sim that became Isaac Lab <Cite id="orbit-2023" /> <Cite id="isaac-lab-2025" />. Google DeepMind's line builds on MuJoCo, open source since 2022 <Cite id="mujoco-overview-docs-2026" />. MuJoCo Warp, one of its accelerator versions, is the main backend for Newton, from Disney Research, Google DeepMind and NVIDIA <Cite id="newton-lf-2025" /> <Cite id="newton-repo-2026" />.
 
+Skild AI measured its Steel solver at 3.8 times the throughput of PhysX across 20 tasks. That figure is the geometric mean of the ratios. Skild used each engine’s best measured batch size, and Steel was faster on 19 tasks <Cite id="skild-steel-2026" />.
+
 | Simulator | Strength | Reported speed, license or limit |
 | --- | --- | --- |
 | MuJoCo (Google DeepMind line) | Explicit equations for bodies, constraints and contact <Cite id="mujoco-2012" /> | 4.0 (November 2026) runs stair climbing and thin-object grasping 6 to 9 times faster, CPU only so far <Cite id="mujoco-4-2026" /> |
 | MJX and MuJoCo Warp | MuJoCo on accelerators <Cite id="mjx-docs-2026" /> <Cite id="mjwarp-docs-2026" />; MuJoCo Playground, an open sim-to-real framework on MJX for legged robots, hands and arms <Cite id="mujoco-playground-2025" /> | MuJoCo Warp 252x MJX on locomotion and 475x on manipulation, NVIDIA's figures with setup unstated <Cite id="newton-manipulation-blog-2026" />; "Differentiability via Warp is not yet available" <Cite id="mujoco-warp-repo-2026" /> |
 | Isaac Sim and Isaac Lab (NVIDIA) | GPU-parallel environments with configurable domain randomization <Cite id="isaac-lab-2025" />; Isaac Lab 3.0 runs one task interface over PhysX or Newton <Cite id="isaac-lab-3-0-2026" /> | NVIDIA reports 1.6 million steps a second on a Franka cabinet task with eight GPUs <Cite id="isaac-lab-2025" /> |
-| Newton (Disney Research, Google DeepMind, NVIDIA) | Several solvers behind one API, from rigid bodies to cloth and continuum materials <Cite id="newton-manipulation-blog-2026" /> <Cite id="state-of-simulation-2026" />; hydroelastic contact spreads force over a patch <Cite id="elandt-2019" /> | Open, at the Linux Foundation since 2025 <Cite id="newton-lf-2025" />; Skild AI's experimental Steel solver, added in 1.8.0 <Cite id="newton-v1-8-0-2026" />, ran 3.8x PhysX over 20 benchmarks in Skild's own tests <Cite id="skild-steel-2026" /> |
+| Newton | One interface for rigid bodies, cloth and other materials <Cite id="newton-manipulation-blog-2026" /> <Cite id="state-of-simulation-2026" />. Hydroelastic contact spreads force over a patch <Cite id="elandt-2019" /> | Open source at the Linux Foundation since 2025 <Cite id="newton-lf-2025" />. Version 1.8.0 added Skild AI’s experimental Steel solver <Cite id="newton-v1-8-0-2026" /> |
 | Genesis World | Physics engine for robot simulation <Cite id="genesis-world-2026" /> | Batched execution, as in Isaac Lab, adds variability between runs and environments even from identical initial conditions <Cite id="gpusimbench-2026" /> |
 | Drake | Trajectory optimization with contact constraints, per NVIDIA's survey <Cite id="state-of-simulation-2026" /> | Newton's hydroelastic contact draws on Drake's <Cite id="state-of-simulation-2026" /> |
 | ManiSkill3 | Manipulation, with physics and rendering run in parallel on the GPU <Cite id="maniskill3-2024" /> | Sim-trained cube picking on a Koch arm, 22 of 24 real trials <Cite id="maniskill3-2024" /> |
