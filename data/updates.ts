@@ -20,6 +20,12 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-19', domain: 'data-hardware', slug: 'warehouse-robots', note: 'Why the faster pickup can delay the truck.' },
+  { date: '2026-12-19', domain: 'data-hardware', slug: 'industrial-deployment', note: 'Who pays when a packing station sits idle?' },
+  { date: '2026-12-19', domain: 'data-hardware', slug: 'data-market', note: 'Why data sellers want to run robots.' },
+  { date: '2026-12-19', domain: 'frontier', slug: 'agentic-robotics', note: 'How people helped Atlas put parts in order.' },
+  { date: '2026-12-19', domain: 'frontier', slug: 'reliability-gap', note: 'How many jobs did the robot finish alone?' },
+  { date: '2026-12-19', domain: 'data-hardware', slug: 'robot-learning-stack', note: 'Did the fingers move before the camera saw them?' },
   { date: '2026-12-18', domain: 'data-hardware', slug: 'hardware-taxonomy', note: 'Why a hand can have more joints than motors.' },
   { date: '2026-12-18', domain: 'data-hardware', slug: 'tactile-sensing', note: 'How a fingertip feels the weight of three grams.' },
   { date: '2026-12-18', domain: 'frontier', slug: 'dexterity', note: 'What the price of a humanoid hand covers.' },

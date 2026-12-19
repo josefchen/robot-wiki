@@ -5,8 +5,14 @@ domain: data-hardware
 slug: industrial-deployment
 order: 6
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-19"
 citations:
+  - bd-atlas-sequencing-2026
+  - strands-long-term-2016
+  - formic-uptime-2021
+  - ultra-operator-2026
+  - deploy-robot-work-2026
+  - quist-robot-leasing-2025
   - enchanted-tools-sale-2026
   - rapyuta-kokubu-picking-2026
   - bleckmann-carousel-pilot-2026
@@ -32,8 +38,6 @@ citations:
   - kroger-8k-ecommerce-2025
   - osha-otm-robots
   - ocado-oia-2026
-  - morgan-stanley-pr-problem-2026
-  - goldberg-data-gap-2025
   - ifr-world-robotics-2026-release
   - autostore-q2-2026
   - ifr-service-robots-2026
@@ -70,7 +74,7 @@ seeAlso:
 import { DeploymentEconomics } from '@/components/interactive/deployment-economics';
 import { JamOverhead } from '@/components/motion/scenes/jam-overhead';
 
-Industrial deployment puts robots into factories and warehouses, where each installation must repay its cost through the labor it replaces and the output it keeps up. The installed base reached a record 5 million industrial robots in 2025 <Cite id="ifr-world-robotics-2026-release" />.
+The cost per good part depends on how often an industrial robot stops, who restarts it and what the factory pays while it waits. Worldwide, 5 million industrial robots were in operation in 2025 <Cite id="ifr-world-robotics-2026-release" />.
 
 <Image id="bmw-leipzig-body-shop-spot-welding-2005" />
 
@@ -90,11 +94,11 @@ The <Term id="systems-integrator">systems integrator</Term> documents the risk a
 
 <JamOverhead className="my-6" />
 
-A failure costs what it takes to clear. With 15-second clearing, dropping per-pick success from 99.9 to 99 percent stretches payback 2.2 percent, from 11.56 to 11.82 months. With 300-second clearing the same drop moves payback from 12.11 to 17.30 months and cuts output 30 percent, to 380.0 picks an hour.
+With 15-second clearing, dropping per-pick success from 99.9 to 99 percent stretches payback 2.2 percent, from 11.56 to 11.82 months. With 300-second clearing the same drop moves payback from 12.11 to 17.30 months and cuts output 30 percent, to 380.0 picks an hour.
 
-The <Term id="intervention-rate">intervention rate</Term>, how often a person steps in, and the cost of each one decide whether a cell ships. Training on deployment data with expert corrections more than doubled Physical Intelligence's throughput on some of its hardest tasks <Cite id="pistar06-2025" />. Ken Goldberg would let robots do useful work while they collect the data to improve <Cite id="goldberg-data-gap-2025" />.
+Staffing depends on the <Term id="intervention-rate">intervention rate</Term> and how long each call takes. Two robots can each need one minute of help per shift and still leave one waiting if both call the same operator at once. [Counting assisted jobs](/frontier/reliability-gap/#assisted-jobs) requires a separate log.
 
-Morgan Stanley says investors now want return on investment, not demos <Cite id="morgan-stanley-pr-problem-2026" />. Figure's livestreamed logistics run lasted 200 hours at one task and one site, with [no published success rate](/data-hardware/evaluation-crisis) <Cite id="helix-2-5-2026" />.
+A correction can double as a training example. Physical Intelligence more than doubled throughput on some tasks after training on deployment data and expert corrections <Cite id="pistar06-2025" />. Figure reported 200 hours on one logistics task without a [success rate](/data-hardware/evaluation-crisis) <Cite id="helix-2-5-2026" />.
 
 <span id="when-did-the-repaired-station-make-its-next-good-part" />
 <span id="how-much-of-an-inspection-yielded-a-reading" />
@@ -106,6 +110,23 @@ Morgan Stanley says investors now want return on investment, not demos <Cite id=
 | Inherent availability | Uptime from <Term id="mean-time-between-failures">mean time between failures</Term> and repair time alone <Cite id="nasa-availability-prediction-analysis" /> |
 | Operational availability | Adds logistics, administrative and preventive-maintenance time <Cite id="nasa-availability-prediction-analysis" /> |
 | <Term id="payback-period">Payback period</Term> | System capital cost over monthly labor, damage and throughput value <Cite id="evst-cell-cost-2026" /> |
+
+A robot that works four hours, waits three for orders and charges for one spends half its eight-hour shift on tasks. The STRANDS field study measured time on tasks against the hours when the robot could operate autonomously. It tracked time between major failures separately <Cite id="strands-long-term-2016" />.
+
+<span id="deploycos" />
+## What does a DeployCo sell?
+
+A robot deployment company, or **DeployCo**, takes responsibility for getting a machine to do a job at a customer’s site. Who pays when the station has to wait?
+
+| Provider | What the customer pays for |
+| --- | --- |
+| Formic | Hours the system is up, under the plan it described in 2021 <Cite id="formic-uptime-2021" /> |
+| Ultra | Installation and a monthly subscription covering hardware and software support, according to investor Wing <Cite id="ultra-operator-2026" /> |
+| Deploy | Completed work, with remote operators available for exceptions, according to its founders <Cite id="deploy-robot-work-2026" /> |
+
+Suppose a packing station costs **\$40 per available hour**. In eight paid hours it packs 800 boxes. Each box costs 40 cents. If a late truck leaves only 400 boxes to pack, the same bill works out to 80 cents each. A straight 40-cent fee per accepted box would instead pay the supplier \$160. These are illustrative prices.
+
+The machine still needs financing. Slow Ventures’ Will Quist argues that leasing depends in part on what a used robot can fetch <Cite id="quist-robot-leasing-2025" />. What would it cost to fit that packing station to another customer’s boxes?
 
 ## The installed base repeats fixed motions
 
@@ -138,7 +159,7 @@ Only the stow paper reports failures: 9.31 percent unproductive, 4.83 percent de
 <span id="how-long-did-the-stone-part-take" />
 <span id="how-many-machines-ran-this-shift" />
 
-Pilot figures count picks, labor hours or installed machines. An order counts only when every item reaches the right bin.
+A [warehouse dispatcher](/data-hardware/warehouse-robots/) can finish the first pick sooner and still delay the truck. The truck needs every item.
 
 | Pilot or fleet | Company-reported figure |
 | --- | --- |
@@ -170,11 +191,11 @@ IFR counts about 7,000 [full-size humanoids](/data-hardware/hardware-taxonomy) s
 | Agility Digit 4 | 65,000+ operational hours; 100,000 totes at GXO Flowery Branch, about 98% accurate while on-task <Cite id="agility-digit-5-2026" /> |
 | Agility Digit, GXO at SPANX | Robots-as-a-service from June 2024, moving totes from robots to conveyors <Cite id="agility-gxo-raas-2024" /> |
 | Figure, BMW (11 months) | Targets: 84-second cycle, 99%+ success per shift, zero interventions. Reported: 1,250+ hours and 90,000+ parts, no achieved rates <Cite id="figure-bmw-production-2025" />. F.02 fleet retired by September 2026 <Cite id="figure-f02-decommission-2026" /> |
-| Boston Dynamics Atlas, Hyundai | Training to sequence parts; component assembly expected by 2030 <Cite id="bd-rmac-2026" /> |
+| Boston Dynamics Atlas, Hyundai | [Parts sequencing trial](/frontier/agentic-robotics/#atlas-sequencing) with human help <Cite id="bd-atlas-sequencing-2026" />. Component assembly planned for 2030 <Cite id="bd-rmac-2026" /> |
 | Tesla Optimus, Fremont | Q3 2026 letter: production began on high-volume lines; no unit count, no customers <Cite id="tesla-q3-2026-update" /> |
 | Enchanted Tools Mirokaï | 50 sold before the company entered liquidation in 2026 <Cite id="enchanted-tools-sale-2026" /> |
 
-The business is still small. Agility listed on Nasdaq in November 2026 with more than \$300 million in Digit 5 orders subject to contract milestones <Cite id="agility-nasdaq-listing-2026" />, against 2025 net sales of \$1.78 million <Cite id="agility-s4a-2026" />. Unitree's revenue rose 68.49% year on year in the first quarter of 2026, while adjusted net profit fell 52.55% <Cite id="unitree-prospectus-2026" />.
+Agility listed on Nasdaq in November 2026 with more than \$300 million in Digit 5 orders subject to contract milestones <Cite id="agility-nasdaq-listing-2026" />, against 2025 net sales of \$1.78 million <Cite id="agility-s4a-2026" />. Unitree's revenue rose 68.49% year on year in the first quarter of 2026, while adjusted net profit fell 52.55% <Cite id="unitree-prospectus-2026" />.
 
 Safety rules shape the machine. Insurers and regulators kept Digit 4 behind barriers, so Digit 5 sets down its load, sits and cuts motor power before a person can touch it. The added bulk means it can no longer run or jump <Cite id="hurst-spectrum-2026" />. UBTECH says the Walker S2 swaps its own battery within three minutes <Cite id="ubtech-walker-s2-2026" />.
 

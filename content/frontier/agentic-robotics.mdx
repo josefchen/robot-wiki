@@ -5,8 +5,9 @@ domain: frontier
 slug: agentic-robotics
 order: 7
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-19"
 citations:
+  - bd-atlas-sequencing-2026
   - atomharness-2026
   - self-shot-2026
   - robot-harness-study-2026
@@ -40,7 +41,6 @@ citations:
   - spec-rua-2026
   - kinex-2026
   - unitree-avatar-guardian-2026
-  - sunday-memo-beta-2026
   - robot-daily-exam-2026
   - embodied-self-improvement-2026
   - roboarcade-completion-2026
@@ -133,7 +133,16 @@ AtomHarness splits a plan into moves with a visible result, such as the gripper 
 
 Kinex's program time leaves out the work of writing and testing the program <Cite id="kinex-2026" />.
 
-The same percentage can measure different things. Unitree reports a maximum synchronization rate of 99.8% and a minimum delay of 80 ms for Guardian, where a person supplies the movement <Cite id="unitree-avatar-guardian-2026" />. Sunday reports that Memo spent 99.8% of folding time without a remote operator across 121 laundry missions in 20 homes <Cite id="sunday-memo-beta-2026" />. A share of time does not say how many missions needed help.
+Unitree reports a minimum delay of 80 ms for Guardian. Here a person supplies the movement <Cite id="unitree-avatar-guardian-2026" />. An autonomous robot has to choose its next move too.
+
+<span id="atlas-sequencing" />
+### Who noticed the dropped part?
+
+In a weeklong test at Hyundai, Atlas had to put 10 to 20 trim pieces in the right slots on a cart. A reasoning model read the order and chose subgoals about once every three seconds. An action model ran five times a second and a whole-body controller handled balance 50 times a second <Cite id="bd-atlas-sequencing-2026" />.
+
+A person could point out a dropped part or tell Atlas it had gone to the wrong container. Atlas could then finish the sequence. Boston Dynamics reports **98% completion** with about **one intervention every 20 minutes**. Most interventions were language prompts. The company says Atlas was still too slow for production <Cite id="bd-atlas-sequencing-2026" />.
+
+How many carts did Atlas fill without help? That takes [a count of assisted jobs](/frontier/reliability-gap/#assisted-jobs). Several prompts could have gone to the same cart.
 
 <span id="what-did-the-agent-remember-overnight" />
 

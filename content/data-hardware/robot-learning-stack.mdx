@@ -6,8 +6,11 @@ slug: robot-learning-stack
 order: 7
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-12-18"
+lastReviewed: "2026-12-19"
 citations:
+  - droid-camera-time-2025
+  - droid-observation-time-2025
+  - droid-recording-fields
   - open-x-embodiment-2023
   - droid-2024
   - lerobot-docs-2026
@@ -73,7 +76,7 @@ A robot-learning system turns recorded physical events into a trained policy, an
 
 <Image id="openvla-overview-2024" />
 
-Machine learning systems pay heavy maintenance costs for data dependencies, configuration and hidden feedback loops <Cite id="hidden-technical-debt-2015" />. Treat the stack as seven contracts, each a handoff with a saved artifact and a test, and every failure traces to one boundary.
+When a gripper closes too soon, a replay can show whether the policy saw an old image or the controller acted on a late command. That investigation depends on what the team kept at each of seven handoffs <Cite id="hidden-technical-debt-2015" />.
 
 <SelfCheck
   prompt="The wrist camera has been remounted. You want to reprocess an earlier episode with a new alignment rule. Which record lets you put its images, states and commands back on the original timeline?"
@@ -115,6 +118,23 @@ An episode, one recorded attempt at a task, holds raw observations, robot state,
 | RLDS | Lossless episode sharing <Cite id="rlds-2021" /> |
 | DROID | [Collection hardware](/data-hardware/teleop-rigs) and protocols across institutions <Cite id="droid-2024" /> |
 | <Term id="open-x-embodiment">Open X-Embodiment</Term> | Over a million trajectories from 22 embodiments <Cite id="open-x-embodiment-2023" /> |
+
+<span id="camera-timestamps" />
+### Which came first, the image or the motion?
+
+DROID logs camera and robot timestamps separately <Cite id="droid-observation-time-2025" />. Its ZED camera reader estimates capture time by subtracting two and a half frame periods from the frame timestamp, keeping whole milliseconds <Cite id="droid-camera-time-2025" />.
+
+Suppose the camera runs at 30 frames per second and the clocks agree. The correction is 83 milliseconds. In this example the fingers start closing before the image arrives.
+
+| Time | Event |
+| ---: | --- |
+| 917 ms | Estimated capture time, 1,000 minus 83 |
+| 950 ms | Finger motion first measured |
+| 1,000 ms | Timestamp the reader calls frame received |
+
+The estimate puts the picture 33 milliseconds before motion. But if the timing error could be 40 milliseconds either way, the exposure could fall anywhere from 877 to 957. That interval includes 950. **The recording cannot settle the order.**
+
+Check the offset with an event both sensors can observe, such as the fingers passing a visible mark. Match the video to measured finger positions. In DROID, the action records the commanded position and the observation records the measured one <Cite id="droid-recording-fields" />. [Calibration](/classical/calibration/) shows how the error changes with speed.
 
 ## Contract 3: version every preprocessing step
 

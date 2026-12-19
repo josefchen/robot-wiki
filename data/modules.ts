@@ -481,13 +481,13 @@ const entries: Array<[Domain, string, string, string]> = [
     'data-hardware',
     'industrial-deployment',
     'Industrial Deployment',
-    'The jam-rate arithmetic that decides whether a 99 percent cell ships.',
+    'What a robot costs per good part and who pays for delays.',
   ],
   [
     'data-hardware',
     'robot-learning-stack',
     'The Robot Learning Stack',
-    'From data capture to robot integration as one reproducible system.',
+    'How to trace a bad move back to its recording.',
   ],
   [
     'data-hardware',
@@ -518,6 +518,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'actuators-and-motors',
     'Actuators and Motors',
     'How a joint\'s motor and gearing shape control, learning and safety.',
+  ],
+  [
+    'data-hardware',
+    'warehouse-robots',
+    'Warehouse Robots',
+    'Which robot should take the first order if two orders ship together?',
   ],
   [
     'classical',
@@ -720,6 +726,7 @@ const PUBLISHED = new Set([
   'data-hardware/open-source-robotics',
   'data-hardware/tactile-sensing',
   'data-hardware/actuators-and-motors',
+  'data-hardware/warehouse-robots',
   'classical/kinematics',
   'classical/motion-planning',
   'classical/control',

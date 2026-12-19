@@ -35,7 +35,7 @@ export type {
   TrajectoryUnit,
 } from './schemas/now.ts';
 
-export const NOW_AS_OF = '2026-12-18';
+export const NOW_AS_OF = '2026-12-19';
 
 /** The first day the developments list covers. */
 export const DEVELOPMENTS_FROM = '2026-10-22';
@@ -618,6 +618,16 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 
 export const DEVELOPMENTS: readonly Development[] = [
   {
+    id: 'autoggo-traffic', date: '2026-12-17', area: 'models',
+    what: 'Code written by a language model improved robot traffic on five of six simulated maps.',
+    means: 'AutoGGO assigned costs to moves and waits. The planners then reached more goals per time step than with the previous method',
+    doesNotMean: 'The study counts destinations reached in simulation. A truck can still leave late if one order is missing',
+    sourceUrl: 'https://arxiv.org/html/2612.27881v1',
+    sourceTitle: 'AutoGGO, Zhang and colleagues',
+    sourceType: 'primary', wording: 'on five of six maps',
+    reading: { href: '/data-hardware/warehouse-robots/#warehouse-agents', label: 'What happens when the orders change?' },
+  },
+  {
     id: 'focus-camera-view', date: '2026-12-17', area: 'models',
     what: 'FOCUS kept 60% of demonstrations by checking what the robot could see.',
     means: 'Success rose by 20.5 percentage points over training on the full set, averaged across two selection methods and six tasks. A random cut hurt performance',
@@ -626,6 +636,16 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'FOCUS, figure 4 and section 5.3 (Gao and colleagues)',
     sourceType: 'primary', wording: 'averaged across tasks and variants',
     reading: { href: '/data-hardware/data-bottleneck/#what-the-camera-missed', label: 'When should the robot push the plug?' },
+  },
+  {
+    id: 'atlas-trim', date: '2026-12-16', area: 'deployments',
+    what: 'Atlas completed 98% of parts sequences at Hyundai with human help about every 20 minutes.',
+    means: 'A person could point out a missed part and let Atlas finish placing it in the right slot. Most interventions were language prompts',
+    doesNotMean: 'Boston Dynamics says the robot was too slow for production. The test lasted one week',
+    sourceUrl: 'https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/',
+    sourceTitle: 'Boston Dynamics, Actions and Agents for Long-Horizon Work',
+    sourceType: 'primary', wording: 'one intervention every ~20 minutes',
+    reading: { href: '/frontier/agentic-robotics/#atlas-sequencing', label: 'Who noticed the dropped part?' },
   },
   {
     id: 'twintrial-replays', date: '2026-12-16', area: 'models',
@@ -744,13 +764,13 @@ export const DEVELOPMENTS: readonly Development[] = [
   },
   {
     id: 'slow-ventures-robot-corpus', date: '2026-12-10', area: 'money',
-    what: 'Slow Ventures investor Yoni Rechtman argued that rare robot failures could command a premium.',
-    means: 'A buyer trying to fix a leak might want video paired with a test of the seal',
-    doesNotMean: 'The essay draws on conversations across the industry. It gives no sale price for that example',
+    what: 'Yoni Rechtman of Slow Ventures expects robot data sellers to run robots for customers.',
+    means: 'A team running a packing station can record the mistakes an operator had to fix and test whether those corrections help at the next site',
+    doesNotMean: 'This is a forecast. The customer agreement determines which recordings the supplier can reuse',
     sourceUrl: 'https://99d.substack.com/p/building-the-robot-corpus',
     sourceTitle: 'Yoni Rechtman, There is no internet for robots',
-    sourceType: 'primary', wording: 'The value is in diversity and real-world failures.',
-    reading: { href: '/data-hardware/data-market/#which-recording-would-tell-a-buyer-why-a-task-failed', label: 'Buyers pay for accepted hours' },
+    sourceType: 'primary', wording: 'The end state is a deployco',
+    reading: { href: '/data-hardware/data-market/#deployment-data', label: 'Who keeps the corrections?' },
   },
   {
     id: 'worldsimprobe-new-goals', date: '2026-12-10', area: 'models',
