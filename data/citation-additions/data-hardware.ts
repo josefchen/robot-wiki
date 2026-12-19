@@ -7,6 +7,35 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'fofo-first-acceptance-2026',
+    title: 'FOFO Gains Traction in Physical AI: First Robot Training Data Delivery Accepted as Nasdaq-Listed U Power Leads Customer Base',
+    authors: ['Hang Feng Technology Innovation Co., Ltd.'],
+    year: 2026, venue: 'Company release, 15 December', type: 'press',
+    url: 'https://www.prnewswire.com/news-releases/fofo-gains-traction-in-physical-ai-first-robot-training-data-delivery-accepted-as-nasdaq-listed-u-power-leads-customer-base-302967899.html',
+  },
+  {
+    id: 'agility-gxo-sites-2026',
+    title: 'Agility Robotics Highlights Growing Commercial Momentum and Advances in Physical AI',
+    authors: ['Agility Robotics'],
+    year: 2026, venue: 'Company release, 16 December', type: 'press',
+    url: 'https://www.globenewswire.com/news-release/2026/12/16/3423124/0/en/agility-robotics-highlights-growing-commercial-momentum-and-advances-in-physical-ai.html',
+  },
+  {
+    id: 'ruabench-timing-2026', title: 'RUABench: A Real-Time Dynamic Manipulation Benchmark for Robot-Use Agents',
+    authors: [
+      'RUABench Team', 'Yixian Zhang', 'Peihong Wang', 'Shengbang Liu', 'Shengjie Ye', 'Xingyu Liu',
+      'Huanming Zhang', 'Yuzhuo Miao', 'Mingjie Wei', 'Le Yu', 'Chang Ge', 'Haoyang Yu',
+      'Weiwen Zhu', 'Zhiyi He', 'Zhengye Du', 'Tianlin Li', 'Yufan Chen', 'Bencheng Zhou',
+      'Lingkun Long', 'Yihan Xiao', 'Tianyi Wang', 'Zhenyuan Zhou', 'Maocheng Zuo', 'Yutong Zhu',
+      'Wenhao Tang', 'Xudong Huang', 'Qixin Zeng', 'Quanlu Zhang', 'Ao Zhou', 'Kaifeng Zhang',
+      'Xiaoxiao Long', 'Lijun Yue', 'Weinan Zhang', 'Guanbin Li', 'Yufeng Yue', 'Yaodong Yang',
+      'Lun Li', 'Hongyang Li', 'Yang Ye', 'Jianfei Yang', 'Lin Shao', 'Liang Lin',
+      'Jianlei Yang', 'Boxun Li', 'Yu Wang', 'Wenbo Ding', 'Feng Gao', 'Chao Yu',
+    ],
+    year: 2026, venue: 'arXiv preprint, tables 2 and 6', type: 'paper', arxiv: '2612.25287',
+    url: 'https://arxiv.org/abs/2612.25287v1',
+  },
+  {
     id: 'formic-uptime-2021', title: 'How is Formic Different from other Robot-as-a-Service Companies?',
     authors: ['Malcolm Kerr'],
     year: 2021, venue: 'Formic, 28 April', type: 'blog',

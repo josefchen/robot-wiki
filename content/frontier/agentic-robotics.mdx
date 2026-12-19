@@ -8,6 +8,7 @@ status: published
 lastReviewed: "2026-12-19"
 citations:
   - bd-atlas-sequencing-2026
+  - ruabench-timing-2026
   - atomharness-2026
   - self-shot-2026
   - robot-harness-study-2026
@@ -132,6 +133,13 @@ AtomHarness splits a plan into moves with a visible result, such as the gripper 
 | Bowl stacking, physical | Kinex, model in the loop, then a program from simulation | 217 s, then 69.3 s; both succeeded on all three layouts <Cite id="kinex-2026" /> |
 
 Kinex's program time leaves out the work of writing and testing the program <Cite id="kinex-2026" />.
+
+<span id="moving-belt" />
+### Does the belt stop while the agent thinks?
+
+Imagine a box moving at half a meter per second. The model takes 400 milliseconds to choose a grasp. On a running belt the box moves **20 centimeters** during that call. If a simulator pauses for the model, the box moves **zero**.
+
+RUABench runs the same simulated tasks under different clocks. In slow mode a 400 ms call consumes 50 ms of simulated time. At full speed it consumes all 400 ms. Across 73 configurations, Claude Opus 5.5’s mean subtask score fell from 22.32 out of 100 with the scene paused during inference to 8.49 in real time <Cite id="ruabench-timing-2026" />. The score gives credit for partial progress.
 
 Unitree reports a minimum delay of 80 ms for Guardian. Here a person supplies the movement <Cite id="unitree-avatar-guardian-2026" />. An autonomous robot has to choose its next move too.
 

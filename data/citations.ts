@@ -23751,6 +23751,7 @@ export function getCitation(id: string): Citation | undefined {
  * an unlisted organisation byline.
  */
 export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
+  ['RUABench Team', 'RUABench'],
   ['Foundry Robotics', 'Foundry Robotics'],
   ['Open Robotics', 'Open Robotics'],
   ['The League of Robot Runners', 'League of Robot Runners'],
