@@ -4,7 +4,7 @@
     "minutes": 7
   },
   "manipulation/action-chunking": {
-    "words": 1606,
+    "words": 1598,
     "minutes": 8
   },
   "manipulation/diffusion-policy": {
@@ -92,7 +92,7 @@
     "minutes": 10
   },
   "rl-sim2real/legged-locomotion": {
-    "words": 1686,
+    "words": 1687,
     "minutes": 8
   },
   "rl-sim2real/humanoid-wbc": {
@@ -112,7 +112,7 @@
     "minutes": 8
   },
   "rl-sim2real/robot-simulators": {
-    "words": 1253,
+    "words": 1275,
     "minutes": 6
   },
   "world-models/taxonomy": {

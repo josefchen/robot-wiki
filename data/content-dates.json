@@ -230,7 +230,7 @@
     },
     "rl-sim2real/legged-locomotion": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-16T04:29:30Z"
+      "modified": "2026-12-19T16:34:18Z"
     },
     "rl-sim2real/motion-retargeting": {
       "published": "2026-11-21T00:31:14Z",
@@ -254,7 +254,7 @@
     },
     "rl-sim2real/robot-simulators": {
       "published": "2026-12-16T03:48:44Z",
-      "modified": "2026-12-16T03:48:44Z"
+      "modified": "2026-12-19T16:34:18Z"
     },
     "rl-sim2real/sim2real-transfer": {
       "published": "2026-08-08T21:15:16Z",
@@ -299,7 +299,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-19T16:12:00Z"
+      "modified": "2026-12-19T16:34:18Z"
     },
     "/manipulation/": {
       "modified": "2026-12-19T16:03:00Z"
@@ -341,43 +341,43 @@
       "modified": "2026-12-16T04:07:31Z"
     },
     "/companies/figure-ai/": {
-      "modified": "2026-12-19T16:12:00Z"
+      "modified": "2026-12-19T16:34:18Z"
     },
     "/companies/tesla-optimus/": {
-      "modified": "2026-12-19T16:12:00Z"
+      "modified": "2026-12-19T16:34:18Z"
     },
     "/companies/agility-robotics/": {
-      "modified": "2026-12-19T16:12:00Z"
+      "modified": "2026-12-19T16:34:18Z"
     },
     "/companies/apptronik/": {
-      "modified": "2026-12-19T16:12:00Z"
+      "modified": "2026-12-19T16:34:18Z"
     },
     "/companies/boston-dynamics/": {
-      "modified": "2026-12-19T16:12:00Z"
+      "modified": "2026-12-19T16:34:18Z"
     },
     "/companies/physical-intelligence/": {
-      "modified": "2026-12-19T16:12:00Z"
+      "modified": "2026-12-19T16:34:18Z"
     },
     "/companies/nvidia/": {
-      "modified": "2026-12-19T16:12:00Z"
+      "modified": "2026-12-19T16:34:18Z"
     },
     "/companies/skild-ai/": {
-      "modified": "2026-12-19T16:12:00Z"
+      "modified": "2026-12-19T16:34:18Z"
     },
     "/companies/1x/": {
-      "modified": "2026-12-19T16:12:00Z"
+      "modified": "2026-12-19T16:34:18Z"
     },
     "/companies/agibot/": {
-      "modified": "2026-12-19T16:12:00Z"
+      "modified": "2026-12-19T16:34:18Z"
     },
     "/companies/galbot/": {
-      "modified": "2026-12-19T16:12:00Z"
+      "modified": "2026-12-19T16:34:18Z"
     },
     "/companies/fourier/": {
-      "modified": "2026-12-19T16:12:00Z"
+      "modified": "2026-12-19T16:34:18Z"
     },
     "/companies/ubtech/": {
-      "modified": "2026-12-19T16:12:00Z"
+      "modified": "2026-12-19T16:34:18Z"
     },
     "/how-robots-work/": {
       "modified": "2026-12-16T02:49:56Z"
