@@ -451,7 +451,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'data-hardware',
     'data-bottleneck',
     'The Data Bottleneck',
-    'Robot data comes in hours; language data in trillions of tokens.',
+    'Why robots need so many demonstrations.',
   ],
   [
     'data-hardware',
@@ -481,13 +481,13 @@ const entries: Array<[Domain, string, string, string]> = [
     'data-hardware',
     'industrial-deployment',
     'Industrial Deployment',
-    'What a robot costs per good part and who pays for delays.',
+    'Who pays when a robot stops?',
   ],
   [
     'data-hardware',
     'robot-learning-stack',
     'The Robot Learning Stack',
-    'How to trace a bad move back to its recording.',
+    'Trace a bad move to its recording.',
   ],
   [
     'data-hardware',
@@ -523,7 +523,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'data-hardware',
     'warehouse-robots',
     'Warehouse Robots',
-    'Which robot should take the first order if two orders ship together?',
+    'Which assignment gets the truck out sooner?',
   ],
   [
     'classical',

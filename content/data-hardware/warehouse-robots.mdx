@@ -45,25 +45,25 @@ seeAlso:
   - "manipulation/mobile-manipulation"
 ---
 
-Warehouse robots move goods between storage, workstations and loading docks. A dispatcher decides which robot takes each job. A route planner decides where and when it can move. The quickest way to fetch the first box can leave a truck waiting for the second.
+Warehouse robots move goods from storage to workstations and loading docks. A dispatcher assigns the jobs. A route planner works out where and when each robot can move. Sending the fastest robot for one box can delay the whole truck.
 
 ## Two robots, one truck
 
-Imagine two orders ready at the same time. A truck needs both. Assign one order to each robot. A tick is one unit of time in this example.
+Two orders arrive at tick zero. A truck leaves as soon as both are ready. Each robot gets one order. A tick is one unit of time in this example.
 
-- **Robot A** has a four-tick drive down a narrow aisle to pickup 1. Another robot has reserved that aisle until tick 4.
+- **Robot A** needs four ticks to reach pickup 1. The aisle is booked until tick 4.
 - **Robot B** starts at pickup 2. A two-way road connects the pickups. Driving between them takes six ticks.
-- Each pickup has a separate loading bay. Once a robot gets there, it takes four ticks to finish that order. Loading leaves the road clear.
+- Loading takes four ticks at either pickup. Both bays are clear of the road.
 
-For order 1 alone, B wins. It drives for six ticks and loads for four. A has to wait four, drive four and load for four.
+B can finish order 1 at tick 10 after six ticks on the road and four loading. A must wait four, drive four and load for four. The table gives finish times in ticks.
 
 <span id="dispatch-times" />
-| Who takes order 1? | Order 1 ready | Order 2 ready | Truck leaves |
+| At pickup 1 | Order 1 | Order 2 | Truck leaves |
 | --- | ---: | ---: | ---: |
-| B | 10 | 18 | 18 |
-| A | 12 | 4 | 12 |
+| Robot B | 10 | 18 | 18 |
+| Robot A | 12 | 4 | 12 |
 
-**Sending A lets the truck leave six ticks earlier.** If B takes order 1, A must drive past pickup 1 to reach the spot B just left. Both robots make the six-tick trip between pickups. If A takes order 1, neither makes that trip.
+**Sending A lets the truck leave six ticks earlier.** When B leaves for pickup 1, A has to drive all the way to the bay B just left. Leave B where it is and both robots save that trip.
 
 <SelfCheck
   prompt="The aisle now opens at tick 2. Order 1 must be ready by tick 10. Which assignment lets the truck leave soonest?"
@@ -87,7 +87,7 @@ For order 1 alone, B wins. It drives for six ticks and loads for four. A has to 
     }
   ]}
   answer="send-a"
-  takeaway="The last order sets the departure time."
+  takeaway="Whichever order finishes last sets the departure time."
 />
 
 ## What counts as a job?
