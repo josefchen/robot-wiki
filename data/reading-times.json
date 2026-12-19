@@ -64,7 +64,7 @@
     "minutes": 4
   },
   "manipulation/mobile-manipulation": {
-    "words": 1122,
+    "words": 1107,
     "minutes": 6
   },
   "manipulation/gemini-robotics": {
@@ -168,15 +168,15 @@
     "minutes": 9
   },
   "data-hardware/industrial-deployment": {
-    "words": 1651,
-    "minutes": 8
+    "words": 1855,
+    "minutes": 9
   },
   "data-hardware/robot-learning-stack": {
-    "words": 1417,
-    "minutes": 7
+    "words": 1600,
+    "minutes": 8
   },
   "data-hardware/data-market": {
-    "words": 2355,
+    "words": 2481,
     "minutes": 12
   },
   "data-hardware/research-arms-compared": {
@@ -194,6 +194,10 @@
   "data-hardware/actuators-and-motors": {
     "words": 1240,
     "minutes": 6
+  },
+  "data-hardware/warehouse-robots": {
+    "words": 995,
+    "minutes": 5
   },
   "classical/kinematics": {
     "words": 1522,
@@ -240,7 +244,7 @@
     "minutes": 6
   },
   "frontier/reliability-gap": {
-    "words": 1337,
+    "words": 1409,
     "minutes": 7
   },
   "frontier/dexterity": {
@@ -264,8 +268,8 @@
     "minutes": 10
   },
   "frontier/agentic-robotics": {
-    "words": 1075,
-    "minutes": 5
+    "words": 1175,
+    "minutes": 6
   },
   "frontier/humanoid-robots": {
     "words": 1216,
