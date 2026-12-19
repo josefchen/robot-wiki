@@ -35,7 +35,7 @@ export type {
   TrajectoryUnit,
 } from './schemas/now.ts';
 
-export const NOW_AS_OF = '2026-12-18';
+export const NOW_AS_OF = '2026-12-19';
 
 /** The first day the developments list covers. */
 export const DEVELOPMENTS_FROM = '2026-10-22';
@@ -618,6 +618,16 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 
 export const DEVELOPMENTS: readonly Development[] = [
   {
+    id: 'autoggo-traffic', date: '2026-12-17', area: 'models',
+    what: 'Code written by a language model improved robot traffic on five of six simulated maps.',
+    means: 'AutoGGO assigned costs to moves and waits. The planners then reached more goals per time step than with the previous method',
+    doesNotMean: 'The study counts destinations reached in simulation. A truck can still leave late if one order is missing',
+    sourceUrl: 'https://arxiv.org/html/2612.27881v1',
+    sourceTitle: 'AutoGGO, Zhang and colleagues',
+    sourceType: 'primary', wording: 'on five of six maps',
+    reading: { href: '/data-hardware/warehouse-robots/#warehouse-agents', label: 'What happens when the orders change?' },
+  },
+  {
     id: 'focus-camera-view', date: '2026-12-17', area: 'models',
     what: 'FOCUS kept 60% of demonstrations by checking what the robot could see.',
     means: 'Success rose by 20.5 percentage points over training on the full set, averaged across two selection methods and six tasks. A random cut hurt performance',
@@ -628,6 +638,16 @@ export const DEVELOPMENTS: readonly Development[] = [
     reading: { href: '/data-hardware/data-bottleneck/#what-the-camera-missed', label: 'When should the robot push the plug?' },
   },
   {
+    id: 'atlas-trim', date: '2026-12-16', area: 'deployments',
+    what: 'Atlas completed 98% of parts sequences at Hyundai with human help about every 20 minutes.',
+    means: 'A person could point out a missed part and let Atlas finish placing it in the right slot. Most interventions were language prompts',
+    doesNotMean: 'Boston Dynamics says the robot was too slow for production. The test lasted one week',
+    sourceUrl: 'https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/',
+    sourceTitle: 'Boston Dynamics, Actions and Agents for Long-Horizon Work',
+    sourceType: 'primary', wording: 'one intervention every ~20 minutes',
+    reading: { href: '/frontier/agentic-robotics/#atlas-sequencing', label: 'Who noticed the dropped part?' },
+  },
+  {
     id: 'twintrial-replays', date: '2026-12-16', area: 'models',
     what: 'Ego-100k ranked three policies correctly but missed 193 of 419 individual verdicts in TwinTrial.',
     means: 'The video judge counted 186 real successes as failures in replay. It gave credit for seven failed attempts',
@@ -636,6 +656,26 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'TwinTrial, figure 1 and tables 3, S2, S5 and S10 (Zhao and colleagues)',
     sourceType: 'primary', wording: 'almost all false failures',
     reading: { href: '/world-models/evaluation/#paired-trials', label: 'Which replays were wrong?' },
+  },
+  {
+    id: 'fofo-training-data-order', date: '2026-12-15', area: 'money',
+    what: 'Advance JV accepted the first batch of construction robot data from FOFO’s subsidiary.',
+    means: 'The batch is part of a $1 million firm order. U Power has separately ordered $1.5 million of data for battery swaps',
+    doesNotMean: 'The combined $8 million ceiling includes potential future orders. Full payment from Advance JV still depends on acceptance of each batch',
+    sourceUrl: 'https://www.prnewswire.com/news-releases/fofo-gains-traction-in-physical-ai-first-robot-training-data-delivery-accepted-as-nasdaq-listed-u-power-leads-customer-base-302967899.html',
+    sourceTitle: 'Hang Feng Technology Innovation, first batch accepted and terms of both agreements',
+    sourceType: 'primary', wording: 'only US$2.5 million',
+    reading: { href: '/data-hardware/data-market/#when-does-a-data-order-become-a-payment', label: 'How much has the buyer committed?' },
+  },
+  {
+    id: 'ruabench-timing', date: '2026-12-15', area: 'models',
+    what: 'In RUABench, keeping the simulator running while an agent thought cut its score by more than half.',
+    means: 'Claude Opus 5.5 scored 22.32 out of 100 when the scene paused for a model call and 8.49 in real time across 73 configurations',
+    doesNotMean: 'The score includes partial progress. It cannot tell us how many complete orders a robot would fill in a factory',
+    sourceUrl: 'https://arxiv.org/html/2612.25287v1#S5.T2',
+    sourceTitle: 'RUABench Team, tables 2 and 6',
+    sourceType: 'primary', wording: 'Progressive Degradation',
+    reading: { href: '/frontier/agentic-robotics/#moving-belt', label: 'How far does a box move during a model call?' },
   },
   {
     id: 'glassbench-depth', date: '2026-12-14', area: 'models',
@@ -744,13 +784,13 @@ export const DEVELOPMENTS: readonly Development[] = [
   },
   {
     id: 'slow-ventures-robot-corpus', date: '2026-12-10', area: 'money',
-    what: 'Slow Ventures investor Yoni Rechtman argued that rare robot failures could command a premium.',
-    means: 'A buyer trying to fix a leak might want video paired with a test of the seal',
-    doesNotMean: 'The essay draws on conversations across the industry. It gives no sale price for that example',
+    what: 'Yoni Rechtman of Slow Ventures expects robot data sellers to run robots for customers.',
+    means: 'A team running a packing station can record the mistakes an operator had to fix and test whether those corrections help at the next site',
+    doesNotMean: 'This is a forecast. The customer agreement determines which recordings the supplier can reuse',
     sourceUrl: 'https://99d.substack.com/p/building-the-robot-corpus',
     sourceTitle: 'Yoni Rechtman, There is no internet for robots',
-    sourceType: 'primary', wording: 'The value is in diversity and real-world failures.',
-    reading: { href: '/data-hardware/data-market/#which-recording-would-tell-a-buyer-why-a-task-failed', label: 'Buyers pay for accepted hours' },
+    sourceType: 'primary', wording: 'The end state is a deployco',
+    reading: { href: '/data-hardware/data-market/#deployment-data', label: 'Who keeps the corrections?' },
   },
   {
     id: 'worldsimprobe-new-goals', date: '2026-12-10', area: 'models',
@@ -996,19 +1036,6 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Huang Nan reports from 51World’s Earth Clone Conference 9 (36Kr, 4 Dec 2026)',
     sourceType: 'reported', wording: 'we do not sell data',
     reading: { href: '/data-hardware/data-market/#who-can-sell-the-footage', label: 'Open data: the license decides commercial use' },
-  },
-  {
-    id: 'fofo-training-data-order',
-    date: '2026-12-04',
-    area: 'money',
-    what: 'FOFO announced a $1 million first order for robot training data from Advance JV Group.',
-    means: 'Its subsidiary HF Helios is due to deliver the data in December batches. Payment depends on the buyer accepting them',
-    doesNotMean: 'The $3 million ceiling includes up to $2 million in possible later orders. The release gives no count of accepted hours',
-    sourceUrl: 'https://www.prnewswire.com/news-releases/fofo-enters-embodied-ai-and-robotics-market-with-up-to-us3-0-million-robot-training-data-agreement-302957906.html',
-    sourceTitle: 'Robot training data agreement and first order (Hang Feng Technology Innovation, 4 Dec 2026)',
-    sourceType: 'primary',
-    wording: 'subject to acceptance of each batch',
-    reading: { href: '/data-hardware/data-market/#when-does-a-data-order-become-a-payment', label: 'Buyers pay for accepted hours' },
   },
   {
     id: 'avr-intec-finishing',

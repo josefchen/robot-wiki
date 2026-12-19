@@ -76,7 +76,7 @@ function heading(level: 2 | 3) {
       // hover, which would fold its label into the heading's accessible name.
       // aria-label pins the heading to its own text instead, so the heading
       // still announces as the section it names.
-      <Tag id={id} aria-label={text} className="group/heading" {...rest}>
+      <Tag id={id} aria-label={text} className="group/heading text-balance" {...rest}>
         {level === 2 ? keepNotationCase(children) : children}
         <HeadingPermalink headingId={id} headingText={text} />
       </Tag>

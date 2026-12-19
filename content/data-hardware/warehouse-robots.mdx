@@ -1,0 +1,142 @@
+---
+title: "Warehouse Robots"
+description: "How fleet dispatch, shared aisles and the mix of orders determine when a truck can leave a warehouse."
+domain: data-hardware
+slug: warehouse-robots
+order: 13
+status: published
+datePublished: "2026-12-19"
+lastReviewed: "2026-12-19"
+citations:
+  - kiva-coordination-2007
+  - warehouse-codesign-2023
+  - warehouse-learning-2024
+  - autostore-bin-digging
+  - amazon-sequoia-digit-2023
+  - agility-gxo-raas-2024
+  - amazon-shreveport-2024
+  - kardex-bleckmann-putwall-2026
+  - amazon-million-robots-2025
+  - rapyuta-kokubu-picking-2026
+  - lifelong-mapd-2017
+  - capacitated-mapd-2021
+  - warehouse-adaptive-2022
+  - online-logistics-2025
+  - mapf-definitions-2019
+  - warehouse-dynamics-2024
+  - warehouse-rhcr-2020
+  - vda-5050-2026
+  - rmf-task-dispatch
+  - rmf-adapter
+  - rmf-traffic
+  - warehouse-battery-2026
+  - warehouse-charging-2026
+  - warehouse-layout-2023
+  - liu-warehouse-roadmaps-2026
+  - gil-2027-forecast-2026
+  - warehouse-guidance-2024
+  - warehouse-autoggo-2026
+  - late-autumn-2026
+  - robot-runners-starter-2026
+  - warehouse-imitation-2024
+seeAlso:
+  - "classical/motion-planning"
+  - "data-hardware/industrial-deployment"
+  - "manipulation/mobile-manipulation"
+---
+
+Warehouse robots move goods from storage to workstations and loading docks. A dispatcher assigns the jobs. A route planner works out where and when each robot can move. Sending the fastest robot for one box can delay the whole truck.
+
+## Two robots, one truck
+
+Two orders arrive at tick zero. A truck leaves as soon as both are ready. Each robot gets one order. A tick is one unit of time in this example.
+
+- **Robot A** needs four ticks to reach pickup 1. The aisle is booked until tick 4.
+- **Robot B** starts at pickup 2. A two-way road connects the pickups. Driving between them takes six ticks.
+- Loading takes four ticks at either pickup. Both bays are clear of the road.
+
+B can finish order 1 at tick 10 after six ticks on the road and four loading. A must wait four, drive four and load for four. The table gives finish times in ticks.
+
+<span id="dispatch-times" />
+| At pickup 1 | Order 1 | Order 2 | Truck leaves |
+| --- | ---: | ---: | ---: |
+| Robot B | 10 | 18 | 18 |
+| Robot A | 12 | 4 | 12 |
+
+**Sending A lets the truck leave six ticks earlier.** When B leaves for pickup 1, A has to drive all the way to the bay B just left. Leave B where it is and both robots save that trip.
+
+<SelfCheck
+  prompt="The aisle now opens at tick 2. Order 1 must be ready by tick 10. Which assignment lets the truck leave soonest?"
+  options={[
+    {
+      value: 'send-b',
+      label: 'Send B to pickup 1',
+      why: 'B still finishes at 10. A waits two ticks, drives ten and loads for four. The truck leaves at 16.'
+    },
+    {
+      value: 'tie',
+      label: 'Both assignments finish together',
+      why: 'Both robots can finish order 1 at tick 10. The truck also needs order 2, which B can finish at tick 4 if it stays put.'
+    },
+    {
+      value: 'send-a',
+      label: 'Send A to pickup 1',
+      why: 'A waits two ticks, drives four and loads for four. B finishes at tick 4. Both orders are ready at 10.',
+      anchorHref: '#dispatch-times',
+      anchorLabel: 'Compare the original departure times'
+    }
+  ]}
+  answer="send-a"
+  takeaway="Whichever order finishes last sets the departure time."
+/>
+
+## What counts as a job?
+
+Kiva’s robots carry movable shelves to people who pick the items <Cite id="kiva-coordination-2007" />. One customer order can require several shelves. Planning starts with which items to get, which station should handle the order and when it has room <Cite id="warehouse-codesign-2023" /> <Cite id="warehouse-learning-2024" />.
+
+| System | What has to arrive? |
+| --- | --- |
+| AutoStore | A bin at a picking station. Other robots can uncover buried bins ahead of time <Cite id="autostore-bin-digging" /> |
+| Amazon Sequoia | Inventory in totes. Mobile robots share the work with gantries and arms <Cite id="amazon-sequoia-digit-2023" /> |
+| GXO at SPANX | A tote on a conveyor. Digit moves it there from another robot <Cite id="agility-gxo-raas-2024" /> |
+| Amazon Proteus | A cart of packages at the outbound dock <Cite id="amazon-shreveport-2024" /> |
+
+At Bleckmann, goods picked from storage still need sorting into customer orders <Cite id="kardex-bleckmann-putwall-2026" />. A faster robot can just move the queue to that sorting station. Amazon describes DeepFleet’s target in travel time <Cite id="amazon-million-robots-2025" />. Rapyuta counts order lines picked per worker-hour <Cite id="rapyuta-kokubu-picking-2026" />. Neither tells a carrier how many trucks left on time.
+
+## Who gets the aisle?
+
+Real orders arrive throughout the shift. A robot may carry several loads or need to return a shelf before taking another job <Cite id="lifelong-mapd-2017" /> <Cite id="capacitated-mapd-2021" /> <Cite id="warehouse-adaptive-2022" />. A dispatcher that can see the queue at the aisle can factor the wait into its choice of robot <Cite id="online-logistics-2025" />.
+
+[Motion planning](/classical/motion-planning/) for one robot leaves a question open. Can two robots use their paths at the same time? **Multi-agent path finding** checks for conflicts such as two robots trying to swap places through the same narrow opening <Cite id="mapf-definitions-2019" />. A loaded vehicle needs time to turn and stop <Cite id="warehouse-dynamics-2024" />.
+
+One approach resolves conflicts for a short time ahead, then plans again as jobs change <Cite id="warehouse-rhcr-2020" />. The VDA 5050 communication standard distinguishes the part of a route the robot may follow from the proposed stretch beyond it <Cite id="vda-5050-2026" />.
+
+## When a robot runs late
+
+In the open-source Open-RMF system, fleets bid for work. An adapter translates instructions into commands for each fleet <Cite id="rmf-task-dispatch" /> <Cite id="rmf-adapter" />. The traffic schedule records where robots intend to be. If a delay creates a conflict, the fleet managers can negotiate new routes or times <Cite id="rmf-traffic" />.
+
+A charger can have a queue too. Sending every robot to charge at the same battery level can leave orders waiting. Some schedulers use incoming demand to choose when to charge <Cite id="warehouse-battery-2026" />. Others include competition for plugs and the cost of battery wear <Cite id="warehouse-charging-2026" />.
+
+<span id="forklift-routes" />
+## Changing the routes
+
+Moving shelves can ease congestion <Cite id="warehouse-layout-2023" />. Liu, Cao and Wang tried something less disruptive. They adjusted the paths industrial forklifts followed between the same points, keeping the scheduling software in place. Their preprint reports **tasks per hour** for two mixes of work on the same 100-robot floor <Cite id="liu-warehouse-roadmaps-2026" />.
+
+| Routes on map 3 | Mix 1 | Mix 2 |
+| --- | ---: | ---: |
+| Original | 420.0 | 762.7 |
+| Revised | 678.7 | 978.8 |
+| Revised using trip frequency | 697.2 | 1,092.5 |
+
+Read down one column. For the first mix, routing alone added 258.7 tasks an hour. Giving busy trips extra weight added another 18.5. For the second mix that extra gain was 113.7. Crediting the entire improvement to knowing demand would miss the larger effect in both columns.
+
+<span id="warehouse-agents" />
+## Can an AI agent improve dispatch?
+
+Elad Gil expects more use of AI in planning and process management in 2027 <Cite id="gil-2027-forecast-2026" />. In warehouse research, [coding agents](/frontier/agentic-robotics/) already write and test rules before a shift.
+
+A planner can steer traffic away from a busy aisle by assigning a higher cost to entering it <Cite id="warehouse-guidance-2024" />. In AutoGGO, a language model wrote code to set costs for moves and waits. The best methods beat the previous approach on five of six simulated maps. The researchers counted goals reached per time step <Cite id="warehouse-autoggo-2026" />.
+
+In Late Autumn, six runs produced six versions of the software for one simulated warehouse. With inbound and outbound work evenly split, throughput rose 22% to 60% over the original. When 80% of the work went outbound, traffic converged on eight station lanes. Four versions gained 3% to 10% and two lost 6% against the original on that workload <Cite id="late-autumn-2026" />.
+
+The League of Robot Runners publishes a simulator for testing planners <Cite id="robot-runners-starter-2026" />. A useful comparison keeps the fleet and floor fixed, then changes the order mix. Check the scale too. In *Deploying Ten Thousand Robots*, the largest maps had 10,000 simulated agents. The mock warehouse test used ten physical robots and 100 virtual ones <Cite id="warehouse-imitation-2024" />.

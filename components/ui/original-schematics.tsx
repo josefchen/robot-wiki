@@ -153,6 +153,11 @@ const PLANS = [
   share: RAW_WEIGHTS[i] / WEIGHT_SUM,
 }));
 
+// Rounding each of the three shares to a whole percent would show 101% in total.
+function percentOfMove(share: number): string {
+  return `${(share * 100).toFixed(2)}%`;
+}
+
 const BLEND_Y = PLANS.reduce((sum, plan) => sum + plan.share * plan.tipY, 0);
 
 function round2(value: number): number {
@@ -212,10 +217,10 @@ function TemporalEnsemblingDrawing({ label, describedBy }: { label: string; desc
               width={ARROW_WIDTH * plan.weight}
               role="action"
               testId="te-suggestion"
-              share={round2(plan.share)}
+              share={plan.share}
             />
             <DirectLabel x={TIP_X + 10} y={plan.tipY + 5} role="action">
-              {`${plan.name}, ${Math.round(plan.share * 100)}%`}
+              {`${plan.name}, ${percentOfMove(plan.share)}`}
             </DirectLabel>
           </g>
         ))}
@@ -229,7 +234,7 @@ function TemporalEnsemblingDrawing({ label, describedBy }: { label: string; desc
   );
 }
 
-const CODE = 'font-mono text-xs';
+const FORMULA = 'tabular-nums whitespace-nowrap';
 
 /** The inline drawings, keyed by image registry id. */
 export const ORIGINAL_SCHEMATICS: Readonly<Record<string, OriginalSchematic>> = {
@@ -258,25 +263,22 @@ export const ORIGINAL_SCHEMATICS: Readonly<Record<string, OriginalSchematic>> = 
   },
   'temporal-ensembling': {
     kicker: 'Temporal ensembling',
-    heading: 'Three overlapping plans vote; the oldest gets the loudest voice',
+    heading: 'The oldest plan has the most influence',
     caption:
-      'The bracket is the robot’s gripper. Its next move blends the three arrows, with the oldest plan contributing most.',
+      'The gripper follows the blue arrow. It combines three predictions for the same instant.',
     method: (
       <>
         <p>
-          A schematic, not data. In ACT the robot asks its policy for a fresh chunk of future moves
-          at every control step, so the chunks issued at earlier steps each still hold a prediction
-          for the current move. Temporal ensembling averages those predictions, and the oldest gets
-          the largest weight.
+          ACT predicts several moves at each step. Three plans now include the same instant.
+          Temporal ensembling averages the three predictions, and the oldest gets the largest weight.
         </p>
         <p>
-          Counting from the oldest (i = 0), prediction i gets the raw weight{' '}
-          <span className={CODE}>w_i = exp(−m·i)</span>; the weights are then divided by their sum.
-          The drawing uses <span className={CODE}>m = {ILLUSTRATIVE_M}</span> so the three weights
-          differ visibly: raw {PLANS.map((plan) => plan.weight.toFixed(2)).join(', ')}, which is{' '}
-          {PLANS.map((plan) => `${Math.round(plan.share * 100)}%`).join(', ')} of the vote. The ACT
-          reference code uses <span className={CODE}>m = {REFERENCE_M}</span>, which makes the
-          weights almost equal.
+          Number the plans from the oldest (i = 0). Each gets a weight of{' '}
+          <span className={FORMULA}>w_i = exp(−m·i)</span>. The weights are divided by their sum.
+          This example uses <span className={FORMULA}>m = {ILLUSTRATIVE_M}</span> to make the difference visible.
+          The raw weights round to {PLANS.map((plan) => plan.weight.toFixed(2)).join(', ')}.
+          The unrounded values give shares of {PLANS.map((plan) => percentOfMove(plan.share)).join(', ')}.
+          ACT’s reference code uses <span className={FORMULA}>m = {REFERENCE_M}</span>, giving the plans nearly equal weight.
         </p>
       </>
     ),

@@ -643,6 +643,13 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
       'Robot policy evaluation starts with what counts as success. Compare LIBERO-Plus scores when the camera moves or the arm starts in a different pose.',
     queries: ['robot policy evaluation', 'robot learning benchmarks', 'how to evaluate robot policies', 'LIBERO-Plus'],
   },
+  '/data-hardware/warehouse-robots/': {
+    title: 'Warehouse Robots and Fleet Dispatch',
+    headTerm: 'warehouse robots',
+    description:
+      'How warehouse robots share aisles, collect orders and avoid queues. Compare two dispatch decisions and check the results from a fleet of 100 robots.',
+    queries: ['warehouse robot fleet dispatch', 'multi-agent path finding'],
+  },
   '/data-hardware/industrial-deployment/': {
     title: 'Industrial Robot Deployment: 2026 Stats and ROI',
     headTerm: 'industrial robot deployment',

@@ -105,7 +105,7 @@ describe('original schematics on the figure stage', () => {
   it('temporal ensembling weights the oldest prediction most, at an illustrative m', () => {
     const svg = drawingOf('temporal-ensembling');
     const labels = texts(svg);
-    expect(labels).toEqual(['oldest plan, 51%', 'next plan, 31%', 'newest plan, 19%', 'the move it makes']);
+    expect(labels).toEqual(['oldest plan, 50.65%', 'next plan, 30.72%', 'newest plan, 18.63%', 'the move it makes']);
     const arrows = [...svg.querySelectorAll('[data-testid="te-suggestion"]')];
     expect(arrows.map((a) => a.getAttribute('data-chart-role'))).toEqual(['action', 'action', 'action']);
     const widths = arrows.map((a) => Number(a.querySelector('line')!.getAttribute('stroke-width')));
@@ -117,7 +117,12 @@ describe('original schematics on the figure stage', () => {
     });
     const sum = raw.reduce((a, b) => a + b, 0);
     const shares = arrows.map((a) => Number(a.getAttribute('data-share')));
-    raw.forEach((weight, i) => expect(shares[i]).toBeCloseTo(weight / sum, 2));
+    const printed = labels.slice(0, 3).map((label) => Number(label.split(', ')[1].replace('%', '')));
+    expect(printed.reduce((total, percent) => total + percent, 0)).toBeCloseTo(100, 6);
+    raw.forEach((weight, i) => {
+      expect(shares[i]).toBeCloseTo(weight / sum, 8);
+      expect(printed[i]).toBeCloseTo((weight / sum) * 100, 2);
+    });
     // The blended move lands between the suggestions, nearest the oldest.
     const tipY = (a: Element) => Number(a.querySelector('path')!.getAttribute('d')!.split(/[ ML]+/)[2]);
     const blend = tipY(svg.querySelector('[data-testid="te-blend"]')!);
@@ -133,5 +138,6 @@ describe('original schematics on the figure stage', () => {
     expect(method.textContent).toContain('m = 0.01');
     expect(method.textContent).toContain('1.00, 0.61, 0.37');
     expect(method.textContent).toContain('the oldest gets the largest weight');
+    expect(method.textContent).toContain('50.65%, 30.72%, 18.63%');
   });
 });
