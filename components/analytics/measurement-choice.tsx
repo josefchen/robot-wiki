@@ -9,7 +9,10 @@ import {
   type Preference,
 } from '@/lib/reader-analytics';
 
-let memory: Preference | null = null;
+import { clearPostHogSession, type PostHogConfig } from '@/lib/posthog';
+
+type SavedPreference = Preference | 'allow-both';
+let memory: SavedPreference | null = null;
 const changed = 'wiki:analytics-choice';
 function subscribe(notify: () => void) {
   window.addEventListener('storage', notify);
@@ -23,11 +26,18 @@ function choice() {
   if (memory) return memory;
   try {
     const saved = localStorage.getItem(PREFERENCE_KEY);
-    return saved === 'allow' || saved === 'decline' ? saved : null;
+    return saved === 'allow' || saved === 'decline' || saved === 'allow-both' ? saved : null;
   } catch { return memory; }
 }
 const undecided = () => null;
-function choose(value: Preference) {
+function usePreference(both: boolean): Preference | null {
+  const saved = useSyncExternalStore(subscribe, choice, undecided);
+  // An earlier Google-only opt-in cannot authorize another provider.
+  if (saved === 'allow-both') return 'allow';
+  if (both && saved === 'allow') return null;
+  return saved;
+}
+function choose(value: SavedPreference) {
   memory = value;
   try {
     localStorage.setItem(PREFERENCE_KEY, value);
@@ -37,19 +47,22 @@ function choose(value: Preference) {
 }
 
 /** The banner and the permanent controls on /privacy/ share one preference. */
-export function MeasurementChoice({ settings = false }: { settings?: boolean }) {
+export function MeasurementChoice({ settings = false, both = false }: { settings?: boolean; both?: boolean }) {
   const hydrated = useHydrated();
-  const preference = useSyncExternalStore(subscribe, choice, undecided);
+  const preference = usePreference(both);
+  const providers = both ? 'Google Analytics and PostHog' : 'Google Analytics';
   const path = usePathname();
   if (!hydrated || (!settings && (preference || path?.replace(/\/$/, '') === '/privacy'))) return null;
   return (
-    <aside aria-label="Google Analytics choices" data-pagefind-ignore
+    <aside aria-label={providers + ' choices'} data-pagefind-ignore
       className={settings ? 'mt-6 bg-[var(--paper-deep)] p-5 print:hidden' : 'bg-[var(--paper-deep)] px-6 py-3 print:hidden'}>
       <div className="mx-auto flex max-w-[960px] flex-wrap items-center justify-between gap-x-6 gap-y-2 font-sans text-base leading-normal text-text">
         {settings ? (
-          <p role="status">Google Analytics is {preference === 'allow' ? 'on' : 'off'} in this browser.</p>
+          <p role="status">{providers} {both ? 'are' : 'is'} {preference === 'allow' ? 'on' : 'off'} in this browser.</p>
         ) : (
-          <p className="max-w-[60ch]">Allow Google Analytics cookies to see which lessons readers use and how they found them?{' '}
+          <p className="max-w-[60ch]">{both
+            ? 'Allow Google Analytics cookies and PostHog to measure which lessons readers use and how they found them?'
+            : 'Allow Google Analytics cookies to see which lessons readers use and how they found them?'}{' '}
             <Link href="/privacy/" className="ink-link">Privacy</Link>
           </p>
         )}
@@ -58,7 +71,7 @@ export function MeasurementChoice({ settings = false }: { settings?: boolean }) 
             <button key={value} type="button" data-brand-control-id="control:secondary-action"
               aria-pressed={settings ? preference === value : undefined}
               className="min-h-11 cursor-pointer bg-paper px-4 text-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:font-semibold aria-pressed:underline"
-              onClick={() => choose(value)}>
+              onClick={() => choose(both && value === 'allow' ? 'allow-both' : value)}>
               {value === 'allow' ? 'Allow' : 'Decline'}
             </button>
           ))}
@@ -68,16 +81,19 @@ export function MeasurementChoice({ settings = false }: { settings?: boolean }) 
   );
 }
 
-export function GoogleMeasurement() {
+export function ReaderMeasurement({ posthog }: { posthog?: PostHogConfig | null }) {
   const path = usePathname();
-  const preference = useSyncExternalStore(subscribe, choice, undecided);
+  const preference = usePreference(!!posthog);
   const session = useRef<ReturnType<typeof startMeasurement> | null>(null);
   useEffect(() => {
     if (preference !== 'allow') {
-      if (preference === 'decline') clearGoogleCookies();
+      if (preference === 'decline') {
+        clearGoogleCookies();
+        clearPostHogSession();
+      }
       return;
     }
-    const active = startMeasurement();
+    const active = startMeasurement(posthog);
     session.current = active;
     const onAction = (event: Event) => {
       const name = (event as CustomEvent).detail;
@@ -89,7 +105,7 @@ export function GoogleMeasurement() {
       active.stop();
       session.current = null;
     };
-  }, [preference]);
+  }, [preference, posthog]);
   useEffect(() => {
     const active = session.current;
     if (!active) return;
@@ -123,6 +139,6 @@ export function GoogleMeasurement() {
       document.removeEventListener('input', record);
       document.removeEventListener('click', record);
     };
-  }, [path, preference]);
+  }, [path, preference, posthog]);
   return null;
 }

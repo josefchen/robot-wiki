@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { preload } from 'react-dom';
 import { Geist, Geist_Mono } from 'next/font/google';
-import { GoogleMeasurement, MeasurementChoice } from '@/components/analytics/measurement-choice';
+import { POSTHOG } from '@/lib/measurement-config';
+import { ReaderMeasurement, MeasurementChoice } from '@/components/analytics/measurement-choice';
 import { AnonymousAnalytics } from '@/components/analytics/anonymous-analytics';
 import { EarlyReadingEvents } from '@/components/nav/early-reading-events';
 import { SiteShell } from '@/components/nav/site-shell';
@@ -126,10 +127,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             be able to take it out of the tab order while the mobile drawer
             holds focus, so SiteShell mounts it as its own first child. */}
         <SiteShell>
-          {ENABLE_ANALYTICS ? <MeasurementChoice /> : null}
+          {ENABLE_ANALYTICS ? <MeasurementChoice both={!!POSTHOG} /> : null}
           {children}
         </SiteShell>
-        {ENABLE_ANALYTICS ? <GoogleMeasurement /> : null}
+        {ENABLE_ANALYTICS ? <ReaderMeasurement posthog={POSTHOG} /> : null}
         {ENABLE_ANALYTICS ? <AnonymousAnalytics /> : null}
       </body>
     </html>

@@ -1,16 +1,20 @@
 import Link from 'next/link';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { GoogleMeasurement, MeasurementChoice } from '@/components/analytics/measurement-choice';
+import { ReaderMeasurement, MeasurementChoice } from '@/components/analytics/measurement-choice';
 import {
   MEASUREMENT_ID, PREFERENCE_KEY, arrival, linkAction, markArrival, pageContext, readerAction,
 } from '@/lib/reader-analytics';
+
+import { postHogConfig } from '@/lib/posthog';
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/now/' }));
 
 beforeEach(() => localStorage.clear());
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
+  sessionStorage.clear();
   localStorage.clear();
 });
 
@@ -31,7 +35,7 @@ describe('reader measurement', () => {
   });
 
   it('does not load Google on a first visit or after declining', () => {
-    render(<><GoogleMeasurement /><MeasurementChoice /></>);
+    render(<><ReaderMeasurement /><MeasurementChoice /></>);
     expect(document.querySelector('iframe')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Decline' }));
     expect(localStorage.getItem(PREFERENCE_KEY)).toBe('decline');
@@ -41,7 +45,7 @@ describe('reader measurement', () => {
 
   it('loads only on consent, counts a figure once, and stops on withdrawal', async () => {
     render(<>
-      <GoogleMeasurement />
+      <ReaderMeasurement />
       <MeasurementChoice settings />
       <div data-figure-frame="demo"><input type="range" aria-label="Cycle time" /></div>
     </>);
@@ -68,6 +72,62 @@ describe('reader measurement', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Decline' }));
     expect(document.querySelector('iframe')).toBeNull();
     expect(screen.getByRole('status')).toHaveTextContent('off');
+  });
+
+  it('keeps the capture endpoint fixed and excludes personal keys and missing regions', () => {
+    const token = 'phc_intercepted_test_project_only';
+    expect(postHogConfig(token, 'eu')).toEqual({ token, region: 'eu' });
+    expect(postHogConfig('phx_private_key_not_for_the_browser', 'us')).toBeNull();
+    expect(postHogConfig(token, 'https://example.org/')).toBeNull();
+    expect(postHogConfig(token)).toBeNull();
+    expect(postHogConfig('', 'us')).toBeNull();
+  });
+
+  it('requires fresh consent, shares only allowlisted fields and clears the tab ID', () => {
+    const send = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('fetch', send);
+    const config = postHogConfig('phc_intercepted_test_project_only', 'eu');
+    localStorage.setItem(PREFERENCE_KEY, 'allow');
+    const old = location.href;
+    history.replaceState(null, '', '/now/?q=private&utm_source=x&utm_campaign=unapproved#private');
+    try {
+      render(<>
+        <ReaderMeasurement posthog={config} />
+        <MeasurementChoice settings both />
+        <div data-article-body="" />
+      </>);
+      expect(send).not.toHaveBeenCalled();
+      expect(document.querySelector('iframe')).toBeNull();
+      fireEvent.click(screen.getByRole('button', { name: 'Allow' }));
+      readerAction('source_open');
+      window.dispatchEvent(new CustomEvent('wiki:action', { detail: 'private' }));
+      expect(send).toHaveBeenCalledTimes(2);
+      const [url, request] = send.mock.calls[0];
+      expect(url).toBe('https://eu.i.posthog.com/i/v0/e/');
+      expect(request).toMatchObject({ credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true });
+      expect(request.body).not.toMatch(/private|unapproved/);
+      const first = JSON.parse(request.body);
+      expect(first).toMatchObject({
+        event: '$pageview', api_key: config!.token,
+        properties: { $process_person_profile: false, $geoip_disable: true, wiki_guide: true, utm_source: 'x' },
+      });
+      expect(JSON.parse(send.mock.calls[1][1].body))
+        .toMatchObject({ event: 'source_open', distinct_id: first.distinct_id });
+      fireEvent.click(screen.getByRole('button', { name: 'Decline' }));
+      readerAction('source_open');
+      expect(send).toHaveBeenCalledTimes(2);
+      expect(sessionStorage.length).toBe(0);
+      fireEvent.click(screen.getByRole('button', { name: 'Allow' }));
+      expect(JSON.parse(send.mock.calls[2][1].body).distinct_id).not.toBe(first.distinct_id);
+    } finally {
+      history.replaceState(null, '', old);
+    }
+  });
+
+  it('preserves a prior decline when PostHog becomes available', () => {
+    localStorage.setItem(PREFERENCE_KEY, 'decline');
+    render(<MeasurementChoice both />);
+    expect(screen.queryByRole('button', { name: 'Allow' })).toBeNull();
   });
 
   it('confirms a native result navigation only once, on the intended page', () => {

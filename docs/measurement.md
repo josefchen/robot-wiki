@@ -35,6 +35,27 @@ Give each channel a distinct source. Keep the landing page and example constant.
 
 Only campaign codes listed in `lib/reader-analytics.ts` pass through. Keep identifiers, search terms and unreviewed campaign text out of links.
 
+## PostHog
+
+Use a dedicated Robot Wiki project. Set `POSTHOG_PROJECT_TOKEN` to its publishable
+`phc_` token and `POSTHOG_REGION` to `us` or `eu` in the production build
+environment, then redeploy. Leave both unset for Google alone. Never add a
+personal API key to this website. Preview and development builds send nothing.
+
+The [Capture API](https://posthog.com/docs/api/capture) receives `$pageview` and
+the same 13 explicit actions as GA4 after consent to both providers. Filter by
+`properties.$host = 'robot-wiki.com'`. Group by `distinct_id` to count browser
+tab sessions, which expire after 30 minutes of inactivity. Use the first
+page view for campaign attribution. A guide page has `wiki_guide = true`.
+A tab ID cannot measure returning people. Keep these figures separate from
+GA4 sessions, search clicks and Vercel traffic.
+
+On launch, confirm one allowed Privacy page view in the project's Activity
+feed. Check the project, hostname, path and event timestamp. A successful
+HTTP request alone confirms transport only. Exclude QA visits from reporting.
+Check for fresh consent on a browser with a previous Google-only opt-in.
+Decline should stop both tools and clear the tab ID and Google cookies.
+
 ## Verify a release
 
 Only production mounts measurement. Decline on a fresh visit and check that no Google tag or Google cookies appear. Allow from Privacy and verify one page view per route. Repeat with a search, a hash link and an unknown campaign value. Inspect both the query and body of collection requests. The private text must be absent. Withdraw consent, reload and check the cookies and requests again.
