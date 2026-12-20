@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GoogleMeasurement, MeasurementChoice } from '@/components/analytics/measurement-choice';
@@ -90,7 +91,7 @@ describe('reader measurement', () => {
     const { container } = render(<div>
       <div id="what-changed"><div data-now-row="">
         <a href="#item">Date</a>
-        <a href="/guide/#item">Guide</a>
+        <Link href="/guide/#item">Guide</Link>
         <a href="https://example.org/">Evidence</a>
       </div></div>
       <a href="/now/developments.csv">Research</a>
