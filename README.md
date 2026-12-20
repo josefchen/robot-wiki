@@ -31,6 +31,22 @@ and acceptance rule. Both sheets work offline. Regenerate the file with
 
 ## Read a guide as data
 
+For one question, connect an MCP client to `https://robot-wiki.com/api/mcp/`
+over Streamable HTTP. The public endpoint needs no key. Choose the command
+for your client or paste the URL into a remote MCP connector.
+
+```sh
+codex mcp add robot-wiki --url https://robot-wiki.com/api/mcp/
+claude mcp add --transport http robot-wiki https://robot-wiki.com/api/mcp/
+```
+
+Call `search` with `{"query":"V-JEPA 2 cup goal images"}` and pass a returned
+`id` to `fetch`. The result links to the exact passage. In this example the
+sources include the trial counts in Table 2 and the goal photos in Figure 14.
+Search covers guide sections and the twelve introductory lessons. The two
+tools are read-only. Tool logs record the operation and outcome. Keep
+private information out of public search queries.
+
 Open [the JEPA guide as JSON](https://robot-wiki.com/agents/world-models/jepa.json)
 or use `/agents/{domain}/{slug}.json` for any published guide. The
 [complete download](https://robot-wiki.com/agents/guides.json) contains the

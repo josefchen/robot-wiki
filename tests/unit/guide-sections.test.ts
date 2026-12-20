@@ -36,10 +36,10 @@ describe('published guide sections', () => {
   it('reads the tables in a nested comparison without copying its controls', () => {
     const [section] = extract(
       '<div class="field-comparison"><div class="comparison-results"><select><option>All columns</option></select>' +
-      '<div><table class="booktabs"><tr><th>Method</th><th>Trials</th></tr><tr><td>A' + cite +
+      '<div><table class="booktabs"><tr><th>Method</th><th>Trials</th></tr><tr><td>A<span class="block">real</span>' + cite +
       '</td><td>20</td></tr></table></div></div></div>',
     );
-    expect(section.text).toBe('Method | Trials\nA [1] | 20');
+    expect(section.text).toBe('Method | Trials\nA real [1] | 20');
     expect(section.sources).toEqual([source]);
   });
 

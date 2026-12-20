@@ -58,6 +58,8 @@ export function extractSections(
       if (tex) math.replaceWith('$' + tex.textContent + '$');
     }
     node.querySelectorAll('[role="tooltip"], [data-sidenote], .sr-only, button, script, [hidden]').forEach(el => el.remove());
+    // A table cell may put a label or a qualification on a second line.
+    for (const line of node.querySelectorAll('br, span.block')) line.before(' ');
     for (const a of node.querySelectorAll('a[href^="https://"]')) {
       a.replaceWith(text(a) + ' (' + a.getAttribute('href') + ')');
     }
