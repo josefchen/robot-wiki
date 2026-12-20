@@ -4,6 +4,8 @@ import {
   createRequestSequencer,
   isGenuineHit,
   matchingFindings,
+  namesIssuer,
+  relevantDirectoryEntry,
   RESULT_LIMIT,
   searchPagefind,
   titleWeight,
@@ -38,6 +40,23 @@ describe('matchingFindings', () => {
       expect(matchingFindings(query, rows)).toEqual([]);
     }
     expect(matchingFindings('rooms', Array(5).fill(item))).toEqual([]);
+  });
+});
+
+describe('specific search results', () => {
+  it('retains participants and rejects directory entries sharing only one common word', () => {
+    const entry = { title: 'RobotEra', entityId: 'robot-era', snippet: 'Humanoid robot', facet: 'hardware' };
+    expect(relevantDirectoryEntry('Robotera Hangzhou', entry)).toBe(true);
+    expect(relevantDirectoryEntry('humanoid hardware', entry)).toBe(true);
+    expect(relevantDirectoryEntry('Ukraine ground robot', entry)).toBe(false);
+    expect(relevantDirectoryEntry('RoboLINE', entry)).toBe(false);
+  });
+
+  it('checks issuer phrases across punctuation and highlights', () => {
+    const page = { title: 'Funding', url: '/companies/', excerpt: 'An example of an idea.' };
+    expect(namesIssuer(page, 'O-ID funding')).toBe(false);
+    expect(namesIssuer({ ...page, excerpt: 'Funding for <mark>O</mark>-<mark>ID</mark>' }, 'O-ID funding')).toBe(true);
+    expect(namesIssuer({ ...page, title: 'O-IDD' }, 'O-ID funding')).toBe(false);
   });
 });
 

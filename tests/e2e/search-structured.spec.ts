@@ -255,6 +255,7 @@ test.describe('structured search on the static export', () => {
     const result = group.getByRole('link', {name: /^O-ID funding/});
     await expect(result).toHaveCount(1);
     await expect(result).toContainText('Pre-seed · Closed');
+    await expect(page.locator('a[data-search-result]').first()).toHaveAttribute('href', '/market-map/rounds/#round-o-id-2026-09-24');
     await expect(result).not.toContainText('Reported');
     await result.focus();
     await result.press('Enter');
@@ -395,6 +396,16 @@ test.describe('structured search on the static export', () => {
     const row = page.locator('[data-entity-id="dataset-droid"]');
     await expect(row).toBeVisible();
     await expect(row).toContainText('DROID');
+  });
+
+  test('a study name or a specific field question excludes unrelated directory entries', async ({ page }) => {
+    await page.goto(`${BASE}/search/?q=RoboLINE`);
+    await expect(page.locator('[data-search-result]')).toHaveCount(1);
+    await expect(page.locator('[data-search-result]')).toHaveAttribute('href', '/now/#news-roboline-speaker-turn');
+    await page.getByRole('searchbox', { name: 'Search the wiki' }).fill('Waymo school bus');
+    await expect(page.locator('[href="/now/#news-nhtsa-rq26006-waymo"]')).toBeVisible();
+    await expect(page.locator('[data-search-result][href*="company-abb-robotics"]')).toHaveCount(0);
+    await expect(page.locator('[data-search-result][href*="company-booster-robotics"]')).toHaveCount(0);
   });
 
   test('a named research result opens directly in the archive', async ({ page }) => {
