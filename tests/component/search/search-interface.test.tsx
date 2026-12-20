@@ -151,12 +151,30 @@ describe('SearchInterface', () => {
     const user = userEvent.setup();
     render(
       <SearchInterface
+        loadStructured={structuredClientWith(async () => [])}
         loadClient={clientWith(() => Promise.resolve([]))}
         debounceMs={0}
       />,
     );
     await user.type(screen.getByRole('searchbox', { name: INPUT_NAME }), 'zzqx');
-    expect(await screen.findByText(/no matching wiki pages/i)).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: /A–Z index/i })).toBeVisible();
+    expect(screen.getByRole('status')).toHaveTextContent('zzqx');
+  });
+
+  it('keeps a shared search settled when navigation refreshes the server props', async () => {
+    mockParams = new URLSearchParams('q=RoboHome');
+    const pageSearch = vi.fn(async () => []);
+    const props = { loadClient: clientWith(pageSearch), loadStructured: structuredClientWith(async () => []), debounceMs: 0 };
+    const item = {
+      url: '/now/#news-robohome-scenes', title: 'RoboHome furnishes rooms.',
+      date: '1 Dec 2026', source: 'RoboParty', limitation: 'Only five plans are included.',
+    };
+    const view = render(<SearchInterface {...props} findings={[item]} />);
+    expect(await screen.findByRole('link', { name: /RoboHome furnishes/ })).toBeVisible();
+    view.rerender(<SearchInterface {...props} findings={[{ ...item, title: 'RoboHome models rooms.' }]} />);
+    expect(await screen.findByRole('link', { name: /RoboHome models/ })).toHaveAttribute('href', item.url);
+    expect(pageSearch).toHaveBeenCalledTimes(1);
+    expect(mockReplace).toHaveBeenCalledTimes(1);
   });
 
   it('returns to the idle state when the query is cleared', async () => {

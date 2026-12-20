@@ -160,6 +160,11 @@ export function resolvedTrajectories(rows: readonly Trajectory[] = TRAJECTORIES)
 /** Keep a full page of recent news visible before the earlier records. */
 export const VISIBLE_DEVELOPMENTS = 16;
 
+/** Sorting and archiving must never change an item's public address. */
+export function developmentId(row: Pick<Development, 'id'>): string {
+  return `news-${row.id}`;
+}
+
 /** Developments newest first; rows on one day keep the data's order. */
 export function developmentsNewestFirst(rows: readonly Development[] = DEVELOPMENTS): Development[] {
   return rows

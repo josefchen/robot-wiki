@@ -11,6 +11,25 @@ with the page URL and a primary source that shows the right value. To fix it
 yourself, edit the article in `content/<domain>/<slug>.mdx` and open a pull
 request that names the source.
 
+## Connect a finding to a lesson
+
+Start with the public record. Find what the authors counted and who or what
+they left out. If a post leads to a paper, check the relevant table, appendix
+and version. For a company pilot, separate the measured work from any plan
+to expand it. Use the `reported` source type for secondhand evidence.
+
+In `data/now.ts`, give the result a stable `id`. Preserve it through edits
+and moves into the archive. Link every source needed to support the claim.
+Use `reading` when a specific passage teaches the reader how to check or
+apply it. Label the link with the question that passage answers. A shared
+keyword alone is a poor reason to link.
+
+The date link, CSV and research feed read the same record. For a substantial
+guide change, write one note per article per UTC day in `data/updates.ts`.
+Article corrections retain their original publication date. Run
+`npm test -- tests/unit/development-exports.test.ts` and check the date link
+from a fresh browser tab.
+
 ## Add a source
 
 Add an entry to `data/citations.ts` (or the file for that domain in

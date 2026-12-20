@@ -202,7 +202,7 @@ function MethodRow({ row }: { row: ResolvedTrajectory }) {
         <MethodEnd row={row} which="later" value={row.later} />
         {row.alongside.map((beside) => (
           <li key={beside.label}>
-            Beside them: <span className="font-mono tabular-nums">{beside.display}</span>,{' '}
+            Beside them: <span className="tabular-nums">{beside.display}</span>,{' '}
             <span data-method-when="">{methodWhen(beside)}</span>.
           </li>
         ))}

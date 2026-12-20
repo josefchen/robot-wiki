@@ -3,6 +3,9 @@ import {
   contentPhraseWeight,
   createRequestSequencer,
   isGenuineHit,
+  matchingFindings,
+  namesIssuer,
+  relevantDirectoryEntry,
   RESULT_LIMIT,
   searchPagefind,
   titleWeight,
@@ -14,6 +17,48 @@ import {
 function fakeResult(data: PagefindResultData): PagefindResult {
   return { data: () => Promise.resolve(data) };
 }
+
+describe('matchingFindings', () => {
+  const item = {
+    url: '/now/#news-robohome-scenes',
+    title: 'RoboHome furnishes rooms.',
+    date: '1 Dec 2026',
+    source: 'RoboParty <dataset> & evaluation',
+    limitation: 'Only five plans are included.',
+  };
+  const rows = [item, { ...item, title: 'A robot carries boxes.', source: 'Shipping Trial' }];
+
+  it('matches a whole project or source name and treats the source as text', () => {
+    expect(matchingFindings('robohome', rows)).toEqual([{
+      url: item.url, title: item.title, excerpt: 'Robotics now, 1 Dec 2026. Only five plans are included.',
+    }]);
+    expect(matchingFindings('roboparty rooms', rows)[0].excerpt).toBe('RoboParty &lt;dataset&gt; &amp; evaluation');
+  });
+
+  it('does not combine records or turn a broad term into a stream of news', () => {
+    for (const query of ['RoboHome boxes', '2026', 'robo', '???', 'ro']) {
+      expect(matchingFindings(query, rows)).toEqual([]);
+    }
+    expect(matchingFindings('rooms', Array(5).fill(item))).toEqual([]);
+  });
+});
+
+describe('specific search results', () => {
+  it('retains participants and rejects directory entries sharing only one common word', () => {
+    const entry = { title: 'RobotEra', entityId: 'robot-era', snippet: 'Humanoid robot', facet: 'hardware' };
+    expect(relevantDirectoryEntry('Robotera Hangzhou', entry)).toBe(true);
+    expect(relevantDirectoryEntry('humanoid hardware', entry)).toBe(true);
+    expect(relevantDirectoryEntry('Ukraine ground robot', entry)).toBe(false);
+    expect(relevantDirectoryEntry('RoboLINE', entry)).toBe(false);
+  });
+
+  it('checks issuer phrases across punctuation and highlights', () => {
+    const page = { title: 'Funding', url: '/companies/', excerpt: 'An example of an idea.' };
+    expect(namesIssuer(page, 'O-ID funding')).toBe(false);
+    expect(namesIssuer({ ...page, excerpt: 'Funding for <mark>O</mark>-<mark>ID</mark>' }, 'O-ID funding')).toBe(true);
+    expect(namesIssuer({ ...page, title: 'O-IDD' }, 'O-ID funding')).toBe(false);
+  });
+});
 
 describe('toSearchHits', () => {
   it('opens the question a reader named without borrowing the previous lesson', async () => {

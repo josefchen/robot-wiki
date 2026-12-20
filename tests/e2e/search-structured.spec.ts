@@ -255,6 +255,7 @@ test.describe('structured search on the static export', () => {
     const result = group.getByRole('link', {name: /^O-ID funding/});
     await expect(result).toHaveCount(1);
     await expect(result).toContainText('Pre-seed · Closed');
+    await expect(page.locator('a[data-search-result]').first()).toHaveAttribute('href', '/market-map/rounds/#round-o-id-2026-09-24');
     await expect(result).not.toContainText('Reported');
     await result.focus();
     await result.press('Enter');
@@ -397,16 +398,38 @@ test.describe('structured search on the static export', () => {
     await expect(row).toContainText('DROID');
   });
 
-  test('no-match query shows empty notes in both groups', async ({
+  test('a study name or a specific field question excludes unrelated directory entries', async ({ page }) => {
+    await page.goto(`${BASE}/search/?q=RoboLINE`);
+    await expect(page.locator('[data-search-result]')).toHaveCount(1);
+    await expect(page.locator('[data-search-result]')).toHaveAttribute('href', '/now/#news-roboline-speaker-turn');
+    await page.getByRole('searchbox', { name: 'Search the wiki' }).fill('Waymo school bus');
+    await expect(page.locator('[href="/now/#news-nhtsa-rq26006-waymo"]')).toBeVisible();
+    await expect(page.locator('[data-search-result][href*="company-abb-robotics"]')).toHaveCount(0);
+    await expect(page.locator('[data-search-result][href*="company-booster-robotics"]')).toHaveCount(0);
+  });
+
+  test('a named research result opens directly in the archive', async ({ page }) => {
+    await page.goto(`${BASE}/search/?q=RoboHome`);
+    const finding = page.getByRole('link', { name: /RoboHome released code/ });
+    await expect(finding).toHaveAttribute('href', '/now/#news-robohome-scenes');
+    await expect(page.locator('[data-search-empty]')).toHaveCount(0);
+    await finding.press('Enter');
+    const row = page.locator('#news-robohome-scenes');
+    await expect(row).toBeInViewport();
+    await expect(row).toContainText('7 of 20');
+  });
+
+  test('no-match query offers recovery without duplicate empty groups', async ({
     page,
   }) => {
     await page.goto(`${BASE}/search`);
     await typeQuery(page, 'zzqxzzqxzz');
     await waitForSettled(page);
-    await expect(page.getByText(/no matching wiki pages/i)).toBeVisible();
-    await expect(
-      page.getByText(/no matching companies, methods or datasets/i),
-    ).toBeVisible();
+    const empty = page.locator('main [data-search-empty]');
+    await expect(empty).toContainText('zzqxzzqxzz');
+    await expect(empty.getByRole('link', { name: /A–Z index/i })).toBeVisible();
+    await expect(page.getByText(/no matching wiki pages|no matching companies/i)).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'All types' })).toHaveCount(0);
     await expect(page.getByText(/searching/i)).toHaveCount(0);
     await expect(page.locator('[data-search-result]')).toHaveCount(0);
   });

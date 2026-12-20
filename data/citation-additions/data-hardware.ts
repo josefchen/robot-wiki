@@ -937,9 +937,9 @@ export const ADDITIONS: Citation[] = [
   },
   {
     id: 'interlatent-ivy-qc-2026',
-    title: 'Ivy: Video infrastructure for AI agents',
+    title: 'Media credits',
     authors: ['Interlatent'], year: 2026, venue: 'Interlatent, public video quality checks',
-    url: 'https://www.interlatent.com/#examples', type: 'docs',
+    url: 'https://www.interlatent.com/assets/redesign/media-credits.html', type: 'docs',
   },
   {
     id: 'rapyuta-kokubu-picking-2026',

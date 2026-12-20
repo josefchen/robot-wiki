@@ -4,7 +4,7 @@ import type { DeliveryGap, Development } from '@/data/now';
 import type { NowArgument, OpenQuestion, Position } from '@/data/now-debates';
 import type { SourcedEvidence } from '@/data/schemas/now-debate';
 import { formatShortDate } from '@/lib/market-map';
-import { formatGapValue } from '@/lib/now';
+import { developmentId, formatGapValue } from '@/lib/now';
 import { isSourced, positionsBySide } from '@/lib/now-debates';
 import {
   developmentReported,
@@ -34,7 +34,7 @@ const UNDER_SUBJECT = 'max-sm:pt-1!';
 
 function DateText({ iso, className }: { iso: string; className?: string }) {
   return (
-    <time dateTime={iso} className={cx('whitespace-nowrap font-mono text-[13px] tabular-nums text-text', className)}>
+    <time dateTime={iso} className={cx('whitespace-nowrap text-[13px] tabular-nums text-text', className)}>
       {formatShortDate(iso)}
     </time>
   );
@@ -92,7 +92,7 @@ export function WhatChangedTable({ rows, labelledBy }: { rows: readonly Developm
     <NowTable labelledBy={labelledBy} note={rows.some(developmentReported)}>
       <thead className="max-sm:sr-only">
         <tr>
-          <th scope="col" className={cx(HEAD, 'hidden w-[7.5rem] sm:table-cell')}>Date</th>
+          <th scope="col" className={cx(HEAD, 'w-[7.5rem] pl-3!')}>Date</th>
           <th scope="col" className={HEAD}>What happened</th>
           <th scope="col" className={HEAD}>What it means</th>
           <th scope="col" className={cx(HEAD, 'hidden w-[10rem] sm:table-cell')}>Source</th>
@@ -100,12 +100,22 @@ export function WhatChangedTable({ rows, labelledBy }: { rows: readonly Developm
       </thead>
       <tbody>
         {rows.map((row) => (
-          <tr key={row.id} data-now-row={row.id} className={cx(ROW, 'max-sm:grid max-sm:grid-cols-1 max-sm:gap-2 max-sm:py-4')}>
-            <td className="hidden sm:table-cell">
-              <DateText iso={row.date} />
+          <tr
+            key={row.id}
+            id={developmentId(row)}
+            data-now-row={row.id}
+            className={cx(ROW, 'target:bg-surface-2 max-sm:grid max-sm:grid-cols-1 max-sm:gap-2 max-sm:py-4 max-sm:target:px-3')}
+          >
+            <td className="max-sm:p-0! sm:pl-3!">
+              <a
+                href={`#${developmentId(row)}`}
+                className="ink-link inline-block whitespace-nowrap text-sm tabular-nums"
+                aria-label={`${formatShortDate(row.date)}. Link to this finding. ${row.what}`}
+              >
+                <time dateTime={row.date}>{formatShortDate(row.date)}</time>
+              </a>
             </td>
             <td className="max-sm:p-0! max-sm:text-base max-sm:font-medium">
-              <DateText iso={row.date} className="mb-1 block sm:hidden" />
               {row.what}
               <Reported when={developmentReported(row)} />
             </td>
@@ -139,7 +149,7 @@ function Evidence({ evidence, label, defaultLabel }: { evidence: OpenQuestion['e
         <SourceLink url={side.sourceUrl} title={side.sourceTitle} label={side.publisher} />
         {', '}
         {when ? (
-          <time dateTime={when} className="font-mono tabular-nums">{formatStatedDate(side.published)}</time>
+          <time dateTime={when} className="tabular-nums">{formatStatedDate(side.published)}</time>
         ) : (
           `date ${side.published}`
         )}
@@ -157,7 +167,7 @@ function PositionSource({ position }: { position: Position }) {
     <span className={cx(DIM, 'mt-1 block')}>
       <SourceLink url={position.postUrl} title={title} label={label} />
       {', '}
-      <time dateTime={position.postedDate} className="font-mono tabular-nums">
+      <time dateTime={position.postedDate} className="tabular-nums">
         {formatShortDate(position.postedDate)}
       </time>
       <Reported when={position.sourceType === 'reported'} />
@@ -328,7 +338,7 @@ function GapValue({ gap, side }: { gap: DeliveryGap; side: 'promised' | 'deliver
   }
   return (
     <span data-gap-value={side} className="block">
-      <span className="font-mono tabular-nums text-text">{formatGapValue(gap, side)}</span>{' '}
+      <span className="tabular-nums text-text">{formatGapValue(gap, side)}</span>{' '}
       <span className="text-text-dim">{countKind}</span>
     </span>
   );
@@ -353,7 +363,7 @@ function GapSources({ gap }: { gap: DeliveryGap }) {
         </>
       ) : null}
       {sources.length > 1 ? (
-        <DateText iso={dates[index]} className="block text-[12px] text-text-dim" />
+        <DateText iso={dates[index]} className="block text-[13px] text-text-dim" />
       ) : null}
     </span>
   ));

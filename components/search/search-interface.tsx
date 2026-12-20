@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ChangeEvent,
@@ -16,6 +17,11 @@ import { IntentLink } from '@/components/ui/intent-link';
 import {
   createPagefindClient,
   createRequestSequencer,
+  matchingFindings,
+  namesIssuer,
+  relevantDirectoryEntry,
+  RESULT_LIMIT,
+  type SearchFinding,
   type SearchClient,
   type SearchHit,
 } from '@/lib/search';
@@ -45,6 +51,7 @@ type SearchOutcome = {
 };
 
 type SearchInterfaceProps = {
+  findings?: readonly SearchFinding[];
   analyticsEnabled?: boolean;
   /** Test seam: override the production Pagefind loader. */
   loadClient?: () => Promise<SearchClient>;
@@ -80,6 +87,7 @@ const ENTITY_TYPE_LABEL: Record<EntityType, string> = {
  * an index that could not load has not answered the query.
  */
 export function SearchInterface({
+  findings,
   analyticsEnabled = false,
   loadClient = createPagefindClient,
   loadStructured = createStructuredSearchClient,
@@ -120,7 +128,6 @@ export function SearchInterface({
   const paper = arxivPaper(trimmed);
   const explicitPaperId = paper?.id;
   const paperId = explicitPaperId ?? (result?.query === trimmed ? result.paperId : undefined);
-  const PageResultLink = paperId ? 'a' : IntentLink;
   const [attempt, setAttempt] = useState(0);
 
   // Status is derived, never mirrored: idle when the query is empty,
@@ -136,16 +143,34 @@ export function SearchInterface({
     status = 'unavailable';
   } else status = 'done';
 
-  const hits =
-    status === 'done' || (status === 'searching' && !paperId) ? (result?.hits ?? []) : [];
+  // Replacing the query URL can give the static findings a new array identity.
+  // They only affect the displayed hits, never the request or URL update.
+  const hits = useMemo(() => {
+    if (!result || !(status === 'done' || (status === 'searching' && !paperId))) return [];
+    const pages = result.hits;
+    if (paperId || result.paperId || result.proseFailed) return pages;
+    const rounds = result.structured.filter(hit => hit.id.startsWith('funding:'));
+    if (rounds.length) return pages.filter(page => rounds.some(row => namesIssuer(page, row.title)));
+    if (!findings) return pages;
+    const matches = matchingFindings(result.query, findings);
+    if (!pages.length) return matches;
+    // Preserve article order. Only a single specific record gets a place
+    // alongside an existing guide.
+    if (matches.length !== 1 || pages.length >= RESULT_LIMIT) return pages;
+    return [pages[0], matches[0], ...pages.slice(1)];
+  }, [findings, paperId, result, status]);
+  const hasFindings = hits.some(hit => hit.url.startsWith('/now/#news-'));
+  // A native fragment navigation opens the closed archive before hydration.
+  const PageResultLink = paperId || hasFindings ? 'a' : IntentLink;
   // The unfiltered structured list is kept alongside the filtered one so the
   // empty state can tell the two apart: a facet hiding real matches is a
   // different situation from a query nothing in the wiki answers, and the
   // old single message conflated them.
-  const structuredAll =
-    !paperId && (status === 'searching' || status === 'done')
-      ? (result?.structured ?? [])
-      : [];
+  const directory = !paperId && (status === 'searching' || status === 'done') ? result?.structured : undefined;
+  const structuredAll = hasFindings && result
+    ? result.structured.filter(hit => relevantDirectoryEntry(result.query, hit))
+    : directory ?? [];
+  const hasRound = structuredAll.some(hit => hit.id.startsWith('funding:'));
   const structuredHits = applyStructuredFacet(structuredAll, {
     type: facetType,
   });
@@ -396,11 +421,16 @@ export function SearchInterface({
       </form>
 
       <p
-        role="status"
-        aria-live="polite"
-        className="mt-4 max-w-[70ch] wrap-anywhere font-mono text-xs text-text-dim"
+        data-search-empty={siteEmpty ? '' : undefined}
+        className="mt-4 max-w-[65ch] wrap-anywhere text-[15px] leading-relaxed text-text-dim"
       >
-        {statusText}
+        <span role="status" aria-live="polite">{statusText}</span>
+        {siteEmpty && (
+          <>
+            {paperId ? '. Try the paper title or browse ' : '. Try a shorter search or browse '}
+            <Link href="/a-z" data-brand-control-id="control:link-focus" className="ink-link">the A–Z index</Link>.
+          </>
+        )}
       </p>
 
       {settled && result?.paperTitlesFailed ? (
@@ -444,32 +474,7 @@ export function SearchInterface({
         </div>
       ) : null}
 
-      {/* The site-wide empty state, raised only when neither surface has
-          anything to show for the query with no facet applied. It names
-          both surfaces the query was run against and points at a browse
-          destination, so a reader who mistyped is not left at a dead end. */}
-      {siteEmpty ? (
-        <div
-          data-search-empty
-          className="mt-8 border-t border-border pt-6"
-        >
-          <p className="max-w-[65ch] text-sm leading-relaxed text-text-dim">
-            {paperId ? 'Try the paper title or browse ' : (
-              <>No wiki pages, companies, methods or datasets match &ldquo;{trimmed}&rdquo;. Try a shorter search or browse{' '}</>
-            )}
-            <Link
-              data-brand-control-id="control:link-focus"
-              href="/a-z"
-              className="ink-link"
-            >
-              the A–Z index
-            </Link>
-            .
-          </p>
-        </div>
-      ) : null}
-
-      {(status === 'searching' || status === 'done') && !(paperId && siteEmpty) ? (
+      {(status === 'searching' || status === 'done') && !siteEmpty ? (
         <div ref={resultsRef} className="mt-8 space-y-10">
           {settled && result?.paperId && result.paperTitle ? (
             <p className="max-w-prose text-base leading-relaxed text-text">
@@ -481,7 +486,7 @@ export function SearchInterface({
               </a>
             </p>
           ) : null}
-          <ResultsGroup
+          {!(hasRound && settled && !proseFailed && !hits.length) && <ResultsGroup
             id="prose"
             heading={paperId ? 'Citing articles' : 'Wiki pages'}
             count={status === 'done' && !paperId ? hits.length : undefined}
@@ -534,9 +539,9 @@ export function SearchInterface({
                 ))}
               </ul>
             ) : null}
-          </ResultsGroup>
+          </ResultsGroup>}
 
-          {!paperId && <ResultsGroup
+          {!paperId && !(settled && !structuredFailed && !structuredAll.length && hasFindings) && <ResultsGroup
             id="structured"
             heading="Companies, methods and datasets"
             count={status === 'done' ? structuredHits.length : undefined}

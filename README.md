@@ -20,6 +20,23 @@ engineers moving into robotics.
   [robotics overview](https://robot-wiki.com/now/) tracks releases, field
   results and company developments.
 
+## Follow a result
+
+[Robotics now](https://robot-wiki.com/now/#what-changed) gives each finding
+a date link. For example, [the whiteboard test](https://robot-wiki.com/now/#news-trustintervene-wiping)
+links two tables that measure human help differently. The
+[worked example](https://robot-wiki.com/frontier/reliability-gap/#operator-queue)
+includes a [sample call log](https://robot-wiki.com/examples/operator-queue.csv).
+
+[Download the developments CSV](https://robot-wiki.com/now/developments.csv)
+to compare findings, limitations, lesson links and all supporting sources.
+Each row represents one development. A primary source can be a company
+describing its own product.
+
+RSS readers can follow [research and field results](https://robot-wiki.com/now/feed.xml),
+[article updates](https://robot-wiki.com/changes/feed.xml) or
+[new articles only](https://robot-wiki.com/feed.xml).
+
 ## Run it
 
 Node.js 22 or later.

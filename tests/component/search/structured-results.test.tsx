@@ -140,7 +140,7 @@ describe('SearchInterface structured results', () => {
     expect(structured).toContainElement(actMethodLink(document.body));
   });
 
-  it('shows an explicit no-results note in both groups', async () => {
+  it('gives a single recovery option when neither group has a match', async () => {
     const user = userEvent.setup();
     render(
       <SearchInterface
@@ -155,12 +155,10 @@ describe('SearchInterface structured results', () => {
       screen.getByRole('searchbox', { name: INPUT_NAME }),
       'zzqxzzqx',
     );
-    expect(
-      await screen.findByText(/no matching wiki pages/i),
-    ).toBeInTheDocument();
-    expect(
-      await screen.findByText(/no matching companies, methods or datasets/i),
-    ).toBeInTheDocument();
+    await screen.findByRole('link', { name: /A–Z index/i });
+    expect(await screen.findByRole('status')).toHaveTextContent(/no wiki pages, companies, methods or datasets found/i);
+    expect(screen.queryByText(/no matching wiki pages/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/no matching companies, methods or datasets/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/searching/i)).not.toBeInTheDocument();
   });
 

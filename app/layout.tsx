@@ -67,7 +67,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: './',
     types: {
-      'application/rss+xml': `${SITE_URL}/feed.xml`,
+      'application/rss+xml': [
+        { title: 'Robot Wiki articles', url: `${SITE_URL}/feed.xml` },
+        { title: 'Robotics now', url: `${SITE_URL}/now/feed.xml` },
+        { title: 'Robot Wiki article updates', url: `${SITE_URL}/changes/feed.xml` },
+      ],
     },
   },
   openGraph: {

@@ -1,12 +1,13 @@
 ---
 title: "The Reliability Gap"
-description: "Why 80% success makes a demo and 99.9% a product, what closes the gap, what human help costs and what deployments report."
+description: "How step failures compound, when a human takeover helps, and how to count the jobs that wait for an operator."
 domain: frontier
 slug: reliability-gap
 order: 1
 status: published
-lastReviewed: "2026-12-19"
+lastReviewed: "2026-12-20"
 citations:
+  - trustintervene-2026
   - knowing-when-to-yield-2026
   - bessemer-robotics-2026
   - pistar06-blog-2025
@@ -62,7 +63,7 @@ seeAlso:
 import { ReliabilityCompounding } from '@/components/interactive/reliability-compounding';
 import { DeploymentDashboard } from '@/components/interactive/deployment-dashboard';
 
-The reliability gap is the difference between the reliability a demo needs and the reliability a useful product needs. Bessemer Venture Partners puts the first at 80% <Term id="success-rate">success</Term> and the second at 99.9% <Cite id="bessemer-robotics-2026" />.
+A robot that fails once in five tries can give a convincing demo. Run it on a thousand orders and that rate means 200 failures. Bessemer Venture Partners illustrates the reliability gap with an 80% <Term id="success-rate">success rate</Term> for a demo and 99.9% for a product <Cite id="bessemer-robotics-2026" />.
 
 <Image id="amazon-swindon-slam-line-2025" />
 
@@ -144,6 +145,30 @@ Imagine 100 completed jobs of ten minutes each. The only help is two minutes of 
 | Twelve seconds each on ten jobs | 10 | 90 |
 
 Only a record of which jobs received help distinguishes the two. A spoken correction can also change the outcome without a person ever taking the controls, as in [Atlas’s factory trial](/frontier/agentic-robotics/#atlas-sequencing).
+
+<span id="operator-steps" />
+
+### Can a smaller share mean more work?
+
+On a whiteboard wiping task, people supplied 15.6% of the training actions with TrustIntervene and 18.8% with UniIntervene. Yet in the runs the authors selected for a closer look, people supplied **10.68 actions per attempt** with TrustIntervene and **8.71** with UniIntervene <Cite id="trustintervene-2026" />.
+
+The percentage divides human actions by all actions. The second measure divides by completed attempts, including those with no help. A longer attempt can lower the first number while raising the second. Neither measures minutes on shift.
+
+<span id="operator-queue" />
+
+### How long does the fourth robot wait?
+
+Four robots each call once in an hour. Each call ties up one operator for two minutes. Operators take the next call as soon as they finish. Every robot stops until its call ends.
+
+| Calls | Operators | Waits (min) | Total (min) |
+| --- | :---: | :---: | ---: |
+| 15 min apart | 1 | 0, 0, 0, 0 | 0 |
+| All at once | 1 | 0, 2, 4, 6 | 12 |
+| All at once | 2 | 0, 0, 2, 2 | 4 |
+
+All three schedules use eight minutes of human work. In the middle row the fourth robot waits six minutes and resumes at minute eight. Across the fleet, the robots lose 20 minutes including service.
+
+[Download the example call log (CSV)](/examples/operator-queue.csv). For a real shift, record when each call arrived, when help began and when work resumed. Count [calls nobody answered](/data-hardware/teleop-rigs/#which-robots-got-help) separately.
 
 ### What if nobody takes over?
 
