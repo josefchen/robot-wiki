@@ -160,7 +160,7 @@
     "minutes": 17
   },
   "data-hardware/teleop-rigs": {
-    "words": 1917,
+    "words": 1977,
     "minutes": 10
   },
   "data-hardware/evaluation-crisis": {
@@ -244,8 +244,8 @@
     "minutes": 6
   },
   "frontier/reliability-gap": {
-    "words": 1409,
-    "minutes": 7
+    "words": 1643,
+    "minutes": 8
   },
   "frontier/dexterity": {
     "words": 2088,
@@ -276,8 +276,8 @@
     "minutes": 6
   },
   "frontier/quadruped-robots": {
-    "words": 1095,
-    "minutes": 5
+    "words": 1258,
+    "minutes": 6
   },
   "adjacent/autonomous-vehicles": {
     "words": 1966,
