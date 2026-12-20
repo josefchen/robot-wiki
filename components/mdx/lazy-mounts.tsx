@@ -316,6 +316,9 @@ export const ThesisExplorer = dynamic(() =>
 export const TimeOffsetMiss = dynamic(() =>
   import('@/components/interactive/time-offset-miss').then((m) => m.TimeOffsetMiss),
 );
+export const TorqueCalculator = dynamic(() =>
+  import('@/components/interactive/torque-calculator').then((m) => m.TorqueCalculator),
+);
 export const TrialTally = dynamic(() =>
   import('@/components/interactive/trial-tally').then((m) => m.TrialTally),
 );

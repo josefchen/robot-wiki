@@ -1,7 +1,7 @@
 import { experimentAnswers } from '@/data/experiment-answers';
 import { ENABLE_ANALYTICS, SITE_URL } from '@/lib/site';
 import { CopyResult } from './copy-result';
-import { TorqueCalculator } from '@/components/interactive/torque-calculator';
+import { TorqueCalculator } from '@/components/mdx/article-mounts';
 
 const events = {
   jepa: 'JEPA result copied',
