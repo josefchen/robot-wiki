@@ -59,7 +59,7 @@ function articleUrl(input: LlmsInput, article: LlmsArticle): string {
 }
 
 function paperIndexGuide(siteUrl: string): string {
-  return `Find which technical chapters cite a paper in the [arXiv citation index](${siteUrl}/paper-citations.json). Look up the arXiv number under \`papers\`. To open a footnote, use the citation’s \`article\` path followed by \`#ref-\` and the value of \`ref\`.`;
+  return `Find which technical chapters cite a paper in the [arXiv citation index](${siteUrl}/paper-citations.json). Use an arXiv number under \`papers\` or a registered URL under \`sources\`. Append \`#ref-\` and the \`ref\` value to the \`article\` path for the reference, or use \`#cite-\` for its first use in the text.`;
 }
 
 function companySourcesGuide(siteUrl: string): string {

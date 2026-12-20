@@ -1,3 +1,4 @@
+import { readingTimes } from '@/lib/measured-reading-times';
 import { getModule } from '@/data/modules';
 import type { ModuleRegistryEntry } from '@/data/modules';
 import type { AcquisitionCluster } from '@/lib/seo';
@@ -7,6 +8,8 @@ export interface LearningPath {
   title: string;
   hub: string;
   entries: readonly ModuleRegistryEntry[];
+  example: { question: string; href: string };
+  minutes: number | null;
 }
 
 const DEFINITIONS = [
@@ -14,6 +17,10 @@ const DEFINITIONS = [
     id: 'robot-learning-vla',
     title: 'Robot learning and VLA',
     hub: '/manipulation/',
+    example: {
+      question: 'Why do two arms at the same joint angles reach different points?',
+      href: '/manipulation/action-spaces/#joint-actions-are-simple-but-tied-to-one-robot',
+    },
     keys: [
       'manipulation/robot-learning-roadmap',
       'data-hardware/datasets',
@@ -29,6 +36,10 @@ const DEFINITIONS = [
     id: 'classical-robotics',
     title: 'Classical robotics foundations',
     hub: '/classical/',
+    example: {
+      question: 'Where does the hand land after two 90° turns in opposite directions?',
+      href: '/classical/kinematics/#how-do-you-calculate-the-hand-position',
+    },
     keys: [
       'classical/kinematics',
       'classical/calibration',
@@ -43,6 +54,10 @@ const DEFINITIONS = [
     id: 'world-models',
     title: 'World models for robotics',
     hub: '/world-models/',
+    example: {
+      question: 'Can a simulator rank policies correctly and still get every score wrong?',
+      href: '/world-models/evaluation/#level-4-policy-ranking',
+    },
     keys: [
       'world-models/taxonomy',
       'world-models/model-based-robot-learning',
@@ -57,6 +72,7 @@ const DEFINITIONS = [
 ] as const;
 
 export function learningPaths(): readonly LearningPath[] {
+  const times = readingTimes();
   return DEFINITIONS.map((definition) => {
     const entries = definition.keys.map((key) => {
       const [domain, slug] = key.split('/');
@@ -66,6 +82,10 @@ export function learningPaths(): readonly LearningPath[] {
       }
       return entry;
     });
-    return { ...definition, entries };
+    // Only give a total when every chapter has a measured reading time.
+    const minutes = definition.keys.every(key => times[key]?.minutes)
+      ? definition.keys.reduce((total, key) => total + times[key].minutes, 0)
+      : null;
+    return { ...definition, entries, minutes };
   });
 }

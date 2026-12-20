@@ -26,7 +26,7 @@ import {
 } from '@/lib/identity';
 
 /** next/link and jsdom disagree about trailing slashes; the path is what matters. */
-const path = (href: string | null) => (href ?? '').replace(/\/$/, '');
+const path = (href: string | null) => (href ?? '').replace(/\/(?=#|$)/, '');
 const words = (text: string) => text.split(/\s+/).filter(Boolean);
 
 function region(name: RegExp) {
@@ -113,6 +113,8 @@ describe('Home page', () => {
     render(<Home />);
     const contents = region(/^contents$/i);
     expect(contents).toHaveAttribute('id', 'contents');
+    const paths = within(contents).getByRole('link', { name: 'Reading paths' });
+    expect(path(paths.getAttribute('href'))).toBe('/about#paths-heading');
     expect(contents.previousElementSibling).toBe(region(/^introduction$/i));
     for (const domain of DOMAINS) {
       const entry = contents.querySelector(`[data-contents-domain="${domain}"]`);
@@ -269,6 +271,7 @@ describe('Home page', () => {
       ...DOMAINS.map((domain) => `/${domain}`),
       ...publishedModules().map((entry) => `/${entry.domain}/${entry.slug}`),
       '/how-robots-work',
+      '/about#paths-heading',
       '/now',
       '/market-map',
       '/market-map/rounds',

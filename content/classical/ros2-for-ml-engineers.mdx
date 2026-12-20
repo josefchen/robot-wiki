@@ -100,7 +100,7 @@ Transport adds its own delay. ROS 2 originally built on DDS <Cite id="ros2-dds-d
 
 ## Every input needs two timestamps
 
-A camera image's age at use is its read time minus its capture time, on one clock. MCAP records each message's publish time and log time, and uses the log time for both when the publish time is unavailable <Cite id="mcap-spec-2026" />. Arrival time separates transit from time spent in a queue. With `use_sim_time`, ROS time follows `/clock`, so subtracting a wall-clock stamp from a simulation stamp gives a meaningless delay <Cite id="ros2-clock-design" />.
+A camera image's [age when the policy uses it](/manipulation/realtime-execution/#later-methods-correct-for-the-stale-view) is its read time minus its capture time, on one clock. MCAP records each message's publish time and log time, and uses the log time for both when the publish time is unavailable <Cite id="mcap-spec-2026" />. Arrival time separates transit from time spent in a queue. With `use_sim_time`, ROS time follows `/clock`, so subtracting a wall-clock stamp from a simulation stamp gives a meaningless delay <Cite id="ros2-clock-design" />.
 
 rosbag2 has recorded to MCAP by default since Iron Irwini <Cite id="ros2-iron-mcap-2023" />. Playback follows reception order by default, and Kilted added `--message-order sent` to replay in publication order <Cite id="ros2-kilted-2025" />. Training pipelines convert these recordings to episode formats such as RLDS <Cite id="rlds-2021" />.
 

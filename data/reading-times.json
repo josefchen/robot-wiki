@@ -44,7 +44,7 @@
     "minutes": 8
   },
   "manipulation/knowledge-insulation": {
-    "words": 1078,
+    "words": 1074,
     "minutes": 5
   },
   "manipulation/robot-learning-roadmap": {
@@ -92,8 +92,8 @@
     "minutes": 10
   },
   "rl-sim2real/legged-locomotion": {
-    "words": 1687,
-    "minutes": 8
+    "words": 1700,
+    "minutes": 9
   },
   "rl-sim2real/humanoid-wbc": {
     "words": 1809,
@@ -148,7 +148,7 @@
     "minutes": 10
   },
   "data-hardware/data-bottleneck": {
-    "words": 2056,
+    "words": 2077,
     "minutes": 10
   },
   "data-hardware/datasets": {
@@ -160,7 +160,7 @@
     "minutes": 17
   },
   "data-hardware/teleop-rigs": {
-    "words": 1977,
+    "words": 1996,
     "minutes": 10
   },
   "data-hardware/evaluation-crisis": {
@@ -172,7 +172,7 @@
     "minutes": 10
   },
   "data-hardware/robot-learning-stack": {
-    "words": 1600,
+    "words": 1603,
     "minutes": 8
   },
   "data-hardware/data-market": {
@@ -184,7 +184,7 @@
     "minutes": 5
   },
   "data-hardware/open-source-robotics": {
-    "words": 1225,
+    "words": 1221,
     "minutes": 6
   },
   "data-hardware/tactile-sensing": {
@@ -232,7 +232,7 @@
     "minutes": 6
   },
   "classical/ros2-for-ml-engineers": {
-    "words": 1105,
+    "words": 1108,
     "minutes": 6
   },
   "classical/active-perception-in-clutter": {
@@ -272,7 +272,7 @@
     "minutes": 6
   },
   "frontier/humanoid-robots": {
-    "words": 1216,
+    "words": 1235,
     "minutes": 6
   },
   "frontier/quadruped-robots": {

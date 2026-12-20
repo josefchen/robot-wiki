@@ -108,21 +108,28 @@ export default function AboutPage() {
           <section
             key={path.id}
             aria-labelledby={`reading-path-${path.id}`}
-            className="mt-6"
+            className="mt-9"
           >
-            <h3
-              id={`reading-path-${path.id}`}
-              className="font-display text-[16px] leading-[1.4] font-semibold text-text"
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 id={`reading-path-${path.id}`} className="font-display text-lg font-semibold leading-snug text-text">
+                <IntentLink data-brand-control-id="control:link-focus" href={path.hub} className="hover:underline">
+                  {path.title}
+                </IntentLink>
+              </h3>
+              {path.minutes && (
+                <span className="whitespace-nowrap font-sans text-sm tabular-nums text-text-dim">
+                  <span className="sr-only">Estimated reading time </span>{path.minutes} min
+                </span>
+              )}
+            </div>
+            <IntentLink
+              href={path.example.href}
+              data-brand-control-id="control:link-focus"
+              className="ink-link mt-2 inline-block font-sans text-base leading-relaxed"
             >
-              <IntentLink
-                data-brand-control-id="control:link-focus"
-                href={path.hub}
-                className="transition-colors hover:text-text-dim"
-              >
-                {path.title}
-              </IntentLink>
-            </h3>
-            <ol className="mt-3 list-decimal space-y-1.5 pl-5 font-sans text-sm text-text marker:font-mono marker:text-[11px] marker:text-text-dim">
+              {path.example.question}
+            </IntentLink>
+            <ol className="mt-3 list-decimal space-y-2 pl-6 font-sans text-base text-text marker:tabular-nums marker:text-text-dim">
               {path.entries.map((entry) => (
                 <li key={`${entry.domain}/${entry.slug}`}>
                   <IntentLink

@@ -20,6 +20,21 @@ engineers moving into robotics.
   [robotics overview](https://robot-wiki.com/now/) tracks releases, field
   results and company developments.
 
+## Find a starting point
+
+The [reading paths](https://robot-wiki.com/about/#paths-heading) group lessons on robot learning,
+classical robotics and world models. Each path opens with a worked question and
+an estimate of the reading time.
+
+## Trace a source
+
+Paste a DOI, arXiv ID, public link or quoted title into [Search](https://robot-wiki.com/search/).
+Try [Kalman's 1960 paper](https://robot-wiki.com/search/?q=10.1115%2F1.3662552)
+or [NVIDIA's Isaac GR00T repository](https://robot-wiki.com/search/?q=https%3A%2F%2Fgithub.com%2FNVIDIA%2FIsaac-GR00T).
+The article title opens its numbered reference. **Read the passage** jumps
+to the first use in the text. Exact source lookup covers inline citations
+in technical articles. Further reading and company profiles are excluded.
+
 ## Compare two installations
 
 [Change the picking schedule](https://robot-wiki.com/data-hardware/industrial-deployment/)

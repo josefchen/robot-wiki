@@ -21,7 +21,7 @@ test.describe('search shell', () => {
     await expect(inputs).toHaveCount(1);
     await expect(inputs.first()).toHaveAccessibleName('Search the wiki');
     await expect(
-      main.getByText(/try: temporal ensembling/i),
+      main.getByRole('button', { name: 'Temporal ensembling' }),
     ).toBeVisible();
   });
 

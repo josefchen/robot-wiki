@@ -153,7 +153,7 @@ Give each kitchen an ID before dividing the recordings. List the IDs on each sid
 
 ## Contract 4: a run saves everything needed to rerun it
 
-A run saves its configuration, code revision, dataset hash, seeds and normalization statistics with its weights. Identical seeds can still diverge across PyTorch releases and between CPU and GPU <Cite id="pytorch-reproducibility-2026" />. Safetensors files store each tensor's type and shape in a header <Cite id="safetensors-format" />.
+Even a [one-camera imitation baseline](/manipulation/robot-learning-roadmap/#stage-3-a-small-imitation-baseline-comes-before-scale) needs its configuration, code revision, dataset hash, seeds and normalization statistics with its weights. Identical seeds can still diverge across PyTorch releases and between CPU and GPU <Cite id="pytorch-reproducibility-2026" />. Safetensors files store each tensor's type and shape in a header <Cite id="safetensors-format" />.
 
 | Recipe | Result |
 | --- | --- |

@@ -12,6 +12,7 @@
  * module stays loadable under plain node, Vitest, and Next.js alike.
  */
 import matter from 'gray-matter';
+import { headingText } from './article-outline.ts';
 import type { Citation } from '../data/schemas/citation.ts';
 
 /** A References entry: the registry record plus how the article uses it. */
@@ -35,6 +36,11 @@ export interface ResolvedReference {
 const FENCED_CODE = /```[\s\S]*?```/g;
 const INLINE_CODE = /`[^`\n]*`/g;
 
+function maskCode(body: string): string {
+  const blank = (match: string) => match.replace(/[^\n]/g, ' ');
+  return body.replace(FENCED_CODE, blank).replace(INLINE_CODE, blank);
+}
+
 /** <Cite id="..."> with either quote style and any sibling attributes. */
 const CITE_ELEMENT = /<Cite\b[^>]*?\bid\s*=\s*(["'])([^"']+)\1/g;
 
@@ -43,8 +49,7 @@ const CITE_ELEMENT = /<Cite\b[^>]*?\bid\s*=\s*(["'])([^"']+)\1/g;
  * Cites shown inside code spans or fenced blocks are ignored.
  */
 export function inlineCitationIds(body: string): string[] {
-  const blank = (match: string) => match.replace(/[^\n]/g, ' ');
-  const masked = body.replace(FENCED_CODE, blank).replace(INLINE_CODE, blank);
+  const masked = maskCode(body);
   const ids: string[] = [];
   const seen = new Set<string>();
   for (const match of masked.matchAll(CITE_ELEMENT)) {
@@ -55,6 +60,30 @@ export function inlineCitationIds(body: string): string[] {
     }
   }
   return ids;
+}
+
+/**
+ * Give readers a reason to choose between chapters citing the same work.
+ * Each #cite- anchor is attached to the first use, including before the
+ * first heading. Do not attribute an introductory citation to a later use.
+ */
+export function firstCitationSections(body: string): Map<string, string> {
+  const sections = new Map<string, string>();
+  // Keep offsets in sync with the source so headingText sees inline code.
+  const masked = maskCode(body);
+  const headings = masked.matchAll(/^##[ \t]+.+$/gm);
+  let heading = headings.next();
+  let current = '';
+  for (const cite of masked.matchAll(CITE_ELEMENT)) {
+    if (sections.has(cite[2])) continue;
+    while (!heading.done && heading.value.index < cite.index) {
+      const { index, 0: line } = heading.value;
+      current = headingText(body.slice(index + 2, index + line.length).replace(/\s+#+\s*$/, ''));
+      heading = headings.next();
+    }
+    sections.set(cite[2], current);
+  }
+  return sections;
 }
 
 /** The MDX body with the frontmatter block stripped (gray-matter semantics). */

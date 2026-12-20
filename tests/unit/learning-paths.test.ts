@@ -13,6 +13,10 @@ describe('learning paths', () => {
     for (const path of paths) {
       expect(path.entries.length).toBeGreaterThanOrEqual(5);
       expect(path.hub).toMatch(/^\/[a-z0-9-]+\/$/);
+      const [example, fragment] = path.example.href.split('#');
+      expect(fragment).toBeTruthy();
+      expect(path.entries.map(e => `/${e.domain}/${e.slug}/`)).toContain(example);
+      expect(path.minutes).toBeGreaterThan(0);
       for (const entry of path.entries) {
         expect(published).toContain(`${entry.domain}/${entry.slug}`);
       }

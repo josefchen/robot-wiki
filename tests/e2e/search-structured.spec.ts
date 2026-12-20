@@ -518,6 +518,31 @@ test.describe('structured search on the static export', () => {
   });
 });
 
+test('paste a DOI or project URL to find the passage without requesting the original site', async ({page}) => {
+  const traffic: string[] = [];
+  page.on('request', request => traffic.push(request.url()));
+  await page.goto(`${BASE}/search/`);
+  const input = page.getByRole('searchbox', { name: 'Search the wiki' });
+  await page.getByRole('button', { name: 'Kalman’s 1960 paper' }).click();
+  await expect(input).toBeFocused();
+  const passage = page.getByRole('link', { name: 'Read the passage in State Estimation', exact: true });
+  await expect(passage).toHaveAttribute('href', '/classical/state-estimation/#cite-kalman-1960-filter');
+  await expect(page.getByRole('link', { name: /^Open source, A New Approach/ }))
+    .toHaveAttribute('href', 'https://doi.org/10.1115/1.3662552');
+  await input.fill('https://github.com/NVIDIA/Isaac-GR00T/?utm_source=newsletter#readme');
+  await expect(page.getByRole('link', { name: 'Open source, NVIDIA Isaac GR00T' }))
+    .toHaveAttribute('href', 'https://github.com/NVIDIA/Isaac-GR00T');
+  await input.fill('https://unknown.example/123');
+  await expect(page.getByRole('status')).toHaveText('No articles cite this source');
+  await expect(page.getByRole('link', { name: /^Open source,/ })).toHaveCount(0);
+  await input.fill('doi:10.1115/1.3662552');
+  await expect(passage).toBeVisible();
+  expect(traffic.some(url => /^https?:\/\/(?:doi\.org|github\.com|unknown\.example)\//.test(url))).toBe(false);
+  await passage.press('Enter');
+  await expect(page.locator('#cite-kalman-1960-filter')).toBeFocused();
+  await expect(page.locator('#cite-kalman-1960-filter')).toBeInViewport();
+});
+
 test('an exact paper ID opens the cited reference with the keyboard', async ({page}) => {
   const requested: string[] = [];
   page.on('request', (request) => requested.push(new URL(request.url()).pathname));
@@ -551,7 +576,7 @@ test('paper search distinguishes unavailable, uncited and ordinary queries', asy
   await expect(page.locator('[data-search-empty]')).toHaveCount(0);
   await retry.press('Enter');
   await expect(page.getByRole('link', { name: /^Action Chunking/ }).first()).toBeVisible();
-  const citations = page.getByRole('region', { name: 'Citing articles' }).getByRole('link');
+  const citations = page.getByRole('region', { name: 'Citing articles' }).locator('a[data-search-result]');
   const count = await citations.count();
   expect(count).toBeGreaterThan(1);
   await expect(page.getByRole('status')).toHaveText(`${count} technical chapters cite arXiv:2304.13705`);

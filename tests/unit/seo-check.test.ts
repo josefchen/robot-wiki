@@ -1,7 +1,9 @@
 import { JSDOM } from 'jsdom';
 import { describe, expect, it } from 'vitest';
 import {
+  citationTargetAudit,
   documentSections,
+  guideReach,
   inspectPageLinks,
   internalPathname,
   resolveExportPath,
@@ -47,6 +49,33 @@ it('checks native lesson targets and resolves encoded or relative section links 
   ]);
   expect(targets.has('missing')).toBe(false);
   dom.window.close();
+});
+
+it('detects disconnected groups even when every guide has an incoming link', () => {
+  const links = new Map([
+    ['a', new Set(['b', 'index'])], ['b', new Set(['a', 'b'])],
+    ['c', new Set(['d', 'b'])], ['d', new Set(['c'])],
+  ]);
+  expect(guideReach(links)).toEqual({
+    pairs: 8, possible: 12, missed: new Map([['c', 2], ['d', 2]]),
+  });
+  links.get('a')!.add('c');
+  expect(guideReach(links)).toEqual({ pairs: 12, possible: 12, missed: new Map() });
+});
+
+it('checks reference and passage targets in the right article, including sources without arXiv IDs', () => {
+  const pages = new Map([
+    ['/a/', { targets: new Set(['ref-study', 'cite-study']) }],
+    ['/b/', { targets: new Set(['ref-study']) }],
+  ]);
+  const audit = citationTargetAudit({
+    papers: { '2401.00001': { title: 'Paper', citations: [
+      { article: '/a/', ref: 'study' }, { article: '/b/', ref: 'study' },
+    ] } },
+    sources: { 'https://example.org/manual': { title: 'Manual', citations: [{ article: '/gone/', ref: 'manual' }] } },
+  }, pages);
+  expect(audit.checked).toBe(6);
+  expect(audit.missing).toEqual(['/b/#cite-study', '/gone/#ref-manual', '/gone/#cite-manual']);
 });
 
 describe('SEO check', () => {

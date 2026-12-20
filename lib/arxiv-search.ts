@@ -1,3 +1,5 @@
+import type { SearchHit } from './search';
+import { sourceAddress } from './source-address';
 import { exactSearchQuestion } from '../data/article-questions';
 import { wikiSearchSubject } from './wiki-search-subject';
 
@@ -11,32 +13,53 @@ export function arxivPaper(query: string): { id: string; version: string } | und
   return match ? { id: match[1], version: match[2]?.toLowerCase() ?? '' } : undefined;
 }
 
-export type PaperCitations = {
-  articles: Record<string, { title: string; summary: string }>;
-  papers: Record<string, {
-    title: string;
-    citations: { article: string; ref: string; version?: string }[];
-  }>;
+type Work = {
+  title: string;
+  /** An arXiv paper may be cited using a publisher's address. */
+  url?: string;
+  citations: { article: string; ref: string; section?: string; version?: string }[];
 };
 
-let index: Promise<PaperCitations> | undefined;
+export type PaperCitations = {
+  articles: Record<string, { title: string; summary: string }>;
+  papers: Record<string, Work>;
+  /** Cited works without an arXiv ID, keyed by the complete registry URL. */
+  sources: Record<string, Work>;
+};
 
-function readCatalogue(value: unknown): PaperCitations {
+function readCatalogue(value: unknown) {
   const record = (entry: unknown): entry is Record<string, unknown> =>
     typeof entry === 'object' && entry !== null && !Array.isArray(entry);
-  if (record(value) && record(value.articles) && record(value.papers)) {
-    const articles = value.articles;
-    const validArticles = Object.values(articles).every(article =>
-      record(article) && typeof article.title === 'string' && typeof article.summary === 'string');
-    const validPapers = Object.values(value.papers).every(paper =>
-      record(paper) && typeof paper.title === 'string' && Array.isArray(paper.citations)
-      && paper.citations.every(citation => record(citation) && typeof citation.article === 'string'
-        && Object.hasOwn(articles, citation.article) && typeof citation.ref === 'string'
-        && (citation.version === undefined || typeof citation.version === 'string')));
-    if (validArticles && validPapers) return value as PaperCitations;
+  const invalid = new Error('The citation catalogue is incomplete');
+  if (!record(value) || !record(value.articles) || !record(value.papers) || !record(value.sources)) {
+    throw invalid;
   }
-  throw new Error('The paper citation catalogue is incomplete');
+  const { articles, papers, sources } = value;
+  if (!Object.values(articles).every(article =>
+    record(article) && typeof article.title === 'string' && typeof article.summary === 'string')) throw invalid;
+  const works: Record<string, Work> = {};
+  const addresses = new Map<string, string>();
+  for (const [key, work] of Object.entries({ ...papers, ...sources })) {
+    if (!record(work) || typeof work.title !== 'string' || !Array.isArray(work.citations) ||
+        !work.citations.every(citation => record(citation) && typeof citation.article === 'string' &&
+          Object.hasOwn(articles, citation.article) && typeof citation.ref === 'string' &&
+          (citation.section === undefined || typeof citation.section === 'string') &&
+          (citation.version === undefined || typeof citation.version === 'string'))) throw invalid;
+    const isPaper = Object.hasOwn(papers, key);
+    if (isPaper && arxivPaper(key)?.id !== key) throw invalid;
+    const url = isPaper ? work.url : key;
+    if (url !== undefined) {
+      if (typeof url !== 'string' || !url.startsWith('https://')) throw invalid;
+      const address = sourceAddress(url);
+      if (!address || addresses.has(address)) throw invalid;
+      addresses.set(address, key);
+    }
+    works[key] = work as Work;
+  }
+  return { articles: articles as PaperCitations['articles'], works, addresses };
 }
+
+let index: Promise<ReturnType<typeof readCatalogue>> | undefined;
 
 function titleWords(value: string): string[] {
   return value.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
@@ -58,7 +81,12 @@ export function paperIdForTitle(query: string, papers: PaperCitations['papers'])
 }
 
 /** Share the download across lookups. Release a failed request so readers can retry. */
-export async function findPaperCitations(query: string, by: 'id' | 'title' = 'id') {
+export async function findPaperCitations(query: string, by: 'id' | 'title' = 'id'): Promise<{
+  id?: string;
+  title?: string;
+  sourceUrl?: string;
+  hits: SearchHit[];
+}> {
   index ??= fetch('/paper-citations.json').then(async (response) => {
     if (!response.ok) throw new Error('Paper citations could not load');
     return readCatalogue(await response.json());
@@ -67,25 +95,29 @@ export async function findPaperCitations(query: string, by: 'id' | 'title' = 'id
     throw error;
   });
 
-  const { articles, papers } = await index;
-  const id = by === 'id' ? query : paperIdForTitle(query, papers);
-  const paper = id ? papers[id] : undefined;
+  const { articles, works, addresses } = await index;
+  const address = by === 'id' ? sourceAddress(query) : undefined;
+  const id = by === 'title' ? paperIdForTitle(query, works)
+    : address ? addresses.get(address) : query;
+  const paper = id && Object.hasOwn(works, id) ? works[id] : undefined;
   // Keep the reference as the primary destination. A reviewed answer can
   // accompany it only in the chapter that cites this exact paper.
   const question = paper && exactSearchQuestion(paper.title);
   return {
     id: paper ? id : undefined,
     title: paper?.title,
-    hits: (paper?.citations ?? []).map(({ article, ref, version }) => {
+    sourceUrl: id?.startsWith('https://') ? id : address ? paper?.url : undefined,
+    hits: (paper?.citations ?? []).map(({ article, ref, section, version }) => {
       const { title, summary } = articles[article];
       const answer = question && question.href.startsWith(article + '#') && question.citations?.includes(ref)
         ? question : undefined;
-      const description = answer?.answerExcerpt ?? summary;
+      const description = answer?.answerExcerpt ?? section ?? summary;
       const text = version ? `${description} This article cites ${version}.` : description;
       return {
         url: `${article}#ref-${ref}`,
         title,
-        ...(answer && { source: { label: answer.label, url: answer.href } }),
+        source: answer ? { label: answer.label, url: answer.href }
+          : { label: 'Read the passage', url: `${article}#cite-${ref}` },
         // The shared result list also accepts Pagefind's HTML highlights.
         excerpt: text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'),
       };
