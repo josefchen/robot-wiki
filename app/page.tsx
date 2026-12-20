@@ -108,13 +108,13 @@ export default function Home() {
             Contents
           </h2>
           <div className="flex flex-wrap items-center gap-x-6">
-            <a
+            <IntentLink
               href="/about/#paths-heading"
               data-brand-control-id="control:link-focus"
               className="ink-link inline-flex min-h-11 items-center"
             >
               Reading paths
-            </a>
+            </IntentLink>
             <IntentLink
               href="/how-robots-work/"
               data-brand-control-id="control:link-focus"
