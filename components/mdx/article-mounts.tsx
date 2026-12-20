@@ -122,6 +122,7 @@ export {
   FreeFloatingArm,
   ScopeFollow,
   TeleopRigMatrix,
+  TorqueCalculator,
   TrainingTimeChart,
   TrialTally,
   WbcDecomposition,
