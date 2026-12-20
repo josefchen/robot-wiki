@@ -41,6 +41,10 @@ describe('article question directory', () => {
       expect.stringMatching(/robot counts pickups/),
       expect.stringMatching(/asking a person for help/),
       expect.stringMatching(/two thirds of its cube handoffs/),
+      expect.stringMatching(/torque does a robot arm/),
+      expect.stringMatching(/MIT Cheetah/),
+      expect.stringMatching(/grasp a cup 80%/),
+      expect.stringMatching(/language following with knowledge insulation/),
     ]);
     const machineSection = buildLlmsTxt(input).split(`## ${ARTICLE_QUESTIONS_HEADING}\n\n`)[1].split('\n\n')[0];
     expect(machineSection.split('\n')).toEqual(links.map(({ label, href }, i) => {

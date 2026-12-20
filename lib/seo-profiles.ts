@@ -46,10 +46,10 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['tactile sensing robotics', 'robot tactile sensor', 'visuotactile policy'],
   },
   '/data-hardware/actuators-and-motors/': {
-    title: 'Robot Actuators: Motors, Gearing and Safety',
-    headTerm: 'robot actuators',
-    description: 'Robot actuators: how motors and gearing trade torque, speed and backdrivability, and how joint models carry policies from simulation to hardware.',
-    queries: ['robot actuators', 'quasi direct drive actuator', 'series elastic actuator'],
+    title: 'Robot Motors and Actuators for a Robot Arm',
+    headTerm: 'robot motors',
+    description: 'Calculate the torque robot motors need to hold an arm level. Change the load and reach, then see why MIT Cheetah used a low gear ratio.',
+    queries: ['robot motors', 'robot arm torque calculator', 'robot actuators', 'MIT Cheetah motor', 'quasi direct drive actuator', 'series elastic actuator'],
   },
   '/rl-sim2real/robot-simulators/': {
     title: 'Robot Simulators: MuJoCo, Isaac Lab and Newton',
@@ -146,8 +146,8 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Learn Robotics in 3D: How Robots Work',
     headTerm: 'how robots work',
     description:
-      'Learn robotics without buying a robot. Explore how robots work in 12 free browser lessons, from moving an arm to teaching a robot to walk.',
-    queries: ['learn robotics', 'how robots work', 'robotics for beginners'],
+      'Learn robotics at home with 12 free 3D lessons. See how robots work, move a robot arm and calculate how much torque its shoulder needs.',
+    queries: ['learn robotics', 'learn robotics at home', 'how robots work', 'robotics for beginners'],
   },
   '/glossary/': {
     title: 'Robotics Glossary: Robot Learning Terms Defined',
@@ -303,10 +303,9 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['cross-embodiment learning', 'cross-embodiment robot learning', 'human video to robot transfer', 'LEGATO gripper'],
   },
   '/manipulation/knowledge-insulation/': {
-    title: 'Knowledge Insulation by Physical Intelligence',
+    title: 'Knowledge Insulation in Robot Learning',
     headTerm: 'knowledge insulation',
-    description:
-      'Knowledge insulation trains a VLA\'s backbone on action tokens and blocks the action expert\'s gradients. pi0 needed 7.5x the training steps of pi0.5 + KI.',
+    description: 'How knowledge insulation trains a robot policy while protecting language skills. See which object a robot arm tried to pick up in the drawer test.',
     queries: ['knowledge insulation', 'knowledge insulation Physical Intelligence', 'knowledge insulation VLA', 'stop gradient VLA training'],
   },
   '/manipulation/robot-learning-roadmap/': {
@@ -505,11 +504,10 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['video world models robotics', 'Cosmos world model', 'Genie 3 robotics'],
   },
   '/world-models/jepa/': {
-    title: 'JEPA World Models for Robots: V-JEPA 2',
-    headTerm: 'JEPA world models',
-    description:
-      'JEPA world models compare possible moves with a goal image. See how often V-JEPA 2 grasped a cup and a box in two physical labs.',
-    queries: ['JEPA world model', 'V-JEPA 2', 'JEPA vs generative'],
+    title: 'What Is JEPA? How V-JEPA 2 Plans Robot Moves',
+    headTerm: 'JEPA',
+    description: 'JEPA predicts visual features. See how V-JEPA 2 used goal photos to plan moves and why its cup grasp and pick-and-place scores differ.',
+    queries: ['what is JEPA', 'JEPA world model', 'V-JEPA 2', 'JEPA vs generative'],
   },
   '/world-models/generative-sim/': {
     title: 'Generative Simulation with RoboGen and RoboCasa',

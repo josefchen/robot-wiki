@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { EXPLAINER_CURRICULUM, EXPLAINER_ORDER, POSTER_SIZE } from './catalog';
 import { EXPLAINER_WORDS, type ExplainerWords } from './words';
-import { LessonConclusion } from './lesson-conclusion';
+import { ArmCalculation, LessonConclusion } from './lesson-conclusion';
 import './explainers.css';
 
 const FIRST = EXPLAINER_ORDER[0];
@@ -141,6 +141,7 @@ export function HowRobotsWork() {
               <summary data-x="checkQ" data-brand-control-id="control:secondary-action" />
               <p data-x="checkA" />
             </details>
+            <div hidden data-x="armCalculation"><ArmCalculation /></div>
           </section>
           <details className="fold" data-explainer-fold="how">
             <summary data-brand-control-id="control:secondary-action">
@@ -191,6 +192,7 @@ export function HowRobotsWork() {
                         )}
                         <p>{words.takeaway}</p>
                         <LessonConclusion words={words} />
+                        {id === 'arm' && <ArmCalculation />}
                       </article>
                     );
                   })}

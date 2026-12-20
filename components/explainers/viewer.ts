@@ -326,6 +326,8 @@ export async function startExplainers(
     concept.replaceChildren(lead, link, `${tail}.`);
     $('checkQ').textContent = words.selfCheck.q;
     $('checkA').textContent = words.selfCheck.a;
+    const armCalculation = optional('armCalculation');
+    if (armCalculation) armCalculation.hidden = entry.id !== 'arm';
     if (mod || howFold?.open) void fillHow(entry, mod ?? undefined).catch(() => {});
     const idx = EXPLAINER_ORDER.indexOf(entry);
     const before = EXPLAINER_ORDER[idx - 1];

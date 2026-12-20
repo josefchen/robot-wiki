@@ -20,7 +20,8 @@ describe('/how-robots-work/ page', () => {
     );
     const summary = container.querySelector('[data-pagefind-meta="summary"]');
     expect(summary).toHaveTextContent('Learn robotics without owning a robot.');
-    expect(summary).toHaveClass('sr-only');
+    expect(summary).toBeVisible();
+    expect(summary?.querySelector('.sr-only')).toHaveTextContent('All twelve as text');
     const transcript = screen.getByRole('heading', { level: 2, name: 'All twelve as text' });
     expect(summary).toHaveTextContent(transcript.textContent);
     expect(String(metadata.description).length).toBeGreaterThanOrEqual(70);

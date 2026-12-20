@@ -5,7 +5,7 @@ domain: world-models
 slug: jepa
 order: 4
 status: published
-lastReviewed: "2026-12-18"
+lastReviewed: "2026-12-20"
 citations:
   - vjepa-2024
   - vjepa2-2025
@@ -51,11 +51,13 @@ seeAlso:
   - "classical/perception"
 ---
 
+import { ResultTools } from '@/components/article/result-tools';
+
 import { JepaPlanning } from '@/components/interactive/jepa-planning';
 
-Show a robot a photograph of a cup in its gripper. Which move will bring it closer to that goal? A joint-embedding predictive architecture (JEPA) represents each camera view as a set of numbers called an *embedding*. Its [world model](/world-models/taxonomy/) predicts how those numbers will change when the arm moves <Cite id="vjepa2-2025" />.
+JEPA stands for *joint-embedding predictive architecture*. It learns to predict a representation of missing information. For example, V-JEPA hides part of a video and predicts the visual features of the hidden region <Cite id="vjepa-2024" />.
 
-The planner compares the predicted views with the goal, takes a move and looks again. DINO-WM used this principle to plan in six simulated environments <Cite id="dino-wm-2024" />.
+For a robot arm, the question becomes “Which move will get the gripper closer to the cup?” V-JEPA 2-AC predicts how a move would change the features in the camera view. The planner compares that prediction with the features of a goal photo, moves and looks again <Cite id="vjepa2-2025" />. DINO-WM used a similar principle in six simulated environments <Cite id="dino-wm-2024" />.
 
 <JepaPlanning className="my-6" />
 
@@ -70,7 +72,7 @@ The planner compares the predicted views with the goal, takes a move and looks a
 <span id="the-argument-for-representation-prediction" />
 ## Predicting embeddings skips detail that control does not need
 
-Pixel predictors waste their capacity modeling details irrelevant for robotic decision making, such as sensor noise and leaf textures. In deep linear models, JEPA objectives are "biased to learn high-influence features" <Cite id="jepa-implicit-bias-2024" />. Prediction in a learned representation space exhibited object permanence on physically impossible events, whereas performance of pixel predictors was close to chance level <Cite id="intuitive-physics-2025" />.
+A pixel predictor has to account for the appearance of the whole image. In robotics, an embedding can preserve where the cup sits while ignoring the pattern on the counter. Which details survive depends on training <Cite id="jepa-implicit-bias-2024" />. In one object permanence experiment, models that predicted features detected physically impossible events while pixel predictors scored close to chance <Cite id="intuitive-physics-2025" />.
 
 <span id="v-jepa-2-and-its-successors" />
 ## V-JEPA 2 adds robot control with under 62 hours of robot video
@@ -79,7 +81,20 @@ V-JEPA 2 first learned visual features from over a million hours of internet vid
 
 Each robot frame came with seven readings. Three locate the gripper in space, three describe its orientation and one records how far it is open. Subtracting consecutive readings supplied the training action. A closed gripper sliding sideways still gives the model a movement to learn <Cite id="vjepa2-2025" />.
 
-The team took the model to two labs outside its training set and gave each Franka arm an image of the goal. In ten attempts per object per lab, it grasped the cup seven times in the first lab and six in the second. It grasped the box three times and twice. The pick-and-place test supplied two intermediate goal photographs as well as the final one <Cite id="vjepa2-2025" />.
+The team tested V-JEPA 2-AC on two Franka arms in labs outside the training set <Cite id="vjepa2-2025" />.
+
+## What scored 80 percent?
+
+The robot completed **16 of 20** cup pick-and-place trials. For a standalone cup grasp it succeeded **13 times out of 20**. Each lab ran ten trials per object and task <Cite id="vjepa2-2025" />.
+
+| Task | Goal photos | Cup | Box |
+| --- | ---: | ---: | ---: |
+| Grasp | 1 | 13/20 | 5/20 |
+| Pick and place | 3 | 16/20 | 13/20 |
+
+For pick-and-place the robot saw two extra photos, one of the grasp and one near the destination. The tasks had different guidance, so the figures cannot tell us which task was easier <Cite id="vjepa2-2025" />.
+
+<ResultTools topic="jepa" />
 
 <Image id="vjepa2-overview-2025" />
 

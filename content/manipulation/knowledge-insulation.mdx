@@ -5,7 +5,7 @@ domain: manipulation
 slug: knowledge-insulation
 order: 12
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-20"
 citations:
   - knowledge-insulation-paper-2025
   - knowledge-insulation-2025
@@ -50,6 +50,8 @@ seeAlso:
   - "manipulation/comparison-matrix"
   - "manipulation/foundation-models"
 ---
+
+import { ResultTools } from '@/components/article/result-tools';
 import { MotInsulation } from '@/components/interactive/mot-insulation';
 
 <Term id="knowledge-insulation">Knowledge insulation</Term> (KI) trains a vision-language-action model so that learning to move does not erase what its pretrained backbone knew. The backbone learns to predict discrete action tokens. A separate <Term id="flow-matching">flow-matching</Term> expert reads its features and predicts continuous actions, and the expert's gradients stop at the backbone <Cite id="knowledge-insulation-paper-2025" />.
@@ -76,6 +78,8 @@ Between robot tasks, forgetting is milder. In a continual learning study, pretra
 2. The backbone trains on vision-language data and FAST discrete <Term id="action-tokenization">action tokens</Term>. Like JPEG for images, FAST encodes each joint's motion as tokens that decode into smooth waves <Cite id="pi0-fast-2025" />.
 3. A stop-gradient blocks the expert's training signal at the backbone.
 
+In the [gradient diagram](#expert-gradient-switch), run the backward pass at full depth. With the block on, the expert’s gradient reaches zero of the eight illustrated layers. With it off, the gradient reaches all eight. The backbone learns from action tokens in both cases.
+
 Producing both outputs costs about 20% more compute <Cite id="knowledge-insulation-paper-2025" />.
 
 ## Insulation trains faster
@@ -84,9 +88,17 @@ On table bussing, the π0 generalist needed 7.5 times as many training steps as 
 
 <Image id="pi0-fast-table-bussing-2025" />
 
-In a new scene, a mobile robot put unfamiliar objects in a drawer. The insulated model picked the object named in the instruction more often than a model that let the expert's gradients through. Web data gave the largest gain in generalization <Cite id="knowledge-insulation-paper-2025" /> <Cite id="knowledge-insulation-2025" />.
+## Which object did the arm reach for?
 
-The stop-gradient alone does not adapt the backbone: with the backbone frozen, the paper's shirt-folding policy scores 0%. FAST supervision supplies the backbone's learning signal <Cite id="knowledge-insulation-paper-2025" />.
+A stationary arm faced three objects on a counter in an unfamiliar kitchen. The researchers checked whether it **tried to pick up the object named in the instruction**. The insulated model followed the instruction more often than the jointly trained model that let the expert’s gradients through and used no extra vision-language data <Cite id="knowledge-insulation-paper-2025" />.
+
+The separate five-point task score awarded one point for opening the drawer, one for each of three objects put inside and one for closing it <Cite id="knowledge-insulation-paper-2025" />.
+
+<ResultTools topic="insulation" />
+
+In a different test, a mobile robot put unfamiliar objects into an already open drawer. Training on web data helped it generalize to those objects <Cite id="knowledge-insulation-paper-2025" /> <Cite id="knowledge-insulation-2025" />.
+
+Action tokens still train the backbone. Freezing it gave the shirt-folding policy a score of 0%. FAST supervision supplies the backbone's learning signal <Cite id="knowledge-insulation-paper-2025" />.
 
 ## Outside tests are mixed
 
