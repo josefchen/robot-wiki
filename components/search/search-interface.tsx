@@ -454,10 +454,9 @@ export function SearchInterface({
       ) : null}
 
       {status === 'idle' ? (
-        <div data-search-idle-hint className="max-w-prose font-sans text-base leading-relaxed">
-          <span>Paste a public link or a title in quotes to find the passages that cite it.</span>
-          <div className="mt-3 flex flex-wrap items-center gap-x-5" role="group" aria-label="Example searches">
-            <span className="text-text-dim">Try</span>
+        <div data-search-idle-hint className="max-w-[72ch] font-sans text-base leading-relaxed">
+          <span>Paste a source link or a title in quotes to find the passages that cite it. Try an example below.</span>
+          <div className="mt-3 flex flex-col items-start gap-x-5 sm:flex-row sm:flex-wrap" role="group" aria-label="Example searches">
             {[
               ['Temporal ensembling', 'temporal ensembling'],
               ['Kalman’s 1960 paper', '10.1115/1.3662552'],

@@ -17,7 +17,7 @@ type Work = {
   title: string;
   /** An arXiv paper may be cited using a publisher's address. */
   url?: string;
-  citations: { article: string; ref: string; version?: string }[];
+  citations: { article: string; ref: string; section?: string; version?: string }[];
 };
 
 export type PaperCitations = {
@@ -43,6 +43,7 @@ function readCatalogue(value: unknown) {
     if (!record(work) || typeof work.title !== 'string' || !Array.isArray(work.citations) ||
         !work.citations.every(citation => record(citation) && typeof citation.article === 'string' &&
           Object.hasOwn(articles, citation.article) && typeof citation.ref === 'string' &&
+          (citation.section === undefined || typeof citation.section === 'string') &&
           (citation.version === undefined || typeof citation.version === 'string'))) throw invalid;
     const isPaper = Object.hasOwn(papers, key);
     if (isPaper && arxivPaper(key)?.id !== key) throw invalid;
@@ -106,11 +107,11 @@ export async function findPaperCitations(query: string, by: 'id' | 'title' = 'id
     id: paper ? id : undefined,
     title: paper?.title,
     sourceUrl: id?.startsWith('https://') ? id : address ? paper?.url : undefined,
-    hits: (paper?.citations ?? []).map(({ article, ref, version }) => {
+    hits: (paper?.citations ?? []).map(({ article, ref, section, version }) => {
       const { title, summary } = articles[article];
       const answer = question && question.href.startsWith(article + '#') && question.citations?.includes(ref)
         ? question : undefined;
-      const description = answer?.answerExcerpt ?? summary;
+      const description = answer?.answerExcerpt ?? section ?? summary;
       const text = version ? `${description} This article cites ${version}.` : description;
       return {
         url: `${article}#ref-${ref}`,

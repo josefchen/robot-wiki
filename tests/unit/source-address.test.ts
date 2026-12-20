@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { GET } from '@/app/paper-citations.json/route';
 import { findPaperCitations, type PaperCitations } from '@/lib/arxiv-search';
+import { firstCitationSections, inlineCitationIds } from '@/lib/references';
 import { sourceAddress } from '@/lib/source-address';
 
 describe('source lookup', () => {
@@ -17,6 +18,19 @@ describe('source lookup', () => {
 
   afterAll(() => vi.unstubAllGlobals());
 
+  it('matches the first real mention and ignores headings and examples inside code', () => {
+    const body = [
+      '<Cite id="early" />',
+      '## A **second** use of `x`',
+      '<Cite id="early" />',
+      '```', '## Hidden heading', '<Cite id="example" />', '```',
+      '`<Cite id="sample" />` <Cite id="current" />',
+    ].join('\n');
+    const sections = firstCitationSections(body);
+    expect([...sections.keys()]).toEqual(inlineCitationIds(body));
+    expect([...sections]).toEqual([['early', ''], ['current', 'A second use of x']]);
+  });
+
   it('accepts DOI forms and preserves the registered publisher link', async () => {
     for (const query of ['10.1115/1.3662552', 'DOI: 10.1115/1.3662552', kalman, 'http://dx.doi.org/10.1115/1.3662552/#page=4']) {
       expect(sourceAddress(query)).toBe(kalman);
@@ -24,6 +38,7 @@ describe('source lookup', () => {
       expect(result.sourceUrl).toBe(kalman);
       expect(result.hits).toContainEqual(expect.objectContaining({
         url: '/classical/state-estimation/#ref-kalman-1960-filter',
+        excerpt: 'The Kalman filter is exact for linear models',
         source: expect.objectContaining({ url: '/classical/state-estimation/#cite-kalman-1960-filter' }),
       }));
     }
