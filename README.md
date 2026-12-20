@@ -20,6 +20,15 @@ engineers moving into robotics.
   [robotics overview](https://robot-wiki.com/now/) tracks releases, field
   results and company developments.
 
+## Compare two installations
+
+[Change the picking schedule](https://robot-wiki.com/data-hardware/industrial-deployment/)
+to see what happens when jam clearing takes more labor than the robot saves.
+The [site comparison worksheet](https://robot-wiki.com/examples/compare-sites.xlsx)
+has a worked packing example and a blank copy. Use totals for the same job
+and acceptance rule. Both sheets work offline. Regenerate the file with
+`uv run scripts/generate-site-comparison.py`.
+
 ## Keep a bibliography
 
 At the end of any guide, select **Download sources** in References.

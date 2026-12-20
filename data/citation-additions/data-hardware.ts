@@ -26,6 +26,13 @@ export const ADDITIONS: Citation[] = [
     url: 'https://www.prnewswire.com/news-releases/fofo-gains-traction-in-physical-ai-first-robot-training-data-delivery-accepted-as-nasdaq-listed-u-power-leads-customer-base-302967899.html',
   },
   {
+    id: 'gxo-multisite-2026',
+    title: 'GXO and Agility Robotics Expand Partnership to Accelerate Deployment of Humanoids in U.S. Operations',
+    authors: ['GXO Logistics', 'Agility Robotics'],
+    year: 2026, venue: 'Joint announcement, 26 October', type: 'press',
+    url: 'https://investors.gxo.com/news-releases/news-release-details/gxo-and-agility-robotics-expand-partnership-accelerate',
+  },
+  {
     id: 'agility-gxo-sites-2026',
     title: 'Agility Robotics Highlights Growing Commercial Momentum and Advances in Physical AI',
     authors: ['Agility Robotics'],

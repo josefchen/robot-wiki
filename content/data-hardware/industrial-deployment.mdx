@@ -58,6 +58,8 @@ citations:
   - acemoglu-lelarge-restrepo-2020
   - hurst-spectrum-2026
   - agility-gxo-raas-2024
+  - gxo-multisite-2026
+  - agility-gxo-sites-2026
   - ubtech-walker-s2-2026
   - symbotic-walmart-2026
   - sag-humanoid-shipments-q3-2026
@@ -74,13 +76,13 @@ seeAlso:
 import { DeploymentEconomics } from '@/components/interactive/deployment-economics';
 import { JamOverhead } from '@/components/motion/scenes/jam-overhead';
 
-The cost per good part depends on how often an industrial robot stops, who restarts it and what the factory pays while it waits. Worldwide, 5 million industrial robots were in operation in 2025 <Cite id="ifr-world-robotics-2026-release" />.
+A picking robot can pay for itself within two years on continuous shifts and miss the target on one shift a day. Each jam costs both output and the time of the person who clears it.
 
 <Image id="bmw-leipzig-body-shop-spot-welding-2005" />
 
 ## A cell pays back when its labor covers its capital
 
-A robot cell includes tooling, guarding and installation. To estimate simple payback, divide its cost by the monthly wages saved after paying someone to clear jams. EVST also counts gains from faster production and lower damage <Cite id="evst-cell-cost-2026" />.
+A robot cell includes tooling and guarding. To estimate simple payback, divide its cost by the monthly wages saved after paying someone to clear jams. EVST also counts gains from faster production and lower damage <Cite id="evst-cell-cost-2026" />.
 
 Try an eight-hour shift for 20 days. Set the schedule to **160 hours** instead of the default 730. How many months does the same cell need?
 
@@ -135,7 +137,25 @@ Compare two illustrative quotes for an eight-hour shift. One supplier charges **
 
 With half the work, the hourly plan costs the buyer 80 cents a box. On the second plan, the supplier loses half its revenue.
 
-Slow Ventures’ Will Quist argues that leasing depends in part on what a used robot can fetch <Cite id="quist-robot-leasing-2025" />. What would it cost to fit that packing station to another customer’s boxes?
+Slow Ventures’ Will Quist argues that leasing depends in part on what a used robot can fetch <Cite id="quist-robot-leasing-2025" />.
+
+<span id="second-site" />
+## Does the second site take less work?
+
+GXO and Agility report over 100,000 tote moves in Georgia <Cite id="gxo-multisite-2026" />. Agility expects work in North Carolina and Tennessee to start in early 2027 <Cite id="agility-gxo-sites-2026" />. The Georgia total leaves out installation hours and time spent helping the robot.
+
+Consider two packing stations over 16 paid hours each. Both handle the same order mix.
+
+| Illustrative totals | First site | Second site |
+| --- | ---: | ---: |
+| Installation hours | 120 | 72 |
+| Accepted boxes | 2,000 | 1,600 |
+| Operator minutes | 60 | 64 |
+| Minutes per 1,000 boxes | 30 | 40 |
+
+Setup took 48 fewer person-hours. Each thousand boxes took ten more minutes of help. Divide total operator minutes by accepted boxes, then multiply by 1,000.
+
+[Compare two sites in a spreadsheet (XLSX)](/examples/compare-sites.xlsx)
 
 ## The installed base repeats fixed motions
 
@@ -145,7 +165,7 @@ Slow Ventures’ Will Quist argues that leasing depends in part on what a used r
   <Stat label="China share" value="59%" note="of global installations in 2025" />
 </div>
 
-The operational stock grew 9 percent in 2025. China installed 354,000 units, and the United States, at almost 38,500, passed Japan for second place <Cite id="ifr-world-robotics-2026-release" />. In 2024 the counts were 4,663,698 and 542,076, with 54 percent in China <Cite id="ifr-world-robotics-2025" /> <Cite id="ifr-china-five-year-plan-2026" />.
+The installed base grew 9 percent in 2025. China installed 354,000 units, and the United States, at almost 38,500, passed Japan for second place <Cite id="ifr-world-robotics-2026-release" />. In 2024 the counts were 4,663,698 and 542,076, with 54 percent in China <Cite id="ifr-world-robotics-2025" /> <Cite id="ifr-china-five-year-plan-2026" />.
 
 Most of these robots weld, paint, load machines, assemble and pack in fixed cells with little perception <span className="max-sm:[&_[role=tooltip]]:-translate-x-8"><Cite id="osha-otm-robots" /></span>. Collaborative robots were 19.6 percent of the 36,766 robots ordered in North America in 2025, and 10.7 percent of the \$2.25 billion order value <Cite id="a3-orders-2025" />.
 
