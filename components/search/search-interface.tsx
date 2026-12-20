@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ChangeEvent,
@@ -125,9 +126,6 @@ export function SearchInterface({
   const paper = arxivPaper(trimmed);
   const explicitPaperId = paper?.id;
   const paperId = explicitPaperId ?? (result?.query === trimmed ? result.paperId : undefined);
-  // Native fragment navigation opens the closed archive even before hydration.
-  const hasFindings = result?.hits.some(hit => hit.url.startsWith('/now/#news-'));
-  const PageResultLink = paperId || hasFindings ? 'a' : IntentLink;
   const [attempt, setAttempt] = useState(0);
 
   // Status is derived, never mirrored: idle when the query is empty,
@@ -143,8 +141,22 @@ export function SearchInterface({
     status = 'unavailable';
   } else status = 'done';
 
-  const hits =
-    status === 'done' || (status === 'searching' && !paperId) ? (result?.hits ?? []) : [];
+  // Replacing the query URL can give the static findings a new array identity.
+  // They only affect the displayed hits, never the request or URL update.
+  const hits = useMemo(() => {
+    if (!result || !(status === 'done' || (status === 'searching' && !paperId))) return [];
+    const pages = result.hits;
+    if (!findings || paperId || result.paperId || result.proseFailed) return pages;
+    const matches = matchingFindings(result.query, findings);
+    if (!pages.length) return matches;
+    // Preserve article order. Only a single specific record gets a place
+    // alongside an existing guide.
+    if (matches.length !== 1 || pages.length >= RESULT_LIMIT) return pages;
+    return [pages[0], matches[0], ...pages.slice(1)];
+  }, [findings, paperId, result, status]);
+  const hasFindings = hits.some(hit => hit.url.startsWith('/now/#news-'));
+  // A native fragment navigation opens the closed archive before hydration.
+  const PageResultLink = paperId || hasFindings ? 'a' : IntentLink;
   // The unfiltered structured list is kept alongside the filtered one so the
   // empty state can tell the two apart: a facet hiding real matches is a
   // different situation from a query nothing in the wiki answers, and the
@@ -242,20 +254,12 @@ export function SearchInterface({
           return structuredRef.current.search(trimmed);
         })().then(structured => ({ structured, structuredFailed: false }), () => ({ structured: [], structuredFailed: true })),
       ]).then(([prose, directory]) => {
-        // Preserve article order. A single exact news match can accompany
-        // an article. Show multiple dated records only if no page matched.
-        const hits = [...prose.hits];
-        if (findings && !prose.proseFailed) {
-          const matches = matchingFindings(trimmed, findings);
-          if (!hits.length) hits.push(...matches);
-          else if (matches.length === 1 && hits.length < RESULT_LIMIT) hits.splice(1, 0, matches[0]);
-        }
-        ordinary = { ...initial, ...prose, ...directory, hits };
+        ordinary = { ...initial, ...prose, ...directory };
         showOrdinary();
       });
     }, debounceMs);
     return () => clearTimeout(timer);
-  }, [trimmed, explicitPaperId, attempt, debounceMs, loadClient, loadStructured, router, findings]);
+  }, [trimmed, explicitPaperId, attempt, debounceMs, loadClient, loadStructured, router]);
 
   function resetToIdle() {
     sequencerRef.current.invalidate();
