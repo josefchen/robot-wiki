@@ -1,3 +1,4 @@
+import { experimentAnswers } from './experiment-answers.ts';
 import { GELLO_UR5_PARTS_URL } from './teleop-rigs.ts';
 
 export const WORLDSIMPROBE_CALIBRATION_URL = 'https://arxiv.org/html/2608.09298v1#Sx3.SSx2.SSS0.Px1';
@@ -264,6 +265,10 @@ const questions: readonly ArticleQuestion[] = [
     citations: ['duobench-2026'],
     source: { label: 'DuoBench physical trials in Table 4', url: 'https://arxiv.org/html/2606.11901v2#A1.T4' },
   },
+  experimentAnswers.torque,
+  experimentAnswers.cheetah,
+  experimentAnswers.jepa,
+  experimentAnswers.insulation,
 ];
 
 export const ARTICLE_QUESTIONS_HEADING = 'Questions answered in the articles';

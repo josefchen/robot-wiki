@@ -1,5 +1,14 @@
 import { conceptText, type ExplainerWords } from './words';
 
+export function ArmCalculation() {
+  return (
+    <a href="/data-hardware/actuators-and-motors/#robot-arm-torque-calculator"
+      className="ink-link" data-brand-control-id="control:link-focus">
+      Calculate the torque at the shoulder
+    </a>
+  );
+}
+
 /** The same linked concept and self-check a reader reaches at the last 3D step. */
 export function LessonConclusion({ words }: { words: ExplainerWords }) {
   const { before, after } = conceptText(words.concept);

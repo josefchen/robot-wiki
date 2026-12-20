@@ -1,13 +1,15 @@
 ---
 title: "Actuators and Motors"
-description: "The motors and gearing that drive robot joints, their trade-offs in torque, backdrivability and cost, and how they shape learning and safety."
+description: "Calculate the torque a robot arm needs to hold a load. See how MIT Cheetah used a low gear ratio to handle impacts."
 domain: data-hardware
 slug: actuators-and-motors
 order: 12
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-20"
 citations:
   - wensing-cheetah-actuator-2017
+  - openstax-torque
+  - mit-mini-cheetah-2019
   - hwangbo-2019
   - modern-robotics-2017
   - harmonic-drive-csf-catalog-2026
@@ -58,7 +60,19 @@ seeAlso:
   - "frontier/safety-and-assurance"
 ---
 
-An actuator is the drive that moves a robot joint, typically an electric motor with a gearbox. Its gearing trades speed for torque and decides how easily an outside load turns the joint back <Cite id="wensing-cheetah-actuator-2017" />. On ANYmal, policies trained with ideal or analytical actuator models fell before completing a step on the real robot <Cite id="hwangbo-2019" />.
+import { ResultTools } from '@/components/article/result-tools';
+
+Robot motors turn the joints of an arm or leg. A gearbox trades speed for torque, the turning force at a joint. Together the motor and gearbox form an actuator <Cite id="wensing-cheetah-actuator-2017" />. Start by calculating what the joint has to hold.
+
+## Robot arm torque calculator
+
+Hold a [robot arm](/how-robots-work/#arm) level. Multiply each mass by gravity (9.81 m/s²) and its horizontal distance from the joint. Add those torques. A uniform arm carries its own weight halfway along its length <Cite id="openstax-torque" />.
+
+<ResultTools topic="torque" />
+
+For a 40 cm arm, a 1 kg load at the tip needs 3.924 N·m. The 0.5 kg arm adds 0.981 N·m at its midpoint. The joint must supply **4.905 N·m** to hold still.
+
+This estimates gravity at one joint. A moving arm also needs torque to accelerate. Check the continuous output rating for a sustained hold and account for the gearbox and any other loads <Cite id="wensing-cheetah-actuator-2017" />.
 
 <Image id="baxter-rethink-innorobo-2015" />
 
@@ -70,9 +84,17 @@ At 100 to 1, the motor turns 100 times for one joint revolution. The ratio also 
 
 [Low-cost learning arms](/data-hardware/research-arms-compared/) run on bus servos. The SO-101 uses STS3215 servos over UART <Cite id="seeed-so-arm101-pro-2026" />, and the Koch v1.1 runs Dynamixel servos on a serial bus <Cite id="koch-v1-1-repo-2026" />. A leader and follower cost \$229.88 in SO-101 parts <Cite id="so-arm100-repo-2026" /> against \$477 for a Koch pair <Cite id="koch-v1-1-repo-2026" />.
 
-## Low ratios, springs and torque sensors give a joint a force signal
+## Why MIT Cheetah used a low gear ratio
 
-A quasi-direct drive keeps the gear ratio low, like the single 5.8 to 1 planetary stage in the MIT Cheetah leg <Cite id="wensing-cheetah-actuator-2017" />. Impacts push that leg back, and foot forces come from motor currents with no force sensor <Cite id="wensing-cheetah-actuator-2017" />. The AGILOped humanoid instead uses two planetary stages, 36 to 1, at every joint <Cite id="agiloped-2025" />.
+The MIT Cheetah leg used a high-torque motor and one planetary gear stage with a 5.8 to 1 reduction. Less reflected inertia lets the foot yield on impact. The team estimated foot forces from motor currents <Cite id="wensing-cheetah-actuator-2017" />.
+
+MIT’s smaller Mini Cheetah has 12 interchangeable motor modules, three per leg <Cite id="mit-mini-cheetah-2019" />. Its [running controller](/rl-sim2real/reward-design-mpc/) solves a different problem. It has to choose how each leg moves.
+
+<span id="low-ratios-springs-and-torque-sensors-give-a-joint-a-force-signal" />
+
+## How joints sense force
+
+The AGILOped humanoid uses two planetary stages, 36 to 1, at every joint <Cite id="agiloped-2025" />.
 
 A <Term id="series-elastic-actuator">series elastic actuator</Term> puts a spring between motor and load. The spring's deflection gives the force, and it absorbs shocks <Cite id="pratt-williamson-1995" />.
 

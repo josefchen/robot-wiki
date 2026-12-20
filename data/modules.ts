@@ -421,7 +421,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'world-models',
     'jepa',
     'How JEPA Plans a Robot Move',
-    'V-JEPA 2 compares possible arm movements with a photograph of the goal.',
+    'How predicting visual features helps a robot reach a cup, grasp it and put it down.',
   ],
   [
     'world-models',
@@ -517,7 +517,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'data-hardware',
     'actuators-and-motors',
     'Actuators and Motors',
-    'How a joint\'s motor and gearing shape control, learning and safety.',
+    'Calculate the torque to hold a robot arm level, then see what gearing changes.',
   ],
   [
     'data-hardware',

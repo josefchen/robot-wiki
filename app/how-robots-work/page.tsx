@@ -35,9 +35,9 @@ export default function HowRobotsWorkPage() {
         >
           How robots work
         </h1>
-        <p data-pagefind-meta="summary" className="sr-only">
-          Learn robotics without owning a robot. Find the written lessons
-          under “All twelve as text”.
+        <p data-pagefind-meta="summary" className="mt-1 text-base text-text-dim">
+          Learn robotics without owning a robot.
+          <span className="sr-only"> Find the written lessons under “All twelve as text”.</span>
         </p>
       </div>
       <HowRobotsWork />

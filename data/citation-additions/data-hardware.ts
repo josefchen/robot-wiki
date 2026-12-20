@@ -7,6 +7,18 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'openstax-torque', title: 'The Second Condition for Equilibrium',
+    authors: ['OpenStax'], year: 'n.d.', accessedOn: '2026-12-20',
+    venue: 'College Physics 2e, section 9.2',
+    url: 'https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium', type: 'docs',
+  },
+  {
+    id: 'mit-mini-cheetah-2019', title: 'Mini cheetah is the first four-legged robot to do a backflip',
+    authors: ['Jennifer Chu'], year: 2019, accessedOn: '2026-12-20',
+    venue: 'MIT News',
+    url: 'https://news.mit.edu/2019/mit-mini-cheetah-first-four-legged-robot-to-backflip-0304', type: 'press',
+  },
+  {
     id: 'fofo-first-acceptance-2026',
     title: 'FOFO Gains Traction in Physical AI: First Robot Training Data Delivery Accepted as Nasdaq-Listed U Power Leads Customer Base',
     authors: ['Hang Feng Technology Innovation Co., Ltd.'],

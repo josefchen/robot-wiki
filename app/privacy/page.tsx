@@ -46,7 +46,7 @@ export default function PrivacyPage() {
           sites.
         </p>
         <p className="mt-3 text-sm text-text-dim">
-          Last updated <time dateTime="2026-12-07">December 7, 2026</time>
+          Last updated <time dateTime="2026-12-20">December 20, 2026</time>
         </p>
       </header>
 
@@ -80,6 +80,12 @@ export default function PrivacyPage() {
           openings of Lynch and Park’s force-closure lecture and their spatial
           grasp figure separately. Each count uses a
           fixed event name and carries no additional details about the click.
+        </p>
+        <p className={prose}>
+          We count successful copies of the arm torque calculation and the
+          results in the JEPA and Knowledge Insulation guides. Only a fixed
+          event name identifies the example. The numbers you enter, the copied
+          text and what you do with it stay private.
         </p>
       </section>
 
