@@ -8,7 +8,7 @@ Compare the last 28 complete days with the preceding 28. Exclude the dates befor
 
 | Decision | Measure | What to inspect |
 | --- | --- | --- |
-| Which lesson earns a recommendation? | Sessions with a source opening, a successful section copy or a research download request divided by sessions that viewed a guide | In Explore, filter to guide sessions. Break down by landing page and session source / medium. Count sessions once even if several events fire. |
+| Which lesson earns a recommendation? | Sessions with a source opening, a successful section or result copy or a research download request divided by sessions that viewed a guide | In Explore, filter to guide sessions. Break down by landing page and session source / medium. Count sessions once even if several events fire. |
 | Does a news item lead to reading? | Sessions reaching a linked guide from Robotics now divided by sessions viewing Robotics now | Check the landing section, then look for an evidence action in that session. |
 | Is search getting in the way? | Sessions with an empty result divided by sessions viewing Search | Check errors separately. A reader can recover with another query. Test common study and company names by hand. |
 
@@ -17,7 +17,7 @@ Google Analytics counts only visits after opt-in. A click cannot establish a com
 ## Event definitions
 
 - `source_open` counts a link to an external source in guide text, references or a news row.
-- `section_copied` counts a successful clipboard write. A failed copy that shows a selectable link adds nothing.
+- `section_copied` and `result_copied` count successful clipboard writes for section links and worked results respectively. A failed copy that shows a selectable link adds nothing.
 - `figure_used` counts the first slider change, selection or player control in an educational figure on the current page. Opening a method or scrolling past a diagram adds nothing.
 - `references_requested`, `worksheet_requested`, `call_log_requested` and `developments_requested` count requests for those resources. Bookmarks, feeds and downloads outside the site can bypass these events.
 - `news_to_guide` and `search_result_open` count a navigation. On a full page load, a short-lived tab marker records the action and public destination path until arrival. Other tabs and links that stay on the page count the click.

@@ -4,7 +4,7 @@ export const MEASUREMENT_ID = 'G-N5TSE5MD12';
 export const PREFERENCE_KEY = 'robot-wiki:analytics:v1';
 export type Preference = 'allow' | 'decline';
 export const ACTIONS = [
-  'source_open', 'figure_used', 'news_to_guide', 'section_copied',
+  'source_open', 'figure_used', 'news_to_guide', 'section_copied', 'result_copied',
   'references_requested', 'developments_requested', 'call_log_requested', 'worksheet_requested',
   'search_result_open', 'search_source_open', 'search_no_results', 'search_error',
 ] as const;

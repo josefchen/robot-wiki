@@ -81,13 +81,15 @@ export default function PrivacyPage() {
         </p>
         <p className={prose}>
           We count actions such as following a finding to a guide, using a figure,
-          opening a source, copying a section link or requesting a download.
+          opening a source, copying a result or section link, or requesting a download.
           We also count empty searches and search errors. We exclude search
           terms, form contents and calculator settings. Advertising features are off.
         </p>
         <p className={prose}>
           The browser saves the choice locally. Declining stops Google Analytics
-          here and clears its cookies. Earlier counts remain. Read{' '}
+          here and clears its cookies. Earlier counts remain. After some internal
+          clicks, this tab briefly stores the destination path to confirm arrival.
+          It expires after 30 seconds. Read{' '}
           <a href="https://policies.google.com/technologies/partner-sites" className="ink-link">
             how Google uses data from partner sites
           </a>.

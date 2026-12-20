@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { readerAction } from '@/lib/reader-analytics';
 import { track } from '@vercel/analytics';
 import { useHydrated } from '@/components/ui/use-hydrated';
 
@@ -33,7 +34,10 @@ export function CopyResult({ result, sources, event }: Props) {
       return;
     }
     setState('copied');
-    if (event) track(event);
+    if (event) {
+      track(event);
+      readerAction('result_copied');
+    }
   }
 
   if (!ready) return null;
