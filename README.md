@@ -31,13 +31,13 @@ and acceptance rule. Both sheets work offline. Regenerate the file with
 
 ## Read a guide as data
 
-For one question, connect an MCP client to `https://robot-wiki.com/api/mcp`
+For one question, connect an MCP client to `https://robot-wiki.com/api/mcp/`
 over Streamable HTTP. The public endpoint needs no key. Choose the command
 for your client or paste the URL into a remote MCP connector.
 
 ```sh
-codex mcp add robot-wiki --url https://robot-wiki.com/api/mcp
-claude mcp add --transport http robot-wiki https://robot-wiki.com/api/mcp
+codex mcp add robot-wiki --url https://robot-wiki.com/api/mcp/
+claude mcp add --transport http robot-wiki https://robot-wiki.com/api/mcp/
 ```
 
 Call `search` with `{"query":"V-JEPA 2 cup goal images"}` and pass a returned

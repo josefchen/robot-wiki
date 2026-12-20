@@ -16,7 +16,7 @@ const handler = guideHandler(load, (tool, outcome) => {
   console.info('robot_wiki_mcp', { tool, outcome });
 });
 
-export default {
+const endpoint = {
   async fetch(request: Request) {
     const origin = request.headers.get('origin');
     if (origin !== null && origin !== SITE_URL && origin !== 'https://chatgpt.com' && origin !== 'https://claude.ai') {
@@ -26,3 +26,5 @@ export default {
     return handler.fetch(request);
   },
 };
+
+export default endpoint;

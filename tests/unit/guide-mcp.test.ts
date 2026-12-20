@@ -7,7 +7,7 @@ import { buildGuideSearch } from '../../lib/guide-search';
 import type { GuideLibrary } from '../../lib/guide-sections';
 import { SITE_URL } from '../../lib/site';
 
-const endpoint = SITE_URL + '/api/mcp';
+const endpoint = SITE_URL + '/api/mcp/';
 const path = '/world-models/jepa/';
 const id = path + '#what-scored-80-percent';
 const library: GuideLibrary = {
