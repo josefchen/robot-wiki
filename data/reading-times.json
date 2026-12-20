@@ -148,7 +148,7 @@
     "minutes": 10
   },
   "data-hardware/data-bottleneck": {
-    "words": 2056,
+    "words": 2077,
     "minutes": 10
   },
   "data-hardware/datasets": {
@@ -272,7 +272,7 @@
     "minutes": 6
   },
   "frontier/humanoid-robots": {
-    "words": 1216,
+    "words": 1235,
     "minutes": 6
   },
   "frontier/quadruped-robots": {
