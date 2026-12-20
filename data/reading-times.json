@@ -44,7 +44,7 @@
     "minutes": 8
   },
   "manipulation/knowledge-insulation": {
-    "words": 1078,
+    "words": 1074,
     "minutes": 5
   },
   "manipulation/robot-learning-roadmap": {
@@ -184,7 +184,7 @@
     "minutes": 5
   },
   "data-hardware/open-source-robotics": {
-    "words": 1225,
+    "words": 1221,
     "minutes": 6
   },
   "data-hardware/tactile-sensing": {
@@ -232,7 +232,7 @@
     "minutes": 6
   },
   "classical/ros2-for-ml-engineers": {
-    "words": 1105,
+    "words": 1108,
     "minutes": 6
   },
   "classical/active-perception-in-clutter": {
