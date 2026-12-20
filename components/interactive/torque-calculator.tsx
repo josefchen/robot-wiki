@@ -38,7 +38,7 @@ export function TorqueCalculator({ sources, event, children }: Props) {
             const error = invalid.some(f => f.key === key);
             return (
               <label key={key} className="grid min-w-0 grid-rows-[1fr_auto] gap-1">
-                <span>{label} <span className="text-text-dim">({unit})</span></span>
+                <span>{label} <span className="block text-text-dim min-[390px]:inline">({unit})</span></span>
                 <input type="number" min={min} max={max} step="any" inputMode="decimal"
                   data-brand-control-id="control:input" value={values[key]}
                   aria-invalid={error} aria-describedby={error ? 'torque-error' : undefined}
@@ -56,7 +56,7 @@ export function TorqueCalculator({ sources, event, children }: Props) {
           <>
             <span className="block text-2xl font-medium">{torque(result.total)} N·m at the joint</span>
             <span className="mt-1 block text-text-dim">
-              {torque(result.payload)} N·m from the load + {torque(result.arm)} N·m from the arm
+              Load {torque(result.payload)} N·m + arm {torque(result.arm)} N·m
             </span>
           </>
         )}

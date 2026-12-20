@@ -421,7 +421,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'world-models',
     'jepa',
     'How JEPA Plans a Robot Move',
-    'How predicting visual features helps a robot reach a cup, grasp it and put it down.',
+    'A robot compares each possible move with a goal photo.',
   ],
   [
     'world-models',

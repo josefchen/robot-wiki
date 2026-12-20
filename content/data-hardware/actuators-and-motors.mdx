@@ -70,7 +70,7 @@ Hold a [robot arm](/how-robots-work/#arm) level. Multiply each mass by gravity (
 
 <ResultTools topic="torque" />
 
-For a 40 cm arm, a 1 kg load at the tip needs 3.924 N·m. The 0.5 kg arm adds 0.981 N·m at its midpoint. The joint must supply **4.905 N·m** to hold still.
+**Worked example with a 1 kg load.** At 40 cm, the load contributes 3.924 N·m. The 0.5 kg arm adds 0.981 N·m at its midpoint. Together they require 4.905 N·m.
 
 This estimates gravity at one joint. A moving arm also needs torque to accelerate. Check the continuous output rating for a sustained hold and account for the gearbox and any other loads <Cite id="wensing-cheetah-actuator-2017" />.
 
@@ -88,7 +88,9 @@ At 100 to 1, the motor turns 100 times for one joint revolution. The ratio also 
 
 The MIT Cheetah leg used a high-torque motor and one planetary gear stage with a 5.8 to 1 reduction. Less reflected inertia lets the foot yield on impact. The team estimated foot forces from motor currents <Cite id="wensing-cheetah-actuator-2017" />.
 
-MIT’s smaller Mini Cheetah has 12 interchangeable motor modules, three per leg <Cite id="mit-mini-cheetah-2019" />. Its [running controller](/rl-sim2real/reward-design-mpc/) solves a different problem. It has to choose how each leg moves.
+MIT’s smaller Mini Cheetah has 12 interchangeable motor modules, three per leg <Cite id="mit-mini-cheetah-2019" />. Its [running controller](/rl-sim2real/reward-design-mpc/) chooses how each leg moves.
+
+<ResultTools topic="cheetah" />
 
 <span id="low-ratios-springs-and-torque-sensors-give-a-joint-a-force-signal" />
 

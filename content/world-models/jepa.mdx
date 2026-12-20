@@ -72,7 +72,7 @@ For a robot arm, the question becomes “Which move will get the gripper closer 
 <span id="the-argument-for-representation-prediction" />
 ## Predicting embeddings skips detail that control does not need
 
-Pixel predictors waste their capacity modeling details irrelevant for robotic decision making, such as sensor noise and leaf textures. In deep linear models, JEPA objectives are "biased to learn high-influence features" <Cite id="jepa-implicit-bias-2024" />. Prediction in a learned representation space exhibited object permanence on physically impossible events, whereas performance of pixel predictors was close to chance level <Cite id="intuitive-physics-2025" />.
+A pixel predictor has to account for the appearance of the whole image. In robotics, an embedding can preserve where the cup sits while ignoring the pattern on the counter. Which details survive depends on training <Cite id="jepa-implicit-bias-2024" />. In one object permanence experiment, models that predicted features detected physically impossible events while pixel predictors scored close to chance <Cite id="intuitive-physics-2025" />.
 
 <span id="v-jepa-2-and-its-successors" />
 ## V-JEPA 2 adds robot control with under 62 hours of robot video
