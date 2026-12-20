@@ -23816,6 +23816,7 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['Genesis AI', 'Genesis AI'],
   ['Google DeepMind', 'Google DeepMind'],
   ['Google Research', 'Google Research'],
+  ['GXO Logistics', 'GXO'],
   ['Hang Feng Technology Innovation Co., Ltd.', 'Hang Feng'],
   ['Harmonic Drive LLC', 'Harmonic Drive'],
   ['Hugging Face', 'Hugging Face'],
