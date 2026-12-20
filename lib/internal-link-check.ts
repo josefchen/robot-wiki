@@ -86,6 +86,29 @@ export function citationTargetAudit(
   return { checked, missing };
 }
 
+/**
+ * Count ordered pairs that can be reached through article text alone.
+ * Two guides that link only to each other have incoming links, yet a
+ * reader starting elsewhere cannot discover either one through the text.
+ */
+export function guideReach(bodies: ReadonlyMap<string, ReadonlySet<string>>) {
+  let pairs = 0;
+  const missed = new Map<string, number>();
+  for (const from of bodies.keys()) {
+    const visited = new Set([from]);
+    for (const page of visited) {
+      for (const target of bodies.get(page) ?? []) {
+        if (bodies.has(target)) visited.add(target);
+      }
+    }
+    pairs += visited.size - 1;
+    for (const guide of bodies.keys()) {
+      if (!visited.has(guide)) missed.set(guide, (missed.get(guide) ?? 0) + 1);
+    }
+  }
+  return { pairs, possible: bodies.size * (bodies.size - 1), missed };
+}
+
 /** Every `href` attribute value in the document, in document order. */
 export function documentHrefs(document: Document): string[] {
   return [...document.querySelectorAll('[href]')].map((element) => element.getAttribute('href') ?? '');

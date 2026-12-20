@@ -14,6 +14,8 @@ import {
   documentHrefs,
   documentSections,
   formatLinkProblem,
+  guideReach,
+  internalPathname,
   inspectPageLinks,
   type LinkProblem,
 } from '../lib/internal-link-check.ts';
@@ -46,6 +48,7 @@ const exists = (file: string) => {
 };
 
 const pages = htmlFiles(root).sort();
+const guideLinks = new Map<string, Set<string>>();
 const problems: LinkProblem[] = [];
 const sections = new Map<string, ReturnType<typeof documentSections>>();
 let links = 0;
@@ -53,6 +56,15 @@ for (const file of pages) {
   const route = pageRoute(file);
   const dom = new JSDOM(readFileSync(file, 'utf8'), { url: new URL(route, SITE_URL).href });
   const hrefs = documentHrefs(dom.window.document);
+  const body = dom.window.document.querySelector('[data-article-body]');
+  if (body) {
+    const destinations = new Set<string>();
+    for (const anchor of body.querySelectorAll('a[href]')) {
+      const target = internalPathname(anchor.getAttribute('href')!, SITE_URL);
+      if (target && target !== route) destinations.add(target);
+    }
+    guideLinks.set(route, destinations);
+  }
   sections.set(route, documentSections(dom.window.document));
   dom.window.close();
   links += hrefs.length;
@@ -80,6 +92,15 @@ if (existsSync(catalogue)) {
   missingFragments += missing.length;
   for (const href of missing) console.error(`internal-links: citation search points to a missing target at ${href}`);
   console.log(`internal-links: checked ${checked} search destinations for references and passages`);
+}
+
+// Editorial signal only. A missing route between subjects may be intentional.
+if (guideLinks.size) {
+  const { pairs, possible, missed } = guideReach(guideLinks);
+  console.log(`internal-links: article text connects ${pairs} of ${possible} ordered guide pairs`);
+  for (const [route, count] of missed) {
+    console.warn(`internal-links: no path through article text to ${route} from ${count} other guides`);
+  }
 }
 
 const redirects = problems.filter((problem) => problem.status === 308).length;
