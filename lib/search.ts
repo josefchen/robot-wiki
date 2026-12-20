@@ -52,6 +52,29 @@ export function matchingFindings(query: string, findings: readonly SearchFinding
   });
 }
 
+/** MiniSearch normally includes partial matches. Once the full query
+ * identifies a finding, a shared word like "robot" is too weak a match.
+ * Keep named participants, including spellings like RobotEra / Robot Era.
+ */
+export function relevantDirectoryEntry(
+  query: string, entry: { title: string; entityId: string; snippet: string; facet: string },
+): boolean {
+  const terms = tokenize(query);
+  if (terms.length === 0) return false;
+  const words = new Set(tokenize([entry.title, entry.entityId, entry.snippet, entry.facet].join(' ')));
+  if (terms.every(term => words.has(term))) return true;
+  const name = tokenize(entry.title.split(' (')[0]).join('');
+  return name.length >= 4 && terms.some(term => term === name);
+}
+
+/** An exact funding record supplies the issuer. Require that name as a
+ * phrase in the page result, so "O-ID" cannot match "of" and "idea". */
+export function namesIssuer(page: SearchHit, roundTitle: string): boolean {
+  const name = tokenize(roundTitle.replace(/ funding$/, '')).join(' ');
+  const text = tokenize(page.title + ' ' + page.excerpt.replace(/<\/?mark>/g, '')).join(' ');
+  return Boolean(name) && (' ' + text + ' ').includes(' ' + name + ' ');
+}
+
 /** Minimal search backend contract. Pagefind satisfies it for prose. */
 export interface SearchClient {
   search(query: string): Promise<SearchHit[]>;

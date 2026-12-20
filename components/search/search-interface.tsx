@@ -18,6 +18,8 @@ import {
   createPagefindClient,
   createRequestSequencer,
   matchingFindings,
+  namesIssuer,
+  relevantDirectoryEntry,
   RESULT_LIMIT,
   type SearchFinding,
   type SearchClient,
@@ -146,7 +148,10 @@ export function SearchInterface({
   const hits = useMemo(() => {
     if (!result || !(status === 'done' || (status === 'searching' && !paperId))) return [];
     const pages = result.hits;
-    if (!findings || paperId || result.paperId || result.proseFailed) return pages;
+    if (paperId || result.paperId || result.proseFailed) return pages;
+    const rounds = result.structured.filter(hit => hit.id.startsWith('funding:'));
+    if (rounds.length) return pages.filter(page => rounds.some(row => namesIssuer(page, row.title)));
+    if (!findings) return pages;
     const matches = matchingFindings(result.query, findings);
     if (!pages.length) return matches;
     // Preserve article order. Only a single specific record gets a place
@@ -161,10 +166,11 @@ export function SearchInterface({
   // empty state can tell the two apart: a facet hiding real matches is a
   // different situation from a query nothing in the wiki answers, and the
   // old single message conflated them.
-  const structuredAll =
-    !paperId && (status === 'searching' || status === 'done')
-      ? (result?.structured ?? [])
-      : [];
+  const directory = !paperId && (status === 'searching' || status === 'done') ? result?.structured : undefined;
+  const structuredAll = hasFindings && result
+    ? result.structured.filter(hit => relevantDirectoryEntry(result.query, hit))
+    : directory ?? [];
+  const hasRound = structuredAll.some(hit => hit.id.startsWith('funding:'));
   const structuredHits = applyStructuredFacet(structuredAll, {
     type: facetType,
   });
@@ -480,7 +486,7 @@ export function SearchInterface({
               </a>
             </p>
           ) : null}
-          <ResultsGroup
+          {!(hasRound && settled && !proseFailed && !hits.length) && <ResultsGroup
             id="prose"
             heading={paperId ? 'Citing articles' : 'Wiki pages'}
             count={status === 'done' && !paperId ? hits.length : undefined}
@@ -533,7 +539,7 @@ export function SearchInterface({
                 ))}
               </ul>
             ) : null}
-          </ResultsGroup>
+          </ResultsGroup>}
 
           {!paperId && !(settled && !structuredFailed && !structuredAll.length && hasFindings) && <ResultsGroup
             id="structured"
