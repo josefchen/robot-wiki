@@ -7,6 +7,20 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'spot-veho-pilot-2026',
+    title: 'Boston Dynamics and Veho Partner to Bring Advanced Robotics to Parcel Delivery',
+    authors: ['Boston Dynamics', 'Veho'],
+    year: 2026, venue: 'Boston Dynamics, 15 December', type: 'press',
+    url: 'https://bostondynamics.com/news/boston-dynamics-and-veho-partner-to-bring-advanced-robotics-to-parcel-delivery/',
+  },
+  {
+    id: 'amazon-austin-delivery-2026',
+    title: 'Innovating the delivery experience with new, collaborative technology',
+    authors: ['Amazon Staff'],
+    year: 2026, venue: 'About Amazon, 7 December', type: 'press',
+    url: 'https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation',
+  },
+  {
     id: 'trustintervene-2026',
     title: 'TrustIntervene: Certified Interventions via World Modeling for Real-Robot Agentic Reinforcement Learning',
     authors: ['Zeyi Liu', 'Kexian Li', 'Yicong Ye', 'Yudong Lin', 'Haoyuan Deng', 'Hongye Cao', 'Chunhua Yang', 'Weihua Gui', 'Keke Huang', 'Ziwei Wang'],

@@ -675,6 +675,21 @@ export const DEVELOPMENTS: readonly Development[] = [
     reading: { href: '/world-models/evaluation/#paired-trials', label: 'Which replays were wrong?' },
   },
   {
+    id: 'doorstep-delivery', date: '2026-12-15', area: 'deployments',
+    what: 'Boston Dynamics and Veho began testing Spot on parcel deliveries near Boston.',
+    means: 'A person first maps the route from the van to the door. A driver could take a second parcel elsewhere while Spot walks the first one over',
+    doesNotMean: 'Neither the Boston pilot announcement nor Amazon’s separate report on supervised tests in Austin gives a time saving per stop',
+    sourceUrl: 'https://bostondynamics.com/news/boston-dynamics-and-veho-partner-to-bring-advanced-robotics-to-parcel-delivery/',
+    sourceTitle: 'Spot parcel delivery pilot (Boston Dynamics and Veho, 15 December 2026)',
+    sourceType: 'primary', wording: 'a path initially mapped by a human operator',
+    alsoCited: [{
+      sourceUrl: 'https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation',
+      sourceTitle: 'Amazon’s delivery robot test in Austin (7 December 2026)',
+      sourceType: 'primary', wording: 'close supervision of Amazon Safety Ambassadors',
+    }],
+    reading: { href: '/frontier/quadruped-robots/#delivery-stop', label: 'When can the van leave sooner?' },
+  },
+  {
     id: 'fofo-training-data-order', date: '2026-12-15', area: 'money',
     what: 'Advance JV accepted the first batch of construction robot data from FOFO’s subsidiary.',
     means: 'The batch is part of a $1 million firm order. U Power has separately ordered $1.5 million of data for battery swaps',
