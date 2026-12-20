@@ -48,9 +48,9 @@ describe('payback steelyard: the model behind the beam', () => {
         expect(out.totalCellCost * SHORT_ARM).toBeGreaterThan(out.monthlyLaborValue * poise * MONTH);
       }
     }
-    // The article's four cases, on the scale and inside the buyer's horizon collar.
+    // The slow 99% case crosses the target but still fits on the 36-month scale.
     const months = [DEFAULT_INPUTS, CASES[1], CASES[2], CASES[3]].map((inputs) => balanceOf(computeEconomics(inputs).paybackMonths).poise.toFixed(2));
-    expect(months).toEqual(['11.56', '11.82', '12.11', '17.30']);
+    expect(months).toEqual(['11.61', '12.25', '12.76', '35.31']);
     expect(HORIZON_MONTHS).toBe(PAYBACK_TARGET_MONTHS);
   });
 

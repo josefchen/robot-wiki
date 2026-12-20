@@ -199,10 +199,10 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: [],
   },
   '/privacy/': {
-    title: 'Privacy and Anonymous Analytics',
+    title: 'Privacy and Analytics Choices',
     headTerm: 'privacy',
     description:
-      'Privacy on Robot Wiki: what anonymous traffic information it measures, why it is collected and what is deliberately excluded.',
+      'Robot Wiki privacy settings explain what Vercel counts, how optional Google Analytics cookies work and how to withdraw consent.',
     queries: [],
   },
   '/search/': {

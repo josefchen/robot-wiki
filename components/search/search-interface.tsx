@@ -1,6 +1,7 @@
 'use client';
 
 import { MagnifyingGlass, X } from '@phosphor-icons/react';
+import { readerAction } from '@/lib/reader-analytics';
 import { track } from '@vercel/analytics';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -195,6 +196,16 @@ export function SearchInterface({
     !structuredFailed &&
     hits.length === 0 &&
     structuredAll.length === 0;
+
+  // Count a settled empty result, never the input, transient keystrokes,
+  // narrowed facets, or an index failure masquerading as an empty result.
+  useEffect(() => {
+    if (!analyticsEnabled || result?.checkingTitle) return;
+    const failed = status === 'unavailable' || proseFailed || structuredFailed;
+    if (!failed && !siteEmpty) return;
+    const timer = setTimeout(() => readerAction(failed ? 'search_error' : 'search_no_results'), 1500);
+    return () => clearTimeout(timer);
+  }, [analyticsEnabled, trimmed, status, result?.checkingTitle, proseFailed, structuredFailed, siteEmpty]);
 
   // Debounced search. Every state write happens inside the timer callback;
   // the sequencer token guarantees only the latest query can apply results.
@@ -481,7 +492,7 @@ export function SearchInterface({
               {result.paperTitle}{' '}
               <a className="ink-link whitespace-nowrap" href={`https://arxiv.org/abs/${result.paperId}`}
                 aria-label={`Read on arXiv, ${result.paperTitle}`}
-                onClick={analyticsEnabled ? () => track('Search source opened') : undefined}>
+                onClick={analyticsEnabled ? () => { track('Search source opened'); readerAction('search_source_open'); } : undefined}>
                 Read on arXiv
               </a>
             </p>
@@ -510,6 +521,7 @@ export function SearchInterface({
                       data-search-result
                       onClick={analyticsEnabled ? () => {
                         track('Search result opened');
+                        if (PageResultLink !== 'a') readerAction('search_result_open');
                         if (result?.paperId) track('Paper title result opened');
                       } : undefined}
                       onKeyDown={(event) => onResultKeyDown(event, index)}
@@ -530,7 +542,7 @@ export function SearchInterface({
                     </PageResultLink>
                     {entry.source ? (
                       <a href={entry.source.url}
-                        onClick={analyticsEnabled ? () => track('Search source opened') : undefined}
+                        onClick={analyticsEnabled ? () => { track('Search source opened'); readerAction('search_source_open'); } : undefined}
                         className="ink-link mb-2 ml-1 inline-flex min-h-11 items-center text-base">
                         {entry.source.label}
                       </a>
@@ -588,7 +600,7 @@ export function SearchInterface({
                       onKeyDown={(event) =>
                         onResultKeyDown(event, hits.length + index)
                       }
-                      onClick={analyticsEnabled ? () => track('Search result opened') : undefined}
+                      onClick={analyticsEnabled ? () => { track('Search result opened'); readerAction('search_result_open'); } : undefined}
                       className="group block px-1 py-3"
                     >
                       <span className="flex items-baseline justify-between gap-3">

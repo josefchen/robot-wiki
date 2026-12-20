@@ -25,12 +25,14 @@ function slider(name: RegExp): HTMLInputElement {
 afterEach(cleanup);
 
 describe('DeploymentEconomics component', () => {
-  it('renders all seven controls, the readouts, and reset', () => {
+  it('renders all nine controls, the readouts, and reset', () => {
     mount();
     for (const label of [
       /robot cost/i,
       /integration multiple/i,
       /cycle time/i,
+      /manual picking time/i,
+      /scheduled hours/i,
       /uptime/i,
       /per-pick success/i,
       /jam-clearing time/i,
@@ -51,6 +53,8 @@ describe('DeploymentEconomics component', () => {
       [/robot cost/i, d.robotCost],
       [/integration multiple/i, d.integrationMultiple],
       [/cycle time/i, d.cycleTimeSeconds],
+      [/scheduled hours/i, d.scheduledHours],
+      [/manual picking time/i, d.manualSeconds],
       [/uptime/i, d.uptimePercent],
       [/per-pick success/i, d.successRatePercent],
       [/jam-clearing time/i, d.jamClearSeconds],
@@ -59,13 +63,9 @@ describe('DeploymentEconomics component', () => {
     for (const [name, value] of labels) {
       expect(slider(name).value).toBe(String(value));
     }
-    // Seven sourcing notes, each naming its input's default a source or an
-    // assumption.
-    const notes = document.querySelectorAll('[data-control-note]');
-    const noteTexts = Array.from(notes).map((n) => n.textContent ?? '');
-    expect(
-      noteTexts.filter((t) => /assumption|sourced/i.test(t)).length,
-    ).toBeGreaterThanOrEqual(7);
+    for (const [name] of labels) {
+      expect(slider(name)).toHaveAccessibleDescription(/.+/);
+    }
   });
 
   it('readouts agree with the pure model at the defaults', () => {
@@ -78,7 +78,7 @@ describe('DeploymentEconomics component', () => {
       `${out.paybackMonths!.toFixed(1)} months`,
     );
     expect(screen.getByTestId('payback-verdict').textContent).toMatch(
-      /inside 24 months/i,
+      /within the 24-month target/i,
     );
   });
 
@@ -94,6 +94,25 @@ describe('DeploymentEconomics component', () => {
     });
     const after = screen.getByTestId('payback-months').textContent;
     expect(after).not.toBe(before);
+  });
+
+  it('keeps gross output, clearing labor and the verdict distinct', () => {
+    const { container } = mount();
+    fireEvent.change(slider(/scheduled hours/i), { target: { value: '160' } });
+    expect(screen.getByTestId('payback-months')).toHaveTextContent('52.9 months');
+    expect(screen.getByTestId('payback-verdict')).toHaveTextContent('Beyond');
+    expect(screen.getByText(/The weight stops/)).toBeInTheDocument();
+    fireEvent.change(slider(/per-pick success/i), { target: { value: '99' } });
+    fireEvent.change(slider(/jam-clearing time/i), { target: { value: '300' } });
+    fireEvent.change(slider(/manual picking time/i), { target: { value: '2' } });
+    expect(screen.getByTestId('economics-output')).toHaveTextContent('376.2 good picks');
+    expect(screen.getByTestId('payback-months')).toHaveTextContent('No labor payback');
+    expect(screen.getByTestId('payback-verdict')).toHaveTextContent('at least as much labor');
+    expect(container.textContent).not.toMatch(/Infinity|NaN|never months/);
+    fireEvent.click(screen.getByRole('button', { name: /reset/i }));
+    expect(slider(/scheduled hours/i).value).toBe('730');
+    expect(slider(/manual picking time/i).value).toBe('6');
+    expect(screen.getByTestId('payback-months')).toHaveTextContent('11.6 months');
   });
 
   it('reset restores every input after moves', async () => {
@@ -151,7 +170,7 @@ describe('DeploymentEconomics component', () => {
   it('time breakdown shares are announced and non-negative', () => {
     mount();
     const bar = screen.getByTestId('time-breakdown');
-    expect(bar.getAttribute('aria-label')).toMatch(/productive/i);
+    expect(bar.getAttribute('aria-label')).toMatch(/pick attempts/i);
     expect(bar.getAttribute('aria-label')).toMatch(/jam clearing/i);
     expect(bar.getAttribute('aria-label')).toMatch(/downtime/i);
     for (const id of [
@@ -182,8 +201,8 @@ describe('DeploymentEconomics component', () => {
       fireEvent.change(slider(/jam-clearing time/i), { target: { value: '300' } });
       fireEvent.change(slider(/per-pick success/i), { target: { value: '99' } });
       const out = computeEconomics({ ...DEFAULT_INPUTS, jamClearSeconds: 300, successRatePercent: 99 });
-      expect(balanceOf(out.paybackMonths).poise).toBeCloseTo(17.3, 2);
-      expect(screen.getByTestId('payback-months').textContent).toBe('17.3 months');
+      expect(balanceOf(out.paybackMonths).poise).toBeCloseTo(35.313, 2);
+      expect(screen.getByTestId('payback-months').textContent).toBe('35.3 months');
       expect(index()).toBe(beamParts(0, out.paybackMonths!).index);
       // More robot price adds discs to the hanger.
       fireEvent.change(slider(/robot cost/i), { target: { value: '120000' } });

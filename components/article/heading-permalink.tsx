@@ -2,6 +2,7 @@
 
 import { LinkSimple } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
+import { readerAction } from '@/lib/reader-analytics';
 import { useHydrated } from '@/components/ui/use-hydrated';
 
 /**
@@ -59,6 +60,7 @@ export function HeadingPermalink({
     try {
       await navigator.clipboard.writeText(href);
       if (currentAttempt !== attempt.current) return;
+      readerAction('section_copied');
       setResult('copied');
       timer.current = setTimeout(() => setResult('idle'), 1600);
     } catch {

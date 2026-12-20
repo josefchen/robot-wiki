@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { MeasurementChoice } from '@/components/analytics/measurement-choice';
+import { ENABLE_ANALYTICS } from '@/lib/site';
 import { Breadcrumbs } from '@/components/article/breadcrumbs';
 import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
 import { webPageJsonLd } from '@/lib/structured-data';
@@ -40,46 +42,26 @@ export default function PrivacyPage() {
           Privacy
         </h1>
         <p className="mt-5 font-serif text-base leading-[1.62] text-text">
-          Robot Wiki uses Vercel Web Analytics to see which pages are read
-          and how readers find them. It measures anonymous, aggregate traffic
-          only, with no advertising identifiers and no profile of you across
-          sites.
+          Robot Wiki counts visits with Vercel Web Analytics. Google Analytics is
+          optional. Change the cookie choice for this browser here at any time.
         </p>
+        {ENABLE_ANALYTICS ? <MeasurementChoice settings /> : null}
         <p className="mt-3 text-sm text-text-dim">
           Last updated <time dateTime="2026-12-20">December 20, 2026</time>
         </p>
       </header>
 
       <section aria-labelledby="collected-heading" className="mt-16">
-        <h2 id="collected-heading" className={heading}>
-          What is measured
-        </h2>
+        <h2 id="collected-heading" className={heading}>What Vercel counts</h2>
         <p className={prose}>
-          Each page view records the page path, the referring site, an
-          approximate region, the browser, operating system and device type,
-          and the time. Query strings and fragments are removed before
-          anything is sent, so what you type into site search is never
-          recorded.
+          Vercel hosts this site. Its cookie-free analytics count page views,
+          referring sites, approximate regions, browser and device types. We strip
+          query strings and fragments from page addresses.
         </p>
         <p className={prose}>
-          On the search page we count how often readers open a result,
-          reach a citing chapter from a paper title, or follow a link to
-          an original source. The category is the only
-          detail recorded about the selection. Your search words and the
-          chosen link are excluded.
-        </p>
-        <p className={prose}>
-          In the Teleoperation Rigs article, we count openings of the GELLO
-          UR5 controller parts list. In Major Datasets, we count openings
-          of the BridgeData authors’ project page. The 3D models guide and file register
-          also count openings of the UR3e CAD file page. The Generative Video
-          World Models article counts openings of WorldSimProbe’s action
-          calibration test. In Diffusion Policy, we count openings of the
-          authors’ Push-T experiment tables. In Knowledge Insulation, we
-          count openings of the paper’s drawer test. Grasp Planning counts
-          openings of Lynch and Park’s force-closure lecture and their spatial
-          grasp figure separately. Each count uses a
-          fixed event name and carries no additional details about the click.
+          Vercel also counts search result clicks and visits to selected papers,
+          parts lists and project sites. Each action has a fixed name. The search
+          words and selected search result addresses stay out of the events.
         </p>
         <p className={prose}>
           We count successful copies of the arm torque calculation and the
@@ -89,15 +71,28 @@ export default function PrivacyPage() {
         </p>
       </section>
 
-      <section aria-labelledby="excluded-heading" className="mt-16">
-        <h2 id="excluded-heading" className={heading}>
-          What is excluded
-        </h2>
+      <section aria-labelledby="google-heading" className="mt-16">
+        <h2 id="google-heading" className={heading}>Optional Google Analytics</h2>
         <p className={prose}>
-          No names, email addresses, account identifiers, search terms or
-          form contents are sent. The site has no user accounts, advertising
-          pixels or Google Analytics. Analytics is off on preview and local
-          builds.
+          If allowed, Google Analytics uses first-party cookies to recognize visits
+          from this browser. We set a 90-day cookie lifetime. Google receives page
+          addresses, the referring site, device and session information, and
+          selected campaign labels such as the source of a newsletter link.
+        </p>
+        <p className={prose}>
+          We count actions such as following a finding to a guide, using a figure,
+          opening a source, copying a result or section link, or requesting a download.
+          We also count empty searches and search errors. We exclude search
+          terms, form contents and calculator settings. Advertising features are off.
+        </p>
+        <p className={prose}>
+          The browser saves the choice locally. Declining stops Google Analytics
+          here and clears its cookies. Earlier counts remain. After some internal
+          clicks, this tab briefly stores the destination path to confirm arrival.
+          It expires after 30 seconds. Read{' '}
+          <a href="https://policies.google.com/technologies/partner-sites" className="ink-link">
+            how Google uses data from partner sites
+          </a>.
         </p>
       </section>
 
@@ -106,10 +101,9 @@ export default function PrivacyPage() {
           Purpose and questions
         </h2>
         <p className={prose}>
-          The totals show which links into the site are broken and which
-          articles to update first. They are never sold or used for
-          advertising. Vercel processes them as the site&apos;s host and
-          analytics provider.
+          The counts help us find broken links, choose lessons to improve
+          and see which sources readers check. We never sell the data or use it for ads.
+          Analytics is off on local and preview builds.
         </p>
         <p className="mt-4 font-sans text-sm leading-relaxed text-text-dim">
           Questions go through the same channel as corrections; see the{' '}

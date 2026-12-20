@@ -4,7 +4,8 @@ import {
   DEFAULT_INPUTS,
   INPUT_RANGES,
   PAYBACK_TARGET_MONTHS,
-  ROBOT_HOURS_PER_MONTH,
+  paybackComparison,
+  describePayback,
   SECONDS_PER_HOUR,
   computeEconomics,
   paysBackWithinTarget,
@@ -16,17 +17,14 @@ describe('deployment-economics pure model', () => {
     const out = computeEconomics(DEFAULT_INPUTS);
     // Cell cost: $80k robot x 2.5 integration = $200k.
     expect(out.totalCellCost).toBe(200_000);
-    // 99.9% success => 0.1% jams; 6 s cycle + 0.001 x 15 s = 6.015 s per pick.
+    // Every attempt uses 6 s, and one in 1,000 adds a 15 s fix.
     expect(out.jamRatePercent).toBeCloseTo(0.1, 10);
-    expect(out.effectiveSecondsPerPick).toBeCloseTo(6.015, 6);
-    // 95% uptime => 3420 s available; 3420 / 6.015 = 568.5 picks/h.
-    expect(out.netPicksPerHour).toBeCloseTo(568.58, 1);
-    expect(out.monthlyPicks).toBeCloseTo(out.netPicksPerHour * ROBOT_HOURS_PER_MONTH, 6);
-    // Labour value uses the nominal 6 s cycle at $25/h.
-    expect(out.monthlyLaborValue).toBeCloseTo(
-      (out.monthlyPicks * 6 * 25) / SECONDS_PER_HOUR,
-      6,
-    );
+    expect(out.attemptsPerHour).toBeCloseTo(3420 / 6.015, 8);
+    expect(out.netPicksPerHour).toBeCloseTo(568.01, 2);
+    expect(out.monthlyPicks).toBeCloseTo(out.netPicksPerHour * 730, 6);
+    expect(out.manualHours).toBeCloseTo(691.079, 3);
+    expect(out.clearingHours).toBeCloseTo(1.7294, 4);
+    expect(out.monthlyLaborValue).toBeCloseTo(17233.7344, 4);
     expect(out.paybackMonths).toBeCloseTo(200_000 / out.monthlyLaborValue, 6);
     expect(paysBackWithinTarget(out.paybackMonths)).toBe(true);
   });
@@ -34,23 +32,51 @@ describe('deployment-economics pure model', () => {
   it('time breakdown sums to one elapsed hour', () => {
     const out = computeEconomics(DEFAULT_INPUTS);
     const total =
-      out.timeBreakdown.productive +
+      out.timeBreakdown.picking +
       out.timeBreakdown.jamClearing +
       out.timeBreakdown.downtime;
     expect(total).toBeCloseTo(SECONDS_PER_HOUR, 6);
     expect(out.timeBreakdown.downtime).toBeCloseTo(180, 6); // 5% of 3600
   });
 
-  it('perfect reliability with cheap jam clearing keeps payback stable', () => {
-    // Drop success from 99.9 to 99 with jam clearing at its minimum (5 s).
-    const cheapJam = { ...DEFAULT_INPUTS, successRatePercent: 99, jamClearSeconds: 5 };
-    const cheapOut = computeEconomics(cheapJam);
-    expect(cheapOut.jamRatePercent).toBeCloseTo(1, 10);
-    expect(cheapOut.effectiveSecondsPerPick).toBeCloseTo(6.05, 6);
-    // Barely slower than the 6.015 s default: the whole module argument.
-    const base = computeEconomics(DEFAULT_INPUTS);
-    expect(cheapOut.paybackMonths!).toBeGreaterThan(base.paybackMonths!);
-    expect(cheapOut.paybackMonths! / base.paybackMonths!).toBeLessThan(1.01);
+  it('charges the failed cycle and the operator separately in the worked example', () => {
+    const out = computeEconomics({ ...DEFAULT_INPUTS, successRatePercent: 99, jamClearSeconds: 300 });
+    // Each batch of 100 attempts occupies 600 + 300 seconds and yields 99 good picks.
+    expect(out.attemptsPerHour).toBe(380);
+    expect(out.netPicksPerHour).toBeCloseTo(3.8 * 99, 8);
+    expect(out.timeBreakdown).toEqual({ picking: 2280, jamClearing: 1140, downtime: 180 });
+    expect(out.manualHours).toBeCloseTo(457.71, 6);
+    expect(out.clearingHours).toBeCloseTo(730 * 19 / 60, 6);
+    expect(out.paybackMonths).toBeCloseTo(35.3133, 4);
+    expect(paysBackWithinTarget(out.paybackMonths)).toBe(false);
+  });
+
+  it('changes monthly value without changing the hourly rate on a shorter schedule', () => {
+    const continuous = computeEconomics(DEFAULT_INPUTS);
+    const shift = computeEconomics({ ...DEFAULT_INPUTS, scheduledHours: 160 });
+    expect(shift.netPicksPerHour).toBe(continuous.netPicksPerHour);
+    expect(shift.monthlyLaborValue).toBeCloseTo(continuous.monthlyLaborValue * 160 / 730, 6);
+    expect(shift.paybackMonths).toBeCloseTo(52.95, 2);
+    expect(shift.costPerPickUsd / continuous.costPerPickUsd).toBeCloseTo(730 / 160, 8);
+  });
+
+  it('slowing the robot cannot raise the value of the manual work it replaces', () => {
+    const slow = computeEconomics({ ...DEFAULT_INPUTS, cycleTimeSeconds: 12 });
+    expect(slow.paybackMonths!).toBeGreaterThan(computeEconomics(DEFAULT_INPUTS).paybackMonths!);
+    expect(slow.manualHours).toBeCloseTo(slow.monthlyPicks * 6 / 3600, 6);
+  });
+
+  it('distinguishes no labor savings from a slow payback, even at exact break-even', () => {
+    // 98 * 5 s saved exactly equals 2 * 245 s spent clearing.
+    const even = { ...DEFAULT_INPUTS, successRatePercent: 98, manualSeconds: 5, jamClearSeconds: 245 };
+    expect(computeEconomics(even)).toMatchObject({ monthlyLaborValue: 0, paybackMonths: null });
+    const loss = computeEconomics({ ...even, jamClearSeconds: 250 });
+    expect(loss.monthlyLaborValue).toBeLessThan(0);
+    expect(loss.paybackMonths).toBeNull();
+    expect(computeEconomics({ ...even, jamClearSeconds: 240 }).paybackMonths).toBeGreaterThan(0);
+    const fastManual = { ...DEFAULT_INPUTS, manualSeconds: 2 };
+    expect(paybackComparison(fastManual, 300)[1]).toBe('No payback');
+    expect(describePayback(fastManual)).toContain('no labor payback');
   });
 
   it('the same success drop with expensive jam clearing collapses payback', () => {
