@@ -75,7 +75,7 @@ Between robot tasks, forgetting is milder. In a continual learning study, pretra
 ## The recipe: two outputs and a stop-gradient
 
 1. The action expert trains with flow matching <Cite id="lipman-flow-matching-2022" /> to predict continuous action chunks.
-2. The backbone trains on vision-language data and FAST discrete <Term id="action-tokenization">action tokens</Term>. Like JPEG for images, FAST encodes each joint's motion as tokens that decode into smooth waves <Cite id="pi0-fast-2025" />.
+2. The backbone trains on vision-language data and FAST discrete <Term id="action-tokenization">action tokens</Term>. [FAST](/manipulation/action-spaces/#actions-are-tokens-or-continuous-numbers) encodes each joint's motion as tokens that decode into smooth waves <Cite id="pi0-fast-2025" />.
 3. A stop-gradient blocks the expert's training signal at the backbone.
 
 In the [gradient diagram](#expert-gradient-switch), run the backward pass at full depth. With the block on, the expert’s gradient reaches zero of the eight illustrated layers. With it off, the gradient reaches all eight. The backbone learns from action tokens in both cases.

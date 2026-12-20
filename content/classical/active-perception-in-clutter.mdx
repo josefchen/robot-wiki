@@ -80,7 +80,7 @@ A mark in an image can direct the robot. RoboPoint predicts image locations, and
 
 ## The way out decides what else moves
 
-In post-grasp retrieval the robot already holds the target and needs a path out. Contact-GraspNet and Dex-Net propose where fingers could close <Cite id="contact-graspnet-2021" /> <Cite id="dexnet-2-2017" />, and GraspNet-1Billion scores grasps <Cite id="graspnet-1billion-2020" />. Retrieval starts after that. RRT-Connect searches for a path and cuRobo checks candidate motions against obstacles, with the held object in the collision model <Cite id="rrt-connect-2000" /> <Cite id="curobo-2023" />.
+In post-grasp retrieval the robot already holds the target and needs a path out. [Contact-GraspNet and Dex-Net](/classical/grasp-planning/#how-planners-learn-from-simulated-grasps) propose where fingers could close <Cite id="contact-graspnet-2021" /> <Cite id="dexnet-2-2017" />, and GraspNet-1Billion scores grasps <Cite id="graspnet-1billion-2020" />. Retrieval starts after that. RRT-Connect searches for a path and cuRobo checks candidate motions against obstacles, with the held object in the collision model <Cite id="rrt-connect-2000" /> <Cite id="curobo-2023" />.
 
 Jeong and colleagues had a vision-language model judge exit directions in camera views and combined its judgments with measured geometry, with no task demonstrations. On a Franka arm, each method faced the same ten scenes, and printed markers tracked neighbor movement <Cite id="post-grasp-retrieval-2026" />.
 
