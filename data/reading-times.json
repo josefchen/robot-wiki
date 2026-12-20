@@ -92,8 +92,8 @@
     "minutes": 10
   },
   "rl-sim2real/legged-locomotion": {
-    "words": 1687,
-    "minutes": 8
+    "words": 1700,
+    "minutes": 9
   },
   "rl-sim2real/humanoid-wbc": {
     "words": 1809,
@@ -160,7 +160,7 @@
     "minutes": 17
   },
   "data-hardware/teleop-rigs": {
-    "words": 1977,
+    "words": 1996,
     "minutes": 10
   },
   "data-hardware/evaluation-crisis": {
@@ -172,7 +172,7 @@
     "minutes": 10
   },
   "data-hardware/robot-learning-stack": {
-    "words": 1600,
+    "words": 1603,
     "minutes": 8
   },
   "data-hardware/data-market": {
