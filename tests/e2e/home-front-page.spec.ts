@@ -496,7 +496,8 @@ test.describe('home front page', () => {
       let titles = 0;
       let navigation = 0;
       for (const a of el.querySelectorAll('a')) {
-        const href = a.getAttribute('href') ?? '';
+        // A direct link to the reading paths is navigation within About.
+        const href = (a.getAttribute('href') ?? '').split('#')[0];
         if (/^\/[a-z0-9-]+\/[a-z0-9-]+\/?$/.test(href)) titles += count((a as HTMLElement).innerText);
         else if (/^\/[a-z0-9-]+\/?$/.test(href)) navigation += count((a as HTMLElement).innerText);
       }

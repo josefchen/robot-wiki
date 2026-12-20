@@ -101,28 +101,26 @@ export default function Home() {
         id="contents"
         aria-labelledby="contents-heading"
         data-pagefind-body
-        className="home-frame home-section home-contents"
+        className="home-frame home-section home-contents grid grid-cols-1 items-baseline gap-x-6 gap-y-1 sm:grid-cols-[auto_minmax(0,1fr)] [&>.home-index]:col-span-full"
       >
-        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-          <h2 id="contents-heading" data-tektur-role="section-display" className="section-h2">
-            Contents
-          </h2>
-          <div className="flex flex-wrap items-center gap-x-6">
-            <IntentLink
-              href="/about/#paths-heading"
-              data-brand-control-id="control:link-focus"
-              className="ink-link inline-flex min-h-11 items-center"
-            >
-              Reading paths
-            </IntentLink>
-            <IntentLink
-              href="/how-robots-work/"
-              data-brand-control-id="control:link-focus"
-              className="ink-link inline-flex min-h-11 items-center"
-            >
-              Learn robotics in 3D
-            </IntentLink>
-          </div>
+        <h2 id="contents-heading" data-tektur-role="section-display" className="section-h2">
+          Contents
+        </h2>
+        <div className="mb-4 flex flex-wrap items-center gap-x-6 sm:justify-self-end">
+          <IntentLink
+            href="/about/#paths-heading"
+            data-brand-control-id="control:link-focus"
+            className="ink-link inline-flex min-h-11 items-center"
+          >
+            Reading paths
+          </IntentLink>
+          <IntentLink
+            href="/how-robots-work/"
+            data-brand-control-id="control:link-focus"
+            className="ink-link inline-flex min-h-11 items-center"
+          >
+            Learn robotics in 3D
+          </IntentLink>
         </div>
         <ContentsIndex />
       </section>

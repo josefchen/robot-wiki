@@ -117,7 +117,9 @@ export default function AboutPage() {
                 </IntentLink>
               </h3>
               {path.minutes && (
-                <span className="font-sans text-sm tabular-nums text-text-dim">About {path.minutes} min</span>
+                <span className="whitespace-nowrap font-sans text-sm tabular-nums text-text-dim">
+                  <span className="sr-only">Estimated reading time </span>{path.minutes} min
+                </span>
               )}
             </div>
             <IntentLink
