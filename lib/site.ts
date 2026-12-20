@@ -38,7 +38,7 @@ export const ALLOW_INDEXING = allowIndexingForEnvironment(
   process.env.VERCEL_ENV,
 );
 
-/** Anonymous analytics ships only in a real Vercel production build. */
+/** Analytics ships only in a real Vercel production build. */
 export const ENABLE_ANALYTICS = enableAnalyticsForEnvironment(
   process.env.VERCEL_ENV,
 );
