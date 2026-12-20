@@ -71,21 +71,21 @@ export const JAM_OVERHEAD_SCENE: SceneDefinition = {
   beats: [
     {
       id: 'quick',
-      caption: 'In a cell where 99 in 100 picks succeed, quick 15-second fixes take under 2 minutes of each hour.',
+      caption: 'The left cell needs 15 seconds per fix. It spends less than two minutes an hour on jams.',
     },
     {
       id: 'slow',
       duration: 'long',
       linear: true,
-      caption: `Same success rate, but each fix now takes 5 minutes: jam time grows to ${SLOW_JAM_MINUTES} minutes of every hour.`,
+      caption: `The right cell also succeeds 99 times in 100. Five-minute fixes keep it waiting for ${SLOW_JAM_MINUTES} minutes an hour.`,
     },
     {
       id: 'payback',
-      caption: `The slow cell finishes fewer picks, so it takes ${months(SLOW.paybackMonths)} months to pay back instead of ${months(QUICK.paybackMonths)}.`,
+      caption: `Each fix ties up a person and the robot. At ${DEFAULT_INPUTS.scheduledHours} hours a month, the extra work pushes payback past the two-year target.`,
     },
     {
       id: 'recap',
-      caption: 'The small dials show seconds per fix. Watch how the pick count falls as the time spent fixing jams grows.',
+      caption: `The counters show whole good picks per hour. The left cell makes ${Math.floor(QUICK.netPicksPerHour)} with 15-second fixes. The right makes ${Math.floor(SLOW.netPicksPerHour)} with five-minute fixes.`,
     },
   ],
 };
@@ -250,7 +250,7 @@ function SlotView({ slot, uid }: { slot: Slot; uid: string }): ReactNode {
           bindings={{
             d: (t) => {
               const { layout, seconds } = cellAt(cell, t);
-              return counterDigits(cell, picksBy(layout, seconds, DEFAULT_INPUTS.cycleTimeSeconds));
+              return counterDigits(cell, picksBy(layout, seconds, HOUR));
             },
             'data-tone': (t) => (cell === 'slow' && jamOverheadFrame(t).beat === 2 ? 'lit' : 'hi'),
           }}
@@ -339,7 +339,7 @@ export function JamOverhead({ className }: { className?: string }) {
   return (
     <SceneMount
       scene={JAM_OVERHEAD_SCENE}
-      stage={<><p className="m-0 font-sans text-sm text-text" data-figure-annotation="">Each ring records one hour. The pen moves inward while the robot is stopped.</p><JamOverheadStage /></>}
+      stage={<><p className="m-0 font-sans text-sm text-text" data-figure-annotation="">Each chart records one hour. The pen moves inward when the robot stops.</p><JamOverheadStage /></>}
       anchorId="jam-overhead"
       className={className}
       legend={<>
@@ -348,21 +348,22 @@ export function JamOverhead({ className }: { className?: string }) {
         <LegendItem series="cell-downtime" swatch={<RingSwatch level={2} role="var(--role-constraint-graphic)" />}>inner ring: stopped for upkeep</LegendItem>
       </>}
       readout={({ beatIndex }) => (beatIndex === 0
-        ? <>Pays for itself in {months(QUICK.paybackMonths)} months with quick fixes</>
-        : <>Pays for itself in {months(QUICK.paybackMonths)} months with quick fixes,{' '}
-          {months(jamOverheadFrame(SPANS[beatIndex].end).outputs.paybackMonths)} with slow ones</>)}
+        ? <>Labor payback in {months(QUICK.paybackMonths)} months with quick fixes</>
+        : <>Labor payback in {months(QUICK.paybackMonths)} months on the left and{' '}
+          {months(SLOW.paybackMonths)} on the right</>)}
       statusLine="Illustrative model"
       method={
         <>
           <p>
-            Both hours run the calculator above at its defaults and {SUCCESS}% per-pick success.
-            Only the jam-clearing time changes: {QUICK_SECONDS} s against {SLOW_SECONDS} s.
+            Both cells use the calculator defaults with {SUCCESS}% success. Every 100 attempts
+            include one failed cycle. The operator earns the same wage as a manual picker.
+            The recorder spreads the final partial batch across picking and clearing in the same proportions.
           </p>
           <p>
-            Quick fixes: {QUICK.timeBreakdown.jamClearing.toFixed(0)} s of jam clearing per elapsed
-            hour, {QUICK.netPicksPerHour.toFixed(1)} picks/h, payback {months(QUICK.paybackMonths)} mo.
-            Slow fixes: {SLOW.timeBreakdown.jamClearing.toFixed(0)} s of jam clearing,{' '}
-            {SLOW.netPicksPerHour.toFixed(1)} picks/h, payback {months(SLOW.paybackMonths)} mo.
+            With {QUICK_SECONDS} s per fix, clearing takes {QUICK.timeBreakdown.jamClearing.toFixed(0)} s per hour and the
+            cell delivers {QUICK.netPicksPerHour.toFixed(1)} good picks. With {SLOW_SECONDS} s per fix, clearing takes{' '}
+            {SLOW.timeBreakdown.jamClearing.toFixed(0)} s and output falls to {SLOW.netPicksPerHour.toFixed(1)}.
+            The counters round down.
           </p>
         </>
       }

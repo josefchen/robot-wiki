@@ -24,6 +24,7 @@
  * registry is indexed by source mounts, and every entry names the published
  * route that owns its default render.
  */
+import { DEFAULT_INPUTS as CELL_DEFAULTS, describePayback } from './deployment-economics.ts';
 import { DEFAULT_CUBE_TARGET, describeCubeTrials } from './cube-trials.ts';
 import { describePickHeight } from './wbc-decomposition.ts';
 import { describeExecution } from './execution-modes.ts';
@@ -636,7 +637,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/deployment-economics.tsx',
     route: '/data-hardware/industrial-deployment/',
     quantityNames: ['months', 'clearing'],
-    text: "A jammed cell saves less labor per month, so payback takes longer. At 99% per-pick success they go from 11.8 months with 15-second clearing to 17.3 months with 300-second clearing; at 99.9% they reach 12.1 months at 300 seconds. The current case pays back in 11.6 months.",
+    text: describePayback(CELL_DEFAULTS),
   },
   {
     component: 'GearRatioBench',

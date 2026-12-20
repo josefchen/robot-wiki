@@ -5,7 +5,7 @@ domain: data-hardware
 slug: industrial-deployment
 order: 6
 status: published
-lastReviewed: "2026-12-19"
+lastReviewed: "2026-12-20"
 citations:
   - bd-atlas-sequencing-2026
   - strands-long-term-2016
@@ -80,11 +80,13 @@ The cost per good part depends on how often an industrial robot stops, who resta
 
 ## A cell pays back when its labor covers its capital
 
-A robot cell is the robot plus everything built around it. The calculator divides cell capital by the monthly value of the labor it replaces, leaving out the damage and throughput savings in EVST's full formula. It amortizes 730-hour months over 60 months and judges payback against 24 months <Cite id="evst-cell-cost-2026" />.
+A robot cell includes tooling, guarding and installation. To estimate simple payback, divide its cost by the monthly wages saved after paying someone to clear jams. EVST also counts gains from faster production and lower damage <Cite id="evst-cell-cost-2026" />.
+
+Try an eight-hour shift for 20 days. Set the schedule to **160 hours** instead of the default 730. How many months does the same cell need?
 
 <DeploymentEconomics className="my-6" />
 
-EVST estimates payback at 12 to 24 months for multi-shift palletizing cells and 24 to 36 months for single-shift ones. The robot is a third to half of the cell's cost. The rest is tooling, guarding, safety controllers, integration, programming, software and vision <Cite id="evst-cell-cost-2026" />.
+EVST estimates 12 to 24 months for multi-shift palletizing and 24 to 36 for single shifts. The arm costs a third to half of the complete cell <Cite id="evst-cell-cost-2026" />.
 
 <Image id="kuka-bread-palletizing-bakery-2005" />
 
@@ -94,9 +96,9 @@ The <Term id="systems-integrator">systems integrator</Term> documents the risk a
 
 <JamOverhead className="my-6" />
 
-With 15-second clearing, dropping per-pick success from 99.9 to 99 percent stretches payback 2.2 percent, from 11.56 to 11.82 months. With 300-second clearing the same drop moves payback from 12.11 to 17.30 months and cuts output 30 percent, to 380.0 picks an hour.
+At 99% success, 100 six-second attempts yield 99 good parts. One five-minute fix brings the batch to 900 seconds. With 3,420 seconds available per hour, the cell averages **380 attempts and 376.2 good picks**. The operator spends 19 minutes clearing jams.
 
-Staffing depends on the <Term id="intervention-rate">intervention rate</Term> and how long each call takes. Two robots can each need one minute of help per shift and still leave one waiting if both call the same operator at once. [Counting assisted jobs](/frontier/reliability-gap/#assisted-jobs) requires a separate log.
+The <Term id="intervention-rate">intervention rate</Term> leaves out [waiting for a busy operator](/frontier/reliability-gap/#operator-queue). Log [assisted jobs](/frontier/reliability-gap/#assisted-jobs) separately.
 
 A correction can double as a training example. Physical Intelligence more than doubled throughput on some tasks after training on deployment data and expert corrections <Cite id="pistar06-2025" />. Figure reported 200 hours on one logistics task without a [success rate](/data-hardware/evaluation-crisis) <Cite id="helix-2-5-2026" />.
 

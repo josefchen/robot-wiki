@@ -77,11 +77,8 @@ export interface HourInputs {
 }
 
 /**
- * One elapsed hour of a cell, laid out as the chart records it: runs of
- * good picks, each run followed by one fix (one failed pick in every
- * 1/(1 - success) good picks, as the calculator models it), the last
- * partial run split in the same ratio, then the downtime. The picking and
- * clearing spans sum exactly to the calculator's time breakdown.
+ * One fix per 1 / jamRate attempts. The outer ring includes failed cycles.
+ * Prorate the final run and fix to show the model's long-run average hour.
  */
 export function hourLayout({ cycleTimeSeconds, jamClearSeconds, successRatePercent, uptimePercent }: HourInputs): Segment[] {
   const available = (uptimePercent / 100) * 3600;
@@ -117,14 +114,18 @@ export function totalsOf(layout: readonly Segment[]): Record<CellState, number> 
   return totals;
 }
 
-/** Good picks finished by `seconds` into the hour: one per cycle of picking time. */
-export function picksBy(layout: readonly Segment[], seconds: number, cycleTimeSeconds: number): number {
+/** The counter shows whole accepted picks at the modeled average yield. */
+export function picksBy(
+  layout: readonly Segment[],
+  seconds: number,
+  { cycleTimeSeconds, successRatePercent }: Pick<HourInputs, 'cycleTimeSeconds' | 'successRatePercent'>,
+): number {
   let picking = 0;
   for (const segment of layout) {
     if (segment.state !== 'picking' || segment.from >= seconds) continue;
     picking += Math.min(seconds, segment.to) - segment.from;
   }
-  return Math.floor(picking / cycleTimeSeconds + 1e-6);
+  return Math.floor((picking / cycleTimeSeconds) * (successRatePercent / 100) + 1e-6);
 }
 
 /** What the cell is doing `seconds` into the hour; at the hour's end the next hour starts picking. */

@@ -25,7 +25,7 @@ describe('jam overhead recorder model', () => {
   it('lays each hour out so the inked spans add up to the calculator time split', () => {
     for (const [fix, outputs] of [[15, QUICK], [300, SLOW]] as const) {
       const totals = totalsOf(hourLayout({ ...HOUR, jamClearSeconds: fix }));
-      expect(totals.picking).toBeCloseTo(outputs.timeBreakdown.productive, 6);
+      expect(totals.picking).toBeCloseTo(outputs.timeBreakdown.picking, 6);
       expect(totals.clearing).toBeCloseTo(outputs.timeBreakdown.jamClearing, 6);
       expect(totals.downtime).toBeCloseTo(outputs.timeBreakdown.downtime, 6);
       expect(totals.picking + totals.clearing + totals.downtime).toBeCloseTo(3600, 6);
@@ -35,7 +35,7 @@ describe('jam overhead recorder model', () => {
     expect(SLOW.timeBreakdown.jamClearing / 60).toBe(19);
   });
 
-  it('puts one fix after every hundred good picks, the downtime last', () => {
+  it('puts one fix after every hundred attempts, the downtime last', () => {
     const slow = hourLayout({ ...HOUR, jamClearSeconds: 300 });
     expect(slow.map((segment) => segment.state)).toEqual([
       'picking', 'clearing', 'picking', 'clearing', 'picking', 'clearing', 'picking', 'clearing', 'downtime',
@@ -46,11 +46,12 @@ describe('jam overhead recorder model', () => {
   });
 
   it('counts the good picks the calculator gives for each hour', () => {
-    expect(picksBy(hourLayout({ ...HOUR, jamClearSeconds: 15 }), 3600, 6)).toBe(Math.floor(QUICK.netPicksPerHour));
-    expect(picksBy(hourLayout({ ...HOUR, jamClearSeconds: 300 }), 3600, 6)).toBe(Math.floor(SLOW.netPicksPerHour));
-    expect(Math.floor(QUICK.netPicksPerHour)).toBe(556);
-    expect(Math.floor(SLOW.netPicksPerHour)).toBe(380);
-    expect(picksBy(hourLayout({ ...HOUR, jamClearSeconds: 300 }), 600, 6)).toBe(100);
+    expect(picksBy(hourLayout({ ...HOUR, jamClearSeconds: 15 }), 3600, HOUR)).toBe(Math.floor(QUICK.netPicksPerHour));
+    expect(picksBy(hourLayout({ ...HOUR, jamClearSeconds: 300 }), 3600, HOUR)).toBe(Math.floor(SLOW.netPicksPerHour));
+    expect(Math.floor(QUICK.netPicksPerHour)).toBe(550);
+    expect(Math.floor(SLOW.netPicksPerHour)).toBe(376);
+    expect(picksBy(hourLayout({ ...HOUR, jamClearSeconds: 300 }), 600, HOUR)).toBe(99);
+    expect(picksBy(hourLayout({ ...HOUR, jamClearSeconds: 300 }), 900, HOUR)).toBe(99);
   });
 
   it('turns the paper once an hour and swings the pen to the ring for each state', () => {
@@ -118,7 +119,7 @@ describe('JamOverhead stage', () => {
     expect(heavy.getAttribute('opacity')).toBe('1');
     // The final beat's caption and the readout's payback numbers.
     expect(screen.getByTestId('motion-caption')).toHaveTextContent(JAM_OVERHEAD_SCENE.beats[3].caption);
-    expect(container.textContent).toContain('Pays for itself in 11.8 months with quick fixes, 17.3 with slow ones');
+    expect(container.textContent).toContain('Labor payback in 12.3 months on the left and 35.3 on the right');
   });
 
   it('server-renders the same poster it hydrates', () => {

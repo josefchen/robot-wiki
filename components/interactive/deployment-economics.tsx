@@ -43,7 +43,8 @@ import {
   DEFAULT_INPUTS,
   INPUT_RANGES,
   PAYBACK_TARGET_MONTHS,
-  ROBOT_HOURS_PER_MONTH,
+  describePayback,
+  paybackComparison,
   SECONDS_PER_HOUR,
   computeEconomics,
   paysBackWithinTarget,
@@ -54,9 +55,7 @@ import {
  * DeploymentEconomics: the payback calculator for a robotic pick cell, drawn
  * as a payback steelyard (components/iso/figures/payback-steelyard.ts).
  *
- * Two controls stay in view: how often a pick fails (two presets) and the
- * time a person needs to fix each jam. The other five inputs, the raw
- * per-pick success slider and the reset sit in "Adjust more". On the stage
+ * The failure presets, time per fix and schedule stay in view. On the stage
  * the cell's cost hangs from the steelyard's short arm as slotted weights,
  * and a poise standing for one month of the cell's labour value slides along
  * the long arm, graduated in months, to where the beam balances: the payback.
@@ -92,11 +91,20 @@ type ControlSpec = {
 };
 
 function formatSeconds(v: number): string {
-  if (v < 90) return `${Math.round(v)} ${Math.round(v) === 1 ? 'second' : 'seconds'}`;
-  const minutes = v / 60;
-  const rounded = Number.isInteger(minutes) ? `${minutes}` : minutes.toFixed(1);
-  return `${rounded} minutes`;
+  if (v < 60) return `${v} seconds`;
+  const minutes = Math.floor(v / 60);
+  const rest = v % 60;
+  return rest ? `${minutes} min ${rest} s` : `${minutes} minute${minutes === 1 ? '' : 's'}`;
 }
+
+const HOURS_CONTROL: ControlSpec = {
+  key: 'scheduledHours',
+  label: 'Hours scheduled per month',
+  term: 'scheduled hours',
+  format: (v) => `${v} h`,
+  ends: ['10 h', '730 h'],
+  note: 'Assume enough orders to fill each scheduled shift. At eight hours a day for 20 days, set 160 hours.',
+};
 
 const JAM_CONTROL: ControlSpec = {
   key: 'jamClearSeconds',
@@ -104,7 +112,7 @@ const JAM_CONTROL: ControlSpec = {
   term: 'jam-clearing time',
   format: formatSeconds,
   ends: ['5 seconds', '5 minutes'],
-  note: 'Assumption: seconds of human attention per failed pick; this dial is the whole argument.',
+  note: 'Assume one person starts clearing each jam immediately.',
 };
 
 const SUCCESS_CONTROL: ControlSpec = {
@@ -113,7 +121,7 @@ const SUCCESS_CONTROL: ControlSpec = {
   term: 'per-pick success',
   format: (v) => `${v.toFixed(1)}%`,
   ends: ['90%', '99.9%'],
-  note: 'Assumption: the share of picks that succeed, the number a picking policy is usually quoted by; the scene below uses 99.',
+  note: 'Failed attempts take a full cycle and require help.',
 };
 
 /** Every control past the two in view, in the order the model lists them. */
@@ -124,45 +132,53 @@ const FOLD_CONTROLS: ControlSpec[] = [
     term: 'robot cost',
     format: (v) => `$${(v / 1000).toFixed(0)}k`,
     ends: ['$20k', '$250k'],
-    note: 'Assumption: $80k is a chosen example, not a sourced arm-price quote. EVST gives complete-cell budgets, not fixed list prices.',
+    note: 'Use the arm price before tooling and installation.',
   },
   {
     key: 'integrationMultiple',
-    label: 'Whole cell cost, in robot prices',
+    label: 'Cell cost as a multiple of robot price',
     term: 'integration multiple',
     format: (v) => `${v.toFixed(1)}x`,
     ends: ['1 robot price', '5 robot prices'],
-    note: "Assumption: 2.5 times is chosen within EVST's guidance of 2 to 3 times for a complete cell, not a measured cell.",
+    note: 'Include tooling, integration and guarding once.',
   },
   {
     key: 'cycleTimeSeconds',
-    label: 'Seconds per pick',
+    label: 'Robot time per attempt',
     term: 'cycle time',
     format: (v) => `${v.toFixed(1)} s`,
     ends: ['2 seconds', '20 seconds'],
-    note: 'Assumption: a paced piece-picking cycle; drag it to match any quoted cell.',
+    note: 'Exclude the time spent clearing jams.',
+  },
+  {
+    key: 'manualSeconds',
+    label: 'Manual time per good pick',
+    term: 'manual picking time',
+    format: (v) => `${v.toFixed(1)} s`,
+    ends: ['2 seconds', '20 seconds'],
+    note: 'Use the time a person needs to deliver one good part.',
   },
   {
     key: 'uptimePercent',
-    label: 'Share of time the cell runs',
+    label: 'Availability before jams',
     term: 'uptime',
     format: (v) => `${v.toFixed(1)}%`,
     ends: ['80%', '100%'],
-    note: 'Assumption: availability net of maintenance and faults; 95% is a working figure, not a vendor claim.',
+    note: 'Count maintenance here. The model deducts jams separately.',
   },
   SUCCESS_CONTROL,
   {
     key: 'wageUsdPerHour',
-    label: 'Hourly wage of the picker it replaces',
+    label: 'Hourly labor cost',
     term: 'displaced wage',
     format: (v) => `$${v.toFixed(0)}/h`,
     ends: ['$10', '$80'],
-    note: 'Assumption: fully loaded picker wage; set it to your own facility number.',
+    note: 'The same rate applies to picking by hand and clearing jams.',
   },
 ];
 
 function formatMoney(v: number): string {
-  return `$${v.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+  return `$${v.toLocaleString('en-US', { maximumFractionDigits: v < 1 ? 2 : 0 })}`;
 }
 
 type FailurePreset = 'rare' | 'common';
@@ -176,7 +192,7 @@ const JAM_SAMPLES = Array.from(
 
 /** The three shares of the hour bar, in drawing order. */
 const SEGMENTS = [
-  { key: 'productive', title: 'Productive cycles', series: 'economics-productive' },
+  { key: 'picking', title: 'Pick attempts', series: 'economics-productive' },
   { key: 'jamClearing', title: 'Jam clearing', series: 'economics-jam-clearing' },
   { key: 'downtime', title: 'Downtime', series: 'economics-downtime' },
 ] as const;
@@ -224,11 +240,11 @@ export function DeploymentEconomics({ className }: DeploymentEconomicsProps) {
   const verdictPass = paysBackWithinTarget(out.paybackMonths);
   const paybackText =
     out.paybackMonths === null
-      ? 'never'
+      ? 'No labor payback'
       : `${out.paybackMonths.toFixed(1)} months`;
 
   const breakdown = out.timeBreakdown;
-  const breakdownTotal = breakdown.productive + breakdown.jamClearing + breakdown.downtime;
+  const breakdownTotal = breakdown.picking + breakdown.jamClearing + breakdown.downtime;
   const pct = (v: number) =>
     breakdownTotal > 0 ? `${((v / breakdownTotal) * 100).toFixed(1)}%` : '0%';
   const seconds = (key: (typeof SEGMENTS)[number]['key']) =>
@@ -242,13 +258,6 @@ export function DeploymentEconomics({ className }: DeploymentEconomicsProps) {
     const width = scaleHour(start + seconds(segment.key)) - x;
     return { ...segment, x, width, share: pct(breakdown[segment.key]) };
   });
-
-  // The two failure presets at the slowest fix, for the description.
-  const atSlowest = (successRatePercent: number) =>
-    [JAM_RANGE.max, computeEconomics({ ...inputs, successRatePercent, jamClearSeconds: JAM_RANGE.max }).paybackMonths ?? Number.POSITIVE_INFINITY] as const;
-  const commonEnd = atSlowest(PRESET_SUCCESS.common);
-  const commonQuick = computeEconomics({ ...inputs, successRatePercent: PRESET_SUCCESS.common, jamClearSeconds: DEFAULT_INPUTS.jamClearSeconds }).paybackMonths;
-  const rareEnd = atSlowest(PRESET_SUCCESS.rare);
 
   // The steelyard: the cost on the short arm, the poise at the payback.
   const balance = balanceOf(out.paybackMonths);
@@ -316,17 +325,12 @@ export function DeploymentEconomics({ className }: DeploymentEconomicsProps) {
 
   // The table and the fold line print months to the readout's one decimal,
   // so a reader who sets a sampled fix time finds the same numbers in both.
-  const presetMonths = (jam: number) =>
-    (['rare', 'common'] as const).map((id) => {
-      const months = computeEconomics({ ...inputs, successRatePercent: PRESET_SUCCESS[id], jamClearSeconds: jam }).paybackMonths;
-      return months === null ? 'never' : months.toFixed(1);
-    });
   const sampleRows = JAM_SAMPLES.filter((jam) => jam === 5 || jam % 60 === 0 || jam === 15).map((jam) => ({
     label: `${jam}`,
-    values: presetMonths(jam),
+    values: paybackComparison(inputs, jam),
   }));
-  const [rareNow, commonNow] = presetMonths(inputs.jamClearSeconds);
-  const withUnit = (months: string) => (months === 'never' ? 'never' : `${months} months`);
+  const [rareNow, commonNow] = paybackComparison(inputs, inputs.jamClearSeconds);
+  const withUnit = (months: string) => (months === 'No payback' ? 'no payback' : `${months} months`);
 
   function sliderField(spec: ControlSpec, visible: boolean) {
     const id = `${uid}-${spec.key}`;
@@ -346,12 +350,14 @@ export function DeploymentEconomics({ className }: DeploymentEconomicsProps) {
           step={range.step}
           value={current}
           onChange={(e) => set(spec.key, Number(e.target.value))}
-          aria-label={`${spec.label} (${spec.term}), currently ${spec.format(current)}`}
+          aria-label={`${spec.label} (${spec.term})`}
+          aria-valuetext={spec.format(current)}
+          aria-describedby={`${id}-note`}
           className={INSTRUMENT_SLIDER_CLASS}
         />
         <SliderEnds low={spec.ends[0]} high={spec.ends[1]} />
         {/* In view, the note is for assistive technology only. */}
-        <div data-control-note="" className={visible ? 'sr-only' : 'font-sans text-sm leading-snug text-text-dim'}>
+        <div id={`${id}-note`} data-control-note="" className={visible ? 'sr-only' : 'font-sans text-sm leading-snug text-text-dim'}>
           {spec.note}
         </div>
       </ControlField>
@@ -363,7 +369,7 @@ export function DeploymentEconomics({ className }: DeploymentEconomicsProps) {
       figureId="deployment-economics"
       className={className}
       kicker="Cell economics calculator"
-      heading="Slow jam fixes delay when a picking robot pays off"
+      heading="When does the cell pay for itself?"
       controls={
         <>
           <PresetGroup<FailurePreset>
@@ -377,6 +383,7 @@ export function DeploymentEconomics({ className }: DeploymentEconomicsProps) {
             testId="economics-failure-preset"
           />
           {sliderField(JAM_CONTROL, true)}
+          {sliderField(HOURS_CONTROL, true)}
         </>
       }
       adjust={
@@ -390,13 +397,22 @@ export function DeploymentEconomics({ className }: DeploymentEconomicsProps) {
       stage={
         <AnatomyStage
           viewWidth={DRAWING_WIDTH}
-          hint="The sliding weight marks the months until the robot pays for itself"
+          hint={out.paybackMonths === null
+            ? 'The beam stays tilted because the cell saves no labor.'
+            : balance.onScale
+              ? `The weight marks payback. The collar marks ${HORIZON_MONTHS} months.`
+              : `The weight stops at ${SCALE_MONTHS} months, before the cell pays off.`}
           readout={
             <>
-              Pays for itself in{' '}
+              {out.paybackMonths !== null && 'Labor payback in '}
               <StageNumber data-testid="payback-months" style={{ color: roleColour('value') }}>
                 {paybackText}
               </StageNumber>
+              <span className="block" data-testid="economics-output">
+                {out.netPicksPerHour.toFixed(1)} good picks per hour.{' '}
+                Each month, the cell replaces {out.manualHours.toFixed(1)} h of picking and needs{' '}
+                {out.clearingHours.toFixed(1)} h of help.
+              </span>
             </>
           }
           status="Illustrative model"
@@ -421,8 +437,8 @@ export function DeploymentEconomics({ className }: DeploymentEconomicsProps) {
                       data-testid="time-breakdown"
                       role="img"
                       aria-label={`Time breakdown per elapsed hour: ${pct(
-                        breakdown.productive,
-                      )} productive cycles, ${pct(
+                        breakdown.picking,
+                      )} pick attempts, ${pct(
                         breakdown.jamClearing,
                       )} jam clearing, ${pct(breakdown.downtime)} downtime`}
                     >
@@ -485,40 +501,45 @@ export function DeploymentEconomics({ className }: DeploymentEconomicsProps) {
               </LegendItem>
             </InstrumentLegend>
             <InstrumentReadout data-testid="payback-verdict" className="text-text-dim">
-              {verdictPass
-                ? `Pays back inside ${PAYBACK_TARGET_MONTHS} months`
-                : `Outside a ${PAYBACK_TARGET_MONTHS}-month horizon`}
+              {out.paybackMonths === null
+                ? 'Clearing jams takes at least as much labor as picking by hand'
+                : verdictPass
+                  ? `Within the ${PAYBACK_TARGET_MONTHS}-month target`
+                  : `Beyond the ${PAYBACK_TARGET_MONTHS}-month target`}
             </InstrumentReadout>
           </div>
         </AnatomyStage>
       }
-      caption="Longer human jam repairs reduce completed picks and delay when the robot earns back its purchase price."
+      caption="Picking and clearing jams pay the same wage. Each failed attempt takes a full cycle before the operator steps in."
       captionProps={{ id: captionId }}
       method={
         <>
           <p>
-            Payback divides cell cost, robot price times the integration multiple, by the monthly
-            picker wages its good picks replace. Each failed pick adds a person&apos;s jam-clearing
-            time to the cycle; all seven inputs are assumptions, informed by EVST&apos;s guide.
+            The cell costs {formatMoney(out.totalCellCost)} including installation. Each attempt
+            takes {inputs.cycleTimeSeconds.toFixed(1)} s. Of {out.attemptsPerHour.toFixed(1)} attempts per
+            scheduled hour, {out.netPicksPerHour.toFixed(1)} succeed. At {inputs.scheduledHours} hours
+            a month that gives {out.monthlyPicks.toLocaleString('en-US', { maximumFractionDigits: 0 })} good picks.
+            Capital alone costs $<span data-testid="cost-per-pick">{out.costPerPickUsd.toFixed(3)}</span> per good pick over{' '}
+            {AMORTIZATION_MONTHS / 12} years.
           </p>
           <p>
-            Current case: payback <span>{paybackText}</span>; capital cost per pick{' '}
-            <span data-testid="cost-per-pick">{out.costPerPickUsd.toFixed(3)}</span> USD over{' '}
-            {AMORTIZATION_MONTHS / 12} yr. Cell cost {formatMoney(out.totalCellCost)};{' '}
-            {out.netPicksPerHour.toFixed(0)} modeled picks per elapsed hour and{' '}
-            {out.monthlyPicks.toLocaleString('en-US', { maximumFractionDigits: 0 })} per{' '}
-            {ROBOT_HOURS_PER_MONTH}-hour month; jam rate {out.jamRatePercent.toFixed(2)}%.
+            A manual pick takes {inputs.manualSeconds.toFixed(1)} s. Subtract the hours one operator
+            spends clearing jams from the manual hours replaced, then multiply by {formatMoney(inputs.wageUsdPerHour)} per hour.{' '}
+            {out.paybackMonths === null
+              ? 'Labor costs stay flat or rise, so wages alone cannot cover the cell.'
+              : `Dividing the cell cost by ${formatMoney(out.monthlyLaborValue)} saved per month gives ${paybackText}.`}{' '}
+            This assumes immediate help and enough work to use the cell. Maintenance costs, energy,
+            financing and the value of any extra production are excluded.
           </p>
           <p data-testid="payback-both-rates">
-            With {formatSeconds(inputs.jamClearSeconds)} to fix each jam, it pays back in{' '}
-            {withUnit(rareNow)} when 1 pick in 1,000 fails and {withUnit(commonNow)} when 1 in 100 fails.
+            With {formatSeconds(inputs.jamClearSeconds)} per jam, one failure in 1,000 attempts gives{' '}
+            {withUnit(rareNow)}. One failure in 100 gives {withUnit(commonNow)}.
           </p>
           <p>
-            Where the elapsed hour goes:{' '}
-            <span data-testid="breakdown-productive">productive {breakdown.productive.toFixed(0)} s</span>,{' '}
-            <span data-testid="breakdown-jams">jam clearing {breakdown.jamClearing.toFixed(0)} s</span>,{' '}
-            <span data-testid="breakdown-downtime">downtime {breakdown.downtime.toFixed(0)} s</span>{' '}
-            of {SECONDS_PER_HOUR} s.
+            Each scheduled hour includes{' '}
+            <span data-testid="breakdown-productive">pick attempts {breakdown.picking.toFixed(0)} s</span>,{' '}
+            <span data-testid="breakdown-jams">jam clearing {breakdown.jamClearing.toFixed(0)} s</span> and{' '}
+            <span data-testid="breakdown-downtime">downtime {breakdown.downtime.toFixed(0)} s</span>.
           </p>
           <ChartDescription
             id={descriptionId}
@@ -531,7 +552,7 @@ export function DeploymentEconomics({ className }: DeploymentEconomicsProps) {
               { header: 'payback at 99% success', numeric: true },
             ]}
             rows={sampleRows}
-            description={`A jammed cell saves less labor per month, so payback takes longer. At 99% per-pick success they go from ${commonQuick === null ? 'never' : commonQuick.toFixed(1)} months with ${DEFAULT_INPUTS.jamClearSeconds}-second clearing to ${commonEnd[1].toFixed(1)} months with 300-second clearing; at 99.9% they reach ${rareEnd[1].toFixed(1)} months at 300 seconds. The current case pays back in ${paybackText}.`}
+            description={describePayback(inputs)}
           />
         </>
       }
