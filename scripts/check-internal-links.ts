@@ -10,6 +10,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { JSDOM } from 'jsdom';
 import {
+  citationTargetAudit,
   documentHrefs,
   documentSections,
   formatLinkProblem,
@@ -72,6 +73,15 @@ for (const [page, { links: anchors }] of sections) {
     }
   }
 }
+// Partial exports used by link-check fixtures may have no search catalogue.
+const catalogue = join(root, 'paper-citations.json');
+if (existsSync(catalogue)) {
+  const { checked, missing } = citationTargetAudit(JSON.parse(readFileSync(catalogue, 'utf8')), sections);
+  missingFragments += missing.length;
+  for (const href of missing) console.error(`internal-links: citation search points to a missing target at ${href}`);
+  console.log(`internal-links: checked ${checked} search destinations for references and passages`);
+}
+
 const redirects = problems.filter((problem) => problem.status === 308).length;
 const failed = problems.length > 0 || missingFragments > 0 || pages.length === 0;
 console.log(

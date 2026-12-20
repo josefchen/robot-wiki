@@ -1,6 +1,7 @@
 import { JSDOM } from 'jsdom';
 import { describe, expect, it } from 'vitest';
 import {
+  citationTargetAudit,
   documentSections,
   inspectPageLinks,
   internalPathname,
@@ -47,6 +48,21 @@ it('checks native lesson targets and resolves encoded or relative section links 
   ]);
   expect(targets.has('missing')).toBe(false);
   dom.window.close();
+});
+
+it('checks reference and passage targets in the right article, including sources without arXiv IDs', () => {
+  const pages = new Map([
+    ['/a/', { targets: new Set(['ref-study', 'cite-study']) }],
+    ['/b/', { targets: new Set(['ref-study']) }],
+  ]);
+  const audit = citationTargetAudit({
+    papers: { '2401.00001': { title: 'Paper', citations: [
+      { article: '/a/', ref: 'study' }, { article: '/b/', ref: 'study' },
+    ] } },
+    sources: { 'https://example.org/manual': { title: 'Manual', citations: [{ article: '/gone/', ref: 'manual' }] } },
+  }, pages);
+  expect(audit.checked).toBe(6);
+  expect(audit.missing).toEqual(['/b/#cite-study', '/gone/#ref-manual', '/gone/#cite-manual']);
 });
 
 describe('SEO check', () => {

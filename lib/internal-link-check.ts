@@ -6,6 +6,8 @@
  * export holds the file and 404 when it does not.
  */
 
+import type { PaperCitations } from './arxiv-search.ts';
+
 export type LinkStatus = 200 | 308 | 404;
 
 export interface LinkResolution {
@@ -60,6 +62,28 @@ export function resolveExportPath(pathname: string, exists: (file: string) => bo
     if (!FILE_SEGMENT.test(segment)) return { status: 308, location: `${path}/` };
   }
   return { status: exists(exportFileFor(path)) ? 200 : 404 };
+}
+
+/**
+ * Search builds two destinations at runtime from each indexed citation.
+ * Neither link needs to appear in the search page's exported HTML.
+ */
+export function citationTargetAudit(
+  index: Pick<PaperCitations, 'papers' | 'sources'>,
+  pages: ReadonlyMap<string, { targets: ReadonlySet<string> }>,
+): { checked: number; missing: string[] } {
+  let checked = 0;
+  const missing: string[] = [];
+  for (const work of [...Object.values(index.papers), ...Object.values(index.sources)]) {
+    for (const { article, ref } of work.citations) {
+      const page = pages.get(article);
+      for (const id of [`ref-${ref}`, `cite-${ref}`]) {
+        checked++;
+        if (!page?.targets.has(id)) missing.push(`${article}#${id}`);
+      }
+    }
+  }
+  return { checked, missing };
 }
 
 /** Every `href` attribute value in the document, in document order. */

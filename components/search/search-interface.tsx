@@ -455,7 +455,7 @@ export function SearchInterface({
 
       {status === 'idle' ? (
         <div data-search-idle-hint className="max-w-[72ch] font-sans text-base leading-relaxed">
-          <span>Paste a source link or a title in quotes to find the passages that cite it. Try an example below.</span>
+          <span>Paste a source link or a title in quotes to find the passages that cite it.</span>
           <div className="mt-3 flex flex-col items-start gap-x-5 sm:flex-row sm:flex-wrap" role="group" aria-label="Example searches">
             {[
               ['Temporal ensembling', 'temporal ensembling'],
@@ -504,14 +504,17 @@ export function SearchInterface({
         <div ref={resultsRef} className="mt-8 space-y-10">
           {settled && result?.paperTitle && (result.titleMatchId || result.sourceUrl) ? (
             <p className="max-w-prose text-base leading-relaxed text-text">
-              {result.paperTitle}{' '}
-              <a className="ink-link whitespace-nowrap"
+              {!result.sourceUrl && result.paperTitle + ' '}
+              <a className="ink-link wrap-anywhere"
                 href={result.sourceUrl ?? `https://arxiv.org/abs/${result.titleMatchId}`}
                 aria-label={`${result.sourceUrl ? 'Open source' : 'Read on arXiv'}, ${result.paperTitle}`}
                 rel="noreferrer"
                 onClick={analyticsEnabled ? () => { track('Search source opened'); readerAction('search_source_open'); } : undefined}>
-                {result.sourceUrl ? 'Open source' : 'Read on arXiv'}
+                {result.sourceUrl ? result.paperTitle : 'Read on arXiv'}
               </a>
+              {result.sourceUrl && (
+                <span className="ml-2 text-sm text-text-dim">{new URL(result.sourceUrl).host}</span>
+              )}
             </p>
           ) : null}
           {!(hasRound && settled && !proseFailed && !hits.length) && <ResultsGroup
