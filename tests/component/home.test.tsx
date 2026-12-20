@@ -113,6 +113,8 @@ describe('Home page', () => {
     render(<Home />);
     const contents = region(/^contents$/i);
     expect(contents).toHaveAttribute('id', 'contents');
+    expect(within(contents).getByRole('link', { name: 'Reading paths' }))
+      .toHaveAttribute('href', '/about/#paths-heading');
     expect(contents.previousElementSibling).toBe(region(/^introduction$/i));
     for (const domain of DOMAINS) {
       const entry = contents.querySelector(`[data-contents-domain="${domain}"]`);
@@ -269,6 +271,7 @@ describe('Home page', () => {
       ...DOMAINS.map((domain) => `/${domain}`),
       ...publishedModules().map((entry) => `/${entry.domain}/${entry.slug}`),
       '/how-robots-work',
+      '/about/#paths-heading',
       '/now',
       '/market-map',
       '/market-map/rounds',
