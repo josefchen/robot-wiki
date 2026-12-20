@@ -35,7 +35,7 @@ export type {
   TrajectoryUnit,
 } from './schemas/now.ts';
 
-export const NOW_AS_OF = '2026-12-19';
+export const NOW_AS_OF = '2026-12-20';
 
 /** The first day the developments list covers. */
 export const DEVELOPMENTS_FROM = '2026-10-22';
@@ -648,6 +648,23 @@ export const DEVELOPMENTS: readonly Development[] = [
     reading: { href: '/frontier/agentic-robotics/#atlas-sequencing', label: 'Who noticed the dropped part?' },
   },
   {
+    id: 'trustintervene-wiping', date: '2026-12-16', area: 'models',
+    what: 'People supplied a smaller share of robot actions with TrustIntervene on a whiteboard wiping task.',
+    means: 'The human share of training actions fell from 18.8% with UniIntervene to 15.6%. In selected runs, human actions per attempt rose from 8.71 to 10.68',
+    doesNotMean: 'The counts describe training on one task. They tell us little about how long a shift supervisor would be busy',
+    sourceUrl: 'https://arxiv.org/html/2612.26920v1#S4.T1',
+    sourceTitle: 'TrustIntervene, Table 1, share of training actions (Liu and colleagues)',
+    sourceType: 'primary', wording: 'human intervention rate',
+    sourceLabel: 'Table 1',
+    alsoCited: [{
+      sourceUrl: 'https://arxiv.org/html/2612.26920v1#A3.T2.fig1',
+      sourceTitle: 'TrustIntervene, Table S1, human actions per episode',
+      sourceType: 'primary', wording: 'include all completed episodes, even those with zero operator actions',
+      sourceLabel: 'Table S1',
+    }],
+    reading: { href: '/frontier/reliability-gap/#operator-steps', label: 'How can both measures be right?' },
+  },
+  {
     id: 'twintrial-replays', date: '2026-12-16', area: 'models',
     what: 'Ego-100k ranked three policies correctly but missed 193 of 419 individual verdicts in TwinTrial.',
     means: 'The video judge counted 186 real successes as failures in replay. It gave credit for seven failed attempts',
@@ -695,7 +712,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://arxiv.org/html/2612.22959v1#S4.T3',
     sourceTitle: 'AtomHarness, table 3, ten long LIBERO-PRO tasks with the same model',
     sourceType: 'primary', wording: '29.8 calls and reads 2.7M input tokens per episode',
-    reading: { href: '/frontier/agentic-robotics/#when-does-the-robot-need-to-ask-again', label: 'Speed depends on which interval is timed' },
+    reading: { href: '/frontier/agentic-robotics/#when-does-the-robot-need-to-ask-again', label: 'When does the robot call the model again?' },
   },
   {
     id: 'inspatio-basket', date: '2026-12-14', area: 'models',
@@ -705,7 +722,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://arxiv.org/html/2612.21930v1#S4.T4',
     sourceTitle: 'InSpatio-R2S2R, table 4 and collection times',
     sourceType: 'primary', wording: 'one fewer success in 60 ID trials',
-    reading: { href: '/data-hardware/data-market/#what-did-45-minutes-of-simulation-buy', label: 'Collectors keep a small share of the price' },
+    reading: { href: '/data-hardware/data-market/#what-did-45-minutes-of-simulation-buy', label: 'Compare simulated and human picking demonstrations' },
   },
   {
     id: 'self-shot-cubes', date: '2026-12-12', area: 'models',
@@ -715,7 +732,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://arxiv.org/html/2612.20074v1#S4.T7',
     sourceTitle: 'Self-Shot In-Context Learning for Robot-Use Agents, table 7',
     sourceType: 'primary', wording: '16 to 23 of 60 episodes',
-    reading: { href: '/frontier/agentic-robotics/#can-a-failed-attempt-teach-the-next-one', label: 'Physical results are small counts' },
+    reading: { href: '/frontier/agentic-robotics/#can-a-failed-attempt-teach-the-next-one', label: 'Can a failed attempt teach the next one?' },
   },
   {
     id: 'six-easy-astra', date: '2026-12-12', area: 'models',
@@ -730,7 +747,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       sourceTitle: 'Robocurve results, December 12 UTC',
       sourceType: 'primary', wording: 'Both successes were capping a bottle.',
     }],
-    reading: { href: '/frontier/agentic-robotics/#recount-the-bottle-attempts', label: 'Scores depend on how each attempt is counted' },
+    reading: { href: '/frontier/agentic-robotics/#recount-the-bottle-attempts', label: 'Recount the bottle attempts' },
   },
   {
     id: 'aa-robotics-astra', date: '2026-12-12', area: 'models',
@@ -745,7 +762,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       sourceTitle: 'Artificial Analysis scoring method',
       sourceType: 'primary', wording: 'a partial result earns points for the progress made',
     }],
-    reading: { href: '/frontier/agentic-robotics/#how-can-96-points-and-two-passes-both-be-right', label: 'Scores depend on how each attempt is counted' },
+    reading: { href: '/frontier/agentic-robotics/#how-can-96-points-and-two-passes-both-be-right', label: 'Why do 96 points and two passes tell different stories?' },
   },
   {
     id: 'gpt-63-astra', date: '2026-12-11', area: 'models',
@@ -755,7 +772,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://openai.com/index/introducing-gpt-6-3-astra/',
     sourceTitle: 'OpenAI, Introducing GPT-6.3 Astra',
     sourceType: 'primary', wording: 'revisit a few seconds of an hour-long video at a higher frame rate',
-    reading: { href: '/frontier/agentic-robotics/#what-changed-with-gpt-63-astra', label: 'Scores depend on how each attempt is counted' },
+    reading: { href: '/frontier/agentic-robotics/#what-changed-with-gpt-63-astra', label: 'Compare the physical tests of GPT-6.3 Astra' },
   },
   {
     id: 'unitree-robot-skills', date: '2026-12-11', area: 'models',
@@ -770,7 +787,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       sourceTitle: 'Unitree release announcement, December 11',
       sourceType: 'primary', wording: 'Unitree RobotSkills: Fully Open-Sourced, Continuously Updated',
     }],
-    reading: { href: '/data-hardware/open-source-robotics/#which-unitree-skills-have-run-on-hardware', label: 'Robot software and simulators are the shared base' },
+    reading: { href: '/data-hardware/open-source-robotics/#which-unitree-skills-have-run-on-hardware', label: 'Which skills still need hardware tests?' },
   },
   {
     id: 'pyrua-tower', date: '2026-12-10', area: 'models',
@@ -780,7 +797,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://arxiv.org/html/2612.17172v1#S5.F10',
     sourceTitle: 'PyRUA-Coder 1.0, figure 10',
     sourceType: 'primary', wording: 'Seven of the ten end with the four blocks stacked in the goal order.',
-    reading: { href: '/frontier/agentic-robotics/#count-the-attempts-that-went-wrong', label: 'Physical results are small counts' },
+    reading: { href: '/frontier/agentic-robotics/#count-the-attempts-that-went-wrong', label: 'What happened in the other three trials?' },
   },
   {
     id: 'slow-ventures-robot-corpus', date: '2026-12-10', area: 'money',
@@ -800,7 +817,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://arxiv.org/html/2608.09298v2#S5.SS4',
     sourceTitle: 'WorldSimProbe, section 5.4, December 10 revision',
     sourceType: 'primary', wording: 'the policy itself trains on synthetic rollouts for both goals',
-    reading: { href: '/world-models/evaluation/#what-if-the-customer-moves-the-target', label: 'Generated data transfers poorly to a moved goal' },
+    reading: { href: '/world-models/evaluation/#what-if-the-customer-moves-the-target', label: 'Move the goal after training' },
   },
   {
     id: 'robot-daily-exam', date: '2026-12-09', area: 'models',
@@ -810,7 +827,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://arxiv.org/html/2612.15352v1#S6.SS1',
     sourceTitle: 'Robot Daily Exam, cross-day memory experiment',
     sourceType: 'primary', wording: 'keeping the workspace (w/ memory) outperforms resetting it every night (w/o memory)',
-    reading: { href: '/frontier/agentic-robotics/#what-did-the-agent-remember-overnight', label: 'Agents misjudge when a task is done' },
+    reading: { href: '/frontier/agentic-robotics/#notes-kept-overnight-raise-scores-in-simulation', label: 'Which notes helped the next day?' },
   },
   {
     id: 'skild-flowdpg-cases', date: '2026-12-09', area: 'models',
@@ -825,7 +842,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       sourceTitle: 'Skild AI, December 9 research announcement',
       sourceType: 'primary', wording: 'a new method that lets robots practice on the job',
     }],
-    reading: { href: '/frontier/agentic-robotics/#what-counted-as-a-finished-case', label: 'Physical results are small counts' },
+    reading: { href: '/frontier/agentic-robotics/#what-counted-as-a-finished-case', label: 'What counted as a finished case?' },
   },
   {
     id: 'zero-tracker-physical-g1', date: '2026-12-09', area: 'models',
@@ -835,6 +852,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://arxiv.org/html/2612.05294v2#A5.SS4.p2.1',
     sourceTitle: 'Zero-Tracker, physical test protocol, December 9 revision',
     sourceType: 'primary', wording: 'trials completed cleanly without falling or human intervention',
+    reading: { href: '/frontier/generalization/#zero-shot-and-one-shot-transfer-hold-when-little-changes', label: 'Compare the simulated G1 and Apollo scores' },
   },
   {
     id: 'gen-16-pretraining', date: '2026-12-08', area: 'models',
@@ -844,7 +862,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://generalistai.com/blog/gen-1.6',
     sourceTitle: 'Generalist, GEN-1.6 pretraining',
     sourceType: 'primary', wording: '1.4% of the compute in 1 day',
-    reading: { href: '/frontier/generalization/#what-got-cheaper-with-gen-16', label: 'π0.7 recombines trained skills and transfers them to new robots' },
+    reading: { href: '/frontier/generalization/#what-got-cheaper-with-gen-16', label: 'What got cheaper with GEN-1.6?' },
   },
   {
     id: 'mecka-series-c', date: '2026-12-08', area: 'money',
@@ -854,7 +872,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://www.mecka.ai/news',
     sourceTitle: 'Mecka, December 8 Series C announcement',
     sourceType: 'primary', wording: 'Mecka’s $126M Series C, led by Lightspeed',
-    reading: { href: '/data-hardware/data-market/#sellers-split-by-collection-method', label: 'Most sellers record people' },
+    reading: { href: '/data-hardware/data-market/#sellers-split-by-collection-method', label: 'Compare how suppliers record demonstrations' },
   },
   {
     id: 'oneexo-water-pouring', date: '2026-12-07', area: 'models',
@@ -873,7 +891,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://github.com/roboterax/Fast-RUA/commit/63bcb8e23ce50c99c38305c651ac87f3634ce274',
     sourceTitle: 'RobotEra RUA Team, public release commit (6 December UTC)',
     sourceType: 'primary', wording: 'less than half the median inference latency',
-    reading: { href: '/data-hardware/open-source-robotics/#what-got-faster-in-the-sixth-fast-rua-checkpoint', label: 'Released weights run a model; retraining needs more' },
+    reading: { href: '/data-hardware/open-source-robotics/#what-got-faster-in-the-sixth-fast-rua-checkpoint', label: 'Model response time and time to finish a task' },
   },
   {
     id: 'datafarm-cereal-recording', date: '2026-12-06', area: 'models',
@@ -883,7 +901,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://github.com/DAGroup-PKU/PyRUA-Lean/blob/bf52b633065d6b083aa6b339b175c5dc59313e00/README.md#demo-on-another-robot-realbot-01',
     sourceTitle: 'PyRUA-DataFarm cereal demonstration on RealBot-01 (6 December 2026)',
     sourceType: 'primary', wording: 'All five rendered episodes of this batch passed independent blind review.',
-    reading: { href: '/rl-sim2real/sim2real-transfer/#which-cereal-scoop-did-the-robot-perform', label: 'Real-to-sim: rebuild the scene, keep the physics' },
+    reading: { href: '/rl-sim2real/sim2real-transfer/#which-cereal-scoop-did-the-robot-perform', label: 'Test the simulated kitchen against a real one' },
   },
   {
     id: 'isaac-lab-stacked-cube-forces',
@@ -904,7 +922,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation',
     sourceTitle: 'Oliver Cameron interviewed by Nilay Patel, Decoder (5 Dec 2026)',
     sourceType: 'primary', wording: 'some examples of the embodiment',
-    reading: { href: '/world-models/generative-video/#what-examples-does-odyssey-need-for-a-new-robot', label: '1X still fails dexterous tasks, while Odyssey streams worlds live' },
+    reading: { href: '/world-models/generative-video/#what-examples-does-odyssey-need-for-a-new-robot', label: 'Which views does a new robot need?' },
   },
   {
     id: 'isaaclab-tilted-heading',
@@ -917,7 +935,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Isaac Lab Mimic, tilted heading correction and navigation test (5 Dec 2026)',
     sourceType: 'primary',
     wording: "used the rotation vector's z component as heading",
-    reading: { href: '/classical/kinematics/#which-way-does-a-tilted-robot-face', label: 'Coordinate frames are an API' },
+    reading: { href: '/classical/kinematics/#which-way-does-a-tilted-robot-face', label: 'Check a tilted robot’s heading' },
   },
   {
     id: 'mujoco-tendon-inertia-warning',
@@ -930,7 +948,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'MuJoCo maintainers, tendon armature changes on the development branch (5 Dec 2026)',
     sourceType: 'primary',
     wording: 'the inertial coupling between branches is not modeled',
-    reading: { href: '/data-hardware/open-source-robotics/#what-happens-when-one-tendon-spans-two-branches', label: 'Hardware designs open the mechanics; sensors can stay closed' },
+    reading: { href: '/rl-sim2real/robot-simulators/#a-simulator-steps-physics-and-draws-sensor-data', label: 'How a simulator turns forces into motion' },
   },
   {
     id: 'fast-rua-release', date: '2026-12-05', area: 'models',
@@ -940,6 +958,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://github.com/roboterax/Fast-RUA/tree/c894b701983e24c369492d0bf7fb13f86ae14007',
     sourceTitle: 'RobotEra RUA Team, Fast-RUA release (5 Dec 2026)',
     sourceType: 'primary', wording: 'released all 5 model checkpoints',
+    reading: { href: '/frontier/generalization/#zero-shot-and-one-shot-transfer-hold-when-little-changes', label: 'How many physical attempts did Fast-RUA finish?' },
   },
   {
     id: 'rlinf-libero-checkpoints',
@@ -952,7 +971,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'RLinf, DiffusionART joint ten-task Spatial results (5 Dec 2026)',
     sourceType: 'primary',
     wording: '500 trajectories per evaluation',
-    reading: { href: '/manipulation/rl-finetuning/#which-training-round-counts', label: 'No ranking holds across papers' },
+    reading: { href: '/manipulation/rl-finetuning/#which-training-round-counts', label: 'Which checkpoint wins?' },
   },
   {
     id: 'mujoco-friction-limit',
@@ -965,7 +984,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'MuJoCo elliptic friction solver and regression tests (Tassa, 5 Dec 2026)',
     sourceType: 'primary',
     wording: 'far outside the friction cone',
-    reading: { href: '/classical/grasp-planning/#did-the-simulator-respect-its-friction-limit', label: 'A fingertip pushes only inside its friction cone' },
+    reading: { href: '/classical/grasp-planning/#did-the-simulator-respect-its-friction-limit', label: 'Where should friction stop a fingertip from slipping?' },
   },
   {
     id: 'rechtman-incidental-data',
@@ -976,7 +995,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://99d.substack.com/p/building-an-incidental-producer',
     sourceTitle: 'Yoni Rechtman on incidental data producers (99% Derisible, 4 Dec 2026)',
     sourceType: 'primary', wording: 'Incidental Producers',
-    reading: { href: '/data-hardware/data-market/#can-a-factory-earn-money-from-footage-it-already-records', label: 'Most sellers record people' },
+    reading: { href: '/data-hardware/data-market/#can-a-factory-earn-money-from-footage-it-already-records', label: 'Who buys existing footage?' },
   },
   {
     id: 'garg-factory-outcomes',
@@ -987,7 +1006,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://read.corematter.com/p/microagi-animesh-garg-robotics-data',
     sourceTitle: 'Michelle Sun interviews Animesh Garg on robot data (Core Matter, 4 Dec 2026)',
     sourceType: 'primary', wording: 'factory telemetry',
-    reading: { href: '/data-hardware/data-market/#which-recording-would-tell-a-buyer-why-a-task-failed', label: 'Buyers pay for accepted hours' },
+    reading: { href: '/data-hardware/data-market/#which-recording-would-tell-a-buyer-why-a-task-failed', label: 'What can a recording reveal about a failure?' },
   },
   {
     id: 'microduck-distance-sensor',
@@ -1000,7 +1019,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Microduck model change 98 (Pollen Robotics, merged 4 Dec 2026)',
     sourceType: 'primary',
     wording: 'its position is unchanged',
-    reading: { href: '/data-hardware/open-source-robotics/#which-way-does-microduck-measure-distance', label: 'Hardware designs open the mechanics; sensors can stay closed' },
+    reading: { href: '/classical/kinematics/#coordinate-frames-are-an-api', label: 'How to check a sensor’s coordinate frame' },
   },
   {
     id: 'rlinf-arx5-scoring',
@@ -1013,7 +1032,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'RLinf, dual ARX X5 integration (merged 4 Dec 2026)',
     sourceType: 'primary',
     wording: 'PICO-gated standalone evaluation',
-    reading: { href: '/data-hardware/open-source-robotics/#which-arx-x5-attempts-enter-the-dataset', label: 'Dataset licenses split between attribution and noncommercial terms' },
+    reading: { href: '/data-hardware/open-source-robotics/#which-arx-x5-attempts-enter-the-dataset', label: 'Which attempts enter the dataset?' },
   },
   {
     id: 'curiosity-mardi-twilight',
@@ -1035,7 +1054,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://eu.36kr.com/en/p/4097828190143488',
     sourceTitle: 'Huang Nan reports from 51World’s Earth Clone Conference 9 (36Kr, 4 Dec 2026)',
     sourceType: 'reported', wording: 'we do not sell data',
-    reading: { href: '/data-hardware/data-market/#who-can-sell-the-footage', label: 'Open data: the license decides commercial use' },
+    reading: { href: '/data-hardware/data-market/#sellers-split-by-collection-method', label: 'Who supplies the cameras and who sells the footage?' },
   },
   {
     id: 'avr-intec-finishing',
@@ -1048,7 +1067,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'AV&R and INTEC Robotics, company announcement (4 Dec 2026)',
     sourceType: 'primary',
     wording: 'more than 2,600 machines installed or in production across 25 countries',
-    reading: { href: '/data-hardware/industrial-deployment/#how-many-machines-ran-this-shift', label: 'Logistics is where learned systems enter' },
+    reading: { href: '/data-hardware/industrial-deployment/#how-many-machines-ran-this-shift', label: 'Compare installed machines with measured output' },
   },
   {
     id: 'sunday-memo-folding', date: '2026-12-03', area: 'deployments',
@@ -1058,7 +1077,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://www.sunday.ai/blog/beta',
     sourceTitle: 'Sunday Robotics, Bringing Intelligence Home',
     sourceType: 'primary', wording: 'without teleoperator control for 99.8% of task time',
-    reading: { href: '/frontier/agentic-robotics/#what-does-998-measure', label: 'Speed depends on which interval is timed' },
+    reading: { href: '/frontier/reliability-gap/#assisted-jobs', label: 'How many laundry jobs needed help?' },
   },
   {
     id: 'dexscale-cross-engine',
@@ -1068,7 +1087,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     doesNotMean: 'The authors measured time at the target in two simulators. The paper leaves physical transfer open',
     sourceUrl: 'https://x.com/sam_s_mady/status/2128610955986616781', sourceTitle: 'Sam Mady, DexScale announcement (3 Dec 2026)',
     sourceType: 'primary', wording: 'persistent, live editable process',
-    reading: { href: '/rl-sim2real/parallel-sim-rl/#does-a-policy-trained-in-one-simulator-work-in-another', label: 'A policy trained in one simulator can fail in another' },
+    reading: { href: '/rl-sim2real/parallel-sim-rl/#does-a-policy-trained-in-one-simulator-work-in-another', label: 'Test the same policy in a second simulator' },
   },
   {
     id: 'guided-vtla-chip-grasps',
@@ -1078,7 +1097,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     doesNotMean: 'An intact first grasp counted as one stage. The comparison policy using vision finished the second chip on 14 of 20 attempts',
     sourceUrl: 'https://arxiv.org/html/2612.05631v1#S3.T1', sourceTitle: 'GuidedVTLA, physical task stages in table 1 (Xu et al., 3 Dec 2026)',
     sourceType: 'primary', wording: '20 trials per task',
-    reading: { href: '/frontier/dexterity/#can-a-good-first-grasp-still-lose-the-second-chip', label: 'The bet on touch: feel contact before it moves the object' },
+    reading: { href: '/frontier/dexterity/#can-a-good-first-grasp-still-lose-the-second-chip', label: 'Did the second chip survive the grasp?' },
   },
   {
     id: 'samsara-driving-segments',
@@ -1091,7 +1110,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Samsara, supported fleet tools for autonomous trucks (3 Dec 2026)',
     sourceType: 'primary',
     wording: 'identifies driving segments completed in autonomous mode',
-    reading: { href: '/adjacent/autonomous-vehicles/#which-miles-had-a-driver-on-board', label: 'Proving safety is a measurement problem' },
+    reading: { href: '/adjacent/autonomous-vehicles/#which-miles-had-a-driver-on-board', label: 'Which miles count as autonomous?' },
   },
   {
     id: 'lightnav-nine-skills',
@@ -1116,6 +1135,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Zero-Tracker, table C.2 (Huang and colleagues, 3 Dec 2026)',
     sourceType: 'primary',
     wording: 'All Unseen-27 Mean',
+    reading: { href: '/frontier/generalization/#zero-shot-and-one-shot-transfer-hold-when-little-changes', label: 'How much did the robot body change the score?' },
   },
   {
     id: 'poke-aurora-two-tests',
@@ -1149,7 +1169,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'ManipISA, figure 3 (Ye and colleagues, 3 Dec 2026)',
     sourceType: 'primary',
     wording: 'the runtime detects a 38.7 mm position error',
-    reading: { href: '/manipulation/hierarchical/#how-does-a-planner-know-it-missed', label: 'Coding agents test and repair their programs' },
+    reading: { href: '/manipulation/hierarchical/#how-does-a-planner-know-it-missed', label: 'How does the planner notice a missed grasp?' },
   },
   {
     id: 'molmo3-depth-robot',
@@ -1168,7 +1188,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       sourceType: 'primary',
       wording: 'that share one zero-shot initial scene',
     }],
-    reading: { href: '/classical/perception/#can-a-depth-prediction-pass-and-still-miss-the-grasp', label: 'Every depth sensor fails on some surface' },
+    reading: { href: '/classical/perception/#can-a-depth-prediction-pass-and-still-miss-the-grasp', label: 'Can a passing depth estimate miss the handle?' },
   },
   {
     id: 'cosmos-five-demonstrations',
@@ -1187,7 +1207,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       sourceType: 'primary',
       wording: 'benchmark,task,method,batch,k,data_seed,eval_seed,successes,episodes',
     }],
-    reading: { href: '/world-models/generative-video/#which-weights-change-after-five-demonstrations', label: 'Frozen Cosmos and R3M features win different tasks' },
+    reading: { href: '/world-models/generative-video/#which-weights-change-after-five-demonstrations', label: 'What changes after five demonstrations?' },
   },
   {
     id: 'interlatent-ivy-video-checks',
@@ -1206,7 +1226,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       sourceType: 'primary',
       wording: 'infrastructure for agents to process video datasets',
     }],
-    reading: { href: '/data-hardware/data-market/#can-a-buyer-catch-a-bad-recording', label: 'Buyers pay for accepted hours' },
+    reading: { href: '/data-hardware/data-market/#can-a-buyer-catch-a-bad-recording', label: 'Which defects can a buyer catch?' },
   },
   {
     id: 'wand3d-camera-transfer',
@@ -1231,7 +1251,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Skip the Calibration Dance, table II (Song and colleagues, 3 Dec 2026)',
     sourceType: 'primary',
     wording: 'from exact synthetic poses',
-    reading: { href: '/classical/calibration/#which-motion-reveals-the-missing-height', label: 'Hand-eye calibration solves AX = XB' },
+    reading: { href: '/classical/calibration/#which-motion-reveals-the-missing-height', label: 'Why a level turn hides camera height' },
   },
   {
     id: 'loopengine-failed-attempts',
@@ -1244,7 +1264,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'LoopEngine, PiPER trials, table 11 (Jia and colleagues, 3 Dec 2026)',
     sourceType: 'primary',
     wording: 'Each result of a task is measured with 20 trials.',
-    reading: { href: '/manipulation/rl-finetuning/#what-can-a-failed-attempt-teach', label: 'Practice turns attempts into training data' },
+    reading: { href: '/manipulation/rl-finetuning/#what-can-a-failed-attempt-teach', label: 'How much weight should a failed attempt get?' },
   },
   {
     id: 'bleckmann-order-cubbies',
@@ -1263,7 +1283,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       sourceType: 'primary',
       wording: 'up to 350 units per hour',
     }],
-    reading: { href: '/data-hardware/industrial-deployment/#where-does-a-warehouse-pick-end', label: 'Logistics is where learned systems enter' },
+    reading: { href: '/data-hardware/industrial-deployment/#where-does-a-warehouse-pick-end', label: 'Where does a warehouse pick end?' },
   },
   {
     id: 'olivaw-seed',
@@ -1282,7 +1302,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       sourceType: 'primary',
       wording: 'Simulated demo data',
     }],
-    reading: { href: '/data-hardware/industrial-deployment/#did-both-robots-get-through-the-building', label: 'Logistics is where learned systems enter' },
+    reading: { href: '/data-hardware/industrial-deployment/#did-both-robots-get-through-the-building', label: 'Fitting robots into an existing building' },
   },
   {
     id: 'post-grasp-retrieval',
@@ -1295,7 +1315,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Post-Grasp Retrieval in Cluttered Scenes, physical trials, table II (Jeong and colleagues, 3 Dec 2026)',
     sourceType: 'primary',
     wording: 'Metrics are computed over all executed trials, excluding planning failures',
-    reading: { href: '/classical/active-perception-in-clutter/#which-way-out-moves-the-pile-less', label: 'The way out decides what else moves' },
+    reading: { href: '/classical/active-perception-in-clutter/#which-way-out-moves-the-pile-less', label: 'Which way out moves the pile less?' },
   },
   {
     id: 'gripworld-task-errors',
@@ -1308,7 +1328,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'GRIPWorld, table 2 (Han and colleagues, 3 Dec 2026)',
     sourceType: 'primary',
     wording: '20 physical trials per task',
-    reading: { href: '/world-models/evaluation/#how-close-was-the-evaluator-on-each-task', label: 'A close total can hide per-task errors' },
+    reading: { href: '/world-models/evaluation/#how-close-was-the-evaluator-on-each-task', label: 'Compare the error on each task' },
   },
   {
     id: 'agentic-curation-hardware',
@@ -1321,6 +1341,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Agentic Data Curation, physical plate and tape trials (Zhu and colleagues, 3 Dec 2026)',
     sourceType: 'primary',
     wording: '20 of 20 real trials on Insert Plate and 19 of 20 on Tape in Drawer',
+    reading: { href: '/frontier/generalization/#zero-shot-and-one-shot-transfer-hold-when-little-changes', label: 'Compare the plate and tape trials' },
   },
   {
     id: 'demoprior-one-video',
@@ -1333,6 +1354,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'DemoPrior, physical trials by video source, table S5 (Liu and colleagues, 3 Dec 2026)',
     sourceType: 'primary',
     wording: 'Successful UR5 episodes out of ten per task',
+    reading: { href: '/frontier/generalization/#zero-shot-and-one-shot-transfer-hold-when-little-changes', label: 'Does a human or a robot video help more?' },
   },
   {
     id: 'crosswam-progress',
@@ -1345,6 +1367,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'CrossWAM, physical tests and their scoring rule, table 2 (Li and colleagues, 3 Dec 2026)',
     sourceType: 'primary',
     wording: 'success requires completing the whole task',
+    reading: { href: '/data-hardware/evaluation-crisis/#progress-and-finish-answer-different-questions', label: 'How many objects earn a full packing score?' },
   },
   {
     id: 'sagevla-stage-score',
@@ -1365,6 +1388,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       sourceType: 'primary',
       wording: 'task-specific terminal conditions',
     }],
+    reading: { href: '/data-hardware/evaluation-crisis/#progress-and-finish-answer-different-questions', label: 'Compare stage points with finished tasks' },
   },
   {
     id: 'gondor-stone-pilot',
@@ -1383,7 +1407,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       sourceType: 'primary',
       wording: 'has raised $1.8M, led by Project A',
     }],
-    reading: { href: '/data-hardware/industrial-deployment/#how-long-did-the-stone-part-take', label: 'Logistics is where learned systems enter' },
+    reading: { href: '/data-hardware/industrial-deployment/#how-long-did-the-stone-part-take', label: 'How many hours of stonework remained?' },
   },
   {
     id: 'flexion-fuse',
@@ -1396,7 +1420,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'FUSE and Reflect v1.5 (Flexion, 3 Dec 2026)',
     sourceType: 'primary',
     wording: 'within three engineering interventions',
-    reading: { href: '/rl-sim2real/sim2real-transfer/#testing-a-reconstructed-drawer', label: 'Real-to-sim: rebuild the scene, keep the physics' },
+    reading: { href: '/rl-sim2real/sim2real-transfer/#a-digital-twin-is-judged-on-held-out-real-measurements', label: 'How to test a simulation against physical trials' },
   },
   {
     id: 'finest-contact',
@@ -1409,7 +1433,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'FINEST, real-robot insertion tests, table V (Zhang and colleagues, 3 Dec 2026)',
     sourceType: 'primary',
     wording: '20 real-robot trials per task and configuration',
-    reading: { href: '/frontier/dexterity/#what-helps-when-a-plug-catches', label: 'The bet on touch: feel contact before it moves the object' },
+    reading: { href: '/frontier/dexterity/#what-helps-when-a-plug-catches', label: 'What helps when a plug catches?' },
   },
   {
     id: 'hugem-handovers',
@@ -1422,6 +1446,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'HuGEM, Table VI (Choi and colleagues, 3 Dec 2026)',
     sourceType: 'primary',
     wording: '24 evaluations per policy. | πM2 achieves 100.0% TSR but only 50.0% IFR.',
+    reading: { href: '/data-hardware/evaluation-crisis/#progress-and-finish-answer-different-questions', label: 'Which hand put the object in the basket?' },
   },
   {
     id: 'wait-failure-prediction',
@@ -1434,6 +1459,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Introspective Features for Failure Prediction, table 5 (Shangguan and colleagues, 3 Dec 2026)',
     sourceType: 'primary',
     wording: 'Normalized first-detection time in correctly detected failure episodes',
+    reading: { href: '/frontier/reliability-gap/#monitors-flag-failures-and-help-fixes-them', label: 'How early did the alarm sound?' },
   },
   {
     id: 'flipside-paid-household-video',
@@ -1444,7 +1470,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://www.newswire.com/newsroom/en/computers-technology-and-internet/nexscient-scales-its-in-home-data-collection-program-to-train-next-gene-1548146',
     sourceTitle: 'Nexscient report on its completed Flipside AI program (2 Dec 2026)',
     sourceType: 'primary', wording: 'accepted and paid for by the customer',
-    reading: { href: '/data-hardware/data-market/#who-paid-for-the-recordings', label: 'Buyers pay for accepted hours' },
+    reading: { href: '/data-hardware/data-market/#sellers-split-by-collection-method', label: 'Compare shipments with confirmed payments' },
   },
   {
     id: 'sprout-compliant-walk',
@@ -1455,7 +1481,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://faunarobotics.com/news/introducing-fauna-lab',
     sourceTitle: 'Introducing fauna-lab (Josh Merel, 2 Dec 2026)',
     sourceType: 'primary', wording: 'ready-to-run example policies for both tasks',
-    reading: { href: '/rl-sim2real/legged-locomotion/#what-should-a-walking-robot-do-when-someone-guides-its-arm', label: 'Humanoids inherited the quadruped recipe' },
+    reading: { href: '/rl-sim2real/legged-locomotion/#what-should-a-walking-robot-do-when-someone-guides-its-arm', label: 'What happens when someone guides the arm?' },
   },
   {
     id: 'xiaomi-u1-physical-edits',
@@ -1466,6 +1492,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://arxiv.org/html/2612.01730v2#S3.T5',
     sourceTitle: 'Xiaomi-Robotics-U1, physical trials in table 5 (revision of 2 Dec 2026)',
     sourceType: 'primary', wording: '120 total rollouts',
+    reading: { href: '/data-hardware/data-bottleneck/#choosing-data-can-beat-adding-data', label: 'What happened when the camera view changed?' },
   },
   {
     id: 'miit-humanoid-standards-projects',
@@ -1478,7 +1505,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Ministry of Industry and Information Technology of China, public notice and draft project plan (2 Dec 2026)',
     sourceType: 'primary',
     wording: '申请立项',
-    reading: { href: '/frontier/safety-and-assurance/#has-the-humanoid-standard-taken-effect', label: 'Risk assessment comes first, and a compliant robot does not make a compliant cell' },
+    reading: { href: '/frontier/safety-and-assurance/#has-the-humanoid-standard-taken-effect', label: 'Has the humanoid standard taken effect?' },
   },
   {
     id: 'anyh-delay',
@@ -1491,7 +1518,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'AnyH, physical-robot results in table 5 (Fang and colleagues, 2 Dec 2026)',
     sourceType: 'primary',
     wording: '20 physical trials for each policy and delay',
-    reading: { href: '/manipulation/realtime-execution/#what-if-the-next-plan-arrives-late', label: 'Longer plans cover longer delays' },
+    reading: { href: '/manipulation/realtime-execution/#what-if-the-next-plan-arrives-late', label: 'How many moves cover the delay?' },
   },
   {
     id: 'anchor-household-score',
@@ -1516,7 +1543,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'What Matters for Sim-to-Real Locomotion on Your Newly Built Humanoid (Hu and colleagues, 2 Dec 2026)',
     sourceType: 'primary',
     wording: 'three independently assembled units without per-robot tuning',
-    reading: { href: '/rl-sim2real/legged-locomotion/#can-one-walking-policy-control-three-builds', label: 'Humanoids inherited the quadruped recipe' },
+    reading: { href: '/rl-sim2real/legged-locomotion/#can-one-walking-policy-control-three-builds', label: 'Why model the ankle linkage?' },
   },
   {
     id: 'opencap-sensors',
@@ -1529,7 +1556,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'What Does the Success Rate Hide? (Sajjad Pakdamansavoji, 2 Dec 2026)',
     sourceType: 'primary',
     wording: 'success falls from 26.5% to 2.8%',
-    reading: { href: '/manipulation/hierarchical/#what-information-did-the-program-get', label: 'Language planners pick skills or write programs' },
+    reading: { href: '/manipulation/hierarchical/#what-information-did-the-program-get', label: 'What information did the program get?' },
   },
   {
     id: 'splatslopes-upright',
@@ -1548,7 +1575,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       sourceType: 'primary',
       wording: 'Both policies start at the same starting points',
     }],
-    reading: { href: '/rl-sim2real/sim2real-transfer/#did-the-humanoid-stay-on-its-feet', label: 'Real-to-sim: rebuild the scene, keep the physics' },
+    reading: { href: '/rl-sim2real/sim2real-transfer/#a-digital-twin-is-judged-on-held-out-real-measurements', label: 'How closely can a digital twin predict a real trial?' },
   },
   {
     id: 'motional-driverless-vegas',
@@ -1567,7 +1594,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       sourceType: 'primary',
       wording: 'a vehicle operator monitoring the road ahead',
     }],
-    reading: { href: '/adjacent/autonomous-vehicles/#which-miles-had-a-driver-on-board', label: 'Proving safety is a measurement problem' },
+    reading: { href: '/adjacent/autonomous-vehicles/#which-miles-had-a-driver-on-board', label: 'Compare miles with and without a driver' },
   },
   {
     id: 'dongjiang-data-exports', date: '2026-12-02', area: 'money',
@@ -1578,7 +1605,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Dongjiang Free Trade Bureau on the 2 December launch (3 Dec 2026)',
     sourceType: 'primary',
     wording: '共同发布天津东疆具身智能数据出海全链条服务中心',
-    reading: { href: '/data-hardware/data-market/#who-can-sell-the-footage', label: 'Open data: the license decides commercial use' },
+    reading: { href: '/data-hardware/data-market/#who-can-sell-the-footage', label: 'When does a license allow resale?' },
   },
   {
     id: 'serve-sidewalk-interventions',
@@ -1599,7 +1626,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       sourceType: 'primary',
       wording: 'In difficult, crowded environments, speeds are up by over 50%',
     }],
-    reading: { href: '/data-hardware/teleop-rigs/#interventions-on-a-sidewalk-route', label: 'Leader arms record in the robot’s own joints' },
+    reading: { href: '/data-hardware/teleop-rigs/#interventions-on-a-sidewalk-route', label: 'What could a one-third reduction mean?' },
   },
   {
     id: 'apple-picking-twin',
@@ -1612,6 +1639,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Apple picking, held-out pulls and measurements, table II (Jain and colleagues, 2 Dec 2026)',
     sourceType: 'primary',
     wording: 'Comparison of simulated force and junction-position displacement to real pulls',
+    reading: { href: '/rl-sim2real/sim2real-transfer/#a-digital-twin-is-judged-on-held-out-real-measurements', label: 'Did a better force match improve branch motion?' },
   },
   {
     id: 'robotzero-contact',
@@ -1624,7 +1652,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'RobotZero, action and contact forecasts (Wu and colleagues, 2 Dec 2026)',
     sourceType: 'primary',
     wording: 'offline rollout selection',
-    reading: { href: '/world-models/taxonomy/#what-did-robotzero-select', label: 'Predicted video can plan, rank policies or supply data' },
+    reading: { href: '/world-models/taxonomy/#what-did-robotzero-select', label: 'How RobotZero uses predicted contact' },
   },
   {
     id: 'emr-retargeting',
@@ -1637,6 +1665,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'EMR, appendix D.1 (Lu and colleagues, 2 Dec 2026)',
     sourceType: 'primary',
     wording: 'worst-case foot penetration across each split (Foot max)',
+    reading: { href: '/rl-sim2real/motion-retargeting/#papers-disagree-on-the-same-metrics', label: 'How far did the foot cross the floor?' },
   },
   {
     id: 'enchanted-tools-buyer',
@@ -1655,7 +1684,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       sourceType: 'primary',
       wording: 'liquidation judiciaire avec maintien de l’activité',
     }],
-    reading: { href: '/data-hardware/industrial-deployment/#who-keeps-a-service-robot-working', label: 'Humanoids arrive in small numbers' },
+    reading: { href: '/data-hardware/industrial-deployment/#who-keeps-a-service-robot-working', label: 'Who keeps a service robot working?' },
   },
   {
     id: 'cuebridge-paired-goals',
@@ -1675,7 +1704,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     doesNotMean: 'The team fine-tuned on 100 demonstrations per task. Comparing ten candidate plans also added computation',
     sourceUrl: 'https://arxiv.org/html/2612.01298v1#S4.T4', sourceTitle: 'Consecutive Action Chunks Generation, physical results in table 4 (Zhang et al., 1 Dec 2026)',
     sourceType: 'primary', wording: 'Block Stacking',
-    reading: { href: '/manipulation/action-chunking/#can-the-next-plan-undo-a-grasp', label: 'How often does the robot replan?' },
+    reading: { href: '/manipulation/action-chunking/#can-the-next-plan-undo-a-grasp', label: 'Can the next plan undo a grasp?' },
   },
   {
     id: 'cleo-pickup-feedback',
@@ -1688,6 +1717,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Cléo pickup trials (Zhang and colleagues, announced 1 Dec 2026)',
     sourceType: 'primary',
     wording: '60 trials, with different objects',
+    reading: { href: '/frontier/agentic-robotics/#choose-a-skill', label: 'Why the simulated cups needed a wider range' },
   },
   {
     id: 'yield-alarm-timing',
@@ -1700,7 +1730,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Knowing When to Yield, duration comparison in table 1 (Zhu and colleagues, 1 Dec 2026)',
     sourceType: 'primary',
     wording: 'episode length alone',
-    reading: { href: '/frontier/reliability-gap/#could-a-clock-predict-the-failure', label: 'Elapsed time is a strong baseline' },
+    reading: { href: '/frontier/reliability-gap/#could-a-clock-predict-the-failure', label: 'Can a clock predict failure?' },
   },
   {
     id: 'shiftwm-friction',
@@ -1713,7 +1743,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'ShiftWM-Bench, task results in table 2 (Ye and Wang, 1 Dec 2026)',
     sourceType: 'primary',
     wording: '300 scenarios and three planner seeds per task',
-    reading: { href: '/world-models/model-based-robot-learning/#what-happens-when-friction-changes-mid-push', label: 'Recovery planning helps on average but not on every task' },
+    reading: { href: '/world-models/model-based-robot-learning/#what-happens-when-friction-changes-mid-push', label: 'What if friction changes during a push?' },
   },
   {
     id: 'ftc-sim-loop-timing',
@@ -1744,7 +1774,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       sourceType: 'primary',
       wording: 'RoboDojo General Pick-up (zero-shot)',
     }],
-    reading: { href: '/manipulation/generalist-policies/#what-transferred-to-a-second-robot', label: 'Shared benchmarks and hardware trials check the claims' },
+    reading: { href: '/manipulation/generalist-policies/#what-transferred-to-a-second-robot', label: 'Did the smaller policy work on a second robot?' },
   },
   {
     id: 'applied-impact-field-trials',
@@ -1757,7 +1787,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Applied Impact Robotics funding and field-trial announcement (1 Dec 2026)',
     sourceType: 'primary',
     wording: 'fund completion of field trials',
-    reading: { href: '/data-hardware/industrial-deployment/#how-much-of-an-inspection-yielded-a-reading', label: 'Clearing time decides payback' },
+    reading: { href: '/data-hardware/industrial-deployment/#how-much-of-an-inspection-yielded-a-reading', label: 'Compare time spent with useful output' },
   },
   {
     id: 'lumibench-spotlight',
@@ -1770,6 +1800,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'LumiBench, physical lighting trials, table III (Pang and colleagues, 1 Dec 2026)',
     sourceType: 'primary',
     wording: 'Real-world successful trials out of 16 under controlled physical illumination.',
+    reading: { href: '/classical/perception/#local-light-breaks-policies-that-dimming-spares', label: 'Compare a spotlight with dim light' },
   },
   {
     id: 'lira-bench-laptop',
@@ -1782,6 +1813,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'LiRA-Bench, PiPER hardware trials, table 3 (Sun and colleagues, 1 Dec 2026)',
     sourceType: 'primary',
     wording: 'Each combination of task and lighting condition is evaluated over 30 trials.',
+    reading: { href: '/classical/perception/#local-light-breaks-policies-that-dimming-spares', label: 'How shadows affect laptop closing' },
   },
   {
     id: 'action-fields-dobot',
@@ -1794,6 +1826,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Action Field Policy, physical arm transfer, table III (Zhong and colleagues, 1 Dec 2026)',
     sourceType: 'primary',
     wording: 'The retained share quoted in the text is T/S',
+    reading: { href: '/frontier/generalization/#zero-shot-and-one-shot-transfer-hold-when-little-changes', label: 'Compare ring placement on the two arms' },
   },
   {
     id: 'replay-reinforce-usb',
@@ -1806,6 +1839,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Replay and Reinforce, physical insertion results, table I (Shen and colleagues, 1 Dec 2026)',
     sourceType: 'primary',
     wording: 'Policy success rate over 10 real-world evaluation trials',
+    reading: { href: '/frontier/generalization/#zero-shot-and-one-shot-transfer-hold-when-little-changes', label: 'What did practice add to a single demonstration?' },
   },
   {
     id: 'cast-cube-selection',
@@ -1818,6 +1852,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Validity Matters, hardware policy results, table IV (Wang and colleagues, 1 Dec 2026)',
     sourceType: 'primary',
     wording: 'Each policy is evaluated over 100 trials in simulation and 30 trials in the real world',
+    reading: { href: '/data-hardware/data-bottleneck/#choosing-data-can-beat-adding-data', label: 'Which half of the cube stacks should the robot keep?' },
   },
   {
     id: 'robohome-scenes',
@@ -1853,6 +1888,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Human and video-judge rankings (Bakshi and Bose, 1 Dec 2026)',
     sourceType: 'primary',
     wording: 'The RoboArena leaderboard from',
+    reading: { href: '/data-hardware/data-market/#which-clips-need-review', label: 'Compare video checks and their costs' },
   },
   {
     id: 'public-teaching-rigs',
@@ -1865,7 +1901,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Teaching time and physical robot trials (Gu and colleagues, 1 Dec 2026)',
     sourceType: 'primary',
     wording: 'PT Success Rate',
-    reading: { href: '/data-hardware/teleop-rigs/#does-a-faster-teaching-rig-train-a-more-successful-robot', label: 'GELLO copies the arm in printed parts' },
+    reading: { href: '/data-hardware/teleop-rigs/#does-a-faster-teaching-rig-train-a-more-successful-robot', label: 'Does a faster teaching rig train a better robot?' },
   },
   {
     id: 'fleet-assistance-coverage',
@@ -1878,7 +1914,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Fleet study, coverage and delays, figure 7 (Dincer and colleagues, 1 Dec 2026)',
     sourceType: 'primary',
     wording: 'Coverage of 2663 needs',
-    reading: { href: '/data-hardware/teleop-rigs/#which-robots-got-help', label: 'Leader arms record in the robot’s own joints' },
+    reading: { href: '/data-hardware/teleop-rigs/#which-robots-got-help', label: 'Which waits are missing from the average?' },
   },
   {
     id: 'dexfaith-replay',
@@ -1891,6 +1927,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'DexFaith, comparison on 224 clips, table 2 (Tian and colleagues, 1 Dec 2026)',
     sourceType: 'primary',
     wording: 'Comparison with existing transfer methods on the confirmation set',
+    reading: { href: '/rl-sim2real/sim2real-transfer/#a-digital-twin-is-judged-on-held-out-real-measurements', label: 'How many replays stayed within three centimeters?' },
   },
   {
     id: 'robosimready',
@@ -1903,7 +1940,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'RoboSimReady, readiness by asset and test, table 2 (Li and colleagues, 1 Dec 2026)',
     sourceType: 'primary',
     wording: 'highest composite score is 43 out of 100',
-    reading: { href: '/rl-sim2real/sim2real-transfer/#testing-a-reconstructed-drawer', label: 'Real-to-sim: rebuild the scene, keep the physics' },
+    reading: { href: '/rl-sim2real/sim2real-transfer/#a-digital-twin-is-judged-on-held-out-real-measurements', label: 'How to check a reconstructed scene' },
   },
   {
     id: 'sydekick-sym1',
@@ -1940,7 +1977,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       sourceType: 'primary',
       wording: 'a $40 million Series A investment in Sunrise Robotics',
     }],
-    reading: { href: '/data-hardware/industrial-deployment/#logistics-is-where-learned-systems-enter', label: 'Logistics is where learned systems enter' },
+    reading: { href: '/data-hardware/industrial-deployment/#how-many-machines-ran-this-shift', label: 'Compare parts per day with hours saved' },
   },
   {
     id: 'robodojo-verified',
@@ -1953,6 +1990,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Building More Reliable Robot Simulation and Evaluation (RoboDojo Team, 1 Dec 2026)',
     sourceType: 'primary',
     wording: 'held physics and assets fixed | across the 12 leaderboard models it moved from 23.75 to 23.61',
+    reading: { href: '/data-hardware/evaluation-crisis/#the-scorer-is-part-of-the-result', label: 'What can a success detector miss?' },
   },
   {
     id: 'arise-cable-edits',
@@ -1962,7 +2000,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     doesNotMean: 'The comparison tested one cable task. How much editing helps on other routes still needs measuring',
     sourceUrl: 'https://arxiv.org/html/2612.00146v1#S5.T4', sourceTitle: 'ARISE, cable-routing comparison (Fang et al., 30 Nov 2026)',
     sourceType: 'primary', wording: 'ARISE, endpoint only',
-    reading: { href: '/manipulation/bc-foundations/#which-move-did-the-operator-change', label: 'Editing any waypoint beats editing the endpoint' },
+    reading: { href: '/manipulation/bc-foundations/#which-move-did-the-operator-change', label: 'Which move did the operator change?' },
   },
   {
     id: 'frequency-prefix-episode-cost',
@@ -1972,7 +2010,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     doesNotMean: 'Sending a compact representation of all eight moves is a different experiment. The full-execution rerun finished 465 of 500',
     sourceUrl: 'https://arxiv.org/html/2611.41170v1', sourceTitle: 'Act on the Low Frequencies (Wang et al., 30 Nov 2026)',
     sourceType: 'primary', wording: 'time truncation',
-    reading: { href: '/manipulation/realtime-execution/#what-if-only-half-the-plan-reaches-the-robot', label: 'Policies can learn to expect delay' },
+    reading: { href: '/manipulation/realtime-execution/#longer-plans-cover-longer-delays', label: 'How many predicted moves should the robot execute?' },
   },
   {
     id: 'frontier-stop-check',
@@ -1985,6 +2023,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Shi and Ding, Frontier-as-Token, table II (arXiv version posted 30 Nov 2026)',
     sourceType: 'primary',
     wording: 'single-frame stopping',
+    reading: { href: '/classical/motion-planning/#navigation-is-scored-by-where-the-robot-stops', label: 'Where should the robot stop?' },
   },
   {
     id: 'hugging-face-robotics-data-counts',
@@ -1997,7 +2036,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'State of Open Source on Hugging Face, Fall 2026 (30 Nov 2026)',
     sourceType: 'primary',
     wording: 'each saw more than 900,000 downloads',
-    reading: { href: '/data-hardware/datasets/#who-performed-the-recorded-actions', label: 'The largest new releases record people' },
+    reading: { href: '/data-hardware/datasets/#who-performed-the-recorded-actions', label: 'Who performed the recorded actions?' },
   },
   {
     id: 'demoflow-edited-drawer',
@@ -2022,7 +2061,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Proxy2Policy, physical drawer stage breakdown (Gu and colleagues, 30 Nov 2026)',
     sourceType: 'primary',
     wording: 'Stage breakdown on physical Drawer (Tape)',
-    reading: { href: '/rl-sim2real/sim2real-transfer/#how-many-drawers-did-the-robot-close', label: 'Real-to-sim: rebuild the scene, keep the physics' },
+    reading: { href: '/rl-sim2real/sim2real-transfer/#how-many-drawers-did-the-robot-close', label: 'Compare simulated training with physical tests' },
   },
   {
     id: 'simscale-generated-objects',
@@ -2053,6 +2092,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'TwinScaler, physical and simulated results (Wang and colleagues, 30 Nov 2026)',
     sourceType: 'primary',
     wording: '300 trajectories per task',
+    reading: { href: '/rl-sim2real/sim2real-transfer/#real-to-sim-rebuild-the-scene-keep-the-physics', label: 'Compare replay accuracy with physical success' },
   },
   {
     id: 'embo-cortex',
@@ -2095,7 +2135,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Wang et al., ViSiR-Parkour, table VII (first posted 28 Nov 2026)',
     sourceType: 'primary',
     wording: 'For each method, we conducted five trials on each terrain.',
-    reading: { href: '/rl-sim2real/legged-locomotion/#can-the-robot-see-where-to-put-its-feet', label: 'Each quadruped result removed hand engineering' },
+    reading: { href: '/rl-sim2real/legged-locomotion/#can-the-robot-see-where-to-put-its-feet', label: 'How does a robot choose a foothold?' },
   },
   {
     id: 'subterra-tunnel-coverage',
@@ -2132,6 +2172,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'RoboExpand, physical policy trials, table 4 (Luo and colleagues, submitted 26 Nov 2026, revised 3 Dec)',
     sourceType: 'primary',
     wording: '80 demonstrations per task',
+    reading: { href: '/data-hardware/data-bottleneck/#choosing-data-can-beat-adding-data', label: 'How did generated demonstrations compare with real ones?' },
   },
   {
     id: 'lute-retail-picking',
@@ -2150,7 +2191,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       sourceType: 'primary',
       wording: 'we have raised $20M in seed funding',
     }],
-    reading: { href: '/data-hardware/teleop-rigs/#which-robots-got-help', label: 'Leader arms record in the robot’s own joints' },
+    reading: { href: '/frontier/reliability-gap/#operator-queue', label: 'What happens when several robots need help at once?' },
   },
   {
     id: 'support2sim-supports',
@@ -2163,7 +2204,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Chopra and colleagues, Support2Sim, table 2 (24 Nov 2026)',
     sourceType: 'primary',
     wording: 'Cumulative ablation on 16 contact-rich scenes with 10-second rollouts.',
-    reading: { href: '/world-models/generative-sim/#what-is-holding-up-the-spoon', label: 'Inferred supports keep reconstructed objects in place' },
+    reading: { href: '/world-models/generative-sim/#what-is-holding-up-the-spoon', label: 'What is holding up the spoon?' },
   },
   {
     id: 'ego2real-glove-contact',
@@ -2176,7 +2217,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Bao and colleagues, Ego2Real, physical trials in table 2 (24 Nov 2026)',
     sourceType: 'primary',
     wording: 'A score of 4 counts as a success.',
-    reading: { href: '/frontier/dexterity/#whose-fingers-felt-the-bottle', label: 'The bet on touch: feel contact before it moves the object' },
+    reading: { href: '/frontier/dexterity/#whose-fingers-felt-the-bottle', label: 'How glove contact changed bottle handovers' },
   },
   {
     id: 'reset-cup-table',
@@ -2201,7 +2242,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'O-ID on modular repairs and its planned factory trials (24 Nov 2026)',
     sourceType: 'primary',
     wording: '2027年初頭には工場での実証導入の開始を目指しています',
-    reading: { href: '/data-hardware/industrial-deployment/#when-did-the-repaired-station-make-its-next-good-part', label: 'Clearing time decides payback' },
+    reading: { href: '/data-hardware/industrial-deployment/#when-did-the-repaired-station-make-its-next-good-part', label: 'When does a repaired station return to production?' },
   },
   {
     id: 'inbolt-wrist-vision',
@@ -2214,7 +2255,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'Universal Robots and Inbolt, Gen 7 integration at SPS (24 Nov 2026)',
     sourceType: 'primary',
     wording: 'the Inbolt camera is directly connected to the robot at the tool flange',
-    reading: { href: '/classical/active-perception-in-clutter/#what-can-the-next-view-reveal', label: 'A new view fills space that depth left unknown' },
+    reading: { href: '/classical/active-perception-in-clutter/#what-can-the-next-view-reveal', label: 'What can the next view reveal?' },
   },
   {
     id: 'waymo-freeway-pause',
@@ -2231,6 +2272,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       ...WAYMO_FREEWAYS,
       wording: 'temporarily restricted freeway operations across our other operating markets',
     }],
+    reading: { href: '/adjacent/autonomous-vehicles/#robotaxis-run-at-scale', label: 'Compare recalls and operating restrictions' },
   },
   {
     id: 'genesis-ai-series-a',
@@ -2265,6 +2307,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     ...ISO_13482,
     wording:
       '50.60 2026-11-11 Close of voting. Proof returned by secretariat | 60.00 2026-11-11 International Standard under publication | Final production steps (up to seven weeks). Will replace ISO 13482:2014',
+    reading: { href: '/frontier/safety-and-assurance/#has-the-humanoid-standard-taken-effect', label: 'Compare the stages of robot standards' },
   },
   {
     id: 'gemini-robotics-2-5',
@@ -2276,6 +2319,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     ...GEMINI_2_5,
     wording:
       'Gemini Robotics 2.5 is rolling out to our robotics partners. | Compared to previous baselines, Gemini Robotics 2.5 achieves a 30% to 100% higher success rate depending on the type of task | During a real-world proof-of-concept on Mercedes-Benz production lines, our models helped Apptronik’s Apollo 2 humanoid pick and pack automotive parts with a 96% success rate.',
+    reading: { href: '/manipulation/gemini-robotics/#one-checkpoint-drives-several-robot-bodies', label: 'Which robots share a checkpoint?' },
   },
   {
     id: 'mofcom-2026-58-pause',
@@ -2330,6 +2374,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     wording:
       'We present AMP1, a reference harness that runs unchanged across single-arm, bimanual, and mobile manipulation. | On RoboLab-120, AMP1 reaches an 85.6\\% success rate zero-shot | The agent succeeds zero-shot in 104 of 108 real-world trials spanning twelve tasks and three robot instances',
     alsoCited: [{ ...AMP1_PROJECT, wording: AMP1_PROJECT_WORDING }],
+    reading: { href: '/manipulation/gemini-robotics/#reasoning-models-face-safety-benchmarks-and-an-outside-test', label: 'What did Apple test in simulation?' },
   },
   {
     id: 'centcom-unmanned-systems',
@@ -2375,6 +2420,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'RoboJev robot success detection (Chen, 24 Oct 2026)',
     sourceType: 'primary',
     wording: '268 held-out episodes',
+    reading: { href: '/data-hardware/evaluation-crisis/#the-scorer-is-part-of-the-result', label: 'How did RoboJev score on unfamiliar setups?' },
   },
 ];
 

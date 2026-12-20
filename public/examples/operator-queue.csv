@@ -1,0 +1,13 @@
+example,operators,robot,request_min,operator,help_start_min,resume_min,wait_min,service_min,stopped_min
+spaced,1,A,0,1,0,2,0,2,2
+spaced,1,B,15,1,15,17,0,2,2
+spaced,1,C,30,1,30,32,0,2,2
+spaced,1,D,45,1,45,47,0,2,2
+simultaneous,1,A,0,1,0,2,0,2,2
+simultaneous,1,B,0,1,2,4,2,2,4
+simultaneous,1,C,0,1,4,6,4,2,6
+simultaneous,1,D,0,1,6,8,6,2,8
+simultaneous,2,A,0,1,0,2,0,2,2
+simultaneous,2,B,0,2,0,2,0,2,2
+simultaneous,2,C,0,1,2,4,2,2,4
+simultaneous,2,D,0,2,2,4,2,2,4

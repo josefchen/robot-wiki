@@ -20,6 +20,8 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-20', domain: 'frontier', slug: 'reliability-gap', note: 'How long does the fourth robot wait for help?' },
+  { date: '2026-12-20', domain: 'data-hardware', slug: 'teleop-rigs', note: 'Which robots were missing from the wait times?' },
   { date: '2026-12-19', domain: 'data-hardware', slug: 'warehouse-robots', note: 'Why the faster pickup can delay the truck.' },
   { date: '2026-12-19', domain: 'data-hardware', slug: 'industrial-deployment', note: 'Who pays when a packing station sits idle?' },
   { date: '2026-12-19', domain: 'data-hardware', slug: 'data-market', note: 'Why data sellers want to run robots.' },

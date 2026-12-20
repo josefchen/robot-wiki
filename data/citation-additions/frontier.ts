@@ -7,6 +7,13 @@ import type { Citation } from '../schemas/citation.ts';
 
 export const ADDITIONS: Citation[] = [
   {
+    id: 'trustintervene-2026',
+    title: 'TrustIntervene: Certified Interventions via World Modeling for Real-Robot Agentic Reinforcement Learning',
+    authors: ['Zeyi Liu', 'Kexian Li', 'Yicong Ye', 'Yudong Lin', 'Haoyuan Deng', 'Hongye Cao', 'Chunhua Yang', 'Weihua Gui', 'Keke Huang', 'Ziwei Wang'],
+    year: 2026, venue: 'arXiv preprint, Tables 1 and S1', arxiv: '2612.26920',
+    url: 'https://arxiv.org/abs/2612.26920v1', type: 'paper',
+  },
+  {
     id: 'robomme-2026', title: 'RoboMME: Benchmarking and Understanding Memory for Robotic Generalist Policies',
     authors: ['Yinpei Dai', 'Hongze Fu', 'Jayjun Lee', 'Yuejiang Liu', 'Haoran Zhang', 'Jianing Yang', 'Chelsea Finn', 'Nima Fazeli', 'Joyce Chai'],
     year: 2026, venue: 'arXiv preprint', arxiv: '2603.04639',
