@@ -62,7 +62,7 @@
     },
     "data-hardware/actuators-and-motors": {
       "published": "2026-12-16T03:48:44Z",
-      "modified": "2026-12-16T03:48:44Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "data-hardware/data-bottleneck": {
       "published": "2026-08-09T19:01:27Z",
@@ -194,7 +194,7 @@
     },
     "manipulation/knowledge-insulation": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-16T02:41:40Z"
+      "modified": "2026-12-20T16:48:55Z"
     },
     "manipulation/mobile-manipulation": {
       "published": "2026-12-16T03:48:44Z",
@@ -278,7 +278,7 @@
     },
     "world-models/jepa": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-18T16:09:16Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "world-models/latent-dynamics": {
       "published": "2026-08-08T21:15:16Z",
@@ -299,28 +299,28 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-20T01:16:42Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/manipulation/": {
-      "modified": "2026-12-19T16:03:00Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/classical/": {
-      "modified": "2026-12-19T16:03:00Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/rl-sim2real/": {
-      "modified": "2026-12-19T16:03:00Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/world-models/": {
-      "modified": "2026-12-19T16:03:00Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/frontier/": {
-      "modified": "2026-12-19T16:03:00Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/data-hardware/": {
-      "modified": "2026-12-19T16:03:00Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/adjacent/": {
-      "modified": "2026-12-19T16:03:00Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/now/": {
       "modified": "2026-12-20T01:30:39Z"
@@ -341,46 +341,46 @@
       "modified": "2026-12-16T04:07:31Z"
     },
     "/companies/figure-ai/": {
-      "modified": "2026-12-20T01:16:42Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/companies/tesla-optimus/": {
-      "modified": "2026-12-20T01:16:42Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/companies/agility-robotics/": {
-      "modified": "2026-12-20T01:16:42Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/companies/apptronik/": {
-      "modified": "2026-12-20T01:16:42Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/companies/boston-dynamics/": {
-      "modified": "2026-12-20T01:16:42Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/companies/physical-intelligence/": {
-      "modified": "2026-12-20T01:16:42Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/companies/nvidia/": {
-      "modified": "2026-12-20T01:16:42Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/companies/skild-ai/": {
-      "modified": "2026-12-20T01:16:42Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/companies/1x/": {
-      "modified": "2026-12-20T01:16:42Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/companies/agibot/": {
-      "modified": "2026-12-20T01:16:42Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/companies/galbot/": {
-      "modified": "2026-12-20T01:16:42Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/companies/fourier/": {
-      "modified": "2026-12-20T01:16:42Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/companies/ubtech/": {
-      "modified": "2026-12-20T01:16:42Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/how-robots-work/": {
-      "modified": "2026-12-16T02:49:56Z"
+      "modified": "2026-12-20T16:59:47Z"
     },
     "/glossary/": {
       "modified": "2026-12-19T16:12:00Z"
@@ -392,16 +392,16 @@
       "modified": "2026-12-16T05:00:47Z"
     },
     "/changes/": {
-      "modified": "2026-12-20T01:16:42Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"
     },
     "/about/": {
-      "modified": "2026-12-19T16:03:00Z"
+      "modified": "2026-12-20T16:56:32Z"
     },
     "/a-z/": {
-      "modified": "2026-12-19T16:03:00Z"
+      "modified": "2026-12-20T16:56:32Z"
     }
   }
 }

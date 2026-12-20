@@ -44,7 +44,7 @@
     "minutes": 8
   },
   "manipulation/knowledge-insulation": {
-    "words": 958,
+    "words": 1078,
     "minutes": 5
   },
   "manipulation/robot-learning-roadmap": {
@@ -128,7 +128,7 @@
     "minutes": 9
   },
   "world-models/jepa": {
-    "words": 1507,
+    "words": 1567,
     "minutes": 8
   },
   "world-models/generative-sim": {
@@ -192,8 +192,8 @@
     "minutes": 6
   },
   "data-hardware/actuators-and-motors": {
-    "words": 1240,
-    "minutes": 6
+    "words": 1376,
+    "minutes": 7
   },
   "data-hardware/warehouse-robots": {
     "words": 995,
