@@ -1,3 +1,4 @@
+import { capturePostHog, type PostHogConfig } from './posthog';
 import { SITE_URL } from './site';
 
 export const MEASUREMENT_ID = 'G-N5TSE5MD12';
@@ -97,7 +98,7 @@ const AD_CONSENT = { ad_storage: 'denied', ad_user_data: 'denied', ad_personaliz
  * Keep the tag in a blank same-origin document with no forms, history changes,
  * or search string. Only the explicit messages below enter its data layer.
  */
-export function startMeasurement() {
+export function startMeasurement(posthog?: PostHogConfig | null) {
   const frame = document.createElement('iframe');
   frame.title = 'Google Analytics';
   frame.src = '/analytics.htm';
@@ -114,6 +115,11 @@ export function startMeasurement() {
     if (!active) return;
     if (send) send(...args);
     else pending.push(args);
+  }
+  function record(name: ReaderAction | 'page_view') {
+    if (!active || !current) return;
+    enqueue('event', name, current);
+    if (posthog) capturePostHog(posthog, name === 'page_view' ? '$pageview' : name, current);
   }
   frame.onload = () => {
     const target = frame.contentWindow as TagWindow | null;
@@ -139,7 +145,7 @@ export function startMeasurement() {
 
   return {
     view() {
-      if (path === location.pathname) return;
+      if (!active || path === location.pathname) return;
       path = location.pathname;
       const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
       const published = new URL(canonical?.href || '/404/', SITE_URL);
@@ -148,12 +154,12 @@ export function startMeasurement() {
       if (current) next.page_referrer = current.page_location.split('?')[0];
       current = next;
       enqueue('set', current);
-      enqueue('event', 'page_view', current);
+      record('page_view');
       const action = arrival();
-      if (action) enqueue('event', action, current);
+      if (action) record(action);
     },
     action(name: ReaderAction) {
-      if (current && ACTIONS.includes(name)) enqueue('event', name, current);
+      if (ACTIONS.includes(name)) record(name);
     },
     stop() {
       active = false;

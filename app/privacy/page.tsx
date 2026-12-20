@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { MeasurementChoice } from '@/components/analytics/measurement-choice';
+import { POSTHOG } from '@/lib/measurement-config';
 import { ENABLE_ANALYTICS } from '@/lib/site';
 import { Breadcrumbs } from '@/components/article/breadcrumbs';
 import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
@@ -42,10 +43,11 @@ export default function PrivacyPage() {
           Privacy
         </h1>
         <p className="mt-5 font-serif text-base leading-[1.62] text-text">
-          Robot Wiki counts visits with Vercel Web Analytics. Google Analytics is
-          optional. Change the cookie choice for this browser here at any time.
+          Robot Wiki counts visits with Vercel Web Analytics. {POSTHOG
+            ? 'Google Analytics and PostHog are optional.'
+            : 'Google Analytics is optional.'} Change your choice for this browser at any time.
         </p>
-        {ENABLE_ANALYTICS ? <MeasurementChoice settings /> : null}
+        {ENABLE_ANALYTICS ? <MeasurementChoice settings both={!!POSTHOG} /> : null}
         <p className="mt-3 text-sm text-text-dim">
           Last updated <time dateTime="2026-12-20">December 20, 2026</time>
         </p>
@@ -72,13 +74,22 @@ export default function PrivacyPage() {
       </section>
 
       <section aria-labelledby="google-heading" className="mt-16">
-        <h2 id="google-heading" className={heading}>Optional Google Analytics</h2>
+        <h2 id="google-heading" className={heading}>Optional {POSTHOG ? 'analytics' : 'Google Analytics'}</h2>
         <p className={prose}>
           If allowed, Google Analytics uses first-party cookies to recognize visits
           from this browser. We set a 90-day cookie lifetime. Google receives page
           addresses, the referring site, device and session information, and
           selected campaign labels such as the source of a newsletter link.
         </p>
+        {POSTHOG ? (
+          <p className={prose}>
+            PostHog receives the page path, referring site, campaign labels and
+            actions listed below. A random ID in this tab links actions until you
+            close the tab or go 30 minutes without a recorded action. We do not
+            record your screen or build a reader profile.{' '}
+            <a href="https://posthog.com/privacy" className="ink-link">PostHog privacy policy</a>
+          </p>
+        ) : null}
         <p className={prose}>
           We count actions such as following a finding to a guide, using a figure,
           opening a source, copying a result or section link, or requesting a download.
@@ -86,8 +97,9 @@ export default function PrivacyPage() {
           terms, form contents and calculator settings. Advertising features are off.
         </p>
         <p className={prose}>
-          The browser saves the choice locally. Declining stops Google Analytics
-          here and clears its cookies. Earlier counts remain. After some internal
+          The browser saves the choice locally. Declining stops {POSTHOG
+            ? 'both tools and clears the tab ID and Google cookies.'
+            : 'Google Analytics and clears its cookies.'} Earlier counts remain. After some internal
           clicks, this tab briefly stores the destination path to confirm arrival.
           It expires after 30 seconds. Read{' '}
           <a href="https://policies.google.com/technologies/partner-sites" className="ink-link">
@@ -106,7 +118,7 @@ export default function PrivacyPage() {
           Analytics is off on local and preview builds.
         </p>
         <p className="mt-4 font-sans text-sm leading-relaxed text-text-dim">
-          Questions go through the same channel as corrections; see the{' '}
+          Send questions through the corrections channel in our{' '}
           <Link
             data-brand-control-id="control:link-focus"
             href="/editorial-policy/"
