@@ -151,12 +151,14 @@ describe('SearchInterface', () => {
     const user = userEvent.setup();
     render(
       <SearchInterface
+        loadStructured={structuredClientWith(async () => [])}
         loadClient={clientWith(() => Promise.resolve([]))}
         debounceMs={0}
       />,
     );
     await user.type(screen.getByRole('searchbox', { name: INPUT_NAME }), 'zzqx');
-    expect(await screen.findByText(/no matching wiki pages/i)).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: /A–Z index/i })).toBeVisible();
+    expect(screen.getByRole('status')).toHaveTextContent('zzqx');
   });
 
   it('returns to the idle state when the query is cleared', async () => {

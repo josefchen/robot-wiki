@@ -46,6 +46,7 @@ export default function SearchPage() {
     title: row.what,
     date: formatShortDate(row.date),
     source: row.sourceTitle,
+    limitation: row.doesNotMean + '.',
   }));
   return (
     // The search sheet is the route's representative surface and declares

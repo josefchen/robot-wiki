@@ -397,16 +397,28 @@ test.describe('structured search on the static export', () => {
     await expect(row).toContainText('DROID');
   });
 
-  test('no-match query shows empty notes in both groups', async ({
+  test('a named research result opens directly in the archive', async ({ page }) => {
+    await page.goto(`${BASE}/search/?q=RoboHome`);
+    const finding = page.getByRole('link', { name: /RoboHome released code/ });
+    await expect(finding).toHaveAttribute('href', '/now/#news-robohome-scenes');
+    await expect(page.locator('[data-search-empty]')).toHaveCount(0);
+    await finding.press('Enter');
+    const row = page.locator('#news-robohome-scenes');
+    await expect(row).toBeInViewport();
+    await expect(row).toContainText('7 of 20');
+  });
+
+  test('no-match query offers recovery without duplicate empty groups', async ({
     page,
   }) => {
     await page.goto(`${BASE}/search`);
     await typeQuery(page, 'zzqxzzqxzz');
     await waitForSettled(page);
-    await expect(page.getByText(/no matching wiki pages/i)).toBeVisible();
-    await expect(
-      page.getByText(/no matching companies, methods or datasets/i),
-    ).toBeVisible();
+    const empty = page.locator('main [data-search-empty]');
+    await expect(empty).toContainText('zzqxzzqxzz');
+    await expect(empty.getByRole('link', { name: /A–Z index/i })).toBeVisible();
+    await expect(page.getByText(/no matching wiki pages|no matching companies/i)).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'All types' })).toHaveCount(0);
     await expect(page.getByText(/searching/i)).toHaveCount(0);
     await expect(page.locator('[data-search-result]')).toHaveCount(0);
   });

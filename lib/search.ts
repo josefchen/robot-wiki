@@ -29,7 +29,7 @@ export type SearchHit = {
   source?: QuestionSource;
 };
 
-export type SearchFinding = Pick<SearchHit, 'title' | 'url'> & { date: string; source: string };
+export type SearchFinding = Pick<SearchHit, 'title' | 'url'> & { date: string; source: string; limitation: string };
 
 /**
  * Keep a dated record together. Both words of "Veho Boston" must occur in
@@ -44,11 +44,12 @@ export function matchingFindings(query: string, findings: readonly SearchFinding
     return terms.every(term => words.has(term));
   });
   if (matches.length > 3) return [];
-  return matches.map(({ url, title, date, source }) => ({
-    url,
-    title,
-    excerpt: escapeExcerpt(`Robotics now, ${date}. ${source}`),
-  }));
+  return matches.map(({ url, title, date, source, limitation }) => {
+    // If a name appears only in the reference, show why the finding matched.
+    const named = terms.every(term => tokenize(title).includes(term));
+    const excerpt = named ? `Robotics now, ${date}. ${limitation}` : source;
+    return { url, title, excerpt: escapeExcerpt(excerpt) };
+  });
 }
 
 /** Minimal search backend contract. Pagefind satisfies it for prose. */

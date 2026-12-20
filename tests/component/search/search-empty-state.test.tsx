@@ -184,7 +184,7 @@ describe('empty state (b): both groups empty', () => {
     expect(recovery).toHaveFocus();
   });
 
-  it('keeps the per-group notes, so each group still says what it found', async () => {
+  it('announces an empty result once without empty groups or filters', async () => {
     const user = userEvent.setup();
     render(
       <SearchInterface
@@ -197,12 +197,11 @@ describe('empty state (b): both groups empty', () => {
       screen.getByRole('searchbox', { name: INPUT_NAME }),
       'zzqxzzqx',
     );
-    expect(
-      await screen.findByText(/no matching wiki pages/i),
-    ).toBeInTheDocument();
-    expect(
-      await screen.findByText(/no matching companies, methods or datasets/i),
-    ).toBeInTheDocument();
+    await screen.findByRole('link', { name: /A–Z index/i });
+    expect(await screen.findByRole('status')).toHaveTextContent(/no wiki pages, companies, methods or datasets found/i);
+    expect(screen.queryByText(/no matching wiki pages/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/no matching companies, methods or datasets/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'All types' })).not.toBeInTheDocument();
   });
 });
 

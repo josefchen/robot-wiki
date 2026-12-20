@@ -17,6 +17,7 @@ import {
   createPagefindClient,
   createRequestSequencer,
   matchingFindings,
+  RESULT_LIMIT,
   type SearchFinding,
   type SearchClient,
   type SearchHit,
@@ -124,8 +125,9 @@ export function SearchInterface({
   const paper = arxivPaper(trimmed);
   const explicitPaperId = paper?.id;
   const paperId = explicitPaperId ?? (result?.query === trimmed ? result.paperId : undefined);
-  // A native fragment navigation opens the closed archive even before hydration.
-  const PageResultLink = paperId || result?.hits.some(hit => hit.url.startsWith('/now/#news-')) ? 'a' : IntentLink;
+  // Native fragment navigation opens the closed archive even before hydration.
+  const hasFindings = result?.hits.some(hit => hit.url.startsWith('/now/#news-'));
+  const PageResultLink = paperId || hasFindings ? 'a' : IntentLink;
   const [attempt, setAttempt] = useState(0);
 
   // Status is derived, never mirrored: idle when the query is empty,
@@ -240,10 +242,14 @@ export function SearchInterface({
           return structuredRef.current.search(trimmed);
         })().then(structured => ({ structured, structuredFailed: false }), () => ({ structured: [], structuredFailed: true })),
       ]).then(([prose, directory]) => {
-        // Keep existing article and paper rankings. A named finding fills
-        // an empty page result even if fuzzy company matches are present.
-        const hits = findings && !prose.proseFailed && !prose.hits.length
-          ? matchingFindings(trimmed, findings) : prose.hits;
+        // Preserve article order. A single exact news match can accompany
+        // an article. Show multiple dated records only if no page matched.
+        const hits = [...prose.hits];
+        if (findings && !prose.proseFailed) {
+          const matches = matchingFindings(trimmed, findings);
+          if (!hits.length) hits.push(...matches);
+          else if (matches.length === 1 && hits.length < RESULT_LIMIT) hits.splice(1, 0, matches[0]);
+        }
         ordinary = { ...initial, ...prose, ...directory, hits };
         showOrdinary();
       });
@@ -405,12 +411,10 @@ export function SearchInterface({
       </form>
 
       <p
-        role="status"
-        aria-live="polite"
         data-search-empty={siteEmpty ? '' : undefined}
         className="mt-4 max-w-[65ch] wrap-anywhere text-[15px] leading-relaxed text-text-dim"
       >
-        {statusText}
+        <span role="status" aria-live="polite">{statusText}</span>
         {siteEmpty && (
           <>
             {paperId ? '. Try the paper title or browse ' : '. Try a shorter search or browse '}
@@ -527,8 +531,7 @@ export function SearchInterface({
             ) : null}
           </ResultsGroup>
 
-          {!paperId && !(settled && !structuredFailed && !structuredAll.length &&
-            hits.some(hit => hit.url.startsWith('/now/#news-'))) && <ResultsGroup
+          {!paperId && !(settled && !structuredFailed && !structuredAll.length && hasFindings) && <ResultsGroup
             id="structured"
             heading="Companies, methods and datasets"
             count={status === 'done' ? structuredHits.length : undefined}

@@ -3,6 +3,7 @@ import {
   contentPhraseWeight,
   createRequestSequencer,
   isGenuineHit,
+  matchingFindings,
   RESULT_LIMIT,
   searchPagefind,
   titleWeight,
@@ -14,6 +15,31 @@ import {
 function fakeResult(data: PagefindResultData): PagefindResult {
   return { data: () => Promise.resolve(data) };
 }
+
+describe('matchingFindings', () => {
+  const item = {
+    url: '/now/#news-robohome-scenes',
+    title: 'RoboHome furnishes rooms.',
+    date: '1 Dec 2026',
+    source: 'RoboParty <dataset> & evaluation',
+    limitation: 'Only five plans are included.',
+  };
+  const rows = [item, { ...item, title: 'A robot carries boxes.', source: 'Shipping Trial' }];
+
+  it('matches a whole project or source name and treats the source as text', () => {
+    expect(matchingFindings('robohome', rows)).toEqual([{
+      url: item.url, title: item.title, excerpt: 'Robotics now, 1 Dec 2026. Only five plans are included.',
+    }]);
+    expect(matchingFindings('roboparty rooms', rows)[0].excerpt).toBe('RoboParty &lt;dataset&gt; &amp; evaluation');
+  });
+
+  it('does not combine records or turn a broad term into a stream of news', () => {
+    for (const query of ['RoboHome boxes', '2026', 'robo', '???', 'ro']) {
+      expect(matchingFindings(query, rows)).toEqual([]);
+    }
+    expect(matchingFindings('rooms', Array(5).fill(item))).toEqual([]);
+  });
+});
 
 describe('toSearchHits', () => {
   it('opens the question a reader named without borrowing the previous lesson', async () => {
