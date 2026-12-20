@@ -56,6 +56,6 @@ test('the 4 December market entry takes a keyboard reader to the original thesis
   const closed = page.locator('#what-changed details:not([open])').filter({ has: story });
   if (await closed.count()) await closed.locator('summary').press('Enter');
   await expect(story.getByRole('link', { name: /Yoni Rechtman on incidental data producers/ })).toHaveAttribute('href', 'https://99d.substack.com/p/building-an-incidental-producer');
-  await story.getByRole('link', { name: 'Most sellers record people' }).press('Enter');
+  await story.getByRole('link', { name: 'Who buys existing footage?' }).press('Enter');
   await expect(page.getByRole('heading', { name: 'Most sellers record people' })).toBeInViewport();
 });

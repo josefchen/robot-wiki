@@ -10,7 +10,7 @@ export function SourceTypeMark({ type, className }: { type: SourceType | 'comput
   return (
     <span
       data-source-mark={type}
-      className={cx('whitespace-nowrap font-mono text-[12px] leading-none text-text-dim', className)}
+      className={cx('whitespace-nowrap text-[13px] leading-none text-text-dim', className)}
     >
       {type}
     </span>
