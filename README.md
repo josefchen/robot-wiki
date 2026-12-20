@@ -44,6 +44,19 @@ has a worked packing example and a blank copy. Use totals for the same job
 and acceptance rule. Both sheets work offline. Regenerate the file with
 `uv run scripts/generate-site-comparison.py`.
 
+## Read a guide as data
+
+Open [the JEPA guide as JSON](https://robot-wiki.com/agents/world-models/jepa.json)
+or use `/agents/{domain}/{slug}.json` for any published guide. The
+[complete download](https://robot-wiki.com/agents/guides.json) contains the
+same guides in `guides`, with a format version and license.
+
+Each guide gives its review date and sections of text and tables. Interactive
+controls and illustrations stay on the website. In a section, `[1]` points
+to `sources[0]`. Additional links can lead to the exact table or figure.
+An empty list means no sources were extracted for that section. Cite the
+section URL, check the original sources and credit Robot Wiki under CC BY 4.0.
+
 ## Keep a bibliography
 
 At the end of any guide, select **Download sources** in References.

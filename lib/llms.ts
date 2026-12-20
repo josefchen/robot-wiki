@@ -66,6 +66,10 @@ function companySourcesGuide(siteUrl: string): string {
   return `Look up a company in the [market map source index](${siteUrl}/company-sources.json). Each entry links to its market map record and lists its sources in the order shown there.`;
 }
 
+function guideSections(siteUrl: string): string {
+  return `Read [guide sections with sources](${siteUrl}/agents/guides.json) or one guide at \`/agents/{domain}/{slug}.json\`. In each section, [1] means the first item in its own sources. Cite the section URL and check the original work.`;
+}
+
 /** Prose with inline markup unwrapped and each citation kept as a marker. */
 function proseText(block: string): string {
   return block
@@ -136,6 +140,8 @@ export function buildLlmsTxt(input: LlmsInput): string {
   const lines = [`# ${input.siteName}`, '', `> ${input.descriptor}`, ''];
   lines.push(
     `Every article cites its primary sources inline. The full digest of leads and key facts is at ${input.siteUrl}/llms-full.txt.`,
+    '',
+    guideSections(input.siteUrl),
     '',
     paperIndexGuide(input.siteUrl),
     '',
@@ -257,7 +263,7 @@ function questionSources(input: LlmsInput, article: LlmsArticle): string[] {
 /** `/llms-full.txt`: each published article's lead and key facts with sources. */
 export function buildLlmsFullTxt(input: LlmsInput): string {
   const sourceGuide = [`# ${input.siteName}: leads and key facts`, '', `> ${input.descriptor}`, ''];
-  sourceGuide.push(paperIndexGuide(input.siteUrl), '', companySourcesGuide(input.siteUrl), '');
+  sourceGuide.push(guideSections(input.siteUrl), '', paperIndexGuide(input.siteUrl), '', companySourcesGuide(input.siteUrl), '');
   const articles: string[] = [];
   for (const domain of input.domains) {
     for (const article of input.articles.filter((entry) => entry.domain === domain.id)) {
