@@ -29,6 +29,28 @@ export type SearchHit = {
   source?: QuestionSource;
 };
 
+export type SearchFinding = Pick<SearchHit, 'title' | 'url'> & { date: string; source: string };
+
+/**
+ * Keep a dated record together. Both words of "Veho Boston" must occur in
+ * one record. Do not turn a general query into a list of recent headlines.
+ */
+export function matchingFindings(query: string, findings: readonly SearchFinding[]): SearchHit[] {
+  const terms = tokenize(query);
+  if (!terms.length || !terms.some(term => /\p{L}/u.test(term)) ||
+      (terms.length === 1 && terms[0].length < 4)) return [];
+  const matches = findings.filter(({ title, source }) => {
+    const words = new Set(tokenize(title + ' ' + source));
+    return terms.every(term => words.has(term));
+  });
+  if (matches.length > 3) return [];
+  return matches.map(({ url, title, date, source }) => ({
+    url,
+    title,
+    excerpt: escapeExcerpt(`Robotics now, ${date}. ${source}`),
+  }));
+}
+
 /** Minimal search backend contract. Pagefind satisfies it for prose. */
 export interface SearchClient {
   search(query: string): Promise<SearchHit[]>;

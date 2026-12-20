@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { SearchInterface } from '@/components/search/search-interface';
+import { formatShortDate } from '@/lib/market-map';
+import { developmentId, developmentsNewestFirst } from '@/lib/now';
 import { materialAttributes } from '@/lib/site-materials';
 import { ENABLE_ANALYTICS } from '@/lib/site';
 import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
@@ -38,6 +40,13 @@ export const metadata: Metadata = {
  * required because SearchInterface reads ?q= from the URL.
  */
 export default function SearchPage() {
+  // Only this page needs the small lookup of headlines and source titles.
+  const findings = developmentsNewestFirst().map(row => ({
+    url: `/now/#${developmentId(row)}`,
+    title: row.what,
+    date: formatShortDate(row.date),
+    source: row.sourceTitle,
+  }));
   return (
     // The search sheet is the route's representative surface and declares
     // its material.
@@ -64,14 +73,13 @@ export default function SearchPage() {
         Search
       </h1>
       <p className="page-lead mt-[30px]">
-        Search the articles, methods, companies and datasets. Queries run in
-        your browser.
+        Search articles, news, companies, methods and datasets. Queries run in your browser.
       </p>
       <noscript>
         <p className="mt-4"><Link className="ink-link" href="/a-z/#article-questions">Browse article questions in the A–Z index</Link></p>
       </noscript>
       <Suspense fallback={null}>
-        <SearchInterface analyticsEnabled={ENABLE_ANALYTICS} />
+        <SearchInterface analyticsEnabled={ENABLE_ANALYTICS} findings={findings} />
       </Suspense>
     </div>
   );

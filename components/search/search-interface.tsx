@@ -16,6 +16,8 @@ import { IntentLink } from '@/components/ui/intent-link';
 import {
   createPagefindClient,
   createRequestSequencer,
+  matchingFindings,
+  type SearchFinding,
   type SearchClient,
   type SearchHit,
 } from '@/lib/search';
@@ -45,6 +47,7 @@ type SearchOutcome = {
 };
 
 type SearchInterfaceProps = {
+  findings?: readonly SearchFinding[];
   analyticsEnabled?: boolean;
   /** Test seam: override the production Pagefind loader. */
   loadClient?: () => Promise<SearchClient>;
@@ -80,6 +83,7 @@ const ENTITY_TYPE_LABEL: Record<EntityType, string> = {
  * an index that could not load has not answered the query.
  */
 export function SearchInterface({
+  findings,
   analyticsEnabled = false,
   loadClient = createPagefindClient,
   loadStructured = createStructuredSearchClient,
@@ -120,7 +124,8 @@ export function SearchInterface({
   const paper = arxivPaper(trimmed);
   const explicitPaperId = paper?.id;
   const paperId = explicitPaperId ?? (result?.query === trimmed ? result.paperId : undefined);
-  const PageResultLink = paperId ? 'a' : IntentLink;
+  // A native fragment navigation opens the closed archive even before hydration.
+  const PageResultLink = paperId || result?.hits.some(hit => hit.url.startsWith('/now/#news-')) ? 'a' : IntentLink;
   const [attempt, setAttempt] = useState(0);
 
   // Status is derived, never mirrored: idle when the query is empty,
@@ -235,12 +240,16 @@ export function SearchInterface({
           return structuredRef.current.search(trimmed);
         })().then(structured => ({ structured, structuredFailed: false }), () => ({ structured: [], structuredFailed: true })),
       ]).then(([prose, directory]) => {
-        ordinary = { ...initial, ...prose, ...directory };
+        // Keep existing article and paper rankings. A named finding fills
+        // an empty page result even if fuzzy company matches are present.
+        const hits = findings && !prose.proseFailed && !prose.hits.length
+          ? matchingFindings(trimmed, findings) : prose.hits;
+        ordinary = { ...initial, ...prose, ...directory, hits };
         showOrdinary();
       });
     }, debounceMs);
     return () => clearTimeout(timer);
-  }, [trimmed, explicitPaperId, attempt, debounceMs, loadClient, loadStructured, router]);
+  }, [trimmed, explicitPaperId, attempt, debounceMs, loadClient, loadStructured, router, findings]);
 
   function resetToIdle() {
     sequencerRef.current.invalidate();
@@ -398,9 +407,16 @@ export function SearchInterface({
       <p
         role="status"
         aria-live="polite"
-        className="mt-4 max-w-[70ch] wrap-anywhere font-mono text-xs text-text-dim"
+        data-search-empty={siteEmpty ? '' : undefined}
+        className="mt-4 max-w-[65ch] wrap-anywhere text-[15px] leading-relaxed text-text-dim"
       >
         {statusText}
+        {siteEmpty && (
+          <>
+            {paperId ? '. Try the paper title or browse ' : '. Try a shorter search or browse '}
+            <Link href="/a-z" data-brand-control-id="control:link-focus" className="ink-link">the A–Z index</Link>.
+          </>
+        )}
       </p>
 
       {settled && result?.paperTitlesFailed ? (
@@ -444,32 +460,7 @@ export function SearchInterface({
         </div>
       ) : null}
 
-      {/* The site-wide empty state, raised only when neither surface has
-          anything to show for the query with no facet applied. It names
-          both surfaces the query was run against and points at a browse
-          destination, so a reader who mistyped is not left at a dead end. */}
-      {siteEmpty ? (
-        <div
-          data-search-empty
-          className="mt-8 border-t border-border pt-6"
-        >
-          <p className="max-w-[65ch] text-sm leading-relaxed text-text-dim">
-            {paperId ? 'Try the paper title or browse ' : (
-              <>No wiki pages, companies, methods or datasets match &ldquo;{trimmed}&rdquo;. Try a shorter search or browse{' '}</>
-            )}
-            <Link
-              data-brand-control-id="control:link-focus"
-              href="/a-z"
-              className="ink-link"
-            >
-              the A–Z index
-            </Link>
-            .
-          </p>
-        </div>
-      ) : null}
-
-      {(status === 'searching' || status === 'done') && !(paperId && siteEmpty) ? (
+      {(status === 'searching' || status === 'done') && !siteEmpty ? (
         <div ref={resultsRef} className="mt-8 space-y-10">
           {settled && result?.paperId && result.paperTitle ? (
             <p className="max-w-prose text-base leading-relaxed text-text">
@@ -536,7 +527,8 @@ export function SearchInterface({
             ) : null}
           </ResultsGroup>
 
-          {!paperId && <ResultsGroup
+          {!paperId && !(settled && !structuredFailed && !structuredAll.length &&
+            hits.some(hit => hit.url.startsWith('/now/#news-'))) && <ResultsGroup
             id="structured"
             heading="Companies, methods and datasets"
             count={status === 'done' ? structuredHits.length : undefined}
