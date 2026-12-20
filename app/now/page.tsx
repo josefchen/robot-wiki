@@ -117,8 +117,12 @@ export default function NowPage() {
 
       <Section
         id="what-changed"
-        lead={`${counts.developments} developments between ${counts.developmentSpan}, with the evidence behind each one.`}
+        lead={`${counts.developments} developments between ${counts.developmentSpan}. Each date links to one finding.`}
       >
+        <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
+          <a className="ink-link" href="/now/developments.csv" download>Download the data (CSV)</a>
+          <a className="ink-link" href="/now/feed.xml">Research feed (RSS)</a>
+        </p>
         <RoboticsPosts />
         <WhatChangedTable rows={developments.slice(0, VISIBLE_DEVELOPMENTS)} labelledBy={heading('what-changed')} />
         {earlier.length ? (

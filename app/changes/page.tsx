@@ -47,9 +47,13 @@ export default function ChangesPage() {
           title={CHANGES_TITLE}
           lead="What changed in the wiki, newest first, with a link to each page"
         />
+        <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
+          <a className="ink-link" href="/changes/feed.xml">Article updates (RSS)</a>
+          <a className="ink-link" href="/feed.xml">New articles only (RSS)</a>
+        </p>
       </div>
 
-      <ol data-changes className="mt-16 list-none border-t border-text">
+      <ol data-changes className="mt-10 list-none border-t border-text">
         {rows.map((row) => (
           <li
             key={row.id}

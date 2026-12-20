@@ -4,7 +4,7 @@ import type { DeliveryGap, Development } from '@/data/now';
 import type { NowArgument, OpenQuestion, Position } from '@/data/now-debates';
 import type { SourcedEvidence } from '@/data/schemas/now-debate';
 import { formatShortDate } from '@/lib/market-map';
-import { formatGapValue } from '@/lib/now';
+import { developmentId, formatGapValue } from '@/lib/now';
 import { isSourced, positionsBySide } from '@/lib/now-debates';
 import {
   developmentReported,
@@ -92,7 +92,7 @@ export function WhatChangedTable({ rows, labelledBy }: { rows: readonly Developm
     <NowTable labelledBy={labelledBy} note={rows.some(developmentReported)}>
       <thead className="max-sm:sr-only">
         <tr>
-          <th scope="col" className={cx(HEAD, 'hidden w-[7.5rem] sm:table-cell')}>Date</th>
+          <th scope="col" className={cx(HEAD, 'w-[7.5rem]')}>Date</th>
           <th scope="col" className={HEAD}>What happened</th>
           <th scope="col" className={HEAD}>What it means</th>
           <th scope="col" className={cx(HEAD, 'hidden w-[10rem] sm:table-cell')}>Source</th>
@@ -100,12 +100,22 @@ export function WhatChangedTable({ rows, labelledBy }: { rows: readonly Developm
       </thead>
       <tbody>
         {rows.map((row) => (
-          <tr key={row.id} data-now-row={row.id} className={cx(ROW, 'max-sm:grid max-sm:grid-cols-1 max-sm:gap-2 max-sm:py-4')}>
-            <td className="hidden sm:table-cell">
-              <DateText iso={row.date} />
+          <tr
+            key={row.id}
+            id={developmentId(row)}
+            data-now-row={row.id}
+            className={cx(ROW, 'scroll-mt-20 target:bg-surface-2 max-sm:grid max-sm:grid-cols-1 max-sm:gap-2 max-sm:py-4')}
+          >
+            <td className="max-sm:p-0!">
+              <a
+                href={`#${developmentId(row)}`}
+                className="ink-link inline-block whitespace-nowrap text-sm tabular-nums"
+                aria-label={`${formatShortDate(row.date)}. Link to this finding. ${row.what}`}
+              >
+                <time dateTime={row.date}>{formatShortDate(row.date)}</time>
+              </a>
             </td>
             <td className="max-sm:p-0! max-sm:text-base max-sm:font-medium">
-              <DateText iso={row.date} className="mb-1 block sm:hidden" />
               {row.what}
               <Reported when={developmentReported(row)} />
             </td>
