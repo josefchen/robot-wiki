@@ -10,7 +10,7 @@
     "prebuild": "node scripts/prune-next-type-duplicates.ts && node scripts/prune-generated-og-shadows.ts && npm run validate:content && node scripts/check-tektur-fonts.ts && node scripts/check-og-renderer-fonts.ts",
     "build": "next build && node scripts/measure-reading-times.ts --rebuild",
     "vercel-build": "npm run build && node scripts/check-article-boxes.ts && node scripts/check-article-sources.ts",
-    "postbuild": "node scripts/prune-export-artifacts.ts && node scripts/patch-404-guard.ts && node scripts/build-search.ts && node scripts/lint-prose.ts && npm run check:figure-system && node scripts/check-seo.ts && node scripts/measure-discovery-prose.ts --check && node scripts/check-internal-links.ts && npm run generate:og-cards",
+    "postbuild": "node scripts/prune-export-artifacts.ts && node scripts/patch-404-guard.ts && node scripts/build-search.ts && node scripts/build-guide-sections.ts && node scripts/lint-prose.ts && npm run check:figure-system && node scripts/check-seo.ts && node scripts/measure-discovery-prose.ts --check && node scripts/check-internal-links.ts && npm run generate:og-cards",
     "refresh": "npm run generate:motion-tokens && npm run generate:motion-equations && npm run generate:companies && npm run generate:content-dates && npm run build",
     "pretypecheck": "node scripts/prune-next-type-duplicates.ts",
     "typecheck": "next typegen && tsc --noEmit",
