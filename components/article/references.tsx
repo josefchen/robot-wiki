@@ -19,7 +19,10 @@ import type { ResolvedReference } from '@/lib/references';
  * one "Further reading" heading instead of appearing as silent orphans, and
  * their numbers run on from the cited entries (lib/reference-order.ts).
  */
-export function References({ entries }: { entries: readonly ResolvedReference[] }) {
+export function References({ entries, article }: {
+  entries: readonly ResolvedReference[];
+  article?: { domain: string; slug: string };
+}) {
   if (entries.length === 0) return null;
   const { cited, furtherReading } = referenceGroups(entries);
 
@@ -28,10 +31,23 @@ export function References({ entries }: { entries: readonly ResolvedReference[] 
       <h2 id={ARTICLE_END_HEADINGS.references.id} className="section-h2">
         {ARTICLE_END_HEADINGS.references.text}
       </h2>
-      <label className="mt-2 inline-flex min-h-9 cursor-pointer items-center gap-2 font-sans text-[14px] text-text-dim print:hidden" data-pagefind-ignore>
-        <input type="checkbox" data-reference-addresses className="size-4 accent-ink" />
-        Show all web addresses in full
-      </label>
+      <div data-pagefind-ignore className="mt-2 flex flex-wrap items-center gap-x-6 font-sans text-[16px] print:hidden">
+        {article && (
+          <a
+            className="ink-link inline-flex min-h-11 items-center"
+            data-brand-control-id="control:link-focus"
+            data-download-references=""
+            href={`/${article.domain}/${article.slug}/references.json`}
+            download={`robot-wiki-${article.slug}.json`}
+          >
+            Download {entries.length} sources (CSL JSON)
+          </a>
+        )}
+        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2">
+          <input type="checkbox" data-reference-addresses className="size-4 accent-ink" />
+          Show all web addresses in full
+        </label>
+      </div>
       {cited.length > 0 ? (
         <ol className="mt-6 list-none space-y-3">
           {cited.map((entry, index) => (

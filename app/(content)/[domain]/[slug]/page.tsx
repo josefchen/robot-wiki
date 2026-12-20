@@ -12,17 +12,14 @@ import { MathStylesheet } from '@/components/article/math-stylesheet';
 import { LinkedFrom, SeeAlso } from '@/components/article/article-links';
 import { Breadcrumbs, breadcrumbJsonLd } from '@/components/article/breadcrumbs';
 import { References } from '@/components/article/references';
-import { getCitation } from '@/data/citations';
+import { articleBibliography } from '@/lib/article-bibliography';
 import { DOMAIN_META, getModule, modules, publishedModules } from '@/data/modules';
 import type { ModuleFrontmatter } from '@/data/schemas/module';
 import { publishedBacklinkGraph, resolveArticleEntries } from '@/lib/backlinks';
 import { materialAttributes } from '@/lib/site-materials';
 import { articleDateModified, articleDatePublished } from '@/lib/content-dates';
-import { moduleSource } from '@/lib/module-source';
 import { countWordsInMdxSource, readingTimeMinutes } from '@/lib/reading-time';
 import { articleOpenGraph, articleTwitter } from '@/lib/og-cards';
-import { referencesInPrintOrder } from '@/lib/reference-order';
-import { inlineCitationIds, moduleBody, resolveReferences } from '@/lib/references';
 import { validateClientRegistries } from '@/lib/registry-validation';
 import { articleJsonLd, articleSeoProfile } from '@/lib/seo';
 
@@ -150,21 +147,7 @@ export default async function ModulePage({ params }: { params: Params }) {
     modules,
   );
 
-  const body = moduleBody(moduleSource(domain, slug));
-
-  // One resolved References list is the single source for
-  // both the rendered bibliography and the header's citation count:
-  // the two can never drift apart because they share the
-  // array. The body scan marks entries declared but never cited inline so
-  // they print last, under the "Further reading" heading; the list is in
-  // that print order, so the numbers below match the printed entries.
-  const references = referencesInPrintOrder(
-    resolveReferences(
-      mod.frontmatter?.citations ?? [],
-      inlineCitationIds(body),
-      getCitation,
-    ),
-  );
+  const { body, references } = articleBibliography(domain, slug);
 
   // Reading time, at the documented WORDS_PER_MINUTE rate
   // (lib/reading-time.ts), never hardcoded per article. The value comes from
@@ -274,7 +257,7 @@ export default async function ModulePage({ params }: { params: Params }) {
       </div>
       <SeeAlso entries={seeAlsoEntries} />
       <LinkedFrom entries={linkedFromEntries} />
-      <References entries={references} />
+      <References entries={references} article={{ domain, slug }} />
       <ArticleEnd entry={entry} />
       {/* KaTeX's stylesheet, on the pages that typeset math only. It renders
           no markup: its stylesheet link is hoisted into the head. */}
