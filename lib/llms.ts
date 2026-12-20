@@ -67,7 +67,10 @@ function companySourcesGuide(siteUrl: string): string {
 }
 
 function guideSections(siteUrl: string): string {
-  return `Read [guide sections with sources](${siteUrl}/agents/guides.json) or one guide at \`/agents/{domain}/{slug}.json\`. In each section, [1] means the first item in its own sources. Cite the section URL and check the original work.`;
+  return [
+    `Read [guide sections with sources](${siteUrl}/agents/guides.json) or one guide at \`/agents/{domain}/{slug}.json\`. In each section, [1] means the first item in its own sources. Cite the section URL and check the original work.`,
+    `For a specific passage, connect an MCP client to ${siteUrl}/api/mcp over Streamable HTTP. Call search(query), then fetch(id). Both tools are read-only and require no key.`,
+  ].join('\n\n');
 }
 
 /** Prose with inline markup unwrapped and each citation kept as a marker. */
