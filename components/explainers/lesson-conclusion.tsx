@@ -1,11 +1,12 @@
+import { IntentLink } from '@/components/ui/intent-link';
 import { conceptText, type ExplainerWords } from './words';
 
 export function ArmCalculation() {
   return (
-    <a href="/data-hardware/actuators-and-motors/#robot-arm-torque-calculator"
+    <IntentLink href="/data-hardware/actuators-and-motors/#robot-arm-torque-calculator"
       className="ink-link" data-brand-control-id="control:link-focus">
       Calculate the torque at the shoulder
-    </a>
+    </IntentLink>
   );
 }
 
