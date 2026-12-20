@@ -1,6 +1,6 @@
 'use client';
 
-import { MagnifyingGlass, X } from '@phosphor-icons/react';
+import { X } from '@phosphor-icons/react';
 import { readerAction } from '@/lib/reader-analytics';
 import { track } from '@vercel/analytics';
 import Link from 'next/link';
@@ -14,6 +14,7 @@ import {
   type KeyboardEvent,
 } from 'react';
 import { arxivPaper, findPaperCitations, isPaperTitleQuery } from '@/lib/arxiv-search';
+import { sourceAddress } from '@/lib/source-address';
 import { IntentLink } from '@/components/ui/intent-link';
 import {
   createPagefindClient,
@@ -42,7 +43,8 @@ type SearchStatus = 'idle' | 'searching' | 'done' | 'unavailable';
 type SearchOutcome = {
   query: string;
   hits: SearchHit[];
-  paperId?: string;
+  titleMatchId?: string;
+  sourceUrl?: string;
   paperTitle?: string;
   paperTitlesFailed: boolean;
   checkingTitle?: boolean;
@@ -127,8 +129,9 @@ export function SearchInterface({
 
   const trimmed = query.trim();
   const paper = arxivPaper(trimmed);
-  const explicitPaperId = paper?.id;
-  const paperId = explicitPaperId ?? (result?.query === trimmed ? result.paperId : undefined);
+  const explicitId = paper?.id ?? sourceAddress(trimmed);
+  const citationKey = explicitId ?? (result?.query === trimmed ? result.titleMatchId : undefined);
+  const addressLookup = citationKey?.startsWith('https://');
   const [attempt, setAttempt] = useState(0);
 
   // Status is derived, never mirrored: idle when the query is empty,
@@ -139,7 +142,7 @@ export function SearchInterface({
   let status: SearchStatus;
   if (!trimmed) status = 'idle';
   else if (result?.query !== trimmed) status = 'searching';
-  else if ((result.proseFailed && (paperId || result.structuredFailed))
+  else if ((result.proseFailed && (citationKey || result.structuredFailed))
     || (result.paperTitlesFailed && !result.hits.length && !result.structured.length)) {
     status = 'unavailable';
   } else status = 'done';
@@ -147,9 +150,9 @@ export function SearchInterface({
   // Replacing the query URL can give the static findings a new array identity.
   // They only affect the displayed hits, never the request or URL update.
   const hits = useMemo(() => {
-    if (!result || !(status === 'done' || (status === 'searching' && !paperId))) return [];
+    if (!result || !(status === 'done' || (status === 'searching' && !citationKey))) return [];
     const pages = result.hits;
-    if (paperId || result.paperId || result.proseFailed) return pages;
+    if (citationKey || result.titleMatchId || result.proseFailed) return pages;
     const rounds = result.structured.filter(hit => hit.id.startsWith('funding:'));
     if (rounds.length) return pages.filter(page => rounds.some(row => namesIssuer(page, row.title)));
     if (!findings) return pages;
@@ -159,15 +162,15 @@ export function SearchInterface({
     // alongside an existing guide.
     if (matches.length !== 1 || pages.length >= RESULT_LIMIT) return pages;
     return [pages[0], matches[0], ...pages.slice(1)];
-  }, [findings, paperId, result, status]);
+  }, [findings, citationKey, result, status]);
   const hasFindings = hits.some(hit => hit.url.startsWith('/now/#news-'));
   // A native fragment navigation opens the closed archive before hydration.
-  const PageResultLink = paperId || hasFindings ? 'a' : IntentLink;
+  const PageResultLink = citationKey || hasFindings ? 'a' : IntentLink;
   // The unfiltered structured list is kept alongside the filtered one so the
   // empty state can tell the two apart: a facet hiding real matches is a
   // different situation from a query nothing in the wiki answers, and the
   // old single message conflated them.
-  const directory = !paperId && (status === 'searching' || status === 'done') ? result?.structured : undefined;
+  const directory = !citationKey && (status === 'searching' || status === 'done') ? result?.structured : undefined;
   const structuredAll = hasFindings && result
     ? result.structured.filter(hit => relevantDirectoryEntry(result.query, hit))
     : directory ?? [];
@@ -225,9 +228,9 @@ export function SearchInterface({
       const publish = (outcome: SearchOutcome) => {
         if (seq.isCurrent(token)) setResult(outcome);
       };
-      if (explicitPaperId) {
-        void findPaperCitations(explicitPaperId).then(
-          match => publish({ ...initial, hits: match.hits, paperTitle: match.title }),
+      if (explicitId) {
+        void findPaperCitations(explicitId).then(
+          match => publish({ ...initial, hits: match.hits, paperTitle: match.title, sourceUrl: match.sourceUrl }),
           () => publish({ ...initial, proseFailed: true }),
         );
         return;
@@ -250,7 +253,7 @@ export function SearchInterface({
           checkingTitle = false;
           if (match.id) {
             exactTitle = true;
-            publish({ ...initial, paperId: match.id, paperTitle: match.title, hits: match.hits });
+            publish({ ...initial, titleMatchId: match.id, paperTitle: match.title, sourceUrl: match.sourceUrl, hits: match.hits });
           } else {
             showOrdinary();
           }
@@ -276,7 +279,7 @@ export function SearchInterface({
       });
     }, debounceMs);
     return () => clearTimeout(timer);
-  }, [trimmed, explicitPaperId, attempt, debounceMs, loadClient, loadStructured, router]);
+  }, [trimmed, explicitId, attempt, debounceMs, loadClient, loadStructured, router]);
 
   function resetToIdle() {
     sequencerRef.current.invalidate();
@@ -343,10 +346,14 @@ export function SearchInterface({
     const filtered = facetNarrowing
       ? `No ${ENTITY_TYPE_LABEL[facetType]} results for "${trimmed}" with this filter`
       : undefined;
-    if (paperId) {
+    if (addressLookup) {
       statusText = proseCount
-        ? `${proseCount} technical ${proseCount === 1 ? 'chapter cites' : 'chapters cite'} arXiv:${paperId}`
-        : `No technical chapters cite arXiv:${paperId}`;
+        ? `${proseCount} ${proseCount === 1 ? 'article cites' : 'articles cite'} this source`
+        : 'No articles cite this source';
+    } else if (citationKey) {
+      statusText = proseCount
+        ? `${proseCount} technical ${proseCount === 1 ? 'chapter cites' : 'chapters cite'} arXiv:${citationKey}`
+        : `No technical chapters cite arXiv:${citationKey}`;
     } else if (proseFailed) {
       const available = filtered ?? (entityCount
         ? `${results} for "${trimmed}"`
@@ -384,7 +391,7 @@ export function SearchInterface({
       >
         <label
           htmlFor="search-page-input"
-          className="eyebrow mb-2 block"
+          className="sr-only"
         >
           Search the wiki
         </label>
@@ -397,10 +404,10 @@ export function SearchInterface({
             value={query}
             onChange={onQueryChange}
             onKeyDown={onInputKeyDown}
-            placeholder="ALOHA, chunk size"
+            placeholder="Topic, DOI, arXiv ID or source URL"
             autoComplete="off"
             aria-describedby="search-page-hint"
-            className="min-w-0 flex-1 border border-text-dim bg-surface px-3 py-2 text-base text-text placeholder:text-text-dim"
+            className="min-h-12 min-w-0 flex-1 border border-text-dim bg-surface px-3 py-2 text-base text-text placeholder:text-text-dim"
           />
           {/* Functional clear action: keyboard operable, labelled, and
               present exactly while there is a query to clear. It shares
@@ -413,17 +420,11 @@ export function SearchInterface({
               type="button"
               aria-label="Clear search"
               onClick={onClearClick}
-              className="flex cursor-pointer items-center px-2 text-text-dim transition-colors hover:text-text"
+              className="flex min-w-11 cursor-pointer items-center justify-center px-2 text-text-dim transition-colors hover:text-text"
             >
               <X aria-hidden="true" size={16} />
             </button>
           ) : null}
-          <span
-            aria-hidden
-            className="flex items-center pr-1 text-text-dim"
-          >
-            <MagnifyingGlass size={16} />
-          </span>
         </div>
         <p id="search-page-hint" className="sr-only">
           Results update as you type. Use the down arrow key to move into the
@@ -438,7 +439,8 @@ export function SearchInterface({
         <span role="status" aria-live="polite">{statusText}</span>
         {siteEmpty && (
           <>
-            {paperId ? '. Try the paper title or browse ' : '. Try a shorter search or browse '}
+            {addressLookup ? '. Try the full title or browse ' :
+              citationKey ? '. Try the paper title or browse ' : '. Try a shorter search or browse '}
             <Link href="/a-z" data-brand-control-id="control:link-focus" className="ink-link">the A–Z index</Link>.
           </>
         )}
@@ -452,21 +454,35 @@ export function SearchInterface({
       ) : null}
 
       {status === 'idle' ? (
-        <div className="mt-8 border-t border-border pt-6">
-          {/* The page lead already says what is searched; idle shows only examples. */}
-          <p data-search-idle-hint className="font-mono text-xs text-text-dim">
-            Try: temporal ensembling, ALOHA, a paper title in quotes, or an arXiv ID
-          </p>
+        <div data-search-idle-hint className="max-w-prose font-sans text-base leading-relaxed">
+          <span>Paste a public link or a title in quotes to find the passages that cite it.</span>
+          <div className="mt-3 flex flex-wrap items-center gap-x-5" role="group" aria-label="Example searches">
+            <span className="text-text-dim">Try</span>
+            {[
+              ['Temporal ensembling', 'temporal ensembling'],
+              ['Kalman’s 1960 paper', '10.1115/1.3662552'],
+              ['Isaac GR00T on GitHub', 'https://github.com/NVIDIA/Isaac-GR00T'],
+            ].map(([label, example]) => (
+              <button key={label} type="button" className="ink-link min-h-11 cursor-pointer"
+                data-brand-control-id="control:secondary-action"
+                onClick={() => {
+                  setQuery(example);
+                  inputRef.current?.focus();
+                }}>
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
       ) : null}
 
       {status === 'unavailable' ? (
         <div
-          className="mt-8 border-t border-border pt-6"
+          className="mt-8"
           role="note"
           data-search-unavailable
         >
-          <p className="max-w-[65ch] border-l border-err pl-3 text-sm leading-relaxed text-err">
+          <p className="max-w-[65ch] text-base leading-relaxed text-err">
             {result?.paperTitlesFailed && !result.proseFailed && !result.structuredFailed
               ? 'Paper titles could not be checked.' : 'Search could not load.'}{' '}
             <button
@@ -487,32 +503,34 @@ export function SearchInterface({
 
       {(status === 'searching' || status === 'done') && !siteEmpty ? (
         <div ref={resultsRef} className="mt-8 space-y-10">
-          {settled && result?.paperId && result.paperTitle ? (
+          {settled && result?.paperTitle && (result.titleMatchId || result.sourceUrl) ? (
             <p className="max-w-prose text-base leading-relaxed text-text">
               {result.paperTitle}{' '}
-              <a className="ink-link whitespace-nowrap" href={`https://arxiv.org/abs/${result.paperId}`}
-                aria-label={`Read on arXiv, ${result.paperTitle}`}
+              <a className="ink-link whitespace-nowrap"
+                href={result.sourceUrl ?? `https://arxiv.org/abs/${result.titleMatchId}`}
+                aria-label={`${result.sourceUrl ? 'Open source' : 'Read on arXiv'}, ${result.paperTitle}`}
+                rel="noreferrer"
                 onClick={analyticsEnabled ? () => { track('Search source opened'); readerAction('search_source_open'); } : undefined}>
-                Read on arXiv
+                {result.sourceUrl ? 'Open source' : 'Read on arXiv'}
               </a>
             </p>
           ) : null}
           {!(hasRound && settled && !proseFailed && !hits.length) && <ResultsGroup
             id="prose"
-            heading={paperId ? 'Citing articles' : 'Wiki pages'}
-            count={status === 'done' && !paperId ? hits.length : undefined}
+            heading={citationKey ? 'Citing articles' : 'Wiki pages'}
+            count={status === 'done' && !citationKey ? hits.length : undefined}
             note={proseNote}
             noteIsError={proseFailed}
             loading={status === 'searching' && hits.length === 0}
           >
-            {explicitPaperId && settled && result?.paperTitle ? (
+            {explicitId && !result?.sourceUrl && settled && result?.paperTitle ? (
               <p className="mt-4 max-w-prose text-base leading-relaxed text-text">
                 {result.paperTitle}
                 {paper?.version ? <span className="block text-sm text-text-dim">Showing citations across all versions.</span> : null}
               </p>
             ) : null}
             {hits.length > 0 ? (
-              <ul className="mt-4 divide-y divide-border border-t border-border">
+              <ul className="mt-4 space-y-3">
                 {hits.map((entry, index) => (
                   <li key={entry.url}>
                     <PageResultLink
@@ -522,7 +540,7 @@ export function SearchInterface({
                       onClick={analyticsEnabled ? () => {
                         track('Search result opened');
                         if (PageResultLink !== 'a') readerAction('search_result_open');
-                        if (result?.paperId) track('Paper title result opened');
+                        if (result?.titleMatchId) track('Paper title result opened');
                       } : undefined}
                       onKeyDown={(event) => onResultKeyDown(event, index)}
                       className="group block px-1 py-3"
@@ -542,7 +560,16 @@ export function SearchInterface({
                     </PageResultLink>
                     {entry.source ? (
                       <a href={entry.source.url}
-                        onClick={analyticsEnabled ? () => { track('Search source opened'); readerAction('search_source_open'); } : undefined}
+                        aria-label={entry.source.url.includes('#cite-') ? `Read the passage in ${entry.title}` : undefined}
+                        onClick={analyticsEnabled ? () => {
+                          if (entry.source?.url.startsWith('/')) {
+                            track('Search result opened');
+                            readerAction('search_result_open');
+                          } else {
+                            track('Search source opened');
+                            readerAction('search_source_open');
+                          }
+                        } : undefined}
                         className="ink-link mb-2 ml-1 inline-flex min-h-11 items-center text-base">
                         {entry.source.label}
                       </a>
@@ -553,7 +580,7 @@ export function SearchInterface({
             ) : null}
           </ResultsGroup>}
 
-          {!paperId && !(settled && !structuredFailed && !structuredAll.length && hasFindings) && <ResultsGroup
+          {!citationKey && !(settled && !structuredFailed && !structuredAll.length && hasFindings) && <ResultsGroup
             id="structured"
             heading="Companies, methods and datasets"
             count={status === 'done' ? structuredHits.length : undefined}
@@ -587,7 +614,7 @@ export function SearchInterface({
               />
             ) : null}
             {structuredHits.length > 0 ? (
-              <ul className="mt-4 divide-y divide-border border-t border-border">
+              <ul className="mt-4 space-y-3">
                 {structuredHits.map((entry, index) => (
                   <li key={entry.id}>
                     {/* Native anchor: next/link in the test env strips the
@@ -617,7 +644,7 @@ export function SearchInterface({
                         <span
                           data-entity-type={entry.type}
                           aria-hidden="true"
-                          className="shrink-0 font-mono text-[11px] text-text-dim"
+                          className="shrink-0 text-sm text-text-dim"
                         >
                           {ENTITY_TYPE_LABEL[entry.type]}
                         </span>

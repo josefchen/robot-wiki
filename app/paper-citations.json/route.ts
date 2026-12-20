@@ -8,7 +8,8 @@ import { inlineCitationIds, resolveReferences } from '@/lib/references';
 export const dynamic = 'force-static';
 
 export function GET() {
-  const { articles, papers }: PaperCitations = { articles: {}, papers: {} };
+  const catalogue: PaperCitations = { articles: {}, papers: {}, sources: {} };
+  const { articles, papers, sources } = catalogue;
   const published = publishedModules().sort((a, b) => a.title.localeCompare(b.title, 'en'));
   for (const { domain, slug, title, summary } of published) {
     const article = `/${domain}/${slug}/`;
@@ -17,13 +18,17 @@ export function GET() {
     const seen = new Set<string>();
     for (const { citation, furtherReading } of references) {
       if (furtherReading) continue;
-      const paper = arxivPaper(citation.url) ?? (citation.arxiv && arxivPaper(citation.arxiv));
-      if (!paper || seen.has(paper.id)) continue;
-      seen.add(paper.id);
+      const direct = arxivPaper(citation.url);
+      const paper = direct ?? (citation.arxiv ? arxivPaper(citation.arxiv) : undefined);
+      const key = paper?.id ?? citation.url;
+      if (seen.has(key)) continue;
+      seen.add(key);
       articles[article] ??= { title, summary };
-      const entry = papers[paper.id] ??= { title: citation.title, citations: [] };
-      entry.citations.push({ article, ref: citation.id, version: paper.version || undefined });
+      const records = paper ? papers : sources;
+      const entry = records[key] ??= { title: citation.title, citations: [] };
+      if (paper && !direct) entry.url = citation.url;
+      entry.citations.push({ article, ref: citation.id, version: paper?.version || undefined });
     }
   }
-  return Response.json({ articles, papers });
+  return Response.json(catalogue);
 }

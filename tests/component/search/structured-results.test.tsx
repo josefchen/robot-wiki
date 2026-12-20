@@ -388,7 +388,7 @@ describe('SearchInterface structured results', () => {
     await screen.findByRole('link', { name: FIGURE_RESULT });
     await user.clear(input);
     await waitFor(() =>
-      expect(screen.getByText(/try: temporal ensembling/i)).toBeInTheDocument(),
+      expect(screen.getByRole('button', { name: 'Temporal ensembling' })).toBeInTheDocument(),
     );
     expect(
       screen.queryByRole('region', { name: 'Companies, methods and datasets' }),
