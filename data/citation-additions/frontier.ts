@@ -206,10 +206,10 @@ export const ADDITIONS: Citation[] = [
     url: 'https://robocurve.org/blog/six-easy-tasks/', type: 'blog',
   },
   {
-    id: 'six-easy-runs-2026', title: 'All Runs: Six Easy Tasks, Codex GPT-6.3 Astra',
+    id: 'six-easy-runs-2026', title: 'All Runs: Six Easy Tasks',
     authors: ['Robocurve'],
-    year: 2026, venue: 'Robocurve trial archive, December 11 batch', accessedOn: '2026-12-12',
-    url: 'https://robocurve.org/all-runs/?leaderboard=six-easy-tasks&model=codex-gpt-6.3-astra', type: 'docs',
+    year: 2026, venue: 'Robocurve trial archive', accessedOn: '2026-12-23',
+    url: 'https://robocurve.org/all-runs/?leaderboard=six-easy-tasks', type: 'docs',
   },
   {
     id: 'six-easy-astra-2026', title: 'Codex GPT-6.3 Astra results on Six Easy Tasks',
@@ -219,17 +219,17 @@ export const ADDITIONS: Citation[] = [
   },
   {
     id: 'playground-astra-2026', title: 'GPT-6.3 Astra: Benchmarks, cost and time',
-    authors: ['Playground'], year: 2026, venue: 'Robot Intelligence Index', accessedOn: '2026-12-12',
+    authors: ['Playground'], year: 2026, venue: 'Robot Intelligence Index', accessedOn: '2026-12-23',
     url: 'https://www.withplayground.ai/leaderboard/models/gpt-6-3-astra', type: 'docs',
   },
   {
     id: 'playground-efe-2026', title: 'EFE-98: Leaderboard, tasks and rubrics',
-    authors: ['Playground'], year: 2026, venue: 'Robot Intelligence Index', accessedOn: '2026-12-12',
+    authors: ['Playground'], year: 2026, venue: 'Robot Intelligence Index', accessedOn: '2026-12-23',
     url: 'https://www.withplayground.ai/leaderboard/benchmarks/efe-98', type: 'docs',
   },
   {
     id: 'playground-methods-2026', title: 'Robot Intelligence Index Methodology',
-    authors: ['Playground'], year: 2026, venue: 'Robot Intelligence Index', accessedOn: '2026-12-12',
+    authors: ['Playground'], year: 2026, venue: 'Robot Intelligence Index', accessedOn: '2026-12-23',
     url: 'https://www.withplayground.ai/leaderboard/methodology', type: 'docs',
   },
   {

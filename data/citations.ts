@@ -63,6 +63,7 @@ import { ADDITIONS as CLASSICAL_ADDITIONS } from './citation-additions/classical
 import { ADDITIONS as FRONTIER_ADDITIONS } from './citation-additions/frontier.ts';
 import { ADDITIONS as ADJACENT_ADDITIONS } from './citation-additions/adjacent.ts';
 import { ADDITIONS as GLOSSARY_ADDITIONS } from './citation-additions/glossary.ts';
+import { ADDITIONS as DEC23_TOP_PAGES_ADDITIONS } from './citation-additions/dec23-top-pages.ts';
 
 export type { Citation } from './schemas/citation.ts';
 
@@ -23781,6 +23782,7 @@ export const CITATIONS: Citation[] = [
   ...FRONTIER_ADDITIONS,
   ...ADJACENT_ADDITIONS,
   ...GLOSSARY_ADDITIONS,
+  ...DEC23_TOP_PAGES_ADDITIONS,
 ];
 
 const BY_ID = new Map(CITATIONS.map((c) => [c.id, c]));

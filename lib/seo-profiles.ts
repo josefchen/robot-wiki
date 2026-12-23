@@ -586,9 +586,9 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['robot generalization', 'zero-shot robot unseen homes', 'generalist robot policy'],
   },
   '/frontier/agentic-robotics/': {
-    title: 'Agentic Robotics and GPT-6.3 Astra',
+    title: 'Agentic Robotics: Do Robot-Use Agents Work Yet?',
     headTerm: 'agentic robotics',
-    description: 'Agentic robotics explained through GPT-6.3 Astra. Compare two physical robot tests, count the bottle passes and see what a camera can prove about the cap.',
+    description: 'Agentic robotics lets a language model run a robot through code. See what GPT-6.3 Astra and rivals finish on physical arms, and how to try it.',
     queries: ['agentic robotics', 'robot-use agents', 'GPT-6.3 Astra robotics'],
   },
   '/frontier/competing-theses/': {
@@ -627,10 +627,10 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['robot learning data bottleneck', 'how much data do robots need'],
   },
   '/data-hardware/data-market/': {
-    title: 'Robot Training Data: Prices, Sellers, Wages',
+    title: 'Robot Training Data Cost per Hour, Sellers and Wages',
     headTerm: 'robot training data',
     description:
-      'Robot training data sells by the hour: RMB 500 to 1,000 for real-robot data in China, list prices elsewhere, collector wages and open licenses.',
+      'Robot training data costs $75 to $150 an hour for real-robot recordings in China and $4 for bulk stereo video. Compare sellers, collector pay and licenses.',
     queries: ['robot training data cost per hour', 'robot data collection companies'],
   },
   '/data-hardware/datasets/': {
@@ -651,7 +651,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Teleoperation Rig Costs: GELLO, ALOHA and UMI',
     headTerm: 'teleoperation rig',
     description:
-      'Compare teleoperation rig costs. GELLO lists $272.18 in hardware for one UR5 controller before printing. See its parts list alongside ALOHA, UMI and VR.',
+      'Teleoperation rig costs compared: UMI $371, GELLO from $272 in parts, a Trossen ALOHA kit $23,996, plus what each records and how fast it collects.',
     queries: ['teleoperation rig cost', 'robot teleoperation data collection', 'ALOHA vs UMI'],
   },
   '/data-hardware/evaluation-crisis/': {

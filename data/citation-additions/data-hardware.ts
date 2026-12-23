@@ -46,13 +46,13 @@ export const ADDITIONS: Citation[] = [
       'Huanming Zhang', 'Yuzhuo Miao', 'Mingjie Wei', 'Le Yu', 'Chang Ge', 'Haoyang Yu',
       'Weiwen Zhu', 'Zhiyi He', 'Zhengye Du', 'Tianlin Li', 'Yufan Chen', 'Bencheng Zhou',
       'Lingkun Long', 'Yihan Xiao', 'Tianyi Wang', 'Zhenyuan Zhou', 'Maocheng Zuo', 'Yutong Zhu',
-      'Wenhao Tang', 'Xudong Huang', 'Qixin Zeng', 'Quanlu Zhang', 'Ao Zhou', 'Kaifeng Zhang',
-      'Xiaoxiao Long', 'Lijun Yue', 'Weinan Zhang', 'Guanbin Li', 'Yufeng Yue', 'Yaodong Yang',
-      'Lun Li', 'Hongyang Li', 'Yang Ye', 'Jianfei Yang', 'Lin Shao', 'Liang Lin',
+      'Wenhao Tang', 'Xudong Huang', 'Qixin Zeng', 'Quanlu Zhang', 'Ao Zhou', 'Yang Ye',
+      'Xiao-Xiao Long', 'Lijun Yue', 'Weinan Zhang', 'Guanbin Li', 'Yufeng Yue', 'Yaodong Yang',
+      'Lun Li', 'Hongyang Li', 'Kaifeng Zhang', 'Jianfei Yang', 'Lin Shao', 'Liang Lin',
       'Jianlei Yang', 'Boxun Li', 'Yu Wang', 'Wenbo Ding', 'Feng Gao', 'Chao Yu',
     ],
     year: 2026, venue: 'arXiv preprint, tables 2 and 6', type: 'paper', arxiv: '2612.25287',
-    url: 'https://arxiv.org/abs/2612.25287v1',
+    url: 'https://arxiv.org/abs/2612.25287v2',
   },
   {
     id: 'formic-uptime-2021', title: 'How is Formic Different from other Robot-as-a-Service Companies?',
@@ -2281,14 +2281,15 @@ export const ADDITIONS: Citation[] = [
     url: 'https://arxiv.org/abs/2509.09364',
     type: 'paper',
   },
-  // harmonic-drive-csf-catalog-2026: catalog PDF read 2026-11-13 (TI-26108 REV 1, "correct as of July 2026").
+  // harmonic-drive-csf-catalog-2025: the maker removed the PDF by 2026-12-23. The July 2025 capture has the same
+  // reading: table 043-5, CSF series, size 20 at 100:1, backdriving torque 4.5 Nm; ratios 30 to 160.
   {
-    id: 'harmonic-drive-csf-catalog-2026',
+    id: 'harmonic-drive-csf-catalog-2025',
     title: 'Speed Reducers for Precision Motion Control: Reducer Catalog, Component Sets CSG/CSF, Engineering Data',
     authors: ['Harmonic Drive LLC'],
-    year: 2026,
-    venue: 'Harmonic Drive LLC',
-    url: 'https://www.harmonicdrive.net/_hd/content/documents1/CSG-CSF_Component.pdf',
+    year: 2025,
+    venue: 'Harmonic Drive LLC, archived July 2025',
+    url: 'https://web.archive.org/web/20250708093103/https://www.harmonicdrive.net/_hd/content/documents1/CSG-CSF_Component.pdf',
     type: 'docs',
   },
   // Sources for data-hardware/research-arms-compared (Robot Arms for Robot Learning Compared), opened and checked 2026-11-14.
