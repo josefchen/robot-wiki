@@ -96,9 +96,10 @@ check any claim in one click. In order:
 - Booktabs: an ink rule above and below, a hairline under the header, no
   vertical rules. Rows that wrap to several lines take a hairline between
   them (`data-row-rules`).
-- Heads are 13 px at weight 600 and cells 14 px. Text aligns left; a column
-  of numbers aligns right in Geist Mono, its head with it. A date is text,
-  14 px, wherever it appears.
+- Heads are 13 px at weight 600 and cells 14 px, or 16 px where a row reads
+  as sentences. Text aligns left; a column of numbers aligns right in Geist
+  Mono, its head with it. A date is text, 14 px, wherever it appears.
+- A row the reader linked to is marked by an ink rule and weight, not a fill.
 - A caption that names the table sits above it, in one or two lines. Notes on
   method sit below. A missing value reads "not disclosed" and one that does
   not apply reads "n/a", both muted.
