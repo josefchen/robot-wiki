@@ -290,7 +290,7 @@ export const ADDITIONS: Citation[] = [
   },
   {
     id: 'bajcsy-active-perception-1988', title: 'Active perception',
-    authors: ['Ruzena Bajcsy'], year: 1988, venue: 'Proceedings of the IEEE',
+    authors: ['R. Bajcsy'], year: 1988, venue: 'Proceedings of the IEEE',
     url: 'https://doi.org/10.1109/5.5968', type: 'paper',
   },
   {
