@@ -4,7 +4,7 @@ import { DOMAIN_META } from '../data/modules.ts';
 import { AUTHOR_NAME, AUTHOR_PROFILE_URL, REPOSITORY_URL } from './identity.ts';
 import { articleStructuredImagePaths } from './og-cards.ts';
 import { routeSeoProfile } from './seo-profiles.ts';
-import { articleMarkdownUrl } from './article-markdown.ts';
+import { articleMarkdownUrl } from './article-markdown-url.ts';
 import { SITE_DISPLAY_NAME, SITE_URL } from './site.ts';
 
 /** The suffix the root layout's title template appends to every route but home. */

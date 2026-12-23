@@ -76,9 +76,12 @@ describe('buildArticleMarkdown', () => {
     expect(markdown).not.toContain('<Term');
   });
 
-  it('drops interactive widgets, keeps fenced samples, and absolutizes internal links', () => {
+  it('keeps chart values, drops the component tag, and absolutizes internal links', () => {
     expect(markdown).not.toContain('ChunkSizeCurve');
     expect(markdown).not.toContain("import { ChunkSizeCurve }");
+    expect(markdown).toContain('Moves per chunk');
+    expect(markdown).toContain('44%');
+    expect(markdown).toContain('ACT was tested at five chunk lengths');
     expect(markdown).toContain('```mdx\n<Cite id="dagger-2011" />\n```');
     expect(markdown).toContain(
       `[behavior cloning](${SITE_URL}/manipulation/bc-foundations/)`,
@@ -89,6 +92,18 @@ describe('buildArticleMarkdown', () => {
   it('renders registered images as Markdown with their alt text', () => {
     expect(markdown).toMatch(/!\[.+\]\(https:\/\/robot-wiki\.com\/images\//);
     expect(markdown).not.toContain('<Image');
+  });
+
+  it('fails when a data-bearing widget would be dropped with no table or values', () => {
+    expect(() =>
+      buildArticleMarkdown({
+        domain: 'manipulation',
+        slug: 'fixture',
+        title: 'Fixture',
+        summary: 'Fixture summary for the dropped-widget test.',
+        source: '<UnknownSourceTable />\n',
+      }),
+    ).toThrow(/UnknownSourceTable/);
   });
 
   it('refuses a citation the registry does not hold', () => {
@@ -133,6 +148,9 @@ describe('article Markdown export', () => {
     expect(body).toContain(`canonical: ${SITE_URL}/${sample.domain}/${sample.slug}/`);
     expect(body).toContain(`# ${sample.title}`);
     expect(body).toContain(sample.summary);
+    expect(body).toContain('Policy and setup');
+    expect(body).toContain('Moves per chunk');
+    expect(body).toContain('Left weight');
     expect(existsSync(join(root, 'manipulation', '[slug].md'))).toBe(false);
     expect(existsSync(join(root, 'manipulation', 'retired.md'))).toBe(false);
   });

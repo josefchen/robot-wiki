@@ -1,3 +1,5 @@
+import { inspectDroppedDataBearingWidgets } from './article-markdown.ts';
+
 /**
  * The search-facing floor every exported page has to meet, checked on the
  * built HTML, sitemap and llms.txt rather than on the metadata code that
@@ -13,6 +15,7 @@ export const SEO_RULES = {
   'sitemap-coverage': 'every indexable exported page is in the sitemap',
   'llms-article': 'llms.txt lists every published article',
   'article-markdown': 'every published article has a sibling .md file',
+  'article-markdown-data': 'Markdown export keeps data-bearing MDX components',
   'robots-ai-crawlers': 'robots.txt names the AI answer crawlers and allows them',
 } as const;
 
@@ -125,6 +128,19 @@ export function inspectArticleMarkdown(
     }));
 }
 
+/** Data-bearing MDX widgets whose table, caption or values never reached the Markdown sibling. */
+export function inspectArticleMarkdownData(
+  articles: readonly { route: string; source: string; markdown: string }[],
+): SeoViolation[] {
+  return articles.flatMap((article) =>
+    inspectDroppedDataBearingWidgets(article.source, article.markdown, article.route).map((row) => ({
+      route: row.route,
+      rule: 'article-markdown-data' as const,
+      detail: row.detail,
+    })),
+  );
+}
+
 /**
  * Named answer-engine crawlers on an allowing robots.txt. A preview lock
  * (Disallow: / with no Allow) skips the named-agent rule.
@@ -150,9 +166,21 @@ export function inspectLlmsTxt(text: string | null, siteUrl: string, articlePath
     return [{ route: '/llms.txt', rule: 'llms-article', detail: 'the export has no llms.txt' }];
   }
   const linked = new Set([...text.matchAll(/\]\(([^)\s]+)\)/g)].map((match) => match[1]));
-  return articlePaths
-    .filter((path) => !linked.has(`${siteUrl}${path}`))
-    .map((path) => ({ route: path, rule: 'llms-article', detail: 'llms.txt does not list this published article' }));
+  const violations: SeoViolation[] = [];
+  for (const path of articlePaths) {
+    if (!linked.has(`${siteUrl}${path}`)) {
+      violations.push({ route: path, rule: 'llms-article', detail: 'llms.txt does not list this published article' });
+    }
+    const markdown = `${siteUrl}${path.replace(/\/$/, '')}.md`;
+    if (!linked.has(markdown)) {
+      violations.push({
+        route: `${path.replace(/\/$/, '')}.md`,
+        rule: 'llms-article',
+        detail: 'llms.txt does not point at this article\'s Markdown sibling',
+      });
+    }
+  }
+  return violations;
 }
 
 export function formatSeoViolation(violation: SeoViolation): string {

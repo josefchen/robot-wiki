@@ -31,7 +31,12 @@ const articleLinks = (text: string) =>
     .filter((href) => {
       const { pathname, hash } = new URL(href);
       const segments = pathname.split('/').filter(Boolean);
-      return !hash && segments.length === 2 && (DOMAINS as readonly string[]).includes(segments[0]);
+      return (
+        !hash &&
+        pathname.endsWith('/') &&
+        segments.length === 2 &&
+        (DOMAINS as readonly string[]).includes(segments[0])
+      );
     });
 
 const FIXTURE: LlmsArticle = {
@@ -56,7 +61,9 @@ describe('llms.txt', () => {
     for (const domain of DOMAINS) expect(llms).toContain(`(${SITE_URL}/${domain}/)`);
     expect(articleLinks(llms).sort()).toEqual(publishedModules().map(url).sort());
     for (const entry of publishedModules()) {
-      expect(llms).toContain(`- [${entry.title}](${url(entry)}): ${entry.summary}\n`);
+      expect(llms).toContain(
+        `- [${entry.title}](${url(entry)}): ${entry.summary} ([Markdown](${SITE_URL}/${entry.domain}/${entry.slug}.md))\n`,
+      );
     }
   });
 

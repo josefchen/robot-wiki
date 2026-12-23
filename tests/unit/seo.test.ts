@@ -7,7 +7,7 @@ import {
   REPOSITORY_URL,
 } from '@/lib/identity';
 import { articleStructuredImagePaths } from '@/lib/og-cards';
-import { articleMarkdownUrl } from '@/lib/article-markdown';
+import { articleMarkdownUrl } from '@/lib/article-markdown-url';
 import {
   ACQUISITION_CLUSTERS,
   articleJsonLd,

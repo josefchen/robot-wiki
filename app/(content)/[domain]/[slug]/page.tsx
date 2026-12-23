@@ -20,7 +20,7 @@ import { articleDateModified, articleDatePublished } from '@/lib/content-dates';
 import { countWordsInMdxSource, readingTimeMinutes } from '@/lib/reading-time';
 import { articleOpenGraph, articleTwitter } from '@/lib/og-cards';
 import { validateClientRegistries } from '@/lib/registry-validation';
-import { articleMarkdownUrl } from '@/lib/article-markdown';
+import { articleMarkdownUrl } from '@/lib/article-markdown-url';
 import { articleJsonLd, articleSeoProfile, RSS_FEED_ALTERNATES } from '@/lib/seo';
 
 // Fully static: only published modules get routes. Drafts (and everything
