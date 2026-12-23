@@ -78,8 +78,8 @@ export const ADDITIONS: Citation[] = [
     authors: ['1X'], year: 2026, venue: '1X job board', accessedOn: '2026-12-23',
     url: 'https://jobs.ashbyhq.com/1x/84efa580-016a-431c-aaa3-1a744bdef6d7', type: 'docs',
   },
-  // Home page, Gen Human Data section: "Total Data Volume 116k+ h" for the first product group and
-  // "59.5k+ h" for the second.
+  // Home page, Gen Human Data tabs, total data volume: Fingers "740K h", Ego + Fingers "310k+ h",
+  // Ego "116k+ h".
   {
     id: 'genrobot-data-volume-2026', title: 'Genrobot-AI Platform',
     authors: ['GenRobot'], year: 2026, venue: 'Company site', accessedOn: '2026-12-23',
@@ -91,5 +91,140 @@ export const ADDITIONS: Citation[] = [
     id: 'yd-t-6771-2026', title: '人工智能 关键基础技术 具身智能数据集质量要求及评价方法 (YD/T 6771-2026)',
     authors: ['Ministry of Industry and Information Technology'], year: 2026, venue: 'National standards information platform',
     url: 'https://hbba.sacinfo.org.cn/stdDetail/4ae60948e583684607b95cd4ebf92854ea7eadfbe73b48f83a1a002fec42f3ba', type: 'docs',
+  },
+  // Title as printed on the PDF; the contributor list, in alphabetical order, is the one the blog prints.
+  // Section 3: starts from the 8B Qwen3 language model, "The vision encoder is trained fully from scratch".
+  // Section 5.1: physical task horizon 6 min 53 s, against 39 s for π0.7 and 8 s for π0.5.
+  {
+    id: 'pi1-2026',
+    title: 'π1: Action-native pre-training for long-horizon reasoning and dexterous control',
+    authors: [
+      'Ali Amin', 'Jon Anderson', 'Raichelle Aniceto', 'Gregory Arruiza', 'Felix Bailey',
+      'Ashwin Balakrishna', 'Greg Balke', 'Allan Bishop', 'Kevin Black', 'George Bokinsky',
+      'Jackie Brosamer', 'Jack Brown', 'Sam Butera', 'Shihao Cao', 'Chris Cashman',
+      'Cecilia Casquino', 'Thomas Charbonnier', 'Will Chen', 'Sung Cheong', 'Yoon Choi',
+      'Vedant Choudhary', 'Ryan Co', 'Foster Collins', 'Ken Conley', 'Grace Connors',
+      'Julian Cross', 'Yeira De Ita', 'Joshua Del Rosario', 'Karan Dhabalia', 'Maitrayee Dhaka',
+      'Jared Di Carlo', 'Katie Douglass', 'Danny Driess', 'Michael Equi', 'Adnan Esmail',
+      'Yunhao Fang', 'Alex Finch', 'Chelsea Finn', 'Adán Flores-Ramírez', 'Kevin Fu',
+      'Nick Gallery', 'Thomas Godden', 'Camille Gomez', 'Ivan Goryachev', 'Nico Grande',
+      'John Gratson', 'Lachy Groom', 'Kevin Guenthner', 'Shiven Gupta', 'Haroun Habeeb',
+      'Xiaochuang Han', 'Hunter Hancock', 'Comus Hardman', 'Karol Hausman', 'Patrick Hermann',
+      'Michael Hicks', 'Ricky Hoang', 'Gashon Hussein', 'Victor Hwang', 'Brian Ichter',
+      'Charwin Idolyantes', 'Connor Jacobsen', 'Szymon Jakubczak', 'Sourish Jasti', 'Rowan Jen',
+      'Donald Jewkes', 'Tim Jones', 'Gregg Kammerer', 'Tim Kanarsky', 'Ben Katz',
+      'Kay Ke', 'Mairbek Khadikov', 'Shahan Khan', 'Wilhelm Klopp', 'Anirudh Kotamraju',
+      'Chandra Kuchi', 'Jesse La Salle', 'Marinda Lamb', 'Devin LeBlanc', 'Brendon LeCount',
+      'Kobe Lee', 'Sergey Levine', 'Xinyu Li', 'Zhihao Li', 'Adrian Li-Bell',
+      'Vladislav Lialin', 'Zhonglin Liang', 'Michael Lim', 'Wallace Lim', 'Katherine Liu',
+      'Alex Lopez', 'Shawn Lorenzo', 'Yao Lu', 'Spencer Lund', 'Enyu Luo',
+      'Peter Malolepszy', 'Vishnu Mano', 'Luisa Mao', 'Nandan Marwaha', 'Thaddeus McCracken',
+      'Steve McLaughlin', 'Mario Melo', 'Suvir Mirchandani', 'Ashin Modak', 'Aikys Mongush',
+      'Jenny Morin', 'Riis Motta', 'Philip Mullins', 'Kyle Munoz', 'Liam Murphy',
+      'Cameron Myers', 'Suraj Nair', 'Raya North', 'Aditya Oberai', 'Harnoor Oberoi',
+      'Corrie O\'Brien', 'Theo Ogbebor', 'Andrew Origel', 'Juan Ortega', 'Jenny Pan',
+      'Sundar Pandian', 'Seohong Park', 'Tyler Patterson', 'Jeremy Pavlakovich', 'Gerald Peralta',
+      'Mark Peralta', 'Nathan Perez', 'Karl Pertsch', 'Shiedo Pidlaoan', 'Ian Rackow',
+      'Roshan Rajan', 'Adhitya Narayan Rajkumar', 'Daniel Ratner', 'Ben Ray', 'Nick Reiser',
+      'Allen Ren', 'Seth Robles', 'Alexander Rodriguez', 'Owen Salamunovich', 'Garima Sangwan',
+      'Gavin Schelske', 'Charvi Sharma', 'Bodhi Shartner', 'Steve Shepard', 'Baifeng Shi',
+      'Lucy Shi', 'Souvik Sil', 'Charles Sim', 'Axel Simon', 'Luke Simonson',
+      'Cassandra Sin', 'Liam Sky', 'Jeffrey Smith', 'Laura Smith', 'Jost Tobias Springenberg',
+      'Kyle Stachowicz', 'Kevin Sullivan', 'Sim Sun', 'Benjamin Swanson', 'Ninette Tan',
+      'Jimmy Tanner', 'Stone Tao', 'Shalom Tekeste', 'Anthony Theis', 'Dan Ton',
+      'Siam Tonmoy', 'Anna Tsoi', 'Brian Tuan', 'Arun Vinayak', 'Quan Vuong',
+      'Andrew Wagenmaker', 'Anna Walling', 'Haohuan Wang', 'Jason Wang', 'Renhao Wang',
+      'XuDong Wang', 'Yang Wang', 'Yue Wang', 'Adam Wei', 'Nathan Wenger',
+      'Chris Whalen', 'Sam Whitmore', 'Blake Williams', 'Keith Williams', 'Max Williams',
+      'Megan Winagle', 'Jonathan Wong', 'Qing Xu', 'Jingyun Yang', 'Sha Yi',
+      'Kiv Yildiz', 'Xi Yin', 'Sukwon Yoo', 'Kayla Young', 'Jeffrey Yu',
+      'Mayra Zamudio', 'Lihan Zha', 'Andy Zhang', 'Daniel Zhang', 'Junyi Zhang',
+      'Wuming Zhang', 'Zilin Zhang', 'JiaBao Zhen', 'Yushen Zheng', 'Sergio Zurita',
+    ],
+    year: 2026, venue: 'Physical Intelligence technical report',
+    url: 'https://www.pi.website/download/pi1.pdf', type: 'paper',
+  },
+  // Published December 16, 2026: "over 300 diverse procedurally generated instructions across a range of messy,
+  // realistic environments that were not seen in training", "over ten thousand episodes and 600 hours".
+  {
+    id: 'pi1-blog-2026', title: 'π1: Expanding the Horizon of Physical Autonomy',
+    authors: ['Physical Intelligence'], year: 2026, venue: 'Physical Intelligence blog',
+    url: 'https://www.pi.website/blog/pi1', type: 'blog',
+  },
+  {
+    id: 'openpi-gemma-license-2025', title: 'openpi: LICENSE_GEMMA.txt',
+    authors: ['Google'], year: 2025, venue: 'openpi repository',
+    url: 'https://github.com/Physical-Intelligence/openpi/blob/main/LICENSE_GEMMA.txt', type: 'docs',
+  },
+  // Model card metadata: "license: gemma".
+  {
+    id: 'lerobot-pi05-base-card', title: 'lerobot/pi05_base',
+    authors: ['LeRobot'], year: 2025, venue: 'Hugging Face model card', accessedOn: '2026-12-23',
+    url: 'https://huggingface.co/lerobot/pi05_base', type: 'docs',
+  },
+  // README links the checkpoints; LICENSE is CC BY-NC 4.0.
+  {
+    id: 'ijepa-repo', title: 'I-JEPA: official PyTorch codebase',
+    authors: ['Meta AI Research'], year: 2026, venue: 'GitHub repository', accessedOn: '2026-12-23',
+    url: 'https://github.com/facebookresearch/ijepa', type: 'docs',
+  },
+  // README links the checkpoints; LICENSE is CC BY-NC 4.0.
+  {
+    id: 'vjepa-repo', title: 'V-JEPA: official PyTorch codebase',
+    authors: ['Meta AI Research'], year: 2026, venue: 'GitHub repository', accessedOn: '2026-12-23',
+    url: 'https://github.com/facebookresearch/jepa', type: 'docs',
+  },
+  // Lists V-JEPA 2, 2.1 and 2-AC checkpoints; "The majority of V-JEPA 2 is licensed under MIT".
+  {
+    id: 'vjepa2-repo-2026', title: 'V-JEPA 2',
+    authors: ['Meta FAIR'], year: 2026, venue: 'GitHub repository', accessedOn: '2026-12-23',
+    url: 'https://github.com/facebookresearch/vjepa2', type: 'docs',
+  },
+  // Checkpoint table from 22M to 8B parameters; LICENSE is CC BY-NC-SA 4.0.
+  {
+    id: 'robojepa-repo-2026', title: 'RoboJEPA',
+    authors: ['Meta FAIR'], year: 2026, venue: 'GitHub repository', accessedOn: '2026-12-23',
+    url: 'https://github.com/facebookresearch/robo_jepa', type: 'docs',
+  },
+  // LICENSE is CC BY-NC 4.0.
+  {
+    id: 'lejepa-repo', title: 'LeJEPA',
+    authors: ['Galilai Group'], year: 2026, venue: 'GitHub repository', accessedOn: '2026-12-23',
+    url: 'https://github.com/galilai-group/lejepa', type: 'docs',
+  },
+  // LICENSE is MIT; README links pretrained checkpoints.
+  {
+    id: 'leworldmodel-repo', title: 'LeWorldModel',
+    authors: ['Lucas Maes'], year: 2026, venue: 'GitHub repository', accessedOn: '2026-12-23',
+    url: 'https://github.com/lucas-maes/le-wm', type: 'docs',
+  },
+  // LeRobot documentation: "lerobot-train --policy.type=act".
+  {
+    id: 'lerobot-act-docs-2026', title: 'ACT (Action Chunking with Transformers)',
+    authors: ['Hugging Face'], year: 2026, venue: 'LeRobot documentation', accessedOn: '2026-12-23',
+    url: 'https://huggingface.co/docs/lerobot/en/act', type: 'docs',
+  },
+  // v0.7.1: chunk_size 100, n_action_steps 100, temporal_ensemble_coeff None; "`n_action_steps` must be 1
+  // when using temporal ensembling".
+  {
+    id: 'lerobot-act-config-2026', title: 'LeRobot v0.7.1: ACT configuration',
+    authors: ['Hugging Face'], year: 2026, venue: 'GitHub',
+    url: 'https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/policies/act/configuration_act.py', type: 'docs',
+  },
+  // Section 5.1: ACT on an SO-101, 1 of 40 rollouts with 12 demonstrations and 37 of 40 with 100.
+  {
+    id: 'cowling-validation-loss-2026',
+    title: 'Does Validation Loss Predict Real-Robot Success? Evidence from Four Imitation-Learning Policies on a Low-Cost Arm',
+    authors: ['Simon Cowling'], year: 2026, venue: 'arXiv preprint', arxiv: '2611.00283',
+    url: 'https://arxiv.org/abs/2611.00283', type: 'paper',
+  },
+  // Table 4: ACT on a UR7e with an 8-step (0.4 s) injected delay, 90 trials per method: 54.4% by default,
+  // 42.2% with temporal ensembling.
+  {
+    id: 'fit-execution-length-2026',
+    title: 'Fitting Execution Length to Inference Time for Asynchronous Visuomotor Policies',
+    authors: ['Han Liu', 'Zesen Zhao', 'Boyuan Zheng', 'Hui Shen', 'Joyce Chai', 'Z. Morley Mao'],
+    year: 2026, venue: 'arXiv preprint', arxiv: '2612.10255',
+    url: 'https://arxiv.org/abs/2612.10255', type: 'paper',
   },
 ];

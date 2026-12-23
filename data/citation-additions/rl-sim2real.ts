@@ -48,7 +48,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'world-labs-checkpoint-screening-2026', title: 'Building Worlds That Train Robots',
     authors: ['World Labs'], year: 2026, venue: 'World Labs, 28 July',
-    url: 'https://www.worldlabs.ai/blog/real-to-sim-to-real', type: 'blog',
+    url: 'https://worldlabs.ai/blog/real-to-sim-to-real', type: 'blog',
   },
   {
     id: 'isaac-lab-contact-filters-2026', title: 'Resolve contact filter bodies and cloned view paths',

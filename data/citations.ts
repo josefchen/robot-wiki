@@ -2020,7 +2020,7 @@ export const CITATIONS: Citation[] = [
     title: 'The Unity of Reasoning and Action: AGIBOT Unveils Genie Operator-2 (GO-2) Next-Gen Embodied Foundation Model',
     authors: ['AgiBot'],
     year: 2026,
-    url: 'https://www.agibot.com/article/231/detail/56.html',
+    url: 'https://agibot.com/news/newsroom/the-unity-of-reasoning-and-action-agibot-56',
     type: 'press',
   },
   {
@@ -4474,7 +4474,7 @@ export const CITATIONS: Citation[] = [
     authors: ['Oliver Cameron'],
     year: 2025,
     venue: 'Odyssey',
-    url: 'https://odyssey.ml/introducing-odyssey-2',
+    url: 'https://odyssey.systems/introducing-odyssey-2',
     type: 'blog',
   },
   {
@@ -5689,7 +5689,7 @@ export const CITATIONS: Citation[] = [
     ],
     year: 2009,
     venue: 'ICRA 2009',
-    url: 'https://www.ri.cmu.edu/publications/chomp-gradient-optimization-techniques-for-efficient-motion-planning/',
+    url: 'https://publications.ri.cmu.edu/chomp-gradient-optimization-techniques-for-efficient-motion-planning',
     type: 'paper',
   },
   {
@@ -6628,7 +6628,7 @@ export const CITATIONS: Citation[] = [
       "Figure AI's Helix-02 Robots Complete Full 8-Hour Autonomous Shifts as Humanoid Race Intensifies",
     authors: ['Kyle Belmonte'],
     year: 2026,
-    url: 'https://www.techtimes.com/articles/316632/20260514/figure-ais-helix-02-robots',
+    url: 'https://www.techtimes.com/articles/316632/20260514/figure-ais-helix-02-robots-complete-full-8-hour-autonomous-shifts-humanoid-race-intensifies.htm',
     type: 'press',
   },
   {
@@ -9107,11 +9107,11 @@ export const CITATIONS: Citation[] = [
     // Ocado Intelligent Automation, the division selling Ocado's
     // grid-based automated warehouse technology beyond grocery.
     id: 'ocado-oia-2026',
-    title: 'Ocado Intelligent Automation',
+    title: 'Ecommerce, Fulfillment & Automation Solutions',
     authors: ['Ocado Group'],
     year: 2026,
-    venue: 'Ocado Group, as of 2026-08-22',
-    url: 'https://ocadointelligentautomation.com/',
+    venue: 'Ocado Group, as of 2026-12-23',
+    url: 'https://solutions.ocadogroup.com/en-us/',
     type: 'docs',
   },
   {
@@ -12698,7 +12698,7 @@ export const CITATIONS: Citation[] = [
     authors: ['Rosen Diankov'],
     year: 2010,
     venue: 'PhD thesis, Carnegie Mellon University Robotics Institute (CMU-RI-TR-10-29)',
-    url: 'https://www.ri.cmu.edu/publications/automated-construction-of-robotic-manipulation-programs/',
+    url: 'https://publications.ri.cmu.edu/automated-construction-of-robotic-manipulation-programs',
     type: 'paper',
   },
   // trac-ik-2015: added 2026-10-06.
@@ -17359,11 +17359,11 @@ export const CITATIONS: Citation[] = [
   {
     id: 'hwm-2026',
     title: 'Hierarchical Planning with Latent World Models',
-    authors: ['Wancong Zhang', 'Basile Terver', 'Artem Zholus', 'Soham Chitnis', 'Harsh Sutaria', 'Mido Assran', 'Randall Balestriero', 'Amir Bar', 'Adrien Bardes', 'Yann LeCun', 'Nicolas Ballas'],
+    authors: ['Wancong Zhang', 'Basile Terver', 'Artem Zholus', 'Soham Chitnis', 'Harsh Sutaria', 'Mido Assran', 'Randall Balestriero', 'Amir Bar', 'Yann LeCun', 'Nicolas Ballas'],
     year: 2026,
     venue: 'arXiv preprint (CoRL 2026)',
     arxiv: '2604.03208',
-    url: 'https://arxiv.org/abs/2604.03208v2',
+    url: 'https://arxiv.org/abs/2604.03208v3',
     type: 'paper',
   },
   // masked-world-models-2022: added 2026-10-06.
@@ -17695,7 +17695,7 @@ export const CITATIONS: Citation[] = [
     authors: ['World Labs'],
     year: 2025,
     venue: 'World Labs',
-    url: 'https://www.worldlabs.ai/blog/marble-world-model',
+    url: 'https://worldlabs.ai/blog/marble-world-model',
     type: 'blog',
   },
   // nvidia-wam-blog-2026: added 2026-10-06.
@@ -17854,7 +17854,7 @@ export const CITATIONS: Citation[] = [
     authors: ['World Labs'],
     year: 2026,
     venue: 'World Labs',
-    url: 'https://www.worldlabs.ai/blog/atlas',
+    url: 'https://worldlabs.ai/blog/atlas',
     type: 'blog',
   },
   // genesis-world-2026: added 2026-10-06 for world-models/generative-sim (Genesis World, 2026-10-08).
@@ -20483,7 +20483,7 @@ export const CITATIONS: Citation[] = [
     authors: ['ESA'],
     year: 2026,
     venue: 'European Space Agency, Space Safety',
-    url: 'https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2026',
+    url: 'https://www.esa.int/articles/esa-space-environment-report-2026',
     type: 'docs',
   },
   // adras-j-deorbit-2026: added 2026-10-06; re-read 2026-10-14.
@@ -21456,7 +21456,7 @@ export const CITATIONS: Citation[] = [
     authors: ['AgiBot'],
     year: 2026,
     venue: 'AgiBot press release, 2026-01-08',
-    url: 'https://www.agibot.com/article/231/detail/33.html',
+    url: 'https://agibot.com/news/newsroom/omdia-ranks-agibot-no-1-worldwide-in-hum-33',
     type: 'press',
   },
   {
@@ -22497,7 +22497,7 @@ export const CITATIONS: Citation[] = [
     "year": "n.d.",
     "accessedOn": "2026-11-02",
     "venue": "Official Safetensors documentation",
-    "url": "https://github.com/huggingface/safetensors",
+    "url": "https://github.com/safetensors/safetensors",
     "type": "docs"
   },
   // onnx-ir-spec: primary document identity and displayed byline verified 2026-11-02.

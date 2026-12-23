@@ -67,10 +67,10 @@ export const ADDITIONS: Citation[] = [
     url: 'https://www.wing.vc/content/investing-in-ultra-getting-robots-to-work',
   },
   {
-    id: 'deploy-robot-work-2026', title: 'Deploy: The generalist robot deployment company',
+    id: 'deploy-robot-work-2026', title: 'Deploy Robotics: Deploying AI powered robots to automate complex tasks',
     authors: ['Deploy'],
     year: 2026, venue: 'Y Combinator, Fall 2026 founder launch', type: 'blog',
-    url: 'https://www.ycombinator.com/companies/deploy',
+    url: 'https://www.ycombinator.com/companies/deploy-robotics',
   },
   {
     id: 'foundry-deployment-2026', title: 'Adarsh Kulkarni on working directly with deployment customers',
@@ -711,7 +711,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'johnson-archived-footage-2026', title: 'Embodied AI explained: why robots need first-person video',
     authors: ['Ashleigh Johnson'], year: 2026, venue: 'Motion56, 3 December', type: 'blog',
-    url: 'https://motion56.com/insights/training-data/embodied-ai-explained-why-robots-need-first-person-video',
+    url: 'https://motion56.com/insights/robotics/embodied-ai-explained',
   },
   {
     id: 'motion56-clip-removal-2026', title: 'Objections and takedown requests',
@@ -750,7 +750,7 @@ export const ADDITIONS: Citation[] = [
   },
   {
     id: 'sudo-r1-picking-2026', title: '#sudo R1: Teaching Robots to Act, Starting from Simulation Alone',
-    authors: ['sudo robotics team'], year: 2026, venue: 'sudo robotics', url: 'https://www.sudo.ai/en/blog/sudo-r1', type: 'blog',
+    authors: ['sudo robotics team'], year: 2026, venue: 'sudo robotics', url: 'https://www.sudo.ai/blog/sudo-r1', type: 'blog',
   },
   {
     id: 'rlinf-diffusionart-libero-2026', title: 'DiffusionART on LIBERO Object and Spatial',
@@ -863,9 +863,9 @@ export const ADDITIONS: Citation[] = [
     url: 'https://huggingface.co/datasets/robometer/rbm-1m-ood/blob/3f3ee69ecc0ee0db627684da7d599ec26d08175c/README.md', type: 'docs',
   },
   {
-    id: 'jev-base-weights-2026', title: 'autotrust/JEV-27B-VL',
+    id: 'jev-base-weights-2026', title: 'autotrust/AutoTrust-Decider-Pro-Vision-27B',
     authors: ['AutoTrust'], year: 2026, venue: 'Base model card, revision 9e53b8a',
-    url: 'https://huggingface.co/autotrust/JEV-27B-VL/blob/9e53b8a809d2ab98e3e6a55b2b2dbf94b4c1e84a/README.md', type: 'docs',
+    url: 'https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B/blob/9e53b8a809d2ab98e3e6a55b2b2dbf94b4c1e84a/README.md', type: 'docs',
   },
   {
     id: 'vifailback-release-2026', title: 'ViFailback Dataset (LeRobot)',
