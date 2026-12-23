@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Each dot is a guess: where one possible move would put the gripper.
+
+00:00:04.000 --> 00:00:09.000
+The planner imagines each result as features, a compact summary of the picture, and keeps the ten that best match the goal photo.
+
+00:00:09.000 --> 00:00:13.400
+It guesses again around the best ones, round after round, until the cloud of guesses shrinks to one move, the blue dot.
+
+00:00:13.400 --> 00:00:20.000
+The arm makes that move, looks again and starts a new search from there, reaching the goal in three moves.

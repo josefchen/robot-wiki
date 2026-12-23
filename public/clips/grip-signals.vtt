@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.500
+A hand reaches for a cup, closes, squeezes and lifts, while the shaded area shows its grip force.
+
+00:00:05.500 --> 00:00:10.000
+A leader arm, a handheld gripper and hand tracking record the same grip, and their lines agree until the fingers touch the cup.
+
+00:00:10.000 --> 00:00:14.000
+During the squeeze the fingers nearly stop, so the solid lines nearly stop too.
+
+00:00:14.000 --> 00:00:17.000
+Only the leader arm also records what the hand asked for, the dashed line, which kept closing.
+
+00:00:17.000 --> 00:00:20.000
+That gap hints at the grip force, which none of these rigs measures directly.

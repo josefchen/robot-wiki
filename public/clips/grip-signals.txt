@@ -1,0 +1,9 @@
+One squeeze, three recordings: illustrative clip, 20 seconds.
+A policy learns only from what the rig recorded, and these rigs record grip force as a hint at best.
+Transcript:
+- A hand reaches for a cup, closes, squeezes and lifts, while the shaded area shows its grip force.
+- A leader arm, a handheld gripper and hand tracking record the same grip, and their lines agree until the fingers touch the cup.
+- During the squeeze the fingers nearly stop, so the solid lines nearly stop too.
+- Only the leader arm also records what the hand asked for, the dashed line, which kept closing.
+- That gap hints at the grip force, which none of these rigs measures directly.
+Illustrative: a simulated grip, not measured on hardware.
