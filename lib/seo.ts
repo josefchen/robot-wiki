@@ -4,6 +4,7 @@ import { DOMAIN_META } from '../data/modules.ts';
 import { AUTHOR_NAME, AUTHOR_PROFILE_URL, REPOSITORY_URL } from './identity.ts';
 import { articleStructuredImagePaths } from './og-cards.ts';
 import { routeSeoProfile } from './seo-profiles.ts';
+import { articleMarkdownUrl } from './article-markdown.ts';
 import { SITE_DISPLAY_NAME, SITE_URL } from './site.ts';
 
 /** The suffix the root layout's title template appends to every route but home. */
@@ -164,6 +165,16 @@ function personJsonLd() {
 /** The site search URL, with the placeholder its SearchAction declares. */
 export const SEARCH_URL_TEMPLATE = `${SITE_URL}/search/?q={search_term_string}`;
 
+/** Editorial content licence. Titles and descriptions stay CC BY 4.0. */
+export const CONTENT_LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
+
+/** RSS feeds declared on every route; article metadata restates them with Markdown. */
+export const RSS_FEED_ALTERNATES = [
+  { title: 'Robot Wiki articles', url: `${SITE_URL}/feed.xml` },
+  { title: 'Robotics now', url: `${SITE_URL}/now/feed.xml` },
+  { title: 'Robot Wiki article updates', url: `${SITE_URL}/changes/feed.xml` },
+] as const;
+
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
 /**
@@ -251,12 +262,24 @@ export function articleJsonLd({
       (path) => `${SITE_URL}${path}`,
     ),
     author: personJsonLd(),
-    publisher: personJsonLd(),
+    publisher: {
+      '@id': ORGANIZATION_ID,
+      '@type': 'Organization',
+      name: SITE_DISPLAY_NAME,
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/apple-icon.png`,
+    },
     datePublished,
     dateModified,
     articleSection: DOMAIN_META[entry.domain].name,
     inLanguage: 'en',
     isAccessibleForFree: true,
+    license: CONTENT_LICENSE_URL,
+    encoding: {
+      '@type': 'MediaObject',
+      contentUrl: articleMarkdownUrl(entry.domain, entry.slug),
+      encodingFormat: 'text/markdown',
+    },
     wordCount: Math.max(1, Math.round(wordCount)),
     timeRequired: `PT${Math.max(1, Math.round(readingTimeMinutes))}M`,
     isPartOf: {

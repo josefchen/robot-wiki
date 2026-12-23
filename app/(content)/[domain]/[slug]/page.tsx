@@ -20,7 +20,8 @@ import { articleDateModified, articleDatePublished } from '@/lib/content-dates';
 import { countWordsInMdxSource, readingTimeMinutes } from '@/lib/reading-time';
 import { articleOpenGraph, articleTwitter } from '@/lib/og-cards';
 import { validateClientRegistries } from '@/lib/registry-validation';
-import { articleJsonLd, articleSeoProfile } from '@/lib/seo';
+import { articleMarkdownUrl } from '@/lib/article-markdown';
+import { articleJsonLd, articleSeoProfile, RSS_FEED_ALTERNATES } from '@/lib/seo';
 
 // Fully static: only published modules get routes. Drafts (and everything
 // else) fall through to 404: drafts must never resolve.
@@ -71,6 +72,16 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return {
     title: seo.title,
     description: seo.description,
+    // Restate canonical and RSS: a child alternates object replaces the
+    // layout's instead of merging, and the Markdown sibling has to travel
+    // with the HTML as rel=alternate.
+    alternates: {
+      canonical: './',
+      types: {
+        'text/markdown': articleMarkdownUrl(domain, slug),
+        'application/rss+xml': [...RSS_FEED_ALTERNATES],
+      },
+    },
     // Articles are og:type article. A page-level
     // openGraph object replaces the layout's (no deep merge), so the
     // route-relative url and site name are restated here. og:title is

@@ -9,8 +9,10 @@ import {
   resolveExportPath,
 } from '@/lib/internal-link-check';
 import {
+  inspectArticleMarkdown,
   inspectLlmsTxt,
   inspectPageMarkup,
+  inspectRobotsTxt,
   inspectSearchSnippet,
   inspectSitemap,
   isNoindex,
@@ -122,6 +124,21 @@ describe('SEO check', () => {
     expect(inspectLlmsTxt(text, SITE, ['/classical/a/', '/classical/b/'])).toEqual([]);
     expect(inspectLlmsTxt(text, SITE, ['/classical/a/', '/classical/c/']).map((v) => v.route)).toEqual(['/classical/c/']);
     expect(rules(inspectLlmsTxt(null, SITE, ['/classical/a/']))).toEqual(['llms-article']);
+  });
+
+  it('fails a published article whose Markdown sibling is missing from the export', () => {
+    const files = new Set(['/classical/a.md']);
+    expect(inspectArticleMarkdown(['/classical/a/', '/classical/b/'], (path) => files.has(path))).toEqual([
+      expect.objectContaining({ route: '/classical/b.md', rule: 'article-markdown' }),
+    ]);
+  });
+
+  it('fails an allowing robots.txt that omits a named answer crawler', () => {
+    const allowing = 'User-Agent: *\nAllow: /\n\nUser-Agent: GPTBot\nAllow: /\n';
+    expect(inspectRobotsTxt(allowing, ['GPTBot'])).toEqual([]);
+    expect(rules(inspectRobotsTxt(allowing, ['GPTBot', 'PerplexityBot']))).toEqual(['robots-ai-crawlers']);
+    expect(inspectRobotsTxt('User-Agent: *\nDisallow: /\n', ['GPTBot'])).toEqual([]);
+    expect(rules(inspectRobotsTxt(null, ['GPTBot']))).toEqual(['robots-ai-crawlers']);
   });
 
   it('reads noindex from the robots meta', () => {

@@ -33,15 +33,25 @@ export function References({ entries, article }: {
       </h2>
       <div data-pagefind-ignore className="mt-2 flex flex-wrap items-center gap-x-6 font-sans text-[16px] print:hidden">
         {article && (
-          <a
-            className="ink-link inline-flex min-h-11 items-center"
-            data-brand-control-id="control:link-focus"
-            data-download-references=""
-            href={`/${article.domain}/${article.slug}/references.json`}
-            download={`robot-wiki-${article.slug}.json`}
-          >
-            Download {entries.length} sources (CSL JSON)
-          </a>
+          <>
+            <a
+              className="ink-link inline-flex min-h-11 items-center"
+              data-brand-control-id="control:link-focus"
+              data-download-references=""
+              href={`/${article.domain}/${article.slug}/references.json`}
+              download={`robot-wiki-${article.slug}.json`}
+            >
+              Download {entries.length} sources (CSL JSON)
+            </a>
+            <a
+              className="ink-link inline-flex min-h-11 items-center"
+              data-brand-control-id="control:link-focus"
+              data-article-markdown=""
+              href={`/${article.domain}/${article.slug}.md`}
+            >
+              Markdown
+            </a>
+          </>
         )}
         <label className="inline-flex min-h-11 cursor-pointer items-center gap-2">
           <input type="checkbox" data-reference-addresses className="size-4 accent-ink" />
