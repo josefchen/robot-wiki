@@ -86,8 +86,8 @@ check any claim in one click. In order:
 - At wide widths a sticky contents rail; on narrow screens a "Contents"
   disclosure under the masthead.
 - Text, figures, photographs and tables share the column's left edge. A
-  photograph stops at 512 px, and a table with many columns may run a little
-  wider than the text. On a phone they share both edges, with no inset.
+  photograph stops at 512 px, and a table with many columns may step out
+  16 px on each side. On a phone they share both edges, with no inset.
 - A number a reader will compare goes in a table or chart. A stat strip holds
   at most four numbers that stand alone.
 

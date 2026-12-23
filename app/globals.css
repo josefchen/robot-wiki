@@ -936,6 +936,28 @@
   }
 }
 
+/* The footer starts on the edge of the page above it: the article's column,
+   or the wide sheet. */
+#main-content:has(> .sheet-wide) + [data-site-footer] > div:last-child {
+  max-width: calc(1248px + 2 * var(--article-gutter));
+}
+
+@media (min-width: 1200px) {
+  #main-content:has(> [data-prose-column]) + [data-site-footer] > div:last-child {
+    display: grid;
+    max-width: none;
+    grid-template-columns:
+      minmax(var(--rail-width), 1fr)
+      minmax(0, var(--prose-measure))
+      minmax(var(--note-width), 1fr);
+    column-gap: var(--article-col-gap);
+  }
+
+  #main-content:has(> [data-prose-column]) + [data-site-footer] > div:last-child > * {
+    grid-column: 2;
+  }
+}
+
 /* The masthead of an article: eyebrow, H1, lead and meta line. */
 .article-masthead {
   padding-top: clamp(56px, 8vw, 128px);
@@ -1430,6 +1452,10 @@
 
 .prose .field-comparison [role='region']:has(> table) {
   margin-top: 16px;
+}
+
+.field-comparison .booktabs tbody tr:not(:last-child) {
+  border-bottom: 1px solid var(--line);
 }
 
 /* A caption that carries the table's notes reads after the rows. */
