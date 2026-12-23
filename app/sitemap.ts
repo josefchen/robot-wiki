@@ -5,6 +5,7 @@ import { COMPANY_BRIEF_PATHS } from '@/lib/company-pages';
 import { articleDateModified, routeDateModified } from '@/lib/content-dates';
 import { articleStructuredImagePaths } from '@/lib/og-cards';
 import { SITE_URL } from '@/lib/site';
+import { WEEKLY_EDITION_PATHS, WEEKLY_PATH } from '@/lib/weekly-paths';
 
 export const dynamic = 'force-static';
 
@@ -14,6 +15,8 @@ export const dynamic = 'force-static';
  */
 export const SITEMAP_STANDALONE_PATHS = [
   '/now/',
+  WEEKLY_PATH,
+  ...WEEKLY_EDITION_PATHS,
   ...(changesAreIndexable() ? [CHANGES_PATH] : []),
   '/market-map/',
   '/market-map/public/',

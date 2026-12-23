@@ -1,6 +1,7 @@
 import { publishedModules } from '../data/modules.ts';
 import { COMPANY_BRIEF_PATHS } from './company-pages.ts';
 import { SITE_CARD_PATH, articleCardPath } from './og-cards.ts';
+import { WEEKLY_EDITION_PATHS, WEEKLY_PATH } from './weekly-paths.ts';
 
 /**
  * The Open Graph card population: the site card plus one card per published
@@ -26,6 +27,8 @@ export type OgMatrix = {
 /** Every route that is not an article shares the site card. */
 export const SITE_CARD_DESTINATIONS = [
   '/now/',
+  WEEKLY_PATH,
+  ...WEEKLY_EDITION_PATHS,
   '/',
   '/a-z/',
   '/market-map/',

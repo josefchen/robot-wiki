@@ -48,6 +48,7 @@ export default function ChangesPage() {
           lead="What changed in the wiki, newest first, with a link to each page"
         />
         <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
+          <IntentLink className="ink-link" href="/weekly/">Robotics by week</IntentLink>
           <a className="ink-link" href="/changes/feed.xml">Article updates (RSS)</a>
           <a className="ink-link" href="/feed.xml">New articles only (RSS)</a>
         </p>

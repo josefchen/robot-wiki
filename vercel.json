@@ -55,7 +55,7 @@
       ]
     },
     {
-      "source": "/(now|changes)/feed.xml",
+      "source": "/(now|weekly|changes)/feed.xml",
       "headers": [
         {
           "key": "Content-Type",

@@ -238,6 +238,7 @@ describe('JSON-LD', () => {
     expect(RSS_FEED_ALTERNATES.map((feed) => feed.url)).toEqual([
       `${SITE_URL}/feed.xml`,
       `${SITE_URL}/now/feed.xml`,
+      `${SITE_URL}/weekly/feed.xml`,
       `${SITE_URL}/changes/feed.xml`,
     ]);
     expect(parsed.keywords).toContain(profile.headTerm);

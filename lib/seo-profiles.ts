@@ -18,6 +18,8 @@ import { METHODS } from '../data/methods.ts';
 import { COMPANY_BRIEFS } from '../data/company-briefs/index.ts';
 import { DEBUTS, PUBLIC_COMPANIES } from '../data/public-companies.ts';
 import { briefHeadTerm, companyPagePath } from './company-pages.ts';
+import { WEEKLY_EDITIONS } from '../data/weekly/index.ts';
+import { formatWeek, weekSpan, weeklyEditionPath } from './weekly-paths.ts';
 
 export interface RouteSeoProfile {
   title: string;
@@ -88,6 +90,24 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
       'Robotics now: where the field stands and which way it is moving, in dated trends, recent developments, open questions and promises against delivery.',
     queries: [],
   },
+  '/weekly/': {
+    title: 'Robotics News by Week: Findings and Guides',
+    headTerm: 'robotics news',
+    description:
+      'Robotics news by week: the few findings that mattered, what each one does not show, and the guides that explain them.',
+    queries: ['robotics news', 'robotics news this week'],
+  },
+  ...Object.fromEntries(
+    WEEKLY_EDITIONS.map(({ week }) => [
+      weeklyEditionPath(week),
+      {
+        title: `Robotics News, ${formatWeek(weekSpan(week))}`,
+        headTerm: 'robotics news',
+        description: `Robotics news for ${formatWeek(weekSpan(week))}: the findings that mattered, what each one does not show, and what to read next.`,
+        queries: [],
+      },
+    ]),
+  ),
   '/': {
     title: 'Robot Wiki: Modern Robotics and Robot Learning',
     headTerm: 'robot learning',

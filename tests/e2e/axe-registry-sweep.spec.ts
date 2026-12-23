@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DOMAINS, publishedModules } from '../../data/modules';
 import { COMPANY_BRIEFS } from '../../data/company-briefs';
+import { WEEKLY_EDITION_PATHS, WEEKLY_PATH } from '../../lib/weekly-paths';
 import { startStaticExportServer, type StaticExportServer } from './static-export-server';
 
 /**
@@ -45,6 +46,8 @@ const PAGE_GROUND = 'rgb(250, 250, 248)';
  */
 const ROUTES: string[] = [
   '/now/',
+  WEEKLY_PATH,
+  ...WEEKLY_EDITION_PATHS,
   '/',
   ...DOMAINS.map((d) => `/${d}/`),
   '/market-map/',
