@@ -24,5 +24,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      # The submitter imports only Node builtins and local .ts modules.
       - name: Submit sitemap URLs to IndexNow
         run: node scripts/submit-indexnow.ts

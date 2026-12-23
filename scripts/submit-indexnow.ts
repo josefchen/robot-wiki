@@ -6,7 +6,7 @@
  *   node scripts/submit-indexnow.ts [--dry-run]
  */
 import { publishedModules } from '../data/modules.ts';
-import { articleMarkdownUrl } from '../lib/article-markdown.ts';
+import { articleMarkdownUrl } from '../lib/article-markdown-url.ts';
 import { INDEXNOW_ENDPOINT, INDEXNOW_KEY_LOCATION, indexNowPayload, indexNowUrlList } from '../lib/indexnow.ts';
 import { SITE_URL } from '../lib/site.ts';
 

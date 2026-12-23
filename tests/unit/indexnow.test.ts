@@ -66,4 +66,13 @@ describe('IndexNow', () => {
     expect(shouldSubmitIndexNow('development')).toBe(false);
     expect(shouldSubmitIndexNow(undefined)).toBe(false);
   });
+
+  it('loads on a clean Actions runner without installing npm packages', () => {
+    const submitter = readFileSync(join(process.cwd(), 'scripts/submit-indexnow.ts'), 'utf8');
+    const workflow = readFileSync(join(process.cwd(), '.github/workflows/indexnow.yml'), 'utf8');
+    expect(submitter).toContain("from '../lib/article-markdown-url.ts'");
+    expect(submitter).not.toMatch(/article-markdown\.ts/);
+    expect(workflow).toContain('node scripts/submit-indexnow.ts');
+    expect(workflow).not.toMatch(/^\s+run: npm /m);
+  });
 });
