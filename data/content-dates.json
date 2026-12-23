@@ -323,7 +323,16 @@
       "modified": "2026-12-20T16:56:32Z"
     },
     "/now/": {
-      "modified": "2026-12-20T01:30:39Z"
+      "modified": "2026-12-23T12:00:44Z"
+    },
+    "/weekly/": {
+      "modified": "2026-12-23T12:00:44Z"
+    },
+    "/weekly/2026-w52/": {
+      "modified": "2026-12-23T12:00:44Z"
+    },
+    "/weekly/2026-w51/": {
+      "modified": "2026-12-23T12:00:44Z"
     },
     "/market-map/": {
       "modified": "2026-12-16T05:00:47Z"
@@ -392,7 +401,7 @@
       "modified": "2026-12-16T05:00:47Z"
     },
     "/changes/": {
-      "modified": "2026-12-20T17:11:12Z"
+      "modified": "2026-12-23T12:00:44Z"
     },
     "/editorial-policy/": {
       "modified": "2026-11-13T03:01:06Z"

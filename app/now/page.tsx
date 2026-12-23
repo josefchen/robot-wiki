@@ -4,6 +4,7 @@ import { PageHeader } from '@/components/data-page/page-header';
 import { ArgumentsTable, GapsTable, OpenQuestionsTable, WhatChangedTable } from '@/components/now/now-tables';
 import { TrajectoryFigure } from '@/components/now/trajectory-figure';
 import { SourceLink } from '@/components/now/source-mark';
+import { IntentLink } from '@/components/ui/intent-link';
 import { DELIVERY_GAPS, NOW_AS_OF } from '@/data/now';
 import { POST_REVIEW, REVIEWED_POSTS } from '@/data/now-posts';
 import { formatShortDate } from '@/lib/market-map';
@@ -120,6 +121,7 @@ export default function NowPage() {
         lead={`${counts.developments} developments between ${counts.developmentSpan}. Each date links to one finding.`}
       >
         <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
+          <IntentLink className="ink-link" href="/weekly/">Robotics by week</IntentLink>
           <a className="ink-link" href="/now/developments.csv" download>Download the data (CSV)</a>
           <a className="ink-link" href="/now/feed.xml">Research feed (RSS)</a>
         </p>

@@ -172,6 +172,7 @@ export const CONTENT_LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/
 export const RSS_FEED_ALTERNATES = [
   { title: 'Robot Wiki articles', url: `${SITE_URL}/feed.xml` },
   { title: 'Robotics now', url: `${SITE_URL}/now/feed.xml` },
+  { title: 'Robotics by week', url: `${SITE_URL}/weekly/feed.xml` },
   { title: 'Robot Wiki article updates', url: `${SITE_URL}/changes/feed.xml` },
 ] as const;
 

@@ -1,6 +1,8 @@
 import { CHANGES_PATH, changesAreIndexable } from './changes-page.ts';
 import { COMPANY_BRIEFS } from '../data/company-briefs/index.ts';
 import { companyPagePath } from './company-pages.ts';
+import { WEEKLY_EDITIONS } from '../data/weekly/index.ts';
+import { WEEKLY_PATH, weeklyEditionPath } from './weekly-paths.ts';
 import dates from '../data/content-dates.json' with { type: 'json' };
 
 /**
@@ -61,6 +63,15 @@ export const ROUTE_SOURCES: Readonly<Record<string, readonly string[]>> = {
   '/data-hardware/': HUB_SOURCES,
   '/adjacent/': HUB_SOURCES,
   '/now/': ['app/now/page.tsx', 'data/now.ts', 'data/now-debates.ts', 'data/now-posts.ts'],
+  [WEEKLY_PATH]: ['app/weekly/page.tsx', 'data/weekly/index.ts'],
+  // An edition is dated by its own file: data/now.ts changes every week, and
+  // /now/ carries the date of a correction to one of its findings.
+  ...Object.fromEntries(
+    WEEKLY_EDITIONS.map(({ week }) => [
+      weeklyEditionPath(week),
+      ['app/weekly/[week]/page.tsx', `data/weekly/${week}.ts`],
+    ]),
+  ),
   '/market-map/': ['app/market-map/page.tsx', 'data/companies.ts', 'data/logos.ts'],
   '/market-map/public/': [
     'app/market-map/public/page.tsx',

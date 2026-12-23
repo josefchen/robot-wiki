@@ -74,6 +74,7 @@ import { COMPANY_BRIEF_PATHS } from './company-pages.ts';
 import { hasSynthesisMarker, referencedImageIds } from './images.ts';
 import { inlineCitationIds } from './references.ts';
 import { inlineTermIds } from './glossary.ts';
+import { WEEKLY_EDITION_PATHS } from './weekly-paths.ts';
 
 export interface ValidationIssue {
   /** Content file the issue belongs to, or null for registry-level issues. */
@@ -120,6 +121,8 @@ export interface ValidateContentOptions {
 // prebuild validator's allowlist.
 const DEFAULT_STATIC_ROUTES = [
   '/now',
+  '/weekly',
+  ...WEEKLY_EDITION_PATHS.map((path) => path.slice(0, -1)),
   '/',
   '/search',
   '/market-map',
