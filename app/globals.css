@@ -1832,15 +1832,15 @@ span[data-thesis-source-placement] {
 /*
  * Figures and dense surfaces may sit wider than the text, up to about
  * 1020px, centred on the column. In the three-column sheet the extra width
- * is taken from the column gaps only, so a wide surface never reaches the
- * contents rail or the notes. Below 1200px it is the column's width and
+ * is taken from the column gaps only and stops 16px short of the contents
+ * rail and the notes. Below 1200px it is the column's width and
  * scrolls inside its own container.
  */
 @media (min-width: 1200px) {
   [data-prose-column] .wide-measure {
-    width: min(1020px, calc(100% + 2 * var(--article-col-gap) - 8px));
+    width: min(1020px, calc(100% + 2 * var(--article-col-gap) - 32px));
     margin-left: calc(
-      (100% - min(1020px, calc(100% + 2 * var(--article-col-gap) - 8px))) / 2
+      (100% - min(1020px, calc(100% + 2 * var(--article-col-gap) - 32px))) / 2
     );
   }
 }
