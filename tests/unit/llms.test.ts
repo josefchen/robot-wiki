@@ -134,6 +134,10 @@ describe('llms-full.txt', () => {
         value: 'text/plain; charset=utf-8',
       });
     }
+    expect(config.headers.find((rule) => rule.source === '/:path*.md')?.headers).toContainEqual({
+      key: 'Content-Type',
+      value: 'text/markdown; charset=utf-8',
+    });
   });
 });
 

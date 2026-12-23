@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import sitemap from '@/app/sitemap';
 import robots from '@/app/robots';
+import { AI_ANSWER_CRAWLERS } from '@/lib/ai-crawlers';
 import { modules, publishedModules } from '@/data/modules';
 import {
   ROUTE_SOURCES,
@@ -93,10 +94,17 @@ describe('sitemap', () => {
 });
 
 describe('robots', () => {
-  it('allows crawling and points at the sitemap', () => {
+  it('allows crawling, names answer-engine crawlers, and points at the sitemap', () => {
     const result = robots();
     expect(result.sitemap).toBe(`${SITE_URL}/sitemap.xml`);
+    expect(result.host).toBe('robot-wiki.com');
     const rules = Array.isArray(result.rules) ? result.rules : [result.rules];
-    expect(rules.length).toBeGreaterThan(0);
+    const agents = rules.map((rule) => rule.userAgent);
+    expect(agents[0]).toBe('*');
+    expect(rules[0]).toMatchObject({ allow: '/' });
+    for (const crawler of AI_ANSWER_CRAWLERS) {
+      expect(agents, crawler).toContain(crawler);
+      expect(rules.find((rule) => rule.userAgent === crawler)).toMatchObject({ allow: '/' });
+    }
   });
 });

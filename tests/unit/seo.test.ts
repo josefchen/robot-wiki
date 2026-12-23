@@ -7,17 +7,20 @@ import {
   REPOSITORY_URL,
 } from '@/lib/identity';
 import { articleStructuredImagePaths } from '@/lib/og-cards';
+import { articleMarkdownUrl } from '@/lib/article-markdown';
 import {
   ACQUISITION_CLUSTERS,
   articleJsonLd,
   articleSeoProfile,
   articleSeoTitle,
+  CONTENT_LICENSE_URL,
   domainCollectionJsonLd,
   domainSeoTitle,
   HOME_META_DESCRIPTION,
   HOME_SEO_DESCRIPTION,
   HOME_SEO_TITLE,
   organizationJsonLd,
+  RSS_FEED_ALTERNATES,
   SEARCH_URL_TEMPLATE,
   SEO_TITLE_SUFFIX,
   serializeJsonLd,
@@ -216,11 +219,27 @@ describe('JSON-LD', () => {
       wordCount: 2_640,
       timeRequired: 'PT12M',
       author: { name: AUTHOR_NAME, url: AUTHOR_PROFILE_URL },
+      publisher: {
+        '@id': `${SITE_URL}/#organization`,
+        '@type': 'Organization',
+        name: 'Robot Wiki',
+      },
+      license: CONTENT_LICENSE_URL,
+      encoding: {
+        '@type': 'MediaObject',
+        contentUrl: articleMarkdownUrl('manipulation', 'vla-models'),
+        encodingFormat: 'text/markdown',
+      },
       citation: [
         { '@type': 'ScholarlyArticle', name: 'A paper', url: 'https://example.com/paper' },
         { '@type': 'CreativeWork', name: 'Docs', url: 'https://example.com/docs' },
       ],
     });
+    expect(RSS_FEED_ALTERNATES.map((feed) => feed.url)).toEqual([
+      `${SITE_URL}/feed.xml`,
+      `${SITE_URL}/now/feed.xml`,
+      `${SITE_URL}/changes/feed.xml`,
+    ]);
     expect(parsed.keywords).toContain(profile.headTerm);
     expect(parsed.image).toEqual(
       articleStructuredImagePaths('manipulation', 'vla-models').map(

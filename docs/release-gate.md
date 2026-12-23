@@ -14,9 +14,9 @@ Every check here fails when a reader would get something wrong.
 2. `next build` writes the static export. Reading times are measured from the
    rendered prose; if they moved, the export is built once more.
 3. After the export (`postbuild`): export cleanup, the 404 guard, the search
-   indexes, the prose lint over rendered pages, the figure-system check, SEO
-   metadata, Discovery-page prose budgets, internal links and Open Graph card
-   generation.
+   indexes, the prose lint over rendered pages, the figure-system check,
+   article Markdown siblings, SEO metadata, Discovery-page prose budgets,
+   internal links and Open Graph card generation.
 4. Last: no callout or aside box in any article, and at least 30 distinct
    sources per article.
 

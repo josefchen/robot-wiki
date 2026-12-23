@@ -157,4 +157,21 @@ describe('References', () => {
     const { container } = render(<References entries={[]} />);
     expect(container).toBeEmptyDOMElement();
   });
+
+  it('links the Markdown sibling next to the CSL download', () => {
+    render(
+      <References
+        article={{ domain: 'manipulation', slug: 'action-chunking' }}
+        entries={resolveReferences(['dagger-2011'], ['dagger-2011'], getCitation)}
+      />,
+    );
+    expect(screen.getByRole('link', { name: 'Markdown' })).toHaveAttribute(
+      'href',
+      '/manipulation/action-chunking.md',
+    );
+    expect(screen.getByRole('link', { name: /Download 1 sources/ })).toHaveAttribute(
+      'href',
+      '/manipulation/action-chunking/references.json',
+    );
+  });
 });

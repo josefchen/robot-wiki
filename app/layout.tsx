@@ -20,7 +20,7 @@ import {
   PUBLIC_IDENTITY,
 } from '@/lib/identity';
 import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
-import { HOME_SEO_TITLE } from '@/lib/seo';
+import { HOME_SEO_TITLE, RSS_FEED_ALTERNATES } from '@/lib/seo';
 import './globals.css';
 
 // The three first-party roles of the Pantheon standard, all under the SIL
@@ -69,11 +69,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: './',
     types: {
-      'application/rss+xml': [
-        { title: 'Robot Wiki articles', url: `${SITE_URL}/feed.xml` },
-        { title: 'Robotics now', url: `${SITE_URL}/now/feed.xml` },
-        { title: 'Robot Wiki article updates', url: `${SITE_URL}/changes/feed.xml` },
-      ],
+      'application/rss+xml': [...RSS_FEED_ALTERNATES],
     },
   },
   openGraph: {

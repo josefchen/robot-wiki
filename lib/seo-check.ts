@@ -12,6 +12,8 @@ export const SEO_RULES = {
   'sitemap-lastmod': 'every sitemap <url> has a <lastmod>',
   'sitemap-coverage': 'every indexable exported page is in the sitemap',
   'llms-article': 'llms.txt lists every published article',
+  'article-markdown': 'every published article has a sibling .md file',
+  'robots-ai-crawlers': 'robots.txt names the AI answer crawlers and allows them',
 } as const;
 
 export type SeoRule = keyof typeof SEO_RULES;
@@ -104,6 +106,42 @@ export function inspectSitemap(xml: string): SeoViolation[] {
   return sitemapEntries(xml)
     .filter((entry) => !entry.lastmod)
     .map((entry) => ({ route: entry.route, rule: 'sitemap-lastmod', detail: 'the sitemap <url> has no <lastmod>' }));
+}
+
+/** Published article HTML paths whose sibling .md file is missing from the export. */
+export function inspectArticleMarkdown(
+  articlePaths: readonly string[],
+  hasMarkdown: (markdownPath: string) => boolean,
+): SeoViolation[] {
+  return articlePaths
+    .filter((path) => {
+      const markdown = `${path.replace(/\/$/, '')}.md`;
+      return !hasMarkdown(markdown);
+    })
+    .map((path) => ({
+      route: `${path.replace(/\/$/, '')}.md`,
+      rule: 'article-markdown',
+      detail: 'the export has no Markdown sibling for this published article',
+    }));
+}
+
+/**
+ * Named answer-engine crawlers on an allowing robots.txt. A preview lock
+ * (Disallow: / with no Allow) skips the named-agent rule.
+ */
+export function inspectRobotsTxt(text: string | null, crawlers: readonly string[]): SeoViolation[] {
+  if (text === null) {
+    return [{ route: '/robots.txt', rule: 'robots-ai-crawlers', detail: 'the export has no robots.txt' }];
+  }
+  const allows = /(?:^|\n)\s*Allow:\s*\//i.test(text);
+  if (!allows) return [];
+  return crawlers
+    .filter((agent) => !new RegExp(`User-Agent:\\s*${agent}\\b`, 'i').test(text))
+    .map((agent) => ({
+      route: '/robots.txt',
+      rule: 'robots-ai-crawlers',
+      detail: `robots.txt does not name ${agent}`,
+    }));
 }
 
 /** Published article paths that llms.txt does not link. */

@@ -33,6 +33,9 @@ visual-*.mts
 # Vercel alike; regenerated, never committed.
 public/search-index.json
 public/agents/
+# Generated article Markdown (scripts/write-article-markdown.ts). Mirrored
+# into public/ so Vercel's Next.js preset collects it after postbuild.
+public/*/*.md
 
 # Crossref author-sweep response cache (scripts/check-crossref-authors.ts);
 # regenerated on demand, never committed.
