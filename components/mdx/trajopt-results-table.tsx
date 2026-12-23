@@ -1,5 +1,12 @@
 import { ScrollRegion } from '@/components/ui/table-scroll';
 import { ColumnComparison } from '@/components/ui/comparison-field';
+import {
+  TRAJOPT_ARM_ROWS,
+  TRAJOPT_FULL_BODY_ROWS,
+  TRAJOPT_MEASURES,
+} from '@/lib/static-mdx-tables';
+
+export { TRAJOPT_ARM_ROWS, TRAJOPT_FULL_BODY_ROWS, TRAJOPT_MEASURES };
 
 /**
  * TrajOpt benchmark result tables for the motion-planning module
@@ -12,23 +19,9 @@ import { ColumnComparison } from '@/components/ui/comparison-field';
  * the surgical/swarm/orbital table convention.
  */
 
-const ARM_ROWS: ReadonlyArray<readonly [string, string, string, string]> = [
-  ['TrajOpt', '0.84', '0.20', '1.2'],
-  ['TrajOpt, multiple initializations', '0.99', '0.32', '1.2'],
-  ['OMPL RRTConnect', '0.97', '1.2', '1.6'],
-  ['OMPL LBKPIECE', '0.96', '3.1', '1.7'],
-  ['CHOMP', '0.66', '3.1', '2.4'],
-  ['CHOMP, multiple initializations', '0.85', '6.0', '2.6'],
-];
-
-const FULL_BODY_ROWS: ReadonlyArray<readonly [string, string, string, string]> = [
-  ['TrajOpt', '0.63', '2.1', '1.08'],
-  ['TrajOpt, multiple initializations', '0.84', '7.6', '1.09'],
-  ['OMPL RRTConnect', '0.53', '18.0', '1.5'],
-  ['OMPL LBKPIECE', '0.50', '18.7', '1.5'],
-];
-
-const MEASURES = ['Success fraction', 'Average time (s)', 'Average normalized length'] as const;
+const ARM_ROWS = TRAJOPT_ARM_ROWS;
+const FULL_BODY_ROWS = TRAJOPT_FULL_BODY_ROWS;
+const MEASURES = TRAJOPT_MEASURES;
 
 function ResultsTable({
   ariaLabel,

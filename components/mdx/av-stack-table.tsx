@@ -1,5 +1,8 @@
 import { ScrollRegion } from '@/components/ui/table-scroll';
 import { ColumnComparison } from '@/components/ui/comparison-field';
+import { AV_STACK_HEADER, AV_STACK_ROWS } from '@/lib/static-mdx-tables';
+
+export { AV_STACK_HEADER, AV_STACK_ROWS };
 
 /**
  * AvStackTable: the four-stage autonomous-driving pipeline for the
@@ -12,38 +15,8 @@ import { ColumnComparison } from '@/components/ui/comparison-field';
  * survey, and the NTSB Tempe report for the perception failure case).
  */
 
-const ROWS = [
-  {
-    stage: 'Perception',
-    question: 'Where is everything, and what is it?',
-    methods: "Lidar, camera and radar detection and tracking; occupancy grids; the Waymo Open Dataset lineage",
-    failure:
-      'A missed or misclassified object propagates to every stage below; the Tempe 2018 crash began as a classification flip',
-  },
-  {
-    stage: 'Prediction',
-    question: 'What will every moving thing do next?',
-    methods: 'Graph networks over agents and HD map (VectorNet); joint forecasting (UniAD); multi-modal futures',
-    failure:
-      'Forecasting only the most likely future is unsafe when the rare future is the dangerous one',
-  },
-  {
-    stage: 'Planning',
-    question: 'What should the car do about it?',
-    methods: 'Imitative planning with synthesized worst cases (ChauffeurNet); joint training (UniAD); text trajectories (EMMA)',
-    failure:
-      'Causal confusion and imitation shortcuts: the policy learns what the expert usually did, not why',
-  },
-  {
-    stage: 'Control',
-    question: 'How is the plan tracked through the car?',
-    methods: 'Steering and speed feedback, from pure pursuit to model-predictive control (Paden et al.)',
-    failure:
-      'Tracking error grows at the limits of available friction and actuator latency',
-  },
-] as const;
-
-const HEADER = ['Stage', 'Question it answers', 'Representative methods', 'Characteristic failure'] as const;
+const ROWS = AV_STACK_ROWS;
+const HEADER = AV_STACK_HEADER;
 
 export function AvStackTable({ className }: { className?: string }) {
   return (

@@ -2,8 +2,9 @@
  * Runs the SEO check over the static export: titles and descriptions on
  * every Sitemap URL; alt text and JSON-LD on every exported page; a lastmod
  * on every sitemap URL; every indexable page in the sitemap; every
- * published article in llms.txt; a Markdown sibling for every article; and
- * named AI answer crawlers in robots.txt.
+ * published article in llms.txt with its Markdown sibling; a Markdown
+ * sibling for every article that keeps data-bearing components; and named
+ * AI answer crawlers in robots.txt.
  *
  *   node scripts/check-seo.ts [--root out]
  *
@@ -14,9 +15,11 @@ import { join, relative, sep } from 'node:path';
 import { JSDOM } from 'jsdom';
 import { publishedModules } from '../data/modules.ts';
 import { AI_ANSWER_CRAWLERS } from '../lib/ai-crawlers.ts';
+import { moduleSource } from '../lib/module-source.ts';
 import {
   formatSeoViolation,
   inspectArticleMarkdown,
+  inspectArticleMarkdownData,
   inspectLlmsTxt,
   inspectPageMarkup,
   inspectRobotsTxt,
@@ -80,6 +83,17 @@ violations.push(
 );
 const markdownExists = (markdownPath: string) => existsSync(join(root, markdownPath.slice(1)));
 violations.push(...inspectArticleMarkdown(articlePaths, markdownExists));
+violations.push(
+  ...inspectArticleMarkdownData(
+    publishedModules()
+      .filter((entry) => markdownExists(`/${entry.domain}/${entry.slug}.md`))
+      .map((entry) => ({
+        route: `/${entry.domain}/${entry.slug}/`,
+        source: moduleSource(entry.domain, entry.slug),
+        markdown: readFileSync(join(root, entry.domain, `${entry.slug}.md`), 'utf8'),
+      })),
+  ),
+);
 const robotsPath = join(root, 'robots.txt');
 violations.push(
   ...inspectRobotsTxt(

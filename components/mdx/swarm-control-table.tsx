@@ -1,5 +1,8 @@
 import { ScrollRegion } from '@/components/ui/table-scroll';
 import { ColumnComparison } from '@/components/ui/comparison-field';
+import { SWARM_CONTROL_HEADER, SWARM_CONTROL_ROWS } from '@/lib/static-mdx-tables';
+
+export { SWARM_CONTROL_HEADER, SWARM_CONTROL_ROWS };
 
 /**
  * SwarmControlTable: the three control families for aerial swarms, for
@@ -9,31 +12,8 @@ import { ColumnComparison } from '@/components/ui/comparison-field';
  * Zhou's decentralized trajectory-planning swarm).
  */
 
-const ROWS = [
-  {
-    family: 'Reactive flocking',
-    mechanism:
-      'Potential fields: each drone accelerates away from near neighbors and obstacles, toward the flock',
-    exemplar: 'Optimized flocking of 30 drones outdoors (Vásárhelyi et al., 2018)',
-    limit: 'No lookahead: local minima trap the group, and collision avoidance degrades in clutter',
-  },
-  {
-    family: 'Model-predictive control',
-    mechanism:
-      'Each drone solves a receding-horizon optimization that folds the same interaction terms into its dynamics',
-    exemplar: 'Five-quadrotor swarm through an obstacle field (Soria et al., 2021)',
-    limit: 'Solving an optimization per drone per control step; onboard compute bounds the horizon',
-  },
-  {
-    family: 'Decentralized trajectory planning',
-    mechanism:
-      'Each drone replans a full spatial-temporal trajectory in milliseconds, treating neighbors as constraints',
-    exemplar: 'Ten palm-sized drones through a bamboo forest (Zhou et al., 2022)',
-    limit: 'Coordination is implicit: no global assignment, so guarantees are per-trajectory, not fleet-level',
-  },
-] as const;
-
-const HEADER = ['Control family', 'Mechanism', 'Demonstrated at', 'Characteristic limit'] as const;
+const ROWS = SWARM_CONTROL_ROWS;
+const HEADER = SWARM_CONTROL_HEADER;
 
 export function SwarmControlTable({ className }: { className?: string }) {
   return (

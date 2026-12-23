@@ -10,6 +10,7 @@ import {
 } from '@/lib/internal-link-check';
 import {
   inspectArticleMarkdown,
+  inspectArticleMarkdownData,
   inspectLlmsTxt,
   inspectPageMarkup,
   inspectRobotsTxt,
@@ -120,10 +121,34 @@ describe('SEO check', () => {
   });
 
   it('fails an llms.txt that misses a published article, or no llms.txt', () => {
-    const text = `- [A](${SITE}/classical/a/): A.\n- [B](${SITE}/classical/b/): B.\n`;
+    const text = [
+      `- [A](${SITE}/classical/a/): A. ([Markdown](${SITE}/classical/a.md))`,
+      `- [B](${SITE}/classical/b/): B. ([Markdown](${SITE}/classical/b.md))`,
+      '',
+    ].join('\n');
     expect(inspectLlmsTxt(text, SITE, ['/classical/a/', '/classical/b/'])).toEqual([]);
-    expect(inspectLlmsTxt(text, SITE, ['/classical/a/', '/classical/c/']).map((v) => v.route)).toEqual(['/classical/c/']);
+    expect(inspectLlmsTxt(text, SITE, ['/classical/a/', '/classical/c/']).map((v) => v.route)).toEqual([
+      '/classical/c/',
+      '/classical/c.md',
+    ]);
     expect(rules(inspectLlmsTxt(null, SITE, ['/classical/a/']))).toEqual(['llms-article']);
+    expect(
+      inspectLlmsTxt(`- [A](${SITE}/classical/a/): A.\n`, SITE, ['/classical/a/']).map((v) => v.route),
+    ).toEqual(['/classical/a.md']);
+  });
+
+  it('fails Markdown that silently drops a data-bearing table', () => {
+    expect(
+      rules(
+        inspectArticleMarkdownData([
+          {
+            route: '/manipulation/action-chunking/',
+            source: '<PolicyChunkingTable />\n',
+            markdown: '# Action chunking\n\nProse only.\n',
+          },
+        ]),
+      ),
+    ).toEqual(['article-markdown-data']);
   });
 
   it('fails a published article whose Markdown sibling is missing from the export', () => {

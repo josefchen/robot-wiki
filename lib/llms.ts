@@ -1,5 +1,6 @@
 import matter from 'gray-matter';
 import { ARTICLE_QUESTIONS_HEADING, questionsForArticles, type TableComparison } from '../data/article-questions.ts';
+import { articleMarkdownUrl } from './article-markdown-url.ts';
 import { leadParagraph, sentences } from './article-lead.ts';
 import { articlePassages } from './llms-passages.ts';
 import { inlineCitationIds } from './references.ts';
@@ -155,7 +156,10 @@ export function buildLlmsTxt(input: LlmsInput): string {
     lines.push(`## ${domain.name}`, '');
     lines.push(`- [${domain.name}](${input.siteUrl}/${domain.id}/): ${domain.description}`);
     for (const article of input.articles.filter((entry) => entry.domain === domain.id)) {
-      lines.push(`- [${article.title}](${articleUrl(input, article)}): ${article.summary}`);
+      const markdown = articleMarkdownUrl(article.domain, article.slug, input.siteUrl);
+      lines.push(
+        `- [${article.title}](${articleUrl(input, article)}): ${article.summary} ([Markdown](${markdown}))`,
+      );
     }
     lines.push('');
   }
