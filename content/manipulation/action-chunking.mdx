@@ -52,6 +52,7 @@ seeAlso:
 import { ChunkSizeCurve } from '@/components/interactive/chunk-size-curve';
 import { LatencyComparison } from '@/components/interactive/latency-comparison';
 import { PolicyChunkingTable } from '@/components/mdx/policy-chunking-table';
+import { Clip } from '@/components/motion/clip';
 
 Action chunking is a policy design in which a robot predicts a sequence of future moves, a chunk, from one observation. The robot executes the first move or several of them, then plans again from a new observation <Cite id="act-aloha-2023" />.
 
@@ -103,6 +104,8 @@ A chunk can also arrive in pieces. ActionCodec2 releases the first move as soon 
 ## Overlapping chunks are averaged or inpainted
 
 Switching abruptly between chunks makes the arm jerk. ACT's <Term id="temporal-ensembling">temporal ensembling</Term> predicts at every step and averages the overlapping predictions, with weights $w_i = \exp(-m \cdot i)$ that favor older predictions, $m = 0.01$ <Cite id="act-reference-2023" />. The best decay varies by task <Cite id="bidirectional-decoding-2024" />.
+
+<Clip id="chunk-blending" className="my-6" />
 
 <Image id="temporal-ensembling" />
 

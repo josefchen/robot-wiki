@@ -48,6 +48,8 @@ seeAlso:
   - "data-hardware/teleop-rigs"
 ---
 
+import { Clip } from '@/components/motion/clip';
+
 <Term id="retargeting">Motion retargeting</Term> converts human motion, from motion capture or video, into joint trajectories for a robot whose proportions and joint limits differ from the performer's. For [humanoids](/frontier/humanoid-robots/), the output is the kinematic reference a [tracking policy](/rl-sim2real/humanoid-wbc/) learns to follow with reinforcement learning <Cite id="omniretarget-2025" />. Flaws in that reference make the policy fail more often <Cite id="gmr-retargeting-2025" />.
 
 ## A retargeter matches key points under joint limits
@@ -61,6 +63,8 @@ The first matches body orientations and end-effector positions; the second match
 ## A kinematic fit leaves physical errors
 
 A kinematic fit ignores dynamics and, unless the objective names it, contact. Typical failures are foot sliding, ground penetration, self-collisions, object penetration, discontinuities in joint positions between consecutive frames, and hand contacts the robot no longer makes.
+
+<Clip id="foot-slip" className="my-6" />
 
 In the GMR study, PHC's <Cite id="phc-2023" /> retargets of two dance sequences penetrated the ground, by 60 cm in one case. ProtoMotions' <Cite id="protomotions-repo-2024" /> stop-and-go running retarget had leg self-intersections. GMR's own output jumped in joint position on one 10-second segment, under 2% of the dataset.
 

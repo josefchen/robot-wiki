@@ -74,6 +74,7 @@ import { TeleopRigMatrix } from '@/components/interactive/teleop-rig-matrix';
 import { UmiCollectionRates } from '@/components/interactive/umi-collection-rates';
 
 import { ExplainerFigure } from '@/components/explainers/explainer-figure';
+import { Clip } from '@/components/motion/clip';
 
 A <Term id="teleoperation">teleoperation</Term> rig is the hardware a person moves to control a robot, or a stand-in for one, while recording demonstrations. Rigs that copy the robot's joints give data that transfers directly. Handheld grippers and wearables scale further: Xiaomi recorded over 100,000 hours with handheld grippers, Generalist over half a million with wearables <Cite id="xiaomi-robotics-1-2026" /> <Cite id="generalist-gen1-2026" />.
 
@@ -93,6 +94,8 @@ A <Term id="teleoperation">teleoperation</Term> rig is the hardware a person mov
 <TeleopRigMatrix className="my-6" />
 
 The main difference is where the robot must be during collection. DROID operators drove a Franka arm at every site <Cite id="droid-2024" />. A UMI collector leaves the arm in the lab, but the receiving arm must reach the recorded poses <Cite id="umi-2024" />. The Meta Quest 3S headset launched at \$299.99 in 2024 and now starts at \$349.99 <Cite id="meta-quest-3s-2024" /> <Cite id="meta-quest-3s-page-2026" />.
+
+<Clip id="grip-signals" className="my-6" />
 
 ## Leader arms record in the robot's own joints
 
