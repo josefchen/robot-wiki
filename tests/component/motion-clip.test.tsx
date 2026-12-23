@@ -193,6 +193,7 @@ describe('<Clip>', () => {
         expect(caption.querySelector('[data-motion-clip-beat]')?.textContent).toBe(beat.caption);
       });
       expect(play).not.toHaveBeenCalled();
+      expect(video).not.toHaveAttribute('controls');
     } finally {
       vi.unstubAllGlobals();
       for (const spy of [pause, load, play]) spy.mockRestore();

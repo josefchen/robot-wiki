@@ -172,7 +172,9 @@ export function Clip({ id, className }: ClipProps) {
           <div className="relative">
             <video
               ref={attachVideo}
-              controls
+              // A phone's paused player draws its controls over the picture,
+              // so they stand aside while the button steps through stills.
+              controls={!(reducedMotion && beatIndex !== null && !playing)}
               controlsList="nodownload noremoteplayback"
               disablePictureInPicture
               disableRemotePlayback
