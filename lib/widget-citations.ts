@@ -51,6 +51,9 @@ import { SPACE_LATENCY_SOURCES } from '@/lib/space-latency';
 import { LADDER_SOURCES } from '@/lib/surgical-autonomy-ladder';
 import { MODEL_BASED_LOOP_SOURCES, EVALUATION_LADDER_SOURCES, WORLD_MODEL_OUTPUT_SOURCES } from '@/lib/world-model-figures';
 import { UMI_RATES_CITATION_ID } from '@/lib/umi-collection-rates';
+import { GRIPPER_FAMILY_SOURCES } from '@/lib/gripper-families';
+import { LEROBOT_LAYOUT_SOURCES } from '@/lib/lerobot-file-layout';
+import { PLAN_VIEW_SOURCE } from '@/lib/policy-plan-times';
 
 export const WIDGET_CITATION_IDS = {
   ModelBasedLoop: () => [...MODEL_BASED_LOOP_SOURCES],
@@ -97,6 +100,9 @@ export const WIDGET_CITATION_IDS = {
   HardwarePriceLadder: () => LADDER_POINTS.map((point) => point.citationId),
   DataPriceLadder: () => [...DATA_PRICE_LADDER_SOURCES],
   UmiCollectionRates: () => [UMI_RATES_CITATION_ID],
+  LeRobotFileLayout: () => [...LEROBOT_LAYOUT_SOURCES],
+  PolicyPlanTimes: () => Object.values(PLAN_VIEW_SOURCE),
+  GripperFamilies: () => [...GRIPPER_FAMILY_SOURCES],
   FundingHumanoidCounts: () => [...FUNDING_HUMANOID_SOURCES],
   SafetyRulesTimeline: () => [...SAFETY_RULE_SOURCES],
   HelixZeroShotSuccess: () => [HELIX_ZERO_SHOT_CITATION_ID],

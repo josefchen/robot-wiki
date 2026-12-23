@@ -565,6 +565,14 @@ export const INTERACTIVE_DATA_CLASSIFICATION: Record<string, InteractiveDataSpec
     // Seven falsifiable theses with named proponents and evidence.
     kind: 'source-data',
   },
+  'interactive:LeRobotFileLayout': {
+    // File counts and episode lengths of lerobot/svla_so101_pickplace in its v2.1 and v3.0 revisions on the Hub.
+    kind: 'source-data',
+  },
+  'interactive:PolicyPlanTimes': {
+    // Measured plan times: VLA-HWBench table 7 on Jetson Thor, and EagleVLA table 1 for one policy on three computers.
+    kind: 'source-data',
+  },
   'interactive:UmiCollectionRates': {
     // Demonstrations per hour on the UMI project site: bare hand 231, UMI gripper 111, spacemouse 35.
     kind: 'source-data',
@@ -682,6 +690,10 @@ export const INTERACTIVE_DATA_CLASSIFICATION: Record<string, InteractiveDataSpec
   'interactive:QosQueueAge': {
     // Illustrative camera rate; the 10-message default queue is the ROS 2 QoS default profile.
     kind: 'authored-model',
+  },
+  'interactive:GripperFamilies': {
+    // Drawings of how four gripper families hold and fail; no plotted values.
+    kind: 'schematic',
   },
   'interactive:RetargetingGap': {
     // "Illustrative bodies"; the artifacts are the retargeting studies'.
