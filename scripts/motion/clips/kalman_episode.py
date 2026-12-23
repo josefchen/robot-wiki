@@ -21,15 +21,23 @@ poster, so the page shows the note before anyone plays the clip. Nothing
 here runs at build or deploy time.
 """
 
-import json
 import pathlib
 import sys
 
-REPO_ROOT = pathlib.Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO_ROOT / "scripts" / "motion"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 import clip_kit as kit  # noqa: E402
 import motion_theme as theme  # noqa: E402
+from clip_stage import (  # noqa: E402
+    CLEARANCE,
+    EDGE,
+    MARGIN,
+    ClipScene,
+    crop,
+    half_height,
+    load_data,
+)
+from clip_stage import point as _point  # noqa: E402
 
 from manim import (  # noqa: E402
     Create,
@@ -38,19 +46,12 @@ from manim import (  # noqa: E402
     LaggedStart,
     Line,
     Polygon,
-    Scene,
     VGroup,
     ValueTracker,
     always_redraw,
-    config,
     linear,
 )
 
-# The motion language's easing overrides the renderer default everywhere
-# eased motion appears; simulation time stays linear.
-EASE = theme.smooth
-
-CLIP_ID = "kalman-episode"
 # The clip draws RUN_STEPS steps of the seeded episode from RUN_START on.
 # That stretch holds the episode's longest run of missing readings (four
 # in a row), so the band visibly fans out where the note points.
@@ -61,7 +62,6 @@ TWO_SIGMA = 2.0
 # Layout in stage px on the stage the frame stands for (CLIP_STAGE_PX wide,
 # origin at the centre, y up). The run's 2-sigma band reaches 8.27 in the
 # drawn steps, so +-8.5 holds the whole band, not just its mean.
-EDGE = 137.5
 LEGEND_BASELINES = (69, 52)
 NOTE_BASELINE = 35
 LEGEND_GAP = 12
@@ -70,31 +70,12 @@ SWATCH_GAP = 4
 PLOT_TOP = 25
 PLOT_BOTTOM = -45
 POSITION_SPAN = 8.5
-# The page shows the poster's top POSTER_SHOWN of the frame (clip.tsx);
-# the run ends above that line and the time cue at least MARGIN above it.
-POSTER_SHOWN = 0.78
-MARGIN = 4
 TIME_BASELINE = -41
 TIME_ARROW = 24
-# Clear space between the note, its arrow and the marks around them.
-CLEARANCE = 3
 # The note's gap must miss at least this many readings in a row.
 MIN_GAP = 2
 
 NOTE = "No readings: the filter grows less sure"
-
-
-def _load():
-    data = json.loads(
-        (REPO_ROOT / "scripts" / "motion" / "data" / "kalman-episode.json").read_text()
-    )
-    manifest = json.loads((REPO_ROOT / "motion-clips.json").read_text())
-    clip = next(entry for entry in manifest["clips"] if entry["id"] == CLIP_ID)
-    return data, clip
-
-
-def _point(x_px, y_px):
-    return [kit.units(x_px), kit.units(y_px), 0]
 
 
 def _plot_x(step):
@@ -164,15 +145,11 @@ def _widest_gap(sigma, measurements):
     return before, widest, after
 
 
-class KalmanEpisode(Scene):
-    def construct(self):
-        with kit.clip_font():
-            self._episode()
+class KalmanEpisode(ClipScene):
+    clip_id = "kalman-episode"
 
-    def _episode(self):
-        data, clip = _load()
-        beats = [beat["durationMs"] / 1000.0 for beat in clip["beats"]]
-        assert len(beats) == 4, "the clip draws four beats; the manifest lists another count"
+    def run(self):
+        data = load_data(self.clip_id)
         steps = range(RUN_START, RUN_START + RUN_STEPS + 1)
         truth = data["truth"]
         measurements = data["measurements"]
@@ -189,32 +166,6 @@ class KalmanEpisode(Scene):
         reach = max(abs(value) for t in steps for value in marks_at(t))
         assert reach < POSITION_SPAN, "the run exceeds the plot's vertical bounds"
 
-        self.camera.background_color = theme.STAGE_BACKGROUND
-        fps = config.frame_rate
-        beat_end = [0.0]
-
-        def play(*animations, run_time, rate_func=EASE, **kwargs):
-            self.play(*animations, run_time=run_time, rate_func=rate_func, **kwargs)
-
-        def frames():
-            return round(self.renderer.time * fps)
-
-        def rest(duration):
-            """Hold the still frame to the beat's end on the manifest timeline.
-
-            The renderer rounds every animation and wait to whole frames on
-            its own, so the hold is counted against the frames already
-            written; otherwise beats drift early and the WebVTT cues and the
-            beat stills fall out of step with the picture."""
-            beat_end[0] += duration
-            target = round(beat_end[0] * fps)
-            hold = target - frames()
-            assert hold >= 0, "a beat overran its manifest duration"
-            if hold:
-                # A frozen wait writes int(duration * fps) frames.
-                self.wait((hold + 0.5) / fps, frozen_frame=True)
-            assert frames() == target
-
         # ---- the legend rows, the note's place and the time cue ----------
         top_row = _legend(
             LEGEND_BASELINES[0],
@@ -226,9 +177,7 @@ class KalmanEpisode(Scene):
         )
         truth_item, readings_item = top_row
         estimate_item, band_item = bottom_row
-        half_height = kit.stage_px(config.frame_height) / 2
-        crop = half_height - POSTER_SHOWN * 2 * half_height
-        assert kit.stage_px(truth_item.get_top()[1]) <= half_height - MARGIN, "the legend runs off the top"
+        assert kit.stage_px(truth_item.get_top()[1]) <= half_height() - MARGIN, "the legend runs off the top"
         for row in (top_row, bottom_row):
             assert kit.stage_px(row[-1].get_right()[0]) <= EDGE, "the legend runs off the stage"
         top_row_bottom = min(kit.stage_px(item.get_bottom()[1]) for item in top_row)
@@ -244,7 +193,7 @@ class KalmanEpisode(Scene):
         top_mark = max(_plot_y(value) for t in steps for value in marks_at(t)) + dot_radius
         assert note_bottom - top_mark >= CLEARANCE, "the note sits on the run"
         low_mark = min(_plot_y(value) for t in steps for value in marks_at(t)) - dot_radius
-        assert low_mark >= crop, "the run dips under the page's poster crop"
+        assert low_mark >= crop(), "the run dips under the page's poster crop"
 
         # Time runs left to right: a word and an arrow in the corner the
         # run leaves empty, clear of every mark above them.
@@ -255,7 +204,7 @@ class KalmanEpisode(Scene):
             _point(time_start, time_mid), _point(time_start + TIME_ARROW, time_mid), "secondary"
         )
         time_cue = VGroup(time_label, time_arrow)
-        assert kit.stage_px(time_cue.get_bottom()[1]) >= crop + MARGIN, "the time cue sits under the crop"
+        assert kit.stage_px(time_cue.get_bottom()[1]) >= crop() + MARGIN, "the time cue sits under the crop"
         cue_right = kit.stage_px(time_cue.get_right()[0])
         above_cue = [t for t in steps if _plot_x(t) <= cue_right + CLEARANCE]
         lowest_above = min(_plot_y(value) for t in above_cue for value in marks_at(t)) - dot_radius
@@ -273,32 +222,32 @@ class KalmanEpisode(Scene):
         )
 
         # ---- beat 1: the moving object ------------------------------------
-        play(FadeIn(truth_item), FadeIn(time_cue), run_time=0.5)
+        self.ease(FadeIn(truth_item), FadeIn(time_cue), run_time=0.5)
         # Steps appear at a constant rate: the reveal is model time.
-        play(
+        self.ease(
             LaggedStart(
-                *(Create(dash, rate_func=EASE) for dash in truth_dashes),
+                *(Create(dash, rate_func=theme.smooth) for dash in truth_dashes),
                 lag_ratio=theme.LAG_DENSE,
             ),
             run_time=1.6,
             rate_func=linear,
         )
-        rest(beats[0])
+        self.end_beat()
 
         # ---- beat 2: the sensor -------------------------------------------
-        play(FadeIn(readings_item), run_time=0.3)
-        play(
+        self.ease(FadeIn(readings_item), run_time=0.3)
+        self.ease(
             LaggedStart(
-                *(FadeIn(dot, scale=0.6, rate_func=EASE) for dot in dots),
+                *(FadeIn(dot, scale=0.6, rate_func=theme.smooth) for dot in dots),
                 lag_ratio=theme.LAG_DENSE,
             ),
             run_time=2.2,
             rate_func=linear,
         )
-        rest(beats[1])
+        self.end_beat()
 
         # ---- beat 3: the filter's estimate over the whole run -------------
-        play(FadeIn(estimate_item), FadeIn(band_item), run_time=0.4)
+        self.ease(FadeIn(estimate_item), FadeIn(band_item), run_time=0.4)
         tracker = ValueTracker(steps.start + 1)
 
         def reached():
@@ -323,13 +272,13 @@ class KalmanEpisode(Scene):
         tip = always_redraw(estimate_tip).set_z_index(2)
         self.add(band, curve, tip)
         # Simulation time runs linear in model time: never eased.
-        play(tracker.animate.set_value(steps.stop - 1), run_time=4.9, rate_func=linear)
+        self.ease(tracker.animate.set_value(steps.stop - 1), run_time=4.9, rate_func=linear)
         for mobject in (band, curve, tip):
             mobject.clear_updaters()
         # The moving dot only marks the step being drawn; the finished run
         # has no current step, so the dot goes.
-        play(FadeOut(tip), run_time=0.3)
-        rest(beats[2])
+        self.ease(FadeOut(tip), run_time=0.3)
+        self.end_beat()
 
         # ---- beat 4: the note at the widest gap ---------------------------
         # The arrow drops from the note to just above every mark its head
@@ -354,6 +303,6 @@ class KalmanEpisode(Scene):
         arrow_tip = clear_top + CLEARANCE
         assert arrow_top - arrow_tip >= 2 * theme.TICK_LENGTH_PX, "the note's arrow has no shaft"
         arrow = kit.arrow(_point(x_gap, arrow_top), _point(x_gap, arrow_tip), "highlight")
-        play(FadeIn(note), run_time=0.4)
-        play(Create(arrow), FadeIn(fan), run_time=0.6)
-        rest(beats[3])
+        self.ease(FadeIn(note), run_time=0.4)
+        self.ease(Create(arrow), FadeIn(fan), run_time=0.6)
+        self.end_beat()
