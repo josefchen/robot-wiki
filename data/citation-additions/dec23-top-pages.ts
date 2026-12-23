@@ -165,13 +165,13 @@ export const ADDITIONS: Citation[] = [
   // README links the checkpoints; LICENSE is CC BY-NC 4.0.
   {
     id: 'ijepa-repo', title: 'I-JEPA: official PyTorch codebase',
-    authors: ['Meta AI Research'], year: 2026, venue: 'GitHub repository', accessedOn: '2026-12-23',
+    authors: ['Meta FAIR'], year: 2026, venue: 'GitHub repository', accessedOn: '2026-12-23',
     url: 'https://github.com/facebookresearch/ijepa', type: 'docs',
   },
   // README links the checkpoints; LICENSE is CC BY-NC 4.0.
   {
     id: 'vjepa-repo', title: 'V-JEPA: official PyTorch codebase',
-    authors: ['Meta AI Research'], year: 2026, venue: 'GitHub repository', accessedOn: '2026-12-23',
+    authors: ['Meta FAIR'], year: 2026, venue: 'GitHub repository', accessedOn: '2026-12-23',
     url: 'https://github.com/facebookresearch/jepa', type: 'docs',
   },
   // Lists V-JEPA 2, 2.1 and 2-AC checkpoints; "The majority of V-JEPA 2 is licensed under MIT".

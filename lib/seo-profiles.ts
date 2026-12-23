@@ -253,7 +253,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['behavior cloning robotics', 'imitation learning compounding error', 'DAgger'],
   },
   '/manipulation/action-chunking/': {
-    title: 'Action Chunking with Transformers (ACT) Explained',
+    title: 'Action Chunking with Transformers (ACT)',
     headTerm: 'action chunking',
     description:
       'Action chunking makes a robot plan many moves from one look. See how ACT and ALOHA use it, which chunk size works and how to train ACT in LeRobot.',
@@ -627,7 +627,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['robot learning data bottleneck', 'how much data do robots need'],
   },
   '/data-hardware/data-market/': {
-    title: 'Robot Training Data Cost per Hour, Sellers and Wages',
+    title: 'Robot Training Data Cost per Hour and Sellers',
     headTerm: 'robot training data',
     description:
       'Robot training data costs $75 to $150 an hour for real-robot recordings in China and $4 for bulk stereo video. Compare sellers, collector pay and licenses.',

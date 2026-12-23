@@ -23802,6 +23802,12 @@ export function getCitation(id: string): Citation | undefined {
  */
 export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['RUABench Team', 'RUABench'],
+  ['AI Robot Association', 'AIRoA'],
+  ['Galilai Group', 'Galilai'],
+  ['MLL Lab', 'MLL Lab'],
+  ['Meta FAIR', 'Meta FAIR'],
+  ['Human Motion Data', 'Human Motion Data'],
+  ['Ministry of Industry and Information Technology', 'MIIT'],
   ['Foundry Robotics', 'Foundry Robotics'],
   ['Open Robotics', 'Open Robotics'],
   ['The League of Robot Runners', 'League of Robot Runners'],

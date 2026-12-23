@@ -34,7 +34,7 @@ describe('PiGenerationTimeline', () => {
   it('reports non-listing without inferring closed licensing', () => {
     render(<PiGenerationTimeline />);
     expect(
-      screen.getByText(/4 model entries not in the pinned catalog/i),
+      screen.getByText(/5 model entries not in the pinned catalog/i),
     ).toBeInTheDocument();
   });
 
@@ -42,7 +42,7 @@ describe('PiGenerationTimeline', () => {
     render(<PiGenerationTimeline />);
     const list = screen.getByTestId('generation-track');
     expect(list.querySelectorAll('[data-download-status="open"]').length).toBe(3);
-    expect(list.querySelectorAll('[data-download-status="unknown"]').length).toBe(4);
+    expect(list.querySelectorAll('[data-download-status="unknown"]').length).toBe(5);
     expect(list.querySelectorAll('[data-download-status="closed"]').length).toBe(0);
     expect(list.querySelectorAll('[data-download-status="unavailable"]').length).toBe(0);
     expect(list.querySelector('[data-status], [data-state], [data-ui-state]')).toBeNull();
@@ -60,7 +60,7 @@ describe('PiGenerationTimeline', () => {
       'filled points identify models in openpi',
     );
     const summary = screen.getByTestId('generation-download-summary');
-    expect(summary).toHaveTextContent("Downloadable checkpoints π0, π0-FAST and π0.5 Hosted access The Pi API beta runs a model on the lab's servers and returns actions to the caller.");
+    expect(summary).toHaveTextContent("Downloadable checkpoints π0, π0-FAST and π0.5 Hosted access The Pi API beta fine-tunes a model on uploaded data, runs it on the lab's servers and returns actions.");
     expect(summary.closest('details')).toBeNull();
     expect(summary.tagName).toBe('DL');
     expect(within(summary).getAllByRole('term')).toHaveLength(2);
@@ -83,7 +83,7 @@ describe('PiGenerationTimeline', () => {
     expect(band('2025')).toBeLessThan(jan2026);
     expect(band('2026')).toBeGreaterThan(jan2026);
     // One mark per dated month and no unlabelled axis ticks.
-    expect(container.querySelectorAll('[data-generation-dot]')).toHaveLength(5);
+    expect(container.querySelectorAll('[data-generation-dot]')).toHaveLength(6);
     expect(container.querySelectorAll('svg line')).toHaveLength(1);
   });
 
