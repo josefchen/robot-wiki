@@ -59,7 +59,7 @@ const isPlotted = (g: PiGeneration): g is PiGeneration & { released: string } =>
 
 /** Time axis bounds (month precision), one month past the data each side. */
 const AXIS_MIN = '2024-09';
-const AXIS_MAX = '2026-06';
+const AXIS_MAX = '2027-01';
 const YEARS = ['2024', '2025', '2026'] as const;
 
 function monthIndex(ym: string): number {
@@ -226,7 +226,7 @@ export function PiGenerationTimeline({
           <div className="grid gap-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-x-4">
             <dt><p className="text-[14px] text-text-dim">Hosted access</p></dt>{' '}
             <dd>
-              <p className="text-[14px]">The Pi API beta runs a model on the lab&apos;s servers and returns actions to the caller.</p>
+              <p className="text-[14px]">The Pi API beta fine-tunes a model on uploaded data, runs it on the lab&apos;s servers and returns actions.</p>
             </dd>
           </div>
         </dl>
@@ -409,7 +409,7 @@ export function PiGenerationTimeline({
       method={
         <>
           <div>
-            The pinned catalog ends at {frontier.name}. Its checkpoint list matched the live README on 4 December 2026. Its September 2025 release notes date the π0.5 download, five months after the paper.
+            The pinned catalog ends at {frontier.name}. Its checkpoint list matched the live README on 23 December 2026. Its September 2025 release notes date the π0.5 download, five months after the paper.
           </div>
           <div>
             {behind} model entries not in the pinned catalog have unverified weight availability.

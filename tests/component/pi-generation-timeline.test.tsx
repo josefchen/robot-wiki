@@ -157,7 +157,7 @@ describe('PiGenerationTimeline', () => {
     const id = img.getAttribute('aria-describedby');
     expect(id).toBeTruthy();
     const desc = container.querySelector(`[id="${CSS.escape(id!)}"]`);
-    expect(desc?.textContent).toMatch(/7 generations/);
+    expect(desc?.textContent).toMatch(/8 generations/);
     expect(desc?.textContent).toMatch(/selected now is π0/);
     fireEvent.click(screen.getByRole('button', { name: /^π0\.7$/i }));
     const moved = container.querySelector('[data-chart-description]')
