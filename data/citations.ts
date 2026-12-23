@@ -59,6 +59,7 @@ import { ADDITIONS as MANIPULATION_B_ADDITIONS } from './citation-additions/mani
 import { ADDITIONS as RL_SIM2REAL_ADDITIONS } from './citation-additions/rl-sim2real.ts';
 import { ADDITIONS as WORLD_MODELS_ADDITIONS } from './citation-additions/world-models.ts';
 import { ADDITIONS as DATA_HARDWARE_ADDITIONS } from './citation-additions/data-hardware.ts';
+import { ADDITIONS as DEC23_HARDWARE_ADDITIONS } from './citation-additions/dec23-hardware.ts';
 import { ADDITIONS as CLASSICAL_ADDITIONS } from './citation-additions/classical.ts';
 import { ADDITIONS as FRONTIER_ADDITIONS } from './citation-additions/frontier.ts';
 import { ADDITIONS as ADJACENT_ADDITIONS } from './citation-additions/adjacent.ts';
@@ -23729,6 +23730,7 @@ export const CITATIONS: Citation[] = [
   ...RL_SIM2REAL_ADDITIONS,
   ...WORLD_MODELS_ADDITIONS,
   ...DATA_HARDWARE_ADDITIONS,
+  ...DEC23_HARDWARE_ADDITIONS,
   ...CLASSICAL_ADDITIONS,
   ...FRONTIER_ADDITIONS,
   ...ADJACENT_ADDITIONS,
@@ -23752,6 +23754,24 @@ export function getCitation(id: string): Citation | undefined {
  */
 export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['RUABench Team', 'RUABench'],
+  ['Ego4D Consortium', 'Ego4D'],
+  ['Ego-Exo4D Consortium', 'Ego-Exo4D'],
+  ['EPIC-KITCHENS team', 'EPIC-KITCHENS'],
+  ['HD-EPIC team', 'HD-EPIC'],
+  ['European Data Protection Board', 'EDPB'],
+  ['Hub Labs', 'Hub Labs'],
+  ['DAGroup, Peking University', 'DAGroup'],
+  ['SimpleSilicon Innovation Team', 'SimpleSilicon'],
+  ['EgoVerse consortium', 'EgoVerse'],
+  ['Hello Robot', 'Hello Robot'],
+  ['Raspberry Pi Ltd', 'Raspberry Pi'],
+  ['Franka Robotics GmbH', 'Franka Robotics'],
+  ['Unchained Robotics', 'Unchained Robotics'],
+  ['J. Schmalz GmbH', 'Schmalz'],
+  ['Manufacturing AUTOMATION', 'Manufacturing AUTOMATION'],
+  ['INSPIRE ROBOTS', 'Inspire Robots'],
+  ['Generation Robots', 'Generation Robots'],
+  ['Aerial Visual Technologies', 'Aerial Visual Technologies'],
   ['Foundry Robotics', 'Foundry Robotics'],
   ['Open Robotics', 'Open Robotics'],
   ['The League of Robot Runners', 'League of Robot Runners'],

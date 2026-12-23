@@ -29,6 +29,30 @@ export interface RouteSeoProfile {
 }
 
 export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
+  '/data-hardware/egocentric-video/': {
+    title: 'Egocentric Video for Robot Learning',
+    headTerm: 'egocentric video',
+    description: 'How egocentric video of people working becomes robot training data: devices, hand tracking, open datasets by hours and license, and results on real robots.',
+    queries: ['egocentric video robot learning', 'egocentric dataset for robotics'],
+  },
+  '/data-hardware/robot-hands-and-grippers/': {
+    title: 'Robot Hands and Grippers: Types and Prices',
+    headTerm: 'robot hands and grippers',
+    description: 'Robot hands and grippers compared: how jaws, suction cups, soft fingers and multi-finger hands hold objects, with payload, force, sensing and prices.',
+    queries: ['types of robot grippers', 'robot gripper price', 'suction gripper vs parallel jaw'],
+  },
+  '/data-hardware/robot-computers/': {
+    title: 'Robot Computers: Jetson, Memory and Speed',
+    headTerm: 'robot computers',
+    description: 'Robot computers compared: what runs on board and off, memory, power and price from Raspberry Pi to Jetson Thor, and measured times for published policies.',
+    queries: ['robot onboard computer', 'jetson thor robot policy speed', 'vla inference time jetson'],
+  },
+  '/data-hardware/lerobot/': {
+    title: 'LeRobot: Versions, Dataset Format and Arms',
+    headTerm: 'LeRobot',
+    description: 'LeRobot explained: supported arms and policies, dataset format 2.1 against 3.0, what each release broke, and success rates measured on the SO-101.',
+    queries: ['lerobot dataset v3', 'lerobot supported robots', 'lerobot release notes'],
+  },
   '/frontier/quadruped-robots/': {
     title: 'Quadruped Robots: Spot, ANYmal and Go2',
     headTerm: 'quadruped robots',

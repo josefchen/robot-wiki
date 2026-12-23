@@ -39,6 +39,57 @@ export type { SiteImage } from './schemas/image.ts';
 
 const ARTICLE_IMAGES: SiteImage[] = [
   {
+    id: 'vla-replica-so101-light-box-2026',
+    figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the labeled setup at full size',
+    legalBasis: 'cc-by',
+    attributionText: 'Paper figure: Alex S. Huang and colleagues / arXiv. Licence: CC BY 4.0.',
+    preservationPolicy: 'external-bytes-preserved',
+    file: '/images/vla-replica-so101-light-box-2026.jpg',
+    alt: 'A black SO-101 arm with a camera on its wrist stands inside a white fabric light box. Labels point to the lights, the camera above, the backdrop and a printed position marker beside the base.',
+    caption: 'The VLA-REPLICA test setup. The light box and position marker let another lab rebuild the same scene around an SO-101 arm.',
+    sourceName: 'arXiv', sourceUrl: 'https://arxiv.org/abs/2605.20774',
+    creator: 'Alex S. Huang and colleagues', licence: 'cc-by-4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/4.0', retrieved: '2026-12-23',
+    width: 994, height: 993,
+  },
+  // The licence link on arxiv.org/abs/2605.20774 points to creativecommons.org/licenses/by/4.0. File overview.png of version 1, saved as JPEG at full size.
+  {
+    id: 'jetson-orin-nx-computex-2025',
+    figureKind: 'photograph',
+    legalBasis: 'cc-by',
+    attributionText: 'Photo: 4300streetcar / Wikimedia Commons. Licence: CC BY 4.0.',
+    preservationPolicy: 'external-bytes-preserved',
+    file: '/images/jetson-orin-nx-computex-2025.jpg',
+    alt: 'A small Jetson Orin NX module, with a mirror-like NVIDIA chip at its center and memory chips on either side, plugged into a larger green circuit board.',
+    caption: "NVIDIA's Jetson Orin NX, the small board in the slot, plugs into a larger board that supplies power and connectors. Unitree's G1-EDU humanoid carries this module.",
+    sourceName: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Nvidia_Jetson_Orin_NX_on_a_motherboard_Computex_2025.jpg',
+    creator: '4300streetcar', licence: 'cc-by-4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/4.0', retrieved: '2026-12-23',
+    width: 1600, height: 1067,
+  },
+  // The Commons file page states CC BY 4.0, own work of 4300streetcar, Computex Taipei 2025; resized from 8256 x 5504.
+  {
+    id: 'egozero-smart-glasses-2025',
+    figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the complete EgoZero overview',
+    legalBasis: 'cc-by',
+    attributionText: 'Paper figure: Vincent Liu and colleagues / arXiv. Licence: CC BY 4.0.',
+    preservationPolicy: 'external-bytes-preserved',
+    file: '/images/egozero-smart-glasses-2025.jpg',
+    alt: 'Four people wearing glasses each put a croissant on a plate in a different room. Beside them, a white robot arm puts a croissant on a plate, its path shown by three faded copies of the arm.',
+    paperPanels: [
+      { label: 'People recording with smart glasses', alt: 'Four photographs of people with blurred faces placing a croissant on a plate: from an orange armchair, a purple chair, a kitchen counter and an office desk.', x: 66, y: 56, width: 672, height: 670 },
+      { label: 'The robot arm trained on those recordings', alt: 'A Franka arm lowers a croissant onto a white plate. Three faded copies of the arm show the path from where it picked the croissant up.', x: 1452, y: 56, width: 670, height: 670 },
+    ],
+    caption: 'EgoZero trained this Franka arm on Project Aria recordings of people, with no robot demonstrations.',
+    sourceName: 'arXiv', sourceUrl: 'https://arxiv.org/abs/2505.20290',
+    creator: 'Vincent Liu and colleagues', licence: 'cc-by-4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/4.0', retrieved: '2026-12-23',
+    width: 2184, height: 836,
+  },
+  // The licence link on arxiv.org/abs/2505.20290 points to creativecommons.org/licenses/by/4.0. File teaser.png from the arXiv source, saved as JPEG at full size; faces were blurred by the authors.
+  {
     id: 'rosetta-touch-ring',
     figureKind: 'paper-figure',
     fullSizeLabel: 'Open the fingertip marks and force curves at full size',

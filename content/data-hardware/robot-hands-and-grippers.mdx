@@ -1,0 +1,139 @@
+---
+title: "Robot Hands and Grippers"
+description: "Robot hands and grippers compared: how jaws, suction cups, soft fingers and multi-finger hands hold objects, with payload, force, sensing and prices."
+domain: data-hardware
+slug: robot-hands-and-grippers
+order: 15
+status: published
+datePublished: "2026-12-23"
+lastReviewed: "2026-12-23"
+citations:
+  - droid-2024
+  - onrobot-rg2-datasheet-2026
+  - sequential-failures-2020
+  - schmalz-saf-40-datasheet-2026
+  - schmalz-holding-force-2026
+  - crooks-fin-ray-2016
+  - schmalz-mgrip-sheet-2024
+  - dexgraspnet-2-2024
+  - onrobot-gecko-2026
+  - unitree-dex3-1-2026
+  - avt-dex3-1-2026
+  - onrobot-vgc10-datasheet-2026
+  - robotiq-2f85-sheet-2025
+  - roboticscenter-2f85-2026
+  - roboticscenter-hand-e-2026
+  - robotiq-hand-e-sheet-2026
+  - onrobot-rg2-page-2026
+  - unchained-rg2-2026
+  - franka-hand-manual-2025
+  - generationrobots-franka-hand-2026
+  - umi-2024
+  - unchained-vgc10-2026
+  - onrobot-soft-gripper-2026
+  - unchained-soft-gripper-2026
+  - inspire-rh56dfx-2026
+  - knoxlabs-rh56dfx-2026
+  - sharpa-wave-2026
+  - robotopian-wave-se-2026
+  - littlefield-end-effectors-2016
+  - multigraspnet-2026
+  - claw-soft-wrist-2026
+  - demograsp-2025
+  - dexsuite-2026
+  - amazon-picking-challenge-2016
+  - amazon-robin-picks-2023
+  - amazon-vulcan-2026
+  - vulcan-pick-2025
+  - amazon-stow-2025
+  - schmalz-mgrip-acquisition-2024
+  - robotiq-fusion-oem-2026
+  - gripper-aware-vla-2026
+  - open-x-embodiment-2023
+  - bridgedata-v2-2023
+  - sg2dex-2026
+  - robotiq-tsf-85-2026
+  - robotiq-2fc-2026
+  - onrobot-quick-changers-2026
+  - vacuumvla-2025
+seeAlso:
+  - "classical/grasp-planning"
+  - "frontier/dexterity"
+  - "data-hardware/tactile-sensing"
+  - "data-hardware/hardware-taxonomy"
+---
+
+import { GripperFamilies } from '@/components/interactive/gripper-families';
+
+A gripper is the <Term id="end-effector">end effector</Term> a robot arm uses to hold an object. Most belong to four families: jaws squeeze, suction cups use a pressure difference, soft fingers bend around the object, and multi-finger hands enclose it. DROID, a robot-learning dataset from 13 institutions, used the same two-finger gripper on every arm <Cite id="droid-2024" />.
+
+<GripperFamilies className="my-6" />
+
+## Each family loses its grip in its own way
+
+A jaw presses from two sides, and friction carries the weight. OnRobot rates its RG2 for 2 kg when friction alone holds the part, and for 5 kg when the fingers are shaped to fit it <Cite id="onrobot-rg2-datasheet-2026" />. A Berkeley team filmed 20 bin-clearing trials with its Dex-Net 4.0 picker. Of 25 failed jaw grasps, 24 slipped <Cite id="sequential-failures-2020" /> ([grasp planning](/classical/grasp-planning/)).
+
+A suction cup holds with pressure times sealed area. At 0.6 bar below atmosphere, Schmalz gives a theoretical 69 newtons (N) for its 40 mm SAF cup on a dry, smooth surface <Cite id="schmalz-saf-40-datasheet-2026" />. Its sizing rule adds a safety factor of at least 1.5, or 2 for rough, oily or porous parts, and counts acceleration as extra load <Cite id="schmalz-holding-force-2026" />. At 1.5 the cup has 46 N left. Pulling straight up, that holds 4.7 kg still, or 3.1 kg while speeding up at 5 m/s². In the Berkeley trials suction failed 51 times: 22 on uneven surfaces, 12 when the seal broke under load and 10 on porous material <Cite id="sequential-failures-2020" />.
+
+A Fin Ray finger is a flexible triangle with crossbeams. It bends toward whatever pushes on it and wraps around the object. In a Tufts test, printed Fin Ray fingers held a 390 g cup of sand on average before it slipped, and a redesigned pair held 560 g <Cite id="crooks-fin-ray-2016" />. Other soft grippers bend silicone fingers with air pressure <Cite id="schmalz-mgrip-sheet-2024" />.
+
+A hand can enclose objects too wide for a jaw <Cite id="dexgraspnet-2-2024" /> and [turn them in its fingers](/frontier/dexterity/#in-hand-manipulation). OnRobot also sells gecko-style adhesive pads that lift up to 5 kg from flat, smooth, clean, dry surfaces <Cite id="onrobot-gecko-2026" />.
+
+## A payload figure depends on how the maker tested it
+
+Unitree measures its hand palm down on a hard 5 cm ball <Cite id="unitree-dex3-1-2026" />. OnRobot's 6 kg for the VGC10 assumes three 40 mm cups <Cite id="onrobot-vgc10-datasheet-2026" />. The table lists makers' figures and prices seen in December 2026, each from one seller and before tax. US shipping and import fees take the first from \$5,990 to about \$7,600 <Cite id="roboticscenter-2f85-2026" />. The [hardware taxonomy](/data-hardware/hardware-taxonomy/#hands-ship-bundled) covers more hands.
+
+| Gripper | Rated payload | Opening and force | Own weight and sensing | Store price |
+| --- | --- | --- | --- | --- |
+| **Jaw:** Robotiq 2F-85 | 5 kg <Cite id="robotiq-2f85-sheet-2025" /> | 85 mm; 20 to 235 N <Cite id="robotiq-2f85-sheet-2025" /> | 0.9 kg; finger position to 0.4 mm <Cite id="robotiq-2f85-sheet-2025" /> | \$5,990 <Cite id="roboticscenter-2f85-2026" /> |
+| Robotiq Hand-E | 7 kg, shaped fingers <Cite id="robotiq-hand-e-sheet-2026" /> | 50 or 100 mm; 20 to 185 N per finger <Cite id="robotiq-hand-e-sheet-2026" /> | 1 or 1.1 kg; position, part detection <Cite id="robotiq-hand-e-sheet-2026" /> | \$5,500 <Cite id="roboticscenter-hand-e-2026" /> |
+| OnRobot RG2 | 2 kg by friction, 5 kg with shaped fingers <Cite id="onrobot-rg2-datasheet-2026" /> | 110 mm; 3 to 40 N <Cite id="onrobot-rg2-datasheet-2026" /> | 0.78 kg <Cite id="onrobot-rg2-datasheet-2026" />; part width, lost part <Cite id="onrobot-rg2-page-2026" /> | €4,635 <Cite id="unchained-rg2-2026" /> |
+| Franka Hand | Not stated | 80 mm; 30 to 70 N continuous <Cite id="franka-hand-manual-2025" /> | 0.73 kg <Cite id="franka-hand-manual-2025" /> | €1,420 <Cite id="generationrobots-franka-hand-2026" /> |
+| UMI handheld gripper | Not stated | 80 mm, soft printed fingers <Cite id="umi-2024" /> | 0.78 kg; opening read by camera <Cite id="umi-2024" /> | \$73 in parts (2024), camera extra <Cite id="umi-2024" /> |
+| **Suction:** OnRobot VGC10 | 6 kg; 15 kg with custom attachments <Cite id="onrobot-vgc10-datasheet-2026" /> | 1 to 7 cups; vacuum up to 80% <Cite id="onrobot-vgc10-datasheet-2026" /> | 0.81 kg with its own pump <Cite id="onrobot-vgc10-datasheet-2026" /> | €3,386 <Cite id="unchained-vgc10-2026" /> |
+| **Soft:** OnRobot Soft Gripper | Up to 2.2 kg <Cite id="onrobot-soft-gripper-2026" /> | 11 to 118 mm, by silicone tool <Cite id="onrobot-soft-gripper-2026" /> | 0.77 kg <Cite id="unchained-soft-gripper-2026" /> | €4,492 <Cite id="unchained-soft-gripper-2026" /> |
+| Schmalz mGrip | Up to 10 kg <Cite id="schmalz-mgrip-sheet-2024" /> | Parts 20 to 300 mm wide; air driven <Cite id="schmalz-mgrip-sheet-2024" /> | Varies with layout | Not found |
+| **Hand:** Unitree Dex3-1 | 500 g <Cite id="unitree-dex3-1-2026" /> | Three fingers, 7 joints <Cite id="unitree-dex3-1-2026" /> | 0.71 kg; 33 pressure sensors <Cite id="unitree-dex3-1-2026" /> | \$7,800 <Cite id="avt-dex3-1-2026" /> |
+| Inspire RH56DFX | Not stated | Five fingers, 6 motors; 10 N per fingertip, 15 N at the thumb <Cite id="inspire-rh56dfx-2026" /> | 0.54 kg, 0.65 kg with wrist; position and force <Cite id="inspire-rh56dfx-2026" /> | \$8,352.50 with wrist <Cite id="knoxlabs-rh56dfx-2026" /> |
+| Sharpa Wave | 40 kg <Cite id="sharpa-wave-2026" />; SE version 24 kg <Cite id="robotopian-wave-se-2026" /> | Five fingers, 22 joints; 150 N <Cite id="sharpa-wave-2026" />, SE 90 N <Cite id="robotopian-wave-se-2026" /> | 1.3 kg; fingertip touch <Cite id="sharpa-wave-2026" /> | SE \$30,000 <Cite id="robotopian-wave-se-2026" /> |
+
+## The winner changes with the shape of the object
+
+Each row is one lab's hardware test. Scores compare only within a row.
+
+| Test | Result |
+| --- | --- |
+| Suction or three-finger hand, 12 products on a warehouse shelf (2016) | Suction 63 of 122 planned grasps, hand 62 of 85 <Cite id="littlefield-end-effectors-2016" /> |
+| Jaw or four-finger LEAP hand, four large objects (2024) | Jaw 0 of 4, hand 4 of 4 <Cite id="dexgraspnet-2-2024" /> |
+| Suction or jaw, one model, 25 unfamiliar objects (2026) | Suction cleared 20, jaw 23, swapping between them 24 <Cite id="multigraspnet-2026" /> |
+| Rigid or Fin Ray fingers, learned peg insertion (2026) | Rigid 36%, Fin Ray 43%, two-finger gripper on a soft wrist 76% <Cite id="claw-soft-wrist-2026" /> |
+
+In the 2016 test, suction took a book lying flat, which the hand could not grasp. The hand took a wire pencil holder that suction almost never held <Cite id="littlefield-end-effectors-2016" />. On ordinary clutter the 2024 team's jaw scored 92.4% and its hand 81.5%, but each faced different objects <Cite id="dexgraspnet-2-2024" />.
+
+In simulation, extra joints added little to plain grasping. When DemoGrasp trained a hand whose wrist could already move and turn, finger adjustments raised success only from 94.2% to 96.2% <Cite id="demograsp-2025" />. In DexSuite a hand beat a jaw at pushing in all six comparisons and lost four of six at lifting <Cite id="dexsuite-2026" />.
+
+## Warehouses pick with suction, food lines with soft fingers
+
+Eight of the 13 teams that scored in the first Amazon Picking Challenge used suction, and the winner used nothing else <Cite id="amazon-picking-challenge-2016" />. Amazon's Robin arms picked over 200 million packages with suction cups during one study published in 2023, at up to 5 million a day <Cite id="amazon-robin-picks-2023" />.
+
+Amazon's [Vulcan](/data-hardware/industrial-deployment/) picks with one suction cup and stows with a clamp <Cite id="amazon-vulcan-2026" />. From January to March 2025 the picking arm got 4,690 of 5,157 items out of fabric shelves. It handed back 1,246 others for lack of a reliable pick <Cite id="vulcan-pick-2025" />. The clamp is two paddles fitted with conveyor belts <Cite id="amazon-stow-2025" />.
+
+Schmalz, a suction specialist, bought the mGrip soft fingers in 2024 to expand in food handling <Cite id="schmalz-mgrip-acquisition-2024" />. They handle baked goods, produce, meat and fish at up to 120 picks a minute <Cite id="schmalz-mgrip-sheet-2024" />. Jaws suit machined parts. Robotiq says one Chicago-area shop tends nine metal-cutting machines with its Hand-E grippers <Cite id="robotiq-fusion-oem-2026" />.
+
+## Robot policies mostly learn one number, the jaw opening
+
+DROID, BridgeData V2 and Open X-Embodiment, three common training sets, consist mainly of jaw data <Cite id="gripper-aware-vla-2026" />. The Open X-Embodiment models output seven numbers: six move the wrist and one sets the opening <Cite id="open-x-embodiment-2023" />. BridgeData V2 reduces that last number to open or closed <Cite id="bridgedata-v2-2023" />. UMI commands the width continuously, which its authors say a well-timed throw needs <Cite id="umi-2024" /> ([teleoperation rigs](/data-hardware/teleop-rigs/)).
+
+Hands have far less data. A December 2026 paper counts over a million recordings in the largest jaw datasets and tens of thousands in typical hand ones <Cite id="sg2dex-2026" />.
+
+## Sensors tell the robot whether it still holds the part
+
+OnRobot's RG2 measures a part's width and reports when the part is lost, without added sensors <Cite id="onrobot-rg2-page-2026" />. Vulcan's picking arm reads vacuum pressure and tries again when the seal is poor <Cite id="vulcan-pick-2025" />. Its stowing arm measures the clamp force and the push of the plank that moves items aside <Cite id="amazon-stow-2025" />.
+
+[Fingertip touch](/data-hardware/tactile-sensing/) is now sold for standard jaws. Robotiq's TSF-85 pads fit the 2F-85 and read pressure at 28 points <Cite id="robotiq-tsf-85-2026" />. Its 2FC gripper, announced in October 2026 for early 2027, builds touch and slip detection in <Cite id="robotiq-2fc-2026" />.
+
+## A tool changer or a combined tool covers more objects
+
+OnRobot's quick changer weighs 0.2 kg and carries 25 kg <Cite id="onrobot-quick-changers-2026" />. The suction-or-jaw test above used an automatic changer. Choosing the tool by comparing grasp scores cleared 21 of 25 objects, two fewer than the jaw alone <Cite id="multigraspnet-2026" />.
+
+VacuumVLA fits cups and jaws to one tool. Its authors chose four household tasks that need suction, such as opening a drawer without a handle. The jaw alone failed all four, and the combined tool finished 33% to 80% over 15 trials each <Cite id="vacuumvla-2025" />.

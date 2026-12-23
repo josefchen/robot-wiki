@@ -20,6 +20,10 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-23', domain: 'data-hardware', slug: 'egocentric-video', note: 'New guide to training robots on first-person video.' },
+  { date: '2026-12-23', domain: 'data-hardware', slug: 'robot-hands-and-grippers', note: 'New guide to jaws, suction, soft fingers and hands.' },
+  { date: '2026-12-23', domain: 'data-hardware', slug: 'robot-computers', note: 'New guide to robot computers, with measured planning times.' },
+  { date: '2026-12-23', domain: 'data-hardware', slug: 'lerobot', note: 'New guide to LeRobot versions, formats and test results.' },
   { date: '2026-12-20', domain: 'data-hardware', slug: 'industrial-deployment', note: 'Corrects pick counts and deducts labor spent clearing jams.' },
   { date: '2026-12-20', domain: 'frontier', slug: 'reliability-gap', note: 'How long does the fourth robot wait for help?' },
   { date: '2026-12-20', domain: 'frontier', slug: 'quadruped-robots', note: 'When can a delivery van leave sooner?' },
