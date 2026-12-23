@@ -20,6 +20,48 @@
       "ogFamily": "IBM Plex Mono"
     }
   ],
+  "textSizes": [
+    {
+      "px": 11,
+      "use": "axis ticks on a figure stage"
+    },
+    {
+      "px": 12,
+      "use": "stage labels, table notes, stage kickers"
+    },
+    {
+      "px": 13,
+      "use": "table heads, eyebrows, sidenotes, table captions"
+    },
+    {
+      "px": 14,
+      "use": "table cells, navigation, dates, controls"
+    },
+    {
+      "px": 15,
+      "use": "meta lines, credits, supporting notes"
+    },
+    {
+      "px": 16,
+      "use": "body text, captions, leads"
+    },
+    {
+      "px": 17,
+      "use": "the wordmark in the top bar and the menu"
+    },
+    {
+      "px": 18,
+      "use": "article body at wide widths, figure group heads"
+    },
+    {
+      "px": 20,
+      "use": "section heads"
+    },
+    {
+      "px": 24,
+      "use": "stat values, sheet titles"
+    }
+  ],
   "tekturRoleInstances": [
     {
       "id": "home-wordmark",
