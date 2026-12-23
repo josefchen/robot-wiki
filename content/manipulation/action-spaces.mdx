@@ -134,7 +134,7 @@ Impedance actions are a middle ground between position and force control: the po
 
 ## Chunks change the time axis
 
-An <Term id="action-chunking">action chunk</Term> predicts several steps per inference. ACT and two other baselines benefit from predicting chunks of actions instead of single steps <Cite id="act-aloha-2023" /> ([action chunking](/manipulation/action-chunking/)). Diffusion Policy only executes the first part of its predicted horizon of actions and then performs replanning <Cite id="diffusion-policy-2023" />. Chunks go stale when contact changes the scene, and [real-time chunk replacement](/manipulation/realtime-execution/) fixes that <Cite id="real-time-chunking-2025" />.
+An <Term id="action-chunking">action chunk</Term> predicts several steps per inference. ACT and two other baselines benefit from predicting chunks of actions instead of single steps <Cite id="act-aloha-2023" /> ([action chunking](/manipulation/action-chunking/)). [Diffusion Policy](/manipulation/diffusion-policy/) only executes the first part of its predicted horizon of actions and then performs replanning <Cite id="diffusion-policy-2023" />. Chunks go stale when contact changes the scene, and [real-time chunk replacement](/manipulation/realtime-execution/) fixes that <Cite id="real-time-chunking-2025" />.
 
 | System | Timing |
 | --- | --- |

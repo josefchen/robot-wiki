@@ -203,7 +203,7 @@ AnyLoc condenses an image into a descriptor using a frozen vision model <Cite id
 
 Mobile robots mostly plan on a <Term id="costmap">costmap</Term>: occupancy inflated by the robot's footprint, so the robot can be planned as a point. Layered costmaps stack the static map, sensed obstacles and inflation into one 2D grid <Cite id="layered-costmaps-2014" />. Navigation2 uses one, with a global planner for the route and a controller for local commands <Cite id="nav2-2020" />.
 
-Its `track_unknown_space` option defaults to false, which treats unknown space as free <Cite id="nav2-costmap-2d-2026" />.
+Its `track_unknown_space` option defaults to false, which treats [unknown space](/classical/active-perception-in-clutter/) as free <Cite id="nav2-costmap-2d-2026" />.
 
 ## A representation is a service contract
 
