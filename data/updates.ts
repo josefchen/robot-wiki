@@ -20,6 +20,12 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-23', domain: 'manipulation', slug: 'pi-line', note: 'What π1 adds, and what running π0.5 needs.' },
+  { date: '2026-12-23', domain: 'data-hardware', slug: 'data-market', note: 'What labs pay for an hour of robot data.' },
+  { date: '2026-12-23', domain: 'data-hardware', slug: 'teleop-rigs', note: 'What a first teleoperation rig costs in parts.' },
+  { date: '2026-12-23', domain: 'frontier', slug: 'agentic-robotics', note: 'How to try a robot-use agent in simulation.' },
+  { date: '2026-12-23', domain: 'world-models', slug: 'jepa', note: 'Which JEPA models can be downloaded.' },
+  { date: '2026-12-23', domain: 'manipulation', slug: 'action-chunking', note: 'How to train and run ACT in LeRobot.' },
   { date: '2026-12-20', domain: 'data-hardware', slug: 'industrial-deployment', note: 'Corrects pick counts and deducts labor spent clearing jams.' },
   { date: '2026-12-20', domain: 'frontier', slug: 'reliability-gap', note: 'How long does the fourth robot wait for help?' },
   { date: '2026-12-20', domain: 'frontier', slug: 'quadruped-robots', note: 'When can a delivery van leave sooner?' },
