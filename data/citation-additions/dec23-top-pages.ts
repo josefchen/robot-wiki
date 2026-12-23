@@ -74,7 +74,7 @@ export const ADDITIONS: Citation[] = [
   },
   // Job board page: San Carlos, "$28 – $36 per hour", published 10 December 2026.
   {
-    id: 'onex-operator-posting-2026', title: 'Operator — Data Collection (Swing Shift)',
+    id: 'onex-operator-posting-2026', title: 'Operator: Data Collection (Swing Shift)',
     authors: ['1X'], year: 2026, venue: '1X job board', accessedOn: '2026-12-23',
     url: 'https://jobs.ashbyhq.com/1x/84efa580-016a-431c-aaa3-1a744bdef6d7', type: 'docs',
   },
