@@ -151,7 +151,7 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
   adjacent: {
     name: 'Adjacent Domains',
     description:
-      'Adjacent domains are robotics fields that meet the same problems under their own safety rules: driving, drones, surgery, space, farming and construction.',
+      'Adjacent domains are robotics fields that meet the same problems under their own safety rules.',
     readingOrder: 'Each article stands alone.',
     related: [
       '/frontier/reliability-gap/',
@@ -289,7 +289,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'generalist-policies',
     'Other Generalist Policies',
-    'How to read the claims for Gemini Robotics, GR00T, Helix and GO-2.',
+    'Reading the claims for Gemini Robotics, GR00T, Helix and GO-2.',
   ],
   [
     'manipulation',
@@ -301,19 +301,19 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'hierarchical',
     'Hierarchical Approaches',
-    'From SayCan and Code as Policies to the hierarchies in Helix and pi0.5.',
+    'From SayCan and Code as Policies to Helix and pi0.5.',
   ],
   [
     'manipulation',
     'rl-finetuning',
     'RL Fine-Tuning of Policies',
-    'Improving a pretrained policy from its own online experience.',
+    'Improving a pretrained policy from its own experience.',
   ],
   [
     'manipulation',
     'realtime-execution',
     'Real-Time Execution',
-    'The latency budgets that decide whether the control loop closes.',
+    'Latency budgets that decide whether the control loop closes.',
   ],
   [
     'manipulation',
@@ -373,13 +373,13 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'deformable-objects',
     'Cloth and Deformable Objects',
-    'How well robots fold clothes, fill bags and route cables.',
+    'How robots fold cloth and route cables.',
   ],
   [
     'manipulation',
     'contact-rich-assembly',
     'Contact-Rich Manipulation and Assembly',
-    'How robots insert pegs, plug connectors and drive screws.',
+    'How robots insert pegs and plugs.',
   ],
   [
     'rl-sim2real',
@@ -715,13 +715,13 @@ const entries: Array<[Domain, string, string, string]> = [
     'adjacent',
     'agricultural-robots',
     'Agricultural Robots',
-    'Where robots milk, weed, pick and drive tractors.',
+    'Robots that milk, weed and pick.',
   ],
   [
     'adjacent',
     'construction-robots',
     'Construction Robots',
-    'Which building robots work on real sites, and which stopped.',
+    'What works on real sites.',
   ],
 ];
 
