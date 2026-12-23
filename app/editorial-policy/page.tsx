@@ -25,7 +25,7 @@ const inlineLink =
 
 export default function EditorialPolicyPage() {
   return (
-    <article data-page-frame="frame:narrow" className="mx-auto w-full max-w-[calc(65ch+4rem)] px-6 py-12 md:px-8">
+    <article data-page-frame="frame:narrow" className="sheet sheet-prose sheet-masthead">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -35,13 +35,13 @@ export default function EditorialPolicyPage() {
           ]),
         }}
       />
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: title }]} />
+      <Breadcrumbs variant="eyebrow" items={[{ label: 'Home', href: '/' }, { label: title }]} />
 
       <header data-pagefind-body>
         <h1 className="display-h1">
           Editorial policy
         </h1>
-        <p className="mt-5 font-serif text-base leading-[1.62] text-text">
+        <p className="page-lead">
           Robot Wiki is an independent reference on modern robotics. It ranks
           no products and says where evidence is thin or researchers
           disagree.

@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
 import { FigureControls } from '@/components/motion/figure-controls';
 import { FoldReadoutRelay } from '@/components/motion/fold-readout-relay';
+import { FoldMarker } from '@/components/ui/fold';
 import { cx } from '@/lib/utils';
 
 /**
@@ -44,16 +45,6 @@ export const FIGURE_FOLD_LABEL = {
 
 const FOLD_SUMMARY_CLASS =
   'inline-flex min-h-11 cursor-pointer select-none list-none items-center gap-2 font-sans text-base text-text-dim transition-colors hover:text-text [&::-webkit-details-marker]:hidden';
-
-/** A hairline chevron: no glyph, so the summary's text is its label alone. */
-function FoldMarker() {
-  return (
-    <span
-      aria-hidden="true"
-      className="inline-block size-1.5 -rotate-45 border-b border-r border-current transition-transform group-open/fold:rotate-45"
-    />
-  );
-}
 
 /**
  * One of the frame's two folds: collapsed in the served HTML, opened by
@@ -285,7 +276,7 @@ export function FigureStage({
       data-brand-surface-id="surface:flat"
       data-brand-surface-level="flat"
       data-figure-stage=""
-      className={cx('overflow-hidden text-text', className)}
+      className={cx('overflow-clip text-text [overflow-clip-margin:4px]', className)}
       {...props}
     >
       {children}

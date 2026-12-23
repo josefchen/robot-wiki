@@ -92,7 +92,7 @@ export function WhatChangedTable({ rows, labelledBy }: { rows: readonly Developm
     <NowTable labelledBy={labelledBy} note={rows.some(developmentReported)}>
       <thead className="max-sm:sr-only">
         <tr>
-          <th scope="col" className={cx(HEAD, 'w-[7.5rem] pl-3!')}>Date</th>
+          <th scope="col" className={cx(HEAD, 'w-[7.5rem]')}>Date</th>
           <th scope="col" className={HEAD}>What happened</th>
           <th scope="col" className={HEAD}>What it means</th>
           <th scope="col" className={cx(HEAD, 'hidden w-[10rem] sm:table-cell')}>Source</th>
@@ -106,7 +106,7 @@ export function WhatChangedTable({ rows, labelledBy }: { rows: readonly Developm
             data-now-row={row.id}
             className={cx(ROW, 'target:bg-surface-2 max-sm:grid max-sm:grid-cols-1 max-sm:gap-2 max-sm:py-4 max-sm:target:px-3')}
           >
-            <td className="max-sm:p-0! sm:pl-3!">
+            <td className="max-sm:p-0!">
               <a
                 href={`#${developmentId(row)}`}
                 className="ink-link inline-block whitespace-nowrap text-sm tabular-nums"
@@ -115,7 +115,7 @@ export function WhatChangedTable({ rows, labelledBy }: { rows: readonly Developm
                 <time dateTime={row.date}>{formatShortDate(row.date)}</time>
               </a>
             </td>
-            <td className="max-sm:p-0! max-sm:text-base max-sm:font-medium">
+            <td className="font-medium max-sm:p-0! max-sm:text-base">
               {row.what}
               <Reported when={developmentReported(row)} />
             </td>
@@ -127,7 +127,7 @@ export function WhatChangedTable({ rows, labelledBy }: { rows: readonly Developm
               ) : null}
               <span className="mt-1 block sm:hidden">{sources(row)}</span>
             </td>
-            <td className="hidden text-[13px] sm:table-cell">{sources(row)}</td>
+            <td className="hidden sm:table-cell">{sources(row)}</td>
           </tr>
         ))}
       </tbody>

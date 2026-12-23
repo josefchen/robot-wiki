@@ -63,7 +63,7 @@ type FigureProps = {
 };
 
 const CREDIT_LINK_CLASS =
-  'underline decoration-border-strong underline-offset-2 transition-colors hover:decoration-text';
+  'ink-link';
 
 function CreditLine({ credit, className }: { credit: FigureCredit; className: string }) {
   return (
@@ -212,7 +212,7 @@ export function Figure({
         'my-6',
         // Every photograph takes one width at a given viewport, whatever
         // column it sits in, so photos never read as page heroes.
-        (photo || (paper && !wide)) && 'w-full max-w-[20rem] sm:max-w-[32rem]',
+        (photo || (paper && !wide)) && 'w-full sm:max-w-[32rem]',
         wide && 'w-full',
         className,
       )}

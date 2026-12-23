@@ -41,7 +41,7 @@ export const metadata: Metadata = {
  */
 export default function RobotsIn3dPage() {
   return (
-    <div className="sheet sheet-masthead pb-24">
+    <div className="sheet sheet-masthead">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -66,7 +66,7 @@ export default function RobotsIn3dPage() {
             id={blockId}
             aria-labelledby={headingId}
             data-model-section={model.id}
-            className="mt-16 scroll-mt-24 sm:mt-20"
+            className="mt-16 scroll-mt-24"
           >
             <h2 id={headingId} className="section-h2">
               {model.product}
@@ -77,24 +77,24 @@ export default function RobotsIn3dPage() {
         );
       })}
 
-      <section id={MAKER_FILES_ID} aria-labelledby={`${MAKER_FILES_ID}-heading`} className="mt-16 scroll-mt-24 sm:mt-20">
+      <section id={MAKER_FILES_ID} aria-labelledby={`${MAKER_FILES_ID}-heading`} className="mt-16 scroll-mt-24">
         <h2 id={`${MAKER_FILES_ID}-heading`} className="section-h2">
           {MAKER_FILES_TITLE}
         </h2>
-        <p className="mt-3 max-w-[40rem] font-sans text-[16px] leading-[1.6] text-text">{registerLead()}</p>
+        <p className="section-lead mt-3">{registerLead()}</p>
         <div data-pagefind-body>
-          <h3 id="cad-ur3e" className="mt-8 font-sans text-lg font-semibold text-text">UR3e CAD model</h3>
-          <p className="mt-2 max-w-[40rem] text-base leading-relaxed text-text">
+          <h3 id="cad-ur3e" className="section-h3 mt-8">UR3e CAD model</h3>
+          <p className="mt-2 max-w-[44rem] text-base leading-relaxed text-text">
             For a cell layout, sign in to Universal Robots and download the{' '}
             <Ur3eStepLink className="ink-link" href={UR3E_STEP.download}>UR3e STEP file</Ur3eStepLink> ({UR3E_STEP.filename}).
             The archive includes both versions of the robot’s M8 tool connector.
           </p>
-          <p className="mt-2 max-w-[40rem] text-base leading-relaxed text-text">
+          <p className="mt-4 max-w-[44rem] text-base leading-relaxed text-text">
             Choose the female connector model for UR3e serial number {UR3E_STEP.firstFemaleSerial} or higher.
             Earlier arms have the male connector. The{' '}
             <a className="ink-link" href={UR3E_STEP.changeNotice}>connector change notice</a> shows both tool flanges.
           </p>
-          <p className="mt-2 max-w-[40rem] text-base leading-relaxed text-text">
+          <p className="mt-4 max-w-[44rem] text-base leading-relaxed text-text">
             The <a className="ink-link" href={UR3E_STEP.terms}>maker’s terms</a> allow digital layouts and
             prohibit using these files to make a physical model for commercial purposes.
           </p>

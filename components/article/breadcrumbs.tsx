@@ -31,11 +31,9 @@ export type BreadcrumbItem = {
  * links; the full trail stays in the BreadcrumbList structured data.
  */
 function EyebrowTrail({ items }: { items: readonly BreadcrumbItem[] }) {
-  const linked = items.filter((item, index) => item.href && index < items.length - 1);
-  // Past the site root where the trail has more to say; the root alone
-  // (a top-level page) when it does not.
-  const deeper = linked.filter((item) => item.href !== '/');
-  const ancestors = deeper.length > 0 ? deeper : linked;
+  // The wordmark already leads home, so a top-level page has no line here
+  // and every title without a parent starts at one height.
+  const ancestors = items.filter((item, index) => item.href && item.href !== '/' && index < items.length - 1);
   if (ancestors.length === 0) return null;
   return (
     <nav aria-label="Breadcrumb" data-pagefind-ignore className="eyebrow">

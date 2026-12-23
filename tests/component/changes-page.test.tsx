@@ -46,7 +46,7 @@ describe('/changes/', () => {
     expect(items.map((item) => item.getAttribute('data-change'))).toEqual(rows.map((row) => row.id));
   });
 
-  it('gives each row its date in monospace, its article as the only link, then the note', () => {
+  it('gives each row its date as text with tabular figures, its article as the only link, then the note', () => {
     const container = renderPage();
     const items = [...container.querySelectorAll('[data-change]')];
     for (const [index, row] of changeRows().entries()) {
@@ -54,7 +54,7 @@ describe('/changes/', () => {
       const time = item.querySelector('time');
       expect(time?.getAttribute('datetime'), row.id).toBe(row.date);
       expect(time?.textContent, row.id).toBe(readableDate(row.date));
-      expect(time?.className, row.id).toContain('font-mono');
+      expect(time?.className, row.id).toContain('tabular-nums');
       const links = [...item.querySelectorAll('a')];
       expect(links, row.id).toHaveLength(1);
       expect(links[0].textContent, row.id).toBe(row.title);

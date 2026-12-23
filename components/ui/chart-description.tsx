@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, type ReactNode } from 'react';
+import { Fold } from './fold';
 import { cx } from '@/lib/utils';
 import { TableScroll } from './table-scroll';
 import { NumberText } from './number-text';
@@ -130,20 +131,16 @@ export function ChartDescription({
       <p id={id} data-chart-description className="sr-only">
         {description}
       </p>
-      <details
+      <Fold
         data-chart-data
         data-chart-form={form}
         className={form === 'state' ? '@container' : undefined}
         data-pagefind-ignore
         open={open || undefined}
+        summaryId={summaryId}
+        summaryClassName="text-sm"
+        label={summary ?? 'Chart data'}
       >
-        <summary
-          id={summaryId}
-          data-brand-control-id="control:secondary-action"
-          className="list-item min-h-8 w-fit max-w-full cursor-pointer select-none content-center font-sans text-sm font-medium text-text-dim transition-colors hover:text-text"
-        >
-          {summary ?? 'Chart data'}
-        </summary>
         {form === 'table' ? (
           <TableScroll labelledBy={summaryId} className="mt-2">
             <table data-ui="" aria-labelledby={summaryId} className="w-full border-collapse text-left">
@@ -199,7 +196,7 @@ export function ChartDescription({
             ))}
           </dl>
         )}
-      </details>
+      </Fold>
     </div>
   );
 }

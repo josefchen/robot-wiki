@@ -95,7 +95,7 @@ export function HeadingPermalink({
             readOnly
             value={result.address}
             data-brand-control-id="control:input"
-            className="mt-1 block w-full max-w-md border border-line bg-bg px-2 py-1.5 text-base text-text"
+            className="mt-1 block w-full max-w-md border border-line bg-bg px-2 py-2 text-base text-text"
             onFocus={(event) => event.currentTarget.select()}
           />
         </label>

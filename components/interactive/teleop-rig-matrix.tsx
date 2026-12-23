@@ -3,6 +3,7 @@
 import { useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Table, InstrumentReset, type Column } from '@/components/ui';
 import { ColumnComparison } from '@/components/ui/comparison-field';
+import { Fold } from '@/components/ui/fold';
 import { useHydrated } from '@/components/ui/use-hydrated';
 import { TELEOP_RIGS } from '@/data/teleop-rigs';
 import type { TeleopRig } from '@/data/schemas/teleop-rig';
@@ -174,10 +175,7 @@ export function TeleopRigMatrix({ className }: TeleopRigMatrixProps) {
         </div>
         {RIG_FIELDS.map((field) => (
           // A reader can open a native note while the script is still loading.
-          <details key={field.id} name={groupName} data-rig-field={field.id} suppressHydrationWarning>
-            <summary className="w-fit cursor-pointer py-1.5 font-sans text-base font-medium text-text">
-              {field.label}
-            </summary>
+          <Fold key={field.id} name={groupName} data-rig-field={field.id} suppressHydrationWarning label={field.label}>
             <p className="my-2 max-w-prose font-sans text-sm leading-relaxed text-text">{field.legend}</p>
             <dl className="mb-5 mt-3 grid gap-x-6 gap-y-4 lg:grid-cols-2">
               {TELEOP_RIGS.map((rig) => (
@@ -189,7 +187,7 @@ export function TeleopRigMatrix({ className }: TeleopRigMatrixProps) {
                 </div>
               ))}
             </dl>
-          </details>
+          </Fold>
         ))}
       </div>
 

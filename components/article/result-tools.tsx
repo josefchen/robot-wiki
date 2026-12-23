@@ -27,7 +27,7 @@ export function ResultTools({ topic }: { topic: keyof typeof experimentAnswers }
   };
   if (topic === 'torque') return <TorqueCalculator {...copy}>{paper}</TorqueCalculator>;
   return (
-    <div data-pagefind-ignore className="not-prose my-5 flex flex-wrap items-center gap-x-6 gap-y-1 font-sans text-base">
+    <div data-pagefind-ignore className="not-prose my-6 flex flex-wrap items-center gap-x-6 gap-y-1 font-sans text-base">
       {paper}
       {goals && <a className="ink-link" href={goals} data-brand-control-id="control:link-focus">Goal photos, Figure 14</a>}
       {drawer && <a className="ink-link" href={drawer} data-brand-control-id="control:link-focus">Drawer task, Appendix A.2.1</a>}

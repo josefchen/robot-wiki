@@ -19,7 +19,7 @@ export function KeyValue({ items, className }: KeyValueProps) {
   return (
     <dl
       className={cx(
-        'grid grid-cols-1 gap-x-6 gap-y-1.5 sm:grid-cols-[12rem_1fr]',
+        'grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-[12rem_1fr]',
         className,
       )}
     >

@@ -40,8 +40,8 @@ export const metadata: Metadata = {
   twitter: routeTwitter(ROUNDS_PAGE_TITLE),
 };
 
-const LEAD = 'mt-2 max-w-[40rem] font-sans text-[15px] leading-[1.6] text-text-dim';
-const SUBHEAD = 'mt-12 font-sans text-[16px] font-semibold leading-6 text-text';
+const LEAD = 'section-lead mt-3';
+const SUBHEAD = 'section-h3 mt-12';
 
 function label(id: RoundsPageSectionId): string {
   return ROUNDS_PAGE_SECTIONS.find((s) => s.id === id)!.label;
@@ -57,7 +57,7 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="mt-20 scroll-mt-20">
+    <section id={id} aria-labelledby={`${id}-heading`} className="mt-16 scroll-mt-20">
       <h2 id={`${id}-heading`} className="section-h2">
         {label(id)}
       </h2>
@@ -72,7 +72,7 @@ export default function RecentRoundsPage() {
   return (
     <div
       data-page-frame="frame:map"
-      className="mx-auto w-full max-w-[84rem] px-6 pt-8 pb-24 sm:pt-12 md:px-8 lg:px-12"
+      className="sheet sheet-wide sheet-masthead"
     >
       <script
         type="application/ld+json"

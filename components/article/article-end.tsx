@@ -51,7 +51,7 @@ export function ArticleEnd({ entry }: { entry: ModuleRegistryEntry }) {
     <div data-article-end className="mt-16 space-y-6 font-sans">
       {previous || next ? (
         <nav aria-label="Previous and next article">
-          <ul className="list-none space-y-1.5 text-sm leading-snug">
+          <ul className="list-none space-y-2 text-sm leading-snug">
             <Neighbour label="Previous" rel="prev" entry={previous} />
             <Neighbour label="Next" rel="next" entry={next} />
           </ul>

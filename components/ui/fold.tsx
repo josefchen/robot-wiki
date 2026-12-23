@@ -3,16 +3,14 @@ import { cx } from '@/lib/utils';
 
 /**
  * A hairline chevron: no glyph, so the summary's text is its label alone. It
- * turns with its own disclosure, never with one it is nested in.
+ * turns with its own disclosure, never with one it is nested in: a <details>
+ * or a button with aria-expanded.
  */
-export function FoldMarker({ open }: { /** For a button that folds table rows, which has no details parent. */ open?: boolean }) {
+export function FoldMarker() {
   return (
     <span
       aria-hidden="true"
-      className={cx(
-        'inline-block size-1.5 shrink-0 border-r border-b border-current transition-transform [[open]>summary_&]:rotate-45',
-        open ? 'rotate-45' : '-rotate-45',
-      )}
+      className="inline-block size-1.5 shrink-0 -rotate-45 border-r border-b border-current transition-transform [[aria-expanded=true]>&]:rotate-45 [[open]>summary_&]:rotate-45"
     />
   );
 }

@@ -40,17 +40,17 @@ function ArticleLinkSection({
       <h2 id={heading.id} className="section-h2">
         {heading.text}
       </h2>
-      <ul className="mt-6 list-none space-y-5">
+      <ul className="mt-6 list-none space-y-6">
         {entries.map((entry) => (
           <li key={entry.key} data-article-key={entry.key}>
             <IntentLink
               href={entry.href}
               data-brand-control-id="control:link-focus"
-              className="break-words font-sans text-sm font-medium leading-snug text-text underline decoration-border-strong underline-offset-[3px] transition-colors hover:decoration-text"
+              className="break-words font-sans text-base font-medium leading-snug text-text underline decoration-border-strong underline-offset-[3px] transition-colors hover:decoration-text"
             >
               {entry.title}
             </IntentLink>
-            <p className="mt-1 font-sans text-[13px] leading-relaxed text-text-dim">
+            <p className="mt-1 font-sans text-sm leading-relaxed text-text-dim">
               {entry.summary}
             </p>
           </li>

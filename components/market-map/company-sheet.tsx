@@ -131,7 +131,7 @@ export function CompanySheet({ company, focusRequest, onClose, profileHref }: Co
         <div
           key="company-panel"
           ref={panelRef}
-          className="absolute inset-x-0 bottom-0 max-h-[86dvh] overflow-y-auto overscroll-contain border-t border-border-strong bg-bg px-5 pt-6 pb-[max(2rem,env(safe-area-inset-bottom))]"
+          className="absolute inset-x-0 bottom-0 max-h-[86dvh] overflow-y-auto overscroll-contain border-t border-border-strong bg-bg px-6 pt-6 pb-[max(2rem,env(safe-area-inset-bottom))]"
         >
           {detail}
         </div>
@@ -152,7 +152,7 @@ export function CompanySheet({ company, focusRequest, onClose, profileHref }: Co
       <div
         key="company-panel"
         ref={panelRef}
-        className="h-full overflow-y-auto overscroll-contain border-l border-border-strong bg-bg px-8 pt-7 pb-12"
+        className="h-full overflow-y-auto overscroll-contain border-l border-border-strong bg-bg px-8 pt-8 pb-12"
       >
         {detail}
       </div>

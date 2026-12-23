@@ -54,7 +54,7 @@ export default function SearchPage() {
     <div
       data-pagefind-ignore
       {...materialAttributes('paper')}
-      className="sheet sheet-masthead pb-8 material-paper"
+      className="sheet sheet-masthead material-paper"
     >
       <script
         type="application/ld+json"
@@ -73,7 +73,7 @@ export default function SearchPage() {
       <h1 data-tektur-role="page-h1" className="display-h1">
         Search
       </h1>
-      <p className="page-lead mt-[30px]">
+      <p className="page-lead mt-8">
         Search articles, news, companies, methods and datasets. Queries run in your browser.
       </p>
       <noscript>

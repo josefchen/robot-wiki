@@ -94,7 +94,7 @@ function EndLabel({
         {end.period}
       </time>
       <div data-end-value="" className="mt-1 font-sans text-base font-semibold tabular-nums leading-5 text-text">
-        {series ? <span className="mr-1.5 inline-block align-[1px]">
+        {series ? <span className="mr-2 inline-block align-[1px]">
           {which === 'earlier' ? <CrossGlyph /> : <DotGlyph />}
         </span> : null}
         {end.display}
@@ -134,7 +134,7 @@ function TrajectoryRow({ row }: { row: ResolvedTrajectory }) {
         {reported ? <> <SourceTypeMark type="reported" /></> : null}
       </div>
       {row.ratio ? <div className="text-sm leading-5 text-text-dim">{row.ratio.text}</div> : null}
-      {series ? <div className="mt-3 px-[6px]">
+      {series ? <div className="mt-3 px-2">
         <Track row={row} />
       </div> : null}
       <div className={cx('mt-2 grid grid-cols-2 items-start gap-4', reversed && '[&>:first-child]:col-start-2 [&>:last-child]:col-start-1 [&>:last-child]:row-start-1')}>
@@ -234,17 +234,17 @@ export function TrajectoryFigure({ rows }: { rows: readonly ResolvedTrajectory[]
       stage={
         <FigureStage>
           {groups.map((group) => (
-            <section key={group.kind} aria-labelledby={`now-${group.kind}-heading`} className="mb-9 last:mb-0">
-              <h3 id={`now-${group.kind}-heading`} className="mb-2 font-sans text-lg font-semibold text-text">{group.title}</h3>
+            <section key={group.kind} aria-labelledby={`now-${group.kind}-heading`} className="mb-8 last:mb-0">
+              <h3 id={`now-${group.kind}-heading`} className="section-h3 mb-2">{group.title}</h3>
               {group.kind === 'series' ? (
                 <StageLegend data-trajectory-legend="" className="mb-4">
-                  <span className="inline-flex items-center gap-1.5"><CrossGlyph /> Earlier value</span>
-                  <span className="inline-flex items-center gap-1.5"><DotGlyph /> Later value</span>
+                  <span className="inline-flex items-center gap-2"><CrossGlyph /> Earlier value</span>
+                  <span className="inline-flex items-center gap-2"><DotGlyph /> Later value</span>
                 </StageLegend>
               ) : (
                 <p className="mb-4 max-w-prose text-sm leading-5 text-text">Each pair comes from different models, experiments or counting rules. Read what each number includes.</p>
               )}
-              <ol className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
+              <ol className="grid grid-cols-1 gap-x-12 md:grid-cols-2">
                 {group.rows.map((row) => <TrajectoryRow key={row.id} row={row} />)}
               </ol>
             </section>

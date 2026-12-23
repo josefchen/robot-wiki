@@ -98,7 +98,7 @@
 .playground .pg-unavailable h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 400;
   letter-spacing: -0.01em;
 }
@@ -151,7 +151,7 @@
 .playground .pg-head h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.005em;
 }
@@ -424,7 +424,7 @@
   cursor: pointer;
 }
 
-/* Folds: a plain summary line with a + or minus, no box. */
+/* Folds: the site's chevron and label (components/ui/fold.tsx), no box. */
 .playground details > summary {
   display: flex;
   align-items: center;
@@ -437,12 +437,14 @@
 }
 .playground details > summary::-webkit-details-marker { display: none; }
 .playground details > summary::before {
-  content: '+';
-  width: 1ch;
-  font-family: var(--font-mono);
-  color: var(--ink);
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(-45deg);
 }
-.playground details[open] > summary::before { content: '\2212'; }
+.playground details[open] > summary::before { transform: rotate(45deg); }
 .playground details > summary:hover { color: var(--ink); }
 .playground .pg-fold {
   display: grid;

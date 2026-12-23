@@ -46,11 +46,11 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} data-brief-section={id} className="mt-16 scroll-mt-24 sm:mt-20">
+    <section id={id} data-brief-section={id} className="mt-16 scroll-mt-24">
       <h2 id={`${id}-heading`} className="section-h2">
         {title}
       </h2>
-      {lead ? <p className="mt-3 max-w-[44rem] font-sans text-[16px] leading-[1.6] text-text">{lead}</p> : null}
+      {lead ? <p className="section-lead mt-3">{lead}</p> : null}
       {children}
     </section>
   );
@@ -113,7 +113,7 @@ function SourceList({ sources }: { sources: readonly BriefSource[] }) {
     <>
       <h3
         id="summary-sources"
-        className="mt-10 max-w-[44rem] border-b border-border-strong pb-2 font-display text-[14px] leading-5 font-semibold text-text"
+        className="mt-12 max-w-[44rem] border-b border-border-strong pb-2 section-h3"
       >
         Sources
       </h3>
@@ -123,7 +123,7 @@ function SourceList({ sources }: { sources: readonly BriefSource[] }) {
             key={id}
             id={sourceAnchor(id)}
             data-brief-source={id}
-            className="grid scroll-mt-24 grid-cols-[1.5rem_minmax(0,1fr)] py-[7px]"
+            className="grid scroll-mt-24 grid-cols-[1.5rem_minmax(0,1fr)] py-2"
           >
             <span className="font-mono text-[13px] tabular-nums text-text-dim">{number}</span>
             <span className="min-w-0">
@@ -132,7 +132,7 @@ function SourceList({ sources }: { sources: readonly BriefSource[] }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-brand-control-id="control:link-focus"
-                className="text-text underline decoration-border-strong underline-offset-[3px] transition-colors [overflow-wrap:anywhere] hover:decoration-ink"
+                className="ink-link [overflow-wrap:anywhere]"
               >
                 {citation.title}
               </a>
@@ -156,7 +156,7 @@ export function CompanyBriefPage({ brief, description }: { brief: CompanyBrief; 
   return (
     <div
       data-page-frame="frame:map"
-      className="mx-auto w-full max-w-[84rem] px-6 pt-8 pb-24 sm:pt-12 md:px-8 lg:px-12"
+      className="sheet sheet-wide sheet-masthead"
     >
       <script
         type="application/ld+json"
@@ -209,13 +209,13 @@ export function CompanyBriefPage({ brief, description }: { brief: CompanyBrief; 
           lead={articlesLead(articles.length, company.name)}
         >
           {articles.length > 0 ? (
-            <ul className="mt-6 grid list-none gap-x-12 gap-y-5 sm:grid-cols-2 xl:grid-cols-3">
+            <ul className="mt-6 grid list-none gap-x-12 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
               {articles.map((article) => (
                 <li key={article.href} data-brief-article={`${article.domain}/${article.slug}`}>
                   <IntentLink
                     href={article.href}
                     data-brand-control-id="control:link-focus"
-                    className="break-words font-sans text-[15px] font-medium leading-snug text-text underline decoration-border-strong underline-offset-[3px] transition-colors hover:decoration-text"
+                    className="break-words font-sans text-[15px] font-medium leading-snug ink-link"
                   >
                     {article.title}
                   </IntentLink>

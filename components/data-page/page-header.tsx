@@ -35,7 +35,7 @@ const link = 'inline-block py-0.5 font-sans text-[14px] leading-5 transition-col
 const idle = 'text-text-dim hover:text-text';
 // The site navigation's mark for the page being read.
 const current = 'font-medium text-text underline decoration-1 underline-offset-[3px]';
-const row = 'flex flex-wrap gap-x-5 gap-y-1';
+const row = 'flex flex-wrap gap-x-6 gap-y-1';
 
 /** The last characters of a node's text, to check how a lead ends. */
 function trailingText(node: ReactNode): string {

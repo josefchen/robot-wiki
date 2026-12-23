@@ -35,7 +35,7 @@ export function CodeBlock({ code, language, title }: CodeBlockProps) {
         {...scrollRegionAttributes({
           label: title ?? language ?? 'Code sample',
         })}
-        className="overflow-x-auto px-6 pt-3 pb-5 font-mono text-[14px] leading-[23.1px] text-text"
+        className="overflow-x-auto px-6 pt-3 pb-6 font-mono text-[14px] leading-[23.1px] text-text"
       >
         <code>{code}</code>
       </pre>

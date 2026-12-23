@@ -57,7 +57,7 @@ export function SiteFooter({ inert = false }: { inert?: boolean }) {
       data-site-footer
       className="mt-16"
     >
-      <div className="mx-auto w-full max-w-[calc(960px+2*var(--article-gutter))] px-[var(--article-gutter)] pt-8 pb-14">
+      <div className="mx-auto w-full max-w-[calc(960px+2*var(--article-gutter))] px-[var(--article-gutter)] pt-8 pb-16">
         {/* The lockup keeps its own block. The identity sweep reads a
             lockup's siblings as its descriptor surfaces, and the credit
             sentence below is a separate statement rather than a descriptor:
@@ -72,7 +72,7 @@ export function SiteFooter({ inert = false }: { inert?: boolean }) {
             {PUBLIC_IDENTITY}
           </Link>
         </div>
-        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-sans text-[13.5px] leading-snug">
+        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-sans text-[14px] leading-snug">
           {INDEX_LINKS.map((entry) => (
             <li key={entry.href}>
               <IntentLink

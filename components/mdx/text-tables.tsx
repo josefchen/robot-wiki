@@ -1,3 +1,4 @@
+import { Fold } from '@/components/ui/fold';
 import { ScrollRegion } from '@/components/ui/table-scroll';
 import {
   ACTION_SPACE_COLUMNS,
@@ -72,8 +73,7 @@ function TextTable({
       {wide && (
         <section aria-label={ariaLabel} className={cx('hidden max-md:block', className)} data-pagefind-ignore>
           {rows.map(([head, ...cells], index) => (
-            <details key={head} open={index === 0} className="my-4">
-              <summary className="cursor-pointer py-2 font-semibold">{head}</summary>
+            <Fold key={head} open={index === 0} className="my-2" label={head}>
               <dl className="mt-2 space-y-4">
                 {cells.map((cell, i) => (
                   <div key={comparisons[i]}>
@@ -82,7 +82,7 @@ function TextTable({
                   </div>
                 ))}
               </dl>
-            </details>
+            </Fold>
           ))}
         </section>
       )}

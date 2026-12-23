@@ -149,7 +149,7 @@ figure[data-figure-kind='official-mark'] {
   counter-increment: figure-number;
   display: flex;
   flex-direction: column;
-  margin-block: 32px 40px;
+  margin-block: 32px 48px;
   border: 0;
   border-radius: 0;
   background: none;
@@ -173,27 +173,15 @@ figure[data-figure-kind='official-mark'] {
   figure[data-figure-kind='photograph'],
   figure[data-figure-kind='paper-figure'],
   figure[data-figure-kind='official-mark'] {
-    padding: 0 12px;
-    margin-block: 32px 40px;
-  }
-
-  /* Spend the frame's side padding on the drawing, as anatomy stages do.
-     This keeps a 375 px phone's motion/plot stage above the sealed 299 px
-     floor, so the inverse type scale never shrinks ticks below 11 px.
-     Text bands retain the normal inset; the frame and prose stay fixed. */
-  [data-figure-frame] > [data-figure-stage]:has(.motion-stage-svg) {
-    margin-inline: -12px;
-  }
-
-  [data-figure-frame] > [data-figure-stage]:has(.motion-stage-svg) > [data-figure-stage-band] {
-    padding-inline: 12px;
+    /* The frame has no box, so its text shares the prose edge. */
+    padding: 0;
+    margin-block: 32px 48px;
   }
 
   [data-figure-fold] :is([data-inset-plot], .\@container:has(> .motion-stage-svg)) {
     container-type: inline-size;
-    flex-basis: calc(100% + 24px);
-    width: calc(100% + 24px);
-    margin-inline: -12px;
+    flex-basis: 100%;
+    width: 100%;
   }
 }
 
@@ -505,7 +493,7 @@ details[data-figure-fold='method']:not([open])::details-content {
 }
 
 [data-figure-frame] :is(button, summary, input, select, a):focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 1px solid var(--ink);
   outline-offset: 2px;
 }
 
@@ -647,4 +635,13 @@ details[data-figure-fold='method']:not([open])::details-content {
   background-image: none;
   background-color: transparent;
   filter: invert(1);
+}
+
+/* A phone control is a 44 px target; its mark and its text stay as they are. */
+@media (width < 40rem) {
+  .figure-tab,
+  .figure-action,
+  [data-figure-frame] input[type='range'] {
+    min-height: 44px;
+  }
 }

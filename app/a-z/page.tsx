@@ -59,7 +59,7 @@ export default function AzIndexPage() {
   const { groups, articleCount, termCount } = buildAzIndex(entries);
 
   return (
-    <div className="sheet sheet-masthead pb-8">
+    <div className="sheet sheet-masthead">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -83,10 +83,10 @@ export default function AzIndexPage() {
           reader was looking for. */}
       {/* The index's representative surface declares its material. */}
       <header data-pagefind-body {...materialAttributes('paper')} className="material-paper">
-        <h1 data-tektur-role="page-h1" className="display-h1 mt-6">
+        <h1 data-tektur-role="page-h1" className="display-h1">
           A-Z Index
         </h1>
-        <p className="page-lead mt-[30px]">
+        <p className="page-lead mt-8">
           Every article and glossary term, filed alphabetically. Articles
           carry their domain; terms link to the glossary.
         </p>
@@ -95,8 +95,8 @@ export default function AzIndexPage() {
         </p>
       </header>
 
-      <nav aria-label="Jump to letter" className="mt-14 border-y border-border py-3">
-        <ul className="flex flex-wrap gap-x-3 gap-y-1.5 font-mono text-[14px]">
+      <nav aria-label="Jump to letter" className="mt-16 border-y border-border py-3">
+        <ul className="flex flex-wrap gap-x-3 gap-y-2 font-mono text-[14px]">
           {groups.map((group) => (
             <li key={group.letter}>
               <Link
@@ -115,7 +115,7 @@ export default function AzIndexPage() {
       </nav>
 
       {questions.length > 0 && (
-        <nav aria-labelledby="article-questions" className="mt-10">
+        <nav aria-labelledby="article-questions" className="mt-12">
           <h2 id="article-questions" className="section-h2">{ARTICLE_QUESTIONS_HEADING}</h2>
           <ul className="mt-3 grid gap-x-12 sm:grid-cols-2">
             {questions.map(({ href, label, source }) => (
@@ -166,11 +166,11 @@ export default function AzIndexPage() {
                   <IntentLink
                     data-brand-control-id="control:link-focus"
                     href={entry.href}
-                    className="font-sans text-[15px] leading-snug text-text underline decoration-transparent decoration-1 underline-offset-[3px] transition-colors hover:decoration-text"
+                    className="font-sans text-[16px] leading-snug text-text underline decoration-transparent decoration-1 underline-offset-[3px] transition-colors hover:decoration-text"
                   >
                     {entry.label}
                   </IntentLink>
-                  <span className="eyebrow text-[12px]">
+                  <span className="eyebrow">
                     {entry.group}
                   </span>
                 </li>

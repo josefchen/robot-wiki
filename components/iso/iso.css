@@ -142,10 +142,6 @@
  * at every width.
  */
 @media (width < 40rem){
-  [data-figure-frame]>[data-figure-stage]:has([data-anatomy-drawing]){margin-inline:-12px}
-  [data-figure-frame]>[data-figure-stage]:has([data-anatomy-drawing])>[data-figure-stage-band],
-  [data-figure-frame] [data-anatomy-drawing]>:not(svg){padding-inline:12px}
-  [data-figure-frame] [data-anatomy-drawing]>:not(svg) .iso-svg{width:calc(100% + 24px);max-width:none;margin-inline:-12px}
   [data-anatomy-stage] :is([data-anatomy-hint],[data-figure-readout]){text-wrap:pretty}
   [data-anatomy-stage] [data-anatomy-hint]:empty{display:none}
   [data-anatomy-stage] [data-figure-readout]{flex-basis:100%;margin-left:0;text-align:left}

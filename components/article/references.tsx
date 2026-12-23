@@ -70,7 +70,7 @@ export function References({ entries, article }: {
           {/* The article's h3 role: DM Sans 600 at 16px, sentence case,
               untracked. One heading marks the whole group, so the page
               carries no repeated tracked-capitals label for it. */}
-          <h3 className="mt-9 font-display text-[16px] font-semibold leading-[1.4] text-text">
+          <h3 className="mt-8 font-display text-[16px] font-semibold leading-[1.4] text-text">
             Further reading
           </h3>
           <ol start={cited.length + 1} className="mt-3 list-none space-y-3">
