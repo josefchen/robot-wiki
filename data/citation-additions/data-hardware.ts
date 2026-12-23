@@ -153,7 +153,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'capacitated-mapd-2021', title: 'Integrated Task Assignment and Path Planning for Capacitated Multi-Agent Pickup and Delivery',
     authors: ['Zhe Chen', 'Javier Alonso-Mora', 'Xiaoshan Bai', 'Daniel D. Harabor', 'Peter J. Stuckey'],
-    year: 2021, venue: 'arXiv preprint', type: 'paper', arxiv: '2110.14891',
+    year: 2021, venue: 'arXiv preprint (IEEE RA-L 2021)', type: 'paper', arxiv: '2110.14891',
     url: 'https://arxiv.org/abs/2110.14891',
   },
   {
@@ -177,13 +177,13 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'mapf-definitions-2019', title: 'Multi-Agent Pathfinding: Definitions, Variants, and Benchmarks',
     authors: ['Roni Stern', 'Nathan Sturtevant', 'Ariel Felner', 'Sven Koenig', 'Hang Ma', 'Thayne Walker', 'Jiaoyang Li', 'Dor Atzmon', 'Liron Cohen', 'T. K. Satish Kumar', 'Eli Boyarski', 'Roman Bartak'],
-    year: 2019, venue: 'arXiv preprint', type: 'paper', arxiv: '1906.08291',
+    year: 2019, venue: 'arXiv preprint (SoCS 2019)', type: 'paper', arxiv: '1906.08291',
     url: 'https://arxiv.org/abs/1906.08291',
   },
   {
     id: 'online-logistics-2025', title: 'The Combined Problem of Online Task Assignment and Lifelong Path Finding in Logistics Warehouses: Rule-Based Systems Matter',
     authors: ['Fengming Zhu', 'Weijia Xu', 'Yifei Guo', 'Fangzhen Lin'],
-    year: 2025, venue: 'arXiv preprint', type: 'paper', arxiv: '2502.07332',
+    year: 2025, venue: 'arXiv preprint (EPTCS 2026)', type: 'paper', arxiv: '2502.07332',
     url: 'https://arxiv.org/abs/2502.07332v2',
   },
   {
@@ -219,31 +219,31 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'warehouse-codesign-2023', title: 'Co-Design of Topology, Scheduling, and Path Planning in Automated Warehouses',
     authors: ['Christopher Leet', 'Chanwook Oh', 'Michele Lora', 'Sven Koenig', 'Pierluigi Nuzzo'],
-    year: 2023, venue: 'arXiv preprint', type: 'paper', arxiv: '2303.01448',
+    year: 2023, venue: 'arXiv preprint (DATE 2023)', type: 'paper', arxiv: '2303.01448',
     url: 'https://arxiv.org/abs/2303.01448',
   },
   {
     id: 'warehouse-dynamics-2024', title: 'Multi-Agent Path Finding with Real Robot Dynamics and Interdependent Tasks for Automated Warehouses',
     authors: ['Vassilissa Lehoux-Lebacque', 'Tomi Silander', 'Christelle Loiodice', 'Seungjoon Lee', 'Albert Wang', 'Sofia Michel'],
-    year: 2024, venue: 'arXiv preprint', type: 'paper', arxiv: '2408.14527',
+    year: 2024, venue: 'arXiv preprint (ECAI 2024)', type: 'paper', arxiv: '2408.14527',
     url: 'https://arxiv.org/abs/2408.14527v1',
   },
   {
     id: 'warehouse-guidance-2024', title: 'Guidance Graph Optimization for Lifelong Multi-Agent Path Finding',
     authors: ['Yulun Zhang', 'He Jiang', 'Varun Bhatt', 'Stefanos Nikolaidis', 'Jiaoyang Li'],
-    year: 2024, venue: 'arXiv preprint', type: 'paper', arxiv: '2402.01446',
+    year: 2024, venue: 'arXiv preprint (IJCAI 2024)', type: 'paper', arxiv: '2402.01446',
     url: 'https://arxiv.org/abs/2402.01446',
   },
   {
     id: 'warehouse-imitation-2024', title: 'Deploying Ten Thousand Robots: Scalable Imitation Learning for Lifelong Multi-Agent Path Finding',
     authors: ['He Jiang', 'Yutong Wang', 'Rishi Veerapaneni', 'Tanishq Duhan', 'Guillaume Sartoretti', 'Jiaoyang Li'],
-    year: 2024, venue: 'arXiv preprint', type: 'paper', arxiv: '2410.21415',
+    year: 2024, venue: 'arXiv preprint (ICRA 2025)', type: 'paper', arxiv: '2410.21415',
     url: 'https://arxiv.org/abs/2410.21415v2',
   },
   {
     id: 'warehouse-layout-2023', title: 'Multi-Robot Coordination and Layout Design for Automated Warehousing',
     authors: ['Yulun Zhang', 'Matthew C. Fontaine', 'Varun Bhatt', 'Stefanos Nikolaidis', 'Jiaoyang Li'],
-    year: 2023, venue: 'arXiv preprint', type: 'paper', arxiv: '2305.06436',
+    year: 2023, venue: 'arXiv preprint (IJCAI 2023)', type: 'paper', arxiv: '2305.06436',
     url: 'https://arxiv.org/abs/2305.06436',
   },
   {
@@ -255,7 +255,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'warehouse-rhcr-2020', title: 'Lifelong Multi-Agent Path Finding in Large-Scale Warehouses',
     authors: ['Jiaoyang Li', 'Andrew Tinka', 'Scott Kiesel', 'Joseph W. Durham', 'T. K. Satish Kumar', 'Sven Koenig'],
-    year: 2020, venue: 'arXiv preprint', type: 'paper', arxiv: '2005.07371',
+    year: 2020, venue: 'arXiv preprint (AAAI 2021)', type: 'paper', arxiv: '2005.07371',
     url: 'https://arxiv.org/abs/2005.07371v2',
   },
   // Figure 4 and sections 5.1, 5.3 and 5.5. Both variants, macro average over six tasks.
@@ -288,7 +288,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'safe-failure-2025', title: 'SAFE: Multitask Failure Detection for Vision-Language-Action Models',
     authors: ['Qiao Gu', 'Yuanliang Ju', 'Shengxiang Sun', 'Igor Gilitschenski', 'Haruki Nishimura', 'Masha Itkina', 'Florian Shkurti'],
-    year: 2025, venue: 'arXiv preprint', arxiv: '2506.09937',
+    year: 2025, venue: 'arXiv preprint (NeurIPS 2025)', arxiv: '2506.09937',
     url: 'https://arxiv.org/abs/2506.09937v2', type: 'paper',
   },
   {
@@ -300,7 +300,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'robot-watchdog-2026', title: 'Robot-WATCHDOG : failure detection through object-centric graph representation',
     authors: ['Quentin Rolland', 'Fabrice Mayran de Chamisso', 'Jean-Baptiste Mouret'],
-    year: 2026, venue: 'arXiv preprint', arxiv: '2610.13403',
+    year: 2026, venue: 'arXiv preprint (CoRL 2026)', arxiv: '2610.13403',
     url: 'https://arxiv.org/abs/2610.13403v1', type: 'paper',
   },
   {
@@ -409,7 +409,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'bakshi-arena-judges-2026', title: 'Judging the Robot Arena: Cheap Video-Language Models versus Human A/B Votes',
     authors: ['Soovadeep Bakshi', 'Apurba Bose'], year: 2026, arxiv: '2612.02846',
-    venue: 'arXiv, 1 December', type: 'paper', url: 'https://arxiv.org/abs/2612.02846',
+    venue: 'arXiv preprint (HRI 2027)', type: 'paper', url: 'https://arxiv.org/abs/2612.02846',
   },
   {
     id: 'roboarena-july-snapshot-2026', title: 'RoboArena Dataset Snapshot, 2026-07-17',
@@ -424,7 +424,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'gu-public-robot-teaching-2026', title: 'Can the General Public Teach Robots Using Vision-Language-Action Models?',
     authors: ['Weiwei Gu', 'Prabin Kumar Rath', 'Prabhath Adireddi', 'Kartikay Milind Pangaonkar', 'Anmol Gupta', 'Anant Sah', 'Anudeep Sai Gottapu', 'Nakul Gopalan'],
-    year: 2026, arxiv: '2612.02385', venue: 'arXiv, 1 December', type: 'paper', url: 'https://arxiv.org/abs/2612.02385',
+    year: 2026, arxiv: '2612.02385', venue: 'arXiv preprint (HRI 2027)', type: 'paper', url: 'https://arxiv.org/abs/2612.02385',
   },
   {
     id: 'droid-recording-fields', title: 'The DROID Dataset',
@@ -2097,7 +2097,7 @@ export const ADDITIONS: Citation[] = [
     title: 'Benchmarking Real-World Robotic Manipulation through Stochastic Challenges',
     authors: ['Elias Gläßer', 'Gülhan Şikaroğlu', 'Pavlo Kupyn', 'Marc Pollefeys', 'Zuria Bauer', 'Hermann Blum'],
     year: 2026,
-    venue: 'arXiv preprint',
+    venue: 'arXiv preprint (CoRL 2026)',
     arxiv: '2611.12804',
     url: 'https://arxiv.org/abs/2611.12804',
     type: 'paper',

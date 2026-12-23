@@ -226,7 +226,7 @@ export const ADDITIONS: Citation[] = [
     title: 'Learning Visuomotor Quadrotor Flight Through Dynamic Narrow Gaps via Differentiable Simulation',
     authors: ['Riccardo Bianco', 'Yunfan Ren', 'Jiaxu Xing', 'Davide Scaramuzza'],
     year: 2026,
-    venue: 'arXiv preprint',
+    venue: 'arXiv preprint (CoRL 2026)',
     arxiv: '2610.37557',
     url: 'https://arxiv.org/abs/2610.37557',
     type: 'paper',

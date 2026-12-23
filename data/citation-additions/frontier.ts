@@ -30,7 +30,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'robomme-2026', title: 'RoboMME: Benchmarking and Understanding Memory for Robotic Generalist Policies',
     authors: ['Yinpei Dai', 'Hongze Fu', 'Jayjun Lee', 'Yuejiang Liu', 'Haoran Zhang', 'Jianing Yang', 'Chelsea Finn', 'Nima Fazeli', 'Joyce Chai'],
-    year: 2026, venue: 'arXiv preprint', arxiv: '2603.04639',
+    year: 2026, venue: 'arXiv preprint (ICML 2026)', arxiv: '2603.04639',
     url: 'https://arxiv.org/abs/2603.04639v3', type: 'paper',
   },
   {
@@ -84,7 +84,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'memorydp-2026', title: 'MemoryDP: Memory-Augmented Causal Diffusion Policy for State-Ambiguous Manipulation',
     authors: ['Zhiwei Yang', 'Qingda Hu', 'Ke Wu', 'Ziheng Qiu', 'Shanshuai Yuan', 'Jieru Zhao', 'Wenchao Ding'],
-    year: 2026, venue: 'arXiv preprint, Table VI', arxiv: '2612.20459',
+    year: 2026, venue: 'arXiv preprint (IEEE RA-L 2026), Table VI', arxiv: '2612.20459',
     url: 'https://arxiv.org/abs/2612.20459v1', type: 'paper',
   },
   {
@@ -108,7 +108,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'raem-memory-2026', title: 'RAEM: Retrieval-Aware Episodic Memory with Hindsight Credit Assignment for Long-Horizon Robotic Manipulation',
     authors: ['Deshu Chen', 'Yuchen Liu', 'Xigui Li', 'Chao Qu', 'Yuan Qi'],
-    year: 2026, venue: 'arXiv preprint', arxiv: '2612.12668',
+    year: 2026, venue: 'arXiv preprint (AAAI 2027)', arxiv: '2612.12668',
     url: 'https://arxiv.org/abs/2612.12668v2', type: 'paper',
   },
   {
@@ -395,7 +395,7 @@ export const ADDITIONS: Citation[] = [
     id: 'knowing-when-to-yield-2026', title: 'Knowing When to Yield: An Anatomy of Runtime Failure Alarms for Chunked Diffusion Policies',
     authors: ['Rui Zhu', 'Gaoyuan Du', 'Ivy Liang', 'Ruixuan Liu', 'Jian Cui', 'Xurui Li',
       'Chen Xiong', 'Zihao Wang', 'Chenchao Zhao', 'Yuchu Liu', 'Haixu Tang'],
-    year: 2026, venue: 'arXiv preprint, Table 3', arxiv: '2612.02664', url: 'https://arxiv.org/abs/2612.02664', type: 'paper',
+    year: 2026, venue: 'arXiv preprint (AAAI 2027), Table 3', arxiv: '2612.02664', url: 'https://arxiv.org/abs/2612.02664', type: 'paper',
   },
   {
     id: 'zero-tracker-2026', title: 'Zero-Tracker: Enabling Zero-Shot Cross-Embodiment Humanoid Whole-Body Tracking via Dual-Space Jacobian Transformers',
@@ -603,7 +603,7 @@ export const ADDITIONS: Citation[] = [
     title: 'Which Physical Tactile Cues Matter for Contact-Rich Imitation Learning? A Controlled Real-Robot Study',
     authors: ['Xuhao Qin', 'Xiyan Huang', 'Haoyu Dong', 'Xi Zhang', 'Chenxi Xiao'],
     year: 2026,
-    venue: 'arXiv preprint',
+    venue: 'arXiv preprint (IEEE ROBIO 2026)',
     arxiv: '2611.06673',
     url: 'https://arxiv.org/abs/2611.06673',
     type: 'paper',

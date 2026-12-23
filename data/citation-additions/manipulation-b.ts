@@ -27,7 +27,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'cooperative-bimanual-grasp-2026', title: 'Learning Cooperative Bimanual Dexterous Grasp of Large Objects with Tactile Sensing',
     authors: ['Ziming Li', 'Mingxuan Wu', 'Jiaqi Zhang', 'Hongfei Li', 'Yan Gan', 'Deqiang Ouyang', 'Ning Wang'],
-    year: 2026, venue: 'arXiv preprint', arxiv: '2608.10383',
+    year: 2026, venue: 'arXiv preprint (IROS 2026)', arxiv: '2608.10383',
     url: 'https://arxiv.org/abs/2608.10383v3', type: 'paper',
   },
   {
@@ -45,7 +45,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'equibim-2026', title: 'EquiBim: Learning Symmetry-Equivariant Policy for Bimanual Manipulation',
     authors: ['Zhiyuan Zhang', 'Aditya Mohan', 'Seungho Han', 'Wan Shou', 'Dongyi Wang', 'Yu She'],
-    year: 2026, venue: 'arXiv preprint', arxiv: '2603.08541',
+    year: 2026, venue: 'arXiv preprint (IROS 2026)', arxiv: '2603.08541',
     url: 'https://arxiv.org/abs/2603.08541v3', type: 'paper',
   },
   {
@@ -69,7 +69,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'bicompodiff-2026', title: 'Grasp, Handover, Rotate: Bimanual Object Reorientation via Compositional Diffusion and Energy-Based Optimization',
     authors: ['Wun Lam Yeung', 'Wenjun Liu', 'Yui Cheung Yu', 'Zhengyan Lambo Qin', 'Qijin She', 'Heng Li', 'Ziqi Wang', 'Ping Tan'],
-    year: 2026, venue: 'arXiv preprint', arxiv: '2607.21341',
+    year: 2026, venue: 'arXiv preprint (IROS 2026)', arxiv: '2607.21341',
     url: 'https://arxiv.org/abs/2607.21341v1', type: 'paper',
   },
   {
@@ -87,7 +87,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'kitting-collaboration-2026', title: 'Human-Robot Collaboration Performance and Failure Taxonomy in Generative Visuomotor Models',
     authors: ['Amanuel Ergogo', 'Grant Henderson', 'Miguel Mateo Osorio Vela', 'Vidhi Mudaliar', 'Zhao Han'],
-    year: 2026, venue: 'arXiv preprint', arxiv: '2612.19197',
+    year: 2026, venue: 'arXiv preprint (HRI 2027)', arxiv: '2612.19197',
     url: 'https://arxiv.org/abs/2612.19197v1', type: 'paper',
   },
   {
@@ -261,7 +261,7 @@ export const ADDITIONS: Citation[] = [
   // realtime-execution, 2026-11-12. arXiv Atom API and abstract page read 2026-11-12 (v1 17 Oct 2026).
   {
     id: 'flashrt-pai-2026',
-    title: 'FlashRT-PAI: Fast Kernels Are Not Fast Pipelines for Physical AI Inference',
+    title: 'FlashRT-PAI: Fast Kernels Are Not Fast Pipelines for Physical AI',
     authors: ['Liang Su', 'David Chen', 'Jason Li', 'Kevin Guo', 'Teresa Lv'],
     year: 2026,
     venue: 'arXiv preprint',
