@@ -28,7 +28,7 @@ const ROWS: TeleopRig[] = [
     id: 'aloha-workstation',
     name: 'ALOHA-class workstation',
     family: 'Bimanual leader-follower workstation',
-    representatives: ['ALOHA 2 (Stanford)', 'Trossen AI Stationary and Mobile AI'],
+    representatives: ['ALOHA 2 (Google DeepMind)', 'Trossen AI Stationary and Mobile AI'],
     costUsd: 23995.95,
     costNote: 'Trossen AI Stationary AI list price, two arms; the ACT paper (2023) put the original ALOHA at $18k, or $20k with add-ons such as cameras',
     recording:
@@ -67,7 +67,7 @@ const ROWS: TeleopRig[] = [
     family: 'Scaled replica of the robot arm',
     representatives: ['GELLO for Franka, UR5 and xArm'],
     costUsd: 272.18,
-    costNote: 'One UR5 controller, before printing or buying the robot arm',
+    costNote: 'One UR5 controller at 2023 prices, before printing or buying the robot arm',
     recording:
       'Joint commands and measured robot joint positions',
     throughput: 'medium',
