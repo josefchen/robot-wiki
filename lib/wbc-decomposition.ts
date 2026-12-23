@@ -124,7 +124,7 @@ export const WBC_APPROACHES: WbcApproach[] = [
       'latent tokens are the interface: the VLA never names a joint, the controller never sees pixels',
     openness: 'code Apache-2.0, weights under the NVIDIA Open Model License',
     later:
-      "GR00T 2 (November 2026) keeps the split: its 2-billion-parameter Turbo version steers SONIC from the G1's onboard computer at 124 milliseconds per prediction.",
+      "GR00T 2 (November 2026) keeps the split: its 2-billion-parameter Lightning version steers SONIC from the G1's onboard computer at 124 milliseconds per prediction.",
   },
   {
     id: 'end-to-end-vla',

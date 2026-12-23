@@ -10274,11 +10274,11 @@ export const CITATIONS: Citation[] = [
   {
     id: 'pace-2026',
     title: 'PACE: Phase-Aware Chunk Execution for Robot Policies with Action Chunking',
-    authors: ['Junnan Nie', 'Jiayi Li', 'Chenghao Liu', 'Junyi Lao', 'Jiachen Zhang', 'Tianle Zhang', 'Liang Lin', 'Songfang Huang'],
+    authors: ['Junnan Nie', 'Jiayi Li', 'Chenghao Liu', 'Junyi Lao', 'Jiachen Zhang', 'Tianle Zhang', 'Songfang Huang'],
     year: 2026,
     venue: 'arXiv preprint (NeurIPS 2026)',
     arxiv: '2606.00537',
-    url: 'https://arxiv.org/abs/2606.00537v3',
+    url: 'https://arxiv.org/abs/2606.00537v4',
     type: 'paper',
   },
   // moh-2025: added 2026-10-06.
@@ -17133,7 +17133,7 @@ export const CITATIONS: Citation[] = [
     title: 'Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture',
     authors: ['Mahmoud Assran', 'Quentin Duval', 'Ishan Misra', 'Piotr Bojanowski', 'Pascal Vincent', 'Michael Rabbat', 'Yann LeCun', 'Nicolas Ballas'],
     year: 2023,
-    venue: 'ICCV 2023',
+    venue: 'CVPR 2023',
     arxiv: '2301.08243',
     url: 'https://arxiv.org/abs/2301.08243',
     type: 'paper',
@@ -17355,7 +17355,7 @@ export const CITATIONS: Citation[] = [
     type: 'paper',
   },
   // hwm-2026: added 2026-10-06.
-  // arXiv API check 2026-10-04: first submitted 2026-04-03, 11 authors.
+  // arXiv API check 2026-10-04: first submitted 2026-04-03; v3 (October 2026) lists 10 authors.
   {
     id: 'hwm-2026',
     title: 'Hierarchical Planning with Latent World Models',

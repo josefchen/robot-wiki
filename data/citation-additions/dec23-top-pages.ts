@@ -227,4 +227,11 @@ export const ADDITIONS: Citation[] = [
     year: 2026, venue: 'arXiv preprint', arxiv: '2612.10255',
     url: 'https://arxiv.org/abs/2612.10255', type: 'paper',
   },
+  // White paper dated December 2026, figure 9: "1.6 s action chunk · 80 latent whole-body tokens".
+  {
+    id: 'gr00t-2-whitepaper-2026',
+    title: 'GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation (white paper)',
+    authors: ['NVIDIA'], year: 2026, venue: 'NVIDIA Research',
+    url: 'https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf', type: 'paper',
+  },
 ];
