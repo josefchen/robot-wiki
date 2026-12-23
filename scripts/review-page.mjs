@@ -100,7 +100,7 @@ function measure() {
 const browser = await chromium.launch({
   channel: process.env.REVIEW_BROWSER_CHANNEL ?? 'chrome',
   // Software WebGL slows every page down, and only the playground needs it.
-  args: webgl ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--disable-gpu'],
+  args: ['--font-render-hinting=none', ...(webgl ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--disable-gpu'])],
 });
 
 async function capture(route, directory, view) {

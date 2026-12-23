@@ -1428,6 +1428,10 @@
   margin-block: 0;
 }
 
+.prose .field-comparison [role='region']:has(> table) {
+  margin-top: 16px;
+}
+
 /* A caption that carries the table's notes reads after the rows. */
 .booktabs caption[data-table-note] {
   caption-side: bottom;
