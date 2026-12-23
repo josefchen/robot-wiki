@@ -5,6 +5,11 @@ hairlines, real data and one quiet accent. This page lists what a change to a
 page, component or figure must respect. The tokens live in code; this page
 says what they mean.
 
+`npm run check:design-system` holds source to the ladder, the tokens, square
+corners, the registered sizes and the one disclosure. The figure checks read
+every exported figure. The rest needs eyes: capture a page with
+`node scripts/review-page.mjs` and look.
+
 ## Identity
 
 - The name is exactly `Robot Wiki`. The descriptor is exactly
@@ -46,14 +51,93 @@ says what they mean.
 
 ## Layout
 
-- One top bar: the wordmark on the left, "Articles" and "How robots work" on
-  the right.
-- A 960 px reading column. At wide widths a sticky contents rail; on narrow
-  screens it becomes a "Contents" disclosure.
-- Citations are numbered margin sidenotes that open inline on phones.
-- Tables are booktabs: an ink rule above and below, a hairline under the
-  header, no vertical rules, tabular numerals.
-- Spacing comes from the ladder 4, 8, 12, 16, 24, 32, 48, 64, 96 and 128 px.
+- One top bar: the wordmark on the left; Articles, Now, Market and How robots
+  work on the right.
+- Every page but the home page and the explainers opens with one masthead
+  (`.sheet-masthead`): the title at one height, then the lead 32 px below it.
+  Only a page inside a domain names its parent above the title. Pages sit on
+  `.sheet`, a 960 px column. Only the market pages and the playground, which
+  need the room, sit on `.sheet-wide`.
+- A section opens with a `.section-h2`, 64 px after what came before.
+- Spacing comes from the ladder 4, 8, 12, 16, 24, 32, 48, 64, 96 and 128 px,
+  plus nudges of 1 or 2 px. A figure composes the inside of its own drawing.
+- Text takes a size registered in `data/type-roles.json`: 16 px to read, 14
+  px in tables and navigation, 13 px for heads and notes, 20 px for section
+  heads, 24 px for a stat. Emphasis is weight, never another size.
+- `.section-h2`, `.section-h3` and `.section-lead` set headings and openings,
+  and `.ink-link` sets links, so no page writes its own.
+
+## Articles
+
+A reader should know what the thing is after one paragraph and be able to
+check any claim in one click. In order:
+
+1. **Masthead**: the domain, the title, a one-sentence summary, and one muted
+   line with the date, reading time and source count.
+2. **Lead**: what the thing is, in at most 60 words. No figure comes before it.
+3. **First figure**: directly after the lead when one picture shows the
+   subject. A photograph if the subject is a machine, a figure if it is an
+   idea.
+4. **Sections**: each heading states a finding or asks a question. The claim
+   comes first, then one proof. The prose says what to look for before a
+   figure or table appears, and each one makes a point the text does not.
+5. **See also, Linked from, References**: generated, never written by hand.
+
+- At wide widths a sticky contents rail; on narrow screens a "Contents"
+  disclosure under the masthead.
+- Text, figures, photographs and tables share the column's left edge. A
+  photograph stops at 512 px, and a table with many columns may run a little
+  wider than the text. On a phone they share both edges, with no inset.
+- A number a reader will compare goes in a table or chart. A stat strip holds
+  at most four numbers that stand alone.
+
+### Tables
+
+- Booktabs: an ink rule above and below, a hairline under the header, no
+  vertical rules. Rows that wrap to several lines take a hairline between
+  them (`data-row-rules`).
+- Heads are 13 px at weight 600 and cells 14 px. Text aligns left; a column
+  of numbers aligns right in Geist Mono, its head with it. A date is text,
+  14 px, wherever it appears.
+- A caption that names the table sits above it, in one or two lines. Notes on
+  method sit below. A missing value reads "not disclosed" and one that does
+  not apply reads "n/a", both muted.
+- On a phone, drop to the two columns that matter or stack each row. Sideways
+  scrolling is the last resort.
+
+### Sources
+
+- Citations are numbered margin sidenotes that open inline on phones. The
+  number follows the claim it supports, not the end of the paragraph.
+- A photograph or paper figure names its creator, source and license.
+- A claim made by a company says so in the sentence, not only in the source.
+
+## Weekly edition
+
+An edition says what changed in one week, what it means and what to read. It
+is a page of short dated rows, read in three minutes, and it looks like
+Robotics now and Recent changes because it is built from the same parts.
+
+1. The page header: the title, one lead sentence that ends on the closing
+   date, then links to the previous and next edition.
+2. "What changed": three to seven rows, the most important first. A row is the
+   date, one sentence on what happened at weight 500, what it means in ink,
+   what it does not mean in muted text, one "read next" question that links to
+   a guide section, and the source by its host.
+3. "What it means": at most three short paragraphs that join the rows. Each
+   claim cites the row or a source.
+4. "What to read": three to five guides, each a linked title and one sentence
+   that says why this week.
+5. "Changed in the wiki": the week's rows from Recent changes, in the same
+   list.
+
+- At most one figure, in the shared frame, and only when a number moved. No
+  cover image, no pull quotes, no counters.
+- A week with fewer than three findings says so in the lead and stays short.
+- An edition does not change after its week closes, except for a dated
+  correction at the foot.
+- The index of editions is one dated list, newest first: the date, the linked
+  title, one sentence.
 
 ## Surfaces and states
 
@@ -66,6 +150,9 @@ says what they mean.
   underline, never a color fill.
 - The focus ring is a 1 px ink outline offset 2 px, shown for keyboard
   focus.
+- A disclosure is a `Fold`: a chevron, then its label, with a 44 px target.
+- An empty result says what was searched and offers the way back. A failure
+  says what still works. Loading keeps the space the content will take.
 - There is no dark theme. Dark grounds are limited to code, media and the 3D
   playground.
 
@@ -89,9 +176,10 @@ Rules for the main view:
 - No symbols or bare units: no Greek letters, variables, formulas, Hz or ms.
   Gloss them in plain words, or move them into the article or the method
   fold. Percent, currency, dates and everyday lengths and weights are fine.
-- Stage text in three sizes at most: 16 px headline, 14 px stage, caption and
-  controls, 12 px kicker and source. Mono only for numeric readouts. At most
-  five labeled ticks per axis.
+- The headline and caption are 16 px and the source line 15 px. On the
+  stage, controls and readouts are 14 px, labels 12 px and ticks 11 px. Mono
+  only for numeric readouts, never for words. At most five labeled ticks per
+  axis.
 - At 375 px every control is a 44 px touch target, and the headline, the
   controls and the annotated point fit one screen.
 - Draw robots, hands, legs and objects so a lay reader recognizes them.
@@ -129,9 +217,24 @@ fails on it.
   alternative.
 - Under reduced motion, stepping jumps between end states with no tweening.
 - Playback pauses when a figure leaves the screen or the tab is hidden.
-- Clips (`<Clip id="..." />`) are for lessons that need the whole run. They
-  render offline from `motion-clips.json`, ship silent with captions and a
-  transcript, and stay under 3 MiB.
+
+### Clips
+
+A clip (`<Clip id="..." />`) is for a lesson that needs the whole run: change
+over time that no single frame shows. If two stills tell it, draw a figure.
+
+- It sits in the figure frame, with a headline, a caption and "How this was
+  made". The poster is the last frame, and it makes the point without playing.
+- It lasts 8 to 30 seconds in three to six beats. Each beat shows one change,
+  carries one caption of at most 25 words and holds long enough to read it.
+- It uses the figure palette, the seven color roles and the one easing curve.
+  No title card, music, logo or camera move that explains nothing.
+- It is silent, plays only when the reader asks, and ships captions and a
+  transcript that carry the lesson alone.
+- It says on the source line whether the run is illustrative, simulated or
+  recorded on hardware.
+- It renders offline from `motion-clips.json` at 1280 by 720 and stays under
+  3 MiB. One clip per article.
 
 ## Accessibility
 
