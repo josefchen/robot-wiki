@@ -478,9 +478,10 @@ export const ADDITIONS: Citation[] = [
     year: 2025, accessedOn: '2026-12-23', venue: 'Hugging Face dataset, revision 56b622a', type: 'docs',
     url: 'https://huggingface.co/datasets/cadene/droid_1.0.1',
   },
+  // The source sets a dash in this title, written here as a colon.
   {
     id: 'lerobot-community-datasets-2025',
-    title: 'LeRobot Community Datasets: The “ImageNet” of Robotics — When and How?',
+    title: 'LeRobot Community Datasets: The “ImageNet” of Robotics: When and How?',
     authors: [
       'Dana Aubakirova', 'Alexandre Chapin', 'Mustafa Shukor', 'Marina Barannikov',
       'Ville Kuosmanen', 'Remi Cadene', 'Pedro Cuenca',
@@ -657,9 +658,10 @@ export const ADDITIONS: Citation[] = [
     year: 2026, venue: 'arXiv', type: 'paper', arxiv: '2603.18284',
     url: 'https://arxiv.org/abs/2603.18284',
   },
+  // The source sets a dash in this title, written here as a colon.
   {
     id: 'zetic-jetson-vla-2026',
-    title: 'VLA models (π0.5, GR00T, SmolVLA) measured on Jetson AGX Thor, AGX Orin and Orin Nano – latency, energy, memory per policy call',
+    title: 'VLA models (π0.5, GR00T, SmolVLA) measured on Jetson AGX Thor, AGX Orin and Orin Nano: latency, energy, memory per policy call',
     authors: ['sj-ZETIC'],
     year: 2026, venue: 'NVIDIA Developer Forums', type: 'blog',
     url: 'https://forums.developer.nvidia.com/t/vla-models-0-5-gr00t-smolvla-measured-on-jetson-agx-thor-agx-orin-and-orin-nano-latency-energy-memory-per-policy-call/387191',
@@ -749,13 +751,6 @@ export const ADDITIONS: Citation[] = [
     url: 'https://blogs.nvidia.com/blog/jetson-thor-robotics-edge-ai/',
   },
   {
-    id: 'jetson-thor-robots-2025',
-    title: 'NVIDIA Jetson Thor Unlocks Real-Time Reasoning for General Robotics and Physical AI',
-    authors: ['Chen Su'],
-    year: 2025, venue: 'NVIDIA Blog', type: 'blog',
-    url: 'https://blogs.nvidia.com/blog/jetson-thor-physical-ai-edge/',
-  },
-  {
     id: 'rtx-5090-specs-2026',
     title: 'GeForce RTX 5090 Graphics Cards',
     authors: ['NVIDIA'],
@@ -783,9 +778,10 @@ export const ADDITIONS: Citation[] = [
     year: 'n.d.', accessedOn: '2026-12-23', venue: 'Reachy 2 documentation', type: 'docs',
     url: 'https://docs.pollen-robotics.com/hardware-guide/specifications/general/',
   },
+  // The source sets a dash in this title, written here as a colon.
   {
     id: 'semianalysis-robot-inference-2026',
-    title: 'A Brain Too Big to Carry — On-Device vs Datacenter Inference',
+    title: 'A Brain Too Big to Carry: On-Device vs Datacenter Inference',
     authors: ['Ivan Chiam', 'Gianluca Bencomo', 'Zane Fong', 'Bryan Shan', 'Reyk Knuhtsen'],
     year: 2026, venue: 'SemiAnalysis', type: 'blog',
     url: 'https://newsletter.semianalysis.com/p/a-brain-too-big-to-carry-on-device',

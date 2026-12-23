@@ -499,7 +499,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'data-hardware',
     'research-arms-compared',
     'Robot Arms for Robot Learning Compared',
-    'Eleven research arms on control rate, LeRobot and ROS 2 support.',
+    'Control rate, LeRobot and ROS 2 support.',
   ],
   [
     'data-hardware',
@@ -517,7 +517,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'data-hardware',
     'actuators-and-motors',
     'Actuators and Motors',
-    'Calculate the torque to hold a robot arm level, then see what gearing changes.',
+    'What torque holds an arm level?',
   ],
   [
     'data-hardware',
@@ -529,25 +529,25 @@ const entries: Array<[Domain, string, string, string]> = [
     'data-hardware',
     'egocentric-video',
     'Egocentric Video for Robot Learning',
-    'What head cameras teach a robot, and what they miss.',
+    'What head cameras capture and miss.',
   ],
   [
     'data-hardware',
     'robot-hands-and-grippers',
     'Robot Hands and Grippers',
-    'Jaws, suction cups, soft fingers and hands, compared on payload and price.',
+    'What each kind drops.',
   ],
   [
     'data-hardware',
     'robot-computers',
     'Robot Computers',
-    'Which computer plans the next move, and how long it takes.',
+    'How long one plan takes.',
   ],
   [
     'data-hardware',
     'lerobot',
     'LeRobot',
-    'What is in the library, and what each release changed.',
+    'What each release changed.',
   ],
   [
     'classical',
