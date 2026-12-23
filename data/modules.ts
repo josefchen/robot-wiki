@@ -30,7 +30,7 @@ export type DomainCitedText = {
   citationId: string;
 };
 
-/** One row of the adjacent hub's table: how each field shows it is safe enough. */
+/** One row of the adjacent hub's table: how each field shows its robots work. */
 export type DomainEvidenceRow = {
   slug: string;
   field: string;
@@ -151,7 +151,7 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
   adjacent: {
     name: 'Adjacent Domains',
     description:
-      'Adjacent domains are robotics fields that meet the same problems under their own safety and certification rules: driving, drones, surgery and space.',
+      'Adjacent domains are robotics fields that meet the same problems under their own safety rules: driving, drones, surgery, space, farming and construction.',
     readingOrder: 'Each article stands alone.',
     related: [
       '/frontier/reliability-gap/',
@@ -217,6 +217,36 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
           article: 'adjacent/space',
           text: 'A digital twin verified over 500,000 telemetry variables before AI-planned drives',
           citationId: 'perseverance-ai-drive-2026',
+        },
+      },
+      {
+        slug: 'agricultural-robots',
+        field: 'Agricultural robots',
+        scale: {
+          article: 'adjacent/agricultural-robots',
+          text: 'Lely says it handed over its 50,000th milking robot in May 2024',
+          citationId: 'lely-50000-astronaut-2024',
+        },
+        bar: 'Success per fruit tried, in the field',
+        record: {
+          article: 'adjacent/agricultural-robots',
+          text: 'An apple robot succeeded on 80 percent of 1,738 picks in two Washington orchards',
+          citationId: 'modular-apple-harvester-2026',
+        },
+      },
+      {
+        slug: 'construction-robots',
+        field: 'Construction robots',
+        scale: {
+          article: 'adjacent/construction-robots',
+          text: 'Schindler says its elevator-shaft robots have set about 50,000 anchor bolts',
+          citationId: 'schindler-rise-fleet-2026',
+        },
+        bar: 'Timed work on real sites',
+        record: {
+          article: 'adjacent/construction-robots',
+          text: 'Jaibot drilled 1,537 ceiling holes in a Dubai tower, and 96 failed',
+          citationId: 'jaibot-dubai-2021',
         },
       },
     ],
@@ -338,6 +368,18 @@ const entries: Array<[Domain, string, string, string]> = [
     'nvidia-gr00t',
     'NVIDIA GR00T and Isaac',
     'NVIDIA\'s robot models and simulators.',
+  ],
+  [
+    'manipulation',
+    'deformable-objects',
+    'Cloth and Deformable Objects',
+    'How well robots fold clothes, fill bags and route cables.',
+  ],
+  [
+    'manipulation',
+    'contact-rich-assembly',
+    'Contact-Rich Manipulation and Assembly',
+    'How robots insert pegs, plug connectors and drive screws.',
   ],
   [
     'rl-sim2real',
@@ -669,6 +711,18 @@ const entries: Array<[Domain, string, string, string]> = [
     'Space Robotics',
     'How rovers navigate Mars and station arms catch spacecraft.',
   ],
+  [
+    'adjacent',
+    'agricultural-robots',
+    'Agricultural Robots',
+    'Where robots milk, weed, pick and drive tractors.',
+  ],
+  [
+    'adjacent',
+    'construction-robots',
+    'Construction Robots',
+    'Which building robots work on real sites, and which stopped.',
+  ],
 ];
 
 /** Publish status lives here, not in the tuple, to keep the taxonomy readable. */
@@ -677,6 +731,8 @@ const PUBLISHED = new Set([
   'adjacent/drones',
   'adjacent/surgical',
   'adjacent/space',
+  'adjacent/agricultural-robots',
+  'adjacent/construction-robots',
   'manipulation/action-chunking',
   'manipulation/bc-foundations',
   'manipulation/comparison-matrix',
@@ -696,6 +752,8 @@ const PUBLISHED = new Set([
   'manipulation/mobile-manipulation',
   'manipulation/gemini-robotics',
   'manipulation/nvidia-gr00t',
+  'manipulation/deformable-objects',
+  'manipulation/contact-rich-assembly',
   'rl-sim2real/humanoid-wbc',
   'rl-sim2real/motion-retargeting',
   'rl-sim2real/legged-locomotion',

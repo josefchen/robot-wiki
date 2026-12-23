@@ -20,6 +20,10 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-23', domain: 'manipulation', slug: 'deformable-objects', note: 'How often robots fold a shirt, and who judges.' },
+  { date: '2026-12-23', domain: 'manipulation', slug: 'contact-rich-assembly', note: 'Why a perfect program can still miss the hole.' },
+  { date: '2026-12-23', domain: 'adjacent', slug: 'agricultural-robots', note: 'Milking robots are ordinary. Apple pickers are still in trials.' },
+  { date: '2026-12-23', domain: 'adjacent', slug: 'construction-robots', note: 'Which building robots work on site, and who measured them.' },
   { date: '2026-12-20', domain: 'data-hardware', slug: 'industrial-deployment', note: 'Corrects pick counts and deducts labor spent clearing jams.' },
   { date: '2026-12-20', domain: 'frontier', slug: 'reliability-gap', note: 'How long does the fourth robot wait for help?' },
   { date: '2026-12-20', domain: 'frontier', slug: 'quadruped-robots', note: 'When can a delivery van leave sooner?' },

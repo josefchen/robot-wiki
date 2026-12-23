@@ -73,7 +73,7 @@ function EvidenceTable({ rows }: { rows: readonly DomainEvidenceRow[] }) {
   return (
     <section className="mt-16">
       <h2 id="evidence-bar" className="section-h2">
-        How each field shows it is safe enough
+        How each field shows its robots work
       </h2>
       {/* The heading names the scroll region alone: naming the section too
           would give the page two regions with the same name. */}

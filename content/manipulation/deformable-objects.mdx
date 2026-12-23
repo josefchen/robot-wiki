@@ -1,0 +1,146 @@
+---
+title: "Cloth and Deformable Objects"
+description: "How robots fold laundry, open bags and route cables, what they score on real hardware, and why the definition of success changes the result."
+domain: manipulation
+slug: deformable-objects
+order: 20
+status: published
+datePublished: "2026-12-23"
+lastReviewed: "2026-12-23"
+citations:
+  - cloth-competition-2025
+  - cloth-sim2real-gap-2023
+  - cloth-review-2024
+  - softgym-2020
+  - deformable-survey-2021
+  - cloth-funnels-2022
+  - rgbench-2025
+  - phystwin-2025
+  - berkeley-towels-2010
+  - flingbot-2021
+  - speedfolding-2022
+  - unifolding-2023
+  - aloha-unleashed-2024
+  - instant-fold-2026
+  - rotateit-2026
+  - foldnet-plus-plus-2026
+  - slip-bagging-2023
+  - cable-routing-2023
+  - silo-cables-2026
+  - pistar06-2025
+  - cloth-learning-review-2026
+  - one-arm-folding-2022
+  - robofoldex-2026
+  - dyna-1-2025
+  - dyna-deployments-2026
+  - sunday-memo-beta-2026
+  - lehome-solution-2026
+  - autobag-2022
+  - shakingbot-2023
+  - sgtm-2-2022
+  - wire-harness-review-2026
+  - connector-cloning-2026
+  - tangled-wires-2026
+  - cellios-harness-2026
+  - jensen-fox-1200-2020
+  - dyna-monster-laundry-2025
+  - sewts-velum-2023
+  - dyna-2-1-2026
+  - gobano-laundry-2026
+  - mindon-folding-2026
+  - weave-isaac-0-2026
+  - laundroid-bankruptcy-2019
+  - foldimate-closure-2021
+  - sewbot-tshirts-2018
+  - ty-garments-about
+  - softwear-bestseller-2025
+seeAlso:
+  - "manipulation/bimanual-manipulation"
+  - "frontier/dexterity"
+  - "data-hardware/evaluation-crisis"
+  - "rl-sim2real/robot-simulators"
+---
+
+Deformable objects are things that change shape when a robot handles them, such as cloth, bags and cables. Robots now fold towels in working laundries, but mixed clothing remains hard. In a 2024 contest that allowed one grasp per trial, the winning team spread shirts and towels to 60% of full area on average <Cite id="cloth-competition-2025" />.
+
+## Cloth has no joint list to track
+
+A robot arm's pose fits in a handful of joint angles. Cloth has infinite <Term id="degrees-of-freedom">degrees of freedom</Term>, so no short list of numbers describes its shape <Cite id="cloth-sim2real-gap-2023" />. Folds also cover one another, which makes the true shape hard to label from camera images <Cite id="cloth-review-2024" />.
+
+That missing information costs performance. In many of SoftGym's simulated tasks, policies that learned from images did much worse than policies given the true state <Cite id="softgym-2020" />. A 2021 survey of over 100 studies called combining learned and analytic methods one of the most promising directions <Cite id="deformable-survey-2021" />.
+
+<Image id="cloth-competition-coverage-2024" />
+
+## Simulators miss how cloth moves
+
+Fast motion exposes the largest <Term id="sim-to-real-gap">gap between simulation and reality</Term>. A comparison of four physics engines with recorded cloth found larger errors in a fling than in a slow drag across a table <Cite id="cloth-sim2real-gap-2023" />. The Cloth Funnels authors saw sleeves twist and fabric stretch on the robot, but never in simulation <Cite id="cloth-funnels-2022" />.
+
+Newer tools start from measurements. RGBench checked its simulator against real garments and reports 20% less error than existing cloth simulators <Cite id="rgbench-2025" />. PhysTwin instead builds a model of one object from the video of three cameras <Cite id="phystwin-2025" />. [Robot simulators](/rl-sim2real/robot-simulators/) compares current engines.
+
+## Hardware results depend on the garment and the rules
+
+Each row below is a test on a real robot, run by the authors of the cited paper. The rules differ, so the percentages do not rank the systems.
+
+| System | Object | Trials | Success rule | Result |
+| --- | --- | --- | --- | --- |
+| Berkeley PR2 (2010) | Unseen towels | 50 | Folded and stacked | 50 of 50 <Cite id="berkeley-towels-2010" /> |
+| FlingBot (2021) | Two cloths and a T-shirt | 10 | Share of full area visible, failed grasps left out | 82% to 89% coverage <Cite id="flingbot-2021" /> |
+| SpeedFolding (2022) | Its training T-shirt and a new one | 15 each | Two of three reviewers accept, at most 10 actions, planning errors left out | 93% on the known shirt, 80% on the new one <Cite id="speedfolding-2022" /> |
+| UniFolding (2023) | 10 unseen long-sleeved shirts, 10 unseen T-shirts | 10 each | Smoothed and folded within 10 steps | 73% on shirts, 60% on T-shirts <Cite id="unifolding-2023" /> |
+| ALOHA Unleashed (2024) | Messy shirt onto a hanger | 20 | Every step done within 120 seconds | 70% <Cite id="aloha-unleashed-2024" /> |
+| Instant-Fold (2026) | 8 unseen garments | 8 each | One fold style, not from a crumpled start | 61% <Cite id="instant-fold-2026" /> |
+| RotateIt! (2026) | 8 unseen garments, one arm | 20 each | 80% coverage within three attempts | 76% <Cite id="rotateit-2026" /> |
+| FoldNet++ (2026) | Unseen T-shirts, any start | Mostly 15 | Human experts judge the fold neat | Over 90% on one robot, lower on a second <Cite id="foldnet-plus-plus-2026" /> |
+| SLIP-Bagging (2023) | 8 bags | 6 each | Bag lifted with all six items inside | 3 to 5 of 6 per bag <Cite id="slip-bagging-2023" /> |
+| Hierarchical routing (2023) | Cable through three clips | 24 | Cable seated in every clip | 12 of 24 <Cite id="cable-routing-2023" /> |
+| SILO (2026) | Cable through three clips | 24 | Routed, with clip positions known | 18 of 24 <Cite id="silo-cables-2026" /> |
+
+RotateIt! trained only in simulation <Cite id="rotateit-2026" />. FoldNet++ added only simulated folding data, but started from π0, a pretrained robot model <Cite id="foldnet-plus-plus-2026" />. ALOHA Unleashed learned from 8,658 human demonstrations. With a quarter of that data, its success on messy shirts fell from 70% to zero <Cite id="aloha-unleashed-2024" />.
+
+Folding has become much faster. The 2010 robot averaged 1,478 seconds per towel <Cite id="berkeley-towels-2010" />, while SpeedFolding took about 68 <Cite id="speedfolding-2022" />. In 2025, π*0.6 folded laundry in a new home for over two hours without interruption <Cite id="pistar06-2025" />. The [π line](/manipulation/pi-line/) covers that model and its successors.
+
+## The scoring rule moves the number
+
+A 2026 review found no metric that all folding papers share <Cite id="cloth-learning-review-2026" />. The choice can decide who wins.
+
+| Rule | What it counts | How it changed a result |
+| --- | --- | --- |
+| Coverage | Visible area over the garment's maximum | A contest team scored 91% when its grasp held, the best of all, but only one of its 16 grasps held and the team came last <Cite id="cloth-competition-2025" /> |
+| Template overlap (IoU) | Match between the folded shirt and a goal outline | A person steering the robot scored 0.74 out of 1; the best algorithm scored 0.69, over five trials <Cite id="one-arm-folding-2022" /> |
+| FoldScore | Neatness, completion and time | Single-garment policies led on success, 82.5% to 80.75%, but a multi-garment policy led on FoldScore <Cite id="robofoldex-2026" /> |
+| Production grade | Folds rated 4 or 5 out of 5 | Dyna-1 reported 99.4% task success on napkins, but 75% of folds made the grade <Cite id="dyna-1-2025" /> |
+
+Dyna says its 2026 model raised that last figure to 93% <Cite id="dyna-deployments-2026" />. Home robots add another measure, the share of time without a remote operator. Sunday reports 99.8% <Cite id="sunday-memo-beta-2026" />, a figure about autonomy that does not grade the folds. [The reliability gap](/frontier/reliability-gap/) covers that trial.
+
+## Scores drop when another lab runs the method
+
+FlingBot's authors reported over 80% coverage with failed grasps left out <Cite id="flingbot-2021" />. The SpeedFolding team could not reach 80% with it, citing frequent grasp failures <Cite id="speedfolding-2022" />. UniFolding scored 60% to 73% on shirts in its own tests <Cite id="unifolding-2023" />. It scored 30% in Instant-Fold's, on a set that included shorts and jackets <Cite id="instant-fold-2026" />.
+
+The contest organizers say retries and filtered failures can substantially inflate published scores <Cite id="cloth-competition-2025" />. Moving to hardware also reorders entrants. The winner of the 2026 LeHome Challenge's simulation round came second on the physical robot <Cite id="lehome-solution-2026" />. [The evaluation crisis](/data-hardware/evaluation-crisis/) explains why small trial counts make this worse.
+
+## Bags and cables often fail at the last step
+
+Opening a bag is easier than leaving with everything in it. On a bag it had not seen, in the easiest starting pose, AutoBag lifted at least one of two bottles in 4 of 6 trials and both in 2 <Cite id="autobag-2022" />. ShakingBot inserted at least one item in 21 of 33 trials; its tables add up to 18 with every item inside <Cite id="shakingbot-2023" />.
+
+A cable robot must also know when to stop. SGTM 2.0 untied single knots in 10 of 12 trials, but recognized that it had finished in 7 <Cite id="sgtm-2-2022" />. [Dexterity](/frontier/dexterity/) reports a newer result on tracing tangled cables.
+
+Factories still wire by hand. A 2026 review puts the manual share of wire harness manufacturing tasks at about 90% <Cite id="wire-harness-review-2026" />. Lab robots handle single steps, such as inserting five connector types with over 90% average success <Cite id="connector-cloning-2026" /> or completing 7 of 10 assemblies from tangled wires <Cite id="tangled-wires-2026" />. Cellios claims the first fully automated harness assembly system. Its prototype is slower than manual work, and the first production system is due in mid-2027 <Cite id="cellios-harness-2026" />.
+
+## Commercial machines succeed on narrow work
+
+Industrial folders avoid the crumpled start. In Jensen's machine, a hanger stays in the garment and keeps it aligned until the sleeves are folded <Cite id="jensen-fox-1200-2020" />. Robot arms now handle loose towels, with staff restocking them. Dyna says one of its robots folded over 200,000 towels in three months at a California laundromat <Cite id="dyna-monster-laundry-2025" />.
+
+Speeds and success rates below are the makers' own figures.
+
+| Machine | Work | Reported result | Limit or outcome |
+| --- | --- | --- | --- |
+| Jensen Fox 1200 | Uniforms and garments | Up to 1,200 an hour | Needs garments on its hangers <Cite id="jensen-fox-1200-2020" /> |
+| sewts VELUM | Loads towels into folding machines | 500 to 600 an hour at one German laundry in 2023 | Comparable to one human operator <Cite id="sewts-velum-2023" /> |
+| Dyna-1 | Restaurant-style napkins | Over 850 in a 24-hour run <Cite id="dyna-1-2025" /> | A person refilled the bin and cleared stacks <Cite id="dyna-2-1-2026" /> |
+| Gobano | Towels at an industrial laundry | 99.5% of tasks, 68% of human throughput | Staff restock it and clear exceptions <Cite id="gobano-laundry-2026" /> |
+| MindOn Mind-1 | Garments in a one-hour video | 142 an hour | A person hands over each garment <Cite id="mindon-folding-2026" /> |
+| Weave Isaac 0 | Household laundry | Over 2,000 hours in homes and businesses | Remote staff assist; sold only in California <Cite id="weave-isaac-0-2026" /> |
+| Laundroid | Household laundry | Promised 5 to 10 minutes per T-shirt | Bankrupt in 2019, never shipped <Cite id="laundroid-bankruptcy-2019" /> |
+| FoldiMate | Household laundry | \$8.3 million raised | Closed in August 2021 <Cite id="foldimate-closure-2021" /> |
+
+Sewing has been slower. An Arkansas plant was to run 21 robotic Sewbot lines making 23 million T-shirts a year <Cite id="sewbot-tshirts-2018" />. The plant's website now lists eight lines and up to 200 skilled sewers, and does not mention Sewbots <Cite id="ty-garments-about" />. SoftWear, which makes them, raised \$20 million in 2025 while still working to commercialize its fully automated lines <Cite id="softwear-bestseller-2025" />.

@@ -27,10 +27,12 @@ describe('module registry', () => {
     }
   });
 
-  it('covers the adjacent group with the four adjacent modules', () => {
+  it('covers the adjacent group with the six adjacent modules', () => {
     const adjacent = modules.filter((m) => m.domain === ADJACENT_DOMAIN);
     expect(adjacent.map((m) => m.slug).sort()).toEqual([
+      'agricultural-robots',
       'autonomous-vehicles',
+      'construction-robots',
       'drones',
       'space',
       'surgical',
