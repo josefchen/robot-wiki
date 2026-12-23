@@ -996,7 +996,7 @@ export const ADDITIONS: Citation[] = [
     url: 'https://www.businessinsider.com/autonomous-robots-built-robotics-solar-power-meta-hyperion-data-center-2026-7', type: 'press',
   },
   {
-    id: 'arena-solar-piling-2026', title: 'Built Robotics – Solar Piling Robot Manufacturing & Scale-up',
+    id: 'arena-solar-piling-2026', title: 'Built Robotics: Solar Piling Robot Manufacturing & Scale-up',
     authors: ['Australian Renewable Energy Agency'], year: 2026, accessedOn: '2026-12-23', venue: 'ARENA project page, October 2026',
     url: 'https://arena.gov.au/projects/built-robotics-solar-piling-robot-manufacturing-scale-up/', type: 'docs',
   },

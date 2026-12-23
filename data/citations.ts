@@ -23964,6 +23964,11 @@ const SURNAME_OVERRIDES: ReadonlyMap<string, string> = new Map([
   ['Kim Chang-Yeong', 'Kim'],
   ['Zeng Qingcheng', 'Zeng'],
   ['Jared Di Carlo', 'Di Carlo'],
+  ['Victor-Louis De Gusseme', 'De Gusseme'],
+  ['Karl Van Wyk', 'Van Wyk'],
+  ['Miguel Arturo Vega Torres', 'Vega Torres'],
+  ['Parastoo Ali Pour', 'Ali Pour'],
+  ['Carla Espinoza Gutiérrez', 'Espinoza Gutiérrez'],
   ['Johnny Nuñez Cano', 'Nuñez Cano'],
   ['Ruben D. Salas Parra', 'Salas Parra'],
 ]);

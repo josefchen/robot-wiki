@@ -89,6 +89,8 @@ A 2021 study compared force control with learning on NIST's assembly task board,
 
 All results below come from physical robots. Each lab chose its own parts, clearances and starting errors, so the rows are not a ranking.
 
+<ColumnComparison label="Compare insertion results by" initial="Result">
+
 | System | Method | Part | Clearance (hole minus peg) | Trials | Result |
 | --- | --- | --- | --- | --- | --- |
 | NIST arm, 2018 <Cite id="nist-peg-in-hole-2018" /> | Classical: compliant arm, spiral search | Printed peg | 2% of hole diameter | 60 per error level | No failures |
@@ -102,6 +104,8 @@ All results below come from physical robots. Each lab chose its own parts, clear
 | LeCo, 2026 <Cite id="leco-insertion-2026" /> | RL with compliant control | Two halves of a PC power plug | Not given | 30 | 28 seated |
 | InsertAnything, 2026 <Cite id="insertanything-2026" /> | RL in simulation, force input | Seven connectors and a gear, none used in training | Not given | 160 | 152 seated |
 | Blind insertion, 2026 <Cite id="blind-precise-assembly-2026" /> | RL in simulation, no camera or force sensor | Eight printed pegs | 0.5 to 1.5 mm per side | 237 | 173 seated |
+
+</ColumnComparison>
 
 Learning can also lose. In the Tsinghua test, a learned tactile baseline trained in simulation seated at most 1 of 20 pegs at the same 0.3 mm gap <Cite id="tactile-jamming-peg-2026" />.
 

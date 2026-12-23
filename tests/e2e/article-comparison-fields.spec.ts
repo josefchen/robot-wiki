@@ -16,6 +16,11 @@ const comparisons = [
   ['/data-hardware/data-bottleneck/', 'Compare training approaches by'],
   ['/manipulation/pi-line/', 'Compare π models by'],
   ['/world-models/model-based-robot-learning/', 'Compare robot training studies by'],
+  ['/manipulation/deformable-objects/', 'Compare hardware tests by'],
+  ['/manipulation/deformable-objects/', 'Compare commercial machines by'],
+  ['/manipulation/contact-rich-assembly/', 'Compare insertion results by'],
+  ['/adjacent/agricultural-robots/', 'Compare harvesting trials by'],
+  ['/adjacent/construction-robots/', 'Compare construction robots by'],
 ] as const;
 
 test.describe('Reading comparative results on a phone without scripting', () => {

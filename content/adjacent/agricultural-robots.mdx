@@ -112,23 +112,21 @@ Each arm took 7.53 seconds per attempt <Cite id="modular-apple-harvester-2026" /
 
 The robots' own developers ran the trials below. Their success rates cannot be ranked, because they divide by attempts, reachable fruit or all ripe fruit.
 
-<ScrollRegion aria-label="Harvesting robot field trials compared" className="my-6 max-w-full">
-  <table className="booktabs text-left">
-    <caption className="sr-only">Harvesting trials by crop, with success, time per fruit, damage and who measured them.</caption>
-    <thead><tr><th scope="col">Crop, year and setting</th><th scope="col">Success, and out of what</th><th scope="col">Speed</th><th scope="col">Damage</th><th scope="col">Measured by</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Apple, 2025 season, two Washington orchards</th><td>80.0% of 1,738 attempts; a retry counts as a new attempt</td><td>7.53 s per attempt, each arm</td><td>After a month, one orchard: bruises 2.4% to 4.9%, by hand 1.3%; stems lost on 34%</td><td>Michigan State, USDA <Cite id="modular-apple-harvester-2026" /></td></tr>
-      <tr><th scope="row">Apple, 2024 season, two Michigan orchards</th><td>260 of 322 and 227 of 285 apples tried, retries allowed</td><td>5.97 s per attempt, both arms working</td><td>No rate given</td><td>Michigan State, USDA <Cite id="dual-arm-apple-harvester-2025" /></td></tr>
-      <tr><th scope="row">Apple, 2017 paper, Washington orchard</th><td>127 of 150 reachable apples <Cite id="silwal-apple-harvester-2017" />; the camera had found 193 <Cite id="davidson-apple-harvester-2016" /></td><td>6.0 s per apple</td><td>No obvious bruising <Cite id="davidson-apple-harvester-2016" /></td><td>Washington State</td></tr>
-      <tr><th scope="row">Kiwifruit, 2020 paper, over 12,000 fruit</th><td>86.0% of reachable fruit, 55.8% of all fruit</td><td>2.78 s per fruit</td><td>Abstract gives none; an earlier version lost 23.4%</td><td>University of Auckland and partners <Cite id="williams-kiwifruit-2020" /></td></tr>
-      <tr><th scope="row">Sweet pepper, 2020 paper, 262 fruit in a commercial greenhouse</th><td>18% of all ripe fruit; 61% of front-row fruit after pruning</td><td>24 s per fruit</td><td>No rate given; typically none from the cut</td><td>SWEEPER research project <Cite id="arad-sweet-pepper-2020" /></td></tr>
-      <tr><th scope="row">Strawberry, 2020 paper, 175 berries in English polytunnels</th><td>First try: 97.1% of isolated berries, 50% to 75.7% in small clusters, 5% when fully surrounded</td><td>4.6 s per berry, two arms</td><td>No rate given</td><td>Norwegian University of Life Sciences <Cite id="xiong-strawberry-2020" /></td></tr>
-      <tr><th scope="row">Strawberry, 2024 paper, open field in Florida</th><td>449 of 626 target berries, up to three tries</td><td>7.5 s per attempt</td><td>2 of 34 berries in a later test</td><td>Three US universities <Cite id="tituana-strawberry-2024" /></td></tr>
-      <tr><th scope="row">Blueberry, 2026 paper, research farm</th><td>23 of 25 attempted clusters grasped</td><td>32 berries a minute when aligned by hand; a person, 55</td><td>Berries 21% less firm than hand-picked, but tested about five hours later</td><td>Georgia Tech, University of Georgia and partners <Cite id="clasp-blueberry-2026" /></td></tr>
-      <tr><th scope="row">Snack tomato, 2025, commercial Dutch greenhouse</th><td>Harvesting rate over 45%, basis not stated</td><td>20 kg an hour</td><td>No rate given</td><td>Company claim, inaho <Cite id="inaho-snack-tomato-2025" /></td></tr>
-    </tbody>
-  </table>
-</ScrollRegion>
+<ColumnComparison label="Compare harvesting trials by" initial="Success, and out of what">
+
+| Crop, year and setting | Success, and out of what | Speed | Damage | Measured by |
+| --- | --- | --- | --- | --- |
+| Apple, 2025 season, two Washington orchards <Cite id="modular-apple-harvester-2026" /> | 80.0% of 1,738 attempts; a retry counts as a new attempt | 7.53 s per attempt, each arm | After a month, one orchard: bruises 2.4% to 4.9%, by hand 1.3%; stems lost on 34% | Michigan State, USDA |
+| Apple, 2024 season, two Michigan orchards <Cite id="dual-arm-apple-harvester-2025" /> | 260 of 322 and 227 of 285 apples tried, retries allowed | 5.97 s per attempt, both arms working | No rate given | Michigan State, USDA |
+| Apple, 2017 paper, Washington orchard | 127 of 150 reachable apples <Cite id="silwal-apple-harvester-2017" />; the camera had found 193 <Cite id="davidson-apple-harvester-2016" /> | 6.0 s per apple | No obvious bruising <Cite id="davidson-apple-harvester-2016" /> | Washington State |
+| Kiwifruit, 2020 paper, over 12,000 fruit <Cite id="williams-kiwifruit-2020" /> | 86.0% of reachable fruit, 55.8% of all fruit | 2.78 s per fruit | Abstract gives none; an earlier version lost 23.4% | University of Auckland and partners |
+| Sweet pepper, 2020 paper, 262 fruit in a commercial greenhouse <Cite id="arad-sweet-pepper-2020" /> | 18% of all ripe fruit; 61% of front-row fruit after pruning | 24 s per fruit | No rate given; typically none from the cut | SWEEPER research project |
+| Strawberry, 2020 paper, 175 berries in English polytunnels <Cite id="xiong-strawberry-2020" /> | First try: 97.1% of isolated berries, 50% to 75.7% in small clusters, 5% when fully surrounded | 4.6 s per berry, two arms | No rate given | Norwegian University of Life Sciences |
+| Strawberry, 2024 paper, open field in Florida <Cite id="tituana-strawberry-2024" /> | 449 of 626 target berries, up to three tries | 7.5 s per attempt | 2 of 34 berries in a later test | Three US universities |
+| Blueberry, 2026 paper, research farm <Cite id="clasp-blueberry-2026" /> | 23 of 25 attempted clusters grasped | 32 berries a minute when aligned by hand; a person, 55 | Berries 21% less firm than hand-picked, but tested about five hours later | Georgia Tech, University of Georgia and partners |
+| Snack tomato, 2025, commercial Dutch greenhouse <Cite id="inaho-snack-tomato-2025" /> | Harvesting rate over 45%, basis not stated | 20 kg an hour | No rate given | Company claim, inaho |
+
+</ColumnComparison>
 
 ## Greenhouses have small fleets, and picking startups keep closing
 

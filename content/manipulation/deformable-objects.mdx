@@ -81,19 +81,23 @@ Newer tools start from measurements. RGBench checked its simulator against real 
 
 Each row below is a test on a real robot, run by the authors of the cited paper. The rules differ, so the percentages do not rank the systems.
 
+<ColumnComparison label="Compare hardware tests by" initial="Result">
+
 | System | Object | Trials | Success rule | Result |
 | --- | --- | --- | --- | --- |
-| Berkeley PR2 (2010) | Unseen towels | 50 | Folded and stacked | 50 of 50 <Cite id="berkeley-towels-2010" /> |
-| FlingBot (2021) | Two cloths and a T-shirt | 10 | Share of full area visible, failed grasps left out | 82% to 89% coverage <Cite id="flingbot-2021" /> |
-| SpeedFolding (2022) | Its training T-shirt and a new one | 15 each | Two of three reviewers accept, at most 10 actions, planning errors left out | 93% on the known shirt, 80% on the new one <Cite id="speedfolding-2022" /> |
-| UniFolding (2023) | 10 unseen long-sleeved shirts, 10 unseen T-shirts | 10 each | Smoothed and folded within 10 steps | 73% on shirts, 60% on T-shirts <Cite id="unifolding-2023" /> |
-| ALOHA Unleashed (2024) | Messy shirt onto a hanger | 20 | Every step done within 120 seconds | 70% <Cite id="aloha-unleashed-2024" /> |
-| Instant-Fold (2026) | 8 unseen garments | 8 each | One fold style, not from a crumpled start | 61% <Cite id="instant-fold-2026" /> |
-| RotateIt! (2026) | 8 unseen garments, one arm | 20 each | 80% coverage within three attempts | 76% <Cite id="rotateit-2026" /> |
-| FoldNet++ (2026) | Unseen T-shirts, any start | Mostly 15 | Human experts judge the fold neat | Over 90% on one robot, lower on a second <Cite id="foldnet-plus-plus-2026" /> |
-| SLIP-Bagging (2023) | 8 bags | 6 each | Bag lifted with all six items inside | 3 to 5 of 6 per bag <Cite id="slip-bagging-2023" /> |
-| Hierarchical routing (2023) | Cable through three clips | 24 | Cable seated in every clip | 12 of 24 <Cite id="cable-routing-2023" /> |
-| SILO (2026) | Cable through three clips | 24 | Routed, with clip positions known | 18 of 24 <Cite id="silo-cables-2026" /> |
+| Berkeley PR2 (2010) <Cite id="berkeley-towels-2010" /> | Unseen towels | 50 | Folded and stacked | 50 of 50 |
+| FlingBot (2021) <Cite id="flingbot-2021" /> | Two cloths and a T-shirt | 10 | Share of full area visible, failed grasps left out | 82% to 89% coverage |
+| SpeedFolding (2022) <Cite id="speedfolding-2022" /> | Its training T-shirt and a new one | 15 each | Two of three reviewers accept, at most 10 actions, planning errors left out | 93% on the known shirt, 80% on the new one |
+| UniFolding (2023) <Cite id="unifolding-2023" /> | 10 unseen long-sleeved shirts, 10 unseen T-shirts | 10 each | Smoothed and folded within 10 steps | 73% on shirts, 60% on T-shirts |
+| ALOHA Unleashed (2024) <Cite id="aloha-unleashed-2024" /> | Messy shirt onto a hanger | 20 | Every step done within 120 seconds | 70% |
+| Instant-Fold (2026) <Cite id="instant-fold-2026" /> | 8 unseen garments | 8 each | One fold style, not from a crumpled start | 61% |
+| RotateIt! (2026) <Cite id="rotateit-2026" /> | 8 unseen garments, one arm | 20 each | 80% coverage within three attempts | 76% |
+| FoldNet++ (2026) <Cite id="foldnet-plus-plus-2026" /> | Unseen T-shirts, any start | Mostly 15 | Human experts judge the fold neat | Over 90% on one robot, lower on a second |
+| SLIP-Bagging (2023) <Cite id="slip-bagging-2023" /> | 8 bags | 6 each | Bag lifted with all six items inside | 3 to 5 of 6 per bag |
+| Hierarchical routing (2023) <Cite id="cable-routing-2023" /> | Cable through three clips | 24 | Cable seated in every clip | 12 of 24 |
+| SILO (2026) <Cite id="silo-cables-2026" /> | Cable through three clips | 24 | Routed, with clip positions known | 18 of 24 |
+
+</ColumnComparison>
 
 RotateIt! trained only in simulation <Cite id="rotateit-2026" />. FoldNet++ added only simulated folding data, but started from π0, a pretrained robot model <Cite id="foldnet-plus-plus-2026" />. ALOHA Unleashed learned from 8,658 human demonstrations. With a quarter of that data, its success on messy shirts fell from 70% to zero <Cite id="aloha-unleashed-2024" />.
 
@@ -132,15 +136,19 @@ Industrial folders avoid the crumpled start. In Jensen's machine, a hanger stays
 
 Speeds and success rates below are the makers' own figures.
 
+<ColumnComparison label="Compare commercial machines by" initial="Reported result">
+
 | Machine | Work | Reported result | Limit or outcome |
 | --- | --- | --- | --- |
-| Jensen Fox 1200 | Uniforms and garments | Up to 1,200 an hour | Needs garments on its hangers <Cite id="jensen-fox-1200-2020" /> |
-| sewts VELUM | Loads towels into folding machines | 500 to 600 an hour at one German laundry in 2023 | Comparable to one human operator <Cite id="sewts-velum-2023" /> |
+| Jensen Fox 1200 <Cite id="jensen-fox-1200-2020" /> | Uniforms and garments | Up to 1,200 an hour | Needs garments on its hangers |
+| sewts VELUM <Cite id="sewts-velum-2023" /> | Loads towels into folding machines | 500 to 600 an hour at one German laundry in 2023 | Comparable to one human operator |
 | Dyna-1 | Restaurant-style napkins | Over 850 in a 24-hour run <Cite id="dyna-1-2025" /> | A person refilled the bin and cleared stacks <Cite id="dyna-2-1-2026" /> |
-| Gobano | Towels at an industrial laundry | 99.5% of tasks, 68% of human throughput | Staff restock it and clear exceptions <Cite id="gobano-laundry-2026" /> |
-| MindOn Mind-1 | Garments in a one-hour video | 142 an hour | A person hands over each garment <Cite id="mindon-folding-2026" /> |
-| Weave Isaac 0 | Household laundry | Over 2,000 hours in homes and businesses | Remote staff assist; sold only in California <Cite id="weave-isaac-0-2026" /> |
-| Laundroid | Household laundry | Promised 5 to 10 minutes per T-shirt | Bankrupt in 2019, never shipped <Cite id="laundroid-bankruptcy-2019" /> |
-| FoldiMate | Household laundry | \$8.3 million raised | Closed in August 2021 <Cite id="foldimate-closure-2021" /> |
+| Gobano <Cite id="gobano-laundry-2026" /> | Towels at an industrial laundry | 99.5% of tasks, 68% of human throughput | Staff restock it and clear exceptions |
+| MindOn Mind-1 <Cite id="mindon-folding-2026" /> | Garments in a one-hour video | 142 an hour | A person hands over each garment |
+| Weave Isaac 0 <Cite id="weave-isaac-0-2026" /> | Household laundry | Over 2,000 hours in homes and businesses | Remote staff assist; sold only in California |
+| Laundroid <Cite id="laundroid-bankruptcy-2019" /> | Household laundry | Promised 5 to 10 minutes per T-shirt | Bankrupt in 2019, never shipped |
+| FoldiMate <Cite id="foldimate-closure-2021" /> | Household laundry | \$8.3 million raised | Closed in August 2021 |
+
+</ColumnComparison>
 
 Sewing has been slower. An Arkansas plant was to run 21 robotic Sewbot lines making 23 million T-shirts a year <Cite id="sewbot-tshirts-2018" />. The plant's website now lists eight lines and up to 200 skilled sewers, and does not mention Sewbots <Cite id="ty-garments-about" />. SoftWear, which makes them, raised \$20 million in 2025 while still working to commercialize its fully automated lines <Cite id="softwear-bestseller-2025" />.
