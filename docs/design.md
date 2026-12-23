@@ -131,7 +131,9 @@ fails on it.
 - Playback pauses when a figure leaves the screen or the tab is hidden.
 - Clips (`<Clip id="..." />`) are for lessons that need the whole run. They
   render offline from `motion-clips.json`, ship silent with captions and a
-  transcript, and stay under 3 MiB.
+  transcript, and stay under 3 MiB. While one runs, the caption line shows
+  the current beat's sentence. Under reduced motion the button steps through
+  the still end of each beat.
 
 ## Accessibility
 
