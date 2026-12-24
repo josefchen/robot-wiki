@@ -1,6 +1,8 @@
 import { MarketTableMark } from '@/components/ui/market-table-mark';
-import type { ReactNode } from 'react';
+import { Children, type ReactNode } from 'react';
 import { NumberText } from '@/components/ui/number-text';
+import { PHONE_END, PHONE_LAST_LINE, PHONE_MARK, PHONE_SMALL } from '@/components/ui/phone-rows';
+import { RowsFold, type RowsFoldOptions } from '@/components/ui/rows-fold';
 import { TableScroll } from '@/components/ui/table-scroll';
 import type { SourceType } from '@/data/rounds';
 import { amountText, placeText, sourceHost, type AmountText } from '@/lib/rounds-page';
@@ -22,7 +24,9 @@ const SECOND_LINE = 'mt-0.5 block font-sans text-[12px] leading-[1.45] text-text
 /**
  * A static booktabs table in its own scroll frame, named by its caption. The
  * caption sits under the table (booktabs) and carries the table's note; its
- * text is pinned to the frame's visible width so it never scrolls away.
+ * text is pinned to the frame's visible width so it never scrolls away. On a
+ * phone a table of more than two columns sets each row as a record
+ * (components/ui/phone-rows.ts), so nothing scrolls sideways there.
  */
 export function StaticTable({
   captionId,
@@ -30,8 +34,9 @@ export function StaticTable({
   columns,
   minWidth,
   className,
+  phoneHeads = [0, 1],
+  fold,
   children,
-  after,
 }: {
   captionId: string;
   caption: ReactNode;
@@ -39,32 +44,44 @@ export function StaticTable({
   /** A Tailwind min-width class: the width under which the frame scrolls. */
   minWidth: string;
   className?: string;
+  /** The two columns whose heads a phone keeps: the ones on a record's first line. */
+  phoneHeads?: readonly [number, number];
+  /** Puts the later rows behind the site's fold. */
+  fold?: RowsFoldOptions;
+  /** The rows. */
   children: ReactNode;
-  /** Further table bodies after the first, such as a fold. */
-  after?: ReactNode;
 }) {
+  const records = columns.length > 2;
   return (
     <TableScroll labelledBy={captionId} className={cx('[container-type:inline-size]', className)}>
-      <table data-row-rules="" className={cx('booktabs', minWidth)}>
+      <table data-row-rules="" data-phone-rows={records ? '' : undefined} className={cx('booktabs', minWidth)}>
         {/* First in the DOM but drawn under the rows: kept out of scroll anchoring, or opening a fold pins the caption and throws the reader down past the new rows. */}
         <caption id={captionId} data-table-note="" className="[overflow-anchor:none]">
           <span className="sticky left-0 block max-w-[100cqw]">{caption}</span>
         </caption>
         <thead>
           <tr>
-            {columns.map((column) => (
+            {columns.map((column, index) => (
               <th
                 key={column.label}
                 scope="col"
-                className={cx('font-sans text-[13px]', column.numeric ? 'text-right' : 'text-left')}
+                data-phone-head={records && phoneHeads.includes(index) ? '' : undefined}
+                className={cx(
+                  'font-sans text-[13px]',
+                  column.numeric ? 'text-right' : 'text-left',
+                  records && index === phoneHeads[1] && PHONE_END,
+                )}
               >
                 {column.label}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody>{children}</tbody>
-        {after}
+        {fold ? (
+          <RowsFold {...fold} columns={columns.length} rows={Children.toArray(children)} />
+        ) : (
+          <tbody>{children}</tbody>
+        )}
       </table>
     </TableScroll>
   );
@@ -73,7 +90,7 @@ export function StaticTable({
 /** A small label after a name: "reported", or a status that is not "closed". */
 export function Mark({ children }: { children: string }) {
   return (
-    <span data-mark={children} className="ml-2 whitespace-nowrap font-sans text-[13px] text-text-dim">
+    <span data-mark={children} className={cx('ml-2 whitespace-nowrap font-sans text-[13px] text-text-dim', PHONE_MARK)}>
       {children}
     </span>
   );
@@ -83,14 +100,13 @@ export function SecondLine({ children }: { children: ReactNode }) {
   return <span className={SECOND_LINE}>{children}</span>;
 }
 
-export function DateCell({ children }: { children: string }) {
-  return <td className="whitespace-nowrap font-sans text-[14px] tabular-nums text-text">{children}</td>;
+export function DateCell({ children, className }: { children: string; className?: string }) {
+  return <td className={cx('whitespace-nowrap font-sans text-[14px] tabular-nums text-text', className)}>{children}</td>;
 }
 
 /**
  * The first column of every event table: the date, then the company with its
- * marks, then where it is based. One narrow column, so on a phone the amount
- * beside it is on screen too.
+ * marks, then where it is based. On a phone the figures sit beside its lines.
  */
 export function EventCell({
   date,
@@ -111,7 +127,7 @@ export function EventCell({
   logo?: string | null;
 }) {
   return (
-    <td className="w-[11rem] min-w-[9.5rem] text-text">
+    <td className="w-[11rem] min-w-[9.5rem] text-text max-sm:row-span-3">
       <span className="flex items-center gap-2">
         <span data-date="" className="whitespace-nowrap font-sans text-[14px] leading-5 tabular-nums">{date}</span>
         <MarketTableMark id={logo} />
@@ -145,18 +161,44 @@ function AmountLines({ text, wording }: { text: AmountText; wording?: string }) 
 
 export function AmountCell({ event }: { event: Parameters<typeof amountText>[0] }) {
   return (
-    <td data-amount="" className="text-right tabular-nums">
+    <td data-amount="" className={cx('text-right tabular-nums', PHONE_END)}>
       <AmountLines text={amountText(event)} wording={event.amountWording} />
     </td>
   );
 }
 
+const UNKNOWN = new Set(['not disclosed', 'n/a', 'none named']);
+const valueStyle = (value: string) => (UNKNOWN.has(value) ? 'whitespace-nowrap text-text-dim' : 'text-text');
+
 /** Plain text, dim and unbroken when the data says the value is not known. */
-export function TextCell({ children, className }: { children: string; className?: string }) {
-  const unknown = children === 'not disclosed' || children === 'n/a' || children === 'none named';
+export function TextCell({
+  children,
+  label,
+  noun,
+  className,
+}: {
+  children: string;
+  /** The column's name, set before the value on a phone, where its head is gone. */
+  label?: string;
+  /** The same for a value that names itself, such as "Series A": only an unknown one needs it. */
+  noun?: string;
+  className?: string;
+}) {
   return (
-    <td className={cx(unknown ? 'whitespace-nowrap text-text-dim' : 'text-text', className)}>
+    <td
+      data-field-label={label ?? (UNKNOWN.has(children) ? noun : undefined)}
+      className={cx(valueStyle(children), className)}
+    >
       {children}
+    </td>
+  );
+}
+
+/** A valuation. On a phone it is the last figure beside the company, its value kept whole where a line holds it. */
+export function ValuationCell({ children, className }: { children: string; className?: string }) {
+  return (
+    <td data-field-label="Valuation" className={cx(valueStyle(children), PHONE_END, PHONE_SMALL, className)}>
+      <span className="max-sm:inline-block">{children}</span>
     </td>
   );
 }
@@ -179,7 +221,7 @@ export function SourceLink({ url, title }: { url: string; title: string }) {
 
 export function SourceCell({ url, title }: { url: string; title: string }) {
   return (
-    <td>
+    <td className={cx(PHONE_LAST_LINE, 'max-sm:leading-6')}>
       <SourceLink url={url} title={title} />
     </td>
   );

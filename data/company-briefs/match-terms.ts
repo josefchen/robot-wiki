@@ -44,7 +44,7 @@ export const COMPANY_BRIEF_MATCH_TERMS: Readonly<Record<string, BriefMatchTerms>
   'fourier': {
     terms: ['Fourier', 'GR-1', 'GR-3'],
     // The mathematics, and ByteDance's GR-1 to GR-3 video-pretrained policies.
-    except: ['Fourier transform', 'Fourier feature', 'Fourier series', "ByteDance's GR-1", 'GR-1 and GR-2', 'GR-3 switched'],
+    except: ['Fourier transform', 'Fourier feature', 'Fourier series', "ByteDance's GR-1", 'GR-1 and GR-2', 'GR-3 switched', 'RoboCasa GR-1 Tabletop'],
   },
   'ubtech': { terms: ['UBTECH', 'UBTech', 'Walker S'] },
 };

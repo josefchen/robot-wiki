@@ -1,47 +1,47 @@
 {
   "manipulation/bc-foundations": {
-    "words": 1450,
-    "minutes": 7
+    "words": 1557,
+    "minutes": 8
   },
   "manipulation/action-chunking": {
     "words": 2098,
     "minutes": 10
   },
   "manipulation/diffusion-policy": {
-    "words": 1119,
+    "words": 1230,
     "minutes": 6
   },
   "manipulation/vla-models": {
-    "words": 1402,
-    "minutes": 7
+    "words": 1501,
+    "minutes": 8
   },
   "manipulation/pi-line": {
     "words": 1754,
     "minutes": 9
   },
   "manipulation/generalist-policies": {
-    "words": 1354,
+    "words": 1495,
     "minutes": 7
   },
   "manipulation/comparison-matrix": {
-    "words": 1392,
-    "minutes": 7
+    "words": 1514,
+    "minutes": 8
   },
   "manipulation/hierarchical": {
-    "words": 1563,
-    "minutes": 8
+    "words": 1753,
+    "minutes": 9
   },
   "manipulation/rl-finetuning": {
     "words": 2294,
     "minutes": 11
   },
   "manipulation/realtime-execution": {
-    "words": 1424,
-    "minutes": 7
+    "words": 1605,
+    "minutes": 8
   },
   "manipulation/cross-embodiment": {
-    "words": 1607,
-    "minutes": 8
+    "words": 1719,
+    "minutes": 9
   },
   "manipulation/knowledge-insulation": {
     "words": 1074,
@@ -52,7 +52,7 @@
     "minutes": 5
   },
   "manipulation/action-spaces": {
-    "words": 1463,
+    "words": 1464,
     "minutes": 7
   },
   "manipulation/foundation-models": {
@@ -64,7 +64,7 @@
     "minutes": 4
   },
   "manipulation/mobile-manipulation": {
-    "words": 1150,
+    "words": 1151,
     "minutes": 6
   },
   "manipulation/gemini-robotics": {
@@ -72,8 +72,8 @@
     "minutes": 6
   },
   "manipulation/nvidia-gr00t": {
-    "words": 1456,
-    "minutes": 7
+    "words": 1552,
+    "minutes": 8
   },
   "manipulation/deformable-objects": {
     "words": 1590,
@@ -104,12 +104,12 @@
     "minutes": 9
   },
   "rl-sim2real/humanoid-wbc": {
-    "words": 1809,
+    "words": 1812,
     "minutes": 9
   },
   "rl-sim2real/motion-retargeting": {
-    "words": 1405,
-    "minutes": 7
+    "words": 1567,
+    "minutes": 8
   },
   "rl-sim2real/reward-design-mpc": {
     "words": 1966,
@@ -124,16 +124,16 @@
     "minutes": 6
   },
   "world-models/taxonomy": {
-    "words": 1683,
-    "minutes": 8
+    "words": 1812,
+    "minutes": 9
   },
   "world-models/latent-dynamics": {
-    "words": 1402,
-    "minutes": 7
+    "words": 1535,
+    "minutes": 8
   },
   "world-models/generative-video": {
-    "words": 1735,
-    "minutes": 9
+    "words": 1900,
+    "minutes": 10
   },
   "world-models/jepa": {
     "words": 1953,
@@ -148,24 +148,24 @@
     "minutes": 8
   },
   "world-models/evaluation": {
-    "words": 1883,
-    "minutes": 9
+    "words": 1957,
+    "minutes": 10
   },
   "world-models/world-models-vs-simulators": {
     "words": 2046,
     "minutes": 10
   },
   "data-hardware/data-bottleneck": {
-    "words": 2077,
-    "minutes": 10
+    "words": 2210,
+    "minutes": 11
   },
   "data-hardware/datasets": {
-    "words": 1838,
-    "minutes": 9
+    "words": 2010,
+    "minutes": 10
   },
   "data-hardware/hardware-taxonomy": {
-    "words": 3442,
-    "minutes": 17
+    "words": 3615,
+    "minutes": 18
   },
   "data-hardware/teleop-rigs": {
     "words": 2342,
@@ -192,11 +192,11 @@
     "minutes": 5
   },
   "data-hardware/open-source-robotics": {
-    "words": 1221,
+    "words": 1229,
     "minutes": 6
   },
   "data-hardware/tactile-sensing": {
-    "words": 1208,
+    "words": 1223,
     "minutes": 6
   },
   "data-hardware/actuators-and-motors": {
@@ -224,7 +224,7 @@
     "minutes": 8
   },
   "classical/kinematics": {
-    "words": 1522,
+    "words": 1635,
     "minutes": 8
   },
   "classical/motion-planning": {
@@ -264,23 +264,23 @@
     "minutes": 4
   },
   "classical/slam-and-localization": {
-    "words": 1279,
-    "minutes": 6
+    "words": 1508,
+    "minutes": 8
   },
   "frontier/reliability-gap": {
-    "words": 1643,
-    "minutes": 8
+    "words": 1757,
+    "minutes": 9
   },
   "frontier/dexterity": {
-    "words": 2088,
-    "minutes": 10
+    "words": 2199,
+    "minutes": 11
   },
   "frontier/generalization": {
-    "words": 1619,
-    "minutes": 8
+    "words": 1719,
+    "minutes": 9
   },
   "frontier/competing-theses": {
-    "words": 1941,
+    "words": 1945,
     "minutes": 10
   },
   "frontier/bear-case": {
@@ -288,16 +288,16 @@
     "minutes": 7
   },
   "frontier/safety-and-assurance": {
-    "words": 1988,
-    "minutes": 10
+    "words": 2154,
+    "minutes": 11
   },
   "frontier/agentic-robotics": {
     "words": 1361,
     "minutes": 7
   },
   "frontier/humanoid-robots": {
-    "words": 1235,
-    "minutes": 6
+    "words": 1383,
+    "minutes": 7
   },
   "frontier/quadruped-robots": {
     "words": 1262,

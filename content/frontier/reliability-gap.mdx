@@ -5,7 +5,7 @@ domain: frontier
 slug: reliability-gap
 order: 1
 status: published
-lastReviewed: "2026-12-20"
+lastReviewed: "2026-12-24"
 citations:
   - trustintervene-2026
   - knowing-when-to-yield-2026
@@ -16,7 +16,6 @@ citations:
   - gemini-robotics-2-2026
   - pi07-blog-2026
   - figure-bmw-production-2025
-  - figure-f02-decommission-2026
   - kress-gazit-evaluation-2024
   - dagger-2011
   - simchowitz-continuous-il-2025
@@ -38,6 +37,7 @@ citations:
   - optimal-stopping-2025
   - tri-lbm-2025
   - waymo-crash-rates-2025
+  - waymo-safety-hub-2026
   - adcock-figure-livestream-2026
   - maker-2025
   - reflect-robot-2023
@@ -51,7 +51,9 @@ citations:
   - gr00t-2-2026
   - backtrack-vla-2026
   - sensenova-astra-2026
+  - contact-harness-2026
   - sunday-memo-beta-2026
+  - bd-atlas-sequencing-2026
   - protoask-2026
   - sleeve-2026
 seeAlso:
@@ -63,7 +65,7 @@ seeAlso:
 import { ReliabilityCompounding } from '@/components/interactive/reliability-compounding';
 import { DeploymentDashboard } from '@/components/interactive/deployment-dashboard';
 
-A robot that fails once in five tries can give a convincing demo. Run it on a thousand orders and that rate means 200 failures. Bessemer Venture Partners illustrates the reliability gap with an 80% <Term id="success-rate">success rate</Term> for a demo and 99.9% for a product <Cite id="bessemer-robotics-2026" />.
+A robot that fails once in five tries can give a convincing demo. Run it on a thousand orders and that rate means 200 failures. Bessemer Venture Partners describes the reliability gap as the climb from an 80% <Term id="success-rate">success rate</Term> to the 99.9% that production demands <Cite id="bessemer-robotics-2026" />.
 
 <Image id="amazon-swindon-slam-line-2025" />
 
@@ -86,31 +88,31 @@ A task succeeds only if every step does. If each step succeeds independently wit
 
 Steps are rarely independent. A slip leaves the robot in a state its demonstrations rarely covered, so the next slip becomes likelier. This <Term id="compounding-error">compounding error</Term> can make an imitator's cost grow with the square of task length <Cite id="dagger-2011" />. For smooth imitators of continuous actions, Simchowitz and colleagues built systems where the error grows exponentially with horizon <Cite id="simchowitz-continuous-il-2025" />.
 
-A progress score can hide this. In GR00T 2's report, an arm trained on about 20 demonstrations to assemble a toy truck finished 1 of 10 trials while scoring 81 of 100 for progress <Cite id="gr00t-2-2026" />.
+A progress score can hide this. In GR00T 2's report, an arm trained on about 20 demonstrations finished 1 of 10 toy-truck assemblies while scoring 81 of 100 for progress <Cite id="gr00t-2-2026" />.
 
 <span id="what-is-closing-the-gap" />
 ## Practice on the job lifts single tasks above 90%
 
-<Term id="reinforcement-learning">Reinforcement learning</Term> on the robot's own attempts fixes tasks mostly one at a time:
+Training on the robot's own attempts, usually by <Term id="reinforcement-learning">reinforcement learning</Term>, fixes tasks mostly one at a time:
 
 | System | Result |
 | --- | --- |
 | π*0.6 with Recap (2025) | At least halves failures on hard tasks <Cite id="pistar06-blog-2025" />; 90%+ on all but diverse laundry <Cite id="pistar06-2025" /> |
-| HIL-SERL (2024) | Near-perfect after 1 to 2.5 hours of training <Cite id="hil-serl-2024" /> |
+| HIL-SERL (2024) | 100% success, on nearly all tasks within 1 to 2.5 hours of training <Cite id="hil-serl-2024" /> |
 | RL-100 (2025) | 1,000 of 1,000 episodes across 8 tasks <Cite id="rl-100-2025" /> |
 | Real-Time EXPO-FT (2026) | Four dynamic tasks from 42% to 97% <Cite id="realtime-expo-ft-2026" /> |
 | 96 pooled robots (2026) | Phone packaging from 79.2% to 98.3%, operators resetting scenes <Cite id="collective-experience-learning-2026" /> |
 | RAPolicy (2026) | Five jointly trained tasks from 52% to 88% <Cite id="rapolicy-2026" /> |
-| GEN-1 (2026) | 99% on fine-tuned tasks, against 64% for GEN-0 <Cite id="generalist-gen1-2026" /> |
+| GEN-1 (2026) | Generalist reports a 99% average on three simple tasks, against 64% for GEN-0, after more pretraining as well as practice <Cite id="generalist-gen1-2026" /> |
 
-Without task-specific practice, broad models stay far below that. SenseNova ran GPT-6 Astra on eight physical robots with no robot-specific training. It placed rigid objects in 17 of 18 attempts, completed 9 of 23 navigation-and-search trials and 0 of 11 plug insertions <Cite id="sensenova-astra-2026" />.
+Without task-specific practice, a broad model's success depends on the task. SenseNova ran GPT-6 Astra on eight physical robots with no robot-specific training. It placed rigid objects in 17 of 18 attempts, completed 9 of 23 navigation-and-search trials and 0 of 11 plug insertions <Cite id="sensenova-astra-2026" />. Another team gave the same model force feedback, a compliant controller and an insertion prompt. On a real arm that already held the connector, it completed 136 of 150 insertions <Cite id="contact-harness-2026" />.
 
 <span id="runtime-monitors-make-failures-visible-and-human-help-rescues-episodes" />
 ## Monitors flag failures, and help fixes them
 
 FAIL-Detect learns normal behavior from successful runs alone and raises an alarm during a new attempt <Cite id="fail-detect-2025" />. Sentinel checks whether successive plans agree and judges progress on video. Together its two detectors catch 18% more failures than either alone <Cite id="sentinel-2024" />. DeepMind's ASIMOV-Agentic benchmark checks whether actions respect payload and reach, and whether an agent seeks human input when it lacks information <Cite id="asimov-agentic-2026" /> <Cite id="gemini-robotics-2-2026" />.
 
-An alarm must also come in time. Tuned to false alarms on 10% of successful LIBERO episodes, a monitor for π0.5 first fired on average 13.1% of the way through the failures it caught <Cite id="wait-failure-prediction-2026" />.
+An alarm must also come in time. Tuned to a 10% false-alarm rate in LIBERO simulations, a π0.5 monitor first fired on average 13.1% of the way through the failures it caught <Cite id="wait-failure-prediction-2026" />.
 
 <span id="could-a-clock-predict-the-failure" />
 
@@ -123,14 +125,14 @@ In three simulated manipulation benchmarks, successful episodes often ended earl
 | A language model explains the failure and replans | REFLECT <Cite id="reflect-robot-2023" /> |
 | A vision-language model checks plan constraints | DoReMi <Cite id="doremi-robot-2023" /> |
 | A second policy steers back to safety | Recovery RL <Cite id="recovery-rl-2020" /> |
-| The arm retraces and retries, 19 to 48% fewer failures | Backtrack <Cite id="backtrack-vla-2026" /> |
+| The arm retraces and retries, 19 to 48% fewer failures on long simulated tasks | Backtrack <Cite id="backtrack-vla-2026" /> |
 
-With corrective data and a repairing agent, GR00T 2 assembled three toys in at least 97 of 100 trials each, against 71 to 84 without them <Cite id="gr00t-2-2026" />.
+NVIDIA reports that fine-tuned GR00T 2 finished 23, 51 and 69 of 100 trials on three toy assemblies. Corrective data raised that to 78, 71 and 84, and an agent that repairs dropped parts raised it again to 97, 97 and 98 <Cite id="gr00t-2-2026" />.
 
 <span id="how-many-rescues-would-break-even" />
 ## A handoff pays only when the person beats the robot
 
-Help takes several forms. A 1X NEO owner can [book a remote expert](/adjacent/home-robots/#robots-with-arms-do-a-few-chores-with-people-on-call) <Cite id="1x-neo-2026" />, and π0.7 accepts spoken coaching <Cite id="pi07-blog-2026" />. An HG-DAgger operator takes over the controls <Cite id="hg-dagger-2019" />.
+Help takes several forms. A 1X NEO owner can [book a remote expert](/adjacent/home-robots/#robots-with-arms-do-a-few-chores-with-people-on-call) <Cite id="1x-neo-2026" />, and π0.7 accepts step-by-step coaching in words <Cite id="pi07-blog-2026" />. An HG-DAgger operator takes over the controls <Cite id="hg-dagger-2019" />.
 
 <span id="assisted-jobs" />
 ### How many jobs needed help?
@@ -144,7 +146,7 @@ Imagine 100 completed jobs of ten minutes each. The only help is two minutes of 
 | Two minutes on one job | 1 | 99 |
 | Twelve seconds each on ten jobs | 10 | 90 |
 
-Only a record of which jobs received help distinguishes the two. A spoken correction can also change the outcome without a person ever taking the controls, as in [Atlas’s factory trial](/frontier/agentic-robotics/#atlas-sequencing).
+Only a record of which jobs received help distinguishes the two. A correction in words can also change the outcome without a person ever taking the controls, as in [Atlas’s factory trial](/frontier/agentic-robotics/#atlas-sequencing). Boston Dynamics reports 98% completion there, with about one intervention every 20 minutes <Cite id="bd-atlas-sequencing-2026" />.
 
 <span id="operator-steps" />
 
@@ -172,7 +174,7 @@ All three schedules use eight minutes of human work. In the middle row the fourt
 
 ### What if nobody takes over?
 
-In a simulated Push-T test, an alarm flagged 45 of 150 runs, and reported success rose from 64% to 72.4% because those jobs left the count <Cite id="knowing-when-to-yield-2026" />.
+In a Push-T simulation, an alarm flagged 45 of 150 runs, and reported success rose from 64% to 72.4% because those jobs left the count <Cite id="knowing-when-to-yield-2026" />.
 
 | Jobs | Attempts | Robot finishes if left alone |
 | --- | ---: | ---: |
@@ -182,7 +184,7 @@ In a simulated Push-T test, an alarm flagged 45 of 150 runs, and reported succes
 
 A helper must finish 21 flagged jobs just to beat the robot alone. At an assumed 60% helper success, the team finishes 103 of 150 <Cite id="knowing-when-to-yield-2026" />.
 
-Fewer calls save operator time: ProtoAsk made 41.5% fewer review requests than random asking at the same 10% allowance for missed interventions <Cite id="protoask-2026" />. On a simulated nut-assembly task, letting the expert finish every job it took over used 1.7 times as many expert steps and trained a worse policy <Cite id="sleeve-2026" />.
+Fewer calls save operator time. On 300 recorded samples, ProtoAsk made 41.5% fewer review requests than random asking at the same 10% allowance for missed interventions <Cite id="protoask-2026" />. On simulated nut assembly, letting the expert finish every job it took over used 1.7 times as many expert steps and trained a worse policy <Cite id="sleeve-2026" />.
 
 <span id="what-is-actually-deployed" />
 ## Deployment records count hours and parts
@@ -191,10 +193,10 @@ Companies rarely publish failure rates ([industrial deployment](/data-hardware/i
 
 | Deployment | Reported |
 | --- | --- |
-| Agility Digit | 65,000+ hours <Cite id="agility-nasdaq-listing-2026" />; about 98% on-task over 100,000 totes at one GXO site <Cite id="agility-digit-5-2026" /> |
-| Figure at BMW | 1,250+ hours and 90,000+ parts in eleven months <Cite id="figure-bmw-production-2025" />; one robot at a time <Cite id="fortune-figure-bmw-2025" /> <Cite id="forbes-adcock-figure-2026" />; F.02 fleet retired by September 2026 <Cite id="figure-f02-decommission-2026" /> |
+| Agility Digit | 65,000+ hours <Cite id="agility-nasdaq-listing-2026" />; about 98% accuracy on-task over 100,000 totes at one GXO site <Cite id="agility-digit-5-2026" /> |
+| Figure at BMW | 1,250+ hours and 90,000+ parts in eleven months <Cite id="figure-bmw-production-2025" />; one robot at a time <Cite id="fortune-figure-bmw-2025" /> <Cite id="forbes-adcock-figure-2026" />; BMW says a 2026 non-production test of two or three robots has ended <Cite id="forbes-adcock-figure-2026" /> |
 | Tesla Optimus | Production on Fremont lines, no rate <Cite id="tesla-q3-2026-update" /> |
-| Figure livestream | Planned as one shift <Cite id="adcock-figure-livestream-2026" />, ran 200 hours <Cite id="helix-2-5-2026" />; a stuck robot reset <Cite id="bi-figure-livestream-2026" />; no success rate |
+| Figure livestream | Planned as one shift <Cite id="adcock-figure-livestream-2026" />, ran 200 hours <Cite id="helix-2-5-2026" />; stuck robots reset themselves, Figure's CEO says <Cite id="bi-figure-livestream-2026" />; no success rate |
 
 <Image id="tesla-optimus-stockholm-2024" />
 
@@ -207,4 +209,4 @@ With zero failures in $n$ trials, the 95% upper confidence bound on the failure 
 
 <span id="why-the-last-stretch-is-different" />
 
-Formal proof does not close the gap either. Hamilton-Jacobi reachability has "exponential computational complexity with respect to the number of state variables" <Cite id="hj-reachability-2017" />, and no deployed <Term id="vision-language-action-model">vision-language-action model</Term> publishes formal guarantees. Assurance rests on testing. TRI's blind, randomized trials show the rigor required <Cite id="tri-lbm-2025" />. Waymo's crash-rate comparison rests on 56.7 million rider-only miles <Cite id="waymo-crash-rates-2025" /> ([autonomous vehicles](/adjacent/autonomous-vehicles/)).
+Formal proof does not close the gap either. Hamilton-Jacobi reachability has "exponential computational complexity with respect to the number of state variables" <Cite id="hj-reachability-2017" />, and no deployed <Term id="vision-language-action-model">vision-language-action model</Term> publishes formal guarantees. Assurance rests on testing. TRI's blind, randomized trials show the rigor required <Cite id="tri-lbm-2025" />. Waymo's peer-reviewed crash-rate comparison rests on 56.7 million rider-only miles <Cite id="waymo-crash-rates-2025" />, and its own dashboard covers 339.1 million through September 2026 <Cite id="waymo-safety-hub-2026" /> ([autonomous vehicles](/adjacent/autonomous-vehicles/)).

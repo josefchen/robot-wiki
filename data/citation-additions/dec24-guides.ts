@@ -113,7 +113,9 @@ export const ADDITIONS: Citation[] = [
   // Standings the site loads, read on 24 December 2026: DreamZero 1735 (standard deviation 42.6, 190
   // comparisons), pi05_droid 1608 (30.7, 745). The official list takes policies with at least 100
   // A/B evaluations. Evaluator organizations for DreamZero: nvidia 111, frodobots 46, KAIST 16,
-  // UPenn 11, CTU Prague 6. The last counted evaluation is from September 2026. The /leaderboard
+  // UPenn 11, CTU Prague 6. Against pi05_droid, DreamZero won 23 of 36 comparisons in the site's data:
+  // 12 of 20 made at NVIDIA and 11 of 16 made at four other organizations. The last counted
+  // evaluation is from September 2026. The /leaderboard
   // address answers with a 404 status, so the entry uses the root page.
   {
     id: 'roboarena-leaderboard-2026-12',
@@ -141,8 +143,9 @@ export const ADDITIONS: Citation[] = [
     url: 'https://arxiv.org/abs/2605.31286',
     type: 'paper',
   },
-  // "On Clean Table, it achieves 42% SR, compared with 28% for π0.5 and 6% for Fast-WAM", 50 trials
-  // per method, on a Quanta X1. Fold Towel, 30 trials: LingBot-VA 0.0, π0.5 83.3. "LaWAM predicts an
+  // Table 3, six physical results, three of 30 trials and three of 50. Added up, 240 trials per
+  // method: LaWAM 148 successes, π0.5 117, Fast-WAM 67. Fold Towel, 30 trials: LingBot-VA 0.0,
+  // π0.5 83.3. Table 1, latency: π0.5 220, Fast-WAM 486, LingBot-VA 4482. "LaWAM predicts an
   // action chunk in 187 ms", all methods "on the same A100 GPU". "compact latent visual subgoals
   // instead of reconstructed future video". The arXiv comment says accepted at CoRL 2026.
   {
@@ -179,7 +182,8 @@ export const ADDITIONS: Citation[] = [
   },
   // Demonstrations: "1h 33m (512 episodes) for sorting and 2h 14m (480 episodes)"; the video model
   // was "finetuned on a broader 200-hour corpus"; mimic-video 72.2 and 92.6 against a single-task
-  // DiT-Block Policy at 42.6 and 74.1. Title and authors match the proceedings page. The arXiv
+  // DiT-Block Policy at 42.6 and 74.1 and the team's own "π0.5-style VLA" at 22.2 and 60.7, "54
+  // rollouts per task". Title and authors match the proceedings page. The arXiv
   // preprint is 2512.15692, with two fewer authors.
   {
     id: 'mimic-video-2026',
@@ -194,8 +198,8 @@ export const ADDITIONS: Citation[] = [
     url: 'https://www.roboticsproceedings.org/rss22/p077.pdf',
     type: 'paper',
   },
-  // Table 3: Fast-WAM median latency 1,418 ms "on a single RTX 6000 Ada GPU", the top of the range
-  // the article gives.
+  // Table 3, median latency "on a single RTX 6000 Ada GPU": π0.5 100 ms, Cosmos Policy 956, Fast-WAM
+  // 1,418, LingBot-VA 4,701. Table 10, on RoboTwin tasks: π0.5 159, Fast-WAM 687.
   {
     id: 'wam-vla-diagnostics-2026',
     title: 'Beyond Task Success: Behavioral and Representational Diagnostics for WAM and VLA',
@@ -208,7 +212,9 @@ export const ADDITIONS: Citation[] = [
     type: 'paper',
   },
   // Table 5, on one A6000: ImageWAM 263 ms, Fast-WAM 302 ms, Fast-WAM-IDM, which generates video
-  // first, 1,081 ms. "it only needs to model a target-frame transformation".
+  // first, 1,081 ms. "it only needs to model a target-frame transformation". Table 4, four physical
+  // tasks: ImageWAM 84.5, Fast-WAM 79.0, π0.5 72.3. The text says "over 100 trials" and the appendix
+  // "over 50 trials per task".
   {
     id: 'imagewam-2026',
     title: 'ImageWAM: Do World Action Models Really Need Video Generation, or Just Image Editing?',
@@ -324,7 +330,8 @@ export const ADDITIONS: Citation[] = [
   // "we run the organisers' evaluation code with the same seeds and settings". "PeaceVLA succeeds in
   // 54 of 200 trials (27.0%)" is the organizers' robot final, "with 20 trials per task spread over
   // five scene settings". "Simulated success does not predict success on the robot (Spearman ρ =
-  // 0.22 over the ten tasks)".
+  // 0.22 over the ten tasks)". For the preliminary model, the organizers' run and the authors' "agree
+  // within seven episodes on nine tasks. They differ on handle basket, with 11 against 90 successes".
   {
     id: 'peacevla-2026',
     title: 'Time-Aligned Sim-Real Co-Training and Guarded Execution for Dual-Arm Manipulation',
@@ -423,9 +430,11 @@ export const ADDITIONS: Citation[] = [
     type: 'docs',
   },
   // Latest notice December 2026. silos-0, an agent: "1070 / 1200", "89.2 %", labeled "Submission",
-  // "Gripper physics modified". Astranomy Agentic, from NVIDIA: "449 / 600", "74.8 %", labeled
-  // "Verified", which means "RoboLab organizers were able to independently run this policy and/or
-  // cross-check its reported results".
+  // "Gripper physics modified". Astranomy Agentic, from NVIDIA: "449 / 600", "74.8 %". The best entry
+  // without an agent is CamUVA-Cosmos3-Nano, from NVIDIA Cosmos: "2404 / 3600", "66.8 %", flagged
+  // "Deviation from standard procedure" for "A second wrist camera" and two moved exterior cameras.
+  // Both are labeled "Verified", which means "RoboLab organizers were able to independently run this
+  // policy and/or cross-check its reported results".
   {
     id: 'robolab-leaderboard-2026',
     title: 'RoboLab Leaderboard',
@@ -466,8 +475,12 @@ export const ADDITIONS: Citation[] = [
   // Score, then success rate: "Add PhysBrain-1.5-VLA-3B (50.47 / 45.78%, contributed by DeepCybo) to
   // the sim leaderboard."; "Add SLA-Preview (42.33 / 33.89%, contributed by HKUST(GZ) & OLA) to the
   // real-world leaderboard." Submissions are "not considered officially verified until all required
-  // open-source artifacts have been released and passed review", and the board marks neither entry
-  // as verified. Latest note December 2026.
+  // open-source artifacts have been released and passed review", and the board marks none of the
+  // entries cited here as verified. Agent track: KnowinAgent-Uni Lite, 85.45 / 83.69%, is the best
+  // entry without the asterisk for a documented rule deviation; HexaShell* has 89.8 / 87.52%. "Agent
+  // Track average scores are calculated from Generalization, Precision, Long-Horizon, and Memory; the
+  // Open dimension is not included." Open holds 8 of the 42 tasks (robodojo-2026). Latest note
+  // December 2026.
   {
     id: 'robodojo-agent-leaderboard-2026',
     title: 'RoboDojo Leaderboard: Robot Manipulation Policy Rankings',
@@ -479,7 +492,11 @@ export const ADDITIONS: Citation[] = [
     type: 'docs',
   },
   // "(No video loss) still retains 97% of full-WAM success (95.4% vs. 98.3%)" on LIBERO;
-  // "RoboLab-120 (7%, or 2.6% vs. 38.4%)". The RoboLab policies were trained on real DROID data. The
+  // "RoboLab-120 (7%, or 2.6% vs. 38.4%)". Reading predicted frames adds "+1.3 points" on LIBERO;
+  // without it RoboLab-120 falls to 13.9%. "Camera perturbation is the one setting where future
+  // conditioning hurts". Table 4, 160 physical trials per policy: WAMology-1 80.0, 60.6 without
+  // history, DreamZero 71.3, Cosmos 3-Nano 61.9, π0.5 46.3; 237, 238, 1974, 399 and 17 ms on one
+  // GB300. The RoboLab policies were trained on real DROID data. The
   // project page is hosted by the NVIDIA lab that runs RoboLab.
   {
     id: 'wamology-2026',
@@ -1268,7 +1285,8 @@ export const ADDITIONS: Citation[] = [
   },
   // "extensively evaluated in a tank environment with ground truth, and validated for offshore
   // applications in the North Sea"; "wind turbine in the North Sea"; "Due to the lack of ground
-  // truth data in open-sea environments".
+  // truth data in open-sea environments". Table IV averages ten runs in SLAM mode: a translation
+  // error of 0.06 to 0.31 m across the eight WaveTank sequences.
   {
     id: 'aqua-slam-2025',
     title: 'AQUA-SLAM: Tightly-Coupled Underwater Acoustic-Visual-Inertial SLAM with Sensor Calibration',
@@ -1283,7 +1301,8 @@ export const ADDITIONS: Citation[] = [
   // "the evaluated sequences span 33 min to 2 h 12 min"; "sequences are replayed at 0.5× speed to
   // prevent frame loss"; the camera "was handheld on a custom rig during the cave deployments and
   // mounted on a diver propulsion vehicle" elsewhere; "OmniSVIn maintained uninterrupted tracking",
-  // on the authors' own recordings.
+  // on the authors' own recordings. Table I gives the Otoch Ha cave dive as 2 h 12 min and about
+  // 1.8 km; its endpoint drift was 7.708 m, against 11.942 m for the monocular baseline.
   {
     id: 'omnisvin-2026',
     title: 'OmniSVIn: Omnidirectional Underwater Visual-Inertial SLAM',

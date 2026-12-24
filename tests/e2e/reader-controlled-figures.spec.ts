@@ -47,9 +47,10 @@ test('switching simulators draws the selected measurement at the next paint', as
     const measurement = await plot.evaluateHandle(svg => ({
       next: new Promise<number[]>(resolve => {
         svg.closest('figure')!.addEventListener('click', () => requestAnimationFrame(() => {
-          const bar = svg.querySelector<SVGRectElement>('[data-testid="twin-bar"]')!;
-          const track = svg.querySelector<SVGRectElement>('rect[fill="none"]')!;
-          resolve([Number(svg.getAttribute('data-correlation')), bar.width.baseVal.value / track.width.baseVal.value]);
+          // Painted lengths: the bar against the axis from 0 to 1 below it.
+          const bar = svg.querySelector('[data-testid="twin-bar"]')!.getBoundingClientRect();
+          const axis = svg.querySelector('[data-chart-axes] line')!.getBoundingClientRect();
+          resolve([Number(svg.getAttribute('data-correlation')), bar.width / axis.width]);
         }), { once: true });
       }),
     }));

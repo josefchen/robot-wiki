@@ -272,7 +272,7 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
           text: 'The US Navy received over 90 Mk 18 Mod 2 mine-hunting vehicles by 2023',
           citationId: 'mk18-mod2-complete-2023',
         },
-        bar: 'Distance without a support ship',
+        bar: 'Distance by propeller, without a support ship',
         record: {
           article: 'adjacent/underwater-robots',
           text: 'Autosub Long Range covered about 2,000 km in five weeks',
@@ -523,7 +523,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'world-models',
     'world-action-models',
     'World Action Models',
-    'Robots that predict consequences.',
+    'Policies that predict consequences.',
   ],
   [
     'data-hardware',

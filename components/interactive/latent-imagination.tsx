@@ -200,7 +200,7 @@ export function LatentImagination({
     }));
   }, [fullDeviation, horizon, shown]);
 
-  const descriptionText = `In this deterministic toy, latent deviation grows from 0 at step 0 to ${formatUnits(deviationNow)} units at the current ${horizon}-step horizon under the ${epsilonPercent.toFixed(1)}% one-step-error input. The shaded band marks ${TYPICAL_HORIZON[0]} to ${TYPICAL_HORIZON[1]} steps, the look-ahead published latent models use; the curve is a toy, not a measured error.`;
+  const descriptionText = `In this deterministic toy, latent deviation grows from 0 at step 0 to ${formatUnits(deviationNow)} units at the current ${horizon}-step horizon under the ${epsilonPercent.toFixed(1)}% one-step-error input. The shaded band marks ${TYPICAL_HORIZON[0]} to ${TYPICAL_HORIZON[1]} steps, the look-ahead TD-MPC2, DreamerV3 and DayDreamer use; the curve is a toy, not a measured error.`;
 
   // Pictures the decoder draws (or reward errors) at a quarter, half and the full horizon.
   const sampleSteps = [...new Set([Math.max(1, Math.round(horizon / 4)), Math.max(1, Math.round(horizon / 2)), horizon])];
@@ -286,7 +286,7 @@ export function LatentImagination({
   const deviationStage = (
     <PlotStage
       viewBox={`0 0 ${WIDTH} ${CHART_HEIGHT}`}
-      aria-label={`Latent deviation versus imagination step in a deterministic toy. Deviation reaches ${formatUnits(deviationNow)} units at step ${horizon}. The shaded band marks the 3 to 16 steps published latent models look ahead.`}
+      aria-label={`Latent deviation versus imagination step in a deterministic toy. Deviation reaches ${formatUnits(deviationNow)} units at step ${horizon}. The shaded band marks the 3 to 16 steps TD-MPC2, DreamerV3 and DayDreamer look ahead.`}
       aria-describedby={descriptionId}
     >
       {/* Labelled by the "shaded: …" note drawn after the axes. */}

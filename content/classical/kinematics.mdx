@@ -5,7 +5,7 @@ domain: classical
 slug: kinematics
 order: 1
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-24"
 citations:
   - hauser-planar-kinematics
   - hauser-planar-inverse
@@ -32,9 +32,6 @@ citations:
   - ikflow-2021
   - openvla-2024
   - action-space-design-2026
-  - rl-action-spaces-2026
-  - gr00t-n1-6-2025
-  - latent-action-diffusion-2025
   - rotation-continuity-2018
   - gello-2023
   - gmr-retargeting-2025
@@ -100,11 +97,11 @@ The <Term id="denavit-hartenberg-parameters">Denavit-Hartenberg convention</Term
 
 <DhParameterTable className="my-6" />
 
-The parameters jump when neighboring axes are nearly parallel <Cite id="modern-robotics-2017" />. Brockett's product of exponentials assigns each joint a screw motion and varies smoothly instead <Cite id="brockett-1984" /> <Cite id="okamura-park-1996" />. Standard and modified DH place joint frames differently, a common cause of programs disagreeing about the hand position <Cite id="corke-dh-2007" />.
+The parameters jump when neighboring axes are nearly parallel <Cite id="modern-robotics-2017" />. Brockett's product of exponentials assigns each joint a screw motion and varies smoothly instead <Cite id="brockett-1984" /> <Cite id="okamura-park-1996" />. Standard and modified DH place joint frames differently, and kinematics code depends on the convention used <Cite id="corke-dh-2007" />.
 
 <Image id="puma-560-nasa-ames" />
 
-Most robots ship a URDF file that defines each joint's axis and origin <Cite id="urdf-dataset-2023" />, such as the SO-101 arm in the [3D playground](/playground) <Cite id="so-arm100-repo-2026" />. Results depend on the URDF format version <Cite id="urdfdom-versions-2026" /> and the library reading it, such as Pinocchio 4.1 <Cite id="pinocchio-4-1-2026" />.
+A URDF file defines each joint's axis and origin. In a 2023 dataset, 16 of 30 robot makers supplied one for at least one of their robots <Cite id="urdf-dataset-2023" />. The SO-101 arm in the [3D playground](/playground) has one <Cite id="so-arm100-repo-2026" />. Results depend on the URDF format version <Cite id="urdfdom-versions-2026" /> and the library reading it, such as Pinocchio 4.1 <Cite id="pinocchio-4-1-2026" />.
 
 ## The Jacobian maps joint speed to hand speed
 
@@ -120,9 +117,9 @@ Its transpose maps hand force $F$ to joint torques, $\tau = J^{T}F$ <Cite id="mo
 
 At a singularity the arm loses a direction. A fully stretched arm cannot reach farther, and holding an outward hand speed just short of full extension demands ever faster joints. The Jacobian loses rank there <Cite id="modern-robotics-2017" />. A manipulability measure scores how freely the hand can move <Cite id="yoshikawa-1985" />.
 
-A seven-joint arm spends its extra freedom through the pseudoinverse $J^{+}$, for example to avoid joint limits <Cite id="modern-robotics-2017" />. Task priority ranks reaching above such goals <Cite id="siciliano-slotine-1991" />.
+An arm needs at least six joints to place and turn its hand freely, because a pose in space has three coordinates and three angles <Cite id="modern-robotics-2017" />. A seven-joint arm can hold one hand pose with many joint settings. The pseudoinverse $J^{+}$ picks the smallest joint speeds that move the hand as asked <Cite id="modern-robotics-2017" />. An added term can use the spare freedom to avoid joint limits or obstacles <Cite id="buss-ik-survey-2009" />. Task priority ranks reaching above such goals <Cite id="siciliano-slotine-1991" />.
 
-Near singularities the pseudoinverse becomes ill-conditioned <Cite id="buss-ik-survey-2009" />. Damped least squares trades slight hand error for small joint motion <Cite id="wampler-1986" />. Singularity-robust inverses choose which hand direction to give up <Cite id="nakamura-hanafusa-1986" />.
+Near singularities the pseudoinverse becomes ill-conditioned <Cite id="buss-ik-survey-2009" />. Damped least squares trades slight hand error for small joint motion <Cite id="wampler-1986" />. Nakamura and Hanafusa published the same idea in 1986 and called it the singularity-robust inverse <Cite id="nakamura-hanafusa-1986" /> <Cite id="buss-ik-survey-2009" />.
 
 ## Inverse kinematics has many answers, or none
 
@@ -132,7 +129,7 @@ A target pose $x_d = k(q)$ can have no solution, one or many <Cite id="modern-ro
 
 On the SO-101, a cup 52.1 cm from the base joint lies beyond the 47.8 cm sum of the link lengths <Cite id="so-arm100-repo-2026" />. Numerical solvers also depend on their starting pose; a solve that stops short can succeed from another start <Cite id="trac-ik-2015" />.
 
-Six-joint arms with intersecting wrist axes have closed-form solutions <Cite id="modern-robotics-2017" />. Any six-joint revolute arm reduces to one polynomial, solved in 11 ms on average <Cite id="raghavan-roth-1993" /> <Cite id="manocha-canny-1994" />. Iterative solvers step toward the goal by the pose error $\Delta x$ <Cite id="modern-robotics-2017" />:
+Six-joint arms with intersecting wrist axes have closed-form solutions <Cite id="modern-robotics-2017" />. Any six-joint revolute arm reduces to one polynomial <Cite id="raghavan-roth-1993" />. A 1994 program solved most cases in 11 ms on average on an IBM workstation <Cite id="manocha-canny-1994" />. Iterative solvers step toward the goal by the pose error $\Delta x$ <Cite id="modern-robotics-2017" />:
 
 $$
 \Delta q = J^{+}(q)\,\Delta x
@@ -140,25 +137,25 @@ $$
 
 | Solver | Kind | Reported result |
 | --- | --- | --- |
-| IKFast (2010) | Generated formula | About 6 microseconds, against about 10 ms for most numerical solvers <Cite id="ikfast-diankov-2010" /> |
-| TRAC-IK (2015) | Numerical | Solves far more often than the KDL library, which reports false failures on humanoids <Cite id="trac-ik-2015" /> |
+| IKFast (2010) | Generated formula | About 6 microseconds, against about 10 ms for most numerical solvers in 2010 <Cite id="ikfast-diankov-2010" /> |
+| TRAC-IK (2015) | Numerical | Solved at least 98.7% of reachable poses on each of 18 arm and leg chains, in under 0.75 ms on average. The KDL library solved 45% to 94% <Cite id="trac-ik-2015" /> |
 | mink | Numerical, on MuJoCo | Best joint speed within limits, each step <Cite id="mink-ik-2026" /> |
 | PyRoki (2025) | Least squares, with retargeting and planning | CPU, GPU or TPU <Cite id="pyroki-2025" /> |
 | cuRobo (2023) | GPU | Over 7,000 collision-free queries per second <Cite id="curobo-2023" /> |
-| cuRoboV2 (2026) | GPU | 99.6% collision-free on a humanoid with 48 degrees of freedom; prior methods failed entirely <Cite id="curobo-v2-2026" /> |
+| cuRoboV2 (2026) | GPU | 99.6% success avoiding self-collision on a humanoid with 48 degrees of freedom; cuRobo and PyRoki solved none <Cite id="curobo-v2-2026" /> |
 | IKFlow (2021) | Learned sampler | 2,000 solutions in under 10 ms, within 10 mm and 2 degrees <Cite id="ikflow-2021" /> |
 
 ## Coordinate frames are an API
 
 A hand [action](/manipulation/action-spaces/) must state its frame, units, rotation representation and whether it is relative. Euler angles jump at the wrap from 180° to −180°; five- and six-number rotations are continuous and easier for networks to learn <Cite id="rotation-continuity-2018" />.
 
-ROS frames are right-handed with x forward, y left and z up under REP 103 <Cite id="rep-103-2010" />. REP 105 separates the `odom` frame, which drifts, from the `map` frame, which can jump <Cite id="rep-105-2010" />. The tf library tracks transforms between named frames <Cite id="tf-library-2013" />.
+Under REP 103, ROS frames are right-handed, and body frames point x forward, y left and z up <Cite id="rep-103-2010" />. REP 105 separates the `odom` frame, which drifts, from the `map` frame, which can jump <Cite id="rep-105-2010" />. The tf library tracks transforms between named frames <Cite id="tf-library-2013" />.
 
-LeRobot [calibrates](/classical/calibration/) SO-101 arms so the same pose gives the same readings on every unit <Cite id="lerobot-so101-docs-2026" />. GELLO's leader arm copies the target arm's structure <Cite id="gello-2023" />. Retargeting fails where a human wrist reaches a point a shorter robot arm cannot <Cite id="gmr-retargeting-2025" />.
+LeRobot [calibrates](/classical/calibration/) SO-101 arms so the same pose gives the same readings on every unit <Cite id="lerobot-so101-docs-2026" />. GELLO's leader arm copies the target arm's structure <Cite id="gello-2023" />. When human motion is retargeted to a robot, poor scaling causes many of the faults, such as sliding feet <Cite id="gmr-retargeting-2025" />.
 
 <span id="learned-policies-inherit-this-geometry" />
 
-Learned policies inherit these choices. ACT's [action chunks](/manipulation/action-chunking/) hold 14 joint targets for two arms <Cite id="act-aloha-2023" />, while OpenVLA predicts a 7-dimensional hand action <Cite id="openvla-2024" />. Across 13,000 real rollouts, joint-space actions gave more stable policies and hand-space actions generalized better <Cite id="action-space-design-2026" />.
+Learned policies inherit these choices. Each step in ACT's [action chunks](/manipulation/action-chunking/) holds 14 joint targets for two arms <Cite id="act-aloha-2023" />, while OpenVLA predicts a 7-dimensional hand action <Cite id="openvla-2024" />. Across 13,000 real rollouts, joint-space actions gave more stable policies and hand-space actions generalized better <Cite id="action-space-design-2026" />.
 
 <span id="which-way-does-a-tilted-robot-face" />
 

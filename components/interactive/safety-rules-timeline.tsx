@@ -165,7 +165,7 @@ export function SafetyRulesTimeline({ className }: { className?: string }) {
             ))}
           </PlotStage>
           <p className="font-sans text-sm leading-snug text-text-dim">
-            Separate 2028 AI Act rule: AI in products that need independent safety checks.
+            Separate 2028 AI Act rule: AI in products that need independent safety checks. Machinery follows its own regulation.
           </p>
         </FigureStage>
       }

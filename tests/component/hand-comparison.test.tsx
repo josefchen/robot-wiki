@@ -72,14 +72,13 @@ describe('HandComparison', () => {
   it('renders undisclosed specs as "not disclosed", never a guessed value', () => {
     render(<HandComparison />);
     // Cards: Sanctuary price, Figure price, Tesla touch + price, Unitree
-    // touch + hand price (its listed price is the whole robot).
-    expect(document.querySelectorAll('[data-hand-gap]')).toHaveLength(6);
-    // Table: Tesla tactile + cost, Figure cost, Sanctuary cost, Unitree
-    // tactile.
+    // hand price (its listed price is the whole robot).
+    expect(document.querySelectorAll('[data-hand-gap]')).toHaveLength(5);
+    // Table: Tesla tactile + cost, Figure cost, Sanctuary cost.
     const tableGaps = screen
       .getAllByTestId(/^hand-row-/)
       .flatMap((row) => within(row).queryAllByText('not disclosed', { exact: true }));
-    expect(tableGaps).toHaveLength(5);
+    expect(tableGaps).toHaveLength(4);
     // Shadow's card shows both a touch value and a hand price.
     const shadowCard = within(screen.getByTestId('hand-card-shadow-dexterous'));
     expect(shadowCard.getByText('approx. 0.2 N')).toBeInTheDocument();

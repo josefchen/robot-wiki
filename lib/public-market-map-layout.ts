@@ -20,14 +20,14 @@
  * Tested in tests/unit/public-market-map.test.ts.
  */
 import type { ExposureClass, PublicSegment } from '@/data/public-companies';
-import type { MarkGeometry } from '@/lib/market-map-marks';
+import type { MarkGeometry, MarkInk } from '@/lib/market-map-marks';
 
 /** A registered mark at the two sizes the map draws (lib/market-map-marks.ts presets). */
 export interface MapMark {
   logo: string;
   file: string;
-  /** The ground the mark sits on: white, or ink for white artwork. */
-  ground: 'white' | 'ink';
+  /** How the file becomes the mask the mark is drawn through (lib/market-map-marks.ts markInk). */
+  ink: MarkInk;
   /**
    * In the row under the map, at the tile preset; on a tile, at the detail
    * preset (lib/market-map-marks.ts 'sheet', at least 16 px tall), the
@@ -106,10 +106,7 @@ export interface LabelCounts {
 export function labelSentence(counts: LabelCounts): string {
   const clauses: string[] = [];
   if (counts.mark > 0) {
-    clauses.push(
-      `${count(counts.mark, 'tile carries', 'tiles carry')} the company’s own mark in its own colours, on white ` +
-        'or, for white artwork, on ink',
-    );
+    clauses.push(`${count(counts.mark, 'tile carries', 'tiles carry')} the company’s own mark, drawn in one ink`);
   }
   if (counts.name > 0) clauses.push(`${count(counts.name, 'tile carries', 'tiles carry')} the company’s name`);
   if (counts.none > 0) clauses.push(`${count(counts.none, 'tile is', 'tiles are')} too small for either`);
@@ -126,7 +123,12 @@ export const OUT_OF_SCALE_TITLE = 'Not to scale: mostly other businesses';
 export function smallerBlocksText(layout: Pick<PublicMarketMapLayout, 'segments'>): string | null {
   const unlabeled = layout.segments.filter((segment) => !segment.band?.total);
   if (unlabeled.length === 0) return null;
-  return `Smaller blocks: ${unlabeled.map((s) => `${s.label} ${s.totalText}`).join(', ')}.`;
+  // Where the map had room only for a short form, pair it with the full name the tables use.
+  const name = (s: (typeof unlabeled)[number]) => {
+    const drawn = s.band?.name.text;
+    return drawn && drawn !== s.label ? `${drawn} (${s.label.toLowerCase()})` : s.label;
+  };
+  return `Smaller blocks: ${unlabeled.map((s) => `${name(s)} ${s.totalText}`).join(', ')}.`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -168,10 +170,9 @@ export const TEXT_PX = 12;
 export const ASCENT = 1.03;
 export const LINE = Math.ceil(TEXT_PX * (ASCENT + 0.28));
 
-/** Inset of a label from its tile's edge (closer on a phone, where tiles are small), and of a mark from its ground. */
+/** Inset of a label from its tile's edge, closer on a phone, where tiles are small. */
 export const PAD = 6;
 export const PHONE_PAD = 4;
-export const PLATE_PAD = { x: 4, y: 3 } as const;
 /** The segment band: its height, and the least room it leaves for tiles. */
 export const BAND = 22;
 export const MIN_INNER = 24;
@@ -272,7 +273,7 @@ export interface PlacedText {
 }
 
 export type TileLabel =
-  | { kind: 'mark'; plate: Rect; image: Rect; value: PlacedText | null }
+  | { kind: 'mark'; at: Rect; value: PlacedText | null }
   | { kind: 'name'; lines: PlacedText[]; value: PlacedText | null }
   | { kind: 'none' };
 
@@ -323,17 +324,14 @@ export function nameLines(name: string, room: number): string[] | null {
 }
 
 /**
- * Whether a tile has room for the mark at its detail size, on its plate.
- * A mark is drawn at that size or not at all, never shrunk to fit: shrunk,
+ * Whether a tile has room for the mark at its detail size. A mark is drawn
+ * at that size or not at all, never shrunk to fit: shrunk,
  * the lettering of a stacked mark (an emblem over a wordmark, or a name
  * over a second script) fell to 3 or 4 px.
  */
 export function markFits(tile: Rect, mark: MapMark, pad: number = PAD): boolean {
   const { box } = mark.geometry.detail;
-  return (
-    box.width + 2 * PLATE_PAD.x <= tile.w - 2 * pad + 1e-9 &&
-    box.height + 2 * PLATE_PAD.y <= tile.h - 2 * pad + 1e-9
-  );
+  return box.width <= tile.w - 2 * pad + 1e-9 && box.height <= tile.h - 2 * pad + 1e-9;
 }
 
 /**
@@ -349,19 +347,9 @@ export function tileLabel(tile: Rect, company: MapCompany, pad: number = PAD): T
     return width <= room && top + LINE <= bottom ? line(tile.x + pad, top, company.valueText, width) : null;
   };
   if (company.mark && markFits(tile, company.mark, pad)) {
-    const { box, image } = company.mark.geometry.detail;
-    const plate = { x: tile.x + pad, y: tile.y + pad, w: box.width + 2 * PLATE_PAD.x, h: box.height + 2 * PLATE_PAD.y };
-    return {
-      kind: 'mark',
-      plate,
-      image: {
-        x: plate.x + PLATE_PAD.x + image.left,
-        y: plate.y + PLATE_PAD.y + image.top,
-        w: image.width,
-        h: image.height,
-      },
-      value: value(plate.y + plate.h + 4),
-    };
+    const { box } = company.mark.geometry.detail;
+    const at = { x: tile.x + pad, y: tile.y + pad, w: box.width, h: box.height };
+    return { kind: 'mark', at, value: value(at.y + at.h + 4) };
   }
   const across = nameLines(company.shortName, room);
   if (across && across.length * LINE <= tile.h - 2 * pad) {

@@ -217,6 +217,9 @@ export const ADDITIONS: Citation[] = [
     url: 'https://arxiv.org/abs/2612.10255', type: 'paper',
   },
   // White paper dated December 2026, figure 9: "1.6 s action chunk · 80 latent whole-body tokens".
+  // Table 3, 71 Dexter tasks with "three trials per task": GR00T 2 49.8, π0.5 26.3; "the operator who
+  // labels success is not told which model is running". Table 1a, six YAM tasks, "up to 20 trials"
+  // each: GR00T 2 71.7, π0.5 12.5, FastWAM 8.3, FLUX 3 Action 0.0.
   {
     id: 'gr00t-2-whitepaper-2026',
     title: 'GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation (white paper)',

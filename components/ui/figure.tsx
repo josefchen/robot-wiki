@@ -92,7 +92,7 @@ function CreditLine({ credit, className }: { credit: FigureCredit; className: st
       ) : (
         credit.sourceName
       )}
-      . Licence:{' '}
+      . License:{' '}
       <a
         href={credit.licenceUrl}
         target="_blank"

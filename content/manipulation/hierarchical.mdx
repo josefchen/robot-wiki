@@ -5,10 +5,11 @@ domain: manipulation
 slug: hierarchical
 order: 8
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-24"
 citations:
   - memjev-2026
   - robomme-2026
+  - astra-robomme-2026
   - clock-memory-2026
   - manipisa-2026
   - opencap-audit-2026
@@ -48,6 +49,7 @@ citations:
   - ebench-astra-2026
   - galbot-astra-policies-2026
   - roboarcade-completion-2026
+  - robodojo-agent-leaderboard-2026
 seeAlso:
   - "classical/motion-planning"
   - "frontier/competing-theses"
@@ -66,13 +68,13 @@ A hierarchical robot policy separates deciding what to do, the task or next subt
 
 ## Language planners pick skills or write programs
 
-A language model can write plausible plans that a robot cannot carry out <Cite id="saycan-2022" /> <Cite id="huang-zero-shot-planners-2022" />. SayCan scores each skill twice: the language model rates it as the next step, and a learned <Term id="affordance">affordance</Term> value estimates whether it can succeed from here. The product picks the skill <Cite id="saycan-2022" />. Text2Motion checks whole skill sequences for geometric feasibility and solved 82% of long-horizon problems, against 13% for earlier language planners <Cite id="text2motion-2023" />.
+A language model can write plausible plans that a robot cannot carry out <Cite id="saycan-2022" /> <Cite id="huang-zero-shot-planners-2022" />. SayCan scores each skill twice. The language model rates it as the next step, and a learned <Term id="affordance">affordance</Term> value estimates whether it can succeed from here. The product picks the skill <Cite id="saycan-2022" />. Text2Motion checks whole skill sequences for geometric feasibility and solved 82% of long-horizon problems, against 13% for earlier language planners <Cite id="text2motion-2023" />.
 
 In Code as Policies (2022), the model writes Python that calls perception and control functions. Many real-robot failures came from wrong object detections <Cite id="code-as-policies-2022" />. VoxPoser's code asks a <Term id="vision-language-model">VLM</Term> for 3D maps of where the arm may go <Cite id="voxposer-2023" />.
 
 <span id="what-information-did-the-program-get" />
 
-The interface sets what a program can achieve. OpenCaP had 21 open-weight models write programs for four simulated tasks, each from the same 30 starting scenes. The programs stacked cubes from simulator poses but never from sensors alone, while a hand-written stacker using those sensors succeeded in 90 of 90 runs <Cite id="opencap-audit-2026" />.
+The interface sets what a program can achieve. OpenCaP had 21 open-weight models write programs for four simulated tasks, each from the same 30 starting scenes. Programs given simulator poses stacked the cubes in about half of runs. With a sensor interface that also lacked ready-made motion calls, generated programs scored zero, while a hand-written stacker succeeded in 90 of 90 runs <Cite id="opencap-audit-2026" />.
 
 | Program input | Four tasks | Cube stacking |
 | --- | --- | --- |
@@ -87,12 +89,12 @@ By late 2026, planners that write code had become agents that run, check and rev
 | System | What the agent does | Result |
 | --- | --- | --- |
 | RPG <Cite id="rpg-2026" /> | Revises a skill library and its own instructions through simulated practice | 28.6% to 95.0% on held-out starts of 22 tasks; 30 of 30 physical trials |
-| RAX <Cite id="rax-2026" /> | Explores online without demonstrations and compiles what worked into programs | 37.4 points over the best prior learned policy, using over \$100,000 of API credits |
-| Apple AMP1 <Cite id="apple-amp1-2026" /> | Lets a generalist model command the arm with no grasping or placing skills | Gemini 4 Argon: 85.6% zero-shot on RoboLab-120, top VLA 49.2%; Claude Opus 5.5: 104 of 108 real trials |
+| RAX <Cite id="rax-2026" /> | Explores online and compiles what worked into programs; one of five benchmarks used demonstrations | 37.4 points over the best prior learned policies, averaged over five simulated benchmarks; the whole study used over \$100,000 of API credits |
+| Apple AMP1 <Cite id="apple-amp1-2026" /> | Lets a generalist model command the arm with no grasping or placing skills | Gemini 4 Argon: 85.6% zero-shot on simulated RoboLab-120, against 49.2% for the top VLA in the paper; Claude Opus 5.5: 104 of 108 real trials |
 
 <span id="how-does-a-planner-know-it-missed" />
 
-The agent needs to know when it missed. After a simulated grasp at a broom, ManipISA's runtime reported that the arm was 38.7 millimeters and seven degrees off target and returned fresh images. The planner located the broom again and finished the sweep. Across 438 attempts it succeeded 32.65% of the time, at about \$0.46 of API charges per success <Cite id="manipisa-2026" />.
+The agent needs to know when it missed. In a simulated sweeping task, ManipISA's runtime reported that the arm was 38.7 millimeters and seven degrees off target and returned fresh images. The planner located the broom again and finished the sweep. With DeepSeek Flash as the planner, ManipISA succeeded in 32.65% of 438 attempts on 42 simulated tasks, at about \$0.46 of API charges per success <Cite id="manipisa-2026" />.
 
 Planners also declare success too early. In the RoboARCade simulator, GPT-6 Astra and Claude Opus 5 did so on 24% and 39% of subtasks <Cite id="roboarcade-completion-2026" />.
 
@@ -110,38 +112,40 @@ A VLA can also reason before it acts. ECoT predicts the plan, subtask, object bo
 
 ## Two speeds in one system
 
-Large VLMs run a few times per second, too slow for fingers, so many systems since 2025 pair a slow reasoning model with a fast motor model.
+Large VLMs run a few times per second, too slow for fingers. Since 2025, many systems have paired a slow reasoning model with a fast motor model.
 
 | System | High level | Low level |
 | --- | --- | --- |
 | Helix (2025) | 7B VLM at 7 to 9 Hz <Cite id="helix-2025" /> | 80M-parameter policy at 200 Hz, trained end to end |
 | Helix 02 (2026) | Same split | Adds S0, 10M parameters, at 1 kHz <Cite id="helix-02-2026" /> |
 | GR00T N1 (2025) | VLM at 10 Hz <Cite id="gr00t-n1-2025" /> | Action module at 120 Hz |
-| Fast-in-Slow (2025) | Shares some parameters with the low level <Cite id="fast-in-slow-2025" /> | 117.7 Hz with eight-action chunks |
+| Fast-in-Slow (2025) | Shares some parameters with the low level <Cite id="fast-in-slow-2025" /> | 21.9 Hz with one action per call; 117.7 Hz in theory with eight |
 | GO-2 (2026) | Lower-rate System 2 writes action intents <Cite id="agibot-go2-2026" /> | Higher-rate System 1; no rates given |
 
 <Image id="gr00t-n1-gr1-tasks-2025" />
 
-π0.5 runs both levels in one network: it predicts a language subtask, then actions conditioned on it <Cite id="pi05-2025" />. Hi Robot's high-level VLM reruns at 1 Hz and turns open-ended instructions and spoken corrections into simple commands for a low-level π0 <Cite id="hi-robot-2025" />. Planning with a world model, VISTA raised the same VLA's success in novel scenes from 14% to 69% <Cite id="vista-2026" />.
+π0.5 runs both levels in one network: it predicts a language subtask, then actions conditioned on it <Cite id="pi05-2025" />. Hi Robot's high-level VLM reruns at 1 Hz and turns open-ended instructions and spoken corrections into simple commands for a low-level π0 <Cite id="hi-robot-2025" />. With goal images from a world model, VISTA's VLA reached 69% in novel real scenes, against 14% for a similar VLA given only language <Cite id="vista-2026" />.
 
 ## Memory carries a task past what the camera sees
 
-A policy that sees only the current frame cannot count completed pickups or recall which cup hides a cube. In π0.6-MEM, the high level writes an updated memory summary as the task runs <Cite id="mem-2026" />. MemJev keeps a fixed-size memory of earlier frames and uses it to choose subtasks for a fixed controller. On 16 simulated RoboMME memory tasks it scored 57.3%, against 42.5% for MemER <Cite id="memjev-2026" /> <Cite id="robomme-2026" />.
+A policy that sees only the current frame cannot count completed pickups or recall which cup hides a cube. In π0.6-MEM, the high level writes an updated memory summary as the task runs <Cite id="mem-2026" />. MemJev keeps a fixed-size memory of earlier frames and uses it to choose subtasks for a fixed controller. On 16 simulated RoboMME memory tasks it scored 57.3%, against 42.5% for MemER <Cite id="memjev-2026" /> <Cite id="robomme-2026" />. GPT-6 Astra, choosing arm waypoints directly with the whole episode in context, reached 92.1% in one run, with the simulator paused during each call <Cite id="astra-robomme-2026" />.
 
 Memory can also learn the wrong cue. On a RoboMME counting task, one policy completed 47 of 50 runs normally but 16 of 50 when two five-second pauses entered its memory. All 16 were single pickups. Skipping the paused frames restored 45 of 50 <Cite id="clock-memory-2026" />. The policy had timed the task instead of counting.
 
 ## Neither design has won
 
-On a real ALOHA robot, the best hierarchy placed 12 of 15 fruits, against 9 for a naive hierarchy and 3 for a flat VLA <Cite id="orchestrating-policies-2026" />. A hierarchy inside one network can be slow: planning waypoints token by token took 57 VLM forward passes until the authors cut latency 8.7-fold <Cite id="fast-plans-2026" />.
+A separate planner helps when a task runs much longer than the VLA's training episodes. In simulation, even a naive planner raised the same VLA's success from 25% to 41% on such tasks, but left single pick-and-place at 70% <Cite id="orchestrating-policies-2026" />. On a real ALOHA robot, the best hierarchy placed 12 of 15 fruits, against 9 for a naive hierarchy and 3 for a flat VLA <Cite id="orchestrating-policies-2026" />. A hierarchy inside one network can be slow: planning seven waypoints token by token took 57 VLM forward passes. Predicting whole waypoints took eight <Cite id="fast-plans-2026" />.
 
-Orchestrators call the policy like a tool. Gemini Robotics ER does this for a VLA or developer functions <Cite id="gemini-robotics-er-15-dev-2025" />. ER 2 scores 57.4% on progress classification <Cite id="gemini-robotics-er-2-2026" />.
+Orchestrators call the policy like a tool. Gemini Robotics ER does this for a VLA or developer functions <Cite id="gemini-robotics-er-15-dev-2025" />. Google reports that ER 2 places video frames in the right fifth of a task 57.4% of the time <Cite id="gemini-robotics-er-2-2026" />.
 
-GR00T 2's reasoning agent directs its world action model and repairs dropped parts with code skills. A YAM arm then completed 97 or 98 of 100 assemblies of each of three toys, against 71 to 84 with the policy alone <Cite id="gr00t-2-2026" />. Robo-COP fine-tunes the VLA during deployment and raised success on three real tasks from 38.3% to 50.0% <Cite id="robo-cop-2026" />.
+GR00T 2's reasoning agent directs its world action model and repairs dropped parts with code skills. NVIDIA reports 97 or 98 of 100 assemblies of each of three toys on a YAM robot, against 71 to 84 with the policy alone <Cite id="gr00t-2-2026" />. Robo-COP fine-tunes the VLA during deployment. Mean success on three real tasks rose from 38.3% to 50.0%, all from one task that doubled to 70% <Cite id="robo-cop-2026" />.
 
-GPT-6 Astra does better in simulation when a stronger harness or trained policy performs its motions.
+In simulation, GPT-6 Astra often does better with a stronger harness or a trained policy, but not always.
 
 | Study | Setup | Success |
 | --- | --- | --- |
 | Auriga <Cite id="auriga-2026" /> | RoboDojo, 210 episodes | Reference harness 22.5%; Auriga 59.2%; arm-free 76.2% |
 | EBench <Cite id="ebench-astra-2026" /> | 26 tasks, against eight trained policies | Direct 46.7%, third; 73.2% on short tasks, first; calling InternW0-Δ, 56.0%, first |
-| Galbot <Cite id="galbot-astra-policies-2026" /> | RoboDojo, 50 episodes on 10 tasks | Direct 26%; with π0.5, 48% |
+| Galbot <Cite id="galbot-astra-policies-2026" /> | 50 episodes on 10 tasks in each benchmark | RoboDojo: direct 26%, with π0.5 48%. RoboLab: direct 98%, with π0.5 92% |
+
+In December 2026, the two top-ranked agents on RoboDojo's official leaderboard, built on GPT-6.2 and GPT-6.3 Astra, passed 82% average success in simulation. That average leaves out open-vocabulary tasks, so it does not compare directly with the Auriga row <Cite id="robodojo-agent-leaderboard-2026" />.

@@ -165,7 +165,7 @@ describe('market-map mark provenance, mark by mark', () => {
     for (const { id, record } of marks) {
       expect(creditNoun(record!), id).toBe('Logo');
       expect(attributionText(record!), id).toBe(
-        `Logo: ${record!.creator} / ${record!.sourceName}. Licence: ${licenceLabel(record!)}.`,
+        `Logo: ${record!.creator} / ${record!.sourceName}. License: ${licenceLabel(record!)}.`,
       );
       if (withheldMark(id)) continue;
       // A pending mark has no credit to give until a page draws it.

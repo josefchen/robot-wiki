@@ -26,6 +26,7 @@ const comparisons = [
   ['/data-hardware/robot-hands-and-grippers/', 'Compare grippers by'],
   ['/data-hardware/egocentric-video/', 'Compare video collections by'],
   ['/adjacent/home-robots/', 'Compare home robots by'],
+  ['/adjacent/underwater-robots/', 'Compare underwater vehicles by'],
   ['/data-hardware/robot-benchmarks/', 'Compare benchmarks by'],
 ] as const;
 

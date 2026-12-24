@@ -3,17 +3,9 @@
 import { useId } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { ChartDescription } from '@/components/ui/chart-description';
-import { InstrumentFigure, PlotStage } from '@/components/ui/instrument';
+import { InstrumentFigure } from '@/components/ui/instrument';
 import { FigureStage } from '@/components/motion/figure-frame';
-import {
-  Bar,
-  CHART_STROKE,
-  CHART_STRUCTURE,
-  CHART_TYPE,
-  CHART_VIEW_WIDTH,
-  DirectLabel,
-  linearScale,
-} from '@/components/motion/chart';
+import { BAR_AXIS_HEIGHT, BAR_PITCH, BarAxis, BarPlot, BarRow, barScale } from '@/components/motion/chart';
 import {
   DELIVERY_COUNTS,
   DELIVERY_SOURCES,
@@ -31,24 +23,14 @@ import {
  * the accent. The chart is static: no controls, no state, no motion.
  */
 
-const WIDTH = CHART_VIEW_WIDTH;
-const PLOT = { left: 6, right: 330 } as const;
 const MAX = 3e6;
-const TICKS = [
-  { value: 0, text: '0' },
-  { value: 1e6, text: '1 million' },
-  { value: 2e6, text: '2 million' },
-  { value: 3e6, text: '3 million' },
-] as const;
-const TOP = 6;
-const ROW_PITCH = 44;
-const NAME_BASELINE = 14;
-const BAR_OFFSET = 21;
-const BAR_THICKNESS = 12;
-const AXIS_Y = TOP + DELIVERY_COUNTS.length * ROW_PITCH + 6;
-const HEIGHT = AXIS_Y + 40;
-const sx = linearScale([0, MAX], [PLOT.left, PLOT.right]);
-const f = (v: number) => Number(v.toFixed(2));
+/** The scale stops short of the plot's edge, so Zipline's wording fits after the longest bar. */
+const share = barScale(MAX, 0.62);
+const TICKS = [0, 1e6, 2e6, 3e6].map((count) => ({
+  at: share(count),
+  text: count === 0 ? '0' : `${count / 1e6} million`,
+}));
+const AXIS_Y = DELIVERY_COUNTS.length * BAR_PITCH;
 
 const ZIPLINE = deliveryOf(ZIPLINE_ID);
 const WING = deliveryOf(WING_ID);
@@ -69,82 +51,28 @@ export function DroneDeliveryCounts({ className }: { className?: string }) {
       heading="Zipline passed 3 million drone deliveries; Wing passed 1 million"
       stage={
         <FigureStage>
-          <PlotStage
-            viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+          <BarPlot
+            words
+            height={AXIS_Y + BAR_AXIS_HEIGHT}
             aria-label="Cumulative drone deliveries reported by Zipline and Wing"
             aria-describedby={descriptionId}
             data-testid="drone-delivery-counts-stage"
           >
-            <g stroke={CHART_STRUCTURE.grid} strokeWidth={CHART_STROKE.structure}>
-              {TICKS.slice(1).map((t) => (
-                <line key={t.value} x1={f(sx(t.value))} x2={f(sx(t.value))} y1={TOP} y2={AXIS_Y} />
-              ))}
-            </g>
-            <g data-chart-axes="" stroke={CHART_STRUCTURE.axes} strokeWidth={CHART_STROKE.structure}>
-              <line x1={PLOT.left} x2={PLOT.right} y1={AXIS_Y} y2={AXIS_Y} />
-              <line x1={PLOT.left} x2={PLOT.left} y1={TOP} y2={AXIS_Y} />
-            </g>
-            {DELIVERY_COUNTS.map((count, i) => {
-              const top = TOP + i * ROW_PITCH;
-              const lead = count.id === ZIPLINE_ID;
-              const end = f(sx(count.atLeast));
-              return (
-                <g
-                  key={count.id}
-                  data-testid={`drone-deliveries-${count.id}`}
-                  data-series={count.id}
-                  data-at-least={count.atLeast}
-                >
-                  <DirectLabel x={f(PLOT.left + 6)} y={top + NAME_BASELINE} seriesFor={count.id}>
-                    <tspan fontWeight={lead ? 700 : 600}>{count.operator}</tspan>
-                  </DirectLabel>
-                  {/* The readout ends at the plot's right edge on the name line: Zipline's bar
-                      runs the full width, so there is no room after its end. */}
-                  <text
-                    data-scene-readout=""
-                    x={PLOT.right}
-                    y={top + NAME_BASELINE}
-                    textAnchor="end"
-                    fontSize={CHART_TYPE.readoutPx}
-                    fontWeight={lead ? 700 : 400}
-                    fill={CHART_STRUCTURE.label}
-                  >
-                    {count.readout}
-                  </text>
-                  <Bar
-                    x={PLOT.left}
-                    y={top + BAR_OFFSET}
-                    width={f(end - PLOT.left)}
-                    height={BAR_THICKNESS}
-                    role={lead ? 'highlight' : 'measurement'}
-                  />
-                </g>
-              );
-            })}
-            {TICKS.map((t, i) => (
-              <text
-                key={t.value}
-                data-scene-tick=""
-                x={f(sx(t.value))}
-                y={AXIS_Y + 16}
-                textAnchor={i === 0 ? 'start' : i === TICKS.length - 1 ? 'end' : 'middle'}
-                fontSize={CHART_TYPE.tickPx}
-                fill={CHART_STRUCTURE.labelSecondary}
-              >
-                {t.text}
-              </text>
+            {DELIVERY_COUNTS.map((count, i) => (
+              <BarRow
+                key={count.id}
+                data-testid={`drone-deliveries-${count.id}`}
+                data-at-least={count.atLeast}
+                y={i * BAR_PITCH}
+                series={count.id}
+                name={count.operator}
+                to={share(count.atLeast)}
+                value={count.readout}
+                lead={count.id === ZIPLINE_ID}
+              />
             ))}
-            <text
-              data-scene-axis=""
-              x={PLOT.right}
-              y={AXIS_Y + 34}
-              textAnchor="end"
-              fontSize={CHART_TYPE.axisPx}
-              fill={CHART_STRUCTURE.labelSecondary}
-            >
-              deliveries made, all time
-            </text>
-          </PlotStage>
+            <BarAxis y={AXIS_Y} end={share(MAX)} ticks={TICKS} title="deliveries made, all time" />
+          </BarPlot>
         </FigureStage>
       }
       caption={CAPTION}

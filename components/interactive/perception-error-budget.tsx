@@ -23,15 +23,19 @@ import {
   InstrumentFigure,
   InstrumentReadout,
   InstrumentReset,
-  PlotStage,
   SliderEnds,
 } from '@/components/ui/instrument';
 import {
-  CHART_STROKE,
-  CHART_STRUCTURE,
-  CHART_TYPE,
-  CHART_VIEW_WIDTH,
+  BAR_AXIS_HEIGHT,
+  BAR_PITCH_BESIDE,
+  BAR_ROW,
+  BarAxis,
+  BarPlot,
+  BarReference,
+  BarRow,
   ConstraintHatch,
+  barScale,
+  plotShare,
   roleColour,
 } from '@/components/motion/chart';
 import { CiteRef } from '@/components/article/citation-records';
@@ -80,29 +84,16 @@ import {
  * line and the region above the 30 mm band is the constraint hatch.
  */
 
-const WIDTH = CHART_VIEW_WIDTH;
-const PAD_L = 76;
-/**
- * Right margin: holds the value column outside the plotted bands, wide
- * enough for the longest readout (128.8) at the narrowest stage.
- */
-const PAD_R = 52;
-const PLOT_RIGHT = WIDTH - PAD_R;
-/** Text keeps this inset from the viewBox edge at the narrowest stage. */
-const EDGE = 6;
-const BAND_TOP = 28;
-const ROW_TOP = 38;
-const ROW_H = 30;
-const BAR_H = 14;
-const AXIS_Y = ROW_TOP + 3 * ROW_H + BAR_H + 10;
-const TICK_BASELINE = AXIS_Y + CHART_STROKE.tickLength + CHART_TYPE.tickPx + 2;
-const HEIGHT = TICK_BASELINE + 10;
+/** The column of row names; each is one short word, so it sits beside its bar. */
+const NAME_COLUMN = 60;
+/** Where the scale stops: the longest readout (128.8) fits after its bar at the narrowest stage. */
+const SCALE_END = 0.7;
+/** The rows start under the line that names the band. */
+const ROWS_TOP = BAR_ROW.line + BAR_ROW.between;
+const AXIS_Y = ROWS_TOP + 4 * BAR_PITCH_BESIDE;
 
 /** Short row names on the stage; the description keeps the full names. */
 const ROW_LABEL = { handeye: 'hand-eye', depth: 'depth', pose: 'pose', total: 'total' } as const;
-
-/** Round every rendered geometry value so SSR HTML and hydration agree. */
-const f = (v: number) => Number(v.toFixed(2));
 
 /** A readable axis ceiling that always shows the whole marginal band. */
 function axisMax(totalMm: number): number {
@@ -247,8 +238,7 @@ export function PerceptionErrorBudget({ className }: { className?: string }) {
   const budget = composeBudget(params);
   const target = getTargetClass(params.target);
   const max = axisMax(budget.totalMm);
-  const plotW = PLOT_RIGHT - PAD_L;
-  const x = (mm: number) => f(PAD_L + Math.min(mm / max, 1) * plotW);
+  const share = barScale(max, SCALE_END);
 
   const setParam = <K extends keyof BudgetParams>(key: K, value: BudgetParams[K]) =>
     setParams((p) => ({ ...p, [key]: value }));
@@ -266,10 +256,7 @@ export function PerceptionErrorBudget({ className }: { className?: string }) {
   const depthMm = budget.contributions.find((c) => c.key === 'depth')!.mm;
   const dominant = [...budget.contributions].sort((a, b) => b.share - a.share)[0];
 
-  const ticks = [0, max / 2, max];
-  const value = roleColour('value');
-  const state = roleColour('state');
-  const reference = roleColour('reference');
+  const ticks = [0, max / 2, max].map((mm) => ({ at: share(mm), text: mm.toFixed(0) }));
 
   const distance = params.workingDistanceM;
   const missMm = handEyeErrorMm(params.handEyeDeg, distance);
@@ -442,141 +429,53 @@ export function PerceptionErrorBudget({ className }: { className?: string }) {
   );
 
   const chart = (
-    <PlotStage
-      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+    <BarPlot
+      height={AXIS_Y + BAR_AXIS_HEIGHT}
       aria-label={`The three error inputs and their root-sum-of-squares total against the ${CLEARANCE_MM} mm teaching band. Total ${budget.totalMm.toFixed(1)} millimeters.`}
       aria-describedby={descriptionId}
       data-testid="perception-chart"
     >
-      <ConstraintHatch
-        id={hatchId}
-        x={x(2 * CLEARANCE_MM)}
-        y={BAND_TOP}
-        width={f(PLOT_RIGHT - x(2 * CLEARANCE_MM))}
-        height={AXIS_Y - BAND_TOP}
-      />
+      <g transform={`translate(${NAME_COLUMN} 0)`}>
+        <ConstraintHatch
+          id={hatchId}
+          x={plotShare(share(2 * CLEARANCE_MM))}
+          y={BAR_ROW.line}
+          width={plotShare(SCALE_END - share(2 * CLEARANCE_MM))}
+          height={AXIS_Y - BAR_ROW.line}
+        />
+      </g>
+      {/* Behind the rows, so the line never crosses a value. */}
+      <g data-series="model-band">
+        <BarReference
+          at={share(CLEARANCE_MM)}
+          from={0}
+          to={AXIS_Y}
+          name={`${CLEARANCE_MM} mm band`}
+          side="right"
+          series="model-band"
+          inset={NAME_COLUMN}
+          testId="perception-clearance-label"
+        />
+      </g>
       {rows.map((row, i) => {
-        const y = ROW_TOP + i * ROW_H;
         const isTotal = row.key === 'total';
-        const width = f(Math.max(x(row.mm) - PAD_L, 1));
         return (
-          <g key={row.key} data-series={isTotal ? 'total' : 'input'}>
-            <text
-              data-chart-label=""
-              data-series-label-for={isTotal ? 'total' : 'input'}
-              x={PAD_L - 8}
-              y={y + BAR_H / 2}
-              textAnchor="end"
-              dominantBaseline="central"
-              fontSize={CHART_TYPE.labelPx}
-              fill={isTotal ? state : CHART_STRUCTURE.label}
-            >
-              {ROW_LABEL[row.key]}
-            </text>
-            {isTotal ? (
-              <rect
-                data-testid="perception-bar-total"
-                data-chart-mark="outline"
-                data-chart-role="state"
-                x={PAD_L + CHART_STROKE.trace / 2}
-                y={y + CHART_STROKE.trace / 2}
-                width={f(Math.max(width - CHART_STROKE.trace, 1))}
-                height={BAR_H - CHART_STROKE.trace}
-                fill="none"
-                stroke={state}
-                strokeWidth={CHART_STROKE.trace}
-              />
-            ) : (
-              <rect
-                data-testid={`perception-bar-${row.key}`}
-                data-chart-mark="bar"
-                data-chart-role="value"
-                x={PAD_L}
-                y={y}
-                width={width}
-                height={BAR_H}
-                fill={value}
-              />
-            )}
-            <text
-              data-scene-readout=""
-              x={WIDTH - EDGE}
-              y={y + BAR_H / 2}
-              textAnchor="end"
-              dominantBaseline="central"
-              fontSize={CHART_TYPE.readoutPx}
-              fill={isTotal ? state : CHART_STRUCTURE.label}
-            >
-              {row.mm.toFixed(1)}
-            </text>
-          </g>
+          <BarRow
+            key={row.key}
+            data-testid={`perception-bar-${row.key}`}
+            y={ROWS_TOP + i * BAR_PITCH_BESIDE}
+            beside={NAME_COLUMN}
+            series={isTotal ? 'total' : 'input'}
+            name={ROW_LABEL[row.key]}
+            to={share(row.mm)}
+            role={isTotal ? 'state' : 'value'}
+            mark={isTotal ? 'outline' : 'bar'}
+            value={row.mm.toFixed(1)}
+          />
         );
       })}
-      <g data-series="model-band">
-        <line
-          x1={x(CLEARANCE_MM)}
-          y1={BAND_TOP}
-          x2={x(CLEARANCE_MM)}
-          y2={AXIS_Y}
-          stroke={reference}
-          strokeWidth={CHART_STROKE.reference}
-          strokeDasharray={CHART_STROKE.dash}
-        />
-        <text
-          data-testid="perception-clearance-label"
-          data-chart-label=""
-          data-series-label-for="model-band"
-          x={f(x(CLEARANCE_MM) + 4)}
-          y={BAND_TOP - 8}
-          fontSize={CHART_TYPE.axisPx}
-          fill={reference}
-        >
-          {CLEARANCE_MM} mm band
-        </text>
-      </g>
-      <line
-        x1={PAD_L}
-        y1={AXIS_Y}
-        x2={PLOT_RIGHT}
-        y2={AXIS_Y}
-        stroke={CHART_STRUCTURE.axes}
-        strokeOpacity={CHART_STRUCTURE.axesOpacity}
-        strokeWidth={CHART_STROKE.structure}
-      />
-      {ticks.map((tick) => (
-        <g key={tick}>
-          <line
-            x1={x(tick)}
-            y1={AXIS_Y}
-            x2={x(tick)}
-            y2={AXIS_Y + CHART_STROKE.tickLength}
-            stroke={CHART_STRUCTURE.axes}
-            strokeOpacity={CHART_STRUCTURE.axesOpacity}
-            strokeWidth={CHART_STROKE.structure}
-          />
-          <text
-            data-scene-tick=""
-            x={x(tick)}
-            y={TICK_BASELINE}
-            textAnchor="middle"
-            fontSize={CHART_TYPE.tickPx}
-            fill={CHART_STRUCTURE.labelSecondary}
-          >
-            {tick.toFixed(0)}
-          </text>
-        </g>
-      ))}
-      <text
-        data-scene-axis=""
-        x={WIDTH - EDGE}
-        y={TICK_BASELINE}
-        textAnchor="end"
-        fontSize={CHART_TYPE.axisPx}
-        fill={CHART_STRUCTURE.labelSecondary}
-      >
-        mm
-      </text>
-    </PlotStage>
+      <BarAxis y={AXIS_Y} end={SCALE_END} ticks={ticks} inset={NAME_COLUMN} title="mm" />
+    </BarPlot>
   );
 
   const liveView = (id: LiveId) => {
@@ -683,7 +582,7 @@ export function PerceptionErrorBudget({ className }: { className?: string }) {
       <div className="@container">{chart}</div>
       <InstrumentReadout>
         <span className="text-text-dim">composed</span>{' '}
-        <span data-testid="perception-total-readout" className="tabular-nums" style={{ color: state }}>
+        <span data-testid="perception-total-readout" className="tabular-nums" style={{ color: roleColour('state') }}>
           {budget.totalMm.toFixed(2)} mm
         </span>
         <span className="text-text-dim"> · depth term</span>{' '}

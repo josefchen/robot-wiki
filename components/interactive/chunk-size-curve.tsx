@@ -2,7 +2,7 @@
 
 import { useId, useState } from 'react';
 import { FigureStage } from '@/components/motion/figure-frame';
-import { roleColour } from '@/components/motion/chart';
+import { BAR_PLOT_WIDTH, BarCell } from '@/components/motion/chart';
 import { ChartDescription } from '@/components/ui/chart-description';
 import { INSTRUMENT_SLIDER_CLASS, InstrumentFigure, SliderEnds } from '@/components/ui/instrument';
 import { useHydrated } from '@/components/ui/use-hydrated';
@@ -35,30 +35,25 @@ export function ChunkSizeCurve({ defaultChunkSize = 100, episodeSteps = 400, cla
       stage={
         <FigureStage>
           <table data-act-runs="" aria-describedby={descriptionId}
-            className="w-full border-collapse text-left font-sans text-base text-text">
+            className="w-full table-fixed border-collapse text-left font-sans text-[12px] leading-4 text-text" style={{ maxWidth: BAR_PLOT_WIDTH }}>
             <caption className="pb-3 text-left font-semibold">Two simulated tasks, five chunk lengths</caption>
             <thead>
-              <tr>
-                <th scope="col" className="w-1/2 pb-2 pr-3 font-medium">Moves per chunk</th>
-                <th scope="col" className="pb-2 font-medium">Mean success</th>
+              <tr className="text-text-dim">
+                <th scope="col" className="w-[7.5rem] pb-1 pr-3 font-normal">Moves per chunk</th>
+                <th scope="col" className="pb-1 font-normal">Mean success</th>
               </tr>
             </thead>
             <tbody>
               {ACT_CHUNK_RUNS.map(({ moves: length, percent, fromPlot }) => (
                 <tr key={length} data-series={'act-' + length}>
                   <th scope="row" data-series-label-for={'act-' + length}
-                    className="py-1.5 pr-3 font-normal tabular-nums">{length}</th>
-                  <td className="py-1.5 tabular-nums">
-                    {fromPlot ? 'About ' : ''}{percent}%
-                    <span aria-hidden="true" data-chart-mark="bar" data-chart-role="measurement"
-                      className="mt-0.5 block h-1.5"
-                      style={{ width: percent + '%', backgroundColor: roleColour('measurement') }} />
-                  </td>
+                    className="py-1 pr-3 font-normal tabular-nums">{length}</th>
+                  <td className="py-1.5"><BarCell words percent={percent} value={<>{fromPlot ? 'About ' : ''}{percent}%</>} /></td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <p className="mt-2 font-sans text-sm text-muted">The researchers trained a separate policy for each row.</p>
+          <p className="mt-3! font-sans text-sm text-muted">The researchers trained a separate policy for each row.</p>
           <div className="mt-6 space-y-2 font-sans text-base text-text">
             <p className="font-semibold">How many policy calls for {steps} moves?</p>
             {interactive && (

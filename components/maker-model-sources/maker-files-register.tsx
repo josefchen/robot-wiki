@@ -160,7 +160,7 @@ const repository = (licence: boolean): Column => ({
   key: 'repository',
   header: licence ? (
     <>
-      <span className={COMPACT_ONLY}>Source and licence</span>
+      <span className={COMPACT_ONLY}>Source and license</span>
       <span className="hidden lg:inline">Source</span>
     </>
   ) : 'Source',
@@ -169,7 +169,7 @@ const repository = (licence: boolean): Column => ({
 });
 const licence: Column = {
   key: 'licence',
-  header: 'Licence',
+  header: 'License',
   className: cx(WIDE_ONLY, 'min-w-[10rem]'),
   cell: (row) => {
     const link = licenceLink(row);

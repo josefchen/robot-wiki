@@ -2,11 +2,12 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import RecentRoundsPage, { metadata } from '@/app/market-map/rounds/page';
 import { ROUNDS_SHOWN, UK_EUROPE_SHOWN } from '@/components/rounds/rounds-tables';
+import { PHONE_ROWS } from '@/components/ui/phone-rows';
 import sitemap from '@/app/sitemap';
 import { CORPORATE_EVENTS, EUROPE_INVESTORS, LISTINGS, ROUNDS_AS_OF } from '@/data/rounds';
 import { CHART_DESCRIPTIONS } from '@/lib/chart-descriptions';
 import { formatLongDate } from '@/lib/dates';
-import { monthUnconfirmedRounds, roundsInWindow, totalRaisedUsd, ukAndEuropeRounds } from '@/lib/rounds';
+import { earlierRounds, monthUnconfirmedRounds, roundsInWindow, totalRaisedUsd, ukAndEuropeRounds } from '@/lib/rounds';
 import { SITE_URL } from '@/lib/site';
 import { MARKET_SECTION } from '@/lib/site-sections';
 import {
@@ -28,15 +29,22 @@ function renderPage() {
   return render(<RecentRoundsPage />).container;
 }
 
-/** A table's body rows, found by its caption id, folded rows included and the fold's control row left out. */
-function bodyRows(container: HTMLElement, captionId: string): HTMLTableRowElement[] {
+function tableOf(container: HTMLElement, captionId: string): HTMLTableElement {
   const caption = container.querySelector(`caption#${captionId}`);
   if (!caption) throw new Error(`no table captioned ${captionId}`);
-  return [
-    ...caption
-      .closest('table')!
-      .querySelectorAll<HTMLTableRowElement>('tbody:not([data-rounds-fold-control]) tr'),
-  ];
+  return caption.closest('table')!;
+}
+
+/** A table's body rows, found by its caption id, folded rows included and the folds' control rows left out. */
+function bodyRows(container: HTMLElement, captionId: string): HTMLTableRowElement[] {
+  return [...tableOf(container, captionId).querySelectorAll<HTMLTableRowElement>('tbody tr')].filter(
+    (row) => !row.closest('[data-rows-fold-control]'),
+  );
+}
+
+/** The button that opens a table's fold on a wide screen; a phone's stands higher in the table. */
+function wideControl(container: HTMLElement, captionId: string): HTMLButtonElement {
+  return tableOf(container, captionId).querySelector('tbody[data-rows-fold-control] button')!;
 }
 
 /** The keys of a table's rows a reader sees: none inside a hidden body. */
@@ -46,15 +54,24 @@ function visibleKeys(container: HTMLElement, captionId: string, keyAttribute: st
     .map((row) => row.getAttribute(keyAttribute)!);
 }
 
-/** The folded tables: caption, rows in order, rows shown, and the attribute holding each row's key. */
+/** The tables folded at every width: caption, rows in order, rows shown, and the attribute holding each row's key. */
 const FOLDS: [string, { key: string }[], number, string][] = [
   ['rounds-table-caption', roundsInWindow(), ROUNDS_SHOWN, 'data-round-row'],
   ['uk-europe-caption', ukAndEuropeRounds(), UK_EUROPE_SHOWN, 'data-uk-europe-row'],
 ];
 
+/** The tables a phone folds sooner, or folds where a wide screen shows every row. */
+const PHONE_FOLDS: [string, number, string][] = [
+  ['rounds-table-caption', roundsInWindow().length, 'rounds'],
+  ['month-unconfirmed-caption', monthUnconfirmedRounds().length, 'rounds'],
+  ['earlier-rounds-caption', earlierRounds().length, 'rounds'],
+  ['corporate-caption', CORPORATE_EVENTS.length, 'events'],
+];
+
 const TABLES: [string, number][] = [
   ['rounds-table-caption', roundsInWindow().length],
   ['month-unconfirmed-caption', monthUnconfirmedRounds().length],
+  ['earlier-rounds-caption', earlierRounds().length],
   ['listings-caption', LISTINGS.length],
   ['corporate-caption', CORPORATE_EVENTS.length],
   ['investors-caption', investorRows().length],
@@ -162,7 +179,7 @@ describe('/market-map/rounds/ page', () => {
   describe.each(FOLDS)('the fold in %s', (captionId, rows, shown, keyAttribute) => {
     const keys = rows.map((r) => r.key);
     const folded = (container: HTMLElement) =>
-      container.querySelector(`caption#${captionId}`)!.closest('table')!.querySelector<HTMLElement>('tbody[data-rounds-folded]')!;
+      tableOf(container, captionId).querySelector<HTMLElement>('tbody[data-rows-folded]')!;
 
     it('shows the newest rows and folds the rest, every row in the HTML in one order', () => {
       const container = renderPage();
@@ -173,32 +190,33 @@ describe('/market-map/rounds/ page', () => {
       expect(body.hidden).toBe(true);
       expect(body.querySelectorAll('tr')).toHaveLength(keys.length - shown);
       expect(body.querySelectorAll('a[data-source-link]')).toHaveLength(keys.length - shown);
-      const button = screen.getByRole('button', { name: `Show all ${keys.length} rounds` });
+      const button = wideControl(container, captionId);
+      expect(button).toHaveAccessibleName(`Show all ${keys.length} rounds`);
       expect(button).toHaveAttribute('aria-expanded', 'false');
       expect(button).toHaveAttribute('aria-controls', body.id);
     });
 
     it('opens to every row and closes again', () => {
       const container = renderPage();
-      fireEvent.click(screen.getByRole('button', { name: `Show all ${keys.length} rounds` }));
+      const button = wideControl(container, captionId);
+      fireEvent.click(button);
       expect(visibleKeys(container, captionId, keyAttribute)).toEqual(keys);
-      const close = screen.getByRole('button', { name: `Show the ${shown} newest` });
-      expect(close).toHaveAttribute('aria-expanded', 'true');
-      fireEvent.click(close);
+      expect(button).toHaveAccessibleName(`Show the ${shown} newest`);
+      expect(button).toHaveAttribute('aria-expanded', 'true');
+      fireEvent.click(button);
       expect(visibleKeys(container, captionId, keyAttribute)).toEqual(keys.slice(0, shown));
     });
 
     it('puts the control before the folded rows, so Tab after opening reaches them', () => {
       const container = renderPage();
-      const button = screen.getByRole('button', { name: `Show all ${keys.length} rounds` });
+      const button = wideControl(container, captionId);
       expect(button.compareDocumentPosition(folded(container)) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       expect(button.tagName).toBe('BUTTON');
       expect(button).not.toHaveAttribute('tabindex');
     });
 
     it('keeps the pressed control where it was on screen, opening and closing', () => {
-      renderPage();
-      const button = screen.getByRole('button', { name: `Show all ${keys.length} rounds` });
+      const button = wideControl(renderPage(), captionId);
       // jsdom has no layout; the stub moves the control 64 px down while the fold is open.
       vi.spyOn(button, 'getBoundingClientRect').mockImplementation(
         () => ({ top: button.getAttribute('aria-expanded') === 'true' ? 464 : 400 }) as DOMRect,
@@ -211,6 +229,68 @@ describe('/market-map/rounds/ page', () => {
       expect(scrollBy).toHaveBeenLastCalledWith(0, -64);
       expect(scrollBy).toHaveBeenCalledTimes(2);
     });
+  });
+
+  describe.each(PHONE_FOLDS.filter(([, total]) => total > PHONE_ROWS))('a phone’s fold in %s', (captionId, total, noun) => {
+    it('follows the first rows with a control that names the total, every row still in the table', () => {
+      const container = renderPage();
+      const table = tableOf(container, captionId);
+      const control = table.querySelector<HTMLTableRowElement>('tr[data-rows-fold-control="phone"]')!;
+      expect(bodyRows(container, captionId)).toHaveLength(total);
+      expect(bodyRows(container, captionId).indexOf(control.previousElementSibling as HTMLTableRowElement)).toBe(
+        PHONE_ROWS - 1,
+      );
+      // The wide screen that shows every row has no control; the class keeps this one off it.
+      expect(control).toHaveClass('sm:hidden');
+      const button = within(control).getByRole('button', { name: `Show all ${total} ${noun}` });
+      expect(button).toHaveAttribute('aria-expanded', 'false');
+      for (const id of button.getAttribute('aria-controls')!.split(' ')) {
+        expect(document.getElementById(id)?.closest('table'), id).toBe(table);
+      }
+      fireEvent.click(button);
+      expect(button).toHaveAccessibleName(`Show the ${PHONE_ROWS} newest`);
+      expect(button).toHaveAttribute('aria-expanded', 'true');
+    });
+  });
+
+  it('folds no table a phone shows whole', () => {
+    const container = renderPage();
+    for (const [captionId, total] of TABLES) {
+      const controls = tableOf(container, captionId).querySelectorAll('[data-rows-fold-control]');
+      if (total <= PHONE_ROWS) expect(controls, captionId).toHaveLength(0);
+    }
+  });
+
+  it('keeps every field of a round on a phone: a value whose column head is gone carries its name', () => {
+    const container = renderPage();
+    for (const [captionId, rounds] of [
+      ['rounds-table-caption', roundsInWindow()],
+      ['month-unconfirmed-caption', monthUnconfirmedRounds()],
+      ['earlier-rounds-caption', earlierRounds()],
+    ] as const) {
+      const table = tableOf(container, captionId);
+      expect(table, captionId).toHaveAttribute('data-phone-rows');
+      const heads = [...table.querySelectorAll('thead th')];
+      expect(heads.filter((th) => th.hasAttribute('data-phone-head')).map((th) => th.textContent)).toEqual([
+        'Date and company',
+        'Amount',
+      ]);
+      for (const [i, row] of bodyRows(container, captionId).entries()) {
+        const round = rounds[i];
+        expect(row.cells, round.key).toHaveLength(heads.length);
+        expect(row.cells[2].textContent, round.key).toBe(round.round);
+        // "Series A" names itself; an amount and a round that are both unknown would read as one.
+        expect(row.cells[2].getAttribute('data-field-label'), round.key).toBe(
+          round.round === 'not disclosed' ? 'Round' : null,
+        );
+        expect(row.cells[3], round.key).toHaveAttribute('data-field-label', 'Valuation');
+        expect(row.cells[4], round.key).toHaveAttribute('data-field-label', 'Lead investors');
+        expect(row.cells[5].getAttribute('data-field-label'), round.key).toBe(
+          round.whatTheyBuild === 'not disclosed' ? 'What they build' : null,
+        );
+        for (const cell of row.cells) expect(cell.className, round.key).not.toMatch(/(^|\s)(max-\w+:)?hidden(\s|$)/);
+      }
+    }
   });
 
   it('opens the fold when an investor link points at a folded row', () => {

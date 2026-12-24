@@ -83,7 +83,7 @@ export const SAFETY_RULES: readonly SafetyRule[] = [
     id: OMNIBUS_ID,
     label: 'EU Digital Omnibus on AI, Regulation 2026/1744',
     row: 'Regulation (EU) 2026/1744, the Digital Omnibus on AI',
-    event: 'in force; moves machinery onto the AI Act\'s product track',
+    event: 'in force; moves AI rules for machinery into the Machinery Regulation',
     date: '2026-07-27',
     dateText: '27 July 2026',
     citationIds: ['eu-ai-omnibus-2026'],

@@ -9,7 +9,16 @@ import {
   InstrumentReset,
   PresetGroup,
 } from '@/components/ui/instrument';
-import { FigureStage, StageCallout, StageReadout } from '@/components/motion/figure-frame';
+import { FigureStage, StageReadout } from '@/components/motion/figure-frame';
+import {
+  BAR_AXIS_HEIGHT,
+  BAR_PLOT_WIDTH,
+  BarAxis,
+  BarCell,
+  BarItem,
+  BarPlot,
+  type BarTick,
+} from '@/components/motion/chart';
 import { StageStatusChip } from '@/components/ui/stage-status-chip';
 import {
   DEPLOYMENT_ROWS,
@@ -18,7 +27,6 @@ import {
   type DeploymentRow,
   type DeploymentStatus,
 } from '@/lib/deployment-reality';
-import { cx } from '@/lib/utils';
 
 /**
  * DeploymentDashboard: the humanoid deployment records of the
@@ -30,8 +38,7 @@ import { cx } from '@/lib/utils';
  * with their notes, sources and dates, sit in the "How this was made" table,
  * which the same filter narrows.
  *
- * The stage is HTML rather than an SVG so its text keeps one size and its
- * rows stay close together at every stage width.
+ * The rows are HTML rather than SVG so a long name or note wraps on a phone.
  */
 
 /** What backs each record, in the words the reader sees. */
@@ -80,20 +87,15 @@ const DECADES = 5;
 const hoursPercent = (hours: number) =>
   Number(((Math.log10(Math.max(hours, 1)) / DECADES) * 100).toFixed(2));
 /** Labelled ticks every hundredfold; the unlabelled ones between are tens. */
-const TICKS = [
-  { exp: 0, label: '1' },
-  { exp: 1, label: '' },
-  { exp: 2, label: '100' },
-  { exp: 3, label: '' },
-  { exp: 4, label: '10,000' },
-  { exp: 5, label: '' },
-];
+const TICKS: readonly BarTick[] = ['1', undefined, '100', undefined, '10,000', undefined]
+  .map((text, exp) => ({ at: exp / DECADES, text }));
+/** Room for "65,000 hours" after its bar, in CSS pixels. */
+const VALUE_ROOM = 88;
 
-const ROW_GRID = 'grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-x-3 sm:grid-cols-[8rem_minmax(0,1fr)]';
-
-const DOCUMENT_BAR: CSSProperties = { backgroundColor: 'var(--role-value-stage)' };
+/** A demo is no measured amount, so its bar is drawn as an outline over hatching. */
 const DEMO_BAR: CSSProperties = {
   border: '1px dashed var(--role-reference-stage)',
+  backgroundColor: 'transparent',
   backgroundImage:
     'repeating-linear-gradient(45deg, var(--role-reference-stage) 0 1.5px, transparent 1.5px 6px)',
 };
@@ -153,7 +155,7 @@ export function DeploymentDashboard({ className, deploymentRows = DEPLOYMENT_ROW
           }
         >
           {rows.length === 0 ? (
-            <div data-state="empty" className="px-3 pt-3 pb-1 font-sans text-sm text-text-dim">
+            <div data-state="empty" className="py-3 font-sans text-sm text-text-dim">
               No records in this group.{' '}
               <button
                 type="button"
@@ -169,97 +171,52 @@ export function DeploymentDashboard({ className, deploymentRows = DEPLOYMENT_ROW
               role="img"
               data-chart=""
               aria-label={`Hours of work each company reports for its humanoid robots, none independently audited. ${summary}.`}
-              className="px-3 pt-3 pb-1 font-sans text-sm leading-snug text-text"
+              style={{ maxWidth: BAR_PLOT_WIDTH }}
             >
-              <div aria-hidden="true" className="grid gap-y-3">
+              <div aria-hidden="true" className="grid gap-6">
                 {STATUS_ORDER.map((status) => {
                   const group = rows.filter((row) => row.status === status);
                   if (group.length === 0) return null;
                   return (
-                    <div key={status} data-testid={`deployment-group-${status}`} className="grid gap-y-2">
-                      <div className="text-text">{DEPLOYMENT_STATUS_LABEL[status]}</div>
+                    <div key={status} data-testid={`deployment-group-${status}`} className="grid gap-3">
+                      <div className="font-sans text-[12px] font-semibold leading-4 text-text">{DEPLOYMENT_STATUS_LABEL[status]}</div>
                       {group.map((row) => {
                         const hours = recordHours(row);
                         const focus = row.id === biggest?.id;
                         const demo = row.status === 'claimed';
                         return (
-                          <div
+                          <BarItem
                             key={row.id}
                             data-testid={`deployment-bar-${row.id}`}
                             data-status={row.status}
                             data-series={demo ? 'deployment-demo' : 'deployment-document'}
-                            className="grid gap-y-0.5"
-                          >
-                            <div>{STAGE_NAME[row.id] ?? row.program}</div>
-                            {hours === null ? (
-                              <div className="text-text-dim">{NO_HOURS_NOTE[row.id] ?? row.value}</div>
-                            ) : (
-                              <div className={ROW_GRID}>
-                                <div className="tabular-nums">{hoursLabel(row)}</div>
-                                <div className="relative h-[3px]">
-                                  <div
-                                    data-chart-mark="bar"
-                                    data-chart-role={demo ? 'reference' : 'value'}
-                                    data-chart-emphasis={focus ? 'focus' : 'context'}
-                                    className="absolute inset-y-0 left-0"
-                                    style={{
-                                      ...(demo ? DEMO_BAR : DOCUMENT_BAR),
-                                      width: `${hoursPercent(hours)}%`,
-                                      opacity: focus ? 1 : demo ? 0.8 : 0.5,
-                                    }}
-                                  />
-                                  {focus ? (
-                                    <span
-                                      data-figure-pointer=""
-                                      className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border bg-[var(--paper,var(--color-paper))]"
-                                      style={{ left: `${hoursPercent(hours)}%`, borderColor: 'var(--role-highlight-stage)' }}
-                                    />
-                                  ) : null}
-                                </div>
-                              </div>
-                            )}
-                            {focus ? (
-                              <StageCallout className="mt-1">
+                            name={STAGE_NAME[row.id] ?? row.program}
+                            note={hours === null ? (NO_HOURS_NOTE[row.id] ?? row.value) : focus ? (
+                              <span data-figure-annotation="" style={{ color: 'var(--role-highlight-text)' }}>
                                 {RECORD_NOTE[row.id] ?? `Biggest record: ${hoursLabel(row)}, from ${row.sourceLabel}`}
-                              </StageCallout>
-                            ) : null}
-                          </div>
+                              </span>
+                            ) : undefined}
+                          >
+                            {hours === null ? null : (
+                              <BarCell
+                                words
+                                percent={hoursPercent(hours)}
+                                value={hoursLabel(row)}
+                                room={VALUE_ROOM}
+                                role={demo ? 'reference' : focus ? 'highlight' : 'measurement'}
+                                barStyle={demo ? DEMO_BAR : undefined}
+                              />
+                            )}
+                          </BarItem>
                         );
                       })}
                     </div>
                   );
                 })}
-                <div data-chart-axes="" className={ROW_GRID}>
-                  <div />
-                  <div>
-                    <div className="relative h-2 border-t border-text-dim/60">
-                      {TICKS.map((tick) => (
-                        <span
-                          key={tick.exp}
-                          className="absolute top-0 h-2 w-px -translate-x-1/2 bg-text-dim/60"
-                          style={{ left: `${(tick.exp / DECADES) * 100}%` }}
-                        />
-                      ))}
-                    </div>
-                    <div className="relative h-5 text-text-dim">
-                      {TICKS.filter((tick) => tick.label).map((tick) => (
-                        <span
-                          key={tick.exp}
-                          data-scene-tick=""
-                          className={cx(
-                            'absolute top-0 whitespace-nowrap tabular-nums',
-                            tick.exp === 0 ? '' : '-translate-x-1/2',
-                          )}
-                          style={{ left: `${(tick.exp / DECADES) * 100}%` }}
-                        >
-                          {tick.label}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                <div data-scene-axis="" className="-mt-2 text-right text-text-dim">
-                  hours of work each company reports
+                <div className="-mt-3" style={{ paddingRight: VALUE_ROOM }}>
+                  <BarPlot role={undefined} data-chart={undefined} height={BAR_AXIS_HEIGHT}>
+                    <BarAxis y={0} end={1} ticks={TICKS} title="hours of work each company reports" />
+                  </BarPlot>
                 </div>
               </div>
             </div>

@@ -43,7 +43,7 @@ describe('DatasetRunsHours', () => {
     );
     const caption = container.querySelector('[data-figure-caption]')?.textContent ?? '';
     expect(caption).toBe(
-      "FineART's runs average 2.5 minutes; every other dataset's runs average under 20 seconds.",
+      "By the papers' totals, FineART's runs average 2.5 minutes; every other dataset's runs average under 20 seconds.",
     );
     expect(caption.split(/\s+/).length).toBeLessThanOrEqual(25);
   });

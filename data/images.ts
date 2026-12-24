@@ -104,7 +104,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'paper-figure',
     fullSizeLabel: 'Open all ten scored attempts at full size',
     legalBasis: 'cc-by',
-    attributionText: 'Paper figure: Victor-Louis De Gusseme and colleagues / arXiv. Licence: CC BY 4.0.',
+    attributionText: 'Paper figure: Victor-Louis De Gusseme and colleagues / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/cloth-competition-coverage-2024.jpg',
     alt: 'Ten photographs of two robot arms holding up a blue T-shirt or a checked towel, each labeled with its coverage score from 0.22 to 0.95.',
@@ -128,7 +128,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     id: 'heap-dry-stone-wall-2021',
     figureKind: 'photograph',
     legalBasis: 'cc-by',
-    attributionText: 'Photo: Dominic Jud and colleagues, ETH Zurich / arXiv. Licence: CC BY 4.0.',
+    attributionText: 'Photo: Dominic Jud and colleagues, ETH Zurich / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/heap-dry-stone-wall-2021.jpg',
     alt: 'A yellow walking excavator holds a boulder in its gripper beside a tall dry stone wall it has assembled, with more boulders on the ground.',
@@ -144,7 +144,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     id: 'luo-nist-connector-insertion-2021',
     figureKind: 'photograph',
     legalBasis: 'cc-by',
-    attributionText: 'Photo: Jianlan Luo and colleagues / arXiv. Licence: CC BY 4.0.',
+    attributionText: 'Photo: Jianlan Luo and colleagues / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/luo-nist-connector-insertion-2021.jpg',
     alt: 'A robot arm holds a beige industrial plug, slightly tilted, beside its matching socket on a white NIST assembly task board.',
@@ -160,7 +160,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     id: 'lely-astronaut-milking-2010',
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
-    attributionText: 'Photo: Anoek2012 / Wikimedia Commons. Licence: CC BY-SA 3.0.',
+    attributionText: 'Photo: Anoek2012 / Wikimedia Commons. License: CC BY-SA 3.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/lely-astronaut-milking-2010.jpg',
     alt: 'A cow stands in a red and steel Lely Astronaut milking box while a robot arm works under her and four milking cups hang below the udder.',
@@ -178,7 +178,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'paper-figure',
     fullSizeLabel: 'Open the labeled setup at full size',
     legalBasis: 'cc-by',
-    attributionText: 'Paper figure: Alex S. Huang and colleagues / arXiv. Licence: CC BY 4.0.',
+    attributionText: 'Paper figure: Alex S. Huang and colleagues / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/vla-replica-so101-light-box-2026.jpg',
     alt: 'A black SO-101 arm with a camera on its wrist stands inside a white fabric light box. Labels point to the lights, the camera above, the backdrop and a printed position marker beside the base.',
@@ -193,7 +193,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     id: 'jetson-orin-nx-computex-2025',
     figureKind: 'photograph',
     legalBasis: 'cc-by',
-    attributionText: 'Photo: 4300streetcar / Wikimedia Commons. Licence: CC BY 4.0.',
+    attributionText: 'Photo: 4300streetcar / Wikimedia Commons. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/jetson-orin-nx-computex-2025.jpg',
     alt: 'A small Jetson Orin NX module, with a mirror-like NVIDIA chip at its center and memory chips on either side, plugged into a larger green circuit board.',
@@ -209,7 +209,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'paper-figure',
     fullSizeLabel: 'Open the complete EgoZero overview',
     legalBasis: 'cc-by',
-    attributionText: 'Paper figure: Vincent Liu and colleagues / arXiv. Licence: CC BY 4.0.',
+    attributionText: 'Paper figure: Vincent Liu and colleagues / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/egozero-smart-glasses-2025.jpg',
     alt: 'Four photos show people putting a croissant on a plate in different rooms. Beside them, a white robot arm puts a croissant on a plate, its path shown by three faded copies of the arm.',
@@ -229,7 +229,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'paper-figure',
     fullSizeLabel: 'Open the fingertip marks and force curves at full size',
     legalBasis: 'cc-by',
-    attributionText: 'Paper figure: Jingchao Hou and colleagues / arXiv. Licence: CC BY 4.0.',
+    attributionText: 'Paper figure: Jingchao Hou and colleagues / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/rosetta-touch-ring.png',
     alt: 'A ring pressed against three fingertips leaves a speckled arc, narrow concentric rings and a broad blurred ring. Their measured force curves nearly coincide.',
@@ -249,7 +249,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'paper-figure',
     fullSizeLabel: 'Inspect all seven actions in the original figure',
     legalBasis: 'cc-by',
-    attributionText: 'Paper figure: Sungsu Kim and colleagues / arXiv. Licence: CC BY 4.0.',
+    attributionText: 'Paper figure: Sungsu Kim and colleagues / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/claro-cherry-can.png',
     alt: 'A Franka gripper lifts a pineapple can from the pile. After the tomato sauce can also moves, a green box marks the exposed can of cherries.',
@@ -268,7 +268,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'public-domain',
     attributionText:
-      'Photo: DARPA / Wikimedia Commons. Licence: Public domain.',
+      'Photo: DARPA / Wikimedia Commons. License: Public domain.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/atlas-darpa-frontview-2013.jpg',
     alt: 'The 2013 DARPA Atlas humanoid robot stands facing forward with its exposed metal frame, hydraulic lines, and stereo camera head visible.',
@@ -294,12 +294,12 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'public-domain',
     attributionText:
-      'Photo: NASA / Dominic Hart / Wikimedia Commons. Licence: Public domain.',
+      'Photo: NASA / Dominic Hart / Wikimedia Commons. License: Public domain.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/puma-560-nasa-ames.jpg',
     alt: 'A stroboscopic NASA photograph shows a PUMA 560 robot arm in several successive positions as it moves small parts between fixtures on a table.',
     caption:
-      'A PUMA 560 at NASA Ames, photographed in a stroboscopic exposure as it cycles through its workspace. The six-revolute PUMA layout is the canonical teaching example for the Denavit-Hartenberg convention.',
+      'A PUMA 560 at NASA Ames, photographed in a stroboscopic exposure as it cycles through its workspace. The six-revolute PUMA layout is a common teaching example for the Denavit-Hartenberg convention.',
     sourceName: 'Wikimedia Commons',
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:Puma_Robotic_Arm_-_GPN-2000-001817.jpg',
@@ -317,7 +317,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: ANYbotics / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      'Photo: ANYbotics / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/anymal-anybotics-2022.jpg',
     alt: 'A red and grey ANYmal quadruped robot stands on a metal grate walkway inside an industrial facility, surrounded by pipes and machinery.',
@@ -341,7 +341,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: Ims / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      'Photo: Ims / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/franka-emika-panda-cebit-2017.jpg',
     alt: 'A white seven-axis Franka Emika Panda robot arm mounted on a demonstration table at CeBIT 2017, guided by hand above trays of small parts.',
@@ -365,7 +365,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'original-schematic',
     legalBasis: 'owned',
     attributionText:
-      'Diagram: Robot Wiki contributors / Robot Wiki (original diagram). Licence: CC BY 4.0.',
+      'Diagram: Robot Wiki contributors / Robot Wiki (original diagram). License: CC BY 4.0.',
     preservationPolicy: 'first-party-restyled-semantics-preserved',
     file: '/images/covariate-shift.svg',
     alt: 'Covariate shift: a robot trained on a narrow corridor of demonstrations slips once and drifts outside it.',
@@ -389,7 +389,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'original-schematic',
     legalBasis: 'owned',
     attributionText:
-      'Diagram: Robot Wiki contributors / Robot Wiki (original diagram). Licence: CC BY 4.0.',
+      'Diagram: Robot Wiki contributors / Robot Wiki (original diagram). License: CC BY 4.0.',
     preservationPolicy: 'first-party-restyled-semantics-preserved',
     file: '/images/temporal-ensembling.svg',
     alt: 'Three overlapping plans blend their predictions with illustrative m=0.5 weights 1.00, 0.61, and 0.37.',
@@ -412,7 +412,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open the ALOHA 2 workcell at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Tony Z. Zhao et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Tony Z. Zhao et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/aloha-2-workcell-2024.jpg',
     alt: 'A rendered ALOHA 2 workcell: two pairs of black robot arms facing each other across a table inside an aluminium frame with overhead cameras, with letters A, B and C marking measured segments.',
@@ -442,7 +442,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open the five two-handed tasks at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Tony Z. Zhao et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Tony Z. Zhao et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/aloha-unleashed-tasks-2024.jpg',
     alt: 'Five photographs of ALOHA 2 bimanual robot arms at work, labelled Robot Finger Replace, Shirt Hanging, Gear Insertion, Shoelace Tying and Kitchen Stacking.',
@@ -472,7 +472,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open the two arm setups at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Yuchun Feng et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Yuchun Feng et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/action-space-study-platforms-2026.jpg',
     alt: 'Photographs of two robot platforms, labelled AgileX PiPER Single/Dual Arm Platform and AIRBOT Platform, with arrows marking the head and wrist camera views.',
@@ -502,7 +502,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Inspect the stiffness directions at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Yifan Hou et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Yifan Hou et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/adaptive-compliance-tasks-2024.jpg',
     alt: 'Two photographs, each beside a line drawing: a robot arm pushes a blue box up against a block, with arrows marking a high stiffness K1 and a low stiffness K2, and two arms hold and wipe a white vase, with arrows marking compliance directions.',
@@ -533,7 +533,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open the DROID recording rig at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Alexander Khazatsky et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Alexander Khazatsky et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/droid-robot-platform-2024.jpg',
     alt: 'A labelled photograph of the DROID data collection rig: a Franka Panda arm on a height-adjustable desk with two side-mounted Zed 2 cameras, a wrist camera and an Oculus Quest 2 headset with controllers.',
@@ -562,12 +562,12 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: Firefly4342 / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      'Photo: Firefly4342 / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/navlab-1-5-cmu-2017.jpg',
     alt: 'Five Carnegie Mellon Navlab autonomous research vehicles parked in a row, from the first Navlab van in the back to the Navlab 5 minivan in front.',
     caption:
-      'Behavior cloning began on the road: ALVINN learned to steer the Navlab van by watching a human driver. Navlab 1 (back) through Navlab 5 (front), built at Carnegie Mellon University from 1984 to 1995.',
+      'Behavior cloning took to the road early: ALVINN learned to steer the Navlab van by watching a human driver. Navlab 1 (back) through Navlab 5 (front), built at Carnegie Mellon University from 1984 to 1995.',
     sourceName: 'Wikimedia Commons',
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:Navlab-1-5-autonomous-vehicles.jpg',
@@ -589,7 +589,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Compare the Octo test setups at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Octo Model Team / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Octo Model Team / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/octo-evaluation-setups-2024.jpg',
     alt: 'Nine photographs of robot setups: WidowX BridgeV2, UR5 Tabletop and RT-1 Robot grouped under 0-Shot Evaluation, and Berkeley Insert, Stanford Coffee, CMU Baking, Berkeley Pick-up, Berkeley Coke and Berkeley Bimanual grouped under Finetuning Evaluation.',
@@ -619,7 +619,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Follow the votes through the full-size figure',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Pranav Atreya et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Pranav Atreya et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/roboarena-evaluation-2025.jpg',
     alt: 'A diagram of RoboArena: a pool of generalist policies feeds a ring of photographed robot workstations, each running pairwise comparisons on its own task, which aggregate into a ranked score table.',
@@ -649,7 +649,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open the Apollo and Franka trials at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Gemini Robotics Team / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Gemini Robotics Team / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/gemini-robotics-apollo-franka-2025.jpg',
     alt: 'Two rows of frames: an Apptronik Apollo humanoid robot packs a lunch bag, and a bi-arm industrial Franka setup fits a rubber band around a pulley system.',
@@ -684,7 +684,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     ],
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Open X-Embodiment Collaboration / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Open X-Embodiment Collaboration / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/open-x-embodiment-overview-2023.jpg',
     alt: 'An infographic framed by robot dataset thumbnails reading 1M episodes from 311 scenes, 34 research labs across 21 institutions, 22 embodiments, 527 skills and 60 datasets.',
@@ -713,7 +713,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Trace the EgoScale training stages at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Ruijie Zheng et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Ruijie Zheng et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/egoscale-human-to-robot-2026.jpg',
     alt: 'A three-stage diagram with photographs: egocentric human videos of hands doing chores, paired human and robot play data, and a humanoid robot hand performing dexterous tasks after post-training.',
@@ -744,7 +744,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'See how Phantom replaces the hand at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Marion Lepert et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Marion Lepert et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/phantom-human-video-robot-2025.jpg',
     alt: 'A pipeline of photographs: a human hand demonstrates a task, the hand is inpainted out of the video, a rendered robot gripper is overlaid in its place, and a real robot then performs the task.',
@@ -773,7 +773,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Follow the shirt onto the hanger at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Tony Z. Zhao et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Tony Z. Zhao et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/aloha-unleashed-shirt-rollout-2024.jpg',
     alt: 'Six labelled frames of two robot arms hanging a red shirt: initial state, orient shirt, pick hanger, insert right collar, insert left collar and hang on rack.',
@@ -803,7 +803,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open the objects and depth-camera setup at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Yanjie Ze et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Yanjie Ze et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/dp3-real-robot-setup-2024.jpg',
     alt: 'Two photographs: everyday objects on a wooden table with the letters DP3 spelled out, and a Franka arm with an Allegro hand and a RealSense L515 camera above a table.',
@@ -833,7 +833,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Compare RoboCat’s robot hands at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Konstantinos Bousmalis et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Konstantinos Bousmalis et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/robocat-embodiments-2023.jpg',
     alt: 'Photographs of the robot arms RoboCat controls, each labelled with its action dimensions: Sawyer and Panda arms with parallel grippers seen in training, and a KUKA arm with a three-finger hand held out for fine-tuning.',
@@ -863,7 +863,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open the GR-1 task sequences at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: NVIDIA et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: NVIDIA et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/gr00t-n1-gr1-tasks-2025.jpg',
     alt: 'Rows of frames from a Fourier GR-1 humanoid robot at a wooden table handing objects between its hands, placing a peach in a bin and moving items onto plates and into baskets.',
@@ -894,7 +894,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open the four physical ALOHA tasks at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Moo Jin Kim et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Moo Jin Kim et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/cosmos-policy-aloha-2026.jpg',
     alt: 'Two rows of ALOHA robot frames with arrows between them: putting an object on a plate, folding a shirt, putting candies in a bowl and putting candy in a zip bag.',
@@ -924,7 +924,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Inspect the two grippers at work at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Gemini Robotics Team / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Gemini Robotics Team / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/gemini-robotics-aloha-dexterous-2025.jpg',
     alt: 'Four rows of overhead frames of two robot grippers opening an eyeglasses case, pouring pulses, unfastening a file folder and wrapping a headphone wire on a cluttered table.',
@@ -954,7 +954,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Compare the corrected motions at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Suneel Belkhale et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Suneel Belkhale et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/rt-h-language-corrections-2024.jpg',
     alt: 'Two rows of frames of a robot arm pouring from a paper cup into a bowl and wiping a table with a sponge, each labelled with language motions such as rotate arm left and move arm forward and left.',
@@ -984,7 +984,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Inspect the gripper paths at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Yi Li et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Yi Li et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/hamster-2d-paths-2025.jpg',
     alt: 'Two pairs of photographs of real robot tabletop scenes, each with a coloured path drawn from the gripper towards its target: screwing a light bulb into a lamp, and pushing coloured buttons in order.',
@@ -1015,7 +1015,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open both table setups at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Karl Pertsch et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Karl Pertsch et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/pi0-fast-table-bussing-2025.jpg',
     alt: 'Cups and dishes sit beside a clear tub, with a blue-lined trash bin in front. Dark chopsticks rest across a foil tray in both layouts.',
@@ -1043,7 +1043,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by',
     attributionText:
-      'Photo: Kevin Black et al. / arXiv. Licence: CC BY 4.0.',
+      'Photo: Kevin Black et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/pi06-box-building-2025.jpg',
     alt: 'An overhead view of two robot arms folding a flat cardboard sheet into a box on a table.',
@@ -1071,7 +1071,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by',
     attributionText:
-      'Photo: Kevin Black et al. / arXiv. Licence: CC BY 4.0.',
+      'Photo: Kevin Black et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/pi06-espresso-2025.jpg',
     alt: 'A close view of robot grippers at an espresso station, one holding a portafilter filled with ground coffee next to a tamping stand.',
@@ -1100,7 +1100,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open both laundry setups at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Karl Pertsch et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Karl Pertsch et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/pi0-fast-laundry-folding-2025.jpg',
     alt: 'Two grippers face a table with a laundry basket at its left edge. Folded clothes sit on the table in the first photo. The tabletop is empty in the second.',
@@ -1128,7 +1128,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by',
     attributionText:
-      'Photo: Kevin Black et al. / arXiv. Licence: CC BY 4.0.',
+      'Photo: Kevin Black et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/rtc-candle-lighting-2025.jpg',
     alt: 'A robot gripper holds a freshly struck match above a pie with a candle in it, while a second gripper holds the open matchbox.',
@@ -1156,7 +1156,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by',
     attributionText:
-      'Photo: Auledas / Wikimedia Commons. Licence: CC BY 4.0.',
+      'Photo: Auledas / Wikimedia Commons. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/jetson-agx-orin-auledas-2024.jpg',
     alt: 'An NVIDIA Jetson AGX Orin developer kit, a compact black and silver module with a heat sink, beside its retail box on a white background.',
@@ -1184,7 +1184,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open the four reinforcement-learning tasks at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Jianlan Luo et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Jianlan Luo et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/hil-serl-tasks-2024.jpg',
     alt: 'Four photographs of robot arms whipping a block out of a Jenga tower, flipping an object in a pan, assembling a timing belt and fitting a car dashboard.',
@@ -1215,7 +1215,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Inspect the card insertion at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Wenli Xiao et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Wenli Xiao et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/pld-gpu-insertion-2025.jpg',
     alt: 'Photographs of a Franka arm picking up a blue cube and plugging in a yellow peg, and of bimanual arms inserting a GPU card into a motherboard slot in four stages.',
@@ -1246,7 +1246,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open the eight contact tasks at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Yuhui Chen et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Yuhui Chen et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/conrft-real-world-tasks-2025.jpg',
     alt: 'Eight labelled photographs of a Franka arm picking a banana, a spoon and bread, opening a drawer and a toaster, putting bread in a toaster, inserting a chair wheel and hanging a Chinese knot.',
@@ -1275,7 +1275,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: Theoprakt / Wikimedia Commons. Licence: CC BY-SA 3.0.',
+      'Photo: Theoprakt / Wikimedia Commons. License: CC BY-SA 3.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/puma-500-deutsches-museum.jpg',
     alt: 'A black Unimate PUMA 500 industrial robot arm from 1983 on a museum plinth, beside its Unimation control cabinet and a computer terminal.',
@@ -1303,7 +1303,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Compare the nine DROID settings at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Alexander Khazatsky et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Alexander Khazatsky et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/droid-in-the-wild-scenes-2024.jpg',
     alt: 'A grid of robot camera frames grouped by scene type, showing the same Franka arm working in kitchens, bedrooms, bathrooms, offices, laundry rooms and other real buildings.',
@@ -1333,7 +1333,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Inspect the simulated kitchens at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Soroush Nasiriany et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Soroush Nasiriany et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/robocasa-kitchens-2024.jpg',
     alt: 'A grid of rendered simulated kitchens in different layouts and styles, each with a robot standing among cabinets, counters and appliances.',
@@ -1365,7 +1365,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Compare the predicted and recorded frames at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Danijar Hafner et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Danijar Hafner et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/dreamerv3-open-loop-quadruped-2023.jpg',
     alt: 'Two rows of frames of a simulated four-legged robot, labelled True and Model: two context frames, then open-loop predictions from step 10 to step 50 in which the model row closely tracks the true row.',
@@ -1395,7 +1395,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Inspect the garden rendering at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Bernhard Kerbl et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Bernhard Kerbl et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/gaussian-splatting-garden-2023.jpg',
     alt: 'A photorealistic rendered view of a garden: a round wooden table with a vase on it, a paved patio, shrubs and a brick wall.',
@@ -1426,7 +1426,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open the grid of starting states at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Nicklas Hansen et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Nicklas Hansen et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/tdmpc2-task-grid-2023.jpg',
     alt: 'A grid of rendered simulation tasks: red robot arms reaching, pushing and opening objects on tables, articulated stick figures on checkered floors, and robotic hands manipulating objects.',
@@ -1455,7 +1455,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by',
     attributionText:
-      'Photo: Philipp Wu et al. / arXiv. Licence: CC BY 4.0.',
+      'Photo: Philipp Wu et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/daydreamer-ur5-pick-place-2022.jpg',
     alt: 'A UR5 robot arm with a black gripper above two bins on a table, with three coloured balls in the bins and a colourful picture behind them.',
@@ -1484,7 +1484,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by',
     attributionText:
-      'Photo: Philipp Wu et al. / arXiv. Licence: CC BY 4.0.',
+      'Photo: Philipp Wu et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/daydreamer-a1-rollover-2022.jpg',
     alt: 'A black and yellow Unitree A1 quadruped robot lying on its side on a grey floor, legs bent, with a cable trailing behind it.',
@@ -1513,7 +1513,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open the generated robot scenes at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Byeongguk Jeon et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Byeongguk Jeon et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/roboworld-synthetic-scenes-2026.jpg',
     alt: 'Two real tabletop robot images with instructions, wipe the table and remove the bowl from the plate, each turned into a row of generated frames set in a spacecraft interior and a disaster site, with a generalist robot policy acting in the loop.',
@@ -1544,7 +1544,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Compare GR-1’s predictions with the recordings at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Hongtao Wu et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Hongtao Wu et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/gr1-video-prediction-2023.jpg',
     alt: 'Three pairs of frame strips for the instructions grasp the blue block and rotate it right, put the broccoli onto the plate, and open the drawer; green-framed ground-truth frames sit above blue-framed predicted frames.',
@@ -1574,12 +1574,12 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open the GR-2 test setups at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Chi-Lam Cheang et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Chi-Lam Cheang et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/gr2-multitask-settings-2024.jpg',
     alt: 'Four groups of tabletop photographs of a robot arm among household objects, labelled Basic Settings, Unseen Backgrounds, Unseen Environments and Unseen Manipulation.',
     caption:
-      'GR-2 pre-trains on web-scale video, then fine-tunes on robot data to generate video and predict actions, with 97.7% average success across more than 100 tasks. Its test settings run from basic scenes to unseen backgrounds and environments.',
+      'GR-2 pre-trains on web-scale video, then fine-tunes on robot data to generate video and predict actions, with 97.7% success on 105 tasks in the simplest setting. Its test settings run from basic scenes to unseen backgrounds and environments.',
     sourceName: 'arXiv',
     sourceUrl:
       'https://arxiv.org/abs/2410.06158',
@@ -1605,7 +1605,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Inspect the object after contact at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Byeongguk Jeon et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Byeongguk Jeon et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/roboworld-contact-failures-2026.jpg',
     alt: 'Three blocks of generated video frames of a robot gripper and objects, each with its instruction and a short evaluator note; after contact, the manipulated object breaks apart or turns into a yellow smear.',
@@ -1636,7 +1636,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Compare the start and goal images at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Mido Assran et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Mido Assran et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/vjepa2-pick-place-goals-2025.jpg',
     alt: 'A grid of five rows of camera frames of a white Franka robot arm on a cluttered lab bench, in columns labelled Start Frame, Subgoal 1, Subgoal 2 and Goal Frame, as the arm picks up a cup and places it.',
@@ -1667,7 +1667,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open the V-JEPA 2 training diagram at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Mido Assran et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Mido Assran et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/vjepa2-overview-2025.jpg',
     alt: 'A flow diagram: internet video and images feed video pretraining of V-JEPA 2, which branches to language alignment, attentive probe training and, with robot data of states and actions, action-conditioned post-training for planning and robot manipulation.',
@@ -1697,7 +1697,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Compare SIMPLER’s real and simulated workspaces at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Xuanlin Li et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Xuanlin Li et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/simpler-real-vs-sim-2024.jpg',
     alt: 'Two panels: real robot evaluation, labelled expensive, slow and difficult to reproduce, with photographs of a robot arm at a table; and simulated evaluation, labelled cheap, scalable and fully reproducible, with matching simulated views.',
@@ -1727,7 +1727,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Inspect how the BAIR predictions drift at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Byeongguk Jeon et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Byeongguk Jeon et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/roboworld-bair-forcing-2026.jpg',
     alt: 'A grid of video frames of a robot arm pushing objects at steps 0, 8, 14, 21 and 29, with rows for ground truth and five rollout methods; red boxes mark misaligned and blurred frames, and the last row is marked aligned.',
@@ -1758,7 +1758,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open the RoboCasa object collection at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Soroush Nasiriany et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Soroush Nasiriany et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/robocasa-object-library-2024.jpg',
     alt: 'A rendered kitchen table crowded with hundreds of 3D objects: fruit, vegetables, meat, bottles, cans, cups, cookware and packaged food.',
@@ -1788,7 +1788,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open the simulated assembly tasks at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: NVIDIA et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: NVIDIA et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/isaac-lab-assembly-sim-2025.jpg',
     alt: 'Rows of identical simulated white robot arms on grey tables, each with a small green part to assemble, with two insets enlarging a gear and a peg.',
@@ -1819,7 +1819,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Inspect the finished physical assemblies at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: NVIDIA et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: NVIDIA et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/isaac-lab-assembly-real-2025.jpg',
     alt: 'A white robot arm with a gripper above a plate of parts, labelled Robot Setup, beside a grid of close-up photographs of green parts inserted into black fixtures, labelled Successful Assemblies.',
@@ -1851,7 +1851,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: Auledas / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      'Photo: Auledas / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/ur16e-cobot-arm-2020.jpg',
     alt: 'A grey and light blue Universal Robots UR16e arm with six revolute joints, folded over a perforated steel table beside its controller box and a touchscreen teach pendant.',
@@ -1876,7 +1876,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by',
     attributionText:
-      'Photo: Steve Jurvetson / Wikimedia Commons. Licence: CC BY 2.0.',
+      'Photo: Steve Jurvetson / Wikimedia Commons. License: CC BY 2.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/pr2-willow-garage-2010.jpg',
     alt: 'A white two-armed PR2 robot stands at a round red table in an office, reaching toward small objects, with a whiteboard and computer monitors behind it.',
@@ -1900,7 +1900,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'public-domain',
     attributionText:
-      'Photo: U.S. Department of Defense / Wikimedia Commons. Licence: Public domain.',
+      'Photo: U.S. Department of Defense / Wikimedia Commons. License: Public domain.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/atlas-vrc-simulation-2013.jpg',
     alt: 'A simulated black Atlas humanoid robot stands at a table in a grey virtual warehouse, holding a red hose toward a green valve wheel on a wall.',
@@ -1925,7 +1925,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by',
     attributionText:
-      'Photo: Clem Rutter / Wikimedia Commons. Licence: CC BY 3.0.',
+      'Photo: Clem Rutter / Wikimedia Commons. License: CC BY 3.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/centrifugal-governor-queen-street-mill.jpg',
     alt: 'A cast-iron centrifugal governor: two heavy balls hang from arms on a vertical spindle topped by a coiled spring, linked by levers toward the engine valve gear.',
@@ -1948,7 +1948,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     id: 'atlas-darpa-testing-2013',
     figureKind: 'photograph',
     legalBasis: 'public-domain',
-    attributionText: 'Photo: DARPA / Wikimedia Commons. Licence: Public domain.',
+    attributionText: 'Photo: DARPA / Wikimedia Commons. License: Public domain.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/atlas-darpa-testing-2013.jpg',
     alt: 'The hydraulic Atlas humanoid robot stands in a lab during testing, with its exposed metal frame, hoses and sensor head visible and its forearms ending without hands.',
@@ -1974,7 +1974,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: Scailyna / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      'Photo: Scailyna / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/baxter-rethink-innorobo-2015.jpg',
     alt: 'A Rethink Robotics Baxter, a two-armed red and black robot with a screen showing cartoon eyes, stands at a trade-show booth.',
@@ -1999,7 +1999,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: ArnoldReinhold / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      'Photo: ArnoldReinhold / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/apollo-imu-draper-2019.jpg',
     alt: 'An Apollo inertial measurement unit on display with its round outer case open, showing the gimballed stable platform with its gyroscopes and accelerometers inside.',
@@ -2023,7 +2023,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     id: 'apollo-guidance-computer-dsky',
     figureKind: 'photograph',
     legalBasis: 'public-domain',
-    attributionText: 'Photo: NASA / Wikimedia Commons. Licence: Public domain.',
+    attributionText: 'Photo: NASA / Wikimedia Commons. License: Public domain.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/apollo-guidance-computer-dsky.jpg',
     alt: 'The Apollo Guidance Computer, a flat gold-coloured metal case, beside its display and keyboard unit with a numeric keypad and status lights, on a blue background.',
@@ -2047,7 +2047,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: Jiuguang Wang / Wikimedia Commons. Licence: CC BY-SA 2.0.',
+      'Photo: Jiuguang Wang / Wikimedia Commons. License: CC BY-SA 2.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/care-o-bot-grasping-2010.jpg',
     alt: 'A Care-O-bot service robot with a white and dark grey body extends an orange jointed arm and a multi-fingered hand to grasp a white cylinder on a folding table.',
@@ -2072,7 +2072,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: NearEMPTiness / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      'Photo: NearEMPTiness / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/schunk-svh-five-finger-hand.jpg',
     alt: 'A black five-fingered Schunk SVH robot hand silhouetted against a window, fingers spread, with the joints and links of each finger visible.',
@@ -2097,7 +2097,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: Marc Auledas / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      'Photo: Marc Auledas / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/realsense-d435-depth-camera.jpg',
     alt: 'An Intel RealSense D435 depth camera, a slim grey bar with two infrared lenses, a projector window and a colour camera, mounted on a small tripod.',
@@ -2122,7 +2122,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'public-domain',
     attributionText:
-      'Photo: Evan-Amos / Wikimedia Commons. Licence: Public domain.',
+      'Photo: Evan-Amos / Wikimedia Commons. License: Public domain.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/kinect-xbox-one-sensor.jpg',
     alt: 'A black Kinect for Xbox One sensor bar, angled on a white background, with its camera window at one end and a ventilation grille along its top.',
@@ -2144,7 +2144,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: FanchonH / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      'Photo: FanchonH / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/leica-laser-tracker-ats600.jpg',
     alt: 'A white and black Leica laser tracker on a tripod aims a red laser line at the inside of a large rust-coloured steel ring in a factory hall.',
@@ -2170,7 +2170,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: Gustavo A. Casañ / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      'Photo: Gustavo A. Casañ / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/baxter-gripper-wrist-camera.jpg',
     alt: "Close view of a red Baxter robot arm's wrist, with a small camera lens above a two-finger parallel gripper, in an office with computers behind it.",
@@ -2195,7 +2195,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by',
     attributionText:
-      'Photo: Timothy Vollmer / Wikimedia Commons. Licence: CC BY 2.0.',
+      'Photo: Timothy Vollmer / Wikimedia Commons. License: CC BY 2.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/pr2-maker-faire-2011.jpg',
     alt: 'A white two-armed PR2 robot with raised grippers stands at a Maker Faire booth under banners for PR2, TurtleBot and ROS.',
@@ -2218,7 +2218,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'public-domain',
     attributionText:
-      'Photo: U.S. Army / Luke J. Allen / Wikimedia Commons. Licence: Public domain.',
+      'Photo: U.S. Army / Luke J. Allen / Wikimedia Commons. License: Public domain.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/clearpath-jackal-ugv-2020.jpg',
     alt: 'A small black and yellow four-wheeled Clearpath Jackal ground robot with a cylindrical lidar and cameras on its top deck, parked on gravel.',
@@ -2242,7 +2242,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by',
     attributionText:
-      'Photo: Daniel L. Lu / Wikimedia Commons. Licence: CC BY 4.0.',
+      'Photo: Daniel L. Lu / Wikimedia Commons. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/ouster-lidar-point-cloud-sf.jpg',
     alt: 'An oblique overhead view of a city intersection drawn entirely in coloured lidar points, with building facades, parked cars and road markings in purple, pink and orange on black.',
@@ -2268,7 +2268,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: Antonio Roberts / Wikimedia Commons. Licence: CC BY-SA 2.0.',
+      'Photo: Antonio Roberts / Wikimedia Commons. License: CC BY-SA 2.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/kinect-xbox-360-sensor.jpg',
     alt: 'A black Kinect for Xbox 360 sensor bar on its pivoting stand, lying on a green cutting mat with its cables coiled beside it.',
@@ -2293,7 +2293,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by',
     attributionText:
-      'Photo: Steve Jurvetson / Wikimedia Commons. Licence: CC BY 2.0.',
+      'Photo: Steve Jurvetson / Wikimedia Commons. License: CC BY 2.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/velodyne-hdl64-lidar-2009.jpg',
     alt: 'A Velodyne HDL-64E lidar spinning on a car roof, its cylindrical housing blurred by rotation, above a yellow laser warning label.',
@@ -2318,7 +2318,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: Damian B Oh / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      'Photo: Damian B Oh / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/atlas-electric-hyundai-goyang-2026.jpg',
     alt: 'The electric Atlas humanoid by Boston Dynamics, grey and white with a round head and slim jointed limbs, stands on display in a showroom.',
@@ -2344,7 +2344,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: Applearts123 / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      'Photo: Applearts123 / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/motion-capture-session-hyderabad-2026.jpg',
     alt: 'Performers in black motion capture suits dotted with reflective markers stand in a studio capture volume ringed by cameras, seen mostly from behind.',
@@ -2370,7 +2370,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by',
     attributionText:
-      'Photo: RuinDig/Yuki Uchida / Wikimedia Commons. Licence: CC BY 4.0.',
+      'Photo: RuinDig/Yuki Uchida / Wikimedia Commons. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/unitree-robots-japan-mobility-show-2025.jpg',
     alt: 'Unitree robots on a dark exhibition stand: a silver humanoid hangs from a lifting hoist in front, a G1 humanoid with a glowing blue face ring stands behind it, and a quadruped sits on the right.',
@@ -2395,7 +2395,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: Jonte / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      'Photo: Jonte / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/spot-boston-dynamics-2023.jpg',
     alt: 'A yellow and black Boston Dynamics Spot quadruped walks along a gravel path through a forest.',
@@ -2420,7 +2420,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'public-domain',
     attributionText:
-      'Photo: Eadweard Muybridge / Wikimedia Commons. Licence: Public domain.',
+      'Photo: Eadweard Muybridge / Wikimedia Commons. License: Public domain.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/horse-in-motion-muybridge-1878.jpg',
     alt: 'A card of twelve sequential silhouette photographs of a horse and rider at a gallop, taken by Eadweard Muybridge in 1878, with printed text beneath the frames.',
@@ -2448,7 +2448,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: Oregon State University / Wikimedia Commons. Licence: CC BY-SA 2.0.',
+      'Photo: Oregon State University / Wikimedia Commons. License: CC BY-SA 2.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/cassie-oregon-state-2017.jpg',
     alt: 'Cassie, a bipedal robot with backward-bending legs and no upper body, walks along a forest path while a researcher follows with a handheld controller.',
@@ -2473,7 +2473,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: Cvoellmy / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      'Photo: Cvoellmy / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/anymal-x-offshore-stairs-2022.jpg',
     alt: 'An ANYmal X quadruped robot climbs down a steel staircase on an offshore platform, surrounded by railings and industrial piping.',
@@ -2498,7 +2498,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: Richard Greenhill and Hugo Elias, Shadow Robot Company / Wikimedia Commons. Licence: CC BY-SA 3.0.',
+      'Photo: Richard Greenhill and Hugo Elias, Shadow Robot Company / Wikimedia Commons. License: CC BY-SA 3.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/shadow-hand-lightbulb-2007.jpg',
     alt: 'The Shadow Dexterous Hand, a humanlike robot hand with visible joints and tendons, holds a light bulb between its fingertips.',
@@ -2525,7 +2525,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open the parallel Shadow Hand simulations at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Viktor Makoviychuk et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Viktor Makoviychuk et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/isaac-gym-shadow-hand-envs-2021.jpg',
     alt: 'A rendered Shadow Hand holding a cube in the foreground, with rows of identical hand and object environments receding behind it across a grey checkered floor.',
@@ -2552,7 +2552,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open the MuJoCo Playground robots at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Kevin Zakka et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Kevin Zakka et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/mujoco-playground-environments-2025.jpg',
     alt: 'Rendered robots from MuJoCo Playground arranged together: a Berkeley Humanoid, Unitree Go1 and G1, a LEAP hand and a Franka arm.',
@@ -2578,7 +2578,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by',
     attributionText:
-      'Photo: Gabriel B. Margolis et al. / arXiv. Licence: CC BY 4.0.',
+      'Photo: Gabriel B. Margolis et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/mini-cheetah-spin-rapid-locomotion-2022.jpg',
     alt: 'The MIT Mini Cheetah, a small silver quadruped on a safety tether, spins in place on foam floor mats, its legs blurred by motion.',
@@ -2604,7 +2604,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Compare the stairs and slopes at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Viktor Makoviychuk et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Viktor Makoviychuk et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/isaac-gym-anymal-terrain-2021.jpg',
     alt: 'A rendered grid of terrain tiles with stairs, slopes and rough ground, covered with many ANYmal quadrupeds training at once against a black background.',
@@ -2629,7 +2629,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by',
     attributionText:
-      'Photo: Philipp Wu et al. / arXiv. Licence: CC BY 4.0.',
+      'Photo: Philipp Wu et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/daydreamer-a1-push-recovery-2022.jpg',
     alt: 'Overlaid frames show a Unitree A1 quadruped on a lab floor being pushed with a long tube and keeping or regaining its footing.',
@@ -2656,7 +2656,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open the parallel Allegro hand simulations at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Viktor Makoviychuk et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Viktor Makoviychuk et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/isaac-gym-allegro-envs-2021.jpg',
     alt: 'Rendered Allegro robot hands, each turning a cube, repeated across a large grid of parallel simulation environments on a grey checkered floor.',
@@ -2681,7 +2681,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Inspect the TriFinger arena at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Viktor Makoviychuk et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Viktor Makoviychuk et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/isaac-gym-trifinger-env-2021.jpg',
     alt: 'A rendered TriFinger robot: three robotic fingers mounted above a round, walled arena push a cube toward a target pose.',
@@ -2706,7 +2706,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Compare the camera-matching stages at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Xuanlin Li et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Xuanlin Li et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/simpler-visual-matching-2024.jpg',
     alt: 'Three robot scenes in four columns labelled Real, Raw Sim, Sim plus Green Screen, and Sim plus Green Screen plus Texture Matching; the simulated views grow closer to the real camera images from left to right.',
@@ -2732,7 +2732,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by',
     attributionText:
-      'Photo: Viktor Makoviychuk et al. / arXiv. Licence: CC BY 4.0.',
+      'Photo: Viktor Makoviychuk et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/isaac-gym-anymal-real-stairs-2021.jpg',
     alt: 'A red and black ANYmal quadruped climbs a short flight of carpeted steps inside an office building, with wooden blocks on the floor nearby.',
@@ -2757,7 +2757,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by',
     attributionText:
-      'Photo: Kevin Zakka et al. / arXiv. Licence: CC BY 4.0.',
+      'Photo: Kevin Zakka et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/mujoco-playground-franka-block-2025.jpg',
     alt: 'A real Franka Emika Panda arm with a Robotiq gripper pushes a foam yoga block across a table toward a marked goal region.',
@@ -2783,7 +2783,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     id: 'amazon-swindon-slam-line-2025',
     figureKind: 'photograph',
     legalBasis: 'cc-by',
-    attributionText: 'Photo: Auledas / Wikimedia Commons. Licence: CC BY 4.0.',
+    attributionText: 'Photo: Auledas / Wikimedia Commons. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/amazon-swindon-slam-line-2025.jpg',
     alt: "A scan, label, apply and manifest machine straddling a parcel conveyor inside Amazon's Swindon fulfilment centre, with label printers mounted above the belt inside a yellow guard frame.",
@@ -2810,12 +2810,12 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'public-domain',
     attributionText:
-      'Photo: Ulf Klingström / Wikimedia Commons. Licence: Public domain.',
+      'Photo: Ulf Klingström / Wikimedia Commons. License: Public domain.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/tesla-optimus-stockholm-2024.jpg',
     alt: 'Two silver and black Tesla Optimus humanoid robots standing on round black pedestals in a white-walled showroom.',
     caption:
-      "Two Tesla Optimus humanoids on display in Stockholm in 2024. Tesla's 2026 updates list both of its Optimus production lines as still under construction.",
+      "Two Tesla Optimus humanoids on display in Stockholm in 2024. Tesla's third-quarter 2026 update reports production in Fremont and a Texas line still under construction.",
     sourceName: 'Wikimedia Commons',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:StockholmOptimus01.jpg',
     creator: 'Ulf Klingström',
@@ -2835,7 +2835,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by',
     attributionText:
-      'Photo: Sylvain Kalache / Wikimedia Commons. Licence: CC BY 2.0.',
+      'Photo: Sylvain Kalache / Wikimedia Commons. License: CC BY 2.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/asimo-miraikan-2016.jpg',
     alt: "Honda's white ASIMO humanoid robot standing on a polished floor beneath the large suspended globe display at Miraikan, Tokyo.",
@@ -2862,7 +2862,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by',
     attributionText:
-      'Photo: Kārlis Dambrāns / Wikimedia Commons. Licence: CC BY 2.0.',
+      'Photo: Kārlis Dambrāns / Wikimedia Commons. License: CC BY 2.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/roomba-870-2014.jpg',
     alt: 'A round grey and black iRobot Roomba 870 robot vacuum cleaner on a light wooden floor.',
@@ -2889,7 +2889,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by',
     attributionText:
-      'Photo: RuinDig/Yuki Uchida / Wikimedia Commons. Licence: CC BY 4.0.',
+      'Photo: RuinDig/Yuki Uchida / Wikimedia Commons. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/unitree-g1-stage-japan-mobility-2025.jpg',
     alt: 'On a dark, spotlit stage, a Unitree G1 humanoid, a black four-legged FOX robot and a small Unitree Go2 robot dog stand in a row on a white floor.',
@@ -2916,7 +2916,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     id: 'amazon-drive-unit-2023',
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
-    attributionText: 'Photo: Geni / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+    attributionText: 'Photo: Geni / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/amazon-drive-unit-2023.jpg',
     alt: 'An orange Amazon warehouse drive unit, a low square wheeled robot with a black circular lifting plate on top, standing on display.',
@@ -2943,7 +2943,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: XELA Robotics / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      'Photo: XELA Robotics / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/uskin-tactile-allegro-hand-2021.jpg',
     alt: 'A four-fingered Allegro robot hand on a white background, every finger segment and fingertip covered in soft black tactile sensor pads.',
@@ -2972,7 +2972,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Inspect the gloves, hands and cameras at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Dantong Niu et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Dantong Niu et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/t-rex-bimanual-tactile-setup-2026.jpg',
     alt: 'A white bimanual robot with two dexterous hands at a wooden table, shown from the front and the side, with callouts for its head camera and wrist cameras and, at left, the Manus gloves, Vive trackers and laptop controller used to teleoperate it.',
@@ -3001,12 +3001,12 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Follow one cube turn at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Yutong Liang et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Yutong Liang et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/fingr-cube-layer-turn-2026.jpg',
     alt: "Six photographs of one robotic hand and a 2×2×2 cube, labelled Pick up, then Start, Turn, Complete and Reset for one 90-degree layer turn, then Solved.",
     caption:
-      'FINGR picks up a 2×2×2 cube, turns one layer at a time inside a single real hand and resets its fingers between turns until the cube is solved.',
+      'FINGR picks up a 2×2×2 cube, turns one layer at a time inside a single real hand and resets its fingers between turns. Nine of ten solves also used one regrasp against the table.',
     sourceName: 'arXiv',
     sourceUrl: 'https://arxiv.org/abs/2609.33973',
     creator: 'Yutong Liang et al.',
@@ -3028,7 +3028,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Compare the three kitchen trials at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Alexander Khazatsky et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Alexander Khazatsky et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/droid-cook-lentils-rollouts-2024.jpg',
     alt: 'A grid of robot camera frames in a home kitchen: rows labelled DROID (ours), OXE and No Co-Train, columns labelled Remove Lid, Pick up Lentils, Pour Lentils and Turn on Stove, each frame outlined green for success or red for failure.',
@@ -3057,7 +3057,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Compare EgoScale’s two robot hands at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Ruijie Zheng et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Ruijie Zheng et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/egoscale-robot-platforms-2026.jpg',
     alt: 'Two humanoid robots side by side: a Galaxea R1 Pro labelled 22-dof Sharpa Hand and a Unitree G1 labelled 7-dof Tri-finger Hand, with lines to the OAK-D-Wide head camera and OAK-1-Wide wrist cameras each carries.',
@@ -3086,12 +3086,12 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: WireCrafters / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      'Photo: WireCrafters / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/robotic-welding-cell-guarding-2014.jpg',
     alt: 'A robotic welding cell on a factory floor, seen from above, enclosed by red weld curtains and yellow and black guard posts.',
     caption:
-      'A robotic weld cell behind machine guarding and weld curtains. Fencing people out is the oldest safeguard; robots that work without a fence use one of four collaborative modes.',
+      'A robotic weld cell behind machine guarding and weld curtains. Fencing people out is the oldest safeguard; ISO/TS 15066 sets out four modes for robots that share space with people.',
     sourceName: 'Wikimedia Commons',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Robotic_Welding_Cell.jpg',
     creator: 'WireCrafters',
@@ -3112,7 +3112,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: Stahlkocher / Wikimedia Commons. Licence: CC BY-SA 3.0.',
+      'Photo: Stahlkocher / Wikimedia Commons. License: CC BY-SA 3.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/emergency-stop-siemens-2006.jpg',
     alt: 'A red mushroom-head Siemens emergency-stop button on a round yellow collar, set into a dark machine-control panel beside a keypad.',
@@ -3140,12 +3140,12 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Inspect the five bending segments at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Zijian Cai et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Zijian Cai et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/wcbf-hyper-redundant-robot-2026.jpg',
     alt: 'Photograph of a slender robot of white frames linked by pairs of flexible racks, curving across a black background, with labels for Fixed Base, PLA Racks, Embedded Motor and Lighthouse Deck.',
     caption:
-      "Cai and colleagues' hyper-redundant robot: five segments that extend and bend as their motors drive paired flexible racks. Weighted barrier functions kept it clear of obstacles while correcting its tracking.",
+      "Cai and colleagues' hyper-redundant robot: five segments that extend and bend as their motors drive paired flexible racks. Weighted barrier functions corrected its tracking, but it still entered the safety margin in tracking tests.",
     sourceName: 'arXiv',
     sourceUrl: 'https://arxiv.org/abs/2609.24062',
     creator: 'Zijian Cai et al.',
@@ -3170,7 +3170,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Inspect the two bowl choices at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Allen Z. Ren et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Allen Z. Ren et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/knowno-ask-for-help-2023.jpg',
     alt: 'Three-column diagram: a person asks a robot arm to put the bowl in the microwave; the planner scores four next steps, conformal prediction keeps two above its threshold, and the robot asks which one, plastic or metal; photos at right show the test environments.',
@@ -3198,7 +3198,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     id: 'waymo-jaguar-ipace-san-francisco-2023',
     figureKind: 'photograph',
     legalBasis: 'cc-by',
-    attributionText: 'Photo: Dllu / Wikimedia Commons. Licence: CC BY 4.0.',
+    attributionText: 'Photo: Dllu / Wikimedia Commons. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/waymo-jaguar-ipace-san-francisco-2023.jpg',
     alt: 'A white Waymo Jaguar I-Pace with a roof-mounted sensor dome and sensor pods on its fenders driving through a San Francisco intersection, the downtown skyline behind it and nobody in the driver’s seat.',
@@ -3222,7 +3222,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     id: 'waymo-roof-sensor-suite-2025',
     figureKind: 'photograph',
     legalBasis: 'cc-by',
-    attributionText: 'Photo: 9yz / Wikimedia Commons. Licence: CC BY 4.0.',
+    attributionText: 'Photo: 9yz / Wikimedia Commons. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/waymo-roof-sensor-suite-2025.jpg',
     alt: 'Close-up of the roof of a white Waymo Jaguar I-Pace: a domed lidar housing on a raised black mount, ringed by smaller camera and radar windows.',
@@ -3247,7 +3247,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by',
     attributionText:
-      'Photo: Steve Jurvetson / Wikimedia Commons. Licence: CC BY 2.0.',
+      'Photo: Steve Jurvetson / Wikimedia Commons. License: CC BY 2.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/cmu-boss-urban-challenge-winner.jpg',
     alt: "Front view of Carnegie Mellon's Boss, a black Chevrolet Tahoe numbered 19, with a rack of lidar and camera sensors on its roof and more sensors on its bumper, on display in a darkened hall.",
@@ -3273,7 +3273,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: Commanderbryce / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      'Photo: Commanderbryce / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/racing-quadrotor-minion-220-2016.jpg',
     alt: 'A small racing quadrotor on a wooden table: a bare carbon frame with four orange propellers, a green flight-controller board, a battery strapped on top and a forward-facing camera.',
@@ -3296,7 +3296,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     id: 'dji-mavic-pro-in-flight',
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
-    attributionText: 'Photo: Sinky / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+    attributionText: 'Photo: Sinky / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/dji-mavic-pro-in-flight.jpg',
     alt: 'A grey DJI Mavic Pro quadcopter hovering against a cloudy sky, propellers blurred, its camera hanging below the front of the body.',
@@ -3319,7 +3319,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     id: 'perseverance-selfie-rochette-2021',
     figureKind: 'photograph',
     legalBasis: 'public-domain',
-    attributionText: 'Photo: NASA / Wikimedia Commons. Licence: Public domain.',
+    attributionText: 'Photo: NASA / Wikimedia Commons. License: Public domain.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/perseverance-selfie-rochette-2021.jpg',
     alt: "NASA's Perseverance rover on reddish Martian ground, its mast camera head raised, beside a flat rock with two small drill holes, under a hazy orange sky.",
@@ -3343,7 +3343,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'public-domain',
     attributionText:
-      'Photo: NASA/JPL-Caltech/ASU/MSSS / Wikimedia Commons. Licence: Public domain.',
+      'Photo: NASA/JPL-Caltech/ASU/MSSS / Wikimedia Commons. License: Public domain.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/ingenuity-mastcam-z-closeup-2021.jpg',
     alt: 'The Ingenuity helicopter standing on four thin legs on rust-coloured Martian soil, its two stacked rotors and the solar panel on top casting a long shadow.',
@@ -3366,7 +3366,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     id: 'moxie-installation-perseverance-2020',
     figureKind: 'photograph',
     legalBasis: 'public-domain',
-    attributionText: 'Photo: NASA / Wikimedia Commons. Licence: Public domain.',
+    attributionText: 'Photo: NASA / Wikimedia Commons. License: Public domain.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/moxie-installation-perseverance-2020.jpg',
     alt: 'Technicians in white cleanroom suits lower a gold-coloured box, the MOXIE oxygen experiment, into the open chassis of the Perseverance rover in a clean room.',
@@ -3389,7 +3389,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     id: 'dextre-canadarm2-iss-2017',
     figureKind: 'photograph',
     legalBasis: 'public-domain',
-    attributionText: 'Photo: NASA / Wikimedia Commons. Licence: Public domain.',
+    attributionText: 'Photo: NASA / Wikimedia Commons. License: Public domain.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/dextre-canadarm2-iss-2017.jpg',
     alt: 'The two-armed Dextre robot hanging from the end of the long white Canadarm2 outside the International Space Station, with solar arrays and the black of space behind.',
@@ -3413,7 +3413,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: Alvarogarciamd / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      'Photo: Alvarogarciamd / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/da-vinci-xi-patient-cart-2018.jpg',
     alt: 'A white da Vinci Xi patient-side cart in a hospital room, four jointed instrument arms hanging from an overhead boom on a wheeled base.',
@@ -3437,7 +3437,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: A.BourgeoisP / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      'Photo: A.BourgeoisP / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/da-vinci-xi-surgeon-console-vesoul-2023.jpg',
     alt: 'The front of a da Vinci Xi surgeon console: two eyepieces of the stereo viewer above a pair of hand controllers, with an armrest and touch panel below.',
@@ -3466,7 +3466,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open the eight gripper-camera views at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Fanqi Lin et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Fanqi Lin et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/umi-test-environments-2024.jpg',
     alt: "Eight round fisheye views from a gripper's camera, each a different office or meeting-room table with a mug or bottle in front of the gripper's purple and white jaws.",
@@ -3496,7 +3496,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Open all seven BridgeData tasks at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Moo Jin Kim et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Moo Jin Kim et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/bridgedata-v2-sink-tasks-2023.jpg',
     alt: 'Two starting views from the same toy sink. The open gripper hangs over a carrot in one and an eggplant in the other.',
@@ -3532,7 +3532,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Compare the LIBERO task suites at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Bo Liu et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Bo Liu et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/libero-benchmark-overview-2023.jpg',
     alt: 'The LIBERO overview: rendered scenes of a simulated robot arm at kitchen tables in four suites labelled LIBERO-Spatial, LIBERO-Object, LIBERO-Goal and LIBERO-100 around a procedural-generation step, above five research questions such as distribution shift and task ordering.',
@@ -3559,7 +3559,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'public-domain',
     attributionText:
-      'Photo: National Institute of Standards and Technology / Wikimedia Commons. Licence: Public domain.',
+      'Photo: National Institute of Standards and Technology / Wikimedia Commons. License: Public domain.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/nist-dexterous-manipulation-testbed-2013.jpg',
     alt: 'An orange robot arm with grey joints holds a cast-metal part in a three-fingered robotic hand, against a plain grey backdrop.',
@@ -3592,7 +3592,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: BMW Werk Leipzig / Wikimedia Commons. Licence: CC BY-SA 2.0.',
+      'Photo: BMW Werk Leipzig / Wikimedia Commons. License: CC BY-SA 2.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/bmw-leipzig-body-shop-spot-welding-2005.jpg',
     alt: 'Orange KUKA industrial robot arms with welding guns surround a bare metal car body shell on a body-shop line at the BMW plant in Leipzig, with more robots in the hall behind.',
@@ -3622,7 +3622,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by-sa',
     attributionText:
-      'Photo: Techwords / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      'Photo: Techwords / Wikimedia Commons. License: CC BY-SA 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/ocado-warehouse-grid-bots-2017.jpg',
     alt: 'Boxy white robots with blue tops run on the rails of an aluminium storage grid that fills an Ocado warehouse hall; one robot on the left is blurred by motion.',
@@ -3651,7 +3651,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'public-domain',
     attributionText:
-      'Photo: KUKA Roboter GmbH / Wikimedia Commons. Licence: Public domain.',
+      'Photo: KUKA Roboter GmbH / Wikimedia Commons. License: Public domain.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/kuka-bread-palletizing-bakery-2005.jpg',
     alt: 'Orange KUKA robot arms inside a wire-mesh safety fence lift yellow crates of bread from a roller conveyor and stack them in tall piles, in a bakery hall.',
@@ -3681,7 +3681,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Follow the OpenVLA training diagram at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Moo Jin Kim et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Moo Jin Kim et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/openvla-overview-2024.jpg',
     alt: 'The OpenVLA overview figure: a montage labelled 970k Robot Episodes feeds a vision-language-action model built on Llama 2 7B, above photos of three robots it controls, a WidowX at a toy sink, a mobile robot by an apple and a banana, and a Franka with a dustpan.',
@@ -3707,7 +3707,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Inspect the projected arm outlines at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Alexander Khazatsky et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Alexander Khazatsky et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/droid-camera-calibration-2024.jpg',
     alt: 'A grid of DROID camera frames from different scenes, each with a purple mask of the robot arm rendered over the real arm in the image.',
@@ -3732,7 +3732,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     figureKind: 'photograph',
     legalBasis: 'cc-by',
     attributionText:
-      'Photo: Idaho National Laboratory / Wikimedia Commons. Licence: CC BY 2.0.',
+      'Photo: Idaho National Laboratory / Wikimedia Commons. License: CC BY 2.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/inl-hot-cell-manipulators-2006.jpg',
     alt: 'Seen from behind, a researcher holds the handle of a master-slave manipulator below a thick leaded-glass hot-cell window lit yellow from inside.',
@@ -3765,7 +3765,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     fullSizeLabel: 'Compare the four handheld grippers at full size',
     legalBasis: 'cc-by',
     attributionText:
-      'Paper figure: Fanqi Lin et al. / arXiv. Licence: CC BY 4.0.',
+      'Paper figure: Fanqi Lin et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/umi-handheld-grippers-2024.jpg',
     alt: 'Four UMI handheld grippers in a row on a white background, each a white 3D-printed body with purple parallel jaws and a black GoPro camera mounted on top.',

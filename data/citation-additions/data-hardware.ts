@@ -86,7 +86,7 @@ export const ADDITIONS: Citation[] = [
   },
   {
     id: 'bd-atlas-sequencing-2026', title: 'Actions and Agents for Long-Horizon Work',
-    authors: ['Boston Dynamics'],
+    authors: ['Alberto Rodriguez'],
     year: 2026, venue: 'Boston Dynamics, 16 December', type: 'blog',
     url: 'https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/',
   },
@@ -496,7 +496,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'rosetta-touch-2026', title: 'Rosetta Touch: a force-matched tactile dataset across sensors',
     authors: ['Jingchao Hou', 'Gabriele M. Caddeo', 'Pasquale Marra', 'Francesco Donato', 'Raffaello Camoriano', 'Lorenzo Natale'],
-    year: 2026, arxiv: '2611.41552', url: 'https://arxiv.org/abs/2611.41552v1', type: 'paper',
+    year: 2026, arxiv: '2611.41552', url: 'https://arxiv.org/abs/2611.41552v2', type: 'paper',
   },
   {
     id: 'heir-intent-2026', title: 'HEIR: Harness Egocentric Intent for Human-Robot Interactions',
@@ -915,7 +915,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'aero-hand-licences-2026',
     title: 'Aero Hand Open Licensing Guide', authors: ['Chestnut Robotics'], year: 2026,
-    venue: 'Hardware and software licences, revision 7bb2f23',
+    venue: 'Hardware and software licenses, revision 7bb2f23',
     url: 'https://github.com/Chestnut-Robotics/aero-hand-open/blob/7bb2f23485a7d440960c21046da642de132b7745/LICENSE.md', type: 'docs',
   },
   {

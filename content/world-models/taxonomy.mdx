@@ -5,7 +5,7 @@ domain: world-models
 slug: taxonomy
 order: 1
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-24"
 citations:
   - robotzero-2026
   - deep-visual-foresight-2016
@@ -43,10 +43,14 @@ citations:
   - worldlabs-taxonomy-2026
   - genie-4-2026
   - gr00t-2-2026
-  - nvidia-corl-gr00t-2-2026
+  - gr00t-2-whitepaper-2026
   - runway-praxis-1-open-2026
   - gpwm-2026
   - sigma-lewm-2026
+  - simple-wam-2026
+  - robolab-2026
+  - vjepa2-repo-2026
+  - google-genie-4-gemini-api-2026
 seeAlso:
   - "world-models/generative-video"
   - "world-models/generative-sim"
@@ -56,26 +60,28 @@ seeAlso:
 import { WmTaxonomyTable } from '@/components/mdx/wm-taxonomy-table';
 import { WmDisambiguator } from '@/components/interactive/wm-disambiguator';
 
-A <Term id="world-model">world model</Term> predicts the next state of the world from the current state and an action, such as where a cup goes when a gripper pushes it. The prediction can be an image, a set of numbers or an object's new position. A robot uses it to plan, practice in imagination and test policies <Cite id="world-model-survey-2026" />.
+A <Term id="world-model">world model</Term> predicts the next state of the world from the current state and an action, such as where a cup goes when pushed. The prediction can be an image, a set of numbers or an object's new position. A robot uses it to plan, practice in imagination and test policies <Cite id="world-model-survey-2026" />.
 
 <Image id="dreamerv3-open-loop-quadruped-2023" />
 
-## A world model imagines one step at a time
+<span id="a-world-model-imagines-one-step-at-a-time" />
 
-Each prediction can be the starting point for the next action, so predictions chain into longer rollouts. In Ha and Schmidhuber's 2018 experiment, a controller practiced dodging fireballs inside a learned model, then played the original video game <Cite id="ha-world-models-2018" />. World Labs distinguishes a renderer that shows a view, a simulator that predicts a change and a planner that chooses a move <Cite id="worldlabs-taxonomy-2026" />.
+## A world model chains its predictions
+
+Each prediction can be the starting point for the next action, so predictions chain into longer rollouts. In Ha and Schmidhuber's 2018 experiment, a controller practiced dodging fireballs inside a learned model, then played the original video game <Cite id="ha-world-models-2018" />.
 
 <WmDisambiguator className="my-6" />
 
 <span id="the-functional-cut" />
 ## A model counts only if it predicts the effect of actions
 
-If the predicted cup slides left whichever push the robot makes, the forecast cannot tell a planner which push to choose. Two 2026 robotics surveys define a world model by this dependence on the action. Plausible future images alone do not qualify <Cite id="world-model-survey-2026" /> <Cite id="manip-wm-survey-2026" />.
+If the predicted cup slides left whichever push the robot makes, the forecast cannot tell a planner which push to choose. Two 2026 robotics surveys define a world model by this dependence on the action. Plausible future images alone do not qualify <Cite id="world-model-survey-2026" /> <Cite id="manip-wm-survey-2026" />. World Labs uses the term more broadly, for renderers that output views, simulators that output the world's state and planners that output actions <Cite id="worldlabs-taxonomy-2026" />.
 
 ## A physics engine counts; a photo twin does not
 
 The MuJoCo physics engine is hand-written, but given a state and an action it predicts the next state <Cite id="mujoco-2012" />. Both TD-MPC2 and classical <Term id="mpc">model-predictive control (MPC)</Term> methods use models to simulate the consequences of candidate actions, and then perform the action that looks best.
 
-<Term id="gaussian-splatting">3D Gaussian Splatting</Term> (3DGS) learns a 3D representation from photos that can be rendered photorealistically from any viewpoint <Cite id="3dgs-2023" />. It predicts only appearance. To simulate dynamics, PhysGaussian <Cite id="physgaussian-2023" /> and World Labs' Marble rely on an attached physics engine; Marble describes its collision meshes as "intended for coarse physics simulation" <Cite id="marble-2025" />. See also [generative simulation](/world-models/generative-sim/).
+<Term id="gaussian-splatting">3D Gaussian Splatting</Term> (3DGS) learns a 3D representation from photos that can be rendered in high quality from new viewpoints the photos cover well <Cite id="3dgs-2023" />. It predicts only appearance. PhysGaussian adds dynamics by moving the Gaussians with a built-in physics solver <Cite id="physgaussian-2023" />. World Labs' Marble instead exports collision meshes that a physics engine can use <Cite id="worldlabs-taxonomy-2026" />, "intended for coarse physics simulation" <Cite id="marble-2025" />. See also [generative simulation](/world-models/generative-sim/).
 
 <Image id="gaussian-splatting-garden-2023" />
 
@@ -85,6 +91,8 @@ The MuJoCo physics engine is hand-written, but given a state and an action it pr
 
 <WmTaxonomyTable className="my-6 wide-measure" />
 
+Code and trained weights can be downloaded for TD-MPC2 <Cite id="tdmpc2-2023" />, V-JEPA 2-AC <Cite id="vjepa2-repo-2026" />, Cosmos 3 <Cite id="cosmos-3-2026" /> and Runway's Praxis-1 <Cite id="runway-praxis-1-open-2026" />, among others. Developers reach Genie 4 through Google's Gemini API instead <Cite id="google-genie-4-gemini-api-2026" />.
+
 ### Latent dynamics: predict a compact state, dream in it
 
 Dreamer-style methods compress images into a <Term id="latent-dynamics">latent</Term> state, learn how it changes, and train policies mostly on imagined rollouts. Using one set of hyperparameters, DreamerV3 handled more than 150 tasks <Cite id="dreamerv3-2023" />.
@@ -93,7 +101,7 @@ DreamerV3 collected diamonds in Minecraft <Cite id="dreamerv3-nature-2025" />. D
 
 ### Decoder-free latent: no image, just value
 
-TD-MPC2 predicts next latent states along with rewards and <Term id="value-function">value</Term> estimates. During planning, TD-MPC2 samples action sequences and rolls them out in the learned model. One 317-million-parameter agent learned 80 tasks across different robot embodiments <Cite id="tdmpc2-2023" />.
+TD-MPC2 predicts next latent states along with rewards and <Term id="value-function">value</Term> estimates. During planning, TD-MPC2 samples action sequences and rolls them out in the learned model. One 317-million-parameter agent learned 80 simulated tasks across different robot embodiments <Cite id="tdmpc2-2023" />.
 
 ### Generative video: predict the pixels
 
@@ -105,19 +113,19 @@ Genie 4 adds audio and accepts controls from Gemini <Cite id="genie-4-2026" />. 
 
 A joint-embedding predictive architecture (JEPA) predicts an abstract description of the future, keeping a moving object's path and ignoring each leaf on a tree <Cite id="vjepa2-2025" />. V-JEPA 2 trained on more than a million hours of unlabeled video, then on less than 62 hours of robot video. Its action-conditioned version picked and placed objects zero-shot in two unseen labs <Cite id="vjepa2-2025" />.
 
-V-JEPA predicts features of hidden parts of a video <Cite id="vjepa-2024" />. LeWorldModel learns its features and its predictor together from pixels <Cite id="leworldmodel-2026" />. Σ-LeWM uses an information measure to shape the learned representation <Cite id="sigma-lewm-2026" />. See [JEPA](/world-models/jepa/).
+The original V-JEPA predicts features of hidden parts of a video, without actions <Cite id="vjepa-2024" />. LeWorldModel learns its features and its predictor together from pixels <Cite id="leworldmodel-2026" />. Σ-LeWM uses an information measure to shape the learned representation <Cite id="sigma-lewm-2026" />. See [JEPA](/world-models/jepa/).
 
 ### World-action models: imagine and act in one network
 
-A [world-action model](/world-models/world-action-models/) (WAM) fine-tunes a pretrained video model to predict robot actions and future frames <Cite id="nvidia-wam-blog-2026" />. In contrast to a [VLA](/manipulation/vla-models/), a vision-language-action policy, it learns the dynamics of the physical world <Cite id="dreamzero-2026" />.
+A [world-action model](/world-models/world-action-models/) (WAM) usually fine-tunes a pretrained video model to output robot actions and to predict or represent how the scene changes <Cite id="nvidia-wam-blog-2026" />. In contrast to a [VLA](/manipulation/vla-models/), a vision-language-action policy, it learns the dynamics of the physical world <Cite id="dreamzero-2026" />.
 
 | Model | Result |
 | --- | --- |
 | DreamZero, 14B parameters | Controls real robots 7 times a second; more than doubles leading VLAs' generalization <Cite id="dreamzero-2026" /> |
-| WorldVLA | Predicting actions and frames together improves both <Cite id="worldvla-2025" /> |
-| Fast-WAM | Competitive when it skips imagination at test time; drops sharply without video in training <Cite id="fast-wam-2026" /> |
-| GR00T 2 (Nov 2026) | 71% on 50 new tasks after one demonstration, 95% after five <Cite id="nvidia-corl-gr00t-2-2026" />, on tasks chosen because five sufficed <Cite id="gr00t-2-2026" /> |
-| Praxis-1 (Runway, open weights) | 46.2% on RoboLab-120 against 28.0% for π0.5 <Cite id="runway-praxis-1-open-2026" /> |
+| WorldVLA | In simulation, predicting actions and frames together improves the actions and the longer videos <Cite id="worldvla-2025" /> |
+| Fast-WAM | Competitive when it skips imagination at test time; drops sharply without video in training <Cite id="fast-wam-2026" />. A later matched test found that skipping hurts on changed scenes and new tasks <Cite id="simple-wam-2026" /> |
+| GR00T 2 (Nov 2026) | NVIDIA reports 71% on 50 real tasks new to the robot after one demonstration each, 95% after five <Cite id="gr00t-2-2026" />. All were chosen from tasks where five sufficed <Cite id="gr00t-2-whitepaper-2026" /> |
+| Praxis-1 (Runway, open weights) | Runway reports 46.2% against 28.0% for π0.5 <Cite id="runway-praxis-1-open-2026" /> on RoboLab-120, a simulated benchmark <Cite id="robolab-2026" /> |
 
 <Image id="cosmos-policy-aloha-2026" />
 
@@ -131,10 +139,10 @@ Structured world models predict objects, 3D points or facts such as "the cup is 
 | --- | --- | --- |
 | Interaction Networks, 2016 | Object graphs | Orbits and collisions <Cite id="interaction-networks-2016" /> |
 | OccWorld | Occupied space around a car | The car's path and surrounding 3D occupancy together, on recorded nuScenes drives <Cite id="occworld-2023" /> |
-| PointWorld | 3D point motion | 0.1 s per step, fast enough to steer a real arm without demonstrations <Cite id="pointworld-2026" /> |
-| GPWM (Nov 2026) | Particles | 31% lower error than the best prior learned model in six domains <Cite id="gpwm-2026" /> |
+| PointWorld | 3D point motion | Predicts ten steps in 0.1 s; plans a real arm's moves in a few seconds, without demonstrations <Cite id="pointworld-2026" /> |
+| GPWM (Nov 2026) | Particles | Error 31% lower on average than the best prior learned model, across six simulated domains <Cite id="gpwm-2026" /> |
 | Learned symbolic operators | Facts | "A lossy abstraction of the transition model" <Cite id="symbolic-operators-2021" /> |
-| VisualPredicator | Facts it invents | Generalizes better to unfamiliar tasks <Cite id="visualpredicator-2024" /> |
+| VisualPredicator | Facts it invents | Generalizes better to unfamiliar simulated tasks <Cite id="visualpredicator-2024" /> |
 
 </RowComparison>
 
@@ -142,12 +150,12 @@ Structured world models predict objects, 3D points or facts such as "the cup is 
 <span id="video-models-serve-evaluation-and-data-latent-models-plan-without-images" />
 ## Predicted video can plan, rank policies or supply data
 
-In Deep Visual Foresight, a robot tried candidate pushes in its video model and chose the one that moved a designated image point toward the target. It acted, took a fresh camera image and planned again <Cite id="deep-visual-foresight-2016" />.
+In Deep Visual Foresight, a robot tried pushes in its video model and chose the one that moved a designated image point toward the target. It acted, took a fresh camera image and planned again <Cite id="deep-visual-foresight-2016" />.
 
-Other experiments use predicted video to evaluate a policy or supply training examples. A Veo-based evaluator compared its rankings with more than 1,600 physical trials <Cite id="veo-world-simulator-2025" />. Interactive World Simulator data trained policies about as well as recorded data <Cite id="interactive-world-simulator-2026" />.
+Other experiments use predicted video to evaluate a policy or supply training examples. A Veo-based evaluator compared its rankings with more than 1,600 physical trials <Cite id="veo-world-simulator-2025" />. Interactive World Simulator data trained two policies about as well as recorded data. A third, π0.5, averaged 73.1% when trained on generated data, against 88.8% on recorded data <Cite id="interactive-world-simulator-2026" />.
 
 <span id="what-did-robotzero-select" />
-RobotZero predicts both video and contact from a starting view and a proposed body movement. Adapted with human hand recordings, the same weights ran on five robot setups <Cite id="robotzero-2026" />.
+RobotZero predicts both video and contact from a starting view and a proposed body movement. Adapted with human hand recordings, the same weights predicted video of five robot setups from recorded motion <Cite id="robotzero-2026" />.
 
 On six simulated kitchen tasks, the team replayed 590 recorded attempts in 59 groups of ten candidate motions. A judge watched four-second video predictions and picked one candidate per group, assessing contact from the video alone. That tests selection from a fixed set; closed-loop control would send the chosen move to the robot and plan again <Cite id="robotzero-2026" />.
 
@@ -159,7 +167,7 @@ On six simulated kitchen tasks, the team replayed 590 recorded attempts in 59 gr
 | Ranking | Does the model order policies as real trials do? | Compare the order from predicted videos with the order from measured trials <Cite id="veo-world-simulator-2025" />. |
 | Transfer | Repeat both on new objects, contacts, viewpoints and horizons | Video models trained on simple physics failed outside their training range <Cite id="video-physical-law-2024" /> |
 
-Visual quality is the least important criterion: in six video generation models, physical understanding was "severely limited, and unrelated to visual realism" <Cite id="physics-iq-2025" />.
+Visual quality matters least: in a 2025 test of six video generation models, physical understanding was "severely limited, and unrelated to visual realism" <Cite id="physics-iq-2025" />.
 
 The [evaluation article](/world-models/evaluation/) gives the full test protocol.
 

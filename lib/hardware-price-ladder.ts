@@ -9,8 +9,8 @@ import type { HardwareEntry } from '../data/schemas/hardware.ts';
  *
  * Guide prices left off, and why:
  * - Parts lists, not prices: SO-101 self-build, Koch v1.1, LEAP Hand.
- * - Reported by others, not by the maker: Noetix Bumi (press), GelSight
- *   Mini and DIGIT (a review article).
+ * - Reported by others, not by the maker: Noetix Bumi (press).
+ * - Sensors, which have no strip: GelSight Mini and DIGIT.
  * - No price in the guide: ALOHA 2, Franka Panda, the hands sold with a
  *   robot, Digit 360, AnySkin, the GPUs, and the humanoids below.
  */
@@ -41,7 +41,7 @@ const POINTS: readonly LadderPoint[] = [
   { rowId: 'solo-ai', label: 'Solo AI', row: 'arm', end: 'low', citationId: 'trossen-ai-2026' },
   { rowId: 'stationary-ai', label: 'Stationary AI', row: 'arm', end: 'low', citationId: 'trossen-ai-2026' },
   { rowId: 'mobile-ai', label: 'Mobile AI', row: 'arm', end: 'low', citationId: 'trossen-ai-2026' },
-  { rowId: 'reachy-2', label: 'Reachy 2', row: 'arm', end: 'low', citationId: 'hf-pollen-acquisition-2025' },
+  { rowId: 'reachy-2', label: 'Reachy 2', row: 'humanoid', end: 'low', citationId: 'hf-pollen-acquisition-2025' },
   { rowId: 'ff-nova', label: 'FF Nova', row: 'humanoid', end: 'low', citationId: 'ff-nova-2026' },
   { rowId: 'unitree-r1', label: 'Unitree R1 Air', row: 'humanoid', end: 'low', citationId: 'unitree-r1-2026' },
   { rowId: 'unitree-r1', label: 'Unitree R1', row: 'humanoid', end: 'high', citationId: 'unitree-r1-2026' },

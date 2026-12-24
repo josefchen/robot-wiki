@@ -5,7 +5,7 @@ domain: manipulation
 slug: cross-embodiment
 order: 11
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-24"
 citations:
   - legato-2025
   - act-aloha-2023
@@ -18,6 +18,7 @@ citations:
   - isaac-gr00t-repo-2026
   - egoscale-2026
   - pi-human-to-robot-2025
+  - human-to-robot-emergence-2025
   - morphometric-imitation-2026
   - remix-2024
   - crossformer-2024
@@ -53,12 +54,10 @@ citations:
   - open-humanwam-2026
   - human-1m-100k-2026
   - umi-2024
-  - dexumi-2025
   - droid-2024
   - bridgedata-v2-2023
   - pi05-2025
   - libero-2023
-  - nvidia-corl-gr00t-2-2026
 seeAlso:
   - "data-hardware/teleop-rigs"
   - "frontier/dexterity"
@@ -69,7 +68,7 @@ import { HandMotionShare } from '@/components/interactive/hand-motion-share';
 
 import { CrossEmbodimentStrategies } from '@/components/interactive/cross-embodiment-strategies';
 
-<Term id="cross-embodiment">Cross-embodiment learning</Term> trains one policy on data from robots with different joints, controls and cameras, or from people, and transfers it to bodies it has not seen. Open X-Embodiment pooled data from 22 robot types <Cite id="open-x-embodiment-2023" />. Human video adds a body whose actions must be estimated <Cite id="egoscale-2026" />.
+<Term id="cross-embodiment">Cross-embodiment learning</Term> trains one policy on data from robots with different joints, controls and cameras, or from people, and transfers it to new bodies. Open X-Embodiment pooled data from 22 robot types <Cite id="open-x-embodiment-2023" />. Human video adds a body whose actions must be estimated <Cite id="egoscale-2026" />.
 
 <Image id="open-x-embodiment-overview-2023" />
 
@@ -100,13 +99,13 @@ In simulation, with 150 teleoperated lid-closing demonstrations per robot, the P
 
 | Source | Hours |
 | --- | --- |
-| First-person human video | 402,730, of which 100,000 are open <Cite id="human-1m-100k-2026" /> |
+| First-person human video | 402,730, filtered from the million-hour Human-1M, of which 100,000 hours are open <Cite id="human-1m-100k-2026" /> |
 | Robot teleoperation | 23,500 |
 | Handheld UMI gripper <Cite id="umi-2024" /> | 10,184 |
 
-Open datasets such as DROID <Cite id="droid-2024" /> and Bridge <Cite id="bridgedata-v2-2023" /> add 9.1% more timesteps to π0's 10,000 hours of robot data <Cite id="pi0-2024" />.
+Open datasets such as DROID <Cite id="droid-2024" /> and Bridge <Cite id="bridgedata-v2-2023" /> make up 9.1% of π0's training timesteps, beside its own 10,000 hours <Cite id="pi0-2024" />.
 
-[Data quality](/data-hardware/data-bottleneck/) varies. Moritz Reuss called OXE "mostly low-quality data" in 2025 <Cite id="oxe-quality-critique-2026" />. Re-Mix learns a dataset mixture that beats size-proportional sampling by 38% on average <Cite id="remix-2024" />. In TRI's study of 89 policies, co-training across robots improved generalization to new conditions and tasks <Cite id="lbm-cotraining-2026" />.
+[Data quality](/data-hardware/data-bottleneck/) varies. Moritz Reuss called Open X-Embodiment "mostly low-quality data" in 2025 <Cite id="oxe-quality-critique-2026" />. Re-Mix learns a dataset mixture that beats size-proportional sampling by 38% on average <Cite id="remix-2024" />. In TRI's study of 89 policies, co-training across robots improved generalization to new conditions and tasks <Cite id="lbm-cotraining-2026" />.
 
 ## One action format for many bodies
 
@@ -120,6 +119,8 @@ A gripper and a humanoid hand need different commands. π0 pads every action to 
 | X-VLA <Cite id="x-vla-2025" /> | A learned prompt per data source tells the model which robot it is reading |
 | LAP <Cite id="lap-2026" /> | Low-level actions as words: over 50% average zero-shot success on unseen robots, about twice the strongest prior <Term id="vision-language-action-model">VLAs</Term> |
 | CIALLO <Cite id="ciallo-2026" /> | Adapts from one recording of 10 seconds or less; beat fully fine-tuned π0 on two real arms, 76.7% to 70.0%, with 20 demonstrations per task |
+
+Without fine-tuning, five released VLA checkpoints scored zero on LAP's three unseen single-arm robots, so its twofold lead is over models its authors retrained. The tasks were simple; for harder ones, such as folding a towel, LAP itself still needed fine-tuning <Cite id="lap-2026" />.
 
 <span id="what-transferred-from-a-ground-robot-to-a-quadcopter" />
 
@@ -153,13 +154,13 @@ A latent action is a learned code for the change between two video frames. LAPA 
 
 | Model | Result |
 | --- | --- |
-| Multi-view latent action model <Cite id="multiview-lam-2026" /> | A second camera was worth more than four extra embodiments; 20% gain on hardware from human-hand demonstrations, over 850 rollouts |
+| Multi-view latent action model <Cite id="multiview-lam-2026" /> | A second camera beat four extra embodiments in simulation; human-hand demonstrations added 20 points on hardware, over 850 rollouts |
 | Latent Action Diffusion <Cite id="latent-action-diffusion-2025" /> | Aligns human-hand, robot-hand and gripper actions |
-| LAC-WM <Cite id="lac-wm-2026" /> | A world model on shared latent actions picks a VLA's chunks: 82.4% to 92.0% on five unseen LIBERO tasks <Cite id="libero-2023" /> |
+| LAC-WM <Cite id="lac-wm-2026" /> | A world model on shared latent actions picks a VLA's chunks: 92.0% on five unseen simulated LIBERO tasks <Cite id="libero-2023" />, against 82.4% with explicit actions |
 
 ## Recipes for learning from people
 
-EgoMimic used the same model of glasses for the human view and the robot's main camera, and learned from tracked hand positions and robot end-effector positions <Cite id="egomimic-2024" />. Physical Intelligence co-trained π0.5 <Cite id="pi05-2025" /> on human data, with 3D hand positions as actions, and task-relevant robot data. It reports about twice the performance on four tasks demonstrated only by people <Cite id="pi-human-to-robot-2025" />.
+EgoMimic used the same model of glasses for the human view and the robot's main camera. It learned from tracked hand positions and robot end-effector positions <Cite id="egomimic-2024" />. Physical Intelligence co-trained π0.5 <Cite id="pi05-2025" /> on human data, with 3D hand positions as actions, and task-relevant robot data. It reports about twice the performance on four tests where the home, objects or task appeared only in the human data <Cite id="pi-human-to-robot-2025" /> <Cite id="human-to-robot-emergence-2025" />.
 
 <Image id="phantom-human-video-robot-2025" />
 
@@ -168,21 +169,21 @@ EgoScale works best with a stage on aligned human and robot data between human-v
 | Recipe | Result |
 | --- | --- |
 | H-RDT <Cite id="h-rdt-2025" /> | Adapts a human-video model through modular action layers |
-| EgoBridge <Cite id="egobridge-2025" /> | Aligns human and robot representations: 44% absolute gain |
+| EgoBridge <Cite id="egobridge-2025" /> | Aligns human and robot representations: gains of 7 to 44 points in real-robot success |
 | Open-HumanWAM <Cite id="open-humanwam-2026" /> | 50,000 hours of first-person video; simulated success rises log-linearly with hours |
 | EgoLAP <Cite id="egolap-2026" /> | Shared language-action chain for human and robot trajectories: 80.1% mean task progress on two-armed YAM robots |
 
-## Human video alone can teach robots
+## Human data can replace many robot demonstrations
 
 | System | Result |
 | --- | --- |
 | Phantom <Cite id="phantom-2025" /> | No robot data: paints out the human arm, overlays a rendered robot, up to 92% zero-shot success |
 | Masquerade <Cite id="masquerade-2026" /> | Everyday human video turned into robot video, plus 50 [robot demonstrations](/data-hardware/teleop-rigs/) per task: 5 to 6 times the baselines |
-| Helix 2.5 <Cite id="helix-2-5-2026" /> | Index human-video pretraining lifted zero-shot success in 30 unseen homes from 9% to 56%, per Figure |
-| GEN-1 <Cite id="generalist-gen1-2026" /> | Pretrains on over half a million hours from wearables alone |
+| Helix 2.5 <Cite id="helix-2-5-2026" /> | With the same task fine-tuning, Index human-video pretraining lifted success in 30 unseen homes from 9% to 56%, per Figure |
+| GEN-1 <Cite id="generalist-gen1-2026" /> | Pretrains on over half a million hours from wearables alone, then adapts with about one hour of robot data for each task shown, per Generalist |
 
-In GR00T 2 tests, a two-handed robot taught only by people wearing gloves lined a funnel with filter paper in 65% of attempts. A YAM arm trained only on UMI or DexUMI <Cite id="dexumi-2025" /> data sorted 86% of conveyor objects, against 28% for GR00T 1.7 and 0% for π0.5 <Cite id="gr00t-2-2026" /> <Cite id="nvidia-corl-gr00t-2-2026" />.
+In GR00T 2 tests, a two-handed robot shown the task only by people wearing gloves lined a funnel with filter paper in 65% of attempts. A YAM arm whose sorting demonstrations came only from a handheld UMI gripper sorted 86% of conveyor objects. Both policies also trained on data from their own robot, with no demonstrations of these tasks. The same sorting test gave 28% for GR00T 1.7 and 0% for π0.5 <Cite id="gr00t-2-2026" />.
 
 ## More bodies beat more data per body
 
-Across about 1,000 generated walking bodies, adding bodies generalized more broadly than adding data per body <Cite id="embodiment-scaling-2025" />. Skild reported training on 100,000 simulated robots and testing zero-shot on new ones <Cite id="skild-omni-bodied-2025" />. Its Steel solver simulates mixed bodies and tasks at 13.0 times the peak throughput of PhysX <Cite id="skild-steel-2026" />.
+Across about 1,000 generated walking bodies, adding bodies generalized more broadly than adding data per body <Cite id="embodiment-scaling-2025" />. Skild reported training on 100,000 simulated robots and testing zero-shot on new ones <Cite id="skild-omni-bodied-2025" />. It says its Steel solver simulates mixed bodies and tasks at 9.2 to 13.0 times the peak throughput of PhysX <Cite id="skild-steel-2026" />.

@@ -224,6 +224,40 @@ export const MOTION_CLIPS: Record<string, MotionClip> = {
       "text": "/clips/foot-slip.txt"
     },
   },
+  'loop-map': {
+    id: 'loop-map',
+    title: "How one recognized door straightens a whole map",
+    kicker: "Loop closure, a whole drive",
+    headline: "One recognized door pulls a bent map straight",
+    route: '/classical/slam-and-localization',
+    teaches: "Small errors add up as a robot drives, and seeing one known place again pulls the whole map back into line.",
+    status: 'illustrative',
+    statusNote: "Illustrative: a simulated drive, not measured on hardware.",
+    width: 1280,
+    height: 720,
+    durationMs: 19900,
+    beats: [
+    { caption: "Seen from above, a robot maps a ring of corridors.", durationMs: 3400 },
+    { caption: "It measures each turn a little short, so its map and where it thinks it is drift off the real walls.", durationMs: 6500 },
+    { caption: "Back at the start, it draws the same door again, more than two meters away.", durationMs: 4600 },
+    { caption: "Once it recognizes the door, it closes the gap, and the whole map straightens.", durationMs: 5400 },
+    ],
+    method: [
+      "A seeded simulation (seed 5). The robot drives once around a building 24 meters long and passes its start again, 63 meters in all. The clip plays the drive about six times faster than a robot rolling at one meter a second.",
+      "The robot tracks itself by its wheels alone. Every turn is measured 5 percent short, with small random errors in heading and distance on top. Each dot is the end of one ray from its lidar, a laser scanner. The dots, the robot and its path are all drawn where the robot believes they are, so it seems to drive through the real walls. It is drawn about twice life size. Many real systems also match each scan to earlier ones, so they drift more slowly.",
+      "On its second pass the robot measures its place against the door it has already mapped. A pose graph holds every place the robot passed, joined by the steps it measured. The door adds one more link, and least squares then moves the places until the links fit together as well as they can. The picture passes through 20 solved graphs, each with the door's link closed a little further. Before the correction the map draws the two sightings of the door 2.4 meters apart, and after it about 4 centimeters apart.",
+      "The map comes back this closely because the simulated error sits in the turns, where the solver expects it. The robot's average position error falls from 1.4 meters to 5 centimeters. When the solver doubts every step equally, the same door still closes the gap, but the average error stays near half a meter and places end up as much as a meter off. Closing a loop makes a map agree with itself, which is not the same as making it true.",
+      "The clip takes for granted that the robot recognizes the right door. A false match would bend the map instead. It is silent; its captions and the transcript carry the words.",
+    ],
+    textAlternative: "Illustrative clip, 19.9 seconds: a floor plan of a ring of corridors around a closed block, seen from above, with the real walls drawn as dashed lines. A round robot starts at the lower left, beside a door into the block, and drives counterclockwise. A gray patch around it shows what it sees, and dots mark the walls of its own map. The robot and its path are drawn where it believes it is. At first the dots lie on the dashed lines. After each corner the map and the robot turn further away from the real walls. Back at the start, the map draws the same door a second time, up and to the left of the first. Both doors turn blue, joined by a line marked 2.4 m apart. The line then shrinks to nothing and the map straightens with it, until the dots lie on the real walls all the way round. A note under the map's name reads: fixed by one door. The old bent map stays behind in pale gray, marked before. Simulated drive, not measured on hardware.",
+    files: {
+      "webm": "/clips/loop-map.webm",
+      "mp4": "/clips/loop-map.mp4",
+      "poster": "/clips/loop-map.png",
+      "vtt": "/clips/loop-map.vtt",
+      "text": "/clips/loop-map.txt"
+    },
+  },
 };
 
 export function getMotionClip(id: string): MotionClip {

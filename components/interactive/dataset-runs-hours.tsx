@@ -85,7 +85,7 @@ const RUN_RATIO = Math.round(MOST_RUNS.runs / LONG.runs);
 const shortest = Math.min(...OTHERS.map(secondsPerRun));
 const longestOther = Math.max(...OTHERS.map(secondsPerRun));
 
-const CAPTION = `FineART's runs average ${runLengthInWords(secondsPerRun(LONG))}; every other dataset's runs average under 20 seconds.`;
+const CAPTION = `By the papers' totals, FineART's runs average ${runLengthInWords(secondsPerRun(LONG))}; every other dataset's runs average under 20 seconds.`;
 
 const DESCRIPTION = `${MOST_RUNS.label} has about ${RUN_RATIO} times as many runs as ${LONG.label} and ${(MOST_RUNS.hours / LONG.hours).toFixed(1)} times as many hours. A ${LONG.label} run averages ${runLengthInWords(secondsPerRun(LONG))}. The other four datasets average ${Math.round(shortest)} to ${Math.round(longestOther)} seconds per run.`;
 

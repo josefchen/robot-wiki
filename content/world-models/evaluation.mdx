@@ -6,7 +6,7 @@ slug: evaluation
 order: 7
 status: published
 datePublished: "2026-08-24"
-lastReviewed: "2026-12-18"
+lastReviewed: "2026-12-24"
 citations:
   - twintrial-2026
   - gripworld-2026
@@ -45,8 +45,7 @@ citations:
   - simuguard-2026
   - worldecho-2026
   - physcanvas-2026
-  - runway-praxis-1-open-2026
-  - gr00t-2-whitepaper-2026
+  - robolab-leaderboard-2026
   - robofqe-2026
   - wam-best-of-n-2026
   - wevo-2026
@@ -70,7 +69,7 @@ World-model evaluation tests what a <Term id="world-model">world model</Term> ca
 
 The central pitfall is action indifference: predicted futures look realistic while disregarding the influence of the action. In closed-loop task completion, controllability mattered more than visual quality <Cite id="world-in-world-2025" />, and a 2026 survey ranks it above plausibility <Cite id="world-model-survey-2026" />.
 
-WorldArena evaluated 14 world models as data engines, evaluators and planners, and found a "significant perception-functionality gap" <Cite id="worldarena-2026" />. 1X saw its policy regress within days after subtle lighting changes, with the weights unchanged <Cite id="1x-world-model-2024" />.
+WorldArena scored 14 world models on video quality and tested some as data engines, evaluators or planners. It found a "significant perception-functionality gap" <Cite id="worldarena-2026" />. 1X says subtle background or lighting changes can degrade an unchanged policy within days <Cite id="1x-world-model-2024" />.
 
 DreamGen Bench checks whether the quality of generated training videos predicts how well a policy trained on them will perform <Cite id="dreamgen-2025" />.
 
@@ -112,22 +111,22 @@ WorldGym couples a video generator with a vision-language progress assessor, and
 <span id="level-4-policy-ranking" />
 ## Level 4: the best simulators order policies as real trials do
 
-Pearson correlation measures how closely simulated and real scores follow a straight line. If several policies score differently and the simulator adds ten percentage points to every score, the correlation is still 1. Mean Maximum Rank Violation (MMRV) measures the cost of reversing the order of two policies. Lower is better <Cite id="runway-gwm-robotics-eval-2026" />.
+Pearson correlation measures how closely simulated and real scores follow a straight line. If several policies score differently and the simulator adds ten percentage points to every score, the correlation is still 1. Mean Maximum Rank Violation (MMRV) averages each policy's worst misordering, measured in real-world score. Lower is better <Cite id="simpler-2024" />.
 
 WorldEval compared policy checkpoints against physical trials, and SIMPLER runs the same policies in matched simulated and physical scenes <Cite id="worldeval-2025" /> <Cite id="simpler-2024" />. The real anchor itself needs a definition: a pairwise preference vote can favor a run that missed the task <Cite id="roboarena-2025" />.
 
-The STEP sequential test stops collecting real trials once the evidence suffices, saving up to 32% <Cite id="optimal-stopping-2025" />.
+The STEP test stops once the evidence suffices, needing up to 32% fewer trials than earlier sequential tests <Cite id="optimal-stopping-2025" />.
 
 | Evaluator | Kind | Comparison with real trials |
 | --- | --- | --- |
 | Veo, 8 Gemini Robotics checkpoints | World model | MMRV 0.03 on 80 pairs of scenes and instructions in nominal conditions. Veo underpredicted absolute success <Cite id="veo-world-simulator-2025" /> |
 | WorldGym | World model | r = 0.78 <Cite id="worldgym-2025" /> |
-| DreamDojo | World model | r = 0.995, NVIDIA's figure <Cite id="dreamdojo-2026" /> |
+| DreamDojo | World model | r = 0.995 for checkpoints of one policy on fruit packing, NVIDIA's figure <Cite id="dreamdojo-2026" /> |
 | Ctrl-World, tested by PolaRiS | World model | MMRV 0.22, "heavy hallucinations" in contact <Cite id="polaris-2025" /> |
 | PhysCanvas, with touch | World model | r from 0.602 to 0.885 on 4 tasks after reward post-training <Cite id="physcanvas-2026" /> |
 | SimFoundry, scenes rebuilt from video | Physics simulator | r = 0.911, MMRV 0.018, 7 tasks, 5 policy types <Cite id="simfoundry-2026" /> |
-| PolaRiS | Physics simulator | r = 0.9 <Cite id="polaris-2025" /> |
-| X2Real | Physics simulator | r = 0.84 <Cite id="x2real-2026" /> |
+| PolaRiS | Physics simulator | r = 0.9 after fine-tuning each policy on data that is 10% simulated <Cite id="polaris-2025" /> |
+| X2Real | Physics simulator | One policy on 8 tasks: r = 0.84 for progress, 0.74 for success <Cite id="x2real-2026" /> |
 
 <span id="how-close-was-the-evaluator-on-each-task" />
 ### A close total can hide per-task errors
@@ -180,32 +179,32 @@ A video judge scored all 419 replays. The averages across seven tasks ranked the
   takeaway="Most mistakes went the other way. The judge failed 186 replays of real successes."
 />
 
-The replay and the real outcome disagreed 193 times. On the original robot videos, the same judge agreed with the operator 97.1% of the time. These figures apply to replay. A policy acting on generated images can take a different path <Cite id="twintrial-2026" />.
+The replay and the real outcome disagreed 193 times. On the original robot videos, the same judge agreed with the operator 97.1% of the time. When the policy acted on generated images instead, verdicts matched the robot 52.3% of the time. Repeated real trials agreed 71.4% of the time <Cite id="twintrial-2026" />.
 
-Ranking well is not predicting returns. On LIBERO-Long, three video models each had a relative return error above 50%, while RoboFQE, which estimates returns from recorded trajectories, stayed under 6% <Cite id="robofqe-2026" />.
+Long tasks hurt video models' rankings and return estimates. On simulated LIBERO-Long, three video models each had a relative return error above 50%, while RoboFQE, which estimates returns from recorded trajectories, stayed under 6% <Cite id="robofqe-2026" />.
 
-Physics simulation sets the bar but has artifacts. In RoboTwin, one collision constant ejected objects, and tuning it raised policy success on container tasks from 89% to 98% <Cite id="simuguard-2026" />. On WorldFailBench, seven world models largely failed to reproduce when and why policies fail <Cite id="worldfailbench-2026" />.
+Physics simulation sets the bar but has artifacts. In RoboTwin, one collision constant ejected objects, and tuning it raised one policy's success on container tasks from 89% to 98% <Cite id="simuguard-2026" />. On WorldFailBench, seven world models largely failed to reproduce when and why policies fail <Cite id="worldfailbench-2026" />.
 
 <span id="level-5-closed-loop-usefulness" />
 ## Level 5: planning and fine-tuning in a world model improved outcomes
 
-The last test puts the model in the loop and measures the real robot.
+The last test puts the model in the loop and measures task success, ideally on hardware.
 
 | Use | Model | Result |
 | --- | --- | --- |
-| Planning | IRASim | Push-T goal overlap from 0.637 to 0.961 <Cite id="irasim-2024" /> |
-| Fine-tuning on imagined successes | Ctrl-World | Policy success up 44.7% <Cite id="ctrl-world-2025" /> |
+| Planning | IRASim | Push-T goal overlap from 0.637 to 0.961 in simulation <Cite id="irasim-2024" /> |
+| Fine-tuning on imagined successes | Ctrl-World | Success on unfamiliar objects and instructions from 38.7% to 83.4% <Cite id="ctrl-world-2025" /> |
 | Learning in video rollouts | WEVO | On three physical G1 tasks, success averaged 23.3% before reinforcement learning, 75.0% after training in the video model and 48.3% after training on the robot. Each policy ran 20 trials per task <Cite id="wevo-2026" /> |
-| Action-observation post-training | World-in-World | Beat a stronger pretrained generator <Cite id="world-in-world-2025" /> |
+| Action-observation post-training | World-in-World | Helped more than a stronger pretrained generator, in simulation <Cite id="world-in-world-2025" /> |
 
-Picking the best action after seeing every outcome credits the policy for luck. On LIBERO-Plus, researchers ran 17 continuations after each candidate move from Cosmos Policy. Choosing the winner on 16 and scoring it on the held-out one kept 24% of the apparent gain; choosing and scoring on all 17 kept 52% <Cite id="wam-best-of-n-2026" />.
+Picking the best action after seeing every outcome credits the policy for luck. On LIBERO-Plus, researchers ran 17 continuations after each candidate move from Cosmos Policy. Choosing the winner on 16 and scoring it on the held-out one kept 24% of the apparent gain. Choosing and scoring on all 17 kept 52% <Cite id="wam-best-of-n-2026" />.
 
 <span id="what-if-the-customer-moves-the-target" />
 ### Generated data transfers poorly to a moved goal
 
 WorldSimProbe used six video models to generate training data for four simulated tasks, then moved the goal, for example the landing spot. Each policy trained on generated examples of both goals, but the video models had learned from the original goals only.
 
-Policies trained on BWM and Ctrl-World data averaged 80.0% and 79.3% success on the familiar goals, and 25.8% and 50.8% on the moved goals, in simulation <Cite id="worldsimprobe-2026" />.
+Policies trained on BWM and Ctrl-World data averaged 80.0% and 79.3% success on familiar goals, and 25.8% and 50.8% on moved goals. Simulator data gave 91% and 72% <Cite id="worldsimprobe-2026" />.
 
 <span id="control-the-evaluation-shifts" />
 ## Saturated benchmarks hide robustness gaps
@@ -214,7 +213,7 @@ A single "unseen" split hides what breaks a policy; varying one factor at a time
 
 <EvalShiftTable className="my-6" />
 
-RoboLab-120 adds visual, procedural and relational perturbations to 120 tasks <Cite id="robolab-2026" />. Among world-action models, Praxis-1 succeeded in 46.2% of its 1,200 episodes, per Runway <Cite id="runway-praxis-1-open-2026" />, and GR00T 2 in 47.4%, per NVIDIA <Cite id="gr00t-2-whitepaper-2026" />.
+NVIDIA's RoboLab-120 labels 120 simulated tasks by visual, procedural and relational skill <Cite id="robolab-2026" />. In December 2026 the best world-action model, NVIDIA's CamUVA, succeeded in 66.8% of 3,600 episodes, with added and moved cameras <Cite id="robolab-leaderboard-2026" />.
 
 <span id="leakage-and-circularity" />
 ## Disjoint data and blind trials guard against leakage
@@ -224,4 +223,4 @@ Check [scene IDs](/data-hardware/robot-learning-stack/#scene-leakage) even when 
 <span id="the-minimum-credible-report" />
 ## A credible report pins the benchmark version and the real anchor
 
-A credible report names the use case, action format, horizon, real anchor and benchmark version. Benchmark versions differ: Physics-IQ Verified refined 57.6% of samples, and its rankings correlate only 0.46 with the original <Cite id="physics-iq-verified-2026" />. By 1X's estimate, a 70%-accurate world model picks the better of two policies 15% apart 90% of the time <Cite id="1x-world-model-2025" />.
+A credible report names the use case, action format, horizon, real anchor and benchmark version. Benchmark versions differ: Physics-IQ Verified refined 57.6% of samples, and its rankings correlate only 0.46 (Kendall's τ) with the original <Cite id="physics-iq-verified-2026" />. By 1X's estimate, a 70%-accurate world model picks the better of two policies 15% apart 90% of the time <Cite id="1x-world-model-2025" />.

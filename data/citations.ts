@@ -66,6 +66,7 @@ import { ADDITIONS as ADJACENT_ADDITIONS } from './citation-additions/adjacent.t
 import { ADDITIONS as GLOSSARY_ADDITIONS } from './citation-additions/glossary.ts';
 import { ADDITIONS as DEC23_FIELD_ADDITIONS } from './citation-additions/dec23-field.ts';
 import { ADDITIONS as DEC23_TOP_PAGES_ADDITIONS } from './citation-additions/dec23-top-pages.ts';
+import { ADDITIONS as DEC24_CORRECTIONS_ADDITIONS } from './citation-additions/dec24-corrections.ts';
 import { ADDITIONS as DEC24_GUIDES_ADDITIONS } from './citation-additions/dec24-guides.ts';
 
 export type { Citation } from './schemas/citation.ts';
@@ -1233,7 +1234,7 @@ export const CITATIONS: Citation[] = [
     type: 'docs',
   },
   {
-    // 87-author lab PDF; no arXiv id as of 2026-08.
+    // 87-author lab PDF. Also on arXiv as 2604.15483, same title, first submitted 2026-04-16.
     id: 'pi07-2026',
     // Title as printed on the PDF's first page; the blog twin (pi07-blog-2026)
     // uses the shorter headline.
@@ -5028,19 +5029,6 @@ export const CITATIONS: Citation[] = [
     year: 2026,
     url: 'https://huggingface.co/docs/lerobot/index',
     type: 'docs',
-  },
-  {
-    // Secondary community issue, self-described as researched June 2026.
-    // ALOHA / ALOHA 2 is one approximate dollar range, not a vendor quote.
-    // Currency code, configurations and itemized contents are not established.
-    // Retrieved issue body does not identify its author; repository ownership
-    // alone does not independently verify the existing authors field.
-    id: 'lerobot-pricing-2026',
-    title: 'LeRobot ecosystem and hardware pricing (June 2026)',
-    authors: ['alpibrusl'],
-    year: 2026,
-    url: 'https://github.com/alpibrusl/lex-robot/issues/3',
-    type: 'blog',
   },
   {
     // Verified against the live product pages (2026-08-09): assembled kit
@@ -10855,7 +10843,7 @@ export const CITATIONS: Citation[] = [
   // succeeded on 56%"; "We chose three whole-body tasks: tidying a room, making a bed, and folding
   // towels."; "A human-to-humanoid robot transfer scaling law. Repeatedly doubling Index pretraining
   // data improved downstream robot-action prediction smoothly enough to forecast our largest run".
-  // The page publishes no trial counts. Vendor-reported.
+  // Trial counts appear only in the Figure 1 image: 237/420 and 35/420. Vendor-reported.
   {
     id: 'helix-2-5-2026',
     title: 'Helix 2.5: Zero-Shot 30-Home Generalization',
@@ -10933,13 +10921,13 @@ export const CITATIONS: Citation[] = [
     type: 'blog',
   },
   // gemini-robotics-er-2-2026: added 2026-10-06.
-  // Google post; datePublished 2026-07-30, author Steven Hansen (read 2026-10-04):
+  // Google post; datePublished 2026-07-30, authors Steven Hansen and Peng Xu (read 2026-12-24):
   // "Success/failure detection: Now operates on raw video feeds rather than static snapshots" /
   // "We tested it across 10 different types of instruments.".
   {
     id: 'gemini-robotics-er-2-2026',
     title: 'Introducing Gemini Robotics ER 2',
-    authors: ['Steven Hansen'],
+    authors: ['Steven Hansen', 'Peng Xu'],
     year: 2026,
     venue: 'The Keyword (blog.google)',
     url: 'https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-robotics-er-2/',
@@ -17052,6 +17040,8 @@ export const CITATIONS: Citation[] = [
   },
   // lingbot-va-2026: added 2026-10-06.
   // arXiv API check 2026-10-04: first submitted 2026-01-29, 12 authors.
+  // Tables S2 to S7, 20 physical trials per task and model. LingBot-VA succeeded in 15, 14, 7, 13, 8
+  // and 14, π0.5 in 14, 10, 6, 5, 6 and 6. Added up: 71 and 47 of 120.
   {
     id: 'lingbot-va-2026',
     title: 'Causal World Modeling for Robot Control',
@@ -19720,18 +19710,18 @@ export const CITATIONS: Citation[] = [
     url: 'https://www.dmv.ca.gov/portal/news-and-media/autonomous-vehicle-permit-holders-in-california-logged-more-than-9-million-test-miles-between-december-1-2024-and-november-30-2025/',
     type: 'press',
   },
-  // waymo-safety-hub-2026: added 2026-10-06; re-read 2026-10-14.
-  // Live hub (read 2026-10-04): "Through June 2026, Waymo has driven 271.3M rider-only miles without
-  // a human driver"; compared with "the average human driver over the same distance in our operating
-  // cities": "95% Fewer serious injury or worse crashes (55 fewer)"; "82% Fewer injury-causing
-  // crashes (841 fewer)". Company-published figures.
+  // waymo-safety-hub-2026: added 2026-10-06; re-read 2026-12-24.
+  // Live hub (read 2026-12-24): "Through September 2026, Waymo has driven 339.1M rider-only miles without
+  // a human driver"; compared with "an average human driver over the same distance in our operating
+  // cities": "95% Fewer serious injury or worse crashes (71 fewer)"; "84% Fewer injury-causing
+  // crashes (1080 fewer)". Company-published figures.
   {
     id: 'waymo-safety-hub-2026',
     title: 'Safety Impact',
     authors: ['Waymo'],
     year: 2026,
-    accessedOn: '2026-10-04',
-    venue: 'Waymo Safety Impact hub, data through June 2026',
+    accessedOn: '2026-12-24',
+    venue: 'Waymo Safety Impact hub, data through September 2026',
     url: 'https://waymo.com/safety/impact/',
     type: 'docs',
   },
@@ -23789,6 +23779,7 @@ export const CITATIONS: Citation[] = [
   ...GLOSSARY_ADDITIONS,
   ...DEC23_FIELD_ADDITIONS,
   ...DEC23_TOP_PAGES_ADDITIONS,
+  ...DEC24_CORRECTIONS_ADDITIONS,
   ...DEC24_GUIDES_ADDITIONS,
 ];
 
@@ -23818,11 +23809,13 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['Dusty Robotics', 'Dusty Robotics'],
   ['Dyna Team', 'Dyna Robotics'],
   ['Elevator World', 'Elevator World'],
+  ['Embo Team', 'Embo'],
   ['FactSet CallStreet', 'FactSet'],
   ['FANUC America', 'FANUC'],
   ['FBR Limited', 'FBR'],
   ['Gobano Robotics', 'Gobano Robotics'],
   ['International Water Power', 'International Water Power'],
+  ['Team AgiBot-World', 'AgiBot-World'],
   ['TY Garments USA', 'TY Garments'],
   ['Oshkosh Corporation', 'Oshkosh'],
   ['Kajima Corporation', 'Kajima'],

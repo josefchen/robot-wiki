@@ -31,19 +31,23 @@ import {
   InstrumentReadout,
   InstrumentReset,
   LegendItem,
-  PlotStage,
   SliderEnds,
 } from '@/components/ui/instrument';
 import { FigureStage, StageStatus } from '@/components/motion/figure-frame';
 import {
+  BAR_AXIS_HEIGHT,
+  BAR_PITCH,
+  BAR_ROW,
+  BarAxis,
+  BarPlot,
+  BarRow,
   CHART_STROKE,
   CHART_STRUCTURE,
-  CHART_TYPE,
-  CHART_VIEW_WIDTH,
+  DirectLabel,
   LegendSwatch,
   PointMarker,
   StageAnnotation,
-  roleColour,
+  plotShare,
 } from '@/components/motion/chart';
 import { CiteRef } from '@/components/article/citation-records';
 
@@ -55,25 +59,15 @@ import { CiteRef } from '@/components/article/citation-records';
  * qualifiers in the method notes.
  */
 
-const WIDTH = CHART_VIEW_WIDTH;
-const PAD_L = 12;
-const PAD_R = 16;
-const PLOT_W = WIDTH - PAD_L - PAD_R;
-const BRACKET_Y = 46;
-const LANE_TOP = 66;
-const LANE_STEP = 34;
-/** From a lane label's baseline to the top of its bar, clear of descenders. */
-const BAR_DY = 6;
-const BAR_H = 2;
-const EXAMPLES_LABEL_Y = 172;
-const EXAMPLES_Y = 184;
-const AXIS_Y = 198;
-const HEIGHT = 222;
-
-/** Round every rendered geometry value so SSR HTML and hydration agree. */
-const f = (v: number) => Number(v.toFixed(2));
-const x = (seconds: number) => f(PAD_L + timeFraction(seconds) * PLOT_W);
-const laneBaseline = (i: number) => LANE_TOP + i * LANE_STEP;
+/** The two-line note, then the bracket it explains, then one row per lane. */
+const NOTE_BASELINE = 12;
+const BRACKET_Y = 40;
+const LANES_TOP = BRACKET_Y + BAR_ROW.between;
+/** The papers' row of dots sits under the three lanes, on the same rhythm. */
+const EXAMPLES_TOP = LANES_TOP + DATA_SOURCES.length * BAR_PITCH;
+const AXIS_Y = EXAMPLES_TOP + BAR_PITCH;
+/** This axis has tick labels and no title line. */
+const HEIGHT = AXIS_Y + BAR_AXIS_HEIGHT - BAR_ROW.line;
 
 const DAY = 86_400;
 const MONTH = 30.44 * DAY;
@@ -86,6 +80,7 @@ const TICKS: ReadonlyArray<{ seconds: number; label: string }> = [
   { seconds: DAY, label: '1 day' },
   { seconds: YEAR, label: '1 year' },
 ];
+const AXIS_TICKS = TICKS.map((tick) => ({ at: timeFraction(tick.seconds), text: tick.label }));
 
 /** A duration in words: "21 minutes", "2.7 months". */
 export function durationWords(seconds: number): string {
@@ -121,103 +116,54 @@ const laneWords = (id: SourceId, fleetSize: number) =>
 const anchorsByTime = [...ANCHORS].sort((a, b) => a.seconds - b.seconds);
 
 function LedgerPlot({ ledger, source, fleetSize }: { ledger: Ledger; source: SourceId; fleetSize: number }) {
-  const right = WIDTH - PAD_R;
   const sim = ledger.rows.find((row) => row.id === 'sim')!;
   const robot = ledger.rows.find((row) => row.id === 'robot')!;
-  const bracketFrom = Math.max(x(sim.seconds), PAD_L + 2);
-  const bracketTo = x(robot.seconds);
-  const structure = {
-    stroke: CHART_STRUCTURE.axes,
-    strokeWidth: CHART_STROKE.structure,
-    fill: 'none',
-  };
+  const simEnd = plotShare(timeFraction(sim.seconds));
+  const robotEnd = plotShare(timeFraction(robot.seconds));
 
   return (
     <>
       <StageAnnotation
-        x={8}
-        y={16}
+        x={0}
+        y={NOTE_BASELINE}
         lines={[`${stepWords(ledger.budgetSteps)} of trial and error:`, `${durationWords(sim.seconds)} simulated; ${durationWords(robot.seconds)} on one robot`]}
       />
-      <g data-scene-structure="" stroke={CHART_STRUCTURE.label} strokeWidth={CHART_STROKE.structure} fill="none">
-        <path d={`M ${f(bracketFrom)} ${BRACKET_Y + 5} V ${BRACKET_Y} H ${f(bracketTo)} V ${BRACKET_Y + 5}`} />
+      {/* From the end of the simulated lane to the end of the real one. */}
+      <g data-scene-structure="" stroke={CHART_STRUCTURE.label} strokeWidth={CHART_STROKE.structure} shapeRendering="crispEdges">
+        <line x1={simEnd} x2={robotEnd} y1={BRACKET_Y} y2={BRACKET_Y} />
+        <line x1={simEnd} x2={simEnd} y1={BRACKET_Y} y2={BRACKET_Y + CHART_STROKE.tickLength} />
+        <line x1={robotEnd} x2={robotEnd} y1={BRACKET_Y} y2={BRACKET_Y + CHART_STROKE.tickLength} />
       </g>
 
-      <g data-scene-structure="" opacity={CHART_STRUCTURE.axesOpacity}>
-        <line x1={PAD_L} x2={right} y1={AXIS_Y} y2={AXIS_Y} {...structure} />
-        {TICKS.map((tick) => (
-          <line
-            key={tick.label}
-            x1={x(tick.seconds)}
-            x2={x(tick.seconds)}
-            y1={AXIS_Y}
-            y2={AXIS_Y + CHART_STROKE.tickLength}
-            {...structure}
+      {/* One lane per source: a bar from 1 s to the converted wall clock. */}
+      {ledger.rows.map((row, i) => (
+        <BarRow
+          key={row.id}
+          data-testid={`sample-lane-${row.id}`}
+          y={LANES_TOP + i * BAR_PITCH}
+          series="modelled-lanes"
+          name={`${laneWords(row.id, fleetSize)}: ${durationWords(row.seconds)}`}
+          to={timeFraction(row.seconds)}
+          role={row.id === source ? 'highlight' : 'value'}
+        />
+      ))}
+
+      {/* Paper-reported durations on one row; the method notes list them. */}
+      <g data-series="paper-anchors">
+        <DirectLabel x={0} y={EXAMPLES_TOP + NOTE_BASELINE} seriesFor="paper-anchors">
+          real examples from papers
+        </DirectLabel>
+        {anchorsByTime.map((anchor) => (
+          <PointMarker
+            key={anchor.id}
+            x={plotShare(timeFraction(anchor.seconds))}
+            y={EXAMPLES_TOP + BAR_ROW.line + BAR_ROW.gap + BAR_ROW.thickness / 2}
+            role="measurement"
           />
         ))}
       </g>
 
-      {/* One lane per source: a bar from 1 s to the converted wall clock,
-          its label above the bar. */}
-      <g data-series="modelled-lanes">
-        {ledger.rows.map((row, i) => {
-          const selected = row.id === source;
-          return (
-            <g key={row.id}>
-              <text
-                data-scene-note=""
-                x={PAD_L}
-                y={laneBaseline(i)}
-                fontSize={CHART_TYPE.axisPx}
-                fontWeight={selected ? 600 : undefined}
-                fill={selected ? CHART_STRUCTURE.label : CHART_STRUCTURE.labelSecondary}
-              >
-                {`${laneWords(row.id, fleetSize)}: ${durationWords(row.seconds)}`}
-              </text>
-              <rect
-                data-testid={`sample-lane-${row.id}`}
-                data-chart-mark="bar"
-                data-chart-role={selected ? 'highlight' : 'state'}
-                x={PAD_L}
-                y={laneBaseline(i) + BAR_DY}
-                width={f(Math.max(x(row.seconds) - PAD_L, 2))}
-                height={BAR_H}
-                fill={roleColour(selected ? 'highlight' : 'state')}
-              />
-            </g>
-          );
-        })}
-      </g>
-
-      {/* Paper-reported durations on one row; the method notes list them. */}
-      <text
-        data-scene-note=""
-        x={PAD_L}
-        y={EXAMPLES_LABEL_Y}
-        fontSize={CHART_TYPE.tickPx}
-        fill={CHART_STRUCTURE.labelSecondary}
-      >
-        real examples from papers
-      </text>
-      <g data-series="paper-anchors">
-        {anchorsByTime.map((anchor) => (
-          <PointMarker key={anchor.id} x={x(anchor.seconds)} y={EXAMPLES_Y} role="measurement" />
-        ))}
-      </g>
-
-      {TICKS.map((tick) => (
-        <text
-          key={tick.label}
-          data-scene-tick=""
-          x={x(tick.seconds)}
-          y={AXIS_Y + CHART_STROKE.tickLength + 15}
-          textAnchor="middle"
-          fontSize={CHART_TYPE.tickPx}
-          fill={CHART_STRUCTURE.labelSecondary}
-        >
-          {tick.label}
-        </text>
-      ))}
+      <BarAxis y={AXIS_Y} end={1} ticks={AXIS_TICKS} />
     </>
   );
 }
@@ -388,7 +334,7 @@ export function SampleEfficiencyLedger({ className }: { className?: string }) {
               <InstrumentLegend>
                 <LegendItem
                   series="modelled-lanes"
-                  swatch={<LegendSwatch role="state" mark="bar" />}
+                  swatch={<LegendSwatch role="value" mark="bar" />}
                 >
                   <span data-testid="sample-modelled-label">
                     modeled at a constant rate, not measured
@@ -407,14 +353,14 @@ export function SampleEfficiencyLedger({ className }: { className?: string }) {
             </>
           }
         >
-          <PlotStage
-            viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+          <BarPlot
+            height={HEIGHT}
             aria-label={`Modeled wall-clock time for ${formatSteps(ledger.budgetSteps)} environment steps under constant-rate assumptions. Paper anchors include different units, bounds and approximate durations, not matched benchmark runs. Selected model: ${ledger.selected.label} at ${formatDuration(ledger.selected.seconds)}.`}
             aria-describedby={descriptionId}
             data-testid="sample-chart"
           >
             <LedgerPlot ledger={ledger} source={params.source} fleetSize={params.fleetSize} />
-          </PlotStage>
+          </BarPlot>
         </FigureStage>
       }
       caption="Robots learn by trial and error, which takes millions of tries; simulation turns months of real robot time into minutes."

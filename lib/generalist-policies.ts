@@ -51,7 +51,7 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     released: '2025-02',
     dateLabel: 'Feb 2025',
     openWeights: null,
-    weightsNote: 'The February 20, 2025 announcement names a downloadable vision-language model. Figure gives no download for the trained Helix controller.',
+    weightsNote: 'The February 2025 announcement says Helix builds on an open-weight vision-language model, without naming it. Figure gives no download for the trained Helix controller.',
     provenance: 'blog',
     capability:
       'S2 represents the task. S1 uses that representation, camera images and joint positions to control the wrists, fingers, torso and head.',
@@ -177,7 +177,7 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     weightsNote: 'The April 2, 2026 post gives no weight download or licensing terms.',
     provenance: 'blog',
     capability:
-      'Trained from scratch on half a million hours of real-world data with no robot data in pretraining; Generalist reports 99% average success where earlier models reach 64%, with about 1 hour of robot data per task.',
+      'Trained from scratch on half a million hours of real-world data with no robot data in pretraining; Generalist reports 99% average success on three tasks where GEN-0 reached 64%, with about 1 hour of robot data each.',
     citationId: 'generalist-gen1-2026',
   },
   {
@@ -293,7 +293,7 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     released: '2026-11',
     dateLabel: 'Nov 2026 weights',
     openWeights: true,
-    weightsNote: 'Runway offers the DROID checkpoint for a Franka arm with a Robotiq gripper. The download requires accepting the model host’s access conditions.',
+    weightsNote: 'Runway introduced Praxis-1 in September and released its weights in November. It offers the DROID checkpoint for a Franka arm with a Robotiq gripper. The download requires accepting the model host’s access conditions.',
     provenance: 'blog',
     capability: 'The base checkpoint needs a robot-specific action head and training. Runway used the DROID version for its RoboLab-120 simulation.',
     citationId: 'runway-praxis-1-open-2026',

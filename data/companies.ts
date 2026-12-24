@@ -408,7 +408,7 @@ const ROWS: Company[] = [
     },
     status: 'private',
     deployments: [
-      'Beta deployments planned for fall 2026',
+      'Memo beta in 20 homes: 1,860 garments over 121 folding missions (company, Dec 2026)',
     ],
     openSource: [],
     sources: [
@@ -426,6 +426,11 @@ const ROWS: Company[] = [
         url: 'https://www.bloomberg.com/news/articles/2026-03-12/dishwashing-home-robot-maker-sunday-hits-1-15-billion-valuation',
         title: 'Sunday Hits $1.15 Billion Valuation',
         asOf: '2026-08-06',
+      },
+      {
+        url: 'https://www.sunday.ai/blog/beta',
+        title: 'Bringing Intelligence Home (Sunday Robotics, 2026-12-03)',
+        asOf: '2026-12-24',
       },
     ],
     confidence: 'high',
