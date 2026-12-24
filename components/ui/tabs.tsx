@@ -81,7 +81,7 @@ export function Tabs({
               item.disabled ? 'control:disabled' : 'control:selection'
             }
             className={cx(
-              'min-h-8 border-l border-border px-3 py-1.5 font-sans text-sm first:border-l-0',
+              'min-h-8 border-l border-border px-3 py-2 font-sans text-sm first:border-l-0',
               selected
                 ? 'font-medium text-ink underline decoration-1 underline-offset-[6px]'
                 : 'text-text-dim hover:text-text',

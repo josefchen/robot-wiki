@@ -59,7 +59,7 @@ type FilterBarProps = {
 /** A text tab: ink with a 1 px rule when on, muted when off (no pills). */
 function tabClass(on: boolean) {
   return cx(
-    'shrink-0 cursor-pointer border-b py-1.5 font-sans text-[14px] leading-5 whitespace-nowrap transition-colors duration-150',
+    'shrink-0 cursor-pointer border-b py-2 font-sans text-[14px] leading-5 whitespace-nowrap transition-colors duration-150',
     'focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink',
     on
       ? 'border-ink text-text forced-colors:font-semibold'
@@ -92,7 +92,7 @@ function SelectField({
           value={value}
           onChange={onChange}
           className={cx(
-            'h-8 w-full min-w-0 cursor-pointer appearance-none border-0 border-b bg-transparent pr-5 pl-0 font-sans text-[14px] text-text',
+            'h-8 w-full min-w-0 cursor-pointer appearance-none border-0 border-b bg-transparent pr-6 pl-0 font-sans text-[14px] text-text',
             'focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink',
             value ? 'border-ink' : 'border-text-dim',
           )}
@@ -168,7 +168,7 @@ export function FilterBar({
   }
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6">
       {/* The row scrolls, so it clips at its padding box: the padding holds
           the offset focus ring, and the hairline sits on the inner row so the
           chosen tab's rule paints over it instead of being cut off. */}
@@ -245,7 +245,7 @@ export function FilterBar({
           aria-expanded={moreOpen}
           aria-controls={foldId}
           onClick={() => onMoreOpenChange(!moreOpen)}
-          className="flex cursor-pointer items-center gap-1.5 py-1.5 font-sans text-[14px] leading-5 text-text transition-colors hover:text-text-dim focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          className="flex cursor-pointer items-center gap-2 py-2 font-sans text-[14px] leading-5 text-text transition-colors hover:text-text-dim focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           More filters
           {moreActive > 0 ? (
@@ -274,7 +274,7 @@ export function FilterBar({
             data-brand-control-id="control:secondary-action"
             type="button"
             onClick={onClear}
-            className="cursor-pointer border-b border-border-strong pt-1.5 pb-1 font-sans text-[14px] leading-5 text-text transition-colors hover:border-ink focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            className="cursor-pointer border-b border-border-strong pt-2 pb-1 font-sans text-[14px] leading-5 text-text transition-colors hover:border-ink focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             Clear filters
           </button>

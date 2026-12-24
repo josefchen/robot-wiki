@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from
 import { useCitationLookup } from '@/components/article/citation-records';
 import { Table, type Column } from '@/components/ui';
 import { ComparisonField } from '@/components/ui/comparison-field';
+import { Fold } from '@/components/ui/fold';
 import { useHydrated } from '@/components/ui/use-hydrated';
 import {
   ControlField,
@@ -656,12 +657,11 @@ export function ComparisonMatrix({ className }: ComparisonMatrixProps) {
                   {cards.slice(0, 3).map(card)}
                 </ul>
                 {cards.length > 3 && (
-                  <details className="mt-3">
-                    <summary className="w-fit cursor-pointer py-2 font-semibold text-text">{cards.length - 3} more policies</summary>
+                  <Fold className="mt-3" label={`${cards.length - 3} more policies`}>
                     <ul className="m-0! grid list-none grid-cols-1 gap-x-6 gap-y-3 p-0! sm:grid-cols-2">
                       {cards.slice(3).map(card)}
                     </ul>
-                  </details>
+                  </Fold>
                 )}
               </div>
             )}

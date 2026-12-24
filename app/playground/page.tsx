@@ -25,7 +25,7 @@ export default function PlaygroundPage() {
   return (
     <div
       data-page-frame="frame:playground"
-      className="mx-auto w-full max-w-6xl px-6 py-8 md:px-8 lg:px-12"
+      className="sheet sheet-wide sheet-masthead"
     >
       <script
         type="application/ld+json"
@@ -42,7 +42,7 @@ export default function PlaygroundPage() {
       <div
         data-pagefind-body
         {...materialAttributes('paper')}
-        className="max-w-[58ch] material-paper"
+        className="material-paper"
       >
         <h1
           data-tektur-role="page-h1"
@@ -50,14 +50,14 @@ export default function PlaygroundPage() {
         >
           3D Kinematics Playground
         </h1>
-        <p className="mt-3 leading-relaxed text-text-dim">
+        <p className="page-lead max-w-[44rem]!">
           Pose the SO-101, a small open-source robot arm, one joint at a time,
           or click the floor and watch it work out how to reach. Record a few
           poses and play them back as one smooth motion.
         </p>
       </div>
 
-      <section aria-label="3D robot playground" className="mt-8">
+      <section aria-label="3D robot playground" className="mt-12">
         <PlaygroundCanvas />
       </section>
 
@@ -68,7 +68,7 @@ export default function PlaygroundPage() {
           href="https://github.com/TheRobotStudio/SO-ARM100"
           target="_blank"
           rel="noopener"
-          className="text-text underline decoration-border underline-offset-2 transition-colors hover:decoration-text"
+          className="ink-link"
         >
           TheRobotStudio/SO-ARM100
         </a>{' '}

@@ -1,6 +1,7 @@
 'use client';
 
 import { Fragment, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { Fold } from '@/components/ui/fold';
 import { useHydrated } from '@/components/ui/use-hydrated';
 import { cx } from '@/lib/utils';
 
@@ -165,7 +166,7 @@ export function CommitToReveal({
       data-predict={predict ? '' : undefined}
       aria-labelledby={`${uid}-prompt`}
       data-brand-surface-id="surface:flat"
-      className={cx(predict ? 'my-6' : 'my-10', className)}
+      className={cx(predict ? 'my-6' : 'my-12', className)}
     >
       <fieldset ref={fieldsetRef}>
         <legend id={`${uid}-prompt`} className="font-display text-[16px] font-semibold leading-snug">
@@ -173,25 +174,19 @@ export function CommitToReveal({
         </legend>
         {/* The toggle stays put when the answers expand. A reader can open
             it before hydration, so React must leave its open state alone. */}
-        <details suppressHydrationWarning data-reveal="" className="peer mt-2">
-          <summary
-            data-brand-control-id="control:secondary-action"
-            className="min-h-11 cursor-pointer py-2 font-sans text-[15px] font-medium text-text-dim hover:text-text"
-          >
-            Compare the answers
-          </summary>
+        <Fold suppressHydrationWarning data-reveal="" className="peer mt-2" label="Compare the answers">
           {!predict && revealHint ? <div data-reveal-hint="">{revealHint}</div> : null}
           {predict ? null : children}
           <p data-takeaway="" className="mb-2 max-w-prose pt-2 text-[16px] font-medium">
             {takeaway}
           </p>
-        </details>
+        </Fold>
         <div className="flex flex-col gap-1 peer-open:[&_[data-reason]]:block peer-open:[&_label]:font-medium peer-open:[&_[data-native-choice-feedback]]:hidden">
           {options.map((option) => (
             <Fragment key={option.value}>
               <label
                 data-chosen={chosen === option.value ? 'true' : undefined}
-                className="flex min-h-11 cursor-pointer items-start gap-2.5 py-2 text-[16px] hover:text-text-dim has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink"
+                className="flex min-h-11 cursor-pointer items-start gap-3 py-2 text-[16px] hover:text-text-dim has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink"
               >
                 <input
                   type="radio"
@@ -200,7 +195,7 @@ export function CommitToReveal({
                   checked={chosen === option.value}
                   onChange={() => setChosen(option.value)}
                   data-brand-control-id="control:selection"
-                  className="mt-[5px] accent-ink"
+                  className="mt-1 accent-ink"
                 />
                 <span>{option.label}</span>
               </label>

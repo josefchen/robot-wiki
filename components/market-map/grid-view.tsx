@@ -42,7 +42,7 @@ const MAP_TRACKS = 7;
 const LAYOUT = {
   full: {
     root: undefined,
-    map: 'grid grid-cols-1 gap-y-8 xl:grid-cols-7 xl:items-start xl:gap-x-5',
+    map: 'grid grid-cols-1 gap-y-8 xl:grid-cols-7 xl:items-start xl:gap-x-4',
     column:
       'contents xl:flex xl:min-w-0 xl:flex-col xl:gap-y-8 xl:[grid-column:span_var(--map-span)/span_var(--map-span)]',
     heading: 'xl:min-h-[3.25rem]',
@@ -51,7 +51,7 @@ const LAYOUT = {
   },
   beside: {
     root: '@container',
-    map: 'grid grid-cols-1 gap-y-8 @min-[77rem]:grid-cols-7 @min-[77rem]:items-start @min-[77rem]:gap-x-5',
+    map: 'grid grid-cols-1 gap-y-8 @min-[77rem]:grid-cols-7 @min-[77rem]:items-start @min-[77rem]:gap-x-4',
     column:
       'contents @min-[77rem]:flex @min-[77rem]:min-w-0 @min-[77rem]:flex-col @min-[77rem]:gap-y-8 @min-[77rem]:[grid-column:span_var(--map-span)/span_var(--map-span)]',
     heading: '@min-[77rem]:min-h-[3.25rem]',
@@ -235,7 +235,7 @@ function MapTile({
         // rule is always present (transparent when unselected) so selecting
         // a tile does not move it.
         className={cx(
-          'flex w-full cursor-pointer flex-col items-start gap-1.5 border-l py-2 pr-1.5 pl-2 text-left transition-colors duration-150',
+          'flex w-full cursor-pointer flex-col items-start gap-2 border-l py-2 pr-2 pl-2 text-left transition-colors duration-150',
           'focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-[-1px] focus-visible:outline-ink',
           selected ? 'border-l-ink' : 'border-l-transparent hover:border-l-border-strong',
         )}

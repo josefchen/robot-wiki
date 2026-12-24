@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { FoldMarker } from '@/components/ui/fold';
 
 /**
  * The fold in a rounds table: a control row after the rows shown, then the
@@ -106,8 +107,9 @@ export function RoundsFold({
                   pressedAt.current = button.current!.getBoundingClientRect().top;
                   setOpen((value) => !value);
                 }}
-                className="inline-flex min-h-6 cursor-pointer items-center font-sans text-[13px] text-text-dim underline decoration-dotted decoration-border-strong underline-offset-[3px] hover:text-text hover:decoration-text-dim"
+                className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-sans text-base font-medium text-text transition-colors hover:text-text-dim"
               >
+                <FoldMarker />
                 {open ? `Show the ${shown} newest` : `Show all ${total} rounds`}
               </button>
             </span>

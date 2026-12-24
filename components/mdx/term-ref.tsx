@@ -16,7 +16,7 @@ export function TermRef({ id, children }: { id: string; children?: ReactNode }) 
     // Unreachable in shipped content: scripts/validate-content.ts fails the
     // prebuild gate on unknown term ids. Defensive fallback only.
     return (
-      <span className="inline-flex items-center rounded-xs border border-err px-1.5 font-mono text-[0.72em] leading-5 text-err">
+      <span className="inline-flex items-center rounded-xs border border-err px-2 font-mono text-[0.72em] leading-5 text-err">
         unknown term: {id}
       </span>
     );

@@ -128,7 +128,7 @@ export function Table<T extends Record<string, unknown>>({
       <table className="booktabs">
         <caption
           id={captionId}
-          className="pb-3 text-left font-sans text-[13px] leading-normal text-text-dim [caption-side:top]"
+          className="text-left font-sans"
         >
           {/* A caption box is as wide as the table, which on a narrow screen
               runs past the scroll region. Capping the text at the region's
@@ -173,12 +173,14 @@ export function Table<T extends Record<string, unknown>>({
                       // sort controls sit side by side in adjacent header
                       // cells, so neither the inline nor the spacing
                       // exception of WCAG 2.2 SC 2.5.8 is available to them.
-                      className="-my-1 inline-flex cursor-pointer items-center gap-1 py-1 decoration-1 underline-offset-[3px] hover:underline"
+                      className="-my-1 inline-flex cursor-pointer items-center gap-1 py-1 text-[length:inherit] [text-align:inherit] decoration-1 underline-offset-[3px] hover:underline"
                     >
                       {column.header}
-                      <span aria-hidden="true" className="font-sans text-xs">
-                        {isSorted ? (sort.direction === 'asc' ? '↑' : '↓') : ''}
-                      </span>
+                      {isSorted ? (
+                        <span aria-hidden="true" className="font-sans text-xs">
+                          {sort.direction === 'asc' ? '↑' : '↓'}
+                        </span>
+                      ) : null}
                     </button>
                   ) : (
                     column.header

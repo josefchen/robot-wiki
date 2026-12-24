@@ -31,7 +31,7 @@ const REPORTED_NOTE =
   'reported: the row rests on a press report or a quote service, not on the company, the exchange or a filing.';
 
 const NUMBER_CELL = 'text-right tabular-nums';
-const DATE_CELL = 'whitespace-nowrap font-mono text-[13px] tabular-nums text-text';
+const DATE_CELL = 'whitespace-nowrap font-sans text-[14px] tabular-nums text-text';
 
 /** A company's name, linked to its profile page when it has one. */
 function CompanyName({ name }: { name: string }) {
@@ -95,7 +95,7 @@ export function ListedCompaniesTable() {
           <td data-fiscal-revenue="" className="min-w-[9rem] text-right"><FiscalRevenue revenue={revenue} /></td>
           <td className="min-w-[7rem] text-text">{segment}</td>
           <td className="whitespace-nowrap text-text">{country}</td>
-          <td className="min-w-[9rem] text-[13px] leading-[1.5] text-text">{company.note ?? null}</td>
+          <td className="min-w-[9rem] text-text">{company.note ?? null}</td>
           <SourceCell
             sources={[
               { label: 'Value', url: company.marketCapSource.url, title: company.marketCapSource.title },

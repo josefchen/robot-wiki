@@ -51,7 +51,7 @@ export default function GlossaryPage() {
   const terms = glossaryTermsAlphabetical();
 
   return (
-    <div className="sheet sheet-masthead pb-8">
+    <div className="sheet sheet-masthead">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: glossaryJsonLd(terms) }}
@@ -65,7 +65,7 @@ export default function GlossaryPage() {
         <h1 data-tektur-role="page-h1" className="display-h1">
           Glossary
         </h1>
-        <p className="page-lead mt-[30px]">
+        <p className="page-lead mt-8">
           Each definition cites its sources. In an article, hover over or
           focus a marked term to read its definition.
         </p>
@@ -122,7 +122,7 @@ export default function GlossaryPage() {
                   {example.label}
                 </Link>
               )}
-              <ul className="mt-3 flex flex-col gap-1.5">
+              <ul className="mt-3 flex flex-col gap-2">
                 {sources.map((source) => (
                   <li key={source.id} className="flex flex-wrap items-baseline gap-x-2">
                     <a

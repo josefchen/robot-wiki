@@ -39,13 +39,13 @@ export const metadata: Metadata = {
   twitter: routeTwitter(PUBLIC_PAGE_TITLE),
 };
 
-const LEAD = 'mt-2 max-w-[40rem] font-sans text-[15px] leading-[1.6] text-text-dim';
-const SUBHEAD = 'mt-14 font-sans text-[16px] font-semibold leading-6 text-text';
+const LEAD = 'section-lead mt-3';
+const SUBHEAD = 'section-h3 mt-12';
 
 function Section({ id, lead, children }: { id: PublicPageSectionId; lead: string; children: ReactNode }) {
   const section = PUBLIC_PAGE_SECTIONS.find((candidate) => candidate.id === id)!;
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="mt-20 scroll-mt-20">
+    <section id={id} aria-labelledby={`${id}-heading`} className="mt-16 scroll-mt-20">
       <h2 id={`${id}-heading`} className="section-h2">
         {section.label}
       </h2>
@@ -60,7 +60,7 @@ export default function PublicCompaniesPage() {
   return (
     <div
       data-page-frame="frame:map"
-      className="mx-auto w-full max-w-[84rem] px-6 pt-8 pb-24 sm:pt-12 md:px-8 lg:px-12"
+      className="sheet sheet-wide sheet-masthead"
     >
       <script
         type="application/ld+json"

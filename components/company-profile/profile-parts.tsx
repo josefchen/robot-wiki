@@ -16,7 +16,7 @@ export const FIGURE = 'font-mono text-[13px] tabular-nums';
 /** A date as precise as its source: "19 Aug 2026", "Aug 2024", "2017". */
 export function ProfileDate({ value, className }: { value: string; className?: string }) {
   return (
-    <time dateTime={value} className={cx('whitespace-nowrap font-mono text-[13px] tabular-nums', className)}>
+    <time dateTime={value} className={cx('whitespace-nowrap font-sans tabular-nums', className)}>
       {formatProfileDate(value)}
     </time>
   );
@@ -111,7 +111,7 @@ export function ProfileTable({
     <>
       {/* relative: the visually hidden source titles are absolutely
           positioned and would otherwise widen the page on a phone. */}
-      <TableScroll labelledBy={labelledBy} className={cx('relative mt-5', narrow && 'max-w-[56rem]')}>
+      <TableScroll labelledBy={labelledBy} className={cx('relative mt-6', narrow && 'max-w-[56rem]')}>
         <table className="booktabs min-w-full">{children}</table>
       </TableScroll>
       {reported || computed ? (

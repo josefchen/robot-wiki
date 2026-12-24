@@ -116,7 +116,7 @@ export function ModelProductSpecs({ profile, product }: { profile: CompanyProfil
   const launch = profile.timeline.find((event) => event.launchOf === product.family);
   return (
     <div>
-      <h2 className="font-sans text-[20px] font-semibold text-text">{product.name} specifications</h2>
+      <h2 className="section-h3">{product.name} specifications</h2>
       <dl className="mt-4 grid grid-cols-[max-content_minmax(0,1fr)] gap-x-6 gap-y-2 text-[14px]">
         <dt>List price</dt><dd>{price(product)}</dd>
         <dt>Mass</dt><dd>{mass(product)}</dd>
@@ -185,8 +185,8 @@ export function ProductsTable({ profile, labelledBy }: { profile: CompanyProfile
               )}
             </td>
             <td className={cx(wide, 'whitespace-nowrap')}>{mass(product)}</td>
-            <td className={cx(wide, 'text-[13px]')}>{dof(product, false)}</td>
-            <td className={cx(wide, 'text-[13px]')}>{payload(product, false)}</td>
+            <td className={wide}>{dof(product, false)}</td>
+            <td className={wide}>{payload(product, false)}</td>
             <td className={wide}>
               {product.notable ?? null}
               {product.note ? <Note className={product.notable ? undefined : 'mt-0'}>{product.note}</Note> : null}

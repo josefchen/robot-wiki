@@ -45,9 +45,9 @@ export function StaticTable({
 }) {
   return (
     <TableScroll labelledBy={captionId} className={cx('[container-type:inline-size]', className)}>
-      <table className={cx('booktabs', minWidth)}>
+      <table data-row-rules="" className={cx('booktabs', minWidth)}>
         {/* First in the DOM but drawn under the rows: kept out of scroll anchoring, or opening a fold pins the caption and throws the reader down past the new rows. */}
-        <caption id={captionId} className="[overflow-anchor:none]">
+        <caption id={captionId} data-table-note="" className="[overflow-anchor:none]">
           <span className="sticky left-0 block max-w-[100cqw]">{caption}</span>
         </caption>
         <thead>
@@ -73,7 +73,7 @@ export function StaticTable({
 /** A small label after a name: "reported", or a status that is not "closed". */
 export function Mark({ children }: { children: string }) {
   return (
-    <span data-mark={children} className="ml-1.5 whitespace-nowrap font-sans text-[12px] text-text-dim">
+    <span data-mark={children} className="ml-2 whitespace-nowrap font-sans text-[13px] text-text-dim">
       {children}
     </span>
   );
@@ -84,7 +84,7 @@ export function SecondLine({ children }: { children: ReactNode }) {
 }
 
 export function DateCell({ children }: { children: string }) {
-  return <td className="whitespace-nowrap font-sans text-[13px] tabular-nums text-text">{children}</td>;
+  return <td className="whitespace-nowrap font-sans text-[14px] tabular-nums text-text">{children}</td>;
 }
 
 /**
@@ -113,7 +113,7 @@ export function EventCell({
   return (
     <td className="w-[11rem] min-w-[9.5rem] text-text">
       <span className="flex items-center gap-2">
-        <span data-date="" className="whitespace-nowrap font-sans text-[13px] leading-5 tabular-nums">{date}</span>
+        <span data-date="" className="whitespace-nowrap font-sans text-[14px] leading-5 tabular-nums">{date}</span>
         <MarketTableMark id={logo} />
       </span>
       <span className="mt-1 block">
@@ -127,11 +127,11 @@ export function EventCell({
 }
 
 function AmountLines({ text, wording }: { text: AmountText; wording?: string }) {
-  if (wording) return <span className="font-sans text-[13px] text-text">{text.own}</span>;
+  if (wording) return <span className="font-sans text-text">{text.own}</span>;
   const unknown = text.own === 'not disclosed' || text.own === 'n/a';
   return (
     <>
-      <span className={cx('whitespace-nowrap', unknown ? 'font-sans text-[13px] text-text-dim' : 'text-text')}>
+      <span className={cx('whitespace-nowrap', unknown ? 'font-sans text-text-dim' : 'text-text')}>
         {unknown ? text.own : <NumberText>{text.own}</NumberText>}
       </span>
       {text.usd ? (
@@ -155,7 +155,7 @@ export function AmountCell({ event }: { event: Parameters<typeof amountText>[0] 
 export function TextCell({ children, className }: { children: string; className?: string }) {
   const unknown = children === 'not disclosed' || children === 'n/a' || children === 'none named';
   return (
-    <td className={cx(unknown ? 'whitespace-nowrap text-[13px] text-text-dim' : 'text-text', className)}>
+    <td className={cx(unknown ? 'whitespace-nowrap text-text-dim' : 'text-text', className)}>
       {children}
     </td>
   );
@@ -170,7 +170,7 @@ export function SourceLink({ url, title }: { url: string; title: string }) {
       title={title}
       target="_blank"
       rel="noopener"
-      className="whitespace-nowrap text-text underline decoration-1 underline-offset-2"
+      className="ink-link whitespace-nowrap"
     >
       {sourceHost(url)}
     </a>
@@ -179,7 +179,7 @@ export function SourceLink({ url, title }: { url: string; title: string }) {
 
 export function SourceCell({ url, title }: { url: string; title: string }) {
   return (
-    <td className="text-[13px]">
+    <td>
       <SourceLink url={url} title={title} />
     </td>
   );

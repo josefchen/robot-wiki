@@ -30,7 +30,7 @@ export default function MarketMapPage() {
   return (
     <div
       data-page-frame="frame:map"
-      className="mx-auto w-full max-w-[84rem] px-6 pt-8 pb-24 sm:pt-12 md:px-8 lg:px-12"
+      className="sheet sheet-wide sheet-masthead"
     >
       <script
         type="application/ld+json"

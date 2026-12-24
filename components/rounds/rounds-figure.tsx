@@ -68,7 +68,7 @@ export function RoundsFigure({ className }: { className?: string }) {
       heading={HEADLINE}
       stage={
         <FigureStage>
-          <div className="grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
+          <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
             {/* Its own size container: stage.css sizes stage text against 100cqw, which must be this column. */}
             <div ref={chartRef} className="@container min-w-0">
               <PlotStage
@@ -182,7 +182,7 @@ export function RoundsFigure({ className }: { className?: string }) {
                         aria-pressed={on}
                         onClick={() => setSegment(total.segment)}
                         className={cx(
-                          'grid min-h-11 w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1.5 py-2.5 text-left font-sans text-[13px] leading-5',
+                          'grid min-h-11 w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-2 py-3 text-left font-sans text-[13px] leading-5',
                           'focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink',
                         )}
                       >

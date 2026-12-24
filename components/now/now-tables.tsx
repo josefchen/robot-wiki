@@ -59,7 +59,7 @@ function NowTable({ labelledBy, note, children }: { labelledBy: string; note: bo
       {/* relative: the visually hidden source titles are absolutely
           positioned, and without a containing block inside the scroll box
           they would widen the page on a phone. */}
-      <TableScroll labelledBy={labelledBy} className="relative mt-6">
+      <TableScroll labelledBy={labelledBy} className="relative mt-4">
         <table className="booktabs min-w-full">{children}</table>
       </TableScroll>
       {note ? (
@@ -92,7 +92,7 @@ export function WhatChangedTable({ rows, labelledBy }: { rows: readonly Developm
     <NowTable labelledBy={labelledBy} note={rows.some(developmentReported)}>
       <thead className="max-sm:sr-only">
         <tr>
-          <th scope="col" className={cx(HEAD, 'w-[7.5rem] pl-3!')}>Date</th>
+          <th scope="col" className={cx(HEAD, 'w-[7.5rem]')}>Date</th>
           <th scope="col" className={HEAD}>What happened</th>
           <th scope="col" className={HEAD}>What it means</th>
           <th scope="col" className={cx(HEAD, 'hidden w-[10rem] sm:table-cell')}>Source</th>
@@ -104,9 +104,9 @@ export function WhatChangedTable({ rows, labelledBy }: { rows: readonly Developm
             key={row.id}
             id={developmentId(row)}
             data-now-row={row.id}
-            className={cx(ROW, 'target:bg-surface-2 max-sm:grid max-sm:grid-cols-1 max-sm:gap-2 max-sm:py-4 max-sm:target:px-3')}
+            className={cx(ROW, 'target:border-ink target:[&_time]:font-semibold max-sm:grid max-sm:grid-cols-1 max-sm:gap-2 max-sm:py-4')}
           >
-            <td className="max-sm:p-0! sm:pl-3!">
+            <td className="max-sm:p-0!">
               <a
                 href={`#${developmentId(row)}`}
                 className="ink-link inline-block whitespace-nowrap text-sm tabular-nums"
@@ -115,19 +115,19 @@ export function WhatChangedTable({ rows, labelledBy }: { rows: readonly Developm
                 <time dateTime={row.date}>{formatShortDate(row.date)}</time>
               </a>
             </td>
-            <td className="max-sm:p-0! max-sm:text-base max-sm:font-medium">
+            <td className="text-base font-medium max-sm:p-0!">
               {row.what}
               <Reported when={developmentReported(row)} />
             </td>
-            <td className="text-[15px] leading-[1.5] text-text max-sm:p-0!">
+            <td className="text-base leading-[1.5] text-text max-sm:p-0!">
               <span className="block">{row.means}.</span>
               <span className="mt-1 block text-text-dim">{row.doesNotMean}.</span>
               {row.reading ? (
-                <a className="ink-link mt-2 inline-block" href={row.reading.href}>{row.reading.label}</a>
+                <a className="ink-link mt-2 inline-flex items-center max-sm:mt-0 max-sm:min-h-11" href={row.reading.href}>{row.reading.label}</a>
               ) : null}
-              <span className="mt-1 block sm:hidden">{sources(row)}</span>
+              <span className="block sm:hidden [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">{sources(row)}</span>
             </td>
-            <td className="hidden text-[13px] sm:table-cell">{sources(row)}</td>
+            <td className="hidden sm:table-cell">{sources(row)}</td>
           </tr>
         ))}
       </tbody>

@@ -4,6 +4,7 @@ import { PageHeader } from '@/components/data-page/page-header';
 import { ArgumentsTable, GapsTable, OpenQuestionsTable, WhatChangedTable } from '@/components/now/now-tables';
 import { TrajectoryFigure } from '@/components/now/trajectory-figure';
 import { SourceLink } from '@/components/now/source-mark';
+import { Fold } from '@/components/ui/fold';
 import { IntentLink } from '@/components/ui/intent-link';
 import { DELIVERY_GAPS, NOW_AS_OF } from '@/data/now';
 import { POST_REVIEW, REVIEWED_POSTS } from '@/data/now-posts';
@@ -44,12 +45,12 @@ function Section({ id, lead, children }: { id: SectionId; lead?: string; childre
       id={id}
       aria-labelledby={id === 'where-it-is-heading' ? headingId : undefined}
       data-now-section={id}
-      className="mt-16 scroll-mt-24 sm:mt-20"
+      className="mt-16 scroll-mt-24"
     >
       <h2 id={headingId} className="section-h2">
         {section.title}
       </h2>
-      {lead ? <p className="mt-3 max-w-[40rem] font-sans text-[16px] leading-[1.6] text-text">{lead}</p> : null}
+      {lead ? <p className="section-lead mt-3">{lead}</p> : null}
       {children}
     </section>
   );
@@ -58,10 +59,7 @@ function Section({ id, lead, children }: { id: SectionId; lead?: string; childre
 function RoboticsPosts() {
   const { from, through, profiles, candidates } = POST_REVIEW;
   return (
-    <details className="mt-3">
-      <summary className="w-fit cursor-pointer py-3 text-[15px] font-medium">
-        {REVIEWED_POSTS.length} robotics posts on X, by views
-      </summary>
+    <Fold className="mt-3" label={`${REVIEWED_POSTS.length} robotics posts on X, by views`}>
       {/* A fragment on the contents lets the browser expand the list without JavaScript. */}
       <div id="robotics-on-x" className="scroll-mt-14">
         <p className="max-w-[40rem] text-[15px] leading-relaxed">
@@ -70,14 +68,14 @@ function RoboticsPosts() {
         </p>
         <ol className="mt-2 max-w-[48rem]" role="list">
           {REVIEWED_POSTS.map(({ date, views, title, url, note, reference }) => (
-            <li key={url} className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:gap-5">
+            <li key={url} className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:gap-6">
               <div className="flex items-baseline justify-between text-[14px] tabular-nums sm:flex-col sm:justify-start">
                 <span className="font-medium">{views}<span className="sr-only"> views</span></span>
                 <time dateTime={date} className="text-text-dim">{formatShortDate(date).replace(/ \d{4}$/, '')}</time>
               </div>
               <div>
                 <SourceLink url={url} title={title} label={title} className="text-[16px] font-medium" />
-                <p className="mt-1.5 text-[15px] leading-relaxed">
+                <p className="mt-2 text-[15px] leading-relaxed">
                   {reference && <><SourceLink {...reference} label={reference.title} />{' '}</>}{note}
                 </p>
               </div>
@@ -85,7 +83,7 @@ function RoboticsPosts() {
           ))}
         </ol>
       </div>
-    </details>
+    </Fold>
   );
 }
 
@@ -96,7 +94,7 @@ export default function NowPage() {
   const earlier = developments.slice(VISIBLE_DEVELOPMENTS);
   const heading = (id: SectionId) => `${id}-heading`;
   return (
-    <div data-page-frame="frame:map" className="mx-auto w-full max-w-[60rem] px-6 pt-8 pb-24 sm:pt-12 md:px-8">
+    <div data-page-frame="frame:map" className="sheet sheet-masthead">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -120,7 +118,7 @@ export default function NowPage() {
         id="what-changed"
         lead={`${counts.developments} developments between ${counts.developmentSpan}. Each date links to one finding.`}
       >
-        <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
+        <p className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
           <IntentLink className="ink-link" href="/weekly/">Robotics by week</IntentLink>
           <a className="ink-link" href="/now/developments.csv" download>Download the data (CSV)</a>
           <a className="ink-link" href="/now/feed.xml">Research feed (RSS)</a>
@@ -128,12 +126,9 @@ export default function NowPage() {
         <RoboticsPosts />
         <WhatChangedTable rows={developments.slice(0, VISIBLE_DEVELOPMENTS)} labelledBy={heading('what-changed')} />
         {earlier.length ? (
-          <details className="mt-5">
-            <summary id="earlier-developments" className="w-fit cursor-pointer py-2 text-sm font-medium">
-              {earlier.length} earlier developments
-            </summary>
+          <Fold className="mt-6" summaryId="earlier-developments" label={`${earlier.length} earlier developments`}>
             <WhatChangedTable rows={earlier} labelledBy="earlier-developments" />
-          </details>
+          </Fold>
         ) : null}
       </Section>
 

@@ -121,7 +121,11 @@
 
 /* Keep the still legible and the recovery action beside the reason. */
 .mv-feedback { max-width: 100%; gap: 8px; background: var(--paper); }
-.mv-feedback .mv-status { padding: 3px 6px; border-inline-start: 2px solid transparent; }
+.mv-feedback .mv-status { padding: 3px 6px; }
 .mv-feedback .mv-text { flex-shrink: 0; padding: 0 4px; color: var(--ink); text-decoration: underline; }
-.mv-feedback .mv-status:focus-visible { border-inline-start-color: var(--ink); }
+.mv-feedback .mv-status:focus-visible { outline: 1px solid var(--ink); outline-offset: -1px; }
 .mv-feedback .mv-text:focus-visible { outline-offset: -1px; }
+
+@media (width < 40rem) {
+  .mv-btn { min-height: 44px; }
+}

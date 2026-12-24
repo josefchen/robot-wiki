@@ -129,7 +129,7 @@ function OutOfScaleCell({ company }: { company: MapCompany }) {
   return (
     <li
       data-out-of-scale={company.id}
-      className="flex min-w-0 flex-col justify-between gap-1.5 border border-dashed bg-white px-2 py-1.5 [border-color:var(--line-strong)]"
+      className="flex min-w-0 flex-col justify-between gap-2 border border-dashed bg-white px-2 py-2 [border-color:var(--line-strong)]"
     >
       <span className="flex min-h-5 min-w-0 items-center">
         {company.mark ? (
@@ -187,7 +187,7 @@ export function PublicMarketMap({
               </div>
               <ul
                 data-out-of-scale-row=""
-                className="mt-2 grid grid-cols-3 gap-1.5 sm:grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))]"
+                className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))]"
               >
                 {data.outOfScale.map((company) => (
                   <OutOfScaleCell key={company.id} company={company} />
@@ -266,7 +266,7 @@ export function PublicMarketMap({
           </p>
           <ChartDescription
             id={descriptionId}
-            className="[&_table]:min-w-0 [&_th]:px-1.5 [&_td]:px-1.5"
+            className="[&_table]:min-w-0 [&_th]:px-2 [&_td]:px-2"
             open
             form="table"
             summary="Market value by segment"

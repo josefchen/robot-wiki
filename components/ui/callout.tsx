@@ -29,7 +29,7 @@ export function Callout({ variant = 'info', title, children }: CalloutProps) {
       data-variant={variant}
       data-brand-surface-id="surface:flat"
       data-brand-frame-depth="1"
-      className="my-6 border border-border bg-surface p-5"
+      className="my-6 border border-border bg-surface p-6"
     >
       <p
         className={cx(

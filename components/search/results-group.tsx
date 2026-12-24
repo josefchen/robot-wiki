@@ -57,7 +57,7 @@ export function ResultsGroup({
         {typeof count === 'number' ? (
           <span
             data-results-group-count
-            className="shrink-0 whitespace-nowrap font-mono text-xs text-text-dim"
+            className="shrink-0 whitespace-nowrap font-sans text-sm tabular-nums text-text-dim"
           >
             {count} {count === 1 ? 'result' : 'results'}
           </span>
@@ -67,7 +67,7 @@ export function ResultsGroup({
         <p
           data-search-loading
           aria-hidden="true"
-          className="mt-4 font-mono text-xs text-text-dim"
+          className="mt-4 font-sans text-[15px] text-text-dim"
         >
           Searching&hellip;
         </p>
@@ -78,7 +78,7 @@ export function ResultsGroup({
           data-search-group-error={noteIsError ? id : undefined}
           className={
             noteIsError
-              ? 'mt-4 border-l border-err pl-3 text-sm leading-relaxed text-err'
+              ? 'mt-4 text-sm leading-relaxed text-err'
               : 'mt-4 text-sm leading-relaxed text-text-dim'
           }
         >
