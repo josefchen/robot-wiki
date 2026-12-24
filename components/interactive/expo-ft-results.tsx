@@ -2,13 +2,15 @@
 
 import { useId } from 'react';
 import { FigureStage } from '@/components/motion/figure-frame';
-import { roleColour } from '@/components/motion/chart';
+import { BAR_PLOT_WIDTH, BarCell } from '@/components/motion/chart';
 import { ChartDescription } from '@/components/ui/chart-description';
 import { InstrumentFigure } from '@/components/ui/instrument';
 import { EXPO_DESCRIPTION, EXPO_RESULTS_URL, EXPO_RUNS, EXPO_TASKS, EXPO_TRIALS } from '@/lib/expo-ft-results';
 
 const budgetRuns = EXPO_RUNS.filter(run => run.id === 'hil-serl' || run.id === 'hil-more' || run.id === 'expo-ft');
 const budgetTasks = [1, 2] as const;
+/** Room for a two-digit count after a full bar, in CSS pixels. */
+const VALUE_ROOM = 24;
 
 export function ExpoFtResults({ className }: { className?: string }) {
   const descriptionId = useId();
@@ -20,23 +22,21 @@ export function ExpoFtResults({ className }: { className?: string }) {
       stage={
         <FigureStage>
           <table aria-describedby={descriptionId} data-expo-budgets="" data-ui=""
-            className="w-full table-fixed border-collapse text-left font-sans text-base text-text">
+            className="w-full table-fixed border-collapse text-left font-sans text-[12px] leading-4 text-text" style={{ maxWidth: BAR_PLOT_WIDTH }}>
             <caption className="pb-3 text-left font-semibold">Successes in {EXPO_TRIALS} robot trials</caption>
             <thead>
-              <tr className="border-b border-border align-bottom">
-                <th scope="col" className="w-[42%] pb-2 pr-2 font-medium">Training run</th>
-                {budgetTasks.map(i => <th key={i} scope="col" className="px-2 pb-2 font-medium">{EXPO_TASKS[i]}</th>)}
+              <tr className="align-bottom text-text-dim">
+                <th scope="col" className="w-[44%] pb-1 pr-2 font-normal">Training run</th>
+                {budgetTasks.map(i => <th key={i} scope="col" className="pb-1 pr-4 font-normal">{EXPO_TASKS[i]}</th>)}
               </tr>
             </thead>
             <tbody>
               {budgetRuns.map(run => (
                 <tr key={run.id} data-series={run.id} className="align-middle">
-                  <th scope="row" data-series-label-for={run.id} className="py-3 pr-2 font-medium">{run.label}</th>
+                  <th scope="row" data-series-label-for={run.id} className="py-1 pr-2 font-normal">{run.label}</th>
                   {budgetTasks.map(i => (
-                    <td key={i} className="px-2 py-2 tabular-nums">
-                      {run.counts[i]}
-                      <span aria-hidden="true" data-chart-mark="bar" data-chart-role="measurement" className="mt-1 block h-1.5"
-                        style={{ width: `${100 * run.counts[i] / EXPO_TRIALS}%`, backgroundColor: roleColour('measurement') }} />
+                    <td key={i} className="py-1.5 pr-4">
+                      <BarCell percent={100 * run.counts[i] / EXPO_TRIALS} value={run.counts[i]} room={VALUE_ROOM} />
                     </td>
                   ))}
                 </tr>

@@ -52,17 +52,20 @@ export function Bar({
   width,
   height,
   role = 'value',
+  testId,
 }: {
   x: number;
   y: number;
   width: number;
   height: number;
   role?: ChartRole;
+  testId?: string;
 }) {
   return (
     <rect
       data-chart-mark="bar"
       data-chart-role={role}
+      data-testid={testId}
       x={x}
       y={y}
       width={Math.max(0, width)}
@@ -72,20 +75,21 @@ export function Bar({
   );
 }
 
-/** A data point: a dot, or a cross where dots would overlap a line. */
+/** A place across a `BarPlot`, whose marks follow the width of the column. */
+export type PlotShare = `${number}%`;
+
+/** A data point: a dot, or a cross where dots would overlap a line. A cross is a path, so it needs drawing units. */
 export function PointMarker({
   x,
   y,
   role = 'measurement',
   shape = 'dot',
 }: {
-  x: number;
   y: number;
   role?: ChartRole;
-  shape?: 'dot' | 'cross';
-}) {
+} & ({ x: number | PlotShare; shape?: 'dot' } | { x: number; shape: 'cross' })) {
   const r = CHART_STROKE.markerRadius;
-  if (shape === 'cross') {
+  if (shape === 'cross' && typeof x === 'number') {
     return (
       <path
         data-chart-mark="cross"
@@ -116,9 +120,9 @@ export function ConstraintHatch({
   height,
 }: {
   id: string;
-  x: number;
+  x: number | PlotShare;
   y: number;
-  width: number;
+  width: number | PlotShare;
   height: number;
 }) {
   const s = CHART_HATCH.spacing;
@@ -185,17 +189,22 @@ export function UncertaintyBand({
  */
 export function DirectLabel({
   x,
+  dx,
   y,
   role,
   anchor = 'start',
   seriesFor,
+  testId,
   children,
 }: {
-  x: number;
+  x: number | PlotShare;
+  /** From `x`, in CSS pixels inside a `BarPlot`. */
+  dx?: number;
   y: number;
   role?: ChartRole;
   anchor?: 'start' | 'middle' | 'end';
   seriesFor?: string;
+  testId?: string;
   children: ReactNode;
 }) {
   return (
@@ -203,7 +212,9 @@ export function DirectLabel({
       data-chart-label=""
       data-chart-role={role}
       data-series-label-for={seriesFor}
+      data-testid={testId}
       x={x}
+      dx={dx}
       y={y}
       textAnchor={anchor}
       fontSize={CHART_TYPE.labelPx}

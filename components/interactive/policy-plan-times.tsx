@@ -3,9 +3,9 @@
 import { useId, useState } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { ChartDescription } from '@/components/ui/chart-description';
-import { InstrumentFigure, PlotStage, PresetGroup } from '@/components/ui/instrument';
+import { InstrumentFigure, PresetGroup } from '@/components/ui/instrument';
 import { FigureStage } from '@/components/motion/figure-frame';
-import { Bar, CHART_STROKE, CHART_STRUCTURE, CHART_TYPE, CHART_VIEW_WIDTH, DirectLabel, linearScale } from '@/components/motion/chart';
+import { BAR_AXIS_HEIGHT, BAR_PITCH, BarAxis, BarPlot, BarRow, barScale } from '@/components/motion/chart';
 import { PLAN_TIMES, PLAN_TIMES_DESCRIPTION, PLAN_VIEW_SOURCE, seconds, type PlanView } from '@/lib/policy-plan-times';
 
 /**
@@ -14,13 +14,9 @@ import { PLAN_TIMES, PLAN_TIMES_DESCRIPTION, PLAN_VIEW_SOURCE, seconds, type Pla
  * times differ because two groups measured it.
  */
 
-const WIDTH = CHART_VIEW_WIDTH;
-const PLOT = { left: 2, right: 300 } as const;
-const TICKS = [0, 500, 1000, 1500] as const;
-const PITCH = 40;
-const TOP = 4;
-const sx = linearScale([0, 1500], [PLOT.left, PLOT.right]);
-const f = (v: number) => Number(v.toFixed(2));
+const LONGEST_MS = 1500;
+const share = barScale(LONGEST_MS, 0.88);
+const TICKS = [0, 500, 1000, 1500].map((ms) => ({ at: share(ms), text: ms === 0 ? '0' : (ms / 1000).toFixed(1) }));
 
 const VIEWS: Record<PlanView, { title: string; caption: string }> = {
   policies: {
@@ -38,7 +34,7 @@ export function PolicyPlanTimes({ className }: { className?: string }) {
   const citationFor = useCitationLookup();
   const [view, setView] = useState<PlanView>('policies');
   const rows = PLAN_TIMES[view];
-  const axisY = TOP + rows.length * PITCH + 6;
+  const axisY = rows.length * BAR_PITCH;
 
   return (
     <InstrumentFigure
@@ -57,40 +53,23 @@ export function PolicyPlanTimes({ className }: { className?: string }) {
       }
       stage={
         <FigureStage>
-          <div className="mb-3 font-sans text-sm text-text-dim max-sm:px-3">{VIEWS[view].title}</div>
-          <PlotStage viewBox={`0 0 ${WIDTH} ${axisY + 38}`} aria-label={`Seconds to compute one plan. ${VIEWS[view].title}`} aria-describedby={descriptionId}>
-            <g stroke={CHART_STRUCTURE.grid} strokeWidth={CHART_STROKE.structure}>
-              {TICKS.slice(1).map((t) => <line key={t} x1={f(sx(t))} x2={f(sx(t))} y1={TOP} y2={axisY} />)}
-            </g>
-            <g data-chart-axes="" stroke={CHART_STRUCTURE.axes} strokeWidth={CHART_STROKE.structure}>
-              <line x1={PLOT.left} x2={PLOT.right} y1={axisY} y2={axisY} />
-              <line x1={PLOT.left} x2={PLOT.left} y1={TOP} y2={axisY} />
-            </g>
-            {rows.map((row, i) => {
-              const top = TOP + i * PITCH;
-              const lead = view === 'computers' ? row.id === 'thor' : row.id === 'pi05';
-              const end = f(sx(row.ms));
-              return (
-                <g key={row.id} data-testid={`plan-time-${row.id}`} data-series={row.id} data-ms={row.ms}>
-                  <DirectLabel x={PLOT.left + 6} y={top + 14} seriesFor={row.id}>
-                    <tspan fontWeight={lead ? 700 : 600}>{row.label}</tspan>
-                  </DirectLabel>
-                  <Bar x={PLOT.left} y={top + 21} width={f(end - PLOT.left)} height={12} role={lead ? 'highlight' : 'measurement'} />
-                  <text data-scene-readout="" x={f(end + 6)} y={top + 31} fontSize={CHART_TYPE.readoutPx} fontWeight={lead ? 700 : 400} fill={CHART_STRUCTURE.label}>
-                    {seconds(row.ms)}
-                  </text>
-                </g>
-              );
-            })}
-            {TICKS.map((t) => (
-              <text key={t} data-scene-tick="" x={f(sx(t))} y={axisY + 16} textAnchor={t === 0 ? 'start' : 'middle'} fontSize={CHART_TYPE.tickPx} fill={CHART_STRUCTURE.labelSecondary}>
-                {t === 0 ? '0' : (t / 1000).toFixed(1)}
-              </text>
+          <div className="mb-3 font-sans text-sm text-text-dim">{VIEWS[view].title}</div>
+          <BarPlot height={axisY + BAR_AXIS_HEIGHT} aria-label={`Seconds to compute one plan. ${VIEWS[view].title}`} aria-describedby={descriptionId}>
+            {rows.map((row, i) => (
+              <BarRow
+                key={row.id}
+                data-testid={`plan-time-${row.id}`}
+                data-ms={row.ms}
+                y={i * BAR_PITCH}
+                series={row.id}
+                name={row.label}
+                to={share(row.ms)}
+                value={seconds(row.ms)}
+                lead={view === 'computers' ? row.id === 'thor' : row.id === 'pi05'}
+              />
             ))}
-            <text data-scene-axis="" x={PLOT.right} y={axisY + 33} textAnchor="end" fontSize={CHART_TYPE.axisPx} fill={CHART_STRUCTURE.labelSecondary}>
-              seconds to compute one plan
-            </text>
-          </PlotStage>
+            <BarAxis y={axisY} end={share(LONGEST_MS)} ticks={TICKS} title="seconds to compute one plan" />
+          </BarPlot>
         </FigureStage>
       }
       caption={VIEWS[view].caption}

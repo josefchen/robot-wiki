@@ -3,9 +3,20 @@
 import { useId, useState } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { ChartDescription } from '@/components/ui/chart-description';
-import { InstrumentFigure, PlotStage, PresetGroup, type Preset } from '@/components/ui/instrument';
+import { InstrumentFigure, PresetGroup, type Preset } from '@/components/ui/instrument';
 import { FigureStage, StageReadout } from '@/components/motion/figure-frame';
-import { CHART_STROKE, CHART_STRUCTURE, CHART_TYPE, StageAnnotation, roleColour } from '@/components/motion/chart';
+import {
+  BAR_AXIS_HEIGHT,
+  BAR_ROW,
+  BarAxis,
+  BarMark,
+  BarPlot,
+  BarReference,
+  CHART_STRUCTURE,
+  CHART_TYPE,
+  StageAnnotation,
+  type BarTick,
+} from '@/components/motion/chart';
 
 /**
  * ScannedTwinCheck: a 3D-scanned copy of a lab is not automatically a
@@ -25,16 +36,20 @@ export const SIMS: readonly (Preset<SimId> & { correlation: number; text: string
 ];
 export const DEFAULT_SIM: SimId = 'scanned';
 
-const WIDTH = 340;
-const HEIGHT = 146;
-const LEFT = 12;
-const RIGHT = 328;
-const BAR_Y = 70;
-const BAR_HEIGHT = 18;
-const AXIS_Y = BAR_Y + BAR_HEIGHT + 8;
-const TICKS = [0, 0.25, 0.5, 0.75, 1];
-const sx = (v: number) => LEFT + v * (RIGHT - LEFT);
-const f = (v: number) => Number(v.toFixed(2));
+/** A correlation from 0 to 1 is its own share of the plot. */
+const TICKS: readonly BarTick[] = [
+  { at: 0, text: '0, no linear link' },
+  { at: 0.25 },
+  { at: 0.5 },
+  { at: 0.75 },
+  { at: 1, text: '1, perfect upward line', anchor: 'end' },
+];
+/** The bar's two lines of words, then the line that names the other measurement. */
+const VALUE_BASELINE = 12;
+const NOTE_BASELINE = VALUE_BASELINE + BAR_ROW.line;
+const OTHER_TOP = 2 * BAR_ROW.line + BAR_ROW.between;
+const BAR_Y = OTHER_TOP + BAR_ROW.line + BAR_ROW.gap;
+const AXIS_Y = BAR_Y + BAR_ROW.thickness + BAR_ROW.between;
 
 const STATEMENT: Record<SimId, string> = {
   scanned: 'Sim scores barely predict real ones',
@@ -55,8 +70,6 @@ export function ScannedTwinCheck({ className }: { className?: string }) {
   const [simId, setSimId] = useState<SimId>(DEFAULT_SIM);
   const sim = SIMS.find((s) => s.id === simId)!;
   const other = SIMS.find((s) => s.id !== simId)!;
-  const accent = roleColour('highlight');
-  const end = f(sx(sim.correlation));
 
   return (
     <InstrumentFigure
@@ -77,59 +90,33 @@ export function ScannedTwinCheck({ className }: { className?: string }) {
             </>
           }
         >
-          <PlotStage
-            viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+          <BarPlot
+            height={AXIS_Y + BAR_AXIS_HEIGHT}
             aria-label="Simulated and physical success across nine policies"
             aria-describedby={descriptionId}
             data-testid="twin-stage"
             data-correlation={sim.text}
           >
-            <rect x={LEFT} y={BAR_Y} width={RIGHT - LEFT} height={BAR_HEIGHT} fill="none" stroke={CHART_STRUCTURE.grid} strokeWidth={CHART_STROKE.structure} />
             {/* The bar's own label: the note above it reads its value and what it means. */}
             <g data-series="correlation">
-              <StageAnnotation x={LEFT} y={16} lines={[`${sim.text}: ${STATEMENT[simId]}`]} seriesFor="correlation" />
-              <text x={LEFT} y={36} fontSize={CHART_TYPE.labelPx} fill="var(--role-reference-text)">
+              <StageAnnotation x={0} y={VALUE_BASELINE} lines={[`${sim.text}: ${STATEMENT[simId]}`]} seriesFor="correlation" />
+              <text x={0} y={NOTE_BASELINE} fontSize={CHART_TYPE.labelPx} fill={CHART_STRUCTURE.labelSecondary}>
                 {sim.note}
               </text>
-              <rect data-testid="twin-bar" data-chart-role="highlight" x={LEFT} y={BAR_Y} width={f(end - LEFT)} height={BAR_HEIGHT} fill={accent} />
+              <BarMark y={BAR_Y} to={sim.correlation} role="highlight" testId="twin-bar" />
             </g>
             <g data-series="other" data-testid="twin-other" data-chart-role="reference">
-              <line
-                x1={f(sx(other.correlation))}
-                y1={BAR_Y - 6}
-                x2={f(sx(other.correlation))}
-                y2={BAR_Y + BAR_HEIGHT + 6}
-                stroke={roleColour('reference')}
-                strokeWidth={CHART_STROKE.reference}
-                strokeDasharray={CHART_STROKE.dash}
+              <BarReference
+                at={other.correlation}
+                from={OTHER_TOP}
+                to={AXIS_Y}
+                name={other.id === 'scanned' ? `as scanned, ${other.text}` : `once tuned, ${other.text}`}
+                side={other.correlation > 0.5 ? 'left' : 'right'}
+                series="other"
               />
-              <text
-                data-series-label-for="other"
-                x={f(sx(other.correlation))}
-                y={BAR_Y - 10}
-                textAnchor={other.correlation > 0.5 ? 'end' : 'start'}
-                fontSize={CHART_TYPE.labelPx}
-                fill="var(--role-reference-text)"
-              >
-                {other.id === 'scanned' ? `as scanned, ${other.text}` : `once tuned, ${other.text}`}
-              </text>
             </g>
-            <g data-chart-axes="" stroke={CHART_STRUCTURE.axes} strokeWidth={CHART_STROKE.structure}>
-              <line x1={LEFT} y1={AXIS_Y} x2={RIGHT} y2={AXIS_Y} />
-              {TICKS.map((t) => (
-                <line key={t} x1={f(sx(t))} y1={AXIS_Y} x2={f(sx(t))} y2={AXIS_Y + CHART_STROKE.tickLength} />
-              ))}
-            </g>
-            <text x={LEFT} y={AXIS_Y + 18} fontSize={CHART_TYPE.tickPx} fill={CHART_STRUCTURE.labelSecondary}>
-              0, no linear link
-            </text>
-            <text x={RIGHT} y={AXIS_Y + 18} textAnchor="end" fontSize={CHART_TYPE.tickPx} fill={CHART_STRUCTURE.labelSecondary}>
-              1, perfect upward line
-            </text>
-            <text x={WIDTH / 2} y={HEIGHT - 6} textAnchor="middle" fontSize={CHART_TYPE.axisPx} fill={CHART_STRUCTURE.labelSecondary}>
-              Correlation of simulated and real success rates
-            </text>
-          </PlotStage>
+            <BarAxis y={AXIS_Y} end={1} ticks={TICKS} title="Correlation of simulated and real success rates" />
+          </BarPlot>
         </FigureStage>
       }
       caption="Across nine navigation policies, the correlation between simulated and physical success rates rose from 0.18 to 0.844 after tuning."
