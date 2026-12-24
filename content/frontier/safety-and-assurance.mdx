@@ -1,11 +1,11 @@
 ---
 title: "Safety and Assurance"
-description: "Robot safety rests on risk assessment and rated safety controls, and since no standard certifies a learned policy, a verifiable layer wraps it."
+description: "Robot safety rests on risk assessment and rated safety controls, and since no standard certifies a learned policy, a verifiable layer can wrap it."
 domain: frontier
 slug: safety-and-assurance
 order: 6
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-24"
 citations:
   - miit-humanoid-projects-2026
   - iso-12100
@@ -21,6 +21,7 @@ citations:
   - iec-60204-1-2016
   - iso-3691-4-2023
   - a3-robot-safety-standards
+  - a3-r1508-part3-2026
   - iso-cd-25785-1
   - osha-otm-robots
   - ames-cbf-2019
@@ -44,6 +45,7 @@ citations:
   - a3-r1506-2025-store
   - ansi-r1506-part3-action-2025
   - agility-digit-5-2026
+  - hurst-spectrum-2026
   - brooks-scorecard-2026
   - layne-robot-fatalities-2023
   - luckcuck-formal-2019
@@ -85,25 +87,25 @@ import { CollaborativeOperationModes } from '@/components/interactive/collaborat
 
 import { SafetyRulesTimeline } from '@/components/interactive/safety-rules-timeline';
 
-Safety assurance is the work of showing that a robot system is safe enough to run. No industrial standard certifies a learned policy, so what ships is a verifiable safety layer around the policy <Cite id="iso-iec-tr-5469-2024" />.
+Safety assurance is the work of showing that a robot system is safe enough to run. No industrial standard certifies a learned policy. One documented route is to keep the machine safe with separate non-AI safety functions <Cite id="iso-iec-tr-5469-2024" />.
 
 <Image id="robotic-welding-cell-guarding-2014" />
 
 <span id="four-ways-to-share-a-workspace" />
-## Fenceless robots use four collaborative modes, two of them quantitative
+## Robots share space with people in four modes, two of them quantitative
 
 <CollaborativeOperationModes className="my-6" />
 
-ISO/TS 15066 defines four ways to share space, as NIST's Marvel and Norcross summarize. A monitored stop forbids motion while a person is present, and hand guiding gives the operator control. <Term id="speed-and-separation-monitoring">Speed and separation monitoring</Term> keeps a computed distance, and <Term id="power-and-force-limiting">power and force limiting</Term> allows contact but bounds it <Cite id="marvel-norcross-2017" />.
+ISO/TS 15066 defines four ways to share space, as NIST's Marvel and Norcross summarize. A monitored stop forbids motion while a person is present, and hand guiding gives the operator control. <Term id="speed-and-separation-monitoring">Speed and separation monitoring</Term> keeps a computed distance, and <Term id="power-and-force-limiting">power and force limiting</Term> allows contact but bounds it <Cite id="marvel-norcross-2017" />. The 2025 revision of ISO 10218 absorbed most of ISO/TS 15066. Its Part 1 lists three of the four modes as collaborative functions and puts monitored standstill among general safety functions <Cite id="hartmann-iso-10218-2026" />.
 
-Separation monitoring assumes a person heads straight for the robot at up to 2,000 mm/s unless measured, an equation Marvel and Norcross call a rough approximation <Cite id="marvel-norcross-2017" />. The 2025 revision of ISO 10218 absorbed the collaborative guidance of ISO/TS 15066 <Cite id="iso-ts-15066" /> <Cite id="hartmann-iso-10218-2026" />.
+Separation monitoring assumes a person heads straight for the robot at 1,600 mm/s unless speed is measured. Marvel and Norcross say 2,000 mm/s may be more prudent, and call the linear equation in early ISO/TS 15066 drafts a rough approximation <Cite id="marvel-norcross-2017" />.
 
-Force limits rest on injury and pain data. Haddadin and colleagues used robot crash tests to study injury risk <Cite id="haddadin-2009" />. Han and colleagues asked 37 people when an impact first hurt; for a brief wedge impact on the thigh, the fitted 75th-percentile pain threshold was 255 N <Cite id="han-force-pain-2024" />.
+Force limits rest on injury and pain data. Haddadin and colleagues used robot crash tests to study injury risk <Cite id="haddadin-2009" />. Han and colleagues asked 37 people when an impact first hurt. For a brief wedge impact on the thigh, the fitted 75th-percentile pain threshold was 255 N <Cite id="han-force-pain-2024" />.
 
 <span id="the-stack-the-standards-actually-form" />
 ## Risk assessment comes first, and a compliant robot does not make a compliant cell
 
-Every robot standard starts from a <Term id="risk-assessment">risk assessment</Term> of the installation. ISO 12100 sets the steps: identify hazards, estimate and evaluate risks, then reduce them <Cite id="iso-12100" />, in the order design, guard, inform <Cite id="osha-otm-robots" />. ISO 10218-1 makes the robot the manufacturer's obligation, and ISO 10218-2 makes the cell the integrator's <Cite id="iso-10218-1-2025" /> <Cite id="iso-10218-2-2025" />.
+Both parts of ISO 10218 require a <Term id="risk-assessment">risk assessment</Term> that follows ISO 12100 <Cite id="hartmann-iso-10218-2026" />. ISO 12100 sets the steps: identify hazards, estimate and evaluate risks, then reduce them <Cite id="iso-12100" />, in the order design, guard, inform <Cite id="osha-otm-robots" />. ISO 10218-1 makes the robot the manufacturer's obligation, and ISO 10218-2 makes the cell the integrator's <Cite id="iso-10218-1-2025" /> <Cite id="iso-10218-2-2025" />.
 
 <span id="has-the-humanoid-standard-taken-effect" />
 <span id="the-humanoid-gap-and-the-standard-that-is-not-finished" />
@@ -116,15 +118,15 @@ Every robot standard starts from a <Term id="risk-assessment">risk assessment</T
 | ISO 10218-2 | Robot application and cell | 2025 <Cite id="iso-10218-2-2025" /> |
 | ANSI/A3 R15.06 | US adoption; adds Part 3 for users | 2025 <Cite id="ansi-r1506-part3-action-2025" /> <Cite id="a3-r1506-2025-store" /> |
 | ISO/TS 15066 | Collaborative operation | 2016; awaiting revision <Cite id="iso-ts-15066" /> |
-| IEC 61508-1 | Generic functional safety | 2010 <Cite id="iec-61508-1-2010" /> |
+| IEC 61508-1 | Generic functional safety | 2010; third edition under publication <Cite id="iec-61508-1-2010" /> |
 | ISO 13849-1 | Machine safety controls | 2023 <Cite id="iso-13849-1-2023" /> |
-| ISO 13850 | Emergency stop | 2015 <Cite id="iso-13850-2015" /> |
-| IEC 60204-1 | Machine electrical equipment | 2016 <Cite id="iec-60204-1-2016" /> |
-| ISO 3691-4 | Driverless trucks and mobile robots | 2023 <Cite id="iso-3691-4-2023" /> |
-| ANSI/A3 R15.08 | Industrial mobile robots | 2020 and 2023 <Cite id="a3-robot-safety-standards" /> |
+| ISO 13850 | Emergency stop | 2015; awaiting revision <Cite id="iso-13850-2015" /> |
+| IEC 60204-1 | Machine electrical equipment | 2016; amended 2021 <Cite id="iec-60204-1-2016" /> |
+| ISO 3691-4 | Driverless trucks and mobile robots | 2023; revision drafted <Cite id="iso-3691-4-2023" /> |
+| ANSI/A3 R15.08 | Industrial mobile robots | 2020 and 2023; Part 3 for users, 2026 <Cite id="a3-robot-safety-standards" /> <Cite id="a3-r1508-part3-2026" /> |
 | ISO/CD 25785-1 | Mobile robots that must balance actively, legged or wheeled | Committee draft, stage 30.60, no date for the next stage <Cite id="iso-cd-25785-1" /> |
 | ISO 13482 | Service robots | 2014; second edition passed its final vote in 2026, under publication <Cite id="iso-13482-2014" /> <Cite id="iso-13482-revision-2026" /> |
-| China MIIT humanoid projects | Nine proposed standards, including ethical design and sensitive personal information | Proposed in 2026, 18 months of drafting each <Cite id="miit-humanoid-projects-2026" /> |
+| China MIIT humanoid projects | Nine proposed mandatory standards, including electrical safety, mechanical safety and ethical design | Proposed in 2026, 18 months of drafting each <Cite id="miit-humanoid-projects-2026" /> |
 
 <span id="safety-controls-carry-rated-integrity-levels-and-an-emergency-stop-cannot-detect-a-hazard" />
 
@@ -132,12 +134,12 @@ Every robot standard starts from a <Term id="risk-assessment">risk assessment</T
 
 <Image id="emergency-stop-siemens-2006" />
 
-Humanoids have no finished standard. South Korea exempted 20 Robros humanoids from fence rules, conditional on a risk assessment <Cite id="korea-humanoid-sandbox-2026" />. Past harm came from fixed robots: of 41 US robot-related workplace deaths from 1992 to 2017, 83% involved stationary robots, often during maintenance <Cite id="layne-robot-fatalities-2023" />.
+Humanoids have no finished standard. Agility cofounder Jonathan Hurst says the company kept its Digit 4 robots behind barriers at customer sites to meet insurance and regulatory demands <Cite id="hurst-spectrum-2026" />. It expects early access to Digit 5, built to work without them, in the first half of 2027 <Cite id="agility-digit-5-2026" />. South Korea exempted 20 Robros humanoids from fence rules, conditional on a risk assessment <Cite id="korea-humanoid-sandbox-2026" />. Past harm came from fixed robots: of 41 US robot-related workplace deaths from 1992 to 2017, 83% involved stationary robots, often during maintenance <Cite id="layne-robot-fatalities-2023" />.
 
 | Who | Claim |
 | --- | --- |
 | Agility | Digit 5 avoids people, stops or sits down under an independent safety controller <Cite id="agility-digit-5-2026" /> |
-| Rodney Brooks | Walking humanoids "will remain too unsafe to be in close proximity to real humans" <Cite id="brooks-scorecard-2026" /> |
+| Rodney Brooks | "Without new types of mechanical systems walking humanoids will remain too unsafe to be in close proximity to real humans" <Cite id="brooks-scorecard-2026" /> |
 | Figure's former safety head | Alleged its robots "were powerful enough to fracture a human skull"; Figure calls this "falsehoods" <Cite id="cnbc-figure-whistleblower-2025" /> |
 
 <span id="why-a-learned-policy-cannot-be-certified" />
@@ -148,7 +150,7 @@ Integrity levels attach to safety functions with a verifiable specification and 
 <span id="the-pattern-a-verifiable-layer-wrapping-an-unverifiable-one" />
 ### A verifiable safety filter can wrap an unverifiable policy
 
-Shipped systems put a simple, verifiable mechanism with override authority between policy and [actuators](/data-hardware/actuators-and-motors/) <Cite id="iso-iec-tr-5469-2024" />. The formal version is the safety filter: a <Term id="control-barrier-function">control barrier function</Term> defines the states the system must stay inside and turns staying there into a constraint on each command <Cite id="ames-cbf-2019" />. Filters change a proposed input as little as necessary <Cite id="wabersich-safety-filters-2023" />.
+One pattern puts a simple, verifiable mechanism with override authority between policy and [actuators](/data-hardware/actuators-and-motors/), so that non-AI functions keep an AI-controlled machine safe <Cite id="iso-iec-tr-5469-2024" />. The formal version is the safety filter. A <Term id="control-barrier-function">control barrier function</Term> defines the states the system must stay inside and turns staying there into a constraint on each command <Cite id="ames-cbf-2019" />. Filters change a proposed input as little as necessary <Cite id="wabersich-safety-filters-2023" />.
 
 | Variant | How it intervenes |
 | --- | --- |
@@ -158,9 +160,9 @@ Shipped systems put a simple, verifiable mechanism with override authority betwe
 | Neural Simplex | Switches to a baseline controller <Cite id="neural-simplex-2019" /> |
 | Learned barriers | Learns them from safe expert trajectories <Cite id="learn-cbf-2020" /> |
 | Constrained policy optimization | Adds constraints during training <Cite id="constrained-policy-2017" /> |
-| VLPSA | Barrier filter around π0.5, no retraining; SafeLIBERO collision avoidance 23.1% to 91.2% <Cite id="vlpsa-2026" /> |
-| CarryOn | Screens a frozen VLA's actions; violation rate 52.6% to 6.1% <Cite id="carryon-harness-2026" /> |
-| Weighted barriers on a slender robot | Tracking error down by up to 87.7% in physical tests <Cite id="wcbf-hyper-redundant-2026" /> |
+| VLPSA | Barrier filter around π0.5, no retraining; collision avoidance 23.1% to 91.2% in SafeLIBERO simulation <Cite id="vlpsa-2026" /> |
+| CarryOn | Screens the actions of a frozen, safety-tuned VLA; simulated violation rate 52.6% to 6.1% <Cite id="carryon-harness-2026" /> |
+| Weighted barriers on a slender robot | Tracking error up to 87.7% below an unweighted barrier filter in physical tests <Cite id="wcbf-hyper-redundant-2026" /> |
 
 <SafetyFilterFence className="my-6" />
 
@@ -171,14 +173,14 @@ Industry deploys a cruder version: actuators limit force, drives limit velocity 
 <span id="the-assurance-case-for-what-testing-cannot-reach" />
 ### A safety case argues for what testing cannot show
 
-What the wrapper cannot cover goes into a <Term id="safety-case">safety case</Term>, an evidenced argument that a system is safe enough in a stated environment. UL 4600 applies it to autonomous products <Cite id="ul-4600-2023" />, written in Goal Structuring Notation <Cite id="gsn-standard-v3" />. AMLAS adds patterns for machine-learning components <Cite id="amlas-2021" />.
+What the wrapper cannot cover goes into a <Term id="safety-case">safety case</Term>, an evidenced argument that a system is safe enough in a stated environment. UL 4600 applies it to autonomous vehicles <Cite id="ul-4600-2023" />. Goal Structuring Notation is one way to write it <Cite id="gsn-standard-v3" />. AMLAS adds patterns for machine-learning components <Cite id="amlas-2021" />.
 
-An argument built to conclude safety usually does. Koopman argues from autonomous vehicles that "safe enough" means more than crashes per mile <Cite id="koopman-safe-enough-2026" />, and responsibility-sensitive safety offers a checkable formal rule set <Cite id="rss-2017" />.
+Koopman argues from autonomous vehicles that "safe enough" means more than crashes per mile <Cite id="koopman-safe-enough-2026" />, and responsibility-sensitive safety offers a checkable formal rule set <Cite id="rss-2017" />.
 
 <span id="the-machine-learning-half-of-the-wrapper" />
 ## Conformal prediction and monitors tell a learned system when to stop or ask
 
-<Term id="conformal-prediction">Conformal prediction</Term> turns a model's output into a set of answers that contains the right one at a guaranteed rate, if new data resemble the calibration data <Cite id="vovk-conformal-2022" /> <Cite id="angelopoulos-conformal-2021" />. The guarantees are aggregate, never per decision. <Term id="out-of-distribution-detection">Out-of-distribution detection</Term> asks whether an observation resembles the training data. Either way, the robot still needs a rule for what to do next.
+<Term id="conformal-prediction">Conformal prediction</Term> turns a model's output into answer sets that contain the right answer at a guaranteed rate, if new data resemble the calibration data <Cite id="vovk-conformal-2022" /> <Cite id="angelopoulos-conformal-2021" />. The guarantees are aggregate, never per decision. <Term id="out-of-distribution-detection">Out-of-distribution detection</Term> asks whether an observation resembles the training data. Either way, the robot still needs a rule for what to do next.
 
 <Image id="knowno-ask-for-help-2023" />
 
@@ -189,11 +191,11 @@ An argument built to conclude safety usually does. Koopman argues from autonomou
 | Risk-controlling prediction sets | Add a confidence requirement to the risk bound <Cite id="risk-prediction-sets-2021" /> |
 | Adaptive conformal inference | Tracks coverage when data drift over time <Cite id="adaptive-conformal-2021" /> |
 | Fast anomaly detector | Triggers a fallback while slower reasoning catches up <Cite id="sinha-anomaly-2024" /> |
-| Failure prediction | Catches predictor failures at guaranteed error rates <Cite id="farid-failure-2022" /> |
+| Failure prediction | Catches predictor failures; strongly bounds false alarms or misses, not both <Cite id="farid-failure-2022" /> |
 | SelectiveNet | Learns when to decline a prediction <Cite id="selectivenet-2019" /> |
 | Energy score | Flags an unfamiliar input <Cite id="energy-ood-2020" /> |
 
-Semantic safety is now benchmarked. DeepMind's ASIMOV tests judgments such as whether a person is close enough to stop <Cite id="asimov-agentic-2026" />. [Gemini Robotics](/manipulation/gemini-robotics/) ER 2 follows safety instructions 97.9% of the time <Cite id="gemini-robotics-er2-2026" />, and Gemini 4 Argon resists 99.5% of disguised unsafe requests <Cite id="gemini-robotics-2-5-2026" />. Inspect Robots evaluates capability and safety of language models driving real arms <Cite id="inspect-robots-2026" />.
+Semantic safety is now benchmarked. DeepMind's ASIMOV tests judgments such as whether a person is close enough to stop <Cite id="asimov-agentic-2026" />. Google reports that [Gemini Robotics](/manipulation/gemini-robotics/) ER 2 follows 97.9% of safety instructions <Cite id="gemini-robotics-er2-2026" />. It says Gemini 4 Argon resists 99.5% of disguised unsafe requests <Cite id="gemini-robotics-2-5-2026" />. Inspect Robots evaluates capability and safety of language models driving real arms <Cite id="inspect-robots-2026" />.
 
 Implied harm slips through. In 700 simulated runs on five LIBERO tasks, π0.5 completed ordinary tasks requested for harmful reasons as often as harmless controls. Text guards that catch blunt requests let up to 95% of implied-harm runs finish unflagged <Cite id="implied-harm-vla-2026" />.
 
@@ -201,8 +203,8 @@ Implied harm slips through. In 700 simulated runs on five LIBERO tasks, π0.5 co
 <span id="what-would-actually-close-this" />
 ## EU rules for learned safety components apply from January 2027
 
-From January 2027, the EU Machinery Regulation lists "safety components with fully or partially self-evolving behaviour" and calls for third-party assessment <Cite id="eu-machinery-regulation-2023" />. The AI Act's rules for high-risk AI in regulated products apply from August 2028 <Cite id="eu-ai-act-framework-2026" />. The Digital Omnibus excludes AI used only for convenience or performance <Cite id="eu-ai-omnibus-2026" />.
+From January 2027, the EU Machinery Regulation lists "safety components with fully or partially self-evolving behaviour" and calls for third-party assessment <Cite id="eu-machinery-regulation-2023" />. The 2026 Digital Omnibus took machinery out of the AI Act's direct high-risk rules; matching requirements must apply under the Machinery Regulation by August 2028. AI used solely for convenience or performance is not a safety component unless its failure would endanger health or safety <Cite id="eu-ai-omnibus-2026" />. The AI Act's own rules for other regulated products, such as lifts and toys, apply from August 2028 <Cite id="eu-ai-act-framework-2026" />.
 
 <SafetyRulesTimeline className="my-6" />
 
-Certifying learned systems needs three missing pieces. One is a language that states a manipulation task's safety requirement precisely enough to check <Cite id="luckcuck-formal-2019" />. The others are a humanoid standard past committee draft <Cite id="iso-cd-25785-1" /> and a published assurance case for a deployed learned system <Cite id="amlas-2021" />. One proposed test of trust asks whether people can understand a robot's behavior and judge its abilities accurately <Cite id="trustworthy-physical-ai-2026" />.
+Certifying learned systems still faces at least two gaps. A 2019 survey of formal methods calls capturing every unsafe situation in advance "extremely difficult" <Cite id="luckcuck-formal-2019" />. The standard for balancing robots is still a committee draft <Cite id="iso-cd-25785-1" />. One proposed test of trust asks whether people can understand a robot's behavior and judge its abilities accurately <Cite id="trustworthy-physical-ai-2026" />.
