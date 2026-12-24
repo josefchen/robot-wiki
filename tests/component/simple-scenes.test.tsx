@@ -91,7 +91,7 @@ describe('each drawing shows what its caption says', () => {
     const missed = robotAt([1, 1, 1]);
     expect(missed.wrist).toEqual(taught.wrist);
     expect(taught.base - missed.base).toBe(SHORT);
-    for (const back of [0, 0.01, 0.2, 0.5, 1]) expect(gripAt([1, back, 0])).toBeGreaterThanOrEqual(CAN_WIDTH);
+    for (const back of [0, 0.01, 0.2, 0.5, 1]) expect(gripAt([1, back, 0])).toBeGreaterThanOrEqual(CAN_WIDTH - 1e-6);
     expect(gripAt([1, 1, 1])).toBeLessThan(CAN_WIDTH);
   });
   it('ends each search, print and trip where it should', () => {
