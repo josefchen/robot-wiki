@@ -85,10 +85,10 @@ The Stanford study covered 12 projects and 11 contractors. It used data up to ea
 | Rebar tying: TyBot <Cite id="tybot-north-carolina-2026" /> | North Carolina bridge project | 5,000 to 9,000 ties per shift (Skanska, the contractor) | In use in 2026 |
 | Drywall finishing: Canvas | A 10,000 m² project with the contractor Swinerton | Half the schedule, 8% cheaper, 1.5 times the material waste (Stanford study, partly estimated) <Cite id="ten-construction-robots-2022" /> | Owned by JLG, which has named a new model <Cite id="oshkosh-ces-2026" /> |
 | Wall finishing: Okibo <Cite id="okibo-page" /> | Over 100 projects in the US and Europe | Over 3 million square feet finished (company claim) | In service |
-| Concrete, finishing and flooring: Bright Dream Robotics <Cite id="country-garden-interim-2026" /> | 5,200 units, over 1,600 projects, mostly in China | Over 40 million m² covered (claim in Country Garden's stock exchange filing) | In service |
+| Concrete, finishing and flooring: Bright Dream Robotics <Cite id="country-garden-interim-2026" /> | Over 5,200 units delivered, over 1,600 projects, mostly in China | Over 40 million m² covered (claim in Country Garden's stock exchange filing) | In service |
 | Bricklaying: SAM100 | One wall at Auburn University | One week with 4 masons, after a week and a half of setup; 12 masons and two weeks estimated by hand (the builder's project manager) <Cite id="sam100-auburn-2019" /> | Its maker now leads with a lifting aid <Cite id="construction-robotics-mule-page" /> |
 | Block laying: FBR Hadrian X | Factory acceptance test, 2025 | Over 285 blocks per hour (company claim) <Cite id="fbr-annual-report-2026" /> | For sale; Australian site demonstration in October 2026 <Cite id="fbr-australia-demo-2026" /> |
-| Bricklaying: Monumental | Brickwork on 120 homes in 2026 <Cite id="monumental-homes-2026" /> | One robot lays about as many bricks per shift as one mason (company claim) <Cite id="monumental-shift-rate-2026" /> | Selling finished walls <Cite id="monumental-crews-2026" /> |
+| Bricklaying: Monumental | Brickwork on 120 homes in 2026 (company claim) <Cite id="monumental-homes-2026" /> | One robot lays about as many bricks per shift as one mason (company claim) <Cite id="monumental-shift-rate-2026" /> | Selling finished walls <Cite id="monumental-crews-2026" /> |
 | Pile driving: Built Robotics <Cite id="built-robotics-hyperion-2026" /> | About 10 robots at a Louisiana solar farm | Nearly 1,000 piles a day (company claim) | Over 40 deployments, says the company |
 | Dam placing: Kajima A4CSEL | Naruse Dam, Japan, 14 machines <Cite id="naruse-dam-remote-2023" /> | 750 m³ of cemented fill per hour on average (the system's developers) <Cite id="naruse-dam-2026" /> | Fill placement finished in November 2024 <Cite id="naruse-dam-completion-2024" /> |
 
@@ -100,11 +100,11 @@ Layout printers draw the building model on the slab, replacing chalk lines and h
 
 Hilti's Jaibot takes hole positions from the same kind of model. In a Dubai basement test, hand drilling took about 270 seconds a hole, three times the robot's later average on the tower. There the robot ran only 3.86 hours a day. Its rental works out at 6.25 dirhams a hole, against 5.85 by hand, if it drills 400 holes daily. It averaged about 171 <Cite id="jaibot-dubai-2021" />. In Germany in 2025 one contractor drilled about 4,000 holes in five days, according to Hilti <Cite id="jaibot-obg-2025" />.
 
-TyBot needs no pre-programming. It rides a gantry over the deck, finds bar crossings with cameras and ties them <Cite id="tybot-north-carolina-2026" />. It must stay a shift behind the crew placing the bars. The Stanford study put the tying crew at two workers instead of six <Cite id="ten-construction-robots-2022" />. Inserting bars with learned policies is still research: [one trained in simulation](/rl-sim2real/sim2real-transfer/) succeeded in 91.3% of 150 real trials <Cite id="rebarsim-2026" />.
+TyBot needs no pre-programming and uses cameras to find the bar crossings it ties <Cite id="tybot-north-carolina-2026" />. It rides a gantry over the deck and must stay a shift behind the crew placing the bars. The Stanford study put the tying crew at two workers instead of six <Cite id="ten-construction-robots-2022" />. Inserting bars with learned policies is still research: [one trained in simulation](/rl-sim2real/sim2real-transfer/) succeeded in 91.3% of 150 real trials <Cite id="rebarsim-2026" />.
 
 ## Wall robots work, but several makers changed course
 
-Canvas built what JLG calls the first drywall finishing robot. JLG bought the core technology in January 2026 to pair with its access equipment <Cite id="jlg-canvas-2026" />. Its own drywall robot, the RO2330, is due for live demonstrations in January 2027 <Cite id="oshkosh-ces-2026" />. Origin, a rival, claims three times a crew's speed but lists four active robots and 100,000 square feet finished <Cite id="origin-og1-2026" />.
+Canvas built what JLG calls the first drywall finishing robot. JLG bought the core technology in January 2026 to pair with its access equipment <Cite id="jlg-canvas-2026" />. The JLG Canvas RO2330 is due for live demonstrations in January 2027 <Cite id="oshkosh-ces-2026" />. Origin, a rival, claims three times a crew's speed but lists four active robots and over 100,000 square feet finished <Cite id="origin-og1-2026" />.
 
 Bricklaying has been harder. At Auburn, SAM100 took longer to set up than to lay the wall. The project manager judged that its benefits did not outweigh its cost <Cite id="sam100-auburn-2019" />. Its maker now leads with the MULE, a lift that holds each block while a mason places it <Cite id="construction-robotics-mule-page" />.
 
@@ -126,7 +126,7 @@ An ETH digging policy trained in simulation raised a 42 m embankment in 45 minut
 
 [Four-legged robots](/frontier/quadruped-robots/) carry cameras through a building as it rises. Turner Construction told its software supplier that each 15-minute Spot mission saves four to five worker-hours <Cite id="turner-spot-2023" />. In the Stanford study, a one-time Spot scan of two floors in Sweden saved neither time nor money <Cite id="ten-construction-robots-2022" />.
 
-A smaller Unitree Go1 lasted about 30 minutes of heavy use per charge on a site near Munich, and was carried over high steps <Cite id="robot-dogs-construction-2024" />. Robots can locate themselves by [matching lidar scans to the building model](/classical/slam-and-localization/) <Cite id="mesh-mcl-construction-2026" />.
+A smaller Unitree Go1 lasted about 30 minutes of heavy use per charge on a site near Munich, and was carried over high steps <Cite id="robot-dogs-construction-2024" />. Robots can locate themselves by [matching lidar scans to a 3D mesh of the building](/classical/slam-and-localization/), but someone must laser-scan the site first <Cite id="mesh-mcl-construction-2026" />.
 
 ## Adoption counts conflict and safety data is thin
 

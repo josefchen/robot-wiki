@@ -67,13 +67,13 @@ Deformable objects are things that change shape when a robot handles them, such 
 
 A robot arm's pose fits in a handful of joint angles. Cloth has infinite <Term id="degrees-of-freedom">degrees of freedom</Term>, so no short list of numbers describes its shape <Cite id="cloth-sim2real-gap-2023" />. Folds also cover one another, which makes the true shape hard to label from camera images <Cite id="cloth-review-2024" />.
 
-That missing information costs performance. In many of SoftGym's simulated tasks, policies that learned from images did much worse than policies given the true state <Cite id="softgym-2020" />. A 2021 survey of over 100 studies called combining learned and analytic methods one of the most promising directions <Cite id="deformable-survey-2021" />.
+That missing information costs performance. In many of SoftGym's simulated tasks, policies that learned from images did much worse than policies given the true state <Cite id="softgym-2020" />. A 2021 survey of over 100 studies says handling deformable objects takes a careful mix of learned and analytic methods <Cite id="deformable-survey-2021" />.
 
 <Image id="cloth-competition-coverage-2024" />
 
 ## Simulators miss how cloth moves
 
-Fast motion exposes the largest <Term id="sim-to-real-gap">gap between simulation and reality</Term>. A comparison of four physics engines with recorded cloth found larger errors in a fling than in a slow drag across a table <Cite id="cloth-sim2real-gap-2023" />. The Cloth Funnels authors saw sleeves twist and fabric stretch on the robot, but never in simulation <Cite id="cloth-funnels-2022" />.
+Fast motion widens the <Term id="sim-to-real-gap">gap between simulation and reality</Term>, far more in some physics engines than in others. A study compared four of them with recordings of real cloth. On a slow drag across a table, all four came about equally close. The other test was a fling, in which two arms swing the cloth forward and lay it flat. There Bullet and Flex erred about twice as much as MuJoCo and SOFA, and none matched the real cloth precisely <Cite id="cloth-sim2real-gap-2023" />. The Cloth Funnels authors saw sleeves twist and fabric stretch on the robot, but never in simulation <Cite id="cloth-funnels-2022" />.
 
 Newer tools start from measurements. RGBench checked its simulator against real garments and reports 20% less error than existing cloth simulators <Cite id="rgbench-2025" />. PhysTwin instead builds a model of one object from the video of three cameras <Cite id="phystwin-2025" />. [Robot simulators](/rl-sim2real/robot-simulators/) compares current engines.
 
@@ -86,7 +86,7 @@ Each row below is a test on a real robot, run by the authors of the cited paper.
 | System | Object | Trials | Success rule | Result |
 | --- | --- | --- | --- | --- |
 | Berkeley PR2 (2010) <Cite id="berkeley-towels-2010" /> | Unseen towels | 50 | Folded and stacked | 50 of 50 |
-| FlingBot (2021) <Cite id="flingbot-2021" /> | Two cloths and a T-shirt | 10 | Share of full area visible, failed grasps left out | 82% to 89% coverage |
+| FlingBot (2021) <Cite id="flingbot-2021" /> | Two cloths and a T-shirt | 10 each | Share of full area visible, failed grasps left out | 82% to 89% coverage |
 | SpeedFolding (2022) <Cite id="speedfolding-2022" /> | Its training T-shirt and a new one | 15 each | Two of three reviewers accept, at most 10 actions, planning errors left out | 93% on the known shirt, 80% on the new one |
 | UniFolding (2023) <Cite id="unifolding-2023" /> | 10 unseen long-sleeved shirts, 10 unseen T-shirts | 10 each | Smoothed and folded within 10 steps | 73% on shirts, 60% on T-shirts |
 | ALOHA Unleashed (2024) <Cite id="aloha-unleashed-2024" /> | Messy shirt onto a hanger | 20 | Every step done within 120 seconds | 70% |
@@ -109,7 +109,7 @@ A 2026 review found no metric that all folding papers share <Cite id="cloth-lear
 
 | Rule | What it counts | How it changed a result |
 | --- | --- | --- |
-| Coverage | Visible area over the garment's maximum | A contest team scored 91% when its grasp held, the best of all, but only one of its 16 grasps held and the team came last <Cite id="cloth-competition-2025" /> |
+| Coverage | Visible area over the garment's maximum | A contest team scored 91% when its grasp held, the best of all, but it held in only one of 16 trials and the team came last <Cite id="cloth-competition-2025" /> |
 | Template overlap (IoU) | Match between the folded shirt and a goal outline | A person steering the robot scored 0.74 out of 1; the best algorithm scored 0.69, over five trials <Cite id="one-arm-folding-2022" /> |
 | FoldScore | Neatness, completion and time | Single-garment policies led on success, 82.5% to 80.75%, but a multi-garment policy led on FoldScore <Cite id="robofoldex-2026" /> |
 | Production grade | Folds rated 4 or 5 out of 5 | Dyna-1 reported 99.4% task success on napkins, but 75% of folds made the grade <Cite id="dyna-1-2025" /> |
@@ -128,11 +128,11 @@ Opening a bag is easier than leaving with everything in it. On a bag it had not 
 
 A cable robot must also know when to stop. SGTM 2.0 untied single knots in 10 of 12 trials, but recognized that it had finished in 7 <Cite id="sgtm-2-2022" />. [Dexterity](/frontier/dexterity/) reports a newer result on tracing tangled cables.
 
-Factories still wire by hand. A 2026 review puts the manual share of wire harness manufacturing tasks at about 90% <Cite id="wire-harness-review-2026" />. Lab robots handle single steps, such as inserting five connector types with over 90% average success <Cite id="connector-cloning-2026" /> or completing 7 of 10 assemblies from tangled wires <Cite id="tangled-wires-2026" />. Cellios claims the first fully automated harness assembly system. Its prototype is slower than manual work, and the first production system is due in mid-2027 <Cite id="cellios-harness-2026" />.
+Factories still wire by hand. A 2026 review puts the manual share of wire harness manufacturing tasks at over 90% <Cite id="wire-harness-review-2026" />. Lab robots handle single steps, such as inserting five connector types with over 90% average success <Cite id="connector-cloning-2026" /> or completing 7 of 10 assemblies from tangled wires <Cite id="tangled-wires-2026" />. Cellios claims the first fully automated harness assembly system. Its prototype is slower than manual work, and the first production system is due in mid-2027 <Cite id="cellios-harness-2026" />.
 
 ## Commercial machines succeed on narrow work
 
-Industrial folders avoid the crumpled start. In Jensen's machine, a hanger stays in the garment and keeps it aligned until the sleeves are folded <Cite id="jensen-fox-1200-2020" />. Robot arms now handle loose towels, with staff restocking them. Dyna says one of its robots folded over 200,000 towels in three months at a California laundromat <Cite id="dyna-monster-laundry-2025" />.
+Industrial folders avoid the crumpled start. In Jensen's machine, a hanger stays in the garment and keeps it aligned until the sleeves are folded <Cite id="jensen-fox-1200-2020" />. Robot arms now handle loose towels, with staff restocking them. Dyna says one of its robots folded over 200,000 towels in three months at a California laundromat. The same page puts the laundromat's volume at over 1,600 pounds a week. That would be about 0.1 pounds a towel, so the count looks high <Cite id="dyna-monster-laundry-2025" />.
 
 Speeds and success rates below are the makers' own figures.
 
@@ -151,4 +151,4 @@ Speeds and success rates below are the makers' own figures.
 
 </ColumnComparison>
 
-Sewing has been slower. An Arkansas plant was to run 21 robotic Sewbot lines making 23 million T-shirts a year <Cite id="sewbot-tshirts-2018" />. The plant's website now lists eight lines and up to 200 skilled sewers, and does not mention Sewbots <Cite id="ty-garments-about" />. SoftWear, which makes them, raised \$20 million in 2025 while still working to commercialize its fully automated lines <Cite id="softwear-bestseller-2025" />.
+Sewing has been slower. An Arkansas plant was to run 21 robotic Sewbot lines making 23 million T-shirts a year <Cite id="sewbot-tshirts-2018" />. The plant's website now lists eight lines and up to 200 skilled sewers. It does not mention Sewbots, though it says a fully automated hoodie line is in development <Cite id="ty-garments-about" />. SoftWear, which makes Sewbots, raised \$20 million in 2025 while still working to commercialize its fully automated lines <Cite id="softwear-bestseller-2025" />.
