@@ -55,7 +55,7 @@ const validEntry: SiteImage = {
   height: 1280,
   figureKind: 'photograph',
   legalBasis: 'cc-by-sa',
-  attributionText: 'Photo: Ims / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+  attributionText: 'Photo: Ims / Wikimedia Commons. License: CC BY-SA 4.0.',
   preservationPolicy: 'external-bytes-preserved',
 };
 
@@ -104,7 +104,7 @@ describe('imageSchema', () => {
       const entry = editorialPhoto({ licence });
       expect(entry.legalBasis, licence).toBe(basis);
       expect(entry.attributionText, licence).toBe(
-        `Photo: Ims / Wikimedia Commons. Licence: ${label}.`,
+        `Photo: Ims / Wikimedia Commons. License: ${label}.`,
       );
       const parsed = imageSchema.safeParse(entry);
       expect(parsed.success, `${licence}: ${parsed.error?.message}`).toBe(true);
@@ -563,11 +563,11 @@ describe('provenance record', () => {
   it('renders the attribution sentence it records', () => {
     const panda = getImage('franka-emika-panda-cebit-2017');
     expect(panda?.attributionText).toBe(
-      'Photo: Ims / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      'Photo: Ims / Wikimedia Commons. License: CC BY-SA 4.0.',
     );
     for (const image of IMAGES) {
       expect(attributionText(image), image.id).toBe(
-        `${creditNoun(image)}: ${image.creator} / ${image.sourceName}. Licence: ${licenceLabel(image)}.`,
+        `${creditNoun(image)}: ${image.creator} / ${image.sourceName}. License: ${licenceLabel(image)}.`,
       );
     }
   });
@@ -638,7 +638,7 @@ describe('provenance record', () => {
   it('refuses attribution text that disagrees with the entry it sits in', () => {
     const parsed = imageSchema.safeParse({
       ...validEntry,
-      attributionText: 'Photo: Somebody Else / Wikimedia Commons. Licence: CC BY-SA 4.0.',
+      attributionText: 'Photo: Somebody Else / Wikimedia Commons. License: CC BY-SA 4.0.',
     });
     expect(parsed.success).toBe(false);
     expect(parsed.error?.message).toMatch(/records attribution/);

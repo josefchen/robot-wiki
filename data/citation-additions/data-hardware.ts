@@ -922,7 +922,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'aero-hand-licences-2026',
     title: 'Aero Hand Open Licensing Guide', authors: ['Chestnut Robotics'], year: 2026,
-    venue: 'Hardware and software licences, revision 7bb2f23',
+    venue: 'Hardware and software licenses, revision 7bb2f23',
     url: 'https://github.com/Chestnut-Robotics/aero-hand-open/blob/7bb2f23485a7d440960c21046da642de132b7745/LICENSE.md', type: 'docs',
   },
   {

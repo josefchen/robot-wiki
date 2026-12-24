@@ -81,11 +81,11 @@ describe('the register’s counts and leads', () => {
 
   it('states the register’s lead from the rows and its date', () => {
     expect(registerLead()).toBe(
-      `As of ${formatLongDate(MAKER_MODEL_SOURCES_AS_OF)} the register holds ${rows.length} entries, read from ${repositoriesRead().length} repositories at pinned commits and ${pagesRead().length} web pages, and ${licensedCount()} of them carry a licence.`,
+      `As of ${formatLongDate(MAKER_MODEL_SOURCES_AS_OF)} the register holds ${rows.length} entries, read from ${repositoriesRead().length} repositories at pinned commits and ${pagesRead().length} web pages, and ${licensedCount()} of them carry a license.`,
     );
     const [one] = rows.filter((row) => row.status === 'official' && row.commit);
     expect(registerLead([one], '2030-01-02')).toBe(
-      'As of 2 January 2030 the register holds 1 entry, read from 1 repository at a pinned commit and 0 web pages, and 1 of them carries a licence.',
+      'As of 2 January 2030 the register holds 1 entry, read from 1 repository at a pinned commit and 0 web pages, and 1 of them carries a license.',
     );
     const cited = rows.find((row) => row.status === 'restricted' && !row.commit && row.sources.length > 1)!;
     expect(registerLead([cited], '2030-01-02')).toContain(`and ${new Set([cited.repository, ...cited.sources.map((s) => s.url)]).size} web pages`);
@@ -271,7 +271,7 @@ describe('each row’s cells', () => {
       expect([maker, robots]).toEqual([row.maker, row.robots.join(', ')]);
       expect(repository).toContain(`${registerShortCommit(row)}, ${formatShortDate(row.commit!.date)}`);
       expect(note).toBe(row.note);
-      expect(note).toMatch(/^No licence file\b/);
+      expect(note).toMatch(/^No license file\b/);
     }
   });
 
