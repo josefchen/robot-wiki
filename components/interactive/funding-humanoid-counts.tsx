@@ -3,16 +3,19 @@
 import { useId } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { ChartDescription } from '@/components/ui/chart-description';
-import { InstrumentFigure, PlotStage } from '@/components/ui/instrument';
+import { InstrumentFigure } from '@/components/ui/instrument';
 import { FigureStage, StageStatus } from '@/components/motion/figure-frame';
 import {
-  Bar,
-  CHART_STROKE,
-  CHART_STRUCTURE,
-  CHART_TYPE,
-  CHART_VIEW_WIDTH,
+  BAR_AXIS_HEIGHT,
+  BAR_PITCH,
+  BAR_PITCH_BESIDE,
+  BAR_ROW,
+  BarAxis,
+  BarGrid,
+  BarPlot,
+  BarRow,
   DirectLabel,
-  linearScale,
+  barScale,
 } from '@/components/motion/chart';
 import {
   FUNDING_BY_YEAR,
@@ -35,30 +38,25 @@ import {
  * motion.
  */
 
-const WIDTH = CHART_VIEW_WIDTH;
-const f = (v: number) => Number(v.toFixed(2));
+const units = (n: number) => n.toLocaleString('en-US');
 
-const YEAR_X = 2;
-// The rulers stop at 200 of 340 so the partial-year readout fits on a phone,
-// where stage text keeps its CSS size while the viewBox shrinks.
-const FUND = { left: 40, right: 200, max: 20, ticks: [0, 10, 20] as const };
-const FUND_TITLE_Y = 18;
-const FUND_TOP = 28;
-const FUND_PITCH = 19;
-const FUND_BAR = 11;
-const FUND_AXIS_Y = FUND_TOP + FUNDING_BY_YEAR.length * FUND_PITCH;
-const sxFund = linearScale([0, FUND.max], [FUND.left, FUND.right]);
+/** A panel opens with its title line, and its rows start one row gap under it. */
+const TITLE_BASELINE = 12;
+const PANEL_HEAD = BAR_ROW.line + BAR_ROW.between;
 
-const UNITS = { left: 2, right: 200, max: 20_000, ticks: [0, 10_000, 20_000] as const };
-const UNITS_TITLE_Y = FUND_AXIS_Y + 58;
-const UNITS_TOP = UNITS_TITLE_Y + 8;
-const UNITS_PITCH = 42;
-const UNITS_NAME = 14;
-const UNITS_BAR_OFFSET = 22;
-const UNITS_BAR = 11;
-const UNITS_AXIS_Y = UNITS_TOP + HUMANOID_COUNTS.length * UNITS_PITCH;
-const HEIGHT = UNITS_AXIS_Y + 40;
-const sxUnits = linearScale([0, UNITS.max], [UNITS.left, UNITS.right]);
+/** The column of years. The scale stops early, so the partial year's wording fits after its bar. */
+const YEAR_COLUMN = 40;
+const FUND_MAX = 20;
+const fundShare = barScale(FUND_MAX, 0.54);
+const FUND_TICKS = [0, 10, 20].map((t) => ({ at: fundShare(t), text: `$${t}`, testId: `funding-tick-${t}` }));
+const FUND_AXIS_Y = PANEL_HEAD + FUNDING_BY_YEAR.length * BAR_PITCH_BESIDE;
+
+const UNITS_MAX = 20_000;
+const unitShare = barScale(UNITS_MAX, 0.68);
+const UNIT_TICKS = [0, 10_000, 20_000].map((t) => ({ at: unitShare(t), text: units(t), testId: `humanoid-tick-${t}` }));
+const UNITS_TOP = FUND_AXIS_Y + BAR_AXIS_HEIGHT + 24;
+const UNITS_ROWS_TOP = UNITS_TOP + PANEL_HEAD;
+const UNITS_AXIS_Y = UNITS_ROWS_TOP + HUMANOID_COUNTS.length * BAR_PITCH;
 
 /** The rows whose value is printed on the stage; the rest read off the ticks and the table. */
 const READOUT_COUNTS = new Set(['ifr-2025', 'sag-first-half-2026']);
@@ -67,45 +65,11 @@ const LAST = FUNDING_BY_YEAR[FUNDING_BY_YEAR.length - 1];
 const IFR = humanoidCount('ifr-2025');
 const SAG_2025 = humanoidCount('sag-first-half-2025');
 const SAG_2026 = humanoidCount('sag-first-half-2026');
-const units = (n: number) => n.toLocaleString('en-US');
 const billions = (n: number) => `$${n} billion`;
 
 const CAPTION = `Crunchbase counts all robotics startups, its ${LAST.year} total to ${FUNDING_PARTIAL_UNTIL}; IFR counts full-size humanoids sold and SAG humanoids shipped.`;
 const BEFORE_RECORD = FUNDING_BY_YEAR.filter((r) => r.year < 2025);
 const DESCRIPTION = `Venture funding raised by robotics startups, by Crunchbase's count, in billions of US dollars: ${BEFORE_RECORD.map((r) => `${r.billionsUsd} in ${r.year}`).join(', ')}, a record ${fundingIn(2025)} in 2025, then ${LAST.billionsUsd} in ${LAST.year} to ${FUNDING_PARTIAL_UNTIL}. Humanoids counted: about ${units(IFR.units)} full-size humanoids sold in 2025 (IFR), and about ${units(SAG_2025.units)} shipped in the first half of 2025 and ${units(SAG_2026.units)} in the first half of 2026 (SAG). The funding covers every robotics startup, not only humanoid makers.`;
-
-function Ticks({
-  ticks,
-  sx,
-  y,
-  format,
-  testId,
-}: {
-  ticks: readonly number[];
-  sx: (v: number) => number;
-  y: number;
-  format: (v: number) => string;
-  testId: string;
-}) {
-  return (
-    <>
-      {ticks.map((t, i) => (
-        <text
-          key={t}
-          data-scene-tick=""
-          data-testid={`${testId}-${t}`}
-          x={f(sx(t))}
-          y={y + 16}
-          textAnchor={i === 0 ? 'start' : 'middle'}
-          fontSize={CHART_TYPE.tickPx}
-          fill={CHART_STRUCTURE.labelSecondary}
-        >
-          {format(t)}
-        </text>
-      ))}
-    </>
-  );
-}
 
 export function FundingHumanoidCounts({ className }: { className?: string }) {
   const descriptionId = `${useId()}-description`;
@@ -120,134 +84,62 @@ export function FundingHumanoidCounts({ className }: { className?: string }) {
       stage={
         <FigureStage footer={<StageStatus>IFR: International Federation of Robotics. SAG: Smart Analytics Global, a market research firm.</StageStatus>}>
           <p className="font-sans text-sm leading-snug text-text">By 22 June 2026, startup funding exceeded every earlier full year; humanoids sold or shipped still numbered thousands.</p>
-          <PlotStage
-            viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+          <BarPlot
+            words
+            className="mt-4"
+            height={UNITS_AXIS_Y + BAR_AXIS_HEIGHT}
             aria-label="Robotics startup funding by year, and humanoids sold or shipped"
             aria-describedby={descriptionId}
             data-testid="funding-humanoid-counts-stage"
           >
             <g data-testid="funding-panel">
-              <DirectLabel x={YEAR_X} y={FUND_TITLE_Y} seriesFor="funding funding-partial-year">
+              <DirectLabel x={0} y={TITLE_BASELINE} seriesFor="funding funding-partial-year">
                 <tspan fontWeight={600}>Raised by robotics startups</tspan>
               </DirectLabel>
-              <g stroke={CHART_STRUCTURE.grid} strokeWidth={CHART_STROKE.structure}>
-                {FUND.ticks.slice(1).map((t) => (
-                  <line key={t} x1={f(sxFund(t))} x2={f(sxFund(t))} y1={FUND_TOP} y2={FUND_AXIS_Y} />
-                ))}
-              </g>
-              <g data-chart-axes="" stroke={CHART_STRUCTURE.axes} strokeWidth={CHART_STROKE.structure}>
-                <line x1={FUND.left} x2={FUND.right} y1={FUND_AXIS_Y} y2={FUND_AXIS_Y} />
-                <line x1={FUND.left} x2={FUND.left} y1={FUND_TOP} y2={FUND_AXIS_Y} />
-              </g>
-              {FUNDING_BY_YEAR.map((row, i) => {
-                const top = FUND_TOP + i * FUND_PITCH + (FUND_PITCH - FUND_BAR) / 2;
-                const end = f(sxFund(row.billionsUsd));
-                return (
-                  <g
-                    key={row.year}
-                    data-testid={`funding-${row.year}`}
-                    data-series={row.partial ? 'funding-partial-year' : 'funding'}
-                    data-billions-usd={row.billionsUsd}
-                  >
-                    <text
-                      x={YEAR_X}
-                      y={f(top + FUND_BAR - 1)}
-                      fontSize={CHART_TYPE.labelPx}
-                      fontWeight={row.partial ? 700 : 400}
-                      fill={CHART_STRUCTURE.label}
-                    >
-                      {row.year}
-                    </text>
-                    <Bar
-                      x={FUND.left}
-                      y={f(top)}
-                      width={f(end - FUND.left)}
-                      height={FUND_BAR}
-                      role={row.partial ? 'highlight' : 'measurement'}
-                    />
-                    {row.partial ? (
-                      <text
-                        data-scene-readout=""
-                        data-series-label-for="funding-partial-year"
-                        x={f(end + 6)}
-                        y={f(top + FUND_BAR - 1)}
-                        fontSize={CHART_TYPE.readoutPx}
-                        fontWeight={700}
-                        fill={CHART_STRUCTURE.label}
-                      >
-                        {`$${row.billionsUsd}B to ${FUNDING_PARTIAL_UNTIL}`}
-                      </text>
-                    ) : null}
-                  </g>
-                );
-              })}
-              <Ticks ticks={FUND.ticks} sx={sxFund} y={FUND_AXIS_Y} format={(t) => `$${t}`} testId="funding-tick" />
-              <text
-                data-scene-axis=""
-                x={FUND.right}
-                y={FUND_AXIS_Y + 34}
-                textAnchor="end"
-                fontSize={CHART_TYPE.axisPx}
-                fill={CHART_STRUCTURE.labelSecondary}
-              >
-                billions of US dollars a year
-              </text>
+              <BarGrid from={PANEL_HEAD} to={FUND_AXIS_Y} ticks={FUND_TICKS} inset={YEAR_COLUMN} />
+              {FUNDING_BY_YEAR.map((row, i) => (
+                <BarRow
+                  key={row.year}
+                  data-testid={`funding-${row.year}`}
+                  data-billions-usd={row.billionsUsd}
+                  y={PANEL_HEAD + i * BAR_PITCH_BESIDE}
+                  beside={YEAR_COLUMN}
+                  series={row.partial ? 'funding-partial-year' : 'funding'}
+                  name={String(row.year)}
+                  to={fundShare(row.billionsUsd)}
+                  value={row.partial ? `$${row.billionsUsd}B to ${FUNDING_PARTIAL_UNTIL}` : undefined}
+                  valueFor="funding-partial-year"
+                  lead={row.partial}
+                />
+              ))}
+              <BarAxis
+                y={FUND_AXIS_Y}
+                end={fundShare(FUND_MAX)}
+                ticks={FUND_TICKS}
+                inset={YEAR_COLUMN}
+                title="billions of US dollars a year"
+              />
             </g>
             <g data-testid="humanoid-panel">
-              <DirectLabel x={UNITS.left} y={UNITS_TITLE_Y}>
+              <DirectLabel x={0} y={UNITS_TOP + TITLE_BASELINE}>
                 <tspan fontWeight={600}>Humanoids counted</tspan>
               </DirectLabel>
-              <g stroke={CHART_STRUCTURE.grid} strokeWidth={CHART_STROKE.structure}>
-                {UNITS.ticks.slice(1).map((t) => (
-                  <line key={t} x1={f(sxUnits(t))} x2={f(sxUnits(t))} y1={UNITS_TOP} y2={UNITS_AXIS_Y} />
-                ))}
-              </g>
-              <g data-chart-axes="" stroke={CHART_STRUCTURE.axes} strokeWidth={CHART_STROKE.structure}>
-                <line x1={UNITS.left} x2={UNITS.right} y1={UNITS_AXIS_Y} y2={UNITS_AXIS_Y} />
-                <line x1={UNITS.left} x2={UNITS.left} y1={UNITS_TOP} y2={UNITS_AXIS_Y} />
-              </g>
-              {HUMANOID_COUNTS.map((row, i) => {
-                const top = UNITS_TOP + i * UNITS_PITCH;
-                const end = f(sxUnits(row.units));
-                return (
-                  <g key={row.id} data-testid={`humanoids-${row.id}`} data-series={row.counter.toLowerCase()} data-units={row.units}>
-                    <DirectLabel x={f(UNITS.left + 6)} y={top + UNITS_NAME} seriesFor={row.counter.toLowerCase()}>
-                      {row.label}
-                    </DirectLabel>
-                    <Bar
-                      x={UNITS.left}
-                      y={top + UNITS_BAR_OFFSET}
-                      width={f(end - UNITS.left)}
-                      height={UNITS_BAR}
-                      role="measurement"
-                    />
-                    {READOUT_COUNTS.has(row.id) ? (
-                      <text
-                        data-scene-readout=""
-                        x={f(end + 6)}
-                        y={f(top + UNITS_BAR_OFFSET + UNITS_BAR - 1)}
-                        fontSize={CHART_TYPE.readoutPx}
-                        fill={CHART_STRUCTURE.label}
-                      >
-                        {`about ${units(row.units)}`}
-                      </text>
-                    ) : null}
-                  </g>
-                );
-              })}
-              <Ticks ticks={UNITS.ticks} sx={sxUnits} y={UNITS_AXIS_Y} format={units} testId="humanoid-tick" />
-              <text
-                data-scene-axis=""
-                x={UNITS.right}
-                y={UNITS_AXIS_Y + 34}
-                textAnchor="end"
-                fontSize={CHART_TYPE.axisPx}
-                fill={CHART_STRUCTURE.labelSecondary}
-              >
-                humanoids
-              </text>
+              <BarGrid from={UNITS_ROWS_TOP} to={UNITS_AXIS_Y} ticks={UNIT_TICKS} />
+              {HUMANOID_COUNTS.map((row, i) => (
+                <BarRow
+                  key={row.id}
+                  data-testid={`humanoids-${row.id}`}
+                  data-units={row.units}
+                  y={UNITS_ROWS_TOP + i * BAR_PITCH}
+                  series={row.counter.toLowerCase()}
+                  name={row.label}
+                  to={unitShare(row.units)}
+                  value={READOUT_COUNTS.has(row.id) ? `about ${units(row.units)}` : undefined}
+                />
+              ))}
+              <BarAxis y={UNITS_AXIS_Y} end={unitShare(UNITS_MAX)} ticks={UNIT_TICKS} title="humanoids" />
             </g>
-          </PlotStage>
+          </BarPlot>
         </FigureStage>
       }
       caption={CAPTION}

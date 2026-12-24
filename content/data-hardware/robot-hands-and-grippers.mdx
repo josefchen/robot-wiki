@@ -83,6 +83,8 @@ A hand can enclose objects too wide for a jaw <Cite id="dexgraspnet-2-2024" /> a
 
 Unitree measures its hand palm down on a hard 5 cm ball <Cite id="unitree-dex3-1-2026" />. OnRobot's 6 kg for the VGC10 assumes three 40 mm cups <Cite id="onrobot-vgc10-datasheet-2026" />. The table lists makers' figures and prices seen in December 2026, each from one seller and before tax. US shipping and import fees take the first from \$5,990 to about \$7,600 <Cite id="roboticscenter-2f85-2026" />. The [hardware taxonomy](/data-hardware/hardware-taxonomy/#hands-ship-bundled) covers more hands.
 
+<ColumnComparison label="Compare grippers by" initial="Rated payload">
+
 | Gripper | Rated payload | Opening and force | Own weight and sensing | Store price |
 | --- | --- | --- | --- | --- |
 | **Jaw:** Robotiq 2F-85 | 5 kg <Cite id="robotiq-2f85-sheet-2025" /> | 85 mm; 20 to 235 N <Cite id="robotiq-2f85-sheet-2025" /> | 0.9 kg; finger position to 0.4 mm <Cite id="robotiq-2f85-sheet-2025" /> | \$5,990 <Cite id="roboticscenter-2f85-2026" /> |
@@ -97,6 +99,8 @@ Unitree measures its hand palm down on a hard 5 cm ball <Cite id="unitree-dex3-1
 | Inspire RH56DFX | Not stated | Five fingers, 6 motors; 10 N per fingertip, 15 N at the thumb <Cite id="inspire-rh56dfx-2026" /> | 0.54 kg, 0.65 kg with wrist; position and force <Cite id="inspire-rh56dfx-2026" /> | \$8,352.50 with wrist <Cite id="knoxlabs-rh56dfx-2026" /> |
 | Sharpa Wave | 40 kg <Cite id="sharpa-wave-2026" />; SE version 24 kg <Cite id="robotopian-wave-se-2026" /> | Five fingers, 22 joints; 150 N <Cite id="sharpa-wave-2026" />, SE 90 N <Cite id="robotopian-wave-se-2026" /> | 1.3 kg; fingertip touch <Cite id="sharpa-wave-2026" /> | SE \$30,000 <Cite id="robotopian-wave-se-2026" /> |
 
+</ColumnComparison>
+
 ## The winner changes with the shape of the object
 
 Each row is one lab's hardware test. Scores compare only within a row.
@@ -108,9 +112,9 @@ Each row is one lab's hardware test. Scores compare only within a row.
 | Suction or jaw, one model, 25 unfamiliar objects (2026) | Suction cleared 20, jaw 23, swapping between them 24 <Cite id="multigraspnet-2026" /> |
 | Rigid or Fin Ray fingers, learned peg insertion (2026) | Rigid 36%, Fin Ray 43%, two-finger gripper on a soft wrist 76% <Cite id="claw-soft-wrist-2026" /> |
 
-In the 2016 test, suction took a book lying flat, which the hand could not grasp. The hand took a wire pencil holder that suction almost never held <Cite id="littlefield-end-effectors-2016" />. On ordinary clutter the 2024 team's jaw scored 92.4% and its hand 81.5%, but each faced different objects <Cite id="dexgraspnet-2-2024" />.
+In the 2016 test, suction took a book lying flat, which the hand could not grasp. The hand took a wire pencil holder that suction almost never held <Cite id="littlefield-end-effectors-2016" />. In the 2024 team's main clutter tests the jaw scored 92.5% and the hand 90.7%, but each faced different objects <Cite id="dexgraspnet-2-2024" />.
 
-In simulation, extra joints added little to plain grasping. When DemoGrasp trained a hand whose wrist could already move and turn, finger adjustments raised success only from 94.2% to 96.2% <Cite id="demograsp-2025" />. In DexSuite a hand beat a jaw at pushing in all six comparisons and lost four of six at lifting <Cite id="dexsuite-2026" />.
+In simulation, extra joints added little to plain grasping. DemoGrasp trained a hand whose wrist could already move and turn. Finger adjustments raised success only from 94.2% to 96.2% on training objects, and from 81.4% to 82.7% on new ones <Cite id="demograsp-2025" />. In DexSuite a hand beat a jaw at pushing in all six comparisons and lost four of six at lifting <Cite id="dexsuite-2026" />.
 
 ## Warehouses pick with suction, food lines with soft fingers
 

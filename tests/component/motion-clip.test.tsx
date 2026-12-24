@@ -5,7 +5,8 @@ import { Clip } from '@/components/motion/clip';
 import { getMotionClip } from '@/lib/motion-clips';
 
 /**
- * The clip player contract: native controls, preload
+ * The clip player contract: a full still until the first frame is ready,
+ * then the native controls, preload
  * none, a poster so the reader never downloads video bytes unasked, fixed
  * intrinsic dimensions so activation cannot shift layout, a captions
  * track, a visible status line, and an sr-only transcript. The clip never
@@ -15,7 +16,7 @@ import { getMotionClip } from '@/lib/motion-clips';
 describe('<Clip>', () => {
   const clip = getMotionClip('kalman-episode');
 
-  it('renders a native video with controls and preload none', () => {
+  it('covers the player with a full still, then hands over to the native controls', () => {
     render(<Clip id="kalman-episode" />);
     const video = screen.getByRole('region', {
       name: `Cinematic clip: ${clip.title}`,
@@ -23,8 +24,27 @@ describe('<Clip>', () => {
     expect(video).not.toBeNull();
     expect(video).not.toHaveAttribute('role');
     expect(video).toHaveAttribute('aria-label', `${clip.title} (${clip.status})`);
-    expect(video).toHaveAttribute('controls');
     expect(video).toHaveAttribute('preload', 'none');
+    expect(document.querySelector('[data-motion-clip-poster]')).not.toBeNull();
+    expect(video).not.toHaveAttribute('controls');
+    fireEvent.loadedData(video!);
+    expect(document.querySelector('[data-motion-clip-poster]')).toBeNull();
+    expect(video).toHaveAttribute('controls');
+  });
+
+  it('starts the run from a click on the still, and leaves later clicks to the browser', () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
+    try {
+      render(<Clip id="kalman-episode" />);
+      const video = document.querySelector('video')!;
+      fireEvent.click(video);
+      expect(play).toHaveBeenCalledTimes(1);
+      fireEvent.loadedData(video);
+      fireEvent.click(video);
+      expect(play).toHaveBeenCalledTimes(1);
+    } finally {
+      play.mockRestore();
+    }
   });
 
   it('leaves the native controls and picture exposed before scripts arrive', () => {
@@ -146,6 +166,7 @@ describe('<Clip>', () => {
       expect(
         screen.getByRole('button', { name: 'Play the run' }),
       ).toBeInTheDocument();
+      fireEvent.loadedData(document.querySelector('video')!);
       expect(document.querySelector('video')).toHaveAttribute('controls');
     } finally {
       play.mockRestore();
@@ -194,10 +215,50 @@ describe('<Clip>', () => {
       });
       expect(play).not.toHaveBeenCalled();
       expect(video).not.toHaveAttribute('controls');
+      // The last press returns to the summary and the browser's own controls.
+      fireEvent.loadedData(video);
+      fireEvent.click(screen.getByRole('button', { name: 'Show the summary' }));
+      expect(caption.querySelector('[data-motion-clip-beat]')).toBeNull();
+      expect(caption).toHaveTextContent(clip.teaches);
+      expect(video).toHaveAttribute('controls');
+      expect(
+        screen.getByRole('button', { name: `Show step 1 of ${clip.beats.length}` }),
+      ).toBeInTheDocument();
     } finally {
       vi.unstubAllGlobals();
       for (const spy of [pause, load, play]) spy.mockRestore();
     }
+  });
+
+  it('keeps the picture clear of browser controls on a phone, where a tap plays and pauses', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(hover: none)',
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
+    try {
+      render(<Clip id="kalman-episode" />);
+      const video = document.querySelector('video')!;
+      fireEvent.loadedData(video);
+      expect(video).not.toHaveAttribute('controls');
+      fireEvent.click(video);
+      expect(play).toHaveBeenCalledTimes(1);
+      fireEvent.ended(video);
+      expect(video).not.toHaveAttribute('controls');
+      expect(screen.getByRole('button', { name: 'Play the run' })).toBeInTheDocument();
+    } finally {
+      vi.unstubAllGlobals();
+      play.mockRestore();
+    }
+  });
+
+  it('reserves the height of every sentence, so the figure holds still when a run starts', () => {
+    render(<Clip id="kalman-episode" />);
+    const reserved = [
+      ...screen.getByTestId('motion-clip-caption').querySelectorAll('[aria-hidden="true"]'),
+    ].map((span) => span.textContent);
+    expect(reserved).toEqual(clip.beats.map((beat) => beat.caption));
   });
 
   it('throws on an unknown clip id rather than rendering nothing', () => {

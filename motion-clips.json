@@ -16,11 +16,11 @@
       "height": 720,
       "beats": [
         {
-          "caption": "An object moves back and forth as time runs left to right, and the dashed line marks its true position.",
+          "caption": "The dashed line marks the object's true position over time.",
           "durationMs": 3000
         },
         {
-          "caption": "A noisy sensor reports the object's position as dots, and about one time in five it reports nothing.",
+          "caption": "Dots are noisy sensor readings, and some are missing.",
           "durationMs": 3000
         },
         {
@@ -28,7 +28,7 @@
           "durationMs": 6500
         },
         {
-          "caption": "While readings are missing the filter grows less sure and its band widens, which tells a robot to trust the estimate less.",
+          "caption": "Without readings, the filter grows less sure and its band widens.",
           "durationMs": 3500
         }
       ],
@@ -58,11 +58,11 @@
           "durationMs": 4000
         },
         {
-          "caption": "The planner imagines each result as features, a compact summary of the picture, and keeps the ten that best match the goal photo.",
+          "caption": "The planner imagines each result and keeps the ten that best match the goal photo.",
           "durationMs": 5000
         },
         {
-          "caption": "It guesses again around the best ones, round after round, until the cloud of guesses shrinks to one move, the blue dot.",
+          "caption": "It guesses again around the best ones until one move remains, the blue dot.",
           "durationMs": 4400
         },
         {
@@ -92,19 +92,19 @@
       "height": 720,
       "beats": [
         {
-          "caption": "The robot plans its next 12 moves at once, runs six of them, then plans again, and the new plan disagrees with the first.",
+          "caption": "The robot plans 12 moves, runs six, then plans again.",
           "durationMs": 3200
         },
         {
-          "caption": "The robot switches to a new plan every six moves, and its path jumps each time.",
+          "caption": "It switches to a new plan every six moves, and jumps.",
           "durationMs": 3600
         },
         {
-          "caption": "Averaging replans at every move and takes the mean of the 12 plans that cover it, so the path is much smoother.",
+          "caption": "Averaging replans at every move and takes the mean of overlapping plans, so the path is much smoother.",
           "durationMs": 5700
         },
         {
-          "caption": "When the target drops, averaging starts down first but arrives last, because plans made before the drop still count.",
+          "caption": "When the target drops, averaging starts down first but arrives last, because plans made earlier still count.",
           "durationMs": 5500
         }
       ],
@@ -134,19 +134,19 @@
           "durationMs": 5500
         },
         {
-          "caption": "A leader arm, a handheld gripper and hand tracking record the same grip, and their lines agree until the fingers touch the cup.",
+          "caption": "Three rigs record the same grip, and their lines agree until the fingers touch.",
           "durationMs": 4500
         },
         {
-          "caption": "During the squeeze the fingers nearly stop, so the solid lines nearly stop too.",
+          "caption": "In the squeeze the fingers nearly stop, so the solid lines do too.",
           "durationMs": 4000
         },
         {
-          "caption": "Only the leader arm also records what the hand asked for, the dashed line, which kept closing.",
+          "caption": "The dashed line, from the leader arm only, kept closing.",
           "durationMs": 3000
         },
         {
-          "caption": "That gap hints at the grip force, which none of these rigs measures directly.",
+          "caption": "The gap hints at grip force, which none measures directly.",
           "durationMs": 3000
         }
       ],
@@ -172,19 +172,19 @@
       "height": 720,
       "beats": [
         {
-          "caption": "A person walks, and the foot that lands stays where it landed until it lifts again, leaving one clean footprint.",
+          "caption": "A person walks, and each planted foot stays put, leaving one clean footprint.",
           "durationMs": 4500
         },
         {
-          "caption": "The robot's legs are about a quarter shorter, 64 cm against 86 cm from hip to ankle.",
+          "caption": "The robot's legs are about a quarter shorter.",
           "durationMs": 3000
         },
         {
-          "caption": "The robot copies the person's leg angles and forward travel, and the foot that should stand still drifts 20 cm, shown by the blue strip.",
+          "caption": "The robot copies the leg angles, and its planted foot drifts 20 cm, the blue strip.",
           "durationMs": 5000
         },
         {
-          "caption": "The second robot takes steps scaled to its shorter legs and keeps each planted foot still, so its footprint stays clean.",
+          "caption": "The second robot takes shorter steps and holds each planted foot, so its footprint stays clean.",
           "durationMs": 5000
         }
       ],

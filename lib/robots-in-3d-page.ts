@@ -211,7 +211,7 @@ export function recordRows(model: Model3d): RecordRow[] {
       detailMono: true,
       mono: true,
     },
-    { key: 'licence', label: 'Licence', text: model.licence.name, href: licenceUrl(model), mono: false },
+    { key: 'licence', label: 'License', text: model.licence.name, href: licenceUrl(model), mono: false },
     { key: 'meshes', label: 'Meshes', text: grouped(model.meshCount), mono: true },
     { key: 'source-triangles', label: 'Triangles in the maker’s files', text: grouped(model.sourceTriangles), mono: true },
     { key: 'shipped-triangles', label: 'Triangles shipped', text: grouped(model.shippedTriangles), mono: true },
@@ -247,9 +247,9 @@ export const MAKER_FILES_TITLE = 'Makers’ own model files';
 
 /** Each status's table title, in display order. */
 export const REGISTER_TABLE_TITLES: Readonly<Record<MakerModelStatus, string>> = {
-  official: 'Published under a licence',
+  official: 'Published under a license',
   restricted: 'Published with limits',
-  'no-licence': 'Published with no licence',
+  'no-licence': 'Published with no license',
   'none-found': 'None found',
 };
 
@@ -321,7 +321,7 @@ export function registerLead(
   const repositories = plural(repositoriesRead(rows).length, 'repository', 'repositories');
   const pages = plural(pagesRead(rows).length, 'web page', 'web pages');
   const licensed = licensedCount(rows);
-  const carry = `${grouped(licensed)} of them ${licensed === 1 ? 'carries' : 'carry'} a licence`;
+  const carry = `${grouped(licensed)} of them ${licensed === 1 ? 'carries' : 'carry'} a license`;
   const commits = new Set(rows.flatMap((row) => (row.commit ? [row.commit.hash] : []))).size;
   const pinned = commits === 1 ? 'a pinned commit' : 'pinned commits';
   return `As of ${formatLongDate(asOf)} the register holds ${plural(rows.length, 'entry', 'entries')}, read from ${repositories} at ${pinned} and ${pages}, and ${carry}.`;

@@ -1,8 +1,8 @@
 Overlapping plans, switched or averaged: illustrative clip, 18 seconds.
 A robot that plans many moves at once must join its plans, and the way it joins them trades smooth motion against catching up fast.
 Transcript:
-- The robot plans its next 12 moves at once, runs six of them, then plans again, and the new plan disagrees with the first.
-- The robot switches to a new plan every six moves, and its path jumps each time.
-- Averaging replans at every move and takes the mean of the 12 plans that cover it, so the path is much smoother.
-- When the target drops, averaging starts down first but arrives last, because plans made before the drop still count.
+- The robot plans 12 moves, runs six, then plans again.
+- It switches to a new plan every six moves, and jumps.
+- Averaging replans at every move and takes the mean of overlapping plans, so the path is much smoother.
+- When the target drops, averaging starts down first but arrives last, because plans made earlier still count.
 Illustrative: a simulated run, not measured on hardware.

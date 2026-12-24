@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { decodePng, type DecodedPng } from '@/lib/png-decode';
+import { decodePng } from '@/lib/png-decode';
 import { FX_RATES_DATE, FX_RATES_SOURCE_URL, TWD_RATE_DATE, TWD_RATE_SOURCE_URL } from '@/data/fx-rates';
 import { logoIdFor } from '@/data/company-logos';
 import { getCompanyLogo } from '@/data/logos';
@@ -10,16 +10,14 @@ import { CHART_DESCRIPTIONS } from '@/lib/chart-descriptions';
 import { formatLongDate } from '@/lib/dates';
 import { CAPTION_MAX_WORDS, words } from '@/lib/figure-system-paint';
 import { PUBLIC_SEGMENT_LABELS, isSized, toUsd } from '@/lib/public-companies';
-import { MARK_PRESETS } from '@/lib/market-map-marks';
+import { BLOCK_FILL, MARK_PLACEMENT, MARK_PRESETS, markInk } from '@/lib/market-map-marks';
 import { PAGE_RATES, formatMoney } from '@/lib/public-companies-page';
 import {
   BAND,
-  LIGHT_MARKS,
   LINE,
   MAX_NAME_LINES,
   PAD,
   PHONE_PAD,
-  PLATE_PAD,
   conversionParts,
   labelPad,
   labelSentence,
@@ -39,48 +37,26 @@ import {
 const repoRoot = join(import.meta.dirname, '../..');
 
 /**
- * The share of a mark's artwork (alpha 128 or more) that is near white,
- * luminance over 0.8, and joined through white to a transparent pixel or
- * the file's edge: the part a white ground would swallow.
+ * How much of a mark's artwork box its mask fills, measured from the raster
+ * file itself: the mean of the alpha, or for a mark inked by its dark parts of
+ * the alpha less its luminance (scripts/measure-logo-marks.ts records the same).
  */
-function exposedWhiteShare({ width, height, rgba }: DecodedPng): number {
-  const linear = (v: number) => {
-    const c = v / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  };
-  const n = width * height;
-  const art = new Uint8Array(n);
-  const white = new Uint8Array(n);
-  for (let k = 0; k < n; k++) {
-    if (rgba[k * 4 + 3] < 128) continue;
-    art[k] = 1;
-    const lum = 0.2126 * linear(rgba[k * 4]) + 0.7152 * linear(rgba[k * 4 + 1]) + 0.0722 * linear(rgba[k * 4 + 2]);
-    if (lum > 0.8) white[k] = 1;
+function maskFill(file: string, logo: string): number {
+  const { width, height, rgba } = decodePng(readFileSync(join(repoRoot, 'public', file)));
+  const [x0, y0, x1, y1] = MARK_PLACEMENT[logo].box ?? [0, 0, 1, 1];
+  const ink = markInk(logo);
+  let sum = 0;
+  let count = 0;
+  for (let y = Math.floor(y0 * height); y < Math.ceil(y1 * height); y++) {
+    for (let x = Math.floor(x0 * width); x < Math.ceil(x1 * width); x++) {
+      const k = (y * width + x) * 4;
+      const alpha = rgba[k + 3] / 255;
+      const light = (alpha * (0.2125 * rgba[k] + 0.7154 * rgba[k + 1] + 0.0721 * rgba[k + 2])) / 255;
+      sum += ink === 'alpha' ? alpha : ink === 'light' ? light : alpha * (1 - light);
+      count += 1;
+    }
   }
-  const seen = new Uint8Array(n);
-  const stack: number[] = [];
-  for (let k = 0; k < n; k++) {
-    const x = k % width;
-    const y = Math.floor(k / width);
-    const edge = x === 0 || y === 0 || x === width - 1 || y === height - 1;
-    const besideClear =
-      (x > 0 && !art[k - 1]) || (x < width - 1 && !art[k + 1]) || (y > 0 && !art[k - width]) || (y < height - 1 && !art[k + width]);
-    if (white[k] && (edge || besideClear)) stack.push(k);
-  }
-  let exposed = 0;
-  while (stack.length > 0) {
-    const k = stack.pop()!;
-    if (seen[k] || !white[k]) continue;
-    seen[k] = 1;
-    exposed += 1;
-    const x = k % width;
-    if (x > 0) stack.push(k - 1);
-    if (x < width - 1) stack.push(k + 1);
-    if (k >= width) stack.push(k - width);
-    if (k + width < n) stack.push(k + width);
-  }
-  const total = art.reduce((sum, v) => sum + v, 0);
-  return total === 0 ? 0 : exposed / total;
+  return sum / count;
 }
 
 const DATA = publicMarketMapData();
@@ -101,7 +77,7 @@ function labelBoxes(layout: PublicMarketMapLayout) {
   return layout.tiles.map((tile) => {
     const { label } = tile;
     const boxes: Rect[] = [];
-    if (label.kind === 'mark') boxes.push(label.plate);
+    if (label.kind === 'mark') boxes.push(label.at);
     if (label.kind === 'name') boxes.push(...label.lines.map((l) => l.box));
     if (label.kind !== 'none' && label.value) boxes.push(label.value.box);
     return { tile, boxes };
@@ -157,25 +133,26 @@ describe('public market map data', () => {
     expect(DATA.sized.some((c) => c.mark)).toBe(true);
   });
 
-  it('sets white artwork on ink and every other mark on white, for marks this figure draws', () => {
+  it('draws every mark in one ink, through the mask the market map uses for the same file', () => {
     const drawn = new Map([...DATA.sized, ...DATA.outOfScale].flatMap((c) => (c.mark ? [[c.mark.logo, c.mark]] : [])));
-    for (const id of LIGHT_MARKS) {
-      expect(getCompanyLogo(id), id).toBeDefined();
-      expect(drawn.get(id)?.ground, id).toBe('ink');
+    for (const [id, mark] of drawn) {
+      expect(mark.file, id).toBe(getCompanyLogo(id)!.file);
+      expect(mark.ink, id).toBe(markInk(id));
     }
-    for (const [id, mark] of drawn) expect(mark.ground, id).toBe(LIGHT_MARKS.has(id) ? 'ink' : 'white');
-    // White lettering beside a green emblem: on white it read "sym".
-    expect(drawn.get('symbotic-logo')?.ground).toBe('ink');
+    // White lettering beside a green emblem: its alpha holds both, so both take the ink.
+    expect(drawn.get('symbotic-logo')?.ink).toBe('alpha');
+    // Letters inside a filled badge: they are cut out of it.
+    expect(drawn.get('rainbow-robotics-logo')?.ink).toBe('dark');
   });
 
-  it('measures each raster mark again: white artwork on a transparent ground goes on ink, all other art on white', () => {
+  it('measures each raster mark again: its mask lays down the recorded ink, never a solid block', () => {
     const drawn = new Map([...DATA.sized, ...DATA.outOfScale].flatMap((c) => (c.mark ? [[c.mark.logo, c.mark]] : [])));
     const rasters = [...drawn.values()].filter((mark) => mark.file.endsWith('.png'));
     expect(rasters.length).toBeGreaterThan(40);
     for (const mark of rasters) {
-      const share = exposedWhiteShare(decodePng(readFileSync(join(repoRoot, 'public', mark.file))));
-      // Measured 15 November 2026: 0.59 or more for white artwork, 0.004 or less for the rest.
-      expect(share > 0.25 ? 'ink' : 'white', `${mark.logo}: ${share.toFixed(3)}`).toBe(mark.ground);
+      const fill = maskFill(mark.file, mark.logo);
+      expect(Math.abs(fill - MARK_PLACEMENT[mark.logo].ink), `${mark.logo}: ${fill.toFixed(3)}`).toBeLessThan(0.01);
+      expect(fill, mark.logo).toBeLessThan(BLOCK_FILL);
     }
   });
 });
@@ -313,7 +290,7 @@ describe('public market map layout', () => {
         }
         if (company.mark) {
           const { box } = company.mark.geometry.detail;
-          const fits = box.width + 2 * PLATE_PAD.x <= room && box.height + 2 * PLATE_PAD.y <= tile.h - 2 * pad;
+          const fits = box.width <= room && box.height <= tile.h - 2 * pad;
           expect(fits, company.id).toBe(false);
         }
       }
@@ -334,17 +311,14 @@ describe('public market map layout', () => {
       const pad = labelPad(layout.width);
       for (const tile of layout.tiles) {
         const { company, label } = tile;
-        const { box, image } = company.mark?.geometry.detail ?? { box: null, image: null };
+        const box = company.mark?.geometry.detail.box;
         if (label.kind === 'mark') {
           marks += 1;
-          expect(label.plate.w, company.id).toBeCloseTo(box!.width + 2 * PLATE_PAD.x, 9);
-          expect(label.plate.h, company.id).toBeCloseTo(box!.height + 2 * PLATE_PAD.y, 9);
-          expect(label.plate.h - 2 * PLATE_PAD.y, company.id).toBeGreaterThanOrEqual(MARK_PRESETS.sheet.minHeight - EPS);
-          expect([label.image.w, label.image.h], company.id).toEqual([image!.width, image!.height]);
+          expect([label.at.w, label.at.h], company.id).toEqual([box!.width, box!.height]);
+          expect(label.at.h, company.id).toBeGreaterThanOrEqual(MARK_PRESETS.sheet.minHeight - EPS);
         } else if (company.mark) {
-          // No room for the whole plate at the detail size.
-          const room = tile.w - 2 * pad;
-          const fits = box!.width + 2 * PLATE_PAD.x <= room && box!.height + 2 * PLATE_PAD.y <= tile.h - 2 * pad;
+          // No room for the whole mark at the detail size.
+          const fits = box!.width <= tile.w - 2 * pad && box!.height <= tile.h - 2 * pad;
           expect(fits, company.id).toBe(false);
         }
       }
@@ -374,12 +348,11 @@ describe('public market map layout', () => {
 
   it('says what the tiles carry in a sentence that agrees with every count', () => {
     expect(labelSentence({ mark: 7, name: 1, none: 84 })).toBe(
-      'At this width 7 tiles carry the company’s own mark in its own colours, on white or, for white artwork, ' +
-        'on ink; 1 tile carries the company’s name; and 84 tiles are too small for either.',
+      'At this width 7 tiles carry the company’s own mark, drawn in one ink; 1 tile carries the company’s name; ' +
+        'and 84 tiles are too small for either.',
     );
     expect(labelSentence({ mark: 1, name: 0, none: 1 })).toBe(
-      'At this width 1 tile carries the company’s own mark in its own colours, on white or, for white artwork, ' +
-        'on ink; and 1 tile is too small for either.',
+      'At this width 1 tile carries the company’s own mark, drawn in one ink; and 1 tile is too small for either.',
     );
     expect(labelSentence({ mark: 0, name: 3, none: 0 })).toBe('At this width 3 tiles carry the company’s name.');
     for (const layout of LAYOUTS) {
@@ -408,7 +381,13 @@ describe('public market map layout', () => {
     expect(phone.segments.every(s => s.band?.name.text)).toBe(true);
     const unlabeled = phone.segments.filter((s) => !s.band?.total);
     if (unlabeled.length === 0) expect(text).toBeNull();
-    else for (const s of unlabeled) expect(text).toContain(`${s.label} ${s.totalText}`);
+    else {
+      for (const s of unlabeled) {
+        const drawn = s.band?.name.text;
+        const name = drawn && drawn !== s.label ? `${drawn} (${s.label.toLowerCase()})` : s.label;
+        expect(text).toContain(`${name} ${s.totalText}`);
+      }
+    }
     // The largest segment always keeps its name and total.
     for (const layout of LAYOUTS) expect(layout.segments[0].band).not.toBeNull();
   });

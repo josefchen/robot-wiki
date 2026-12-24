@@ -3,17 +3,9 @@
 import { useId } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { ChartDescription } from '@/components/ui/chart-description';
-import { InstrumentFigure, PlotStage } from '@/components/ui/instrument';
+import { InstrumentFigure } from '@/components/ui/instrument';
 import { FigureStage } from '@/components/motion/figure-frame';
-import {
-  Bar,
-  CHART_STROKE,
-  CHART_STRUCTURE,
-  CHART_TYPE,
-  CHART_VIEW_WIDTH,
-  DirectLabel,
-  linearScale,
-} from '@/components/motion/chart';
+import { BAR_AXIS_HEIGHT, BAR_PITCH, BarAxis, BarPlot, BarRow, barScale } from '@/components/motion/chart';
 import {
   UMI_COLLECTION_RATES,
   UMI_RATES_CITATION_ID,
@@ -30,19 +22,10 @@ import {
  * state, no motion.
  */
 
-const WIDTH = CHART_VIEW_WIDTH;
-const PLOT = { left: 2, right: 300 } as const;
 const MAX = 250;
-const TICKS = [0, 100, 200] as const;
-const TOP = 8;
-const ROW_PITCH = 46;
-const NAME_BASELINE = 14;
-const BAR_OFFSET = 22;
-const BAR_THICKNESS = 12;
-const AXIS_Y = TOP + UMI_COLLECTION_RATES.length * ROW_PITCH + 6;
-const HEIGHT = AXIS_Y + 40;
-const sx = linearScale([0, MAX], [PLOT.left, PLOT.right]);
-const f = (v: number) => Number(v.toFixed(2));
+const share = barScale(MAX, 0.88);
+const TICKS = [0, 100, 200].map((perHour) => ({ at: share(perHour), text: String(perHour) }));
+const AXIS_Y = UMI_COLLECTION_RATES.length * BAR_PITCH;
 
 const UMI = rateOf(UMI_RATE_ID);
 const HAND = rateOf('bare-hand');
@@ -65,74 +48,28 @@ export function UmiCollectionRates({ className }: { className?: string }) {
       stage={
         <FigureStage>
           <p className="m-0 font-sans text-sm text-text-dim">UMI means Universal Manipulation Interface: a handheld gripper that records demonstrations.</p>
-          <PlotStage
-            viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+          <BarPlot
+            className="mt-3"
+            height={AXIS_Y + BAR_AXIS_HEIGHT}
             aria-label="Demonstrations per hour by bare hand, UMI gripper and spacemouse teleoperation"
             aria-describedby={descriptionId}
             data-testid="umi-collection-rates-stage"
           >
-            <g stroke={CHART_STRUCTURE.grid} strokeWidth={CHART_STROKE.structure}>
-              {TICKS.slice(1).map((t) => (
-                <line key={t} x1={f(sx(t))} x2={f(sx(t))} y1={TOP} y2={AXIS_Y} />
-              ))}
-            </g>
-            <g data-chart-axes="" stroke={CHART_STRUCTURE.axes} strokeWidth={CHART_STROKE.structure}>
-              <line x1={PLOT.left} x2={PLOT.right} y1={AXIS_Y} y2={AXIS_Y} />
-              <line x1={PLOT.left} x2={PLOT.left} y1={TOP} y2={AXIS_Y} />
-            </g>
-            {UMI_COLLECTION_RATES.map((rate, i) => {
-              const top = TOP + i * ROW_PITCH;
-              const lead = rate.id === UMI_RATE_ID;
-              const end = f(sx(rate.perHour));
-              return (
-                <g key={rate.id} data-testid={`umi-rate-${rate.id}`} data-series={rate.id} data-per-hour={rate.perHour}>
-                  <DirectLabel x={f(PLOT.left + 6)} y={top + NAME_BASELINE} seriesFor={rate.id}>
-                    <tspan fontWeight={lead ? 700 : 600}>{rate.id === 'spacemouse' ? 'Spacemouse controller steering a robot' : rate.label}</tspan>
-                  </DirectLabel>
-                  <Bar
-                    x={PLOT.left}
-                    y={top + BAR_OFFSET}
-                    width={f(end - PLOT.left)}
-                    height={BAR_THICKNESS}
-                    role={lead ? 'highlight' : 'measurement'}
-                  />
-                  <text
-                    data-scene-readout=""
-                    x={f(end + 6)}
-                    y={f(top + BAR_OFFSET + BAR_THICKNESS - 2)}
-                    fontSize={CHART_TYPE.readoutPx}
-                    fontWeight={lead ? 700 : 400}
-                    fill={CHART_STRUCTURE.label}
-                  >
-                    {rate.perHour}
-                  </text>
-                </g>
-              );
-            })}
-            {TICKS.map((t) => (
-              <text
-                key={t}
-                data-scene-tick=""
-                x={f(sx(t))}
-                y={AXIS_Y + 16}
-                textAnchor={t === 0 ? 'start' : 'middle'}
-                fontSize={CHART_TYPE.tickPx}
-                fill={CHART_STRUCTURE.labelSecondary}
-              >
-                {t}
-              </text>
+            {UMI_COLLECTION_RATES.map((rate, i) => (
+              <BarRow
+                key={rate.id}
+                data-testid={`umi-rate-${rate.id}`}
+                data-per-hour={rate.perHour}
+                y={i * BAR_PITCH}
+                series={rate.id}
+                name={rate.id === 'spacemouse' ? 'Spacemouse controller steering a robot' : rate.label}
+                to={share(rate.perHour)}
+                value={String(rate.perHour)}
+                lead={rate.id === UMI_RATE_ID}
+              />
             ))}
-            <text
-              data-scene-axis=""
-              x={PLOT.right}
-              y={AXIS_Y + 34}
-              textAnchor="end"
-              fontSize={CHART_TYPE.axisPx}
-              fill={CHART_STRUCTURE.labelSecondary}
-            >
-              demonstrations per hour
-            </text>
-          </PlotStage>
+            <BarAxis y={AXIS_Y} end={share(MAX)} ticks={TICKS} title="demonstrations per hour" />
+          </BarPlot>
         </FigureStage>
       }
       caption={CAPTION}

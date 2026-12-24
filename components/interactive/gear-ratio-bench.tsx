@@ -292,7 +292,7 @@ export function GearRatioBench({ className }: { className?: string }) {
             Ficht, Denninger and Behnke (2025)
           </a>
           {' · '}
-          <a data-brand-control-id="control:link-focus" href="https://www.harmonicdrive.net/_hd/content/documents1/CSG-CSF_Component.pdf" target="_blank" rel="noopener" className="underline-offset-2">
+          <a data-brand-control-id="control:link-focus" href="https://web.archive.org/web/20250708093103/https://www.harmonicdrive.net/_hd/content/documents1/CSG-CSF_Component.pdf" target="_blank" rel="noopener" className="underline-offset-2">
             Harmonic Drive CSG/CSF catalog
           </a>
           .

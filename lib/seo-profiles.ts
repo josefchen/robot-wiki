@@ -38,7 +38,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
   '/manipulation/contact-rich-assembly/': {
     title: 'Robotic Assembly: Insertion and Force Control',
     headTerm: 'robotic assembly',
-    description: 'Robotic assembly means pegs, connectors and screws with gaps under a millimeter. Compare force control with learned policies by clearance and trials.',
+    description: 'Robotic assembly means pegs, connectors and screws, often with gaps under a millimeter. Compare force control and learned policies by clearance and trials.',
     queries: ['robotic assembly', 'peg in hole robot', 'contact-rich manipulation', 'robot connector insertion'],
   },
   '/adjacent/agricultural-robots/': {
@@ -228,14 +228,14 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Robots in 3D: Maker Models and Their Files',
     headTerm: 'robots in 3D',
     description:
-      "Robots in 3D, drawn in the browser from each maker's own URDF and meshes, and the repository, commit and licence of the model files makers publish.",
+      "Robots in 3D, drawn in the browser from each maker's own URDF and meshes, and the repository, commit and license of the model files makers publish.",
     queries: [],
   },
   '/credits/': {
-    title: 'Credits: Image Sources, Licences and Author',
+    title: 'Credits: Image Sources, Licenses and Author',
     headTerm: 'credits',
     description:
-      'Credits for Robot Wiki: its author, and the creator, source and licence of every photograph, diagram and logo shown on the site.',
+      'Credits for Robot Wiki: its author, and the creator, source and license of every photograph, diagram and logo shown on the site.',
     queries: [],
   },
   '/editorial-policy/': {

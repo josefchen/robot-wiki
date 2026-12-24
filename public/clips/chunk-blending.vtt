@@ -1,13 +1,13 @@
 WEBVTT
 
 00:00:00.000 --> 00:00:03.200
-The robot plans its next 12 moves at once, runs six of them, then plans again, and the new plan disagrees with the first.
+The robot plans 12 moves, runs six, then plans again.
 
 00:00:03.200 --> 00:00:06.800
-The robot switches to a new plan every six moves, and its path jumps each time.
+It switches to a new plan every six moves, and jumps.
 
 00:00:06.800 --> 00:00:12.500
-Averaging replans at every move and takes the mean of the 12 plans that cover it, so the path is much smoother.
+Averaging replans at every move and takes the mean of overlapping plans, so the path is much smoother.
 
 00:00:12.500 --> 00:00:18.000
-When the target drops, averaging starts down first but arrives last, because plans made before the drop still count.
+When the target drops, averaging starts down first but arrives last, because plans made earlier still count.

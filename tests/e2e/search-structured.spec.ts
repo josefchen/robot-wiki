@@ -294,18 +294,23 @@ test.describe('structured search on the static export', () => {
     await expect(source).toBeVisible();
   });
 
+  /** Without scripts nothing is folded: no control, and every row of each table shows its source. */
+  async function expectEveryRowReadable(page: Page, bodies: string[]) {
+    await expect(page.locator('[data-rows-fold-control] button:visible')).toHaveCount(0);
+    for (const id of bodies) {
+      const sources = page.locator(`tbody#${id} a[data-source-link]`);
+      const count = await sources.count();
+      expect(count, id).toBeGreaterThan(0);
+      await expect(page.locator(`tbody#${id} a[data-source-link]:visible`), id).toHaveCount(count);
+    }
+  }
+
   test('all funding sources and investor deep links work with scripts disabled', async ({browser}) => {
     const context = await browser.newContext({javaScriptEnabled: false, viewport: {width: 390, height: 844}});
     try {
       const page = await context.newPage();
       await page.goto(`${BASE}/market-map/rounds/`);
-      await expect(page.locator('[data-rounds-fold-control] button:visible')).toHaveCount(0);
-      for (const id of ['rounds-folded', 'uk-europe-folded']) {
-        const sources = page.locator(`tbody#${id} a[data-source-link]`);
-        const count = await sources.count();
-        expect(count).toBeGreaterThan(0);
-        await expect(page.locator(`tbody#${id} a[data-source-link]:visible`)).toHaveCount(count);
-      }
+      await expectEveryRowReadable(page, ['rounds-folded-shown', 'rounds-folded', 'earlier-rounds-folded', 'corporate-folded', 'uk-europe-folded']);
       const source = page.locator('#round-o-id-2026-09-24 a[data-source-link]');
       await page.goto(`${BASE}/market-map/rounds/#round-o-id-2026-09-24`);
       await expect(source).toBeVisible();
@@ -313,6 +318,45 @@ test.describe('structured search on the static export', () => {
       await expect(source).toBeFocused();
     } finally { await context.close(); }
   });
+
+  test('every public company row and source is readable with scripts disabled', async ({browser}) => {
+    const context = await browser.newContext({javaScriptEnabled: false, viewport: {width: 390, height: 844}});
+    try {
+      const page = await context.newPage();
+      await page.goto(`${BASE}/market-map/public/`);
+      await expectEveryRowReadable(page, ['listed-companies-folded', 'left-out-folded', 'ipo-watch-folded', 'since-listing-folded']);
+    } finally { await context.close(); }
+  });
+
+  for (const {route, table, total} of [
+    {route: '/market-map/rounds/', table: 'rounds-table-caption', total: /^Show all \d+ rounds$/},
+    {route: '/market-map/public/', table: 'listed-companies-caption', total: /^Show all \d+ companies$/},
+  ]) {
+    test(`a phone reads every field of ${route} without scrolling sideways, ten rows at a time`, async ({page}) => {
+      await page.setViewportSize({width: 390, height: 844});
+      await page.goto(`${BASE}${route}`);
+      const rows = page.locator(`table:has(> caption#${table}) > tbody:not([data-rows-fold-control]) > tr:not([data-rows-fold-control])`);
+      const all = await rows.count();
+      const open = page.locator(`table:has(> caption#${table})`).getByRole('button', {name: total});
+      await expect(open).toBeVisible({timeout: 20_000});
+      await expect(rows.filter({visible: true})).toHaveCount(10);
+      await open.focus();
+      await page.keyboard.press('Enter');
+      await expect(rows.filter({visible: true})).toHaveCount(all);
+      const cut = await page.locator('table.booktabs').evaluateAll(tables => tables.flatMap(table => {
+        const frame = table.parentElement!;
+        const edge = frame.getBoundingClientRect().right + 1;
+        const wide = frame.scrollWidth > frame.clientWidth + 1 ? [table.querySelector('caption')!.id] : [];
+        const cells = [...table.querySelectorAll('tbody td')].filter(cell => {
+          const range = document.createRange();
+          range.selectNodeContents(cell);
+          return range.getBoundingClientRect().right > edge;
+        });
+        return [...wide, ...cells.map(cell => cell.textContent)];
+      }));
+      expect(cut).toEqual([]);
+    });
+  }
 
   for (const chart of [
     {name: 'Funding timeline', route: '/market-map/rounds/', plot: 'rounds-figure-plot', labels: '[data-chart-label]'},

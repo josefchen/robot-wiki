@@ -2,7 +2,7 @@
 
 import { useId } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
-import { roleColour } from '@/components/motion/chart';
+import { BAR_PLOT_WIDTH, BarCell, BarItem } from '@/components/motion/chart';
 import { FigureStage } from '@/components/motion/figure-frame';
 import { ChartDescription } from '@/components/ui/chart-description';
 import { InstrumentFigure } from '@/components/ui/instrument';
@@ -16,6 +16,8 @@ import {
 } from '@/lib/data-price-ladder';
 
 const largestOrder = Math.max(...DATA_ORDERS.map((order) => orderTotal(order.hourlyUsd)));
+/** Room for the largest price after its bar, in CSS pixels. */
+const VALUE_ROOM = 56;
 
 export function DataPriceLadder({ className }: { className?: string }) {
   const descriptionId = useId();
@@ -32,25 +34,18 @@ export function DataPriceLadder({ className }: { className?: string }) {
           <div className="font-sans text-base text-text">
             Each price buys {MINIMUM_RECORDED_HOURS} recorded hours at Robotics Center, the minimum order.
           </div>
-          <div role="list" aria-label="Minimum order prices" aria-describedby={descriptionId} className="mt-5 grid gap-5 font-sans">
+          <div role="list" aria-label="Minimum order prices" aria-describedby={descriptionId} className="mt-4 grid gap-3" style={{ maxWidth: BAR_PLOT_WIDTH }}>
             {DATA_ORDERS.map((order) => {
               const total = orderTotal(order.hourlyUsd);
-              const role = order.id === 'robot-arm' ? 'highlight' : 'measurement';
               return (
-                <div role="listitem" key={order.id} data-order={order.id} className="grid min-w-0 gap-1">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 text-base font-semibold text-text">
-                    <span>{order.label}</span>
-                    <span className="tabular-nums">{usd(total)}</span>
-                  </div>
-                  <div
-                    aria-hidden="true"
-                    data-chart-mark="bar"
-                    data-chart-role={role}
-                    className="my-1 h-2"
-                    style={{ backgroundColor: roleColour(role), width: `${100 * total / largestOrder}%` }}
+                <BarItem role="listitem" key={order.id} data-order={order.id} name={order.label} note={order.delivers}>
+                  <BarCell
+                    percent={100 * total / largestOrder}
+                    value={usd(total)}
+                    room={VALUE_ROOM}
+                    role={order.id === 'robot-arm' ? 'highlight' : 'measurement'}
                   />
-                  <div className="text-sm leading-normal text-text">{order.delivers}</div>
-                </div>
+                </BarItem>
               );
             })}
           </div>

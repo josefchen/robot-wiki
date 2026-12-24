@@ -367,7 +367,7 @@ export function CompanyRecord({
                 href={`/credits/#${company.logo}`}
                 className={linkClass}
               >
-                source and licence
+                source and license
               </a>
               .
             </>

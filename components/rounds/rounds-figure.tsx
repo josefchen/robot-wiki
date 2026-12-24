@@ -165,7 +165,7 @@ export function RoundsFigure({ className }: { className?: string }) {
                 </g>
               </PlotStage>
             </div>
-            <div className="max-sm:px-3">
+            <div>
               <div id={listLabelId} className="font-sans text-[12px] leading-normal text-text-dim">
                 Diamonds show {chosen.label.toLowerCase()}.{hydrated ? ' Choose a segment.' : ''}
               </div>

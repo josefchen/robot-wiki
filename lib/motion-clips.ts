@@ -66,10 +66,10 @@ export const MOTION_CLIPS: Record<string, MotionClip> = {
     height: 720,
     durationMs: 16000,
     beats: [
-    { caption: "An object moves back and forth as time runs left to right, and the dashed line marks its true position.", durationMs: 3000 },
-    { caption: "A noisy sensor reports the object's position as dots, and about one time in five it reports nothing.", durationMs: 3000 },
+    { caption: "The dashed line marks the object's true position over time.", durationMs: 3000 },
+    { caption: "Dots are noisy sensor readings, and some are missing.", durationMs: 3000 },
     { caption: "The filter's estimate, the solid line, stays close to the true position, and the shaded band shows how unsure it is.", durationMs: 6500 },
-    { caption: "While readings are missing the filter grows less sure and its band widens, which tells a robot to trust the estimate less.", durationMs: 3500 },
+    { caption: "Without readings, the filter grows less sure and its band widens.", durationMs: 3500 },
     ],
     method: [
       "A seeded toy simulation (seed 1): an object drifts along a line, and a position sensor reads it with random noise and misses about one step in five. The clip shows 240 steps of that run, steps 300 to 540, with time running left to right and position up and down.",
@@ -101,8 +101,8 @@ export const MOTION_CLIPS: Record<string, MotionClip> = {
     durationMs: 20000,
     beats: [
     { caption: "Each dot is a guess: where one possible move would put the gripper.", durationMs: 4000 },
-    { caption: "The planner imagines each result as features, a compact summary of the picture, and keeps the ten that best match the goal photo.", durationMs: 5000 },
-    { caption: "It guesses again around the best ones, round after round, until the cloud of guesses shrinks to one move, the blue dot.", durationMs: 4400 },
+    { caption: "The planner imagines each result and keeps the ten that best match the goal photo.", durationMs: 5000 },
+    { caption: "It guesses again around the best ones until one move remains, the blue dot.", durationMs: 4400 },
     { caption: "The arm makes that move, looks again and starts a new search from there, reaching the goal in three moves.", durationMs: 6600 },
     ],
     method: [
@@ -134,10 +134,10 @@ export const MOTION_CLIPS: Record<string, MotionClip> = {
     height: 720,
     durationMs: 18000,
     beats: [
-    { caption: "The robot plans its next 12 moves at once, runs six of them, then plans again, and the new plan disagrees with the first.", durationMs: 3200 },
-    { caption: "The robot switches to a new plan every six moves, and its path jumps each time.", durationMs: 3600 },
-    { caption: "Averaging replans at every move and takes the mean of the 12 plans that cover it, so the path is much smoother.", durationMs: 5700 },
-    { caption: "When the target drops, averaging starts down first but arrives last, because plans made before the drop still count.", durationMs: 5500 },
+    { caption: "The robot plans 12 moves, runs six, then plans again.", durationMs: 3200 },
+    { caption: "It switches to a new plan every six moves, and jumps.", durationMs: 3600 },
+    { caption: "Averaging replans at every move and takes the mean of overlapping plans, so the path is much smoother.", durationMs: 5700 },
+    { caption: "When the target drops, averaging starts down first but arrives last, because plans made earlier still count.", durationMs: 5500 },
     ],
     method: [
       "A seeded toy simulation of a gripper moving left to right at a steady pace while a policy plans its height. Each plan covers the next 12 moves and copies the target path with a random height error (standard deviation 1.1 cm) and a random tilt (0.07 cm per move). Seed 7 was picked as a clear, typical run: switching's largest jump is about four times averaging's, close to the median of 1,000 seeds.",
@@ -169,10 +169,10 @@ export const MOTION_CLIPS: Record<string, MotionClip> = {
     durationMs: 20000,
     beats: [
     { caption: "A hand reaches for a cup, closes, squeezes and lifts, while the shaded area shows its grip force.", durationMs: 5500 },
-    { caption: "A leader arm, a handheld gripper and hand tracking record the same grip, and their lines agree until the fingers touch the cup.", durationMs: 4500 },
-    { caption: "During the squeeze the fingers nearly stop, so the solid lines nearly stop too.", durationMs: 4000 },
-    { caption: "Only the leader arm also records what the hand asked for, the dashed line, which kept closing.", durationMs: 3000 },
-    { caption: "That gap hints at the grip force, which none of these rigs measures directly.", durationMs: 3000 },
+    { caption: "Three rigs record the same grip, and their lines agree until the fingers touch.", durationMs: 4500 },
+    { caption: "In the squeeze the fingers nearly stop, so the solid lines do too.", durationMs: 4000 },
+    { caption: "The dashed line, from the leader arm only, kept closing.", durationMs: 3000 },
+    { caption: "The gap hints at grip force, which none measures directly.", durationMs: 3000 },
     ],
     method: [
       "A seeded toy simulation (seed 1) of one demonstration. One idealized grip stands in for all three rigs. The hand reaches along a smooth path, closes from 80 mm to a 55 mm cup, squeezes and lifts. The jaw follows the opening the hand asks for through a spring and a damper, and a stiff spring stands in for the cup. Contact force and gap come from the same equations.",
@@ -203,10 +203,10 @@ export const MOTION_CLIPS: Record<string, MotionClip> = {
     height: 720,
     durationMs: 17500,
     beats: [
-    { caption: "A person walks, and the foot that lands stays where it landed until it lifts again, leaving one clean footprint.", durationMs: 4500 },
-    { caption: "The robot's legs are about a quarter shorter, 64 cm against 86 cm from hip to ankle.", durationMs: 3000 },
-    { caption: "The robot copies the person's leg angles and forward travel, and the foot that should stand still drifts 20 cm, shown by the blue strip.", durationMs: 5000 },
-    { caption: "The second robot takes steps scaled to its shorter legs and keeps each planted foot still, so its footprint stays clean.", durationMs: 5000 },
+    { caption: "A person walks, and each planted foot stays put, leaving one clean footprint.", durationMs: 4500 },
+    { caption: "The robot's legs are about a quarter shorter.", durationMs: 3000 },
+    { caption: "The robot copies the leg angles, and its planted foot drifts 20 cm, the blue strip.", durationMs: 5000 },
+    { caption: "The second robot takes shorter steps and holds each planted foot, so its footprint stays clean.", durationMs: 5000 },
     ],
     method: [
       "A toy walk seen from the side, written by hand with fixed timings and no random numbers. It is not motion capture. The person is 1.75 m tall and takes 67 cm steps at 4.4 km/h, played in slow motion, three times slower. The planted foot rolls over a fixed heel, lies flat, then rolls over a fixed ball, and inverse kinematics finds the leg angles that reach it.",

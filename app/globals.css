@@ -1469,6 +1469,81 @@
   border-bottom: 1px solid var(--line);
 }
 
+/*
+ * A wide table on a phone: each row is a record of the same cells in two
+ * columns (components/ui/phone-rows.ts). The heads of the record's first line
+ * stay above it; a value whose head is gone carries its name in front.
+ */
+@media screen and (width < 40rem) {
+  .booktabs[data-phone-rows] {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-bottom: 0;
+  }
+
+  .booktabs[data-phone-rows] > :is(thead, tbody) {
+    display: block;
+  }
+
+  /* The caption is inside the box now, so the closing rule is its top edge. */
+  .booktabs[data-phone-rows] > caption {
+    display: block;
+    order: 1;
+    border-top: 1.5px solid var(--ink);
+  }
+
+  .booktabs[data-phone-rows] tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(50%);
+    gap: 4px 12px;
+    padding: 12px 4px;
+  }
+
+  .booktabs[data-phone-rows] tr > :is(th, td) {
+    width: auto;
+    min-width: auto;
+    padding: 0;
+  }
+
+  .booktabs[data-phone-rows] tr > [colspan] {
+    grid-column: 1 / -1;
+  }
+
+  .booktabs[data-phone-rows] > thead > tr {
+    position: relative;
+    padding-block: 8px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .booktabs[data-phone-rows] > thead > tr > th {
+    border-bottom: 0;
+  }
+
+  .booktabs[data-phone-rows] > thead > tr > th:not([data-phone-head]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .booktabs[data-phone-rows] [data-field-label]::before {
+    content: attr(data-field-label) ' ';
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* Rows meet across the bodies a fold makes, and a closed control ends them. */
+  .booktabs[data-row-rules] > tbody:not(:last-of-type) > tr:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .booktabs[data-row-rules] > tbody > tr:has(> td [aria-expanded='false']) {
+    border-bottom: 0;
+  }
+}
+
 .booktabs [data-best],
 .booktabs [data-best] > * {
   font-weight: 600;

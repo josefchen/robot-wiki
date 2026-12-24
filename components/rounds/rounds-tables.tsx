@@ -27,10 +27,11 @@ import {
   SourceCell,
   StaticTable,
   TextCell,
+  ValuationCell,
   type ColumnHead,
 } from './rounds-cells';
+import { PHONE_END, PHONE_LAST_LINE, PHONE_LINE } from '@/components/ui/phone-rows';
 import { fundingTableLogoId } from '@/lib/market-table-logos';
-import { RoundsFold } from './rounds-fold';
 
 /**
  * The rounds page's tables, all static and server-rendered. Rows come from
@@ -58,7 +59,7 @@ const ROUND_COLUMNS: readonly ColumnHead[] = [
 ];
 
 /**
- * Under 1280 px the round tables scroll in their frame, so the valuation,
+ * From 640 to 1280 px the round tables scroll in their frame, so the valuation,
  * leads and notes columns get room enough that a long valuation, note or list of six leads
  * leaves no blank band under the company. From 1280 px the table fits the
  * frame and the columns share its width.
@@ -78,6 +79,10 @@ function RoundNotes({ round }: { round: FundingEvent }) {
   );
 }
 
+/**
+ * One round. On a phone its money facts stand beside the company, then come
+ * what it builds, its leads and its source.
+ */
 function RoundRow({ round, anchored }: { round: FundingEvent; anchored: boolean }) {
   return (
     <tr
@@ -95,9 +100,12 @@ function RoundRow({ round, anchored }: { round: FundingEvent; anchored: boolean 
         logo={anchored ? fundingTableLogoId(round.key) : null}
       />
       <AmountCell event={round} />
-      <TextCell>{round.round}</TextCell>
-      <TextCell className={VALUATION_WIDTH}>{round.valuation}</TextCell>
-      <td className={cx(LEADS_WIDTH, round.leadInvestors.length > 0 ? 'text-text' : 'text-text-dim')}>
+      <TextCell noun="Round" className={PHONE_END}>{round.round}</TextCell>
+      <ValuationCell className={VALUATION_WIDTH}>{round.valuation}</ValuationCell>
+      <td
+        data-field-label="Lead investors"
+        className={cx(LEADS_WIDTH, PHONE_LAST_LINE, round.leadInvestors.length > 0 ? 'text-text' : 'text-text-dim')}
+      >
         {round.leadUnconfirmed && round.leadInvestors.length === 0 ? (
           // No named lead and an unconfirmed one: say so once, not "none named" beside it.
           <span data-mark="lead unconfirmed" className="whitespace-nowrap font-sans text-[12px]">
@@ -110,7 +118,10 @@ function RoundRow({ round, anchored }: { round: FundingEvent; anchored: boolean 
           </>
         )}
       </td>
-      <td className={cx(NOTES_WIDTH, 'text-text')}>
+      <td
+        data-field-label={round.whatTheyBuild === 'not disclosed' ? 'What they build' : undefined}
+        className={cx(NOTES_WIDTH, PHONE_LINE, 'text-text')}
+      >
         {round.whatTheyBuild === 'not disclosed' ? (
           <span className="text-text-dim">not disclosed</span>
         ) : (
@@ -135,23 +146,15 @@ export const ROUNDS_SHOWN = 30;
  * investor links. Rows past ROUNDS_SHOWN are in the HTML behind a fold.
  */
 export function RoundsTable() {
-  const rounds = roundsInWindow();
-  const row = (round: FundingEvent) => <RoundRow key={round.key} round={round} anchored />;
   return (
     <StaticTable
       captionId="rounds-table-caption"
       caption={`Rounds in the window, newest first. ${REPORTED_NOTE} ${FX_NOTE}`}
       columns={ROUND_COLUMNS}
       minWidth={ROUND_TABLE_WIDTH}
-      after={
-        rounds.length > ROUNDS_SHOWN ? (
-          <RoundsFold id="rounds-folded" shown={ROUNDS_SHOWN} total={rounds.length} columns={ROUND_COLUMNS.length}>
-            {rounds.slice(ROUNDS_SHOWN).map(row)}
-          </RoundsFold>
-        ) : null
-      }
+      fold={{ id: 'rounds-folded', noun: 'rounds', shown: ROUNDS_SHOWN, newest: true }}
     >
-      {rounds.slice(0, ROUNDS_SHOWN).map(row)}
+      {roundsInWindow().map((round) => <RoundRow key={round.key} round={round} anchored />)}
     </StaticTable>
   );
 }
@@ -164,6 +167,7 @@ export function MonthUnconfirmedTable() {
       caption={`Rounds dated only to a month that may predate the window; not in the figure or any total. ${REPORTED_NOTE}`}
       columns={ROUND_COLUMNS}
       minWidth={ROUND_TABLE_WIDTH}
+      fold={{ id: 'month-unconfirmed-folded', noun: 'rounds', newest: true }}
     >
       {monthUnconfirmedRounds().map((round) => (
         <RoundRow key={round.key} round={round} anchored />
@@ -183,6 +187,7 @@ export function EarlierRoundsTable() {
         caption="These rounds predate the current window. Their amounts and counts are excluded from its totals."
         columns={ROUND_COLUMNS}
         minWidth={ROUND_TABLE_WIDTH}
+        fold={{ id: 'earlier-rounds-folded', noun: 'rounds', newest: true }}
       >
         {rows.map((round) => <RoundRow key={round.key} round={round} anchored />)}
       </StaticTable>
@@ -216,12 +221,13 @@ export function ListingsTable() {
             status={listing.status}
           />
           <AmountCell event={listing} />
-          <td className="text-text">
+          <td className={cx('text-text', PHONE_LINE)}>
             {listing.round}
             {listing.note ? <SecondLine>{listing.note}</SecondLine> : null}
           </td>
-          <TextCell>{listing.valuation}</TextCell>
-          <TextCell>{listing.whatTheyBuild}</TextCell>
+          {/* Beside the company, as in the round tables, though the listing's own line comes first here. */}
+          <ValuationCell className="max-sm:row-start-2">{listing.valuation}</ValuationCell>
+          <TextCell label="What they build" className={PHONE_LAST_LINE}>{listing.whatTheyBuild}</TextCell>
           <SourceCell url={listing.sourceUrl} title={listing.sourceTitle} />
         </tr>
       ))}
@@ -242,6 +248,7 @@ export function CorporateEventsTable() {
         { label: 'Source' },
       ]}
       minWidth="min-w-[60rem]"
+      fold={{ id: 'corporate-folded', noun: 'events', newest: true }}
     >
       {byDateDesc(CORPORATE_EVENTS).map((event) => (
         <tr key={event.key} id={`event-${event.key}`} data-corporate-row={event.key} data-kind={event.kind} className="scroll-mt-24 target:font-semibold">
@@ -253,11 +260,11 @@ export function CorporateEventsTable() {
             sourceType={event.sourceType}
           />
           <AmountCell event={{ ...event, currency: event.currency ?? 'USD' }} />
-          <td className="text-text">
+          <td className={cx('text-text', PHONE_LINE)}>
             {corporateEventText(event)}
             {event.note ? <SecondLine>{event.note}</SecondLine> : null}
           </td>
-          <TextCell>{event.whatTheyBuild}</TextCell>
+          <TextCell label="What they build" className={PHONE_LAST_LINE}>{event.whatTheyBuild}</TextCell>
           <SourceCell url={event.sourceUrl} title={event.sourceTitle} />
         </tr>
       ))}
@@ -318,6 +325,8 @@ export function EuropeInvestorsTable() {
       caption={`European investors: what each firm did in robotics in ${ROUNDS_AS_OF.slice(0, 4)}, as its source words it. ${REPORTED_NOTE}`}
       columns={[{ label: 'Investor' }, { label: 'In robotics' }, { label: 'Date' }, { label: 'Source' }]}
       minWidth="min-w-[44rem]"
+      // On a phone the date stands beside the investor, above the sentence.
+      phoneHeads={[0, 2]}
     >
       {EUROPE_INVESTORS.map((note) => (
         <tr key={note.key} data-europe-investor-row={note.key}>
@@ -325,8 +334,8 @@ export function EuropeInvestorsTable() {
             {note.investor}
             {note.sourceType === 'reported' ? <Mark>reported</Mark> : null}
           </td>
-          <td className="min-w-[16rem] text-text">{note.summary}</td>
-          <DateCell>{noteDate(note)}</DateCell>
+          <td className={cx('min-w-[16rem] text-text', PHONE_LINE)}>{note.summary}</td>
+          <DateCell className={cx(PHONE_END, 'max-sm:row-start-1')}>{noteDate(note)}</DateCell>
           <SourceCell url={note.sourceUrl} title={note.sourceTitle} />
         </tr>
       ))}
@@ -357,11 +366,14 @@ function UkEuropeRow({ round }: { round: FundingEvent }) {
         sourceType={round.sourceType}
       />
       <AmountCell event={round} />
-      <TextCell>{round.round}</TextCell>
-      <td className={round.leadInvestors.length > 0 ? 'text-text' : 'text-text-dim'}>
+      <TextCell noun="Round" className={PHONE_END}>{round.round}</TextCell>
+      <td
+        data-field-label="Lead investors"
+        className={cx(PHONE_LAST_LINE, round.leadInvestors.length > 0 ? 'text-text' : 'text-text-dim')}
+      >
         {leadsText(round)}
       </td>
-      <TextCell>{round.whatTheyBuild}</TextCell>
+      <TextCell noun="What they build" className={PHONE_LINE}>{round.whatTheyBuild}</TextCell>
       <SourceCell url={round.sourceUrl} title={round.sourceTitle} />
     </tr>
   );
@@ -369,28 +381,15 @@ function UkEuropeRow({ round }: { round: FundingEvent }) {
 
 /** UK and Europe rounds of the year, newest first; rows past UK_EUROPE_SHOWN are in the HTML behind a fold. */
 export function UkEuropeTable() {
-  const rounds = ukAndEuropeRounds();
-  const row = (round: FundingEvent) => <UkEuropeRow key={round.key} round={round} />;
   return (
     <StaticTable
       captionId="uk-europe-caption"
       caption={`United Kingdom and Europe rounds, newest first. ${REPORTED_NOTE} ${FX_NOTE}`}
       columns={UK_EUROPE_COLUMNS}
       minWidth="min-w-[60rem]"
-      after={
-        rounds.length > UK_EUROPE_SHOWN ? (
-          <RoundsFold
-            id="uk-europe-folded"
-            shown={UK_EUROPE_SHOWN}
-            total={rounds.length}
-            columns={UK_EUROPE_COLUMNS.length}
-          >
-            {rounds.slice(UK_EUROPE_SHOWN).map(row)}
-          </RoundsFold>
-        ) : null
-      }
+      fold={{ id: 'uk-europe-folded', noun: 'rounds', shown: UK_EUROPE_SHOWN, newest: true }}
     >
-      {rounds.slice(0, UK_EUROPE_SHOWN).map(row)}
+      {ukAndEuropeRounds().map((round) => <UkEuropeRow key={round.key} round={round} />)}
     </StaticTable>
   );
 }

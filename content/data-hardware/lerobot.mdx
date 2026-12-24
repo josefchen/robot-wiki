@@ -35,10 +35,12 @@ citations:
   - lerobot-third-party-robots-docs-2026
   - lerobot-dataset-v2-0-2024
   - lerobot-dataset-v2-1-2025
+  - lerobot-hardware-api-2025
   - lerobot-v0-3-2-2025
   - lerobot-backward-compatibility-2026
   - lerobot-v0-4-0-2025
   - lerobot-v0-4-3-2026
+  - lerobot-so-degrees-2026
   - lerobot-v0-5-0-2026
   - lerobot-v0-6-0-notes-2026
   - lerobot-v0-7-0-notes-2026
@@ -102,22 +104,26 @@ Release 0.4.0 and later cannot read 2.1 data until it is converted <Cite id="ler
 
 Memory figures are Hugging Face's rough estimates for training at batch size 8 <Cite id="lerobot-hardware-guide-2026" />. Outside plugins add UR5e, Franka, xArm and AgileX PiPER arms <Cite id="lerobot-third-party-robots-docs-2026" />. [Research arms compared](/data-hardware/research-arms-compared/) covers their mechanics, and [hardware taxonomy](/data-hardware/hardware-taxonomy/) lists prices.
 
-## Releases 0.4.0, 0.5.0, 0.6.0 and 0.7.0 each broke older setups
+## Most LeRobot releases have broken older setups
+
+<ColumnComparison label="Compare LeRobot releases by" initial="What broke">
 
 | Release | Month | What broke | Main additions | Dataset format |
 | --- | --- | --- | --- | --- |
 | Before 0.3.2 | To July 2025 | 1.6 datasets needed conversion <Cite id="lerobot-dataset-v2-0-2024" /> | No GitHub release <Cite id="lerobot-releases-2026" /> | 2.0 from November 2024 <Cite id="lerobot-dataset-v2-0-2024" />, 2.1 from February 2025 <Cite id="lerobot-dataset-v2-1-2025" /> |
-| 0.3.2 | August 2025 | Arm recordings made before June 2025 <Cite id="lerobot-backward-compatibility-2026" /> | First GitHub release <Cite id="lerobot-v0-3-2-2025" /> | 2.1 |
+| 0.3.2 | August 2025 | Arm recordings made before June 2025 <Cite id="lerobot-hardware-api-2025" /> | First GitHub release <Cite id="lerobot-v0-3-2-2025" /> | 2.1 |
 | 0.4.0 | October 2025 | 2.1 datasets; checkpoints with built-in normalization <Cite id="lerobot-backward-compatibility-2026" /> | π0.5, GR00T N1.5, LIBERO, hardware plugins <Cite id="lerobot-v0-4-0-2025" /> | 3.0 <Cite id="lerobot-v0-4-0-2025" /> |
 | 0.4.2 | November 2025 | None listed <Cite id="lerobot-releases-2026" /> | Real-time chunking <Cite id="lerobot-releases-2026" /> | 3.0 |
 | 0.4.3 | January 2026 | None listed <Cite id="lerobot-v0-4-3-2026" /> | Unitree G1, X-VLA, WALL-X, SARM, π0-FAST <Cite id="lerobot-v0-4-3-2026" /> | 3.0 |
-| 0.4.4 | February 2026 | None listed <Cite id="lerobot-releases-2026" /> | OpenArm, video encoding while recording <Cite id="lerobot-releases-2026" /> | 3.0 |
+| 0.4.4 | February 2026 | SO-100 and SO-101 joints default to degrees, not a scale of -100 to 100 <Cite id="lerobot-so-degrees-2026" /> | OpenArm, video encoding while recording <Cite id="lerobot-releases-2026" /> | 3.0 |
 | 0.5.0 | March 2026 | Python below 3.12; Transformers 4 <Cite id="lerobot-v0-5-0-2026" /> | Whole-body control for the Unitree G1 <Cite id="lerobot-v0-5-0-2026" /> | 3.0 |
-| 0.6.0 | July 2026 | Plain install no longer includes dataset or training packages; GR00T N1.5 dropped <Cite id="lerobot-v0-6-0-notes-2026" /> | World models, reward models, `lerobot-rollout` <Cite id="lerobot-v0-6-0-2026" /> | 3.0 |
-| 0.7.0 | November 2026 | `async_inference` removed; Trackio replaced Weights & Biases <Cite id="lerobot-v0-7-0-notes-2026" /> | Typed commands during rollout, remote inference <Cite id="lerobot-v0-7-2026" /> | 3.0 |
-| 0.7.1 | December 2026 | Reachy 2 removed; Trackio on by default <Cite id="lerobot-v0-7-1-2026" /> | Praxis-1 and NAT policies <Cite id="lerobot-v0-7-1-2026" /> | 3.0 <Cite id="lerobot-dataset-v3-docs-2026" /> |
+| 0.6.0 | July 2026 | Plain install no longer includes dataset or training packages; GR00T N1.5 and PyTorch below 2.7 dropped <Cite id="lerobot-v0-6-0-notes-2026" /> | World models, reward models, `lerobot-rollout` <Cite id="lerobot-v0-6-0-2026" /> | 3.0 |
+| 0.7.0 | November 2026 | `async_inference` removed; Trackio replaced Weights & Biases; default Linux install needs NVIDIA driver 580.65 or newer <Cite id="lerobot-v0-7-0-notes-2026" /> | Typed commands during rollout, remote inference <Cite id="lerobot-v0-7-2026" /> | 3.0 |
+| 0.7.1 | December 2026 | Reachy 2 removed; Trackio on by default; π0-FAST, FineART and WALL-X need `--policy.trust_remote_code=true` <Cite id="lerobot-v0-7-1-2026" /> | Praxis-1 and NAT policies <Cite id="lerobot-v0-7-1-2026" /> | 3.0 <Cite id="lerobot-dataset-v3-docs-2026" /> |
 
-Patch releases 0.3.3, 0.4.1, 0.5.1 and 0.6.1 are left out. GitHub has no 0.1 or 0.2 release or tag <Cite id="lerobot-releases-2026" />. The Python Package Index jumps from a 0.1.0 upload in March 2024 to 0.3.2 <Cite id="lerobot-pypi-2026" />. Arm recordings made before the June 2025 calibration change replay incorrectly unless converted <Cite id="lerobot-backward-compatibility-2026" />.
+</ColumnComparison>
+
+Patch releases 0.3.3, 0.4.1 and 0.5.1 are left out, as is 0.6.1, which renamed the `lerobot.types` module. GitHub has no 0.1 or 0.2 release or tag <Cite id="lerobot-releases-2026" />. The Python Package Index jumps from a 0.1.0 upload in March 2024 to 0.3.2 <Cite id="lerobot-pypi-2026" />. Arm recordings made before the June 2025 calibration change <Cite id="lerobot-hardware-api-2025" /> replay incorrectly unless converted <Cite id="lerobot-backward-compatibility-2026" />.
 
 ## π0.5 led three outside benchmarks on the SO-101
 
@@ -125,17 +131,17 @@ Hugging Face's own SmolVLA tests used 50 demonstrations per task, with partial c
 
 Outside groups used other tasks and scoring, so only comparisons within a row are fair. ArmnetBench shares an author with a Hugging Face post on community datasets <Cite id="lerobot-community-datasets-2025" />.
 
-| Outside test on SO-101 arms | Demonstrations and trials | π0.5 | ACT | SmolVLA |
-| --- | --- | --- | --- | --- |
-| ArmnetBench, 12 tasks <Cite id="armnetbench-2026" /> | 50 and about 30 per task | 47.6% | 19.2% | 15.0% |
-| Yu and Qiu, four tasks <Cite id="so101-failure-recovery-2026" /> | 100 and 20 per task | 56.25% | 33.75% | 32.5% |
-| VLA-REPLICA, ten tasks <Cite id="vla-replica-2026" /> | 50 and 15 per task | 53% | 21% | 29% |
-| One pick-and-place task <Cite id="so101-demo-scaling-2026" /> | 12 and 40 | 16 of 40 | 1 of 40 | Not tested |
-| The same task <Cite id="so101-demo-scaling-2026" /> | 100 and 40 | 30 of 40 | 37 of 40 | Not tested |
+| Outside test on SO-101 arms | π0.5 | ACT | SmolVLA |
+| --- | --- | --- | --- |
+| ArmnetBench: 12 tasks, each with 50 demonstrations and about 30 trials <Cite id="armnetbench-2026" /> | 47.6% | 19.2% | 15.0% |
+| Yu and Qiu: four tasks, each with 100 demonstrations and 20 trials <Cite id="so101-failure-recovery-2026" /> | 56.25% | 33.75% | 32.5% |
+| VLA-REPLICA: ten tasks in familiar conditions, each with 50 demonstrations and 15 trials <Cite id="vla-replica-2026" /> | 53% | 21% | 29% |
+| One pick-and-place task: 12 demonstrations, 40 trials <Cite id="so101-demo-scaling-2026" /> | 16 of 40 | 1 of 40 | Not tested |
+| The same task: 100 demonstrations, 40 trials <Cite id="so101-demo-scaling-2026" /> | 30 of 40 | 37 of 40 | Not tested |
 
 <Image id="vla-replica-so101-light-box-2026" />
 
-After a newcomer rebuilt the VLA-REPLICA setup elsewhere, four policies each averaged within one point of their original score <Cite id="vla-replica-2026" />. On the pick-and-place task more demonstrations reversed the order, a gap its author calls borderline <Cite id="so101-demo-scaling-2026" />. Validation error misled in that author's next study: the policy with the lowest error succeeded in 3 of 110 trials <Cite id="validation-loss-real-robot-2026" />.
+When VLA-REPLICA changed objects or instructions, MolmoAct 2 led with 47% to π0.5's 39%. Its authors say their three test rounds do not establish statistically significant differences between policies. After a newcomer rebuilt the setup elsewhere, four policies each averaged within three points of their original scores <Cite id="vla-replica-2026" />. On the pick-and-place task more demonstrations reversed the order, a gap its author calls borderline <Cite id="so101-demo-scaling-2026" />. Validation error misled in that author's next study: the policy with the lowest error succeeded in 3 of 110 trials <Cite id="validation-loss-real-robot-2026" />.
 
 ## Shared data and cheap servos set the limits
 
@@ -143,4 +149,4 @@ Hugging Face's 2025 review of community [datasets](/data-hardware/datasets/) fou
 
 Three poisoned episodes among 320 clean ones cut SmolVLA from about 50% success to 0% on a real SO-101 whenever the prompt held a trigger word <Cite id="imperio-smolvla-2026" />.
 
-Cheap servos have play in their gears. Robonine, which sells SO-101 kits <Cite id="robonine-so-arm101-kit-2026" />, measured 1.30° in one loaded STS3215, the SO-101's servo, or about 2.3 mm at the end of a 100 mm lever <Cite id="servo-backlash-test-stand-2026" />. Another team found that errors add up across joints and hamper precise work even under human control <Cite id="dream-chunk-2026" />. In another Robonine test a 12 V STS3215 overheated at 71 °C after swinging back and forth for about 110 minutes <Cite id="sts3215-servo-test-2025" />.
+Cheap servos have play in their gears. Robonine, which sells SO-101 kits <Cite id="robonine-so-arm101-kit-2026" />, measured 1.30° in one loaded STS3215, the SO-101's servo, or about 2.3 mm at the end of a 100 mm lever <Cite id="servo-backlash-test-stand-2026" />. Another team found that errors add up across joints and hamper precise work even under human control <Cite id="dream-chunk-2026" />. In another Robonine test a 12 V STS3215, swinging back and forth, settled near 60 °C. With acceleration set lower it overheated at 71 °C, about 110 minutes in <Cite id="sts3215-servo-test-2025" />.

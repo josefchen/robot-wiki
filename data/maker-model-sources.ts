@@ -192,7 +192,7 @@ export const MAKER_MODEL_SOURCES: MakerModelSource[] = [
         kind: 'primary',
       },
     ],
-    note: 'Clause 3.1 allows redistribution with the licence attached, notices kept and modifications marked.',
+    note: 'Clause 3.1 allows redistribution with the license attached, notices kept and modifications marked.',
   },
   {
     id: 'fourier-grx',
@@ -292,7 +292,7 @@ export const MAKER_MODEL_SOURCES: MakerModelSource[] = [
         kind: 'primary',
       },
     ],
-    note: 'This commit added the licence file, so earlier commits carry none.',
+    note: 'This commit added the license file, so earlier commits carry none.',
   },
   {
     id: 'agibot-x1-infer',
@@ -317,7 +317,7 @@ export const MAKER_MODEL_SOURCES: MakerModelSource[] = [
         kind: 'primary',
       },
     ],
-    note: 'The licensed home of the X1 model; agibot_x1_train carries the same 65 STL meshes, three of them renamed, with no licence file.',
+    note: 'The licensed home of the X1 model; agibot_x1_train carries the same 65 STL meshes, three of them renamed, with no license file.',
   },
   {
     id: 'agibot-genie-g2',
@@ -363,7 +363,7 @@ export const MAKER_MODEL_SOURCES: MakerModelSource[] = [
     sources: [
       {
         url: 'https://github.com/AgibotTech/agilink_omnihand_description/tree/ddd053c4b09bd7eddc0ab28305d9107b49157808',
-        title: 'agilink_omnihand_description at ddd053c4; no licence file in the tree',
+        title: 'agilink_omnihand_description at ddd053c4; no license file in the tree',
         kind: 'primary',
       },
       {
@@ -372,7 +372,7 @@ export const MAKER_MODEL_SOURCES: MakerModelSource[] = [
         kind: 'primary',
       },
     ],
-    note: 'Apache-2.0 is declared only in the package.xml that covers the URDF, MJCF and meshes; the repository has no licence file.',
+    note: 'Apache-2.0 is declared only in the package.xml that covers the URDF, MJCF and meshes; the repository has no license file.',
   },
   {
     id: 'booster-assets',
@@ -499,7 +499,7 @@ export const MAKER_MODEL_SOURCES: MakerModelSource[] = [
         kind: 'primary',
       },
     ],
-    note: 'The simulation files are MIT; the URDF and STEP downloads on the LEAP website carry other licences.',
+    note: 'The simulation files are MIT; the URDF and STEP downloads on the LEAP website carry other licenses.',
   },
   {
     id: 'leap-hand-v1-cad',
@@ -546,7 +546,7 @@ export const MAKER_MODEL_SOURCES: MakerModelSource[] = [
         kind: 'primary',
       },
     ],
-    note: 'BSD-3-Clause, not GPL; sr_description/blender has a licence file of its own.',
+    note: 'BSD-3-Clause, not GPL; sr_description/blender has a license file of its own.',
   },
   {
     id: 'iit-icub',
@@ -571,7 +571,7 @@ export const MAKER_MODEL_SOURCES: MakerModelSource[] = [
         kind: 'primary',
       },
     ],
-    note: 'ShareAlike: an adapted copy must carry the same licence.',
+    note: 'ShareAlike: an adapted copy must carry the same license.',
   },
   {
     id: 'hello-robot-stretch',
@@ -723,7 +723,7 @@ export const MAKER_MODEL_SOURCES: MakerModelSource[] = [
         kind: 'primary',
       },
     ],
-    note: 'Non-commercial use only, and the page names no licence version.',
+    note: 'Non-commercial use only, and the page names no license version.',
   },
   {
     id: 'nvidia-isaac-sim-assets',
@@ -770,7 +770,7 @@ export const MAKER_MODEL_SOURCES: MakerModelSource[] = [
     sources: [
       {
         url: 'https://github.com/AgibotTech/agibot_x1_train/tree/e6651b9ab843fd1b1be70c087bfb7e8b28e44ccd/resources/robots/x1',
-        title: 'agibot_x1_train at e6651b9a, resources/robots/x1; no licence file in the tree',
+        title: 'agibot_x1_train at e6651b9a, resources/robots/x1; no license file in the tree',
         kind: 'primary',
       },
       {
@@ -780,11 +780,11 @@ export const MAKER_MODEL_SOURCES: MakerModelSource[] = [
       },
       {
         url: 'https://github.com/AgibotTech/agibot_x1_train/blob/e6651b9ab843fd1b1be70c087bfb7e8b28e44ccd/README.md',
-        title: 'agibot_x1_train README at e6651b9a: no licence statement',
+        title: 'agibot_x1_train README at e6651b9a: no license statement',
         kind: 'primary',
       },
     ],
-    note: 'No licence file; the SPDX header and license field of setup.py declare BSD-3-Clause for the humanoid Python package, which does not take in resources/robots/x1.',
+    note: 'No license file; the SPDX header and license field of setup.py declare BSD-3-Clause for the humanoid Python package, which does not take in resources/robots/x1.',
   },
   {
     id: 'engineai-description',
@@ -802,16 +802,16 @@ export const MAKER_MODEL_SOURCES: MakerModelSource[] = [
     sources: [
       {
         url: 'https://github.com/engineai-robotics/engineai_robotics_description/tree/1d2d7601f520f716863c32a83abe9c77b26ee06c',
-        title: 'engineai_robotics_description at 1d2d7601; no licence file or manifest in the tree',
+        title: 'engineai_robotics_description at 1d2d7601; no license file or manifest in the tree',
         kind: 'primary',
       },
       {
         url: 'https://github.com/engineai-robotics/engineai_robotics_description/blob/1d2d7601f520f716863c32a83abe9c77b26ee06c/README_EN.md',
-        title: 'engineai_robotics_description README_EN at 1d2d7601: no licence statement',
+        title: 'engineai_robotics_description README_EN at 1d2d7601: no license statement',
         kind: 'primary',
       },
     ],
-    note: 'No licence file, manifest or README licence statement at this commit, and no SE01 model in the repository.',
+    note: 'No license file, manifest or README license statement at this commit, and no SE01 model in the repository.',
   },
   {
     id: 'tesla-optimus',

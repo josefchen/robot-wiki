@@ -227,10 +227,10 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
           text: 'Lely says it handed over its 50,000th milking robot in May 2024',
           citationId: 'lely-50000-astronaut-2024',
         },
-        bar: 'Success per fruit tried, in the field',
+        bar: 'Success per attempt, in the field',
         record: {
           article: 'adjacent/agricultural-robots',
-          text: 'An apple robot succeeded on 80 percent of 1,738 picks in two Washington orchards',
+          text: 'An apple robot succeeded on 80 percent of 1,738 picking attempts in two Washington orchards',
           citationId: 'modular-apple-harvester-2026',
         },
       },

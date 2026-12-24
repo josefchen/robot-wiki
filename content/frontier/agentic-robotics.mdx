@@ -120,7 +120,7 @@ Self-Shot keeps useful moves from failed attempts and shows them to the agent on
 
 ## Speed depends on which interval is timed
 
-AtomHarness splits a plan into moves with a visible result, such as the gripper above an object. A controller runs each move. The language model plans once and returns only when a check fails <Cite id="atomharness-2026" />. Unified-RUA can generate a trajectory directly or pause to reason and call tools <Cite id="unified-rua-2026" />.
+AtomHarness splits a plan into moves with a visible result, such as the gripper above an object. A controller runs each move. The language model plans at the start and takes over only when a move fails and the built-in fallbacks run out <Cite id="atomharness-2026" />. Unified-RUA can generate a trajectory directly or pause to reason and call tools <Cite id="unified-rua-2026" />.
 
 | Interval | System | Figure |
 | --- | --- | --- |
@@ -153,7 +153,7 @@ How many carts did Atlas fill without help? That takes [a count of assisted jobs
 
 ## Agents misjudge when a task is done
 
-Agents stop too late and too early. In an early AA-Robotics run, GPT-6.1 Sol built a passing tower, kept adjusting it and lost the pass <Cite id="aa-robotics-2026" />. In RoboARCade, GPT-6 Astra wrongly declared a simulated subtask complete on 24% of attempts <Cite id="roboarcade-completion-2026" />. In Mecka's physical tests, three language models signaled completion 222 times; people accepted 143 <Cite id="mecka-wetlabs-three-2026" />.
+Agents stop too late and too early. In an early AA-Robotics run, GPT-6.1 Sol built a passing tower, kept adjusting it and lost the pass <Cite id="aa-robotics-2026" />. In RoboARCade's simulated tasks, false completion claims ranged from 24% of attempted subtasks for GPT-6 Astra to 39% for Claude Opus 5 <Cite id="roboarcade-completion-2026" />. In Mecka's physical tests, three language models signaled completion 222 times; people accepted 143 <Cite id="mecka-wetlabs-three-2026" />.
 
 ### Notes kept overnight raise scores in simulation
 

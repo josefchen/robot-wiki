@@ -20,7 +20,6 @@ citations:
   - octo-2024
   - pi0-2024
   - rt1-2022
-  - pi06-model-card-2025
   - pi07-2026
   - simchowitz-continuous-il-2025
   - zhang-chunking-exploration-2025
@@ -107,7 +106,7 @@ On an SO-101 arm with LeRobot's default recipe, ACT put the right ball in a bask
 
 At 50 moves per second, a 100-move chunk lasts two seconds. If the peg slips after the first move, a policy that finishes the chunk waits almost two seconds to use a new image <Cite id="act-aloha-2023" />. Longer chunks carry the robot through a familiar sequence; shorter ones correct a slip sooner <Cite id="bidirectional-decoding-2024" />. The best horizon also varies between flow-based policies <Cite id="autohorizon-2026" />.
 
-PACE cuts each 50-move chunk where the arm slows. Against executing all 50, it raised success on three real ALOHA and Franka tasks from 50.7% to 70.4%. On the Franka task, always executing five moves did as well: 87% against 88% <Cite id="pace-2026" />. Mixture of Horizons blends lengths through a learned gate <Cite id="moh-2025" />, and AnyH takes the requested length as an input <Cite id="anyh-2026" />. With moving objects, π0.5 did best in two simulation benchmarks when it predicted about one second ahead. Keeping successive chunks continuous mattered more than lowest latency <Cite id="vla-reactive-execution-2026" />.
+PACE cuts each 50-move chunk where the arm slows. Against executing all 50, it raised success on three real ALOHA and Franka tasks from 50.7% to 70.4%. On the Franka task, always executing five moves did as well: 87% against 88% <Cite id="pace-2026" />. Mixture of Horizons blends lengths through a learned gate <Cite id="moh-2025" />, and AnyH takes the requested length as an input <Cite id="anyh-2026" />. With moving objects, π0.5 did best in two simulation benchmarks when it predicted about one second ahead. On a real conveyor belt, keeping successive chunks continuous mattered more than lowest latency <Cite id="vla-reactive-execution-2026" />.
 
 A chunk can also arrive in pieces. ActionCodec2 releases the first move as soon as its coordinates are decoded, so the arm need not wait for the whole chunk <Cite id="actioncodec2-2026" />. The [action-token example](/manipulation/vla-models/#when-can-the-robot-make-its-first-move) shows how.
 
@@ -129,7 +128,7 @@ With 100 or 200 ms added to inference, both temporal-ensembling variants oscilla
 | --- | --- |
 | Training-time RTC <Cite id="training-time-rtc-2025" /> | Matches RTC with less computation |
 | REMAC <Cite id="remac-2026" /> | Corrects chunks to match what the cameras now see |
-| A2C2 <Cite id="a2c2-2025" /> | Per-step corrections; beats RTC by 23 points in the Kinetix simulator |
+| A2C2 <Cite id="a2c2-2025" /> | Per-step corrections; beats RTC by 23 points in the Kinetix simulator when inference is delayed |
 | PTS <Cite id="path-preserving-time-scaling-2026" /> | Replays each planned path faster: π0.5 throughput up 33% on LIBERO under added latency, no retraining |
 | ODEAction, 2026 <Cite id="odeaction-2026" /> | Drops chunk boundaries; a learned differential equation generates each action from the last |
 
@@ -145,7 +144,7 @@ RT-1 and the original OpenVLA predict one action per observation <Cite id="rt1-2
 
 | System | Time per prediction | Detail |
 | --- | --- | --- |
-| π0.7 (2026) | 38 ms <Cite id="pi07-2026" /> | Smallest variant; five denoising steps, three cameras, one H100 GPU |
+| π0.7 (2026) | 38 ms <Cite id="pi07-2026" /> | Smallest variant; memory and subgoal images raise it to as much as 127 ms. Five denoising steps, three cameras, one H100 GPU |
 | GR00T 2 Lightning (2026) | 124 ms on a Unitree G1 <Cite id="gr00t-2-2026" /> | 1.6-second chunks about once a second, run at 50 Hz |
 | Gemini Robotics (2025) | About 250 ms end to end <Cite id="gemini-robotics-2025" /> | Several actions per chunk, effectively 50 Hz |
 

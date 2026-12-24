@@ -409,7 +409,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'bakshi-arena-judges-2026', title: 'Judging the Robot Arena: Cheap Video-Language Models versus Human A/B Votes',
     authors: ['Soovadeep Bakshi', 'Apurba Bose'], year: 2026, arxiv: '2612.02846',
-    venue: 'arXiv preprint (HRI 2027)', type: 'paper', url: 'https://arxiv.org/abs/2612.02846',
+    venue: 'arXiv preprint', type: 'paper', url: 'https://arxiv.org/abs/2612.02846',
   },
   {
     id: 'roboarena-july-snapshot-2026', title: 'RoboArena Dataset Snapshot, 2026-07-17',
@@ -422,7 +422,8 @@ export const ADDITIONS: Citation[] = [
     url: 'https://huggingface.co/datasets/RoboArena/DataDump_07-17-2026/blob/7931db81f3f6a48a3245427f7213a4c461f92ccc/evaluation_sessions/005387dc-76ab-405e-b363-b2182a075b5c/metadata.yaml',
   },
   {
-    id: 'gu-public-robot-teaching-2026', title: 'Can the General Public Teach Robots Using Vision-Language-Action Models?',
+    id: 'gu-public-robot-teaching-2026',
+    title: 'Can the General Public Teach Robots Using Vision-Language-Action Models? A Study on the Utility of VLAs and Data Collection Interfaces for Diverse User Populations',
     authors: ['Weiwei Gu', 'Prabin Kumar Rath', 'Prabhath Adireddi', 'Kartikay Milind Pangaonkar', 'Anmol Gupta', 'Anant Sah', 'Anudeep Sai Gottapu', 'Nakul Gopalan'],
     year: 2026, arxiv: '2612.02385', venue: 'arXiv preprint (HRI 2027)', type: 'paper', url: 'https://arxiv.org/abs/2612.02385',
   },
@@ -534,13 +535,8 @@ export const ADDITIONS: Citation[] = [
     url: 'https://pantheon.inc/blog/argus', type: 'blog',
   },
   {
-    id: 'egohome-release-2026', title: 'EgoHome',
-    authors: ['Perceptron'], year: 2026, venue: 'Hugging Face dataset card',
-    url: 'https://huggingface.co/datasets/PerceptronAI/EgoHome/blob/ed3c0e2927c531829bdce8dea99aca28bd78bd0d/README.md', type: 'docs',
-  },
-  {
     id: 'build-egocentric-shop-2026', title: 'Build AI Shop: Egocentric data',
-    authors: ['Build AI'], year: 2026, venue: 'Build AI, public price list',
+    authors: ['Build AI'], year: 2026, venue: 'Build AI, public price list', accessedOn: '2026-12-24',
     url: 'https://shop.build.ai/', type: 'docs',
   },
   {
@@ -709,11 +705,6 @@ export const ADDITIONS: Citation[] = [
     url: 'https://99d.substack.com/p/building-an-incidental-producer', type: 'blog',
   },
   {
-    id: 'johnson-archived-footage-2026', title: 'Embodied AI explained: why robots need first-person video',
-    authors: ['Ashleigh Johnson'], year: 2026, venue: 'Motion56, 3 December', type: 'blog',
-    url: 'https://motion56.com/insights/robotics/embodied-ai-explained',
-  },
-  {
     id: 'motion56-clip-removal-2026', title: 'Objections and takedown requests',
     authors: ['Motion56'], year: 2026, venue: 'Updated 16 October', type: 'docs',
     url: 'https://motion56.com/legal/objection-and-takedown',
@@ -738,9 +729,11 @@ export const ADDITIONS: Citation[] = [
     authors: ['Will Quist'], year: 2025, venue: 'Snailmail by Slow Ventures',
     url: 'https://snailmail.slow.co/p/will-quist-lets-build-robots-that-eat-the-world', type: 'blog',
   },
+  // The live counter stood at 63.7 million uploads on 24 December 2026. The page's fixed totals are older:
+  // 28.5M video uploads beside $35M paid to contributors.
   {
     id: 'figure-index-contributions', title: 'Index: contributions, uploads and payouts',
-    authors: ['Figure AI'], year: 'n.d.', accessedOn: '2026-12-05', venue: 'Index contributor program',
+    authors: ['Figure AI'], year: 'n.d.', accessedOn: '2026-12-24', venue: 'Index contributor program',
     url: 'https://www.figure.ai/index-app', type: 'docs',
   },
   {
@@ -922,7 +915,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'aero-hand-licences-2026',
     title: 'Aero Hand Open Licensing Guide', authors: ['Chestnut Robotics'], year: 2026,
-    venue: 'Hardware and software licences, revision 7bb2f23',
+    venue: 'Hardware and software licenses, revision 7bb2f23',
     url: 'https://github.com/Chestnut-Robotics/aero-hand-open/blob/7bb2f23485a7d440960c21046da642de132b7745/LICENSE.md', type: 'docs',
   },
   {
@@ -951,7 +944,7 @@ export const ADDITIONS: Citation[] = [
   },
   {
     id: 'memories-upload-terms-2026', title: 'Memories Upload Terms of Service',
-    authors: ['Memories.ai'], year: 2026, venue: 'Contributor agreement, 4 October, sections 6 and 7',
+    authors: ['Memories.ai'], year: 2026, venue: 'Contributor agreement, 4 October, sections 5 to 7',
     url: 'https://upload.memories.ai/terms', type: 'docs',
   },
   {
@@ -1722,8 +1715,9 @@ export const ADDITIONS: Citation[] = [
     url: 'https://www.robopilots.ai/guides/teleoperation-service-providers',
     type: 'blog',
   },
-  // maxinsights-seed-2026: Business Wire release read 2026-11-14 on Yahoo Finance (corrected release dated
-  // 2026-10-26; announced 22 Oct). $30 million seed led by PeakXV; MaxGlove. No hour count.
+  // maxinsights-seed-2026: Business Wire release read 2026-12-24 on Yahoo Finance (corrected release dated
+  // 2026-10-26; announced 22 Oct). $30 million seed led by PeakXV; MaxGlove. Under "Story Continues": "more than
+  // 2 million hours, with 1.5 million hours model-ready and available for immediate delivery".
   {
     id: 'maxinsights-seed-2026',
     title: 'Waymo, Google and Microsoft Alums Raise $30M to Build the Data Layer for Physical AI',
@@ -2287,8 +2281,8 @@ export const ADDITIONS: Citation[] = [
     id: 'harmonic-drive-csf-catalog-2025',
     title: 'Speed Reducers for Precision Motion Control: Reducer Catalog, Component Sets CSG/CSF, Engineering Data',
     authors: ['Harmonic Drive LLC'],
-    year: 2025,
-    venue: 'Harmonic Drive LLC, archived July 2025',
+    year: 2019,
+    venue: 'Harmonic Drive LLC, revision of September 2019, archived July 2025',
     url: 'https://web.archive.org/web/20250708093103/https://www.harmonicdrive.net/_hd/content/documents1/CSG-CSF_Component.pdf',
     type: 'docs',
   },
