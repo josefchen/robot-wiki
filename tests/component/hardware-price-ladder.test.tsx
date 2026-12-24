@@ -72,7 +72,7 @@ describe('HardwarePriceLadder', () => {
   it('compares the endpoints and retains the named unpriced-product disclosures', () => {
     const { container } = renderFigure();
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Maker list prices');
-    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('The highest arm price is about 234 times the lowest');
+    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('The highest arm price is about 113 times the lowest');
     const caption = container.querySelector('[data-figure-caption]')?.textContent ?? '';
     expect(caption).toBe(
       'The assembled SO-101 price buys two arms. The WidowX base price buys one. Jetson module prices require orders of at least 1,000.',
@@ -84,13 +84,13 @@ describe('HardwarePriceLadder', () => {
   it('draws one strip per family and names only each strip’s ends', () => {
     renderFigure();
     expect(screen.getByTestId('price-strip-arm').querySelectorAll('circle')).toHaveLength(rowPoints('arm').length);
-    expect(screen.getByTestId('price-strip-humanoid').querySelectorAll('circle')).toHaveLength(7);
+    expect(screen.getByTestId('price-strip-humanoid').querySelectorAll('circle')).toHaveLength(8);
     expect(screen.getByTestId('price-strip-compute').querySelectorAll('circle')).toHaveLength(2);
     expect(screen.getByTestId('price-label-so-arm101-pro-assembled-low')).toHaveTextContent('SO-ARM101 Pro, assembled$299');
     expect(screen.getByTestId('price-label-reachy-2-low')).toHaveTextContent('Reachy 2$70,000');
     expect(screen.getByTestId('price-label-ff-nova-low')).toHaveTextContent('FF Nova$2,490');
     expect(screen.queryByTestId('price-label-unitree-r1-low')).toBeNull();
-    expect(screen.getByTestId('price-label-unitree-h2-low')).toHaveTextContent('Unitree H2$29,900');
+    expect(screen.getByTestId('price-label-mobile-ai-low')).toHaveTextContent('Mobile AI$33,695.95');
     expect(screen.queryByTestId('price-label-1x-neo-low')).toBeNull();
     expect(screen.getAllByTestId(/^price-tick-/).map((el) => el.textContent)).toEqual(['$100', '$1,000', '$10,000', '$100,000']);
   });
@@ -113,7 +113,7 @@ describe('HardwarePriceLadder', () => {
     renderFigure();
     const stage = screen.getByRole('img', { name: /Listed prices of arms, humanoids and robot computers/ });
     const described = document.getElementById(stage.getAttribute('aria-describedby') ?? '');
-    expect(described).toHaveTextContent('Humanoid prices run from $2,490 to $29,900.');
+    expect(described).toHaveTextContent('Humanoid prices run from $2,490 to $70,000.');
     expect(described).toHaveTextContent('$2,999 to $4,999 each in orders of at least 1,000');
     const table = screen.getByText('All 16 prices and dates').closest('details')!;
     expect(table.open).toBe(false);

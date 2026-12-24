@@ -38,7 +38,7 @@ const ROWS: Milestone[] = [
       'The generalization test: a single policy succeeding across many homes it has never seen, with no per-site data, is the clearest signal that robot intelligence is actually general.',
     status: 'partial',
     statusDetail:
-      'π0.5 earned points for individual cleaning steps in three unfamiliar homes. Figure tested three household tasks across 30 unseen homes and counted whole tasks finished. It reports 56% success with Index pretraining and 9% from scratch. The release gives no trial counts.',
+      'π0.5 earned points for individual cleaning steps in three unfamiliar homes. Figure tested three household tasks across 30 unseen homes and counted whole tasks finished. It reports 56% success with Index pretraining and 9% from scratch. Its chart counts 237 of 420 trials with Index and 35 of 420 without.',
     howWeKnow:
       'A published, reproducible evaluation of one policy across more than ten unseen homes with standardized task definitions and success above 90%.',
     citationIds: ['pi05-2025', 'helix-2-5-2026'],

@@ -107,10 +107,14 @@ export function filterHardware(
   );
 }
 
+/** Whole dollars stay whole; a price with cents shows both digits. */
+const dollars = (value: number) =>
+  value.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(value) ? 0 : 2 });
+
 /** "$17,000" or "$17,000 to $32,000" when the source gives a range. */
 export function formatPrice(entry: HardwareEntry): string | null {
   if (entry.priceUsd === null) return null;
-  const low = entry.priceUsd.toLocaleString('en-US');
+  const low = dollars(entry.priceUsd);
   if (entry.priceMaxUsd === null) return `$${low}`;
-  return `$${low} to $${entry.priceMaxUsd.toLocaleString('en-US')}`;
+  return `$${low} to $${dollars(entry.priceMaxUsd)}`;
 }

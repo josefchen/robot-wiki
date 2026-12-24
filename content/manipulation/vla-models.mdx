@@ -5,7 +5,7 @@ domain: manipulation
 slug: vla-models
 order: 4
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-24"
 citations:
   - rt1-2022
   - rt2-2023
@@ -44,12 +44,16 @@ citations:
   - bc-action-quantization-2026
   - xiaomi-robotics-1-repo-2026
   - gr00t-2-2026
+  - gr00t-2-whitepaper-2026
   - runway-praxis-1-open-2026
   - robolab-2026
   - apple-amp1-2026
   - gemini-robotics-2-5-2026
   - actioncodec2-2026
   - roat-2026
+  - robolab-leaderboard-2026
+  - pi1-2026
+  - dreamzero-2026
 seeAlso:
   - "data-hardware/evaluation-crisis"
   - "manipulation/generalist-policies"
@@ -70,7 +74,7 @@ Given an image and "pick up the apple", a VLA predicts the next arm command. One
 
 <ActionTokenization className="my-6" />
 
-In the figure, a sideways command of 0.4143 falls in slot 181, which starts at 0.4140625. Decoding returns the slot center, about 0.4180. [Behavior cloning](/manipulation/bc-foundations/) trains the same loop on demonstrations alone. [Diffusion Policy](/manipulation/diffusion-policy/) also learns from demonstrations but generates continuous commands by removing noise <Cite id="diffusion-policy-2023" />.
+At the figure's first moment, the left/right command of 0.4143 falls in slot 181, which starts at 0.4140625. Decoding returns the slot center, about 0.4180. [Behavior cloning](/manipulation/bc-foundations/) trains the same loop on demonstrations alone. [Diffusion Policy](/manipulation/diffusion-policy/) also learns from demonstrations but generates continuous commands by removing noise <Cite id="diffusion-policy-2023" />.
 
 ## Web pretraining doubled success on new tasks
 
@@ -100,9 +104,9 @@ The mixture matters as much as the volume. Across 89 <Term id="co-training">co-t
 
 A language model writes one token at a time, and the original OpenVLA needs seven per move <Cite id="openvla-oft-2025" />. It ran about six moves per second on one RTX 4090 <Cite id="openvla-2024" />. That delay is one reason to give a policy a separate action predictor <Cite id="knowledge-insulation-2025" />.
 
-Tokenizers can compress or parallelize the output. Physical Intelligence's FAST tokenizer compresses actions with the discrete cosine transform and matched diffusion VLAs while training up to five times faster <Cite id="pi0-fast-2025" />. For stable dynamics and smooth policies, rounding error grows only polynomially with task horizon <Cite id="bc-action-quantization-2026" />. PD-VLA decodes several action tokens in parallel, reaching 2.52 times the baseline action rate on a simulated seven-joint arm <Cite id="pd-vla-2025" />.
+Tokenizers can compress or parallelize the output. Physical Intelligence's FAST tokenizer compresses actions with the discrete cosine transform and matched diffusion VLAs while training up to five times faster <Cite id="pi0-fast-2025" />. For stable dynamics and smooth policies, the harm from rounding grows only polynomially with task horizon <Cite id="bc-action-quantization-2026" />. PD-VLA decodes several action tokens in parallel, lifting a chunking policy from 3.60 to 4.56 Hz on a simulated seven-joint arm <Cite id="pd-vla-2025" />.
 
-CogACT pairs a vision-language backbone with a diffusion model that predicts an <Term id="action-chunking">action chunk</Term> of continuous moves <Cite id="cogact-2024" />. π0's action expert uses <Term id="flow-matching">flow matching</Term> to control robots at up to 50 moves a second <Cite id="pi0-2024" />. OpenVLA-OFT made OpenVLA predict chunks, raising throughput from 4.2 to 109.7 actions per second. With a wrist camera and joint readings, its LIBERO <Cite id="libero-2023" /> success rose from 76.5% to 97.1% without changing the pretrained model <Cite id="openvla-oft-2025" />.
+CogACT pairs a vision-language backbone with a diffusion model that predicts an <Term id="action-chunking">action chunk</Term> of continuous moves <Cite id="cogact-2024" />. π0's action expert uses <Term id="flow-matching">flow matching</Term> to control robots at up to 50 moves a second <Cite id="pi0-2024" />. OpenVLA-OFT fine-tunes OpenVLA to predict chunks, raising throughput from 4.2 to 109.7 actions per second and simulated LIBERO <Cite id="libero-2023" /> success from 76.5% to 95.3%. Adding a wrist camera and joint readings reached 97.1% at 71.4 actions per second <Cite id="openvla-oft-2025" />.
 
 | Model | Built on | Action output |
 | --- | --- | --- |
@@ -121,16 +125,19 @@ Streaming tokenizers let the robot start before a chunk is finished. ActionCodec
 
 A moved camera reorders the leaderboard. On the LIBERO-Plus camera test, OpenVLA-OFT succeeded 56.4% of the time and UniVLA 1.8%; a changed starting pose put UniVLA ahead <Cite id="libero-plus-cvpr-2026" />. Papers also differ in [action spaces, data and protocols](/manipulation/comparison-matrix/), so their numbers rarely compare directly <Cite id="rt2-2023" /> <Cite id="openvla-2024" />.
 
-Instructions are underspecified. People's instructions grow only from 9.1 words for one-step tasks to 15.8 words for tasks of three or more steps. Given only the task intent, π0.5 scored 15.2 points below its 38.0% success across 120 simulated RoboLab tasks <Cite id="commgap-2026" />. RoboArena compares pairs of policies in double-blind physical trials, and SIMPLER checks rankings in matched simulated and physical scenes <Cite id="roboarena-2025" /> <Cite id="simpler-2024" />.
+Instructions are underspecified. People's instructions grow only from 9.1 words for one-step tasks to 15.8 words for tasks of three or more steps. Told only the intent of each step, π0.5 scored 22.8% across 120 simulated RoboLab tasks, against 38.0% when every action was spelled out <Cite id="commgap-2026" />. RoboArena compares pairs of policies in double-blind physical trials, and SIMPLER checks rankings in matched simulated and physical scenes <Cite id="roboarena-2025" /> <Cite id="simpler-2024" />.
 
 ## Newer systems split the work or predict video
 
-[GR00T](/manipulation/nvidia-gr00t/) N1 pairs a slow vision-language model for scene understanding with a fast diffusion model for motion <Cite id="gr00t-n1-2025" />. π0.7 conditions on strategy notes and subgoal images, and folded laundry on a robot type it never trained on <Cite id="pi07-2026" />.
+[GR00T](/manipulation/nvidia-gr00t/) N1 pairs a slow vision-language model for scene understanding with a fast diffusion model for motion <Cite id="gr00t-n1-2025" />. π0.7 conditions on strategy notes and subgoal images, and folded laundry on a robot with no laundry training data <Cite id="pi07-2026" />.
+
+<Term id="world-action-model">World action models</Term>, such as NVIDIA's GR00T 2 and Runway's Praxis-1, predict future video along with the moves <Cite id="gr00t-2-2026" /> <Cite id="runway-praxis-1-open-2026" />. They usually start from a video model, while most VLAs start from a vision-language model <Cite id="dreamzero-2026" />.
 
 | System | Reported result |
 | --- | --- |
 | Gemini Robotics 2 | Controls full humanoids <Cite id="gemini-robotics-2-2026" /> |
+| π1, learns vision and action together in pretraining | 79% average progress on longer tasks in its maker's own test, against 59% for a version built on an off-the-shelf vision-language model <Cite id="pi1-2026" /> |
 | Gemini Robotics 2.5, partners only | 30 to 100% higher success than earlier baselines on over 200 tasks <Cite id="gemini-robotics-2-5-2026" /> |
-| GR00T 2, predicts video | 40% on 50 tasks with no target-robot demonstrations; 95% after five each, on tasks picked because five sufficed <Cite id="gr00t-2-2026" /> |
-| Runway Praxis-1, open weights | 46.2% on RoboLab-120 against π0.5's 28.0% <Cite id="runway-praxis-1-open-2026" /> <Cite id="robolab-2026" /> |
-| Apple AMP1 harness, no demonstrations | 85.6% on RoboLab-120 with Gemini 4 Argon, against 49.2% for BiMind v0.5, the top VLA <Cite id="apple-amp1-2026" /> |
+| GR00T 2, predicts video | 40% on 50 tasks with no target-robot demonstrations; 95% after five each, on tasks picked because five sufficed <Cite id="gr00t-2-2026" /> <Cite id="gr00t-2-whitepaper-2026" /> |
+| Runway Praxis-1, open weights | 46.2% on simulated RoboLab-120 against π0.5's 28.0% <Cite id="runway-praxis-1-open-2026" /> <Cite id="robolab-2026" /> |
+| Apple AMP1 harness, no demonstrations | 85.6% on simulated RoboLab-120 with Gemini 4 Argon <Cite id="apple-amp1-2026" />; the top VLA in December 2026, TG-WGI-RSI, scored 61.0% after some fine-tuning in the same simulator <Cite id="robolab-leaderboard-2026" /> |

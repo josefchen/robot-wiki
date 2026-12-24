@@ -263,7 +263,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
       checked: CHECKED,
     },
     evidenceAgainst: {
-      text: '1X said in April 2026 that it had capacity to build up to 10,000 NEOs a year.',
+      text: '1X said in April 2026 that two plants, one not yet open, would let it build up to 10,000 NEOs a year.',
       sourceType: 'primary',
       sourceTitle: 'NEO Factory | Building Your NEO',
       sourceUrl: 'https://www.1x.tech/discover/neo-factory',

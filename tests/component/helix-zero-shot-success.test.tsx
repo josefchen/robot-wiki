@@ -68,7 +68,7 @@ describe('HelixZeroShotSuccess', () => {
     const stage = screen.getByRole('img', { name: /Zero-shot success in unseen homes/ });
     const described = document.getElementById(stage.getAttribute('aria-describedby') ?? '');
     expect(described).toHaveTextContent('9% for a policy trained from scratch and 56% for Helix 2.5');
-    expect(described).toHaveTextContent('Figure published no trial counts.');
+    expect(described).toHaveTextContent('The chart in the post counts 237 of 420 trials with Index pretraining and 35 of 420 without it.');
     expect((stage.getAttribute('aria-label') ?? '').length).toBeLessThan(described?.textContent?.length ?? 0);
     const links = [...screen.getByTestId('helix-zero-shot-success-source').querySelectorAll('a')].map((a) =>
       a.getAttribute('href'),

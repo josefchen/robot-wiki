@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.400
+Seen from above, a robot maps a ring of corridors.
+
+00:00:03.400 --> 00:00:09.900
+It measures each turn a little short, so its map and where it thinks it is drift off the real walls.
+
+00:00:09.900 --> 00:00:14.500
+Back at the start, it draws the same door again, more than two meters away.
+
+00:00:14.500 --> 00:00:19.900
+Once it recognizes the door, it closes the gap, and the whole map straightens.

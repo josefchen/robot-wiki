@@ -5,7 +5,7 @@ domain: world-models
 slug: latent-dynamics
 order: 2
 status: published
-lastReviewed: "2026-12-04"
+lastReviewed: "2026-12-24"
 citations:
   - dreamer-2019
   - dreamerv3-2023
@@ -26,7 +26,6 @@ citations:
   - value-equivalence-2020
   - mudreamer-2024
   - masked-world-models-2022
-  - reset-free-driving-2026
   - mbpo-2019
   - steve-2018
   - hwm-2026
@@ -48,6 +47,8 @@ citations:
   - world2vec-2026
   - diffdreamer-2026
   - mittr-hafner-2026
+  - embo-launch-2026
+  - a16z-embo-2026
   - sigma-lewm-2026
 seeAlso:
   - "rl-sim2real/rl-for-robotics"
@@ -86,43 +87,45 @@ IRIS <Cite id="iris-world-model-2022" /> and TransDreamer <Cite id="transdreamer
 
 ## DreamerV3 ran 150 tasks on one configuration
 
-DreamerV3 was evaluated on more than 150 tasks in eight domains using the same hyperparameters throughout <Cite id="dreamerv3-2023" />. Its 2025 Nature paper reports the first Minecraft diamonds collected from scratch without human data or curricula <Cite id="dreamerv3-nature-2025" />. The Minecraft environment was a simplified version with 12 milestone rewards and modified rules to speed up breaking blocks <Cite id="dreamerv3-2023" />. Dreamer 4 then obtained diamonds using offline data only, with its world model running in real time <Cite id="dreamer4-2025" />.
+DreamerV3 was evaluated on more than 150 tasks in eight domains using the same hyperparameters throughout <Cite id="dreamerv3-2023" />. Its 2025 Nature paper reports the first Minecraft diamonds collected from scratch without human data or curricula <Cite id="dreamerv3-nature-2025" />. The Minecraft environment was a simplified version with 12 milestone rewards and modified rules to speed up breaking blocks <Cite id="dreamerv3-2023" />. Dreamer 4 then obtained diamonds in 0.7% of episodes using offline data only, with its world model running in real time <Cite id="dreamer4-2025" />.
 
 <span id="td-mpc-and-td-mpc2-drop-the-decoder-plan-at-every-step" />
 ## TD-MPC2 drops the decoder and plans at every step
 
-Reconstructing pixels spends effort on details the task does not need. MuZero planned with a model that predicts only reward, policy and value <Cite id="muzero-2019" />, an approach backed up theoretically by value-equivalence <Cite id="value-equivalence-2020" />. TD-MPC makes predictions for reward, value and the next latent state, and at every step scores short sampled action sequences with the model plus a learned value <Cite id="tdmpc-2022" />.
+Reconstructing pixels spends effort on details the task does not need. MuZero planned with a model that predicts only reward, policy and value <Cite id="muzero-2019" />, an approach backed up theoretically by value-equivalence <Cite id="value-equivalence-2020" />. TD-MPC makes predictions for reward, value and the next latent state, and at every step scores short sampled action sequences with the model plus a learned value <Cite id="tdmpc-2022" />. TD-MPC and TD-MPC2 also try actions proposed by a learned policy, and start each plan from the previous one <Cite id="tdmpc-2022" /> <Cite id="tdmpc2-2023" />.
 
-TD-MPC2 also considers actions proposed by a learned policy, and uses the previous planning solution to warm-start planning. One 317-million-parameter TD-MPC2 agent learned 80 tasks using offline datasets collected by 240 different single-task agents, and scores rose across five model sizes <Cite id="tdmpc2-2023" />.
+One 317-million-parameter TD-MPC2 agent learned 80 tasks using offline datasets collected by 240 different single-task agents, and scores rose across five model sizes <Cite id="tdmpc2-2023" />.
 
 | Model | Instead of a pixel decoder |
 | --- | --- |
 | MuDreamer | Predicts value and action <Cite id="mudreamer-2024" /> |
-| Masked world models | Learns from a separately trained masked autoencoder <Cite id="masked-world-models-2022" /> |
+| Masked world models | Moves pixel reconstruction to a separate masked autoencoder <Cite id="masked-world-models-2022" /> |
 | DreamerPro | Learns prototypes that ignore distracting backgrounds <Cite id="dreamerpro-2021" /> |
-| world2vec (Oct 2026) | Long-horizon dynamics with at least 10x fewer parameters than DreamerV3, TD-MPC2 or LeWM <Cite id="world2vec-2026" /> |
+| world2vec (Oct 2026) | Matches long latent rollouts to encoded later frames, without rewards; at least 10x fewer parameters than DreamerV3 or TD-MPC2. In simulation, its best models outscored both on Reacher but neither on CartPole <Cite id="world2vec-2026" /> |
 
 <span id="daydreamer-imagination-on-physical-hardware" />
 ## DayDreamer taught a real quadruped to walk in about an hour
 
-DayDreamer, built on DreamerV2, learned online on four real robots without the aid of a simulator. In about an hour a Unitree A1 quadruped learned to get up from being placed on its back and subsequently walk, while the model-free SAC baseline was only able to learn to roll over <Cite id="daydreamer-2022" />. Dreamer's lead author, Danijar Hafner, has left Google DeepMind to work on model-based RL for humanoid robots at a startup operating in stealth mode <Cite id="mittr-hafner-2026" />.
+DayDreamer, built on DreamerV2, learned online on four real robots without the aid of a simulator. In about an hour a Unitree A1 quadruped learned to get up from being placed on its back and subsequently walk, while the model-free SAC baseline was only able to learn to roll over <Cite id="daydreamer-2022" />.
+
+Dreamer's lead author, Danijar Hafner, left Google DeepMind to found a startup <Cite id="mittr-hafner-2026" />. It launched in November 2026 as Embo, and says it trains humanoid robot models with internet video and reinforcement learning <Cite id="embo-launch-2026" /> <Cite id="a16z-embo-2026" />.
 
 <Image id="daydreamer-ur5-pick-place-2022" />
 
 <span id="the-horizon-problem" />
-## Latent models imagine only 3 to 16 steps ahead
+## DreamerV3 and TD-MPC2 imagine only 3 to 16 steps ahead
 
-Errors compound, so latent models look briefly ahead. DreamerV3 and DayDreamer imagine 15 or 16 steps <Cite id="dreamerv3-2023" /> <Cite id="dreamerv3-nature-2025" /> <Cite id="daydreamer-2022" />. TD-MPC2 only plans 3 steps into the future and relies on its learned value estimate to implicitly account for future rewards <Cite id="tdmpc2-2023" />.
+Errors compound, so DreamerV3 and TD-MPC2 look briefly ahead. DreamerV3 and DayDreamer imagine 15 or 16 steps <Cite id="dreamerv3-2023" /> <Cite id="dreamerv3-nature-2025" /> <Cite id="daydreamer-2022" />. TD-MPC2 only plans 3 steps into the future and relies on its learned value estimate to implicitly account for future rewards <Cite id="tdmpc2-2023" />. Some later models reach further: SuperMimic imagines 32 steps and RWM-U 100 <Cite id="supermimic-2026" /> <Cite id="rwm-u-2025" />.
 
 Hierarchy stretches the reach:
 
 | Method | Structure | Result |
 | --- | --- | --- |
-| HWM | World models at several time scales | Real Franka pick-and-place from 0% to 70% <Cite id="hwm-2026" /> |
+| HWM | World models at several time scales | Real Franka pick-and-place from 0% to 70% (cup) and 60% (box) <Cite id="hwm-2026" /> |
 | Puppeteer | A world-model agent commands a low-level controller | Simulated humanoid <Cite id="puppeteer-2024" /> |
-| VQ-WM | Plans over discrete states a feedback controller reaches | Physical Tower of Hanoi solved in every trial <Cite id="vq-wm-2026" /> |
+| VQ-WM | Plans over discrete states a feedback controller reaches | Physical Tower of Hanoi solved in all 18 trials after training on short play data <Cite id="vq-wm-2026" /> |
 
-Scale does not remove the errors: a 350-million-parameter model trained on 427 hours of data spanning 210 tasks still exhibited hallucinations <Cite id="wm-hallucination-2026" />.
+Large models still err: a 350-million-parameter model pretrained on 200 simulated tasks hallucinated, mainly where its training data was thin <Cite id="wm-hallucination-2026" />.
 
 MBPO starts short imagined runs from states the robot actually visited <Cite id="mbpo-2019" />. STEVE combines predictions of several lengths, giving less weight to uncertain estimates <Cite id="steve-2018" />.
 
@@ -144,10 +147,10 @@ Dream-MPC iteratively refines candidate action sequences based on the gradient o
 
 | Method | Change | Result |
 | --- | --- | --- |
-| BMPC | Learns its policy by imitating the planner | Base for Dream-MPC's gain <Cite id="bmpc-2025" /> |
+| BMPC | Learns its policy by imitating the planner | Better data efficiency on simulated high-dimensional locomotion <Cite id="bmpc-2025" /> |
 | TD-M(PC)² | Policy constraint against "persistent value overestimation" | Largest gains on humanoids with 61 <Term id="degrees-of-freedom">degrees of freedom</Term> <Cite id="td-m-pc2-2025" /> |
-| Σ-LeWM (Nov 2026) | Decoder-free, two extra prediction losses | Faster planning on two simulated manipulation tasks <Cite id="sigma-lewm-2026" /> |
-| Fast-WAM | Video world-action model that skips imagination at run time | Real towel-folding latency from 810 to 190 ms <Cite id="fast-wam-2026" /> |
+| Σ-LeWM (Nov 2026) | Decoder-free, two extra prediction losses | Against LeWM in simulation, gear assembly rose from 10.9% to 74.9% and cube stacking from 4.0% to 36.8% <Cite id="sigma-lewm-2026" /> |
+| Fast-WAM | Video world-action model that skips imagination at run time | 190 ms latency in real towel folding, against 580 and 810 ms for its imagining variants <Cite id="fast-wam-2026" /> |
 
 ## TD-MPC2's authors expect broad generalization to need far more tasks
 
@@ -157,5 +160,7 @@ TD-MPC2's authors expect that achieving broad generalization "will likely requir
 ## Imagination tolerates slow models; online planning needs predictable latency
 
 Training in imagination, as in Dreamer, tolerates a slow model but can bias the policy without warning. Online planning (TD-MPC2) needs a world model with predictable computation time and a fallback. Alternatively, a latent model can be used as a representation learner only: one simulation-trained model predicted real-world legged trajectories well enough to inform a separate controller <Cite id="wmp-2024" />.
+
+The code for DreamerV3 and TD-MPC2 is public, and one GPU can train either in simulation. DreamerV3 needed 0.1 to 16.1 days per task on an A100 <Cite id="dreamerv3-2023" />; TD-MPC2's 317-million-parameter agent needed about 33 days on an RTX 3090 <Cite id="tdmpc2-2023" />.
 
 See the [model-based](/world-models/model-based-robot-learning/) and [evaluation](/world-models/evaluation/) guides.

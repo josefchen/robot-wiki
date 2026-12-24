@@ -1,11 +1,11 @@
 ---
 title: "Comparison Matrix"
-description: "Robot policies from RT-1 to π0.7 compared by action format, moves per plan, timing, tested hardware and downloadable weights."
+description: "Robot policies from RT-1 to π1 compared by action format, moves per plan, timing, tested hardware and downloadable weights."
 domain: manipulation
 slug: comparison-matrix
 order: 7
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-24"
 citations:
   - rt1-2022
   - rt1-checkpoints-2022
@@ -24,6 +24,8 @@ citations:
   - openpi-repo-2024
   - pi06-model-card-2025
   - pi07-2026
+  - pi1-blog-2026
+  - pi1-2026
   - gemini-robotics-15-2025
   - gemini-robotics-2-2026
   - isaac-gr00t-repo-2026
@@ -70,7 +72,7 @@ import { ChunkBuffer } from '@/components/interactive/chunk-buffer';
 
 import { ComparisonMatrix } from '@/components/interactive/comparison-matrix';
 
-The comparison matrix lists robot policies from RT-1 (2022) to π0.7 (2026): what each observes, what it sends to the controller and whether its weights can be downloaded. RT-1 sends one command at a time. π0.7 predicts 50 actions and executes 15 or 25 before it plans again <Cite id="rt1-2022" /> <Cite id="pi07-2026" />.
+The comparison matrix lists robot policies from RT-1 (2022) to π1 (2026): what each observes, what it outputs and whether its weights can be downloaded. RT-1 sends one command at a time. π0.7 predicts 50 actions and executes 15 or 25 before it plans again <Cite id="rt1-2022" /> <Cite id="pi07-2026" />.
 
 <Image id="octo-evaluation-setups-2024" />
 
@@ -78,19 +80,21 @@ The comparison matrix lists robot policies from RT-1 (2022) to π0.7 (2026): wha
 
 ## Narrow the field before comparing scores
 
-Downloadable checkpoints differ in what they were trained to do. Google supplies three RT-1 checkpoints trained on different mixes of tasks and robots <Cite id="rt1-checkpoints-2022" />. LeRobot's ACT checkpoint moves a cube between two arms in simulation <Cite id="lerobot-act-cube-checkpoint-2024" />. The Diffusion Policy Push-T checkpoint reads simulated positions <Cite id="diffusion-policy-pusht-checkpoint-2023" />. A camera-only robot needs a checkpoint trained on images.
+Downloadable checkpoints differ in what they were trained to do. Google supplies three RT-1 checkpoints trained on different mixes of robot and simulated data <Cite id="rt1-checkpoints-2022" />. LeRobot's ACT checkpoint moves a cube between two arms in simulation <Cite id="lerobot-act-cube-checkpoint-2024" />. The Diffusion Policy Push-T checkpoint reads simulated positions <Cite id="diffusion-policy-pusht-checkpoint-2023" />. A camera-only robot needs a checkpoint trained on images.
+
+Checkpoints for the DROID setup, a Franka arm with a Robotiq gripper, need very different [GPUs](/data-hardware/robot-computers/) to run. Praxis-1 needs one with 80 GB of memory <Cite id="praxis-1-droid-card-2026" />, GR00T N1.7 at least 16 GB <Cite id="isaac-gr00t-repo-2026" /> and π0.5 more than 8 GB <Cite id="openpi-repo-2024" />.
 
 A fair test gives each policy the same camera views, time limit and starting pose, with a behavior-cloning baseline. TRI randomized trial order and hid policy names <Cite id="tri-lbm-2025" />. In RoboArena, even two failed attempts can earn different votes <Cite id="roboarena-2025" />.
 
-On one SO-101 pick-and-place task, π0.5 with its action expert fine-tuned succeeded in 16 of 40 trials after 12 demonstrations; ACT completed one. With 100 demonstrations, ACT completed 37 of 40 and π0.5 completed 30 <Cite id="so101-demo-scaling-2026" />.
+On one SO-101 pick-and-place task, π0.5 with its action expert fine-tuned succeeded in 16 of 40 trials after 12 demonstrations; ACT completed one. With 100 demonstrations, ACT completed 37 of 40 and π0.5 completed 30, a gap the author says the study does not fully resolve <Cite id="so101-demo-scaling-2026" />.
 
 On the simulated two-arm ARX X5, Bagel-Robotics-1 earned 38.65 of 100 for partial completion and 31.91% average task success. RoboDojo-Sim's November 2026 snapshot ranked it third among standalone models by partial score <Cite id="bagel-robotics-specs-2026" />.
 
 ## Actions are numbers, tokens or refined noise
 
-Policies output actions as plain numbers, word-like tokens, or noise refined into motion by diffusion or <Term id="flow-matching">flow matching</Term>. Training and inference can differ: π0.5 trains on compressed FAST action tokens <Cite id="pi0-fast-2025" /> but decodes actions with flow matching <Cite id="pi05-2025" />.
+Policies output actions as plain numbers, word-like tokens, or noise refined into motion by diffusion or <Term id="flow-matching">flow matching</Term>. The format can change during training: π0.5 starts with compressed FAST action tokens <Cite id="pi0-fast-2025" />, then learns to output actions by flow matching <Cite id="pi05-2025" />.
 
-The <Term id="predicted-horizon">predicted horizon</Term> counts steps in a plan. The <Term id="committed-horizon">committed horizon</Term> counts the steps used before a new plan replaces it. OpenVLA-OFT+ used all 25 predicted steps on ALOHA at 25 Hz, a full second between policy calls <Cite id="openvla-oft-2025" />. With asynchronous [real-time chunking](/manipulation/realtime-execution/), the next prediction starts during that second <Cite id="real-time-chunking-2025" />.
+The <Term id="predicted-horizon">predicted horizon</Term> counts steps in a plan. The <Term id="committed-horizon">committed horizon</Term> counts the steps used before a new plan replaces it. OpenVLA-OFT+ used all 25 predicted steps on ALOHA at 25 Hz, a full second between policy calls <Cite id="openvla-oft-2025" />. For diffusion and flow policies, [real-time chunking](/manipulation/realtime-execution/) starts the next prediction while the current chunk runs <Cite id="real-time-chunking-2025" />.
 
 A control rate counts commands per second; inference latency is the wait for a prediction. A robot can have both a long wait and a fast controller.
 
@@ -101,8 +105,8 @@ A control rate counts commands per second; inference latency is the wait for a p
 | OpenVLA <Cite id="openvla-2024" /> | About 6 Hz on one RTX 4090 |
 | ACT <Cite id="act-aloha-2023" /> | 50 Hz with <Term id="temporal-ensembling">temporal ensembling</Term> |
 | Gemini Robotics <Cite id="gemini-robotics-2025" /> | About 250 ms latency, effective 50 Hz control |
-| GR00T N1 <Cite id="gr00t-n1-2025" /> | A 16-action chunk in 63.9 ms |
-| π0.6 <Cite id="pi06-model-card-2025" /> | 63 ms per chunk |
+| GR00T N1 <Cite id="gr00t-n1-2025" /> | A 16-action chunk in 63.9 ms on one L40 |
+| π0.6 <Cite id="pi06-model-card-2025" /> | 63 ms per chunk on one H100 |
 | GEN-1.5 <Cite id="gen-1-5-2026" /> | 100 Hz trajectories, per Generalist |
 
 <ChunkBuffer className="my-6" />
@@ -117,13 +121,13 @@ Hierarchy separates planning from motion. π0.5 predicts a subtask and condition
 
 Weights carry their own licenses. GR00T N1.7 uses Apache 2.0 for code and the NVIDIA Open Model License for weights <Cite id="isaac-gr00t-repo-2026" />. openpi lists checkpoints for π0, π0-FAST and π0.5 <Cite id="openpi-repo-2024" />. SmolVLA also publishes its training data <Cite id="smolvla-2025" />. Google offered [Gemini Robotics](/manipulation/gemini-robotics/) On-Device to trusted testers through an SDK <Cite id="gemini-robotics-on-device-2025" />.
 
-## Seven rows carry caveats
+## Seven models carry caveats
 
-| Row | Caveat |
+| Model | Caveat |
 | --- | --- |
 | RT-1 <Cite id="rt1-2022" /> | "Limited" cross-embodiment: Kuka IIWA and Everyday Robots data, evaluated on Everyday Robots |
 | ACT <Cite id="act-aloha-2023" /> | Task-specific, about 80M parameters, trained from scratch |
-| RT-2 <Cite id="rt2-2023" /> | Excludes the chain-of-thought variant |
+| RT-2 <Cite id="rt2-2023" /> | The matrix row leaves out the chain-of-thought variant |
 | OpenVLA <Cite id="openvla-2024" /> | 7B is the language model, beside a 600M visual encoder |
 | OpenVLA-OFT <Cite id="openvla-oft-2025" /> | "Limited" means adapting a pretrained model to separate tasks and robot setups |
 | GR00T N1.6 <Cite id="gr00t-n1-6-2025" /> | Actions relative to the current state for most bodies |
@@ -140,7 +144,7 @@ Weights carry their own licenses. GR00T N1.7 uses Apache 2.0 for code and the NV
 | AgiBot GO-2 <Cite id="agibot-go2-2026" /> | Slow planner, fast executor | Rates, backbone, output format, weight terms |
 | Skild S1 <Cite id="skild-s1-2026" /> | One demonstration video; progress scored after each step, with help allowed after failures | Fraction of tasks completed without help, command rate, a trained download |
 
-AgiBot's earlier GO-1 learns latent actions from more than 1 million trajectories covering 217 tasks in the AgiBot World dataset <Cite id="agibot-world-2025" />. Generalist self-reports 99% average success for GEN-1 with 1 hour of robot data per task, against 64% for earlier models <Cite id="generalist-gen1-2026" />.
+AgiBot's earlier GO-1 learns latent actions from human videos and robot data. The AgiBot World dataset introduced with it has over 1 million trajectories across 217 tasks <Cite id="agibot-world-2025" />. Generalist self-reports 99% average success for GEN-1 on several simple tasks with 1 hour of robot data each, against 64% for GEN-0 <Cite id="generalist-gen1-2026" />.
 
 ## The newest rows add video and open weights
 
@@ -148,7 +152,8 @@ In March 2026 NVIDIA previewed GR00T N2, built on DreamZero <Cite id="nvidia-gtc
 
 | Model | What it adds |
 | --- | --- |
-| GR00T 2 <Cite id="gr00t-2-2026" /> | Predicts video and actions together. On a Unitree G1, Lightning plans 1.6-second chunks about once a second for a 50 Hz controller |
+| GR00T 2 <Cite id="gr00t-2-2026" /> | Predicts video and actions together. On a Unitree G1, the faster Lightning version plans 1.6-second chunks about once a second for a 50 Hz controller |
 | Praxis-1 <Cite id="runway-praxis-1-open-2026" /> | 27B diffusion transformer for video and actions, Apache 2.0 weights. The DROID checkpoint has trained outputs for a Franka arm and Robotiq gripper <Cite id="praxis-1-droid-card-2026" /> |
-| Xiaomi-Robotics-1 <Cite id="xiaomi-robotics-1-2026" /> <Cite id="xiaomi-robotics-1-repo-2026" /> | Qwen3-VL backbone plus a flow-matching transformer, 2.6B to 10.5B, Apache 2.0 checkpoints |
+| Xiaomi-Robotics-1 <Cite id="xiaomi-robotics-1-2026" /> <Cite id="xiaomi-robotics-1-repo-2026" /> | Qwen3-VL backbone plus a flow-matching transformer, 2.6B to 10.5B. The Apache 2.0 checkpoints are the 5.1B size |
 | Bagel-Robotics-1 <Cite id="bagel-robotics-method-2026" /> <Cite id="bagel-robotics-policy-2026" /> | A pruned VPP2 video expert supplies visual features to a frozen action expert. Its research license requires companies to sign a paid agreement even for internal evaluation <Cite id="bagel-labs-research-license-2026" /> |
+| π1 <Cite id="pi1-blog-2026" /> <Cite id="pi1-2026" /> | An 8B backbone reasons in text while a flow-matching expert outputs actions. In training, the expert also predicts video. Physical Intelligence offers its models to partners through an API |

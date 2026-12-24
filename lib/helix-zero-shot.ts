@@ -5,8 +5,9 @@
  * Index-pretrained policy succeeded on 56%". Both policies were trained on
  * the same task data; "The only difference was Index pretraining". The
  * rates pool three tasks (living-room tidy, towel folding, bed making),
- * success needed the whole task ("We give no partial credit"), and the post
- * prints no trial counts and no per-task rates.
+ * success needed the whole task ("We give no partial credit"), and the
+ * post prints trial counts only in its Figure 1 image: 237/420 with Index and
+ * 35/420 without; per task with Index, towels 87/140, toys 56/140, beds 94/140.
  *
  * The 90 percent bar is this wiki's definition of solved generalization
  * (frontier/generalization, "What solved would look like"), not a number
