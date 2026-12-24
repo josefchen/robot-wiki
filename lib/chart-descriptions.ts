@@ -33,6 +33,8 @@ import { MODEL_BASED_LOOP_DESCRIPTION, EVALUATION_LADDER_DESCRIPTION, WORLD_MODE
 import { ACT_CHUNK_DESCRIPTION } from './chunk-size.ts';
 import { EXPO_DESCRIPTION } from './expo-ft-results.ts';
 import { SAFETY_RULES_DESCRIPTION } from './safety-rules-timeline.ts';
+import { LEROBOT_LAYOUT_DESCRIPTION } from './lerobot-file-layout.ts';
+import { PLAN_TIMES_DESCRIPTION } from './policy-plan-times.ts';
 import { DATA_PRICE_LADDER_DESCRIPTION } from './data-price-ladder.ts';
 import { SURGICAL_AUTONOMY_DESCRIPTION } from './surgical-autonomy-ladder.ts';
 import { GENERALIST_RELEASES } from './generalist-policies.ts';
@@ -322,6 +324,20 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     route: '/data-hardware/data-market/',
     quantityNames: ['recorded hours', 'per hour'],
     text: DATA_PRICE_LADDER_DESCRIPTION,
+  },
+  {
+    component: 'LeRobotFileLayout',
+    file: 'components/interactive/lerobot-file-layout.tsx',
+    route: '/data-hardware/lerobot/',
+    quantityNames: ['episodes', 'files'],
+    text: LEROBOT_LAYOUT_DESCRIPTION,
+  },
+  {
+    component: 'PolicyPlanTimes',
+    file: 'components/interactive/policy-plan-times.tsx',
+    route: '/data-hardware/robot-computers/',
+    quantityNames: ['seconds', 'plan'],
+    text: PLAN_TIMES_DESCRIPTION,
   },
   {
     component: 'UmiCollectionRates',
