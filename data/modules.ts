@@ -97,7 +97,7 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
     description:
       'World models are learned models that predict how an environment changes when a robot acts, so it can plan, train or be tested on predictions. World-action models also predict actions and run as policies.',
     readingOrder:
-      'Definition first, then four approaches, evaluation and comparison.',
+      'Definition first, then approaches, evaluation, comparison and policies.',
     related: [
       '/frontier/competing-theses/',
       '/rl-sim2real/sim2real-transfer/',
@@ -247,6 +247,36 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
           article: 'adjacent/construction-robots',
           text: 'Jaibot drilled 1,537 ceiling holes in a Dubai tower, and 96 failed',
           citationId: 'jaibot-dubai-2021',
+        },
+      },
+      {
+        slug: 'home-robots',
+        field: 'Home robots',
+        scale: {
+          article: 'adjacent/home-robots',
+          text: 'IDC counts 24.12 million robot vacuums shipped in 2025',
+          citationId: 'idc-home-cleaning-robots-2025',
+        },
+        bar: 'Work in unfamiliar homes',
+        record: {
+          article: 'adjacent/home-robots',
+          text: 'Figure reports 56 percent success at three whole chores in 30 homes',
+          citationId: 'helix-2-5-2026',
+        },
+      },
+      {
+        slug: 'underwater-robots',
+        field: 'Underwater robots',
+        scale: {
+          article: 'adjacent/underwater-robots',
+          text: 'The US Navy received over 90 Mk 18 Mod 2 mine-hunting vehicles by 2023',
+          citationId: 'mk18-mod2-complete-2023',
+        },
+        bar: 'Distance without a support ship',
+        record: {
+          article: 'adjacent/underwater-robots',
+          text: 'Autosub Long Range covered about 2,000 km in five weeks',
+          citationId: 'autosub-long-range-2023',
         },
       },
     ],
@@ -490,6 +520,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'When can a robot trust a simulated grasp?',
   ],
   [
+    'world-models',
+    'world-action-models',
+    'World Action Models',
+    'Robots that predict consequences.',
+  ],
+  [
     'data-hardware',
     'data-bottleneck',
     'The Data Bottleneck',
@@ -511,7 +547,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'data-hardware',
     'teleop-rigs',
     'Teleoperation Rigs',
-    'ALOHA, GELLO, UMI and VR rigs compared on cost and quality.',
+    'ALOHA, GELLO, UMI and VR rigs compared on cost.',
   ],
   [
     'data-hardware',
@@ -553,7 +589,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'data-hardware',
     'tactile-sensing',
     'Tactile Sensing',
-    'What touch measures and what it adds to a policy.',
+    'What touch adds to a policy.',
   ],
   [
     'data-hardware',
@@ -590,6 +626,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'lerobot',
     'LeRobot',
     'What each release changed.',
+  ],
+  [
+    'data-hardware',
+    'robot-benchmarks',
+    'Robot Learning Benchmarks',
+    'Which scores still tell policies apart.',
   ],
   [
     'classical',
@@ -715,25 +757,25 @@ const entries: Array<[Domain, string, string, string]> = [
     'adjacent',
     'autonomous-vehicles',
     'Autonomous Vehicles',
-    'Driving as a robotics problem, down to the long tail.',
+    'Driving as a robotics problem.',
   ],
   [
     'adjacent',
     'drones',
     'Drones and Aerial Robotics',
-    'Autonomous flight, from state estimation to champion-level racing.',
+    'Autonomous flight, from state estimation to racing.',
   ],
   [
     'adjacent',
     'surgical',
     'Surgical Robotics',
-    'Who moves the instrument and who aims the camera?',
+    'Who moves the instrument?',
   ],
   [
     'adjacent',
     'space',
     'Space Robotics',
-    'How rovers navigate Mars and station arms catch spacecraft.',
+    'How rovers drive and arms catch spacecraft.',
   ],
   [
     'adjacent',
@@ -747,6 +789,18 @@ const entries: Array<[Domain, string, string, string]> = [
     'Construction Robots',
     'What works on real sites.',
   ],
+  [
+    'adjacent',
+    'home-robots',
+    'Home Robots',
+    'What sells, and what still needs help.',
+  ],
+  [
+    'adjacent',
+    'underwater-robots',
+    'Underwater Robots',
+    'Robots on a cable, or alone.',
+  ],
 ];
 
 /** Publish status lives here, not in the tuple, to keep the taxonomy readable. */
@@ -757,6 +811,8 @@ const PUBLISHED = new Set([
   'adjacent/space',
   'adjacent/agricultural-robots',
   'adjacent/construction-robots',
+  'adjacent/home-robots',
+  'adjacent/underwater-robots',
   'manipulation/action-chunking',
   'manipulation/bc-foundations',
   'manipulation/comparison-matrix',
@@ -796,6 +852,7 @@ const PUBLISHED = new Set([
   'world-models/model-based-robot-learning',
   'world-models/evaluation',
   'world-models/world-models-vs-simulators',
+  'world-models/world-action-models',
   'data-hardware/data-bottleneck',
   'data-hardware/datasets',
   'data-hardware/hardware-taxonomy',
@@ -813,6 +870,7 @@ const PUBLISHED = new Set([
   'data-hardware/robot-hands-and-grippers',
   'data-hardware/robot-computers',
   'data-hardware/lerobot',
+  'data-hardware/robot-benchmarks',
   'classical/kinematics',
   'classical/motion-planning',
   'classical/control',

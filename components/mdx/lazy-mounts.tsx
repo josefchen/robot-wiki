@@ -298,6 +298,9 @@ export const FreeFloatingArm = dynamic(() =>
 export const SpaceLatencyLadder = dynamic(() =>
   import('@/components/interactive/space-latency-ladder').then((m) => m.SpaceLatencyLadder),
 );
+export const UnderwaterLinkTimes = dynamic(() =>
+  import('@/components/interactive/underwater-link-times').then((m) => m.UnderwaterLinkTimes),
+);
 export const SurgicalAutonomyLadder = dynamic(() =>
   import('@/components/interactive/surgical-autonomy-ladder').then((m) => m.SurgicalAutonomyLadder),
 );
@@ -333,6 +336,15 @@ export const LeRobotFileLayout = dynamic(() =>
 );
 export const PolicyPlanTimes = dynamic(() =>
   import('@/components/interactive/policy-plan-times').then((m) => m.PolicyPlanTimes),
+);
+export const WorldActionPlanTimes = dynamic(() =>
+  import('@/components/interactive/world-action-plan-times').then((m) => m.WorldActionPlanTimes),
+);
+export const SimulatedAgainstPhysical = dynamic(() =>
+  import('@/components/interactive/simulated-against-physical').then((m) => m.SimulatedAgainstPhysical),
+);
+export const HomeRobotShipments = dynamic(() =>
+  import('@/components/interactive/home-robot-shipments').then((m) => m.HomeRobotShipments),
 );
 export const GripperFamilies = dynamic(() =>
   import('@/components/interactive/gripper-families').then((m) => m.GripperFamilies),

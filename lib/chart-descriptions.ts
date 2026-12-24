@@ -35,8 +35,12 @@ import { EXPO_DESCRIPTION } from './expo-ft-results.ts';
 import { SAFETY_RULES_DESCRIPTION } from './safety-rules-timeline.ts';
 import { LEROBOT_LAYOUT_DESCRIPTION } from './lerobot-file-layout.ts';
 import { PLAN_TIMES_DESCRIPTION } from './policy-plan-times.ts';
+import { WORLD_ACTION_PLAN_DESCRIPTION } from './world-action-plan-times.ts';
+import { SIMULATED_AGAINST_PHYSICAL_DESCRIPTION } from './simulated-against-physical.ts';
+import { HOME_SHIPMENTS_DESCRIPTION } from './home-robot-shipments.ts';
 import { DATA_PRICE_LADDER_DESCRIPTION } from './data-price-ladder.ts';
 import { SURGICAL_AUTONOMY_DESCRIPTION } from './surgical-autonomy-ladder.ts';
+import { UNDERWATER_LINK_DESCRIPTION } from './underwater-link-times.ts';
 import { GENERALIST_RELEASES } from './generalist-policies.ts';
 import type { ChartDescriptionEntry } from './chart-description-rules.ts';
 import { trajectoryDescription } from './now-page.ts';
@@ -340,6 +344,27 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     text: PLAN_TIMES_DESCRIPTION,
   },
   {
+    component: 'WorldActionPlanTimes',
+    file: 'components/interactive/world-action-plan-times.tsx',
+    route: '/world-models/world-action-models/',
+    quantityNames: ['milliseconds', 'action chunk'],
+    text: WORLD_ACTION_PLAN_DESCRIPTION,
+  },
+  {
+    component: 'SimulatedAgainstPhysical',
+    file: 'components/interactive/simulated-against-physical.tsx',
+    route: '/data-hardware/robot-benchmarks/',
+    quantityNames: ['simulated trials', 'on the robot'],
+    text: SIMULATED_AGAINST_PHYSICAL_DESCRIPTION,
+  },
+  {
+    component: 'HomeRobotShipments',
+    file: 'components/interactive/home-robot-shipments.tsx',
+    route: '/adjacent/home-robots/',
+    quantityNames: ['home cleaning robots', 'shipped'],
+    text: HOME_SHIPMENTS_DESCRIPTION,
+  },
+  {
     component: 'UmiCollectionRates',
     file: 'components/interactive/umi-collection-rates.tsx',
     route: '/data-hardware/teleop-rigs/',
@@ -395,6 +420,13 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     route: '/adjacent/surgical/',
     quantityNames: ['level', 'surgical autonomy'],
     text: SURGICAL_AUTONOMY_DESCRIPTION,
+  },
+  {
+    component: 'UnderwaterLinkTimes',
+    file: 'components/interactive/underwater-link-times.tsx',
+    route: '/adjacent/underwater-robots/',
+    quantityNames: ['one-megabyte picture', 'bits per second'],
+    text: UNDERWATER_LINK_DESCRIPTION,
   },
   {
     component: 'DroneChampionsTimeline',

@@ -1,0 +1,132 @@
+---
+title: "Robot Learning Benchmarks"
+description: "What LIBERO, CALVIN, RoboCasa, RoboLab, SIMPLER, RoboArena and robot contests count, which are saturated, and how well their scores predict hardware."
+domain: data-hardware
+slug: robot-benchmarks
+order: 18
+status: published
+datePublished: "2026-12-24"
+lastReviewed: "2026-12-24"
+citations:
+  - peacevla-2026
+  - rlbench-2019
+  - meta-world-2019
+  - libero-2023
+  - openvla-oft-2025
+  - xiaomi-robotics-0-2026
+  - calvin-2021
+  - behavior-1k-2024
+  - behavior-challenge-evaluation-2026
+  - benchmarking-manipulation-assumptions-2026
+  - polaris-2025
+  - robocasa365-2026
+  - robocasa365-leaderboard-2026
+  - robolab-2026
+  - robolab-leaderboard-2026
+  - simpler-2024
+  - behavior-challenge-2026
+  - behavior-challenge-leaderboard-2026
+  - roboarena-2025
+  - roboarena-leaderboard-2026-12
+  - dreamzero-2026
+  - droid-2024
+  - robochallenge-2025
+  - robochallenge-leaderboard-2026
+  - robodojo-2026
+  - robodojo-agent-leaderboard-2026
+  - wamology-2026
+  - robotwin-2-2025
+  - robotwin-2-leaderboard-2026
+  - robochallenge-table30-v2-2026
+  - x2real-2026
+  - colosseum-2024
+  - robotwin-challenge-2025
+  - roco-challenge-2026
+  - robosynchallenge-leaderboard-2026
+  - manipulationnet-2026
+  - bakshi-arena-judges-2026
+  - robocolosseum-2026
+  - maniparena-2026
+  - wall-oss-05-2026
+seeAlso:
+  - "data-hardware/evaluation-crisis"
+  - "rl-sim2real/robot-simulators"
+  - "world-models/evaluation"
+  - "data-hardware/datasets"
+---
+
+import { SimulatedAgainstPhysical } from '@/components/interactive/simulated-against-physical';
+
+A robot learning benchmark gives competing robot policies the same tasks and scoring rules so their results can be compared. Most suites covered here run in simulation, and some use physical robots. A high simulated score can hide failure: one 2026 contest entry poured water in 94% of simulated trials and none of 20 on a robot <Cite id="peacevla-2026" />.
+
+<SimulatedAgainstPhysical className="my-6" />
+
+## Each suite was built to answer a different question
+
+RLBench offers 100 hand-designed tasks with unlimited planner-made demonstrations <Cite id="rlbench-2019" />. Meta-World's 50 tasks test whether practice on many skills speeds up learning of new ones <Cite id="meta-world-2019" />. LIBERO was built for lifelong learning, so its paper scored how fast a policy learns a new task and how much it forgets <Cite id="libero-2023" />. Later [vision-language-action](/manipulation/vla-models/) papers report average success on 40 of its 130 tasks <Cite id="openvla-oft-2025" /> <Cite id="xiaomi-robotics-0-2026" />.
+
+CALVIN gives instructions in chains of five and counts how many are finished in a row <Cite id="calvin-2021" />. BEHAVIOR-1K defines 1,000 household activities <Cite id="behavior-1k-2024" />. Its 2026 challenge ranks entries by the share of goal conditions met, so [unfinished work earns points](/data-hardware/evaluation-crisis/) <Cite id="behavior-challenge-evaluation-2026" />.
+
+Dates in the table show when a board last changed or a paper appeared.
+
+<ColumnComparison label="Compare benchmarks by" initial="Best published score">
+
+| Benchmark | Tasks and setting | What is counted | Best published score | Check against hardware |
+| --- | --- | --- | --- | --- |
+| LIBERO <Cite id="libero-2023" /> | 130, simulated | Success over 500 trials per ten-task suite <Cite id="openvla-oft-2025" /> | 98.8% to 100% by suite, without reinforcement learning, June 2026 <Cite id="benchmarking-manipulation-assumptions-2026" /> | Poor correlation in PolaRiS's test <Cite id="polaris-2025" /> |
+| CALVIN <Cite id="calvin-2021" /> | 34, simulated | Tasks finished in a row, out of five <Cite id="xiaomi-robotics-0-2026" /> | 4.78 in the held-out scene, without reinforcement learning, June 2026 <Cite id="benchmarking-manipulation-assumptions-2026" /> | None in its paper |
+| RoboCasa365 <Cite id="robocasa365-2026" /> | 50 test tasks from 365, simulated kitchens | Average success over the 50 tasks | 69.2% without an <Term id="robot-use-agent">agent</Term>, run by the organizers; 93.2% for an agent, run by its authors and not yet verified; December 2026 <Cite id="robocasa365-leaderboard-2026" /> | Scores not compared; its data raised real success from 61.8% to 79.8% on four tasks |
+| RoboLab-120 <Cite id="robolab-2026" /> | 120, simulated | Success and partial score | 66.8% without an agent but with changed cameras, 74.8% with one, both verified; 89.2% with one, not verified; December 2026 <Cite id="robolab-leaderboard-2026" /> | Same order as RoboArena for four policies |
+| SIMPLER <Cite id="simpler-2024" /> | Copies of Google Robot and WidowX setups | Success per task | 97.9% on WidowX, without reinforcement learning, June 2026 <Cite id="benchmarking-manipulation-assumptions-2026" /> | Average correlation of 0.924 for six policies on three Google Robot tasks |
+| BEHAVIOR Challenge <Cite id="behavior-challenge-2026" /> | 100 household tasks, simulated | Share of goal conditions met <Cite id="behavior-challenge-evaluation-2026" /> | 68.3% of goal conditions, 48.2% of tasks fully finished, verified, October 2026 <Cite id="behavior-challenge-leaderboard-2026" /> | One earlier BEHAVIOR-1K policy fell from about 40% to 0% on a robot <Cite id="behavior-1k-2024" /> |
+| RoboArena <Cite id="roboarena-2025" /> | Tasks chosen by evaluators, real Franka arms | Blind votes between two policies | 1,735 points for DreamZero, first on the official list, September 2026; NVIDIA, its maker, ran 111 of its 190 comparisons <Cite id="roboarena-leaderboard-2026-12" /> <Cite id="dreamzero-2026" /> | Runs on hardware, the DROID arm setup <Cite id="droid-2024" /> |
+| RoboChallenge <Cite id="robochallenge-2025" /> | 30 per version, hosted robots of four types | Success and stage points over 10 runs per task | 43.3% on the second version, December 2026; 64.3% on the first, May 2026 <Cite id="robochallenge-leaderboard-2026" /> | Runs on hardware |
+| RoboDojo <Cite id="robodojo-2026" /> | 42 simulated, 18 real | Success and stage score | 45.8% in simulation without an agent; 83.7% for the best agent with no listed rule deviation, on 34 of 42 tasks; 33.9% on robots; none marked as verified; December 2026 <Cite id="robodojo-agent-leaderboard-2026" /> | Real tasks differ; results only partly aligned |
+
+</ColumnComparison>
+
+## LIBERO barely separates strong policies
+
+An audit led by Toyota Technological Institute at Chicago counted 79 new arXiv papers reporting LIBERO results in March 2026. For each suite it trained a small probe that reads a task number in place of the instruction. The probes' best checkpoints averaged 97.6%, close to the top policy's 99.3%. Of 789 comparisons with an earlier best, 19.8% can be proved significant from published averages <Cite id="benchmarking-manipulation-assumptions-2026" />.
+
+The PolaRiS team fine-tuned several policies on 90 of LIBERO's 130 tasks, and nearly all scored between 90% and 95%. Without that tuning they ranged from weak to strong on physical robots <Cite id="polaris-2025" />. When an NVIDIA study removed the video-prediction loss from a [world-action model](/world-models/world-action-models/), LIBERO success fell from 98.3% to 95.4%. On NVIDIA's own RoboLab, after training on real robot data, it fell from 38.4% to 2.6% <Cite id="wamology-2026" />.
+
+CALVIN is also near its ceiling. Its 2021 baselines finished no five-task chain in the held-out scene <Cite id="calvin-2021" />, and Xiaomi-Robotics-0 averaged 4.75 of five in 2026 <Cite id="xiaomi-robotics-0-2026" />. X-VLA fell from 4.17 to 3.14 when the auditors moved the blocks within the training range <Cite id="benchmarking-manipulation-assumptions-2026" />.
+
+## Scores on newer suites climb quickly
+
+RoboLab was designed to resist saturation, so it tests policies trained on real robot data in new simulated scenes. The best of five, π0.5, reached 28.0% in the 2026 paper <Cite id="robolab-2026" />. By December a [language-model agent](/frontier/agentic-robotics/) had submitted 89.2%, unverified and with modified gripper physics. NVIDIA, the benchmark's owner, had the best verified entries: 74.8% with an agent and, with changed cameras, 66.8% without <Cite id="robolab-leaderboard-2026" />.
+
+RoboDojo's best simulated success without an agent rose from 8.8% in July 2026 <Cite id="robodojo-2026" /> to 45.8% in December. The best agent with no listed rule deviation has 83.7%, but on 34 of 42 tasks <Cite id="robodojo-agent-leaderboard-2026" />. On all 42, human operators reached 76.0% <Cite id="robodojo-2026" />.
+
+On RoboCasa365 the best entry without an agent, Xiaomi-Robotics-2, finishes 72.1% of multi-step tasks seen in training and 44.8% of unseen ones. The agent TermiAgent-RSI reports 93.3% on unseen ones, not yet verified <Cite id="robocasa365-leaderboard-2026" />.
+
+RoboTwin 2.0 randomizes scenes and instructions <Cite id="robotwin-2-2025" />. On randomized scenes, a policy trained mostly on randomized demonstrations had reached 96.1% by June 2026 <Cite id="benchmarking-manipulation-assumptions-2026" />. The official board allows only clean demonstrations. Its best on such scenes, 87.4% in December, is self-reported <Cite id="robotwin-2-leaderboard-2026" />.
+
+RoboChallenge's organizers judged their first physical tasks prone to saturation, and their second set admits only multi-task models <Cite id="robochallenge-table30-v2-2026" />. Its best entry, LoopWAM, skipped five of 30 tasks, which count as zero <Cite id="robochallenge-leaderboard-2026" />.
+
+SIMPLER does not limit training data. The auditors trained one small policy per task on 120 scripted demonstrations, made in simulation near the test positions. Together they scored 94.8%, near the 95.8% reported for the broadly pretrained X-VLA <Cite id="benchmarking-manipulation-assumptions-2026" />.
+
+## Agreement with hardware rests on small comparisons
+
+SIMPLER's 0.924 correlation with hardware covers six policies on three tasks, with rigid objects and fixed cameras <Cite id="simpler-2024" />.
+
+<Image id="simpler-visual-matching-2024" />
+
+RoboLab ranked four policies in RoboArena's order, with a linear correlation of 0.68. None was an agent <Cite id="robolab-2026" />.
+
+X2Real's correlation, 0.84 for partial scores and 0.74 for full success, covers one in-house policy on eight tasks. It cannot show whether policies are ranked correctly. That policy placed glasses on a shelf in 70% of real trials and no simulated ones <Cite id="x2real-2026" />. THE COLOSSEUM found a mean R² of 0.614 between the effects of scene changes in [simulation](/rl-sim2real/robot-simulators/) and on hardware, for one model on four tasks <Cite id="colosseum-2024" />.
+
+## Contests test the same teams twice
+
+JD-TFS led the last simulated round of the 2025 RoboTwin contest with 596 of 600 points. On physical robots and different tasks it earned 6.1 of 100, against 26.4 for the best team <Cite id="robotwin-challenge-2025" />. In the 2026 RoCo gearbox contest, HD-Robo led the simulated round with 0.256 out of 1 and scored zero on the robot. The winner scored 0.126 and 0.344 <Cite id="roco-challenge-2026" />.
+
+RoboSynChallenge 2026 scored 47 teams in simulation and 19 of them on robots, over the same ten tasks. Team fmc3-no1 led both rounds, with 80.8% and 78.0%. The fourth and fifth teams in simulation, at 62.4% and 60.8%, fell to 18.0% and 9.5%. Teams could retrain between rounds <Cite id="robosynchallenge-leaderboard-2026" />. PeaceVLA, from the first figure, averaged 68.4% in its team's simulated trials and 27.0% on the robots. The rank correlation was 0.22 across tasks <Cite id="peacevla-2026" />.
+
+## Shared robots bring their own errors
+
+RoboChallenge found that model authors acting as testers raised success by placing objects in favorable spots. It now aligns each scene to a reference photo, but cannot confirm which model a remote team runs <Cite id="robochallenge-2025" />. ManipulationNet supplies standard object sets and checks each video for a one-time code <Cite id="manipulationnet-2026" />.
+
+RoboArena's votes tracked an exhaustive ranking on its own tasks with a correlation of 0.98, against 0.69 for a fixed 17-task test <Cite id="roboarena-2025" />. When two researchers re-voted 250 of its sessions from video, 93% of their decisive votes matched the evaluator's <Cite id="bakshi-arena-judges-2026" />. RoboColosseum ran 5,699 blind comparisons at 124 sites. Its rankings of five policies before fine-tuning poorly predicted the order after it <Cite id="robocolosseum-2026" />.
+
+On ManipArena's 15 physical tabletop tasks, WALL-OSS-0.5 earned the most partial credit in July 2026, 63.4%, but succeeded in 38% of trials. Its maker, X Square Robot, also employs the benchmark's project leader <Cite id="maniparena-2026" /> <Cite id="wall-oss-05-2026" />.

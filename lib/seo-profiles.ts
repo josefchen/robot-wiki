@@ -53,6 +53,18 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     description: 'Construction robots compared by task: layout printing, drilling, drywall, bricklaying, rebar and digging, with who measured each result and its status.',
     queries: ['construction robots', 'bricklaying robot', 'drywall robot', 'rebar tying robot', 'autonomous excavator'],
   },
+  '/adjacent/home-robots/': {
+    title: 'Home Robots: Prices, Sales and What They Can Do',
+    headTerm: 'home robots',
+    description: 'Home robots compared: what robot vacuums, mowers and robots with arms cost, how many sell, when people help remotely, and what their cameras have leaked.',
+    queries: ['home robots', 'household robots', 'robot vacuum cleaner', 'laundry folding robot', 'home humanoid robot price'],
+  },
+  '/adjacent/underwater-robots/': {
+    title: 'Underwater Robots: ROVs, AUVs, Range and Cost',
+    headTerm: 'underwater robots',
+    description: 'Underwater robots compared: how cable, light and sound limit control of ROVs and AUVs, how far they drift, how long they run and what they cost.',
+    queries: ['underwater robots', 'ROV vs AUV', 'autonomous underwater vehicle', 'remotely operated underwater vehicle', 'underwater drone'],
+  },
   '/data-hardware/egocentric-video/': {
     title: 'Egocentric Video for Robot Learning',
     headTerm: 'egocentric video',
@@ -88,6 +100,12 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     headTerm: 'humanoid robots',
     description: 'Humanoid robots compared: makers, prices and production plans, how they learn to walk and handle objects, and what factory deployments report.',
     queries: ['humanoid robots', 'humanoid robot companies', 'humanoid robot price'],
+  },
+  '/data-hardware/robot-benchmarks/': {
+    title: 'Robot Learning Benchmarks: LIBERO to RoboArena',
+    headTerm: 'robot learning benchmarks',
+    description: 'Robot learning benchmarks compared: what LIBERO, CALVIN, RoboCasa365, RoboLab and RoboArena count, the best scores, and how well they predict real robots.',
+    queries: ['robot learning benchmarks', 'LIBERO benchmark', 'CALVIN benchmark', 'RoboArena leaderboard', 'RoboCasa365', 'sim-to-real correlation'],
   },
   '/data-hardware/tactile-sensing/': {
     title: 'Tactile Sensing for Robots: Sensors and Results',
@@ -605,6 +623,12 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
       'Learned world models vs physics simulators like MuJoCo Warp and Newton: cost per query, counterfactual coverage, and when to use hybrids.',
     queries: ['world model vs simulator', 'world models vs physics engines'],
   },
+  '/world-models/world-action-models/': {
+    title: 'World Action Models (WAMs) vs VLAs for Robots',
+    headTerm: 'world action models',
+    description: 'World action models predict a robot’s actions and how the scene will change. Compare their physical test results, planning times and hardware with VLAs.',
+    queries: ['world action models', 'world action model vs VLA', 'WAM robotics', 'DreamZero vs pi0.5'],
+  },
   '/frontier/': {
     title: 'Robot Learning Open Problems',
     headTerm: 'robot learning open problems',
@@ -747,8 +771,8 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Robotics Applications Outside the Lab',
     headTerm: 'robotics applications',
     description:
-      'Robotics applications outside the lab: self-driving cars, drones, and robots for surgery, space, farms and building sites, with what each field measures.',
-    queries: ['robotics applications: self-driving, drones, surgical robots, space robots, farm robots, construction robots'],
+      'Robotics applications outside the lab: self-driving cars, drones, and robots for surgery, space, farms, building sites, homes and the sea.',
+    queries: ['robotics applications: self-driving, drones, surgical robots, space robots, farm robots, construction robots, home robots, underwater robots'],
   },
   '/adjacent/autonomous-vehicles/': {
     title: 'Autonomous Driving Stack: Modular vs End-to-End',

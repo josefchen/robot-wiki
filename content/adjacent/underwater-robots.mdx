@@ -1,0 +1,130 @@
+---
+title: "Underwater Robots"
+description: "What underwater robots can do without a cable, how far off course they drift, what they cost and how learned control has done at sea."
+domain: adjacent
+slug: underwater-robots
+order: 8
+status: published
+datePublished: "2026-12-24"
+lastReviewed: "2026-12-24"
+citations:
+  - paull-auv-navigation-2014
+  - saeed-underwater-optical-2018
+  - whoi-micromodem
+  - whoi-jason-rov
+  - sonardyne-bluecomm-200uv
+  - proteus-optical-2026
+  - water-linked-dvl-a50
+  - sonardyne-sprint-nav
+  - autosub-long-range-2023
+  - joshi-underwater-vio-2019
+  - aqua-slam-2025
+  - omnisvin-2026
+  - rutgers-scarlet-knight-2009
+  - gothenburg-ran-2024
+  - wahlin-dotson-2024
+  - whoi-nereus-lost-2014
+  - npr-mh370-2026
+  - aljazeera-mh370-resumes-2026
+  - bluerov2-product
+  - whoi-jason-specifications
+  - whoi-mesobot-2021
+  - world-oil-hydrone-2026
+  - offshore-technology-resident-2026
+  - navy-yellow-moray-2025
+  - oceaneering-q3-2026
+  - mermaid-argus-rov-2025
+  - equinor-drones-robots
+  - mk18-mod2-complete-2023
+  - gao-xluuv-2022
+  - gao-weapon-systems-2026
+  - naval-news-ghost-shark-2025
+  - defense-news-ghost-shark-2026
+  - nbc-sub-sea-baby-2025
+  - learning-to-swim-2024
+  - tuncay-fast-auv-policy-2025
+  - corl-auv-2026
+  - chaarani-docking-2026
+  - masmitja-tracking-2023
+  - aquabot-2024
+  - nereidvla-2026
+  - embodied-at-sea-2026
+  - aquaact-2026
+seeAlso:
+  - "adjacent/drones"
+  - "classical/slam-and-localization"
+  - "rl-sim2real/sim2real-transfer"
+---
+
+import { UnderwaterLinkTimes } from '@/components/interactive/underwater-link-times';
+
+Underwater robots are uncrewed vehicles that work below the surface. A remotely operated vehicle (ROV) takes commands through a cable. An autonomous underwater vehicle (AUV) swims without one. Water quickly weakens satellite and radio signals <Cite id="paull-auv-navigation-2014" />, so an AUV must estimate its position and steer with little outside help.
+
+<Image id="autosub-long-range-museum-2025" />
+
+## Sound is slow, and light does not reach far
+
+Sound can cross kilometers of water, but it travels at about 1,500 m/s and typically carries kilobits per second <Cite id="saeed-underwater-optical-2018" />. At 3,343 bits per second, the best throughput listed for the Woods Hole Micromodem <Cite id="whoi-micromodem" />, a 1 MB photo would take about 40 minutes. Fiber-optic cable carries live video, as on the ROV Jason <Cite id="whoi-jason-rov" />.
+
+Light carries far more data, but only over tens of meters <Cite id="saeed-underwater-optical-2018" />. Sonardyne quotes 2.5 to 10 megabits per second at up to 75 m for one optical modem, best in dark, fairly clear water <Cite id="sonardyne-bluecomm-200uv" />. LED modems in a Norwegian harbor signaled at 2 megabits per second. With pauses between packets, a 1 MB file still took about five minutes, and misaligned beams lost about 12% of its packets <Cite id="proteus-optical-2026" />.
+
+Acoustic delays do not suit real-time control <Cite id="saeed-underwater-optical-2018" />. Live <Term id="teleoperation">teleoperation</Term> therefore needs a cable or a short optical link, and a vehicle with neither must decide for itself, as [planetary rovers](/adjacent/space/) do.
+
+<UnderwaterLinkTimes className="my-6" />
+
+## Position error grows with distance
+
+A submerged AUV adds up its own motion, so its error grows as it travels ([state estimation](/classical/state-estimation/)). A 2014 review put drift at 0.1% of distance traveled for the best inertial systems and 2% to 5% for typical, modestly priced ones <Cite id="paull-auv-navigation-2014" />.
+
+A Doppler velocity log (DVL) measures speed relative to the seabed. A 66 mm wide one listed at \$8,710 in December 2026 <Cite id="water-linked-dvl-a50" />. Sonardyne specifies an error of 0.04% of distance from the start, or 0.01% on a typical survey, for its best combined inertial and Doppler units <Cite id="sonardyne-sprint-nav" />. In shallow water, with its DVL tracking the seabed, Britain's Autosub Long Range typically surfaced with an error under 2% of distance traveled. A failed compass calibration later left it unable to navigate correctly for several days <Cite id="autosub-long-range-2023" />.
+
+In a 2019 test of ten open-source camera-based trackers, several failed to follow underwater recordings to the end <Cite id="joshi-underwater-vio-2019" />. A 2025 <Term id="slam">SLAM</Term> system, AQUA-SLAM, adds a DVL to stereo cameras and an <Term id="imu">IMU</Term>. Its average position error ranged from 6 to 31 cm over eight tank recordings. A trial at a North Sea wind turbine had no true positions to check it against <Cite id="aqua-slam-2025" />. OmniSVIn uses one 360-degree camera. On a recording of a 2.2-hour, 1.8 km cave dive, played at half speed, it ended 7.7 m off <Cite id="omnisvin-2026" /> ([SLAM and localization](/classical/slam-and-localization/)).
+
+## Survey vehicles run for weeks, and some are lost
+
+A Rutgers underwater glider crossed the Atlantic in 2009, covering 7,410 km in 221 days <Cite id="rutgers-scarlet-knight-2009" />. The propeller-driven Autosub covered about 2,000 km in five weeks with no support ship <Cite id="autosub-long-range-2023" />.
+
+Gothenburg University's Ran worked under Antarctica's Dotson Ice Shelf for over 24 hours at a time without contact. In 27 days it traveled over 1,000 km <Cite id="gothenburg-ran-2024" /> and mapped 140 km² of the ice's underside <Cite id="wahlin-dotson-2024" />. It disappeared there in 2024 <Cite id="gothenburg-ran-2024" />. Woods Hole lost its hybrid vehicle Nereus at 9,990 m in 2014 <Cite id="whoi-nereus-lost-2014" />.
+
+In 28 days between March 2025 and January 2026, the robotics company Ocean Infinity searched about 7,571 km² of seabed without finding flight MH370 <Cite id="npr-mh370-2026" />. The search resumed in December 2026, under a contract that pays \$70 million only if the wreckage is found <Cite id="aljazeera-mh370-resumes-2026" />.
+
+Four of the six vehicles below can finish a mission without live control.
+
+<ColumnComparison label="Compare underwater vehicles by" initial="Link to operator">
+
+| Vehicle | Link to operator | Depth or endurance | Cost or result |
+| --- | --- | --- | --- |
+| BlueROV2 <Cite id="bluerov2-product" /> | Cable, 25 to 300 m | 100 or 300 m deep, by housing | From \$5,200 in December 2026 |
+| Jason <Cite id="whoi-jason-rov" /> | Fiber-optic cable from a ship | 6,500 m deep <Cite id="whoi-jason-specifications" /> | \$2.4 million upgrade begun in 2015 |
+| Mesobot <Cite id="whoi-mesobot-2021" /> | Fiber cable, or none | 1,000 m deep | Tracked two gelatinous animals unaided in 2019 |
+| Autosub Long Range 1500 <Cite id="autosub-long-range-2023" /> | Contact when surfaced, about daily | 1,500 m deep | Used half its energy over about 2,000 km |
+| Hydrone-R (Saipem) <Cite id="world-oil-hydrone-2026" /> | Live control or uploaded missions | 240 days on the seabed without a break, says its maker | Ten-year contract from 2019, worth about €40 million with a work-class ROV <Cite id="offshore-technology-resident-2026" /> |
+| Yellow Moray (REMUS 600) <Cite id="navy-yellow-moray-2025" /> | Mission set before launch | Sorties of about 6 to 10 hours | Recovered through a torpedo tube on deployment |
+
+</ColumnComparison>
+
+## Inspection robots are starting to live on the seabed
+
+ROV work is costly. Oceaneering took in \$11,781 per vehicle per working day in the third quarter of 2026 <Cite id="oceaneering-q3-2026" />. A 2025 order priced four electric work-class ROVs at €11 million <Cite id="mermaid-argus-rov-2025" />.
+
+Saipem says Hydrone-R, which recharges at a seabed dock, has spent about 800 days on the seabed at Equinor's Njord field <Cite id="world-oil-hydrone-2026" />. Equinor itself reported one stay of over four months at 330 m <Cite id="equinor-drones-robots" />.
+
+The drone and a work-class ROV are contracted through 2034 and overseen from shore <Cite id="world-oil-hydrone-2026" />. Saipem calls the drone commercially mature, but Equinor's marine robotics head says deployment is still experimental <Cite id="offshore-technology-resident-2026" />.
+
+## Small navy vehicles are in service, and a large one ran years late
+
+The US Navy received over 90 Mk 18 Mod 2 mine-hunting AUVs by 2023 <Cite id="mk18-mod2-complete-2023" />. In 2025 the submarine USS Delaware launched and recovered a REMUS 600 through a torpedo tube, after earlier recovery attempts failed <Cite id="navy-yellow-moray-2025" />.
+
+Boeing's much larger Orca was at least 64% over its original cost estimate in 2022 <Cite id="gao-xluuv-2022" />. Its first prototype arrived in September 2025, after about five years of delays <Cite id="gao-weapon-systems-2026" />. Australia committed A\$1.7 billion to Anduril's Ghost Shark in 2025 and said its prototypes came in early <Cite id="naval-news-ghost-shark-2025" />. Each can reportedly lay a dozen sea mines <Cite id="defense-news-ghost-shark-2026" />.
+
+Ukraine says an underwater drone disabled a Russian submarine in December 2025, but Russia denies any damage. The satellite firm Vantor found a damaged quay but could not tell whether the submarine was hit <Cite id="nbc-sub-sea-baby-2025" />.
+
+## Learned control has reached the sea in trials
+
+A 2024 <Term id="reinforcement-learning">reinforcement-learning</Term> controller trained in minutes in [parallel simulation](/rl-sim2real/parallel-sim-rl/). It moved to a real AUV in a tank without tuning and performed comparably to hand-tuned <Term id="pid-control">PID</Term> controllers <Cite id="learning-to-swim-2024" />. In 2025, policies trained in minutes beat their authors' <Term id="mpc">model-predictive controller</Term> in an indoor tank <Cite id="tuncay-fast-auv-policy-2025" />.
+
+CORL-AUV learned drag, a large source of simulator error, from fluid-dynamics runs. On 15 identical path segments in a calm bay, its median tracking error was 19% lower than with a simpler drag model <Cite id="corl-auv-2026" /> ([sim-to-real transfer](/rl-sim2real/sim2real-transfer/)). A docking policy passed 90% success in simulation, then docked in eight of ten tank missions <Cite id="chaarani-docking-2026" />. Another steered a surface robot tracking an AUV in over 15 hours of sea trials <Cite id="masmitja-tracking-2023" />.
+
+AquaBot tuned its own motor speeds over 120 pool trials, then grasped objects 41% faster than a human operator <Cite id="aquabot-2024" />. NereidVLA, a <Term id="vision-language-action-model">vision-language-action model</Term>, completed 63 of 80 pool navigation trials <Cite id="nereidvla-2026" />.
+
+In one 2026 study, [action-chunking](/manipulation/action-chunking/) policies grabbed a rod in 63.6% of 22 pool trials but 33.3% of 150 at a wreck in Malta. The rods differed in color <Cite id="embodied-at-sea-2026" />. The best of seven policies trained on AQUAACT's simulated [teleoperated](/data-hardware/teleop-rigs/) dives finished 10 of 50 simulated tests <Cite id="aquaact-2026" />.

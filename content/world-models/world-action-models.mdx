@@ -1,0 +1,146 @@
+---
+title: "World Action Models"
+description: "Robot policies that predict how a scene will change along with the robot's actions: how they differ from VLAs, what robot tests show and what they cost to run."
+domain: world-models
+slug: world-action-models
+order: 9
+status: published
+datePublished: "2026-12-24"
+lastReviewed: "2026-12-24"
+citations:
+  - wam-next-frontier-survey-2026
+  - wam-survey-2026
+  - dreamzero-2026
+  - dswam-2026
+  - wam-robustness-2026
+  - world-model-survey-2026
+  - unipi-2023
+  - gr-1-2023
+  - uwm-2025
+  - uva-2025
+  - roboarena-leaderboard-2026-12
+  - lawam-2026
+  - gr00t-2-whitepaper-2026
+  - watcher-wam-2026
+  - imagewam-2026
+  - roboarena-2025
+  - wamology-2026
+  - lingbot-va-2026
+  - mimic-video-2026
+  - cosmos-policy-2026
+  - demavla-2026
+  - duplexwam-2026
+  - long-wam-2026
+  - nvidia-wam-blog-2026
+  - gr00t-2-2026
+  - dyna-2-2026
+  - fast-wam-2026
+  - wam-vla-diagnostics-2026
+  - realtimewam-2026
+  - praxis-1-report-2026
+  - qwam-history-2026
+  - wam-design-study-2026
+  - imagine-to-achieve-2026
+  - libero-plus-2025
+  - robolab-2026
+  - robolab-leaderboard-2026
+  - cag-wam-2026
+  - opie-wam-2026
+seeAlso:
+  - "world-models/generative-video"
+  - "manipulation/vla-models"
+  - "manipulation/nvidia-gr00t"
+  - "manipulation/realtime-execution"
+---
+
+import { WorldActionPlanTimes } from '@/components/interactive/world-action-plan-times';
+
+A <Term id="world-action-model">world action model</Term> (WAM) is a robot policy that predicts both its actions and how the scene will change <Cite id="wam-next-frontier-survey-2026" />. Many are built on pretrained video generators <Cite id="wam-survey-2026" />. In their developers' robot tests they often beat vision-language-action models (VLAs) <Cite id="dreamzero-2026" /> <Cite id="dswam-2026" />. WAMs timed in one study took at least 4.8 times as long as the VLA [π0.5](/manipulation/pi-line/) to plan <Cite id="wam-robustness-2026" />.
+
+<Image id="dreamzero-cymbal-generated-2026" />
+
+## A WAM predicts the scene as well as the motion
+
+A [VLA](/manipulation/vla-models/) turns camera images and an instruction into actions. A WAM also models the future states those actions should produce <Cite id="wam-next-frontier-survey-2026" />. Plausible video alone does not make a <Term id="world-model">world model</Term>, which must [predict how the future changes](/world-models/taxonomy/) with the robot's action <Cite id="world-model-survey-2026" />.
+
+Cascaded WAMs predict the future first and derive actions from it, while joint WAMs learn both in one model <Cite id="wam-next-frontier-survey-2026" />. In UniPi, a cascaded design from 2023, a small network read actions off a video that could take a minute to generate <Cite id="unipi-2023" />.
+
+ByteDance's GR-1, also from 2023, predicted images and actions in one network <Cite id="gr-1-2023" />. Unified World Models and the Unified Video Action model, from 2025, can switch between acting and predicting video <Cite id="uwm-2025" /> <Cite id="uva-2025" />.
+
+## Developers' own robot tests mostly favor WAMs
+
+The table lists physical comparisons with 80 or more runs per model. The first-named WAM's developers ran them all except RoboArena, which several labs share. Fast-WAM, tested here only by rivals, trails π0.5 in three of four rows. NVIDIA ran or co-ran five of the 12 and made 111 of the 190 RoboArena comparisons of its DreamZero. Evaluators elsewhere also preferred DreamZero to π0.5, in 11 of 16 <Cite id="roboarena-leaderboard-2026-12" />.
+
+<RowComparison>
+
+| Robot test, runs and who ran it | WAM success | VLA success |
+| --- | --- | --- |
+| Franka and Quanta X1 arms, four tasks, 240 runs each, averaged here; LaWAM team <Cite id="lawam-2026" /> | LaWAM, 61.7%; Fast-WAM, 27.9% | π0.5, 48.8% |
+| Two-handed Dexter, 71 tasks without extra training, 213 runs each, graded blind; NVIDIA <Cite id="gr00t-2-whitepaper-2026" /> | GR00T 2, 49.8% | π0.5, 26.3% |
+| UR7e arm, five tasks, 200 runs each; WAtcher team <Cite id="watcher-wam-2026" /> | WAtcher, 74.0%; Fast-WAM, 48.5% | π0.5, 59.5% |
+| Dobot XTrainer arms, four tasks, 50 or 100 runs of each (the paper says both); ImageWAM team <Cite id="imagewam-2026" /> | ImageWAM, 84.5%; Fast-WAM, 79.0% | π0.5, 72.3% |
+| RoboArena, blind paired votes <Cite id="roboarena-2025" />; December 2026 standings <Cite id="roboarena-leaderboard-2026-12" /> | DreamZero, 1,735 points (standard deviation 43) from 190 comparisons | π0.5, 1,608 (31) from 745 |
+| AgiBot G1, ten trained tasks in new scenes, then ten untrained, 80 runs of each set; NVIDIA <Cite id="dreamzero-2026" /> | DreamZero, 62.2% task progress, then 39.5% | Best pretrained VLA, 27.4%, then 16.3% |
+| Franka arm, eight tasks without extra training, 160 runs each; NVIDIA <Cite id="wamology-2026" /> | WAMology-1, 80.0%; DreamZero, 71.3%; Cosmos 3-Nano, 61.9% | π0.5, 46.3% |
+| Six tasks such as making breakfast, 120 runs each, averaged here; LingBot-VA team <Cite id="lingbot-va-2026" /> | LingBot-VA, 59.2% | π0.5, 39.2% |
+| YAM arms, six long tasks after fine-tuning, up to 120 runs each; NVIDIA <Cite id="gr00t-2-whitepaper-2026" /> | GR00T 2, 71.7%; Fast-WAM, 8.3%; FLUX 3 Action, none | π0.5, 12.5% |
+| Two Franka arms with robot hands, two tasks, 54 runs of each; mimic-video team <Cite id="mimic-video-2026" /> | mimic-video, 72.2% and 92.6% | The team's own π0.5-style VLA, 22.2% and 60.7% |
+| ALOHA arms, four tasks, 101 runs each; NVIDIA and Stanford <Cite id="cosmos-policy-2026" /> | Cosmos Policy, 93.6 of 100 points; 89.3 in the 34 unfamiliar setups | π0.5, 88.6; 92.5 in the unfamiliar setups |
+| Folding four garment types, 80 runs each, same robot, training data and scoring; Midea, maker of both <Cite id="dswam-2026" /> | DSWAM, 96.3% | DeMaVLA, 92.5%, as in its own earlier paper <Cite id="demavla-2026" /> |
+
+</RowComparison>
+
+Memory explains part of these wins. Without past frames, WAMology-1 fell from 80.0% to 60.6% <Cite id="wamology-2026" />. On two block tasks that depend on earlier steps, DuplexWAM succeeded in 34 of 40 runs and the memoryless π0.5 in 4 <Cite id="duplexwam-2026" />. Long-WAM, with a longer history, stacked a moving cup in 19 of 20 runs; π0.5 never did <Cite id="long-wam-2026" />.
+
+Video pretraining can cut the [robot data](/data-hardware/data-bottleneck/) a policy needs <Cite id="nvidia-wam-blog-2026" />. NVIDIA reports that GR00T 2 succeeded in 40% of attempts at 50 tasks it had seen only in human video or on another robot <Cite id="gr00t-2-2026" />. Five demonstrations each raised that to 95%, but NVIDIA had picked tasks that reached at least 80% that way <Cite id="gr00t-2-whitepaper-2026" />. At new customer sites, Dyna Robotics reports an 87% pass rate for its WAM and 46% for its VLA <Cite id="dyna-2-2026" />.
+
+## Prediction costs time and hardware
+
+On one test device, π0.5 planned an [action chunk](/manipulation/action-chunking/) in 63 ms and WAMs took 300 to 5,230 ms <Cite id="wam-robustness-2026" />. Most of that typically goes to denoising: repeated passes that turn noise into a predicted scene <Cite id="wam-robustness-2026" />.
+
+<WorldActionPlanTimes className="my-6" />
+
+Fast-WAM, which skips video when it acts, nearly matched π0.5 in its authors' test but took 2 to 14 times as long in two others.
+
+<RowComparison>
+
+| Timed by, and on what | WAMs (ms) | π0.5 (ms) |
+| --- | --- | --- |
+| Fast-WAM's authors, RTX 5090D <Cite id="fast-wam-2026" /> | Fast-WAM, 190; versions that generate video, 580 and 810 | 180 |
+| LaWAM's authors, A100 <Cite id="lawam-2026" /> | LaWAM, 187; Fast-WAM, 486; LingBot-VA, 4,482 | 220 |
+| Vietnam and Singapore team, RTX 6000 Ada <Cite id="wam-vla-diagnostics-2026" /> | Cosmos Policy, 956; Fast-WAM, 1,418; LingBot-VA, 4,701 | 100 |
+| NVIDIA, GB300 <Cite id="wamology-2026" /> | WAMology-1, 237; Cosmos 3-Nano, 399; DreamZero, 1,974 | 17 |
+
+</RowComparison>
+
+Long-WAM still generates video, yet its authors report 107 ms on an RTX 5090 <Cite id="long-wam-2026" />. RealtimeWAM reaches 12.2 ms on an H100, with success measured only in simulation <Cite id="realtimewam-2026" />. NVIDIA reports 124 ms for GR00T 2 Lightning on a Unitree G1's onboard computer <Cite id="gr00t-2-2026" />.
+
+Training costs more too, because a WAM's token sequences are often around ten times longer than a VLA's <Cite id="nvidia-wam-blog-2026" />. Runway needed about three weeks on 384 to 768 H100 GPUs to turn its video model into the base of Praxis-1 <Cite id="praxis-1-report-2026" />.
+
+[Delay](/manipulation/realtime-execution/) can cancel the benefit. One team trained a WAM and a VLA on the same drink-mixing demonstrations. On held-out recordings, with dense camera history and no delay, the WAM's hand positions were 1.9 mm more accurate. With one frame per request and each model's measured delay, the VLA led by 4.0 mm <Cite id="qwam-history-2026" />.
+
+## Imagining the future helps most in unfamiliar scenes
+
+Fast-WAM, trained on video but acting without it, folded real towels about as well as versions that imagine first. Without video training, success fell to 10% <Cite id="fast-wam-2026" />.
+
+In NVIDIA's WAMology study, letting the policy read its predicted future added 1.3 points on LIBERO, where test scenes match training. In RoboLab's unfamiliar simulated scenes it raised success from 13.9% to 38.4%. Moved cameras were the exception: they degrade the predicted video, and reading it hurt <Cite id="wamology-2026" />.
+
+In a Samsung-led simulation study, reading the generated future added 15 to 16 points on altered LIBERO-Plus scenes. It cost 2 to 4 on familiar RoboCasa-GR1 tasks. Reversing the imagined frames cut success by 6 to 32 points, while corrupting their content changed little <Cite id="wam-design-study-2026" />.
+
+## Strong VLAs still win some comparisons
+
+In Fast-WAM's own towel test, π0.5 pretrained on robot data beat every Fast-WAM version. Without that pretraining, it lost to all those trained on video <Cite id="fast-wam-2026" />.
+
+On a UR5 arm, a fine-tuned Cosmos 3 policy scored 43.4% against 61.4% for π0.5, then 75.1% after reinforcement learning <Cite id="imagine-to-achieve-2026" />. LaWAM's team saw LingBot-VA fold none of 30 towels, against 83.3% for π0.5, and blamed its slow planning <Cite id="lawam-2026" />.
+
+In a Huawei-led study of altered simulated scenes, π0.5 beat the best WAM tested on LIBERO-Plus <Cite id="libero-plus-2025" />, 85.7% to 82.2%. On RoboTwin 2.0-Plus it lost to LingBot-VA, 58.6% to 74.2%. Moving the camera cut LingBot-VA from 92.1% to 28.9% and π0.5 from 78.4% to 45.6% <Cite id="wam-robustness-2026" />.
+
+On the simulated [RoboLab-120](/data-hardware/robot-benchmarks/) <Cite id="robolab-2026" />, DreamZero trails π0.5, 25.7% to 28.0%, and lists 160 GB of GPU memory against 8 GB. In December 2026 the best VLA had 61.0%, after fine-tuning partly on the benchmark's data. The best WAM with the standard cameras had 54.6%. NVIDIA's CamUVA, with a second wrist camera and moved views, had 66.8% <Cite id="robolab-leaderboard-2026" />.
+
+## A convincing imagined video can still be wrong
+
+NVIDIA traced most DreamZero failures to errors in the video, which the robot followed <Cite id="dreamzero-2026" />. As the UR5 team fine-tuned its WAM, the share of imagined videos showing a finished task rose from 18% to 50%. A second model predicted that the matching actions would succeed 6% to 13% of the time <Cite id="imagine-to-achieve-2026" />.
+
+Some imagined futures hold an object over its target without releasing it <Cite id="cag-wam-2026" />. WAMs used to train policies can move the arm as commanded yet show another action's outcome <Cite id="opie-wam-2026" />. Tests of [action response](/world-models/evaluation/) look for that fault.
+
+WAtcher scores each imagined outcome before the robot moves. With hazards staged around a physical arm, that cut hazardous runs from 43 to 6 of 60. The same check without imagined frames left 13 <Cite id="watcher-wam-2026" />.

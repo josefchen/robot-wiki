@@ -66,6 +66,7 @@ import { ADDITIONS as ADJACENT_ADDITIONS } from './citation-additions/adjacent.t
 import { ADDITIONS as GLOSSARY_ADDITIONS } from './citation-additions/glossary.ts';
 import { ADDITIONS as DEC23_FIELD_ADDITIONS } from './citation-additions/dec23-field.ts';
 import { ADDITIONS as DEC23_TOP_PAGES_ADDITIONS } from './citation-additions/dec23-top-pages.ts';
+import { ADDITIONS as DEC24_GUIDES_ADDITIONS } from './citation-additions/dec24-guides.ts';
 
 export type { Citation } from './schemas/citation.ts';
 
@@ -19014,13 +19015,14 @@ export const CITATIONS: Citation[] = [
     url: 'https://www.1x.tech/discover/neos-hands',
     type: 'blog',
   },
-  // 1x-order-2026: added 2026-10-06 for data-hardware/hardware-taxonomy; fetched 2026-10-13 (HTTP 200).
+  // 1x-order-2026: added 2026-10-06 for data-hardware/hardware-taxonomy; fetched 2026-12-24 (HTTP 200):
+  // $20,000 to own, $499 a month to subscribe, "US Deliveries start 2026".
   {
     id: '1x-order-2026',
     title: 'Order NEO',
     authors: ['1X Technologies'],
     year: 'n.d.',
-    accessedOn: '2026-10-13',
+    accessedOn: '2026-12-24',
     venue: '1X order page',
     url: 'https://www.1x.tech/order',
     type: 'docs',
@@ -23787,6 +23789,7 @@ export const CITATIONS: Citation[] = [
   ...GLOSSARY_ADDITIONS,
   ...DEC23_FIELD_ADDITIONS,
   ...DEC23_TOP_PAGES_ADDITIONS,
+  ...DEC24_GUIDES_ADDITIONS,
 ];
 
 const BY_ID = new Map(CITATIONS.map((c) => [c.id, c]));
@@ -24028,6 +24031,28 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['Xiaomi Robotics Team', 'Xiaomi Robotics Team'],
   ['Xiaomi Robotics', 'Xiaomi Robotics'],
   ['Liberai Team', 'LiberAI'],
+  ['RoboChallenge Dexmal Team', 'RoboChallenge'],
+  ['RoboSynChallenge organizers', 'RoboSynChallenge'],
+  ['RoboTwin Team', 'RoboTwin'],
+  ['36Kr Japan', '36Kr Japan'],
+  ['Cooley LLP', 'Cooley'],
+  ['iRobot Corporation', 'iRobot'],
+  ['Stiftung Warentest', 'Stiftung Warentest'],
+  ['Sunday Robotics', 'Sunday Robotics'],
+  ['Acoustic Communications Group, Woods Hole Oceanographic Institution', 'WHOI Acoustic Communications'],
+  ['National Deep Submergence Facility, Woods Hole Oceanographic Institution', 'NDSF'],
+  ['Woods Hole Oceanographic Institution', 'WHOI'],
+  ['Water Linked', 'Water Linked'],
+  ['Rutgers University Coastal Ocean Observation Lab', 'Rutgers University'],
+  ['University of Gothenburg', 'University of Gothenburg'],
+  ['The Associated Press', 'AP'],
+  ['Al Jazeera Staff', 'Al Jazeera'],
+  ['Blue Robotics', 'Blue Robotics'],
+  ['World Oil', 'World Oil'],
+  ['Oceaneering International', 'Oceaneering'],
+  ['Offshore Magazine', 'Offshore Magazine'],
+  ['Naval News Staff', 'Naval News'],
+  ['U.S. Government Accountability Office', 'GAO'],
 ]);
 
 /**

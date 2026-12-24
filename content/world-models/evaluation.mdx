@@ -46,6 +46,7 @@ citations:
   - worldecho-2026
   - physcanvas-2026
   - runway-praxis-1-open-2026
+  - gr00t-2-whitepaper-2026
   - robofqe-2026
   - wam-best-of-n-2026
   - wevo-2026
@@ -209,11 +210,11 @@ Policies trained on BWM and Ctrl-World data averaged 80.0% and 79.3% success on 
 <span id="control-the-evaluation-shifts" />
 ## Saturated benchmarks hide robustness gaps
 
-A single "unseen" split hides what breaks a policy; varying one factor at a time shows it. Nearly all policies evaluated by PolaRiS score 90% to 95% on LIBERO, and that score barely correlates with real performance <Cite id="polaris-2025" />. Perturbations introduced in LIBERO-Plus exposed the gaps <Cite id="libero-plus-2025" />.
+A single "unseen" split hides what breaks a policy; varying one factor at a time shows it. Nearly all policies evaluated by PolaRiS score 90% to 95% [on LIBERO](/data-hardware/robot-benchmarks/#libero-barely-separates-strong-policies), and that score barely correlates with real performance <Cite id="polaris-2025" />. Perturbations introduced in LIBERO-Plus exposed the gaps <Cite id="libero-plus-2025" />.
 
 <EvalShiftTable className="my-6" />
 
-RoboLab-120 adds visual, procedural and relational perturbations to 120 tasks <Cite id="robolab-2026" />. The best world-action model succeeded in 46.2% of its 1,200 episodes, per Runway <Cite id="runway-praxis-1-open-2026" />.
+RoboLab-120 adds visual, procedural and relational perturbations to 120 tasks <Cite id="robolab-2026" />. Among world-action models, Praxis-1 succeeded in 46.2% of its 1,200 episodes, per Runway <Cite id="runway-praxis-1-open-2026" />, and GR00T 2 in 47.4%, per NVIDIA <Cite id="gr00t-2-whitepaper-2026" />.
 
 <span id="leakage-and-circularity" />
 ## Disjoint data and blind trials guard against leakage
