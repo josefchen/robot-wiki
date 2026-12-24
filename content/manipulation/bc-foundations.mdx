@@ -5,7 +5,7 @@ domain: manipulation
 slug: bc-foundations
 order: 1
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-24"
 citations:
   - alvinn-1988
   - dagger-2011
@@ -37,7 +37,6 @@ citations:
   - gail-2016
   - darp-2026
   - hil-serl-2024
-  - tri-lbm-2025
   - rebarsim-2026
   - recova-2026
   - stagger-hybrid-il-2024
@@ -45,6 +44,8 @@ citations:
   - i3l-2026
   - phil-proactive-correction-2026
   - pistar06-2025
+  - lerobot-il-robots-docs-2026
+  - so101-demo-scaling-2026
 seeAlso:
   - "data-hardware/teleop-rigs"
   - "frontier/reliability-gap"
@@ -55,15 +56,17 @@ import { CompoundingError } from '@/components/interactive/compounding-error';
 
 <Term id="behavior-cloning">Behavior cloning</Term> trains a network to predict [what a demonstrator did](/how-robots-work/#puppeteer) given the observations the robot receives. It is the simplest <Term id="imitation-learning">imitation learning</Term>, and its small mistakes <Term id="compounding-error">compound</Term> <Cite id="ross-bagnell-2010" />.
 
-## Driving found the flaw first
+<span id="driving-found-the-flaw-first" />
+
+## Driving exposed the flaw early
 
 ALVINN learned to steer Carnegie Mellon's Navlab van, first from simulated road images <Cite id="alvinn-1988" />, then by 1991 from under five minutes of a person driving <Cite id="pomerleau-1991" />. A careful driver stays near the lane center, so the data held few examples of steering back. Pomerleau shifted each image into 14 off-center copies labeled with corrected steering <Cite id="pomerleau-1991" />.
 
-NVIDIA mounted left, center and right cameras and labeled each off-center view with the steering that would return the car to center in two seconds <Cite id="bojarski-e2e-driving-2016" />. Waymo's ChauffeurNet perturbed the planned path on a map and penalized collisions and leaving the road <Cite id="chauffeurnet-2018" />.
+NVIDIA mounted left, center and right cameras and labeled each off-center view with the steering that would return the car to center in two seconds <Cite id="bojarski-e2e-driving-2016" />. Waymo's ChauffeurNet nudged recorded drives off their path and penalized collisions and leaving the road <Cite id="chauffeurnet-2018" />.
 
 <Image id="navlab-1-5-cmu-2017" />
 
-Robot arm policies share the flaw, whether trained with ACT <Cite id="act-aloha-2023" />, Diffusion Policy <Cite id="diffusion-policy-2023" /> or as large multitask models <Cite id="tri-lbm-2025" />.
+Robot arm policies share the flaw, whether trained with ACT <Cite id="act-aloha-2023" />, Diffusion Policy <Cite id="diffusion-policy-2023" /> or as large vision-language-action models <Cite id="pistar06-2025" />.
 
 <Image id="droid-robot-platform-2024" />
 
@@ -77,7 +80,7 @@ A gripper that misses a block sees the block beside its fingers. If every demons
     {
       value: 'quadruples',
       label: 'It roughly quadruples',
-      why: 'Total drift grows from about 370 units to 1,505. A slip carries forward, so the robot spends more moves off course on the longer path.',
+      why: 'In this toy model, total drift grows from about 370 units to 1,505. A slip carries forward, so the robot spends more moves off course on the longer path.',
       cite: 'dagger-2011'
     },
     {
@@ -125,21 +128,23 @@ Some tasks have several right answers. In Push-T, Diffusion Policy learns to go 
 
 A demonstrator who pauses mid-reach produces two identical frames with different actions: wait, then move <Cite id="act-aloha-2023" /> <Cite id="diffusion-policy-2023" />. Adding history opens another failure. The policy can mistake a past action for the reason to move <Cite id="causal-confusion-2019" /> and copy it after the scene changes <Cite id="copycat-bc-2020" />.
 
+For a first pick-and-place task, Hugging Face's [LeRobot](/data-hardware/lerobot/) documentation suggests at least 50 demonstrations, 10 at each object location <Cite id="lerobot-il-robots-docs-2026" />. On one such task, a low-cost SO-101 arm running ACT succeeded in 18 of 40 trials after 50 demonstrations and 37 after 100 <Cite id="so101-demo-scaling-2026" />.
+
 More environments help more than more demonstrations per environment. In Lin and colleagues' two tasks, gains flattened at about 50 demonstrations per environment-object pair: around 800 with 16 pairs and 1,600 with 32 <Cite id="lin-data-scaling-laws-2024" />.
 
-Recorded success need not match policy success. In RoboMimic's can task, half the recordings were deliberate failures, yet plain behavior cloning succeeded in 64% of attempts <Cite id="robomimic-2021" />.
+Recorded success need not match policy success. In RoboMimic's simulated can task, half the recordings were deliberate failures, yet plain behavior cloning succeeded in 64% of attempts <Cite id="robomimic-2021" />.
 
 ## DAgger relabels the states the robot visits
 
 In Dataset Aggregation (<Term id="dagger">DAgger</Term>), the learner's policy drives and an expert labels each visited state with the action they would take. The next policy trains on all examples so far, including the off-center block <Cite id="dagger-2011" />.
 
-Let $u$ bound the extra cost of one wrong move if the expert takes over right after it. A sideways slip may cost two moves; a dropped part may spoil the task. With $\varepsilon_N$ the lowest imitation loss any single policy reaches on the visited states, one of DAgger's policies satisfies the bound below <Cite id="dagger-2011" />. The penalty grows linearly in $T$ only while $u$ stays bounded.
+Let $u$ bound the extra cost of one wrong move if the expert takes over right after it. A sideways slip may cost two moves; a dropped part may spoil the task. With $\varepsilon_N$ the lowest imitation loss any single policy reaches on the visited states, some DAgger policy satisfies the bound below after enough rounds <Cite id="dagger-2011" />. The penalty grows linearly in $T$ only while $u$ stays bounded.
 
 $$
 J(\hat{\pi}) \leq J(\pi^*) + uT\varepsilon_N + O(1)
 $$
 
-DART collects recoveries during demonstration: it perturbs the expert's commands and records the expert steering back. On cluttered grasping it improved on behavior cloning by 62% on average <Cite id="dart-2017" />. Others generate off-course images <Cite id="diffusion-meets-dagger-2024" /> or steer operators toward the learner's likely mistakes <Cite id="data-inoculation-2026" />.
+DART collects recoveries during demonstration: it perturbs the expert's commands and records the expert steering back. On cluttered grasping it averaged 79% success at the better of two noise settings, against 49% for behavior cloning <Cite id="dart-2017" />. Others generate off-course images <Cite id="diffusion-meets-dagger-2024" /> or steer operators toward the learner's likely mistakes <Cite id="data-inoculation-2026" />.
 
 <span id="human-corrections-beat-more-demonstrations" />
 
@@ -149,12 +154,12 @@ In HG-DAgger a person takes over to steer the robot back, and the recovery becom
 
 | Method | Result |
 | --- | --- |
-| BC-Z <Cite id="bc-z-2022" /> | Trained on interventions: 44% average success on 24 unseen tasks |
-| Compliant Residual DAgger <Cite id="cr-dagger-2025" /> | Small corrections without pausing the robot: base success up 64% on four tasks |
-| I3L <Cite id="i3l-2026" /> | 35.6 points over demonstration-only training on whole-body mobile manipulation |
-| RaC <Cite id="rac-2025" /> | Imitation plateaued despite thousands of demonstrations; corrections beat the prior best with 10 times less collection |
-| PHIL <Cite id="phil-proactive-correction-2026" /> | Shows operators the planned motion: 70.3% mean success from five correction episodes, against 44.0% for HG-DAgger |
-| RebarSim <Cite id="rebarsim-2026" /> | Simulated expert labels the policy's own states: 96.1% success, against 68.9% for behavior cloning alone |
+| BC-Z <Cite id="bc-z-2022" /> | Same data total, eight trained tasks: 47% success when half were interventions, 23% with demonstrations only |
+| Compliant Residual DAgger <Cite id="cr-dagger-2025" /> | Small corrections without pausing the robot: average success on four tasks rose from 33% to 97% |
+| I3L <Cite id="i3l-2026" /> | 30 points over the same number of extra demonstrations on four whole-body mobile tasks |
+| RaC <Cite id="rac-2025" /> | Imitation plateaued despite thousands of demonstrations; rewinding, then correcting, beat the prior best with 10 times less collection |
+| PHIL <Cite id="phil-proactive-correction-2026" /> | Shows operators the planned motion: a diffusion policy averaged 70.3% after five correction episodes, against 44.0% for HG-DAgger |
+| RebarSim <Cite id="rebarsim-2026" /> | In simulation, an RL-trained expert labels the policy's own states: 96.1% success, against 68.9% for behavior cloning alone |
 
 π*0.6 trains on corrections people make during practice, together with demonstrations and its own attempts <Cite id="pistar06-blog-2025" /> <Cite id="pistar06-2025" />. SOP pools interventions from several robots in one learner <Cite id="sop-2026" />. Recova tests recovery programs in a reconstructed scene and checks on the robot that each recovery worked. When its options run out, a person demonstrates <Cite id="recova-2026" />.
 
@@ -162,15 +167,15 @@ In HG-DAgger a person takes over to steer the robot back, and the recovery becom
 
 ### Editing any waypoint beats editing the endpoint
 
-In ARISE, an operator watched a physical arm route a cable around three posts and could move a waypoint of its proposed path. The system stores proposed and edited moves together, so a learner trains on the change. After one round, editing any waypoint completed 47 of 60 cable runs; editing only the endpoint completed 40 <Cite id="arise-action-edits-2026" />.
+In ARISE, an operator watched a physical arm route a cable around three posts and could move a waypoint of its proposed path. The system stores proposed and edited moves together, so a small add-on policy can learn the change. For this comparison, the authors fine-tuned the policy itself on the corrected moves instead. After one round, editing any waypoint completed 47 of 60 cable runs; editing only the endpoint completed 40 <Cite id="arise-action-edits-2026" />.
 
 <span id="where-this-leads" />
 
 ## Chunking, generative models and RL also curb drift
 
-[Action chunking](/manipulation/action-chunking/) with exploratory data collection avoids exponential compounding under certain stability assumptions <Cite id="zhang-chunking-exploration-2025" />. A [diffusion policy](/manipulation/diffusion-policy/) over a stabilizing controller can match the expert's per-step distribution <Cite id="block-generative-bc-2023" />.
+[Action chunking](/manipulation/action-chunking/) or exploratory data collection can avoid exponential compounding, each under its own stability assumptions <Cite id="zhang-chunking-exploration-2025" />. A [diffusion policy](/manipulation/diffusion-policy/) over a stabilizing controller can match the expert's per-step distribution <Cite id="block-generative-bc-2023" />.
 
-GAIL <Cite id="gail-2016" /> and DARP's nearest-neighbor retrieval, 15 to 46% better than behavior cloning <Cite id="darp-2026" />, need no expert queries. HIL-SERL adds real-world RL and approaches perfect success within 1 to 2.5 hours of training <Cite id="hil-serl-2024" />.
+GAIL <Cite id="gail-2016" /> and DARP's nearest-neighbor retrieval, 15 to 48 points better than behavior cloning on six simulated tasks and one physical task <Cite id="darp-2026" />, need no expert queries. HIL-SERL adds real-world RL to human corrections; most tasks reached 100% success within 2.5 hours of training <Cite id="hil-serl-2024" />.
 
 <SelfCheck
   prompt="After a small miss, a pick-and-place policy sees the block off-center. Its training demonstrations never show that view. What data would teach it how to recover?"
