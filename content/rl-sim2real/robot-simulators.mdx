@@ -74,6 +74,7 @@ seeAlso:
 ---
 
 A robot simulator is software that predicts how a robot and its surroundings move from written-down shapes, masses and contact rules <Cite id="mujoco-2012" />. Simulators train control policies, generate demonstrations and [score policies](/data-hardware/robot-benchmarks/) before hardware trials. Dynamic contact is the computational bottleneck of most simulators <Cite id="acosta-2021" />.
+import { ThinWall } from '@/components/motion/scenes/thin-wall';
 
 <Image id="isaac-lab-assembly-sim-2025" />
 
@@ -125,6 +126,8 @@ At a fixed batch size, adding robots past a point hurt Rudin's policy <Cite id="
 On a tossed cube, three simulators tuned to real recordings matched inelastic impacts well but generally failed to reproduce the bounce <Cite id="acosta-2021" />. Rigid-body contact models hit a task-specific accuracy ceiling <Cite id="fazeli-2017" />. Factory simulates 1,000 nut-and-bolt interactions at once, though its authors listed thin-walled parts among the collisions it could not yet handle robustly <Cite id="factory-2022" />.
 
 MuJoCo's optional PGS and NoSlip solvers could exceed the friction cone when contact quantities had very different scales, until a fix in version 4.2 <Cite id="mujoco-friction-bound-2026" />. MuJoCo 4.0's <Term id="speculative-contact">speculative contacts</Term> stop thin, fast objects passing through each other <Cite id="mujoco-4-2026" />.
+
+<ThinWall className="my-6" />
 
 In DexScale's simulated tests, a KUKA arm with an Allegro hand had to move an object to a target and keep it there. A policy trained only in PhysX kept it on target 47% of the time in PhysX but 5% in Newton. Training on both engines raised the Newton figure to 38% <Cite id="dexscale-mady-2026" />.
 

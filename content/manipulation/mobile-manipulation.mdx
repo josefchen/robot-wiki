@@ -51,6 +51,8 @@ seeAlso:
   - "data-hardware/industrial-deployment"
 ---
 
+import { ParkedOff } from '@/components/motion/scenes/parked-off';
+
 Mobile manipulation is manipulation by a robot that moves its base and arms in one task, such as fetching a cup from another room. Mobile ALOHA carries two arms on a wheeled base <Cite id="mobile-aloha-2024" />, and legged humanoids walk to the task. Published home results come from trials in three to 30 houses <Cite id="pi05-2025" /> <Cite id="helix-2-5-2026" />.
 
 <Image id="care-o-bot-grasping-2010" />
@@ -60,6 +62,8 @@ Mobile manipulation is manipulation by a robot that moves its base and arms in o
 Most installed industrial arms work in fixed cells with little perception <Cite id="osha-otm-robots" />. A mobile robot must also plan a route, usually on a <Term id="costmap">costmap</Term> that inflates obstacles by its footprint <Cite id="layered-costmaps-2014" />. Navigation2 pairs a global route planner with a local controller <Cite id="nav2-2020" /> ([scene representation](/classical/scene-representation/)).
 
 With the base moved up to 15 cm from the demonstrated pose, baseline arm policies succeeded in at most 2 of 25 trials <Cite id="mobilevista-2026" />. MobileVISTA, from Stanford and TRI, generates data for new poses and reached 13 of 25. At the original pose it trailed, 18 against 24 and 25.
+
+<ParkedOff className="my-6" />
 
 Gemini Robotics 2 on Apptronik's Apollo picked from a shelf 76.3% of the time and from the floor 45.7%, with no trial count <Cite id="gemini-robotics-2-2026" />. Baseline delay for π0.5 averaged 138.98 ms on a mobile robot, against 108.76 ms on a static setup <Cite id="real-time-chunking-2025" />.
 

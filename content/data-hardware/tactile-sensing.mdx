@@ -64,6 +64,8 @@ seeAlso:
   - "classical/grasp-planning"
 ---
 
+import { GelSkin } from '@/components/motion/scenes/gel-skin';
+
 <Term id="tactile-sensing">Tactile sensing</Term> is measuring where a robot's fingertips, palm or skin touch an object, how hard they press and whether it slips. Chris Paxton of Agility Robotics argues it matters most for multi-fingered hands, whose fingers hide contacts from cameras <Cite id="paxton-iros-2026" />. Of RoboMIND 2.0's more than 310,000 dual-arm trajectories, about 12,000 include touch <Cite id="robomind-2-2025" />.
 
 <Image id="uskin-tactile-allegro-hand-2021" />
@@ -81,6 +83,8 @@ With the wrist camera occluded, touch still gives a separate observation of cont
 ## Sensors film soft skin, track magnets or read pressure
 
 Several visuotactile fingers film their own soft surface. GelTip films a soft finger from its base and sees contacts inside and outside the gripper <Cite id="geltip-2021" />. DenseTact recovers 3D surface deformation from fisheye images <Cite id="densetact-2022" />.
+
+<GelSkin className="my-6" />
 
 ReSkin adds a replaceable magnetic skin to a robot fingertip <Cite id="reskin-2021" />. AnySkin is the first uncalibrated tactile sensor reported to carry learned policies across replacement skins <Cite id="anyskin-2024" />.
 

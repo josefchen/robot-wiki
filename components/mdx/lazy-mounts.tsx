@@ -389,6 +389,54 @@ export const JamOverhead = dynamic(() =>
 export const TactileSlip = dynamic(() =>
   import('@/components/motion/scenes/tactile-slip').then((m) => m.TactileSlip),
 );
+export const SpotSpray = dynamic(() =>
+  import('@/components/motion/scenes/spot-spray').then((m) => m.SpotSpray),
+);
+export const TwoFutures = dynamic(() =>
+  import('@/components/motion/scenes/two-futures').then((m) => m.TwoFutures),
+);
+export const LayoutPrinter = dynamic(() =>
+  import('@/components/motion/scenes/layout-printer').then((m) => m.LayoutPrinter),
+);
+export const NextView = dynamic(() =>
+  import('@/components/motion/scenes/next-view').then((m) => m.NextView),
+);
+export const MapError = dynamic(() =>
+  import('@/components/motion/scenes/map-error').then((m) => m.MapError),
+);
+export const FootImpact = dynamic(() =>
+  import('@/components/motion/scenes/foot-impact').then((m) => m.FootImpact),
+);
+export const HeadMotion = dynamic(() =>
+  import('@/components/motion/scenes/head-motion').then((m) => m.HeadMotion),
+);
+export const GelSkin = dynamic(() =>
+  import('@/components/motion/scenes/gel-skin').then((m) => m.GelSkin),
+);
+export const TruckDispatch = dynamic(() =>
+  import('@/components/motion/scenes/truck-dispatch').then((m) => m.TruckDispatch),
+);
+export const LookAgain = dynamic(() =>
+  import('@/components/motion/scenes/look-again').then((m) => m.LookAgain),
+);
+export const ReachBalance = dynamic(() =>
+  import('@/components/motion/scenes/reach-balance').then((m) => m.ReachBalance),
+);
+export const Handoff = dynamic(() =>
+  import('@/components/motion/scenes/handoff').then((m) => m.Handoff),
+);
+export const SpiralSearch = dynamic(() =>
+  import('@/components/motion/scenes/spiral-search').then((m) => m.SpiralSearch),
+);
+export const ClothUnfold = dynamic(() =>
+  import('@/components/motion/scenes/cloth-unfold').then((m) => m.ClothUnfold),
+);
+export const ParkedOff = dynamic(() =>
+  import('@/components/motion/scenes/parked-off').then((m) => m.ParkedOff),
+);
+export const ThinWall = dynamic(() =>
+  import('@/components/motion/scenes/thin-wall').then((m) => m.ThinWall),
+);
 
 // The clip player: no scene model or rAF loop, just a native video under
 // the instrument chrome; still its own chunk so a page with no clip

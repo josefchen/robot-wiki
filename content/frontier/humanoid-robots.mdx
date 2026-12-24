@@ -72,6 +72,8 @@ seeAlso:
   - "data-hardware/industrial-deployment"
 ---
 
+import { ReachBalance } from '@/components/motion/scenes/reach-balance';
+
 A humanoid robot is a robot shaped like a person, with a head, a torso, two arms and usually two legs. It is built to work in buildings and with tools designed for people. The International Federation of Robotics counts about 7,000 full-size humanoids sold in 2025, often for work that still requires human teleoperation <Cite id="ifr-service-robots-2026" />.
 
 <Image id="atlas-electric-hyundai-goyang-2026" />
@@ -112,6 +114,8 @@ ASAP narrows the [sim-to-real gap](/rl-sim2real/sim2real-transfer/) by aligning 
 ## Whole-body controllers imitate human motion
 
 [Whole-body control](/rl-sim2real/humanoid-wbc/) commands every joint at once, so the robot keeps its balance while it walks and handles objects. The common method trains a policy in simulation to imitate human motion [retargeted](/rl-sim2real/motion-retargeting/) to the robot's body <Cite id="omniretarget-2025" />.
+
+<ReachBalance className="my-6" />
 
 BeyondMimic performs cartwheels, flip-kicks and sprints on real hardware with one shared setup and no per-motion tuning <Cite id="beyondmimic-2025" />. Figure's S0 layer, a 10-million-parameter network, trained on more than 1,000 hours of retargeted human motion in over 200,000 parallel simulated environments <Cite id="helix-02-2026" />.
 

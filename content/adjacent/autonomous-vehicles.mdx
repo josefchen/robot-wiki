@@ -96,6 +96,7 @@ seeAlso:
   - "data-hardware/evaluation-crisis"
 ---
 
+import { TwoFutures } from '@/components/motion/scenes/two-futures';
 import { AvSafetyMiles } from '@/components/interactive/av-safety-miles';
 
 import { AvStackTable } from '@/components/mdx/av-stack-table';
@@ -117,6 +118,8 @@ Perception fuses every sensor. Waymo aggregates <Term id="lidar">lidar</Term>, r
 <Image id="waymo-roof-sensor-suite-2025" />
 
 Prediction keeps several futures. A pedestrian may cross or wait, and the average of the two is neither.
+
+<TwoFutures className="my-6" />
 
 | Model | Stage | Idea |
 | --- | --- | --- |

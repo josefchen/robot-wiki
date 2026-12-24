@@ -44,6 +44,8 @@ seeAlso:
   - "frontier/generalization"
 ---
 
+import { NextView } from '@/components/motion/scenes/next-view';
+
 Active perception is a robot choosing what to observe next, such as moving a wrist camera to see past an object in the way <Cite id="bajcsy-active-perception-1988" />. Interactive perception goes further: the robot pushes or lifts objects to reveal hidden surfaces <Cite id="bohg-interactive-perception-2017" />. In clutter, retrieval also means withdrawing the grasped target without dragging its neighbors along.
 
 <span id="find-the-can-of-cherries" />
@@ -63,6 +65,8 @@ A closed container defeats a new viewpoint. RoboRetriever, with a single wrist c
 ## A new view fills space that depth left unknown
 
 A valid depth reading locates the first surface on a camera ray. Space in front of it is free; space behind it could hold another can. An occupancy map keeps that space unknown until a different ray reaches it <Cite id="octomap-2013" />.
+
+<NextView className="my-6" />
 
 Fusing views takes the camera model from intrinsic calibration and the wrist camera's pose from hand-eye calibration <Cite id="hartley-zisserman-2004" /> <Cite id="zhang-2000-calibration" /> <Cite id="tsai-lenz-1989" />. Inbolt's 2026 wrist camera for Universal Robots' Gen 7 arms plugs into the tool flange and runs its vision guidance on the robot controller <Cite id="inbolt-gen7-2026" />.
 

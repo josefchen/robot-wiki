@@ -65,6 +65,8 @@ seeAlso:
   - "data-hardware/industrial-deployment"
 ---
 
+import { LayoutPrinter } from '@/components/motion/scenes/layout-printer';
+
 A construction robot is a machine that does building work on site, such as printing floor layouts, drilling ceilings or moving earth. Most do one task with an operator nearby. A 2022 Stanford study compared ten systems, one a wearable exoskeleton, with normal methods. The median job ran 1.4 times faster. Six cut costs and four raised them <Cite id="ten-construction-robots-2022" />.
 
 <Image id="heap-dry-stone-wall-2021" />
@@ -97,6 +99,8 @@ The Stanford study covered 12 projects and 11 contractors. It used data up to ea
 ## Layout and drilling follow the building model
 
 Layout printers draw the building model on the slab, replacing chalk lines and hand measurement <Cite id="dusty-floor-layout-page" />. HP rates SitePrint at 3 mm average error with its survey instrument 5 to 30 m away <Cite id="hp-siteprint-page" />.
+
+<LayoutPrinter className="my-6" />
 
 Hilti's Jaibot takes hole positions from the same kind of model. In a Dubai basement test, hand drilling took about 270 seconds a hole, three times the robot's later average on the tower. There the robot ran only 3.86 hours a day. Its rental works out at 6.25 dirhams a hole, against 5.85 by hand, if it drills 400 holes daily. It averaged about 171 <Cite id="jaibot-dubai-2021" />. In Germany in 2025 one contractor drilled about 4,000 holes in five days, according to Hilti <Cite id="jaibot-obg-2025" />.
 
