@@ -52,6 +52,8 @@ seeAlso:
   - "data-hardware/evaluation-crisis"
 ---
 
+import { LookAgain } from '@/components/motion/scenes/look-again';
+
 A <Term id="robot-use-agent">robot-use agent</Term> is a language model that controls a robot through software. It reads camera images, writes a short program or calls a trained controller, checks the result and chooses the next move. The surrounding software, called the *harness*, decides what the model sees, which tools it can use and when it is called <Cite id="robot-harness-study-2026" />.
 
 Agents can finish simple tabletop jobs, slowly. In Artificial Analysis's first test on a physical arm, models took about half an hour per task. A person took 20 seconds <Cite id="aa-robotics-2026" />.
@@ -61,6 +63,8 @@ Agents can finish simple tabletop jobs, slowly. In Artificial Analysis's first t
 ## Agents write programs, call skills or train controllers
 
 The term covers three jobs. A coding agent writes a movement program. A planner calls trained skills, such as a grasp, and looks again after each one. A development agent builds and trains a separate controller between attempts.
+
+<LookAgain className="my-6" />
 
 The harness changes results as much as the model does. Across eight [simulated benchmarks](/data-hardware/robot-benchmarks/), the best tools depended on which model wrote the code and which controller ran it <Cite id="robot-harness-study-2026" />.
 

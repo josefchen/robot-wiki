@@ -63,6 +63,8 @@ seeAlso:
   - "frontier/generalization"
 ---
 
+import { HeadMotion } from '@/components/motion/scenes/head-motion';
+
 <Term id="egocentric-video">Egocentric video</Term> is first-person video of people working, filmed from head cameras or smart glasses and used as robot training data. It captures hands, objects and head motion in real homes and workplaces. It contains no robot actions and no contact force, so software or extra sensors must supply them <Cite id="forceband-2026" />.
 
 <Image id="egozero-smart-glasses-2025" />
@@ -86,6 +88,8 @@ Hands also differ from grippers. Because the openness of a hand holding an objec
 ## Three routes turn video into robot examples
 
 The most direct route treats the human wrist as the robot's. Software recovers the camera's path, uses it to separate hand motion from head motion, and outputs an <Term id="action-chunking">action chunk</Term> in nearly the same format a robot records <Cite id="human-to-robot-emergence-2025" />. EgoScale also [retargets](/rl-sim2real/motion-retargeting/) the fingers to a robot hand's joints <Cite id="egoscale-2026" />.
+
+<HeadMotion className="my-6" />
 
 A second route edits the picture. Masquerade paints out the person's arms and draws in a robot's, but it discards frames with fast motion or heavy occlusion because hand tracking fails there <Cite id="masquerade-2026" />.
 

@@ -48,6 +48,8 @@ seeAlso:
   - "classical/grasp-planning"
 ---
 
+import { Handoff } from '@/components/motion/scenes/handoff';
+
 <Term id="bimanual-manipulation">Bimanual manipulation</Term> is manipulation with two robot arms on one task, such as one hand holding, steadying or passing an object while the other acts on it. Most learned bimanual policies imitate <Term id="teleoperation">teleoperated</Term> demonstrations, recorded by a person moving leader arms that follower arms copy <Cite id="act-aloha-2023" />.
 
 ## Leader and follower arms record most demonstrations
@@ -84,6 +86,8 @@ ACT learned to open a translucent condiment cup from 10 minutes of demonstration
 ## Handoffs fail at the release
 
 A chunk recorded just before the second hand grips already contains the first hand opening. When a human-driven partner arm on a YAM robot paused for eight seconds, π0.5 began opening about 0.6 seconds into the pause, inside a 1.92-second chunk. Fermata-hold trains the waiting hand to keep its pose during such pauses. At normal pace both versions finished 40 of 60 attempts <Cite id="collaparte-2026" />.
+
+<Handoff className="my-6" />
 
 | Task with an eight-second pause | Original π0.5 | With Fermata-hold |
 | --- | ---: | ---: |

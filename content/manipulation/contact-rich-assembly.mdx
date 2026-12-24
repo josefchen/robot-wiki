@@ -52,6 +52,8 @@ seeAlso:
   - "manipulation/rl-finetuning"
 ---
 
+import { SpiralSearch } from '@/components/motion/scenes/spiral-search';
+
 Contact-rich manipulation is robot work in which parts must press and slide against each other to fit. Inserting a peg, driving a screw and mating a connector all count. A 1979 estimate put peg-in-hole insertion above 35 percent of assembly operations <Cite id="nist-peg-in-hole-2018" />. Compliance, force feedback or a learned policy corrects the error that position control leaves.
 
 <Image id="luo-nist-connector-insertion-2021" />
@@ -78,6 +80,8 @@ A tilted peg that touches the hole on both sides can fail in two ways. Wedging l
 The mechanical cure is a springy wrist called a remote center compliance, or RCC. It puts its center of compliance near the point of contact, so the part lines itself up with the hole <Cite id="ati-remote-compliance-nd" />. Whitney's 1982 paper explained the device and tested its force model against experiments <Cite id="whitney-quasi-static-1982" />.
 
 Software can provide the same give. Under [impedance or force control](/classical/control/), the arm presses lightly and traces a spiral until the peg drops in. NIST, the US standards institute, calls this common in industry. Its compliant arm had no failures in 60 insertions at each error level. The average spiral took 7 seconds when position errors had a standard deviation of 1 mm, and 37 at 2 mm <Cite id="nist-peg-in-hole-2018" />.
+
+<SpiralSearch className="my-6" />
 
 Force control can even seat a peg slightly larger than its hole. One controller did so on 20 of 20 tries, with plastic pegs that started within 0.1 mm of alignment <Cite id="feature-compliance-control-2021" />.
 

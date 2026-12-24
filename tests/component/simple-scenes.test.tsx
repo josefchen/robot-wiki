@@ -1,0 +1,101 @@
+import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
+import type { ComponentType } from 'react';
+import { beatProgress } from '@/components/motion/simple-scene';
+import type { SceneDefinition } from '@/components/motion/timeline';
+import { beatSpans, totalDuration } from '@/components/motion/timeline';
+import { SpotSpray, SPOT_SPRAY_SCENE, sprayerAt } from '@/components/motion/scenes/spot-spray';
+import { TwoFutures, TWO_FUTURES_SCENE } from '@/components/motion/scenes/two-futures';
+import { LayoutPrinter, LAYOUT_PRINTER_SCENE, printedAt } from '@/components/motion/scenes/layout-printer';
+import { NextView, NEXT_VIEW_SCENE, CAN, viewAt } from '@/components/motion/scenes/next-view';
+import { MapError, MAP_ERROR_SCENE } from '@/components/motion/scenes/map-error';
+import { FootImpact, FOOT_IMPACT_SCENE, legAt } from '@/components/motion/scenes/foot-impact';
+import { HeadMotion, HEAD_MOTION_SCENE, headAt } from '@/components/motion/scenes/head-motion';
+import { GelSkin, GEL_SKIN_SCENE, dotAt } from '@/components/motion/scenes/gel-skin';
+import { TruckDispatch, TRUCK_DISPATCH_SCENE, PLANS, leavesAt } from '@/components/motion/scenes/truck-dispatch';
+import { LookAgain, LOOK_AGAIN_SCENE, tripAt } from '@/components/motion/scenes/look-again';
+import { ReachBalance, REACH_BALANCE_SCENE, FOOT, bodyAt } from '@/components/motion/scenes/reach-balance';
+import { Handoff, HANDOFF_SCENE, handoffAt } from '@/components/motion/scenes/handoff';
+import { SpiralSearch, SPIRAL_SEARCH_SCENE, HOLE, spiralAt } from '@/components/motion/scenes/spiral-search';
+import { ClothUnfold, CLOTH_UNFOLD_SCENE, pleats } from '@/components/motion/scenes/cloth-unfold';
+import { ParkedOff, PARKED_OFF_SCENE, SHORT, robotAt } from '@/components/motion/scenes/parked-off';
+import { ThinWall, THIN_WALL_SCENE, WALL, positionsAt } from '@/components/motion/scenes/thin-wall';
+
+const SCENES: [SceneDefinition, ComponentType][] = [
+  [SPOT_SPRAY_SCENE, SpotSpray], [TWO_FUTURES_SCENE, TwoFutures], [LAYOUT_PRINTER_SCENE, LayoutPrinter],
+  [NEXT_VIEW_SCENE, NextView], [MAP_ERROR_SCENE, MapError], [FOOT_IMPACT_SCENE, FootImpact],
+  [HEAD_MOTION_SCENE, HeadMotion], [GEL_SKIN_SCENE, GelSkin], [TRUCK_DISPATCH_SCENE, TruckDispatch],
+  [LOOK_AGAIN_SCENE, LookAgain], [REACH_BALANCE_SCENE, ReachBalance], [HANDOFF_SCENE, Handoff],
+  [SPIRAL_SEARCH_SCENE, SpiralSearch], [CLOTH_UNFOLD_SCENE, ClothUnfold], [PARKED_OFF_SCENE, ParkedOff],
+  [THIN_WALL_SCENE, ThinWall],
+];
+
+afterEach(cleanup);
+
+describe('simple scenes', () => {
+  it.each(SCENES)('$id stays short and plain, and draws a finite last frame', (scene, Scene) => {
+    const count = (text: string) => text.split(/\s+/).length;
+    expect(count(scene.headline!)).toBeLessThanOrEqual(10);
+    expect(scene.beats.length).toBeLessThanOrEqual(3);
+    for (const beat of scene.beats) expect(count(beat.caption)).toBeLessThanOrEqual(25);
+    const total = totalDuration(beatSpans(scene.beats));
+    expect(total).toBeGreaterThanOrEqual(1500);
+    expect(total).toBeLessThanOrEqual(6000);
+    expect(beatProgress(scene, total)).toEqual(scene.beats.map(() => 1));
+    const { container } = render(<Scene />);
+    expect(screen.getByTestId('motion-caption')).toHaveTextContent(scene.beats.at(-1)!.caption);
+    expect(container.querySelector('[data-motion-stage]')!.innerHTML).not.toMatch(/NaN|Infinity|undefined/);
+  });
+});
+
+describe('each drawing shows what its caption says', () => {
+  it('sprays over weeds only', () => {
+    expect(sprayerAt([1, 0]).open).toBe(1);
+    expect(sprayerAt([1, 1 / 3]).open).toBe(0);
+    expect(sprayerAt([1, 1]).open).toBe(1);
+  });
+  it('uncovers the can only once the camera has moved', () => {
+    const reach = (move: number) => Math.max(...viewAt(move).hidden.map(([x]) => x));
+    expect(reach(0)).toBeGreaterThan(CAN.right);
+    expect(reach(1)).toBeLessThan(CAN.left);
+  });
+  it('tips when only the torso reaches and balances when the hips go back', () => {
+    const at = (...p: number[]) => bodyAt(p).weight[0];
+    expect(at(1, 0, 0)).toBeLessThan(FOOT.toe);
+    expect(at(1, 1, 0)).toBeGreaterThan(FOOT.toe);
+    expect(at(1, 1, 1)).toBeLessThan(FOOT.toe);
+    expect(at(1, 1, 1)).toBeGreaterThan(FOOT.heel);
+  });
+  it('uses the times in the warehouse table', () => {
+    expect(PLANS.map(leavesAt)).toEqual([18, 12]);
+  });
+  it('drops the box only on the early release', () => {
+    expect(handoffAt([1, 0, 0]).drop).toBeGreaterThan(0);
+    expect(handoffAt([1, 1, 1]).drop).toBe(0);
+    expect(handoffAt([1, 1, 0]).rightGap).toBeLessThan(handoffAt([1, 0.5, 0]).rightGap);
+  });
+  it('skips the wall at whole steps and stops at it when looking ahead', () => {
+    expect(positionsAt(1, false).at(-1)).toBeGreaterThan(WALL);
+    expect(positionsAt(1, true).at(-1)).toBeLessThan(WALL);
+  });
+  it('keeps the cloth the same length at every width', () => {
+    for (const share of [0.3, 0.6, 0.95]) {
+      const { across, up } = pleats(share);
+      expect(Math.hypot(across, up)).toBeCloseTo(280 / 12, 6);
+    }
+  });
+  it('repeats the same reach from the wrong parking spot', () => {
+    const taught = robotAt([1, 0, 0]);
+    const missed = robotAt([1, 1, 1]);
+    expect(missed.wrist).toEqual(taught.wrist);
+    expect(taught.base - missed.base).toBe(SHORT);
+  });
+  it('ends each search, print and trip where it should', () => {
+    expect(spiralAt(1)).toEqual(HOLE);
+    expect(printedAt(1).at).toEqual([240, 150]);
+    expect(tripAt(1).placed).toBe(true);
+    expect(headAt(0)[1]).toBeCloseTo(0, 6);
+    expect(dotAt([10, 0], 1, 0)[0]).toBeGreaterThan(10);
+    expect(legAt([1, 1], true).hip).toBeLessThan(legAt([1, 1], false).hip);
+  });
+});

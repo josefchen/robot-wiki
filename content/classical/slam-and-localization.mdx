@@ -71,6 +71,7 @@ seeAlso:
 ---
 
 import { Clip } from '@/components/motion/clip';
+import { MapError } from '@/components/motion/scenes/map-error';
 
 <Term id="slam">Simultaneous localization and mapping</Term> (SLAM) is the estimation of a robot's path and a map of unknown surroundings at the same time. A front end turns sensor data into constraints, and a back end solves for the most likely map and trajectory <Cite id="cadena-2016" />. Localization in a known map only matches new readings against a map built earlier.
 
@@ -79,6 +80,8 @@ import { Clip } from '@/components/motion/clip';
 ## SLAM couples the map to the position
 
 Two map estimates can share an error in the robot's position, and a stochastic map tracks that shared error as a correlation <Cite id="smith-1990" />. In a particle filter, each candidate path can instead carry its own <Term id="occupancy-grid">occupancy grid</Term> <Cite id="grisetti-gmapping-2007" />. Square Root SAM solves the trajectory and landmark map together as one sparse least-squares problem <Cite id="dellaert-kaess-2006" />.
+
+<MapError className="my-6" />
 
 Perseverance localizes in a known map by matching its panoramas to orbital images <Cite id="mars-global-localization-2026" />. A particle filter on [construction sites](/adjacent/construction-robots/) matches lidar scans to the building mesh <Cite id="mesh-mcl-construction-2026" />.
 

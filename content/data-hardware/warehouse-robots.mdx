@@ -46,6 +46,8 @@ seeAlso:
   - "manipulation/mobile-manipulation"
 ---
 
+import { TruckDispatch } from '@/components/motion/scenes/truck-dispatch';
+
 Warehouse robots move goods from storage to workstations and loading docks. A dispatcher assigns the jobs. A route planner works out where and when each robot can move. Sending the fastest robot for one box can delay the whole truck.
 
 ## Two robots, one truck
@@ -65,6 +67,8 @@ B can finish order 1 at tick 10 after six ticks on the road and four loading. A 
 | Robot A | 12 | 4 | 12 |
 
 **Sending A lets the truck leave six ticks earlier.** When B leaves for pickup 1, A has to drive all the way to the bay B just left. Leave B where it is and both robots save that trip.
+
+<TruckDispatch className="my-6" />
 
 <SelfCheck
   prompt="The aisle now opens at tick 2. Order 1 must be ready by tick 10. Which assignment lets the truck leave soonest?"

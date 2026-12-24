@@ -61,11 +61,15 @@ seeAlso:
   - "rl-sim2real/robot-simulators"
 ---
 
+import { ClothUnfold } from '@/components/motion/scenes/cloth-unfold';
+
 Deformable objects are things that change shape when a robot handles them, such as cloth, bags and cables. Robots now fold towels in working laundries, but mixed clothing remains hard. In a 2024 contest that allowed one grasp per trial, the winning team spread shirts and towels to 60% of full area on average <Cite id="cloth-competition-2025" />.
 
 ## Cloth has no joint list to track
 
 A robot arm's pose fits in a handful of joint angles. Cloth has infinite <Term id="degrees-of-freedom">degrees of freedom</Term>, so no short list of numbers describes its shape <Cite id="cloth-sim2real-gap-2023" />. Folds also cover one another, which makes the true shape hard to label from camera images <Cite id="cloth-review-2024" />.
+
+<ClothUnfold className="my-6" />
 
 That missing information costs performance. In many of SoftGym's simulated tasks, policies that learned from images did much worse than policies given the true state <Cite id="softgym-2020" />. A 2021 survey of over 100 studies says handling deformable objects takes a careful mix of learned and analytic methods <Cite id="deformable-survey-2021" />.
 

@@ -60,6 +60,7 @@ seeAlso:
   - "frontier/safety-and-assurance"
 ---
 
+import { FootImpact } from '@/components/motion/scenes/foot-impact';
 import { ResultTools } from '@/components/article/result-tools';
 
 Robot motors turn the joints of an arm or leg. A gearbox trades speed for torque, the turning force at a joint. Together the motor and gearbox form an actuator <Cite id="wensing-cheetah-actuator-2017" />. Start by calculating what the joint has to hold.
@@ -87,6 +88,8 @@ At 100 to 1, the motor turns 100 times for one joint revolution. The ratio also 
 ## Why MIT Cheetah used a low gear ratio
 
 The MIT Cheetah leg used a high-torque motor and one planetary gear stage with a 5.8 to 1 reduction. Less reflected inertia lets the foot yield on impact. The team estimated foot forces from motor currents <Cite id="wensing-cheetah-actuator-2017" />.
+
+<FootImpact className="my-6" />
 
 MIT’s smaller Mini Cheetah has 12 interchangeable motor modules, three per leg <Cite id="mit-mini-cheetah-2019" />. Its [running controller](/rl-sim2real/reward-design-mpc/) chooses how each leg moves.
 
