@@ -64,6 +64,7 @@ seeAlso:
 ---
 
 import { GripperFamilies } from '@/components/interactive/gripper-families';
+import { FinRay } from '@/components/motion/scenes/fin-ray';
 
 A gripper is the <Term id="end-effector">end effector</Term> a robot arm uses to hold an object. Most belong to four families: jaws squeeze, suction cups use a pressure difference, soft fingers bend around the object, and multi-finger hands enclose it. DROID, a robot-learning dataset from 13 institutions, used the same two-finger gripper on every arm <Cite id="droid-2024" />.
 
@@ -76,6 +77,8 @@ A jaw presses from two sides, and friction carries the weight. OnRobot rates its
 A suction cup holds with pressure times sealed area. At 0.6 bar below atmosphere, Schmalz gives a theoretical 69 newtons (N) for its 40 mm SAF cup on a dry, smooth surface <Cite id="schmalz-saf-40-datasheet-2026" />. Its sizing rule adds a safety factor of at least 1.5, or 2 for rough, oily or porous parts, and counts acceleration as extra load <Cite id="schmalz-holding-force-2026" />. At 1.5 the cup has 46 N left. Pulling straight up, that holds 4.7 kg still, or 3.1 kg while speeding up at 5 m/s². In the Berkeley trials suction failed 51 times: 22 on uneven surfaces, 12 when the seal broke under load and 10 on porous material <Cite id="sequential-failures-2020" />.
 
 A Fin Ray finger is a flexible triangle with crossbeams. It bends toward whatever pushes on it and wraps around the object. In a Tufts test, printed Fin Ray fingers held a 390 g cup of sand on average before it slipped, and a redesigned pair held 560 g <Cite id="crooks-fin-ray-2016" />. Other soft grippers bend silicone fingers with air pressure <Cite id="schmalz-mgrip-sheet-2024" />.
+
+<FinRay className="my-6" />
 
 A hand can enclose objects too wide for a jaw <Cite id="dexgraspnet-2-2024" /> and [turn them in its fingers](/frontier/dexterity/#in-hand-manipulation). OnRobot also sells gecko-style adhesive pads that lift up to 5 kg from flat, smooth, clean, dry surfaces <Cite id="onrobot-gecko-2026" />.
 

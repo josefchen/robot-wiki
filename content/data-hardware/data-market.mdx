@@ -112,6 +112,7 @@ seeAlso:
 ---
 
 import { DataPriceLadder } from '@/components/interactive/data-price-ladder';
+import { PaidHour } from '@/components/motion/scenes/paid-hour';
 
 The robot data market sells recorded demonstrations for training robot policies: <Term id="teleoperation">teleoperation</Term> runs on real robots, handheld-gripper recordings and first-person video of people at work. Sellers price by the recorded, accepted or operator hour. In China an hour of real-robot data sells for RMB 500 to 1,000 <Cite id="yicai-mifeng-2026" /> <Cite id="jiazi-data-collection-2026" /> <Cite id="huxiu-collection-centers-2026" />.
 
@@ -166,6 +167,8 @@ Stereo video ready to ship is scarce; one alternative is [building a collection 
 ## Buyers pay for accepted hours
 
 A lab can pay an operator for a whole shift and sell only the footage that passes review. In Michelle Sun's example, the operator costs \$30 an hour and records for 60% of the shift. If 80% of the footage passes, each paid hour produces 0.48 accepted hours. Dividing \$30 by 0.48 gives **\$62.50 in labor per accepted hour** <Cite id="sun-robot-data-economics-2026" />.
+
+<PaidHour className="my-6" />
 
 Over 25 delivery weeks, NVIDIA's Human-1M collection accepted 561,000 hours and rejected 461,000 hours of submissions <Cite id="human-1m-100k-2026" />.
 

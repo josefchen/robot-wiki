@@ -20,6 +20,16 @@ import { SpiralSearch, SPIRAL_SEARCH_SCENE, HOLE, spiralAt } from '@/components/
 import { ClothUnfold, CLOTH_UNFOLD_SCENE, coverageAt } from '@/components/motion/scenes/cloth-unfold';
 import { ParkedOff, PARKED_OFF_SCENE, SHORT, CAN_WIDTH, gripAt, robotAt } from '@/components/motion/scenes/parked-off';
 import { ThinWall, THIN_WALL_SCENE, WALL, positionsAt } from '@/components/motion/scenes/thin-wall';
+import { FinRay, FIN_RAY_SCENE, ballX, faceAt, fingerBend, stripBend } from '@/components/motion/scenes/fin-ray';
+import { SameMiss, SAME_MISS_SCENE, MARKS, MM, TARGET, penAt } from '@/components/motion/scenes/same-miss';
+import { GearPlay, GEAR_PLAY_SCENE, FREE, gearsAt } from '@/components/motion/scenes/gear-play';
+import { VanWaits, VAN_WAITS_SCENE, ALONE, ROBOT, stopTime } from '@/components/motion/scenes/van-waits';
+import { SpoonDrop, SPOON_DROP_SCENE, FLOAT, heightAt } from '@/components/motion/scenes/spoon-drop';
+import { TwoCups, TWO_CUPS_SCENE, cupsAt } from '@/components/motion/scenes/two-cups';
+import { PaidHour, PAID_HOUR_SCENE, ACCEPTED } from '@/components/motion/scenes/paid-hour';
+import { ThreeClips, THREE_CLIPS_SCENE, clipAt } from '@/components/motion/scenes/three-clips';
+import { SameCommand, SAME_COMMAND_SCENE, commandAt } from '@/components/motion/scenes/same-command';
+import { ImaginedPushes, IMAGINED_PUSHES_SCENE, CHOSEN, ENDS, missOf } from '@/components/motion/scenes/imagined-pushes';
 
 const SCENES: [SceneDefinition, ComponentType][] = [
   [SPOT_SPRAY_SCENE, SpotSpray], [TWO_FUTURES_SCENE, TwoFutures], [LAYOUT_PRINTER_SCENE, LayoutPrinter],
@@ -27,7 +37,9 @@ const SCENES: [SceneDefinition, ComponentType][] = [
   [HEAD_MOTION_SCENE, HeadMotion], [GEL_SKIN_SCENE, GelSkin], [TRUCK_DISPATCH_SCENE, TruckDispatch],
   [LOOK_AGAIN_SCENE, LookAgain], [REACH_BALANCE_SCENE, ReachBalance], [HANDOFF_SCENE, Handoff],
   [SPIRAL_SEARCH_SCENE, SpiralSearch], [CLOTH_UNFOLD_SCENE, ClothUnfold], [PARKED_OFF_SCENE, ParkedOff],
-  [THIN_WALL_SCENE, ThinWall],
+  [THIN_WALL_SCENE, ThinWall], [FIN_RAY_SCENE, FinRay], [SAME_MISS_SCENE, SameMiss], [GEAR_PLAY_SCENE, GearPlay],
+  [VAN_WAITS_SCENE, VanWaits], [SPOON_DROP_SCENE, SpoonDrop], [TWO_CUPS_SCENE, TwoCups], [PAID_HOUR_SCENE, PaidHour],
+  [THREE_CLIPS_SCENE, ThreeClips], [SAME_COMMAND_SCENE, SameCommand], [IMAGINED_PUSHES_SCENE, ImaginedPushes],
 ];
 
 afterEach(cleanup);
@@ -101,5 +113,48 @@ describe('each drawing shows what its caption says', () => {
     expect(headAt(0)[1]).toBeCloseTo(0, 6);
     expect(dotAt([10, 0], 1, 0)[0]).toBeGreaterThan(10);
     expect(legAt([1, 1], true).hip).toBeLessThan(legAt([1, 1], false).hip);
+  });
+  it('bends the strip away from the ball and the Fin Ray tip toward it', () => {
+    expect(stripBend(1, 1)).toBeLessThan(0);
+    expect(fingerBend(1, 1)).toBeGreaterThan(0);
+    expect(stripBend(0.5, 1)).toBeCloseTo(fingerBend(0.5, 1), 6);
+    expect(ballX(faceAt(0, fingerBend, 1))).toBeLessThan(ballX(faceAt(0, fingerBend, 0)));
+  });
+  it('keeps the marks within 1 mm of each other and 5 to 8 mm from the target', () => {
+    const apart = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0] - b[0], a[1] - b[1]) / MM;
+    for (const mark of MARKS) {
+      for (const other of MARKS) expect(apart(mark, other)).toBeLessThanOrEqual(1);
+      expect(apart(mark, TARGET)).toBeGreaterThanOrEqual(5);
+      expect(apart(mark, TARGET)).toBeLessThanOrEqual(8);
+    }
+    expect(penAt(1).made).toBe(MARKS.length);
+  });
+  it('holds the arm still through the gap, then keeps the same lag', () => {
+    expect(gearsAt([1, 0]).arm).toBe(0);
+    for (const follow of [0, 0.5, 1]) {
+      const { asked, arm } = gearsAt([1, follow]);
+      expect(asked - arm).toBeCloseTo(FREE / 2, 6);
+    }
+  });
+  it('uses the article\'s delivery times, clip counts and hours', () => {
+    expect(ROBOT.map((trip) => stopTime(trip) - ALONE)).toEqual([-35, 5]);
+    expect(11154 / 3718).toBe([0, 1, 2].filter((i) => clipAt(1, i) === 1).length);
+    expect(30 / ACCEPTED).toBeCloseTo(62.5, 6);
+  });
+  it('drops the spoon onto the dishes and lifts only the left cup', () => {
+    expect(heightAt(0)).toBe(FLOAT);
+    expect(heightAt(1)).toBe(0);
+    expect(cupsAt([1, 1, 0])).toMatchObject({ left: 0, right: 0 });
+    expect(cupsAt([1, 1, 1]).left).toBeGreaterThan(0);
+    expect(cupsAt([1, 1, 1]).right).toBe(0);
+  });
+  it('moves only the touched block, and makes the push that ends nearest', () => {
+    for (const p of [[1, 0], [1, 1]]) {
+      const { hand, raised, lowered } = commandAt(p);
+      expect(raised).toBe(0);
+      expect(lowered).toBe(hand);
+      expect(hand).not.toBe(0);
+    }
+    expect(missOf(ENDS[CHOSEN])).toBe(Math.min(...ENDS.map(missOf)));
   });
 });

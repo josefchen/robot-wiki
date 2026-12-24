@@ -50,6 +50,8 @@ seeAlso:
   - "data-hardware/industrial-deployment"
 ---
 
+import { VanWaits } from '@/components/motion/scenes/van-waits';
+
 A quadruped robot is a robot that walks on four legs, such as Boston Dynamics' Spot, ANYbotics' ANYmal and Unitree's Go2. Counterpoint counted 46,000 shipped in 2025 and IDC about 58,000 <Cite id="counterpoint-quadruped-h1-2026" /> <Cite id="idc-quadruped-1h26-deep-2026" />. In IDC's first-half 2026 count, consumer and research models are about 60% of units, but industrial models earn over two-thirds of revenue <Cite id="idc-quadruped-1h26-deep-2026" />.
 
 <Image id="spot-boston-dynamics-2023" />
@@ -108,6 +110,8 @@ Suppose a driver's round trips to two houses take 90 and 60 seconds, 150 in all.
 | 130 s | 25 + 130 = 155 s | 5 s slower |
 
 The van waits for both to return, so a 125-second robot trip breaks even. A labor comparison must also count route mapping and [operator help](/frontier/reliability-gap/#operator-queue).
+
+<VanWaits className="my-6" />
 
 ## Police, soldiers, labs and consumers buy the rest
 

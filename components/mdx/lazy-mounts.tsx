@@ -437,6 +437,36 @@ export const ParkedOff = dynamic(() =>
 export const ThinWall = dynamic(() =>
   import('@/components/motion/scenes/thin-wall').then((m) => m.ThinWall),
 );
+export const FinRay = dynamic(() =>
+  import('@/components/motion/scenes/fin-ray').then((m) => m.FinRay),
+);
+export const SameMiss = dynamic(() =>
+  import('@/components/motion/scenes/same-miss').then((m) => m.SameMiss),
+);
+export const GearPlay = dynamic(() =>
+  import('@/components/motion/scenes/gear-play').then((m) => m.GearPlay),
+);
+export const VanWaits = dynamic(() =>
+  import('@/components/motion/scenes/van-waits').then((m) => m.VanWaits),
+);
+export const SpoonDrop = dynamic(() =>
+  import('@/components/motion/scenes/spoon-drop').then((m) => m.SpoonDrop),
+);
+export const TwoCups = dynamic(() =>
+  import('@/components/motion/scenes/two-cups').then((m) => m.TwoCups),
+);
+export const PaidHour = dynamic(() =>
+  import('@/components/motion/scenes/paid-hour').then((m) => m.PaidHour),
+);
+export const ThreeClips = dynamic(() =>
+  import('@/components/motion/scenes/three-clips').then((m) => m.ThreeClips),
+);
+export const SameCommand = dynamic(() =>
+  import('@/components/motion/scenes/same-command').then((m) => m.SameCommand),
+);
+export const ImaginedPushes = dynamic(() =>
+  import('@/components/motion/scenes/imagined-pushes').then((m) => m.ImaginedPushes),
+);
 
 // The clip player: no scene model or rAF loop, just a native video under
 // the instrument chrome; still its own chunk so a page with no clip

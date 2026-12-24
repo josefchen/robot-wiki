@@ -56,6 +56,7 @@ seeAlso:
 ---
 
 import { AppearancePhysicsPush } from '@/components/interactive/appearance-physics-push';
+import { SpoonDrop } from '@/components/motion/scenes/spoon-drop';
 
 Generative simulation uses AI models to write parts of a [simulator](/rl-sim2real/robot-simulators/), such as scenes, tasks, objects and rewards, while a physics engine computes the motion <Cite id="robogen-2024" />. The engine is itself a hand-built <Term id="world-model">world model</Term> <Cite id="worldlabs-taxonomy-2026" />. A 2026 survey describes the field moving "from visual realism toward interaction readiness" <Cite id="3d-gen-embodied-survey-2026" />.
 
@@ -128,6 +129,8 @@ RoboRender re-renders simulation videos while keeping geometry, robot motion and
 ## Generated content still needs physical and human checks
 
 A spoon can look right in a photograph while its reconstructed handle floats above a dish. On release, gravity exposes the gap. Incorrect scale or overlapping collision shapes can also change what the robot hits <Cite id="physx-3d-2025" /> <Cite id="worldlabs-taxonomy-2026" />.
+
+<SpoonDrop className="my-6" />
 
 <span id="what-is-holding-up-the-spoon" />
 ### Inferred supports keep reconstructed objects in place

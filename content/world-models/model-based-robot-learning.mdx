@@ -62,6 +62,7 @@ seeAlso:
 
 import { ExcavatorPractice } from '@/components/interactive/excavator-practice';
 import { ModelBasedLoop } from '@/components/interactive/model-based-loop';
+import { SameCommand } from '@/components/motion/scenes/same-command';
 
 Model-based robot learning teaches a robot how the world responds to its actions, then uses that model to plan, to practice in imagination, or both <Cite id="mbrl-survey-2020" />. It saves real robot time, which is slow, costly and sometimes unsafe.
 
@@ -100,6 +101,8 @@ The loop predicts what candidate actions would do, scores the outcomes, acts, ob
 ## Two predictions should differ only when real outcomes differ
 
 A gripper out of reach leaves a block still under a left or a right command, so identical predictions are correct. In contact, the block moves opposite ways, and a model that predicts no motion, or swaps the directions, sends the planner wrong.
+
+<SameCommand className="my-6" />
 
 On hardware, one trial cannot show what the unchosen command would have done. WhatIf (2026) clones a simulator state and its random seed before trying each command <Cite id="whatif-2026" />. In simulated pushing and peg insertion, models with similar errors on ordinary trajectories differed in how well they predicted the response to a changed action <Cite id="wm-action-consequences-2026" />.
 

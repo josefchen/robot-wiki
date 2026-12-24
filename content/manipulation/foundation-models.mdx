@@ -50,6 +50,9 @@ seeAlso:
   - "manipulation/generalist-policies"
   - "data-hardware/data-bottleneck"
 ---
+
+import { TwoCups } from '@/components/motion/scenes/two-cups';
+
 A robot foundation model is pretrained on broad data so that what it learns carries over to new tasks <Cite id="bommasani-foundation-models-2021" />. The data can include web images and text, robot recordings and human video. A new task is taught either by prompting the model with a short demonstration or by fine-tuning its weights <Cite id="gen-1-5-2026" />.
 
 <Image id="robocat-embodiments-2023" />
@@ -91,6 +94,8 @@ How a model is fine-tuned matters too. On four simulated [LIBERO](/data-hardware
 ## Memory lets a policy use the past
 
 A policy that sees only the current observation often fails tasks that depend on something seen earlier <Cite id="ecomem-2026" />.
+
+<TwoCups className="my-6" />
 
 | Model | Memory | Result |
 | --- | --- | --- |
