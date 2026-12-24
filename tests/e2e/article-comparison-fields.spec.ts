@@ -21,6 +21,10 @@ const comparisons = [
   ['/manipulation/contact-rich-assembly/', 'Compare insertion results by'],
   ['/adjacent/agricultural-robots/', 'Compare harvesting trials by'],
   ['/adjacent/construction-robots/', 'Compare construction robots by'],
+  ['/data-hardware/robot-computers/', 'Compare robot computers by'],
+  ['/data-hardware/lerobot/', 'Compare LeRobot releases by'],
+  ['/data-hardware/robot-hands-and-grippers/', 'Compare grippers by'],
+  ['/data-hardware/egocentric-video/', 'Compare video collections by'],
 ] as const;
 
 test.describe('Reading comparative results on a phone without scripting', () => {

@@ -104,6 +104,8 @@ Memory figures are Hugging Face's rough estimates for training at batch size 8 <
 
 ## Releases 0.4.0, 0.5.0, 0.6.0 and 0.7.0 each broke older setups
 
+<ColumnComparison label="Compare LeRobot releases by" initial="What broke">
+
 | Release | Month | What broke | Main additions | Dataset format |
 | --- | --- | --- | --- | --- |
 | Before 0.3.2 | To July 2025 | 1.6 datasets needed conversion <Cite id="lerobot-dataset-v2-0-2024" /> | No GitHub release <Cite id="lerobot-releases-2026" /> | 2.0 from November 2024 <Cite id="lerobot-dataset-v2-0-2024" />, 2.1 from February 2025 <Cite id="lerobot-dataset-v2-1-2025" /> |
@@ -117,6 +119,8 @@ Memory figures are Hugging Face's rough estimates for training at batch size 8 <
 | 0.7.0 | November 2026 | `async_inference` removed; Trackio replaced Weights & Biases <Cite id="lerobot-v0-7-0-notes-2026" /> | Typed commands during rollout, remote inference <Cite id="lerobot-v0-7-2026" /> | 3.0 |
 | 0.7.1 | December 2026 | Reachy 2 removed; Trackio on by default <Cite id="lerobot-v0-7-1-2026" /> | Praxis-1 and NAT policies <Cite id="lerobot-v0-7-1-2026" /> | 3.0 <Cite id="lerobot-dataset-v3-docs-2026" /> |
 
+</ColumnComparison>
+
 Patch releases 0.3.3, 0.4.1, 0.5.1 and 0.6.1 are left out. GitHub has no 0.1 or 0.2 release or tag <Cite id="lerobot-releases-2026" />. The Python Package Index jumps from a 0.1.0 upload in March 2024 to 0.3.2 <Cite id="lerobot-pypi-2026" />. Arm recordings made before the June 2025 calibration change replay incorrectly unless converted <Cite id="lerobot-backward-compatibility-2026" />.
 
 ## π0.5 led three outside benchmarks on the SO-101
@@ -125,13 +129,13 @@ Hugging Face's own SmolVLA tests used 50 demonstrations per task, with partial c
 
 Outside groups used other tasks and scoring, so only comparisons within a row are fair. ArmnetBench shares an author with a Hugging Face post on community datasets <Cite id="lerobot-community-datasets-2025" />.
 
-| Outside test on SO-101 arms | Demonstrations and trials | π0.5 | ACT | SmolVLA |
-| --- | --- | --- | --- | --- |
-| ArmnetBench, 12 tasks <Cite id="armnetbench-2026" /> | 50 and about 30 per task | 47.6% | 19.2% | 15.0% |
-| Yu and Qiu, four tasks <Cite id="so101-failure-recovery-2026" /> | 100 and 20 per task | 56.25% | 33.75% | 32.5% |
-| VLA-REPLICA, ten tasks <Cite id="vla-replica-2026" /> | 50 and 15 per task | 53% | 21% | 29% |
-| One pick-and-place task <Cite id="so101-demo-scaling-2026" /> | 12 and 40 | 16 of 40 | 1 of 40 | Not tested |
-| The same task <Cite id="so101-demo-scaling-2026" /> | 100 and 40 | 30 of 40 | 37 of 40 | Not tested |
+| Outside test on SO-101 arms | π0.5 | ACT | SmolVLA |
+| --- | --- | --- | --- |
+| ArmnetBench: 12 tasks, each with 50 demonstrations and about 30 trials <Cite id="armnetbench-2026" /> | 47.6% | 19.2% | 15.0% |
+| Yu and Qiu: four tasks, each with 100 demonstrations and 20 trials <Cite id="so101-failure-recovery-2026" /> | 56.25% | 33.75% | 32.5% |
+| VLA-REPLICA: ten tasks, each with 50 demonstrations and 15 trials <Cite id="vla-replica-2026" /> | 53% | 21% | 29% |
+| One pick-and-place task: 12 demonstrations, 40 trials <Cite id="so101-demo-scaling-2026" /> | 16 of 40 | 1 of 40 | Not tested |
+| The same task: 100 demonstrations, 40 trials <Cite id="so101-demo-scaling-2026" /> | 30 of 40 | 37 of 40 | Not tested |
 
 <Image id="vla-replica-so101-light-box-2026" />
 
