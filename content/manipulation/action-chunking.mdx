@@ -32,7 +32,7 @@ citations:
   - lerobot-rtc-docs
   - lerobot-act-docs-2026
   - lerobot-act-config-2026
-  - cowling-validation-loss-2026
+  - validation-loss-real-robot-2026
   - fit-execution-length-2026
   - a2c2-2025
   - remac-2026
@@ -99,7 +99,7 @@ Mobile ALOHA put the recipe on a wheeled [two-arm robot](/manipulation/bimanual-
 
 `lerobot-train --policy.type=act` trains ACT on a LeRobot dataset <Cite id="lerobot-act-docs-2026" />. By default it predicts 100 moves and executes all 100. At 30 moves per second, the robot runs 3.3 seconds without using a new image. Lowering `n_action_steps` makes it look sooner. Temporal ensembling is off, and turning it on requires `n_action_steps` of 1 <Cite id="lerobot-act-config-2026" />.
 
-On an SO-101 arm with LeRobot's default recipe, ACT put the right ball in a basket in 1 of 40 runs after 12 demonstrations and 37 of 40 after 100 <Cite id="cowling-validation-loss-2026" />.
+On an SO-101 arm with LeRobot's default recipe, ACT put the right ball in a basket in 1 of 40 runs after 12 demonstrations and 37 of 40 after 100 <Cite id="validation-loss-real-robot-2026" />.
 
 ## Chunk size trades error against reaction time
 

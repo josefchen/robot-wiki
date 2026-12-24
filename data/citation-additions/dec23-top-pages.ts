@@ -50,12 +50,6 @@ export const ADDITIONS: Citation[] = [
     authors: ['Human Motion Data'], year: 2026, venue: 'Company catalog', accessedOn: '2026-12-23',
     url: 'https://humanmotiondata.com/', type: 'docs',
   },
-  // Dataset card: "30,120 hours of RGB + IMU from 24,333 contributors", CC BY 4.0, 84% trade or business work.
-  {
-    id: 'hubego-card-2026', title: 'HubEgo-100K dataset card',
-    authors: ['HubLabs'], year: 2026, venue: 'Hugging Face', accessedOn: '2026-12-23',
-    url: 'https://huggingface.co/datasets/HubLabs/HubEgo-100K', type: 'docs',
-  },
   // Dataset card: "5,025 recorded hours from 44 physical robots at five collection sites"; "research and
   // development use only, no commercial resale, and no redistribution of the dataset, derivative datasets,
   // or derivative models".
@@ -210,13 +204,6 @@ export const ADDITIONS: Citation[] = [
     id: 'lerobot-act-config-2026', title: 'LeRobot v0.7.1: ACT configuration',
     authors: ['Hugging Face'], year: 2026, venue: 'GitHub',
     url: 'https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/policies/act/configuration_act.py', type: 'docs',
-  },
-  // Section 5.1: ACT on an SO-101, 1 of 40 rollouts with 12 demonstrations and 37 of 40 with 100.
-  {
-    id: 'cowling-validation-loss-2026',
-    title: 'Does Validation Loss Predict Real-Robot Success? Evidence from Four Imitation-Learning Policies on a Low-Cost Arm',
-    authors: ['Simon Cowling'], year: 2026, venue: 'arXiv preprint', arxiv: '2611.00283',
-    url: 'https://arxiv.org/abs/2611.00283', type: 'paper',
   },
   // Table 4: ACT on a UR7e with an 8-step (0.4 s) injected delay, 90 trials per method: 54.4% by default,
   // 42.2% with temporal ensembling.

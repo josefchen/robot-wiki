@@ -301,6 +301,7 @@ export const ADDITIONS: Citation[] = [
     year: 2026, accessedOn: '2026-12-23', venue: 'openDemocracy, republished by Truthout', type: 'press',
     url: 'https://truthout.org/articles/indian-workers-are-resisting-efforts-to-train-their-ai-robot-replacements/',
   },
+  // Dataset card: "30,120 hours of RGB + IMU from 24,333 contributors", CC BY 4.0, 84% trade or business work.
   {
     id: 'hubego-card-2026',
     title: 'HubLabs/HubEgo-100K (dataset card)',
@@ -510,6 +511,7 @@ export const ADDITIONS: Citation[] = [
     year: 2026, venue: 'arXiv preprint', type: 'paper', arxiv: '2605.20774',
     url: 'https://arxiv.org/abs/2605.20774',
   },
+  // Section 5.1: ACT on an SO-101, 1 of 40 rollouts with 12 demonstrations and 37 of 40 with 100.
   {
     id: 'validation-loss-real-robot-2026',
     title: 'Does Validation Loss Predict Real-Robot Success? Evidence from Four Imitation-Learning Policies on a Low-Cost Arm',
