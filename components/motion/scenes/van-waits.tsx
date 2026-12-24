@@ -49,13 +49,14 @@ function Driver({ x, y }: { x: number; y: number }) {
     </Ink>
   );
 }
-function RobotDog({ x, y }: { x: number; y: number }) {
+/** It carries the parcel out, leaves it at the door, and turns around to walk home. */
+function RobotDog({ x, y, home }: { x: number; y: number; home: boolean }) {
   return (
-    <Ink transform={`translate(${r(x)} ${y})`}>
+    <Ink transform={`translate(${r(x)} ${y}) scale(${home ? -1 : 1} 1)`}>
       <path d="M-10 4 L-14 10 L-10 17 M8 4 L4 10 L8 17" fill="none" />
       <rect x={-14} y={-3} width={26} height={8} rx={3} />
       <rect x={12} y={-7} width={8} height={7} rx={2} />
-      <rect x={-8} y={-11} width={13} height={8} />
+      {home ? null : <rect x={-8} y={-11} width={13} height={8} />}
     </Ink>
   );
 }
@@ -77,7 +78,8 @@ function draw(p: readonly number[]) {
             <House y={top + 39} />
             <Van y={top + 6} />
             <Driver x={x(DRIVER)} y={top + 4} />
-            <RobotDog x={x(trip)} y={top + 44} />
+            <RobotDog x={x(trip)} y={top + 44} home={seconds >= LOAD + trip / 2} />
+            {seconds >= LOAD + trip / 2 ? <Ink><rect x={258} y={top + 53} width={13} height={8} /></Ink> : null}
             <Label x={312} y={top + 26} anchor="start">{`${Math.round(Math.min(seconds, end))} seconds`}</Label>
             {done ? <Label x={312} y={top + 44} anchor="start" accent={i === 1}>{`${Math.abs(ALONE - end)} ${end < ALONE ? 'sooner' : 'later'}`}</Label> : null}
             {!done && seconds > LOAD + DRIVER ? <Label x={NEAR + 14} y={top + 8} anchor="start" accent>waiting</Label> : null}

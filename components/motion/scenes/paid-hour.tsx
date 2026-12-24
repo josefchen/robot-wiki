@@ -10,7 +10,7 @@ export const PAID_HOUR_SCENE: SceneDefinition = {
   headline: 'One paid hour leaves about 29 usable minutes',
   beats: [
     { id: 'record', duration: 'long', caption: 'The operator is paid for the hour but records for 60% of it.' },
-    { id: 'accept', duration: 'long', caption: 'Review passes 80% of that, so $30 an hour becomes $62.50 per accepted hour.' },
+    { id: 'accept', duration: 'long', caption: 'Review passes 80% of the recording, so $30 an hour becomes $62.50 in labor per accepted hour.' },
   ],
 };
 
@@ -28,7 +28,7 @@ function Bar({ row, from, to, p, label, accent = false }: { row: number; from: n
     <g opacity={r(Math.min(1, p * 6))}>
       <rect x={LEFT} y={r(y)} width={WIDTH * from} height={28} fill="none" stroke={INK} strokeWidth={1} strokeDasharray="4 4" />
       <rect x={LEFT} y={r(y)} width={r(WIDTH * share)} height={28} fill={accent ? ACCENT : LIGHT} stroke={INK} strokeWidth={1.5} />
-      <g opacity={r(Math.max(0, p * 4 - 3))}>
+      <g opacity={r(Math.max(0, p * 8 - 7))}>
         <Label x={LEFT - 10} y={y + 18} anchor="end">{label}</Label>
         <Label x={LEFT + WIDTH * (accent ? from : to) + 8} y={y + 18} anchor="start" accent={accent}>{`${Math.round(60 * to)} minutes`}</Label>
       </g>

@@ -32,7 +32,7 @@ function draw(p: readonly number[]) {
         <g key={name}>
           <Floor y={TABLE} from={x - 80} to={x + 80} />
           <rect x={x - SIZE / 2} y={TABLE - SIZE} width={SIZE} height={SIZE} fill="none" stroke={GREY} strokeWidth={1.25} strokeDasharray="4 3" />
-          <rect x={r(x + moved - SIZE / 2)} y={TABLE - SIZE} width={SIZE} height={SIZE} fill={LIGHT} stroke={moved ? ACCENT : INK} strokeWidth={moved ? 2 : 1.5} />
+          <rect x={r(x + moved - SIZE / 2)} y={TABLE - SIZE} width={SIZE} height={SIZE} fill={moved ? ACCENT : LIGHT} stroke={INK} strokeWidth={1.5} />
           <Hand x={x + hand} y={tip} angle={90} gap={SIZE} stem={30} />
           <Label x={x} y={TABLE + 22}>{name}</Label>
         </g>
