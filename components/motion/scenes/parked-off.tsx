@@ -10,7 +10,7 @@ export const PARKED_OFF_SCENE: SceneDefinition = {
   title: 'A base parked off its mark',
   headline: 'Park a little off, and the same reach misses',
   beats: [
-    { id: 'taught', duration: 'long', caption: 'From the spot where it was taught, the arm reaches the cup.' },
+    { id: 'taught', duration: 'long', caption: 'From the spot where it was taught, the arm reaches the can.' },
     { id: 'back', duration: 'long', caption: 'Next time, the base stops a little short.' },
     { id: 'miss', duration: 'long', caption: 'The arm repeats the same motion, and the hand closes on air.' },
   ],
@@ -36,6 +36,13 @@ export function robotAt([taught, back, miss]: readonly number[]) {
   const down = Math.max(0, (reach - 0.6) / 0.4);
   const leave = Math.max(0, (back - 0.4) / 0.6);
   return { base: PARKED - SHORT * leave, wrist: { x: REST.x + (REACH.x - REST.x) * across, y: REST.y + (REACH.y - REST.y) * down }, reach };
+}
+
+export const CAN_WIDTH = 18;
+/** The finger opening: it stops on the can when it holds it, and closes further on air. */
+export function gripAt(p: readonly number[]) {
+  const closed = Math.max(0, (robotAt(p).reach - 0.85) / 0.15);
+  return 32 - (p[2] > 0 ? 24 : 32 - CAN_WIDTH) * closed;
 }
 
 function Robot({ base, wrist, gap, ghost = false }: { base: number; wrist: { x: number; y: number }; gap: number; ghost?: boolean }) {
@@ -73,9 +80,9 @@ function Robot({ base, wrist, gap, ghost = false }: { base: number; wrist: { x: 
 }
 
 function draw(p: readonly number[]) {
-  const { base, wrist, reach } = robotAt(p);
-  const closed = Math.max(0, (reach - 0.85) / 0.15);
-  const gap = 32 - (p[1] > 0 ? 24 : 14) * closed;
+  const { base, wrist } = robotAt(p);
+  const gap = gripAt(p);
+  const missed = Math.max(0, p[2] * 5 - 4);
   const tip = base + REACH.x;
   return (
     <>
@@ -87,8 +94,8 @@ function draw(p: readonly number[]) {
         <path d={`M${CUP_X - 9} 92 H${CUP_X + 9} V124 H${CUP_X - 9} Z M${CUP_X - 9} 97 H${CUP_X + 9}`} />
       </Ink>
       <Robot base={base} wrist={wrist} gap={gap} />
-      <path d={`M${r(tip + 14)} 108 H${CUP_X - 13} m-6 -4 l6 4 l-6 4`} fill="none" stroke={ACCENT} strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" opacity={r(p[2])} />
-      <Label x={CUP_X + 20} y={106} anchor="start" accent opacity={p[2]}>missed</Label>
+      <path d={`M${r(tip + 14)} 108 H${CUP_X - 13} m-6 -4 l6 4 l-6 4`} fill="none" stroke={ACCENT} strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" opacity={r(missed)} />
+      <Label x={CUP_X + 20} y={106} anchor="start" accent opacity={missed}>missed</Label>
     </>
   );
 }

@@ -18,7 +18,7 @@ import { ReachBalance, REACH_BALANCE_SCENE, FOOT, bodyAt } from '@/components/mo
 import { Handoff, HANDOFF_SCENE, handoffAt } from '@/components/motion/scenes/handoff';
 import { SpiralSearch, SPIRAL_SEARCH_SCENE, HOLE, spiralAt } from '@/components/motion/scenes/spiral-search';
 import { ClothUnfold, CLOTH_UNFOLD_SCENE, coverageAt } from '@/components/motion/scenes/cloth-unfold';
-import { ParkedOff, PARKED_OFF_SCENE, SHORT, robotAt } from '@/components/motion/scenes/parked-off';
+import { ParkedOff, PARKED_OFF_SCENE, SHORT, CAN_WIDTH, gripAt, robotAt } from '@/components/motion/scenes/parked-off';
 import { ThinWall, THIN_WALL_SCENE, WALL, positionsAt } from '@/components/motion/scenes/thin-wall';
 
 const SCENES: [SceneDefinition, ComponentType][] = [
@@ -91,6 +91,8 @@ describe('each drawing shows what its caption says', () => {
     const missed = robotAt([1, 1, 1]);
     expect(missed.wrist).toEqual(taught.wrist);
     expect(taught.base - missed.base).toBe(SHORT);
+    for (const back of [0, 0.01, 0.2, 0.5, 1]) expect(gripAt([1, back, 0])).toBeGreaterThanOrEqual(CAN_WIDTH);
+    expect(gripAt([1, 1, 1])).toBeLessThan(CAN_WIDTH);
   });
   it('ends each search, print and trip where it should', () => {
     expect(spiralAt(1)).toEqual(HOLE);

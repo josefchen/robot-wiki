@@ -45,7 +45,7 @@ function draw(p: readonly number[]) {
       <Floor y={FLOOR} />
       <Leg x={110} {...legAt(p, true)} />
       <Leg x={290} {...legAt(p, false)} />
-      <g stroke={ACCENT} strokeWidth={2} strokeLinecap="round" opacity={r(p[1])}>
+      <g stroke={ACCENT} strokeWidth={2} strokeLinecap="round" opacity={r(Math.min(1, p[1] * 50))}>
         <path d={`M308 ${FLOOR - 8} l16 -7 M306 ${FLOOR - 16} l11 -13 M272 ${FLOOR - 8} l-16 -7 M274 ${FLOOR - 16} l-11 -13`} />
       </g>
       <Label x={110} y={198}>low gear ratio</Label>
