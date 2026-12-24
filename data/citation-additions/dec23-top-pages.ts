@@ -221,15 +221,4 @@ export const ADDITIONS: Citation[] = [
     authors: ['NVIDIA'], year: 2026, venue: 'NVIDIA Research',
     url: 'https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf', type: 'paper',
   },
-  // Counts checked against the study's public table: 350 messages said the job
-  // was done, 47 of those jobs had failed. The author proposed this source.
-  {
-    id: 'ternfield-job-reports-2026',
-    title: 'How often is a model\'s "job done" report true?',
-    authors: ['Ternfield Robotics'],
-    year: 2026,
-    venue: 'Ternfield Robotics, 21 December 2026',
-    url: 'https://www.ternfieldrobotics.com/research/robot-reports-2026-12',
-    type: 'blog',
-  },
 ];
