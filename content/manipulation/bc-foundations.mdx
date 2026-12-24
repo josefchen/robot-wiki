@@ -53,6 +53,7 @@ seeAlso:
 ---
 
 import { CompoundingError } from '@/components/interactive/compounding-error';
+import { ExpertMarks } from '@/components/motion/scenes/expert-marks';
 
 <Term id="behavior-cloning">Behavior cloning</Term> trains a network to predict [what a demonstrator did](/how-robots-work/#puppeteer) given the observations the robot receives. It is the simplest <Term id="imitation-learning">imitation learning</Term>, and its small mistakes <Term id="compounding-error">compound</Term> <Cite id="ross-bagnell-2010" />.
 
@@ -137,6 +138,8 @@ Recorded success need not match policy success. In RoboMimic's simulated can tas
 ## DAgger relabels the states the robot visits
 
 In Dataset Aggregation (<Term id="dagger">DAgger</Term>), the learner's policy drives and an expert labels each visited state with the action they would take. The next policy trains on all examples so far, including the off-center block <Cite id="dagger-2011" />.
+
+<ExpertMarks className="my-6" />
 
 Let $u$ bound the extra cost of one wrong move if the expert takes over right after it. A sideways slip may cost two moves; a dropped part may spoil the task. With $\varepsilon_N$ the lowest imitation loss any single policy reaches on the visited states, some DAgger policy satisfies the bound below after enough rounds <Cite id="dagger-2011" />. The penalty grows linearly in $T$ only while $u$ stays bounded.
 

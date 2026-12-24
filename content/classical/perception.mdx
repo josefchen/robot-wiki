@@ -85,6 +85,7 @@ seeAlso:
 ---
 
 import { PerceptionErrorBudget } from '@/components/interactive/perception-error-budget';
+import { SteerByPicture } from '@/components/motion/scenes/steer-by-picture';
 
 Perception for manipulation turns camera and depth data into object poses in the robot's frame, so [grasp planning](/classical/grasp-planning/) can compute grasps against them. Done well, it lets a robot grasp known household objects in clutter <Cite id="dope-2018" />.
 
@@ -245,6 +246,8 @@ The BOP benchmark scores pose methods on seven core datasets from 0 to 100 <Cite
 ## Visual servoing steers by the image
 
 <Term id="visual-servoing">Visual servoing</Term> moves the robot until the image looks right. Image-based servoing (IBVS) drives image features to their target positions; position-based servoing (PBVS) drives an estimated pose to its goal <Cite id="hutchinson-hager-corke-1996" />. Espiau, Chaumette and Rives tied feature motion to camera velocity, $\dot{s} = L_s v_c$ <Cite id="espiau-1992" />; that matrix needs depth and intrinsics <Cite id="chaumette-hutchinson-2006" />.
+
+<SteerByPicture className="my-6" />
 
 Large moves can trap IBVS in local minima; PBVS can lose features from view <Cite id="chaumette-hutchinson-2006" />. Switching schemes and path planning address both <Cite id="chaumette-hutchinson-2007" />, and a CNN pose estimate can drive PBVS <Cite id="bateux-2018" />. EyeRobot 2.0 aims a stereo camera by learned gaze; with wrist views blocked it succeeded 48% of the time against 22% for wrist-camera policies <Cite id="eyerobot-2-2026" />.
 
