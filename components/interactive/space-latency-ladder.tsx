@@ -3,17 +3,17 @@
 import { useId } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { ChartDescription } from '@/components/ui/chart-description';
-import { InstrumentFigure, PlotStage } from '@/components/ui/instrument';
+import { InstrumentFigure } from '@/components/ui/instrument';
 import { FigureStage } from '@/components/motion/figure-frame';
 import {
-  Bar,
-  CHART_STROKE,
-  CHART_STRUCTURE,
-  CHART_TYPE,
-  CHART_VIEW_WIDTH,
-  DirectLabel,
-  PointMarker,
-  roleColour,
+  BAR_AXIS_HEIGHT,
+  BAR_NOTE,
+  BAR_PITCH,
+  BarAxis,
+  BarGrid,
+  BarNote,
+  BarPlot,
+  BarRow,
 } from '@/components/motion/chart';
 import {
   CAMERA_ID,
@@ -36,29 +36,18 @@ import {
  * state, no motion.
  */
 
-const WIDTH = CHART_VIEW_WIDTH;
-const PLOT = { left: 10, right: 330 } as const;
 const LOG = [-2, Math.log10(3600)] as const;
+/** The ruler stops short of the plot's edge, so the Mars delay fits after its bar. */
+const RULER_END = 0.7;
+const share = (seconds: number) => ((Math.log10(seconds) - LOG[0]) / (LOG[1] - LOG[0])) * RULER_END;
 // No label at the 10-millisecond edge: at 375 px it would run into
 // "1 second", and the camera readout already names milliseconds.
 const TICKS = [
-  { seconds: 1, text: '1 second', anchor: 'middle' as const },
-  { seconds: 60, text: '1 minute', anchor: 'middle' as const },
-  { seconds: 3600, text: '1 hour', anchor: 'end' as const },
+  { at: share(1), text: '1 second' },
+  { at: share(60), text: '1 minute' },
+  { at: share(3600), text: '1 hour' },
 ];
-const TOP = 6;
-const ROW_PITCH = 40;
-const NAME_BASELINE = 12;
-const TRACK = 28;
-const BAR_THICKNESS = 8;
-// Stage text keeps its CSS size while the viewBox shrinks on phones, so the
-// Mars note sits a full line plus margin below the readout it annotates.
-const NOTE_OFFSET = 25;
-const AXIS_Y = TOP + DELAY_ROWS.length * ROW_PITCH + 30;
-const HEIGHT = AXIS_Y + 40;
-const f = (v: number) => Number(v.toFixed(2));
-const xFor = (seconds: number) =>
-  f(PLOT.left + ((Math.log10(seconds) - LOG[0]) / (LOG[1] - LOG[0])) * (PLOT.right - PLOT.left));
+const AXIS_Y = DELAY_ROWS.length * BAR_PITCH + BAR_NOTE;
 
 const CAMERA = delayOf(CAMERA_ID);
 const MOON = delayOf(MOON_ID);
@@ -80,94 +69,35 @@ export function SpaceLatencyLadder({ className }: { className?: string }) {
       heading="Why can’t a driver on Earth steer a Mars rover?"
       stage={
         <FigureStage>
-          <PlotStage
-            viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+          <BarPlot
+            words
+            height={AXIS_Y + BAR_AXIS_HEIGHT}
             aria-label="Drone camera delay against round trips to the Moon and Mars"
             aria-describedby={descriptionId}
             data-testid="space-latency-ladder-stage"
           >
-            <g stroke={CHART_STRUCTURE.grid} strokeWidth={CHART_STROKE.structure}>
-              {TICKS.map((t) => (
-                <line key={t.seconds} x1={xFor(t.seconds)} x2={xFor(t.seconds)} y1={TOP} y2={AXIS_Y} />
-              ))}
-            </g>
-            <g data-chart-axes="" stroke={CHART_STRUCTURE.axes} strokeWidth={CHART_STROKE.structure}>
-              <line x1={PLOT.left} x2={PLOT.right} y1={AXIS_Y} y2={AXIS_Y} />
-            </g>
-            {DELAY_ROWS.map((delay, i) => {
-              const top = TOP + i * ROW_PITCH;
-              const track = top + TRACK;
-              const lead = delay.id === MARS_ID;
-              const role = lead ? 'highlight' : 'measurement';
-              const lo = xFor(delay.lowSeconds);
-              const hi = xFor(delay.highSeconds);
-              const range = delay.highSeconds > delay.lowSeconds;
-              return (
-                <g
-                  key={delay.id}
-                  data-testid={`space-latency-${delay.id}`}
-                  data-series={delay.id}
-                  data-low-seconds={delay.lowSeconds}
-                  data-high-seconds={delay.highSeconds}
-                >
-                  <DirectLabel x={lead ? PLOT.right : PLOT.left} y={top + NAME_BASELINE} anchor={lead ? 'end' : 'start'} seriesFor={delay.id}>
-                    <tspan fontWeight={lead ? 700 : 600}>{delay.id === CAMERA_ID ? "Drone camera: hundredths of a second" : delay.label}</tspan>
-                  </DirectLabel>
-                  {range ? (
-                    <Bar x={lo} y={f(track - BAR_THICKNESS / 2)} width={f(hi - lo)} height={BAR_THICKNESS} role={role} />
-                  ) : (
-                    <PointMarker x={lo} y={track} role={role} />
-                  )}
-                  <text
-                    data-scene-readout=""
-                    x={f(lead ? lo - 6 : hi + 8)}
-                    y={track + 4}
-                    textAnchor={lead ? 'end' : 'start'}
-                    fontSize={CHART_TYPE.readoutPx}
-                    fontWeight={lead ? 700 : 400}
-                    fill={CHART_STRUCTURE.label}
-                  >
-                    {delay.readout}
-                  </text>
-                </g>
-              );
-            })}
-            <text
-              data-figure-annotation=""
-              data-testid="space-latency-mars-note"
-              data-series-label-for={MARS_ID}
-              x={PLOT.right}
-              y={TOP + (DELAY_ROWS.length - 1) * ROW_PITCH + TRACK + NOTE_OFFSET}
-              textAnchor="end"
-              fontSize={CHART_TYPE.labelPx}
-              fill={roleColour('highlight')}
-            >
-              The rover must avoid obstacles locally.
-            </text>
-            {TICKS.map((t) => (
-              <text
-                key={t.seconds}
-                data-scene-tick=""
-                x={xFor(t.seconds)}
-                y={AXIS_Y + 16}
-                textAnchor={t.anchor}
-                fontSize={CHART_TYPE.tickPx}
-                fill={CHART_STRUCTURE.labelSecondary}
-              >
-                {t.text}
-              </text>
+            <BarGrid from={0} to={AXIS_Y} ticks={TICKS} />
+            {DELAY_ROWS.map((delay, i) => (
+              <BarRow
+                key={delay.id}
+                data-testid={`space-latency-${delay.id}`}
+                data-low-seconds={delay.lowSeconds}
+                data-high-seconds={delay.highSeconds}
+                y={i * BAR_PITCH}
+                series={delay.id}
+                name={delay.id === CAMERA_ID ? 'Drone camera: hundredths of a second' : delay.label}
+                from={share(delay.lowSeconds)}
+                to={share(delay.highSeconds)}
+                mark={delay.highSeconds > delay.lowSeconds ? 'bar' : 'dot'}
+                value={delay.readout}
+                lead={delay.id === MARS_ID}
+              />
             ))}
-            <text
-              data-scene-axis=""
-              x={PLOT.right}
-              y={AXIS_Y + 34}
-              textAnchor="end"
-              fontSize={CHART_TYPE.axisPx}
-              fill={CHART_STRUCTURE.labelSecondary}
-            >
-              Delay; each tick is 60 times longer
-            </text>
-          </PlotStage>
+            <BarNote y={(DELAY_ROWS.length - 1) * BAR_PITCH} series={MARS_ID} testId="space-latency-mars-note">
+              The rover must avoid obstacles locally.
+            </BarNote>
+            <BarAxis y={AXIS_Y} end={RULER_END} ticks={TICKS} title="Delay; each tick is 60 times longer" />
+          </BarPlot>
         </FigureStage>
       }
       caption={CAPTION}

@@ -2,7 +2,7 @@
 
 import { useId } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
-import { roleColour } from '@/components/motion/chart';
+import { BAR_PLOT_WIDTH, BarCell, BarItem } from '@/components/motion/chart';
 import { FigureStage } from '@/components/motion/figure-frame';
 import { ChartDescription } from '@/components/ui/chart-description';
 import { InstrumentFigure } from '@/components/ui/instrument';
@@ -16,6 +16,8 @@ import {
 } from '@/lib/world-model-figures';
 
 const longestWait = Math.max(...TIMED_PLANNERS.map(planner => planner.seconds));
+/** Room for the longest wait after its bar, in CSS pixels. */
+const VALUE_ROOM = 84;
 
 export function WorldModelOutputTimes({ className }: { className?: string }) {
   const descriptionId = `${useId()}-description`;
@@ -29,19 +31,12 @@ export function WorldModelOutputTimes({ className }: { className?: string }) {
         <FigureStage>
           <p className="font-sans text-base text-text">Both planners looked one move ahead on the same RTX 4090 GPU. Each searched for {PLANNING_ROUNDS} rounds.</p>
           <div role="list" aria-label="Planning time per action" aria-describedby={descriptionId}
-            data-testid="world-model-output-times-stage" className="mt-5 grid gap-5 font-sans">
+            data-testid="world-model-output-times-stage" className="mt-4 grid gap-3" style={{ maxWidth: BAR_PLOT_WIDTH }}>
             {TIMED_PLANNERS.map(planner => (
-              <div role="listitem" key={planner.id} data-planner={planner.id} className="grid min-w-0 gap-1">
-                <div className="flex flex-wrap justify-between gap-x-3 text-base font-semibold text-text">
-                  <span>{planner.label}</span>
-                  <span className="tabular-nums">{planner.seconds} seconds</span>
-                </div>
-                <div aria-hidden="true" data-chart-mark="bar" data-chart-role="measurement" className="my-1 h-2"
-                  style={{ backgroundColor: roleColour('measurement'), width: `${100 * planner.seconds / longestWait}%` }} />
-                <p className="text-sm leading-normal text-text">
-                  {planner.samples} candidate moves per round
-                </p>
-              </div>
+              <BarItem role="listitem" key={planner.id} data-planner={planner.id} name={planner.label}
+                note={<>{planner.samples} candidate moves per round</>}>
+                <BarCell words percent={100 * planner.seconds / longestWait} value={<>{planner.seconds} seconds</>} room={VALUE_ROOM} />
+              </BarItem>
             ))}
           </div>
         </FigureStage>

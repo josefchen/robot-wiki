@@ -110,7 +110,7 @@ describe('maker model sources: rows', () => {
     }
   });
 
-  it('no-licence rows cite the README read at the commit and open "No licence file"', () => {
+  it('no-licence rows cite the README read at the commit and open "No license file"', () => {
     for (const row of rowsByStatus(rows, 'no-licence')) {
       expect(
         row.sources.some((s) =>
@@ -118,17 +118,17 @@ describe('maker model sources: rows', () => {
         ),
         row.id,
       ).toBe(true);
-      expect(row.note, row.id).toMatch(/^No licence file\b/);
+      expect(row.note, row.id).toMatch(/^No license file\b/);
     }
   });
 
-  it('a licence declared only in a manifest is official and says there is no licence file', () => {
+  it('a licence declared only in a manifest is official and says there is no license file', () => {
     const manifest = /\/(?:package\.xml|setup\.py|pyproject\.toml)$/;
     const declared = rows.filter((row) => row.licence && manifest.test(row.licence.url));
     expect(declared.map((row) => row.id)).toEqual(['agibot-omnihand']);
     for (const row of declared) {
       expect(row.status, row.id).toBe('official');
-      expect(row.note, row.id).toMatch(/no licence file/);
+      expect(row.note, row.id).toMatch(/no license file/);
     }
   });
 

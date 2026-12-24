@@ -171,7 +171,7 @@ export function attributionSentence(image: {
   const kind: FigureKind =
     image.figureKind ??
     (isCompanyMarkFile(image.file) ? 'official-mark' : 'photograph');
-  return `${CREDIT_NOUNS[kind]}: ${image.creator} / ${image.sourceName}. Licence: ${LICENCE_LABELS[image.licence]}.`;
+  return `${CREDIT_NOUNS[kind]}: ${image.creator} / ${image.sourceName}. License: ${LICENCE_LABELS[image.licence]}.`;
 }
 
 /** Alt text that names no content. */

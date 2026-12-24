@@ -6,11 +6,10 @@ import { ChartDescription } from '@/components/ui/chart-description';
 import { InstrumentFigure, PlotStage, PresetGroup } from '@/components/ui/instrument';
 import { FigureStage, StageStatus } from '@/components/motion/figure-frame';
 import {
+  BAR_ROW,
   CHART_STROKE,
   CHART_STRUCTURE,
   CHART_TYPE,
-  DirectLabel,
-  StageAnnotation,
   linearScale,
   roleColour,
 } from '@/components/motion/chart';
@@ -36,7 +35,9 @@ export { DEFAULT_PLACE, PICK_RATES } from '@/lib/wbc-decomposition';
  */
 
 const WIDTH = 340;
-const HEIGHT = 246;
+/** The stage opens just above the shelf's post. */
+const TOP = 24;
+const HEIGHT = 222;
 const GROUND = 200;
 const ANKLE = { x: 58, y: GROUND - 4 };
 const SHIN = 36;
@@ -103,6 +104,15 @@ const BAR_Y: Record<PickPlace, number> = {
 };
 const AXIS_Y = GROUND;
 const TICKS = [0, 50, 100] as const;
+/**
+ * The robot is drawn to scale and grows with the stage, but a bar and its
+ * label keep the size they have in every bar chart. Ems do that for the
+ * label: from the bar's middle, past half the bar and the gap above it.
+ */
+const LABEL_RISE = `${f(-(BAR_ROW.thickness / 2 + BAR_ROW.gap + CHART_TYPE.labelPx / 3) / CHART_TYPE.labelPx)}em`;
+/** Baselines under the ends of the tick marks, for the same reason. */
+const TICK_DROP = '1.25em';
+const TITLE_DROP = '2.5em';
 
 
 function Furniture() {
@@ -163,7 +173,7 @@ export function HumanoidPickHeight({ className }: { className?: string }) {
           </StageStatus>
         }>
           <PlotStage
-            viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+            viewBox={`0 ${TOP} ${WIDTH} ${HEIGHT}`}
             aria-label={`A humanoid robot reaching for an object ${chosen.words}. Bars show how often its whole-body picks succeed: ${formatSuccess(PICK_RATES.shelf)} from a shelf, ${formatSuccess(PICK_RATES.table)} from a table, ${formatSuccess(PICK_RATES.floor)} from the floor.`}
             aria-describedby={descriptionId}
             data-testid="pick-height-stage"
@@ -185,20 +195,18 @@ export function HumanoidPickHeight({ className }: { className?: string }) {
               />
             ))}
             <Humanoid index={index} />
-            <g stroke={CHART_STRUCTURE.grid} strokeWidth={CHART_STROKE.structure}>
-              {TICKS.slice(1).map((t) => (
-                <line key={t} x1={f(sx(t))} y1={22} x2={f(sx(t))} y2={AXIS_Y} />
-              ))}
-            </g>
             <g data-chart-axes="" stroke={CHART_STRUCTURE.axes} strokeWidth={CHART_STROKE.structure}>
               <line x1={BAR_LEFT} y1={AXIS_Y} x2={BAR_RIGHT} y2={AXIS_Y} />
+              {TICKS.map((t) => (
+                <line key={t} x1={f(sx(t))} y1={AXIS_Y} x2={f(sx(t))} y2={AXIS_Y + CHART_STROKE.tickLength} />
+              ))}
             </g>
             {TICKS.map((t) => (
-              <text key={t} data-scene-tick="" x={f(sx(t))} y={AXIS_Y + 6} dominantBaseline="hanging" textAnchor={t === 0 ? 'start' : t === 100 ? 'end' : 'middle'} fontSize={CHART_TYPE.tickPx} fill={CHART_STRUCTURE.labelSecondary}>
+              <text key={t} data-scene-tick="" x={f(sx(t))} y={AXIS_Y + CHART_STROKE.tickLength} dy={TICK_DROP} textAnchor={t === 0 ? 'start' : t === 100 ? 'end' : 'middle'} fontSize={CHART_TYPE.tickPx} fill={CHART_STRUCTURE.labelSecondary}>
                 {t}
               </text>
             ))}
-            <text data-scene-axis="" x={BAR_RIGHT} y={AXIS_Y + 6} dy="1.5em" dominantBaseline="hanging" textAnchor="end" fontSize={CHART_TYPE.axisPx} fill={CHART_STRUCTURE.labelSecondary}>
+            <text data-scene-axis="" x={BAR_RIGHT} y={AXIS_Y + CHART_STROKE.tickLength} dy={TITLE_DROP} textAnchor="end" fontSize={CHART_TYPE.axisPx} fill={CHART_STRUCTURE.labelSecondary}>
               mean task success (%)
             </text>
             {PICK_PLACES.map((p) => {
@@ -207,21 +215,28 @@ export function HumanoidPickHeight({ className }: { className?: string }) {
               const label = `${formatSuccess(PICK_RATES[p.id])} ${p.words}`;
               return (
                 <g key={p.id} data-testid={`pick-bar-${p.id}`} data-series={p.id} data-chosen={chosen ? 'yes' : 'no'}>
-                  <rect
-                    data-chart-role={chosen ? 'highlight' : 'value'}
-                    x={BAR_LEFT}
-                    y={y - 2}
-                    width={f(sx(PICK_RATES[p.id]) - BAR_LEFT)}
-                    height={4}
-                    fill={chosen ? accent : CHART_STRUCTURE.labelSecondary}
+                  <line
+                    data-chart-mark="bar"
+                    data-chart-role={chosen ? 'highlight' : 'measurement'}
+                    x1={BAR_LEFT}
+                    y1={y}
+                    x2={f(sx(PICK_RATES[p.id]))}
+                    y2={y}
+                    stroke={roleColour(chosen ? 'highlight' : 'measurement')}
+                    strokeWidth={BAR_ROW.thickness}
                   />
-                  {chosen ? (
-                    <StageAnnotation x={BAR_LEFT} y={y - 8} lines={[label]} seriesFor={p.id} />
-                  ) : (
-                    <DirectLabel x={BAR_LEFT} y={y - 8} seriesFor={p.id}>
-                      {label}
-                    </DirectLabel>
-                  )}
+                  <text
+                    data-chart-label=""
+                    data-figure-annotation={chosen ? '' : undefined}
+                    data-series-label-for={p.id}
+                    x={BAR_LEFT}
+                    y={y}
+                    dy={LABEL_RISE}
+                    fontSize={CHART_TYPE.labelPx}
+                    fill={chosen ? accent : CHART_STRUCTURE.label}
+                  >
+                    {label}
+                  </text>
                 </g>
               );
             })}

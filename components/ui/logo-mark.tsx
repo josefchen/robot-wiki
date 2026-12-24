@@ -16,8 +16,9 @@
  * here: lib/market-map-marks.ts records the fill of every mask and the
  * tests refuse a solid one.
  *
- * No filter, no plate, no border: the element has no background of its own;
- * only the ink inside the mask paints.
+ * No plate, no border: the element has no background of its own; only the
+ * ink inside the mask paints. Inside a drawing (SvgLogoMark) the mark takes the
+ * ink of the text beside it.
  *
  * On /credits, which credits the file itself, the ink layer is the
  * registered <img> of that file (its registry alt, intrinsic width and
@@ -26,7 +27,7 @@
  * own pixels are set outside its box, so they never paint.
  */
 /* eslint-disable @next/next/no-img-element -- static export serves plain images */
-import type { CSSProperties } from 'react';
+import { useId, type CSSProperties } from 'react';
 import type { MarkGeometry, MarkInk } from '@/lib/market-map-marks';
 import { cx } from '@/lib/utils';
 
@@ -180,5 +181,53 @@ export function LogoMark({ file, label, geometry, ink = 'alpha', className, data
         }}
       />
     </span>
+  );
+}
+
+/**
+ * The same mark inside an SVG drawing, its artwork box at (x, y): one box of
+ * `fill` seen through the mask of the file. The mask reads the file as
+ * logoMaskStyle does: by alpha, by its light parts, or, inverted first, by its
+ * dark parts.
+ */
+export function SvgLogoMark({
+  file,
+  geometry,
+  ink = 'alpha',
+  x,
+  y,
+  fill,
+}: {
+  file: string;
+  geometry: MarkGeometry;
+  ink?: MarkInk;
+  x: number;
+  y: number;
+  /** The ink: the token the drawing sets its text in. */
+  fill: string;
+}) {
+  const id = useId();
+  const { box, image } = geometry;
+  const area = { x, y, width: box.width, height: box.height };
+  return (
+    <g data-logo-mark="" data-logo-src={file} data-logo-ink-mode={ink}>
+      {ink === 'dark' ? (
+        <filter id={`${id}-inverted`} colorInterpolationFilters="sRGB">
+          <feColorMatrix values="-1 0 0 0 1  0 -1 0 0 1  0 0 -1 0 1  0 0 0 1 0" />
+        </filter>
+      ) : null}
+      <mask id={id} maskUnits="userSpaceOnUse" {...area} style={{ maskType: ink === 'alpha' ? 'alpha' : 'luminance' }}>
+        <image
+          href={file}
+          x={x + image.left}
+          y={y + image.top}
+          width={image.width}
+          height={image.height}
+          preserveAspectRatio="none"
+          filter={ink === 'dark' ? `url(#${id}-inverted)` : undefined}
+        />
+      </mask>
+      <rect data-logo-ink="" {...area} fill={fill} mask={`url(#${id})`} />
+    </g>
   );
 }

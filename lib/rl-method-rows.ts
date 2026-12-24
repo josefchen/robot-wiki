@@ -142,6 +142,6 @@ export const RL_METHOD_ROWS: RlMethodRow[] = [
       name: 'Simulation code',
       url: 'https://github.com/ajwagen/dsrl/tree/8d21b9cf55459f022c0e769bca1343edd9d30e5a',
     },
-    opennessNote: 'The Robomimic and Gym repository links base policies. This revision has no licence file.',
+    opennessNote: 'The Robomimic and Gym repository links base policies. This revision has no license file.',
   },
 ];

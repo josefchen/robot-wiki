@@ -1,23 +1,22 @@
 'use client';
 
-/* eslint-disable @next/next/no-img-element -- static export serves plain images */
 import { Fragment, useId, useMemo } from 'react';
 import Link from 'next/link';
 import { NumberText } from '@/components/ui/number-text';
 import { ChartDescription } from '@/components/ui/chart-description';
 import { InstrumentFigure, PlotStage } from '@/components/ui/instrument';
+import { LogoMark, SvgLogoMark } from '@/components/ui/logo-mark';
+import { useMarkFailed } from '@/components/ui/use-mark-failed';
 import { FigureStage } from '@/components/motion/figure-frame';
 import { roleColour } from '@/components/motion/chart';
 import { useChartWidth } from '@/components/market-map/use-chart-width';
 import {
   MAP_WIDTH,
   OUT_OF_SCALE_TITLE,
-  PLATE_PAD,
   labelSentence,
   publicMarketMapLayout,
   smallerBlocksText,
   type MapCompany,
-  type MapMark,
   type PlacedTile,
   type PublicMarketMapData,
   type PublicMarketMapText,
@@ -30,43 +29,6 @@ const WHITE = 'var(--color-white)';
 const INK = 'var(--ink)';
 const PAPER = 'var(--paper, var(--color-paper))';
 
-const percent = (part: number, whole: number) => `${((part / whole) * 100).toFixed(3)}%`;
-
-/** A mark as its file, in its own colours, cropped to its artwork box. */
-function MarkImage({ mark, name }: { mark: MapMark; name: string }) {
-  const { box, image } = mark.geometry.tile;
-  const crop = (
-    <span
-      data-logo-src={mark.file}
-      className="relative block overflow-hidden"
-      style={{ width: `min(100%, ${box.width}px)`, aspectRatio: `${box.width} / ${box.height}` }}
-    >
-      <img
-        src={mark.file}
-        alt={name}
-        decoding="async"
-        className="absolute max-w-none"
-        style={{
-          left: percent(image.left, box.width),
-          top: percent(image.top, box.height),
-          width: percent(image.width, box.width),
-          height: percent(image.height, box.height),
-        }}
-      />
-    </span>
-  );
-  if (mark.ground === 'white') return crop;
-  return (
-    <span
-      data-mark-ground="ink"
-      className="block max-w-full px-1 py-0.5"
-      style={{ background: INK, width: `calc(${box.width}px + 0.5rem)` }}
-    >
-      {crop}
-    </span>
-  );
-}
-
 function Tile({ tile }: { tile: PlacedTile }) {
   const { company, label } = tile;
   const pure = company.exposure === 'pure play';
@@ -77,31 +39,14 @@ function Tile({ tile }: { tile: PlacedTile }) {
         <title>{`${company.name}, ${company.valueText}`}</title>
       </rect>
       {label.kind === 'mark' && company.mark ? (
-        <>
-          <rect
-            data-mark-ground={company.mark.ground}
-            x={label.plate.x}
-            y={label.plate.y}
-            width={label.plate.w}
-            height={label.plate.h}
-            fill={company.mark.ground === 'ink' ? INK : WHITE}
-          />
-          <svg
-            x={label.plate.x + PLATE_PAD.x}
-            y={label.plate.y + PLATE_PAD.y}
-            width={label.plate.w - 2 * PLATE_PAD.x}
-            height={label.plate.h - 2 * PLATE_PAD.y}
-          >
-            <image
-              href={company.mark.file}
-              x={label.image.x - label.plate.x - PLATE_PAD.x}
-              y={label.image.y - label.plate.y - PLATE_PAD.y}
-              width={label.image.w}
-              height={label.image.h}
-              preserveAspectRatio="none"
-            />
-          </svg>
-        </>
+        <SvgLogoMark
+          file={company.mark.file}
+          geometry={company.mark.geometry.detail}
+          ink={company.mark.ink}
+          x={label.at.x}
+          y={label.at.y}
+          fill={text}
+        />
       ) : null}
       {label.kind === 'name'
         ? label.lines.map((line) =>
@@ -126,14 +71,20 @@ function Tile({ tile }: { tile: PlacedTile }) {
 }
 
 function OutOfScaleCell({ company }: { company: MapCompany }) {
+  const failed = useMarkFailed(company.mark?.file ?? null);
   return (
     <li
       data-out-of-scale={company.id}
-      className="flex min-w-0 flex-col justify-between gap-2 border border-dashed bg-white px-2 py-2 [border-color:var(--line-strong)]"
+      className="flex min-w-0 flex-col justify-between gap-2 border border-dashed px-2 py-2 [border-color:var(--line-strong)]"
     >
       <span className="flex min-h-5 min-w-0 items-center">
-        {company.mark ? (
-          <MarkImage mark={company.mark} name={company.name} />
+        {company.mark && !failed ? (
+          <LogoMark
+            file={company.mark.file}
+            label={company.name}
+            geometry={company.mark.geometry.tile}
+            ink={company.mark.ink}
+          />
         ) : (
           <span className="font-sans text-[12px] leading-4 text-text">{company.shortName}</span>
         )}
@@ -147,11 +98,12 @@ function OutOfScaleCell({ company }: { company: MapCompany }) {
  * The public companies market map: one tile per sized company, its area
  * in proportion to market value in US dollars, grouped by segment, pure
  * plays in the accent and companies where robots are a major part grey.
- * Each tile carries its company's own mark on white where the mark fits,
- * else its name, else nothing. The companies where robots are a minor
- * part follow in an outlined row at full value, not to scale. Every
- * number, name and date is computed on the server in lib/public-market-map.ts
- * and arrives as props; only the layout runs here. Nothing animates.
+ * Each tile carries its company's own mark, in the ink of the tile's text,
+ * where the mark fits, else its name, else nothing. The companies where
+ * robots are a minor part follow in an outlined row at full value, not to
+ * scale. Every number, name and date is computed on the server in
+ * lib/public-market-map.ts and arrives as props; only the layout runs here.
+ * Nothing animates.
  */
 export function PublicMarketMap({
   data,

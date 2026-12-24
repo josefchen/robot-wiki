@@ -1,5 +1,7 @@
-import type { ReactNode } from 'react';
+import { Children, type ReactNode } from 'react';
 import { NumberText } from '@/components/ui/number-text';
+import { PHONE_END, PHONE_LINE, PHONE_MARK } from '@/components/ui/phone-rows';
+import { RowsFold, type RowsFoldOptions } from '@/components/ui/rows-fold';
 import { TableScroll } from '@/components/ui/table-scroll';
 import { NO_CLOSE, sourceHost } from '@/lib/public-company-labels';
 import { cx } from '@/lib/utils';
@@ -23,7 +25,9 @@ const UNKNOWN = new Set(['not disclosed', 'n/a', NO_CLOSE]);
 /**
  * A static booktabs table in its own scroll frame, named by its caption. The
  * caption sits under the table and carries its note, pinned to the frame's
- * visible width so it never scrolls away.
+ * visible width so it never scrolls away. On a phone a table of more than two
+ * columns sets each row as a record (components/ui/phone-rows.ts), so nothing
+ * scrolls sideways there.
  */
 export function StaticTable({
   captionId,
@@ -31,6 +35,7 @@ export function StaticTable({
   columns,
   minWidth,
   className,
+  fold,
   children,
 }: {
   captionId: string;
@@ -39,21 +44,30 @@ export function StaticTable({
   /** A Tailwind min-width class: the width under which the frame scrolls. */
   minWidth: string;
   className?: string;
+  /** Puts the later rows behind the site's fold. */
+  fold?: RowsFoldOptions;
+  /** The rows. */
   children: ReactNode;
 }) {
+  const records = columns.length > 2;
   return (
     <TableScroll labelledBy={captionId} className={cx('relative [container-type:inline-size]', className)}>
-      <table data-row-rules="" className={cx('booktabs', minWidth)}>
+      <table data-row-rules="" data-phone-rows={records ? '' : undefined} className={cx('booktabs', minWidth)}>
         <caption id={captionId} data-table-note="">
           <span className="sticky left-0 block max-w-[100cqw]">{caption}</span>
         </caption>
         <thead>
           <tr>
-            {columns.map((column) => (
+            {columns.map((column, index) => (
               <th
                 key={column.label}
                 scope="col"
-                className={cx('font-sans text-[13px]', column.numeric ? 'text-right' : 'text-left')}
+                data-phone-head={records && index < 2 ? '' : undefined}
+                className={cx(
+                  'font-sans text-[13px]',
+                  column.numeric ? 'text-right' : 'text-left',
+                  records && index === 1 && PHONE_END,
+                )}
               >
                 <span className="whitespace-nowrap">{column.label}</span>
                 {column.sub ? (
@@ -65,7 +79,11 @@ export function StaticTable({
             ))}
           </tr>
         </thead>
-        <tbody>{children}</tbody>
+        {fold ? (
+          <RowsFold {...fold} columns={columns.length} rows={Children.toArray(children)} />
+        ) : (
+          <tbody>{children}</tbody>
+        )}
       </table>
     </TableScroll>
   );
@@ -74,7 +92,7 @@ export function StaticTable({
 /** A small word after a value: "reported". */
 export function Mark({ children }: { children: string }) {
   return (
-    <span data-mark={children} className="ml-2 whitespace-nowrap font-sans text-[13px] text-text-dim">
+    <span data-mark={children} className={cx('ml-2 whitespace-nowrap font-sans text-[13px] text-text-dim', PHONE_MARK)}>
       {children}
     </span>
   );
@@ -130,16 +148,17 @@ export interface CellSource {
 /** One source per line, each named by what it backs. */
 export function SourceLines({ sources }: { sources: readonly CellSource[] }) {
   return sources.map((source) => (
-    <span key={`${source.label}-${source.url}`} className="block whitespace-nowrap leading-5">
+    <span key={`${source.label}-${source.url}`} className="block whitespace-nowrap leading-5 max-sm:leading-6">
       {source.label ? <span className="text-text-dim">{source.label} </span> : null}
       <SourceLink url={source.url} title={source.title} />
     </span>
   ));
 }
 
+/** On a phone the sources run on, as many to a line as fit. */
 export function SourceCell({ sources }: { sources: readonly CellSource[] }) {
   return (
-    <td>
+    <td className={cx(PHONE_LINE, 'max-sm:flex max-sm:flex-wrap max-sm:gap-x-3')}>
       <SourceLines sources={sources} />
     </td>
   );

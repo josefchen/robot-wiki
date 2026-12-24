@@ -23,7 +23,7 @@ import { getCompanyLogo } from '@/data/logos.ts';
 import { PUBLIC_COMPANIES, type PublicCompany, type PublicSegment } from '@/data/public-companies.ts';
 import { formatLongDate } from '@/lib/dates.ts';
 import { companyShortName } from '@/lib/market-map.ts';
-import { MARK_PLACEMENT, markGeometry } from '@/lib/market-map-marks.ts';
+import { MARK_PLACEMENT, markGeometry, markInk } from '@/lib/market-map-marks.ts';
 import { publicMapLogoId } from '@/lib/public-market-map-logos.ts';
 import {
   PUBLIC_SEGMENT_LABELS,
@@ -50,44 +50,6 @@ export * from '@/lib/public-market-map-layout.ts';
 /* Data                                                                */
 /* ------------------------------------------------------------------ */
 
-/**
- * Marks with white artwork on a transparent ground: drawn on white, that
- * part vanishes, so they sit on an ink ground and keep their own colours.
- * Measured on 15 November 2026 over all 95 marks this figure can draw, each
- * file drawn 400 px on its long side: the share of its artwork that is
- * near white (luminance over 0.8) and joined to the transparent ground
- * through white. These 22 measure 0.59 or more (Symbotic, white lettering
- * beside a green emblem, 0.60) and none has artwork darker than luminance
- * 0.05, so the whole mark shows on ink. Every other mark measures 0.004 or
- * less: its white, if any, is enclosed by colour (Globus Medical's globe,
- * Rainbow Robotics' letters in a red square), so it shows whole on white.
- * tests/unit/public-market-map.test.ts measures the raster files again.
- */
-export const LIGHT_MARKS: ReadonlySet<string> = new Set([
-  'amicro-logo',
-  'clobot-logo',
-  'draganfly-logo',
-  'exail-logo',
-  'exyn-logo',
-  'hesai-logo',
-  'johnson-and-johnson-logo',
-  'knightscope-logo',
-  'laifual-logo',
-  'microbot-medical-logo',
-  'microport-medbot-logo',
-  'neuromeka-logo',
-  'parrot-logo',
-  'seer-robotics-logo',
-  'swarmer-logo',
-  'symbotic-logo',
-  'teradyne-logo',
-  'ubtech-logo',
-  'uisee-logo',
-  'unusual-machines-logo',
-  'xpeng-logo',
-  'xtend-logo',
-]);
-
 function byValue(a: MapCompany, b: MapCompany): number {
   return b.usd - a.usd || a.name.localeCompare(b.name);
 }
@@ -101,7 +63,7 @@ export function mapMark(name: string): MapMark | null {
   return {
     logo,
     file: asset.file,
-    ground: LIGHT_MARKS.has(logo) ? 'ink' : 'white',
+    ink: markInk(logo),
     geometry: { tile: markGeometry(asset, placement, 'tile'), detail: markGeometry(asset, placement, 'sheet') },
   };
 }
