@@ -17,10 +17,13 @@
  * kicker and the headline, one plain play button, the video on the stage,
  * one caption, the method in "How this was made", and the status note as
  * the source line. The play button drives the same native element, whose
- * own controls stay on it. Its beat captions play inside the video, so the
- * frame exports their word counts for the figure check the way a scene
- * does. A playing clip pauses when it leaves the viewport or the tab
- * hides, matching the player contract the live scenes keep.
+ * own controls stay on it. The clip is silent, so while a run is under way
+ * the caption line shows the current beat's sentence, as it does for a
+ * scene; before and after, it says why the run matters. The frame exports
+ * the beats' word counts for the figure check the way a scene does. Under
+ * reduced motion the button steps through the still end of each beat. A
+ * playing clip pauses when it leaves the viewport or the tab hides,
+ * matching the player contract the live scenes keep.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FigureStage } from '@/components/motion/figure-frame';
@@ -28,14 +31,39 @@ import {
   INSTRUMENT_PRIMARY_CONTROL_CLASS,
   InstrumentFigure,
 } from '@/components/ui/instrument';
+import { usePrefersReducedMotion } from '@/components/motion/use-reduced-motion';
 import { useHydrated } from '@/components/ui/use-hydrated';
 import { words } from '@/lib/figure-system-paint';
-import { getMotionClip } from '@/lib/motion-clips';
+import { getMotionClip, type MotionClipBeat } from '@/lib/motion-clips';
 
 export interface ClipProps {
   /** The clip to mount, by id in motion-clips.json. */
   id: string;
   className?: string;
+}
+
+/** How far before a beat's end its still sits, so the seek lands inside it. */
+const STILL_LEAD_S = 0.05;
+
+/** When a beat ends, in seconds from the start of the clip. */
+function beatEnd(beats: readonly MotionClipBeat[], index: number): number {
+  return beats.slice(0, index + 1).reduce((sum, beat) => sum + beat.durationMs, 0) / 1000;
+}
+
+/** The beat on screen at a moment of the clip. */
+function beatAt(beats: readonly MotionClipBeat[], seconds: number): number {
+  const index = beats.findIndex((_, i) => seconds < beatEnd(beats, i));
+  return index === -1 ? beats.length - 1 : index;
+}
+
+/** Pause on one frame. Nothing is fetched until the reader asks, and a seek alone does not start it. */
+function showFrame(video: HTMLVideoElement, seconds: number): void {
+  video.pause();
+  if (video.readyState === video.HAVE_NOTHING && video.preload !== 'auto') {
+    video.preload = 'auto';
+    video.load();
+  }
+  video.currentTime = seconds;
 }
 
 export function Clip({ id, className }: ClipProps) {
@@ -44,6 +72,9 @@ export function Clip({ id, className }: ClipProps) {
   const interactive = useHydrated();
   const [posterVisible, setPosterVisible] = useState(true);
   const [playing, setPlaying] = useState(false);
+  // The beat on screen during a run; null before a run starts and after it ends.
+  const [beatIndex, setBeatIndex] = useState<number | null>(null);
+  const reducedMotion = usePrefersReducedMotion();
 
   // The reader may have started the native player before the scripts arrived.
   const attachVideo = useCallback((video: HTMLVideoElement | null) => {
@@ -52,7 +83,7 @@ export function Clip({ id, className }: ClipProps) {
       setPosterVisible(video.readyState < video.HAVE_CURRENT_DATA);
       setPlaying(!video.paused && !video.ended);
     }
-  }, []);
+  }, [setPosterVisible, setPlaying]);
 
   const togglePlay = () => {
     const video = videoRef.current;
@@ -64,6 +95,13 @@ export function Clip({ id, className }: ClipProps) {
     } else {
       video.pause();
     }
+  };
+
+  const nextStill = beatIndex === null ? 0 : (beatIndex + 1) % clip.beats.length;
+  const showNextStill = () => {
+    if (!videoRef.current) return;
+    showFrame(videoRef.current, beatEnd(clip.beats, nextStill) - STILL_LEAD_S);
+    setBeatIndex(nextStill);
   };
 
   // Pause offscreen and on hidden tabs: the reader's attention, and the
@@ -119,14 +157,24 @@ export function Clip({ id, className }: ClipProps) {
       kicker={clip.kicker}
       heading={clip.headline}
       controls={
-        interactive ? <ClipPlayButton playing={playing} onToggle={togglePlay} /> : undefined
+        !interactive ? undefined : reducedMotion && !playing ? (
+          <ClipStepButton
+            next={nextStill + 1}
+            count={clip.beats.length}
+            onStep={showNextStill}
+          />
+        ) : (
+          <ClipPlayButton playing={playing} onToggle={togglePlay} />
+        )
       }
       stage={
         <FigureStage data-motion-clip-stage>
           <div className="relative">
             <video
               ref={attachVideo}
-              controls
+              // A phone's paused player draws its controls over the picture,
+              // so they stand aside while the button steps through stills.
+              controls={!(reducedMotion && beatIndex !== null && !playing)}
               controlsList="nodownload noremoteplayback"
               disablePictureInPicture
               disableRemotePlayback
@@ -135,7 +183,14 @@ export function Clip({ id, className }: ClipProps) {
               onLoadedData={() => setPosterVisible(false)}
               onPlay={() => setPlaying(true)}
               onPause={() => setPlaying(false)}
-              onEnded={() => setPlaying(false)}
+              onEnded={() => {
+                setPlaying(false);
+                setBeatIndex(null);
+              }}
+              onTimeUpdate={(event) => {
+                const { currentTime, ended } = event.currentTarget;
+                if (!ended && currentTime > 0) setBeatIndex(beatAt(clip.beats, currentTime));
+              }}
               width={clip.width}
               height={clip.height}
               playsInline
@@ -170,8 +225,15 @@ export function Clip({ id, className }: ClipProps) {
           </div>
         </FigureStage>
       }
-      caption={clip.teaches}
-      captionProps={{ 'data-testid': 'motion-clip-caption' }}
+      caption={
+        beatIndex === null ? clip.teaches : (
+          <ClipBeatCaption
+            text={clip.beats[beatIndex].caption}
+            others={[clip.teaches, ...clip.beats.map((beat) => beat.caption)]}
+          />
+        )
+      }
+      captionProps={{ 'aria-live': 'polite', 'data-testid': 'motion-clip-caption' }}
       method={clip.method.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
       ))}
@@ -202,6 +264,45 @@ function ClipPlayButton({
       className={INSTRUMENT_PRIMARY_CONTROL_CLASS}
     >
       {playing ? 'Pause' : 'Play the run'}
+    </button>
+  );
+}
+
+/** The current sentence, in a line block tall enough for every other one, so the page below holds still. */
+function ClipBeatCaption({ text, others }: { text: string; others: string[] }) {
+  return (
+    <span className="grid">
+      <span data-motion-clip-beat className="[grid-area:1/1]">
+        {text}
+      </span>
+      {others.map((other) => (
+        <span key={other} aria-hidden="true" className="invisible [grid-area:1/1]">
+          {other}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function ClipStepButton({
+  next,
+  count,
+  onStep,
+}: {
+  next: number;
+  count: number;
+  onStep: () => void;
+}) {
+  return (
+    <button
+      data-brand-control-id="control:secondary-action"
+      data-pagefind-ignore
+      data-testid="motion-clip-step"
+      type="button"
+      onClick={onStep}
+      className={INSTRUMENT_PRIMARY_CONTROL_CLASS}
+    >
+      Show step {next} of {count}
     </button>
   );
 }

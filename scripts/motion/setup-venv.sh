@@ -60,15 +60,21 @@ if [ "$need_toolchain" = 1 ] && [ ! -x "$PREFIX/bin/pkg-config" ]; then
   log "bootstrapping a private pkg-config + cairo/pango toolchain in $TOOLCHAIN"
   mkdir -p "$TOOLCHAIN"
   cd "$TOOLCHAIN"
-  # shellcheck disable=SC2016
-  apt-get download \
-    pkg-config pkgconf pkgconf-bin libpkgconf3 \
-    libcairo2-dev \
-    libpango1.0-dev libglib2.0-dev libharfbuzz-dev libthai-dev \
-    libfontconfig-dev libfreetype-dev libpng-dev libffi-dev \
-    libpcre2-dev libbrotli-dev libgraphite2-dev libbz2-dev libzstd-dev \
-    zlib1g-dev libexpat1-dev libdatrie-dev libsepol-dev \
+  packages=(
+    pkg-config
+    libcairo2-dev
+    libpango1.0-dev libglib2.0-dev libharfbuzz-dev libthai-dev
+    libfontconfig-dev libfreetype-dev libpng-dev libffi-dev
+    libpcre2-dev libbrotli-dev libgraphite2-dev libbz2-dev libzstd-dev
+    zlib1g-dev libexpat1-dev libdatrie-dev libsepol-dev
     libblkid-dev libmount-dev libselinux1-dev
+  )
+  # Ubuntu 24.04 ships pkg-config as a shim over pkgconf-bin. On 22.04 the
+  # pkg-config package holds the program itself and pkgconf-bin is absent.
+  if apt-cache show pkgconf-bin >/dev/null 2>&1; then
+    packages+=(pkgconf pkgconf-bin libpkgconf3)
+  fi
+  apt-get download "${packages[@]}"
   mkdir -p prefix
   for deb in ./*.deb; do dpkg-deb -x "$deb" prefix/; done
   cd - >/dev/null
@@ -85,6 +91,7 @@ if [ "$need_toolchain" = 1 ]; then
   find "$PREFIX" -name '*.pc' -type f | xargs --no-run-if-empty sed -i \
     -e "s|^prefix=/usr\$|prefix=$PREFIX|" \
     -e "s|^exec_prefix=/usr\$|exec_prefix=$PREFIX|" \
+    -e "s|^\([a-z_]*dir\)=/usr/|\1=$PREFIX/|" \
     -e '/^Requires\.private/d'
   find "$PREFIX" -name '*.so' -type l | while read -r link; do
     target="$(readlink "$link")"
@@ -107,8 +114,21 @@ fi
 # 3. The venv itself.
 # ---------------------------------------------------------------------------
 if [ ! -x "$VENV_DIR/bin/python" ]; then
-  log "creating $VENV_DIR"
-  python3 -m venv "$VENV_DIR"
+  # The pinned renderer needs Python 3.11 or newer, and a machine's default
+  # python3 may be older.
+  python=""
+  for candidate in python3 python3.13 python3.12 python3.11; do
+    if "$candidate" -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>/dev/null; then
+      python="$candidate"
+      break
+    fi
+  done
+  if [ -z "$python" ]; then
+    log "ERROR: the renderer needs Python 3.11 or newer, and none was found" >&2
+    exit 1
+  fi
+  log "creating $VENV_DIR with $("$python" --version)"
+  "$python" -m venv "$VENV_DIR"
 fi
 
 log "installing the pinned renderer (this can take a few minutes)"

@@ -40,6 +40,162 @@
         "The clip is rendered offline from the same filter code as the scene above. It is silent; its captions and the transcript carry the words."
       ],
       "textAlternative": "Illustrative cinematic clip, 16 seconds: one Kalman filter over a whole run of 240 steps, with time running left to right and position up and down. Labels name each mark. An object moves back and forth; a dashed line marks its true position. A noisy sensor reports the object's position as scattered dots, and about one time in five it reports nothing. The filter's estimate, a solid line, stays close to the true position, and a shaded band around it shows how unsure the filter is: a wider band means less sure. A note reads: no readings, the filter grows less sure. Its arrow points at the band's widest stretch, tinted in the note's color, where four readings in a row are missing and the band grows to three times its width; the next reading narrows it again. In filter terms, each predict step widens the band and each update with a reading narrows it. Simulated run, not measured on hardware."
+    },
+    {
+      "id": "latent-search",
+      "title": "How the planner searches for one move",
+      "kicker": "Planning by narrowing guesses",
+      "headline": "Each search shrinks many guesses to one move",
+      "route": "/world-models/jepa",
+      "teaches": "With only a goal photo to aim at, a robot can find its next move by imagining many results and keeping the best.",
+      "status": "illustrative",
+      "statusNote": "Illustrative: a simulated toy search, not measured on hardware.",
+      "width": 1280,
+      "height": 720,
+      "beats": [
+        {
+          "caption": "Each dot is a guess: where one possible move would put the gripper.",
+          "durationMs": 4000
+        },
+        {
+          "caption": "The planner imagines each result as features, a compact summary of the picture, and keeps the ten that best match the goal photo.",
+          "durationMs": 5000
+        },
+        {
+          "caption": "It guesses again around the best ones, round after round, until the cloud of guesses shrinks to one move, the blue dot.",
+          "durationMs": 4400
+        },
+        {
+          "caption": "The arm makes that move, looks again and starts a new search from there, reaching the goal in three moves.",
+          "durationMs": 6600
+        }
+      ],
+      "method": [
+        "A seeded toy simulation (seed 1). The gripper is a point above a table, seen from the side. Its features are 48 fixed random curves of that point, standing in for a trained encoder's summary of a camera image. The predictor uses the same curves with slightly wrong weights, so its imagined results carry a small error. In this toy a closer feature match nearly always means a place closer to the goal. A trained model does not guarantee that.",
+        "Each search runs ten rounds of 80 guesses. A guess scores the average absolute difference between its imagined features and the goal photo's. The ten best set the center and spread of the next round's guesses. No move may exceed 7.5 centimeters, and guesses that would end in the cup or too close to the table are drawn again.",
+        "The final center becomes the move, and the arm carries it out exactly. In this run the cloud shrinks in every round of all three searches; another run could differ. After three moves the gripper stops within one millimeter of its place in the goal photo. Dot size shows the score, scaled within each round so the closest match is biggest. The arm, gripper and cup are not to scale. The last picture brings back 40 guesses each from rounds one, two and four of every search, with later rounds darker.",
+        "The procedure follows the V-JEPA 2-AC paper, which draws 800 guesses a round for ten rounds, keeps the top ten, limits each move to about 13 centimeters, then carries out the first action and plans again. The paper searches over the arm's real three-dimensional motion with a trained network. This toy says nothing about its success rate.",
+        "The clip shows all ten rounds of the first search. In the later searches it skips from round four to the chosen move, because the cloud is already about as small as a dot. It is silent; its captions and the transcript carry the words."
+      ],
+      "textAlternative": "Illustrative clip, 20 seconds: a robot gripper searches for its moves above a table, seen from the side. A cup stands to the right. Eighty dots scatter around the gripper, each one a place a possible move would put it. A photo frame labeled goal photo appears around the cup, with a dashed gripper just above the cup showing where the gripper should end up. The dots change size: a bigger dot means the imagined result, compared as features, a compact summary of the picture, is a closer match to the goal photo. The ten best stay and the rest disappear. New guesses spread out around those ten, the best are kept again, and over ten rounds the cloud shrinks to a single blue dot. The photo frame fades, leaving the dashed gripper as the goal, and the arm makes that move along an arrow. It looks again and searches from its new place, then does so once more, and its third move brings the gripper onto the dashed outline. The label there changes from goal to goal reached. In the final picture the guesses return as three clouds, each closing on the blue dot its search ended on, with the note: each search shrank many guesses to one move. Simulated toy search, not measured on hardware."
+    },
+    {
+      "id": "chunk-blending",
+      "title": "Overlapping plans, switched or averaged",
+      "kicker": "Joining a robot's plans",
+      "headline": "Averaging overlapping plans smooths the motion but delays the catch-up",
+      "route": "/manipulation/action-chunking",
+      "teaches": "A robot that plans many moves at once must join its plans, and the way it joins them trades smooth motion against catching up fast.",
+      "status": "illustrative",
+      "statusNote": "Illustrative: a simulated run, not measured on hardware.",
+      "width": 1280,
+      "height": 720,
+      "beats": [
+        {
+          "caption": "The robot plans its next 12 moves at once, runs six of them, then plans again, and the new plan disagrees with the first.",
+          "durationMs": 3200
+        },
+        {
+          "caption": "The robot switches to a new plan every six moves, and its path jumps each time.",
+          "durationMs": 3600
+        },
+        {
+          "caption": "Averaging replans at every move and takes the mean of the 12 plans that cover it, so the path is much smoother.",
+          "durationMs": 5700
+        },
+        {
+          "caption": "When the target drops, averaging starts down first but arrives last, because plans made before the drop still count.",
+          "durationMs": 5500
+        }
+      ],
+      "method": [
+        "A seeded toy simulation of a gripper moving left to right at a steady pace while a policy plans its height. Each plan covers the next 12 moves and copies the target path with a random height error (standard deviation 1.1 cm) and a random tilt (0.07 cm per move). Seed 7 was picked as a clear, typical run: switching's largest jump is about four times averaging's, close to the median of 1,000 seeds.",
+        "Both runs draw on the same plans. Switching runs six moves of a plan and then takes the newest one. Averaging plans at every move and combines the 12 plans that cover it. Before the drop, the largest move up or down between two steps is 2.4 cm when switching and 0.6 cm when averaging.",
+        "The target drops 8 cm midway between two of the switching robot's plans. Averaging starts down at once but needs 8 moves to come within 2 cm of the target. Switching waits for its next plan and is there after 3. That lead depends on replanning every six moves: when all 12 moves of a plan are executed, switching can take up to 11 moves to catch up, longer than averaging's 8 or 9.",
+        "The averaging follows ACT's temporal ensembling: the oldest plan has the largest weight, and each newer plan weighs about 1% less than the one before, so across 12 plans it is close to a plain average. ACT's own plans are longer. The gripper here goes exactly where the plan says; a real arm would round off the jumps.",
+        "The clip is rendered offline. It is silent; its captions and the transcript carry the words."
+      ],
+      "textAlternative": "Illustrative clip, 18 seconds: a two-finger gripper moves left to right and tries to follow a dashed target path. A thin arrow, the first plan, shows its next 12 moves. After six moves a next plan appears, higher than the first. The gripper switches to it and its solid path jumps up. It jumps again at every new plan, three times in all, and a note reads: a jump at every new plan. The path is then cleared and 12 overlapping plans appear. For one moment, their 12 predicted heights are dots that slide together into a single blue dot, their average. The gripper sets off again and follows the averages through that dot, and the switched path returns in gray behind it, far more jagged, with a label for each. Last, two runs share the frame, switching above and averaging below, and the target drops sharply in both. The averaging path starts down first but only slopes, and it arrives last. The switching path waits for its next plan, then falls to the new height in one step. Thin blue arrows show plans made before the drop still running at the old height, and a note reads: old plans still count. Labels sum up the runs: switching is jerky and catches up sooner, averaging is smooth and catches up later. Simulated run, not measured on hardware."
+    },
+    {
+      "id": "grip-signals",
+      "title": "One squeeze, three recordings",
+      "kicker": "Three rigs, one squeeze",
+      "headline": "Fingers nearly stop just as the squeeze begins",
+      "route": "/data-hardware/teleop-rigs",
+      "teaches": "A policy learns only from what the rig recorded, and these rigs record grip force as a hint at best.",
+      "status": "illustrative",
+      "statusNote": "Illustrative: a simulated grip, not measured on hardware.",
+      "width": 1280,
+      "height": 720,
+      "beats": [
+        {
+          "caption": "A hand reaches for a cup, closes, squeezes and lifts, while the shaded area shows its grip force.",
+          "durationMs": 5500
+        },
+        {
+          "caption": "A leader arm, a handheld gripper and hand tracking record the same grip, and their lines agree until the fingers touch the cup.",
+          "durationMs": 4500
+        },
+        {
+          "caption": "During the squeeze the fingers nearly stop, so the solid lines nearly stop too.",
+          "durationMs": 4000
+        },
+        {
+          "caption": "Only the leader arm also records what the hand asked for, the dashed line, which kept closing.",
+          "durationMs": 3000
+        },
+        {
+          "caption": "That gap hints at the grip force, which none of these rigs measures directly.",
+          "durationMs": 3000
+        }
+      ],
+      "method": [
+        "A seeded toy simulation (seed 1) of one demonstration. One idealized grip stands in for all three rigs. The hand reaches along a smooth path, closes from 80 mm to a 55 mm cup, squeezes and lifts. The jaw follows the opening the hand asks for through a spring and a damper, and a stiff spring stands in for the cup. Contact force and gap come from the same equations.",
+        "During the hold the simulated grip force is about 15 newtons. The leader arm's gap is then about 20 mm, the handheld's opening has crept in by about 4 to 5 mm, and the tracked fingertips have moved less than their 0.8 mm tracking noise. The three rows share one scale. The stiffness and noise values are chosen for illustration, and the force from lifting the cup is left out.",
+        "The leader arm follows ALOHA, whose authors use the leader's joint positions as actions because the difference from the follower implicitly sets the force. The clip shows only the gripper opening. ALOHA's recording code also saves motor effort, which the clip leaves out.",
+        "The handheld gripper follows UMI: a camera films the scene and markers on the fingers give the opening. Its authors note that the soft fingers bend, so the opening carries an implicit trace of grip force.",
+        "The hand tracking follows EgoDex: an Apple Vision Pro headset tracks bare hands, with no robot. A headset that drives a real robot, as in DROID, would record a commanded and a measured gripper position too. All three rigs also record video and the path of the arm or hand, which the clip leaves out. The clip is silent; its captions and the transcript carry the words."
+      ],
+      "textAlternative": "Illustrative clip, 20 seconds: one squeeze as three rigs record it. A hand reaches down to a cup, closes its fingers, squeezes and lifts, while a shaded area shows the grip force rising from zero and then holding. The same grip then replays in a small top row, above three rows headed finger opening, each with a small drawing and a line: a leader arm, a handheld gripper, and hand tracking, drawn as a headset. All the lines fall together until the fingers touch the cup, which a dashed upright marks. Then the squeeze begins. The hand tracking line goes flat apart from tracking noise, and the handheld's line creeps in only slightly as its soft fingers bend. The leader arm has two lines: the solid line, labeled reached, goes flat, while the dashed line, labeled asked, keeps closing. The space between them is tinted blue, with a note: gap hints at force. Beside the force area a label reads: no force sensor. Simulated grip, not measured on hardware."
+    },
+    {
+      "id": "foot-slip",
+      "title": "Why a copied walk moves the planted foot",
+      "kicker": "Motion retargeting, one planted foot",
+      "headline": "Copy a walk onto shorter legs and the foot slides",
+      "route": "/rl-sim2real/motion-retargeting",
+      "teaches": "A robot trains to follow the copied walk, so a foot that slides there becomes an error its controller must correct.",
+      "status": "illustrative",
+      "statusNote": "Illustrative: a walk written by hand, not motion capture and not measured on hardware.",
+      "width": 1280,
+      "height": 720,
+      "beats": [
+        {
+          "caption": "A person walks, and the foot that lands stays where it landed until it lifts again, leaving one clean footprint.",
+          "durationMs": 4500
+        },
+        {
+          "caption": "The robot's legs are about a quarter shorter, 64 cm against 86 cm from hip to ankle.",
+          "durationMs": 3000
+        },
+        {
+          "caption": "The robot copies the person's leg angles and forward travel, and the foot that should stand still drifts 20 cm, shown by the blue strip.",
+          "durationMs": 5000
+        },
+        {
+          "caption": "The second robot takes steps scaled to its shorter legs and keeps each planted foot still, so its footprint stays clean.",
+          "durationMs": 5000
+        }
+      ],
+      "method": [
+        "A toy walk seen from the side, written by hand with fixed timings and no random numbers. It is not motion capture. The person is 1.75 m tall and takes 67 cm steps at 4.4 km/h, played in slow motion, three times slower. The planted foot rolls over a fixed heel, lies flat, then rolls over a fixed ball, and inverse kinematics finds the leg angles that reach it.",
+        "The robot is about the size of a Unitree G1: 33.7 cm from hip to knee and 30 cm from knee to ankle, read from the maker's simulation model. Its trunk, head and arms are only drawn.",
+        "In the copied walk the robot takes the person's thigh, shin and foot angles and the person's forward travel. The third part opens with a short step-off from standing, which is not part of the measured walk. The robot's hips move up or down until the lowest point of its feet touches the floor. The blue strip is as long as the foot's forward drift from landing to lift-off. For the first 7 cm the foot floats, by up to 2 cm, because the other foot is lower. It slides on the floor for the other 13 cm.",
+        "In the held walk the hip path shrinks to the ratio of leg lengths and each planted foot must stay where it lands. Its knees then bend up to 17 degrees more or less than the person's.",
+        "Published methods solve the whole body at once. GMR scales the forward travel by one factor, which its authors call crucial for avoiding foot sliding. OmniRetarget makes a still planted foot a hard constraint in its optimizer. The clip shows both ideas in a flat toy and runs neither method. It is silent; its captions and the transcript carry the words."
+      ],
+      "textAlternative": "Illustrative clip, 17.5 seconds, in slow motion: walkers on one floor, seen from the side, with footprints drawn under the floor line. First a person walks alone. The near foot lands, stays exactly where it landed while the body passes over it, and lifts off, leaving one clean footprint labeled stays put. Then the person stands beside a robot. Lines from hip to ankle measure 86 cm on the person and 64 cm on the robot. Both walk together: the robot copies the person's leg angles and forward travel. The robot's near foot should also stand still, but it drifts forward from landing to lift-off, floating just above the floor at first and then sliding on it. A blue strip grows from its footprint and ends 20 cm long, longer than the footprint itself. Last, a second robot of the same size takes steps scaled to its shorter legs and keeps each planted foot still. Its footprint is clean and labeled stays put, beside the first robot's blue strip. Toy simulation, not measured on hardware."
     }
   ]
 }

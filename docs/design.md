@@ -236,6 +236,8 @@ over time that no single frame shows. If two stills tell it, draw a figure.
   recorded on hardware.
 - It renders offline from `motion-clips.json` at 1280 by 720 and stays under
   3 MiB. One clip per article.
+- While it runs, the caption line shows the current beat's sentence. Under
+  reduced motion the button steps through the still end of each beat.
 
 ## Accessibility
 

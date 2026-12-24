@@ -17,7 +17,8 @@
  * This runs on the machine that renders clips, by hand. No build, deploy
  * or CI step ever invokes it.
  *
- *   node scripts/render-clips.ts
+ *   node scripts/render-clips.ts            every clip
+ *   node scripts/render-clips.ts jepa-search  only the named clips
  */
 import { execFileSync } from 'node:child_process';
 import {
@@ -272,12 +273,16 @@ function renderClip(clip: MotionClipManifestEntry): void {
 }
 
 function main(): void {
-  const manifest = loadManifest();
-  for (const clip of manifest.clips) {
+  const { clips } = loadManifest();
+  const wanted = process.argv.slice(2);
+  const unknown = wanted.filter((id) => !clips.some((clip) => clip.id === id));
+  if (unknown.length) throw new Error(`no such clip: ${unknown.join(', ')}`);
+  for (const clip of clips) {
+    if (wanted.length && !wanted.includes(clip.id)) continue;
     console.log(`== clip ${clip.id} ==`);
     renderClip(clip);
   }
-  console.log('render-clips: all clips rendered within budget');
+  console.log('render-clips: clips rendered within budget');
 }
 
 const isDirectRun =

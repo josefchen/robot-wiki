@@ -54,6 +54,7 @@ seeAlso:
 import { ResultTools } from '@/components/article/result-tools';
 
 import { JepaPlanning } from '@/components/interactive/jepa-planning';
+import { Clip } from '@/components/motion/clip';
 
 JEPA stands for *joint-embedding predictive architecture*. It learns to predict a representation of missing information. For example, V-JEPA hides part of a video and predicts the visual features of the hidden region <Cite id="vjepa-2024" />.
 
@@ -114,6 +115,8 @@ For pick-and-place the robot saw two extra photos, one of the grasp and one near
 ## Latent planning works on tabletop picks, and successors improve it
 
 In the reported one-step planning setup, the planner samples 800 candidate actions in each of ten rounds. It scores them by embedding distance to the goal, updates the sampling distribution from the strongest candidates, then executes the final mean action and replans <Cite id="vjepa2-2025" />. A small distance means the predicted features resemble the goal. A separate approach trains this distance to estimate the value of reaching a goal <Cite id="jepa-value-planning-2026" />.
+
+<Clip id="latent-search" className="my-6" />
 
 | Successor | Change | Result |
 | --- | --- | --- |

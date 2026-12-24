@@ -153,6 +153,53 @@ describe('<Clip>', () => {
     }
   });
 
+  it('shows the current beat as the caption while a run is under way', () => {
+    render(<Clip id="kalman-episode" />);
+    const video = document.querySelector('video')!;
+    const caption = screen.getByTestId('motion-clip-caption');
+    const shown = () => caption.querySelector('[data-motion-clip-beat]')?.textContent;
+    expect(caption).toHaveTextContent(clip.teaches);
+
+    video.currentTime = (clip.beats[0].durationMs + 100) / 1000;
+    fireEvent.timeUpdate(video);
+    expect(shown()).toBe(clip.beats[1].caption);
+
+    fireEvent.ended(video);
+    expect(shown()).toBeUndefined();
+    expect(caption).toHaveTextContent(clip.teaches);
+  });
+
+  it('steps through the still end of each beat under reduced motion', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(prefers-reduced-motion: reduce)',
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
+    const load = vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(() => {});
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play');
+    try {
+      render(<Clip id="kalman-episode" />);
+      const video = document.querySelector('video')!;
+      const caption = screen.getByTestId('motion-clip-caption');
+      let end = 0;
+      clip.beats.forEach((beat, index) => {
+        fireEvent.click(
+          screen.getByRole('button', { name: `Show step ${index + 1} of ${clip.beats.length}` }),
+        );
+        end += beat.durationMs / 1000;
+        expect(video.currentTime).toBeLessThan(end);
+        expect(video.currentTime).toBeGreaterThan(end - 0.2);
+        expect(caption.querySelector('[data-motion-clip-beat]')?.textContent).toBe(beat.caption);
+      });
+      expect(play).not.toHaveBeenCalled();
+      expect(video).not.toHaveAttribute('controls');
+    } finally {
+      vi.unstubAllGlobals();
+      for (const spy of [pause, load, play]) spy.mockRestore();
+    }
+  });
+
   it('throws on an unknown clip id rather than rendering nothing', () => {
     expect(() => render(<Clip id="no-such-clip" />)).toThrow();
   });
