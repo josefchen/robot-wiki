@@ -17,7 +17,9 @@
  * kicker and the headline, one plain play button, the video on the stage,
  * one caption, the method in "How this was made", and the status note as
  * the source line. The play button drives the same native element, whose
- * own controls stay on it. The clip is silent, so while a run is under way
+ * own controls appear with the first frame: until then a full still stands
+ * in for it, and a click on the still starts the run. Without scripts the
+ * native controls are there from the start. The clip is silent, so while a run is under way
  * the caption line shows the current beat's sentence, as it does for a
  * scene; before and after, it says why the run matters. The frame exports
  * the beats' word counts for the figure check the way a scene does. Under
@@ -104,6 +106,9 @@ export function Clip({ id, className }: ClipProps) {
     setBeatIndex(nextStill);
   };
 
+  // The still covers the player until its first frame is ready.
+  const waiting = interactive && posterVisible;
+
   // Pause offscreen and on hidden tabs: the reader's attention, and the
   // machine's frame budget, are not spent on a clip nobody is watching.
   useEffect(() => {
@@ -173,8 +178,10 @@ export function Clip({ id, className }: ClipProps) {
             <video
               ref={attachVideo}
               // A phone's paused player draws its controls over the picture,
-              // so they stand aside while the button steps through stills.
-              controls={!(reducedMotion && beatIndex !== null && !playing)}
+              // so they stand aside for the still and while the button steps
+              // through the beats.
+              controls={!waiting && !(reducedMotion && beatIndex !== null && !playing)}
+              onClick={waiting ? (reducedMotion ? showNextStill : togglePlay) : undefined}
               controlsList="nodownload noremoteplayback"
               disablePictureInPicture
               disableRemotePlayback
@@ -196,7 +203,7 @@ export function Clip({ id, className }: ClipProps) {
               playsInline
               aria-label={`${clip.title} (${clip.status})`}
               aria-describedby={alternativeId}
-              className="block h-auto w-full"
+              className={`block h-auto w-full${waiting ? ' cursor-pointer' : ''}`}
             >
               <source src={clip.files.webm} type="video/webm" />
               <source src={clip.files.mp4} type="video/mp4" />
@@ -207,20 +214,18 @@ export function Clip({ id, className }: ClipProps) {
                 label="Captions"
               />
             </video>
-            {interactive && posterVisible && (
+            {waiting && (
               // Chrome can draw an idle spinner over a native poster even
-              // after the PNG has loaded. Keep its controls exposed below
-              // this inert still until the first frame has decoded.
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-[78%] overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  data-motion-clip-poster
-                  src={clip.files.poster}
-                  alt={`${clip.title}: final frame`}
-                  aria-hidden="true"
-                  className="block h-auto w-full"
-                />
-              </div>
+              // after the PNG has loaded, so this inert still covers it until
+              // the first frame has decoded.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                data-motion-clip-poster
+                src={clip.files.poster}
+                alt={`${clip.title}: final frame`}
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 block h-full w-full"
+              />
             )}
           </div>
         </FigureStage>

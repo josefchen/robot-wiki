@@ -226,6 +226,8 @@ over time that no single frame shows. If two stills tell it, draw a figure.
 
 - It sits in the figure frame, with a headline, a caption and "How this was
   made". The poster is the last frame, and it makes the point without playing.
+  It covers the player until the first frame is ready, so no browser control
+  shows under it.
 - It lasts 8 to 30 seconds in three to six beats. Each beat shows one change,
   carries one caption of at most 25 words and holds long enough to read it.
 - It uses the figure palette, the seven color roles and the one easing curve.
