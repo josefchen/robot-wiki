@@ -224,6 +224,73 @@ export const MOTION_CLIPS: Record<string, MotionClip> = {
       "text": "/clips/foot-slip.txt"
     },
   },
+  'loop-map': {
+    id: 'loop-map',
+    title: "How one recognized door corrects a whole map",
+    kicker: "Loop closure, a whole drive",
+    headline: "One recognized door pulls a bent map straight",
+    route: '/classical/slam-and-localization',
+    teaches: "Small errors add up as a robot drives, and seeing one known place again pulls the whole map back into line.",
+    status: 'illustrative',
+    statusNote: "Illustrative: a simulated drive, not measured on hardware.",
+    width: 1280,
+    height: 720,
+    durationMs: 19900,
+    beats: [
+    { caption: "Seen from above, a robot maps a ring of corridors.", durationMs: 3400 },
+    { caption: "It measures each turn a little short, so its map and where it thinks it is drift off the real walls.", durationMs: 6500 },
+    { caption: "Back at the start, it draws the same door again, more than two meters away.", durationMs: 4600 },
+    { caption: "Once it recognizes the door, it closes the gap, and the whole map straightens.", durationMs: 5400 },
+    ],
+    method: [
+      "A seeded simulation (seed 5). The robot drives once around a building 24 meters long and passes its start again, 63 meters in all. The clip plays the drive about six times faster than a robot rolling at one meter a second.",
+      "The robot tracks itself by its wheels alone. Every turn is measured 5 percent short, with small random errors in heading and distance on top. Each dot is the end of one ray from its lidar, a laser scanner. The dots, the robot and its path are all drawn where the robot believes they are, so it seems to drive through the real walls. It is drawn about twice life size. Many real systems also match each scan to earlier ones, so they drift more slowly.",
+      "On its second pass the robot measures its place against the door it has already mapped. A pose graph holds every place the robot passed, joined by the steps it measured. The door adds one more link, and least squares then moves the places until the links fit together as well as they can. The picture passes through 20 solved graphs, each with the door's link closed a little further. Before the correction the map draws the two sightings of the door 2.4 meters apart, and after it about 4 centimeters apart.",
+      "The map comes back this closely because the simulated error sits in the turns, where the solver expects it. The robot's average position error falls from 1.4 meters to 5 centimeters. When the solver doubts every step equally, the same door still closes the gap, but the average error stays near half a meter and places end up as much as a meter off. Closing a loop makes a map agree with itself, which is not the same as making it true.",
+      "The clip takes for granted that the robot recognizes the right door. A false match would bend the map instead. It is silent; its captions and the transcript carry the words.",
+    ],
+    textAlternative: "Illustrative clip, 19.9 seconds: a floor plan of a ring of corridors around a closed block, seen from above, with the real walls drawn as dashed lines. A round robot starts at the lower left, beside a door into the block, and drives counterclockwise. A gray patch around it shows what it sees, and dots mark the walls of its own map. The robot and its path are drawn where it believes it is. At first the dots lie on the dashed lines. After each corner the map and the robot turn further away from the real walls. Back at the start, the map draws the same door a second time, up and to the left of the first. Both doors turn blue, joined by a line marked 2.4 m apart. The line then shrinks to nothing and the map straightens with it, until the dots lie on the real walls all the way round. A note under the map's name reads: fixed by one door. The old bent map stays behind in pale gray, marked before. Simulated drive, not measured on hardware.",
+    files: {
+      "webm": "/clips/loop-map.webm",
+      "mp4": "/clips/loop-map.mp4",
+      "poster": "/clips/loop-map.png",
+      "vtt": "/clips/loop-map.vtt",
+      "text": "/clips/loop-map.txt"
+    },
+  },
+  'spiral-search': {
+    id: 'spiral-search',
+    title: "How a robot finds a hole by feel",
+    kicker: "Compliant insertion, one peg",
+    headline: "A light push and a growing spiral find the hole",
+    route: '/manipulation/contact-rich-assembly',
+    teaches: "By pressing lightly and sliding in a spiral, a robot can find a hole it missed, but the search grows fast with the error.",
+    status: 'illustrative',
+    statusNote: "Illustrative: a simulated search, not measured on hardware.",
+    width: 1280,
+    height: 720,
+    durationMs: 19800,
+    beats: [
+    { caption: "The robot's aim is 2 millimeters off, so the peg lands beside the hole.", durationMs: 4400 },
+    { caption: "Instead of pushing harder, the arm presses lightly and slides the peg in a growing spiral.", durationMs: 5400 },
+    { caption: "Once the whole peg is over the hole, it drops in.", durationMs: 3800 },
+    { caption: "Two searches from above: twice the error takes about four times the path.", durationMs: 6200 },
+    ],
+    method: [
+      "A simulated search, with no random numbers. The peg is 1 millimeter wide and the hole 1.5, drawn to one scale with the board and the spiral. The gripper is drawn small.",
+      "The peg follows an Archimedean spiral at a constant speed, and the blue line is the path of its center. Its turns are half a millimeter apart, the same as the gap between peg and hole, so no turn can step over the place where the peg fits. The NIST test cited in this guide spaced its spiral the same way. The board holds the peg up as long as any part of it rests on the rim. The whole peg is over the hole once the two centers are within a quarter of a millimeter.",
+      "A search covers an area, so its path grows with the square of the error. The exact length depends on which way the hole lies. The clip shows one direction, with paths of 6.2 and 25.1 millimeters. The averages over every direction are 6.4 and 25.2 millimeters. A tighter fit also needs closer turns: half the gap doubles the path.",
+      "In the NIST test the average time to align and insert the peg grew faster than this path, from 7 to 37 seconds, when the typical position error doubled from 1 to 2 millimeters. The drop follows a damped spring, shown at about half speed. The simulation leaves out friction and tilt, so it says nothing about how often a real insertion works. It is silent; its captions and the transcript carry the words.",
+    ],
+    textAlternative: "Illustrative clip, 19.8 seconds: a robot gripper holds a thin peg over a board with one round hole, seen from the front and a little above. The gripper lowers the peg, which lands on the board to the left of the hole, with a measure between them marked 2 mm off. An arrow labeled light push points down beside the gripper, and the peg slides over the board in a growing spiral, leaving a blue line of evenly spaced turns. After four turns the whole peg is over the hole and drops in, and the gripper opens and leaves. Then the view tips up until it looks straight down on two boards side by side, with the peg as a white circle and the hole as a black one. On the left the aim is 1 mm off, on the right 2 mm off. Both pegs search at the same speed. The left one drops in after 6 mm of searching, the right one after 25 mm. Simulated search, not measured on hardware.",
+    files: {
+      "webm": "/clips/spiral-search.webm",
+      "mp4": "/clips/spiral-search.mp4",
+      "poster": "/clips/spiral-search.png",
+      "vtt": "/clips/spiral-search.vtt",
+      "text": "/clips/spiral-search.txt"
+    },
+  },
 };
 
 export function getMotionClip(id: string): MotionClip {
