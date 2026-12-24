@@ -208,20 +208,20 @@
     "minutes": 5
   },
   "data-hardware/egocentric-video": {
-    "words": 1357,
+    "words": 1367,
     "minutes": 7
   },
   "data-hardware/robot-hands-and-grippers": {
-    "words": 1503,
+    "words": 1519,
     "minutes": 8
   },
   "data-hardware/robot-computers": {
-    "words": 1466,
+    "words": 1480,
     "minutes": 7
   },
   "data-hardware/lerobot": {
-    "words": 1494,
-    "minutes": 7
+    "words": 1512,
+    "minutes": 8
   },
   "classical/kinematics": {
     "words": 1522,
