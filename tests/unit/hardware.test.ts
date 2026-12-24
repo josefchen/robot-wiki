@@ -432,6 +432,10 @@ describe('formatPrice', () => {
     const solo = HARDWARE.find((e) => e.id === 'solo-ai');
     expect(formatPrice(solo as never)).toBe('$11,385.95');
 
+    // A price that ends in a zero cent keeps it.
+    const kit = HARDWARE.find((e) => e.id === 'so-arm101-pro-unassembled');
+    expect(formatPrice(kit as never)).toBe('$309.80');
+
     const aloha = HARDWARE.find((e) => e.id === 'aloha-2');
     expect(formatPrice(aloha as never)).toBeNull();
 
