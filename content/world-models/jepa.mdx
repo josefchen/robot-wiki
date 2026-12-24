@@ -133,7 +133,7 @@ The V-JEPA 2 team also planned with NVIDIA's Cosmos, a [video model](/world-mode
 | V-JEPA 2-AC | 16 seconds | 6/10 | 2/10 | 8/10 | 5/10 |
 | Cosmos | 4 minutes | 0/10 | 2/10 | 0/10 | 0/10 |
 
-V-JEPA 2-AC also scored ten times as many moves per round <Cite id="vjepa2-2025" />.
+On simply reaching a goal position the gap was smaller: 10 of 10 for V-JEPA 2-AC, 8 of 10 for Cosmos. V-JEPA 2-AC also scored ten times as many moves per round <Cite id="vjepa2-2025" />.
 
 Policies that output actions directly are closer. LIBERO-Plus is a simulated test that changes lighting, camera and clutter. The La-JEPA team reran the policies below, a selection from its table, after removing test settings the benchmark had added to most instructions <Cite id="la-jepa-2026" />.
 
@@ -168,7 +168,7 @@ Collapse refers to a degenerate solution in which a model learns to map all inpu
 | AD-E2E-JEPA (September 2026) | Driving planner | 100 times faster than DINO-WM at similar planning performance: 256 trajectories in 0.8 s <Cite id="ad-e2e-jepa-2026" /> |
 | H-JEPA (October 2026) | Stacked JEPAs hand subgoals down | Visual AntMaze success from 18% to 73% with less planner compute <Cite id="h-jepa-2026" /> |
 | Toso, LeCun and colleagues (October 2026) | Loss that reconstructs actions | Stops training from discarding unstable motion the robot must correct; proved for linear systems, tested on CartPole, Walker2D and PointMaze <Cite id="jepa-unstable-modes-2026" /> |
-| Strohm and colleagues (October 2026) | Inverse-dynamics loss makes latents action-sensitive | LeWorldModel from 0.3% to 35% averaged over four simulated levels; 24% and 16% on the medium and hard pushing levels <Cite id="jepa-plannable-2026" /> |
+| Strohm and colleagues (October 2026) | Inverse-dynamics loss makes latents action-sensitive | LeWorldModel from 0.3% to 35% averaged over four simulated levels: 99% with nothing to push, then 24%, 16% and none as pushing gets harder. The authors discount the 24%: one fixed direction, picked in hindsight, scores 20% <Cite id="jepa-plannable-2026" /> |
 | Σ-LeWM (November 2026) | Action-reconstruction and backward-prediction losses | Simulated gear assembly from 10.9% to 74.9%, against LeWorldModel <Cite id="sigma-lewm-2026" /> |
 | LeHami (October 2026) | Physics-based predictor that keeps states from merging | Lost at planning: a simulated pendulum reached its target position and speed 30.4% of the time, against 63.6% for the best LeWorldModel <Cite id="lehami-2026" /> |
 

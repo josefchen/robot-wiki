@@ -18,7 +18,7 @@
  * or CI step ever invokes it.
  *
  *   node scripts/render-clips.ts            every clip
- *   node scripts/render-clips.ts jepa-search  only the named clips
+ *   node scripts/render-clips.ts latent-search  only the named clips
  */
 import { execFileSync } from 'node:child_process';
 import {

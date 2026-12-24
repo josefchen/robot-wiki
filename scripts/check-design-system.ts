@@ -5,7 +5,8 @@
  *
  *   node scripts/check-design-system.ts
  *
- * There is no allowlist. Exit code 1 lists every violation with its fix.
+ * Exempt paths are listed in lib/design-system-check.ts, each with its reason.
+ * Exit code 1 lists every violation with its fix.
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';

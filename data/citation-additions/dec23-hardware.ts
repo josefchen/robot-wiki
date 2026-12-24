@@ -316,6 +316,14 @@ export const ADDITIONS: Citation[] = [
     year: 2026, accessedOn: '2026-12-23', venue: 'Hugging Face', type: 'docs',
     url: 'https://huggingface.co/datasets/DAGroup-PKU/HumanNet',
   },
+  // Chinese card: the full set of about 200,000 hours is here, and downloads need an application and approval.
+  {
+    id: 'humannet-modelscope-2026',
+    title: 'DAGroup-PKU/HumanNet (ModelScope dataset card)',
+    authors: ['DAGroup, Peking University', 'SimpleSilicon Innovation Team'],
+    year: 2026, accessedOn: '2026-12-24', venue: 'ModelScope', type: 'docs',
+    url: 'https://www.modelscope.cn/datasets/DAGroup-PKU/HumanNet',
+  },
   {
     id: 'humannet-2026',
     title: 'HumanNet: Scaling Human-centric Video Learning to One Million Hours',
@@ -408,6 +416,22 @@ export const ADDITIONS: Citation[] = [
     authors: ['aliberts'],
     year: 2025, venue: 'huggingface/lerobot pull request 711', type: 'docs',
     url: 'https://github.com/huggingface/lerobot/pull/711',
+  },
+  // "Hardware API redesign", merged June 2025: "This is a major breaking change"; datasets made before it need conversion.
+  {
+    id: 'lerobot-hardware-api-2025',
+    title: 'Hardware API redesign',
+    authors: ['aliberts'],
+    year: 2025, venue: 'huggingface/lerobot pull request 777', type: 'docs',
+    url: 'https://github.com/huggingface/lerobot/pull/777',
+  },
+  // Merged February 2026, before v0.4.4: `use_degrees` for SO-100 and SO-101 arms went from False to True.
+  {
+    id: 'lerobot-so-degrees-2026',
+    title: 'Always use degrees',
+    authors: ['pkooij'],
+    year: 2026, venue: 'huggingface/lerobot pull request 2968', type: 'docs',
+    url: 'https://github.com/huggingface/lerobot/pull/2968',
   },
   {
     id: 'lerobot-dataset-v3-docs-2026',
@@ -818,10 +842,10 @@ export const ADDITIONS: Citation[] = [
   },
   {
     id: 'onrobot-rg2-datasheet-2026',
-    title: 'RG2 Datasheet v1.8',
+    title: 'RG2 Datasheet v1.9',
     authors: ['OnRobot'],
-    year: 'n.d.', accessedOn: '2026-12-23', venue: 'Datasheet', type: 'docs',
-    url: 'https://onrobot.com/storage/datasheets/rg2/datasheet_rg2_v1.8_en.pdf',
+    year: 'n.d.', accessedOn: '2026-12-24', venue: 'Datasheet', type: 'docs',
+    url: 'https://onrobot.com/storage/datasheets/rg2/datasheet_rg2_v1.9_en.pdf',
   },
   {
     id: 'onrobot-rg2-page-2026',

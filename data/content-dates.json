@@ -2,7 +2,7 @@
   "articles": {
     "adjacent/agricultural-robots": {
       "published": "2026-12-23T12:51:17Z",
-      "modified": "2026-12-23T13:18:21Z"
+      "modified": "2026-12-24T15:37:40Z"
     },
     "adjacent/autonomous-vehicles": {
       "published": "2026-08-15T20:16:24Z",
@@ -10,7 +10,7 @@
     },
     "adjacent/construction-robots": {
       "published": "2026-12-23T12:51:17Z",
-      "modified": "2026-12-23T12:51:17Z"
+      "modified": "2026-12-24T15:37:40Z"
     },
     "adjacent/drones": {
       "published": "2026-08-15T20:16:24Z",
@@ -78,7 +78,7 @@
     },
     "data-hardware/data-market": {
       "published": "2026-11-14T20:33:02Z",
-      "modified": "2026-12-23T13:04:28Z"
+      "modified": "2026-12-24T15:36:56Z"
     },
     "data-hardware/datasets": {
       "published": "2026-08-09T19:01:27Z",
@@ -86,7 +86,7 @@
     },
     "data-hardware/egocentric-video": {
       "published": "2026-12-23T13:05:25Z",
-      "modified": "2026-12-24T10:58:52Z"
+      "modified": "2026-12-24T15:36:56Z"
     },
     "data-hardware/evaluation-crisis": {
       "published": "2026-08-09T19:01:27Z",
@@ -102,7 +102,7 @@
     },
     "data-hardware/lerobot": {
       "published": "2026-12-23T13:05:25Z",
-      "modified": "2026-12-24T10:58:52Z"
+      "modified": "2026-12-24T15:36:56Z"
     },
     "data-hardware/open-source-robotics": {
       "published": "2026-12-05T04:06:14Z",
@@ -114,11 +114,11 @@
     },
     "data-hardware/robot-computers": {
       "published": "2026-12-23T13:05:25Z",
-      "modified": "2026-12-24T10:58:52Z"
+      "modified": "2026-12-24T15:36:56Z"
     },
     "data-hardware/robot-hands-and-grippers": {
       "published": "2026-12-23T13:05:25Z",
-      "modified": "2026-12-24T10:58:52Z"
+      "modified": "2026-12-24T15:36:56Z"
     },
     "data-hardware/robot-learning-stack": {
       "published": "2026-09-24T19:27:51Z",
@@ -130,7 +130,7 @@
     },
     "data-hardware/teleop-rigs": {
       "published": "2026-08-09T19:01:27Z",
-      "modified": "2026-12-24T10:48:52Z"
+      "modified": "2026-12-24T15:36:56Z"
     },
     "data-hardware/warehouse-robots": {
       "published": "2026-12-19T15:59:47Z",
@@ -138,7 +138,7 @@
     },
     "frontier/agentic-robotics": {
       "published": "2026-12-12T20:45:57Z",
-      "modified": "2026-12-23T13:04:28Z"
+      "modified": "2026-12-24T15:36:56Z"
     },
     "frontier/bear-case": {
       "published": "2026-08-12T16:33:06Z",
@@ -174,7 +174,7 @@
     },
     "manipulation/action-chunking": {
       "published": "2026-08-07T21:41:23Z",
-      "modified": "2026-12-24T10:50:06Z"
+      "modified": "2026-12-24T15:41:20Z"
     },
     "manipulation/action-spaces": {
       "published": "2026-09-24T19:27:51Z",
@@ -194,7 +194,7 @@
     },
     "manipulation/contact-rich-assembly": {
       "published": "2026-12-23T12:51:17Z",
-      "modified": "2026-12-23T12:51:17Z"
+      "modified": "2026-12-24T15:37:40Z"
     },
     "manipulation/cross-embodiment": {
       "published": "2026-08-08T21:15:16Z",
@@ -202,7 +202,7 @@
     },
     "manipulation/deformable-objects": {
       "published": "2026-12-23T12:51:17Z",
-      "modified": "2026-12-23T12:51:17Z"
+      "modified": "2026-12-24T15:37:40Z"
     },
     "manipulation/diffusion-policy": {
       "published": "2026-08-08T21:15:16Z",
@@ -238,7 +238,7 @@
     },
     "manipulation/pi-line": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-23T13:04:28Z"
+      "modified": "2026-12-24T15:41:20Z"
     },
     "manipulation/realtime-execution": {
       "published": "2026-08-08T21:15:16Z",
@@ -310,7 +310,7 @@
     },
     "world-models/jepa": {
       "published": "2026-08-08T21:15:16Z",
-      "modified": "2026-12-24T10:48:52Z"
+      "modified": "2026-12-24T15:41:20Z"
     },
     "world-models/latent-dynamics": {
       "published": "2026-08-08T21:15:16Z",
@@ -331,28 +331,28 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-24T10:58:52Z"
+      "modified": "2026-12-24T15:41:20Z"
     },
     "/manipulation/": {
-      "modified": "2026-12-24T10:48:43Z"
+      "modified": "2026-12-24T15:37:40Z"
     },
     "/classical/": {
-      "modified": "2026-12-24T10:48:43Z"
+      "modified": "2026-12-24T15:37:40Z"
     },
     "/rl-sim2real/": {
-      "modified": "2026-12-24T10:48:43Z"
+      "modified": "2026-12-24T15:37:40Z"
     },
     "/world-models/": {
-      "modified": "2026-12-24T10:48:43Z"
+      "modified": "2026-12-24T15:37:40Z"
     },
     "/frontier/": {
-      "modified": "2026-12-24T10:48:43Z"
+      "modified": "2026-12-24T15:37:40Z"
     },
     "/data-hardware/": {
-      "modified": "2026-12-24T10:48:43Z"
+      "modified": "2026-12-24T15:37:40Z"
     },
     "/adjacent/": {
-      "modified": "2026-12-24T10:48:43Z"
+      "modified": "2026-12-24T15:37:40Z"
     },
     "/now/": {
       "modified": "2026-12-23T13:28:21Z"
@@ -373,7 +373,7 @@
       "modified": "2026-12-23T13:28:21Z"
     },
     "/market-map/rounds/": {
-      "modified": "2026-12-23T13:28:21Z"
+      "modified": "2026-12-24T11:26:00Z"
     },
     "/playground/": {
       "modified": "2026-12-23T13:28:21Z"
@@ -382,67 +382,67 @@
       "modified": "2026-12-23T13:28:21Z"
     },
     "/companies/figure-ai/": {
-      "modified": "2026-12-24T10:58:52Z"
+      "modified": "2026-12-24T15:41:20Z"
     },
     "/companies/tesla-optimus/": {
-      "modified": "2026-12-24T10:58:52Z"
+      "modified": "2026-12-24T15:41:20Z"
     },
     "/companies/agility-robotics/": {
-      "modified": "2026-12-24T10:58:52Z"
+      "modified": "2026-12-24T15:41:20Z"
     },
     "/companies/apptronik/": {
-      "modified": "2026-12-24T10:58:52Z"
+      "modified": "2026-12-24T15:41:20Z"
     },
     "/companies/boston-dynamics/": {
-      "modified": "2026-12-24T10:58:52Z"
+      "modified": "2026-12-24T15:41:20Z"
     },
     "/companies/physical-intelligence/": {
-      "modified": "2026-12-24T10:58:52Z"
+      "modified": "2026-12-24T15:41:20Z"
     },
     "/companies/nvidia/": {
-      "modified": "2026-12-24T10:58:52Z"
+      "modified": "2026-12-24T15:41:20Z"
     },
     "/companies/skild-ai/": {
-      "modified": "2026-12-24T10:58:52Z"
+      "modified": "2026-12-24T15:41:20Z"
     },
     "/companies/1x/": {
-      "modified": "2026-12-24T10:58:52Z"
+      "modified": "2026-12-24T15:41:20Z"
     },
     "/companies/agibot/": {
-      "modified": "2026-12-24T10:58:52Z"
+      "modified": "2026-12-24T15:41:20Z"
     },
     "/companies/galbot/": {
-      "modified": "2026-12-24T10:58:52Z"
+      "modified": "2026-12-24T15:41:20Z"
     },
     "/companies/fourier/": {
-      "modified": "2026-12-24T10:58:52Z"
+      "modified": "2026-12-24T15:41:20Z"
     },
     "/companies/ubtech/": {
-      "modified": "2026-12-24T10:58:52Z"
+      "modified": "2026-12-24T15:41:20Z"
     },
     "/how-robots-work/": {
       "modified": "2026-12-20T16:59:47Z"
     },
     "/glossary/": {
-      "modified": "2026-12-24T10:48:43Z"
+      "modified": "2026-12-24T15:36:56Z"
     },
     "/robots-in-3d/": {
       "modified": "2026-12-23T13:28:21Z"
     },
     "/credits/": {
-      "modified": "2026-12-24T10:48:43Z"
+      "modified": "2026-12-24T15:36:56Z"
     },
     "/changes/": {
-      "modified": "2026-12-24T10:48:43Z"
+      "modified": "2026-12-24T15:37:40Z"
     },
     "/editorial-policy/": {
       "modified": "2026-12-23T13:28:21Z"
     },
     "/about/": {
-      "modified": "2026-12-24T10:48:43Z"
+      "modified": "2026-12-24T15:37:40Z"
     },
     "/a-z/": {
-      "modified": "2026-12-24T10:48:43Z"
+      "modified": "2026-12-24T15:37:40Z"
     }
   }
 }

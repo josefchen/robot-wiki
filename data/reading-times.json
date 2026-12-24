@@ -4,7 +4,7 @@
     "minutes": 7
   },
   "manipulation/action-chunking": {
-    "words": 2077,
+    "words": 2098,
     "minutes": 10
   },
   "manipulation/diffusion-policy": {
@@ -16,7 +16,7 @@
     "minutes": 7
   },
   "manipulation/pi-line": {
-    "words": 1753,
+    "words": 1754,
     "minutes": 9
   },
   "manipulation/generalist-policies": {
@@ -76,11 +76,11 @@
     "minutes": 7
   },
   "manipulation/deformable-objects": {
-    "words": 1503,
+    "words": 1590,
     "minutes": 8
   },
   "manipulation/contact-rich-assembly": {
-    "words": 1348,
+    "words": 1368,
     "minutes": 7
   },
   "rl-sim2real/rl-for-robotics": {
@@ -136,7 +136,7 @@
     "minutes": 9
   },
   "world-models/jepa": {
-    "words": 1915,
+    "words": 1953,
     "minutes": 10
   },
   "world-models/generative-sim": {
@@ -168,7 +168,7 @@
     "minutes": 17
   },
   "data-hardware/teleop-rigs": {
-    "words": 2336,
+    "words": 2342,
     "minutes": 12
   },
   "data-hardware/evaluation-crisis": {
@@ -184,8 +184,8 @@
     "minutes": 8
   },
   "data-hardware/data-market": {
-    "words": 2699,
-    "minutes": 13
+    "words": 2711,
+    "minutes": 14
   },
   "data-hardware/research-arms-compared": {
     "words": 1060,
@@ -208,19 +208,19 @@
     "minutes": 5
   },
   "data-hardware/egocentric-video": {
-    "words": 1367,
+    "words": 1396,
     "minutes": 7
   },
   "data-hardware/robot-hands-and-grippers": {
-    "words": 1519,
+    "words": 1531,
     "minutes": 8
   },
   "data-hardware/robot-computers": {
-    "words": 1480,
-    "minutes": 7
+    "words": 1518,
+    "minutes": 8
   },
   "data-hardware/lerobot": {
-    "words": 1512,
+    "words": 1588,
     "minutes": 8
   },
   "classical/kinematics": {
@@ -292,7 +292,7 @@
     "minutes": 10
   },
   "frontier/agentic-robotics": {
-    "words": 1344,
+    "words": 1361,
     "minutes": 7
   },
   "frontier/humanoid-robots": {
@@ -320,11 +320,11 @@
     "minutes": 7
   },
   "adjacent/agricultural-robots": {
-    "words": 1457,
+    "words": 1476,
     "minutes": 7
   },
   "adjacent/construction-robots": {
-    "words": 1489,
-    "minutes": 7
+    "words": 1504,
+    "minutes": 8
   }
 }

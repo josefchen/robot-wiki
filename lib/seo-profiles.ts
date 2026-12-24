@@ -38,7 +38,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
   '/manipulation/contact-rich-assembly/': {
     title: 'Robotic Assembly: Insertion and Force Control',
     headTerm: 'robotic assembly',
-    description: 'Robotic assembly means pegs, connectors and screws with gaps under a millimeter. Compare force control with learned policies by clearance and trials.',
+    description: 'Robotic assembly means pegs, connectors and screws, often with gaps under a millimeter. Compare force control and learned policies by clearance and trials.',
     queries: ['robotic assembly', 'peg in hole robot', 'contact-rich manipulation', 'robot connector insertion'],
   },
   '/adjacent/agricultural-robots/': {

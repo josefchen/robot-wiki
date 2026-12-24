@@ -1,6 +1,6 @@
 ---
 title: "Contact-Rich Manipulation and Assembly"
-description: "How robots insert, screw and connect parts whose gaps are smaller than the arm's own error, and which methods work on real hardware."
+description: "How robots insert, screw and connect parts whose gaps can be smaller than the arm's own error, and which methods work on real hardware."
 domain: manipulation
 slug: contact-rich-assembly
 order: 21
@@ -103,7 +103,7 @@ All results below come from physical robots. Each lab chose its own parts, clear
 | FORGE, 2024 <Cite id="forge-2024" /> | RL in simulation, force input | 8 mm peg | 0.5 mm | 45 | 84% |
 | LeCo, 2026 <Cite id="leco-insertion-2026" /> | RL with compliant control | Two halves of a PC power plug | Not given | 30 | 28 of 30 seated |
 | InsertAnything, 2026 <Cite id="insertanything-2026" /> | RL in simulation, force input | Seven connectors and a gear, none used in training | Not given | 160 | 152 of 160 seated |
-| Blind insertion, 2026 <Cite id="blind-precise-assembly-2026" /> | RL in simulation, no camera or force sensor | Eight printed pegs | 0.5 to 1.5 mm per side | 237 | 173 of 237 seated |
+| Blind insertion, 2026 <Cite id="blind-precise-assembly-2026" /> | RL in simulation, no camera or force sensor | Eight printed pegs | 1 to 3 mm (0.5 to 1.5 mm per side) | 237 | 173 of 237 seated |
 
 </ColumnComparison>
 
@@ -117,7 +117,7 @@ ManipulationNet gives labs a shared test: 20 insertions on a NIST board, with ga
 
 The integrators in the 2021 study needed a partly fixed setup and fresh engineering for every task <Cite id="shield-nist-assembly-2021" />. FANUC shows small arms joining waterproof connectors with force sensing and vision <Cite id="fanuc-force-sensor-2026" />.
 
-Learned insertion has reached a motor line. At its own factory, a Neuromeka robot placed and soldered cables for 5 hours 10 minutes, and 322 of 324 operations passed. Learning handled only the variable steps. Each cycle took 159 seconds without safety pauses, against about 141 for an experienced worker <Cite id="neuromeka-motor-line-2026" />.
+Learned insertion has reached a motor line. At its own factory, a Neuromeka robot placed and soldered cables for 5 hours 10 minutes, not counting three stoppages. Of 324 operations, 322 passed. Learning handled only the variable steps. Each cycle took 159 seconds without safety pauses, against about 141 for an experienced worker <Cite id="neuromeka-motor-line-2026" />.
 
 Other factory results are company claims or pilots:
 
@@ -129,7 +129,7 @@ Other factory results are company claims or pilots:
 
 Screwdriving happens at 58 percent of US assembly plants, according to a trade survey <Cite id="assembly-screwdriving-survey-2020" />. In 1,862 runs on one test rig, the most common failure was never picking up the screw, which the authors blame on their vacuum tool <Cite id="screwdriving-classification-2017" />. FORGE sometimes turned a nut before it was aligned, so the threads missed <Cite id="forge-2024" />. The makers of a mobile robot with a springy screwdriver report 100 percent success on 10 industrial parts, even with holes up to 4 mm out of place <Cite id="high-mix-screwdriving-2026" />.
 
-On the LABIT benchmark, a classical force controller averaged 82 percent on insertions and 80 percent on screwing over five runs. It never aligned one housing, because it had no camera and the part slipped in the gripper <Cite id="labit-2026" />.
+On the LABIT benchmark, a classical force controller averaged 82 percent on insertions and 80 percent on screwing over five runs. It failed every attempt to turn the assembled housing over and set it back down. The part slipped in the gripper, and the controller did not use the rig's camera <Cite id="labit-2026" />.
 
 Cable ends arrive crooked. A dedicated ribbon-cable machine finished 67 of 80 assemblies, and terminals tilted by more than 10 degrees could catch on the housing <Cite id="ribbon-cable-terminals-2026" />. [Tactile sensors](/data-hardware/tactile-sensing/) let a robot feel contact that the gripper hides from its cameras.
 

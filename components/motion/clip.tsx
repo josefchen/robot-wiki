@@ -18,12 +18,15 @@
  * one caption, the method in "How this was made", and the status note as
  * the source line. The play button drives the same native element, whose
  * own controls appear with the first frame: until then a full still stands
- * in for it, and a click on the still starts the run. Without scripts the
- * native controls are there from the start. The clip is silent, so while a run is under way
+ * in for it, and a click on the still starts the run. A phone draws those
+ * controls over the picture and its labels, so there the button and a tap
+ * on the picture do their work. Without scripts the native controls are
+ * there from the start. The clip is silent, so while a run is under way
  * the caption line shows the current beat's sentence, as it does for a
  * scene; before and after, it says why the run matters. The frame exports
  * the beats' word counts for the figure check the way a scene does. Under
- * reduced motion the button steps through the still end of each beat. A
+ * reduced motion the button steps through the still end of each beat, then
+ * back to the summary. A
  * playing clip pauses when it leaves the viewport or the tab hides,
  * matching the player contract the live scenes keep.
  */
@@ -33,6 +36,7 @@ import {
   INSTRUMENT_PRIMARY_CONTROL_CLASS,
   InstrumentFigure,
 } from '@/components/ui/instrument';
+import { useMediaQuery } from '@/components/motion/use-media-query';
 import { usePrefersReducedMotion } from '@/components/motion/use-reduced-motion';
 import { useHydrated } from '@/components/ui/use-hydrated';
 import { words } from '@/lib/figure-system-paint';
@@ -77,6 +81,7 @@ export function Clip({ id, className }: ClipProps) {
   // The beat on screen during a run; null before a run starts and after it ends.
   const [beatIndex, setBeatIndex] = useState<number | null>(null);
   const reducedMotion = usePrefersReducedMotion();
+  const phone = useMediaQuery('(hover: none)') && !reducedMotion;
 
   // The reader may have started the native player before the scripts arrived.
   const attachVideo = useCallback((video: HTMLVideoElement | null) => {
@@ -99,9 +104,13 @@ export function Clip({ id, className }: ClipProps) {
     }
   };
 
-  const nextStill = beatIndex === null ? 0 : (beatIndex + 1) % clip.beats.length;
+  const nextStill = beatIndex === null ? 0 : beatIndex + 1;
   const showNextStill = () => {
     if (!videoRef.current) return;
+    if (nextStill === clip.beats.length) {
+      setBeatIndex(null);
+      return;
+    }
     showFrame(videoRef.current, beatEnd(clip.beats, nextStill) - STILL_LEAD_S);
     setBeatIndex(nextStill);
   };
@@ -177,11 +186,10 @@ export function Clip({ id, className }: ClipProps) {
           <div className="relative">
             <video
               ref={attachVideo}
-              // A phone's paused player draws its controls over the picture,
-              // so they stand aside for the still and while the button steps
-              // through the beats.
-              controls={!waiting && !(reducedMotion && beatIndex !== null && !playing)}
-              onClick={waiting ? (reducedMotion ? showNextStill : togglePlay) : undefined}
+              // The controls stand aside for the still, on a phone, and while
+              // the button steps through the beats.
+              controls={!waiting && !phone && !(reducedMotion && beatIndex !== null && !playing)}
+              onClick={waiting || phone ? (reducedMotion ? showNextStill : togglePlay) : undefined}
               controlsList="nodownload noremoteplayback"
               disablePictureInPicture
               disableRemotePlayback
@@ -203,7 +211,7 @@ export function Clip({ id, className }: ClipProps) {
               playsInline
               aria-label={`${clip.title} (${clip.status})`}
               aria-describedby={alternativeId}
-              className={`block h-auto w-full${waiting ? ' cursor-pointer' : ''}`}
+              className={`block h-auto w-full${waiting || phone ? ' cursor-pointer' : ''}`}
             >
               <source src={clip.files.webm} type="video/webm" />
               <source src={clip.files.mp4} type="video/mp4" />
@@ -231,12 +239,11 @@ export function Clip({ id, className }: ClipProps) {
         </FigureStage>
       }
       caption={
-        beatIndex === null ? clip.teaches : (
-          <ClipBeatCaption
-            text={clip.beats[beatIndex].caption}
-            others={[clip.teaches, ...clip.beats.map((beat) => beat.caption)]}
-          />
-        )
+        <ClipCaption
+          text={beatIndex === null ? clip.teaches : clip.beats[beatIndex].caption}
+          isBeat={beatIndex !== null}
+          others={interactive ? [clip.teaches, ...clip.beats.map((beat) => beat.caption)] : []}
+        />
       }
       captionProps={{ 'aria-live': 'polite', 'data-testid': 'motion-clip-caption' }}
       method={clip.method.map((paragraph) => (
@@ -274,13 +281,13 @@ function ClipPlayButton({
 }
 
 /** The current sentence, in a line block tall enough for every other one, so the page below holds still. */
-function ClipBeatCaption({ text, others }: { text: string; others: string[] }) {
+function ClipCaption({ text, isBeat, others }: { text: string; isBeat: boolean; others: string[] }) {
   return (
     <span className="grid">
-      <span data-motion-clip-beat className="[grid-area:1/1]">
+      <span data-motion-clip-beat={isBeat || undefined} className="[grid-area:1/1]">
         {text}
       </span>
-      {others.map((other) => (
+      {others.filter((other) => other !== text).map((other) => (
         <span key={other} aria-hidden="true" className="invisible [grid-area:1/1]">
           {other}
         </span>
@@ -307,7 +314,7 @@ function ClipStepButton({
       onClick={onStep}
       className={INSTRUMENT_PRIMARY_CONTROL_CLASS}
     >
-      Show step {next} of {count}
+      {next > count ? 'Show the summary' : `Show step ${next} of ${count}`}
     </button>
   );
 }

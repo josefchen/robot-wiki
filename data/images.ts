@@ -151,7 +151,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     attributionText: 'Paper figure: Vincent Liu and colleagues / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/egozero-smart-glasses-2025.jpg',
-    alt: 'Four people wearing glasses each put a croissant on a plate in a different room. Beside them, a white robot arm puts a croissant on a plate, its path shown by three faded copies of the arm.',
+    alt: 'Four photos show people putting a croissant on a plate in different rooms. Beside them, a white robot arm puts a croissant on a plate, its path shown by three faded copies of the arm.',
     paperPanels: [
       { label: 'People recording with smart glasses', alt: 'Four photographs of people with blurred faces placing a croissant on a plate: from an orange armchair, a purple chair, a kitchen counter and an office desk.', x: 66, y: 56, width: 672, height: 670 },
       { label: 'The robot arm trained on those recordings', alt: 'A Franka arm lowers a croissant onto a white plate. Three faded copies of the arm show the path from where it picked the croissant up.', x: 1452, y: 56, width: 670, height: 670 },
