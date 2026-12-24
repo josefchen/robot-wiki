@@ -39,6 +39,80 @@ export type { SiteImage } from './schemas/image.ts';
 
 const ARTICLE_IMAGES: SiteImage[] = [
   {
+    id: 'cloth-competition-coverage-2024',
+    figureKind: 'paper-figure',
+    fullSizeLabel: 'Open all ten scored attempts at full size',
+    legalBasis: 'cc-by',
+    attributionText: 'Paper figure: Victor-Louis De Gusseme and colleagues / arXiv. Licence: CC BY 4.0.',
+    preservationPolicy: 'external-bytes-preserved',
+    file: '/images/cloth-competition-coverage-2024.jpg',
+    alt: 'Ten photographs of two robot arms holding up a blue T-shirt or a checked towel, each labeled with its coverage score from 0.22 to 0.95.',
+    overviewOnWideScreens: true,
+    paperPanels: [
+      { label: 'T-shirt, bunched', alt: 'Two grippers hold a bunched blue T-shirt, labeled coverage 0.22.', x: 12, y: 4, width: 396, height: 366 },
+      { label: 'T-shirt, spread', alt: 'Two grippers hold the T-shirt by its shoulders so it hangs flat, labeled coverage 0.95.', x: 1592, y: 4, width: 396, height: 366 },
+      { label: 'Towel, bunched', alt: 'A checked towel hangs in a narrow strip from one gripper, labeled coverage 0.23.', x: 12, y: 378, width: 396, height: 366 },
+      { label: 'Towel, spread', alt: 'Two grippers hold the towel by two corners so it hangs flat, labeled coverage 0.92.', x: 1592, y: 378, width: 396, height: 366 },
+    ],
+    caption: 'The 2024 ICRA Cloth Competition scored each attempt by coverage, the visible area divided by the garment’s maximum. The winning team averaged 0.60 over 16 trials.',
+    sourceName: 'arXiv', sourceUrl: 'https://arxiv.org/abs/2508.16749',
+    creator: 'Victor-Louis De Gusseme and colleagues', licence: 'cc-by-4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/4.0', retrieved: '2026-12-23',
+    width: 2000, height: 757,
+  },
+  // The arXiv abstract page links CC BY 4.0. The coverage figure comes from the
+  // paper's source package (4551 x 1722 px), resized to 2000 x 757 px, JPEG
+  // quality 84, metadata stripped. No other change.
+  {
+    id: 'heap-dry-stone-wall-2021',
+    figureKind: 'photograph',
+    legalBasis: 'cc-by',
+    attributionText: 'Photo: Dominic Jud and colleagues, ETH Zurich / arXiv. Licence: CC BY 4.0.',
+    preservationPolicy: 'external-bytes-preserved',
+    file: '/images/heap-dry-stone-wall-2021.jpg',
+    alt: 'A yellow walking excavator holds a boulder in its gripper beside a tall dry stone wall it has assembled, with more boulders on the ground.',
+    caption: 'ETH Zurich’s HEAP excavator stacked a dry stone wall from 109 natural stones and concrete blocks averaging 1,030 kg. Each took about 700 seconds to place, or 1,300 if it had to be flipped.',
+    sourceName: 'arXiv', sourceUrl: 'https://arxiv.org/abs/2106.05059',
+    creator: 'Dominic Jud and colleagues, ETH Zurich', licence: 'cc-by-4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/4.0', retrieved: '2026-12-23',
+    width: 1920, height: 1259,
+  },
+  // The arXiv abstract page links CC BY 4.0. Photograph extracted from the PDF
+  // (3870 x 2537 px), resized to 1920 px wide, JPEG quality 84. No other change.
+  {
+    id: 'luo-nist-connector-insertion-2021',
+    figureKind: 'photograph',
+    legalBasis: 'cc-by',
+    attributionText: 'Photo: Jianlan Luo and colleagues / arXiv. Licence: CC BY 4.0.',
+    preservationPolicy: 'external-bytes-preserved',
+    file: '/images/luo-nist-connector-insertion-2021.jpg',
+    alt: 'A robot arm holds a beige industrial plug, slightly tilted, beside its matching socket on a white NIST assembly task board.',
+    caption: 'A robot approaches a connector socket on a NIST assembly task board. Learned policies in this 2021 study seated 13,069 of 13,096 connectors. Cropped from the paper’s figure.',
+    sourceName: 'arXiv', sourceUrl: 'https://arxiv.org/abs/2103.11512',
+    creator: 'Jianlan Luo and colleagues', licence: 'cc-by-4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/4.0', retrieved: '2026-12-23',
+    width: 1560, height: 1036,
+  },
+  // The arXiv abstract page links CC BY 4.0. The leftmost panel of a figure on
+  // page 4 of the PDF, cropped to 1560 x 1036 px. No other change.
+  {
+    id: 'lely-astronaut-milking-2010',
+    figureKind: 'photograph',
+    legalBasis: 'cc-by-sa',
+    attributionText: 'Photo: Anoek2012 / Wikimedia Commons. Licence: CC BY-SA 3.0.',
+    preservationPolicy: 'external-bytes-preserved',
+    file: '/images/lely-astronaut-milking-2010.jpg',
+    alt: 'A cow stands in a red and steel Lely Astronaut milking box while a robot arm works under her and four milking cups hang below the udder.',
+    caption: 'A Lely Astronaut milks a cow in 2010. Lely handed over its 50,000th machine of the line in 2024.',
+    sourceName: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Melkrobot2.JPG',
+    creator: 'Anoek2012', licence: 'cc-by-sa-3.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0', retrieved: '2026-12-23',
+    width: 1920, height: 1280,
+  },
+  // Licence sentence read on the file page: "This file is licensed under the
+  // Creative Commons Attribution-Share Alike 3.0 Unported license." Resized
+  // from 6048 x 4032 px, JPEG quality 84. No other change.
+  {
     id: 'rosetta-touch-ring',
     figureKind: 'paper-figure',
     fullSizeLabel: 'Open the fingertip marks and force curves at full size',

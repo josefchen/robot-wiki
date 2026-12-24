@@ -75,6 +75,14 @@
     "words": 1456,
     "minutes": 7
   },
+  "manipulation/deformable-objects": {
+    "words": 1503,
+    "minutes": 8
+  },
+  "manipulation/contact-rich-assembly": {
+    "words": 1348,
+    "minutes": 7
+  },
   "rl-sim2real/rl-for-robotics": {
     "words": 1537,
     "minutes": 8
@@ -276,7 +284,7 @@
     "minutes": 6
   },
   "frontier/quadruped-robots": {
-    "words": 1258,
+    "words": 1262,
     "minutes": 6
   },
   "adjacent/autonomous-vehicles": {
@@ -293,6 +301,14 @@
   },
   "adjacent/space": {
     "words": 1444,
+    "minutes": 7
+  },
+  "adjacent/agricultural-robots": {
+    "words": 1457,
+    "minutes": 7
+  },
+  "adjacent/construction-robots": {
+    "words": 1489,
     "minutes": 7
   }
 }

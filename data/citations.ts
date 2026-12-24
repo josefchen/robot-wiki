@@ -63,6 +63,7 @@ import { ADDITIONS as CLASSICAL_ADDITIONS } from './citation-additions/classical
 import { ADDITIONS as FRONTIER_ADDITIONS } from './citation-additions/frontier.ts';
 import { ADDITIONS as ADJACENT_ADDITIONS } from './citation-additions/adjacent.ts';
 import { ADDITIONS as GLOSSARY_ADDITIONS } from './citation-additions/glossary.ts';
+import { ADDITIONS as DEC23_FIELD_ADDITIONS } from './citation-additions/dec23-field.ts';
 
 export type { Citation } from './schemas/citation.ts';
 
@@ -23733,6 +23734,7 @@ export const CITATIONS: Citation[] = [
   ...FRONTIER_ADDITIONS,
   ...ADJACENT_ADDITIONS,
   ...GLOSSARY_ADDITIONS,
+  ...DEC23_FIELD_ADDITIONS,
 ];
 
 const BY_ID = new Map(CITATIONS.map((c) => [c.id, c]));
@@ -23751,6 +23753,35 @@ export function getCitation(id: string): Citation | undefined {
  * an unlisted organisation byline.
  */
 export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
+  ['ATI Industrial Automation', 'ATI'],
+  ['Australian Renewable Energy Agency', 'ARENA'],
+  ['Bedrock Robotics', 'Bedrock Robotics'],
+  ['California Occupational Safety and Health Standards Board', 'Cal/OSHA Standards Board'],
+  ['Carbon Robotics', 'Carbon Robotics'],
+  ['Construction Robotics', 'Construction Robotics'],
+  ['Country Garden Holdings', 'Country Garden'],
+  ['Dusty Robotics', 'Dusty Robotics'],
+  ['Dyna Team', 'Dyna Robotics'],
+  ['Elevator World', 'Elevator World'],
+  ['FactSet CallStreet', 'FactSet'],
+  ['FANUC America', 'FANUC'],
+  ['FBR Limited', 'FBR'],
+  ['Gobano Robotics', 'Gobano Robotics'],
+  ['International Water Power', 'International Water Power'],
+  ['TY Garments USA', 'TY Garments'],
+  ['Oshkosh Corporation', 'Oshkosh'],
+  ['Kajima Corporation', 'Kajima'],
+  ['Robotics 24/7 Staff', 'Robotics 24/7'],
+  ['ABS News', 'ABS News'],
+  ['JLG Industries', 'JLG'],
+  ['Motley Fool Transcribing', 'Motley Fool'],
+  ['National Institute of Standards and Technology', 'NIST'],
+  ['Softwear Automation', 'SoftWear Automation'],
+  ['Startup Nation Central', 'Startup Nation Central'],
+  ['Taylor Farms', 'Taylor Farms'],
+  ['U.S. Bureau of Labor Statistics', 'BLS'],
+  ['Weave Robotics', 'Weave Robotics'],
+  ['Western Growers', 'Western Growers'],
   ['RUABench Team', 'RUABench'],
   ['Foundry Robotics', 'Foundry Robotics'],
   ['Open Robotics', 'Open Robotics'],
@@ -23933,6 +23964,11 @@ const SURNAME_OVERRIDES: ReadonlyMap<string, string> = new Map([
   ['Kim Chang-Yeong', 'Kim'],
   ['Zeng Qingcheng', 'Zeng'],
   ['Jared Di Carlo', 'Di Carlo'],
+  ['Victor-Louis De Gusseme', 'De Gusseme'],
+  ['Karl Van Wyk', 'Van Wyk'],
+  ['Miguel Arturo Vega Torres', 'Vega Torres'],
+  ['Parastoo Ali Pour', 'Ali Pour'],
+  ['Carla Espinoza Gutiérrez', 'Espinoza Gutiérrez'],
   ['Johnny Nuñez Cano', 'Nuñez Cano'],
   ['Ruben D. Salas Parra', 'Salas Parra'],
 ]);

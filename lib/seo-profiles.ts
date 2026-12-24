@@ -29,6 +29,30 @@ export interface RouteSeoProfile {
 }
 
 export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
+  '/manipulation/deformable-objects/': {
+    title: 'Deformable Object Manipulation: Cloth, Cables',
+    headTerm: 'deformable object manipulation',
+    description: 'Deformable object manipulation in numbers: how often robots fold shirts, fill bags and route cables on real hardware, and how each lab counts success.',
+    queries: ['deformable object manipulation', 'robot laundry folding', 'cloth folding robot', 'cable manipulation robot'],
+  },
+  '/manipulation/contact-rich-assembly/': {
+    title: 'Robotic Assembly: Insertion and Force Control',
+    headTerm: 'robotic assembly',
+    description: 'Robotic assembly means pegs, connectors and screws with gaps under a millimeter. Compare force control with learned policies by clearance and trials.',
+    queries: ['robotic assembly', 'peg in hole robot', 'contact-rich manipulation', 'robot connector insertion'],
+  },
+  '/adjacent/agricultural-robots/': {
+    title: 'Agricultural Robots: Milking, Weeding, Harvest',
+    headTerm: 'agricultural robots',
+    description: 'Agricultural robots by the numbers: milking robots on thousands of farms, weeding by laser and camera, and fruit pickers still slower than people.',
+    queries: ['agricultural robots', 'fruit picking robot', 'milking robot', 'weeding robot', 'autonomous tractor'],
+  },
+  '/adjacent/construction-robots/': {
+    title: 'Construction Robots: What Works on Site',
+    headTerm: 'construction robots',
+    description: 'Construction robots compared by task: layout printing, drilling, drywall, bricklaying, rebar and digging, with who measured each result and its status.',
+    queries: ['construction robots', 'bricklaying robot', 'drywall robot', 'rebar tying robot', 'autonomous excavator'],
+  },
   '/frontier/quadruped-robots/': {
     title: 'Quadruped Robots: Spot, ANYmal and Go2',
     headTerm: 'quadruped robots',
@@ -699,8 +723,8 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Robotics Applications Outside the Lab',
     headTerm: 'robotics applications',
     description:
-      'Robotics applications outside the lab: self-driving cars, drones, surgical robots and space robots, plus what each field teaches robot learning.',
-    queries: ['robotics applications: self-driving, drones, surgical robots, space robots'],
+      'Robotics applications outside the lab: self-driving cars, drones, and robots for surgery, space, farms and building sites, with what each field measures.',
+    queries: ['robotics applications: self-driving, drones, surgical robots, space robots, farm robots, construction robots'],
   },
   '/adjacent/autonomous-vehicles/': {
     title: 'Autonomous Driving Stack: Modular vs End-to-End',
