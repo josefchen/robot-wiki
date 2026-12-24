@@ -196,6 +196,44 @@
         "Published methods solve the whole body at once. GMR scales the forward travel by one factor, which its authors call crucial for avoiding foot sliding. OmniRetarget makes a still planted foot a hard constraint in its optimizer. The clip shows both ideas in a flat toy and runs neither method. It is silent; its captions and the transcript carry the words."
       ],
       "textAlternative": "Illustrative clip, 17.5 seconds, in slow motion: walkers on one floor, seen from the side, with footprints drawn under the floor line. First a person walks alone. The near foot lands, stays exactly where it landed while the body passes over it, and lifts off, leaving one clean footprint labeled stays put. Then the person stands beside a robot. Lines from hip to ankle measure 86 cm on the person and 64 cm on the robot. Both walk together: the robot copies the person's leg angles and forward travel. The robot's near foot should also stand still, but it drifts forward from landing to lift-off, floating just above the floor at first and then sliding on it. A blue strip grows from its footprint and ends 20 cm long, longer than the footprint itself. Last, a second robot of the same size takes steps scaled to its shorter legs and keeps each planted foot still. Its footprint is clean and labeled stays put, beside the first robot's blue strip. Toy simulation, not measured on hardware."
+    },
+    {
+      "id": "loop-map",
+      "title": "How one recognized door corrects a whole map",
+      "kicker": "Loop closure, a whole drive",
+      "headline": "One recognized door pulls a bent map straight",
+      "route": "/classical/slam-and-localization",
+      "teaches": "Small errors add up as a robot drives, and seeing one known place again pulls the whole map back into line.",
+      "status": "illustrative",
+      "statusNote": "Illustrative: a simulated drive, not measured on hardware.",
+      "width": 1280,
+      "height": 720,
+      "beats": [
+        {
+          "caption": "Seen from above, a robot maps a ring of corridors.",
+          "durationMs": 3400
+        },
+        {
+          "caption": "It measures each turn a little short, so its map and where it thinks it is drift off the real walls.",
+          "durationMs": 6500
+        },
+        {
+          "caption": "Back at the start, it draws the same door again, more than two meters away.",
+          "durationMs": 4600
+        },
+        {
+          "caption": "Once it recognizes the door, it closes the gap, and the whole map straightens.",
+          "durationMs": 5400
+        }
+      ],
+      "method": [
+        "A seeded simulation (seed 5). The robot drives once around a building 24 meters long and passes its start again, 63 meters in all. The clip plays the drive about six times faster than a robot rolling at one meter a second.",
+        "The robot tracks itself by its wheels alone. Every turn is measured 5 percent short, with small random errors in heading and distance on top. Each dot is the end of one ray from its lidar, a laser scanner. The dots, the robot and its path are all drawn where the robot believes they are, so it seems to drive through the real walls. It is drawn about twice life size. Many real systems also match each scan to earlier ones, so they drift more slowly.",
+        "On its second pass the robot measures its place against the door it has already mapped. A pose graph holds every place the robot passed, joined by the steps it measured. The door adds one more link, and least squares then moves the places until the links fit together as well as they can. The picture passes through 20 solved graphs, each with the door's link closed a little further. Before the correction the map draws the two sightings of the door 2.4 meters apart, and after it about 4 centimeters apart.",
+        "The map comes back this closely because the simulated error sits in the turns, where the solver expects it. The robot's average position error falls from 1.4 meters to 5 centimeters. When the solver doubts every step equally, the same door still closes the gap, but the average error stays near half a meter and places end up as much as a meter off. Closing a loop makes a map agree with itself, which is not the same as making it true.",
+        "The clip takes for granted that the robot recognizes the right door. A false match would bend the map instead. It is silent; its captions and the transcript carry the words."
+      ],
+      "textAlternative": "Illustrative clip, 19.9 seconds: a floor plan of a ring of corridors around a closed block, seen from above, with the real walls drawn as dashed lines. A round robot starts at the lower left, beside a door into the block, and drives counterclockwise. A gray patch around it shows what it sees, and dots mark the walls of its own map. The robot and its path are drawn where it believes it is. At first the dots lie on the dashed lines. After each corner the map and the robot turn further away from the real walls. Back at the start, the map draws the same door a second time, up and to the left of the first. Both doors turn blue, joined by a line marked 2.4 m apart. The line then shrinks to nothing and the map straightens with it, until the dots lie on the real walls all the way round. A note under the map's name reads: fixed by one door. The old bent map stays behind in pale gray, marked before. Simulated drive, not measured on hardware."
     }
   ]
 }
