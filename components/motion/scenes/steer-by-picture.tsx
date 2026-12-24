@@ -7,7 +7,7 @@ import type { SceneDefinition } from '@/components/motion/timeline';
 export const STEER_BY_PICTURE_SCENE: SceneDefinition = {
   id: 'steer-by-picture',
   title: 'Steering by the picture',
-  headline: 'Move until the cup is where it belongs',
+  headline: 'Move the hand until the picture looks right',
   beats: [
     { id: 'see', duration: 'long', caption: 'In the picture from the camera on the hand, the cup is not yet in its outline.' },
     { id: 'move', duration: 'long', caption: 'The robot moves until the picture matches. Then the hand is above the cup.' },
@@ -16,10 +16,10 @@ export const STEER_BY_PICTURE_SCENE: SceneDefinition = {
 
 const TABLE = 170;
 export const CUP_X = 156;
-const START = 122;
+const START = 134;
 /** The camera hangs this far to the left of the fingers. */
 const MOUNT = 30;
-const VIEW = 90;
+const VIEW = 96;
 const PICTURE = { x: 240, y: 40, width: 150, height: 104 } as const;
 const SCALE = PICTURE.width / 2 / VIEW;
 const CUP = 15;

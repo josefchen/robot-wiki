@@ -24,7 +24,7 @@ const ease = (v: number) => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, v)))
 /** Distance from the shown path, by share of the way along it. */
 export const firstRun = (s: number) => FAR * ease((s - SLIP) / 0.75);
 export const secondRun = (s: number) => firstRun(s) * (1 - ease((s - SLIP - 0.12) / 0.28));
-export const MARKS = [0.48, 0.64, 0.8, 0.96];
+export const MARKS = [0.6, 0.78, 0.96];
 
 const at = (run: (s: number) => number, s: number): Point => [FROM + SPAN * s, LINE + run(s)];
 const trail = (run: (s: number) => number, to: number) => pathOf(Array.from({ length: 49 }, (_, i) => at(run, (to * i) / 48)));
