@@ -63,7 +63,7 @@ export function SameMiss({ className }: { className?: string }) {
       draw={draw}
       height={186}
       className={className}
-      method="Drawn to scale: marks within 1 mm of each other, 6 mm from the target. Trossen lists 1 mm repeatability and 5 to 8 mm accuracy for its ViperX and WidowX arms."
+      method="Drawn to scale: marks within 1 mm of each other, 6 mm from the target. Trossen lists 1 mm repeatability and 5 to 8 mm accuracy for its ViperX 300 S and WidowX 250 S arms."
     />
   );
 }

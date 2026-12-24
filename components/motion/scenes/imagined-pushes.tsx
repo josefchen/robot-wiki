@@ -10,7 +10,7 @@ export const IMAGINED_PUSHES_SCENE: SceneDefinition = {
   headline: 'Try each push in imagination, then make one',
   beats: [
     { id: 'imagine', duration: 'long', caption: 'Seen from above, the robot predicts where each of three pushes would send the cup.' },
-    { id: 'push', duration: 'long', caption: 'It makes only the push predicted to end nearest the target.' },
+    { id: 'push', duration: 'long', caption: 'The robot makes only the push predicted to end nearest the target.' },
   ],
 };
 

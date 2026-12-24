@@ -42,6 +42,7 @@ function Cup({ x, up }: { x: number; up: number }) {
     <Ink>
       <path d={`M${x - 34} ${r(base)} L${x - 25} ${r(base - 50)} H${x + 25} L${x + 34} ${r(base)} Z`} />
       <rect x={x - 6} y={r(base - 62)} width={12} height={12} />
+      <path d={`M${x - 32.5} ${r(base - 8)} H${x + 32.5}`} />
     </Ink>
   );
 }
