@@ -14,7 +14,8 @@ export const ADDITIONS: Citation[] = [
     url: 'https://robocurve.org/blog/codex-vs-inspect-robots/', type: 'blog',
   },
   // README: "tests coding agents on 1,156 robot tasks in 35 suites with 47 robots"; "check the setup:
-  // replay a reference solution (no key, no GPU)". MIT license.
+  // replay a reference solution (no key, no GPU)". Its 1,211 tasks add HumanCLAW, a 36th suite the paper's
+  // count leaves out. MIT license.
   {
     id: 'embodied-first-exam-repo', title: 'Embodied First Exam',
     authors: ['MLL Lab'], year: 2026, venue: 'GitHub repository', accessedOn: '2026-12-23',
@@ -43,11 +44,12 @@ export const ADDITIONS: Citation[] = [
     authors: ['ROBOTIS'], year: 2026, venue: 'ROBOTIS US store', accessedOn: '2026-12-23',
     url: 'https://www.robotis.us/dynamixel-xl330-m288-t/', type: 'docs',
   },
-  // "Approved inventory as of November 2026": 101,300+ approved hours, 5,500+ contributors, 7+ countries;
+  // "Live approved inventory, hourly snapshot of December 24, 2026": 103,500+ approved hours, 5,600+
+  // contributors. The page source, before its script runs, still says 101,300+ and 5,500+ "as of November 2026".
   // US$2.40 per hour under a non-exclusive commercial license.
   {
     id: 'human-motion-data-catalog-2026', title: 'Human Motion Data: Egocentric video for robotics and physical AI',
-    authors: ['Human Motion Data'], year: 2026, venue: 'Company catalog', accessedOn: '2026-12-23',
+    authors: ['Human Motion Data'], year: 2026, venue: 'Company catalog', accessedOn: '2026-12-24',
     url: 'https://humanmotiondata.com/', type: 'docs',
   },
   // Dataset card: "5,025 recorded hours from 44 physical robots at five collection sites"; "research and
@@ -73,10 +75,10 @@ export const ADDITIONS: Citation[] = [
     url: 'https://jobs.ashbyhq.com/1x/84efa580-016a-431c-aaa3-1a744bdef6d7', type: 'docs',
   },
   // Home page, Gen Human Data tabs, total data volume: Fingers "740K h", Ego + Fingers "310k+ h",
-  // Ego "116k+ h".
+  // Ego "116k+ h". Only the Ego tab is open on load; the others show their totals when clicked.
   {
     id: 'genrobot-data-volume-2026', title: 'Genrobot-AI Platform',
-    authors: ['GenRobot'], year: 2026, venue: 'Company site', accessedOn: '2026-12-23',
+    authors: ['GenRobot'], year: 2026, venue: 'Company site', accessedOn: '2026-12-24',
     url: 'https://www.genrobot.ai/', type: 'docs',
   },
   // National standards platform record: industry standard YD/T 6771-2026, published July 2026, in force
