@@ -123,7 +123,7 @@ export function WhatChangedTable({ rows, labelledBy }: { rows: readonly Developm
               <span className="block">{row.means}.</span>
               <span className="mt-1 block text-text-dim">{row.doesNotMean}.</span>
               {row.reading ? (
-                <a className="ink-link mt-2 inline-flex items-center max-sm:mt-0 max-sm:min-h-11" href={row.reading.href}>{row.reading.label}</a>
+                <a className="ink-link mt-2 inline-block max-sm:mt-0 max-sm:py-3" href={row.reading.href}>{row.reading.label}</a>
               ) : null}
               <span className="block sm:hidden [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">{sources(row)}</span>
             </td>

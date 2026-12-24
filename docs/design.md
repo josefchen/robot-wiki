@@ -226,10 +226,11 @@ over time that no single frame shows. If two stills tell it, draw a figure.
 
 - It sits in the figure frame, with a headline, a caption and "How this was
   made". The poster is the last frame, and it makes the point without playing.
-  It covers the player until the first frame is ready, so no browser control
-  shows under it.
+  It covers the player until the first frame is ready, and on a phone the
+  browser's controls stay off the picture: the button or a tap plays it.
 - It lasts 8 to 30 seconds in three to six beats. Each beat shows one change,
-  carries one caption of at most 25 words and holds long enough to read it.
+  carries one caption of at most 25 words and holds long enough to read it, at
+  most 200 words a minute.
 - It uses the figure palette, the seven color roles and the one easing curve.
   No title card, music, logo or camera move that explains nothing.
 - It is silent, plays only when the reader asks, and ships captions and a
@@ -239,7 +240,8 @@ over time that no single frame shows. If two stills tell it, draw a figure.
 - It renders offline from `motion-clips.json` at 1280 by 720 and stays under
   3 MiB. One clip per article.
 - While it runs, the caption line shows the current beat's sentence. Under
-  reduced motion the button steps through the still end of each beat.
+  reduced motion the button steps through the still end of each beat, then back
+  to the summary.
 
 ## Accessibility
 

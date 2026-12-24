@@ -215,10 +215,50 @@ describe('<Clip>', () => {
       });
       expect(play).not.toHaveBeenCalled();
       expect(video).not.toHaveAttribute('controls');
+      // The last press returns to the summary and the browser's own controls.
+      fireEvent.loadedData(video);
+      fireEvent.click(screen.getByRole('button', { name: 'Show the summary' }));
+      expect(caption.querySelector('[data-motion-clip-beat]')).toBeNull();
+      expect(caption).toHaveTextContent(clip.teaches);
+      expect(video).toHaveAttribute('controls');
+      expect(
+        screen.getByRole('button', { name: `Show step 1 of ${clip.beats.length}` }),
+      ).toBeInTheDocument();
     } finally {
       vi.unstubAllGlobals();
       for (const spy of [pause, load, play]) spy.mockRestore();
     }
+  });
+
+  it('keeps the picture clear of browser controls on a phone, where a tap plays and pauses', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(hover: none)',
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
+    try {
+      render(<Clip id="kalman-episode" />);
+      const video = document.querySelector('video')!;
+      fireEvent.loadedData(video);
+      expect(video).not.toHaveAttribute('controls');
+      fireEvent.click(video);
+      expect(play).toHaveBeenCalledTimes(1);
+      fireEvent.ended(video);
+      expect(video).not.toHaveAttribute('controls');
+      expect(screen.getByRole('button', { name: 'Play the run' })).toBeInTheDocument();
+    } finally {
+      vi.unstubAllGlobals();
+      play.mockRestore();
+    }
+  });
+
+  it('reserves the height of every sentence, so the figure holds still when a run starts', () => {
+    render(<Clip id="kalman-episode" />);
+    const reserved = [
+      ...screen.getByTestId('motion-clip-caption').querySelectorAll('[aria-hidden="true"]'),
+    ].map((span) => span.textContent);
+    expect(reserved).toEqual(clip.beats.map((beat) => beat.caption));
   });
 
   it('throws on an unknown clip id rather than rendering nothing', () => {
