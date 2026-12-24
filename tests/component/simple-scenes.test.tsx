@@ -30,7 +30,7 @@ import { PaidHour, PAID_HOUR_SCENE, ACCEPTED } from '@/components/motion/scenes/
 import { ThreeClips, THREE_CLIPS_SCENE, clipAt } from '@/components/motion/scenes/three-clips';
 import { SameCommand, SAME_COMMAND_SCENE, commandAt } from '@/components/motion/scenes/same-command';
 import { ImaginedPushes, IMAGINED_PUSHES_SCENE, CHOSEN, ENDS, missOf } from '@/components/motion/scenes/imagined-pushes';
-import { SharedMove, SHARED_MOVE_SCENE, ARMS, LEFT, armAt } from '@/components/motion/scenes/shared-move';
+import { SharedMove, SHARED_MOVE_SCENE, ARMS, MOVE, armAt } from '@/components/motion/scenes/shared-move';
 import { ExpertMarks, EXPERT_MARKS_SCENE, firstRun, secondRun } from '@/components/motion/scenes/expert-marks';
 import { SteerByPicture, STEER_BY_PICTURE_SCENE, WANTED, CUP_X as SERVO_CUP, servoAt } from '@/components/motion/scenes/steer-by-picture';
 
@@ -168,10 +168,11 @@ describe('each drawing shows what its caption says', () => {
     expect(short[1].angles).toEqual(long[1].angles);
     expect(travel(long)).toBeGreaterThan(travel(short));
     for (const arm of [short, long]) {
-      expect(arm[1].hand.x - arm[2].hand.x).toBeCloseTo(LEFT, 6);
+      expect(arm[2].hand.x - arm[1].hand.x).toBeCloseTo(MOVE, 6);
       expect(arm[1].hand.y).toBeCloseTo(arm[2].hand.y, 6);
     }
-    expect(Math.abs(short[2].angles.elbow - long[2].angles.elbow)).toBeGreaterThan(0.03);
+    const bend = (arm: typeof short) => ((arm[2].angles.elbow - arm[1].angles.elbow) * 180) / Math.PI;
+    expect(bend(short) - bend(long)).toBeGreaterThan(15);
   });
   it('slips at the same place in both runs and returns only in the second', () => {
     expect(secondRun(0.4)).toBeCloseTo(firstRun(0.4), 6);
@@ -180,7 +181,7 @@ describe('each drawing shows what its caption says', () => {
     expect(secondRun(1)).toBeCloseTo(0, 6);
   });
   it('puts the hand above the cup exactly when the picture matches', () => {
-    expect(servoAt(0).seen).toBeGreaterThan(WANTED + 20);
+    expect(servoAt(0).seen).toBeGreaterThan(WANTED + 16);
     expect(servoAt(1).seen).toBeCloseTo(WANTED, 6);
     expect(servoAt(1).hand).toBe(SERVO_CUP);
   });

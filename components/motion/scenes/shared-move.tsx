@@ -11,22 +11,22 @@ export const SHARED_MOVE_SCENE: SceneDefinition = {
   headline: 'Two arms can share a tool move, not joint angles',
   beats: [
     { id: 'joints', duration: 'long', caption: 'Turn both arms’ joints by the same angles, and the longer arm’s tool travels farther.' },
-    { id: 'tool', duration: 'long', caption: 'Tell both tools to move left by the same amount, and each arm finds its own joint angles.' },
+    { id: 'tool', duration: 'long', caption: 'Tell both tools to move right by the same amount, and each arm bends its joints differently.' },
   ],
 };
 
 const UPPER = 60;
 /** Forearm lengths, hand included, and where each arm stands. */
 export const ARMS = [
-  { name: 'short forearm', base: { x: 52, y: 112 }, forearm: 84 },
+  { name: 'short forearm', base: { x: 52, y: 112 }, forearm: 72 },
   { name: 'long forearm', base: { x: 222, y: 112 }, forearm: 120 },
 ] as const;
 type Arm = (typeof ARMS)[number];
 
 const RAD = Math.PI / 180;
-const FROM: ArmAngles = { shoulder: 74 * RAD, elbow: -62 * RAD };
+const FROM: ArmAngles = { shoulder: 74 * RAD, elbow: -76 * RAD };
 const TURN: ArmAngles = { shoulder: -24 * RAD, elbow: -14 * RAD };
-export const LEFT = 38;
+export const MOVE = 36;
 const HAND = 34;
 
 const turned = (share: number): ArmAngles => ({ shoulder: FROM.shoulder + TURN.shoulder * share, elbow: FROM.elbow + TURN.elbow * share });
@@ -36,7 +36,7 @@ export function armAt(arm: Arm, joints: number, tool: number) {
   let angles = turned(joints);
   if (tool > 0) {
     const { hand } = armPoints(arm.base, UPPER, arm.forearm, turned(1));
-    angles = armIk(arm.base, UPPER, arm.forearm, { x: hand.x - LEFT * tool, y: hand.y }, 'up')!;
+    angles = armIk(arm.base, UPPER, arm.forearm, { x: hand.x + MOVE * tool, y: hand.y }, 'up')!;
   }
   return { angles, ...armPoints(arm.base, UPPER, arm.forearm, angles) };
 }
@@ -62,7 +62,7 @@ function ArmDrawing({ arm, joints, tool }: { arm: Arm; joints: number; tool: num
         <circle cx={base.x} cy={base.y} r={8} />
         <circle cx={r(elbow.x)} cy={r(elbow.y)} r={6} />
       </Ink>
-      {tool > 0 ? <path d={`M${r(start.x)} ${r(start.y + 16)} H${r(start.x - LEFT * tool)} m6 -4 l-6 4 l6 4`} fill="none" stroke={ACCENT} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /> : null}
+      {tool > 0 ? <path d={`M${r(start.x)} ${r(start.y + 16)} H${r(start.x + MOVE * tool)} m-6 -4 l6 4 l-6 4`} fill="none" stroke={ACCENT} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /> : null}
     </>
   );
 }
