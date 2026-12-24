@@ -570,7 +570,7 @@ export const INTERACTIVE_DATA_CLASSIFICATION: Record<string, InteractiveDataSpec
     kind: 'source-data',
   },
   'interactive:PolicyPlanTimes': {
-    // Measured plan times: VLA-HWBench table 7 on Jetson Thor, and EagleVLA table 1 for one policy on three computers.
+    // Measured plan times: VLA-HWBench table 7 on Jetson Thor, and EagleVLA tables 1 and 4 for one policy on three computers.
     kind: 'source-data',
   },
   'interactive:UmiCollectionRates': {

@@ -30,6 +30,7 @@ citations:
   - hubego-v1-2026
   - hubego-card-2026
   - humannet-ego-2026
+  - humannet-modelscope-2026
   - humannet-2026
   - egoverse-site-2026
   - nymeria-2024
@@ -47,7 +48,7 @@ citations:
   - human-policy-2025
   - emma-2025
   - egohumanoid-2026
-  - gr00t-2-2026
+  - gr00t-2-whitepaper-2026
   - egozero-2025
   - zeromimic-2025
   - egovla-2025
@@ -90,9 +91,9 @@ A second route edits the picture. Masquerade paints out the person's arms and dr
 
 A third route needs no hand tracking. UniVLA learns [latent actions](/manipulation/cross-embodiment/#latent-actions-need-no-robot-labels), codes for what changed between frames, from robot data and Ego4D <Cite id="univla-2025" />. R3M <Cite id="r3m-2022" /> and MVP <Cite id="mvp-2022" /> use such footage only to pretrain the vision encoder. [Video world models](/world-models/generative-video/) learn to predict the next frames.
 
-## Public collections now reach 200,000 hours
+## Released collections now reach 200,000 hours
 
-Two openly licensed releases hold about 100,000 hours each, against Ego4D's 3,670 in 2022. Egocentric-100K lists only 456-by-256-pixel video and camera calibration, while Human-1M-100K adds head pose, 21 points per hand and timed captions. HumanNet Ego, posted in November 2026, is larger, but its card names no license and its parent corpus includes crawled web video <Cite id="humannet-2026" />. The [data market](/data-hardware/data-market/) guide covers what an hour costs.
+Two openly licensed releases hold about 100,000 hours each, against Ego4D's 3,670 in 2022. Egocentric-100K lists only 456-by-256-pixel video and camera calibration, while Human-1M-100K adds head pose, 21 points per hand and timed captions. HumanNet Ego, posted in November 2026, is larger, but only about 10,000 hours are open without an application, and its card names no license. Its parent corpus includes crawled web video <Cite id="humannet-2026" />. The [data market](/data-hardware/data-market/) guide covers what an hour costs.
 
 <ColumnComparison label="Compare video collections by" initial="Hours">
 
@@ -105,12 +106,12 @@ Two openly licensed releases hold about 100,000 hours each, against Ego4D's 3,67
 | HOT3D (2024) <Cite id="hot3d-2024" /> | 13.9 | 19 | Motion-captured hands and objects | Own agreement <Cite id="hot3d-toolkit-2026" /> |
 | HD-EPIC (2025) <Cite id="hd-epic-2025" /> | 41 | 9 | 59,000 fine actions, gaze, 3D kitchens | CC BY-NC 4.0 <Cite id="hd-epic-site-2025" /> |
 | EgoDex (2025) <Cite id="egodex-2025" /> | 829 | Not stated | Head, upper body and finger pose, task text | CC BY-NC-ND <Cite id="egodex-repo" /> |
-| Egocentric-10K (2025) <Cite id="egocentric-10k-2025" /> | 10,000 | Not stated | None listed | Apache 2.0 |
-| Egocentric-100K (2025) <Cite id="egocentric-100k-2025" /> | 100,405 | Not stated | None listed | Apache 2.0 |
+| Egocentric-10K (2025) <Cite id="egocentric-10k-2025" /> | 10,000 | About 2,100, from the card's mean of 4.68 hours each | None listed | Apache 2.0 |
+| Egocentric-100K (2025) <Cite id="egocentric-100k-2025" /> | 100,405 | 14,228 <Cite id="humanscale-2026" /> | None listed | Apache 2.0 |
 | EgoVerse (2026) <Cite id="egoverse-2026" /> | 1,362 in the paper, 4,003 on its site <Cite id="egoverse-site-2026" /> | 2,087 | Head and hand pose, task text | None stated in the paper |
 | Human-1M-100K (2026) <Cite id="human-1m-100k-2026" /> | 100,000 | 41,288 | Head and hand pose, timed captions | CC BY 4.0 |
 | HubEgo-100K, first three releases (2026) <Cite id="hubego-card-2026" /> | 30,120 | 24,333 | Motion-sensor data, machine-written captions <Cite id="hubego-v1-2026" /> | CC BY 4.0 |
-| HumanNet Ego (2026) <Cite id="humannet-ego-2026" /> | About 200,000 | Not stated | Text and motion labels in the parent corpus | None named |
+| HumanNet Ego (2026) <Cite id="humannet-ego-2026" /> | About 200,000 on ModelScope, by application <Cite id="humannet-modelscope-2026" />; about 10,000 on Hugging Face | Not stated | Text and motion labels in the parent corpus | None named |
 
 </ColumnComparison>
 
@@ -125,7 +126,7 @@ Each row is a separate hardware test, so gains cannot be ranked across rows. For
 | EMMA, mobile two-arm robot <Cite id="emma-2025" /> | Handing over wine, 50 trials | 52%, using an hour of mobile teleoperation | 82%, using an hour of human data instead |
 | π0.5, mobile two-arm robot <Cite id="human-to-robot-emergence-2025" /> | Spice rack in a kitchen filmed only by people, 20 to 40 trials | 32% | 71% |
 | EgoHumanoid, Unitree G1 <Cite id="egohumanoid-2026" /> | Four walking and handling tasks in scenes filmed only by people, 20 trials each | 31% average score | 82% average score |
-| GR00T 2, two-handed Dexter <Cite id="gr00t-2-2026" /> | 72 tasks new to the robot, 216 trials, company-reported | 18% | 41% |
+| GR00T 2, two-handed Dexter <Cite id="gr00t-2-whitepaper-2026" /> | 72 tasks new to the robot, 216 trials, company-reported | 18% | 41% |
 
 Human video can also work alone. EgoZero learned from 100 Aria recordings per task and completed 74 of 105 trials across seven tasks on a Franka arm <Cite id="egozero-2025" />. ZeroMimic learned skills from EPIC-KITCHENS, added a ready-made grasp planner and succeeded in 71.9% of its real Franka tests <Cite id="zeromimic-2025" />. EgoVLA scored 0% on every task of a simulated humanoid benchmark until fine-tuned on robot data <Cite id="egovla-2025" />.
 

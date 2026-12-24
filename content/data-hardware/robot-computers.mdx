@@ -77,7 +77,7 @@ Unitree's G1-EDU carries two computers. One is closed and runs Unitree's motion 
 | Jetson AGX Orin | 64 GB <Cite id="nvidia-jetson-orin-2026" /> | 205 GB/s <Cite id="nvidia-jetson-orin-2026" /> | 15 to 60 W <Cite id="nvidia-jetson-orin-2026" /> | \$2,999 <Cite id="nvidia-jetson-faq" /> | ALOHA <Cite id="vla-cpp-2026" /> and ANYmal <Cite id="onboard-vla-navigation-2026" />, in studies |
 | Jetson T4000 (Thor) | 64 GB <Cite id="jetson-thor-2026" /> | 273 GB/s <Cite id="jetson-thor-2026" /> | 40 to 70 W <Cite id="jetson-thor-2026" /> | \$2,999 <Cite id="nvidia-jetson-faq" /> | Not listed |
 | Jetson T5000 (Thor) | 128 GB <Cite id="jetson-thor-2026" /> | 273 GB/s <Cite id="jetson-thor-2026" /> | 40 to 130 W <Cite id="jetson-thor-2026" /> | \$4,999 <Cite id="nvidia-jetson-faq" /> | Add-on backpack for the Unitree G1 <Cite id="unitree-g1-developer-2026" />; 1X NEO, listed only as Jetson Thor <Cite id="1x-neo-2026" /> |
-| Jetson Xavier NX | 16 GB <Cite id="spot-core-io-datasheet-2026" /> | 51 GB/s <Cite id="spot-core-io-datasheet-2026" /> | Not listed | Not listed | Spot CORE I/O <Cite id="spot-core-io-datasheet-2026" /> |
+| Jetson Xavier NX | 16 GB <Cite id="spot-core-io-datasheet-2026" /> | 51 GB/s <Cite id="spot-core-io-datasheet-2026" /> | Not listed | \$899 <Cite id="nvidia-jetson-faq" /> | Spot CORE I/O <Cite id="spot-core-io-datasheet-2026" /> |
 | Raspberry Pi 5 | 1 to 16 GB <Cite id="raspberry-pi-5-brief-2026" /> | Not listed | 5 V, 5 A supply <Cite id="raspberry-pi-5-brief-2026" /> | \$45 to \$385 <Cite id="raspberry-pi-5-brief-2026" /> | LeKiwi <Cite id="lekiwi-bom-2026" />, SO-101 arms <Cite id="offload-or-overload-2026" /> |
 | Intel Core Ultra 5 mini PC | 32 GB <Cite id="stretch-4-launch-2026" /> | Not listed | Not listed | Not listed | Stretch 4 <Cite id="stretch-4-launch-2026" /> |
 | GeForce RTX 4090 | 24 GB <Cite id="eaglevla-2026" /> | About 1,000 GB/s <Cite id="vla-xpu-2026" /> | 450 W <Cite id="eaglevla-2026" /> | Not listed | Policy server for a DROID Franka <Cite id="openpi-droid-readme-2026" /> |
@@ -91,7 +91,7 @@ Other chip makers supply robots too. Qualcomm says its Dragonwing IQ9 powers Vin
 
 ## Software and 4-bit weights cut π0.5's time elevenfold on Thor
 
-One group timed the same π0.5 policy in standard PyTorch across machines. A plan took 1,421 ms on a Jetson Orin in its 50 W mode, 458 ms on Thor and 76 ms on an RTX 4090 <Cite id="eaglevla-2026" />. On a single Thor board, another group timed six policies at 77 to 989 ms <Cite id="vla-hwbench-2026" />.
+One group timed the same π0.5 policy in standard PyTorch across machines. A plan took 1,421 ms on a Jetson Orin in its 50 W mode, 458 ms on Thor and 76 ms on an RTX 4090 <Cite id="eaglevla-2026" />. On a single Thor board, another group timed 18 models, from 77 ms to 6.3 seconds a plan <Cite id="vla-hwbench-2026" />. The figure shows six of them.
 
 <PolicyPlanTimes className="my-6" />
 
@@ -103,13 +103,13 @@ On Thor, FlashRT's authors cut their own PyTorch time elevenfold with a new engi
 | ZETIC, an optimization vendor, 16-bit | 254 ms <Cite id="zetic-jetson-vla-2026" /> | 132 ms <Cite id="zetic-jetson-vla-2026" /> | Not reported |
 | FlashRT's authors | 223 ms, 16-bit <Cite id="flashrt-pai-2026" /> | 129 ms, 16-bit <Cite id="flashrt-pai-2026" /> | 20 ms, 4-bit <Cite id="flashrt-pai-2026" /> |
 
-Generating actions rereads the model's weights from memory at every step, so memory bandwidth limits it <Cite id="vla-hwbench-2026" />. ACT, with 80 million parameters, took about 10 ms on an RTX 2080 Ti <Cite id="act-aloha-2023" />. Diffusion Policy took 100 ms on an RTX 3080 <Cite id="diffusion-policy-2023" />.
+Generating actions rereads the model's weights from memory at every step. On Thor with optimized software, memory bandwidth therefore limits those steps, and software limits the rest <Cite id="vla-hwbench-2026" />. ACT, with 80 million parameters, took about 10 ms on an RTX 2080 Ti <Cite id="act-aloha-2023" />. Diffusion Policy took 100 ms on an RTX 3080 <Cite id="diffusion-policy-2023" />.
 
 ## Memory and battery limit what a robot can carry
 
-OpenVLA has 7 billion parameters. At two bytes each, that is 14 GB; its authors measured 15 GB in use <Cite id="openvla-2024" />. It cannot fit an 8 GB Orin Nano, and it nearly fills a 16 GB Orin NX, whose memory also serves the CPU.
+OpenVLA has 7 billion parameters. At two bytes each, that is 14 GB; its authors report both 15 GB and 16.8 GB in use <Cite id="openvla-2024" />. It cannot fit an 8 GB Orin Nano. At best it leaves no spare room on a 16 GB Orin NX, whose memory also serves the CPU.
 
-Storing weights in fewer bits saves memory but can cost speed. In 80 real-robot trials each, 4-bit OpenVLA used 7 GB and matched the 16-bit original, 71.9% against 71.3%. The 8-bit version ran at 1.2 Hz on an A5000 GPU and fell to 58.1% <Cite id="openvla-2024" />. On Jetson boards, a 4-bit navigation model saved about 30% of memory but took 42 to 138% longer <Cite id="onboard-vla-navigation-2026" />.
+Storing weights in fewer bits saves memory but can cost speed. In 80 real-robot trials each, 4-bit OpenVLA used 7 GB and matched the 16-bit original, 71.9% against 71.3%. The 8-bit version ran at only 1.2 Hz on an A5000 GPU, and the delay cut it to 58.1% <Cite id="openvla-2024" />. On Jetson boards, a 4-bit navigation model saved about 30% of memory but took 42 to 138% longer and stopped following goal images <Cite id="onboard-vla-navigation-2026" />.
 
 On a small robot the computer can be the largest load. One study put Stretch 3's battery at 216 Wh, its sensors and motors at 30 W, and Thor running π0.5 at about 36 W <Cite id="offload-or-overload-2026" />. By arithmetic, the battery would last 3.3 hours, or 6 with a 6 W Raspberry Pi and remote computing. Hello Robot's manual says about five hours at minimal load and two under heavy CPU load <Cite id="stretch-3-battery-guide-2026" />.
 

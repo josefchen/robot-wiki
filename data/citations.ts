@@ -19095,13 +19095,13 @@ export const CITATIONS: Citation[] = [
     url: 'https://roboticsandautomationnews.com/2025/10/22/beijing-startup-noetix-robotics-launches-consumer-grade-humanoid-robot-at-1400/95731/',
     type: 'press',
   },
-  // nvidia-jetson-faq: added 2026-10-06 for data-hardware/hardware-taxonomy; fetched 2026-10-13 (HTTP 200).
+  // nvidia-jetson-faq: added 2026-10-06 for data-hardware/hardware-taxonomy; price table read 2026-12-24 (HTTP 200).
   {
     id: 'nvidia-jetson-faq',
     title: 'Jetson FAQ',
     authors: ['NVIDIA'],
     year: 'n.d.',
-    accessedOn: '2026-10-13',
+    accessedOn: '2026-12-24',
     venue: 'NVIDIA Developer',
     url: 'https://developer.nvidia.com/embedded/faq',
     type: 'docs',
