@@ -70,6 +70,8 @@ seeAlso:
   - "adjacent/drones"
 ---
 
+import { Clip } from '@/components/motion/clip';
+
 <Term id="slam">Simultaneous localization and mapping</Term> (SLAM) is the estimation of a robot's path and a map of unknown surroundings at the same time. A front end turns sensor data into constraints, and a back end solves for the most likely map and trajectory <Cite id="cadena-2016" />. Localization in a known map only matches new readings against a map built earlier.
 
 <Image id="velodyne-hdl64-lidar-2009" />
@@ -87,6 +89,8 @@ Odometry chains relative motion from wheels, inertial sensors, cameras or lidar,
 The back end is a [filter or a smoother](/classical/state-estimation/). Smoothing uses later measurements to improve earlier estimates <Cite id="rauch-tung-striebel-1965" /> and can relinearize, without a guaranteed global minimum <Cite id="dellaert-kaess-2006" />. <Term id="factor-graph">Factor graphs</Term> are the de facto standard, yet EKF systems match them with accurate linearization, sliding windows and handled inconsistency <Cite id="cadena-2016" />.
 
 Returning to a mapped place pulls the whole trajectory back into line <Cite id="cadena-2016" />. ORB-SLAM checks each <Term id="loop-closure">loop closure</Term> geometrically, then spreads the correction with pose-graph optimization <Cite id="orb-slam-2015" />. In iSAM2, a large loop closure can cost a full solve <Cite id="kaess-2012" />.
+
+<Clip id="loop-map" className="my-6" />
 
 <Term id="place-recognition">Place recognition</Term> proposes the loops, and it fails in two directions. One place changes with light and season, and different places look alike <Cite id="lowry-2016-place-recognition" />. A false match can corrupt the back end, while a missed one only loses information <Cite id="cadena-2016" />.
 
