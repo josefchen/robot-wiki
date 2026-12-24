@@ -10,7 +10,7 @@ export const SAME_MISS_SCENE: SceneDefinition = {
   headline: 'An arm can miss by the same amount every time',
   beats: [
     { id: 'marks', duration: 'long', linear: true, caption: 'Sent to the same point five times, the arm marks almost the same spot each time.' },
-    { id: 'gap', duration: 'long', caption: 'That spot can still be several millimeters from the target.' },
+    { id: 'gap', duration: 'long', caption: 'The marks sit close together, yet all of them are several millimeters off target.' },
   ],
 };
 
