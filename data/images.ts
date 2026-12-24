@@ -238,7 +238,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/puma-560-nasa-ames.jpg',
     alt: 'A stroboscopic NASA photograph shows a PUMA 560 robot arm in several successive positions as it moves small parts between fixtures on a table.',
     caption:
-      'A PUMA 560 at NASA Ames, photographed in a stroboscopic exposure as it cycles through its workspace. The six-revolute PUMA layout is the canonical teaching example for the Denavit-Hartenberg convention.',
+      'A PUMA 560 at NASA Ames, photographed in a stroboscopic exposure as it cycles through its workspace. The six-revolute PUMA layout is a common teaching example for the Denavit-Hartenberg convention.',
     sourceName: 'Wikimedia Commons',
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:Puma_Robotic_Arm_-_GPN-2000-001817.jpg',
@@ -506,7 +506,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/navlab-1-5-cmu-2017.jpg',
     alt: 'Five Carnegie Mellon Navlab autonomous research vehicles parked in a row, from the first Navlab van in the back to the Navlab 5 minivan in front.',
     caption:
-      'Behavior cloning began on the road: ALVINN learned to steer the Navlab van by watching a human driver. Navlab 1 (back) through Navlab 5 (front), built at Carnegie Mellon University from 1984 to 1995.',
+      'Behavior cloning took to the road early: ALVINN learned to steer the Navlab van by watching a human driver. Navlab 1 (back) through Navlab 5 (front), built at Carnegie Mellon University from 1984 to 1995.',
     sourceName: 'Wikimedia Commons',
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:Navlab-1-5-autonomous-vehicles.jpg',
@@ -1518,7 +1518,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/gr2-multitask-settings-2024.jpg',
     alt: 'Four groups of tabletop photographs of a robot arm among household objects, labelled Basic Settings, Unseen Backgrounds, Unseen Environments and Unseen Manipulation.',
     caption:
-      'GR-2 pre-trains on web-scale video, then fine-tunes on robot data to generate video and predict actions, with 97.7% average success across more than 100 tasks. Its test settings run from basic scenes to unseen backgrounds and environments.',
+      'GR-2 pre-trains on web-scale video, then fine-tunes on robot data to generate video and predict actions, with 97.7% success on 105 tasks in the simplest setting. Its test settings run from basic scenes to unseen backgrounds and environments.',
     sourceName: 'arXiv',
     sourceUrl:
       'https://arxiv.org/abs/2410.06158',
@@ -2754,7 +2754,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/tesla-optimus-stockholm-2024.jpg',
     alt: 'Two silver and black Tesla Optimus humanoid robots standing on round black pedestals in a white-walled showroom.',
     caption:
-      "Two Tesla Optimus humanoids on display in Stockholm in 2024. Tesla's 2026 updates list both of its Optimus production lines as still under construction.",
+      "Two Tesla Optimus humanoids on display in Stockholm in 2024. Tesla's third-quarter 2026 update reports production in Fremont and a Texas line still under construction.",
     sourceName: 'Wikimedia Commons',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:StockholmOptimus01.jpg',
     creator: 'Ulf Klingström',
@@ -2945,7 +2945,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/fingr-cube-layer-turn-2026.jpg',
     alt: "Six photographs of one robotic hand and a 2×2×2 cube, labelled Pick up, then Start, Turn, Complete and Reset for one 90-degree layer turn, then Solved.",
     caption:
-      'FINGR picks up a 2×2×2 cube, turns one layer at a time inside a single real hand and resets its fingers between turns until the cube is solved.',
+      'FINGR picks up a 2×2×2 cube, turns one layer at a time inside a single real hand and resets its fingers between turns. Nine of ten solves also used one regrasp against the table.',
     sourceName: 'arXiv',
     sourceUrl: 'https://arxiv.org/abs/2609.33973',
     creator: 'Yutong Liang et al.',
@@ -3030,7 +3030,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/robotic-welding-cell-guarding-2014.jpg',
     alt: 'A robotic welding cell on a factory floor, seen from above, enclosed by red weld curtains and yellow and black guard posts.',
     caption:
-      'A robotic weld cell behind machine guarding and weld curtains. Fencing people out is the oldest safeguard; robots that work without a fence use one of four collaborative modes.',
+      'A robotic weld cell behind machine guarding and weld curtains. Fencing people out is the oldest safeguard; ISO/TS 15066 sets out four modes for robots that share space with people.',
     sourceName: 'Wikimedia Commons',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Robotic_Welding_Cell.jpg',
     creator: 'WireCrafters',
@@ -3084,7 +3084,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/wcbf-hyper-redundant-robot-2026.jpg',
     alt: 'Photograph of a slender robot of white frames linked by pairs of flexible racks, curving across a black background, with labels for Fixed Base, PLA Racks, Embedded Motor and Lighthouse Deck.',
     caption:
-      "Cai and colleagues' hyper-redundant robot: five segments that extend and bend as their motors drive paired flexible racks. Weighted barrier functions kept it clear of obstacles while correcting its tracking.",
+      "Cai and colleagues' hyper-redundant robot: five segments that extend and bend as their motors drive paired flexible racks. Weighted barrier functions corrected its tracking, but it still entered the safety margin in tracking tests.",
     sourceName: 'arXiv',
     sourceUrl: 'https://arxiv.org/abs/2609.24062',
     creator: 'Zijian Cai et al.',

@@ -10,7 +10,7 @@ export function DhParameterTable({ className }: { className?: string }) {
     <div className={className}>
       <table className="booktabs text-left" aria-label="Denavit-Hartenberg parameters of the planar 3R arm">
         <caption data-table-note="">
-          The link lengths (a<sub>i</sub>) use the upper arm as the unit. Offsets and twists are zero in this planar arm.
+          Standard DH convention. The link lengths (a<sub>i</sub>) use the upper arm as the unit. Offsets and twists are zero in this planar arm.
         </caption>
         <thead>
           <tr>

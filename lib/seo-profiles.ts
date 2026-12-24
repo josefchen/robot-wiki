@@ -297,7 +297,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Behavior Cloning, DAgger and Compounding Error',
     headTerm: 'behavior cloning',
     description:
-      'Behavior cloning copies demonstrations, and small errors compound. DAgger and recovery data help: DART gained 62% on average at grasping in clutter.',
+      'Behavior cloning copies demonstrations, and small errors compound. DAgger and recovery data help: DART took clutter grasping from 49% to as much as 79%.',
     queries: ['behavior cloning robotics', 'imitation learning compounding error', 'DAgger'],
   },
   '/manipulation/action-chunking/': {
@@ -336,10 +336,10 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['generalist robot policy', 'robot foundation model companies', 'Helix vs GR00T vs Gemini Robotics'],
   },
   '/manipulation/comparison-matrix/': {
-    title: `VLA Models Compared: ${METHODS.length} Policies, RT-1 to Pi0.7`,
+    title: `VLA Models Compared: ${METHODS.length} Policies, RT-1 to Pi1`,
     headTerm: 'VLA models compared',
     description:
-      `VLA models compared in one table: ${METHODS.length} robot policies from RT-1 to pi0.7 on eight design choices, including action format and downloadable weights.`,
+      `VLA models compared in one table: ${METHODS.length} robot policies from RT-1 to pi1 on eight design choices, including action format and downloadable weights.`,
     queries: ['VLA models compared', 'VLA model architecture', 'VLA architecture'],
   },
   '/manipulation/hierarchical/': {
@@ -360,7 +360,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Real-Time Chunking (RTC) and VLA Latency',
     headTerm: 'real-time chunking',
     description:
-      'Real-time chunking and VLA latency, measured: pi0.6 takes 63 ms per chunk on one H100, and 100 ms of lag nearly halves success on moving targets.',
+      'Real-time chunking and VLA latency: pi0.6 takes 63 ms per chunk on one H100. In simulation, 100 ms of lag can nearly halve success on moving targets.',
     queries: ['real-time chunking', 'real-time execution of action chunking flow policies', 'VLA inference latency', 'robot policy control frequency'],
   },
   '/manipulation/cross-embodiment/': {
@@ -671,7 +671,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Robot Learning Data Bottleneck: Hours vs Tokens',
     headTerm: 'robot learning data bottleneck',
     description:
-      'Robot learning data bottleneck: how many hours of robot data exist in 2026, from DROID, AgiBot World and EgoScale to 100,000-hour private corpora.',
+      'Robot learning data bottleneck: how many hours of training data exist in 2026, from DROID, AgiBot World and EgoScale to a two-million-hour company corpus.',
     queries: ['robot learning data bottleneck', 'how much data do robots need'],
   },
   '/data-hardware/data-market/': {

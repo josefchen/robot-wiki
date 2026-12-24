@@ -30,8 +30,8 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     id: 'behavior-cloning',
     term: 'behavior cloning',
     definition:
-      'Behavior cloning is training a policy by supervised learning on expert demonstrations, with observations as inputs and the expert\'s actions as labels. ALVINN learned road following this way in 1988, and most learned manipulation still builds on it. Its typical failure is covariate shift.',
-    citations: ['alvinn-1988', 'dagger-2011'],
+      'Behavior cloning is training a policy by supervised learning on expert demonstrations, with observations as inputs and the expert\'s actions as labels. ALVINN learned road following this way by 1991, and most learned manipulation still builds on it. Its typical failure is covariate shift.',
+    citations: ['alvinn-1988', 'pomerleau-1991', 'dagger-2011'],
   },
   {
     id: 'dagger',
@@ -58,7 +58,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     id: 'vision-language-action-model',
     term: 'vision-language-action model',
     definition:
-      'A vision-language-action (VLA) model is a vision-language model, pretrained on web images and text, fine-tuned to output robot actions. RT-2 introduced the recipe in 2023 by writing actions as text tokens. OpenVLA and Physical Intelligence\'s π models also start from such a model.',
+      'A vision-language-action (VLA) model is usually a vision-language model, pretrained on web images and text, fine-tuned to output robot actions. RT-2 introduced the recipe in 2023 by writing actions as text tokens. OpenVLA and Physical Intelligence\'s π0 also start from such a model.',
     citations: ['rt2-2023'],
   },
   {
@@ -142,7 +142,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     id: 'real-time-chunking',
     term: 'real-time chunking',
     definition:
-      'Real-time chunking is a way to run a chunked policy when inference is slower than control. While the robot executes the current chunk, the next one is generated with the actions due in the meantime held fixed, so motion neither pauses nor jumps.',
+      'Real-time chunking is a way to run a chunked policy when inference is slower than control. While the robot executes the current chunk, the next one is generated with the actions due in the meantime held fixed. The robot does not pause, and its motion jumps less between chunks.',
     citations: ['real-time-chunking-2025'],
   },
   {
@@ -756,7 +756,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     id: 'safety-case',
     term: 'safety case',
     definition:
-      'A safety case is a structured argument, backed by evidence at every step, that a system is safe enough for a given use. UL 4600 applies it to autonomous products. Goal Structuring Notation draws it as goals broken into subgoals that each rest on evidence.',
+      'A safety case is a structured argument, backed by evidence at every step, that a system is safe enough for a given use. UL 4600 applies it to autonomous vehicles. Goal Structuring Notation draws it as goals broken into subgoals that each rest on evidence.',
     citations: ['ul-4600-2023', 'gsn-standard-v3'],
   },
   {
@@ -1169,7 +1169,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     id: 'covered-list',
     term: 'Covered List',
     definition:
-      'The Covered List is the FCC\'s list of communications equipment and services judged an unacceptable risk to US national security. New listed models cannot get the FCC authorization needed for US sale; in July 2026 the FCC added foreign-produced mobile robots.',
+      'The Covered List is the FCC\'s list of communications equipment and services judged an unacceptable risk to US national security. New listed models cannot get the FCC authorization needed for US sale. In July 2026 the FCC added foreign-produced mobile robots, except those granted Conditional Approval.',
     citations: ['fcc-covered-list-robots-2026'],
   },
 ];

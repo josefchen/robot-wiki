@@ -244,7 +244,9 @@ export const ADDITIONS: Citation[] = [
   },
   // arXiv Atom API, 2610.40637v1 published 2026-10-29, fetched 2026-11-12: learns latent dynamics without reward
   // "with at least one order of magnitude fewer parameters than DreamerV3, TD-MPC2 and LeWM"; system identification
-  // across a benchmark of 71 attractors.
+  // across a benchmark of 71 attractors. v2 (23 December 2026), Table 1, simulated tasks: world2vec-dcl reward 897 on
+  // Reacher (8.3 Hz; 621 at 25 Hz, Supplementary Table 5) and 769 on CartPole (232 in v1), world2vec-sigreg 524 and
+  // 221, against 744 and 894 for TD-MPC2 and 792 and 899 for DreamerV3.
   {
     id: 'world2vec-2026',
     title: 'world2vec: Mechanistic world models through latent dynamics learning',

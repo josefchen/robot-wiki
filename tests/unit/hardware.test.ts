@@ -149,7 +149,7 @@ describe('HARDWARE data', () => {
 
   it('cites every humanoid row to its maker, not the review blog (2026-10-26)', () => {
     const humanoids = HARDWARE.filter((e) => e.category === 'humanoid');
-    expect(humanoids).toHaveLength(15);
+    expect(humanoids).toHaveLength(16);
     for (const row of humanoids) {
       expect(row.sources, row.id).not.toContain('robozaps-humanoids-2026');
       expect(row.url, row.id).not.toContain('robozaps');
@@ -186,13 +186,13 @@ describe('filterHardware', () => {
       category: 'arm',
     });
     expect(arms.every((e) => e.category === 'arm')).toBe(true);
-    expect(arms.length).toBe(11);
+    expect(arms.length).toBe(10);
 
     const humanoids = filterHardware(HARDWARE, {
       ...DEFAULT_HARDWARE_FILTERS,
       category: 'humanoid',
     });
-    expect(humanoids.length).toBe(15);
+    expect(humanoids.length).toBe(16);
 
     const hands = filterHardware(HARDWARE, {
       ...DEFAULT_HARDWARE_FILTERS,
@@ -304,7 +304,7 @@ describe('filterHardware', () => {
       dof: '10-30',
     });
     expect(mid.map((e) => e.id).sort()).toEqual([
-      '1x-neo',
+      'ff-nova',
       'leap-hand',
       'neo-hand',
       'noetix-bumi',
@@ -320,6 +320,7 @@ describe('filterHardware', () => {
     // UBTECH publishes no Walker S2 DoF count, so it moved to unknown;
     // EngineAI, Fourier and LimX print theirs (32, 55, 31).
     expect(high.map((e) => e.id).sort()).toEqual([
+      '1x-neo',
       'agibot-a2',
       'atlas-electric',
       'engineai-se01',
@@ -332,7 +333,7 @@ describe('filterHardware', () => {
       ...DEFAULT_HARDWARE_FILTERS,
       dof: 'unknown',
     });
-    expect(unknown).toHaveLength(21);
+    expect(unknown).toHaveLength(20);
     expect(unknown.map((e) => e.id)).toContain('ubtech-walker-s2');
     expect(unknown.every((e) => e.dof === null)).toBe(true);
   });
@@ -342,7 +343,7 @@ describe('filterHardware', () => {
       ...DEFAULT_HARDWARE_FILTERS,
       availability: 'buy',
     });
-    expect(buyable).toHaveLength(23);
+    expect(buyable).toHaveLength(18);
     expect(buyable.every((e) => e.availability === 'buy')).toBe(true);
 
     const preorders = filterHardware(HARDWARE, {
@@ -362,6 +363,7 @@ describe('filterHardware', () => {
       availability: 'closed',
     });
     expect(closed.map((e) => e.id).sort()).toEqual([
+      'aloha-2',
       'figure-03',
       'figure-03-hand',
       'tesla-optimus-3',

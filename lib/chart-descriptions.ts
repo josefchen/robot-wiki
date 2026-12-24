@@ -190,7 +190,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/latent-imagination.tsx',
     route: '/world-models/latent-dynamics/',
     quantityNames: ['deviation', 'step'],
-    text: 'In this deterministic toy, latent deviation grows from 0 at step 0 to 0.301 units at the current 15-step horizon under the 2.0% one-step-error input. The shaded band marks 3 to 16 steps, the look-ahead published latent models use; the curve is a toy, not a measured error.',
+    text: 'In this deterministic toy, latent deviation grows from 0 at step 0 to 0.301 units at the current 15-step horizon under the 2.0% one-step-error input. The shaded band marks 3 to 16 steps, the look-ahead TD-MPC2, DreamerV3 and DayDreamer use; the curve is a toy, not a measured error.',
   },
   {
     component: 'LatentImaginationRollout',
@@ -316,7 +316,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/hardware-price-ladder.tsx',
     route: '/data-hardware/hardware-taxonomy/',
     quantityNames: ['prices', 'arms'],
-    text: 'Listed prices for arms range from $299 to $70,000. Humanoid prices run from $2,490 to $29,900. The Jetson modules cost $2,999 to $4,999 each in orders of at least 1,000. Each axis interval multiplies the price by ten.',
+    text: 'Listed prices for arms range from $299 to $33,695.95. Humanoid prices run from $2,490 to $70,000. The Jetson modules cost $2,999 to $4,999 each in orders of at least 1,000. Each axis interval multiplies the price by ten.',
   },
   {
     component: 'DataPriceLadder',
@@ -373,7 +373,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/helix-zero-shot-success.tsx',
     route: '/frontier/generalization/',
     quantityNames: ['zero-shot success', 'homes'],
-    text: "Zero-shot success on three whole-body tasks in 30 unseen homes, as Figure reports it: 9% for a policy trained from scratch and 56% for Helix 2.5, pretrained on Figure's Index human data, both trained on the same task data. Helix 2.5 sits 34 points below the 90% bar this article sets for solved. Figure published no trial counts.",
+    text: "Zero-shot success on three whole-body tasks in 30 unseen homes, as Figure reports it: 9% for a policy trained from scratch and 56% for Helix 2.5, pretrained on Figure's Index human data, both trained on the same task data. Helix 2.5 sits 34 points below the 90% bar this article sets for solved. The chart in the post counts 237 of 420 trials with Index pretraining and 35 of 420 without it.",
   },
   {
     component: 'AvSafetyMiles',

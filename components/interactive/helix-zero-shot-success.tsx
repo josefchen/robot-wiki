@@ -49,7 +49,7 @@ const HELIX = zeroShotOf(HELIX_ID);
 const SHORT_BY = SOLVED_BAR_PERCENT - HELIX;
 
 const CAPTION = `Figure graded three tasks in 30 unseen homes with no partial credit; ${SOLVED_BAR_PERCENT}% is this article's bar for solved.`;
-const DESCRIPTION = `Zero-shot success on three whole-body tasks in 30 unseen homes, as Figure reports it: ${SCRATCH}% for a policy trained from scratch and ${HELIX}% for Helix 2.5, pretrained on Figure's Index human data, both trained on the same task data. Helix 2.5 sits ${SHORT_BY} points below the ${SOLVED_BAR_PERCENT}% bar this article sets for solved. Figure published no trial counts.`;
+const DESCRIPTION = `Zero-shot success on three whole-body tasks in 30 unseen homes, as Figure reports it: ${SCRATCH}% for a policy trained from scratch and ${HELIX}% for Helix 2.5, pretrained on Figure's Index human data, both trained on the same task data. Helix 2.5 sits ${SHORT_BY} points below the ${SOLVED_BAR_PERCENT}% bar this article sets for solved. The chart in the post counts 237 of 420 trials with Index pretraining and 35 of 420 without it.`;
 
 export function HelixZeroShotSuccess({ className }: { className?: string }) {
   const descriptionId = `${useId()}-description`;
@@ -99,8 +99,9 @@ export function HelixZeroShotSuccess({ className }: { className?: string }) {
         <>
           <div>
             Figure trained both policies on the same task data, one from random weights and one from
-            Index-pretrained Helix 2.5, and ran them in 30 Bay Area homes it never collected in. It reports
-            one rate for the three tasks together, with no trial counts.
+            Index-pretrained Helix 2.5, and ran them in 30 Bay Area homes it never collected in. With
+            Index pretraining the policy finished 87 of 140 towel, 56 of 140 toy and 94 of 140 bed trials.
+            Without it, the policy finished 35 of 420, given as 9% in the text and 8% in the chart.
           </div>
           <ChartDescription
             id={descriptionId}

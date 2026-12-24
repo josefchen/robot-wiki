@@ -100,7 +100,7 @@ describe('HardwareGuide', () => {
     const user = userEvent.setup();
     render(<HardwareGuide />);
     await user.click(screen.getByRole('button', { name: /^humanoids$/i }));
-    expect(bodyRows()).toHaveLength(15);
+    expect(bodyRows()).toHaveLength(16);
     expect(
       bodyRows().every(
         (row) => comparisonCell(row, 'category').textContent === 'Humanoid',
@@ -127,7 +127,7 @@ describe('HardwareGuide', () => {
 
     await user.click(screen.getByRole('button', { name: /under \$1k/i }));
     // Four entry arms plus the two tactile sensors with published retail
-    // prices (DIGIT $350, GelSight Mini $500).
+    // prices (DIGIT $355, GelSight Mini $510).
     expect(bodyRows()).toHaveLength(6);
     expect(rowNamed(/SO-101 \(self-build\)/)).toBeDefined();
     expect(rowNamed('Koch v1.1')).toBeDefined();

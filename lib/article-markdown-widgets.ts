@@ -513,7 +513,7 @@ const TABLE_RENDERERS: Record<string, () => string> = {
         LINK_LENGTHS[index].toFixed(2),
         '0',
       ]),
-      'The link lengths (ai) use the upper arm as the unit. Offsets and twists are zero in this planar arm.',
+      'Standard DH convention. The link lengths (ai) use the upper arm as the unit. Offsets and twists are zero in this planar arm.',
     ),
   EvalShiftTable: () => markdownTable([...EVAL_SHIFT_COLUMNS], EVAL_SHIFT_ROWS.map((row) => [...row])),
   Gr2ResultsTable: () =>

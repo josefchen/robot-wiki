@@ -20,6 +20,16 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-24', domain: 'classical', slug: 'slam-and-localization', note: 'Watch one recognized door straighten a robot’s map.' },
+  { date: '2026-12-24', domain: 'frontier', slug: 'humanoid-robots', note: 'Adds battery life and results from Atlas’s Hyundai plant test.' },
+  { date: '2026-12-24', domain: 'manipulation', slug: 'bc-foundations', note: 'How many demonstrations to record for a first robot task.' },
+  { date: '2026-12-24', domain: 'manipulation', slug: 'generalist-policies', note: 'Which downloadable robot policies allow commercial use.' },
+  { date: '2026-12-24', domain: 'frontier', slug: 'safety-and-assurance', note: 'Which EU law covers AI in robots, and from when.' },
+  { date: '2026-12-24', domain: 'manipulation', slug: 'nvidia-gr00t', note: 'How GR00T N1.7 did in outside tests on real robots.' },
+  { date: '2026-12-24', domain: 'manipulation', slug: 'vla-models', note: 'How world action models differ from VLAs.' },
+  { date: '2026-12-24', domain: 'manipulation', slug: 'comparison-matrix', note: 'Adds π1 and how much GPU memory three policies need.' },
+  { date: '2026-12-24', domain: 'frontier', slug: 'reliability-gap', note: 'How often people stepped in during Atlas’s factory trial.' },
+  { date: '2026-12-24', domain: 'rl-sim2real', slug: 'motion-retargeting', note: 'Which motion retargeters run live on a CPU.' },
   { date: '2026-12-23', domain: 'manipulation', slug: 'deformable-objects', note: 'How often robots fold a shirt, and who judges.' },
   { date: '2026-12-23', domain: 'manipulation', slug: 'contact-rich-assembly', note: 'Why a perfect program can still miss the hole.' },
   { date: '2026-12-23', domain: 'adjacent', slug: 'agricultural-robots', note: 'Milking robots are ordinary. Apple pickers are still in trials.' },
@@ -98,7 +108,7 @@ export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
   { date: '2026-12-05', domain: 'data-hardware', slug: 'open-source-robotics', note: 'Adds a school robot simulator and a grasp controller.' },
   { date: '2026-12-05', domain: 'frontier', slug: 'dexterity', note: 'Compares two ORCA hands with different fingertip sensing.' },
   { date: '2026-12-05', domain: 'data-hardware', slug: 'hardware-taxonomy', note: 'Separates ORCA print files from bought fingertip sensors.' },
-  { date: '2026-12-05', domain: 'manipulation', slug: 'hierarchical', note: 'Traces a missed broom grasp through a simulated retry.' },
+  { date: '2026-12-05', domain: 'manipulation', slug: 'hierarchical', note: 'Traces a missed handoff target through a simulated retry.' },
   { date: '2026-12-05', domain: 'data-hardware', slug: 'data-market', note: 'Compares three dataset orders with the same recording length.' },
   { date: '2026-12-05', domain: 'classical', slug: 'calibration', note: 'Tests which wrist turns reveal the camera mount.' },
   { date: '2026-12-05', domain: 'data-hardware', slug: 'industrial-deployment', note: 'Counts lines per worker-hour and times a module swap.' },
