@@ -226,7 +226,7 @@ export const MOTION_CLIPS: Record<string, MotionClip> = {
   },
   'loop-map': {
     id: 'loop-map',
-    title: "How one recognized door corrects a whole map",
+    title: "How one recognized door straightens a whole map",
     kicker: "Loop closure, a whole drive",
     headline: "One recognized door pulls a bent map straight",
     route: '/classical/slam-and-localization',

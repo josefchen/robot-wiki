@@ -1,4 +1,4 @@
-How one recognized door corrects a whole map: illustrative clip, 20 seconds.
+How one recognized door straightens a whole map: illustrative clip, 20 seconds.
 Small errors add up as a robot drives, and seeing one known place again pulls the whole map back into line.
 Transcript:
 - Seen from above, a robot maps a ring of corridors.
