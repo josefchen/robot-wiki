@@ -49,7 +49,7 @@ export const POLICY_SETUPS = [
     frequencyHz: null, rateChoices: [20, 50], rateNote: 'UR5e ran at 20 Hz and the others at 50 Hz. The paper leaves the pairing with step count open.',
   }),
   setup('gr00t-n1-7', 'released model'),
-  setup('gr00t-2', 'Turbo on Unitree G1', { rateNote: 'A new 1.6-second plan arrives about once a second.' }),
+  setup('gr00t-2', 'Lightning on Unitree G1', { planned: 80, rateNote: 'A new 1.6-second plan arrives about once a second.' }),
   setup('helix-02', 'whole-body control', { rateNote: 'The actuator loop runs at 1,000 Hz.' }),
 ];
 

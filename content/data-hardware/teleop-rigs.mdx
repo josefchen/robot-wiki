@@ -5,7 +5,7 @@ domain: data-hardware
 slug: teleop-rigs
 order: 4
 status: published
-lastReviewed: "2026-12-20"
+lastReviewed: "2026-12-23"
 citations:
   - gu-public-robot-teaching-2026
   - droid-recording-fields
@@ -44,10 +44,11 @@ citations:
   - ditto-x-2026
   - pantact-2026
   - bd-atlas-hand-2026
-  - egomimic-2024
   - egodex-2025
-  - generalist-gen0-2025
   - i3l-2026
+  - so-arm100-repo-2026
+  - robotis-xl330-2026
+  - gas-action-synthesis-2026
   - fomo-dex-2026
   - grabette-2026
   - factr-2-2026
@@ -80,7 +81,7 @@ A <Term id="teleoperation">teleoperation</Term> rig is the hardware a person mov
 <Image id="inl-hot-cell-manipulators-2006" />
 
 <div className="my-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-  <Stat label="UR5 controller" value="$272.18" note="GELLO hardware before printing" accent />
+  <Stat label="UR5 controller" value="$272.18" note="GELLO parts at 2023 prices, before printing" accent />
   <Stat label="UMI collection" value="111/h" note="demos per hour vs 35/h spacemouse teleop" />
   <Stat label="VR demonstrations" value="76k" note="DROID trajectories recorded by 50 operators" />
   <Stat label="bimanual kit" value="$23,996" note="Trossen Stationary AI list price" />
@@ -96,7 +97,7 @@ The main difference is where the robot must be during collection. DROID operator
 
 ## Leader arms record in the robot's own joints
 
-In ALOHA, the operator moves two leader arms that mirror the followers, so each demonstration arrives in the robot's own joint positions. ACT, the [action-chunking](/manipulation/action-chunking) policy built for it, learned six two-handed tasks from about 10 minutes of demonstrations each and reached 84 to 96% success on four. The setup costs \$18k, or \$20k with cameras and add-ons <Cite id="act-aloha-2023" />.
+In ALOHA, the operator moves two leader arms that mirror the followers, so each demonstration arrives in the robot's own joint positions. ACT, the [action-chunking](/manipulation/action-chunking) policy built for it, learned six [two-handed tasks](/manipulation/bimanual-manipulation/) from about 10 minutes of demonstrations each and reached 84 to 96% success on four. The setup costs \$18k, or \$20k with cameras and add-ons <Cite id="act-aloha-2023" />.
 
 <ExplainerFigure id="puppeteer" />
 
@@ -104,13 +105,13 @@ The leader and follower can also move different distances. [Scale down a hand mo
 
 Mobile ALOHA puts ALOHA on a [wheeled base](/manipulation/mobile-manipulation/). Co-training with static ALOHA data raised its success by up to 90% with 50 demonstrations per task <Cite id="mobile-aloha-2024" />. ALOHA 2's hardware designs are open source <Cite id="aloha-2-2024" />, and Trossen sells the two-armed Stationary AI for \$23,995.95 <Cite id="trossen-ai-2026" />.
 
-Each [collector](/data-hardware/data-market/) needs a robot. ALOHA Unleashed's 35 operators used 10 robots to collect over 26,000 episodes in 8 months <Cite id="aloha-unleashed-2024" />. The RT-1 team used 13 robots for about 130,000 episodes in 17 months <Cite id="rt1-2022" />.
+Each collector needs a robot, which [raises the price of an hour of data](/data-hardware/data-market/). ALOHA Unleashed's 35 operators used 10 robots to collect over 26,000 episodes in 8 months <Cite id="aloha-unleashed-2024" />. The RT-1 team used 13 robots for about 130,000 episodes in 17 months <Cite id="rt1-2022" />.
 
 <span id="which-robots-got-help" />
 
 ### Whose wait makes it into the table?
 
-In a simulation study, 24 people each watched up to nine arms assemble T shapes. They used a physical leader arm to take over. The researchers recorded 2,663 occasions when an arm needed help. Operators intervened on 756 of them <Cite id="supervise-intervene-improve-2026" />.
+In a simulation study, 24 people each watched up to nine arms assemble T shapes. They took over by guiding a real Franka Panda arm by hand. The researchers recorded 2,663 occasions when an arm needed help. Operators intervened on 756 of them <Cite id="supervise-intervene-improve-2026" />.
 
 | Arms watched | Share reached | Wait if reached |
 | ---: | ---: | ---: |
@@ -123,11 +124,11 @@ Did nine arms get faster help than six? The estimated wait fell by 0.9 seconds, 
 
 <span id="interventions-on-a-sidewalk-route" />
 
-Serve Robotics reported a one-third drop in sidewalk interventions after a 2026 model update <Cite id="serve-shared-space-2026" />. The figure is relative: six calls falling to four and sixty falling to forty are both one third.
+Serve Robotics reported a one-third drop in sidewalk interventions after a 2026 model update <Cite id="serve-shared-space-2026" />.
 
 ## GELLO copies the arm in printed parts
 
-GELLO's leader is a scaled replica of the robot in 3D-printed links and off-the-shelf motors. Each leader joint sets the target for the same robot joint, and the recorder saves that command beside the robot's measured state <Cite id="gello-recording-code" />. The lab prints the links; the rest is bought.
+GELLO's leader is a scaled replica of the robot in 3D-printed links and off-the-shelf motors. Each leader joint sets the target for the same robot joint, and the recorder saves that command beside the robot's measured state <Cite id="gello-recording-code" />. The lab prints the links; the rest is bought. The UR5, xArm and Franka totals use prices from the 2023 paper. The UR5 motors have since risen from \$23.90 to \$27.49 each <Cite id="robotis-xl330-2026" />.
 
 | Leader | Purchased parts |
 | --- | ---: |
@@ -138,13 +139,15 @@ GELLO's leader is a scaled replica of the robot in 3D-printed links and off-the-
 | GELLO for YAM, active | \$1,349.47 |
 | JoyLo+, two motorized R1 Pro leaders | About \$2,515 <Cite id="i3l-2026" /> |
 
+A first rig can cost less than one GELLO: the SO-101 parts list totals \$229.88 for a leader and a follower together, before printing <Cite id="so-arm100-repo-2026" />. [Compare the arms a rig can drive](/data-hardware/research-arms-compared/).
+
 <span id="does-a-faster-teaching-rig-train-a-more-successful-robot" />
 
-A faster rig does not train a better robot. In GELLO's original study, 12 people finished more attempts, and faster, with GELLO than with VR controllers or 3D mice <Cite id="gello-2023" />. When twelve older adults taught a Franka arm with each, their policies succeeded 62.5% of the time with GELLO and 69.2% with VR, no clear difference <Cite id="gu-public-robot-teaching-2026" />.
+A faster rig has not clearly trained a better robot. In GELLO's original study, 12 people finished more attempts, and faster, with GELLO than with VR controllers or 3D mice <Cite id="gello-2023" />. When 24 younger adults taught a Franka arm with each, their policies succeeded 74.8% of the time with GELLO and 60.2% with VR, just short of statistical significance. For twelve older adults the order flipped: 62.5% with GELLO, 69.2% with VR, a gap that was not statistically significant <Cite id="gu-public-robot-teaching-2026" />.
 
 Motorized JoyLo+ leaders follow a running policy until an operator grabs a grip to correct it. With 100 corrections per task, success on four household tasks rose by an average of 81 percentage points, 30 more than 100 extra demonstrations gave <Cite id="i3l-2026" />.
 
-Wearable leaders record without the robot. A policy trained on 50 AirExo-2 demonstrations served steak in five of ten attempts <Cite id="airexo-2-2025" />. HOMIE's \$500 cockpit steers a humanoid with an arm exoskeleton and gloves <Cite id="homie-2025" />.
+Wearable leaders record without the robot. A policy trained on 50 demonstrations from the AirExo-2, \$600 without cameras, served steak in five of ten attempts <Cite id="airexo-2-2025" />. HOMIE's \$500 cockpit steers a humanoid with an arm exoskeleton and gloves <Cite id="homie-2025" />.
 
 ## UMI takes the robot out of collection
 
@@ -173,7 +176,7 @@ UMI records actions relative to the wrist camera and compensates for robot laten
 | --- | --- |
 | UMI-Live | Lidar-inertial sensing and compute in the gripper, no external tracking <Cite id="umi-live-2026" /> |
 | \$22 marker glove, \$122 head camera | 194 glove demos plus 48 teleoperated: 10 to 17 of 25 trials, near 172 teleoperated alone (18) <Cite id="head-camera-umi-glove-2026" /> |
-| Grabette | Open source, about €490 in parts, writes LeRobot datasets; its €120 twin Gripette replays them on an arm <Cite id="grabette-2026" /> |
+| Grabette | Open source, about €490 in parts, writes LeRobot datasets; its €120 twin Gripette runs the trained policy on an arm <Cite id="grabette-2026" /> |
 
 ## VR headsets scale across sites
 
@@ -182,7 +185,7 @@ In VR teleoperation, a <Term id="retargeting">retargeting</Term> layer maps a co
 | System | What it adds |
 | --- | --- |
 | RoboTurk | A phone interface, statistically similar to VR controllers on completion time <Cite id="roboturk-2018" /> |
-| OPEN TEACH | Runs on a \$500 Meta Quest 3 <Cite id="open-teach-2024" /> |
+| OPEN TEACH | Tracks bare hands with a stock Meta Quest 3 headset <Cite id="open-teach-2024" /> |
 | Open-TeleVision | Stereo view of the robot's surroundings, mirrored arm and hand motion on humanoids <Cite id="open-television-2024" /> |
 | Bunny-VisionPro | Low-cost haptics; keeps the arm clear of collisions and singular poses <Cite id="bunny-visionpro-2024" /> |
 
@@ -202,11 +205,11 @@ Apple Vision Pro launched at \$3,499, and the 2025 M5 model kept that price <Cit
 | --- | --- |
 | DexCap | SLAM and electromagnetic finger tracking with 3D scene capture <Cite id="dexcap-2024" /> |
 | DexUMI | Hand exoskeleton with haptic feedback; 86% average success <Cite id="dexumi-2025" /> |
-| SEED-UMI | Collects 3.0 times faster than exoskeleton teleoperation <Cite id="seed-umi-2026" /> |
+| SEED-UMI | One operator recorded 52 demonstrations in 30 minutes, against 18 by exoskeleton teleoperation <Cite id="seed-umi-2026" /> |
 | Sunday Skill Capture Glove | Matches the robot hand; 90% glove-to-robot conversion, company-reported <Cite id="sunday-act1-2025" /> |
 | DITTO-X | Joint force and fingertip contact fed back; beats a commercial glove on quality and throughput <Cite id="ditto-x-2026" /> |
-| DexPort | The operator carries the robot's own hand <Cite id="dexport-2026" /> |
+| DexPort | The operator carries the robot's own hand; training on its recorded commands instead of measured joints raised success from 11% to 64% <Cite id="dexport-2026" /> |
 
 FOMO-Dex puts a force controller between glove and robot hand: operators logged 30.7 minutes of successful screwdriving per hour, against 12.4 with stiff control. Its cloned policies averaged 6.3 screw turns per episode, against 0.6 <Cite id="fomo-dex-2026" />. With PanTact force patches on a demonstrator's forearms and knees, a Unitree G1 hugged a bulky object in 17 of 20 trials <Cite id="pantact-2026" />.
 
-Wearable corpora grew from 829 hours in Apple's EgoDex <Cite id="egodex-2025" /> to over 270,000 hours in Generalist's GEN-0 <Cite id="generalist-gen0-2025" />. Task shape limits the rate: an EgoMimic collector repeated a bowl task about 23 times a minute but packed groceries at two a minute <Cite id="egomimic-2024" />. Boston Dynamics argues that wearable data is only a proxy for robot-hand dexterity and that reinforcement learning in simulation is essential <Cite id="bd-atlas-hand-2026" />.
+Wearable corpora grew from 829 hours in Apple's EgoDex <Cite id="egodex-2025" /> to over half a million behind Generalist's GEN-1 <Cite id="generalist-gen1-2026" />. For the same hours of labor, policies trained on glove data succeeded 86% of the time against 55% for teleoperation, once a model had inferred the missing robot commands. For the same number of demonstrations, teleoperation won <Cite id="gas-action-synthesis-2026" />. Boston Dynamics argues that wearable data is only a proxy for robot-hand dexterity and that reinforcement learning in simulation is essential <Cite id="bd-atlas-hand-2026" />.

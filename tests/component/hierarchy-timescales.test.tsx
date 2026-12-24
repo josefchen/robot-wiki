@@ -304,7 +304,7 @@ describe('HierarchyTimescales', () => {
     await user.click(screen.getByRole('button', { name: /GO-2/i }));
     expect(screen.getByRole('link', { name: /source/i })).toHaveAttribute(
       'href',
-      'https://www.agibot.com/article/231/detail/56.html',
+      'https://agibot.com/news/newsroom/the-unity-of-reasoning-and-action-agibot-56',
     );
   });
 

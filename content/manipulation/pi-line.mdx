@@ -1,11 +1,11 @@
 ---
 title: "Physical Intelligence’s Pi\u00a0Line"
-description: "How Physical Intelligence's π models turn camera images and instructions into robot actions, and which of them have open weights."
+description: "How Physical Intelligence's π models, from π0 to π1, turn camera images and instructions into robot actions, and which of them have open weights."
 domain: manipulation
 slug: pi-line
 order: 5
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-23"
 citations:
   - pi0-2024
   - pi0-fast-2025
@@ -18,6 +18,10 @@ citations:
   - mem-2026
   - pi07-2026
   - pi07-blog-2026
+  - pi1-2026
+  - pi1-blog-2026
+  - openpi-gemma-license-2025
+  - lerobot-pi05-base-card
   - openpi-repo-2024
   - real-time-chunking-2025
   - pi0-blog-2024
@@ -32,8 +36,6 @@ citations:
   - garg-self-demonstrated-control-2026
   - gemma3-2025
   - pi-olympics-2025
-  - cfgrl-2025
-  - pi-rl-2026
   - mem-blog-2026
   - rlt-2026
   - training-time-rtc-2025
@@ -41,7 +43,6 @@ citations:
   - pi-human-to-robot-2025
   - droid-2024
   - libero-2023
-  - gemini-robotics-2025
   - openvla-oft-2025
   - pi-api-beta-2026
   - meituan-mr0-2026
@@ -56,13 +57,13 @@ seeAlso:
 import { FlowMatchingTrajectory } from '@/components/interactive/flow-matching-trajectory';
 import { PiGenerationTimeline } from '@/components/interactive/pi-generation-timeline';
 
-The π line is Physical Intelligence's series of [vision-language-action models](/manipulation/vla-models/), from π0 (October 2024) to π0.7 (April 2026) <Cite id="pi0-blog-2024" /> <Cite id="pi07-2026" />. Each pairs a vision-language model pretrained on web data with a smaller action expert that turns camera images and an instruction into the next 50 actions <Cite id="pi0-2024" />.
+The π line is Physical Intelligence's series of [vision-language-action models](/manipulation/vla-models/), from π0 (October 2024) to π1 (December 2026) <Cite id="pi0-blog-2024" /> <Cite id="pi1-blog-2026" />. π0, π0-FAST and π0.5 can be downloaded <Cite id="openpi-repo-2024" />. π0 pairs a vision-language model pretrained on web data with a smaller action expert that turns camera images and an instruction into the next 50 actions <Cite id="pi0-2024" />.
 
 <Image id="pi06-espresso-2025" />
 
 ## A π model refines noise into motion
 
-The action expert reads features from every layer of a pretrained <Term id="vision-language-model">vision-language model</Term> that encodes the camera images and the instruction. It turns pure noise into 50 actions, 1 to 2.5 seconds of motion, in 10 denoising steps. The robot executes 16 or 25 of them, then replans <Cite id="pi0-2024" />.
+The action expert reads features from every layer of a pretrained <Term id="vision-language-model">vision-language model</Term> that encodes the camera images and the instruction. In π0 it turns pure noise into 50 actions, 1 to 2.5 seconds of motion, in 10 denoising steps. The robot executes 16 or 25 of them, then replans <Cite id="pi0-2024" />.
 
 <FlowMatchingTrajectory className="my-6" />
 
@@ -77,8 +78,11 @@ The method is <Term id="flow-matching">flow matching</Term>, which replaced the 
 | π0.5 | April 2025 <Cite id="pi05-2025" /> | PaliGemma <Cite id="pi05-2025" /> | 300M expert, FAST tokens in training <Cite id="knowledge-insulation-paper-2025" /> | `pi05_base` |
 | π0.6 | November 2025 <Cite id="pi06-model-card-2025" /> | Gemma 3 4B <Cite id="gemma3-2025" /> | About 860M expert, 5 steps <Cite id="pi06-model-card-2025" /> | Not listed |
 | π0.7 | April 2026 <Cite id="pi07-2026" /> | Gemma 3 4B (about 5B parameters in the full model) <Cite id="pi07-2026" /> | 860M action expert, 5 steps <Cite id="pi07-2026" /> | Not listed |
+| π1 | December 2026 <Cite id="pi1-blog-2026" /> | Own 8B model, started from the Qwen3 text model <Cite id="pi1-2026" /> | Expert trained on actions and video <Cite id="pi1-2026" /> | Not listed |
 
 </ColumnComparison>
+
+π0.5 is the same size as π0. It was trained on more kinds of data, including many homes and web images <Cite id="pi05-2025" />. openpi's version also uses knowledge insulation and copes better with unfamiliar places <Cite id="openpi-repo-2024" />.
 
 ## π0: one model, seven robots
 
@@ -100,7 +104,7 @@ Per-step action tokens made no progress clearing a table at 20 Hz or folding a f
 
 <Image id="pi0-fast-laundry-folding-2025" />
 
-π0-FAST matched π0 with up to five times fewer GPU hours. It runs slower: about 750 ms per one-second chunk on an NVIDIA 4090, against under 100 ms for π0 <Cite id="pi0-fast-2025" />. It took twice as long as π0 to bus a table <Cite id="knowledge-insulation-2025" />.
+π0-FAST matched π0 with up to five times fewer GPU hours. It runs slower: about 750 ms per one-second chunk on an NVIDIA 4090, against under 100 ms for π0 <Cite id="pi0-fast-2025" />. It took twice as long to bus a table as π0.5 trained with knowledge insulation <Cite id="knowledge-insulation-2025" />.
 
 ## π0.5 works in homes it has never seen
 
@@ -108,7 +112,7 @@ Per-step action tokens made no progress clearing a table at 20 Hz or folding a f
 
 <span id="what-the-openpi-release-contains" />
 
-Knowledge insulation trains the action expert and the backbone together but blocks the expert's gradients from reaching the backbone. On table bussing, π0 needed 7.5 times as many training steps to match it <Cite id="knowledge-insulation-paper-2025" />. openpi releases the π0.5 checkpoint and the flow-matching code <Cite id="openpi-repo-2024" />. Garg and colleagues rebuilt the FAST-token training themselves and left out subtask generation <Cite id="garg-self-demonstrated-control-2026" />.
+[Knowledge insulation](/manipulation/knowledge-insulation/) trains the action expert and the backbone together but blocks the expert's gradients from reaching the backbone. On table bussing, π0 needed 7.5 times as many training steps to match it <Cite id="knowledge-insulation-paper-2025" />. openpi releases the π0.5 checkpoint and the flow-matching code <Cite id="openpi-repo-2024" />. Garg and colleagues rebuilt the FAST-token training themselves and left out subtask generation <Cite id="garg-self-demonstrated-control-2026" />.
 
 <span id="π06-and-π06-the-line-goes-closed" />
 
@@ -116,21 +120,27 @@ Knowledge insulation trains the action expert and the backbone together but bloc
 
 After fine-tuning, π0.6 averaged 52% success on 11 Robot Olympics tasks; a vision-language model without robot pretraining scored zero <Cite id="pi-olympics-2025" />. Without task fine-tuning, π0.6 folds laundry reliably and assembles boxes 20% of the time <Cite id="pi06-model-card-2025" />.
 
-π*0.6 adds Recap. A value function predicts whether an action from demonstrations, human corrections or the robot's own runs will advance the task. The policy is biased toward those actions <Cite id="pistar06-2025" />. An espresso attempt, for example, can fail after several correct moves <Cite id="pistar06-blog-2025" />. Against offline RL followed by fine-tuning on demonstrations, Recap more than doubled throughput on espresso and laundry and roughly halved failure rates <Cite id="pistar06-2025" />.
+π*0.6 adds Recap. A value function predicts whether an action from demonstrations, human corrections or the robot's own runs will advance the task. The policy is biased toward those actions <Cite id="pistar06-2025" />. When a portafilter will not fit the espresso machine, for example, the mistake may be the earlier grasp <Cite id="pistar06-blog-2025" />. Against offline RL followed by fine-tuning on demonstrations, Recap more than doubled throughput on espresso and mixed laundry and roughly halved failure rates <Cite id="pistar06-2025" />.
 
-Recap's nearest relative, CFGRL, uses guidance to shift a diffusion policy toward better actions <Cite id="cfgrl-2025" />. π_RL instead updates a flow policy with fresh rollouts <Cite id="pi-rl-2026" />.
+<span id="memory-and-practice-run-on-the-robot" />
 
-## Memory and practice run on the robot
+## Memory and practice extend π0.6
 
 MEM gives π0.6 up to fifteen minutes of memory from video and a written summary of events <Cite id="mem-2026" /> <Cite id="mem-blog-2026" />. RL tokens, a form of [RL fine-tuning](/manipulation/rl-finetuning/), train small actor and critic networks on a frozen π0.6 token. They sped the most precise stages of four tasks up to 3 times <Cite id="rlt-2026" />.
 
 ## π0.7 generalizes through richer prompts
 
-π0.7 treats vague prompts as the main barrier to [generalization](/frontier/generalization/). A prompt can carry the subtask, notes on a demonstration's quality and speed, and subgoal images from a BAGEL-based world model <Cite id="pi07-2026" /> <Cite id="bagel-2025" />. Training drops random parts of this context and simulates real-time chunking delays up to 240 ms <Cite id="pi07-2026" /> <Cite id="training-time-rtc-2025" />.
+π0.7 trains on data of mixed quality and strategy. Detailed prompts tell the examples apart and improve [generalization](/frontier/generalization/). A prompt can carry the subtask, notes on a demonstration's quality and speed, and subgoal images from a BAGEL-based world model <Cite id="pi07-2026" /> <Cite id="bagel-2025" />. Training drops random parts of this context and simulates real-time chunking delays up to 240 ms <Cite id="pi07-2026" /> <Cite id="training-time-rtc-2025" />.
 
-π0.7 folded laundry on a two-armed UR5e with no laundry data from that robot, matching experienced teleoperators' task progress on its first try <Cite id="pi07-2026" />. A person coached it through using an air fryer in words, with no new teleoperation <Cite id="pi07-blog-2026" />.
+π0.7 folded shirts on a two-armed UR5e in 80% of trials with no folding data from that robot. Expert teleoperators new to that task on the UR5e managed 80.6% <Cite id="pi07-2026" />. A person coached π0.7 through using an air fryer in words, with no new teleoperation <Cite id="pi07-blog-2026" />.
 
 Adding [human video](/manipulation/cross-embodiment/) to π0.5 training roughly doubled its success on scenarios seen only in that video <Cite id="pi-human-to-robot-2025" />.
+
+## π1 learns actions in pretraining
+
+π1 does not start from a finished vision-language model. It starts from Qwen3, an 8B text-only model, and learns vision and robot actions together <Cite id="pi1-2026" />.
+
+PI timed over 300 household and workplace tasks by how long an expert teleoperator needs. π1 got halfway through tasks of about 7 minutes, against 39 seconds for π0.7 and 8 seconds for π0.5 <Cite id="pi1-2026" />. PI ran the test itself, on real robots in scenes kept out of training <Cite id="pi1-blog-2026" />.
 
 <span id="where-the-open-weights-stop" />
 <span id="open-weights-stop-at-π05" />
@@ -139,20 +149,29 @@ Adding [human video](/manipulation/cross-embodiment/) to π0.5 training roughly 
 
 openpi lists base checkpoints for π0, π0-FAST and π0.5, plus versions fine-tuned on DROID, ALOHA and LIBERO. Fine-tuning on new data starts from `gs://openpi-assets/checkpoints/pi05_base`; the README's inference example uses `pi05_droid`, already tuned on the [DROID dataset](/data-hardware/datasets/) <Cite id="openpi-repo-2024" />. DROID holds 76,000 real demonstrations <Cite id="droid-2024" />; LIBERO has 130 simulated tasks <Cite id="libero-2023" />.
 
-PI released openpi in February 2025 and says its checkpoints adapt to new tasks with 1 to 20 hours of data <Cite id="openpi-blog-2025" />. The π0.5 paper appeared in April 2025 <Cite id="pi05-2025" />; its weights followed in September <Cite id="openpi-repo-2024" />. NVIDIA runs π0.5 on Jetson AGX Thor <Cite id="jetson-ai-lab-openpi-thor" />.
+Running a checkpoint takes a single NVIDIA GPU. The repo is tested only on Ubuntu 22.04 <Cite id="openpi-repo-2024" />.
 
-The catalog lists no π0.6 or π0.7 checkpoints <Cite id="openpi-repo-2024" />. Since October 2026 the Pi API beta serves them remotely: the robot sends observations and receives actions <Cite id="pi-api-beta-2026" />. Fine-tuning a local copy still requires weights.
+| Job | GPU memory | Example GPU |
+| --- | --- | --- |
+| Run a checkpoint | Over 8 GB | RTX 4090 |
+| Fine-tune with LoRA | Over 22.5 GB | RTX 4090 |
+| Fine-tune every weight | Over 70 GB | A100 80 GB or H100 |
+
+LoRA needs the JAX version; the PyTorch version covers π0 and π0.5 without it <Cite id="openpi-repo-2024" />. The code is Apache 2.0. The repo also carries Google's Gemma terms <Cite id="openpi-gemma-license-2025" />, and Hugging Face's ports of the base checkpoints are tagged with that license <Cite id="lerobot-pi05-base-card" />.
+
+PI released openpi in February 2025 and says its checkpoints adapt to new tasks with 1 to 20 hours of data <Cite id="openpi-blog-2025" />. π0.5 joined in September 2025 <Cite id="openpi-repo-2024" />. NVIDIA runs π0.5 on Jetson AGX Thor <Cite id="jetson-ai-lab-openpi-thor" />.
+
+openpi lists no checkpoints for π0.6, π0.7 or π1 <Cite id="openpi-repo-2024" />. PI offers its newer models through the Pi API, a waitlisted beta since October 2026. Customers upload data, PI fine-tunes a model on its own servers, and the robot calls that model over the network <Cite id="pi-api-beta-2026" />.
 
 <PiGenerationTimeline className="my-6" />
 
 ## Rivals measure themselves against the open π checkpoints
 
-Each rival ran its own comparison.
+Each rival reports its own comparison, on real robots unless marked. The [comparison matrix](/manipulation/comparison-matrix/) covers every design except Meituan's.
 
 | Rival | Result against π |
 | --- | --- |
-| DeepMind's π0 re-implementation | Beat the public π0 checkpoint <Cite id="gemini-robotics-2025" /> |
-| OpenVLA-OFT | Beat π0 fine-tuned with its default recipe <Cite id="openvla-oft-2025" /> |
-| Meituan-Robotics-0 | Beat π0.5 on three real tasks under matched corrections <Cite id="meituan-mr0-2026" /> |
+| OpenVLA-OFT+ | Averaged 87.8% task completion on four ALOHA tasks, against 83.9% for π0 fine-tuned with its default recipe <Cite id="openvla-oft-2025" /> |
+| Meituan-Robotics-0 | Averaged 79% success on three tasks against π0.5's 69%; most of the gap came from Ethernet insertion, 70% against 43% <Cite id="meituan-mr0-2026" /> |
 | Runway Praxis-1 DROID | 46.2% against π0.5's 28.0% on RoboLab-120 in simulation <Cite id="runway-praxis-1-open-2026" /> |
-| GR00T 2 | Sorted 86% of conveyor items; π0.5 sorted 0% <Cite id="gr00t-2-2026" /> |
+| GR00T 2 | Sorted 86% of conveyor items with the task shown only by handheld gripper; π0.5 sorted 0% <Cite id="gr00t-2-2026" /> |

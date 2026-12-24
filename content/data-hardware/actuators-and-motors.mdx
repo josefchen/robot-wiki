@@ -12,7 +12,7 @@ citations:
   - mit-mini-cheetah-2019
   - hwangbo-2019
   - modern-robotics-2017
-  - harmonic-drive-csf-catalog-2026
+  - harmonic-drive-csf-catalog-2025
   - seeed-so-arm101-pro-2026
   - koch-v1-1-repo-2026
   - so-arm100-repo-2026
@@ -80,7 +80,7 @@ This estimates gravity at one joint. A moving arm also needs torque to accelerat
 
 At 100 to 1, the motor turns 100 times for one joint revolution. The ratio also multiplies the rotor inertia seen at the joint by 10,000, which raises the torque needed to accelerate it <Cite id="wensing-cheetah-actuator-2017" />. Under load, a geared motor's speed follows its torque-speed curve <Cite id="modern-robotics-2017" />.
 
-<Term id="backdrivability">Backdrivability</Term> is how readily a load at the joint turns the drive. Harmonic Drive's strain-wave gears span 30 to 1 through 160 to 1, compact and without backlash. One 100 to 1 model takes up to 4.5 N·m at its output before its motor side turns <Cite id="harmonic-drive-csf-catalog-2026" />.
+<Term id="backdrivability">Backdrivability</Term> is how readily a load at the joint turns the drive. Harmonic Drive's strain-wave gears span 30 to 1 through 160 to 1, compact and without backlash. One 100 to 1 model takes up to 4.5 N·m at its output before its motor side turns <Cite id="harmonic-drive-csf-catalog-2025" />.
 
 [Low-cost learning arms](/data-hardware/research-arms-compared/) run on bus servos. The SO-101 uses STS3215 servos over UART <Cite id="seeed-so-arm101-pro-2026" />, and the Koch v1.1 runs Dynamixel servos on a serial bus <Cite id="koch-v1-1-repo-2026" />. A leader and follower cost \$229.88 in SO-101 parts <Cite id="so-arm100-repo-2026" /> against \$477 for a Koch pair <Cite id="koch-v1-1-repo-2026" />.
 
@@ -106,7 +106,7 @@ The Franka Research 3 has link-side torque sensors in all seven joints <Cite id=
 | --- | --- | --- |
 | MIT Cheetah leg | One planetary stage, 5.8 to 1 | Foot forces from motor currents, no force sensor <Cite id="wensing-cheetah-actuator-2017" /> |
 | AGILOped humanoid | Two planetary stages, 36 to 1 | Same ratio at every joint <Cite id="agiloped-2025" /> |
-| Harmonic Drive CSF reducer | Strain wave, 30 to 160 to 1 | A 100 to 1 model takes up to 4.5 N·m at the output before its motor side turns <Cite id="harmonic-drive-csf-catalog-2026" /> |
+| Harmonic Drive CSF reducer | Strain wave, 30 to 160 to 1 | A 100 to 1 model takes up to 4.5 N·m at the output before its motor side turns <Cite id="harmonic-drive-csf-catalog-2025" /> |
 | SO-101 arm | STS3215 bus servos over UART | 500 g payload in the Seeed Pro kit <Cite id="seeed-so-arm101-pro-2026" />; \$121.94 in parts for one follower <Cite id="so-arm100-repo-2026" /> |
 | ViperX 300 S arm | Dynamixel bus at 1 Mbps | 750 g working payload <Cite id="trossen-vx300s-specs" /> |
 | OpenArm 2.0 arm | CAN FD at 1 kHz | 4.1 kg nominal and 6.0 kg peak payload; US\$6,500 bill of materials for two arms <Cite id="openarm-docs-2026" /> |

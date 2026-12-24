@@ -277,10 +277,10 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['behavior cloning robotics', 'imitation learning compounding error', 'DAgger'],
   },
   '/manipulation/action-chunking/': {
-    title: 'Action Chunking with Transformers (ACT), PACE',
+    title: 'Action Chunking with Transformers (ACT)',
     headTerm: 'action chunking',
     description:
-      'Action chunking lets a robot predict several moves at once. See how many it executes before replanning and how ACT combines overlapping predictions.',
+      'Action chunking makes a robot plan many moves from one look. See how ACT and ALOHA use it, which chunk size works and how to train ACT in LeRobot.',
     queries: ['action chunking', 'action chunking with transformers', 'ACT ALOHA', 'PACE phase-aware chunk execution'],
   },
   '/manipulation/diffusion-policy/': {
@@ -298,11 +298,11 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['what is a VLA model', 'vision-language-action model', 'VLA model', 'OpenVLA'],
   },
   '/manipulation/pi-line/': {
-    title: 'Physical Intelligence’s Pi Line (Pi0 to Pi0.7)',
+    title: 'Pi0 to Pi1: Physical Intelligence Robot Models',
     headTerm: 'pi0',
     description:
-      'Physical Intelligence publishes weights for pi0, pi0-FAST and pi0.5. Find the base checkpoints in openpi and see how the robot models work through pi0.7.',
-    queries: ['pi0', 'Physical Intelligence pi0', 'pi0.5', 'pi0.6', 'pi0.7'],
+      'Physical Intelligence\'s pi0 and pi0.5 can be downloaded and need over 8 GB of GPU memory. See how they differ, how to fine-tune them, and what pi1 adds.',
+    queries: ['pi0', 'Physical Intelligence pi0', 'pi0.5', 'pi0.7', 'pi1', 'openpi'],
   },
   '/manipulation/generalist-policies/': {
     title: 'Generalist Robot Policies: Gemini, GR00T, Helix',
@@ -550,7 +550,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
   '/world-models/jepa/': {
     title: 'What Is JEPA? How V-JEPA 2 Plans Robot Moves',
     headTerm: 'JEPA',
-    description: 'JEPA predicts visual features. See how V-JEPA 2 used goal photos to plan moves and why its cup grasp and pick-and-place scores differ.',
+    description: 'JEPA predicts features of a scene instead of its pixels. V-JEPA 2 finished 16 of 20 cup pick-and-place trials. Compare models, downloads and video rivals.',
     queries: ['what is JEPA', 'JEPA world model', 'V-JEPA 2', 'JEPA vs generative'],
   },
   '/world-models/generative-sim/': {
@@ -610,9 +610,9 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['robot generalization', 'zero-shot robot unseen homes', 'generalist robot policy'],
   },
   '/frontier/agentic-robotics/': {
-    title: 'Agentic Robotics and GPT-6.3 Astra',
+    title: 'Agentic Robotics: Do Robot-Use Agents Work Yet?',
     headTerm: 'agentic robotics',
-    description: 'Agentic robotics explained through GPT-6.3 Astra. Compare two physical robot tests, count the bottle passes and see what a camera can prove about the cap.',
+    description: 'Agentic robotics lets a language model run a robot through code. See what GPT-6.3 Astra and rivals finish on physical arms, and how to try it.',
     queries: ['agentic robotics', 'robot-use agents', 'GPT-6.3 Astra robotics'],
   },
   '/frontier/competing-theses/': {
@@ -651,10 +651,10 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['robot learning data bottleneck', 'how much data do robots need'],
   },
   '/data-hardware/data-market/': {
-    title: 'Robot Training Data: Prices, Sellers, Wages',
+    title: 'Robot Training Data Cost per Hour and Sellers',
     headTerm: 'robot training data',
     description:
-      'Robot training data sells by the hour: RMB 500 to 1,000 for real-robot data in China, list prices elsewhere, collector wages and open licenses.',
+      'Robot training data costs $75 to $150 an hour for real-robot recordings in China and $4 for bulk stereo video. Compare sellers, collector pay and licenses.',
     queries: ['robot training data cost per hour', 'robot data collection companies'],
   },
   '/data-hardware/datasets/': {
@@ -675,7 +675,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Teleoperation Rig Costs: GELLO, ALOHA and UMI',
     headTerm: 'teleoperation rig',
     description:
-      'Compare teleoperation rig costs. GELLO lists $272.18 in hardware for one UR5 controller before printing. See its parts list alongside ALOHA, UMI and VR.',
+      'Teleoperation rig costs compared: UMI $371, GELLO from $272 in parts, a Trossen ALOHA kit $23,996, plus what each records and how fast it collects.',
     queries: ['teleoperation rig cost', 'robot teleoperation data collection', 'ALOHA vs UMI'],
   },
   '/data-hardware/evaluation-crisis/': {
