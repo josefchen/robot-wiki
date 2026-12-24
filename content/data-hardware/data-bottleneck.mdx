@@ -5,7 +5,7 @@ domain: data-hardware
 slug: data-bottleneck
 order: 1
 status: published
-lastReviewed: "2026-12-18"
+lastReviewed: "2026-12-24"
 citations:
   - focus-observability-2026
   - gpt3-2020
@@ -69,6 +69,11 @@ citations:
   - roboexpand-2026
   - dataforgevla-2026
   - dagger-2011
+  - dyna-2-2026
+  - airoa-0-paper-2026
+  - gr00t-2-whitepaper-2026
+  - humanscale-2026
+  - ego-cevr-2026
 seeAlso:
   - "data-hardware/datasets"
   - "manipulation/foundation-models"
@@ -78,13 +83,13 @@ seeAlso:
 import { DataScaleChart } from '@/components/interactive/data-scale-chart';
 import { ScalingLawsTable } from '@/components/mdx/scaling-laws-table';
 
-The data bottleneck is the shortage of robot training data. Language models train on text that already exists, while every robot action must be recorded on a physical machine or by a person. Recent [robot models](/manipulation/foundation-models/) are therefore pretrained mostly on recordings of people <Cite id="gr00t-2-2026" /> <Cite id="generalist-gen1-2026" />.
+The data bottleneck is the shortage of robot training data. Language models train on text that already exists, while every real robot action must be recorded on a physical machine or by a person. Recent [robot models](/manipulation/foundation-models/) are therefore pretrained mostly on recordings of people <Cite id="gr00t-2-2026" /> <Cite id="generalist-gen1-2026" />.
 
 ## Robot data has no web to crawl
 
 <span id="two-data-universes-nine-orders-of-magnitude-apart" />
 
-FineWeb drew 15 trillion tokens from 96 web snapshots <Cite id="fineweb-2024" />, Qwen3 trained on 36 trillion <Cite id="qwen3-2025" /> and Llama 4 Scout on about 40 trillion <Cite id="llama-4-model-card-2025" />. Robot data is made by a [paid operator](/data-hardware/data-market/) driving the robot by <Term id="teleoperation">teleoperation</Term>, or by the robot itself: Levine and colleagues ran 14 robots through more than 800,000 grasps <Cite id="levine-hand-eye-2018" />.
+FineWeb drew 15 trillion tokens from 96 web snapshots <Cite id="fineweb-2024" />, Qwen3 trained on 36 trillion <Cite id="qwen3-2025" /> and Llama 4 Scout on about 40 trillion <Cite id="llama-4-model-card-2025" />. Robot data is made by a [paid operator](/data-hardware/data-market/) driving the robot by <Term id="teleoperation">teleoperation</Term>, or by the robot itself. Levine and colleagues ran up to 14 robots through about 800,000 grasp attempts <Cite id="levine-hand-eye-2018" />.
 
 Ken Goldberg calls the difference the "100,000-year data gap" <Cite id="goldberg-data-gap-2025" />. DROID took 50 collectors, 18 robots, 13 institutions and 12 months to record 350 hours <Cite id="droid-2024" />.
 
@@ -124,7 +129,7 @@ Hours are the comparable unit. AgiBot World holds 1,001,552 trajectories but onl
 | --- | --- | --- |
 | TRI Large Behavior Models | About 1,695 hours: 468 on TRI's two-arm rigs, 45 simulated, 32 handheld, about 1,150 external | <Cite id="tri-lbm-2025" /> |
 | π0 | 10,000 hours, plus public sets such as Bridge | <Cite id="pi0-2024" /> <Cite id="bridgedata-v2-2023" /> |
-| Meituan MR0 (2026) | 15,060 curated hours from 12 robot types | <Cite id="meituan-mr0-2026" /> |
+| Meituan MR0 (2026) | 15,060 curated hours from 12 robot types: 10,765 real, 4,295 simulated | <Cite id="meituan-mr0-2026" /> |
 
 <Image id="droid-in-the-wild-scenes-2024" />
 
@@ -142,13 +147,13 @@ On AgiBot World, more task variety beat more demonstrations per task, while more
 
 ## Recording people is the main way around
 
-In UMI, an operator holds a 3D-printed gripper with a GoPro, and policies trained on its recordings ran on real arms without further training <Cite id="umi-2024" />. Japan's AIRoA-0 trained on 16,151 hours from handheld YUBI grippers and averaged 78% on ten tasks, against 27% for the best of four rivals post-trained on the same data <Cite id="airoa-0-2026" />.
+In UMI, an operator holds a 3D-printed gripper with a GoPro, and policies trained on its recordings ran on real arms without further training <Cite id="umi-2024" />. Japan's AIRoA-0 trained on 16,151 hours from handheld YUBI grippers <Cite id="airoa-0-2026" />. It averaged 78% on ten real tasks, counting partial credit, against 27% for the best of four rivals post-trained on the same task demonstrations <Cite id="airoa-0-paper-2026" />.
 
 | Human corpus | Hours | What it holds |
 | --- | --- | --- |
-| HiPHI | 617.5 | Motion capture; its policies ran, crawled and carried a box on a Unitree G1 <Cite id="hiphi-2026" /> |
+| HiPHI | 617.5 | Motion capture, 308.7 h recorded and then mirrored; its policies ran, crawled and carried a box on a Unitree G1 <Cite id="hiphi-2026" /> |
 | Apple EgoDex | 829 | Vision Pro hand tracking across 194 tasks <Cite id="egodex-2025" /> |
-| FACT | About 2,000 | Tactile-glove demonstrations; 41.4% on seven two-handed tasks, against 1.4% for π0.5 on the same data <Cite id="fact-2026" /> |
+| FACT | About 2,000 | Tactile-glove demonstrations; 41.4% on seven tasks with a real two-handed robot, against 1.4% for π0.5 fine-tuned on the same 100 recordings a task <Cite id="fact-2026" /> |
 | Ego4D | 3,670 | First-person video with written descriptions <Cite id="ego4d-2022" /> |
 | EgoScale | 20,854 | First-person video with tracked wrist and finger motion <Cite id="egoscale-2026" /> |
 | Open-HumanWAM (2026) | 50,000 | Simulated robot success rose log-linearly with hours <Cite id="open-humanwam-2026" /> |
@@ -162,9 +167,11 @@ Older [video corpora](/data-hardware/egocentric-video/) carry weaker labels. EPI
 
 An hour of human demonstration yields far more examples than an hour of robot time. In EgoMimic's bowl task, a person recorded about 1,400 examples in an hour, against about 135 by teleoperation. Two robot hours plus one human hour scored 128 points, while ACT on three robot hours scored 74, with different architectures <Cite id="egomimic-2024" />.
 
-## Company corpora reach half a million hours
+[Which hour teaches more](/data-hardware/egocentric-video/#human-video-helps-most-when-robot-data-anchors-it) is unsettled: HumanScale's 5,000 human hours gave about 20% lower offline prediction error than 5,000 robot hours on unseen tasks <Cite id="humanscale-2026" />. On three real AgiBot tasks, ten hours of robot-camera video added 5 to 20 percentage points more success than ten of human video <Cite id="ego-cevr-2026" />.
 
-The largest datasets are company-owned and self-reported. NVIDIA released 100,000 hours of [GR00T](/manipulation/nvidia-gr00t/) 2's human video as Human-1M-100K <Cite id="gr00t-2-2026" />.
+## Company corpora reach two million hours
+
+The largest datasets are company-owned and self-reported. NVIDIA released 100,000 hours of Human-1M, the source of [GR00T](/manipulation/nvidia-gr00t/) 2's human video, as Human-1M-100K <Cite id="gr00t-2-2026" />.
 
 | Company model | Reported data | Source |
 | --- | --- | --- |
@@ -172,15 +179,16 @@ The largest datasets are company-owned and self-reported. NVIDIA released 100,00
 | Generalist GEN-0 | 270,000+ h, growing 10,000 h a week | <Cite id="generalist-gen0-2025" /> |
 | Generalist GEN-1 | 500,000+ h from wearables on people, no robot data in the base model | <Cite id="generalist-gen1-2026" /> |
 | LiberAI Liber-0 | 2.2 million+ h of human video and motion; 36% over 600 trials on 60 tasks without task-specific robot data | <Cite id="liber-0-2026" /> |
+| Dyna-2 (2026) | 1 million+ h of human video, mostly first-person, no robot data in pretraining | <Cite id="dyna-2-2026" /> |
 | Xiaomi-Robotics-1 | 100,000+ h from handheld UMI devices | <Cite id="xiaomi-robotics-1-2026" /> |
 | Sunday ACT-1 | Glove recordings convert to robot data at a 90% success rate | <Cite id="sunday-act1-2025" /> |
 | Figure | Navigation learned from egocentric human video alone | <Cite id="figure-go-big-2025" /> |
 
 <span id="how-often-does-training-use-robot-data" />
 
-Hours on disk differ from samples in training. Teleoperation is 5.4% of GR00T 2's 436,414 recorded hours, yet joint training for the two-armed Dexter robot drew 45% of samples from Dexter. At that split, more human video raised Dexter's finish rate from 27% to 41% over 216 attempts per model, with one training run per setting <Cite id="gr00t-2-2026" />.
+Hours on disk differ from samples in training. Teleoperation is 5.4% of GR00T 2's 436,414 recorded hours, yet joint training for the two-armed Dexter robot drew 45% of samples from Dexter. In NVIDIA's tests at that split, more human video raised Dexter's finish rate from 27% to 41% over 216 attempts per model. Each setting had one training run, and models with more video also trained for more steps <Cite id="gr00t-2-2026" /> <Cite id="gr00t-2-whitepaper-2026" />.
 
-| Human video used | Finished on Dexter | Average progress on Dexter |
+| Human video added after a shared first stage | Finished on Dexter | Average progress on Dexter |
 | --- | --- | --- |
 | 1% of tasks, about 870 h | 27% | 58% |
 | 10% of tasks, about 8,100 h | 28% | 61% |
@@ -195,19 +203,19 @@ Simulation compresses months to hours but adds the <Term id="sim-to-real-gap">si
 | Method | Starts from | Reported result |
 | --- | --- | --- |
 | GRAIL (NVIDIA, UCLA) <Cite id="grail-2026" /> | 3D assets and video models | Trained only on its sequences: 84% pick-up and 90% stairs on a Unitree G1 |
-| HumanoidMimicGen (NVIDIA, UT Austin) <Cite id="humanoidmimicgen-2026" /> | A few demonstrations, moved to new object poses | Four real tasks: 0.51 to 0.71 success |
+| HumanoidMimicGen (NVIDIA, UT Austin) <Cite id="humanoidmimicgen-2026" /> | A few demonstrations, moved to new object poses | Four real tasks, scored with partial credit: 0.71 with its data added to real demonstrations, 0.51 without |
 | PRISM (Amazon FAR, Berkeley, CMU) <Cite id="prism-humanoid-2026" /> | A few real videos, expanded into hundreds | Real humanoid, no real-world fine-tuning |
 | DexAgent (Stanford, Columbia) <Cite id="dexagent-2026" /> | One human video | 3.5 times the baselines' success on eleven real tasks |
-| MobileVISTA (Stanford, TRI) <Cite id="mobilevista-2026" /> | Demonstrations at one base pose | Base moved up to 15 cm: 13 of 25 against at most 2; at the original pose 18 of 25 against 24 and 25 |
+| MobileVISTA (Stanford, TRI) <Cite id="mobilevista-2026" /> | Demonstrations at one base pose | Real book stacking, base moved up to 15 cm: 13 of 25 against at most 2; at the original pose 18 against 8, 24 and 25 |
 | Dexterity from Supervised Play (Amazon FAR, Maryland) <Cite id="dsp-2026" /> | 15 minutes of human play on a 22-joint hand | Cube turning: 91.4% in simulation, where PPO needed 490 times the data for 86.7%; 90.0% on the real hand |
 
 </ColumnComparison>
 
-Sergey Levine argues that real data stays indispensable for broad generalization <Cite id="levine-sporks-2025" />. Three 2026 studies trained policies for narrow tasks without real demonstrations and tested them on hardware:
+Sergey Levine argues that real data stays indispensable for broad generalization <Cite id="levine-sporks-2025" />. Three 2026 studies taught policies narrow tasks without real-robot demonstrations of them, then tested on hardware:
 
 | No real-robot demonstrations | Real test | Real-robot demonstrations |
 | --- | --- | --- |
-| Zero-HLM: 66.7% from 800 simulated a task; 69% in shifted setups | GR00T N1.7 on a Unitree G1, three tasks in a room rebuilt from phone photos | 46.7% from 100 a task; 23% shifted <Cite id="zero-hlm-2026" /> |
+| Zero-HLM: 66.7% from 800 simulated a task; 69% in shifted setups it had simulated | GR00T N1.7 on a Unitree G1, three tasks (two when shifted) in a room rebuilt from phone photos | 46.7% from 100 a task; 23% shifted <Cite id="zero-hlm-2026" /> |
 | SimVLA: 38 of 100 in the baselines' kitchen; 35 of 80 in a new pantry and home | Five tasks, wheeled two-arm robot | π0.5 on 50 a task: 33 and 0; on 200: 58 and 3 <Cite id="simvla-2026" /> |
 | Apple HALO: 91% of 360 trials | Six whole-body skills, Unitree G1, six unscanned homes | No baseline <Cite id="apple-halo-2026" /> |
 
@@ -220,7 +228,7 @@ CAST replayed 64 simulated cube stacks on a real Franka arm: 45 held and 19 fail
 | CAST, cube stacking | 600 of 1,200 simulated stacks, chosen by replay score and coverage | 21 of 30, against 7 with all 1,200 and 8 with a random half <Cite id="cast-curation-2026" /> |
 | Xiaomi U1, XR-1 policy | Real demonstrations with camera edits that keep the recorded arm motion | 37 of 45 in unfamiliar layouts, against 5 of 45 without edits <Cite id="xiaomi-u1-edits-2026" /> |
 | RoboExpand, four tasks on three robots | 80 examples per task generated from one recording | 29 of 40, against 30 with real demonstrations and 16 with raw simulator images <Cite id="roboexpand-2026" /> |
-| DataForgeVLA, packaged-snack pick and place | 180 generated clips kept by a vision-language model filter | 16 of 20, against 18 of 20 with 105 real demonstrations <Cite id="dataforgevla-2026" /> |
+| DataForgeVLA, packaged-snack pick and place | 300 generated clips of eight objects kept by a vision-language model filter | 16 of 20, against 18 of 20 with 105 real demonstrations <Cite id="dataforgevla-2026" /> |
 
 <span id="what-the-camera-missed" />
 ### When should the robot push the plug?
