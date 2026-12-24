@@ -1,0 +1,8 @@
+Why a copied walk moves the planted foot: illustrative clip, 18 seconds.
+A robot trains to follow the copied walk, so a foot that slides there becomes an error its controller must correct.
+Transcript:
+- A person walks, and each planted foot stays put, leaving one clean footprint.
+- The robot's legs are about a quarter shorter.
+- The robot copies the leg angles, and its planted foot drifts 20 cm, the blue strip.
+- The second robot takes shorter steps and holds each planted foot, so its footprint stays clean.
+Illustrative: a walk written by hand, not motion capture and not measured on hardware.

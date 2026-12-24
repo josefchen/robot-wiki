@@ -168,7 +168,7 @@ export function Term({ termId, term, definition, children }: TermProps) {
         // Hidden copy: excluded from the Pagefind index so search excerpts
         // never fuse the definition onto the surrounding prose.
         data-pagefind-ignore
-        className="absolute bottom-full left-0 z-20 mb-1.5 hidden w-64 max-w-[calc(100vw-3rem)] rounded-sm border border-border bg-surface p-2.5 font-sans text-xs leading-relaxed text-text shadow-floating group-hover:block group-focus-within:block"
+        className="absolute bottom-full left-0 z-20 mb-2 hidden w-64 max-w-[calc(100vw-3rem)] rounded-sm border border-border bg-surface p-3 font-sans text-xs leading-relaxed text-text shadow-floating group-hover:block group-focus-within:block"
       >
         <span className="block font-medium">{term}</span>
         <span className="mt-0.5 block">{definition}</span>

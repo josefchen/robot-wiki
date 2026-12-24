@@ -21,18 +21,18 @@ export function RoundsHeadline() {
   const text = headlineText(facts);
   const coverage = coverageText();
   return (
-    <div data-testid="rounds-headline" className="mt-10 max-w-[48rem]">
-      <dl className="grid gap-x-12 gap-y-5 sm:grid-cols-[auto_minmax(0,1fr)]">
+    <div data-testid="rounds-headline" className="mt-12 max-w-[48rem]">
+      <dl className="grid gap-x-12 gap-y-6 sm:grid-cols-[auto_minmax(0,1fr)]">
         <div>
           <dt className="sr-only">Raised, borderline rows left out</dt>
-          <dd data-total="strict" className="font-mono text-[40px] leading-none tabular-nums text-text">
+          <dd data-total="strict" className="font-mono text-[24px] leading-tight font-semibold tabular-nums text-text">
             {formatTotalUsd(facts.strictUsd)}
           </dd>
           <dd className="mt-2 max-w-[22rem] font-sans text-[14px] leading-[1.5] text-text-dim">{text.strict}</dd>
         </div>
         <div>
           <dt className="sr-only">Raised, all closed rounds</dt>
-          <dd data-total="full" className="font-mono text-[24px] leading-[40px] tabular-nums text-text">
+          <dd data-total="full" className="font-mono text-[24px] leading-tight tabular-nums text-text">
             {formatTotalUsd(facts.fullUsd)}
           </dd>
           <dd className="mt-2 max-w-[22rem] font-sans text-[14px] leading-[1.5] text-text-dim">{text.full}</dd>
@@ -48,7 +48,7 @@ export function RoundsHeadline() {
 export function MonthRow() {
   const cells = monthCells();
   return (
-    <ol className="mt-6 grid max-w-[48rem] grid-cols-3 gap-x-4 gap-y-5 border-t border-border sm:grid-cols-5">
+    <ol className="mt-6 grid max-w-[48rem] grid-cols-3 gap-x-4 gap-y-6 border-t border-border sm:grid-cols-5">
       {cells.map((cell) => (
         <li key={cell.month} data-month={cell.month} className="min-w-0 pt-3">
           <div className="font-sans text-[13px] leading-5 text-text">{cell.name.replace(/ \d{4}$/, '')}</div>

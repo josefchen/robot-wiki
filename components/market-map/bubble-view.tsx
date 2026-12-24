@@ -281,8 +281,8 @@ export function BubbleView({ companies, selectedId, onSelect }: BubbleViewProps)
                 cy={focusedMark.cy}
                 r={selectedId === focusedMark.id ? 10 : 8.5}
                 fill="none"
-                stroke="var(--color-accent)"
-                strokeWidth={2}
+                stroke="var(--color-ink)"
+                strokeWidth={1}
                 className="pointer-events-none"
               />
             ) : null}

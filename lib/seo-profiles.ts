@@ -29,6 +29,54 @@ export interface RouteSeoProfile {
 }
 
 export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
+  '/manipulation/deformable-objects/': {
+    title: 'Deformable Object Manipulation: Cloth, Cables',
+    headTerm: 'deformable object manipulation',
+    description: 'Deformable object manipulation in numbers: how often robots fold shirts, fill bags and route cables on real hardware, and how each lab counts success.',
+    queries: ['deformable object manipulation', 'robot laundry folding', 'cloth folding robot', 'cable manipulation robot'],
+  },
+  '/manipulation/contact-rich-assembly/': {
+    title: 'Robotic Assembly: Insertion and Force Control',
+    headTerm: 'robotic assembly',
+    description: 'Robotic assembly means pegs, connectors and screws, often with gaps under a millimeter. Compare force control and learned policies by clearance and trials.',
+    queries: ['robotic assembly', 'peg in hole robot', 'contact-rich manipulation', 'robot connector insertion'],
+  },
+  '/adjacent/agricultural-robots/': {
+    title: 'Agricultural Robots: Milking, Weeding, Harvest',
+    headTerm: 'agricultural robots',
+    description: 'Agricultural robots by the numbers: milking robots on thousands of farms, weeding by laser and camera, and fruit pickers still slower than people.',
+    queries: ['agricultural robots', 'fruit picking robot', 'milking robot', 'weeding robot', 'autonomous tractor'],
+  },
+  '/adjacent/construction-robots/': {
+    title: 'Construction Robots: What Works on Site',
+    headTerm: 'construction robots',
+    description: 'Construction robots compared by task: layout printing, drilling, drywall, bricklaying, rebar and digging, with who measured each result and its status.',
+    queries: ['construction robots', 'bricklaying robot', 'drywall robot', 'rebar tying robot', 'autonomous excavator'],
+  },
+  '/data-hardware/egocentric-video/': {
+    title: 'Egocentric Video for Robot Learning',
+    headTerm: 'egocentric video',
+    description: 'How egocentric video of people working becomes robot training data: devices, hand tracking, open datasets by hours and license, and results on real robots.',
+    queries: ['egocentric video robot learning', 'egocentric dataset for robotics'],
+  },
+  '/data-hardware/robot-hands-and-grippers/': {
+    title: 'Robot Hands and Grippers: Types and Prices',
+    headTerm: 'robot hands and grippers',
+    description: 'Robot hands and grippers compared: how jaws, suction cups, soft fingers and multi-finger hands hold objects, with payload, force, sensing and prices.',
+    queries: ['types of robot grippers', 'robot gripper price', 'suction gripper vs parallel jaw'],
+  },
+  '/data-hardware/robot-computers/': {
+    title: 'Robot Computers: Jetson, Memory and Speed',
+    headTerm: 'robot computers',
+    description: 'Robot computers compared: what runs on board and off, memory, power and price from Raspberry Pi to Jetson Thor, and measured times for published policies.',
+    queries: ['robot onboard computer', 'jetson thor robot policy speed', 'vla inference time jetson'],
+  },
+  '/data-hardware/lerobot/': {
+    title: 'LeRobot: Versions, Dataset Format and Arms',
+    headTerm: 'LeRobot',
+    description: 'LeRobot explained: supported arms and policies, dataset format 2.1 against 3.0, what each release broke, and success rates measured on the SO-101.',
+    queries: ['lerobot dataset v3', 'lerobot supported robots', 'lerobot release notes'],
+  },
   '/frontier/quadruped-robots/': {
     title: 'Quadruped Robots: Spot, ANYmal and Go2',
     headTerm: 'quadruped robots',
@@ -253,10 +301,10 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['behavior cloning robotics', 'imitation learning compounding error', 'DAgger'],
   },
   '/manipulation/action-chunking/': {
-    title: 'Action Chunking with Transformers (ACT), PACE',
+    title: 'Action Chunking with Transformers (ACT)',
     headTerm: 'action chunking',
     description:
-      'Action chunking lets a robot predict several moves at once. See how many it executes before replanning and how ACT combines overlapping predictions.',
+      'Action chunking makes a robot plan many moves from one look. See how ACT and ALOHA use it, which chunk size works and how to train ACT in LeRobot.',
     queries: ['action chunking', 'action chunking with transformers', 'ACT ALOHA', 'PACE phase-aware chunk execution'],
   },
   '/manipulation/diffusion-policy/': {
@@ -274,11 +322,11 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['what is a VLA model', 'vision-language-action model', 'VLA model', 'OpenVLA'],
   },
   '/manipulation/pi-line/': {
-    title: 'Physical Intelligence’s Pi Line (Pi0 to Pi0.7)',
+    title: 'Pi0 to Pi1: Physical Intelligence Robot Models',
     headTerm: 'pi0',
     description:
-      'Physical Intelligence publishes weights for pi0, pi0-FAST and pi0.5. Find the base checkpoints in openpi and see how the robot models work through pi0.7.',
-    queries: ['pi0', 'Physical Intelligence pi0', 'pi0.5', 'pi0.6', 'pi0.7'],
+      'Physical Intelligence\'s pi0 and pi0.5 can be downloaded and need over 8 GB of GPU memory. See how they differ, how to fine-tune them, and what pi1 adds.',
+    queries: ['pi0', 'Physical Intelligence pi0', 'pi0.5', 'pi0.7', 'pi1', 'openpi'],
   },
   '/manipulation/generalist-policies/': {
     title: 'Generalist Robot Policies: Gemini, GR00T, Helix',
@@ -526,7 +574,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
   '/world-models/jepa/': {
     title: 'What Is JEPA? How V-JEPA 2 Plans Robot Moves',
     headTerm: 'JEPA',
-    description: 'JEPA predicts visual features. See how V-JEPA 2 used goal photos to plan moves and why its cup grasp and pick-and-place scores differ.',
+    description: 'JEPA predicts features of a scene instead of its pixels. V-JEPA 2 finished 16 of 20 cup pick-and-place trials. Compare models, downloads and video rivals.',
     queries: ['what is JEPA', 'JEPA world model', 'V-JEPA 2', 'JEPA vs generative'],
   },
   '/world-models/generative-sim/': {
@@ -586,9 +634,9 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['robot generalization', 'zero-shot robot unseen homes', 'generalist robot policy'],
   },
   '/frontier/agentic-robotics/': {
-    title: 'Agentic Robotics and GPT-6.3 Astra',
+    title: 'Agentic Robotics: Do Robot-Use Agents Work Yet?',
     headTerm: 'agentic robotics',
-    description: 'Agentic robotics explained through GPT-6.3 Astra. Compare two physical robot tests, count the bottle passes and see what a camera can prove about the cap.',
+    description: 'Agentic robotics lets a language model run a robot through code. See what GPT-6.3 Astra and rivals finish on physical arms, and how to try it.',
     queries: ['agentic robotics', 'robot-use agents', 'GPT-6.3 Astra robotics'],
   },
   '/frontier/competing-theses/': {
@@ -627,10 +675,10 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['robot learning data bottleneck', 'how much data do robots need'],
   },
   '/data-hardware/data-market/': {
-    title: 'Robot Training Data: Prices, Sellers, Wages',
+    title: 'Robot Training Data Cost per Hour and Sellers',
     headTerm: 'robot training data',
     description:
-      'Robot training data sells by the hour: RMB 500 to 1,000 for real-robot data in China, list prices elsewhere, collector wages and open licenses.',
+      'Robot training data costs $75 to $150 an hour for real-robot recordings in China and $4 for bulk stereo video. Compare sellers, collector pay and licenses.',
     queries: ['robot training data cost per hour', 'robot data collection companies'],
   },
   '/data-hardware/datasets/': {
@@ -651,7 +699,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Teleoperation Rig Costs: GELLO, ALOHA and UMI',
     headTerm: 'teleoperation rig',
     description:
-      'Compare teleoperation rig costs. GELLO lists $272.18 in hardware for one UR5 controller before printing. See its parts list alongside ALOHA, UMI and VR.',
+      'Teleoperation rig costs compared: UMI $371, GELLO from $272 in parts, a Trossen ALOHA kit $23,996, plus what each records and how fast it collects.',
     queries: ['teleoperation rig cost', 'robot teleoperation data collection', 'ALOHA vs UMI'],
   },
   '/data-hardware/evaluation-crisis/': {
@@ -699,8 +747,8 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Robotics Applications Outside the Lab',
     headTerm: 'robotics applications',
     description:
-      'Robotics applications outside the lab: self-driving cars, drones, surgical robots and space robots, plus what each field teaches robot learning.',
-    queries: ['robotics applications: self-driving, drones, surgical robots, space robots'],
+      'Robotics applications outside the lab: self-driving cars, drones, and robots for surgery, space, farms and building sites, with what each field measures.',
+    queries: ['robotics applications: self-driving, drones, surgical robots, space robots, farm robots, construction robots'],
   },
   '/adjacent/autonomous-vehicles/': {
     title: 'Autonomous Driving Stack: Modular vs End-to-End',

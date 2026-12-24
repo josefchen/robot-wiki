@@ -82,7 +82,7 @@ export const PI_GENERATIONS: readonly PiGeneration[] = [
     contribution:
       'Knowledge Insulation at scale; laundry folding and box assembly without task-specific fine-tuning.',
     plain:
-      'Protects what the model knows about language while it learns to move; it folds laundry and assembles boxes without extra training for each task.',
+      'Protects what the model knows about language while it learns to move; it folds laundry without extra training for each task, and fully assembles a box 20% of the time.',
     citationId: 'pi06-model-card-2025',
   },
   {
@@ -124,6 +124,19 @@ export const PI_GENERATIONS: readonly PiGeneration[] = [
     plain:
       'Takes richer instructions, such as task details, how to control the arm and generated in-between goals, and shows early signs of combining skills in new ways.',
     citationId: 'pi07-2026',
+  },
+  {
+    id: 'pi1',
+    name: 'π1',
+    released: '2026-12',
+    dateLabel: 'Dec 2026',
+    openWeights: null,
+    backbone: 'Own 8B vision-language model, started from the Qwen3 8B text model',
+    contribution:
+      'Actions, vision and video learned together in pretraining; halfway through tasks that take an expert about 7 minutes.',
+    plain:
+      'Learns robot actions during pretraining instead of adding them later, and gets halfway through tasks that take an expert operating the robot about seven minutes.',
+    citationId: 'pi1-2026',
   },
 ];
 

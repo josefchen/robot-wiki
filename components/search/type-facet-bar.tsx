@@ -44,7 +44,7 @@ export function TypeFacetBar({
       aria-label="Filter by type"
       data-facet-pending={pending ? 'true' : undefined}
       className={cx(
-        'mb-4 flex flex-wrap gap-x-5 gap-y-1 border-b border-border',
+        'mb-4 flex flex-wrap gap-x-6 gap-y-1 border-b border-border',
         pending ? 'opacity-60' : undefined,
       )}
     >

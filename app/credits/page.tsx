@@ -101,7 +101,7 @@ export default function CreditsPage() {
   const usage = imageUsage();
 
   return (
-    <div data-page-frame="frame:narrow" className="mx-auto w-full max-w-[calc(65ch+4rem)] px-6 py-12 md:px-8">
+    <div data-page-frame="frame:narrow" className="sheet sheet-prose sheet-masthead">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -124,7 +124,7 @@ export default function CreditsPage() {
         >
           Credits
         </h1>
-        <p className="mt-5 font-serif text-base leading-[1.62] text-text">
+        <p className="page-lead">
           Every photograph and diagram on {PUBLIC_IDENTITY} is listed here
           with its creator, source and license. Article images are CC0, CC BY,
           CC BY-SA, public domain or used with documented permission. No image
@@ -138,14 +138,14 @@ export default function CreditsPage() {
         {/* Author identity: the /credits occurrence of the
             author's name, byte-identical with meta[name=author] and
             the footer occurrence, linked to the external profile. */}
-        <p className="mt-5 font-serif text-base leading-[1.62] text-text">
+        <p className="mt-4 font-serif text-base leading-[1.62] text-text">
           Written and maintained by{' '}
           <a
             data-brand-control-id="control:link-focus"
             href={AUTHOR_PROFILE_URL}
             target="_blank"
             rel="noopener"
-            className="text-text underline decoration-border-strong underline-offset-2 hover:decoration-text"
+            className="ink-link"
           >
             {AUTHOR_NAME}
           </a>{' '}
@@ -196,7 +196,7 @@ export default function CreditsPage() {
         </p>
       </section>
 
-      <ol className="mt-10 list-none border-t border-border">
+      <ol className="mt-12 list-none border-t border-border">
         {/* A withheld company mark (lib/market-map-marks.ts: the registered
             file shows another company's artwork) is drawn nowhere, so it
             has no credit to give; lib/market-map-marks.ts records each one. */}
@@ -207,11 +207,11 @@ export default function CreditsPage() {
               key={image.id}
               id={image.id}
               data-credits-entry={image.id}
-              className="border-b border-border py-8"
+              className="border-b border-border py-8 [&>figure]:my-0!"
             >
               <ImageRef id={image.id} />
               {appearsOn.length > 0 ? (
-                <p className="mt-3 font-sans text-xs leading-relaxed text-text-dim">
+                <p className="mt-2 font-sans text-[15px] leading-relaxed text-text-dim">
                   Appears on:{' '}
                   {appearsOn.map((link, index) => (
                     <span key={link.route}>

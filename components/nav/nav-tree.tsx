@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import { useState, type ReactNode } from 'react';
+import { FoldMarker } from '@/components/ui/fold';
 import { IntentLink } from '@/components/ui/intent-link';
 import { DOMAIN_META, DOMAINS, modulesByDomain } from '@/data/modules';
 import type { Domain } from '@/data/modules';
@@ -54,12 +55,12 @@ function domainOf(pathname: string): Domain | null {
 }
 
 const moduleLinkBase =
-  'block py-[5px] pl-5 font-sans text-[14px] leading-snug transition-colors';
+  'block py-1 pl-6 font-sans text-[14px] leading-snug transition-colors';
 const moduleLinkIdle = 'text-text-dim hover:text-text';
 const moduleLinkActive = 'font-medium text-text underline decoration-1 underline-offset-[3px]';
 
 const entryLinkBase =
-  'block py-[5px] font-sans text-[14px] leading-snug transition-colors';
+  'block py-1 font-sans text-[14px] leading-snug transition-colors';
 const entryLinkIdle = 'text-text hover:text-text-dim';
 const entryLinkActive = 'font-medium text-text underline decoration-1 underline-offset-[3px]';
 
@@ -155,14 +156,9 @@ export function NavTree({ idPrefix, ariaLabel, onNavigate, className }: NavTreeP
                 aria-controls={panelId}
                 data-brand-control-id="control:secondary-action"
                 onClick={() => toggle(domain)}
-                className="flex w-full cursor-pointer items-baseline gap-2 py-[7px] text-left font-sans text-[15px] text-text transition-colors hover:text-text-dim"
+                className="flex min-h-11 w-full cursor-pointer items-center gap-3 py-2 text-left font-sans text-[15px] text-text transition-colors hover:text-text-dim"
               >
-                <span
-                  aria-hidden
-                  className="w-3 shrink-0 font-mono text-[13px] text-text-dim"
-                >
-                  {expanded ? '\u2212' : '+'}
-                </span>
+                <FoldMarker />
                 <span>{meta.name}</span>
               </button>
               {expanded ? (
@@ -197,7 +193,7 @@ export function NavTree({ idPrefix, ariaLabel, onNavigate, className }: NavTreeP
           );
         })}
       </ul>
-      <ul className="mt-5 flex flex-col border-t border-border pt-4">
+      <ul className="mt-6 flex flex-col border-t border-border pt-4">
         {TOP_LEVEL_ENTRIES.map((entry) => (
           <li key={entry.href}>
             <NavEntryLink

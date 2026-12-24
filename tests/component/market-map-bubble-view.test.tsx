@@ -245,7 +245,7 @@ describe('BubbleView focus ring', () => {
     expect(svg).not.toBeNull();
     const ring = svg!.querySelector('circle[data-focus-ring]');
     expect(ring).not.toBeNull();
-    expect(ring!.getAttribute('stroke')).toBe('var(--color-accent)');
+    expect(ring!.getAttribute('stroke')).toBe('var(--color-ink)');
     expect(figure.tabIndex).toBe(0);
   }, TIMEOUT);
 

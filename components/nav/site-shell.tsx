@@ -176,7 +176,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               {PUBLIC_IDENTITY}
             </Link>
           </div>
-          <nav aria-label="Site" className="flex items-center gap-4 sm:gap-5">
+          <nav aria-label="Site" className="flex items-center gap-4 sm:gap-6">
             <button
               ref={menuButtonRef}
               type="button"
@@ -280,7 +280,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
                   Close
                 </button>
               </div>
-              <div className="flex-1 overflow-y-auto border-t border-border px-6 pt-6 pb-10">
+              <div className="flex-1 overflow-y-auto border-t border-border px-6 pt-6 pb-12">
                 <SearchBox
                   idPrefix="drawer"
                   onNavigate={() => setDrawerOpen(false)}

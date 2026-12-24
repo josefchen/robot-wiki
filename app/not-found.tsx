@@ -36,7 +36,7 @@ export default function NotFound() {
   return (
     <div
       data-pagefind-ignore
-      className="mx-auto flex min-h-[70dvh] w-full max-w-3xl flex-col justify-center px-6 py-12"
+      className="sheet flex min-h-[70dvh] flex-col justify-center py-12"
     >
       <script
         type="application/ld+json"

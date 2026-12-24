@@ -328,6 +328,15 @@ export const TrajectoryStitching = dynamic(() =>
 export const TrainingTimeChart = dynamic(() =>
   import('@/components/interactive/training-time-chart').then((m) => m.TrainingTimeChart),
 );
+export const LeRobotFileLayout = dynamic(() =>
+  import('@/components/interactive/lerobot-file-layout').then((m) => m.LeRobotFileLayout),
+);
+export const PolicyPlanTimes = dynamic(() =>
+  import('@/components/interactive/policy-plan-times').then((m) => m.PolicyPlanTimes),
+);
+export const GripperFamilies = dynamic(() =>
+  import('@/components/interactive/gripper-families').then((m) => m.GripperFamilies),
+);
 export const UmiCollectionRates = dynamic(() =>
   import('@/components/interactive/umi-collection-rates').then((m) => m.UmiCollectionRates),
 );

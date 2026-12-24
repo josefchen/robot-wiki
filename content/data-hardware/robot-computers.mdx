@@ -1,0 +1,128 @@
+---
+title: Robot Computers
+description: "Robot computers compared: what runs on board and off, memory, power and price from Raspberry Pi to Jetson Thor, and measured times for published policies."
+domain: data-hardware
+slug: robot-computers
+order: 16
+status: published
+datePublished: "2026-12-23"
+lastReviewed: "2026-12-23"
+citations:
+  - moteus-controller-2026
+  - franka-system-requirements-2026
+  - stretch-4-launch-2026
+  - unitree-g1-developer-2026
+  - gr00t-2-2026
+  - nvidia-jetson-orin-2026
+  - nvidia-jetson-faq
+  - offload-or-overload-2026
+  - stretch-4-hardware-guide-2026
+  - vla-cpp-2026
+  - onboard-vla-navigation-2026
+  - jetson-thor-2026
+  - 1x-neo-2026
+  - spot-core-io-datasheet-2026
+  - raspberry-pi-5-brief-2026
+  - lekiwi-bom-2026
+  - eaglevla-2026
+  - vla-xpu-2026
+  - openpi-droid-readme-2026
+  - rtx-5090-specs-2026
+  - rtx-50-launch-2025
+  - jetson-t3000-2026
+  - qualcomm-dragonwing-robots-2026
+  - unitree-h2-2026
+  - reachy-2-specs-2026
+  - nvidia-jetson-thor-available-2025
+  - tesla-q3-2026-call
+  - vla-hwbench-2026
+  - zetic-jetson-vla-2026
+  - flashrt-pai-2026
+  - act-aloha-2023
+  - diffusion-policy-2023
+  - openvla-2024
+  - stretch-3-battery-guide-2026
+  - asyncvla-edge-2026
+  - semianalysis-robot-inference-2026
+  - gemini-robotics-on-device-2025
+seeAlso:
+  - manipulation/realtime-execution
+  - data-hardware/hardware-taxonomy
+  - manipulation/nvidia-gr00t
+  - classical/ros2-for-ml-engineers
+---
+
+import { PolicyPlanTimes } from '@/components/interactive/policy-plan-times';
+
+Robot computers are the processors that run a robot's sensing, planning and motor control, on the robot, beside it, or in a data center. A robot often carries several. Fast motor loops need strict timing but little computing; large learned policies need memory, bandwidth and battery power.
+
+<Image id="jetson-orin-nx-computex-2025" />
+
+## Fast loops stay close to the motors
+
+The fastest loop runs in the [motor drive](/data-hardware/actuators-and-motors/). The open-source moteus controller runs 15,000 to 30,000 times a second on a small microcontroller <Cite id="moteus-controller-2026" />.
+
+A Franka arm trades data with its control PC 1,000 times a second. The network round trip, the [control code](/classical/control/) and the arm's own processing must fit in 1 ms, and 20 dropped packets in a row stop the arm <Cite id="franka-system-requirements-2026" />. Hello Robot's Stretch 4 runs a 100 Hz loop on an Intel mini PC and leaves AI models to an optional Jetson board <Cite id="stretch-4-launch-2026" />.
+
+Unitree's G1-EDU carries two computers. One is closed and runs Unitree's motion control; the other, a 16 GB Jetson Orin NX, is open to developers <Cite id="unitree-g1-developer-2026" />. In NVIDIA's [GR00T 2](/manipulation/nvidia-gr00t/) demonstrations, the Orin NX ran the 50 Hz [whole-body controller](/rl-sim2real/humanoid-wbc/). A Jetson Thor on the robot planned 1.6 seconds of motion about once a second, and the reasoning model ran off the robot <Cite id="gr00t-2-2026" />.
+
+## NVIDIA's robot modules carry up to 128 GB of memory
+
+<ColumnComparison label="Compare robot computers by" initial="Memory">
+
+| Computer | Memory | Memory bandwidth | Power | Maker's price | Used with |
+| --- | --- | --- | --- | --- | --- |
+| Jetson Orin Nano | 8 GB <Cite id="nvidia-jetson-orin-2026" /> | 102 GB/s <Cite id="nvidia-jetson-orin-2026" /> | 7 to 25 W <Cite id="nvidia-jetson-orin-2026" /> | \$399 <Cite id="nvidia-jetson-faq" /> | TurtleBot 4, in a study <Cite id="offload-or-overload-2026" /> |
+| Jetson Orin NX | 16 GB <Cite id="nvidia-jetson-orin-2026" /> | 102 GB/s <Cite id="nvidia-jetson-orin-2026" /> | 10 to 40 W <Cite id="nvidia-jetson-orin-2026" /> | \$999 <Cite id="nvidia-jetson-faq" /> | Unitree G1-EDU <Cite id="unitree-g1-developer-2026" />, Stretch 4 <Cite id="stretch-4-hardware-guide-2026" /> |
+| Jetson AGX Orin | 64 GB <Cite id="nvidia-jetson-orin-2026" /> | 205 GB/s <Cite id="nvidia-jetson-orin-2026" /> | 15 to 60 W <Cite id="nvidia-jetson-orin-2026" /> | \$2,999 <Cite id="nvidia-jetson-faq" /> | ALOHA <Cite id="vla-cpp-2026" /> and ANYmal <Cite id="onboard-vla-navigation-2026" />, in studies |
+| Jetson T4000 (Thor) | 64 GB <Cite id="jetson-thor-2026" /> | 273 GB/s <Cite id="jetson-thor-2026" /> | 40 to 70 W <Cite id="jetson-thor-2026" /> | \$2,999 <Cite id="nvidia-jetson-faq" /> | Not listed |
+| Jetson T5000 (Thor) | 128 GB <Cite id="jetson-thor-2026" /> | 273 GB/s <Cite id="jetson-thor-2026" /> | 40 to 130 W <Cite id="jetson-thor-2026" /> | \$4,999 <Cite id="nvidia-jetson-faq" /> | Add-on backpack for the Unitree G1 <Cite id="unitree-g1-developer-2026" />; 1X NEO, listed only as Jetson Thor <Cite id="1x-neo-2026" /> |
+| Jetson Xavier NX | 16 GB <Cite id="spot-core-io-datasheet-2026" /> | 51 GB/s <Cite id="spot-core-io-datasheet-2026" /> | Not listed | \$899 <Cite id="nvidia-jetson-faq" /> | Spot CORE I/O <Cite id="spot-core-io-datasheet-2026" /> |
+| Raspberry Pi 5 | 1 to 16 GB <Cite id="raspberry-pi-5-brief-2026" /> | Not listed | 5 V, 5 A supply <Cite id="raspberry-pi-5-brief-2026" /> | \$45 to \$385 <Cite id="raspberry-pi-5-brief-2026" /> | LeKiwi <Cite id="lekiwi-bom-2026" />, SO-101 arms <Cite id="offload-or-overload-2026" /> |
+| Intel Core Ultra 5 mini PC | 32 GB <Cite id="stretch-4-launch-2026" /> | Not listed | Not listed | Not listed | Stretch 4 <Cite id="stretch-4-launch-2026" /> |
+| GeForce RTX 4090 | 24 GB <Cite id="eaglevla-2026" /> | About 1,000 GB/s <Cite id="vla-xpu-2026" /> | 450 W <Cite id="eaglevla-2026" /> | Not listed | Policy server for a DROID Franka <Cite id="openpi-droid-readme-2026" /> |
+| GeForce RTX 5090 | 32 GB <Cite id="rtx-5090-specs-2026" /> | Not listed | 575 W <Cite id="rtx-5090-specs-2026" /> | \$1,999 at launch, January 2025 <Cite id="rtx-50-launch-2025" /> | Bench test of the G1 policy <Cite id="gr00t-2-2026" /> |
+
+</ColumnComparison>
+
+Jetson prices are for orders of 1,000 or more in December 2026. NVIDIA plans a 32 GB T3000 with the T5000's bandwidth at roughly half its power, for early 2027 <Cite id="jetson-t3000-2026" />. See also the [hardware guide](/data-hardware/hardware-taxonomy/).
+
+Other chip makers supply robots too. Qualcomm says its Dragonwing IQ9 powers VinMotion's Motion 2 humanoid <Cite id="qualcomm-dragonwing-robots-2026" />. Unitree's developer H2 pairs Intel Core i5 and i7 processors, with Thor as an option <Cite id="unitree-h2-2026" />, and Reachy 2 carries a CPU only, leaving AI to the customer's machine <Cite id="reachy-2-specs-2026" />. NVIDIA named Agility, Boston Dynamics and Figure among Thor's early adopters in August 2025 <Cite id="nvidia-jetson-thor-available-2025" />, and Tesla plans its AI5 chip for Optimus around April 2027 <Cite id="tesla-q3-2026-call" />.
+
+## Software and 4-bit weights cut π0.5's time elevenfold on Thor
+
+One group timed the same π0.5 policy in standard PyTorch across machines. A plan took 1,421 ms on a Jetson Orin in its 50 W mode, 458 ms on Thor and 76 ms on an RTX 4090 <Cite id="eaglevla-2026" />. On a single Thor board, another group timed 18 models, from 77 ms to 6.3 seconds a plan <Cite id="vla-hwbench-2026" />. The figure shows six of them.
+
+<PolicyPlanTimes className="my-6" />
+
+On Thor, FlashRT's authors cut their own PyTorch time elevenfold with a new engine and 4-bit weights. With 16-bit weights the gain was about threefold <Cite id="flashrt-pai-2026" />. The groups below used different inputs and timed different steps.
+
+| Who timed it | Standard PyTorch | Compiled | Specialized engine |
+| --- | --- | --- | --- |
+| VLA-HWBench, camera image in to actions out | 405 ms <Cite id="vla-hwbench-2026" /> | 159 ms <Cite id="vla-hwbench-2026" /> | 44 ms with FlashRT, 4-bit, on a smaller workload that took 318 ms in standard PyTorch <Cite id="vla-hwbench-2026" /> |
+| ZETIC, an optimization vendor, 16-bit | 254 ms <Cite id="zetic-jetson-vla-2026" /> | 132 ms <Cite id="zetic-jetson-vla-2026" /> | Not reported |
+| FlashRT's authors | 223 ms, 16-bit <Cite id="flashrt-pai-2026" /> | 129 ms, 16-bit <Cite id="flashrt-pai-2026" /> | 20 ms, 4-bit <Cite id="flashrt-pai-2026" /> |
+
+Generating actions rereads the model's weights from memory at every step. On Thor with optimized software, memory bandwidth therefore limits those steps, and software limits the rest <Cite id="vla-hwbench-2026" />. ACT, with 80 million parameters, took about 10 ms on an RTX 2080 Ti <Cite id="act-aloha-2023" />. Diffusion Policy took 100 ms on an RTX 3080 <Cite id="diffusion-policy-2023" />.
+
+## Memory and battery limit what a robot can carry
+
+OpenVLA has 7 billion parameters. At two bytes each, that is 14 GB; its authors report both 15 GB and 16.8 GB in use <Cite id="openvla-2024" />. It cannot fit an 8 GB Orin Nano. At best it leaves no spare room on a 16 GB Orin NX, whose memory also serves the CPU.
+
+Storing weights in fewer bits saves memory but can cost speed. In 80 real-robot trials each, 4-bit OpenVLA used 7 GB and matched the 16-bit original, 71.9% against 71.3%. The 8-bit version ran at only 1.2 Hz on an A5000 GPU, and the delay cut it to 58.1% <Cite id="openvla-2024" />. On Jetson boards, a 4-bit navigation model saved about 30% of memory but took 42 to 138% longer and stopped following goal images <Cite id="onboard-vla-navigation-2026" />.
+
+On a small robot the computer can be the largest load. One study put Stretch 3's battery at 216 Wh, its sensors and motors at 30 W, and Thor running π0.5 at about 36 W <Cite id="offload-or-overload-2026" />. By arithmetic, the battery would last 3.3 hours, or 6 with a 6 W Raspberry Pi and remote computing. Hello Robot's manual says about five hours at minimal load and two under heavy CPU load <Cite id="stretch-3-battery-guide-2026" />.
+
+A humanoid has a larger budget. 1X lists 842 Wh and four hours for NEO <Cite id="1x-neo-2026" />, or about 210 W on average. The T5000's 40 to 130 W range would be 19 to 62% of that, but 1X lists neither the module nor its power.
+
+## Wireless links are usually fast and sometimes very late
+
+A typical wireless round trip takes 10 to 50 ms, according to SemiAnalysis <Cite id="semianalysis-robot-inference-2026" />. In one study, a policy on an RTX 4090 took 0.28 to 6.0 seconds to answer a mobile robot over Wi-Fi. Moving the policy's small final stage onto the robot's Jetson Orin raised success from 30% to 85% over 20 runs <Cite id="asyncvla-edge-2026" />. For π0.5 on a DROID Franka, the developers call 0.5 to 1 second per chunk normal and suggest a cable <Cite id="openpi-droid-readme-2026" />.
+
+Companies divide the work differently, SemiAnalysis reported in September 2026. Boston Dynamics runs Atlas's fast policy on a Jetson Thor and its reasoning model off the robot, on Google's chips. Sunday Robotics decided two days into home tests to move its policy on board, because Wi-Fi timing was erratic. Some customers, such as nuclear plants and military operators, will not let data leave the site <Cite id="semianalysis-robot-inference-2026" />. Google DeepMind offers a [Gemini Robotics](/manipulation/gemini-robotics/) model that needs no data network <Cite id="gemini-robotics-on-device-2025" />.
+
+## A slow computer makes the robot stop and wait
+
+When a new plan arrives late, the robot runs out of actions. Two SO-101 arms running π0.5 passed a tape between them and boxed it in 80% of 20 attempts on Thor, at 144 ms per plan. On a 32 GB AGX Orin, at 440 ms, they moved in jerks and succeeded in 30% <Cite id="offload-or-overload-2026" />.
+
+Another robot folded 7 of 10 cloths using an RTX 4090 and none of 10 on a Jetson Orin that planned while it moved. The authors' EagleVLA method on the Orin folded 8 of 10 <Cite id="eaglevla-2026" />. [Real-time execution](/manipulation/realtime-execution/) covers the methods that hide the delay.

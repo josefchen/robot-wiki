@@ -405,7 +405,7 @@ export function TrainingTimeChart({
       <InstrumentLegend className="mt-2">
         <span className="flex items-center gap-1.5">
           <span
-            className="inline-block h-2.5 w-2.5 rounded-[1px]"
+            className="inline-block h-2.5 w-2.5"
             style={{ background: 'var(--color-accent)' }}
           />
           simulation{' '}
@@ -415,7 +415,7 @@ export function TrainingTimeChart({
         </span>
         <span className="flex items-center gap-1.5">
           <span
-            className="inline-block h-2.5 w-2.5 rounded-[1px]"
+            className="inline-block h-2.5 w-2.5"
             style={{ background: 'var(--color-text-dim)' }}
           />
           learning update{' '}
@@ -428,7 +428,7 @@ export function TrainingTimeChart({
             width={10}
             height={10}
             aria-hidden
-            className="inline-block shrink-0 rounded-[1px]"
+            className="inline-block shrink-0"
           >
             <rect width={10} height={10} fill={`url(#${cpuTileId})`} />
           </svg>

@@ -76,7 +76,7 @@ export function ListedTable({ entries, columns, caption }: {
           </select>
         </label>
       </div>
-      <div className="mb-4 flex min-h-7 items-center gap-5 text-[14px] leading-5">
+      <div className="mb-4 flex min-h-7 items-center gap-6 text-[14px] leading-5">
         <p role="status" aria-live="polite" className="text-text-dim">
           {visible.length} of {entries.length} companies
         </p>
@@ -86,7 +86,7 @@ export function ListedTable({ entries, columns, caption }: {
       </div>
       <StaticTable captionId="listed-companies-caption" caption={caption} columns={columns} minWidth="min-w-[76rem]">
         {visible.length ? visible.map((entry) => <Fragment key={entry.id}>{entry.row}</Fragment>) : (
-          <tr><td colSpan={columns.length} className="py-5 text-text">No companies match these filters.</td></tr>
+          <tr><td colSpan={columns.length} className="py-6 text-text">No companies match these filters.</td></tr>
         )}
       </StaticTable>
     </>

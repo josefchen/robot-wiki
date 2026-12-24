@@ -96,7 +96,7 @@ export function CiteRef({ id }: { id: string }) {
   const citation = useCitationLookup()(id);
   if (!citation) {
     return (
-      <span className="inline-flex items-center rounded-xs border border-err px-1.5 font-mono text-[0.72em] leading-5 text-err">
+      <span className="inline-flex items-center rounded-xs border border-err px-2 font-mono text-[0.72em] leading-5 text-err">
         missing citation: {id}
       </span>
     );

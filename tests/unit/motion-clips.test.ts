@@ -81,6 +81,15 @@ describe('motion clips manifest', () => {
     }
   });
 
+  it('holds every caption long enough to read, at most 200 words a minute', () => {
+    for (const clip of loadManifest().clips) {
+      clip.beats.forEach((beat, index) => {
+        const perMinute = beat.caption.split(/\s+/).length / (beat.durationMs / 60_000);
+        expect(Math.round(perMinute), `${clip.id} beat ${index + 1}`).toBeLessThanOrEqual(200);
+      });
+    }
+  });
+
   it('carries the toy-status vocabulary on every clip', () => {
     const vocabulary = [
       'schematic',

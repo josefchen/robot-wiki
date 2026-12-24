@@ -19,7 +19,7 @@ import { cx } from '@/lib/utils';
 const HEAD = 'text-left text-sm font-semibold';
 const DIM = 'text-sm leading-normal text-text-dim';
 const WRAP = '[overflow-wrap:anywhere]';
-const SUBHEAD = 'mt-12 font-sans text-[16px] font-semibold leading-6 text-text';
+const SUBHEAD = 'section-h3 mt-12';
 /**
  * In a narrow reading column each table shows two columns. The maker and formats move to
  * lines in the robots cell, an official row's licence under its repository,
@@ -170,7 +170,7 @@ const repository = (licence: boolean): Column => ({
 const licence: Column = {
   key: 'licence',
   header: 'Licence',
-  className: cx(WIDE_ONLY, 'min-w-[8rem]'),
+  className: cx(WIDE_ONLY, 'min-w-[10rem]'),
   cell: (row) => {
     const link = licenceLink(row);
     return link ? <Link link={link} /> : null;

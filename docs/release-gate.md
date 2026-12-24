@@ -10,7 +10,10 @@ Every check here fails when a reader would get something wrong.
    glossary, images, author years, and that each home and hub fact's article
    cites its source inline), the article budget, the prose lint over article
    source, chart
-   descriptions, motion color tokens, and glyph coverage of the card fonts.
+   descriptions, motion color tokens, the design system (spacing, color,
+   corners, text sizes and disclosures, with its exempt paths listed in
+   `lib/design-system-check.ts`), and glyph
+   coverage of the card fonts.
 2. `next build` writes the static export. Reading times are measured from the
    rendered prose; if they moved, the export is built once more.
 3. After the export (`postbuild`): export cleanup, the 404 guard, the search

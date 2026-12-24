@@ -39,8 +39,8 @@ function hasBoundArxivUrl(c: Pick<Citation, 'id' | 'arxiv' | 'url'>): boolean {
 describe('citation registry', () => {
   it.each([
     ['genesis-handover-2026', '2610.08003v2', 'Pascal Burkhard'],
-    ['hwm-2026', '2604.03208v2', 'Adrien Bardes'],
-    ['pace-2026', '2606.00537v3', 'Liang Lin'],
+    ['hwm-2026', '2604.03208v3', 'Basile Terver'],
+    ['pace-2026', '2606.00537v4', 'Songfang Huang'],
     ['sensenova-astra-2026', '2610.22471v3', 'Felix Juefei-Xu'],
   ])('links %s to the edition that credits its listed author', (id, edition, author) => {
     const citation = getCitation(id);

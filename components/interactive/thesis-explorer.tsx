@@ -1,5 +1,6 @@
 'use client';
 
+import { Fold } from '@/components/ui/fold';
 import { useHydrated } from '@/components/ui/use-hydrated';
 import { Fragment, useId, useLayoutEffect, useRef, useState } from 'react';
 import { CiteRef } from '@/components/article/citation-records';
@@ -277,10 +278,9 @@ export function ThesisExplorer({ className }: { className?: string }) {
                       <span className="block font-medium">{thesis.name}</span>
                       <span className="block text-text-dim">{plainFor(thesis).name}</span>
                       <span className="mt-1 block text-text-dim">{thesis.claim}</span>
-                      <details className="mt-2">
-                        <summary className="cursor-pointer">Evidence for and against</summary>
+                      <Fold className="mt-2" summaryClassName="text-sm font-normal" label="Evidence for and against">
                         <ThesisEvidence thesis={thesis} />
-                      </details>
+                      </Fold>
                     </th>
                     <td className={cx(TABLE_CELL, 'text-text-dim')}>
                       {thesis.proponents.join('; ')}

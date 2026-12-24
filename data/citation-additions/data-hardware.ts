@@ -46,13 +46,13 @@ export const ADDITIONS: Citation[] = [
       'Huanming Zhang', 'Yuzhuo Miao', 'Mingjie Wei', 'Le Yu', 'Chang Ge', 'Haoyang Yu',
       'Weiwen Zhu', 'Zhiyi He', 'Zhengye Du', 'Tianlin Li', 'Yufan Chen', 'Bencheng Zhou',
       'Lingkun Long', 'Yihan Xiao', 'Tianyi Wang', 'Zhenyuan Zhou', 'Maocheng Zuo', 'Yutong Zhu',
-      'Wenhao Tang', 'Xudong Huang', 'Qixin Zeng', 'Quanlu Zhang', 'Ao Zhou', 'Kaifeng Zhang',
-      'Xiaoxiao Long', 'Lijun Yue', 'Weinan Zhang', 'Guanbin Li', 'Yufeng Yue', 'Yaodong Yang',
-      'Lun Li', 'Hongyang Li', 'Yang Ye', 'Jianfei Yang', 'Lin Shao', 'Liang Lin',
+      'Wenhao Tang', 'Xudong Huang', 'Qixin Zeng', 'Quanlu Zhang', 'Ao Zhou', 'Yang Ye',
+      'Xiao-Xiao Long', 'Lijun Yue', 'Weinan Zhang', 'Guanbin Li', 'Yufeng Yue', 'Yaodong Yang',
+      'Lun Li', 'Hongyang Li', 'Kaifeng Zhang', 'Jianfei Yang', 'Lin Shao', 'Liang Lin',
       'Jianlei Yang', 'Boxun Li', 'Yu Wang', 'Wenbo Ding', 'Feng Gao', 'Chao Yu',
     ],
     year: 2026, venue: 'arXiv preprint, tables 2 and 6', type: 'paper', arxiv: '2612.25287',
-    url: 'https://arxiv.org/abs/2612.25287v1',
+    url: 'https://arxiv.org/abs/2612.25287v2',
   },
   {
     id: 'formic-uptime-2021', title: 'How is Formic Different from other Robot-as-a-Service Companies?',
@@ -67,10 +67,10 @@ export const ADDITIONS: Citation[] = [
     url: 'https://www.wing.vc/content/investing-in-ultra-getting-robots-to-work',
   },
   {
-    id: 'deploy-robot-work-2026', title: 'Deploy: The generalist robot deployment company',
+    id: 'deploy-robot-work-2026', title: 'Deploy Robotics: Deploying AI powered robots to automate complex tasks',
     authors: ['Deploy'],
     year: 2026, venue: 'Y Combinator, Fall 2026 founder launch', type: 'blog',
-    url: 'https://www.ycombinator.com/companies/deploy',
+    url: 'https://www.ycombinator.com/companies/deploy-robotics',
   },
   {
     id: 'foundry-deployment-2026', title: 'Adarsh Kulkarni on working directly with deployment customers',
@@ -153,7 +153,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'capacitated-mapd-2021', title: 'Integrated Task Assignment and Path Planning for Capacitated Multi-Agent Pickup and Delivery',
     authors: ['Zhe Chen', 'Javier Alonso-Mora', 'Xiaoshan Bai', 'Daniel D. Harabor', 'Peter J. Stuckey'],
-    year: 2021, venue: 'arXiv preprint', type: 'paper', arxiv: '2110.14891',
+    year: 2021, venue: 'arXiv preprint (IEEE RA-L 2021)', type: 'paper', arxiv: '2110.14891',
     url: 'https://arxiv.org/abs/2110.14891',
   },
   {
@@ -177,13 +177,13 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'mapf-definitions-2019', title: 'Multi-Agent Pathfinding: Definitions, Variants, and Benchmarks',
     authors: ['Roni Stern', 'Nathan Sturtevant', 'Ariel Felner', 'Sven Koenig', 'Hang Ma', 'Thayne Walker', 'Jiaoyang Li', 'Dor Atzmon', 'Liron Cohen', 'T. K. Satish Kumar', 'Eli Boyarski', 'Roman Bartak'],
-    year: 2019, venue: 'arXiv preprint', type: 'paper', arxiv: '1906.08291',
+    year: 2019, venue: 'arXiv preprint (SoCS 2019)', type: 'paper', arxiv: '1906.08291',
     url: 'https://arxiv.org/abs/1906.08291',
   },
   {
     id: 'online-logistics-2025', title: 'The Combined Problem of Online Task Assignment and Lifelong Path Finding in Logistics Warehouses: Rule-Based Systems Matter',
     authors: ['Fengming Zhu', 'Weijia Xu', 'Yifei Guo', 'Fangzhen Lin'],
-    year: 2025, venue: 'arXiv preprint', type: 'paper', arxiv: '2502.07332',
+    year: 2025, venue: 'arXiv preprint (EPTCS 2026)', type: 'paper', arxiv: '2502.07332',
     url: 'https://arxiv.org/abs/2502.07332v2',
   },
   {
@@ -219,31 +219,31 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'warehouse-codesign-2023', title: 'Co-Design of Topology, Scheduling, and Path Planning in Automated Warehouses',
     authors: ['Christopher Leet', 'Chanwook Oh', 'Michele Lora', 'Sven Koenig', 'Pierluigi Nuzzo'],
-    year: 2023, venue: 'arXiv preprint', type: 'paper', arxiv: '2303.01448',
+    year: 2023, venue: 'arXiv preprint (DATE 2023)', type: 'paper', arxiv: '2303.01448',
     url: 'https://arxiv.org/abs/2303.01448',
   },
   {
     id: 'warehouse-dynamics-2024', title: 'Multi-Agent Path Finding with Real Robot Dynamics and Interdependent Tasks for Automated Warehouses',
     authors: ['Vassilissa Lehoux-Lebacque', 'Tomi Silander', 'Christelle Loiodice', 'Seungjoon Lee', 'Albert Wang', 'Sofia Michel'],
-    year: 2024, venue: 'arXiv preprint', type: 'paper', arxiv: '2408.14527',
+    year: 2024, venue: 'arXiv preprint (ECAI 2024)', type: 'paper', arxiv: '2408.14527',
     url: 'https://arxiv.org/abs/2408.14527v1',
   },
   {
     id: 'warehouse-guidance-2024', title: 'Guidance Graph Optimization for Lifelong Multi-Agent Path Finding',
     authors: ['Yulun Zhang', 'He Jiang', 'Varun Bhatt', 'Stefanos Nikolaidis', 'Jiaoyang Li'],
-    year: 2024, venue: 'arXiv preprint', type: 'paper', arxiv: '2402.01446',
+    year: 2024, venue: 'arXiv preprint (IJCAI 2024)', type: 'paper', arxiv: '2402.01446',
     url: 'https://arxiv.org/abs/2402.01446',
   },
   {
     id: 'warehouse-imitation-2024', title: 'Deploying Ten Thousand Robots: Scalable Imitation Learning for Lifelong Multi-Agent Path Finding',
     authors: ['He Jiang', 'Yutong Wang', 'Rishi Veerapaneni', 'Tanishq Duhan', 'Guillaume Sartoretti', 'Jiaoyang Li'],
-    year: 2024, venue: 'arXiv preprint', type: 'paper', arxiv: '2410.21415',
+    year: 2024, venue: 'arXiv preprint (ICRA 2025)', type: 'paper', arxiv: '2410.21415',
     url: 'https://arxiv.org/abs/2410.21415v2',
   },
   {
     id: 'warehouse-layout-2023', title: 'Multi-Robot Coordination and Layout Design for Automated Warehousing',
     authors: ['Yulun Zhang', 'Matthew C. Fontaine', 'Varun Bhatt', 'Stefanos Nikolaidis', 'Jiaoyang Li'],
-    year: 2023, venue: 'arXiv preprint', type: 'paper', arxiv: '2305.06436',
+    year: 2023, venue: 'arXiv preprint (IJCAI 2023)', type: 'paper', arxiv: '2305.06436',
     url: 'https://arxiv.org/abs/2305.06436',
   },
   {
@@ -255,7 +255,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'warehouse-rhcr-2020', title: 'Lifelong Multi-Agent Path Finding in Large-Scale Warehouses',
     authors: ['Jiaoyang Li', 'Andrew Tinka', 'Scott Kiesel', 'Joseph W. Durham', 'T. K. Satish Kumar', 'Sven Koenig'],
-    year: 2020, venue: 'arXiv preprint', type: 'paper', arxiv: '2005.07371',
+    year: 2020, venue: 'arXiv preprint (AAAI 2021)', type: 'paper', arxiv: '2005.07371',
     url: 'https://arxiv.org/abs/2005.07371v2',
   },
   // Figure 4 and sections 5.1, 5.3 and 5.5. Both variants, macro average over six tasks.
@@ -288,7 +288,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'safe-failure-2025', title: 'SAFE: Multitask Failure Detection for Vision-Language-Action Models',
     authors: ['Qiao Gu', 'Yuanliang Ju', 'Shengxiang Sun', 'Igor Gilitschenski', 'Haruki Nishimura', 'Masha Itkina', 'Florian Shkurti'],
-    year: 2025, venue: 'arXiv preprint', arxiv: '2506.09937',
+    year: 2025, venue: 'arXiv preprint (NeurIPS 2025)', arxiv: '2506.09937',
     url: 'https://arxiv.org/abs/2506.09937v2', type: 'paper',
   },
   {
@@ -300,7 +300,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'robot-watchdog-2026', title: 'Robot-WATCHDOG : failure detection through object-centric graph representation',
     authors: ['Quentin Rolland', 'Fabrice Mayran de Chamisso', 'Jean-Baptiste Mouret'],
-    year: 2026, venue: 'arXiv preprint', arxiv: '2610.13403',
+    year: 2026, venue: 'arXiv preprint (CoRL 2026)', arxiv: '2610.13403',
     url: 'https://arxiv.org/abs/2610.13403v1', type: 'paper',
   },
   {
@@ -409,7 +409,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'bakshi-arena-judges-2026', title: 'Judging the Robot Arena: Cheap Video-Language Models versus Human A/B Votes',
     authors: ['Soovadeep Bakshi', 'Apurba Bose'], year: 2026, arxiv: '2612.02846',
-    venue: 'arXiv, 1 December', type: 'paper', url: 'https://arxiv.org/abs/2612.02846',
+    venue: 'arXiv preprint', type: 'paper', url: 'https://arxiv.org/abs/2612.02846',
   },
   {
     id: 'roboarena-july-snapshot-2026', title: 'RoboArena Dataset Snapshot, 2026-07-17',
@@ -422,9 +422,10 @@ export const ADDITIONS: Citation[] = [
     url: 'https://huggingface.co/datasets/RoboArena/DataDump_07-17-2026/blob/7931db81f3f6a48a3245427f7213a4c461f92ccc/evaluation_sessions/005387dc-76ab-405e-b363-b2182a075b5c/metadata.yaml',
   },
   {
-    id: 'gu-public-robot-teaching-2026', title: 'Can the General Public Teach Robots Using Vision-Language-Action Models?',
+    id: 'gu-public-robot-teaching-2026',
+    title: 'Can the General Public Teach Robots Using Vision-Language-Action Models? A Study on the Utility of VLAs and Data Collection Interfaces for Diverse User Populations',
     authors: ['Weiwei Gu', 'Prabin Kumar Rath', 'Prabhath Adireddi', 'Kartikay Milind Pangaonkar', 'Anmol Gupta', 'Anant Sah', 'Anudeep Sai Gottapu', 'Nakul Gopalan'],
-    year: 2026, arxiv: '2612.02385', venue: 'arXiv, 1 December', type: 'paper', url: 'https://arxiv.org/abs/2612.02385',
+    year: 2026, arxiv: '2612.02385', venue: 'arXiv preprint (HRI 2027)', type: 'paper', url: 'https://arxiv.org/abs/2612.02385',
   },
   {
     id: 'droid-recording-fields', title: 'The DROID Dataset',
@@ -534,13 +535,8 @@ export const ADDITIONS: Citation[] = [
     url: 'https://pantheon.inc/blog/argus', type: 'blog',
   },
   {
-    id: 'egohome-release-2026', title: 'EgoHome',
-    authors: ['Perceptron'], year: 2026, venue: 'Hugging Face dataset card',
-    url: 'https://huggingface.co/datasets/PerceptronAI/EgoHome/blob/ed3c0e2927c531829bdce8dea99aca28bd78bd0d/README.md', type: 'docs',
-  },
-  {
     id: 'build-egocentric-shop-2026', title: 'Build AI Shop: Egocentric data',
-    authors: ['Build AI'], year: 2026, venue: 'Build AI, public price list',
+    authors: ['Build AI'], year: 2026, venue: 'Build AI, public price list', accessedOn: '2026-12-24',
     url: 'https://shop.build.ai/', type: 'docs',
   },
   {
@@ -709,11 +705,6 @@ export const ADDITIONS: Citation[] = [
     url: 'https://99d.substack.com/p/building-an-incidental-producer', type: 'blog',
   },
   {
-    id: 'johnson-archived-footage-2026', title: 'Embodied AI explained: why robots need first-person video',
-    authors: ['Ashleigh Johnson'], year: 2026, venue: 'Motion56, 3 December', type: 'blog',
-    url: 'https://motion56.com/insights/training-data/embodied-ai-explained-why-robots-need-first-person-video',
-  },
-  {
     id: 'motion56-clip-removal-2026', title: 'Objections and takedown requests',
     authors: ['Motion56'], year: 2026, venue: 'Updated 16 October', type: 'docs',
     url: 'https://motion56.com/legal/objection-and-takedown',
@@ -738,9 +729,11 @@ export const ADDITIONS: Citation[] = [
     authors: ['Will Quist'], year: 2025, venue: 'Snailmail by Slow Ventures',
     url: 'https://snailmail.slow.co/p/will-quist-lets-build-robots-that-eat-the-world', type: 'blog',
   },
+  // The live counter stood at 63.7 million uploads on 24 December 2026. The page's fixed totals are older:
+  // 28.5M video uploads beside $35M paid to contributors.
   {
     id: 'figure-index-contributions', title: 'Index: contributions, uploads and payouts',
-    authors: ['Figure AI'], year: 'n.d.', accessedOn: '2026-12-05', venue: 'Index contributor program',
+    authors: ['Figure AI'], year: 'n.d.', accessedOn: '2026-12-24', venue: 'Index contributor program',
     url: 'https://www.figure.ai/index-app', type: 'docs',
   },
   {
@@ -750,7 +743,7 @@ export const ADDITIONS: Citation[] = [
   },
   {
     id: 'sudo-r1-picking-2026', title: '#sudo R1: Teaching Robots to Act, Starting from Simulation Alone',
-    authors: ['sudo robotics team'], year: 2026, venue: 'sudo robotics', url: 'https://www.sudo.ai/en/blog/sudo-r1', type: 'blog',
+    authors: ['sudo robotics team'], year: 2026, venue: 'sudo robotics', url: 'https://www.sudo.ai/blog/sudo-r1', type: 'blog',
   },
   {
     id: 'rlinf-diffusionart-libero-2026', title: 'DiffusionART on LIBERO Object and Spatial',
@@ -863,9 +856,9 @@ export const ADDITIONS: Citation[] = [
     url: 'https://huggingface.co/datasets/robometer/rbm-1m-ood/blob/3f3ee69ecc0ee0db627684da7d599ec26d08175c/README.md', type: 'docs',
   },
   {
-    id: 'jev-base-weights-2026', title: 'autotrust/JEV-27B-VL',
+    id: 'jev-base-weights-2026', title: 'autotrust/AutoTrust-Decider-Pro-Vision-27B',
     authors: ['AutoTrust'], year: 2026, venue: 'Base model card, revision 9e53b8a',
-    url: 'https://huggingface.co/autotrust/JEV-27B-VL/blob/9e53b8a809d2ab98e3e6a55b2b2dbf94b4c1e84a/README.md', type: 'docs',
+    url: 'https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B/blob/9e53b8a809d2ab98e3e6a55b2b2dbf94b4c1e84a/README.md', type: 'docs',
   },
   {
     id: 'vifailback-release-2026', title: 'ViFailback Dataset (LeRobot)',
@@ -951,7 +944,7 @@ export const ADDITIONS: Citation[] = [
   },
   {
     id: 'memories-upload-terms-2026', title: 'Memories Upload Terms of Service',
-    authors: ['Memories.ai'], year: 2026, venue: 'Contributor agreement, 4 October, sections 6 and 7',
+    authors: ['Memories.ai'], year: 2026, venue: 'Contributor agreement, 4 October, sections 5 to 7',
     url: 'https://upload.memories.ai/terms', type: 'docs',
   },
   {
@@ -1722,8 +1715,9 @@ export const ADDITIONS: Citation[] = [
     url: 'https://www.robopilots.ai/guides/teleoperation-service-providers',
     type: 'blog',
   },
-  // maxinsights-seed-2026: Business Wire release read 2026-11-14 on Yahoo Finance (corrected release dated
-  // 2026-10-26; announced 22 Oct). $30 million seed led by PeakXV; MaxGlove. No hour count.
+  // maxinsights-seed-2026: Business Wire release read 2026-12-24 on Yahoo Finance (corrected release dated
+  // 2026-10-26; announced 22 Oct). $30 million seed led by PeakXV; MaxGlove. Under "Story Continues": "more than
+  // 2 million hours, with 1.5 million hours model-ready and available for immediate delivery".
   {
     id: 'maxinsights-seed-2026',
     title: 'Waymo, Google and Microsoft Alums Raise $30M to Build the Data Layer for Physical AI',
@@ -2097,7 +2091,7 @@ export const ADDITIONS: Citation[] = [
     title: 'Benchmarking Real-World Robotic Manipulation through Stochastic Challenges',
     authors: ['Elias Gläßer', 'Gülhan Şikaroğlu', 'Pavlo Kupyn', 'Marc Pollefeys', 'Zuria Bauer', 'Hermann Blum'],
     year: 2026,
-    venue: 'arXiv preprint',
+    venue: 'arXiv preprint (CoRL 2026)',
     arxiv: '2611.12804',
     url: 'https://arxiv.org/abs/2611.12804',
     type: 'paper',
@@ -2281,14 +2275,15 @@ export const ADDITIONS: Citation[] = [
     url: 'https://arxiv.org/abs/2509.09364',
     type: 'paper',
   },
-  // harmonic-drive-csf-catalog-2026: catalog PDF read 2026-11-13 (TI-26108 REV 1, "correct as of July 2026").
+  // harmonic-drive-csf-catalog-2025: the maker removed the PDF by 2026-12-23. The July 2025 capture has the same
+  // reading: table 043-5, CSF series, size 20 at 100:1, backdriving torque 4.5 Nm; ratios 30 to 160.
   {
-    id: 'harmonic-drive-csf-catalog-2026',
+    id: 'harmonic-drive-csf-catalog-2025',
     title: 'Speed Reducers for Precision Motion Control: Reducer Catalog, Component Sets CSG/CSF, Engineering Data',
     authors: ['Harmonic Drive LLC'],
-    year: 2026,
-    venue: 'Harmonic Drive LLC',
-    url: 'https://www.harmonicdrive.net/_hd/content/documents1/CSG-CSF_Component.pdf',
+    year: 2019,
+    venue: 'Harmonic Drive LLC, revision of September 2019, archived July 2025',
+    url: 'https://web.archive.org/web/20250708093103/https://www.harmonicdrive.net/_hd/content/documents1/CSG-CSF_Component.pdf',
     type: 'docs',
   },
   // Sources for data-hardware/research-arms-compared (Robot Arms for Robot Learning Compared), opened and checked 2026-11-14.

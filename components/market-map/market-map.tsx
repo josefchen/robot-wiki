@@ -335,7 +335,7 @@ export function MarketMap({ companies, profileHrefs = {} }: MarketMapProps) {
         </p>
       </div>
 
-      <div className={cx('mt-5', selected && besideSheet)}>
+      <div className={cx('mt-6', selected && besideSheet)}>
         {visible.length === 0 ? (
           <EmptyState filters={filters} onClear={clearFilters} />
         ) : view === 'grid' ? (
@@ -383,7 +383,7 @@ function EmptyState({
         data-brand-control-id="control:secondary-action"
         type="button"
         onClick={onClear}
-        className="mt-4 cursor-pointer border-b border-ink pt-1.5 pb-1 font-sans text-[14px] leading-5 text-text transition-colors hover:border-text-dim hover:text-text-dim"
+        className="mt-4 cursor-pointer border-b border-ink pt-2 pb-1 font-sans text-[14px] leading-5 text-text transition-colors hover:border-text-dim hover:text-text-dim"
       >
         Clear filters
       </button>

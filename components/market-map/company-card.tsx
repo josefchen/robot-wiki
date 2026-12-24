@@ -44,7 +44,7 @@ function Money({
 
 function Row({ term, field, children }: { term: string; field: string; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-x-4 py-[7px]">
+    <div className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-x-4 py-2">
       <dt className="text-text-dim">{term}</dt>
       <dd data-field={field} className="min-w-0 text-text">
         {children}
@@ -66,7 +66,7 @@ function List({
 }
 
 const linkClass =
-  'text-text underline decoration-border-strong underline-offset-[3px] transition-colors hover:decoration-ink';
+  'ink-link';
 
 /**
  * Where a page sits in the company's numbered Sources list (1-based), or 0.
@@ -124,7 +124,7 @@ export function CompanyDetail({
           <h2
             id={headingId}
             tabIndex={-1}
-            className="mt-4 font-display text-[26px] leading-[1.08] font-normal tracking-[-0.02em] text-text outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            className="mt-4 font-display text-[24px] leading-[1.15] font-normal tracking-[-0.02em] text-text outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             {company.name}
           </h2>
@@ -137,13 +137,13 @@ export function CompanyDetail({
           data-brand-control-id="control:secondary-action"
           aria-label={`Close ${company.name} details`}
           onClick={onClose}
-          className="-mt-1.5 -mr-1 shrink-0 cursor-pointer px-1 py-1.5 font-sans text-[14px] leading-5 text-text transition-colors hover:text-text-dim focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          className="-mt-2 -mr-1 shrink-0 cursor-pointer px-1 py-2 font-sans text-[14px] leading-5 text-text transition-colors hover:text-text-dim focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           Close
         </button>
       </div>
 
-      <p className="mt-5 font-sans text-[15px] leading-[1.6] text-text">{company.description}</p>
+      <p className="mt-6 font-sans text-[15px] leading-[1.6] text-text">{company.description}</p>
       {profileHref ? (
         <p className="mt-3 font-sans text-[14px] leading-5">
           <a
@@ -197,10 +197,10 @@ export function CompanyRecord({
 
   return (
     <>
-      <section aria-labelledby={`${headingId}-round`} className="mt-7">
+      <section aria-labelledby={`${headingId}-round`} className="mt-8">
         <Heading
           id={`${headingId}-round`}
-          className="border-b border-border-strong pb-2 font-display text-[14px] leading-5 font-semibold text-text"
+          className="border-b border-border-strong pb-2 section-h3"
         >
           Latest round
         </Heading>
@@ -263,10 +263,10 @@ export function CompanyRecord({
         ) : null}
       </section>
 
-      <section aria-labelledby={`${headingId}-company`} className="mt-7">
+      <section aria-labelledby={`${headingId}-company`} className="mt-8">
         <Heading
           id={`${headingId}-company`}
-          className="border-b border-border-strong pb-2 font-display text-[14px] leading-5 font-semibold text-text"
+          className="border-b border-border-strong pb-2 section-h3"
         >
           Company
         </Heading>
@@ -323,16 +323,16 @@ export function CompanyRecord({
         </dl>
       </section>
 
-      <section aria-labelledby={`${headingId}-sources`} className="mt-7">
+      <section aria-labelledby={`${headingId}-sources`} className="mt-8">
         <Heading
           id={`${headingId}-sources`}
-          className="border-b border-border-strong pb-2 font-display text-[14px] leading-5 font-semibold text-text"
+          className="border-b border-border-strong pb-2 section-h3"
         >
           Sources
         </Heading>
         <ol className="font-sans text-[14px] leading-5">
           {company.sources.map((entry, index) => (
-            <li key={entry.url} className="grid grid-cols-[1.5rem_minmax(0,1fr)] py-[7px]">
+            <li key={entry.url} className="grid grid-cols-[1.5rem_minmax(0,1fr)] py-2">
               <span data-source-number className="font-mono text-[13px] tabular-nums text-text-dim">
                 {index + 1}
               </span>

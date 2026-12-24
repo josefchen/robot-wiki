@@ -68,7 +68,7 @@ import { GraspWrenchLab } from '@/components/interactive/grasp-wrench-lab';
 
 import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
-Grasp planning chooses where a gripper should touch an object and what forces will keep it from slipping or twisting free <Cite id="bicchi-kumar-2000" />. For fingers, <Term id="force-closure">force closure</Term> asks whether enough squeeze can resist a push or twist in any direction <Cite id="modern-robotics-2017" />.
+Grasp planning chooses where a [gripper](/data-hardware/robot-hands-and-grippers/) should touch an object and what forces will keep it from slipping or twisting free <Cite id="bicchi-kumar-2000" />. For fingers, <Term id="force-closure">force closure</Term> asks whether enough squeeze can resist a push or twist in any direction <Cite id="modern-robotics-2017" />.
 
 <Image id="care-o-bot-grasping-2010" />
 
@@ -95,7 +95,7 @@ The allowed forces form the <Term id="friction-cone">friction cone</Term>, with 
 
 Tilt changes the demand on each finger. Take a 2 N block, plastic pads with $\mu = 0.3$ and a 5 N squeeze, so each pad supplies up to 1.50 N of friction. Level fingers need 1 N each. Tilted 12°, the lower finger needs 2.32 N upward and slips.
 
-A fixed squeeze overshoots what most objects need. On 29 fruits and vegetables, a fixed 3 N per jaw held every grasp but overshot the measured minimum by 1.99 N on average. Beveridge and Nayar's touch-and-vision method held 97% and cut that error to 0.21 N <Cite id="beveridge-nayar-grasp-force-2026" />.
+A fixed squeeze overshoots what most objects need. On 29 [fruits and vegetables](/adjacent/agricultural-robots/), a fixed 3 N per jaw held every grasp but overshot the measured minimum by 1.99 N on average. Beveridge and Nayar's touch-and-vision method held 97% and cut that error to 0.21 N <Cite id="beveridge-nayar-grasp-force-2026" />.
 
 Cutkosky divides grasps into power grasps, which enclose the object, and precision grasps, which use the fingertips <Cite id="cutkosky-1989" />. Simplified force-closure analysis favors power grasps <Cite id="graspqp-2025" />.
 

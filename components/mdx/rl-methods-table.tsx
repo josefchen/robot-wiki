@@ -1,5 +1,6 @@
 'use client';
 
+import { Fold } from '@/components/ui/fold';
 import { useId, type ReactNode } from 'react';
 import { Badge, Table, type Column } from '@/components/ui';
 import { RL_METHOD_ROWS, type RlMethodRow } from '@/lib/rl-method-rows';
@@ -73,8 +74,11 @@ export function RlMethodsTable({ className }: { className?: string }) {
       </div>
       <section aria-label="Results and releases by training method" className="hidden max-md:block peer-checked:hidden" data-pagefind-ignore>
         {byFirstReport.map(row => (
-          <details key={row.method} className="my-2">
-            <summary className="cursor-pointer py-2 font-semibold">{row.method} <span className="font-normal text-text-dim">· {row.year}</span></summary>
+          <Fold
+            key={row.method}
+            className="my-2"
+            label={<>{row.method} <span className="font-normal text-text-dim">· {row.year}</span></>}
+          >
             <dl className="mb-2 mt-1 space-y-3">
               {detailColumns.map(column => (
                 <div key={column.key}>
@@ -86,7 +90,7 @@ export function RlMethodsTable({ className }: { className?: string }) {
               ))}
             </dl>
             <a href={`#ref-${row.sourceIds[0]}`} data-brand-control-id="control:link-focus">Read the {row.method} study</a>
-          </details>
+          </Fold>
         ))}
       </section>
     </div>

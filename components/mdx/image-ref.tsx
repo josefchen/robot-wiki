@@ -40,7 +40,7 @@ export function ImageRef({ id }: { id: string }) {
     // Unreachable in shipped content: scripts/validate-content.ts fails the
     // prebuild gate on unregistered image ids. Defensive fallback only.
     return (
-      <span className="inline-flex items-center rounded-xs border border-err px-1.5 text-[0.72em] leading-5 text-err">
+      <span className="inline-flex items-center rounded-xs border border-err px-2 text-[0.72em] leading-5 text-err">
         missing image: {id}
       </span>
     );

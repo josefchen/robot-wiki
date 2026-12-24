@@ -155,7 +155,7 @@ describe('og card vocabulary', () => {
   it('articleOpenGraph declares the search title and the article card', () => {
     const og = articleOpenGraph('manipulation', 'action-chunking', 'Action Chunking (ACT and ALOHA)');
     expect(og.type).toBe('article');
-    expect(og.title).toBe('Action Chunking with Transformers (ACT), PACE');
+    expect(og.title).toBe('Action Chunking with Transformers (ACT)');
     expect(og.title).not.toContain(SITE_NAME);
     expect(og.url).toBe('./');
     expect(og.siteName).toBe(SITE_NAME);

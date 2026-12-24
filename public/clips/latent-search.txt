@@ -1,0 +1,8 @@
+How the planner searches for one move: illustrative clip, 20 seconds.
+With only a goal photo to aim at, a robot can find its next move by imagining many results and keeping the best.
+Transcript:
+- Each dot is a guess: where one possible move would put the gripper.
+- The planner imagines each result and keeps the ten that best match the goal photo.
+- It guesses again around the best ones until one move remains, the blue dot.
+- The arm makes that move, looks again and starts a new search from there, reaching the goal in three moves.
+Illustrative: a simulated toy search, not measured on hardware.

@@ -1,0 +1,152 @@
+---
+title: "LeRobot"
+description: "LeRobot explained: supported arms and policies, dataset format 2.1 against 3.0, what each release broke, and success rates measured on the SO-101."
+domain: data-hardware
+slug: lerobot
+order: 17
+status: published
+datePublished: "2026-12-23"
+lastReviewed: "2026-12-23"
+citations:
+  - lerobot-paper-2026
+  - lerobot-releases-2026
+  - lerobot-pypi-2026
+  - lerobot-docs-2026
+  - lerobot-il-robots-docs-2026
+  - lerobot-v0-6-0-2026
+  - lerobot-rtc-docs
+  - lerobot-remote-inference-2026
+  - lerobot-dataset-v3-2025
+  - lerobot-dataset-utils-source-2026
+  - lerobot-dataset-v3-docs-2026
+  - svla-so101-pickplace-2025
+  - droid-lerobot-v2-1-2025
+  - lerobot-droid-v3-2025
+  - lerobot-v0-7-2026
+  - lerobot-data-loading-2026
+  - lerobot-mislabeled-episodes-2026
+  - lerobot-robots-v0-7-1-2026
+  - lerobot-so101-docs-2026
+  - lerobot-v0-7-1-2026
+  - lerobot-hardware-guide-2026
+  - smolvla-2025
+  - lerobot-xvla-docs-2026
+  - lerobot-policies-v0-7-1-2026
+  - lerobot-third-party-robots-docs-2026
+  - lerobot-dataset-v2-0-2024
+  - lerobot-dataset-v2-1-2025
+  - lerobot-hardware-api-2025
+  - lerobot-v0-3-2-2025
+  - lerobot-backward-compatibility-2026
+  - lerobot-v0-4-0-2025
+  - lerobot-v0-4-3-2026
+  - lerobot-so-degrees-2026
+  - lerobot-v0-5-0-2026
+  - lerobot-v0-6-0-notes-2026
+  - lerobot-v0-7-0-notes-2026
+  - armnetbench-2026
+  - so101-failure-recovery-2026
+  - vla-replica-2026
+  - so101-demo-scaling-2026
+  - validation-loss-real-robot-2026
+  - lerobot-community-datasets-2025
+  - molmoact2-2026
+  - imperio-smolvla-2026
+  - robonine-so-arm101-kit-2026
+  - servo-backlash-test-stand-2026
+  - dream-chunk-2026
+  - sts3215-servo-test-2025
+seeAlso:
+  - "data-hardware/robot-learning-stack"
+  - "data-hardware/research-arms-compared"
+  - "data-hardware/datasets"
+  - "manipulation/realtime-execution"
+---
+
+import { LeRobotFileLayout } from '@/components/interactive/lerobot-file-layout';
+
+LeRobot is Hugging Face's open-source Python library for recording robot demonstrations, training policies on them and running them on real arms <Cite id="lerobot-paper-2026" />. Release 0.7.1, from December 2026, is the current version <Cite id="lerobot-releases-2026" />. It needs Python 3.12 or newer and is licensed under Apache 2.0 <Cite id="lerobot-pypi-2026" />.
+
+## One library covers recording, training and deployment
+
+The documentation gives four steps: teleoperate, record, train and deploy <Cite id="lerobot-docs-2026" />. `lerobot-record` saves camera video and motor positions, at 30 frames per second in the documented example <Cite id="lerobot-il-robots-docs-2026" />. `lerobot-train` fits a policy, `lerobot-eval` scores it in simulation, and `lerobot-rollout` runs it on the robot <Cite id="lerobot-v0-6-0-2026" />. The [robot learning stack](/data-hardware/robot-learning-stack/) guide covers what each step must save.
+
+By September 2025 more than 2,200 contributors had shared over 16,000 datasets in LeRobot's format <Cite id="lerobot-paper-2026" />. Release 0.6.0 raised the simulation benchmarks to nine families, including LIBERO, Meta-World and RoboTwin 2.0 <Cite id="lerobot-v0-6-0-2026" />.
+
+For policies too slow to compute within one control step, LeRobot offers [real-time chunking](/manipulation/realtime-execution/), which suits π0, π0.5 and SmolVLA <Cite id="lerobot-rtc-docs" />. Remote inference runs the policy on a GPU server while the robot works through buffered actions. Five policies, including ACT and SmolVLA, have run on real robots this way; several others are untested on hardware <Cite id="lerobot-remote-inference-2026" />.
+
+## Format 3.0 packs many episodes into each file
+
+Both recent dataset formats keep states and actions in Parquet tables, camera views in MP4 video, and descriptions in a `meta` folder. Format 2.1 writes one Parquet file per episode, plus one video for each camera in that episode <Cite id="lerobot-dataset-v3-2025" />. Format 3.0 fills shared files, by default up to 100 MB of data or 200 MB of video <Cite id="lerobot-dataset-utils-source-2026" />. An index in `meta/episodes` records where each episode starts and ends <Cite id="lerobot-dataset-v3-docs-2026" />.
+
+<LeRobotFileLayout className="my-6" />
+
+One SO-101 dataset holds 50 pick-and-place episodes from two cameras. Its 2.1 revision has 50 Parquet and 100 video files; its 3.0 revision has one and two <Cite id="svla-so101-pickplace-2025" />. A 2.1 copy of DROID lists 286,800 videos for 95,600 episodes <Cite id="droid-lerobot-v2-1-2025" />. LeRobot's 3.0 copy, with 95,658 episodes, has 813 <Cite id="lerobot-droid-v3-2025" />.
+
+In one outside profile on a consumer GPU, data loading took 1.0 to 3.5% of each training step, except with the slow PyAV video decoder <Cite id="lerobot-data-loading-2026" />. Since release 0.7.0, training that streams from the Hub fetches only the parts of each video it needs <Cite id="lerobot-v0-7-2026" />.
+
+Release 0.4.0 and later cannot read 2.1 data until it is converted <Cite id="lerobot-dataset-utils-source-2026" />. The script is `convert_dataset_v21_to_v30`. Custom recording code must call `finalize()` before upload, or the Parquet files will not load <Cite id="lerobot-dataset-v3-docs-2026" />. A fix still open in December 2026 reports that the converter copies mislabeled episode numbers without warning, and names three affected public datasets <Cite id="lerobot-mislabeled-episodes-2026" />.
+
+## Release 0.7.1 supports hobby arms, humanoids and large VLAs
+
+| Group | Included in 0.7.1 | Hardware, memory or limits |
+|---|---|---|
+| Low-cost arms | SO-100, SO-101, Koch v1.1, OMX <Cite id="lerobot-robots-v0-7-1-2026" /> | Six STS3215 servos in an SO-101 follower <Cite id="lerobot-so101-docs-2026" /> |
+| Larger arms | OpenArm, YAM, reBot B601 <Cite id="lerobot-robots-v0-7-1-2026" /> | Two-arm versions of these and of the SO arms are built in <Cite id="lerobot-robots-v0-7-1-2026" /> |
+| Other robots | LeKiwi, Earth Rover Mini Plus, Unitree G1, HOPE Jr <Cite id="lerobot-robots-v0-7-1-2026" /> | Reachy 2 users must stay on 0.7.0 <Cite id="lerobot-v0-7-1-2026" /> |
+| Small policies | ACT (52M parameters <Cite id="lerobot-paper-2026" />), VQ-BeT, TD-MPC | 2 to 6 GB of GPU memory <Cite id="lerobot-hardware-guide-2026" /> |
+| Diffusion | Diffusion Policy (263M <Cite id="lerobot-paper-2026" />), Multitask DiT | 8 to 14 GB <Cite id="lerobot-hardware-guide-2026" /> |
+| Small VLA | SmolVLA (450M <Cite id="smolvla-2025" />) | 10 to 16 GB <Cite id="lerobot-hardware-guide-2026" /> |
+| Large VLAs | π0 (3.5B <Cite id="lerobot-paper-2026" />), π0.5, π0-FAST, X-VLA (0.9B <Cite id="lerobot-xvla-docs-2026" />), WALL-X, GR00T N1.7, EO-1 | 24 to 40 GB <Cite id="lerobot-hardware-guide-2026" /> |
+| Newer VLAs | MolmoAct 2, G0.5, DM0.5, Wall-OSS-0.5 and others <Cite id="lerobot-policies-v0-7-1-2026" /> | Not in the memory guide <Cite id="lerobot-hardware-guide-2026" /> |
+| World models | Cosmos 3, FLUX 3 Action, LingBot-VA, FastWAM, VLA-JEPA and others <Cite id="lerobot-policies-v0-7-1-2026" /> | Not in the memory guide <Cite id="lerobot-hardware-guide-2026" /> |
+| Reward models | SARM, Robometer, TOPReward <Cite id="lerobot-v0-6-0-2026" /> | They score task progress and success <Cite id="lerobot-v0-6-0-2026" /> |
+
+Memory figures are Hugging Face's rough estimates for training at batch size 8 <Cite id="lerobot-hardware-guide-2026" />. Outside plugins add UR5e, Franka, xArm and AgileX PiPER arms <Cite id="lerobot-third-party-robots-docs-2026" />. [Research arms compared](/data-hardware/research-arms-compared/) covers their mechanics, and [hardware taxonomy](/data-hardware/hardware-taxonomy/) lists prices.
+
+## Most LeRobot releases have broken older setups
+
+<ColumnComparison label="Compare LeRobot releases by" initial="What broke">
+
+| Release | Month | What broke | Main additions | Dataset format |
+| --- | --- | --- | --- | --- |
+| Before 0.3.2 | To July 2025 | 1.6 datasets needed conversion <Cite id="lerobot-dataset-v2-0-2024" /> | No GitHub release <Cite id="lerobot-releases-2026" /> | 2.0 from November 2024 <Cite id="lerobot-dataset-v2-0-2024" />, 2.1 from February 2025 <Cite id="lerobot-dataset-v2-1-2025" /> |
+| 0.3.2 | August 2025 | Arm recordings made before June 2025 <Cite id="lerobot-hardware-api-2025" /> | First GitHub release <Cite id="lerobot-v0-3-2-2025" /> | 2.1 |
+| 0.4.0 | October 2025 | 2.1 datasets; checkpoints with built-in normalization <Cite id="lerobot-backward-compatibility-2026" /> | π0.5, GR00T N1.5, LIBERO, hardware plugins <Cite id="lerobot-v0-4-0-2025" /> | 3.0 <Cite id="lerobot-v0-4-0-2025" /> |
+| 0.4.2 | November 2025 | None listed <Cite id="lerobot-releases-2026" /> | Real-time chunking <Cite id="lerobot-releases-2026" /> | 3.0 |
+| 0.4.3 | January 2026 | None listed <Cite id="lerobot-v0-4-3-2026" /> | Unitree G1, X-VLA, WALL-X, SARM, π0-FAST <Cite id="lerobot-v0-4-3-2026" /> | 3.0 |
+| 0.4.4 | February 2026 | SO-100 and SO-101 joints default to degrees, not a scale of -100 to 100 <Cite id="lerobot-so-degrees-2026" /> | OpenArm, video encoding while recording <Cite id="lerobot-releases-2026" /> | 3.0 |
+| 0.5.0 | March 2026 | Python below 3.12; Transformers 4 <Cite id="lerobot-v0-5-0-2026" /> | Whole-body control for the Unitree G1 <Cite id="lerobot-v0-5-0-2026" /> | 3.0 |
+| 0.6.0 | July 2026 | Plain install no longer includes dataset or training packages; GR00T N1.5 and PyTorch below 2.7 dropped <Cite id="lerobot-v0-6-0-notes-2026" /> | World models, reward models, `lerobot-rollout` <Cite id="lerobot-v0-6-0-2026" /> | 3.0 |
+| 0.7.0 | November 2026 | `async_inference` removed; Trackio replaced Weights & Biases; default Linux install needs NVIDIA driver 580.65 or newer <Cite id="lerobot-v0-7-0-notes-2026" /> | Typed commands during rollout, remote inference <Cite id="lerobot-v0-7-2026" /> | 3.0 |
+| 0.7.1 | December 2026 | Reachy 2 removed; Trackio on by default; π0-FAST, FineART and WALL-X need `--policy.trust_remote_code=true` <Cite id="lerobot-v0-7-1-2026" /> | Praxis-1 and NAT policies <Cite id="lerobot-v0-7-1-2026" /> | 3.0 <Cite id="lerobot-dataset-v3-docs-2026" /> |
+
+</ColumnComparison>
+
+Patch releases 0.3.3, 0.4.1 and 0.5.1 are left out, as is 0.6.1, which renamed the `lerobot.types` module. GitHub has no 0.1 or 0.2 release or tag <Cite id="lerobot-releases-2026" />. The Python Package Index jumps from a 0.1.0 upload in March 2024 to 0.3.2 <Cite id="lerobot-pypi-2026" />. Arm recordings made before the June 2025 calibration change <Cite id="lerobot-hardware-api-2025" /> replay incorrectly unless converted <Cite id="lerobot-backward-compatibility-2026" />.
+
+## π0.5 led three outside benchmarks on the SO-101
+
+Hugging Face's own SmolVLA tests used 50 demonstrations per task, with partial credit and no stated trial count. On three real SO-100 tasks SmolVLA averaged 78.3%, π0 61.7% and ACT 48.3%. ACT was trained separately for each task, the other two on all three together. On an SO-101 Lego task SmolVLA scored 90% from familiar positions and 50% from new ones, against 70% and 40% for ACT <Cite id="smolvla-2025" />.
+
+Outside groups used other tasks and scoring, so only comparisons within a row are fair. ArmnetBench shares an author with a Hugging Face post on community datasets <Cite id="lerobot-community-datasets-2025" />.
+
+| Outside test on SO-101 arms | π0.5 | ACT | SmolVLA |
+| --- | --- | --- | --- |
+| ArmnetBench: 12 tasks, each with 50 demonstrations and about 30 trials <Cite id="armnetbench-2026" /> | 47.6% | 19.2% | 15.0% |
+| Yu and Qiu: four tasks, each with 100 demonstrations and 20 trials <Cite id="so101-failure-recovery-2026" /> | 56.25% | 33.75% | 32.5% |
+| VLA-REPLICA: ten tasks in familiar conditions, each with 50 demonstrations and 15 trials <Cite id="vla-replica-2026" /> | 53% | 21% | 29% |
+| One pick-and-place task: 12 demonstrations, 40 trials <Cite id="so101-demo-scaling-2026" /> | 16 of 40 | 1 of 40 | Not tested |
+| The same task: 100 demonstrations, 40 trials <Cite id="so101-demo-scaling-2026" /> | 30 of 40 | 37 of 40 | Not tested |
+
+<Image id="vla-replica-so101-light-box-2026" />
+
+When VLA-REPLICA changed objects or instructions, MolmoAct 2 led with 47% to π0.5's 39%. Its authors say their three test rounds do not establish statistically significant differences between policies. After a newcomer rebuilt the setup elsewhere, four policies each averaged within three points of their original scores <Cite id="vla-replica-2026" />. On the pick-and-place task more demonstrations reversed the order, a gap its author calls borderline <Cite id="so101-demo-scaling-2026" />. Validation error misled in that author's next study: the policy with the lowest error succeeded in 3 of 110 trials <Cite id="validation-loss-real-robot-2026" />.
+
+## Shared data and cheap servos set the limits
+
+Hugging Face's 2025 review of community [datasets](/data-hardware/datasets/) found empty task labels, or labels such as "Hold" and "task desc". Some episodes held only a few frames <Cite id="lerobot-community-datasets-2025" />. Before training MolmoAct 2, Ai2 used an automatic quality score to drop 438 of 1,660 SO-100 and SO-101 datasets <Cite id="molmoact2-2026" />.
+
+Three poisoned episodes among 320 clean ones cut SmolVLA from about 50% success to 0% on a real SO-101 whenever the prompt held a trigger word <Cite id="imperio-smolvla-2026" />.
+
+Cheap servos have play in their gears. Robonine, which sells SO-101 kits <Cite id="robonine-so-arm101-kit-2026" />, measured 1.30° in one loaded STS3215, the SO-101's servo, or about 2.3 mm at the end of a 100 mm lever <Cite id="servo-backlash-test-stand-2026" />. Another team found that errors add up across joints and hamper precise work even under human control <Cite id="dream-chunk-2026" />. In another Robonine test a 12 V STS3215, swinging back and forth, settled near 60 °C. With acceleration set lower it overheated at 71 °C, about 110 minutes in <Cite id="sts3215-servo-test-2025" />.

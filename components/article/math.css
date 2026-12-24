@@ -15,7 +15,12 @@
  * order. They moved here with the import so that order is fixed within one
  * file, whatever order the two stylesheets reach the document in.
  */
-@import 'katex/dist/katex.min.css';
+/*
+ * The stylesheet of the KaTeX that sets article math, which is the copy
+ * rehype-katex carries, not the newer one the figures use. KaTeX 0.18 renamed
+ * its size classes, so its stylesheet leaves 0.16 subscripts at full size.
+ */
+@import '../../node_modules/rehype-katex/node_modules/katex/dist/katex.min.css';
 
 /* KaTeX on the dark theme */
 .katex {

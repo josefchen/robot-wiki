@@ -30,7 +30,7 @@ export type DomainCitedText = {
   citationId: string;
 };
 
-/** One row of the adjacent hub's table: how each field shows it is safe enough. */
+/** One row of the adjacent hub's table: how each field shows its robots work. */
 export type DomainEvidenceRow = {
   slug: string;
   field: string;
@@ -151,7 +151,7 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
   adjacent: {
     name: 'Adjacent Domains',
     description:
-      'Adjacent domains are robotics fields that meet the same problems under their own safety and certification rules: driving, drones, surgery and space.',
+      'Adjacent domains are robotics fields that meet the same problems under their own safety rules.',
     readingOrder: 'Each article stands alone.',
     related: [
       '/frontier/reliability-gap/',
@@ -219,6 +219,36 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
           citationId: 'perseverance-ai-drive-2026',
         },
       },
+      {
+        slug: 'agricultural-robots',
+        field: 'Agricultural robots',
+        scale: {
+          article: 'adjacent/agricultural-robots',
+          text: 'Lely says it handed over its 50,000th milking robot in May 2024',
+          citationId: 'lely-50000-astronaut-2024',
+        },
+        bar: 'Success per attempt, in the field',
+        record: {
+          article: 'adjacent/agricultural-robots',
+          text: 'An apple robot succeeded on 80 percent of 1,738 picking attempts in two Washington orchards',
+          citationId: 'modular-apple-harvester-2026',
+        },
+      },
+      {
+        slug: 'construction-robots',
+        field: 'Construction robots',
+        scale: {
+          article: 'adjacent/construction-robots',
+          text: 'Schindler says its elevator-shaft robots have set about 50,000 anchor bolts',
+          citationId: 'schindler-rise-fleet-2026',
+        },
+        bar: 'Timed work on real sites',
+        record: {
+          article: 'adjacent/construction-robots',
+          text: 'Jaibot drilled 1,537 ceiling holes in a Dubai tower, and 96 failed',
+          citationId: 'jaibot-dubai-2021',
+        },
+      },
     ],
   },
 };
@@ -253,13 +283,13 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'pi-line',
     'Physical Intelligence’s Pi\u00a0Line',
-    'How pi0 through pi0.7 control robots and where to download the pi0.5 weights.',
+    'How pi0 through pi1 control robots and where to download the pi0.5 weights.',
   ],
   [
     'manipulation',
     'generalist-policies',
     'Other Generalist Policies',
-    'How to read the claims for Gemini Robotics, GR00T, Helix and GO-2.',
+    'Reading the claims for Gemini Robotics, GR00T, Helix and GO-2.',
   ],
   [
     'manipulation',
@@ -271,19 +301,19 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'hierarchical',
     'Hierarchical Approaches',
-    'From SayCan and Code as Policies to the hierarchies in Helix and pi0.5.',
+    'From SayCan and Code as Policies to Helix and pi0.5.',
   ],
   [
     'manipulation',
     'rl-finetuning',
     'RL Fine-Tuning of Policies',
-    'Improving a pretrained policy from its own online experience.',
+    'Improving a pretrained policy from its own experience.',
   ],
   [
     'manipulation',
     'realtime-execution',
     'Real-Time Execution',
-    'The latency budgets that decide whether the control loop closes.',
+    'Latency budgets that decide whether the control loop closes.',
   ],
   [
     'manipulation',
@@ -338,6 +368,18 @@ const entries: Array<[Domain, string, string, string]> = [
     'nvidia-gr00t',
     'NVIDIA GR00T and Isaac',
     'NVIDIA\'s robot models and simulators.',
+  ],
+  [
+    'manipulation',
+    'deformable-objects',
+    'Cloth and Deformable Objects',
+    'How robots fold cloth and route cables.',
+  ],
+  [
+    'manipulation',
+    'contact-rich-assembly',
+    'Contact-Rich Manipulation and Assembly',
+    'How robots insert pegs and plugs.',
   ],
   [
     'rl-sim2real',
@@ -499,7 +541,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'data-hardware',
     'research-arms-compared',
     'Robot Arms for Robot Learning Compared',
-    'Eleven research arms on control rate, LeRobot and ROS 2 support.',
+    'Control rate, LeRobot and ROS 2 support.',
   ],
   [
     'data-hardware',
@@ -517,13 +559,37 @@ const entries: Array<[Domain, string, string, string]> = [
     'data-hardware',
     'actuators-and-motors',
     'Actuators and Motors',
-    'Calculate the torque to hold a robot arm level, then see what gearing changes.',
+    'What torque holds an arm level?',
   ],
   [
     'data-hardware',
     'warehouse-robots',
     'Warehouse Robots',
     'Which assignment gets the truck out sooner?',
+  ],
+  [
+    'data-hardware',
+    'egocentric-video',
+    'Egocentric Video for Robot Learning',
+    'What head cameras capture and miss.',
+  ],
+  [
+    'data-hardware',
+    'robot-hands-and-grippers',
+    'Robot Hands and Grippers',
+    'What each kind drops.',
+  ],
+  [
+    'data-hardware',
+    'robot-computers',
+    'Robot Computers',
+    'How long one plan takes.',
+  ],
+  [
+    'data-hardware',
+    'lerobot',
+    'LeRobot',
+    'What each release changed.',
   ],
   [
     'classical',
@@ -669,6 +735,18 @@ const entries: Array<[Domain, string, string, string]> = [
     'Space Robotics',
     'How rovers navigate Mars and station arms catch spacecraft.',
   ],
+  [
+    'adjacent',
+    'agricultural-robots',
+    'Agricultural Robots',
+    'Robots that milk, weed and pick.',
+  ],
+  [
+    'adjacent',
+    'construction-robots',
+    'Construction Robots',
+    'What works on real sites.',
+  ],
 ];
 
 /** Publish status lives here, not in the tuple, to keep the taxonomy readable. */
@@ -677,6 +755,8 @@ const PUBLISHED = new Set([
   'adjacent/drones',
   'adjacent/surgical',
   'adjacent/space',
+  'adjacent/agricultural-robots',
+  'adjacent/construction-robots',
   'manipulation/action-chunking',
   'manipulation/bc-foundations',
   'manipulation/comparison-matrix',
@@ -696,6 +776,8 @@ const PUBLISHED = new Set([
   'manipulation/mobile-manipulation',
   'manipulation/gemini-robotics',
   'manipulation/nvidia-gr00t',
+  'manipulation/deformable-objects',
+  'manipulation/contact-rich-assembly',
   'rl-sim2real/humanoid-wbc',
   'rl-sim2real/motion-retargeting',
   'rl-sim2real/legged-locomotion',
@@ -727,6 +809,10 @@ const PUBLISHED = new Set([
   'data-hardware/tactile-sensing',
   'data-hardware/actuators-and-motors',
   'data-hardware/warehouse-robots',
+  'data-hardware/egocentric-video',
+  'data-hardware/robot-hands-and-grippers',
+  'data-hardware/robot-computers',
+  'data-hardware/lerobot',
   'classical/kinematics',
   'classical/motion-planning',
   'classical/control',

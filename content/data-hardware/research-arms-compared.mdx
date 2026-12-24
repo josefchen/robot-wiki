@@ -57,7 +57,7 @@ seeAlso:
   - "data-hardware/datasets"
 ---
 
-Arms used in robot-learning research split at the control interface. The SO-101 and Koch v1.1 run natively in LeRobot over a hobby-servo bus. The Franka Research 3, UR5e and Kinova Gen3 take commands over Ethernet at 500 Hz to 1 kHz <Cite id="ur-rtde-guide" /> <Cite id="franka-fr3-datasheet-2026" /> <Cite id="kinova-gen3-specs-2026" />.
+Arms used in robot-learning research split at the control interface. The SO-101 and Koch v1.1 run natively in [LeRobot](/data-hardware/lerobot/) over a hobby-servo bus. The Franka Research 3, UR5e and Kinova Gen3 take commands over Ethernet at 500 Hz to 1 kHz <Cite id="ur-rtde-guide" /> <Cite id="franka-fr3-datasheet-2026" /> <Cite id="kinova-gen3-specs-2026" />.
 
 Between those tiers, the AgileX PiPER, Trossen WidowX AI and UFACTORY xArm 7 list at US\$1,999 to US\$10,194 and reach LeRobot through plugins. Specifications and prices are the makers' own; LeRobot support refers to release 0.7.0. [Hardware Taxonomy](/data-hardware/hardware-taxonomy/) carries the SO-101 and WidowX AI prices.
 
@@ -118,7 +118,7 @@ Diffusion Policy <Cite id="diffusion-policy-2023" /> and GELLO's user study <Cit
 
 ## What the spec sheets leave out
 
-Payload means different things. Trossen recommends no more than 50% arm extension when the ViperX 300 S carries its 750 g working payload <Cite id="trossen-vx300s-specs" />. Kinova's Gen3 ratings exclude the gripper <Cite id="kinova-gen3-specs-2026" />; OpenArm's 4.1 kg includes the end effector and is a one-minute hold at full extension <Cite id="openarm-docs-2026" />.
+Payload means different things. Trossen recommends no more than 50% arm extension when the ViperX 300 S carries its 750 g working payload <Cite id="trossen-vx300s-specs" />. Kinova's Gen3 ratings exclude the [gripper](/data-hardware/robot-hands-and-grippers/) <Cite id="kinova-gen3-specs-2026" />; OpenArm's 4.1 kg includes the end effector and is a one-minute hold at full extension <Cite id="openarm-docs-2026" />.
 
 Repeatability is comparable only for Franka and UR, which cite ISO 9283. Franka's figure holds inside a 0.4 m cube about half a meter in front of the base <Cite id="franka-fr3-datasheet-2026" /> <Cite id="ur5e-datasheet-2026" />. Trossen pairs its 1 mm repeatability with 5 to 8 mm accuracy <Cite id="trossen-vx300s-specs" /> <Cite id="trossen-wx250s-specs" />. PiPER and xArm 7 name no test standard.
 
@@ -130,7 +130,7 @@ LeRobot's paper lists ALOHA among its first three setups <Cite id="lerobot-paper
 
 | Need | Arm | Why |
 | --- | --- | --- |
-| A first LeRobot policy | SO-101 | Same native support as Koch at half the parts cost: \$229.88 against \$477 for a leader and follower <Cite id="so-arm100-repo-2026" /> <Cite id="koch-v1-1-repo-2026" /> |
+| [A first LeRobot policy](/manipulation/robot-learning-roadmap/#stage-3-a-small-imitation-baseline-comes-before-scale) | SO-101 | Same native support as Koch at half the parts cost: \$229.88 against \$477 for a leader and follower <Cite id="so-arm100-repo-2026" /> <Cite id="koch-v1-1-repo-2026" /> |
 | A 6-DoF arm with a 1.5 kg payload | PiPER or WidowX AI | PiPER costs less than half as much <Cite id="agilex-piper-2026" />; WidowX AI is also sold as a leader <Cite id="trossen-widowx-ai-2026" /> and has Trossen's own LeRobot plugin <Cite id="lerobot-third-party-robots-docs-2026" /> |
 | Two 7-DoF arms in LeRobot without a plugin | OpenArm | The only arm here beyond SO-101 and Koch with a native LeRobot class <Cite id="lerobot-robots-source-2026" />; open CAD and bill of materials, CERN-OHL-S-2.0 <Cite id="openarm-repo-2026" /> |
 | Contact-rich tasks or torque control | Franka Research 3 or Kinova Gen3 | FR3 has link-side torque sensors in all seven joints <Cite id="franka-fr3-datasheet-2026" />; Gen3 offers 1 kHz low-level torque control <Cite id="kinova-gen3-specs-2026" />; UR5e senses force only at its tool flange <Cite id="ur5e-datasheet-2026" /> |

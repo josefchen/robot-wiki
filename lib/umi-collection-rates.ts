@@ -3,8 +3,8 @@
  * UMI project site prints them (umi-gripper.github.io, "Comparison with
  * Other Methods", read 2026-10-26): "111/h UMI Gripper", "231/h Human Hand",
  * "35/h Teleoperation via Space Mouse", with "UMI gripper is over 3x faster
- * than teleoperation, reaching 48% of human hand speed". The paper states
- * the ratios but not the hourly rates.
+ * than teleoperation, reaching 48% of human hand speed". The paper's
+ * Figure 11(d) plots the same three rates.
  */
 
 export interface CollectionRate {

@@ -73,7 +73,7 @@ function EvidenceTable({ rows }: { rows: readonly DomainEvidenceRow[] }) {
   return (
     <section className="mt-16">
       <h2 id="evidence-bar" className="section-h2">
-        How each field shows it is safe enough
+        How each field shows its robots work
       </h2>
       {/* The heading names the scroll region alone: naming the section too
           would give the page two regions with the same name. */}
@@ -159,7 +159,7 @@ export default async function DomainLandingPage({
   }
 
   return (
-    <div className="sheet sheet-masthead pb-8">
+    <div className="sheet sheet-masthead">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -194,7 +194,7 @@ export default async function DomainLandingPage({
           >
             {meta.name}
           </h1>
-          <p className="page-lead mt-[30px]">
+          <p className="page-lead mt-8">
             <span data-pagefind-meta="summary">{meta.description}</span>
             {meta.fact ? (
               <>
@@ -272,7 +272,7 @@ export default async function DomainLandingPage({
                   >
                     {m.title}
                   </IntentLink>
-                  <p className="mt-1.5 text-[15px] leading-[1.6] text-text-dim">
+                  <p className="mt-2 text-[15px] leading-[1.6] text-text-dim">
                     {m.summary}
                     {domain === 'data-hardware' && m.slug === 'datasets' && (
                       <>

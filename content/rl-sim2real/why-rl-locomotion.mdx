@@ -50,7 +50,7 @@ import { DemoOrSim } from '@/components/interactive/demo-or-sim';
 
 import { CubeTrials } from '@/components/interactive/cube-trials';
 
-<Term id="reinforcement-learning">Reinforcement learning</Term> (RL) in simulation transfers more easily to walking than to grasping. A quadruped can practice thousands of footfalls in simulation and run the policy on a real floor <Cite id="hwangbo-2019" />. For a hand, a small error in simulated contact, such as a peg catching on a rim, decides whether the part goes in <Cite id="reality-gap-survey-2026" />.
+<Term id="reinforcement-learning">Reinforcement learning</Term> (RL) in simulation transfers more easily to walking than to grasping. A [quadruped](/frontier/quadruped-robots/) can practice thousands of footfalls in simulation and run the policy on a real floor <Cite id="hwangbo-2019" />. For a hand, a small error in simulated contact, such as a peg catching on a rim, decides whether the part goes in <Cite id="reality-gap-survey-2026" />.
 
 <Image id="anymal-x-offshore-stairs-2022" />
 
@@ -84,7 +84,7 @@ When a battery catches on the lip of its slot, a small contact error can change 
 
 ## Contact geometry is where the gap lives
 
-A walker that slips may recover on its next step. A peg that catches on the rim may need to back out before it can advance. Three simulators tested missed elastic impacts <Cite id="acosta-2021" />, and rigid-body contact models hit a task-specific accuracy ceiling <Cite id="fazeli-2017" />. Factory simulates 1,000 nut-and-bolt interactions at once and still calls assembly contact a longstanding challenge <Cite id="factory-2022" />.
+A walker that slips may recover on its next step. A [peg that catches on the rim](/manipulation/contact-rich-assembly/) may need to back out before it can advance. Three simulators tested missed elastic impacts <Cite id="acosta-2021" />, and rigid-body contact models hit a task-specific accuracy ceiling <Cite id="fazeli-2017" />. Factory simulates 1,000 nut-and-bolt interactions at once and still calls assembly contact a longstanding challenge <Cite id="factory-2022" />.
 
 A small error can grow as an object rolls across several fingers <Cite id="regrind-2026" />. A tactile sensor can expose slip that the camera misses <Cite id="hydroshear-2026" />.
 

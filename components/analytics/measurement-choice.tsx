@@ -55,7 +55,7 @@ export function MeasurementChoice({ settings = false, both = false }: { settings
   if (!hydrated || (!settings && (preference || path?.replace(/\/$/, '') === '/privacy'))) return null;
   return (
     <aside aria-label={providers + ' choices'} data-pagefind-ignore
-      className={settings ? 'mt-6 bg-[var(--paper-deep)] p-5 print:hidden' : 'bg-[var(--paper-deep)] px-6 py-3 print:hidden'}>
+      className={settings ? 'mt-6 bg-[var(--paper-deep)] p-6 print:hidden' : 'bg-[var(--paper-deep)] px-6 py-3 print:hidden'}>
       <div className="mx-auto flex max-w-[960px] flex-wrap items-center justify-between gap-x-6 gap-y-2 font-sans text-base leading-normal text-text">
         {settings ? (
           <p role="status">{providers} {both ? 'are' : 'is'} {preference === 'allow' ? 'on' : 'off'} in this browser.</p>

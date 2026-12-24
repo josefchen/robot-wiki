@@ -66,6 +66,9 @@ import {
   ThesisExplorer as LazyThesisExplorer,
   TimeOffsetMiss as LazyTimeOffsetMiss,
   TrajectoryStitching as LazyTrajectoryStitching,
+  LeRobotFileLayout as LazyLeRobotFileLayout,
+  PolicyPlanTimes as LazyPolicyPlanTimes,
+  GripperFamilies as LazyGripperFamilies,
   UmiCollectionRates as LazyUmiCollectionRates,
 } from './lazy-mounts';
 
@@ -204,6 +207,9 @@ export const TerrainCurriculum = withCitationRecords('TerrainCurriculum', LazyTe
 export const ThesisExplorer = withCitationRecords('ThesisExplorer', LazyThesisExplorer);
 export const TimeOffsetMiss = withCitationRecords('TimeOffsetMiss', LazyTimeOffsetMiss);
 export const TrajectoryStitching = withCitationRecords('TrajectoryStitching', LazyTrajectoryStitching);
+export const LeRobotFileLayout = withCitationRecords('LeRobotFileLayout', LazyLeRobotFileLayout);
+export const PolicyPlanTimes = withCitationRecords('PolicyPlanTimes', LazyPolicyPlanTimes);
+export const GripperFamilies = withCitationRecords('GripperFamilies', LazyGripperFamilies);
 export const UmiCollectionRates = withCitationRecords('UmiCollectionRates', LazyUmiCollectionRates);
 
 export const ModelBasedLoop = withCitationRecords('ModelBasedLoop', LazyModelBasedLoop);

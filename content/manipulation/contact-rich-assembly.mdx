@@ -1,0 +1,136 @@
+---
+title: "Contact-Rich Manipulation and Assembly"
+description: "How robots insert, screw and connect parts whose gaps can be smaller than the arm's own error, and which methods work on real hardware."
+domain: manipulation
+slug: contact-rich-assembly
+order: 21
+status: published
+datePublished: "2026-12-23"
+lastReviewed: "2026-12-23"
+citations:
+  - nist-peg-in-hole-2018
+  - ur5e-datasheet-2026
+  - iso-286-fits-chart-2026
+  - sparr-2026
+  - neuromeka-motor-line-2026
+  - industreal-2023
+  - rebarsim-2026
+  - figure-bmw-production-2025
+  - whitney-part-mating-2004
+  - ati-remote-compliance-nd
+  - whitney-quasi-static-1982
+  - feature-compliance-control-2021
+  - intrinsic-ai-for-industry-challenge-2026
+  - nist-assembly-task-boards-2018
+  - shield-nist-assembly-2021
+  - rgbd-force-assembly-2020
+  - tactile-jamming-peg-2026
+  - inoue-high-precision-2017
+  - insertionnet-2-2022
+  - hil-serl-2024
+  - forge-2024
+  - leco-insertion-2026
+  - insertanything-2026
+  - blind-precise-assembly-2026
+  - finest-insertion-2026
+  - manipulationnet-peg-task-2026
+  - manipulationnet-peg-leaderboard-2026
+  - fanuc-force-sensor-2026
+  - agibot-longcheer-line-2026
+  - agibot-factory-livestream-2026
+  - sanctuary-wire-plugging-2026
+  - hyundai-mobis-harness-2026
+  - assembly-screwdriving-survey-2020
+  - screwdriving-classification-2017
+  - high-mix-screwdriving-2026
+  - labit-2026
+  - ribbon-cable-terminals-2026
+seeAlso:
+  - "classical/control"
+  - "data-hardware/tactile-sensing"
+  - "frontier/dexterity"
+  - "manipulation/rl-finetuning"
+---
+
+Contact-rich manipulation is robot work in which parts must press and slide against each other to fit. Inserting a peg, driving a screw and mating a connector all count. A 1979 estimate put peg-in-hole insertion above 35 percent of assembly operations <Cite id="nist-peg-in-hole-2018" />. Compliance, force feedback or a learned policy corrects the error that position control leaves.
+
+<Image id="luo-nist-connector-insertion-2021" />
+
+## Part clearances can be smaller than the robot's error
+
+A UR5e arm returns to a taught point within 0.03 mm either way <Cite id="ur5e-datasheet-2026" />. A 25 mm shaft in a common sliding fit is only 0.007 to 0.041 mm narrower than its hole <Cite id="iso-286-fits-chart-2026" />. Repeating a perfect program can therefore still miss.
+
+Cameras can miss by more. A half-degree tilt shifts a point half a meter away by [about 4.4 mm](/classical/perception/), and any [calibration error](/classical/calibration/) adds to that.
+
+| Joint | Gap or tolerance | Setting |
+| --- | --- | --- |
+| Small NIST gear on its shaft <Cite id="sparr-2026" /> | 0.005 to 0.014 mm | Lab bench |
+| 25 mm shaft, H7/g6 sliding fit <Cite id="iso-286-fits-chart-2026" /> | 0.007 to 0.041 mm across the diameter | Design standard |
+| Cable tip in a circuit-board hole <Cite id="neuromeka-motor-line-2026" /> | 0.3 to 0.6 mm | Motor factory |
+| IndustReal pegs in their holes <Cite id="industreal-2023" /> | 0.5 to 0.6 mm | Lab bench |
+| Rebar in a support rack <Cite id="rebarsim-2026" /> | 1.4 mm | Lab bench |
+| Sheet metal on a weld fixture <Cite id="figure-bmw-production-2025" /> | 5 mm | BMW car plant |
+
+## Compliance lets contact correct the error
+
+A tilted peg that touches the hole on both sides can fail in two ways. Wedging locks compressive force inside the parts, so pushing harder does nothing. Jamming means the push points the wrong way to overcome friction <Cite id="whitney-part-mating-2004" />.
+
+The mechanical cure is a springy wrist called a remote center compliance, or RCC. It puts its center of compliance near the point of contact, so the part lines itself up with the hole <Cite id="ati-remote-compliance-nd" />. Whitney's 1982 paper explained the device and tested its force model against experiments <Cite id="whitney-quasi-static-1982" />.
+
+Software can provide the same give. Under [impedance or force control](/classical/control/), the arm presses lightly and traces a spiral until the peg drops in. NIST, the US standards institute, calls this common in industry. Its compliant arm had no failures in 60 insertions at each error level. The average spiral took 7 seconds when position errors had a standard deviation of 1 mm, and 37 at 2 mm <Cite id="nist-peg-in-hole-2018" />.
+
+Force control can even seat a peg slightly larger than its hole. One controller did so on 20 of 20 tries, with plastic pegs that started within 0.1 mm of alignment <Cite id="feature-compliance-control-2021" />.
+
+## Learning widens the range of errors a robot survives
+
+Hand-written force control already solves many tasks. In the final of Intrinsic's 2026 connector challenge, [90 percent of the top teams](/classical/control/) inserted with rule-based methods such as spiral search. All ten finalists had first located the parts with a learned vision model <Cite id="intrinsic-ai-for-industry-challenge-2026" />.
+
+A 2021 study compared force control with learning on NIST's assembly task board, a standard plate of pegs, gears, connectors and nuts <Cite id="nist-assembly-task-boards-2018" />. Two hired integrators solved three of its connectors with standard tools. The learned policy coped with larger position offsets and seated 13,069 of 13,096 connectors <Cite id="shield-nist-assembly-2021" />.
+
+All results below come from physical robots. Each lab chose its own parts, clearances and starting errors, so the rows are not a ranking.
+
+<ColumnComparison label="Compare insertion results by" initial="Result">
+
+| System | Method | Part | Clearance (hole minus peg) | Trials | Result |
+| --- | --- | --- | --- | --- | --- |
+| NIST arm, 2018 <Cite id="nist-peg-in-hole-2018" /> | Classical: compliant arm, spiral search | Printed peg | 2% of hole diameter | 60 per error level | No failures in 60, at each error level |
+| Colorado, 2020 <Cite id="rgbd-force-assembly-2020" /> | Classical: force thresholds, depth camera | Bearing in plate | 0.2 mm | 20 | 13 of 20 seated |
+| Tsinghua, 2026 <Cite id="tactile-jamming-peg-2026" /> | Classical: hand-designed touch feedback | Six pegs, 16 and 20 mm | 0.3 mm | 20 per peg | 15 to 18 of 20 seated, by peg |
+| IBM and Yaskawa, 2017 <Cite id="inoue-high-precision-2017" /> | Reinforcement learning (RL) | Steel peg | 0.01 mm | 100 per setting | All seated |
+| SHIELD, 2021 <Cite id="shield-nist-assembly-2021" /> | RL with demonstrations | Three connectors | Not given | 13,096 | 99.8% |
+| InsertionNet 2.0, 2022 <Cite id="insertionnet-2-2022" /> | Learned correction from images and force | 16 plugs, pegs and threads | Not given | 200 per task | 97.5% or higher |
+| HIL-SERL, 2024 <Cite id="hil-serl-2024" /> | RL with human corrections | Computer RAM card | Not given | 100 | 100 of 100 seated |
+| FORGE, 2024 <Cite id="forge-2024" /> | RL in simulation, force input | 8 mm peg | 0.5 mm | 45 | 84% |
+| LeCo, 2026 <Cite id="leco-insertion-2026" /> | RL with compliant control | Two halves of a PC power plug | Not given | 30 | 28 of 30 seated |
+| InsertAnything, 2026 <Cite id="insertanything-2026" /> | RL in simulation, force input | Seven connectors and a gear, none used in training | Not given | 160 | 152 of 160 seated |
+| Blind insertion, 2026 <Cite id="blind-precise-assembly-2026" /> | RL in simulation, no camera or force sensor | Eight printed pegs | 1 to 3 mm (0.5 to 1.5 mm per side) | 237 | 173 of 237 seated |
+
+</ColumnComparison>
+
+Learning can also lose. In the Tsinghua test, a learned tactile baseline trained in simulation seated at most 1 of 20 pegs at the same 0.3 mm gap <Cite id="tactile-jamming-peg-2026" />.
+
+In a 2026 simulation benchmark, five policies that copied direct insertions averaged only 10 to 16 percent success. Demonstrations that probed and retried raised that to 68 to 78 percent <Cite id="finest-insertion-2026" />. Other guides cover [human corrections](/manipulation/rl-finetuning/) and [transfer from simulation](/rl-sim2real/sim2real-transfer/).
+
+ManipulationNet gives labs a shared test: 20 insertions on a NIST board, with gaps from 3 mm down to 0.02 mm <Cite id="manipulationnet-peg-task-2026" />. Two fully autonomous systems reached 20 of 20 in December 2026, the faster in about 18 minutes. The fastest human-steered robot needed under 2 <Cite id="manipulationnet-peg-leaderboard-2026" />.
+
+## Factories control the parts before the robot
+
+The integrators in the 2021 study needed a partly fixed setup and fresh engineering for every task <Cite id="shield-nist-assembly-2021" />. FANUC shows small arms joining waterproof connectors with force sensing and vision <Cite id="fanuc-force-sensor-2026" />.
+
+Learned insertion has reached a motor line. At its own factory, a Neuromeka robot placed and soldered cables for 5 hours 10 minutes, not counting three stoppages. Of 324 operations, 322 passed. Learning handled only the variable steps. Each cycle took 159 seconds without safety pauses, against about 141 for an experienced worker <Cite id="neuromeka-motor-line-2026" />.
+
+Other factory results are company claims or pilots:
+
+- AgiBot robots place tablets in test fixtures at a Longcheer plant <Cite id="agibot-longcheer-line-2026" />. The company reports 99.99 percent success over 64,828 tasks <Cite id="agibot-factory-livestream-2026" />.
+- Sanctuary AI reports 99.5 percent over 313 tries at plugging wires into a moving part, in a 40-minute proof of concept <Cite id="sanctuary-wire-plugging-2026" />.
+- Hyundai Mobis is piloting robots that plug harnesses into battery modules <Cite id="hyundai-mobis-harness-2026" />.
+
+## Screws, cables and hidden holes still cause failures
+
+Screwdriving happens at 58 percent of US assembly plants, according to a trade survey <Cite id="assembly-screwdriving-survey-2020" />. In 1,862 runs on one test rig, the most common failure was never picking up the screw, which the authors blame on their vacuum tool <Cite id="screwdriving-classification-2017" />. FORGE sometimes turned a nut before it was aligned, so the threads missed <Cite id="forge-2024" />. The makers of a mobile robot with a springy screwdriver report 100 percent success on 10 industrial parts, even with holes up to 4 mm out of place <Cite id="high-mix-screwdriving-2026" />.
+
+On the LABIT benchmark, a classical force controller averaged 82 percent on insertions and 80 percent on screwing over five runs. It failed every attempt to turn the assembled housing over and set it back down. The part slipped in the gripper, and the controller did not use the rig's camera <Cite id="labit-2026" />.
+
+Cable ends arrive crooked. A dedicated ribbon-cable machine finished 67 of 80 assemblies, and terminals tilted by more than 10 degrees could catch on the housing <Cite id="ribbon-cable-terminals-2026" />. [Tactile sensors](/data-hardware/tactile-sensing/) let a robot feel contact that the gripper hides from its cameras.
+
+Small targets also defeat cameras. SPARR seated a round peg only 80 percent of the time because its tiny hole sat on a reflective white board. Its authors put the usual factory requirement at 95 percent or higher <Cite id="sparr-2026" />.

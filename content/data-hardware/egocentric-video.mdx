@@ -1,0 +1,143 @@
+---
+title: "Egocentric Video for Robot Learning"
+description: "How egocentric video of people working becomes robot training data: devices, hand tracking, open datasets by hours and license, and results on real robots."
+domain: data-hardware
+slug: egocentric-video
+order: 14
+status: published
+datePublished: "2026-12-23"
+lastReviewed: "2026-12-23"
+citations:
+  - forceband-2026
+  - project-aria-2023
+  - aria-gen-2-hardware-2026
+  - egodex-2025
+  - human-to-robot-emergence-2025
+  - egowild2dex-2026
+  - feel-2026
+  - opentouch-2025
+  - egoscale-2026
+  - masquerade-2026
+  - univla-2025
+  - r3m-2022
+  - mvp-2022
+  - ego4d-2022
+  - ego4d-access-2026
+  - epic-kitchens-100-2020
+  - epic-kitchens-site-2026
+  - ego-exo4d-2023
+  - ego-exo4d-docs-2026
+  - hubego-v1-2026
+  - hubego-card-2026
+  - humannet-ego-2026
+  - humannet-modelscope-2026
+  - humannet-2026
+  - egoverse-site-2026
+  - nymeria-2024
+  - nymeria-site-2026
+  - hot3d-2024
+  - hot3d-toolkit-2026
+  - hd-epic-2025
+  - hd-epic-site-2025
+  - egodex-repo
+  - egocentric-10k-2025
+  - egocentric-100k-2025
+  - egoverse-2026
+  - human-1m-100k-2026
+  - egomimic-2024
+  - human-policy-2025
+  - emma-2025
+  - egohumanoid-2026
+  - gr00t-2-whitepaper-2026
+  - egozero-2025
+  - zeromimic-2025
+  - egovla-2025
+  - ego-cevr-2026
+  - humanscale-2026
+  - edpb-smart-glasses-2026
+  - yadav-head-cameras-2026
+seeAlso:
+  - "data-hardware/datasets"
+  - "data-hardware/data-bottleneck"
+  - "manipulation/cross-embodiment"
+  - "frontier/generalization"
+---
+
+<Term id="egocentric-video">Egocentric video</Term> is first-person video of people working, filmed from head cameras or smart glasses and used as robot training data. It captures hands, objects and head motion in real homes and workplaces. It contains no robot actions and no contact force, so software or extra sensors must supply them <Cite id="forceband-2026" />.
+
+<Image id="egozero-smart-glasses-2025" />
+
+## Cameras record motion, and software estimates the hands
+
+A head camera records the scene and, once its path is reconstructed, the wearer's head motion. Meta's first Project Aria glasses weigh about 75 grams and carry a color camera, two tracking cameras, two eye-tracking cameras and motion sensors <Cite id="project-aria-2023" />. Aria Gen 2 has four tracking cameras, tracks hands on the device and records for six to eight hours <Cite id="aria-gen-2-hardware-2026" />.
+
+Apple recorded EgoDex with Vision Pro headsets, which track the head, upper body and finger joints alongside 30-frame-per-second video <Cite id="egodex-2025" />. Physical Intelligence adds a small camera on each wrist. They improved transfer on two of its four tasks <Cite id="human-to-robot-emergence-2025" />.
+
+Hand positions remain estimates. EgoDex warns that its labels can be wrong when hands are heavily hidden or moving very fast <Cite id="egodex-2025" />. In the EgoWild2Dex reaching test, a tracker worn on each hand cut the median fingertip error from 4.21 to 0.66 centimeters <Cite id="egowild2dex-2026" />.
+
+## Force and hidden fingers are missing
+
+Video gives no reading of how hard a hand presses, and annotators cannot reliably label force afterward. FEEL therefore pairs Aria video with pressure gloves, for about 3 million frames of kitchen work <Cite id="feel-2026" />. OpenTouch adds 5.1 hours of first-person video with full-hand [touch](/data-hardware/tactile-sensing/) <Cite id="opentouch-2025" />.
+
+After calibration, ForceBand leaves the fingers bare and estimates force from muscle signals at the wrist. A UR5 arm trained on its human demonstrations, with a fixed camera, squeezed objects correctly in 72 of 80 trials. Predicting gripper width instead of force managed 6 of 80 <Cite id="forceband-2026" />.
+
+Hands also differ from grippers. Because the openness of a hand holding an object is hard to judge, Physical Intelligence learns gripper commands from robot data alone <Cite id="human-to-robot-emergence-2025" />.
+
+## Three routes turn video into robot examples
+
+The most direct route treats the human wrist as the robot's. Software recovers the camera's path, uses it to separate hand motion from head motion, and outputs an <Term id="action-chunking">action chunk</Term> in nearly the same format a robot records <Cite id="human-to-robot-emergence-2025" />. EgoScale also [retargets](/rl-sim2real/motion-retargeting/) the fingers to a robot hand's joints <Cite id="egoscale-2026" />.
+
+A second route edits the picture. Masquerade paints out the person's arms and draws in a robot's, but it discards frames with fast motion or heavy occlusion because hand tracking fails there <Cite id="masquerade-2026" />.
+
+A third route needs no hand tracking. UniVLA learns [latent actions](/manipulation/cross-embodiment/#latent-actions-need-no-robot-labels), codes for what changed between frames, from robot data and Ego4D <Cite id="univla-2025" />. R3M <Cite id="r3m-2022" /> and MVP <Cite id="mvp-2022" /> use such footage only to pretrain the vision encoder. [Video world models](/world-models/generative-video/) learn to predict the next frames.
+
+## Released collections now reach 200,000 hours
+
+Two openly licensed releases hold about 100,000 hours each, against Ego4D's 3,670 in 2022. Egocentric-100K lists only 456-by-256-pixel video and camera calibration, while Human-1M-100K adds head pose, 21 points per hand and timed captions. HumanNet Ego, posted in November 2026, is larger, but only about 10,000 hours are open without an application, and its card names no license. Its parent corpus includes crawled web video <Cite id="humannet-2026" />. The [data market](/data-hardware/data-market/) guide covers what an hour costs.
+
+<ColumnComparison label="Compare video collections by" initial="Hours">
+
+| Collection | Hours | People | Labels | License |
+| --- | --- | --- | --- | --- |
+| Ego4D (2022) <Cite id="ego4d-2022" /> | 3,670 | 931 | Narration; gaze and 3D scans on parts | Signed agreement <Cite id="ego4d-access-2026" /> |
+| EPIC-KITCHENS-100 (2020) <Cite id="epic-kitchens-100-2020" /> | 100 | 37 | 90,000 timed actions | CC BY-NC 4.0 <Cite id="epic-kitchens-site-2026" /> |
+| Ego-Exo4D (2023) <Cite id="ego-exo4d-2023" /> | 221 first-person <Cite id="ego-exo4d-docs-2026" /> | 740 | Gaze, body and hand pose, expert commentary | Own agreement <Cite id="hubego-v1-2026" /> |
+| Nymeria (2024) <Cite id="nymeria-2024" /> | 300 | 264 | Full-body motion, gaze, narration | CC BY-NC 4.0 <Cite id="nymeria-site-2026" /> |
+| HOT3D (2024) <Cite id="hot3d-2024" /> | 13.9 | 19 | Motion-captured hands and objects | Own agreement <Cite id="hot3d-toolkit-2026" /> |
+| HD-EPIC (2025) <Cite id="hd-epic-2025" /> | 41 | 9 | 59,000 fine actions, gaze, 3D kitchens | CC BY-NC 4.0 <Cite id="hd-epic-site-2025" /> |
+| EgoDex (2025) <Cite id="egodex-2025" /> | 829 | Not stated | Head, upper body and finger pose, task text | CC BY-NC-ND <Cite id="egodex-repo" /> |
+| Egocentric-10K (2025) <Cite id="egocentric-10k-2025" /> | 10,000 | About 2,100, from the card's mean of 4.68 hours each | None listed | Apache 2.0 |
+| Egocentric-100K (2025) <Cite id="egocentric-100k-2025" /> | 100,405 | 14,228 <Cite id="humanscale-2026" /> | None listed | Apache 2.0 |
+| EgoVerse (2026) <Cite id="egoverse-2026" /> | 1,362 in the paper, 4,003 on its site <Cite id="egoverse-site-2026" /> | 2,087 | Head and hand pose, task text | None stated in the paper |
+| Human-1M-100K (2026) <Cite id="human-1m-100k-2026" /> | 100,000 | 41,288 | Head and hand pose, timed captions | CC BY 4.0 |
+| HubEgo-100K, first three releases (2026) <Cite id="hubego-card-2026" /> | 30,120 | 24,333 | Motion-sensor data, machine-written captions <Cite id="hubego-v1-2026" /> | CC BY 4.0 |
+| HumanNet Ego (2026) <Cite id="humannet-ego-2026" /> | About 200,000 on ModelScope, by application <Cite id="humannet-modelscope-2026" />; about 10,000 on Hugging Face | Not stated | Text and motion labels in the parent corpus | None named |
+
+</ColumnComparison>
+
+## Human video helps most when robot data anchors it
+
+Each row is a separate hardware test, so gains cannot be ranked across rows. For Humanoid Policy, π0.5 and EgoHumanoid, the human video showed the test conditions and the robot data did not.
+
+| System and robot | Test | Without human video | With it |
+| --- | --- | --- | --- |
+| EgoMimic, two-arm ViperX <Cite id="egomimic-2024" /> | Shirt folding, 40 trials | 73% | 88% |
+| Humanoid Policy, Unitree H1 <Cite id="human-policy-2025" /> | Four skills in conditions missing from robot data, 170 trials | 59 successes | 101 successes |
+| EMMA, mobile two-arm robot <Cite id="emma-2025" /> | Handing over wine, 50 trials | 52%, using an hour of mobile teleoperation | 82%, using an hour of human data instead |
+| π0.5, mobile two-arm robot <Cite id="human-to-robot-emergence-2025" /> | Spice rack in a kitchen filmed only by people, 20 to 40 trials | 32% | 71% |
+| EgoHumanoid, Unitree G1 <Cite id="egohumanoid-2026" /> | Four walking and handling tasks in scenes filmed only by people, 20 trials each | 31% average score | 82% average score |
+| GR00T 2, two-handed Dexter <Cite id="gr00t-2-whitepaper-2026" /> | 72 tasks new to the robot, 216 trials, company-reported | 18% | 41% |
+
+Human video can also work alone. EgoZero learned from 100 Aria recordings per task and completed 74 of 105 trials across seven tasks on a Franka arm <Cite id="egozero-2025" />. ZeroMimic learned skills from EPIC-KITCHENS, added a ready-made grasp planner and succeeded in 71.9% of its real Franka tests <Cite id="zeromimic-2025" />. EgoVLA scored 0% on every task of a simulated humanoid benchmark until fine-tuned on robot data <Cite id="egovla-2025" />.
+
+Precise grasps fail first. Trained on human data alone, EgoHumanoid pushed a cart into position every time but grasped the toy in only 5% of trials. Robot data raised that to 60% <Cite id="egohumanoid-2026" />.
+
+Prior robot training and matched scenes set the limits. Physical Intelligence found no benefit from human video when the model had seen little varied robot data <Cite id="human-to-robot-emergence-2025" />. In EgoVerse's three-robot study, human video raised scores by up to 30%, though one robot got worse at bagging groceries. Eight hours of varied video did little without some filmed in the robot's own scene <Cite id="egoverse-2026" />. EgoScale saw [steady gains up to 20,000 hours](/frontier/generalization/#egoscales-law-holds-from-1k-to-20k-hours-of-human-video) <Cite id="egoscale-2026" />.
+
+Robot video can still teach more per hour. In Ego-CEVR, ten extra hours of human video raised an AgiBot robot's success at pouring water from 60% to 75%. Ten hours from robot head cameras raised it to 95%; two other tasks ranked alike <Cite id="ego-cevr-2026" />. HumanScale found about 20% lower error on unseen tasks from 5,000 human hours than from 5,000 robot hours, but only in offline action prediction. Its hardware trials had no robot-pretrained model to compare <Cite id="humanscale-2026" />.
+
+## Workplace recording raises consent problems
+
+The European Data Protection Board said in October 2026 that smart glasses at work may raise concerns about employee monitoring and confidential information. It also told makers of glasses and apps that consent collected after a recording is not valid, and that AI training on bystanders' data is particularly hard to justify as a legitimate interest. It did not address dataset collectors <Cite id="edpb-smart-glasses-2026" />.
+
+Twenty workers at two factories near Delhi told openDemocracy in 2026 that they were asked to wear head cameras but not told why. The vendor's pitch deck said workers "opt in voluntarily"; it did not respond to the outlet <Cite id="yadav-head-cameras-2026" />.

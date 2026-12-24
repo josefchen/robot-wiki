@@ -73,11 +73,11 @@ function Section({
   // Unnamed, so no landmark: a table region here borrows this heading, and two
   // regions with one name fail landmark-unique.
   return (
-    <section id={id} data-profile-section={id} className="mt-16 scroll-mt-24 sm:mt-20">
+    <section id={id} data-profile-section={id} className="mt-16 scroll-mt-24">
       <h2 id={`${id}-heading`} className="section-h2">
         {section.title}
       </h2>
-      <p className="mt-3 max-w-[44rem] font-sans text-[16px] leading-[1.6] text-text">{lead}</p>
+      <p className="section-lead mt-3">{lead}</p>
       {children}
     </section>
   );
@@ -94,7 +94,7 @@ export default async function CompanyProfilePage({ params }: { params: Params })
   return (
     <div
       data-page-frame="frame:map"
-      className="mx-auto w-full max-w-[84rem] px-6 pt-8 pb-24 sm:pt-12 md:px-8 lg:px-12"
+      className="sheet sheet-wide sheet-masthead"
     >
       <script
         type="application/ld+json"

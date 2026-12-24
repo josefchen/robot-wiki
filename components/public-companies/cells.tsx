@@ -43,8 +43,8 @@ export function StaticTable({
 }) {
   return (
     <TableScroll labelledBy={captionId} className={cx('relative [container-type:inline-size]', className)}>
-      <table className={cx('booktabs', minWidth)}>
-        <caption id={captionId}>
+      <table data-row-rules="" className={cx('booktabs', minWidth)}>
+        <caption id={captionId} data-table-note="">
           <span className="sticky left-0 block max-w-[100cqw]">{caption}</span>
         </caption>
         <thead>
@@ -71,10 +71,10 @@ export function StaticTable({
   );
 }
 
-/** A small mono word after a value: "reported". */
+/** A small word after a value: "reported". */
 export function Mark({ children }: { children: string }) {
   return (
-    <span data-mark={children} className="ml-1.5 whitespace-nowrap font-mono text-[12px] text-text-dim">
+    <span data-mark={children} className="ml-2 whitespace-nowrap font-sans text-[13px] text-text-dim">
       {children}
     </span>
   );
@@ -86,7 +86,7 @@ export function SecondLine({ children }: { children: ReactNode }) {
 
 /** A value the data does not know, set dim and unbroken. */
 export function Unknown({ children }: { children: string }) {
-  return <span className="whitespace-nowrap font-sans text-[13px] text-text-dim">{children}</span>;
+  return <span className="whitespace-nowrap font-sans text-text-dim">{children}</span>;
 }
 
 export function isUnknown(text: string): boolean {
@@ -113,7 +113,7 @@ export function SourceLink({ url, title }: { url: string; title: string }) {
       title={title}
       target="_blank"
       rel="noopener"
-      className="whitespace-nowrap text-text underline decoration-1 underline-offset-2"
+      className="ink-link whitespace-nowrap"
     >
       {sourceHost(url)}
     </a>
@@ -139,7 +139,7 @@ export function SourceLines({ sources }: { sources: readonly CellSource[] }) {
 
 export function SourceCell({ sources }: { sources: readonly CellSource[] }) {
   return (
-    <td className="text-[13px]">
+    <td>
       <SourceLines sources={sources} />
     </td>
   );

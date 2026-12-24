@@ -97,7 +97,7 @@ function RoundRow({ round, anchored }: { round: FundingEvent; anchored: boolean 
       <AmountCell event={round} />
       <TextCell>{round.round}</TextCell>
       <TextCell className={VALUATION_WIDTH}>{round.valuation}</TextCell>
-      <td className={cx(LEADS_WIDTH, round.leadInvestors.length > 0 ? 'text-text' : 'text-[13px] text-text-dim')}>
+      <td className={cx(LEADS_WIDTH, round.leadInvestors.length > 0 ? 'text-text' : 'text-text-dim')}>
         {round.leadUnconfirmed && round.leadInvestors.length === 0 ? (
           // No named lead and an unconfirmed one: say so once, not "none named" beside it.
           <span data-mark="lead unconfirmed" className="whitespace-nowrap font-sans text-[12px]">
@@ -112,7 +112,7 @@ function RoundRow({ round, anchored }: { round: FundingEvent; anchored: boolean 
       </td>
       <td className={cx(NOTES_WIDTH, 'text-text')}>
         {round.whatTheyBuild === 'not disclosed' ? (
-          <span className="text-[13px] text-text-dim">not disclosed</span>
+          <span className="text-text-dim">not disclosed</span>
         ) : (
           round.whatTheyBuild
         )}
@@ -358,7 +358,7 @@ function UkEuropeRow({ round }: { round: FundingEvent }) {
       />
       <AmountCell event={round} />
       <TextCell>{round.round}</TextCell>
-      <td className={round.leadInvestors.length > 0 ? 'text-text' : 'text-[13px] text-text-dim'}>
+      <td className={round.leadInvestors.length > 0 ? 'text-text' : 'text-text-dim'}>
         {leadsText(round)}
       </td>
       <TextCell>{round.whatTheyBuild}</TextCell>

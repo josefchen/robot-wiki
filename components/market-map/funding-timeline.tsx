@@ -137,7 +137,7 @@ export function FundingTimeline({ companies, selectedId, onSelect }: FundingTime
                   focusRow(next);
                 }}
                 className={cx(
-                  'grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-0.5 py-2.5 pr-1 pl-2 text-left font-sans text-[14px] leading-5 transition-colors duration-150 sm:grid-cols-[6.5rem_minmax(0,1fr)_10rem_9rem]',
+                  'grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-0.5 py-3 pr-1 pl-2 text-left font-sans text-[14px] leading-5 transition-colors duration-150 sm:grid-cols-[6.5rem_minmax(0,1fr)_10rem_9rem]',
                   'focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-[-1px] focus-visible:outline-ink',
                 )}
               >

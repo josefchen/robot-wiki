@@ -69,7 +69,7 @@ citations:
   - fcc-da-26-1181
   - wensing-cheetah-actuator-2017
   - agiloped-2025
-  - harmonic-drive-csf-catalog-2026
+  - harmonic-drive-csf-catalog-2025
   - taxel-placement-2026
 seeAlso:
   - "frontier/dexterity"
@@ -99,7 +99,7 @@ Robot-learning hardware is what a learned policy runs on: arms, [humanoids](/fro
 
 ## The cheapest learning arm is 3D printed
 
-The SO-101 has five arm joints and a gripper. LeRobot records their positions while an operator steers a leader arm, then replays the demonstration on the follower <Cite id="lerobot-docs-2026" />. Recording by hand needs a second arm as the leader.
+The SO-101 has five arm joints and a gripper. [LeRobot](/data-hardware/lerobot/) records their positions while an operator steers a leader arm, then replays the demonstration on the follower <Cite id="lerobot-docs-2026" />. Recording by hand needs a second arm as the leader.
 
 | Arm or rig | Listed price | Notes |
 | --- | --- | --- |
@@ -162,7 +162,7 @@ A 100 to 1 gearbox takes 100 motor turns for one joint revolution. At the joint,
 | --- | --- | --- |
 | One planetary stage | 5.8 to 1 | MIT Cheetah legs: impacts push the leg back, and foot forces come from motor currents with no force sensor <Cite id="wensing-cheetah-actuator-2017" /> |
 | Two planetary stages | 36 to 1 | Every joint of the AGILOped humanoid <Cite id="agiloped-2025" /> |
-| Strain wave | 30 to 160 | Compact, no backlash; one 100 to 1 model takes up to 4.5 newton-meters at the output before its motor side turns <Cite id="harmonic-drive-csf-catalog-2026" /> |
+| Strain wave | 30 to 160 | Compact, no backlash; one 100 to 1 model takes up to 4.5 newton-meters at the output before its motor side turns <Cite id="harmonic-drive-csf-catalog-2025" /> |
 
 Under load, a geared motor's speed follows its torque-speed curve <Cite id="modern-robotics-2017" />.
 
@@ -194,13 +194,13 @@ ORCA publishes [printable hand parts](/data-hardware/open-source-robotics/#what-
 
 A policy that needs fingertip pressure cannot get it from DROID's three camera views and <Term id="proprioception">joint readings</Term> alone <Cite id="droid-2024" />. AgiBot World records contact with [visuotactile sensors](/data-hardware/tactile-sensing/) <Cite id="agibot-world-2025" />.
 
-Chris Paxton of Agility Robotics argues that touch matters more for multi-fingered hands than for grippers, because fingers hide the contacts cameras would observe <Cite id="paxton-iros-2026" />.
+Chris Paxton of Agility Robotics argues that touch matters more for multi-fingered hands than for [grippers](/data-hardware/robot-hands-and-grippers/), because fingers hide the contacts cameras would observe <Cite id="paxton-iros-2026" />.
 
 A hand turning an object repeatedly touches some places more than others. On the simulated XHand1, keeping sensors at those places gave rotation performance comparable to a denser, evenly spaced layout. Simulated grasp-and-lift trials on Allegro and Sharpa favored wider coverage when given the largest sensor budget <Cite id="taxel-placement-2026" />.
 
 ## Onboard compute caps the control rate
 
-The onboard computer caps how often a policy can act. VLA-Perf's analytical model predicts that π0 runs 19.0 times a second on Jetson Thor, 32.2 on an RTX 4090, and 314.4 on a B100 GPU <Cite id="vla-perf-2026" /> ([real-time execution](/manipulation/realtime-execution)).
+The [onboard computer](/data-hardware/robot-computers/) caps how often a policy can act. VLA-Perf's analytical model predicts that π0 runs 19.0 times a second on Jetson Thor, 32.2 on an RTX 4090, and 314.4 on a B100 GPU <Cite id="vla-perf-2026" /> ([real-time execution](/manipulation/realtime-execution)).
 
 | Platform | What it offers |
 | --- | --- |
@@ -216,4 +216,4 @@ The onboard computer caps how often a policy can act. VLA-Perf's analytical mode
 
 <HardwarePriceLadder className="my-6" />
 
-Since July 2026, the FCC's Covered List has blocked new US authorization for foreign-made mobile robots, including humanoids and quadrupeds; robots already authorized can still be sold <Cite id="fcc-covered-list-robots-2026" />. The FCC grants exemptions case by case <Cite id="fcc-da-26-1130" />. Husqvarna's followed conditional Department of War approval <Cite id="fcc-da-26-957" />, and another covered ATI Motors' Sherpa Mecha <Cite id="fcc-da-26-1181" />.
+Since July 2026, the FCC's Covered List has blocked new US authorization for foreign-made mobile robots, including humanoids and [quadrupeds](/frontier/quadruped-robots/); robots already authorized can still be sold <Cite id="fcc-covered-list-robots-2026" />. The FCC grants exemptions case by case <Cite id="fcc-da-26-1130" />. Husqvarna's followed conditional Department of War approval <Cite id="fcc-da-26-957" />, and another covered ATI Motors' Sherpa Mecha <Cite id="fcc-da-26-1181" />.

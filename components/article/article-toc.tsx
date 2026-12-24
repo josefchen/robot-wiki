@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { FoldMarker } from '@/components/ui/fold';
 import type { OutlineItem } from '@/lib/article-outline';
 
 type ArticleTocProps = {
@@ -127,7 +128,10 @@ export function ArticleToc({ items: initial, startId }: ArticleTocProps) {
         {list}
       </nav>
       <details className="article-contents">
-        <summary data-brand-control-id="control:secondary-action">Contents</summary>
+        <summary data-brand-control-id="control:secondary-action">
+          <FoldMarker />
+          Contents
+        </summary>
         <nav aria-label="Contents">{list}</nav>
       </details>
     </div>

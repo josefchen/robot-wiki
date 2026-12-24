@@ -395,7 +395,7 @@ export function SearchInterface({
         >
           Search the wiki
         </label>
-        <div className="flex items-stretch gap-1.5">
+        <div className="flex items-stretch gap-2">
           <input
             data-brand-control-id="control:input"
             id="search-page-input"
@@ -456,7 +456,7 @@ export function SearchInterface({
       {status === 'idle' ? (
         <div data-search-idle-hint className="max-w-[72ch] font-sans text-base leading-relaxed">
           <span>Paste a source link or a title in quotes to find the passages that cite it.</span>
-          <div className="mt-3 flex flex-col items-start gap-x-5 sm:flex-row sm:flex-wrap" role="group" aria-label="Example searches">
+          <div className="mt-3 flex flex-col items-start gap-x-6 sm:flex-row sm:flex-wrap" role="group" aria-label="Example searches">
             {[
               ['Temporal ensembling', 'temporal ensembling'],
               ['Kalman’s 1960 paper', '10.1115/1.3662552'],
@@ -501,7 +501,7 @@ export function SearchInterface({
       ) : null}
 
       {(status === 'searching' || status === 'done') && !siteEmpty ? (
-        <div ref={resultsRef} className="mt-8 space-y-10">
+        <div ref={resultsRef} className="mt-8 space-y-12">
           {settled && result?.paperTitle && (result.titleMatchId || result.sourceUrl) ? (
             <p className="max-w-prose text-base leading-relaxed text-text">
               {!result.sourceUrl && result.paperTitle + ' '}
@@ -520,7 +520,7 @@ export function SearchInterface({
           {!(hasRound && settled && !proseFailed && !hits.length) && <ResultsGroup
             id="prose"
             heading={citationKey ? 'Citing articles' : 'Wiki pages'}
-            count={status === 'done' && !citationKey ? hits.length : undefined}
+            count={status === 'done' && !citationKey && !proseFailed ? hits.length : undefined}
             note={proseNote}
             noteIsError={proseFailed}
             loading={status === 'searching' && hits.length === 0}
@@ -585,7 +585,7 @@ export function SearchInterface({
           {!citationKey && !(settled && !structuredFailed && !structuredAll.length && hasFindings) && <ResultsGroup
             id="structured"
             heading="Companies, methods and datasets"
-            count={status === 'done' ? structuredHits.length : undefined}
+            count={status === 'done' && !structuredFailed ? structuredHits.length : undefined}
             note={
               !settled || structuredHits.length > 0 ? undefined : structuredFailed ? (
                 'Results for companies, methods and datasets could not be loaded.'
@@ -639,7 +639,7 @@ export function SearchInterface({
                             re-pointed at the title/label wrapper. */}
                         <span
                           data-entity-title
-                          className="font-sans text-[15px] font-medium text-text decoration-1 underline-offset-[3px] group-hover:underline group-focus-visible:underline"
+                          className="font-sans text-base font-medium text-text decoration-1 underline-offset-[3px] group-hover:underline group-focus-visible:underline"
                         >
                           {entry.title}
                         </span>

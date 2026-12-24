@@ -1,13 +1,13 @@
 WEBVTT
 
 00:00:00.000 --> 00:00:03.000
-An object moves back and forth as time runs left to right, and the dashed line marks its true position.
+The dashed line marks the object's true position over time.
 
 00:00:03.000 --> 00:00:06.000
-A noisy sensor reports the object's position as dots, and about one time in five it reports nothing.
+Dots are noisy sensor readings, and some are missing.
 
 00:00:06.000 --> 00:00:12.500
 The filter's estimate, the solid line, stays close to the true position, and the shaded band shows how unsure it is.
 
 00:00:12.500 --> 00:00:16.000
-While readings are missing the filter grows less sure and its band widens, which tells a robot to trust the estimate less.
+Without readings, the filter grows less sure and its band widens.

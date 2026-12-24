@@ -59,10 +59,13 @@ import { ADDITIONS as MANIPULATION_B_ADDITIONS } from './citation-additions/mani
 import { ADDITIONS as RL_SIM2REAL_ADDITIONS } from './citation-additions/rl-sim2real.ts';
 import { ADDITIONS as WORLD_MODELS_ADDITIONS } from './citation-additions/world-models.ts';
 import { ADDITIONS as DATA_HARDWARE_ADDITIONS } from './citation-additions/data-hardware.ts';
+import { ADDITIONS as DEC23_HARDWARE_ADDITIONS } from './citation-additions/dec23-hardware.ts';
 import { ADDITIONS as CLASSICAL_ADDITIONS } from './citation-additions/classical.ts';
 import { ADDITIONS as FRONTIER_ADDITIONS } from './citation-additions/frontier.ts';
 import { ADDITIONS as ADJACENT_ADDITIONS } from './citation-additions/adjacent.ts';
 import { ADDITIONS as GLOSSARY_ADDITIONS } from './citation-additions/glossary.ts';
+import { ADDITIONS as DEC23_FIELD_ADDITIONS } from './citation-additions/dec23-field.ts';
+import { ADDITIONS as DEC23_TOP_PAGES_ADDITIONS } from './citation-additions/dec23-top-pages.ts';
 
 export type { Citation } from './schemas/citation.ts';
 
@@ -236,6 +239,7 @@ export const CITATIONS: Citation[] = [
     title: 'Real-Time Execution of Action Chunking Flow Policies',
     authors: ['Kevin Black', 'Manuel Y. Galliker', 'Sergey Levine'],
     year: 2025,
+    venue: 'arXiv preprint (NeurIPS 2025)',
     arxiv: '2506.07339',
     url: 'https://arxiv.org/abs/2506.07339',
     type: 'paper',
@@ -829,6 +833,7 @@ export const CITATIONS: Citation[] = [
       'Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success',
     authors: ['Moo Jin Kim', 'Chelsea Finn', 'Percy Liang'],
     year: 2025,
+    venue: 'arXiv preprint (RSS 2025)',
     arxiv: '2502.19645',
     url: 'https://arxiv.org/abs/2502.19645',
     type: 'paper',
@@ -2017,7 +2022,7 @@ export const CITATIONS: Citation[] = [
     title: 'The Unity of Reasoning and Action: AGIBOT Unveils Genie Operator-2 (GO-2) Next-Gen Embodied Foundation Model',
     authors: ['AgiBot'],
     year: 2026,
-    url: 'https://www.agibot.com/article/231/detail/56.html',
+    url: 'https://agibot.com/news/newsroom/the-unity-of-reasoning-and-action-agibot-56',
     type: 'press',
   },
   {
@@ -4471,7 +4476,7 @@ export const CITATIONS: Citation[] = [
     authors: ['Oliver Cameron'],
     year: 2025,
     venue: 'Odyssey',
-    url: 'https://odyssey.ml/introducing-odyssey-2',
+    url: 'https://odyssey.systems/introducing-odyssey-2',
     type: 'blog',
   },
   {
@@ -5686,7 +5691,7 @@ export const CITATIONS: Citation[] = [
     ],
     year: 2009,
     venue: 'ICRA 2009',
-    url: 'https://www.ri.cmu.edu/publications/chomp-gradient-optimization-techniques-for-efficient-motion-planning/',
+    url: 'https://publications.ri.cmu.edu/chomp-gradient-optimization-techniques-for-efficient-motion-planning',
     type: 'paper',
   },
   {
@@ -6625,7 +6630,7 @@ export const CITATIONS: Citation[] = [
       "Figure AI's Helix-02 Robots Complete Full 8-Hour Autonomous Shifts as Humanoid Race Intensifies",
     authors: ['Kyle Belmonte'],
     year: 2026,
-    url: 'https://www.techtimes.com/articles/316632/20260514/figure-ais-helix-02-robots',
+    url: 'https://www.techtimes.com/articles/316632/20260514/figure-ais-helix-02-robots-complete-full-8-hour-autonomous-shifts-humanoid-race-intensifies.htm',
     type: 'press',
   },
   {
@@ -9104,11 +9109,11 @@ export const CITATIONS: Citation[] = [
     // Ocado Intelligent Automation, the division selling Ocado's
     // grid-based automated warehouse technology beyond grocery.
     id: 'ocado-oia-2026',
-    title: 'Ocado Intelligent Automation',
+    title: 'Ecommerce, Fulfillment & Automation Solutions',
     authors: ['Ocado Group'],
     year: 2026,
-    venue: 'Ocado Group, as of 2026-08-22',
-    url: 'https://ocadointelligentautomation.com/',
+    venue: 'Ocado Group, as of 2026-12-23',
+    url: 'https://solutions.ocadogroup.com/en-us/',
     type: 'docs',
   },
   {
@@ -9642,6 +9647,7 @@ export const CITATIONS: Citation[] = [
     title: 'A Comparison of Action Spaces for Learning Manipulation Tasks',
     authors: ['Patrick Varin', 'Lev Grossman', 'Scott Kuindersma'],
     year: 2019,
+    venue: 'arXiv preprint (IROS 2019)',
     arxiv: '1908.08659',
     url: 'https://arxiv.org/abs/1908.08659',
     type: 'paper',
@@ -9666,6 +9672,7 @@ export const CITATIONS: Citation[] = [
     title: 'BEAST: Efficient Tokenization of B-Splines Encoded Action Sequences for Imitation Learning',
     authors: ['Hongyi Zhou', 'Weiran Liao', 'Xi Huang', 'Yucheng Tang', 'Fabian Otto', 'Xiaogang Jia', 'Xinkai Jiang', 'Simon Hilber', 'Ge Li', 'Qian Wang', 'Ömer Erdinç Yağmurlu', 'Nils Blank', 'Moritz Reuss', 'Rudolf Lioutikov'],
     year: 2025,
+    venue: 'arXiv preprint (NeurIPS 2025)',
     arxiv: '2506.06072',
     url: 'https://arxiv.org/abs/2506.06072',
     type: 'paper',
@@ -9676,6 +9683,7 @@ export const CITATIONS: Citation[] = [
     title: 'Behavior Generation with Latent Actions',
     authors: ['Seungjae Lee', 'Yibin Wang', 'Haritheja Etukuru', 'H. Jin Kim', 'Nur Muhammad Mahi Shafiullah', 'Lerrel Pinto'],
     year: 2024,
+    venue: 'arXiv preprint (ICML 2024)',
     arxiv: '2403.03181',
     url: 'https://arxiv.org/abs/2403.03181',
     type: 'paper',
@@ -10259,6 +10267,7 @@ export const CITATIONS: Citation[] = [
     title: 'VLA Knows Its Limits: Adaptive Execution Horizons for Robot Policies',
     authors: ['Haoxuan Wang', 'Gengyu Zhang', 'Yan Yan', 'Ramana Rao Kompella', 'Gaowen Liu'],
     year: 2026,
+    venue: 'arXiv preprint (ECCV 2026)',
     arxiv: '2602.21445',
     url: 'https://arxiv.org/abs/2602.21445',
     type: 'paper',
@@ -10267,10 +10276,11 @@ export const CITATIONS: Citation[] = [
   {
     id: 'pace-2026',
     title: 'PACE: Phase-Aware Chunk Execution for Robot Policies with Action Chunking',
-    authors: ['Junnan Nie', 'Jiayi Li', 'Chenghao Liu', 'Junyi Lao', 'Jiachen Zhang', 'Tianle Zhang', 'Liang Lin', 'Songfang Huang'],
+    authors: ['Junnan Nie', 'Jiayi Li', 'Chenghao Liu', 'Junyi Lao', 'Jiachen Zhang', 'Tianle Zhang', 'Songfang Huang'],
     year: 2026,
+    venue: 'arXiv preprint (NeurIPS 2026)',
     arxiv: '2606.00537',
-    url: 'https://arxiv.org/abs/2606.00537v3',
+    url: 'https://arxiv.org/abs/2606.00537v4',
     type: 'paper',
   },
   // moh-2025: added 2026-10-06.
@@ -10279,6 +10289,7 @@ export const CITATIONS: Citation[] = [
     title: 'Mixture of Horizons in Action Chunking',
     authors: ['Dong Jing', 'Gang Wang', 'Jiaqi Liu', 'Weiliang Tang', 'Zelong Sun', 'Yunchao Yao', 'Zhenyu Wei', 'Yunhui Liu', 'Zhiwu Lu', 'Mingyu Ding'],
     year: 2025,
+    venue: 'arXiv preprint (ICML 2026)',
     arxiv: '2511.19433',
     url: 'https://arxiv.org/abs/2511.19433',
     type: 'paper',
@@ -10314,6 +10325,7 @@ export const CITATIONS: Citation[] = [
     title: 'Real-Time Robot Execution with Masked Action Chunking',
     authors: ['Haoxuan Wang', 'Gengyu Zhang', 'Yan Yan', 'Yuzhang Shang', 'Ramana Rao Kompella', 'Gaowen Liu'],
     year: 2026,
+    venue: 'arXiv preprint (ICLR 2026)',
     arxiv: '2601.20130',
     url: 'https://arxiv.org/abs/2601.20130',
     type: 'paper',
@@ -10324,6 +10336,7 @@ export const CITATIONS: Citation[] = [
     title: 'Reinforcement Learning with Action Chunking',
     authors: ['Qiyang Li', 'Zhiyuan Zhou', 'Sergey Levine'],
     year: 2025,
+    venue: 'arXiv preprint (NeurIPS 2025)',
     arxiv: '2507.07969',
     url: 'https://arxiv.org/abs/2507.07969',
     type: 'paper',
@@ -10367,6 +10380,7 @@ export const CITATIONS: Citation[] = [
     title: 'Is Behavior Cloning All You Need? Understanding Horizon in Imitation Learning',
     authors: ['Dylan J. Foster', 'Adam Block', 'Dipendra Misra'],
     year: 2024,
+    venue: 'arXiv preprint (NeurIPS 2024)',
     arxiv: '2407.15007',
     url: 'https://arxiv.org/abs/2407.15007',
     type: 'paper',
@@ -10387,6 +10401,7 @@ export const CITATIONS: Citation[] = [
     title: 'Causal Confusion in Imitation Learning',
     authors: ['Pim de Haan', 'Dinesh Jayaraman', 'Sergey Levine'],
     year: 2019,
+    venue: 'arXiv preprint (NeurIPS 2019)',
     arxiv: '1905.11979',
     url: 'https://arxiv.org/abs/1905.11979',
     type: 'paper',
@@ -10397,6 +10412,7 @@ export const CITATIONS: Citation[] = [
     title: 'Fighting Copycat Agents in Behavioral Cloning from Observation Histories',
     authors: ['Chuan Wen', 'Jierui Lin', 'Trevor Darrell', 'Dinesh Jayaraman', 'Yang Gao'],
     year: 2020,
+    venue: 'arXiv preprint (NeurIPS 2020)',
     arxiv: '2010.14876',
     url: 'https://arxiv.org/abs/2010.14876',
     type: 'paper',
@@ -10417,6 +10433,7 @@ export const CITATIONS: Citation[] = [
     title: 'DART: Noise Injection for Robust Imitation Learning',
     authors: ['Michael Laskey', 'Jonathan Lee', 'Roy Fox', 'Anca Dragan', 'Ken Goldberg'],
     year: 2017,
+    venue: 'arXiv preprint (CoRL 2017)',
     arxiv: '1703.09327',
     url: 'https://arxiv.org/abs/1703.09327',
     type: 'paper',
@@ -10427,6 +10444,7 @@ export const CITATIONS: Citation[] = [
     title: 'Diffusion Meets DAgger: Supercharging Eye-in-hand Imitation Learning',
     authors: ['Xiaoyu Zhang', 'Matthew Chang', 'Pranav Kumar', 'Saurabh Gupta'],
     year: 2024,
+    venue: 'arXiv preprint (RSS 2024)',
     arxiv: '2402.17768',
     url: 'https://arxiv.org/abs/2402.17768',
     type: 'paper',
@@ -10437,6 +10455,7 @@ export const CITATIONS: Citation[] = [
     title: 'BC-Z: Zero-Shot Task Generalization with Robotic Imitation Learning',
     authors: ['Eric Jang', 'Alex Irpan', 'Mohi Khansari', 'Daniel Kappler', 'Frederik Ebert', 'Corey Lynch', 'Sergey Levine', 'Chelsea Finn'],
     year: 2022,
+    venue: 'arXiv preprint (CoRL 2021)',
     arxiv: '2202.02005',
     url: 'https://arxiv.org/abs/2202.02005',
     type: 'paper',
@@ -10497,6 +10516,7 @@ export const CITATIONS: Citation[] = [
     title: 'Difference-Aware Retrieval Policies for Imitation Learning',
     authors: ['Quinn Pfeifer', 'Ethan Pronovost', 'Paarth Shah', 'Khimya Khetarpal', 'Siddhartha Srinivasa', 'Abhishek Gupta'],
     year: 2026,
+    venue: 'arXiv preprint (ICLR 2026)',
     arxiv: '2606.09758',
     url: 'https://arxiv.org/abs/2606.09758',
     type: 'paper',
@@ -10608,6 +10628,7 @@ export const CITATIONS: Citation[] = [
     title: 'APT: Action Expert Pretraining Improves Instruction Generalization of Vision-Language-Action Policies',
     authors: ['Kechun Xu', 'Zhenjie Zhu', 'Anzhe Chen', 'Rong Xiong', 'Yue Wang'],
     year: 2026,
+    venue: 'arXiv preprint (CoRL 2026)',
     arxiv: '2606.12366',
     url: 'https://arxiv.org/abs/2606.12366',
     type: 'paper',
@@ -11192,6 +11213,7 @@ export const CITATIONS: Citation[] = [
     title: 'Text2Motion: From Natural Language Instructions to Feasible Plans',
     authors: ['Kevin Lin', 'Christopher Agia', 'Toki Migimatsu', 'Marco Pavone', 'Jeannette Bohg'],
     year: 2023,
+    venue: 'arXiv preprint (Autonomous Robots 2023)',
     arxiv: '2303.12153',
     url: 'https://arxiv.org/abs/2303.12153',
     type: 'paper',
@@ -11252,6 +11274,7 @@ export const CITATIONS: Citation[] = [
     title: 'CoT-VLA: Visual Chain-of-Thought Reasoning for Vision-Language-Action Models',
     authors: ['Qingqing Zhao', 'Yao Lu', 'Moo Jin Kim', 'Zipeng Fu', 'Zhuoyang Zhang', 'Yecheng Wu', 'Zhaoshuo Li', 'Qianli Ma', 'Song Han', 'Chelsea Finn', 'Ankur Handa', 'Ming-Yu Liu', 'Donglai Xiang', 'Gordon Wetzstein', 'Tsung-Yi Lin'],
     year: 2025,
+    venue: 'arXiv preprint (CVPR 2025)',
     arxiv: '2503.22020',
     url: 'https://arxiv.org/abs/2503.22020',
     type: 'paper',
@@ -11423,6 +11446,7 @@ export const CITATIONS: Citation[] = [
     title: 'ReinFlow: Fine-tuning Flow Matching Policy with Online Reinforcement Learning',
     authors: ['Tonghe Zhang', 'Chao Yu', 'Sichang Su', 'Yu Wang'],
     year: 2025,
+    venue: 'arXiv preprint (NeurIPS 2025)',
     arxiv: '2505.22094',
     url: 'https://arxiv.org/abs/2505.22094',
     type: 'paper',
@@ -11583,6 +11607,7 @@ export const CITATIONS: Citation[] = [
       'Mingyang Deng', 'He Li', 'Tianhong Li', 'Yilun Du', 'Kaiming He',
     ],
     year: 2026,
+    venue: 'arXiv preprint (NeurIPS 2026)',
     arxiv: '2602.04770',
     url: 'https://arxiv.org/abs/2602.04770',
     type: 'paper',
@@ -12675,7 +12700,7 @@ export const CITATIONS: Citation[] = [
     authors: ['Rosen Diankov'],
     year: 2010,
     venue: 'PhD thesis, Carnegie Mellon University Robotics Institute (CMU-RI-TR-10-29)',
-    url: 'https://www.ri.cmu.edu/publications/automated-construction-of-robotic-manipulation-programs/',
+    url: 'https://publications.ri.cmu.edu/automated-construction-of-robotic-manipulation-programs',
     type: 'paper',
   },
   // trac-ik-2015: added 2026-10-06.
@@ -12742,6 +12767,7 @@ export const CITATIONS: Citation[] = [
     title: 'Latent Action Diffusion for Cross-Embodiment Manipulation',
     authors: ['Erik Bauer', 'Elvis Nava', 'Robert K. Katzschmann'],
     year: 2025,
+    venue: 'arXiv preprint (ICRA 2026)',
     arxiv: '2506.14608',
     url: 'https://arxiv.org/abs/2506.14608',
     type: 'paper',
@@ -13564,6 +13590,7 @@ export const CITATIONS: Citation[] = [
     title: 'ROS-LLM: A ROS framework for embodied AI with task feedback and structured reasoning',
     authors: ['Christopher E. Mower', 'Yuhui Wan', 'Hongzhan Yu', 'Antoine Grosnit', 'Jonas Gonzalez-Billandon', 'Matthieu Zimmer', 'Jinlong Wang', 'Xinyu Zhang', 'Yao Zhao', 'Anbang Zhai', 'Puze Liu', 'Daniel Palenicek', 'Davide Tateo', 'Cesar Cadena', 'Marco Hutter', 'Jan Peters', 'Guangjian Tian', 'Yuzheng Zhuang', 'Kun Shao', 'Xingyue Quan', 'Jianye Hao', 'Jun Wang', 'Haitham Bou-Ammar'],
     year: 2024,
+    venue: 'arXiv preprint (Nature Machine Intelligence 2026)',
     arxiv: '2406.19741',
     url: 'https://arxiv.org/abs/2406.19741',
     type: 'paper',
@@ -14584,6 +14611,7 @@ export const CITATIONS: Citation[] = [
     title: 'Reactive Task-Oriented Robot-Human Handovers via Generative Hypothesis Selection',
     authors: ['Carmen Scheidemann', 'Andreea Tulbure', 'Pascal Burkhard', 'Marco Hutter'],
     year: 2026,
+    venue: 'arXiv preprint (CoRL 2026)',
     arxiv: '2610.08003',
     url: 'https://arxiv.org/abs/2610.08003v2',
     type: 'paper',
@@ -16372,6 +16400,7 @@ export const CITATIONS: Citation[] = [
     title: 'NEEDLEWORK: Offline Rewriting of Robot Data with Verified Local Stitches',
     authors: ['Juntao Ren', 'Yifan Hou', 'Shuran Song'],
     year: 2026,
+    venue: 'arXiv preprint (ICLR 2027)',
     arxiv: '2610.02339',
     url: 'https://arxiv.org/abs/2610.02339',
     type: 'paper',
@@ -16853,6 +16882,7 @@ export const CITATIONS: Citation[] = [
     title: 'GenSim: Generating Robotic Simulation Tasks via Large Language Models',
     authors: ['Lirui Wang', 'Yiyang Ling', 'Zhecheng Yuan', 'Mohit Shridhar', 'Chen Bao', 'Yuzhe Qin', 'Bailin Wang', 'Huazhe Xu', 'Xiaolong Wang'],
     year: 2023,
+    venue: 'arXiv preprint (ICLR 2024)',
     arxiv: '2310.01361',
     url: 'https://arxiv.org/abs/2310.01361',
     type: 'paper',
@@ -16964,6 +16994,7 @@ export const CITATIONS: Citation[] = [
     title: 'SkillMimicGen: Automated Demonstration Generation for Efficient Skill Learning and Deployment',
     authors: ['Caelan Garrett', 'Ajay Mandlekar', 'Bowen Wen', 'Dieter Fox'],
     year: 2024,
+    venue: 'arXiv preprint (CoRL 2024)',
     arxiv: '2410.18907',
     url: 'https://arxiv.org/abs/2410.18907',
     type: 'paper',
@@ -17104,7 +17135,7 @@ export const CITATIONS: Citation[] = [
     title: 'Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture',
     authors: ['Mahmoud Assran', 'Quentin Duval', 'Ishan Misra', 'Piotr Bojanowski', 'Pascal Vincent', 'Michael Rabbat', 'Yann LeCun', 'Nicolas Ballas'],
     year: 2023,
-    venue: 'ICCV 2023',
+    venue: 'CVPR 2023',
     arxiv: '2301.08243',
     url: 'https://arxiv.org/abs/2301.08243',
     type: 'paper',
@@ -17205,6 +17236,7 @@ export const CITATIONS: Citation[] = [
     title: 'When Does LeJEPA Learn a World Model?',
     authors: ['David Klindt', 'Yann LeCun', 'Randall Balestriero'],
     year: 2026,
+    venue: 'arXiv preprint (NeurIPS 2026)',
     arxiv: '2605.26379',
     url: 'https://arxiv.org/abs/2605.26379',
     type: 'paper',
@@ -17325,14 +17357,15 @@ export const CITATIONS: Citation[] = [
     type: 'paper',
   },
   // hwm-2026: added 2026-10-06.
-  // arXiv API check 2026-10-04: first submitted 2026-04-03, 11 authors.
+  // arXiv API check 2026-10-04: first submitted 2026-04-03; v3 (October 2026) lists 10 authors.
   {
     id: 'hwm-2026',
     title: 'Hierarchical Planning with Latent World Models',
-    authors: ['Wancong Zhang', 'Basile Terver', 'Artem Zholus', 'Soham Chitnis', 'Harsh Sutaria', 'Mido Assran', 'Randall Balestriero', 'Amir Bar', 'Adrien Bardes', 'Yann LeCun', 'Nicolas Ballas'],
+    authors: ['Wancong Zhang', 'Basile Terver', 'Artem Zholus', 'Soham Chitnis', 'Harsh Sutaria', 'Mido Assran', 'Randall Balestriero', 'Amir Bar', 'Yann LeCun', 'Nicolas Ballas'],
     year: 2026,
+    venue: 'arXiv preprint (CoRL 2026)',
     arxiv: '2604.03208',
-    url: 'https://arxiv.org/abs/2604.03208v2',
+    url: 'https://arxiv.org/abs/2604.03208v3',
     type: 'paper',
   },
   // masked-world-models-2022: added 2026-10-06.
@@ -17426,6 +17459,7 @@ export const CITATIONS: Citation[] = [
     title: 'Sample-Efficient Reinforcement Learning with Stochastic Ensemble Value Expansion',
     authors: ['Jacob Buckman', 'Danijar Hafner', 'George Tucker', 'Eugene Brevdo', 'Honglak Lee'],
     year: 2018,
+    venue: 'arXiv preprint (NeurIPS 2018)',
     arxiv: '1807.01675',
     url: 'https://arxiv.org/abs/1807.01675',
     type: 'paper',
@@ -17663,7 +17697,7 @@ export const CITATIONS: Citation[] = [
     authors: ['World Labs'],
     year: 2025,
     venue: 'World Labs',
-    url: 'https://www.worldlabs.ai/blog/marble-world-model',
+    url: 'https://worldlabs.ai/blog/marble-world-model',
     type: 'blog',
   },
   // nvidia-wam-blog-2026: added 2026-10-06.
@@ -17822,7 +17856,7 @@ export const CITATIONS: Citation[] = [
     authors: ['World Labs'],
     year: 2026,
     venue: 'World Labs',
-    url: 'https://www.worldlabs.ai/blog/atlas',
+    url: 'https://worldlabs.ai/blog/atlas',
     type: 'blog',
   },
   // genesis-world-2026: added 2026-10-06 for world-models/generative-sim (Genesis World, 2026-10-08).
@@ -18513,6 +18547,7 @@ export const CITATIONS: Citation[] = [
     title: 'Trajectory Planning without Trajectory Data: A Manifold-Guided Approach',
     authors: ['Silong Yong', 'Anji Liu', 'Cunxi Dai', 'Carl Busart', 'Guanya Shi', 'Yilun Du', 'Katia Sycara', 'Yaqi Xie'],
     year: 2026,
+    venue: 'arXiv preprint (NeurIPS 2026)',
     arxiv: '2610.08863',
     url: 'https://arxiv.org/abs/2610.08863',
     type: 'paper',
@@ -18560,6 +18595,7 @@ export const CITATIONS: Citation[] = [
       'Yongfei Gu', 'Ye Tian', 'Ting Wu', 'Longwei Li', 'Chun Yuan', 'Ruoli Dai', 'Lei Han',
     ],
     year: 2026,
+    venue: 'arXiv preprint (CoRL 2026)',
     arxiv: '2608.16222',
     url: 'https://arxiv.org/abs/2608.16222',
     type: 'paper',
@@ -18715,6 +18751,7 @@ export const CITATIONS: Citation[] = [
     title: 'Datasheets for Datasets',
     authors: ['Timnit Gebru', 'Jamie Morgenstern', 'Briana Vecchione', 'Jennifer Wortman Vaughan', 'Hanna Wallach', 'Hal Daumé III', 'Kate Crawford'],
     year: 2018,
+    venue: 'arXiv preprint (Communications of the ACM 2021)',
     arxiv: '1803.09010',
     url: 'https://arxiv.org/abs/1803.09010',
     type: 'paper',
@@ -18880,6 +18917,7 @@ export const CITATIONS: Citation[] = [
     title: 'CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks',
     authors: ['Oier Mees', 'Lukas Hermann', 'Erick Rosete-Beas', 'Wolfram Burgard'],
     year: 2021,
+    venue: 'arXiv preprint (IEEE RA-L)',
     arxiv: '2112.03227',
     url: 'https://arxiv.org/abs/2112.03227',
     type: 'paper',
@@ -19057,13 +19095,13 @@ export const CITATIONS: Citation[] = [
     url: 'https://roboticsandautomationnews.com/2025/10/22/beijing-startup-noetix-robotics-launches-consumer-grade-humanoid-robot-at-1400/95731/',
     type: 'press',
   },
-  // nvidia-jetson-faq: added 2026-10-06 for data-hardware/hardware-taxonomy; fetched 2026-10-13 (HTTP 200).
+  // nvidia-jetson-faq: added 2026-10-06 for data-hardware/hardware-taxonomy; price table read 2026-12-24 (HTTP 200).
   {
     id: 'nvidia-jetson-faq',
     title: 'Jetson FAQ',
     authors: ['NVIDIA'],
     year: 'n.d.',
-    accessedOn: '2026-10-13',
+    accessedOn: '2026-12-24',
     venue: 'NVIDIA Developer',
     url: 'https://developer.nvidia.com/embedded/faq',
     type: 'docs',
@@ -19197,6 +19235,7 @@ export const CITATIONS: Citation[] = [
     title: 'CUPID: Curating Data your Robot Loves with Influence Functions',
     authors: ['Christopher Agia', 'Rohan Sinha', 'Jingyun Yang', 'Rika Antonova', 'Marco Pavone', 'Haruki Nishimura', 'Masha Itkina', 'Jeannette Bohg'],
     year: 2025,
+    venue: 'arXiv preprint (CoRL 2025)',
     arxiv: '2506.19121',
     url: 'https://arxiv.org/abs/2506.19121',
     type: 'paper',
@@ -19237,6 +19276,7 @@ export const CITATIONS: Citation[] = [
     title: 'Robot Learning on the Job: Human-in-the-Loop Autonomy and Learning During Deployment',
     authors: ['Huihan Liu', 'Soroush Nasiriany', 'Lance Zhang', 'Zhiyao Bao', 'Yuke Zhu'],
     year: 2022,
+    venue: 'arXiv preprint (RSS 2023)',
     arxiv: '2211.08416',
     url: 'https://arxiv.org/abs/2211.08416',
     type: 'paper',
@@ -19247,6 +19287,7 @@ export const CITATIONS: Citation[] = [
     title: 'AirExo-2: Scaling up Generalizable Robotic Imitation Learning with Low-Cost Exoskeletons',
     authors: ['Hongjie Fang', 'Chenxi Wang', 'Yiming Wang', 'Jingjing Chen', 'Shangning Xia', 'Jun Lv', 'Zihao He', 'Xiyan Yi', 'Yunhan Guo', 'Xinyu Zhan', 'Lixin Yang', 'Weiming Wang', 'Cewu Lu', 'Hao-Shu Fang'],
     year: 2025,
+    venue: 'arXiv preprint (CoRL 2025)',
     arxiv: '2503.03081',
     url: 'https://arxiv.org/abs/2503.03081',
     type: 'paper',
@@ -19277,6 +19318,7 @@ export const CITATIONS: Citation[] = [
     title: 'ForceMimic: Force-Centric Imitation Learning with Force-Motion Capture System for Contact-Rich Manipulation',
     authors: ['Wenhai Liu', 'Junbo Wang', 'Yiming Wang', 'Weiming Wang', 'Cewu Lu'],
     year: 2024,
+    venue: 'arXiv preprint (ICRA 2025)',
     arxiv: '2410.07554',
     url: 'https://arxiv.org/abs/2410.07554',
     type: 'paper',
@@ -20443,7 +20485,7 @@ export const CITATIONS: Citation[] = [
     authors: ['ESA'],
     year: 2026,
     venue: 'European Space Agency, Space Safety',
-    url: 'https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2026',
+    url: 'https://www.esa.int/articles/esa-space-environment-report-2026',
     type: 'docs',
   },
   // adras-j-deorbit-2026: added 2026-10-06; re-read 2026-10-14.
@@ -20880,7 +20922,7 @@ export const CITATIONS: Citation[] = [
   // Maryland, College Park.
   {
     id: 'dsp-2026',
-    title: 'Dexterity from Supervised Play',
+    title: 'PlayPolicy: Dexterity from Supervised Play',
     authors: ['Botao He', 'Yiming Dou', 'Yiannis Aloimonos', 'Jitendra Malik', 'Akash Sharma', 'Ruoshi Liu'],
     year: 2026,
     arxiv: '2610.22340',
@@ -21089,6 +21131,7 @@ export const CITATIONS: Citation[] = [
       'Joshua Aurand', 'Agon Serifi', 'Sammy Christen', 'Ruben Grandia', 'Espen Knoop', 'Marco Hutter', 'Moritz Bächer',
     ],
     year: 2026,
+    venue: 'arXiv preprint (CoRL 2026)',
     arxiv: '2610.18147',
     url: 'https://arxiv.org/abs/2610.18147',
     type: 'paper',
@@ -21137,6 +21180,7 @@ export const CITATIONS: Citation[] = [
     title: 'Active Generative Simulation: Meta-Learning What to Simulate for Sim-and-Real Policy Co-Training',
     authors: ['Liqian Ma', 'Vaibhav Saxena', 'Utkarsh Aashu Mishra', 'Shuo Cheng', 'Yongxin Chen', 'Danfei Xu'],
     year: 2026,
+    venue: 'arXiv preprint (CoRL 2026)',
     arxiv: '2610.19479',
     url: 'https://arxiv.org/abs/2610.19479',
     type: 'paper',
@@ -21202,6 +21246,7 @@ export const CITATIONS: Citation[] = [
     title: 'SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model',
     authors: ['Qiayuan Liao', 'Yiyang Shao', 'Junfeng Long', 'Kevin Zakka', 'Roberto Horowitz', 'Pieter Abbeel', 'Koushil Sreenath'],
     year: 2026,
+    venue: 'arXiv preprint (CoRL 2026)',
     arxiv: '2610.28480',
     url: 'https://arxiv.org/abs/2610.28480',
     type: 'paper',
@@ -21269,7 +21314,7 @@ export const CITATIONS: Citation[] = [
   // v2 21 Oct 2026.
   {
     id: 'ssio-2026',
-    title: 'Self-Supervised Inertial Odometry',
+    title: 'SSIO: Self-Supervised Inertial Odometry',
     authors: [
       'Yuheng Qiu',
       'Yutian Chen',
@@ -21338,6 +21383,7 @@ export const CITATIONS: Citation[] = [
       'Dhruv Shah',
     ],
     year: 2026,
+    venue: 'arXiv preprint (CoRL 2026)',
     arxiv: '2610.27387',
     url: 'https://arxiv.org/abs/2610.27387',
     type: 'paper',
@@ -21412,7 +21458,7 @@ export const CITATIONS: Citation[] = [
     authors: ['AgiBot'],
     year: 2026,
     venue: 'AgiBot press release, 2026-01-08',
-    url: 'https://www.agibot.com/article/231/detail/33.html',
+    url: 'https://agibot.com/news/newsroom/omdia-ranks-agibot-no-1-worldwide-in-hum-33',
     type: 'press',
   },
   {
@@ -21702,7 +21748,7 @@ export const CITATIONS: Citation[] = [
       "Dragomir Anguelov"
     ],
     "year": 2019,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (CoRL 2019)",
     "arxiv": "1910.05449",
     "url": "https://arxiv.org/abs/1910.05449",
     "type": "paper"
@@ -21721,7 +21767,7 @@ export const CITATIONS: Citation[] = [
       "Raquel Urtasun"
     ],
     "year": 2020,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (ECCV 2020)",
     "arxiv": "2007.13732",
     "url": "https://arxiv.org/abs/2007.13732",
     "type": "paper"
@@ -21755,7 +21801,7 @@ export const CITATIONS: Citation[] = [
       "Marco Pavone"
     ],
     "year": 2020,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (ECCV 2020)",
     "arxiv": "2001.03093",
     "url": "https://arxiv.org/abs/2001.03093",
     "type": "paper"
@@ -21773,7 +21819,7 @@ export const CITATIONS: Citation[] = [
       "Oscar Beijbom"
     ],
     "year": 2018,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (CVPR 2019)",
     "arxiv": "1812.05784",
     "url": "https://arxiv.org/abs/1812.05784",
     "type": "paper"
@@ -21788,7 +21834,7 @@ export const CITATIONS: Citation[] = [
       "Philipp Krähenbühl"
     ],
     "year": 2020,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (CVPR 2021)",
     "arxiv": "2006.11275",
     "url": "https://arxiv.org/abs/2006.11275",
     "type": "paper"
@@ -21807,7 +21853,7 @@ export const CITATIONS: Citation[] = [
       "Hongsheng Li"
     ],
     "year": 2019,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (CVPR 2020)",
     "arxiv": "1912.13192",
     "url": "https://arxiv.org/abs/1912.13192",
     "type": "paper"
@@ -21823,7 +21869,7 @@ export const CITATIONS: Citation[] = [
       "Bernt Schiele"
     ],
     "year": 2022,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (NeurIPS 2022)",
     "arxiv": "2209.13508",
     "url": "https://arxiv.org/abs/2209.13508",
     "type": "paper"
@@ -21840,7 +21886,7 @@ export const CITATIONS: Citation[] = [
       "Davide Scaramuzza"
     ],
     "year": 2020,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (CoRL 2020)",
     "arxiv": "2009.00563",
     "url": "https://arxiv.org/abs/2009.00563",
     "type": "paper"
@@ -21873,7 +21919,7 @@ export const CITATIONS: Citation[] = [
       "Ashish Kapoor"
     ],
     "year": 2017,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (FSR 2017)",
     "arxiv": "1705.05065",
     "url": "https://arxiv.org/abs/1705.05065",
     "type": "paper"
@@ -21894,7 +21940,7 @@ export const CITATIONS: Citation[] = [
       "Chelsea Finn"
     ],
     "year": 2019,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (CoRL 2019)",
     "arxiv": "1910.11215",
     "url": "https://arxiv.org/abs/1910.11215",
     "type": "paper"
@@ -21939,7 +21985,7 @@ export const CITATIONS: Citation[] = [
       "Abhinav Gupta"
     ],
     "year": 2021,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (PMLR 164, 2022)",
     "arxiv": "2111.00071",
     "url": "https://arxiv.org/abs/2111.00071",
     "type": "paper"
@@ -21972,7 +22018,7 @@ export const CITATIONS: Citation[] = [
       "Avishai Sintov"
     ],
     "year": 2023,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (IEEE RA-L 2024)",
     "arxiv": "2307.02928",
     "url": "https://arxiv.org/abs/2307.02928",
     "type": "paper"
@@ -21988,7 +22034,7 @@ export const CITATIONS: Citation[] = [
       "James Hays"
     ],
     "year": 2019,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (CVPR 2019)",
     "arxiv": "1904.06830",
     "url": "https://arxiv.org/abs/1904.06830",
     "type": "paper"
@@ -22005,7 +22051,7 @@ export const CITATIONS: Citation[] = [
       "James Hays"
     ],
     "year": 2020,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (ECCV 2020)",
     "arxiv": "2007.09545",
     "url": "https://arxiv.org/abs/2007.09545",
     "type": "paper"
@@ -22029,7 +22075,7 @@ export const CITATIONS: Citation[] = [
       "Dieter Fox"
     ],
     "year": 2021,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (CVPR 2021)",
     "arxiv": "2104.04631",
     "url": "https://arxiv.org/abs/2104.04631",
     "type": "paper"
@@ -22051,7 +22097,7 @@ export const CITATIONS: Citation[] = [
       "Li Yi"
     ],
     "year": 2022,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (CVPR 2022)",
     "arxiv": "2203.01577",
     "url": "https://arxiv.org/abs/2203.01577",
     "type": "paper"
@@ -22070,7 +22116,7 @@ export const CITATIONS: Citation[] = [
       "Cewu Lu"
     ],
     "year": 2022,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (CVPR 2022)",
     "arxiv": "2203.15709",
     "url": "https://arxiv.org/abs/2203.15709",
     "type": "paper"
@@ -22157,6 +22203,7 @@ export const CITATIONS: Citation[] = [
       "Koray Kavukcuoglu"
     ],
     "year": 2016,
+    "venue": "arXiv preprint (NIPS 2016)",
     "arxiv": "1612.00222",
     "url": "https://arxiv.org/abs/1612.00222",
     "type": "paper"
@@ -22200,6 +22247,7 @@ export const CITATIONS: Citation[] = [
       "François Fleuret"
     ],
     "year": 2022,
+    "venue": "arXiv preprint (ICLR 2023)",
     "arxiv": "2209.00588",
     "url": "https://arxiv.org/abs/2209.00588",
     "type": "paper"
@@ -22265,6 +22313,7 @@ export const CITATIONS: Citation[] = [
       "Peter W. Battaglia"
     ],
     "year": 2020,
+    "venue": "arXiv preprint (ICML 2020)",
     "arxiv": "2002.09405",
     "url": "https://arxiv.org/abs/2002.09405",
     "type": "paper"
@@ -22282,6 +22331,7 @@ export const CITATIONS: Citation[] = [
       "Pieter Abbeel"
     ],
     "year": 2018,
+    "venue": "arXiv preprint (CoRL)",
     "arxiv": "1809.05214",
     "url": "https://arxiv.org/abs/1809.05214",
     "type": "paper"
@@ -22300,6 +22350,7 @@ export const CITATIONS: Citation[] = [
       "François Fleuret"
     ],
     "year": 2024,
+    "venue": "arXiv preprint (NeurIPS 2024)",
     "arxiv": "2405.12399",
     "url": "https://arxiv.org/abs/2405.12399",
     "type": "paper"
@@ -22340,7 +22391,7 @@ export const CITATIONS: Citation[] = [
       "Trevor Darrell"
     ],
     "year": 2018,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (CVPR 2020)",
     "arxiv": "1805.04687",
     "url": "https://arxiv.org/abs/1805.04687",
     "type": "paper"
@@ -22363,7 +22414,7 @@ export const CITATIONS: Citation[] = [
       "James Hays"
     ],
     "year": 2019,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (CVPR 2019)",
     "arxiv": "1911.02620",
     "url": "https://arxiv.org/abs/1911.02620",
     "type": "paper"
@@ -22419,7 +22470,7 @@ export const CITATIONS: Citation[] = [
       "Adam White"
     ],
     "year": 2023,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (JMLR 2024)",
     "arxiv": "2304.01315",
     "url": "https://arxiv.org/abs/2304.01315",
     "type": "paper"
@@ -22448,7 +22499,7 @@ export const CITATIONS: Citation[] = [
     "year": "n.d.",
     "accessedOn": "2026-11-02",
     "venue": "Official Safetensors documentation",
-    "url": "https://github.com/huggingface/safetensors",
+    "url": "https://github.com/safetensors/safetensors",
     "type": "docs"
   },
   // onnx-ir-spec: primary document identity and displayed byline verified 2026-11-02.
@@ -22510,7 +22561,7 @@ export const CITATIONS: Citation[] = [
       "Shuran Song"
     ],
     "year": 2021,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (CoRL 2021)",
     "arxiv": "2105.03655",
     "url": "https://arxiv.org/abs/2105.03655",
     "type": "paper"
@@ -22527,7 +22578,7 @@ export const CITATIONS: Citation[] = [
       "Ken Goldberg"
     ],
     "year": 2022,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (IROS 2022)",
     "arxiv": "2208.10552",
     "url": "https://arxiv.org/abs/2208.10552",
     "type": "paper"
@@ -22562,7 +22613,7 @@ export const CITATIONS: Citation[] = [
       "David Held"
     ],
     "year": 2020,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (CoRL 2020)",
     "arxiv": "2011.07215",
     "url": "https://arxiv.org/abs/2011.07215",
     "type": "paper"
@@ -22580,7 +22631,7 @@ export const CITATIONS: Citation[] = [
       "Shuran Song"
     ],
     "year": 2022,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (RSS 2022)",
     "arxiv": "2203.01197",
     "url": "https://arxiv.org/abs/2203.01197",
     "type": "paper"
@@ -22612,7 +22663,7 @@ export const CITATIONS: Citation[] = [
       "Shuran Song"
     ],
     "year": 2023,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (CoRL 2023)",
     "arxiv": "2306.15724",
     "url": "https://arxiv.org/abs/2306.15724",
     "type": "paper"
@@ -22628,7 +22679,7 @@ export const CITATIONS: Citation[] = [
       "Jianyu Chen"
     ],
     "year": 2023,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (IROS 2024)",
     "arxiv": "2307.00329",
     "url": "https://arxiv.org/abs/2307.00329",
     "type": "paper"
@@ -22643,7 +22694,7 @@ export const CITATIONS: Citation[] = [
       "Dieter Fox"
     ],
     "year": 2021,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (CoRL 2021)",
     "arxiv": "2109.12098",
     "url": "https://arxiv.org/abs/2109.12098",
     "type": "paper"
@@ -22665,7 +22716,7 @@ export const CITATIONS: Citation[] = [
       "Linxi Fan"
     ],
     "year": 2022,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (ICML 2023)",
     "arxiv": "2210.03094",
     "url": "https://arxiv.org/abs/2210.03094",
     "type": "paper"
@@ -22745,7 +22796,7 @@ export const CITATIONS: Citation[] = [
       "Simone D'Amico"
     ],
     "year": 2019,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (IEEE T-AES)",
     "arxiv": "1911.02050",
     "url": "https://arxiv.org/abs/1911.02050",
     "type": "paper"
@@ -22762,7 +22813,7 @@ export const CITATIONS: Citation[] = [
       "Simone D'Amico"
     ],
     "year": 2021,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (IEEE Aerospace Conference 2022)",
     "arxiv": "2110.03101",
     "url": "https://arxiv.org/abs/2110.03101",
     "type": "paper"
@@ -22886,7 +22937,7 @@ export const CITATIONS: Citation[] = [
       "Genya Ishigami"
     ],
     "year": 2023,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (ICRA 2023)",
     "arxiv": "2303.01169",
     "url": "https://arxiv.org/abs/2303.01169",
     "type": "paper"
@@ -22901,7 +22952,7 @@ export const CITATIONS: Citation[] = [
       "Jason N. Gross"
     ],
     "year": 2022,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (Field Robotics)",
     "arxiv": "2207.13629",
     "url": "https://arxiv.org/abs/2207.13629",
     "type": "paper"
@@ -23062,7 +23113,7 @@ export const CITATIONS: Citation[] = [
       "Jianwei Zhang"
     ],
     "year": 2018,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (ICRA 2019)",
     "arxiv": "1809.06268",
     "url": "https://arxiv.org/abs/1809.06268",
     "type": "paper"
@@ -23078,7 +23129,7 @@ export const CITATIONS: Citation[] = [
       "Joseph J. Lim"
     ],
     "year": 2023,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (RSS 2023)",
     "arxiv": "2305.12821",
     "url": "https://arxiv.org/abs/2305.12821",
     "type": "paper"
@@ -23101,7 +23152,7 @@ export const CITATIONS: Citation[] = [
       "Michael Wray"
     ],
     "year": 2018,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (ECCV 2018)",
     "arxiv": "1804.02748",
     "url": "https://arxiv.org/abs/1804.02748",
     "type": "paper"
@@ -23232,7 +23283,7 @@ export const CITATIONS: Citation[] = [
       "Josef Sivic"
     ],
     "year": 2019,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (ICCV 2019)",
     "arxiv": "1906.03327",
     "url": "https://arxiv.org/abs/1906.03327",
     "type": "paper"
@@ -23309,7 +23360,7 @@ export const CITATIONS: Citation[] = [
       "Dieter Fox"
     ],
     "year": 2022,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (CoRL 2022)",
     "arxiv": "2209.05451",
     "url": "https://arxiv.org/abs/2209.05451",
     "type": "paper"
@@ -23364,7 +23415,7 @@ export const CITATIONS: Citation[] = [
       "Xiaolong Wang"
     ],
     "year": 2023,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (CoRL 2023)",
     "arxiv": "2308.16891",
     "url": "https://arxiv.org/abs/2308.16891",
     "type": "paper"
@@ -23381,7 +23432,7 @@ export const CITATIONS: Citation[] = [
       "Junchi Yan"
     ],
     "year": 2024,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (NeurIPS 2024)",
     "arxiv": "2406.03877",
     "url": "https://arxiv.org/abs/2406.03877",
     "type": "paper"
@@ -23398,7 +23449,7 @@ export const CITATIONS: Citation[] = [
       "Vladlen Koltun"
     ],
     "year": 2017,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (CoRL 2017)",
     "arxiv": "1711.03938",
     "url": "https://arxiv.org/abs/1711.03938",
     "type": "paper"
@@ -23445,7 +23496,7 @@ export const CITATIONS: Citation[] = [
       "Davide Scaramuzza"
     ],
     "year": 2018,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (IROS 2018)",
     "arxiv": "1804.04811",
     "url": "https://arxiv.org/abs/1804.04811",
     "type": "paper"
@@ -23464,7 +23515,7 @@ export const CITATIONS: Citation[] = [
       "Soon-Jo Chung"
     ],
     "year": 2022,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (Science Robotics 2022)",
     "arxiv": "2205.06908",
     "url": "https://arxiv.org/abs/2205.06908",
     "type": "paper"
@@ -23518,7 +23569,7 @@ export const CITATIONS: Citation[] = [
       "Pieter Abbeel"
     ],
     "year": 2017,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (ICML 2017)",
     "arxiv": "1705.10528",
     "url": "https://arxiv.org/abs/1705.10528",
     "type": "paper"
@@ -23540,7 +23591,7 @@ export const CITATIONS: Citation[] = [
       "Ken Goldberg"
     ],
     "year": 2020,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (IEEE RA-L 2021)",
     "arxiv": "2010.15920",
     "url": "https://arxiv.org/abs/2010.15920",
     "type": "paper"
@@ -23588,7 +23639,7 @@ export const CITATIONS: Citation[] = [
       "Ran El-Yaniv"
     ],
     "year": 2019,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (ICML 2019)",
     "arxiv": "1901.09192",
     "url": "https://arxiv.org/abs/1901.09192",
     "type": "paper"
@@ -23704,7 +23755,7 @@ export const CITATIONS: Citation[] = [
       "Aaron M. Dollar"
     ],
     "year": 2015,
-    "venue": "arXiv preprint",
+    "venue": "arXiv preprint (IEEE Robotics & Automation Magazine 2015)",
     "arxiv": "1502.03143",
     "url": "https://arxiv.org/abs/1502.03143",
     "type": "paper"
@@ -23729,10 +23780,13 @@ export const CITATIONS: Citation[] = [
   ...RL_SIM2REAL_ADDITIONS,
   ...WORLD_MODELS_ADDITIONS,
   ...DATA_HARDWARE_ADDITIONS,
+  ...DEC23_HARDWARE_ADDITIONS,
   ...CLASSICAL_ADDITIONS,
   ...FRONTIER_ADDITIONS,
   ...ADJACENT_ADDITIONS,
   ...GLOSSARY_ADDITIONS,
+  ...DEC23_FIELD_ADDITIONS,
+  ...DEC23_TOP_PAGES_ADDITIONS,
 ];
 
 const BY_ID = new Map(CITATIONS.map((c) => [c.id, c]));
@@ -23751,7 +23805,60 @@ export function getCitation(id: string): Citation | undefined {
  * an unlisted organisation byline.
  */
 export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
+  ['ATI Industrial Automation', 'ATI'],
+  ['Australian Renewable Energy Agency', 'ARENA'],
+  ['Bedrock Robotics', 'Bedrock Robotics'],
+  ['California Occupational Safety and Health Standards Board', 'Cal/OSHA Standards Board'],
+  ['Carbon Robotics', 'Carbon Robotics'],
+  ['Construction Robotics', 'Construction Robotics'],
+  ['Country Garden Holdings', 'Country Garden'],
+  ['Dusty Robotics', 'Dusty Robotics'],
+  ['Dyna Team', 'Dyna Robotics'],
+  ['Elevator World', 'Elevator World'],
+  ['FactSet CallStreet', 'FactSet'],
+  ['FANUC America', 'FANUC'],
+  ['FBR Limited', 'FBR'],
+  ['Gobano Robotics', 'Gobano Robotics'],
+  ['International Water Power', 'International Water Power'],
+  ['TY Garments USA', 'TY Garments'],
+  ['Oshkosh Corporation', 'Oshkosh'],
+  ['Kajima Corporation', 'Kajima'],
+  ['Robotics 24/7 Staff', 'Robotics 24/7'],
+  ['ABS News', 'ABS News'],
+  ['JLG Industries', 'JLG'],
+  ['Motley Fool Transcribing', 'Motley Fool'],
+  ['National Institute of Standards and Technology', 'NIST'],
+  ['Softwear Automation', 'SoftWear Automation'],
+  ['Startup Nation Central', 'Startup Nation Central'],
+  ['Taylor Farms', 'Taylor Farms'],
+  ['U.S. Bureau of Labor Statistics', 'BLS'],
+  ['Weave Robotics', 'Weave Robotics'],
+  ['Western Growers', 'Western Growers'],
   ['RUABench Team', 'RUABench'],
+  ['AI Robot Association', 'AIRoA'],
+  ['Galilai Group', 'Galilai'],
+  ['MLL Lab', 'MLL Lab'],
+  ['Meta FAIR', 'Meta FAIR'],
+  ['Human Motion Data', 'Human Motion Data'],
+  ['Ministry of Industry and Information Technology', 'MIIT'],
+  ['Ego4D Consortium', 'Ego4D'],
+  ['Ego-Exo4D Consortium', 'Ego-Exo4D'],
+  ['EPIC-KITCHENS team', 'EPIC-KITCHENS'],
+  ['HD-EPIC team', 'HD-EPIC'],
+  ['European Data Protection Board', 'EDPB'],
+  ['Hub Labs', 'Hub Labs'],
+  ['DAGroup, Peking University', 'DAGroup'],
+  ['SimpleSilicon Innovation Team', 'SimpleSilicon'],
+  ['EgoVerse consortium', 'EgoVerse'],
+  ['Hello Robot', 'Hello Robot'],
+  ['Raspberry Pi Ltd', 'Raspberry Pi'],
+  ['Franka Robotics GmbH', 'Franka Robotics'],
+  ['Unchained Robotics', 'Unchained Robotics'],
+  ['J. Schmalz GmbH', 'Schmalz'],
+  ['Manufacturing AUTOMATION', 'Manufacturing AUTOMATION'],
+  ['INSPIRE ROBOTS', 'Inspire Robots'],
+  ['Generation Robots', 'Generation Robots'],
+  ['Aerial Visual Technologies', 'Aerial Visual Technologies'],
   ['Foundry Robotics', 'Foundry Robotics'],
   ['Open Robotics', 'Open Robotics'],
   ['The League of Robot Runners', 'League of Robot Runners'],
@@ -23933,6 +24040,11 @@ const SURNAME_OVERRIDES: ReadonlyMap<string, string> = new Map([
   ['Kim Chang-Yeong', 'Kim'],
   ['Zeng Qingcheng', 'Zeng'],
   ['Jared Di Carlo', 'Di Carlo'],
+  ['Victor-Louis De Gusseme', 'De Gusseme'],
+  ['Karl Van Wyk', 'Van Wyk'],
+  ['Miguel Arturo Vega Torres', 'Vega Torres'],
+  ['Parastoo Ali Pour', 'Ali Pour'],
+  ['Carla Espinoza Gutiérrez', 'Espinoza Gutiérrez'],
   ['Johnny Nuñez Cano', 'Nuñez Cano'],
   ['Ruben D. Salas Parra', 'Salas Parra'],
 ]);

@@ -32,7 +32,7 @@ const inlineLink =
 export default function AboutPage() {
   const paths = learningPaths();
   return (
-    <article data-page-frame="frame:narrow" className="mx-auto w-full max-w-[calc(65ch+4rem)] px-6 py-12 md:px-8">
+    <article data-page-frame="frame:narrow" className="sheet sheet-prose sheet-masthead">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -42,14 +42,14 @@ export default function AboutPage() {
           ]),
         }}
       />
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: title }]} />
+      <Breadcrumbs variant="eyebrow" items={[{ label: 'Home', href: '/' }, { label: title }]} />
       <header data-pagefind-body>
         <h1 className="display-h1">
           About
         </h1>
         <p
           data-about-scope
-          className="mt-5 font-serif text-base leading-[1.62] text-text"
+          className="page-lead"
         >
           Robot Wiki covers modern robot learning, from{' '}
           {DOMAIN_META.manipulation.name} and{' '}
@@ -108,7 +108,7 @@ export default function AboutPage() {
           <section
             key={path.id}
             aria-labelledby={`reading-path-${path.id}`}
-            className="mt-9"
+            className="mt-8"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h3 id={`reading-path-${path.id}`} className="font-display text-lg font-semibold leading-snug text-text">

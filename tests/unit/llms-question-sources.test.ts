@@ -162,7 +162,7 @@ describe('question sources in llms-full.txt', () => {
       '## A different experiment', 'Another lab <Cite id="asap-2025" />.',
     ].join('\r\n'));
     const block = buildLlmsFullTxt({ ...input, articles: [fixture] }).split('Sources for ')[1];
-    expect(block.match(/2606\.00537v3/g)).toHaveLength(1);
+    expect(block.match(/2606\.00537v4/g)).toHaveLength(1);
     expect(block).not.toContain(input.citation('asap-2025')!.url);
   });
 
