@@ -58,6 +58,7 @@ seeAlso:
 import { ImpedancePress } from '@/components/interactive/impedance-press';
 
 import { ActionSpaceTable } from '@/components/mdx/text-tables';
+import { SharedMove } from '@/components/motion/scenes/shared-move';
 
 An action space defines the numeric outputs from a policy as well as the controller's understanding of those outputs. The choice of action space decides what the neural network will learn as well as whether or not different robots can learn from each other's data.
 
@@ -108,6 +109,8 @@ Hold two arms straight out from the same base. Give one a forearm 10 cm longer t
 ## Tool motion can be shared across arms
 
 Actions specified in the Cartesian frame refer to movements of the robot end-effector, for example "move 2 cm to the left". A change with respect to the current end-effector pose is meaningful independently of the particular arm being controlled, as long as its controller can translate it into motor commands, as in Khatib's operational space formulation <Cite id="khatib-1987" />. Orientations should be represented with 6D vectors instead of quaternions or Euler angles to avoid discontinuities in network outputs <Cite id="rotation-continuity-2018" />.
+
+<SharedMove className="my-6" />
 
 | System | Relative tool motion |
 | --- | --- |

@@ -229,17 +229,14 @@ function BatchScaleStage() {
 
       {/* The settle note sits in the empty corner under the curves, led to the highlighted dot. */}
       <AnimatedGroup data-figure-annotation="" bindings={{ opacity: (t) => batchScaleFrame(t).recap }}>
-        <text data-scene-stage-label="annotation" x={68} y={114} fontSize={14} fill={INK}>
-          One chip:
-        </text>
-        <text data-scene-stage-label="annotation" x={68} y={136} fontSize={14} fill={INK}>
-          hours to
-        </text>
-        <text data-scene-stage-label="annotation" x={68} y={158} fontSize={14} fill={INK}>
-          about {trainingTimeWords(finalSeconds)}
+        {/* The lines step in em, like the overhead label, and the last one sits level with the dot. */}
+        <text data-scene-stage-label="annotation" x={70} y={r(gpuEnd + 2)} fontSize={14} fill={INK}>
+          <tspan x={70} dy="-2.5em">One chip:</tspan>
+          <tspan x={70} dy="1.25em">hours to</tspan>
+          <tspan x={70} dy="1.25em">about {trainingTimeWords(finalSeconds)}</tspan>
         </text>
         <g data-scene-structure="annotation-leader">
-          <line x1={200} y1={r(gpuEnd)} x2={r(RIGHT - 7)} y2={r(gpuEnd)} stroke={INK} strokeWidth={1} />
+          <line x1={172} y1={r(gpuEnd)} x2={r(RIGHT - 7)} y2={r(gpuEnd)} stroke={INK} strokeWidth={1} />
         </g>
       </AnimatedGroup>
     </StageSvg>

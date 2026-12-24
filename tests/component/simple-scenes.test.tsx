@@ -30,6 +30,9 @@ import { PaidHour, PAID_HOUR_SCENE, ACCEPTED } from '@/components/motion/scenes/
 import { ThreeClips, THREE_CLIPS_SCENE, clipAt } from '@/components/motion/scenes/three-clips';
 import { SameCommand, SAME_COMMAND_SCENE, commandAt } from '@/components/motion/scenes/same-command';
 import { ImaginedPushes, IMAGINED_PUSHES_SCENE, CHOSEN, ENDS, missOf } from '@/components/motion/scenes/imagined-pushes';
+import { SharedMove, SHARED_MOVE_SCENE, ARMS, LEFT, armAt } from '@/components/motion/scenes/shared-move';
+import { ExpertMarks, EXPERT_MARKS_SCENE, firstRun, secondRun } from '@/components/motion/scenes/expert-marks';
+import { SteerByPicture, STEER_BY_PICTURE_SCENE, WANTED, CUP_X as SERVO_CUP, servoAt } from '@/components/motion/scenes/steer-by-picture';
 
 const SCENES: [SceneDefinition, ComponentType][] = [
   [SPOT_SPRAY_SCENE, SpotSpray], [TWO_FUTURES_SCENE, TwoFutures], [LAYOUT_PRINTER_SCENE, LayoutPrinter],
@@ -40,6 +43,8 @@ const SCENES: [SceneDefinition, ComponentType][] = [
   [THIN_WALL_SCENE, ThinWall], [FIN_RAY_SCENE, FinRay], [SAME_MISS_SCENE, SameMiss], [GEAR_PLAY_SCENE, GearPlay],
   [VAN_WAITS_SCENE, VanWaits], [SPOON_DROP_SCENE, SpoonDrop], [TWO_CUPS_SCENE, TwoCups], [PAID_HOUR_SCENE, PaidHour],
   [THREE_CLIPS_SCENE, ThreeClips], [SAME_COMMAND_SCENE, SameCommand], [IMAGINED_PUSHES_SCENE, ImaginedPushes],
+  [SHARED_MOVE_SCENE, SharedMove], [EXPERT_MARKS_SCENE, ExpertMarks],
+  [STEER_BY_PICTURE_SCENE, SteerByPicture],
 ];
 
 afterEach(cleanup);
@@ -156,5 +161,27 @@ describe('each drawing shows what its caption says', () => {
       expect(hand).not.toBe(0);
     }
     expect(missOf(ENDS[CHOSEN])).toBe(Math.min(...ENDS.map(missOf)));
+  });
+  it('gives both arms equal joint turns, then equal tool moves', () => {
+    const [short, long] = ARMS.map((arm) => [armAt(arm, 0, 0), armAt(arm, 1, 0), armAt(arm, 1, 1)]);
+    const travel = ([from, to]: typeof short) => Math.hypot(to.hand.x - from.hand.x, to.hand.y - from.hand.y);
+    expect(short[1].angles).toEqual(long[1].angles);
+    expect(travel(long)).toBeGreaterThan(travel(short));
+    for (const arm of [short, long]) {
+      expect(arm[1].hand.x - arm[2].hand.x).toBeCloseTo(LEFT, 6);
+      expect(arm[1].hand.y).toBeCloseTo(arm[2].hand.y, 6);
+    }
+    expect(Math.abs(short[2].angles.elbow - long[2].angles.elbow)).toBeGreaterThan(0.03);
+  });
+  it('slips at the same place in both runs and returns only in the second', () => {
+    expect(secondRun(0.4)).toBeCloseTo(firstRun(0.4), 6);
+    expect(secondRun(0.4)).toBeGreaterThan(0);
+    expect(firstRun(1)).toBeGreaterThan(50);
+    expect(secondRun(1)).toBeCloseTo(0, 6);
+  });
+  it('puts the hand above the cup exactly when the picture matches', () => {
+    expect(servoAt(0).seen).toBeGreaterThan(WANTED + 20);
+    expect(servoAt(1).seen).toBeCloseTo(WANTED, 6);
+    expect(servoAt(1).hand).toBe(SERVO_CUP);
   });
 });

@@ -467,6 +467,15 @@ export const SameCommand = dynamic(() =>
 export const ImaginedPushes = dynamic(() =>
   import('@/components/motion/scenes/imagined-pushes').then((m) => m.ImaginedPushes),
 );
+export const SharedMove = dynamic(() =>
+  import('@/components/motion/scenes/shared-move').then((m) => m.SharedMove),
+);
+export const ExpertMarks = dynamic(() =>
+  import('@/components/motion/scenes/expert-marks').then((m) => m.ExpertMarks),
+);
+export const SteerByPicture = dynamic(() =>
+  import('@/components/motion/scenes/steer-by-picture').then((m) => m.SteerByPicture),
+);
 
 // The clip player: no scene model or rAF loop, just a native video under
 // the instrument chrome; still its own chunk so a page with no clip

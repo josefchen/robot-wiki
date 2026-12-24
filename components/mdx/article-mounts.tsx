@@ -168,6 +168,9 @@ export {
   ThreeClips,
   SameCommand,
   ImaginedPushes,
+  SharedMove,
+  ExpertMarks,
+  SteerByPicture,
   Clip,
 } from './lazy-mounts';
 
