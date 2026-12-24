@@ -59,6 +59,7 @@ seeAlso:
 
 import { WmTaxonomyTable } from '@/components/mdx/wm-taxonomy-table';
 import { WmDisambiguator } from '@/components/interactive/wm-disambiguator';
+import { ImaginedPushes } from '@/components/motion/scenes/imagined-pushes';
 
 A <Term id="world-model">world model</Term> predicts the next state of the world from the current state and an action, such as where a cup goes when pushed. The prediction can be an image, a set of numbers or an object's new position. A robot uses it to plan, practice in imagination and test policies <Cite id="world-model-survey-2026" />.
 
@@ -151,6 +152,8 @@ Structured world models predict objects, 3D points or facts such as "the cup is 
 ## Predicted video can plan, rank policies or supply data
 
 In Deep Visual Foresight, a robot tried pushes in its video model and chose the one that moved a designated image point toward the target. It acted, took a fresh camera image and planned again <Cite id="deep-visual-foresight-2016" />.
+
+<ImaginedPushes className="my-6" />
 
 Other experiments use predicted video to evaluate a policy or supply training examples. A Veo-based evaluator compared its rankings with more than 1,600 physical trials <Cite id="veo-world-simulator-2025" />. Interactive World Simulator data trained two policies about as well as recorded data. A third, π0.5, averaged 73.1% when trained on generated data, against 88.8% on recorded data <Cite id="interactive-world-simulator-2026" />.
 

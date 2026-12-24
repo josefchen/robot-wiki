@@ -69,6 +69,8 @@ seeAlso:
   - "data-hardware/datasets"
 ---
 
+import { SameMiss } from '@/components/motion/scenes/same-miss';
+
 Arms used in robot-learning research split at the control interface. The SO-101 and Koch v1.1 run natively in [LeRobot](/data-hardware/lerobot/) over a hobby-servo bus. The Franka Research 3, UR5e and Kinova Gen3 take commands over Ethernet at 500 Hz to 1 kHz <Cite id="ur-rtde-guide" /> <Cite id="franka-fr3-datasheet-2026" /> <Cite id="kinova-gen3-specs-2026" />.
 
 Between those tiers, the AgileX PiPER, Trossen WidowX AI and UFACTORY xArm 7 list at US\$1,999 to US\$10,194. They reach LeRobot through plugins or a maker's extension. Specifications and list prices are the makers' own; LeRobot support refers to release 0.7.1. [Hardware Taxonomy](/data-hardware/hardware-taxonomy/) carries the SO-101 and WidowX AI prices.
@@ -135,6 +137,8 @@ Diffusion Policy <Cite id="diffusion-policy-2023" /> and GELLO's user study <Cit
 Payload means different things. Trossen recommends no more than 50% arm extension when the ViperX 300 S carries its 750 g working payload <Cite id="trossen-vx300s-specs" />. Kinova's Gen3 ratings exclude the [gripper](/data-hardware/robot-hands-and-grippers/) <Cite id="kinova-gen3-specs-2026" />; OpenArm's 4.1 kg includes the end effector and is a one-minute hold at full extension <Cite id="openarm-docs-2026" />.
 
 Repeatability is comparable only for Franka and UR, which cite ISO 9283. Franka's figure holds inside a 0.4 m cube about half a meter in front of the base <Cite id="franka-fr3-datasheet-2026" /> <Cite id="ur5e-datasheet-2026" />. The ViperX 300 S and WidowX 250 S pair 1 mm repeatability with 5 to 8 mm accuracy <Cite id="trossen-vx300s-specs" /> <Cite id="trossen-wx250s-specs" />. PiPER and xArm 7 name no test standard.
+
+<SameMiss className="my-6" />
 
 Trossen's documentation calls the WidowX AI its previous-generation arm <Cite id="trossen-arms-docs-2026" />. It lists the WidowX Core, Pro and Heavy at 2, 4 and 6 kg payload, as preliminary specifications <Cite id="trossen-arms-docs-2026" />. They are on preorder <Cite id="trossen-widowx-core-store-2026" /> from \$2,995, \$3,495 and \$4,995, and Trossen's product page gives the Heavy an 8 kg peak payload <Cite id="trossen-widowx-2026" />.
 

@@ -83,6 +83,7 @@ seeAlso:
 import { DatasetTable } from '@/components/interactive/dataset-table';
 
 import { DatasetRunsHours } from '@/components/interactive/dataset-runs-hours';
+import { ThreeClips } from '@/components/motion/scenes/three-clips';
 
 A robot learning dataset holds recorded episodes, each pairing what the robot sensed, such as camera images and joint states, with the actions it took. Open datasets trade breadth for consistency: <Term id="open-x-embodiment">Open X-Embodiment</Term> pools over a million trajectories from 22 robot types <Cite id="open-x-embodiment-2023" />, while DROID's 76,000 come from one arm setup <Cite id="droid-2024" />.
 
@@ -100,6 +101,8 @@ A trajectory can last eight seconds or eight minutes. DROID's trajectories avera
 ABC-130k, which its makers call the largest open-source robot teleoperation dataset, has 3,590.7 hours in 130,703 episodes <Cite id="abc-130k-card-2026" />. AgiBot World Beta has over seven times as many episodes but fewer hours, 2,976 <Cite id="agibot-world-2025" />. AIRoA MoMa 5k has more than either: 5,025 hours on Toyota mobile robots, licensed only for research and development <Cite id="airoa-moma-5k-card-2026" />.
 
 One attempt can appear several times. ArmnetBench stores each attempt once per camera, so its 11,154 clips hold 3,718 attempts <Cite id="armnetbench-v01-2026" />. In version 3 of the [LeRobot format](/data-hardware/lerobot/) several episodes share one file, so counts come from the episode index <Cite id="lerobot-dataset-v3-2025" />.
+
+<ThreeClips className="my-6" />
 
 ## Open X-Embodiment pools many labs in one format
 

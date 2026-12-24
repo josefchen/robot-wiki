@@ -64,6 +64,7 @@ seeAlso:
 ---
 
 import { LeRobotFileLayout } from '@/components/interactive/lerobot-file-layout';
+import { GearPlay } from '@/components/motion/scenes/gear-play';
 
 LeRobot is Hugging Face's open-source Python library for recording robot demonstrations, training policies on them and running them on real arms <Cite id="lerobot-paper-2026" />. Release 0.7.1, from December 2026, is the current version <Cite id="lerobot-releases-2026" />. It needs Python 3.12 or newer and is licensed under Apache 2.0 <Cite id="lerobot-pypi-2026" />.
 
@@ -150,3 +151,5 @@ Hugging Face's 2025 review of community [datasets](/data-hardware/datasets/) fou
 Three poisoned episodes among 320 clean ones cut SmolVLA from about 50% success to 0% on a real SO-101 whenever the prompt held a trigger word <Cite id="imperio-smolvla-2026" />.
 
 Cheap servos have play in their gears. Robonine, which sells SO-101 kits <Cite id="robonine-so-arm101-kit-2026" />, measured 1.30° in one loaded STS3215, the SO-101's servo, or about 2.3 mm at the end of a 100 mm lever <Cite id="servo-backlash-test-stand-2026" />. Another team found that errors add up across joints and hamper precise work even under human control <Cite id="dream-chunk-2026" />. In another Robonine test a 12 V STS3215, swinging back and forth, settled near 60 °C. With acceleration set lower it overheated at 71 °C, about 110 minutes in <Cite id="sts3215-servo-test-2025" />.
+
+<GearPlay className="my-6" />
