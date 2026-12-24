@@ -1,0 +1,8 @@
+How a robot finds a hole by feel: illustrative clip, 20 seconds.
+By pressing lightly and sliding in a spiral, a robot can find a hole it missed, but the search grows fast with the error.
+Transcript:
+- The robot's aim is 2 millimeters off, so the peg lands beside the hole.
+- Instead of pushing harder, the arm presses lightly and slides the peg in a growing spiral.
+- Once the whole peg is over the hole, it drops in.
+- Two searches from above: twice the error takes about four times the path.
+Illustrative: a simulated search, not measured on hardware.

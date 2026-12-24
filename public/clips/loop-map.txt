@@ -1,0 +1,8 @@
+How one recognized door corrects a whole map: illustrative clip, 20 seconds.
+Small errors add up as a robot drives, and seeing one known place again pulls the whole map back into line.
+Transcript:
+- Seen from above, a robot maps a ring of corridors.
+- It measures each turn a little short, so its map and where it thinks it is drift off the real walls.
+- Back at the start, it draws the same door again, more than two meters away.
+- Once it recognizes the door, it closes the gap, and the whole map straightens.
+Illustrative: a simulated drive, not measured on hardware.
