@@ -2,6 +2,7 @@ import { fireEvent, render, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import PublicCompaniesPage, { metadata } from '@/app/market-map/public/page';
 import sitemap from '@/app/sitemap';
+import { PHONE_ROWS } from '@/components/ui/phone-rows';
 import { ANNUAL_REVENUE } from '@/data/public-company-annual-revenue';
 import { DEBUTS, IPO_WATCH, LEFT_OUT_COMPANIES, PUBLIC_COMPANIES } from '@/data/public-companies';
 import {
@@ -137,6 +138,86 @@ describe('/market-map/public/', () => {
     expect(ids()).toHaveLength(market.length);
     expect(screen.getByRole('combobox', { name: 'Exposure' })).toHaveFocus();
     expect(screen.getByRole('combobox', { name: 'Sort by' })).toHaveValue('name');
+  });
+
+  describe('on a phone', () => {
+    const tableOf = (container: HTMLElement, captionId: string) =>
+      container.querySelector(`caption#${captionId}`)!.closest('table')!;
+    const control = (table: HTMLElement) =>
+      table.querySelector<HTMLTableRowElement>('tr[data-rows-fold-control="phone"]');
+    const button = (table: HTMLElement) => within(control(table)!).getByRole('button');
+    /** The rows above the control, which a phone shows while the fold is closed. */
+    const above = (table: HTMLElement, attribute: string) => {
+      const all = [...table.querySelectorAll('tbody tr')];
+      return all.slice(0, all.indexOf(control(table)!)).map((row) => row.getAttribute(attribute));
+    };
+
+    it.each([
+      ['listed-companies-caption', 'data-listed-row', PUBLIC_COMPANIES.length, 'companies'],
+      ['left-out-caption', 'data-left-out-row', LEFT_OUT_COMPANIES.length, 'companies'],
+      ['ipo-watch-caption', 'data-ipo-row', IPO_WATCH.length, 'rows'],
+      ['since-listing-caption', 'data-debut-row', DEBUTS.length, 'debuts'],
+    ])('folds %s after the first rows, every row still in the table and the total named', (captionId, attribute, total, noun) => {
+      const container = renderPage();
+      const table = tableOf(container, captionId);
+      const all = rows(container, attribute);
+      expect(all).toHaveLength(total);
+      expect(above(table, attribute)).toEqual(all.slice(0, PHONE_ROWS));
+      // A wide screen shows every row, as before, so the control is a phone's alone.
+      expect(control(table)).toHaveClass('sm:hidden');
+      expect(table.querySelectorAll('[data-rows-fold-control]')).toHaveLength(1);
+      expect(table.querySelector('tbody[hidden]')).toBeNull();
+      expect(button(table)).toHaveAccessibleName(`Show all ${total} ${noun}`);
+      expect(button(table)).toHaveAttribute('aria-expanded', 'false');
+      expect(document.getElementById(button(table).getAttribute('aria-controls')!)?.closest('table')).toBe(table);
+      fireEvent.click(button(table));
+      expect(button(table)).toHaveAccessibleName(`Show the first ${PHONE_ROWS}`);
+      expect(button(table)).toHaveAttribute('aria-expanded', 'true');
+    });
+
+    it('sorts and filters every company, not only the ten shown, and counts the matches', () => {
+      const container = renderPage();
+      const table = tableOf(container, 'listed-companies-caption');
+      const change = (label: string, value: string) =>
+        fireEvent.change(within(container).getByRole('combobox', { name: label }), { target: { value } });
+      const market = listedRows();
+      change('Sort by', 'smallest');
+      expect(above(table, 'data-listed-row')).toEqual(
+        [...market].sort((a, b) => a.usd - b.usd || a.company.name.localeCompare(b.company.name))
+          .slice(0, PHONE_ROWS).map((row) => row.company.id),
+      );
+      const matching = (country: string) => market.filter((row) => row.country === country).length;
+      const countries = [...new Set(market.map((row) => row.country))];
+      const many = countries.find((c) => matching(c) > PHONE_ROWS && matching(c) < market.length)!;
+      change('Country', many);
+      expect(button(table)).toHaveAccessibleName(`Show all ${matching(many)} companies`);
+      // Opened, it stays open while the reader sorts.
+      fireEvent.click(button(table));
+      change('Sort by', 'name');
+      expect(button(table)).toHaveAttribute('aria-expanded', 'true');
+      const few = countries.find((c) => matching(c) <= PHONE_ROWS)!;
+      change('Country', few);
+      expect(control(table)).toBeNull();
+      expect(rows(container, 'data-listed-row')).toHaveLength(matching(few));
+    });
+
+    it('names each value whose column head a phone does not show', () => {
+      const container = renderPage();
+      for (const [captionId, attribute, heads, labels] of [
+        ['listed-companies-caption', 'data-listed-row', ['Company', 'Market value'], ['Exposure', 'Revenue']],
+        ['ipo-watch-caption', 'data-ipo-row', ['Company', 'Status'], ['Date', 'Amount', 'Valuation']],
+        ['since-listing-caption', 'data-debut-row', ['Company', 'Change'], ['Offer price', 'Close', 'Raised', 'Listed']],
+      ] as const) {
+        const table = tableOf(container, captionId);
+        expect(table, captionId).toHaveAttribute('data-phone-rows');
+        const shown = [...table.querySelectorAll('thead th[data-phone-head]')];
+        expect(shown.map((th) => th.firstElementChild!.textContent), captionId).toEqual(heads);
+        for (const row of table.querySelectorAll<HTMLTableRowElement>(`tr[${attribute}]`)) {
+          expect(row.cells).toHaveLength(table.querySelectorAll('thead th').length);
+          expect([...row.querySelectorAll('[data-field-label]')].map((cell) => cell.getAttribute('data-field-label'))).toEqual(labels);
+        }
+      }
+    });
   });
 
   it('gives the fiscal year, reporting scope and filing for each annual revenue, and distinguishes missing amounts', () => {

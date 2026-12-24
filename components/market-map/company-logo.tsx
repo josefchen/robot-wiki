@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { getCompanyLogo } from '@/data/logos';
 import type { Company } from '@/data/schemas/company.ts';
 import { LogoMark } from '@/components/ui/logo-mark';
+import { useMarkFailed } from '@/components/ui/use-mark-failed';
 import { companyShortName } from '@/lib/market-map';
 import {
   MARK_PLACEMENT,
@@ -37,9 +37,8 @@ type CompanyLogoProps = {
  * every mark gets about the same visual weight within a legible height
  * range. A withheld mark (a registered file that shows another company's
  * artwork) is never drawn: the name stands in as text, or nothing where the
- * name is already beside it. So does a file that fails to load: the mask
- * would paint nothing, so a probe reports the failure. Failure is keyed to
- * the file path so a reused instance retries when the company changes.
+ * name is already beside it. So does a file that fails to load
+ * (components/ui/use-mark-failed.ts).
  */
 export function CompanyLogo({
   company,
@@ -47,26 +46,11 @@ export function CompanyLogo({
   fallback = 'text',
   className,
 }: CompanyLogoProps) {
-  const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const withheld = withheldMark(company.logo);
   const image = company.logo && !withheld ? getCompanyLogo(company.logo) : undefined;
-  const file = image?.file ?? null;
+  const failed = useMarkFailed(image?.file ?? null);
 
-  useEffect(() => {
-    if (!file) return;
-    let live = true;
-    const probe = new Image();
-    probe.onerror = () => {
-      if (live) setFailedSrc(file);
-    };
-    probe.src = file;
-    return () => {
-      live = false;
-      probe.onerror = null;
-    };
-  }, [file]);
-
-  if (image && failedSrc !== image.file) {
+  if (image && !failed) {
     return (
       <LogoMark
         file={image.file}

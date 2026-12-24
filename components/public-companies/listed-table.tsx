@@ -84,7 +84,13 @@ export function ListedTable({ entries, columns, caption }: {
           <button type="button" onClick={clear} className="ink-link cursor-pointer">Clear filters</button>
         )}
       </div>
-      <StaticTable captionId="listed-companies-caption" caption={caption} columns={columns} minWidth="min-w-[76rem]">
+      <StaticTable
+        captionId="listed-companies-caption"
+        caption={caption}
+        columns={columns}
+        minWidth="min-w-[76rem]"
+        fold={{ id: 'listed-companies-folded', noun: 'companies' }}
+      >
         {visible.length ? visible.map((entry) => <Fragment key={entry.id}>{entry.row}</Fragment>) : (
           <tr><td colSpan={columns.length} className="py-6 text-text">No companies match these filters.</td></tr>
         )}

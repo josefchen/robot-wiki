@@ -2,6 +2,7 @@ import { MarketTableMark } from '@/components/ui/market-table-mark';
 import { ipoTableLogoId } from '@/lib/market-table-logos';
 import { ListedTable } from './listed-table';
 import { NumberText } from '@/components/ui/number-text';
+import { PHONE_END, PHONE_LINE, PHONE_SMALL } from '@/components/ui/phone-rows';
 import { ANNUAL_REVENUE, type AnnualRevenue } from '@/data/public-company-annual-revenue';
 import { PUBLIC_COMPANIES_AS_OF } from '@/data/public-companies';
 import { companyPageHrefForName } from '@/lib/company-page-links';
@@ -31,7 +32,10 @@ const REPORTED_NOTE =
   'reported: the row rests on a press report or a quote service, not on the company, the exchange or a filing.';
 
 const NUMBER_CELL = 'text-right tabular-nums';
-const DATE_CELL = 'whitespace-nowrap font-sans text-[14px] tabular-nums text-text';
+const DATE_CELL = cx('whitespace-nowrap font-sans text-[14px] tabular-nums text-text', PHONE_SMALL);
+/** A fact under a phone record's first line: on the left, or beside it on the right. */
+const PHONE_FACT = cx(PHONE_SMALL, 'max-sm:text-left');
+const PHONE_FACT_END = cx(PHONE_SMALL, PHONE_END);
 
 /** A company's name, linked to its profile page when it has one. */
 function CompanyName({ name }: { name: string }) {
@@ -75,7 +79,7 @@ export function ListedCompaniesTable() {
               <span className="font-mono">{company.ticker}</span> {company.exchange}
             </SecondLine>
           </td>
-          <td data-market-value="" className={NUMBER_CELL}>
+          <td data-market-value="" className={cx(NUMBER_CELL, PHONE_END)}>
             <Figure>{value}</Figure>
             {valueUsd ? (
               <SecondLine>
@@ -83,7 +87,7 @@ export function ListedCompaniesTable() {
               </SecondLine>
             ) : null}
           </td>
-          <td className="min-w-[11rem] text-text">
+          <td data-field-label="Exposure" className={cx('min-w-[11rem] text-text', PHONE_FACT)}>
             <span className="whitespace-nowrap">
               {exposure.label}
               {exposure.reported ? <Mark>reported</Mark> : null}
@@ -92,10 +96,12 @@ export function ListedCompaniesTable() {
               <NumberText>{exposure.detail}</NumberText>
             </SecondLine>
           </td>
-          <td data-fiscal-revenue="" className="min-w-[9rem] text-right"><FiscalRevenue revenue={revenue} /></td>
-          <td className="min-w-[7rem] text-text">{segment}</td>
-          <td className="whitespace-nowrap text-text">{country}</td>
-          <td className="min-w-[9rem] text-text">{company.note ?? null}</td>
+          <td data-fiscal-revenue="" data-field-label="Revenue" className={cx('min-w-[9rem] text-right', PHONE_FACT_END)}>
+            <FiscalRevenue revenue={revenue} />
+          </td>
+          <td className={cx('min-w-[7rem] text-text', PHONE_FACT)}>{segment}</td>
+          <td className={cx('whitespace-nowrap text-text', PHONE_FACT_END)}>{country}</td>
+          <td className={cx('min-w-[9rem] text-text empty:max-sm:hidden', PHONE_LINE)}>{company.note ?? null}</td>
           <SourceCell
             sources={[
               { label: 'Value', url: company.marketCapSource.url, title: company.marketCapSource.title },
@@ -137,6 +143,7 @@ export function LeftOutTable() {
       // Two columns, so the list fits a phone without scrolling.
       minWidth="w-full"
       className="max-w-[48rem]"
+      fold={{ id: 'left-out-folded', noun: 'companies' }}
     >
       {leftOutRows().map((row) => (
         <tr key={row.id} data-left-out-row={row.id}>
@@ -174,6 +181,7 @@ export function IpoWatchTable() {
         { label: 'Source' },
       ]}
       minWidth="min-w-[60rem]"
+      fold={{ id: 'ipo-watch-folded', noun: 'rows' }}
     >
       {rows.map(({ row, date, dateKind, amount, amountKind, price, valuation, reported }, index) => {
         // The sale is context, not a listing: a rule sets it apart from the companies above.
@@ -196,11 +204,12 @@ export function IpoWatchTable() {
               </SecondLine>
               {row.note ? <SecondLine>{row.note}</SecondLine> : null}
             </td>
-            <td className="min-w-[10rem] text-text">
+            {/* A long filing name takes a second line on a phone before the company's name does. */}
+            <td className={cx('min-w-[10rem] text-text max-sm:max-w-36 max-sm:justify-self-end', PHONE_END)}>
               <span className={cx('whitespace-nowrap', context && 'font-semibold')}>{row.status}</span>
               <SecondLine>{row.filingType}</SecondLine>
             </td>
-            <td>
+            <td data-field-label="Date" className={PHONE_FACT}>
               {date === 'not disclosed' ? (
                 <Figure>{date}</Figure>
               ) : (
@@ -208,7 +217,7 @@ export function IpoWatchTable() {
               )}
               {dateKind ? <SecondLine>{dateKind}</SecondLine> : null}
             </td>
-            <td data-amount="" className={NUMBER_CELL}>
+            <td data-amount="" data-field-label="Amount" className={cx(NUMBER_CELL, PHONE_FACT_END)}>
               <Figure>{amount}</Figure>
               {amountKind ? <SecondLine>{amountKind}</SecondLine> : null}
               {price ? (
@@ -217,7 +226,7 @@ export function IpoWatchTable() {
                 </SecondLine>
               ) : null}
             </td>
-            <td className={NUMBER_CELL}>
+            <td data-field-label="Valuation" className={cx(NUMBER_CELL, PHONE_FACT)}>
               <Figure>{valuation}</Figure>
             </td>
             <SourceCell sources={[{ url: row.source.url, title: row.source.title }]} />
@@ -237,7 +246,7 @@ export function SinceListingTable() {
         `${closesCaption()} HKEX, both lines: the sum of the two amounts ` +
         `HKEX's New Listing Report gives for each issue. ${REPORTED_NOTE}`
       }
-      // The change sits beside the company, so a phone shows it before the frame scrolls.
+      // The change sits beside the company, on the first line of a phone's record.
       columns={[
         { label: 'Company', sub: 'ticker, exchange' },
         { label: 'Change', sub: 'offer to close', numeric: true },
@@ -248,6 +257,7 @@ export function SinceListingTable() {
         { label: 'Source' },
       ]}
       minWidth="min-w-[58rem]"
+      fold={{ id: 'since-listing-folded', noun: 'debuts' }}
     >
       {debutRows().map(({ debut, listed, offer, close, change, changeText, raised, raisedKind, reported }) => (
         <tr key={debut.id} data-debut-row={debut.id}>
@@ -259,20 +269,22 @@ export function SinceListingTable() {
             </SecondLine>
             {debut.note ? <SecondLine>{debut.note}</SecondLine> : null}
           </td>
-          <td data-change={change === null ? undefined : change} className={NUMBER_CELL}>
+          <td data-change={change === null ? undefined : change} className={cx(NUMBER_CELL, PHONE_END)}>
             <Figure>{changeText}</Figure>
           </td>
-          <td className={NUMBER_CELL}>
+          <td data-field-label="Offer price" className={cx(NUMBER_CELL, PHONE_FACT)}>
             <Figure>{offer}</Figure>
           </td>
-          <td className={NUMBER_CELL}>
+          <td data-field-label="Close" className={cx(NUMBER_CELL, PHONE_FACT_END)}>
             <Figure>{close}</Figure>
           </td>
-          <td className={NUMBER_CELL}>
+          <td data-field-label="Raised" className={cx(NUMBER_CELL, PHONE_FACT)}>
             <Figure>{raised}</Figure>
             {raisedKind ? <SecondLine>{raisedKind}</SecondLine> : null}
           </td>
-          <td>{listed === 'not disclosed' ? <Figure>{listed}</Figure> : <span className={DATE_CELL}>{listed}</span>}</td>
+          <td data-field-label="Listed" className={PHONE_FACT_END}>
+            {listed === 'not disclosed' ? <Figure>{listed}</Figure> : <span className={DATE_CELL}>{listed}</span>}
+          </td>
           <SourceCell
             sources={[
               // A merger has no offer price: its source backs the listing itself.
