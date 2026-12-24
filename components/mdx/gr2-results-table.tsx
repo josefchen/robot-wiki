@@ -13,7 +13,7 @@ export function Gr2ResultsTable({ className }: { className?: string }) {
   return (
     <div className={className}>
       <table className="booktabs max-w-xl text-left" aria-label="Gemini Robotics 2 published success rates">
-        <caption>Google DeepMind reported these results on 30 July 2026 using the same model checkpoint.</caption>
+        <caption data-table-note="">Google DeepMind reported these results on 30 July 2026 using the same model checkpoint.</caption>
         <thead>
           <tr>
             <th scope="col">Task or category</th>
