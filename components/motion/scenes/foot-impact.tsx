@@ -9,8 +9,8 @@ export const FOOT_IMPACT_SCENE: SceneDefinition = {
   title: 'A leg landing',
   headline: 'A low gear ratio lets the leg give',
   beats: [
-    { id: 'fall', duration: 'short', linear: true, caption: 'Two legs drop to the floor. Only their gear ratios differ.' },
-    { id: 'land', caption: 'The low ratio lets the knee bend and soften the landing. The high ratio resists, so the leg takes a jolt.' },
+    { id: 'fall', duration: 'long', linear: true, caption: 'Two legs drop to the floor. Only their gear ratios differ.' },
+    { id: 'land', duration: 'long', caption: 'The low ratio lets the knee bend and soften the landing. The high ratio resists, so the leg takes a jolt.' },
   ],
 };
 

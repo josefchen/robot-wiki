@@ -10,7 +10,7 @@ export const NEXT_VIEW_SCENE: SceneDefinition = {
   title: 'Choosing the next view',
   headline: 'Moving the camera shows what the box hid',
   beats: [
-    { id: 'blocked', duration: 'short', caption: 'The camera sees the front of the box. The space behind it is unknown.' },
+    { id: 'blocked', duration: 'long', caption: 'The camera sees the front of the box. The space behind it is unknown.' },
     { id: 'move', duration: 'long', caption: 'From above, the camera sees past the box and finds the can.' },
   ],
 };

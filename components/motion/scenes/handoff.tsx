@@ -11,8 +11,8 @@ export const HANDOFF_SCENE: SceneDefinition = {
   headline: 'Let go only after the other hand grips',
   beats: [
     { id: 'early', duration: 'long', linear: true, caption: 'The left hand opens on schedule. The right hand is late, so the box falls.' },
-    { id: 'wait', caption: 'Try again. The left hand holds on until the right hand has a grip.' },
-    { id: 'release', caption: 'With the right hand holding, the left can safely let go.' },
+    { id: 'wait', duration: 'long', caption: 'Try again. The left hand holds on until the right hand has a grip.' },
+    { id: 'release', duration: 'long', caption: 'With the right hand holding, the left can safely let go.' },
   ],
 };
 

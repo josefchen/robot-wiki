@@ -10,35 +10,44 @@ export const PARKED_OFF_SCENE: SceneDefinition = {
   title: 'A base parked off its mark',
   headline: 'Park a little off, and the same reach misses',
   beats: [
-    { id: 'taught', caption: 'From the spot where it was taught, the arm reaches the cup.' },
-    { id: 'back', duration: 'short', caption: 'Next time, the base stops a little short.' },
-    { id: 'miss', caption: 'The arm repeats the same motion, and the hand closes on air.' },
+    { id: 'taught', duration: 'long', caption: 'From the spot where it was taught, the arm reaches the cup.' },
+    { id: 'back', duration: 'long', caption: 'Next time, the base stops a little short.' },
+    { id: 'miss', duration: 'long', caption: 'The arm repeats the same motion, and the hand closes on air.' },
   ],
 };
 
 const FLOOR = 190;
-export const PARKED = 140;
-export const SHORT = 34;
+export const PARKED = 160;
+export const SHORT = 44;
 const SHOULDER = 92;
 export const CUP_X = 270;
-const REST = { x: 64, y: 62 };
-const REACH = { x: CUP_X - PARKED - 46, y: 104 };
+const LINK = 66;
+/** The hand hangs straight down, its fingertips this far below the wrist. */
+const HAND = 46;
+const TIP = 110;
+const REST = { x: 70, y: 36 };
+const REACH = { x: CUP_X - PARKED, y: TIP - HAND };
 
 /** The base and the hand relative to it: the second reach repeats the first exactly. */
 export function robotAt([taught, back, miss]: readonly number[]) {
   const reach = back === 0 ? taught : miss > 0 ? miss : 1 - back;
-  return { base: PARKED - SHORT * back, wrist: { x: REST.x + (REACH.x - REST.x) * reach, y: REST.y + (REACH.y - REST.y) * reach }, reach };
+  // Across first, then straight down over the cup; the base leaves only once the hand is clear.
+  const across = Math.min(1, reach / 0.6);
+  const down = Math.max(0, (reach - 0.6) / 0.4);
+  const leave = Math.max(0, (back - 0.4) / 0.6);
+  return { base: PARKED - SHORT * leave, wrist: { x: REST.x + (REACH.x - REST.x) * across, y: REST.y + (REACH.y - REST.y) * down }, reach };
 }
 
 function Robot({ base, wrist, gap, ghost = false }: { base: number; wrist: { x: number; y: number }; gap: number; ghost?: boolean }) {
   const shoulder = { x: base, y: SHOULDER };
   const target = { x: base + wrist.x, y: wrist.y };
-  const { elbow } = armPoints(shoulder, 56, 56, armIk(shoulder, 56, 56, target, 'up')!);
+  const { elbow } = armPoints(shoulder, LINK, LINK, armIk(shoulder, LINK, LINK, target, 'up')!);
   const arm = `M${r(shoulder.x)} ${shoulder.y} L${r(elbow.x)} ${r(elbow.y)} L${r(target.x)} ${r(target.y)}`;
   if (ghost) {
     return (
       <g fill="none" stroke={GREY} strokeWidth={1.25} strokeDasharray="4 3">
         <path d={arm} />
+        <Hand x={target.x} y={target.y + HAND} angle={90} gap={gap} stem={22} dashed />
         <rect x={base - 34} y={146} width={68} height={32} rx={4} />
         <rect x={base - 9} y={SHOULDER} width={18} height={54} />
       </g>
@@ -46,7 +55,7 @@ function Robot({ base, wrist, gap, ghost = false }: { base: number; wrist: { x: 
   }
   return (
     <>
-      <Hand x={target.x + 46} y={target.y} gap={gap} stem={22} />
+      <Hand x={target.x} y={target.y + HAND} angle={90} gap={gap} stem={22} />
       <Ink>
         <rect x={r(base - 9)} y={SHOULDER} width={18} height={54} />
         <rect x={r(base - 34)} y={146} width={68} height={32} rx={4} />
@@ -65,22 +74,21 @@ function Robot({ base, wrist, gap, ghost = false }: { base: number; wrist: { x: 
 
 function draw(p: readonly number[]) {
   const { base, wrist, reach } = robotAt(p);
-  const gap = 34 - 14 * Math.max(0, (reach - 0.85) / 0.15);
-  const tip = base + REACH.x + 46;
+  const closed = Math.max(0, (reach - 0.85) / 0.15);
+  const gap = 32 - (p[1] > 0 ? 24 : 14) * closed;
+  const tip = base + REACH.x;
   return (
     <>
       <Floor y={FLOOR} />
+      {p[1] > 0 ? <Robot base={PARKED} wrist={REACH} gap={18} ghost /> : null}
       <Ink>
-        <path d="M250 124 H372 V131 H364 V190 M258 131 V190 M258 131 H364" fill="none" />
-        <path d={`M${CUP_X + 9} 92 C${CUP_X + 22} 92 ${CUP_X + 22} 112 ${CUP_X + 9} 112`} fill="none" />
-        <path d={`M${CUP_X - 9} 86 H${CUP_X + 9} V124 H${CUP_X - 9} Z`} />
+        <path d="M258 131 V190 M364 131 V190" />
+        <path d="M250 124 H372 V131 H250 Z" />
+        <path d={`M${CUP_X - 9} 92 H${CUP_X + 9} V124 H${CUP_X - 9} Z M${CUP_X - 9} 97 H${CUP_X + 9}`} />
       </Ink>
-      {p[1] > 0 ? <Robot base={PARKED} wrist={REACH} gap={20} ghost /> : null}
       <Robot base={base} wrist={wrist} gap={gap} />
-      <g opacity={r(p[2])} stroke={ACCENT} strokeWidth={2}>
-        <path d={`M${r(tip + 2)} 70 V78 M${r(tip + 2)} 74 H${CUP_X - 2} M${CUP_X - 2} 70 V78`} fill="none" />
-      </g>
-      <Label x={(tip + CUP_X) / 2} y={62} accent opacity={p[2]}>misses</Label>
+      <path d={`M${r(tip + 14)} 108 H${CUP_X - 13} m-6 -4 l6 4 l-6 4`} fill="none" stroke={ACCENT} strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" opacity={r(p[2])} />
+      <Label x={CUP_X + 20} y={106} anchor="start" accent opacity={p[2]}>missed</Label>
     </>
   );
 }

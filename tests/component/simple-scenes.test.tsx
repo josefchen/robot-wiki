@@ -11,13 +11,13 @@ import { NextView, NEXT_VIEW_SCENE, CAN, viewAt } from '@/components/motion/scen
 import { MapError, MAP_ERROR_SCENE } from '@/components/motion/scenes/map-error';
 import { FootImpact, FOOT_IMPACT_SCENE, legAt } from '@/components/motion/scenes/foot-impact';
 import { HeadMotion, HEAD_MOTION_SCENE, headAt } from '@/components/motion/scenes/head-motion';
-import { GelSkin, GEL_SKIN_SCENE, dotAt } from '@/components/motion/scenes/gel-skin';
+import { GelSkin, GEL_SKIN_SCENE, dotAt, touchAt } from '@/components/motion/scenes/gel-skin';
 import { TruckDispatch, TRUCK_DISPATCH_SCENE, PLANS, leavesAt } from '@/components/motion/scenes/truck-dispatch';
 import { LookAgain, LOOK_AGAIN_SCENE, tripAt } from '@/components/motion/scenes/look-again';
 import { ReachBalance, REACH_BALANCE_SCENE, FOOT, bodyAt } from '@/components/motion/scenes/reach-balance';
 import { Handoff, HANDOFF_SCENE, handoffAt } from '@/components/motion/scenes/handoff';
 import { SpiralSearch, SPIRAL_SEARCH_SCENE, HOLE, spiralAt } from '@/components/motion/scenes/spiral-search';
-import { ClothUnfold, CLOTH_UNFOLD_SCENE, pleats } from '@/components/motion/scenes/cloth-unfold';
+import { ClothUnfold, CLOTH_UNFOLD_SCENE, coverageAt } from '@/components/motion/scenes/cloth-unfold';
 import { ParkedOff, PARKED_OFF_SCENE, SHORT, robotAt } from '@/components/motion/scenes/parked-off';
 import { ThinWall, THIN_WALL_SCENE, WALL, positionsAt } from '@/components/motion/scenes/thin-wall';
 
@@ -39,7 +39,7 @@ describe('simple scenes', () => {
     expect(scene.beats.length).toBeLessThanOrEqual(3);
     for (const beat of scene.beats) expect(count(beat.caption)).toBeLessThanOrEqual(25);
     const total = totalDuration(beatSpans(scene.beats));
-    expect(total).toBeGreaterThanOrEqual(1500);
+    expect(total).toBeGreaterThanOrEqual(3000);
     expect(total).toBeLessThanOrEqual(6000);
     expect(beatProgress(scene, total)).toEqual(scene.beats.map(() => 1));
     const { container } = render(<Scene />);
@@ -78,11 +78,13 @@ describe('each drawing shows what its caption says', () => {
     expect(positionsAt(1, false).at(-1)).toBeGreaterThan(WALL);
     expect(positionsAt(1, true).at(-1)).toBeLessThan(WALL);
   });
-  it('keeps the cloth the same length at every width', () => {
-    for (const share of [0.3, 0.6, 0.95]) {
-      const { across, up } = pleats(share);
-      expect(Math.hypot(across, up)).toBeCloseTo(280 / 12, 6);
-    }
+  it('opens the cloth from a small share to its full size', () => {
+    expect(coverageAt(0)).toBeLessThan(0.4);
+    expect(coverageAt(1)).toBeCloseTo(1, 6);
+  });
+  it('dents the skin only while the ball touches it', () => {
+    expect(touchAt(0.3).dent).toBe(0);
+    for (const press of [0.4, 0.7, 1]) expect(touchAt(press).bottom).toBeCloseTo(74 + touchAt(press).dent, 6);
   });
   it('repeats the same reach from the wrong parking spot', () => {
     const taught = robotAt([1, 0, 0]);

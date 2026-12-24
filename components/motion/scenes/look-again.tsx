@@ -12,7 +12,7 @@ export const LOOK_AGAIN_SCENE: SceneDefinition = {
   headline: 'Looking again catches the missed grasp',
   beats: [
     { id: 'miss', duration: 'long', linear: true, caption: 'The agent calls a grasp skill. The fingers slip, and the block stays behind.' },
-    { id: 'look', caption: 'A new camera image shows an empty tray, so the job is not done.' },
+    { id: 'look', duration: 'long', caption: 'A new camera image shows an empty tray, so the job is not done.' },
     { id: 'retry', duration: 'long', linear: true, caption: 'The agent tries again. This time the image shows the block in the tray.' },
   ],
 };

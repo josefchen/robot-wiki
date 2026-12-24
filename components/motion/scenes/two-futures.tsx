@@ -9,8 +9,8 @@ export const TWO_FUTURES_SCENE: SceneDefinition = {
   title: 'Predicting a pedestrian',
   headline: 'The average of two futures is neither',
   beats: [
-    { id: 'futures', caption: 'A pedestrian at the curb may cross or wait.' },
-    { id: 'average', caption: 'The average of the two is a person standing mid-road, which neither future contains.' },
+    { id: 'futures', duration: 'long', caption: 'A pedestrian at the curb may cross or wait.' },
+    { id: 'average', duration: 'long', caption: 'The average of the two is a person standing mid-road, which neither future contains.' },
     { id: 'both', duration: 'long', caption: 'So the car keeps both futures and plans for either.' },
   ],
 };
@@ -32,6 +32,9 @@ function Person({ x, y, colour = INK, dashed = false, opacity = 1 }: { x: number
 
 function draw([futures, average, plan]: readonly number[]) {
   const car = 40 + 130 * plan;
+  // The highlight moves from the average to the two real futures as the car starts to plan.
+  const kept = plan > 0.1;
+  const real = kept ? ACCENT : INK;
   return (
     <>
       <g stroke={INK} strokeWidth={1.5}>
@@ -40,12 +43,12 @@ function draw([futures, average, plan]: readonly number[]) {
       </g>
       <line x1={10} x2={390} y1={100} y2={100} stroke={GREY} strokeWidth={1} strokeDasharray="14 10" />
       <line x1={X} x2={X} y1={WAITS} y2={r(WAITS + (CROSSES - WAITS) * futures)} stroke={INK} strokeWidth={1.5} strokeDasharray="4 4" />
-      <Person x={X} y={WAITS} />
-      <Person x={X} y={WAITS + (CROSSES - WAITS) * futures} dashed opacity={futures} />
-      <Person x={X} y={AVERAGE} colour={ACCENT} opacity={average} />
-      <Label x={X + 22} y={WAITS + 4} anchor="start" opacity={futures}>waits</Label>
-      <Label x={X + 22} y={CROSSES + 4} anchor="start" opacity={futures}>crosses</Label>
-      <Label x={X + 22} y={AVERAGE - 8} anchor="start" accent opacity={average}>average</Label>
+      <Person x={X} y={WAITS} colour={real} />
+      <Person x={X} y={WAITS + (CROSSES - WAITS) * futures} colour={real} dashed opacity={futures} />
+      <Person x={X} y={AVERAGE} colour={kept ? GREY : ACCENT} opacity={average} />
+      <Label x={X + 22} y={WAITS + 4} anchor="start" accent={kept} opacity={futures}>waits</Label>
+      <Label x={X + 22} y={CROSSES + 4} anchor="start" accent={kept} opacity={futures}>crosses</Label>
+      <Label x={X + 22} y={AVERAGE - 8} anchor="start" accent={!kept} muted={kept} opacity={average}>average</Label>
       <Ink transform={`translate(${r(car)} 128)`}>
         <rect x={-32} y={-16} width={64} height={32} rx={7} />
         <path d="M6 -12 L16 -9 V9 L6 12 Z M-22 -10 L-15 -12 V12 L-22 10 Z" />
