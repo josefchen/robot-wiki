@@ -4,8 +4,8 @@
     "minutes": 7
   },
   "manipulation/action-chunking": {
-    "words": 1799,
-    "minutes": 9
+    "words": 2077,
+    "minutes": 10
   },
   "manipulation/diffusion-policy": {
     "words": 1119,
@@ -108,8 +108,8 @@
     "minutes": 9
   },
   "rl-sim2real/motion-retargeting": {
-    "words": 1176,
-    "minutes": 6
+    "words": 1405,
+    "minutes": 7
   },
   "rl-sim2real/reward-design-mpc": {
     "words": 1966,
@@ -136,8 +136,8 @@
     "minutes": 9
   },
   "world-models/jepa": {
-    "words": 1650,
-    "minutes": 8
+    "words": 1915,
+    "minutes": 10
   },
   "world-models/generative-sim": {
     "words": 1298,
@@ -168,8 +168,8 @@
     "minutes": 17
   },
   "data-hardware/teleop-rigs": {
-    "words": 2123,
-    "minutes": 11
+    "words": 2336,
+    "minutes": 12
   },
   "data-hardware/evaluation-crisis": {
     "words": 1845,
