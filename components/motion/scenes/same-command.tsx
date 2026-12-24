@@ -10,7 +10,7 @@ export const SAME_COMMAND_SCENE: SceneDefinition = {
   headline: 'The same command moves the block only on contact',
   beats: [
     { id: 'left', duration: 'long', caption: 'Both hands move left. The raised hand leaves its block alone; the lowered one drags it.' },
-    { id: 'right', duration: 'long', caption: 'Both move right, with the same difference. A useful model predicts both outcomes.' },
+    { id: 'right', duration: 'long', caption: 'Both hands move right, and again only the touched block follows. A useful model predicts both outcomes.' },
   ],
 };
 

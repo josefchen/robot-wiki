@@ -70,7 +70,7 @@ function draw(p: readonly number[]) {
         <path d={`M${MOTOR.x} ${MOTOR.y} L${r(MOTOR.x + 10 * Math.cos(start + motor - 1.2))} ${r(MOTOR.y + 10 * Math.sin(start + motor - 1.2))}`} />
       </Ink>
       <path d={pathOf([from, to])} stroke={ACCENT} strokeWidth={3} fill="none" opacity={r(Math.min(1, p[0] * 3))} />
-      <Label x={to[0] + 2} y={to[1] - 14} accent opacity={Math.min(1, p[0] * 3)}>lag</Label>
+      <Label x={(from[0] + to[0]) / 2 + 8} y={(from[1] + to[1]) / 2 + 4} anchor="start" accent opacity={Math.min(1, p[0] * 3)}>lag</Label>
       <Label x={MOTOR.x} y={186}>motor</Label>
       <Label x={ARM.x} y={194}>arm joint</Label>
     </>

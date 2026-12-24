@@ -9,8 +9,8 @@ export const VAN_WAITS_SCENE: SceneDefinition = {
   title: 'One van, two deliveries',
   headline: 'The van leaves only when both are back',
   beats: [
-    { id: 'quick', duration: 'long', linear: true, caption: 'With a quick robot, the van leaves 35 seconds sooner than if the driver did both.' },
-    { id: 'slow', duration: 'long', linear: true, caption: 'With a slow robot, the driver waits, and the van leaves 5 seconds later.' },
+    { id: 'quick', duration: 'long', linear: true, caption: 'With a quick robot, the van leaves 35 seconds sooner than with no robot.' },
+    { id: 'slow', duration: 'long', linear: true, caption: 'With a slow robot, the driver waits. The van leaves 5 seconds later than with no robot.' },
   ],
 };
 
