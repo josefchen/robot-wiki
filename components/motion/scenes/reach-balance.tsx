@@ -9,9 +9,9 @@ export const REACH_BALANCE_SCENE: SceneDefinition = {
   title: 'Reaching without falling',
   headline: 'To reach forward, the hips move back',
   beats: [
-    { id: 'stand', duration: 'short', caption: "A standing robot's weight sits over its feet." },
-    { id: 'reach', caption: 'If only the arms and torso reach, the weight passes the toes and the robot tips.' },
-    { id: 'hips', caption: 'Move the hips back at the same time and the weight stays over the feet.' },
+    { id: 'stand', duration: 'long', caption: "A standing robot's weight sits over its feet." },
+    { id: 'reach', duration: 'long', caption: 'If only the arms and torso reach, the weight passes the toes and the robot would tip.' },
+    { id: 'hips', duration: 'long', caption: 'Move the hips back at the same time and the weight stays over the feet.' },
   ],
 };
 

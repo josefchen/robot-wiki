@@ -9,7 +9,7 @@ export const HEAD_MOTION_SCENE: SceneDefinition = {
   title: 'Hand motion in head-camera video',
   headline: "Remove the head's motion to get the hand's",
   beats: [
-    { id: 'video', duration: 'long', linear: true, caption: 'In the video, everything shakes with the head, so the path of the hand looks jagged.' },
+    { id: 'video', duration: 'long', linear: true, caption: 'In the video, everything shakes with the head, so the path of the hand looks wobbly.' },
     { id: 'removed', duration: 'long', linear: true, caption: "Software recovers the camera's path and subtracts it. What remains is the hand reaching for the cup." },
   ],
 };

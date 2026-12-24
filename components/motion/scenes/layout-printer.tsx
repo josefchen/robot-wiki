@@ -9,7 +9,7 @@ export const LAYOUT_PRINTER_SCENE: SceneDefinition = {
   title: 'Printing a floor plan',
   headline: 'The robot draws the walls on the floor',
   beats: [
-    { id: 'locate', caption: 'A survey instrument on the slab tells the robot where it is.' },
+    { id: 'locate', duration: 'long', caption: 'A survey instrument tells the robot where it is.' },
     { id: 'print', duration: 'long', linear: true, caption: 'The robot drives the plan and prints each wall line at full size.' },
   ],
 };

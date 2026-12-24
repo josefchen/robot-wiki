@@ -9,7 +9,7 @@ export const SPOT_SPRAY_SCENE: SceneDefinition = {
   title: 'Spot spraying',
   headline: 'The nozzle opens only over a weed',
   beats: [
-    { id: 'weed', duration: 'long', linear: true, caption: 'A camera on the boom spots a weed, and the nozzle above it opens.' },
+    { id: 'weed', duration: 'long', linear: true, caption: 'A camera on the sprayer boom spots a weed, and the nozzle above it opens.' },
     { id: 'crop', duration: 'long', linear: true, caption: 'Over the crop the nozzle stays shut until the next weed.' },
   ],
 };
@@ -54,7 +54,7 @@ function draw(p: readonly number[]) {
       {CROPS.map((at) => <Crop key={at} x={at} />)}
       {WEEDS.map((at) => <Weed key={at} x={at} wilt={Math.max(0, Math.min(1, (x - at - 10) / 40))} />)}
       <g opacity={r(open)} fill="none" stroke={ACCENT} strokeWidth={1.25} strokeDasharray="2 5" strokeLinecap="round">
-        {[-20, -10, 0, 10, 20].map((dx) => <line key={dx} x1={r(x)} y1={70} x2={r(x + dx)} y2={134} />)}
+        {[-20, -10, 0, 10, 20].map((dx) => <line key={dx} x1={r(x)} y1={70} x2={r(x + dx)} y2={146} />)}
       </g>
       <Ink>
         <rect x={r(x - 34)} y={34} width={68} height={14} />

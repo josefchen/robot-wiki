@@ -9,9 +9,9 @@ export const SPIRAL_SEARCH_SCENE: SceneDefinition = {
   title: 'Spiral search',
   headline: 'Press lightly and spiral until it drops',
   beats: [
-    { id: 'land', duration: 'short', caption: 'The peg lands beside the hole.' },
+    { id: 'land', duration: 'long', caption: 'The peg lands beside the hole.' },
     { id: 'search', duration: 'long', linear: true, caption: 'The arm keeps a light push and slides the peg in a widening spiral.' },
-    { id: 'drop', duration: 'short', caption: 'Over the hole, the push drops the peg in.' },
+    { id: 'drop', duration: 'long', caption: 'Over the hole, the push drops the peg in.' },
   ],
 };
 
