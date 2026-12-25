@@ -39,6 +39,67 @@ export type { SiteImage } from './schemas/image.ts';
 
 const ARTICLE_IMAGES: SiteImage[] = [
   {
+    id: 'dreamzero-cymbal-generated-2026',
+    figureKind: 'paper-figure',
+    fullSizeLabel: 'Open the real and generated frames at full size',
+    legalBasis: 'cc-by',
+    attributionText: 'Paper figure: Seonghyeon Ye and colleagues / arXiv. License: CC BY 4.0.',
+    preservationPolicy: 'external-bytes-preserved',
+    file: '/images/dreamzero-cymbal-generated-2026.jpg',
+    alt: 'Top row: a white two-armed robot reaches over a table, picks up a drumstick and brings it to a cymbal. Bottom row: generated frames show the same cymbal, drumstick and grippers from three cameras.',
+    overviewOnWideScreens: true,
+    paperPanels: [
+      { label: 'At the start', alt: 'Above, a white two-armed robot faces a cymbal with a drumstick lying behind it. Below, the generated frame shows the same table from three cameras.', x: 0, y: 0, width: 635, height: 950 },
+      { label: 'At the cymbal', alt: 'Above, the robot holds the drumstick over the cymbal. Below, the generated frame shows its gripper and the stick at the cymbal.', x: 1365, y: 0, width: 635, height: 950 },
+    ],
+    caption: 'DreamZero moves an AgiBot G1 to hit a cymbal, a task absent from its training. Below are the frames it generated with the motion, each joining three camera views. Cropped from the paper’s figure.',
+    sourceName: 'arXiv', sourceUrl: 'https://arxiv.org/abs/2602.15922',
+    creator: 'Seonghyeon Ye and colleagues', licence: 'cc-by-4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/4.0', retrieved: '2026-12-24',
+    width: 2000, height: 950,
+  },
+  // The licence link on arxiv.org/abs/2602.15922 points to
+  // creativecommons.org/licenses/by/4.0. The left example of Figure 2, from the
+  // paper’s source package, cropped to 2000 x 950 px without its printed labels, JPEG
+  // quality 84. No person appears in it.
+  {
+    id: 'husqvarna-automower-308-2016',
+    figureKind: 'photograph',
+    legalBasis: 'cc-by-sa',
+    attributionText: 'Photo: W.carter / Wikimedia Commons. License: CC BY-SA 4.0.',
+    preservationPolicy: 'external-bytes-preserved',
+    file: '/images/husqvarna-automower-308-2016.jpg',
+    alt: 'A low, dark gray robotic lawn mower with orange trim and grass stuck to its rear wheel, standing on a green lawn.',
+    caption: 'A Husqvarna Automower 308 on a lawn in Sweden in 2016. It crosses the grass in a random pattern and turns when it bumps into something. Cropped from the original.',
+    sourceName: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Husqvarna_Automower_308_with_track_marks_in_lawn.jpg',
+    creator: 'W.carter', licence: 'cc-by-sa-4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0', retrieved: '2026-12-24',
+    width: 1600, height: 1067,
+  },
+  // Licence sentence read on the file page: "This file is licensed under the Creative
+  // Commons Attribution-Share Alike 4.0 International license." Own work of W.carter.
+  // Cropped to 2250 x 1500 px at (1000, 560) of the 5472 x 2836 px original, resized
+  // to 1600 x 1067 px, JPEG quality 84, metadata removed. No other change.
+  {
+    id: 'autosub-long-range-museum-2025',
+    figureKind: 'photograph',
+    legalBasis: 'cc-by',
+    attributionText: 'Photo: Tim Sheerman-Chase / Wikimedia Commons. License: CC BY 4.0.',
+    preservationPolicy: 'external-bytes-preserved',
+    file: '/images/autosub-long-range-museum-2025.jpg',
+    alt: 'A yellow torpedo-shaped underwater vehicle with two short pale wings and dark tail fins, mounted tail up in a brick museum hall. The words Autosub Long Range are upside down on its hull.',
+    caption: 'An Autosub Long Range, a British survey vehicle, mounted tail up in a museum. A newer model covered about 2,000 km in five weeks with no support ship. Cropped from the original.',
+    sourceName: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Autosub_Long_Range.jpg',
+    creator: 'Tim Sheerman-Chase', licence: 'cc-by-4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/4.0', retrieved: '2026-12-24',
+    width: 1800, height: 1200,
+  },
+  // Licence sentence read on the file page: "This file is licensed under the Creative
+  // Commons Attribution 4.0 International license." Taken in August 2025 and copied
+  // from Flickr; the Commons license review passed in September 2025. Cropped to 3456
+  // x 2304 px at (0, 914) of the 3456 x 5184 px original, resized to 1800 x 1200 px,
+  // JPEG quality 84, metadata removed. No person is in the frame.
+  {
     id: 'cloth-competition-coverage-2024',
     figureKind: 'paper-figure',
     fullSizeLabel: 'Open all ten scored attempts at full size',

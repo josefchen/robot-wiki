@@ -281,7 +281,7 @@ export const HARDWARE: HardwareEntry[] = [
     dof: 75,
     dofNote: 'Sum of the listed joints; 22 are in each hand',
     availability: 'preorder',
-    availabilityNote: 'US deliveries begin in 2026, Early Access buyers first',
+    availabilityNote: '1X promises US deliveries from 2026, Early Access buyers first',
     highlight: '168 cm, 30 kg; tendon-driven soft body, Jetson Thor onboard',
     url: 'https://www.1x.tech/neo',
     sources: ['1x-neo-2026', '1x-order-2026', '1x-neos-hands-2026'],

@@ -20,6 +20,10 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-24', domain: 'world-models', slug: 'world-action-models', note: 'New guide to world action models, with physical test results.' },
+  { date: '2026-12-24', domain: 'data-hardware', slug: 'robot-benchmarks', note: 'New guide to robot benchmarks: simulated scores against physical results.' },
+  { date: '2026-12-24', domain: 'adjacent', slug: 'home-robots', note: 'Which home robots sell, and which still need remote help.' },
+  { date: '2026-12-24', domain: 'adjacent', slug: 'underwater-robots', note: 'New guide to ROVs, AUVs and control without radio.' },
   { date: '2026-12-24', domain: 'classical', slug: 'slam-and-localization', note: 'Watch one recognized door straighten a robot’s map.' },
   { date: '2026-12-24', domain: 'frontier', slug: 'humanoid-robots', note: 'Adds battery life and results from a Hyundai plant test.' },
   { date: '2026-12-24', domain: 'manipulation', slug: 'bc-foundations', note: 'How many demonstrations to record for a first robot task.' },

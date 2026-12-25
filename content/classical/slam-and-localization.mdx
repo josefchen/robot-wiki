@@ -84,7 +84,7 @@ Perseverance localizes in a known map by matching its panoramas to orbital image
 
 ## Odometry drifts and loop closure corrects it
 
-Odometry chains relative motion from wheels, inertial sensors, cameras or lidar, and every odometry method drifts <Cite id="cadena-2016" />. <Term id="visual-inertial-odometry">Visual-inertial odometry</Term> fuses one camera and a low-cost <Term id="imu">IMU</Term> into pose and velocity without GPS <Cite id="vins-mono-2018" />. IMU preintegration collapses a few to hundreds of inertial readings between keyframes into one factor <Cite id="forster-2017" />.
+Odometry chains relative motion from wheels, inertial sensors, cameras or lidar, and every odometry method drifts <Cite id="cadena-2016" />, on land or [underwater](/adjacent/underwater-robots/#position-error-grows-with-distance). <Term id="visual-inertial-odometry">Visual-inertial odometry</Term> fuses one camera and a low-cost <Term id="imu">IMU</Term> into pose and velocity without GPS <Cite id="vins-mono-2018" />. IMU preintegration collapses a few to hundreds of inertial readings between keyframes into one factor <Cite id="forster-2017" />.
 
 The back end is a [filter or a smoother](/classical/state-estimation/). Smoothing uses later measurements to improve earlier estimates <Cite id="rauch-tung-striebel-1965" /> and can relinearize, without a guaranteed global minimum <Cite id="dellaert-kaess-2006" />. <Term id="factor-graph">Factor graphs</Term> are the de facto standard, yet EKF systems match them with accurate linearization, sliding windows and handled inconsistency <Cite id="cadena-2016" />.
 

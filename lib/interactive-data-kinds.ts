@@ -553,6 +553,10 @@ export const INTERACTIVE_DATA_CLASSIFICATION: Record<string, InteractiveDataSpec
     // Falanga and colleagues' stereo sensing latencies and JPL's Moon and Mars round-trip light times, on one log axis.
     kind: 'source-data',
   },
+  'interactive:UnderwaterLinkTimes': {
+    // Link rates from the Micromodem page, the PROTEUS harbor trial and Sonardyne's BlueComm 200 UV page; each time is 8,000,000 bits divided by the rate.
+    kind: 'source-data',
+  },
   'interactive:SurgicalAutonomyLadder': {
     // Yang and colleagues' six autonomy levels, with each system placed by its own paper or by Yang's definitions.
     kind: 'source-data',
@@ -571,6 +575,18 @@ export const INTERACTIVE_DATA_CLASSIFICATION: Record<string, InteractiveDataSpec
   },
   'interactive:PolicyPlanTimes': {
     // Measured plan times: VLA-HWBench table 7 on Jetson Thor, and EagleVLA tables 1 and 4 for one policy on three computers.
+    kind: 'source-data',
+  },
+  'interactive:WorldActionPlanTimes': {
+    // Milliseconds per action chunk in table 5 of the robustness study, seven rows timed on one device.
+    kind: 'source-data',
+  },
+  'interactive:SimulatedAgainstPhysical': {
+    // Success on ten contest tasks: the PeaceVLA paper's simulated trials and the organizers' robot trials.
+    kind: 'source-data',
+  },
+  'interactive:HomeRobotShipments': {
+    // Home cleaning robots shipped in 2025 by kind, from IDC's March 2026 post; the part it does not itemize is a subtraction.
     kind: 'source-data',
   },
   'interactive:UmiCollectionRates': {

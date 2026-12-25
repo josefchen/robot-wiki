@@ -60,6 +60,7 @@ import {
   ScannedTwinCheck as LazyScannedTwinCheck,
   SceneRepresentationLadder as LazySceneRepresentationLadder,
   SpaceLatencyLadder as LazySpaceLatencyLadder,
+  UnderwaterLinkTimes as LazyUnderwaterLinkTimes,
   SurgicalAutonomyLadder as LazySurgicalAutonomyLadder,
   TeacherStudent as LazyTeacherStudent,
   TerrainCurriculum as LazyTerrainCurriculum,
@@ -68,6 +69,9 @@ import {
   TrajectoryStitching as LazyTrajectoryStitching,
   LeRobotFileLayout as LazyLeRobotFileLayout,
   PolicyPlanTimes as LazyPolicyPlanTimes,
+  WorldActionPlanTimes as LazyWorldActionPlanTimes,
+  SimulatedAgainstPhysical as LazySimulatedAgainstPhysical,
+  HomeRobotShipments as LazyHomeRobotShipments,
   GripperFamilies as LazyGripperFamilies,
   UmiCollectionRates as LazyUmiCollectionRates,
 } from './lazy-mounts';
@@ -201,6 +205,7 @@ export const SampleEfficiencyLedger = withCitationRecords('SampleEfficiencyLedge
 export const ScannedTwinCheck = withCitationRecords('ScannedTwinCheck', LazyScannedTwinCheck);
 export const SceneRepresentationLadder = withCitationRecords('SceneRepresentationLadder', LazySceneRepresentationLadder);
 export const SpaceLatencyLadder = withCitationRecords('SpaceLatencyLadder', LazySpaceLatencyLadder);
+export const UnderwaterLinkTimes = withCitationRecords('UnderwaterLinkTimes', LazyUnderwaterLinkTimes);
 export const SurgicalAutonomyLadder = withCitationRecords('SurgicalAutonomyLadder', LazySurgicalAutonomyLadder);
 export const TeacherStudent = withCitationRecords('TeacherStudent', LazyTeacherStudent);
 export const TerrainCurriculum = withCitationRecords('TerrainCurriculum', LazyTerrainCurriculum);
@@ -209,6 +214,9 @@ export const TimeOffsetMiss = withCitationRecords('TimeOffsetMiss', LazyTimeOffs
 export const TrajectoryStitching = withCitationRecords('TrajectoryStitching', LazyTrajectoryStitching);
 export const LeRobotFileLayout = withCitationRecords('LeRobotFileLayout', LazyLeRobotFileLayout);
 export const PolicyPlanTimes = withCitationRecords('PolicyPlanTimes', LazyPolicyPlanTimes);
+export const WorldActionPlanTimes = withCitationRecords('WorldActionPlanTimes', LazyWorldActionPlanTimes);
+export const SimulatedAgainstPhysical = withCitationRecords('SimulatedAgainstPhysical', LazySimulatedAgainstPhysical);
+export const HomeRobotShipments = withCitationRecords('HomeRobotShipments', LazyHomeRobotShipments);
 export const GripperFamilies = withCitationRecords('GripperFamilies', LazyGripperFamilies);
 export const UmiCollectionRates = withCitationRecords('UmiCollectionRates', LazyUmiCollectionRates);
 

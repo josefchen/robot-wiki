@@ -48,12 +48,16 @@ import { PI_GENERATIONS } from '@/lib/pi-generations';
 import { GAIN_STUDIES } from '@/lib/real-robot-rl-gains';
 import { SAFETY_RULE_SOURCES } from '@/lib/safety-rules-timeline';
 import { SPACE_LATENCY_SOURCES } from '@/lib/space-latency';
+import { UNDERWATER_LINK_SOURCES } from '@/lib/underwater-link-times';
 import { LADDER_SOURCES } from '@/lib/surgical-autonomy-ladder';
 import { MODEL_BASED_LOOP_SOURCES, EVALUATION_LADDER_SOURCES, WORLD_MODEL_OUTPUT_SOURCES } from '@/lib/world-model-figures';
 import { UMI_RATES_CITATION_ID } from '@/lib/umi-collection-rates';
 import { GRIPPER_FAMILY_SOURCES } from '@/lib/gripper-families';
 import { LEROBOT_LAYOUT_SOURCES } from '@/lib/lerobot-file-layout';
 import { PLAN_VIEW_SOURCE } from '@/lib/policy-plan-times';
+import { WORLD_ACTION_PLAN_SOURCE } from '@/lib/world-action-plan-times';
+import { SIMULATED_AGAINST_PHYSICAL_SOURCES } from '@/lib/simulated-against-physical';
+import { HOME_SHIPMENTS_SOURCE } from '@/lib/home-robot-shipments';
 
 export const WIDGET_CITATION_IDS = {
   ModelBasedLoop: () => [...MODEL_BASED_LOOP_SOURCES],
@@ -102,12 +106,16 @@ export const WIDGET_CITATION_IDS = {
   UmiCollectionRates: () => [UMI_RATES_CITATION_ID],
   LeRobotFileLayout: () => [...LEROBOT_LAYOUT_SOURCES],
   PolicyPlanTimes: () => Object.values(PLAN_VIEW_SOURCE),
+  WorldActionPlanTimes: () => [WORLD_ACTION_PLAN_SOURCE],
+  SimulatedAgainstPhysical: () => [...SIMULATED_AGAINST_PHYSICAL_SOURCES],
+  HomeRobotShipments: () => [HOME_SHIPMENTS_SOURCE],
   GripperFamilies: () => [...GRIPPER_FAMILY_SOURCES],
   FundingHumanoidCounts: () => [...FUNDING_HUMANOID_SOURCES],
   SafetyRulesTimeline: () => [...SAFETY_RULE_SOURCES],
   HelixZeroShotSuccess: () => [HELIX_ZERO_SHOT_CITATION_ID],
   AvSafetyMiles: () => [...AV_SAFETY_SOURCES],
   SpaceLatencyLadder: () => [...SPACE_LATENCY_SOURCES],
+  UnderwaterLinkTimes: () => [...UNDERWATER_LINK_SOURCES],
   SurgicalAutonomyLadder: () => [...LADDER_SOURCES],
   DroneChampionsTimeline: () => [...CHAMPIONS_SOURCES],
   DroneDeliveryCounts: () => [...DELIVERY_SOURCES],

@@ -64,11 +64,11 @@
     "minutes": 4
   },
   "manipulation/mobile-manipulation": {
-    "words": 1151,
+    "words": 1152,
     "minutes": 6
   },
   "manipulation/gemini-robotics": {
-    "words": 1240,
+    "words": 1241,
     "minutes": 6
   },
   "manipulation/nvidia-gr00t": {
@@ -120,7 +120,7 @@
     "minutes": 8
   },
   "rl-sim2real/robot-simulators": {
-    "words": 1275,
+    "words": 1288,
     "minutes": 6
   },
   "world-models/taxonomy": {
@@ -155,6 +155,10 @@
     "words": 2046,
     "minutes": 10
   },
+  "world-models/world-action-models": {
+    "words": 1608,
+    "minutes": 8
+  },
   "data-hardware/data-bottleneck": {
     "words": 2210,
     "minutes": 11
@@ -164,7 +168,7 @@
     "minutes": 10
   },
   "data-hardware/hardware-taxonomy": {
-    "words": 3615,
+    "words": 3616,
     "minutes": 18
   },
   "data-hardware/teleop-rigs": {
@@ -172,7 +176,7 @@
     "minutes": 12
   },
   "data-hardware/evaluation-crisis": {
-    "words": 1845,
+    "words": 1871,
     "minutes": 9
   },
   "data-hardware/industrial-deployment": {
@@ -216,11 +220,15 @@
     "minutes": 8
   },
   "data-hardware/robot-computers": {
-    "words": 1518,
+    "words": 1533,
     "minutes": 8
   },
   "data-hardware/lerobot": {
     "words": 1588,
+    "minutes": 8
+  },
+  "data-hardware/robot-benchmarks": {
+    "words": 1638,
     "minutes": 8
   },
   "classical/kinematics": {
@@ -264,7 +272,7 @@
     "minutes": 4
   },
   "classical/slam-and-localization": {
-    "words": 1508,
+    "words": 1512,
     "minutes": 8
   },
   "frontier/reliability-gap": {
@@ -296,11 +304,11 @@
     "minutes": 7
   },
   "frontier/humanoid-robots": {
-    "words": 1383,
+    "words": 1384,
     "minutes": 7
   },
   "frontier/quadruped-robots": {
-    "words": 1262,
+    "words": 1265,
     "minutes": 6
   },
   "adjacent/autonomous-vehicles": {
@@ -316,7 +324,7 @@
     "minutes": 8
   },
   "adjacent/space": {
-    "words": 1444,
+    "words": 1448,
     "minutes": 7
   },
   "adjacent/agricultural-robots": {
@@ -326,5 +334,13 @@
   "adjacent/construction-robots": {
     "words": 1504,
     "minutes": 8
+  },
+  "adjacent/home-robots": {
+    "words": 1512,
+    "minutes": 8
+  },
+  "adjacent/underwater-robots": {
+    "words": 1420,
+    "minutes": 7
   }
 }

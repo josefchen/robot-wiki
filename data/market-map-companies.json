@@ -183,12 +183,13 @@
       "leadInvestors": ["Coatue"]
     },
     "status": "private",
-    "deployments": ["Beta deployments planned for fall 2026"],
+    "deployments": ["Memo beta in 20 homes: 1,860 garments over 121 folding missions (company, Dec 2026)"],
     "openSource": [],
     "sources": [
       { "url": "https://www.globenewswire.com/news-release/2026/03/12/3254877/0/en/Sunday-Raises-165M-to-Launch-First-Autonomous-Robots-by-Thanksgiving.html", "title": "Sunday Raises $165M at $1.15B valuation, led by Coatue (first-party)", "asOf": "2026-08-18" },
       { "url": "https://www.techbuzz.ai/articles/sunday-robotics-hits-1-15b-valuation-on-household-robot-push", "title": "Sunday Robotics Hits $1.15B Valuation on Household Bot Push (TechBuzz, 2026-03-12)", "asOf": "2026-08-18" },
-      { "url": "https://www.bloomberg.com/news/articles/2026-03-12/dishwashing-home-robot-maker-sunday-hits-1-15-billion-valuation", "title": "Sunday Hits $1.15 Billion Valuation", "asOf": "2026-08-06" }
+      { "url": "https://www.bloomberg.com/news/articles/2026-03-12/dishwashing-home-robot-maker-sunday-hits-1-15-billion-valuation", "title": "Sunday Hits $1.15 Billion Valuation", "asOf": "2026-08-06" },
+      { "url": "https://www.sunday.ai/blog/beta", "title": "Bringing Intelligence Home (Sunday Robotics, 2026-12-03)", "asOf": "2026-12-24" }
     ],
     "confidence": "high",
     "absent": {

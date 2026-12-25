@@ -69,7 +69,7 @@ seeAlso:
   - "data-hardware/evaluation-crisis"
 ---
 
-A robot simulator is software that predicts how a robot and its surroundings move from written-down shapes, masses and contact rules <Cite id="mujoco-2012" />. Simulators train control policies, generate demonstrations and score policies before hardware trials. Dynamic contact is the bottleneck of most simulators <Cite id="acosta-2021" />.
+A robot simulator is software that predicts how a robot and its surroundings move from written-down shapes, masses and contact rules <Cite id="mujoco-2012" />. Simulators train control policies, generate demonstrations and [score policies](/data-hardware/robot-benchmarks/) before hardware trials. Dynamic contact is the bottleneck of most simulators <Cite id="acosta-2021" />.
 
 <Image id="isaac-lab-assembly-sim-2025" />
 
@@ -126,7 +126,7 @@ The <Term id="sim-to-real-gap">sim-to-real gap</Term> also comes from actuators.
 
 ## Simulated scores rank policies better than they predict success
 
-SIMPLER matches real backgrounds and textures and fits its simulated controller by system identification. One WidowX comparison still ranked policies wrongly <Cite id="simpler-2024" />. SimFoundry reports a 0.911 mean correlation with real results over 7 tasks, PolaRiS r = 0.9 and X2Real r = 0.84 <Cite id="simfoundry-2026" /> <Cite id="polaris-2025" /> <Cite id="x2real-2026" />.
+SIMPLER matches real backgrounds and textures and fits its simulated controller by system identification. One WidowX comparison still ranked policies wrongly <Cite id="simpler-2024" />. SimFoundry reports a 0.911 mean correlation with real results over 7 tasks, and PolaRiS r = 0.9 <Cite id="simfoundry-2026" /> <Cite id="polaris-2025" />. X2Real's r = 0.84 follows one policy across 8 tasks, so it does not test a ranking <Cite id="x2real-2026" />.
 
 Pearson correlation misses bias, since an evaluator that overestimates every policy by ten percentage points still scores r = 1 <Cite id="runway-gwm-robotics-eval-2026" />. On SO-101 Bench, simulation and the physical arm ranked all five tested policies in the same order on 45 matched layouts. Simulation overstated their success by 9 to 31 percentage points <Cite id="so101-bench-2026" />.
 

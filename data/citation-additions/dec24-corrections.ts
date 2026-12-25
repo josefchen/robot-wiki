@@ -134,16 +134,6 @@ export const ADDITIONS: Citation[] = [
     type: 'paper',
   },
   {
-    id: 'robolab-leaderboard-2026',
-    title: 'RoboLab Leaderboard',
-    authors: ['NVIDIA'],
-    year: 2026,
-    venue: 'NVIDIA Research',
-    url: 'https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html',
-    type: 'docs',
-    accessedOn: '2026-12-24',
-  },
-  {
     id: 'agibot-go1-checkpoint-2025',
     title: 'GO-1',
     authors: ['Team AgiBot-World'],
@@ -162,16 +152,6 @@ export const ADDITIONS: Citation[] = [
     arxiv: '2610.17350',
     url: 'https://arxiv.org/abs/2610.17350',
     type: 'paper',
-  },
-  {
-    id: 'robodojo-agent-leaderboard-2026',
-    title: 'RoboDojo Leaderboard: Robot Manipulation Policy Rankings',
-    authors: ['RoboDojo Team'],
-    year: 2026,
-    venue: 'RoboDojo',
-    url: 'https://robodojo-benchmark.com/leaderboard',
-    type: 'docs',
-    accessedOn: '2026-12-24',
   },
   {
     id: 'reactor-2026',

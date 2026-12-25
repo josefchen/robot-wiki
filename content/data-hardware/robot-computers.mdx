@@ -45,6 +45,7 @@ citations:
   - asyncvla-edge-2026
   - semianalysis-robot-inference-2026
   - gemini-robotics-on-device-2025
+  - paull-auv-navigation-2014
 seeAlso:
   - manipulation/realtime-execution
   - data-hardware/hardware-taxonomy
@@ -117,7 +118,7 @@ A humanoid has a larger budget. 1X lists 842 Wh and four hours for NEO <Cite id=
 
 ## Wireless links are usually fast and sometimes very late
 
-A typical wireless round trip takes 10 to 50 ms, according to SemiAnalysis <Cite id="semianalysis-robot-inference-2026" />. In one study, a policy on an RTX 4090 took 0.28 to 6.0 seconds to answer a mobile robot over Wi-Fi. Moving the policy's small final stage onto the robot's Jetson Orin raised success from 30% to 85% over 20 runs <Cite id="asyncvla-edge-2026" />. For π0.5 on a DROID Franka, the developers call 0.5 to 1 second per chunk normal and suggest a cable <Cite id="openpi-droid-readme-2026" />.
+A typical wireless round trip takes 10 to 50 ms, according to SemiAnalysis <Cite id="semianalysis-robot-inference-2026" />. In one study, a policy on an RTX 4090 took 0.28 to 6.0 seconds to answer a mobile robot over Wi-Fi. Moving the policy's small final stage onto the robot's Jetson Orin raised success from 30% to 85% over 20 runs <Cite id="asyncvla-edge-2026" />. For π0.5 on a DROID Franka, the developers call 0.5 to 1 second per chunk normal and suggest a cable <Cite id="openpi-droid-readme-2026" />. Water weakens radio <Cite id="paull-auv-navigation-2014" />, so [underwater robots](/adjacent/underwater-robots/) use a cable, sound or light instead.
 
 Companies divide the work differently, SemiAnalysis reported in September 2026. Boston Dynamics runs Atlas's fast policy on a Jetson Thor and its reasoning model off the robot, on Google's chips. Sunday Robotics decided two days into home tests to move its policy on board, because Wi-Fi timing was erratic. Some customers, such as nuclear plants and military operators, will not let data leave the site <Cite id="semianalysis-robot-inference-2026" />. Google DeepMind offers a [Gemini Robotics](/manipulation/gemini-robotics/) model that needs no data network <Cite id="gemini-robotics-on-device-2025" />.
 
