@@ -68,6 +68,7 @@ import { ADDITIONS as DEC23_FIELD_ADDITIONS } from './citation-additions/dec23-f
 import { ADDITIONS as DEC23_TOP_PAGES_ADDITIONS } from './citation-additions/dec23-top-pages.ts';
 import { ADDITIONS as DEC24_CORRECTIONS_ADDITIONS } from './citation-additions/dec24-corrections.ts';
 import { ADDITIONS as DEC24_GUIDES_ADDITIONS } from './citation-additions/dec24-guides.ts';
+import { ADDITIONS as DEC25_CORRECTIONS_ADDITIONS } from './citation-additions/dec25-corrections.ts';
 
 export type { Citation } from './schemas/citation.ts';
 
@@ -15439,15 +15440,16 @@ export const CITATIONS: Citation[] = [
     type: 'paper',
   },
   // mujoco-overview-docs-2026: added 2026-10-06.
-  // MuJoCo documentation, Overview page, fetched 2026-10-04: "Initially developed by Roboti LLC, it
+  // MuJoCo documentation, Overview page, fetched 2026-12-25: "Initially developed by Roboti LLC, it
   // was acquired and made freely available by Google DeepMind in October 2021, and open sourced in
-  // May 2022."
+  // May 2022." and "In addition to the C engine, MuJoCo has GPU-accelerated backends for large-scale
+  // parallel simulation: MJX (JAX) and MuJoCo Warp (NVIDIA Warp)."
   {
     id: 'mujoco-overview-docs-2026',
     title: 'Overview',
     authors: ['Google DeepMind'],
     year: 2026,
-    venue: 'MuJoCo Documentation, as of 2026-10-04',
+    venue: 'MuJoCo Documentation, as of 2026-12-25',
     url: 'https://mujoco.readthedocs.io/en/stable/overview.html',
     type: 'docs',
   },
@@ -15609,16 +15611,15 @@ export const CITATIONS: Citation[] = [
     type: 'docs',
   },
   // newton-repo-2026: added 2026-10-06.
-  // newton-physics/newton README (H1 "Newton"), fetched 2026-10-04: "Newton extends and generalizes
-  // Warp's (deprecated) warp.sim module, and integrates MuJoCo Warp as its primary backend. Newton
-  // emphasizes GPU-based computation, OpenUSD support, differentiability, and user-defined
-  // extensibility". Licence badge: Apache-2.0.
+  // newton-physics/newton README (H1 "Newton"), fetched 2026-12-25: "Newton is an umbrella project
+  // that brings many physics solvers together" and "It was initiated by Disney Research, Google
+  // DeepMind, and NVIDIA." Its table lists nine solvers. Licence badge: Apache-2.0.
   {
     id: 'newton-repo-2026',
     title: 'Newton',
     authors: ['Newton project (Linux Foundation)'],
     year: 2026,
-    venue: 'GitHub repository newton-physics/newton, README as of 2026-10-04',
+    venue: 'GitHub repository newton-physics/newton, README as of 2026-12-25',
     url: 'https://github.com/newton-physics/newton',
     type: 'docs',
   },
@@ -15712,7 +15713,9 @@ export const CITATIONS: Citation[] = [
   // arXiv 2607.13059 (accepted by IROS 2026) abstract: "mainstream GPU-based robotic simulators
   // (e.g., Isaac Lab, Genesis)" and "we unveil and quantify the inherent non-determinism introduced
   // by GPU-batched execution, characterized by significant run-to-run and inter-environment
-  // variability even under identical initial conditions".
+  // variability even under identical initial conditions". That is not true of every simulator tested.
+  // Table IV, read 2026-12-25, mean distance in cm between environments, then between runs: Isaac Lab
+  // 2.2.1 4.21 and 0.00, MuJoCo Warp 4.55 and 2.15, Genesis 0.3.11 0.00 and 0.00.
   {
     id: 'gpusimbench-2026',
     title: 'GPUSimBench: Towards Scalable and Reliable GPU-Accelerated Simulators in Embodied AI',
@@ -15724,15 +15727,17 @@ export const CITATIONS: Citation[] = [
     type: 'paper',
   },
   // mujoco-warp-repo-2026: added 2026-10-06.
-  // google-deepmind/mujoco_warp README (H1 "MuJoCo Warp (MJWarp)"), fetched 2026-10-04: "MJWarp is
-  // maintained by Google DeepMind and NVIDIA as part of the Newton project." and "Differentiability
-  // via Warp is not yet available."
+  // google-deepmind/mujoco_warp README (H1 "MuJoCo Warp (MJWarp)"), fetched 2026-12-25: "MJWarp is
+  // maintained by Google DeepMind and NVIDIA as part of the Newton project." and "Experimental
+  // differentiability via Warp is available for `mjw.step` (passing a separate `d_out` per step) and
+  // `mjw.fwd_kinematics` on a subset of features." Main branch only: the README tagged v4.2.0 still
+  // says "Differentiability via Warp is not yet available."
   {
     id: 'mujoco-warp-repo-2026',
     title: 'MuJoCo Warp (MJWarp)',
     authors: ['Google DeepMind', 'NVIDIA'],
     year: 2026,
-    venue: 'GitHub repository google-deepmind/mujoco_warp, README as of 2026-10-04',
+    venue: 'GitHub repository google-deepmind/mujoco_warp, README as of 2026-12-25',
     url: 'https://github.com/google-deepmind/mujoco_warp',
     type: 'docs',
   },
@@ -17851,7 +17856,7 @@ export const CITATIONS: Citation[] = [
     type: 'blog',
   },
   // genesis-world-2026: added 2026-10-06 for world-models/generative-sim (Genesis World, 2026-10-08).
-  // PyPI project page and JSON API, fetched 2026-10-08: version 1.4.3 uploaded 2026-09-30, summary "A universal and
+  // PyPI project page and JSON API, fetched 2026-12-25: version 1.7.0 uploaded 2026-12-19, summary "A universal and
   // generative physics engine". Description: "Genesis World is a simulation platform for physical AI developments. It
   // combines a unified multi-physics engine, a photo-realistic renderer (Nyx), and a cross-platform compiler (Quadrants)
   // behind a Pythonic simulation interface" and "It was previously named Genesis and started as an academic project
@@ -17861,7 +17866,7 @@ export const CITATIONS: Citation[] = [
     title: 'Genesis World',
     authors: ['Genesis AI'],
     year: 2026,
-    venue: 'PyPI, version 1.4.3 as of 2026-10-08',
+    venue: 'PyPI, version 1.7.0 as of 2026-12-25',
     url: 'https://pypi.org/project/genesis-world/',
     type: 'docs',
   },
@@ -23781,6 +23786,7 @@ export const CITATIONS: Citation[] = [
   ...DEC23_TOP_PAGES_ADDITIONS,
   ...DEC24_CORRECTIONS_ADDITIONS,
   ...DEC24_GUIDES_ADDITIONS,
+  ...DEC25_CORRECTIONS_ADDITIONS,
 ];
 
 const BY_ID = new Map(CITATIONS.map((c) => [c.id, c]));
@@ -23816,6 +23822,7 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['Gobano Robotics', 'Gobano Robotics'],
   ['International Water Power', 'International Water Power'],
   ['Team AgiBot-World', 'AgiBot-World'],
+  ['The Isaac Lab Project Developers', 'Isaac Lab'],
   ['TY Garments USA', 'TY Garments'],
   ['Oshkosh Corporation', 'Oshkosh'],
   ['Kajima Corporation', 'Kajima'],
@@ -23882,6 +23889,7 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['American National Standards Institute', 'ANSI'],
   ['Association for Advancing Automation', 'A3'],
   ['Astroscale Japan', 'Astroscale'],
+  ['Automation Distribution', 'Automation Distribution'],
   ['AutoStore Holdings Ltd.', 'AutoStore'],
   ['Bagel Labs', 'Bagel Labs'],
   ['Baidu, Inc.', 'Baidu'],
@@ -24008,6 +24016,7 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['The Waymo Team', 'Waymo'],
   ['Tianjin Dongjiang Comprehensive Bonded Zone', 'Tianjin Dongjiang'],
   ['TRI LBM Team', 'TRI LBM Team'],
+  ['Spes Robotics', 'Spes Robotics'],
   ['Trossen Robotics', 'Trossen Robotics'],
   ['TU Delft', 'TU Delft'],
   ['U.S. Food and Drug Administration', 'FDA'],

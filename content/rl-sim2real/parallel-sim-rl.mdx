@@ -97,7 +97,7 @@ Newer methods push past that limit.
 
 ## Two software lines now meet in Newton
 
-NVIDIA's line runs from Isaac Gym to Orbit and Isaac Lab. Google DeepMind's line builds on MuJoCo <Cite id="mujoco-2012" />, open source since 2022 <Cite id="mujoco-overview-docs-2026" />. Its accelerator versions are MJX and MuJoCo Warp <Cite id="mjx-docs-2026" /> <Cite id="mjwarp-docs-2026" />. MuJoCo Warp is the main backend for Newton, from Disney Research, Google DeepMind and NVIDIA <Cite id="newton-lf-2025" /> <Cite id="newton-repo-2026" />.
+NVIDIA's line runs from Isaac Gym to Orbit and Isaac Lab. Google DeepMind's line builds on MuJoCo <Cite id="mujoco-2012" />, open source since 2022 <Cite id="mujoco-overview-docs-2026" />. Its accelerator versions are MJX and MuJoCo Warp <Cite id="mjx-docs-2026" /> <Cite id="mjwarp-docs-2026" />. MuJoCo Warp is one of several solvers in Newton, which Disney Research, Google DeepMind and NVIDIA started <Cite id="newton-lf-2025" /> <Cite id="newton-repo-2026" />.
 
 | Tool | Released | What it does |
 | --- | --- | --- |
@@ -117,7 +117,7 @@ Most throughput figures are self-reported by vendors.
 | --- | --- |
 | Isaac Lab, eight GPUs | Over 900,000 steps a second for the DextrAH <Cite id="dextrah-g-2024" /> teacher, 1.6 million on a Franka cabinet <Cite id="isaac-lab-2025" /> |
 | Isaac Lab 3.0 with Newton | Up to 2.5x Isaac Lab 2.3 with PhysX on camera-based dexterity <Cite id="nvidia-corl-gr00t-2-2026" /> |
-| MuJoCo Warp | 252x MJX on locomotion, 475x on manipulation; setup unstated <Cite id="newton-manipulation-blog-2026" /> |
+| MuJoCo Warp | 252x MJX on locomotion, 475x on manipulation, on an RTX PRO 6000; tasks unstated <Cite id="newton-manipulation-blog-2026" /> |
 | Skild AI Steel, in Newton 1.8.0 <Cite id="newton-v1-8-0-2026" /> | 3.8x PhysX over 20 benchmarks, in Skild's own tests <Cite id="skild-steel-2026" /> |
 
 <NewtonSolvers className="my-6" />
@@ -142,8 +142,8 @@ Training on both engines raised the Newton score from 5% to 38% with little loss
 
 ## Repeatability and gradients are the open problems
 
-Batched execution in Isaac Lab and Genesis adds significant variability between runs and environments, even with identical initial conditions <Cite id="gpusimbench-2026" />. Steel lists run-to-run determinism as a feature <Cite id="newton-v1-8-0-2026" />. In Isaac Lab, <Term id="domain-randomization">domain randomization</Term> of mass and friction is still done on the CPU <Cite id="isaac-lab-2025" />.
+In one collision benchmark, Isaac Lab 2.2.1 varied between environments but not between runs, MuJoCo Warp varied in both, and Genesis 0.3.11 in neither <Cite id="gpusimbench-2026" />. Steel lists run-to-run determinism as a feature <Cite id="newton-v1-8-0-2026" />. In Isaac Lab, <Term id="domain-randomization">domain randomization</Term> of mass and friction is still done on the CPU <Cite id="isaac-lab-2025" />.
 
-SHAC differentiates through the simulator and trained more than 17 times faster than the best established RL on muscle-driven locomotion <Cite id="shac-2022" />. Schwarke and colleagues report the first sim-to-real transfer for legged locomotion using a policy trained exclusively in a differentiable simulator <Cite id="schwarke-2024" />. For Newton, the main backend states "Differentiability via Warp is not yet available" <Cite id="mujoco-warp-repo-2026" />.
+SHAC differentiates through the simulator and trained more than 17 times faster than the best established RL on muscle-driven locomotion <Cite id="shac-2022" />. Schwarke and colleagues report the first sim-to-real transfer for legged locomotion using a policy trained exclusively in a differentiable simulator <Cite id="schwarke-2024" />. MuJoCo Warp's development version added experimental gradients for some features in December 2026 <Cite id="mujoco-warp-repo-2026" />.
 
 Newton's gradients depend on which solver computes the contact forces <Cite id="newton-repo-2026" />. For fitting a simulator to measurements, Isaac Sim 6.1 added beta <Term id="system-identification">system identification</Term> tools <Cite id="isaac-sim-6-1-release-notes-2026" />. NVIDIA’s survey points to Drake for trajectory optimization with contact constraints <Cite id="state-of-simulation-2026" />.

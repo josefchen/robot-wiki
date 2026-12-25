@@ -20,6 +20,18 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-25', domain: 'data-hardware', slug: 'evaluation-crisis', note: 'How many trials it takes to tell two policies apart.' },
+  { date: '2026-12-25', domain: 'frontier', slug: 'quadruped-robots', note: 'Which robot dogs can still be sold in the US.' },
+  { date: '2026-12-25', domain: 'manipulation', slug: 'foundation-models', note: 'How much GPU memory and time adapting a model takes.' },
+  { date: '2026-12-25', domain: 'data-hardware', slug: 'research-arms-compared', note: 'Adds reseller prices for the FR3, UR5e and Gen3.' },
+  { date: '2026-12-25', domain: 'rl-sim2real', slug: 'robot-simulators', note: 'Adds GPU requirements and a newer test of SIMPLER’s rankings.' },
+  { date: '2026-12-25', domain: 'manipulation', slug: 'gemini-robotics', note: 'Which Gemini Robotics models developers can still use.' },
+  { date: '2026-12-25', domain: 'classical', slug: 'motion-planning', note: 'How motion planners handle heavy loads and unfamiliar scenes.' },
+  { date: '2026-12-25', domain: 'data-hardware', slug: 'warehouse-robots', note: 'How an AGV differs from an autonomous mobile robot.' },
+  { date: '2026-12-25', domain: 'rl-sim2real', slug: 'humanoid-wbc', note: 'What learned control replaces, and how the older method compared.' },
+  { date: '2026-12-25', domain: 'rl-sim2real', slug: 'rl-for-robotics', note: 'How real robots are told whether a try succeeded.' },
+  { date: '2026-12-25', domain: 'rl-sim2real', slug: 'sim2real-transfer', note: 'Explains how OpenAI set randomization ranges for its robot hand.' },
+  { date: '2026-12-25', domain: 'world-models', slug: 'generative-sim', note: 'How much generated demonstrations helped a real kitchen robot.' },
   { date: '2026-12-24', domain: 'world-models', slug: 'world-action-models', note: 'New guide to world action models, with physical test results.' },
   { date: '2026-12-24', domain: 'data-hardware', slug: 'robot-benchmarks', note: 'New guide to robot benchmarks: simulated scores against physical results.' },
   { date: '2026-12-24', domain: 'adjacent', slug: 'home-robots', note: 'Which home robots sell, and which still need remote help.' },

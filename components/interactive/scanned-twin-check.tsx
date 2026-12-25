@@ -32,7 +32,7 @@ import {
 type SimId = 'scanned' | 'tuned';
 export const SIMS: readonly (Preset<SimId> & { correlation: number; text: string; note: string })[] = [
   { id: 'scanned', label: 'As scanned', correlation: 0.18, text: '0.18', note: 'robots learned to use unrealistic collisions' },
-  { id: 'tuned', label: 'Motion settings tuned', correlation: 0.844, text: '0.844', note: 'wall sliding off; movement noise removed' },
+  { id: 'tuned', label: 'Motion settings tuned', correlation: 0.844, text: '0.844', note: 'wall sliding off; movement noise still zero' },
 ];
 export const DEFAULT_SIM: SimId = 'scanned';
 
@@ -124,7 +124,7 @@ export function ScannedTwinCheck({ className }: { className?: string }) {
         <>
           <div>
             Kadian and colleagues tested the same nine navigation policies in a scanned lab and on a real robot.
-            They changed how the simulator handled collisions and movement noise. The bar shows the selected
+            They varied wall sliding and movement noise. The best setting turned sliding off and left noise at zero. The bar shows the selected
             setting and the dashed line marks the other. Both correlations are positive. The full scale runs from
             −1 to 1, with −1 describing a perfectly downward-sloping line.
           </div>

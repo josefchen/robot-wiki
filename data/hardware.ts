@@ -107,7 +107,7 @@ export const HARDWARE: HardwareEntry[] = [
     dofNote: '1.5 kg payload, 700 mm reach, 1 mm repeatability',
     availability: 'buy',
     availabilityNote: 'Separate order options. The seller quotes 6 to 8 weeks to fulfil an order.',
-    highlight: 'Single-arm teleoperation entry point; LeRobot + OpenPI native',
+    highlight: 'Single-arm teleoperation entry point; LeRobot plugin and OpenPI fork by Trossen',
     url: 'https://store.trossenrobotics.com/products/widowx-ai',
     sources: ['trossen-widowx-ai-2026', 'trossen-ai-2026'],
   },

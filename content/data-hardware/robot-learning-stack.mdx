@@ -158,7 +158,7 @@ Even a [one-camera imitation baseline](/manipulation/robot-learning-roadmap/#sta
 | Recipe | Result |
 | --- | --- |
 | robomimic | Recurrent behavior cloning strong where offline RL struggled on the same human demos <Cite id="robomimic-2021" /> |
-| OpenVLA-OFT | OpenVLA <Cite id="openvla-2024" /> from 76.5% to 97.1% LIBERO success, 26 times the action throughput <Cite id="openvla-oft-2025" /> |
+| OpenVLA-OFT | OpenVLA <Cite id="openvla-2024" /> from 76.5% to 95.3% simulated LIBERO success at 26 times the action throughput; 97.1% with a wrist camera and robot state added <Cite id="openvla-oft-2025" /> |
 | RECAP | More than double the throughput on some of the hardest tasks <Cite id="pistar06-2025" /> |
 | RACE | Picks checkpoints without robot trials, from action deviations on held-out successes <Cite id="race-checkpoint-selection-2026" /> |
 
@@ -183,7 +183,7 @@ Papers often report success rates without run counts, initial conditions or succ
 | RoboArena | Double-blind pairwise trials at several universities <Cite id="roboarena-2025" /> |
 | AutoEval | Evaluation around the clock <Cite id="autoeval-2025" /> |
 | RoboDojo | 42 simulated and 18 real-world tasks <Cite id="robodojo-2026" /> |
-| Sequential testing | Stops early, cutting effort by up to 70% <Cite id="beyond-binary-success-2026" /> |
+| Sequential testing | Stops early, cutting effort by up to 70% in simulation and about 45% on hardware <Cite id="beyond-binary-success-2026" /> |
 
 Save the policy checkpoint, starting layouts, simulator version, assets and scoring code. Two runs can start with an egg in the same place and end differently when the simulated contacts change. To measure the effect of a new scorer, keep the simulator and assets fixed. [Compare WallX under two scoring rules](/data-hardware/evaluation-crisis/#who-decides-whether-a-trial-passed) in the RoboDojo rerun <Cite id="robodojo-verified-2026" />.
 

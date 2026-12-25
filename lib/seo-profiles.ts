@@ -350,7 +350,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Generalist Robot Policies: Gemini, GR00T, Helix',
     headTerm: 'generalist robot policies',
     description:
-      'Generalist robot policies from Google DeepMind, NVIDIA, Figure, AgiBot and Skild. Figure\'s Helix reasons at 7 to 9 Hz and sends motor commands at 200 Hz.',
+      'Generalist robot policies from Google DeepMind, NVIDIA, Figure, AgiBot and Skild. Figure\'s first Helix reasoned at 7 to 9 Hz and sent commands at 200 Hz.',
     queries: ['generalist robot policy', 'robot foundation model companies', 'Helix vs GR00T vs Gemini Robotics'],
   },
   '/manipulation/comparison-matrix/': {
@@ -537,7 +537,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Humanoid Whole-Body Control, Sim to Real',
     headTerm: 'humanoid whole-body control',
     description:
-      'Humanoid whole-body control is trained in simulation to track human motion, then run on the robot. PHC imitated 98.9% of 11,313 motion-capture clips.',
+      'Humanoid whole-body control is trained in simulation to track human motion, then run on the robot. In simulation, PHC imitated 98.9% of 11,313 clips.',
     queries: ['humanoid whole-body control', 'sim2real whole-body control humanoid', 'humanoid motion tracking RL'],
   },
   '/rl-sim2real/motion-retargeting/': {

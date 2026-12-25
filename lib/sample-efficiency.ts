@@ -223,13 +223,13 @@ export const ANCHORS: readonly Anchor[] = [
   {
     id: 'rudin-flat',
     seconds: 4 * 60,
-    label: 'ANYmal flat terrain, under 4 min',
+    label: 'ANYmal in simulation, flat terrain, under 4 min',
     citation: 'rudin-2021',
   },
   {
     id: 'rudin-uneven',
     seconds: 20 * 60,
-    label: 'ANYmal uneven terrain, 20 min',
+    label: 'ANYmal in simulation, uneven terrain, 20 min',
     citation: 'rudin-2021',
   },
   {

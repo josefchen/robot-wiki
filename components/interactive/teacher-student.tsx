@@ -322,7 +322,7 @@ export function TeacherStudent({
           ) : (
             'Lee and colleagues'
           )}
-          , a teacher with the true terrain trained a student that walked ANYmal robots on what their legs sensed alone.
+          , a teacher with the true terrain trained a student that walked ANYmal robots using only joint and body-motion sensors.
         </span>
       }
     />

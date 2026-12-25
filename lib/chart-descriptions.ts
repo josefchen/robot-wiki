@@ -482,7 +482,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/newton-solvers.tsx',
     route: '/rl-sim2real/parallel-sim-rl/',
     quantityNames: ['solvers'],
-    text: "Newton routes robot arms and legs to MuJoCo Warp, which handles jointed robots in generalized coordinates, as Newton's primary backend; the drawing shows 4 of the 8 solvers NVIDIA's overview lists behind one interface.",
+    text: "Newton routes robot arms and legs to MuJoCo Warp, which handles jointed robots in generalized coordinates; the drawing shows 4 of the 8 solvers NVIDIA's overview lists behind one interface.",
   },
   {
     component: 'ReplayReuse',

@@ -69,9 +69,9 @@ describe('WBC decomposition model', () => {
     const byLabel = Object.fromEntries(
       approach.stats.map((s) => [s.label, s.value]),
     );
-    expect(byLabel['Robot bodies']).toBe('3');
+    expect(byLabel['Robot setups']).toBe('3');
     expect(byLabel['Hand degrees of freedom']).toBe('22');
-    expect(byLabel['New robot adapts from']).toBe('under 200 examples');
+    expect(byLabel['On-Device 2 adapts from']).toBe('under 200 examples');
     expect(byLabel['Architecture']).toBe('not disclosed');
   });
 

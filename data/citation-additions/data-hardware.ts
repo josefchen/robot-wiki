@@ -430,7 +430,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'droid-recording-fields', title: 'The DROID Dataset',
     authors: ['DROID'], year: 2025, venue: 'DROID documentation, RLDS episode schema', type: 'docs',
-    url: 'https://github.com/droid-dataset/droid/blob/33ae6a67274f36d2e29525b86f23a56616ef43a7/docs/the-droid-dataset.md?plain=1#L61-L75',
+    url: 'https://github.com/droid-dataset/droid/blob/33ae6a67274f36d2e29525b86f23a56616ef43a7/docs/the-droid-dataset.md?plain=1#L61-L78',
   },
   {
     id: 'gello-recording-code', title: 'GELLO demonstration frame recorder',
@@ -2327,7 +2327,7 @@ export const ADDITIONS: Citation[] = [
     title: 'Koch v1.1',
     authors: ['Jess Moss'],
     year: 'n.d.',
-    accessedOn: '2026-11-14',
+    accessedOn: '2026-12-25',
     url: 'https://github.com/jess-moss/koch-v1-1',
     type: 'docs',
   },
@@ -2414,7 +2414,7 @@ export const ADDITIONS: Citation[] = [
     title: 'PiPER 6-DoF Lightweight Robotic Arm',
     authors: ['AgileX Robotics'],
     year: 'n.d.',
-    accessedOn: '2026-11-14',
+    accessedOn: '2026-12-25',
     venue: 'AgileX Robotics product page',
     url: 'https://global.agilex.ai/products/piper-6-dof-robotic-arm',
     type: 'docs',
@@ -2448,7 +2448,7 @@ export const ADDITIONS: Citation[] = [
     title: 'UFACTORY xArm 7',
     authors: ['UFACTORY'],
     year: 'n.d.',
-    accessedOn: '2026-11-14',
+    accessedOn: '2026-12-25',
     venue: 'UFACTORY store product page',
     url: 'https://www.shop.ufactory.cc/products/xarm-7',
     type: 'docs',
@@ -2494,14 +2494,14 @@ export const ADDITIONS: Citation[] = [
     url: 'https://github.com/frankarobotics/franka_ros2',
     type: 'docs',
   },
-  // ur5e-datasheet-2026: serves UR5e_techsheet_en.pdf, "Updated October 2026" (5 kg, 850 mm, ±0.03 mm ISO 9283, Ethernet 1 Gb/s).
+  // ur5e-datasheet-2026: serves UR5e_techsheet_en.pdf, "Updated December 2026" (5 kg, 850 mm, ±0.03 mm ISO 9283, Ethernet 1 Gb/s).
   {
     id: 'ur5e-datasheet-2026',
     title: 'UR5e Technical specification',
     authors: ['Universal Robots'],
     year: 2026,
-    accessedOn: '2026-11-14',
-    venue: 'Universal Robots datasheet, updated October 2026',
+    accessedOn: '2026-12-25',
+    venue: 'Universal Robots datasheet, updated December 2026',
     url: 'https://www.universal-robots.com/manuals/latest/en/datasheets/ur5e/',
     type: 'docs',
   },

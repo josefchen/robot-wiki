@@ -182,7 +182,7 @@ Suppose three policies succeed on 20%, 40% and 80% of real attempts and a simula
 | System | Generated experience | Real result |
 | --- | --- | --- |
 | RISE | <Term id="reinforcement-learning">Reinforcement learning</Term> inside a world model that predicts and scores progress | 85 to 95% success on three tasks, 35 points above the best baseline <Cite id="rise-2026" /> |
-| GRAIL | Over 20,000 humanoid sequences from 3D assets and video models | 84% at picking up objects, 90% at climbing stairs on a Unitree G1 <Cite id="grail-2026" /> |
+| GRAIL | Over 20,000 humanoid sequences from 3D assets and video models | 84% at picking up training objects, 80% at new ones and 90% at climbing stairs on a Unitree G1 <Cite id="grail-2026" /> |
 | CASTER | A video of a person, then a robot motion optimized in a digital twin | 76.6% zero-shot over 12 Franka tasks, against 42.5% for copying the object path <Cite id="caster-2026" /> |
 
 The 2026 survey calls visual plausibility "only a weak proxy for control utility"; cameras miss friction, stiffness and contact stability. World-model policies also cost far more compute than <Term id="vision-language-action-model">VLAs</Term>, and iterative denoising adds latency <Cite id="world-model-survey-2026" />.

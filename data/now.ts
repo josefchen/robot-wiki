@@ -846,7 +846,7 @@ export const DEVELOPMENTS: readonly Development[] = [
   {
     id: 'autoggo-traffic', date: '2026-12-17', area: 'models',
     what: 'Code written by a language model improved robot traffic on five of six simulated maps.',
-    means: 'AutoGGO assigned costs to moves and waits. The planners then reached more goals per time step than with the previous method',
+    means: 'AutoGGO assigned costs to moves and waits. The planner then reached more goals per time step than with either of two earlier methods',
     doesNotMean: 'The study counts destinations reached in simulation. A truck can still leave late if one order is missing',
     sourceUrl: 'https://arxiv.org/html/2612.27881v1',
     sourceTitle: 'AutoGGO, Zhang and colleagues',
@@ -1259,7 +1259,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://github.com/DAGroup-PKU/PyRUA-Lean/blob/bf52b633065d6b083aa6b339b175c5dc59313e00/README.md#demo-on-another-robot-realbot-01',
     sourceTitle: 'PyRUA-DataFarm cereal demonstration on RealBot-01 (6 December 2026)',
     sourceType: 'primary', wording: 'All five rendered episodes of this batch passed independent blind review.',
-    reading: { href: '/rl-sim2real/sim2real-transfer/#which-cereal-scoop-did-the-robot-perform', label: 'Test the simulated kitchen against a real one' },
+    reading: { href: '/rl-sim2real/sim2real-transfer/#which-cereal-scoop-did-the-robot-perform', label: 'How did policies trained this way do on a real robot?' },
   },
   {
     id: 'isaac-lab-stacked-cube-forces',
