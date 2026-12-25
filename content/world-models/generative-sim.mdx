@@ -5,7 +5,7 @@ domain: world-models
 slug: generative-sim
 order: 5
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-25"
 citations:
   - support2sim-2026
   - robogen-2024
@@ -57,7 +57,7 @@ seeAlso:
 
 import { AppearancePhysicsPush } from '@/components/interactive/appearance-physics-push';
 
-Generative simulation uses AI models to write the parts of a [simulator](/rl-sim2real/robot-simulators/), such as scenes, tasks, objects and rewards, while a physics engine computes the motion. The engine is itself a hand-built <Term id="world-model">world model</Term> <Cite id="robogen-2024" />. A 2026 survey describes the field moving "from visual realism toward interaction readiness" <Cite id="3d-gen-embodied-survey-2026" />.
+Generative simulation uses AI models to write parts of a [simulator](/rl-sim2real/robot-simulators/), such as scenes, tasks, objects and rewards, while a physics engine computes the motion <Cite id="robogen-2024" />. The engine is itself a hand-built <Term id="world-model">world model</Term> <Cite id="worldlabs-taxonomy-2026" />. A 2026 survey describes the field moving "from visual realism toward interaction readiness" <Cite id="3d-gen-embodied-survey-2026" />.
 
 <Image id="robocasa-object-library-2024" />
 
@@ -71,15 +71,15 @@ Realism is a poor proxy for physics: on Physics-IQ, physical understanding in vi
 The engine executes whatever the generator writes. A mug with the wrong friction slides too far, but it cannot fall up. A [generative video model](/world-models/generative-video/) instead learns how objects appear to move from filmed examples <Cite id="world-model-survey-2026" />. ManiSkill3 runs physics and rendering in parallel on the GPU <Cite id="maniskill3-2024" />, and Isaac Lab 3.0 runs one task interface across several physics back ends <Cite id="isaac-lab-3-0-2026" />.
 
 <span id="robogen-propose-generate-learn" />
-## RoboGen automates task proposal, but humans still inspect the results
+## RoboGen automates task proposal, but some of its tasks fail inspection
 
-RoboGen gives GPT-4 a robot and an object. GPT-4 proposes a task, describes the scene, splits the task into steps and writes a reward function. People still write the prompts and check the tasks <Cite id="robogen-2024" />.
+RoboGen gives GPT-4 a robot and an object. GPT-4 proposes a task, describes the scene, splits the task into steps and writes a reward function. People still write the prompts, and a manual check of 155 generated tasks found 19 failures <Cite id="robogen-2024" />.
 
 <RowComparison>
 
 | System | Method | Result |
 | --- | --- | --- |
-| GenSim | GPT-4 grows a benchmark tenfold, to 100+ tasks | Beat baselines by 25% on unseen real long-horizon tasks <Cite id="gensim-2023" /> |
+| GenSim | GPT-4 grows a benchmark tenfold, to 100+ tasks | After fine-tuning on 10 to 25 real episodes per task, 62.5% average success on 12 real tasks, against 39.2% when pretrained on human-designed tasks <Cite id="gensim-2023" /> |
 | RoboTwin 2.0 | Tests and repairs task code in simulation | With ten real demonstrations, the robot averaged 9% success on four tasks in clutter with unfamiliar backgrounds. Adding 1,000 simulated demonstrations raised success to 42% <Cite id="robotwin-2-2025" /> |
 | Code2Worlds-2 (Oct 2026) | A critic checks penetration, stability, forces and joint limits | Scenes exported to MuJoCo <Cite id="code2worlds-2-2026" /> |
 
@@ -88,9 +88,9 @@ RoboGen gives GPT-4 a robot and an object. GPT-4 proposes a task, describes the 
 <span id="holodeck-language-guided-environment-generation" />
 ## Holodeck builds rooms from prompts but does not test manipulation
 
-Holodeck builds AI2-THOR scenes from text, placing Objaverse objects with a constraint solver that respects collisions and room boundaries. Its tests used navigation only <Cite id="holodeck-2024" />. ProcTHOR procedurally generates interactive houses for navigation, rearrangement and arm manipulation <Cite id="procthor-2022" />.
+Holodeck builds AI2-THOR scenes from text, placing Objaverse objects with a constraint solver that respects collisions and room boundaries. People rated its scenes, but its agents were tested only on navigation <Cite id="holodeck-2024" />. ProcTHOR procedurally generates interactive houses for navigation, rearrangement and arm manipulation <Cite id="procthor-2022" />.
 
-Objects are the weak link. Objaverse holds more than 800,000 3D models with no physical properties <Cite id="objaverse-2022" />. SceneSmith estimates those properties and places 3 to 6 times more objects than earlier methods, with under 2% in collision and 96% stable <Cite id="scenesmith-2026" />.
+Objects are the weak link. Objaverse holds more than 800,000 3D models with no physical properties <Cite id="objaverse-2022" />. SceneSmith estimates those properties and places 3 to 6 times more objects per room than earlier methods, with under 2% in collision and 96% stable. In whole houses, 80% stay stable <Cite id="scenesmith-2026" />.
 
 <span id="robocasa" />
 ## More generated demonstrations raised RoboCasa success from 26.3% to 47.6%
@@ -99,7 +99,9 @@ GPT-4 and Gemini 1.5 drafted 75 of RoboCasa's 100 tasks before human refinement,
 
 <Image id="robocasa-kitchens-2024" />
 
-With 100, 300 or 3,000 generated demonstrations per task, a Franka Panda policy reached 26.3%, 35.0% and 47.6% success on unseen objects across 24 basic tasks <Cite id="robocasa-2024" />. RoboCasa365 holds more than 600 hours of human and 1,600 hours of synthetic demonstrations across 365 tasks in 2,500 kitchens <Cite id="robocasa365-2026" />.
+With 100, 300 or 3,000 generated demonstrations per task, a simulated Franka Panda reached 26.3%, 35.0% and 47.6% success, against 28.8% with 50 human ones. The tests covered 24 basic tasks with unseen objects. On three real pick-and-place tasks, adding simulated data raised success from 13.6% to 24.4%, and from 2.6% to 9.3% for objects the real demonstrations lacked <Cite id="robocasa-2024" />.
+
+RoboCasa365 expands the [benchmark](/data-hardware/robot-benchmarks/) to 365 tasks in 2,500 kitchens. It has more than 600 hours of human demonstrations, plus 1,600 synthetic hours covering 60 basic tasks <Cite id="robocasa365-2026" />.
 
 ## Generators expand a few demonstrations or one image into training data
 
@@ -108,19 +110,19 @@ With 100, 300 or 3,000 generated demonstrations per task, a Franka Panda policy 
 | System | Starts from | Produces |
 | --- | --- | --- |
 | Isaac Lab Mimic | As little as one demonstration | Subtask segments recombined for new object poses <Cite id="isaac-lab-2025" /> |
-| SkillGen | 60 human demonstrations | Over 24,000, with agents 24% more successful on average <Cite id="skillmimicgen-2024" /> |
+| SkillGen | 60 human demonstrations | Over 24,000, with agents averaging 24 points above MimicGen's success rate in simulation <Cite id="skillmimicgen-2024" /> |
 | NVIDIA, for GR00T N1 | Human demonstrations | 780,000 simulated trajectories, equal to 6,500 hours of human demonstration, in 11 hours <Cite id="gr00t-n1-2025" /> |
 | GRS | One real color-and-depth image | A matched simulation scene, with task code revised until a scripted policy succeeds <Cite id="grs-2024" /> |
-| AutoRSR (Oct 2026) | A scanned real workspace | 1,000 episodes per task; 73.3% to 86.7% real success on three tasks, comparable to π0.5 on 150 teleoperated demonstrations <Cite id="autorsr-2026" /> |
+| AutoRSR (Oct 2026) | A scanned real workspace | 1,000 episodes per task. π0.5 fine-tuned on them reached 73.3% to 86.7% real success on three tasks, within 10 points of fine-tuning on 150 teleoperated demonstrations per task <Cite id="autorsr-2026" /> |
 
 </RowComparison>
 
 <span id="the-push-test" />
 ## Generative simulation borrows its physics from the engine
 
-A simulated push has three layers: appearance, a physics model of shape, mass and friction, and an integrator that updates the state. A mug pushed across a level surface slides $d = v^2/(2\mu g)$, for initial speed $v$, friction coefficient $\mu$ and gravity $g$. Cosmos-Transfer1 generates only the appearance, from segmentation, depth and edge maps. A [Gaussian splat](/world-models/taxonomy/) likewise supplies the view while a separate collision model governs motion <Cite id="cosmos-transfer1-2025" /> <Cite id="3dgs-2023" />.
+A simulated push has three layers: appearance, a physics model of shape, mass and friction, and an integrator that updates the state. A mug pushed across a level surface slides $d = v^2/(2\mu g)$, for initial speed $v$, friction coefficient $\mu$ and gravity $g$. Cosmos-Transfer1 generates only the appearance, from segmentation, depth and edge maps <Cite id="cosmos-transfer1-2025" />. A [Gaussian splat](/world-models/taxonomy/) likewise supplies the view while a separate collision model governs motion <Cite id="3dgs-2023" /> <Cite id="marble-2025" />.
 
-RoboRender re-renders simulation videos while keeping geometry, robot motion and action labels <Cite id="roborender-2026" />. NVIDIA's November 2026 Cosmos framework renders from an external simulator's physical state, so the engine keeps the dynamics <Cite id="cosmos-interactive-sim-2026" />.
+RoboRender re-renders simulation videos while keeping geometry, robot motion and action labels <Cite id="roborender-2026" />. NVIDIA's November 2026 Cosmos framework can render from an external simulator's physical state, so the engine keeps the dynamics <Cite id="cosmos-interactive-sim-2026" />.
 
 <span id="limitations" />
 ## Generated content still needs physical and human checks
@@ -130,7 +132,7 @@ A spoon can look right in a photograph while its reconstructed handle floats abo
 <span id="what-is-holding-up-the-spoon" />
 ### Inferred supports keep reconstructed objects in place
 
-Support2Sim infers from one photograph which objects support one another; a spoon resting across two dishes needs two contacts. On 16 scenes with 129 intended supports, each reconstruction settled for ten simulated seconds <Cite id="support2sim-2026" />.
+Support2Sim infers from one photograph which objects support one another; a spoon resting across two dishes needs two contacts. In ten-second simulations of 50 scenes, 87% of the intended supports held, against 73% for the strongest baseline. The table shows what each stage adds on 16 contact-rich scenes from that set <Cite id="support2sim-2026" />.
 
 | Reconstruction stage | Intended supports realized |
 | --- | ---: |
@@ -146,24 +148,26 @@ The test covers only resting under gravity. Motion under a real push needs a phy
 | --- | --- | --- |
 | Scalable Real2Sim | Collision geometry and inertia | Identified from joint-torque sensors and a camera <Cite id="scalable-real2sim-2025" /> |
 | DrEureka | Ranges for <Term id="domain-randomization">domain randomization</Term> | Built automatically <Cite id="dreureka-2024" /> |
-| Articulate-Anything | Objects with moving parts | 75% success, against 8.7% to 12.2% for prior work <Cite id="articulate-anything-2024" /> |
+| Articulate-Anything | Objects with moving parts | 75% success at predicting joints, against 8.7% to 14.6% for prior work <Cite id="articulate-anything-2024" /> |
 
 </RowComparison>
 
-Generated goals can miss what a person wants. Eureka's task metric may not match the intended behavior, and its generated rewards skip human review <Cite id="eureka-2024" />. Text2Reward's generated rewards matched or beat expert-written ones on 13 of 17 manipulation tasks <Cite id="text2reward-2023" />. See [reward design](/rl-sim2real/reward-design-mpc/).
+Generated goals can miss what a person wants. Eureka's task metric may not match human intent. When written human feedback steered the rewards instead, 15 of 20 viewers preferred the simulated humanoid's new gait <Cite id="eureka-2024" />. Text2Reward's generated rewards matched or beat expert-written ones on 13 of 17 simulated manipulation tasks <Cite id="text2reward-2023" />. See [reward design](/rl-sim2real/reward-design-mpc/).
 
 <span id="where-this-leaves-the-field" />
 ## Policies trained on generated variations now transfer to real robots
 
-Variety beats exactness. Policies trained on digital cousins, similar but not exact replicas of the real scene, reached 90% zero-shot real success, against 25% for exact digital twins <Cite id="digital-cousins-2024" />. In SimFoundry, training on cousin objects, scenes and tasks raised zero-shot real success by 17%, 21% and 40% <Cite id="simfoundry-2026" />.
+Variety beats exactness. Policies trained on digital cousins, similar but not exact replicas of a real cabinet, opened its door in 90% of 20 zero-shot trials. Training on an exact digital twin gave 25% <Cite id="digital-cousins-2024" />. In SimFoundry, training on cousin objects raised zero-shot real success by 17 points on average. Gains of 21 points from cousin scenes and 40 from cousin tasks were measured in simulation <Cite id="simfoundry-2026" />.
 
 MetaGenSim learns simulator parameters that generate useful co-training data. With 10 real demonstrations per task, its data gave 58 successes in 80 real trials. Real data alone gave 26, uniform simulation 23 and hand-tuned settings 57 <Cite id="metagensim-2026" />.
 
 <span id="the-hybrid-boundary" />
 ## Generators propose content and the engine integrates contact
 
-Infinigen-Articulated checks whether moving parts intersect, across 18 object categories <Cite id="infinigen-articulated-2025" />. Newton 1.0 adds hydroelastic contact for tight fits such as plugging in a connector <Cite id="newton-manipulation-blog-2026" />.
+Infinigen-Articulated generates objects in 18 categories and includes a script that checks whether moving parts intersect <Cite id="infinigen-articulated-2025" />. For tight fits such as plugging in a connector, Newton 1.0 takes collision shapes directly from CAD meshes. Hydroelastic contact then spreads the pressure over a patch <Cite id="newton-manipulation-blog-2026" />.
 
-World Labs follows the same split. Marble exports generated worlds as Gaussian splats plus low-fidelity collision meshes <Cite id="marble-2025" />. Atlas builds splats or point clouds from posed images and depth maps <Cite id="worldlabs-atlas-2026" />, and since November 2026 converts splats to meshes for simulation <Cite id="worldlabs-atlas-release-2026" />.
+World Labs follows the same split. Marble exports generated worlds as Gaussian splats plus low-fidelity collision meshes <Cite id="marble-2025" />. Atlas builds splats or point clouds from one or more images <Cite id="worldlabs-atlas-2026" />, and since November 2026 converts splats to meshes for simulation <Cite id="worldlabs-atlas-release-2026" />.
 
-Steerable scene generation checked its 44 million released scenes by projection and simulation <Cite id="steerable-scene-generation-2025" />. The [simulator comparison](/world-models/world-models-vs-simulators/) gives the selection rule.
+Steerable scene generation released 44 million procedurally generated scenes for training. It corrects each scene its model creates by moving overlapping objects apart, then letting them settle in simulation <Cite id="steerable-scene-generation-2025" />.
+
+For choosing between a physics engine and a learned model, see the [simulator comparison](/world-models/world-models-vs-simulators/).
