@@ -5,7 +5,7 @@ domain: data-hardware
 slug: evaluation-crisis
 order: 5
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-25"
 citations:
   - roboarena-bowl-pair-2025
   - maker-2025
@@ -41,6 +41,8 @@ citations:
   - suresim-2025
   - autoeval-2025
   - worldoracle-2026
+  - dreamdojo-2026
+  - cosmos-3-2026
   - ge-sim-2-2026
   - stopwatch-2026
   - behavior-2026-second-place
@@ -74,7 +76,7 @@ Robot policy evaluation measures how often a trained policy completes a task und
 
 <div className="my-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
   <Stat label="real rollouts" value="1,800" note="TRI LBM evaluation, blind A/B" accent />
-  <Stat label="pairwise comparisons" value="612" note="RoboArena, seven universities" />
+  <Stat label="pairwise comparisons" value="612" note="RoboArena 2025 paper, seven universities" />
   <Stat label="UniVLA with a new view" value="1.8%" note="LIBERO-Plus, down from 95.2% in simulation" />
 </div>
 
@@ -112,7 +114,7 @@ If every decision succeeds with probability $p$ given that all earlier ones did,
   <ReliabilityCompounding defaultPerStep={0.95} defaultSteps={14} minPerStepPercent={0} maxPerStepPercent={100} descriptionVariant="evaluation" className="mt-3" />
 </PredictThenReveal>
 
-Costs compound too: a cloned policy with error rate $\varepsilon$ on the expert's states can accumulate $T^2\varepsilon$ cost over $T$ steps <Cite id="dagger-2011" />. CALVIN scores 1,000 chains of five tasks <Cite id="calvin-2021" />, and the 2026 BEHAVIOR Challenge ranks 100 full-length household tasks <Cite id="behavior-challenge-2026" />.
+Costs compound too: a cloned policy with error rate $\varepsilon$ on the expert's states can accumulate $T^2\varepsilon$ cost over $T$ steps <Cite id="dagger-2011" />. CALVIN scores 1,000 chains of five tasks <Cite id="calvin-2021" />, and the 2026 BEHAVIOR Challenge ranks entries on 100 full-length household tasks, both in simulation <Cite id="behavior-challenge-2026" />.
 
 <span id="small-samples-cannot-rank-policies" />
 
@@ -124,7 +126,9 @@ TRI tested its Large Behavior Models, multitask <Term id="diffusion-policy">Diff
 
 In one 300-trial draw, a 70% policy passes 224 times and an 85% policy 246 times. Newcombe's method puts the observed 7.3-point lead between 0.7 and 13.9 points at 95% confidence <Cite id="newcombe-independent-proportions-1998" />. The interval excludes zero but misses the true 15-point gap.
 
-Deep reinforcement learning met the same problem <Cite id="henderson-rl-matters-2018" /> and moved to interval estimates <Cite id="agarwal-statistical-precipice-2021" />. The sequential test STEP stops once the evidence suffices, using up to 32% fewer trials than earlier sequential tests <Cite id="optimal-stopping-2025" />. Its extension to partial scores needs up to 70% less effort than fixed batches <Cite id="beyond-binary-success-2026" />.
+How many trials are enough depends on the gap: in Snyder and colleagues' hardware trials, 17 to 23 per policy confirmed a 36-point lead. Even an ideal statistical test would need about 500 per policy for an 80% chance of detecting an 8-point lead <Cite id="optimal-stopping-2025" />.
+
+Deep reinforcement learning met the same problem <Cite id="henderson-rl-matters-2018" />, and a later paper urged interval estimates <Cite id="agarwal-statistical-precipice-2021" />. The sequential test STEP stops once the evidence suffices, using up to 32% fewer trials than earlier sequential tests <Cite id="optimal-stopping-2025" />. A later sequential test for partial scores needs up to 70% less effort than fixed batches in simulation and about 45% less on hardware <Cite id="beyond-binary-success-2026" />.
 
 <span id="clean-benchmarks-overstate" />
 
@@ -144,8 +148,8 @@ Clean [benchmark scores](/data-hardware/robot-benchmarks/) overstate robustness.
 | --- | --- |
 | LIBERO, kNN baseline (2026) | Reusing the action chunks of nearby demonstrations scores 91.7% without training and drops least under LIBERO-Plus <Cite id="knn-vla-libero-2026" /> |
 | LIBERO-RIG (2026) | Rig changes alone (camera mount, calibration, gains, control rate) cut eight VLAs' pooled success from 93.2% to 76.7% at middle severity and 50.9% at highest <Cite id="libero-rig-2026" /> |
-| LIBERO-PRO | OpenVLA and π0 reach zero success at large object displacements <Cite id="libero-pro-2025" /> |
-| LIBERO-Pro2.0 | Mid-task changes reverse two policies' ranking: FastWAM falls from 97.8% to 70.1%, π0.5 from 93.3% to 73.8% <Cite id="libero-pro2-2026" /> |
+| LIBERO-PRO | OpenVLA and π0 reach zero success once the object moves more than 0.2 units, in a test of up to 0.5 along each axis <Cite id="libero-pro-2025" /> |
+| LIBERO-Pro2.0 | Mid-task changes reverse two policies' ranking: [Fast-WAM](/world-models/world-action-models/) falls from 97.8% to 70.1%, π0.5 from 93.3% to 73.8% <Cite id="libero-pro2-2026" /> |
 | RoboDojo | On generalization tasks in July 2026, the best of 30 policies scored 21.98 of 100 in standard scenes and 1.57 in randomized ones <Cite id="robodojo-2026" />. By December the leader without an agent scored 52.82 and 50.59 <Cite id="robodojo-agent-leaderboard-2026" /> |
 | MolmoSpaces-CommonSense (2026) | Zero-shot generalists lose over half their success as distractors increase and act on the wrong object 30% of the time in clutter <Cite id="molmospaces-commonsense-2026" /> |
 | RoboColosseum (2026) | Five fine-tuned VLAs rank differently on four robots' task suites (Kendall's W = 0.24) <Cite id="robocolosseum-2026" /> |
@@ -157,15 +161,15 @@ The weighting of conditions can pick the winner. One RoboTwin entry led by 14.70
 
 ## Progress and finish answer different questions
 
-<Term id="partial-credit">Partial credit</Term> scores the verified steps of an unfinished run. In CrossWAM's physical packing test, each of four objects delivered earned 25 points, and only all four in the box counted as a finish <Cite id="crosswam-2026" />. LongBench splits 100 points equally across verified steps, while UMI-Bench weights steps by difficulty <Cite id="longbench-2026" /> <Cite id="umi-bench-2026" />. Progress separates policies that rarely finish, but only a finish count says how often the job got done.
+<Term id="partial-credit">Partial credit</Term> scores the verified steps of an unfinished run. In CrossWAM's physical four-object packing trials, each object delivered earned 25 points, and only all four counted as a finish <Cite id="crosswam-2026" />. LongBench splits 100 points equally across verified steps, while UMI-Bench gives steps unequal points <Cite id="longbench-2026" /> <Cite id="umi-bench-2026" />. Progress separates policies that rarely finish, but only a finish count says how often the job got done.
 
 Instruction following is measured with paired requests. From one scene the robot is asked for each candidate object in turn, and a layout passes only if every request moves the right one. A robot that always reaches left scores zero. In ManipScope's simulated scenes, 39 of 1,000 checkpoint and layout tests passed every request, below the 16% expected from random picks <Cite id="manipscope-2026" />.
 
 | Test | Progress or end state | Finished as asked |
 | --- | --- | --- |
-| BEHAVIOR Challenge 2026, second place | 0.615 mean goal score | 41.2% of tasks <Cite id="behavior-2026-second-place" /> |
-| SageVLA-A2, six held-out WET-OP tasks | 22.8 points of stage progress | 2.5% <Cite id="sagevla-a2-2026" /> <Cite id="wet-op-bench-2026" /> |
-| HuGEM, Unitree G1, mixed instructions at double budget | 24 of 24 conditions end in the basket | 12 of 24 with the requested hand <Cite id="hugem-2026" /> |
+| BEHAVIOR Challenge 2026, second place, simulated | 0.615 mean goal score | 41.2% of runs <Cite id="behavior-2026-second-place" /> |
+| SageVLA-A2, six held-out simulated WET-OP tasks | 22.8 points of stage progress | 2.5% <Cite id="sagevla-a2-2026" /> <Cite id="wet-op-bench-2026" /> |
+| HuGEM, Unitree G1, mixed instructions at double budget | 24 of 24 conditions end in the basket within three tries | 12 of 24 with the requested hand and handover <Cite id="hugem-2026" /> |
 | π0.5 given a new target, six physical scenes | 74.2% finished with the old target | 5.8% with the new one <Cite id="encoded-grounding-gap-2026" /> |
 
 <span id="who-decides-whether-a-trial-passed" />
@@ -180,11 +184,11 @@ RoboDojo's old scorer could credit an egg perched on the rim of its holder. The 
 | Updated | Original | 49.35 |
 | Updated | Revised | 49.13 |
 
-The scorer alone moved WallX by 0.22 points. Simulator repairs supplied the rest of its 6.46-point gain <Cite id="robodojo-verified-2026" />.
+The new scorer alone cost WallX 0.22 points. Simulator repairs added 6.68, for a net gain of 6.46 <Cite id="robodojo-verified-2026" />.
 
-Checkers err both ways. Song and colleagues found 61 scoring defects in three simulated benchmarks: 40 accepted incomplete work and 21 rejected valid work <Cite id="phantom-success-2026" />. In HM3D-OVON a couch labeled "sofa" fails a request for a couch, and a corrected scorer lifts the expert from 72% to 96% <Cite id="stopwatch-2026" />.
+Checkers err both ways. Song and colleagues found 61 scoring defects in three simulated benchmarks: 40 accepted incomplete work and 21 rejected valid work <Cite id="phantom-success-2026" />. In simulated HM3D-OVON navigation, a couch labeled "sofa" fails a request for a couch. A corrected scorer, with 691 faulty episodes dropped, lifts the expert controller from 72% to 96% <Cite id="stopwatch-2026" />.
 
-Learned success detectors add their own error. RoboJev, a video success detector built by this wiki's editor, scored 95.2% balanced accuracy on its SO-101 test and 78.2% on eight unseen setups, below its base model's 79.4% <Cite id="robojev-video-judge-2026" /> <Cite id="rbm-held-out-domains-2026" />. A policy's own stop signal is less reliable. In Mecka's tests, three policies signaled completion 222 times, and reviewers counted 143 full successes <Cite id="mecka-wetlabs-three-2026" />.
+Learned success detectors add their own error. RoboJev, a video success detector built by this wiki's editor, scored 95.2% balanced accuracy on its SO-101 test <Cite id="robojev-video-judge-2026" />. On eight unseen setups it scored 78.2%, below its base model's 79.4% <Cite id="robojev-video-judge-2026" /> <Cite id="rbm-held-out-domains-2026" />. A model's own stop signal can mislead too. In Mecka's tests, three general models ended 222 runs with a done signal, and reviewers counted 143 full successes <Cite id="mecka-wetlabs-three-2026" />.
 
 <span id="can-a-robot-win-without-finishing-the-task" />
 <span id="blind-pairwise-arenas-rank-policies-better" />
@@ -219,11 +223,11 @@ At one DROID workbench, the instruction was to put the brown bowl on the purple 
 
 <Image id="roboarena-evaluation-2025" />
 
-RoboArena runs pairs of unnamed policies back to back from matched scenes on DROID's Franka Panda platform at seven universities <Cite id="droid-2024" /> <Cite id="roboarena-2025" />. Its 612 pairwise votes matched a 4,284-rollout reference ranking better than a conventional 17-task evaluation <Cite id="roboarena-2025" />.
+RoboArena runs pairs of unnamed policies back to back from matched scenes on DROID's Franka Panda platform at seven universities <Cite id="droid-2024" /> <Cite id="roboarena-2025" />. In its 2025 paper, 612 pairwise votes matched a 4,284-rollout reference ranking better than a conventional 17-task evaluation <Cite id="roboarena-2025" />.
 
 ## Stand-ins count only when they track real trials
 
-A cheaper test is useful once its rankings match real trials. SIMPLER matches real backgrounds and textures and fits the simulated controller by <Term id="system-identification">system identification</Term>, yet one WidowX comparison still ranked policies wrongly <Cite id="simpler-2024" />.
+A cheaper test is useful once its rankings match real trials. SIMPLER matches real backgrounds and textures and fits the simulated controller by <Term id="system-identification">system identification</Term>, yet some policies swapped rank on four of its eight tasks <Cite id="simpler-2024" />.
 
 | Method | Stand-in for real trials | Agreement with real results |
 | --- | --- | --- |
@@ -231,16 +235,16 @@ A cheaper test is useful once its rankings match real trials. SIMPLER matches re
 | SimFoundry (2026) | Simulation, 7 tasks, 5 architectures | Mean correlation 0.911 <Cite id="simfoundry-2026" /> |
 | Veo world simulator | Video world model, eight Gemini Robotics checkpoints | Checked against 1,600+ real evaluations <Cite id="veo-world-simulator-2025" /> |
 | SureSim | Simulation corrected with a few paired real trials | Saves 20 to 25% of hardware effort <Cite id="suresim-2025" /> |
-| AutoEval | Automated resets and scoring on real robots | Real trials without staff; OpenVLA's manual evaluation took 100 human hours <Cite id="autoeval-2025" /> |
-| RACE (2026) | Checkpoint ranking without rollouts | Matched deployment success <Cite id="race-checkpoint-selection-2026" /> |
+| AutoEval | Automated resets and scoring on real robots | Mean correlation 0.942 with human-run trials; OpenVLA's manual evaluation took over 100 human hours <Cite id="autoeval-2025" /> |
+| RACE (2026) | Checkpoint ranking without rollouts | Rank correlation 0.90 and 0.79 with real success, two policies <Cite id="race-checkpoint-selection-2026" /> |
 
-[World models](/world-models/evaluation/) drift over long episodes. WorldOracle scores five models' predictions against 100 AgiBot G2 episodes of about two minutes each, out of 100 for a single view <Cite id="worldoracle-2026" />:
+[World models](/world-models/evaluation/) drift over long episodes. WorldOracle scores five models' predictions against 100 AgiBot G2 episodes of about two minutes each, out of 100 for a single view <Cite id="worldoracle-2026" />. Each model listed shares authors with the benchmark:
 
 | World model | First 30 seconds | Full episode |
 | --- | --- | --- |
-| DreamDojo | 50.56 | 27.08 <Cite id="worldoracle-2026" /> |
-| Cosmos 3 Nano | 53.99 | 26.60 <Cite id="worldoracle-2026" /> |
-| GE-Sim 2.0 (AgiBot; four authors shared with the benchmark) <Cite id="ge-sim-2-2026" /> | 73.86 | 63.33 <Cite id="worldoracle-2026" /> |
+| DreamDojo <Cite id="dreamdojo-2026" /> | 50.56 | 27.08 <Cite id="worldoracle-2026" /> |
+| Cosmos 3 Nano <Cite id="cosmos-3-2026" /> | 53.99 | 26.60 <Cite id="worldoracle-2026" /> |
+| GE-Sim 2.0 (AgiBot) <Cite id="ge-sim-2-2026" /> | 73.86 | 63.33 <Cite id="worldoracle-2026" /> |
 
 <SelfCheck
   prompt="Two policies both report 80% success on the same nominal task. One was scored on 10 trials, the other on 50 with a Bayesian posterior attached. What can you conclude from that information alone?"

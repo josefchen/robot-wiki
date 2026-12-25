@@ -131,7 +131,7 @@ export const WBC_APPROACHES: WbcApproach[] = [
     name: 'End-to-end VLA',
     representative: 'Gemini Robotics 2',
     lineage: [],
-    idea: 'One policy takes pixels and language and controls the whole body feet to fingertips, hands included; no separate whole-body controller exists.',
+    idea: 'One policy takes pixels and language and controls the whole body feet to fingertips, hands included; DeepMind mentions no separate controller.',
     layers: [
       {
         name: 'ER 2 orchestrator',
@@ -147,13 +147,13 @@ export const WBC_APPROACHES: WbcApproach[] = [
       },
     ],
     stats: [
-      { label: 'Robot bodies', value: '3' },
+      { label: 'Robot setups', value: '3' },
       { label: 'Hand degrees of freedom', value: '22' },
-      { label: 'New robot adapts from', value: 'under 200 examples' },
+      { label: 'On-Device 2 adapts from', value: 'under 200 examples' },
       { label: 'Architecture', value: 'not disclosed' },
     ],
     interfaceNote:
-      'there is no internal interface: the VLA boundary is the robot boundary',
+      'DeepMind describes no interface between the model and the joints',
     openness: 'closed; published numbers are vendor-reported',
   },
 ];

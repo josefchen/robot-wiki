@@ -17,7 +17,7 @@ import { MOTION_STAGE } from '@/lib/motion-tokens';
  * for rigid bodies, particles, cloth and soft bodies, implicit MPM for
  * particle-based continuum materials, and Style3D cloth. The release post
  * credits Kamino with closed-chain mechanisms and couples a VBD cable
- * solver with MuJoCo Warp, Newton's primary backend.
+ * solver with MuJoCo Warp.
  *
  * The one control picks a material. Its route through the shared
  * interface glides to that material's solver on the motion curve; reduced
@@ -27,7 +27,7 @@ import { MOTION_STAGE } from '@/lib/motion-tokens';
 
 type MaterialId = 'robot' | 'linkage' | 'cloth' | 'continuum';
 export const MATERIALS: readonly (Preset<MaterialId> & { name: string; solver: readonly string[]; handles: string })[] = [
-  { id: 'robot', label: 'Robot arms and legs', name: 'robot', solver: ['MuJoCo', 'Warp'], handles: "jointed robots in generalized coordinates, as Newton's primary backend" },
+  { id: 'robot', label: 'Robot arms and legs', name: 'robot', solver: ['MuJoCo', 'Warp'], handles: 'jointed robots in generalized coordinates' },
   { id: 'linkage', label: 'Parts joined in a loop', name: 'linkage', solver: ['Kamino'], handles: 'closed-chain mechanisms, credited to Disney Research' },
   { id: 'cloth', label: 'Cloth and cables', name: 'cloth', solver: ['VBD'], handles: 'rigid bodies, particles, cloth and soft bodies; the cable solver coupled to MuJoCo Warp' },
   { id: 'continuum', label: 'Sand-like materials', name: 'sand', solver: ['implicit', 'MPM'], handles: 'particle-based continuum materials' },

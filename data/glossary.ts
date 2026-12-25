@@ -833,8 +833,8 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     id: 'autonomous-mobile-robot',
     term: 'autonomous mobile robot',
     definition:
-      'An autonomous mobile robot (AMR) is a vehicle that finds its way through a facility with its own sensors and plans its own routes, unlike an automated guided vehicle that follows fixed tape or wire. Amazon\'s Proteus is one.',
-    citations: ['amazon-robot-fleet-2026'],
+      'An autonomous mobile robot (AMR) is a vehicle that finds its way through a facility with its own sensors and plans its own routes, unlike a conventional automated guided vehicle, which follows fixed paths. Amazon\'s Proteus is an AMR.',
+    citations: ['amazon-robot-fleet-2026', 'amr-intralogistics-review-2021'],
   },
   {
     id: 'goods-to-person',

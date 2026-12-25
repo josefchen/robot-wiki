@@ -112,7 +112,7 @@ const STATUS: Record<WbcApproachId, string> = {
 const ANNOTATIONS: Record<WbcApproachId, readonly [string, string]> = {
   'tracking-rl': ['Fastest layer: it keeps the', 'robot balanced as it moves'],
   'latent-action': ['Fastest layer: moves every joint', '50 times a second'],
-  'end-to-end-vla': ['No separate balance layer: one', 'network drives every joint'],
+  'end-to-end-vla': ['DeepMind names no separate', 'balance layer'],
 };
 
 function wbcTakeaway(approach: WbcApproach, fastest: string): string {
@@ -122,7 +122,7 @@ function wbcTakeaway(approach: WbcApproach, fastest: string): string {
   if (approach.id === 'latent-action') {
     return `${approach.representative} has ${approach.layers.length} layers. The vision-language-action model sends compact movement codes. The controller turns those codes into joint commands at ${fastest}.`;
   }
-  return `${approach.representative} has ${approach.layers.length} layers in this diagram. The planner sets tasks and the policy controls the body. DeepMind reports results on 3 robot types and leaves the control frequency unspecified.`;
+  return `${approach.representative} has ${approach.layers.length} layers in this diagram. The planner sets tasks and the policy controls the body. DeepMind reports results on 3 robot setups and leaves the control frequency unspecified.`;
 }
 
 /** A humanoid seen from the front, as tall as the stack, its joint motors marked as dots. */

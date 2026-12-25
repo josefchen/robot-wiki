@@ -5,7 +5,7 @@ domain: rl-sim2real
 slug: rl-for-robotics
 order: 1
 status: published
-lastReviewed: "2026-12-06"
+lastReviewed: "2026-12-25"
 citations:
   - sutton-barto-2018
   - rudin-2021
@@ -33,6 +33,7 @@ citations:
   - pi-rl-2026
   - pld-2026
   - droid-2024
+  - droid-recording-fields
   - open-x-embodiment-2023
   - ibarz-2021
   - tang-drl-survey-2025
@@ -62,6 +63,7 @@ citations:
   - flashsac-2026
   - find-2026
   - generalist-rl-improvement-2026
+  - world-model-rl-scaling-2026
   - accrue-2026
 seeAlso:
   - "world-models/world-models-vs-simulators"
@@ -81,7 +83,7 @@ Reinforcement learning (RL) trains a robot by trial and error: it acts, gets a n
 
 ## Every try costs time on hardware
 
-An RL method is limited by how many environment steps it can afford. Simulation steps thousands of robots at once and resets them; hardware spends real time and wear on every step and needs a reset per episode <Cite id="rudin-2021" /> <Cite id="haarnoja-walk-2019" />.
+An RL method is limited by how many environment steps it can afford. Simulation steps thousands of robots at once and resets them <Cite id="rudin-2021" />. Hardware runs in real time and needs a reset per episode, and falls can damage it <Cite id="haarnoja-walk-2019" />.
 
 <SampleEfficiencyLedger className="my-6" />
 
@@ -101,22 +103,22 @@ An <Term id="on-policy">on-policy</Term> method learns only from data its curren
 
 ### Simulation made PPO the default
 
-With thousands of simulated robots, tries are cheap and stability is scarce <Cite id="sac-2018" />. Rudin and colleagues trained ANYmal with 4,096 simulated robots in under twenty minutes on one GPU, using [parallel simulation](/rl-sim2real/parallel-sim-rl) <Cite id="rudin-2021" />.
+With thousands of simulated robots, tries are cheap and stability is scarce <Cite id="rsl-rl-sac-2026" />. Rudin and colleagues trained ANYmal with 4,096 simulated robots in under twenty minutes on one GPU, using [parallel simulation](/rl-sim2real/parallel-sim-rl) <Cite id="rudin-2021" />.
 
 <Image id="isaac-gym-allegro-envs-2021" />
 
-Off-policy methods used data better but ran slower by the clock, so most GPU-simulation work used PPO. That gap has closed <Cite id="pql-2023" />.
+Off-policy methods used data better but ran slower by the clock, so most GPU-simulation work used PPO. Several newer methods have closed that gap <Cite id="pql-2023" /> <Cite id="seo-2025" />.
 
 | Method | Result |
 | --- | --- |
 | Parallel Q-Learning | Beat PPO in wall-clock time <Cite id="pql-2023" /> |
-| FastTD3, FastSAC | Humanoid walking for real robots in 15 minutes on one gaming GPU <Cite id="fasttd3-2025" /> <Cite id="seo-2025" /> |
-| SAC (2026) | Matched PPO on seven legged robots with PPO's own rewards <Cite id="rsl-rl-sac-2026" /> |
-| FlashSAC | Beat PPO on more than 60 tasks in 10 simulators <Cite id="flashsac-2026" /> |
+| FastTD3 <Cite id="fasttd3-2025" />, FastSAC | Humanoid walking for real robots in 15 minutes on one gaming GPU <Cite id="seo-2025" /> |
+| SAC (2026) | Matched PPO on seven simulated legged robots with PPO's own rewards, but still took longer by the clock <Cite id="rsl-rl-sac-2026" /> |
+| FlashSAC | In GPU simulation, beat PPO on 10 hand and humanoid tasks and was comparable across 15 simpler ones <Cite id="flashsac-2026" /> |
 
 ## Real robots count tries in hours
 
-<Term id="sample-efficiency">Sample efficiency</Term>, the experience a method needs, decides whether real-robot learning takes an afternoon or a season. Grasping takes far longer than walking.
+<Term id="sample-efficiency">Sample efficiency</Term>, the experience a method needs, decides whether real-robot learning takes an afternoon or a season. Learning to grasp unseen objects took far longer than learning to walk.
 
 | Robot | Task | Experience |
 | --- | --- | --- |
@@ -141,11 +143,13 @@ Q-Transformer beat earlier offline and imitation methods on a large real-robot s
 
 PTR <Cite id="ptr-2022" /> and Cal-QL <Cite id="cal-ql-2023" /> start with recorded data before the robot collects new attempts. RLPD mixes recorded and fresh transitions as the robot learns <Cite id="rlpd-2023" />.
 
+For offline RL, the DROID dataset <Cite id="droid-2024" /> offers a reward only on a demonstration's final step <Cite id="droid-recording-fields" />, and Open X-Embodiment mixes demonstrations with QT-Opt's grasping attempts <Cite id="open-x-embodiment-2023" />.
+
 ### On demonstrations, behavior cloning often wins
 
-On human demonstrations, [behavior cloning](/manipulation/bc-foundations) with memory of recent steps was strong in robomimic, while BCQ and CQL did poorly <Cite id="robomimic-2021" />. Offline RL wins when the data covers the optimal policy; on purely expert data the two match in the worst case <Cite id="offline-rl-vs-bc-2022" />.
+On human demonstrations, [behavior cloning](/manipulation/bc-foundations) with memory of recent steps was strong in robomimic, while BCQ and CQL did poorly <Cite id="robomimic-2021" />. Offline RL wins on long tasks when the data covers the optimal policy; on purely expert data the two match in the worst case <Cite id="offline-rl-vs-bc-2022" />.
 
-Newer real-robot results favor RL. Policies fine-tuned on RL-generated data beat the same policies trained on human demonstrations by up to 40% <Cite id="rldg-2024" />. RECAP, offline RL for a VLA model, more than doubled throughput on some of the hardest tasks <Cite id="pistar06-2025" />.
+Newer real-robot results favor RL. Policies fine-tuned with RL-generated data beat the same policies trained on human demonstrations alone by up to 40 percentage points on the trained tasks <Cite id="rldg-2024" />. Physical Intelligence reports that RECAP, offline RL plus fresh robot data, more than doubled a VLA model's throughput on two hard tasks <Cite id="pistar06-2025" />.
 
 ## Hindsight relabeling learns from failure
 
@@ -153,7 +157,7 @@ If reward comes only on success, a robot that never succeeds learns nothing. [Re
 
 <HindsightRelabel className="my-6" />
 
-With HER, DDPG learned pushing, sliding and pick-and-place on a simulated Fetch arm where DDPG alone failed, and the pick-and-place policy worked on a real Fetch without fine-tuning <Cite id="her-2017" />.
+With HER, DDPG learned pushing, sliding and pick-and-place on a simulated Fetch arm where DDPG alone failed. On a real Fetch, pick-and-place succeeded in 2 of 5 trials, then in 5 of 5 after retraining in simulation with noisy observations <Cite id="her-2017" />.
 
 ## Real episodes need resets
 
@@ -162,26 +166,28 @@ A simulated episode restarts itself <Cite id="autonomous-rl-2022" />; a real one
 | Method | Approach | Result |
 | --- | --- | --- |
 | Zhu et al. | Raw sensors, no instrumented rewards, no human resets | A D'Claw hand trained unattended <Cite id="real-world-rl-ingredients-2020" /> |
-| Leave No Trace | A learned reset policy that aborts before irreversible states | Learning when to stop an attempt reduced the number of times a person had to reset the task. <Cite id="leave-no-trace-2017" /> |
+| Leave No Trace | A learned reset policy that aborts before irreversible states | Fewer manual resets in simulated tasks <Cite id="leave-no-trace-2017" /> |
 | VaPRL | Practice from chosen starting points | Fewer interventions in simulated tasks <Cite id="vaprl-2021" /> |
 | MTRF | <Term id="reset-free-learning">Reset-free</Term> chaining of tasks | Valve and pipe tasks on a hand, no manual resets <Cite id="reset-free-rl-2021" /> |
 | FIND | A vision-language agent picks the next task from the scene | Eight real tasks from 55% to 71.9%; 456 episodes in six hours with 30 interventions <Cite id="find-2026" /> |
 
 ## Real-robot RL reaches near-perfect reliability
 
-The recipe starts from a few demonstrations, learns off-policy on the robot and lets a person step in <Cite id="serl-2024" /> <Cite id="hil-serl-2024" />. HIL-SERL reports 100% success in 100 trials per task, including whole IKEA assembly, after one to two and a half hours of training <Cite id="hil-serl-2024" /> <Cite id="hil-serl-scirobotics-2025" />. RL-100 reports 1,000 successes in 1,000 episodes across eight tasks, from pouring to box folding <Cite id="rl-100-2025" /> <Cite id="rl-100-scirobotics-2026" />.
+One recipe starts from a few demonstrations and learns off-policy on the robot <Cite id="serl-2024" />; HIL-SERL also lets a person step in <Cite id="hil-serl-2024" />. HIL-SERL reports 100% success over 100 trials on each of 12 tasks, most after one to two and a half hours of training <Cite id="hil-serl-2024" /> <Cite id="hil-serl-scirobotics-2025" />. Assembling a whole IKEA shelf worked in all 10 trials <Cite id="hil-serl-2024" />. RL-100 reports 1,000 successes in 1,000 episodes across eight tasks, from pouring to box folding <Cite id="rl-100-2025" /> <Cite id="rl-100-scirobotics-2026" />.
+
+A simulator can compute the reward; on a real robot, something has to judge success <Cite id="ibarz-2021" />. HIL-SERL mostly used a classifier trained on camera images <Cite id="hil-serl-2024" />; in RL-100, a person pressed a key to mark success on seven of eight tasks <Cite id="rl-100-2025" />.
 
 | System | Reported result |
 | --- | --- |
-| SERL (2024) | Circuit-board assembly and cable routing in 25 to 50 minutes per policy <Cite id="serl-2024" /> |
-| ConRFT (2025) | 96.3% on eight tasks after 45 to 90 minutes of online VLA fine-tuning <Cite id="conrft-2025" /> |
-| Q2RL (2026) | Pipe assembly and kitting in 1 to 2 hours online <Cite id="q2rl-2026" /> |
-| LWD (2026) | One policy on 16 two-armed robots, 95% over eight tasks <Cite id="lwd-2026" /> |
+| SERL (2024) | 100 of 100 on circuit-board insertion after 20 minutes and on cable routing after 31 <Cite id="serl-2024" /> |
+| ConRFT (2025) | 96.3% on eight tasks after 15 to 90 minutes of online VLA fine-tuning <Cite id="conrft-2025" /> |
+| Q2RL (2026) | Raised a cloned policy from 20% to 75% on pipe assembly and from 35% to 70% on kitting, after up to 2.5 hours online <Cite id="q2rl-2026" /> |
+| LWD (2026) | One policy on 16 two-armed robots, average score of 95% over eight tasks, with partial credit on four <Cite id="lwd-2026" /> |
 | ReF-HIL (2026) | 90% success after 18 to 63 minutes of active training <Cite id="ref-hil-2026" /> |
-| ACCRUE (2026) | 31.0% to 68.5% less training time on assembly sequences <Cite id="accrue-2026" /> |
+| ACCRUE (2026) | 31.0% to 68.5% less robot time on later assembly tasks than training each from scratch <Cite id="accrue-2026" /> |
 
-Stork points out what the extra attempts buy. After imitating a person, the robot can try different actions and learn from their outcomes <Cite id="stork-beyond-imitation-2026" />.
+In Science Robotics, Stork argues that learning on real robots can take manipulation past what imitation alone achieves <Cite id="stork-beyond-imitation-2026" />.
 
 ## Generalist policies are the next target
 
-Korniak and colleagues improved one generalist policy online across many tasks at once, with gains on tasks left out of online training <Cite id="generalist-rl-improvement-2026" />. [RL fine-tuning](/manipulation/rl-finetuning) covers online PPO for π0 and π0.5 <Cite id="pi-rl-2026" /> and residual specialists <Cite id="pld-2026" />. DROID <Cite id="droid-2024" /> and Open X-Embodiment <Cite id="open-x-embodiment-2023" /> offer demonstrations without rewards, so offline RL on them needs added labels.
+In simulation, Korniak and colleagues improved one generalist policy across many tasks at once, with gains on similar tasks left out of online training <Cite id="generalist-rl-improvement-2026" />. ByteDance Seed reports that RL inside a learned world model raised success on 228 unseen real-robot tasks from 41.58% to 70.70% <Cite id="world-model-rl-scaling-2026" />. [RL fine-tuning](/manipulation/rl-finetuning) covers online PPO for π0 and π0.5 <Cite id="pi-rl-2026" /> and residual specialists <Cite id="pld-2026" />.

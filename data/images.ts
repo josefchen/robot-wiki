@@ -2557,7 +2557,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/mujoco-playground-environments-2025.jpg',
     alt: 'Rendered robots from MuJoCo Playground arranged together: a Berkeley Humanoid, Unitree Go1 and G1, a LEAP hand and a Franka arm.',
     caption:
-      'MuJoCo Playground environments that transferred to real hardware: the Berkeley Humanoid, Unitree Go1 and G1, the LEAP hand and a Franka arm. The framework runs MuJoCo on the GPU through MJX, with sim-to-real transfer as an express goal.',
+      'MuJoCo Playground environments that transferred to real hardware: the Berkeley Humanoid, Unitree Go1 and G1, the LEAP hand and a Franka arm. The 2025 version ran MuJoCo on the GPU through MJX, with sim-to-real transfer as an express goal.',
     sourceName: 'arXiv',
     sourceUrl: 'https://arxiv.org/abs/2502.08844',
     creator: 'Kevin Zakka et al.',

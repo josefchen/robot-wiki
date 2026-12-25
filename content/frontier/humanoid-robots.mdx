@@ -113,7 +113,7 @@ ASAP narrows the [sim-to-real gap](/rl-sim2real/sim2real-transfer/) by aligning 
 
 [Whole-body control](/rl-sim2real/humanoid-wbc/) commands every joint at once, so the robot keeps its balance while it walks and handles objects. The common method trains a policy in simulation to imitate human motion [retargeted](/rl-sim2real/motion-retargeting/) to the robot's body <Cite id="omniretarget-2025" />.
 
-BeyondMimic performs cartwheels, flip-kicks and sprints on real hardware with one shared setup and no fine-tuning <Cite id="beyondmimic-2025" />. Figure's S0 layer, a 10-million-parameter network, trained on more than 1,000 hours of retargeted human motion in over 200,000 parallel simulated environments <Cite id="helix-02-2026" />.
+BeyondMimic performs cartwheels, flip-kicks and sprints on real hardware with one shared setup and no per-motion tuning <Cite id="beyondmimic-2025" />. Figure's S0 layer, a 10-million-parameter network, trained on more than 1,000 hours of retargeted human motion in over 200,000 parallel simulated environments <Cite id="helix-02-2026" />.
 
 Human and robot proportions differ, so copied joint angles leave the robot's feet floating or sinking. These artifacts hurt most on long or fast motions <Cite id="gmr-retargeting-2025" />. Many sports demos still sense the ball with external motion capture, as Chris Paxton of Agility Robotics points out <Cite id="paxton-robot-sports-2026" />.
 

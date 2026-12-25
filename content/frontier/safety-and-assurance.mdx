@@ -36,6 +36,7 @@ citations:
   - asimov-agentic-2026
   - inspect-robots-2026
   - gemini-robotics-er2-2026
+  - gemini-robotics-2-safety-2026
   - koopman-safe-enough-2026
   - rss-2017
   - kalra-paddock-2016
@@ -124,7 +125,7 @@ Both parts of ISO 10218 require a <Term id="risk-assessment">risk assessment</Te
 | IEC 60204-1 | Machine electrical equipment | 2016; amended 2021 <Cite id="iec-60204-1-2016" /> |
 | ISO 3691-4 | Driverless trucks and mobile robots | 2023; revision drafted <Cite id="iso-3691-4-2023" /> |
 | ANSI/A3 R15.08 | Industrial mobile robots | 2020 and 2023; Part 3 for users, 2026 <Cite id="a3-robot-safety-standards" /> <Cite id="a3-r1508-part3-2026" /> |
-| ISO/CD 25785-1 | Mobile robots that must balance actively, legged or wheeled | Committee draft, stage 30.60, no date for the next stage <Cite id="iso-cd-25785-1" /> |
+| ISO/CD 25785-1 | Industrial mobile robots that must balance actively, legged or wheeled | Committee draft, stage 30.60, no date for the next stage <Cite id="iso-cd-25785-1" /> |
 | ISO 13482 | Service robots | 2014; second edition passed its final vote in 2026, under publication <Cite id="iso-13482-2014" /> <Cite id="iso-13482-revision-2026" /> |
 | China MIIT humanoid projects | Nine proposed mandatory standards, including electrical safety, mechanical safety and ethical design | Proposed in 2026, 18 months of drafting each <Cite id="miit-humanoid-projects-2026" /> |
 
@@ -195,7 +196,7 @@ Koopman argues from autonomous vehicles that "safe enough" means more than crash
 | SelectiveNet | Learns when to decline a prediction <Cite id="selectivenet-2019" /> |
 | Energy score | Flags an unfamiliar input <Cite id="energy-ood-2020" /> |
 
-Semantic safety is now benchmarked. DeepMind's ASIMOV tests judgments such as whether a person is close enough to stop <Cite id="asimov-agentic-2026" />. Google reports that [Gemini Robotics](/manipulation/gemini-robotics/) ER 2 follows 97.9% of safety instructions <Cite id="gemini-robotics-er2-2026" />. It says Gemini 4 Argon resists 99.5% of disguised unsafe requests <Cite id="gemini-robotics-2-5-2026" />. Inspect Robots evaluates capability and safety of language models driving real arms <Cite id="inspect-robots-2026" />.
+Semantic safety is now benchmarked. DeepMind's ASIMOV-Agentic tests judgments such as whether a person is close enough to stop <Cite id="asimov-agentic-2026" />. Google reports that [Gemini Robotics](/manipulation/gemini-robotics/) ER 2 follows 97.9% of safety instructions <Cite id="gemini-robotics-er2-2026" />, but 89.1% when it must call an action model or decline the task <Cite id="gemini-robotics-2-safety-2026" />. It says Gemini 4 Argon resists 99.5% of disguised unsafe requests <Cite id="gemini-robotics-2-5-2026" />. Inspect Robots evaluates capability and safety of language models driving real arms <Cite id="inspect-robots-2026" />.
 
 Implied harm slips through. In 700 simulated runs on five LIBERO tasks, π0.5 completed ordinary tasks requested for harmful reasons as often as harmless controls. Text guards that catch blunt requests let up to 95% of implied-harm runs finish unflagged <Cite id="implied-harm-vla-2026" />.
 
