@@ -5,7 +5,7 @@ domain: frontier
 slug: quadruped-robots
 order: 9
 status: published
-lastReviewed: "2026-12-20"
+lastReviewed: "2026-12-25"
 citations:
   - spot-veho-pilot-2026
   - amazon-austin-delivery-2026
@@ -30,6 +30,8 @@ citations:
   - techcrunch-anybotics-2024
   - anymal-x-delivery-2026
   - anymal-x-page
+  - sevnce-ex-quadruped-2024
+  - unitree-b2-ex-page
   - bd-globalfoundries-spot-2026
   - autoinspect-2024
   - tyndall-robot-dogs-2020
@@ -54,7 +56,7 @@ A quadruped robot is a robot that walks on four legs, such as Boston Dynamics' S
 
 ## Chinese makers ship most of the units
 
-For the first half of 2026, Smart Analytics Global (SAG) estimates about 26,000 units shipped, Counterpoint nearly 35,000 and IDC over 49,000 <Cite id="sag-quadruped-1h-2026" /> <Cite id="counterpoint-quadruped-h1-2026" /> <Cite id="idc-quadruped-1h26-deep-2026" />. Counterpoint leaves out entry-level products built only as children's companions <Cite id="counterpoint-quadruped-h1-2026" />.
+For the first half of 2026, Smart Analytics Global (SAG) estimates about 26,000 units shipped, Counterpoint nearly 35,000 and IDC over 49,000 <Cite id="sag-quadruped-1h-2026" /> <Cite id="counterpoint-quadruped-h1-2026" /> <Cite id="idc-quadruped-1h26-deep-2026" />. Counterpoint leaves out entry-level products built only as children's companions <Cite id="counterpoint-quadruped-h1-2026" />. SAG leaves out toys and dedicated companion robots <Cite id="sag-quadruped-1h-2026" />.
 
 Chinese vendors held over 90% of the 2025 market by Counterpoint's count, and about 93% of first-half 2026 shipments by SAG's <Cite id="counterpoint-quadruped-h1-2026" /> <Cite id="sag-quadruped-1h-2026" />. Unitree led both counts in that half, at 37% and 52% <Cite id="counterpoint-quadruped-h1-2026" /> <Cite id="sag-quadruped-1h-2026" />. It sold about 23,000 quadrupeds in 2025 at an average price of 30,300 yuan, 36Kr reports <Cite id="aix-36kr-quadruped-2026" />.
 
@@ -71,20 +73,20 @@ The table gives the makers' own figures.
 | Spot | Boston Dynamics | 33.8 kg; up to 20.43 kg <Cite id="bd-spot-specifications" /> | About 90 min, 60 powering payloads <Cite id="bd-spot-specifications" /> |
 | ANYmal D | ANYbotics | 50 kg; 10 kg, or 15 kg at reduced performance <Cite id="anymal-d-specifications" /> | 90 to 120 min <Cite id="anymal-d-specifications" /> |
 | ANYmal X | ANYbotics | 92 kg <Cite id="anymal-x-brochure" /> | Over 3 h <Cite id="anymal-x-brochure" /> |
-| Go2 | Unitree | About 15 kg; about 7 to 8 kg <Cite id="unitree-go2-page" /> | About 1 to 2 h <Cite id="unitree-go2-page" /> |
+| Go2 | Unitree | About 15 kg; about 7 to 8 kg <Cite id="unitree-go2-page" /> | About 1 to 2 h; 2 to 4 h for the EDU version <Cite id="unitree-go2-page" /> |
 | B2 | Unitree | About 60 kg; over 40 kg while walking <Cite id="unitree-b2-page" /> | 4 to 6 h <Cite id="unitree-b2-page" /> |
 | X30 | DEEP Robotics | About 56 kg; 20 kg <Cite id="deep-robotics-x30-page" /> | About 4 h unloaded, 2.5 h loaded <Cite id="deep-robotics-x30-page" /> |
 | Vision 60 | Ghost Robotics | 51 kg; 10 kg <Cite id="ghost-vision-60-page" /> | 3.15 h walking at 0.9 m/s <Cite id="ghost-vision-60-page" /> |
 
 ## Learned controllers do the walking
 
-ETH Zurich's ANYmal moved [simulation-trained walking policies](/rl-sim2real/legged-locomotion/) to hardware in 2019 <Cite id="hwangbo-2019" /> and hiked 2.2 km of alpine trail in 2022 <Cite id="miki-2022" />. Spot runs a learned policy alongside its model-based controller, and Boston Dynamics reports fewer falls with it <Cite id="bd-spot-rl-2024" />. With its simulator [tuned against hardware data](/rl-sim2real/sim2real-transfer/), a learned policy ran Spot at over 5.2 m/s, triple the stock controller's top speed <Cite id="miller-spot-2025" />.
+ETH Zurich's ANYmal had moved [simulation-trained walking policies](/rl-sim2real/legged-locomotion/) to hardware by 2019 <Cite id="hwangbo-2019" /> and hiked 2.2 km of alpine trail by 2022 <Cite id="miki-2022" />. Spot runs a learned policy alongside its model-based controller, and Boston Dynamics reports fewer falls with it <Cite id="bd-spot-rl-2024" />. With simulation [tuned against hardware data](/rl-sim2real/sim2real-transfer/), the RAI Institute's learned policy ran Spot at over 5.2 m/s, more than triple the stock controller's top speed <Cite id="miller-spot-2025" />.
 
 ## Inspection is the main paid work
 
-36Kr attributes the earlier sales of quadrupeds to a simpler job, reaching places and sensing, where [humanoids](/frontier/humanoid-robots/) must also handle objects <Cite id="aix-36kr-quadruped-2026" />. ANYbotics reported close to 200 ANYmals deployed by December 2024, in oil and gas, mining, power, utilities and metals <Cite id="techcrunch-anybotics-2024" />. Customers include gold miner Iamgold and steelmaker Stelco, and the largest orders approach 20 robots <Cite id="techcrunch-anybotics-2024" />.
+36Kr attributes the earlier sales of quadrupeds to a clearer job, reaching places and sensing, where [humanoids](/frontier/humanoid-robots/) must also handle objects <Cite id="aix-36kr-quadruped-2026" />. ANYbotics reported close to 200 ANYmals deployed by December 2024, in oil and gas, mining, power, utilities and metals <Cite id="techcrunch-anybotics-2024" />. Customers include gold miner Iamgold and steelmaker Stelco, and the largest orders approach 20 robots <Cite id="techcrunch-anybotics-2024" />.
 
-ANYbotics calls ANYmal X, delivered from October 2026, the first legged robot built for explosive atmospheres <Cite id="anymal-x-delivery-2026" />. It is ATEX-certified for gas Zones 1 and 2 but not for Zone 0 or hydrogen, and it charges outside the hazardous area <Cite id="anymal-x-page" />. BP, Shell, Equinor, PETRONAS and others tested it across hundreds of missions from 2023 <Cite id="anymal-x-delivery-2026" />.
+ANYbotics calls ANYmal X, delivered from October 2026, the first legged robot built for explosive atmospheres <Cite id="anymal-x-delivery-2026" />. It is ATEX-certified for gas Zones 1 and 2 but not for Zone 0 or hydrogen, and it charges outside the hazardous area <Cite id="anymal-x-page" />. BP, Shell, Equinor, PETRONAS and others tested it across hundreds of missions from 2023 <Cite id="anymal-x-delivery-2026" />. Explosion-protected rivals include Unitree's B2-Ex <Cite id="unitree-b2-ex-page" /> and a quadruped that SEVNCE presented in 2024 as certified in China <Cite id="sevnce-ex-quadruped-2024" />.
 
 Counterpoint ranks DEEP Robotics second in industrial quadruped shipments, at 26%, with an early lead in power utilities and fire response <Cite id="counterpoint-quadruped-h1-2026" />. 36Kr reports an internal State Grid plan to buy 5,000 inspection robot dogs in 2026 on a 1.5 billion yuan budget <Cite id="aix-36kr-quadruped-2026" />.
 
@@ -96,22 +98,22 @@ Researchers running the AutoInspect system on a Spot published their own logs. O
 
 ## Can the van leave sooner?
 
-Boston Dynamics and Veho are testing Spot on deliveries near Boston. A person maps the path to the door first <Cite id="spot-veho-pilot-2026" />. In a separate supervised test in Austin, Amazon describes a driver delivering one parcel while a robot takes another <Cite id="amazon-austin-delivery-2026" />. Neither announcement reports time saved per stop.
+Boston Dynamics and Veho are testing Spot on deliveries near Boston. A person maps the path to the door first <Cite id="spot-veho-pilot-2026" />. In a separate supervised test in Austin, Amazon hopes a robot can take one parcel while the driver delivers another <Cite id="amazon-austin-delivery-2026" />. Neither announcement reports time saved per stop.
 
-Consider a pair of houses. Suppose the driver needs 90 seconds for one round trip and 60 for the other. Alone, the driver takes 150 seconds. Now allow 25 seconds to load and launch the robot. The driver then takes the 90-second trip while the robot handles the other house.
+Suppose a driver's round trips to two houses take 90 and 60 seconds, 150 in all. Now allow 25 seconds to load and launch the robot. The driver then takes the 90-second trip while the robot handles the other house.
 
 | Robot trip | Time at stop | Difference |
 | --- | --- | --- |
 | 80 s | 25 + 90 = 115 s | 35 s faster |
 | 130 s | 25 + 130 = 155 s | 5 s slower |
 
-The van waits for both to return. To break even, the robot has 125 seconds for the round trip. A labor comparison must also count route mapping and [operator help](/frontier/reliability-gap/#operator-queue).
+The van waits for both to return, so a 125-second robot trip breaks even. A labor comparison must also count route mapping and [operator help](/frontier/reliability-gap/#operator-queue).
 
 ## Police, soldiers, labs and consumers buy the rest
 
 More than 60 bomb squads and SWAT teams in the US and Canada use Spot, according to Boston Dynamics data given to Bloomberg <Cite id="bloomberg-police-spot-2025" />. The Massachusetts State Police paid about \$250,000 for each of its two, add-ons included, and human operators still make decisions <Cite id="bloomberg-police-spot-2025" />. In 2020 Tyndall Air Force Base demonstrated semi-autonomous Ghost Robotics quadrupeds for base patrols along set paths <Cite id="tyndall-robot-dogs-2020" />.
 
-Research labs use the same machines. With a world model, a Unitree A1 learned to get up and walk in about an hour <Cite id="daydreamer-2022" />. In 2026 an ANYmal D solved a 0.4 m Rubik's Cube with its feet <Cite id="rubiks-quadruped-2026" />, and in 2025 ANYmal D slowed on [lunar soil simulant](/adjacent/space/) from sinkage, slip, dust and harsh light <Cite id="luna-legged-2026" />.
+Research labs use the same machines. With a world model, a Unitree A1 learned to get up and walk in about an hour <Cite id="daydreamer-2022" />. In 2026 an ANYmal D solved a 0.4 m Rubik's Cube with its feet <Cite id="rubiks-quadruped-2026" />. In 2025 dust and harsh light at times degraded an ANYmal D's camera tracking on [lunar soil simulant](/adjacent/space/) <Cite id="luna-legged-2026" />.
 
 Consumers are the largest segment in SAG's count, about 45% of first-half 2026 shipments <Cite id="sag-quadruped-1h-2026" />. Entertainment, education and research took over 70% of Unitree's shipments in that half, per Counterpoint <Cite id="counterpoint-quadruped-h1-2026" />.
 
@@ -121,4 +123,4 @@ Consumers are the largest segment in SAG's count, about 45% of first-half 2026 s
 
 Spot's [arm](/manipulation/mobile-manipulation/) weighs 8 kg and lifts up to 11 kg, but only 5 kg continuously at 500 mm extension <Cite id="bd-spot-arm-specifications" />. The explosion-protected ANYmal X weighs 92 kg <Cite id="anymal-x-brochure" />, against 50 kg for ANYmal D <Cite id="anymal-d-specifications" />. ANYmal D is rated for industrial stairs up to 45° with rises up to 230 mm <Cite id="anymal-d-specifications" />.
 
-Since July 2026 the FCC's Covered List has blocked new US authorization of foreign-made mobile robots, quadrupeds included; exemptions come case by case <Cite id="fcc-covered-list-robots-2026" /> <Cite id="fcc-da-26-1130" />. RoboPAIR jailbroke language-model robots, a deployed Unitree Go2 among them <Cite id="robopair-2024" />. The [safety standard](/frontier/safety-and-assurance/) for actively balancing robots, ISO/CD 25785-1, is still a committee draft <Cite id="iso-cd-25785-1" />.
+Since July 2026 the FCC's Covered List has blocked new US authorization of foreign-made mobile robots, quadrupeds included <Cite id="fcc-covered-list-robots-2026" />. Models authorized earlier can still be sold <Cite id="fcc-covered-list-robots-2026" />, and exemptions come case by case <Cite id="fcc-da-26-1130" />. RoboPAIR jailbroke language-model robots, a deployed Unitree Go2 among them <Cite id="robopair-2024" />. The [safety standard](/frontier/safety-and-assurance/) for actively balancing industrial robots, ISO/CD 25785-1, is still a committee draft <Cite id="iso-cd-25785-1" />.
