@@ -1,6 +1,6 @@
 {
   "manipulation/bc-foundations": {
-    "words": 1557,
+    "words": 1600,
     "minutes": 8
   },
   "manipulation/action-chunking": {
@@ -52,19 +52,19 @@
     "minutes": 5
   },
   "manipulation/action-spaces": {
-    "words": 1464,
-    "minutes": 7
+    "words": 1508,
+    "minutes": 8
   },
   "manipulation/foundation-models": {
-    "words": 1318,
+    "words": 1352,
     "minutes": 7
   },
   "manipulation/bimanual-manipulation": {
-    "words": 880,
-    "minutes": 4
+    "words": 916,
+    "minutes": 5
   },
   "manipulation/mobile-manipulation": {
-    "words": 1152,
+    "words": 1187,
     "minutes": 6
   },
   "manipulation/gemini-robotics": {
@@ -76,11 +76,11 @@
     "minutes": 8
   },
   "manipulation/deformable-objects": {
-    "words": 1590,
+    "words": 1629,
     "minutes": 8
   },
   "manipulation/contact-rich-assembly": {
-    "words": 1368,
+    "words": 1401,
     "minutes": 7
   },
   "rl-sim2real/rl-for-robotics": {
@@ -120,11 +120,11 @@
     "minutes": 8
   },
   "rl-sim2real/robot-simulators": {
-    "words": 1537,
+    "words": 1581,
     "minutes": 8
   },
   "world-models/taxonomy": {
-    "words": 1812,
+    "words": 1846,
     "minutes": 9
   },
   "world-models/latent-dynamics": {
@@ -140,11 +140,11 @@
     "minutes": 10
   },
   "world-models/generative-sim": {
-    "words": 1485,
-    "minutes": 7
+    "words": 1523,
+    "minutes": 8
   },
   "world-models/model-based-robot-learning": {
-    "words": 1561,
+    "words": 1604,
     "minutes": 8
   },
   "world-models/evaluation": {
@@ -164,7 +164,7 @@
     "minutes": 11
   },
   "data-hardware/datasets": {
-    "words": 2014,
+    "words": 2051,
     "minutes": 10
   },
   "data-hardware/hardware-taxonomy": {
@@ -188,11 +188,11 @@
     "minutes": 8
   },
   "data-hardware/data-market": {
-    "words": 2711,
+    "words": 2758,
     "minutes": 14
   },
   "data-hardware/research-arms-compared": {
-    "words": 1240,
+    "words": 1280,
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
@@ -200,23 +200,23 @@
     "minutes": 6
   },
   "data-hardware/tactile-sensing": {
-    "words": 1223,
+    "words": 1259,
     "minutes": 6
   },
   "data-hardware/actuators-and-motors": {
-    "words": 1382,
+    "words": 1430,
     "minutes": 7
   },
   "data-hardware/warehouse-robots": {
-    "words": 1047,
-    "minutes": 5
+    "words": 1104,
+    "minutes": 6
   },
   "data-hardware/egocentric-video": {
-    "words": 1396,
+    "words": 1441,
     "minutes": 7
   },
   "data-hardware/robot-hands-and-grippers": {
-    "words": 1531,
+    "words": 1574,
     "minutes": 8
   },
   "data-hardware/robot-computers": {
@@ -224,7 +224,7 @@
     "minutes": 8
   },
   "data-hardware/lerobot": {
-    "words": 1595,
+    "words": 1634,
     "minutes": 8
   },
   "data-hardware/robot-benchmarks": {
@@ -252,7 +252,7 @@
     "minutes": 8
   },
   "classical/perception": {
-    "words": 1926,
+    "words": 1966,
     "minutes": 10
   },
   "classical/scene-representation": {
@@ -268,11 +268,11 @@
     "minutes": 6
   },
   "classical/active-perception-in-clutter": {
-    "words": 834,
+    "words": 869,
     "minutes": 4
   },
   "classical/slam-and-localization": {
-    "words": 1512,
+    "words": 1561,
     "minutes": 8
   },
   "frontier/reliability-gap": {
@@ -300,19 +300,19 @@
     "minutes": 11
   },
   "frontier/agentic-robotics": {
-    "words": 1364,
+    "words": 1398,
     "minutes": 7
   },
   "frontier/humanoid-robots": {
-    "words": 1385,
+    "words": 1424,
     "minutes": 7
   },
   "frontier/quadruped-robots": {
-    "words": 1306,
+    "words": 1356,
     "minutes": 7
   },
   "adjacent/autonomous-vehicles": {
-    "words": 1966,
+    "words": 1999,
     "minutes": 10
   },
   "adjacent/drones": {
@@ -328,11 +328,11 @@
     "minutes": 7
   },
   "adjacent/agricultural-robots": {
-    "words": 1476,
-    "minutes": 7
+    "words": 1509,
+    "minutes": 8
   },
   "adjacent/construction-robots": {
-    "words": 1504,
+    "words": 1540,
     "minutes": 8
   },
   "adjacent/home-robots": {
