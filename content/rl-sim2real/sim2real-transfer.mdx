@@ -5,7 +5,7 @@ domain: rl-sim2real
 slug: sim2real-transfer
 order: 4
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-25"
 citations:
   - pyrua-datafarm-2026
   - dextrah-rgb-2024
@@ -76,7 +76,7 @@ import { TeacherStudent } from '@/components/interactive/teacher-student';
 
 import { ScannedTwinCheck } from '@/components/interactive/scanned-twin-check';
 
-Sim-to-real transfer is running a policy trained in simulation on a physical robot. Simulators are fast and cheap but never exact, so the policy meets friction, delays and images it never saw. Four method families narrow the gap: randomize the [simulator](/rl-sim2real/robot-simulators/), distill a privileged teacher, identify the real dynamics, and rebuild real scenes in simulation <Cite id="reality-gap-survey-2026" />.
+Sim-to-real transfer is running a policy trained in simulation on a physical robot. Simulators are fast and cheap but never exact, so the policy meets friction, delays and images it never saw. Four common methods narrow the gap: randomize the [simulator](/rl-sim2real/robot-simulators/), distill a privileged teacher, identify the real dynamics, and rebuild real scenes in simulation <Cite id="reality-gap-survey-2026" />.
 
 <Image id="isaac-gym-anymal-real-stairs-2021" />
 
@@ -88,16 +88,16 @@ Sim-to-real transfer is running a policy trained in simulation on a physical rob
 
 Peng and colleagues randomized the physics instead, from link mass to sensor noise, over [that range of worlds](/how-robots-work/#worlds). A recurrent policy trained only in simulation pushed a puck to targets with a real Fetch arm <Cite id="peng-2018" />. Later theory shows why the policy needs a memory of recent history <Cite id="chen-dr-theory-2021" />.
 
-Randomized appearance and friction let OpenAI's hand policy move from simulation to the physical hand <Cite id="openai-dactyl-2018" />. For the Rubik's cube follow-up, OpenAI widened the ranges as the policy improved, a <Term id="curriculum-learning">curriculum</Term> <Cite id="openai-rubiks-cube-2019" />.
+Randomized appearance and friction let OpenAI's hand policy move from simulation to the physical hand <Cite id="openai-dactyl-2018" />. The team found that each range should center on a realistic value, so it first fitted the simulated hand to recorded finger motion. It then varied object and link masses up to 50% and surface friction up to 30% either way <Cite id="openai-dactyl-2018" />. For the Rubik's cube follow-up, OpenAI widened the ranges as the policy improved, a <Term id="curriculum-learning">curriculum</Term> <Cite id="openai-rubiks-cube-2019" />.
 
 <Image id="mujoco-playground-franka-block-2025" />
 
-Isaac Lab, the [GPU-parallel training framework](/rl-sim2real/parallel-sim-rl/), configures randomization as a curriculum <Cite id="isaac-lab-2025" />. Poorly tuned ranges "can lead to overly conservative policies" <Cite id="spi-active-2025" />.
+Isaac Lab, the [GPU-parallel training framework](/rl-sim2real/parallel-sim-rl/), can run randomization as a curriculum <Cite id="isaac-lab-2025" />. Poorly tuned ranges "can lead to overly conservative policies" <Cite id="spi-active-2025" />.
 
 <span id="teacher-student-distillation-privilege-in-proprioception-out" />
 ## Teacher-student distillation: train with privileges, deploy without
 
-<Term id="teacher-student-distillation">Teacher-student distillation</Term> splits learning in two. A teacher learns with privileged simulator state, such as exact terrain, and is distilled into a student that sees only onboard sensors. Learning by Cheating applied it to driving <Cite id="learning-by-cheating-2019" />, after asymmetric actor-critic let only the critic see the true state <Cite id="asymmetric-ac-2017" />. Lee and colleagues' student used two seconds of <Term id="proprioception">proprioceptive</Term> history to walk ANYmal over mud, snow and rubble <Cite id="lee-2020" />.
+<Term id="teacher-student-distillation">Teacher-student distillation</Term> splits learning in two. A teacher learns with privileged simulator state, such as exact terrain, and is distilled into a student that sees only onboard sensors. Learning by Cheating applied it to simulated driving <Cite id="learning-by-cheating-2019" />, after asymmetric actor-critic let only the critic see the true state <Cite id="asymmetric-ac-2017" />. Lee and colleagues' student used two seconds of <Term id="proprioception">proprioceptive</Term> history to walk ANYmal over mud, snow and rubble <Cite id="lee-2020" />.
 
 | The student sees | Task | Result |
 | --- | --- | --- |
@@ -105,9 +105,9 @@ Isaac Lab, the [GPU-parallel training framework](/rl-sim2real/parallel-sim-rl/),
 | Stereo camera | Grasping with a KUKA arm and Allegro hand | Grasped objects with shapes and textures unseen in training <Cite id="dextrah-rgb-2024" /> |
 | Point cloud | COWBOY grasping with a mobile base, arm and hand | 91% average grasp success across 24 real scenes <Cite id="cowboy-grasping-2026" /> |
 | Camera | Rebar insertion at 1.4 mm clearance | 91.3% of real rollouts <Cite id="rebarsim-2026" /> |
-| Camera | Humanoid carrying while walking | 54 cycles, trained on 64 GPUs <Cite id="viral-2025" /> |
+| Camera | Humanoid carrying while walking | 54 of 59 real trials, trained on 64 GPUs <Cite id="viral-2025" /> |
 
-RMA estimates environment properties from sensor history. On the A1 its estimator reads half a second of history and updates 10 times per second, so the robot adapts in under a second without fine-tuning <Cite id="rma-2021" />. UP-OSI earlier predicted dynamics parameters from recent history and fed them to one universal policy <Cite id="up-osi-2017" />.
+RMA infers from sensor history how to adjust its behavior. On the A1 quadruped, its estimator reads half a second of history and updates 10 times per second. The robot adapts in under a second without fine-tuning <Cite id="rma-2021" />. UP-OSI earlier predicted dynamics parameters from recent history and fed them to one universal policy, tested only in simulation <Cite id="up-osi-2017" />.
 
 <TeacherStudent className="my-6" />
 
@@ -151,21 +151,21 @@ Real-to-sim, or real2sim, rebuilds a physical scene in simulation, often as phot
 
 | System | What it builds | Reported result |
 | --- | --- | --- |
-| RialTo (2024) | Scanned scenes for training a policy | Under disturbances, 15 real demonstrations doubled success compared with simulated examples <Cite id="rialto-2024" /> |
-| PolaRiS (2025) | Test environments from short video scans | Tracks real generalist-policy performance better than benchmarks <Cite id="polaris-2025" /> |
+| RialTo (2024) | Scanned scenes for training a policy | Under disturbances, 15 real demonstrations roughly doubled success over simulated ones on two harder tasks, with no clear gain on two easier ones <Cite id="rialto-2024" /> |
+| PolaRiS (2025) | Test environments from short video scans | Tracks real generalist-policy performance better than the simulated [LIBERO benchmark](/data-hardware/robot-benchmarks/) <Cite id="polaris-2025" /> |
 | Soft-body splats (2025) | Deformable twins from real videos | Simulated rollouts correlate strongly with real ones <Cite id="softbody-splat-eval-2025" /> |
 | SimFoundry (2026) | Automated scene generation | 0.911 mean correlation with real results, 7 tasks, 5 policy types <Cite id="simfoundry-2026" /> |
-| PyRUA-DataFarm (2026) | Simulated motions rendered to match a real kitchen | 87 of 100 physical attempts under a new tablecloth and colored light; 21 of 100 with randomized textures <Cite id="pyrua-datafarm-2026" /> |
+| PyRUA-DataFarm (2026) | Simulated motions rendered to match a real tabletop | 87 of 100 physical attempts under a new tablecloth and colored light; 21 of 100 with randomized textures <Cite id="pyrua-datafarm-2026" /> |
 | TwinScaler (2026) | Physics fitted to recorded actions | 75 of 80 held-out replays; 77.19% physical success over eight tasks <Cite id="twinscaler-2026" /> |
 | ZeroBot (2026) | Meshes from a single image | 87% real success after 119 seconds of training on average <Cite id="zerobot-2026" /> |
-| AutoRSR (2026) | Assets from scanned workspaces | 73.3 to 86.7% real success, comparable to π0.5 on 150 demonstrations <Cite id="autorsr-2026" /> |
+| AutoRSR (2026) | Assets from scanned workspaces | 73.3 to 86.7% real success on three tasks, within 10 points of the same policy trained on 150 teleoperated demonstrations per task <Cite id="autorsr-2026" /> |
 | RoboRender (2026) | Photorealistic video from simulated trajectories | 71% average, about 3.6 times plain visual randomization <Cite id="roborender-2026" /> |
 | ForceTwin (2026) | Friction and springs of doors and other articulated objects | 87% goal completion on nine object and robot pairs <Cite id="forcetwin-2026" /> |
-| GRAIL (2026) | Generated scenes for humanoids; a CoRL 2026 best-paper finalist <Cite id="nvidia-corl-gr00t-2-2026" /> | 84% real pick-up success on a Unitree G1 <Cite id="grail-2026" /> |
+| GRAIL (2026) | Generated humanoid motions in virtual scenes; a CoRL 2026 best-paper finalist <Cite id="nvidia-corl-gr00t-2-2026" /> | Real Unitree G1 pick-up success: 84% on training objects, 80% on new ones <Cite id="grail-2026" /> |
 
 </RowComparison>
 
-In RoboSimStudio, humans and coding agents edit a simulator's solver, contact model and physical parameters. Agents rebuilt a two-armed sponge wipe from a smartphone video in about an hour, and a policy improved there completed the wipe on the real robot <Cite id="robosimstudio-2026" />.
+In RoboSimStudio, humans and coding agents edit a simulator's solver, contact model and physical parameters. Agents rebuilt a two-armed sponge wipe from a smartphone video in about an hour, and a policy improved there completed it on the real robot. One real run failed when the wipe moved a bar support that the simulation held fixed <Cite id="robosimstudio-2026" />.
 
 ## A digital twin is judged on held-out real measurements
 
@@ -176,9 +176,9 @@ A <Term id="digital-twin">digital twin</Term> is a simulator fitted to one physi
 | Apple-picking rig | 18 held-out pulls on nine branch rigs | Fitting cut force error from 7.86 N to 1.52 N; branch motion error went from 4.2 to 5.0 mm <Cite id="apple-picking-twin-2026" /> |
 | RoboGSim | One ring-toss policy in the twin and on a UR5 | Grasp 100% in both; placement 30% simulated, 90% real <Cite id="robogsim-2024" /> |
 | Kadian et al. | Nine navigation policies in a scanned lab | Sim-real success correlation 0.18, then 0.844 after tuning <Cite id="kadian-2019" /> |
-| World Labs | Policy checkpoints, 2,000 simulated and 100 physical trials each | Same ranking on hardware <Cite id="world-labs-checkpoint-screening-2026" /> |
+| World Labs | Policy checkpoints, 2,000 simulated and 100 physical trials each | Same ranking on hardware for one cube handover task, per World Labs <Cite id="world-labs-checkpoint-screening-2026" /> |
 | CAST | 64 recorded movements that succeeded in simulation | 19 failed on the physical arm <Cite id="cast-curation-2026" /> |
-| DexFaith | 224 grasp replays against the filmed object's path | 75 within 10 cm, 6 within 3 cm <Cite id="dexfaith-2026" /> |
+| DexFaith | 224 simulated grasp replays against the filmed object's path | 75 passed at a 10 cm limit and 6 at 3 cm, with rotation and lift also checked <Cite id="dexfaith-2026" /> |
 
 <ScannedTwinCheck className="my-6" />
 
@@ -187,7 +187,7 @@ A <Term id="digital-twin">digital twin</Term> is a simulator fitted to one physi
 
 Co-training mixes simulated and real demonstrations. On six tasks with a Panda arm and a GR-1 humanoid, average physical success rose from 45.3% with real demonstrations alone to 83.2% with both. Closing the Panda's door went from 10% to 100% <Cite id="sim-real-cotraining-2025" />.
 
-Adding simulated RL to the same mix raised mean physical success on four tasks from 40.0% to 64.0% for OpenVLA and from 45.9% to 66.1% for π0.5 <Cite id="rl-co-2026" />. Learned features align across simulation and hardware yet still encode which domain an example came from <Cite id="lei-cotraining-2026" />.
+In a separate study, adding simulated RL to such a mix raised mean physical success on four tasks. OpenVLA went from 40.0% to 64.0% and π0.5 from 45.9% to 66.1% <Cite id="rl-co-2026" />. In co-trained policies, learned features align across simulation and hardware yet still encode which domain an example came from <Cite id="lei-cotraining-2026" />.
 
 <RowComparison>
 
@@ -197,7 +197,7 @@ Adding simulated RL to the same mix raised mean physical success on four tasks f
 | Simulation-aware updates and an action integrator | IndustReal | Assembly transferred to hardware <Cite id="industreal-2023" /> |
 | An identified motor-energy model | Bjelonic et al. | Three main and ten further legged robots, no dynamics randomization <Cite id="bjelonic-sim2real-2025" /> |
 | High-frequency control and targeted randomization | DeepMind soccer humanoid | Real robots recovered from falls in 63% less time than the scripted controller <Cite id="haarnoja-soccer-2023" /> |
-| Actuators shaped to act like the simulator's | Actuator reality shaping | A seven-joint arm reached targets more accurately <Cite id="actuator-reality-shaping-2026" /> |
+| Actuators shaped to act like the simulator's | Actuator reality shaping | A seven-joint arm followed its simulated path more closely than under factory motor control <Cite id="actuator-reality-shaping-2026" /> |
 | Joint gains picked from actuator models | ZEST | Skills onto Atlas zero-shot <Cite id="zest-2026" /> |
 | A model that matches the hardware | Atlas | Fewer fidelity issues, per Boston Dynamics <Cite id="bd-atlas-hard-work-2026" /> |
 
