@@ -6,7 +6,7 @@ slug: warehouse-robots
 order: 13
 status: published
 datePublished: "2026-12-19"
-lastReviewed: "2026-12-19"
+lastReviewed: "2026-12-25"
 citations:
   - kiva-coordination-2007
   - warehouse-codesign-2023
@@ -21,7 +21,8 @@ citations:
   - lifelong-mapd-2017
   - capacitated-mapd-2021
   - warehouse-adaptive-2022
-  - online-logistics-2025
+  - amr-intralogistics-review-2021
+  - amazon-robot-fleet-2026
   - mapf-definitions-2019
   - warehouse-dynamics-2024
   - warehouse-rhcr-2020
@@ -105,7 +106,9 @@ At Bleckmann, goods picked from storage still need sorting into customer orders 
 
 ## Who gets the aisle?
 
-Real orders arrive throughout the shift. A robot may carry several loads or need to return a shelf before taking another job <Cite id="lifelong-mapd-2017" /> <Cite id="capacitated-mapd-2021" /> <Cite id="warehouse-adaptive-2022" />. A dispatcher that can see the queue at the aisle can factor the wait into its choice of robot <Cite id="online-logistics-2025" />.
+Real orders arrive throughout the shift. A robot may carry several loads or need to return a shelf before taking another job <Cite id="lifelong-mapd-2017" /> <Cite id="capacitated-mapd-2021" /> <Cite id="warehouse-adaptive-2022" />. A dispatcher that can see the queue at the aisle can factor the wait into its choice of robot <Cite id="capacitated-mapd-2021" />.
+
+A conventional automated guided vehicle (AGV) follows fixed paths, while an <Term id="autonomous-mobile-robot">autonomous mobile robot</Term> (AMR) plans its own <Cite id="amr-intralogistics-review-2021" />. Amazon says Proteus is an AMR that uses sensors to avoid objects in its way <Cite id="amazon-robot-fleet-2026" />.
 
 [Motion planning](/classical/motion-planning/) for one robot leaves a question open. Can two robots use their paths at the same time? **Multi-agent path finding** checks for conflicts such as two robots trying to swap places through the same narrow opening <Cite id="mapf-definitions-2019" />. A loaded vehicle needs time to turn and stop <Cite id="warehouse-dynamics-2024" />.
 
@@ -115,7 +118,7 @@ One approach resolves conflicts for a short time ahead, then plans again as jobs
 
 In the open-source Open-RMF system, fleets bid for work. An adapter translates instructions into commands for each fleet <Cite id="rmf-task-dispatch" /> <Cite id="rmf-adapter" />. The traffic schedule records where robots intend to be. If a delay creates a conflict, the fleet managers can negotiate new routes or times <Cite id="rmf-traffic" />.
 
-A charger can have a queue too. Sending every robot to charge at the same battery level can leave orders waiting. Some schedulers use incoming demand to choose when to charge <Cite id="warehouse-battery-2026" />. Others include competition for plugs and the cost of battery wear <Cite id="warehouse-charging-2026" />.
+A charger can have a queue too. Sending every robot to charge at the same battery level can leave orders waiting. One scheduler tested in simulation weighs battery level, charger queues and the distance to the next order before sending a robot to charge <Cite id="warehouse-battery-2026" />. Another also counts the cost of battery wear <Cite id="warehouse-charging-2026" />.
 
 <span id="forklift-routes" />
 ## Changing the routes
@@ -133,10 +136,10 @@ Read down one column. For the first mix, routing alone added 258.7 tasks an hour
 <span id="warehouse-agents" />
 ## Can an AI agent improve dispatch?
 
-Elad Gil expects more use of AI in planning and process management in 2027 <Cite id="gil-2027-forecast-2026" />. In warehouse research, [coding agents](/frontier/agentic-robotics/) already write and test rules before a shift.
+Elad Gil expects more use of AI in planning and process management in 2027 <Cite id="gil-2027-forecast-2026" />. In warehouse research, [coding agents](/frontier/agentic-robotics/) already write and test rules in simulation.
 
-A planner can steer traffic away from a busy aisle by assigning a higher cost to entering it <Cite id="warehouse-guidance-2024" />. In AutoGGO, a language model wrote code to set costs for moves and waits. The best methods beat the previous approach on five of six simulated maps. The researchers counted goals reached per time step <Cite id="warehouse-autoggo-2026" />.
+A planner can steer traffic away from a busy aisle by assigning a higher cost to entering it <Cite id="warehouse-guidance-2024" />. In AutoGGO, a language model wrote code to set costs for moves and waits. The best methods beat two earlier ones on five of six simulated maps, one of them a warehouse. The researchers counted goals reached per time step <Cite id="warehouse-autoggo-2026" />.
 
 In Late Autumn, six runs produced six versions of the software for one simulated warehouse. With inbound and outbound work evenly split, throughput rose 22% to 60% over the original. When 80% of the work went outbound, traffic converged on eight station lanes. Four versions gained 3% to 10% and two lost 6% against the original on that workload <Cite id="late-autumn-2026" />.
 
-The League of Robot Runners publishes a simulator for testing planners <Cite id="robot-runners-starter-2026" />. A useful comparison keeps the fleet and floor fixed, then changes the order mix. Check the scale too. In *Deploying Ten Thousand Robots*, the largest maps had 10,000 simulated agents. The mock warehouse test used ten physical robots and 100 virtual ones <Cite id="warehouse-imitation-2024" />.
+The League of Robot Runners publishes a simulator for testing planners <Cite id="robot-runners-starter-2026" />. A useful comparison keeps the fleet and floor fixed, then changes the order mix. Check the scale too. In *Deploying Ten Thousand Robots*, the largest maps had 10,000 simulated agents. The mock warehouse tests ran ten physical robots and, separately, 100 virtual ones <Cite id="warehouse-imitation-2024" />.
