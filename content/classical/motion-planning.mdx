@@ -5,19 +5,19 @@ domain: classical
 slug: motion-planning
 order: 2
 status: published
-lastReviewed: "2026-12-16"
+lastReviewed: "2026-12-25"
 citations:
   - lozano-perez-1983
   - kavraki-1996
   - lavalle-1998
   - lavalle-kuffner-2001
+  - smac-planner-2024
   - karaman-frazzoli-2011
   - gammell-2014
   - ratliff-2009
   - schulman-2013
   - lavalle-2006
   - ompl-2012
-  - solovey-complexity-2020
   - mcvamp-2026
   - rrt-connect-2000
   - orthey-review-2023
@@ -43,7 +43,9 @@ citations:
   - totg-2012
   - ruckig-2021
   - curobo-v2-2026
+  - curobo-v2-fast-2026
   - neural-motion-planner-survey-2026
+  - moma-nmp-2026
   - ariadne-2026
   - prismplan-2026
   - revamp-2026
@@ -81,9 +83,9 @@ Motion planning computes a collision-free motion from a robot's current posture 
 
 A configuration $q$ holds all joint values as one point in <Term id="configuration-space">configuration space</Term>, so a seven-joint arm is a point in 7 dimensions. Colliding configurations form $\mathcal{C}_{obs}$; the rest form free space $\mathcal{C}_{free} = \mathcal{C} \setminus \mathcal{C}_{obs}$. A collision-free path stays in free space <Cite id="lozano-perez-1983" />.
 
-Deciding whether a path exists, the generalized mover's problem, is PSPACE-hard <Cite id="reif-1979" />, even with unbounded <Term id="degrees-of-freedom">degrees of freedom</Term> in its basic form <Cite id="lavalle-2006" />. Canny's roadmap reduces the search to a network of curves <Cite id="solovey-complexity-2020" />. Sampling planners skip exact representation and query a collision checker instead <Cite id="lavalle-2006" />.
+Deciding whether a path exists, the generalized mover's problem, is PSPACE-hard <Cite id="reif-1979" /> because the number of <Term id="degrees-of-freedom">degrees of freedom</Term> is unbounded <Cite id="lavalle-2006" />. Canny's roadmap reduces the search to a network of curves <Cite id="lavalle-2006" />. Sampling planners skip exact representation and query a collision checker instead <Cite id="lavalle-2006" />.
 
-Postures that hold a tray level form a tiny subset that random sampling rarely hits <Cite id="kingston-constraints-2018" />. MCVAMP projects many samples onto it at once with CPU vector instructions <Cite id="mcvamp-2026" />, and ReVAMP samples it directly through analytic inverse kinematics <Cite id="revamp-2026" />.
+Postures that hold a tray level form a tiny subset that random sampling rarely hits <Cite id="kingston-constraints-2018" />. McVAMP projects several samples onto it at once with CPU vector instructions <Cite id="mcvamp-2026" />, and ReVAMP samples it directly through analytic inverse kinematics <Cite id="revamp-2026" />.
 
 ## Sampling planners grow graphs through free space
 
@@ -93,16 +95,16 @@ A probabilistic roadmap (PRM) samples free postures into a graph once and answer
 
 RRT-Connect grows trees from start and goal until they meet <Cite id="rrt-connect-2000" />. It led a 2023 comparison on six manipulation problems <Cite id="orthey-review-2023" />. These planners are probabilistically complete: if a path exists, the chance of finding it approaches one <Cite id="karaman-frazzoli-2011" />. OMPL implements the common ones <Cite id="ompl-2012" /> <Cite id="ompl-2-2026" />.
 
-A kinodynamic RRT extends with controls and vehicle dynamics, so a car never meets a turn too fast to take <Cite id="lavalle-kuffner-2001" />.
+A kinodynamic RRT extends with controls and vehicle dynamics, so a car never meets a turn too fast to take <Cite id="lavalle-kuffner-2001" />. With few dimensions to plan in, commercial mobile robots often search a [grid map](/classical/scene-representation/#mobile-robots-navigate-on-costmaps) instead, using Dijkstra's algorithm or A\* <Cite id="smac-planner-2024" />. A\* usually checks fewer cells by estimating the cost to the goal <Cite id="lavalle-2006" />.
 
 <span id="parallel-hardware-keeps-sampling-ahead" />
 
-Collision checks and kinematics dominate run time and parallelize well. GPU sampling solved about 90% of feasible 14-joint dual-arm problems in 2 seconds; no search or optimization planner solved a third <Cite id="prismplan-2026" />.
+Collision checks and kinematics dominate run time and parallelize well. The GPU planner pRRTC solved about 90% of feasible 14-joint dual-arm problems within 2 seconds. On the same hardware, none of five other sampling, search or optimization planners solved a third <Cite id="prismplan-2026" />.
 
 | Planner | Hardware | Reported result |
 | --- | --- | --- |
 | VAMP (2023) | CPU vector instructions | Speedups over 500x on 7 to 14 joint robots <Cite id="vamp-2023" />; an OMPL backend at up to 25 kHz <Cite id="ompl-release-notes-2026" /> |
-| pRRTC (2025) | GPU, parallel tree growth and collision checks <Cite id="prrtc-2025" /> | 98% of Panda problems in PrismPlan's 2-second test <Cite id="prismplan-2026" /> |
+| pRRTC (2025) | GPU, parallel tree growth and collision checks <Cite id="prrtc-2025" /> | 98% of Panda problems, every feasible one, in PrismPlan's 2-second test <Cite id="prismplan-2026" /> |
 | ReVAMP (2026) | CPU vector instructions | Constrained plans in microseconds to milliseconds, up to 20 dimensions <Cite id="revamp-2026" /> |
 | VAMP multi-robot (2026) | CPU vector instructions | Sub-second median runtimes with four Panda arms <Cite id="va-mrmp-2026" /> |
 | cuRobo (2023) | GPU | Hard problems in 50 ms on average, 60 times faster than prior trajectory optimization <Cite id="curobo-2023" /> |
@@ -121,7 +123,7 @@ with $n$ nodes, dimension $d$, maximum step $\eta$ and a constant $\gamma$ set b
 | --- | --- |
 | FMT\* (2013) | Grows a tree over a fixed batch of samples in cost order <Cite id="fmt-star-2013" /> |
 | Informed RRT\* (2014) | After a first solution, samples only the ellipsoid that could hold a shorter path <Cite id="gammell-2014" /> |
-| BIT\* (2017) | Orders batches of candidate connections by the cost they could give <Cite id="bit-star-2017" /> |
+| BIT\* (2015) | Orders batches of candidate connections by the cost they could give <Cite id="bit-star-2017" /> |
 | AO-RRT-Connect (2025) | Adds asymptotic optimality to RRT-Connect, keeping its fast first answer <Cite id="aorrtc-2025" /> |
 
 ## Trajectory optimization pushes a whole motion clear
@@ -136,11 +138,11 @@ $$
 
 On six joints of a Barrett WAM arm, CHOMP succeeded in 99 of 105 test cases <Cite id="ratliff-2009" />. STOMP needs no gradient and updates from the costs of noisy variations <Cite id="stomp-2011" />.
 
-TrajOpt solves a sequence of convex problems in a trust region, raising penalties until hard constraints hold. Its collision penalty $\max(d_{\mathrm{safe}}-\operatorname{sd},\,0)$ covers the swept volume between waypoints <Cite id="schulman-2013" />. It later planned motions for Atlas <Cite id="trajopt-ijrr-2014" />.
+TrajOpt solves a sequence of convex problems in a trust region, raising penalties until hard constraints hold. Its collision penalty $\max(d_{\mathrm{safe}}-\operatorname{sd},\,0)$ covers the swept volume between waypoints <Cite id="schulman-2013" />. It also planned walking for a simulated Atlas <Cite id="trajopt-ijrr-2014" />.
 
 <Image id="atlas-vrc-simulation-2013" />
 
-The 2013 benchmark had 198 PR2 arm problems and 96 full-body problems. With one initial guess TrajOpt solved fewer arm problems than either OMPL planner; with several it solved the most <Cite id="schulman-2013" />.
+TrajOpt's 2013 benchmark had 198 PR2 arm problems and 96 full-body problems. With one initial guess TrajOpt solved fewer arm problems than either OMPL planner; with several it solved the most <Cite id="schulman-2013" />.
 
 <TrajOptArmTable className="my-6" />
 
@@ -148,16 +150,22 @@ The 2013 benchmark had 198 PR2 arm problems and 96 full-body problems. With one 
 
 <span id="a-plan-is-only-as-safe-as-its-execution" />
 
-Deployed systems usually sample a feasible path, then shorten it by shortcutting <Cite id="hauser-shortcut-2010" />. Time-Optimal Trajectory Generation assigns the fastest timing within velocity and acceleration limits <Cite id="totg-2012" />, as MoveIt 2 recommends <Cite id="moveit-trajectory-processing-2026" />. Ruckig adds jerk limits <Cite id="ruckig-2021" /> <Cite id="moveit-time-parameterization-2026" />. Under a 3 kg payload, cuRoboV2 executed 99.7% of motions against 72 to 77% for baselines <Cite id="curobo-v2-2026" />.
+Sampled paths are jerky, so they are commonly smoothed by shortcutting, which swaps stretches for shorter collision-free segments <Cite id="hauser-shortcut-2010" />. Time-Optimal Trajectory Generation assigns the fastest timing within velocity and acceleration limits <Cite id="totg-2012" />, as MoveIt 2 recommends <Cite id="moveit-trajectory-processing-2026" />. Ruckig adds jerk limits <Cite id="ruckig-2021" /> <Cite id="moveit-time-parameterization-2026" />.
+
+In NVIDIA's own test with a 3 kg payload, cuRoboV2 planned within torque limits on 99.7% of 2,600 problems. Planners that ignore torque managed 72 to 77% <Cite id="curobo-v2-2026" />. When a later NVIDIA test retimed their paths to respect torque, cuRobo matched cuRoboV2 at 96% and VAMP reached 93%. At 5 kg both fell below 80%, against 92% for cuRoboV2 <Cite id="curobo-v2-fast-2026" />.
 
 ## Learned planners trade guarantees for speed
 
-Motion Policy Networks trained on over 3 million problems in over 500,000 environments <Cite id="mpinets-2022" />. Neural planners still often fail in unseen settings <Cite id="neural-motion-planner-survey-2026" />. Deep Reactive Policy generated 10 million expert trajectories with cuRobo <Cite id="deep-reactive-policy-2025" />. Trained per scene on valid postures alone, Ariadne averaged 53.3% success against 44.7% for RRT on two seven-joint arms <Cite id="ariadne-2026" />.
+Motion Policy Networks trained on over 3 million problems in over 500,000 environments <Cite id="mpinets-2022" />. Deep Reactive Policy generated 10 million expert trajectories with cuRobo <Cite id="deep-reactive-policy-2025" />. Trained per scene on collision-free <Term id="end-effector">end-effector</Term> poses alone, Ariadne averaged 53.3% success against 44.7% for RRT in a benchmark with two seven-joint arms <Cite id="ariadne-2026" />.
+
+Neural planners often struggle outside their training data <Cite id="neural-motion-planner-survey-2026" />. In ten unseen real scenes, MoMa-NMP, a planner for a mobile arm, replanned as it moved and succeeded in 62 of 80 trials. Planning once, cuRobo succeeded in 23. But MoMa-NMP often hit unfamiliar chairs <Cite id="moma-nmp-2026" />.
 
 Reactive planners act on the latest observation. Neural MP predicts motion from the scene <Cite id="neural-mp-2024" />. Model predictive control replans from the latest state <Cite id="mayne-2000" />, and Diffusion Policy executes only the start of each predicted sequence <Cite id="diffusion-policy-2023" />.
 
 ## Navigation is scored by where the robot stops
 
-Under Habitat's 2022 ObjectNav rules, a run succeeds only if the robot calls STOP within 1 m of a visible target object <Cite id="habitat-objectnav-rules-2022" />. Success weighted by Path Length (SPL) scores a failure zero. A success scores the shortest route over the longer of that route and the path traveled <Cite id="nav-metrics-2018" />.
+Under Habitat's 2022 ObjectNav rules, success means calling STOP within 1 m of a target object the robot could see from there by looking around <Cite id="habitat-objectnav-rules-2022" />. Success weighted by Path Length (SPL) scores a failure zero. A success scores the shortest route over the longer of that route and the path traveled <Cite id="nav-metrics-2018" />.
 
-Policies fail at the stop: StopWatch found them passing visible targets or misjudging distance <Cite id="stopwatch-2026" />. On 2,000 simulated HM3D episodes, Frontier-as-Token's multi-frame stop check scored 63.2% success and 0.348 SPL, against 58.4% and 0.312 for a single-frame decision <Cite id="frontier-as-token-2026" />. RoboTHOR pairs physical rooms with simulated twins to test whether policy rankings survive the move to hardware <Cite id="robothor-2020" /> <Cite id="kadian-2019" />.
+Policies fail at the stop: StopWatch found them passing visible targets or misjudging distance <Cite id="stopwatch-2026" />. On 2,000 simulated HM3D episodes, Frontier-as-Token scored 63.2% success and 0.348 SPL. Without its multi-frame stop check and false-target quarantine, it scored 58.4% and 0.312 <Cite id="frontier-as-token-2026" />.
+
+RoboTHOR pairs physical rooms with simulated twins to measure how much performance drops on a real robot <Cite id="robothor-2020" />. A separate test of nine models found that some simulated rankings reverse on hardware <Cite id="kadian-2019" />.
