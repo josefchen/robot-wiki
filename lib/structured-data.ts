@@ -1,7 +1,7 @@
 import type { Company } from '../data/schemas/company.ts';
 import type { GlossaryTerm } from '../data/schemas/glossary.ts';
 import { getCompanyLogo } from '../data/logos.ts';
-import { serializeJsonLd } from './seo.ts';
+import { CONTENT_LICENSE_URL, serializeJsonLd } from './seo.ts';
 import { SITE_DISPLAY_NAME, SITE_URL } from './site.ts';
 
 /**
@@ -137,6 +137,51 @@ export function webPageJsonLd({
     name,
     ...(description ? { description } : {}),
     inLanguage: 'en',
+    isPartOf: WEBSITE_REF,
+  });
+}
+
+/**
+ * A downloadable table as a schema.org Dataset, which is what Google Dataset
+ * Search reads. The page carries it beside its own node, and the
+ * distribution is the CSV the page links to.
+ */
+export function datasetJsonLd({
+  path,
+  csvPath,
+  name,
+  description,
+  dateModified,
+  columns,
+  temporalCoverage,
+}: {
+  path: string;
+  csvPath: string;
+  name: string;
+  description: string;
+  dateModified: string;
+  columns: readonly string[];
+  temporalCoverage?: string;
+}): string {
+  return serializeJsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    '@id': `${SITE_URL}${path}#dataset`,
+    url: `${SITE_URL}${path}`,
+    name,
+    description,
+    dateModified,
+    ...(temporalCoverage ? { temporalCoverage } : {}),
+    variableMeasured: [...columns],
+    inLanguage: 'en',
+    isAccessibleForFree: true,
+    license: CONTENT_LICENSE_URL,
+    creator: { '@id': `${SITE_URL}/#organization`, '@type': 'Organization', name: SITE_DISPLAY_NAME, url: `${SITE_URL}/` },
+    distribution: [{
+      '@type': 'DataDownload',
+      encodingFormat: 'text/csv',
+      contentUrl: `${SITE_URL}${csvPath}`,
+    }],
     isPartOf: WEBSITE_REF,
   });
 }

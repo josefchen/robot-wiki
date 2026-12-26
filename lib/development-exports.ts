@@ -1,4 +1,5 @@
 import { NOW_AS_OF, type Development } from '@/data/now';
+import { toCsv } from '@/lib/csv';
 import { escapeXml, rssFeed } from '@/lib/feed';
 import { developmentId, developmentsNewestFirst } from '@/lib/now';
 import { NOW_PATH, NOW_TITLE } from '@/lib/now-page';
@@ -39,12 +40,6 @@ export function buildDevelopmentsFeed(): string {
   });
 }
 
-function csvField(raw: string): string {
-  // Quoting handles punctuation but doesn't stop a spreadsheet interpreting a formula.
-  const value = /^\s*[=+@-]/u.test(raw) ? "'" + raw : raw;
-  return `"${value.replaceAll('"', '""')}"`;
-}
-
 export function buildDevelopmentsCsv(rows = developmentsNewestFirst()): string {
   // One row per development, even when different sources support different parts of the claim.
   const extraSources = Math.max(0, ...rows.map(row => row.alsoCited?.length ?? 0));
@@ -65,5 +60,5 @@ export function buildDevelopmentsCsv(rows = developmentsNewestFirst()): string {
       }),
     ];
   });
-  return '\uFEFF' + [header, ...records].map(cells => cells.map(csvField).join(',')).join('\r\n') + '\r\n';
+  return toCsv([header, ...records]);
 }
