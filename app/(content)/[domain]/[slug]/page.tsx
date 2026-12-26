@@ -7,6 +7,7 @@ import { ArticleToc } from '@/components/article/article-toc';
 import { CitationNumbersProvider } from '@/components/article/citation-numbers';
 import { ARTICLE_END_HEADINGS, ARTICLE_START_ID, articleOutline } from '@/lib/article-outline';
 import { ArticleEnd } from '@/components/article/article-end';
+import { CiteGuide } from '@/components/article/cite-guide';
 import { MathStylesheet } from '@/components/article/math-stylesheet';
 import { LinkedFrom, SeeAlso } from '@/components/article/article-links';
 import { Breadcrumbs, breadcrumbJsonLd } from '@/components/article/breadcrumbs';
@@ -235,6 +236,7 @@ export default async function ModulePage({ params }: { params: Params }) {
       <SeeAlso entries={seeAlsoEntries} />
       <LinkedFrom entries={linkedFromEntries} />
       <References entries={references} article={{ domain, slug }} />
+      <CiteGuide entry={entry} updated={articleDateModified(domain, slug)} />
       <ArticleEnd entry={entry} />
       {/* KaTeX's stylesheet, on the pages that typeset math only. It renders
           no markup: its stylesheet link is hoisted into the head. */}

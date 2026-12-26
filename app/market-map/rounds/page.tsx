@@ -19,6 +19,7 @@ import {
   ROUNDS_PAGE_PATH,
   ROUNDS_PAGE_SECTIONS,
   ROUNDS_PAGE_TITLE,
+  coverageText,
   investorsLead,
   monthUnconfirmedText,
   roundsLeadSentence,
@@ -28,7 +29,9 @@ import {
 } from '@/lib/rounds-page';
 import { routeSeoProfile } from '@/lib/seo-profiles';
 import { MARKET_SECTION } from '@/lib/site-sections';
-import { webPageJsonLd } from '@/lib/structured-data';
+import { windowStart } from '@/lib/rounds';
+import { ROUNDS_CSV_COLUMNS, ROUNDS_CSV_PATH } from '@/lib/market-exports';
+import { datasetJsonLd, webPageJsonLd } from '@/lib/structured-data';
 
 const profile = routeSeoProfile(ROUNDS_PAGE_PATH);
 
@@ -84,6 +87,20 @@ export default function RecentRoundsPage() {
           }),
         }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: datasetJsonLd({
+            path: ROUNDS_PAGE_PATH,
+            csvPath: ROUNDS_CSV_PATH,
+            name: 'Robotics funding rounds',
+            description: `Robotics funding rounds with amount, currency, valuation, lead investors, status and source. ${coverageText()}`,
+            dateModified: ROUNDS_AS_OF,
+            columns: ROUNDS_CSV_COLUMNS,
+            temporalCoverage: `${windowStart()}/${ROUNDS_AS_OF}`,
+          }),
+        }}
+      />
       {/* Search indexes the header only, as on the market map; the tables
           would return this page for every company name. */}
       <div data-pagefind-body>
@@ -113,6 +130,16 @@ export default function RecentRoundsPage() {
       </Section>
 
       <Section id="rounds" lead={roundsTableLead()}>
+        <p className="mt-3 text-base">
+          <a
+            className="ink-link"
+            data-brand-control-id="control:link-focus"
+            href={ROUNDS_CSV_PATH}
+            download
+          >
+            Download the rounds (CSV)
+          </a>
+        </p>
         <div className="mt-6">
           <RoundsTable />
         </div>

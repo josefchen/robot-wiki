@@ -7,7 +7,8 @@ import { MARKET_MAP_AS_OF } from '@/lib/market-map';
 import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
 import { materialAttributes } from '@/lib/site-materials';
 import { MARKET_SECTION } from '@/lib/site-sections';
-import { marketMapJsonLd } from '@/lib/structured-data';
+import { COMPANIES_CSV_COLUMNS, COMPANIES_CSV_PATH } from '@/lib/market-exports';
+import { datasetJsonLd, marketMapJsonLd } from '@/lib/structured-data';
 import {
   STANDALONE_SEO_DESCRIPTIONS,
   STANDALONE_SEO_TITLES,
@@ -35,6 +36,19 @@ export default function MarketMapPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: marketMapJsonLd(COMPANIES) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: datasetJsonLd({
+            path: '/market-map/',
+            csvPath: COMPANIES_CSV_PATH,
+            name: 'Robotics and embodied-AI companies',
+            description: `${COMPANIES.length} robotics and embodied-AI companies in six segments, each with its status, country, latest disclosed funding round and the sources behind them. Undisclosed values are marked as such.`,
+            dateModified: MARKET_MAP_AS_OF,
+            columns: COMPANIES_CSV_COLUMNS,
+          }),
+        }}
       />
       {/* data-pagefind-body scoped to the heading and the intro, not the
           map: Pagefind excludes every page that declares no body region
@@ -70,7 +84,15 @@ export default function MarketMapPage() {
           </a>
           .
         </p>
-        <p className="mt-3 text-base">
+        <p className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-base">
+          <a
+            className="ink-link"
+            data-brand-control-id="control:link-focus"
+            href={COMPANIES_CSV_PATH}
+            download
+          >
+            Download the companies (CSV)
+          </a>
           <a
             className="ink-link"
             data-brand-control-id="control:link-focus"
