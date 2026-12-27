@@ -120,7 +120,7 @@ For scale, Physical Intelligence found 1 to 20 hours of recordings enough to ada
 
 ## What has to be converted?
 
-Motion comes first. Joint angles that suit one arm put a differently built arm's hand in the wrong place, while the path of the hand can be shared. The figure sends the same stroke both ways.
+Motion comes first. Joint angles that suit one arm put a differently built arm's hand in the wrong place, while the path of the hand can be shared. The figure copies a person's pen stroke to a robot arm both ways.
 
 <HandMotionShare className="my-6" />
 
@@ -130,11 +130,11 @@ Motion comes first. Joint angles that suit one arm put a differently built arm's
 | Meaning of each number | Seven values can be absolute positions, relative positions or velocities <Cite id="open-x-embodiment-2023" /> | One [action space](/manipulation/action-spaces/) for all the data |
 | Gripper | Closed is 1 in LIBERO and 0 in OpenVLA <Cite id="openvla-data-transforms-2024" /> | One sign for closed |
 | Speed | DROID runs at 15 steps a second, UR5e and Franka arms in openpi at 20, ALOHA at 50 <Cite id="openpi-norm-stats-2026" /> | The [frame rate](/data-hardware/robot-data-formats/#six-mistakes-train-without-an-error) of each source |
-| Scaling statistics | openpi's fit only data with the same action definitions <Cite id="openpi-norm-stats-2026" /> | In LeRobot, separate ones for relative actions <Cite id="lerobot-action-representations-2026" /> |
+| Scaling statistics | openpi's fit only data with the same action definitions <Cite id="openpi-norm-stats-2026" /> | New statistics from the converted data; LeRobot needs separate ones for relative actions <Cite id="lerobot-action-representations-2026" /> |
 | Camera and gripper shape | UMI needs a matching pair on the new arm, which must also reach the recorded poses <Cite id="umi-2024" /> | The same hardware, or edited images |
 | How the robot looks | Policies see a different arm | Mirage swaps the new robot for a familiar one in live images <Cite id="mirage-2024" />; Shadow covers it with a composite mask <Cite id="shadow-2025" />; RoVi-Aug trains on synthesized robots and views, for up to 30% higher success <Cite id="rovi-aug-2024" /> |
 
-The chosen model decides the target format. openpi's π0 base models, for example, expect joint angles in fixed positions <Cite id="openpi-norm-stats-2026" />.
+The chosen model decides the target format. openpi's π0 base models, for example, expect joint angles in fixed positions <Cite id="openpi-norm-stats-2026" />, so a hand path must be turned back into the new arm's joint angles.
 
 As a first check, OpenVLA's authors advise replaying a recorded demonstration on the robot <Cite id="openvla-readme-2026" />. That moves a real arm, so begin with one slow move <Cite id="inspect-robots-so101-repo" />, an emergency stop within reach <Cite id="inspect-robots-rig-reference-2026" /> and [people out of the way](/frontier/safety-and-assurance/).
 
@@ -150,7 +150,7 @@ Open datasets such as DROID <Cite id="droid-2024" /> and BridgeData V2 <Cite id=
 
 ## Which cross-embodiment models can be downloaded?
 
-All six below can. MIT and Apache 2.0 let a company use, change and sell the code if it keeps the license notice <Cite id="octo-mit-license-2023" />; Apache also asks for a note in changed files <Cite id="praxis-1-license-2026" />. The weights' own download pages may add terms.
+All six below can. MIT and Apache 2.0 let a company use, change and sell the code if it keeps the license notice <Cite id="octo-mit-license-2023" />; Apache also asks for a note in changed files <Cite id="praxis-1-license-2026" />. The weights' own download pages may add terms. LAP builds on openpi <Cite id="lap-repo-2026" />, so π0.5's [open license question](/manipulation/pi-line/#what-license-covers-the-weights) may reach it too.
 
 | Model | How it shares actions | Size | Code license |
 | --- | --- | --- | --- |
@@ -175,11 +175,13 @@ LEGATO shares a tool instead of a body. A person holds a gripper with two camera
 | Put a cup on a shelf | 13 of 20 |
 | Put a ladle away | 14 of 20 |
 
-The robot-to-robot test ran in simulation. Taught with 150 lid-closing demonstrations each, the Panda and Google Robot policies did better on another body than on their own <Cite id="legato-2025" />. LEGATO's training rule lowers success on the training body and raises it on others. Taught with a free-floating gripper, it closed the lid in about 76% of 50 tries with that gripper and 80 to 96% on four robots. Shelving a cup went from 84% to between 48 and 88% <Cite id="legato-appendix-2025" />.
+The robot-to-robot test ran in simulation. Taught with 150 lid-closing demonstrations each, the Panda and Google Robot policies did better on another body than on their own <Cite id="legato-2025" />. LEGATO's training rule usually lowers success on the training body and raises it on others. Taught with a free-floating gripper, it closed the lid in about 76% of 50 tries with that gripper and 80 to 96% on four robots. Shelving a cup went from 84% to between 48 and 88% <Cite id="legato-appendix-2025" />.
 
 <span id="motion-transfer-one-checkpoint-three-robots" />
 
 ## How do Gemini and GR00T move between bodies?
+
+Gemini runs one model on several bodies; GR00T shares relative hand motion.
 
 | Model | How it moves between bodies |
 | --- | --- |
@@ -207,7 +209,7 @@ In part. It can cut the robot recordings a task needs, and Phantom used none. Mo
 | π0.5 <Cite id="pi05-2025" /> with human data <Cite id="human-to-robot-emergence-2025" /> | 3D hand positions as actions, plus task-relevant robot data | About twice the performance on four tests where the home, objects or task appeared only in human data <Cite id="pi-human-to-robot-2025" /> |
 | GEN-1 <Cite id="generalist-gen1-2026" /> | Over half a million hours from wearables | Adapts with about one hour of robot data for each task shown |
 | Helix 2.5 <Cite id="helix-2-5-2026" /> | Human-video pretraining, same task fine-tuning | From 9% to 56% in 30 unseen homes |
-| GR00T 2 <Cite id="gr00t-2-2026" /> | 402,730 hours of first-person video, 23,500 of robot teleoperation and 10,184 from UMI grippers; the video was filtered from the million-hour Human-1M, with 100,000 hours open <Cite id="human-1m-100k-2026" /> | Shown the task only by people in gloves, a robot lined a funnel in 65% of tries. Shown only by a UMI gripper, a YAM arm sorted 86% of objects, against 28% for GR00T 1.7 and 0% for π0.5. Both policies also trained on other tasks on their own robot |
+| GR00T 2 <Cite id="gr00t-2-2026" /> | 402,730 hours of first-person video, 23,500 of robot teleoperation and 10,184 from UMI grippers; the video was filtered from the million-hour Human-1M, with 100,000 hours open <Cite id="human-1m-100k-2026" /> | Shown the task only by people in gloves, a robot lined a funnel in 65% of tries. Shown only by a UMI gripper, a YAM arm sorted 86% of objects, against 28% for GR00T 1.7 and 0% for π0.5. Both GR00T 2 policies also trained on their own robot's recordings of other tasks |
 | EgoScale <Cite id="egoscale-2026" /> | <Term id="retargeting">Retargets</Term> 21 hand points to the 22-joint Sharpa hand | Works best with a middle stage on matched human and robot data |
 | Morphometric Imitation <Cite id="morphometric-imitation-2026" /> | Retargets hand-object motion to other [hand shapes](/frontier/dexterity/), then refines it with RL | 89.3% on the Sharpa hand over 300 real tries |
 | EgoMimic <Cite id="egomimic-2024" /> | Tracked hand positions, with the same glasses for the human view and the robot's main camera | Shirt folding rose from 73% to 88% over 40 tries |
@@ -233,6 +235,8 @@ A latent action is a learned code for the change between two video frames.
 | LAC-WM <Cite id="lac-wm-2026" /> | A world model on shared latent actions picks a VLA's chunks: 92.0% on five unseen simulated LIBERO tasks <Cite id="libero-2023" />, against 82.4% with explicit actions |
 
 ## Where does transfer fail?
+
+Each row is one measured failure.
 
 | What goes wrong | Evidence |
 | --- | --- |

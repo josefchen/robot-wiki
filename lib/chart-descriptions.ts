@@ -629,7 +629,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/action-tokenization.tsx',
     route: '/manipulation/vla-models/',
     quantityNames: ['bin', 'action'],
-    text: 'At moment 8 the forward/back action command -0.0561 falls in bin 120. The decoder uses the bin centre, -0.0586, a change of -0.0025 from the command. The 256 bins span -1 to 1 in equal widths.',
+    text: 'At moment 8 the forward/back action command -0.0561 falls in bin 120. The decoder uses the bin center, -0.0586, a change of -0.0025 from the command. The 256 bins span -1 to 1 in equal widths.',
   },
   {
     component: 'FlowMatchingTrajectory',

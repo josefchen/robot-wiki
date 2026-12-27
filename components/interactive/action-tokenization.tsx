@@ -102,7 +102,7 @@ const WIDTH_STRIP = CHART_VIEW_WIDTH;
 const STRIP_LEFT = 10;
 const STRIP_W = 320;
 const STRIP_H = 16;
-/** Notches shown in the close-up, centred on the assigned one where the range allows. */
+/** Notches shown in the close-up, centered on the assigned one where the range allows. */
 const ZOOM_BINS = DETAIL_NOTCHES;
 
 /** Round to 2 decimals so SSR HTML and client hydration serialize identically. */
@@ -473,7 +473,7 @@ export function ActionTokenization({
             {AFTER_RUNS.map((run, index) => renderRun(run, `after-${index}`))}
           </IsoFigure>
           <div className="mt-3 font-sans text-sm text-text-dim" data-testid="tok-detail-intro">
-            The needle shows the {gloss} command, {command}. The decoder reads the slot centre, about {center.toFixed(4)} on the same scale.
+            The needle shows the {gloss} command, {command}. The decoder reads the slot center, about {center.toFixed(4)} on the same scale.
           </div>
           <IsoFigure
             width={DETAIL_WIDTH}
@@ -540,7 +540,7 @@ export function ActionTokenization({
           <p>
             Each rack divides the range from {VALUE_MIN} to {VALUE_MAX} into {BIN_COUNT} equal bins. To find the word number,
             add 1 to the command, multiply by {BIN_COUNT / 2} and round down. The upper endpoint uses word {BIN_COUNT - 1}.
-            At moment {moment}, the {gloss} command {command} becomes token {token}. The decoder takes the centre of that bin,
+            At moment {moment}, the {gloss} command {command} becomes token {token}. The decoder takes the center of that bin,
             {' '}<span data-testid="tok-error-readout">{center.toFixed(4)}, a change of {signedChange} from the command</span>.
             Both decoder readings are rounded to four decimal places.
           </p>
@@ -566,7 +566,7 @@ export function ActionTokenization({
             form="state"
             open
             summary="Current bin assignment"
-            description={`At moment ${moment} the ${gloss} action command ${command} falls in bin ${bin}. The decoder uses the bin centre, ${center.toFixed(4)}, a change of ${signedChange} from the command. The ${BIN_COUNT} bins span ${VALUE_MIN} to ${VALUE_MAX} in equal widths.`}
+            description={`At moment ${moment} the ${gloss} action command ${command} falls in bin ${bin}. The decoder uses the bin center, ${center.toFixed(4)}, a change of ${signedChange} from the command. The ${BIN_COUNT} bins span ${VALUE_MIN} to ${VALUE_MAX} in equal widths.`}
             states={[
               { label: 'moment', value: `${moment} of ${CHUNK_STEPS}` },
               { label: 'motion', value: gloss },
