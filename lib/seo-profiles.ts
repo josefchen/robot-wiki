@@ -149,6 +149,12 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     description: 'Isaac Lab trains robot policies in thousands of simulated copies. How it differs from Isaac Sim and MuJoCo, what 3.1 changes, and what it needs.',
     queries: ['isaac lab', 'isaac lab vs mujoco', 'isaac lab vs isaac sim', 'isaac lab requirements', 'isaac lab 3.1'],
   },
+  '/rl-sim2real/mujoco/': {
+    title: 'MuJoCo 4.2: Install, MJX, Warp and Speed',
+    headTerm: 'MuJoCo',
+    description: 'MuJoCo is a free physics engine for robots. How to install it, how MJX and MuJoCo Warp differ, what version 4 breaks, and how it compares with Isaac Lab.',
+    queries: ['mujoco', 'mujoco vs isaac sim', 'mujoco 4', 'mjx vs mujoco warp', 'is mujoco free', 'mujoco python install'],
+  },
   '/classical/slam-and-localization/': {
     title: 'SLAM and Localization: How Robots Map and Track',
     headTerm: 'SLAM',

@@ -40,6 +40,7 @@ import { WORLD_ACTION_PLAN_DESCRIPTION } from './world-action-plan-times.ts';
 import { SIMULATED_AGAINST_PHYSICAL_DESCRIPTION } from './simulated-against-physical.ts';
 import { HOME_SHIPMENTS_DESCRIPTION } from './home-robot-shipments.ts';
 import { NEWTON_SPEED_DESCRIPTION } from './newton-speed-by-task.ts';
+import { MUJOCO_SPEED_DESCRIPTION } from './mujoco-speed-by-version.ts';
 import { COBOT_CONTACT_SPEED_DESCRIPTION } from './cobot-contact-speed.ts';
 import { GROWTH_DESCRIPTION } from './robotics-growth-2026.ts';
 import { ASTRA_TASKS_DESCRIPTION } from './astra-dexterous-tasks.ts';
@@ -383,6 +384,13 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     route: '/rl-sim2real/isaac-lab/',
     quantityNames: ['training speed', 'tasks'],
     text: NEWTON_SPEED_DESCRIPTION,
+  },
+  {
+    component: 'MujocoSpeedByVersion',
+    file: 'components/interactive/mujoco-speed-by-version.tsx',
+    route: '/rl-sim2real/mujoco/',
+    quantityNames: ['simulation speed', 'scenes'],
+    text: MUJOCO_SPEED_DESCRIPTION,
   },
   {
     component: 'CobotContactSpeed',
