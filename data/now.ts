@@ -807,6 +807,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceUrl: 'https://github.com/isaac-sim/IsaacLab/releases/tag/v3.1.0',
     sourceTitle: 'Isaac Lab 3.1.0 release notes',
     sourceType: 'primary', wording: 'deprecated in 3.1 and scheduled for removal in 3.2',
+    reading: { href: '/rl-sim2real/isaac-lab/#which-isaac-lab-version-is-current', label: 'Which Isaac Lab version is current?' },
   },
   {
     id: 'embodied-refusal', date: '2026-12-18', area: 'models',
