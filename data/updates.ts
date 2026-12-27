@@ -20,7 +20,7 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
-  { date: '2026-12-30', domain: 'manipulation', slug: 'generalist-policies', note: 'Which generalist policies a company can use, and their success rates.' },
+  { date: '2026-12-30', domain: 'manipulation', slug: 'generalist-policies', note: 'Which generalist policies a company can use, and how they do.' },
   { date: '2026-12-30', domain: 'data-hardware', slug: 'data-market', note: 'What 1,000 demonstrations cost to buy or to collect.' },
   { date: '2026-12-30', domain: 'manipulation', slug: 'diffusion-policy', note: 'When to pick Diffusion Policy over ACT or a VLA.' },
   { date: '2026-12-30', domain: 'manipulation', slug: 'realtime-execution', note: 'Why an arm stutters, and which fix to try first.' },
