@@ -1,40 +1,37 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { ChunkSizeCurve } from '@/components/interactive/chunk-size-curve';
+import { ChunkSizeCurve, chunkDuration } from '@/components/interactive/chunk-size-curve';
 import { ACT_CHUNK_FIGURE_URL } from '@/lib/chunk-size';
+import { formatViolation, inspectFigureDocument } from '@/lib/figure-system-check';
 
-describe('ACT results and policy calls', () => {
+describe('ACT results by chunk length', () => {
   it('shows all published settings, with explicit precision and a working source reference', () => {
     render(<ChunkSizeCurve />);
     const evidence = screen.getByRole('table', { name: 'Two simulated tasks, five chunk lengths' });
-    expect(within(evidence).getAllByRole('rowheader').map(h => h.textContent)).toEqual(['1', '10', '100', '200', '400']);
+    expect(within(evidence).getAllByRole('rowheader').map(h => h.textContent)).toEqual([
+      '1 (0.02 second)', '10 (0.2 second)', '100 (2 seconds)', '200 (4 seconds)', '400 (8 seconds)',
+    ]);
     expect(within(evidence).getAllByRole('cell').map(c => c.textContent)).toEqual(['1%', 'About 21%', '44%', 'About 42%', 'About 41%']);
     expect(screen.getByRole('link', { name: 'Zhao and colleagues, figure 9a' })).toHaveAttribute('href', ACT_CHUNK_FIGURE_URL);
   });
 
-  it('changing the number of actions computes calls without inventing a success rate', () => {
-    const { container } = render(<ChunkSizeCurve />);
-    const source = screen.getByRole('table', { name: /five chunk lengths/ });
-    const measurements = source.textContent;
-    const control = screen.getByRole('slider', { name: 'Moves executed per call' });
-    const reading = container.querySelector('[data-figure-readout]');
-    expect(reading).toHaveTextContent('100 moves per call, the robot needs 4 calls');
-    for (const [moves, result] of [[1, '400 calls'], [75, '6 calls'], [400, '1 call.']] as const) {
-      fireEvent.change(control, { target: { value: String(moves) } });
-      expect(reading).toHaveTextContent(result);
-      if (moves === 75) expect(reading).toHaveTextContent('The last call supplies 25 moves');
-      expect(reading).not.toHaveTextContent('%');
-      expect(source.textContent).toBe(measurements);
-    }
+  it('times a chunk at 50 moves a second', () => {
+    expect([1, 50, 100].map(chunkDuration)).toEqual(['0.02 second', '1 second', '2 seconds']);
   });
 
-  it('illustrates a different task length and exposes the entire evidence table before hydration', () => {
-    const markup = renderToStaticMarkup(<ChunkSizeCurve defaultChunkSize={50} episodeSteps={125} />);
-    const page = new DOMParser().parseFromString(markup, 'text/html');
-    expect(page.querySelectorAll('table[data-act-runs] tbody tr')).toHaveLength(5);
-    expect(page.querySelector('[data-figure-readout]')?.textContent).toContain('3 calls. The last call supplies 25 moves.');
-    expect(page.querySelector('input')).toBeNull();
-    expect(page.querySelector('[data-chart-data] tbody tr:last-child')?.textContent).toBeTruthy();
+  it('is static, says when the robot looks again and keeps the policy calls in the method fold', () => {
+    const { container } = render(<ChunkSizeCurve />);
+    expect(container.querySelector('input, button')).toBeNull();
+    expect(container.querySelector('[data-figure-caption]')).toHaveTextContent('played each chunk to its end before looking again');
+    const calls = [...container.querySelectorAll('[data-chart-data] tbody td')].map(cell => cell.textContent);
+    expect(calls).toEqual(['400', '40', '4', '2', '1']);
+  });
+
+  it('passes the figure-system check', () => {
+    const html = `<!doctype html><html><body><main>${renderToStaticMarkup(<ChunkSizeCurve />)}</main></body></html>`;
+    const { figures, violations } = inspectFigureDocument(html, '/manipulation/action-chunking/');
+    expect(figures).toEqual(['chunk-size-curve']);
+    expect(violations.map(formatViolation)).toEqual([]);
   });
 });

@@ -412,7 +412,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/temporal-ensembling.svg',
     alt: 'Three overlapping plans blended into one move; the oldest counts most.',
     caption:
-      'Three chunks issued at t-2, t-1, and t predict the current action. Oldest-to-newest raw weights are 1.00, 0.61, and 0.37 for illustrative m=0.5; divide by their sum before averaging. This emphasizes the reference convention: oldest gets the largest weight. The pinned ACT code uses m=0.01, not 0.5.',
+      'Three overlapping plans predict the same move, and the oldest counts most. This drawing uses steep weights (m = 0.5), which give the plans 50.65%, 30.72% and 18.63%. ACT\'s own code uses m = 0.01, which gives each about a third.',
     sourceName: 'Robot Wiki (original diagram)',
     creator: 'Robot Wiki contributors',
     licence: 'cc-by-4.0',
@@ -1179,7 +1179,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/jetson-agx-orin-auledas-2024.jpg',
     alt: 'An NVIDIA Jetson AGX Orin developer kit, a compact black and silver module with a heat sink, beside its retail box on a white background.',
     caption:
-      'On-robot compute such as the NVIDIA Jetson AGX Orin developer kit sets the hardware wall: a policy that fits a desktop GPU\'s budget can miss the control tick here.',
+      'A robot\'s own computer, such as this NVIDIA Jetson AGX Orin developer kit, usually predicts more slowly than a desktop GPU, so the robot has to keep more moves queued.',
     sourceName: 'Wikimedia Commons',
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:NVidia_Jetson_Orin_AGX.png',

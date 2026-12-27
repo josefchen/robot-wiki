@@ -1,11 +1,11 @@
 ---
 title: "Real-Time Execution"
-description: "How robots keep moving while a policy computes its next actions: where the milliseconds go and how one plan hands over to the next."
+description: "Why a robot arm stutters while its policy computes the next moves, how many moves to keep queued, and which fixes work with ACT, π0.5 and SmolVLA."
 domain: manipulation
 slug: realtime-execution
 order: 10
 status: published
-lastReviewed: "2026-12-24"
+lastReviewed: "2026-12-27"
 citations:
   - anyh-2026
   - act-aloha-2023
@@ -19,7 +19,6 @@ citations:
   - training-time-rtc-2025
   - soft-rtc-2026
   - gr00t-n1-6-2025
-  - bidirectional-decoding-2024
   - lerobot-async-inference-2025
   - smolvla-2025
   - vlash-2025
@@ -30,31 +29,33 @@ citations:
   - rt2-2023
   - openvla-2024
   - openvla-oft-2025
-  - gr00t-n1-2025
   - gemini-robotics-2025
   - helix-2025
-  - nvidia-jetson-thor-available-2025
   - jetson-ai-lab-openpi-thor
   - one-step-diffusion-2024
   - consistency-policy-2024
   - pd-vla-2025
-  - fast-in-slow-2025
   - realtime-expo-ft-2026
   - chronos-policy-2026
   - vla-lagbench-2026
   - vla-hwbench-2026
   - flashrt-pai-2026
   - libero-dynamic-2026
-  - pi-api-beta-2026
   - gr00t-2-2026
-  - pi05-2025
-  - pi0-fast-2025
-  - jetson-thor-2026
   - lerobot-rtc-docs
   - sonic-2025
   - robotwin-2-2025
   - diffusion-policy-2023
   - dash-asynchronous-2026
+  - lerobot-remote-inference-2026
+  - lerobot-policy-support-2026
+  - lerobot-rtc-check-2026
+  - lerobot-rollout-guide-2026
+  - openpi-chunk-broker-2025
+  - act-readme-2024
+  - lerobot-so-follower-config-2026
+  - inspect-robots-rig-reference-2026
+  - rtc-kinetix-code-2025
 seeAlso:
   - "data-hardware/hardware-taxonomy"
   - "manipulation/rl-finetuning"
@@ -64,54 +65,76 @@ seeAlso:
 import { ControlLoopBudget } from '@/components/interactive/control-loop-budget';
 import { ExecutionModes } from '@/components/interactive/execution-modes';
 
-Real-time execution keeps a robot moving while its policy computes the next actions. The controller plays queued commands from an <Term id="action-chunking">action chunk</Term> on its own clock, one every 20 ms at 50 Hz. Meanwhile the policy plans from a newer observation. The new chunk must arrive before the queue runs out <Cite id="real-time-chunking-2025" />.
+Real-time execution keeps a robot moving while its policy predicts the next <Term id="action-chunking">action chunk</Term>. An arm that stutters is often waiting for that chunk. The queue must hold at least delay times control rate: 200 ms at 50 Hz is 10 moves. First ask for the next chunk earlier, then try <Term id="real-time-chunking">real-time chunking</Term>, then retrain for delay.
 
-<Image id="rtc-candle-lighting-2025" />
+## How do I stop the arm stuttering?
+
+<RowComparison>
+
+| Try in this order | What the model needs | In LeRobot 0.7.1 |
+| --- | --- | --- |
+| 1. Ask for the next chunk early | Any model that predicts chunks. Drop the moves that arrive too late. ACT needs temporal ensembling off <Cite id="lerobot-remote-inference-2026" /> | `--inference.type=remote`, even on one computer <Cite id="lerobot-remote-inference-2026" />. ACT and SmolVLA have run on real arms this way. LeRobot lists no such run for π0 or π0.5, and its Diffusion Policy is not supported <Cite id="lerobot-policy-support-2026" /> |
+| 2. Real-time chunking (RTC) | A diffusion or flow model, without retraining. RTC keeps the moves that will play during the wait and fits the rest to them <Cite id="real-time-chunking-2025" /> | `--inference.type=rtc` for π0, π0.5, SmolVLA, GR00T and a few others <Cite id="lerobot-policy-support-2026" />. ACT, Diffusion Policy and π0-FAST are refused <Cite id="lerobot-rtc-check-2026" /> |
+| 3. Train for delay | Retraining with simulated delay <Cite id="training-time-rtc-2025" /> | RTC's `trained` mode, for π0.5 only <Cite id="lerobot-rtc-docs" /> |
+| 4. Predict faster | [Fewer denoising steps](#fewer-denoising-steps-make-faster-chunks), lower precision or a [faster computer](#how-long-does-one-prediction-take). Then test success again, since the output can change | n/a |
+
+</RowComparison>
+
+First check that waiting is the cause. LeRobot stops for each prediction by default, and its status line shows how long they take <Cite id="lerobot-rollout-guide-2026" />. openpi's example client asks only when a chunk is used up <Cite id="openpi-chunk-broker-2025" />. If predictions arrive in time and ACT still jerks or pauses, its author's advice is to train longer <Cite id="act-readme-2024" />.
+
+These changes move a real arm. Test RTC on recorded data first, as LeRobot advises <Cite id="lerobot-rtc-docs" />. Limit each command with `max_relative_target`, which is off by default on the SO-101 <Cite id="lerobot-so-follower-config-2026" />, and keep an emergency stop within reach <Cite id="inspect-robots-rig-reference-2026" />. If moves run out, LeRobot holds the last position for up to a second. It then drives the arm back to its start by default and ends the run <Cite id="lerobot-remote-inference-2026" />, which releases an SO-101's motors <Cite id="lerobot-so-follower-config-2026" />.
+
+## How fast does the model need to be?
+
+It need not beat the 20 ms between two moves. A 50-move chunk at 50 Hz lasts a second, so a 200 ms prediction uses a fifth of it. Two limits matter:
+
+- Queue at least delay × control rate, rounded up. LeRobot goes by the slowest recent prediction and adds one move <Cite id="lerobot-remote-inference-2026" />.
+- Keep the delay to half the chunk or less. The first moves of each new chunk arrive too late, and the rest must cover the next wait. Physical Intelligence's test code keeps the same limit <Cite id="rtc-kinetix-code-2025" />.
 
 <ControlLoopBudget className="my-6" />
 
-<div className="my-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
-  <Stat label="π0.6 per chunk" value="63 ms" note="5 denoising steps, 3 cameras, one H100" accent />
-  <Stat label="π0 on Jetson Thor" value="19 Hz" note="52.57 ms predicted; network excluded" />
-  <Stat label="RTC total delay" value="138.98 ms" note="mobile robot; 108.76 ms static, gaming GPU over wired LAN" />
-</div>
+Count the whole trip. On a mobile robot running π0.5 with RTC, a request took 138.98 ms on average: 96.89 in the model, 21.20 on the network and 11.22 for resizing images <Cite id="real-time-chunking-2025" />.
 
-## Large policies need more than one tick
+<span id="large-policies-need-more-than-one-tick" />
+<span id="onboard-computers-are-the-bottleneck" />
 
-Large policies often take longer than 20 ms to infer, so the robot plays a chunk while the next one is computed <Cite id="real-time-chunking-2025" />. Google reports that Gemini Robotics takes about 250 ms from observation to action chunk, cloud model and onboard decoder together. It still controls the robot at an effective 50 Hz <Cite id="gemini-robotics-2025" />. [GR00T N1](/manipulation/nvidia-gr00t/) runs language at 10 Hz and actions at 120 Hz <Cite id="gr00t-n1-2025" />.
+## How long does one prediction take?
 
-Stale actions cost most when objects move. In VLALagBench simulations, 100 ms of latency cut success at setting a bowl on a moving plate from 71.5% to 40.5%. Success at grasping a moving bowl fell only from 86.5% to 74.0% <Cite id="vla-lagbench-2026" />. On a mobile robot running π0.5 <Cite id="pi05-2025" /> with real-time chunking, the policy took 96.89 ms, image resizing 11.22 ms and the network 21.20 ms <Cite id="real-time-chunking-2025" />.
+| Model | Computer | One prediction | Moves to queue at 50 Hz |
+| --- | --- | --- | --- |
+| π0.5 | Jetson AGX Thor | About 132 ms, or 49 ms at reduced precision <Cite id="jetson-ai-lab-openpi-thor" /> | 7, or 3 |
+| π0.5, 4-bit with FlashRT | Jetson AGX Thor | 20.33 ms in its authors' test <Cite id="flashrt-pai-2026" />, 44.4 ms in VLA-HWBench <Cite id="vla-hwbench-2026" />; 94.04% success on LIBERO-10 <Cite id="flashrt-pai-2026" /> | 2, or 3 |
+| π0, predicted by VLA-Perf | Jetson Thor; H100 | 52.6 ms; 6.2 ms, without network or sensors <Cite id="vla-perf-2026" /> | 3; 1 |
+| π0.6 | H100 | 63 ms <Cite id="pi06-model-card-2025" /> | 4 |
+| π0.7 | H100 | 38 ms for the smallest variant, up to 127 ms with memory and subgoal images <Cite id="pi07-2026" /> | 2 to 7 |
+| GR00T 2 Lightning | Unitree G1's onboard Thor | 124 ms per 1.6-second chunk <Cite id="gr00t-2-2026" />, played by the SONIC controller <Cite id="sonic-2025" /> | 7 |
+| Gemini Robotics | Cloud model, onboard decoder | About 250 ms <Cite id="gemini-robotics-2025" /> | 13 |
+| OpenVLA, 7B parameters | RTX 4090 | About 6 a second, one move each <Cite id="openvla-2024" />; chunks and parallel decoding raised throughput 26 times <Cite id="openvla-oft-2025" /> | n/a |
+| RT-2, 55B parameters | Cloud | 1 to 3 a second, one move each <Cite id="rt2-2023" /> | n/a |
 
-## Onboard computers are the bottleneck
+Design matters more than size. Across 18 open VLAs on Jetson Thor, size explained only 9% of latency differences. Few-step flow models with long chunks kept up with 20 Hz control; token-by-token decoders did not <Cite id="vla-hwbench-2026" />.
 
-VLA-Perf predicts that π0 runs at 19 Hz at most on [Jetson Thor](/data-hardware/robot-computers/) at 16-bit precision <Cite id="vla-perf-2026" />. NVIDIA says Thor has up to 7.5 times the AI compute of Orin <Cite id="jetson-thor-2026" /> <Cite id="nvidia-jetson-thor-available-2025" />.
+A server helps unless the network is slow. VLA-Perf predicts 52.6 ms for π0 on [Jetson Thor](/data-hardware/robot-computers/) and 38.7 ms on an RTX 4090 over WiFi 6, but 55.7 ms over 5G, or 27.8 ms with a data-center B100 <Cite id="vla-perf-2026" />.
 
 <Image id="jetson-agx-orin-auledas-2024" />
 
-| Model | Hardware | Speed |
-| --- | --- | --- |
-| π0, predicted | H100; Jetson Thor | 162.5 and 19.0 per second, without network or sensors <Cite id="vla-perf-2026" /> |
-| π0.5 | Jetson AGX Thor | About 132 ms, or 49 ms at reduced precision <Cite id="jetson-ai-lab-openpi-thor" />; with FlashRT at 4 bits, 20.33 ms in its authors' test <Cite id="flashrt-pai-2026" /> and 44.4 ms in VLA-HWBench <Cite id="vla-hwbench-2026" /> |
-| GR00T 2 Lightning | Unitree G1's onboard Thor | 124 ms per 1.6-second chunk, played at 50 Hz by the SONIC controller <Cite id="sonic-2025" /> <Cite id="gr00t-2-2026" /> |
-| RT-2, 55B parameters | Cloud | 1 to 3 Hz <Cite id="rt2-2023" /> |
-| OpenVLA, 7B parameters | RTX 4090 | About 6 Hz <Cite id="openvla-2024" />; 26 times the throughput with OFT's parallel decoding and eight-action chunks, on an A100 <Cite id="openvla-oft-2025" /> |
-| Fast-in-Slow | RTX 4090 | 21.9 Hz with one action per call; 117.7 Hz in theory with eight <Cite id="fast-in-slow-2025" /> |
+<span id="inpainting-switches-chunks-without-pauses" />
 
-How a model generates actions matters more than its size. Across 18 open VLAs on Jetson Thor, size explained only 9% of latency differences. Few-step flow models with long chunks kept up with 20 Hz control and token-by-token decoders did not <Cite id="vla-hwbench-2026" />. π0.5 quantized to 4 bits keeps 94.04% success on LIBERO-10 on Thor <Cite id="flashrt-pai-2026" />.
+## What does real-time chunking change?
 
-Offloading usually cuts latency unless the network is slow. VLA-Perf predicts that π0 takes 52.6 ms on Jetson Thor and 38.7 ms on an RTX 4090 over WiFi 6. Over 5G it predicts 55.7 ms with the 4090 but 27.8 ms with a data-center B100 <Cite id="vla-perf-2026" />. Physical Intelligence reported connectivity problems with early partners on its cloud API <Cite id="pi-api-beta-2026" />.
-
-## Inpainting switches chunks without pauses
-
-Chunks track demonstrations closely but react late <Cite id="bidirectional-decoding-2024" />. Synchronous execution waits for each new chunk, producing stop-and-go motion unlike the training data <Cite id="real-time-chunking-2025" />. π0 executes 16 or 25 of each 50 predicted actions <Cite id="pi0-2024" />; PI ran π0, π0-FAST <Cite id="pi0-fast-2025" /> and π0.5 synchronously before RTC <Cite id="pi-real-time-chunking-blog-2025" />.
-
-With 20 ms ticks and 200 ms of inference, a plan requested at tick 8 arrives at tick 18. Until then the robot pauses or plays moves it already planned. ACT's <Term id="temporal-ensembling">temporal ensembling</Term> averages overlapping predictions <Cite id="act-aloha-2023" />. <Term id="real-time-chunking">Real-Time Chunking</Term> (RTC) needs no retraining: it freezes the moves that will run during inference and inpaints the rest of the chunk <Cite id="real-time-chunking-2025" /> <Cite id="pi-real-time-chunking-blog-2025" /> <Cite id="lerobot-rtc-docs" />.
+A chunk requested at move 8 arrives at move 18 after a 200 ms wait. The robot can stop until then, which looks unlike its training data <Cite id="real-time-chunking-2025" />. It can play old moves and switch, or average the plans, as ACT's <Term id="temporal-ensembling">temporal ensembling</Term> does <Cite id="act-aloha-2023" />.
 
 <ExecutionModes className="my-6" />
 
-Black and colleagues tested six π0.5 tasks on physical robots. Base delay averaged 108.76 ms on the static setup and 138.98 ms on the mobile one. RTC held task throughput through 200 ms of added delay and lit matches with total delays over 300 ms. Both temporal-ensembling variants triggered protective stops at 100 and 200 ms <Cite id="real-time-chunking-2025" />.
+RTC inpaints: it freezes the moves already under way and fills in the rest to match <Cite id="pi-real-time-chunking-blog-2025" />. It steers a diffusion or flow model's step-by-step denoising <Cite id="lerobot-rtc-docs" />, a process ACT does not have.
+
+Black and colleagues tested it with π0.5 on six real tasks. RTC held its pace with up to 200 ms added and lit matches with total delays over 300 ms. With 100 or 200 ms added, both temporal-ensembling variants triggered the arms' protective stops <Cite id="real-time-chunking-2025" />.
+
+<Image id="rtc-candle-lighting-2025" />
 
 ## Later methods correct for the stale view
+
+Old actions cost most when objects move. In VLALagBench simulations, 100 ms of latency cut success at setting a bowl on a moving plate from 71.5% to 40.5%, and at grasping a moving bowl from 86.5% to 74.0% <Cite id="vla-lagbench-2026" />.
 
 <RowComparison>
 
@@ -127,34 +150,32 @@ Black and colleagues tested six π0.5 tasks on physical robots. Base delay avera
 
 </RowComparison>
 
-Replanning more often helps only while the action queue never empties, a simulated benchmark found <Cite id="libero-dynamic-2026" />.
+Replanning more often helps only while the queue never empties, a simulated benchmark found <Cite id="libero-dynamic-2026" />.
 
 <span id="what-if-the-next-plan-arrives-late" />
 
 ### Longer plans cover longer delays
 
-Fang and colleagues added a fixed delay to a Franka pick-and-place running at 15 moves per second and varied how many moves each plan supplied. AnyH chose the length from the delay; it finished 59 of 60 trials <Cite id="anyh-2026" />. Its rule is twice the moves played during the delay, plus two: 8, 17 and 32 moves at 0.2, 0.5 and 1.0 seconds. A new plan arrives with its first moves already stale, and the rest must cover the next wait <Cite id="anyh-2026" />.
+Fang and colleagues added a fixed delay to a Franka pick-and-place running at 15 moves per second. AnyH chose the length from the delay and finished 59 of 60 trials <Cite id="anyh-2026" />. Its rule is twice the moves played during the delay, plus two <Cite id="anyh-2026" />.
 
 | Moves per plan | 0.2 s added delay | 0.5 s | 1.0 s |
 | --- | --- | --- | --- |
 | Fixed at 8 | 20/20 | 4/20 | 0/20 |
 | Fixed at 16 | 19/20 | 19/20 | 2/20 |
 | Fixed at 32 | 16/20 | 17/20 | 18/20 |
-| Chosen from the delay | 20/20 | 20/20 | 19/20 |
+| Chosen from the delay: 8, 17 or 32 | 20/20 | 20/20 | 19/20 |
 
 <span id="what-if-only-half-the-plan-reaches-the-robot" />
 
 ## Policies can learn to expect delay
 
-Simulating delay during training adds no inference compute. Physical Intelligence found that it beat inpainting at large delays in simulation and matched it on real robots <Cite id="training-time-rtc-2025" />. π0.7 trains with up to 240 ms of delay <Cite id="pi07-2026" />. In simulation, Soft RTC cuts jerk by 9.6% against hard RTC at large delays, while success falls from 73.2% to 70.2% <Cite id="soft-rtc-2026" />.
+Simulating delay during training adds no inference compute. Physical Intelligence found that it beat RTC at large delays in simulation and matched it on real robots <Cite id="training-time-rtc-2025" />. π0.7 trains with up to 240 ms of delay <Cite id="pi07-2026" />, GR00T N1.6 supports RTC in training and at inference <Cite id="gr00t-n1-6-2025" />, and Helix shifts its training inputs by the delay on the robot <Cite id="helix-2025" />. In simulation, Soft RTC cuts jerk by 9.6% against hard RTC at large delays, while success falls from 73.2% to 70.2% <Cite id="soft-rtc-2026" />.
 
-Chronos Policy timestamps observations and actions and randomizes both in training. On a simulated conveyor task with up to 200 ms of delay, it keeps 76.4% success while Diffusion Policy <Cite id="diffusion-policy-2023" /> falls to 1.8% <Cite id="chronos-policy-2026" />. [Real-Time EXPO-FT](/manipulation/rl-finetuning/) adds a fast edit policy that corrects each action from the latest observation. It raised success on four dynamic real tasks from 42% to 97% <Cite id="realtime-expo-ft-2026" />.
-
-GR00T N1.6 supports real-time chunking in training and at inference <Cite id="gr00t-n1-6-2025" />. Helix shifts its training inputs by the delay the controller faces on the robot <Cite id="helix-2025" />.
+Chronos Policy timestamps observations and actions and randomizes both in training. On a simulated conveyor with up to 200 ms of delay, it kept 76.4% success while Diffusion Policy <Cite id="diffusion-policy-2023" /> fell to 1.8% <Cite id="chronos-policy-2026" />. [Real-Time EXPO-FT](/manipulation/rl-finetuning/) corrects each action from the latest observation. It raised success on four dynamic real tasks from 42% to 97% <Cite id="realtime-expo-ft-2026" />.
 
 ## Fewer denoising steps make faster chunks
 
-π0 uses 10 denoising steps per chunk <Cite id="pi0-2024" /> and π0.6 uses 5 <Cite id="pi06-model-card-2025" />. The minimal π0.7 variant takes 38 ms on one H100 <Cite id="pi07-2026" />. Distillation and parallel decoding cut further.
+π0 uses 10 denoising steps per chunk <Cite id="pi0-2024" /> and π0.6 uses 5 <Cite id="pi06-model-card-2025" />. Distillation and parallel decoding cut further.
 
 | Method | Gain |
 | --- | --- |

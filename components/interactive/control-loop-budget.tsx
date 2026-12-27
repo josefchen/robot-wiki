@@ -1,555 +1,240 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useId, useState } from 'react';
+import { FigureStage } from '@/components/motion/figure-frame';
+import {
+  BAR_AXIS_HEIGHT,
+  BAR_PITCH,
+  BAR_ROW,
+  BarAxis,
+  BarGrid,
+  BarPlot,
+  BarRow,
+  DirectLabel,
+  plotShare,
+  roleColour,
+  type BarTick,
+  type ChartRole,
+} from '@/components/motion/chart';
 import { ChartDescription } from '@/components/ui/chart-description';
 import {
   ControlField,
   ControlLabel,
   INSTRUMENT_SLIDER_CLASS,
   InstrumentFigure,
-  InstrumentReadout,
   InstrumentReset,
   PresetGroup,
   SliderEnds,
 } from '@/components/ui/instrument';
-import { AnatomyStage } from '@/components/iso/anatomy-stage';
-import { LiveSolid, writeSolid } from '@/components/iso/live-solid';
-import { Dots, IsoFigure, Line, Solid } from '@/components/iso/react/draw';
-import { asksForStillness, useInView, useLoop } from '@/components/iso/react/live';
-import {
-  BEAT_S,
-  CRANK_PIN,
-  FEELER_PARTS,
-  HEAD_PARTS,
-  HEIGHT,
-  PARTS,
-  PHONE_FIT,
-  RAM_PARTS,
-  RECORD,
-  STILL_T,
-  TOKEN_PARTS,
-  WIDTH,
-  feelerShift,
-  flywheelAt,
-  freshPerSecond,
-  pendulumAt,
-  poseAt,
-  ramShift,
-  readoutOf,
-  recordCount,
-  strokeBeats,
-  tokenPoint,
-  tokenShift,
-  wheelAt,
-  type Part,
-  type Pose,
-} from '@/components/iso/figures/beat-feeder';
-import {
-  CONTROL_HZ,
-  CONTROL_PERIOD_MS,
-  LATENCY_REFERENCES,
-  MAX_PARAMS_B,
-  MIN_PARAMS_B,
-  PI0L_ANCHOR,
-  PI0_ANCHOR,
-  effectiveHz,
-  inferenceMsOnThor,
-  loopCloses,
-  missedTicks,
-} from '@/lib/control-loop';
+import { useHydrated } from '@/components/ui/use-hydrated';
+import { LATENCY_REFERENCES } from '@/lib/control-loop';
+import { MOTION_STAGE } from '@/lib/motion-tokens';
 
 /**
- * ControlLoopBudget: the arm's beat against the time one answer takes,
- * drawn as a beat feeder (components/iso/figures/beat-feeder.ts).
+ * ControlLoopBudget: one prediction set against the length of an action
+ * chunk, on a shared clock. The top row is the chunk being played, one cell
+ * a move; its last moves (the accent) cover the wait. The bar under it is
+ * the prediction. The bottom row is the chunk that prediction returns: the
+ * moves already played while it was computed are outlined, because they
+ * arrive too late to use. The arm keeps moving only while the filled cells
+ * of the bottom row can cover the next wait.
  *
- * A pendulum steps an upright pocket wheel one pocket per beat of the arm,
- * 50 beats a second. The press at the left is the model: one stamping
- * stroke is one answer, and each finished token rolls into the pocket
- * under the press. On the robot's own computer a stroke takes 2.6 beats,
- * so most pockets leave the press empty; at the next pocket the arm's
- * feeler (the one lit part) finds a token, a fresh order, or an empty
- * pocket, where the arm reuses its last order. The tokens ride on over the
- * wheel as a record of the last beats, so the share of filled pockets is
- * the share of beats with a fresh order. The two presets are the two
- * VLA-Perf roofline predictions for π0: a data-center H100 (6.15 ms, inside
- * one beat) and the robot's own Jetson Thor (52.57 ms). The figure opens on
- * the robot's own computer. The machine runs while it is on screen and
- * nobody points at it; reduced motion and the served HTML show one still
- * moment.
- *
- * "Adjust more" holds the teaching curve's model-size slider, the readouts,
- * the other cited latencies and Reset. "How this was made" holds the
- * roofline settings, the RTC breakdown, the π0.7 training-delay setting and
- * the teaching-model disclaimers. VLA-Perf numbers are analytical
- * predictions, not measurements; its π0 is 2.7B and π0-L is hypothetical.
- * The slider deliberately keeps the original 3.0B teaching coordinate and
- * deterministic scaling rule (lib/control-loop.ts).
+ * It opens on the case the article works through: 200 ms at 50 moves a
+ * second with a 50-move chunk. The arithmetic is this file's own; the cited
+ * prediction times in the method fold come from lib/control-loop.ts.
  */
 
-const DEFAULT_PARAMS_B = PI0_ANCHOR.paramsB;
-const SERVER = LATENCY_REFERENCES.find((ref) => ref.id === 'pi0-h100')!;
+const DEFAULTS = { seconds: 0.2, chunk: 50, rate: 50 } as const;
+const SECONDS = { min: 0.02, max: 1, step: 0.01 } as const;
+const CHUNK = { min: 10, max: 100, step: 5 } as const;
+const RATE = { min: 10, max: 100, step: 5 } as const;
 
-type Computer = 'server' | 'robot';
-const COMPUTER_PRESETS: ReadonlyArray<{ id: Computer; label: string }> = [
-  { id: 'server', label: 'Data-center computer' },
-  { id: 'robot', label: "Robot's own computer" },
+type Delay = 'fast' | 'middle' | 'slow';
+const PRESETS: ReadonlyArray<{ id: Delay; label: string; seconds: number }> = [
+  { id: 'fast', label: '0.05 second', seconds: 0.05 },
+  { id: 'middle', label: '0.2 second', seconds: DEFAULTS.seconds },
+  { id: 'slow', label: '0.6 second', seconds: 0.6 },
 ];
 
-type ControlLoopBudgetProps = {
-  /**
-   * Initial teaching coordinate in billions. Defaults to the chosen 3.0B
-   * coordinate (not paper π0 size); Reset returns to this value.
-   */
-  defaultParamsB?: number;
-  className?: string;
-};
-
-/** The one line under the drawing that says what to watch. */
-export const HINT =
-  'Empty pocket: the blue feeler drops in and the arm reuses its last order';
-
-/** The pose the server, the first render and reduced motion draw. */
-export const stillPose = (inferenceMs: number) => poseAt(inferenceMs, STILL_T);
-
-function drawingLabel(inferenceMs: number): string {
-  const pose = stillPose(inferenceMs);
-  const filled = recordCount(pose);
-  const per = freshPerSecond(inferenceMs);
-  const stroke = strokeBeats(inferenceMs);
-  return `A beat feeder. A pendulum turns an upright pocket wheel one pocket for each of the arm's ${CONTROL_HZ} beats a second. A press at the left, the model, takes ${stroke.toFixed(1)} beats to stamp each token and rolls it into the pocket under it; at the next pocket the arm's feeler finds a token, a fresh order, or an empty pocket, where the arm reuses its last order. Of the ${RECORD} pockets past the feeler, ${filled} hold a token: ${per} of every ${CONTROL_HZ} beats get a fresh order.`;
+/** Moves the arm plays while one prediction runs: delay times control rate, rounded up. */
+export function movesDuringWait(seconds: number, rate: number): number {
+  return Math.ceil(Number((seconds * rate).toFixed(6)));
 }
 
-function PartView({ part }: { part: Exclude<Part, { kind: 'slot' }> }): ReactNode {
-  if (part.kind === 'solid') {
-    return <Solid paths={part.paths} tone={part.tone} lit={part.lit} crease={part.crease} inner={part.inner ? <Line d={part.inner} tone="faint" /> : undefined} />;
-  }
-  if (part.kind === 'line') return <Line d={part.d} tone={part.tone} free={part.free} />;
-  return <Dots points={part.points} size={part.size} tone={part.tone} />;
-}
-const partsView = (parts: readonly Part[]) => parts.map((part, index) => (part.kind === 'slot' ? null : <PartView key={index} part={part} />));
-
-const r3 = (value: number) => String(Math.round(value * 1000) / 1000);
-
-function formatMs(ms: number): string {
-  return `${ms.toFixed(1)} ms`;
+/** What one prediction leaves of the next chunk, and whether that covers the wait after it. */
+export function chunkBudget(seconds: number, chunk: number, rate: number) {
+  const wait = movesDuringWait(seconds, rate);
+  const fresh = Math.max(0, chunk - wait);
+  return { wait, fresh, keepsMoving: fresh >= wait };
 }
 
-/** Reference figures: whole ms when the source value is whole. */
-function formatRefMs(ms: number): string {
-  return Number.isInteger(ms) ? `${ms} ms` : `${ms.toFixed(2)} ms`;
+const plain = (value: number) => String(Number(value.toFixed(2)));
+/** A time in words, the way the presets say it: 0.2 second, 1 second, 1.5 seconds. */
+const inSeconds = (value: number) => `${plain(value)} ${value > 1 ? 'seconds' : 'second'}`;
+const moves = (count: number) => `${count} ${count === 1 ? 'move' : 'moves'}`;
+
+/** The takeaway, also registered in lib/chart-descriptions.ts for the opening state. */
+export function describeBudget(seconds: number, chunk: number, rate: number): string {
+  const { wait, fresh, keepsMoving } = chunkBudget(seconds, chunk, rate);
+  return `At ${rate} moves a second, a prediction of ${inSeconds(seconds)} uses up ${moves(wait)}. ` +
+    `A chunk of ${chunk} moves lasts ${inSeconds(chunk / rate)} and has ${fresh} left when it arrives, ` +
+    (keepsMoving ? 'enough to cover the next wait.' : 'too few to cover the next wait, so the arm stops.');
 }
 
-/**
- * The cited latencies, kept apart from the toy curve: each keeps its own
- * protocol detail and its reading against the 20 ms budget, in plain text.
- * A training-delay setting is not read against the budget; its label says
- * what it is. Divs with list roles, because the article's unlayered prose
- * list rules would indent and space a real list.
- */
-function ReferenceList() {
-  return (
-    <div className="min-w-0 basis-full">
-      <div className="font-sans text-xs text-text-dim">Cited latencies</div>
-      <div role="list">
-        {LATENCY_REFERENCES.map((ref) => (
-          <div
-            key={ref.id}
-            role="listitem"
-            data-testid={`ref-${ref.id}`}
-            className="flex flex-wrap items-baseline gap-x-2 py-0.5 font-sans text-[13px] leading-snug"
-          >
-            <span className="text-text">{ref.label}</span>
-            <span className="tabular-nums text-text">{formatRefMs(ref.ms)}</span>
-            {ref.absorbed ? null : (
-              <span className="text-text-dim">
-                {loopCloses(ref.ms) ? 'closes at 50 Hz' : 'over budget'}
-              </span>
-            )}
-            <span className="basis-full text-xs text-text-dim">{ref.detail}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+/** One cell a move, from the `start`th move on the clock. */
+function Cells({ y, start, count, total, role, outline = false }: {
+  y: number; start: number; count: number; total: number; role: ChartRole; outline?: boolean;
+}) {
+  const pitch = 1 / total;
+  return Array.from({ length: count }, (_, i) => (
+    <rect
+      key={i}
+      data-chart-mark={outline ? 'outline' : 'bar'}
+      data-chart-role={role}
+      x={plotShare((start + i) * pitch)}
+      y={outline ? y + 0.5 : y}
+      width={plotShare(pitch * 0.7)}
+      height={outline ? BAR_ROW.thickness - 1 : BAR_ROW.thickness}
+      fill={outline ? 'none' : roleColour(role)}
+      stroke={outline ? roleColour(role) : undefined}
+      strokeWidth={outline ? 1 : undefined}
+    />
+  ));
 }
 
-export function ControlLoopBudget({
-  defaultParamsB = DEFAULT_PARAMS_B,
-  className,
-}: ControlLoopBudgetProps) {
-  // useId-derived ids keep the label binding unique if the figure is
-  // mounted more than once on a page.
-  const uid = useId();
-  const modelSizeId = `${uid}-clb-model-size`;
-  const descriptionId = `${uid}-clb-description`;
-  const [paramsB, setParamsB] = useState<number>(defaultParamsB);
-  const [onServer, setOnServer] = useState(false);
-  // Derive state during render when the initial prop changes (the repo
-  // pattern, never useEffect): compare against the previous prop value
-  // and resync before painting.
-  const [prevDefaultParamsB, setPrevDefaultParamsB] = useState(defaultParamsB);
-  if (defaultParamsB !== prevDefaultParamsB) {
-    setPrevDefaultParamsB(defaultParamsB);
-    setParamsB(defaultParamsB);
-    setOnServer(false);
-  }
+/** Keeps a row's name whole where a grid line passes behind it, as BarRow does. */
+const ON_PAPER = { stroke: MOTION_STAGE.background, strokeWidth: 8, strokeLinejoin: 'round', paintOrder: 'stroke' } as const;
 
-  const curveMs = inferenceMsOnThor(paramsB);
-  // The data-centre preset swaps the computer, not the model: the stage
-  // then shows the cited H100 prediction instead of the teaching curve.
-  const inferenceMs = onServer ? SERVER.ms : curveMs;
-  const closes = loopCloses(inferenceMs);
-  const missed = missedTicks(inferenceMs);
-  const hz = effectiveHz(inferenceMs);
-  const preset: Computer | null = onServer
-    ? 'server'
-    : paramsB === PI0_ANCHOR.paramsB
-      ? 'robot'
-      : null;
+const rowTop = (row: number) => row * BAR_PITCH;
+const barTop = (row: number) => rowTop(row) + BAR_ROW.line + BAR_ROW.gap;
+const PLOT_BOTTOM = barTop(2) + BAR_ROW.thickness + BAR_ROW.gap;
 
-  function reset() {
-    setParamsB(defaultParamsB);
-    setOnServer(false);
-  }
+export function ControlLoopBudget({ className }: { className?: string }) {
+  const id = useId();
+  const descriptionId = `${id}-description`;
+  const interactive = useHydrated();
+  const [seconds, setSeconds] = useState<number>(DEFAULTS.seconds);
+  const [chunk, setChunk] = useState<number>(DEFAULTS.chunk);
+  const [rate, setRate] = useState<number>(DEFAULTS.rate);
 
-  function choose(id: Computer) {
-    setOnServer(id === 'server');
-    if (id === 'robot') setParamsB(PI0_ANCHOR.paramsB);
-  }
+  const { wait, fresh, keepsMoving } = chunkBudget(seconds, chunk, rate);
+  // The chunk's last moves cover the wait; a wait longer than the chunk starts with it.
+  const queued = Math.min(wait, chunk);
+  const asked = chunk - queued;
+  const total = 2 * chunk;
+  const span = total / rate;
+  const at = (move: number) => Math.min(1, move / total);
+  const ticks: BarTick[] = [0, 0.25, 0.5, 0.75, 1].map((share) => ({
+    at: share, text: plain(share * span), anchor: share === 1 ? 'end' : undefined,
+  }));
+  const preset = PRESETS.find((option) => option.seconds === seconds)?.id ?? null;
 
-  // ------------------------------------------------------------ the machine in motion
-  // What the server and the first render draw; the loop moves the parts from there on.
-  const [first] = useState(() => {
-    const ms = inferenceMsOnThor(defaultParamsB);
-    const pose = stillPose(ms);
-    return { ms, pose, wheel: wheelAt(pose.turn), fly: flywheelAt(pose.press.turn), pendulum: pendulumAt(pose.swing) };
-  });
-  const rootRef = useRef<HTMLDivElement>(null);
-  const wheelRef = useRef<SVGGElement>(null);
-  const starRef = useRef<SVGGElement>(null);
-  const tokenRefs = useRef<Array<SVGGElement | null>>([]);
-  const ramRef = useRef<SVGGElement>(null);
-  const spokesRef = useRef<SVGPathElement>(null);
-  const pinRef = useRef<SVGGElement>(null);
-  const pressTokenRef = useRef<SVGGElement>(null);
-  const feelerRef = useRef<SVGGElement>(null);
-  const pendulumRefs = useRef<Array<SVGGElement | null>>([]);
-  const fallingRef = useRef<SVGGElement>(null);
-  const readoutRef = useRef<HTMLSpanElement | null>(null);
-  const run = useRef({
-    t: STILL_T,
-    ms: first.ms,
-    held: false,
-    turn: Number.NaN,
-  });
-
-  const draw = useCallback((pose: Pose) => {
-    const s = run.current;
-    if (pose.turn !== s.turn) {
-      const { wheel, star } = wheelAt(pose.turn);
-      writeSolid(wheelRef.current, wheel);
-      writeSolid(starRef.current, star);
-      s.turn = pose.turn;
-    }
-    pose.pockets.forEach((pocket, j) => {
-      const group = tokenRefs.current[j];
-      if (!group) return;
-      if (!pocket.token) {
-        group.setAttribute('display', 'none');
-        return;
-      }
-      group.removeAttribute('display');
-      group.setAttribute('transform', tokenShift(tokenPoint(pocket)));
-    });
-    ramRef.current?.setAttribute('transform', ramShift(pose.press.down));
-    const fly = flywheelAt(pose.press.turn);
-    spokesRef.current?.setAttribute('d', fly.spokes);
-    pinRef.current?.setAttribute('transform', fly.pin);
-    const token = pressTokenRef.current;
-    if (token) {
-      if (pose.press.token && pose.press.tokenOpacity > 0.001) {
-        token.removeAttribute('display');
-        token.setAttribute('opacity', r3(pose.press.tokenOpacity));
-        token.setAttribute('transform', tokenShift(pose.press.token));
-      } else token.setAttribute('display', 'none');
-    }
-    feelerRef.current?.setAttribute('transform', feelerShift(pose.feeler));
-    pendulumAt(pose.swing).forEach((paths, index) => writeSolid(pendulumRefs.current[index] ?? null, paths));
-    const falling = fallingRef.current;
-    if (falling) {
-      if (pose.falling && pose.falling.opacity > 0.001) {
-        falling.removeAttribute('display');
-        falling.setAttribute('opacity', r3(pose.falling.opacity));
-        falling.setAttribute('transform', tokenShift(pose.falling.at));
-      } else falling.setAttribute('display', 'none');
-    }
-    const root = rootRef.current;
-    if (root) {
-      root.dataset.beat = String(pose.beat);
-      root.dataset.fresh = String(pose.fresh);
-    }
-    if (readoutRef.current) readoutRef.current.textContent = readoutOf(s.ms, pose);
-  }, []);
-
-  const visible = useInView(rootRef);
-  const kick = useLoop((dt, calm) => {
-    const s = run.current;
-    if (calm) s.t = STILL_T;
-    else if (!s.held) s.t += dt / BEAT_S;
-    draw(poseAt(s.ms, s.t));
-    return !calm && !s.held;
-  }, visible);
-
-  // A new computer (or model size) changes the machine at once: the wheel shows the new pattern straight away.
-  useEffect(() => {
-    const s = run.current;
-    if (s.ms === inferenceMs) return;
-    s.ms = inferenceMs;
-    if (typeof window.matchMedia === 'function' && asksForStillness()) s.t = STILL_T;
-    draw(poseAt(s.ms, s.t));
-    kick();
-  }, [inferenceMs, draw, kick]);
-
-  useEffect(() => {
-    readoutRef.current = rootRef.current?.closest('[data-figure-frame]')?.querySelector<HTMLSpanElement>('[data-readout]') ?? null;
-  }, []);
-
-  // Pointing at the drawing holds the machine still, so a pocket can be looked at; it runs on when the pointer leaves.
-  const hold = (held: boolean) => {
-    run.current.held = held;
-    if (!held) kick();
-  };
-
-  const firstTokens = first.pose.pockets;
-  const stage = (
-    <div ref={rootRef} data-testid="beat-feeder" data-beat={first.pose.beat} data-fresh={String(first.pose.fresh)} onPointerEnter={() => hold(true)} onPointerLeave={() => hold(false)}>
-      <IsoFigure width={WIDTH} height={HEIGHT} label="Beat feeder comparing inference time with the control budget" description={drawingLabel(inferenceMs)} describedBy={descriptionId} fit={PHONE_FIT}>
-        {PARTS.map((part, index) => {
-          if (part.kind !== 'slot') return <PartView key={index} part={part} />;
-          switch (part.slot) {
-            case 'press-moving':
-              return (
-                <g key="press-moving">
-                  <g ref={ramRef} transform={ramShift(first.pose.press.down)}>
-                    {partsView(RAM_PARTS)}
-                  </g>
-                  {partsView(HEAD_PARTS)}
-                  <path ref={spokesRef} className="iso-line" data-tone="lo" d={first.fly.spokes} />
-                  <g ref={pinRef} transform={first.fly.pin}>
-                    <Solid paths={CRANK_PIN} tone="mid" />
-                  </g>
-                </g>
-              );
-            case 'press-token':
-              return (
-                <g
-                  key="press-token"
-                  ref={pressTokenRef}
-                  data-testid="press-token"
-                  display={first.pose.press.token ? undefined : 'none'}
-                  opacity={first.pose.press.tokenOpacity}
-                  transform={first.pose.press.token ? tokenShift(first.pose.press.token) : undefined}
-                >
-                  {partsView(TOKEN_PARTS)}
-                </g>
-              );
-            case 'wheel':
-              return <LiveSolid key="wheel" ref={wheelRef} paths={first.wheel.wheel} tone="mid" />;
-            case 'tokens':
-              return (
-                <g key="tokens" data-testid="wheel-tokens">
-                  {firstTokens.map((pocket, j) => (
-                    <g
-                      key={j}
-                      ref={(el) => {
-                        tokenRefs.current[j] = el;
-                      }}
-                      data-pocket={j}
-                      display={pocket.token ? undefined : 'none'}
-                      transform={tokenShift(tokenPoint(pocket))}
-                    >
-                      {partsView(TOKEN_PARTS)}
-                    </g>
-                  ))}
-                </g>
-              );
-            case 'star':
-              return <LiveSolid key="star" ref={starRef} paths={first.wheel.star} tone="mid" />;
-            case 'feeler':
-              return (
-                <g key="feeler" ref={feelerRef} data-testid="feeler" transform={feelerShift(first.pose.feeler)}>
-                  {partsView(FEELER_PARTS)}
-                </g>
-              );
-            case 'pendulum':
-              return (
-                <g key="pendulum">
-                  {first.pendulum.map((paths, index) => (
-                    <LiveSolid
-                      key={index}
-                      ref={(el) => {
-                        pendulumRefs.current[index] = el;
-                      }}
-                      paths={paths}
-                      tone="mid"
-                    />
-                  ))}
-                </g>
-              );
-            default:
-              return (
-                <g key="falling" ref={fallingRef} display={first.pose.falling ? undefined : 'none'} transform={first.pose.falling ? tokenShift(first.pose.falling.at) : undefined}>
-                  {partsView(TOKEN_PARTS)}
-                </g>
-              );
-          }
-        })}
-      </IsoFigure>
-    </div>
+  const slider = (
+    key: string, label: string, value: string, input: number, limits: { min: number; max: number; step: number },
+    change: (next: number) => void, ends: [string, string],
+  ) => (
+    <ControlField>
+      <ControlLabel htmlFor={`${id}-${key}`} value={value}>{label}</ControlLabel>
+      <input id={`${id}-${key}`} type="range" {...limits} value={input} data-brand-control-id="control:input"
+        aria-valuetext={value} className={INSTRUMENT_SLIDER_CLASS}
+        onChange={(event) => change(Number(event.target.value))} />
+      <SliderEnds low={ends[0]} high={ends[1]} />
+    </ControlField>
   );
 
   return (
     <InstrumentFigure
       figureId="control-loop-budget"
       className={className}
-      kicker="Control-loop budget"
-      heading={`One prediction takes ${(inferenceMs / CONTROL_PERIOD_MS).toFixed(1)} times the command interval`}
-      controls={
-        <PresetGroup<Computer>
-          label="Where the model runs"
-          presets={COMPUTER_PRESETS}
+      kicker="Prediction time and chunk length"
+      heading={keepsMoving
+        ? `A ${plain(seconds)}-second prediction uses ${wait} of ${chunk} moves`
+        : `A ${plain(seconds)}-second prediction is too slow for ${chunk} moves`}
+      controls={interactive && (
+        <PresetGroup<Delay>
+          label="One prediction takes"
+          presets={PRESETS}
           value={preset}
-          onChange={choose}
-          testId="clb-computer"
+          onChange={(next) => setSeconds(PRESETS.find((option) => option.id === next)!.seconds)}
+          testId="clb-delay"
         />
-      }
-      adjust={
+      )}
+      adjust={interactive && (
         <>
-          <ControlField>
-            <ControlLabel
-              htmlFor={modelSizeId}
-              value={
-                <>
-                  <span data-testid="params-readout">{paramsB.toFixed(1)}B params</span>
-                  {', '}
-                  <span data-testid="latency-readout">{formatMs(curveMs)}</span>
-                </>
-              }
-            >
-              Model size on the robot&apos;s own computer, teaching curve
-            </ControlLabel>
-            <input
-              id={modelSizeId}
-              type="range"
-              data-brand-control-id="control:input"
-              min={MIN_PARAMS_B}
-              max={MAX_PARAMS_B}
-              step={0.1}
-              value={paramsB}
-              onChange={(e) => {
-                setOnServer(false);
-                setParamsB(Number(e.target.value));
-              }}
-              aria-label="Model size on the robot's own computer, teaching curve, in billions of parameters"
-              aria-valuetext={`${paramsB.toFixed(1)} billion parameters, ${formatMs(curveMs)} per inference`}
-              className={INSTRUMENT_SLIDER_CLASS}
-            />
-            <SliderEnds
-              low={`${MIN_PARAMS_B.toFixed(1)}B`}
-              high={`${PI0L_ANCHOR.paramsB}B, π0-L hypothetical`}
-            />
-          </ControlField>
-          <InstrumentReadout>
-            Synchronous toy:{' '}
-            <span data-testid="verdict-readout">
-              {closes ? 'closes at 50 Hz' : 'does not close at 50 Hz'}
-            </span>
-            :{' '}
-            <span data-testid="hz-readout">{Math.round(hz)} Hz</span>
-            {' '}reciprocal inference rate, not robot Hz;{' '}
-            <span data-testid="missed-readout">{missed}</span>
-            {' '}
-            {missed === 1 ? 'deadline' : 'deadlines'} missed
-          </InstrumentReadout>
-          <ReferenceList />
-          <InstrumentReset onClick={reset} />
+          {slider('seconds', 'Prediction time, any value', inSeconds(seconds), seconds, SECONDS, setSeconds, ['0.02 second', '1 second'])}
+          {slider('chunk', 'Moves in a chunk', moves(chunk), chunk, CHUNK, setChunk, ['10 moves', '100 moves'])}
+          {slider('rate', 'Moves the arm plays each second', `${rate} a second`, rate, RATE, setRate, ['10 a second', '100 a second'])}
+          <InstrumentReset onClick={() => { setSeconds(DEFAULTS.seconds); setChunk(DEFAULTS.chunk); setRate(DEFAULTS.rate); }} />
         </>
-      }
+      )}
       stage={
-        <AnatomyStage
-          viewWidth={WIDTH}
-          hint={HINT}
-          readout={readoutOf(inferenceMs, stillPose(inferenceMs))}
-          status="Illustrative teaching model, slowed down"
-          data-testid="beat-feeder-stage"
-        >
-          <p className="mb-2 font-sans text-[14px] leading-normal text-text" data-testid="control-time-comparison">
-            This illustration uses one command per prediction. Each prediction takes{' '}
-            <strong className="text-[24px] tabular-nums">{inferenceMs.toFixed(1)}</strong> milliseconds.
-            Commands go out every <strong className="text-[24px] tabular-nums">{CONTROL_PERIOD_MS}</strong> milliseconds.
+        <FigureStage>
+          <p className="mb-4! font-sans text-base text-text" data-figure-readout="" aria-live="polite" aria-atomic="true">
+            The arm plays <strong>{moves(wait)}</strong> while the model works. The next chunk then has{' '}
+            {keepsMoving
+              ? <><strong>{fresh} fresh moves</strong>, enough to cover another wait.</>
+              : <>{fresh === 0 ? 'no' : `only ${fresh}`} fresh moves, so <strong>the arm stops</strong> to wait.</>}
           </p>
-          {stage}
-        </AnatomyStage>
+          <BarPlot height={PLOT_BOTTOM + BAR_AXIS_HEIGHT} aria-label="One prediction against two action chunks" aria-describedby={descriptionId}>
+            <BarGrid from={BAR_ROW.line} to={PLOT_BOTTOM} ticks={[{ at: at(asked) }, { at: at(asked + wait) }]} />
+            <g data-series="this-chunk">
+              <g {...ON_PAPER}>
+                <DirectLabel x={0} y={rowTop(0) + 12} seriesFor="this-chunk">
+                  {`This chunk: the last ${queued} moves cover the wait`}
+                </DirectLabel>
+              </g>
+              <Cells y={barTop(0)} start={0} count={asked} total={total} role="measurement" />
+              <Cells y={barTop(0)} start={asked} count={queued} total={total} role="highlight" />
+            </g>
+            <BarRow y={rowTop(1)} series="prediction" name="The model predicts the next chunk" from={at(asked)} to={at(asked + wait)} role="state" />
+            <g data-series="next-chunk">
+              <g {...ON_PAPER}>
+                <DirectLabel x={0} y={rowTop(2) + 12} seriesFor="next-chunk">
+                  {`Next chunk: the first ${queued} arrive too late to use`}
+                </DirectLabel>
+              </g>
+              <Cells y={barTop(2)} start={asked} count={queued} total={total} role="reference" outline />
+              <Cells y={barTop(2)} start={asked + queued} count={fresh} total={total} role="measurement" />
+            </g>
+            <BarAxis y={PLOT_BOTTOM} end={1} ticks={ticks} title="seconds" />
+          </BarPlot>
+        </FigureStage>
       }
-      caption={loopCloses(inferenceMs)
-        ? 'The computer finishes by the next controller tick.'
-        : 'The arm repeats its last command between predictions. A controller with a buffered action chunk can play the remaining commands in order.'}
+      caption="The model need not beat the gap between two moves. A chunk needs at least twice the moves played during one prediction."
       method={
         <>
-          <p data-testid="model-assumption-note">
-            Illustrative teaching model, not hardware profiling: the presets are VLA-Perf v1 roofline
-            predictions, which model 2.7B π0 at 52.57 ms and hypothetical 9.1B π0-L at 3.9 Hz, and this
-            figure deliberately places the first reference at 3.0B. The size slider is linear below the
-            π0 reference (modeled) and a power law up to the π0-L hypothetical.
+          <p>
+            Each cell is one move. The moves used up are the prediction time multiplied by the moves played each
+            second, rounded up. The drawing asks for the next chunk at the last moment that works. A real queue needs
+            spare moves for slow predictions.
           </p>
           <ChartDescription
             id={descriptionId}
             form="table"
-            summary="Teaching-model inference by toy size, against the 20 ms budget"
-            rowHeader="model size"
+            description={describeBudget(seconds, chunk, rate)}
+            summary="Cited prediction times as moves to keep queued"
+            rowHeader="Model and computer"
             columns={[
-              { header: 'inference', numeric: true },
-              { header: 'effective rate', numeric: true },
-              { header: 'loop', numeric: false },
+              { header: 'Time', numeric: true },
+              { header: 'At 30 moves a second', numeric: true },
+              { header: 'At 50 moves a second', numeric: true },
             ]}
-            rows={[0.5, 1.0, 2.0, 3.0, 6.0, 9.1].map((b) => {
-              const ms = inferenceMsOnThor(b);
-              return {
-                label: `${b.toFixed(1)}B`,
-                values: [
-                  formatMs(ms),
-                  `${Math.round(effectiveHz(ms))} Hz`,
-                  loopCloses(ms) ? 'closes' : 'does not close',
-                ],
-              };
-            })}
-            description={
-              <>
-                {onServer ? (
-                  <>
-                    On the data-center computer, π0 is predicted at {formatMs(inferenceMs)}, inside
-                    the {Math.round(CONTROL_PERIOD_MS)} ms budget of a {CONTROL_HZ} Hz loop. On the
-                    robot&apos;s own computer, the
-                  </>
-                ) : (
-                  <>In this toy, the</>
-                )}{' '}
-                {paramsB.toFixed(1)}B coordinate gives {formatMs(curveMs)} of inference against the{' '}
-                {Math.round(CONTROL_PERIOD_MS)} ms budget of a {CONTROL_HZ} Hz loop,{' '}
-                {loopCloses(curveMs)
-                  ? 'closing the loop'
-                  : `missing ${missedTicks(curveMs)} ${missedTicks(curveMs) === 1 ? 'deadline' : 'deadlines'} and running at ${Math.round(effectiveHz(curveMs))} Hz`}
-                ; inference stays under budget only below about{' '}
-                {(PI0_ANCHOR.paramsB * CONTROL_PERIOD_MS / PI0_ANCHOR.inferenceMs).toFixed(1)}B toy
-                parameters. The 3.0B coordinate is deliberately chosen; VLA-Perf models π0 at 2.7B
-                and π0-L as hypothetical. All displayed rates are reciprocal toy inference rates,
-                not robot/controller frequencies.
-              </>
-            }
+            rows={LATENCY_REFERENCES.filter((entry) => !entry.absorbed).map((entry) => ({
+              label: entry.label,
+              values: [
+                `${Number(entry.ms.toFixed(2))} ms`,
+                String(movesDuringWait(entry.ms / 1000, 30)),
+                String(movesDuringWait(entry.ms / 1000, 50)),
+              ],
+            }))}
           />
+          <p>
+            The two π0 times are predictions from VLA-Perf, without network or sensors. The π0.6 time is from its model
+            card. The two RTC times are averages for a whole request in the real-time chunking paper.
+          </p>
         </>
       }
-      source="Computer timings are predictions from VLA-Perf, a robot timing study; values for other model sizes are illustrative. The other cited times come from the π0.6 model card, the π0.7 paper and the Real-Time Chunking paper."
+      source="Worked example. The cited times come from VLA-Perf, the π0.6 model card and the real-time chunking paper."
     />
   );
 }
