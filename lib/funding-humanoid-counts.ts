@@ -12,10 +12,11 @@
  *
  * Humanoids: the IFR press release of 30 September 2026, "In 2025, about
  * 7,000 units of full-size humanoids (above 140 cm) were sold globally";
- * SAG's release of 10 August 2026, "approximately 19,100 units in 1H 2026,
- * surging 272% year over year from 5,100 units in 1H 2025". The two count
- * different things (full-size units sold, every humanoid shipped), so they
- * are drawn as separate rows, never one series.
+ * SAG's release of 10 August 2026, as revised and read on 27 December 2026,
+ * "approximately 19,400 units in 1H 2026, surging 336% year over year from
+ * 4,400 units in 1H 2025". The two count different things (full-size units
+ * sold, every humanoid shipped), so they are drawn as separate rows, never
+ * one series.
  */
 
 export interface FundingYear {
@@ -61,7 +62,7 @@ export const HUMANOID_COUNTS: readonly HumanoidCount[] = [
     id: 'sag-first-half-2025',
     label: 'Humanoids shipped, first half of 2025 (SAG)',
     row: 'Humanoids shipped, first half of 2025',
-    units: 5_100,
+    units: 4_400,
     counter: 'SAG',
     citationId: 'sag-humanoid-shipments-2026',
   },
@@ -69,7 +70,7 @@ export const HUMANOID_COUNTS: readonly HumanoidCount[] = [
     id: 'sag-first-half-2026',
     label: 'Humanoids shipped, first half of 2026 (SAG)',
     row: 'Humanoids shipped, first half of 2026',
-    units: 19_100,
+    units: 19_400,
     counter: 'SAG',
     citationId: 'sag-humanoid-shipments-2026',
   },

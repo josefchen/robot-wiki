@@ -17914,15 +17914,18 @@ export const CITATIONS: Citation[] = [
     url: 'https://www.therobotreport.com/agibot-makes-u-s-debut-with-more-than-5100-robots-shipped/',
     type: 'press',
   },
-  // sag-humanoid-shipments-2026: added 2026-10-06.
-  // Smart Analytics Global, author Linda Sui, published 2026-08-10 (datePublished; fetched
-  // 2026-10-04): "SAG reports global humanoid robot shipments surged 272% YoY to 19.1K units in 1H
-  // 2026, with AGIBOT overtaking Unitree for the No. 1 position." Single analyst source.
+  // sag-humanoid-shipments-2026: added 2026-10-06, corrected 2026-12-27.
+  // Smart Analytics Global, author Linda Sui, dated 2026-08-10. The release was revised in place
+  // after it was first read on 2026-10-04, and now prints a different count for both halves:
+  // "global humanoid robot shipments reached approximately 19,400 units in 1H 2026, surging 336% year
+  // over year from 4,400 units in 1H 2025"; "Industrial and commercial applications accounted for
+  // more than 70% of humanoid robot shipments in 1H 2026". Single analyst source.
   {
     id: 'sag-humanoid-shipments-2026',
-    title: 'SAG: Global Humanoid Robot Shipments Surged 272% YoY to 19.1K Units in 1H 2026; AGIBOT Overtook Unitree for No. 1 Position',
+    title: 'SAG: Global Humanoid Robot Shipments Surged 336% YoY to 19.4K Units in 1H 2026; AGIBOT Overtook Unitree for No. 1 Position',
     authors: ['Linda Sui'],
     year: 2026,
+    accessedOn: '2026-12-27',
     venue: 'Smart Analytics Global, 2026-08-10',
     url: 'https://smartanalyticsglobal.com/global-humanoid-robot-shipments-2026-agibot-unitree/',
     type: 'press',

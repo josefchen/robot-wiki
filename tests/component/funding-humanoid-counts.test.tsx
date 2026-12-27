@@ -31,8 +31,8 @@ describe('FundingHumanoidCounts', () => {
     ]);
     expect(HUMANOID_COUNTS.map((c) => [c.id, c.units, c.counter, c.citationId])).toEqual([
       ['ifr-2025', 7000, 'IFR', 'ifr-service-robots-2026'],
-      ['sag-first-half-2025', 5100, 'SAG', 'sag-humanoid-shipments-2026'],
-      ['sag-first-half-2026', 19100, 'SAG', 'sag-humanoid-shipments-2026'],
+      ['sag-first-half-2025', 4400, 'SAG', 'sag-humanoid-shipments-2026'],
+      ['sag-first-half-2026', 19400, 'SAG', 'sag-humanoid-shipments-2026'],
     ]);
   });
 
@@ -76,10 +76,10 @@ describe('FundingHumanoidCounts', () => {
     renderFigure();
     const width = (id: string) =>
       Number(screen.getByTestId(`humanoids-${id}`).querySelector('rect')?.getAttribute('width'));
-    expect(width('sag-first-half-2026') / width('sag-first-half-2025')).toBeCloseTo(19100 / 5100, 1);
-    expect(width('ifr-2025') / width('sag-first-half-2025')).toBeCloseTo(7000 / 5100, 1);
+    expect(width('sag-first-half-2026') / width('sag-first-half-2025')).toBeCloseTo(19400 / 4400, 1);
+    expect(width('ifr-2025') / width('sag-first-half-2025')).toBeCloseTo(7000 / 4400, 1);
     expect(screen.getByTestId('humanoids-ifr-2025')).toHaveTextContent('Full-size humanoids sold in 2025 (IFR)about 7,000');
-    expect(screen.getByTestId('humanoids-sag-first-half-2026')).toHaveTextContent('about 19,100');
+    expect(screen.getByTestId('humanoids-sag-first-half-2026')).toHaveTextContent('about 19,400');
     for (const id of ['ifr-2025', 'sag-first-half-2025', 'sag-first-half-2026']) {
       expect(screen.getByTestId(`humanoids-${id}`).querySelector('rect')).toHaveAttribute('data-chart-role', 'measurement');
     }
