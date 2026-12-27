@@ -7,6 +7,8 @@ order: 5
 status: published
 lastReviewed: "2026-12-27"
 citations:
+  - bagel-2025
+  - hi-robot-blog-2025
   - pi1-blog-2026
   - openpi-repo-2024
   - lerobot-paper-2026
@@ -79,10 +81,10 @@ The backbone is the vision-language model that a π model is built on. The actio
 | Model | What it added | First report | Backbone | How it outputs actions | Weights in openpi |
 | --- | --- | --- | --- | --- | --- |
 | π1 | Learns robot actions, vision and video together from the start <Cite id="pi1-2026" /> | December 2026 <Cite id="pi1-blog-2026" /> | Own 8B model, started from the Qwen3 text model <Cite id="pi1-2026" /> | Action expert, also trained to predict video <Cite id="pi1-2026" /> | Not listed |
-| π0.7 | Follows richer prompts, such as notes on speed or a picture of the next goal <Cite id="pi07-2026" /> | April 2026 <Cite id="pi07-2026" /> | Gemma 3 4B <Cite id="pi07-2026" /> | 860M expert, 5 steps <Cite id="pi07-2026" /> | Not listed |
+| π0.7 | Follows richer prompts, such as notes on speed or a picture of the next goal <Cite id="pi07-2026" />, drawn by a model based on BAGEL <Cite id="bagel-2025" /> | April 2026 <Cite id="pi07-2026" /> | Gemma 3 4B <Cite id="pi07-2026" /> | 860M expert, 5 steps <Cite id="pi07-2026" /> | Not listed |
 | π*0.6 | Learns from its own attempts and human corrections <Cite id="pistar06-2025" /> | November 2025 <Cite id="pistar06-2025" /> | As π0.6 | As π0.6 | Not listed |
 | π0.6 | A larger backbone and expert; folds laundry without training for that task <Cite id="pi06-model-card-2025" />. MEM, an add-on, gives it up to 15 minutes of memory <Cite id="mem-2026" /> <Cite id="mem-blog-2026" /> | November 2025 <Cite id="pi06-model-card-2025" /> | Gemma 3 4B <Cite id="gemma3-2025" /> | About 860M expert, 5 steps <Cite id="pi06-model-card-2025" /> | Not listed |
-| π0.5 | Works in homes it has never seen <Cite id="pi05-2025" /> | April 2025 <Cite id="pi05-2025" /> | PaliGemma <Cite id="pi05-2025" /> | 300M expert <Cite id="knowledge-insulation-paper-2025" /> | `pi05_base` <Cite id="openpi-repo-2024" /> |
+| π0.5 | Works in homes it has never seen <Cite id="pi05-2025" />; writes itself a subtask first, as the company's earlier Hi Robot did <Cite id="hi-robot-blog-2025" /> | April 2025 <Cite id="pi05-2025" /> | PaliGemma <Cite id="pi05-2025" /> | 300M expert <Cite id="knowledge-insulation-paper-2025" /> | `pi05_base` <Cite id="openpi-repo-2024" /> |
 | π0-FAST | Writes motion as compressed tokens, which trains faster but runs slower <Cite id="pi0-fast-2025" /> | January 2025 <Cite id="pi-fast-blog-2025" /> | As π0 <Cite id="pi0-fast-2025" /> | FAST tokens, no expert <Cite id="pi0-fast-2025" /> | `pi0_fast_base` |
 | π0 | First model: joined an action expert to a vision-language model <Cite id="pi0-2024" /> | October 2024 <Cite id="pi0-blog-2024" /> | PaliGemma 3B <Cite id="paligemma-2024" /> | 300M expert, 10 steps <Cite id="pi0-2024" /> | `pi0_base` |
 
