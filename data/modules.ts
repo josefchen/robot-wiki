@@ -328,7 +328,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'pi-line',
     'Physical Intelligence’s Pi\u00a0Line',
-    'How pi0 through pi1 control robots and where to download the pi0.5 weights.',
+    'Which π model to start from, and what each one added.',
   ],
   [
     'manipulation',
@@ -412,7 +412,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'nvidia-gr00t',
     'NVIDIA GR00T and Isaac',
-    'NVIDIA\'s robot models and simulators.',
+    'Which GR00T to download, what it needs and how well it works.',
   ],
   [
     'manipulation',
