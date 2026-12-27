@@ -346,6 +346,9 @@ export const WorldActionPlanTimes = dynamic(() =>
 export const SimulatedAgainstPhysical = dynamic(() =>
   import('@/components/interactive/simulated-against-physical').then((m) => m.SimulatedAgainstPhysical),
 );
+export const AstraDexterousTasks = dynamic(() =>
+  import('@/components/interactive/astra-dexterous-tasks').then((m) => m.AstraDexterousTasks),
+);
 export const HomeRobotShipments = dynamic(() =>
   import('@/components/interactive/home-robot-shipments').then((m) => m.HomeRobotShipments),
 );

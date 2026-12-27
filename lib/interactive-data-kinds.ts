@@ -593,6 +593,10 @@ export const INTERACTIVE_DATA_CLASSIFICATION: Record<string, InteractiveDataSpec
     // Seven counts at two dates, one counter each; the earlier humanoid count is worked out from a stated growth rate.
     kind: 'source-data',
   },
+  'interactive:AstraDexterousTasks': {
+    // Attempts finished per WEDex task by two GPT Astra versions, from the paper's task list; the order by change is this wiki's.
+    kind: 'source-data',
+  },
   'interactive:UmiCollectionRates': {
     // Demonstrations per hour on the UMI project site: bare hand 231, UMI gripper 111, spacemouse 35.
     kind: 'source-data',
