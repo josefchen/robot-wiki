@@ -80,6 +80,11 @@ function held(...children: HastNode[]): HastNode {
   return span('whitespace-nowrap', children);
 }
 
+/** The space between two numbers: a copied sentence leaves it out with them. */
+function gap(): HastNode {
+  return span('select-none', [text(' ')]);
+}
+
 /** All spans of one class anywhere in the tree. */
 function spans(node: HastNode, className: string): HastNode[] {
   const found: HastNode[] = [];
@@ -171,7 +176,7 @@ describe('rehypeCitePunctuation', () => {
     // second number holds its space and the comma.
     expect(tree.children).toEqual([
       text('Stacked'),
-      group(cite('a'), held(text(' '), cite('b'), text(','))),
+      group(cite('a'), held(gap(), cite('b'), text(','))),
       text(' done'),
     ]);
   });
@@ -184,7 +189,7 @@ describe('rehypeCitePunctuation', () => {
     // nothing between them
     // printed their numbers as one ("⁷⁸" on /world-models/jepa/), so the
     // adjacent stack takes the space a written stack has.
-    expect(tree.children).toEqual([group(cite('a'), held(text(' '), cite('b'), text('.')))]);
+    expect(tree.children).toEqual([group(cite('a'), held(gap(), cite('b'), text('.')))]);
   });
 
   it('separates every chip of an adjacent stack and stays idempotent', () => {
@@ -193,7 +198,7 @@ describe('rehypeCitePunctuation', () => {
     run(tree);
     expect(tree.children).toEqual([
       text('steer'),
-      group(cite('a'), held(text(' '), cite('b')), held(text(' '), cite('c'), text('.'))),
+      group(cite('a'), held(gap(), cite('b')), held(gap(), cite('c'), text('.'))),
       text(' Next'),
     ]);
   });
@@ -203,7 +208,7 @@ describe('rehypeCitePunctuation', () => {
     run(tree);
     expect(tree.children).toEqual([
       text('word'),
-      group(cite('a'), held(text(' '), cite('b'))),
+      group(cite('a'), held(gap(), cite('b'))),
       text(' and prose'),
     ]);
   });
@@ -248,7 +253,7 @@ describe('rehypeCitePunctuation', () => {
     const second = pair?.children?.[1];
     expect(wrappers(tree)[0]).toBe(second);
     expect(second?.children).toHaveLength(2);
-    expect(second?.children?.[0]).toEqual(text(' '));
+    expect(second?.children?.[0]).toEqual(gap());
     expect(second?.children?.[1]).toBe(placed);
     // The chip and its period are bound inside the authored wrapper.
     const inner = wrappers(placed);
@@ -281,7 +286,7 @@ describe('rehypeCitePunctuation', () => {
     ]);
     run(tree);
     expect(tree.children).toEqual([
-      group(cite('a'), held(text(' '), cite('b')), held(text(' '), cite('c'), text(':'))),
+      group(cite('a'), held(gap(), cite('b')), held(gap(), cite('c'), text(':'))),
       text(' colon'),
     ]);
   });
@@ -314,14 +319,14 @@ describe('rehypeCitePunctuation', () => {
         expect(first.name).toBe('Cite');
         for (const kid of later) {
           expect(kid.properties?.className).toEqual(['whitespace-nowrap']);
-          expect(kid.children?.[0]).toEqual(text(' '));
+          expect(kid.children?.[0]).toEqual(gap());
           expect(kid.children?.[1].name).toBe('Cite');
         }
       }
       // The word, then the groups with one breakable space between them.
       expect(tree.children).toEqual([
         text('each source'),
-        ...sets.flatMap((set, index) => (index === 0 ? [set] : [text(' '), set])),
+        ...sets.flatMap((set, index) => (index === 0 ? [set] : [gap(), set])),
         text(' Next'),
       ]);
       // Every chip is in a group, in the order written.
@@ -401,7 +406,7 @@ describe('rehypeCitePunctuation', () => {
     const tree = p([cite('a'), text(' '), cite('b'), text(' and prose')]);
     run(tree);
     expect(tree.children).toEqual([
-      group(cite('a'), held(text(' '), cite('b'))),
+      group(cite('a'), held(gap(), cite('b'))),
       text(' and prose'),
     ]);
   });
@@ -414,7 +419,7 @@ describe('rehypeCitePunctuation', () => {
     const cell = element('td', [text('IQL '), cite('a'), text(' '), cite('b')]);
     const tree = element('tr', [cell]);
     run(tree);
-    expect(cell.children).toEqual([text('IQL'), group(cite('a'), held(text(' '), cite('b')))]);
+    expect(cell.children).toEqual([text('IQL'), group(cite('a'), held(gap(), cite('b')))]);
     for (const wrap of wrappers(tree)) expect(chipsIn(wrap)).toHaveLength(1);
   });
 

@@ -113,6 +113,9 @@ check any claim in one click. In order:
 
 - Citations are numbered margin sidenotes that open inline on phones. The
   number follows the claim it supports, not the end of the paragraph.
+- A sentence holds the number and the source's label, never the title, the
+  byline or a term's definition. A screen reader gets those from text outside
+  it (`lib/link-descriptions.ts`), and a copied sentence is the sentence.
 - A photograph or paper figure names its creator, source and license.
 - A claim made by a company says so in the sentence, not only in the source.
 
