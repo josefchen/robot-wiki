@@ -21,7 +21,9 @@ export type ExplainerInstance = {
 export type ExplainerModule = {
   id: string;
   how: string;
-  mount: (stage: unknown, ui: unknown) => Promise<ExplainerInstance>;
+  /** The same notes with what holds only in an article's mount of the scene. */
+  howInArticle?: string;
+  mount: (stage: unknown, ui: unknown, place: { inArticle: boolean }) => Promise<ExplainerInstance>;
 };
 
 export type ExplainerEntry = {

@@ -67,10 +67,21 @@ describe('the two poses of the reaching lesson', () => {
 
   it('opens on the pose in the still picture, whose solid arm has the lower elbow', () => {
     const scene = readFileSync('components/explainers/scenes/reaching.js', 'utf8');
-    expect(scene).toContain("{ id: 'down', label: 'Elbow down' }, { id: 'up', label: 'Elbow up' }");
+    expect(scene).toContain("const ELBOW_NAMES = { down: 'Elbow down', up: 'Elbow up' };");
+    expect(scene).toContain("{ id: 'down', label: elbowNames.down }, { id: 'up', label: elbowNames.up }");
     expect(scene).toContain("sol.set('down'); showSolution('down');");
     const { stills } = EXPLAINER_MOUNTS.reaching;
     expect(stills[3]).toMatch(/solid arm has its elbow low.*faint arm has it high/);
+  });
+});
+
+describe('the frozen lesson page', () => {
+  it('keeps the names and method note it shipped with; only the article gets the correction', async () => {
+    const { default: reaching } = await import('@/components/explainers/scenes/reaching.js');
+    expect(reaching.how).not.toContain('step 4');
+    expect(reaching.howInArticle).toContain('about 23 cm up and 19 cm down');
+    const viewer = readFileSync('components/explainers/viewer.ts', 'utf8');
+    expect(viewer).toContain('mod.mount(st, ui, { inArticle: Boolean(embed) })');
   });
 });
 

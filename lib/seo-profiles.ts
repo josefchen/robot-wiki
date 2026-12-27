@@ -478,7 +478,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Robot Kinematics Explained With a Two-Link Arm',
     headTerm: 'robot kinematics',
     description:
-      'Try forward and inverse robot kinematics on a two-link arm. Calculate hand position from joint angles and see how the Jacobian relates speeds.',
+      'Robot kinematics finds where the hand lands from the joint angles. Try a worked two-link example, then choose an inverse kinematics solver.',
     queries: ['robot kinematics', 'robotic kinematics', 'forward and inverse kinematics'],
   },
   '/classical/motion-planning/': {
@@ -593,10 +593,10 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['humanoid whole-body control', 'sim2real whole-body control humanoid', 'humanoid motion tracking RL'],
   },
   '/rl-sim2real/motion-retargeting/': {
-    title: 'Motion Retargeting: Six Methods Compared',
+    title: 'Motion Retargeting for Humanoids: Which Tool?',
     headTerm: 'motion retargeting',
     description:
-      "Motion retargeting maps human motion onto a humanoid. Six methods compared; on OMOMO, OmniRetarget's peak penetration was 1.34 cm against GMR's 8.50 cm.",
+      'Motion retargeting maps human motion onto a humanoid. Which tool to start with, how to check a clip, and what to do before a real G1 runs it.',
     queries: ['motion retargeting humanoid', 'human to humanoid motion retargeting'],
   },
   '/rl-sim2real/reward-design-mpc/': {

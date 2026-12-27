@@ -21,29 +21,41 @@ export function elbowAt(arm, out = new THREE.Vector3()) {
  */
 export function elbowPoses(arm, target) {
   const starts = [
-    { ...HOME, elbow_flex: 1.2, shoulder_lift: -1.0 },
-    { ...HOME, shoulder_lift: 0.6, elbow_flex: -1.2, wrist_flex: 1.6 },
+    { pose: { ...HOME, elbow_flex: 1.2, shoulder_lift: -1.0 } },
+    { pose: { ...HOME, shoulder_lift: 0.6, elbow_flex: -1.2, wrist_flex: 1.6 }, iterations: 60 },
   ];
   const [down, up] = starts
-    .map((start) => {
-      arm.setPose(start);
-      const { error } = arm.solveIK(target, { iterations: 60 });
+    .map(({ pose, iterations }) => {
+      arm.setPose(pose);
+      const { error } = arm.solveIK(target, { iterations });
       return { pose: arm.getPose(), error, height: elbowAt(arm).y };
     })
     .sort((a, b) => a.height - b.height);
   return { down, up };
 }
 
-export default {
-  id: 'reaching',
-  how: `<ul>
+/**
+ * /how-robots-work/ is not to be edited, so its choice keeps the names it shipped with, which are the
+ * wrong way round. To correct that page too, drop the second set and use ELBOW_NAMES everywhere.
+ */
+const ELBOW_NAMES = { down: 'Elbow down', up: 'Elbow up' };
+const FROZEN_ELBOW_NAMES = { down: 'Elbow up', up: 'Elbow down' };
+
+const HOW = `
     <li>Arm: SO-101 (<a href="https://github.com/TheRobotStudio/SO-ARM100" target="_blank" rel="noopener">TheRobotStudio</a>, Apache-2.0), with joint limits from its URDF.</li>
     <li>The arm solves for four joints (shoulder pan, shoulder lift, elbow, wrist flex) with cyclic coordinate descent, a simple inverse-kinematics method that turns one joint at a time toward the target. Real controllers usually use faster Jacobian-based solvers; the idea is the same.</li>
     <li>The sliders place the cup relative to the model origin. At 0° it is straight ahead. Each mark is a tested target on that line. From the same starting pose the solver tried a target every 0.5 cm, 8.5 cm above the table. A mark means the modeled tip finished within 1 cm. Turning the cup to another angle runs a fresh solve.</li>
+`;
+
+export default {
+  id: 'reaching',
+  how: `<ul>${HOW}</ul>`,
+  howInArticle: `<ul>${HOW}
     <li>The two poses in step 4 are named by the height of the elbow joint above the table, about 23 cm up and 19 cm down. The elbow bends the same way in both, and the wrist makes up the difference.</li>
   </ul>`,
 
-  async mount(stage, ui) {
+  async mount(stage, ui, { inArticle = false } = {}) {
+    const elbowNames = inArticle ? ELBOW_NAMES : FROZEN_ELBOW_NAMES;
     stage.setScale(0.5);
     const arm = await loadSO101(stage, { pose: HOME });
     stage.world.add(arm.root); arm.seat();
@@ -133,17 +145,17 @@ export default {
 
     const shoulder = ui.slider({ label: 'Shoulder', left: 'Tilt back', right: 'Tilt forward', min: J.shoulder_lift.lower, max: J.shoulder_lift.upper, value: HOME.shoulder_lift,
       onInput: (v) => { J.shoulder_lift.set(v); tracePts.push(arm.tipWorld()); trace.update(tracePts); trace.visible = true; ui.readout(`Shoulder turned <b>${turned(v)}</b>. The dashed line is the hand's path.`); } });
-    const sol = ui.choice({ label: 'Same cup,', options: [{ id: 'down', label: 'Elbow down' }, { id: 'up', label: 'Elbow up' }], value: 'down', onChange: (id) => showSolution(id) });
+    const sol = ui.choice({ label: 'Same cup,', options: [{ id: 'down', label: elbowNames.down }, { id: 'up', label: elbowNames.up }], value: 'down', onChange: (id) => showSolution(id) });
     shoulder.show(false); sol.show(false);
 
     // 4 cm above the joint, so the label clears the arm.
-    const elbowLabel = stage.label('Elbow down', () => elbowAt(arm).add(new THREE.Vector3(0, 0.04, 0)), { tone: 'plain' }).show(false);
+    const elbowLabel = stage.label(elbowNames.down, () => elbowAt(arm).add(new THREE.Vector3(0, 0.04, 0)), { tone: 'plain' }).show(false);
     let poses = null;
     const showSolution = (id) => {
       const other = id === 'up' ? 'down' : 'up';
       arm.setPose(poses[id].pose); ghost.setPose(poses[other].pose);
-      elbowLabel.set(id === 'up' ? 'Elbow up' : 'Elbow down').show(true);
-      ui.readout(`Elbow <b>${Math.round(poses[id].height * 100)} cm</b> above the table. ${angles()}`);
+      if (inArticle) elbowLabel.set(elbowNames[id]).show(true);
+      ui.readout(inArticle ? `Elbow <b>${Math.round(poses[id].height * 100)} cm</b> above the table. ${angles()}` : angles());
     };
 
     const reset = () => { state = 'idle'; reachedRole = 'focus'; drag.enable(false); position.show(false); cloud.visible = false; zoneLabel.show(false); ghost.root.visible = false; shoulder.show(false); sol.show(false); trace.visible = false; handLabel.show(false); cupLabel.show(false); elbowLabel.show(false); ui.hint(''); cup.visible = true; cupMat.color.copy(stage.colors.focus); return ++visit; };

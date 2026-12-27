@@ -239,7 +239,7 @@ export async function startExplainers(
     const how = optional('how');
     if (entry.id !== openId || !how) return;
     howFor = entry.id;
-    how.innerHTML = loaded.how;
+    how.innerHTML = embed ? (loaded.howInArticle ?? loaded.how) : loaded.how;
     how.querySelectorAll('a').forEach((a) => {
       brand.link(a);
       if (a.target === '_blank') a.rel = 'noopener noreferrer';
@@ -349,7 +349,7 @@ export async function startExplainers(
     st.paused = true;
     try {
       await nextTask();
-      inst = await mod.mount(st, ui);
+      inst = await mod.mount(st, ui, { inArticle: Boolean(embed) });
       await nextTask();
       if (my === token && !closed) await st.warm();
     } catch (e) {
