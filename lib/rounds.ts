@@ -72,7 +72,11 @@ export const EUROPE_COUNTRIES: ReadonlySet<string> = new Set([
   'IT', 'IE', 'AT', 'PL', 'CZ', 'LV', 'LU', 'SI', 'UA',
 ]);
 
-/** Spellings of one investor that must count as one. Keys are variants; values are the name used. */
+/**
+ * Spellings of one investor that must count as one. Keys are variants; values are the name used.
+ * Only certain pairs: HSG is not Sequoia Capital, and a program or fund that a source names on its
+ * own (a16z Speedrun, Valor Atreides AI Fund) keeps its name.
+ */
 export const INVESTOR_ALIASES: Readonly<Record<string, string>> = {
   a16z: 'Andreessen Horowitz',
   'Andreessen Horowitz (a16z)': 'Andreessen Horowitz',
@@ -84,6 +88,8 @@ export const INVESTOR_ALIASES: Readonly<Record<string, string>> = {
   Balderton: 'Balderton Capital',
   Greylock: 'Greylock Partners',
   Valor: 'Valor Equity Partners',
+  Lightspeed: 'Lightspeed Venture Partners',
+  'Eclipse Ventures': 'Eclipse',
 };
 
 export interface TotalsOptions {
