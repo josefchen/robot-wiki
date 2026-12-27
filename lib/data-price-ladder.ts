@@ -1,4 +1,7 @@
-/** Three Robotics Center listings with the same billing unit and minimum order, checked 5 December 2026. */
+/**
+ * The lowest-priced Robotics Center listing of each kind, with the same billing unit and minimum order, checked
+ * 5 December 2026. `topHourlyUsd` is the highest price listed for that kind.
+ */
 export const DATA_PRICE_LADDER_SOURCES = ['roboticscenter-marketplace'] as const;
 export const MINIMUM_RECORDED_HOURS = 10;
 
@@ -9,6 +12,7 @@ export const DATA_ORDERS = [
     listing: 'Household Egocentric Video (1080p, unlabelled)',
     delivers: 'A head camera records what a person sees while doing chores.',
     hourlyUsd: 90,
+    topHourlyUsd: 270,
   },
   {
     id: 'handheld-grippers',
@@ -16,6 +20,7 @@ export const DATA_ORDERS = [
     listing: 'Bimanual Handheld Gripper Trajectories',
     delivers: 'Wrist cameras record the scene. Sensors track where each tool moves and how far it opens.',
     hourlyUsd: 375,
+    topHourlyUsd: 600,
   },
   {
     id: 'robot-arm',
@@ -23,6 +28,7 @@ export const DATA_ORDERS = [
     listing: 'Soft / Compliant Arm Teleop (LeRobot)',
     delivers: 'Two cameras record the grasp alongside the arm’s state and the commands sent to it.',
     hourlyUsd: 450,
+    topHourlyUsd: 1200,
   },
 ] as const;
 
@@ -36,5 +42,5 @@ const formatter = new Intl.NumberFormat('en-US', {
 
 export const usd = (amount: number) => formatter.format(amount);
 export const DATA_PRICE_LADDER_DESCRIPTION =
-  `Minimum orders at Robotics Center each buy ${MINIMUM_RECORDED_HOURS} recorded hours. ` +
-  DATA_ORDERS.map((order) => `${order.label} costs ${usd(orderTotal(order.hourlyUsd))} at ${usd(order.hourlyUsd)} per hour`).join('. ') + '.';
+  `The minimum order at Robotics Center is ${MINIMUM_RECORDED_HOURS} recorded hours. ` +
+  DATA_ORDERS.map((order) => `${order.label} costs from ${usd(orderTotal(order.hourlyUsd))}, at ${usd(order.hourlyUsd)} per hour, to ${usd(orderTotal(order.topHourlyUsd))}`).join('. ') + '.';
