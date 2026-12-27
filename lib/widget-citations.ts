@@ -61,6 +61,7 @@ import { SIMULATED_AGAINST_PHYSICAL_SOURCES } from '@/lib/simulated-against-phys
 import { HOME_SHIPMENTS_SOURCE } from '@/lib/home-robot-shipments';
 import { GROWTH_SOURCES } from '@/lib/robotics-growth-2026';
 import { COBOT_CONTACT_SPEED_SOURCES } from '@/lib/cobot-contact-speed';
+import { ASTRA_TASKS_SOURCE } from '@/lib/astra-dexterous-tasks';
 
 export const WIDGET_CITATION_IDS = {
   ModelBasedLoop: () => [...MODEL_BASED_LOOP_SOURCES],
@@ -115,6 +116,7 @@ export const WIDGET_CITATION_IDS = {
   HomeRobotShipments: () => [HOME_SHIPMENTS_SOURCE],
   RoboticsGrowth2026: () => [...GROWTH_SOURCES],
   CobotContactSpeed: () => [...COBOT_CONTACT_SPEED_SOURCES],
+  AstraDexterousTasks: () => [ASTRA_TASKS_SOURCE],
   GripperFamilies: () => [...GRIPPER_FAMILY_SOURCES],
   FundingHumanoidCounts: () => [...FUNDING_HUMANOID_SOURCES],
   SafetyRulesTimeline: () => [...SAFETY_RULE_SOURCES],

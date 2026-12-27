@@ -41,6 +41,7 @@ import { SIMULATED_AGAINST_PHYSICAL_DESCRIPTION } from './simulated-against-phys
 import { HOME_SHIPMENTS_DESCRIPTION } from './home-robot-shipments.ts';
 import { COBOT_CONTACT_SPEED_DESCRIPTION } from './cobot-contact-speed.ts';
 import { GROWTH_DESCRIPTION } from './robotics-growth-2026.ts';
+import { ASTRA_TASKS_DESCRIPTION } from './astra-dexterous-tasks.ts';
 import { DATA_PRICE_LADDER_DESCRIPTION } from './data-price-ladder.ts';
 import { SURGICAL_AUTONOMY_DESCRIPTION } from './surgical-autonomy-ladder.ts';
 import { UNDERWATER_LINK_DESCRIPTION } from './underwater-link-times.ts';
@@ -387,6 +388,13 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     route: '/frontier/robotics-in-2026/',
     quantityNames: ['growth', 'count'],
     text: GROWTH_DESCRIPTION,
+  },
+  {
+    component: 'AstraDexterousTasks',
+    file: 'components/interactive/astra-dexterous-tasks.tsx',
+    route: '/manipulation/gpt-6-3-astra/',
+    quantityNames: ['attempts', 'out of ten'],
+    text: ASTRA_TASKS_DESCRIPTION,
   },
   {
     component: 'UmiCollectionRates',
