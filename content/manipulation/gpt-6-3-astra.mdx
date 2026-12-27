@@ -25,7 +25,8 @@ citations:
   - playground-aa-robotics-2026
   - playground-efe-2026
   - ruabench-timing-2026
-  - playground-astra-2026
+  - robocolosseum-leaderboard-2026
+  - playground-robocoliseum-s2-2026
   - zap-2026
   - pyrua-lean-2026
   - galbot-astra-policies-2026
@@ -75,7 +76,7 @@ Every row below is GPT-6.3 Astra. Tasks, scoring and time limits differ, so the 
 
 </ColumnComparison>
 
-Playground lists two more tests, left out here: GPT-6.3 Astra was first of 13 on RoboColosseum and third of 32 on RoboColiseum S2 <Cite id="playground-astra-2026" />.
+Two more tests are left out of the tables. RoboColosseum rates each robot separately: in late December GPT-6.3 Astra was ahead of GPT-6.2 Astra on a one-armed Franka, and behind it on two-armed YAM and small SO-101 robots <Cite id="robocolosseum-leaderboard-2026" />. On RoboColiseum S2, a simulation run by AgiBot, it was third of 32 entries, with 39.3 points against 27.4 for GPT-6.2 Astra <Cite id="playground-robocoliseum-s2-2026" />.
 
 Whether robot data went into training is not disclosed. The system card says "diverse datasets" and names no source <Cite id="gpt-63-astra-system-card-2026" />. In November a spokesperson told Fortune that general-purpose models, GPT-6 Astra among them, could be applied directly to robotics, and that this led the company to disband its stand-alone robotics team and move the researchers to other teams <Cite id="fortune-openai-robotics-2026" />.
 
@@ -112,9 +113,9 @@ The robot usually waits while the model thinks. Two labs timed both recent versi
 
 In December 2026 the model cost \$8 per million input tokens and \$40 per million output tokens, the same as GPT-6.2 Astra <Cite id="gpt-63-astra-launch-2026" />. GPT-6 Astra cost \$10 and \$50 <Cite id="playground-gpt-6-astra-2026" />. OpenAI says it raised serving speed by 25% that month <Cite id="gpt-63-astra-launch-2026" />. Fast mode doubles the price, and the quicker Ultrafast mode is not offered for this version <Cite id="gpt-63-astra-model-2026" />.
 
-Trained robot policies answer far sooner. NVIDIA timed GPT-6 Astra, called directly in simulation, at 18.56 seconds and π0.5 at 47 milliseconds <Cite id="nvidia-astranomy-2026" />. In RUABench, when the scene never waited, the best trained policy beat every language model on each of the three robot types both could use <Cite id="ruabench-timing-2026" />.
+Trained robot policies answer far sooner. NVIDIA timed GPT-6 Astra, called directly in simulation, at 18.56 seconds and π0.5 at 47 milliseconds <Cite id="nvidia-astranomy-2026" />. In RUABench, when the scene never waited, the best trained policy beat every language model on each of the three robot types both were tested on <Cite id="ruabench-timing-2026" />.
 
-On Positronic's board in late December, the trained policy FLUX-mimic-x finished 2.90 tasks a minute, against 0.60 for GPT-6.3 Astra and 1.94 for a person operating the robot remotely <Cite id="phail-board-2026" />. That speed counts successful runs only, and the person's best run of each task. The board's estimated success rate, which adjusts for task difficulty, was 69.7% against 87.6% <Cite id="phail-method-2026" />. Agentic robotics explains [what happens when the scene keeps moving](/frontier/agentic-robotics/#moving-belt).
+On Positronic's board in late December, the trained policy FLUX-mimic-x finished 2.90 tasks a minute, against 0.60 for GPT-6.3 Astra and 1.94 for a person operating the robot remotely <Cite id="phail-board-2026" />. That speed counts successful runs only, and the person's best run of each task. The board's estimated success rate, which adjusts for task difficulty, was 69.7% against 87.6% <Cite id="phail-board-2026" /> <Cite id="phail-method-2026" />. Agentic robotics explains [what happens when the scene keeps moving](/frontier/agentic-robotics/#moving-belt).
 
 ## Where does GPT-6.3 Astra fail?
 
@@ -141,7 +142,7 @@ GPT-6.3 Astra scored higher than GPT-6.2 Astra on seven of these eight tests, th
 
 <ColumnComparison label="Compare Astra versions by" initial="GPT-6.3 Astra">
 
-| Test | GPT-6 Astra | GPT-6.2 Astra | GPT-6.3 Astra | Best language model outside the Astra line |
+| Test | GPT-6 Astra | GPT-6.2 Astra | GPT-6.3 Astra | Best other language model |
 | --- | --- | --- | --- | --- |
 | Ember-0; physical, 449 to 480 scored attempts each <Cite id="playground-ember-2026" /> | 19.6% | 40.5% | 52.7% | GPT-6.1 Sol, 19.3% <Cite id="ember-0-leaderboard-2026" /> |
 | Poke & Wiggle; physical, 900 each | 34% <Cite id="poke-wiggle-gpt-6-astra-2026" /> | 39% | 56% | Claude Fable 5.2, 65% <Cite id="poke-wiggle-leaderboard-2026" /> |
