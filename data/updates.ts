@@ -20,11 +20,11 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-29', domain: 'rl-sim2real', slug: 'mujoco', note: 'New guide to MuJoCo, current to version 4.2.' },
   { date: '2026-12-29', domain: 'manipulation', slug: 'nvidia-gr00t', note: 'Which GR00T to download, and who may use it.' },
   { date: '2026-12-29', domain: 'manipulation', slug: 'pi-line', note: 'Which π model to start from, and under what license.' },
   { date: '2026-12-29', domain: 'frontier', slug: 'agentic-robotics', note: 'What robot-use agents cost, and how to try one.' },
   { date: '2026-12-29', domain: 'manipulation', slug: 'gemini-robotics', note: 'What happened to Argon, and which models still work.' },
-  { date: '2026-12-29', domain: 'rl-sim2real', slug: 'mujoco', note: 'New guide to MuJoCo, current to version 4.2.' },
   { date: '2026-12-28', domain: 'rl-sim2real', slug: 'isaac-lab', note: 'New guide to Isaac Lab, current to version 3.1.' },
   { date: '2026-12-28', domain: 'world-models', slug: 'nvidia-cosmos', note: 'New guide: Cosmos versions, licenses and what outside tests found.' },
   { date: '2026-12-27', domain: 'data-hardware', slug: 'actuators-and-motors', note: 'Corrects the walking speed that safe distances assume.' },
