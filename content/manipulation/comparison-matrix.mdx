@@ -80,7 +80,7 @@ This guide compares vision-language-action (VLA) models and other robot policies
 
 ## Narrow the field before comparing scores
 
-Downloadable checkpoints differ in what they were trained to do. Google supplies three RT-1 checkpoints trained on different mixes of robot and simulated data <Cite id="rt1-checkpoints-2022" />. LeRobot's ACT checkpoint moves a cube between two arms in simulation <Cite id="lerobot-act-cube-checkpoint-2024" />. The Diffusion Policy Push-T checkpoint reads simulated positions <Cite id="diffusion-policy-pusht-checkpoint-2023" />. A camera-only robot needs a checkpoint trained on images.
+Downloadable checkpoints differ in what they were trained to do. Google supplies three RT-1 checkpoints trained on different mixes of robot and simulated data <Cite id="rt1-checkpoints-2022" />. LeRobot's ACT checkpoint moves a cube between two arms in simulation <Cite id="lerobot-act-cube-checkpoint-2024" />. The [Diffusion Policy](/manipulation/diffusion-policy/) Push-T checkpoint reads simulated positions <Cite id="diffusion-policy-pusht-checkpoint-2023" />. A camera-only robot needs a checkpoint trained on images.
 
 Checkpoints for the DROID setup, a Franka arm with a Robotiq gripper, need very different [GPUs](/data-hardware/robot-computers/) to run. Praxis-1 needs one with 80 GB of memory <Cite id="praxis-1-droid-card-2026" />, GR00T N1.7 at least 16 GB <Cite id="isaac-gr00t-repo-2026" /> and π0.5 more than 8 GB <Cite id="openpi-repo-2024" />.
 
@@ -113,9 +113,9 @@ A control rate counts commands per second; inference latency is the wait for a p
 
 ## What each model builds on and controls
 
-Policies take tasks in different forms. Octo accepts an instruction in words or a picture of the goal <Cite id="octo-2024" />. Skild S1 takes a demonstration video <Cite id="skild-s1-2026" />.
+Policies take tasks in different forms. Octo accepts an instruction in words or a picture of the goal <Cite id="octo-2024" />. [Skild S1](/companies/skild-ai/) takes a demonstration video <Cite id="skild-s1-2026" />.
 
-Open X-Embodiment pooled data from 22 robot types <Cite id="open-x-embodiment-2023" />. Outputs decide which robots a policy can drive. CrossFormer sent two-dimensional waypoints to both a ground robot and a quadcopter flying at a fixed height <Cite id="crossformer-2024" />.
+Open X-Embodiment pooled data from [22 robot types](/manipulation/cross-embodiment/) <Cite id="open-x-embodiment-2023" />. Outputs decide which robots a policy can drive. CrossFormer sent two-dimensional waypoints to both a ground robot and a quadcopter flying at a fixed height <Cite id="crossformer-2024" />.
 
 Hierarchy separates planning from motion. π0.5 predicts a subtask and conditions its actions on it inside one model <Cite id="pi05-2025" />. π0 can take subtasks from another vision-language model <Cite id="pi0-2024" />. [GR00T](/manipulation/nvidia-gr00t/) N1.7's SONIC workflow hands latent action tokens to a separate whole-body controller <Cite id="isaac-gr00t-repo-2026" />.
 

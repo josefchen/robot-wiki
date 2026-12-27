@@ -90,7 +90,7 @@ Suppose each shape below stands for a kitchen. Switch from “Scene 4 only” to
 
 ## Knowing what is easier than knowing how
 
-RT-2 showed that [web pretraining](/manipulation/foundation-models/) teaches concepts missing from the robot data, such as which object is smallest <Cite id="rt2-2023" />. Grasping that object with a particular gripper still takes robot learning, and action training can overwrite web knowledge. Physical Intelligence found that naively adding an action expert "significantly harms both training speed and knowledge transfer" <Cite id="knowledge-insulation-paper-2025" />.
+[RT-2](/manipulation/vla-models/) showed that [web pretraining](/manipulation/foundation-models/) teaches concepts missing from the robot data, such as which object is smallest <Cite id="rt2-2023" />. Grasping that object with a particular gripper still takes robot learning, and action training can overwrite web knowledge. Physical Intelligence found that naively adding an action expert "significantly harms both training speed and knowledge transfer" <Cite id="knowledge-insulation-paper-2025" />.
 
 | Approach | Works |
 | --- | --- |
@@ -117,7 +117,7 @@ Generalist says it pretrained GEN-1.6 in one day with 1.4% of GEN-1.5's compute 
 
 A *shot* is an example of the target task. In <Term id="zero-shot-transfer">zero-shot transfer</Term> the robot gets none on the target; in one-shot learning it gets one.
 
-Generalist reports 59% average success across ten tasks for GEN-1.5 after one short demonstration <Cite id="gen-1-5-2026" />. Google says Gemini Robotics On-Device 2 typically adapts to a new two-armed robot from under 200 examples <Cite id="gemini-robotics-2-2026" />. Transfer can break when contact or body motion changes. "Zero" can also hide upstream work: TwinScaler's synthetic training data started from ten real demonstrations per task <Cite id="twinscaler-2026" />.
+Generalist reports 59% average success across ten tasks for [GEN-1.5](/manipulation/generalist-policies/) after one short demonstration <Cite id="gen-1-5-2026" />. Google says Gemini Robotics On-Device 2 typically adapts to a new two-armed robot from under 200 examples <Cite id="gemini-robotics-2-2026" />. Transfer can break when contact or body motion changes. "Zero" can also hide upstream work: TwinScaler's synthetic training data started from ten real demonstrations per task <Cite id="twinscaler-2026" />.
 
 | Transfer | Examples on the target | Result |
 | --- | --- | --- |
@@ -157,7 +157,7 @@ EgoScale assembled 20,854 hours of action-labeled <Term id="egocentric-video">fi
 
 The paper fits its law to prediction error, which it says closely tracks task completion. The dashed line is the wiki's fit to task completion; extended to about 250,000 hours, it predicts more than 100% <Cite id="egoscale-2026" />.
 
-NVIDIA reports that adding GR00T 2's human video, with robot data fixed, raised real-robot success on unseen tasks from 18% to 41%, without leveling off <Cite id="gr00t-2-whitepaper-2026" />. GR00T N1 mixed robot data, synthetic data and human video; N1.7 added 20,000 hours of EgoScale video <Cite id="gr00t-n1-2025" /> <Cite id="isaac-gr00t-repo-2026" />.
+NVIDIA reports that adding [GR00T 2](/manipulation/nvidia-gr00t/)'s human video, with robot data fixed, raised real-robot success on unseen tasks from 18% to 41%, without leveling off <Cite id="gr00t-2-whitepaper-2026" />. GR00T N1 mixed robot data, synthetic data and human video; N1.7 added 20,000 hours of EgoScale video <Cite id="gr00t-n1-2025" /> <Cite id="isaac-gr00t-repo-2026" />.
 
 | Work | What it measures or predicts |
 | --- | --- |

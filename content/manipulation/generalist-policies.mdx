@@ -67,7 +67,7 @@ seeAlso:
 
 import { GeneralistReleaseTimeline } from '@/components/interactive/generalist-release-timeline';
 
-A generalist policy is one learned model that controls a robot across many tasks, and sometimes across several robot bodies <Cite id="tri-lbm-2025" />. Besides [Physical Intelligence's π models](/manipulation/pi-line/), Google DeepMind, NVIDIA, Figure, AgiBot, Skild and Generalist build such policies and mostly report their own results <Cite id="pi05-2025" /> <Cite id="pi06-model-card-2025" /> <Cite id="pi07-2026" />.
+A generalist policy is one learned model that controls a robot across many tasks, and sometimes across [several robot bodies](/manipulation/cross-embodiment/) <Cite id="tri-lbm-2025" />. Besides [Physical Intelligence's π models](/manipulation/pi-line/), Google DeepMind, NVIDIA, Figure, AgiBot, [Skild](/companies/skild-ai/) and Generalist build such policies and mostly report their own results <Cite id="pi05-2025" /> <Cite id="pi06-model-card-2025" /> <Cite id="pi07-2026" />.
 
 <Image id="gemini-robotics-apollo-franka-2025" />
 
@@ -75,7 +75,7 @@ A generalist policy is one learned model that controls a robot across many tasks
 
 Several of these systems split control in two. Figure's Helix runs a 7-billion-parameter vision-language model that updates a task representation 7 to 9 times a second. A smaller policy turns that representation, images and robot state into wrist, finger, torso and head targets 200 times a second <Cite id="helix-2025" />.
 
-Helix 02 (2026) adds S0, a 1 kHz whole-body controller that Figure says replaced 109,504 lines of hand-written C++. Neither Helix post reports repeated-trial success rates or release terms <Cite id="helix-02-2026" />.
+Helix 02 (2026) adds S0, a 1 kHz [whole-body controller](/rl-sim2real/humanoid-wbc/) that Figure says replaced 109,504 lines of hand-written C++. Neither Helix post reports repeated-trial success rates or release terms <Cite id="helix-02-2026" />.
 
 The timeline dates each paper or announcement and marks whether the weights can be downloaded. Weights can come months later: π0.5's paper appeared in April 2025 and its checkpoint in September <Cite id="pi05-2025" /> <Cite id="openpi-repo-2024" />.
 
@@ -112,7 +112,7 @@ DeepMind's March 2025 report describes a cloud backbone and an on-robot decoder 
 | N1.7, April 2026 <Cite id="isaac-gr00t-repo-2026" /> | 3 billion parameters; human and robot motion as relative hand positions; 20,000 hours of EgoScale video <Cite id="egoscale-2026" />; Apache 2.0 code, NVIDIA Open Model License weights <Cite id="gr00t-n17-checkpoint-2026" /> |
 | GR00T 2, November 2026 <Cite id="gr00t-2-2026" /> | A world action model: one diffusion transformer predicts video and actions; early access still forthcoming in December 2026 <Cite id="gr00t-2-december-access-2026" /> |
 
-[GR00T](/manipulation/nvidia-gr00t/) 2 pretrained on 402,730 hours of first-person human video, 10,184 hours of handheld-gripper data and 23,500 hours of robot demonstrations. On 50 tasks new to the target robot, it succeeded 40% of the time with no target demonstrations and 95% after five. The tasks were chosen because five demonstrations sufficed <Cite id="gr00t-2-2026" />.
+[GR00T](/manipulation/nvidia-gr00t/) 2 pretrained on 402,730 hours of first-person human video, 10,184 hours of handheld-gripper data and 23,500 [hours of robot demonstrations](/data-hardware/data-market/#the-largest-corpora-record-people). On 50 tasks new to the target robot, it succeeded 40% of the time with no target demonstrations and 95% after five. The tasks were chosen because five demonstrations sufficed <Cite id="gr00t-2-2026" />.
 
 ## Other labs report high scores with thin protocols
 

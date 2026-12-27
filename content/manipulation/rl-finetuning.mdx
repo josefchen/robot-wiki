@@ -118,7 +118,7 @@ $$
 
 Advantage-weighted regression fits the same target in two supervised steps <Cite id="awr-2019" />. Dropping the label at random during training allows classifier-free guidance, and a guidance weight above one leans further toward the positive label <Cite id="cfg-2022" />.
 
-Against [offline RL](/rl-sim2real/offline-rl/) plus demonstration fine-tuning, Recap more than doubled successful espresso and laundry tasks per hour and roughly halved failures <Cite id="pistar06-2025" />. Physical Intelligence also trains a small policy for the precise phase of a task, such as seating a plug, which ran up to three times faster across four tasks <Cite id="rlt-2026" />.
+Against [offline RL](/rl-sim2real/offline-rl/) plus demonstration fine-tuning, Recap more than doubled successful espresso and laundry tasks per hour and roughly halved failures <Cite id="pistar06-2025" />. [Physical Intelligence](/companies/physical-intelligence/) also trains a small policy for the precise phase of a task, such as seating a plug, which ran up to three times faster across four tasks <Cite id="rlt-2026" />.
 
 ## Real-robot RL works with a person on hand
 
@@ -178,4 +178,4 @@ Even one paper's ranking depends on the checkpoint chosen. RLinf trained two π�
 
 In simulated pick-and-place, PPO beat three other objectives, including GRPO <Cite id="grpo-2024" />, and generalized better than supervised fine-tuning <Cite id="rl-vla-generalization-2025" />. Value-based recipes raised held-out success by up to 58 points in simulation when trained on enough tasks, and forgot otherwise <Cite id="generalist-rl-improvement-2026" />. SimpleVLA-RL lifted OpenVLA-OFT's average on four simulated LIBERO suites from 91.0% to 99.1% <Cite id="openvla-oft-2025" /> <Cite id="simplevla-rl-2025" />.
 
-Much of the cost lies outside the algorithm. No vision-language model yet gives good robot rewards across tasks <Cite id="roboreward-2026" />, and naive VLA fine-tuning fails without scene resets <Cite id="cronos-2026" />. ENPIRE's coding agents automate resets, rollouts and checks, and trained a zip-tie fastening policy to 99% success <Cite id="enpire-2026" />. Physical Intelligence says π0.7 runs an espresso machine without extra tuning, on par with models RL-fine-tuned for it <Cite id="pi07-2026" />.
+Much of the cost lies outside the algorithm. No vision-language model yet gives good robot rewards across tasks <Cite id="roboreward-2026" />, and naive VLA fine-tuning fails without scene resets <Cite id="cronos-2026" />. ENPIRE's [coding agents](/frontier/agentic-robotics/) automate resets, rollouts and checks, and trained a zip-tie fastening policy to 99% success <Cite id="enpire-2026" />. Physical Intelligence says π0.7 runs an espresso machine without extra tuning, on par with models RL-fine-tuned for it <Cite id="pi07-2026" />.

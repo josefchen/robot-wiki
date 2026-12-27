@@ -59,7 +59,7 @@ A robot foundation model is pretrained on broad data so that what it learns carr
 
 ## A result depends on what the model has seen
 
-Open X-Embodiment pools recordings from 22 robot embodiments <Cite id="open-x-embodiment-2023" />, so a task new to one arm can be familiar from another. A transfer claim depends on the pretraining data, what the model predicts, which commands reach the robot, and what experimenters supplied for the new task.
+Open X-Embodiment pools recordings from [22 robot embodiments](/manipulation/cross-embodiment/) <Cite id="open-x-embodiment-2023" />, so a task new to one arm can be familiar from another. A transfer claim depends on the pretraining data, what the model predicts, which commands reach the robot, and what experimenters supplied for the new task.
 
 ## Models differ most in what a new task costs
 
@@ -106,7 +106,7 @@ A policy that sees only the current observation often fails tasks that depend on
 
 ## Humanoids: the body limits what transfers
 
-[GR00T](/manipulation/nvidia-gr00t/) N1 couples a vision-language model with a diffusion-based action generator <Cite id="gr00t-n1-2025" />. LeVERB sends learned commands to a separate whole-body controller <Cite id="leverb-2025" />.
+[GR00T](/manipulation/nvidia-gr00t/) N1 couples a vision-language model with a diffusion-based action generator <Cite id="gr00t-n1-2025" />. LeVERB sends learned commands to a separate [whole-body controller](/rl-sim2real/humanoid-wbc/) <Cite id="leverb-2025" />.
 
 Human video can help a robot repeat a trained chore in a new home. Helix 2.5 learned three chores elsewhere and was then tested in [30 unseen homes](/adjacent/home-robots/#success-rates-in-real-homes-count-different-things). Figure reports success in 56% of trials after pretraining on its Index human videos, against 9% for the same network trained from scratch <Cite id="helix-2-5-2026" />. In a proof of concept with Mercedes-Benz, Google reports 96% success for [Gemini Robotics](/manipulation/gemini-robotics/) 2.5 kitting parts on Apptronik's Apollo 2 <Cite id="gemini-robotics-2-5-2026" />.
 

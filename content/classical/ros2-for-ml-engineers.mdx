@@ -110,7 +110,7 @@ tf2 keeps a time-buffered tree of frames and transforms data between any two at 
 
 REP 105 defines `odom` as a drifting frame and lets `map` poses jump <Cite id="rep-105-2010" />; camera optical frames take an `_optical` suffix and their own axes <Cite id="rep-103-2010" />. A policy trained on <Term id="end-effector">end-effector</Term> motions in the base frame cannot take tool-frame motions <Cite id="modern-robotics-2017" />.
 
-URDF, the most common robot-description format, lists links, joints, geometry and limits <Cite id="urdf-dataset-2023" />. MoveIt 2's planning scene adds world geometry for kinematics and collision checks <Cite id="moveit-planning-scene-2026" />.
+URDF, the most common robot-description format, lists links, joints, geometry and limits <Cite id="urdf-dataset-2023" />. MoveIt 2's planning scene adds world geometry for [kinematics](/classical/kinematics/) and [collision checks](/classical/motion-planning/) <Cite id="moveit-planning-scene-2026" />.
 
 ## Inference stays out of the hard real-time loop
 

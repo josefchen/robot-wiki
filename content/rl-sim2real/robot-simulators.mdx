@@ -91,7 +91,7 @@ A learned [world model](/world-models/world-models-vs-simulators/) predicts what
 
 For [reinforcement learning](/rl-sim2real/rl-for-robotics/), simulation steps thousands of robots at once and resets them, while hardware runs in real time and falls can damage it <Cite id="rudin-2021" /> <Cite id="haarnoja-walk-2019" />. The RAI Institute's Atlas policies tracked human motion after about 150 million simulator runs per maneuver and transferred zero-shot <Cite id="rai-atlas-rl-2025" />.
 
-NVIDIA generated 780,000 simulated trajectories for GR00T N1, equal to 6,500 hours of human demonstration, in 11 hours <Cite id="gr00t-n1-2025" />. MimicGen grew about 200 human demonstrations to over 50,000 <Cite id="mimicgen-2023" />, and Contact-GraspNet trained on 17 million simulated grasps <Cite id="contact-graspnet-2021" />. In [generative simulation](/world-models/generative-sim/), RoboGen has GPT-4 propose a task, describe the scene and write a reward function <Cite id="robogen-2024" />.
+NVIDIA generated 780,000 simulated trajectories for GR00T N1, equal to 6,500 hours of human demonstration, in 11 hours <Cite id="gr00t-n1-2025" />. MimicGen grew about 200 human demonstrations to over 50,000 <Cite id="mimicgen-2023" />, and Contact-GraspNet trained on 17 million [simulated grasps](/classical/grasp-planning/#how-planners-learn-from-simulated-grasps) <Cite id="contact-graspnet-2021" />. In [generative simulation](/world-models/generative-sim/), RoboGen has GPT-4 propose a task, describe the scene and write a reward function <Cite id="robogen-2024" />.
 
 Adding simulated to real demonstrations raised average physical success on six Panda arm and GR-1 humanoid tasks from 45.3% to 83.2% <Cite id="sim-real-cotraining-2025" />. For testing, TRI ran its Large Behavior Models in over 47,000 simulated rollouts alongside 1,800 real ones <Cite id="tri-lbm-2025" />.
 
@@ -99,7 +99,7 @@ Adding simulated to real demonstrations raised average physical success on six P
 
 NVIDIA's line runs from Isaac Gym to Orbit, a framework on Isaac Sim that became Isaac Lab <Cite id="orbit-2023" /> <Cite id="isaac-lab-2025" />. Google DeepMind's line builds on MuJoCo, open source since 2022 <Cite id="mujoco-overview-docs-2026" />. MuJoCo Warp, an accelerator version, is one of several solvers in Newton, which Disney Research, Google DeepMind and NVIDIA started <Cite id="newton-lf-2025" /> <Cite id="newton-repo-2026" />.
 
-Skild AI measured its Steel solver at 3.8 times the physics-only throughput of PhysX across 20 tasks, and MuJoCo Warp at 2.9 times. Both are geometric means, with each engine at its best measured batch size. Steel ran with an opt-in setting and beat PhysX on 19 tasks <Cite id="skild-steel-2026" />.
+[Skild AI](/companies/skild-ai/) measured its Steel solver at 3.8 times the physics-only throughput of PhysX across 20 tasks, and MuJoCo Warp at 2.9 times. Both are geometric means, with each engine at its best measured batch size. Steel ran with an opt-in setting and beat PhysX on 19 tasks <Cite id="skild-steel-2026" />.
 
 MuJoCo's core engine runs on a CPU <Cite id="mujoco-overview-docs-2026" />, while Isaac Lab's default Newton training setup needs an NVIDIA GPU of the Turing generation or newer <Cite id="isaac-lab-installation-2026" />. Adding Isaac Sim raises the listed minimum to an RTX 4080 with 16 GB and excludes GPUs without ray-tracing cores, like the H100 <Cite id="isaac-sim-requirements-2026" />.
 

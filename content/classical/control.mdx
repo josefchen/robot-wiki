@@ -116,7 +116,7 @@ MPC executes the first action, measures the robot again and re-plans, which corr
 
 Khatib's controller computes the torques that make the hand follow a trajectory, through the [kinematic](/classical/kinematics) <Term id="jacobian">Jacobian</Term> that maps joint to hand velocities <Cite id="khatib-1987" />. Sentis and Khatib put contact and joint limits first and let posture act in the leftover <Term id="degrees-of-freedom">degrees of freedom</Term> <Cite id="sentis-khatib-2005" />.
 
-Whole-body control solves a weighted quadratic program (QP) every tick:
+[Whole-body control](/rl-sim2real/humanoid-wbc/) solves a weighted quadratic program (QP) every tick:
 
 $$
 \begin{aligned}

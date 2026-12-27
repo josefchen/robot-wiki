@@ -58,7 +58,7 @@ import { Clip } from '@/components/motion/clip';
 
 H2O pairs 12 human and humanoid joints. It aligns both bodies in a common rest pose and fits the SMPL body shape <Cite id="smpl-2015" /> to the Unitree H1 <Cite id="unitree-h1-2026" />. It then minimizes the 12 joint-position differences with Adam <Cite id="h2o-2024" />.
 
-GMR weights a correspondence between key human and robot bodies by position and orientation. It aligns the rest poses and scales the upper and lower body separately. It then solves differential inverse kinematics with joint limits in two stages.
+GMR weights a correspondence between key human and robot bodies by position and orientation. It aligns the rest poses and scales the upper and lower body separately. It then solves differential [inverse kinematics](/classical/kinematics/#inverse-kinematics-has-many-answers-or-none) with joint limits in two stages.
 
 The first matches body orientations and end-effector positions; the second adds the positions of all key bodies. Each frame starts from the previous frame's result. Subtracting the lowest body's height is meant to remove floating and ground penetration <Cite id="gmr-retargeting-2025" />.
 
