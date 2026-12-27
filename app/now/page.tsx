@@ -22,6 +22,7 @@ import {
 import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
 import { routeSeoProfile } from '@/lib/seo-profiles';
 import { materialAttributes } from '@/lib/site-materials';
+import { developmentsCsvColumns } from '@/lib/development-exports';
 import { datasetJsonLd, webPageJsonLd } from '@/lib/structured-data';
 
 const profile = routeSeoProfile(NOW_PATH);
@@ -108,9 +109,9 @@ export default function NowPage() {
             path: NOW_PATH,
             csvPath: '/now/developments.csv',
             name: 'Robotics findings, dated and sourced',
-            description: `${counts.developments} dated robotics developments between ${counts.developmentSpan}: research results, deployments and policy, each with what it shows, what it does not show and its sources.`,
+            description: `${counts.developments} dated robotics developments between ${counts.developmentSpan}: research results, deployments, funding and policy, each with what it shows, what it does not show and its sources.`,
             dateModified: NOW_AS_OF,
-            columns: ['date', 'area', 'finding', 'interpretation', 'limitation', 'permalink', 'sources'],
+            columns: developmentsCsvColumns(),
           }),
         }}
       />

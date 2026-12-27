@@ -9,7 +9,7 @@ import { SITE_DISPLAY_NAME, SITE_URL } from './site.ts';
  */
 type CitedGuide = {
   entry: Pick<ModuleRegistryEntry, 'domain' | 'slug' | 'title'>;
-  /** The day the guide last changed, as ISO `YYYY-MM-DD`. */
+  /** The "Updated" day the guide's own header prints, as ISO `YYYY-MM-DD`. */
   updated: string;
 };
 
@@ -20,7 +20,8 @@ function guideUrl({ domain, slug }: CitedGuide['entry']): string {
 }
 
 export function guideCitationText({ entry, updated }: CitedGuide): string {
-  return `${FAMILY}, ${GIVEN[0]}. (${updated.slice(0, 4)}). ${entry.title}. ${SITE_DISPLAY_NAME}. Updated ${formatLongDate(updated)}. ${guideUrl(entry)}`;
+  const title = /[.?!]$/.test(entry.title) ? entry.title : `${entry.title}.`;
+  return `${FAMILY}, ${GIVEN[0]}. (${updated.slice(0, 4)}). ${title} ${SITE_DISPLAY_NAME}. Updated ${formatLongDate(updated)}. ${guideUrl(entry)}`;
 }
 
 /** Characters LaTeX reads as commands in running text. */

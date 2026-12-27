@@ -236,7 +236,7 @@ export default async function ModulePage({ params }: { params: Params }) {
       <SeeAlso entries={seeAlsoEntries} />
       <LinkedFrom entries={linkedFromEntries} />
       <References entries={references} article={{ domain, slug }} />
-      <CiteGuide entry={entry} updated={articleDateModified(domain, slug)} />
+      <CiteGuide entry={entry} updated={mod.frontmatter?.lastReviewed ?? articleDateModified(domain, slug)} />
       <ArticleEnd entry={entry} />
       {/* KaTeX's stylesheet, on the pages that typeset math only. It renders
           no markup: its stylesheet link is hoisted into the head. */}

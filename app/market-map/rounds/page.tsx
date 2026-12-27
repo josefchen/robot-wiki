@@ -19,7 +19,6 @@ import {
   ROUNDS_PAGE_PATH,
   ROUNDS_PAGE_SECTIONS,
   ROUNDS_PAGE_TITLE,
-  coverageText,
   investorsLead,
   monthUnconfirmedText,
   roundsLeadSentence,
@@ -29,8 +28,7 @@ import {
 } from '@/lib/rounds-page';
 import { routeSeoProfile } from '@/lib/seo-profiles';
 import { MARKET_SECTION } from '@/lib/site-sections';
-import { windowStart } from '@/lib/rounds';
-import { ROUNDS_CSV_COLUMNS, ROUNDS_CSV_PATH } from '@/lib/market-exports';
+import { EXPORTED_ROUNDS, ROUNDS_CSV_COLUMNS, ROUNDS_CSV_PATH, exportedRoundsSpan } from '@/lib/market-exports';
 import { datasetJsonLd, webPageJsonLd } from '@/lib/structured-data';
 
 const profile = routeSeoProfile(ROUNDS_PAGE_PATH);
@@ -94,10 +92,10 @@ export default function RecentRoundsPage() {
             path: ROUNDS_PAGE_PATH,
             csvPath: ROUNDS_CSV_PATH,
             name: 'Robotics funding rounds',
-            description: `Robotics funding rounds with amount, currency, valuation, lead investors, status and source. ${coverageText()}`,
+            description: `${EXPORTED_ROUNDS.length} robotics funding rounds in 2026: closed, announced, unconfirmed and in talks, each with its source. Amounts are in the announced currency and are not converted. The totals on the page count only rows with status "closed" and in_window "yes". January to June holds United Kingdom and Europe rounds only. Coverage is strongest above $100M outside China; smaller rounds are examples.`,
             dateModified: ROUNDS_AS_OF,
             columns: ROUNDS_CSV_COLUMNS,
-            temporalCoverage: `${windowStart()}/${ROUNDS_AS_OF}`,
+            temporalCoverage: exportedRoundsSpan(),
           }),
         }}
       />
