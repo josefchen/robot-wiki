@@ -385,7 +385,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['diffusion policy', 'diffusion policy robotics', 'diffusion policy paper', 'diffusion policy vs ACT', 'diffusion policy tutorial', 'push-t'],
   },
   '/manipulation/vla-models/': {
-    title: 'VLA Models: What They Are and Which One to Use',
+    title: 'What Is a VLA Model, and Which One to Use?',
     headTerm: 'vision-language-action model',
     description:
       'What a vision-language-action model (VLA) is, which one fits a 24 GB graphics card, what its license allows, and how VLAs do in outside tests.',
@@ -434,7 +434,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['real-time chunking', 'real-time execution of action chunking flow policies', 'VLA inference latency', 'robot policy control frequency'],
   },
   '/manipulation/cross-embodiment/': {
-    title: 'Cross-Embodiment Learning: Can One Robot Arm Teach Another?',
+    title: 'Cross-Embodiment Learning Between Robot Arms',
     headTerm: 'cross-embodiment learning',
     description:
       'Cross-embodiment learning trains one policy on many robots. See what to convert between arms, measured transfer results, and where transfer fails.',

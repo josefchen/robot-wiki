@@ -64,6 +64,7 @@ citations:
   - vla-replica-2026
   - openpi-repo-2024
   - lerobot-hardware-guide-2026
+  - lerobot-pi05-docs-2026
   - openpi-weights-license-2025
   - openpi-gemma-license-2025
   - openpi-training-config-2026
@@ -100,7 +101,7 @@ An ordinary program [repeats fixed moves](/data-hardware/industrial-deployment/#
 
 ## Which VLA model should a new project start from?
 
-π0.5 did best in the outside test in the table's last column. ArmnetBench gave each model 50 demonstrations per task and about 30 tries at each of 12 tasks on low-cost SO-101 arms <Cite id="armnetbench-results-2026" />. Its authors call the ranking an initial comparison <Cite id="armnetbench-2026" />. π0.5 also scored above SmolVLA in [three more SO-101 tests](/data-hardware/lerobot/#π05-led-three-outside-benchmarks-on-the-so-101) <Cite id="so101-failure-recovery-2026" /> <Cite id="so101-demo-scaling-2026" />. The authors of one say its gaps are not statistically settled <Cite id="vla-replica-2026" />.
+π0.5 did best in the outside test in the table's last column, which gives success rates. ArmnetBench gave each model 50 demonstrations per task and about 30 tries at each of 12 tasks on low-cost SO-101 arms <Cite id="armnetbench-results-2026" />. Its authors call the ranking an initial comparison <Cite id="armnetbench-2026" />. π0.5 also scored above SmolVLA in [three more SO-101 tests](/data-hardware/lerobot/#π05-led-three-outside-benchmarks-on-the-so-101) <Cite id="so101-failure-recovery-2026" /> <Cite id="so101-demo-scaling-2026" />. The authors of one say its gaps are not statistically settled <Cite id="vla-replica-2026" />.
 
 A 24 GB card, such as an RTX 4090, meets most of the running needs stated here. Training is harder.
 
@@ -111,7 +112,7 @@ A 24 GB card, such as an RTX 4090, meets most of the running needs stated here. 
 | [π0.5](/manipulation/pi-line/), Physical Intelligence | Over 8 GB <Cite id="openpi-repo-2024" /> | 24 to 40 GB in LeRobot, where 24 GB is tight even at one sample a step <Cite id="lerobot-hardware-guide-2026" />; over 70 GB for every weight in openpi <Cite id="openpi-repo-2024" /> | Neither license named for it bars that, but which one covers the weights is [unsettled](/manipulation/pi-line/#what-license-covers-the-weights): Apache 2.0 <Cite id="openpi-weights-license-2025" />, or Google's Gemma terms, which ban some uses and must be passed on to customers <Cite id="openpi-gemma-license-2025" /> | 47.6% <Cite id="armnetbench-results-2026" /> |
 | π0, Physical Intelligence | Over 8 GB <Cite id="openpi-repo-2024" /> | Over 22.5 GB with LoRA in openpi <Cite id="openpi-repo-2024" />, which has sample settings for it <Cite id="openpi-training-config-2026" />; otherwise as π0.5 | As π0.5 | 35.1% <Cite id="armnetbench-results-2026" /> |
 | [GR00T N1.7](/manipulation/nvidia-gr00t/), NVIDIA | 16 GB or more <Cite id="gr00t-hardware-guide-2026" /> | 40 GB or more <Cite id="gr00t-hardware-guide-2026" /> | Yes <Cite id="isaac-gr00t-repo-2026" />. Products must say “Built on NVIDIA Cosmos” <Cite id="nvidia-open-model-license-2025" />; passing the model on takes a copy of the license and NVIDIA's notice <Cite id="gear-sonic-license-2026" /> | 29.4% <Cite id="armnetbench-results-2026" /> |
-| MolmoAct 2, Ai2 | Under 16 GB for the two-armed YAM version at reduced precision; about 88 GB for the DROID version at full precision <Cite id="molmoact2-repo-2026" /> | Not stated | Apache 2.0 allows it, but Ai2 says the model is intended for research and education <Cite id="molmoact2-repo-2026" /> | 18.9% <Cite id="armnetbench-results-2026" /> |
+| MolmoAct 2, Ai2 | Under 16 GB for the two-armed YAM version at reduced precision, the default. About 88 GB for the DROID version at full precision; its reduced figure is not stated <Cite id="molmoact2-repo-2026" /> | Not stated | Apache 2.0 allows it, but Ai2 says the model is intended for research and education <Cite id="molmoact2-repo-2026" /> | 18.9% <Cite id="armnetbench-results-2026" /> |
 | SmolVLA, Hugging Face | Not stated; 450M parameters <Cite id="smolvla-2025" /> | 10 to 16 GB in LeRobot <Cite id="lerobot-hardware-guide-2026" /> | The code, yes, under Apache 2.0 <Cite id="lerobot-pypi-2026" />. Check the weights' own download page | 15.0% <Cite id="armnetbench-results-2026" /> |
 | OpenVLA, Stanford and others | 15 to 17 GB, or 7 GB with 4-bit weights <Cite id="openvla-2024" /> | About 27 GB or more with LoRA <Cite id="openvla-readme-2026" /> | Yes, under Llama 2's license <Cite id="openvla-readme-2026" />. It asks for a copy of the license, Meta's notice and respect for its use policy, and bars using the model to improve other language models. Companies with over 700 million monthly users when Llama 2 came out must ask Meta <Cite id="llama-2-license-2023" /> | Not tested |
 
@@ -122,9 +123,11 @@ LeRobot's figures are rough estimates for eight samples a step <Cite id="lerobot
 | With one 24 GB card | What it takes | What tests on SO-101 arms suggest |
 | --- | --- | --- |
 | Rent a 40 GB card to train π0.5, then run it on the 24 GB card | About 4 to 8 rented hours for 50 recordings, a rough estimate <Cite id="lerobot-hardware-guide-2026" /> | First of ArmnetBench's seven methods <Cite id="armnetbench-results-2026" /> |
+| Train only π0.5's action network, in LeRobot | Less memory than training every weight, at some cost in success, LeRobot says; it gives no figure <Cite id="lerobot-pi05-docs-2026" /> | In a one-task study, 30 successes in 40 tries after 100 demonstrations <Cite id="so101-demo-scaling-2026" /> |
 | Train SmolVLA | Fits, in LeRobot <Cite id="lerobot-hardware-guide-2026" /> | Last of the seven <Cite id="armnetbench-results-2026" /> |
-| Train π0 with LoRA | Just fits, in openpi on Ubuntu 22.04 <Cite id="openpi-repo-2024" /> | Unclear. In a one-task study, LoRA training left π0.5 with 4 successes in 110 tries <Cite id="so101-demo-scaling-2026" /> |
-| Train [ACT](/manipulation/action-chunking/), a much smaller model, for one fixed job | 2 to 6 GB in LeRobot <Cite id="lerobot-hardware-guide-2026" /> | In that study, 37 of 40 after 100 demonstrations against π0.5's 30, a gap the author calls borderline; after 12, one against 16 <Cite id="so101-demo-scaling-2026" /> |
+| Train π0 with LoRA | Just fits, in openpi on Ubuntu 22.04 <Cite id="openpi-repo-2024" /> | Unclear. In that one-task study, LoRA training left π0.5 with 4 successes in 110 tries <Cite id="so101-demo-scaling-2026" /> |
+| Train [ACT](/manipulation/action-chunking/), a much smaller model, for one fixed job | 2 to 6 GB in LeRobot <Cite id="lerobot-hardware-guide-2026" /> | Fifth of ArmnetBench's seven <Cite id="armnetbench-results-2026" />. In the one-task study, 37 of 40 after 100 demonstrations, seven more than π0.5 with only its action network trained, a gap the author calls borderline; after 12, one against 16 <Cite id="so101-demo-scaling-2026" /> |
+| Train [Diffusion Policy](/manipulation/diffusion-policy/), also much smaller | 8 to 14 GB in LeRobot <Cite id="lerobot-hardware-guide-2026" /> | Fourth of the seven, ahead of ACT and SmolVLA <Cite id="armnetbench-results-2026" /> |
 
 Begin on a real arm with one slow move <Cite id="inspect-robots-so101-repo" />, an emergency stop within reach <Cite id="inspect-robots-rig-reference-2026" /> and [people out of the way](/frontier/safety-and-assurance/).
 
@@ -133,7 +136,7 @@ Begin on a real arm with one slow move <Cite id="inspect-robots-so101-repo" />, 
 
 ## How does a VLA write a move?
 
-One common format is seven numbers: three move the hand, three turn it and one opens or closes the gripper. The original OpenVLA rounds each to one of 256 slots and writes each slot as a word. RT-2 adds a word that marks the task as finished <Cite id="openvla-2024" /> <Cite id="rt2-2023" />.
+One common format is seven numbers: three move the hand, three turn it and one opens or closes the gripper. The original OpenVLA rounds each to one of 256 slots and writes each slot as a word. RT-2 adds a word that marks the task as finished <Cite id="openvla-2024" /> <Cite id="rt2-2023" />. In the figure, each of seven racks holds one number, and its block sits in the chosen slot.
 
 <ActionTokenization className="my-6" />
 

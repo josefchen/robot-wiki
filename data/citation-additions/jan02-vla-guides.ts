@@ -145,4 +145,17 @@ export const ADDITIONS: Citation[] = [
     url: 'https://github.com/lihzha/lap/blob/main/README.md',
     type: 'docs',
   },
+  // "The same finetune with the VLM frozen: less memory, at some cost in success rate." Tip: "Setting
+  // `train_expert_only=true` freezes the VLM and trains only the action expert and projections, allowing finetuning with
+  // reduced memory usage." No figure in GB.
+  {
+    id: 'lerobot-pi05-docs-2026',
+    title: 'π₀.₅ (Pi05) Policy',
+    authors: ['Hugging Face'],
+    year: 2026,
+    accessedOn: READ,
+    venue: 'LeRobot documentation source (GitHub)',
+    url: 'https://github.com/huggingface/lerobot/blob/5831498454e93c71d209ff2e5e823e434f1efd15/docs/source/pi05.mdx',
+    type: 'docs',
+  },
 ];
