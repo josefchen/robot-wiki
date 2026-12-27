@@ -125,7 +125,8 @@ export const ADDITIONS: Citation[] = [
   },
   // Workflow table: Edge has no sound, transfer, video continuation or text to image, and stops at
   // 480p. Sim-Bimanual takes a "Start image + per-frame actions and camera movement" and returns up
-  // to 901 frames at 30 FPS; Sim-Transfer takes a "simulator-rendered control video". "Physically
+  // to 901 frames at 30 FPS; Sim-Transfer takes a "simulator-rendered control video", returns "up to 600
+  // frames at 30 FPS, 480p" and "runs up to 8 parallel environments in real time on one GB200". "Physically
   // grounded simulation, safety-critical control, and complex multi-agent behavior require
   // additional validation".
   {
@@ -139,7 +140,8 @@ export const ADDITIONS: Citation[] = [
     type: 'docs',
   },
   // Image-to-video, one RTX PRO 6000 Blackwell, vLLM-Omni, seconds at 256p, 480p and 720p: 11.04,
-  // 107.77, 376.44.
+  // 107.77, 376.44. Transfer on the same card at 480p, one control (blur, depth, edge or segmentation):
+  // from 217.40 (blur, Diffusers) to 506.88 (depth, PyTorch). Driving maps and several controls at once are left out.
   {
     id: 'cosmos3-nano-benchmark-2026',
     title: 'Cosmos3-Nano Generator Inference Benchmarks',
@@ -148,6 +150,18 @@ export const ADDITIONS: Citation[] = [
     accessedOn: '2026-12-27',
     venue: 'GitHub, NVIDIA Cosmos documentation',
     url: 'https://github.com/NVIDIA/cosmos/blob/262af45de084bc0f9a8b2ab4f4dda2550b3272f5/docs/reference/inference_benchmarks/cosmos3-nano-generator.md',
+    type: 'docs',
+  },
+  // Edge, blur, depth and segmentation samples: "121 frames @ 30 FPS", 4.0 seconds. "Nano (single GPU)
+  // and Super (multi-GPU, 32B)". The benchmark page does not give the length of its transfer clips.
+  {
+    id: 'cosmos3-transfer-guide-2026',
+    title: 'Cosmos3 Video Transfer (control-to-video)',
+    authors: ['NVIDIA'],
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'GitHub, NVIDIA Cosmos inference guide',
+    url: 'https://github.com/NVIDIA/cosmos/blob/262af45de084bc0f9a8b2ab4f4dda2550b3272f5/skills/cosmos3-inference-transfer/SKILL.md',
     type: 'docs',
   },
   // "Nano and Super primary video workloads use 189 frames at 24 FPS"; "measurements must not be

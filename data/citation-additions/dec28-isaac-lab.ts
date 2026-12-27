@@ -367,6 +367,29 @@ export const ADDITIONS: Citation[] = [
     url: 'https://isaac-sim.github.io/IsaacLab/v3.1.0/source/features/imitation-learning/skillgen.html',
     type: 'docs',
   },
+  // "Reduce ``--num_envs`` if the batch does not fit your GPU."
+  {
+    id: 'isaac-lab-tutorial-2026',
+    title: 'Tutorial: placing a vial with an SO-101 arm',
+    authors: DEVELOPERS,
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'isaac-sim/IsaacLab, version 3.1.0',
+    url: 'https://github.com/isaac-sim/IsaacLab/blob/v3.1.0/docs/source/isaaclab/tutorial.rst',
+    type: 'docs',
+  },
+  // "The NVIDIA open kernel modules can be used on any Turing or later GPU (see the table below)"; the table lists the
+  // GeForce RTX 2060.
+  {
+    id: 'nvidia-open-gpu-modules-2026',
+    title: 'NVIDIA Linux Open GPU Kernel Module Source',
+    authors: ['NVIDIA'],
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'GitHub',
+    url: 'https://github.com/NVIDIA/open-gpu-kernel-modules/blob/620.85.02/README.md',
+    type: 'docs',
+  },
   // "``uv run`` installs the core dependencies automatically"; Isaac-Cartpole trains on Newton MJWarp by default.
   {
     id: 'isaac-lab-quickstart-2026',
