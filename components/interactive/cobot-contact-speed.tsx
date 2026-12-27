@@ -145,8 +145,9 @@ export function CobotContactSpeed({ className }: { className?: string }) {
             hand gets {HAND_CASES.trapped.forceN} N and cannot recoil, so its mass counts as infinite. If the arm backs off
             within half a second, the papers use {HAND_CASES['trapped-brief'].forceN} N for a trapped hand too, which
             doubles the speed. The specification gives the formula for a hand that can recoil; using it for a trapped hand
-            is the papers’ step. The Prague paper is stricter and counts even a free hand as immovable, which lowers its
-            speed to the middle column of the table.
+            is the papers’ step. The Prague paper covers only a hand held against a table. The Munich paper prints
+            1.25 m/s for the UR10e with a free hand, about 8% below what its own inputs give, and does not explain the
+            gap.
           </div>
           <div>
             Every speed is relative to a still hand, assumes a blunt contact and leaves out the separate limit on
