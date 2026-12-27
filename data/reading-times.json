@@ -83,6 +83,10 @@
     "words": 1401,
     "minutes": 7
   },
+  "manipulation/gpt-6-3-astra": {
+    "words": 2182,
+    "minutes": 11
+  },
   "rl-sim2real/rl-for-robotics": {
     "words": 1700,
     "minutes": 9
@@ -296,7 +300,7 @@
     "minutes": 10
   },
   "frontier/bear-case": {
-    "words": 1395,
+    "words": 1407,
     "minutes": 7
   },
   "frontier/safety-and-assurance": {
@@ -315,8 +319,12 @@
     "words": 1356,
     "minutes": 7
   },
+  "frontier/robotics-in-2026": {
+    "words": 2179,
+    "minutes": 11
+  },
   "adjacent/autonomous-vehicles": {
-    "words": 1999,
+    "words": 2022,
     "minutes": 10
   },
   "adjacent/drones": {
@@ -348,7 +356,7 @@
     "minutes": 7
   },
   "adjacent/collaborative-robots": {
-    "words": 1552,
+    "words": 1553,
     "minutes": 8
   }
 }
