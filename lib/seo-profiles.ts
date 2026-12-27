@@ -670,7 +670,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'NVIDIA Cosmos: Models, Versions and Hardware',
     headTerm: 'NVIDIA Cosmos',
     description:
-      'NVIDIA Cosmos explained: what Cosmos 3, Predict, Transfer and Reason do, sizes from 2 to 64 billion parameters, licenses, GPU needs and outside tests.',
+      'NVIDIA Cosmos explained: what Cosmos 3, Predict, Transfer and Reason do, sizes from 0.6 to 64 billion parameters, licenses, GPU needs and outside tests.',
     queries: ['NVIDIA Cosmos', 'NVIDIA Cosmos 3', 'Cosmos Predict 2.5', 'Cosmos Transfer', 'Cosmos Reason', 'NVIDIA Cosmos license', 'NVIDIA Cosmos GPU requirements'],
   },
   '/frontier/': {

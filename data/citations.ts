@@ -23822,6 +23822,7 @@ export function getCitation(id: string): Citation | undefined {
  * an unlisted organisation byline.
  */
 export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
+  ['OpenMDW', 'OpenMDW'],
   ['ATI Industrial Automation', 'ATI'],
   ['Australian Renewable Energy Agency', 'ARENA'],
   ['Bedrock Robotics', 'Bedrock Robotics'],
@@ -24094,6 +24095,7 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
  * "Huang".
  */
 const SURNAME_OVERRIDES: ReadonlyMap<string, string> = new Map([
+  ['Charbel Abi Hana', 'Abi Hana'],
   ['Huang Nan', 'Huang'],
   ['Kim Chang-Yeong', 'Kim'],
   ['Zeng Qingcheng', 'Zeng'],

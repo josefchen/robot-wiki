@@ -65,7 +65,7 @@ describe('CosmosTrainingGains data', () => {
         text: COSMOS_TRAINING_GAINS_DESCRIPTION,
       }),
     ).toEqual([]);
-    expect(COSMOS_TRAINING_GAINS_DESCRIPTION).toContain('an arm rose from 17% to 80%');
+    expect(COSMOS_TRAINING_GAINS_DESCRIPTION).toContain('a two-armed robot rose from 17% to 80%');
     expect(COSMOS_TRAINING_GAINS_DESCRIPTION).toContain('fell from 70% to 30% on a clear one');
   });
 });
