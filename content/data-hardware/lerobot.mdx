@@ -78,7 +78,7 @@ For policies too slow to compute within one control step, LeRobot offers [real-t
 
 ## Format 3.0 packs many episodes into each file
 
-Both recent dataset formats keep states and actions in Parquet tables, camera views in MP4 video, and descriptions in a `meta` folder. Format 2.1 writes one Parquet file per episode, plus one video for each camera in that episode <Cite id="lerobot-dataset-v3-2025" />. Format 3.0 fills shared files, by default up to 100 MB of data or 200 MB of video <Cite id="lerobot-dataset-utils-source-2026" />. An index in `meta/episodes` records where each episode starts and ends <Cite id="lerobot-dataset-v3-docs-2026" />.
+Both recent dataset formats keep states and actions in Parquet tables, camera views in MP4 video, and descriptions in a `meta` folder. Format 2.1 writes one Parquet file per episode, plus one video for each camera in that episode <Cite id="lerobot-dataset-v3-2025" />. Format 3.0 fills shared files, by default up to 100 MB of data or 200 MB of video <Cite id="lerobot-dataset-utils-source-2026" />. An index in `meta/episodes` records where each episode starts and ends <Cite id="lerobot-dataset-v3-docs-2026" />. [Robot data formats](/data-hardware/robot-data-formats/) compares these with RLDS, HDF5, Zarr and MCAP.
 
 <LeRobotFileLayout className="my-6" />
 
