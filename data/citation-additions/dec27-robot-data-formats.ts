@@ -497,7 +497,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'stable-worldmodel-lance-format-2026',
     title: 'lance.py',
-    authors: ['stable-worldmodel contributors'],
+    authors: ['galilai-group'],
     year: 2026,
     accessedOn: '2026-12-27',
     venue: 'galilai-group/stable-worldmodel (GitHub)',
