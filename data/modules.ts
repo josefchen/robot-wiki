@@ -472,7 +472,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'rl-sim2real',
     'motion-retargeting',
     'Motion Retargeting for Humanoid Robots',
-    'How human motion clips become humanoid reference motion.',
+    'Which tool to start with, and what to check before a real G1 moves.',
   ],
   [
     'rl-sim2real',
