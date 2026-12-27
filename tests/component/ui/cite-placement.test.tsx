@@ -26,17 +26,20 @@ const props = {
 function mount(numbers: Record<string, number> = { example: 7 }) {
   return render(
     <CitationNumbersProvider numbers={numbers}>
-      <p>
+      <p data-testid="sentence">
         A sentence that cites a source
         <Cite {...props} />.
       </p>
+      {/* The References entry, which describes the citation. */}
+      <a id="ref-example-title">{props.title}</a>
+      <span id="ref-example-byline">{props.meta}</span>
     </CitationNumbersProvider>,
   );
 }
 
 const mark = () => screen.getByRole('link', { name: /^source\s*7$/i });
 const noteOf = (link: HTMLElement) =>
-  document.getElementById(link.getAttribute('aria-describedby') ?? '')!;
+  document.getElementById((link.getAttribute('aria-describedby') ?? '').split(' ')[0])!;
 
 /** Pretends the stylesheet floated the note into the right margin. */
 function floatNotes(float: string) {
@@ -59,15 +62,28 @@ describe('Cite sidenote', () => {
     expect(link.closest('sup')).not.toBeNull();
     expect(link).toHaveAttribute('href', '#ref-example');
     expect(link).not.toHaveAttribute('target');
-    expect(link.textContent).toBe('Source 7');
+    expect(link.textContent).toBe(' Source 7');
     expect(link).toHaveAttribute('data-brand-control-id', 'control:link-focus');
   });
 
-  it('describes the number with its note: number, linked label and title', () => {
+  it('leaves the number and the label in the sentence and the rest to the References entry', () => {
     mount();
+    expect(screen.getByTestId('sentence').textContent).toBe(
+      'A sentence that cites a source Source 7 Example 2026.',
+    );
+    expect(mark()).toHaveAccessibleDescription(`${props.label} ${props.title} ${props.meta}`);
+    expect(screen.getByRole('link', { name: props.label })).toHaveAccessibleDescription(
+      `${props.title} ${props.meta}`,
+    );
+  });
+
+  it('opens a note that holds the number, the linked label, the title and the byline', () => {
+    mount();
+    fireEvent.click(mark());
     const note = noteOf(mark());
     expect(note).toHaveAttribute('data-sidenote');
-    expect(within(note).getByText('7')).toHaveClass('sidenote-index');
+    expect(note.querySelector('.sidenote-index')).toHaveAttribute('data-number', '7');
+    expect(mark()).toHaveAttribute('aria-describedby', note.id);
     const source = within(note).getByRole('link', { name: props.label });
     expect(source).toHaveAttribute('href', props.href);
     expect(source).toHaveAttribute('target', '_blank');
@@ -109,13 +125,13 @@ describe('Cite sidenote', () => {
     mount();
     const link = mark();
     const note = noteOf(link);
+    fireEvent.click(link);
     // The number would fuse onto the cited word in excerpts ("late7"); the
     // title and venue would fuse onto the prose. The label stays indexed,
     // so an author name still finds the article.
     expect(link.closest('sup')).toHaveAttribute('data-pagefind-ignore');
     expect(note).not.toHaveAttribute('data-pagefind-ignore');
     expect(within(note).getByRole('link', { name: props.label }).closest('[data-pagefind-ignore]')).toBeNull();
-    expect(within(note).getByText('7')).toHaveAttribute('data-pagefind-ignore');
     expect(within(note).getByText(`, ${props.title}`)).toHaveAttribute('data-pagefind-ignore');
     expect(within(note).getByText(`. ${props.meta}`)).toHaveAttribute('data-pagefind-ignore');
   });
@@ -134,7 +150,7 @@ describe('Cite sidenote', () => {
       </CitationNumbersProvider>,
     );
     const numbers = [...document.querySelectorAll('.cite-mark a')].map((a) =>
-      a.textContent?.replace('Source ', ''),
+      a.textContent?.replace(' Source ', ''),
     );
     expect(numbers).toEqual(['3', '4', '3']);
   });

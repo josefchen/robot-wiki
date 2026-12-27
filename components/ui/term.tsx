@@ -1,7 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { termDescriptionId } from '@/lib/link-descriptions';
+import { useHydrated } from './use-hydrated';
 
 type TermProps = {
   /** Glossary registry id, exposed as data-term-id for reconciliation. */
@@ -24,25 +26,31 @@ const TRIGGER_GAP_PX = 6;
 /**
  * Inline glossary term. The term itself is a link to its /glossary entry
  * (natural focusability and a click target), and a tooltip with the
- * definition appears on hover AND on keyboard focus via the CSS-only
- * group-hover / group-focus-within pattern proven in components/ui/cite.tsx
- * (aria-describedby wiring, hidden at rest so it never expands scroll
- * width, absolutely positioned so it shifts no layout).
+ * definition appears on hover AND on keyboard focus (absolutely positioned,
+ * so it shifts no layout).
+ *
+ * The definition is in the sentence only while it shows. At rest the
+ * sentence holds the term alone, and a screen reader reads the definition
+ * from the hidden line the page keeps after its text
+ * (components/ui/link-descriptions.tsx, `termDescriptionId`).
  *
  * Placement is measured on reveal and kept current while either hover or
  * focus remains. A fitting side is preferred; when neither side fits, the
  * larger side becomes a scrollable, keyboard-reachable definition rather
  * than clipping text or covering the glossary link. The usable viewport
- * excludes visible sticky headers. Visibility and the unhydrated fallback
- * remain CSS-driven; measuring never changes article layout.
+ * excludes visible sticky headers. Visibility stays with the stylesheet,
+ * so a touch screen, which has no hover, goes straight to the link. Until
+ * the script runs, the stylesheet also shows the definition from
+ * `data-definition` (app/globals.css); measuring never changes article
+ * layout.
  */
 export function Term({ termId, term, definition, children }: TermProps) {
-  const tooltipId = useId();
   const rootRef = useRef<HTMLSpanElement>(null);
   const tooltipRef = useRef<HTMLSpanElement>(null);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const revealed = hovered || focused;
+  const hydrated = useHydrated();
 
   useLayoutEffect(() => {
     if (!revealed) return;
@@ -128,6 +136,7 @@ export function Term({ termId, term, definition, children }: TermProps) {
     <span
       ref={rootRef}
       data-term-id={termId}
+      data-definition={hydrated ? undefined : definition}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
@@ -141,15 +150,14 @@ export function Term({ termId, term, definition, children }: TermProps) {
       <Link
         href={`/glossary#${termId}`}
         prefetch={false}
-        aria-describedby={tooltipId}
+        aria-describedby={termDescriptionId(termId)}
         data-brand-control-id="control:link-focus"
         className="term-link"
       >
         {children ?? term}
       </Link>
-      <span
+      {revealed ? <span
         role="tooltip"
-        id={tooltipId}
         ref={tooltipRef}
         onKeyDown={(event) => {
           const tip = event.currentTarget;
@@ -165,14 +173,12 @@ export function Term({ termId, term, definition, children }: TermProps) {
           });
         }}
         data-brand-surface-id="surface:floating"
-        // Hidden copy: excluded from the Pagefind index so search excerpts
-        // never fuse the definition onto the surrounding prose.
         data-pagefind-ignore
         className="absolute bottom-full left-0 z-20 mb-2 hidden w-64 max-w-[calc(100vw-3rem)] rounded-sm border border-border bg-surface p-3 font-sans text-xs leading-relaxed text-text shadow-floating group-hover:block group-focus-within:block"
       >
         <span className="block font-medium">{term}</span>
         <span className="mt-0.5 block">{definition}</span>
-      </span>
+      </span> : null}
     </span>
   );
 }

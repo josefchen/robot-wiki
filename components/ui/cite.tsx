@@ -2,6 +2,7 @@
 
 import { useId, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
 import { useCitationNumber } from '@/components/article/citation-numbers';
+import { referenceBylineId, referenceTitleId } from '@/lib/link-descriptions';
 
 type CiteProps = {
   /** Canonical URL of the source (arXiv, official docs, lab blog). */
@@ -10,7 +11,7 @@ type CiteProps = {
   label: string;
   /** Full title of the source. */
   title: string;
-  /** Authors, venue, year. Read as part of the citation's description. */
+  /** Authors, venue, year. Shown with the title when the note is opened. */
   meta?: string;
   /**
    * Citation registry id, exposed as data-cite-id so citations and
@@ -25,24 +26,34 @@ type CiteProps = {
    * References section.
    */
   referenceHref?: string;
+  /**
+   * Outside an article: the id of a line elsewhere on the page that states
+   * the title, authors and year. Without it the citation carries that line
+   * itself.
+   */
+  describedBy?: string;
 };
 
 /**
  * A citation as a sidenote (the Pantheon research-page standard).
  *
  * Inside an article the citation is a small superscript number, the same
- * number its References entry carries. Its note (the number, the source's
- * author-year label linked to the source, and the title in muted 13px)
- * sits beside the line in the right margin from 1200px wherever the
- * citation is part of the running prose (app/globals.css, `.sidenote`).
- * Where there is no margin to use (a phone, a table cell, a figure), the
- * number opens the note inline instead. When the note is already in the
- * margin, the number jumps to the full References entry.
+ * number its References entry carries. Its note (the number and the
+ * source's author-year label linked to the source) sits beside the line in
+ * the right margin from 1200px wherever the citation is part of the running
+ * prose (app/globals.css, `.sidenote`). Where there is no margin to use (a
+ * phone, a table cell, a figure), the number opens the note inline instead,
+ * with the title and byline. When the note is already in the margin, the
+ * number jumps to the full References entry.
+ *
+ * At rest the sentence holds the number and the label and nothing else. The
+ * title and byline describe both links to a screen reader from the
+ * References entry (lib/link-descriptions.ts).
  *
  * Outside an article there is no numbering, and the citation renders as
  * its author-year label linked to the source.
  */
-export function Cite({ href, label, title, meta, citeId, referenceHref, firstInText }: CiteProps) {
+export function Cite({ href, label, title, meta, citeId, referenceHref, firstInText, describedBy }: CiteProps) {
   const noteId = useId();
   const noteRef = useRef<HTMLSpanElement>(null);
   const [open, setOpen] = useState(false);
@@ -67,7 +78,7 @@ export function Cite({ href, label, title, meta, citeId, referenceHref, firstInT
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-describedby={noteId}
+          aria-describedby={describedBy ?? noteId}
           data-brand-control-id="control:link-focus"
           className="cite-label"
         >
@@ -84,12 +95,16 @@ export function Cite({ href, label, title, meta, citeId, referenceHref, firstInT
             <span aria-hidden="true">↓</span>
           </a>
         ) : null}
-        <span id={noteId} data-pagefind-ignore className="hidden">
-          {description}
-        </span>
+        {describedBy ? null : (
+          <span id={noteId} data-pagefind-ignore className="hidden">
+            {description}
+          </span>
+        )}
       </span>
     );
   }
+
+  const entry = `${referenceTitleId(citeId!)} ${referenceBylineId(citeId!)}`;
 
   function onMarkClick(event: MouseEvent<HTMLAnchorElement>) {
     const note = noteRef.current;
@@ -113,16 +128,18 @@ export function Cite({ href, label, title, meta, citeId, referenceHref, firstInT
           href={referenceHref ?? `#ref-${citeId}`}
           onClick={onMarkClick}
           aria-label={`Source ${number}`}
-          aria-describedby={noteId}
+          aria-describedby={open ? noteId : `${noteId} ${entry}`}
           data-brand-control-id="control:link-focus"
         >
-          <span className="sr-only">Source </span>
+          {/* The space first: "at a time Source 1", never "at a timeSource 1". */}
+          <span className="sr-only">{' Source '}</span>
           {number}
         </a>
       </sup>
       {/* `hidden` is the note's at-rest state; app/globals.css shows it in
-          the margin or when opened. The title and venue are the citation's
-          apparatus and stay out of the search index. */}
+          the margin or when opened, and prints the number from its
+          attribute, so the text holds it once. The title and venue are the
+          citation's apparatus and stay out of the search index. */}
       <span
         ref={noteRef}
         id={noteId}
@@ -130,23 +147,21 @@ export function Cite({ href, label, title, meta, citeId, referenceHref, firstInT
         data-open={open ? 'true' : 'false'}
         className="sidenote hidden"
       >
-        <span data-pagefind-ignore className="sidenote-index">
-          {number}
-        </span>
+        <span data-number={number} className="sidenote-index" />
         {/* A real space, so the indexed label never fuses onto the cited
             word in the search text. */}{' '}
         <a
           href={href}
           target="_blank"
           rel="noopener noreferrer"
+          aria-describedby={open ? undefined : entry}
           data-brand-control-id="control:link-focus"
         >
           {label}
         </a>
-        <span data-pagefind-ignore className="sidenote-title">{`, ${title}`}</span>
         {open ? (
           <>
-            {' '}
+            <span data-pagefind-ignore className="sidenote-title">{`, ${title}`}</span>{' '}
             <a
               href={referenceHref ?? `#ref-${citeId}`}
               data-cite-reference-link=""
@@ -156,10 +171,10 @@ export function Cite({ href, label, title, meta, citeId, referenceHref, firstInT
             >
               Full reference
             </a>
+            {meta ? (
+              <span data-pagefind-ignore className="sr-only">{`. ${meta}`}</span>
+            ) : null}
           </>
-        ) : null}
-        {meta ? (
-          <span data-pagefind-ignore className="sr-only">{`. ${meta}`}</span>
         ) : null}
       </span>
     </span>

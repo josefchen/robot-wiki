@@ -8,15 +8,19 @@ import { CitationNumbersProvider } from '@/components/article/citation-numbers';
 import { ARTICLE_END_HEADINGS, ARTICLE_START_ID, articleOutline } from '@/lib/article-outline';
 import { ArticleEnd } from '@/components/article/article-end';
 import { CiteGuide } from '@/components/article/cite-guide';
+import { LinkDescriptions } from '@/components/ui/link-descriptions';
 import { MathStylesheet } from '@/components/article/math-stylesheet';
 import { CompaniesInGuide, LinkedFrom, SeeAlso } from '@/components/article/article-links';
 import { Breadcrumbs, breadcrumbJsonLd } from '@/components/article/breadcrumbs';
 import { References } from '@/components/article/references';
 import { articleBibliography } from '@/lib/article-bibliography';
 import { DOMAIN_META, getModule, modules, publishedModules } from '@/data/modules';
+import { getTerm } from '@/data/glossary';
 import type { ModuleFrontmatter } from '@/data/schemas/module';
 import { publishedBacklinkGraph, resolveArticleEntries } from '@/lib/backlinks';
 import { companiesInGuide } from '@/lib/company-page-links';
+import { inlineTermIds } from '@/lib/glossary';
+import { termDescriptionId } from '@/lib/link-descriptions';
 import { materialAttributes } from '@/lib/site-materials';
 import { articleDateModified, articleDatePublished } from '@/lib/content-dates';
 import { countWordsInMdxSource, readingTimeMinutes } from '@/lib/reading-time';
@@ -240,6 +244,12 @@ export default async function ModulePage({ params }: { params: Params }) {
       <References entries={references} article={{ domain, slug }} />
       <CiteGuide entry={entry} updated={mod.frontmatter?.lastReviewed ?? articleDateModified(domain, slug)} />
       <ArticleEnd entry={entry} />
+      <LinkDescriptions
+        entries={inlineTermIds(body).flatMap((id) => {
+          const term = getTerm(id);
+          return term ? [{ id: termDescriptionId(id), text: `${term.term}: ${term.definition}` }] : [];
+        })}
+      />
       {/* KaTeX's stylesheet, on the pages that typeset math only. It renders
           no markup: its stylesheet link is hoisted into the head. */}
       {mod.usesMath ? <MathStylesheet /> : null}

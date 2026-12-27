@@ -1722,6 +1722,10 @@
   vertical-align: baseline;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+  /* Copied, "RMB 1,000" and its number 38 would read "1,00038". A copy is
+     the sentence alone. */
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .cite-mark a,
@@ -1830,6 +1834,10 @@
   display: none;
 }
 
+.sidenote .sidenote-index::before {
+  content: attr(data-number);
+}
+
 .sidenote .sidenote-index {
   margin-right: 2px;
   color: var(--ink);
@@ -1868,13 +1876,15 @@
     margin: 0.35em calc(-1 * (var(--note-width) + var(--article-col-gap))) 8px 0;
     border: 0;
     padding: 0;
+    /* A copied paragraph is the paragraph, without its margin. */
+    -webkit-user-select: none;
+    user-select: none;
   }
 
   /*
    * In the margin a note is the number and the source's label: one line,
-   * so a densely cited paragraph's notes stay beside their lines. The title
-   * stays in the note for assistive technology (it is the citation's
-   * description) and shows whenever the note opens inline.
+   * so a densely cited paragraph's notes stay beside their lines. A note
+   * opened in a narrower window drops its title when it returns here.
    */
   :where(.prose > p, .prose > ul > li, .prose > ol > li, .prose > blockquote)
     .sidenote
@@ -1885,6 +1895,39 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+}
+
+/*
+ * A glossary term before its script runs, or without scripting: the
+ * definition shows on hover and focus from the attribute that carries it
+ * (components/ui/term.tsx), so its words are never part of the sentence.
+ */
+[data-definition]::before {
+  content: attr(data-definition);
+  display: none;
+  position: absolute;
+  inset: auto auto 100% 0;
+  z-index: 20;
+  width: 16rem;
+  max-width: calc(100vw - 3rem);
+  height: auto;
+  border: 1px solid var(--line);
+  padding: 12px;
+  background: var(--paper);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.625;
+  color: var(--ink);
+}
+
+[data-definition]:focus-within::before {
+  display: block;
+}
+
+@media (hover: hover) {
+  [data-definition]:hover::before {
+    display: block;
   }
 }
 

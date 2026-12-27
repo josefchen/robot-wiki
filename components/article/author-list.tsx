@@ -1,6 +1,7 @@
 'use client';
 
 import { useLayoutEffect, useState } from 'react';
+import { referenceBylineId } from '@/lib/link-descriptions';
 
 declare global {
   interface Window {
@@ -59,8 +60,10 @@ export function AuthorList({
   return (
     <>
       <p>
-        <span data-author-names>{names}</span>
-        {trailing}
+        <span id={id && referenceBylineId(id)}>
+          <span data-author-names>{names}</span>
+          {trailing}
+        </span>
         {hidden > 0 && (
           <>{' '}
             <button
