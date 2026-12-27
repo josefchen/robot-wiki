@@ -1,7 +1,7 @@
 import type { Citation } from '../data/citations.ts';
 import type { Domain, ModuleRegistryEntry } from '../data/modules.ts';
 import { DOMAIN_META } from '../data/modules.ts';
-import { AUTHOR_NAME, AUTHOR_PROFILE_URL, REPOSITORY_URL } from './identity.ts';
+import { AUTHOR_NAME, AUTHOR_PROFILE_URL, HOME_STATEMENT, REPOSITORY_URL } from './identity.ts';
 import { articleStructuredImagePaths } from './og-cards.ts';
 import { routeSeoProfile } from './seo-profiles.ts';
 import { articleMarkdownUrl } from './article-markdown-url.ts';
@@ -10,8 +10,8 @@ import { SITE_DISPLAY_NAME, SITE_URL } from './site.ts';
 /** The suffix the root layout's title template appends to every route but home. */
 export const SEO_TITLE_SUFFIX = ' | Robot Wiki';
 
-/** Search-facing copy shared by metadata and WebSite structured data. */
 export const HOME_SEO_TITLE = routeSeoProfile('/').title;
+/** What the article feed says the site holds. */
 export const HOME_SEO_DESCRIPTION =
   'Robot Wiki is a source-cited wiki of modern robotics: robot learning, vision-language-action models, reinforcement learning, sim-to-real and control.';
 
@@ -202,7 +202,7 @@ export function organizationJsonLd(): string {
     url: `${SITE_URL}/`,
     name: SITE_DISPLAY_NAME,
     alternateName: SITE_ALTERNATE_NAMES,
-    description: HOME_SEO_DESCRIPTION,
+    description: HOME_STATEMENT,
     logo: `${SITE_URL}/apple-icon.png`,
     sameAs: [REPOSITORY_URL],
     founder: personJsonLd(),
@@ -217,7 +217,7 @@ export function websiteJsonLd(): string {
     url: `${SITE_URL}/`,
     name: SITE_DISPLAY_NAME,
     alternateName: SITE_ALTERNATE_NAMES,
-    description: HOME_SEO_DESCRIPTION,
+    description: HOME_STATEMENT,
     inLanguage: 'en',
     creator: personJsonLd(),
     publisher: { '@id': ORGANIZATION_ID },

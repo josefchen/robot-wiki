@@ -19,7 +19,9 @@ import { citedSourceIds, formatCount, homeCounts, readableSpan } from '@/lib/hom
 import { latestChanges, readableDate } from '@/lib/home-updates';
 import { headlineFacts, headlineText } from '@/lib/rounds-page';
 import {
+  AUTHOR_NAME,
   CONTENT_CORRECTION_URL,
+  HOME_STATEMENT,
   PUBLIC_DESCRIPTOR,
   PUBLIC_IDENTITY,
   REPOSITORY_URL,
@@ -107,6 +109,23 @@ describe('Home page', () => {
     expect(document.querySelector('[data-explainer-scene], [data-explainers]')).toBeNull();
     expect(document.querySelector('img, picture, svg, canvas, video')).toBeNull();
     expect(intro.querySelector('button:not([type="submit"])')).toBeNull();
+  });
+
+  it('says in one sentence what the site is and who writes it, as its structured data does', () => {
+    render(<Home />);
+    const statement = document.querySelector('[data-home-statement]') as HTMLElement;
+    expect(statement.textContent).toBe(HOME_STATEMENT);
+    expect(HOME_STATEMENT).toMatch(/^Robot Wiki is /);
+    expect(statement.closest('section')).toBe(region(/^contents$/i));
+    const author = within(statement).getByRole('link', { name: AUTHOR_NAME });
+    expect(path(author.getAttribute('href'))).toBe('/credits#about-heading');
+    const nodes = [...document.querySelectorAll('script[type="application/ld+json"]')].map((script) =>
+      JSON.parse(script.textContent ?? '{}'),
+    );
+    expect(nodes.map((node) => [node['@type'], node.name, node.description])).toEqual([
+      ['WebSite', PUBLIC_IDENTITY, HOME_STATEMENT],
+      ['Organization', PUBLIC_IDENTITY, HOME_STATEMENT],
+    ]);
   });
 
   it('lists every domain with its scope and every article as a plain link, first after the introduction', () => {
@@ -283,6 +302,7 @@ describe('Home page', () => {
       '/a-z',
       '/editorial-policy',
       '/credits',
+      '/credits#about-heading',
     ]);
     const internal = [...document.querySelectorAll('a[href^="/"]')].map((a) => path(a.getAttribute('href')));
     expect(internal.length).toBeGreaterThan(publishedModules().length);
