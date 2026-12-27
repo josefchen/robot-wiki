@@ -295,13 +295,10 @@ test.describe('market map visualization', () => {
     await tile(page, 'unitree-robotics').click();
     const unitree = sheet(page, 'Unitree Robotics');
     await expect(unitree.locator('[data-field="status"]')).toHaveText('IPO');
-    // Qualified on 2026-09-24: the 5,500-unit 2025
-    // shipment, 30,000+ cumulative quadruped and ~33% sales-share
-    // literals were press-repeated prospectus figures (Rest of World);
-    // the Unitree prospectus itself was never inspected, so the details
-    // disclose that scope instead of asserting a count or rank.
+    // The card gives the prospectus's own counts. The rounded press figures
+    // (5,500 humanoids, 30,000+ quadrupeds, about 33% share) stay out.
     await expect(
-      unitree.getByText(/not verified from an inspected Unitree company body/).first(),
+      unitree.getByText(/5,511 humanoids shipped and 23,037 quadrupeds sold in 2025 \(prospectus\)/).first(),
     ).toBeVisible();
     await expect(unitree.getByText(/5,500/)).toHaveCount(0);
     await expect(unitree.getByText(/30,000\+/)).toHaveCount(0);
