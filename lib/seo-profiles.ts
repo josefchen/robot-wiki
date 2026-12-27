@@ -243,6 +243,13 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
       'Browse 120 days of robotics funding rounds by amount, lead investor and source, plus selected listings, acquisitions and shutdowns from the year.',
     queries: [],
   },
+  '/market-map/investors/': {
+    title: 'Robotics Investors: Who Led Which Rounds',
+    headTerm: 'robotics investors',
+    description:
+      'Robotics investors by the funding rounds they led: each company, round, amount and month with its source, in one table to filter or download as CSV.',
+    queries: [],
+  },
   '/playground/': {
     title: '3D Kinematics Playground for a Robot Arm',
     headTerm: '3D kinematics playground',

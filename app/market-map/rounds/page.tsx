@@ -13,7 +13,9 @@ import {
   RoundsTable,
   UkEuropeTable,
 } from '@/components/rounds/rounds-tables';
+import { IntentLink } from '@/components/ui/intent-link';
 import { ROUNDS_AS_OF } from '@/data/rounds';
+import { INVESTORS_PAGE_PATH, investors } from '@/lib/investors-page';
 import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
 import {
   ROUNDS_PAGE_PATH,
@@ -168,6 +170,12 @@ export default function RecentRoundsPage() {
       </Section>
 
       <Section id="investors" lead={investorsLead()}>
+        <p className="mt-3 text-base">
+          <IntentLink className="ink-link" data-brand-control-id="control:link-focus" href={INVESTORS_PAGE_PATH}>
+            All {investors().length} recorded lead investors
+          </IntentLink>
+          , with earlier rounds and firms that led one.
+        </p>
         <div className="mt-6">
           <InvestorsTable />
         </div>

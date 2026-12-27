@@ -23,6 +23,7 @@ export const MARKET_SECTION: SiteSection = {
     { label: 'Companies', route: '/companies/' },
     { label: 'Public companies', route: '/market-map/public/' },
     { label: 'Recent rounds', route: '/market-map/rounds/' },
+    { label: 'Investors', route: '/market-map/investors/' },
   ],
 };
 

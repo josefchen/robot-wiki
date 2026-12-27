@@ -119,10 +119,11 @@ test.describe('market map visualization', () => {
     await expect(lead).toHaveText(
       `Find the latest disclosed funding round or status for ${COMPANY_COUNT} robotics startups and established companies in six segments, ${asOf}.`,
     );
-    // The Market section's four pages: this one marked, the other three linked.
+    // The Market section's five pages: this one marked, the other four linked.
     const section = page.getByRole('navigation', { name: 'Market' });
     await expect(section.locator('[aria-current="page"]')).toHaveText('Market map');
-    await expect(section.getByRole('link')).toHaveCount(3);
+    await expect(section.getByRole('link')).toHaveCount(4);
+    await expect(section.getByRole('link', { name: 'Investors' })).toHaveAttribute('href', '/market-map/investors/');
     await expect(section.getByRole('link', { name: 'Companies', exact: true })).toHaveAttribute('href', '/companies/');
     await expect(section.getByRole('link', { name: 'Public companies' })).toHaveAttribute(
       'href',

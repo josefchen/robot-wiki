@@ -8,6 +8,7 @@ import {
   type InvestorNote,
 } from '@/data/rounds';
 import { formatLongDate } from '@/lib/dates';
+import { INVESTORS_PAGE_PATH, investorAnchor } from '@/lib/investors-page';
 import { cx } from '@/lib/utils';
 import { earlierRounds, monthUnconfirmedRounds, roundsInWindow, ukAndEuropeRounds } from '@/lib/rounds';
 import {
@@ -273,9 +274,10 @@ export function CorporateEventsTable() {
 }
 
 /**
- * Lead investors with two or more rounds; each company links to its row in
- * the rounds table. The companies sit under the investor's name, so the
- * table is two columns wide and fits a phone without scrolling.
+ * Lead investors with two or more rounds. Each name links to the investor's
+ * row on the investors page, and each company to its row in the rounds table.
+ * The companies sit under the investor's name, so the table is two columns
+ * wide and fits a phone without scrolling.
  */
 export function InvestorsTable() {
   return (
@@ -289,7 +291,14 @@ export function InvestorsTable() {
       {investorRows().map((row) => (
         <tr key={row.investor} data-investor-row={row.investor}>
           <td className="text-text">
-            {row.investor}
+            {/* A plain link, so that the browser marks the row it lands on. */}
+            <a
+              className="ink-link"
+              data-brand-control-id="control:link-focus"
+              href={`${INVESTORS_PAGE_PATH}#${investorAnchor(row.investor)}`}
+            >
+              {row.investor}
+            </a>
             <span className="mt-0.5 block font-sans text-[13px] leading-[1.5] text-text-dim">
               {row.companies.map((c, i) => (
                 <span key={c.key}>

@@ -301,6 +301,7 @@ describe('the market map page header', () => {
           '/companies/',
           '/market-map/public/',
           '/market-map/rounds/',
+          '/market-map/investors/',
         ]);
       }
     },
