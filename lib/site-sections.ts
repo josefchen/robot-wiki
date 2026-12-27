@@ -26,4 +26,10 @@ export const MARKET_SECTION: SiteSection = {
   ],
 };
 
+/** The Market row on a company page: the line above its title already links the profiles. */
+export const COMPANY_PAGE_SECTION: SiteSection = {
+  ...MARKET_SECTION,
+  pages: MARKET_SECTION.pages.filter((page) => page.route !== '/companies/'),
+};
+
 export const SITE_SECTIONS: readonly SiteSection[] = [MARKET_SECTION];

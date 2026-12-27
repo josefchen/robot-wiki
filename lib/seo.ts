@@ -154,7 +154,8 @@ export function serializeJsonLd(value: unknown): string {
   return JSON.stringify(value).replace(/</g, '\\u003c');
 }
 
-function personJsonLd() {
+/** The author the footer of every page names. */
+export function personJsonLd() {
   return {
     '@type': 'Person',
     name: AUTHOR_NAME,
@@ -177,6 +178,17 @@ export const RSS_FEED_ALTERNATES = [
 ] as const;
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+
+/** The site as the publisher of an article or an edition. */
+export function publisherJsonLd() {
+  return {
+    '@id': ORGANIZATION_ID,
+    '@type': 'Organization',
+    name: SITE_DISPLAY_NAME,
+    url: `${SITE_URL}/`,
+    logo: `${SITE_URL}/apple-icon.png`,
+  } as const;
+}
 
 /**
  * The site as a named entity: home carries this node beside the WebSite one
@@ -263,13 +275,7 @@ export function articleJsonLd({
       (path) => `${SITE_URL}${path}`,
     ),
     author: personJsonLd(),
-    publisher: {
-      '@id': ORGANIZATION_ID,
-      '@type': 'Organization',
-      name: SITE_DISPLAY_NAME,
-      url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/apple-icon.png`,
-    },
+    publisher: publisherJsonLd(),
     datePublished,
     dateModified,
     articleSection: DOMAIN_META[entry.domain].name,

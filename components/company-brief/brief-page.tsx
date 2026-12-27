@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { PageTrail } from '@/components/article/breadcrumbs';
 import { PageHeader } from '@/components/data-page/page-header';
 import { CompanyLogo } from '@/components/market-map/company-logo';
 import { CompanyRecord } from '@/components/market-map/company-card';
@@ -18,8 +19,9 @@ import {
 } from '@/lib/company-brief-page';
 import { citationMeta } from '@/data/citations';
 import { materialAttributes } from '@/lib/site-materials';
-import { MARKET_SECTION } from '@/lib/site-sections';
-import { webPageJsonLd } from '@/lib/structured-data';
+import { COMPANIES_LABEL, COMPANIES_PATH } from '@/lib/company-pages';
+import { COMPANY_PAGE_SECTION } from '@/lib/site-sections';
+import { companyEntity, webPageJsonLd } from '@/lib/structured-data';
 
 /**
  * A short company profile: the company's robots, models and results as the
@@ -160,14 +162,29 @@ export function CompanyBriefPage({ brief, description }: { brief: CompanyBrief; 
     >
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: webPageJsonLd({ path, name: company.name, description }) }}
+        dangerouslySetInnerHTML={{
+          __html: webPageJsonLd({
+            path,
+            name: company.name,
+            description,
+            lastReviewed: brief.asOf,
+            mainEntity: companyEntity(path, company, { printsRecord: true }),
+          }),
+        }}
+      />
+      <PageTrail
+        items={[
+          { label: 'Home', href: '/' },
+          { label: COMPANIES_LABEL, href: COMPANIES_PATH },
+          { label: company.name, href: path },
+        ]}
       />
       <div data-pagefind-body {...materialAttributes('paper')} className="material-paper">
         <PageHeader
           title={company.name}
           lead={brief.lead}
           asOf={brief.asOf}
-          section={MARKET_SECTION}
+          section={COMPANY_PAGE_SECTION}
           anchors={BRIEF_SECTIONS.map((section) => ({ id: section.id, label: section.label }))}
         />
 

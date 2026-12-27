@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { breadcrumbJsonLd } from '@/components/article/breadcrumbs';
 import { DatedList } from '@/components/data-page/dated-list';
 import { PageHeader } from '@/components/data-page/page-header';
 import { IntentLink } from '@/components/ui/intent-link';
@@ -29,6 +30,15 @@ export default function WeeklyIndexPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: webPageJsonLd({ path: WEEKLY_PATH, name: WEEKLY_TITLE, description: profile.description }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: breadcrumbJsonLd([
+            { label: 'Home', href: '/' },
+            { label: WEEKLY_TITLE, href: WEEKLY_PATH },
+          ]),
         }}
       />
       <div data-pagefind-body {...materialAttributes('paper')} className="material-paper">

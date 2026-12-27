@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { PageTrail } from '@/components/article/breadcrumbs';
 import { DatedList } from '@/components/data-page/dated-list';
 import { PageHeader } from '@/components/data-page/page-header';
 import { WhatChangedTable } from '@/components/now/now-tables';
@@ -12,9 +13,9 @@ import { developmentId } from '@/lib/now';
 import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
 import { routeSeoProfile } from '@/lib/seo-profiles';
 import { materialAttributes } from '@/lib/site-materials';
-import { webPageJsonLd } from '@/lib/structured-data';
+import { weeklyEditionJsonLd } from '@/lib/structured-data';
 import { weeklyEditions, type ReadNext, type ResolvedEdition } from '@/lib/weekly';
-import { WEEKLY_PATH } from '@/lib/weekly-paths';
+import { WEEKLY_PATH, WEEKLY_TITLE } from '@/lib/weekly-paths';
 
 type Params = Promise<{ week: string }>;
 
@@ -92,17 +93,31 @@ export default async function WeeklyEditionPage({ params }: { params: Params }) 
   const { edition, previous, next } = editionAt((await params).week);
   const { complete, to, href, lead, also, meaning, guides } = edition;
   const folded = guides.slice(VISIBLE_GUIDES);
+  const asOf = complete ? to : NOW_AS_OF;
+  const neighbours = [
+    ...(previous ? [{ href: previous.href, label: 'Previous week' }] : []),
+    ...(next ? [{ href: next.href, label: 'Next week' }] : []),
+  ];
   return (
     <div className="sheet sheet-masthead">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: webPageJsonLd({
+          __html: weeklyEditionJsonLd({
             path: href,
-            name: edition.title,
+            title: edition.title,
             description: routeSeoProfile(href).description,
+            asOf,
+            complete,
           }),
         }}
+      />
+      <PageTrail
+        items={[
+          { label: 'Home', href: '/' },
+          { label: WEEKLY_TITLE, href: WEEKLY_PATH },
+          { label: edition.title, href },
+        ]}
       />
       {/* Search indexes the header only: Robotics now holds each finding. */}
       <div data-pagefind-body {...materialAttributes('paper')} className="material-paper">
@@ -113,19 +128,17 @@ export default async function WeeklyEditionPage({ params }: { params: Params }) 
               ? 'What changed in robotics, what it means and what to read next'
               : 'Week in progress: what has changed so far, what it means and what to read next'
           }
-          asOf={complete ? to : NOW_AS_OF}
+          asOf={asOf}
         />
-        <nav aria-label="Weekly editions" data-pagefind-ignore className="mt-4 flex flex-wrap gap-x-4 text-[14px]">
-          {[
-            ...(previous ? [{ href: previous.href, label: 'Previous week' }] : []),
-            ...(next ? [{ href: next.href, label: 'Next week' }] : []),
-            { href: WEEKLY_PATH, label: 'All weeks' },
-          ].map((link) => (
-            <IntentLink key={link.href} href={link.href} className="ink-link inline-flex min-h-11 items-center">
-              {link.label}
-            </IntentLink>
-          ))}
-        </nav>
+        {neighbours.length ? (
+          <nav aria-label="Weekly editions" data-pagefind-ignore className="mt-4 flex flex-wrap gap-x-4 text-[14px]">
+            {neighbours.map((link) => (
+              <IntentLink key={link.href} href={link.href} className="ink-link inline-flex min-h-11 items-center">
+                {link.label}
+              </IntentLink>
+            ))}
+          </nav>
+        ) : null}
       </div>
 
       <Section id="what-changed" title="What changed">

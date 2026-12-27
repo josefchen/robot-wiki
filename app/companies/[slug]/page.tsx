@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { PageTrail } from '@/components/article/breadcrumbs';
 import { PageHeader } from '@/components/data-page/page-header';
 import {
   HoldersTable,
@@ -18,7 +19,8 @@ import { CompanyBriefPage } from '@/components/company-brief/brief-page';
 import { ModelViewer } from '@/components/model-viewer/model-viewer';
 import { MODELS_3D } from '@/data/models-3d';
 import { briefCompany, companyBrief, isCompanyBriefSlug } from '@/lib/company-brief-page';
-import { companyPageSlugs } from '@/lib/company-page-links';
+import { companyForPage, companyPageSlugs } from '@/lib/company-page-links';
+import { COMPANIES_LABEL, COMPANIES_PATH } from '@/lib/company-pages';
 import {
   PROFILE_SECTIONS,
   companyProfile,
@@ -34,8 +36,8 @@ import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
 import { ROBOTS_IN_3D_PATH, licenceUrl, modelBlockId, modelViewerProps } from '@/lib/robots-in-3d-page';
 import { routeSeoProfile } from '@/lib/seo-profiles';
 import { materialAttributes } from '@/lib/site-materials';
-import { MARKET_SECTION } from '@/lib/site-sections';
-import { webPageJsonLd } from '@/lib/structured-data';
+import { COMPANY_PAGE_SECTION } from '@/lib/site-sections';
+import { companyEntity, webPageJsonLd } from '@/lib/structured-data';
 
 type Params = Promise<{ slug: string }>;
 
@@ -99,15 +101,30 @@ export default async function CompanyProfilePage({ params }: { params: Params })
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: webPageJsonLd({ path, name: profile.company.name, description: seo.description }),
+          __html: webPageJsonLd({
+            path,
+            name: profile.company.name,
+            description: seo.description,
+            lastReviewed: profile.asOf,
+            // This page draws its figures from filings, not from the map's
+            // record, so the map's other names, mark and country are not on it.
+            mainEntity: companyEntity(path, companyForPage(path), { printsRecord: false }),
+          }),
         }}
+      />
+      <PageTrail
+        items={[
+          { label: 'Home', href: '/' },
+          { label: COMPANIES_LABEL, href: COMPANIES_PATH },
+          { label: profile.company.name, href: path },
+        ]}
       />
       <div data-pagefind-body {...materialAttributes('paper')} className="material-paper">
         <PageHeader
           title={profile.company.name}
           lead={profileLead(profile)}
           asOf={profile.asOf}
-          section={MARKET_SECTION}
+          section={COMPANY_PAGE_SECTION}
           anchors={PROFILE_SECTIONS.map((section) => ({ id: section.id, label: section.title }))}
         />
 

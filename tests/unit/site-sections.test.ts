@@ -2,7 +2,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { COMPANIES_LABEL, COMPANIES_PATH } from '@/lib/company-pages';
-import { MARKET_SECTION, SITE_SECTIONS } from '@/lib/site-sections';
+import { COMPANY_PAGE_SECTION, MARKET_SECTION, SITE_SECTIONS } from '@/lib/site-sections';
 
 /**
  * A section lists only pages that exist: every route resolves to a page
@@ -81,6 +81,15 @@ describe('site sections', () => {
       { label: COMPANIES_LABEL, route: COMPANIES_PATH },
       { label: 'Public companies', route: '/market-map/public/' },
       { label: 'Recent rounds', route: '/market-map/rounds/' },
+    ]);
+  });
+
+  it('leaves the profiles out of a company page\u2019s row, since the line above its title links them', () => {
+    expect(COMPANY_PAGE_SECTION.label).toBe(MARKET_SECTION.label);
+    expect(COMPANY_PAGE_SECTION.pages.map((page) => page.route)).toEqual([
+      '/market-map/',
+      '/market-map/public/',
+      '/market-map/rounds/',
     ]);
   });
 });

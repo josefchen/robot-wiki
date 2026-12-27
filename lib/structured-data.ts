@@ -2,7 +2,8 @@ import type { Company } from '../data/schemas/company.ts';
 import type { GlossaryTerm } from '../data/schemas/glossary.ts';
 import { getCompanyLogo } from '../data/logos.ts';
 import { COMPANIES_PATH, COMPANIES_TITLE } from './company-pages.ts';
-import { CONTENT_LICENSE_URL, serializeJsonLd } from './seo.ts';
+import { companyShortName } from './market-map.ts';
+import { CONTENT_LICENSE_URL, personJsonLd, publisherJsonLd, serializeJsonLd } from './seo.ts';
 import { SITE_DISPLAY_NAME, SITE_URL } from './site.ts';
 
 /**
@@ -152,11 +153,16 @@ export function webPageJsonLd({
   name,
   description,
   type = 'WebPage',
+  lastReviewed,
+  mainEntity,
 }: {
   path: string;
   name: string;
   description?: string;
   type?: 'WebPage' | 'AboutPage' | 'SearchResultsPage';
+  /** The day the page says its facts were last read, ISO YYYY-MM-DD. */
+  lastReviewed?: string;
+  mainEntity?: object;
 }): string {
   return serializeJsonLd({
     '@context': 'https://schema.org',
@@ -165,6 +171,8 @@ export function webPageJsonLd({
     url: `${SITE_URL}${path}`,
     name,
     ...(description ? { description } : {}),
+    ...(lastReviewed ? { lastReviewed } : {}),
+    ...(mainEntity ? { mainEntity } : {}),
     inLanguage: 'en',
     isPartOf: WEBSITE_REF,
   });
@@ -211,6 +219,74 @@ export function datasetJsonLd({
       encodingFormat: 'text/csv',
       contentUrl: `${SITE_URL}${csvPath}`,
     }],
+    isPartOf: WEBSITE_REF,
+  });
+}
+
+/**
+ * The company a profile is about, from its market-map row. A row named for a
+ * product line ("Tesla (Optimus)") gives the company's own name, and none of
+ * the row's other names, which are the product's. `printsRecord` says the
+ * page shows the map's record, which holds the other names, the mark and the
+ * country.
+ */
+export function companyEntity(
+  path: string,
+  company: Pick<Company, 'name' | 'aka' | 'website' | 'logo' | 'founded' | 'hq'>,
+  { printsRecord }: { printsRecord: boolean },
+): object {
+  const name = companyShortName(company.name);
+  const alternateName = printsRecord && name === company.name ? company.aka : [];
+  const logo = printsRecord ? companyLogoUrl(company) : undefined;
+  return {
+    '@type': 'Organization',
+    '@id': `${SITE_URL}${path}#company`,
+    name,
+    ...(alternateName.length > 0 ? { alternateName } : {}),
+    ...(company.website ? { url: company.website } : {}),
+    ...(logo ? { logo } : {}),
+    ...(company.founded ? { foundingDate: String(company.founded) } : {}),
+    address: {
+      '@type': 'PostalAddress',
+      ...(company.hq.city ? { addressLocality: company.hq.city } : {}),
+      ...(printsRecord ? { addressCountry: company.hq.country } : {}),
+    },
+  };
+}
+
+/**
+ * A weekly edition as an article. `asOf` is the date its lead ends on. A
+ * finished week is published under that date, as in the list of editions and
+ * the feed; a week in progress has no publication date yet.
+ */
+export function weeklyEditionJsonLd({
+  path,
+  title,
+  description,
+  asOf,
+  complete,
+}: {
+  path: string;
+  title: string;
+  description: string;
+  asOf: string;
+  complete: boolean;
+}): string {
+  const url = `${SITE_URL}${path}`;
+  return serializeJsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: title,
+    description,
+    url,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    author: personJsonLd(),
+    publisher: publisherJsonLd(),
+    ...(complete ? { datePublished: asOf } : {}),
+    dateModified: asOf,
+    inLanguage: 'en',
+    isAccessibleForFree: true,
     isPartOf: WEBSITE_REF,
   });
 }
