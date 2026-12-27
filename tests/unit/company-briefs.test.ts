@@ -262,8 +262,10 @@ describe('companies a guide names', () => {
       const [domain, slug] = key.split('/');
       return companiesInGuide(domain, slug).map(({ name }) => name);
     };
-    // Eight mentions of π0 and its maker never named.
-    expect(names('manipulation/action-chunking')).not.toContain('Physical Intelligence');
+    // Eleven mentions of π0 and π0.5 and their maker never named.
+    expect(names('data-hardware/lerobot')).not.toContain('Physical Intelligence');
+    // The maker named, with its models mentioned again.
+    expect(names('manipulation/action-chunking')).toContain('Physical Intelligence');
     // One "Isaac Lab Mimic", and one fine-tuned π0.5.
     expect(names('classical/kinematics')).toEqual([]);
     expect(names('classical/perception')).toEqual([]);
