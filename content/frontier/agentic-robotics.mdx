@@ -7,6 +7,11 @@ order: 7
 status: published
 lastReviewed: "2026-12-27"
 citations:
+  - embodied-self-improvement-2026
+  - unified-rua-2026
+  - spec-rua-2026
+  - robota-rsi-2026
+  - agentic-hill-climbing-2026
   - robot-harness-study-2026
   - rt2-2023
   - galbot-astra-policies-2026
@@ -131,8 +136,9 @@ The software around the model, called the *harness*, decides what the model sees
 | Grasp code by the model, then by a person | SenseNova; GPT-6 Astra, physical toy pickup | 0 of 3, then 3 of 3 <Cite id="sensenova-astra-2026" /> |
 | Original harness, then a revised one | JustRUA's authors; GPT-6 Astra, simulated RoboDojo tasks | 29.7, then 50.3 points <Cite id="justrua-2026" /> |
 | One VLA model alone, then a [planner directing one](/manipulation/hierarchical/) | Google DeepMind; 15 fruits, a physical two-armed robot | 3, then 12 placed <Cite id="orchestrating-policies-2026" /> |
+| Fixes tried in simulation, then more training on the original data | Agentic Hill Climbing's authors; 30 physical layouts | 20, then 4 finished <Cite id="agentic-hill-climbing-2026" /> |
 
-Cléo, a development agent, trains controllers in a simulator it builds. When the physical cups landed outside the simulated range, it widened the range and trained again. On a pickup task, its first controller succeeded in 11 of 60 physical attempts and its sixth in 53 <Cite id="cleo-robot-dev-2026" />.
+Cléo, a development agent, trains controllers in a simulator it builds. When the physical cups landed outside the simulated range, it widened the range and trained again. On a pickup task, its first controller succeeded in 11 of 60 physical attempts and its sixth in 53 <Cite id="cleo-robot-dev-2026" />. Robota-RSI measures reuse of an agent's tools apart from tuning them for one task <Cite id="robota-rsi-2026" />.
 
 <span id="count-the-attempts-that-went-wrong" />
 <span id="what-counted-as-a-finished-case" />
@@ -159,7 +165,7 @@ The robot usually waits, for 72% of each attempt in Positronic's test <Cite id="
 
 AtomHarness splits a plan into small moves. A controller runs them, and the model returns only when a move and its built-in fallbacks fail. On ten simulated tasks it called GPT-6 Astra 9.2 times per attempt, against 29.8 for another harness, but the comparison leaves out success rates <Cite id="atomharness-2026" />.
 
-Kinex writes and tests a program in simulation, then runs it without the model. Stacking bowls took 69.3 seconds, not counting that preparation, against 217 with the model in the loop. Both ways succeeded on all three layouts <Cite id="kinex-2026" />.
+Kinex writes and tests a program in simulation, then runs it without the model. Stacking bowls took 69.3 seconds, not counting that preparation, against 217 with the model in the loop. Both ways succeeded on all three layouts <Cite id="kinex-2026" />. SpecRUA finished two simulated benchmarks in up to 19% less time <Cite id="spec-rua-2026" />, and Unified-RUA can move directly or pause to reason <Cite id="unified-rua-2026" />.
 
 <span id="moving-belt" />
 ### Does the belt stop while the agent thinks?
@@ -185,4 +191,4 @@ Agents stop too late and too early. In an early AA-Robotics run, one model built
 
 ### Notes kept overnight raise scores in simulation
 
-In two simulated workplaces over ten workdays, keeping notes and code overnight raised GPT-6.2 Astra from 40.9% to 43.6% and DeepSeek V4.1 Flash from 11.4% to 24.5% <Cite id="robot-daily-exam-2026" />.
+In two simulated workplaces over ten workdays, keeping notes and code overnight raised GPT-6.2 Astra from 40.9% to 43.6% and DeepSeek V4.1 Flash from 11.4% to 24.5% <Cite id="robot-daily-exam-2026" />. Keeping a useful script is not the same as learning new tasks faster <Cite id="embodied-self-improvement-2026" />.
