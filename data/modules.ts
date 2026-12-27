@@ -328,7 +328,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'pi-line',
     'Physical Intelligence’s Pi\u00a0Line',
-    'Which π model to start from, and what each one added.',
+    'Which π model to start from.',
   ],
   [
     'manipulation',
@@ -406,13 +406,13 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'gemini-robotics',
     'Gemini Robotics',
-    'Which model is newest, who can use it, and how well it works.',
+    'Which models exist and who can use them.',
   ],
   [
     'manipulation',
     'nvidia-gr00t',
     'NVIDIA GR00T and Isaac',
-    'Which GR00T to download, what it needs and how well it works.',
+    'Which GR00T to download and use.',
   ],
   [
     'manipulation',
@@ -784,7 +784,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'frontier',
     'agentic-robotics',
     'Agentic Robotics',
-    'What agentic robotics is, whether it works yet and how to try it.',
+    'Do robot-use agents work yet?',
   ],
   [
     'frontier',
