@@ -133,10 +133,16 @@ function focusRestoredPage(paperLink: HTMLAnchorElement | null = null) {
   target.focus({ preventScroll: true });
 }
 
-/** Runs a frame later, after the browser has gone to the section. */
-function restoreScroll(top: number | null) {
-  if (top === null) return;
-  requestAnimationFrame(() => window.scrollTo({ top, behavior: 'instant' }));
+/**
+ * Restores a saved position, then runs `then`. Both wait a frame, because the
+ * browser goes to the section after the step and clears the focus as it does.
+ */
+function afterScroll(top: number | null, then: () => void) {
+  if (top === null) return then();
+  requestAnimationFrame(() => {
+    window.scrollTo({ top, behavior: 'instant' });
+    then();
+  });
 }
 
 export function HistoryFocus({ suspended = false }: { suspended?: boolean }) {
@@ -295,8 +301,9 @@ export function HistoryFocus({ suspended = false }: { suspended?: boolean }) {
       // when the restored route is already committed the move fires here:
       // no further commit will come to fire it.
       armed.current = false;
-      restoreScroll(restoredScroll.current);
-      if (!suspendedRef.current) focusRestoredPage();
+      afterScroll(restoredScroll.current, () => {
+        if (!suspendedRef.current) focusRestoredPage();
+      });
     }
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -347,8 +354,9 @@ export function HistoryFocus({ suspended = false }: { suspended?: boolean }) {
       return;
     }
     armed.current = false;
-    restoreScroll(restoredScroll.current);
-    if (!suspended) focusRestoredPage();
+    afterScroll(restoredScroll.current, () => {
+      if (!suspendedRef.current) focusRestoredPage();
+    });
   }, [committedKey, suspended]);
 
   return null;
