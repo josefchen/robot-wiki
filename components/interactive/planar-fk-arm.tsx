@@ -31,8 +31,10 @@ import {
  * kinematics article, drawn as a three-joint arm over a plotting table
  * (components/iso/figures/arm-plotting-table.ts).
  *
- * The arm stands on a column at the back of the table and a pen on a quill
- * at its hand touches the paper. Each joint's dial rides on the link before
+ * The reader stands behind the arm and looks down: it reaches away over the
+ * table, right is right and ahead is away, so a positive angle turns
+ * counterclockwise in the drawing as in the text, and an arrow on the paper
+ * says so. A pen on a quill at the hand touches the paper. Each joint's dial rides on the link before
  * it, so every angle is measured from the link before it, and the hand's
  * place is the running sum of the three link vectors, read off the paper's
  * grid (half a link length a square). The figure opens on its point: the
@@ -40,14 +42,15 @@ import {
  * and the pen has inked the arc its hand swept round the shoulder while the
  * elbow and wrist rode along.
  *
- * "Turn the shoulder" and three named poses are the visible controls; the
+ * "Turn the shoulder" and four named poses are the visible controls, one of
+ * them the article's worked example; the
  * elbow and wrist sliders, the exact angles and the hand's coordinates sit
  * in "Adjust more". The arm eases to each new pose and the pen inks as it
  * goes; reduced motion jumps. The faint sketch always shows the pose before
  * the reader's last move.
  */
 
-/** The shoulder turns through the half of the table in front of its column. */
+/** The shoulder turns through the half of the table ahead of its column. */
 export const SHOULDER_RANGE_DEG = [0, 180] as const;
 /** The sketch at load: the opening pose with the shoulder 40 degrees back. */
 const OPENING_GHOST: readonly number[] = [DEFAULT_ANGLES_DEG[0] - 40, DEFAULT_ANGLES_DEG[1], DEFAULT_ANGLES_DEG[2]];
@@ -57,10 +60,10 @@ const GESTURE_GAP_MS = 600;
 const EASE_S = 0.32;
 const REACH = totalReach(LINK_LENGTHS);
 
-type PoseId = 'right-angle' | 'up' | 'out' | 'tuck';
+type PoseId = 'right-angle' | 'example' | 'out' | 'tuck';
 const POSES: readonly (Preset<PoseId> & { angles: readonly number[] })[] = [
   { id: 'right-angle', label: 'Right angle', angles: [90, -90, 0] },
-  { id: 'up', label: 'Reach up', angles: [95, -10, -5] },
+  { id: 'example', label: 'Example', angles: [40, 30, 0] },
   { id: 'out', label: 'Reach out', angles: [30, -20, -10] },
   { id: 'tuck', label: 'Tuck in', angles: [100, -140, -60] },
 ];
@@ -231,9 +234,9 @@ export function PlanarFkArm({ className }: { className?: string }) {
       stage={
         <AnatomyStage
           viewWidth={WIDTH}
-          hint="Faint lines: the pose before the turn. Curve: the pen's path"
+          hint="Arrow: the way positive angles turn. Faint lines: the pose before. Curve: the pen's path"
           readout={readoutFor(angles)}
-          status="Schematic; grid square: half a link"
+          status="Schematic, seen from above; grid square: half a link"
           data-testid="fk-stage-frame"
         >
           <Stage className="iso-stage">
@@ -278,8 +281,8 @@ export function PlanarFkArm({ className }: { className?: string }) {
         <>
           <p>
             Computed on link lengths of 1.00, 0.75 and 0.55, so the hand reaches at most {REACH.toFixed(2)} from
-            the shoulder. Each angle is measured from the link before it, and the hand is the running sum of the
-            three link vectors.
+            the shoulder. Each angle is measured from the link before it, counterclockwise seen from above, and the
+            hand is the running sum of the three link vectors.
           </p>
           <ChartDescription
             id={descriptionId}

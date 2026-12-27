@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { FigureFrame, FigureStage } from '@/components/motion/figure-frame';
 import { POSTER_SIZE } from './catalog';
-import { EXPLAINER_MOUNTS } from './mounts';
+import { EXPLAINER_MOUNTS, type ExplainerMount } from './mounts';
 import { EXPLAINER_WORDS, type ExplainerId, type ExplainerWords } from './words';
 import { LessonConclusion } from './lesson-conclusion';
 import './explainers.css';
@@ -33,7 +33,8 @@ export function ExplainerFigure({ id }: { id: ExplainerId }) {
     void import('./viewer').then(({ startExplainers }) => {
       // Unmounted, or cleaned up by StrictMode, before the viewer loaded: the ref may be gone, so start none.
       if (cancelled || !root.current) return;
-      return startExplainers(root.current, { scene: id }).then((dispose) => {
+      const { stills }: ExplainerMount = EXPLAINER_MOUNTS[id];
+      return startExplainers(root.current, { scene: id, stills }).then((dispose) => {
         if (cancelled) dispose();
         else stop = dispose;
       });
@@ -45,6 +46,8 @@ export function ExplainerFigure({ id }: { id: ExplainerId }) {
   }, [id]);
 
   const words: ExplainerWords = EXPLAINER_WORDS[id];
+  const mount: ExplainerMount = EXPLAINER_MOUNTS[id];
+  const firstStill = mount.stills?.[0] ?? words.steps[0];
   const stage = (
     <FigureStage className="explainers in-article">
       <div className="explainer" data-x="explainer">
@@ -56,7 +59,7 @@ export function ExplainerFigure({ id }: { id: ExplainerId }) {
               className="poster"
               data-x="poster"
               src={`/explainers/posters/${id}.webp`}
-              alt={words.steps[0]}
+              alt={firstStill}
               width={POSTER_SIZE.width}
               height={POSTER_SIZE.height}
               loading="lazy"
@@ -87,7 +90,7 @@ export function ExplainerFigure({ id }: { id: ExplainerId }) {
         <div className="steps">
           <div className="dots" data-x="dots" data-steps />
           <div className="step-text" data-x="stepText" data-step-text aria-live="polite">
-            {words.steps[0]}
+            {firstStill}
           </div>
           <div className="nav">
             <button
@@ -138,7 +141,7 @@ export function ExplainerFigure({ id }: { id: ExplainerId }) {
       data-explainer-mount={id}
       heading={words.question}
       stage={stage}
-      caption={EXPLAINER_MOUNTS[id].caption}
+      caption={mount.caption}
       method={
         <>
           <div className="font-medium text-text">The steps in words</div>

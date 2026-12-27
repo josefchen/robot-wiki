@@ -1,11 +1,11 @@
 ---
 title: "Robot Kinematics"
-description: "How joint angles set a robot hand's pose, how inverse kinematics finds joint angles for a target, and what the Jacobian and singularities mean."
+description: "Work out where a robot hand is from its joint angles, find joint angles for a target, see why an arm gets stuck, and choose a solver for a first arm."
 domain: classical
 slug: kinematics
 order: 1
 status: published
-lastReviewed: "2026-12-24"
+lastReviewed: "2026-12-27"
 citations:
   - hauser-planar-kinematics
   - hauser-planar-inverse
@@ -46,6 +46,13 @@ citations:
   - mink-ik-2026
   - urdfdom-versions-2026
   - pinocchio-4-1-2026
+  - lerobot-phone-teleop-2026
+  - trac-ik-repo-2026
+  - curobo-repo-2026
+  - curobo-v1-license-2023
+  - pyroki-repo-2026
+  - ikfast-code-2026
+  - ikflow-repo-2026
 seeAlso:
   - "manipulation/cross-embodiment"
   - "data-hardware/teleop-rigs"
@@ -56,15 +63,13 @@ import { DhParameterTable } from '@/components/mdx/dh-parameter-table';
 
 import { ExplainerFigure } from '@/components/explainers/explainer-figure';
 
-Robot kinematics describes motion with geometry alone. <Term id="forward-kinematics">Forward kinematics</Term> takes the joint angles and finds where the hand is and which way it points. <Term id="inverse-kinematics">Inverse kinematics</Term> takes a target pose and finds joint angles that reach it <Cite id="modern-robotics-2017" />.
+Robot kinematics describes motion with geometry alone. <Term id="forward-kinematics">Forward kinematics</Term> takes the joint angles and finds where the hand is and which way it points. <Term id="inverse-kinematics">Inverse kinematics</Term> does the reverse: it takes a target, such as a cup, and finds joint angles that reach it <Cite id="modern-robotics-2017" />.
 
 ## How do you calculate the hand position?
 
-Each joint angle is measured from the link before it, counterclockwise positive. In the **Right angle** pose, the shoulder turns 90° and puts the elbow 1 unit ahead. The elbow turns −90°, so forearm and hand point right for 0.75 + 0.55 = 1.30 units. The hand lands at (1.30, 1.00).
+Each joint angle is measured from the link before it, counterclockwise positive when seen from above. At 0° the arm in the figure points right, and at 90° it points straight ahead.
 
-<PlanarFkArm className="my-6" />
-
-With the wrist straight, forearm and hand act as one link. For link lengths $L_1$ and $L_2$, shoulder angle $q_1$ and elbow turn $q_2$, the second link points at $q_1 + q_2$ <Cite id="hauser-planar-kinematics" />:
+With the wrist straight, forearm and hand act as one link. For link lengths $L_1$ and $L_2$, shoulder angle $q_1$ and elbow turn $q_2$, that second link points at $q_1 + q_2$ <Cite id="hauser-planar-kinematics" />:
 
 $$
 \begin{aligned}
@@ -73,7 +78,20 @@ y &= L_1\sin q_1 + L_2\sin(q_1+q_2)
 \end{aligned}
 $$
 
-A bent wrist adds a third term at the sum of all three angles.
+Take an upper arm 1.00 long, and a forearm and hand 1.30 long together. The shoulder turns 40° and the elbow 30° more, so the second link points at 70°:
+
+$$
+\begin{aligned}
+x &= 1.00\cos 40^\circ + 1.30\cos 70^\circ \\
+  &= 0.77 + 0.44 = 1.21 \\
+y &= 1.00\sin 40^\circ + 1.30\sin 70^\circ \\
+  &= 0.64 + 1.22 = 1.86
+\end{aligned}
+$$
+
+The hand ends up 1.21 to the right of the shoulder and 1.86 ahead. **Example** in the figure shows this pose. A bent wrist adds a third term, at the sum of all three angles.
+
+<PlanarFkArm className="my-6" />
 
 <Image id="ur16e-cobot-arm-2020" />
 
@@ -101,7 +119,7 @@ The parameters jump when neighboring axes are nearly parallel <Cite id="modern-r
 
 <Image id="puma-560-nasa-ames" />
 
-A URDF file defines each joint's axis and origin. In a 2023 dataset, 16 of 30 robot makers supplied one for at least one of their robots <Cite id="urdf-dataset-2023" />. The SO-101 arm in the [3D playground](/playground) has one <Cite id="so-arm100-repo-2026" />. Results depend on the URDF format version <Cite id="urdfdom-versions-2026" /> and the library reading it, such as Pinocchio 4.1 <Cite id="pinocchio-4-1-2026" />.
+A URDF file defines each joint's axis and origin. The SO-101 arm in the [3D playground](/playground) has one <Cite id="so-arm100-repo-2026" />; about half of 30 robot makers in a 2023 dataset supplied one <Cite id="urdf-dataset-2023" />. Results depend on the URDF format version <Cite id="urdfdom-versions-2026" /> and the library reading it, such as Pinocchio 4.1 <Cite id="pinocchio-4-1-2026" />.
 
 ## The Jacobian maps joint speed to hand speed
 
@@ -115,48 +133,61 @@ Its transpose maps hand force $F$ to joint torques, $\tau = J^{T}F$ <Cite id="mo
 
 <span id="at-a-singularity-the-arm-loses-a-direction" />
 
-At a singularity the arm loses a direction. A fully stretched arm cannot reach farther, and holding an outward hand speed just short of full extension demands ever faster joints. The Jacobian loses rank there <Cite id="modern-robotics-2017" />. A manipulability measure scores how freely the hand can move <Cite id="yoshikawa-1985" />.
+At a singularity the arm loses a direction: no joint speeds can move the hand that way. A fully stretched arm, for example, cannot reach farther. The Jacobian is then said to lose rank <Cite id="modern-robotics-2017" />. Just before that point the move is still possible, but the joints must turn ever faster to make it. A manipulability measure scores how freely the hand can move <Cite id="yoshikawa-1985" />.
 
 An arm needs at least six joints to place and turn its hand freely, because a pose in space has three coordinates and three angles <Cite id="modern-robotics-2017" />. A seven-joint arm can hold one hand pose with many joint settings. The pseudoinverse $J^{+}$ picks the smallest joint speeds that move the hand as asked <Cite id="modern-robotics-2017" />. An added term can use the spare freedom to avoid joint limits or obstacles <Cite id="buss-ik-survey-2009" />. Task priority ranks reaching above such goals <Cite id="siciliano-slotine-1991" />.
 
-Near singularities the pseudoinverse becomes ill-conditioned <Cite id="buss-ik-survey-2009" />. Damped least squares trades slight hand error for small joint motion <Cite id="wampler-1986" />. Nakamura and Hanafusa published the same idea in 1986 and called it the singularity-robust inverse <Cite id="nakamura-hanafusa-1986" /> <Cite id="buss-ik-survey-2009" />.
+Near a singularity the pseudoinverse asks for very high joint speeds <Cite id="buss-ik-survey-2009" />. Damped least squares, published by two groups in 1986, accepts a slight hand error to keep the joints slow <Cite id="wampler-1986" /> <Cite id="nakamura-hanafusa-1986" /> <Cite id="buss-ik-survey-2009" />.
 
 ## Inverse kinematics has many answers, or none
 
-A target pose $x_d = k(q)$ can have no solution, one or many <Cite id="modern-robotics-2017" />. For a cup 1.30 units right and 1.00 ahead of the shoulder, the two-link solution gives elbow angles of −90° and +90° <Cite id="hauser-planar-inverse" />. They need shoulder angles of 90° and about −14.9°. The shoulder stops at 0°, so only the first fits. At 2.40 units no solution exists, since the straight arm reaches 2.30.
+A target can have no solution, one or many <Cite id="modern-robotics-2017" />. Take a cup 1.30 units right of the shoulder and 1.00 ahead. The two-link formula gives elbow angles of −90° and +90° <Cite id="hauser-planar-inverse" />, with the shoulder at 90° and about −14.9°. In the first figure the shoulder turns only from 0° to 180°, so only the first fits, the **Right angle** pose. A cup 2.40 units away has no solution, since the straight arm reaches 2.30.
 
 <ExplainerFigure id="reaching" />
 
-On the SO-101, a cup 52.1 cm from the base joint lies beyond the 47.8 cm sum of the link lengths <Cite id="so-arm100-repo-2026" />. Numerical solvers also depend on their starting pose; a solve that stops short can succeed from another start <Cite id="trac-ik-2015" />.
-
-Six-joint arms with intersecting wrist axes have closed-form solutions <Cite id="modern-robotics-2017" />. Any six-joint revolute arm reduces to one polynomial <Cite id="raghavan-roth-1993" />. A 1994 program solved most cases in 11 ms on average on an IBM workstation <Cite id="manocha-canny-1994" />. Iterative solvers step toward the goal by the pose error $\Delta x$ <Cite id="modern-robotics-2017" />:
+Six-joint arms with intersecting wrist axes have closed-form solutions <Cite id="modern-robotics-2017" />. Any six-joint arm of turning joints reduces to one polynomial <Cite id="raghavan-roth-1993" />, usually solved in milliseconds <Cite id="manocha-canny-1994" />. Iterative solvers step toward the goal by the pose error $\Delta x$ <Cite id="modern-robotics-2017" />:
 
 $$
 \Delta q = J^{+}(q)\,\Delta x
 $$
 
-| Solver | Kind | Reported result |
-| --- | --- | --- |
-| IKFast (2010) | Generated formula | About 6 microseconds, against about 10 ms for most numerical solvers in 2010 <Cite id="ikfast-diankov-2010" /> |
-| TRAC-IK (2015) | Numerical | Solved at least 98.7% of reachable poses on each of 18 arm and leg chains, in under 0.75 ms on average. The KDL library solved 45% to 94% <Cite id="trac-ik-2015" /> |
-| mink | Numerical, on [MuJoCo](/rl-sim2real/mujoco/) | Best joint speed within limits, each step <Cite id="mink-ik-2026" /> |
-| PyRoki (2025) | Least squares, with retargeting and planning | CPU, GPU or TPU <Cite id="pyroki-2025" /> |
-| cuRobo (2023) | GPU | Over 7,000 collision-free queries per second <Cite id="curobo-2023" /> |
-| cuRoboV2 (2026) | GPU | 99.6% success avoiding self-collision on a humanoid with 48 degrees of freedom; cuRobo and PyRoki solved none <Cite id="curobo-v2-2026" /> |
-| IKFlow (2021) | Learned sampler | 2,000 solutions in under 10 ms, within 10 mm and 2 degrees <Cite id="ikflow-2021" /> |
+They also depend on the starting pose, so a solve that stops short can succeed from another start <Cite id="trac-ik-2015" />.
+
+## Which inverse kinematics solver suits a first arm?
+
+For an SO-100 or SO-101, start with LeRobot. It solves with the Placo library, needs the arm's URDF file, and has a safety step that keeps the hand inside a box and limits jumps. Its phone-control example allows a box 2 m on each side and steps of 10 cm <Cite id="lerobot-phone-teleop-2026" />. The SO-101's links total 47.8 cm <Cite id="so-arm100-repo-2026" />, so that box never limits the arm, and it extends below the table. Before the arm moves, set a smaller box that starts above the table, and a shorter step.
+
+A solution is not a safe path. TRAC-IK and KDL, for example, do not check whether the arm hits itself <Cite id="trac-ik-repo-2026" />.
+
+<ColumnComparison label="Compare solvers by" initial="Choose it when">
+
+| Solver | Choose it when | Runs on, license | Reported result |
+| --- | --- | --- | --- |
+| LeRobot with Placo | A first arm runs on LeRobot <Cite id="lerobot-phone-teleop-2026" /> | Python; Apache 2.0 | not disclosed |
+| mink | Python code needs joint position and speed limits, with or without collision avoidance | Python on [MuJoCo](/rl-sim2real/mujoco/); Apache 2.0 <Cite id="mink-ik-2026" /> | not disclosed |
+| TRAC-IK (2015) | The arm runs on ROS. It can replace MoveIt's default solver, KDL <Cite id="trac-ik-repo-2026" /> | ROS 2, C++ or Python; BSD-3-Clause <Cite id="trac-ik-repo-2026" /> | Solved at least 98.7% of reachable poses on each of 18 arm and leg chains, in under 0.75 ms on average. KDL solved 45% to 94% <Cite id="trac-ik-2015" /> |
+| cuRobo (2023), cuRoboV2 (2026) | The arm must avoid obstacles or itself, many queries at a time | NVIDIA GPU; V2 is Apache 2.0 <Cite id="curobo-repo-2026" />, the first cuRobo is for non-commercial research or evaluation only <Cite id="curobo-v1-license-2023" /> | cuRobo: over 7,000 collision-free queries per second <Cite id="curobo-2023" />. V2: 99.6% success avoiding self-collision on a humanoid with 48 degrees of freedom, where cuRobo and PyRoki solved none <Cite id="curobo-v2-2026" /> |
+| PyRoki (2025) | One optimizer must handle custom goals, retargeting or planning <Cite id="pyroki-2025" /> | CPU, GPU or TPU; MIT <Cite id="pyroki-repo-2026" /> | Its authors call it likely slower than other toolkits when collisions dominate <Cite id="pyroki-repo-2026" /> |
+| IKFast (2010) | A planner needs thousands of solutions for one fixed arm | Writes C++ for that arm. The generator is LGPL 3 or later, and the code it writes is Apache 2.0 <Cite id="ikfast-code-2026" /> | About 6 microseconds, against about 10 ms for most numerical solvers in 2010 <Cite id="ikfast-diankov-2010" /> |
+| IKFlow (2021) | One arm needs many varied solutions | Trained for each arm; its license file says only "TODO" <Cite id="ikflow-repo-2026" /> | 2,000 solutions in under 10 ms, within 10 mm and 2 degrees <Cite id="ikflow-2021" /> |
+
+</ColumnComparison>
+
+Apache, BSD and MIT code may go into a commercial product if its notices are kept. Under the LGPL, anyone who passes on a changed IKFast generator must share those changes. IKFlow grants no rights until its license is written.
 
 ## Coordinate frames are an API
 
-A hand [action](/manipulation/action-spaces/) must state its frame, units, rotation representation and whether it is relative. Euler angles jump at the wrap from 180° to −180°; five- and six-number rotations are continuous and easier for networks to learn <Cite id="rotation-continuity-2018" />.
-
-Under REP 103, ROS frames are right-handed, and body frames point x forward, y left and z up <Cite id="rep-103-2010" />. REP 105 separates the `odom` frame, which drifts, from the `map` frame, which can jump <Cite id="rep-105-2010" />. The tf library tracks transforms between named frames <Cite id="tf-library-2013" />.
-
-LeRobot [calibrates](/classical/calibration/) SO-101 arms so the same pose gives the same readings on every unit <Cite id="lerobot-so101-docs-2026" />. GELLO's leader arm copies the target arm's structure <Cite id="gello-2023" />. When human motion is retargeted to a robot, poor scaling causes many of the faults, such as sliding feet <Cite id="gmr-retargeting-2025" />.
+A hand [action](/manipulation/action-spaces/) must state its frame, units, rotation representation and whether it is relative.
 
 <span id="learned-policies-inherit-this-geometry" />
-
-Learned policies inherit these choices. Each step in ACT's [action chunks](/manipulation/action-chunking/) holds 14 joint targets for two arms <Cite id="act-aloha-2023" />, while OpenVLA predicts a 7-dimensional hand action <Cite id="openvla-2024" />. Across 13,000 real rollouts, joint-space actions gave more stable policies and hand-space actions generalized better <Cite id="action-space-design-2026" />.
-
 <span id="which-way-does-a-tilted-robot-face" />
 
-Facing south and rolled 90° about its forward axis, a robot still heads −90° on the floor map. The vertical part of its rotation vector reads −69.3°, which misplaces the tip of a 1 m forward arrow by about 36 cm. Isaac Lab Mimic steers and places obstacles by the projected forward arrow instead <Cite id="isaaclab-tilted-heading-2026" />.
+| What to check | Why |
+| --- | --- |
+| Axes | Under REP 103, ROS frames are right-handed, and body frames point x forward, y left and z up <Cite id="rep-103-2010" />. In the first figure, x points right and y ahead |
+| `odom` or `map` | Under REP 105, `odom` drifts and `map` can jump <Cite id="rep-105-2010" />. The tf library tracks transforms between named frames <Cite id="tf-library-2013" /> |
+| Rotation numbers | Euler angles jump at the wrap from 180° to −180°. Five- and six-number rotations are continuous and easier for networks to learn <Cite id="rotation-continuity-2018" /> |
+| Heading of a tilted robot | Project its forward arrow onto the floor, as Isaac Lab Mimic does. For a robot facing south and rolled 90°, the vertical part of the rotation vector is about 21° off <Cite id="isaaclab-tilted-heading-2026" /> |
+| Joint zero | LeRobot [calibrates](/classical/calibration/) SO-101 arms so the same pose gives the same readings on every unit <Cite id="lerobot-so101-docs-2026" /> |
+| Two different bodies | GELLO's leader arm copies the target arm's structure <Cite id="gello-2023" />. In [motion retargeting](/rl-sim2real/motion-retargeting/), poor scaling causes many of the faults, such as sliding feet <Cite id="gmr-retargeting-2025" /> |
+| What a policy outputs | Each step in ACT's [action chunks](/manipulation/action-chunking/) holds 14 joint targets for two arms <Cite id="act-aloha-2023" />. OpenVLA predicts a 7-dimensional hand action <Cite id="openvla-2024" />. Across 13,000 real rollouts, joint-space actions gave more stable policies and hand-space actions generalized better <Cite id="action-space-design-2026" /> |

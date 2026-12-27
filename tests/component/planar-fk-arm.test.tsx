@@ -9,6 +9,7 @@ import {
   P,
   PAPER_Z,
   PARTS,
+  TURN_ARROW,
   UNIT,
   armParts,
   dialTicks,
@@ -16,6 +17,8 @@ import {
   inkFor,
   jointsOf,
   paperPoint,
+  tableOf,
+  turnArrow,
 } from '@/components/iso/figures/arm-plotting-table';
 import { iso } from '@/components/iso/iso-kit';
 import { formatViolation, inspectFigureDocument } from '@/lib/figure-system-check';
@@ -39,14 +42,87 @@ function stillMotion() {
   }));
 }
 
+/** Degrees a point turned about a pivot as the reader sees it: positive is counterclockwise on the page. */
+function turnOnPage(pivot: number[], from: number[], to: number[]): number {
+  // SVG y runs down the page, so flip it to measure angles the usual way.
+  const angle = (p: number[]) => (Math.atan2(-(p[1] - pivot[1]), p[0] - pivot[0]) * 180) / Math.PI;
+  return ((angle(to) - angle(from) + 540) % 360) - 180;
+}
+const onPage = (p: { x: number; y: number }) => paperPoint(...tableOf(p));
+
+describe('which way the drawn arm turns', () => {
+  const shoulder = onPage({ x: 0, y: 0 });
+
+  it('draws right to the right and ahead up the page', () => {
+    const right = onPage({ x: 1, y: 0 });
+    const ahead = onPage({ x: 0, y: 1 });
+    expect(right[0] - shoulder[0]).toBeGreaterThan(Math.abs(right[1] - shoulder[1]));
+    expect(shoulder[1] - ahead[1]).toBeGreaterThan(Math.abs(ahead[0] - shoulder[0]));
+  });
+
+  it('turns the shoulder counterclockwise on the page as its angle grows from 0 to 180 degrees', () => {
+    for (let deg = 0; deg < 180; deg += 15) {
+      const [from, to] = [deg, deg + 15].map((shoulderDeg) => iso([...jointsOf([shoulderDeg, 0, 0])[1], PAPER_Z], P));
+      const turn = turnOnPage(shoulder, from, to);
+      expect(turn, `${deg} to ${deg + 15} degrees`).toBeGreaterThan(5);
+      expect(turn).toBeLessThan(40);
+    }
+  });
+
+  it('turns the elbow and the wrist the same way for a positive bend', () => {
+    for (const joint of [1, 2]) {
+      const bent = [40, 0, 0].map((angle, i) => (i === joint ? 30 : angle));
+      const [straightJoints, bentJoints] = [[40, 0, 0], bent].map((pose) => jointsOf(pose).map((p) => iso([...p, PAPER_Z], P)));
+      expect(turnOnPage(straightJoints[joint], straightJoints[3], bentJoints[3])).toBeGreaterThan(10);
+    }
+  });
+
+  it('moves the drawn pen, not only the numbers, counterclockwise', () => {
+    const nib = (pose: number[]) => {
+      const part = armParts(pose).find((p) => p.id === 'effector-marker' && p.kind === 'solid')!;
+      return part.kind === 'solid' ? starts(part.paths.outline)[0] : [];
+    };
+    const [right, middle, left] = [0, 90, 180].map((deg) => nib([deg, 0, 0]));
+    expect(right[0]).toBeGreaterThan(shoulder[0] + 100);
+    expect(middle[1]).toBeLessThan(shoulder[1] - 100);
+    expect(left[0]).toBeLessThan(shoulder[0] - 100);
+  });
+
+  it('points the printed arrow and the pen\'s ink the way a positive turn goes', () => {
+    const points = (d: string) => [...d.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+    const arrow = points(turnArrow());
+    const tip = arrow[24];
+    expect(turnOnPage(shoulder, arrow[0], tip)).toBeGreaterThan(20);
+    // The head is drawn at the tip: both strokes meet there and run back towards the tail.
+    expect(near(arrow[26], tip)).toBe(true);
+    for (const barb of [arrow[25], arrow[27]]) expect(turnOnPage(shoulder, tip, barb)).toBeLessThan(0);
+    expect(TURN_ARROW.to).toBeGreaterThan(TURN_ARROW.from);
+    const ink = points(inkFor(OPENING_GHOST, [...DEFAULT_ANGLES_DEG]).arc);
+    expect(turnOnPage(shoulder, ink[0], ink[ink.length - 1])).toBeGreaterThan(20);
+  });
+
+  it('puts the worked example where the article works it out: 1.21 right and 1.86 ahead', () => {
+    const { effector } = planarForwardKinematics(LINK_LENGTHS, [40, 30, 0]);
+    const rad = (deg: number) => (deg * Math.PI) / 180;
+    expect(effector.x).toBeCloseTo(1.0 * Math.cos(rad(40)) + 1.3 * Math.cos(rad(70)), 10);
+    expect(effector.y).toBeCloseTo(1.0 * Math.sin(rad(40)) + 1.3 * Math.sin(rad(70)), 10);
+    expect([effector.x.toFixed(2), effector.y.toFixed(2)]).toEqual(['1.21', '1.86']);
+    const [hand] = [iso([...jointsOf([40, 30, 0])[3], PAPER_Z], P)];
+    expect(near(hand, onPage(effector))).toBe(true);
+    expect(hand[0]).toBeGreaterThan(shoulder[0]);
+    expect(hand[1]).toBeLessThan(shoulder[1]);
+  });
+});
+
 describe('arm plotting table model', () => {
   it('stands every joint and the pen where forward kinematics puts them, in link lengths on the table', () => {
     for (const angles of [[...DEFAULT_ANGLES_DEG], [95, -10, -5], [30, -20, -10], [100, -140, -60], [0, 180, -180]]) {
       const { pivots, effector } = planarForwardKinematics(LINK_LENGTHS, angles);
       const joints = jointsOf(angles);
       [...pivots, effector].forEach((p, k) => {
+        // The table's y runs toward the viewer and the model's y away from it.
         expect(joints[k][0]).toBeCloseTo(p.x * UNIT, 9);
-        expect(joints[k][1]).toBeCloseTo(p.y * UNIT, 9);
+        expect(joints[k][1]).toBeCloseTo(-p.y * UNIT, 9);
       });
       // Each link keeps its length: the hand is the running sum of the link vectors.
       for (let k = 0; k < 3; k++) {
@@ -73,9 +149,9 @@ describe('arm plotting table model', () => {
     expect(ink.radius).toBeCloseTo(Math.hypot(before.x, before.y), 9);
     expect(ink.radius).toBeCloseTo(Math.hypot(after.x, after.y), 9);
     const points = [...ink.arc.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
-    expect(near(points[0], paperPoint(before.x * UNIT, before.y * UNIT))).toBe(true);
-    expect(near(points[points.length - 1], paperPoint(after.x * UNIT, after.y * UNIT))).toBe(true);
-    expect(near(ink.start, paperPoint(before.x * UNIT, before.y * UNIT))).toBe(true);
+    expect(near(points[0], onPage(before))).toBe(true);
+    expect(near(points[points.length - 1], onPage(after))).toBe(true);
+    expect(near(ink.start, onPage(before))).toBe(true);
   });
 
   it('sketches the pose before the move with a ring at each joint and the pen', () => {
@@ -240,7 +316,7 @@ describe('PlanarFkArm', () => {
     const hand = planarForwardKinematics(LINK_LENGTHS, [...DEFAULT_ANGLES_DEG]).effector;
     expect(Number(swing.getAttribute('data-radius'))).toBeCloseTo(Math.hypot(hand.x, hand.y), 3);
     expect(container.querySelector('[data-anatomy-hint]')?.textContent).toBe(
-      "Faint lines: the pose before the turn. Curve: the pen's path",
+      "Arrow: the way positive angles turn. Faint lines: the pose before. Curve: the pen's path",
     );
     expect(container.querySelector('[data-readout]')?.textContent).toBe(readoutFor([...DEFAULT_ANGLES_DEG]));
     // No words in the drawing: the hint, readout and caption carry them.
@@ -255,6 +331,10 @@ describe('PlanarFkArm', () => {
     await user.click(screen.getByRole('button', { name: 'Right angle' }));
     expect([1, 2, 3].map(i => readout(`fk-theta-${i}`))).toEqual(['90°', '-90°', '0°']);
     expect([readout('fk-ee-x'), readout('fk-ee-y')]).toEqual(['+1.30', '+1.00']);
+    await user.click(screen.getByRole('button', { name: 'Example' }));
+    expect([1, 2, 3].map(i => readout(`fk-theta-${i}`))).toEqual(['40°', '30°', '0°']);
+    expect([readout('fk-ee-x'), readout('fk-ee-y')]).toEqual(['+1.21', '+1.86']);
+    await user.click(screen.getByRole('button', { name: 'Right angle' }));
     fireEvent.change(screen.getByRole('slider', { name: /shoulder joint/i }), { target: { value: '0' } });
     expect([readout('fk-ee-x'), readout('fk-ee-y')]).toEqual(['+1.00', '-1.30']);
   });
