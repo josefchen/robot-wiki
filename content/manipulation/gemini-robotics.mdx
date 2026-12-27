@@ -1,47 +1,45 @@
 ---
 title: "Gemini Robotics"
-description: "Google DeepMind's Gemini Robotics models, from the first 2025 release to 2.5, how they split planning from action, and who can use them."
+description: "Google DeepMind's Gemini Robotics models: which is newest, who can use each one, which robots they run on, how they did in tests, and how rivals compare."
 domain: manipulation
 slug: gemini-robotics
 order: 18
 status: published
-lastReviewed: "2026-12-25"
+lastReviewed: "2026-12-27"
 citations:
-  - gemini-robotics-2025
   - gemini-robotics-15-2025
-  - gemini-robotics-er-15-dev-2025
-  - gemini-robotics-2-2026
-  - gemini-robotics-on-device-2025
-  - gemini-robotics-15-blog-2025
-  - gemini-robotics-er-1-6-2026
   - gemini-robotics-er2-2026
-  - gemini-robotics-er-2-2026
   - gemini-robotics-2-5-2026
+  - gemini-robotics-er2-notebook-2026
+  - gemini-robotics-sdk-2026
+  - gemini-robotics-2-2026
+  - gemini-robotics-er-2-2026
+  - gemini-api-deprecations-2026
+  - gemini-robotics-er-1-6-2026
+  - gemini-robotics-er-15-dev-2025
+  - gemini-robotics-15-blog-2025
+  - gemini-robotics-on-device-2025
+  - gemini-robotics-blog-2025
+  - gemini-robotics-2025
   - gemini-4-argon-robotics-2026
+  - gemini-4-hydrogen-robotics-2026
+  - gemini-api-migration-2026
+  - gemini-cookbook-2026
+  - aloha-2-2024
+  - robolab-2026
+  - apple-amp1-2026
+  - robolab-leaderboard-2026
   - pi05-2025
   - orchestrating-policies-2026
-  - helix-2025
-  - gr00t-n1-2025
-  - real-time-chunking-2025
-  - pi06-model-card-2025
-  - aloha-2-2024
-  - pi0-2024
-  - gemini-robotics-blog-2025
-  - veo-world-simulator-2025
-  - runway-gwm-robotics-eval-2026
+  - gemini-robotics-2-safety-2026
   - asimov-agentic-2026
-  - apple-amp1-2026
-  - robolab-2026
   - openpi-repo-2024
+  - isaac-gr00t-repo-2026
+  - pi1-blog-2026
   - pi-api-beta-2026
-  - gr00t-n1-checkpoint-2025
+  - gr00t-2-2026
   - gr00t-n17-checkpoint-2026
   - gr00t-2-december-access-2026
-  - gemini-api-deprecations-2026
-  - gemini-4-hydrogen-robotics-2026
-  - robolab-leaderboard-2026
-  - isaac-gr00t-repo-2026
-  - gemini-robotics-2-safety-2026
 seeAlso:
   - "manipulation/generalist-policies"
   - "manipulation/hierarchical"
@@ -49,68 +47,98 @@ seeAlso:
   - "manipulation/pi-line"
 ---
 
-Gemini Robotics is Google DeepMind's family of robot models, first released in March 2025 <Cite id="gemini-robotics-2025" />. Its <Term id="vision-language-action-model">vision-language-action</Term> models output continuous actions <Cite id="gemini-robotics-15-2025" />; its embodied-reasoning (ER) models plan a task and call an action model or developer functions <Cite id="gemini-robotics-er-15-dev-2025" />. For its newer models, DeepMind gives no model size or weight terms <Cite id="gemini-robotics-2-2026" />.
+Gemini Robotics is Google DeepMind's family of AI models for robots. Its <Term id="vision-language-action-model">vision-language-action (VLA)</Term> models turn camera images and instructions into movement <Cite id="gemini-robotics-15-2025" />. Its embodied-reasoning (ER) models plan the task <Cite id="gemini-robotics-er2-2026" />. The newest VLA, Gemini Robotics 2.5 (November 2026), is for partners only <Cite id="gemini-robotics-2-5-2026" />. Developers can use the current planner, ER 2, in public preview through the Gemini API <Cite id="gemini-robotics-er2-2026" />.
 
 <Image id="gemini-robotics-apollo-franka-2025" />
 
-## DeepMind releases action models and reasoning models side by side
+## Who can use Gemini Robotics?
 
-| Model | Released | What it adds | Access or runtime |
+Any developer with a Gemini API key can try ER 2. Google's sample notebook has it find objects, read instruments and plan a pick-and-place for a pretend robot <Cite id="gemini-robotics-er2-notebook-2026" />. ER 2 does not move a robot itself. It hands that work to a VLA <Cite id="gemini-robotics-er2-2026" /> or to other software <Cite id="gemini-robotics-er2-notebook-2026" />.
+
+The models that move robots go to chosen partners and testers. Google's software kit for them is public, but most of it works only for members of its trusted-tester program <Cite id="gemini-robotics-sdk-2026" />. For Gemini Robotics 2 and 2.5, DeepMind has announced no public download, license or model size <Cite id="gemini-robotics-2-2026" /> <Cite id="gemini-robotics-2-5-2026" />.
+
+<ColumnComparison label="Compare Gemini Robotics models by" initial="Who can use it">
+
+| Model, newest first | Job | Who can use it | What was new |
 | --- | --- | --- | --- |
-| Gemini Robotics | March 2025 <Cite id="gemini-robotics-2025" /> | Actions on Gemini 2.0 <Cite id="gemini-robotics-2025" /> | Cloud model and onboard decoder; about 250 ms end to end, 50 Hz control <Cite id="gemini-robotics-2025" /> |
-| Gemini Robotics-ER | March 2025 <Cite id="gemini-robotics-2025" /> | Spatial reasoning on Gemini 2.0; detects, points and predicts grasps and 3D boxes <Cite id="gemini-robotics-2025" /> | Trusted testers <Cite id="gemini-robotics-blog-2025" /> |
-| Gemini Robotics On-Device | June 2025 <Cite id="gemini-robotics-on-device-2025" /> | Trained only for ALOHA robots, then adapted to a Franka and Apollo <Cite id="gemini-robotics-on-device-2025" /> | DeepMind's first VLA offered for fine-tuning; trusted testers, through an SDK <Cite id="gemini-robotics-on-device-2025" /> |
-| Gemini Robotics 1.5 | September 2025 <Cite id="gemini-robotics-15-blog-2025" /> | Reasons in short text between actions; Motion Transfer across bodies <Cite id="gemini-robotics-15-2025" /> | Select partners <Cite id="gemini-robotics-15-blog-2025" /> |
-| Gemini Robotics-ER 1.5 | September 2025 <Cite id="gemini-robotics-15-blog-2025" /> | Calls a VLA or developer functions <Cite id="gemini-robotics-er-15-dev-2025" /> | Open to developers <Cite id="gemini-robotics-15-blog-2025" /> until April 2026 <Cite id="gemini-api-deprecations-2026" /> |
-| Gemini Robotics-ER 1.6 | April 2026 <Cite id="gemini-robotics-er-1-6-2026" /> | Reads gauges by zooming in and using code; can call an action model <Cite id="gemini-robotics-er-1-6-2026" /> | Open to developers <Cite id="gemini-robotics-er-1-6-2026" /> until August 2026 <Cite id="gemini-api-deprecations-2026" /> |
-| Gemini Robotics 2 | July 2026 <Cite id="gemini-robotics-2-2026" /> | One checkpoint for Apollo 2, feet to fingertips, and a two-armed Franka Duo <Cite id="gemini-robotics-2-2026" /> | Early-access partners <Cite id="gemini-robotics-2-2026" /> |
-| Gemini Robotics On-Device 2 | July 2026 <Cite id="gemini-robotics-2-2026" /> | Adapts to a new two-armed robot within hours, typically from under 200 examples <Cite id="gemini-robotics-2-2026" /> | Early-access partners <Cite id="gemini-robotics-2-2026" /> |
-| Gemini Robotics ER 2 | July 2026 <Cite id="gemini-robotics-2-2026" /> | Plans for a lower-level VLA <Cite id="gemini-robotics-er2-2026" />; detects success on raw video <Cite id="gemini-robotics-er-2-2026" /> | Public preview, Gemini API <Cite id="gemini-robotics-er2-2026" /> |
-| Gemini 4 Argon for Robotics | October 2026 <Cite id="gemini-4-argon-robotics-2026" /> | Google reports 87% on ERQA embodied-reasoning questions <Cite id="gemini-4-argon-robotics-2026" /> | Paid Gemini API <Cite id="gemini-4-argon-robotics-2026" /> until December 2026 <Cite id="gemini-api-deprecations-2026" /> |
-| Gemini Robotics 2.5 | November 2026 <Cite id="gemini-robotics-2-5-2026" /> | Practice in simulated twins <Cite id="gemini-robotics-2-5-2026" /> | Partners only <Cite id="gemini-robotics-2-5-2026" /> |
+| Gemini Robotics 2.5, November 2026 | Moves the robot | DeepMind's robotics partners <Cite id="gemini-robotics-2-5-2026" /> | Higher success on over 200 tasks, after practice in simulated copies of real scenes <Cite id="gemini-robotics-2-5-2026" /> |
+| Gemini Robotics ER 2, July 2026 | Plans | Any developer, in public preview <Cite id="gemini-robotics-er2-2026" /> | Judges success from raw video instead of still images <Cite id="gemini-robotics-er-2-2026" /> |
+| Gemini Robotics 2, July 2026 | Moves the robot | Early-access partners <Cite id="gemini-robotics-2-2026" /> | One model for a whole humanoid or a two-armed Franka <Cite id="gemini-robotics-2-2026" /> |
+| Gemini Robotics On-Device 2, July 2026 | Moves the robot, running on board | Early-access partners <Cite id="gemini-robotics-2-2026" /> | Adapts to a new two-armed robot within hours, typically from under 200 examples <Cite id="gemini-robotics-2-2026" /> |
+| Gemini Robotics-ER 1.6, April 2026 | Plans | No one; shut down in August 2026 <Cite id="gemini-api-deprecations-2026" /> | Reads gauges by zooming in and using code <Cite id="gemini-robotics-er-1-6-2026" /> |
+| Gemini Robotics-ER 1.5, September 2025 | Plans | No one; shut down in April 2026 <Cite id="gemini-api-deprecations-2026" /> | First model in the family made broadly available <Cite id="gemini-robotics-er-15-dev-2025" /> |
+| Gemini Robotics 1.5, September 2025 | Moves the robot | Select partners <Cite id="gemini-robotics-15-blog-2025" /> | Reasons in short text between actions <Cite id="gemini-robotics-15-2025" /> |
+| Gemini Robotics On-Device, June 2025 | Moves the robot, running on board | Trusted testers <Cite id="gemini-robotics-on-device-2025" /> | First VLA from DeepMind that testers could train further <Cite id="gemini-robotics-on-device-2025" /> |
+| Gemini Robotics-ER, March 2025 | Plans | Trusted testers <Cite id="gemini-robotics-blog-2025" /> | Finds objects and predicts how to grasp them <Cite id="gemini-robotics-2025" /> |
+| Gemini Robotics, March 2025 | Moves the robot | Apptronik, a named partner <Cite id="gemini-robotics-blog-2025" /> | First in the family, built on Gemini 2.0 <Cite id="gemini-robotics-2025" /> |
 
-## An ER model plans and a VLA moves
+</ColumnComparison>
 
-The ER model calls the VLA like a tool, or calls developer functions instead <Cite id="gemini-robotics-er-15-dev-2025" />. ER 1.5 gives Gemini Robotics 1.5 an instruction for each step <Cite id="gemini-robotics-15-blog-2025" />, and ER 2 plans for a lower-level VLA <Cite id="gemini-robotics-er2-2026" />. Gemini Robotics 1.5 also reasons inside the action model, writing short text between actions <Cite id="gemini-robotics-15-2025" />.
+## Are Gemini 4 Argon and Hydrogen robot models?
 
-This [hierarchical policy](/manipulation/hierarchical/) keeps a separate planner, while π0.5 predicts a subtask and then actions in one network <Cite id="pi05-2025" /> <Cite id="gemini-robotics-2-2026" />. In DeepMind's own 2026 study on a real ALOHA robot, the best hierarchy placed 12 of 15 fruits, against 3 for a flat VLA <Cite id="orchestrating-policies-2026" />.
+They are general Gemini models that Google also promotes for robots <Cite id="gemini-4-argon-robotics-2026" /> <Cite id="gemini-4-hydrogen-robotics-2026" />. Google lists them apart from its robotics models <Cite id="gemini-api-deprecations-2026" />.
 
-Rival two-level systems publish the rate of each level. Figure's first Helix ran a 7-billion-parameter VLM at 7 to 9 Hz over an 80-million-parameter policy at 200 Hz <Cite id="helix-2025" />. GR00T N1 runs language at 10 Hz and actions at 120 Hz <Cite id="gr00t-n1-2025" />.
+Argon came out in October 2026 and was withdrawn in December. Requests for it now go to another model, Gemini 4 Carbon <Cite id="gemini-api-migration-2026" />.
 
-Large policies often take longer than 20 ms to infer, so asynchronous execution plays one chunk while the next is computed ([real-time execution](/manipulation/realtime-execution/)) <Cite id="real-time-chunking-2025" />. DeepMind reports that the 2025 Gemini Robotics model took about 250 ms from observation to action chunk, cloud model and onboard decoder together. It still controlled the robot at an effective 50 Hz <Cite id="gemini-robotics-2025" />. π0.6 takes 63 ms per chunk with five denoising steps and three cameras on one H100 GPU <Cite id="pi06-model-card-2025" />.
+Hydrogen came out in November 2026, and Google recommended that ER 2 developers try it <Cite id="gemini-4-hydrogen-robotics-2026" />. It has a free tier <Cite id="gemini-cookbook-2026" />. Paid use is listed at \$1.50 per million tokens in and \$7.50 per million out. In December, Google began steering developers to a faster successor, Gemini Helium, at the same price <Cite id="gemini-api-migration-2026" />.
 
-For 1.5, 2 and 2.5, DeepMind gives no action head, chunk length, command rate or parameter count <Cite id="gemini-robotics-15-2025" /> <Cite id="gemini-robotics-2-2026" /> <Cite id="gemini-robotics-2-5-2026" />.
+## Which robots does it run on?
 
-## One checkpoint drives several robot bodies
+<span id="one-checkpoint-drives-several-robot-bodies" />
 
-Gemini Robotics 1.5 is one [cross-embodiment](/manipulation/cross-embodiment/) checkpoint trained on web data, ALOHA 2 <Cite id="aloha-2-2024" />, a two-armed Franka and Apptronik's Apollo humanoid. Its Motion Transfer recipe helps on tasks shown only on another robot, less so on Apollo <Cite id="gemini-robotics-15-2025" />. DeepMind says tasks demonstrated only on ALOHA 2 "just work" on the other two <Cite id="gemini-robotics-15-blog-2025" />.
+| Robot | What it is | Gemini Robotics versions it has run |
+| --- | --- | --- |
+| Apollo and Apollo 2 | Apptronik's humanoids | The first <Cite id="gemini-robotics-2025" />, On-Device <Cite id="gemini-robotics-on-device-2025" />, 1.5 <Cite id="gemini-robotics-15-2025" />, 2 <Cite id="gemini-robotics-2-2026" /> and 2.5 <Cite id="gemini-robotics-2-5-2026" /> |
+| Franka, including the Franka Duo | Two robot arms side by side, with simple grippers | The same five |
+| ALOHA 2 | A low-cost research station with two arms <Cite id="aloha-2-2024" /> | The first <Cite id="gemini-robotics-2025" />, On-Device <Cite id="gemini-robotics-on-device-2025" /> and 1.5 <Cite id="gemini-robotics-15-2025" /> |
 
-One Gemini Robotics 2 checkpoint controls Apollo 2 "from feet to fingertips" and a two-armed Franka Duo ([humanoid whole-body control](/rl-sim2real/humanoid-wbc/)) <Cite id="gemini-robotics-2-2026" />. DeepMind says On-Device 2 adapts to a new two-armed robot within hours, in most cases from fewer than 200 examples <Cite id="gemini-robotics-2-2026" />. For comparison, π0 controlled 7 robot configurations with one model <Cite id="pi0-2024" />.
+One trained model can run several of these. Gemini Robotics 1.5 ran all three. Its training method, which DeepMind calls Motion Transfer, helps one robot do tasks shown only on [a different robot](/manipulation/cross-embodiment/), though less so on Apollo <Cite id="gemini-robotics-15-2025" />. Gemini Robotics 2 controls the Franka Duo and all of Apollo 2, "from feet to fingertips" ([humanoid whole-body control](/rl-sim2real/humanoid-wbc/)) <Cite id="gemini-robotics-2-2026" />.
 
-## DeepMind's own trials report generalization and dexterity
+## How well does it work?
 
-DeepMind's March 2025 post says Gemini Robotics more than doubled other leading VLAs on a generalization benchmark <Cite id="gemini-robotics-blog-2025" />. The Gemini Robotics paper also reports that DeepMind's own π0 re-implementation beat the public π0 checkpoint <Cite id="gemini-robotics-2025" />. DeepMind reports 30 to 100% higher success for Gemini Robotics 2.5 than earlier baselines on over 200 tasks <Cite id="gemini-robotics-2-5-2026" />.
+All the physical results below are DeepMind's own. The one outside test is Apple's, in simulation, and it used Argon, which Google has since withdrawn.
 
-On Apollo 2 with Inspire hands, Gemini Robotics 2 succeeded 76.3% of the time picking from a shelf and 45.7% from the floor. Each figure averages several picking tasks, and no trial count is given. Its 89.6% insertion score came from a stationary Franka Duo with Robotiq grippers <Cite id="gemini-robotics-2-2026" />.
+<RowComparison>
 
-With 22-degree-of-freedom SharpaWave hands, Apollo 2 unscrewed a light bulb in 92% of attempts and screwed one in on 36%. Other multi-finger tasks scored 32 to 44% ([dexterity](/frontier/dexterity/)) <Cite id="gemini-robotics-2-2026" />. In a proof of concept with Mercedes-Benz, DeepMind reported that Gemini Robotics 2.5 kitted parts on Apollo 2 with 96% success <Cite id="gemini-robotics-2-5-2026" />.
+| Test | Result | Who ran it |
+| --- | --- | --- |
+| Gemini Robotics 2.5 on Apollo 2: pick car parts and pack them in order for Mercedes-Benz <Cite id="gemini-robotics-2-5-2026" /> | 96% success | DeepMind with partners, as a proof of concept; number of tries not given |
+| Gemini Robotics 2.5 on over 200 tasks <Cite id="gemini-robotics-2-5-2026" /> | 30 to 100% higher success than earlier models, depending on the task | DeepMind |
+| Gemini Robotics 2 on Apollo 2: pick up objects <Cite id="gemini-robotics-2-2026" /> | 76.3% from a shelf, 45.7% from the floor | DeepMind; averages of several tasks, number of tries not given |
+| Gemini Robotics 2 on Apollo 2 with [five-finger hands](/frontier/dexterity/): a light bulb <Cite id="gemini-robotics-2-2026" /> | 92% success unscrewing it, 36% screwing it in | DeepMind; number of tries not given |
+| Gemini Robotics 2 on a Franka Duo: insert parts <Cite id="gemini-robotics-2-2026" /> | 89.6% | DeepMind; number of tries not given |
+| Gemini 4 Argon on RoboLab-120, a set of 120 simulated tasks <Cite id="robolab-2026" /> | 85.6% | Apple; 1,200 tries <Cite id="apple-amp1-2026" /> |
 
-DeepMind checked a Veo-based world simulator against over 1,600 physical evaluations of eight Gemini Robotics checkpoints on five tasks <Cite id="veo-world-simulator-2025" />. MMRV measures how badly an evaluator reverses the real policy order, and lower is better ([world-model evaluation](/world-models/evaluation/)) <Cite id="runway-gwm-robotics-eval-2026" />. On 80 pairs of scenes and instructions in nominal conditions, Veo's MMRV was 0.03, though it underpredicted absolute success <Cite id="veo-world-simulator-2025" />.
+</RowComparison>
 
-## Reasoning models face safety benchmarks and an outside test
+<span id="reasoning-models-face-safety-benchmarks-and-an-outside-test" />
 
-DeepMind reports that ER 2 picks the right one of five progress levels 57.4% of the time <Cite id="gemini-robotics-er-2-2026" />. On safety instructions, DeepMind reports 97.9% accuracy <Cite id="gemini-robotics-er2-2026" />, but 89.1% when ER 2 had to call an action model or decline the task <Cite id="gemini-robotics-2-safety-2026" />. It also reports that Gemini 4 Argon resists 99.5% of disguised unsafe requests <Cite id="gemini-robotics-2-5-2026" />.
+Apple let Argon command a simulated arm through its own software, AMP1, with no ready-made grasping skills and no training on the tasks. The best VLA in Apple's paper scored 49.2% <Cite id="apple-amp1-2026" />. By December 2026 the best VLA on [RoboLab's](/data-hardware/robot-benchmarks/) public leaderboard, TG-WGI-RSI, had reached 61.0%, after training partly on RoboLab's own simulated data <Cite id="robolab-leaderboard-2026" />.
 
-DeepMind's ASIMOV-Agentic benchmark tests [semantic safety](/frontier/safety-and-assurance/) judgments, such as whether a person is close enough to stop <Cite id="asimov-agentic-2026" />. It also checks whether actions respect payload and reach, and whether an agent seeks human input when it lacks information <Cite id="asimov-agentic-2026" /> <Cite id="gemini-robotics-2-2026" />.
+## How do the planner and the VLA work together?
 
-Apple tested Gemini 4 Argon through AMP1, an interface that lets a generalist model command an arm without grasping or placing skills <Cite id="apple-amp1-2026" />. [RoboLab-120](/data-hardware/robot-benchmarks/) is a simulation benchmark of 120 tasks that test visual, procedural and relational skills <Cite id="robolab-2026" />. Through AMP1, Gemini 4 Argon reached 85.6% zero-shot there, against 49.2% for BiMind v0.5, then the best VLA entry <Cite id="apple-amp1-2026" />.
+The planner uses the VLA as a tool: it splits a job into steps and gives each one to the VLA <Cite id="gemini-robotics-er-15-dev-2025" /> <Cite id="gemini-robotics-15-blog-2025" />. In the Mercedes-Benz trial, an ER model tracked the work while 2.5 moved the arms and hands <Cite id="gemini-robotics-2-5-2026" />. Physical Intelligence's π0.5 does both jobs in one network <Cite id="pi05-2025" />.
 
-Another outside entry, OASIS WAM, uses ER 2 to set subgoals for NVIDIA's Cosmos 3-Nano policy. It scored 39.0% on RoboLab-120, against 36.8% for the policy alone on an earlier RoboLab version <Cite id="robolab-leaderboard-2026" />. RoboLab's leaderboard listed no DeepMind action model in December 2026, so it cannot compare one with π0.5 (28.0%) or GR00T N1.6 (7.2%) <Cite id="robolab-leaderboard-2026" />.
+A [separate planner](/manipulation/hierarchical/) can help. In DeepMind's study on a real ALOHA robot, the best planner-and-VLA pair placed 12 of 15 fruits, against 3 for a VLA alone <Cite id="orchestrating-policies-2026" />.
 
-## DeepMind offers access, while π and GR00T publish checkpoints
+## How safe are the planners?
 
-ER 2 is in public preview through the Gemini API <Cite id="gemini-robotics-er2-2026" />. ER 1.5 and 1.6 shut down in 2026 <Cite id="gemini-api-deprecations-2026" />. In November 2026, Google recommended that ER 2 developers try Gemini 4 Hydrogen <Cite id="gemini-4-hydrogen-robotics-2026" />. On-Device went to trusted testers through an SDK <Cite id="gemini-robotics-on-device-2025" />, and Gemini Robotics 2.5 is available to partners only <Cite id="gemini-robotics-2-5-2026" />.
+These scores are DeepMind's own. ER 2 followed 97.9% of safety instructions <Cite id="gemini-robotics-er2-2026" />. It was right 89.1% of the time when it had to call a robot-moving model or refuse the task <Cite id="gemini-robotics-2-safety-2026" />. Argon resisted 99.5% of unsafe requests in disguise <Cite id="gemini-robotics-2-5-2026" />.
 
-Physical Intelligence's openpi lists checkpoints for π0, π0-FAST and π0.5 <Cite id="openpi-repo-2024" />. Since October 2026 the company's API beta has fine-tuned and served its [latest models](/manipulation/pi-line/) in the cloud, but the announcement does not name them <Cite id="pi-api-beta-2026" />.
+DeepMind's public test, ASIMOV-Agentic, asks whether a person is close enough that the robot should stop, and whether a load is within its strength and reach ([robot safety](/frontier/safety-and-assurance/)) <Cite id="asimov-agentic-2026" />.
 
-NVIDIA released a 2-billion-parameter GR00T N1 checkpoint under a noncommercial license <Cite id="gr00t-n1-checkpoint-2025" />. GR00T N1.7 has Apache 2.0 code <Cite id="isaac-gr00t-repo-2026" /> and NVIDIA Open Model License weights <Cite id="gr00t-n17-checkpoint-2026" />. Early access to GR00T 2 was still forthcoming in December 2026 ([generalist robot policies](/manipulation/generalist-policies/)) <Cite id="gr00t-2-december-access-2026" />.
+## How does it compare with Physical Intelligence and NVIDIA?
+
+Google keeps its robot-moving models to partners <Cite id="gemini-robotics-2-5-2026" />, while Physical Intelligence <Cite id="openpi-repo-2024" /> and NVIDIA <Cite id="isaac-gr00t-repo-2026" /> publish downloadable ones. No shared public ranking compares them directly: in December 2026, NVIDIA's RoboLab leaderboard listed π0.5 at 28.0% and GR00T N1.6 at 7.2%, but no DeepMind VLA <Cite id="robolab-leaderboard-2026" />.
+
+<ColumnComparison label="Compare the three makers by" initial="What anyone can download">
+
+| Maker | Newest robot model | What anyone can download | Other access |
+| --- | --- | --- | --- |
+| Google DeepMind | Gemini Robotics 2.5, November 2026 | No robot-moving model | Partners only <Cite id="gemini-robotics-2-5-2026" /> |
+| [Physical Intelligence](/manipulation/pi-line/) | π1, December 2026 <Cite id="pi1-blog-2026" /> | π0, π0-FAST and π0.5 <Cite id="openpi-repo-2024" /> | An API in beta since October 2026 for its latest models, which it does not name <Cite id="pi-api-beta-2026" /> |
+| [NVIDIA](/manipulation/nvidia-gr00t/) | GR00T 2, November 2026 <Cite id="gr00t-2-2026" /> | GR00T N1.7 <Cite id="gr00t-n17-checkpoint-2026" />, also for commercial use <Cite id="isaac-gr00t-repo-2026" /> | Early access to GR00T 2 was still to come in December 2026 <Cite id="gr00t-2-december-access-2026" /> |
+
+</ColumnComparison>
+
+[Generalist robot policies](/manipulation/generalist-policies/) covers other makers.
