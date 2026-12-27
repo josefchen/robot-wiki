@@ -54,6 +54,7 @@ import { MODEL_BASED_LOOP_SOURCES, EVALUATION_LADDER_SOURCES, WORLD_MODEL_OUTPUT
 import { UMI_RATES_CITATION_ID } from '@/lib/umi-collection-rates';
 import { GRIPPER_FAMILY_SOURCES } from '@/lib/gripper-families';
 import { LEROBOT_LAYOUT_SOURCES } from '@/lib/lerobot-file-layout';
+import { ONE_PICTURE_READ_SOURCES } from '@/lib/one-picture-read';
 import { PLAN_VIEW_SOURCE } from '@/lib/policy-plan-times';
 import { WORLD_ACTION_PLAN_SOURCE } from '@/lib/world-action-plan-times';
 import { SIMULATED_AGAINST_PHYSICAL_SOURCES } from '@/lib/simulated-against-physical';
@@ -105,6 +106,7 @@ export const WIDGET_CITATION_IDS = {
   DataPriceLadder: () => [...DATA_PRICE_LADDER_SOURCES],
   UmiCollectionRates: () => [UMI_RATES_CITATION_ID],
   LeRobotFileLayout: () => [...LEROBOT_LAYOUT_SOURCES],
+  OnePictureRead: () => [...ONE_PICTURE_READ_SOURCES],
   PolicyPlanTimes: () => Object.values(PLAN_VIEW_SOURCE),
   WorldActionPlanTimes: () => [WORLD_ACTION_PLAN_SOURCE],
   SimulatedAgainstPhysical: () => [...SIMULATED_AGAINST_PHYSICAL_SOURCES],

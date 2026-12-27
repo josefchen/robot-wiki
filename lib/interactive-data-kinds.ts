@@ -885,6 +885,10 @@ export const INTERACTIVE_DATA_CLASSIFICATION: Record<string, InteractiveDataSpec
     // A safety filter's least-change rule on an illustrative stroke and keep-out zone; "Schematic" status line.
     kind: 'schematic',
   },
+  'interactive:OnePictureRead': {
+    // Pictures read per format, counted from each format's documented settings on an average DROID episode; "Schematic" in the method.
+    kind: 'schematic',
+  },
   'interactive:SceneSplit': {
     // The article's split rule on twenty illustrative episodes and one seeded random draw; "Schematic" status line.
     kind: 'schematic',
