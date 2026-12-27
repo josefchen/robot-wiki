@@ -99,7 +99,7 @@ describe('AstraDexterousTasks', () => {
     ).toHaveAccessibleDescription(ASTRA_TASKS_DESCRIPTION);
     const rows = within(screen.getByRole('table', { hidden: true })).getAllByRole('row', { hidden: true }).slice(1);
     expect(rows).toHaveLength(33);
-    expect(rows.map((row) => [...row.children].map((cell) => cell.textContent))).toContainEqual(['Unlock a padlock', '0', '0']);
+    expect(rows.map((row) => [...row.children].map((cell) => cell.textContent))).toContainEqual(['Open a padlock', '0', '0']);
   });
 
   it('links its one source', () => {
