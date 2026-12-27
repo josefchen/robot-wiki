@@ -553,7 +553,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'GPU-Parallel Simulation for Robot RL',
     headTerm: 'GPU-parallel simulation',
     description:
-      'How GPU-parallel simulation trains robot policies in minutes: Isaac Gym, Isaac Lab 3.0, Newton, MuJoCo Warp, MJX and Genesis, with measured throughput.',
+      'How GPU-parallel simulation trains robot policies in minutes: Isaac Gym, Isaac Lab, Newton, MuJoCo Warp, MJX and Genesis, with measured throughput.',
     queries: ['GPU parallel simulation reinforcement learning', 'Isaac Lab vs MuJoCo Playground'],
   },
   '/rl-sim2real/sim2real-transfer/': {
