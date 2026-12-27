@@ -164,7 +164,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
   '/manipulation/gemini-robotics/': {
     title: 'Gemini Robotics: DeepMind\'s Robot Models',
     headTerm: 'Gemini Robotics',
-    description: 'Gemini Robotics, Google DeepMind\'s robot models: each release, how a reasoning model plans for an action model, what trials measured and who has access.',
+    description: 'Gemini Robotics explained: which Google DeepMind model is newest, who can use each one, which robots they run on, and how they did in tests.',
     queries: ['gemini robotics', 'gemini robotics er', 'deepmind robot model'],
   },
   '/manipulation/gpt-6-3-astra/': {

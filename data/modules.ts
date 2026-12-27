@@ -406,7 +406,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'gemini-robotics',
     'Gemini Robotics',
-    'Google DeepMind\'s robot models.',
+    'Which model is newest, who can use it, and how well it works.',
   ],
   [
     'manipulation',
