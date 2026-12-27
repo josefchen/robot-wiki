@@ -12,15 +12,15 @@
     "minutes": 6
   },
   "manipulation/vla-models": {
-    "words": 1502,
+    "words": 1506,
     "minutes": 8
   },
   "manipulation/pi-line": {
-    "words": 1756,
-    "minutes": 9
+    "words": 1956,
+    "minutes": 10
   },
   "manipulation/generalist-policies": {
-    "words": 1500,
+    "words": 1508,
     "minutes": 8
   },
   "manipulation/comparison-matrix": {
@@ -68,12 +68,12 @@
     "minutes": 6
   },
   "manipulation/gemini-robotics": {
-    "words": 1407,
+    "words": 1377,
     "minutes": 7
   },
   "manipulation/nvidia-gr00t": {
-    "words": 1604,
-    "minutes": 8
+    "words": 1711,
+    "minutes": 9
   },
   "manipulation/deformable-objects": {
     "words": 1630,
@@ -96,7 +96,7 @@
     "minutes": 6
   },
   "rl-sim2real/parallel-sim-rl": {
-    "words": 1333,
+    "words": 1352,
     "minutes": 7
   },
   "rl-sim2real/sim2real-transfer": {
@@ -124,7 +124,7 @@
     "minutes": 8
   },
   "rl-sim2real/robot-simulators": {
-    "words": 1622,
+    "words": 1625,
     "minutes": 8
   },
   "rl-sim2real/isaac-lab": {
@@ -132,8 +132,8 @@
     "minutes": 9
   },
   "rl-sim2real/mujoco": {
-    "words": 2059,
-    "minutes": 10
+    "words": 2811,
+    "minutes": 14
   },
   "world-models/taxonomy": {
     "words": 1851,
@@ -164,7 +164,7 @@
     "minutes": 10
   },
   "world-models/world-models-vs-simulators": {
-    "words": 2060,
+    "words": 2067,
     "minutes": 10
   },
   "world-models/world-action-models": {
@@ -316,12 +316,12 @@
     "minutes": 7
   },
   "frontier/safety-and-assurance": {
-    "words": 2170,
+    "words": 2180,
     "minutes": 11
   },
   "frontier/agentic-robotics": {
-    "words": 1398,
-    "minutes": 7
+    "words": 1692,
+    "minutes": 8
   },
   "frontier/humanoid-robots": {
     "words": 1435,
