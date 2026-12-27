@@ -9,7 +9,7 @@ import type { AbsentField, Company } from '@/data/schemas/company.ts';
 import { companyFigure } from './company-figures.ts';
 import { countryName } from './country-name.ts';
 
-export const MARKET_MAP_AS_OF = '2026-11-12';
+export const MARKET_MAP_AS_OF = '2026-12-12';
 
 export const SEGMENT_ORDER = [
   'foundation-models',
@@ -122,7 +122,8 @@ export interface TimelineEvent {
   date: string;
   type: string | null;
   amountUsd: number | null;
-  valuationUsd: number | null;
+  /** As the page prints it, bounds and other currencies included. */
+  valuation: string | null;
   leadInvestors: string[];
   sourceUrl: string;
   sourceTitle: string;
@@ -329,7 +330,9 @@ export function subSegmentOptions(
 }
 
 export function countryOptions(companies: readonly Company[]): string[] {
-  return [...new Set(companies.map((company) => company.hq.country))].sort();
+  return [...new Set(companies.map((company) => company.hq.country))].sort((a, b) =>
+    countryName(a).localeCompare(countryName(b), 'en'),
+  );
 }
 
 export function approachOptions(companies: readonly Company[]): string[] {
@@ -701,7 +704,7 @@ export function timelineEvents(
       date: round.date,
       type: round.type,
       amountUsd: round.amountUsd,
-      valuationUsd: round.valuationUsd,
+      valuation: companyFigure(company, 'round.valuationUsd')?.text ?? null,
       leadInvestors: round.leadInvestors,
       sourceUrl: source.url,
       sourceTitle: source.title,

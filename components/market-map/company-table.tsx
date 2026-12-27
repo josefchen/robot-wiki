@@ -56,6 +56,9 @@ const PHONE_SORTS: ReadonlyArray<{ value: TableSortKey; label: string }> = [
   { value: 'place', label: 'Country, A to Z' },
 ];
 
+/** The phone list's value for an order that runs the other way. */
+const REVERSED = 'reversed';
+
 /** Names and places start at A; dates start at the newest and money at the most. */
 const startsDescending = (key: TableSortKey) => key !== 'name' && key !== 'place';
 
@@ -104,6 +107,8 @@ export function CompanyTable({
 }: CompanyTableProps) {
   const captionId = useId();
   const phoneSortId = useId();
+  const reversed =
+    sort.descending === startsDescending(sort.key) ? undefined : PHONE_SORTS.find(({ value }) => value === sort.key);
 
   return (
     <div>
@@ -114,8 +119,9 @@ export function CompanyTable({
         <select
           id={phoneSortId}
           data-brand-control-id="control:input"
-          value={sort.key}
+          value={reversed ? REVERSED : sort.key}
           onChange={(event) => {
+            if (event.target.value === REVERSED) return;
             const key = event.target.value as TableSortKey;
             onSort({ key, descending: startsDescending(key) });
           }}
@@ -126,16 +132,21 @@ export function CompanyTable({
               {label}
             </option>
           ))}
+          {/* A shared link can carry the opposite order, which the list above does not offer. */}
+          {reversed ? <option value={REVERSED}>{`${reversed.label}, reversed`}</option> : null}
         </select>
       </div>
+
+      <p className="mb-3 font-sans text-[14px] leading-6 text-text-dim">
+        Open a company&apos;s name for its full record and sources.
+      </p>
 
       <TableScroll labelledBy={captionId} className="relative [container-type:inline-size]">
         <table data-company-table="" data-row-rules="" data-phone-rows="" className="booktabs min-w-[70rem]">
           <caption id={captionId} data-table-note="">
             <span className="sticky left-0 block max-w-[100cqw]">
-              A name opens the company&apos;s full record with its sources. Customers, pilots and plans are as the
-              company or its sources report them; many do not say whether the customer pays. An amount in another
-              currency stays in that currency.
+              Customers, pilots and plans are as the company or its sources report them; many do not say whether the
+              customer pays. An amount in another currency stays in that currency.
             </span>
           </caption>
           <thead>
@@ -262,13 +273,22 @@ function CompanyRow({
       <td data-field-label="Latest round" className={cx('text-text', LABELED)}>
         <span className="max-sm:text-right">
           <RoundType company={company} />
-          {round?.date ? (
+          {round?.date || round?.caveat ? (
             <span className={cx(SECOND_LINE, 'whitespace-nowrap max-sm:whitespace-normal')}>
-              {formatShortDate(round.date)}
+              {round.date ? formatShortDate(round.date) : null}
               {round.caveat ? (
                 <>
-                  <span className="sm:hidden">, </span>
-                  <span className="block max-sm:inline">see its caveat</span>
+                  {round.date ? <span className="sm:hidden">, </span> : null}
+                  <button
+                    type="button"
+                    data-brand-control-id="control:selection"
+                    aria-haspopup="dialog"
+                    aria-label={`${company.name}: see the caveat on its latest round`}
+                    onClick={(event) => onSelect(company.id, event.currentTarget)}
+                    className="ink-link block cursor-pointer text-left max-sm:inline"
+                  >
+                    see its caveat
+                  </button>
                 </>
               ) : null}
             </span>
@@ -289,10 +309,10 @@ function CompanyRow({
             <IntentLink
               data-brand-control-id="control:link-focus"
               href="/market-map/public/#listed-companies"
-              aria-label={`${company.name}: market value today`}
+              aria-label={`${company.name}: market value`}
               className="ink-link mt-0.5 block text-[13px] leading-5 whitespace-nowrap"
             >
-              Value today
+              Market value
             </IntentLink>
           ) : null}
         </span>

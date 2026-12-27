@@ -54,7 +54,10 @@ export function companiesCsv(companies: readonly Company[]): string {
       stated('round.valuationUsd'),
       value('round.leadInvestors', round?.leadInvestors.join(CSV_LIST)),
       // Only a recorded pointer: the first listed source is not evidence for the round.
-      company.absent['round.type']?.state === 'not-applicable' ? 'n/a' : (round?.sourceUrl ?? 'see sources'),
+      company.absent['round.type']?.state === 'not-applicable' ? 'n/a' : (round?.sourceUrl ??
+            company.stated?.['round.amountUsd']?.sourceUrl ??
+            company.stated?.['round.valuationUsd']?.sourceUrl ??
+            'see sources'),
       round?.caveat?.text ?? '',
       value('deployments', company.deployments.join(CSV_LIST)),
       value('openSource', company.openSource.join(CSV_LIST)),

@@ -156,8 +156,8 @@ const ROWS: Company[] = [
     },
     status: 'private',
     deployments: [
-      'Foxconn Blackwell assembly lines (with Nvidia)',
       'More than 60 paying customers and over $100M in annual recurring revenue, ten months after its first commercial deployment (company, Sep 2026)',
+      'Foxconn Blackwell assembly lines (with Nvidia)',
       'Zebra/Fetch warehouse AMRs, acquired Apr 2026, about 4% of revenue (company, Sep 2026)',
     ],
     openSource: [
@@ -492,9 +492,10 @@ const ROWS: Company[] = [
       valuationUsd: 2000000000,
       leadInvestors: [],
       caveat: {
-        text: 'The $405M is two funding rounds announced together; the sources do not give the latest round on its own.',
+        text: 'The $405M is two funding rounds announced together; the sources do not give the latest round on its own. In October 2026 Business Insider reported a signed term sheet for $700 million at a $10 billion valuation; the round may not have closed.',
         sourceUrls: [
           'https://www.cnbc.com/2025/08/20/gates-nvidia-fieldai-robotics.html',
+          'https://businessinsider.com/robotics-startup-fieldai-raises-at-10b-valuation-in-new-round-2026-10',
         ],
       },
     },
@@ -511,6 +512,11 @@ const ROWS: Company[] = [
         url: 'https://www.therobotreport.com/fieldai-raises-405m-scales-physics-first-foundation-models/',
         title: 'FieldAI raises $405M to scale physics-first foundation models (The Robot Report)',
         asOf: '2026-08-18',
+      },
+      {
+        url: 'https://businessinsider.com/robotics-startup-fieldai-raises-at-10b-valuation-in-new-round-2026-10',
+        title: 'Robotics startup FieldAI is set to raise $700 million at a $10 billion valuation',
+        asOf: '2026-12-12',
       },
     ],
     confidence: 'high',
@@ -629,14 +635,16 @@ const ROWS: Company[] = [
     ],
     totalRaisedUsd: null,
     latestRound: {
-      type: 'Seed',
-      amountUsd: 105000000,
-      date: '2025-07-01',
-      valuationUsd: null,
+      type: 'Series A',
+      amountUsd: 500000000,
+      date: '2026-11-17',
+      valuationUsd: 3500000000,
       leadInvestors: [
-        'Eclipse Ventures',
+        'Premji Invest',
         'Khosla Ventures',
+        'Eclipse',
       ],
+      sourceUrl: 'https://www.prnewswire.com/news-releases/genesis-ai-raises-500m-series-a-at-3-5b-valuation-to-master-human-level-dexterity-in-general-purpose-robots-and-deploy-at-scale-302941249.html',
     },
     status: 'private',
     deployments: [
@@ -654,6 +662,11 @@ const ROWS: Company[] = [
         title: 'Genesis AI press page (first-party; GENE-26.5 full-stack demo, May 2026)',
         asOf: '2026-08-18',
       },
+      {
+        url: 'https://www.prnewswire.com/news-releases/genesis-ai-raises-500m-series-a-at-3-5b-valuation-to-master-human-level-dexterity-in-general-purpose-robots-and-deploy-at-scale-302941249.html',
+        title: 'Genesis AI announces its Series A and post-money valuation',
+        asOf: '2026-12-12',
+      },
     ],
     confidence: 'high',
     absent: {
@@ -669,9 +682,6 @@ const ROWS: Company[] = [
         basis: 'No open-source release of its own: none is named in the fetched bodies of its cited sources or on its website.',
       },
       'totalRaisedUsd': {
-        state: 'not-disclosed',
-      },
-      'round.valuationUsd': {
         state: 'not-disclosed',
       },
     },
@@ -1127,9 +1137,10 @@ const ROWS: Company[] = [
         'Kleiner Perkins',
       ],
       caveat: {
-        text: 'The $600M covers the Series F and a tender offer together; the company does not say how much is new money.',
+        text: 'The $600M covers the Series F and a tender offer together; the company does not say how much is new money. In November 2026 Bloomberg reported talks to raise at least $1.5 billion at about $30 billion before the new money, not yet closed.',
         sourceUrls: [
           'https://www.appliedintuition.com/press-releases/series-f',
+          'https://finance.yahoo.com/technology/ai/articles/applied-intuition-talks-raise-1-173653699.html',
         ],
       },
     },
@@ -1153,6 +1164,11 @@ const ROWS: Company[] = [
         url: 'https://www.appliedintuition.com/press-releases/series-f',
         title: 'Applied Intuition Closes $600M Series F at $15B Valuation',
         asOf: '2026-10-19',
+      },
+      {
+        url: 'https://finance.yahoo.com/technology/ai/articles/applied-intuition-talks-raise-1-173653699.html',
+        title: 'Applied Intuition in talks to raise $1.5B at $30B valuation, Bloomberg reports',
+        asOf: '2026-12-12',
       },
     ],
     confidence: 'high',
@@ -1196,6 +1212,12 @@ const ROWS: Company[] = [
       date: '2026-06-17',
       valuationUsd: null,
       leadInvestors: [],
+      caveat: {
+        text: 'In September 2026 XDOF was reported to be in talks for a Series B at a $1.2 billion valuation; no close has been announced.',
+        sourceUrls: [
+          'https://finance.yahoo.com/technology/ai/articles/xdof-just-three-months-stealth-233614020.html',
+        ],
+      },
     },
     status: 'private',
     deployments: [],
@@ -1217,6 +1239,11 @@ const ROWS: Company[] = [
         url: 'https://www.xdof.ai/careers',
         title: 'Careers | XDOF',
         asOf: '2026-10-19',
+      },
+      {
+        url: 'https://finance.yahoo.com/technology/ai/articles/xdof-just-three-months-stealth-233614020.html',
+        title: 'XDOF, just three months out of stealth, is in talks for a Series B at a $1.2B valuation',
+        asOf: '2026-12-12',
       },
     ],
     confidence: 'high',
@@ -1542,6 +1569,12 @@ const ROWS: Company[] = [
       leadInvestors: [
         'EQT Ventures',
       ],
+      caveat: {
+        text: 'In August 2026 SoftBank was reported to be in talks to buy a majority stake at a valuation of about $6 billion; no deal has been announced.',
+        sourceUrls: [
+          'https://techstartups.com/2026/08/27/softbank-in-talks-to-buy-a-majority-stake-in-humanoid-robot-startup-1x-at-6-billion-valuation/',
+        ],
+      },
     },
     status: 'private',
     deployments: [
@@ -1583,6 +1616,11 @@ const ROWS: Company[] = [
         url: 'https://www.humanoidsdaily.com/features/humanoid-robotics-physical-ai-2026-year-in-review',
         title: 'The Year in Humanoids: What Happened in Humanoid Robotics and Physical AI in 2026 (Humanoids Daily)',
         asOf: '2026-12-24',
+      },
+      {
+        url: 'https://techstartups.com/2026/08/27/softbank-in-talks-to-buy-a-majority-stake-in-humanoid-robot-startup-1x-at-6-billion-valuation/',
+        title: 'SoftBank in talks to buy a majority stake in humanoid robot startup 1X at $6 billion valuation (Tech Startups, citing The Information)',
+        asOf: '2026-12-12',
       },
     ],
     confidence: 'medium',
@@ -1628,7 +1666,7 @@ const ROWS: Company[] = [
       ],
       sourceUrl: 'https://finance.yahoo.com/technology/ai/articles/agility-robotics-churchill-capital-corp-213000922.html',
       caveat: {
-        text: 'The companies gave expected gross capital of approximately $465 million before transaction expenses, not an exact figure. The $2.5B is the pre-money equity value announced in June 2026, not a market capitalisation.',
+        text: 'The companies gave expected gross capital of approximately $465 million before transaction expenses, not an exact figure. The $2.5B is the pre-money equity value announced in June 2026, not a market capitalization.',
         sourceUrls: [
           'https://finance.yahoo.com/technology/ai/articles/agility-robotics-churchill-capital-corp-110000046.html',
           'https://techcrunch.com/2026/06/24/agility-robotics-plans-to-go-public-via-spac-in-a-2-5b-deal/',
@@ -1704,6 +1742,14 @@ const ROWS: Company[] = [
         state: 'not-disclosed',
       },
     },
+    stated: {
+      'round.amountUsd': {
+        bound: 'about',
+        amount: 465000000,
+        currency: 'USD',
+        sourceUrl: 'https://finance.yahoo.com/technology/ai/articles/agility-robotics-churchill-capital-corp-110000046.html',
+      },
+    },
   },
   {
     id: 'apptronik',
@@ -1737,8 +1783,8 @@ const ROWS: Company[] = [
     },
     status: 'private',
     deployments: [
-      'Mercedes-Benz',
-      'GXO Logistics',
+      'Mercedes-Benz: proof of concept, 96% success packing car parts, number of tries not given (Google DeepMind, November 2026)',
+      'GXO Logistics: letter of intent; trials begin in 2027, up to 1,000 Apollo robots if targets are met (November 2026)',
       'Jabil',
     ],
     openSource: [],
@@ -1756,6 +1802,11 @@ const ROWS: Company[] = [
       {
         url: 'https://apptronik.com/news-collection/gxo-and-apptronik-expand-partnership-to-scale-humanoid-deployment',
         title: 'GXO and Apptronik Expand Partnership to Scale Humanoid Deployment',
+        asOf: '2026-12-16',
+      },
+      {
+        url: 'https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/',
+        title: 'Gemini Robotics 2.5 accelerates real-world general dexterity',
         asOf: '2026-12-16',
       },
     ],
@@ -2395,6 +2446,12 @@ const ROWS: Company[] = [
       valuationUsd: null,
       leadInvestors: [],
       sourceUrl: 'https://finance.yahoo.com/news/chinese-robot-maker-agibot-completes-104808083.html',
+      caveat: {
+        text: 'An investor club\'s profile reported in October 2026 that a round of about CNY 1 billion to 1.5 billion at about CNY 50 billion was nearing completion; no close has been announced.',
+        sourceUrls: [
+          'https://siliconvalleyinvestclub.com/companies/agibot/',
+        ],
+      },
     },
     status: 'private',
     deployments: [
@@ -2444,8 +2501,13 @@ const ROWS: Company[] = [
       },
       {
         url: 'https://github.com/AgibotTech',
-        title: 'AgibotTech on GitHub (the company\'s open-source organisation)',
+        title: 'AgibotTech on GitHub (the company\'s open-source organization)',
         asOf: '2026-10-19',
+      },
+      {
+        url: 'https://siliconvalleyinvestclub.com/companies/agibot/',
+        title: 'Zhiyuan Robot company profile',
+        asOf: '2026-12-12',
       },
     ],
     confidence: 'high',
@@ -2956,7 +3018,7 @@ const ROWS: Company[] = [
     founded: null,
     segment: 'humanoids',
     subSegment: 'industrial-humanoids',
-    description: 'Builds humanoid robots, including the L7, and dexterous robot hands, and supplies them to logistics centres run by China Post and SF Group.',
+    description: 'Builds humanoid robots, including the L7, and dexterous robot hands, and supplies them to logistics centers run by China Post and SF Group.',
     approach: [
       'embodied-intelligence',
     ],
@@ -2980,7 +3042,7 @@ const ROWS: Company[] = [
     },
     status: 'private',
     deployments: [
-      'China Post and SF Group: robots in more than ten logistics centres',
+      'China Post and SF Group: robots in more than ten logistics centers',
       'Boston Dynamics, NVIDIA and Apple: use its robot hardware (company statement)',
     ],
     openSource: [],
@@ -4382,7 +4444,7 @@ const ROWS: Company[] = [
     totalRaisedUsd: 411000000,
     latestRound: {
       type: 'Series D',
-      amountUsd: 233000000,
+      amountUsd: null,
       date: '2025-12-02',
       valuationUsd: null,
       leadInvestors: [
@@ -4441,8 +4503,20 @@ const ROWS: Company[] = [
         state: 'not-applicable',
         basis: 'No open-source release of its own: none is named in the fetched bodies of its cited sources or on its website.',
       },
+      'round.amountUsd': {
+        state: 'not-disclosed',
+      },
       'round.valuationUsd': {
         state: 'not-disclosed',
+      },
+    },
+    stated: {
+      'round.amountUsd': {
+        bound: 'exact',
+        amount: 233000000,
+        currency: 'USD',
+        withDebt: true,
+        sourceUrl: 'https://finance.yahoo.com/news/mujin-raises-us-233-million-140000051.html',
       },
     },
   },
@@ -4843,7 +4917,7 @@ const ROWS: Company[] = [
     },
     status: 'acquired',
     deployments: [
-      'Axis Ag, Yuma, Arizona: Amiga data-capture platform characterising lettuce',
+      'Axis Ag, Yuma, Arizona: Amiga data-capture platform characterizing lettuce',
     ],
     openSource: [
       'farm-ng-core: C++ and Python library for the farm-ng logging format',
@@ -5017,12 +5091,18 @@ const ROWS: Company[] = [
     totalRaisedUsd: 65600000,
     latestRound: {
       type: 'Series A',
-      amountUsd: 43100000,
+      amountUsd: null,
       date: '2025-03-31',
       valuationUsd: null,
       leadInvestors: [
         'Avataar Ventures',
       ],
+      caveat: {
+        text: 'The $43.1 million is $20.6 million of equity and $22.5 million of debt.',
+        sourceUrls: [
+          'https://www.therobotreport.com/chef-robotics-brings-in-43m-to-deploy-more-food-assembly-robots/',
+        ],
+      },
     },
     status: 'private',
     deployments: [
@@ -5054,8 +5134,20 @@ const ROWS: Company[] = [
         state: 'not-applicable',
         basis: 'No open-source release of its own: none is named in the fetched bodies of its cited sources or on its website.',
       },
+      'round.amountUsd': {
+        state: 'not-disclosed',
+      },
       'round.valuationUsd': {
         state: 'not-disclosed',
+      },
+    },
+    stated: {
+      'round.amountUsd': {
+        bound: 'exact',
+        amount: 43100000,
+        currency: 'USD',
+        withDebt: true,
+        sourceUrl: 'https://www.therobotreport.com/chef-robotics-brings-in-43m-to-deploy-more-food-assembly-robots/',
       },
     },
   },
@@ -5276,7 +5368,7 @@ const ROWS: Company[] = [
     totalRaisedUsd: null,
     latestRound: {
       type: 'Strategic investment',
-      amountUsd: 400000000,
+      amountUsd: null,
       date: '2026-10-12',
       valuationUsd: null,
       leadInvestors: [
@@ -5328,8 +5420,19 @@ const ROWS: Company[] = [
       'totalRaisedUsd': {
         state: 'not-disclosed',
       },
+      'round.amountUsd': {
+        state: 'not-disclosed',
+      },
       'round.valuationUsd': {
         state: 'not-disclosed',
+      },
+    },
+    stated: {
+      'round.amountUsd': {
+        bound: 'about',
+        amount: 400000000,
+        currency: 'USD',
+        sourceUrl: 'https://www.therobotreport.com/stryker-invests-400m-into-cmr-surgical/',
       },
     },
   },
@@ -5819,18 +5922,15 @@ const ROWS: Company[] = [
     totalRaisedUsd: null,
     latestRound: {
       type: null,
-      amountUsd: 250000000,
-      date: '2025-10-28',
+      amountUsd: 150000000,
+      date: '2025-03-21',
       valuationUsd: null,
-      leadInvestors: [
-        'Eclipse',
-      ],
-      sourceUrl: 'https://news.bloomberglaw.com/private-equity/cruise-founders-robot-startup-is-in-talks-for-4-billion-value',
+      leadInvestors: [],
+      sourceUrl: 'https://www.therobotreport.com/the-bot-company-led-by-kyle-vogt-brings-in-another-150m/',
       caveat: {
-        text: 'Bloomberg reported in October 2025 that the round was set to raise $250 million at a valuation of more than $4 billion, citing people familiar; no close has been announced. Its March 2025 round raised $150 million.',
+        text: 'The date is that of the first report. In October 2025 Bloomberg, citing people familiar, reported talks to raise $250 million at a valuation of more than $4 billion; no close has been announced.',
         sourceUrls: [
           'https://news.bloomberglaw.com/private-equity/cruise-founders-robot-startup-is-in-talks-for-4-billion-value',
-          'https://www.therobotreport.com/the-bot-company-led-by-kyle-vogt-brings-in-another-150m/',
         ],
       },
     },
@@ -5869,6 +5969,9 @@ const ROWS: Company[] = [
         state: 'not-disclosed',
       },
       'round.valuationUsd': {
+        state: 'not-disclosed',
+      },
+      'round.leadInvestors': {
         state: 'not-disclosed',
       },
     },
@@ -6895,7 +6998,6 @@ const ROWS: Company[] = [
       },
       'round.valuationUsd': {
         state: 'not-disclosed',
-        basis: 'Its own release calls it a unicorn, a valuation of at least $1 billion; no fetched source states a figure or the round behind it.',
       },
       'round.leadInvestors': {
         state: 'not-disclosed',
@@ -6947,7 +7049,7 @@ const ROWS: Company[] = [
       ],
       sourceUrl: 'https://www.irobotnews.com/news/articleView.html?idxno=48173',
       caveat: {
-        text: 'Korea\'s National Growth Fund approved KRW 350 billion of equity funding on 27 August 2026 for a robot-hand factory and AI centre in Jeonbuk: KRW 150 billion in convertible preferred shares from its Advanced Strategic Industries Fund and KRW 200 billion to come from private investors. The card gives no dollar figure.',
+        text: 'Korea\'s National Growth Fund approved KRW 350 billion of equity funding on 27 August 2026 for a robot-hand factory and AI center in Jeonbuk: KRW 150 billion in convertible preferred shares from its Advanced Strategic Industries Fund and KRW 200 billion to come from private investors. The card gives no dollar figure.',
         sourceUrls: [
           'https://www.irobotnews.com/news/articleView.html?idxno=48173',
           'https://m.news.nate.com/view/20260827n35300',
@@ -8892,7 +8994,7 @@ const ROWS: Company[] = [
     founded: 2017,
     segment: 'vertical-applications',
     subSegment: 'defense',
-    description: 'Builds autonomous systems for the U.S. and allied militaries, such as drones, autonomous submarines and sentry towers, run by its Lattice software.',
+    description: 'Builds autonomous systems for the US and allied militaries, such as drones, autonomous submarines and sentry towers, run by its Lattice software.',
     approach: [
       'defense-autonomy',
       'ai-military-systems',
@@ -8917,8 +9019,8 @@ const ROWS: Company[] = [
     },
     status: 'private',
     deployments: [
+      'A US Army contract for Lattice battle-manager software and a Dutch Ministry of Defence contract (May 2026)',
       'Its president has said it is a heavy participant in the Middle East conflict (2026)',
-      'A U.S. Army contract for Lattice battle-manager software and a Dutch Ministry of Defence contract (May 2026)',
     ],
     openSource: [],
     sources: [
@@ -9671,7 +9773,7 @@ const ROWS: Company[] = [
     founded: 2015,
     segment: 'industrial-logistics',
     subSegment: 'warehouse-automation',
-    description: 'Makes autonomous mobile robots and software for warehouse order fulfilment, and in February 2026 launched Gino 1, a humanoid robot for warehouses; it listed in Hong Kong in July 2025.',
+    description: 'Makes autonomous mobile robots and software for warehouse order fulfillment, and in February 2026 launched Gino 1, a humanoid robot for warehouses; it listed in Hong Kong in July 2025.',
     approach: [
       'amr',
       'warehouse-automation',

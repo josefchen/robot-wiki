@@ -159,7 +159,7 @@ describe('MarketMap', () => {
     // Stryker's October 2026 investment (its own release); Weave Robotics
     // has disclosed no round amount.
     expect(tile('cmr-surgical')).toHaveAccessibleName(
-      'CMR Surgical, latest round $400M, Strategic investment',
+      'CMR Surgical, latest round about $400M, Strategic investment',
     );
     expect(tile('weave-robotics')).toHaveAccessibleName('Weave Robotics, latest round amount not disclosed');
     // Farm-ng's acquisition by Bonsai Robotics (2025-07-24) is its status, not a round.
@@ -518,10 +518,10 @@ describe('MarketMap', () => {
     expect(within(covariant).getAllByText('not disclosed').length).toBeGreaterThanOrEqual(2);
     expect(covariant).not.toHaveTextContent('$0');
 
-    await user.click(tile('genesis-ai'));
-    const genesis = sheet('Genesis AI');
-    expect(genesis.querySelector('[data-field="amount"]')).toHaveTextContent('$105M');
-    expect(genesis.querySelector('[data-field="valuation"]')?.textContent).toBe('not disclosed');
+    await user.click(tile('foundry-robotics'));
+    const foundry = sheet('Foundry Robotics');
+    expect(foundry.querySelector('[data-field="amount"]')).toHaveTextContent('$100M');
+    expect(foundry.querySelector('[data-field="valuation"]')?.textContent).toBe('not disclosed');
   }, TIMEOUT);
 
   it('switches company in place, so one Back closes the details', async () => {
@@ -691,6 +691,7 @@ describe('MarketMap', () => {
     // see what narrowed the map.
     expect(screen.getByRole('button', { name: /More filters/ })).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByLabelText('Country')).toHaveValue('US');
+    expect(screen.getByLabelText('Country')).toHaveDisplayValue('United States');
     unmount();
 
     window.history.replaceState(null, '', '/market-map/?segment=bogus&confidence=999');

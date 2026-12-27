@@ -88,14 +88,14 @@ describe('/companies/', () => {
     expect(row('boston-dynamics')).toHaveTextContent('Hyundai Motor Group subsidiary');
   }, TIMEOUT);
 
-  it('sends a listed company to today\u2019s market value', () => {
+  it('sends a listed company to its market value', () => {
     render(<CompaniesPage />);
     const ids = listedCompanyIds();
     expect(ids).toEqual(expect.arrayContaining(['unitree-robotics', 'agility-robotics', 'symbotic', 'serve-robotics']));
     expect(ids).not.toContain('figure-ai');
     const names = PUBLIC_COMPANIES.map((company) => company.name);
     expect(names).toContain('Unitree Robotics');
-    expect(screen.getAllByRole('link', { name: /: market value today$/ })).toHaveLength(ids.length);
+    expect(screen.getAllByRole('link', { name: /: market value$/ })).toHaveLength(ids.length);
   }, TIMEOUT);
 
   it('sorts from a head, keeps the order in the address and turns it round', async () => {
@@ -175,10 +175,27 @@ describe('/companies/', () => {
     for (const { description, name } of COMPANIES) {
       const work = companyWork(description);
       expect(work, name).not.toMatch(/[.,;:]$/);
+      // "U.S. allies" would be cut after "U.S".
+      expect(work, name).not.toMatch(/\.[A-Z]$/);
       // An opened bracket is closed before the cut.
       expect(work.split('(').length, name).toBe(work.split(')').length);
     }
   });
+
+  it('opens the record from the word on its caveat, dated or not', async () => {
+    const user = userEvent.setup();
+    render(<CompaniesPage />);
+    // Physical Intelligence's latest round has a valuation and no date.
+    await user.click(screen.getByRole('button', { name: 'Physical Intelligence: see the caveat on its latest round' }));
+    expect(screen.getByRole('dialog')).toHaveTextContent('talks to raise at least $1B');
+  }, TIMEOUT);
+
+  it('names an order that a shared link turned round', () => {
+    window.history.replaceState(null, '', '/companies/?sort=valuation-asc');
+    render(<CompaniesPage />);
+    expect(screen.getByRole('combobox', { name: 'Sort by' })).toHaveDisplayValue('Highest valuation, reversed');
+    window.history.replaceState(null, '', '/companies/');
+  }, TIMEOUT);
 
   it('gives search engines the same list and the trail to it', () => {
     const { container } = render(<CompaniesPage />);
