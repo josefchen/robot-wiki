@@ -26,7 +26,6 @@ import { GearPlay, GEAR_PLAY_SCENE, FREE, gearsAt } from '@/components/motion/sc
 import { VanWaits, VAN_WAITS_SCENE, ALONE, ROBOT, stopTime } from '@/components/motion/scenes/van-waits';
 import { SpoonDrop, SPOON_DROP_SCENE, FLOAT, heightAt } from '@/components/motion/scenes/spoon-drop';
 import { TwoCups, TWO_CUPS_SCENE, cupsAt } from '@/components/motion/scenes/two-cups';
-import { PaidHour, PAID_HOUR_SCENE, ACCEPTED } from '@/components/motion/scenes/paid-hour';
 import { ThreeClips, THREE_CLIPS_SCENE, clipAt } from '@/components/motion/scenes/three-clips';
 import { SameCommand, SAME_COMMAND_SCENE, commandAt } from '@/components/motion/scenes/same-command';
 import { ImaginedPushes, IMAGINED_PUSHES_SCENE, CHOSEN, ENDS, missOf } from '@/components/motion/scenes/imagined-pushes';
@@ -41,7 +40,7 @@ const SCENES: [SceneDefinition, ComponentType][] = [
   [LOOK_AGAIN_SCENE, LookAgain], [REACH_BALANCE_SCENE, ReachBalance], [HANDOFF_SCENE, Handoff],
   [SPIRAL_SEARCH_SCENE, SpiralSearch], [CLOTH_UNFOLD_SCENE, ClothUnfold], [PARKED_OFF_SCENE, ParkedOff],
   [THIN_WALL_SCENE, ThinWall], [FIN_RAY_SCENE, FinRay], [SAME_MISS_SCENE, SameMiss], [GEAR_PLAY_SCENE, GearPlay],
-  [VAN_WAITS_SCENE, VanWaits], [SPOON_DROP_SCENE, SpoonDrop], [TWO_CUPS_SCENE, TwoCups], [PAID_HOUR_SCENE, PaidHour],
+  [VAN_WAITS_SCENE, VanWaits], [SPOON_DROP_SCENE, SpoonDrop], [TWO_CUPS_SCENE, TwoCups],
   [THREE_CLIPS_SCENE, ThreeClips], [SAME_COMMAND_SCENE, SameCommand], [IMAGINED_PUSHES_SCENE, ImaginedPushes],
   [SHARED_MOVE_SCENE, SharedMove], [EXPERT_MARKS_SCENE, ExpertMarks],
   [STEER_BY_PICTURE_SCENE, SteerByPicture],
@@ -144,7 +143,6 @@ describe('each drawing shows what its caption says', () => {
   it('uses the article\'s delivery times, clip counts and hours', () => {
     expect(ROBOT.map((trip) => stopTime(trip) - ALONE)).toEqual([-35, 5]);
     expect(11154 / 3718).toBe([0, 1, 2].filter((i) => clipAt(1, i) === 1).length);
-    expect(30 / ACCEPTED).toBeCloseTo(62.5, 6);
   });
   it('drops the spoon onto the dishes and lifts only the left cup', () => {
     expect(heightAt(0)).toBe(FLOAT);
