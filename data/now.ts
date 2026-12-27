@@ -35,7 +35,7 @@ export type {
   TrajectoryUnit,
 } from './schemas/now.ts';
 
-export const NOW_AS_OF = '2026-12-23';
+export const NOW_AS_OF = '2026-12-27';
 
 /** The first day the developments list covers. */
 export const DEVELOPMENTS_FROM = '2026-10-22';
@@ -638,19 +638,66 @@ export const TRAJECTORIES: readonly Trajectory[] = [
 
 export const DEVELOPMENTS: readonly Development[] = [
   {
+    id: 'japan-no-driver-seat', date: '2026-12-25', area: 'policy',
+    what: 'Japan dropped its steering wheel, pedal and mirror rules for vehicles built without a driver’s seat.',
+    means: 'The change takes effect on 27 December. Japan also adopts the new United Nations rules for Level 3 and 4 driving systems. From 30 January 2027 they apply to new models, whose makers must present a safety case and keep monitoring the cars after sale',
+    doesNotMean: 'It covers only vehicles that a person can drive no faster than 6 km/h. Crash protection rules for occupants lapse for trucks alone. The notice approves no particular vehicle',
+    sourceUrl: 'https://www.mlit.go.jp/report/press/content/002052292.pdf',
+    sourceTitle: 'Japan’s transport ministry, press release on vehicle safety standards (25 December 2026, in Japanese)',
+    sourceType: 'primary', wording: '運転操作を前提とした基準（ハンドル・ブレーキ等）などの安全基準を適用除外とする',
+    sourceLabel: 'Ministry release',
+    alsoCited: [{
+      sourceUrl: 'https://www.mlit.go.jp/report/press/content/002052293.pdf',
+      sourceTitle: 'Japan’s transport ministry, annex with scope and start dates (in Japanese)',
+      sourceType: 'primary', wording: '時速６km以下でのみ手動運転可能なもの',
+      sourceLabel: 'Annex',
+    }],
+    reading: { href: '/adjacent/autonomous-vehicles/#regulators-set-the-terms', label: 'What have other regulators decided about driverless vehicles?' },
+  },
+  {
+    id: 'taught-robot-changeover', date: '2026-12-24', area: 'models',
+    what: 'Showing a robot each new job saved 63% of operator time but kept it out of use 38% longer.',
+    means: 'A Korean team set up the same 27 pick and place jobs in two orders, once by demonstration and once by programming. Operator time fell from 11.9 to 4.4 minutes a job, but the robot then waited 12 minutes on average while its policy trained',
+    doesNotMean: 'A few long training runs caused most of the delay, and the median extra time was 0.3 minutes. The four operators wrote the paper. Each job ended after three successes in a row, so the study says nothing about reliability in production',
+    sourceUrl: 'https://arxiv.org/html/2612.40286v1#S4.SS1',
+    sourceTitle: 'The cost of repeated robot reconfiguration, section 4.1 and table 1 (Choi and colleagues, Hanyang University)',
+    sourceType: 'primary', wording: 'Changeover time, by contrast, rose by 38%, from 11.90 to 16.42 minutes',
+    reading: { href: '/data-hardware/industrial-deployment/#second-site', label: 'Does the second setup take less work?' },
+  },
+  {
+    id: 'wedex-two-hands', date: '2026-12-24', area: 'models',
+    what: 'GPT-6.3 Astra finished 22 of 33 real two-handed tasks at least once, but only five in all ten trials.',
+    means: 'WorldEngine gave seven language models the same tools on a robot with two five-fingered hands. Astra succeeded in 45% of its trials and the weakest model in 5%. In 50 of 70 padlock trials the key came out of its box, and it never went all the way into the lock',
+    doesNotMean: 'The robot stood still while a model thought, and each trial could last 40 minutes. The results cover one robot and one set of tools. Astra’s lead over GPT-6.2 Astra, which succeeded in 35%, could be chance',
+    sourceUrl: 'https://arxiv.org/html/2612.40532v1#S4.T2',
+    sourceTitle: 'WEDex, table 2 and sections 4.2 and 4.3 (WorldEngine)',
+    sourceType: 'primary', wording: 'the best model solves 22 tasks at least once but only 5 in all ten',
+    reading: { href: '/frontier/agentic-robotics/#physical-results-are-small-counts', label: 'How many physical trials have agents passed?' },
+  },
+  {
+    id: 'wam-vla-matched', date: '2026-12-24', area: 'models',
+    what: 'Trained on the same demonstrations, a world action model finished 78 of 100 real trials and a VLA 72.',
+    means: 'With distracting objects on the table the gap grew to 48 against 32 of 120. Both used the same design for the part that outputs movement. In simulation, the world action model fell behind once training stopped asking it to predict video',
+    doesNotMean: 'The VLA led on two of the four tasks, and six trials in 100 could be chance. π0.5, an outside reference with its own pretraining, finished 93. All of it ran on one type of arm',
+    sourceUrl: 'https://arxiv.org/html/2612.41454v1#S4.T6',
+    sourceTitle: 'WAM Beats VLA on Most Tasks in a Controlled Comparison, tables 6 and 7 (Wu and colleagues, Peking University)',
+    sourceType: 'primary', wording: 'W-WAM completes 78 of 100 trials, Q-VLA completes 72',
+    reading: { href: '/world-models/world-action-models/#strong-vlas-still-win-some-comparisons', label: 'When does a VLA still win?' },
+  },
+  {
     id: 'cpuc-waymo-minors', date: '2026-12-22', area: 'policy',
     what: 'California regulatory staff proposed a $2.5 million penalty for Waymo over rides by minors.',
-    means: 'They count 355 trips booked through 32 accounts belonging to minors, and 32 confirmed rides without an adult. Waymo has until 22 January 2027 to respond',
-    doesNotMean: 'Commissioners have yet to vote. The case concerns age checks and makes no finding about how the cars drive',
-    sourceUrl: 'https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/consumer-protection-and-enforcement-division/documents/teb/safety-assurance/administrative-enforcement-orders---aeos/aeo-of-waymo-llc-cpuc31aeo--public-version-3.pdf',
-    sourceTitle: 'California Public Utilities Commission, proposed enforcement order against Waymo (22 December 2026)',
-    sourceType: 'primary', wording: 'Waymo did not independently verify accountholder age during the investigation',
-    sourceLabel: 'Proposed order',
+    means: 'They count 355 trips booked through 32 accounts belonging to minors, and 32 rides without an adult. Waymo has 30 days to agree to pay or ask for a hearing',
+    doesNotMean: 'Commissioners have yet to vote, and the proposal is on their agenda for 4 February 2027. The case concerns age checks and makes no finding about how the cars drive',
+    sourceUrl: 'https://www.cpuc.ca.gov/news-and-updates/all-news/cpuc-staff-issue-proposal-penalizing-waymo-millions-for-violations',
+    sourceTitle: 'California Public Utilities Commission, news release on the proposal (22 December 2026)',
+    sourceType: 'primary', wording: 'CPED staff allege that Waymo allowed each of the 32 accounts to transport unaccompanied minors in AVs',
+    sourceLabel: 'News release',
     alsoCited: [{
-      sourceUrl: 'https://www.cpuc.ca.gov/news-and-updates/all-news/cpuc-staff-issue-proposal-penalizing-waymo-millions-for-violations',
-      sourceTitle: 'California Public Utilities Commission, news release on the proposal',
-      sourceType: 'primary', wording: 'The proposal is subject to approval by the CPUC’s Commissioners at a future Voting Meeting.',
-      sourceLabel: 'News release',
+      sourceUrl: 'https://www.cpuc.ca.gov/regulatory-services/enforcement-and-citations/transportation-enforcement-branch/safety-assurance/teb-enforcement/administrative-enforcement-orders',
+      sourceTitle: 'California Public Utilities Commission, list of administrative enforcement orders (case CPUC-31-AEO)',
+      sourceType: 'primary', wording: 'Driverless deployment with unaccompanied minors',
+      sourceLabel: 'Case list',
     }],
     reading: { href: '/adjacent/autonomous-vehicles/#regulators-set-the-terms', label: 'What have other regulators decided about driverless vehicles?' },
   },
@@ -717,7 +764,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     id: 'self-fulfilling-views', date: '2026-12-21', area: 'models',
     what: 'A humanoid reached for the wrong block in 19 of 20 trials after two blocks traded places.',
     means: 'The policy zooms in where it expects the red block, then reaches for the center of that view. Training with some views aimed at the wrong block raised correct placements from 4 to 19 of 20',
-    doesNotMean: 'The team swapped the blocks on purpose between the two looks. The physical test covers one task on one Unitree G1-D',
+    doesNotMean: 'The team swapped the blocks on purpose and kept the zoom on the old spot. Looking again found the red block every time. The physical test covers one task on one Unitree G1-D',
     sourceUrl: 'https://arxiv.org/html/2612.35085v1#A11.T13',
     sourceTitle: 'Table 13, physical block swap trials (arXiv 2612.35085)',
     sourceType: 'primary', wording: 'The gripper first descends toward blue in 19 of 20 trials',

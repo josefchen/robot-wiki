@@ -5,15 +5,16 @@ export const WEEK_2026_52: WeeklyEdition = {
   lead: [
     'world-model-rl-228-tasks',
     'waymo-925k-rides',
+    'taught-robot-changeover',
+    'japan-no-driver-seat',
+    'wedex-two-hands',
     'raiden-twins',
-    'cpuc-waymo-minors',
-    'self-fulfilling-views',
     'comebench-memory-gap',
-    'kospo-inspection-dog',
   ],
   meaning: [
-    'Two large studies checked simulated worlds against real robots. [Toyota’s copies of its own stations](raiden-twins) ranked five policies correctly by steps completed but scored them far too low. Practice in [ByteDance’s video model](world-model-rl-228-tasks) raised a real robot’s overall success, though the model misjudged insertion. It took physical trials, task by task, to find those errors.',
-    'Two totals this week hide a gap. [Two humanoid policies](comebench-memory-gap) finished one trial apart, and only one finished any of the memory trials. A Korean utility says its [robot dog](kospo-inspection-dog) passed every inspection, yet it puts gauge image accuracy at 96%.',
+    'Two large studies checked simulated worlds against real robots. [Toyota’s copies of its own stations](raiden-twins) ranked five policies correctly by steps completed, but finished far fewer trials than the real robots did. Practice in [ByteDance’s video model](world-model-rl-228-tasks) raised a real robot’s overall success, though the model misjudged insertion. It took physical trials, task by task, to find those errors.',
+    'A total hides which jobs failed, and how often. [Two humanoid policies](comebench-memory-gap) finished one trial apart, and only one finished any of the memory trials. [GPT-6.3 Astra](wedex-two-hands) managed 22 of 33 two-handed tasks at least once and five every time. Ask for results per task and for repeated trials.',
+    'Saving a person’s time can cost robot time. [Showing a robot each new job](taught-robot-changeover) took less operator time than programming it, but the robot was out of use for longer while its policy trained. With no price on robot time, showing was cheaper only when operators could do other work during part of the training.',
   ],
   read: [
     {
@@ -25,8 +26,8 @@ export const WEEK_2026_52: WeeklyEdition = {
       why: 'Simulators rank policies better than they predict success, and this guide compares the evidence.',
     },
     {
-      guide: 'manipulation/realtime-execution',
-      why: 'Several methods help a robot whose view is already out of date.',
+      guide: 'data-hardware/industrial-deployment',
+      why: 'It works out how labor and stoppages decide whether a robot cell pays for itself.',
     },
     {
       guide: 'adjacent/autonomous-vehicles',
