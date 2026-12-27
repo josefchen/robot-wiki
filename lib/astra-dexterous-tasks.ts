@@ -29,7 +29,7 @@ export const ASTRA_TASKS: readonly AstraTask[] = [
   { id: 'fruit-bowl', label: 'Fruit into a bowl', older: 7, newer: 8 },
   { id: 'ping-pong', label: 'Ping-pong balls in a bowl', older: 8, newer: 10 },
   { id: 'plug-cable', label: 'Plug in a cable', older: 0, newer: 0 },
-  { id: 'padlock', label: 'Unlock a padlock', older: 0, newer: 0 },
+  { id: 'padlock', label: 'Open a padlock', older: 0, newer: 0 },
   { id: 'stack-blocks', label: 'Stack three blocks', older: 10, newer: 10 },
   { id: 'test-tubes', label: 'Rack test tubes', older: 4, newer: 7 },
   { id: 'coins', label: 'Coins into a bank', older: 1, newer: 4 },
