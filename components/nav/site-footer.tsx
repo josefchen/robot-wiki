@@ -44,6 +44,7 @@ const INDEX_LINKS = [
   { href: '/glossary/', label: 'Glossary' },
   { href: '/search/', label: 'Search' },
   { href: '/market-map/', label: 'Market map' },
+  { href: '/companies/', label: 'Company profiles' },
   { href: '/playground/', label: 'Playground' },
   { href: '/changes/', label: 'Recent changes' },
   { href: '/credits/', label: 'Credits' },

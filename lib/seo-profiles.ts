@@ -237,6 +237,13 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
       '3D kinematics playground for the SO-101 robot arm: joint sliders for forward kinematics, click-to-reach inverse kinematics and trajectory replay.',
     queries: [],
   },
+  '/companies/': {
+    title: 'Robotics Companies Compared: Products, Funding',
+    headTerm: 'robotics companies',
+    description:
+      'Robotics companies compared: what each one builds, where it is based and its latest disclosed funding, with a sourced profile of its robots and results.',
+    queries: [],
+  },
   '/companies/unitree/': {
     title: 'Unitree Robotics: Products, Prices and Results',
     headTerm: 'Unitree Robotics',

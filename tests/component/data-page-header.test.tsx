@@ -298,6 +298,7 @@ describe('the market map page header', () => {
         const marked = section!.querySelector('[aria-current="page"]')!;
         expect(marked.textContent).toBe('Market map');
         expect(Array.from(section!.querySelectorAll('a')).map(route)).toEqual([
+          '/companies/',
           '/market-map/public/',
           '/market-map/rounds/',
         ]);

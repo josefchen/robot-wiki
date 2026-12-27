@@ -1,6 +1,6 @@
 /**
- * The short company profiles' routes and the market-map rows they belong
- * to, for the registries that list routes: the sitemap, the search
+ * The company hub's route, the short company profiles' routes and the
+ * market-map rows they belong to, for the registries that list routes: the sitemap, the search
  * profiles, the content dates, the card matrix and the link validator.
  * Each derives its brief entries from here, so a brief added to
  * data/company-briefs/index.ts joins all of them at once.
@@ -13,6 +13,12 @@ import { COMPANIES } from '../data/companies.ts';
 import type { CompanyBrief } from '../data/schemas/company-brief.ts';
 import type { Company } from '../data/schemas/company.ts';
 import { companyShortName } from './market-map.ts';
+
+/** The hub that lists every company page. */
+export const COMPANIES_PATH = '/companies/';
+export const COMPANIES_TITLE = 'Robotics company profiles';
+/** What a link to the hub says: the section row, the footer and the line above a company's name. */
+export const COMPANIES_LABEL = 'Company profiles';
 
 /** A company page's route: /companies/<slug>/. */
 export function companyPagePath(slug: string): `/companies/${string}/` {

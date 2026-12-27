@@ -32,23 +32,23 @@ const topLinkCurrent = 'underline decoration-1 underline-offset-[3px]';
 /**
  * The bar's destinations after "Articles", in reading order. A phone has
  * room for the wordmark and three entries on one row, so the longest joins
- * from 481px; the panel lists it at every width.
+ * from 481px; the panel lists it at every width. The company profiles are
+ * Market pages at an address of their own (lib/site-sections.ts).
  */
-const TOP_LINKS = [
+const TOP_LINKS: readonly { href: string; label: string; narrow: boolean; also?: string }[] = [
   { href: '/now/', label: 'Now', narrow: true },
-  { href: '/market-map/', label: 'Market', narrow: true },
+  { href: '/market-map/', label: 'Market', narrow: true, also: '/companies/' },
   { href: '/how-robots-work/', label: 'How robots work', narrow: false },
-] as const;
+];
 
 /**
- * `page` on the entry's own route, `true` on a page beneath it, nothing
- * anywhere else.
+ * `page` on the entry's own route, `true` on a page beneath it or in the
+ * other folder it covers, nothing anywhere else.
  */
-function currentAt(pathname: string, href: string): 'page' | 'true' | undefined {
-  const path = pathname.replace(/\/$/, '');
-  const base = href.replace(/\/$/, '');
-  if (path === base) return 'page';
-  return path.startsWith(`${base}/`) ? 'true' : undefined;
+function currentAt(pathname: string, href: string, also?: string): 'page' | 'true' | undefined {
+  const path = pathname.replace(/\/?$/, '/');
+  if (path === href) return 'page';
+  return path.startsWith(href) || (also && path.startsWith(also)) ? 'true' : undefined;
 }
 
 /**
@@ -190,7 +190,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               Articles
             </button>
             {TOP_LINKS.map((entry) => {
-              const current = currentAt(pathname, entry.href);
+              const current = currentAt(pathname, entry.href, entry.also);
               return (
                 <IntentLink
                   key={entry.href}
