@@ -553,6 +553,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'Policies that predict consequences.',
   ],
   [
+    'world-models',
+    'nvidia-cosmos',
+    'NVIDIA Cosmos',
+    'Which model does what, and how well.',
+  ],
+  [
     'data-hardware',
     'data-bottleneck',
     'The Data Bottleneck',
@@ -901,6 +907,7 @@ const PUBLISHED = new Set([
   'world-models/evaluation',
   'world-models/world-models-vs-simulators',
   'world-models/world-action-models',
+  'world-models/nvidia-cosmos',
   'data-hardware/data-bottleneck',
   'data-hardware/datasets',
   'data-hardware/hardware-taxonomy',

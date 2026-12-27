@@ -601,6 +601,10 @@ export const INTERACTIVE_DATA_CLASSIFICATION: Record<string, InteractiveDataSpec
     // Attempts finished per WEDex task by two GPT Astra versions, from the paper's task list; the order by change is this wiki's.
     kind: 'source-data',
   },
+  'interactive:CosmosTrainingGains': {
+    // Physical robot success without and with Cosmos video in the training data, five tests from four sources; the warehouse robot's values average the paper's four scenarios.
+    kind: 'source-data',
+  },
   'interactive:UmiCollectionRates': {
     // Demonstrations per hour on the UMI project site: bare hand 231, UMI gripper 111, spacemouse 35.
     kind: 'source-data',
