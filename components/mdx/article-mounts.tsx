@@ -68,6 +68,7 @@ import {
   TimeOffsetMiss as LazyTimeOffsetMiss,
   TrajectoryStitching as LazyTrajectoryStitching,
   LeRobotFileLayout as LazyLeRobotFileLayout,
+  OnePictureRead as LazyOnePictureRead,
   PolicyPlanTimes as LazyPolicyPlanTimes,
   WorldActionPlanTimes as LazyWorldActionPlanTimes,
   SimulatedAgainstPhysical as LazySimulatedAgainstPhysical,
@@ -242,6 +243,7 @@ export const ThesisExplorer = withCitationRecords('ThesisExplorer', LazyThesisEx
 export const TimeOffsetMiss = withCitationRecords('TimeOffsetMiss', LazyTimeOffsetMiss);
 export const TrajectoryStitching = withCitationRecords('TrajectoryStitching', LazyTrajectoryStitching);
 export const LeRobotFileLayout = withCitationRecords('LeRobotFileLayout', LazyLeRobotFileLayout);
+export const OnePictureRead = withCitationRecords('OnePictureRead', LazyOnePictureRead);
 export const PolicyPlanTimes = withCitationRecords('PolicyPlanTimes', LazyPolicyPlanTimes);
 export const WorldActionPlanTimes = withCitationRecords('WorldActionPlanTimes', LazyWorldActionPlanTimes);
 export const SimulatedAgainstPhysical = withCitationRecords('SimulatedAgainstPhysical', LazySimulatedAgainstPhysical);

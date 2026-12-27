@@ -34,6 +34,7 @@ import { ACT_CHUNK_DESCRIPTION } from './chunk-size.ts';
 import { EXPO_DESCRIPTION } from './expo-ft-results.ts';
 import { SAFETY_RULES_DESCRIPTION } from './safety-rules-timeline.ts';
 import { LEROBOT_LAYOUT_DESCRIPTION } from './lerobot-file-layout.ts';
+import { ONE_PICTURE_READ_DESCRIPTION } from './one-picture-read.ts';
 import { PLAN_TIMES_DESCRIPTION } from './policy-plan-times.ts';
 import { WORLD_ACTION_PLAN_DESCRIPTION } from './world-action-plan-times.ts';
 import { SIMULATED_AGAINST_PHYSICAL_DESCRIPTION } from './simulated-against-physical.ts';
@@ -335,6 +336,13 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     route: '/data-hardware/lerobot/',
     quantityNames: ['episodes', 'files'],
     text: LEROBOT_LAYOUT_DESCRIPTION,
+  },
+  {
+    component: 'OnePictureRead',
+    file: 'components/interactive/one-picture-read.tsx',
+    route: '/data-hardware/robot-data-formats/',
+    quantityNames: ['pictures', 'episode'],
+    text: ONE_PICTURE_READ_DESCRIPTION,
   },
   {
     component: 'PolicyPlanTimes',

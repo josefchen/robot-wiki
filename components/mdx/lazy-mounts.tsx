@@ -334,6 +334,9 @@ export const TrainingTimeChart = dynamic(() =>
 export const LeRobotFileLayout = dynamic(() =>
   import('@/components/interactive/lerobot-file-layout').then((m) => m.LeRobotFileLayout),
 );
+export const OnePictureRead = dynamic(() =>
+  import('@/components/interactive/one-picture-read').then((m) => m.OnePictureRead),
+);
 export const PolicyPlanTimes = dynamic(() =>
   import('@/components/interactive/policy-plan-times').then((m) => m.PolicyPlanTimes),
 );
