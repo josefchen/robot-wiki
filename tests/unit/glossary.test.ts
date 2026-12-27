@@ -10,6 +10,7 @@ import { getCitation } from '@/data/citations';
 import { modules } from '@/data/modules';
 import { inlineTermIds } from '@/lib/glossary';
 import { moduleBody } from '@/lib/references';
+import { glossaryMatcher } from '@/lib/rehype-glossary-links.mjs';
 
 describe('glossaryTermSchema', () => {
   const valid = {
@@ -114,6 +115,47 @@ describe('GLOSSARY coverage', () => {
   it('getTerm resolves by id and returns undefined for unknown ids', () => {
     expect(getTerm(GLOSSARY[0].id)?.id).toBe(GLOSSARY[0].id);
     expect(getTerm('no-such-term')).toBeUndefined();
+  });
+});
+
+describe('terms with their own guide', () => {
+  const guided = GLOSSARY.filter((term) => term.guide);
+
+  it.each(guided.map((term) => [term.id, term] as const))(
+    '%s: the guide opens by naming the exact term',
+    (_id, term) => {
+      const source = readFileSync(join(process.cwd(), 'content', `${term.guide!.slice(1, -1)}.mdx`), 'utf8');
+      const paragraph = moduleBody(source)
+        .split(/\n\s*\n/)
+        .map((block) => block.trim())
+        .find((block) => block && !/^(?:import |<(?:Image|div|span)\b)/.test(block))!;
+      const sentence = paragraph
+        .replace(/<[^>]+>/g, '')
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+        .split(/(?<=[.?!])\s/)[0];
+      // "vision-language-action (VLA) model" names the term with its
+      // abbreviation in the middle; "(SLAM)" names it by the abbreviation.
+      const readings = [sentence, sentence.replace(/\s*\([^)]*\)/g, '')];
+      const named = readings.some((text) =>
+        glossaryMatcher(term.term).some((matcher) => text.search(matcher!) >= 0));
+      expect(named, `${term.guide} opens: ${sentence}`).toBe(true);
+    },
+  );
+
+  it('gives each guide to one term', () => {
+    const guides = guided.map((term) => term.guide);
+    expect(new Set(guides).size).toBe(guides.length);
+  });
+
+  it('shows the guide on the glossary entry, by its title', () => {
+    const page = new DOMParser().parseFromString(renderToStaticMarkup(GlossaryPage()), 'text/html');
+    for (const term of GLOSSARY) {
+      const links = [...page.getElementById(term.id)!.querySelectorAll('a')]
+        .filter((link) => link.textContent!.startsWith('Guide: '));
+      const guide = modules.find((m) => `/${m.domain}/${m.slug}/` === term.guide);
+      expect(links.map((link) => link.textContent)).toEqual(guide ? [`Guide: ${guide.title}`] : []);
+      if (guide) expect(links[0].getAttribute('href')?.replace(/\/?$/, '/')).toBe(term.guide);
+    }
   });
 });
 

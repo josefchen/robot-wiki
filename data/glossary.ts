@@ -10,11 +10,15 @@ import type { GlossaryTerm } from './schemas/glossary';
  * Terms are added in batches as coverage grows; every definition is written
  * from its cited source, and an id typo fails the build gate, so keep ids
  * stable and kebab-case.
+ *
+ * `guide` names the guide about that exact term. Leave it out when no guide's
+ * first sentence defines the term by name.
  */
 export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'bimanual-manipulation',
     term: 'bimanual manipulation',
+    guide: '/manipulation/bimanual-manipulation/',
     definition:
       'Bimanual manipulation uses two hands or grippers for one task. One can hold a lid open while the other reaches inside. Lifting a pot by both handles requires the hands to share the load.',
     citations: ['duobench-2026', 'bicoord-2026'],
@@ -22,6 +26,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'robot-use-agent',
     term: 'robot-use agent',
+    guide: '/frontier/agentic-robotics/',
     definition:
       'A robot-use agent observes a scene, chooses a tool or writes a program to move the robot, then checks what changed before deciding what to do next. The tools can range from a gripper command to an entire trained skill.',
     citations: ['robot-harness-study-2026', 'pyrua-coder-2026'],
@@ -29,6 +34,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'behavior-cloning',
     term: 'behavior cloning',
+    guide: '/manipulation/bc-foundations/',
     definition:
       'Behavior cloning is training a policy by supervised learning on expert demonstrations, with observations as inputs and the expert\'s actions as labels. ALVINN learned road following this way by 1991, and most learned manipulation still builds on it. Its typical failure is covariate shift.',
     citations: ['alvinn-1988', 'pomerleau-1991', 'dagger-2011'],
@@ -57,6 +63,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'vision-language-action-model',
     term: 'vision-language-action model',
+    guide: '/manipulation/vla-models/',
     definition:
       'A vision-language-action (VLA) model is usually a vision-language model, pretrained on web images and text, fine-tuned to output robot actions. RT-2 introduced the recipe in 2023 by writing actions as text tokens. OpenVLA and Physical Intelligence\'s π0 also start from such a model.',
     citations: ['rt2-2023'],
@@ -64,6 +71,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'cross-embodiment',
     term: 'cross-embodiment',
+    guide: '/manipulation/cross-embodiment/',
     definition:
       'Cross-embodiment learning is training one policy on data from robots with different bodies, joint counts and sensors, or transferring skills between them. Open X-Embodiment pooled data from 22 robot types, and its RT-X policies carried skills across platforms.',
     citations: ['open-x-embodiment-2023'],
@@ -71,6 +79,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'action-chunking',
     term: 'action chunking',
+    guide: '/manipulation/action-chunking/',
     definition:
       'Action chunking is predicting a short sequence of future actions in one inference instead of one action per timestep. Introduced with ACT, it cuts the number of decisions in an episode, which reduces compounding error. The cost is that the robot commits to each chunk.',
     citations: ['act-aloha-2023'],
@@ -92,6 +101,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'diffusion-policy',
     term: 'diffusion policy',
+    guide: '/manipulation/diffusion-policy/',
     definition:
       'A diffusion policy is a robot policy that generates a sequence of actions by gradually removing noise, guided by what the robot observes. Chi et al. introduced it in 2023. It can learn a task demonstrated in several different ways without averaging them together.',
     citations: ['diffusion-policy-2023'],
@@ -183,6 +193,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'parallel-simulation',
     term: 'parallel simulation',
+    guide: '/rl-sim2real/parallel-sim-rl/',
     definition:
       'Parallel simulation is running thousands of copies of a physics simulation at once on one GPU. Isaac Gym keeps both physics and learning on the GPU; with it, Rudin et al. trained ANYmal to walk on flat ground in under four minutes.',
     citations: ['isaac-gym-2021', 'rudin-2021'],
@@ -204,6 +215,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'legged-locomotion',
     term: 'legged locomotion',
+    guide: '/rl-sim2real/legged-locomotion/',
     definition:
       'Legged locomotion is moving on legs, which means keeping balance on a changing set of footholds. ETH Zurich replaced hand-built controllers with policies trained by reinforcement learning in simulation; its ANYmal controllers walk over rough outdoor terrain.',
     citations: ['lee-2020', 'miki-2022'],
@@ -225,6 +237,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'world-model',
     term: 'world model',
+    guide: '/world-models/taxonomy/',
     definition:
       'A world model is a model that predicts what happens next given the current state and an action, so an agent can plan, train or be tested on predictions instead of reality. The predictions must depend on the action; realistic video is not enough.',
     citations: ['world-model-survey-2026'],
@@ -267,6 +280,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'retargeting',
     term: 'retargeting',
+    guide: '/rl-sim2real/motion-retargeting/',
     definition:
       'Retargeting is mapping motion recorded on one body, usually a human, onto a robot with different proportions and joint limits. The raw result can be physically impossible, so H2O drops retargeted motions a simulated tracker cannot follow; ASAP filters the human motion that way before retargeting.',
     citations: ['h2o-2024', 'asap-2025'],
@@ -323,6 +337,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'latent-dynamics',
     term: 'latent dynamics',
+    guide: '/world-models/latent-dynamics/',
     definition:
       'Latent dynamics is a world-model approach that predicts in a compact learned representation instead of in pixels. Dreamer trains a policy entirely on rollouts imagined in this space; TD-MPC2 plans with such a model and never reconstructs images.',
     citations: ['dreamer-2019', 'tdmpc2-2023'],
@@ -372,6 +387,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'slam',
     term: 'SLAM',
+    guide: '/classical/slam-and-localization/',
     definition:
       'SLAM (simultaneous localization and mapping) is estimating a robot\'s path while building a map of its surroundings, each from the other. Most modern systems solve both together as one estimation problem over a factor graph; filter-based systems can also perform well.',
     citations: ['cadena-2016', 'dellaert-kaess-2006'],
@@ -421,6 +437,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'tactile-sensing',
     term: 'tactile sensing',
+    guide: '/data-hardware/tactile-sensing/',
     definition:
       'Tactile sensing is measuring contact through a robot\'s skin or fingertips: where it touches, how hard and whether it is slipping. It matters most once closed fingers hide the contact from cameras. Sensors include pressure arrays, barometric cells and fingertip cameras.',
     citations: ['tactile-outlook-2025', 'rr-sanctuary-tactile-2025'],
@@ -435,6 +452,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'contact-rich-manipulation',
     term: 'contact-rich manipulation',
+    guide: '/manipulation/contact-rich-assembly/',
     definition:
       'Contact-rich manipulation is manipulation that depends on making and controlling contact, such as inserting, screwing, wiping or folding. Contact switches abruptly between sticking and slipping, so small sensing errors can cause large failures.',
     citations: ['touchworld-2026', 'tactile-outlook-2025'],
@@ -692,6 +710,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'offline-reinforcement-learning',
     term: 'offline reinforcement learning',
+    guide: '/rl-sim2real/offline-rl/',
     definition:
       'Offline reinforcement learning is learning a policy from a fixed dataset of past experience, with no new interaction during training. Its main difficulty is that the learner can overrate actions the data never shows, with no environment to correct it.',
     citations: ['offline-rl-tutorial-2020', 'cql-2020'],
@@ -881,6 +900,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'reinforcement-learning',
     term: 'reinforcement learning (RL)',
+    guide: '/rl-sim2real/rl-for-robotics/',
     definition:
       'Reinforcement learning (RL) is learning to act by trial and error. The agent is never told the right action; it tries actions, receives a numerical reward and adjusts its policy to earn more. Locomotion controllers are often trained this way in simulation.',
     citations: ['sutton-barto-2018', 'rudin-2021'],
@@ -965,6 +985,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'ros-2',
     term: 'ROS 2',
+    guide: '/classical/ros2-for-ml-engineers/',
     definition:
       'ROS 2 (Robot Operating System 2) is open-source middleware for robot software, a ground-up redesign of the original ROS built on the DDS communication standard. Programs run as separate nodes that exchange data through topics, services and actions.',
     citations: ['ros2-science-robotics-2022', 'ros2-dds-design-2014', 'ros2-interfaces-2026'],
@@ -979,6 +1000,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'egocentric-video',
     term: 'egocentric video',
+    guide: '/data-hardware/egocentric-video/',
     definition:
       'Egocentric video is video recorded from a person\'s own point of view, usually by a head-worn camera, so it shows their hands and the objects they handle. Ego4D holds 3,670 hours of it; EgoScale trains robot hands on such footage.',
     citations: ['ego4d-2022', 'egoscale-2026'],
@@ -1028,6 +1050,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     id: 'world-action-model',
     term: 'world action model',
+    guide: '/world-models/world-action-models/',
     definition:
       'A world action model, or WAM, is a robot policy, usually built on a pretrained video model, that predicts future video frames and the robot\'s next actions together. DreamZero, NVIDIA\'s GR00T 2 and Runway\'s Praxis-1 are examples.',
     citations: ['nvidia-wam-blog-2026', 'dreamzero-2026', 'gr00t-2-2026', 'runway-praxis-1-2026'],

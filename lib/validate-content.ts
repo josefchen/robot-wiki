@@ -30,7 +30,8 @@
  *      are enforced by the frontmatter schema when the field is present.
  *  10. Glossary (when `terms` is given): every entry is schema-valid with
  *      a unique id, and every citation id it references resolves to the
- *      citation registry. Every <Term id="..."> in an MDX body must resolve
+ *      citation registry. A term's guide is a published module.
+ *      Every <Term id="..."> in an MDX body must resolve
  *      to a glossary entry; an unknown term id fails the build, naming the
  *      article and the id.
  *  11. Imagery (when `images` is given): every entry is schema-valid with
@@ -261,6 +262,11 @@ export function validateContent(opts: ValidateContentOptions): ValidationIssue[]
   // ids, and every citation id a definition leans on must resolve to the
   // citation registry. The schema itself rejects uncited definitions.
   const termIds = new Set<string>();
+  const publishedGuides = new Set(
+    opts.modules
+      .filter((m) => m.status === 'published')
+      .map((m) => `/${m.domain}/${m.slug}/`),
+  );
   for (const term of opts.terms ?? []) {
     const parsed = glossaryTermSchema.safeParse(term);
     if (!parsed.success) {
@@ -271,6 +277,9 @@ export function validateContent(opts: ValidateContentOptions): ValidationIssue[]
       push(null, `duplicate glossary term id ${term.id}`);
     }
     termIds.add(term.id);
+    if (term.guide && !publishedGuides.has(term.guide)) {
+      push(null, `glossary term ${term.id} names the guide "${term.guide}", which is not published`);
+    }
     for (const citationId of term.citations) {
       if (!citationIds.has(citationId)) {
         push(

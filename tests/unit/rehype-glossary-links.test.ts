@@ -26,8 +26,10 @@ const terms = [
 ];
 const registry = GLOSSARY.map(({ id, term }) => ({ id, term }));
 
-async function html(source: string, glossary = terms): Promise<string> {
-  const { default: Content } = await evaluate(source, {
+type Terms = Array<{ id: string; term: string; guide?: string }>;
+
+async function html(source: string, glossary: Terms = terms, path?: string): Promise<string> {
+  const { default: Content } = await evaluate({ value: source, path }, {
     ...runtime,
     remarkPlugins: [remarkGfm, remarkMath],
     rehypePlugins: [[rehypeKatex, { strict: false }], [rehypeGlossaryLinks, { terms: glossary }]],
@@ -116,6 +118,42 @@ describe('rehype-glossary-links', () => {
   it('is wired into the MDX pipeline with the whole glossary registry', () => {
     const config = readFileSync('next.config.ts', 'utf8');
     expect(config).toContain("path.join(process.cwd(), 'lib/rehype-glossary-links.mjs')");
-    expect(config).toContain('{ terms: GLOSSARY.map(({ id, term }) => ({ id, term })) }');
+    expect(config).toContain('{ terms: GLOSSARY.map(({ id, term, guide }) => ({ id, term, ...(guide && { guide }) })) }');
+  });
+});
+
+describe('terms with their own guide', () => {
+  const guided = [
+    { id: 'behavior-cloning', term: 'behavior cloning', guide: '/manipulation/bc-foundations/' },
+    { id: 'dagger', term: 'DAgger' },
+  ];
+  const targets = (markup: string) =>
+    [...markup.matchAll(/<a href="([^"]+)" data-glossary-term="[^"]+">([^<]+)<\/a>/g)].map(
+      ([, href, text]) => `${text} -> ${href}`,
+    );
+
+  it('links to the guide, and to the glossary for a term without one', async () => {
+    const source = 'Behavior cloning drifts, and DAgger corrects it.';
+    expect(targets(await html(source, guided, '/repo/content/rl-sim2real/offline-rl.mdx'))).toEqual([
+      'Behavior cloning -> /manipulation/bc-foundations/',
+      'DAgger -> /glossary/#dagger',
+    ]);
+  });
+
+  it('never links a guide to itself', async () => {
+    const source = 'Behavior cloning drifts.';
+    expect(targets(await html(source, guided, '/repo/content/manipulation/bc-foundations.mdx'))).toEqual([
+      'Behavior cloning -> /glossary/#behavior-cloning',
+    ]);
+  });
+
+  it('adds no second link after an authored link from the name to the guide', async () => {
+    const linked = '[Behavior cloning](/manipulation/bc-foundations/#data) came first. Behavior cloning drifts.';
+    expect(targets(await html(linked, guided))).toEqual([]);
+    // Another page's link, or other words, do not take the term's place.
+    const elsewhere = '[Behavior cloning](/manipulation/action-chunking/) came first. Behavior cloning drifts.';
+    expect(targets(await html(elsewhere, guided))).toHaveLength(1);
+    const otherWords = '[Copying a driver](/manipulation/bc-foundations) came first. Behavior cloning drifts.';
+    expect(targets(await html(otherWords, guided))).toHaveLength(1);
   });
 });
