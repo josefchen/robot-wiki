@@ -73,7 +73,7 @@ export const RL_METHOD_ROWS: RlMethodRow[] = [
     mechanism:
       'PPO updates the flow policy as its actions are denoised. The authors test both learned noise and a stochastic flow model.',
     result:
-      'The authors trained π0 and π0.5 on four simulation benchmarks. Success on five held-out MetaWorld tasks kept swinging during training. A separate transfer test used a Franka arm.',
+      'The authors trained π0 and π0.5 on four simulation benchmarks. Success on five held-out MetaWorld tasks fluctuated during training without significant improvement. A separate transfer test used a Franka arm.',
     evidence: 'preprint',
     sourceIds: ['pi-rl-2026'],
     release: {

@@ -578,7 +578,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     id: 'hand-eye-calibration',
     term: 'hand-eye calibration',
     definition:
-      'Hand-eye calibration is finding the exact position and orientation of a camera relative to the robot, whether the camera rides on the gripper or is fixed in the cell. In 1989 Shiu and Ahmad wrote it as AX = XB, solved from several robot motions, and Tsai and Lenz gave a closed-form solution.',
+      'Hand-eye calibration is finding the exact position and orientation of a camera relative to the robot, whether the camera rides on the gripper or is fixed in the cell. In 1989 Shiu and Ahmad wrote it as AX = XB and solved it from several robot motions; Tsai and Lenz published another closed-form solution the same year.',
     citations: ['shiu-ahmad-1989', 'tsai-lenz-1989'],
   },
   {
