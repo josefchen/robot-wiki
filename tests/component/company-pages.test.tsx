@@ -13,7 +13,6 @@ const route = (link: Element | null) => (link?.getAttribute('href') ?? '').repla
 
 type Organization = {
   name: string;
-  alternateName?: string[];
   url: string;
   logo?: string;
   foundingDate: string;
@@ -49,7 +48,6 @@ describe.each(generateStaticParams())('/companies/$slug/', ({ slug }) => {
     const text = container.textContent!;
     const company = page.mainEntity as Organization;
     expect(text).toContain(company.name);
-    for (const name of company.alternateName ?? []) expect(text).toContain(name);
     expect(text).toContain(company.foundingDate);
     if (company.address.addressLocality) expect(text).toContain(company.address.addressLocality);
     if (company.address.addressCountry) {
@@ -63,17 +61,20 @@ describe.each(generateStaticParams())('/companies/$slug/', ({ slug }) => {
 });
 
 describe('companyEntity', () => {
-  it('names the company behind a product line, and not the product\u2019s other names', () => {
+  it('names the company behind a product line, and gives no other names', () => {
     const path = companyPagePath('tesla-optimus');
     const tesla = companyEntity(path, companyForPage(path), { printsRecord: true });
     expect(tesla).toMatchObject({ '@type': 'Organization', '@id': `${SITE_URL}${path}#company`, name: 'Tesla' });
     expect(tesla).not.toHaveProperty('alternateName');
   });
 
-  it('keeps the map\u2019s other names, mark and country off a page that does not print them', () => {
+  it('keeps the map\u2019s mark and country off a page that does not print them', () => {
     const path = companyPagePath('unitree');
     const company = companyForPage(path);
-    expect(companyEntity(path, company, { printsRecord: true })).toMatchObject({ alternateName: ['Yushu Technology'] });
+    expect(companyEntity(path, company, { printsRecord: true })).toMatchObject({
+      logo: expect.stringContaining(SITE_URL),
+      address: { addressCountry: 'CN' },
+    });
     expect(companyEntity(path, company, { printsRecord: false })).toEqual({
       '@type': 'Organization',
       '@id': `${SITE_URL}${path}#company`,
