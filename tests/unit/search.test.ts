@@ -8,6 +8,7 @@ import {
   relevantDirectoryEntry,
   RESULT_LIMIT,
   searchPagefind,
+  topicWithoutPageKind,
   titleWeight,
   toSearchHits,
   type PagefindResult,
@@ -1086,5 +1087,30 @@ describe('reader questions in prose search', () => {
       })) : [],
     });
     expect(await searchPagefind(lookup, 'Can a gripper lift zqxvqq?')).toEqual([]);
+  });
+});
+
+describe('queries that name a kind of page', () => {
+  it.each([
+    ['diffusion policy tutorial', 'diffusion policy'],
+    ['an introduction to SLAM', 'SLAM'],
+    ['kinematics explained?', 'kinematics'],
+    ['inverse kinematics for beginners', 'inverse kinematics'],
+  ])('reads the topic of “%s”', (query, topic) => {
+    expect(topicWithoutPageKind(query)).toBe(topic);
+  });
+
+  it.each(['robotics tutorial', 'robot basics', 'guide', 'learning rate overview of ACT'])('leaves “%s” alone', (query) => {
+    expect(topicWithoutPageKind(query)).toBe(query);
+  });
+
+  it('puts the page named for the topic before a page that only mentions the words', async () => {
+    const pages: PagefindResultData[] = [
+      { url: '/roadmap/', meta: { title: 'Curriculum' }, content: 'Follow the diffusion policy tutorial in week 6.' },
+      { url: '/diffusion/', meta: { title: 'Diffusion Policy' }, content: 'Diffusion policy starts from noise.' },
+      { url: '/other/', meta: { title: 'Other' }, content: 'Diffusion policy is mentioned here.' },
+    ];
+    const lookup = async () => ({ results: pages.map((page, i) => ({ ...fakeResult(page), id: String(i), score: 1 })) });
+    expect((await searchPagefind(lookup, 'diffusion policy tutorial')).map(hit => hit.url)).toEqual(['/diffusion/', '/roadmap/']);
   });
 });
