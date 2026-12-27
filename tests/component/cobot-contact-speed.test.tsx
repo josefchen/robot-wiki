@@ -113,6 +113,23 @@ describe('CobotContactSpeed', () => {
     expect(container.querySelector('svg')?.outerHTML).not.toMatch(/NaN|Infinity/);
   });
 
+  it('draws each line through its own dots', () => {
+    renderFigure();
+    for (const hand of ['free', 'trapped'] as const) {
+      const curve = screen.getByTestId(`hand-${hand}`);
+      const d = curve.querySelector('path')!.getAttribute('d')!;
+      const points = [...d.matchAll(/(-?[\d.]+)[ ,](-?[\d.]+)/g)].map((match) => [Number(match[1]), Number(match[2])]);
+      const dots = [...curve.querySelectorAll('[data-arm] circle')].map((dot) => [Number(dot.getAttribute('cx')), Number(dot.getAttribute('cy'))]);
+      expect(dots).toHaveLength(COBOT_ARMS.length);
+      for (const [cx, cy] of dots) {
+        const next = points.findIndex(([px]) => px >= cx);
+        const [[x0, y0], [x1, y1]] = [points[Math.max(0, next - 1)], points[next]];
+        const lineY = x1 === x0 ? y1 : y0 + ((cx - x0) / (x1 - x0)) * (y1 - y0);
+        expect(Math.abs(lineY - cy), `${hand} line at ${cx}`).toBeLessThan(0.5);
+      }
+    }
+  });
+
   it('gives the accent to the trapped hand and its one note', () => {
     const { container } = renderFigure();
     expect(screen.getByTestId('hand-trapped').querySelectorAll('[data-chart-role="highlight"]')).toHaveLength(4);
@@ -128,6 +145,8 @@ describe('CobotContactSpeed', () => {
     expect(container).toHaveTextContent('ISO/TS 15066 and ISO 10218 are sold and were not read');
     expect(container).toHaveTextContent('A trapped hand gets 140 N and cannot recoil');
     expect(container).toHaveTextContent('One author of the Munich paper held shares in the maker of one tested arm.');
+    const heads = within(screen.getByRole('table', { hidden: true })).getAllByRole('columnheader', { hidden: true });
+    expect(heads.map((head) => head.textContent)).toEqual(['arm', 'moving weight', 'free hand', 'trapped, arm backs off', 'trapped']);
     const rows = within(screen.getByRole('table', { hidden: true }))
       .getAllByRole('row', { hidden: true })
       .slice(1)
