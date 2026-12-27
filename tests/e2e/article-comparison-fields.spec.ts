@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { pressSelectKey } from './helpers/select-keys';
 
 const comparisons = [
   ['/adjacent/drones/', 'Compare control families by'],
@@ -56,18 +57,18 @@ test.describe('Reading comparative results on a phone without scripting', () => 
         const rowCount = await table.getByRole('row').count();
 
         await selector.focus();
-        await selector.press('Home');
+        await pressSelectKey(selector, 'Home');
         for (const [i, field] of fields.slice(0, -1).entries()) {
-          if (i > 0) await selector.press('ArrowDown');
+          if (i > 0) await pressSelectKey(selector, 'ArrowDown');
           await expect(table.getByRole('columnheader')).toHaveCount(2);
           await expect(table.getByRole('columnheader').last()).toHaveText(field);
           expect(await table.evaluate(el => el.scrollWidth <= el.parentElement!.clientWidth + 1)).toBe(true);
           await expect(table.getByRole('row')).toHaveCount(rowCount);
         }
 
-        await selector.press('End');
+        await pressSelectKey(selector, 'End');
         await expect(table.getByRole('columnheader')).toHaveCount(headers.length);
-        await selector.press('Home');
+        await pressSelectKey(selector, 'Home');
         await page.emulateMedia({ media: 'print' });
         await expect(selector).toBeHidden();
         await expect(table.getByRole('columnheader')).toHaveCount(headers.length);

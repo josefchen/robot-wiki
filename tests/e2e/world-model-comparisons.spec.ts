@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { pressSelectKey } from './helpers/select-keys';
 
 const taxonomy = '/world-models/taxonomy/';
 const fields = ['Prediction', 'Representation', 'Training data', 'Example use', 'Systems'];
@@ -12,7 +13,7 @@ for (const javaScriptEnabled of [true, false]) {
       const selector = page.getByLabel('Compare world models by');
       await selector.focus();
       for (const [index, field] of fields.entries()) {
-        if (index) await selector.press('ArrowDown');
+        if (index) await pressSelectKey(selector, 'ArrowDown');
         await expect(table.getByRole('columnheader')).toHaveCount(2);
         await expect(table.getByRole('columnheader', { name: field, exact: true })).toBeVisible();
         await expect(table.getByRole('rowheader')).toHaveCount(6);
