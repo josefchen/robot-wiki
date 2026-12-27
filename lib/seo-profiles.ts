@@ -372,8 +372,8 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Diffusion Policy Explained (Chi et al., 2023)',
     headTerm: 'diffusion policy',
     description:
-      'Diffusion Policy turns random noise into robot actions step by step. Its simulated benchmark gain includes both task success and target-area coverage.',
-    queries: ['diffusion policy', 'diffusion policy robotics', 'diffusion policy paper'],
+      'Diffusion Policy turns random noise into robot moves. See how it works, when to pick it over ACT or a VLA, and the demonstrations and GPU hours it takes.',
+    queries: ['diffusion policy', 'diffusion policy robotics', 'diffusion policy paper', 'diffusion policy vs ACT', 'diffusion policy tutorial', 'push-t'],
   },
   '/manipulation/vla-models/': {
     title: 'What Is a VLA Model? RT-2, Octo, OpenVLA, Pi0',
@@ -390,10 +390,10 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['pi0', 'Physical Intelligence pi0', 'pi0.5', 'pi0.7', 'pi1', 'openpi'],
   },
   '/manipulation/generalist-policies/': {
-    title: 'Generalist Robot Policies: Gemini, GR00T, Helix',
+    title: 'Generalist Robot Policies: Which Can You Use?',
     headTerm: 'generalist robot policies',
     description:
-      'Generalist robot policies from Google DeepMind, NVIDIA, Figure, AgiBot and Skild. Figure\'s first Helix reasoned at 7 to 9 Hz and sent commands at 200 Hz.',
+      'Generalist robot policies run many jobs with one learned model. See which ones a company can use today, how often they work, and if they can do chores.',
     queries: ['generalist robot policy', 'robot foundation model companies', 'Helix vs GR00T vs Gemini Robotics'],
   },
   '/manipulation/comparison-matrix/': {
@@ -421,7 +421,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Real-Time Chunking (RTC) and VLA Latency',
     headTerm: 'real-time chunking',
     description:
-      'Real-time chunking and VLA latency: pi0.6 takes 63 ms per chunk on one H100. In simulation, 100 ms of lag can nearly halve success on moving targets.',
+      'Real-time chunking keeps a robot moving while its model predicts. See why arms stutter, how many moves to queue, and which fixes work with ACT and pi0.5.',
     queries: ['real-time chunking', 'real-time execution of action chunking flow policies', 'VLA inference latency', 'robot policy control frequency'],
   },
   '/manipulation/cross-embodiment/': {
@@ -752,7 +752,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Robot Training Data Cost per Hour and Sellers',
     headTerm: 'robot training data',
     description:
-      'Robot training data costs $75 to $150 an hour for real-robot recordings in China and $4 for bulk stereo video. Compare sellers, collector pay and licenses.',
+      'Robot training data costs $75 to $150 an hour in China and from $450 in the US. See what 1,000 demonstrations cost to buy or collect, and your rights.',
     queries: ['robot training data cost per hour', 'robot data collection companies'],
   },
   '/data-hardware/datasets/': {

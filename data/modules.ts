@@ -316,7 +316,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'diffusion-policy',
     'Diffusion Policy',
-    'How camera images guide a robot from noise to motion.',
+    'When to pick it over ACT or a VLA.',
   ],
   [
     'manipulation',
@@ -334,7 +334,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'generalist-policies',
     'Generalist Robot Policies',
-    'Reading the claims for Gemini Robotics, GR00T, Helix and GO-2.',
+    'Which ones a company can use, and how often they work.',
   ],
   [
     'manipulation',
@@ -358,7 +358,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'realtime-execution',
     'Real-Time Execution',
-    'Latency budgets that decide whether the control loop closes.',
+    'Why an arm stutters, and how to keep it moving.',
   ],
   [
     'manipulation',

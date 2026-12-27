@@ -81,6 +81,10 @@ import { ADDITIONS as DEC29_AGENTIC_ADDITIONS } from './citation-additions/dec29
 import { ADDITIONS as DEC29_GROOT_ADDITIONS } from './citation-additions/dec29-groot.ts';
 import { ADDITIONS as DEC29_PI_ADDITIONS } from './citation-additions/dec29-pi.ts';
 import { ADDITIONS as DEC29_MUJOCO_ADDITIONS } from './citation-additions/dec29-mujoco.ts';
+import { ADDITIONS as DEC30_DATA_MARKET_ADDITIONS } from './citation-additions/dec30-data-market.ts';
+import { ADDITIONS as DEC30_DIFFUSION_ADDITIONS } from './citation-additions/dec30-diffusion.ts';
+import { ADDITIONS as DEC30_CHUNKING_ADDITIONS } from './citation-additions/dec30-chunking.ts';
+import { ADDITIONS as DEC30_GENERALIST_ADDITIONS } from './citation-additions/dec30-generalist.ts';
 
 export type { Citation } from './schemas/citation.ts';
 
@@ -23816,6 +23820,10 @@ export const CITATIONS: Citation[] = [
   ...DEC29_GROOT_ADDITIONS,
   ...DEC29_PI_ADDITIONS,
   ...DEC29_MUJOCO_ADDITIONS,
+  ...DEC30_DATA_MARKET_ADDITIONS,
+  ...DEC30_DIFFUSION_ADDITIONS,
+  ...DEC30_CHUNKING_ADDITIONS,
+  ...DEC30_GENERALIST_ADDITIONS,
 ];
 
 const BY_ID = new Map(CITATIONS.map((c) => [c.id, c]));
@@ -23834,6 +23842,7 @@ export function getCitation(id: string): Citation | undefined {
  * an unlisted organisation byline.
  */
 export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
+  ['Apache Software Foundation', 'Apache'],
   ['OpenMDW', 'OpenMDW'],
   ['ATI Industrial Automation', 'ATI'],
   ['Australian Renewable Energy Agency', 'ARENA'],

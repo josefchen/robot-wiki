@@ -127,7 +127,7 @@ test('each filter offers a card and source for every matching timeline row', asy
     availability: row.querySelector('strong')!.textContent!,
     sources: Array.from(row.querySelectorAll('a'), a => a.href),
   })));
-  for (const filter of ['All', 'Downloadable', 'Restricted or planned', 'Unverified']) {
+  for (const filter of ['All', 'Downloadable', 'Restricted or planned', 'No download found']) {
     await figure.getByRole('button', { name: filter, exact: true }).press('Enter');
     const expected = records.filter(r => filter === 'All' || r.availability === filter.toLowerCase());
     await expect(track.getByRole('button')).toHaveText(expected.map(r => r.name));
@@ -159,7 +159,7 @@ test.describe('checkpoint evidence with scripts disabled', () => {
     await catalog.locator('[data-figure-fold="method"] > summary').press('Enter');
     await expect(catalog.locator('tbody tr')).toHaveCount(await catalog.locator('[data-release]').count());
     await expect(catalog.getByTestId('release-row-skild-s1')).toContainText('one demonstration video');
-    await expect(catalog.getByTestId('release-row-pi06-context')).toContainText('unverified');
+    await expect(catalog.getByTestId('release-row-pi06-context')).toContainText('no download found');
     await expect(catalog.getByTestId('release-row-agibot-go1')).toContainText('September 19, 2025');
     await expect(catalog.getByTestId('release-row-praxis-1').getByRole('link', { name: 'Praxis-1 DROID' })).toHaveAttribute('href', /praxis-1-droid$/);
   });
