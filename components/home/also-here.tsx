@@ -39,7 +39,7 @@ export function AlsoHere({ counts }: { counts: HomeCounts }) {
       key: 'market-map',
       href: '/market-map/',
       title: 'Market map',
-      line: `${formatCount(counts.companies)} companies, with the sources behind each figure.`,
+      line: `${formatCount(counts.companies)} companies and their sources.`,
       under: {
         href: '/market-map/rounds/',
         title: 'Recent rounds',
@@ -54,7 +54,7 @@ export function AlsoHere({ counts }: { counts: HomeCounts }) {
       key: 'playground',
       href: '/playground/',
       title: 'Playground',
-      line: 'Pose a small robot arm one joint at a time.',
+      line: 'Pose a small robot arm.',
     },
     {
       key: 'glossary',
@@ -66,7 +66,7 @@ export function AlsoHere({ counts }: { counts: HomeCounts }) {
       key: 'a-z',
       href: '/a-z/',
       title: 'A to Z index',
-      line: `All ${formatCount(counts.articles)} articles in one list.`,
+      line: `All ${formatCount(counts.articles)} articles.`,
     },
   ];
   return (
