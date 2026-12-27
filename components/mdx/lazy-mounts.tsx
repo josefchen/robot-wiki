@@ -352,6 +352,9 @@ export const AstraDexterousTasks = dynamic(() =>
 export const NewtonSpeedByTask = dynamic(() =>
   import('@/components/interactive/newton-speed-by-task').then((m) => m.NewtonSpeedByTask),
 );
+export const MujocoSpeedByVersion = dynamic(() =>
+  import('@/components/interactive/mujoco-speed-by-version').then((m) => m.MujocoSpeedByVersion),
+);
 export const CosmosTrainingGains = dynamic(() =>
   import('@/components/interactive/cosmos-training-gains').then((m) => m.CosmosTrainingGains),
 );

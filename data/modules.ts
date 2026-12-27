@@ -499,6 +499,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'What it is, how it differs from Isaac Sim, and what hardware it needs.',
   ],
   [
+    'rl-sim2real',
+    'mujoco',
+    'MuJoCo',
+    'What it is, what version 4 changed, and how fast it runs.',
+  ],
+  [
     'world-models',
     'taxonomy',
     'What Is a World Model?',
@@ -898,6 +904,7 @@ const PUBLISHED = new Set([
   'rl-sim2real/offline-rl',
   'rl-sim2real/robot-simulators',
   'rl-sim2real/isaac-lab',
+  'rl-sim2real/mujoco',
   'world-models/taxonomy',
   'world-models/latent-dynamics',
   'world-models/generative-video',

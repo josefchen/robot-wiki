@@ -589,6 +589,10 @@ export const INTERACTIVE_DATA_CLASSIFICATION: Record<string, InteractiveDataSpec
     // Home cleaning robots shipped in 2025 by kind, from IDC's March 2026 post; the part it does not itemize is a subtraction.
     kind: 'source-data',
   },
+  'interactive:MujocoSpeedByVersion': {
+    // Step times of nine scenes in four MuJoCo versions, from the files of the mjbench speed tracker; the speedups are divisions of its ratios.
+    kind: 'source-data',
+  },
   'interactive:NewtonSpeedByTask': {
     // Training speed of 31 tasks in two physics engines, from the benchmark file shipped with Isaac Lab 3.1; the ratios are divisions of its rows.
     kind: 'source-data',

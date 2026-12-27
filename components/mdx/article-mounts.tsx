@@ -76,6 +76,7 @@ import {
   CosmosTrainingGains as LazyCosmosTrainingGains,
   HomeRobotShipments as LazyHomeRobotShipments,
   NewtonSpeedByTask as LazyNewtonSpeedByTask,
+  MujocoSpeedByVersion as LazyMujocoSpeedByVersion,
   RoboticsGrowth2026 as LazyRoboticsGrowth2026,
   CobotContactSpeed as LazyCobotContactSpeed,
   GripperFamilies as LazyGripperFamilies,
@@ -256,6 +257,7 @@ export const AstraDexterousTasks = withCitationRecords('AstraDexterousTasks', La
 export const CosmosTrainingGains = withCitationRecords('CosmosTrainingGains', LazyCosmosTrainingGains);
 export const HomeRobotShipments = withCitationRecords('HomeRobotShipments', LazyHomeRobotShipments);
 export const NewtonSpeedByTask = withCitationRecords('NewtonSpeedByTask', LazyNewtonSpeedByTask);
+export const MujocoSpeedByVersion = withCitationRecords('MujocoSpeedByVersion', LazyMujocoSpeedByVersion);
 export const RoboticsGrowth2026 = withCitationRecords('RoboticsGrowth2026', LazyRoboticsGrowth2026);
 export const CobotContactSpeed = withCitationRecords('CobotContactSpeed', LazyCobotContactSpeed);
 export const GripperFamilies = withCitationRecords('GripperFamilies', LazyGripperFamilies);
