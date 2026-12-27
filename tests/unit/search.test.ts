@@ -449,11 +449,22 @@ describe('contentPhraseWeight', () => {
 });
 
 describe('titleWeight', () => {
-  it('scores a title carrying the whole query phrase highest', () => {
+  it('puts the page the query names above a page that only carries the phrase', () => {
+    expect(titleWeight('Glossary', 'Glossary')).toBe(3);
+    expect(titleWeight('VLA models', 'Vision-Language-Action Models')).toBe(3);
+    expect(titleWeight('vla models', 'VLA Models Compared')).toBe(2);
+    expect(titleWeight('vla model', 'Vision-Language-Action Models')).toBe(3);
+    // Initials that cover part of a title carry the phrase, no more.
+    expect(titleWeight('VLA', 'Vision-Language-Action Models')).toBe(2);
+    // They have to stand for every word they replace, and for at least two.
+    expect(titleWeight('VLA models', 'Vision-Language Models')).toBe(0);
+    expect(titleWeight('a models', 'Action Models')).toBe(1);
+  });
+
+  it('scores a title carrying the whole query phrase among other words next', () => {
     expect(titleWeight('action chunking', 'Action Chunking (ACT and ALOHA)')).toBe(
       2,
     );
-    expect(titleWeight('Glossary', 'Glossary')).toBe(2);
   });
 
   it('scores a title covering every term but not the phrase in the middle tier', () => {
@@ -466,7 +477,7 @@ describe('titleWeight', () => {
   });
 
   it('folds punctuation and Greek the same way the genuineness filter does', () => {
-    expect(titleWeight('pi0.5', 'π0.5')).toBe(2);
+    expect(titleWeight('pi0.5', 'π0.5')).toBe(3);
     expect(titleWeight('sim-to-real', 'Sim to Real Transfer')).toBe(2);
   });
 
