@@ -101,6 +101,12 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     description: 'Quadruped robots compared: Spot, ANYmal, Unitree Go2 and B2, what they cost and where they inspect plants and sites.',
     queries: ['quadruped robots', 'robot dog', 'Spot robot', 'ANYmal', 'Unitree Go2'],
   },
+  '/frontier/robotics-in-2026/': {
+    title: 'Robotics in 2026: The Year in Numbers',
+    headTerm: 'robotics in 2026',
+    description: 'Robotics in 2026 in checkable numbers: 925,000 Waymo rides in a week, humanoid shipments, robot model tests, funding, new rules and missed promises.',
+    queries: ['robotics in 2026', 'robotics 2026 review', 'robotics statistics 2026', 'humanoid robot shipments 2026', 'robotics funding 2026'],
+  },
   '/frontier/humanoid-robots/': {
     title: 'Humanoid Robots: Makers, Prices and Deployments',
     headTerm: 'humanoid robots',
