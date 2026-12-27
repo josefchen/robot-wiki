@@ -72,6 +72,7 @@ import { ADDITIONS as DEC25_CORRECTIONS_ADDITIONS } from './citation-additions/d
 import { ADDITIONS as DEC27_ROBOT_DATA_FORMATS_ADDITIONS } from './citation-additions/dec27-robot-data-formats.ts';
 import { ADDITIONS as DEC27_COBOTS_ADDITIONS } from './citation-additions/dec27-cobots.ts';
 import { ADDITIONS as DEC27_ROBOTICS_2026_ADDITIONS } from './citation-additions/dec27-robotics-2026.ts';
+import { ADDITIONS as DEC27_GUIDE_ASTRA_ADDITIONS } from './citation-additions/dec27-guide-astra.ts';
 
 export type { Citation } from './schemas/citation.ts';
 
@@ -23796,6 +23797,7 @@ export const CITATIONS: Citation[] = [
   ...DEC27_ROBOT_DATA_FORMATS_ADDITIONS,
   ...DEC27_COBOTS_ADDITIONS,
   ...DEC27_ROBOTICS_2026_ADDITIONS,
+  ...DEC27_GUIDE_ASTRA_ADDITIONS,
 ];
 
 const BY_ID = new Map(CITATIONS.map((c) => [c.id, c]));
@@ -23849,6 +23851,10 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['Weave Robotics', 'Weave Robotics'],
   ['Western Growers', 'Western Growers'],
   ['RUABench Team', 'RUABench'],
+  ['WorldEngine Team', 'WorldEngine'],
+  ['Positronic Robotics', 'Positronic Robotics'],
+  ['Poke & Wiggle', 'Poke & Wiggle'],
+  ['Papers with Code', 'Papers with Code'],
   ['AI Robot Association', 'AIRoA'],
   ['Galilai Group', 'Galilai'],
   ['MLL Lab', 'MLL Lab'],
