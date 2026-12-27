@@ -49,7 +49,7 @@ export const COMPANY_BRIEF_MATCH_TERMS: Readonly<Record<string, CompanyMatchTerm
     names: ['NVIDIA', 'Nvidia'],
     terms: ['NVIDIA', 'Nvidia', 'GR00T', 'Isaac', 'Jetson', 'Cosmos'],
     // Weave's laundry robots.
-    except: ['Isaac 0', 'Isaac&nbsp;0', 'Isaac&nbsp;1'],
+    except: ['Isaac 0', 'Isaac 1', 'Isaac&nbsp;0', 'Isaac&nbsp;1'],
   },
   'skild-ai': { names: ['Skild'], terms: ['Skild'] },
   '1x': { names: ['1X'], terms: ['1X', 'NEO'] },
