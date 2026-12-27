@@ -81,7 +81,7 @@ describe('"Latest" on home', () => {
     expect(latest[1].note).toBeUndefined();
   });
 
-  it('leads a day with its latest change, noted or not', () => {
+  it('leads a day with the changes the editor named, and a newer day before both', () => {
     const [newest, ...noted] = publishedModules().slice(0, 6);
     const dates = at({
       [`${newest.domain}/${newest.slug}`]: '2026-11-14T20:33:02Z',
@@ -95,14 +95,14 @@ describe('"Latest" on home', () => {
       slug,
       note: 'Corrects one figure.',
     }));
-    const latest = latestChanges(5, updates, dates);
-    expect(latest[0]).toMatchObject({ domain: newest.domain, slug: newest.slug, date: '2026-11-14' });
-    expect(latest[0].note).toBeUndefined();
-    // The noted rows follow, latest first, and the earliest is the one cut.
-    expect(latest.slice(1).map(({ slug }) => slug)).toEqual(
-      noted.slice(1).reverse().map(({ slug }) => slug),
-    );
-    expect(latest.slice(1).every(({ note }) => note === 'Corrects one figure.')).toBe(true);
+    const latest = latestChanges(6, updates, dates);
+    // The noted rows lead, latest first, although the change without a note is newer.
+    expect(latest.map(({ slug }) => slug)).toEqual([...noted.map(({ slug }) => slug).reverse(), newest.slug]);
+    expect(latest.map(({ note }) => note)).toEqual([...noted.map(() => 'Corrects one figure.'), undefined]);
+    // A change on a later day still comes before them.
+    const nextDay = at({ [`${newest.domain}/${newest.slug}`]: '2026-11-15T00:10:00Z',
+      ...Object.fromEntries(noted.map(({ domain, slug }) => [`${domain}/${slug}`, '2026-11-14T10:00:00Z'])) });
+    expect(latestChanges(1, updates, nextDay)[0]).toMatchObject({ slug: newest.slug, date: '2026-11-15' });
   });
 
   it('keeps the editor\'s order among changes git stamps with the same second', () => {
@@ -136,9 +136,10 @@ describe('"Latest" on home', () => {
         const articleAt = articleModifiedAt(article.domain, article.slug);
         const label = `${article.domain}/${article.slug} against ${row.domain}/${row.slug}`;
         expect(calendarDate(articleAt) <= row.date, label).toBe(true);
-        // A note dated after git's day moves its row to that day; any other
-        // row is held to the second git recorded.
-        if (calendarDate(rowAt) === row.date) {
+        // Within a day a named change may come before a later one without a
+        // note, and a note dated after git's day moves its row to that day.
+        // Any other row is held to the second git recorded.
+        if (calendarDate(rowAt) === row.date && !row.note) {
           expect(Date.parse(articleAt), label).toBeLessThanOrEqual(Date.parse(rowAt));
         }
       }
