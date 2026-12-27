@@ -55,12 +55,13 @@ export function MeasurementChoice({ settings = false, both = false }: { settings
   if (!hydrated || (!settings && (preference || path?.replace(/\/$/, '') === '/privacy'))) return null;
   return (
     <aside aria-label={providers + ' choices'} data-pagefind-ignore
-      className={settings ? 'mt-6 bg-[var(--paper-deep)] p-6 print:hidden' : 'bg-[var(--paper-deep)] px-6 py-3 print:hidden'}>
-      <div className="mx-auto flex max-w-[960px] flex-wrap items-center justify-between gap-x-6 gap-y-2 font-sans text-base leading-normal text-text">
+      data-measurement-prompt={settings ? undefined : ''}
+      className={settings ? 'mt-6 bg-[var(--paper-deep)] p-6 print:hidden' : 'border-t border-border-strong bg-[var(--paper-deep)] px-6 py-3 print:hidden'}>
+      <div className={`mx-auto flex max-w-[960px] flex-wrap items-center justify-between gap-x-6 gap-y-2 font-sans leading-normal text-text ${settings ? 'text-base' : 'text-sm sm:text-base'}`}>
         {settings ? (
           <p role="status">{providers} {both ? 'are' : 'is'} {preference === 'allow' ? 'on' : 'off'} in this browser.</p>
         ) : (
-          <p className="max-w-[60ch]">{both
+          <p className="basis-full sm:min-w-0 sm:flex-1">{both
             ? 'Allow Google Analytics cookies and PostHog to measure which lessons readers use and how they found them?'
             : 'Allow Google Analytics cookies to see which lessons readers use and how they found them?'}{' '}
             <Link href="/privacy/" className="ink-link">Privacy</Link>

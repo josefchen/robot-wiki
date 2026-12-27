@@ -736,6 +736,17 @@
     scroll-padding-top: calc(var(--topbar-height) + 24px);
   }
 
+  /* Tab, a jump or an opened note never lands behind the pinned question. */
+  html:has([data-measurement-prompt]) {
+    scroll-padding-bottom: 96px;
+  }
+
+  @media (max-width: 640px) {
+    html:has([data-measurement-prompt]) {
+      scroll-padding-bottom: 144px;
+    }
+  }
+
   :root {
     color-scheme: light;
     --space-4: 4px;

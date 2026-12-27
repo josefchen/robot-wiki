@@ -154,6 +154,8 @@ Robotics now and Recent changes because it is built from the same parts.
 - A disclosure is a `Fold`: a chevron, then its label, with a 44 px target.
 - An empty result says what was searched and offers the way back. A failure
   says what still works. Loading keeps the space the content will take.
+- The analytics question sits at the foot of the window until it is answered.
+  It moves no content, covers no page title and stays below the panel.
 - There is no dark theme. Dark grounds are limited to code, media and the 3D
   playground.
 

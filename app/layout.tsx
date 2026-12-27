@@ -122,8 +122,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* The skip link is the shell's first tab stop and the shell has to
             be able to take it out of the tab order while the mobile drawer
             holds focus, so SiteShell mounts it as its own first child. */}
-        <SiteShell>
-          {ENABLE_ANALYTICS ? <MeasurementChoice both={!!POSTHOG} /> : null}
+        <SiteShell notice={ENABLE_ANALYTICS ? <MeasurementChoice both={!!POSTHOG} /> : null}>
           {children}
         </SiteShell>
         {ENABLE_ANALYTICS ? <ReaderMeasurement posthog={POSTHOG} /> : null}

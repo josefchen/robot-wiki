@@ -66,7 +66,14 @@ function currentAt(pathname: string, href: string): 'page' | 'true' | undefined 
  * trigger; every link inside the panel closes it via the onNavigate
  * callback.
  */
-export function SiteShell({ children }: { children: ReactNode }) {
+export function SiteShell({ children, notice }: {
+  children: ReactNode;
+  /**
+   * A question to the reader, pinned to the foot of the window. It comes
+   * after the header in the tab order, before the page.
+   */
+  notice?: ReactNode;
+}) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
@@ -210,10 +217,28 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </nav>
         </header>
 
+        {/* Second in the document, last in the layout: the room it takes is
+            after the footer, so nothing moves when it arrives and the footer
+            still scrolls clear of it. It sits above the page's own layers
+            and below definitions, the bar and the panel. A window too small
+            for it and a paragraph (a phone's width at 400% zoom) leaves it
+            unpinned. */}
+        {notice ? (
+          <div
+            inert={drawerOpen}
+            data-nosnippet
+            data-site-notice
+            className="sticky bottom-0 z-10 order-last [@media(max-width:640px)_and_(max-height:400px)]:static"
+          >
+            {notice}
+          </div>
+        ) : null}
+
         {/* Content column: main plus the site footer. The footer stays a
             sibling of <main> (never a descendant, so it resolves as a
-            contentinfo landmark). */}
-        <div className="flex min-w-0 flex-1 flex-col">
+            contentinfo landmark). It fills the window under the bar by
+            itself, so the notice after it never pulls a short page up. */}
+        <div className="flex min-h-[calc(100dvh-var(--topbar-height))] min-w-0 flex-1 flex-col">
           <main
             id="main-content"
             tabIndex={-1}

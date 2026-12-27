@@ -37,6 +37,8 @@ describe('reader measurement', () => {
   it('does not load Google on a first visit or after declining', () => {
     render(<><ReaderMeasurement /><MeasurementChoice /></>);
     expect(document.querySelector('iframe')).toBeNull();
+    // app/globals.css keeps focused links clear of the prompt by this hook.
+    expect(document.querySelector('[data-measurement-prompt]')).not.toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Decline' }));
     expect(localStorage.getItem(PREFERENCE_KEY)).toBe('decline');
     expect(document.querySelector('iframe')).toBeNull();

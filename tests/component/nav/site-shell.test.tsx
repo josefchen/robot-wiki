@@ -287,6 +287,35 @@ describe('SiteShell', () => {
     }
   });
 
+  it('keeps a notice out of the page and pins it to the foot of the window', async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <SiteShell notice={<aside aria-label="Analytics"><button type="button">Decline</button></aside>}>
+        <button type="button">First page control</button>
+      </SiteShell>,
+    );
+    const slot = container.querySelector<HTMLElement>('[data-site-notice]')!;
+    // A program reading the page meets the article, not the question.
+    expect(screen.getByRole('main')).not.toContainElement(slot);
+    expect(slot).toHaveAttribute('data-nosnippet');
+    // Last in the layout and stuck to the window, so it moves nothing.
+    expect(slot).toHaveClass('order-last', 'sticky', 'bottom-0');
+    // After the bar and before the page for a keyboard.
+    screen.getByRole('link', { name: 'How robots work' }).focus();
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Decline' })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'First page control' })).toHaveFocus();
+    // Out of reach while the panel holds the window.
+    await openDrawer(user);
+    expect(slot).toHaveAttribute('inert');
+  });
+
+  it('renders no notice slot when there is nothing to ask', () => {
+    const { container } = renderShell();
+    expect(container.querySelector('[data-site-notice]')).toBeNull();
+  });
+
   it('marks the drawer lockup as the current route on home, carrying no device', async () => {
     const user = userEvent.setup();
     renderShell();
