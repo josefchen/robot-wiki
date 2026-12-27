@@ -47,4 +47,28 @@ export const ADDITIONS: Citation[] = [
     url: 'https://github.com/huggingface/lerobot/blob/main/docs/source/policy_pi05_README.md',
     type: 'docs',
   },
+  // A repository contributor, 11 September 2025: "we currently only support action decoding in openpi". The README:
+  // "we currently only support the flow matching head for both π₀.₅ training and inference".
+  {
+    id: 'openpi-pi05-subtask-2025',
+    title: 'where is the code of high-level/low-level inference procedure in pi0.5?',
+    authors: ['zhoushaoxiang'],
+    year: 2025,
+    accessedOn: '2026-12-27',
+    venue: 'Issue 647 in Physical-Intelligence/openpi',
+    url: 'https://github.com/Physical-Intelligence/openpi/issues/647',
+    type: 'docs',
+  },
+  // The two low-memory (LoRA) examples are `pi0_libero_low_mem_finetune` and `pi0_fast_libero_low_mem_finetune`;
+  // none of the `pi05_` settings uses LoRA.
+  {
+    id: 'openpi-training-config-2026',
+    title: 'Training settings (config.py)',
+    authors: ['Physical Intelligence'],
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'openpi, src/openpi/training/config.py',
+    url: 'https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/training/config.py',
+    type: 'docs',
+  },
 ];

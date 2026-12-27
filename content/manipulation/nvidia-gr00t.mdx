@@ -19,6 +19,8 @@ citations:
   - gr00t-n1-checkpoint-2025
   - gr00t-n17-checkpoint-2026
   - lerobot-groot-docs-2026
+  - lerobot-hardware-guide-2026
+  - lerobot-dataset-utils-source-2026
   - nvidia-open-model-license-2025
   - gear-sonic-license-2026
   - gr00t-n17-license-answer-2026
@@ -69,20 +71,20 @@ The weights are on Hugging Face as GR00T-N1.7-3B <Cite id="gr00t-n17-checkpoint-
 
 ## Can GR00T be used commercially?
 
-Yes, N1.7 can. The code is under Apache 2.0 <Cite id="isaac-gr00t-repo-2026" />. The model weights are under the NVIDIA Open Model License <Cite id="gr00t-n17-checkpoint-2026" />, which allows commercial use <Cite id="nvidia-open-model-license-2025" />. The same pair of licenses covers SONIC, NVIDIA's controller for the G1's legs, arms and hands <Cite id="gear-sonic-license-2026" />. The weights license sets conditions:
+Yes, N1.7 can. The code is under Apache 2.0 <Cite id="isaac-gr00t-repo-2026" />. The model weights are under the NVIDIA Open Model License <Cite id="gr00t-n17-checkpoint-2026" />, which allows commercial use <Cite id="nvidia-open-model-license-2025" />. The same pair of licenses covers SONIC, NVIDIA's whole-body controller for the G1 <Cite id="gear-sonic-license-2026" />. The weights license sets conditions:
 
 | If a company | The license requires |
 | --- | --- |
 | Passes on the model or its own fine-tuned version | A copy of the license and the line “Licensed by NVIDIA Corporation under the NVIDIA Open Model License” <Cite id="gear-sonic-license-2026" /> |
-| Offers a product that contains the model | The words “Built on NVIDIA Cosmos” <Cite id="nvidia-open-model-license-2025" />, because N1.7 contains a Cosmos model <Cite id="isaac-gr00t-repo-2026" /> |
+| Shares its fine-tuned version, or offers a product or service that contains or uses the model | The words “Built on NVIDIA Cosmos” <Cite id="nvidia-open-model-license-2025" />, because N1.7 contains a Cosmos model <Cite id="isaac-gr00t-repo-2026" /> |
 | Removes a built-in safety measure | A comparable replacement, or the rights end <Cite id="nvidia-open-model-license-2025" /> |
-| Faces a claim over how it used the model | The company defends NVIDIA too; the model comes with no warranty <Cite id="gear-sonic-license-2026" /> |
+| Faces a claim over how it used the model | The company must also cover NVIDIA's losses and legal costs; the model comes with no warranty <Cite id="gear-sonic-license-2026" /> |
 
 In November 2026 a user found that the license file stored beside the weights allowed research use only. NVIDIA answered that the Open Model License applies, and the user says NVIDIA corrected the file the same day <Cite id="gr00t-n17-license-answer-2026" />. A copy downloaded earlier may still hold the old file.
 
 ## What hardware does GR00T need?
 
-Running N1.7 takes one graphics card with at least 16 GB of memory. Fine-tuning takes one with at least 40 GB <Cite id="gr00t-hardware-guide-2026" />.
+Running N1.7 takes one graphics card with at least 16 GB of memory. Fine-tuning takes one with at least 40 GB <Cite id="gr00t-hardware-guide-2026" />. An RTX 4090, with 24 GB, can run N1.7 but falls short of that; Hugging Face also suggests a 40 GB card <Cite id="lerobot-hardware-guide-2026" />. For an SO-101 arm, LeRobot publishes the commands to fine-tune and run it <Cite id="lerobot-groot-docs-2026" />.
 
 | Job | NVIDIA's advice |
 | --- | --- |
@@ -93,7 +95,7 @@ Running N1.7 takes one graphics card with at least 16 GB of memory. Fine-tuning 
 
 NVIDIA estimates two to three hours of training for a simulated G1 task on one 48 GB card <Cite id="gr00t-g1-simulation-training-2026" />.
 
-A G1's own computer is unlikely to be enough. Unitree's developer guide describes one computer that owners can program, an Orin NX with 16 GB inside the G1-EDU <Cite id="unitree-g1-developer-2026" />. NVIDIA's guide does not list it. NVIDIA recommends at least ten plans a second, and even a larger Orin with 64 GB falls short <Cite id="gr00t-hardware-guide-2026" />. With NVIDIA's TensorRT software, that Orin takes 149 milliseconds a plan, or about seven a second. A Thor takes 77, or 36 at reduced precision <Cite id="gr00t-deployment-benchmarks-2026" />.
+A G1's own computer is unlikely to be enough. Unitree's developer guide describes one computer that owners can program, an Orin NX with 16 GB inside the G1-EDU <Cite id="unitree-g1-developer-2026" />. NVIDIA's guide does not list it. NVIDIA recommends at least ten plans a second, and even a larger Orin with 64 GB falls short <Cite id="gr00t-hardware-guide-2026" />. Its own whole-body setup with SONIC plans only 2.5 times a second <Cite id="gear-sonic-vla-workflow-2026" />. With NVIDIA's TensorRT software, that Orin takes 149 milliseconds a plan, or about seven a second. A Thor takes 77, or 36 at reduced precision <Cite id="gr00t-deployment-benchmarks-2026" />.
 
 <Image id="jetson-orin-nx-computex-2025" />
 
@@ -101,7 +103,7 @@ NVIDIA describes two ways to run N1.7 on a G1, and both add a computer:
 
 | G1 setup | Where N1.7 runs | What else it takes |
 | --- | --- | --- |
-| Standing at a table, using arms and hands | A Jetson AGX Thor, in a backpack on the robot or beside it <Cite id="gr00t-g1-apple-workflow-2026" /> | Unitree's Dex3-1 hands and a head camera <Cite id="gr00t-g1-apple-workflow-2026" />; a workstation with a 40 GB card for training <Cite id="gr00t-g1-apple-training-2026" /> |
+| Standing at a table, using arms and hands | A Jetson AGX Thor, in a backpack on the robot or beside it <Cite id="gr00t-g1-apple-workflow-2026" /> | Unitree's Dex3-1 hands, a head camera and a virtual-reality headset to record demonstrations <Cite id="gr00t-g1-apple-workflow-2026" />; a workstation with a 40 GB card for training <Cite id="gr00t-g1-apple-training-2026" /> |
 | Walking, reaching and stepping, with SONIC | A separate computer with a graphics card, over the network <Cite id="gear-sonic-vla-inference-2026" /> | Camera software on the robot <Cite id="gear-sonic-vla-inference-2026" />; a virtual-reality headset to record demonstrations <Cite id="gear-sonic-vla-workflow-2026" /> |
 
 The Thor developer kit costs \$5,499 <Cite id="nvidia-jetson-faq" />. [Robot Computers](/data-hardware/robot-computers/) compares the alternatives.
@@ -122,7 +124,7 @@ On a real G1 it finished between 47% and 74% of tries at jobs it had been traine
 
 </RowComparison>
 
-NVIDIA suggests about 100 demonstrations for picking and placing in a fixed spot, 500 or more for several steps or a busy scene, and 2,000 or more for humanoid work such as picking from a shelf <Cite id="gr00t-n17-faq-2026" />. [Simulated ones](/data-hardware/data-bottleneck/) can stand in for real ones: Zero-HLM, the method behind the second row, made them in a copy of the room built from phone photos <Cite id="zero-hlm-2026" />. Recordings must be in the older LeRobot 2 [format](/data-hardware/robot-data-formats/), and NVIDIA supplies a converter <Cite id="gr00t-data-preparation-2026" />.
+NVIDIA suggests about 100 demonstrations for picking and placing in a fixed spot, 500 or more for several steps or a busy scene, and 2,000 or more for humanoid work such as picking from a shelf <Cite id="gr00t-n17-faq-2026" />. [Simulated ones](/data-hardware/data-bottleneck/) can stand in for real ones: Zero-HLM, the method behind the second row, made them in a copy of the room built from phone photos <Cite id="zero-hlm-2026" />. The [recording format](/data-hardware/robot-data-formats/) depends on the software. NVIDIA's own code needs the older LeRobot 2 and supplies a converter <Cite id="gr00t-data-preparation-2026" />. LeRobot itself needs version 3 and rejects version 2 <Cite id="lerobot-dataset-utils-source-2026" />.
 
 NVIDIA also publishes a model already trained for the apple task, so an owner can test a G1 before recording anything <Cite id="gr00t-g1-apple-training-2026" />. Its guide warns that the G1 has no built-in emergency stop button, and asks for two people and an external way to stop the robot <Cite id="gr00t-g1-safety-2026" />.
 
@@ -136,7 +138,7 @@ No test here puts all three on a G1. The comparisons below used robot arms.
 | --- | --- | --- |
 | GR00T N1.7 | A G1 | NVIDIA documents every step on that robot, from recording to running <Cite id="gr00t-g1-apple-workflow-2026" /> <Cite id="gear-sonic-vla-workflow-2026" /> |
 | π0.5, from Physical Intelligence <Cite id="pi05-2025" /> | Two arms at a table | On three two-armed robots and 18 tasks, with 100 real demonstrations each, it finished 12.8% of tries, the best of ten models in July 2026. N1.7 finished 1.7% of 180 <Cite id="robodojo-2026" /> |
-| ACT, a small model trained from scratch <Cite id="act-aloha-2023" /> | One fixed task with plenty of demonstrations | On a low-cost arm with 100 demonstrations, it finished 37 of 40 tries and π0.5 30. With 12, it finished 1 and π0.5 16 <Cite id="so101-demo-scaling-2026" /> |
+| ACT, a small model trained from scratch <Cite id="act-aloha-2023" /> | One fixed task with plenty of demonstrations | On an SO-101 arm with 100 demonstrations, it finished 37 of 40 tries and π0.5 30, a gap the author calls borderline. With 12, it finished 1 and π0.5 16 <Cite id="so101-demo-scaling-2026" /> |
 
 </RowComparison>
 

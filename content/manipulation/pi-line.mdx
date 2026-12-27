@@ -39,6 +39,8 @@ citations:
   - lerobot-pi05-readme-2026
   - lerobot-pi05-base-card
   - openpi-ur5-example-2025
+  - openpi-pi05-subtask-2025
+  - openpi-training-config-2026
   - openpi-dependencies-2026
   - lerobot-v2-1-reader-2025
   - openpi-blog-2025
@@ -66,7 +68,7 @@ The π (pi) models are [Physical Intelligence](/companies/physical-intelligence/
 
 Start from π0.5. It is the newest model in openpi, which calls it an upgraded π0 that copes better with unfamiliar places <Cite id="openpi-repo-2024" />.
 
-Outside tests favor it when demonstrations are few. The ArmnetBench team ran 12 tasks on low-cost SO-101 arms, about 30 trials each. π0.5 finished 47.6% and ACT, a much smaller policy <Cite id="lerobot-paper-2026" />, 19.2% <Cite id="armnetbench-2026" />. In a one-task study by Simon Cowling, π0.5 succeeded in 16 of 40 trials after 12 demonstrations, and ACT in one. After 100 demonstrations ACT led, 37 to 30 <Cite id="so101-demo-scaling-2026" />. With that many for a single task, test ACT too. The [LeRobot guide](/data-hardware/lerobot/#π05-led-three-outside-benchmarks-on-the-so-101) has more of these tests.
+Outside tests favor it when demonstrations are few. The ArmnetBench team ran 12 tasks on low-cost SO-101 arms, with 50 demonstrations and about 30 trials each. π0.5 finished 47.6% and ACT, a much smaller policy <Cite id="lerobot-paper-2026" />, 19.2% <Cite id="armnetbench-2026" />. In a one-task study, π0.5 succeeded in 16 of 40 trials after 12 demonstrations, and ACT in one. After 100 demonstrations ACT led, 37 to 30, a gap the author calls borderline <Cite id="so101-demo-scaling-2026" />. With that many, test ACT too. The [LeRobot guide](/data-hardware/lerobot/#π05-led-three-outside-benchmarks-on-the-so-101) has more.
 
 ## What did each π model add?
 
@@ -79,7 +81,7 @@ The backbone is the vision-language model that a π model is built on. The actio
 | π1 | Learns robot actions, vision and video together from the start <Cite id="pi1-2026" /> | December 2026 <Cite id="pi1-blog-2026" /> | Own 8B model, started from the Qwen3 text model <Cite id="pi1-2026" /> | Action expert, also trained to predict video <Cite id="pi1-2026" /> | Not listed |
 | π0.7 | Follows richer prompts, such as notes on speed or a picture of the next goal <Cite id="pi07-2026" /> | April 2026 <Cite id="pi07-2026" /> | Gemma 3 4B <Cite id="pi07-2026" /> | 860M expert, 5 steps <Cite id="pi07-2026" /> | Not listed |
 | π*0.6 | Learns from its own attempts and human corrections <Cite id="pistar06-2025" /> | November 2025 <Cite id="pistar06-2025" /> | As π0.6 | As π0.6 | Not listed |
-| π0.6 | A larger backbone and expert; folds laundry without training for that task <Cite id="pi06-model-card-2025" /> | November 2025 <Cite id="pi06-model-card-2025" /> | Gemma 3 4B <Cite id="gemma3-2025" /> | About 860M expert, 5 steps <Cite id="pi06-model-card-2025" /> | Not listed |
+| π0.6 | A larger backbone and expert; folds laundry without training for that task <Cite id="pi06-model-card-2025" />. MEM, an add-on, gives it up to 15 minutes of memory <Cite id="mem-2026" /> <Cite id="mem-blog-2026" /> | November 2025 <Cite id="pi06-model-card-2025" /> | Gemma 3 4B <Cite id="gemma3-2025" /> | About 860M expert, 5 steps <Cite id="pi06-model-card-2025" /> | Not listed |
 | π0.5 | Works in homes it has never seen <Cite id="pi05-2025" /> | April 2025 <Cite id="pi05-2025" /> | PaliGemma <Cite id="pi05-2025" /> | 300M expert <Cite id="knowledge-insulation-paper-2025" /> | `pi05_base` <Cite id="openpi-repo-2024" /> |
 | π0-FAST | Writes motion as compressed tokens, which trains faster but runs slower <Cite id="pi0-fast-2025" /> | January 2025 <Cite id="pi-fast-blog-2025" /> | As π0 <Cite id="pi0-fast-2025" /> | FAST tokens, no expert <Cite id="pi0-fast-2025" /> | `pi0_fast_base` |
 | π0 | First model: joined an action expert to a vision-language model <Cite id="pi0-2024" /> | October 2024 <Cite id="pi0-blog-2024" /> | PaliGemma 3B <Cite id="paligemma-2024" /> | 300M expert, 10 steps <Cite id="pi0-2024" /> | `pi0_base` |
@@ -116,7 +118,7 @@ The first π models paused between chunks <Cite id="pi-real-time-chunking-blog-2
 
 π0.5 is the same size as π0 but learned from more kinds of data, including many homes and web images. It controls [mobile manipulators](/manipulation/mobile-manipulation/). It first writes a subtask ("pick up the plate"), then outputs actions <Cite id="pi05-2025" />.
 
-openpi's version was trained with [knowledge insulation](/manipulation/knowledge-insulation/) <Cite id="openpi-repo-2024" />, which stops the new action expert from damaging what the backbone already knows <Cite id="knowledge-insulation-paper-2025" />.
+openpi's version skips the subtask <Cite id="openpi-pi05-subtask-2025" />. It was trained with [knowledge insulation](/manipulation/knowledge-insulation/) <Cite id="openpi-repo-2024" />, which stops the new action expert from damaging what the backbone already knows <Cite id="knowledge-insulation-paper-2025" />.
 
 <span id="π06-and-π06-the-line-goes-closed" />
 <span id="π06-learns-from-its-own-practice" />
@@ -125,11 +127,9 @@ openpi's version was trained with [knowledge insulation](/manipulation/knowledge
 
 ## π0.6 is larger, and π*0.6 learns from practice
 
-Without training for the task, π0.6 folds laundry reliably but fully assembles boxes only 20% of the time <Cite id="pi06-model-card-2025" />. After fine-tuning, it averaged 52% success on 11 tasks of the Robot Olympics, household challenges set by roboticist Benjie Holson <Cite id="pi-olympics-2025" />.
+Without training for the task, π0.6 folds laundry reliably but fully assembles boxes only 20% of the time <Cite id="pi06-model-card-2025" />. After fine-tuning, it averaged 52% success on 11 household tasks of the Robot Olympics <Cite id="pi-olympics-2025" />.
 
 π*0.6 is π0.6 trained further on demonstrations, human corrections and its own attempts. A second network predicts which actions will advance the task, and the model learns to prefer them. Compared with offline [reinforcement learning](/manipulation/rl-finetuning/) followed by fine-tuning on demonstrations, this more than doubled successful espresso and laundry tasks per hour and roughly halved failures <Cite id="pistar06-2025" />.
-
-MEM, an add-on, gives π0.6 up to 15 minutes of memory <Cite id="mem-2026" /> <Cite id="mem-blog-2026" />.
 
 ## π0.7 generalizes through richer prompts
 
@@ -151,12 +151,12 @@ One NVIDIA GPU is enough, on Ubuntu 22.04, the only system openpi supports <Cite
 | Job | GPU memory | Example GPU |
 | --- | --- | --- |
 | Run a checkpoint | Over 8 GB | RTX 4090 |
-| Fine-tune with LoRA | Over 22.5 GB | RTX 4090 |
+| Fine-tune with LoRA; openpi's sample settings cover π0 and π0-FAST, not π0.5 <Cite id="openpi-training-config-2026" /> | Over 22.5 GB | RTX 4090 |
 | Fine-tune every weight | Over 70 GB | A100 80 GB or H100 |
 
-LoRA trains only small added weights. It needs openpi's JAX code; the PyTorch code covers π0 and π0.5 without it <Cite id="openpi-repo-2024" />. NVIDIA also runs π0.5 on its Jetson AGX Thor robot computer <Cite id="jetson-ai-lab-openpi-thor" />.
+LoRA trains only small added weights. It needs openpi's JAX code; the PyTorch code covers π0 and π0.5 without it <Cite id="openpi-repo-2024" />. NVIDIA runs π0.5 on its Jetson AGX Thor computer <Cite id="jetson-ai-lab-openpi-thor" />.
 
-Unnamed newer models are offered through the Pi API, a waitlisted beta since October 2026. Customers upload data, Physical Intelligence fine-tunes a model on its own servers, and the robot calls that model over the network <Cite id="pi-api-beta-2026" />.
+Unnamed newer models are offered through the Pi API, a waitlisted beta since October 2026. Physical Intelligence tunes a model on the customer's data and runs it on its own servers <Cite id="pi-api-beta-2026" />.
 
 <PiGenerationTimeline className="my-6" />
 
@@ -164,19 +164,26 @@ Unnamed newer models are offered through the Pi API, a waitlisted beta since Oct
 
 openpi's code is under Apache 2.0. Asked about the weights in February 2025, a π0 author replied, "We are using the Apache 2.0 license for everything" <Cite id="openpi-weights-license-2025" />. In September 2025 the company added Google's Gemma terms to the repository without saying which files they cover. Those terms bind anyone who uses or shares a model based on Gemma <Cite id="openpi-gemma-license-2025" />. All three downloadable models are built on PaliGemma, which contains it <Cite id="paligemma-2024" />.
 
+Neither text bars commercial use, but Gemma's sets conditions <Cite id="openpi-gemma-license-2025" />:
+
+| If a company | Gemma's terms require |
+| --- | --- |
+| Uses the model | None of the uses banned by Google's Gemma Prohibited Use Policy |
+| Passes the model, or its own fine-tuned version, to customers, inside a robot or as an online service | The same use limits in its contract, a copy of the terms, a notice in any file it changed and, unless it is hosted, Google's notice text |
+
 Hugging Face's copies carry both labels: Apache 2.0 in its documentation <Cite id="lerobot-pi05-readme-2026" />, Gemma on the π0.5 download page <Cite id="lerobot-pi05-base-card" />.
 
 ## What does openpi need from a new robot?
 
-openpi trains on recordings in LeRobot's format <Cite id="openpi-repo-2024" />, with camera images, joint and gripper positions, actions and a written instruction <Cite id="openpi-ur5-example-2025" />. It installs an older LeRobot <Cite id="openpi-dependencies-2026" /> that reads [format 2.1](/data-hardware/robot-data-formats/), not the current 3.0 <Cite id="lerobot-v2-1-reader-2025" />.
+openpi trains on recordings in LeRobot's format <Cite id="openpi-repo-2024" />, with camera images, joint and gripper positions, actions and a written instruction <Cite id="openpi-ur5-example-2025" />. It installs an older LeRobot <Cite id="openpi-dependencies-2026" /> that reads [format 2.1](/data-hardware/robot-data-formats/), not the current 3.0 <Cite id="lerobot-v2-1-reader-2025" />. LeRobot's π0.5 code trains on 3.0 <Cite id="lerobot-pi05-readme-2026" />.
 
-A short mapping file assigns the robot's cameras to three slots, one overview and two wrist views, and says how many action values the robot uses. A missing camera is replaced with a blank image <Cite id="openpi-ur5-example-2025" />. Physical Intelligence found 1 to 20 hours of data enough to adapt π0 to various tasks <Cite id="openpi-blog-2025" />. The [LeRobot guide](/data-hardware/lerobot/) covers recording.
+A mapping file assigns the robot's cameras to three slots, one overview and two wrist views, and says how many action values the robot uses. A missing camera is replaced with a blank image <Cite id="openpi-ur5-example-2025" />. Physical Intelligence found 1 to 20 hours of data enough to adapt π0 to various tasks <Cite id="openpi-blog-2025" />. The [LeRobot guide](/data-hardware/lerobot/) covers recording.
 
 <span id="rivals-measure-themselves-against-the-open-π-checkpoints" />
 
 ## How does π0.5 compare with its rivals?
 
-The first row is an outside study. In the rest, the rival's developers reported the result. [World action models](/world-models/world-action-models/) lists more.
+The first row is an outside study. In the rest, the rival's developers, or the team that tuned it, reported the result. [World action models](/world-models/world-action-models/) lists more.
 
 <RowComparison>
 

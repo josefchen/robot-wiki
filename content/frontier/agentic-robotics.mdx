@@ -30,6 +30,9 @@ citations:
   - so-arm100-repo-2026
   - inspect-robots-repo
   - inspect-robots-so101-repo
+  - inspect-robots-so101-camera-2026
+  - inspect-robots-rig-reference-2026
+  - embodied-first-exam-gpu-2026
   - gpt-63-astra-model-2026
   - wedex-2026
   - robocurve-codex-2026
@@ -97,10 +100,10 @@ These results support a small trial, starting in simulation, but not yet a produ
 
 | Step | What it takes |
 | --- | --- |
-| 1. Check the setup | A Linux computer with Docker, and Embodied First Exam, an open-source set of 1,156 simulated robot tasks. It can replay a supplied solution first, with no paid model account and no graphics card <Cite id="embodied-first-exam-repo" /> |
-| 2. Test a model in simulation | A paid account for a coding agent, such as OpenAI's Codex or Anthropic's Claude Code <Cite id="embodied-first-exam-repo" />. Compare models: in late December RoboColosseum rated GPT-6.2 Astra above GPT-6.3 Astra on one SO-101, the arm in step 3 <Cite id="robocolosseum-leaderboard-2026" /> |
-| 3. Build one small arm | The SO-101: \$121.94 in parts <Cite id="so-arm100-repo-2026" />, plus 3D-printed pieces and a camera; [other arms](/data-hardware/open-source-robotics/) cost more. Inspect Robots, free software that lets a language model drive a robot, supports this arm and needs Linux for it <Cite id="inspect-robots-repo" />. The adapter is an early (alpha) version <Cite id="inspect-robots-so101-repo" /> |
-| 4. Limit how it moves | Calibrate the arm, enter its real joint limits and try one slow move <Cite id="inspect-robots-so101-repo" />. Inspect Robots also limits each step by default <Cite id="inspect-robots-repo" /> |
+| 1. Check the setup | An x86 Linux computer with Docker, and Embodied First Exam, an open-source set of 1,156 simulated robot tasks. It can replay a supplied solution first, with no paid model account and no graphics card <Cite id="embodied-first-exam-repo" /> |
+| 2. Test a model in simulation | A paid account for a coding agent, such as OpenAI's Codex or Anthropic's Claude Code. Begin with one task, because the default command runs 481 <Cite id="embodied-first-exam-repo" />. Only 10 of its 36 task sets never need an NVIDIA graphics card <Cite id="embodied-first-exam-gpu-2026" />. Compare models: in late December RoboColosseum rated GPT-6.2 Astra above GPT-6.3 Astra on one SO-101, the arm in step 3 <Cite id="robocolosseum-leaderboard-2026" /> |
+| 3. Build one small arm | The SO-101: \$121.94 in parts <Cite id="so-arm100-repo-2026" />, plus 3D-printed pieces and a camera; [other arms](/data-hardware/open-source-robotics/) cost more. Inspect Robots, free software that lets a language model drive a robot, supports this arm and needs Linux for it <Cite id="inspect-robots-repo" />. The adapter is an early (alpha) version <Cite id="inspect-robots-so101-repo" />. In late December its ready-made command could not use a camera <Cite id="inspect-robots-so101-camera-2026" />, so a trial takes some Python code, plus an API key for the model <Cite id="inspect-robots-repo" /> |
+| 4. Limit how it moves | Clamp the arm to the table, keep people out of its reach, and keep its power plug in reach whenever it can move <Cite id="inspect-robots-rig-reference-2026" />. Calibrate it, replace the placeholder joint limits with its real ones, set a limit on each step and try one slow move <Cite id="inspect-robots-so101-repo" />. Inspect Robots adds a step limit by itself only to runs started with its command, not from Python <Cite id="inspect-robots-repo" /> |
 | 5. Score the trial | A pass rule, a time limit and a number of attempts, all fixed in advance. Count every stop and every request for help |
 
 ### What does an agent cost to run?

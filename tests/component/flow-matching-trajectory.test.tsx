@@ -57,7 +57,7 @@ describe('FlowMatchingTrajectory', () => {
     const user = userEvent.setup();
     const { container } = render(<FlowMatchingTrajectory />);
     for (const [name, steps, words] of [
-      [/^1 step$/, 1, 'One big jump misses the good moves.'],
+      [/^1 step$/, 1, 'From this start, one big jump misses the good moves.'],
       [/^5 steps/, 5, '5 steps end at a good move; one big jump misses.'],
       [/^10 steps/, 10, '10 steps end at a good move; one big jump misses.'],
     ] as const) {
