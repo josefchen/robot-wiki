@@ -176,7 +176,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
   '/manipulation/nvidia-gr00t/': {
     title: 'NVIDIA GR00T: Robot Foundation Models',
     headTerm: 'NVIDIA GR00T',
-    description: 'NVIDIA GR00T robot foundation models from N1 to GR00T 2, with the Isaac simulators, Cosmos video models and Jetson Thor computers around them.',
+    description: 'Which NVIDIA GR00T version to download, whether a company may use it, what hardware it needs, and how often it works on a Unitree G1 and other robots.',
     queries: ['nvidia gr00t', 'gr00t n1', 'isaac gr00t'],
   },
   '/now/': {
@@ -380,7 +380,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Pi0 to Pi1: Physical Intelligence Robot Models',
     headTerm: 'pi0',
     description:
-      'Physical Intelligence\'s pi0 and pi0.5 can be downloaded and need over 8 GB of GPU memory. See how they differ, how to fine-tune them, and what pi1 adds.',
+      'Physical Intelligence\'s pi0 and pi0.5 can be downloaded and need over 8 GB of GPU memory. See which to start with, their license and what pi1 adds.',
     queries: ['pi0', 'Physical Intelligence pi0', 'pi0.5', 'pi0.7', 'pi1', 'openpi'],
   },
   '/manipulation/generalist-policies/': {
