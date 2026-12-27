@@ -157,6 +157,8 @@ export const ADDITIONS: Citation[] = [
   // "Through September, North American companies ordered 4,605 collaborative robots valued at
   // approximately $178 million, representing 15.9% of total robot units and 9.4% of order value."
   // Cobots were 43.8% of life sciences orders and 36.9% of semiconductor and electronics orders.
+  // Third quarter: "North American companies ordered 10,989 robots valued at $723.5 million"; "Orders
+  // increased 24.8% in units". Dated 28 October 2026.
   {
     id: 'a3-orders-q3-2026',
     title: 'North American Robot Orders Increase 24.8% in Third Quarter of 2026',

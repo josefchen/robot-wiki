@@ -58,18 +58,6 @@ export const ADDITIONS: Citation[] = [
     url: 'https://pitchbook.com/news/articles/drone-tech-deals-help-push-defence-robotics-vc-to-a-record-18-2b',
     type: 'press',
   },
-  // "North American companies ordered 10,989 robots valued at $723.5 million in the third quarter of
-  // 2026"; "Orders increased 24.8% in units". Dated 28 October 2026.
-  {
-    id: 'a3-robot-orders-q3-2026',
-    title: 'North American Robot Orders Increase 24.8% in Third Quarter of 2026',
-    authors: ['Association for Advancing Automation'],
-    year: 2026,
-    accessedOn: '2026-12-27',
-    venue: 'A3, October 2026',
-    url: 'https://www.automate.org/robotics/news/north-american-robot-orders-increase-24-8-in-third-quarter-of-2026',
-    type: 'press',
-  },
   // "8,806 robots valued at $574 million were ordered in Q3, an 11.6% increase in units". Dated 9
   // December 2025.
   {
