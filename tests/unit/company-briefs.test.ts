@@ -269,6 +269,7 @@ describe('companies a guide names', () => {
     expect(names('classical/perception')).toEqual([]);
     expect(names('manipulation/deformable-objects')).not.toContain('NVIDIA');
     expect(names('adjacent/home-robots')).not.toContain('NVIDIA');
+    expect(names('frontier/robotics-in-2026')).not.toContain('NVIDIA');
   });
 
   it('links a company only from guides its own page lists', () => {
