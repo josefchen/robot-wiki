@@ -40,7 +40,7 @@ export const COSMOS_TRAINING_GAINS: readonly TrainingGain[] = [
   {
     id: 'nvidia-arm',
     tester: 'NVIDIA',
-    test: 'arm in ten scenes',
+    test: 'two-armed robot in ten scenes',
     runs: '30',
     without: percentOf(5, 30),
     withCosmos: percentOf(24, 30),
@@ -101,7 +101,7 @@ const change = (id: string) => `${percent(gainOf(id).without)} to ${percent(gain
 
 export const COSMOS_TRAINING_GAINS_DESCRIPTION =
   'Success on physical robots before and after Cosmos video joined the training data, in five tests. In NVIDIA’s own tests ' +
-  `an arm rose from ${change('nvidia-arm')} and a mobile robot from ${change('nvidia-mobile')}. ` +
+  `a two-armed robot rose from ${change('nvidia-arm')} and a mobile robot from ${change('nvidia-mobile')}. ` +
   `A warehouse robot tested by Idealworks with NVIDIA rose from ${change('idealworks')}. ` +
   `At Shanghai AI Laboratory an arm rose from ${change('shanghai-clutter')} on a cluttered table and fell from ` +
   `${change('shanghai-clear')} on a clear one.`;

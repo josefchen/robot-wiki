@@ -101,7 +101,7 @@ export const ADDITIONS: Citation[] = [
   {
     id: 'cosmos-openmdw-license-2026',
     title: 'OpenMDW License Agreement, version 1.1',
-    authors: ['NVIDIA'],
+    authors: ['OpenMDW'],
     year: 2026,
     accessedOn: '2026-12-27',
     venue: 'GitHub, license file of NVIDIA Cosmos',
@@ -333,5 +333,38 @@ export const ADDITIONS: Citation[] = [
     arxiv: '2607.02642',
     url: 'https://arxiv.org/abs/2607.02642',
     type: 'paper',
+  },
+  // "released under the NVIDIA Open Model License".
+  {
+    id: 'cosmos-guardrail-card-2025',
+    title: 'Cosmos-1.0-Guardrail',
+    authors: ['NVIDIA'],
+    year: 2025,
+    accessedOn: '2026-12-27',
+    venue: 'Hugging Face model card',
+    url: 'https://huggingface.co/nvidia/Cosmos-1.0-Guardrail',
+    type: 'docs',
+  },
+  // Prints num_frames=93 for the video model; it makes 16 frames a second.
+  {
+    id: 'cosmos-predict2-video-guide-2025',
+    title: 'Predict2 Video2World Post-Training Guide',
+    authors: ['NVIDIA'],
+    year: 2025,
+    accessedOn: '2026-12-27',
+    venue: 'Guide in nvidia-cosmos/cosmos-predict2',
+    url: 'https://github.com/nvidia-cosmos/cosmos-predict2/blob/661da4774b0ca41d082a0ecbeb47550bcf07e03f/documentations/post-training_video2world.md',
+    type: 'docs',
+  },
+  // Cosmos 3 Nano in FP8 with weights streamed from memory, on a 12 GB RTX 5070 with 128 GB of RAM.
+  {
+    id: 'cosmos-offloading-benchmarks-2026',
+    title: 'Reproduce Cosmos 3 Nano BF16 and FP8 benchmarks',
+    authors: ['NVIDIA'],
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'Benchmark notes in NVIDIA/cosmos-framework',
+    url: 'https://github.com/NVIDIA/cosmos-framework/blob/b52271d822c7559a255a7874011e6a2e115735fc/packages/diffusers-cpu-offloading/benchmarks/README.md',
+    type: 'docs',
   },
 ];

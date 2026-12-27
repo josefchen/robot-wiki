@@ -129,7 +129,7 @@ export function CosmosTrainingGains({ className }: { className?: string }) {
       figureId="cosmos-training-gains"
       className={className}
       kicker="Success on physical robots"
-      heading="The biggest gains came from NVIDIA’s own robot tests"
+      heading="Success rose in four of five robot tests"
       stage={
         <FigureStage>
           <InstrumentLegend className="mb-4">
@@ -163,7 +163,7 @@ export function CosmosTrainingGains({ className }: { className?: string }) {
           </PlotStage>
         </FigureStage>
       }
-      caption="The Shanghai lab was testing a rival method and ran each policy only ten times a table, so its results are rough."
+      caption="NVIDIA ran the two tests with the largest gains. The Shanghai lab, testing a rival method, ran each policy only ten times a table."
       method={
         <>
           <div>
