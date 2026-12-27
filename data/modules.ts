@@ -279,6 +279,21 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
           citationId: 'autosub-long-range-2023',
         },
       },
+      {
+        slug: 'collaborative-robots',
+        field: 'Collaborative robots',
+        scale: {
+          article: 'adjacent/collaborative-robots',
+          text: 'The IFR counts 66,000 cobots installed in 2025, 11 percent of that year’s industrial robots',
+          citationId: 'ifr-presidents-report-2026',
+        },
+        bar: 'Contact force on a person',
+        record: {
+          article: 'adjacent/collaborative-robots',
+          text: 'Four cobots all exceeded the 280 N hand limit at speeds the standard formula allowed',
+          citationId: 'kirschner-ts15066-2022',
+        },
+      },
     ],
   },
 };
@@ -807,6 +822,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'Underwater Robots',
     'Robots on a cable, or alone.',
   ],
+  [
+    'adjacent',
+    'collaborative-robots',
+    'Collaborative Robots',
+    'What a cobot is, and what limits it.',
+  ],
 ];
 
 /** Publish status lives here, not in the tuple, to keep the taxonomy readable. */
@@ -819,6 +840,7 @@ const PUBLISHED = new Set([
   'adjacent/construction-robots',
   'adjacent/home-robots',
   'adjacent/underwater-robots',
+  'adjacent/collaborative-robots',
   'manipulation/action-chunking',
   'manipulation/bc-foundations',
   'manipulation/comparison-matrix',
