@@ -13,10 +13,12 @@ import {
   inspectArticleMarkdownData,
   inspectLlmsTxt,
   inspectPageMarkup,
+  inspectPageSize,
   inspectRobotsTxt,
   inspectSearchSnippet,
   inspectSitemap,
   isNoindex,
+  PAGE_BYTES_MAX,
   type SeoRule,
 } from '@/lib/seo-check';
 
@@ -101,6 +103,12 @@ describe('SEO check', () => {
       expect(rules(inspectSearchSnippet(page({ description: 'd'.repeat(size) }), '/x/')), String(size)).toEqual([]);
     }
     expect(rules(inspectSearchSnippet(page({ description: null }), '/x/'))).toEqual(['description-length']);
+  });
+
+  it('fails a page before it outgrows the part Googlebot reads', () => {
+    expect(PAGE_BYTES_MAX).toBeLessThan(2_000_000);
+    expect(inspectPageSize(PAGE_BYTES_MAX, '/x/')).toEqual([]);
+    expect(rules(inspectPageSize(PAGE_BYTES_MAX + 1, '/x/'))).toEqual(['page-size']);
   });
 
   it('fails an image without alt text, empty alt included', () => {

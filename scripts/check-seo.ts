@@ -1,7 +1,7 @@
 /**
- * Runs the SEO check over the static export: titles and descriptions on
- * every Sitemap URL; alt text and JSON-LD on every exported page; a lastmod
- * on every sitemap URL; every indexable page in the sitemap; every
+ * Runs the SEO check over the static export: titles, descriptions and HTML
+ * size on every sitemap URL; alt text and JSON-LD on every exported page; a
+ * lastmod on every sitemap URL; every indexable page in the sitemap; every
  * published article in llms.txt with its Markdown sibling; a Markdown
  * sibling for every article that keeps data-bearing components; and named
  * AI answer crawlers in robots.txt.
@@ -22,6 +22,7 @@ import {
   inspectArticleMarkdownData,
   inspectLlmsTxt,
   inspectPageMarkup,
+  inspectPageSize,
   inspectRobotsTxt,
   inspectSearchSnippet,
   inspectSitemap,
@@ -64,9 +65,10 @@ for (const route of listed) {
   }
 }
 for (const [route, file] of [...pages].sort(([a], [b]) => a.localeCompare(b))) {
-  const document = new JSDOM(readFileSync(file, 'utf8')).window.document;
+  const html = readFileSync(file);
+  const document = new JSDOM(html.toString('utf8')).window.document;
   violations.push(...inspectPageMarkup(document, route));
-  if (listed.has(route)) violations.push(...inspectSearchSnippet(document, route));
+  if (listed.has(route)) violations.push(...inspectSearchSnippet(document, route), ...inspectPageSize(html.length, route));
   else if (!isNoindex(document)) {
     violations.push({ route, rule: 'sitemap-coverage', detail: 'an indexable page is missing from the sitemap' });
   }

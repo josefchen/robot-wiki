@@ -237,12 +237,14 @@ const mapImages: SiteImage[] = [
     licence: 'public-domain',
     licenceUrl: 'https://commons.wikimedia.org/wiki/Template:PD-textlogo',
     retrieved: '2026-08-20',
-    width: 1772,
-    height: 540,
+    width: 800,
+    height: 244,
     // Licence sentence read on the file page: "This logo image consists only of simple geometric shapes or
     // text. It does not meet the threshold of originality needed
     // for copyright protection, and is therefore in the public
     // domain."
+    // Original file SHA-256 801d3b9dc5962665b80316dc5825f286a7112c9db73b79281355a7a9e2264344; saved here at 800 px
+    // wide instead of 1,772, not cropped or recoloured.
   },
   {
     id: 'berkshire-grey-logo',
@@ -502,12 +504,14 @@ const mapImages: SiteImage[] = [
     licence: 'public-domain',
     licenceUrl: 'https://commons.wikimedia.org/wiki/Template:PD-textlogo',
     retrieved: '2026-08-20',
-    width: 1800,
-    height: 431,
+    width: 800,
+    height: 192,
     // Licence sentence read on the file page: "This logo image consists only of simple geometric shapes or
     // text. It does not meet the threshold of originality needed
     // for copyright protection, and is therefore in the public
     // domain."
+    // Original file SHA-256 a9b6f489c4f29018aaa3497648ab30d5d3d20c058edda652c52eef8fd573764c; saved here at 800 px
+    // wide instead of 1,800, not cropped or recoloured.
   },
   {
     id: 'starship-logo',
@@ -608,7 +612,7 @@ const mapImages: SiteImage[] = [
     id: 'monarch-tractor-logo',
     file: '/images/logos/monarch-tractor.png',
     alt: 'Monarch Tractor wordmark on a transparent field',
-    caption: 'Monarch Tractor logo from Wikimedia Commons, used on the market map.',
+    caption: 'Monarch Tractor logo from Wikimedia Commons, saved again with fewer colours; used on the market map.',
     sourceName: 'Wikimedia Commons',
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:Monarch_Tractor_logo.png',
@@ -620,6 +624,8 @@ const mapImages: SiteImage[] = [
     height: 336,
     // Licence sentence read on the file page: "This file is licensed under the Creative Commons
     // Attribution-Share Alike 4.0 International license."
+    // Original file SHA-256 10873f36357e20a21b024297d8727a237dcfbc7caf7b969e12e24a6f550cd42a; saved here at the same
+    // size with fewer bytes, not cropped or recoloured.
   },
   {
     id: 'skild-ai-logo',
@@ -1001,9 +1007,11 @@ const mapImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://www.engineai.com.cn/',
     retrieved: '2026-08-21',
-    width: 945,
-    height: 473,
+    width: 800,
+    height: 400,
     // Official first-party mark fetched from the source page. No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    // Original file SHA-256 2f6e25ab155f8b00740cce2543bdf918bdb4499ffef842e6e770877ba976b75b; saved here at 800 px
+    // wide instead of 945, not cropped or recoloured.
   },
   {
     id: 'robot-era-logo',
@@ -1068,6 +1076,8 @@ const mapImages: SiteImage[] = [
     width: 519,
     height: 160,
     // Official first-party mark fetched from the source page. No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    // Original file SHA-256 e4bbdd82cf0fca94e6ff8e5927ddffe081b7fdf1c70f6a4ebdf3b732400e1f59; saved here at the same
+    // size with fewer bytes, not cropped or recoloured.
   },
   {
     id: 'kepler-robot-logo',
@@ -1080,9 +1090,11 @@ const mapImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://gotokepler.com/',
     retrieved: '2026-08-21',
-    width: 3065,
-    height: 3066,
+    width: 800,
+    height: 800,
     // Official first-party mark fetched from the source page. No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    // Original file SHA-256 a7b25f1c66388042e2bad12eb2cb96e40e74292a0af6c51fa873b2358b38698d; saved here at 800 px
+    // wide instead of 3,065, not cropped or recoloured.
   },
   {
     id: 'limx-dynamics-logo',
@@ -1270,6 +1282,8 @@ const mapImages: SiteImage[] = [
     width: 752,
     height: 216,
     // Official first-party mark fetched from the source page. No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    // Original file SHA-256 6495996b5ac0c095751820c70800957812e428e83f15d9767f189406f9e99a16; saved here at the same
+    // size with fewer bytes, not cropped or recoloured.
   },
   {
     id: 'carbon-robotics-logo',
@@ -1527,6 +1541,8 @@ const mapImages: SiteImage[] = [
     width: 797,
     height: 240,
     // Official first-party mark fetched from the source page. No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    // Original file SHA-256 60e53357da59e15d21a8263208ead3447377c06d237c70ae59a3d256c3bf4ab8; saved here at the same
+    // size with fewer bytes, not cropped or recoloured.
   },
   {
     id: 'sanhua-logo',
@@ -1542,6 +1558,8 @@ const mapImages: SiteImage[] = [
     width: 96,
     height: 96,
     // Official first-party mark fetched from the source page. No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    // Original file SHA-256 0aac0945e8f059ee33a25d3415440ba3d655f79d662d78232aaac207a6bac60e; saved here at the same
+    // size with fewer bytes, not cropped or recoloured.
   },
   {
     id: 'shadow-robot-logo',
@@ -1728,6 +1746,8 @@ const mapImages: SiteImage[] = [
     width: 774,
     height: 111,
     // Official first-party mark fetched from the source page. No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    // Original file SHA-256 f2d13ed0347a84ca8e1234814d80a85d33f660db8b87d38ddc62ba05c101cbfc; saved here at the same
+    // size with fewer bytes, not cropped or recoloured.
   },
   {
     id: 'paxini-logo',
@@ -1740,9 +1760,11 @@ const mapImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://www.paxini.com/cn/',
     retrieved: '2026-08-21',
-    width: 1731,
-    height: 477,
+    width: 800,
+    height: 220,
     // Official first-party mark fetched from the source page. No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    // Original file SHA-256 b2a88d6738e47e51b707c39cf62ad9376b515521036d688d6699f957e5ff4d66; saved here at 800 px
+    // wide instead of 1,731, not cropped or recoloured.
   },
   {
     id: 'miso-robotics-logo',
@@ -1830,12 +1852,13 @@ const mapImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://foxrobotics.com/',
     retrieved: '2026-10-19',
-    width: 3167,
-    height: 1342,
+    width: 800,
+    height: 339,
     // Official mark: the one-colour header logo, https://foxrobotics.com/hubfs/fox-logo-wht.png; it replaces a file
-    // whose type sat on an opaque white panel. File SHA-256
-    // 21fb2728292a852d655f42c0e1ddaec449b99acb1743441105516dabf6327561, retrieved 2026-10-19. No reuse grant named;
-    // recorded as unlicensed rather than inventing a Commons licence.
+    // whose type sat on an opaque white panel. Original file SHA-256
+    // 21fb2728292a852d655f42c0e1ddaec449b99acb1743441105516dabf6327561, retrieved 2026-10-19; saved here at 800 px
+    // wide instead of 3,167, not cropped or recoloured. No reuse grant named; recorded as unlicensed rather than
+    // inventing a Commons licence.
   },
   {
     id: 'zebra-robotics-automation-logo',
@@ -1986,12 +2009,13 @@ const mapImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://www.geekplus.com/en',
     retrieved: '2026-11-12',
-    width: 2492,
-    height: 946,
+    width: 800,
+    height: 304,
     // Official mark: the header logo of https://www.geekplus.com/en, the transparent file
-    // https://www.geekplus.com/hubfs/geek+%20logo%20transparent-1.png saved unchanged. File SHA-256
-    // e7c67ccf575f93123e8844912ee9b85f2314da05775ff4840315bad4edb1dee8, retrieved 2026-11-12. No reuse grant named;
-    // recorded as unlicensed rather than inventing a Commons licence.
+    // https://www.geekplus.com/hubfs/geek+%20logo%20transparent-1.png. Original file SHA-256
+    // e7c67ccf575f93123e8844912ee9b85f2314da05775ff4840315bad4edb1dee8, retrieved 2026-11-12; saved here at 800 px
+    // wide instead of 2,492, not cropped or recoloured. No reuse grant named; recorded as unlicensed rather than
+    // inventing a Commons licence.
   },
   {
     id: 'robco-logo',
@@ -2090,11 +2114,12 @@ const mapImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://media.brand.dev/89dc02d2-670e-4ada-a747-74cf5e9313e4.png',
     retrieved: '2026-11-14',
-    width: 1005,
-    height: 219,
-    // Official mark: the logo Brand.dev records for globusmedical.com, fetched from its file URL above and saved
-    // unchanged. File SHA-256 867ca1a508e756fb4a23b0fab4aa91fb4c7d939d42312b26ae820cb68d2f1e58, retrieved 2026-11-14.
-    // No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    width: 800,
+    height: 174,
+    // Official mark: the logo Brand.dev records for globusmedical.com, fetched from its file URL above. Original file
+    // SHA-256 867ca1a508e756fb4a23b0fab4aa91fb4c7d939d42312b26ae820cb68d2f1e58, retrieved 2026-11-14; saved here at
+    // 800 px wide instead of 1,005, not cropped or recoloured. No reuse grant named; recorded as unlicensed rather
+    // than inventing a Commons licence.
   },
   {
     id: 'lifeward-logo',
@@ -2124,11 +2149,12 @@ const mapImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://media.brand.dev/2c8497bb-cd12-4cd9-88e9-be6cd1e20a17.png',
     retrieved: '2026-11-14',
-    width: 1251,
-    height: 320,
-    // Official mark: the logo Brand.dev records for myomo.com, fetched from its file URL above and saved
-    // unchanged. File SHA-256 4d0b3f2559b8531016e72868c0073193db66585d96fd8ef7950e76c5dfeb8f5d, retrieved 2026-11-14.
-    // No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    width: 800,
+    height: 205,
+    // Official mark: the logo Brand.dev records for myomo.com, fetched from its file URL above. Original file SHA-256
+    // 4d0b3f2559b8531016e72868c0073193db66585d96fd8ef7950e76c5dfeb8f5d, retrieved 2026-11-14; saved here at 800 px
+    // wide instead of 1,251, not cropped or recoloured. No reuse grant named; recorded as unlicensed rather than
+    // inventing a Commons licence.
   },
   {
     id: 'alphabet-logo',
@@ -2143,9 +2169,10 @@ const mapImages: SiteImage[] = [
     retrieved: '2026-11-14',
     width: 800,
     height: 194,
-    // Official mark: the logo Brand.dev records for abc.xyz, fetched from its file URL above and saved
-    // unchanged. File SHA-256 fd06ce5686c3f6fd93476ba3551a6caae68364a2c1c7624139565606029ebdda, retrieved 2026-11-14.
-    // No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    // Official mark: the logo Brand.dev records for abc.xyz, fetched from its file URL above. Original file SHA-256
+    // fd06ce5686c3f6fd93476ba3551a6caae68364a2c1c7624139565606029ebdda, retrieved 2026-11-14; saved here at the same
+    // size with fewer bytes, not cropped or recoloured. No reuse grant named; recorded as unlicensed rather than
+    // inventing a Commons licence.
   },
   {
     id: 'teradyne-logo',
@@ -2311,11 +2338,12 @@ const mapImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://media.brand.dev/bc7a13de-f14c-4705-bc59-fd8e362ca542.png',
     retrieved: '2026-11-14',
-    width: 4320,
-    height: 4320,
-    // Official mark: the logo Brand.dev records for kratosdefense.com, fetched from its file URL above and saved
-    // unchanged. File SHA-256 c4980f902a9d2ff2ede8dbe27460bf397686df61668fe9682277d4a07e8e8cd5, retrieved 2026-11-14.
-    // No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    width: 800,
+    height: 800,
+    // Official mark: the logo Brand.dev records for kratosdefense.com, fetched from its file URL above. Original file
+    // SHA-256 c4980f902a9d2ff2ede8dbe27460bf397686df61668fe9682277d4a07e8e8cd5, retrieved 2026-11-14; saved here at
+    // 800 px wide instead of 4,320, not cropped or recoloured. No reuse grant named; recorded as unlicensed rather
+    // than inventing a Commons licence.
   },
   {
     id: 'red-cat-logo',
@@ -2432,9 +2460,10 @@ const mapImages: SiteImage[] = [
     retrieved: '2026-11-14',
     width: 508,
     height: 152,
-    // Official mark: the logo Brand.dev records for guardforceai.com, fetched from its file URL above and saved
-    // unchanged. File SHA-256 f9d16b64eb1ee43cfeb717e7bb383bf1468eaaae08a346596ebddef8a2b8b891, retrieved 2026-11-14.
-    // No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    // Official mark: the logo Brand.dev records for guardforceai.com, fetched from its file URL above. Original file
+    // SHA-256 f9d16b64eb1ee43cfeb717e7bb383bf1468eaaae08a346596ebddef8a2b8b891, retrieved 2026-11-14; saved here at
+    // the same size with fewer bytes, not cropped or recoloured. No reuse grant named; recorded as unlicensed rather
+    // than inventing a Commons licence.
   },
   {
     id: 'xpeng-logo',
@@ -2534,9 +2563,10 @@ const mapImages: SiteImage[] = [
     retrieved: '2026-11-14',
     width: 500,
     height: 173,
-    // Official mark: the logo Brand.dev records for global.yamaha-motor.com, fetched from its file URL above and saved
-    // unchanged. File SHA-256 2b39f04703dce69d0de978cd660e1e5d2aa2de6ad174490b329be55f5d3564f0, retrieved 2026-11-14.
-    // No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    // Official mark: the logo Brand.dev records for global.yamaha-motor.com, fetched from its file URL above. Original
+    // file SHA-256 2b39f04703dce69d0de978cd660e1e5d2aa2de6ad174490b329be55f5d3564f0, retrieved 2026-11-14; saved here
+    // at the same size with fewer bytes, not cropped or recoloured. No reuse grant named; recorded as unlicensed
+    // rather than inventing a Commons licence.
   },
   {
     id: 'nachi-fujikoshi-logo',
@@ -2872,11 +2902,12 @@ const mapImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://media.brand.dev/915a522d-02d3-48b3-8577-bb9104a3743e.png',
     retrieved: '2026-11-14',
-    width: 830,
-    height: 205,
-    // Official mark: the logo Brand.dev records for ldrobot.com, fetched from its file URL above and saved
-    // unchanged. File SHA-256 8e802df8ac8ce7cb55b480c95b5b62db8d0ee9f933c74899482a188cd1665b61, retrieved 2026-11-14.
-    // No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    width: 800,
+    height: 198,
+    // Official mark: the logo Brand.dev records for ldrobot.com, fetched from its file URL above. Original file
+    // SHA-256 8e802df8ac8ce7cb55b480c95b5b62db8d0ee9f933c74899482a188cd1665b61, retrieved 2026-11-14; saved here at
+    // 800 px wide instead of 830, not cropped or recoloured. No reuse grant named; recorded as unlicensed rather than
+    // inventing a Commons licence.
   },
   {
     id: 'uisee-logo',
@@ -2925,9 +2956,10 @@ const mapImages: SiteImage[] = [
     retrieved: '2026-11-14',
     width: 217,
     height: 102,
-    // Official mark: the logo Brand.dev records for laifual.com, fetched from its file URL above and saved
-    // unchanged. File SHA-256 a02bb58a35f3d507ba58398fe3963ad9bb8c46664cda294f3a43df3bf4231a96, retrieved 2026-11-14.
-    // No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    // Official mark: the logo Brand.dev records for laifual.com, fetched from its file URL above. Original file
+    // SHA-256 a02bb58a35f3d507ba58398fe3963ad9bb8c46664cda294f3a43df3bf4231a96, retrieved 2026-11-14; saved here at
+    // the same size with fewer bytes, not cropped or recoloured. No reuse grant named; recorded as unlicensed rather
+    // than inventing a Commons licence.
   },
   {
     id: 'momenta-logo',
@@ -2957,11 +2989,12 @@ const mapImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://media.brand.dev/ad84400a-d4a1-4007-a3d9-5e66dc53e501.png',
     retrieved: '2026-11-14',
-    width: 1336,
-    height: 512,
-    // Official mark: the logo Brand.dev records for mech-mind.com, fetched from its file URL above and saved
-    // unchanged. File SHA-256 515515ab4ab84886e7ba3a6733919568c8a162a6b5351eb66148fe528e1f9a73, retrieved 2026-11-14.
-    // No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    width: 800,
+    height: 307,
+    // Official mark: the logo Brand.dev records for mech-mind.com, fetched from its file URL above. Original file
+    // SHA-256 515515ab4ab84886e7ba3a6733919568c8a162a6b5351eb66148fe528e1f9a73, retrieved 2026-11-14; saved here at
+    // 800 px wide instead of 1,336, not cropped or recoloured. No reuse grant named; recorded as unlicensed rather
+    // than inventing a Commons licence.
   },
   {
     id: 'camsense-logo',
@@ -2991,11 +3024,12 @@ const mapImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://media.brand.dev/a24e140c-99a8-46cb-bf58-d79330db0d95.png',
     retrieved: '2026-11-14',
-    width: 1664,
-    height: 471,
-    // Official mark: the logo Brand.dev records for amicro.com.cn, fetched from its file URL above and saved
-    // unchanged. File SHA-256 b764564b1b1d80d4b8d87ba927d3f85c6564a2ed5e3deca69364df62485e9dcf, retrieved 2026-11-14.
-    // No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    width: 800,
+    height: 226,
+    // Official mark: the logo Brand.dev records for amicro.com.cn, fetched from its file URL above. Original file
+    // SHA-256 b764564b1b1d80d4b8d87ba927d3f85c6564a2ed5e3deca69364df62485e9dcf, retrieved 2026-11-14; saved here at
+    // 800 px wide instead of 1,664, not cropped or recoloured. No reuse grant named; recorded as unlicensed rather
+    // than inventing a Commons licence.
   },
   {
     id: 'cidi-logo',
@@ -3229,11 +3263,12 @@ const mapImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://media.brand.dev/373719b0-14fd-4cb9-99ef-0c5d14b77196.png',
     retrieved: '2026-11-14',
-    width: 840,
-    height: 210,
-    // Official mark: the logo Brand.dev records for amcx.ai, fetched from its file URL above and saved
-    // unchanged. File SHA-256 a350d9b7c43ca8140a79e504b3f9af0580e2d083fd57c022c72508a3246ae323, retrieved 2026-11-14.
-    // No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    width: 800,
+    height: 200,
+    // Official mark: the logo Brand.dev records for amcx.ai, fetched from its file URL above. Original file SHA-256
+    // a350d9b7c43ca8140a79e504b3f9af0580e2d083fd57c022c72508a3246ae323, retrieved 2026-11-14; saved here at 800 px
+    // wide instead of 840, not cropped or recoloured. No reuse grant named; recorded as unlicensed rather than
+    // inventing a Commons licence.
   },
   {
     id: 'kaierda-logo',
@@ -3280,11 +3315,12 @@ const mapImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://media.brand.dev/b78b9a6d-4818-4c06-ad81-fd09e5c2ec1e.png',
     retrieved: '2026-11-14',
-    width: 1949,
-    height: 198,
-    // Official mark: the logo Brand.dev records for eacon.com, fetched from its file URL above and saved
-    // unchanged. File SHA-256 3f9c3f63dd9e95da77e2ca597d9a228a3c6ecc286711286bb71232caa842266d, retrieved 2026-11-14.
-    // No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    width: 800,
+    height: 81,
+    // Official mark: the logo Brand.dev records for eacon.com, fetched from its file URL above. Original file SHA-256
+    // 3f9c3f63dd9e95da77e2ca597d9a228a3c6ecc286711286bb71232caa842266d, retrieved 2026-11-14; saved here at 800 px
+    // wide instead of 1,949, not cropped or recoloured. No reuse grant named; recorded as unlicensed rather than
+    // inventing a Commons licence.
   },
   {
     id: 'excelland-robotics-logo',
@@ -3316,9 +3352,10 @@ const mapImages: SiteImage[] = [
     retrieved: '2026-11-14',
     width: 596,
     height: 78,
-    // Official mark: the logo Brand.dev records for bigwaverobotics.com, fetched from its file URL above and saved
-    // unchanged. File SHA-256 500853dd80e9d447fa06ed5eae1fd12432f234fa7d9386ad8a75030e6652dbf9, retrieved 2026-11-14.
-    // No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    // Official mark: the logo Brand.dev records for bigwaverobotics.com, fetched from its file URL above. Original
+    // file SHA-256 500853dd80e9d447fa06ed5eae1fd12432f234fa7d9386ad8a75030e6652dbf9, retrieved 2026-11-14; saved here
+    // at the same size with fewer bytes, not cropped or recoloured. No reuse grant named; recorded as unlicensed
+    // rather than inventing a Commons licence.
   },
   {
     id: 'onerobotics-logo',
@@ -3542,6 +3579,8 @@ const namedImages: SiteImage[] = [
     retrieved: '2026-11-20',
     width: 255,
     height: 96,
+    // Original file SHA-256 8ca5bd8122dd53d017e5ac4a625679b3f0aa3d876506b7e899af283659be8daf; saved here at the same
+    // size with fewer bytes, not cropped or recoloured.
   },
   {
     id: 'firefly-robotics-logo',
@@ -3556,6 +3595,8 @@ const namedImages: SiteImage[] = [
     retrieved: '2026-11-20',
     width: 675,
     height: 675,
+    // Original file SHA-256 34bd5d35daecc0f8e2276e1dbbcab49fca8c4cb9d0c0235fe1e5404f78591347; saved here at the same
+    // size with fewer bytes, not cropped or recoloured.
   },
   {
     id: 'garuda-aerospace-logo',
@@ -3582,8 +3623,10 @@ const namedImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://avplinternational.com/',
     retrieved: '2026-11-20',
-    width: 3013,
-    height: 704,
+    width: 800,
+    height: 187,
+    // Original file SHA-256 14403f585437f23b5638f1a2f0fc96a5ff045e8c2dc3385ab95443fbe7133dbd; saved here at 800 px
+    // wide instead of 3,013, not cropped or recoloured.
   },
   {
     id: 'wb-electronics-logo',
@@ -3596,8 +3639,10 @@ const namedImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://www.wbgroup.pl/en/wb-electronics/',
     retrieved: '2026-11-20',
-    width: 4023,
-    height: 834,
+    width: 800,
+    height: 166,
+    // Original file SHA-256 bec9e601cb3f616077794b81b7262d8693d05a1226c7f3253e56a38313102452; saved here at 800 px
+    // wide instead of 4,023, not cropped or recoloured.
   },
   {
     id: 'brightai-logo',
@@ -3626,6 +3671,8 @@ const namedImages: SiteImage[] = [
     retrieved: '2026-11-20',
     width: 682,
     height: 223,
+    // Original file SHA-256 69e70a728cff9d90ac5f33f3ff5fe499a278d9066211da89132655b83e86b96c; saved here at the same
+    // size with fewer bytes, not cropped or recoloured.
   },
   {
     id: 'iplusmobot-logo',
@@ -3684,7 +3731,7 @@ const namedImages: SiteImage[] = [
     height: 24,
   },
   {
-    // The issuer PNG was losslessly deinterlaced; all decoded RGBA pixels are identical.
+    // The issuer PNG, 4,881 px wide, was losslessly deinterlaced, then saved here at 800 px wide instead of 4,881, not cropped or recoloured.
     id: 'topstar-logo',
     file: '/images/logos/topstar.png',
     alt: 'Topstar wordmark',
@@ -3695,8 +3742,8 @@ const namedImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://www.topstarmachine.com/',
     retrieved: '2026-11-20',
-    width: 4881,
-    height: 991,
+    width: 800,
+    height: 162,
   },
 
   {
@@ -3744,11 +3791,12 @@ const namedImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://media.brand.dev/e8941572-9a72-402a-b3e7-033d75547ff1.png',
     retrieved: '2026-11-14',
-    width: 2437,
-    height: 434,
-    // Official mark: the logo Brand.dev records for sysmex.com, fetched from its file URL above and saved
-    // unchanged. File SHA-256 89078f84846348cd4492bf3bef401eb91aff2fa9e1d04ab3d7f00377b27ad268, retrieved 2026-11-14.
-    // No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    width: 800,
+    height: 142,
+    // Official mark: the logo Brand.dev records for sysmex.com, fetched from its file URL above. Original file SHA-256
+    // 89078f84846348cd4492bf3bef401eb91aff2fa9e1d04ab3d7f00377b27ad268, retrieved 2026-11-14; saved here at 800 px
+    // wide instead of 2,437, not cropped or recoloured. No reuse grant named; recorded as unlicensed rather than
+    // inventing a Commons licence.
   },
   {
     id: 'tuopu-logo',
@@ -3778,11 +3826,12 @@ const namedImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://media.brand.dev/122e8dfd-6a25-4bdf-92ee-97ae4a71450c.png',
     retrieved: '2026-11-14',
-    width: 828,
-    height: 200,
-    // Official mark: the logo Brand.dev records for leadshine.com, fetched from its file URL above and saved
-    // unchanged. File SHA-256 58bc0adaaa5f2da8a82a410dbe9f5c161fb8df30525fca09aaf30f6ad6397590, retrieved 2026-11-14.
-    // No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    width: 800,
+    height: 193,
+    // Official mark: the logo Brand.dev records for leadshine.com, fetched from its file URL above. Original file
+    // SHA-256 58bc0adaaa5f2da8a82a410dbe9f5c161fb8df30525fca09aaf30f6ad6397590, retrieved 2026-11-14; saved here at
+    // 800 px wide instead of 828, not cropped or recoloured. No reuse grant named; recorded as unlicensed rather than
+    // inventing a Commons licence.
   },
   {
     id: 'cognex-logo',
@@ -3797,9 +3846,10 @@ const namedImages: SiteImage[] = [
     retrieved: '2026-11-14',
     width: 293,
     height: 36,
-    // Official mark: the logo Brand.dev records for cognex.com, fetched from its file URL above and saved
-    // unchanged. File SHA-256 d95ba1d91e6593e489ce4cdaf704bbe9a34d73b0207d31f7fa9509db28a862e2, retrieved 2026-11-14.
-    // No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    // Official mark: the logo Brand.dev records for cognex.com, fetched from its file URL above. Original file SHA-256
+    // d95ba1d91e6593e489ce4cdaf704bbe9a34d73b0207d31f7fa9509db28a862e2, retrieved 2026-11-14; saved here at the same
+    // size with fewer bytes, not cropped or recoloured. No reuse grant named; recorded as unlicensed rather than
+    // inventing a Commons licence.
   },
   {
     id: 'durr-logo',
@@ -3965,11 +4015,12 @@ const namedImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://media.brand.dev/a52ff70f-89d3-4d90-aa40-1e8a69d78399.png',
     retrieved: '2026-11-14',
-    width: 1070,
-    height: 512,
-    // Official mark: the logo Brand.dev records for asirobots.com, fetched from its file URL above and saved
-    // unchanged. File SHA-256 ab5618c413ca01abfd51d6dfde172f79af8d6271d3f395a499d9b733a253882c, retrieved 2026-11-14.
-    // No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    width: 800,
+    height: 383,
+    // Official mark: the logo Brand.dev records for asirobots.com, fetched from its file URL above. Original file
+    // SHA-256 ab5618c413ca01abfd51d6dfde172f79af8d6271d3f395a499d9b733a253882c, retrieved 2026-11-14; saved here at
+    // 800 px wide instead of 1,070, not cropped or recoloured. No reuse grant named; recorded as unlicensed rather
+    // than inventing a Commons licence.
   },
   {
     id: 'gatik-logo',
@@ -3999,11 +4050,12 @@ const namedImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://media.brand.dev/5c413d1f-4f98-4e1f-ba5c-dec61baed3f5.png',
     retrieved: '2026-11-14',
-    width: 915,
-    height: 512,
-    // Official mark: the logo Brand.dev records for lyte.ai, fetched from its file URL above and saved
-    // unchanged. File SHA-256 250a0115a219387f6fc32343c8cf6369662c1458be35fc433571be418b951713, retrieved 2026-11-14.
-    // No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    width: 800,
+    height: 448,
+    // Official mark: the logo Brand.dev records for lyte.ai, fetched from its file URL above. Original file SHA-256
+    // 250a0115a219387f6fc32343c8cf6369662c1458be35fc433571be418b951713, retrieved 2026-11-14; saved here at 800 px
+    // wide instead of 915, not cropped or recoloured. No reuse grant named; recorded as unlicensed rather than
+    // inventing a Commons licence.
   },
   {
     id: 'sima-ai-logo',
@@ -4016,11 +4068,12 @@ const namedImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://media.brand.dev/d2bbaf02-5bee-4502-aabd-1d059fb62432.png',
     retrieved: '2026-11-14',
-    width: 1981,
-    height: 465,
-    // Official mark: the logo Brand.dev records for sima.ai, fetched from its file URL above and saved
-    // unchanged. File SHA-256 c586de04e450e4e3c55537e4ff632a56317001b97a61bdb73a1296714d6bd56c, retrieved 2026-11-14.
-    // No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    width: 800,
+    height: 188,
+    // Official mark: the logo Brand.dev records for sima.ai, fetched from its file URL above. Original file SHA-256
+    // c586de04e450e4e3c55537e4ff632a56317001b97a61bdb73a1296714d6bd56c, retrieved 2026-11-14; saved here at 800 px
+    // wide instead of 1,981, not cropped or recoloured. No reuse grant named; recorded as unlicensed rather than
+    // inventing a Commons licence.
   },
   {
     id: 'mmi-logo',
@@ -4084,11 +4137,12 @@ const namedImages: SiteImage[] = [
     licence: 'unlicensed',
     licenceUrl: 'https://media.brand.dev/96598351-770a-49e5-8736-568256ac62a0.png',
     retrieved: '2026-11-14',
-    width: 2056,
-    height: 512,
-    // Official mark: the logo Brand.dev records for multiplylabs.com, fetched from its file URL above and saved
-    // unchanged. File SHA-256 b5c3c465a350dd33cdb09eae67c9687743a505a2cef2e77d8656aeb03a77ea81, retrieved 2026-11-14.
-    // No reuse grant named; recorded as unlicensed rather than inventing a Commons licence.
+    width: 800,
+    height: 199,
+    // Official mark: the logo Brand.dev records for multiplylabs.com, fetched from its file URL above. Original file
+    // SHA-256 b5c3c465a350dd33cdb09eae67c9687743a505a2cef2e77d8656aeb03a77ea81, retrieved 2026-11-14; saved here at
+    // 800 px wide instead of 2,056, not cropped or recoloured. No reuse grant named; recorded as unlicensed rather
+    // than inventing a Commons licence.
   },
   {
     id: 'mecka-logo',
