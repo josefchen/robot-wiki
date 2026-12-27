@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import matter from 'gray-matter';
 import { COMPANY_BRIEFS } from '../data/company-briefs/index.ts';
-import { COMPANY_BRIEF_MATCH_TERMS, type BriefMatchTerms } from '../data/company-briefs/match-terms.ts';
+import { COMPANY_BRIEF_MATCH_TERMS, type BriefMatchTerms, type CompanyMatchTerms } from '../data/company-briefs/match-terms.ts';
 import { getCitation, type Citation } from '../data/citations.ts';
 import { publishedModules } from '../data/modules.ts';
 import type { CompanyBrief } from '../data/schemas/company-brief.ts';
@@ -138,7 +138,7 @@ export function sentenceEndsWithCitation(sentence: string): boolean {
 
 // ── Articles that cover the company ───────────────────────────────────────
 
-export function briefMatchTerms(slug: string): BriefMatchTerms {
+export function briefMatchTerms(slug: string): CompanyMatchTerms {
   const terms = COMPANY_BRIEF_MATCH_TERMS[slug];
   if (!terms) throw new Error(`${slug}: no match terms in data/company-briefs/match-terms.ts`);
   return terms;

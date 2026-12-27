@@ -55,7 +55,7 @@ every exported figure. The rest needs eyes: capture a page with
   work on the right.
 - Every page but the home page and the explainers opens with one masthead
   (`.sheet-masthead`): the title at one height, then the lead 32 px below it.
-  A page with a parent names it above the title: a guide its domain, a company
+  Only these name a parent above the title: a guide its domain, a company
   profile the company profiles, a weekly edition Robotics by week. Pages sit on
   `.sheet`, a 960 px column. Only the market pages and the playground, which
   need the room, sit on `.sheet-wide`.
@@ -83,8 +83,8 @@ check any claim in one click. In order:
    comes first, then one proof. The prose says what to look for before a
    figure or table appears, and each one makes a point the text does not.
 5. **See also, Linked from, References**: generated, never written by hand.
-   One muted line under See also links the companies the guide names that have
-   a profile.
+   One muted line under See also links the companies with a profile that the
+   guide names and mentions more than once.
 
 - At wide widths a sticky contents rail; on narrow screens a "Contents"
   disclosure under the masthead.
