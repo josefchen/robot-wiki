@@ -1,11 +1,11 @@
 ---
 title: "Cross-Embodiment Learning"
-description: "How one robot policy learns from other robots and from people: shared action formats, human video, image edits and latent actions."
+description: "Can recordings from one robot arm teach another? What must be converted, what it cost in tests, which models to download and where transfer fails."
 domain: manipulation
 slug: cross-embodiment
 order: 11
 status: published
-lastReviewed: "2026-12-24"
+lastReviewed: "2026-12-27"
 citations:
   - legato-2025
   - aloha-2-2024
@@ -58,9 +58,31 @@ citations:
   - bridgedata-v2-2023
   - pi05-2025
   - libero-2023
+  - action-field-policy-2026
+  - pi07-2026
+  - openpi-blog-2025
+  - lerobot-action-representations-2026
+  - openvla-data-transforms-2024
+  - openpi-norm-stats-2026
+  - openvla-readme-2026
+  - inspect-robots-so101-repo
+  - inspect-robots-rig-reference-2026
+  - bridgedata-v2-project-page
+  - cc-by-4-0-deed
+  - octo-mit-license-2023
+  - praxis-1-license-2026
+  - octo-repo-2024
+  - lerobot-xvla-docs-2026
+  - x-vla-repo-2026
+  - lap-repo-2026
+  - crossformer-repo-2024
+  - hpt-repo-2024
+  - open-x-embodiment-repo-2023
+  - legato-appendix-2025
 seeAlso:
+  - "manipulation/action-spaces"
+  - "frontier/generalization"
   - "data-hardware/teleop-rigs"
-  - "frontier/dexterity"
   - "data-hardware/data-bottleneck"
 ---
 
@@ -68,122 +90,160 @@ import { HandMotionShare } from '@/components/interactive/hand-motion-share';
 
 import { CrossEmbodimentStrategies } from '@/components/interactive/cross-embodiment-strategies';
 
-<Term id="cross-embodiment">Cross-embodiment learning</Term> trains one policy on data from robots with different joints, controls and cameras, or from people, and transfers it to new bodies. Open X-Embodiment pooled data from 22 robot types <Cite id="open-x-embodiment-2023" />. Human video adds a body whose actions must be estimated <Cite id="egoscale-2026" />.
+<Term id="cross-embodiment">Cross-embodiment learning</Term> trains one policy on data from robots with different joints, controls and cameras, or from people, and transfers it to new bodies. It can work between two arms, at a cost. In one test a policy placed a ring in 37 of 50 tries on the arm it learned from and 31 of 50 on another <Cite id="action-field-policy-2026" />.
 
-<Image id="open-x-embodiment-overview-2023" />
+<span id="what-transferred-from-a-ground-robot-to-a-quadcopter" />
+<span id="ground-robot-waypoints-flew-a-quadcopter" />
+
+## Can recordings from one arm teach another?
+
+Yes, once they are converted. Simple tasks have carried over with no recordings from the new arm; folding a towel needed some <Cite id="lap-2026" />. Each row is its authors' own test on different tasks, so the rows cannot be ranked.
+
+<RowComparison>
+
+| Policy and new robot | Recordings of the task on the new robot | Result |
+| --- | --- | --- |
+| Policy taught on an xArm7, run on a Dobot CR5A | None, but calibration and a model of its body | 31 of 50 ring placements, against 37 of 50 on the xArm7 <Cite id="action-field-policy-2026" /> |
+| Policy taught with the handheld UMI gripper, run on a Franka FR2 | None | 18 of 20 cup placements; the other two hit a joint limit <Cite id="umi-2024" /> |
+| RT-2-X, on skills recorded only with another arm, run on a Google robot | None | 75.8%, against 27.3% for RT-2, trained without the pooled data <Cite id="open-x-embodiment-2023" /> |
+| LAP, which writes moves as words, on three single-arm robots it had never seen | None | Over 50% on average on simple tasks, about twice the strongest earlier <Term id="vision-language-action-model">VLAs</Term> <Cite id="lap-2026" /> |
+| CIALLO, which adapts from one recording of 10 seconds or less, on two real arms | 20 demonstrations per task | 76.7%, against 70.0% for fully fine-tuned π0 <Cite id="ciallo-2026" /> |
+| π0.7 on a two-armed UR5e | None of folding | Folded shirts in 80% of tries with generated goal pictures; expert operators new to the task managed 80.6% <Cite id="pi07-2026" /> |
+| CrossFormer's route-following, from wheeled robots to a Tello quadcopter | None | Flew by the same two-dimensional waypoints, with its height held fixed <Cite id="crossformer-2024" /> |
+
+</RowComparison>
+
+For scale, Physical Intelligence found 1 to 20 hours of recordings enough to adapt π0 to various tasks <Cite id="openpi-blog-2025" />. [Generalization](/frontier/generalization/) lists more transfers.
+
+<span id="relative-motion-links-robot-and-human-hands" />
+<span id="image-edits-make-robots-look-alike" />
+
+## What has to be converted?
+
+Motion comes first. Joint angles that suit one arm put a differently built arm's hand in the wrong place, while the path of the hand can be shared. The figure sends the same stroke both ways.
+
+<HandMotionShare className="my-6" />
+
+| Part of the recording | How recordings differ | What converting takes |
+| --- | --- | --- |
+| Arm motion | Joint angles belong to one body | LeRobot turns joint angles into gripper poses and back, given a model file (URDF) of the arm; its worked example is the SO-100 <Cite id="lerobot-action-representations-2026" /> |
+| Meaning of each number | Seven values can be absolute positions, relative positions or velocities <Cite id="open-x-embodiment-2023" /> | One [action space](/manipulation/action-spaces/) for all the data |
+| Gripper | Closed is 1 in LIBERO and 0 in OpenVLA <Cite id="openvla-data-transforms-2024" /> | One sign for closed |
+| Speed | DROID runs at 15 steps a second, UR5e and Franka arms in openpi at 20, ALOHA at 50 <Cite id="openpi-norm-stats-2026" /> | The [frame rate](/data-hardware/robot-data-formats/#six-mistakes-train-without-an-error) of each source |
+| Scaling statistics | openpi's fit only data with the same action definitions <Cite id="openpi-norm-stats-2026" /> | In LeRobot, separate ones for relative actions <Cite id="lerobot-action-representations-2026" /> |
+| Camera and gripper shape | UMI needs a matching pair on the new arm, which must also reach the recorded poses <Cite id="umi-2024" /> | The same hardware, or edited images |
+| How the robot looks | Policies see a different arm | Mirage swaps the new robot for a familiar one in live images <Cite id="mirage-2024" />; Shadow covers it with a composite mask <Cite id="shadow-2025" />; RoVi-Aug trains on synthesized robots and views, for up to 30% higher success <Cite id="rovi-aug-2024" /> |
+
+The chosen model decides the target format. openpi's π0 base models, for example, expect joint angles in fixed positions <Cite id="openpi-norm-stats-2026" />.
+
+As a first check, OpenVLA's authors advise replaying a recorded demonstration on the robot <Cite id="openvla-readme-2026" />. That moves a real arm, so begin with one slow move <Cite id="inspect-robots-so101-repo" />, an emergency stop within reach <Cite id="inspect-robots-rig-reference-2026" /> and [people out of the way](/frontier/safety-and-assurance/).
+
+## What did RT-X gain from pooling robots?
+
+<Term id="open-x-embodiment">Open X-Embodiment</Term> (OXE, 2023) merged 60 datasets from 34 labs: over a million real episodes from 22 kinds of robot, nine of which trained the RT-X models. RT-1-X beat each lab's own model on four of five small datasets, with 50% higher mean success <Cite id="open-x-embodiment-2023" />.
+
+The mixture matters too. Moritz Reuss called OXE "mostly low-quality data" in 2025 <Cite id="oxe-quality-critique-2026" />. Re-Mix's learned dataset weights beat weighting by size by 38% on average <Cite id="remix-2024" />. In TRI's study of 89 policies, training across robots improved results in new conditions and tasks <Cite id="lbm-cotraining-2026" />.
+
+Open datasets such as DROID <Cite id="droid-2024" /> and BridgeData V2 <Cite id="bridgedata-v2-2023" /> make up 9.1% of π0's training steps, beside its maker's own 10,000 hours <Cite id="pi0-2024" />. Both are under CC BY 4.0 <Cite id="droid-2024" /> <Cite id="bridgedata-v2-project-page" />, which allows commercial use with credit <Cite id="cc-by-4-0-deed" />.
+
+<span id="one-action-format-for-many-bodies" />
+
+## Which cross-embodiment models can be downloaded?
+
+All six below can. MIT and Apache 2.0 let a company use, change and sell the code if it keeps the license notice <Cite id="octo-mit-license-2023" />; Apache also asks for a note in changed files <Cite id="praxis-1-license-2026" />. The weights' own download pages may add terms.
+
+| Model | How it shares actions | Size | Code license |
+| --- | --- | --- | --- |
+| Octo <Cite id="octo-2024" /> | One hand-motion format across 25 OXE datasets, small heads for new robots | 27M or 93M <Cite id="octo-repo-2024" /> | MIT <Cite id="octo-mit-license-2023" /> |
+| X-VLA <Cite id="x-vla-2025" /> | A learned prompt per data source tells the model which robot it is reading | 0.9B; also in LeRobot <Cite id="lerobot-xvla-docs-2026" /> | Apache 2.0 <Cite id="x-vla-repo-2026" /> |
+| LAP <Cite id="lap-2026" /> | Low-level actions as words | 3B, built on openpi <Cite id="lap-repo-2026" /> | Apache 2.0 <Cite id="lap-repo-2026" /> |
+| CrossFormer <Cite id="crossformer-2024" /> | Four sets of output weights for different kinds of movement; ground and aerial navigation share one | 130M <Cite id="crossformer-repo-2024" /> | MIT <Cite id="crossformer-repo-2024" /> |
+| HPT <Cite id="hpt-2024" /> | Maps each robot's sensors to a few shared tokens, across 52 datasets | 3.1M to 226.8M <Cite id="hpt-repo-2024" /> | MIT <Cite id="hpt-repo-2024" /> |
+| RT-1-X <Cite id="open-x-embodiment-2023" /> | Seven values per move, with different meanings across datasets | Not stated | Apache 2.0 <Cite id="open-x-embodiment-repo-2023" /> |
+
+[VLA models](/manipulation/vla-models/#which-vla-model-should-a-new-project-start-from) compares π0, π0.5 and GR00T N1.7. π0 fills unused joint slots with zeros, up to the largest robot's 18 values <Cite id="pi0-2024" />. The figure compares that with two other ways to share one list of actions.
 
 <CrossEmbodimentStrategies className="my-6" />
-
-<div className="my-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-  <Stat label="π0 robot data" value="10K hours" note="7 configurations, 68 tasks; additional public data is separate" accent />
-  <Stat label="Open X-Embodiment" value="22 embodiments" note="RT-X experiments used nine, not all 22" />
-  <Stat label="GR00T 2 human video" value="402,730 h" note="First-person pretraining video, beside 23,500 h of robot teleoperation; NVIDIA, Nov 2026" />
-  <Stat label="gain from human data" value="about 2×" note="Physical Intelligence; four scenarios seen only in human data" />
-</div>
 
 ## How LEGATO works
 
 LEGATO shares a tool instead of a body. A person holds a gripper with two cameras and puts a cup on a shelf; later the robot holds the same tool. The policy reads the images and its recent commands, then outputs the gripper's motion and when to open or close it. Each robot gets its own handle, and a controller solves [inverse kinematics](/classical/kinematics/#inverse-kinematics-has-many-answers-or-none) for its joints <Cite id="legato-2025" />.
 
-| Panda arm, trained on human demonstrations | Successes |
+| From a person to a real Panda arm | Successes |
 | --- | --- |
 | Close a lid | 16 of 20 <Cite id="legato-2025" /> |
 | Put a cup on a shelf | 13 of 20 |
 | Put a ladle away | 14 of 20 |
 
-In simulation, with 150 teleoperated lid-closing demonstrations per robot, the Panda and Google Robot policies each did better on another body than on their own <Cite id="legato-2025" />.
+The robot-to-robot test ran in simulation. Taught with 150 lid-closing demonstrations each, the Panda and Google Robot policies did better on another body than on their own <Cite id="legato-2025" />. LEGATO's training rule lowers success on the training body and raises it on others. Taught with a free-floating gripper, it closed the lid in about 76% of 50 tries with that gripper and 80 to 96% on four robots. Shelving a cup went from 84% to between 48 and 88% <Cite id="legato-appendix-2025" />.
 
-## Human video now outweighs robot data
+<span id="motion-transfer-one-checkpoint-three-robots" />
 
-[GR00T](/manipulation/nvidia-gr00t/) 2's pretraining mix <Cite id="gr00t-2-2026" />:
+## How do Gemini and GR00T move between bodies?
 
-| Source | Hours |
+| Model | How it moves between bodies |
 | --- | --- |
-| First-person human video | 402,730, filtered from the million-hour Human-1M, of which 100,000 hours are open <Cite id="human-1m-100k-2026" /> |
-| Robot teleoperation | 23,500 |
-| Handheld UMI gripper <Cite id="umi-2024" /> | 10,184 |
+| [Gemini Robotics](/manipulation/gemini-robotics/) 1.5 | One model for ALOHA 2 <Cite id="aloha-2-2024" />, a two-armed Franka and the Apollo humanoid. Its Motion Transfer recipe helps on tasks shown only on another robot, less so for Apollo <Cite id="gemini-robotics-15-2025" />. DeepMind says tasks shown only on ALOHA 2 "just work" on the other two <Cite id="gemini-robotics-15-blog-2025" /> |
+| Gemini Robotics On-Device | Trained only for ALOHA robots, then adapted to the Franka and Apollo <Cite id="gemini-robotics-on-device-2025" />. DeepMind says version 2 adapts to a new two-armed robot within hours, typically from under 200 examples <Cite id="gemini-robotics-2-2026" /> |
+| Gemini Robotics 2.5 | 96% on Apollo 2 kitting tasks in a proof of concept at Mercedes-Benz, DeepMind reports <Cite id="gemini-robotics-2-5-2026" /> |
+| [GR00T](/manipulation/nvidia-gr00t/) N1 to N1.7 | N1 used an encoder for each body <Cite id="gr00t-n1-2025" />. N1.6 moved most bodies to actions relative to the current pose, which NVIDIA says are smoother and more accurate <Cite id="gr00t-n1-6-2025" />. N1.7, which can be downloaded, shares relative hand motion between people and robots <Cite id="isaac-gr00t-repo-2026" /> |
 
-Open datasets such as DROID <Cite id="droid-2024" /> and Bridge <Cite id="bridgedata-v2-2023" /> make up 9.1% of π0's training timesteps, beside its own 10,000 hours <Cite id="pi0-2024" />.
+<span id="human-video-now-outweighs-robot-data" />
+<span id="recipes-for-learning-from-people" />
+<span id="human-data-can-replace-many-robot-demonstrations" />
 
-[Data quality](/data-hardware/data-bottleneck/) varies. Moritz Reuss called Open X-Embodiment "mostly low-quality data" in 2025 <Cite id="oxe-quality-critique-2026" />. Re-Mix learns a dataset mixture that beats size-proportional sampling by 38% on average <Cite id="remix-2024" />. In TRI's study of 89 policies, co-training across robots improved generalization to new conditions and tasks <Cite id="lbm-cotraining-2026" />.
+## Can human video stand in for robot recordings?
 
-## One action format for many bodies
-
-A gripper and a humanoid hand need different commands. π0 pads every action to the largest robot's 18 dimensions <Cite id="pi0-2024" />.
-
-| Model | How it shares actions |
-| --- | --- |
-| Octo <Cite id="octo-2024" /> | One hand-motion format across 25 <Term id="open-x-embodiment">OXE</Term> datasets, small heads for new robots |
-| CrossFormer <Cite id="crossformer-2024" /> | Four sets of output weights for different kinds of movement; ground and aerial navigation share one |
-| HPT <Cite id="hpt-2024" /> | Maps each robot's sensors to a few shared tokens, across 52 datasets |
-| X-VLA <Cite id="x-vla-2025" /> | A learned prompt per data source tells the model which robot it is reading |
-| LAP <Cite id="lap-2026" /> | Low-level actions as words: over 50% average zero-shot success on unseen robots, about twice the strongest prior <Term id="vision-language-action-model">VLAs</Term> |
-| CIALLO <Cite id="ciallo-2026" /> | Adapts from one recording of 10 seconds or less; beat fully fine-tuned π0 on two real arms, 76.7% to 70.0%, with 20 demonstrations per task |
-
-Without fine-tuning, five released VLA checkpoints scored zero on LAP's three unseen single-arm robots, so its twofold lead is over models its authors retrained. The tasks were simple; for harder ones, such as folding a towel, LAP itself still needed fine-tuning <Cite id="lap-2026" />.
-
-<span id="what-transferred-from-a-ground-robot-to-a-quadcopter" />
-
-### Ground-robot waypoints flew a quadcopter
-
-CrossFormer's wheeled robot followed routes by predicting a point on the ground ahead. A Tello quadcopter received the same two-dimensional waypoints with its height held fixed. With no quadcopter training data, the policy reused its navigation inputs and outputs on the new body <Cite id="crossformer-2024" />.
-
-## Motion Transfer: one checkpoint, three robots
-
-[Gemini Robotics](/manipulation/gemini-robotics/) 1.5 is one checkpoint trained on web data, ALOHA 2 <Cite id="aloha-2-2024" />, a two-armed Franka and Apptronik's Apollo humanoid. Its Motion Transfer recipe helps on tasks shown only on another robot, less so for Apollo <Cite id="gemini-robotics-15-2025" />. DeepMind says tasks demonstrated only on ALOHA 2 "just work" on the other two <Cite id="gemini-robotics-15-blog-2025" />.
-
-On-Device, trained only for ALOHA robots, was adapted to the Franka and Apollo <Cite id="gemini-robotics-on-device-2025" />. DeepMind says On-Device 2 adapts to a new two-armed robot within hours, typically from under 200 examples <Cite id="gemini-robotics-2-2026" />. Gemini Robotics 2.5 reports 96% on Apollo 2 kitting tasks in a proof of concept at Mercedes-Benz <Cite id="gemini-robotics-2-5-2026" />.
-
-## Relative motion links robot and human hands
-
-GR00T N1 used body-specific encoders <Cite id="gr00t-n1-2025" />. GR00T N1.6 uses state-relative actions for most bodies, which NVIDIA says makes motion smoother and more accurate <Cite id="gr00t-n1-6-2025" />. N1.7 shares relative <Term id="end-effector">end-effector</Term> motion between humans and robots <Cite id="isaac-gr00t-repo-2026" />.
-
-<HandMotionShare className="my-6" />
-
-<Image id="egoscale-human-to-robot-2026" />
-
-EgoScale <Term id="retargeting">retargets</Term> 21 human hand keypoints to the 22-joint Sharpa hand <Cite id="egoscale-2026" />. Morphometric Imitation retargets human hand-object interactions to robots with different [hand shapes](/frontier/dexterity/) and refines them with residual RL. It reached 89.3% zero-shot success on the Sharpa hand over 300 real trials <Cite id="morphometric-imitation-2026" />.
-
-## Image edits make robots look alike
-
-Mirage edits camera images in real time to replace a new robot with a familiar one <Cite id="mirage-2024" />. RoVi-Aug synthesizes other robots and camera views, improving success by up to 30% when co-trained <Cite id="rovi-aug-2024" />. Shadow replaces the robot with a composite segmentation mask <Cite id="shadow-2025" />.
-
-## Latent actions need no robot labels
-
-A latent action is a learned code for the change between two video frames. LAPA pretrains a VLA on latent actions before fine-tuning on robot data, and transfers positively even when pretrained only on human video <Cite id="lapa-2025" />.
-
-| Model | Result |
-| --- | --- |
-| Multi-view latent action model <Cite id="multiview-lam-2026" /> | A second camera beat four extra embodiments in simulation; human-hand demonstrations added 20 points on hardware, over 850 rollouts |
-| Latent Action Diffusion <Cite id="latent-action-diffusion-2025" /> | Aligns human-hand, robot-hand and gripper actions |
-| LAC-WM <Cite id="lac-wm-2026" /> | A world model on shared latent actions picks a VLA's chunks: 92.0% on five unseen simulated LIBERO tasks <Cite id="libero-2023" />, against 82.4% with explicit actions |
-
-## Recipes for learning from people
-
-EgoMimic used the same model of glasses for the human view and the robot's main camera. It learned from tracked hand positions and robot end-effector positions <Cite id="egomimic-2024" />. Physical Intelligence co-trained π0.5 <Cite id="pi05-2025" /> on human data, with 3D hand positions as actions, and task-relevant robot data. It reports about twice the performance on four tests where the home, objects or task appeared only in the human data <Cite id="pi-human-to-robot-2025" /> <Cite id="human-to-robot-emergence-2025" />.
+In part. It can cut the robot recordings a task needs, and Phantom used none. Most systems below still added some. Video does not record actions, so they must be estimated <Cite id="egoscale-2026" />.
 
 <Image id="phantom-human-video-robot-2025" />
 
-EgoScale works best with a stage on aligned human and robot data between human-video pretraining and robot post-training <Cite id="egoscale-2026" />.
+<RowComparison>
 
-| Recipe | Result |
+| System | How it uses people | Result, by its makers |
+| --- | --- | --- |
+| Phantom <Cite id="phantom-2025" /> | Paints out the human arm and overlays a rendered robot | Up to 92% success with no robot data |
+| Masquerade <Cite id="masquerade-2026" /> | Turns everyday human video into robot video, plus 50 [robot demonstrations](/data-hardware/teleop-rigs/) per task | 5 to 6 times the baselines |
+| π0.5 <Cite id="pi05-2025" /> with human data <Cite id="human-to-robot-emergence-2025" /> | 3D hand positions as actions, plus task-relevant robot data | About twice the performance on four tests where the home, objects or task appeared only in human data <Cite id="pi-human-to-robot-2025" /> |
+| GEN-1 <Cite id="generalist-gen1-2026" /> | Over half a million hours from wearables | Adapts with about one hour of robot data for each task shown |
+| Helix 2.5 <Cite id="helix-2-5-2026" /> | Human-video pretraining, same task fine-tuning | From 9% to 56% in 30 unseen homes |
+| GR00T 2 <Cite id="gr00t-2-2026" /> | 402,730 hours of first-person video, 23,500 of robot teleoperation and 10,184 from UMI grippers; the video was filtered from the million-hour Human-1M, with 100,000 hours open <Cite id="human-1m-100k-2026" /> | Shown the task only by people in gloves, a robot lined a funnel in 65% of tries. Shown only by a UMI gripper, a YAM arm sorted 86% of objects, against 28% for GR00T 1.7 and 0% for π0.5. Both policies also trained on other tasks on their own robot |
+| EgoScale <Cite id="egoscale-2026" /> | <Term id="retargeting">Retargets</Term> 21 hand points to the 22-joint Sharpa hand | Works best with a middle stage on matched human and robot data |
+| Morphometric Imitation <Cite id="morphometric-imitation-2026" /> | Retargets hand-object motion to other [hand shapes](/frontier/dexterity/), then refines it with RL | 89.3% on the Sharpa hand over 300 real tries |
+| EgoMimic <Cite id="egomimic-2024" /> | Tracked hand positions, with the same glasses for the human view and the robot's main camera | Shirt folding rose from 73% to 88% over 40 tries |
+| EgoBridge <Cite id="egobridge-2025" /> | Aligns human and robot representations | 7 to 44 points higher on real robots |
+| EgoLAP <Cite id="egolap-2026" /> | Describes human and robot motion in the same words | 80.1% mean task progress on two-armed YAM robots |
+| Open-HumanWAM <Cite id="open-humanwam-2026" /> | 50,000 hours of first-person video | Simulated success rises log-linearly with hours |
+
+</RowComparison>
+
+H-RDT takes a similar route: it adapts a human-video model to robots through modular action layers <Cite id="h-rdt-2025" />.
+
+<Image id="egoscale-human-to-robot-2026" />
+
+## Latent actions need no robot labels
+
+A latent action is a learned code for the change between two video frames.
+
+| Model | Result |
 | --- | --- |
-| H-RDT <Cite id="h-rdt-2025" /> | Adapts a human-video model through modular action layers |
-| EgoBridge <Cite id="egobridge-2025" /> | Aligns human and robot representations: gains of 7 to 44 points in real-robot success |
-| Open-HumanWAM <Cite id="open-humanwam-2026" /> | 50,000 hours of first-person video; simulated success rises log-linearly with hours |
-| EgoLAP <Cite id="egolap-2026" /> | Shared language-action chain for human and robot trajectories: 80.1% mean task progress on two-armed YAM robots |
+| LAPA <Cite id="lapa-2025" /> | Pretrains a VLA on latent actions, then fine-tunes on robot data; helps even when pretrained only on human video |
+| Multi-view latent action model <Cite id="multiview-lam-2026" /> | Human-hand demonstrations added 20 points on hardware, over 850 tries |
+| Latent Action Diffusion <Cite id="latent-action-diffusion-2025" /> | Aligns human-hand, robot-hand and gripper actions |
+| LAC-WM <Cite id="lac-wm-2026" /> | A world model on shared latent actions picks a VLA's chunks: 92.0% on five unseen simulated LIBERO tasks <Cite id="libero-2023" />, against 82.4% with explicit actions |
 
-## Human data can replace many robot demonstrations
+## Where does transfer fail?
 
-| System | Result |
+| What goes wrong | Evidence |
 | --- | --- |
-| Phantom <Cite id="phantom-2025" /> | No robot data: paints out the human arm, overlays a rendered robot, up to 92% zero-shot success |
-| Masquerade <Cite id="masquerade-2026" /> | Everyday human video turned into robot video, plus 50 [robot demonstrations](/data-hardware/teleop-rigs/) per task: 5 to 6 times the baselines |
-| Helix 2.5 <Cite id="helix-2-5-2026" /> | With the same task fine-tuning, Index human-video pretraining lifted success in 30 unseen homes from 9% to 56%, per Figure |
-| GEN-1 <Cite id="generalist-gen1-2026" /> | Pretrains on over half a million hours from wearables alone, then adapts with about one hour of robot data for each task shown, per Generalist |
+| The model has no data from the new arm | Five released VLA models scored zero on LAP's three unseen arms, so LAP's lead is over models its authors retrained <Cite id="lap-2026" /> |
+| The task gets harder | LAP itself needed fine-tuning to fold a towel <Cite id="lap-2026" /> |
+| One key source is missing | RT-2-X fell from 75.8% to 42.8% without BridgeData <Cite id="open-x-embodiment-2023" /> |
+| The new arm cannot reach | Both UMI failures on the Franka were a joint limit <Cite id="umi-2024" /> |
+| The body is very different | Motion Transfer helped the Apollo humanoid less than the two-armed robots <Cite id="gemini-robotics-15-2025" /> |
 
-In GR00T 2 tests, a two-handed robot shown the task only by people wearing gloves lined a funnel with filter paper in 65% of attempts. A YAM arm whose sorting demonstrations came only from a handheld UMI gripper sorted 86% of conveyor objects. Both policies also trained on data from their own robot, with no demonstrations of these tasks. The same sorting test gave 28% for GR00T 1.7 and 0% for π0.5 <Cite id="gr00t-2-2026" />.
+<span id="more-bodies-beat-more-data-per-body" />
 
-## More bodies beat more data per body
+## In simulated walkers, more bodies beat more data per body
 
-Across about 1,000 generated walking bodies, adding bodies generalized more broadly than adding data per body <Cite id="embodiment-scaling-2025" />. [Skild](/companies/skild-ai/) reported training on 100,000 simulated robots and testing zero-shot on new ones <Cite id="skild-omni-bodied-2025" />. It says its Steel solver simulates mixed bodies and tasks at 9.2 to 13.0 times the peak throughput of PhysX <Cite id="skild-steel-2026" />.
+Across about 1,000 generated walking bodies, adding bodies generalized more broadly than adding data per body <Cite id="embodiment-scaling-2025" />. Another simulated test, of latent actions, points the other way: a second camera helped more than four extra robots <Cite id="multiview-lam-2026" />. [Skild](/companies/skild-ai/) reports training on 100,000 simulated robots and testing on new ones <Cite id="skild-omni-bodied-2025" />. It says its Steel simulator runs mixed bodies at 9.2 to 13.0 times the peak speed of PhysX <Cite id="skild-steel-2026" />.
