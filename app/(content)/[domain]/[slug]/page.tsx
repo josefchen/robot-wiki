@@ -9,13 +9,14 @@ import { ARTICLE_END_HEADINGS, ARTICLE_START_ID, articleOutline } from '@/lib/ar
 import { ArticleEnd } from '@/components/article/article-end';
 import { CiteGuide } from '@/components/article/cite-guide';
 import { MathStylesheet } from '@/components/article/math-stylesheet';
-import { LinkedFrom, SeeAlso } from '@/components/article/article-links';
+import { CompaniesInGuide, LinkedFrom, SeeAlso } from '@/components/article/article-links';
 import { Breadcrumbs, breadcrumbJsonLd } from '@/components/article/breadcrumbs';
 import { References } from '@/components/article/references';
 import { articleBibliography } from '@/lib/article-bibliography';
 import { DOMAIN_META, getModule, modules, publishedModules } from '@/data/modules';
 import type { ModuleFrontmatter } from '@/data/schemas/module';
 import { publishedBacklinkGraph, resolveArticleEntries } from '@/lib/backlinks';
+import { companiesInGuide } from '@/lib/company-page-links';
 import { materialAttributes } from '@/lib/site-materials';
 import { articleDateModified, articleDatePublished } from '@/lib/content-dates';
 import { countWordsInMdxSource, readingTimeMinutes } from '@/lib/reading-time';
@@ -234,6 +235,7 @@ export default async function ModulePage({ params }: { params: Params }) {
         </CitationNumbersProvider>
       </div>
       <SeeAlso entries={seeAlsoEntries} />
+      <CompaniesInGuide companies={companiesInGuide(domain, slug)} />
       <LinkedFrom entries={linkedFromEntries} />
       <References entries={references} article={{ domain, slug }} />
       <CiteGuide entry={entry} updated={mod.frontmatter?.lastReviewed ?? articleDateModified(domain, slug)} />

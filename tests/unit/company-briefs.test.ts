@@ -24,7 +24,7 @@ import {
   summaryWordCount,
   termMentions,
 } from '@/lib/company-brief-page';
-import { companyPageHrefForName, companyPageHrefs, companyPageSlugs } from '@/lib/company-page-links';
+import { companiesInGuide, companyPageHrefForName, companyPageHrefs, companyPageSlugs } from '@/lib/company-page-links';
 import { COMPANY_BRIEF_PATHS, briefCompany, briefHeadTerm, companyPagePath } from '@/lib/company-pages';
 import { COMPANY_PROFILES } from '@/lib/company-profile-page';
 import { ROUTE_SOURCES } from '@/lib/content-dates';
@@ -149,8 +149,8 @@ describe('the summary', () => {
 });
 
 describe('articles that cover the company', () => {
-  it('gives every brief its match terms, and no terms to a company without a brief', () => {
-    expect(Object.keys(COMPANY_BRIEF_MATCH_TERMS).sort()).toEqual([...SLUGS].sort());
+  it('gives every company page its match terms, and no terms to a company without a page', () => {
+    expect(Object.keys(COMPANY_BRIEF_MATCH_TERMS).sort()).toEqual([...companyPageSlugs()].sort());
   });
 
   it('lists at least one published article for every brief, most mentions first', () => {
@@ -214,6 +214,37 @@ describe('articles that cover the company', () => {
     expect(articlesLead(3, 'Galbot')).toBe(
       '3 published articles name Galbot or its products, those that name them most often first.',
     );
+  });
+});
+
+describe('companies a guide names', () => {
+  const ON_HOLD = ['manipulation/knowledge-insulation', 'world-models/jepa', 'data-hardware/actuators-and-motors'];
+  const guides = publishedModules().map(({ domain, slug }) => ({ domain, slug, key: `${domain}/${slug}` }));
+
+  it('links a guide to each company whose page lists that guide, and back', () => {
+    for (const brief of COMPANY_BRIEFS) {
+      const path = companyPagePath(brief.slug);
+      const linking = guides
+        .filter(({ domain, slug }) => companiesInGuide(domain, slug).some(({ href }) => href === path))
+        .map(({ key }) => key);
+      expect(linking.sort(), brief.slug).toEqual(articleKeys(brief.slug).filter((key) => !ON_HOLD.includes(key)).sort());
+    }
+  });
+
+  it('names each company as its page does, the most mentioned first', () => {
+    expect(companiesInGuide('frontier', 'quadruped-robots')).toEqual([
+      { name: 'Boston Dynamics', href: '/companies/boston-dynamics/' },
+      { name: 'Unitree Robotics', href: '/companies/unitree/' },
+    ]);
+    expect(companiesInGuide('adjacent', 'drones')).toEqual([]);
+  });
+
+  it('leaves the guides on hold as they are', () => {
+    for (const key of ON_HOLD) {
+      expect(guides.some((guide) => guide.key === key), key).toBe(true);
+      const [domain, slug] = key.split('/');
+      expect(companiesInGuide(domain, slug), key).toEqual([]);
+    }
   });
 });
 
