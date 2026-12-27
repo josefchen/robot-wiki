@@ -167,11 +167,29 @@ function stripSiteSuffix(rawTitle: string | undefined, url: string): string {
 }
 
 /**
- * How strongly a result's own title answers the query. Two tiers, because
- * they mean different things to a reader: 2 is the page that is ABOUT the
- * query (its title carries the whole query phrase), 1 is a page whose title
- * touches every query term without being named for the phrase, 0 is a page
- * that merely mentions it in the body.
+ * Where a match of the query ends in the title when it starts at word `at`,
+ * or -1. A query word stands for one title word, or for a run of them by
+ * their initials ("VLA" for "Vision-Language-Action"). The last word may
+ * still be half typed.
+ */
+function titleMatchEnd(query: readonly string[], title: readonly string[], at: number): number {
+  for (const [index, word] of query.entries()) {
+    const run = title.slice(at, at + word.length);
+    if (title[at] === word || (index === query.length - 1 && title[at]?.startsWith(word))) at += 1;
+    else if (word.length > 1 && run.length === word.length && run.map((part) => part[0]).join('') === word) at += run.length;
+    else return -1;
+  }
+  return at;
+}
+
+/**
+ * How strongly a result's own title answers the query. Three tiers, because
+ * they mean different things to a reader: 3 is the page whose title IS the
+ * query, spelled out or shortened to initials ("VLA models" names
+ * "Vision-Language-Action Models"), 2 is a page whose title carries the whole
+ * query phrase among other words, 1 is a page whose title touches every query
+ * term without being named for the phrase, 0 is a page that merely mentions
+ * it in the body.
  *
  * Pagefind ships no title field and no ranking configuration, so without
  * this an article ties with every index page that lists it. Since the
@@ -185,9 +203,11 @@ export function titleWeight(query: string, title: string): number {
   if (queryTokens.length === 0) return 0;
   const titleTokens = tokenize(title);
   if (titleTokens.length === 0) return 0;
+  if (titleMatchEnd(queryTokens, titleTokens, 0) === titleTokens.length) return 3;
 
   const phrase = queryTokens.join(' ');
   if (titleTokens.join(' ').includes(phrase)) return 2;
+  if (titleTokens.some((_, at) => titleMatchEnd(queryTokens, titleTokens, at) > 0)) return 2;
 
   return queryTokens.every((token) =>
     titleTokens.some((word) => word.startsWith(token)),
@@ -445,7 +465,7 @@ function resultExcerpt(entry: PagefindResultData, title: string, query: string) 
   // An explainer includes every lesson. A window across two different
   // lessons can be misleading when the reader searched for the whole guide.
   const summary = entry.meta?.summary?.trim();
-  if (summary && (titleWeight(query, title) === 2 || contentPhraseWeight(query, summary))) {
+  if (summary && (titleWeight(query, title) >= 2 || contentPhraseWeight(query, summary))) {
     return escapeExcerpt(summary);
   }
   const plain = entry.plain_excerpt;
@@ -535,7 +555,7 @@ async function preferQualifiedTitle(query: string, hits: SearchHit[]) {
   // when that subject has an entire published evaluation article.
   const validation = /^(.+) (?:validation|evaluation) (?:data|results|evidence)$/.exec(phrase);
   const topicSlug = topicSlugs.get(phrase);
-  if ((!qualifier && !validation && !topicSlug) || hits.some((hit) => titleWeight(query, hit.title) === 2)) return hits;
+  if ((!qualifier && !validation && !topicSlug) || hits.some((hit) => titleWeight(query, hit.title) >= 2)) return hits;
   const { publishedModules } = await import('../data/modules');
   const article = publishedModules().find((entry) => {
     if (topicSlug) return entry.slug === topicSlug;
