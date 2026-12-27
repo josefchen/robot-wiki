@@ -3,18 +3,20 @@
  * work they did, each taken twice by the same counter ten to twelve months
  * apart, and the growth between the two.
  *
- * - Humanoids and robot dogs: Smart Analytics Global gives the later count
- *   and the growth rate, 347% for the third quarter and 75% for the first
- *   half. The earlier counts are worked out from those.
+ * - Humanoids: Smart Analytics Global gives 16,500 for the third quarter, up
+ *   347%. The earlier count is worked out from those, the only one that is.
+ * - Robot dogs: the same firm prints both counts, 14,800 then about 26,000 in
+ *   the first half, and the growth, 75%.
  * - Ukrainian missions: the defense ministry prints 7,511 for January and
  *   31,769 for November 2026. They are logistics and evacuation runs only.
  * - Serve: "daily active robots", its average number of robots delivering.
- *   The 2026 count includes indoor robots.
+ *   The 2026 count includes the indoor robots of Diligent Robotics, which it
+ *   bought that year.
  * - Waymo: about 400,000 paid rides a week in February 2026, reported by
  *   Electrek, and more than 925,000 rides in one December week.
  * - Da Vinci: systems Intuitive placed in the third quarter, 427 then 546.
- * - North American orders: 10,989 in the third quarter, up 24.8%, by the
- *   Association for Advancing Automation. The earlier count is worked out.
+ * - North American orders: the Association for Advancing Automation printed
+ *   8,806 for the third quarter of 2025, then 10,989 a year later, up 24.8%.
  */
 export type GrowthRow = {
   id: string;
@@ -95,14 +97,13 @@ export const GROWTH_ROWS: readonly GrowthRow[] = [
     id: 'robot-dogs',
     label: 'Robot dogs shipped in half a year',
     group: 'travel',
-    earlier: before(26_000, 75, 1_000),
+    earlier: 14_800,
     later: 26_000,
     growthPercent: 75,
     from: 'first half of 2025',
     to: 'first half of 2026',
     counter: 'Smart Analytics Global',
     citationIds: ['sag-quadruped-1h-2026'],
-    implied: true,
   },
   {
     id: 'surgical-robots',
@@ -120,14 +121,13 @@ export const GROWTH_ROWS: readonly GrowthRow[] = [
     id: 'factory-orders',
     label: 'Robots ordered in North America in a quarter',
     group: 'stay',
-    earlier: before(10_989, 24.8, 100),
+    earlier: 8_806,
     later: 10_989,
-    growthPercent: 25,
+    growthPercent: growth(8_806, 10_989),
     from: 'Q3 2025',
     to: 'Q3 2026',
     counter: 'Association for Advancing Automation',
-    citationIds: ['pitchbook-robotics-q3-2026'],
-    implied: true,
+    citationIds: ['a3-robot-orders-q3-2025', 'a3-robot-orders-q3-2026'],
   },
 ];
 

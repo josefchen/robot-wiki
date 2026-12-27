@@ -47,9 +47,7 @@ export const ADDITIONS: Citation[] = [
     type: 'press',
   },
   // "startups in the space raised $50.4 billion by the end of September, around 90% more than in 2025.
-  // More than a third of value, or $18.2 billion, went to those in the defence and security space"; "In
-  // Q3, North American companies ordered 10,989 robots, up 24.8% year-over-year by unit count, according
-  // to the Association for Advancing Automation."
+  // More than a third of value, or $18.2 billion, went to those in the defence and security space".
   {
     id: 'pitchbook-robotics-q3-2026',
     title: 'Drone tech deals help push defence robotics VC to a record $18.2B',
@@ -58,6 +56,53 @@ export const ADDITIONS: Citation[] = [
     accessedOn: '2026-12-26',
     venue: 'PitchBook, December 2026',
     url: 'https://pitchbook.com/news/articles/drone-tech-deals-help-push-defence-robotics-vc-to-a-record-18-2b',
+    type: 'press',
+  },
+  // "North American companies ordered 10,989 robots valued at $723.5 million in the third quarter of
+  // 2026"; "Orders increased 24.8% in units". Dated 28 October 2026.
+  {
+    id: 'a3-robot-orders-q3-2026',
+    title: 'North American Robot Orders Increase 24.8% in Third Quarter of 2026',
+    authors: ['Association for Advancing Automation'],
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'A3, October 2026',
+    url: 'https://www.automate.org/robotics/news/north-american-robot-orders-increase-24-8-in-third-quarter-of-2026',
+    type: 'press',
+  },
+  // "8,806 robots valued at $574 million were ordered in Q3, an 11.6% increase in units". Dated 9
+  // December 2025.
+  {
+    id: 'a3-robot-orders-q3-2025',
+    title: 'Robot Orders Accelerate in Q3 as Automation Becomes a Strategic Imperative',
+    authors: ['Association for Advancing Automation'],
+    year: 2025,
+    accessedOn: '2026-12-27',
+    venue: 'A3, December 2025',
+    url: 'https://www.automate.org/robotics/news/robot-orders-accelerate-in-q3-as-automation-becomes-a-strategic-imperative',
+    type: 'press',
+  },
+  // Dated 20 November 2025: Digit "has moved over 100,000 totes at GXO's Flowery Branch facility".
+  {
+    id: 'agility-100k-totes-2025',
+    title: 'Digit Moves Over 100,000 Totes in Commercial Deployment',
+    authors: ['Agility Robotics'],
+    year: 2025,
+    accessedOn: '2026-12-27',
+    venue: 'Agility Robotics, November 2025',
+    url: 'https://www.agilityrobotics.com/content/digit-moves-over-100k-totes',
+    type: 'press',
+  },
+  // On the FAA's final Part 108 rule: the White House review "ended on Tuesday, December 22"; "The rule
+  // has not been published, and nothing about how you can fly has changed."
+  {
+    id: 'dronexl-part-108-review-2026',
+    title: 'Part 108 Drone Rule Clears White House With Changes Not Yet Public',
+    authors: ['Haye Kesteloo'],
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'DroneXL, December 2026',
+    url: 'https://dronexl.co/2026/12/24/part-108-clears-white-house-review-with-changes/',
     type: 'press',
   },
   // "carried out 203,019 logistics and evacuation missions using unmanned ground vehicles" in the first
@@ -111,8 +156,9 @@ export const ADDITIONS: Citation[] = [
   },
   // In Chinese. A legged robot without wheels is controlled when it has any one listed trait, such as a
   // top speed of 20 km/h or a climb of 30 cm. One-legged and two-legged robots that cannot be joined into
-  // a listed machine are outside the robot list. Exporters must apply for a license. In force from late
-  // December 2026.
+  // a listed machine are outside the robot list, 2B905. Items 2D905 and 2E905 list software and
+  // technology "专门设计用于所有类型的腿式机器人" (specially designed for legged robots of all types).
+  // Exporters must apply for a license. In force from late December 2026.
   {
     id: 'mofcom-legged-robots-2026',
     title: '商务部 海关总署公告2026年第63号 公布对部分腿式机器人相关物项实施出口管制的决定 (Announcement 63 of 2026: export controls on some legged robots)',

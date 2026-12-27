@@ -117,10 +117,11 @@ export function RoboticsGrowth2026({ className }: { className?: string }) {
         <>
           <div>
             Each bar sets a count against the same counter&apos;s earlier one, so no row mixes two counters. These are the counts found
-            with one counter at both ends, not every kind of robot. Smart Analytics Global and the Association for Advancing Automation
-            give a growth rate and the later count; the earlier one is worked out from them. Serve&apos;s 2026 count includes indoor
-            robots. Waymo&apos;s February figure is paid rides and its December figure is rides. The five million factory robots are the
-            International Federation of Robotics&apos; count for the end of 2025.
+            with one counter at both ends, not every kind of robot. For humanoids, Smart Analytics Global gives the later count and the
+            growth rate, and the earlier count is worked out from them. Every other row uses two published counts. Serve&apos;s 2026
+            count adds indoor robots from Diligent Robotics, a company it bought that year. Waymo&apos;s February figure is paid rides and
+            its December figure is rides. The five million factory robots are the International Federation of Robotics&apos; count for
+            the end of 2025.
           </div>
           <ChartDescription
             id={descriptionId}

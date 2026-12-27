@@ -28,10 +28,11 @@ describe('RoboticsGrowth2026 data', () => {
       ['ground-robot-missions', 7_511, 31_769, 323],
       ['delivery-robots', 312, 917, 194],
       ['waymo-rides', 400_000, 925_000, 130],
-      ['robot-dogs', 15_000, 26_000, 75],
+      ['robot-dogs', 14_800, 26_000, 75],
       ['surgical-robots', 427, 546, 28],
-      ['factory-orders', 8_800, 10_989, 25],
+      ['factory-orders', 8_806, 10_989, 25],
     ]);
+    expect(GROWTH_ROWS.filter((row) => row.implied).map((row) => row.id)).toEqual(['humanoids']);
   });
 
   it('has a growth rate that the two counts give back, within their rounding', () => {

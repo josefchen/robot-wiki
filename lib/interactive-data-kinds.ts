@@ -590,7 +590,7 @@ export const INTERACTIVE_DATA_CLASSIFICATION: Record<string, InteractiveDataSpec
     kind: 'source-data',
   },
   'interactive:RoboticsGrowth2026': {
-    // Seven counts at two dates, one counter each; three earlier counts are worked out from a stated growth rate.
+    // Seven counts at two dates, one counter each; the earlier humanoid count is worked out from a stated growth rate.
     kind: 'source-data',
   },
   'interactive:UmiCollectionRates': {
