@@ -17,6 +17,12 @@ export type ExplainerMount = {
   /** The figure caption under the mount: one plain sentence, 25 words or fewer. */
   caption: string;
   cue: string;
+  /**
+   * One sentence or two for each still picture, shown in the article until the reader starts the 3D
+   * scene. Only a lesson whose own steps ask for something a still cannot do needs them; the steps
+   * take over once the scene runs, and /how-robots-work/ always shows the steps.
+   */
+  stills?: readonly string[];
 };
 
 export const EXPLAINER_MOUNTS = {
@@ -43,6 +49,13 @@ export const EXPLAINER_MOUNTS = {
     linkedFrom: [],
     caption: "To reach a cup an arm must work out every joint's angle, and some spots stay out of reach.",
     cue: 'Turn the shoulder in the figure below, then move the cup and check which joint angles the model finds.',
+    stills: [
+      'An arm only controls its joints. Turn the shoulder and the hand swings in an arc.',
+      'This cup is within reach. The model has found joint angles that hold the tip about 2.5 cm above the rim.',
+      'This cup is out of reach. It stands over 52 cm from the base joint, and the links beyond that joint total under 48 cm.',
+      'The arm can reach this cup two ways. The solid arm has its elbow low, and the faint arm has it high.',
+      'Turning joints to see where the hand goes is forward kinematics. Working backwards from the hand to the joints is inverse kinematics.',
+    ],
   },
   upright: {
     article: 'rl-sim2real/legged-locomotion',

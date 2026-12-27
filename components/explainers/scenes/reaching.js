@@ -9,12 +9,38 @@ const HOME = { shoulder_pan: 0, shoulder_lift: -0.9, elbow_flex: 0.9, wrist_flex
 
 const STEP_TEXT = EXPLAINER_WORDS.reaching.steps;
 
+/** Where the elbow joint is, in world metres. The base stands on the table at height 0. */
+export function elbowAt(arm, out = new THREE.Vector3()) {
+  arm.root.updateMatrixWorld(true);
+  return arm.joints.elbow_flex.spin.getWorldPosition(out);
+}
+
+/**
+ * Two poses that put the tip on one target. They are named by the measured height of the elbow, lower
+ * `down` and higher `up`, never by the pose the solver started from, so a name cannot disagree with the arm.
+ */
+export function elbowPoses(arm, target) {
+  const starts = [
+    { ...HOME, elbow_flex: 1.2, shoulder_lift: -1.0 },
+    { ...HOME, shoulder_lift: 0.6, elbow_flex: -1.2, wrist_flex: 1.6 },
+  ];
+  const [down, up] = starts
+    .map((start) => {
+      arm.setPose(start);
+      const { error } = arm.solveIK(target, { iterations: 60 });
+      return { pose: arm.getPose(), error, height: elbowAt(arm).y };
+    })
+    .sort((a, b) => a.height - b.height);
+  return { down, up };
+}
+
 export default {
   id: 'reaching',
   how: `<ul>
     <li>Arm: SO-101 (<a href="https://github.com/TheRobotStudio/SO-ARM100" target="_blank" rel="noopener">TheRobotStudio</a>, Apache-2.0), with joint limits from its URDF.</li>
     <li>The arm solves for four joints (shoulder pan, shoulder lift, elbow, wrist flex) with cyclic coordinate descent, a simple inverse-kinematics method that turns one joint at a time toward the target. Real controllers usually use faster Jacobian-based solvers; the idea is the same.</li>
     <li>The sliders place the cup relative to the model origin. At 0° it is straight ahead. Each mark is a tested target on that line. From the same starting pose the solver tried a target every 0.5 cm, 8.5 cm above the table. A mark means the modeled tip finished within 1 cm. Turning the cup to another angle runs a fresh solve.</li>
+    <li>The two poses in step 4 are named by the height of the elbow joint above the table, about 23 cm up and 19 cm down. The elbow bends the same way in both, and the wrist makes up the difference.</li>
   </ul>`,
 
   async mount(stage, ui) {
@@ -107,16 +133,20 @@ export default {
 
     const shoulder = ui.slider({ label: 'Shoulder', left: 'Tilt back', right: 'Tilt forward', min: J.shoulder_lift.lower, max: J.shoulder_lift.upper, value: HOME.shoulder_lift,
       onInput: (v) => { J.shoulder_lift.set(v); tracePts.push(arm.tipWorld()); trace.update(tracePts); trace.visible = true; ui.readout(`Shoulder turned <b>${turned(v)}</b>. The dashed line is the hand's path.`); } });
-    const sol = ui.choice({ label: 'Same cup,', options: [{ id: 'a', label: 'Elbow up' }, { id: 'b', label: 'Elbow down' }], value: 'a', onChange: (id) => showSolution(id) });
+    const sol = ui.choice({ label: 'Same cup,', options: [{ id: 'down', label: 'Elbow down' }, { id: 'up', label: 'Elbow up' }], value: 'down', onChange: (id) => showSolution(id) });
     shoulder.show(false); sol.show(false);
 
-    let solA = null, solB = null;
+    // 4 cm above the joint, so the label clears the arm.
+    const elbowLabel = stage.label('Elbow down', () => elbowAt(arm).add(new THREE.Vector3(0, 0.04, 0)), { tone: 'plain' }).show(false);
+    let poses = null;
     const showSolution = (id) => {
-      arm.setPose(id === 'a' ? solA : solB); ghost.setPose(id === 'a' ? solB : solA);
-      ui.readout(angles());
+      const other = id === 'up' ? 'down' : 'up';
+      arm.setPose(poses[id].pose); ghost.setPose(poses[other].pose);
+      elbowLabel.set(id === 'up' ? 'Elbow up' : 'Elbow down').show(true);
+      ui.readout(`Elbow <b>${Math.round(poses[id].height * 100)} cm</b> above the table. ${angles()}`);
     };
 
-    const reset = () => { state = 'idle'; reachedRole = 'focus'; drag.enable(false); position.show(false); cloud.visible = false; zoneLabel.show(false); ghost.root.visible = false; shoulder.show(false); sol.show(false); trace.visible = false; handLabel.show(false); cupLabel.show(false); ui.hint(''); cup.visible = true; cupMat.color.copy(stage.colors.focus); return ++visit; };
+    const reset = () => { state = 'idle'; reachedRole = 'focus'; drag.enable(false); position.show(false); cloud.visible = false; zoneLabel.show(false); ghost.root.visible = false; shoulder.show(false); sol.show(false); trace.visible = false; handLabel.show(false); cupLabel.show(false); elbowLabel.show(false); ui.hint(''); cup.visible = true; cupMat.color.copy(stage.colors.focus); return ++visit; };
 
     return {
       steps: [
@@ -146,9 +176,8 @@ export default {
             enableCup(); ui.hint('Move the cup onto the marked line'); } },
         { text: STEP_TEXT[3],
           enter: async () => { reset(); stage.focus(arm.root, ghost.root, cup); state = 'idle';
-            cup.position.set(0.2, 0, 0.0); arm.setPose({ ...HOME, elbow_flex: 1.2, shoulder_lift: -1.0 }); arm.solveIK(grab()); solA = arm.getPose();
-            arm.setPose({ ...HOME, shoulder_lift: 0.6, elbow_flex: -1.2, wrist_flex: 1.6 }); arm.solveIK(grab(), { iterations: 60 }); solB = arm.getPose();
-            ghost.root.visible = true; sol.show(true); sol.set('a'); showSolution('a');
+            cup.position.set(0.2, 0, 0.0); poses = elbowPoses(arm, grab());
+            ghost.root.visible = true; sol.show(true); sol.set('down'); showSolution('down');
             await stage.view([0.12, 0.13, 0], [0.12, 0.2, 0.8], 1.1); } },
         { text: STEP_TEXT[4],
           enter: async () => { reset(); stage.focus(arm.root, cup); state = 'drag'; arm.setPose(HOME); cup.position.set(0.22, 0, 0.06); solve(); cupLabel.show(true); enableCup(); ui.hint('Move the cup by dragging or using the sliders');

@@ -1,19 +1,23 @@
 /**
  * The arm on the plotting table for PlanarFkArm, drawn with the isometric kit.
  *
- * The object is the explanation. A three-joint arm stands on a column at
- * the back of a plotting table, its links swinging flat over the paper, and
- * a pen on a quill at its hand touches the paper. Each joint's dial is a
+ * The object is the explanation. A three-joint arm stands on a column on a
+ * plotting table and reaches away from the viewer, its links swinging flat
+ * over the paper, and a pen on a quill at its hand touches the paper. Each joint's dial is a
  * ring of ticks on the tip of the link before it, zeroed along that link,
  * and the next link is the pointer, so every angle is read from the link
- * before it. The shoulder's dial is a protractor printed on the paper. The
- * paper's grid is half a link length a square, so the pen's place is the sum
- * of the three link vectors, read off the grid. Turn the shoulder alone and
+ * before it. The shoulder's dial is a protractor printed on the paper, with
+ * an arrow the way positive angles turn. The paper's grid is half a link
+ * length a square, so the pen's place is the sum of the three link vectors,
+ * read off the grid. Turn the shoulder alone and
  * the pen inks an arc round the shoulder: elbow, wrist and pen ride along.
  *
  * World units: `UNIT` per link length (the first link is 1.00 long). The
- * model's (x, y) is the table's (x, y) about the shoulder, x along the table
- * and y toward the viewer, z up. The links lie in layers, the first lowest,
+ * model's x is the table's x, to the viewer's right. The kit's y runs toward
+ * the viewer and the model's y away from it, so the model's y is the table's
+ * -y and a positive angle turns counterclockwise seen from above, as in the
+ * article. Turn model points and angles into the table's only through
+ * `tableOf` and `around`; z is up. The links lie in layers, the first lowest,
  * so painting layer by layer from the paper up is always right; only the
  * quill, which stands through the lower layers, is placed by its depth.
  * Every static path is built once here; the arm, the quill and the ink are
@@ -45,8 +49,8 @@ import {
 import { LINK_LENGTHS, planarForwardKinematics, totalReach, type Point2 } from '../../../lib/planar-fk.ts';
 
 export const WIDTH = 640;
-export const AZIMUTH = 58;
-export const ELEVATION = 40;
+export const AZIMUTH = 66;
+export const ELEVATION = 50;
 
 /** World units per link length. */
 export const UNIT = 46;
@@ -70,15 +74,17 @@ const LINK_SHAPE: readonly { root: number; tip: number; bar: number }[] = [
 const REACH = totalReach(LINK_LENGTHS) * UNIT;
 /**
  * The round paper covers every place the pen can reach. The shoulder turns
- * through the front half only, so the reach is a half disc in front of the
+ * through the half ahead of it only, so the reach is a half disc ahead of the
  * column and a band 1.3 link lengths deep behind it; a circle round a centre
- * half a link length in front of the shoulder holds both.
+ * half a link length ahead of the shoulder holds both.
  */
-const CENTRE: Plane = [0, UNIT / 2];
+const CENTRE: Plane = [0, -UNIT / 2];
 const PAPER_R = Math.hypot(1, 0.5) * UNIT + (LINK_LENGTHS[1] + LINK_LENGTHS[2]) * UNIT + 5;
 const TABLE_R = PAPER_R + 11;
-/** The protractor printed round the shoulder, 0 to 180 degrees. */
-const PROTRACTOR = { inner: 25, outer: 34 };
+/** The protractor printed round the shoulder, 0 to 180 degrees, clear of the column that stands before it. */
+const PROTRACTOR = { inner: 38, outer: UNIT };
+/** The arrow outside the protractor, from the zero line the way positive angles turn. */
+export const TURN_ARROW = { r: 53, from: 3, to: 38, head: 6 };
 /** Dial rings: ticks on each link's tip boss, every 15 degrees, zeroed along that link. */
 const DIAL_STEP_DEG = 15;
 /** The quill at the hand: the rod from the pen holder up through the third link. */
@@ -97,7 +103,9 @@ const seam = (d: string) => `<path class="iso-line" data-tone="faint" d="${d}"/>
 
 // ------------------------------------------------------------------ the model
 /** The table point of a model point, in world units. */
-export const tableOf = (p: Point2): Plane => [p.x * UNIT, p.y * UNIT];
+export const tableOf = (p: Point2): Plane => [p.x * UNIT, -p.y * UNIT];
+/** The table point `r` from the shoulder at a model angle, in degrees. */
+export const around = (r: number, deg: number): Plane => polar(0, 0, r, -deg);
 
 /** The shoulder, elbow, wrist and pen for a pose, in model units (link lengths). */
 export function poseOf(angles: readonly number[]) {
@@ -120,7 +128,7 @@ for (let k = 0; k < 72; k++) {
   extremes.push([x, y, -BASE_H - FOOT_H], [x, y, 2]);
 }
 // The arm at its widest reach, at the quill's top.
-for (const [x, y] of [[0, 0], [REACH, 0], [-REACH, 0], [0, REACH], [REACH * 0.7, REACH * 0.7], [-REACH * 0.7, REACH * 0.7]]) {
+for (const [x, y] of [[0, 0], [REACH, 0], [-REACH, 0], [0, -REACH], [REACH * 0.7, -REACH * 0.7], [-REACH * 0.7, -REACH * 0.7]]) {
   extremes.push([x, y, QUILL.top + 2]);
 }
 const FIT_PAD = 10;
@@ -135,7 +143,9 @@ const at = (point: Point3) => iso(point, P);
 const slab = (plan: Plan, z: number, h: number, steps = 3, bevel = 0) => slabOf(plan, z, h, P, steps, bevel);
 const cyl = (cx: number, cy: number, r: number, z: number, h: number, steps = 24, bevel = 0) => kitCylinder(cx, cy, r, z, h, P, steps, bevel);
 const byDepth = (points: Plane[]) => [...points].sort((a, b) => depthOf([a[0], a[1], 0], P) - depthOf([b[0], b[1], 0], P));
-const polar = (cx: number, cy: number, r: number, deg: number): Plane => [cx + r * Math.cos((deg * Math.PI) / 180), cy + r * Math.sin((deg * Math.PI) / 180)];
+function polar(cx: number, cy: number, r: number, deg: number): Plane {
+  return [cx + r * Math.cos((deg * Math.PI) / 180), cy + r * Math.sin((deg * Math.PI) / 180)];
+}
 
 /**
  * A link: a flat bar with a round boss at each end, from z to z + h. Its
@@ -194,6 +204,16 @@ export function dialTicks(x: number, y: number, r: number, z: number, zeroDeg: n
   return { minor: minor.join(''), major: major.join(''), zero };
 }
 
+/** The arrow's path on the paper: the arc from its tail to its tip, then the two strokes of its head. */
+export function turnArrow(): string {
+  const { r, from, to, head } = TURN_ARROW;
+  const arc = Array.from({ length: 25 }, (_, k) => around(r, from + (k / 24) * (to - from)));
+  // Each stroke of the head runs back along the arc and off it to one side.
+  const back = (head * 180) / (Math.PI * r);
+  const barb = (side: number) => around(r + side * head * 0.55, to - back);
+  return onTop(arc, PAPER_Z, P) + onTop([barb(1), around(r, to), barb(-1)], PAPER_Z, P);
+}
+
 const PARTS: Part[] = [];
 const solid = (paths: SolidPaths, tone: Tone = 'mid', extra: Partial<Extract<Part, { kind: 'solid' }>> = {}) => PARTS.push({ kind: 'solid', paths, tone, ...extra });
 const line = (d: string, tone: LineTone = 'lo', free?: boolean | 'start' | 'end') => PARTS.push({ kind: 'line', d, tone, free });
@@ -228,14 +248,14 @@ solid(cyl(CENTRE[0], CENTRE[1], PAPER_R, 0, PAPER_Z, 120), 'lo');
 // The protractor round the shoulder: a printed half ring with ticks every 5 degrees.
 {
   const { inner, outer } = PROTRACTOR;
-  const arc = (r: number) => Array.from({ length: 61 }, (_, k): Plane => polar(0, 0, r, (k / 60) * 180));
+  const arc = (r: number) => Array.from({ length: 61 }, (_, k): Plane => around(r, (k / 60) * 180));
   line(onTop([...arc(outer), ...arc(inner).reverse()], PAPER_Z, P, true), 'lo');
   const minor: string[] = [];
   const major: string[] = [];
   let zero = '';
   for (let deg = 0; deg <= 180; deg += 5) {
     const length = deg % 90 === 0 ? outer - inner : deg % 30 === 0 ? 2.6 : deg % 10 === 0 ? 2 : 1.3;
-    const d = lineOnTop(polar(0, 0, outer, deg), polar(0, 0, outer - length, deg), PAPER_Z, P);
+    const d = lineOnTop(around(outer, deg), around(outer - length, deg), PAPER_Z, P);
     if (deg === 0) zero = d;
     else if (deg % 30 === 0) major.push(d);
     else minor.push(d);
@@ -243,6 +263,7 @@ solid(cyl(CENTRE[0], CENTRE[1], PAPER_R, 0, PAPER_Z, 120), 'lo');
   line(minor.join(''), 'lo');
   line(major.join(''), 'mid');
   line(zero, 'hi');
+  line(turnArrow(), 'hi');
 }
 
 PARTS.push({ kind: 'slot', slot: 'ghost' });
@@ -309,7 +330,8 @@ function quillParts([x, y]: Plane): Part[] {
 export function armParts(angles: readonly number[]): Part[] {
   const joints = jointsOf(angles);
   const hand = joints[3];
-  const headings = [angles[0], angles[0] + angles[1], angles[0] + angles[1] + angles[2]];
+  // Each link's heading on the table, whose angles run the other way from the model's.
+  const headings = [angles[0], angles[0] + angles[1], angles[0] + angles[1] + angles[2]].map((deg) => -deg);
   const quill = quillParts(hand);
   // After which lower link the quill paints: 0 before the first link, 1 after it, 2 after the second.
   const slot = inFront(hand, joints[1], joints[2]) ? 2 : inFront(hand, joints[0], joints[1]) ? 1 : 0;
@@ -346,10 +368,11 @@ export function armParts(angles: readonly number[]): Part[] {
     list.push({ kind: 'solid', paths: cyl(a[0], a[1], capR, z1, 1.4, 24, 0.3), tone: 'mid' });
     list.push({ kind: 'dots', points: [at([a[0], a[1], z1 + 1.4])], size: 0.6, tone: 'hi' });
   }
-  // The quill's top above the third link: its clamp collar and the knob that holds the pen.
+  // The quill's top above the third link: its clamp collar and the pen's knob, lit like the pen,
+  // so the hand stays marked when the third link points away and hides the pen below it.
   const z3 = LAYERS[2][1];
   list.push({ kind: 'solid', paths: cyl(hand[0], hand[1], 4.4, z3, 1.8, 24, 0.3), tone: 'mid' });
-  list.push({ kind: 'solid', paths: cyl(hand[0], hand[1], QUILL.r + 0.6, z3 + 1.8, QUILL.top - z3 - 1.8, 20, 0.3), tone: 'mid' });
+  list.push({ kind: 'solid', paths: cyl(hand[0], hand[1], QUILL.r + 0.6, z3 + 1.8, QUILL.top - z3 - 1.8, 20, 0.3), tone: 'hi', lit: true, id: 'effector-marker' });
   return list;
 }
 
@@ -366,7 +389,7 @@ export function inkFor(from: readonly number[], to: readonly number[]) {
   const a0 = (Math.atan2(start.y, start.x) * 180) / Math.PI;
   const turn = to[0] - from[0];
   const steps = Math.max(2, Math.ceil(Math.abs(turn) / 2));
-  const points: Plane[] = Array.from({ length: steps + 1 }, (_, k) => polar(0, 0, r * UNIT, a0 + (turn * k) / steps));
+  const points: Plane[] = Array.from({ length: steps + 1 }, (_, k) => around(r * UNIT, a0 + (turn * k) / steps));
   return { arc: onTop(points, PAPER_Z, P), radius: r, start: at([...tableOf(start), PAPER_Z] as Point3) };
 }
 

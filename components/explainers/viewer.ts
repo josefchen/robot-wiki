@@ -44,7 +44,11 @@ const nextTask = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
  * asks for it. Its header, pager and "How this was made" fold may be left
  * out of the markup.
  */
-export type ExplainerEmbed = { scene: ExplainerId };
+export type ExplainerEmbed = {
+  scene: ExplainerId;
+  /** What each still shows until the scene runs, in place of the steps (EXPLAINER_MOUNTS). */
+  stills?: readonly string[];
+};
 
 export async function startExplainers(
   root: HTMLElement,
@@ -276,7 +280,7 @@ export async function startExplainers(
     if (entry.id !== openId && reduce) started = false;
     openId = entry.id;
     const words = EXPLAINER_WORDS[entry.id];
-    writtenSteps = words.steps;
+    writtenSteps = embed?.stills ?? words.steps;
     cur = Math.min(at, writtenSteps.length - 1);
     const runs = webgl && started && near;
     if (runs) mounting = my;
@@ -300,7 +304,7 @@ export async function startExplainers(
     } catch {}
     stage?.clear();
     ui?.reset();
-    setPoster(entry.id, cur, words.steps[cur]);
+    setPoster(entry.id, cur, writtenSteps[cur]);
     if (howFor !== entry.id) optional('how')?.replaceChildren();
     showPoster(true);
     status.hidden = !runs;
@@ -335,7 +339,7 @@ export async function startExplainers(
     optional('pagerPrev')?.replaceChildren(...(before ? [pagerLink(before, 'Previous')] : []));
     optional('pagerNext')?.replaceChildren(...(after ? [pagerLink(after, 'Next')] : []));
     if (!st || !mod || !ui) {
-      inst = { steps: words.steps.map((text) => ({ text })) };
+      inst = { steps: writtenSteps.map((text) => ({ text })) };
       renderDots();
       mounting = -1;
       return go(cur);
