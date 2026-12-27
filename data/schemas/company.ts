@@ -58,6 +58,11 @@ export const fundingRoundSchema = z.object({
   valuationUsd: z.number().positive().nullable(),
   leadInvestors: z.array(z.string().min(1)),
   /**
+   * False when the deal is announced or approved but has not closed; its caveat
+   * says what is outstanding. Left out for every other round.
+   */
+  closed: z.literal(false).optional(),
+  /**
    * URL of the company source that supports this round. sources[0] is only
    * the earliest append-ordered provenance entry, so it is not a safe proxy
    * after a later audit appends a corrected or more specific source.

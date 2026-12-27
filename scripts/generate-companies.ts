@@ -52,6 +52,7 @@ const ROUND_KEYS = [
   'date',
   'valuationUsd',
   'leadInvestors',
+  'closed',
   'sourceUrl',
   'caveat',
 ] as const;
@@ -121,7 +122,7 @@ function emitValue(value: unknown, level: number): string {
       return emitObject(record, HQ_KEYS, level);
     }
     if ('amountUsd' in record && 'leadInvestors' in record) {
-      return emitObject(record, ROUND_KEYS, level, ['sourceUrl', 'caveat']);
+      return emitObject(record, ROUND_KEYS, level, ['closed', 'sourceUrl', 'caveat']);
     }
     if ('url' in record && 'asOf' in record) {
       return emitObject(record, SOURCE_KEYS, level);
