@@ -100,7 +100,7 @@ Since version 3.5, a new middle number can bring breaking changes. No release pr
 
 ## What breaks when moving from 3.x to 4.x?
 
-Most 3.x models load unchanged in 4.0, the makers say <Cite id="mujoco-4-2026" />. The likeliest exceptions are below. The last three rows matter only to models and code older than the version they name. The changelog lists the rest <Cite id="mujoco-changelog-2026" />.
+Most 3.x models load unchanged in 4.0, the makers say <Cite id="mujoco-4-2026" />. The last three rows below matter only to models and code older than the version they name. The changelog lists the rest <Cite id="mujoco-changelog-2026" />.
 
 | Part | What changed | What to do |
 | --- | --- | --- |
@@ -137,7 +137,7 @@ In Python, `mujoco.MjModel.from_xml_path` loads a robot file, `mujoco.MjData` ho
 
 Every contact is slightly soft, friction included. Friction works like thick oil: under a steady pull it slows sliding but never quite stops it <Cite id="mujoco-modeling-docs-2026" />. Gravity is such a pull, so a held object creeps, even in a grip strong enough to hold it <Cite id="mujoco-softness-docs-2026" />. In return, finding the contact forces is a convex problem <Cite id="mujoco-softness-docs-2026" />. Like a bowl with one lowest point, it has one best answer, so the solver cannot get stuck on a wrong one. The default solver usually needs two or three rounds <Cite id="mujoco-modeling-docs-2026" />.
 
-Several defaults date from early versions, and the makers advise against them for new models: among them `integrator`, `cone`, `solref` and `fricmix` <Cite id="mujoco-modeling-docs-2026" />. The other rows depend on the task.
+Several defaults date from early versions, and the makers advise against them for new models: among them `integrator`, `cone`, `solref` and `fricmix` <Cite id="mujoco-modeling-docs-2026" />.
 
 | Setting | What it helps | Default | Start with |
 | --- | --- | --- | --- |
@@ -149,7 +149,7 @@ Several defaults date from early versions, and the makers advise against them fo
 | `speculative` (4.0 or newer <Cite id="mujoco-4-0-0-2026" />) | Thin or fast objects that pass through others | off | on; not supported for height fields (terrain stored as a grid of heights), distance-field shapes (SDFs) or soft bodies <Cite id="mujoco-modeling-docs-2026" /> |
 | `timestep` | Unstable or slow runs | 2 ms | 0.5 to 2 ms for stiff grippers or thin objects, 5 to 15 ms for walking <Cite id="mujoco-modeling-docs-2026" /> |
 
-All but one cover the whole model and go on `<option>`, with `speculative` in a `<flag>` inside it. `solref` belongs to each shape, a `<geom>`. When two shapes touch, their values are averaged <Cite id="mujoco-modeling-docs-2026" />, so set it for all of them under `<default>`. Here, two sprung fingers hold a plate 1 mm thick.
+All but one cover the whole model and go on `<option>`, with `speculative` in a `<flag>` inside it. `solref` belongs to each shape, a `<geom>`. When two shapes touch, their values are averaged <Cite id="mujoco-modeling-docs-2026" />, so set it for all of them under `<default>`. This tested example holds a 1 mm plate between two sprung fingers. In 4.2 it slips 2 mm in 10 seconds; with default settings it falls out.
 
 ```xml
 <mujoco>
