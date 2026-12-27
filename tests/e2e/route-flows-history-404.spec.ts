@@ -180,6 +180,7 @@ test.describe('browser history restores route and focus', () => {
       await page.waitForURL((url) => url.pathname === '/manipulation/vla-models/' && url.hash === `#${id}`);
       await expect(page.locator('main h1')).toHaveText('Vision-Language-Action Models');
       await expect.poll(() => page.evaluate((y) => Math.abs(window.scrollY - y), from)).toBeLessThan(200);
+      await expect(page.locator('main h1')).toBeFocused();
       expect(await page.evaluate(() => 'sameDocument' in window)).toBe(true);
 
       await page.goForward();
@@ -187,6 +188,29 @@ test.describe('browser history restores route and focus', () => {
       await expect(page.locator('main h1')).toHaveText('Glossary');
     });
   }
+
+  test('back from a reference after a contents jump keeps the page and returns to its number', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await gotoSettled(page, `${BASE}/manipulation/vla-models/`);
+    const id = await page.locator('main article h2[id]').nth(1).getAttribute('id');
+    await page.evaluate((hash) => {
+      document.querySelector<HTMLAnchorElement>(`a[href="#${hash}"]`)!.click();
+    }, id);
+    await page.waitForURL((url) => url.hash === `#${id}`);
+    await page.evaluate(() => Object.assign(window, { sameDocument: true }));
+    const number = page.locator('main article a[href^="#ref-"]').first();
+    await number.scrollIntoViewIfNeeded();
+    await number.click();
+    await page.waitForURL((url) => url.hash.startsWith('#ref-'));
+
+    await page.goBack();
+    await page.waitForURL((url) => url.hash === `#${id}`);
+    await expect(number).toBeFocused();
+    await expect(number).toBeInViewport();
+    expect(await page.evaluate(() => 'sameDocument' in window)).toBe(true);
+  });
 
   test('a full-document Back load also lands focus on the heading', async ({
     page,
