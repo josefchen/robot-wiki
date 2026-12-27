@@ -108,7 +108,7 @@ test.describe('navigation shell', () => {
     ).toBeVisible();
     const main = page.locator('#main-content');
     await expect(
-      main.getByText('Kinematics', { exact: true }),
+      main.getByText('Robot Kinematics', { exact: true }),
     ).toBeVisible();
     // No progress counters and no draft placeholders: the page reads as an
     // index of what exists, not a project tracker.

@@ -25,10 +25,13 @@ export function buildGuideSearch(library: GuideLibrary) {
   }>();
   const exact = new Map<string, string>();
   const phrase = (q: string) => terms(q).join(' ');
+  // Name the guide a lesson leads to as its page does today.
+  const guideTitles = new Map(library.guides.map(({ title, url }) => [new URL(url).pathname, title]));
   for (const [key, lesson] of Object.entries(EXPLAINER_WORDS)) {
     const id = '/how-robots-work/#' + key;
     const { question: title, concept, steps } = lesson;
-    const text = steps.join('\n') + '\n\nFurther reading: ' + concept.article + ' ' + SITE_URL + concept.href;
+    const guide = guideTitles.get(concept.href.split('#')[0]) ?? concept.article;
+    const text = steps.join('\n') + '\n\nFurther reading: ' + guide + ' ' + SITE_URL + concept.href;
     documents.set(id, { id, title, url: SITE_URL + id, text, metadata: { license: library.license } });
     index.add({ id, heading: title, guide: 'How robots work', question: '', text, papers: '' });
     exact.set(phrase(title), id);

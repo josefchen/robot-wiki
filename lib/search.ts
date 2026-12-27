@@ -525,8 +525,9 @@ const topicSlugs = new Map([
 ]);
 
 /** An exact article title can be qualified by the site's subject, as in
- * "robotic kinematics" or "kinematics of robotics". Body matches can miss the
- * article when its author calls a robot a hand or an arm. */
+ * "robotic kinematics" or "kinematics of robotics", whether or not the title
+ * itself opens with "Robot". Body matches can miss the article when its author
+ * calls a robot a hand or an arm. */
 async function preferQualifiedTitle(query: string, hits: SearchHit[]) {
   const phrase = tokenize(query).join(' ');
   const qualifier = /^(?:robot|robotic|robotics) (.+)$|^(.+) (?:in|of|for) robotics$/.exec(phrase);
@@ -542,7 +543,7 @@ async function preferQualifiedTitle(query: string, hits: SearchHit[]) {
     // An article's public slug may spell out the topic in the reader's
     // words even when the heading names its audience (e.g. a curriculum).
     if (qualifier && (title === phrase || entry.slug.replaceAll('-', ' ') === phrase)) return true;
-    return qualifier ? title === (qualifier[1] ?? qualifier[2])
+    return qualifier ? title.replace(/^robot /, '') === (qualifier[1] ?? qualifier[2])
       : title.replace(/ for robotics$/, '') === `${validation![1]} evaluation`;
   });
   if (!article) return hits;
