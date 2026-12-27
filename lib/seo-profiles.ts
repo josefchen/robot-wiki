@@ -161,6 +161,12 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     description: 'Gemini Robotics, Google DeepMind\'s robot models: each release, how a reasoning model plans for an action model, what trials measured and who has access.',
     queries: ['gemini robotics', 'gemini robotics er', 'deepmind robot model'],
   },
+  '/manipulation/gpt-6-3-astra/': {
+    title: 'GPT-6.3 Astra in Robotics: Tests, Speed, Cost',
+    headTerm: 'GPT-6.3 Astra',
+    description: 'GPT-6.3 Astra is an OpenAI language model that labs use to run robots. It finished 45% of 330 attempts on a two-handed robot. See tests, speed and cost.',
+    queries: ['gpt 6.3 astra wiki', 'astra 6.3 robotics', 'gpt 6.3 robotics', 'astra 6.3 robot'],
+  },
   '/manipulation/nvidia-gr00t/': {
     title: 'NVIDIA GR00T: Robot Foundation Models',
     headTerm: 'NVIDIA GR00T',
