@@ -11,18 +11,19 @@ type CodeBlockProps = {
 /**
  * Fenced code block with a header bar (language/filename + copy control).
  * For MDX content, fenced blocks are syntax-highlighted by rehype-pretty-code
- * and styled via globals.css; this component is for hand-placed blocks.
+ * and styled via globals.css; this component is for hand-placed blocks. It is
+ * a sample to copy, not a figure, so it stays outside the figure frame.
  */
 export function CodeBlock({ code, language, title }: CodeBlockProps) {
   return (
-    <figure
+    <div
       data-language={language}
       data-brand-surface-id="surface:flat"
       data-brand-frame-depth="1"
       data-brand-frame-interior-registered="code"
       className="my-8 overflow-hidden rounded-[var(--code-radius)] bg-surface-2"
     >
-      <figcaption
+      <div
         data-brand-surface-id="surface:flat"
         className="flex items-center justify-between gap-3 px-6 pt-3 max-[359px]:flex-col max-[359px]:items-start"
       >
@@ -30,7 +31,7 @@ export function CodeBlock({ code, language, title }: CodeBlockProps) {
           {title ?? language ?? 'code'}
         </span>
         <CopyButton text={code} />
-      </figcaption>
+      </div>
       <pre
         {...scrollRegionAttributes({
           label: title ?? language ?? 'Code sample',
@@ -39,6 +40,6 @@ export function CodeBlock({ code, language, title }: CodeBlockProps) {
       >
         <code>{code}</code>
       </pre>
-    </figure>
+    </div>
   );
 }

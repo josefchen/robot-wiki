@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { render, screen } from '@testing-library/react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { CiteGuide } from '@/components/article/cite-guide';
 import { publishedModules } from '@/data/modules';
+import { inspectFigureDocument } from '@/lib/figure-system-check';
 import { guideBibtex, guideCitationText } from '@/lib/guide-citation';
 import { SITE_URL } from '@/lib/site';
 
@@ -52,5 +54,10 @@ describe('Cite this guide', () => {
     expect(fold.open).toBe(false);
     expect(screen.getByText('Cite this guide').closest('summary')).not.toBeNull();
     expect(container.querySelector('pre')!.textContent).toBe(guideBibtex({ entry, updated }));
+  });
+
+  it('is not counted as a figure', () => {
+    const html = `<main>${renderToStaticMarkup(<CiteGuide entry={entry} updated={updated} />)}</main>`;
+    expect(inspectFigureDocument(html, '/adjacent/home-robots/')).toEqual({ figures: [], violations: [] });
   });
 });
