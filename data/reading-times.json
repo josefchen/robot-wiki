@@ -4,24 +4,24 @@
     "minutes": 8
   },
   "manipulation/action-chunking": {
-    "words": 2098,
-    "minutes": 10
+    "words": 2352,
+    "minutes": 12
   },
   "manipulation/diffusion-policy": {
-    "words": 1230,
-    "minutes": 6
+    "words": 1972,
+    "minutes": 10
   },
   "manipulation/vla-models": {
     "words": 1506,
     "minutes": 8
   },
   "manipulation/pi-line": {
-    "words": 1956,
+    "words": 1979,
     "minutes": 10
   },
   "manipulation/generalist-policies": {
-    "words": 1508,
-    "minutes": 8
+    "words": 1787,
+    "minutes": 9
   },
   "manipulation/comparison-matrix": {
     "words": 1518,
@@ -36,8 +36,8 @@
     "minutes": 12
   },
   "manipulation/realtime-execution": {
-    "words": 1611,
-    "minutes": 8
+    "words": 1804,
+    "minutes": 9
   },
   "manipulation/cross-embodiment": {
     "words": 1726,
@@ -184,7 +184,7 @@
     "minutes": 10
   },
   "data-hardware/hardware-taxonomy": {
-    "words": 3637,
+    "words": 3638,
     "minutes": 18
   },
   "data-hardware/teleop-rigs": {
@@ -204,8 +204,8 @@
     "minutes": 8
   },
   "data-hardware/data-market": {
-    "words": 2768,
-    "minutes": 14
+    "words": 2982,
+    "minutes": 15
   },
   "data-hardware/research-arms-compared": {
     "words": 1297,
@@ -320,8 +320,8 @@
     "minutes": 11
   },
   "frontier/agentic-robotics": {
-    "words": 1692,
-    "minutes": 8
+    "words": 1771,
+    "minutes": 9
   },
   "frontier/humanoid-robots": {
     "words": 1435,
