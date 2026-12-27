@@ -706,7 +706,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/generalist-release-timeline.tsx',
     route: '/manipulation/generalist-policies/',
     quantityNames: ['records', 'month', 'checkpoint'],
-    text: `${GENERALIST_RELEASES.length} of ${GENERALIST_RELEASES.length} records are shown by source month. Currently selected is Helix from Figure. Its checkpoint is unverified. The source format is lab blog, vendor-reported.`,
+    text: `${GENERALIST_RELEASES.length} of ${GENERALIST_RELEASES.length} records are shown by source month. Currently selected is Helix from Figure. Trained checkpoint: no download found. The source format is lab blog, vendor-reported.`,
   },
   {
     component: 'JepaPlanning',

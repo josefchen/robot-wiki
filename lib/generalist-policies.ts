@@ -27,9 +27,9 @@ export interface GeneralistRelease {
   released: string;
   /** Human-readable release date for labels. */
   dateLabel: string;
-  /** True for a listed checkpoint, false for explicitly limited or planned access, null for unverified. */
+  /** True for a listed checkpoint, false for explicitly limited or planned access, null when no download was found. */
   openWeights: boolean | null;
-  /** Source-scoped note required for an unknown availability value. */
+  /** What the sources say about access or company use. Required when no download was found. */
   weightsNote?: string;
   /** How the release is documented. */
   provenance: ProvenanceTier;
@@ -51,10 +51,10 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     released: '2025-02',
     dateLabel: 'Feb 2025',
     openWeights: null,
-    weightsNote: 'The February 2025 announcement says Helix builds on an open-weight vision-language model, without naming it. Figure gives no download for the trained Helix controller.',
+    weightsNote: 'Helix builds on an open model that Figure does not name. Figure gives no download for Helix itself.',
     provenance: 'blog',
     capability:
-      'S2 represents the task. S1 uses that representation, camera images and joint positions to control the wrists, fingers, torso and head.',
+      'A large model works out the task. A small, faster one turns that into movements of the wrists, fingers, torso and head.',
     citationId: 'helix-2025',
   },
   {
@@ -64,11 +64,11 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     released: '2025-03',
     dateLabel: 'Mar 2025',
     openWeights: null,
-    weightsNote: 'DeepMind named Apptronik as a partner. The trusted-tester offer covered the separate ER reasoning model. The launch did not specify a weight release for the robot policy.',
+    weightsNote: 'DeepMind named Apptronik as a partner. The launch says nothing about releasing the weights of the model that moves the robot.',
     accessCitationId: 'gemini-robotics-blog-2025',
     provenance: 'paper',
     capability:
-      'March 2025 report: Gemini Robotics builds on Gemini Robotics-ER; the family extends Gemini 2.0 from embodied reasoning to robot actions.',
+      'The first of the family. It extends Google’s Gemini 2.0 from understanding a scene to moving a robot.',
     citationId: 'gemini-robotics-2025',
   },
   {
@@ -78,9 +78,10 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     released: '2025-03',
     dateLabel: 'Mar 2025',
     openWeights: true,
+    weightsNote: 'The license on this version bars commercial use.',
     provenance: 'paper',
     capability:
-      'The N1 paper pairs a vision-language model with a flow-matching action head and links a public 2-billion-parameter checkpoint.',
+      'NVIDIA’s first GR00T joins a model that reads images and text to a part that outputs movements. It has 2 billion parameters.',
     citationId: 'gr00t-n1-2025',
     accessCitationId: 'gr00t-n1-checkpoint-2025',
   },
@@ -91,7 +92,7 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     released: '2025-03',
     dateLabel: 'Mar 2025 report',
     openWeights: true,
-    weightsNote: 'The report appeared on March 10. The project released the GO-1 weights on September 19, 2025.',
+    weightsNote: 'The license bars commercial use. The report appeared on March 10 and the weights on September 19, 2025.',
     provenance: 'paper',
     capability:
       'GO-1 learns a representation of movement from consecutive video frames, so it can train on human video without action labels.',
@@ -105,7 +106,7 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     released: '2025-04',
     dateLabel: 'Apr 2025 paper',
     openWeights: true,
-    weightsNote: 'Physical Intelligence lists the checkpoint release in September 2025. Its catalog also offers a version tuned for DROID.',
+    weightsNote: 'The weights followed in September 2025. Whether Apache 2.0 or Google’s Gemma terms cover them is unsettled. Neither bars commercial use.',
     provenance: 'paper',
     capability:
       'Co-training on varied data helped the policy carry out household tasks in homes it had never seen.',
@@ -133,7 +134,7 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     released: '2025-11',
     dateLabel: 'Nov 2025',
     openWeights: null,
-    weightsNote: 'The openpi checkpoint catalog lists models through π0.5. A download for π0.6 is unverified.',
+    weightsNote: 'The company’s public catalog, openpi, stops at π0.5.',
     provenance: 'blog',
     capability:
       'The model uses separate training signals for language and movement so learning actions can preserve its visual and language skills.',
@@ -148,10 +149,10 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     released: '2026-01',
     dateLabel: 'Jan 2026',
     openWeights: null,
-    weightsNote: "Trained Helix 02 weight-release and licensing terms are not disclosed in the January 27, 2026 announcement.",
+    weightsNote: 'The January 27, 2026 announcement gives no download or license.',
     provenance: 'blog',
     capability:
-      "Figure reports S0, a 10M-parameter learned whole-body controller at 1 kHz, using over 1,000 hours of retargeted human motion and simulation training.",
+      'Adds a learned controller for the whole body, trained in simulation and on over 1,000 hours of human motion, Figure says.',
     citationId: 'helix-02-2026',
   },
   {
@@ -161,10 +162,10 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     released: '2026-01',
     dateLabel: 'Jan 2026 announcement',
     openWeights: null,
-    weightsNote: "Weight-download and licensing terms are not disclosed in the January 14, 2026 Series C announcement.",
+    weightsNote: 'The January 14, 2026 funding announcement gives no download or license.',
     provenance: 'press',
     capability:
-      "January 14, 2026 Series C: $1.4 billion raised at over $14 billion valuation. Omni-bodied capability is a company assertion. The announcement describes four training-data sources, not a full runtime architecture.",
+      'Skild says one model runs many robot bodies. The announcement describes its training data and leaves out how the model works.',
     citationId: 'skild-series-c-2026',
   },
   {
@@ -174,10 +175,10 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     released: '2026-04',
     dateLabel: 'Apr 2026',
     openWeights: null,
-    weightsNote: 'The April 2, 2026 post gives no weight download or licensing terms.',
+    weightsNote: 'The April 2, 2026 post gives no download or license.',
     provenance: 'blog',
     capability:
-      'Trained from scratch on half a million hours of real-world data with no robot data in pretraining; Generalist reports 99% average success on three tasks where GEN-0 reached 64%, with about 1 hour of robot data each.',
+      'Learned first from half a million hours recorded from people. Generalist reports 99% average success on three tasks, after about 1 hour of robot data each.',
     citationId: 'generalist-gen1-2026',
   },
   {
@@ -187,9 +188,10 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     released: '2026-04',
     dateLabel: 'Apr 2026',
     openWeights: true,
+    weightsNote: 'Companies may use it commercially, on the terms of the NVIDIA Open Model License.',
     provenance: 'docs',
     capability:
-      'N1.7 README: a Cosmos-Reason2-2B backbone, actions written as relative hand motion, and 20K hours of EgoScale human video in pretraining. Code is Apache 2.0; weights carry the NVIDIA Open Model License.',
+      'Learned from robot data and 20,000 hours of first-person video of people. It writes movements as relative hand motion.',
     citationId: 'isaac-gr00t-repo-2026',
     accessCitationId: 'gr00t-n17-checkpoint-2026',
   },
@@ -200,10 +202,10 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     released: '2026-04',
     dateLabel: 'Apr 2026 announcement',
     openWeights: null,
-    weightsNote: "Trained GO-2 weight availability and licensing are not established by the inspected announcement; no closed-weight conclusion is drawn.",
+    weightsNote: 'The announcement gives no download or license.',
     provenance: 'press',
     capability:
-      "A slower System 2 writes structured action sequences and a faster System 1 follows them using live observations; AgiBot gives no numerical rates.",
+      'A slower part plans a sequence of actions and a faster part follows it while watching the scene.',
     citationId: 'agibot-go2-2026',
   },
   {
@@ -213,10 +215,10 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     released: '2026-04',
     dateLabel: 'Apr 2026',
     openWeights: null,
-    weightsNote: 'The openpi checkpoint catalog lists models through π0.5. A download for π0.7 is unverified.',
+    weightsNote: 'The company’s public catalog, openpi, stops at π0.5.',
     provenance: 'blog',
     capability:
-      'Multimodal prompting with metadata, control modes, and generated subgoals; a lab PDF, no arXiv paper. Covered in The Pi Line.',
+      'Follows richer instructions, such as notes on speed or a picture of the next goal.',
     context: true,
     citationId: 'pi07-2026',
     accessCitationId: 'openpi-repo-2024',
@@ -228,10 +230,10 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     released: '2026-07',
     dateLabel: 'Jul 2026',
     openWeights: false,
-    weightsNote: "ER 2 is in public preview through the Gemini API. The VLA and On-Device models are for early-access partners; weight downloads and licensing terms are not disclosed.",
+    weightsNote: 'The models that move robots go to early-access partners. ER 2, which plans but does not move a robot, is open to any developer in preview.',
     provenance: 'blog',
     capability:
-      "July 30, 2026 announcement: VLA whole-body control; one checkpoint on Apollo 2 with SharpaWave, Apollo 2 with Inspire, and Franka Duo with Robotiq. Separate ER 2 and On-Device 2 roles.",
+      'One trained model runs both the Apollo 2 humanoid, from feet to fingertips, and two Franka arms.',
     citationId: 'gemini-robotics-2-2026',
   },
   {
@@ -241,10 +243,34 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     released: '2026-08',
     dateLabel: 'Aug 2026',
     openWeights: null,
-    weightsNote: 'The S1 report describes the experiment and gives no checkpoint download.',
+    weightsNote: 'The S1 report gives no download.',
     provenance: 'blog',
-    capability: 'Skild showed the model one demonstration video of an unfamiliar task. Its evaluation credited completed steps and allowed a person to help after a failure.',
+    capability: 'Skild showed the model one demonstration video of an unfamiliar task. Its score counts completed steps, and a person could help after a failure.',
     citationId: 'skild-s1-2026',
+  },
+  {
+    id: 'gen-15',
+    name: 'GEN-1.5',
+    org: 'Generalist AI',
+    released: '2026-08',
+    dateLabel: 'Aug 2026',
+    openWeights: null,
+    weightsNote: 'Generalist’s own post is the only source here.',
+    provenance: 'blog',
+    capability: 'Shown one demonstration of 3 to 12 seconds, it averaged 59% success over ten tasks, Generalist reports.',
+    citationId: 'gen-1-5-2026',
+  },
+  {
+    id: 'helix-25',
+    name: 'Helix 2.5',
+    org: 'Figure',
+    released: '2026-09',
+    dateLabel: 'Sep 2026',
+    openWeights: null,
+    weightsNote: 'Figure’s own post is the only source here.',
+    provenance: 'blog',
+    capability: 'Figure reports that it finished 237 of 420 tries at three chores in 30 homes it had never seen.',
+    citationId: 'helix-2-5-2026',
   },
   {
     id: 'agibot-go3-preview',
@@ -256,7 +282,7 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     weightsNote: 'On October 29 AgiBot announced a preview and promised a release by the end of 2026.',
     provenance: 'press',
     capability:
-      'AgiBot says GO-3 Preview joins task understanding, future-state prediction and action generation in one architecture, WRAM, and ranks first on the RoboDojo, RoboTwin and RoboColiseum benchmarks.',
+      'One model understands the task, predicts what happens next and outputs movements. AgiBot says it ranks first on three benchmarks.',
     citationId: 'agibot-go3-preview-2026',
   },
   {
@@ -266,10 +292,10 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     released: '2026-11',
     dateLabel: 'Nov 2026',
     openWeights: false,
-    weightsNote: 'On December 1 NVIDIA said early access was forthcoming. The research page lists December for code and links training data. A download for the trained policy is unverified.',
+    weightsNote: 'On December 1 NVIDIA said early access was still to come.',
     provenance: 'blog',
     capability:
-      'A world action model: one diffusion transformer predicts future video and actions together. NVIDIA reports 40% zero-shot success on 50 tasks new to the target robot, and 95% after five demonstrations each.',
+      'Predicts video of the scene along with the movements. NVIDIA reports 40% success on 50 tasks new to the robot, and 95% after five demonstrations each.',
     citationId: 'gr00t-2-2026',
     accessCitationId: 'gr00t-2-december-access-2026',
   },
@@ -280,10 +306,10 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     released: '2026-11',
     dateLabel: 'Nov 2026',
     openWeights: false,
-    weightsNote: 'Rolling out to robotics partners from November 10, 2026; weight downloads and licensing terms are not disclosed.',
+    weightsNote: 'It goes to DeepMind’s robotics partners, from November 10, 2026.',
     provenance: 'blog',
     capability:
-      'DeepMind reports 30% to 100% higher success than earlier baselines, depending on the task, and 96% success kitting parts with Apollo 2 humanoids in a Mercedes-Benz proof of concept.',
+      'DeepMind reports 96% success packing car parts in order with Apollo 2 humanoids, in a trial with Mercedes-Benz. It gives no number of tries.',
     citationId: 'gemini-robotics-2-5-2026',
   },
   {
@@ -293,11 +319,38 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     released: '2026-11',
     dateLabel: 'Nov 2026 weights',
     openWeights: true,
-    weightsNote: 'Runway introduced Praxis-1 in September and released its weights in November. It offers the DROID checkpoint for a Franka arm with a Robotiq gripper. The download requires accepting the model host’s access conditions.',
+    weightsNote: 'The Apache 2.0 license allows commercial use. Runway introduced the model in September and released its weights in November. The download requires accepting the model host’s access conditions.',
     provenance: 'blog',
-    capability: 'The base checkpoint needs a robot-specific action head and training. Runway used the DROID version for its RoboLab-120 simulation.',
+    capability: 'The version linked here runs a Franka arm with a Robotiq gripper. The base version must be trained for a robot first.',
     citationId: 'runway-praxis-1-open-2026',
     accessCitationId: 'praxis-1-droid-card-2026',
+  },
+  {
+    id: 'gen-16',
+    name: 'GEN-1.6',
+    org: 'Generalist AI',
+    released: '2026-12',
+    dateLabel: 'Dec 2026',
+    openWeights: null,
+    weightsNote: 'Generalist’s own post is the only source here.',
+    provenance: 'blog',
+    capability: 'Generalist says its first training took one day and 1.4% of the computing that GEN-1.5 needed.',
+    citationId: 'gen-1-6-2026',
+  },
+  {
+    id: 'pi1-context',
+    name: 'π1',
+    org: 'Physical Intelligence',
+    released: '2026-12',
+    dateLabel: 'Dec 2026',
+    openWeights: null,
+    weightsNote: 'The company’s public catalog, openpi, stops at π0.5.',
+    provenance: 'blog',
+    capability:
+      'Got halfway through tasks that take an expert operator about 7 minutes, Physical Intelligence reports.',
+    context: true,
+    citationId: 'pi1-blog-2026',
+    accessCitationId: 'openpi-repo-2024',
   },
 ];
 
@@ -308,7 +361,7 @@ export function releaseWeightState(release: GeneralistRelease): Exclude<OpenFilt
 }
 
 export function releaseWeightLabel(release: GeneralistRelease): string {
-  return release.openWeights === null ? 'unverified' : release.openWeights ? 'downloadable' : 'restricted or planned';
+  return release.openWeights === null ? 'no download found' : release.openWeights ? 'downloadable' : 'restricted or planned';
 }
 
 export function filterReleases(filter: OpenFilter): GeneralistRelease[] {

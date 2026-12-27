@@ -47,7 +47,7 @@ describe('GeneralistReleaseTimeline', () => {
     expect(container.querySelector('[data-figure-title]')).toHaveTextContent('Which robot policies have downloadable weights?');
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent('month of the paper or announcement');
     expect(screen.getByTestId('checkpoint-key')).toHaveTextContent('Restricted or planned');
-    expect(screen.getByTestId('checkpoint-key')).toHaveTextContent('Unverified');
+    expect(screen.getByTestId('checkpoint-key')).toHaveTextContent('No download found');
     expect(container.querySelectorAll('[data-release][data-filled]')).toHaveLength(filterReleases('open').length);
     expect(container.querySelectorAll('[data-release][data-status="closed"] path')).toHaveLength(filterReleases('closed').length);
     const adjust = container.querySelector('details[data-figure-fold="adjust"]')!;
@@ -83,7 +83,7 @@ describe('GeneralistReleaseTimeline', () => {
     expect(status.closest('details')).toBeNull();
     const heard = listen(container);
     const toggles: [string, OpenFilter][] = [
-      ['Downloadable only', 'open'], ['Restricted or planned', 'closed'], ['Unverified', 'undisclosed'], ['Unverified', 'undisclosed'], ['All', 'all'],
+      ['Downloadable only', 'open'], ['Restricted or planned', 'closed'], ['No download found', 'undisclosed'], ['No download found', 'undisclosed'], ['All', 'all'],
     ];
     let lastLabel = '';
     const expected = [];
@@ -91,7 +91,7 @@ describe('GeneralistReleaseTimeline', () => {
       await user.click(screen.getByRole('button', { name: label }));
       const matches = filterReleases(filter);
       const selected = matches.find((r) => r.id === container.querySelector('[data-source-selected]')?.getAttribute('data-source-selected'))!;
-      const message = `${matches.length} of ${GENERALIST_RELEASES.length} shown. ${selected.name} selected. Checkpoint ${releaseWeightLabel(selected)}.`;
+      const message = `${matches.length} of ${GENERALIST_RELEASES.length} shown. ${selected.name} selected. Trained checkpoint: ${releaseWeightLabel(selected)}.`;
       expect(status).toHaveTextContent(message);
       if (label !== lastLabel) expected.push(message);
       lastLabel = label;
@@ -100,11 +100,21 @@ describe('GeneralistReleaseTimeline', () => {
     heard.stop();
   });
 
-  it('tapping a row opens its card', () => {
+  it('tapping a row opens its card directly under the row, and every row stays in the chart', () => {
     const { container } = render(<GeneralistReleaseTimeline />);
+    const detail = screen.getByTestId('release-detail');
+    const drawn = () => [...container.querySelectorAll('[data-release]')].map((row) => row.getAttribute('data-release'));
+    for (const release of [GENERALIST_RELEASES[9], GENERALIST_RELEASES[0], GENERALIST_RELEASES.at(-1)!]) {
+      fireEvent.click(container.querySelector(`[data-release="${release.id}"]`)!);
+      expect(detail).toHaveTextContent(release.name);
+      const above = detail.previousElementSibling!.querySelectorAll('[data-release]');
+      expect([...above].at(-1)).toHaveAttribute('data-release', release.id);
+      expect(drawn()).toEqual(GENERALIST_RELEASES.map((r) => r.id));
+    }
+    expect(screen.getAllByRole('img')).toHaveLength(1);
     fireEvent.click(container.querySelector('[data-release="skild-brain"]')!);
     expect(screen.getByTestId('release-detail')).toHaveTextContent('Skild Brain');
-    expect(screen.getByTestId('release-availability')).toHaveTextContent('Trained checkpoint · unverified');
+    expect(screen.getByTestId('release-availability')).toHaveTextContent('Trained checkpoint · no download found');
   });
 
   it('source types sit behind a toggle in Adjust more, with a legend separating papers from vendor material', async () => {
@@ -136,7 +146,7 @@ describe('GeneralistReleaseTimeline', () => {
       screen.getByRole('button', { name: /^AgiBot GO-1$/i }),
     ).toBeInTheDocument();
     expect(screen.getByTestId('generalist-filter-status')).toHaveTextContent(`${filterReleases('open').length} of ${GENERALIST_RELEASES.length} shown`);
-    await user.click(screen.getByRole('button', { name: /^unverified$/i }));
+    await user.click(screen.getByRole('button', { name: /^no download found$/i }));
     expect(
       screen.queryByRole('button', { name: /^GR00T N1$/i }),
     ).not.toBeInTheDocument();
@@ -185,7 +195,7 @@ describe('GeneralistReleaseTimeline', () => {
     await user.keyboard('{ArrowLeft}');
     expect(first).toHaveAttribute('aria-pressed', 'true');
     await user.keyboard('{End}');
-    expect(screen.getByRole('button', { name: 'Praxis-1' })).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'π1' })).toHaveFocus();
     await user.keyboard('{Home}');
     expect(first).toHaveFocus();
   });
@@ -199,6 +209,13 @@ describe('GeneralistReleaseTimeline', () => {
       if (r.accessCitationId) expect(urls).toContain(getCitation(r.accessCitationId)?.url);
       expect(row).toHaveTextContent(releaseWeightLabel(r));
       if (r.weightsNote) expect(row).toHaveTextContent(r.weightsNote);
+    }
+  });
+
+  it('says what a company may do with each downloadable model', () => {
+    render(<GeneralistReleaseTimeline />);
+    for (const r of filterReleases('open')) {
+      expect(screen.getByTestId(`release-row-${r.id}`)).toHaveTextContent(/commercial/);
     }
   });
 
@@ -223,22 +240,22 @@ describe('GeneralistReleaseTimeline', () => {
       'aria-label',
       expect.stringContaining('source month and checkpoint access'),
     );
-    expect(screen.getByTestId('checkpoint-key')).toHaveTextContent('Unverified');
+    expect(screen.getByTestId('checkpoint-key')).toHaveTextContent('No download found');
     expect(screen.getByRole('button', { name: /^Helix$/i })).toHaveAttribute('data-status', 'undisclosed');
-    await user.click(screen.getByRole('button', { name: /^unverified$/i }));
+    await user.click(screen.getByRole('button', { name: /^no download found$/i }));
     const skild = screen.getByRole('button', { name: /^Skild Brain$/i });
     expect(skild).toHaveAttribute('data-status', 'undisclosed');
     await user.click(skild);
-    expect(screen.getByTestId('release-detail')).toHaveTextContent('Trained checkpoint · unverified');
+    expect(screen.getByTestId('release-detail')).toHaveTextContent('Trained checkpoint · no download found');
     expect(screen.getByTestId('release-detail')).toHaveTextContent(/January 14, 2026/);
     expect(screen.getByTestId('release-detail')).not.toHaveTextContent('closed weights');
-    expect(screen.getByTestId('release-row-skild-brain')).toHaveTextContent('unverified');
+    expect(screen.getByTestId('release-row-skild-brain')).toHaveTextContent('no download found');
   });
 
   it('reset restores the default filter and selection', async () => {
     const user = userEvent.setup();
     render(<GeneralistReleaseTimeline />);
-    await user.click(screen.getByRole('button', { name: /^unverified$/i }));
+    await user.click(screen.getByRole('button', { name: /^no download found$/i }));
     await user.click(screen.getByRole('button', { name: /^Skild Brain$/i }));
     await user.click(screen.getByRole('button', { name: /reset/i }));
     expect(screen.getByRole('button', { name: /^all$/i })).toHaveAttribute(
