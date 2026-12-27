@@ -6,7 +6,7 @@ export const ONE_X_BRIEF: CompanyBrief = {
   title: '1X Technologies: NEO Humanoid and World Model',
   description:
     '1X Technologies builds NEO, a humanoid robot for the home: its price, hands, factory plans, remote help and the world model behind its policy.',
-  lead: '1X Technologies is a Palo Alto company that builds NEO, a bipedal humanoid robot for household chores',
+  lead: '1X Technologies is a San Carlos company that builds NEO, a bipedal humanoid robot for household chores',
   asOf: '2026-12-16',
   summary: [
     '1X lists NEO at $20,000, or $499 a month after a refundable $200 deposit, with US deliveries promised from 2026. [[1x-order-2026]] 1X lists 22 degrees of freedom per NEO hand. [[1x-neo-2026]] Counting three wrist degrees of freedom as well, 1X gives 25 per hand. [[1x-neos-hands-2026]] Building for volume, 1X said in April 2026 that its factory was ramping toward 10,000 NEOs a year. [[1x-neo-factory-2026]] Owners can book a remote expert for chores NEO does not know, which 1X calls "helping NEO learn." [[1x-neo-2026]] A 1X job listing offers a senior data-collection operator in San Carlos $36 to $46 an hour. [[onex-senior-operator-posting]]',

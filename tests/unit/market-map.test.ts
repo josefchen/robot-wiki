@@ -437,9 +437,10 @@ describe('timelineEvents', () => {
       type: 'IPO',
       // Priced 2026-08-06 at 150.8 yuan/share (Reuters via CNBC); the old
       // $618M / 2026-08-10 values were the pre-pricing approval snapshot.
+      // Dated by the listing on 19 August.
       amountUsd: 904_000_000,
       valuationUsd: 9_040_000_000,
-      date: '2026-08-06',
+      date: '2026-08-19',
     });
     expect(byId['nimble-robotics']).toMatchObject({
       type: 'Series C',

@@ -1480,7 +1480,7 @@ const ROWS: Company[] = [
     website: 'https://www.1x.tech',
     logo: '1x-technologies-logo',
     hq: {
-      city: 'Palo Alto',
+      city: 'San Carlos',
       country: 'US',
     },
     founded: 2014,
@@ -1531,6 +1531,11 @@ const ROWS: Company[] = [
         url: 'https://www.humanoidsdaily.com/news/1x-neo-developers-december-runtime-2026-bornich',
         title: '1X Will Ship NEO to Developers in December, Plans Weekly Leaderboard and Live Robot Runs',
         asOf: '2026-12-16',
+      },
+      {
+        url: 'https://www.1x.tech/about',
+        title: '1X: About ("based in San Carlos, CA")',
+        asOf: '2026-12-27',
       },
     ],
     confidence: 'medium',
@@ -1812,7 +1817,7 @@ const ROWS: Company[] = [
     founded: 1992,
     segment: 'humanoids',
     subSegment: 'industrial-humanoids',
-    description: 'Builds the fully electric Atlas humanoid for industrial work, with first deployments at Hyundai and Google DeepMind; a Hyundai Motor Group subsidiary.',
+    description: 'Builds the electric Atlas humanoid for industrial work and the Spot quadruped as a Hyundai Motor Group subsidiary, with all 2026 Atlas fleets committed to Hyundai and Google DeepMind.',
     approach: [
       'electric-atlas',
       'whole-body-control',
@@ -1902,7 +1907,7 @@ const ROWS: Company[] = [
     latestRound: {
       type: 'IPO',
       amountUsd: 904000000,
-      date: '2026-08-06',
+      date: '2026-08-19',
       valuationUsd: 9040000000,
       leadInvestors: [],
       sourceUrl: 'https://www.cnbc.com/2026/08/06/chinese-humanoid-robot-maker-unitree-prices-ipo-at-9-billion-valuation.html',
@@ -1946,6 +1951,11 @@ const ROWS: Company[] = [
         url: 'https://www.humanoidsdaily.com/news/unitree-stock-surge-commercialization-valuation-warning',
         title: 'After Its Stock Surge, Unitree Warns Humanoid Commercialization Is Still in Its Early Days',
         asOf: '2026-11-12',
+      },
+      {
+        url: 'https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-18/688836_20260818_ROD1.pdf',
+        title: 'Unitree listing announcement, Shanghai Stock Exchange (in Chinese): shares list on 19 August 2026',
+        asOf: '2026-12-27',
       },
     ],
     confidence: 'medium',

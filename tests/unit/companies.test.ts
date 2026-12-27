@@ -176,7 +176,9 @@ describe('COMPANIES data', () => {
     // $618M/2026-08-10 snapshot was the pre-pricing approval figure carried
     // by a since-dead Caixin URL.
     expect(unitree?.latestRound?.amountUsd).toBe(904_000_000);
-    expect(unitree?.latestRound?.date).toBe('2026-08-06');
+    // The round is dated by the listing (SSE announcement, 18 Aug 2026), as
+    // on the company's profile and the rounds page, not by the pricing.
+    expect(unitree?.latestRound?.date).toBe('2026-08-19');
     expect(unitree?.latestRound?.valuationUsd).toBe(9_040_000_000);
     // Qualified on 2026-09-24: the 5,500-unit 2025
     // shipment, 30,000+ cumulative quadruped and ~33% share literals were

@@ -180,9 +180,9 @@ test.describe('market map visualization', () => {
     await openMoreFilters(page);
     await page.getByLabel('Country', { exact: true }).selectOption('US');
     // 6 -> 7 on 2026-10-19 (market-map field audit): 1X Technologies'
-    // headquarters moved Oslo -> Palo Alto, as its Wikipedia body states
-    // ("headquartered in Palo Alto, California"), so it joins the US
-    // humanoids. Its confidence is medium, so the high count stays 4.
+    // headquarters moved from Oslo to California (San Carlos, by its own
+    // about page), so it joins the US humanoids. Its confidence is medium,
+    // so the high count stays 4.
     await expect(page.getByText(`${countWhere((c) => c.segment === 'humanoids' && c.hq.country === 'US')} of ${COMPANY_COUNT} companies`)).toBeVisible();
 
     await page.getByLabel('Confidence', { exact: true }).selectOption('high');
