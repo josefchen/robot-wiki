@@ -339,10 +339,10 @@ test.describe('home front page', () => {
     expect(entries).toEqual([
       { key: 'now', links: ['/now/'], title: 'Robotics now', line: `${DEVELOPMENTS.length} developments since ${since}.`, media: 0 },
       { key: 'how-robots-work', links: ['/how-robots-work/', '/robots-in-3d/'], title: 'How robots work', line: `${EXPLAINER_ORDER.length} short explainers you can turn in 3D.`, media: 0 },
-      { key: 'market-map', links: ['/market-map/', ROUNDS_PAGE_PATH, '/market-map/public/', '/companies/unitree/'], title: 'Market map', line: `${COMPANIES.length} companies, with the sources behind each figure.`, media: 0 },
-      { key: 'playground', links: ['/playground/'], title: 'Playground', line: 'Pose a small robot arm one joint at a time.', media: 0 },
+      { key: 'market-map', links: ['/market-map/', ROUNDS_PAGE_PATH, '/market-map/public/', '/companies/unitree/'], title: 'Market map', line: `${COMPANIES.length} companies and their sources.`, media: 0 },
+      { key: 'playground', links: ['/playground/'], title: 'Playground', line: 'Pose a small robot arm.', media: 0 },
       { key: 'glossary', links: ['/glossary/'], title: 'Glossary', line: `${GLOSSARY.length} terms, each defined with its sources.`, media: 0 },
-      { key: 'a-z', links: ['/a-z/'], title: 'A to Z index', line: `All ${publishedModules().length} articles in one list.`, media: 0 },
+      { key: 'a-z', links: ['/a-z/'], title: 'A to Z index', line: `All ${publishedModules().length} articles.`, media: 0 },
     ]);
     expect(counts.explainers).toBe(EXPLAINER_ORDER.length);
     expect(counts.companies).toBe(COMPANIES.length);

@@ -5,12 +5,13 @@ import { HomeSearch } from '@/components/home/home-search';
 import { HowMade } from '@/components/home/how-made';
 import { LatestChanges } from '@/components/home/latest-changes';
 import { StartHere } from '@/components/home/start-here';
+import { SiteStatement } from '@/components/site-statement';
 import { IntentLink } from '@/components/ui/intent-link';
 import { materialAttributes } from '@/lib/site-materials';
 import { startHere } from '@/lib/featured-article';
 import { formatCount, homeCounts } from '@/lib/home-counts';
 import { latestChanges } from '@/lib/home-updates';
-import { PUBLIC_DESCRIPTOR, PUBLIC_IDENTITY } from '@/lib/identity';
+import { HOME_STATEMENT, PUBLIC_DESCRIPTOR, PUBLIC_IDENTITY } from '@/lib/identity';
 import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
 import {
   HOME_META_DESCRIPTION,
@@ -43,7 +44,8 @@ export const metadata: Metadata = {
  * Home is the front page of a reference work: it shows what the wiki holds
  * and the way to each part of it. The first screen sets the name, the
  * descriptor, the search and the counts above the contents, every article
- * under its field. Below: where to start, the parts of the site that are
+ * under its field, with one sentence on what this is and who writes it.
+ * Below: where to start, the parts of the site that are
  * not articles, what changed lately and how the wiki is kept. Scope,
  * reading guidance and the citation caveat live on /about/.
  *
@@ -122,6 +124,11 @@ export default function Home() {
             Learn robotics in 3D
           </IntentLink>
         </div>
+        {/* The locked descriptor stands alone with the name, so the plain
+            sentence on what this is and who writes it opens the contents. */}
+        <p data-home-statement className="section-lead mb-6 sm:col-span-full">
+          <SiteStatement text={HOME_STATEMENT} />
+        </p>
         <ContentsIndex />
       </section>
 

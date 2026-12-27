@@ -1,14 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Breadcrumbs, breadcrumbJsonLd } from '@/components/article/breadcrumbs';
+import { SiteStatement } from '@/components/site-statement';
 import { IntentLink } from '@/components/ui/intent-link';
 import { DOMAIN_META } from '@/data/modules';
+import { ABOUT_STATEMENT, PUBLIC_IDENTITY } from '@/lib/identity';
 import { learningPaths } from '@/lib/learning-paths';
 import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
 import {
   STANDALONE_SEO_DESCRIPTIONS,
   STANDALONE_SEO_TITLES,
 } from '@/lib/seo';
+import { webPageJsonLd } from '@/lib/structured-data';
 
 const title = 'About';
 
@@ -42,16 +45,27 @@ export default function AboutPage() {
           ]),
         }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: webPageJsonLd({
+            type: 'AboutPage',
+            path: '/about/',
+            name: `${title} ${PUBLIC_IDENTITY}`,
+            description: ABOUT_STATEMENT,
+          }),
+        }}
+      />
       <Breadcrumbs variant="eyebrow" items={[{ label: 'Home', href: '/' }, { label: title }]} />
       <header data-pagefind-body>
         <h1 className="display-h1">
-          About
+          {title} {PUBLIC_IDENTITY}
         </h1>
         <p
           data-about-scope
           className="page-lead"
         >
-          Robot Wiki covers modern robot learning, from{' '}
+          <SiteStatement text={ABOUT_STATEMENT} /> It runs from{' '}
           {DOMAIN_META.manipulation.name} and{' '}
           {DOMAIN_META['world-models'].name} to the{' '}
           {DOMAIN_META.classical.name} underneath. The Market Map and the
@@ -155,7 +169,7 @@ export default function AboutPage() {
         >
           editorial policy
         </Link>
-        . The author and every image license are listed in the{' '}
+        . Every image license is listed in the{' '}
         <Link
           data-brand-control-id="control:link-focus"
           href="/credits/"
