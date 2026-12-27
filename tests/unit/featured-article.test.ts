@@ -85,7 +85,7 @@ describe('"Start here" picks', () => {
       'What Is a World Model?',
       'Vision-Language-Action Models',
       'Humanoid Whole-Body Control',
-      'The Reliability Gap',
+      'The Robot Reliability Gap',
     ]);
     expect(featuredArticle()).toEqual(entries[0]);
     expect(entries[0].href).toBe('/world-models/taxonomy/');

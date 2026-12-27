@@ -333,13 +333,13 @@ const entries: Array<[Domain, string, string, string]> = [
   [
     'manipulation',
     'generalist-policies',
-    'Other Generalist Policies',
+    'Generalist Robot Policies',
     'Reading the claims for Gemini Robotics, GR00T, Helix and GO-2.',
   ],
   [
     'manipulation',
     'comparison-matrix',
-    'Comparison Matrix',
+    'VLA Models Compared',
     'Compare planned moves, executed moves and downloadable weights.',
   ],
   [
@@ -363,7 +363,7 @@ const entries: Array<[Domain, string, string, string]> = [
   [
     'manipulation',
     'cross-embodiment',
-    'Learning Across Robots',
+    'Cross-Embodiment Learning',
     'Can two robots share a demonstration?',
   ],
   [
@@ -561,7 +561,7 @@ const entries: Array<[Domain, string, string, string]> = [
   [
     'data-hardware',
     'hardware-taxonomy',
-    'Hardware Taxonomy',
+    'Robot Hardware and Prices',
     "A buyer's guide from SO-101 to Jetson Thor.",
   ],
   [
@@ -579,7 +579,7 @@ const entries: Array<[Domain, string, string, string]> = [
   [
     'data-hardware',
     'industrial-deployment',
-    'Industrial Deployment',
+    'Industrial Robot Deployment',
     'Who pays when a robot stops?',
   ],
   [
@@ -663,13 +663,13 @@ const entries: Array<[Domain, string, string, string]> = [
   [
     'classical',
     'kinematics',
-    'Kinematics',
+    'Robot Kinematics',
     'Where will the hand land?',
   ],
   [
     'classical',
     'motion-planning',
-    'Motion Planning',
+    'Robot Motion Planning',
     'Configuration space, RRT and its variants, and trajectory optimization.',
   ],
   [
@@ -729,13 +729,13 @@ const entries: Array<[Domain, string, string, string]> = [
   [
     'frontier',
     'reliability-gap',
-    'The Reliability Gap',
+    'The Robot Reliability Gap',
     'How often must someone intervene?',
   ],
   [
     'frontier',
     'dexterity',
-    'Dexterity',
+    'Robot Dexterity',
     'How touch guides a grasp.',
   ],
   [
@@ -759,7 +759,7 @@ const entries: Array<[Domain, string, string, string]> = [
   [
     'frontier',
     'safety-and-assurance',
-    'Safety and Assurance',
+    'Robot Safety Standards and Assurance',
     'How safety controllers constrain learned policies.',
   ],
   [

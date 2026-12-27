@@ -95,4 +95,14 @@ describe('Robot Wiki MCP', () => {
     expect(db.search('nonsense_xyzzy').results).toEqual([]);
     expect(db.fetch('../data')).toBeUndefined();
   });
+
+  it('ends a lesson with the current name of the guide it leads to', () => {
+    const kinematics = {
+      title: 'Robot Kinematics', url: SITE_URL + '/classical/kinematics/', reviewed: '2026-12-24',
+      sections: [{ title: 'Introduction', url: SITE_URL + '/classical/kinematics/', text: 'Joint angles.', sources: [] }],
+    };
+    const db = buildGuideSearch({ ...library, guides: [...library.guides, kinematics] });
+    expect(db.fetch('/how-robots-work/#arm')?.text)
+      .toContain('Further reading: Robot Kinematics ' + SITE_URL + '/classical/kinematics/#');
+  });
 });

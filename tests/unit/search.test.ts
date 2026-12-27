@@ -944,12 +944,12 @@ describe('reader questions in prose search', () => {
     expect(await leading('robot learning roadmap 2030')).toBeUndefined();
   });
 
-  it.each(['robotic kinematics', 'robotics kinematics', 'kinematics of robotics'])(
+  it.each(['robot kinematics', 'robotic kinematics', 'robotics kinematics', 'kinematics of robotics'])(
     'returns the published article for the qualified title %s even when it lacks the literal phrase',
     async (query) => {
       const hits = await searchPagefind(async () => ({ results: [] }), query);
       expect(hits).toEqual([{
-        url: '/classical/kinematics/', title: 'Kinematics',
+        url: '/classical/kinematics/', title: 'Robot Kinematics',
         excerpt: 'Where will the hand land?',
       }]);
     },
