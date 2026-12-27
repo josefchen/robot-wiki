@@ -306,7 +306,7 @@ describe('/now/', () => {
       container.querySelector(`[data-method-row="${id}"] [data-method-end="${which}"] [data-method-when]`)?.textContent;
     expect(when('robotics-venture-funding', 'earlier')).toBe('Q3 2025');
     expect(when('ukraine-ground-robot-missions', 'earlier')).toBe('January 2026');
-    expect(when('ukraine-ground-robot-missions', 'later')).toBe('October 2026, a record');
+    expect(when('ukraine-ground-robot-missions', 'later')).toBe('November 2026');
     expect(when('gemini-robotics-release-gap', 'earlier')).toBe('Gemini Robotics 1.5 to 2');
     expect(when('robolab-120-success', 'earlier')).toBe('π0 paper, October 2024');
     expect(when('da-vinci-installed-base', 'earlier')).toBe('30 September 2025. Installed base');

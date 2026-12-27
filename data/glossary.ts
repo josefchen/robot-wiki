@@ -510,7 +510,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     id: 'force-feedback',
     term: 'force feedback',
     definition:
-      'Force feedback is measuring the forces at a tool tip and letting the operator feel them through the controls; without it, surgeons judge tissue contact by sight. Intuitive reports that the da Vinci 5\'s force-feedback instruments cut force on tissue by up to 43 percent in preclinical trials.',
+      'Force feedback is measuring the forces at a tool tip and letting the operator feel them through the controls; without it, surgeons judge tissue contact by sight. Intuitive\'s March 2024 release says the da Vinci 5\'s force-feedback instruments cut force on tissue by up to 43 percent in preclinical trials.',
     citations: ['davinci5-clearance-2024'],
   },
   {

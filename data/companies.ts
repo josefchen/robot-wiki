@@ -831,7 +831,7 @@ const ROWS: Company[] = [
       'Isaac GR00T reference humanoid, to be used by Ai2, ETH Zurich, Stanford and UC San Diego labs',
     ],
     openSource: [
-      'Isaac GR00T N1.6 and Cosmos open models (on Hugging Face)',
+      'Isaac GR00T N1.7 and Cosmos open models (on Hugging Face)',
       'Isaac Lab-Arena (simulation framework)',
       'OSMO (workflow command center)',
     ],
@@ -1565,7 +1565,7 @@ const ROWS: Company[] = [
     founded: 2015,
     segment: 'humanoids',
     subSegment: 'industrial-humanoids',
-    description: 'Builds Digit, a bipedal robot working in manufacturing, distribution and logistics; it completed its merger with the SPAC Churchill Capital Corp XI on 4 November 2026, with trading on Nasdaq as AGLT set to start the next day.',
+    description: 'Builds Digit, a bipedal robot working in manufacturing, distribution and logistics; it completed its merger with the SPAC Churchill Capital Corp XI on 4 November 2026, and began trading on Nasdaq as AGLT the next day.',
     approach: [
       'bipedal-locomotion',
       'warehouse-automation',
@@ -1597,6 +1597,11 @@ const ROWS: Company[] = [
     ],
     openSource: [],
     sources: [
+      {
+        url: 'https://www.agilityrobotics.com/content/agility-becomes-first-u-s-publicly-listed-pure-play-humanoid-robotics-company-begins-trading-today-on-nasdaq-as-aglt',
+        title: 'Agility Becomes First U.S. Publicly Listed Pure-Play Humanoid Robotics Company, Begins Trading Today on Nasdaq as AGLT',
+        asOf: '2026-12-12',
+      },
       {
         url: 'https://www.agilityrobotics.com/content/agility-robotics-to-go-public-through-merger-with-churchill-capital-corp-xi',
         title: 'Agility Robotics to Go Public Through Merger with Churchill Capital Corp XI (first-party; $2.5B; ticker AGLT)',
@@ -1921,7 +1926,7 @@ const ROWS: Company[] = [
     },
     status: 'public',
     deployments: [
-      '2025 humanoid shipments, cumulative quadruped shipments, and global sales-share rank not verified from an inspected Unitree company body',
+      '5,511 humanoids shipped and 23,037 quadrupeds sold in 2025 (prospectus)',
     ],
     openSource: [
       'UnifoLM-VLA-0 model',
@@ -1929,6 +1934,11 @@ const ROWS: Company[] = [
       'unitree_IL_lerobot',
     ],
     sources: [
+      {
+        url: 'https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2026/2026-8/2026-08-14/12492967.PDF',
+        title: 'Unitree final prospectus (in Chinese), 14 August 2026: units shipped and sold, pp. 1-1-144 to 1-1-146',
+        asOf: '2026-11-20',
+      },
       {
         url: 'https://restofworld.org/2026/unitree-china-humanoid-robot-shanghai-ipo/',
         title: 'China robot maker Unitree files for $610 million Shanghai IPO',
@@ -2717,9 +2727,8 @@ const ROWS: Company[] = [
       leadInvestors: [],
       sourceUrl: 'https://www.cxodigitalpulse.com/chinas-galaxea-ai-raises-290-4-million-in-series-b-round-to-accelerate-robotics-push/',
       caveat: {
-        text: 'The AI Insider, citing Yicai Global, puts the valuation at roughly $29 billion, while The Paper reports more than 20 billion yuan; the card gives no valuation.',
+        text: 'The Paper reports a valuation of more than 20 billion yuan, a floor and not an exact figure.',
         sourceUrls: [
-          'https://theaiinsider.tech/2026/04/04/chinese-robotics-startup-galaxea-ai-raises-290m-usd-in-series-b-funding-valued-at-29b-usd/',
           'https://m.thepaper.cn/newsDetail_forward_32878036',
         ],
       },
@@ -2783,7 +2792,7 @@ const ROWS: Company[] = [
     founded: 2023,
     segment: 'humanoids',
     subSegment: 'industrial-humanoids',
-    description: 'Builds humanoid and quadruped robots for traffic management, security patrols, retail service and industrial work; it has filed confidentially for a Hong Kong IPO.',
+    description: 'Builds humanoid and quadruped robots for traffic management, security patrols, retail service and industrial work; it was reported in June 2026 to have filed confidentially for a Hong Kong IPO.',
     approach: [
       'humanoid',
       'quadruped',
@@ -3212,7 +3221,7 @@ const ROWS: Company[] = [
       ],
       sourceUrl: 'https://english.sse.com.cn/news/newsrelease/voice/c/c_20260521_10819176.shtml',
       caveat: {
-        text: 'Kelin Electric will pay up to 300 million yuan (US$44.1 million) for 41.6% of Kepler; Blue Whale News works this out as a valuation of about 722 million yuan. No exact price is given.',
+        text: 'Kelin Electric will pay up to 300 million yuan (US$44.1 million) for a further 41.57% of Kepler, which takes its holding to 51%; Blue Whale News works this out as a valuation of about 722 million yuan. No exact price is given.',
         sourceUrls: [
           'https://english.sse.com.cn/news/newsrelease/voice/c/c_20260521_10819176.shtml',
           'https://www.lanjinger.com/d/1779274842637520212',
@@ -3353,7 +3362,7 @@ const ROWS: Company[] = [
     founded: 2012,
     segment: 'humanoids',
     subSegment: 'exoskeleton-mobility',
-    description: 'Builds self-balancing exoskeletons, Atalante X for rehabilitation and Eve for home use, and the Calvin-40 humanoid, which works on Renault\'s Douai line; it acquired Ekso Bionics in October 2026.',
+    description: 'Builds self-balancing exoskeletons, Atalante X for rehabilitation and Eve for home use, and the Calvin-40 humanoid, which works on Renault\'s Douai line; it bought Ekso Bionics\' neurorehabilitation exoskeleton business on 30 September 2026.',
     approach: [
       'self-balancing-exoskeleton',
       'rehabilitation',
@@ -3387,6 +3396,11 @@ const ROWS: Company[] = [
         url: 'https://fr.wikipedia.org/wiki/Wandercraft',
         title: 'Wandercraft - Wikipédia',
         asOf: '2026-10-19',
+      },
+      {
+        url: 'https://www.sec.gov/Archives/edgar/data/1549084/000162828026065876/chrn-20260831.htm',
+        title: 'ChronoScale Holdings (formerly Ekso Bionics) Form 10-Q, quarter to 31 August 2026',
+        asOf: '2026-12-27',
       },
     ],
     confidence: 'high',
@@ -5726,7 +5740,7 @@ const ROWS: Company[] = [
     founded: 2024,
     segment: 'vertical-applications',
     subSegment: 'consumer-home',
-    description: 'Builds home robots: Isaac 0, a stationary laundry-folding robot shipping in California, and Isaac 1, a mobile robot for laundry and tidying, on preorder at $7,999 with first shipments planned for fall 2026.',
+    description: 'Builds home robots: Isaac 0, a stationary laundry-folding robot shipping in California, and Isaac 1, a mobile robot for laundry and tidying, on preorder at $7,999 with first shipments planned for fall 2026; none had been announced by mid-December.',
     approach: [
       'home-robot',
       'consumer',
@@ -5742,10 +5756,15 @@ const ROWS: Company[] = [
     status: 'private',
     deployments: [
       'Isaac 0 laundry-folding robot: shipping to homes across California',
-      'Isaac 1: preorders at $7,999 or $449 a month; first shipments planned for fall 2026',
+      'Isaac 1: preorders at $7,999 or $449 a month; first shipments planned for fall 2026, none announced by mid-December',
     ],
     openSource: [],
     sources: [
+      {
+        url: 'https://everyboti.com/companies/weave-robotics',
+        title: 'Weave Robotics: humanoid robots, news and status (Everyboti, checked December 2026)',
+        asOf: '2026-12-24',
+      },
       {
         url: 'https://www.businessinsider.com/weave-robotics-isaac-1-8000-home-robot-chores-2026-7',
         title: 'A $7,999 Home Robot Joins the Race',
@@ -9037,6 +9056,13 @@ const ROWS: Company[] = [
         'Mirae Asset',
       ],
       sourceUrl: 'https://autonews.gasgoo.com/articles/news/d-robotics-closes-400-million-series-c-funding-round-2100850533836685313',
+      caveat: {
+        text: 'Press reports name Mirae Asset as lead investor; the company\'s own release names no lead.',
+        sourceUrls: [
+          'https://en.wowtale.net/2026/09/19/235163/',
+          'https://prnewswire.com/news-releases/d-robotics-completes-400-million-in-series-c-funding-driving-the-robotics-industry-into-a-boom-in-product-categories-302881297.html',
+        ],
+      },
     },
     status: 'private',
     deployments: [
@@ -9054,6 +9080,11 @@ const ROWS: Company[] = [
         url: 'https://www.finsmes.com/2026/09/d-robotics-raises-400m-in-series-c-funding.html',
         title: 'D-Robotics Raises $400M in Series C Funding',
         asOf: '2026-11-12',
+      },
+      {
+        url: 'https://prnewswire.com/news-releases/d-robotics-completes-400-million-in-series-c-funding-driving-the-robotics-industry-into-a-boom-in-product-categories-302881297.html',
+        title: 'D-Robotics Completes $400 Million in Series C Funding, Driving the Robotics Industry Into a Boom in Product Categories',
+        asOf: '2026-12-12',
       },
       {
         url: 'https://en.wowtale.net/2026/09/19/235163/',
@@ -9312,7 +9343,7 @@ const ROWS: Company[] = [
     founded: 2014,
     segment: 'vertical-applications',
     subSegment: 'delivery',
-    description: 'Designs, builds and operates autonomous drones that deliver food, groceries and medicine; it expanded its US service to Houston and Phoenix in 2026.',
+    description: 'Designs, builds and operates autonomous drones that deliver food, groceries and medicine; in November 2026 it raised $1.5 billion to build a delivery network across the US.',
     approach: [
       'autonomous-delivery',
       'drones',
@@ -9320,26 +9351,33 @@ const ROWS: Company[] = [
     ],
     totalRaisedUsd: null,
     latestRound: {
-      type: 'Series H (extension)',
-      amountUsd: 200000000,
-      date: '2026-03-23',
-      valuationUsd: null,
-      leadInvestors: [],
-      sourceUrl: 'https://techcrunch.com/2026/03/23/zipline-snaps-up-another-200m-to-fuel-its-drone-delivery-expansion/',
-      caveat: {
-        text: 'The $200 million extension took the Series H to $800 million. Zipline valued itself at $7.6 billion when it announced the first tranche, of more than $600 million, on 21 January 2026; no fetched source gives a valuation for the extension.',
-        sourceUrls: [
-          'https://techcrunch.com/2026/03/23/zipline-snaps-up-another-200m-to-fuel-its-drone-delivery-expansion/',
-          'https://www.zipline.com/newsroom/zipline-surpasses-2-million-deliveries-raises-more-than-600m-to-power-next-phase-of-growth-and-expands-operations-to-houston-and-phoenix',
-        ],
-      },
+      type: null,
+      amountUsd: 1500000000,
+      date: '2026-11-05',
+      valuationUsd: 21500000000,
+      leadInvestors: [
+        'Paradigm',
+        'WCM Investment Management',
+        'Layer Global',
+      ],
+      sourceUrl: 'https://www.zipline.com/newsroom/zipline-raises-1-5-billion-to-build-nationwide-drone-delivery-network',
     },
     status: 'private',
     deployments: [
-      'More than 2 million commercial deliveries (January 2026)',
+      'More than 3 million deliveries since 2016 (October 2026)',
     ],
     openSource: [],
     sources: [
+      {
+        url: 'https://www.zipline.com/newsroom/zipline-raises-1-5-billion-to-build-nationwide-drone-delivery-network',
+        title: 'Zipline Raises $1.5 Billion to Build Nationwide Drone Delivery Network',
+        asOf: '2026-12-27',
+      },
+      {
+        url: 'https://www.zipline.com/about/zipline-safety-fact-sheet',
+        title: 'Safety Facts (Zipline)',
+        asOf: '2026-10-14',
+      },
       {
         url: 'https://www.zipline.com/newsroom/zipline-surpasses-2-million-deliveries-raises-more-than-600m-to-power-next-phase-of-growth-and-expands-operations-to-houston-and-phoenix',
         title: 'Zipline Surpasses 2 Million Deliveries, Raises More than $600M to Power Next Phase of Growth, and Expands Operations to Houston and Phoenix',
@@ -9374,11 +9412,9 @@ const ROWS: Company[] = [
       'totalRaisedUsd': {
         state: 'not-disclosed',
       },
-      'round.valuationUsd': {
+      'round.type': {
         state: 'not-disclosed',
-      },
-      'round.leadInvestors': {
-        state: 'not-disclosed',
+        basis: 'Zipline\'s release does not name the round.',
       },
     },
   },
