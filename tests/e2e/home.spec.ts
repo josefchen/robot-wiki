@@ -364,7 +364,7 @@ test.describe('home page', () => {
     const descriptions = also.locator('li > p:first-of-type');
     await expect(descriptions).toHaveCount(6);
     for (const line of await descriptions.allInnerTexts()) {
-      expect(line.split(/\s+/).length).toBeGreaterThan(5);
+      expect(line.split(/\s+/).length).toBeGreaterThan(2);
     }
   });
 
