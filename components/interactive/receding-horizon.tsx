@@ -62,7 +62,7 @@ import {
  * in front, and the punch writes the next plan.
  * The still pose is the cut of the last plan in the window: its read rows
  * on the exit plate, its tail on the gate, and the earlier plans' tails in
- * the bin. "Run the reader" plays the window from the first plan, three
+ * the bin. "Run the tape" plays the window from the first plan, three
  * times slower than the robot. The step sliders and Reset sit in "Adjust
  * more", the symbols and the receding-horizon term in "How this was made".
  */
@@ -362,7 +362,7 @@ export function RecedingHorizon({
   const rods = guideRodPaths(restPose.feelerY);
   const planCount = chunks.length === 1 ? '1 plan starts' : `${chunks.length} plans start`;
   const tail = tailSteps ? `It sets aside ${tailSteps} unused ${tailSteps === 1 ? 'row' : 'rows'} per strip.` : 'It uses every row.';
-  const description = `${planCount} in ${windowSteps} steps. The reader uses ${clamped.ta} of ${clamped.tp} rows per plan, then plans again after ${committed}. ${tail}`;
+  const description = `${planCount} in ${windowSteps} steps. The robot uses ${clamped.ta} of ${clamped.tp} rows per plan, then plans again after ${committed}. ${tail}`;
 
   return (
     <InstrumentFigure
@@ -390,7 +390,7 @@ export function RecedingHorizon({
             playing={running}
             stillText="Compare the inked rows in the two Push-T settings."
           >
-            {running ? 'Stop the reader' : 'Run the reader'}
+            {running ? 'Stop the tape' : 'Run the tape'}
           </FigureReplayButton>
         </>
       }
@@ -442,7 +442,7 @@ export function RecedingHorizon({
       stage={
         <AnatomyStage
           viewWidth={WIDTH}
-          hint={running ? 'The tape moves in slow motion.' : tailSteps > 0 ? 'Ink marks the steps used. The reader cuts off the remaining rows.' : 'The reader uses every row. Nothing falls into the bin.'}
+          hint={running ? 'The tape moves in slow motion.' : tailSteps > 0 ? 'Ink marks the steps used. The rest of the plan is cut off and dropped in the bin.' : 'The robot uses every row. Nothing falls into the bin.'}
           readout={
             <>
               <LiveReadoutText ref={phaseRef} data-rh-phase="">{running ? '' : restPhase}</LiveReadoutText>
@@ -453,7 +453,7 @@ export function RecedingHorizon({
           status="Timing model at 10 target steps per second"
           data-testid="rh-stage-frame"
         >
-          <IsoFigure width={WIDTH} height={HEIGHT} label="Tape reader for plan length and steps used" describedBy={descriptionId}>
+          <IsoFigure width={WIDTH} height={HEIGHT} label="Paper tape showing plan length and steps used" describedBy={descriptionId}>
             <defs>
               <clipPath id={clipId}>
                 <path d={TAPE_CLIP} />
@@ -502,7 +502,7 @@ export function RecedingHorizon({
       method={
         <>
           <p>
-            Each tape row stands for one action in a prediction window. The preset uses {defaults.tp}
+            Each tape row stands for one action in a prediction window. The preset uses {defaults.tp}{' '}
             planned actions and {defaults.ta} executed actions from simulated Push-T. Count the
             plans that start within the first {windowSteps} steps. The last strip can extend beyond
             that window. The timing assumes the next prediction is ready when needed.

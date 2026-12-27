@@ -1,82 +1,123 @@
 ---
 title: "Diffusion Policy"
-description: "How Diffusion Policy turns random noise into robot motion, why that beats averaging demonstrations, and how later work cut it to one step."
+description: "How Diffusion Policy works, when to pick it over ACT or a pretrained VLA for a first robot task, and the demonstrations, GPU and training hours each needs."
 domain: manipulation
 slug: diffusion-policy
 order: 3
 status: published
-lastReviewed: "2026-12-24"
+lastReviewed: "2026-12-27"
 citations:
   - diffusion-policy-2023
+  - diffusion-policy-repo-2023
+  - lerobot-policies-v0-7-1-2026
   - implicit-bc-2021
-  - pearce-diffusion-bc-2023
-  - gaussian-action-readout-2026
-  - diffuser-2022
+  - diffusion-policy-pusht-env-2023
+  - lerobot-act-docs-2026
   - act-aloha-2023
-  - consistency-policy-2024
-  - one-step-diffusion-2024
-  - pi0-2024
-  - real-time-chunking-2025
+  - pi05-2025
+  - lerobot-hardware-guide-2026
+  - lerobot-il-robots-docs-2026
+  - so101-demo-scaling-2026
+  - armnetbench-results-2026
+  - diffusion-policy-real-config-2023
+  - diffusion-policy-training-time-2023
+  - openpi-repo-2024
+  - armnetbench-2026
+  - ddpm-2020
+  - ddim-2021
+  - pearce-diffusion-bc-2023
   - much-ado-noising-2025
   - openvla-oft-2025
-  - bidirectional-decoding-2024
-  - ddpm-2020
-  - iddpm-2021
-  - ddim-2021
+  - lerobot-diffusion-docs-2026
+  - lerobot-releases-2026
+  - lerobot-diffusion-config-2026
+  - diffusion-policy-real-eval-2023
+  - diffuser-2022
   - film-2018
-  - scaledp-2024
-  - groupnorm-2018
   - dp3-2024
   - equivariant-diffusion-policy-2024
+  - scaledp-2024
   - aloha-unleashed-2024
   - tri-lbm-2025
-  - consistency-models-2023
-  - mp1-2026
+  - tri-lbm-scirobotics-2026
   - lipman-flow-matching-2022
   - rectified-flow-2022
-  - training-time-rtc-2025
-  - demystifying-diffusion-policies-2025
-  - xiaomi-robotics-1-2026
+  - pi0-2024
+  - consistency-models-2023
+  - consistency-policy-2024
+  - one-step-diffusion-2024
   - drifting-models-2026
-  - tri-lbm-scirobotics-2026
-  - gr00t-2-2026
-  - runway-praxis-1-open-2026
   - one-step-euler-flow-2026
   - l1ft-2026
+  - bidirectional-decoding-2024
+  - real-time-chunking-2025
+  - demystifying-diffusion-policies-2025
 seeAlso:
-  - "data-hardware/teleop-rigs"
+  - "manipulation/action-chunking"
+  - "data-hardware/lerobot"
   - "manipulation/realtime-execution"
-  - "world-models/generative-video"
 ---
 
 import { DiffusionDenoising } from '@/components/motion/scenes/diffusion-denoising';
 import { RecedingHorizon } from '@/components/interactive/receding-horizon';
 
-<Term id="diffusion-policy">Diffusion Policy</Term> (Chi and colleagues, 2023) generates robot actions the way image diffusion models generate pictures. It starts from random noise and removes it step by step, conditioned on camera images. In Push-T it planned 16 actions at a time <Cite id="diffusion-policy-2023" />.
+<Term id="diffusion-policy">Diffusion Policy</Term> (Chi and colleagues, 2023) trains a <Term id="policy">policy</Term>, the network that picks a robot's moves, from demonstrations. It starts from random moves and cleans them up step by step, guided by camera images, as image generators do <Cite id="diffusion-policy-2023" />. It is open source in the authors' code <Cite id="diffusion-policy-repo-2023" /> and in Hugging Face's [LeRobot](/data-hardware/lerobot/) <Cite id="lerobot-policies-v0-7-1-2026" />.
 
 <Image id="aloha-unleashed-shirt-rollout-2024" />
 
-## Averaging demonstrations fails
+## What is Push-T?
 
-In Push-T, the agent can push the T-shaped block to the goal by going around either side of it. A policy that minimizes average squared error can blend the two routes <Cite id="pearce-diffusion-bc-2023" /> and drive into the block. Diffusion Policy learns both modes and commits to one per attempt <Cite id="diffusion-policy-2023" />.
+In Push-T, a test from Florence and colleagues <Cite id="implicit-bc-2021" />, the robot pushes a T-shaped block onto a T-shaped target. The simulator scores how much of the target is covered <Cite id="diffusion-policy-pusht-env-2023" />. On a real UR5 arm, Chi's team succeeded in 95% of 20 trials with its best version after 136 demonstrations. The better of two earlier methods reached 20% <Cite id="diffusion-policy-2023" />.
 
-On simulated benchmarks it raised scores by a relative 46.9% on average over the best earlier method on each task, excluding multi-operator data <Cite id="diffusion-policy-2023" />. On a real UR5 arm, its best version succeeded in 95% of 20 Push-T trials after training on 136 demonstrations. The better of two earlier methods reached 20% <Cite id="diffusion-policy-2023" />.
+In simulation Diffusion Policy averaged a relative 46.9% above each task's best earlier method, excluding multi-operator data <Cite id="diffusion-policy-2023" />.
 
-Capturing several modes may not be why it works. A two-step regression policy essentially matched flow policies <Cite id="much-ado-noising-2025" />. In a fine-tuned OpenVLA, plain regression matched diffusion in LIBERO simulation: 95.3% against 95.4% average success <Cite id="openvla-oft-2025" />.
+## Should a first task use ACT, Diffusion Policy or a VLA?
 
-Earlier, Florence and colleagues trained an energy model to score candidate actions <Cite id="implicit-bc-2021" />. Pearce and colleagues tested diffusion on human demonstrations in a robot simulator and a 3D video game <Cite id="pearce-diffusion-bc-2023" />.
+Start with ACT for one task on one arm. It trains fastest, and LeRobot's documentation recommends it to beginners <Cite id="lerobot-act-docs-2026" />. ACT predicts a short run of moves, an [action chunk](/manipulation/action-chunking/), in one pass <Cite id="act-aloha-2023" />. A pretrained <Term id="vision-language-action-model">vision-language-action (VLA) model</Term>, such as Physical Intelligence's [π0.5](/manipulation/pi-line/), has already learned from many robots <Cite id="pi05-2025" /> and is adapted to the task.
 
-## Each decision cleans up random actions
+<RowComparison>
+
+| Method, and when to pick it | Demonstrations | Training time and GPU memory in LeRobot <Cite id="lerobot-hardware-guide-2026" /> |
+| --- | --- | --- |
+| ACT, for one task on one arm | At least 50, with 10 for each object position <Cite id="lerobot-il-robots-docs-2026" /> | 30 to 60 minutes on an RTX 3090 or 4090; 2 to 6 GB |
+| Diffusion Policy, for a two-arm task or when ACT fails | 50 a task in the first test below; 136 for the authors' Push-T | 2 to 4 hours on the same card; 8 to 14 GB |
+| Pretrained VLA, when demonstrations are few and a large GPU is available | 12 gave π0.5 16 of 40 successes on one task, and 25 gave 28 <Cite id="so101-demo-scaling-2026" /> | π0.5: 4 to 8 hours on a 40 GB A100; 24 to 40 GB. SmolVLA, smaller but weaker than π0.5 in both tests below <Cite id="armnetbench-results-2026" /> <Cite id="so101-demo-scaling-2026" />: 3 to 6 hours on an L4 or A10G; 10 to 16 GB |
+
+</RowComparison>
+
+The hours assume 50 recordings of 30 seconds, seen five times, at batch size 8, or 4 for the VLAs. Hugging Face calls them order-of-magnitude figures that can be off by half <Cite id="lerobot-hardware-guide-2026" />. Diffusion Policy can take far longer: its authors' settings for a real arm go through the data 600 times <Cite id="diffusion-policy-real-config-2023" />, and their lead author told a user that 12 hours a task "sounds about right" <Cite id="diffusion-policy-training-time-2023" />. π0.5's own code needs over 70 GB to train every weight <Cite id="openpi-repo-2024" />.
+
+## How do they compare on a small arm?
+
+Two studies ran all three on low-cost SO-101 arms.
+
+| Test | ACT | Diffusion Policy | π0.5 |
+| --- | --- | --- | --- |
+| ArmnetBench, average of eight one-arm tasks; each method had 50 demonstrations and about 30 trials per task <Cite id="armnetbench-results-2026" /> | 27.5% | 22.0% | 45.4% |
+| ArmnetBench, average of four two-arm tasks on the same terms <Cite id="armnetbench-results-2026" /> | 2.5% | 35.8% | 52.1% |
+| One pick-and-place task, 12 to 200 demonstrations, 40 trials at each number <Cite id="so101-demo-scaling-2026" /> | 1 of 40 after 12 demonstrations, 37 after 100 | Near 50% at best | 16 of 40 after 12, 30 after 100 |
+
+π0.5 led with 50 demonstrations or fewer. ArmnetBench's authors call their ranking an initial comparison <Cite id="armnetbench-2026" />. In the one-task study ACT led at 100, by a margin its author says is not fully resolved. Diffusion Policy hardly ever started moving there until the idle start of each recording was cut <Cite id="so101-demo-scaling-2026" />, so trim it before training.
+
+<span id="each-decision-cleans-up-random-actions" />
+
+## How does random noise become a move?
 
 <DiffusionDenoising className="my-6" />
 
-Starting from random actions, a network removes noise conditioned on the latest camera frames. Repeating this yields the next $T_p$ actions, as DDPM's denoising does for images <Cite id="ddpm-2020" />:
+A network guesses the noise in a set of random actions and removes part of it, guided by the latest camera frames. Repeating this leaves the next $T_p$ actions. The update comes from denoising diffusion probabilistic models (DDPM), a 2020 image method <Cite id="ddpm-2020" />:
 
 $$
 A_t^{k-1} = \alpha \left( A_t^k - \gamma \, \epsilon_\theta(O_t, A_t^k, k) + \mathcal{N}(0, \sigma^2 I) \right)
 $$
 
-Training uses improved DDPM's noise schedule <Cite id="iddpm-2021" />. On real robots, 10 DDIM sampling steps <Cite id="ddim-2021" /> take 0.1 seconds on an Nvidia 3080 <Cite id="diffusion-policy-2023" />.
+Here $A_t^k$ is the plan with $k$ steps of noise left, $O_t$ what the robot sees and $\epsilon_\theta$ the network's guess. On the real arm, a faster sampler, DDIM <Cite id="ddim-2021" />, needs 10 steps, so a plan takes 0.1 seconds on an Nvidia 3080 <Cite id="diffusion-policy-2023" />.
+
+## Averaging demonstrations fails
+
+People push the T around either side. A policy that minimizes average squared error can blend the two routes <Cite id="pearce-diffusion-bc-2023" /> and drive into the block. Diffusion Policy learns both and commits to one per attempt <Cite id="diffusion-policy-2023" />.
+
+That may not be why it scores well. A two-step regression policy essentially matched flow policies <Cite id="much-ado-noising-2025" />. In OpenVLA, plain regression, which predicts moves directly, scored 95.3% and diffusion 95.4% on simulated [LIBERO](/data-hardware/robot-benchmarks/) tasks <Cite id="openvla-oft-2025" />. For a first project, go by the tests above.
 
 <span id="plan-sixteen-moves-carry-out-eight" />
 
@@ -84,20 +125,39 @@ Training uses improved DDPM's noise schedule <Cite id="iddpm-2021" />. On real r
 
 ## The robot replans every 0.6 to 0.8 seconds
 
-The prediction horizon $T_p$ counts the actions in a plan. The execution horizon $T_a$ counts how many run before the robot replans from a fresh observation. A shorter execution horizon reacts sooner when the block slips <Cite id="diffusion-policy-2023" />.
+The <Term id="predicted-horizon">prediction horizon</Term> $T_p$ counts the actions in a plan. The <Term id="committed-horizon">execution horizon</Term> $T_a$ counts how many run before the robot looks again. A shorter one reacts sooner when the block slips <Cite id="diffusion-policy-2023" />.
 
 <RecedingHorizon className="my-6" />
 
-Push-T runs at ten targets per second. The simulator executes 8 of each 16 planned actions and the UR5 arm 6. The policy looks again after 0.8 seconds in simulation and 0.6 seconds on the arm. The UR5 controller interpolates the targets into 125 commands per second; these refine the current path, and only a new observation changes it <Cite id="diffusion-policy-2023" />.
+At ten moves a second, the Push-T simulator executes 8 of each 16 planned and the UR5 executes 6 <Cite id="diffusion-policy-2023" />.
+
+## How to run Diffusion Policy in LeRobot
+
+`lerobot-train --policy.type=diffusion` trains it on a LeRobot dataset <Cite id="lerobot-diffusion-docs-2026" />. Its defaults in the current release, 0.7.1 from December 2026 <Cite id="lerobot-releases-2026" />, differ from the authors'.
+
+<RowComparison>
+
+| Setting, after `--policy.` | LeRobot's default <Cite id="lerobot-diffusion-config-2026" /> | The authors' UR5 <Cite id="diffusion-policy-2023" /> |
+| --- | --- | --- |
+| `horizon`: moves in a plan | 64 | 16 |
+| `n_action_steps`: moves run before looking again | 32, or 1.1 seconds at 30 a second | 6, or 0.6 seconds at 10 a second |
+| `noise_scheduler_type`: the sampler | DDPM | DDIM |
+| `num_inference_steps`: noise-removal steps | 100 | 10 |
+
+</RowComparison>
+
+Adding `--ema.type=warmup` averages the weights over training, as the authors do <Cite id="lerobot-diffusion-docs-2026" />.
+
+Before a policy moves an arm, be ready to cut its power. The authors' script warns, "Make sure you can hit the robot hardware emergency-stop button quickly!" <Cite id="diffusion-policy-real-eval-2023" />
+
+The authors also offer simulated Push-T notebooks on Google Colab and a tutorial to their code <Cite id="diffusion-policy-repo-2023" />.
 
 ## The convolutional network is the safe default
 
 | Network | Reads observations through | In practice |
 | --- | --- | --- |
-| 1D U-Net, adapted from Diffuser <Cite id="diffuser-2022" /> | FiLM <Cite id="film-2018" /> | Default; needs little tuning |
+| 1D U-Net, a convolutional network adapted from Diffuser <Cite id="diffuser-2022" /> | FiLM, which scales and shifts the network's features <Cite id="film-2018" /> | Default; needs little tuning |
 | minGPT-style transformer | Cross-attention | Often best with state instead of images; needs more tuning <Cite id="diffusion-policy-2023" /> |
-
-Both read images through a ResNet-18 trained with the policy and use GroupNorm <Cite id="groupnorm-2018" />. ScaleDP scaled the transformer from 10 million to 1 billion parameters <Cite id="scaledp-2024" />.
 
 ## The recipe spread to 3D, symmetry and scale
 
@@ -105,31 +165,30 @@ Both read images through a ResNet-18 trained with the policy and use GroupNorm <
 | --- | --- | --- |
 | DP3 <Cite id="dp3-2024" /> | 3D point clouds | Most of 72 simulated tasks from 10 demonstrations |
 | Equivariant Diffusion Policy <Cite id="equivariant-diffusion-policy-2024" /> | Built-in rotational symmetry | Average success on 12 simulated tasks, 100 demonstrations each: 11.7 points higher from images, 21.9 with voxel input |
+| ScaleDP <Cite id="scaledp-2024" /> | Larger transformer | Grew from 10 million to 1 billion parameters |
 | ALOHA Unleashed <Cite id="aloha-unleashed-2024" /> | Large-scale [ALOHA 2](/data-hardware/teleop-rigs/) data | Two-armed work with cloth |
 | TRI Large Behavior Models <Cite id="tri-lbm-2025" /> <Cite id="tri-lbm-scirobotics-2026" /> | About 1,700 hours of data | Fine-tuned, matched from-scratch policies with 3 to 5 times less task data across five simulated tasks and one real one |
 
 <Image id="dp3-real-robot-setup-2024" />
 
-NVIDIA's GR00T 2 <Cite id="gr00t-2-2026" /> and Runway's open 27-billion-parameter Praxis-1 <Cite id="runway-praxis-1-open-2026" /> denoise video and actions jointly.
+## Flow matching takes a straight path
+
+π0 uses <Term id="flow-matching">flow matching</Term>, which moves noise to data along predefined paths <Cite id="lipman-flow-matching-2022" />. Its paths are straight, as in rectified flow <Cite id="rectified-flow-2022" />, and take 10 steps <Cite id="pi0-2024" />.
 
 ## One step can be enough
 
 Ten network passes per decision are slow. Consistency models need one <Cite id="consistency-models-2023" />.
 
-| Method | Result |
+| Method | Result with one step |
 | --- | --- |
-| Consistency Policy <Cite id="consistency-policy-2024" />, distilled | Simulated nut assembly: 92% success with one denoising step, 96% with three (200 rollouts each) |
+| Consistency Policy <Cite id="consistency-policy-2024" />, distilled | 92% success on simulated nut assembly, against 96% with three steps (200 rollouts each) |
 | One-Step Diffusion Policy <Cite id="one-step-diffusion-2024" /> | 62 predictions a second on a V100 GPU with a real Franka arm, against 1.5 with 100 steps |
-| MP1 <Cite id="mp1-2026" />, no teacher | 6.8 milliseconds per inference on an RTX 4090 |
 | Drifting Models <Cite id="drifting-models-2026" />, no teacher | Matched or beat 100-step Diffusion Policy on 10 of 14 simulated settings |
-| Gaussian Action Readout <Cite id="gaussian-action-readout-2026" /> | Time per policy call on an RTX 4090, batch size one: 220 to 115 ms for Xiaomi-Robotics-1, 68 to 43 ms for GR00T N1.5 |
-
-## Flow matching takes a straight path
-
-π0 uses <Term id="flow-matching">flow matching</Term> instead of DDPM. Flow matching moves noise to data along predefined paths <Cite id="lipman-flow-matching-2022" />. Like rectified flow <Cite id="rectified-flow-2022" />, π0 uses straight paths and follows them in 10 steps <Cite id="pi0-2024" />. Across six flow-matching VLAs, one step largely matched many steps when the model was large and well trained <Cite id="one-step-euler-flow-2026" />. World action models, trained to predict video as well as actions, can lose more. One step cut Fast-WAM from 91.2% to 69.1% success on simulated RoboTwin 2.0 tasks, but far less on LIBERO <Cite id="l1ft-2026" />.
+| Six flow-matching VLAs <Cite id="one-step-euler-flow-2026" /> | Largely matched many steps when the model was large and well trained |
+| Fast-WAM, a [world action model](/world-models/world-action-models/) that also learns video <Cite id="l1ft-2026" /> | Fell from 91.2% to 69.1% success on simulated RoboTwin 2.0 tasks, but far less on LIBERO |
 
 ## It reacts late and memorizes small datasets
 
-A committed chunk ignores new events until the next prediction <Cite id="bidirectional-decoding-2024" />. <Term id="real-time-chunking">Real-Time Chunking</Term> (RTC) predicts the next chunk while executing the current one and holds throughput under 200 milliseconds of injected delay <Cite id="real-time-chunking-2025" />. [Training-time RTC](/manipulation/realtime-execution/) removes its inference overhead <Cite id="training-time-rtc-2025" />.
+While the robot runs the moves it has chosen, it ignores new events <Cite id="bidirectional-decoding-2024" />. <Term id="real-time-chunking">Real-Time Chunking</Term> predicts the next chunk meanwhile and holds throughput under 200 milliseconds of added delay <Cite id="real-time-chunking-2025" />.
 
 With few demonstrations, the policy can behave like a lookup table. In one 30-demonstration cup-grasping test, it replayed a training sequence even for images of dogs and cats <Cite id="demystifying-diffusion-policies-2025" />.
