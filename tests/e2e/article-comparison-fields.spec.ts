@@ -29,6 +29,11 @@ const comparisons = [
   ['/adjacent/underwater-robots/', 'Compare underwater vehicles by'],
   ['/adjacent/collaborative-robots/', 'Compare cobots by'],
   ['/data-hardware/robot-benchmarks/', 'Compare benchmarks by'],
+  ['/frontier/robotics-in-2026/', 'Compare 2026 counts by'],
+  ['/frontier/robotics-in-2026/', 'Compare robots with hands by'],
+  ['/frontier/robotics-in-2026/', 'Compare outside tests by'],
+  ['/frontier/robotics-in-2026/', 'Compare rules by'],
+  ['/frontier/robotics-in-2026/', 'Compare promises by'],
   ['/data-hardware/robot-data-formats/', 'Compare formats by'],
 ] as const;
 

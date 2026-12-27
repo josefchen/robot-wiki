@@ -22,6 +22,7 @@ export type ArticleUpdate = {
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
   { date: '2026-12-27', domain: 'data-hardware', slug: 'robot-data-formats', note: 'New guide to choosing a robot data format.' },
   { date: '2026-12-27', domain: 'adjacent', slug: 'collaborative-robots', note: 'New guide to cobots: force limits, prices and sales.' },
+  { date: '2026-12-27', domain: 'frontier', slug: 'robotics-in-2026', note: 'What robots did in 2026, and which promises slipped.' },
   { date: '2026-12-25', domain: 'data-hardware', slug: 'evaluation-crisis', note: 'How many trials it takes to tell two policies apart.' },
   { date: '2026-12-25', domain: 'frontier', slug: 'quadruped-robots', note: 'Which robot dogs can still be sold in the US.' },
   { date: '2026-12-25', domain: 'manipulation', slug: 'foundation-models', note: 'How much GPU memory and time adapting a model takes.' },
