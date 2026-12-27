@@ -427,6 +427,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'How robots insert pegs and plugs.',
   ],
   [
+    'manipulation',
+    'gpt-6-3-astra',
+    'GPT-6.3 Astra in Robotics',
+    'What OpenAI\'s language model finishes on robots.',
+  ],
+  [
     'rl-sim2real',
     'rl-for-robotics',
     'RL for Robotics',
@@ -868,6 +874,7 @@ const PUBLISHED = new Set([
   'manipulation/nvidia-gr00t',
   'manipulation/deformable-objects',
   'manipulation/contact-rich-assembly',
+  'manipulation/gpt-6-3-astra',
   'rl-sim2real/humanoid-wbc',
   'rl-sim2real/motion-retargeting',
   'rl-sim2real/legged-locomotion',
