@@ -12,11 +12,11 @@
     "minutes": 6
   },
   "manipulation/vla-models": {
-    "words": 1501,
+    "words": 1502,
     "minutes": 8
   },
   "manipulation/pi-line": {
-    "words": 1754,
+    "words": 1756,
     "minutes": 9
   },
   "manipulation/generalist-policies": {
@@ -24,7 +24,7 @@
     "minutes": 7
   },
   "manipulation/comparison-matrix": {
-    "words": 1514,
+    "words": 1518,
     "minutes": 8
   },
   "manipulation/hierarchical": {
@@ -64,7 +64,7 @@
     "minutes": 5
   },
   "manipulation/mobile-manipulation": {
-    "words": 1187,
+    "words": 1188,
     "minutes": 6
   },
   "manipulation/gemini-robotics": {
@@ -76,7 +76,7 @@
     "minutes": 8
   },
   "manipulation/deformable-objects": {
-    "words": 1629,
+    "words": 1630,
     "minutes": 8
   },
   "manipulation/contact-rich-assembly": {
@@ -196,7 +196,7 @@
     "minutes": 14
   },
   "data-hardware/research-arms-compared": {
-    "words": 1291,
+    "words": 1297,
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
@@ -208,7 +208,7 @@
     "minutes": 6
   },
   "data-hardware/actuators-and-motors": {
-    "words": 1430,
+    "words": 1428,
     "minutes": 7
   },
   "data-hardware/warehouse-robots": {
@@ -220,7 +220,7 @@
     "minutes": 7
   },
   "data-hardware/robot-hands-and-grippers": {
-    "words": 1574,
+    "words": 1575,
     "minutes": 8
   },
   "data-hardware/robot-computers": {
@@ -228,7 +228,7 @@
     "minutes": 8
   },
   "data-hardware/lerobot": {
-    "words": 1647,
+    "words": 1649,
     "minutes": 8
   },
   "data-hardware/robot-benchmarks": {
@@ -276,7 +276,7 @@
     "minutes": 6
   },
   "classical/active-perception-in-clutter": {
-    "words": 869,
+    "words": 868,
     "minutes": 4
   },
   "classical/slam-and-localization": {
@@ -284,15 +284,15 @@
     "minutes": 8
   },
   "frontier/reliability-gap": {
-    "words": 1757,
+    "words": 1758,
     "minutes": 9
   },
   "frontier/dexterity": {
-    "words": 2199,
+    "words": 2200,
     "minutes": 11
   },
   "frontier/generalization": {
-    "words": 1719,
+    "words": 1722,
     "minutes": 9
   },
   "frontier/competing-theses": {
@@ -300,7 +300,7 @@
     "minutes": 10
   },
   "frontier/bear-case": {
-    "words": 1407,
+    "words": 1408,
     "minutes": 7
   },
   "frontier/safety-and-assurance": {
@@ -312,7 +312,7 @@
     "minutes": 7
   },
   "frontier/humanoid-robots": {
-    "words": 1424,
+    "words": 1426,
     "minutes": 7
   },
   "frontier/quadruped-robots": {
