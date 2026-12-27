@@ -57,7 +57,7 @@ seeAlso:
 
 import { SimulatedAgainstPhysical } from '@/components/interactive/simulated-against-physical';
 
-A robot learning benchmark gives competing robot policies the same tasks and scoring rules so their results can be compared. Most suites covered here run in simulation, and some use physical robots. A high simulated score can hide failure: one 2026 contest entry poured water in 94% of simulated trials and none of 20 on a robot <Cite id="peacevla-2026" />.
+A robot learning benchmark gives competing robot policies the same tasks and scoring rules so their results can be compared. Most suites here run in simulation, and some use physical robots. A high simulated score can hide failure: one 2026 contest entry poured water in 94% of simulated trials and none of 20 on a robot <Cite id="peacevla-2026" />.
 
 <SimulatedAgainstPhysical className="my-6" />
 
@@ -67,7 +67,7 @@ RLBench offers 100 hand-designed tasks with unlimited [planner-made demonstratio
 
 CALVIN gives instructions in chains of five and counts how many are finished in a row <Cite id="calvin-2021" />. BEHAVIOR-1K defines 1,000 household activities <Cite id="behavior-1k-2024" />. Its 2026 challenge ranks entries by the share of goal conditions met, so [unfinished work earns points](/data-hardware/evaluation-crisis/) <Cite id="behavior-challenge-evaluation-2026" />.
 
-Dates in the table show when a board last changed or a paper appeared.
+Table dates show when a board last changed or a paper appeared.
 
 <ColumnComparison label="Compare benchmarks by" initial="Best published score">
 
@@ -95,7 +95,7 @@ CALVIN is also near its ceiling. Its 2021 baselines finished no five-task chain 
 
 ## Scores on newer suites climb quickly
 
-RoboLab was designed to resist saturation, so it tests policies trained on real robot data in new simulated scenes. The best of five, π0.5, reached 28.0% in the 2026 paper <Cite id="robolab-2026" />. By December a [language-model agent](/frontier/agentic-robotics/) had submitted 89.2%, unverified and with modified gripper physics. NVIDIA, the benchmark's owner, had the best verified entries: 74.8% with an agent and, with changed cameras, 66.8% without <Cite id="robolab-leaderboard-2026" />.
+To resist saturation, RoboLab tests policies trained on real robot data in new simulated scenes. The best of five, π0.5, reached 28.0% in the 2026 paper <Cite id="robolab-2026" />. By December a [language-model agent](/frontier/agentic-robotics/) had submitted 89.2%, unverified and with modified gripper physics. NVIDIA, the benchmark's owner, had the best verified entries: 74.8% with an agent and, with changed cameras, 66.8% without. The best VLA had 61.0%, after training partly on RoboLab's data <Cite id="robolab-leaderboard-2026" />.
 
 RoboDojo's best simulated success without an agent rose from 8.8% in July 2026 <Cite id="robodojo-2026" /> to 45.8% in December. The best agent with no listed rule deviation has 83.7%, but on 34 of 42 tasks <Cite id="robodojo-agent-leaderboard-2026" />. On all 42, human operators reached 76.0% <Cite id="robodojo-2026" />.
 
@@ -105,7 +105,7 @@ RoboTwin 2.0 randomizes scenes and instructions <Cite id="robotwin-2-2025" />. O
 
 RoboChallenge's organizers judged their first physical tasks prone to saturation, and their second set admits only multi-task models <Cite id="robochallenge-table30-v2-2026" />. Its best entry, LoopWAM, skipped five of 30 tasks, which count as zero <Cite id="robochallenge-leaderboard-2026" />.
 
-SIMPLER does not limit training data. The auditors trained one small policy per task on 120 scripted demonstrations, made in simulation near the test positions. Together they scored 94.8%, near the 95.8% reported for the broadly pretrained X-VLA <Cite id="benchmarking-manipulation-assumptions-2026" />.
+SIMPLER does not limit training data. The auditors trained one small policy per task on 120 scripted demonstrations, made in simulation near the test positions. Together they scored 94.8%, near the broadly pretrained X-VLA's reported 95.8% <Cite id="benchmarking-manipulation-assumptions-2026" />.
 
 ## Agreement with hardware rests on small comparisons
 
@@ -115,7 +115,7 @@ SIMPLER's 0.924 correlation with hardware covers six policies on three tasks, wi
 
 RoboLab ranked four policies in RoboArena's order, with a linear correlation of 0.68. None was an agent <Cite id="robolab-2026" />.
 
-X2Real's correlation, 0.84 for partial scores and 0.74 for full success, covers one in-house policy on eight tasks. It cannot show whether policies are ranked correctly. That policy placed glasses on a shelf in 70% of real trials and no simulated ones <Cite id="x2real-2026" />. THE COLOSSEUM found a mean R² of 0.614 between the effects of scene changes in [simulation](/rl-sim2real/robot-simulators/) and on hardware, for one model on four tasks <Cite id="colosseum-2024" />.
+X2Real's correlation, 0.84 for partial scores and 0.74 for full success, covers one in-house policy on eight tasks. It cannot show whether policies rank correctly. That policy placed glasses on a shelf in 70% of real trials and no simulated ones <Cite id="x2real-2026" />. THE COLOSSEUM found a mean R² of 0.614 between the effects of scene changes in [simulation](/rl-sim2real/robot-simulators/) and on hardware, for one model on four tasks <Cite id="colosseum-2024" />.
 
 ## Contests test the same teams twice
 

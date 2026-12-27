@@ -385,10 +385,10 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['diffusion policy', 'diffusion policy robotics', 'diffusion policy paper', 'diffusion policy vs ACT', 'diffusion policy tutorial', 'push-t'],
   },
   '/manipulation/vla-models/': {
-    title: 'What Is a VLA Model? RT-2, Octo, OpenVLA, Pi0',
+    title: 'VLA Models: What They Are and Which One to Use',
     headTerm: 'vision-language-action model',
     description:
-      'A vision-language-action model (VLA) is a vision-language model taught to output robot moves. OpenVLA-OFT took OpenVLA from 4.2 to 109.7 actions a second.',
+      'What a vision-language-action model (VLA) is, which one fits a 24 GB graphics card, what its license allows, and how VLAs do in outside tests.',
     queries: ['what is a VLA model', 'vision-language-action model', 'VLA model', 'OpenVLA'],
   },
   '/manipulation/pi-line/': {
@@ -434,10 +434,10 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: ['real-time chunking', 'real-time execution of action chunking flow policies', 'VLA inference latency', 'robot policy control frequency'],
   },
   '/manipulation/cross-embodiment/': {
-    title: 'Cross-Embodiment Learning With LEGATO and RT-X',
+    title: 'Cross-Embodiment Learning: Can One Robot Arm Teach Another?',
     headTerm: 'cross-embodiment learning',
     description:
-      'Cross-embodiment learning lets robots share demonstrations. See how LEGATO transferred gripper motions and which trials used a physical Panda arm.',
+      'Cross-embodiment learning trains one policy on many robots. See what to convert between arms, measured transfer results, and where transfer fails.',
     queries: ['cross-embodiment learning', 'cross-embodiment robot learning', 'human video to robot transfer', 'LEGATO gripper'],
   },
   '/manipulation/knowledge-insulation/': {
