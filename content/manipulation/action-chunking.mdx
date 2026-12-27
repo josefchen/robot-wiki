@@ -7,6 +7,7 @@ order: 2
 status: published
 lastReviewed: "2026-12-27"
 citations:
+  - lerobot-paper-2026
   - dagger-2011
   - act-aloha-2023
   - consecutive-action-chunks-2026
@@ -72,11 +73,12 @@ It worked far better in the test that made it popular: on two simulated tasks, m
 
 ## How many moves should a robot predict and play?
 
-Playing 25 of 50 moves gives a new plan every half second. π0's paper reports those numbers <Cite id="pi0-2024" />, and Physical Intelligence's ALOHA script still plays 25 <Cite id="openpi-aloha-script-2025" />. Its script for a DROID arm, at 15 moves a second, plays 8, also about half a second, and calls that “usually a good default” <Cite id="openpi-droid-script-2025" />. No study cited here compares these lengths across arms, so treat them as a starting point. Papers call the two numbers the <Term id="predicted-horizon">prediction horizon</Term> and the <Term id="committed-horizon">execution horizon</Term>.
+Playing 25 of 50 moves gives a new plan every half second. π0's paper reports those numbers <Cite id="pi0-2024" />, and Physical Intelligence's ALOHA script still plays 25 <Cite id="openpi-aloha-script-2025" />. Its script for a DROID arm, at 15 moves a second, plays 8, also about half a second, and calls that “usually a good default” <Cite id="openpi-droid-script-2025" />. No study cited here compares these lengths across arms, so treat them as a starting point. ACT did best predicting 100 <Cite id="act-aloha-2023" />, so with ACT keep that and play fewer. Papers call the two numbers the <Term id="predicted-horizon">prediction horizon</Term> and the <Term id="committed-horizon">execution horizon</Term>.
 
 | Policy and software | Predicts | Plays before the next chunk |
 | --- | --- | --- |
 | π0 on ALOHA, openpi | 50 <Cite id="openpi-model-config-2026" /> | 25, or 0.5 s at 50 a second <Cite id="openpi-aloha-script-2025" /> |
+| π0 on UR5e and Franka arms, in its paper | 50 | 16, or 0.8 s at 20 a second <Cite id="pi0-2024" /> |
 | π0.5 on the DROID arm, openpi | 15 <Cite id="openpi-training-config-2026" /> | 8, or 0.5 s at 15 a second <Cite id="openpi-droid-script-2025" /> |
 | ACT, authors' code | 100 <Cite id="act-readme-2024" /> | 100, or 1 with temporal ensembling <Cite id="act-reference-2023" /> |
 | ACT in LeRobot, by default | 100 | 100, or 3.3 s at 30 a second <Cite id="lerobot-act-config-2026" /> |
@@ -84,7 +86,7 @@ Playing 25 of 50 moves gives a new plan every half second. π0's paper reports t
 
 Play fewer if the arm reacts late to a slip. Play more if it hesitates or keeps changing its plan <Cite id="lerobot-remote-inference-2026" />. If it stops between chunks, [ask for the next one earlier](/manipulation/realtime-execution/#how-do-i-stop-the-arm-stuttering) first. In LeRobot, playing fewer needs no retraining <Cite id="lerobot-remote-inference-2026" />.
 
-Before the first run on a real arm, limit each command and keep an emergency stop within reach <Cite id="inspect-robots-rig-reference-2026" />. LeRobot's limit, `max_relative_target`, is off by default on the SO-101 <Cite id="lerobot-so-follower-config-2026" />.
+Before the first run on a real arm, limit each command and keep an emergency stop, or the arm's power plug, within reach <Cite id="inspect-robots-rig-reference-2026" />. LeRobot's limit, `max_relative_target`, is off by default on the SO-101 <Cite id="lerobot-so-follower-config-2026" />.
 
 ## Chunk size trades error against reaction time
 
@@ -157,7 +159,7 @@ Action Chunking with Transformers (ACT, 2023) came with ALOHA, a low-cost two-ar
 | Observations | 4 RGB cameras plus joint positions |
 | Actions | 14-dim continuous: two 6-DoF ViperX arms plus grippers |
 | Training loss | L1 reconstruction plus KL on the style latent |
-| Model size | About 80M parameters |
+| Model size | About 80M parameters; 52M in LeRobot <Cite id="lerobot-paper-2026" />, which leaves out six layers the original code never uses <Cite id="lerobot-act-config-2026" /> |
 
 Mobile ALOHA put the recipe on a wheeled [two-arm robot](/manipulation/bimanual-manipulation/) <Cite id="mobile-aloha-2024" />, and ALOHA Unleashed scaled it to 26,000 demonstrations <Cite id="aloha-unleashed-2024" />.
 

@@ -695,9 +695,12 @@ export async function searchPagefind(lookup: PagefindLookup, input: string): Pro
   // may never say “tutorial”. Pages named for the topic come first.
   const named = topicWithoutPageKind(topic);
   if (named !== topic) {
-    const pages = (await toSearchHits(await lookup(named), named)).filter(hit => titleWeight(named, hit.title) >= 2);
+    const all = await toSearchHits(await lookup(named), named);
+    const pages = all.filter(hit => titleWeight(named, hit.title) >= 2);
     const first = new Set(pages.map(hit => hit.url));
     strict = [...pages, ...strict.filter(hit => !first.has(hit.url))].slice(0, RESULT_LIMIT);
+    // “SO-101 tutorial”: no page has that title and none says “tutorial”.
+    if (!strict.length) strict = all;
   }
   // A domain's first sentence can directly define the entire subject.
   // Don't reduce longer questions to a partial keyword match.

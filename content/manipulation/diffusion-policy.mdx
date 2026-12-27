@@ -7,6 +7,11 @@ order: 3
 status: published
 lastReviewed: "2026-12-27"
 citations:
+  - groupnorm-2018
+  - gaussian-action-readout-2026
+  - mp1-2026
+  - iddpm-2021
+  - lerobot-rtc-check-2026
   - diffusion-policy-2023
   - diffusion-policy-repo-2023
   - lerobot-policies-v0-7-1-2026
@@ -67,25 +72,27 @@ import { RecedingHorizon } from '@/components/interactive/receding-horizon';
 
 ## What is Push-T?
 
-In Push-T, a test from Florence and colleagues <Cite id="implicit-bc-2021" />, the robot pushes a T-shaped block onto a T-shaped target. The simulator scores how much of the target is covered <Cite id="diffusion-policy-pusht-env-2023" />. On a real UR5 arm, Chi's team succeeded in 95% of 20 trials with its best version after 136 demonstrations. The better of two earlier methods reached 20% <Cite id="diffusion-policy-2023" />.
+In Push-T, adapted from a test by Florence and colleagues <Cite id="implicit-bc-2021" />, the robot pushes a T-shaped block onto a T-shaped target. The simulator scores how much of the target is covered <Cite id="diffusion-policy-pusht-env-2023" />. On a real UR5 arm, Chi's team succeeded in 95% of 20 trials with its best version after 136 demonstrations. The better of two earlier methods reached 20% <Cite id="diffusion-policy-2023" />.
 
 In simulation Diffusion Policy averaged a relative 46.9% above each task's best earlier method, excluding multi-operator data <Cite id="diffusion-policy-2023" />.
 
 ## Should a first task use ACT, Diffusion Policy or a VLA?
 
-Start with ACT for one task on one arm. It trains fastest, and LeRobot's documentation recommends it to beginners <Cite id="lerobot-act-docs-2026" />. ACT predicts a short run of moves, an [action chunk](/manipulation/action-chunking/), in one pass <Cite id="act-aloha-2023" />. A pretrained <Term id="vision-language-action-model">vision-language-action (VLA) model</Term>, such as Physical Intelligence's [π0.5](/manipulation/pi-line/), has already learned from many robots <Cite id="pi05-2025" /> and is adapted to the task.
+Start with ACT for one fixed task. It trains fastest, and LeRobot's documentation recommends it to beginners <Cite id="lerobot-act-docs-2026" />. ACT predicts a short run of moves, an [action chunk](/manipulation/action-chunking/), in one pass <Cite id="act-aloha-2023" />. A pretrained <Term id="vision-language-action-model">vision-language-action (VLA) model</Term>, such as Physical Intelligence's [π0.5](/manipulation/pi-line/), has already learned from many robots <Cite id="pi05-2025" /> and is adapted to the task.
 
 <RowComparison>
 
 | Method, and when to pick it | Demonstrations | Training time and GPU memory in LeRobot <Cite id="lerobot-hardware-guide-2026" /> |
 | --- | --- | --- |
-| ACT, for one task on one arm | At least 50, with 10 for each object position <Cite id="lerobot-il-robots-docs-2026" /> | 30 to 60 minutes on an RTX 3090 or 4090; 2 to 6 GB |
-| Diffusion Policy, for a two-arm task or when ACT fails | 50 a task in the first test below; 136 for the authors' Push-T | 2 to 4 hours on the same card; 8 to 14 GB |
+| ACT, for one fixed task | At least 50, with 10 for each object position <Cite id="lerobot-il-robots-docs-2026" />. In the one-task test below, 50 gave 18 of 40 successes and 100 gave 37 <Cite id="so101-demo-scaling-2026" /> | 30 to 60 minutes on an RTX 3090 or 4090; 2 to 6 GB |
+| Diffusion Policy, when ACT fails | 50 a task in the first test below; 136 for the authors' Push-T | 2 to 4 hours on the same card; 8 to 14 GB |
 | Pretrained VLA, when demonstrations are few and a large GPU is available | 12 gave π0.5 16 of 40 successes on one task, and 25 gave 28, with its action network fine-tuned. Low-rank (LoRA) fine-tuning gave 4 of 110 <Cite id="so101-demo-scaling-2026" /> | π0.5: 4 to 8 hours on a 40 GB A100; 24 to 40 GB. SmolVLA, smaller but weaker than π0.5 in both tests below <Cite id="armnetbench-results-2026" /> <Cite id="so101-demo-scaling-2026" />: 3 to 6 hours on an L4 or A10G; 10 to 16 GB |
 
 </RowComparison>
 
-The hours assume 50 recordings of 30 seconds, seen five times, at batch size 8, or 4 for the VLAs. Hugging Face calls them order-of-magnitude figures that can be off by half <Cite id="lerobot-hardware-guide-2026" />. Diffusion Policy can take far longer: its authors' settings for a real arm go through the data 600 times <Cite id="diffusion-policy-real-config-2023" />, and their lead author told a user that 12 hours a task "sounds about right" <Cite id="diffusion-policy-training-time-2023" />. π0.5's own code needs over 70 GB to train every weight <Cite id="openpi-repo-2024" />.
+The hours assume 50 recordings of 30 seconds, seen five times, at batch size 8, or 4 for the VLAs. Hugging Face calls them order-of-magnitude figures that can be off by half <Cite id="lerobot-hardware-guide-2026" />. LeRobot trains for 100,000 steps unless told otherwise <Cite id="lerobot-il-robots-docs-2026" />. For ACT that is about 18 passes over the same data and takes a few hours <Cite id="lerobot-act-docs-2026" />.
+
+Diffusion Policy can take far longer. Its authors' settings for a real arm go through the data 600 times <Cite id="diffusion-policy-real-config-2023" />. When a user reported about 12 hours a task with their code, their lead author said that "sounds about right", and that the simulated tests it runs along the way can take longer than the training <Cite id="diffusion-policy-training-time-2023" />. π0.5's own code needs over 70 GB to train every weight <Cite id="openpi-repo-2024" />.
 
 ## How do they compare on a small arm?
 
@@ -99,13 +106,15 @@ Two studies ran all three on low-cost SO-101 arms.
 
 π0.5 led with 50 demonstrations or fewer. ArmnetBench's authors call their ranking an initial comparison <Cite id="armnetbench-2026" />. In the one-task study ACT led at 100, by a margin its author says is not fully resolved. Diffusion Policy hardly ever started moving there until the idle start of each recording was cut <Cite id="so101-demo-scaling-2026" />, so trim it before training.
 
+On two arms, try both. Diffusion Policy beat ACT on all four of ArmnetBench's two-arm tasks, but two of them supplied most of its successes <Cite id="armnetbench-results-2026" />. On the rig it was built for, ACT reached 84 to 96% on four of six two-arm tasks, from about 10 minutes of demonstrations each <Cite id="act-aloha-2023" />.
+
 <span id="each-decision-cleans-up-random-actions" />
 
 ## How does random noise become a move?
 
 <DiffusionDenoising className="my-6" />
 
-A network guesses the noise in a set of random actions and removes part of it, guided by the latest camera frames. Repeating this leaves the next $T_p$ actions. The update comes from denoising diffusion probabilistic models (DDPM), a 2020 image method <Cite id="ddpm-2020" />:
+A network guesses the noise in a set of random actions and removes part of it, guided by the latest camera frames. Repeating this leaves the next $T_p$ actions. The update comes from denoising diffusion probabilistic models (DDPM), a 2020 image method <Cite id="ddpm-2020" />, with a later noise schedule <Cite id="iddpm-2021" />:
 
 $$
 A_t^{k-1} = \alpha \left( A_t^k - \gamma \, \epsilon_\theta(O_t, A_t^k, k) + \mathcal{N}(0, \sigma^2 I) \right)
@@ -159,6 +168,8 @@ The authors also offer simulated Push-T notebooks on Google Colab and a tutorial
 | 1D U-Net, a convolutional network adapted from Diffuser <Cite id="diffuser-2022" /> | FiLM, which scales and shifts the network's features <Cite id="film-2018" /> | Default; needs little tuning |
 | minGPT-style transformer | Cross-attention | Often best with state instead of images; needs more tuning <Cite id="diffusion-policy-2023" /> |
 
+Both read images through a ResNet-18 trained with the policy and use group normalization <Cite id="groupnorm-2018" />.
+
 ## The recipe spread to 3D, symmetry and scale
 
 | Work | Change | Result |
@@ -184,11 +195,13 @@ Ten network passes per decision are slow. Consistency models need one <Cite id="
 | Consistency Policy <Cite id="consistency-policy-2024" />, distilled | 92% success on simulated nut assembly, against 96% with three steps (200 rollouts each) |
 | One-Step Diffusion Policy <Cite id="one-step-diffusion-2024" /> | 62 predictions a second on a V100 GPU with a real Franka arm, against 1.5 with 100 steps |
 | Drifting Models <Cite id="drifting-models-2026" />, no teacher | Matched or beat 100-step Diffusion Policy on 10 of 14 simulated settings |
+| MP1 <Cite id="mp1-2026" />, no teacher | 6.8 milliseconds per plan on an RTX 4090 |
+| Gaussian distillation of flow policies <Cite id="gaussian-action-readout-2026" /> | Each plan took 115 milliseconds, down from 220, with Xiaomi-Robotics-1, and 43, down from 68, with GR00T N1.5, on an RTX 4090 |
 | Six flow-matching VLAs <Cite id="one-step-euler-flow-2026" /> | Largely matched many steps when the model was large and well trained |
 | Fast-WAM, a [world action model](/world-models/world-action-models/) that also learns video <Cite id="l1ft-2026" /> | Fell from 91.2% to 69.1% success on simulated RoboTwin 2.0 tasks, but far less on LIBERO |
 
 ## It reacts late and memorizes small datasets
 
-While the robot runs the moves it has chosen, it ignores new events <Cite id="bidirectional-decoding-2024" />. <Term id="real-time-chunking">Real-Time Chunking</Term> predicts the next chunk meanwhile and holds throughput under 200 milliseconds of added delay <Cite id="real-time-chunking-2025" />.
+While the robot runs the moves it has chosen, it ignores new events <Cite id="bidirectional-decoding-2024" />. <Term id="real-time-chunking">Real-Time Chunking</Term> predicts the next chunk meanwhile and holds throughput under 200 milliseconds of added delay <Cite id="real-time-chunking-2025" />. LeRobot refuses it for Diffusion Policy <Cite id="lerobot-rtc-check-2026" />, so there the arm waits for each plan.
 
 With few demonstrations, the policy can behave like a lookup table. In one 30-demonstration cup-grasping test, it replayed a training sequence even for images of dogs and cats <Cite id="demystifying-diffusion-policies-2025" />.

@@ -7,6 +7,8 @@ order: 10
 status: published
 lastReviewed: "2026-12-27"
 citations:
+  - lerobot-pi05-config-2026
+  - lerobot-pi0-config-2026
   - anyh-2026
   - act-aloha-2023
   - pi0-2024
@@ -65,7 +67,7 @@ seeAlso:
 import { ControlLoopBudget } from '@/components/interactive/control-loop-budget';
 import { ExecutionModes } from '@/components/interactive/execution-modes';
 
-Real-time execution keeps a robot moving while its policy predicts the next <Term id="action-chunking">action chunk</Term>. An arm that stutters is often waiting for that chunk. The queue must hold at least delay times control rate: 200 ms at 50 Hz is 10 moves. First ask for the next chunk earlier, then try <Term id="real-time-chunking">real-time chunking</Term>, then retrain for delay.
+Real-time execution keeps a robot moving while its policy predicts the next <Term id="action-chunking">action chunk</Term>. An arm that stutters is often waiting for that chunk. First, ask for the next one while at least delay times control rate is still queued: 200 ms at 50 Hz is 10 moves. Then try <Term id="real-time-chunking">real-time chunking</Term>, then retrain for delay.
 
 ## How do I stop the arm stuttering?
 
@@ -73,22 +75,22 @@ Real-time execution keeps a robot moving while its policy predicts the next <Ter
 
 | Try in this order | What the model needs | In LeRobot 0.7.1 |
 | --- | --- | --- |
-| 1. Ask for the next chunk early | Any model that predicts chunks. Drop the moves that arrive too late. ACT needs temporal ensembling off <Cite id="lerobot-remote-inference-2026" /> | `--inference.type=remote`, even on one computer <Cite id="lerobot-remote-inference-2026" />. ACT and SmolVLA have run on real arms this way. LeRobot lists no such run for π0 or π0.5, and its Diffusion Policy is not supported <Cite id="lerobot-policy-support-2026" /> |
+| 1. Ask for the next chunk early | Any model that predicts chunks. Drop the moves that arrive too late. ACT needs temporal ensembling off <Cite id="lerobot-remote-inference-2026" /> | `--inference.type=remote` and a policy server, which can run on the same computer <Cite id="lerobot-remote-inference-2026" />. ACT and SmolVLA have run on real arms this way. LeRobot lists no such run for π0 or π0.5, and its Diffusion Policy is not supported <Cite id="lerobot-policy-support-2026" /> |
 | 2. Real-time chunking (RTC) | A diffusion or flow model, without retraining. RTC keeps the moves that will play during the wait and fits the rest to them <Cite id="real-time-chunking-2025" /> | `--inference.type=rtc` for π0, π0.5, SmolVLA, GR00T and a few others <Cite id="lerobot-policy-support-2026" />. ACT, Diffusion Policy and π0-FAST are refused <Cite id="lerobot-rtc-check-2026" /> |
 | 3. Train for delay | Retraining with simulated delay <Cite id="training-time-rtc-2025" /> | RTC's `trained` mode, for π0.5 only <Cite id="lerobot-rtc-docs" /> |
-| 4. Predict faster | [Fewer denoising steps](#fewer-denoising-steps-make-faster-chunks), lower precision or a [faster computer](#how-long-does-one-prediction-take). Then test success again, since the output can change | n/a |
+| 4. Predict faster | [Fewer denoising steps](#fewer-denoising-steps-make-faster-chunks), lower precision or a [faster computer](#how-long-does-one-prediction-take). Then test success again, since the output can change | `num_inference_steps`, 10 by default for π0 and π0.5 <Cite id="lerobot-pi0-config-2026" /> <Cite id="lerobot-pi05-config-2026" /> |
 
 </RowComparison>
 
 First check that waiting is the cause. LeRobot stops for each prediction by default, and its status line shows how long they take <Cite id="lerobot-rollout-guide-2026" />. openpi's example client asks only when a chunk is used up <Cite id="openpi-chunk-broker-2025" />. If predictions arrive in time and ACT still jerks or pauses, its author's advice is to train longer <Cite id="act-readme-2024" />.
 
-These changes move a real arm. Test RTC on recorded data first, as LeRobot advises <Cite id="lerobot-rtc-docs" />. Limit each command with `max_relative_target`, which is off by default on the SO-101 <Cite id="lerobot-so-follower-config-2026" />, and keep an emergency stop within reach <Cite id="inspect-robots-rig-reference-2026" />. If moves run out, LeRobot holds the last position for up to a second. It then drives the arm back to its start by default and ends the run <Cite id="lerobot-remote-inference-2026" />, which releases an SO-101's motors <Cite id="lerobot-so-follower-config-2026" />.
+These changes move a real arm. Test RTC on recorded data first, as LeRobot advises <Cite id="lerobot-rtc-docs" />. Limit each command with `max_relative_target`, which is off by default on the SO-101 <Cite id="lerobot-so-follower-config-2026" />, and keep an emergency stop, or the arm's power plug, within reach <Cite id="inspect-robots-rig-reference-2026" />. If moves run out, LeRobot holds the last position for up to a second. It then drives the arm back to its start by default and ends the run <Cite id="lerobot-remote-inference-2026" />, which releases an SO-101's motors <Cite id="lerobot-so-follower-config-2026" />, so start with the arm resting.
 
 ## How fast does the model need to be?
 
 It need not beat the 20 ms between two moves. A 50-move chunk at 50 Hz lasts a second, so a 200 ms prediction uses a fifth of it. Two limits matter:
 
-- Queue at least delay × control rate, rounded up. LeRobot goes by the slowest recent prediction and adds one move <Cite id="lerobot-remote-inference-2026" />.
+- When asking, still have delay × control rate moves queued, rounded up. LeRobot's remote mode asks with half a second left, or earlier if its slowest recent prediction plus one move needs more <Cite id="lerobot-remote-inference-2026" />.
 - Keep the delay to half the chunk or less. The first moves of each new chunk arrive too late, and the rest must cover the next wait. Physical Intelligence's test code keeps the same limit <Cite id="rtc-kinetix-code-2025" />.
 
 <ControlLoopBudget className="my-6" />
@@ -109,7 +111,7 @@ Count the whole trip. On a mobile robot running π0.5 with RTC, a request took 1
 | π0.7 | H100 | 38 ms for the smallest variant, up to 127 ms with memory and subgoal images <Cite id="pi07-2026" /> | 2 to 7 |
 | GR00T 2 Lightning | Unitree G1's onboard Thor | 124 ms per 1.6-second chunk <Cite id="gr00t-2-2026" />, played by the SONIC controller <Cite id="sonic-2025" /> | 7 |
 | Gemini Robotics | Cloud model, onboard decoder | About 250 ms <Cite id="gemini-robotics-2025" /> | 13 |
-| OpenVLA, 7B parameters | RTX 4090 | About 6 a second, one move each <Cite id="openvla-2024" />; chunks and parallel decoding raised throughput 26 times <Cite id="openvla-oft-2025" /> | n/a |
+| OpenVLA, 7B parameters | RTX 4090 | About 6 a second, one move each <Cite id="openvla-2024" />; on an A100, chunks and parallel decoding raised throughput 26 times <Cite id="openvla-oft-2025" /> | n/a |
 | RT-2, 55B parameters | Cloud | 1 to 3 a second, one move each <Cite id="rt2-2023" /> | n/a |
 
 Design matters more than size. Across 18 open VLAs on Jetson Thor, size explained only 9% of latency differences. Few-step flow models with long chunks kept up with 20 Hz control; token-by-token decoders did not <Cite id="vla-hwbench-2026" />.
