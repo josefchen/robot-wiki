@@ -14,9 +14,9 @@ citations:
   - hartmann-iso-10218-2026
   - thumm-sara-shield-2024
   - svarny-collision-force-map-2021
+  - kirschner-ts15066-2022
   - iso-ts-15066
   - ghanbarzadeh-variable-impedance-2023
-  - kirschner-ts15066-2022
   - osha-otm-robots
   - ur10e-datasheet-2026
   - ifr-cobots-2024
@@ -27,17 +27,17 @@ citations:
   - dobot-annual-report-2025
   - doosan-robotics-annual-report-2025
   - rethink-shutdown-2018
+  - ur-e-series-2026
   - franka-fr3-datasheet-2026
   - vention-franka-fr3-2026
   - ur5e-datasheet-2026
   - automation-distribution-ur5e-2026
   - rbtx-dobot-cr10a-2026
   - fanuc-crx-10ia-2026
-  - machine-tool-products-crx-10ia-2026
   - vention-crx-10ia-2026
   - standard-bots-core-2026
   - ur20-datasheet-2026
-  - machine-tool-products-ur20-2026
+  - automation-distribution-ur20-2026
   - vention-doosan-h2515-2026
   - evst-cell-cost-2026
   - fanuc-m-10id-12-2026
@@ -67,21 +67,21 @@ ISO's 2011 edition treated a collaborative robot as a type of machine. The 2025 
 
 There are [four ways to share a workspace](/frontier/safety-and-assurance/#four-ways-to-share-a-workspace). Only one, <Term id="power-and-force-limiting">power and force limiting</Term>, lets the robot touch a person while it moves on its own <Cite id="svarny-collision-force-map-2021" />.
 
-## A trapped hand sets the speed limit
+## A trapped hand is the worst case
 
-ISO/TS 15066, a specification from 2016 <Cite id="iso-ts-15066" />, caps the force on each part of the body. Papers that reprint its numbers give 140&nbsp;N for a hand or chest, about the weight of 14&nbsp;kg, and 210&nbsp;N for the back <Cite id="ghanbarzadeh-variable-impedance-2023" />. Twice as much is allowed in the first half second <Cite id="svarny-collision-force-map-2021" />. The caps come from studies of when contact starts to hurt <Cite id="kirschner-ts15066-2022" />. OSHA, the US workplace regulator, says contact with the face, temples and throat should be prevented <Cite id="osha-otm-robots" />.
+ISO/TS 15066, a specification from 2016, caps the force and pressure on each part of the body <Cite id="kirschner-ts15066-2022" />. The 2025 edition of ISO 10218 now carries most of its content <Cite id="hartmann-iso-10218-2026" />, and ISO plans to revise the 2016 document <Cite id="iso-ts-15066" />. Papers that reprint its numbers give 140&nbsp;N for a hand or chest, about the weight of 14&nbsp;kg, and 210&nbsp;N for the back <Cite id="ghanbarzadeh-variable-impedance-2023" />. Twice as much is allowed in the first half second <Cite id="svarny-collision-force-map-2021" />. The caps come from studies of when contact starts to hurt <Cite id="kirschner-ts15066-2022" />. OSHA, the US workplace regulator, says contact with the face, temples and throat should be prevented <Cite id="osha-otm-robots" />.
 
-The specification turns force into speed with a formula <Cite id="svarny-collision-force-map-2021" />. Worked out for a bare UR10e, it allows 1.35&nbsp;m/s near a hand that can move away, but 0.28&nbsp;m/s if a table stops the hand. The arm itself can reach 4&nbsp;m/s <Cite id="ur10e-datasheet-2026" />.
+The specification turns force into speed with a formula <Cite id="svarny-collision-force-map-2021" />. For a bare UR10e and a still hand, it gives 1.35&nbsp;m/s if the hand can move away. If a table stops the hand, it gives 0.14&nbsp;m/s, or 0.28&nbsp;m/s when the arm backs off within half a second. None of these is a safe speed to run. The arm itself can reach 4&nbsp;m/s <Cite id="ur10e-datasheet-2026" />.
 
 <CobotContactSpeed className="my-6" />
 
-The formula is only a first guess. Researchers in Munich ran four cobots at speeds it allows for a trapped hand. All four exceeded the 280&nbsp;N limit at one or both test positions, peaking between 289 and 427&nbsp;N <Cite id="kirschner-ts15066-2022" />. In Prague, the force from one arm varied by more than 100% across its workspace <Cite id="svarny-collision-force-map-2021" />.
+Researchers in Munich who tested the formula say it "should not be used to estimate dynamic contact forces with the human hand". They ran four cobots at speeds it gives for a trapped hand in a brief contact. All four exceeded the 280&nbsp;N limit at one or both test positions, peaking between 289 and 427&nbsp;N <Cite id="kirschner-ts15066-2022" />. In Prague, the force from one arm varied by more than 100% across its workspace <Cite id="svarny-collision-force-map-2021" />.
 
 So the force has to be measured on the finished cell, and again after every change. The Munich group estimates about five hours for three contact points and two body parts <Cite id="kirschner-ts15066-2022" />.
 
 ## What sharing space costs in speed
 
-One study simulated an arm beside recorded human movement in 30 trials. The table shows how much of its path the arm covered under each rule, against the same arm with no safety limits <Cite id="thumm-sara-shield-2024" />.
+One study simulated an arm beside recorded human movement in 30 trials. The table shows how much of its path the arm covered under each rule, against the same arm without safety limits <Cite id="thumm-sara-shield-2024" />.
 
 | Safety rule | Share of the path covered |
 | --- | --- |
@@ -90,28 +90,28 @@ One study simulated an arm beside recorded human movement in 30 trials. The tabl
 | Stop at the last safe moment | 59.2% |
 | Allow contact, and slow down when a person could be pinned | 92.6% |
 
-The last rule is the authors' own. On a real arm it covered 93.7% of the path, against 55.9% for stopping at the last safe moment <Cite id="thumm-sara-shield-2024" />.
+The study does not count the 0.25&nbsp;m/s rule as proven safe with a sharp tool. The last rule is the authors' own. On a real arm it covered 93.7% of the path, against 55.9% for stopping at the last safe moment <Cite id="thumm-sara-shield-2024" />.
 
 ## What are cobots used for, and how many are sold?
 
 They suit small batches of varied products, in welding, machine tending, bin picking and pallet stacking, says the International Federation of Robotics (IFR). In many setups nobody works with the robot directly <Cite id="ifr-cobots-2024" />.
 
-The IFR counts 66,000 cobots installed in 2025, or 11% of that year's industrial robots. Their 7% growth trailed the whole market for the first time <Cite id="ifr-presidents-report-2026" />. The market researcher Interact Analysis counts about 57,000 shipped, worth over \$1.2 billion, with 54.7% of them in China <Cite id="interact-cobots-2026" />.
+The IFR counts 66,000 cobots installed in 2025, or 11% of that year's industrial robots. Their 7% growth trailed the whole market for the first time <Cite id="ifr-presidents-report-2026" />. The market researcher Interact Analysis counts about 57,000 shipped, worth over \$1.2 billion, with 54.7% in China <Cite id="interact-cobots-2026" />.
 
 In North America, cobots were 15.9% of robots ordered in the first nine months of 2026 but only 9.4% of the order value. They took 43.8% of orders in life sciences and 36.9% in semiconductors and electronics <Cite id="a3-orders-q3-2026" />.
 
 | Maker | What its annual report says |
 | --- | --- |
-| Universal Robots, owned by Teradyne | Over 110,000 cobots sold since 2008. The robotics segment, which includes mobile robots, had revenue of \$308.3 million in 2025 <Cite id="teradyne-10k-2025" /> |
-| Huayan Robotics | 4,761 cobots sold in 2025 against 3,164 in 2024, at about 55,000 yuan each <Cite id="huayan-annual-report-2025" /> |
+| Universal Robots, owned by Teradyne | Over 110,000 cobots sold since 2008. The robotics segment, which includes mobile robots, had revenue of \$308.3 million in 2025, down from \$364.8 million <Cite id="teradyne-10k-2025" /> |
+| Huayan Robotics | 4,761 cobots in its two main series sold in 2025 against 3,164 in 2024, at about 55,000 yuan each <Cite id="huayan-annual-report-2025" /> |
 | Dobot | Revenue of 492.2 million yuan in 2025, 61.4% from six-axis cobots. Education brought in 166.6 million <Cite id="dobot-annual-report-2025" /> |
 | Doosan Robotics | 433 arms built in 2025 against 1,646 in 2024. Sales of 33.0 billion won in 2025 <Cite id="doosan-robotics-annual-report-2025" /> |
 
 Rethink Robotics, an early cobot maker, closed in 2018 after sales fell short of its goals <Cite id="rethink-shutdown-2018" />.
 
-## Arm prices run from about \$29,000 to \$63,500
+## Arm prices run from about \$29,000 to \$72,000
 
-These are US asking prices in December 2026, set by resellers except for Standard Bots. Lighter arms are in the [research arm comparison](/data-hardware/research-arms-compared/).
+These are US asking prices in December 2026, set by resellers except for Standard Bots. Universal Robots' own e-Series page lists the UR7e and UR12e, not the UR5e or UR10e <Cite id="ur-e-series-2026" />. Lighter arms are in the [research arm comparison](/data-hardware/research-arms-compared/).
 
 <ColumnComparison label="Compare cobots by" initial="Price">
 
@@ -120,9 +120,9 @@ These are US asking prices in December 2026, set by resellers except for Standar
 | Franka Research 3 <Cite id="franka-fr3-datasheet-2026" /> | 3 kg | 855 mm | Under ±0.1 mm | About \$29,200 <Cite id="vention-franka-fr3-2026" /> |
 | UR5e <Cite id="ur5e-datasheet-2026" /> | 5 kg | 850 mm | ±0.03 mm | From \$39,083 <Cite id="automation-distribution-ur5e-2026" /> |
 | Dobot CR10A <Cite id="rbtx-dobot-cr10a-2026" /> | 10 kg | 1,300 mm | ±0.03 mm | \$31,960 <Cite id="rbtx-dobot-cr10a-2026" /> |
-| FANUC CRX-10iA <Cite id="fanuc-crx-10ia-2026" /> | 10 kg | 1,249 mm | ±0.05 mm | \$46,025 <Cite id="machine-tool-products-crx-10ia-2026" /> to \$51,434 <Cite id="vention-crx-10ia-2026" /> |
+| FANUC CRX-10iA <Cite id="fanuc-crx-10ia-2026" /> | 10 kg | 1,249 mm | ±0.05 mm | \$51,434 <Cite id="vention-crx-10ia-2026" /> |
 | Standard Bots Core <Cite id="standard-bots-core-2026" /> | 18 kg | 1,300 mm | ±0.025 mm | From \$39,900 <Cite id="standard-bots-core-2026" /> |
-| UR20 <Cite id="ur20-datasheet-2026" /> | 20 kg, or 25 kg with restrictions | 1,750 mm | ±0.1 mm | \$62,990 <Cite id="machine-tool-products-ur20-2026" /> |
+| UR20 <Cite id="ur20-datasheet-2026" /> | 20 kg, or 25 kg with restrictions | 1,750 mm | ±0.1 mm | From \$72,121 <Cite id="automation-distribution-ur20-2026" /> |
 | Doosan H2515 <Cite id="vention-doosan-h2515-2026" /> | 25 kg | 1,500 mm | ±0.1 mm | \$63,500 <Cite id="vention-doosan-h2515-2026" /> |
 
 </ColumnComparison>
@@ -145,10 +145,10 @@ FANUC sells its welding cobots as easy to redeploy to different jobs <Cite id="f
 
 ## A learned policy needs the same limits underneath it
 
-Much robot learning already runs on cobot arms. DROID was recorded on Franka Pandas <Cite id="droid-2024" />, and π0 was tested on UR5e arms <Cite id="pi0-2024" />. In 2026 Universal Robots introduced a [leader-follower](/data-hardware/teleop-rigs/) station that records training data on its own arms <Cite id="ur-ai-trainer-2026" />.
+Much robot learning runs on cobot arms. DROID was recorded on Franka Pandas <Cite id="droid-2024" />, and π0 was tested on UR5e arms <Cite id="pi0-2024" />. In 2026 Universal Robots introduced a [leader-follower](/data-hardware/teleop-rigs/) station that records training data on its own arms <Cite id="ur-ai-trainer-2026" />.
 
 What changes is the safety evidence. Force tests cover a few chosen contact points <Cite id="kirschner-ts15066-2022" />, and some safety methods assume the robot's path is known in advance <Cite id="thumm-sara-shield-2024" />. A learned policy may take a path nobody tested, and it [cannot be certified](/frontier/safety-and-assurance/#why-a-learned-policy-cannot-be-certified) by itself.
 
-The limits therefore belong below the policy, in functions that contain no AI <Cite id="iso-iec-tr-5469-2024" />. The UR10e's controller, for example, has 26 configurable safety functions <Cite id="ur10e-datasheet-2026" />.
+One documented route is to keep the limits below the policy, in safety functions that contain no AI <Cite id="iso-iec-tr-5469-2024" />. The UR10e's controller has 26 configurable safety functions <Cite id="ur10e-datasheet-2026" />.
 
-Research papers rarely cover this. A team from Siemens and the University of Wuppertal had a language model grade 324 papers on robot <Term id="foundation-model">foundation models</Term>. About 5% met even one criterion for working with people. The grader matched an expert on 96.6% of criteria in three papers <Cite id="kube-industrial-foundation-models-2026" />.
+Research papers rarely cover this. A team from Siemens and the University of Wuppertal had a language model grade 324 papers on robot <Term id="foundation-model">foundation models</Term>. About 5% met even one criterion for working with people. In a check on three papers, the grader missed 23% of the criteria an expert marked as met, so the true share may be higher <Cite id="kube-industrial-foundation-models-2026" />.

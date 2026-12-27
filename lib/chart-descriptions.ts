@@ -377,7 +377,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'CobotContactSpeed',
     file: 'components/interactive/cobot-contact-speed.tsx',
     route: '/adjacent/collaborative-robots/',
-    quantityNames: ['allowed speed', 'moving weight'],
+    quantityNames: ['formula speed', 'moving weight'],
     text: COBOT_CONTACT_SPEED_DESCRIPTION,
   },
   {

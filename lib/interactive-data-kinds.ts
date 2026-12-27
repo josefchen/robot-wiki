@@ -612,7 +612,7 @@ export const INTERACTIVE_DATA_CLASSIFICATION: Record<string, InteractiveDataSpec
     kind: 'source-data',
   },
   'interactive:CobotContactSpeed': {
-    // The contact model of ISO/TS 15066, from two papers that print it, worked out for the moving mass on three Universal Robots datasheets.
+    // The contact formula of ISO/TS 15066, from two papers that print it, worked out for the moving mass on three Universal Robots datasheets.
     kind: 'authored-model',
   },
   'interactive:CollaborativeOperationModes': {

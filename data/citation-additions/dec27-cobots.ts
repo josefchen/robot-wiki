@@ -32,8 +32,10 @@ export const ADDITIONS: Citation[] = [
     url: 'https://www.automate.org/robotics/blogs/updated-iso-10218-faq',
     type: 'docs',
   },
-  // Prints the contact formula, 140 N and 75,000 N/m for the hand, 280 N for the first half second
-  // and a zero inverse mass for a clamped hand. "the impact forces can vary by more than 100 percent
+  // Prints the contact formula with 75,000 N/m for the hand. "Fmax = 140 N" gives "0.13 m/s for the UR
+  // robot and 0.16 m/s for the KUKA robot in case of clamping. If there is no clamping, the permissible
+  // force becomes 280 N", which gives 0.26 and 0.32 m/s. It counts the hand as immovable in both cases,
+  // "with the human hand being still". "the impact forces can vary by more than 100 percent
   // within the robot workspace". 934 measurements on a UR10e and a KUKA LBR iiwa in Prague.
   {
     id: 'svarny-collision-force-map-2021',
@@ -46,6 +48,9 @@ export const ADDITIONS: Citation[] = [
     url: 'https://arxiv.org/abs/2009.01036',
     type: 'paper',
   },
+  // "equation (2) should not be used to estimate dynamic contact forces with the human hand". The
+  // specification sets "thresholds for safe contact forces or pressures". Table I has "No model in TS"
+  // for a constrained, quasi-static contact.
   // Robot mass as M/2 + load, hand 0.6 kg, 75 N/mm. Table II, hand, 280 N limit: UR10e 316 and 230 N
   // at 0.28 m/s, Franka 289 and 228 at 0.40, KUKA iiwa 368 and 279 at 0.36, TM5 427 and 292 at 0.28.
   // "the time required to adjust a system is around 5.22 h". One author held shares in Franka Emika.
@@ -243,26 +248,26 @@ export const ADDITIONS: Citation[] = [
     url: 'https://www.fanucamerica.com/products/robot/m-10id-12',
     type: 'docs',
   },
-  // "$46,025.00", controller included.
+  // "$72,121.47 - $74,203.47", "Factory stock"; 20 kg, 1,750 mm, ±0.1 mm.
   {
-    id: 'machine-tool-products-crx-10ia-2026',
-    title: 'FANUC CRX-10iA Collaborative Robot',
-    authors: ['Machine Tool Products'],
+    id: 'automation-distribution-ur20-2026',
+    title: 'Universal Robots UR20 Collaborative Robot Arm',
+    authors: ['Automation Distribution'],
     year: 'n.d.',
-    accessedOn: '2026-12-26',
-    venue: 'Machine Tool Products store page',
-    url: 'https://www.machinetoolproducts.com/fanuc-crx-10ia-collaborative-robot-crx-series-10kg-payload-1249mm-reach',
+    accessedOn: '2026-12-27',
+    venue: 'Automation Distribution product page',
+    url: 'https://automationdistribution.com/universal-robots-ur20-collaborative-robot/',
     type: 'docs',
   },
-  // "$62,990.00".
+  // Lists the UR3e, UR7e, UR12e and UR16e, and neither the UR5e nor the UR10e.
   {
-    id: 'machine-tool-products-ur20-2026',
-    title: 'Universal Robots UR20 Collaborative Robot',
-    authors: ['Machine Tool Products'],
+    id: 'ur-e-series-2026',
+    title: 'e-Series Robots',
+    authors: ['Universal Robots'],
     year: 'n.d.',
-    accessedOn: '2026-12-26',
-    venue: 'Machine Tool Products store page',
-    url: 'https://www.machinetoolproducts.com/universal-robots-ur20-collaborative-robot-20kg-payload-1750mm-reach',
+    accessedOn: '2026-12-27',
+    venue: 'Universal Robots product page',
+    url: 'https://www.universal-robots.com/products/e-series/',
     type: 'docs',
   },
   // "$51,433.73 USD".
@@ -298,8 +303,9 @@ export const ADDITIONS: Citation[] = [
     url: 'https://standardbots.com/products/core',
     type: 'docs',
   },
-  // 324 models against 149 criteria, graded by GPT-5.1, which agreed with an expert on 96.6% of the
-  // criteria in three papers. Table 13: 0.052 of the models meet at least one criterion of I3, human-robot
+  // 324 models against 149 criteria, graded by GPT-5.1. Table 9, against an expert on three papers: accuracy
+  // 0.966, F1 0.762, and a false-negative rate of 22.6% on met criteria, so the scores are "a cautious,
+  // lower-bound estimate". Table 13: 0.052 of the models meet at least one criterion of I3, human-robot
   // interaction and collaboration.
   {
     id: 'kube-industrial-foundation-models-2026',
