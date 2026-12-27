@@ -110,7 +110,8 @@ export const ADDITIONS: Citation[] = [
   },
   // Version of October 2025. "Models are commercially usable." Section 3.2: anyone who uses "a NVIDIA
   // Cosmos Model or its outputs to create, train, fine tune, or otherwise improve an AI model" must
-  // "include 'Built on NVIDIA Cosmos'". Section 2.1: bypassing a guardrail "without a substantially
+  // "include 'Built on NVIDIA Cosmos'", and so must whoever offers "a product or service (including an AI
+  // model) that contains or uses a NVIDIA Cosmos Model". Section 2.1: bypassing a guardrail "without a substantially
   // similar Guardrail appropriate for your use case" ends the rights.
   {
     id: 'nvidia-open-model-license-2025',

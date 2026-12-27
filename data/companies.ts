@@ -3206,7 +3206,7 @@ const ROWS: Company[] = [
     founded: 2023,
     segment: 'humanoids',
     subSegment: 'industrial-humanoids',
-    description: 'Builds full-size industrial humanoid robots, including the K2, for smart manufacturing and warehouse logistics; Kelin Electric agreed in May 2026 to take a 51% controlling stake.',
+    description: 'Builds full-size industrial humanoid robots, including the K2, for smart manufacturing and warehouse logistics; Kelin Electric completed the purchase of a controlling stake in August 2026 and now holds 51%.',
     approach: [
       'humanoid',
     ],
@@ -3221,10 +3221,11 @@ const ROWS: Company[] = [
       ],
       sourceUrl: 'https://english.sse.com.cn/news/newsrelease/voice/c/c_20260521_10819176.shtml',
       caveat: {
-        text: 'Kelin Electric agreed to pay up to 300 million yuan (US$44.1 million) for a further 41.57% of Kepler, taking its holding to 51%; Blue Whale News works this out as a valuation of about 722 million yuan. No exact price is given.',
+        text: 'Kelin Electric agreed in May 2026 to pay up to 300 million yuan (US$44.1 million) for a further 41.57% of Kepler, taking its holding to 51%, and reported completion on 20 August; Blue Whale News works this out as a valuation of about 722 million yuan. No exact price is given.',
         sourceUrls: [
           'https://english.sse.com.cn/news/newsrelease/voice/c/c_20260521_10819176.shtml',
           'https://www.lanjinger.com/d/1779274842637520212',
+          'https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-20/688611_20260820_W28K.pdf',
         ],
       },
     },
@@ -3232,6 +3233,11 @@ const ROWS: Company[] = [
     deployments: [],
     openSource: [],
     sources: [
+      {
+        url: 'https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-20/688611_20260820_W28K.pdf',
+        title: 'Hangzhou Kelin Electric: Kepler share purchase completed and registered (Shanghai Stock Exchange filing, in Chinese, 20 August 2026)',
+        asOf: '2026-12-27',
+      },
       {
         url: 'https://english.sse.com.cn/news/newsrelease/voice/c/c_20260521_10819176.shtml',
         title: 'YICAI: Kelin Electric to buy controlling stake in Kepler (up to USD 44.1M)',

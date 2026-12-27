@@ -107,7 +107,7 @@ Most models take far longer than the clip lasts. On one RTX PRO 6000 graphics ca
 
 </ColumnComparison>
 
-The runs used different software, and NVIDIA warns against ranking across it <Cite id="cosmos3-benchmark-method-2026" />. Its table gives no clip length for Predict 2; 5.8 seconds is the model's usual 93 frames at 16 a second <Cite id="cosmos-predict2-video-guide-2025" />.
+The runs used different software, and NVIDIA warns against ranking across it <Cite id="cosmos3-benchmark-method-2026" />. NVIDIA's table gives no clip length for Predict 2; 5.8 seconds is the model's usual 93 frames <Cite id="cosmos-predict2-video-guide-2025" /> at 16 a second <Cite id="cosmos-predict2-video-config-2025" />.
 
 ## What hardware does Cosmos need?
 
@@ -131,20 +131,20 @@ The warehouse study's headline is a 26-point gain, but most of that came from tr
 
 Cosmos can also control a robot directly, as [Cosmos Policy](/world-models/world-action-models/) does with Predict 2 <Cite id="cosmos-policy-2026" />. On NVIDIA's simulated RoboLab benchmark, the Cosmos 3 Nano <Term id="policy">policy</Term> finished 36.8% of runs and Edge 22.9%, against 28.0% for the rival π0.5 <Cite id="robolab-leaderboard-2026" />. On a Jetson Thor T5000, Edge plans 2.1 seconds of motion in 1.5. The smaller T4000 needs 2.2, so it keeps up at 5 actions a second but just misses at 15 <Cite id="cosmos3-edge-policy-card-2026" />.
 
-In NVIDIA's own physical test, Nano beat π0.5 by 61.9% to 46.3% <Cite id="wamology-2026" />. On another arm, an outside team's fine-tuned Cosmos 3 [trailed π0.5](/world-models/world-action-models/#strong-vlas-still-win-some-comparisons) until it added reinforcement learning <Cite id="imagine-to-achieve-2026" />.
+In NVIDIA's own test on a physical arm, Nano beat π0.5 by 61.9% to 46.3% <Cite id="wamology-2026" />. On another arm, an outside team's fine-tuned Cosmos 3 [trailed π0.5](/world-models/world-action-models/#strong-vlas-still-win-some-comparisons) until it added reinforcement learning <Cite id="imagine-to-achieve-2026" />.
 
 As a simulator, Cosmos can redraw an Isaac Lab scene while a policy acts in it. In NVIDIA's test, one GR00T policy finished 27 of 32 runs with Cosmos pictures and 22 with Isaac's own, on starts NVIDIA had also used to tune the Cosmos prompt. With a red plate the order flipped, 19 to 22 <Cite id="cosmos-interactive-sim-2026" />. Scores from the two are therefore not interchangeable.
 
 ## Outside tests rate the video above the physics
 
-In the first two tests, video that looked steady still got a robot's failures wrong. The last two use Cosmos to control a robot instead.
+In the first two tests, video that looked good still got a robot's failures wrong. The last two use Cosmos to control a simulated robot instead.
 
 <RowComparison>
 
 | Outside test | Cosmos model | What it found |
 | --- | --- | --- |
 | WorldMind: replay 506 simulated ways for a robot to fail <Cite id="worldtruth-2026" /> | Predict 2.5, trained further on successful runs only | Steadiest video of five models, but it showed the failure only 43% of the time |
-| Zhejiang University and Shanghai Innovation Institute: track objects in simulated failed grasps <Cite id="worldreforge-2026" /> | Cosmos 3 Edge, Nano and Super, against DreamDojo and LingBot-VA | Cosmos did best, yet Edge beat a frozen first frame by only 10.4% and Nano by 3.3%; the other two did worse. Training on failures cut Nano's error by 28% |
+| Zhejiang University and Shanghai Innovation Institute: track objects in simulated failed grasps <Cite id="worldreforge-2026" /> | Cosmos 3 Edge, Nano and Super, against DreamDojo and LingBot-VA | Cosmos did best, yet Edge beat a frozen first frame by only 10.4% and Nano by 3.3%; both rivals did worse. Training on failures cut Nano's error by 28% |
 | GigaWorld: score video for judging policies <Cite id="gigaworld-1-2026" /> | Predict 2.5 | Best of the rival models at 0.61, against 0.68 for the team's own, which is also open |
 | Chen and colleagues: learn ten simulated tasks from [frozen features](/world-models/generative-video/) <Cite id="cosmos-few-shot-2026" /> | Cosmos 3 Nano | Level with the older R3M at five demonstrations; at 25, 5.6 points behind with its action features and 0.7 with its vision features <Cite id="cosmos-few-shot-code-2026" /> |
 | LeRobot developer: ten simulated LIBERO tasks <Cite id="lerobot-cosmos3-2026" /> | Cosmos 3 Nano | 97.6% of 500 runs, close to the 97.4% NVIDIA reports |
