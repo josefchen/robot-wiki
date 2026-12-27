@@ -110,7 +110,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
   '/data-hardware/robot-data-formats/': {
     title: 'Robot Data Formats: LeRobot, RLDS, HDF5, MCAP',
     headTerm: 'robot data formats',
-    description: 'Robot data formats compared: what LeRobot 3.0, RLDS, HDF5, Zarr, MCAP and Lance store, measured sizes and speeds, and six mistakes that ruin training.',
+    description: 'Robot data formats compared: what LeRobot 3.0, RLDS, HDF5, Zarr, MCAP and Lance store, measured sizes and speeds, and six mistakes that raise no error.',
     queries: ['robot data formats', 'LeRobot dataset vs RLDS', 'robot learning dataset format', 'convert rosbag to LeRobot', 'RLDS to LeRobot', 'HDF5 vs Zarr robot learning'],
   },
   '/data-hardware/tactile-sensing/': {
