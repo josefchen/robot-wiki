@@ -76,6 +76,7 @@ import { ADDITIONS as DEC27_ROBOTICS_2026_ADDITIONS } from './citation-additions
 import { ADDITIONS as DEC27_GUIDE_ASTRA_ADDITIONS } from './citation-additions/dec27-guide-astra.ts';
 import { ADDITIONS as DEC28_ISAAC_LAB_ADDITIONS } from './citation-additions/dec28-isaac-lab.ts';
 import { ADDITIONS as DEC28_COSMOS_ADDITIONS } from './citation-additions/dec28-cosmos.ts';
+import { ADDITIONS as DEC29_AGENTIC_ADDITIONS } from './citation-additions/dec29-agentic.ts';
 import { ADDITIONS as DEC29_GROOT_ADDITIONS } from './citation-additions/dec29-groot.ts';
 
 export type { Citation } from './schemas/citation.ts';
@@ -23807,6 +23808,7 @@ export const CITATIONS: Citation[] = [
   ...DEC27_GUIDE_ASTRA_ADDITIONS,
   ...DEC28_ISAAC_LAB_ADDITIONS,
   ...DEC28_COSMOS_ADDITIONS,
+  ...DEC29_AGENTIC_ADDITIONS,
   ...DEC29_GROOT_ADDITIONS,
 ];
 

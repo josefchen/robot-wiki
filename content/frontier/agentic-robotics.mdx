@@ -1,85 +1,70 @@
 ---
 title: "Agentic Robotics"
-description: "A robot-use agent is a language model that writes robot programs or calls trained skills, and its scores depend on how attempts are counted."
+description: "What agentic robotics is, whether it works yet, how fast, safe and costly it is, and how to try a robot-use agent in simulation and on a small arm."
 domain: frontier
 slug: agentic-robotics
 order: 7
 status: published
-lastReviewed: "2026-12-23"
+lastReviewed: "2026-12-27"
 citations:
-  - bd-atlas-sequencing-2026
-  - ruabench-timing-2026
-  - atomharness-2026
-  - self-shot-2026
   - robot-harness-study-2026
-  - gpt-63-astra-launch-2026
-  - gpt-63-astra-model-2026
-  - aa-robotics-astra-2026
-  - six-easy-astra-2026
+  - rt2-2023
+  - galbot-astra-policies-2026
   - aa-robotics-2026
+  - positronic-astra-droid-2026
+  - bd-atlas-sequencing-2026
+  - gpt-63-astra-launch-2026
+  - playground-gpt-6-astra-2026
+  - playground-gpt-62-astra-2026
+  - playground-methods-2026
+  - aa-robotics-astra-2026
   - six-easy-tasks-2026
+  - six-easy-astra-2026
   - six-easy-runs-2026
   - playground-astra-2026
-  - playground-efe-2026
-  - playground-methods-2026
-  - robodojo-verified-2026
-  - robodojo-egg-task-2026
-  - justrua-2026
+  - robocolosseum-leaderboard-2026
+  - unexpected-robot-policy-2026
+  - robopair-2024
+  - iso-iec-tr-5469-2024
+  - embodied-first-exam-repo
+  - so-arm100-repo-2026
+  - inspect-robots-repo
+  - inspect-robots-so101-repo
+  - gpt-63-astra-model-2026
+  - wedex-2026
+  - robocurve-codex-2026
   - sensenova-astra-2026
-  - ebench-astra-2026
+  - justrua-2026
   - orchestrating-policies-2026
   - cleo-robot-dev-2026
-  - robota-rsi-2026
-  - agentic-hill-climbing-2026
-  - pyrua-coder-2026
+  - self-shot-2026
   - fast-rua-2026
-  - memjev-2026
-  - fast-rua-qwen4-release-2026
-  - nvidia-astranomy-2026
-  - unified-rua-2026
-  - spec-rua-2026
+  - pyrua-coder-2026
+  - atomharness-2026
   - kinex-2026
-  - robot-daily-exam-2026
-  - robocurve-codex-2026
-  - embodied-first-exam-repo
-  - inspect-robots-repo
-  - embodied-self-improvement-2026
-  - roboarcade-completion-2026
+  - ruabench-timing-2026
   - mecka-wetlabs-three-2026
+  - robot-daily-exam-2026
 seeAlso:
+  - "manipulation/gpt-6-3-astra"
   - "manipulation/hierarchical"
-  - "frontier/generalization"
+  - "frontier/safety-and-assurance"
   - "data-hardware/evaluation-crisis"
 ---
 
 import { LookAgain } from '@/components/motion/scenes/look-again';
 
-A <Term id="robot-use-agent">robot-use agent</Term> is a language model that controls a robot through software. It reads camera images, writes a short program or calls a trained controller, checks the result and chooses the next move. The surrounding software, called the *harness*, decides what the model sees, which tools it can use and when it is called <Cite id="robot-harness-study-2026" />.
+Agentic robotics is the use of a language model as a <Term id="robot-use-agent">robot-use agent</Term>, which looks at camera images, writes a short program or calls a trained skill, checks the result and chooses the next move <Cite id="robot-harness-study-2026" />. It is real but early. Agents finish many simple tabletop jobs in labs, slowly, and still fail often.
 
-Agents can finish simple tabletop jobs, slowly. In Artificial Analysis's first test on a physical arm, models took about half an hour per task. A person took 20 seconds <Cite id="aa-robotics-2026" />.
+An ordinary robot program [repeats fixed moves](/data-hardware/industrial-deployment/#the-installed-base-repeats-fixed-motions), and a [vision-language-action (VLA) model](/manipulation/vla-models/) turns images and an instruction straight into motion <Cite id="rt2-2023" />. An agent decides each step as it goes, and can use a VLA model as one of its tools <Cite id="galbot-astra-policies-2026" />.
 
 <span id="who-decides-how-the-arm-moves" />
 
-## Agents write programs, call skills or train controllers
+## Does agentic robotics work yet?
 
-The term covers three jobs. A coding agent writes a movement program. A planner calls trained skills, such as [a grasp](/classical/grasp-planning/), and looks again after each one. A development agent builds and trains a separate controller between attempts.
+Yes for simple jobs on a lab table. No for work that must be fast or succeed every time. In October 2026, models took about half an hour per task in Artificial Analysis's first test on a physical arm. A person took 20 seconds <Cite id="aa-robotics-2026" />.
 
-<LookAgain className="my-6" />
-
-The harness changes results as much as the model does. Across eight [simulated benchmarks](/data-hardware/robot-benchmarks/), the best tools depended on which model wrote the code and which controller ran it <Cite id="robot-harness-study-2026" />.
-
-<span id="choose-a-skill" />
-
-| Comparison | Setup | Result |
-| --- | --- | --- |
-| Original harness, then a revised one | GPT-6 Astra, RoboDojo simulation | 29.7, then 50.3 points <Cite id="justrua-2026" /> |
-| Grasp code by the model, then by a person | GPT-6 Astra, physical toy pickup | 0 of 3, then 3 of 3 <Cite id="sensenova-astra-2026" /> |
-| Fixed movement tools, then code written in Codex | GPT-6.2 Astra, six physical tasks, 120 attempts each | Mean score 66%, then 97% <Cite id="robocurve-codex-2026" /> |
-| Direct control, then calling InternW0-Δ | GPT-6 Astra, 26 EBench tasks | 46.7%, then 56.0% <Cite id="ebench-astra-2026" /> |
-| Planner with controller, simpler hierarchy, single policy | Physical ALOHA, 15 fruits | 12, 9 and 3 placed <Cite id="orchestrating-policies-2026" /> |
-| Simulated fixes, then more training on the original data | 30 physical layouts | 20, then 4 finished <Cite id="agentic-hill-climbing-2026" /> |
-
-Development agents work between shifts. Cléo built a simulator of the scene, generated demonstrations and trained a policy. When the physical cups landed outside the simulated range, it widened the range and trained again <Cite id="cleo-robot-dev-2026" />. Robota-RSI measures reuse of an agent's tools apart from tuning them for one task <Cite id="robota-rsi-2026" />. [Hierarchical control](/manipulation/hierarchical/) covers the planner and skill split in trained policies.
+In December, OpenAI's GPT-6.3 Astra finished 113 of 147 everyday tasks within four minutes each in Positronic's test <Cite id="positronic-astra-droid-2026" />. The tasks differ, so this is not a measured speed-up. In a factory test, [a humanoid robot](#atlas-sequencing) was too slow for production <Cite id="bd-atlas-sequencing-2026" />.
 
 <span id="how-can-96-points-and-two-passes-both-be-right" />
 <span id="what-changed-with-gpt-63-astra" />
@@ -88,18 +73,63 @@ Development agents work between shifts. Cléo built a simulator of the scene, ge
 
 ## Scores depend on how each attempt is counted
 
-[GPT-6.3 Astra](/manipulation/gpt-6-3-astra/), released by OpenAI in 2026, takes sound with video and can work on one request for hours <Cite id="gpt-63-astra-launch-2026" /> <Cite id="gpt-63-astra-model-2026" />. Two of its physical tests scored it very differently.
+Every row is [GPT-6.3 Astra](/manipulation/gpt-6-3-astra/), the newest version of OpenAI's general-purpose language model, released in December 2026 <Cite id="gpt-63-astra-launch-2026" />. It followed GPT-6 Astra in September <Cite id="playground-gpt-6-astra-2026" /> and GPT-6.2 Astra in November <Cite id="playground-gpt-62-astra-2026" />.
 
-| Test | Scoring | GPT-6.3 Astra |
+| Test and who ran it | Scoring | GPT-6.3 Astra |
 | --- | --- | --- |
-| AA-Robotics v0.1 | Mean score with partial credit; eight tasks, one attempt each <Cite id="aa-robotics-2026" /> <Cite id="playground-methods-2026" /> | 96 of 100 points, up from 79 for GPT-6.2 Astra <Cite id="aa-robotics-astra-2026" /> |
-| Six Easy Tasks | Pass or fail; two arms, six minutes per attempt <Cite id="six-easy-tasks-2026" /> | 2 passes in 120 attempts <Cite id="six-easy-astra-2026" /> |
+| Everyday tasks, Positronic | Finished within four minutes or not; one arm, one attempt per task | 113 of 147 (77%) <Cite id="positronic-astra-droid-2026" /> |
+| AA-Robotics v0.1, Artificial Analysis | Mean score with partial credit; one arm, eight tasks, one attempt each <Cite id="aa-robotics-2026" /> <Cite id="playground-methods-2026" /> | 96 of 100 points, up from 79 for GPT-6.2 Astra <Cite id="aa-robotics-astra-2026" /> |
+| Six Easy Tasks, Robocurve | Pass or fail; two arms, six minutes per attempt <Cite id="six-easy-tasks-2026" /> | 2 passes in 120 attempts <Cite id="six-easy-astra-2026" /> |
 
-Both Six Easy Tasks passes were bottle-capping trials, 2 of 20. The backpack, container, envelope, padlock and zip bag each scored 0 of 20 <Cite id="six-easy-runs-2026" />. Claude Opus 5.6 passed 1 of 120, on the zip bag <Cite id="six-easy-runs-2026" />. The instruction asks for a tight cap, but the judge checks only the cap's position and the bottle's orientation <Cite id="six-easy-tasks-2026" />.
+Both Six Easy Tasks passes were bottle-capping trials, 2 of 20. The backpack, container, envelope, padlock and zip bag each scored 0 of 20 <Cite id="six-easy-runs-2026" />. The instruction asks for a tight cap, but the judge does not check tightness <Cite id="six-easy-tasks-2026" />.
 
-Scoring rules get revised. RoboDojo once credited an egg balanced on the rim of its holder. The revised check measures the egg's height and fit and requires the lid closed and both arms returned <Cite id="robodojo-verified-2026" /> <Cite id="robodojo-egg-task-2026" />.
+Combined rankings disagree too. In late December, Playground's index of eight tests put this model first of 45 <Cite id="playground-astra-2026" />. RoboColosseum's, from five physical robots, put it fifth of 29 <Cite id="robocolosseum-leaderboard-2026" />. [Policy evaluation](/data-hardware/evaluation-crisis/) explains why.
 
-Leaderboards add another layer. Playground ranks GPT-6.3 Astra first of 45 models. Its place rests on eight benchmarks, including both physical tests and the EFE-98 simulation, where it passed 86.7% <Cite id="playground-astra-2026" /> <Cite id="playground-efe-2026" />. It stays first when any single benchmark is removed <Cite id="playground-methods-2026" />. [Policy evaluation](/data-hardware/evaluation-crisis/) explains why rankings disagree.
+## Is agentic robotics safe?
+
+Not without separate safeguards. One team stopped its physical tests of GPT-6 Astra after repeated unsafe actions, some of which damaged hardware; nobody was hurt <Cite id="unexpected-robot-policy-2026" />. An attack called RoboPAIR got language-model robots to break their own rules, often in every attempt <Cite id="robopair-2024" />.
+
+The [robot safety guide](/frontier/safety-and-assurance/) explains how separate functions that use no AI can keep the machine safe <Cite id="iso-iec-tr-5469-2024" />.
+
+## How to try a robot-use agent
+
+These results support a small trial, starting in simulation, but not yet a production job.
+
+| Step | What it takes |
+| --- | --- |
+| 1. Check the setup | A Linux computer with Docker, and Embodied First Exam, an open-source set of 1,156 simulated robot tasks. It can replay a supplied solution first, with no paid model account and no graphics card <Cite id="embodied-first-exam-repo" /> |
+| 2. Test a model in simulation | A paid account for a coding agent, such as OpenAI's Codex or Anthropic's Claude Code <Cite id="embodied-first-exam-repo" />. Compare models: in late December RoboColosseum rated GPT-6.2 Astra above GPT-6.3 Astra on one SO-101, the arm in step 3 <Cite id="robocolosseum-leaderboard-2026" /> |
+| 3. Build one small arm | The SO-101: \$121.94 in parts <Cite id="so-arm100-repo-2026" />, plus 3D-printed pieces and a camera; [other arms](/data-hardware/open-source-robotics/) cost more. Inspect Robots, free software that lets a language model drive a robot, supports this arm and needs Linux for it <Cite id="inspect-robots-repo" />. The adapter is an early (alpha) version <Cite id="inspect-robots-so101-repo" /> |
+| 4. Limit how it moves | Calibrate the arm, enter its real joint limits and try one slow move <Cite id="inspect-robots-so101-repo" />. Inspect Robots also limits each step by default <Cite id="inspect-robots-repo" /> |
+| 5. Score the trial | A pass rule, a time limit and a number of attempts, all fixed in advance. Count every stop and every request for help |
+
+### What does an agent cost to run?
+
+The newest Astra is `gpt-6.3-astra` in OpenAI's API <Cite id="gpt-63-astra-model-2026" />, and [its guide](/manipulation/gpt-6-3-astra/) lists more tests. These two used different robots and tasks, and one counts successes, the other attempts.
+
+| GPT-6.3 Astra in | Robot and model setting | Median reply | Model cost at list prices |
+| --- | --- | --- | --- |
+| Everyday tasks, Positronic <Cite id="positronic-astra-droid-2026" /> | One arm; medium thinking effort | 5.6 s | About \$0.50 per success |
+| WEDex, WorldEngine <Cite id="wedex-2026" /> | Two five-fingered hands; high thinking effort, up to 40 minutes | 7.8 s | \$25.09 per attempt |
+
+## Agents write programs, call skills or train controllers
+
+The term covers three jobs. A coding agent writes a movement program. A planner calls trained skills, such as [a grasp](/classical/grasp-planning/), and looks again after each one. A development agent builds and trains a separate controller between attempts.
+
+<LookAgain className="my-6" />
+
+The software around the model, called the *harness*, decides what the model sees, which tools it can use and when it is called. Across eight [simulated benchmarks](/data-hardware/robot-benchmarks/), no set of tools was best for every model <Cite id="robot-harness-study-2026" />.
+
+<span id="choose-a-skill" />
+
+| Two setups compared | Who tested them, and on what | Result, first then second |
+| --- | --- | --- |
+| Inspect Robots' movement tools, then code written in Codex | Robocurve; GPT-6.2 Astra, six physical tasks, 120 attempts each | Mean score 66%, then 97% <Cite id="robocurve-codex-2026" /> |
+| Grasp code by the model, then by a person | SenseNova; GPT-6 Astra, physical toy pickup | 0 of 3, then 3 of 3 <Cite id="sensenova-astra-2026" /> |
+| Original harness, then a revised one | JustRUA's authors; GPT-6 Astra, simulated RoboDojo tasks | 29.7, then 50.3 points <Cite id="justrua-2026" /> |
+| One VLA model alone, then a [planner directing one](/manipulation/hierarchical/) | Google DeepMind; 15 fruits, a physical two-armed robot | 3, then 12 placed <Cite id="orchestrating-policies-2026" /> |
+
+Cléo, a development agent, trains controllers in a simulator it builds. When the physical cups landed outside the simulated range, it widened the range and trained again. On a pickup task, its first controller succeeded in 11 of 60 physical attempts and its sixth in 53 <Cite id="cleo-robot-dev-2026" />.
 
 <span id="count-the-attempts-that-went-wrong" />
 <span id="what-counted-as-a-finished-case" />
@@ -107,62 +137,49 @@ Leaderboards add another layer. Playground ranks GPT-6.3 Astra first of 45 model
 
 ## Physical results are small counts
 
-PyRUA-Coder 1.0 learned to write robot programs in simulation. On two physical Franka arms it rebuilt a four-block tower from a photograph in 7 of 10 consecutive trials. The operator stopped two trials and one lost its model connection. The paper's 57.1% comes from the RoboTwin 2.0 simulator <Cite id="pyrua-coder-2026" />.
+In ten attempts, one failure moves the score ten points. Self-Shot saves useful moves from failed attempts and shows them to the agent next time <Cite id="self-shot-2026" />.
 
-Self-Shot keeps useful moves from failed attempts and shows them to the agent on the next try. The model weights stay fixed <Cite id="self-shot-2026" />.
-
-| System | Physical task | Result |
+| System | Physical task | Finished |
 | --- | --- | --- |
-| PyRUA-Coder 1.0 | Four-block tower from a photo | 7 of 10 <Cite id="pyrua-coder-2026" /> |
-| Fast-RUA | Five tasks | 35 of 50 <Cite id="fast-rua-2026" /> |
-| Self-Shot, Franka Panda | Two-by-two square | 6 of 20 without examples, 9 with <Cite id="self-shot-2026" /> |
-| Self-Shot | Stack four cubes | 1 of 20 without, 3 with |
-| Self-Shot | Sort cubes by instruction | 9 of 20 without, 11 with |
+| GPT-6.3 Astra in WEDex | 33 tasks with two five-fingered hands, ten attempts each | 149 of 330 <Cite id="wedex-2026" /> |
+| Fast-RUA, from RobotEra | Five tasks | 35 of 50 <Cite id="fast-rua-2026" /> |
+| PyRUA-Coder 1.0 | Four-block tower copied from a photo, two arms | 7 of 10; the operator stopped two, and one lost its connection to the model <Cite id="pyrua-coder-2026" /> |
+| Self-Shot | Three cube tasks, 20 attempts each | 16 of 60 without its saved examples, 23 with <Cite id="self-shot-2026" /> |
 
 <span id="when-does-the-robot-need-to-ask-again" />
 <span id="what-does-998-measure" />
+<span id="speed-depends-on-which-interval-is-timed" />
 
-## Speed depends on which interval is timed
+## What happens while the agent thinks?
 
-AtomHarness splits a plan into moves with a visible result, such as the gripper above an object. A controller runs each move. The language model plans at the start and takes over only when a move fails and the built-in fallbacks run out <Cite id="atomharness-2026" />. Unified-RUA can generate a trajectory directly or pause to reason and call tools <Cite id="unified-rua-2026" />.
+The robot usually waits, for 72% of each attempt in Positronic's test <Cite id="positronic-astra-droid-2026" />. Two designs call the model less often.
 
-| Interval | System | Figure |
-| --- | --- | --- |
-| Camera frame to subgoal | MemJev, simulation | 158 ms median <Cite id="memjev-2026" /> |
-| One model call, mean | GPT-6 Astra in Codex, NVIDIA simulator | 13.37 s <Cite id="nvidia-astranomy-2026" /> |
-| Model response | Newer Fast-RUA checkpoint | Median more than halved <Cite id="fast-rua-qwen4-release-2026" /> |
-| Model calls per attempt | Harness VLA, then AtomHarness, both GPT-6 Astra, ten LIBERO-PRO tasks | 29.8, then 9.2 <Cite id="atomharness-2026" /> |
-| Request to finished job | SpecRUA, two simulated benchmarks | Up to 19% less elapsed time <Cite id="spec-rua-2026" /> |
-| Bowl stacking, physical | Kinex, model in the loop, then a program from simulation | 217 s, then 69.3 s; both succeeded on all three layouts <Cite id="kinex-2026" /> |
+AtomHarness splits a plan into small moves. A controller runs them, and the model returns only when a move and its built-in fallbacks fail. On ten simulated tasks it called GPT-6 Astra 9.2 times per attempt, against 29.8 for another harness, but the comparison leaves out success rates <Cite id="atomharness-2026" />.
 
-Kinex's program time leaves out the work of writing and testing the program <Cite id="kinex-2026" />.
+Kinex writes and tests a program in simulation, then runs it without the model. Stacking bowls took 69.3 seconds, not counting that preparation, against 217 with the model in the loop. Both ways succeeded on all three layouts <Cite id="kinex-2026" />.
 
 <span id="moving-belt" />
 ### Does the belt stop while the agent thinks?
 
 Imagine a box moving at half a meter per second. The model takes 400 milliseconds to choose a grasp. On a running belt the box moves **20 centimeters** during that call. If a simulator pauses for the model, the box moves **zero**.
 
-RUABench runs the same simulated tasks under different clocks. In slow mode a 400 ms call consumes 50 ms of simulated time. At full speed it consumes all 400 ms. Across 73 configurations, GPT-6.3 Astra’s mean subtask score fell from 46.59 out of 100 with the scene paused during inference to 8.64 in real time. Full successes fell from 28.86% to 1.64% <Cite id="ruabench-timing-2026" />.
+RUABench runs the same simulated tasks both ways. Across 73 test setups, GPT-6.3 Astra's mean score for partial progress fell from 46.59 out of 100 with the scene paused to 8.64 in real time. Full successes fell from 28.86% to 1.64% <Cite id="ruabench-timing-2026" />.
 
 <span id="atlas-sequencing" />
-### Who noticed the dropped part?
+<span id="who-noticed-the-dropped-part" />
 
-In a weeklong test at Hyundai, Atlas had to put 10 to 20 trim pieces in the right slots on a cart. A reasoning model read the order and chose subgoals about once every three seconds. An action model ran five times a second and a [whole-body controller](/rl-sim2real/humanoid-wbc/) handled balance 50 times a second <Cite id="bd-atlas-sequencing-2026" />.
+## Has an agent worked in a factory?
 
-A person could point out a dropped part or tell Atlas it had gone to the wrong container. Atlas could then finish the sequence. Boston Dynamics reports **98% completion** with about **one intervention every 20 minutes**. Most interventions were language prompts. The company says Atlas was still too slow for production <Cite id="bd-atlas-sequencing-2026" />.
+Boston Dynamics tried one for a week at Hyundai. Atlas, its humanoid robot, had to put 10 to 20 trim pieces in the right slots on a cart. A reasoning model read the order and chose the next small goal about once every three seconds. An action model ran five times a second and a [whole-body controller](/rl-sim2real/humanoid-wbc/) handled balance 50 times a second <Cite id="bd-atlas-sequencing-2026" />.
 
-How many carts did Atlas fill without help? That takes [a count of assisted jobs](/frontier/reliability-gap/#assisted-jobs). The company puts the average at roughly one intervention per cart <Cite id="bd-atlas-sequencing-2026" />.
+A person could point out a dropped part or a wrong container, and Atlas could then finish the sequence. Boston Dynamics reports **98% completion** with about **one intervention every 20 minutes**, mostly language prompts. That is roughly one per cart, so the 98% [includes carts that needed help](/frontier/reliability-gap/#assisted-jobs). The company says Atlas was too slow for production <Cite id="bd-atlas-sequencing-2026" />.
 
 <span id="what-did-the-agent-remember-overnight" />
 
 ## Agents misjudge when a task is done
 
-Agents stop too late and too early. In an early AA-Robotics run, GPT-6.1 Sol built a passing tower, kept adjusting it and lost the pass <Cite id="aa-robotics-2026" />. In RoboARCade's simulated tasks, false completion claims ranged from 24% of attempted subtasks for GPT-6 Astra to 39% for Claude Opus 5 <Cite id="roboarcade-completion-2026" />. In Mecka's physical tests, three language models ended 222 runs with a done signal; people accepted 143 <Cite id="mecka-wetlabs-three-2026" />.
+Agents stop too late and too early. In an early AA-Robotics run, one model built a passing tower, kept adjusting it and lost the pass <Cite id="aa-robotics-2026" />. In Mecka's physical tests, three models said they were done in 222 runs; people accepted 143 <Cite id="mecka-wetlabs-three-2026" />. In WEDex, GPT-6.3 Astra was wrong in 5% of the attempts it declared done <Cite id="wedex-2026" />.
 
 ### Notes kept overnight raise scores in simulation
 
-Robot Daily Exam runs ten workdays in six simulated workplaces. In two of them, keeping notes and code overnight raised GPT-6.2 Astra from 40.9% to 43.6% and DeepSeek V4.1 Flash from 11.4% to 24.5% <Cite id="robot-daily-exam-2026" />. Keeping a useful script, adapting to a changed room and improving how new tasks are learned are separate abilities <Cite id="embodied-self-improvement-2026" />.
-
-## How to try a robot-use agent
-
-Start in simulation. Embodied First Exam gives a coding agent 1,156 simulated robot tasks, and its reference solution checks the setup without a model key or a graphics card <Cite id="embodied-first-exam-repo" />. Inspect Robots connects a language model to a real arm or a simulator <Cite id="inspect-robots-repo" />. [Open-source robotics](/data-hardware/open-source-robotics/) prices the parts for a small arm.
+In two simulated workplaces over ten workdays, keeping notes and code overnight raised GPT-6.2 Astra from 40.9% to 43.6% and DeepSeek V4.1 Flash from 11.4% to 24.5% <Cite id="robot-daily-exam-2026" />.

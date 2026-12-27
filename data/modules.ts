@@ -778,7 +778,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'frontier',
     'agentic-robotics',
     'Agentic Robotics',
-    'What can a robot verify?',
+    'What agentic robotics is, whether it works yet and how to try it.',
   ],
   [
     'frontier',
