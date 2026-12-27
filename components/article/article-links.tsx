@@ -1,6 +1,8 @@
+import { Fragment } from 'react';
 import { IntentLink } from '@/components/ui/intent-link';
 import { ARTICLE_END_HEADINGS, type OutlineItem } from '@/lib/article-outline';
 import type { ArticleLinkEntry } from '@/lib/backlinks';
+import type { CompanyLink } from '@/lib/company-page-links';
 
 /**
  * The article's navigation blocks: curated forward links ("See also",
@@ -16,6 +18,10 @@ import type { ArticleLinkEntry } from '@/lib/backlinks';
  * omits "Linked from" entirely rather than showing an empty or
  * apologetic section, and "See also" stays absent until
  * the article declares one.
+ *
+ * One muted line under "See also" links the companies the prose names that
+ * have a page of their own. It is a line, not a section, so it takes no
+ * heading and no entry in the contents rail.
  */
 
 interface ArticleLinkSectionProps {
@@ -67,6 +73,23 @@ export function SeeAlso({ entries }: { entries: readonly ArticleLinkEntry[] }) {
       section="see-also"
       entries={entries}
     />
+  );
+}
+
+export function CompaniesInGuide({ companies }: { companies: readonly CompanyLink[] }) {
+  if (companies.length === 0) return null;
+  return (
+    <p data-section="companies" className="meta-line mt-8">
+      Companies in this guide:{' '}
+      {companies.map(({ name, href }, index) => (
+        <Fragment key={href}>
+          {index > 0 ? ', ' : null}
+          <IntentLink href={href} data-brand-control-id="control:link-focus">
+            {name}
+          </IntentLink>
+        </Fragment>
+      ))}
+    </p>
   );
 }
 

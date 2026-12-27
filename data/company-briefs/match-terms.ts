@@ -1,8 +1,9 @@
 /**
- * The words that name each brief's company or its products in article
- * prose, keyed by brief slug. lib/company-brief-page.ts reads every
- * published article with them to list "Articles that cover <company>" at
- * build time, so no brief keeps a hand-written article list.
+ * The words that name each company or its products in article prose, keyed
+ * by company page slug. lib/company-brief-page.ts reads every published
+ * article with them to list "Articles that cover <company>" at build time,
+ * so no brief keeps a hand-written article list. lib/company-page-links.ts
+ * reads them the other way, for the companies a guide names.
  *
  * Matching rules (lib/company-brief-page.ts termMentions):
  * - A term matches whole and case-sensitively: "Figure" is the company,
@@ -14,8 +15,8 @@
  *   (Meta's Digit 360 sensor, Baidu's Apollo Go, ByteDance's GR-1). They
  *   are masked before the terms are counted.
  *
- * tests/unit/company-briefs.test.ts holds every brief to an entry here and
- * pins the articles a few of the terms must find or leave out.
+ * tests/unit/company-briefs.test.ts holds every company page to an entry here
+ * and pins the articles a few of the terms must find or leave out.
  */
 export interface BriefMatchTerms {
   /** The company's names and its products' names, as articles write them. */
@@ -47,4 +48,6 @@ export const COMPANY_BRIEF_MATCH_TERMS: Readonly<Record<string, BriefMatchTerms>
     except: ['Fourier transform', 'Fourier feature', 'Fourier series', "ByteDance's GR-1", 'GR-1 and GR-2', 'GR-3 switched', 'RoboCasa GR-1 Tabletop'],
   },
   'ubtech': { terms: ['UBTECH', 'UBTech', 'Walker S'] },
+  // Not "G1" or "H1" alone: Galbot sells a G1 too.
+  'unitree': { terms: ['Unitree'] },
 };

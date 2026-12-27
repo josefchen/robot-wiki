@@ -82,6 +82,8 @@ check any claim in one click. In order:
    comes first, then one proof. The prose says what to look for before a
    figure or table appears, and each one makes a point the text does not.
 5. **See also, Linked from, References**: generated, never written by hand.
+   One muted line under See also links the companies the guide names that have
+   a profile.
 
 - At wide widths a sticky contents rail; on narrow screens a "Contents"
   disclosure under the masthead.

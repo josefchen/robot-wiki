@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { LinkedFrom, SeeAlso } from '@/components/article/article-links';
+import { CompaniesInGuide, LinkedFrom, SeeAlso } from '@/components/article/article-links';
 import type { ArticleLinkEntry } from '@/lib/backlinks';
 
 const entries: ArticleLinkEntry[] = [
@@ -64,6 +64,30 @@ describe('LinkedFrom', () => {
     // The honest state for zero backlinks is no section at all: no bare
     // heading, no empty list, no apologetic placeholder.
     const { container } = render(<LinkedFrom entries={[]} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+});
+
+describe('CompaniesInGuide', () => {
+  it('links the companies in one line with no heading of its own', () => {
+    const { container } = render(
+      <CompaniesInGuide
+        companies={[
+          { name: 'Figure AI', href: '/companies/figure-ai' },
+          { name: 'NVIDIA', href: '/companies/nvidia' },
+        ]}
+      />,
+    );
+    expect(container.textContent).toBe('Companies in this guide: Figure AI, NVIDIA');
+    expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
+      '/companies/figure-ai',
+      '/companies/nvidia',
+    ]);
+    expect(screen.queryByRole('heading')).toBeNull();
+  });
+
+  it('renders nothing when the guide names no company with a page', () => {
+    const { container } = render(<CompaniesInGuide companies={[]} />);
     expect(container).toBeEmptyDOMElement();
   });
 });

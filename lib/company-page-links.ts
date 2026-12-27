@@ -1,7 +1,8 @@
 /**
  * Where readers meet a company that has a page at /companies/<slug>/, and
- * the link to it: the market map's company sheet (by market-map id) and the
- * public companies tables (by the name a table row prints). Both kinds of
+ * the link to it: the market map's company sheet (by market-map id), the
+ * public companies tables (by the name a table row prints) and the guides
+ * (by the words their prose names it with). Both kinds of
  * page count: the filing-based profiles (lib/company-profile-page.ts) and
  * the briefs (data/company-briefs/).
  *
@@ -11,6 +12,7 @@
 import { COMPANIES } from '@/data/companies';
 import { COMPANY_BRIEFS } from '@/data/company-briefs';
 import { COMPANY_PROFILES } from '@/lib/company-profile-page';
+import { articleProse, briefMatchTerms, termMentions } from '@/lib/company-brief-page';
 import { briefCompany, companyPagePath } from '@/lib/company-pages';
 import { companyShortName } from '@/lib/market-map';
 
@@ -48,4 +50,33 @@ export function companyPageHrefForName(name: string): string | undefined {
   const key = nameKey(name);
   const company = COMPANIES.find((row) => hrefs[row.id] && nameKey(row.name) === key);
   return company ? hrefs[company.id] : undefined;
+}
+
+/** On hold until their own revision ships; that change drops the entry here. */
+const GUIDES_ON_HOLD: ReadonlySet<string> = new Set([
+  'manipulation/knowledge-insulation',
+  'world-models/jepa',
+  'data-hardware/actuators-and-motors',
+]);
+
+export interface CompanyLink {
+  /** The company page's h1. */
+  name: string;
+  href: string;
+}
+
+/**
+ * The companies with a page that a guide's prose names, those it names most
+ * first: the rule that lists the guides on a company's page, read the other way.
+ */
+export function companiesInGuide(domain: string, slug: string): CompanyLink[] {
+  if (GUIDES_ON_HOLD.has(`${domain}/${slug}`)) return [];
+  const prose = articleProse(domain, slug);
+  const hrefs = companyPageHrefs();
+  const names = new Map(COMPANIES.flatMap((company) => (hrefs[company.id] ? [[hrefs[company.id], company.name]] : [])));
+  return companyPageSlugs()
+    .map((page) => ({ href: companyPagePath(page), mentions: termMentions(prose, briefMatchTerms(page)) }))
+    .filter(({ mentions }) => mentions > 0)
+    .sort((a, b) => b.mentions - a.mentions)
+    .map(({ href }) => ({ name: names.get(href)!, href }));
 }
