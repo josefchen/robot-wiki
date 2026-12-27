@@ -73,7 +73,7 @@ describe('site sections', () => {
     expect(new Set(SITE_SECTIONS.map((section) => section.label)).size).toBe(SITE_SECTIONS.length);
   });
 
-  it('opens the Market section on the market map, then the company profiles, the public companies and the recent rounds', () => {
+  it('opens the Market section on the market map, then the companies, the public companies and the recent rounds', () => {
     expect(SITE_SECTIONS).toContain(MARKET_SECTION);
     expect(MARKET_SECTION.label).toBe('Market');
     expect(MARKET_SECTION.pages).toEqual([
@@ -84,7 +84,7 @@ describe('site sections', () => {
     ]);
   });
 
-  it('leaves the profiles out of a company page\u2019s row, since the line above its title links them', () => {
+  it('leaves the companies out of a company page\u2019s row, since the line above its title links them', () => {
     expect(COMPANY_PAGE_SECTION.label).toBe(MARKET_SECTION.label);
     expect(COMPANY_PAGE_SECTION.pages.map((page) => page.route)).toEqual([
       '/market-map/',

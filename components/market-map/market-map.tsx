@@ -10,27 +10,33 @@ import {
   useSyncExternalStore,
 } from 'react';
 import type { Company } from '@/data/schemas/company.ts';
+import { COMPANIES_CSV_PATH, companiesCsv } from '@/lib/companies-csv';
 import { formatLongDate } from '@/lib/dates';
 import { cx } from '@/lib/utils';
 import { parseEntityAnchor } from '@/lib/entity-anchor';
 import {
   DEFAULT_MARKET_MAP_FILTERS,
+  DEFAULT_MARKET_MAP_VIEW,
   MARKET_MAP_AS_OF,
   SEGMENT_LABELS,
   SEGMENT_ORDER,
-  approachOptions,
   countryOptions,
   filterCompanies,
   hasActiveFilters,
+  matchesCompanyName,
   parseMarketMapSearch,
   relaxFiltersForCompany,
   serializeMarketMapSearch,
+  sharedApproachOptions,
+  sortCompanies,
   subSegmentOptions,
   type MarketMapFilters,
   type MarketMapViewId,
+  type TableSort,
 } from '@/lib/market-map';
 import { BubbleView } from './bubble-view';
 import { CompanySheet } from './company-sheet';
+import { CompanyTable } from './company-table';
 import { FilterBar } from './filter-bar';
 import { FundingTimeline } from './funding-timeline';
 import { GridView } from './grid-view';
@@ -43,15 +49,23 @@ type MarketMapProps = {
    * registries never reach the browser.
    */
   profileHrefs?: Readonly<Record<string, string>>;
+  /** Ids of the companies the public companies page gives a market value for (lib/listed-companies.ts). */
+  listed?: readonly string[];
+  /** The page's own address, which the filters are written to. */
+  path?: string;
+  /** The view a bare address opens on: the grid on the map, the table on /companies/. */
+  defaultView?: MarketMapViewId;
 };
 
 /*
- * The URL is the state: filters and the view live in the query (written
- * with replaceState, so they never stack history), and the open company is
+ * The URL is the state: filters, the view and the table's order live in the
+ * query (written with replaceState, so they never stack history), and the open company is
  * the #company-<id> hash, the same anchor site search links to. Opening a
  * company pushes one history entry, so the browser's Back button closes the
  * details; switching to another company while they are open replaces it.
  */
+const NONE_LISTED: readonly string[] = [];
+
 const urlListeners = new Set<() => void>();
 
 function subscribeUrl(onStoreChange: () => void) {
@@ -77,11 +91,6 @@ function notifyUrl() {
   urlListeners.forEach((listener) => listener());
 }
 
-function marketMapUrl(view: MarketMapViewId, filters: MarketMapFilters, hash: string) {
-  const query = serializeMarketMapSearch({ view, filters });
-  return query ? `/market-map/?${query}${hash}` : `/market-map/${hash}`;
-}
-
 /**
  * Brings an element to the middle of the window unless it already shows
  * whole below the sticky site bar (the page's scroll padding).
@@ -102,15 +111,30 @@ function isTextEntry(target: EventTarget | null): boolean {
   );
 }
 
-export function MarketMap({ companies, profileHrefs = {} }: MarketMapProps) {
+export function MarketMap({
+  companies,
+  profileHrefs = {},
+  listed = NONE_LISTED,
+  path = '/market-map/',
+  defaultView = DEFAULT_MARKET_MAP_VIEW,
+}: MarketMapProps) {
   const url = useSyncExternalStore(subscribeUrl, getUrlSnapshot, getServerUrlSnapshot);
   const hashAt = url.indexOf('#');
   const search = hashAt === -1 ? url : url.slice(0, hashAt);
   const hash = hashAt === -1 ? '' : url.slice(hashAt);
 
-  const parsed = parseMarketMapSearch(search, companies);
+  const parsed = parseMarketMapSearch(search, companies, defaultView);
   const view = parsed.view;
   const filters = parsed.filters;
+  const { key: sortKey, descending } = parsed.sort;
+  const sort = useMemo<TableSort>(() => ({ key: sortKey, descending }), [sortKey, descending]);
+  const address = useCallback(
+    (state: { view: MarketMapViewId; filters: MarketMapFilters; sort?: TableSort }, hash: string) => {
+      const query = serializeMarketMapSearch({ sort, ...state }, defaultView);
+      return `${path}${query ? `?${query}` : ''}${hash}`;
+    },
+    [path, defaultView, sort],
+  );
 
   const anchor = parseEntityAnchor(hash);
   const selected =
@@ -120,6 +144,8 @@ export function MarketMap({ companies, profileHrefs = {} }: MarketMapProps) {
   const selectedId = selected?.id ?? null;
 
   const visible = useMemo(() => filterCompanies(companies, filters), [companies, filters]);
+  // The table and the download run in the order the reader chose.
+  const ordered = useMemo(() => sortCompanies(visible, sort), [visible, sort]);
 
   const [focusRequest, setFocusRequest] = useState(0);
   const [moreOpen, setMoreOpen] = useState<boolean | null>(null);
@@ -139,11 +165,16 @@ export function MarketMap({ companies, profileHrefs = {} }: MarketMapProps) {
   const writeFilters = useCallback(
     (nextView: MarketMapViewId, next: MarketMapFilters) => {
       // Filter writes own the query; the open company's hash survives them.
-      window.history.replaceState(null, '', marketMapUrl(nextView, next, window.location.hash));
+      window.history.replaceState(null, '', address({ view: nextView, filters: next }, window.location.hash));
       notifyUrl();
     },
-    [],
+    [address],
   );
+
+  function writeSort(next: TableSort) {
+    window.history.replaceState(null, '', address({ view, filters, sort: next }, window.location.hash));
+    notifyUrl();
+  }
 
   // A company named in the URL is an explicit request. When it arrives
   // (a deep link, a search result, Back or Forward) and the URL's filters
@@ -188,9 +219,9 @@ export function MarketMap({ companies, profileHrefs = {} }: MarketMapProps) {
       window.history.back();
       return;
     }
-    window.history.replaceState(null, '', marketMapUrl(view, filters, ''));
+    window.history.replaceState(null, '', address({ view, filters }, ''));
     notifyUrl();
-  }, [view, filters]);
+  }, [address, view, filters]);
 
   const select = useCallback(
     (id: string, trigger: HTMLElement | null) => {
@@ -199,7 +230,7 @@ export function MarketMap({ companies, profileHrefs = {} }: MarketMapProps) {
         return;
       }
       returnFocusRef.current = trigger;
-      const target = marketMapUrl(view, filters, `#company-${id}`);
+      const target = address({ view, filters }, `#company-${id}`);
       if (selectedId === null) {
         pushedRef.current = { search: new URL(target, window.location.href).search };
         window.history.pushState(null, '', target);
@@ -209,7 +240,7 @@ export function MarketMap({ companies, profileHrefs = {} }: MarketMapProps) {
       notifyUrl();
       setFocusRequest((count) => count + 1);
     },
-    [selectedId, view, filters, closeSelection],
+    [selectedId, address, view, filters, closeSelection],
   );
 
   // Escape closes the details from anywhere on the page, except inside a
@@ -275,14 +306,21 @@ export function MarketMap({ companies, profileHrefs = {} }: MarketMapProps) {
     [companies, filters.segment],
   );
   const countries = useMemo(() => countryOptions(companies), [companies]);
-  const approaches = useMemo(() => approachOptions(companies), [companies]);
+  const approaches = useMemo(
+    () => sharedApproachOptions(companies, filters.approach),
+    [companies, filters.approach],
+  );
+  const listedIds = useMemo(() => new Set(listed), [listed]);
+  const query = filters.query;
+  const investorCount = query
+    ? visible.filter((company) => !matchesCompanyName(company, query)).length
+    : 0;
   const moreActive = [
     filters.subSegment,
     filters.country,
     filters.status,
     filters.approach,
     filters.openSource,
-    filters.confidence,
   ].filter((value) => value !== null).length;
 
   // Both Clear filters buttons leave the page once nothing is filtered, and
@@ -310,6 +348,7 @@ export function MarketMap({ companies, profileHrefs = {} }: MarketMapProps) {
           view={view}
           resultCount={visible.length}
           totalCount={companies.length}
+          investorCount={investorCount}
           segments={segments}
           subSegments={subSegments}
           countries={countries}
@@ -324,15 +363,15 @@ export function MarketMap({ companies, profileHrefs = {} }: MarketMapProps) {
           allTabRef={allTabRef}
         />
 
-        <p
-          data-as-of
-          className="mt-6 max-w-[62ch] font-sans text-[13px] leading-5 text-text-dim"
-        >
-          Funding figures are as of {formatLongDate(MARKET_MAP_AS_OF)}.
-          {view === 'grid'
-            ? ' A tile shows the latest disclosed round, or its status once a company is no longer private.'
-            : null}
-        </p>
+        <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3 font-sans">
+          <p data-as-of className="max-w-[62ch] text-[13px] leading-5 text-text-dim">
+            Funding figures are as of {formatLongDate(MARKET_MAP_AS_OF)}.
+            {view === 'grid'
+              ? ' A tile shows the latest round, or the status of a company that is no longer private. It stays blank where no amount is disclosed.'
+              : null}
+          </p>
+          {visible.length > 0 ? <Download companies={ordered} whole={visible.length === companies.length} /> : null}
+        </div>
       </div>
 
       <div className={cx('mt-6', selected && besideSheet)}>
@@ -343,6 +382,16 @@ export function MarketMap({ companies, profileHrefs = {} }: MarketMapProps) {
             companies={visible}
             selectedId={selectedId}
             besideSheet={selected !== null}
+            onSelect={onSelect}
+          />
+        ) : view === 'table' ? (
+          <CompanyTable
+            companies={ordered}
+            sort={sort}
+            selectedId={selectedId}
+            profileHrefs={profileHrefs}
+            listed={listedIds}
+            onSort={writeSort}
             onSelect={onSelect}
           />
         ) : view === 'bubble' ? (
@@ -358,9 +407,45 @@ export function MarketMap({ companies, profileHrefs = {} }: MarketMapProps) {
           focusRequest={focusRequest}
           onClose={closeSelection}
           profileHref={profileHrefs[selected.id]}
+          listed={listedIds.has(selected.id)}
         />
       ) : null}
     </div>
+  );
+}
+
+/**
+ * The companies in view as a CSV file. Unfiltered it is the published file,
+ * which works without JavaScript; filtered, the browser writes the same
+ * columns for the rows the reader has left, in the order they chose.
+ */
+function Download({ companies, whole }: { companies: readonly Company[]; whole: boolean }) {
+  const label = `Download ${whole ? 'all ' : ''}${companies.length} ${companies.length === 1 ? 'company' : 'companies'} (CSV)`;
+  if (whole) {
+    return (
+      <a className="ink-link text-[14px] leading-5" data-brand-control-id="control:link-focus" href={COMPANIES_CSV_PATH} download>
+        {label}
+      </a>
+    );
+  }
+  function save() {
+    const url = URL.createObjectURL(new Blob([companiesCsv(companies)], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'robotics-companies.csv';
+    link.click();
+    // Revoked after the browser has taken the file.
+    window.setTimeout(() => URL.revokeObjectURL(url), 1_000);
+  }
+  return (
+    <button
+      type="button"
+      data-brand-control-id="control:secondary-action"
+      onClick={save}
+      className="ink-link cursor-pointer text-[14px] leading-5"
+    >
+      {label}
+    </button>
   );
 }
 
@@ -373,7 +458,7 @@ function EmptyState({
 }) {
   const scope = filters.segment ? ` in ${SEGMENT_LABELS[filters.segment]}` : '';
   const hint = filters.query
-    ? `No company name${scope} starts with "${filters.query}".`
+    ? `No company${scope} and no lead investor of one starts with "${filters.query}".`
     : `Nothing${scope} matches every filter at once.`;
   return (
     <div role="status" data-market-map-empty className="border-t border-border-strong pt-8 pb-16">

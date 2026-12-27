@@ -1,9 +1,13 @@
 import type { Metadata } from 'next';
 import { breadcrumbJsonLd } from '@/components/article/breadcrumbs';
-import { CompaniesTable } from '@/components/companies/companies-table';
 import { PageHeader } from '@/components/data-page/page-header';
-import { companiesLead, companyRows } from '@/lib/companies-page';
+import { MarketDataNote } from '@/components/market-map/data-note';
+import { MarketMap } from '@/components/market-map/market-map';
+import { COMPANIES } from '@/data/companies';
+import { companiesLead, companyListItems } from '@/lib/companies-page';
+import { companyPageHrefs } from '@/lib/company-page-links';
 import { COMPANIES_LABEL, COMPANIES_PATH, COMPANIES_TITLE } from '@/lib/company-pages';
+import { listedCompanyIds } from '@/lib/listed-companies';
 import { MARKET_MAP_AS_OF } from '@/lib/market-map';
 import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
 import { routeSeoProfile } from '@/lib/seo-profiles';
@@ -22,9 +26,8 @@ export const metadata: Metadata = {
   twitter: routeTwitter(COMPANIES_TITLE),
 };
 
-/** Every company that has a page of its own, in one table to pick from. */
+/** Every company on the market map as one table to sort, filter and download. */
 export default function CompaniesPage() {
-  const rows = companyRows();
   return (
     <div data-page-frame="frame:map" className="sheet sheet-wide sheet-masthead">
       <script
@@ -38,21 +41,28 @@ export default function CompaniesPage() {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: companyListJsonLd(rows, profile.description) }}
+        dangerouslySetInnerHTML={{ __html: companyListJsonLd(companyListItems(), profile.description) }}
       />
       {/* Search indexes the header only, as on the market map; the table
           would return this page for every company name. */}
       <div data-pagefind-body {...materialAttributes('paper')} className="material-paper">
         <PageHeader
           title={COMPANIES_TITLE}
-          lead={companiesLead(rows.length)}
+          lead={companiesLead()}
           asOf={MARKET_MAP_AS_OF}
           section={{ ...MARKET_SECTION, current: COMPANIES_PATH }}
         />
       </div>
       <div className="mt-8">
-        <CompaniesTable rows={rows} />
+        <MarketMap
+          companies={COMPANIES}
+          profileHrefs={companyPageHrefs()}
+          listed={listedCompanyIds()}
+          path={COMPANIES_PATH}
+          defaultView="table"
+        />
       </div>
+      <MarketDataNote />
     </div>
   );
 }

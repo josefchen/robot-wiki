@@ -1,7 +1,8 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import type { AbsentField, Company } from '@/data/schemas/company.ts';
+import type { AbsentField, Company, StatedField } from '@/data/schemas/company.ts';
+import { companyFigure } from '@/lib/company-figures';
 import {
   SEGMENT_LABELS,
   absentState,
@@ -12,8 +13,8 @@ import {
   roundSource,
   unknownFigure,
 } from '@/lib/market-map';
-import { formatReportedUsd } from './funding-values';
 import { withheldMark } from '@/lib/market-map-marks';
+import { IntentLink } from '@/components/ui/intent-link';
 import { CompanyLogo } from './company-logo';
 
 /**
@@ -29,17 +30,10 @@ function Absent({ company, field }: { company: Company; field: AbsentField }) {
   );
 }
 
-function Money({
-  company,
-  field,
-  value,
-}: {
-  company: Company;
-  field: AbsentField;
-  value: number | null;
-}) {
-  if (value === null) return <Absent company={company} field={field} />;
-  return <span className="tabular-nums">{formatReportedUsd(value)}</span>;
+function Money({ company, field }: { company: Company; field: StatedField }) {
+  const figure = companyFigure(company, field);
+  if (!figure) return <Absent company={company} field={field} />;
+  return <span className="tabular-nums">{figure.text}</span>;
 }
 
 function Row({ term, field, children }: { term: string; field: string; children: ReactNode }) {
@@ -103,11 +97,13 @@ export function CompanyDetail({
   headingId,
   onClose,
   profileHref,
+  listed,
 }: {
   company: Company;
   headingId: string;
   onClose: () => void;
   profileHref?: string;
+  listed?: boolean;
 }) {
   const place = [company.hq.city, company.hq.country].filter(Boolean).join(', ');
   const context = [
@@ -158,7 +154,7 @@ export function CompanyDetail({
         </p>
       ) : null}
 
-      <CompanyRecord company={company} headingId={headingId} />
+      <CompanyRecord company={company} headingId={headingId} listed={listed} />
     </article>
   );
 }
@@ -177,16 +173,19 @@ export function CompanyDetail({
  *
  * `headingId` prefixes the ids of the record's three headings, and
  * `headingLevel` sets their level: h3 under the sheet's h2 and under the
- * profile section's h2.
+ * profile section's h2. A `listed` company's record links to the page that
+ * gives its market value, since a round's valuation stays at the round's day.
  */
 export function CompanyRecord({
   company,
   headingId,
   headingLevel = 'h3',
+  listed = false,
 }: {
   company: Company;
   headingId: string;
   headingLevel?: 'h3' | 'h4';
+  listed?: boolean;
 }) {
   const Heading = headingLevel;
   const round = company.latestRound;
@@ -212,7 +211,7 @@ export function CompanyRecord({
             {round?.type ?? <Absent company={company} field="round.type" />}
           </Row>
           <Row term="Amount" field="amount">
-            <Money company={company} field="round.amountUsd" value={round?.amountUsd ?? null} />
+            <Money company={company} field="round.amountUsd" />
           </Row>
           <Row term="Date" field="date">
             {round?.date ? (
@@ -222,12 +221,19 @@ export function CompanyRecord({
             )}
           </Row>
           <Row term="Valuation" field="valuation">
-            <Money
-              company={company}
-              field="round.valuationUsd"
-              value={round?.valuationUsd ?? null}
-            />
+            <Money company={company} field="round.valuationUsd" />
           </Row>
+          {listed ? (
+            <Row term="Market value" field="market-value">
+              <IntentLink
+                data-brand-control-id="control:link-focus"
+                href="/market-map/public/#listed-companies"
+                className={linkClass}
+              >
+                Public companies
+              </IntentLink>
+            </Row>
+          ) : null}
           <Row term="Lead investors" field="leads">
             <List
               company={company}
@@ -272,7 +278,7 @@ export function CompanyRecord({
         </Heading>
         <dl className="font-sans text-[14px] leading-5">
           <Row term="Total raised" field="total-raised">
-            <Money company={company} field="totalRaisedUsd" value={company.totalRaisedUsd} />
+            <Money company={company} field="totalRaisedUsd" />
           </Row>
           <Row term="Founded" field="founded">
             {company.founded ?? <Absent company={company} field="founded" />}
@@ -316,9 +322,6 @@ export function CompanyRecord({
             ) : (
               <Absent company={company} field="website" />
             )}
-          </Row>
-          <Row term="Confidence" field="confidence">
-            {company.confidence}
           </Row>
         </dl>
       </section>

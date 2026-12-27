@@ -1,6 +1,7 @@
 import { COMPANIES } from '@/data/companies';
-import type { AbsentField, Company } from '@/data/schemas/company';
+import type { Company } from '@/data/schemas/company';
 import { ROUNDS, UK_EUROPE_2026_EARLIER, type FundingEvent } from '@/data/rounds';
+import { CSV_LIST, companiesCsv } from '@/lib/companies-csv';
 import { toCsv } from '@/lib/csv';
 import { dateSpan, windowMembership } from '@/lib/rounds';
 import { amountIsCeiling } from '@/lib/rounds-figure';
@@ -27,15 +28,8 @@ export function companiesReadOn(companies: readonly Company[] = COMPANIES): stri
   return companies.flatMap((company) => company.sources.map((source) => source.asOf)).sort().at(-1)!;
 }
 
-export const COMPANIES_CSV_PATH = '/market-map/companies.csv';
+export { COMPANIES_CSV_COLUMNS, COMPANIES_CSV_PATH } from '@/lib/companies-csv';
 export const ROUNDS_CSV_PATH = '/market-map/rounds/rounds.csv';
-
-export const COMPANIES_CSV_COLUMNS = [
-  'id', 'name', 'segment', 'status', 'headquarters_city', 'country', 'founded', 'website',
-  'description', 'total_raised_usd', 'latest_round', 'latest_round_usd', 'latest_round_date',
-  'latest_valuation_usd', 'lead_investors', 'latest_round_source', 'caveat', 'confidence',
-  'permalink', 'sources',
-] as const;
 
 export const ROUNDS_CSV_COLUMNS = [
   'id', 'company', 'status', 'date', 'date_precision', 'in_window', 'round', 'amount', 'currency',
@@ -44,41 +38,8 @@ export const ROUNDS_CSV_COLUMNS = [
   'source_title', 'source_url', 'permalink',
 ] as const;
 
-const LIST = '; ';
-
 export function buildCompaniesCsv(companies: readonly Company[] = COMPANIES): string {
-  const records = companies.map((company) => {
-    const round = company.latestRound;
-    const value = (field: AbsentField, stated: string | number | null | undefined) => {
-      if (stated !== null && stated !== undefined && stated !== '') return String(stated);
-      return company.absent[field]?.state === 'not-applicable' ? 'n/a' : 'not disclosed';
-    };
-    return [
-      company.id,
-      company.name,
-      company.segment,
-      company.status === 'dead' ? 'shut down' : company.status,
-      value('hq.city', company.hq.city),
-      // The map prints UK; the rounds and ISO 3166 say GB, and the two files join on this.
-      company.hq.country === 'UK' ? 'GB' : company.hq.country,
-      value('founded', company.founded),
-      value('website', company.website),
-      company.description,
-      value('totalRaisedUsd', company.totalRaisedUsd),
-      value('round.type', round?.type),
-      value('round.amountUsd', round?.amountUsd),
-      value('round.date', round?.date),
-      value('round.valuationUsd', round?.valuationUsd),
-      value('round.leadInvestors', round?.leadInvestors.join(LIST)),
-      // Only a recorded pointer: the first listed source is not evidence for the round.
-      company.absent['round.type']?.state === 'not-applicable' ? 'n/a' : (round?.sourceUrl ?? 'see sources'),
-      round?.caveat?.text ?? '',
-      company.confidence,
-      `${SITE_URL}/market-map/#company-${company.id}`,
-      company.sources.map((source) => source.url).join(LIST),
-    ];
-  });
-  return toCsv([COMPANIES_CSV_COLUMNS, ...records]);
+  return companiesCsv(companies);
 }
 
 /** How the source states the amount: "up to", "at least", "about" and "nearly" are its own hedges. */
@@ -107,7 +68,7 @@ export function buildRoundsCsv(rounds: readonly FundingEvent[] = EXPORTED_ROUNDS
     amountPrecision(round),
     round.includesDebt ? 'yes' : 'not stated',
     round.valuation,
-    round.leadInvestors.join(LIST) || 'not disclosed',
+    round.leadInvestors.join(CSV_LIST) || 'not disclosed',
     round.leadUnconfirmed ? 'yes' : 'no',
     round.city,
     round.country,

@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/data-page/page-header';
+import { MarketDataNote } from '@/components/market-map/data-note';
 import { MarketMap } from '@/components/market-map/market-map';
 import { COMPANIES } from '@/data/companies';
 import { companyPageHrefs } from '@/lib/company-page-links';
+import { listedCompanyIds } from '@/lib/listed-companies';
 import { MARKET_MAP_AS_OF } from '@/lib/market-map';
 import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
 import { materialAttributes } from '@/lib/site-materials';
@@ -65,46 +67,30 @@ export default function MarketMapPage() {
           asOf={MARKET_MAP_AS_OF}
           section={{ ...MARKET_SECTION, current: '/market-map/' }}
         />
-        <p className="mt-3 max-w-prose text-base leading-relaxed text-text">
-          For agricultural and other service robots, the International Federation of Robotics publishes a{' '}
-          <a
-            className="ink-link whitespace-nowrap"
-            data-brand-control-id="control:link-focus"
-            href="https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Service_Robots.pdf#page=4"
-          >
-            unit sales chart (PDF)
-          </a>
-          {' '}for 2024 and 2025 and explains its{' '}
-          <a
-            className="ink-link whitespace-nowrap"
-            data-brand-control-id="control:link-focus"
-            href="https://ifr.org/img/worldrobotics/Sources___Methods_WR_2026_-_Service_Robots.pdf#page=17"
-          >
-            survey coverage (PDF)
-          </a>
-          .
-        </p>
-        <p className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-base">
-          <a
-            className="ink-link"
-            data-brand-control-id="control:link-focus"
-            href={COMPANIES_CSV_PATH}
-            download
-          >
-            Download the companies (CSV)
-          </a>
-          <a
-            className="ink-link"
-            data-brand-control-id="control:link-focus"
-            href="/company-sources.json"
-          >
-            Company sources (JSON)
-          </a>
-        </p>
       </div>
       <div className="mt-8">
-        <MarketMap companies={COMPANIES} profileHrefs={companyPageHrefs()} />
+        <MarketMap companies={COMPANIES} profileHrefs={companyPageHrefs()} listed={listedCompanyIds()} />
       </div>
+      <MarketDataNote />
+      <p className="mt-3 max-w-prose text-base leading-relaxed text-text">
+        For agricultural and other service robots, the International Federation of Robotics publishes a{' '}
+        <a
+          className="ink-link whitespace-nowrap"
+          data-brand-control-id="control:link-focus"
+          href="https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Service_Robots.pdf#page=4"
+        >
+          unit sales chart (PDF)
+        </a>
+        {' '}for 2024 and 2025 and explains its{' '}
+        <a
+          className="ink-link whitespace-nowrap"
+          data-brand-control-id="control:link-focus"
+          href="https://ifr.org/img/worldrobotics/Sources___Methods_WR_2026_-_Service_Robots.pdf#page=17"
+        >
+          survey coverage (PDF)
+        </a>
+        .
+      </p>
     </div>
   );
 }

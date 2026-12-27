@@ -74,10 +74,10 @@ describe('SiteFooter', () => {
     expect(row.filter(([, href]) => href === '/changes/')).toHaveLength(1);
   });
 
-  it('links the company profiles directly after the market map', () => {
+  it('links the companies directly after the market map', () => {
     const { container } = render(<SiteFooter />);
     const labels = [...container.querySelectorAll('footer ul a')].map((link) => link.textContent);
-    expect(labels[labels.indexOf('Market map') + 1]).toBe('Company profiles');
+    expect(labels[labels.indexOf('Market map') + 1]).toBe('Companies');
   });
 
   it('carries at least 20 visible characters and no em or en dash', () => {

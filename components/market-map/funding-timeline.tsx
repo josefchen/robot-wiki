@@ -10,7 +10,7 @@ import {
   timelineEvents,
   type TimelineEvent,
 } from '@/lib/market-map';
-import { formatReportedUsd } from './funding-values';
+import { formatReportedUsd } from '@/lib/company-figures';
 import { cx } from '@/lib/utils';
 import { SHEET_ID } from './company-sheet';
 import { useChartWidth } from './use-chart-width';

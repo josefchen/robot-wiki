@@ -103,6 +103,30 @@ export const absenceSchema = z
   })
   .strict();
 
+/** The figures a source can state without an exact dollar value. */
+export const STATED_FIELDS = ['totalRaisedUsd', 'round.amountUsd', 'round.valuationUsd'] as const;
+
+/**
+ * What a source does state where a figure has no exact dollar value: a bound
+ * ("more than $1 billion"), a rounded figure ("nearly 800 million yuan") or an
+ * exact figure in another currency. The dollar field stays null, so nothing
+ * computes with it as exact; pages print this in its place. `withDebt` marks a
+ * figure that covers debt as well as equity.
+ */
+export const statedFigureSchema = z
+  .object({
+    bound: z.enum(['exact', 'over', 'nearly', 'about', 'up to']),
+    amount: z.number().positive(),
+    currency: z.enum(['USD', 'EUR', 'GBP', 'CNY', 'JPY', 'KRW']),
+    withDebt: z.literal(true).optional(),
+    /** The company source that states it. */
+    sourceUrl: httpsUrlSchema,
+  })
+  .strict();
+
+export type StatedField = (typeof STATED_FIELDS)[number];
+export type StatedFigure = z.infer<typeof statedFigureSchema>;
+
 export type AbsentField = z.infer<typeof absentFieldSchema>;
 export type Absence = z.infer<typeof absenceSchema>;
 
@@ -176,8 +200,8 @@ const companyObjectSchema = z.object({
    * figure, add individual rounds yourself, or promote a floor or ceiling to
    * an exact value. When only a bound is available, sources conflict without a
    * primary resolution, or a single fetched page contradicts itself, use null
-   * and record the bound or disagreement in deployments prose and the
-   * entry's comment. Null is a publishable state, not missing work.
+   * and record the bound in `stated`, or the disagreement in the round's
+   * caveat. Null is a publishable state, not missing work.
    */
   totalRaisedUsd: z.number().positive().nullable(),
   latestRound: fundingRoundSchema.nullable(),
@@ -192,6 +216,8 @@ const companyObjectSchema = z.object({
    * field never does.
    */
   absent: z.record(absentFieldSchema, absenceSchema),
+  /** For a figure recorded as null: what a source states instead of an exact dollar value. */
+  stated: z.record(z.enum(STATED_FIELDS), statedFigureSchema).optional(),
 });
 
 export const companySchema = companyObjectSchema.superRefine((company, ctx) => {
@@ -221,6 +247,19 @@ export const companySchema = companyObjectSchema.superRefine((company, ctx) => {
     }
   }
   const cited = new Set(company.sources.map((source) => source.url));
+  for (const field of STATED_FIELDS) {
+    const stated = company.stated?.[field];
+    if (!stated) continue;
+    const issue = (message: string) =>
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['stated', field], message: `${company.id}: ${message}` });
+    if (company.absent[field]?.state !== 'not-disclosed') {
+      issue(`${field} has a stated figure but is not recorded as undisclosed`);
+    }
+    if (stated.bound === 'exact' && stated.currency === 'USD' && !stated.withDebt) {
+      issue(`${field} is an exact dollar figure and belongs in the field itself`);
+    }
+    if (!cited.has(stated.sourceUrl)) issue(`stated source ${stated.sourceUrl} is not one of its sources`);
+  }
   for (const url of company.latestRound?.caveat?.sourceUrls ?? []) {
     if (!cited.has(url)) {
       ctx.addIssue({

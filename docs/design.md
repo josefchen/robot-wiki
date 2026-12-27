@@ -56,7 +56,7 @@ every exported figure. The rest needs eyes: capture a page with
 - Every page but the home page and the explainers opens with one masthead
   (`.sheet-masthead`): the title at one height, then the lead 32 px below it.
   Only these name a parent above the title: a guide its domain, a company
-  profile the company profiles, a weekly edition Robotics by week. Pages sit on
+  profile the companies page, a weekly edition Robotics by week. Pages sit on
   `.sheet`, a 960 px column. Only the market pages and the playground, which
   need the room, sit on `.sheet-wide`.
 - A section opens with a `.section-h2`, 64 px after what came before.

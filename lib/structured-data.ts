@@ -84,7 +84,7 @@ export function marketMapJsonLd(
   });
 }
 
-/** The company hub: a collection page whose items are the company pages it links to. */
+/** The companies page: a collection whose items are the companies, each at its own page or its row. */
 export function companyListJsonLd(
   rows: ReadonlyArray<{ name: string; href: string }>,
   description: string,

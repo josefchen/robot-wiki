@@ -15,6 +15,7 @@ import {
   type MarketContext,
   type RoundStatus,
 } from '@/data/rounds.ts';
+import { countryName } from '@/lib/country-name.ts';
 import { formatLongDate } from '@/lib/dates.ts';
 import { formatShortDate, formatUsd } from '@/lib/market-map.ts';
 import {
@@ -65,6 +66,7 @@ export function roundAnchor(key: string): string {
   return `round-${key}`;
 }
 
+export { countryName } from './country-name.ts';
 export { formatTotalUsd } from './rounds.ts';
 
 export function lowerFirst(text: string): string {
@@ -172,17 +174,6 @@ export function eventDateText(event: Pick<FundingEvent, 'date' | 'datePrecision'
   if (event.datePrecision === 'day') return formatShortDate(event.date);
   if (event.datePrecision === 'month') return formatShortDate(`${event.date}-01`).replace(/^1 /, '');
   return event.date;
-}
-
-const REGION_NAMES = new Intl.DisplayNames(['en'], { type: 'region' });
-
-/** Codes whose standard English name is longer than a place line needs. */
-const SHORT_REGION_NAMES: Readonly<Record<string, string>> = { HK: 'Hong Kong' };
-
-/** "United Kingdom" for "GB"; anything that is not a two-letter code passes through. */
-export function countryName(code: string): string {
-  if (!/^[A-Z]{2}$/.test(code)) return code;
-  return SHORT_REGION_NAMES[code] ?? REGION_NAMES.of(code) ?? code;
 }
 
 const NOT_DISCLOSED = 'not disclosed';
