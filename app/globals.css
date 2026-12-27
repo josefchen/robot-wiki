@@ -738,12 +738,12 @@
 
   /* Tab, a jump or an opened note never lands behind the pinned question. */
   html:has([data-measurement-prompt]) {
-    scroll-padding-bottom: 96px;
+    scroll-padding-bottom: 6rem;
   }
 
   @media (max-width: 640px) {
     html:has([data-measurement-prompt]) {
-      scroll-padding-bottom: 144px;
+      scroll-padding-bottom: 9rem;
     }
   }
 

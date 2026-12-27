@@ -220,15 +220,15 @@ export function SiteShell({ children, notice }: {
         {/* Second in the document, last in the layout: the room it takes is
             after the footer, so nothing moves when it arrives and the footer
             still scrolls clear of it. It sits above the page's own layers
-            and below definitions, the bar and the panel. A window too small
-            for it and a paragraph (a phone's width at 400% zoom) leaves it
-            unpinned. */}
+            and below definitions, the bar and the panel. It stays unpinned
+            where it would hide focused links or most of the page: narrower
+            than 300px (a phone zoomed to 150%) or a short phone window. */}
         {notice ? (
           <div
             inert={drawerOpen}
             data-nosnippet
             data-site-notice
-            className="sticky bottom-0 z-10 order-last [@media(max-width:640px)_and_(max-height:400px)]:static"
+            className="sticky bottom-0 z-10 order-last [@media(max-width:299px)]:static [@media(max-width:640px)_and_(max-height:480px)]:static"
           >
             {notice}
           </div>

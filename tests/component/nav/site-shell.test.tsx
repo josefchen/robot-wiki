@@ -300,6 +300,11 @@ describe('SiteShell', () => {
     expect(slot).toHaveAttribute('data-nosnippet');
     // Last in the layout and stuck to the window, so it moves nothing.
     expect(slot).toHaveClass('order-last', 'sticky', 'bottom-0');
+    // A phone zoomed to 150% or more, or a very short one, would lose its links behind it.
+    expect(slot).toHaveClass(
+      '[@media(max-width:299px)]:static',
+      '[@media(max-width:640px)_and_(max-height:480px)]:static',
+    );
     // After the bar and before the page for a keyboard.
     screen.getByRole('link', { name: 'How robots work' }).focus();
     await user.tab();
