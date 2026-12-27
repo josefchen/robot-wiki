@@ -622,7 +622,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/receding-horizon.tsx',
     route: '/manipulation/diffusion-policy/',
     quantityNames: ['plans', 'steps'],
-    text: '4 plans start in 32 steps. The reader uses 8 of 16 rows per plan, then plans again after 0.8 s. It sets aside 8 unused rows per strip.',
+    text: '4 plans start in 32 steps. The robot uses 8 of 16 rows per plan, then plans again after 0.8 s. It sets aside 8 unused rows per strip.',
   },
   {
     component: 'ActionTokenizationBin',

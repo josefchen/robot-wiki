@@ -25,7 +25,7 @@ describe('RecedingHorizon', () => {
     expect(predictedSlider()).toHaveAttribute('aria-label');
     expect(executedSlider()).toHaveAttribute('aria-label');
     expect(
-      screen.getByRole('img', { name: /tape reader for plan length and steps used/i }),
+      screen.getByRole('img', { name: /paper tape showing plan length and steps used/i }),
     ).toBeInTheDocument();
     expect(screen.getByTestId('rh-replan-readout')).toBeInTheDocument();
     expect(screen.getByTestId('rh-commit-readout')).toBeInTheDocument();
@@ -108,17 +108,17 @@ describe('RecedingHorizon', () => {
     // The read rows of each plan are inked, eight a plan.
     for (const read of screen.getAllByTestId('rh-committed')) expect(read).toHaveAttribute('data-rows', '8');
     expect(screen.getByTestId('rh-ink')).toHaveAttribute('d', expect.stringMatching(/^M/));
-    const stage = screen.getByRole('img', { name: /tape reader for plan length and steps used/i });
-    expect(stage).toHaveAccessibleName('Tape reader for plan length and steps used');
+    const stage = screen.getByRole('img', { name: /paper tape showing plan length and steps used/i });
+    expect(stage).toHaveAccessibleName('Paper tape showing plan length and steps used');
     expect(stage).toHaveAccessibleDescription(/4 plans start in 32 steps/);
     expect(stage).toHaveAccessibleDescription(/8 unused rows/);
     expect(container.querySelector('[data-readout]')).toHaveTextContent('8 of 16 steps used');
   });
 
-  it('opens on the point: the last plan cut at the reader, with Run the reader', () => {
+  it('opens on the point: the last plan cut at the reader, with Run the tape', () => {
     render(<RecedingHorizon />);
     const run = screen.getByTestId('rh-run');
-    expect(run).toHaveTextContent('Run the reader');
+    expect(run).toHaveTextContent('Run the tape');
     // A secondary action carries no pressed state: its label says what it does next.
     expect(run).not.toHaveAttribute('aria-pressed');
     expect(screen.getByTestId('rh-card')).toBeInTheDocument();
@@ -245,14 +245,14 @@ describe('RecedingHorizon tape reader model', () => {
     for (const tail of tails) expect(tail).toHaveAttribute('data-rows', '12');
   });
 
-  it('starts and stops the reader from the one run button', () => {
+  it('starts and stops the tape from the one run button', () => {
     render(<RecedingHorizon />);
     const run = screen.getByTestId('rh-run');
     fireEvent.click(run);
-    expect(run).toHaveTextContent('Stop the reader');
+    expect(run).toHaveTextContent('Stop the tape');
     expect(run).not.toHaveAttribute('aria-pressed');
     fireEvent.click(run);
-    expect(run).toHaveTextContent('Run the reader');
+    expect(run).toHaveTextContent('Run the tape');
     expect(screen.getAllByTestId('rh-predicted')).toHaveLength(4);
   });
 });
