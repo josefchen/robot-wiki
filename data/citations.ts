@@ -69,6 +69,7 @@ import { ADDITIONS as DEC23_TOP_PAGES_ADDITIONS } from './citation-additions/dec
 import { ADDITIONS as DEC24_CORRECTIONS_ADDITIONS } from './citation-additions/dec24-corrections.ts';
 import { ADDITIONS as DEC24_GUIDES_ADDITIONS } from './citation-additions/dec24-guides.ts';
 import { ADDITIONS as DEC25_CORRECTIONS_ADDITIONS } from './citation-additions/dec25-corrections.ts';
+import { ADDITIONS as DEC27_ROBOT_DATA_FORMATS_ADDITIONS } from './citation-additions/dec27-robot-data-formats.ts';
 
 export type { Citation } from './schemas/citation.ts';
 
@@ -23787,6 +23788,7 @@ export const CITATIONS: Citation[] = [
   ...DEC24_CORRECTIONS_ADDITIONS,
   ...DEC24_GUIDES_ADDITIONS,
   ...DEC25_CORRECTIONS_ADDITIONS,
+  ...DEC27_ROBOT_DATA_FORMATS_ADDITIONS,
 ];
 
 const BY_ID = new Map(CITATIONS.map((c) => [c.id, c]));
