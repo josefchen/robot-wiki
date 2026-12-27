@@ -81,8 +81,8 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     term: 'action chunking',
     guide: '/manipulation/action-chunking/',
     definition:
-      'Action chunking is predicting a short sequence of future actions in one inference instead of one action per timestep. Introduced with ACT, it cuts the number of decisions in an episode, which reduces compounding error. The cost is that the robot commits to each chunk.',
-    citations: ['act-aloha-2023'],
+      'Action chunking is predicting a short sequence of future actions in one inference instead of one action per timestep. ACT introduced it for robots and did far better with it. Researchers dispute why: fewer decisions may leave less room for errors to compound, or chunks may act like an ensemble of predictions. The cost is that the robot reacts late while it plays a chunk.',
+    citations: ['act-aloha-2023', 'lazzati-why-chunking-2026'],
   },
   {
     id: 'covariate-shift',
