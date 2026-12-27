@@ -21,6 +21,7 @@ export const SITEMAP_STANDALONE_PATHS = [
   '/market-map/',
   '/market-map/public/',
   '/market-map/rounds/',
+  '/market-map/investors/',
   '/playground/',
   COMPANIES_PATH,
   '/companies/unitree/',

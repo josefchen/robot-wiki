@@ -87,6 +87,13 @@ export const ROUTE_SOURCES: Readonly<Record<string, readonly string[]>> = {
     'data/rounds.ts',
     'data/fx-rates.ts',
   ],
+  '/market-map/investors/': [
+    'app/market-map/investors/page.tsx',
+    'components/investors',
+    'lib/investors-page.ts',
+    'data/rounds.ts',
+    'data/companies.ts',
+  ],
   '/playground/': ['app/playground/page.tsx'],
   '/companies/': [
     'app/companies/page.tsx',

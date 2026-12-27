@@ -76,6 +76,7 @@ describe('/market-map/public/', () => {
       '/market-map/',
       '/companies/',
       '/market-map/rounds/',
+      '/market-map/investors/',
     ]);
   });
 

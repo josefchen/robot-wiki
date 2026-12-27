@@ -129,6 +129,7 @@ const DEFAULT_STATIC_ROUTES = [
   '/market-map',
   '/market-map/public',
   '/market-map/rounds',
+  '/market-map/investors',
   '/playground',
   '/companies',
   '/companies/unitree',

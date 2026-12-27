@@ -33,6 +33,7 @@ export const SITE_CARD_DESTINATIONS = [
   '/a-z/',
   '/market-map/',
   '/market-map/rounds/',
+  '/market-map/investors/',
   '/playground/',
   COMPANIES_PATH,
   '/companies/unitree/',
