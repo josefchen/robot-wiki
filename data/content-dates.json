@@ -10,7 +10,7 @@
     },
     "adjacent/collaborative-robots": {
       "published": "2026-12-27T00:56:24Z",
-      "modified": "2026-12-27T00:56:24Z"
+      "modified": "2026-12-27T02:12:24Z"
     },
     "adjacent/construction-robots": {
       "published": "2026-12-23T12:51:17Z",
@@ -355,7 +355,7 @@
   },
   "routes": {
     "/": {
-      "modified": "2026-12-27T00:56:24Z"
+      "modified": "2026-12-27T02:12:24Z"
     },
     "/manipulation/": {
       "modified": "2026-12-27T00:56:24Z"
@@ -406,43 +406,43 @@
       "modified": "2026-12-23T13:28:21Z"
     },
     "/companies/figure-ai/": {
-      "modified": "2026-12-27T00:56:24Z"
+      "modified": "2026-12-27T02:12:24Z"
     },
     "/companies/tesla-optimus/": {
-      "modified": "2026-12-27T00:56:24Z"
+      "modified": "2026-12-27T02:12:24Z"
     },
     "/companies/agility-robotics/": {
-      "modified": "2026-12-27T00:56:24Z"
+      "modified": "2026-12-27T02:12:24Z"
     },
     "/companies/apptronik/": {
-      "modified": "2026-12-27T00:56:24Z"
+      "modified": "2026-12-27T02:12:24Z"
     },
     "/companies/boston-dynamics/": {
-      "modified": "2026-12-27T00:56:24Z"
+      "modified": "2026-12-27T02:12:24Z"
     },
     "/companies/physical-intelligence/": {
-      "modified": "2026-12-27T00:56:24Z"
+      "modified": "2026-12-27T02:12:24Z"
     },
     "/companies/nvidia/": {
-      "modified": "2026-12-27T00:56:24Z"
+      "modified": "2026-12-27T02:12:24Z"
     },
     "/companies/skild-ai/": {
-      "modified": "2026-12-27T00:56:24Z"
+      "modified": "2026-12-27T02:12:24Z"
     },
     "/companies/1x/": {
-      "modified": "2026-12-27T00:56:24Z"
+      "modified": "2026-12-27T02:12:24Z"
     },
     "/companies/agibot/": {
-      "modified": "2026-12-27T00:56:24Z"
+      "modified": "2026-12-27T02:12:24Z"
     },
     "/companies/galbot/": {
-      "modified": "2026-12-27T00:56:24Z"
+      "modified": "2026-12-27T02:12:24Z"
     },
     "/companies/fourier/": {
-      "modified": "2026-12-27T00:56:24Z"
+      "modified": "2026-12-27T02:12:24Z"
     },
     "/companies/ubtech/": {
-      "modified": "2026-12-27T00:56:24Z"
+      "modified": "2026-12-27T02:12:24Z"
     },
     "/how-robots-work/": {
       "modified": "2026-12-20T16:59:47Z"
