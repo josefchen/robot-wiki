@@ -19729,7 +19729,9 @@ export const CITATIONS: Citation[] = [
   // Live hub (read 2026-12-24): "Through September 2026, Waymo has driven 339.1M rider-only miles without
   // a human driver"; compared with "an average human driver over the same distance in our operating
   // cities": "95% Fewer serious injury or worse crashes (71 fewer)"; "84% Fewer injury-causing
-  // crashes (1080 fewer)". Company-published figures.
+  // crashes (1080 fewer)". Company-published figures. The hub's crash-rate download, read 2026-12-27, gives
+  // 215 injury-causing crashes, 0.634 per million miles against a human benchmark of 3.995, and 4 crashes with
+  // serious injury or worse, 0.0118 against 0.2253; "we focus on surface streets, only".
   {
     id: 'waymo-safety-hub-2026',
     title: 'Safety Impact',

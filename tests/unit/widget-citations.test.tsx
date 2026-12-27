@@ -56,6 +56,21 @@ describe('widget citation records', () => {
     );
   });
 
+  it('lists every source of a mounted widget among the references of its guide', () => {
+    // A numbered link inside a figure points at the guide's References. An id the
+    // frontmatter leaves out renders a name and an arrow that leads nowhere.
+    const guides = readdirSync(join(ROOT, 'content'), { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.mdx'));
+    const missing = guides.flatMap((file) => {
+      const text = read(join('content', file));
+      const [, front, body] = text.split(/^---$/m, 3);
+      const listed = new Set([...front.matchAll(/^ {2}- ([a-z0-9-]+)$/gm)].map((match) => match[1]));
+      return Object.entries(WIDGET_CITATION_IDS)
+        .filter(([name]) => new RegExp(`<${name}\\b`).test(body))
+        .flatMap(([name, ids]) => [...new Set(ids())].filter((id) => !listed.has(id)).map((id) => `${file}: ${name} cites ${id}`));
+    });
+    expect(missing).toEqual([]);
+  });
+
   it('mounts every citing widget under its records in the article registry', () => {
     const mounts = read('components/mdx/article-mounts.tsx');
     for (const { name } of citing) {
