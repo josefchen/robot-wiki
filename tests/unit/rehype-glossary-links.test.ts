@@ -150,10 +150,16 @@ describe('terms with their own guide', () => {
   it('adds no second link after an authored link from the name to the guide', async () => {
     const linked = '[Behavior cloning](/manipulation/bc-foundations/#data) came first. Behavior cloning drifts.';
     expect(targets(await html(linked, guided))).toEqual([]);
-    // Another page's link, or other words, do not take the term's place.
+    // A link to another page does not take the term's place.
     const elsewhere = '[Behavior cloning](/manipulation/action-chunking/) came first. Behavior cloning drifts.';
-    expect(targets(await html(elsewhere, guided))).toHaveLength(1);
-    const otherWords = '[Copying a driver](/manipulation/bc-foundations) came first. Behavior cloning drifts.';
-    expect(targets(await html(otherWords, guided))).toHaveLength(1);
+    expect(targets(await html(elsewhere, guided))).toEqual(['Behavior cloning -> /manipulation/bc-foundations/']);
+  });
+
+  it('sends the term to the glossary when another link on the page goes to its guide', async () => {
+    const definition = ['Behavior cloning -> /glossary/#behavior-cloning'];
+    const before = '[Copying a driver](/manipulation/bc-foundations) came first. Behavior cloning drifts.';
+    expect(targets(await html(before, guided))).toEqual(definition);
+    const after = 'Behavior cloning drifts.\n\n## Next\n\nRead [how copying works](/manipulation/bc-foundations/#data).';
+    expect(targets(await html(after, guided))).toEqual(definition);
   });
 });
