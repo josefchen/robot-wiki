@@ -24,6 +24,9 @@ describe('GENERALIST_RELEASES registry', () => {
       'GR00T N1.7',
       'AgiBot GO-2',
       'Gemini Robotics 2',
+      'Helix 2.5',
+      'GEN-1.6',
+      'π1',
     ]) {
       expect(names).toContain(required);
     }
@@ -49,7 +52,7 @@ describe('GENERALIST_RELEASES registry', () => {
     expect(open.every((r) => r.openWeights === true)).toBe(true);
     expect(unavailable.every((r) => r.openWeights === false)).toBe(true);
     expect(unknown.map((r) => r.id).sort()).toEqual([
-      'agibot-go2', 'gemini-robotics-1', 'gen-1', 'helix', 'helix-02', 'pi06-context', 'pi07-context', 'skild-brain', 'skild-s1',
+      'agibot-go2', 'gemini-robotics-1', 'gen-1', 'gen-15', 'gen-16', 'helix', 'helix-02', 'helix-25', 'pi06-context', 'pi07-context', 'pi1-context', 'skild-brain', 'skild-s1',
     ]);
     expect(unknown.every((r) => r.openWeights === null && Boolean(r.weightsNote))).toBe(true);
     expect(new Set([...open, ...unavailable, ...unknown].map((r) => r.id)).size).toBe(GENERALIST_RELEASES.length);
@@ -104,7 +107,7 @@ describe('GENERALIST_RELEASES registry', () => {
   it('marks pi-line context entries as cross-references', () => {
     const context = GENERALIST_RELEASES.filter((r) => r.context);
     expect(context.map((r) => r.name)).toEqual(
-      expect.arrayContaining(['π0.5', 'π0.6', 'π0.7']),
+      expect.arrayContaining(['π0.5', 'π0.6', 'π0.7', 'π1']),
     );
   });
 });

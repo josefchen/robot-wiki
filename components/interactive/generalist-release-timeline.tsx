@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useId, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { TableScroll } from '@/components/ui';
 import { ChartDescription } from '@/components/ui/chart-description';
@@ -76,7 +77,7 @@ const FILTERS: readonly { id: OpenFilter; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'open', label: 'Downloadable' },
   { id: 'closed', label: 'Restricted or planned' },
-  { id: 'undisclosed', label: 'Unverified' },
+  { id: 'undisclosed', label: 'No download found' },
 ];
 
 const PUBLICATION_LINK: Record<ProvenanceTier, string> = {
@@ -87,6 +88,8 @@ const PUBLICATION_LINK: Record<ProvenanceTier, string> = {
 };
 
 const STAGE_LINK = 'underline-offset-2';
+/** Stage type is sized from its container, so each piece of the chart measures its own column. */
+const CHART_COLUMN = '[container-type:inline-size] md:col-start-1';
 const TABLE_HEADER_CELL = 'px-3 py-2 text-left font-sans text-sm font-medium text-text-dim';
 const TABLE_CELL = 'px-3 py-2 align-top';
 
@@ -148,6 +151,41 @@ function TierSwatch({ tier, open = null }: { tier: ProvenanceTier; open?: boolea
   );
 }
 
+function scrollPage(by: number) {
+  if (Math.abs(by) >= 1) window.scrollBy({ top: by, behavior: 'instant' });
+}
+
+/** The year lines behind one piece of the chart; the last piece names them. */
+function AxisLines({ top, bottom, labels = false }: { top: number; bottom: number; labels?: boolean }) {
+  return AXIS_TICKS.map((tick) => {
+    const x = monthToX(monthIndex(tick));
+    return (
+      <g key={tick}>
+        <line
+          x1={x}
+          x2={x}
+          y1={top}
+          y2={bottom}
+          stroke={CHART_STRUCTURE.grid}
+          strokeWidth={CHART_STROKE.structure}
+        />
+        {labels && (
+          <text
+            data-scene-tick=""
+            x={x}
+            y={bottom + 16}
+            textAnchor="start"
+            fontSize={CHART_TYPE.tickPx}
+            fill={CHART_STRUCTURE.labelSecondary}
+          >
+            {tick.slice(0, 4)}
+          </text>
+        )}
+      </g>
+    );
+  });
+}
+
 export function GeneralistReleaseTimeline({
   defaultSelected = 'helix',
   className,
@@ -161,6 +199,8 @@ export function GeneralistReleaseTimeline({
   const [selectedId, setSelectedId] = useState(defaultSelected);
   const [announcement, setAnnouncement] = useState('');
   const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const layoutRef = useRef<HTMLDivElement>(null);
+  const detailRef = useRef<HTMLDivElement>(null);
 
   const visible = filterReleases(filter);
   const total = GENERALIST_RELEASES.length;
@@ -171,13 +211,29 @@ export function GeneralistReleaseTimeline({
   const access = selected.accessCitationId && citationFor(selected.accessCitationId);
   const downloadableOnly = filter === 'open';
 
-  const rowsBottom = ROWS_TOP + visible.length * ROW_H;
-  const height = rowsBottom + AXIS_BAND;
-  const rowY = (i: number) => f(ROWS_TOP + i * ROW_H + ROW_H / 2);
+  // The chart is drawn in two pieces that meet under the selected row, so a
+  // phone can open the details between them. A wide column sets the pieces
+  // against each other and the details beside them.
+  const splitAt = visible.indexOf(selected) + 1;
 
   function chooseRelease(release: GeneralistRelease) {
     setSelectedId(release.id);
-    setAnnouncement(`${release.name}. Checkpoint ${releaseWeightLabel(release)}. ${release.weightsNote ?? release.capability}`);
+    setAnnouncement(`${release.name}. Trained checkpoint: ${releaseWeightLabel(release)}. ${release.weightsNote ?? release.capability}`);
+  }
+
+  /** A tapped row stays under the finger, unless its details need room on the screen. */
+  function tapRow(release: GeneralistRelease) {
+    const rowTop = () =>
+      layoutRef.current?.querySelector(`[data-release="${release.id}"]`)?.getBoundingClientRect().top ?? 0;
+    const before = rowTop();
+    flushSync(() => chooseRelease(release));
+    scrollPage(rowTop() - before);
+    if (!detailRef.current) return;
+    const page = getComputedStyle(document.documentElement);
+    const card = detailRef.current.getBoundingClientRect();
+    const below = card.bottom - window.innerHeight + (parseFloat(page.scrollPaddingBottom) || 0);
+    const above = Math.min(card.top, rowTop()) - (parseFloat(page.scrollPaddingTop) || 0);
+    scrollPage(Math.min(above, Math.max(below, 0)));
   }
 
   function select(index: number) {
@@ -192,7 +248,7 @@ export function GeneralistReleaseTimeline({
     const nextSelection = matches.find((r) => r.id === selected.id) ?? matches[0];
     setFilter(next);
     setSelectedId(nextSelection.id);
-    setAnnouncement(`${matches.length} of ${total} shown. ${nextSelection.name} selected. Checkpoint ${releaseWeightLabel(nextSelection)}.`);
+    setAnnouncement(`${matches.length} of ${total} shown. ${nextSelection.name} selected. Trained checkpoint: ${releaseWeightLabel(nextSelection)}.`);
   }
 
   function reset() {
@@ -200,7 +256,54 @@ export function GeneralistReleaseTimeline({
     setFilter('all');
     setShowSourceType(false);
     setSelectedId(initial.id);
-    setAnnouncement(`All ${total} shown. ${initial.name} selected. Checkpoint ${releaseWeightLabel(initial)}.`);
+    setAnnouncement(`All ${total} shown. ${initial.name} selected. Trained checkpoint: ${releaseWeightLabel(initial)}.`);
+  }
+
+  function renderRow(r: GeneralistRelease, top: number) {
+    const cy = f(top + ROW_H / 2);
+    const isSelected = r.id === selected.id;
+    return (
+      <g
+        key={r.id}
+        data-release={r.id}
+        data-series={r.id}
+        data-filled={r.openWeights ? '' : undefined}
+        data-status={releaseWeightState(r)}
+        className={hydrated ? 'cursor-pointer' : undefined}
+        onClick={hydrated ? () => tapRow(r) : undefined}
+      >
+        <rect x={0} y={f(top)} width={WIDTH} height={ROW_H} fill="transparent" />
+        <g data-row-mark="">
+          <line
+            x1={AXIS_LEFT}
+            x2={AXIS_RIGHT}
+            y1={cy}
+            y2={cy}
+            stroke={isSelected ? CHART_STRUCTURE.label : CHART_STRUCTURE.grid}
+            strokeWidth={CHART_STROKE.structure}
+            opacity={isSelected ? 1 : CHART_STRUCTURE.gridOpacity}
+          />
+          <ReleaseMark
+            tier={showSourceType ? r.provenance : 'paper'}
+            x={monthToX(monthIndex(r.released))}
+            y={cy}
+            size={NODE_SIZE}
+            open={r.openWeights}
+          />
+        </g>
+        <text
+          data-series-label-for={r.id}
+          x={NAME_X}
+          y={cy}
+          dominantBaseline="middle"
+          fontSize={CHART_TYPE.labelPx}
+          fontWeight={isSelected ? 600 : undefined}
+          fill={isSelected ? CHART_STRUCTURE.label : CHART_STRUCTURE.labelSecondary}
+        >
+          {r.name}
+        </text>
+      </g>
+    );
   }
 
   return (
@@ -321,12 +424,36 @@ export function GeneralistReleaseTimeline({
         </>
       )}
       stage={
-        <FigureStage
-          footer={
+        <FigureStage>
+          <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 font-sans text-sm">
+            <span className="font-medium">Month of paper or announcement</span>
+            <InstrumentLegend role="group" aria-label="Checkpoint access" data-testid="checkpoint-key">
+              {FILTERS.filter(({ id }) => id !== 'all' && (filter === 'all' || id === filter)).map(({ id, label }) => (
+                <LegendItem key={id} swatch={<TierSwatch tier="paper" open={id === 'undisclosed' ? null : id === 'open'} />}>
+                  {label}
+                </LegendItem>
+              ))}
+            </InstrumentLegend>
+          </div>
+          <div
+            ref={layoutRef}
+            className="grid [overflow-anchor:none] md:grid-cols-[minmax(0,340px)_minmax(0,1fr)] md:gap-x-8"
+          >
+            <div className={CHART_COLUMN}>
+              <PlotStage
+                viewBox={`0 0 ${WIDTH} ${ROWS_TOP + splitAt * ROW_H}`}
+                aria-label={`Robot policies by source month and checkpoint access, ${visible.length} of ${total} shown.`}
+                aria-describedby={descriptionId}
+              >
+                <AxisLines top={ROWS_TOP} bottom={ROWS_TOP + splitAt * ROW_H} />
+                {visible.slice(0, splitAt).map((r, i) => renderRow(r, ROWS_TOP + i * ROW_H))}
+              </PlotStage>
+            </div>
             <div
+              ref={detailRef}
               data-testid="release-detail"
               id={`${uid}-detail`}
-              className="basis-full font-sans text-sm"
+              className="pb-4 pt-1 font-sans text-sm md:sticky md:top-[calc(var(--topbar-height)+24px)] md:col-start-2 md:row-span-2 md:row-start-1 md:self-start md:py-1"
             >
               <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                 <span className="text-sm font-medium text-text">{selected.name}</span>
@@ -377,102 +504,13 @@ export function GeneralistReleaseTimeline({
                 )}
               </div>
             </div>
-          }
-        >
-          <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 font-sans text-sm">
-            <span className="font-medium">Month of paper or announcement</span>
-            <InstrumentLegend role="group" aria-label="Checkpoint access" data-testid="checkpoint-key">
-              {FILTERS.filter(({ id }) => id !== 'all' && (filter === 'all' || id === filter)).map(({ id, label }) => (
-                <LegendItem key={id} swatch={<TierSwatch tier="paper" open={id === 'undisclosed' ? null : id === 'open'} />}>
-                  {label}
-                </LegendItem>
-              ))}
-            </InstrumentLegend>
+            <div className={CHART_COLUMN}>
+              <PlotStage viewBox={`0 0 ${WIDTH} ${(visible.length - splitAt) * ROW_H + AXIS_BAND}`} aria-hidden="true">
+                <AxisLines top={0} bottom={(visible.length - splitAt) * ROW_H + 4} labels />
+                {visible.slice(splitAt).map((r, i) => renderRow(r, i * ROW_H))}
+              </PlotStage>
+            </div>
           </div>
-          <PlotStage
-            viewBox={`0 0 ${WIDTH} ${height}`}
-            aria-label={`Robot policies by source month and checkpoint access, ${visible.length} of ${total} shown.`}
-            aria-describedby={descriptionId}
-          >
-            {AXIS_TICKS.map((tick) => {
-              const x = monthToX(monthIndex(tick));
-              return (
-                <g key={tick}>
-                  <line
-                    x1={x}
-                    x2={x}
-                    y1={ROWS_TOP}
-                    y2={rowsBottom + 4}
-                    stroke={CHART_STRUCTURE.grid}
-                    strokeWidth={CHART_STROKE.structure}
-                  />
-                  <text
-                    data-scene-tick=""
-                    x={x}
-                    y={rowsBottom + 20}
-                    textAnchor="start"
-                    fontSize={CHART_TYPE.tickPx}
-                    fill={CHART_STRUCTURE.labelSecondary}
-                  >
-                    {tick.slice(0, 4)}
-                  </text>
-                </g>
-              );
-            })}
-            {visible.map((r, i) => {
-              const cy = rowY(i);
-              const x = monthToX(monthIndex(r.released));
-              const isSelected = r.id === selected.id;
-              return (
-                <g
-                  key={r.id}
-                  data-release={r.id}
-                  data-series={r.id}
-                  data-filled={r.openWeights ? '' : undefined}
-                  data-status={releaseWeightState(r)}
-                  className={hydrated ? 'cursor-pointer' : undefined}
-                  onClick={hydrated ? () => chooseRelease(r) : undefined}
-                >
-                  <rect
-                    x={0}
-                    y={f(cy - ROW_H / 2)}
-                    width={WIDTH}
-                    height={ROW_H}
-                    fill="transparent"
-                  />
-                  <g data-row-mark="">
-                    <line
-                      x1={AXIS_LEFT}
-                      x2={AXIS_RIGHT}
-                      y1={cy}
-                      y2={cy}
-                      stroke={isSelected ? CHART_STRUCTURE.label : CHART_STRUCTURE.grid}
-                      strokeWidth={CHART_STROKE.structure}
-                      opacity={isSelected ? 1 : CHART_STRUCTURE.gridOpacity}
-                    />
-                    <ReleaseMark
-                      tier={showSourceType ? r.provenance : 'paper'}
-                      x={x}
-                      y={cy}
-                      size={NODE_SIZE}
-                      open={r.openWeights}
-                    />
-                  </g>
-                  <text
-                    data-series-label-for={r.id}
-                    x={NAME_X}
-                    y={cy}
-                    dominantBaseline="middle"
-                    fontSize={CHART_TYPE.labelPx}
-                    fontWeight={isSelected ? 600 : undefined}
-                    fill={isSelected ? CHART_STRUCTURE.label : CHART_STRUCTURE.labelSecondary}
-                  >
-                    {r.name}
-                  </text>
-                </g>
-              );
-            })}
-          </PlotStage>
         </FigureStage>
       }
       caption="The marks sit at the month of the paper or announcement. A checkpoint can arrive months later."
@@ -481,7 +519,7 @@ export function GeneralistReleaseTimeline({
           <div>
             A checkpoint contains trained model weights. A publisher can distribute weights under access conditions.
             Restricted or planned means the publisher specifies a partner program, preview or future release.
-            Unverified means the sources leave a public download unresolved. Source shapes identify publication formats.
+            No download found means the sources listed here point to no public download. One may exist elsewhere. Source shapes identify publication formats.
           </div>
           <TableScroll labelledBy={tableCaptionId} className="pt-1">
             <table className="w-full min-w-[560px] border-collapse text-left font-sans text-sm text-text">
@@ -524,7 +562,7 @@ export function GeneralistReleaseTimeline({
             id={descriptionId}
             form="state"
             summary="Current generalist release"
-            description={`${visible.length} of ${total} records are shown by source month. Currently selected is ${selected.name} from ${selected.org}. Its checkpoint is ${releaseWeightLabel(selected)}. The source format is ${provenanceLabel(selected.provenance)}.`}
+            description={`${visible.length} of ${total} records are shown by source month. Currently selected is ${selected.name} from ${selected.org}. Trained checkpoint: ${releaseWeightLabel(selected)}. The source format is ${provenanceLabel(selected.provenance)}.`}
             states={[
               { label: 'selected', value: selected.name },
               { label: 'org', value: selected.org },
