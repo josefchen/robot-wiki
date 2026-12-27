@@ -143,11 +143,11 @@ export const DEXTEROUS_HANDS: DexterousHand[] = [
     tactileNote: '≈200 mN',
     tactileSort: 200,
     costDisplay: '€110,000',
-    costNote: '2022, with support',
+    costNote: 'Hand Plus, 2022, with support',
     costSort: 110000,
     bet: 'research-platform',
     tradeoff:
-      'The two-decade research benchmark: 100+ sensors at up to 1 kHz and two tactile fingertips standard that sense from about 0.2 N, but priced for labs at €110,000.',
+      'The two-decade research benchmark: 100+ sensors at up to 1 kHz and two tactile fingertips standard that sense from about 0.2 N, but priced for labs: the Hand Plus was €110,000 in 2022.',
     sourceId: 'shadow-dexterous-hand-2026',
     sourceLabel: 'Shadow Robot',
     secondarySourceId: 'shadow-hand-cost-2022',

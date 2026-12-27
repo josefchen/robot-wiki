@@ -115,7 +115,7 @@ Actions specified in the Cartesian frame refer to movements of the robot end-eff
 
 | System | Relative tool motion |
 | --- | --- |
-| UMI <Cite id="umi-2024" /> | Handheld grippers record motion relative to the current pose, usable on any robot |
+| UMI <Cite id="umi-2024" /> | Handheld grippers record motion relative to the current pose, for any arm that can reach it with a matching gripper and camera |
 | GR00T N1.6 <Cite id="gr00t-n1-6-2025" /> | Smoother and more accurate than absolute actions, but errors build up on small datasets |
 | GR00T N1.7 <Cite id="isaac-gr00t-repo-2026" /> | Shared between humans and robots |
 | Matched VLA pretraining <Cite id="vla-scaling-alignment-2026" /> | One tool-relative format was critical for cross-embodiment transfer |
@@ -132,7 +132,7 @@ Impedance actions are a middle ground between position and force control: the po
 | --- | --- |
 | Varin et al. <Cite id="varin-action-spaces-2019" /> | Task-space impedance needed the fewest samples against torque, joint PD and inverse dynamics |
 | Martín-Martín et al. <Cite id="martin-martin-2019" /> | Variable tool-space impedance improved RL sample efficiency, energy use and safety |
-| Adaptive Compliance Policy <Cite id="acp-2024" /> | Beat position-only policies by over 50% |
+| Adaptive Compliance Policy <Cite id="acp-2024" /> | 96% at flipping items upright, against 14% for a stiff policy and 23% for a compliant one |
 
 <ImpedancePress className="my-6" />
 
@@ -159,7 +159,7 @@ RT-2 <Cite id="rt2-2023" /> and OpenVLA discretize actions into language tokens 
 | ReAT <Cite id="reat-2026" /> | Builds each token from the error earlier ones leave; 4 tokens beat 8-token baselines on LIBERO <Cite id="libero-2023" /> |
 | ActionCodec2 <Cite id="actioncodec2-2026" /> | Streams each step as it decodes, so state feedback can enter mid-chunk; 8.8 tokens per second for 15 Hz tool motion, where one token per number needs 105 |
 
-OpenVLA-OFT demonstrated that continuous actions along with parallel decoding of actions increase performance (on LIBERO, from 76.5% to 97.1% success) <Cite id="openvla-oft-2025" />. NVIDIA's GR00T 2 uses one diffusion transformer to denoise future video and a chunk of joint targets together <Cite id="gr00t-2-2026" />. Naive implementations that simply add continuous action experts to a VLA slow down training and negatively impact knowledge transfer, which [knowledge insulation](/manipulation/knowledge-insulation/) fixes <Cite id="knowledge-insulation-paper-2025" />.
+OpenVLA-OFT demonstrated that continuous actions along with parallel decoding of actions increase performance (on simulated LIBERO, from 76.5% to 95.3% success) <Cite id="openvla-oft-2025" />. NVIDIA's GR00T 2 uses one diffusion transformer to denoise future video and a chunk of joint targets together <Cite id="gr00t-2-2026" />. Naive implementations that simply add continuous action experts to a VLA slow down training and negatively impact knowledge transfer, which [knowledge insulation](/manipulation/knowledge-insulation/) fixes <Cite id="knowledge-insulation-paper-2025" />.
 
 One study evaluated swapping in different action heads on a PaliGemma-based <Cite id="paligemma-2024" /> VLA, reporting results over five random seeds in the simulated RoboCasa environment <Cite id="robocasa-2024" /> <Cite id="discrete-actions-2026" />.
 

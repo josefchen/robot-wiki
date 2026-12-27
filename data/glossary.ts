@@ -296,7 +296,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     id: 'scaling-law',
     term: 'scaling law',
     definition:
-      'A scaling law is a measured relation between performance and resources such as model size, data or compute. In robot learning, Lin et al. found generalization tracks data diversity more than hours, and EgoScale reported success rising log-linearly with hours of human video.',
+      'A scaling law is a measured relation between performance and resources such as model size, data or compute. In robot learning, Lin et al. found that varied objects and scenes matter more than the number of demonstrations, and EgoScale reported prediction error falling log-linearly with hours of human video.',
     citations: ['lin-data-scaling-laws-2024', 'egoscale-2026'],
   },
   {
@@ -578,8 +578,8 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     id: 'hand-eye-calibration',
     term: 'hand-eye calibration',
     definition:
-      'Hand-eye calibration is finding the exact position and orientation of a camera relative to the robot, whether the camera rides on the gripper or is fixed in the cell. Tsai and Lenz posed it in 1989 as solving AX = XB from several robot motions.',
-    citations: ['tsai-lenz-1989'],
+      'Hand-eye calibration is finding the exact position and orientation of a camera relative to the robot, whether the camera rides on the gripper or is fixed in the cell. In 1989 Shiu and Ahmad wrote it as AX = XB, solved from several robot motions, and Tsai and Lenz gave a closed-form solution.',
+    citations: ['shiu-ahmad-1989', 'tsai-lenz-1989'],
   },
   {
     id: 'point-cloud',
@@ -873,8 +873,8 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     id: 'intervention-rate',
     term: 'intervention rate',
     definition:
-      'Intervention rate is the fraction of cycles in which a person must clear a jam, a missed pick or a fault. Recovery time sets its cost: a 1 percent rate cleared in seconds can cost less than 0.1 percent that stops the line for an hour.',
-    citations: ['goldberg-data-gap-2025'],
+      'Intervention rate is the fraction of cycles in which a person must clear a jam, a missed pick or a fault. Recovery time sets its cost: ten faults cleared in seconds can cost less than one that stops the line for an hour. Boston Dynamics reported 9.5 percent for Atlas sequencing car parts.',
+    citations: ['bd-atlas-sequencing-2026'],
   },
   {
     id: 'predicted-horizon',
@@ -1094,7 +1094,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     id: 'rider-only-miles',
     term: 'rider-only miles',
     definition:
-      'Rider-only miles are miles a self-driving vehicle covers with no human driver behind the wheel. Waymo measures its safety record against them: 56.7 million in its 2025 peer-reviewed crash study and 271.3 million through June 2026.',
+      'Rider-only miles are miles a self-driving vehicle covers with no human driver behind the wheel. Waymo measures its safety record against them: 56.7 million in its 2025 peer-reviewed crash study and 339.1 million through September 2026.',
     citations: ['waymo-crash-rates-2025', 'waymo-safety-hub-2026'],
   },
   {
