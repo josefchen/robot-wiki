@@ -88,7 +88,7 @@ export function NewtonSpeedByTask({ className }: { className?: string }) {
       stage={
         <FigureStage>
           <p className="m-0 font-sans text-sm text-text-dim">
-            Each dot is one task, trained on the same graphics card with either engine.
+            Each dot is one task, trained on the same graphics card with either engine. Newton used its MuJoCo Warp solver.
           </p>
           <PlotStage
             viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
@@ -153,8 +153,9 @@ export function NewtonSpeedByTask({ className }: { className?: string }) {
         <>
           <div>
             NVIDIA measured these speeds and ships them with Isaac Lab 3.1. Each task ran once per engine, with{' '}
-            {perSecond(NEWTON_SPEED_ENVIRONMENTS)} copies on one RTX PRO 6000 Blackwell Server Edition. Newton used its
-            MuJoCo Warp solver. The runs date from November 2026, about three weeks before the release, and used code
+            {perSecond(NEWTON_SPEED_ENVIRONMENTS)} copies on one RTX PRO 6000 Blackwell Server Edition.
+            Each speed is the average of 10 training steps. NVIDIA’s file marks 29 of the 31 Newton runs and 1 PhysX run as
+            varying by more than a quarter, so small gaps mean little. The runs date from November 2026, about three weeks before the release, and used code
             with unrecorded local changes. Each engine keeps its own solver settings, and some tasks appear twice because
             Isaac Lab has two versions of them. Speed includes policy updates. It does not show which engine gives the
             better policy. Simple tests are small problems such as balancing a pole on a cart. Dots that would overlap are stacked.

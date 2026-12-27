@@ -1811,7 +1811,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/isaac-lab-assembly-sim-2025.jpg',
     alt: 'Rows of identical simulated white robot arms on grey tables, each with a small green part to assemble, with two insets enlarging a gear and a peg.',
     caption:
-      'A physics simulator integrates explicit geometry, dynamics and contact rules, and steps many copies at once. Assembly environments in Isaac Lab, each an arm with a part to insert, run in parallel on the GPU.',
+      'Many copies of one scene run at once on the GPU. In these Isaac Lab assembly tasks, each copy is an arm with a part to insert; the insets enlarge a gear and a peg.',
     sourceName: 'arXiv',
     sourceUrl:
       'https://arxiv.org/abs/2511.04831',

@@ -48,6 +48,11 @@ citations:
   - isaac-lab-policy-transfer-2026
   - isaac-lab-known-issues-2026
   - isaac-lab-multi-gpu-2026
+  - mjlab-rgbd-camera-2026
+  - isaac-lab-skillgen-2026
+  - isaac-lab-surface-gripper-2026
+  - isaac-lab-conveyors-2026
+  - isaac-lab-quickstart-2026
 seeAlso:
   - "rl-sim2real/robot-simulators"
   - "rl-sim2real/parallel-sim-rl"
@@ -61,7 +66,7 @@ Isaac Lab is NVIDIA's open-source framework for training robot policies in thous
 
 <Image id="isaac-lab-assembly-sim-2025" />
 
-Its policies have worked on real robots. One trained in Isaac Lab walked a Unitree Go1 at up to 2 meters a second with no further training. Its authors measured speed tracking similar to the robot's own controller, and better recovery from pushes <Cite id="dowdy-isaac-quadruped-2025" />. Another steered a free-flying robot inside the International Space Station in May 2025 <Cite id="apiary-astrobee-2025" />.
+Its policies have worked on real robots. One walked a Unitree Go1 at up to 2 meters a second with no further training, after real joint data was used to model its motors. It tracked speed about as well as the robot's default gait and stayed up through three kicks <Cite id="dowdy-isaac-quadruped-2025" />. Another steered a free-flying robot inside the International Space Station in May 2025, less accurately than its standard controller <Cite id="apiary-astrobee-2025" />.
 
 ## How is Isaac Lab different from Isaac Sim, Newton and MuJoCo?
 
@@ -82,8 +87,7 @@ The like-for-like choices are Isaac Lab, MuJoCo Playground and mjlab, which are 
 | --- | --- | --- | --- |
 | Physics | Newton or PhysX <Cite id="isaac-lab-ecosystem-2026" /> | MuJoCo and MuJoCo Warp <Cite id="mujoco-playground-repo-2026" /> | MuJoCo Warp only <Cite id="mjlab-motivation-2026" /> |
 | Trains on | NVIDIA GPU <Cite id="isaac-lab-installation-2026" /> | CPU or NVIDIA GPU <Cite id="mujoco-playground-repo-2026" /> | NVIDIA GPU <Cite id="mjlab-repo-2026" /> |
-| Camera images | Simple or realistic <Cite id="isaac-lab-renderers-2026" /> | Yes, for example from a wrist camera <Cite id="mujoco-playground-repo-2026" /> | Depth; realistic color is out of scope <Cite id="mjlab-motivation-2026" /> |
-| Best for, by mjlab's account <Cite id="mjlab-motivation-2026" /> | Projects that need Isaac Sim | Quick tests on single tasks | MuJoCo users who want structured tasks |
+| Camera images | Simple or realistic <Cite id="isaac-lab-renderers-2026" /> | Yes, for example from a wrist camera <Cite id="mujoco-playground-repo-2026" /> | Simple color and depth <Cite id="mjlab-rgbd-camera-2026" />; realistic color is out of scope <Cite id="mjlab-motivation-2026" /> |
 | License | BSD-3-Clause, with exceptions below <Cite id="isaac-lab-license-2026" /> | Apache 2.0 <Cite id="mujoco-playground-repo-2026" /> | Apache 2.0 <Cite id="mjlab-repo-2026" /> |
 
 mjlab borrows Isaac Lab's way of defining tasks <Cite id="mjlab-2026" />. Its documentation still says Isaac Lab needs NVIDIA's Omniverse software <Cite id="mjlab-motivation-2026" />. Since 3.0 a Newton setup does not <Cite id="isaac-lab-3-0-2026" />.
@@ -117,7 +121,7 @@ NVIDIA advises a new environment instead of an upgrade <Cite id="isaac-lab-migra
 | Installer | pip, a download or source | uv only |
 | Commands | `isaaclab.sh`, `isaaclab.bat` | `uv run isaaclab` |
 | Rotations (quaternions) | w, x, y, z | x, y, z, w |
-| Robot and sensor data | PyTorch tensors | Warp arrays; add `.torch` for a tensor |
+| Robot and sensor data | PyTorch tensors | Wrapped Warp arrays; add `.torch` for a tensor |
 | Motion sensor class | `Imu` | Renamed `Pva`; the new `Imu` reports less |
 | Demonstration generator | Isaac Lab Mimic | Mimic deprecated in favor of AutoData <Cite id="isaac-lab-3-1-0-2026" /> |
 
@@ -125,17 +129,17 @@ Both rotation orders hold four numbers, so an old value can load without an erro
 
 ## What hardware does Isaac Lab need?
 
-GPU training needs an NVIDIA card. Isaac Sim adds memory minimums and a newer card.
+GPU training needs an NVIDIA card. Isaac Sim adds memory minimums and a newer card. In a copy of the repository, `uv run isaaclab train --task Isaac-Cartpole` installs the rest and trains a first task <Cite id="isaac-lab-quickstart-2026" />.
 
-| Need | Newton only <Cite id="isaac-lab-installation-2026" /> | With Isaac Sim 6.3 |
+| Need | Newton only <Cite id="isaac-lab-installation-2026" /> | With Isaac Sim |
 | --- | --- | --- |
-| GPU | NVIDIA Turing generation or newer | RTX 4080 or better <Cite id="isaac-sim-requirements-2026" /> |
+| GPU | NVIDIA Turing generation or newer | RTX 4080 or better, with ray-tracing cores; not A100 or H100 <Cite id="isaac-sim-requirements-2026" /> |
 | GPU memory | No minimum given | 16 GB <Cite id="isaac-lab-installation-2026" /> |
 | System memory | No minimum given | 32 GB <Cite id="isaac-lab-installation-2026" /> |
 | Peak GPU memory, no cameras <Cite id="isaac-lab-benchmarks-2026" /> | 1.1 to 12.3 GB | 7.3 to 18.3 GB |
-| Peak GPU memory, with cameras <Cite id="isaac-lab-benchmarks-2026" /> | 16.2 to 63.8 GB | 19.3 to 67.0 GB |
+| Peak GPU memory, with cameras <Cite id="isaac-lab-benchmarks-2026" /> | 16.2 to 62.5 GB | 19.3 to 67.0 GB |
 
-The peaks are NVIDIA's own, from tasks running 8,192 copies on a 95 GB card, with MuJoCo Warp as the Newton solver. Isaac Lab supports Ubuntu 24.04, Windows 11 and 64-bit Arm Linux, including DGX Spark. The Linux driver must be 595.58.03 or newer on Intel and AMD machines <Cite id="isaac-lab-installation-2026" />.
+The minimums are for Isaac Sim 6.3. The peaks are NVIDIA's own, measured in November 2026 with Isaac Sim 6.2, from tasks running 8,192 copies on a 95 GB card, with MuJoCo Warp as the Newton solver. Isaac Lab supports Ubuntu 24.04, Windows 11 and 64-bit Arm Linux, including DGX Spark. The Linux driver must be 595.58.03 or newer on Intel and AMD machines <Cite id="isaac-lab-installation-2026" />.
 
 ## Robots, sensors, tasks and learning libraries
 
@@ -155,11 +159,11 @@ Not every task runs on every engine. Of the 49 core tasks, 45 list OvPhysX, 41 M
 
 ## Newton trains most tasks faster, by very different amounts
 
-NVIDIA timed 31 tasks without cameras in both engines. Newton was at least as fast in all of them, and the median task ran 1.7 times as fast <Cite id="isaac-lab-benchmarks-2026" />.
+NVIDIA timed 31 tasks without cameras. Newton, with its MuJoCo Warp solver, was at least as fast as PhysX inside Isaac Sim in all of them, and the median task ran 1.7 times as fast. Against PhysX without Isaac Sim the median was 1.5 times, and Newton was about 9% slower on two tasks <Cite id="isaac-lab-benchmarks-2026" />.
 
 <NewtonSpeedByTask className="my-6" />
 
-Lifting an object with a Kuka arm and an Allegro hand went from 59,640 to 234,679 steps a second. Running PhysX without Isaac Sim gained a median of only 10% <Cite id="isaac-lab-benchmarks-2026" />.
+Lifting an object with a Kuka arm and an Allegro hand went from 59,640 to 234,679 steps a second. Leaving Isaac Sim made PhysX itself a median of 10% faster <Cite id="isaac-lab-benchmarks-2026" />.
 
 Steel, an experimental Newton solver from [Skild AI](/companies/skild-ai/) <Cite id="newton-v1-8-0-2026" />, trained a drawer-opening task 2.5 times as fast as MuJoCo Warp <Cite id="isaac-lab-3-1-0-2026" />. On rough ground with ANYmal D it was about 10% slower <Cite id="isaac-lab-benchmarks-2026" />.
 
@@ -173,18 +177,18 @@ Most Isaac Lab packages use the BSD-3-Clause license, which permits use, changes
 | --- | --- |
 | Isaac Sim | Source is Apache 2.0; the Omniverse Kit it runs on is licensed separately <Cite id="isaac-sim-repo-2026" /> |
 | Robot and scene files | Isaac Sim's license, unless listed in the repository <Cite id="isaac-lab-readme-2026" /> |
-| Isaac Lab Mimic | Apache 2.0, but needs cuRobo, which is proprietary <Cite id="isaac-lab-readme-2026" /> |
+| Isaac Lab Mimic | Apache 2.0. Its SkillGen planner needs cuRobo <Cite id="isaac-lab-skillgen-2026" />, and the version Isaac Lab uses has NVIDIA's own license <Cite id="isaac-lab-readme-2026" /> |
 
 ## Known limits
 
 | Limit | What happens |
 | --- | --- |
-| Repeatable runs | A strict mode costs speed and memory. MuJoCo Warp and Steel then repeat only on the same GPU. OvPhysX is best effort, and PhysX promises nothing for cloth or soft bodies <Cite id="isaac-lab-reproducibility-2026" /> |
+| Repeatable runs | A strict mode can cost speed and memory. MuJoCo Warp and Steel then repeat only on the same GPU. OvPhysX is best effort, and PhysX promises nothing for cloth or soft bodies <Cite id="isaac-lab-reproducibility-2026" /> |
 | Contact | Equal friction values can still give different slip and grasp stability in each engine <Cite id="isaac-lab-solver-differences-2026" /> |
 | Moving a policy between engines | NVIDIA lists three validated tasks. The engines may order joints differently, and a walking robot then falls within a few dozen steps unless the settings correct it <Cite id="isaac-lab-policy-transfer-2026" /> |
-| Ray-traced cameras | Past 15,625 copies, a camera can show another copy's scene. Large image grids can turn black with no error <Cite id="isaac-lab-known-issues-2026" /> |
-| Images after a reset | Ray-traced cameras return the previous frame until the next step <Cite id="isaac-lab-known-issues-2026" /> |
-| Suction grippers | CPU only, with PhysX inside Isaac Sim <Cite id="isaac-lab-known-issues-2026" /> |
+| RTX cameras | Past 15,625 copies, a camera can show another copy's scene. Inside Isaac Sim, large image grids can also turn black with no error <Cite id="isaac-lab-known-issues-2026" /> |
+| Images after a reset | RTX cameras return the previous frame until the next step <Cite id="isaac-lab-known-issues-2026" /> |
+| Suction grippers | PhysX in Isaac Sim runs them on the CPU only <Cite id="isaac-lab-known-issues-2026" />. Newton's version runs on a GPU but picks up only box shapes <Cite id="isaac-lab-surface-gripper-2026" /> <Cite id="isaac-lab-conveyors-2026" /> |
 | Robots with over 64 links | In scenes with more than 32 robots, PhysX in Isaac Sim can corrupt joint states on a GPU <Cite id="isaac-lab-known-issues-2026" /> |
 | Several GPUs | Linux only, and the command is experimental <Cite id="isaac-lab-multi-gpu-2026" /> |
 
