@@ -171,7 +171,6 @@ export {
   VanWaits,
   SpoonDrop,
   TwoCups,
-  PaidHour,
   ThreeClips,
   SameCommand,
   ImaginedPushes,

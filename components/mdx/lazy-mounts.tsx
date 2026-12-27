@@ -476,9 +476,6 @@ export const SpoonDrop = dynamic(() =>
 export const TwoCups = dynamic(() =>
   import('@/components/motion/scenes/two-cups').then((m) => m.TwoCups),
 );
-export const PaidHour = dynamic(() =>
-  import('@/components/motion/scenes/paid-hour').then((m) => m.PaidHour),
-);
 export const ThreeClips = dynamic(() =>
   import('@/components/motion/scenes/three-clips').then((m) => m.ThreeClips),
 );
