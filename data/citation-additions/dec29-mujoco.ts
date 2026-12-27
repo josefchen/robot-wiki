@@ -59,6 +59,33 @@ export const ADDITIONS: Citation[] = [
     url: 'https://github.com/google-deepmind/mujoco/releases/tag/4.0.0',
     type: 'docs',
   },
+  // Every version in one page. 3.7.0: "URDF parsing no longer hardcodes strippath to "true". The setting is now
+  // respected and the default is "false"." 3.10.0: "Changed the signature of mj_fullM from mj_fullM(m, dst, M) to
+  // mj_fullM(m, d, dst)". 3.11.0: "Removed the legacy sparse ancestor-walk inertia matrix mjData.qM." 3.15.0:
+  // "actuators using dampratio on multi-link kinematic chains may exhibit lower damping than before". The 3.7.0 note
+  // sets spec.compiler.strippath in Python, which 4.2.0 does not have; spec.strippath works.
+  {
+    id: 'mujoco-changelog-2026',
+    title: 'Changelog',
+    authors: MAKER,
+    year: 2026,
+    accessedOn: READ,
+    venue: VENUE,
+    url: `${DOCS}/changelog.html`,
+    type: 'docs',
+  },
+  // Read through the package index, not the web page. 3.10.0 has mujoco-3.10.0-cp312-cp312-macosx_10_16_x86_64.whl. No
+  // version from 3.11.0 to 3.17.0 has a file for Intel Macs, and neither has mujoco-core, which 4.x needs.
+  {
+    id: 'mujoco-pypi-files-2026',
+    title: 'mujoco 3.11.0, list of files',
+    authors: MAKER,
+    year: 2026,
+    accessedOn: READ,
+    venue: 'Python Package Index',
+    url: 'https://pypi.org/project/mujoco/3.11.0/#files',
+    type: 'docs',
+  },
   // "From 3.5.0 onwards MuJoCo uses well-defined versioning": "SUPERMAJOR: breaking changes and/or significant new
   // features", "MAJOR: breaking changes, possibly new features", "MINOR_OR_PATCH: new features or bug fixes".
   // "numerical reproducibility is never guaranteed."
@@ -96,6 +123,18 @@ export const ADDITIONS: Citation[] = [
     accessedOn: READ,
     venue: VENUE,
     url: `${DOCS}/programming/index.html#getting-started`,
+    type: 'docs',
+  },
+  // The 4.2.0 documentation: "To inspect or drag and drop your own models in the browser, open live.mujoco.org, which
+  // runs the WebAssembly version of the MuJoCo Studio app". The address itself was not opened.
+  {
+    id: 'mujoco-live-2026',
+    title: 'MuJoCo Live',
+    authors: MAKER,
+    year: 2026,
+    accessedOn: READ,
+    venue: 'MuJoCo Studio in the browser',
+    url: 'https://live.mujoco.org/',
     type: 'docs',
   },
   // "pip install mujoco"; "pip install mujoco-core: Minimal core simulation bindings depending only on numpy (ideal for
@@ -275,6 +314,18 @@ export const ADDITIONS: Citation[] = [
     accessedOn: READ,
     venue: 'README of google-deepmind/mujoco_menagerie, as of 2026-12-22',
     url: 'https://github.com/google-deepmind/mujoco_menagerie/blob/0b8773ab17a2472e819ac366cd9f73d4df352435/README.md',
+    type: 'docs',
+  },
+  // "uvx mujoco-menagerie names | info NAME | path NAME [ENTRY] | view NAME [ENTRY] | prefetch [NAME...] | ...".
+  // mm.get('franka_emika_panda'). Run on 2026-12-27 with release 2026.12.10: names printed 74 names.
+  {
+    id: 'mujoco-menagerie-python-2026',
+    title: 'MuJoCo Menagerie Python Library',
+    authors: MAKER,
+    year: 2026,
+    accessedOn: READ,
+    venue: 'google-deepmind/mujoco_menagerie, as of 2026-12-22',
+    url: 'https://github.com/google-deepmind/mujoco_menagerie/blob/0b8773ab17a2472e819ac366cd9f73d4df352435/python/DOC.md',
     type: 'docs',
   },
   // "mujoco_warp>=4.2.0" and "mujoco[sysid]>=4.2.0".

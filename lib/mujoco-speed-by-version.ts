@@ -13,7 +13,9 @@
  * step divided by the fixed build's, the median of the five pairs. mjbench
  * compares versions by this ratio because it cancels drift of the machine.
  * `perSecond` is one million divided by the 4.2 file's `us_per_step`. Soft-body
- * scenes are left out; their behavior changed most between the versions.
+ * scenes are left out; their behavior changed most between the versions. So are
+ * six variants of the humanoid and humanoid100 scenes (other solvers, cones and
+ * integrators, or several threads), whose gains in 4.2 run from 1.71 to 2.01.
  */
 export const MUJOCO_SPEED_SOURCE = 'mjbench-2026';
 

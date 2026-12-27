@@ -31,10 +31,14 @@ citations:
   - mujoco-4-1-0-2026
   - mujoco-warp-speculative-2026
   - mujoco-versioning-2026
+  - mujoco-changelog-2026
+  - mujoco-pypi-files-2026
   - mujoco-programming-docs-2026
+  - mujoco-live-2026
   - mujoco-python-docs-2026
-  - mujoco-softness-docs-2026
+  - mujoco-menagerie-python-2026
   - mujoco-modeling-docs-2026
+  - mujoco-softness-docs-2026
   - mjx-types-2026
   - mjbench-2026
   - mujoco-warp-nightly-2026
@@ -52,12 +56,13 @@ seeAlso:
 ---
 
 import { MujocoSpeedByVersion } from '@/components/interactive/mujoco-speed-by-version';
+import { SurfaceCode } from '@/components/mdx/surface-code';
 
 MuJoCo is a free, open-source physics engine from Google DeepMind <Cite id="mujoco-overview-docs-2026" /> <Cite id="mujoco-license-2026" />. It computes how robots and objects move and touch, and is used to design controllers, train robot <Term id="policy">policies</Term> and study mechanisms <Cite id="mujoco-overview-docs-2026" />. Version 4.2, released in December 2026, is the newest <Cite id="mujoco-4-2-0-2026" />.
 
 <Image id="mujoco-playground-environments-2025" />
 
-The name stands for Multi-Joint dynamics with Contact. A company called Roboti first developed it. Google DeepMind acquired it in October 2021 and opened the source code in May 2022 <Cite id="mujoco-overview-docs-2026" />. It was built for controllers that plan ahead with a model of the robot <Cite id="mujoco-2012" />, and some still run it live. One group used it to plan the motion of Unitree robot dogs and an H1 humanoid about 50 times a second, with motion capture tracking the robots <Cite id="mujoco-ilqr-2026" />.
+The name stands for Multi-Joint dynamics with Contact. Roboti, a company, first developed it. Google DeepMind acquired it in October 2021 and opened the source code in May 2022 <Cite id="mujoco-overview-docs-2026" />. It was first presented as an engine for controllers that use a model of the robot <Cite id="mujoco-2012" />, and some still run it live. One group, which includes two of its original authors, used it to plan the motion of Unitree robot dogs and an H1 humanoid about 50 times a second, with motion capture tracking the robots <Cite id="mujoco-ilqr-2026" />.
 
 ## MuJoCo, MJX or MuJoCo Warp: which one to use
 
@@ -67,7 +72,7 @@ The engine comes in three forms. MJX is the one for JAX, a Python library for fa
 | --- | --- | --- | --- |
 | MuJoCo | The engine itself, written in C, with a Python package <Cite id="mujoco-overview-docs-2026" /> | <Term id="teleoperation">Teleoperation</Term> or live control of one robot <Cite id="mjwarp-docs-4-2-2026" /> | CPU <Cite id="mujoco-4-2026" /> |
 | MuJoCo Warp | The version for NVIDIA GPUs, by Google DeepMind and NVIDIA <Cite id="mujoco-warp-readme-4-2-2026" /> | <Term id="reinforcement-learning">Reinforcement learning</Term> with many copies at once <Cite id="mjwarp-docs-4-2-2026" /> | NVIDIA GPU; CPU for debugging <Cite id="mujoco-warp-readme-4-2-2026" /> |
-| MJX | A JAX interface to the engine's own JAX code or to MuJoCo Warp <Cite id="mjx-docs-4-2-2026" /> | JAX projects; the JAX code suits small scenes and roughly supports gradients <Cite id="mjx-docs-4-2-2026" /> | JAX code: NVIDIA and AMD GPUs, Apple Silicon, Google TPUs <Cite id="mjx-docs-4-2-2026" /> |
+| MJX | A JAX interface to the engine's own JAX code or to MuJoCo Warp <Cite id="mjx-docs-4-2-2026" /> | JAX projects; the JAX code suits small scenes and roughly supports gradients, which show how a result changes with each input <Cite id="mjx-docs-4-2-2026" /> | JAX code: NVIDIA and AMD GPUs, Apple Silicon, Google TPUs <Cite id="mjx-docs-4-2-2026" /> |
 
 A single step takes longer in MuJoCo Warp than in MuJoCo, so the GPU version pays off only with many copies. It scales better than MJX on nearly every workload, its documentation says <Cite id="mjwarp-docs-4-2-2026" />.
 
@@ -75,9 +80,9 @@ Other projects build on the engine. Each asks for its own MuJoCo version, so giv
 
 | Project | What it adds | MuJoCo version |
 | --- | --- | --- |
-| MuJoCo Playground 1.1 | Training tasks and tools for real arms, from the MuJoCo team <Cite id="mujoco-playground-repo-2026" /> | 4.2 or newer <Cite id="mujoco-playground-requirements-2026" /> |
+| MuJoCo Playground 1.1.1 | Training tasks and tools for real arms, from the MuJoCo team <Cite id="mujoco-playground-repo-2026" /> | 4.2 or newer <Cite id="mujoco-playground-requirements-2026" /> |
 | mjlab 1.6 | Isaac Lab's way of writing tasks, on MuJoCo Warp <Cite id="mjlab-2026" /> | 3.11 <Cite id="mjlab-requirements-2026" /> |
-| Newton 1.9 | An engine with several solvers, MuJoCo Warp among them <Cite id="newton-repo-2026" /> | 4.1 <Cite id="newton-requirements-2026" /> |
+| Newton 1.9 | An engine with a choice of solvers (methods for working out the forces), MuJoCo Warp among them <Cite id="newton-repo-2026" /> | 4.1 <Cite id="newton-requirements-2026" /> |
 | Isaac Lab 3.1 | NVIDIA's training framework, which reaches MuJoCo Warp through Newton <Cite id="isaac-lab-3-0-2026" /> | 4.1 <Cite id="isaac-lab-requirements-file-2026" /> |
 | Menagerie | Ready-made robot models <Cite id="mujoco-menagerie-2026" /> | Set by each model <Cite id="mujoco-menagerie-2026" /> |
 
@@ -88,71 +93,117 @@ Playground's older tasks for MJX remain in its repository, but its installable p
 | Version | Released | Main changes |
 | --- | --- | --- |
 | 4.0 | November 2026 | <Term id="speculative-contact">Speculative contacts</Term>, and springs and soft bodies that can stay bent <Cite id="mujoco-4-0-0-2026" />. A new viewer, Studio, for the desktop or a browser <Cite id="mujoco-studio-docs-2026" /> |
-| 4.1 | December 2026 | Faster CPU code, and cables that pull but never push <Cite id="mujoco-4-1-0-2026" /> |
-| 4.2 | December 2026 | Rope friction for tendons, and soft bodies about twice as fast on Intel and AMD processors in the makers' tests <Cite id="mujoco-4-2-0-2026" />. MuJoCo Warp gains speculative contacts <Cite id="mujoco-warp-speculative-2026" /> |
+| 4.1 | December 2026 | Faster CPU code, and tendons (MuJoCo's name for cables) that pull but never push <Cite id="mujoco-4-1-0-2026" /> |
+| 4.2 | December 2026 | Friction where a tendon bends around a shape, and soft bodies about twice as fast on Intel and AMD processors in the makers' tests <Cite id="mujoco-4-2-0-2026" />. MuJoCo Warp gains speculative contacts <Cite id="mujoco-warp-speculative-2026" /> |
 
 Since version 3.5, a new middle number can bring breaking changes. No release promises the same numerical results as the one before <Cite id="mujoco-versioning-2026" />.
 
 ## What breaks when moving from 3.x to 4.x?
 
-Most models load unchanged, the makers say <Cite id="mujoco-4-2026" />. The exceptions most likely to matter are below.
+Most 3.x models load unchanged in 4.0, the makers say <Cite id="mujoco-4-2026" />. The likeliest exceptions are below. The last three rows matter only to models and code older than the version they name. The changelog lists the rest <Cite id="mujoco-changelog-2026" />.
 
 | Part | What changed | What to do |
 | --- | --- | --- |
-| pip package | Split into three in 4.0 <Cite id="mujoco-4-0-0-2026" /> | Run `pip uninstall -y mujoco` before installing 4.x <Cite id="mujoco-4-0-0-2026" /> |
+| pip package | Split in 4.0 into <SurfaceCode><code className="whitespace-nowrap">mujoco-core</code></SurfaceCode>, <SurfaceCode><code className="whitespace-nowrap">mujoco-studio</code></SurfaceCode> and `mujoco`, which installs both <Cite id="mujoco-4-0-0-2026" /> | Run `pip uninstall -y mujoco` before installing 4.x <Cite id="mujoco-4-0-0-2026" /> |
 | Python 3.10 | Dropped in 4.0 <Cite id="mujoco-4-0-0-2026" /> | Use 3.11 or newer |
-| Intel Macs | No ready-built release from 4.2 on <Cite id="mujoco-4-2-0-2026" /> | Stay on 4.1 or build from source |
-| `<composite>` and the cable plugin | Removed in 4.0 <Cite id="mujoco-4-0-0-2026" /> | Rewrite as `<flexcomp>` with `<elasticity>` <Cite id="mujoco-4-0-0-2026" /> |
-| Cloth and soft bodies | Stiffness corrected in 4.0; most become stiffer <Cite id="mujoco-4-0-0-2026" /> | Rescale with the formulas in the release notes <Cite id="mujoco-4-0-0-2026" /> |
-| `RK4` integrator | More accurate for free-moving bodies and ball joints, so motion changes <Cite id="mujoco-4-0-0-2026" /> | Test again |
-| Tendons with a side site | New rule for which way round a shape they pass <Cite id="mujoco-4-0-0-2026" /> | Move the side site <Cite id="mujoco-4-0-0-2026" /> |
-| `<flag ipc="enable"/>` | Deprecated in 4.2 <Cite id="mujoco-4-2-0-2026" /> | Set `ipc="true"` on each soft body <Cite id="mujoco-4-2-0-2026" /> |
+| Intel Macs | No Python package since 3.11 <Cite id="mujoco-pypi-files-2026" /> and no desktop app since 4.2 <Cite id="mujoco-4-2-0-2026" /> | In Python, stay on 3.10; for the app alone, 4.1; or build from source |
+| `<composite>` and the cable plugin | Removed in 4.0 <Cite id="mujoco-4-0-0-2026" /> | Rewrite as `<flexcomp>` with `<elasticity>`, and set `integrator` to `discrete` <Cite id="mujoco-4-0-0-2026" /> |
+| Cloth and soft bodies | Stiffness corrected in 4.0; most become stiffer <Cite id="mujoco-4-0-0-2026" />. Cloth bends differently again in 4.2 <Cite id="mujoco-4-2-0-2026" /> | Rescale with the formulas in the 4.0 notes <Cite id="mujoco-4-0-0-2026" />, then test again |
+| `RK4` integrator, a rule for turning forces into motion | More accurate for free-moving bodies and ball joints, so motion changes <Cite id="mujoco-4-0-0-2026" /> | Test again |
+| Tendons with a side site, a marker for the side of a shape to pass | New rule for which way round they go <Cite id="mujoco-4-0-0-2026" /> | Move the side site <Cite id="mujoco-4-0-0-2026" /> |
+| `<flag ipc="enable"/>` | Deprecated in 4.2 <Cite id="mujoco-4-2-0-2026" /> | Put `<contact ipc="true"/>` inside each soft body that uses it <Cite id="mujoco-4-2-0-2026" /> |
+| URDF files with mesh folders | Folder names in mesh paths are kept since 3.7 <Cite id="mujoco-changelog-2026" /> | Keep the folders, or set `strippath` to true <Cite id="mujoco-changelog-2026" /> |
+| `mj_fullM` and `data.qM` in Python | New argument order in 3.10; `qM` removed in 3.11 <Cite id="mujoco-changelog-2026" /> | Call `mj_fullM(m, d, dst)` <Cite id="mujoco-changelog-2026" /> |
+| Position motors with `dampratio` | Damping worked out in a new way since 3.15; robot arms may get less <Cite id="mujoco-changelog-2026" /> | Test again |
 
 ## How to install MuJoCo and run a first simulation
 
-MuJoCo itself runs on a CPU and needs no GPU <Cite id="mujoco-4-2026" />. Ready-built files cover Linux on Intel, AMD and Arm processors, Windows on Intel and AMD, and Macs with Apple Silicon. Intel and AMD processors need AVX instructions <Cite id="mujoco-programming-docs-2026" />.
+MuJoCo itself runs on a CPU and needs no GPU <Cite id="mujoco-4-2026" />. Ready-built files cover Linux on Intel, AMD and Arm processors, Windows on Intel and AMD, and Macs with Apple Silicon. Intel and AMD processors need AVX, built-in instructions for fast math <Cite id="mujoco-programming-docs-2026" />.
 
 | To do this | Use this |
 | --- | --- |
-| Try it with nothing installed | live.mujoco.org, in a browser <Cite id="mujoco-programming-docs-2026" /> |
-| Install the engine and viewers | `pip install mujoco` <Cite id="mujoco-python-docs-2026" /> |
-| Install on a server without a screen | `pip install mujoco-core` <Cite id="mujoco-python-docs-2026" /> |
-| Open a ready-made Unitree Go2 | `uvx mujoco-menagerie view unitree_go2` <Cite id="mujoco-menagerie-2026" /> |
-| Simulate a model file | `python -m mujoco.viewer --mjcf=robot.xml` <Cite id="mujoco-python-docs-2026" /> |
-| Run a Mac script that opens `launch_passive` | `mjpython script.py` <Cite id="mujoco-python-docs-2026" /> |
-| Simulate many copies on an NVIDIA GPU | `pip install mujoco-warp` <Cite id="mujoco-warp-readme-4-2-2026" /> |
-| Simulate from JAX | `pip install mujoco-mjx` <Cite id="mjx-docs-4-2-2026" /> |
+| Try it with nothing installed | live.mujoco.org, in a browser <Cite id="mujoco-live-2026" /> |
+| Install the engine and viewers | <SurfaceCode><code>pip install mujoco</code></SurfaceCode> <Cite id="mujoco-python-docs-2026" /> |
+| Install on a server without a screen | <SurfaceCode><code>pip install <span className="whitespace-nowrap">mujoco-core</span></code></SurfaceCode> <Cite id="mujoco-python-docs-2026" /> |
+| Open a ready-made Franka arm (`uvx` comes with uv, a Python installer) | <SurfaceCode><code>uvx <span className="whitespace-nowrap">mujoco-menagerie</span> view franka_emika_panda</code></SurfaceCode> <Cite id="mujoco-menagerie-python-2026" /> |
+| Simulate a model file | <SurfaceCode><code>python <span className="whitespace-nowrap">-m</span> <span className="whitespace-nowrap">mujoco.viewer</span> <span className="whitespace-nowrap">--mjcf=robot.xml</span></code></SurfaceCode> <Cite id="mujoco-python-docs-2026" /> |
+| Run a Mac script that opens `launch_passive` | <SurfaceCode><code>mjpython <span className="whitespace-nowrap">script.py</span></code></SurfaceCode> <Cite id="mujoco-python-docs-2026" /> |
+| Simulate many copies on an NVIDIA GPU | <SurfaceCode><code>pip install <span className="whitespace-nowrap">mujoco-warp</span></code></SurfaceCode> <Cite id="mujoco-warp-readme-4-2-2026" /> |
+| Simulate from JAX | <SurfaceCode><code>pip install <span className="whitespace-nowrap">mujoco-mjx</span></code></SurfaceCode>; to include MuJoCo Warp, <SurfaceCode><code>pip install <span className="whitespace-nowrap">"mujoco-mjx[warp]"</span></code></SurfaceCode> <Cite id="mjx-docs-4-2-2026" /> |
 
 In Python, `mujoco.MjModel.from_xml_path` loads a robot file, `mujoco.MjData` holds the state of its simulation and `mujoco.mj_step` moves that state one timestep ahead <Cite id="mujoco-python-docs-2026" />. Robot files use MJCF, MuJoCo's own XML format, and <Term id="urdf">URDF</Term> files load too <Cite id="mujoco-overview-docs-2026" />.
 
 ## How does MuJoCo model contact?
 
-Every contact is slightly soft. A harder push always produces more motion, so a held object creeps slowly even when friction is strong enough to hold it <Cite id="mujoco-softness-docs-2026" />. In return, finding the contact forces is a convex problem <Cite id="mujoco-softness-docs-2026" />, one with no false solutions to get stuck in. The default solver usually needs two or three rounds <Cite id="mujoco-modeling-docs-2026" />.
+Every contact is slightly soft, friction included. Friction works like thick oil: under a steady pull it slows sliding but never quite stops it <Cite id="mujoco-modeling-docs-2026" />. Gravity is such a pull, so a held object creeps, even in a grip strong enough to hold it <Cite id="mujoco-softness-docs-2026" />. In return, finding the contact forces is a convex problem <Cite id="mujoco-softness-docs-2026" />. Like a bowl with one lowest point, it has one best answer, so the solver cannot get stuck on a wrong one. The default solver usually needs two or three rounds <Cite id="mujoco-modeling-docs-2026" />.
 
-Several defaults date from early versions, and the makers advise against them for new models <Cite id="mujoco-modeling-docs-2026" />.
+Several defaults date from early versions, and the makers advise against them for new models: among them `integrator`, `cone`, `solref` and `fricmix` <Cite id="mujoco-modeling-docs-2026" />. The other rows depend on the task.
 
 | Setting | What it helps | Default | Start with |
 | --- | --- | --- | --- |
+| `integrator` | Motors and tendons with damping that become unstable | Euler | implicitfast, or discrete for soft bodies <Cite id="mujoco-modeling-docs-2026" /> |
 | `cone` | Held objects that creep | pyramidal | elliptic <Cite id="mujoco-modeling-docs-2026" /> |
-| `impratio` | Held objects that creep | 1 | 10 <Cite id="mujoco-modeling-docs-2026" /> |
-| `solref` | Contacts that act like hard rubber | 0.02 seconds | 0.004 to 0.01 seconds <Cite id="mujoco-modeling-docs-2026" /> |
-| `fricmix` | Slippery objects that grip too well | the higher friction of the pair | geometric or min <Cite id="mujoco-modeling-docs-2026" /> |
-| `speculative` | Thin or fast objects that pass through others | off | on, except for height fields and soft bodies <Cite id="mujoco-modeling-docs-2026" /> |
-| `timestep` | Unstable or slow runs | 2 ms | 0.5 to 2 ms for thin objects, 5 to 15 ms for walking <Cite id="mujoco-modeling-docs-2026" /> |
+| `impratio` | Held objects that creep | 1 | 10, with elliptic cones only <Cite id="mujoco-modeling-docs-2026" /> |
+| `solref` | Contacts that act like hard rubber | 0.02 seconds | 0.004 to 0.01 seconds as its first number, but at least twice the timestep <Cite id="mujoco-modeling-docs-2026" /> |
+| `fricmix` (4.1 or newer <Cite id="mujoco-4-1-0-2026" />) | Slippery objects that grip too well | the higher friction of the pair | geometric or min <Cite id="mujoco-modeling-docs-2026" /> |
+| `speculative` (4.0 or newer <Cite id="mujoco-4-0-0-2026" />) | Thin or fast objects that pass through others | off | on; not supported for height fields (terrain stored as a grid of heights), distance-field shapes (SDFs) or soft bodies <Cite id="mujoco-modeling-docs-2026" /> |
+| `timestep` | Unstable or slow runs | 2 ms | 0.5 to 2 ms for stiff grippers or thin objects, 5 to 15 ms for walking <Cite id="mujoco-modeling-docs-2026" /> |
 
-If objects still creep, setting `noslip_iterations` to 1, 2 or 3 suppresses more of it, at about twice the time per step <Cite id="mujoco-modeling-docs-2026" />.
+All but one cover the whole model and go on `<option>`, with `speculative` in a `<flag>` inside it. `solref` belongs to each shape, a `<geom>`. When two shapes touch, their values are averaged <Cite id="mujoco-modeling-docs-2026" />, so set it for all of them under `<default>`. Here, two sprung fingers hold a plate 1 mm thick.
 
-Speculative contacts save time by allowing longer steps. In the makers' test, a robot arm caught a 0.7 mm playing card falling at over 2 meters a second every time with 16 ms steps. Ordinary contacts missed it at anything above 8 ms <Cite id="mujoco-4-2026" />. MJX does not support them yet <Cite id="mjx-types-2026" />, and their behavior may still change <Cite id="mujoco-modeling-docs-2026" />.
+```xml
+<mujoco>
+  <!-- the whole model -->
+  <option timestep="0.002"
+    integrator="implicitfast"
+    cone="elliptic"
+    impratio="10"
+    fricmix="geometric">
+    <flag speculative="enable"/>
+  </option>
+  <!-- every shape and joint -->
+  <default>
+    <geom solref="0.004 1"
+      type="box"/>
+    <joint type="slide" damping="5"
+      stiffness="200"
+      springref="0.05"/>
+  </default>
+  <worldbody>
+    <light pos="0 0 1"/>
+    <!-- two sprung fingers -->
+    <body pos="-0.02 0 0.2">
+      <joint axis="1 0 0"/>
+      <geom size="0.005 0.01 0.02"/>
+    </body>
+    <body pos="0.02 0 0.2">
+      <joint axis="-1 0 0"/>
+      <geom size="0.005 0.01 0.02"/>
+    </body>
+    <!-- a plate 1 mm thick -->
+    <body name="plate"
+      pos="0 0 0.2">
+      <freejoint/>
+      <geom size="0.0005 0.04 0.04"
+        mass="0.05" friction="0.4"/>
+    </body>
+  </worldbody>
+</mujoco>
+```
+
+For a thin object, set `solref` and `speculative` first and keep the 2 ms step. A longer step softens the grip again, because the engine by default raises any `solref` below twice the timestep. If the grip shakes, shorten the step <Cite id="mujoco-modeling-docs-2026" />. If the plate still creeps, set `noslip_iterations` to 1, 2 or 3. That takes about twice the time per step and can make a tight grasp chatter <Cite id="mujoco-modeling-docs-2026" />.
+
+<Term id="speculative-contact">Speculative contacts</Term> can allow longer steps when an object only has to be stopped. In the makers' test, a robot arm caught a 0.7 mm playing card falling at over 2 meters a second every time with 16 ms steps. Ordinary contacts missed it at anything above 8 ms <Cite id="mujoco-4-2026" />. MJX does not support them yet <Cite id="mjx-types-2026" />, and their behavior may still change <Cite id="mujoco-modeling-docs-2026" />.
 
 Version 4.2 also fixed flat mesh objects that rocked and drifted because only one contact point was found <Cite id="mujoco-4-2-0-2026" />, and a [friction solver that could exceed its limit](/classical/grasp-planning/#did-the-simulator-respect-its-friction-limit).
 
 ## How fast is MuJoCo?
 
-On one processor core, nine test scenes ran 1.7 to 2.6 times as fast in version 4.2 as in 3.17, released eight weeks earlier <Cite id="mjbench-2026" />. For 4.1 alone, the makers report an average of about 1.4 times across their own set of scenes <Cite id="mujoco-4-1-0-2026" />.
+On one processor core, nine test scenes ran 1.7 to 2.6 times as fast in version 4.2 as in 3.17, released eight weeks earlier. The timings come from mjbench <Cite id="mjbench-2026" />, a tracker kept by Kevin Zakka, lead author of mjlab <Cite id="mjlab-2026" /> and a contributor to MuJoCo <Cite id="mujoco-4-2026" />. On their own test scenes the makers report less: about 1.4 times for 4.1 <Cite id="mujoco-4-1-0-2026" /> and about 1.09 times for 4.2, without soft bodies <Cite id="mujoco-4-2-0-2026" />.
 
 <MujocoSpeedByVersion className="my-6" />
 
-On a GPU, contact is costly. A Franka arm threading a nut, run in a quarter as many copies, makes about 200 times fewer steps a second than one touching nothing <Cite id="mujoco-warp-nightly-2026" />.
+On a GPU, contact is costly. A Franka arm threading a nut makes about 1/200 as many steps a second as one touching nothing, though in fewer copies and with shorter steps <Cite id="mujoco-warp-nightly-2026" />.
 
 | Scene in MuJoCo Warp | Copies <Cite id="mujoco-warp-nightly-2026" /> | Timestep <Cite id="mujoco-warp-benchmarks-2026" /> | Contacts per copy <Cite id="mujoco-warp-nightly-2026" /> | Million steps a second <Cite id="mujoco-warp-nightly-2026" /> |
 | --- | ---: | ---: | ---: | ---: |
@@ -163,11 +214,11 @@ On a GPU, contact is costly. A Franka arm threading a nut, run in a quarter as m
 | Franka arm, nut on a bolt | 8,192 | 1 ms | 1,440 | 0.34 |
 | ALOHA arms, cloth | 256 | 2 ms | 893 | 0.024 |
 
-These are the makers' own numbers, from a December 2026 run on one RTX PRO 6000 Blackwell Workstation card just after 4.2 <Cite id="mujoco-warp-nightly-2026" />. Steps are summed over all copies and cover physics only, with no cameras or learning. The cloth scene uses the CG solver, the others the default Newton solver <Cite id="mujoco-warp-benchmarks-2026" />. Without the timestep and solver settings, a speed means little <Cite id="dexterous-learning-survey-2026" />. [Parallel simulation](/rl-sim2real/parallel-sim-rl/) lists other simulators' figures.
+These are the makers' own numbers, from a December 2026 run on one RTX PRO 6000 Blackwell Workstation card just after 4.2 <Cite id="mujoco-warp-nightly-2026" />. Steps are summed over all copies and cover physics only. The cloth scene uses the CG solver. The others use the default, which is called Newton but is not the Newton engine above <Cite id="mujoco-warp-benchmarks-2026" />. Without the timestep and solver settings, a speed means little <Cite id="dexterous-learning-survey-2026" />. [Parallel simulation](/rl-sim2real/parallel-sim-rl/) lists other simulators' figures.
 
 ## Which robots come ready made?
 
-Menagerie lists 73 models <Cite id="mujoco-menagerie-2026" />.
+Menagerie lists 73 models <Cite id="mujoco-menagerie-2026" />. `uvx mujoco-menagerie names` prints the names to type <Cite id="mujoco-menagerie-python-2026" />.
 
 | Kind <Cite id="mujoco-menagerie-2026" /> | Models | Examples |
 | --- | ---: | --- |
@@ -186,13 +237,14 @@ Yes, for commercial work too. The engine's Apache 2.0 license allows use, change
 
 ## MuJoCo or Isaac Lab and Isaac Sim?
 
-[Isaac Lab](/rl-sim2real/isaac-lab/) can itself train on MuJoCo Warp, through Newton <Cite id="isaac-lab-3-0-2026" />. The choice depends on the hardware and the tools around the physics.
+[Isaac Lab](/rl-sim2real/isaac-lab/) can itself train on MuJoCo Warp, through Newton <Cite id="isaac-lab-3-0-2026" />.
 
 | Need | Choose | Why |
 | --- | --- | --- |
-| No NVIDIA GPU | MuJoCo | Training in Isaac Lab needs one <Cite id="isaac-lab-installation-2026" /> |
-| Live control of one robot | MuJoCo | The shortest time per step <Cite id="mjwarp-docs-4-2-2026" /> |
-| Gradients, AMD GPUs or TPUs | MJX's JAX code | MuJoCo Warp has no gradients in 4.2 <Cite id="mujoco-warp-readme-4-2-2026" /> |
+| Thousands of copies on an NVIDIA card, no realistic images | [Isaac Lab, Playground or mjlab](/rl-sim2real/isaac-lab/#how-is-isaac-lab-different-from-isaac-sim-newton-and-mujoco) | All three can run MuJoCo Warp <Cite id="isaac-lab-3-0-2026" /> <Cite id="mujoco-playground-repo-2026" /> <Cite id="mjlab-2026" />, so compare their tasks and tools |
+| No NVIDIA GPU | MuJoCo | Training in Isaac Lab [needs one](/rl-sim2real/isaac-lab/#what-hardware-does-isaac-lab-need) <Cite id="isaac-lab-installation-2026" /> |
+| Live control of one robot | MuJoCo | Built for a short time per step; MuJoCo Warp is built for many copies <Cite id="mjwarp-docs-4-2-2026" /> |
+| Gradients, AMD GPUs or TPUs | MJX's JAX code | MuJoCo Warp has no gradients in 4.2 <Cite id="mujoco-warp-readme-4-2-2026" /> and needs an NVIDIA GPU; the JAX code also runs on AMD GPUs and TPUs <Cite id="mjx-docs-4-2-2026" /> |
 | Realistic camera images in training | Isaac Lab with an RTX renderer <Cite id="isaac-lab-renderers-2026" /> | MuJoCo Warp's camera renderer trades realism for speed <Cite id="mjwarp-docs-4-2-2026" /> |
 | One task on several engines | Isaac Lab | Runs PhysX or Newton <Cite id="isaac-lab-3-0-2026" /> |
 
@@ -200,10 +252,10 @@ Yes, for commercial work too. The engine's Apache 2.0 license allows use, change
 
 | Limit | What happens |
 | --- | --- |
-| Repeatable GPU runs | Off by default in MuJoCo Warp. A setting makes runs match exactly on the same GPU with the same number of copies, at a cost in memory and speed <Cite id="mjwarp-docs-4-2-2026" />. An outside test measured average gaps of 4.55 cm between copies and 2.15 cm between runs that started the same <Cite id="gpusimbench-2026" /> |
+| Repeatable GPU runs | Off by default in MuJoCo Warp. A setting makes runs match exactly on the same GPU with the same number of copies, at a cost in memory and speed <Cite id="mjwarp-docs-4-2-2026" />. In one outside collision test, identical starts ended 4.55 cm apart on average between copies and 2.15 cm between runs <Cite id="gpusimbench-2026" /> |
 | One large robot on a GPU | MuJoCo Warp scales worse than MuJoCo here. Speed past about 60 <Term id="degrees-of-freedom">degrees of freedom</Term> is still being improved <Cite id="mjwarp-docs-4-2-2026" /> |
 | Unstable copies | MuJoCo resets a simulation that blows up; MuJoCo Warp does not <Cite id="mjwarp-docs-4-2-2026" /> |
 | Hollow shapes | A mesh collides as its outer hull, so a cup is filled in. Splitting it into parts restores the hollow <Cite id="mujoco-modeling-docs-2026" /> |
-| Soft bodies | Experimental in MuJoCo Warp <Cite id="mujoco-warp-readme-4-2-2026" />. In a 2023 test of MuJoCo and three other engines, none precisely matched a real cloth flung out by two arms <Cite id="cloth-sim2real-gap-2023" /> |
+| Soft bodies | Experimental in MuJoCo Warp <Cite id="mujoco-warp-readme-4-2-2026" />. In a 2023 test of four engines, MuJoCo and SOFA came closest to a real cloth flung out by two arms, but none matched it precisely <Cite id="cloth-sim2real-gap-2023" /> |
 
 A policy that works in MuJoCo can still [fail in another simulator](/rl-sim2real/parallel-sim-rl/#does-a-policy-trained-in-one-simulator-work-in-another) or on [the real robot](/rl-sim2real/sim2real-transfer/).
