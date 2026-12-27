@@ -21,6 +21,7 @@ import { citationMeta } from '@/data/citations';
 import { materialAttributes } from '@/lib/site-materials';
 import { COMPANIES_LABEL, COMPANIES_PATH } from '@/lib/company-pages';
 import { COMPANY_PAGE_SECTION } from '@/lib/site-sections';
+import { listedCompanyIds } from '@/lib/listed-companies';
 import { companyEntity, webPageJsonLd } from '@/lib/structured-data';
 
 /**
@@ -215,7 +216,12 @@ export function CompanyBriefPage({ brief, description }: { brief: CompanyBrief; 
             {/* From 1024 px the round and the company sit side by side; the
                 sources and the logo credit run under both. */}
             <div className="max-w-[44rem] lg:grid lg:max-w-none lg:grid-cols-2 lg:items-start lg:gap-x-16 lg:[&>p]:col-span-2 lg:[&>section:last-of-type]:col-span-2">
-              <CompanyRecord company={company} headingId="record" headingLevel="h3" />
+              <CompanyRecord
+                company={company}
+                headingId="record"
+                headingLevel="h3"
+                listed={listedCompanyIds().includes(company.id)}
+              />
             </div>
           </div>
         </Section>

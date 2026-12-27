@@ -32,8 +32,8 @@ const topLinkCurrent = 'underline decoration-1 underline-offset-[3px]';
 /**
  * The bar's destinations after "Articles", in reading order. A phone has
  * room for the wordmark and three entries on one row, so the longest joins
- * from 481px; the panel lists it at every width. The company profiles are
- * Market pages at an address of their own (lib/site-sections.ts).
+ * from 481px; the panel lists it at every width. The companies pages are
+ * Market pages at addresses of their own (lib/site-sections.ts).
  */
 const TOP_LINKS: readonly { href: string; label: string; narrow: boolean; also?: string }[] = [
   { href: '/now/', label: 'Now', narrow: true },

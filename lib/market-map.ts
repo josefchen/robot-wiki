@@ -6,6 +6,8 @@
  * rule are unit-tested in tests/unit/market-map.test.ts.
  */
 import type { AbsentField, Company } from '@/data/schemas/company.ts';
+import { companyFigure } from './company-figures.ts';
+import { countryName } from './country-name.ts';
 
 export const MARKET_MAP_AS_OF = '2026-11-12';
 
@@ -38,12 +40,13 @@ export const EXPECTED_SEGMENT_COUNTS: Record<MarketMapSegment, number> = {
   'components-hardware': 8,
 };
 
-export type MarketMapViewId = 'grid' | 'bubble' | 'timeline';
+export type MarketMapViewId = 'grid' | 'table' | 'bubble' | 'timeline';
 
-export const VIEW_IDS = ['grid', 'bubble', 'timeline'] as const;
+export const VIEW_IDS = ['grid', 'table', 'bubble', 'timeline'] as const;
 
 /**
- * The view a bare `/market-map/` URL renders. Named because the primitive
+ * The view a bare `/market-map/` URL renders; /companies/ opens on the table.
+ * Named because the primitive
  * sweep derives its extra route states from the views that are NOT the
  * default, and a second literal would let those two drift apart.
  */
@@ -69,15 +72,12 @@ export const STATUS_LABELS: Record<StatusFilter, string> = {
 
 export type OpenSourceFilter = 'yes' | 'no';
 
-export type ConfidenceFilter = 'high' | 'medium' | 'low';
-
-export const CONFIDENCE_LEVELS = ['high', 'medium', 'low'] as const;
-
 export interface MarketMapFilters {
   segment: MarketMapSegment | null;
   /**
-   * Free-text name search (the `q` param), trimmed. Matches a company's
-   * name or any of its other names, case-insensitively.
+   * Free-text search (the `q` param), trimmed. Matches a company's name, any
+   * of its other names or a lead investor, case-insensitively. Commas
+   * separate companies to set side by side.
    */
   query: string | null;
   subSegment: string | null;
@@ -85,7 +85,6 @@ export interface MarketMapFilters {
   status: StatusFilter | null;
   approach: string | null;
   openSource: OpenSourceFilter | null;
-  confidence: ConfidenceFilter | null;
 }
 
 export const DEFAULT_MARKET_MAP_FILTERS: MarketMapFilters = {
@@ -96,12 +95,24 @@ export const DEFAULT_MARKET_MAP_FILTERS: MarketMapFilters = {
   status: null,
   approach: null,
   openSource: null,
-  confidence: null,
 };
+
+/** The table's sortable columns. `round` orders by the date of the latest round. */
+export const TABLE_SORT_KEYS = ['name', 'place', 'round', 'amount', 'valuation'] as const;
+
+export type TableSortKey = (typeof TABLE_SORT_KEYS)[number];
+
+export interface TableSort {
+  key: TableSortKey;
+  descending: boolean;
+}
+
+export const DEFAULT_TABLE_SORT: TableSort = { key: 'name', descending: false };
 
 export interface ParsedMarketMapSearch {
   view: MarketMapViewId;
   filters: MarketMapFilters;
+  sort: TableSort;
 }
 
 export interface TimelineEvent {
@@ -116,7 +127,7 @@ export interface TimelineEvent {
   sourceUrl: string;
   sourceTitle: string;
   asOf: string;
-  /** What an empty type or amount renders, from the record's disposition. */
+  /** What a missing type or exact amount renders: the source's own bound, or the record's disposition. */
   typeAbsent: string | null;
   amountAbsent: string | null;
 }
@@ -160,8 +171,7 @@ export function hasActiveFilters(filters: MarketMapFilters): boolean {
     filters.country !== null ||
     filters.status !== null ||
     filters.approach !== null ||
-    filters.openSource !== null ||
-    filters.confidence !== null
+    filters.openSource !== null
   );
 }
 
@@ -209,7 +219,7 @@ export function companyStatusLabel(company: Company): string {
 }
 
 /** Longest search text the URL keeps; anything longer is cut, not refused. */
-export const MARKET_MAP_QUERY_MAX = 60;
+export const MARKET_MAP_QUERY_MAX = 120;
 
 function searchable(value: string): string {
   return value
@@ -218,25 +228,45 @@ function searchable(value: string): string {
     .toLowerCase();
 }
 
-/**
- * Name search: every word of the query must start a word of the company's
- * name or of one of its other names, so "robo" finds "Rainbow Robotics"
- * and "dyn" finds "Boston Dynamics" without "ai" matching every name that
- * merely contains the letters.
- */
-export function matchesQuery(company: Company, query: string): boolean {
-  const terms = searchable(query).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  if (terms.length === 0) return true;
-  const words = [company.name, ...company.aka].flatMap((name) =>
-    searchable(name).split(/[^\p{L}\p{N}]+/u).filter(Boolean),
-  );
-  const joined = [company.name, ...company.aka].map(searchable);
+/** Every word of the text must start a word of one of the names, or spell the start of one. */
+function matchesNames(names: readonly string[], text: string): boolean {
+  const terms = searchable(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  if (terms.length === 0) return false;
+  const folded = names.map(searchable);
+  const words = folded.flatMap((name) => name.split(/[^\p{L}\p{N}]+/u).filter(Boolean));
   return terms.every(
     (term) =>
       words.some((word) => word.startsWith(term)) ||
       // A query typed with its own spacing ("deepmind", "1x") still finds
       // the name it spells.
-      joined.some((name) => name.replace(/[^\p{L}\p{N}]+/gu, '').startsWith(term)),
+      folded.some((name) => name.replace(/[^\p{L}\p{N}]+/gu, '').startsWith(term)),
+  );
+}
+
+/** The parts of a query between its commas. A query of only commas has none. */
+function queryParts(query: string): string[] {
+  return query.split(',').map((part) => part.trim()).filter((part) => /[\p{L}\p{N}]/u.test(part));
+}
+
+/** Whether the query names the company itself, not one of its investors. */
+export function matchesCompanyName(company: Company, query: string): boolean {
+  const names = [company.name, ...company.aka];
+  return queryParts(query).some((part) => matchesNames(names, part));
+}
+
+/**
+ * Text search: every word of the query must start a word of the company's
+ * name, of one of its other names or of one lead investor, so "robo" finds
+ * "Rainbow Robotics" and "b capital" finds Apptronik without "ai" matching
+ * every name that merely contains the letters. A comma separates searches:
+ * "figure, 1x" finds both companies.
+ */
+export function matchesQuery(company: Company, query: string): boolean {
+  const parts = queryParts(query);
+  if (parts.length === 0) return true;
+  if (matchesCompanyName(company, query)) return true;
+  return (company.latestRound?.leadInvestors ?? []).some((investor) =>
+    parts.some((part) => matchesNames([investor], part)),
   );
 }
 
@@ -255,9 +285,6 @@ function matchesFilters(company: Company, filters: MarketMapFilters): boolean {
     return false;
   }
   if (filters.openSource === 'no' && company.openSource.length > 0) {
-    return false;
-  }
-  if (filters.confidence && company.confidence !== filters.confidence) {
     return false;
   }
   return true;
@@ -313,6 +340,63 @@ export function approachOptions(companies: readonly Company[]): string[] {
   return [...values].sort();
 }
 
+/** Companies an approach needs before the filter lists it: below this it names a company, not a group. */
+export const APPROACH_MIN_COMPANIES = 3;
+
+/** The approaches several companies share, plus the one a link already chose. */
+export function sharedApproachOptions(
+  companies: readonly Company[],
+  chosen: string | null = null,
+): string[] {
+  return approachOptions(companies).filter(
+    (value) =>
+      value === chosen ||
+      companies.filter((company) => company.approach.includes(value)).length >= APPROACH_MIN_COMPANIES,
+  );
+}
+
+/**
+ * What the company does: its description up to the first full stop or
+ * semicolon. The company's news follows there, and dates faster than a row.
+ */
+export function companyWork(description: string): string {
+  return description.split(/;|\.(?:\s|$)/, 1)[0];
+}
+
+function sortValue(company: Company, key: TableSortKey): string | number | null {
+  switch (key) {
+    case 'name':
+      return companyShortName(company.name);
+    case 'place':
+      return `${countryName(company.hq.country)} ${company.hq.city ?? '\uffff'}`;
+    case 'round':
+      return company.latestRound?.date ?? null;
+    case 'amount':
+      return companyFigure(company, 'round.amountUsd')?.usd ?? null;
+    case 'valuation':
+      return companyFigure(company, 'round.valuationUsd')?.usd ?? null;
+  }
+}
+
+/**
+ * The table's order. A company without the value goes last whichever way the
+ * column runs, and equal values keep the names A to Z. A figure stated in
+ * another currency takes its place by its dollar value at the recorded rate.
+ */
+export function sortCompanies(companies: readonly Company[], sort: TableSort): Company[] {
+  const byName = (a: Company, b: Company) =>
+    companyShortName(a.name).localeCompare(companyShortName(b.name), 'en', { sensitivity: 'base' });
+  return [...companies].sort((a, b) => {
+    const [x, y] = [sortValue(a, sort.key), sortValue(b, sort.key)];
+    if (x === null || y === null) return x === y ? byName(a, b) : x === null ? 1 : -1;
+    const order =
+      typeof x === 'number' && typeof y === 'number'
+        ? x - y
+        : String(x).localeCompare(String(y), 'en', { sensitivity: 'base' });
+    return order === 0 ? byName(a, b) : sort.descending ? -order : order;
+  });
+}
+
 function isSegment(value: string): value is MarketMapSegment {
   return (SEGMENT_ORDER as readonly string[]).includes(value);
 }
@@ -325,8 +409,11 @@ function isStatus(value: string): value is StatusFilter {
   return (STATUS_FILTERS as readonly string[]).includes(value);
 }
 
-function isConfidence(value: string): value is ConfidenceFilter {
-  return (CONFIDENCE_LEVELS as readonly string[]).includes(value);
+function parseSort(value: string | null): TableSort {
+  const [, key, direction] = /^([a-z]+)-(asc|desc)$/.exec(value ?? '') ?? [];
+  return (TABLE_SORT_KEYS as readonly string[]).includes(key)
+    ? { key: key as TableSortKey, descending: direction === 'desc' }
+    : DEFAULT_TABLE_SORT;
 }
 
 function isOpenSource(value: string): value is OpenSourceFilter {
@@ -343,6 +430,7 @@ export function normalizeQuery(raw: string | null | undefined): string | null {
 export function parseMarketMapSearch(
   search: string,
   companies: readonly Company[],
+  defaultView: MarketMapViewId = DEFAULT_MARKET_MAP_VIEW,
 ): ParsedMarketMapSearch {
   const params = new URLSearchParams(
     search.startsWith('?') ? search.slice(1) : search,
@@ -383,13 +471,10 @@ export function parseMarketMapSearch(
   const openSource = params.get('openSource');
   if (openSource && isOpenSource(openSource)) filters.openSource = openSource;
 
-  const confidence = params.get('confidence');
-  if (confidence && isConfidence(confidence)) filters.confidence = confidence;
-
   const viewRaw = params.get('view');
-  const view = viewRaw && isView(viewRaw) ? viewRaw : DEFAULT_MARKET_MAP_VIEW;
+  const view = viewRaw && isView(viewRaw) ? viewRaw : defaultView;
 
-  return { view, filters };
+  return { view, filters, sort: parseSort(params.get('sort')) };
 }
 
 /**
@@ -439,19 +524,15 @@ export function relaxFiltersForCompany(
           : company.openSource.length === 0
             ? 'no'
             : null,
-    confidence:
-      filters.confidence !== null &&
-      company.confidence === filters.confidence
-        ? filters.confidence
-        : null,
   };
 }
 
 export function serializeMarketMapSearch(
-  parsed: ParsedMarketMapSearch,
+  parsed: Omit<ParsedMarketMapSearch, 'sort'> & { sort?: TableSort },
+  defaultView: MarketMapViewId = DEFAULT_MARKET_MAP_VIEW,
 ): string {
   const params = new URLSearchParams();
-  const { filters, view } = parsed;
+  const { filters, view, sort = DEFAULT_TABLE_SORT } = parsed;
   if (filters.segment) params.set('segment', filters.segment);
   if (filters.query) params.set('q', filters.query);
   if (filters.subSegment) params.set('subSegment', filters.subSegment);
@@ -459,8 +540,10 @@ export function serializeMarketMapSearch(
   if (filters.status) params.set('status', filters.status);
   if (filters.approach) params.set('approach', filters.approach);
   if (filters.openSource) params.set('openSource', filters.openSource);
-  if (filters.confidence) params.set('confidence', filters.confidence);
-  if (view !== DEFAULT_MARKET_MAP_VIEW) params.set('view', view);
+  if (view !== defaultView) params.set('view', view);
+  if (sort.key !== DEFAULT_TABLE_SORT.key || sort.descending !== DEFAULT_TABLE_SORT.descending) {
+    params.set('sort', `${sort.key}-${sort.descending ? 'desc' : 'asc'}`);
+  }
   return params.toString();
 }
 
@@ -625,7 +708,9 @@ export function timelineEvents(
       asOf: source.asOf,
       typeAbsent: round.type === null ? absentFigure(company, 'round.type') : null,
       amountAbsent:
-        round.amountUsd === null ? absentFigure(company, 'round.amountUsd') : null,
+        round.amountUsd === null
+          ? (companyFigure(company, 'round.amountUsd')?.text ?? absentFigure(company, 'round.amountUsd'))
+          : null,
     });
   }
   return events.sort((a, b) => {

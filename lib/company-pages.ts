@@ -14,11 +14,11 @@ import type { CompanyBrief } from '../data/schemas/company-brief.ts';
 import type { Company } from '../data/schemas/company.ts';
 import { companyShortName } from './market-map.ts';
 
-/** The hub that lists every company page. */
+/** The hub that lists every company on the market map, with a link to each company page. */
 export const COMPANIES_PATH = '/companies/';
-export const COMPANIES_TITLE = 'Robotics company profiles';
+export const COMPANIES_TITLE = 'Robotics companies';
 /** What a link to the hub says: the section row, the footer and the line above a company's name. */
-export const COMPANIES_LABEL = 'Company profiles';
+export const COMPANIES_LABEL = 'Companies';
 
 /** A company page's route: /companies/<slug>/. */
 export function companyPagePath(slug: string): `/companies/${string}/` {

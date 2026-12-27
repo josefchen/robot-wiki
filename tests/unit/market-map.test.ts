@@ -1,9 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { COMPANIES } from '@/data/companies';
-import { formatReportedUsd, marketTileFact } from '@/components/market-map/funding-values';
+import { marketTileFact } from '@/components/market-map/funding-values';
+import { companyFigure, formatReportedUsd, statedShort, statedText } from '@/lib/company-figures';
 import {
+  APPROACH_MIN_COMPANIES,
   DEFAULT_MARKET_MAP_FILTERS,
+  DEFAULT_TABLE_SORT,
+  MARKET_MAP_QUERY_MAX,
   SEGMENT_ORDER,
+  approachOptions,
   bubblePoints,
   companyShortName,
   countryOptions,
@@ -12,12 +17,15 @@ import {
   formatUsd,
   hasActiveFilters,
   companyInitials,
+  matchesCompanyName,
   matchesQuery,
   normalizeQuery,
   parseMarketMapSearch,
   planMapColumns,
   relaxFiltersForCompany,
   roundSource,
+  sharedApproachOptions,
+  sortCompanies,
   stepTile,
   tileFact,
   type MapTileBox,
@@ -26,6 +34,7 @@ import {
   timelineEvents,
   unknownFigure,
   type MarketMapFilters,
+  type TableSortKey,
 } from '@/lib/market-map';
 
 /**
@@ -64,7 +73,7 @@ describe('filterCompanies', () => {
     expect(rows.every((row) => row.hq.country === 'US')).toBe(true);
   });
 
-  it('intersects segment, country, and confidence', () => {
+  it('intersects segment, country, and status', () => {
     const humanoidsUs = filterCompanies(
       COMPANIES,
       filters({ segment: 'humanoids', country: 'US' }),
@@ -79,16 +88,15 @@ describe('filterCompanies', () => {
       ),
     ).toBe(true);
 
-    const high = filterCompanies(
+    const unlisted = filterCompanies(
       COMPANIES,
-      filters({ segment: 'humanoids', country: 'US', confidence: 'high' }),
+      filters({ segment: 'humanoids', country: 'US', status: 'private' }),
     );
-    expect(high).toHaveLength(
-      humanoidsUs.filter((company) => company.confidence === 'high').length,
+    expect(unlisted).toHaveLength(
+      humanoidsUs.filter((company) => company.status === 'private').length,
     );
-    expect(high.map((row) => row.id)).toContain('persona-ai');
-    expect(high.every((row) => row.confidence === 'high')).toBe(true);
-    expect(high.length).toBeLessThan(humanoidsUs.length);
+    expect(unlisted.map((row) => row.id)).toContain('persona-ai');
+    expect(unlisted.length).toBeLessThan(humanoidsUs.length);
   });
 
   it('filters acquired and shut-down statuses truthfully', () => {
@@ -176,7 +184,7 @@ describe('dependent facets', () => {
 describe('URL search params', () => {
   it('round-trips filters and view through the query string', () => {
     const parsed = parseMarketMapSearch(
-      '?segment=humanoids&country=US&confidence=high&view=bubble',
+      '?segment=humanoids&country=US&openSource=yes&view=bubble',
       COMPANIES,
     );
     expect(parsed.view).toBe('bubble');
@@ -184,11 +192,11 @@ describe('URL search params', () => {
       filters({
         segment: 'humanoids',
         country: 'US',
-        confidence: 'high',
+        openSource: 'yes',
       }),
     );
     expect(serializeMarketMapSearch(parsed)).toBe(
-      'segment=humanoids&country=US&confidence=high&view=bubble',
+      'segment=humanoids&country=US&openSource=yes&view=bubble',
     );
   });
 
@@ -213,7 +221,7 @@ describe('URL search params', () => {
 
 describe('data-derived param validation', () => {
   // subSegment, country, and approach values are free-form strings drawn
-  // from the dataset, unlike the enum-like segment/status/confidence. A
+  // from the dataset, unlike the enum-like segment and status. A
   // hand-edited or stale URL must not put the page into a filter state
   // that matches nothing: unknown values are dropped, valid siblings
   // still apply, the way a wiki URL should degrade.
@@ -266,11 +274,11 @@ describe('data-derived param validation', () => {
 
   it('drops every unknown data-derived value while valid siblings survive', () => {
     const parsed = parseMarketMapSearch(
-      '?subSegment=bogus&country=XX&approach=bogus&status=public&confidence=low',
+      '?subSegment=bogus&country=XX&approach=bogus&status=public&openSource=no',
       COMPANIES,
     );
     expect(parsed.filters).toEqual(
-      filters({ status: 'public', confidence: 'low' }),
+      filters({ status: 'public', openSource: 'no' }),
     );
   });
 });
@@ -299,7 +307,6 @@ describe('relaxFiltersForCompany', () => {
         status: 'ipo',
         approach: 'rtk',
         openSource: 'yes',
-        confidence: 'low',
       }),
       figure,
     );
@@ -309,7 +316,7 @@ describe('relaxFiltersForCompany', () => {
 
   it('always yields a filter set that includes the named company', () => {
     const combinations: MarketMapFilters[] = [
-      filters({ country: 'US', confidence: 'high' }),
+      filters({ country: 'US', status: 'private' }),
       filters({ segment: 'humanoids', openSource: 'no' }),
       filters({ subSegment: 'research-humanoids', status: 'public' }),
     ];
@@ -414,7 +421,7 @@ describe('timelineEvents', () => {
     // cards carry as caveats instead of printing them as exact figures.
     expect(byId['figure-ai']).toMatchObject({
       amountUsd: null,
-      amountAbsent: unknownFigure(),
+      amountAbsent: 'over $1B',
       valuationUsd: 39_000_000_000,
       type: 'Series C',
       date: '2025-09-16',
@@ -590,7 +597,7 @@ describe('name search (the q param)', () => {
     expect(parsed.filters).toEqual(filters({ segment: 'humanoids', query: 'Boston dyn' }));
     expect(serializeMarketMapSearch(parsed)).toBe('segment=humanoids&q=Boston+dyn');
     expect(parseMarketMapSearch('?q=%20%20', COMPANIES).filters).toEqual(DEFAULT_MARKET_MAP_FILTERS);
-    expect(normalizeQuery('x'.repeat(200))).toHaveLength(60);
+    expect(normalizeQuery('x'.repeat(200))).toHaveLength(MARKET_MAP_QUERY_MAX);
     expect(normalizeQuery(null)).toBeNull();
   });
 
@@ -602,6 +609,110 @@ describe('name search (the q param)', () => {
     expect(relaxFiltersForCompany(filters({ query: 'agility' }), figure)).toEqual(
       DEFAULT_MARKET_MAP_FILTERS,
     );
+  });
+});
+
+describe('search by investor and by several names', () => {
+  const ids = (query: string) => filterCompanies(COMPANIES, filters({ query })).map((company) => company.id);
+  const byId = (id: string) => COMPANIES.find((company) => company.id === id)!;
+
+  it('finds a company by a lead investor, and says it was not the name', () => {
+    expect(ids('B Capital')).toContain('apptronik');
+    expect(ids('b capital')).toEqual(ids('B Capital'));
+    expect(matchesCompanyName(byId('apptronik'), 'B Capital')).toBe(false);
+    expect(matchesCompanyName(byId('apptronik'), 'appt')).toBe(true);
+    // Both words must belong to one investor: "SoftBank Google" is nobody.
+    expect(ids('softbank google')).toEqual([]);
+  });
+
+  it('sets the companies between commas side by side', () => {
+    expect(ids('figure, 1x, apptronik').sort()).toEqual(['1x-technologies', 'apptronik', 'figure-ai']);
+    // An unfinished list keeps what it has so far.
+    expect(ids('figure,')).toEqual(ids('figure'));
+    expect(ids(' , ')).toHaveLength(COMPANIES.length);
+  });
+
+  it('lists only the approaches several companies share, and one a link chose', () => {
+    const shared = sharedApproachOptions(COMPANIES);
+    expect(shared.length).toBeLessThan(approachOptions(COMPANIES).length / 2);
+    for (const value of shared) {
+      expect(COMPANIES.filter((company) => company.approach.includes(value)).length).toBeGreaterThanOrEqual(
+        APPROACH_MIN_COMPANIES,
+      );
+    }
+    expect(shared).not.toContain('helix');
+    expect(sharedApproachOptions(COMPANIES, 'helix')).toContain('helix');
+  });
+});
+
+describe('the table order', () => {
+  it('lives in the URL, and a page can open on its own view', () => {
+    const parsed = parseMarketMapSearch('?sort=valuation-desc', COMPANIES, 'table');
+    expect(parsed).toMatchObject({ view: 'table', sort: { key: 'valuation', descending: true } });
+    expect(serializeMarketMapSearch(parsed, 'table')).toBe('sort=valuation-desc');
+    expect(serializeMarketMapSearch(parsed)).toBe('view=table&sort=valuation-desc');
+    for (const bad of ['?sort=price-desc', '?sort=valuation', '?sort=valuation-up', '']) {
+      expect(parseMarketMapSearch(bad, COMPANIES).sort).toEqual(DEFAULT_TABLE_SORT);
+    }
+  });
+
+  it('puts a company without the value last both ways, and ties A to Z', () => {
+    for (const key of ['round', 'amount', 'valuation'] as TableSortKey[]) {
+      const known = (company: (typeof COMPANIES)[number]) =>
+        key === 'round'
+          ? company.latestRound?.date != null
+          : companyFigure(company, key === 'amount' ? 'round.amountUsd' : 'round.valuationUsd') !== null;
+      for (const descending of [true, false]) {
+        const order = sortCompanies(COMPANIES, { key, descending }).map(known);
+        expect(order.indexOf(false), `${key} ${descending}`).toBe(COMPANIES.filter(known).length);
+      }
+      const unknown = sortCompanies(COMPANIES, { key, descending: true }).filter((company) => !known(company));
+      const names = unknown.map((company) => companyShortName(company.name));
+      expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' })));
+    }
+  });
+
+  it('orders a figure in yuan by its value in dollars, among exact dollar figures', () => {
+    const order = sortCompanies(COMPANIES, { key: 'valuation', descending: true }).map((company) => company.id);
+    // About $2.2B: below Generalist's $3B, above EngineAI's $1.5B.
+    expect(order.indexOf('astribot')).toBeGreaterThan(order.indexOf('generalist-ai'));
+    expect(order.indexOf('astribot')).toBeLessThan(order.indexOf('engineai'));
+  });
+});
+
+describe('figures a source states without an exact dollar value', () => {
+  const byId = (id: string) => COMPANIES.find((company) => company.id === id)!;
+  const url = 'https://example.com/a';
+
+  it('prints the bound the source gives', () => {
+    expect(statedText({ bound: 'over', amount: 1_000_000_000, currency: 'USD', sourceUrl: url })).toBe('over $1B');
+    expect(statedText({ bound: 'nearly', amount: 800_000_000, currency: 'CNY', sourceUrl: url })).toBe('nearly CNY 800M');
+    expect(statedText({ bound: 'exact', amount: 50_000_000, currency: 'USD', withDebt: true, sourceUrl: url })).toBe('$50M with debt');
+    expect(statedShort({ bound: 'over', amount: 1_000_000_000, currency: 'USD', sourceUrl: url })).toBe('$1B+');
+    expect(statedShort({ bound: 'up to', amount: 1_400_000_000, currency: 'USD', sourceUrl: url })).toBe('≤$1.4B');
+    expect(statedShort({ bound: 'nearly', amount: 150_000_000, currency: 'USD', sourceUrl: url })).toBe('≈$150M');
+  });
+
+  it('fills a tile and a figure that would read as unknown, and leaves the dollar field empty', () => {
+    const figure = byId('figure-ai');
+    expect(figure.latestRound!.amountUsd).toBeNull();
+    expect(companyFigure(figure, 'round.amountUsd')).toEqual({ text: 'over $1B', usd: 1_000_000_000 });
+    expect(marketTileFact(figure)).toEqual({ kind: 'round', text: '$1B+', label: 'latest round over $1B, Series C' });
+    expect(companyFigure(byId('covariant'), 'round.amountUsd')).toBeNull();
+  });
+
+  it('is said by the caveat beside it in every record', () => {
+    const words = { exact: '', over: '(?:over|more than|exceeded|exceeds|passed)', nearly: '(?:nearly|close to)', about: 'about', 'up to': 'up to' };
+    let checked = 0;
+    for (const company of COMPANIES) {
+      for (const stated of Object.values(company.stated ?? {})) {
+        const unit = stated.amount >= 1e9 ? [stated.amount / 1e9, '(?:B| ?billion)'] : [stated.amount / 1e6, '(?:M| ?million)'];
+        const pattern = new RegExp(`${words[stated.bound]}\\s*(?:RMB ?|US)?\\$?${String(unit[0]).replace('.', '\\.')}${unit[1]}`, 'i');
+        expect(company.latestRound!.caveat!.text, company.id).toMatch(pattern);
+        checked += 1;
+      }
+    }
+    expect(checked).toBeGreaterThan(20);
   });
 });
 

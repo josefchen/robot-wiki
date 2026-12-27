@@ -20,7 +20,7 @@ const COMPANY_COUNT = COMPANIES.length;
 const countWhere = (keep: (company: Company) => boolean) => COMPANIES.filter(keep).length;
 const HUMANOIDS = countWhere((c) => c.segment === 'humanoids');
 const US_HUMANOIDS = countWhere((c) => c.segment === 'humanoids' && c.hq.country === 'US');
-const US_HUMANOIDS_HIGH = countWhere((c) => c.segment === 'humanoids' && c.hq.country === 'US' && c.confidence === 'high');
+const US_HUMANOIDS_PRIVATE = countWhere((c) => c.segment === 'humanoids' && c.hq.country === 'US' && c.status === 'private');
 const of = (shown: number) => `${shown} of ${COMPANY_COUNT} companies`;
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -149,10 +149,10 @@ describe('MarketMap', () => {
     }
     // A tile names its company and its one fact for a screen reader.
     expect(tile('skild-ai')).toHaveAccessibleName('Skild AI, latest round $1.4B, Series C');
-    // Since the 2026-10-19 field audit Figure's round has no exact amount
-    // (its source says it "exceeds $1B") and Covariant is private (Amazon
+    // Figure's source says its round "exceeds $1B", so the tile gives that
+    // bound. Covariant is private (Amazon
     // hired its founders and licensed its models without buying it).
-    expect(tile('figure-ai')).toHaveAccessibleName('Figure AI, latest round amount not disclosed');
+    expect(tile('figure-ai')).toHaveAccessibleName('Figure AI, latest round over $1B, Series C');
     expect(tile('covariant')).toHaveAccessibleName('Covariant, latest round amount not disclosed');
     expect(tile('boston-dynamics')).toHaveAccessibleName('Boston Dynamics, acquired');
     // Since the 2026-10-20 field audit CMR Surgical's latest round is
@@ -166,7 +166,7 @@ describe('MarketMap', () => {
     expect(tile('farm-ng')).toHaveAccessibleName('Farm-ng, acquired');
   }, TIMEOUT);
 
-  it('exposes all seven filter dimensions, a name search and the three views', async () => {
+  it('exposes all six filter dimensions, a search and the four views', async () => {
     const user = userEvent.setup();
     // A one-segment subset keeps the render cheap; the controls are the
     // same for any population.
@@ -179,17 +179,16 @@ describe('MarketMap', () => {
     // "All" plus the six segments.
     expect(segments).toHaveLength(7);
     expect(segments[0]).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('searchbox', { name: 'Search companies by name' })).toBeInTheDocument();
+    expect(screen.getByRole('searchbox', { name: 'Company or lead investor' })).toBeInTheDocument();
     const more = screen.getByRole('button', { name: /More filters/ });
     expect(more).toHaveAttribute('aria-expanded', 'false');
     await openMoreFilters(user);
     expect(more).toHaveAttribute('aria-expanded', 'true');
-    for (const label of ['Sub-segment', 'Country', 'Stage / status', 'Approach', 'Open source', 'Confidence']) {
+    for (const label of ['Sub-segment', 'Country', 'Stage / status', 'Approach', 'Open source']) {
       expect(screen.getByLabelText(label)).toBeVisible();
     }
     expect(screen.getByRole('button', { name: 'Grid' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('button', { name: 'Bubble' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Timeline' })).toBeInTheDocument();
+    for (const name of ['Table', 'Bubble', 'Timeline']) expect(screen.getByRole('button', { name })).toBeInTheDocument();
     const status = screen.getByLabelText('Stage / status');
     for (const option of ['Private', 'Public', 'Acquired', 'IPO', 'Shut down']) {
       expect(status).toHaveTextContent(option);
@@ -211,11 +210,11 @@ describe('MarketMap', () => {
     await user.selectOptions(screen.getByLabelText('Country'), 'US');
     expect(screen.getByText(of(US_HUMANOIDS))).toBeInTheDocument();
     expect(tiles()).toHaveLength(US_HUMANOIDS);
-    await user.selectOptions(screen.getByLabelText('Confidence'), 'high');
-    expect(screen.getByText(of(US_HUMANOIDS_HIGH))).toBeInTheDocument();
-    // Segment counts follow the other filters: the US humanoids at high
-    // confidence, and the tab says so before it is chosen.
-    expect(segmentTab(/^Humanoids/)).toHaveTextContent(String(US_HUMANOIDS_HIGH));
+    await user.selectOptions(screen.getByLabelText('Stage / status'), 'private');
+    expect(screen.getByText(of(US_HUMANOIDS_PRIVATE))).toBeInTheDocument();
+    // Segment counts follow the other filters: the private US
+    // humanoids, and the tab says so before it is chosen.
+    expect(segmentTab(/^Humanoids/)).toHaveTextContent(String(US_HUMANOIDS_PRIVATE));
     // Choosing the active segment again returns to all segments.
     await user.click(segmentTab(/^Humanoids/));
     expect(segmentTab(/^All/)).toHaveAttribute('aria-pressed', 'true');
@@ -224,7 +223,7 @@ describe('MarketMap', () => {
   it('searches names and writes the query into the URL', async () => {
     const user = userEvent.setup();
     render(<MarketMap companies={COMPANIES} />);
-    const search = screen.getByRole('searchbox', { name: 'Search companies by name' });
+    const search = screen.getByRole('searchbox', { name: 'Company or lead investor' });
     await user.type(search, 'dyn');
     expect(screen.getByText(of(3))).toBeInTheDocument();
     expect(tiles().map((el) => el.dataset.mapTile).sort()).toEqual([
@@ -274,7 +273,6 @@ describe('MarketMap', () => {
     );
     expect(field('valuation')).toHaveTextContent('$11.5B');
     expect(field('status')).toHaveTextContent(companyStatusLabel(record));
-    expect(field('confidence')).toHaveTextContent(record.confidence);
     // The sheet links each source once, in its Sources list.
     for (const source of record.sources) {
       expect(within(pi).getAllByRole('link', { name: new RegExp(escapeRegExp(source.title)) }), source.url)
@@ -298,39 +296,15 @@ describe('MarketMap', () => {
     expect(tile('physical-intelligence')).toHaveAttribute('aria-expanded', 'false');
   }, TIMEOUT);
 
-  it('shows every record\'s confidence as a labelled sheet row, a planted low tier included', async () => {
-    // Every record's sheet names its own tier, by text.
-    const tiers = new Set<string>();
-    for (const company of COMPANIES) {
-      const { container, unmount } = render(
-        <CompanyDetail company={company} headingId="detail" onClose={() => {}} />,
-      );
-      const row = container.querySelector('[data-field="confidence"]');
-      expect(row?.previousElementSibling).toHaveTextContent(/^Confidence$/);
-      expect(row).toHaveTextContent(new RegExp(`^${company.confidence}$`));
-      tiers.add(row!.textContent!);
-      unmount();
-    }
-    // This revision has no low record, so the low
-    // tier is proven by a planted one, opened through the map like any other.
-    expect([...tiers].sort()).toEqual(['high', 'medium']);
-    const planted: Company = { ...COMPANIES.find((x) => x.id === 'clone-robotics')!, confidence: 'low' };
+  it('sends a listed company to its market value, and no other', async () => {
     const user = userEvent.setup();
-    render(
-      <MarketMap companies={COMPANIES.map((company) => (company.id === planted.id ? planted : company))} />,
-    );
-    await user.click(tile('clone-robotics'));
-    const low = sheet('Clone Robotics').querySelector('[data-field="confidence"]');
-    expect(low?.previousElementSibling).toHaveTextContent(/^Confidence$/);
-    expect(low).toHaveTextContent(/^low$/);
-    await user.click(tile('physical-intelligence'));
-    expect(sheet('Physical Intelligence').querySelector('[data-field="confidence"]')).toHaveTextContent(
-      new RegExp(`^${COMPANIES.find((x) => x.id === 'physical-intelligence')!.confidence}$`),
-    );
-    await user.click(tile('1x-technologies'));
-    expect(sheet('1X Technologies').querySelector('[data-field="confidence"]')).toHaveTextContent(
-      new RegExp(`^${COMPANIES.find((x) => x.id === '1x-technologies')!.confidence}$`),
-    );
+    render(<MarketMap companies={COMPANIES} listed={['unitree-robotics']} />);
+    await user.click(tile('unitree-robotics'));
+    const value = sheet('Unitree Robotics').querySelector('[data-field="market-value"] a');
+    // next/link drops the trailing slash outside the app's config.
+    expect(value!.getAttribute('href')).toMatch(/^\/market-map\/public\/?#listed-companies$/);
+    await user.click(tile('figure-ai'));
+    expect(sheet('Figure AI').querySelector('[data-field="market-value"]')).toBeNull();
   }, TIMEOUT);
 
   it('dates round figures by the round source, not the first source', async () => {
@@ -444,10 +418,9 @@ describe('MarketMap', () => {
     render(<MarketMap companies={COMPANIES} />);
     await user.click(tile('figure-ai'));
     const figure = sheet('Figure AI');
-    // The floor the source states is visible next to the undisclosed
-    // amount, never silently dropped, and it names the page it came from,
-    // which the sheet's Sources list links.
-    expect(figure.querySelector('[data-field="amount"]')).toHaveTextContent('not disclosed');
+    // The floor the source states stands in the amount's place, and the
+    // caveat names the page it came from, which the Sources list links.
+    expect(figure.querySelector('[data-field="amount"]')).toHaveTextContent('over $1B');
     const caveat = figure.querySelector('[data-round-caveat]') as HTMLElement;
     expect(caveat).toHaveTextContent(
       'Caveat: Figure says the Series C exceeded $1B; it gives no exact amount. Source:',
@@ -587,7 +560,7 @@ describe('MarketMap', () => {
     await user.click(tile('figure-ai'));
     expect(sheet('Figure AI')).toBeInTheDocument();
     // Escape inside a field keeps its own meaning.
-    fireEvent.keyDown(screen.getByRole('searchbox', { name: 'Search companies by name' }), {
+    fireEvent.keyDown(screen.getByRole('searchbox', { name: 'Company or lead investor' }), {
       key: 'Escape',
     });
     expect(sheet('Figure AI')).toBeInTheDocument();
@@ -642,7 +615,7 @@ describe('MarketMap', () => {
     // Figure's amount and Skild's valuation have been floors, not figures,
     // since the 2026-10-19 field audit, so neither prints as exact.
     const figureEvent = screen.getByText('Figure AI').closest('[data-company-id="figure-ai"]');
-    expect(figureEvent).toHaveTextContent('not disclosed at $39B');
+    expect(figureEvent).toHaveTextContent('over $1B at $39B');
     const skildEvent = screen.getByText('Skild AI').closest('[data-company-id="skild-ai"]');
     expect(skildEvent).toHaveTextContent('$1.4B');
     expect(skildEvent).not.toHaveTextContent(/ at \$/);
@@ -678,8 +651,8 @@ describe('MarketMap', () => {
   it('names the search in the empty state', async () => {
     const user = userEvent.setup();
     render(<MarketMap companies={COMPANIES} />);
-    await user.type(screen.getByRole('searchbox', { name: 'Search companies by name' }), 'zzz');
-    expect(emptyState()).toHaveTextContent('No company name starts with "zzz".');
+    await user.type(screen.getByRole('searchbox', { name: 'Company or lead investor' }), 'zzz');
+    expect(emptyState()).toHaveTextContent('No company and no lead investor of one starts with "zzz".');
   }, TIMEOUT);
 
   it('hands focus to the All tab when Clear filters removes itself', async () => {
@@ -699,12 +672,12 @@ describe('MarketMap', () => {
   it('hands focus to the All tab from the empty state\'s Clear filters', async () => {
     const user = userEvent.setup();
     render(<MarketMap companies={COMPANIES} />);
-    await user.type(screen.getByRole('searchbox', { name: 'Search companies by name' }), 'zzz');
+    await user.type(screen.getByRole('searchbox', { name: 'Company or lead investor' }), 'zzz');
     within(emptyState()).getByRole('button', { name: 'Clear filters' }).focus();
     await user.keyboard('{Enter}');
     expect(screen.getByText(of(COMPANY_COUNT))).toBeInTheDocument();
     expect(document.querySelector('[data-market-map-empty]')).toBeNull();
-    expect(screen.getByRole('searchbox', { name: 'Search companies by name' })).toHaveValue('');
+    expect(screen.getByRole('searchbox', { name: 'Company or lead investor' })).toHaveValue('');
     expect(segmentTab(/^All/)).toHaveFocus();
   }, TIMEOUT);
 

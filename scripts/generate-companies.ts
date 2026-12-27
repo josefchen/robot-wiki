@@ -14,6 +14,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   ABSENT_FIELDS,
+  STATED_FIELDS,
   companySchema,
   type Company,
 } from '../data/schemas/company.ts';
@@ -57,6 +58,7 @@ const ROUND_KEYS = [
 const SOURCE_KEYS = ['url', 'title', 'asOf'] as const;
 const CAVEAT_KEYS = ['text', 'sourceUrls'] as const;
 const ABSENCE_KEYS = ['state', 'basis'] as const;
+const STATED_KEYS = ['bound', 'amount', 'currency', 'withDebt', 'sourceUrl'] as const;
 
 function fail(message: string): never {
   console.error(`generate:companies: FAILED — ${message}`);
@@ -130,6 +132,9 @@ function emitValue(value: unknown, level: number): string {
     if ('state' in record) {
       return emitObject(record, ABSENCE_KEYS, level, ['basis']);
     }
+    if ('bound' in record) {
+      return emitObject(record, STATED_KEYS, level, ['withDebt']);
+    }
     fail(`unrecognised object shape: ${Object.keys(record).join(',')}`);
   }
   fail(`unsupported value type: ${typeof value}`);
@@ -153,10 +158,18 @@ function emitAbsent(absent: Company['absent'], level: number): string {
     (key) => !(ABSENT_FIELDS as readonly string[]).includes(key),
   );
   if (unknownKeys.length > 0) fail(`unknown absent field(s): ${unknownKeys.join(', ')}`);
-  const lines = ABSENT_FIELDS.filter((field) => absent[field]).map(
-    (field) =>
-      `${indent(level + 1)}${emitString(field)}: ${emitValue(absent[field], level + 1)},`,
-  );
+  return emitByField(ABSENT_FIELDS, absent, level);
+}
+
+/** A map keyed by dotted field names, in the order the fields are declared. */
+function emitByField<Field extends string>(
+  fields: readonly Field[],
+  record: Partial<Record<Field, unknown>>,
+  level: number,
+): string {
+  const lines = fields
+    .filter((field) => record[field])
+    .map((field) => `${indent(level + 1)}${emitString(field)}: ${emitValue(record[field], level + 1)},`);
   return lines.length === 0 ? '{}' : `{\n${lines.join('\n')}\n${indent(level)}}`;
 }
 
@@ -169,6 +182,9 @@ function emitCompany(company: Company, level: number): string {
         : emitValue(company[key], level + 1);
     return `${indent(level + 1)}${key}: ${value},`;
   });
+  if (company.stated) {
+    lines.push(`${indent(level + 1)}stated: ${emitByField(STATED_FIELDS, company.stated, level + 1)},`);
+  }
   return `{\n${lines.join('\n')}\n${indent(level)}}`;
 }
 

@@ -123,7 +123,7 @@ test.describe('market map visualization', () => {
     const section = page.getByRole('navigation', { name: 'Market' });
     await expect(section.locator('[aria-current="page"]')).toHaveText('Market map');
     await expect(section.getByRole('link')).toHaveCount(3);
-    await expect(section.getByRole('link', { name: 'Company profiles' })).toHaveAttribute('href', '/companies/');
+    await expect(section.getByRole('link', { name: 'Companies', exact: true })).toHaveAttribute('href', '/companies/');
     await expect(section.getByRole('link', { name: 'Public companies' })).toHaveAttribute(
       'href',
       '/market-map/public/',
@@ -179,31 +179,24 @@ test.describe('market map visualization', () => {
 
     await openMoreFilters(page);
     await page.getByLabel('Country', { exact: true }).selectOption('US');
-    // 6 -> 7 on 2026-10-19 (market-map field audit): 1X Technologies'
-    // headquarters moved from Oslo to California (San Carlos, by its own
-    // about page), so it joins the US humanoids. Its confidence is medium,
-    // so the high count stays 4.
     await expect(page.getByText(`${countWhere((c) => c.segment === 'humanoids' && c.hq.country === 'US')} of ${COMPANY_COUNT} companies`)).toBeVisible();
 
-    await page.getByLabel('Confidence', { exact: true }).selectOption('high');
-    // 4 -> 5 on 2026-10-20 (market-map field audit): Persona AI's confidence
-    // rose to high (its own site, its October 2026 PR Times release and The
-    // AI Insider's POSCO report agree).
-    await expect(page.getByText(`${countWhere((c) => c.segment === 'humanoids' && c.hq.country === 'US' && c.confidence === 'high')} of ${COMPANY_COUNT} companies`)).toBeVisible();
+    await page.getByLabel('Stage / status', { exact: true }).selectOption('private');
+    await expect(page.getByText(`${countWhere((c) => c.segment === 'humanoids' && c.hq.country === 'US' && c.status === 'private')} of ${COMPANY_COUNT} companies`)).toBeVisible();
 
     const filteredUrl = page.url();
     await page.goto(filteredUrl);
-    await expect(page.getByText(`${countWhere((c) => c.segment === 'humanoids' && c.hq.country === 'US' && c.confidence === 'high')} of ${COMPANY_COUNT} companies`)).toBeVisible();
-    await expect(tiles(page)).toHaveCount(countWhere((c) => c.segment === 'humanoids' && c.hq.country === 'US' && c.confidence === 'high'));
+    await expect(page.getByText(`${countWhere((c) => c.segment === 'humanoids' && c.hq.country === 'US' && c.status === 'private')} of ${COMPANY_COUNT} companies`)).toBeVisible();
+    await expect(tiles(page)).toHaveCount(countWhere((c) => c.segment === 'humanoids' && c.hq.country === 'US' && c.status === 'private'));
     // Filters arriving with the URL open the fold that holds them.
     await expect(page.locator('#filter-country')).toHaveValue('US');
 
     await page.getByRole('button', { name: 'Bubble' }).click();
     await expect(page.getByRole('group', { name: /bubble chart/i })).toBeVisible();
-    await expect(page.getByText(`${countWhere((c) => c.segment === 'humanoids' && c.hq.country === 'US' && c.confidence === 'high')} of ${COMPANY_COUNT} companies`)).toBeVisible();
+    await expect(page.getByText(`${countWhere((c) => c.segment === 'humanoids' && c.hq.country === 'US' && c.status === 'private')} of ${COMPANY_COUNT} companies`)).toBeVisible();
 
     await page.getByRole('button', { name: 'Timeline' }).click();
-    await expect(page.getByText(`${countWhere((c) => c.segment === 'humanoids' && c.hq.country === 'US' && c.confidence === 'high')} of ${COMPANY_COUNT} companies`)).toBeVisible();
+    await expect(page.getByText(`${countWhere((c) => c.segment === 'humanoids' && c.hq.country === 'US' && c.status === 'private')} of ${COMPANY_COUNT} companies`)).toBeVisible();
 
     await page.getByRole('button', { name: 'Grid' }).click();
     await page.getByRole('button', { name: 'Clear filters' }).click();
@@ -213,12 +206,12 @@ test.describe('market map visualization', () => {
 
   test('name search narrows the map and lives in the URL', async ({ page }) => {
     await page.goto(ROUTE);
-    await page.getByRole('searchbox', { name: 'Search companies by name' }).fill('dyn');
+    await page.getByRole('searchbox', { name: 'Company or lead investor' }).fill('dyn');
     await expect(page.getByText(`3 of ${COMPANY_COUNT} companies`)).toBeVisible();
     await expect(tiles(page)).toHaveCount(3);
     expect(new URL(page.url()).searchParams.get('q')).toBe('dyn');
     await page.reload();
-    await expect(page.getByRole('searchbox', { name: 'Search companies by name' })).toHaveValue('dyn');
+    await expect(page.getByRole('searchbox', { name: 'Company or lead investor' })).toHaveValue('dyn');
     await expect(tiles(page)).toHaveCount(3);
   });
 
@@ -229,7 +222,7 @@ test.describe('market map visualization', () => {
     page.on('console', (msg) => {
       if (msg.type() === 'error') errors.push(msg.text());
     });
-    await page.goto(`${ROUTE}?segment=bogus&confidence=999`);
+    await page.goto(`${ROUTE}?segment=bogus&status=999`);
     await expect(page.getByText(`${COMPANY_COUNT} of ${COMPANY_COUNT} companies`)).toBeVisible();
     expect(errors).toEqual([]);
   });
@@ -267,7 +260,6 @@ test.describe('market map visualization', () => {
       await expect(pi.locator(`[data-field="${field}"]`)).toHaveText('not disclosed');
     }
     await expect(pi.locator('[data-field="valuation"]')).toHaveText('$11.5B');
-    await expect(pi.locator('[data-field="confidence"]')).toHaveText('medium');
     const roundNote = pi.locator('[data-round-caveat]');
     await expect(roundNote).toContainText('a $600M Series B at $5.6B led by CapitalG');
     await expect(roundNote).toContainText('talks to raise at least $1B at about $20B, not yet closed');
@@ -320,13 +312,12 @@ test.describe('market map visualization', () => {
     // Both anchors lost a floor on 2026-10-19 (market-map field audit):
     // Figure's release says the Series C "exceeds $1B" and TechCrunch says
     // Skild's round "values it at more than $14 billion". Neither floor is
-    // a figure, so the row prints what is stated and each card carries the
-    // floor as a sourced caveat.
+    // a figure, so the row prints the bound in words and each card carries
+    // the floor as a sourced caveat.
     const chefRow = page.locator('[data-timeline-id][data-company-id="chef-robotics"]');
     await expect(chefRow).toContainText('$43.1M');
     const figureRow = page.locator('[data-timeline-id][data-company-id="figure-ai"]');
-    await expect(figureRow).toContainText('not disclosed at $39B');
-    await expect(figureRow).not.toContainText('$1B');
+    await expect(figureRow).toContainText('over $1B at $39B');
     const skildRow = page.locator('[data-timeline-id][data-company-id="skild-ai"]');
     await expect(skildRow).toContainText('$1.4B');
     await expect(skildRow).not.toContainText('$14B');
@@ -492,7 +483,7 @@ test.describe('market map visualization', () => {
     await expect(page.locator('[data-result-count]')).toHaveAttribute('role', 'status');
     await expect(page.locator('[data-result-count]')).toHaveAttribute('aria-live', 'polite');
     // The empty state's own Clear filters keeps focus the same way.
-    await page.getByRole('searchbox', { name: 'Search companies by name' }).fill('zzz');
+    await page.getByRole('searchbox', { name: 'Company or lead investor' }).fill('zzz');
     await expect(page.getByText(`0 of ${COMPANY_COUNT} companies`)).toBeVisible();
     await page
       .locator('[data-market-map-empty]')
@@ -721,5 +712,59 @@ test.describe('market map visualization', () => {
     await expect(page.getByTestId('generalist-downloadable-only')).toHaveText('Downloadable only', {
       useInnerText: true,
     });
+  });
+});
+
+test.describe('the companies table', () => {
+  const COMPANIES_ROUTE = '/companies/';
+  const rows = (page: Page) => page.locator('[data-company-row]');
+
+  test('reads in full without JavaScript', async ({ browser }) => {
+    const page = await browser.newPage({ javaScriptEnabled: false });
+    try {
+      await page.goto(COMPANIES_ROUTE);
+      await expect(rows(page)).toHaveCount(COMPANY_COUNT);
+      await expect(rows(page).last()).toBeVisible();
+      await expect(page.getByRole('link', { name: `Download all ${COMPANY_COUNT} companies (CSV)` })).toHaveAttribute(
+        'href',
+        '/market-map/companies.csv',
+      );
+    } finally {
+      await page.close();
+    }
+  });
+
+  test('sorts, narrows, opens a record and downloads what is left', async ({ page }) => {
+    await page.goto(`${COMPANIES_ROUTE}?segment=humanoids`);
+    const humanoids = countWhere((c) => c.segment === 'humanoids');
+    await expect(rows(page)).toHaveCount(humanoids);
+    await page.getByRole('columnheader', { name: 'Valuation' }).getByRole('button').click();
+    await expect(rows(page).first()).toHaveAttribute('data-company-row', 'figure-ai');
+    expect(new URL(page.url()).search).toBe('?segment=humanoids&sort=valuation-desc');
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: `Download ${humanoids} companies (CSV)` }).click(),
+    ]);
+    expect(download.suggestedFilename()).toBe('robotics-companies.csv');
+    await rows(page).first().getByRole('button', { name: 'Figure AI' }).click();
+    await expect(sheet(page, 'Figure AI')).toBeVisible();
+    await page.goBack();
+    await expect(sheet(page, 'Figure AI')).toHaveCount(0);
+    await expect(rows(page).first().getByRole('button', { name: 'Figure AI' })).toBeFocused();
+  });
+
+  test('stacks its rows on a phone, folds them and sorts from a list', async ({ page }) => {
+    test.slow(); // The accessibility scan reads all 119 records.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(COMPANIES_ROUTE);
+    const more = page.getByRole('button', { name: `Show all ${COMPANY_COUNT} companies` });
+    await expect(more).toBeVisible();
+    await page.getByLabel('Sort by').selectOption('valuation');
+    expect(new URL(page.url()).search).toBe('?sort=valuation-desc');
+    expect(await noOverflow(page)).toBe(true);
+    await more.click();
+    await expect(rows(page).last()).toBeVisible();
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(results.violations).toEqual([]);
   });
 });

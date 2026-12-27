@@ -90,7 +90,7 @@ export const ROUTE_SOURCES: Readonly<Record<string, readonly string[]>> = {
   '/playground/': ['app/playground/page.tsx'],
   '/companies/': [
     'app/companies/page.tsx',
-    'components/companies',
+    'components/market-map/company-table.tsx',
     'lib/companies-page.ts',
     'data/company-briefs/index.ts',
     'data/companies.ts',

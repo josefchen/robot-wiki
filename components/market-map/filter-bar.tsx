@@ -11,7 +11,6 @@ import {
   type Ref,
 } from 'react';
 import {
-  CONFIDENCE_LEVELS,
   MARKET_MAP_QUERY_MAX,
   STATUS_FILTERS,
   STATUS_LABELS,
@@ -19,7 +18,6 @@ import {
   formatApproach,
   formatSubSegment,
   normalizeQuery,
-  type ConfidenceFilter,
   type MarketMapFilters,
   type MarketMapSegment,
   type MarketMapViewId,
@@ -30,6 +28,7 @@ import { cx } from '@/lib/utils';
 
 const VIEW_LABELS: Record<MarketMapViewId, string> = {
   grid: 'Grid',
+  table: 'Table',
   bubble: 'Bubble',
   timeline: 'Timeline',
 };
@@ -39,6 +38,8 @@ type FilterBarProps = {
   view: MarketMapViewId;
   resultCount: number;
   totalCount: number;
+  /** How many of the results the search found by a lead investor, not a name. */
+  investorCount: number;
   /** Each segment with the count choosing it would leave. */
   segments: ReadonlyArray<{ value: MarketMapSegment; label: string; count: number }>;
   subSegments: readonly string[];
@@ -112,15 +113,17 @@ function SelectField({
 }
 
 /**
- * One quiet control row: the six segments as text tabs, a name search, a
- * fold for the six finer filters, the count of matching companies (read
- * out as it changes) and the three views. Every control writes the URL.
+ * One quiet control row: the six segments as text tabs, a search by company
+ * or lead investor, a fold for the five finer filters, the count of matching
+ * companies (read out as it changes) and the views. Every control writes the
+ * URL.
  */
 export function FilterBar({
   filters,
   view,
   resultCount,
   totalCount,
+  investorCount,
   segments,
   subSegments,
   countries,
@@ -215,7 +218,7 @@ export function FilterBar({
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <div className="relative w-full sm:w-64">
           <label htmlFor={searchId} className="block font-sans text-[13px] leading-5 text-text-dim">
-            Search companies by name
+            Company or lead investor
           </label>
           <input
             id={searchId}
@@ -224,7 +227,7 @@ export function FilterBar({
             data-market-map-search
             value={draft}
             maxLength={MARKET_MAP_QUERY_MAX}
-            placeholder="Search companies"
+            placeholder="Figure, 1X, B Capital"
             autoComplete="off"
             spellCheck={false}
             onChange={(event) => {
@@ -267,6 +270,7 @@ export function FilterBar({
           className="font-sans text-[14px] leading-5 tabular-nums text-text-dim"
         >
           {resultCount} of {totalCount} companies
+          {investorCount > 0 ? `, ${investorCount} by lead investor` : null}
         </p>
 
         {canClear ? (
@@ -299,7 +303,7 @@ export function FilterBar({
       <div
         id={foldId}
         hidden={!moreOpen}
-        className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:grid-cols-6"
+        className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:grid-cols-5"
       >
         <SelectField
           id="filter-subsegment"
@@ -372,24 +376,6 @@ export function FilterBar({
           <option value="">All</option>
           <option value="yes">Has contributions</option>
           <option value="no">None listed</option>
-        </SelectField>
-
-        <SelectField
-          id="filter-confidence"
-          label="Confidence"
-          value={filters.confidence ?? ''}
-          onChange={(event) =>
-            onFilterChange({
-              confidence: (event.target.value || null) as ConfidenceFilter | null,
-            })
-          }
-        >
-          <option value="">All levels</option>
-          {CONFIDENCE_LEVELS.map((level) => (
-            <option key={level} value={level}>
-              {level}
-            </option>
-          ))}
         </SelectField>
       </div>
     </div>

@@ -14,6 +14,7 @@
  * lists for the page, first query first. `scripts/check-seo.ts` holds the
  * exported pages to these limits.
  */
+import { COMPANIES } from '../data/companies.ts';
 import { METHODS } from '../data/methods.ts';
 import { COMPANY_BRIEFS } from '../data/company-briefs/index.ts';
 import { DEBUTS, PUBLIC_COMPANIES } from '../data/public-companies.ts';
@@ -250,10 +251,11 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: [],
   },
   '/companies/': {
-    title: 'Robotics Companies Compared: Products, Funding',
-    headTerm: 'robotics companies',
+    title: 'Robotics Company Database: Funding, Valuations, Backers',
+    headTerm: 'robotics company database',
     description:
-      'Robotics companies compared: what each one builds, where it is based and its latest round or deal, with a sourced profile of its robots and results.',
+      `Robotics company database: ${COMPANIES.length} companies by what they build, latest round, ` +
+      'valuation and lead investors. Sort, filter, compare or download, with sources.',
     queries: [],
   },
   '/companies/unitree/': {

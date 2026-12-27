@@ -216,6 +216,14 @@ const ROWS: Company[] = [
         state: 'not-disclosed',
       },
     },
+    stated: {
+      'round.valuationUsd': {
+        bound: 'over',
+        amount: 14000000000,
+        currency: 'USD',
+        sourceUrl: 'https://techcrunch.com/2026/01/14/robotic-software-maker-skild-ai-hits-14b-valuation/',
+      },
+    },
   },
   {
     id: 'generalist-ai',
@@ -306,6 +314,14 @@ const ROWS: Company[] = [
       },
       'round.amountUsd': {
         state: 'not-disclosed',
+      },
+    },
+    stated: {
+      'round.amountUsd': {
+        bound: 'nearly',
+        amount: 200000000,
+        currency: 'USD',
+        sourceUrl: 'https://techcrunch.com/2026/08/25/robotics-startup-generalist-reaches-3b-valuation-sources-say/',
       },
     },
   },
@@ -1394,6 +1410,14 @@ const ROWS: Company[] = [
         state: 'not-disclosed',
       },
     },
+    stated: {
+      'round.amountUsd': {
+        bound: 'over',
+        amount: 100000000,
+        currency: 'USD',
+        sourceUrl: 'https://www.forbes.com.au/news/uncategorized/this-25-year-old-raised-us100-million-for-his-ai-startup-at-a-us4-billion-valuation/',
+      },
+    },
   },
   {
     id: 'figure-ai',
@@ -1435,7 +1459,7 @@ const ROWS: Company[] = [
     },
     status: 'private',
     deployments: [
-      'BMW manufacturing partnership (announced Jan 2024)',
+      'BMW, Spartanburg: over 1,250 hours in 11 months (company, 2025), with one robot working at a time; a 2026 test outside production has ended (BMW, to Forbes)',
       '~740 robots operating internally as of Jun 2026',
     ],
     openSource: [],
@@ -1455,6 +1479,16 @@ const ROWS: Company[] = [
         title: 'Figure AI now employs more robots than humans',
         asOf: '2026-08-18',
       },
+      {
+        url: 'https://www.figure.ai/news/production-at-bmw',
+        title: 'F.02 Contributed to the Production of 30,000 Cars at BMW',
+        asOf: '2026-12-24',
+      },
+      {
+        url: 'https://www.forbes.com/sites/annatong/2026/10/05/brett-adcock-sold-investors-a-humanoid-future-now-he-has-to-build-it/',
+        title: 'Figure\'s Brett Adcock Sold Investors A Humanoid Future. Now He Has To Build It. (Forbes, 2026-10-05)',
+        asOf: '2026-12-24',
+      },
     ],
     confidence: 'high',
     absent: {
@@ -1467,6 +1501,14 @@ const ROWS: Company[] = [
       },
       'round.amountUsd': {
         state: 'not-disclosed',
+      },
+    },
+    stated: {
+      'round.amountUsd': {
+        bound: 'over',
+        amount: 1000000000,
+        currency: 'USD',
+        sourceUrl: 'https://www.figure.ai/news/series-c',
       },
     },
   },
@@ -1503,7 +1545,7 @@ const ROWS: Company[] = [
     },
     status: 'private',
     deployments: [
-      'NEO home robot pre-orders (opened Oct 2025)',
+      'NEO home robot: orders open since October 2025; no delivery confirmed by late December 2026',
     ],
     openSource: [],
     sources: [
@@ -1536,6 +1578,11 @@ const ROWS: Company[] = [
         url: 'https://www.1x.tech/about',
         title: '1X: About ("based in San Carlos, CA")',
         asOf: '2026-12-27',
+      },
+      {
+        url: 'https://www.humanoidsdaily.com/features/humanoid-robotics-physical-ai-2026-year-in-review',
+        title: 'The Year in Humanoids: What Happened in Humanoid Robotics and Physical AI in 2026 (Humanoids Daily)',
+        asOf: '2026-12-24',
       },
     ],
     confidence: 'medium',
@@ -1590,7 +1637,9 @@ const ROWS: Company[] = [
     },
     status: 'public',
     deployments: [
-      'GXO Logistics',
+      'GXO Logistics: Digit rented as a service since June 2024, moving totes',
+      'Over $300 million in Digit 5 orders from one customer, subject to contract milestones (November 2026)',
+      '2025 revenue of $1.8 million, over half of it from five robots bought by one investor (merger filings, via Business Insider)',
       'Schaeffler',
       'Toyota Motor Manufacturing Canada',
       'Mercado Libre',
@@ -1626,6 +1675,16 @@ const ROWS: Company[] = [
         url: 'https://roboticsandautomationnews.com/2026/11/11/agility-robotics-completes-merger-and-secures-465-million-in-capital-ahead-of-nasdaq-listing/107039/',
         title: 'Agility Robotics completes merger and secures $465 million in capital ahead of Nasdaq listing',
         asOf: '2026-11-12',
+      },
+      {
+        url: 'https://www.agilityrobotics.com/content/gxo-signs-industry-first-multi-year-agreement-with-agility-robotics',
+        title: 'GXO Signs Industry-First Multi-Year Agreement with Agility Robotics (first-party, 2024-06-27)',
+        asOf: '2026-12-16',
+      },
+      {
+        url: 'https://www.businessinsider.com/agility-robotics-heads-to-wall-street-tough-road-to-profit-2026-11',
+        title: 'Agility Robotics is taking humanoid robots public in a first for Wall Street (Business Insider, 2026-11-05)',
+        asOf: '2026-12-16',
       },
     ],
     confidence: 'high',
@@ -1747,7 +1806,8 @@ const ROWS: Company[] = [
     },
     status: 'public',
     deployments: [
-      'Production began on high-volume lines at Fremont, Tesla said in its Q3 2026 update (21 Oct 2026)',
+      'Production began on high-volume lines at Fremont, Tesla said in its Q3 2026 update (21 Oct 2026), which names no customer',
+      'Deliveries outside Tesla near the end of 2027, by Elon Musk\'s estimate (October 2026)',
     ],
     openSource: [],
     sources: [
@@ -1775,6 +1835,16 @@ const ROWS: Company[] = [
         url: 'https://teslanorth.com/2026/10/21/tesla-optimus-production-quality-fremont/',
         title: 'Tesla Starts Building Production-Quality Optimus Bots in Fremont',
         asOf: '2026-11-12',
+      },
+      {
+        url: 'https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf',
+        title: 'Q3 2026 Update (Tesla)',
+        asOf: '2026-12-16',
+      },
+      {
+        url: 'https://www.fool.com/earnings/call-transcripts/2026/10/22/tesla-tsla-q3-2026-earnings-call-transcript/',
+        title: 'Tesla (TSLA) Q3 2026 Earnings Call Transcript (The Motley Fool)',
+        asOf: '2026-12-16',
       },
     ],
     confidence: 'medium',
@@ -2187,6 +2257,14 @@ const ROWS: Company[] = [
         state: 'not-disclosed',
       },
     },
+    stated: {
+      'round.amountUsd': {
+        bound: 'nearly',
+        amount: 800000000,
+        currency: 'CNY',
+        sourceUrl: 'https://www.sixthtone.com/news/1016947',
+      },
+    },
   },
   {
     id: 'galbot',
@@ -2556,6 +2634,14 @@ const ROWS: Company[] = [
         state: 'not-disclosed',
       },
     },
+    stated: {
+      'round.amountUsd': {
+        bound: 'up to',
+        amount: 1400000000,
+        currency: 'USD',
+        sourceUrl: 'https://neura-robotics.com/record-series-c/',
+      },
+    },
   },
   {
     id: 'humanoid-uk',
@@ -2776,6 +2862,14 @@ const ROWS: Company[] = [
         state: 'not-disclosed',
       },
     },
+    stated: {
+      'round.valuationUsd': {
+        bound: 'over',
+        amount: 20000000000,
+        currency: 'CNY',
+        sourceUrl: 'https://m.thepaper.cn/newsDetail_forward_32878036',
+      },
+    },
   },
   {
     id: 'engineai',
@@ -2929,6 +3023,20 @@ const ROWS: Company[] = [
       },
       'round.valuationUsd': {
         state: 'not-disclosed',
+      },
+    },
+    stated: {
+      'round.amountUsd': {
+        bound: 'over',
+        amount: 2000000000,
+        currency: 'CNY',
+        sourceUrl: 'https://www.frontier-enterprise.com/robotera-raises-over-us200-million-in-latest-funding-round/',
+      },
+      'round.valuationUsd': {
+        bound: 'over',
+        amount: 10000000000,
+        currency: 'CNY',
+        sourceUrl: 'https://www.frontier-enterprise.com/robotera-raises-over-us200-million-in-latest-funding-round/',
       },
     },
   },
@@ -3112,6 +3220,14 @@ const ROWS: Company[] = [
         state: 'not-disclosed',
       },
     },
+    stated: {
+      'round.valuationUsd': {
+        bound: 'over',
+        amount: 2800000000,
+        currency: 'USD',
+        sourceUrl: 'https://www.therobotreport.com/x-square-robot-brings-valuation-2-8b-four-consecutive-funding-rounds/',
+      },
+    },
   },
   {
     id: 'deep-robotics',
@@ -3271,6 +3387,14 @@ const ROWS: Company[] = [
       },
       'round.valuationUsd': {
         state: 'not-disclosed',
+      },
+    },
+    stated: {
+      'round.amountUsd': {
+        bound: 'up to',
+        amount: 300000000,
+        currency: 'CNY',
+        sourceUrl: 'https://english.sse.com.cn/news/newsrelease/voice/c/c_20260521_10819176.shtml',
       },
     },
   },
@@ -4862,6 +4986,14 @@ const ROWS: Company[] = [
         state: 'not-disclosed',
       },
     },
+    stated: {
+      'totalRaisedUsd': {
+        bound: 'nearly',
+        amount: 1000000000,
+        currency: 'USD',
+        sourceUrl: 'https://globenewswire.com/news-release/2026/10/26/3388197/0/en/bedrock-robotics-raises-600-million-series-c-to-scale-autonomous-construction-equipment-across-u-s-sites.html',
+      },
+    },
   },
   {
     id: 'chef-robotics',
@@ -5021,6 +5153,14 @@ const ROWS: Company[] = [
       },
       'round.valuationUsd': {
         state: 'not-disclosed',
+      },
+    },
+    stated: {
+      'totalRaisedUsd': {
+        bound: 'over',
+        amount: 100000000,
+        currency: 'USD',
+        sourceUrl: 'https://www.globenewswire.com/news-release/2024/10/24/2968475/0/en/Simbe-Raises-50-Million-in-Series-C-Funding-Led-by-Growth-Equity-at-Goldman-Sachs-Alternatives.html',
       },
     },
   },
@@ -6199,6 +6339,14 @@ const ROWS: Company[] = [
         state: 'not-disclosed',
       },
     },
+    stated: {
+      'totalRaisedUsd': {
+        bound: 'over',
+        amount: 107000000,
+        currency: 'USD',
+        sourceUrl: 'https://avidbots.com/news/avidbots-raises-70m-in-series-c-funding/',
+      },
+    },
   },
   {
     id: 'harmonic-drive-systems',
@@ -6751,6 +6899,20 @@ const ROWS: Company[] = [
       },
       'round.leadInvestors': {
         state: 'not-disclosed',
+      },
+    },
+    stated: {
+      'round.amountUsd': {
+        bound: 'over',
+        amount: 4500000000,
+        currency: 'CNY',
+        sourceUrl: 'https://kr-asia.com/sharpa-raises-over-rmb-4-5-billion-as-it-puts-robots-to-work-at-dairy-queen',
+      },
+      'round.valuationUsd': {
+        bound: 'exact',
+        amount: 22000000000,
+        currency: 'CNY',
+        sourceUrl: 'https://kr-asia.com/sharpa-raises-over-rmb-4-5-billion-as-it-puts-robots-to-work-at-dairy-queen',
       },
     },
   },
@@ -7558,6 +7720,15 @@ const ROWS: Company[] = [
         state: 'not-disclosed',
       },
     },
+    stated: {
+      'round.amountUsd': {
+        bound: 'exact',
+        amount: 50000000,
+        currency: 'USD',
+        withDebt: true,
+        sourceUrl: 'https://finance.yahoo.com/technology/ai/articles/formic-raises-50-million-scale-200000520.html',
+      },
+    },
   },
   {
     id: 'astribot',
@@ -7637,6 +7808,20 @@ const ROWS: Company[] = [
       },
       'round.valuationUsd': {
         state: 'not-disclosed',
+      },
+    },
+    stated: {
+      'round.amountUsd': {
+        bound: 'exact',
+        amount: 1000000000,
+        currency: 'CNY',
+        sourceUrl: 'https://www.prnewswire.com/apac/news-releases/astribot-reaches-rmb-15-billion-valuation-after-four-funding-rounds-highlights-scaling-deliveries-and-profitability-at-hong-kong-fintech-week-302927994.html',
+      },
+      'round.valuationUsd': {
+        bound: 'exact',
+        amount: 15000000000,
+        currency: 'CNY',
+        sourceUrl: 'https://www.prnewswire.com/apac/news-releases/astribot-reaches-rmb-15-billion-valuation-after-four-funding-rounds-highlights-scaling-deliveries-and-profitability-at-hong-kong-fintech-week-302927994.html',
       },
     },
   },
@@ -7727,6 +7912,14 @@ const ROWS: Company[] = [
       },
       'round.valuationUsd': {
         state: 'not-disclosed',
+      },
+    },
+    stated: {
+      'round.amountUsd': {
+        bound: 'nearly',
+        amount: 150000000,
+        currency: 'USD',
+        sourceUrl: 'https://www.booster.tech/about-us?target=en',
       },
     },
   },
@@ -8015,6 +8208,20 @@ const ROWS: Company[] = [
         state: 'not-disclosed',
       },
     },
+    stated: {
+      'totalRaisedUsd': {
+        bound: 'exact',
+        amount: 3500000000,
+        currency: 'CNY',
+        sourceUrl: 'https://technode.com/2026/08/04/embodied-ai-startup-paxini-raises-rmb1-billion-to-scale-tactile-sensing-technology/',
+      },
+      'round.amountUsd': {
+        bound: 'exact',
+        amount: 1000000000,
+        currency: 'CNY',
+        sourceUrl: 'https://technode.com/2026/08/04/embodied-ai-startup-paxini-raises-rmb1-billion-to-scale-tactile-sensing-technology/',
+      },
+    },
   },
   {
     id: 'miso-robotics',
@@ -8157,6 +8364,14 @@ const ROWS: Company[] = [
       },
       'round.valuationUsd': {
         state: 'not-disclosed',
+      },
+    },
+    stated: {
+      'totalRaisedUsd': {
+        bound: 'over',
+        amount: 280000000,
+        currency: 'USD',
+        sourceUrl: 'https://finance.yahoo.com/news/starship-technologies-raises-50m-series-130500240.html',
       },
     },
   },
@@ -8735,6 +8950,14 @@ const ROWS: Company[] = [
       },
       'totalRaisedUsd': {
         state: 'not-disclosed',
+      },
+    },
+    stated: {
+      'totalRaisedUsd': {
+        bound: 'over',
+        amount: 11000000000,
+        currency: 'USD',
+        sourceUrl: 'https://techcrunch.com/2026/05/13/anduril-raises-5b-doubles-valuation-to-61b/',
       },
     },
   },
@@ -9335,6 +9558,14 @@ const ROWS: Company[] = [
         state: 'not-disclosed',
       },
     },
+    stated: {
+      'round.amountUsd': {
+        bound: 'nearly',
+        amount: 1000000000,
+        currency: 'CNY',
+        sourceUrl: 'https://www.stcn.com/article/detail/3656889.html',
+      },
+    },
   },
   {
     id: 'zipline',
@@ -9582,6 +9813,14 @@ const ROWS: Company[] = [
       },
       'round.leadInvestors': {
         state: 'not-disclosed',
+      },
+    },
+    stated: {
+      'round.valuationUsd': {
+        bound: 'over',
+        amount: 1000000000,
+        currency: 'USD',
+        sourceUrl: 'https://eu-startups.com/2026/10/munich-based-robco-becomes-a-robotics-unicorn-as-valuation-doubles-in-nine-months',
       },
     },
   },

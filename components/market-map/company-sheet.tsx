@@ -41,6 +41,8 @@ type CompanySheetProps = {
   onClose: () => void;
   /** The company's profile page, when it has one. */
   profileHref?: string;
+  /** The public companies page gives its market value. */
+  listed?: boolean;
 };
 
 /**
@@ -59,7 +61,7 @@ type CompanySheetProps = {
  * Close button and the browser's Back button all close it (MarketMap owns
  * that, and returns focus to whatever opened it).
  */
-export function CompanySheet({ company, focusRequest, onClose, profileHref }: CompanySheetProps) {
+export function CompanySheet({ company, focusRequest, onClose, profileHref, listed }: CompanySheetProps) {
   const headingId = `${useId()}-company`;
   const panelRef = useRef<HTMLDivElement>(null);
   const phone = useSyncExternalStore(subscribePhone, isPhone, () => false);
@@ -113,7 +115,13 @@ export function CompanySheet({ company, focusRequest, onClose, profileHref }: Co
   }, [phone]);
 
   const detail = (
-    <CompanyDetail company={company} headingId={headingId} onClose={onClose} profileHref={profileHref} />
+    <CompanyDetail
+      company={company}
+      headingId={headingId}
+      onClose={onClose}
+      profileHref={profileHref}
+      listed={listed}
+    />
   );
 
   if (phone) {
