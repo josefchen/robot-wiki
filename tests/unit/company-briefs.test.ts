@@ -10,6 +10,7 @@ import { getCitation } from '@/data/citations';
 import { publishedModules } from '@/data/modules';
 import { companyBriefSchema } from '@/data/schemas/company-brief';
 import {
+  articleProse,
   articleProseOnly,
   articlesLead,
   briefArticles,
@@ -24,7 +25,13 @@ import {
   summaryWordCount,
   termMentions,
 } from '@/lib/company-brief-page';
-import { companiesInGuide, companyPageHrefForName, companyPageHrefs, companyPageSlugs } from '@/lib/company-page-links';
+import {
+  companiesInGuide,
+  companiesInProse,
+  companyPageHrefForName,
+  companyPageHrefs,
+  companyPageSlugs,
+} from '@/lib/company-page-links';
 import { COMPANY_BRIEF_PATHS, briefCompany, briefHeadTerm, companyPagePath } from '@/lib/company-pages';
 import { COMPANY_PROFILES } from '@/lib/company-profile-page';
 import { ROUTE_SOURCES } from '@/lib/content-dates';
@@ -187,6 +194,10 @@ describe('articles that cover the company', () => {
     // ByteDance's GR-1 to GR-3.
     expect(articleKeys('fourier')).not.toContain('world-models/generative-video');
     expect(articleKeys('fourier')).toContain('rl-sim2real/sim2real-transfer');
+    // Weave's laundry robots Isaac 0 and Isaac 1, not NVIDIA's simulator.
+    expect(articleKeys('nvidia')).not.toContain('manipulation/deformable-objects');
+    expect(articleKeys('nvidia')).not.toContain('adjacent/home-robots');
+    expect(articleKeys('nvidia')).toContain('rl-sim2real/robot-simulators');
   });
 
   it('matches whole words, case-sensitively, in prose only', () => {
@@ -221,13 +232,54 @@ describe('companies a guide names', () => {
   const ON_HOLD = ['manipulation/knowledge-insulation', 'world-models/jepa', 'data-hardware/actuators-and-motors'];
   const guides = publishedModules().map(({ domain, slug }) => ({ domain, slug, key: `${domain}/${slug}` }));
 
-  it('links a guide to each company whose page lists that guide, and back', () => {
+  it('links no company on one mention, and none by its products alone', () => {
+    const linked = (prose: string) => companiesInProse(prose).map(({ name }) => name);
+    expect(linked('NVIDIA trains GR00T.')).toEqual(['NVIDIA']);
+    expect(linked('NVIDIA funds a lab.')).toEqual([]);
+    // Two products, and nothing that says whose they are.
+    expect(linked('GR00T runs on Jetson. π0 and π0.5 do not. Atlas and Spot walk.')).toEqual([]);
+    expect(linked('Tesla shows Optimus. Optimus walks.')).toEqual(['Tesla (Optimus)']);
+    expect(linked('Tesla cars drive. Tesla also sells them.')).toEqual([]);
+    // Another thing with the company's name does not name the company.
+    expect(linked('A Fourier transform of the GR-3 data, then of the GR-1 data.')).toEqual([]);
+  });
+
+  it('prints the name of every company a guide links', () => {
+    /** The first word of the company's name, in the cases guides write it. */
+    const printed = (prose: string, name: string) => {
+      const word = name.split(' ')[0];
+      return new RegExp(`\\b${word}\\b`, word === word.toUpperCase() ? 'i' : '').test(prose);
+    };
+    let links = 0;
+    for (const { domain, slug, key } of guides) {
+      for (const { name } of companiesInGuide(domain, slug)) {
+        links += 1;
+        expect(printed(articleProse(domain, slug), name), `${key}: ${name}`).toBe(true);
+      }
+    }
+    expect(links).toBeGreaterThan(100);
+    const names = (key: string) => {
+      const [domain, slug] = key.split('/');
+      return companiesInGuide(domain, slug).map(({ name }) => name);
+    };
+    // Eight mentions of π0 and its maker never named.
+    expect(names('manipulation/action-chunking')).not.toContain('Physical Intelligence');
+    // One "Isaac Lab Mimic", and one fine-tuned π0.5.
+    expect(names('classical/kinematics')).toEqual([]);
+    expect(names('classical/perception')).toEqual([]);
+    expect(names('manipulation/deformable-objects')).not.toContain('NVIDIA');
+    expect(names('adjacent/home-robots')).not.toContain('NVIDIA');
+  });
+
+  it('links a company only from guides its own page lists', () => {
     for (const brief of COMPANY_BRIEFS) {
       const path = companyPagePath(brief.slug);
       const linking = guides
         .filter(({ domain, slug }) => companiesInGuide(domain, slug).some(({ href }) => href === path))
         .map(({ key }) => key);
-      expect(linking.sort(), brief.slug).toEqual(articleKeys(brief.slug).filter((key) => !ON_HOLD.includes(key)).sort());
+      const listed = briefArticles(brief).filter(({ mentions }) => mentions > 1);
+      const listedKeys = listed.map(({ domain, slug }) => `${domain}/${slug}`);
+      for (const key of linking) expect(listedKeys, brief.slug).toContain(key);
     }
   });
 

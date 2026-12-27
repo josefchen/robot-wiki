@@ -75,17 +75,29 @@ export interface CompanyLink {
 }
 
 /**
- * The companies with a page that a guide's prose names, those it names most
- * first: the rule that lists the guides on a company's page, read the other way.
+ * The companies with a page that a guide's prose names, those it mentions most
+ * first. The mentions are counted as on a company's page, which lists every
+ * guide that has one; here a single mention is too little for a link, and a
+ * product without its maker's name is no mention a reader could follow.
  */
-export function companiesInGuide(domain: string, slug: string): CompanyLink[] {
-  if (GUIDES_ON_HOLD.has(`${domain}/${slug}`)) return [];
-  const prose = articleProse(domain, slug);
+export function companiesInProse(prose: string): CompanyLink[] {
   const hrefs = companyPageHrefs();
   const names = new Map(COMPANIES.flatMap((company) => (hrefs[company.id] ? [[hrefs[company.id], company.name]] : [])));
   return companyPageSlugs()
-    .map((page) => ({ href: companyPagePath(page), mentions: termMentions(prose, briefMatchTerms(page)) }))
-    .filter(({ mentions }) => mentions > 0)
+    .map((page) => {
+      const match = briefMatchTerms(page);
+      return {
+        href: companyPagePath(page),
+        mentions: termMentions(prose, match),
+        named: termMentions(prose, { terms: match.names, except: match.except }) > 0,
+      };
+    })
+    .filter(({ mentions, named }) => named && mentions > 1)
     .sort((a, b) => b.mentions - a.mentions)
     .map(({ href }) => ({ name: names.get(href)!, href }));
+}
+
+/** The companies a published guide links under See also. */
+export function companiesInGuide(domain: string, slug: string): CompanyLink[] {
+  return GUIDES_ON_HOLD.has(`${domain}/${slug}`) ? [] : companiesInProse(articleProse(domain, slug));
 }
