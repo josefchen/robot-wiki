@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import WeeklyIndexPage from '@/app/weekly/page';
 import WeeklyEditionPage, { generateStaticParams } from '@/app/weekly/[week]/page';
 import { NOW_AS_OF } from '@/data/now';
+import { routeDateModified } from '@/lib/content-dates';
 import { AUTHOR_NAME } from '@/lib/identity';
 import { SITE_URL } from '@/lib/site';
 import { weeklyEditions } from '@/lib/weekly';
@@ -54,17 +55,17 @@ describe.each(generateStaticParams())('/weekly/$week/', ({ week }) => {
     expect([...container.querySelectorAll('nav[aria-label="Weekly editions"] a')].map(route)).not.toContain(WEEKLY_PATH);
   });
 
-  it('is an article by the site author, dated as its lead is, and unpublished until the week ends', async () => {
+  it('is an article by the site author, modified when the page was, with no publication date', async () => {
     const container = await page();
     const article = ofType(container, 'Article');
-    const shown = container.querySelector('[data-page-lead] time')!.getAttribute('datetime');
     expect(article).toMatchObject({
       headline: container.querySelector('h1')!.textContent,
       url: `${SITE_URL}${edition.href}`,
       author: { '@type': 'Person', name: AUTHOR_NAME },
-      dateModified: shown,
+      dateModified: routeDateModified(edition.href),
     });
-    expect(article.datePublished).toBe(edition.complete ? shown : undefined);
+    // The lead's date closes the week. The page went up on another day.
+    expect(article).not.toHaveProperty('datePublished');
   });
 
   it('gives the chosen findings in full and links the others to their record', async () => {

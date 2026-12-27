@@ -225,24 +225,22 @@ export function datasetJsonLd({
 
 /**
  * The company a profile is about, from its market-map row. A row named for a
- * product line ("Tesla (Optimus)") gives the company's own name, and none of
- * the row's other names, which are the product's. `printsRecord` says the
- * page shows the map's record, which holds the other names, the mark and the
- * country.
+ * product line ("Tesla (Optimus)") gives the company's own name. The row's
+ * other names stay with search and the map's record
+ * (tests/unit/search-aliases.test.ts). `printsRecord` says the page shows that
+ * record, which holds the mark and the country.
  */
 export function companyEntity(
   path: string,
-  company: Pick<Company, 'name' | 'aka' | 'website' | 'logo' | 'founded' | 'hq'>,
+  company: Pick<Company, 'name' | 'website' | 'logo' | 'founded' | 'hq'>,
   { printsRecord }: { printsRecord: boolean },
 ): object {
   const name = companyShortName(company.name);
-  const alternateName = printsRecord && name === company.name ? company.aka : [];
   const logo = printsRecord ? companyLogoUrl(company) : undefined;
   return {
     '@type': 'Organization',
     '@id': `${SITE_URL}${path}#company`,
     name,
-    ...(alternateName.length > 0 ? { alternateName } : {}),
     ...(company.website ? { url: company.website } : {}),
     ...(logo ? { logo } : {}),
     ...(company.founded ? { foundingDate: String(company.founded) } : {}),
@@ -255,22 +253,20 @@ export function companyEntity(
 }
 
 /**
- * A weekly edition as an article. `asOf` is the date its lead ends on. A
- * finished week is published under that date, as in the list of editions and
- * the feed; a week in progress has no publication date yet.
+ * A weekly edition as an article. `dateModified` is the day the page last
+ * changed, as in the sitemap. It has no publication date: the date its lead
+ * ends on closes the week, which can be over before its page goes up.
  */
 export function weeklyEditionJsonLd({
   path,
   title,
   description,
-  asOf,
-  complete,
+  dateModified,
 }: {
   path: string;
   title: string;
   description: string;
-  asOf: string;
-  complete: boolean;
+  dateModified: string;
 }): string {
   const url = `${SITE_URL}${path}`;
   return serializeJsonLd({
@@ -283,8 +279,7 @@ export function weeklyEditionJsonLd({
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     author: personJsonLd(),
     publisher: publisherJsonLd(),
-    ...(complete ? { datePublished: asOf } : {}),
-    dateModified: asOf,
+    dateModified,
     inLanguage: 'en',
     isAccessibleForFree: true,
     isPartOf: WEBSITE_REF,

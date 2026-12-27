@@ -8,6 +8,7 @@ import { Fold } from '@/components/ui/fold';
 import { IntentLink } from '@/components/ui/intent-link';
 import { NOW_AS_OF } from '@/data/now';
 import type { ChangeRow } from '@/lib/changes-page';
+import { routeDateModified } from '@/lib/content-dates';
 import { readingTimes } from '@/lib/measured-reading-times';
 import { developmentId } from '@/lib/now';
 import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
@@ -107,8 +108,7 @@ export default async function WeeklyEditionPage({ params }: { params: Params }) 
             path: href,
             title: edition.title,
             description: routeSeoProfile(href).description,
-            asOf,
-            complete,
+            dateModified: routeDateModified(href),
           }),
         }}
       />
