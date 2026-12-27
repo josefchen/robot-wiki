@@ -7,6 +7,15 @@ order: 8
 status: published
 lastReviewed: "2026-12-27"
 citations:
+  - interact-analysis-centers-2026
+  - restofworld-china-data-centers-2026
+  - stellaris-physical-data-forecast-2026
+  - shift-home-workplace-terms-2026
+  - beijing-daily-data-collectors-2026
+  - humyn-collection-finance-2026
+  - nair-robot-deployment-2026
+  - foundry-deployment-2026
+  - pyrua-datafarm-notices-2026
   - rechtman-robot-corpus-2026
   - deploy-robot-work-2026
   - inspatio-r2s2r-2026
@@ -109,7 +118,7 @@ The robot data market sells recorded demonstrations for training robots: <Term i
 
 ## Is it cheaper to buy 1,000 demonstrations or collect them?
 
-On paper, a Chinese supplier is the cheapest source of real-robot demonstrations. Against Robotics Center's list prices, collecting is cheaper from the first order with a low-cost arm, and after three to nine orders this size with a two-arm kit.
+On paper, a Chinese supplier is the cheapest source of real-robot demonstrations. Against Robotics Center's list prices, collecting is cheaper from the first order with a low-cost arm. A two-arm kit pays for itself only after about 26 to 150 recorded hours, or 4,700 to 27,000 demonstrations.
 
 The estimate rests on one case: InSpatio's 180 pick-and-place demonstrations on a two-armed robot averaged 20 seconds and took about four operator-hours <Cite id="inspatio-r2s2r-2026" />. At that pace, 1,000 fill 5.6 hours of recording and take 22 operator-hours.
 
@@ -117,22 +126,23 @@ The estimate rests on one case: InSpatio's 180 pick-and-place demonstrations on 
 | --- | ---: | --- |
 | Chinese supplier, real robot | \$420 to \$830 | 5.6 hours at \$75 to \$150 <Cite id="huxiu-collection-centers-2026" /> |
 | Robotics Center, handheld gripper | \$3,750 to \$6,000 | 10-hour minimum at \$375 to \$600 <Cite id="roboticscenter-marketplace" /> |
-| Robotics Center, robot arm | \$4,500 to \$12,000 | 10-hour minimum at \$450 to \$1,200, enough for 1,800 |
+| Robotics Center, robot arm | \$4,500 to \$12,000 | 10-hour minimum at \$450 to \$1,200, enough for 1,800. These are listed datasets, each with its own robot and task |
+| Robotics Center, by the demonstration | About \$80,000 | At \$8,000 per 100, its price in October 2026 according to RoboPilots, a competitor <Cite id="robopilots-providers-2026" />. No price for 1,000 is given |
 | Own team, low-cost [SO-101 arm](/data-hardware/research-arms-compared/) | About \$1,840 | \$1,610 in labor, \$230 in parts for the arm and the one the operator moves <Cite id="so-arm100-repo-2026" /> |
 | Own team, [two-arm kit](/data-hardware/teleop-rigs/) | About \$25,600 | \$1,610 in labor, \$23,996 for Trossen's Stationary AI <Cite id="trossen-ai-2026" />. Each further 1,000 adds only labor |
-| Generated from one recording | \$280 to \$1,450 | \$0.28 to \$1.45 each, by task, say the authors of PyRUA-DataFarm, which simulates the task and redraws it as realistic video <Cite id="pyrua-datafarm-costs-2026" /> |
+| Generated from one recording | \$280 to \$1,450 | \$0.28 to \$1.45 each, by task, say the authors of PyRUA-DataFarm, which simulates the task and redraws it as realistic video <Cite id="pyrua-datafarm-costs-2026" />. They warn that the license of their default video model restricts training other AI models on its output <Cite id="pyrua-datafarm-notices-2026" /> |
 
-Labor is 5.6 hours at \$290, the North American estimate explained below; its range gives \$1,060 to \$2,890. Rent, setup, repairs and rejected recordings are extra, as are cameras and a computer for the SO-101. Other robots may be slower.
+Labor is 5.6 hours at \$290, the North American estimate explained below; its range gives \$1,060 to \$2,890. Rent, setup and repairs are extra, as are cameras and a computer for the SO-101. Longer tasks cost more: for PyRUA-DataFarm's five, its authors put the labor for 1,000 human demonstrations at \$2,860 <Cite id="pyrua-datafarm-costs-2026" />.
 
 The Chinese estimate assumes recorded hours, which the reports do not specify. Billed by time worked, the 22 hours would cost \$1,670 to \$3,330, more than the labor to collect them.
 
-A first task may need far fewer. LeRobot's documentation suggests at least 50 demonstrations <Cite id="lerobot-il-robots-docs-2026" />, about an hour's work. [In one test](/manipulation/bc-foundations/), an SO-101 trained on 100 succeeded in 37 of 40 trials <Cite id="so101-demo-scaling-2026" />.
+A first task may need far fewer. LeRobot's documentation suggests at least 50 demonstrations <Cite id="lerobot-il-robots-docs-2026" />, about an hour's work. [In one test](/manipulation/bc-foundations/), an SO-101 succeeded in 18 of 40 trials after 50 and 37 after 100 <Cite id="so101-demo-scaling-2026" />.
 
 <span id="what-an-accepted-hour-costs" />
 
 ## Which labor figure should a budget use?
 
-Budget about \$290 per usable hour in North America. That covers the operator, supervision, review and post-processing, before any robot, venue or setup. The PyRUA-DataFarm authors estimated it with an AI model, within a range of \$190 to \$520. Their project page gives no wage <Cite id="pyrua-datafarm-costs-2026" />.
+Budget about \$290 per usable hour in North America. That covers the operator, supervision, review and post-processing, before any robot, venue or setup. The PyRUA-DataFarm authors estimated it with an AI model, within a range of \$190 to \$520. The assumptions are in appendix D of their paper <Cite id="pyrua-datafarm-2026" />.
 
 The lower figure, **\$62.50 per accepted hour**, covers only the operator. In Michelle Sun's example, someone paid \$30 an hour records for 60% of the shift and 80% of the footage passes, so each paid hour yields 0.48 accepted hours <Cite id="sun-robot-data-economics-2026" />. InSpatio's operators needed four hours per recorded hour, or \$120 at that wage.
 
@@ -144,8 +154,8 @@ It came close or did better in two tests on two-armed PiPER robots, both by the 
 
 | Training data | Familiar setup | Changed setup |
 | --- | --- | --- |
-| InSpatio: 180 human demonstrations, about 4 operator-hours <Cite id="inspatio-r2s2r-2026" /> | 59 of 60 | New products: 36 of 40 |
-| InSpatio: 1,200 simulated, about 45 minutes on 8 GPUs | 58 of 60 | New products: 37 of 40 |
+| InSpatio: 180 human demonstrations, about 4 operator-hours <Cite id="inspatio-r2s2r-2026" /> | 59 of 60 | New products: 36 of 40; new light: 42 of 44 |
+| InSpatio: 1,200 simulated, about 45 minutes on 8 GPUs | 58 of 60 | New products: 37 of 40; new light: 40 of 44 |
 | PyRUA-DataFarm: human demonstrations, five tasks <Cite id="pyrua-datafarm-costs-2026" /> | 84 of 100 | New tablecloth and light: 46 of 100 |
 | PyRUA-DataFarm: as many generated ones | 93 of 100 | New tablecloth and light: 87 of 100 |
 
@@ -176,7 +186,7 @@ Robotics Center asks three to sixteen times as much for a robot hour, and no sou
 
 ## Outside China, few sellers publish prices
 
-None of these prices is per demonstration. At 20 seconds each, \$450 an hour works out at \$2.50, before the minimum order. Sellers count hours differently: Robotics Center bills recorded hours <Cite id="roboticscenter-marketplace" />, EXYLOS accepted hours <Cite id="exylos-pricing-2026" /> and RoboPilots operator hours <Cite id="robopilots-providers-2026" />. Yoni Rechtman's 60-plus calls across the AI data market found no standard unit or price <Cite id="rechtman-data-to-deployment-2026" />.
+Only one price found is per demonstration: \$2,500 for 20 or \$8,000 for 100 at Robotics Center, as RoboPilots reported in October 2026 <Cite id="robopilots-providers-2026" />. Sellers count hours differently: Robotics Center bills recorded hours <Cite id="roboticscenter-marketplace" />, EXYLOS accepted hours <Cite id="exylos-pricing-2026" /> and RoboPilots operator hours <Cite id="robopilots-providers-2026" />. Yoni Rechtman's 60-plus calls across the AI data market found no standard unit or price <Cite id="rechtman-data-to-deployment-2026" />.
 
 | Seller | Data | Price per hour unless noted |
 | --- | --- | --- |
@@ -192,6 +202,7 @@ None of these prices is per demonstration. At 20 seconds each, \$450 an hour wor
 | Build AI | Stereo first-person video, one-million-hour tier | \$4 in December 2026; \$13.75 with head pose, hand pose and dense captions <Cite id="build-egocentric-shop-2026" /> |
 | Human Motion Data | First-person video, non-exclusive license | \$2.40 <Cite id="human-motion-data-catalog-2026" /> |
 | Unidata | Household video, 4,050 hours in the full dataset | Licenses start at \$30,000. The listing omits how many hours that buys <Cite id="unidata-datarade-egocentric" /> |
+| Assumed in a market forecast by Stellaris Venture Partners | First-person video | \$15 to \$50 <Cite id="stellaris-physical-data-forecast-2026" /> |
 | Several, estimated by Sam Padilla of Crux | Single-camera video; touch data | About \$5; up to \$120 <Cite id="padilla-market-november-2026" /> |
 
 <span id="who-can-sell-the-footage" />
@@ -209,11 +220,11 @@ The contract decides.
 | Will others get the same recordings? | Human Motion Data's \$2.40 an hour buys a non-exclusive license <Cite id="human-motion-data-catalog-2026" />. Of 47 suppliers Crux vetted in 2026, about a quarter advertised stereo video. Two had it ready, about 1,750 hours; most others collected to order or worked under exclusive agreements <Cite id="padilla-market-november-2026" /> |
 | What if a person in the footage objects? | Motion56, a footage licensor, drops a clip from future licenses when it upholds a complaint. The clip may still influence a model trained earlier <Cite id="motion56-clip-removal-2026" />. Shift, which records New York cleanings, says it will delete what it technically can <Cite id="shift-nyc-cleaning-terms-2026" /> |
 
-This guide could not confirm terms for Robotics Center, EXYLOS, Build AI, Encord, RoboPilots, Unidata or the Chinese suppliers. Get exclusivity, resale and model use in writing before paying.
+Robotics Center's sellers choose a research-only, commercial or exclusive license <Cite id="roboticscenter-seller-terms" />, so check that a listing allows commercial use. This guide could not confirm terms for EXYLOS, Build AI, Encord, RoboPilots, Unidata or the Chinese suppliers. Get exclusivity, resale and model use in writing before paying.
 
 Recordings made without a robot are hard to keep exclusive. Lingyu's Jin Ge says they often sell three to five times over in China, and his team can trace only real-robot data <Cite id="cls-data-price-investigation-2026" />.
 
-The contract should say who may train on corrections made once the robot is at work. Deploy says it turns operator interventions into training examples <Cite id="deploy-robot-work-2026" />. Yoni Rechtman expects data vendors to become [deployment companies](/data-hardware/industrial-deployment/#deploycos) <Cite id="rechtman-robot-corpus-2026" />.
+The contract should say who may train on corrections made once the robot is at work. Deploy says it turns operator interventions into training examples <Cite id="deploy-robot-work-2026" />. Yoni Rechtman expects data vendors to become [deployment companies](/data-hardware/industrial-deployment/#deploycos) <Cite id="rechtman-robot-corpus-2026" />. Foundry Robotics values that direct customer relationship <Cite id="foundry-deployment-2026" />; Varun Nair questions how far such a business can scale <Cite id="nair-robot-deployment-2026" />.
 
 <span id="can-a-buyer-catch-a-bad-recording" />
 <span id="which-clips-need-review" />
@@ -250,7 +261,7 @@ Payment can wait for acceptance. FOFO, parent of the data supplier HF Helios, sa
 | Robotics Center | The seller and the marketplace agree on a share for each dataset before listing. Listing is free <Cite id="roboticscenter-seller-terms" />. |
 | AY-Robots | On a €100 (\$111) dataset sale, the platform keeps €10 and the seller earns €90 (\$99) before taxes <Cite id="ay-robots-sourcing" />. Recordings are listed in LeRobot format <Cite id="ay-robots-dataset-marketplace" />. To spend the proceeds on cloud training, the seller requests a payout, then tops up the training balance; each step has a €10 (\$11) minimum <Cite id="ay-robots-earnings" />. |
 
-About nine in ten organizations that joined Kinetic Blocks in its first month wanted to sell <Cite id="kinetic-market-first-month-2026" />. Humyn Labs pays workers daily or weekly, while its customers pay in 30 to 60 days <Cite id="humyn-founder-interview-2026" />.
+About nine in ten organizations that joined Kinetic Blocks in its first month wanted to sell <Cite id="kinetic-market-first-month-2026" />.
 
 <span id="collectors-earn-a-small-fraction-of-the-price" />
 <span id="what-collectors-earn-per-hour" />
@@ -262,11 +273,14 @@ One Chinese contractor told STAR Market Daily that orders of about RMB 100 (\$15
 | Worker | Pay per hour | Source |
 | --- | --- | --- |
 | First-person video worker, China, lowest | RMB 5 (\$0.75) | Fan Junchen <Cite id="fan-egocentric-prices-2026" /> |
+| Collector placed by an agency, China | RMB 15 (\$2.25) | Beijing Daily <Cite id="beijing-daily-data-collectors-2026" /> |
 | Handheld-gripper collector, China, advertised | About RMB 20 (\$3), or RMB 200 (\$30) a day | The Standard <Cite id="standard-umi-collectors-2026" /> |
 | Memories.ai recorder | Qualifying minutes only; pauses and stretches with hands out of view can earn nothing | Company terms <Cite id="memories-upload-terms-2026" /> |
 | Home recorder for Objectways' clients, India | About \$2.60 | NPR <Cite id="npr-robot-data-workers-2026" /> |
 | Micro1 recorder, Nigeria | \$15, one worker's rate | MIT Technology Review <Cite id="mittr-micro1-gig-2026" /> |
 | Shift cleaner who records, New York | \$20 per hour of cleaning | The 19th <Cite id="carrazana-cleaner-pay-2026" /> |
+| Jiyuan Zhihang collector, China | RMB 70 (\$10.50) per effective hour | The company's chief executive <Cite id="beijing-daily-data-collectors-2026" /> |
+| Shift recorder, U.S. | One price per home clip; a rate per accepted hour at workplaces | Company terms <Cite id="shift-home-workplace-terms-2026" /> |
 | AY-Robots remote operator, three tiers | €6 to €22 (\$6.60 to \$24) | AY-Robots <Cite id="ay-robots-pricing" /> |
 | Physical Intelligence robot operator, San Francisco | \$25 | Job posting <Cite id="pi-robot-operator-posting" /> |
 | 1X data-collection operator, San Carlos | \$28 to \$36 | Job posting <Cite id="onex-operator-posting-2026" /> |
@@ -296,6 +310,7 @@ Some sellers run teleoperation centers <Cite id="globe-gig-robot-data-2026" />. 
 | Figure Index | Contributor app, built for Helix's task variety | Over 63 million uploads by December 2026; \$35 million paid by the time it had 28.5 million <Cite id="figure-index-2026" /> <Cite id="figure-index-contributions" /> |
 | 51World | AperData head and wrist camera rigs; partners sell the data | Orders for over 10,000 rigs <Cite id="51world-aperdata-orders-2026" /> <Cite id="51world-collection-partners-2026" /> |
 | Memories.ai | Wearable cameras lent to contributors <Cite id="memories-upload-terms-2026" /> | Over 1 million hours in its first month, its own count <Cite id="memories-upload-launch-2026" /> |
+| Humyn Labs | Pays workers daily or weekly, while its customers pay in 30 to 60 days <Cite id="humyn-founder-interview-2026" /> | Hours not given; raised \$26 million in equity and \$21 million in debt in 2026 <Cite id="humyn-collection-finance-2026" /> |
 | Maxinsights | Video in homes, restaurants and hotels; MaxGlove | Over 2 million hours captured, 1.5 million ready to deliver <Cite id="maxinsights-seed-2026" /> |
 | Mifeng (AgiBot) | MEgo rigs without a robot, plus robot and simulated data | Targets ten-million-hour capacity in 2026 <Cite id="yicai-mifeng-2026" /> |
 | JD.com | Human video in real scenes | Targets 5 million hours in a year, over 10 million in two <Cite id="jd-data-center-2026" /> |
@@ -306,7 +321,13 @@ Some sellers run teleoperation centers <Cite id="globe-gig-robot-data-2026" />. 
 
 The [largest training sets](/data-hardware/data-bottleneck/#company-corpora-reach-two-million-hours) lean on people: NVIDIA's GR00T 2 used 402,730 hours of human video and 23,500 of robot teleoperation <Cite id="gr00t-2-2026" />. Tesla has over 500,000 hours of motion suits, teleoperation and video, per The Information <Cite id="techtimes-tesla-optimus-data-2026" />.
 
-Huxiu counted 84 collection centers operating in China in August 2026 and found no stable business model among them <Cite id="huxiu-collection-centers-2026" />.
+How many collection centers China has depends on what is counted.
+
+| Who counted, and what | When | Centers |
+| --- | --- | --- |
+| Interact Analysis, state-owned | December 2025 | Over 40 announced, about two dozen operating <Cite id="restofworld-china-data-centers-2026" /> |
+| Interact Analysis, state-backed and large companies' | April 2026 | At least 90 operating or planned, at least 64 of them operating <Cite id="interact-analysis-centers-2026" /> |
+| Huxiu, disclosed centers with fixed sites | August 2026 | 84 operating; no stable business model found among them <Cite id="huxiu-collection-centers-2026" /> |
 
 ## Open data: the license decides commercial use
 

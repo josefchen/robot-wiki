@@ -38,4 +38,17 @@ export const ADDITIONS: Citation[] = [
     url: 'https://choosealicense.com/licenses/apache-2.0/',
     type: 'docs',
   },
+  // "The MiniMax-H3 model license restricts some uses of generated outputs (including training other AI models) and
+  // some territories. Review it before rendering training data with H3". The README names MiniMax-H3 as the default
+  // renderer and says: "check it for your use."
+  {
+    id: 'pyrua-datafarm-notices-2026',
+    title: 'PyRUA-DataFarm: Notices',
+    authors: ['DAGroup-PKU'],
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'DAGroup-PKU/PyRUA-Lean, NOTICE.md (GitHub)',
+    url: 'https://github.com/DAGroup-PKU/PyRUA-Lean/blob/bf52b633065d6b083aa6b339b175c5dc59313e00/NOTICE.md',
+    type: 'docs',
+  },
 ];
