@@ -78,8 +78,8 @@ New models and support now go to Cosmos 3. Predict 1 and 2.5, Transfer and Reaso
 | --- | --- | --- | --- | --- | --- |
 | Cosmos 3 Nano and Super, May 2026 <Cite id="nvidia-cosmos-repo-2026" /> | 16; 64 | Text, images, video, robot actions | Video with sound, images, text, robot actions <Cite id="cosmos3-model-reference-2026" /> | OpenMDW 1.1 | Current |
 | Cosmos 3 Edge, July 2026 <Cite id="nvidia-cosmos-repo-2026" /> | 4 | Text, images, video, robot actions | Silent video up to 480p, text, robot actions; cannot redraw or continue a video <Cite id="cosmos3-model-reference-2026" /> | OpenMDW 1.1 | Current; runs on Jetson robot computers |
-| Cosmos3-Nano-Sim-Transfer, October 2026 <Cite id="nvidia-cosmos-repo-2026" /> | 16 | A simulator's depth, edge, blur or segmentation maps | Video up to 20 seconds at 480p <Cite id="cosmos3-model-reference-2026" /> | OpenMDW 1.1 | Example built on Nano |
-| Three more Cosmos 3 simulation models, October 2026 <Cite id="nvidia-cosmos-repo-2026" /> | 16 | Robot actions or a driving map | Video; the driving models add lidar <Cite id="cosmos3-model-reference-2026" /> | OpenMDW 1.1 | Examples built on Nano |
+| Cosmos3-Nano-Sim-Transfer, October 2026 <Cite id="nvidia-cosmos-repo-2026" /> | 16 | Text and a simulator's depth, edge, blur or segmentation map | Video up to 20 seconds at 480p <Cite id="cosmos3-model-reference-2026" /> | OpenMDW 1.1 | Example built on Nano |
+| Three more Cosmos 3 simulation models, October 2026 <Cite id="nvidia-cosmos-repo-2026" /> | 16 | Text and a driving map, or a start image and robot actions | Video; the driving models add lidar <Cite id="cosmos3-model-reference-2026" /> | OpenMDW 1.1 | Examples built on Nano |
 | Two Cosmos 3 control models for the DROID robot arm, 2026 <Cite id="nvidia-cosmos-repo-2026" /> | 16; 4 | Camera images and an instruction | Arm actions <Cite id="cosmos3-edge-policy-card-2026" /> | OpenMDW 1.1 | Examples built on Nano and Edge |
 | Predict 2.5 and Transfer 2.5, October 2025 | 2 or 14; 2 | Text, image or video; Transfer adds blur, depth, edge or segmentation maps | Video <Cite id="cosmos-predict2-5-repo-2025" /> <Cite id="cosmos-transfer2-5-repo-2025" /> | NVIDIA Open Model License | Limited maintenance |
 | Reason 1 and 2, May and December 2025 | 7; 2, 8 or 32 | Text, images, video | Text <Cite id="cosmos-reason1-repo-2025" /> <Cite id="cosmos-reason2-repo-2025" /> | NVIDIA Open Model License | Limited maintenance |
@@ -91,13 +91,13 @@ New models and support now go to Cosmos 3. Predict 1 and 2.5, Transfer and Reaso
 
 ## Can Cosmos be used commercially?
 
-Yes. The Cosmos 3 license lets anyone use, change and share the models, and sets no conditions on what they generate. Copies passed on must keep the license and its notices <Cite id="cosmos-openmdw-license-2026" />. Models under the older NVIDIA Open Model License can also be used commercially, with more conditions. Anyone who offers a product that uses one of them, or trains another AI model with one or its outputs, must state “Built on NVIDIA Cosmos”. The rights end for users who remove a safety filter without a similar replacement <Cite id="nvidia-open-model-license-2025" />.
+Yes. The Cosmos 3 license lets anyone use, change and share the models, and sets no conditions on what they generate. Copies passed on must keep the license and its notices <Cite id="cosmos-openmdw-license-2026" />. Cosmos models under the older NVIDIA Open Model License can also be used commercially, with more conditions. Anyone who offers a product that uses one, or trains another AI model with it or its outputs, must state “Built on NVIDIA Cosmos”. The rights end for users who remove a safety filter without a similar replacement <Cite id="nvidia-open-model-license-2025" />.
 
-NVIDIA's Cosmos 3 quickstart also needs a separate safety model. Access must be requested <Cite id="nvidia-cosmos-repo-2026" />, and that model carries the older license, so the older terms apply to it <Cite id="cosmos-guardrail-card-2025" />.
+NVIDIA's Cosmos 3 quickstart also needs a separate safety model. Access must be requested <Cite id="nvidia-cosmos-repo-2026" />, and that model carries the older license <Cite id="cosmos-guardrail-card-2025" />.
 
 ## How long does Cosmos take to make a video?
 
-Most models take far longer than the clip lasts. On one RTX PRO 6000 graphics card, NVIDIA's timings for new video run from 55 seconds of computing per second of video down to 1.5 for a simulation of a two-armed robot <Cite id="cosmos-predict2-perf-2025" /> <Cite id="cosmos3-sim-bimanual-card-2026" />.
+Most models take far longer than the clip lasts. On one RTX PRO 6000 graphics card, NVIDIA's timings for new 480p video run from 55 seconds of computing per second of video down to 1.5 for a simulation of a two-armed robot <Cite id="cosmos-predict2-perf-2025" /> <Cite id="cosmos3-sim-bimanual-card-2026" />.
 
 <ColumnComparison label="Compare Cosmos speeds by" initial="Seconds of computing per second of video">
 
@@ -113,7 +113,7 @@ Most models take far longer than the clip lasts. On one RTX PRO 6000 graphics ca
 
 The runs used different software, and NVIDIA warns against ranking across it <Cite id="cosmos3-benchmark-method-2026" />. NVIDIA's table gives no clip length for Predict 2; 5.8 seconds is the model's usual 93 frames <Cite id="cosmos-predict2-video-guide-2025" /> at 16 a second <Cite id="cosmos-predict2-video-config-2025" />.
 
-Redrawing with Nano takes longer. One 480p clip guided by a blur, depth, edge or segmentation map took 217 to 507 seconds on the same card, depending on the software <Cite id="cosmos3-nano-benchmark-2026" />. NVIDIA does not give the clip's length; its example clips last 4 seconds <Cite id="cosmos3-transfer-guide-2026" />. For simulator video, Cosmos3-Nano-Sim-Transfer keeps up with playback for eight scenes at once on a GB200 data-center chip <Cite id="cosmos3-model-reference-2026" />.
+Redrawing with Nano takes longer. One 480p clip guided by a blur, depth, edge or segmentation map took 217 to 507 seconds on the same card, depending on the software <Cite id="cosmos3-nano-benchmark-2026" />. NVIDIA does not give the clip's length, and warns that its 4-second examples <Cite id="cosmos3-transfer-guide-2026" /> may differ <Cite id="cosmos3-nano-benchmark-2026" />. NVIDIA says Cosmos3-Nano-Sim-Transfer keeps up with playback for up to eight simulated scenes at once on a GB200 data-center chip <Cite id="cosmos3-model-reference-2026" />.
 
 ## What hardware does Cosmos need?
 
@@ -129,13 +129,13 @@ Transfer changes the lighting, surfaces or objects in a recorded or simulated vi
 
 <CosmosTrainingGains className="my-6" />
 
-The warehouse study's headline is a 26-point gain, but most of that came from training in a digital copy of the site. Cosmos data added 8.8 points on average over four courses. On the obstacle course, where the robot had done worst, success rose from 54.8% to 83.3%. But the robot also began to hit things there, 0.24 times a run against none before. Idealworks' production navigation, which uses laser scanners and a map, reached every goal. Redrawing one simulated episode took a median of 10.8 minutes <Cite id="idealworks-cosmos-navigation-2026" />.
+The warehouse study's headline is a 26-point gain, but most of that came from training in a digital copy of the site. Cosmos data added 8.8 points on average over four courses. On the obstacle course, where the robot had done worst, success rose from 54.8% to 83.3%. But it also began to hit things, 0.24 times a run against none before. Idealworks' production navigation, which uses laser scanners and a map, reached every goal. Redrawing one simulated episode took a median of 10.8 minutes <Cite id="idealworks-cosmos-navigation-2026" />.
 
 ## Other robot models build on Cosmos
 
 [GR00T](/manipulation/nvidia-gr00t/) N1.7 reads camera images with Reason 2 <Cite id="isaac-gr00t-repo-2026" />, and GR00T 2 is built on Predict 2.5 <Cite id="gr00t-2-whitepaper-2026" />.
 
-Cosmos can also control a robot directly, as [Cosmos Policy](/world-models/world-action-models/) does with Predict 2 <Cite id="cosmos-policy-2026" />. On NVIDIA's simulated RoboLab benchmark, the Cosmos 3 Nano <Term id="policy">policy</Term> finished 36.8% of runs and Edge 22.9%, against 28.0% for the rival π0.5 <Cite id="robolab-leaderboard-2026" />. On a Jetson Thor T5000 robot computer, Edge plans 2.1 seconds of motion in 1.5. The smaller T4000 needs 2.2, slightly too slow <Cite id="cosmos3-edge-policy-card-2026" />.
+Cosmos can also control a robot directly, as [Cosmos Policy](/world-models/world-action-models/) does with Predict 2 <Cite id="cosmos-policy-2026" />. On NVIDIA's simulated RoboLab benchmark, the Cosmos 3 Nano <Term id="policy">policy</Term> finished 36.8% of runs and Edge 22.9%, against 28.0% for the rival π0.5 <Cite id="robolab-leaderboard-2026" />. On a Jetson Thor T5000 robot computer, Edge plans 2.1 seconds of motion in 1.5. The smaller T4000 needs 2.2, enough for 5 actions a second but not 15 <Cite id="cosmos3-edge-policy-card-2026" />.
 
 In NVIDIA's own test on a physical arm, Nano beat π0.5 by 61.9% to 46.3% <Cite id="wamology-2026" />. On another arm, an outside team's fine-tuned Cosmos 3 [trailed π0.5](/world-models/world-action-models/#strong-vlas-still-win-some-comparisons) until it added reinforcement learning <Cite id="imagine-to-achieve-2026" />.
 
