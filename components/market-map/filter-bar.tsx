@@ -24,6 +24,7 @@ import {
   type OpenSourceFilter,
   type StatusFilter,
 } from '@/lib/market-map';
+import { countryName } from '@/lib/country-name';
 import { cx } from '@/lib/utils';
 
 const VIEW_LABELS: Record<MarketMapViewId, string> = {
@@ -328,7 +329,7 @@ export function FilterBar({
           <option value="">All countries</option>
           {countries.map((country) => (
             <option key={country} value={country}>
-              {country}
+              {countryName(country)}
             </option>
           ))}
         </SelectField>

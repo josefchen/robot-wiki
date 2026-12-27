@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { COMPANIES } from '@/data/companies';
+import { ROUNDS } from '@/data/rounds';
 import { UNITREE_PROFILE } from '@/data/company-profiles/unitree';
 import { companySchema, companySegmentSchema } from '@/data/schemas/company';
 
@@ -232,7 +233,7 @@ describe('COMPANIES data', () => {
     expect(kscale?.logo).toBe('k-scale-labs-logo');
   });
 
-  it('keeps Covariant and Genesis AI unknown funding fields null', () => {
+  it('keeps Covariant\'s unknown funding fields null', () => {
     const covariant = COMPANIES.find((c) => c.id === 'covariant');
     // 'acquired' -> 'private' on 2026-10-19: Amazon hired the founders and
     // licensed the models without buying the company, which TechCrunch says
@@ -245,9 +246,20 @@ describe('COMPANIES data', () => {
     expect(covariant?.totalRaisedUsd).toBeNull();
     expect(covariant?.latestRound?.amountUsd).toBeNull();
     expect(covariant?.latestRound?.valuationUsd).toBeNull();
+  });
 
-    const genesis = COMPANIES.find((c) => c.id === 'genesis-ai');
-    expect(genesis?.latestRound?.amountUsd).toBe(105_000_000);
-    expect(genesis?.latestRound?.valuationUsd).toBeNull();
+  it('is never behind the rounds page on a closed round', () => {
+    const plain = (name: string) => name.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '');
+    let checked = 0;
+    for (const round of ROUNDS) {
+      if (round.status !== 'closed') continue;
+      const company = COMPANIES.find((row) => [row.name, ...row.aka].map(plain).includes(plain(round.company)));
+      if (!company) continue;
+      const date = company.latestRound?.date ?? '';
+      // A row dated to a month says no more than that the round fell in it.
+      expect(date.slice(0, round.date.length) >= round.date, `${company.id}: ${date} against ${round.date}`).toBe(true);
+      checked += 1;
+    }
+    expect(checked).toBeGreaterThan(8);
   });
 });

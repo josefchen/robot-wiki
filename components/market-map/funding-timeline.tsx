@@ -160,7 +160,7 @@ export function FundingTimeline({ companies, selectedId, onSelect }: FundingTime
                   )}
                 >
                   {event.amountUsd === null ? event.amountAbsent : formatReportedUsd(event.amountUsd)}
-                  {event.valuationUsd !== null ? ` at ${formatReportedUsd(event.valuationUsd)}` : ''}
+                  {event.valuation ? ` at ${event.valuation}` : ''}
                 </span>
               </button>
             </li>

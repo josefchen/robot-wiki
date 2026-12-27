@@ -422,13 +422,13 @@ describe('timelineEvents', () => {
     expect(byId['figure-ai']).toMatchObject({
       amountUsd: null,
       amountAbsent: 'over $1B',
-      valuationUsd: 39_000_000_000,
+      valuation: '$39B',
       type: 'Series C',
       date: '2025-09-16',
     });
     expect(byId['skild-ai']).toMatchObject({
       amountUsd: 1_400_000_000,
-      valuationUsd: null,
+      valuation: 'over $14B',
       date: '2026-01-14',
     });
     expect(byId['neura-robotics']).toMatchObject({
@@ -446,19 +446,19 @@ describe('timelineEvents', () => {
       // $618M / 2026-08-10 values were the pre-pricing approval snapshot.
       // Dated by the listing on 19 August.
       amountUsd: 904_000_000,
-      valuationUsd: 9_040_000_000,
+      valuation: '$9.04B',
       date: '2026-08-19',
     });
     expect(byId['nimble-robotics']).toMatchObject({
       type: 'Series C',
       amountUsd: 106_000_000,
-      valuationUsd: 1_000_000_000,
+      valuation: '$1B',
       date: '2024-10-23',
     });
 
     const covariant = events.find((event) => event.companyId === 'covariant');
     expect(covariant?.amountUsd).toBeNull();
-    expect(covariant?.valuationUsd).toBeNull();
+    expect(covariant?.valuation).toBeNull();
   });
 
   it('cites the source explicitly linked to a corrected round figure', () => {
@@ -702,7 +702,7 @@ describe('figures a source states without an exact dollar value', () => {
   });
 
   it('is said by the caveat beside it in every record', () => {
-    const words = { exact: '', over: '(?:over|more than|exceeded|exceeds|passed)', nearly: '(?:nearly|close to)', about: 'about', 'up to': 'up to' };
+    const words = { exact: '', over: '(?:over|more than|exceeded|exceeds|passed)', nearly: '(?:nearly|close to)', about: '(?:about|approximately)', 'up to': 'up to' };
     let checked = 0;
     for (const company of COMPANIES) {
       for (const stated of Object.values(company.stated ?? {})) {

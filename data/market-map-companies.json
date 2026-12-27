@@ -64,7 +64,7 @@
       "caveat": { "text": "TechCrunch, citing Bloomberg, puts the valuation at more than $14 billion; no exact figure is given.", "sourceUrls": ["https://techcrunch.com/2026/01/14/robotic-software-maker-skild-ai-hits-14b-valuation/"] }
     },
     "status": "private",
-    "deployments": ["Foxconn Blackwell assembly lines (with Nvidia)", "More than 60 paying customers and over $100M in annual recurring revenue, ten months after its first commercial deployment (company, Sep 2026)", "Zebra/Fetch warehouse AMRs, acquired Apr 2026, about 4% of revenue (company, Sep 2026)"],
+    "deployments": ["More than 60 paying customers and over $100M in annual recurring revenue, ten months after its first commercial deployment (company, Sep 2026)", "Foxconn Blackwell assembly lines (with Nvidia)", "Zebra/Fetch warehouse AMRs, acquired Apr 2026, about 4% of revenue (company, Sep 2026)"],
     "openSource": ["Steel, a GPU rigid-body physics solver for NVIDIA Newton, built with NVIDIA (Apache-2.0, Nov 2026)"],
     "sources": [
       { "url": "https://techcrunch.com/2026/01/14/robotic-software-maker-skild-ai-hits-14b-valuation/", "title": "Skild AI hits $14B valuation", "asOf": "2026-08-18" },
@@ -223,14 +223,15 @@
       "date": "2025-08-20",
       "valuationUsd": 2000000000,
       "leadInvestors": [],
-      "caveat": { "text": "The $405M is two funding rounds announced together; the sources do not give the latest round on its own.", "sourceUrls": ["https://www.cnbc.com/2025/08/20/gates-nvidia-fieldai-robotics.html"] }
+      "caveat": { "text": "The $405M is two funding rounds announced together; the sources do not give the latest round on its own. In October 2026 Business Insider reported a signed term sheet for $700 million at a $10 billion valuation; the round may not have closed.", "sourceUrls": ["https://www.cnbc.com/2025/08/20/gates-nvidia-fieldai-robotics.html", "https://businessinsider.com/robotics-startup-fieldai-raises-at-10b-valuation-in-new-round-2026-10"] }
     },
     "status": "private",
     "deployments": [],
     "openSource": [],
     "sources": [
       { "url": "https://www.cnbc.com/2025/08/20/gates-nvidia-fieldai-robotics.html", "title": "Gates, Nvidia-backed robotics firm Field AI hits $2 billion valuation after recent raise", "asOf": "2026-08-18" },
-      { "url": "https://www.therobotreport.com/fieldai-raises-405m-scales-physics-first-foundation-models/", "title": "FieldAI raises $405M to scale physics-first foundation models (The Robot Report)", "asOf": "2026-08-18" }
+      { "url": "https://www.therobotreport.com/fieldai-raises-405m-scales-physics-first-foundation-models/", "title": "FieldAI raises $405M to scale physics-first foundation models (The Robot Report)", "asOf": "2026-08-18" },
+      { "url": "https://businessinsider.com/robotics-startup-fieldai-raises-at-10b-valuation-in-new-round-2026-10", "title": "Robotics startup FieldAI is set to raise $700 million at a $10 billion valuation", "asOf": "2026-12-12" }
     ],
     "confidence": "high",
     "absent": {
@@ -294,26 +295,27 @@
     "approach": ["synthetic-data", "physics-simulation", "vla"],
     "totalRaisedUsd": null,
     "latestRound": {
-      "type": "Seed",
-      "amountUsd": 105000000,
-      "date": "2025-07-01",
-      "valuationUsd": null,
-      "leadInvestors": ["Eclipse Ventures", "Khosla Ventures"]
+      "type": "Series A",
+      "amountUsd": 500000000,
+      "date": "2026-11-17",
+      "valuationUsd": 3500000000,
+      "leadInvestors": ["Premji Invest", "Khosla Ventures", "Eclipse"],
+      "sourceUrl": "https://www.prnewswire.com/news-releases/genesis-ai-raises-500m-series-a-at-3-5b-valuation-to-master-human-level-dexterity-in-general-purpose-robots-and-deploy-at-scale-302941249.html"
     },
     "status": "private",
     "deployments": ["Targeted customer deployments planned by the end of 2026"],
     "openSource": [],
     "sources": [
       { "url": "https://techfundingnews.com/genesis-ai-105m-seed-funding/", "title": "Genesis AI emerges from stealth with $105M seed funding (TechFundingNews, 2025-07-02)", "asOf": "2026-08-18" },
-      { "url": "https://www.genesis.ai/press", "title": "Genesis AI press page (first-party; GENE-26.5 full-stack demo, May 2026)", "asOf": "2026-08-18" }
+      { "url": "https://www.genesis.ai/press", "title": "Genesis AI press page (first-party; GENE-26.5 full-stack demo, May 2026)", "asOf": "2026-08-18" },
+      { "url": "https://www.prnewswire.com/news-releases/genesis-ai-raises-500m-series-a-at-3-5b-valuation-to-master-human-level-dexterity-in-general-purpose-robots-and-deploy-at-scale-302941249.html", "title": "Genesis AI announces its Series A and post-money valuation", "asOf": "2026-12-12" }
     ],
     "confidence": "high",
     "absent": {
       "founded": { "state": "not-disclosed" },
       "aka": { "state": "not-applicable", "basis": "One name: the fetched bodies of its cited sources and its website call it Genesis AI and give no other name." },
       "openSource": { "state": "not-applicable", "basis": "No open-source release of its own: none is named in the fetched bodies of its cited sources or on its website." },
-      "totalRaisedUsd": { "state": "not-disclosed" },
-      "round.valuationUsd": { "state": "not-disclosed" }
+      "totalRaisedUsd": { "state": "not-disclosed" }
     }
   },
   {
@@ -532,7 +534,7 @@
       "date": "2025-06-17",
       "valuationUsd": 15000000000,
       "leadInvestors": ["BlackRock", "Kleiner Perkins"],
-      "caveat": { "text": "The $600M covers the Series F and a tender offer together; the company does not say how much is new money.", "sourceUrls": ["https://www.appliedintuition.com/press-releases/series-f"] }
+      "caveat": { "text": "The $600M covers the Series F and a tender offer together; the company does not say how much is new money. In November 2026 Bloomberg reported talks to raise at least $1.5 billion at about $30 billion before the new money, not yet closed.", "sourceUrls": ["https://www.appliedintuition.com/press-releases/series-f", "https://finance.yahoo.com/technology/ai/articles/applied-intuition-talks-raise-1-173653699.html"] }
     },
     "status": "private",
     "deployments": ["18 of top 20 automakers"],
@@ -540,7 +542,8 @@
     "sources": [
       { "url": "https://www.appliedintuition.com/blog/series-f", "title": "Series F funding drives $15B valuation (first-party; BlackRock and Kleiner Perkins led)", "asOf": "2026-08-18" },
       { "url": "https://www.semafor.com/article/07/20/2026/applied-intuition-wants-to-turn-robotics-into-childs-play", "title": "Exclusive: Applied Intuition wants to turn robotics into child's play (Semafor; original of the syndicated Yahoo Tech piece)", "asOf": "2026-08-18" },
-      { "url": "https://www.appliedintuition.com/press-releases/series-f", "title": "Applied Intuition Closes $600M Series F at $15B Valuation", "asOf": "2026-10-19" }
+      { "url": "https://www.appliedintuition.com/press-releases/series-f", "title": "Applied Intuition Closes $600M Series F at $15B Valuation", "asOf": "2026-10-19" },
+      { "url": "https://finance.yahoo.com/technology/ai/articles/applied-intuition-talks-raise-1-173653699.html", "title": "Applied Intuition in talks to raise $1.5B at $30B valuation, Bloomberg reports", "asOf": "2026-12-12" }
     ],
     "confidence": "high",
     "absent": {
@@ -567,7 +570,8 @@
       "amountUsd": 70000000,
       "date": "2026-06-17",
       "valuationUsd": null,
-      "leadInvestors": []
+      "leadInvestors": [],
+      "caveat": { "text": "In September 2026 XDOF was reported to be in talks for a Series B at a $1.2 billion valuation; no close has been announced.", "sourceUrls": ["https://finance.yahoo.com/technology/ai/articles/xdof-just-three-months-stealth-233614020.html"] }
     },
     "status": "private",
     "deployments": [],
@@ -575,7 +579,8 @@
     "sources": [
       { "url": "https://techcrunch.com/2026/06/17/collecting-robot-training-data-is-dirty-unglamorous-work-some-ai-labs-are-already-paying-xdof-to-do-it/", "title": "XDOF exits stealth with $70M (Thrive Capital, Spark Capital, a16z, Lux, WndrCo)", "asOf": "2026-08-18" },
       { "url": "https://theaiinsider.tech/2026/06/18/robotics-infrastructure-startup-xdof-emerges-from-stealth-with-70m/", "title": "XDOF Emerges from Stealth with $70M", "asOf": "2026-08-06" },
-      { "url": "https://www.xdof.ai/careers", "title": "Careers | XDOF", "asOf": "2026-10-19" }
+      { "url": "https://www.xdof.ai/careers", "title": "Careers | XDOF", "asOf": "2026-10-19" },
+      { "url": "https://finance.yahoo.com/technology/ai/articles/xdof-just-three-months-stealth-233614020.html", "title": "XDOF, just three months out of stealth, is in talks for a Series B at a $1.2B valuation", "asOf": "2026-12-12" }
     ],
     "confidence": "high",
     "absent": {
@@ -731,7 +736,8 @@
       "amountUsd": 100000000,
       "date": "2024-01-11",
       "valuationUsd": null,
-      "leadInvestors": ["EQT Ventures"]
+      "leadInvestors": ["EQT Ventures"],
+      "caveat": { "text": "In August 2026 SoftBank was reported to be in talks to buy a majority stake at a valuation of about $6 billion; no deal has been announced.", "sourceUrls": ["https://techstartups.com/2026/08/27/softbank-in-talks-to-buy-a-majority-stake-in-humanoid-robot-startup-1x-at-6-billion-valuation/"] }
     },
     "status": "private",
     "deployments": ["NEO home robot: orders open since October 2025; no delivery confirmed by late December 2026"],
@@ -743,7 +749,8 @@
       { "url": "https://humanoidroboticstechnology.com/industry-news/1x-announces-strategic-partnership-with-eqt/", "title": "1X Announces Strategic Partnership with EQT (up to 10,000 humanoids across EQT portfolio companies, 2026-2030)", "asOf": "2026-08-18" },
       { "url": "https://www.humanoidsdaily.com/news/1x-neo-developers-december-runtime-2026-bornich", "title": "1X Will Ship NEO to Developers in December, Plans Weekly Leaderboard and Live Robot Runs", "asOf": "2026-12-16" },
       { "url": "https://www.1x.tech/about", "title": "1X: About (\"based in San Carlos, CA\")", "asOf": "2026-12-27" },
-      { "url": "https://www.humanoidsdaily.com/features/humanoid-robotics-physical-ai-2026-year-in-review", "title": "The Year in Humanoids: What Happened in Humanoid Robotics and Physical AI in 2026 (Humanoids Daily)", "asOf": "2026-12-24" }
+      { "url": "https://www.humanoidsdaily.com/features/humanoid-robotics-physical-ai-2026-year-in-review", "title": "The Year in Humanoids: What Happened in Humanoid Robotics and Physical AI in 2026 (Humanoids Daily)", "asOf": "2026-12-24" },
+      { "url": "https://techstartups.com/2026/08/27/softbank-in-talks-to-buy-a-majority-stake-in-humanoid-robot-startup-1x-at-6-billion-valuation/", "title": "SoftBank in talks to buy a majority stake in humanoid robot startup 1X at $6 billion valuation (Tech Startups, citing The Information)", "asOf": "2026-12-12" }
     ],
     "confidence": "medium",
     "absent": {
@@ -772,7 +779,7 @@
       "valuationUsd": 2500000000,
       "leadInvestors": ["Churchill Capital Corp XI"],
       "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/agility-robotics-churchill-capital-corp-213000922.html",
-      "caveat": { "text": "The companies gave expected gross capital of approximately $465 million before transaction expenses, not an exact figure. The $2.5B is the pre-money equity value announced in June 2026, not a market capitalisation.", "sourceUrls": ["https://finance.yahoo.com/technology/ai/articles/agility-robotics-churchill-capital-corp-110000046.html", "https://techcrunch.com/2026/06/24/agility-robotics-plans-to-go-public-via-spac-in-a-2-5b-deal/"] }
+      "caveat": { "text": "The companies gave expected gross capital of approximately $465 million before transaction expenses, not an exact figure. The $2.5B is the pre-money equity value announced in June 2026, not a market capitalization.", "sourceUrls": ["https://finance.yahoo.com/technology/ai/articles/agility-robotics-churchill-capital-corp-110000046.html", "https://techcrunch.com/2026/06/24/agility-robotics-plans-to-go-public-via-spac-in-a-2-5b-deal/"] }
     },
     "status": "public",
     "deployments": ["GXO Logistics: Digit rented as a service since June 2024, moving totes", "Over $300 million in Digit 5 orders from one customer, subject to contract milestones (November 2026)", "2025 revenue of $1.8 million, over half of it from five robots bought by one investor (merger filings, via Business Insider)", "Schaeffler", "Toyota Motor Manufacturing Canada", "Mercado Libre"],
@@ -793,6 +800,9 @@
       "openSource": { "state": "not-applicable", "basis": "No open-source release of its own: none is named in the fetched bodies of its cited sources or on its website." },
       "totalRaisedUsd": { "state": "not-disclosed" },
       "round.amountUsd": { "state": "not-disclosed" }
+    },
+    "stated": {
+      "round.amountUsd": { "bound": "about", "amount": 465000000, "currency": "USD", "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/agility-robotics-churchill-capital-corp-110000046.html" }
     }
   },
   {
@@ -816,12 +826,13 @@
       "leadInvestors": ["B Capital", "Google"]
     },
     "status": "private",
-    "deployments": ["Mercedes-Benz", "GXO Logistics", "Jabil"],
+    "deployments": ["Mercedes-Benz: proof of concept, 96% success packing car parts, number of tries not given (Google DeepMind, November 2026)", "GXO Logistics: letter of intent; trials begin in 2027, up to 1,000 Apollo robots if targets are met (November 2026)", "Jabil"],
     "openSource": [],
     "sources": [
       { "url": "https://www.cnbc.com/2026/02/11/apptronik-raises-520-million-at-5-billion-valuation-for-apollo-robot.html", "title": "Apptronik raises $520 million at $5 billion valuation", "asOf": "2026-08-18" },
       { "url": "https://apptronik.com/news-collection/apptronik-closes-over-935-million-series-a", "title": "Apptronik Closes Over $935 Million Series A", "asOf": "2026-08-18" },
-      { "url": "https://apptronik.com/news-collection/gxo-and-apptronik-expand-partnership-to-scale-humanoid-deployment", "title": "GXO and Apptronik Expand Partnership to Scale Humanoid Deployment", "asOf": "2026-12-16" }
+      { "url": "https://apptronik.com/news-collection/gxo-and-apptronik-expand-partnership-to-scale-humanoid-deployment", "title": "GXO and Apptronik Expand Partnership to Scale Humanoid Deployment", "asOf": "2026-12-16" },
+      { "url": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/", "title": "Gemini Robotics 2.5 accelerates real-world general dexterity", "asOf": "2026-12-16" }
     ],
     "confidence": "high",
     "absent": {
@@ -1110,7 +1121,8 @@
       "date": "2025-08-01",
       "valuationUsd": null,
       "leadInvestors": [],
-      "sourceUrl": "https://finance.yahoo.com/news/chinese-robot-maker-agibot-completes-104808083.html"
+      "sourceUrl": "https://finance.yahoo.com/news/chinese-robot-maker-agibot-completes-104808083.html",
+      "caveat": { "text": "An investor club's profile reported in October 2026 that a round of about CNY 1 billion to 1.5 billion at about CNY 50 billion was nearing completion; no close has been announced.", "sourceUrls": ["https://siliconvalleyinvestclub.com/companies/agibot/"] }
     },
     "status": "private",
     "deployments": [
@@ -1126,7 +1138,8 @@
       { "url": "https://finance.yahoo.com/news/exclusive-chinese-robot-maker-agibot-092020928.html", "title": "AgiBot plans Hong Kong IPO next year (Reuters; Shanghai-based, Tencent and HongShan backers, PitchBook $2.07B valuation)", "asOf": "2026-08-18" },
       { "url": "https://www.prnewswire.com/news-releases/omdia-ranks-agibot-no1-worldwide-in-humanoid-robot-shipments-in-2025-302656788.html", "title": "Omdia Ranks AGIBOT No.1 Worldwide in Humanoid Robot Shipments in 2025 (first-party)", "asOf": "2026-08-18" },
       { "url": "https://en.wikipedia.org/wiki/AgiBot", "title": "AgiBot - Wikipedia", "asOf": "2026-10-19" },
-      { "url": "https://github.com/AgibotTech", "title": "AgibotTech on GitHub (the company's open-source organisation)", "asOf": "2026-10-19" }
+      { "url": "https://github.com/AgibotTech", "title": "AgibotTech on GitHub (the company's open-source organization)", "asOf": "2026-10-19" },
+      { "url": "https://siliconvalleyinvestclub.com/companies/agibot/", "title": "Zhiyuan Robot company profile", "asOf": "2026-12-12" }
     ],
     "confidence": "high",
     "absent": {
@@ -1379,7 +1392,7 @@
     "founded": null,
     "segment": "humanoids",
     "subSegment": "industrial-humanoids",
-    "description": "Builds humanoid robots, including the L7, and dexterous robot hands, and supplies them to logistics centres run by China Post and SF Group.",
+    "description": "Builds humanoid robots, including the L7, and dexterous robot hands, and supplies them to logistics centers run by China Post and SF Group.",
     "approach": ["embodied-intelligence"],
     "totalRaisedUsd": null,
     "latestRound": {
@@ -1392,7 +1405,7 @@
       "caveat": { "text": "RobotEra says the round raised more than RMB 2 billion (over $200 million) and that its valuation has passed RMB 10 billion; it gives no exact amount or valuation. It followed an RMB 1 billion strategic round announced on 24 March 2026.", "sourceUrls": ["https://www.humanoidsdaily.com/news/robotera-secures-280-million-strategic-round-as-logistics-deployment-scales", "https://www.frontier-enterprise.com/robotera-raises-over-us200-million-in-latest-funding-round/"] }
     },
     "status": "private",
-    "deployments": ["China Post and SF Group: robots in more than ten logistics centres", "Boston Dynamics, NVIDIA and Apple: use its robot hardware (company statement)"],
+    "deployments": ["China Post and SF Group: robots in more than ten logistics centers", "Boston Dynamics, NVIDIA and Apple: use its robot hardware (company statement)"],
     "openSource": [],
     "sources": [
       { "url": "https://pulse2.com/robotera-raises-over-200-million-to-scale-humanoid-robotics-commercialization/", "title": "ROBOTERA Raises Over $200 Million To Scale Humanoid Robotics Commercialization (Pulse 2.0; round led by SF Group)", "asOf": "2026-08-18" },
@@ -2056,7 +2069,7 @@
     "totalRaisedUsd": 411000000,
     "latestRound": {
       "type": "Series D",
-      "amountUsd": 233000000,
+      "amountUsd": null,
       "date": "2025-12-02",
       "valuationUsd": null,
       "leadInvestors": ["NTT Group", "Qatar Investment Authority"],
@@ -2077,7 +2090,11 @@
     "absent": {
       "aka": { "state": "not-applicable", "basis": "One name: the fetched bodies of its cited sources and its website call it Mujin and give no other name." },
       "openSource": { "state": "not-applicable", "basis": "No open-source release of its own: none is named in the fetched bodies of its cited sources or on its website." },
+      "round.amountUsd": { "state": "not-disclosed" },
       "round.valuationUsd": { "state": "not-disclosed" }
+    },
+    "stated": {
+      "round.amountUsd": { "bound": "exact", "amount": 233000000, "currency": "USD", "withDebt": true, "sourceUrl": "https://finance.yahoo.com/news/mujin-raises-us-233-million-140000051.html" }
     }
   },
   {
@@ -2287,7 +2304,7 @@
       "sourceUrl": "https://bonsairobotics.ai/news/bonsai-robotics-acquires-farm-ng-to-lead-the-future-of-autonomous-farming/"
     },
     "status": "acquired",
-    "deployments": ["Axis Ag, Yuma, Arizona: Amiga data-capture platform characterising lettuce"],
+    "deployments": ["Axis Ag, Yuma, Arizona: Amiga data-capture platform characterizing lettuce"],
     "openSource": ["farm-ng-core: C++ and Python library for the farm-ng logging format", "Amiga development kits (amiga-dev-kit, farm-ng-amiga) and an Amiga ROS bridge"],
     "sources": [
       { "url": "https://farm-ng.com/", "title": "Farm-ng - Autonomous Farm Robots", "asOf": "2026-08-06" },
@@ -2363,10 +2380,11 @@
     "totalRaisedUsd": 65600000,
     "latestRound": {
       "type": "Series A",
-      "amountUsd": 43100000,
+      "amountUsd": null,
       "date": "2025-03-31",
       "valuationUsd": null,
-      "leadInvestors": ["Avataar Ventures"]
+      "leadInvestors": ["Avataar Ventures"],
+      "caveat": { "text": "The $43.1 million is $20.6 million of equity and $22.5 million of debt.", "sourceUrls": ["https://www.therobotreport.com/chef-robotics-brings-in-43m-to-deploy-more-food-assembly-robots/"] }
     },
     "status": "private",
     "deployments": ["Amy's Kitchen", "Sunbasket", "Chef Bombay", "Cafe Spice"],
@@ -2379,7 +2397,11 @@
     "absent": {
       "aka": { "state": "not-applicable", "basis": "One name: the fetched bodies of its cited sources and its website call it Chef Robotics and give no other name." },
       "openSource": { "state": "not-applicable", "basis": "No open-source release of its own: none is named in the fetched bodies of its cited sources or on its website." },
+      "round.amountUsd": { "state": "not-disclosed" },
       "round.valuationUsd": { "state": "not-disclosed" }
+    },
+    "stated": {
+      "round.amountUsd": { "bound": "exact", "amount": 43100000, "currency": "USD", "withDebt": true, "sourceUrl": "https://www.therobotreport.com/chef-robotics-brings-in-43m-to-deploy-more-food-assembly-robots/" }
     }
   },
   {
@@ -2481,7 +2503,7 @@
     "totalRaisedUsd": null,
     "latestRound": {
       "type": "Strategic investment",
-      "amountUsd": 400000000,
+      "amountUsd": null,
       "date": "2026-10-12",
       "valuationUsd": null,
       "leadInvestors": ["Stryker"],
@@ -2501,7 +2523,11 @@
     "absent": {
       "openSource": { "state": "not-applicable", "basis": "No open-source release of its own: none is named in the fetched bodies of its cited sources or on its website." },
       "totalRaisedUsd": { "state": "not-disclosed" },
+      "round.amountUsd": { "state": "not-disclosed" },
       "round.valuationUsd": { "state": "not-disclosed" }
+    },
+    "stated": {
+      "round.amountUsd": { "bound": "about", "amount": 400000000, "currency": "USD", "sourceUrl": "https://www.therobotreport.com/stryker-invests-400m-into-cmr-surgical/" }
     }
   },
   {
@@ -2747,12 +2773,12 @@
     "totalRaisedUsd": null,
     "latestRound": {
       "type": null,
-      "amountUsd": 250000000,
-      "date": "2025-10-28",
+      "amountUsd": 150000000,
+      "date": "2025-03-21",
       "valuationUsd": null,
-      "leadInvestors": ["Eclipse"],
-      "sourceUrl": "https://news.bloomberglaw.com/private-equity/cruise-founders-robot-startup-is-in-talks-for-4-billion-value",
-      "caveat": { "text": "Bloomberg reported in October 2025 that the round was set to raise $250 million at a valuation of more than $4 billion, citing people familiar; no close has been announced. Its March 2025 round raised $150 million.", "sourceUrls": ["https://news.bloomberglaw.com/private-equity/cruise-founders-robot-startup-is-in-talks-for-4-billion-value", "https://www.therobotreport.com/the-bot-company-led-by-kyle-vogt-brings-in-another-150m/"] }
+      "leadInvestors": [],
+      "sourceUrl": "https://www.therobotreport.com/the-bot-company-led-by-kyle-vogt-brings-in-another-150m/",
+      "caveat": { "text": "The date is that of the first report. In October 2025 Bloomberg, citing people familiar, reported talks to raise $250 million at a valuation of more than $4 billion; no close has been announced.", "sourceUrls": ["https://news.bloomberglaw.com/private-equity/cruise-founders-robot-startup-is-in-talks-for-4-billion-value"] }
     },
     "status": "private",
     "deployments": [],
@@ -2768,7 +2794,8 @@
       "openSource": { "state": "not-applicable", "basis": "No open-source release of its own: none is named in the fetched bodies of its cited sources or on its website." },
       "totalRaisedUsd": { "state": "not-disclosed" },
       "round.type": { "state": "not-disclosed" },
-      "round.valuationUsd": { "state": "not-disclosed" }
+      "round.valuationUsd": { "state": "not-disclosed" },
+      "round.leadInvestors": { "state": "not-disclosed" }
     }
   },
   {
@@ -3251,7 +3278,7 @@
       "totalRaisedUsd": { "state": "not-disclosed" },
       "round.type": { "state": "not-disclosed" },
       "round.amountUsd": { "state": "not-disclosed" },
-      "round.valuationUsd": { "state": "not-disclosed", "basis": "Its own release calls it a unicorn, a valuation of at least $1 billion; no fetched source states a figure or the round behind it." },
+      "round.valuationUsd": { "state": "not-disclosed" },
       "round.leadInvestors": { "state": "not-disclosed" }
     },
     "stated": {
@@ -3279,7 +3306,7 @@
       "valuationUsd": null,
       "leadInvestors": ["National Growth Fund"],
       "sourceUrl": "https://www.irobotnews.com/news/articleView.html?idxno=48173",
-      "caveat": { "text": "Korea's National Growth Fund approved KRW 350 billion of equity funding on 27 August 2026 for a robot-hand factory and AI centre in Jeonbuk: KRW 150 billion in convertible preferred shares from its Advanced Strategic Industries Fund and KRW 200 billion to come from private investors. The card gives no dollar figure.", "sourceUrls": ["https://www.irobotnews.com/news/articleView.html?idxno=48173", "https://m.news.nate.com/view/20260827n35300"] }
+      "caveat": { "text": "Korea's National Growth Fund approved KRW 350 billion of equity funding on 27 August 2026 for a robot-hand factory and AI center in Jeonbuk: KRW 150 billion in convertible preferred shares from its Advanced Strategic Industries Fund and KRW 200 billion to come from private investors. The card gives no dollar figure.", "sourceUrls": ["https://www.irobotnews.com/news/articleView.html?idxno=48173", "https://m.news.nate.com/view/20260827n35300"] }
     },
     "status": "private",
     "deployments": ["Allegro Hand with Meta FAIR's Digit Plexus tactile platform, which Wonik manufactures and distributes (announced November 2024)", "Airporter cart robots at Incheon International Airport (2019)", "Allegro Dog quadruped supplied to the U.S. Naval Research Laboratory (2013)"],
@@ -4253,7 +4280,7 @@
     "founded": 2017,
     "segment": "vertical-applications",
     "subSegment": "defense",
-    "description": "Builds autonomous systems for the U.S. and allied militaries, such as drones, autonomous submarines and sentry towers, run by its Lattice software.",
+    "description": "Builds autonomous systems for the US and allied militaries, such as drones, autonomous submarines and sentry towers, run by its Lattice software.",
     "approach": ["defense-autonomy", "ai-military-systems"],
     "totalRaisedUsd": null,
     "latestRound": {
@@ -4266,7 +4293,7 @@
       "caveat": { "text": "TechCrunch reports that Anduril has raised more than $11 billion in total; it gives no exact figure.", "sourceUrls": ["https://techcrunch.com/2026/05/13/anduril-raises-5b-doubles-valuation-to-61b/"] }
     },
     "status": "private",
-    "deployments": ["Its president has said it is a heavy participant in the Middle East conflict (2026)", "A U.S. Army contract for Lattice battle-manager software and a Dutch Ministry of Defence contract (May 2026)"],
+    "deployments": ["A US Army contract for Lattice battle-manager software and a Dutch Ministry of Defence contract (May 2026)", "Its president has said it is a heavy participant in the Middle East conflict (2026)"],
     "openSource": [],
     "sources": [
       { "url": "https://www.businessinsider.com/investors-to-know-in-robotics-and-physical-ai-2026-6", "title": "Meet the 22 investors to know in robotics and physical AI (Business Insider, June 2026)", "asOf": "2026-08-18" },
@@ -4638,7 +4665,7 @@
     "founded": 2015,
     "segment": "industrial-logistics",
     "subSegment": "warehouse-automation",
-    "description": "Makes autonomous mobile robots and software for warehouse order fulfilment, and in February 2026 launched Gino 1, a humanoid robot for warehouses; it listed in Hong Kong in July 2025.",
+    "description": "Makes autonomous mobile robots and software for warehouse order fulfillment, and in February 2026 launched Gino 1, a humanoid robot for warehouses; it listed in Hong Kong in July 2025.",
     "approach": ["amr", "warehouse-automation", "humanoid"],
     "totalRaisedUsd": null,
     "latestRound": {
