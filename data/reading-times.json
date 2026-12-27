@@ -184,7 +184,7 @@
     "minutes": 10
   },
   "data-hardware/robot-learning-stack": {
-    "words": 1621,
+    "words": 1627,
     "minutes": 8
   },
   "data-hardware/data-market": {
@@ -192,7 +192,7 @@
     "minutes": 14
   },
   "data-hardware/research-arms-compared": {
-    "words": 1280,
+    "words": 1291,
     "minutes": 6
   },
   "data-hardware/open-source-robotics": {
@@ -224,12 +224,16 @@
     "minutes": 8
   },
   "data-hardware/lerobot": {
-    "words": 1634,
+    "words": 1647,
     "minutes": 8
   },
   "data-hardware/robot-benchmarks": {
     "words": 1638,
     "minutes": 8
+  },
+  "data-hardware/robot-data-formats": {
+    "words": 1794,
+    "minutes": 9
   },
   "classical/kinematics": {
     "words": 1635,
@@ -240,7 +244,7 @@
     "minutes": 8
   },
   "classical/control": {
-    "words": 1620,
+    "words": 1643,
     "minutes": 8
   },
   "classical/state-estimation": {
@@ -342,5 +346,9 @@
   "adjacent/underwater-robots": {
     "words": 1420,
     "minutes": 7
+  },
+  "adjacent/collaborative-robots": {
+    "words": 1552,
+    "minutes": 8
   }
 }
