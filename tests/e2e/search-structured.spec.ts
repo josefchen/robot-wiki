@@ -136,7 +136,7 @@ test.describe('structured search on the static export', () => {
       ['unitree wiki', '/companies/unitree/'],
       ['jepa wiki', '/world-models/jepa/'],
       ['intuitive surgical wiki', '/adjacent/surgical/'],
-      ['physical intelligence wiki', '/manipulation/pi-line/'],
+      ['physical intelligence wiki', '/companies/physical-intelligence/'],
     ]) {
       await box.fill(query);
       await expect(first).toHaveAttribute('href', path);
