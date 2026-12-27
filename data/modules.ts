@@ -310,7 +310,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'action-chunking',
     'Action Chunking (ACT and ALOHA)',
-    'ACT predicts short action sequences and smooths them with temporal ensembling.',
+    'How many moves to predict and play at once.',
   ],
   [
     'manipulation',

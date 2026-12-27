@@ -1113,4 +1113,10 @@ describe('queries that name a kind of page', () => {
     const lookup = async () => ({ results: pages.map((page, i) => ({ ...fakeResult(page), id: String(i), score: 1 })) });
     expect((await searchPagefind(lookup, 'diffusion policy tutorial')).map(hit => hit.url)).toEqual(['/diffusion/', '/roadmap/']);
   });
+
+  it('keeps the results for the topic when no page is named for it', async () => {
+    const page: PagefindResultData = { url: '/lerobot/', meta: { title: 'LeRobot' }, content: 'The SO-101 is a low-cost arm.' };
+    const lookup = async () => ({ results: [{ ...fakeResult(page), id: '0', score: 1 }] });
+    expect((await searchPagefind(lookup, 'SO-101 tutorial')).map(hit => hit.url)).toEqual(['/lerobot/']);
+  });
 });
