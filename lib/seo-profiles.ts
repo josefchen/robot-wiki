@@ -752,7 +752,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Robot Training Data Cost per Hour and Sellers',
     headTerm: 'robot training data',
     description:
-      'Robot training data costs $75 to $150 an hour in China and from $450 in the US. See what 1,000 demonstrations cost to buy or collect, and your rights.',
+      'Robot training data from real robots costs $75 to $150 an hour in China and from $450 at one US seller. See what 1,000 demonstrations cost and your rights.',
     queries: ['robot training data cost per hour', 'robot data collection companies'],
   },
   '/data-hardware/datasets/': {
