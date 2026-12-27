@@ -53,6 +53,7 @@ citations:
   - fortune-openai-robotics-2026
   - nvidia-astranomy-2026
   - aa-robotics-2026
+  - aa-robotics-astra-2026
   - robocolosseum-2026
   - sensenova-astra-2026
   - zap-2026
@@ -111,7 +112,7 @@ The hierarchy thesis splits thinking from moving: a vision-language model plans 
 
 <HelixClockwork className="my-6" />
 
-Figure showed Helix 02 unloading and reloading a dishwasher in one four-minute run without a reset or human help <Cite id="helix-02-2026" />. Google DeepMind reported 96% success picking and packing parts with Apptronik’s Apollo 2 at Mercedes-Benz <Cite id="gemini-robotics-2-5-2026" />. The kitchen video shows how long a sequence can last. The factory trial measures how often one task succeeds.
+Figure showed Helix 02 unloading and reloading a dishwasher in one four-minute run without a reset or human help <Cite id="helix-02-2026" />. Google DeepMind reported 96% success picking and packing parts with Apptronik’s Apollo 2 in a proof of concept at Mercedes-Benz <Cite id="gemini-robotics-2-5-2026" />. The kitchen video shows how long a sequence can last. The factory trial measures how often one task succeeds.
 
 Can a single network handle the planning too? π0.7 combines familiar skills in new ways <Cite id="pi07-2026" />. Gemini Robotics 1.5 alternates reasoning and action within one VLA <Cite id="gemini-robotics-15-2025" />.
 
@@ -124,10 +125,10 @@ The world-model thesis: learn [how the world changes](/world-models/taxonomy/), 
 
 | Model | Result |
 | --- | --- |
-| GR00T 2 | NVIDIA's world action model, released November 2026 <Cite id="gr00t-2-2026" /> |
+| GR00T 2 | NVIDIA's world action model, announced November 2026 <Cite id="gr00t-2-2026" /> |
 | DreamZero | Over 2x better generalization to new tasks and environments than leading VLAs <Cite id="dreamzero-2026" /> |
 | V-JEPA 2 | Pick-and-place in two new labs after learning from under 62 hours of video paired with arm pose and gripper state <Cite id="vjepa2-2025" /> |
-| Hierarchical world model | Real pick-and-place from a goal image 70% of the time, against 0% single-level <Cite id="hwm-2026" /> |
+| Hierarchical world model | Real pick-and-place from a goal image: 70% with a cup and 60% with a box, against 0% single-level <Cite id="hwm-2026" /> |
 | RoboJEPA | Prediction error follows a power law in compute, across 12 embodiments <Cite id="robojepa-2026" /> |
 
 The gap is contact. Cosmos 3 trained on up to 31 trillion tokens <span className="block" data-cosmos-source-placement="line-start"><Cite id="cosmos-3-2026" />,</span> yet no world model predicts contact well enough for manipulation, where a millimeter turns a grip into a slip. It fails if world-model training cannot beat VLA scaling alone on real contact-rich tasks.
@@ -167,7 +168,7 @@ Generalist reports base models "trained without any robot data" that reach 99% a
 <span id="humanoid-versus-task-specific" />
 ## Cost per task decides between humanoid and task-specific robots
 
-Figure, Tesla, 1X, Apptronik and Unitree bet a human-shaped body fits a world built for humans. Rodney Brooks bets purpose-built machines win on cost and reliability for any prespecified task <Cite id="brooks-dexterity-2025" />, and Amazon has deployed its [millionth robot](/data-hardware/warehouse-robots/) <Cite id="amazon-million-robots-2025" />. Agility sits between: Digit does narrow logistics work <Cite id="agility-digit-production" />, backed by over \$300 million in committed Digit 5 orders <Cite id="agility-nasdaq-listing-2026" />.
+Figure, Tesla, 1X, Apptronik and Unitree bet a human-shaped body fits a world built for humans. Rodney Brooks bets purpose-built machines win on cost and reliability for any prespecified task <Cite id="brooks-dexterity-2025" />, and Amazon has deployed its [millionth robot](/data-hardware/warehouse-robots/) <Cite id="amazon-million-robots-2025" />. Agility sits between: Digit does narrow logistics work <Cite id="agility-digit-production" />, backed by over \$300 million in Digit 5 orders, subject to contract milestones <Cite id="agility-nasdaq-listing-2026" />.
 
 <Image id="amazon-drive-unit-2023" />
 
@@ -185,7 +186,7 @@ The general-model thesis: a general AI model, given a harness, controls a robot 
 | Who measured | Test and result | Limit |
 | --- | --- | --- |
 | NVIDIA | In the RoboLab-120 simulation, GPT-6 Astra’s agentic policy succeeded 74.8% of the time. Lakeside reached 51.0% <Cite id="nvidia-astranomy-2026" />. | Pick-and-place only. Astra averaged 13.37 seconds per call. Its estimated token cost was USD 36.40 per successful episode. |
-| Artificial Analysis | On eight tabletop tasks with a physical six-axis arm, Astra ranked first with a score of 69.4 out of 100 <Cite id="aa-robotics-2026" />. | Astra averaged about 30 minutes per task. A person averaged 20 seconds. |
+| Artificial Analysis | On eight tabletop tasks with a physical six-axis arm, GPT-6 Astra ranked first in October 2026 with 69.4 out of 100 <Cite id="aa-robotics-2026" />. GPT-6.3 Astra scored 96 in December <Cite id="aa-robotics-astra-2026" />. | GPT-6 Astra averaged about 30 minutes per task. A person averaged 20 seconds. |
 | RoboColosseum authors | In 5,699 blinded comparisons across 124 physical sites, the judges rated frontier agents about as highly as specialist robot policies <Cite id="robocolosseum-2026" />. | Robots in both groups struggled to finish open-world tasks reliably. |
 | SenseNova joint team | On physical hardware, Astra completed 17 of 18 rigid pick-and-place trials and none of 11 plug insertions <Cite id="sensenova-astra-2026" />. | The team supplied different instructions and tools on each platform. [Who wrote the grasp script?](/frontier/generalization/) |
 | ZAP authors | On ten tasks with a physical two-arm robot, ZAP and Astra each finished 29 of 30 trials using the same tools <Cite id="zap-2026" />. | Estimated mean cost per task was USD 0.29 for ZAP and USD 4.87 for Astra. |

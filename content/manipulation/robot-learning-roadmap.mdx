@@ -118,7 +118,7 @@ A [pretrained VLA](/manipulation/foundation-models/) can help with language, new
 
 ## Stage 6: define success before the run
 
-Fix success, failure, reset and timeout before the main run, and report trial counts and uncertainty, which papers often omit <Cite id="kress-gazit-evaluation-2024" />. STEP's sequential test needs up to 32% fewer trials <Cite id="optimal-stopping-2025" />. Measure latency: 100 ms nearly halved simulated success on moving targets <Cite id="vla-lagbench-2026" />.
+Fix success, failure, reset and timeout before the main run, and report trial counts and uncertainty, which papers often omit <Cite id="kress-gazit-evaluation-2024" />. STEP's sequential test needs up to 32% fewer trials <Cite id="optimal-stopping-2025" />. Measure latency: 100 ms cut simulated success at setting a bowl on a moving plate from 71.5% to 40.5% <Cite id="vla-lagbench-2026" />.
 
 Test success under controlled changes: LIBERO-Plus perturbs LIBERO <Cite id="libero-2023" /> tasks in seven ways, such as viewpoint and lighting <Cite id="libero-plus-2025" />.
 
@@ -130,7 +130,7 @@ Domain randomization varies the simulation until reality looks like one more var
 
 <Image id="robocasa-kitchens-2024" />
 
-Online RL needs safe exploration, automatic resets and cheap evaluation, which SERL bundles <Cite id="serl-2024" />. Without them, use <Term id="imitation-learning">imitation learning</Term> or offline RL on logged data <Cite id="offline-rl-tutorial-2020" />. With them, real-arm [RL fine-tuning](/manipulation/rl-finetuning/) hit 100% on precise tasks in 1 to 2.5 hours <Cite id="hil-serl-2024" />.
+Online RL needs safe exploration, automatic resets and cheap evaluation, which SERL bundles <Cite id="serl-2024" />. Without them, use <Term id="imitation-learning">imitation learning</Term> or offline RL on logged data <Cite id="offline-rl-tutorial-2020" />. With them, real-arm [RL fine-tuning](/manipulation/rl-finetuning/) hit 100% on precise tasks, most within 1 to 2.5 hours <Cite id="hil-serl-2024" />.
 
 One demonstration per task can be the starting budget. With that much supervised training, OpenVLA-OFT averaged 48.9% across four LIBERO suites. After further practice with SimpleVLA-RL it averaged 96.9% <Cite id="simplevla-rl-2025" />. The extra attempts took place in simulation.
 

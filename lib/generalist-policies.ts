@@ -228,7 +228,7 @@ export const GENERALIST_RELEASES: readonly GeneralistRelease[] = [
     released: '2026-07',
     dateLabel: 'Jul 2026',
     openWeights: false,
-    weightsNote: "The July 30 announcement provides AI Studio/private-preview access for ER 2 and early-access partnerships for VLA/On-Device; weight downloads and licensing terms are not disclosed.",
+    weightsNote: "ER 2 is in public preview through the Gemini API. The VLA and On-Device models are for early-access partners; weight downloads and licensing terms are not disclosed.",
     provenance: 'blog',
     capability:
       "July 30, 2026 announcement: VLA whole-body control; one checkpoint on Apollo 2 with SharpaWave, Apollo 2 with Inspire, and Franka Duo with Robotiq. Separate ER 2 and On-Device 2 roles.",

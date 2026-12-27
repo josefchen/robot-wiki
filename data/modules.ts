@@ -170,7 +170,7 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
         bar: 'Crash rates against human drivers',
         record: {
           article: 'adjacent/autonomous-vehicles',
-          text: '95 percent fewer serious-injury-or-worse crashes over 271.3 million rider-only miles',
+          text: '95 percent fewer serious-injury-or-worse crashes over 339.1 million rider-only miles',
           citationId: 'waymo-safety-hub-2026',
         },
       },

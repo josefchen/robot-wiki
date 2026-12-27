@@ -69,6 +69,7 @@ import { ADDITIONS as DEC23_TOP_PAGES_ADDITIONS } from './citation-additions/dec
 import { ADDITIONS as DEC24_CORRECTIONS_ADDITIONS } from './citation-additions/dec24-corrections.ts';
 import { ADDITIONS as DEC24_GUIDES_ADDITIONS } from './citation-additions/dec24-guides.ts';
 import { ADDITIONS as DEC25_CORRECTIONS_ADDITIONS } from './citation-additions/dec25-corrections.ts';
+import { ADDITIONS as DEC28_CROSS_CHECK_ADDITIONS } from './citation-additions/dec28-cross-check.ts';
 import { ADDITIONS as DEC27_ROBOT_DATA_FORMATS_ADDITIONS } from './citation-additions/dec27-robot-data-formats.ts';
 import { ADDITIONS as DEC27_COBOTS_ADDITIONS } from './citation-additions/dec27-cobots.ts';
 import { ADDITIONS as DEC27_ROBOTICS_2026_ADDITIONS } from './citation-additions/dec27-robotics-2026.ts';
@@ -6900,8 +6901,8 @@ export const CITATIONS: Citation[] = [
     // Patent analysis, verified 2026-08-12: WO2026080687 describes a
     // tendon-driven hand with forearm actuators, ~4 DoF per finger, 2 wrist
     // DoF, three tendons per finger, 22 DoF in the hand as Teslarati
-    // describes the V3 configuration; the post also documents Musk's
-    // April 19, 2026 "this one didn't actually work" design change.
+    // describes the V3 configuration. It predates Musk's April 19, 2026
+    // "this one didn't actually work" post, which Teslarati carries.
     id: 'droids-optimus-v3-hand-2026',
     title:
       "The Forearm Is the New Hand: Inside Tesla's Optimus V3 Patents",
@@ -23794,6 +23795,7 @@ export const CITATIONS: Citation[] = [
   ...DEC24_CORRECTIONS_ADDITIONS,
   ...DEC24_GUIDES_ADDITIONS,
   ...DEC25_CORRECTIONS_ADDITIONS,
+  ...DEC28_CROSS_CHECK_ADDITIONS,
   ...DEC27_ROBOT_DATA_FORMATS_ADDITIONS,
   ...DEC27_COBOTS_ADDITIONS,
   ...DEC27_ROBOTICS_2026_ADDITIONS,

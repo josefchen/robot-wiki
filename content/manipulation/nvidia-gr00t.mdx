@@ -91,7 +91,7 @@ GR00T 2 is a <Term id="world-action-model">world action model</Term>, in which o
 
 A reasoning agent directs the model and repairs dropped parts with code skills. NVIDIA post-trains GR00T 2 on real robots and inside a world model <Cite id="gr00t-2-whitepaper-2026" />. NVIDIA's Jim Fan argues that [world action models](/world-models/world-action-models/) will replace VLAs <Cite id="fan-robotics-end-game-2026" />.
 
-The earlier N2 preview built on DreamZero, a 14-billion-parameter video model that controls a robot seven times a second <Cite id="nvidia-gtc-gr00t-n2-2026" /> <Cite id="dreamzero-2026" />.
+The earlier N2 preview built on DreamZero, a 14-billion-parameter video model that controls a robot about seven times a second on two GB200 GPUs <Cite id="nvidia-gtc-gr00t-n2-2026" /> <Cite id="dreamzero-2026" />.
 
 ## Isaac, Cosmos and human video supply the data
 
@@ -128,7 +128,7 @@ NVIDIA filtered that video from its million-hour Human-1M collection <Cite id="g
 
 NVIDIA chose the 50 [few-shot tasks](/frontier/generalization/) because five Dexter demonstrations reached at least 80%, so the 95% "is high partly by construction" <Cite id="gr00t-2-whitepaper-2026" />. [Progress scores](/frontier/reliability-gap/) can hide failure. In the same report, a toy-truck policy trained on about 20 demonstrations scored 81 of 100 for progress but finished 1 of 10 trials <Cite id="gr00t-2-whitepaper-2026" />.
 
-The human-video gain rests on one training run per setting. With 45% of samples from Dexter, more human video raised its finish rate from 27% to 41%, over 216 attempts per model <Cite id="gr00t-2-whitepaper-2026" />.
+The human-video gain rests on one training run per setting. With 45% of samples from Dexter, training on all the human-video tasks instead of 1% of them raised its finish rate from 27% to 41%, over 216 attempts per model. A model that saw no human video reached 18% <Cite id="gr00t-2-whitepaper-2026" />.
 
 ## Jetson Thor runs the policy on the robot
 

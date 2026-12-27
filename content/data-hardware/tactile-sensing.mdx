@@ -27,6 +27,7 @@ citations:
   - lingbot-touch-release-2026
   - digit-sensor-2020
   - tactile-outlook-2025
+  - gelsight-store-2026
   - digit-360-2024
   - meta-fair-touch-2024
   - gelslim3-2021
@@ -94,11 +95,11 @@ Consider a jar lid turning between two fingers. Did the skin begin to slide, or 
 
 | Sensor or hand | What it senses | Price or access |
 | --- | --- | --- |
-| DIGIT (Meta FAIR) | Open optical fingertip sensor <Cite id="digit-sensor-2020" /> | \$350 <Cite id="tactile-outlook-2025" /> |
-| GelSight Mini | Optical fingertip sensor | \$500 <Cite id="tactile-outlook-2025" /> |
+| DIGIT (Meta FAIR) | Open optical fingertip sensor <Cite id="digit-sensor-2020" /> | \$355 <Cite id="gelsight-store-2026" /> |
+| GelSight Mini | Optical fingertip sensor | \$510 <Cite id="gelsight-store-2026" /> |
 | Digit 360 | About 8.3 million sensing points; pressing and sliding forces resolved to 1.01 and 1.27 mN in the most sensitive region tested <Cite id="digit-360-2024" /> | Made by GelSight under a Meta partnership announced in October 2024 <Cite id="meta-fair-touch-2024" /> |
 | ORCA v2.1 Touch hand | 363 sensing locations across five fingertips, forces down to 0.1 N <Cite id="orca-v21-touch-sheet" /> | From \$6,100; sensor modules and firmware proprietary <Cite id="orca-v2-models" /> |
-| Unitree Dex5-1 hand | 94 tactile sensors; 20 DoF, 16 active <Cite id="unitree-dex5-1-2026" /> | Sold standalone <Cite id="unitree-dex5-1-2026" /> |
+| Unitree Dex5-1P hand | 94 pressure sensors; 20 DoF, 16 active <Cite id="unitree-dex5-1-2026" /> | Sold standalone <Cite id="unitree-dex5-1-2026" /> |
 | Unitree Dex3-1 hand | Optional tactile array <Cite id="unitree-g1-2026" /> | Option on the G1 EDU <Cite id="unitree-g1-2026" /> |
 | Sharpa Wave hand | 22 active DoF, high-resolution touch <Cite id="sharpa-wave-2026" /> | Price on inquiry <Cite id="sharpa-wave-2026" /> |
 
@@ -110,17 +111,17 @@ DROID's Franka arms carry three cameras and no tactile sensors <Cite id="droid-2
 
 The TouchScale [dataset](/data-hardware/datasets/) recorded 500 hours of instructed tasks with 880-taxel touch gloves on both hands <Cite id="touchscale-2026" />. SharpaDex holds 28,993 teleoperated episodes, about 300 hours, on two touch-sensing dexterous hands <Cite id="sharpadex-v1-2026" />. TacClaw-Infinity reports over 10,000 hours of handheld recordings with fingertip touch <Cite id="tacclaw-infinity-2026" />.
 
-In the <Term id="teleoperation">teleoperation</Term> rigs Holson saw, operators could open and close a gripper but felt no force. That limited task precision to 1 to 3 cm <Cite id="holson-olympics-2025" />. DITTO-X feeds joint force and fingertip contact back to the operator and beats a commercial glove on quality and throughput <Cite id="ditto-x-2026" /> ([teleoperation rigs](/data-hardware/teleop-rigs/)).
+In the <Term id="teleoperation">teleoperation</Term> rigs Holson saw, operators could open and close a gripper but felt no force. From videos, he guessed a task precision of 1 to 3 cm <Cite id="holson-olympics-2025" />. DITTO-X feeds joint force and fingertip contact back to the operator and beats a commercial glove on quality and throughput <Cite id="ditto-x-2026" /> ([teleoperation rigs](/data-hardware/teleop-rigs/)).
 
 ## Adding touch raises measured success
 
-In 720 real-robot trials, a 2026 study measured 57.8% success without touch and 78.9% with it <Cite id="tactile-cues-study-2026" />. On three contact-rich tasks with identical data and architecture, finger tactile arrays added 31.7 to 60.0 points and wrist cameras 18.3 to 28.3 <Cite id="tactile-vs-wrist-camera-2026" />.
+A 2026 study ran 90 real-robot trials each way: success was 57.8% without touch and 78.9% with it <Cite id="tactile-cues-study-2026" />. On three contact-rich tasks with identical data and architecture, finger tactile arrays added 31.7 to 60.0 points and wrist cameras 18.3 to 28.3 <Cite id="tactile-vs-wrist-camera-2026" />.
 
 Ego2Real corrected human demonstrations with glove contact and raised a physical [bimanual](/manipulation/bimanual-manipulation/) bottle handover from 2 of 15 to 12 of 15 <Cite id="ego2real-tactile-2026" />. Pretrained on about 2,000 hours of tactile-glove demonstrations, FACT reached 41.4% on seven tasks with a real two-handed robot. π0.5, fine-tuned on the same 100 recordings a task, reached 1.4% <Cite id="fact-2026" />.
 
 Predicting contact, ForeTac kept a physical chip grasp within force limits in 14 of 20 trials, against 4 of 20 for the baseline <Cite id="foretac-2026" />. In Blind Baoding, a Shadow Hand Lite given binary touch with its joint angles averaged 34.75 turns, against 5 without touch <Cite id="blind-baoding-2026" />.
 
-T-Rex, a touch-reading [vision-language-action model](/manipulation/vla-models/), beat its strongest baseline by over 30% on 12 delicate-force tasks <Cite id="t-rex-2026" />. Robbyant reports that LingBot-Touch raised four policies by 14 to 26 points <Cite id="lingbot-touch-release-2026" />.
+T-Rex, a touch-reading [vision-language-action model](/manipulation/vla-models/), reached 65% on 12 delicate-force tasks, 30 points above its strongest baseline <Cite id="t-rex-2026" />. Robbyant reports that LingBot-Touch raised four policies by 14 to 26 points <Cite id="lingbot-touch-release-2026" />.
 
 Even with the same tactile hand, [multi-finger tasks](/frontier/dexterity/) vary in difficulty. Gemini Robotics 2 unscrewed a bulb in 92% of trials with a SharpaWave hand. Success on other tasks with that hand ranged from 32 to 44% <Cite id="gemini-robotics-2-2026" />.
 

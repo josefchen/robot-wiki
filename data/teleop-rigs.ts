@@ -41,7 +41,7 @@ const ROWS: TeleopRig[] = [
       'The leader commands the corresponding follower joints. The recording keeps the commanded and observed positions distinct',
     details: {
       cost:
-        'The 2023 ACT paper put the original bimanual ALOHA at $18k, or $20k after optional add-ons such as cameras. That is the authors\' build cost for one configuration, not a current vendor quote. Trossen Robotics, which renamed its ALOHA line Trossen AI, lists the bimanual Stationary AI at $23,995.95 and Mobile AI at $33,695.95, with the single-arm WidowX AI entry point at $4,545.95.',
+        'The 2023 ACT paper put the original bimanual ALOHA at $18k, or $20k after optional add-ons such as cameras. That is the authors\' build cost for one configuration, not a current vendor quote. Trossen Robotics, which ended its ALOHA kits in 2025 and now sells the Trossen AI line, lists the bimanual Stationary AI at $23,995.95 and Mobile AI at $33,695.95, with the single-arm WidowX AI entry point at $4,545.95.',
       recording:
         'The leader and follower share their joint layout. In the original ACT experiment, ALOHA recorded joint positions and actions at 50 Hz. Trossen lists a 500 Hz control frequency for its later arms. That figure describes the controller in the newer hardware.',
       throughput:
@@ -59,6 +59,7 @@ const ROWS: TeleopRig[] = [
       'aloha-unleashed-2024',
       'mobile-aloha-2024',
       'trossen-ai-2026',
+      'trossen-aloha-eol-2025',
     ],
   },
   {

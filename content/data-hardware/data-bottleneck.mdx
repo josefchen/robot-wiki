@@ -186,7 +186,7 @@ The largest datasets are company-owned and self-reported. NVIDIA released 100,00
 
 <span id="how-often-does-training-use-robot-data" />
 
-Hours on disk differ from samples in training. Teleoperation is 5.4% of GR00T 2's 436,414 recorded hours, yet joint training for the two-armed Dexter robot drew 45% of samples from Dexter. In NVIDIA's tests at that split, more human video raised Dexter's finish rate from 27% to 41% over 216 attempts per model. Each setting had one training run, and models with more video also trained for more steps <Cite id="gr00t-2-2026" /> <Cite id="gr00t-2-whitepaper-2026" />.
+Hours on disk differ from samples in training. Teleoperation is 5.4% of GR00T 2's 436,414 recorded hours, yet joint training for the two-armed Dexter robot drew 45% of samples from Dexter. In NVIDIA's tests at that split, more human video raised Dexter's finish rate from 27% to 41% over 216 attempts per model. A fourth model, which skipped human video and the first stage, reached 18%. Each setting had one training run, and models with more video also trained for more steps <Cite id="gr00t-2-2026" /> <Cite id="gr00t-2-whitepaper-2026" />.
 
 | Human video added after a shared first stage | Finished on Dexter | Average progress on Dexter |
 | --- | --- | --- |
@@ -196,7 +196,7 @@ Hours on disk differ from samples in training. Teleoperation is 5.4% of GR00T 2'
 
 ## Simulation and generation multiply real data
 
-Simulation compresses months to hours but adds the <Term id="sim-to-real-gap">sim-to-real gap</Term>. GR00T N1 generated the equivalent of 6,500 hours of demonstrations in 11 hours <Cite id="gr00t-n1-2025" />, and co-training with simulation improved real-robot performance by 38% on average <Cite id="sim-real-cotraining-2025" />. A policy pretrained only on InternData-A1's synthetic data matched the official π0 checkpoint on 49 simulated and 5 real tasks <Cite id="interndata-a1-2025" />. GenAug showed generative models can multiply a few real tabletop scenes <Cite id="genaug-2023" />.
+Simulation compresses months to hours but adds the <Term id="sim-to-real-gap">sim-to-real gap</Term>. GR00T N1 generated the equivalent of 6,500 hours of demonstrations in 11 hours <Cite id="gr00t-n1-2025" />, and co-training with simulation raised real-robot success by 38 percentage points on average <Cite id="sim-real-cotraining-2025" />. A policy pretrained only on InternData-A1's synthetic data matched the official π0 checkpoint on 49 simulated and 5 real tasks <Cite id="interndata-a1-2025" />. GenAug showed generative models can multiply a few real tabletop scenes <Cite id="genaug-2023" />.
 
 <ColumnComparison label="Compare training approaches by" initial="Reported result">
 

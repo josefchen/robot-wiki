@@ -103,7 +103,7 @@ Cutkosky divides grasps into power grasps, which enclose the object, and precisi
 
 <span id="did-the-simulator-respect-its-friction-limit" />
 
-Simulators enforce the same cone. MuJoCo's solver could exceed it when contact quantities had very different scales; its developers corrected this in 2026 <Cite id="mujoco-friction-bound-2026" />.
+Simulators enforce the same cone. MuJoCo's optional PGS and NoSlip solvers could exceed it when contact quantities had very different scales, until a fix in version 4.2 <Cite id="mujoco-friction-bound-2026" />.
 
 ## The grasp wrench space holds every wrench the contacts can make
 

@@ -352,8 +352,8 @@ const ROWS: Method[] = [
     crossEmbodiment: 'yes',
     hierarchy: 'external',
     openWeights: null,
-    weightsNote: 'Announcement scope: separate ER 2 coordinates the VLA. One checkpoint covers Apollo 2 with SharpaWave, Apollo 2 with Inspire, and Franka Duo with Robotiq. ER access is via AI Studio/private preview; VLA and On-Device access is for early-access partners. Weight downloads and licensing terms are not disclosed',
-    sources: ['gemini-robotics-2-2026'],
+    weightsNote: 'Announcement scope: separate ER 2 coordinates the VLA. One checkpoint covers Apollo 2 with SharpaWave, Apollo 2 with Inspire, and Franka Duo with Robotiq. ER 2 is in public preview through the Gemini API; VLA and On-Device access is for early-access partners. Weight downloads and licensing terms are not disclosed',
+    sources: ['gemini-robotics-2-2026', 'gemini-robotics-er2-2026'],
   },
   {
     id: 'gemini-robotics-2-5',
