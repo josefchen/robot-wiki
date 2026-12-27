@@ -16,8 +16,8 @@ import {
 } from '@/lib/data-price-ladder';
 
 const largestOrder = Math.max(...DATA_ORDERS.map((order) => orderTotal(order.hourlyUsd)));
-/** Room for the largest price after its bar, in CSS pixels. */
-const VALUE_ROOM = 56;
+/** Room for the longest price, “from $4,500”, after its bar, in CSS pixels. */
+const VALUE_ROOM = 92;
 
 export function DataPriceLadder({ className }: { className?: string }) {
   const descriptionId = useId();
@@ -28,11 +28,11 @@ export function DataPriceLadder({ className }: { className?: string }) {
     <InstrumentFigure
       figureId="data-price-ladder"
       className={className}
-      heading="What do ten recorded hours buy?"
+      heading="What do ten recorded hours cost?"
       stage={
         <FigureStage>
           <div className="font-sans text-base text-text">
-            Each price buys {MINIMUM_RECORDED_HOURS} recorded hours at Robotics Center, the minimum order.
+            Robotics Center sells at least {MINIMUM_RECORDED_HOURS} recorded hours at a time. Each bar is its lowest price for that kind of recording.
           </div>
           <div role="list" aria-label="Minimum order prices" aria-describedby={descriptionId} className="mt-4 grid gap-3" style={{ maxWidth: BAR_PLOT_WIDTH }}>
             {DATA_ORDERS.map((order) => {
@@ -41,7 +41,7 @@ export function DataPriceLadder({ className }: { className?: string }) {
                 <BarItem role="listitem" key={order.id} data-order={order.id} name={order.label} note={order.delivers}>
                   <BarCell
                     percent={100 * total / largestOrder}
-                    value={usd(total)}
+                    value={`from ${usd(total)}`}
                     room={VALUE_ROOM}
                     role={order.id === 'robot-arm' ? 'highlight' : 'measurement'}
                   />
@@ -56,7 +56,8 @@ export function DataPriceLadder({ className }: { className?: string }) {
         <>
           <div>
             Multiply each listing’s price per recorded hour by its minimum order. The bars start at zero.
-            The seller confirms availability after an order.
+            The table names the lowest-priced listing of each kind; the last column is the minimum order at the
+            highest price listed for that kind. The seller confirms availability after an order.
           </div>
           <ChartDescription
             open
@@ -65,10 +66,10 @@ export function DataPriceLadder({ className }: { className?: string }) {
             summary="Listed hourly prices"
             description={DATA_PRICE_LADDER_DESCRIPTION}
             rowHeader="Seller’s listing"
-            columns={[{ header: 'Per hour', numeric: true }, { header: 'Minimum order', numeric: true }]}
+            columns={[{ header: 'Per hour', numeric: true }, { header: 'Minimum order', numeric: true }, { header: 'At the highest price', numeric: true }]}
             rows={DATA_ORDERS.map((order) => ({
               label: order.listing,
-              values: [usd(order.hourlyUsd), usd(orderTotal(order.hourlyUsd))],
+              values: [usd(order.hourlyUsd), usd(orderTotal(order.hourlyUsd)), usd(orderTotal(order.topHourlyUsd))],
             }))}
           />
         </>

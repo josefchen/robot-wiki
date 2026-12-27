@@ -25,6 +25,8 @@ describe('DataPriceLadder', () => {
       expect(offers[i]).toHaveTextContent(text);
     }
     expect(offers[2]).toHaveTextContent('commands');
+    expect(offers[2]).toHaveTextContent('from $4,500');
+    expect(DATA_ORDERS.map(row => orderTotal(row.topHourlyUsd))).toEqual([2700, 6000, 12000]);
     expect(offers.map(row => parseFloat((row.querySelector('[data-chart-mark="bar"]') as HTMLElement).style.width)))
       .toEqual(DATA_ORDERS.map(row => 100 * orderTotal(row.hourlyUsd) / 4500));
   });
