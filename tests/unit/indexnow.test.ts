@@ -8,10 +8,11 @@ import {
   INDEXNOW_LEGACY_KEY,
   indexNowHost,
   indexNowPayload,
-  indexNowUrlList,
+  recentPages,
   shouldSubmitIndexNow,
   sitemapLocs,
 } from '@/lib/indexnow';
+import sitemap from '@/app/sitemap';
 import { SITE_URL } from '@/lib/site';
 
 describe('IndexNow', () => {
@@ -41,13 +42,33 @@ describe('IndexNow', () => {
     ]);
   });
 
-  it('appends Markdown siblings that the sitemap does not list', () => {
-    const xml = `<urlset><url><loc>${SITE_URL}/</loc></url><url><loc>${SITE_URL}/a/</loc></url></urlset>`;
-    expect(indexNowUrlList(xml, [`${SITE_URL}/a.md`, `${SITE_URL}/`])).toEqual([
-      `${SITE_URL}/`,
-      `${SITE_URL}/a/`,
-      `${SITE_URL}/a.md`,
+  it('lists the pages changed in the last seven days and the pages without a date', () => {
+    const page = (path: string) => `${SITE_URL}${path}`;
+    const paths = ['/', '/now/', '/classical/week/', '/classical/older/', '/classical/undated/'];
+    const xml = `<urlset>${paths.map((path) => `<url><loc>${page(path)}</loc></url>`).join('')}</urlset>`;
+    const dates = {
+      articles: {
+        'classical/week': { modified: '2026-12-20T12:00:00Z' },
+        'classical/older': { modified: '2026-12-20T11:59:59Z' },
+      },
+      routes: { '/': { modified: '2026-12-27T09:00:00Z' }, '/now/': { modified: '2026-11-02T09:00:00Z' } },
+    };
+    const now = new Date('2026-12-27T12:00:00Z');
+    expect(recentPages(xml, dates, now)).toEqual([
+      page('/'), page('/classical/week/'), page('/classical/undated/'),
     ]);
+    const known = `<loc>${page('/now/')}</loc><loc>${page('/classical/older/')}</loc>`;
+    expect(recentPages(known, dates, now)).toEqual([]);
+  });
+
+  it('knows the date of every page in the sitemap, which lists no Markdown copy', () => {
+    const dates = JSON.parse(readFileSync(join(process.cwd(), 'data/content-dates.json'), 'utf8'));
+    const urls = sitemap().map(({ url }) => url);
+    expect(urls.length).toBeGreaterThan(100);
+    expect(urls.filter((url) => url.endsWith('.md'))).toEqual([]);
+    // Far in the future no date is recent, so only an undated page is left.
+    const xml = urls.map((url) => `<loc>${url}</loc>`).join('');
+    expect(recentPages(xml, dates, new Date('2999-01-01T00:00:00Z'))).toEqual([]);
   });
 
   it('builds the IndexNow JSON body from the sitemap URLs', () => {
@@ -70,8 +91,13 @@ describe('IndexNow', () => {
   it('loads on a clean Actions runner without installing npm packages', () => {
     const submitter = readFileSync(join(process.cwd(), 'scripts/submit-indexnow.ts'), 'utf8');
     const workflow = readFileSync(join(process.cwd(), '.github/workflows/indexnow.yml'), 'utf8');
-    expect(submitter).toContain("from '../lib/article-markdown-url.ts'");
-    expect(submitter).not.toMatch(/article-markdown\.ts/);
+    expect(submitter).not.toMatch(/article-markdown/);
+    expect(submitter.match(/from '[^']+'/g)).toEqual([
+      "from 'node:fs'",
+      "from 'node:path'",
+      "from '../lib/indexnow.ts'",
+      "from '../lib/site.ts'",
+    ]);
     expect(workflow).toContain('node scripts/submit-indexnow.ts');
     expect(workflow).not.toMatch(/^\s+run: npm /m);
   });

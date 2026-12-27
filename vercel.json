@@ -137,6 +137,15 @@
       ]
     },
     {
+      "source": "/:domain/:slug.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://robot-wiki.com/:domain/:slug/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
       "source": "/images/:path*",
       "headers": [
         {

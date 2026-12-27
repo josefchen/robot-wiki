@@ -22,11 +22,24 @@ export function sitemapLocs(xml: string): string[] {
   return [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((match) => match[1]);
 }
 
-/** Sitemap pages first, then Markdown siblings that the sitemap does not list. */
-export function indexNowUrlList(sitemapXml: string, markdownUrls: readonly string[]): string[] {
-  const pages = sitemapLocs(sitemapXml);
-  const listed = new Set(pages);
-  return [...pages, ...markdownUrls.filter((url) => !listed.has(url))];
+/** The shape of data/content-dates.json. */
+export type ContentDates = Record<'articles' | 'routes', Record<string, { modified: string }>>;
+
+/** A page stays on the list this long after it changes. */
+const RECENT_DAYS = 7;
+
+/**
+ * The sitemap pages that changed in the last seven days, plus any page
+ * without a date, since nothing says it is old. The Markdown copies of the
+ * articles are not in the sitemap: a search engine should show the page.
+ */
+export function recentPages(sitemapXml: string, dates: ContentDates, now: Date): string[] {
+  const oldest = now.getTime() - RECENT_DAYS * 24 * 60 * 60 * 1000;
+  return sitemapLocs(sitemapXml).filter((url) => {
+    const path = new URL(url).pathname;
+    const modified = (dates.articles[path.slice(1, -1)] ?? dates.routes[path])?.modified;
+    return !modified || Date.parse(modified) >= oldest;
+  });
 }
 
 export type IndexNowPayload = {

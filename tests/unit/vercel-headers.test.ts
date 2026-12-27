@@ -2,7 +2,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { publishedModules } from '@/data/modules';
+import { articleCanonicalUrl, articleMarkdownPath } from '@/lib/article-markdown-url';
 import { articleStructuredImagePaths, SITE_CARD_PATH } from '@/lib/og-cards';
+import { SITE_URL } from '@/lib/site';
 
 /**
  * Live robot-wiki.com serves public JPEGs and OG cards with
@@ -123,6 +125,20 @@ describe('vercel.json security and alias headers', () => {
     expect(header('Referrer-Policy')).toBe('strict-origin');
     expect(header('X-Frame-Options')).toBe('DENY');
     expect(header('Permissions-Policy')).toMatch(/camera=\(\)/);
+  });
+
+  it('names the page as the canonical address of its Markdown copy', () => {
+    const rule = vercel.headers?.find((entry) => entry.source === '/:domain/:slug.md');
+    expect(rule?.headers).toEqual([
+      { key: 'Link', value: `<${SITE_URL}/:domain/:slug/>; rel="canonical"` },
+    ]);
+    // Filled in, that is the address the copy itself prints.
+    const [link] = rule!.headers;
+    const { domain, slug } = publishedModules()[0];
+    expect(link.value.replace(':domain', domain).replace(':slug', slug)).toBe(
+      `<${articleCanonicalUrl(domain, slug)}>; rel="canonical"`,
+    );
+    expect(articleMarkdownPath(domain, slug)).toBe(`/${domain}/${slug}.md`);
   });
 
   it('keeps *.vercel.app aliases out of search indexes', () => {
