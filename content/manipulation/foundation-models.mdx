@@ -41,6 +41,7 @@ citations:
   - gr00t-2-2026
   - gr00t-2-whitepaper-2026
   - openpi-repo-2024
+  - openpi-training-config-2026
   - gemini-robotics-2-5-2026
   - praxis-1-report-2026
   - robolab-2026
@@ -72,7 +73,7 @@ Each developer ran its own tests on different tasks, so the rows cannot be ranke
 | Fine-tuned weights | GR00T 2 on 50 tasks seen before only on other robots or in human video, selected to reach at least 80% after five examples | 40% with no examples, 71% with one, 95% with five <Cite id="gr00t-2-2026" /> <Cite id="gr00t-2-whitepaper-2026" /> |
 | Pretraining history | Two RoboCat versions, 500 new demonstrations per task | On two unseen real tasks with fruit and a bowl, the version pretrained on more varied tasks averaged 74%, against 36% <Cite id="robocat-2023" /> |
 
-Fine-tuning can fit on one graphics card with LoRA, which trains small added weights. NVIDIA adapted GR00T 2 to each of the 50 tasks this way in about 30 minutes on an RTX 5090 <Cite id="gr00t-2-whitepaper-2026" />. Physical Intelligence's downloadable [π0.5](/manipulation/pi-line/#which-checkpoints-does-openpi-list) needs over 22.5 GB of GPU memory for LoRA and over 70 GB to update every weight <Cite id="openpi-repo-2024" />.
+Fine-tuning can fit on one graphics card with LoRA, which trains small added weights. NVIDIA adapted GR00T 2 to each of the 50 tasks this way in about 30 minutes on an RTX 5090 <Cite id="gr00t-2-whitepaper-2026" />. Physical Intelligence's downloadable [π models](/manipulation/pi-line/#which-checkpoints-does-openpi-list) need over 22.5 GB of GPU memory for LoRA, which its code sets up for π0 but not π0.5, and over 70 GB to update every weight <Cite id="openpi-repo-2024" /> <Cite id="openpi-training-config-2026" />.
 
 <SelfCheck
   prompt="A lab has 50 demonstrations of a new task. Which comparison shows how much pretraining helped?"

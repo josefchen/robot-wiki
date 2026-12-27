@@ -85,6 +85,7 @@ import { ADDITIONS as DEC30_DATA_MARKET_ADDITIONS } from './citation-additions/d
 import { ADDITIONS as DEC30_DIFFUSION_ADDITIONS } from './citation-additions/dec30-diffusion.ts';
 import { ADDITIONS as DEC30_CHUNKING_ADDITIONS } from './citation-additions/dec30-chunking.ts';
 import { ADDITIONS as DEC30_GENERALIST_ADDITIONS } from './citation-additions/dec30-generalist.ts';
+import { ADDITIONS as JAN02_VLA_ADDITIONS } from './citation-additions/jan02-vla-guides.ts';
 
 export type { Citation } from './schemas/citation.ts';
 
@@ -23824,6 +23825,7 @@ export const CITATIONS: Citation[] = [
   ...DEC30_DIFFUSION_ADDITIONS,
   ...DEC30_CHUNKING_ADDITIONS,
   ...DEC30_GENERALIST_ADDITIONS,
+  ...JAN02_VLA_ADDITIONS,
 ];
 
 const BY_ID = new Map(CITATIONS.map((c) => [c.id, c]));

@@ -322,7 +322,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'vla-models',
     'Vision-Language-Action Models',
-    'RT-1, RT-2, Octo and OpenVLA, and what web-scale pretraining adds to robot control.',
+    'Which model to start from, and how well VLAs work.',
   ],
   [
     'manipulation',
@@ -364,7 +364,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'manipulation',
     'cross-embodiment',
     'Cross-Embodiment Learning',
-    'Can two robots share a demonstration?',
+    'Can recordings from one arm teach another?',
   ],
   [
     'manipulation',

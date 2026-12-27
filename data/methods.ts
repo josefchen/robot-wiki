@@ -137,7 +137,7 @@ const ROWS: Method[] = [
     actionRepresentation: 'discrete',
     actionHorizon: { planned: 1, executed: 1 },
     controlFrequencyHz: null,
-    controlFrequencyNote: 'Approximately 6 Hz inference on RTX 4090 in bfloat16 without speed-up tricks; Franka-Tabletop and DROID controllers run separately at 5 and 15 Hz',
+    controlFrequencyNote: 'The model computes about 6 moves a second on one RTX 4090; the paper’s arms took commands at 5 Hz (Franka-Tabletop) and 15 Hz (DROID)',
     backbone: 'Prismatic-7B (LLaMA-2 + DINOv2 + SigLIP)',
     conditioning: ['language', 'single image'],
     crossEmbodiment: 'yes',
