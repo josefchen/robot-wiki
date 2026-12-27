@@ -400,7 +400,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/funding-humanoid-counts.tsx',
     route: '/frontier/bear-case/',
     quantityNames: ['funding', 'humanoids'],
-    text: "Venture funding raised by robotics startups, by Crunchbase's count, in billions of US dollars: 5.8 in 2020, 14.1 in 2021, 9 in 2022, 7 in 2023, 8.4 in 2024, a record 15 in 2025, then 18.8 in 2026 to 22 June. Humanoids counted: about 7,000 full-size humanoids sold in 2025 (IFR), and about 5,100 shipped in the first half of 2025 and 19,100 in the first half of 2026 (SAG). The funding covers every robotics startup, not only humanoid makers.",
+    text: "Venture funding raised by robotics startups, by Crunchbase's count, in billions of US dollars: 5.8 in 2020, 14.1 in 2021, 9 in 2022, 7 in 2023, 8.4 in 2024, a record 15 in 2025, then 18.8 in 2026 to 22 June. Humanoids counted: about 7,000 full-size humanoids sold in 2025 (IFR), and about 4,400 shipped in the first half of 2025 and 19,400 in the first half of 2026 (SAG). The funding covers every robotics startup, not only humanoid makers.",
   },
   {
     // Computed in lib/rounds-figure.ts (roundsFigureDescription); a unit test keeps the two equal.
