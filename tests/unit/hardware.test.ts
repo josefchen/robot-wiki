@@ -343,7 +343,8 @@ describe('filterHardware', () => {
       ...DEFAULT_HARDWARE_FILTERS,
       availability: 'buy',
     });
-    expect(buyable).toHaveLength(18);
+    // Unitree's shop lists the H2 at its price but marks it unavailable.
+    expect(buyable).toHaveLength(17);
     expect(buyable.every((e) => e.availability === 'buy')).toBe(true);
 
     const preorders = filterHardware(HARDWARE, {

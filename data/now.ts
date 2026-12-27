@@ -139,6 +139,16 @@ const UKRINFORM: Source = {
   sourceTitle: 'Ground robotic systems complete record 31,398 logistics and evacuation missions in October (Ukrinform, citing the Ministry of Defense, 7 Nov 2026)',
   sourceType: 'reported',
 };
+const UKRAINE_MOD: Source = {
+  sourceUrl: 'https://mod.gov.ua/en/news/ukraine-ugv-missions-200000-2026',
+  sourceTitle: 'Over 200,000 UGV missions since the start of 2026 (Ministry of Defence of Ukraine, 8 Dec 2026)',
+  sourceType: 'primary',
+};
+const HUMANOIDS_DAILY_2026: Source = {
+  sourceUrl: 'https://www.humanoidsdaily.com/features/humanoid-robotics-physical-ai-2026-year-in-review',
+  sourceTitle: 'The Year in Humanoids: What Happened in Humanoid Robotics and Physical AI in 2026 (Humanoids Daily, 22 Dec 2026)',
+  sourceType: 'reported',
+};
 const INTUITIVE_Q3: Source = {
   sourceUrl: 'https://globenewswire.com/news-release/2026/10/20/3384942/7637/en/intuitive-announces-third-quarter-earnings.html',
   sourceTitle: 'Intuitive Announces Third Quarter Earnings (GlobeNewswire, 20 Oct 2026)',
@@ -482,7 +492,7 @@ export const TRAJECTORIES: readonly Trajectory[] = [
         basis: 'stated',
         date: '2026-11-14',
         period: 'Leaderboard, 14 November 2026',
-        label: 'Best non-agentic policy (Lakeside)',
+        label: 'Best non-agentic policy, 14 November (Lakeside)',
         value: 51.0,
         episodes: { successes: 1_531, total: 3_000 },
         ...ROBOLAB,
@@ -586,7 +596,7 @@ export const TRAJECTORIES: readonly Trajectory[] = [
     kind: 'series',
     title: 'Ukrainian ground robot missions per month',
     unit: 'missions per month',
-    measuredBy: "Ukraine's Ministry of Defense, reported by Ukrinform",
+    measuredBy: "Ukraine's Ministry of Defence",
     caveat: 'The figure counts logistics and evacuation missions, not robots or strike missions',
     earlier: {
       basis: 'stated',
@@ -594,18 +604,17 @@ export const TRAJECTORIES: readonly Trajectory[] = [
       period: 'January 2026',
       label: 'January 2026',
       value: 7_511,
-      ...UKRINFORM,
-      wording: 'the number of ground drone missions has increased every month since the beginning of the year: January: 7,511',
+      ...UKRAINE_MOD,
+      wording: 'the month-by-month figures for UGV use have been as follows: January: 7,511',
     },
     later: {
       basis: 'stated',
-      date: '2026-10-31',
-      period: 'October 2026',
-      label: 'October 2026, a record',
-      value: 31_398,
-      ...UKRINFORM,
-      wording:
-        "In October 2026, units of Ukraine's Defense Forces carried out a record 31,398 logistics and evacuation missions using ground robotic systems",
+      date: '2026-11-30',
+      period: 'November 2026',
+      label: 'November 2026',
+      value: 31_769,
+      ...UKRAINE_MOD,
+      wording: 'In November alone, the robots completed 31,769 | November: 31,769 | the monthly number of ground robot missions has therefore increased 4.2-fold',
     },
   },
   {
@@ -2949,12 +2958,12 @@ export const DELIVERY_GAPS: readonly DeliveryGap[] = [
         'XPENG robots are scheduled to enter mass production by the end of this year | Official market launch and delivery in China and overseas markets are planned for 2027.',
     },
     delivered: {
-      asOf: '2026-09-08',
-      what: 'Production lines in operation, with no unit count given',
+      asOf: '2026-12-22',
+      what: 'Assembly line commissioned in September; the start of mass production moved to January 2027',
       value: null,
       countKind: 'produced',
-      ...XPENG_IRON,
-      wording: 'today announced that its humanoid robot production lines into operation',
+      ...HUMANOIDS_DAILY_2026,
+      wording: 'XPENG said mass production would begin in January 2027 on a line that can build one robot every 2.5 minutes',
     },
   },
   {

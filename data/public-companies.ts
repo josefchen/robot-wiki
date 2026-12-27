@@ -5186,20 +5186,19 @@ export const IPO_WATCH: IpoWatchRow[] = [
   {
     id: 'engineai',
     name: 'EngineAI',
-    exchange: 'Not stated',
+    exchange: 'HKEX (reported)',
     status: 'reported only',
-    filingType: 'not published',
-    date: '2026-07-14',
+    filingType: 'Confidential filing (reported)',
+    date: '2026-06-12',
     dateKind: 'reported',
     source: {
-      url: 'https://cnmra.com/ipo-progress-of-19-chinese-humanoid-robot-companies/',
-      title: 'IPO Progress of 19 Chinese Humanoid Robot Companies (CMRA)',
+      url: 'https://cryptobriefing.com/engineai-hong-kong-ipo-filing/',
+      title: 'EngineAI files confidentially for Hong Kong IPO (Crypto Briefing)',
       type: 'reported',
       quote:
-        'Among the 19 companies that have initiated the listing process, 17 have completed joint-stock restructuring. … EngineAI',
-      verified: false,
+        'EngineAI, a Chinese robotics company that builds humanoid and quadruped robots, has filed confidentially for an initial public offering in Hong Kong.',
+      verified: true,
     },
-    note: 'Named only in a list of companies that have begun the listing process.',
   },
   {
     id: 'firefly-robotics',

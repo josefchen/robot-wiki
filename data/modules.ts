@@ -448,7 +448,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'rl-sim2real',
     'parallel-sim-rl',
     'Massively Parallel Sim RL',
-    'GPU-parallel simulation with Isaac Lab, Newton, MJX and Brax.',
+    'GPU-parallel simulation with Isaac Lab, Newton and MJX.',
   ],
   [
     'rl-sim2real',

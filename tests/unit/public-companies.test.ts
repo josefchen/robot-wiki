@@ -455,7 +455,6 @@ describe('IPO watch and AI labs', () => {
     expect(IPO_WATCH.filter((r) => /^none/i.test(r.filingType))).toEqual([]);
     expect(IPO_WATCH.filter((r) => r.filingType === 'not published').map((r) => r.id)).toEqual([
       'agibot',
-      'engineai',
       'wb-electronics',
     ]);
   });

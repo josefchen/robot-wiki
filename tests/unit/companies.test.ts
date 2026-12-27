@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { COMPANIES } from '@/data/companies';
+import { UNITREE_PROFILE } from '@/data/company-profiles/unitree';
 import { companySchema, companySegmentSchema } from '@/data/schemas/company';
 
 /**
@@ -180,24 +181,15 @@ describe('COMPANIES data', () => {
     // on the company's profile and the rounds page, not by the pricing.
     expect(unitree?.latestRound?.date).toBe('2026-08-19');
     expect(unitree?.latestRound?.valuationUsd).toBe(9_040_000_000);
-    // Qualified on 2026-09-24: the 5,500-unit 2025
-    // shipment, 30,000+ cumulative quadruped and ~33% share literals were
-    // press-repeated prospectus figures (Rest of World prints them citing
-    // its 363-page prospectus copy), not inspected company-body evidence.
-    // They are withdrawn; the deployments field discloses the exact scope
-    // of non-verification, and confidence no longer reads high over a
-    // card whose volume metrics are unverified.
-    expect(unitree?.description).not.toMatch(
-      /5,500|30,000|33%|profitable since 2025/,
-    );
-    expect(unitree?.deployments.join(' ')).not.toMatch(
-      /5,500|30,000\+|~33%/,
-    );
-    expect(
-      unitree?.deployments.some((deployment) =>
-        /not verified from an inspected Unitree company body/.test(deployment),
-      ),
-    ).toBe(true);
+    // The rounded press figures (5,500 humanoids, 30,000+ quadrupeds, ~33% share) stay out.
+    // The card gives the prospectus's own counts, the same ones as Unitree's page, and cites it.
+    expect(unitree?.description).not.toMatch(/5,500|30,000|33%|profitable since 2025/);
+    expect(unitree?.deployments.join(' ')).not.toMatch(/5,500|30,000\+|~33%/);
+    const units = (line: string) => UNITREE_PROFILE.units.find((row) => row.line === line && row.year === 2025);
+    expect(unitree?.deployments).toEqual([
+      `${units('humanoid')?.shipped.toLocaleString('en-US')} humanoids shipped and ${units('quadruped')?.sold.toLocaleString('en-US')} quadrupeds sold in 2025 (prospectus)`,
+    ]);
+    expect(unitree?.sources.map((s) => s.url)).toContain(units('humanoid')?.sourceUrl);
     expect(unitree?.confidence).toBe('medium');
   });
 
