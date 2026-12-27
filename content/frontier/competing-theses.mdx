@@ -80,7 +80,7 @@ Competing theses are the rival bets on how to build general robot intelligence, 
 <span id="the-six-theses" />
 ## The theses can coexist, and π0.7 already combines several
 
-π0.7 is an end-to-end <Term id="vision-language-action-model">vision-language-action model</Term> that reasons in steps, can take subgoal images from a lightweight <Term id="world-model">world model</Term>, and absorbs experience from π*0.6's RL-trained specialists <Cite id="pi07-2026" />.
+[π0.7](/manipulation/pi-line/) is an end-to-end <Term id="vision-language-action-model">vision-language-action model</Term> that reasons in steps, can take subgoal images from a lightweight <Term id="world-model">world model</Term>, and absorbs experience from π*0.6's RL-trained specialists <Cite id="pi07-2026" />.
 
 <ThesisExplorer className="my-6 wide-measure" />
 
@@ -107,7 +107,7 @@ The thesis fails if real-world success plateaus despite ten times more data and 
 <span id="a-hierarchical-planner-over-skills" />
 ## Hierarchical systems run long tasks, while single networks blur the line
 
-The hierarchy thesis splits thinking from moving: a vision-language model plans the steps and faster learned skills execute them. SayCan picked from a fixed skill library <Cite id="saycan-2022" />; today the split sits inside one system ([hierarchical approaches](/manipulation/hierarchical/)). Gemini Robotics ER 2 plans for a lower-level VLA <Cite id="gemini-robotics-er2-2026" />; Helix 02 stacks three layers down to a <Term id="whole-body-control">whole-body controller</Term> <Cite id="helix-02-2026" />.
+The hierarchy thesis splits thinking from moving: a vision-language model plans the steps and faster learned skills execute them. SayCan picked from a fixed skill library <Cite id="saycan-2022" />; today the split sits inside one system ([hierarchical approaches](/manipulation/hierarchical/)). Gemini Robotics ER 2 plans for a lower-level VLA <Cite id="gemini-robotics-er2-2026" />; Helix 02 stacks three layers down to a [whole-body controller](/rl-sim2real/humanoid-wbc/) <Cite id="helix-02-2026" />.
 
 <HelixClockwork className="my-6" />
 
@@ -158,7 +158,7 @@ The bridge thesis: put <Term id="teleoperation">teleoperated</Term> or supervise
 | 1X | NEO owners book an expert for chores the robot does not know, "helping NEO learn" <Cite id="1x-neo-2026" /> |
 | Physical Intelligence | API beta built on customers' own demonstrations <Cite id="pi-api-beta-2026" />; Recap learns from teleoperated interventions <Cite id="pistar06-2025" /> |
 
-Neither Agility's 65,000+ Digit hours <Cite id="agility-nasdaq-listing-2026" /> nor Figure's 1,250+ hours at BMW <Cite id="figure-bmw-production-2025" /> is broken down by teleoperated share ([teleoperation rigs](/data-hardware/teleop-rigs/)).
+Neither Agility's 65,000+ Digit hours <Cite id="agility-nasdaq-listing-2026" /> nor Figure's [1,250+ hours at BMW](/data-hardware/industrial-deployment/) <Cite id="figure-bmw-production-2025" /> is broken down by teleoperated share ([teleoperation rigs](/data-hardware/teleop-rigs/)).
 
 Opponents say teleoperation cannot scale: "you'll never get the scale or diversity you need from teleop alone," Zeromatter's Ian Glow tells Bessemer <Cite id="bessemer-robotics-2026" />. Jim Fan expects <Term id="egocentric-video">egocentric human video</Term>, which already has a scaling law, to replace it <Cite id="fan-robotics-end-game-2026" /> <Cite id="egoscale-2026" />.
 
@@ -192,7 +192,7 @@ The general-model thesis: a general AI model, given a harness, controls a robot 
 
 </ColumnComparison>
 
-A model's score is a model-plus-harness score: JustRUA's harness alone lifts GPT-6 Astra on RoboDojo from 29.7 to 50.3 <Cite id="justrua-2026" />. The thesis fails if small models with no real robot data match it on a broad task set, or if contact-rich real tasks stay near zero.
+A model's score is a model-plus-harness score: JustRUA's harness alone lifts [GPT-6 Astra](/frontier/agentic-robotics/) on RoboDojo from 29.7 to 50.3 <Cite id="justrua-2026" />. The thesis fails if small models with no real robot data match it on a broad task set, or if contact-rich real tasks stay near zero.
 
 <span id="what-would-settle-it" />
 ## Seven observations would settle the theses, and GEN-1 nearly meets one

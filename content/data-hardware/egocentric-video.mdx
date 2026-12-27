@@ -73,7 +73,7 @@ import { HeadMotion } from '@/components/motion/scenes/head-motion';
 
 A head camera records the scene and, once its path is reconstructed, the wearer's head motion. Meta's first Project Aria glasses weigh about 75 grams and carry a color camera, two tracking cameras, two eye-tracking cameras and motion sensors <Cite id="project-aria-2023" />. Aria Gen 2 has four tracking cameras, tracks hands on the device and records for six to eight hours <Cite id="aria-gen-2-hardware-2026" />.
 
-Apple recorded EgoDex with Vision Pro headsets, which track the head, upper body and finger joints alongside 30-frame-per-second video <Cite id="egodex-2025" />. Physical Intelligence adds a small camera on each wrist. They improved transfer on two of its four tasks <Cite id="human-to-robot-emergence-2025" />.
+Apple recorded EgoDex with Vision Pro headsets, which track the head, upper body and finger joints alongside 30-frame-per-second video <Cite id="egodex-2025" />. [Physical Intelligence](/companies/physical-intelligence/) adds a small camera on each wrist. They improved transfer on two of its four tasks <Cite id="human-to-robot-emergence-2025" />.
 
 Hand positions remain estimates. EgoDex warns that its labels can be wrong when hands are heavily hidden or moving very fast <Cite id="egodex-2025" />. In the EgoWild2Dex reaching test, a tracker worn on each hand cut the median fingertip error from 4.21 to 0.66 centimeters <Cite id="egowild2dex-2026" />.
 
@@ -132,7 +132,7 @@ Each row is a separate hardware test, so gains cannot be ranked across rows. For
 | EgoHumanoid, Unitree G1 <Cite id="egohumanoid-2026" /> | Four walking and handling tasks in scenes filmed only by people, 20 trials each | 31% average score | 82% average score |
 | GR00T 2, two-handed Dexter <Cite id="gr00t-2-whitepaper-2026" /> | 72 tasks new to the robot, 216 trials, company-reported | 18% | 41% |
 
-Human video can also work alone. EgoZero learned from 100 Aria recordings per task and completed 74 of 105 trials across seven tasks on a Franka arm <Cite id="egozero-2025" />. ZeroMimic learned skills from EPIC-KITCHENS, added a ready-made grasp planner and succeeded in 71.9% of its real Franka tests <Cite id="zeromimic-2025" />. EgoVLA scored 0% on every task of a simulated humanoid benchmark until fine-tuned on robot data <Cite id="egovla-2025" />.
+Human video can also work alone. EgoZero learned from 100 Aria recordings per task and completed 74 of 105 trials across seven tasks on a Franka arm <Cite id="egozero-2025" />. ZeroMimic learned skills from EPIC-KITCHENS, added a ready-made [grasp planner](/classical/grasp-planning/) and succeeded in 71.9% of its real Franka tests <Cite id="zeromimic-2025" />. EgoVLA scored 0% on every task of a simulated humanoid benchmark until fine-tuned on robot data <Cite id="egovla-2025" />.
 
 Precise grasps fail first. Trained on human data alone, EgoHumanoid pushed a cart into position every time but grasped the toy in only 5% of trials. Robot data raised that to 60% <Cite id="egohumanoid-2026" />.
 

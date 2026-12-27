@@ -78,7 +78,7 @@ Real-time execution keeps a robot moving while its policy computes the next acti
 
 ## Large policies need more than one tick
 
-Large policies often take longer than 20 ms to infer, so the robot plays a chunk while the next one is computed <Cite id="real-time-chunking-2025" />. Google reports that Gemini Robotics takes about 250 ms from observation to action chunk, cloud model and onboard decoder together. It still controls the robot at an effective 50 Hz <Cite id="gemini-robotics-2025" />. GR00T N1 runs language at 10 Hz and actions at 120 Hz <Cite id="gr00t-n1-2025" />.
+Large policies often take longer than 20 ms to infer, so the robot plays a chunk while the next one is computed <Cite id="real-time-chunking-2025" />. Google reports that Gemini Robotics takes about 250 ms from observation to action chunk, cloud model and onboard decoder together. It still controls the robot at an effective 50 Hz <Cite id="gemini-robotics-2025" />. [GR00T N1](/manipulation/nvidia-gr00t/) runs language at 10 Hz and actions at 120 Hz <Cite id="gr00t-n1-2025" />.
 
 Stale actions cost most when objects move. In VLALagBench simulations, 100 ms of latency cut success at setting a bowl on a moving plate from 71.5% to 40.5%. Success at grasping a moving bowl fell only from 86.5% to 74.0% <Cite id="vla-lagbench-2026" />. On a mobile robot running π0.5 <Cite id="pi05-2025" /> with real-time chunking, the policy took 96.89 ms, image resizing 11.22 ms and the network 21.20 ms <Cite id="real-time-chunking-2025" />.
 

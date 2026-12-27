@@ -89,7 +89,7 @@ Robot calibration measures where a robot's model and sensors disagree with the p
 
 ## A wrong link anywhere moves the grasp
 
-The camera locates an object from its pixels and depth. The arm locates its fingertips from joint angles and tool length. A tracker such as FoundationPose can find the box correctly in the camera frame while a wrong camera mount still shifts the grasp <Cite id="foundationpose-2024" />. [Visual servoing](/classical/perception) corrects the motion with fresh images as the arm moves <Cite id="espiau-1992" />.
+The camera locates an object from its pixels and depth. The arm locates its fingertips from [joint angles](/classical/kinematics/) and tool length. A tracker such as FoundationPose can find the box correctly in the camera frame while a wrong camera mount still shifts the grasp <Cite id="foundationpose-2024" />. [Visual servoing](/classical/perception) corrects the motion with fresh images as the arm moves <Cite id="espiau-1992" />.
 
 <CalibrationChain className="my-6" />
 
