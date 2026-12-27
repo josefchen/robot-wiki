@@ -20,27 +20,27 @@
     "minutes": 9
   },
   "manipulation/generalist-policies": {
-    "words": 1496,
-    "minutes": 7
+    "words": 1500,
+    "minutes": 8
   },
   "manipulation/comparison-matrix": {
     "words": 1518,
     "minutes": 8
   },
   "manipulation/hierarchical": {
-    "words": 1753,
+    "words": 1754,
     "minutes": 9
   },
   "manipulation/rl-finetuning": {
-    "words": 2294,
-    "minutes": 11
+    "words": 2311,
+    "minutes": 12
   },
   "manipulation/realtime-execution": {
-    "words": 1605,
+    "words": 1611,
     "minutes": 8
   },
   "manipulation/cross-embodiment": {
-    "words": 1721,
+    "words": 1726,
     "minutes": 9
   },
   "manipulation/knowledge-insulation": {
@@ -48,11 +48,11 @@
     "minutes": 5
   },
   "manipulation/robot-learning-roadmap": {
-    "words": 918,
+    "words": 927,
     "minutes": 5
   },
   "manipulation/action-spaces": {
-    "words": 1508,
+    "words": 1529,
     "minutes": 8
   },
   "manipulation/foundation-models": {
@@ -64,7 +64,7 @@
     "minutes": 5
   },
   "manipulation/mobile-manipulation": {
-    "words": 1188,
+    "words": 1208,
     "minutes": 6
   },
   "manipulation/gemini-robotics": {
@@ -72,7 +72,7 @@
     "minutes": 7
   },
   "manipulation/nvidia-gr00t": {
-    "words": 1552,
+    "words": 1604,
     "minutes": 8
   },
   "manipulation/deformable-objects": {
@@ -96,7 +96,7 @@
     "minutes": 6
   },
   "rl-sim2real/parallel-sim-rl": {
-    "words": 1302,
+    "words": 1327,
     "minutes": 7
   },
   "rl-sim2real/sim2real-transfer": {
@@ -120,15 +120,19 @@
     "minutes": 10
   },
   "rl-sim2real/offline-rl": {
-    "words": 1565,
+    "words": 1571,
     "minutes": 8
   },
   "rl-sim2real/robot-simulators": {
-    "words": 1581,
+    "words": 1609,
     "minutes": 8
   },
+  "rl-sim2real/isaac-lab": {
+    "words": 1707,
+    "minutes": 9
+  },
   "world-models/taxonomy": {
-    "words": 1846,
+    "words": 1851,
     "minutes": 9
   },
   "world-models/latent-dynamics": {
@@ -136,7 +140,7 @@
     "minutes": 8
   },
   "world-models/generative-video": {
-    "words": 1906,
+    "words": 1909,
     "minutes": 10
   },
   "world-models/jepa": {
@@ -144,11 +148,11 @@
     "minutes": 10
   },
   "world-models/generative-sim": {
-    "words": 1523,
+    "words": 1536,
     "minutes": 8
   },
   "world-models/model-based-robot-learning": {
-    "words": 1604,
+    "words": 1611,
     "minutes": 8
   },
   "world-models/evaluation": {
@@ -156,23 +160,27 @@
     "minutes": 10
   },
   "world-models/world-models-vs-simulators": {
-    "words": 2047,
+    "words": 2060,
     "minutes": 10
   },
   "world-models/world-action-models": {
     "words": 1608,
     "minutes": 8
   },
+  "world-models/nvidia-cosmos": {
+    "words": 1710,
+    "minutes": 9
+  },
   "data-hardware/data-bottleneck": {
-    "words": 2223,
+    "words": 2238,
     "minutes": 11
   },
   "data-hardware/datasets": {
-    "words": 2051,
+    "words": 2061,
     "minutes": 10
   },
   "data-hardware/hardware-taxonomy": {
-    "words": 3619,
+    "words": 3637,
     "minutes": 18
   },
   "data-hardware/teleop-rigs": {
@@ -184,15 +192,15 @@
     "minutes": 10
   },
   "data-hardware/industrial-deployment": {
-    "words": 1964,
+    "words": 1968,
     "minutes": 10
   },
   "data-hardware/robot-learning-stack": {
-    "words": 1627,
+    "words": 1628,
     "minutes": 8
   },
   "data-hardware/data-market": {
-    "words": 2758,
+    "words": 2768,
     "minutes": 14
   },
   "data-hardware/research-arms-compared": {
@@ -204,11 +212,11 @@
     "minutes": 6
   },
   "data-hardware/tactile-sensing": {
-    "words": 1259,
+    "words": 1274,
     "minutes": 6
   },
   "data-hardware/actuators-and-motors": {
-    "words": 1428,
+    "words": 1436,
     "minutes": 7
   },
   "data-hardware/warehouse-robots": {
@@ -228,7 +236,7 @@
     "minutes": 8
   },
   "data-hardware/lerobot": {
-    "words": 1649,
+    "words": 1651,
     "minutes": 8
   },
   "data-hardware/robot-benchmarks": {
@@ -248,7 +256,7 @@
     "minutes": 8
   },
   "classical/control": {
-    "words": 1643,
+    "words": 1654,
     "minutes": 8
   },
   "classical/state-estimation": {
@@ -256,7 +264,7 @@
     "minutes": 11
   },
   "classical/grasp-planning": {
-    "words": 1540,
+    "words": 1544,
     "minutes": 8
   },
   "classical/perception": {
@@ -288,7 +296,7 @@
     "minutes": 9
   },
   "frontier/dexterity": {
-    "words": 2200,
+    "words": 2204,
     "minutes": 11
   },
   "frontier/generalization": {
@@ -296,11 +304,11 @@
     "minutes": 9
   },
   "frontier/competing-theses": {
-    "words": 1945,
+    "words": 1971,
     "minutes": 10
   },
   "frontier/bear-case": {
-    "words": 1408,
+    "words": 1428,
     "minutes": 7
   },
   "frontier/safety-and-assurance": {
@@ -312,7 +320,7 @@
     "minutes": 7
   },
   "frontier/humanoid-robots": {
-    "words": 1426,
+    "words": 1435,
     "minutes": 7
   },
   "frontier/quadruped-robots": {
@@ -320,15 +328,15 @@
     "minutes": 7
   },
   "frontier/robotics-in-2026": {
-    "words": 2179,
+    "words": 2175,
     "minutes": 11
   },
   "adjacent/autonomous-vehicles": {
-    "words": 2022,
+    "words": 2023,
     "minutes": 10
   },
   "adjacent/drones": {
-    "words": 1786,
+    "words": 1792,
     "minutes": 9
   },
   "adjacent/surgical": {
@@ -336,7 +344,7 @@
     "minutes": 8
   },
   "adjacent/space": {
-    "words": 1465,
+    "words": 1466,
     "minutes": 7
   },
   "adjacent/agricultural-robots": {

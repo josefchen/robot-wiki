@@ -168,8 +168,8 @@ export function CosmosTrainingGains({ className }: { className?: string }) {
         <>
           <div>
             Each pair shares a robot and a test, but the pairs differ from each other in both, so compare within a row.
-            NVIDIA’s arm policy without Cosmos video used standard image augmentation; with none at all it succeeded once
-            in 30 runs. NVIDIA gives no count of runs for its mobile robot. The warehouse robot’s figures average four
+            Without Cosmos video, NVIDIA’s two-armed robot was trained with standard image augmentation; with none at all it
+            succeeded once in 30 runs. NVIDIA gives no count of runs for its mobile robot. The warehouse robot’s figures average four
             scenarios. The Shanghai lab’s own method succeeded ten times in ten on the clear table and
             nine in ten with clutter. The mobile robot used Cosmos Transfer 1 and the others Transfer 2.5.
           </div>

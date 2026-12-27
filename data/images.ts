@@ -1809,9 +1809,9 @@ const ARTICLE_IMAGES: SiteImage[] = [
       'Paper figure: NVIDIA et al. / arXiv. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/isaac-lab-assembly-sim-2025.jpg',
-    alt: 'Rows of identical simulated white robot arms on grey tables, each with a small green part to assemble, with two insets enlarging a gear and a peg.',
+    alt: 'Rows of identical simulated white robot arms on grey tables, each with small parts to assemble. Two insets enlarge a white lever on a green base and a white rod in a green spool.',
     caption:
-      'Many copies of one scene run at once on the GPU. In these Isaac Lab assembly tasks, each copy is an arm with a part to insert; the insets enlarge a gear and a peg.',
+      'Many assembly tasks run side by side on the GPU in Isaac Lab, each with an arm and two parts to fit together. A physics engine moves every arm and part. The insets enlarge two of the pairs.',
     sourceName: 'arXiv',
     sourceUrl:
       'https://arxiv.org/abs/2511.04831',
