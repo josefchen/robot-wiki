@@ -53,6 +53,8 @@ citations:
   - isaac-lab-surface-gripper-2026
   - isaac-lab-conveyors-2026
   - isaac-lab-quickstart-2026
+  - isaac-lab-tutorial-2026
+  - nvidia-open-gpu-modules-2026
 seeAlso:
   - "rl-sim2real/robot-simulators"
   - "rl-sim2real/parallel-sim-rl"
@@ -70,7 +72,7 @@ Its policies have worked on real robots. One walked a Unitree Go1 at up to 2 met
 
 ## How is Isaac Lab different from Isaac Sim, Newton and MuJoCo?
 
-Isaac Lab is the training framework. Isaac Sim, Newton and MuJoCo are the simulators and physics engines underneath or beside it.
+Isaac Lab is the training framework. It runs on a physics engine, either Newton or PhysX. Isaac Sim is a full simulator built around PhysX. MuJoCo is a separate engine that also supplies part of Newton.
 
 | Name | What it is | Link to Isaac Lab |
 | --- | --- | --- |
@@ -94,7 +96,7 @@ mjlab borrows Isaac Lab's way of defining tasks <Cite id="mjlab-2026" />. Its do
 
 ## Which Isaac Lab version is current?
 
-Version 3.1 is the newest release. It still runs inside Isaac Sim, but NVIDIA has scheduled that path for removal in 3.2 <Cite id="isaac-lab-3-1-0-2026" />.
+Version 3.1 is the newest release. It can still run inside Isaac Sim, as older versions had to, but NVIDIA plans to remove that option in 3.2 <Cite id="isaac-lab-3-1-0-2026" />.
 
 | Version | Released | Isaac Sim version <Cite id="isaac-lab-readme-2026" /> | Main change |
 | --- | --- | --- | --- |
@@ -125,21 +127,22 @@ NVIDIA advises a new environment instead of an upgrade <Cite id="isaac-lab-migra
 | Motion sensor class | `Imu` | Renamed `Pva`; the new `Imu` reports less |
 | Demonstration generator | Isaac Lab Mimic | Mimic deprecated in favor of AutoData <Cite id="isaac-lab-3-1-0-2026" /> |
 
-Both rotation orders hold four numbers, so an old value can load without an error. A supplied script finds most hard-coded ones <Cite id="isaac-lab-migration-2026" />. AutoData's own page still lists Isaac Lab 3.0 and Linux only <Cite id="autodata-repo-2026" />.
+Both rotation orders hold four numbers, so an old value can load without an error. A supplied script finds most hard-coded ones <Cite id="isaac-lab-migration-2026" />. A policy trained on PhysX may also need its joint order corrected before it runs on Newton (see [known limits](#known-limits)). AutoData's own page still lists Isaac Lab 3.0 and Linux only <Cite id="autodata-repo-2026" />.
 
 ## What hardware does Isaac Lab need?
 
 GPU training needs an NVIDIA card. Isaac Sim adds memory minimums and a newer card. With uv installed, running `uv run isaaclab train --task Isaac-Cartpole` in a copy of the repository installs the rest and trains a first task <Cite id="isaac-lab-quickstart-2026" />.
 
-| Need | Newton only <Cite id="isaac-lab-installation-2026" /> | With Isaac Sim |
+| Need | Without Isaac Sim <Cite id="isaac-lab-installation-2026" /> | With Isaac Sim |
 | --- | --- | --- |
-| GPU | NVIDIA Turing generation or newer | RTX 4080 or better, with ray-tracing cores; not A100 or H100 <Cite id="isaac-sim-requirements-2026" /> |
+| GPU | NVIDIA Turing generation, such as an RTX 2060 <Cite id="nvidia-open-gpu-modules-2026" />, or newer | RTX 4080 or better, with ray-tracing cores; not A100 or H100 <Cite id="isaac-sim-requirements-2026" /> |
 | GPU memory | No minimum given | 16 GB <Cite id="isaac-lab-installation-2026" /> |
 | System memory | No minimum given | 32 GB <Cite id="isaac-lab-installation-2026" /> |
-| Peak GPU memory, no cameras <Cite id="isaac-lab-benchmarks-2026" /> | 1.1 to 12.3 GB | 7.3 to 18.3 GB |
-| Peak GPU memory, with cameras <Cite id="isaac-lab-benchmarks-2026" /> | 16.2 to 62.5 GB | 19.3 to 67.0 GB |
+| Peak GPU memory, walking robots <Cite id="isaac-lab-benchmarks-2026" /> | 1.9 to 6.1 GB with Newton, 5.6 to 9.0 GB with PhysX | 9.2 to 12.8 GB |
+| Peak GPU memory, all tasks without cameras <Cite id="isaac-lab-benchmarks-2026" /> | 1.1 to 12.3 GB with Newton, 4.1 to 14.4 GB with PhysX | 7.3 to 18.3 GB |
+| Peak GPU memory, with cameras <Cite id="isaac-lab-benchmarks-2026" /> | 16.2 to 63.8 GB with Newton, 18.3 to 66.7 GB with PhysX | 19.3 to 67.0 GB |
 
-The minimums are for Isaac Sim 6.3. The peaks are NVIDIA's own, measured in November 2026 with Isaac Sim 6.2, from tasks running 8,192 copies on a 95 GB card, with MuJoCo Warp as the Newton solver. Isaac Lab supports Ubuntu 24.04, Windows 11 and 64-bit Arm Linux, including DGX Spark. The Linux driver must be 595.58.03 or newer on Intel and AMD machines <Cite id="isaac-lab-installation-2026" />.
+The minimums are for Isaac Sim 6.3. The peaks are NVIDIA's own, measured in November 2026 with Isaac Sim 6.2, from tasks running 8,192 copies on a 95 GB card, with MuJoCo Warp as the Newton solver. NVIDIA's advice for a smaller card is to run fewer copies <Cite id="isaac-lab-tutorial-2026" />. Isaac Lab supports Ubuntu 24.04, Windows 11 and 64-bit Arm Linux, including DGX Spark. The Linux driver must be 595.58.03 or newer on Intel and AMD machines <Cite id="isaac-lab-installation-2026" />.
 
 ## Robots, sensors, tasks and learning libraries
 
@@ -159,7 +162,7 @@ Not every task runs on every engine. Of the 49 core tasks, 45 list OvPhysX, 41 M
 
 ## Newton trains most tasks faster, by very different amounts
 
-NVIDIA timed 31 tasks without cameras. Newton, with its MuJoCo Warp solver, was at least as fast as PhysX inside Isaac Sim in all of them, and the median task ran 1.7 times as fast. Against PhysX without Isaac Sim the median was 1.5 times, and Newton was about 9% slower on two tasks <Cite id="isaac-lab-benchmarks-2026" />.
+NVIDIA timed 31 tasks without cameras. Newton, with its MuJoCo Warp solver, was at least as fast as PhysX inside Isaac Sim in all of them, and the median task ran 1.7 times as fast. Against PhysX without Isaac Sim the median was 1.5 times, and Newton was about 9% slower on two tasks. NVIDIA's file marks 29 of the 31 Newton runs as varying by more than a quarter, so small gaps mean little <Cite id="isaac-lab-benchmarks-2026" />.
 
 <NewtonSpeedByTask className="my-6" />
 
