@@ -34,13 +34,6 @@ export interface FlowField {
   samples: FlowSample[];
 }
 
-export interface FieldArrow {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-}
-
 /** The two action modes in the 2D action-space view. */
 export const FLOW_MODES: ReadonlyArray<Vec2> = [
   { x: -1.35, y: -0.65 },
@@ -49,6 +42,9 @@ export const FLOW_MODES: ReadonlyArray<Vec2> = [
 
 /** Standard deviation of a mode cluster. */
 export const MODE_SPREAD = 0.28;
+
+/** Radius of the circle that counts as a good move: two spreads round its mode. */
+export const GOOD_MOVE_RADIUS = 2 * MODE_SPREAD;
 
 /** Standard deviation of the initial Gaussian noise cloud. */
 export const NOISE_SPREAD = 1.0;
@@ -70,9 +66,6 @@ export const PI06_STEPS = 5;
  * the step count trades against.
  */
 export const PATH_BEND = 0.22;
-
-/** Kernel width for the marginal vector field display. */
-const FIELD_KERNEL_SIGMA = 0.8;
 
 /** mulberry32: tiny deterministic PRNG so the render is identical on reload. */
 function mulberry32(seed: number): () => number {
@@ -182,6 +175,12 @@ export function integrateFlow(sample: FlowSample, steps: number): Vec2[] {
   return points;
 }
 
+/** True when a point lies inside the circle of good moves round `mode`. */
+export function isGoodMove(point: Vec2, mode: number): boolean {
+  const center = FLOW_MODES[mode];
+  return Math.hypot(point.x - center.x, point.y - center.y) < GOOD_MOVE_RADIUS;
+}
+
 /** Mean distance from Euler endpoints to their assigned action targets. */
 export function endpointDispersion(field: FlowField, steps: number): number {
   if (field.samples.length === 0) return 0;
@@ -213,46 +212,4 @@ export function pathCurvature(sample: FlowSample): number {
     maxDeviation = Math.max(maxDeviation, Math.abs(cross) / chordLen);
   }
   return maxDeviation / chordLen;
-}
-
-/**
- * The marginal vector field at time tau, estimated as a kernel-weighted
- * average of the per-sample transport velocities (the same conditional-to-
- * marginal construction flow matching trains against). Rendered as a quiver
- * grid behind the sample paths.
- */
-export function vectorFieldAt(
-  field: FlowField,
-  tau: number,
-  cols: number,
-  rows: number,
-  xRange: { min: number; max: number } = { min: -3, max: 3 },
-  yRange: { min: number; max: number } = { min: -2, max: 2 },
-): FieldArrow[] {
-  const arrows: FieldArrow[] = [];
-  const twoSigmaSq = 2 * FIELD_KERNEL_SIGMA * FIELD_KERNEL_SIGMA;
-  for (let row = 0; row < rows; row += 1) {
-    for (let col = 0; col < cols; col += 1) {
-      const x = xRange.min + ((col + 0.5) / cols) * (xRange.max - xRange.min);
-      const y = yRange.min + ((row + 0.5) / rows) * (yRange.max - yRange.min);
-      let weightSum = 0;
-      let vx = 0;
-      let vy = 0;
-      for (const sample of field.samples) {
-        const p = transportPoint(sample, tau);
-        const dSq = (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y);
-        const w = Math.exp(-dSq / twoSigmaSq);
-        const v = transportVelocity(sample, tau);
-        weightSum += w;
-        vx += w * v.x;
-        vy += w * v.y;
-      }
-      if (weightSum > 1e-9) {
-        arrows.push({ x, y, vx: vx / weightSum, vy: vy / weightSum });
-      } else {
-        arrows.push({ x, y, vx: 0, vy: 0 });
-      }
-    }
-  }
-  return arrows;
 }

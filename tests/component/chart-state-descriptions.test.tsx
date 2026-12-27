@@ -340,7 +340,7 @@ describe('state-form chart descriptions', () => {
   it('PiGenerationTimeline describes the open-weights cut and tracks selection', () => {
     const { container } = render(<PiGenerationTimeline />);
     const { text } = assertDescribed(screen.getByRole('img'), container);
-    expect(text).toMatch(/selected now is π0/);
+    expect(text).toMatch(/Selected now is π0/);
     fireEvent.click(screen.getByRole('button', { name: /^π0\.7$/i }));
     const moved = container.querySelector('[data-chart-description]')?.textContent ?? '';
     expect(moved).not.toBe(text);

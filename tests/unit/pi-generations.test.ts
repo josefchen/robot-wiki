@@ -53,7 +53,7 @@ describe('PI_GENERATIONS registry', () => {
     }
   });
 
-  it('unverified-availability entries cite the lab PDFs, not invented arXiv links', () => {
+  it('entries openpi does not list cite the lab PDFs, not invented arXiv links', () => {
     for (const g of PI_GENERATIONS.filter((x) => !x.openWeights)) {
       const citation = getCitation(g.citationId);
       expect(citation, g.name).toBeDefined();

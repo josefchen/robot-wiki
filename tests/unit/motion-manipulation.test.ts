@@ -47,11 +47,11 @@ describe('manipulation merged figures', () => {
     const tenSteps = endpointDispersion(field, PI0_STEPS);
     expect(oneStep).toBeGreaterThan(5 * tenSteps);
     const preset = renderToStaticMarkup(createElement(FlowMatchingTrajectory));
-    expect(preset).toContain(`k = ${PI0_STEPS} Euler steps`);
+    expect(preset).toContain(`>${PI0_STEPS} steps</span> (Euler integration)`);
     expect(preset).toContain(`>${tenSteps.toFixed(2)}<`);
     for (const label of ['1 step', `${PI0_STEPS} steps (π0)`]) expect(preset).toContain(`>${label}</button>`);
     const single = renderToStaticMarkup(createElement(FlowMatchingTrajectory, { defaultSteps: 1 }));
-    expect(single).toContain('k = 1 Euler step');
+    expect(single).toContain('>1 step</span> (Euler integration)');
     expect(single).toContain(`>${oneStep.toFixed(2)}<`);
   });
 });
