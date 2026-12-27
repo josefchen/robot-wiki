@@ -66,6 +66,8 @@ citations:
   - so101-bench-2026
   - simuguard-2026
   - phantom-success-2026
+  - isaac-lab-3-1-0-2026
+  - newton-v1-9-0-2026
 seeAlso:
   - "rl-sim2real/parallel-sim-rl"
   - "rl-sim2real/sim2real-transfer"
@@ -107,8 +109,8 @@ MuJoCo's core engine runs on a CPU <Cite id="mujoco-overview-docs-2026" />, whil
 | --- | --- | --- |
 | MuJoCo (Google DeepMind line) | Explicit equations for bodies, constraints and contact <Cite id="mujoco-2012" /> | 4.0 (November 2026) adds optional speculative contacts. In its developers' tests, stair climbing and thin-object grasping ran 6 to 9 times faster with larger timesteps; CPU only so far <Cite id="mujoco-4-2026" /> |
 | MJX and MuJoCo Warp | MuJoCo on accelerators <Cite id="mjx-docs-2026" /> <Cite id="mjwarp-docs-2026" />; MuJoCo Playground, an open sim-to-real framework, covered legged robots, hands and arms on MJX <Cite id="mujoco-playground-2025" />. Its 2026 rebuild runs on MuJoCo Warp, with arms and one humanoid so far <Cite id="mujoco-playground-repo-2026" /> | MuJoCo Warp 252x MJX on locomotion and 475x on manipulation, NVIDIA's figures on an RTX PRO 6000, tasks unstated <Cite id="newton-manipulation-blog-2026" />. Experimental gradients for some features reached MuJoCo Warp's development version in December 2026 <Cite id="mujoco-warp-repo-2026" /> |
-| Isaac Sim and Isaac Lab (NVIDIA) | GPU-parallel environments with configurable domain randomization <Cite id="isaac-lab-2025" />; Isaac Lab 3.0 runs one task interface over PhysX or Newton <Cite id="isaac-lab-3-0-2026" /> | NVIDIA reports 1.6 million steps a second on a Franka cabinet task with eight GPUs <Cite id="isaac-lab-2025" /> |
-| Newton | One interface for rigid bodies, cloth and other materials <Cite id="newton-manipulation-blog-2026" /> <Cite id="state-of-simulation-2026" />. Hydroelastic contact spreads force over a patch <Cite id="elandt-2019" /> | Open source at the Linux Foundation since 2025 <Cite id="newton-lf-2025" />. Version 1.8.0 added Skild AI’s experimental Steel solver <Cite id="newton-v1-8-0-2026" /> |
+| Isaac Sim and [Isaac Lab](/rl-sim2real/isaac-lab/) (NVIDIA) | GPU-parallel environments with configurable domain randomization <Cite id="isaac-lab-2025" />; since version 3.0, Isaac Lab runs one task interface over PhysX or Newton <Cite id="isaac-lab-3-0-2026" /> | NVIDIA reports 1.6 million steps a second on a Franka cabinet task with eight GPUs <Cite id="isaac-lab-2025" />. Version 3.1 (December 2026) deprecates running inside Isaac Sim, with removal planned for 3.2 <Cite id="isaac-lab-3-1-0-2026" /> |
+| Newton | One interface for rigid bodies, cloth and other materials <Cite id="newton-manipulation-blog-2026" /> <Cite id="state-of-simulation-2026" />. Hydroelastic contact spreads force over a patch <Cite id="elandt-2019" /> | Open source at the Linux Foundation since 2025 <Cite id="newton-lf-2025" />. Version 1.8.0 added Skild AI’s experimental Steel solver <Cite id="newton-v1-8-0-2026" />; 1.9.0 followed in December 2026 <Cite id="newton-v1-9-0-2026" /> |
 | Genesis World | Physics engine for robot simulation <Cite id="genesis-world-2026" /> | In one collision test, the older version 0.3.11 showed no measurable variation between runs or environments; Isaac Lab varied between environments <Cite id="gpusimbench-2026" /> |
 | Drake | Trajectory optimization with contact constraints, per NVIDIA's survey <Cite id="state-of-simulation-2026" /> | Newton's hydroelastic contact draws on Drake's <Cite id="newton-manipulation-blog-2026" /> |
 | ManiSkill3 | Manipulation, with physics and rendering run in parallel on the GPU <Cite id="maniskill3-2024" /> | Sim-trained cube picking on a Koch arm, 22 of 24 real trials <Cite id="maniskill3-2024" /> |

@@ -51,6 +51,7 @@ citations:
   - vla-hwbench-2026
   - world-model-survey-2026
   - cosmos-predict2-perf-2025
+  - isaac-lab-3-1-0-2026
 seeAlso:
   - "manipulation/generalist-policies"
   - "manipulation/vla-models"
@@ -95,9 +96,9 @@ The earlier N2 preview built on DreamZero, a 14-billion-parameter video model th
 
 ## Isaac, Cosmos and human video supply the data
 
-GR00T N1 mixed human video with real and simulated robot data. For it, NVIDIA generated 780,000 simulated trajectories, equal to 6,500 hours of human demonstration, in 11 hours <Cite id="gr00t-n1-2025" />. Isaac Lab Mimic, one of several [data generators](/world-models/generative-sim/), recombines subtask segments from as little as one demonstration for new object poses <Cite id="isaac-lab-2025" />.
+GR00T N1 mixed human video with real and simulated robot data. For it, NVIDIA generated 780,000 simulated trajectories, equal to 6,500 hours of human demonstration, in 11 hours <Cite id="gr00t-n1-2025" />. Isaac Lab Mimic, one of several [data generators](/world-models/generative-sim/), recombines subtask segments from as little as one demonstration for new object poses <Cite id="isaac-lab-2025" />. Isaac Lab 3.1 deprecates it in favor of AutoData <Cite id="isaac-lab-3-1-0-2026" />.
 
-Isaac Gym (2021) ran network and physics [on one GPU](/rl-sim2real/parallel-sim-rl/), reporting training 2 to 3 orders of magnitude faster than with CPU simulators <Cite id="isaac-gym-2021" />. Orbit, a framework on Isaac Sim, became Isaac Lab <Cite id="orbit-2023" /> <Cite id="isaac-lab-2025" />. Isaac Lab 3.0, released in October 2026, runs one task API over PhysX or Newton <Cite id="isaac-lab-3-ea-2026" /> <Cite id="isaac-lab-3-0-2026" />.
+Isaac Gym (2021) ran network and physics [on one GPU](/rl-sim2real/parallel-sim-rl/), reporting training 2 to 3 orders of magnitude faster than with CPU simulators <Cite id="isaac-gym-2021" />. Orbit, a framework on Isaac Sim, became Isaac Lab <Cite id="orbit-2023" /> <Cite id="isaac-lab-2025" />. Isaac Lab 3.0, released in October 2026, runs one task API over PhysX or Newton <Cite id="isaac-lab-3-ea-2026" /> <Cite id="isaac-lab-3-0-2026" />. [Version 3.1](/rl-sim2real/isaac-lab/) followed in December and plans to drop the Isaac Sim path in 3.2 <Cite id="isaac-lab-3-1-0-2026" />.
 
 NVIDIA reports Isaac Lab 3.0 with Newton at up to 2.5 times the throughput of Isaac Lab 2.3 with PhysX on camera-based dexterity <Cite id="nvidia-corl-gr00t-2-2026" />. In a GPUSimBench collision test, parallel environments in one Isaac Lab 2.2.1 run drifted apart from identical starts, but repeated runs gave matching results <Cite id="gpusimbench-2026" />.
 
