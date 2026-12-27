@@ -170,6 +170,31 @@ export const ADDITIONS: Citation[] = [
     url: 'https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics',
     type: 'docs',
   },
+  // One board per robot, refreshed hourly. Rating and full successes for GPT-6.3 Astra against GPT-6.2 Astra on
+  // 27 December 2026: Franka 1,937 (88 of 153) against 1,644 (39 of 194); YAM 1,754 (39 of 228) against 1,875
+  // (100 of 329); SO-101 1,850 (11 of 79) against 2,023 (64 of 299).
+  {
+    id: 'robocolosseum-leaderboard-2026',
+    title: 'Leaderboard',
+    authors: ['RoboColosseum'],
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'RoboColosseum',
+    url: 'https://robocolosseum.ai/leaderboard',
+    type: 'docs',
+  },
+  // "Simulated robots in Genie Sim 3.0"; "AgiBot runs every entry on its platform, and also enters models".
+  // As of 22 December 2026, 32 entries: GPT-6.3 Astra third with 39.3, GPT-6.2 Astra fifth with 27.4.
+  {
+    id: 'playground-robocoliseum-s2-2026',
+    title: 'RoboColiseum S2: Leaderboard, tasks and rubrics',
+    authors: ['Playground'],
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'Robot Intelligence Index',
+    url: 'https://www.withplayground.ai/leaderboard/benchmarks/robocoliseum-s2',
+    type: 'docs',
+  },
   // Success rate: GPT-6.3 Astra 1.7, Claude Opus 5.6 0.83, GPT-6.2 Astra 0.00. "Coding agents only,
   // each in its developer's harness (Codex, Claude Code), writing and running its own control code."
   {
