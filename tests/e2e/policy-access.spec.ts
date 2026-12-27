@@ -151,7 +151,7 @@ test.describe('checkpoint evidence with scripts disabled', () => {
     const family = page.locator('[data-figure-frame="pi-generation-timeline"]');
     await expect(family.getByRole('button')).toHaveCount(0);
     await family.locator('[data-figure-fold="method"] > summary').press('Enter');
-    await expect(family.getByTestId('generation-row-pi06')).toContainText('unverified');
+    await expect(family.getByTestId('generation-row-pi06')).toContainText('not listed in openpi');
     await expect(family.getByRole('link', { name: /openpi download catalog/ })).toHaveAttribute('href', /Physical-Intelligence\/openpi\/blob\//);
     await page.goto('/manipulation/generalist-policies/');
     const catalog = page.locator('[data-figure-frame="generalist-release-timeline"]');

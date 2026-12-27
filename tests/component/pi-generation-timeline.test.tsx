@@ -26,25 +26,18 @@ describe('PiGenerationTimeline', () => {
     expect(gloss.closest('button, details')).toBeNull();
   });
 
-  it('marks the pinned catalogue boundary', () => {
-    render(<PiGenerationTimeline />);
-    expect(screen.getByText(/pinned catalog ends at π0\.5/i)).toBeInTheDocument();
+  it('says where the openpi list ends without claiming the later weights do not exist', () => {
+    const { container } = render(<PiGenerationTimeline />);
+    const method = container.querySelector('[data-figure-fold="method"]');
+    expect(method).toHaveTextContent('It ends at π0.5');
+    expect(method).toHaveTextContent('It names none of the 5 later entries, which does not rule out weights shared elsewhere.');
   });
 
-  it('reports non-listing without inferring closed licensing', () => {
-    render(<PiGenerationTimeline />);
-    expect(
-      screen.getByText(/5 model entries not in the pinned catalog/i),
-    ).toBeInTheDocument();
-  });
-
-  it('distinguishes downloadable and unknown availability', () => {
+  it('separates the models openpi lists from the ones it does not', () => {
     render(<PiGenerationTimeline />);
     const list = screen.getByTestId('generation-track');
     expect(list.querySelectorAll('[data-download-status="open"]').length).toBe(3);
-    expect(list.querySelectorAll('[data-download-status="unknown"]').length).toBe(5);
-    expect(list.querySelectorAll('[data-download-status="closed"]').length).toBe(0);
-    expect(list.querySelectorAll('[data-download-status="unavailable"]').length).toBe(0);
+    expect(list.querySelectorAll('[data-download-status="not-listed"]').length).toBe(5);
     expect(list.querySelector('[data-status], [data-state], [data-ui-state]')).toBeNull();
   });
 
@@ -57,7 +50,7 @@ describe('PiGenerationTimeline', () => {
       "Physical Intelligence's models",
     );
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      'filled points identify models in openpi',
+      'Filled points are the models openpi lists.',
     );
     const summary = screen.getByTestId('generation-download-summary');
     expect(summary).toHaveTextContent("Downloadable checkpoints π0, π0-FAST and π0.5 Hosted access The Pi API beta fine-tunes a model on uploaded data, runs it on the lab's servers and returns actions.");
@@ -99,12 +92,10 @@ describe('PiGenerationTimeline', () => {
     expect(screen.getByTestId('generation-row-pi0')).toHaveTextContent('PaliGemma 3B + 300M action expert');
   });
 
-  it('keeps Reset in Adjust more', () => {
+  it('has no fold of extra controls, because the names are the only control', () => {
     const { container } = render(<PiGenerationTimeline />);
-    const adjust = container.querySelector('details[data-figure-fold="adjust"]');
-    expect(adjust).not.toBeNull();
-    expect(within(adjust as HTMLElement).getByRole('button', { name: /reset/i })).toBeInTheDocument();
-    expect(within(screen.getByTestId('generation-track')).queryByRole('button', { name: /reset/i })).toBeNull();
+    expect(container.querySelector('[data-figure-fold="adjust"]')).toBeNull();
+    expect(screen.queryByRole('button', { name: /reset/i })).toBeNull();
   });
 
   it('selecting a generation shows its detail readout with the lab PDF source', async () => {
@@ -114,7 +105,7 @@ describe('PiGenerationTimeline', () => {
     const detail = screen.getByTestId('generation-detail');
     expect(detail).toHaveTextContent('π0.7');
     expect(detail).toHaveTextContent('Apr 2026');
-    expect(detail).toHaveTextContent(/checkpoint access · unverified/i);
+    expect(detail).toHaveTextContent('Weights not listed in openpi');
     const sourceLine = screen.getByTestId('generation-source');
     expect(sourceLine).toHaveTextContent(/^Source for π0\.7:/);
     const [source, catalog] = within(sourceLine).getAllByRole('link');
@@ -158,21 +149,10 @@ describe('PiGenerationTimeline', () => {
     expect(id).toBeTruthy();
     const desc = container.querySelector(`[id="${CSS.escape(id!)}"]`);
     expect(desc?.textContent).toMatch(/8 generations/);
-    expect(desc?.textContent).toMatch(/selected now is π0/);
+    expect(desc?.textContent).toMatch(/Selected now is π0/);
     fireEvent.click(screen.getByRole('button', { name: /^π0\.7$/i }));
     const moved = container.querySelector('[data-chart-description]')
       ?.textContent ?? '';
-    expect(moved).toMatch(/selected now is π0\.7/);
-  });
-
-  it('reset restores the default selection', async () => {
-    const user = userEvent.setup();
-    render(<PiGenerationTimeline />);
-    await user.click(screen.getByRole('button', { name: /π0\.7/i }));
-    await user.click(screen.getByRole('button', { name: /reset/i }));
-    expect(screen.getByRole('button', { name: /^π0$/i })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    expect(moved).toMatch(/Selected now is π0\.7/);
   });
 });

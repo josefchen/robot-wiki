@@ -5,7 +5,7 @@ import { useCitationLookup } from '@/components/article/citation-records';
 import { TableScroll } from '@/components/ui';
 import { ChartDescription } from '@/components/ui/chart-description';
 import { useHydrated } from '@/components/ui/use-hydrated';
-import { InstrumentFigure, InstrumentReset, PlotStage } from '@/components/ui/instrument';
+import { InstrumentFigure, PlotStage } from '@/components/ui/instrument';
 import { FigureStage } from '@/components/motion/figure-frame';
 import {
   CHART_STROKE,
@@ -26,15 +26,15 @@ import { cx } from '@/lib/utils';
 /**
  * PiGenerationTimeline: Physical Intelligence's models on a light calendar
  * timeline. Each name sits above the month its source was published; the
- * models listed in the pinned openpi checkpoint catalogue have filled dots
- * and a "downloadable" bracket. Tapping a name shows one plain sentence on
- * what changed below the timeline. MEM, an add-on to π0.6, is selectable
- * beside the timeline rather than plotted as a new model. Architecture,
- * the catalogue pin and every source sit in "How this was made".
+ * models openpi lists have filled dots and a "downloadable" bracket. Tapping
+ * a name shows one plain sentence on what changed below the timeline. MEM, an
+ * add-on to π0.6, is selectable beside the timeline rather than plotted as a
+ * new model. What each model is built from and every source sit in "How this
+ * was made".
  *
  * Interactive contract: deterministic render, names are buttons with arrow
- * keys between them, a polite live detail, a reset in "Adjust more", no
- * layout shift and no auto-playing motion.
+ * keys between them, a polite live detail, no layout shift and no
+ * auto-playing motion.
  */
 type PiGenerationTimelineProps = {
   /** Initially selected generation id. Default 'pi0'. */
@@ -86,8 +86,7 @@ const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Se
 const monthShort = (ym: string) => MONTH_SHORT[Number(ym.split('-')[1]) - 1];
 
 function weightsLabel(g: PiGeneration): string {
-  return g.openWeights === true ? 'downloadable'
-    : g.openWeights === false ? 'unavailable' : 'unverified';
+  return g.openWeights ? 'listed in openpi' : 'not listed in openpi';
 }
 
 type Column = { released: string; members: PiGeneration[] };
@@ -110,8 +109,9 @@ const RAISED_LABELS = new Set(['pi0-fast', 'pi07']);
 
 const NAME_CLASS =
   'inline-flex min-h-8 items-center justify-center whitespace-nowrap px-1.5 font-sans text-[13px] text-text-dim transition-colors hover:text-text aria-pressed:text-ink aria-pressed:underline aria-pressed:decoration-1 aria-pressed:underline-offset-4';
-const TABLE_HEADER_CELL = 'px-3 py-2 text-left font-sans text-sm font-medium text-text-dim';
-const TABLE_CELL = 'px-3 py-2 align-top';
+const TABLE_HEADER_CELL = 'py-2 pr-3 text-left font-sans text-sm font-medium text-text-dim last:pr-0';
+const TABLE_CELL = 'py-2 pr-3 align-top last:pr-0';
+const TABLE_NOTE = 'block font-normal text-text-dim';
 
 function RowSource({
   id,
@@ -185,7 +185,7 @@ export function PiGenerationTimeline({
           buttonRefs.current[i] = el;
         }}
         type="button"
-        data-download-status={g.openWeights === true ? 'open' : g.openWeights === false ? 'unavailable' : 'unknown'}
+        data-download-status={g.openWeights ? 'open' : 'not-listed'}
         aria-label={g.name}
         aria-pressed={g.id === selected.id}
         onClick={() => select(i)}
@@ -231,11 +231,6 @@ export function PiGenerationTimeline({
           </div>
         </dl>
       }
-      adjust={hydrated && (
-        <InstrumentReset
-          onClick={() => select(PI_GENERATIONS.findIndex((g) => g.id === defaultSelected))}
-        />
-      )}
       stage={
         <FigureStage
           footer={
@@ -248,7 +243,7 @@ export function PiGenerationTimeline({
                 <span className="font-semibold text-text">{selected.name}</span>
                 <span className="text-text-dim">{selected.dateLabel}</span>
                 <span className="text-text-dim">
-                  Checkpoint access · {weightsLabel(selected)}
+                  Weights {weightsLabel(selected)}
                 </span>
               </div>
               <div className="mt-1 max-w-[65ch] text-text">{selected.plain}</div>
@@ -289,7 +284,7 @@ export function PiGenerationTimeline({
             </div>
             <PlotStage
               viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-              aria-label={`Timeline of dated Physical Intelligence sources from ${plotted[0].dateLabel} to ${plotted[plotted.length - 1].dateLabel}. The pinned checkpoint catalog ends at ${frontier.name}; ${behind} other model entries have unverified weight availability. ${besideWords} is listed beside the timeline, not plotted.`}
+              aria-label={`Timeline of dated Physical Intelligence sources from ${plotted[0].dateLabel} to ${plotted[plotted.length - 1].dateLabel}. openpi lists weights up to ${frontier.name} and none for ${behind} later entries. ${besideWords} is listed beside the timeline, not plotted.`}
               aria-describedby={descriptionId}
             >
               {YEARS.map((year, index) => {
@@ -405,28 +400,23 @@ export function PiGenerationTimeline({
           </div>
         </FigureStage>
       }
-      caption="Each point marks a publication month. The filled points identify models in openpi’s checkpoint catalog."
+      caption="Each point marks the month a model was first reported. Filled points are the models openpi lists."
       method={
         <>
-          <div>
-            The pinned catalog ends at {frontier.name}. Its checkpoint list matched the live README on 23 December 2026. Its September 2025 release notes date the π0.5 download, five months after the paper.
-          </div>
-          <div>
-            {behind} model entries not in the pinned catalog have unverified weight availability.
-          </div>
+          <p>
+            The list comes from openpi’s README, checked on 27 December 2026. It ends at {frontier.name}, whose
+            download came in September 2025, five months after the paper. It names none of the {behind} later
+            entries, which does not rule out weights shared elsewhere.
+          </p>
           <TableScroll labelledBy={tableCaptionId} className="pt-1">
-            <table className="w-full min-w-[640px] border-collapse text-left font-sans text-sm text-text">
+            <table className="w-full border-collapse text-left font-sans text-sm text-text">
               <caption id={tableCaptionId} className="text-left text-text-dim">
-                The {PI_GENERATIONS.length} Physical Intelligence model entries with source month,
-                architecture, contribution and source.
+                What each of the {PI_GENERATIONS.length} models added, what it is built from and whether openpi lists it.
               </caption>
               <thead>
                 <tr>
                   <th scope="col" className={TABLE_HEADER_CELL}>Model</th>
-                  <th scope="col" className={TABLE_HEADER_CELL}>Source month</th>
-                  <th scope="col" className={TABLE_HEADER_CELL}>Weights</th>
-                  <th scope="col" className={TABLE_HEADER_CELL}>Architecture</th>
-                  <th scope="col" className={TABLE_HEADER_CELL}>Contribution</th>
+                  <th scope="col" className={TABLE_HEADER_CELL}>What it added</th>
                   <th scope="col" className={TABLE_HEADER_CELL}>Source</th>
                 </tr>
               </thead>
@@ -434,15 +424,14 @@ export function PiGenerationTimeline({
                 {PI_GENERATIONS.map((g) => (
                   <tr key={g.id} data-testid={`generation-row-${g.id}`}>
                     <th scope="row" className={cx(TABLE_CELL, 'font-medium whitespace-nowrap')}>
-                      {g.name}
+                      {g.name}{' '}
+                      <span className={TABLE_NOTE}>{g.dateLabel}</span>
                     </th>
-                    <td className={cx(TABLE_CELL, 'whitespace-nowrap')}>{g.dateLabel}</td>
-                    <td className={TABLE_CELL}>{weightsLabel(g)}</td>
-                    <td className={cx(TABLE_CELL, 'min-w-[160px] text-text-dim')}>{g.backbone}</td>
-                    <td className={cx(TABLE_CELL, 'min-w-[220px] text-text-dim')}>
-                      {g.contribution}
+                    <td className={TABLE_CELL}>
+                      {g.plain}{' '}
+                      <span className={TABLE_NOTE}>{g.backbone}. Weights {weightsLabel(g)}.</span>
                     </td>
-                    <td className={cx(TABLE_CELL, 'min-w-[140px]')}>
+                    <td className={TABLE_CELL}>
                       <RowSource id={g.citationId} lookup={citationFor} />
                     </td>
                   </tr>
@@ -454,13 +443,13 @@ export function PiGenerationTimeline({
             id={descriptionId}
             form="state"
             summary="Current π generation"
-            description={`The π line contains ${PI_GENERATIONS.length} generations, with source months from ${plotted[0].dateLabel} to ${plotted[plotted.length - 1].dateLabel}. ${besideWords} is listed beside the timeline, not plotted. The downloadable bracket ends at ${frontier.name} and marks the pinned checkpoint catalog, not licensing; selected now is ${selected.name} (${selected.backbone}, weights ${weightsLabel(selected)}) and ${behind} other entries have unverified availability.`}
+            description={`The π line contains ${PI_GENERATIONS.length} generations, with source months from ${plotted[0].dateLabel} to ${plotted[plotted.length - 1].dateLabel}. ${besideWords} is listed beside the timeline, not plotted. The downloadable bracket ends at ${frontier.name}, the newest model openpi lists; it lists none of the ${behind} later entries. Selected now is ${selected.name} (${selected.backbone}, weights ${weightsLabel(selected)}).`}
             states={[
               { label: 'selected', value: selected.name },
               { label: 'source month', value: selected.dateLabel },
               { label: 'weights', value: weightsLabel(selected) },
               { label: 'generations', value: String(PI_GENERATIONS.length) },
-              { label: 'not in pinned catalog', value: String(behind) },
+              { label: 'not listed in openpi', value: String(behind) },
             ]}
           />
         </>

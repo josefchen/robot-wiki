@@ -627,8 +627,8 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'FlowMatchingTrajectory',
     file: 'components/interactive/flow-matching-trajectory.tsx',
     route: '/manipulation/pi-line/',
-    quantityNames: ['steps', 'error'],
-    text: 'With 10 Euler steps the 48 samples travel near-straight from Gaussian noise toward the two action modes and finish at mean endpoint error 0.05; one step would cut the corner, 50 steps is more compute than a 50 Hz loop can spend.',
+    quantityNames: ['steps', 'distance'],
+    text: 'With 10 Euler steps the followed random start ends inside its circle of good moves. Over 48 random starts the average distance to the intended move is 0.05, against 0.51 for one jump; a circle has a radius of 0.56.',
   },
   {
     component: 'MotInsulation',
@@ -691,7 +691,7 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     file: 'components/interactive/pi-generation-timeline.tsx',
     route: '/manipulation/pi-line/',
     quantityNames: ['generations', 'weights'],
-    text: "The π line contains 7 generations, with source months from Oct 2024 to Apr 2026. π0.6-MEM, a Mar 2026 add-on to π0.6, is listed beside the timeline, not plotted. The downloadable bracket ends at π0.5 and marks the pinned checkpoint catalog, not licensing; selected now is π0 (PaliGemma 3B + 300M action expert, weights downloadable) and 4 other entries have unverified availability.",
+    text: "The π line contains 8 generations, with source months from Oct 2024 to Dec 2026. π0.6-MEM, a Mar 2026 add-on to π0.6, is listed beside the timeline, not plotted. The downloadable bracket ends at π0.5, the newest model openpi lists; it lists none of the 5 later entries. Selected now is π0 (PaliGemma 3B + 300M action expert, weights listed in openpi).",
   },
   {
     component: 'GeneralistReleaseTimeline',

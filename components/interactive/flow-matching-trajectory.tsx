@@ -1,65 +1,33 @@
 'use client';
 
+import { useId, useMemo, useState } from 'react';
 import { FigureReplayButton } from '@/components/motion/figure-replay-button';
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { FigureStage, StageStatus } from '@/components/motion/figure-frame';
+import { usePlayback } from '@/components/motion/use-eased-value';
+import {
+  CHART_STROKE,
+  CHART_STRUCTURE,
+  CHART_VIEW_WIDTH,
+  DirectLabel,
+  LineTrace,
+  PointMarker,
+  roleColour,
+  type ChartPoint,
+} from '@/components/motion/chart';
 import { ChartDescription } from '@/components/ui/chart-description';
 import {
   ControlField,
   ControlLabel,
   INSTRUMENT_SLIDER_CLASS,
-  INSTRUMENT_TOGGLE_CLASS,
   InstrumentFigure,
   InstrumentReset,
+  PlotStage,
   PresetGroup,
   SliderEnds,
 } from '@/components/ui/instrument';
-import { AnatomyStage } from '@/components/iso/anatomy-stage';
-import { LiveReadoutText } from '@/components/iso/readout-text';
-import { Dots, IsoFigure, Line, Solid } from '@/components/iso/react/draw';
-import { asksForStillness, useInView } from '@/components/iso/react/live';
-import { LiveSolid, writeSolid } from '@/components/iso/live-solid';
-import { PartView } from '@/components/iso/part-view';
 import {
-  BEADS,
-  BENCH_PARTS,
-  CARRIAGE_PARTS,
-  DRAW_EVERY,
-  FAR_TRUCK_PARTS,
-  FOCUS,
-  FOCUS_SAMPLE,
-  FRONT_PARTS,
-  HEIGHT,
-  JUMP_END,
-  NEAR_TRUCK_PARTS,
-  NEEDLES,
-  PER_ROD,
-  PHONE_FIT,
-  POCKETS,
-  RODS,
-  ROD_PATHS,
-  U,
-  WIDTH,
-  beadAt,
-  bladeAt,
-  bridgeAt,
-  carriageAt,
-  engravedLine,
-  guidesAt,
-  hopsOf,
-  inPocket,
-  inkPath,
-  knobPointer,
-  landedMark,
-  leverAt,
-  missMark,
-  onPlate,
-  plateLine,
-  readingsOf,
-  startRing,
-  stylusPoint,
-  type Part,
-} from '@/components/iso/figures/field-table';
-import {
+  FLOW_MODES,
+  GOOD_MOVE_RADIUS,
   MAX_STEPS,
   MIN_STEPS,
   PI06_STEPS,
@@ -67,32 +35,27 @@ import {
   endpointDispersion,
   generateFlowField,
   integrateFlow,
+  isGoodMove,
+  type FlowSample,
   type Vec2,
 } from '@/lib/flow-matching';
+import { MOTION_TIMING } from '@/lib/motion-tokens';
 
 /**
  * FlowMatchingTrajectory: why the π0 action expert refines a move in a few
  * small steps instead of one jump.
  *
- * The stage is a field table (components/iso/figures/field-table.ts): a
- * plate is the action space, two pockets on it are the two good moves, and
- * a groove is the slightly bent path the learned field carries one random
- * start along. A pen plotter's stylus starts on that start's pad and takes
- * as many straight hops as the reader picks; before each hop a vane beside
- * it turns to the field where it stands and stays standing. Its ink (the
- * lit part) is the Euler path: one hop follows its one vane straight past
- * the bend and lands outside the pocket, five or ten follow the turning
- * vanes into it. The one-hop path stays engraved as a ghost beside
- * them, the other drawn samples' paths are engraved faintly, and a bead
- * counter slides one bead per hop, one pass of the model each. The still
- * pose is the end of the run; "Run the stylus" plays the hops one by one.
+ * The stage is a map of possible arm movements, in two of a chunk's
+ * dimensions. Two labeled circles hold the good moves. The accent line
+ * carries one random start to a good move, one dot per step; the dashed line
+ * is the same start taken in one jump, which misses. A second, muted start
+ * shows that other noise reaches the other good move. "Play" draws the steps
+ * in turn.
  *
- * Main view: the step presets the shipped models use. "Adjust more" holds
- * the free slider, the 50-step setting, the learned-field needles and Reset.
- * "How this was made" holds the flow-matching and Euler-integration method,
- * the endpoint error and the sources. The model is illustrative: 48 seeded
- * samples in two of a chunk's dimensions, with a small deterministic bend
- * standing in for the learned field's imperfection (lib/flow-matching.ts).
+ * The model is illustrative: 48 seeded samples, with a small deterministic
+ * bend standing in for the learned field's imperfection
+ * (lib/flow-matching.ts). "How this was made" holds the integration method,
+ * the average miss and the sources.
  */
 type FlowMatchingTrajectoryProps = {
   /** Initial integration steps. Default 10 (the π0 configuration). */
@@ -107,58 +70,60 @@ const STEP_PRESETS: ReadonlyArray<{ id: StepPreset; steps: number; label: string
   { id: 'ten', steps: PI0_STEPS, label: `${PI0_STEPS} steps (π0)` },
 ];
 
-function regimeFor(steps: number): string {
-  if (steps <= 2) return 'too few, cutting the corner';
-  if (steps >= 50) return 'accurate but unaffordable';
-  return 'on the modes';
-}
+const FIELD = generateFlowField();
+/** The start the figure follows, and the muted one that reaches the other good move. */
+const FOLLOWED: FlowSample = FIELD.samples[0]!;
+const OTHER: FlowSample = FIELD.samples[17]!;
+const JUMP_END: Vec2 = integrateFlow(FOLLOWED, 1)[1]!;
+const ONE_JUMP_MISS = endpointDispersion(FIELD, 1);
 
-/** The note at the landing point, in plain words for the current step count. */
-function landingNote(steps: number): string[] {
-  if (steps === 1) return ['One big jump cuts the', 'corner and misses'];
-  if (steps === 2) return ['Two jumps still', 'miss the good move'];
-  if (steps <= 4) return [`${steps} steps land inside`, 'the good-move area'];
-  if (steps >= MAX_STEPS) return [`${steps} steps land too, at`, 'five times the cost of ten'];
-  return [`${steps} small steps land;`, 'one big jump misses'];
-}
+/** The part of the action space on the stage: both circles, both starts and the jump's landing. */
+const LEFT = -1.98;
+const TOP = 1.5;
+const BOTTOM = -1.66;
+const UNIT = CHART_VIEW_WIDTH / 3.96;
+const HEIGHT = Math.round((TOP - BOTTOM) * UNIT);
+/** More dots than this would run together. */
+const MAX_DOTS = 20;
 
-function stepWords(steps: number): string {
-  return `${steps} ${steps === 1 ? 'step' : 'steps'}`;
-}
+const at = (p: Vec2): ChartPoint => [
+  Number(((p.x - LEFT) * UNIT).toFixed(2)),
+  Number(((TOP - p.y) * UNIT).toFixed(2)),
+];
 
-/** A geometry module's part list, with its slots filled by the live component. */
-function partsOf(parts: readonly Part[], slot: (name: string) => ReactNode): ReactNode[] {
-  return parts.map((part, index) => (part.kind === 'slot' ? slot(part.name) : <PartView key={index} part={part} />));
-}
+const OTHER_PATH = integrateFlow(OTHER, PI0_STEPS).map(at);
+const [otherX, otherY] = OTHER_PATH[PI0_STEPS]!;
 
-/** The ink's hop marks paint in the lit accent, as the ink does. */
-const HOP_MARKS: CSSProperties = { ['--anatomy-dot' as string]: 'var(--anatomy-lit)' };
-const INK_STYLE: CSSProperties = { strokeWidth: 1.15 };
+const stepWords = (steps: number) => `${steps} ${steps === 1 ? 'step' : 'steps'}`;
 
-/** How long the finished run holds before the figure settles back to rest. */
-const HOLD_S = 0.6;
-
-/** A critically damped settle toward `target`, `seconds` its time constant; true while still moving. */
-type Settle = { x: number; v: number };
-function settle(state: Settle, target: number, dt: number, seconds: number): boolean {
-  const w = 1 / seconds;
-  const slice = dt / 4;
-  for (let step = 0; step < 4; step++) {
-    state.v += (w * w * (target - state.x) - 2 * w * state.v) * slice;
-    state.x += state.v * slice;
+/** The steps taken after `progress` (0 to 1) of a run, the last one part way. */
+function pathUpTo(points: readonly Vec2[], progress: number): Vec2[] {
+  const done = progress * (points.length - 1);
+  const whole = Math.min(points.length - 1, Math.floor(done));
+  const path = points.slice(0, whole + 1);
+  const next = points[whole + 1];
+  if (next) {
+    const from = points[whole]!;
+    const part = done - whole;
+    path.push({ x: from.x + (next.x - from.x) * part, y: from.y + (next.y - from.y) * part });
   }
-  if (Math.abs(target - state.x) < 1e-3 && Math.abs(state.v) < 0.02) {
-    state.x = target;
-    state.v = 0;
-    return false;
-  }
-  return true;
+  return path;
 }
 
-/** The angle nearest `from` that points the same way as `to`. */
-const nearestTurn = (from: number, to: number) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from));
-
-type Run = { hop: number; phase: 'read' | 'move' | 'hold'; angle: Settle; along: Settle; press: Settle; held: number };
+function StartRing({ point }: { point: Vec2 }) {
+  const [cx, cy] = at(point);
+  return (
+    <circle
+      data-flow-start=""
+      cx={cx}
+      cy={cy}
+      r={CHART_STROKE.markerRadius + 1}
+      fill="none"
+      stroke={roleColour('measurement')}
+      strokeWidth={CHART_STROKE.reference}
+    />
+  );
+}
 
 export function FlowMatchingTrajectory({
   defaultSteps = PI0_STEPS,
@@ -168,302 +133,21 @@ export function FlowMatchingTrajectory({
   const descriptionId = `${uid}-description`;
   const sliderId = `${uid}-fm-steps`;
   const [steps, setSteps] = useState(defaultSteps);
-  const [showField, setShowField] = useState(false);
-  const field = useMemo(() => generateFlowField(), []);
-  const drawn = useMemo(
-    () => field.samples.filter((_, i) => i % DRAW_EVERY === 0),
-    [field],
-  );
-  const paths = useMemo(() => drawn.map((s) => integrateFlow(s, steps)), [drawn, steps]);
-  const dispersion = endpointDispersion(field, steps);
-  const oneJump = endpointDispersion(field, 1);
+  const [progress, play] = usePlayback(MOTION_TIMING.beat * 3);
+  const hops = useMemo(() => integrateFlow(FOLLOWED, steps), [steps]);
+  const miss = endpointDispersion(FIELD, steps);
   const preset = STEP_PRESETS.find((p) => p.steps === steps)?.id ?? null;
+  const landing = hops[steps]!;
+  const lands = isGoodMove(landing, FOLLOWED.mode);
+  const running = progress < 1;
+  const taken = Math.floor(progress * steps);
+  const path = pathUpTo(hops, progress).map(at);
 
-  // The stylus's hops are the Euler polyline of the followed sample, the same function the paths above come from.
-  const hops = useMemo(() => hopsOf(steps), [steps]);
-  const hopCount = hops.length - 1;
-  const landing = hops[hopCount]!;
-  const landed = inPocket(landing);
-  const readings = useMemo(() => readingsOf(steps), [steps]);
-  const [running, setRunning] = useState(false);
-  // While the stylus runs React draws the start; the loop writes every frame after it.
-  const shownHops = running ? 0 : hopCount;
-  const shownPoint = running ? hops[0]! : landing;
-
-  const stageRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(stageRef);
-  const bridgeRef = useRef<SVGGElement>(null);
-  const carriageRef = useRef<SVGGElement>(null);
-  const farGuideRefs = useRef<Array<SVGGElement | null>>([]);
-  const nearGuideRefs = useRef<Array<SVGGElement | null>>([]);
-  const readingRefs = useRef<Array<SVGGElement | null>>([]);
-  const bladeRefs = useRef<Array<SVGGElement | null>>([]);
-  const inkRef = useRef<SVGPathElement>(null);
-  const marksRef = useRef<SVGGElement>(null);
-  const outcomeRef = useRef<SVGGElement>(null);
-  const beadRefs = useRef<Array<SVGGElement | null>>([]);
-  const leverBarRef = useRef<SVGGElement>(null);
-  const leverBallRef = useRef<SVGGElement>(null);
-  const phaseRef = useRef<HTMLSpanElement>(null);
-  const runRef = useRef<Run | null>(null);
-
-  useEffect(() => {
-    if (!running || !inView || typeof requestAnimationFrame !== 'function') return;
-    const run = runRef.current;
-    if (!run) return;
-    // Fewer, longer hops play at the same pace; many hops play a little quicker, so fifty stay watchable.
-    const pace = Math.min(1, Math.sqrt(PI0_STEPS / hopCount));
-    const place = (point: Vec2) => {
-      bridgeRef.current?.setAttribute('transform', bridgeAt(point));
-      carriageRef.current?.setAttribute('transform', carriageAt(point));
-      const guides = guidesAt(point.y * U);
-      guides.far.forEach((paths, index) => writeSolid(farGuideRefs.current[index] ?? null, paths));
-      guides.near.forEach((paths, index) => writeSolid(nearGuideRefs.current[index] ?? null, paths));
-    };
-    const draw = () => {
-      const progress = run.hop + (run.phase === 'move' ? run.along.x : 0);
-      place(stylusPoint(hops, progress));
-      const reading = readings[run.hop];
-      if (reading && run.phase !== 'hold') {
-        readingRefs.current[run.hop]?.setAttribute('display', 'inline');
-        writeSolid(bladeRefs.current[run.hop] ?? null, bladeAt(reading, run.angle.x));
-      }
-      inkRef.current?.setAttribute('d', inkPath(hops, progress));
-      marksRef.current?.querySelectorAll<SVGCircleElement>('[data-hop]').forEach((mark) => {
-        mark.setAttribute('display', Number(mark.dataset.hop) <= run.hop ? 'inline' : 'none');
-      });
-      const bead = beadRefs.current[run.hop];
-      if (bead && run.phase === 'move') bead.setAttribute('transform', beadAt(run.along.x));
-      const lever = leverAt(run.press.x);
-      writeSolid(leverBarRef.current, lever.bar);
-      writeSolid(leverBallRef.current, lever.ball);
-      outcomeRef.current?.setAttribute('display', run.phase === 'hold' ? 'inline' : 'none');
-      if (phaseRef.current) {
-        phaseRef.current.textContent =
-          run.phase === 'hold' ? `landed after ${stepWords(hopCount)} · ` : `hop ${run.hop + 1} of ${hopCount} · `;
-      }
-    };
-    let frame = 0;
-    let last = performance.now();
-    const loop = (now: number) => {
-      const dt = Math.max(0, Math.min(now - last, 64)) / 1000;
-      last = now;
-      if (run.phase === 'read') {
-        // Read the field where the stylus stands: the needle turns, the lever counts the pass.
-        const turning = settle(run.angle, nearestTurn(run.angle.x, readings[run.hop]!.angle), dt, 0.04 * pace);
-        settle(run.press, 1, dt, 0.03 * pace);
-        if (!turning) run.phase = 'move';
-      } else if (run.phase === 'move') {
-        // Go straight along the reading for one step's share of the trip; the pass's bead slides over.
-        const moving = settle(run.along, 1, dt, 0.05 * pace);
-        settle(run.press, 0, dt, 0.04 * pace);
-        if (!moving) {
-          beadRefs.current[run.hop]?.setAttribute('data-spent', '');
-          run.hop += 1;
-          run.along = { x: 0, v: 0 };
-          // The next vane rises turned the way the last one read, then swings to the field where it stands.
-          if (run.hop >= hopCount) run.phase = 'hold';
-          else run.phase = 'read';
-        }
-      } else {
-        settle(run.press, 0, dt, 0.04);
-        run.held += dt;
-      }
-      draw();
-      if (run.phase === 'hold' && run.held >= HOLD_S) {
-        setRunning(false);
-        return;
-      }
-      frame = requestAnimationFrame(loop);
-    };
-    draw();
-    frame = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(frame);
-  }, [running, inView, hops, hopCount, readings]);
-
-  // At rest the readout carries no phase; a run that stops early leaves none behind.
-  useEffect(() => {
-    if (!running && phaseRef.current) phaseRef.current.textContent = '';
-  }, [running]);
-
-  // The stylus runs from the reader's control; under reduced motion it stays at the end of the run.
-  const toggleRun = () => {
-    if (running) {
-      setRunning(false);
-      return;
-    }
-    if (asksForStillness()) return;
-    // The first vane rises turned a little off its reading, so the reader sees it find the field.
-    runRef.current = { hop: 0, phase: 'read', angle: { x: readings[0]!.angle + 0.9, v: 0 }, along: { x: 0, v: 0 }, press: { x: 0, v: 0 }, held: 0 };
-    setRunning(true);
-  };
-
-  function chooseSteps(next: number) {
-    setRunning(false);
-    setSteps(next);
-  }
-
-  function reset() {
-    chooseSteps(defaultSteps);
-    setShowField(false);
-  }
-
-  const restLever = leverAt(0);
-  const restGuides = guidesAt(shownPoint.y * U);
-
-  const slotOf = (name: string): ReactNode => {
-    if (name === 'pockets') {
-      // The two good moves: turned pockets in the plate, both in the plain structure ink.
-      return (
-        <g key="pockets" data-part="fm-pockets">
-          {POCKETS.map((pocket, mode) => (
-            <g key={mode} data-flow-mode={mode}>
-              <path className="iso-shade" data-shade="1" d={pocket.wall} />
-              <Line d={pocket.rim} tone="mid" />
-              <Line d={pocket.floor} tone="faint" />
-            </g>
-          ))}
-        </g>
-      );
-    }
-    if (name === 'engraved') {
-      return (
-        <g key="engraved" data-part="fm-engraved">
-          {paths.map((points, i) => {
-            if (i === FOCUS / DRAW_EVERY) return null;
-            return (
-              <g key={i} data-flow-sample={i * DRAW_EVERY}>
-                <Line d={engravedLine(points)} tone="lo" />
-                <Line d={startRing(drawn[i]!.noise)} tone="lo" />
-                <Dots points={[onPlate(points[points.length - 1]!)]} size={0.8} tone="mid" />
-              </g>
-            );
-          })}
-        </g>
-      );
-    }
-    if (name === 'ghost') {
-      // The followed sample's one big jump, engraved beside the ink, with a miss mark where it lands.
-      return steps === 1 ? null : (
-        <g key="ghost" data-flow-ghost="">
-          <Line d={plateLine([FOCUS_SAMPLE.noise, JUMP_END])} tone="mid" />
-          <Line d={missMark(JUMP_END)} tone="red" />
-        </g>
-      );
-    }
-    if (name === 'ink') {
-      return (
-        <g key="ink" data-flow-focus="" data-hops={hopCount} data-testid="fm-ink">
-          <path ref={inkRef} className="iso-line" data-tone="lit" style={INK_STYLE} d={inkPath(hops, shownHops)} />
-          <g ref={marksRef} className="iso-dots" data-tone="hi" style={HOP_MARKS}>
-            {hops.map((point, hop) => {
-              const [cx, cy] = onPlate(point);
-              return (
-                <circle
-                  key={hop}
-                  data-hop={hop}
-                  cx={Math.round(cx * 10) / 10}
-                  cy={Math.round(cy * 10) / 10}
-                  r={hop === 0 || hop === hopCount ? 1.1 : 0.85}
-                  display={hop <= shownHops ? undefined : 'none'}
-                />
-              );
-            })}
-          </g>
-        </g>
-      );
-    }
-    if (name === 'outcome') {
-      // A green ring where the stylus lands in its pocket, a red miss mark where it lands outside.
-      return (
-        <g key="outcome" ref={outcomeRef} data-flow-outcome={landed ? 'in-pocket' : 'missed'} display={running ? 'none' : undefined}>
-          {landed ? <Line d={landedMark(landing)} tone="green" /> : <Line d={missMark(landing)} tone="red" />}
-        </g>
-      );
-    }
-    if (name === 'readings') {
-      // The vanes the stylus read, one beside the start of every hop, each turned to the field it found there.
-      return (
-        <g key="readings" data-part="fm-readings">
-          {readings.map((reading, hop) => (
-            <g
-              key={hop}
-              ref={(el) => void (readingRefs.current[hop] = el)}
-              data-flow-reading={hop}
-              data-angle={reading.angle.toFixed(4)}
-              display={running ? 'none' : undefined}
-            >
-              <Solid paths={reading.post} tone="mid" />
-              <LiveSolid ref={(el) => void (bladeRefs.current[hop] = el)} paths={bladeAt(reading, reading.angle)} tone="hi" />
-              <Dots points={[reading.pivot]} size={0.45} tone="mid" />
-            </g>
-          ))}
-        </g>
-      );
-    }
-    if (name === 'needles') {
-      return showField ? (
-        <g key="needles" data-part="fm-field">
-          {NEEDLES.map((needle, i) => (
-            <g key={i} data-flow-field="">
-              <Solid paths={needle.pin} tone="lo" />
-              <Solid paths={needle.needle} tone="mid" />
-              <Dots points={[needle.pivot]} size={0.4} tone="mid" />
-            </g>
-          ))}
-        </g>
-      ) : null;
-    }
-    if (name === 'gantry') {
-      return (
-        <g key="gantry" ref={bridgeRef} transform={bridgeAt(shownPoint)} data-testid="fm-gantry">
-          {partsOf(FAR_TRUCK_PARTS, slotOf)}
-          {restGuides.far.map((paths, index) => (
-            <LiveSolid key={`far-${index}`} ref={(el) => void (farGuideRefs.current[index] = el)} paths={paths} tone="mid" />
-          ))}
-          <g ref={carriageRef} transform={carriageAt(shownPoint)} data-testid="fm-stylus">
-            {partsOf(CARRIAGE_PARTS, slotOf)}
-          </g>
-          {restGuides.near.map((paths, index) => (
-            <LiveSolid key={`near-${index}`} ref={(el) => void (nearGuideRefs.current[index] = el)} paths={paths} tone="mid" />
-          ))}
-          {partsOf(NEAR_TRUCK_PARTS, slotOf)}
-        </g>
-      );
-    }
-    if (name === 'beads') {
-      return (
-        <g key="beads" data-part="fm-counter" data-spent={shownHops}>
-          {Array.from({ length: RODS }, (_, rod) => (
-            <g key={rod}>
-              <Solid paths={ROD_PATHS[rod]!} tone="mid" crease="none" />
-              {BEADS.slice(rod * PER_ROD, (rod + 1) * PER_ROD).map((bead) => (
-                <g
-                  key={bead.index}
-                  ref={(el) => void (beadRefs.current[bead.index] = el)}
-                  data-bead={bead.index}
-                  data-spent={bead.index < shownHops ? '' : undefined}
-                  transform={bead.index < shownHops ? beadAt(1) : undefined}
-                >
-                  <Solid paths={bead.paths} tone="hi" crease="none" />
-                </g>
-              ))}
-            </g>
-          ))}
-        </g>
-      );
-    }
-    if (name === 'lever') {
-      return (
-        <g key="lever">
-          <LiveSolid ref={leverBarRef} paths={restLever.bar} tone="mid" />
-          <LiveSolid ref={leverBallRef} paths={restLever.ball} tone="hi" />
-        </g>
-      );
-    }
-    if (name === 'pointer') return <Line key="pointer" d={knobPointer(steps)} tone="hi" free="end" />;
-    return null;
-  };
+  const [startX, startY] = at(FOLLOWED.noise);
+  const [jumpX, jumpY] = at(JUMP_END);
+  const [landX, landY] = at(landing);
+  // Beside the middle of the path, on its open side.
+  const [midX, midY] = at(integrateFlow(FOLLOWED, PI0_STEPS)[PI0_STEPS / 2]!);
 
   return (
     <InstrumentFigure
@@ -473,34 +157,30 @@ export function FlowMatchingTrajectory({
       heading="Small steps land where one jump misses, but cost time"
       controls={
         <>
-          <p className="basis-full pb-2 font-sans text-[16px] font-semibold leading-normal text-text" data-testid="fm-area-result">
-            {landed ? (
-              <>{stepWords(hopCount)} reach a good move inside the outlined area; one big jump misses.</>
-            ) : hopCount === MIN_STEPS ? (
-              <>One big jump misses the good-move area. Small steps can reach it.</>
-            ) : (
-              <>{stepWords(hopCount)} miss the good-move area. More small steps can reach it.</>
-            )}{' '}
-            Each step takes time.
+          <p className="basis-full pb-2 font-sans text-[16px] font-semibold leading-normal text-text" data-testid="fm-area-result" aria-live="polite">
+            {steps === MIN_STEPS
+              ? 'One big jump misses the good moves.'
+              : lands
+                ? `${stepWords(steps)} end at a good move; one big jump misses.`
+                : `${stepWords(steps)} still miss the good moves.`}
           </p>
           <div className="[&_.figure-tab-row]:gap-x-1">
             <PresetGroup<StepPreset>
               label="Refining steps"
               presets={STEP_PRESETS.map(({ id, label }) => ({ id, label }))}
               value={preset}
-              onChange={(id) => chooseSteps(STEP_PRESETS.find((p) => p.id === id)?.steps ?? defaultSteps)}
+              onChange={(id) => setSteps(STEP_PRESETS.find((p) => p.id === id)?.steps ?? defaultSteps)}
               testId="fm-preset"
             />
           </div>
           <FigureReplayButton
             type="button"
             data-brand-control-id="control:secondary-action"
-            onClick={toggleRun}
+            onClick={play}
             data-testid="fm-run"
-            playing={running}
-            stillText="Choose the number of steps and compare the final position."
+            stillText="Choose the number of steps and compare where the line ends."
           >
-            {running ? 'Stop' : 'Play'}
+            Play
           </FigureReplayButton>
         </>
       }
@@ -518,91 +198,110 @@ export function FlowMatchingTrajectory({
               max={MAX_STEPS}
               step={1}
               value={steps}
-              onChange={(e) => chooseSteps(Number(e.target.value))}
+              onChange={(e) => setSteps(Number(e.target.value))}
               aria-label={`Refining steps, any number: integration steps, currently ${steps} of ${MAX_STEPS}`}
               className={INSTRUMENT_SLIDER_CLASS}
             />
             <SliderEnds low="one jump" high={`${MAX_STEPS} steps`} />
           </ControlField>
-          <button
-            type="button"
-            data-brand-control-id="control:selection"
-            aria-pressed={steps === MAX_STEPS}
-            onClick={() => chooseSteps(MAX_STEPS)}
-            className={INSTRUMENT_TOGGLE_CLASS}
-          >
-            {MAX_STEPS} steps
-          </button>
-          <button
-            type="button"
-            data-brand-control-id="control:selection"
-            aria-pressed={showField}
-            onClick={() => setShowField((on) => !on)}
-            className={INSTRUMENT_TOGGLE_CLASS}
-          >
-            Show the learned field
-          </button>
-          <InstrumentReset onClick={reset} />
+          <InstrumentReset onClick={() => setSteps(defaultSteps)} />
         </>
       }
       stage={
-        <AnatomyStage
-          viewWidth={WIDTH}
-          hint={
-            running ? (
-              'Each hop reads the field, then goes straight'
-            ) : (
-              <>
-                <span data-figure-annotation="">{landingNote(steps).join(' ')}</span>.
-              </>
-            )
-          }
-          readout={
+        <FigureStage
+          footer={
             <>
-              <LiveReadoutText ref={phaseRef} data-fm-phase="" />
-              Exact target-dot distance: <span data-testid="fm-step-readout">{stepWords(steps)}</span> average{' '}
-              <span data-testid="fm-dispersion-readout">{dispersion.toFixed(2)}</span>
-              {steps === 1 ? null : <> · one big jump averages {oneJump.toFixed(2)}</>}
+              <span data-figure-annotation="" className="basis-full font-sans text-sm leading-normal text-text">
+                Every point on this map is one possible arm movement. The circles hold the good ones.
+              </span>
+              <StageStatus>Illustrative model</StageStatus>
             </>
           }
-          status="Illustrative model, unitless distances"
         >
-          <div ref={stageRef}>
-            <IsoFigure
-              width={WIDTH}
-              height={HEIGHT}
-              fit={PHONE_FIT}
-              label={`2D action-space view where ${drawn.length} of ${field.samples.length} noise samples reach two good moves at mean endpoint error ${dispersion.toFixed(2)} after ${stepWords(steps)}`}
-              describedBy={descriptionId}
-            >
-              <g key={running ? 'running' : 'rest'}>
-                <g key="bench">{partsOf(BENCH_PARTS, slotOf)}</g>
-                <g key="front">{partsOf(FRONT_PARTS, slotOf)}</g>
+          <PlotStage
+            viewBox={`0 0 ${CHART_VIEW_WIDTH} ${HEIGHT}`}
+            aria-label={`Map of possible arm movements: from random noise, ${stepWords(steps)} ${lands ? 'end inside' : 'miss'} a circle of good moves`}
+            aria-describedby={descriptionId}
+          >
+            {FLOW_MODES.map((mode, index) => {
+              const [cx, cy] = at(mode);
+              return (
+                <circle
+                  key={index}
+                  data-flow-mode={index}
+                  cx={cx}
+                  cy={cy}
+                  r={Number((GOOD_MOVE_RADIUS * UNIT).toFixed(2))}
+                  fill="none"
+                  stroke={CHART_STRUCTURE.axes}
+                  strokeWidth={CHART_STROKE.structure}
+                />
+              );
+            })}
+            {FLOW_MODES.map((mode, index) => {
+              const [x, y] = at({ x: mode.x, y: mode.y + GOOD_MOVE_RADIUS / 2 });
+              return <DirectLabel key={index} x={x} y={y} anchor="middle">good moves</DirectLabel>;
+            })}
+
+            <g data-flow-other="">
+              <path
+                d={`M${OTHER_PATH.map(([x, y]) => `${x} ${y}`).join('L')}`}
+                fill="none"
+                stroke={CHART_STRUCTURE.labelSecondary}
+                strokeWidth={CHART_STROKE.structure}
+              />
+              <circle cx={otherX} cy={otherY} r={CHART_STROKE.trace} fill={CHART_STRUCTURE.labelSecondary} />
+              <StartRing point={OTHER.noise} />
+              <DirectLabel x={at(OTHER.noise)[0]} y={at(OTHER.noise)[1] + 18} anchor="middle">another start</DirectLabel>
+            </g>
+
+            {steps === MIN_STEPS ? null : (
+              <g data-flow-jump="" data-series="jump">
+                <LineTrace points={[at(FOLLOWED.noise), at(JUMP_END)]} role="reference" />
+                <PointMarker x={jumpX} y={jumpY} role="constraint" shape="cross" />
               </g>
-            </IsoFigure>
-          </div>
-        </AnatomyStage>
+            )}
+            <DirectLabel x={jumpX + 10} y={jumpY + 4} seriesFor={steps === MIN_STEPS ? 'steps' : 'jump'}>one big jump misses</DirectLabel>
+
+            <g data-flow-steps={steps} data-series="steps" data-testid="fm-path">
+              <LineTrace points={path} role="highlight" />
+              {steps > MAX_DOTS ? null : hops.slice(1, taken + 1).map((point, index) => {
+                const [cx, cy] = at(point);
+                return <circle key={index} data-flow-step={index + 1} cx={cx} cy={cy} r={CHART_STROKE.trace} fill={roleColour('highlight')} />;
+              })}
+              {running ? null : lands
+                ? <PointMarker x={landX} y={landY} role="highlight" />
+                : <PointMarker x={landX} y={landY} role="constraint" shape="cross" />}
+            </g>
+            {steps === MIN_STEPS ? null : (
+              <DirectLabel x={midX - 12} y={midY - 8} role="highlight" anchor="end" seriesFor="steps">{`${steps} small steps`}</DirectLabel>
+            )}
+            <StartRing point={FOLLOWED.noise} />
+            <DirectLabel x={startX} y={startY - 11} anchor="middle">start: random noise</DirectLabel>
+          </PlotStage>
+        </FigureStage>
       }
-      caption="Several small refinements reach a good move where one big jump misses; each refinement takes time."
+      caption="Each step costs computing time. π0 takes ten steps; the later π0.6 and π0.7 take five."
       method={
         <>
           <p>
-            Each Euler step samples the learned field once and goes straight, so one or two steps
-            cut the corner and five to ten land. Illustrative model of {field.samples.length} seeded
-            samples in two action dimensions; at{' '}
-            <span data-testid="fm-step-method">k = {steps} Euler {steps === 1 ? 'step' : 'steps'}</span>{' '}
-            the mean endpoint error is {dispersion.toFixed(2)}.
+            An illustration, not a recording: {FIELD.samples.length} computed random starts, in two of
+            the many numbers that make up a real action. Each step reads the learned direction once
+            and goes straight, so one or two steps cut the corner of a slightly bent path. With{' '}
+            <span data-testid="fm-step-method">{stepWords(steps)}</span> (Euler integration), a start ends{' '}
+            <span data-testid="fm-miss">{miss.toFixed(2)}</span> from its intended move on average, against{' '}
+            {ONE_JUMP_MISS.toFixed(2)} for one jump. On the same scale, a circle has a radius of {GOOD_MOVE_RADIUS.toFixed(2)}.
           </p>
           <ChartDescription
             id={descriptionId}
             form="state"
-            summary="Current flow-matching transport"
-            description={`With ${steps} Euler steps the ${field.samples.length} samples travel near-straight from Gaussian noise toward the two action modes and finish at mean endpoint error ${dispersion.toFixed(2)}; one step would cut the corner, 50 steps is more compute than a 50 Hz loop can spend.`}
+            summary="Current flow-matching path"
+            description={`With ${steps} Euler ${steps === 1 ? 'step' : 'steps'} the followed random start ${lands ? 'ends inside its circle of good moves' : 'misses its circle of good moves'}. Over ${FIELD.samples.length} random starts the average distance to the intended move is ${miss.toFixed(2)}, against ${ONE_JUMP_MISS.toFixed(2)} for one jump; a circle has a radius of ${GOOD_MOVE_RADIUS.toFixed(2)}.`}
             states={[
-              { label: 'Euler steps', value: String(steps) },
-              { label: 'samples', value: String(field.samples.length) },
-              { label: 'endpoint error', value: dispersion.toFixed(2) },
-              { label: 'regime', value: regimeFor(steps) },
+              { label: 'steps', value: String(steps) },
+              { label: 'random starts', value: String(FIELD.samples.length) },
+              { label: 'average distance to the intended move', value: miss.toFixed(2) },
+              { label: 'followed start', value: lands ? 'ends at a good move' : 'misses' },
             ]}
           />
         </>

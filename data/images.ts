@@ -1094,7 +1094,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/pi06-espresso-2025.jpg',
     alt: 'A close view of robot grippers at an espresso station, one holding a portafilter filled with ground coffee next to a tamping stand.',
     caption:
-      'A π0.6 policy making espresso on Physical Intelligence\'s bimanual rig. The pi line runs one vision-language backbone with a flow-matching action expert across tasks like this one.',
+      'This is π0.6, a later model than π0, making espresso with two arms at Physical Intelligence. openpi lists no weights for it.',
     sourceName: 'arXiv',
     sourceUrl:
       'https://arxiv.org/abs/2512.05964',

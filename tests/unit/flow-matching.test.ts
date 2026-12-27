@@ -7,9 +7,9 @@ import {
   endpointDispersion,
   generateFlowField,
   integrateFlow,
+  isGoodMove,
   pathCurvature,
   transportPoint,
-  vectorFieldAt,
 } from '@/lib/flow-matching';
 
 describe('generateFlowField', () => {
@@ -109,25 +109,11 @@ describe('endpointDispersion', () => {
   });
 });
 
-describe('vectorFieldAt', () => {
-  const field = generateFlowField(7);
-
-  it('returns a deterministic grid of finite velocity vectors', () => {
-    const grid = vectorFieldAt(field, 0.5, 7, 5);
-    expect(grid.length).toBe(35);
-    expect(grid).toEqual(vectorFieldAt(field, 0.5, 7, 5));
-    for (const arrow of grid) {
-      expect(Number.isFinite(arrow.vx)).toBe(true);
-      expect(Number.isFinite(arrow.vy)).toBe(true);
-    }
-  });
-
-  it('points from the noise region toward the modes on average', () => {
-    // The marginal field near the origin (where the Gaussian cloud sits)
-    // should have a nonzero mean direction: it transports mass outward
-    // toward the two action modes.
-    const grid = vectorFieldAt(field, 0.1, 5, 5);
-    const magnitudes = grid.map((a) => Math.hypot(a.vx, a.vy));
-    expect(Math.max(...magnitudes)).toBeGreaterThan(0.5);
+describe('isGoodMove', () => {
+  it('holds the followed start\'s own move, and its end after three or more steps but not one or two', () => {
+    const followed = generateFlowField().samples[0]!;
+    expect(isGoodMove(followed.target, followed.mode)).toBe(true);
+    for (const steps of [1, 2]) expect(isGoodMove(integrateFlow(followed, steps)[steps]!, followed.mode)).toBe(false);
+    for (const steps of [3, 4, 5, 10, 50]) expect(isGoodMove(integrateFlow(followed, steps)[steps]!, followed.mode)).toBe(true);
   });
 });

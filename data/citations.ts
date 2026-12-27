@@ -79,6 +79,7 @@ import { ADDITIONS as DEC28_COSMOS_ADDITIONS } from './citation-additions/dec28-
 import { ADDITIONS as DEC29_GEMINI_ADDITIONS } from './citation-additions/dec29-gemini.ts';
 import { ADDITIONS as DEC29_AGENTIC_ADDITIONS } from './citation-additions/dec29-agentic.ts';
 import { ADDITIONS as DEC29_GROOT_ADDITIONS } from './citation-additions/dec29-groot.ts';
+import { ADDITIONS as DEC29_PI_ADDITIONS } from './citation-additions/dec29-pi.ts';
 
 export type { Citation } from './schemas/citation.ts';
 
@@ -23812,6 +23813,7 @@ export const CITATIONS: Citation[] = [
   ...DEC29_GEMINI_ADDITIONS,
   ...DEC29_AGENTIC_ADDITIONS,
   ...DEC29_GROOT_ADDITIONS,
+  ...DEC29_PI_ADDITIONS,
 ];
 
 const BY_ID = new Map(CITATIONS.map((c) => [c.id, c]));

@@ -4,9 +4,10 @@
  *
  * Dated entries use source publication months, not checkpoint release dates.
  * MEM is dated by its March 3, 2026 research post; as an add-on to π0.6 it
- * is listed beside the timeline rather than plotted as a new model. Weight availability is bounded to the inspected
- * openpi README at 215abfb217dbac7d5f1273282331b9b1866c0479. Non-listing is
- * not evidence of closed licensing or unavailable weights.
+ * is listed beside the timeline rather than plotted as a new model. `openWeights`
+ * says whether the openpi README lists a checkpoint, read at
+ * 215abfb217dbac7d5f1273282331b9b1866c0479, still the latest commit on 27
+ * December 2026. Not being listed there is not evidence about a license.
  */
 
 export interface PiGeneration {
@@ -18,13 +19,11 @@ export interface PiGeneration {
   released: string | null;
   /** Human-readable release date for labels. */
   dateLabel: string;
-  /** Downloadable checkpoint established by the pinned catalogue; null is unknown. */
+  /** True when openpi lists a checkpoint; null when it lists none. */
   openWeights: boolean | null;
   /** Backbone + action expert, one line. */
   backbone: string;
-  /** The generation's one-line contribution. */
-  contribution: string;
-  /** The contribution restated in plain words for the figure's main view. */
+  /** What the generation added, in plain words. */
   plain: string;
   /** Citation registry id (data/citations.ts) backing this entry. */
   citationId: string;
@@ -40,8 +39,6 @@ export const PI_GENERATIONS: readonly PiGeneration[] = [
     dateLabel: 'Oct 2024',
     openWeights: true,
     backbone: 'PaliGemma 3B + 300M action expert',
-    contribution:
-      'Flow-matching action expert grafted onto a pretrained VLM; 50-step action chunks, at up to 50 Hz.',
     plain:
       'The first model in the family: it adds a part that turns what a picture-and-language model understands into smooth arm motion.',
     citationId: 'pi0-2024',
@@ -52,9 +49,7 @@ export const PI_GENERATIONS: readonly PiGeneration[] = [
     released: '2025-01',
     dateLabel: 'Jan 2025',
     openWeights: true,
-    backbone: 'PaliGemma 3B, autoregressive',
-    contribution:
-      'DCT + BPE action tokenization (FAST); autoregressive VLAs become viable at 50 Hz.',
+    backbone: 'PaliGemma 3B, writes actions as tokens',
     plain:
       'Packs motion into compact word-like codes, so a model that writes one code at a time can be trained on fast, high-frequency motion.',
     citationId: 'pi0-fast-2025',
@@ -65,9 +60,7 @@ export const PI_GENERATIONS: readonly PiGeneration[] = [
     released: '2025-04',
     dateLabel: 'Apr 2025',
     openWeights: true,
-    backbone: 'PaliGemma-class 3B + 300M expert',
-    contribution:
-      'Heterogeneous co-training buys open-world generalization in never-before-seen homes.',
+    backbone: 'PaliGemma 3B + 300M action expert',
     plain:
       'Trained on a broad mix of data, it can work in homes it has never seen before.',
     citationId: 'pi05-2025',
@@ -78,11 +71,9 @@ export const PI_GENERATIONS: readonly PiGeneration[] = [
     released: '2025-11',
     dateLabel: 'Nov 2025',
     openWeights: null,
-    backbone: 'Gemma3 4B + SigLIP 400M + 860M expert',
-    contribution:
-      'Knowledge Insulation at scale; laundry folding and box assembly without task-specific fine-tuning.',
+    backbone: 'Gemma 3 4B + SigLIP 400M + 860M action expert',
     plain:
-      'Protects what the model knows about language while it learns to move; it folds laundry without extra training for each task, and fully assembles a box 20% of the time.',
+      'A larger model than π0.5. It folds laundry without extra training for that task, and fully assembles a box 20% of the time.',
     citationId: 'pi06-model-card-2025',
   },
   {
@@ -91,9 +82,7 @@ export const PI_GENERATIONS: readonly PiGeneration[] = [
     released: '2025-11',
     dateLabel: 'Nov 2025',
     openWeights: null,
-    backbone: 'π0.6 + advantage-conditioned Recap',
-    contribution:
-      'RL from demonstrations, coaching, and practice; espresso throughput more than doubled.',
+    backbone: 'π0.6, trained further with Recap',
     plain:
       'Learns from demonstrations, coaching and its own practice; it more than doubled how many espressos it makes in a given time.',
     citationId: 'pistar06-2025',
@@ -104,9 +93,7 @@ export const PI_GENERATIONS: readonly PiGeneration[] = [
     released: '2026-03',
     dateLabel: 'Mar 2026',
     openWeights: null,
-    backbone: 'π0.6 + two-scale memory',
-    contribution:
-      'Short-term video history plus long-term model-authored notes; tasks needing up to 15 minutes of memory.',
+    backbone: 'π0.6 + video memory and written notes',
     plain:
       'Adds memory: recent video plus notes the model writes for itself, enough for tasks that need up to 15 minutes of memory.',
     citationId: 'mem-blog-2026',
@@ -118,9 +105,7 @@ export const PI_GENERATIONS: readonly PiGeneration[] = [
     released: '2026-04',
     dateLabel: 'Apr 2026',
     openWeights: null,
-    backbone: 'Gemma3 4B + 860M expert',
-    contribution:
-      'Diverse multimodal prompting (metadata, control mode, generated subgoals); early signs of compositional generalization.',
+    backbone: 'Gemma 3 4B + 860M action expert',
     plain:
       'Takes richer instructions, such as task details, how to control the arm and generated in-between goals, and shows early signs of combining skills in new ways.',
     citationId: 'pi07-2026',
@@ -132,21 +117,19 @@ export const PI_GENERATIONS: readonly PiGeneration[] = [
     dateLabel: 'Dec 2026',
     openWeights: null,
     backbone: 'Own 8B vision-language model, started from the Qwen3 8B text model',
-    contribution:
-      'Actions, vision and video learned together in pretraining; halfway through tasks that take an expert about 7 minutes.',
     plain:
       'Learns robot actions during pretraining instead of adding them later, and gets halfway through tasks that take an expert operating the robot about seven minutes.',
     citationId: 'pi1-2026',
   },
 ];
 
-/** Last listed generation with downloadable checkpoints in the pinned README. */
+/** The newest generation whose checkpoint openpi lists. */
 export function openWeightsFrontier(): PiGeneration {
   const open = PI_GENERATIONS.filter((g) => g.openWeights);
   return open[open.length - 1];
 }
 
-/** Model entries after the catalogue frontier, not a measured chronology gap. */
+/** How many later entries openpi does not list. */
 export function generationsBehind(): number {
   const frontier = openWeightsFrontier();
   const frontierIndex = PI_GENERATIONS.indexOf(frontier);
