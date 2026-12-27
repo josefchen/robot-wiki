@@ -170,17 +170,18 @@ export const ADDITIONS: Citation[] = [
     url: 'https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics',
     type: 'docs',
   },
-  // One board per robot, refreshed hourly. Rating and full successes for GPT-6.3 Astra against GPT-6.2 Astra on
-  // 27 December 2026: Franka 1,937 (88 of 153) against 1,644 (39 of 194); YAM 1,754 (39 of 228) against 1,875
-  // (100 of 329); SO-101 1,850 (11 of 79) against 2,023 (64 of 299).
+  // "One number per model across all five robots", recalculated as the boards change. On 27 December 2026, 29 models:
+  // GPT-6.2 Astra first with 1,863 ± 26, GPT-6.3 Astra fifth with 1,767 ± 24. Ratings for GPT-6.3 against GPT-6.2:
+  // Franka 1,937 and 1,644; two SO-101 arms 1,855 and 1,758; two YAM arms 1,754 and 1,875; one SO-101 arm 1,850 and
+  // 2,023; Earth Rover Mini+ 1,449 and 1,778.
   {
     id: 'robocolosseum-leaderboard-2026',
-    title: 'Leaderboard',
+    title: 'Physical Intelligence Index',
     authors: ['RoboColosseum'],
     year: 2026,
     accessedOn: '2026-12-27',
     venue: 'RoboColosseum',
-    url: 'https://robocolosseum.ai/leaderboard',
+    url: 'https://robocolosseum.ai/leaderboard?robot=index',
     type: 'docs',
   },
   // "Simulated robots in Genie Sim 3.0"; "AgiBot runs every entry on its platform, and also enters models".
