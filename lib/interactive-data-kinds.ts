@@ -611,6 +611,10 @@ export const INTERACTIVE_DATA_CLASSIFICATION: Record<string, InteractiveDataSpec
     // Five source measurements. The separate calculator counts calls without predicting success.
     kind: 'source-data',
   },
+  'interactive:CobotContactSpeed': {
+    // The contact model of ISO/TS 15066, from two papers that print it, worked out for the moving mass on three Universal Robots datasheets.
+    kind: 'authored-model',
+  },
   'interactive:CollaborativeOperationModes': {
     // Mode constraints are computed live from the ISO mode definitions.
     kind: 'source-data',

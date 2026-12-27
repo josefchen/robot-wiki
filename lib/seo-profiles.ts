@@ -65,6 +65,12 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     description: 'Underwater robots compared: how cable, light and sound limit control of ROVs and AUVs, how far they drift, how long they run and what they cost.',
     queries: ['underwater robots', 'ROV vs AUV', 'autonomous underwater vehicle', 'remotely operated underwater vehicle', 'underwater drone'],
   },
+  '/adjacent/collaborative-robots/': {
+    title: 'Collaborative Robots: Safety, Prices and Sales',
+    headTerm: 'collaborative robots',
+    description: 'Collaborative robots explained: the force limits that slow a cobot near a hand, prices of 7 common arms, who sells them, and when a fenced robot wins.',
+    queries: ['collaborative robots', 'collaborative robots wiki', 'what is a cobot', 'cobot price', 'cobot vs industrial robot', 'cobot safety force limit'],
+  },
   '/data-hardware/egocentric-video/': {
     title: 'Egocentric Video for Robot Learning',
     headTerm: 'egocentric video',
@@ -777,8 +783,8 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Robotics Applications Outside the Lab',
     headTerm: 'robotics applications',
     description:
-      'Robotics applications outside the lab: self-driving cars, drones, and robots for surgery, space, farms, building sites, homes and the sea.',
-    queries: ['robotics applications: self-driving, drones, surgical robots, space robots, farm robots, construction robots, home robots, underwater robots'],
+      'Robotics applications outside the lab: self-driving cars, drones, cobots, and robots for surgery, space, farms, building sites, homes and the sea.',
+    queries: ['robotics applications: self-driving, drones, surgical robots, space robots, farm robots, construction robots, home robots, underwater robots, collaborative robots'],
   },
   '/adjacent/autonomous-vehicles/': {
     title: 'Autonomous Driving Stack: Modular vs End-to-End',

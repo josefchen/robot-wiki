@@ -70,6 +70,7 @@ import { ADDITIONS as DEC24_CORRECTIONS_ADDITIONS } from './citation-additions/d
 import { ADDITIONS as DEC24_GUIDES_ADDITIONS } from './citation-additions/dec24-guides.ts';
 import { ADDITIONS as DEC25_CORRECTIONS_ADDITIONS } from './citation-additions/dec25-corrections.ts';
 import { ADDITIONS as DEC27_ROBOT_DATA_FORMATS_ADDITIONS } from './citation-additions/dec27-robot-data-formats.ts';
+import { ADDITIONS as DEC27_COBOTS_ADDITIONS } from './citation-additions/dec27-cobots.ts';
 
 export type { Citation } from './schemas/citation.ts';
 
@@ -23789,6 +23790,7 @@ export const CITATIONS: Citation[] = [
   ...DEC24_GUIDES_ADDITIONS,
   ...DEC25_CORRECTIONS_ADDITIONS,
   ...DEC27_ROBOT_DATA_FORMATS_ADDITIONS,
+  ...DEC27_COBOTS_ADDITIONS,
 ];
 
 const BY_ID = new Map(CITATIONS.map((c) => [c.id, c]));
@@ -23814,6 +23816,7 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['Carbon Robotics', 'Carbon Robotics'],
   ['Construction Robotics', 'Construction Robotics'],
   ['Country Garden Holdings', 'Country Garden'],
+  ['Doosan Robotics', 'Doosan Robotics'],
   ['Dusty Robotics', 'Dusty Robotics'],
   ['Dyna Team', 'Dyna Robotics'],
   ['Elevator World', 'Elevator World'],
@@ -23858,6 +23861,10 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['Hello Robot', 'Hello Robot'],
   ['Raspberry Pi Ltd', 'Raspberry Pi'],
   ['Franka Robotics GmbH', 'Franka Robotics'],
+  ['Guangdong Huayan Robotics', 'Huayan Robotics'],
+  ['Machine Tool Products', 'Machine Tool Products'],
+  ['Shenzhen Dobot Corp', 'Dobot'],
+  ['Standard Bots', 'Standard Bots'],
   ['Unchained Robotics', 'Unchained Robotics'],
   ['J. Schmalz GmbH', 'Schmalz'],
   ['Manufacturing AUTOMATION', 'Manufacturing AUTOMATION'],

@@ -100,6 +100,24 @@ const ARTICLE_IMAGES: SiteImage[] = [
   // x 2304 px at (0, 914) of the 3456 x 5184 px original, resized to 1800 x 1200 px,
   // JPEG quality 84, metadata removed. No person is in the frame.
   {
+    id: 'cobot-xray-inspection-2019',
+    figureKind: 'photograph',
+    legalBasis: 'cc-by-sa',
+    attributionText: 'Photo: Josef.uher / Wikimedia Commons. License: CC BY-SA 4.0.',
+    preservationPolicy: 'external-bytes-preserved',
+    file: '/images/cobot-xray-inspection-2019.jpg',
+    alt: 'Two gray robot arms with light blue joint caps reach around the open door of a small white aircraft. One holds an X-ray tube inside the cabin, the other a flat detector under the fuselage.',
+    caption: 'Two Universal Robots arms X-ray the landing gear mounts of a small aircraft in 2019. One aims the tube inside the cabin while the other holds the detector outside. Cropped from the original.',
+    sourceName: 'Wikimedia Commons', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Aircraft_robotic_xray_inspection.jpg',
+    creator: 'Josef.uher', licence: 'cc-by-sa-4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0', retrieved: '2026-12-26',
+    width: 1800, height: 1200,
+  },
+  // Licence sentence read on the file page: "This file is licensed under the Creative
+  // Commons Attribution-Share Alike 4.0 International license." Own work of Josef.uher,
+  // February 2019. Cropped to 4032 x 2688 px at (0, 150) of the 4032 x 3024 px original,
+  // resized to 1800 x 1200 px, JPEG quality 84, metadata removed. No person is in the frame.
+  {
     id: 'cloth-competition-coverage-2024',
     figureKind: 'paper-figure',
     fullSizeLabel: 'Open all ten scored attempts at full size',

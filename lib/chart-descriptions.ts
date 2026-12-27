@@ -39,6 +39,7 @@ import { PLAN_TIMES_DESCRIPTION } from './policy-plan-times.ts';
 import { WORLD_ACTION_PLAN_DESCRIPTION } from './world-action-plan-times.ts';
 import { SIMULATED_AGAINST_PHYSICAL_DESCRIPTION } from './simulated-against-physical.ts';
 import { HOME_SHIPMENTS_DESCRIPTION } from './home-robot-shipments.ts';
+import { COBOT_CONTACT_SPEED_DESCRIPTION } from './cobot-contact-speed.ts';
 import { DATA_PRICE_LADDER_DESCRIPTION } from './data-price-ladder.ts';
 import { SURGICAL_AUTONOMY_DESCRIPTION } from './surgical-autonomy-ladder.ts';
 import { UNDERWATER_LINK_DESCRIPTION } from './underwater-link-times.ts';
@@ -371,6 +372,13 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     route: '/adjacent/home-robots/',
     quantityNames: ['home cleaning robots', 'shipped'],
     text: HOME_SHIPMENTS_DESCRIPTION,
+  },
+  {
+    component: 'CobotContactSpeed',
+    file: 'components/interactive/cobot-contact-speed.tsx',
+    route: '/adjacent/collaborative-robots/',
+    quantityNames: ['allowed speed', 'moving weight'],
+    text: COBOT_CONTACT_SPEED_DESCRIPTION,
   },
   {
     component: 'UmiCollectionRates',
