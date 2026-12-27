@@ -99,9 +99,10 @@ describe('counts the page states', () => {
 });
 
 describe('sentences', () => {
-  it('leads with the 2025 sales and total revenue, ends on what the page\u2019s rows are, and leaves the date to the header', () => {
+  it('leads with what the company is, then the 2025 sales and total revenue, ends on what the page\u2019s rows are, and leaves the date to the header', () => {
     expect(profileLead(profile)).toBe(
-      'Unitree Robotics\u2019 listing documents report 2025 sales of 23,037 quadrupeds and 5,215 humanoids and total ' +
+      'Unitree Robotics is a Hangzhou company that builds quadruped and humanoid robots. ' +
+        'Its listing documents report 2025 sales of 23,037 quadrupeds and 5,215 humanoids and total ' +
         'revenue of CNY\u00a01,699.27\u00a0m; this page lists 63 of the company\u2019s robots, arms, grippers, hands and ' +
         'lidars, 31 of them with a list price from USD\u00a0249 to USD\u00a050,000',
     );
