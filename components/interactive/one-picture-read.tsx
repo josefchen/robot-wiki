@@ -108,14 +108,14 @@ export function OnePictureRead({ className }: { className?: string }) {
           </div>
         </FigureStage>
       }
-      caption="A loader that has read a whole episode wastes that work unless it saves the other pictures for later batches."
+      caption="These counts assume 289 pictures at 15 a second, with keyframes every 30 pictures (two seconds) in web video and every two in LeRobot."
       method={
         <>
           <div>
             Schematic: it counts pictures, not measured bytes or seconds. RLDS pictures are read from disk but can stay
             compressed; video pictures must also be decoded. The episode is the average of LeRobot&rsquo;s
             copy of DROID, {DROID_FRAMES.toLocaleString('en-US')} frames in {DROID_EPISODES.toLocaleString('en-US')}{' '}
-            episodes. Picture {WANTED_PICTURE} is a worst case for both videos: it comes just before a keyframe, so
+            episodes. Web video has a keyframe every two to four seconds; two is used here. Picture {WANTED_PICTURE} is a worst case for both videos: it comes just before a keyframe, so
             decoding starts at the keyframe before it. LeRobot&rsquo;s sheet uses the recorder&rsquo;s default
             setting, the HDF5 half of the last sheet follows ALOHA&rsquo;s recorder and the Zarr half follows UMI. Each
             extra camera repeats the work, except in RLDS, where one record holds every camera.
