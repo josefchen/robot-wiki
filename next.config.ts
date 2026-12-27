@@ -50,12 +50,14 @@ const withMDX = createMDX({
       // plugins.
       path.join(process.cwd(), 'lib/rehype-cite-punctuation.mjs'),
       path.join(process.cwd(), 'lib/rehype-citation-anchors.mjs'),
-      // Links the first prose mention of each glossary term to its
-      // /glossary/#<id> entry. The registry rides in the options, so the
-      // compiled articles change whenever a term is added or renamed.
+      // Links the first prose mention of each glossary term to the guide
+      // about it, or to its /glossary/#<id> entry when no guide is. The
+      // registry rides in the options, so the compiled articles change
+      // whenever a term is added or renamed or gains a guide. The loader
+      // refuses `undefined` in its options, so a term without one has no key.
       [
         path.join(process.cwd(), 'lib/rehype-glossary-links.mjs'),
-        { terms: GLOSSARY.map(({ id, term }) => ({ id, term })) },
+        { terms: GLOSSARY.map(({ id, term, guide }) => ({ id, term, ...(guide && { guide }) })) },
       ],
       // Writes the registry label of each cited answer option into
       // <SelfCheck> and <PredictThenReveal>, whose client primitive does not

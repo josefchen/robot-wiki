@@ -752,6 +752,16 @@ describe('validateContent glossary checks (fixtures)', () => {
     expect(issues.some((i) => i.message.includes('no-such-citation'))).toBe(true);
   });
 
+  it('flags a glossary term whose guide is not a published module', () => {
+    expect(run([{ ...terms[0], guide: '/manipulation/bc-foundations/' }])
+      .some((i) => i.message.includes('names the guide'))).toBe(false);
+    // A draft module and a missing one: neither has a page to link to.
+    for (const guide of ['/manipulation/diffusion-policy/', '/manipulation/no-such-guide/']) {
+      const issues = run([{ ...terms[0], guide }]);
+      expect(issues.some((i) => i.message.includes(`names the guide "${guide}"`))).toBe(true);
+    }
+  });
+
   it('flags a glossary term that fails the schema (duplicate ids also flagged)', () => {
     const bad = [
       terms[0],

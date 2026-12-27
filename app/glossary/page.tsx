@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Fragment } from 'react';
 import { citationLabel, getCitation } from '@/data/citations';
 import { glossaryTermsAlphabetical } from '@/data/glossary';
+import { publishedModules } from '@/data/modules';
 import { materialAttributes } from '@/lib/site-materials';
 import { definitionParagraphs } from '@/lib/discovery-prose';
 import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
@@ -13,6 +14,10 @@ import {
 } from '@/lib/seo';
 
 const title = 'Glossary';
+
+const guideTitles = new Map(
+  publishedModules().map(({ domain, slug, title }) => [`/${domain}/${slug}/`, title]),
+);
 
 const workedExamples = new Map([
   ['action-chunking', {
@@ -45,7 +50,8 @@ export const metadata: Metadata = {
  * definition and a link to each cited primary source. The same registry
  * records feed the inline <Term> tooltips, so this page and the inline
  * definitions are one source of truth. Each entry is
- * anchored at #<id>, which is where inline terms link.
+ * anchored at #<id>, which is where inline terms link. A term with its own
+ * guide links to it: the automatic links in the articles go straight there.
  */
 export default function GlossaryPage() {
   const terms = glossaryTermsAlphabetical();
@@ -76,7 +82,12 @@ export default function GlossaryPage() {
 
       <ol className="mt-16 list-none border-t border-border">
         {terms.map((term) => {
-          const example = workedExamples.get(term.id);
+          const links = [
+            ...(term.guide
+              ? [{ href: term.guide, label: `Guide: ${guideTitles.get(term.guide)}` }]
+              : []),
+            ...(workedExamples.has(term.id) ? [workedExamples.get(term.id)!] : []),
+          ];
           const sources = term.citations
             .map((id) => getCitation(id))
             .filter((c) => c !== undefined);
@@ -113,14 +124,19 @@ export default function GlossaryPage() {
                   </Fragment>
                 ))}
               </div>
-              {example && (
-                <Link
-                  href={example.href}
-                  prefetch={false}
-                  className="ink-link mt-2 inline-block py-1 text-base"
-                >
-                  {example.label}
-                </Link>
+              {links.length > 0 && (
+                <p className="mt-2 flex flex-wrap gap-x-6">
+                  {links.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      prefetch={false}
+                      className="ink-link py-1 text-base"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </p>
               )}
               <ul className="mt-3 flex flex-col gap-2">
                 {sources.map((source) => (

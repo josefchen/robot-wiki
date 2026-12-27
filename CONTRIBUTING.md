@@ -42,7 +42,8 @@ An unknown id fails the build.
 Articles are MDX in `content/<domain>/`, listed in `data/modules.ts`. Write
 plainly, in American English, with no hype and no dashes as punctuation. Wrap
 jargon in `<Term id="..." />` and give new terms a cited definition in
-`data/glossary.ts`. Each article cites at least 30 distinct sources.
+`data/glossary.ts`. Set a term's `guide` only when that guide's first sentence
+names the exact term. Each article cites at least 30 distinct sources.
 References, backlinks, reading time and "See also" are generated; set only
 `seeAlso` in the front matter.
 
