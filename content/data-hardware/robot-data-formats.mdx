@@ -74,7 +74,7 @@ Record straight to LeRobot 3.0 when LeRobot drives the arm. For training, the po
 
 | Format | Use it to | Pictures | Time | Actions and metadata | Read by |
 | --- | --- | --- | --- | --- | --- |
-| LeRobot 3.0 <Cite id="lerobot-dataset-v3-docs-2026" /> | Fine-tune a policy or share a dataset | AV1 video by default, or images <Cite id="lerobot-video-parameters-2026" /> | Frame number divided by frame rate <Cite id="lerobot-dataset-writer-2026" /> | Parquet tables, with names, shapes, frame rate and statistics | LeRobot 0.4.0 and later <Cite id="lerobot-dataset-utils-source-2026" /> |
+| LeRobot 3.0 <Cite id="lerobot-dataset-v3-docs-2026" /> | Fine-tune a policy or share a dataset | AV1 video by default, or images <Cite id="lerobot-video-parameters-2026" /> | Frame number divided by frame rate <Cite id="lerobot-dataset-writer-2026" /> | Parquet tables, with names, shapes, frame rate and statistics | LeRobot 0.4.0 and later <Cite id="lerobot-dataset-v3-2025" /> |
 | LeRobot 2.1 <Cite id="lerobot-dataset-v3-2025" /> | Feed training code that has not moved to 3.0 | One video per camera and episode | Frame number divided by frame rate, or a supplied time that fits that rate <Cite id="lerobot-v2-1-reader-2025" /> | Parquet tables; GR00T needs an extra file that names each part of the action <Cite id="gr00t-data-preparation-2026" /> | NVIDIA's GR00T code <Cite id="gr00t-data-preparation-2026" />, openpi <Cite id="lerobot-v2-1-reader-2025" /> |
 | RLDS <Cite id="rlds-readme-2026" /> | Train on large pools through TensorFlow | Encoded images inside each record <Cite id="openpi-droid-loader-2026" /> | Order of steps; no time field required | Any named fields, for each step and each episode | OpenVLA <Cite id="openvla-readme-2026" />, openpi for all of DROID <Cite id="openpi-droid-training-2026" /> |
 | HDF5 <Cite id="aloha-record-episodes-2023" /> <Cite id="robomimic-dataset-docs-2026" /> | Record one robot in one loop, or simulated runs | Raw arrays, uncompressed in ALOHA's recorder | Order of steps in ALOHA and robomimic | Arrays; robomimic adds simulator settings and states | ACT <Cite id="act-episode-loader-2023" />, robomimic, Isaac Lab <Cite id="isaac-lab-imitation-docs-2026" /> |
@@ -85,7 +85,7 @@ Record straight to LeRobot 3.0 when LeRobot drives the arm. For training, the po
 
 </ColumnComparison>
 
-LeRobot 2.1 is not retired. [LeRobot](/data-hardware/lerobot/) itself cannot read it without conversion since release 0.4.0 <Cite id="lerobot-dataset-utils-source-2026" />. NVIDIA's GR00T code still asks for version 2 and ships a script that converts 3.0 back <Cite id="gr00t-data-preparation-2026" />. Physical Intelligence's openpi installs a fixed LeRobot revision <Cite id="openpi-dependencies-2026" /> that reads 2.1 <Cite id="lerobot-v2-1-reader-2025" />. It uses RLDS for all of DROID, saying LeRobot does not yet scale that far <Cite id="openpi-droid-training-2026" />. Its LeRobot reader predates 3.0, so that verdict does not cover the new format.
+LeRobot 2.1 is not retired. [LeRobot](/data-hardware/lerobot/) itself moved to 3.0 in release 0.4.0 <Cite id="lerobot-dataset-v3-2025" /> and rejects 2.1 files until they are converted <Cite id="lerobot-dataset-utils-source-2026" />. NVIDIA's GR00T code still asks for version 2 and ships a script that converts 3.0 back <Cite id="gr00t-data-preparation-2026" />. Physical Intelligence's openpi installs a fixed LeRobot revision <Cite id="openpi-dependencies-2026" /> that reads 2.1 <Cite id="lerobot-v2-1-reader-2025" />. It uses RLDS for all of DROID, saying LeRobot does not yet scale that far <Cite id="openpi-droid-training-2026" />. Its LeRobot reader predates 3.0, so that verdict does not cover the new format.
 
 ## One random picture can mean reading a whole episode
 
@@ -128,7 +128,7 @@ Neither Lance result is independent. LanceDB, its maker, ran the second test, an
 | One Open X-Embodiment dataset, RLDS to LeRobot | Depth and some action fields <Cite id="robo-dm-2025" /> |
 | MIKASA-Robo-VLA, LeRobot copy against RLDS copy | The reward at each step <Cite id="mikasa-robo-vla-2026" /> |
 | Depth maps to LeRobot video | Precision; each map is rounded to 4,096 levels <Cite id="lerobot-video-parameters-2026" /> |
-| LeRobot 2.1 to 3.0 | Nothing by design, but wrong episode numbers in the source are copied without warning <Cite id="lerobot-mislabeled-episodes-2026" /> |
+| LeRobot 2.1 to 3.0 | Nothing by design, but a fix still open in December 2026 reports that wrong episode numbers are copied without warning <Cite id="lerobot-mislabeled-episodes-2026" /> |
 
 LeRobot's current writer sets each time to the frame number divided by the frame rate and accepts no other value <Cite id="lerobot-dataset-writer-2026" />. A late frame therefore looks punctual in the file. The recorder warns only that its loop ran slow <Cite id="lerobot-record-script-2026" />. ALOHA's files hold no times at all. Its recorder discards any run that averages under 42 steps a second <Cite id="aloha-record-episodes-2023" />.
 
