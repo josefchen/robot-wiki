@@ -159,7 +159,7 @@ export function FlowMatchingTrajectory({
         <>
           <p className="basis-full pb-2 font-sans text-[16px] font-semibold leading-normal text-text" data-testid="fm-area-result" aria-live="polite">
             {steps === MIN_STEPS
-              ? 'One big jump misses the good moves.'
+              ? 'From this start, one big jump misses the good moves.'
               : lands
                 ? `${stepWords(steps)} end at a good move; one big jump misses.`
                 : `${stepWords(steps)} still miss the good moves.`}

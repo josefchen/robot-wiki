@@ -53,7 +53,7 @@ Gemini Robotics is Google DeepMind's family of AI models for robots. Its <Term i
 
 ## Who can use Gemini Robotics?
 
-Any developer with a Gemini API key can try ER 2. Google's sample notebook has it find objects, read instruments and plan a pick-and-place for a pretend robot <Cite id="gemini-robotics-er2-notebook-2026" />. ER 2 does not move a robot itself. It hands that work to a VLA <Cite id="gemini-robotics-er2-2026" /> or to other software <Cite id="gemini-robotics-er2-notebook-2026" />.
+Any developer with a Gemini API key can try ER 2, under the model name `gemini-robotics-er-2-preview` <Cite id="gemini-robotics-er2-notebook-2026" />. Google's sample notebook has it find objects, read instruments and plan a pick-and-place for a pretend robot <Cite id="gemini-robotics-er2-notebook-2026" />. ER 2 does not move a robot itself. It hands that work to a VLA <Cite id="gemini-robotics-er2-2026" /> or to other software <Cite id="gemini-robotics-er2-notebook-2026" />.
 
 The models that move robots go to chosen partners and testers. Google's software kit for them is public, but most of it works only for members of its trusted-tester program <Cite id="gemini-robotics-sdk-2026" />. For Gemini Robotics 2 and 2.5, DeepMind has announced no public download, license or model size <Cite id="gemini-robotics-2-2026" /> <Cite id="gemini-robotics-2-5-2026" />.
 
@@ -78,7 +78,7 @@ The models that move robots go to chosen partners and testers. Google's software
 
 They are general Gemini models that Google also promotes for robots <Cite id="gemini-4-argon-robotics-2026" /> <Cite id="gemini-4-hydrogen-robotics-2026" />. Google lists them apart from its robotics models <Cite id="gemini-api-deprecations-2026" />.
 
-Argon came out in October 2026 and was withdrawn in December. Requests for it now go to another model, Gemini 4 Carbon <Cite id="gemini-api-migration-2026" />.
+Argon came out in October 2026. Google replaced it in December: requests for it now go to another model, Gemini 4 Carbon <Cite id="gemini-api-migration-2026" />.
 
 Hydrogen came out in November 2026, and Google recommended that ER 2 developers try it <Cite id="gemini-4-hydrogen-robotics-2026" />. It has a free tier <Cite id="gemini-cookbook-2026" />. Paid use is listed at \$1.50 per million tokens in and \$7.50 per million out. In December, Google began steering developers to a faster successor, Gemini Helium, at the same price <Cite id="gemini-api-migration-2026" />.
 
@@ -96,7 +96,7 @@ One trained model can run several of these. Gemini Robotics 1.5 ran all three. I
 
 ## How well does it work?
 
-All the physical results below are DeepMind's own. The one outside test is Apple's, in simulation, and it used Argon, which Google has since withdrawn.
+All the physical results below are DeepMind's own. The one outside test in the table is Apple's, in simulation. It used Argon, which Google has since replaced.
 
 <RowComparison>
 
@@ -113,7 +113,7 @@ All the physical results below are DeepMind's own. The one outside test is Apple
 
 <span id="reasoning-models-face-safety-benchmarks-and-an-outside-test" />
 
-Apple let Argon command a simulated arm through its own software, AMP1, with no ready-made grasping skills and no training on the tasks. The best VLA in Apple's paper scored 49.2% <Cite id="apple-amp1-2026" />. By December 2026 the best VLA on [RoboLab's](/data-hardware/robot-benchmarks/) public leaderboard, TG-WGI-RSI, had reached 61.0%, after training partly on RoboLab's own simulated data <Cite id="robolab-leaderboard-2026" />.
+Apple let Argon command a simulated arm through its own software, AMP1, with no ready-made grasping skills and no training on the tasks. The best VLA in Apple's paper scored 49.2% <Cite id="apple-amp1-2026" />. By December 2026 the best VLA on [RoboLab's](/data-hardware/robot-benchmarks/) public leaderboard, TG-WGI-RSI, had reached 61.0%, after training partly on RoboLab's own simulated data <Cite id="robolab-leaderboard-2026" />. Another outside entry there, OASIS WAM, used ER 2 to set goals for NVIDIA's Cosmos 3-Nano model. It scored 39.0%, against 36.8% for that model alone on an earlier version of RoboLab <Cite id="robolab-leaderboard-2026" />.
 
 ## How do the planner and the VLA work together?
 
