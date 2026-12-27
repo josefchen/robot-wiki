@@ -13,8 +13,8 @@ export const WEEK_2026_52: WeeklyEdition = {
   ],
   meaning: [
     'Two large studies checked simulated worlds against real robots. [Toyota’s copies of its own stations](raiden-twins) ranked five policies correctly by steps completed, but finished far fewer trials than the real robots did. Practice in [ByteDance’s video model](world-model-rl-228-tasks) raised a real robot’s overall success, though the model misjudged insertion. It took physical trials, task by task, to find those errors.',
-    'A total hides which jobs failed, and how often. [Two humanoid policies](comebench-memory-gap) finished one trial apart, and only one finished any of the memory trials. [GPT-6.3 Astra](wedex-two-hands) managed 22 of 33 two-handed tasks at least once and five every time. Ask for results per task and for repeated trials.',
-    'Saving a person’s time can cost robot time. [Showing a robot each new job](taught-robot-changeover) took less operator time than programming it, but the robot was out of use for longer while its policy trained. With no price on robot time, showing was cheaper only when operators could do other work during part of the training.',
+    'A total hides which jobs failed, and how often. [Two humanoid policies](comebench-memory-gap) finished one trial apart, and only one finished any of the memory trials. [GPT-6.3 Astra](wedex-two-hands) managed 22 of 33 tasks on a two-handed robot at least once and five every time. Ask for results per task and for repeated trials.',
+    'Saving a person’s time can cost robot time. [Showing a robot each new job](taught-robot-changeover) took less operator time than programming it, but the robot was out of use for longer while its policy trained. With no price on robot time, showing cost less over all 27 jobs only when operators could do other work during part of the training.',
   ],
   read: [
     {
