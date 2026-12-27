@@ -96,7 +96,7 @@
     "minutes": 6
   },
   "rl-sim2real/parallel-sim-rl": {
-    "words": 1327,
+    "words": 1333,
     "minutes": 7
   },
   "rl-sim2real/sim2real-transfer": {
@@ -124,12 +124,16 @@
     "minutes": 8
   },
   "rl-sim2real/robot-simulators": {
-    "words": 1609,
+    "words": 1622,
     "minutes": 8
   },
   "rl-sim2real/isaac-lab": {
-    "words": 1707,
+    "words": 1839,
     "minutes": 9
+  },
+  "rl-sim2real/mujoco": {
+    "words": 2059,
+    "minutes": 10
   },
   "world-models/taxonomy": {
     "words": 1851,
@@ -168,7 +172,7 @@
     "minutes": 8
   },
   "world-models/nvidia-cosmos": {
-    "words": 1710,
+    "words": 1844,
     "minutes": 9
   },
   "data-hardware/data-bottleneck": {
@@ -264,7 +268,7 @@
     "minutes": 11
   },
   "classical/grasp-planning": {
-    "words": 1544,
+    "words": 1545,
     "minutes": 8
   },
   "classical/perception": {
