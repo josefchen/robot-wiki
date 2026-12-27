@@ -5374,6 +5374,7 @@ const ROWS: Company[] = [
       leadInvestors: [
         'Stryker',
       ],
+      closed: false,
       sourceUrl: 'https://cmrsurgical.com/news/stryker-and-cmr-surgical-announce-strategic-alliance-to-advance-robotic-assisted-surgery',
       caveat: {
         text: 'Stryker\'s investment of about $400 million (£300 million) is preferred equity, subject to closing conditions and regulatory approvals, and gives Stryker an exclusive option to buy all of CMR Surgical.',
@@ -7047,6 +7048,7 @@ const ROWS: Company[] = [
       leadInvestors: [
         'National Growth Fund',
       ],
+      closed: false,
       sourceUrl: 'https://www.irobotnews.com/news/articleView.html?idxno=48173',
       caveat: {
         text: 'Korea\'s National Growth Fund approved KRW 350 billion of equity funding on 27 August 2026 for a robot-hand factory and AI center in Jeonbuk: KRW 150 billion in convertible preferred shares from its Advanced Strategic Industries Fund and KRW 200 billion to come from private investors. The card gives no dollar figure.',
@@ -9154,6 +9156,7 @@ const ROWS: Company[] = [
       leadInvestors: [
         'SoftBank Group',
       ],
+      closed: false,
       caveat: {
         text: 'SoftBank agreed on 8 October 2025 to buy ABB\'s robotics business. On 5 November 2026 ABB said China\'s foreign-investment security review office had prohibited the acquisition of the ABB Robotics business in China and that the two companies were still working on the transaction; it has not closed.',
         sourceUrls: [

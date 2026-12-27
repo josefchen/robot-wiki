@@ -194,7 +194,10 @@ describe('the investors download', () => {
         permalink: `${SITE_URL}${INVESTORS_PAGE_PATH}#${investor.id}`,
       });
       if ('row' in round.record) expect(row.source_url).toBe(round.record.row.sourceUrl);
-      else expect(row.source_url).toBe(round.record.company.latestRound!.sourceUrl ?? 'see company_sources');
+      else {
+        const { latestRound, stated } = round.record.company;
+        expect(row.source_url).toBe(latestRound!.sourceUrl ?? stated?.['round.amountUsd']?.sourceUrl ?? 'see company_sources');
+      }
       for (const url of row.company_sources.split('; ')) expect(url, round.key).toMatch(/^https:\/\//);
       for (const column of INVESTORS_CSV_COLUMNS) {
         if (column !== 'note' && column !== 'borderline_reason') expect(row[column], `${round.key} ${column}`).not.toBe('');

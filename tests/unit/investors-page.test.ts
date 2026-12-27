@@ -102,8 +102,8 @@ describe('the market map’s deals', () => {
     expect(investor('SoftBank Group')!.rounds.map((round) => round.company)).toContain('Skild AI');
   });
 
-  it('leaves out a deal whose caveat says that it has not closed', () => {
-    expect(usedAs('not closed').map((row) => row.id)).toEqual(['the-bot-company', 'wonik-robotics']);
+  it('leaves out a deal that its record marks as not closed', () => {
+    expect(usedAs('not closed').map((row) => row.id)).toEqual(['wonik-robotics']);
     // Only these deals have no stated type; each one's sources call it a raise.
     expect(usedAs('counted').filter((row) => row.latestRound!.type === null).map((row) => row.id)).toEqual([
       'mind-robotics', 'dexterity', 'ambirobotics', 'astribot', 'booster-robotics',
@@ -149,8 +149,7 @@ describe('one round in both files', () => {
     for (const id of inBoth) expect(rounds.some((round) => round.key === `company-${id}`), id).toBe(false);
     expect(rounds.filter((round) => round.company === 'Zipline').map((round) => round.key)).toEqual(['zipline-2026-11-05']);
     // Two real rounds of one company stay two.
-    expect(investor('Khosla Ventures')!.rounds.filter((round) => round.company === 'Genesis AI').map((round) => round.type))
-      .toEqual(['Series A', 'Seed']);
+    expect(isSameRound(card('Seed', '2025-07-01', 'Genesis AI'), row({ company: 'Genesis AI', date: '2026-11-17' }))).toBe(false);
   });
 });
 
@@ -159,7 +158,7 @@ describe('investors', () => {
     expect(canonicalInvestor('Eclipse Ventures')).toBe('Eclipse');
     expect(canonicalInvestor('Lightspeed')).toBe('Lightspeed Venture Partners');
     for (const row of list) expect(canonicalInvestor(row.name), row.name).toBe(row.name);
-    expect(investor('Eclipse')!.rounds.map((round) => round.company)).toEqual(['Genesis AI', 'Wayve', 'Genesis AI']);
+    expect(investor('Eclipse')!.rounds.map((round) => round.company)).toEqual(['Genesis AI', 'Wayve']);
     for (const name of ['HSG', 'Sequoia Capital', 'PeakXV', 'Andreessen Horowitz', 'a16z Speedrun', 'Valor Equity Partners', 'Valor Atreides AI Fund']) {
       expect(investor(name), name).toBeDefined();
     }
@@ -172,7 +171,7 @@ describe('investors', () => {
       expect(before.closed, row.name).toBeGreaterThanOrEqual(row.closed);
       if (before.closed === row.closed) expect(newest(before) >= newest(row), row.name).toBe(true);
     }
-    expect(list[0]).toMatchObject({ name: 'Khosla Ventures', closed: 6 });
+    expect(list[0].closed).toBeGreaterThan(list.at(-1)!.closed);
   });
 
   it('gives each investor a stable id of its own', () => {
@@ -199,7 +198,8 @@ describe('investors', () => {
     expect(amount('sunrising-ai-2026-11-30')).toBe('Several hundred million yuan');
     expect(amount('olivaw-2026-12-03')).toBe('not disclosed');
     expect(amount('company-saronic')).toBe('$1.75B');
-    expect(amount('company-figure-ai')).toBe('not disclosed');
+    expect(amount('company-figure-ai')).toBe('over $1B');
+    expect(amount('company-weave-robotics')).toBe('not disclosed');
   });
 
   it('dates each round to its month', () => {

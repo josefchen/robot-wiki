@@ -273,6 +273,7 @@ function CompanyRow({
       <td data-field-label="Latest round" className={cx('text-text', LABELED)}>
         <span className="max-sm:text-right">
           <RoundType company={company} />
+          {round?.closed === false ? <span className={SECOND_LINE}>not closed yet</span> : null}
           {round?.date || round?.caveat ? (
             <span className={cx(SECOND_LINE, 'whitespace-nowrap max-sm:whitespace-normal')}>
               {round.date ? formatShortDate(round.date) : null}

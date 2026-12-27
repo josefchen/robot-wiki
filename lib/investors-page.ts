@@ -11,10 +11,10 @@
  *
  * Server-side only. Tested in tests/unit/investors-page.test.ts.
  */
-import { formatReportedUsd } from '@/components/market-map/funding-values';
 import { COMPANIES } from '@/data/companies';
 import { ROUNDS, ROUNDS_AS_OF, UK_EUROPE_2026_EARLIER, type FundingEvent, type RoundSector } from '@/data/rounds';
 import type { Company } from '@/data/schemas/company';
+import { companyFigure } from '@/lib/company-figures';
 import { foldName } from '@/lib/investor-filter';
 import type { MarketMapSegment } from '@/lib/market-map';
 import {
@@ -52,9 +52,6 @@ const INVESTMENT_TYPE =
 export function isInvestmentType(type: string | null): boolean {
   return type === null || INVESTMENT_TYPE.test(type);
 }
-
-/** How a market-map caveat says that the money has not closed; the map has no status field. */
-const NOT_CLOSED = /\bno close has been announced\b|\bnot (?:yet )?closed\b|\bsubject to closing\b|\bapproved [^.]*\bfunding\b/i;
 
 /** Letters and digits only, so "Pre-Series A" and "pre series a" agree. */
 const plain = (text: string) => foldName(text).replace(/[^\p{L}\p{N}]+/gu, '');
@@ -100,7 +97,7 @@ export function mapRoundUse(company: Company, rows: readonly FundingEvent[] = RO
   if (!isInvestmentType(round.type)) return 'not an investment';
   // The rounds page has a status for each row, so its row decides: talks and doubtful leads stop here.
   if (rows.some((row) => isSameRound(company, row))) return 'on the rounds page';
-  return NOT_CLOSED.test(round.caveat?.text ?? '') ? 'not closed' : 'counted';
+  return round.closed === false ? 'not closed' : 'counted';
 }
 
 /** The rounds data's sector for each market-map segment that has one. */
@@ -182,7 +179,7 @@ function fromRow(row: FundingEvent): LedRound {
 }
 
 function fromCompany(company: Company): LedRound {
-  const { type, amountUsd, date, leadInvestors } = company.latestRound!;
+  const { type, date, leadInvestors } = company.latestRound!;
   return {
     key: `company-${company.id}`,
     company: company.name,
@@ -190,7 +187,7 @@ function fromCompany(company: Company): LedRound {
     href: `/market-map/#company-${company.id}`,
     announced: false,
     type: type ?? NOT_DISCLOSED,
-    amount: amountUsd === null ? NOT_DISCLOSED : formatReportedUsd(amountUsd),
+    amount: companyFigure(company, 'round.amountUsd')?.text ?? NOT_DISCLOSED,
     date: date ? { date, datePrecision: 'day' } : null,
     sector: companySector(company),
     leads: leadsOf(leadInvestors),

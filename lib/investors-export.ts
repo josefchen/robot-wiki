@@ -46,7 +46,7 @@ function recordFields({ record }: LedRound) {
     borderline: '',
     note: round.caveat?.text ?? '',
     // Only a recorded pointer: the first listed source is not evidence for the round.
-    sourceUrl: round.sourceUrl ?? 'see company_sources',
+    sourceUrl: round.sourceUrl ?? company.stated?.['round.amountUsd']?.sourceUrl ?? 'see company_sources',
     sources: company.sources.map((source) => source.url).join(LIST),
   };
 }
