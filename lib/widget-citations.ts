@@ -59,6 +59,7 @@ import { PLAN_VIEW_SOURCE } from '@/lib/policy-plan-times';
 import { WORLD_ACTION_PLAN_SOURCE } from '@/lib/world-action-plan-times';
 import { SIMULATED_AGAINST_PHYSICAL_SOURCES } from '@/lib/simulated-against-physical';
 import { HOME_SHIPMENTS_SOURCE } from '@/lib/home-robot-shipments';
+import { GROWTH_SOURCES } from '@/lib/robotics-growth-2026';
 import { COBOT_CONTACT_SPEED_SOURCES } from '@/lib/cobot-contact-speed';
 
 export const WIDGET_CITATION_IDS = {
@@ -112,6 +113,7 @@ export const WIDGET_CITATION_IDS = {
   WorldActionPlanTimes: () => [WORLD_ACTION_PLAN_SOURCE],
   SimulatedAgainstPhysical: () => [...SIMULATED_AGAINST_PHYSICAL_SOURCES],
   HomeRobotShipments: () => [HOME_SHIPMENTS_SOURCE],
+  RoboticsGrowth2026: () => [...GROWTH_SOURCES],
   CobotContactSpeed: () => [...COBOT_CONTACT_SPEED_SOURCES],
   GripperFamilies: () => [...GRIPPER_FAMILY_SOURCES],
   FundingHumanoidCounts: () => [...FUNDING_HUMANOID_SOURCES],
