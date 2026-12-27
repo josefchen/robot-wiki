@@ -352,6 +352,9 @@ export const AstraDexterousTasks = dynamic(() =>
 export const NewtonSpeedByTask = dynamic(() =>
   import('@/components/interactive/newton-speed-by-task').then((m) => m.NewtonSpeedByTask),
 );
+export const CosmosTrainingGains = dynamic(() =>
+  import('@/components/interactive/cosmos-training-gains').then((m) => m.CosmosTrainingGains),
+);
 export const HomeRobotShipments = dynamic(() =>
   import('@/components/interactive/home-robot-shipments').then((m) => m.HomeRobotShipments),
 );

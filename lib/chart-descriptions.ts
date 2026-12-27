@@ -43,6 +43,7 @@ import { NEWTON_SPEED_DESCRIPTION } from './newton-speed-by-task.ts';
 import { COBOT_CONTACT_SPEED_DESCRIPTION } from './cobot-contact-speed.ts';
 import { GROWTH_DESCRIPTION } from './robotics-growth-2026.ts';
 import { ASTRA_TASKS_DESCRIPTION } from './astra-dexterous-tasks.ts';
+import { COSMOS_TRAINING_GAINS_DESCRIPTION } from './cosmos-training-gains.ts';
 import { DATA_PRICE_LADDER_DESCRIPTION } from './data-price-ladder.ts';
 import { SURGICAL_AUTONOMY_DESCRIPTION } from './surgical-autonomy-ladder.ts';
 import { UNDERWATER_LINK_DESCRIPTION } from './underwater-link-times.ts';
@@ -403,6 +404,13 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     route: '/manipulation/gpt-6-3-astra/',
     quantityNames: ['attempts', 'out of ten'],
     text: ASTRA_TASKS_DESCRIPTION,
+  },
+  {
+    component: 'CosmosTrainingGains',
+    file: 'components/interactive/cosmos-training-gains.tsx',
+    route: '/world-models/nvidia-cosmos/',
+    quantityNames: ['success', 'physical robots'],
+    text: COSMOS_TRAINING_GAINS_DESCRIPTION,
   },
   {
     component: 'UmiCollectionRates',

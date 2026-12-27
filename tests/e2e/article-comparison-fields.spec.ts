@@ -38,6 +38,8 @@ const comparisons = [
   ['/data-hardware/robot-data-formats/', 'Compare formats by'],
   ['/manipulation/gpt-6-3-astra/', 'Compare GPT-6.3 Astra tests by'],
   ['/manipulation/gpt-6-3-astra/', 'Compare Astra versions by'],
+  ['/world-models/nvidia-cosmos/', 'Compare Cosmos releases by'],
+  ['/world-models/nvidia-cosmos/', 'Compare Cosmos speeds by'],
 ] as const;
 
 test.describe('Reading comparative results on a phone without scripting', () => {
