@@ -81,7 +81,7 @@ Start with ACT for one task on one arm. It trains fastest, and LeRobot's documen
 | --- | --- | --- |
 | ACT, for one task on one arm | At least 50, with 10 for each object position <Cite id="lerobot-il-robots-docs-2026" /> | 30 to 60 minutes on an RTX 3090 or 4090; 2 to 6 GB |
 | Diffusion Policy, for a two-arm task or when ACT fails | 50 a task in the first test below; 136 for the authors' Push-T | 2 to 4 hours on the same card; 8 to 14 GB |
-| Pretrained VLA, when demonstrations are few and a large GPU is available | 12 gave π0.5 16 of 40 successes on one task, and 25 gave 28 <Cite id="so101-demo-scaling-2026" /> | π0.5: 4 to 8 hours on a 40 GB A100; 24 to 40 GB. SmolVLA, smaller but weaker than π0.5 in both tests below <Cite id="armnetbench-results-2026" /> <Cite id="so101-demo-scaling-2026" />: 3 to 6 hours on an L4 or A10G; 10 to 16 GB |
+| Pretrained VLA, when demonstrations are few and a large GPU is available | 12 gave π0.5 16 of 40 successes on one task, and 25 gave 28, with its action network fine-tuned. Low-rank (LoRA) fine-tuning gave 4 of 110 <Cite id="so101-demo-scaling-2026" /> | π0.5: 4 to 8 hours on a 40 GB A100; 24 to 40 GB. SmolVLA, smaller but weaker than π0.5 in both tests below <Cite id="armnetbench-results-2026" /> <Cite id="so101-demo-scaling-2026" />: 3 to 6 hours on an L4 or A10G; 10 to 16 GB |
 
 </RowComparison>
 
