@@ -291,7 +291,8 @@ export const ADDITIONS: Citation[] = [
     url: 'https://github.com/Physical-Intelligence/openpi/blob/main/pyproject.toml',
     type: 'docs',
   },
-  // `CODEBASE_VERSION = "v2.1"` at the revision openpi installs.
+  // `CODEBASE_VERSION = "v2.1"` at the revision openpi installs. `timestamp = frame.pop("timestamp") if
+  // "timestamp" in frame else frame_index / self.fps`, then `check_timestamps_sync` against the frame rate.
   {
     id: 'lerobot-v2-1-reader-2025',
     title: 'lerobot_dataset.py at revision 0cf8648',
