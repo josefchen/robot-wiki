@@ -462,13 +462,13 @@ test('ROS graph connections keep their endpoints together at phone and desktop w
     const rows = await list.locator('div').evaluateAll(pairs => pairs.map(pair => {
       const term = pair.querySelector('dt')!.getBoundingClientRect();
       const value = pair.querySelector('dd')!.getBoundingClientRect();
-      return { valueX: value.x, termEnd: term.bottom, valueTop: value.top, termTop: term.top };
+      return { valueX: value.x, valueEnd: value.right, valueTop: value.top, termTop: term.top };
     }));
     expect(rows).toHaveLength(8);
     expect(new Set(rows.map(row => row.valueX)).size).toBe(1);
     for (const row of rows) {
-      if (width === 320) expect(row.valueTop).toBeGreaterThanOrEqual(row.termEnd);
-      else expect(row.valueTop).toBe(row.termTop);
+      expect(row.valueTop, `${width} px: each value starts beside its connection`).toBe(row.termTop);
+      expect(row.valueEnd, `${width} px: values stay on screen`).toBeLessThanOrEqual(width);
     }
   }
 });

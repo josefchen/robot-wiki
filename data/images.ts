@@ -410,7 +410,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
       'Diagram: Robot Wiki contributors / Robot Wiki (original diagram). License: CC BY 4.0.',
     preservationPolicy: 'first-party-restyled-semantics-preserved',
     file: '/images/temporal-ensembling.svg',
-    alt: 'Three overlapping plans blend their predictions with illustrative m=0.5 weights 1.00, 0.61, and 0.37.',
+    alt: 'Three overlapping plans blended into one move; the oldest counts most.',
     caption:
       'Three chunks issued at t-2, t-1, and t predict the current action. Oldest-to-newest raw weights are 1.00, 0.61, and 0.37 for illustrative m=0.5; divide by their sum before averaging. This emphasizes the reference convention: oldest gets the largest weight. The pinned ACT code uses m=0.01, not 0.5.',
     sourceName: 'Robot Wiki (original diagram)',

@@ -19,11 +19,11 @@ describe('GripperFamilies', () => {
   it('shows all four families holding, then the case that defeats each', () => {
     const { container } = render(<GripperFamilies />, { wrapper: Wrapper });
     for (const family of FAMILIES) {
-      expect(screen.getByRole('img', { name: `${family.name}. ${family.hold}` })).toBeInTheDocument();
+      expect(screen.getByRole('img', { name: family.name, description: family.hold })).toBeInTheDocument();
     }
     fireEvent.click(screen.getByRole('button', { name: 'Failing' }));
     for (const family of FAMILIES) {
-      expect(screen.getByRole('img', { name: `${family.name}. ${family.lose}` })).toBeInTheDocument();
+      expect(screen.getByRole('img', { name: family.name, description: family.lose })).toBeInTheDocument();
     }
     expect(container.innerHTML).not.toMatch(/NaN|Infinity|undefined/);
   });

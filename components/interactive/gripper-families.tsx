@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { InstrumentFigure, PlotStage, PresetGroup } from '@/components/ui/instrument';
 import { FigureStage } from '@/components/motion/figure-frame';
@@ -122,6 +122,7 @@ function Hand({ t }: { t: number }) {
 const DRAWINGS: Record<FamilyId, (p: { t: number }) => ReactNode> = { jaw: Jaw, suction: Suction, soft: Soft, hand: Hand };
 
 export function GripperFamilies({ className }: { className?: string }) {
+  const uid = useId();
   const citationFor = useCitationLookup();
   const [state, setState] = useState<'hold' | 'lose'>('hold');
   const t = useEasedValue(state === 'hold' ? 0 : 1);
@@ -148,12 +149,12 @@ export function GripperFamilies({ className }: { className?: string }) {
               return (
                 <div key={family.id} data-testid={`gripper-${family.id}`}>
                   <div className="@container">
-                    <PlotStage viewBox={`0 0 ${PANEL.width} ${PANEL.height}`} aria-label={`${family.name}. ${family[state]}`}>
+                    <PlotStage viewBox={`0 0 ${PANEL.width} ${PANEL.height}`} aria-label={family.name} aria-describedby={`${uid}-${family.id}`}>
                       <Draw t={t} />
                     </PlotStage>
                   </div>
                   <div className="mt-2 font-sans text-sm font-semibold text-text">{family.name}</div>
-                  <div className="font-sans text-sm text-text-dim" aria-live="polite">{family[state]}</div>
+                  <div id={`${uid}-${family.id}`} className="font-sans text-sm text-text-dim" aria-live="polite">{family[state]}</div>
                 </div>
               );
             })}
