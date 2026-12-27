@@ -48,17 +48,6 @@ export const ADDITIONS: Citation[] = [
     url: 'https://deploymentsafety.openai.com/gpt-6-3-astra',
     type: 'docs',
   },
-  // "Analyze an uploaded video": the guide uploads a recording with the Files API first.
-  {
-    id: 'openai-video-guide-2026',
-    title: 'Video understanding',
-    authors: ['OpenAI'],
-    year: 2026,
-    accessedOn: '2026-12-27',
-    venue: 'OpenAI API documentation',
-    url: 'https://developers.openai.com/api/docs/guides/tools-video-understanding',
-    type: 'docs',
-  },
   // "We ran both models on the same 150 tasks, one episode each, on one Franka arm." By 240 s: 113 of
   // 147 for GPT-6.3 Astra, 115 of 147 for GPT-6.2 Astra. "The arm waits for the model for 72 % of the
   // episode time." Push or slide: 14 of 20 against 19 of 20. "about $0.50 per success at list prices".
@@ -82,6 +71,21 @@ export const ADDITIONS: Citation[] = [
     accessedOn: '2026-12-27',
     venue: 'PhAIL, everyday tasks board',
     url: 'https://phail.ai',
+    type: 'docs',
+  },
+  // "The success rate within 240 s, from the ranking model: the chance that the model does every step of
+  // a task within the limit"; speed is "60 over the mean time to the success mark, over the successes
+  // within 240 s". The operator "drives the robot by teleoperation, and the row shows the best run of
+  // each task". "Every judged episode of a model counts". "a model ranks above another when the two
+  // success rates differ by at least 1.96 standard errors of the difference".
+  {
+    id: 'phail-method-2026',
+    title: 'About PhAIL: how each benchmark runs and how the numbers are computed',
+    authors: ['Positronic Robotics'],
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'PhAIL',
+    url: 'https://phail.ai/about',
     type: 'docs',
   },
   // Overall task success: Astra 6.3 52.7, Astra 6.2 40.5, Astra 6 19.6, Sol 6.1 19.3, Fable 5.2 19.2.

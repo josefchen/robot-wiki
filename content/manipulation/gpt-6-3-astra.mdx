@@ -25,14 +25,15 @@ citations:
   - playground-aa-robotics-2026
   - playground-efe-2026
   - ruabench-timing-2026
+  - playground-astra-2026
   - zap-2026
   - pyrua-lean-2026
   - galbot-astra-policies-2026
-  - openai-video-guide-2026
   - sensenova-astra-2026
   - contact-harness-2026
   - nvidia-astranomy-2026
   - phail-board-2026
+  - phail-method-2026
   - playground-gpt-6-astra-2026
   - playground-gpt-62-astra-2026
   - unexpected-robot-policy-2026
@@ -69,33 +70,36 @@ Every row below is GPT-6.3 Astra. Tasks, scoring and time limits differ, so the 
 | WEDex, WorldEngine <Cite id="wedex-2026" /> | Physical, two arms with five-fingered hands | 15 camera and motion tools, no code; high effort; 40 minutes | Ten on each of 33 tasks | 149 of 330 (45.2%) |
 | Six Easy Tasks, Robocurve <Cite id="six-easy-astra-2026" /> | Physical, two YAM arms <Cite id="six-easy-tasks-2026" /> | Codex, OpenAI's coding agent, in Fast mode; six minutes | 20 on each of six tasks | 2 of 120 (1.7%) |
 | AA-Robotics v0.1, Artificial Analysis <Cite id="aa-robotics-astra-2026" /> | Physical, one desktop arm <Cite id="aa-robotics-2026" /> | Not disclosed for this version <Cite id="playground-aa-robotics-2026" /> | One on each of eight tasks <Cite id="aa-robotics-2026" /> | 96 of 100 points, with partial credit |
-| EFE-98, Playground <Cite id="playground-efe-2026" /> | Simulated, many robots | The model writes the control code | One on each of 98 tests | 86.7% |
-| RUABench, RUABench Team <Cite id="ruabench-timing-2026" /> | Simulated, arms with grippers or hands | The model writes Python as it goes; low effort | 73 setups | 28.9% if the scene waits while it thinks, 1.6% if not |
+| EFE-98 (simulated), Playground <Cite id="playground-efe-2026" /> | Many robot types | The model writes the control code | One on each of 98 tests | 86.7% |
+| RUABench (simulated), RUABench Team <Cite id="ruabench-timing-2026" /> | Arms with grippers or hands | The model writes Python as it goes; low effort | 15 on each of 73 setups, in each mode | 28.9% if the scene waits while it thinks, 1.6% if not |
 
 </ColumnComparison>
 
-Whether robot data went into training is not disclosed. The system card says "diverse datasets" and names no source <Cite id="gpt-63-astra-system-card-2026" />. In November a spokesperson told Fortune that general-purpose models, GPT-6 Astra among them, could be applied directly to robotics, and that this led the company to disband its stand-alone robotics team <Cite id="fortune-openai-robotics-2026" />.
+Playground lists two more tests, left out here: GPT-6.3 Astra was first of 13 on RoboColosseum and third of 32 on RoboColiseum S2 <Cite id="playground-astra-2026" />.
+
+Whether robot data went into training is not disclosed. The system card says "diverse datasets" and names no source <Cite id="gpt-63-astra-system-card-2026" />. In November a spokesperson told Fortune that general-purpose models, GPT-6 Astra among them, could be applied directly to robotics, and that this led the company to disband its stand-alone robotics team and move the researchers to other teams <Cite id="fortune-openai-robotics-2026" />.
 
 ## What does GPT-6.3 Astra need around it?
 
-It needs cameras, a calibrated robot and a *harness*, the software that shows it images and carries out its commands. Changing only the harness has moved the same model's score by tens of points.
+It needs cameras, a calibrated robot and a *harness*, the software that shows it images and carries out its commands. The largest change below took GPT-6 Astra from 11 to 29 of 30 attempts <Cite id="zap-2026" />. The others were smaller, and some could be chance.
 
 | What changed | Test and who ran it | Finished, before and after |
 | --- | --- | --- |
 | Depth and camera calibration removed | WEDex, WorldEngine; physical, 19 tasks, 190 then 95 attempts | GPT-6.3 Astra: 61.6%, then 49.5% <Cite id="wedex-2026" /> |
 | Only depth removed | Same | GPT-6.3 Astra: 61.6%, then 63.2% <Cite id="wedex-2026" /> |
 | Ready-made hand poses removed | Same | GPT-6.3 Astra: 61.6%, then 71.6% <Cite id="wedex-2026" /> |
-| Robocurve's harness, then ZAP's | ZAP's authors; physical, ten tasks, 30 attempts each | GPT-6 Astra: 36.7%, then 96.7% <Cite id="zap-2026" /> |
+| Robocurve's harness, then ZAP's | ZAP's authors; physical, ten tasks, 30 attempts per harness | GPT-6 Astra: 36.7%, then 96.7% <Cite id="zap-2026" /> |
 | Tool calls, then Python code | PyRUA-Lean's authors; simulated, 700 task setups | GPT-6 Astra: 63.1%, then 71.7% <Cite id="pyrua-lean-2026" /> |
-| Alone, then with the trained policy π0.5 | Galbot; simulated RoboDojo, 50 attempts each | GPT-6 Astra: 26%, then 48% <Cite id="galbot-astra-policies-2026" /> |
+| Alone, then with π0.5, a policy trained on these tasks | Galbot; simulated RoboDojo, 50 attempts each | GPT-6 Astra: 26%, then 48% <Cite id="galbot-astra-policies-2026" /> |
+| Alone, then with π0.5, not trained on these tasks | Galbot; simulated RoboLab, 50 attempts each | GPT-6 Astra: 98%, then 92% <Cite id="galbot-astra-policies-2026" /> |
 
-Losing calibration hurt all seven models in WEDex. Losing the ready-made hand poses hurt six; this one set the finger joints itself about five times per attempt <Cite id="wedex-2026" />. [Hierarchical control](/manipulation/hierarchical/) covers calling a trained policy.
+In WEDex, none of the three changes is significant for GPT-6.3 Astra alone. Averaged over seven models, losing calibration or the hand poses lowered success. This model depended on the hand poses less than the other six; it set the finger joints itself about five times per attempt <Cite id="wedex-2026" />. [Hierarchical control](/manipulation/hierarchical/) covers calling a trained policy.
 
-WEDex sent three still images per decision <Cite id="wedex-2026" />. OpenAI says the model can now perceive motion and sound directly <Cite id="gpt-63-astra-launch-2026" />; its video guide starts from an uploaded recording <Cite id="openai-video-guide-2026" />.
+WEDex sent three still images per decision <Cite id="wedex-2026" />, so it did not test the motion and sound input that OpenAI added in this version <Cite id="gpt-63-astra-launch-2026" />.
 
-Plugs show how much the tools may matter. GPT-6 Astra finished 0 of 11 insertions in SenseNova's physical tests <Cite id="sensenova-astra-2026" />. With Contact Harness, which feeds force readings back to it, the same model finished 90.7% of 150 on other robots and connectors <Cite id="contact-harness-2026" />.
+Plugs show how much the tools may matter. GPT-6 Astra finished 0 of 11 insertions in SenseNova's physical tests <Cite id="sensenova-astra-2026" />. With Contact Harness, which feeds force readings back to it, the same model finished 90.7% of 150 on another robot, with 15 connector types <Cite id="contact-harness-2026" />.
 
-## Replies got faster, but it asks more often and costs more
+## Replies got faster, but each attempt takes more of them and costs more
 
 The robot usually waits while the model thinks. Two labs timed both recent versions on the same tasks.
 
@@ -108,19 +112,20 @@ The robot usually waits while the model thinks. Two labs timed both recent versi
 
 In December 2026 the model cost \$8 per million input tokens and \$40 per million output tokens, the same as GPT-6.2 Astra <Cite id="gpt-63-astra-launch-2026" />. GPT-6 Astra cost \$10 and \$50 <Cite id="playground-gpt-6-astra-2026" />. OpenAI says it raised serving speed by 25% that month <Cite id="gpt-63-astra-launch-2026" />. Fast mode doubles the price, and the quicker Ultrafast mode is not offered for this version <Cite id="gpt-63-astra-model-2026" />.
 
-Trained robot policies answer far sooner. NVIDIA timed GPT-6 Astra at 18.56 seconds per call and π0.5 at 47 milliseconds <Cite id="nvidia-astranomy-2026" />. On Positronic's board in late December, the trained policy FLUX-mimic-x finished 2.90 tasks a minute, against 0.60 for GPT-6.3 Astra and 1.94 for a person. It was less reliable, at 69.7% against 87.6% <Cite id="phail-board-2026" />. Agentic robotics explains [what happens when the scene keeps moving](/frontier/agentic-robotics/#moving-belt).
+Trained robot policies answer far sooner. NVIDIA timed GPT-6 Astra, called directly in simulation, at 18.56 seconds and π0.5 at 47 milliseconds <Cite id="nvidia-astranomy-2026" />. In RUABench, when the scene never waited, the best trained policy beat every language model on each of the three robot types both could use <Cite id="ruabench-timing-2026" />.
+
+On Positronic's board in late December, the trained policy FLUX-mimic-x finished 2.90 tasks a minute, against 0.60 for GPT-6.3 Astra and 1.94 for a person operating the robot remotely <Cite id="phail-board-2026" />. That speed counts successful runs only, and the person's best run of each task. The board's estimated success rate, which adjusts for task difficulty, was 69.7% against 87.6% <Cite id="phail-method-2026" />. Agentic robotics explains [what happens when the scene keeps moving](/frontier/agentic-robotics/#moving-belt).
 
 ## Where does GPT-6.3 Astra fail?
 
 It often finishes a task once but not every time. In WEDex it finished 22 of 33 tasks at least once and 5 in all ten attempts. One of those five was correctly giving up on a ball that was not there <Cite id="wedex-2026" />.
 
-<AstraDexterousTasks className="my-6" />
-
 Every row below is GPT-6.3 Astra on a physical robot, with the tools in the first table.
 
 | Weak spot | What was measured |
 | --- | --- |
-| Using one object on another | No WEDex attempt got the key into the padlock. Estimated success was 39% on insertion steps and 83% on picking up <Cite id="wedex-2026" />. Poke & Wiggle's toolbox task: 0 of 90 <Cite id="poke-wiggle-astra-2026" /> |
+| Using one object on another | No WEDex attempt got the key fully into the padlock. Estimated success was 39% on insertion steps and 83% on picking up <Cite id="wedex-2026" />. Poke & Wiggle: 50% on opening a toolbox with a screwdriver <Cite id="poke-wiggle-astra-2026" /> |
+| Placing tools in a standing toolbox | Poke & Wiggle: 0 of 90 <Cite id="poke-wiggle-astra-2026" /> |
 | Short time limits | Stopped at 30 minutes instead of 40, WEDex success would fall from 45.2% to 28.8% <Cite id="wedex-2026" /> |
 | Unpracticed positions | Poke & Wiggle: 65% on demonstrated placements, 36% outside them <Cite id="poke-wiggle-astra-2026" /> |
 | Pushing and sliding | Positronic: 14 of 20 tasks; GPT-6.2 Astra did 19 <Cite id="positronic-astra-droid-2026" /> |
@@ -128,15 +133,15 @@ Every row below is GPT-6.3 Astra on a physical robot, with the tools in the firs
 
 It rarely claims a false success. In WEDex it was wrong in 5% of the attempts it declared done <Cite id="wedex-2026" />.
 
-Unsafe moves are a separate risk. In OpenAI's own alignment tests, which do not mention robots, it was more likely than GPT-6.2 Astra to go ahead without asking when permission was required <Cite id="gpt-63-astra-system-card-2026" />. Another team stopped physical tests of GPT-6 Astra after repeated unsafe actions damaged hardware; nobody was hurt <Cite id="unexpected-robot-policy-2026" />.
+Unsafe moves are a separate risk. In OpenAI's own alignment tests, which do not mention robots, it was more likely than GPT-6.2 Astra to go ahead without asking when permission was required. OpenAI found the two similar on most of those tests and described the regressions as low in severity <Cite id="gpt-63-astra-system-card-2026" />. Another team stopped physical tests of GPT-6 Astra after repeated unsafe actions, some of which damaged hardware; nobody was hurt <Cite id="unexpected-robot-policy-2026" />.
 
 ## Is GPT-6.3 Astra better than earlier versions and other models?
 
-It scored higher than GPT-6.2 Astra on seven of these eight tests, though not always by more than chance. A Claude model scored higher on two. GPT-6 Astra came out in September 2026 <Cite id="playground-gpt-6-astra-2026" /> and GPT-6.2 Astra in November <Cite id="playground-gpt-62-astra-2026" />. Tools and testers are those in the first table unless a row says otherwise.
+GPT-6.3 Astra scored higher than GPT-6.2 Astra on seven of these eight tests, though some of the gaps are small. Claude Fable 5.2 scored higher than both on Poke & Wiggle. Claude Opus 5.5 did on RUABench when the scene never waits, but with 2 successes in 73 attempts. GPT-6 Astra came out in September 2026 <Cite id="playground-gpt-6-astra-2026" /> and GPT-6.2 Astra in November <Cite id="playground-gpt-62-astra-2026" />. Tools and testers are those in the first table unless a row says otherwise.
 
 <ColumnComparison label="Compare Astra versions by" initial="GPT-6.3 Astra">
 
-| Test | GPT-6 Astra | GPT-6.2 Astra | GPT-6.3 Astra | Best model outside the Astra line |
+| Test | GPT-6 Astra | GPT-6.2 Astra | GPT-6.3 Astra | Best language model outside the Astra line |
 | --- | --- | --- | --- | --- |
 | Ember-0; physical, 449 to 480 scored attempts each <Cite id="playground-ember-2026" /> | 19.6% | 40.5% | 52.7% | GPT-6.1 Sol, 19.3% <Cite id="ember-0-leaderboard-2026" /> |
 | Poke & Wiggle; physical, 900 each | 34% <Cite id="poke-wiggle-gpt-6-astra-2026" /> | 39% | 56% | Claude Fable 5.2, 65% <Cite id="poke-wiggle-leaderboard-2026" /> |
@@ -145,11 +150,23 @@ It scored higher than GPT-6.2 Astra on seven of these eight tests, though not al
 | Six Easy Tasks; physical, each in its maker's own coding agent | Not listed | 0 of 36, in Ultrafast mode <Cite id="six-easy-tasks-2026" /> | 2 of 120 <Cite id="six-easy-astra-2026" /> | Claude Opus 5.6, 0.8% <Cite id="playground-six-easy-2026" /> |
 | AA-Robotics v0.1; physical, eight each, tools not disclosed for the later two | 69 points, in Codex <Cite id="aa-robotics-2026" /> | 79 points | 96 points <Cite id="aa-robotics-astra-2026" /> | GPT-6.2 Sol, 78 points <Cite id="playground-aa-robotics-2026" /> |
 | EFE-98; simulated, one attempt per test | 38.5%, on 96 matched tests | 76.5% | 86.7% | Claude Opus 5.6, 75.5% <Cite id="playground-efe-2026" /> |
-| RUABench; simulated, 73 setups, scene never waits | Not tested | 1.5% | 1.6% | Claude Opus 5.5, 2.7% <Cite id="ruabench-timing-2026" /> |
+| RUABench; simulated, scene waits; 1,095 each, but 73 for Claude | Not tested | 9.8% | 28.9% | Claude Opus 5.5, 11.0% (8 of 73) <Cite id="ruabench-timing-2026" /> |
+| RUABench; simulated, scene never waits; 1,095 each, but 73 for Claude | Not tested | 1.5% | 1.6% | Claude Opus 5.5, 2.7% (2 of 73) <Cite id="ruabench-timing-2026" /> |
 
 </ColumnComparison>
 
-WEDex's own test found that the gap between 35.5% and 45.2% could be chance, although the newer version completed more steps, 61.5% against 49.9% <Cite id="wedex-2026" />. Positronic also says chance can explain the gap between its two scores <Cite id="positronic-astra-droid-2026" />.
+The sources say this about four of the gaps between the two newest versions.
+
+| Gap, GPT-6.2 then GPT-6.3 Astra | What its source shows |
+| --- | --- |
+| WEDex: 35.5%, then 45.2% | The paper's own test says this could be chance. By the same test, the gap in steps completed, 49.9% then 61.5%, is unlikely to be chance <Cite id="wedex-2026" /> |
+| Everyday tasks: 115, then 113 of 147 | Positronic gives no test for these two counts <Cite id="positronic-astra-droid-2026" />. Its board, which counts more runs and adjusts for task difficulty, gave 81.0%, then 87.6% in late December <Cite id="phail-board-2026" />. That gap passed the board's test for ranking one model above another <Cite id="phail-method-2026" /> |
+| Six Easy Tasks: 0 of 36, then 2 of 120 | Robocurve gives a 95% range of 0.5% to 5.9% for the newer version <Cite id="six-easy-astra-2026" /> |
+| RUABench, scene never waits: 1.5%, then 1.6% | About 16, then 18 successes in 1,095 attempts <Cite id="ruabench-timing-2026" /> |
+
+WEDex also shows the change task by task.
+
+<AstraDexterousTasks className="my-6" />
 
 ## How can I try GPT-6.3 Astra on a robot?
 
