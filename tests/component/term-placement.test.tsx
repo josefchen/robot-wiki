@@ -32,8 +32,8 @@ afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 function mount() {
   render(<><header style={{ position: 'sticky', top: 0 }} /><Term {...props} /></>);
   const link = screen.getByRole('link');
-  const tip = screen.getByRole('tooltip');
-  return { link, tip };
+  // The definition is on the page only while it shows, so ask for it then.
+  return { link, get tip() { return screen.getByRole('tooltip'); } };
 }
 async function frame() {
   await act(async () => { await new Promise(resolve => requestAnimationFrame(resolve)); });
@@ -41,102 +41,113 @@ async function frame() {
 
 describe('Term placement lifecycle', () => {
   it('prefers above when the entire definition fits there', () => {
-    const { link, tip } = mount();
+    const term = mount();
+    const { link } = term;
     fireEvent.focus(link);
-    expect(parseFloat(tip.style.top)).toBe(-126);
+    expect(parseFloat(term.tip.style.top)).toBe(-126);
   });
 
   it('uses below rather than occluding the actual sticky header', () => {
     headerHeight = 100;
     anchor = box(100, 150, 60, 24);
-    const { link, tip } = mount();
+    const term = mount();
+    const { link } = term;
     fireEvent.mouseEnter(link);
-    expect(parseFloat(tip.style.top)).toBe(30);
+    expect(parseFloat(term.tip.style.top)).toBe(30);
   });
 
   it('clamps horizontally at both viewport edges', () => {
     anchor = box(340, 350, 30, 24);
-    const { link, tip } = mount();
+    const term = mount();
+    const { link } = term;
     fireEvent.focus(link);
-    expect(parseFloat(tip.style.marginLeft)).toBe(-233);
+    expect(parseFloat(term.tip.style.marginLeft)).toBe(-233);
   });
 
   it('keeps neither-side-fit content accessible in a keyboard-scrollable tooltip', () => {
     tipHeight = 900;
-    const { link, tip } = mount();
+    const term = mount();
+    const { link } = term;
     fireEvent.focus(link);
-    expect(parseFloat(tip.style.maxHeight)).toBeGreaterThan(0);
-    expect(parseFloat(tip.style.maxHeight)).toBeLessThan(812);
-    expect(tip).toHaveAttribute('tabindex', '0');
-    expect(tip).toHaveTextContent(props.definition);
-    expect(tip.style.overflowY).toBe('auto');
+    expect(parseFloat(term.tip.style.maxHeight)).toBeGreaterThan(0);
+    expect(parseFloat(term.tip.style.maxHeight)).toBeLessThan(812);
+    expect(term.tip).toHaveAttribute('tabindex', '0');
+    expect(term.tip).toHaveTextContent(props.definition);
+    expect(term.tip.style.overflowY).toBe('auto');
   });
 
   it('repositions on normal scroll while focus remains after mouse leave', async () => {
-    const { link, tip } = mount();
+    const term = mount();
+    const { link } = term;
     fireEvent.mouseEnter(link);
     fireEvent.focus(link);
     fireEvent.mouseLeave(link);
     anchor = box(100, 20, 60, 24);
     fireEvent.scroll(window);
     await frame();
-    expect(parseFloat(tip.style.top)).toBe(30);
+    expect(parseFloat(term.tip.style.top)).toBe(30);
   });
 
   it('repositions on window resize without another reveal', async () => {
-    const { link, tip } = mount();
+    const term = mount();
+    const { link } = term;
     fireEvent.focus(link);
     vi.stubGlobal('innerWidth', 320);
     fireEvent.resize(window);
     await frame();
-    expect(parseFloat(tip.style.marginLeft)).toBe(-48);
+    expect(parseFloat(term.tip.style.marginLeft)).toBe(-48);
   });
 
   it('remeasures a changed definition or sticky header through ResizeObserver', async () => {
-    const { link, tip } = mount();
+    const term = mount();
+    const { link } = term;
     fireEvent.focus(link);
     headerHeight = 300;
     act(() => resizeCallback([], {} as ResizeObserver));
     await frame();
-    expect(parseFloat(tip.style.top)).toBe(30);
+    expect(parseFloat(term.tip.style.top)).toBe(30);
   });
 
   it('does not remove positioning listeners when focus moves into an overflowing definition', async () => {
     tipHeight = 900;
-    const { link, tip } = mount();
+    const term = mount();
+    const { link } = term;
     fireEvent.focus(link);
-    fireEvent.blur(link, { relatedTarget: tip });
-    fireEvent.focus(tip, { relatedTarget: link });
+    fireEvent.blur(link, { relatedTarget: term.tip });
+    fireEvent.focus(term.tip, { relatedTarget: link });
     anchor = box(100, 20, 60, 24);
     fireEvent.scroll(window);
     await frame();
-    expect(parseFloat(tip.style.top)).toBe(30);
-    expect(tip).toHaveTextContent(props.definition);
+    expect(parseFloat(term.tip.style.top)).toBe(30);
+    expect(term.tip).toHaveTextContent(props.definition);
   });
   it('clamps a trigger near the left edge back into the viewport', () => {
     anchor = box(-10, 350, 60, 24);
-    const { link, tip } = mount();
+    const term = mount();
+    const { link } = term;
     fireEvent.focus(link);
-    expect(parseFloat(tip.style.marginLeft)).toBe(22);
+    expect(parseFloat(term.tip.style.marginLeft)).toBe(22);
   });
 
   it('keeps placement active after blur while the pointer still hovers', async () => {
-    const { link, tip } = mount();
+    const term = mount();
+    const { link } = term;
     fireEvent.mouseEnter(link);
     fireEvent.focus(link);
     fireEvent.blur(link);
     anchor = box(100, 20, 60, 24);
     fireEvent.scroll(window);
     await frame();
-    expect(parseFloat(tip.style.top)).toBe(30);
+    expect(parseFloat(term.tip.style.top)).toBe(30);
   });
 
   it('ignores a hidden sticky header', () => {
     headerHeight = 300;
-    const { link, tip } = mount();
+    const term = mount();
+    const { link } = term;
     document.querySelector('header')!.style.visibility = 'hidden';
     fireEvent.focus(link);
-    expect(parseFloat(tip.style.top)).toBe(-126);
+    expect(parseFloat(term.tip.style.top)).toBe(-126);
   });
 
   it('releases scroll and resize listeners when the term is no longer revealed', () => {

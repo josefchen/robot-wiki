@@ -1,6 +1,7 @@
 import { AuthorList } from '@/components/article/author-list';
 import { venueStatesYear } from '@/data/citations';
 import { ARTICLE_END_HEADINGS } from '@/lib/article-outline';
+import { referenceTitleId } from '@/lib/link-descriptions';
 import { referenceGroups } from '@/lib/reference-order';
 import type { ResolvedReference } from '@/lib/references';
 
@@ -114,6 +115,7 @@ function ReferenceEntry({
       <div className="min-w-0">
         <div className="font-sans leading-snug">
           <a
+            id={referenceTitleId(citation.id)}
             href={citation.url}
             target="_blank"
             rel="noopener noreferrer"

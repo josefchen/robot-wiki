@@ -5,11 +5,13 @@ import { notFound } from 'next/navigation';
 import { Breadcrumbs, breadcrumbJsonLd } from '@/components/article/breadcrumbs';
 import { Cite } from '@/components/ui/cite';
 import { IntentLink } from '@/components/ui/intent-link';
+import { LinkDescriptions } from '@/components/ui/link-descriptions';
 import { citationLabel, citationMeta, getCitation } from '@/data/citations';
 import { DOMAIN_META, DOMAINS, modulesByDomain } from '@/data/modules';
 import type { DomainCitedText, DomainEvidenceRow, Domain } from '@/data/modules';
 import { materialAttributes } from '@/lib/site-materials';
 import { relatedTitle } from '@/lib/domain-hub';
+import { citationDescriptionId } from '@/lib/link-descriptions';
 import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
 import {
   domainCollectionJsonLd,
@@ -37,7 +39,10 @@ function asDomain(value: string): Domain | null {
 
 type Params = Promise<{ domain: string }>;
 
-/** A hub page has no References list, so the citation is its author-year label only. */
+/**
+ * A hub page has no References list, so the citation is its author-year
+ * label, described by a hidden line at the end of the page.
+ */
 function SourceCite({ id }: { id: string }) {
   const citation = getCitation(id);
   if (!citation) throw new Error(`a domain hub cites ${id}, which data/citations.ts does not hold`);
@@ -47,7 +52,7 @@ function SourceCite({ id }: { id: string }) {
       href={citation.url}
       label={citationLabel(citation)}
       title={citation.title}
-      meta={citationMeta(citation)}
+      describedBy={citationDescriptionId(id)}
     />
   );
 }
@@ -157,6 +162,9 @@ export default async function DomainLandingPage({
   if (meta.furtherReading && !furtherReading) {
     throw new Error(`${domain} recommends ${meta.furtherReading}, which data/citations.ts does not hold`);
   }
+
+  const cited = [meta.fact, ...(meta.evidence ?? []).flatMap((row) => [row.scale, row.record])];
+  const citedIds = [...new Set(cited.flatMap((text) => (text ? [text.citationId] : [])))];
 
   return (
     <div className="sheet sheet-masthead">
@@ -292,6 +300,14 @@ export default async function DomainLandingPage({
           ))}
         </ol>
       </div>
+      <LinkDescriptions
+        entries={citedIds.flatMap((id) => {
+          const citation = getCitation(id);
+          return citation
+            ? [{ id: citationDescriptionId(id), text: `${citation.title}. ${citationMeta(citation)}.` }]
+            : [];
+        })}
+      />
     </div>
   );
 }
