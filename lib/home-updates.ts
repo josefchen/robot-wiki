@@ -88,10 +88,11 @@ export function latestChanges(
           date: noted?.date ?? day,
           ...(noted ? { note: noted.note } : {}),
         } satisfies LatestChange,
-        // On one day the later change leads, noted or not, so a note never
-        // pushes a newer change off the list. Changes git stamps with the
-        // same second keep the editor's order. A note dated after git's day
-        // sorts as the end of its own day.
+        // The newest day leads. Within a day the changes the editor named
+        // come first, so an edit to one link across many guides never pushes
+        // a new guide off the list, and then the later change leads. Changes
+        // git stamps with the same second keep the editor's order. A note
+        // dated after git's day sorts as the end of its own day.
         rank: noted ? updates.indexOf(noted) : Number.POSITIVE_INFINITY,
         order: noted && noted.date > day ? Date.parse(`${noted.date}T23:59:59Z`) : Date.parse(at),
       };
@@ -99,6 +100,7 @@ export function latestChanges(
     .sort(
       (left, right) =>
         right.change.date.localeCompare(left.change.date) ||
+        Number(Boolean(right.change.note)) - Number(Boolean(left.change.note)) ||
         right.order - left.order ||
         (left.rank === right.rank ? 0 : left.rank < right.rank ? -1 : 1) ||
         `${left.change.domain}/${left.change.slug}`.localeCompare(`${right.change.domain}/${right.change.slug}`),

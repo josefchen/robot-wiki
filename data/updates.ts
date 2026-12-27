@@ -20,6 +20,7 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-27', domain: 'data-hardware', slug: 'actuators-and-motors', note: 'Corrects the walking speed that safe distances assume.' },
   { date: '2026-12-27', domain: 'data-hardware', slug: 'robot-data-formats', note: 'New guide to choosing a robot data format.' },
   { date: '2026-12-27', domain: 'adjacent', slug: 'collaborative-robots', note: 'New guide to cobots: force limits, prices and sales.' },
   { date: '2026-12-27', domain: 'frontier', slug: 'robotics-in-2026', note: 'What robots did in 2026, and which promises slipped.' },
