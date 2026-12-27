@@ -40,6 +40,7 @@ import { WORLD_ACTION_PLAN_DESCRIPTION } from './world-action-plan-times.ts';
 import { SIMULATED_AGAINST_PHYSICAL_DESCRIPTION } from './simulated-against-physical.ts';
 import { HOME_SHIPMENTS_DESCRIPTION } from './home-robot-shipments.ts';
 import { COBOT_CONTACT_SPEED_DESCRIPTION } from './cobot-contact-speed.ts';
+import { GROWTH_DESCRIPTION } from './robotics-growth-2026.ts';
 import { DATA_PRICE_LADDER_DESCRIPTION } from './data-price-ladder.ts';
 import { SURGICAL_AUTONOMY_DESCRIPTION } from './surgical-autonomy-ladder.ts';
 import { UNDERWATER_LINK_DESCRIPTION } from './underwater-link-times.ts';
@@ -379,6 +380,13 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     route: '/adjacent/collaborative-robots/',
     quantityNames: ['formula speed', 'moving weight'],
     text: COBOT_CONTACT_SPEED_DESCRIPTION,
+  },
+  {
+    component: 'RoboticsGrowth2026',
+    file: 'components/interactive/robotics-growth-2026.tsx',
+    route: '/frontier/robotics-in-2026/',
+    quantityNames: ['growth', 'count'],
+    text: GROWTH_DESCRIPTION,
   },
   {
     component: 'UmiCollectionRates',

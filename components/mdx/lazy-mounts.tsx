@@ -349,6 +349,9 @@ export const SimulatedAgainstPhysical = dynamic(() =>
 export const HomeRobotShipments = dynamic(() =>
   import('@/components/interactive/home-robot-shipments').then((m) => m.HomeRobotShipments),
 );
+export const RoboticsGrowth2026 = dynamic(() =>
+  import('@/components/interactive/robotics-growth-2026').then((m) => m.RoboticsGrowth2026),
+);
 export const CobotContactSpeed = dynamic(() =>
   import('@/components/interactive/cobot-contact-speed').then((m) => m.CobotContactSpeed),
 );

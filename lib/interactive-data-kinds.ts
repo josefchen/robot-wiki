@@ -589,6 +589,10 @@ export const INTERACTIVE_DATA_CLASSIFICATION: Record<string, InteractiveDataSpec
     // Home cleaning robots shipped in 2025 by kind, from IDC's March 2026 post; the part it does not itemize is a subtraction.
     kind: 'source-data',
   },
+  'interactive:RoboticsGrowth2026': {
+    // Seven counts at two dates, one counter each; three earlier counts are worked out from a stated growth rate.
+    kind: 'source-data',
+  },
   'interactive:UmiCollectionRates': {
     // Demonstrations per hour on the UMI project site: bare hand 231, UMI gripper 111, spacemouse 35.
     kind: 'source-data',

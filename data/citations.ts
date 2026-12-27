@@ -71,6 +71,7 @@ import { ADDITIONS as DEC24_GUIDES_ADDITIONS } from './citation-additions/dec24-
 import { ADDITIONS as DEC25_CORRECTIONS_ADDITIONS } from './citation-additions/dec25-corrections.ts';
 import { ADDITIONS as DEC27_ROBOT_DATA_FORMATS_ADDITIONS } from './citation-additions/dec27-robot-data-formats.ts';
 import { ADDITIONS as DEC27_COBOTS_ADDITIONS } from './citation-additions/dec27-cobots.ts';
+import { ADDITIONS as DEC27_ROBOTICS_2026_ADDITIONS } from './citation-additions/dec27-robotics-2026.ts';
 
 export type { Citation } from './schemas/citation.ts';
 
@@ -23791,6 +23792,7 @@ export const CITATIONS: Citation[] = [
   ...DEC25_CORRECTIONS_ADDITIONS,
   ...DEC27_ROBOT_DATA_FORMATS_ADDITIONS,
   ...DEC27_COBOTS_ADDITIONS,
+  ...DEC27_ROBOTICS_2026_ADDITIONS,
 ];
 
 const BY_ID = new Map(CITATIONS.map((c) => [c.id, c]));
@@ -23815,6 +23817,7 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['California Occupational Safety and Health Standards Board', 'Cal/OSHA Standards Board'],
   ['Carbon Robotics', 'Carbon Robotics'],
   ['Construction Robotics', 'Construction Robotics'],
+  ['Churchill Capital Corp XI', 'Churchill Capital XI'],
   ['Country Garden Holdings', 'Country Garden'],
   ['Doosan Robotics', 'Doosan Robotics'],
   ['Dusty Robotics', 'Dusty Robotics'],
@@ -23848,6 +23851,8 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['MLL Lab', 'MLL Lab'],
   ['Meta FAIR', 'Meta FAIR'],
   ['Human Motion Data', 'Human Motion Data'],
+  ['Ministry of Commerce of China', 'MOFCOM'],
+  ['Ministry of Defence of Ukraine', 'Ukraine MoD'],
   ['Ministry of Industry and Information Technology', 'MIIT'],
   ['Ego4D Consortium', 'Ego4D'],
   ['Ego-Exo4D Consortium', 'Ego-Exo4D'],

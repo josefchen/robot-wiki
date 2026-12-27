@@ -73,6 +73,7 @@ import {
   WorldActionPlanTimes as LazyWorldActionPlanTimes,
   SimulatedAgainstPhysical as LazySimulatedAgainstPhysical,
   HomeRobotShipments as LazyHomeRobotShipments,
+  RoboticsGrowth2026 as LazyRoboticsGrowth2026,
   CobotContactSpeed as LazyCobotContactSpeed,
   GripperFamilies as LazyGripperFamilies,
   UmiCollectionRates as LazyUmiCollectionRates,
@@ -249,6 +250,7 @@ export const PolicyPlanTimes = withCitationRecords('PolicyPlanTimes', LazyPolicy
 export const WorldActionPlanTimes = withCitationRecords('WorldActionPlanTimes', LazyWorldActionPlanTimes);
 export const SimulatedAgainstPhysical = withCitationRecords('SimulatedAgainstPhysical', LazySimulatedAgainstPhysical);
 export const HomeRobotShipments = withCitationRecords('HomeRobotShipments', LazyHomeRobotShipments);
+export const RoboticsGrowth2026 = withCitationRecords('RoboticsGrowth2026', LazyRoboticsGrowth2026);
 export const CobotContactSpeed = withCitationRecords('CobotContactSpeed', LazyCobotContactSpeed);
 export const GripperFamilies = withCitationRecords('GripperFamilies', LazyGripperFamilies);
 export const UmiCollectionRates = withCitationRecords('UmiCollectionRates', LazyUmiCollectionRates);
