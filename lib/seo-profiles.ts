@@ -143,6 +143,12 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     description: 'Robot simulators compared: what MuJoCo, Isaac Lab, Newton and others compute, what they are used for, and where contact modeling limits them.',
     queries: ['robot simulator', 'mujoco vs isaac lab', 'physics simulator for robotics'],
   },
+  '/rl-sim2real/isaac-lab/': {
+    title: 'Isaac Lab 3.1: Requirements, Speed and Limits',
+    headTerm: 'Isaac Lab',
+    description: 'Isaac Lab trains robot policies in thousands of simulated copies. How it differs from Isaac Sim and MuJoCo, what 3.1 changes, and what it needs.',
+    queries: ['isaac lab', 'isaac lab vs mujoco', 'isaac lab vs isaac sim', 'isaac lab requirements', 'isaac lab 3.1'],
+  },
   '/classical/slam-and-localization/': {
     title: 'SLAM and Localization: How Robots Map and Track',
     headTerm: 'SLAM',

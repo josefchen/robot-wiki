@@ -493,6 +493,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'MuJoCo, Isaac Lab, Newton and others, and where contact limits them.',
   ],
   [
+    'rl-sim2real',
+    'isaac-lab',
+    'Isaac Lab',
+    'What NVIDIA changed in version 3.1, and what hardware it needs.',
+  ],
+  [
     'world-models',
     'taxonomy',
     'What Is a World Model?',
@@ -885,6 +891,7 @@ const PUBLISHED = new Set([
   'rl-sim2real/why-rl-locomotion',
   'rl-sim2real/offline-rl',
   'rl-sim2real/robot-simulators',
+  'rl-sim2real/isaac-lab',
   'world-models/taxonomy',
   'world-models/latent-dynamics',
   'world-models/generative-video',

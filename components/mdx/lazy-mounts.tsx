@@ -349,6 +349,9 @@ export const SimulatedAgainstPhysical = dynamic(() =>
 export const AstraDexterousTasks = dynamic(() =>
   import('@/components/interactive/astra-dexterous-tasks').then((m) => m.AstraDexterousTasks),
 );
+export const NewtonSpeedByTask = dynamic(() =>
+  import('@/components/interactive/newton-speed-by-task').then((m) => m.NewtonSpeedByTask),
+);
 export const HomeRobotShipments = dynamic(() =>
   import('@/components/interactive/home-robot-shipments').then((m) => m.HomeRobotShipments),
 );
