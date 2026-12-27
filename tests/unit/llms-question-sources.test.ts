@@ -105,7 +105,7 @@ describe('question sources in llms-full.txt', () => {
     expect(block).toContain('https://www.ay-robots.com/data-sourcing');
     expect(block).toContain('https://www.ay-robots.com/compute-for-data');
     expect(block).not.toContain('Robotics Data is a Broken Business');
-    const source = market.source.replace('<Cite id="roboticscenter-seller-terms" />', '');
+    const source = market.source.replaceAll('<Cite id="roboticscenter-seller-terms" />', '');
     expect(() => buildLlmsFullTxt({ ...input, articles: [{ ...market, source }] })).toThrow(/question source .* missing from/);
   });
 
