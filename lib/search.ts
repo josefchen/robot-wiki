@@ -649,6 +649,19 @@ async function partialQuestionHits(lookup: PagefindLookup, terms: string[]): Pro
     .map(({ hit }) => hit);
 }
 
+/**
+ * The topic of a query that also names a kind of page: “kinematics
+ * explained”, “introduction to SLAM”. Returns the query unchanged when it
+ * names no kind of page, or when only “robot” or “robotics” would be left.
+ */
+export function topicWithoutPageKind(query: string): string {
+  const topic = query.trim()
+    .replace(/^(?:an? )?(?:introduction|intro|guide|tutorial) (?:to|on|for) /iu, '')
+    .replace(/ (?:tutorials?|guides?|explained|explanation|overview|basics|introduction|intro|for beginners)[?？.!]?$/iu, '')
+    .trim();
+  return !topic || /^robot(?:s|ics?)?$/iu.test(topic) ? query : topic;
+}
+
 export async function searchPagefind(lookup: PagefindLookup, input: string): Promise<SearchHit[]> {
   const query = wikiSearchSubject(input);
   // The arm's published name is SO-100. A bare “SO 100” would otherwise match
@@ -677,6 +690,14 @@ export async function searchPagefind(lookup: PagefindLookup, input: string): Pro
     if (expanded !== query) {
       strict = await toSearchHits(await lookup(expanded), expanded, RESULT_LIMIT, /\bsim[\s\p{Pd}]+to[\s\p{Pd}]+real\b/iu);
     }
+  }
+  // “Diffusion policy tutorial” asks for the page on diffusion policy, which
+  // may never say “tutorial”. Pages named for the topic come first.
+  const named = topicWithoutPageKind(topic);
+  if (named !== topic) {
+    const pages = (await toSearchHits(await lookup(named), named)).filter(hit => titleWeight(named, hit.title) >= 2);
+    const first = new Set(pages.map(hit => hit.url));
+    strict = [...pages, ...strict.filter(hit => !first.has(hit.url))].slice(0, RESULT_LIMIT);
   }
   // A domain's first sentence can directly define the entire subject.
   // Don't reduce longer questions to a partial keyword match.
