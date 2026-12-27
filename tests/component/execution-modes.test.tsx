@@ -70,12 +70,16 @@ describe('ExecutionModes', () => {
     );
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Chunk hand-off');
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      'blends over five ticks',
+      'The blend is simpler than real-time chunking, which generates the new plan to fit moves under way.',
+    );
+    // The dials are small on a phone, so the readout says each outcome in words.
+    expect(container.querySelector('[data-readout]')).toHaveTextContent(
+      'Wait: at rest for 200 milliseconds. Switch: speed jumps by 0.95. Blend: by 0.18.',
     );
     expect(screen.getByRole('button', { name: '0.2 second' })).toHaveAttribute('aria-pressed', 'true');
     const notes = container.querySelectorAll('[data-figure-annotation]');
     expect(notes).toHaveLength(1);
-    expect(notes[0].textContent).toBe('All three request a plan at tick 8. The reply is usable at tick 18.');
+    expect(notes[0].textContent).toBe('All three request a plan at move 8. The reply is usable at move 18.');
     expect(container.querySelector('[data-em-stopped]')).not.toBeNull();
     const adjust = container.querySelector('details[data-figure-fold="adjust"]')!;
     expect(adjust).toContainElement(slider());
@@ -97,7 +101,7 @@ describe('ExecutionModes', () => {
       expect(new Set(cells).size).toBe(1);
     }
     expect(container.querySelector('[data-em-stopped]')).toBeNull();
-    expect(container.querySelector('[data-figure-annotation]')?.textContent).toContain('reply is usable at tick 8');
+    expect(container.querySelector('[data-figure-annotation]')?.textContent).toContain('reply is usable at move 8');
   });
 
   it('at zero delay all three toy modes stay within the proxy limit', () => {

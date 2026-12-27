@@ -265,7 +265,7 @@ export const ORIGINAL_SCHEMATICS: Readonly<Record<string, OriginalSchematic>> = 
     kicker: 'Temporal ensembling',
     heading: 'The oldest plan has the most influence',
     caption:
-      'The gripper follows the blue arrow. It combines three predictions for the same instant.',
+      'Drawn with steep weights to show the difference. ACT’s own setting counts these three plans almost equally.',
     method: (
       <>
         <p>

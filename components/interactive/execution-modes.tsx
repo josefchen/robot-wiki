@@ -62,8 +62,8 @@ import {
  * handoff-track.ts). Three trolleys run the same plan side by side; at the
  * gate the new plan arrives late and each lane hands it over its own way:
  * pause (synchronous: stop, wait, restart), lurch (naive switch: jump to
- * the new speed at once) and blend (real-time chunking: keep the
- * in-flight moves, then ease over). A pendulum gauge on each trolley swings
+ * the new speed at once) and blend (ease over five ticks). The blend is a
+ * stand-in for real-time chunking, and the caption says how that differs. A pendulum gauge on each trolley swings
  * with the speed step of each tick, and its drag pointer keeps the largest
  * step against the 0.30 limit marks. The still pose is the end of the run;
  * "Run the track" plays it ten times slower than the robot. The figure
@@ -208,7 +208,7 @@ export function ExecutionModes({ className }: { className?: string }) {
       }
       if (phaseRef.current) {
         const step = Math.min(lastTick, Math.floor(t));
-        phaseRef.current.textContent = t >= lastTick ? '' : `tick ${step} · ${step < HANDOFF_TICK ? 'before request' : step < arrival ? 'waiting for reply' : 'reply available'} · `;
+        phaseRef.current.textContent = t >= lastTick ? '' : `move ${step} · ${step < HANDOFF_TICK ? 'before request' : step < arrival ? 'waiting for reply' : 'reply available'} · `;
       }
     };
     const loop = (now: number) => {
@@ -384,14 +384,14 @@ export function ExecutionModes({ className }: { className?: string }) {
       stage={
         <AnatomyStage
           viewWidth={TRACK_WIDTH}
-          hint="From back to front, the trolleys wait, switch and blend. The red mark shows a speed change over 0.30 model units in one tick."
+          hint="From back to front, the trolleys wait, switch and blend. A red mark means a jump of more than 0.30, in the drawing's own units."
           readout={<><LiveReadoutText ref={phaseRef} data-em-phase="" />
-            Time at rest {deadMs} milliseconds · largest speed change at a switch {naivePeak.toFixed(2)} · with a blend {rtcPeak.toFixed(2)}
+            Wait: at rest for {deadMs} milliseconds. Switch: speed jumps by {naivePeak.toFixed(2)}. Blend: by {rtcPeak.toFixed(2)}.
           </>}
           data-testid="em-stage-frame"
         >
           <p className="mb-3 font-sans text-base leading-normal text-text" data-figure-annotation="">
-            All three request a plan at tick {HANDOFF_TICK}. <strong>The reply is usable at tick {arrival}.</strong>
+            All three request a plan at move {HANDOFF_TICK}. <strong>The reply is usable at move {arrival}.</strong>
           </p>
           <IsoFigure width={TRACK_WIDTH} height={TRACK_HEIGHT} label={trackLabel} describedBy={descriptionId}>
             <g key={running ? 'running' : 'rest'}>
@@ -421,11 +421,11 @@ export function ExecutionModes({ className }: { className?: string }) {
           </IsoFigure>
         </AnatomyStage>
       }
-      caption="Two trolleys keep moving on the old plan until the reply arrives. One switches immediately and the other blends over five ticks."
+      caption="Waiting stops the robot and switching jolts it. The blend is simpler than real-time chunking, which generates the new plan to fit moves under way."
       method={
         <>
           <p data-testid="execution-assumption-note">
-            Each tick takes 20 ms. The waiting trolley slows over four ticks before requesting the plan, then restarts from rest.
+            Each tick is one move and takes 20 ms. The waiting trolley slows over four ticks before requesting the plan, then restarts from rest.
             The two moving trolleys follow the same old command until the first tick at or after the reply.
             This example gives the new command a bigger offset at longer delays. The speed units and the 0.30 gauge mark belong to the drawing.
             Real-time chunking keeps already committed actions and generates the rest of the plan by inpainting.

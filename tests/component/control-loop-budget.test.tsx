@@ -1,184 +1,114 @@
-import { fireEvent, render, screen } from '@testing-library/react';
-import { seriesEncodingViolations, seriesEncodings } from '../helpers/series-encoding';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { JSDOM } from 'jsdom';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { ControlLoopBudget } from '@/components/interactive/control-loop-budget';
+import { ControlLoopBudget, chunkBudget, movesDuringWait } from '@/components/interactive/control-loop-budget';
+import { CHART_DESCRIPTIONS } from '@/lib/chart-descriptions';
+import { mainViewSymbolHits } from '@/lib/figure-main-view';
+import { formatViolation, inspectFigureDocument } from '@/lib/figure-system-check';
+import { seriesEncodingViolations, seriesEncodings } from '../helpers/series-encoding';
 
-function slider() {
-  return screen.getByRole('slider', { name: /model size/i });
-}
+const readout = (root: HTMLElement) => root.querySelector('[data-figure-readout]');
+const cells = (root: HTMLElement, series: string, role: string) =>
+  root.querySelectorAll(`[data-series="${series}"] rect[data-chart-role="${role}"]`);
 
-function verdict() {
-  return screen.getByTestId('verdict-readout');
-}
-
-describe('ControlLoopBudget', () => {
-  it('keeps the model-size slider, readouts, cited latencies and reset in Adjust more', () => {
-    const { container } = render(<ControlLoopBudget />);
-    const adjust = container.querySelector('details[data-figure-fold="adjust"]')!;
-    expect(slider()).toHaveAttribute('aria-label');
-    expect(adjust).toContainElement(slider());
-    expect(adjust).toContainElement(screen.getByTestId('latency-readout'));
-    expect(adjust).toContainElement(screen.getByTestId('hz-readout'));
-    expect(adjust).toContainElement(verdict());
-    expect(adjust).toContainElement(screen.getByTestId('ref-rtc-mobile'));
-    expect(adjust).toContainElement(screen.getByRole('button', { name: /reset/i }));
-    expect(container.querySelector('[data-figure-fold="method"]')).toHaveTextContent(
-      /20 ms budget/i,
-    );
+describe('the queue rule', () => {
+  it('multiplies delay by control rate and rounds up to a whole move', () => {
+    expect(movesDuringWait(0.2, 50)).toBe(10);
+    expect(movesDuringWait(0.2, 30)).toBe(6);
+    expect(movesDuringWait(0.25, 50)).toBe(13);
+    expect(movesDuringWait(0.05257, 50)).toBe(3);
+    // 0.07 * 100 is 7.000000000000001 in floating point.
+    expect(movesDuringWait(0.07, 100)).toBe(7);
   });
 
-  it('leads with the takeaway, two computer presets and the beats', () => {
-    const { container } = render(<ControlLoopBudget />);
-    expect(container.querySelector('[data-figure-title]')).toHaveTextContent(
-      'One prediction takes 2.6 times the command interval',
-    );
-    expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('Control-loop budget');
-    expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      'The arm repeats its last command between predictions.',
-    );
-    expect(screen.getByRole('button', { name: "Robot's own computer" })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-    expect(screen.getByTestId('control-time-comparison')).toHaveTextContent('This illustration uses one command per prediction. Each prediction takes 52.6 milliseconds. Commands go out every 20 milliseconds.');
-    const timingBasis = screen.getByText(/Computer timings are predictions from VLA-Perf, a robot timing study/);
-    expect(timingBasis.closest('details')).toBeNull();
-    expect(timingBasis).toHaveTextContent('values for other model sizes are illustrative.');
-    // The beat feeder: 52.57 ms is 2.6 beats a stroke, so about 2 pockets in 5 carry a fresh order.
-    const drawing = screen.getByRole('img', { name: /beat feeder/i });
-    expect(drawing).toHaveAccessibleDescription(/takes 2\.6 beats to stamp each token/);
-    expect(drawing).toHaveAccessibleDescription(/Of the 11 pockets past the feeler, 4 hold a token: 19 of every 50 beats get a fresh order\./);
-    expect(container.querySelectorAll('[data-testid="wheel-tokens"] [data-pocket]')).toHaveLength(20);
-    expect(container.querySelectorAll('[data-testid="wheel-tokens"] [data-pocket]:not([display="none"])')).toHaveLength(4);
-    expect(container.querySelector('[data-readout]')).toHaveTextContent('This beat: fresh order · 19 of 50 beats a second get one');
-    expect(container.querySelector('[data-anatomy-hint]')).toHaveTextContent('the blue feeler drops in and the arm reuses its last order');
-    expect(container.querySelectorAll('.iso-solid[data-lit]').length).toBeGreaterThan(0);
-    expect(container.querySelector('[data-testid="feeler"]')!.querySelectorAll('.iso-solid[data-lit]')).toHaveLength(
-      container.querySelectorAll('.iso-solid[data-lit]').length,
-    );
-  });
-
-  it('the data-centre preset shows the cited H100 prediction inside one beat', async () => {
-    const user = userEvent.setup();
-    const { container } = render(<ControlLoopBudget />);
-    await user.click(screen.getByRole('button', { name: 'Data-center computer' }));
-    expect(screen.getByRole('img', { name: /beat feeder/i })).toHaveAccessibleDescription(
-      /Of the 11 pockets past the feeler, 11 hold a token: 50 of every 50 beats get a fresh order\./,
-    );
-    expect(container.querySelector('[data-readout]')).toHaveTextContent('50 of 50 beats a second get one');
-    expect(verdict()).toHaveTextContent('closes at 50 Hz');
-    expect(screen.getByTestId('control-time-comparison')).toHaveTextContent('Each prediction takes 6.2 milliseconds. Commands go out every 20 milliseconds.');
-    expect(container.querySelector('[data-figure-caption]')).toHaveTextContent('The computer finishes by the next controller tick.');
-    expect(screen.getByTestId('hz-readout')).toHaveTextContent('163 Hz');
-    // The slider still shows the robot's own computer on the teaching curve.
-    expect(screen.getByTestId('latency-readout')).toHaveTextContent('52.6 ms');
-    await user.click(screen.getByRole('button', { name: /reset/i }));
-    expect(container.querySelector('[data-readout]')).toHaveTextContent('19 of 50 beats a second get one');
-  });
-
-  it('defaults to the π0 anchor: 3.0B at 52.6 ms, missing the 50 Hz loop', () => {
-    render(<ControlLoopBudget />);
-    expect(slider()).toHaveValue('3');
-    expect(screen.getByTestId('latency-readout')).toHaveTextContent('52.6 ms');
-    expect(screen.getByTestId('hz-readout')).toHaveTextContent('19 Hz');
-    expect(verdict()).toHaveTextContent(/does not close/i);
-  });
-
-  it('closes the loop at small model sizes', () => {
-    render(<ControlLoopBudget />);
-    fireEvent.change(slider(), { target: { value: '0.5' } });
-    expect(screen.getByTestId('latency-readout')).toHaveTextContent('8.8 ms');
-    expect(verdict()).toHaveTextContent(/closes/i);
-  });
-
-  it('misses the loop badly at the π0-L end of the slider', () => {
-    const { container } = render(<ControlLoopBudget />);
-    fireEvent.change(slider(), { target: { value: '9.1' } });
-    expect(screen.getByTestId('latency-readout')).toHaveTextContent('256.4 ms');
-    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('One prediction takes 12.8 times the command interval');
-    expect(verdict()).toHaveTextContent(/does not close/i);
-    expect(screen.getByTestId('missed-readout')).toHaveTextContent('12');
-  });
-
-  it('names the slider by its visible label and says the latency in its value text', () => {
-    render(<ControlLoopBudget />);
-    expect(slider().getAttribute('aria-label')).toMatch(/^Model size on the robot's own computer, teaching curve/);
-    expect(slider()).toHaveAttribute('aria-valuetext', '3.0 billion parameters, 52.6 ms per inference');
-    fireEvent.change(slider(), { target: { value: '9.1' } });
-    const latency = screen.getByTestId('latency-readout').textContent ?? '';
-    expect(latency).toBe('256.4 ms');
-    expect(slider()).toHaveAttribute('aria-valuetext', `9.1 billion parameters, ${latency} per inference`);
-  });
-
-  it('shows the sourced reference latencies', () => {
-    render(<ControlLoopBudget />);
-    expect(screen.getByTestId('ref-pi06-h100')).toHaveTextContent('63 ms');
-    expect(screen.getByTestId('ref-rtc-mobile')).toHaveTextContent('138.98 ms');
-    expect(screen.getByTestId('ref-rtc-static')).toHaveTextContent('108.76 ms');
-    expect(screen.getByTestId('ref-pi07-tolerance')).toHaveTextContent(
-      '240 ms',
-    );
-  });
-
-  it('distinguishes roofline predictions, hypothetical models, and the teaching coordinate', () => {
-    render(<ControlLoopBudget />);
-    const note = screen.getByTestId('model-assumption-note');
-    expect(note).toHaveTextContent(/illustrative teaching model/i);
-    expect(note).toHaveTextContent(/not hardware profiling/i);
-    expect(note).toHaveTextContent(/2.7B π0/);
-    expect(note).toHaveTextContent(/hypothetical 9.1B π0-L/);
-    expect(note).toHaveTextContent(/deliberately places the first reference at 3.0B/);
-    const method = screen.getByTestId('model-assumption-note').closest('[data-figure-fold="method"]')!;
-    expect(method).toHaveTextContent('π0 reference (modeled)');
-    expect(method).toHaveTextContent('π0-L hypothetical');
-    expect(screen.queryByText(/^π0(?:-L)? .*measured$/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/reciprocal inference rate, not robot Hz/i)).toBeInTheDocument();
-  });
-
-  it('reset restores the default state', async () => {
-    const user = userEvent.setup();
-    render(<ControlLoopBudget />);
-    fireEvent.change(slider(), { target: { value: '9.1' } });
-    await user.click(screen.getByRole('button', { name: /reset/i }));
-    expect(slider()).toHaveValue('3');
-    expect(screen.getByTestId('latency-readout')).toHaveTextContent('52.6 ms');
-  });
-
-  it('honors a custom initial model size', () => {
-    render(<ControlLoopBudget defaultParamsB={1.1} />);
-    expect(slider()).toHaveValue('1.1');
-    expect(screen.getByTestId('params-readout')).toHaveTextContent(
-      '1.1B params',
-    );
-    expect(screen.getByTestId('latency-readout')).toHaveTextContent('19.3 ms');
-    expect(screen.getByTestId('hz-readout')).toHaveTextContent('52 Hz');
-    expect(verdict()).toHaveTextContent(/closes/i);
-  });
-
-  it('reset returns to the custom initial size, not the stock default', async () => {
-    const user = userEvent.setup();
-    render(<ControlLoopBudget defaultParamsB={1.1} />);
-    fireEvent.change(slider(), { target: { value: '9.1' } });
-    await user.click(screen.getByRole('button', { name: /reset/i }));
-    expect(slider()).toHaveValue('1.1');
-    expect(screen.getByTestId('latency-readout')).toHaveTextContent('19.3 ms');
-  });
-
-  it('syncs a changed initial prop to state during render', () => {
-    const { rerender } = render(<ControlLoopBudget defaultParamsB={1.1} />);
-    expect(slider()).toHaveValue('1.1');
-    rerender(<ControlLoopBudget defaultParamsB={3} />);
-    expect(slider()).toHaveValue('3');
-    expect(screen.getByTestId('latency-readout')).toHaveTextContent('52.6 ms');
+  it('keeps the arm moving only while the delay is half the chunk or less', () => {
+    expect(chunkBudget(0.2, 50, 50)).toEqual({ wait: 10, fresh: 40, keepsMoving: true });
+    expect(chunkBudget(0.5, 50, 50)).toEqual({ wait: 25, fresh: 25, keepsMoving: true });
+    expect(chunkBudget(0.52, 50, 50)).toEqual({ wait: 26, fresh: 24, keepsMoving: false });
+    expect(chunkBudget(1, 10, 50)).toEqual({ wait: 50, fresh: 0, keepsMoving: false });
   });
 });
 
-describe('ControlLoopBudget series encoding', () => {
-  it('draws a machine, not plotted series, so it has no series to name', () => {
+describe('ControlLoopBudget', () => {
+  it('opens on 0.2 second against a 50-move chunk, with one cell a move', () => {
     const { container } = render(<ControlLoopBudget />);
-    expect(Object.keys(seriesEncodings(container))).toEqual([]);
-    expect(container.querySelector('[data-series-labelled]')).toBeNull();
+    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('A 0.2-second prediction uses 10 of 50 moves');
+    expect(readout(container)).toHaveTextContent(
+      'The arm plays 10 moves while the model works. The next chunk then has 40 fresh moves, enough to cover another wait.',
+    );
+    expect(cells(container, 'this-chunk', 'measurement')).toHaveLength(40);
+    expect(cells(container, 'this-chunk', 'highlight')).toHaveLength(10);
+    expect(cells(container, 'next-chunk', 'reference')).toHaveLength(10);
+    expect(cells(container, 'next-chunk', 'measurement')).toHaveLength(40);
+    expect(screen.getByRole('button', { name: '0.2 second' })).toHaveAttribute('aria-pressed', 'true');
+    expect(container.querySelector('[data-chart-description]')).toHaveTextContent(
+      CHART_DESCRIPTIONS.find((entry) => entry.component === 'ControlLoopBudget')!.text,
+    );
+  });
+
+  it('says that the arm stops once a prediction takes more than half the chunk', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<ControlLoopBudget />);
+    await user.click(screen.getByRole('button', { name: '0.6 second' }));
+    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('A 0.6-second prediction is too slow for 50 moves');
+    expect(readout(container)).toHaveTextContent('The next chunk then has only 20 fresh moves, so the arm stops to wait.');
+    await user.click(screen.getByRole('button', { name: '0.05 second' }));
+    expect(readout(container)).toHaveTextContent('The arm plays 3 moves while the model works. The next chunk then has 47 fresh moves');
+  });
+
+  it('keeps the three sliders and reset in Adjust more', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<ControlLoopBudget />);
+    const adjust = container.querySelector('details[data-figure-fold="adjust"]') as HTMLElement;
+    const field = (name: RegExp) => within(adjust).getByRole('slider', { name });
+    fireEvent.change(field(/moves the arm plays each second/i), { target: { value: '30' } });
+    expect(readout(container)).toHaveTextContent('The arm plays 6 moves');
+    fireEvent.change(field(/moves in a chunk/i), { target: { value: '10' } });
+    expect(readout(container)).toHaveTextContent('only 4 fresh moves, so the arm stops');
+    fireEvent.change(field(/prediction time/i), { target: { value: '1' } });
+    expect(readout(container)).toHaveTextContent('no fresh moves, so the arm stops');
+    expect(field(/prediction time/i)).toHaveAttribute('aria-valuetext', '1 second');
+    await user.click(within(adjust).getByRole('button', { name: /reset/i }));
+    expect(readout(container)).toHaveTextContent('The arm plays 10 moves');
+  });
+
+  it('turns the cited prediction times into queued moves and says which are predictions', () => {
+    const { container } = render(<ControlLoopBudget />);
+    const method = container.querySelector('[data-figure-fold="method"]')!;
+    const rows = [...method.querySelectorAll('tbody tr')].map((row) => [...row.children].map((cell) => cell.textContent));
+    expect(rows).toEqual([
+      ['π0, H100 server', '6.15 ms', '1', '1'],
+      ['π0, Jetson Thor', '52.57 ms', '2', '3'],
+      ['π0.6, H100 server', '63 ms', '2', '4'],
+      ['RTC mean total, non-mobile robot', '108.76 ms', '4', '6'],
+      ['RTC mean total, mobile robot', '138.98 ms', '5', '7'],
+    ]);
+    expect(method).toHaveTextContent('The two π0 times are predictions from VLA-Perf, without network or sensors.');
+  });
+
+  it('names every plotted row beside it', () => {
+    const { container } = render(<ControlLoopBudget />);
+    expect(Object.keys(seriesEncodings(container)).sort()).toEqual(['next-chunk', 'prediction', 'this-chunk']);
     expect(seriesEncodingViolations(container)).toEqual([]);
+  });
+});
+
+describe('ControlLoopBudget served HTML', () => {
+  const html = `<!doctype html><html><body><main>${renderToStaticMarkup(<ControlLoopBudget />)}</main></body></html>`;
+
+  it('passes the figure-system check and shows the worked example before hydration', () => {
+    const { figures, violations } = inspectFigureDocument(html, '/manipulation/realtime-execution/');
+    expect(figures).toEqual(['control-loop-budget']);
+    expect(violations.map(formatViolation)).toEqual([]);
+    const page = new JSDOM(html).window.document;
+    expect(page.querySelector('[data-figure-readout]')?.textContent).toContain('10 moves');
+    expect(page.querySelector('input')).toBeNull();
+  });
+
+  it('shows no symbol, formula or bare unit in the main view', () => {
+    const frame = new JSDOM(html).window.document.querySelector('[data-figure-frame]')!;
+    expect(mainViewSymbolHits(frame)).toEqual([]);
   });
 });
