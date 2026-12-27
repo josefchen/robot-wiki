@@ -74,6 +74,7 @@ import {
   SimulatedAgainstPhysical as LazySimulatedAgainstPhysical,
   AstraDexterousTasks as LazyAstraDexterousTasks,
   HomeRobotShipments as LazyHomeRobotShipments,
+  NewtonSpeedByTask as LazyNewtonSpeedByTask,
   RoboticsGrowth2026 as LazyRoboticsGrowth2026,
   CobotContactSpeed as LazyCobotContactSpeed,
   GripperFamilies as LazyGripperFamilies,
@@ -252,6 +253,7 @@ export const WorldActionPlanTimes = withCitationRecords('WorldActionPlanTimes', 
 export const SimulatedAgainstPhysical = withCitationRecords('SimulatedAgainstPhysical', LazySimulatedAgainstPhysical);
 export const AstraDexterousTasks = withCitationRecords('AstraDexterousTasks', LazyAstraDexterousTasks);
 export const HomeRobotShipments = withCitationRecords('HomeRobotShipments', LazyHomeRobotShipments);
+export const NewtonSpeedByTask = withCitationRecords('NewtonSpeedByTask', LazyNewtonSpeedByTask);
 export const RoboticsGrowth2026 = withCitationRecords('RoboticsGrowth2026', LazyRoboticsGrowth2026);
 export const CobotContactSpeed = withCitationRecords('CobotContactSpeed', LazyCobotContactSpeed);
 export const GripperFamilies = withCitationRecords('GripperFamilies', LazyGripperFamilies);

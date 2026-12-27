@@ -59,6 +59,7 @@ import { PLAN_VIEW_SOURCE } from '@/lib/policy-plan-times';
 import { WORLD_ACTION_PLAN_SOURCE } from '@/lib/world-action-plan-times';
 import { SIMULATED_AGAINST_PHYSICAL_SOURCES } from '@/lib/simulated-against-physical';
 import { HOME_SHIPMENTS_SOURCE } from '@/lib/home-robot-shipments';
+import { NEWTON_SPEED_SOURCE } from '@/lib/newton-speed-by-task';
 import { GROWTH_SOURCES } from '@/lib/robotics-growth-2026';
 import { COBOT_CONTACT_SPEED_SOURCES } from '@/lib/cobot-contact-speed';
 import { ASTRA_TASKS_SOURCE } from '@/lib/astra-dexterous-tasks';
@@ -114,6 +115,7 @@ export const WIDGET_CITATION_IDS = {
   WorldActionPlanTimes: () => [WORLD_ACTION_PLAN_SOURCE],
   SimulatedAgainstPhysical: () => [...SIMULATED_AGAINST_PHYSICAL_SOURCES],
   HomeRobotShipments: () => [HOME_SHIPMENTS_SOURCE],
+  NewtonSpeedByTask: () => [NEWTON_SPEED_SOURCE],
   RoboticsGrowth2026: () => [...GROWTH_SOURCES],
   CobotContactSpeed: () => [...COBOT_CONTACT_SPEED_SOURCES],
   AstraDexterousTasks: () => [ASTRA_TASKS_SOURCE],

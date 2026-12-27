@@ -74,6 +74,7 @@ import { ADDITIONS as DEC27_ROBOT_DATA_FORMATS_ADDITIONS } from './citation-addi
 import { ADDITIONS as DEC27_COBOTS_ADDITIONS } from './citation-additions/dec27-cobots.ts';
 import { ADDITIONS as DEC27_ROBOTICS_2026_ADDITIONS } from './citation-additions/dec27-robotics-2026.ts';
 import { ADDITIONS as DEC27_GUIDE_ASTRA_ADDITIONS } from './citation-additions/dec27-guide-astra.ts';
+import { ADDITIONS as DEC28_ISAAC_LAB_ADDITIONS } from './citation-additions/dec28-isaac-lab.ts';
 
 export type { Citation } from './schemas/citation.ts';
 
@@ -23800,6 +23801,7 @@ export const CITATIONS: Citation[] = [
   ...DEC27_COBOTS_ADDITIONS,
   ...DEC27_ROBOTICS_2026_ADDITIONS,
   ...DEC27_GUIDE_ASTRA_ADDITIONS,
+  ...DEC28_ISAAC_LAB_ADDITIONS,
 ];
 
 const BY_ID = new Map(CITATIONS.map((c) => [c.id, c]));
@@ -23838,6 +23840,7 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['International Water Power', 'International Water Power'],
   ['Team AgiBot-World', 'AgiBot-World'],
   ['The Isaac Lab Project Developers', 'Isaac Lab'],
+  ['The mjlab Developers', 'mjlab'],
   ['TY Garments USA', 'TY Garments'],
   ['Oshkosh Corporation', 'Oshkosh'],
   ['Kajima Corporation', 'Kajima'],

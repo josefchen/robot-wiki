@@ -20,6 +20,7 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
+  { date: '2026-12-28', domain: 'rl-sim2real', slug: 'isaac-lab', note: 'New guide to Isaac Lab, current to version 3.1.' },
   { date: '2026-12-27', domain: 'data-hardware', slug: 'actuators-and-motors', note: 'Corrects the walking speed that safe distances assume.' },
   { date: '2026-12-27', domain: 'data-hardware', slug: 'robot-data-formats', note: 'New guide to choosing a robot data format.' },
   { date: '2026-12-27', domain: 'adjacent', slug: 'collaborative-robots', note: 'New guide to cobots: force limits, prices and sales.' },

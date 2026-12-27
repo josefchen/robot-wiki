@@ -589,6 +589,10 @@ export const INTERACTIVE_DATA_CLASSIFICATION: Record<string, InteractiveDataSpec
     // Home cleaning robots shipped in 2025 by kind, from IDC's March 2026 post; the part it does not itemize is a subtraction.
     kind: 'source-data',
   },
+  'interactive:NewtonSpeedByTask': {
+    // Training speed of 31 tasks in two physics engines, from the benchmark file shipped with Isaac Lab 3.1; the ratios are divisions of its rows.
+    kind: 'source-data',
+  },
   'interactive:RoboticsGrowth2026': {
     // Seven counts at two dates, one counter each; the earlier humanoid count is worked out from a stated growth rate.
     kind: 'source-data',
