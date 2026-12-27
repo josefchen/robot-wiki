@@ -131,7 +131,7 @@ export const ADDITIONS: Citation[] = [
     url: 'https://github.com/isaac-sim/IsaacLab/blob/v3.1.0/docs/source/_static/benchmarks/environment-performance-release.csv',
     type: 'docs',
   },
-  // The configurations the package exports, among them Franka, UR10, Kinova, SO-101, Sawyer, OpenArm, Allegro and
+  // One file per robot, among them Franka, UR10, Kinova, Flexiv, SO-101, Sawyer, OpenArm (openarm.py), Allegro and
   // Shadow hands, ANYmal B, C and D, Spot, Unitree A1, Go1, Go2, H1, H2 and G1, Digit, Cassie, GR1T2 and Crazyflie.
   {
     id: 'isaac-lab-robots-2026',
@@ -139,8 +139,8 @@ export const ADDITIONS: Citation[] = [
     authors: DEVELOPERS,
     year: 2026,
     accessedOn: '2026-12-27',
-    venue: 'Source file in isaac-sim/IsaacLab, version 3.1.0',
-    url: 'https://github.com/isaac-sim/IsaacLab/blob/v3.1.0/source/isaaclab_assets/isaaclab_assets/robots/__init__.pyi',
+    venue: 'Source folder in isaac-sim/IsaacLab, version 3.1.0',
+    url: 'https://github.com/isaac-sim/IsaacLab/tree/v3.1.0/source/isaaclab_assets/isaaclab_assets/robots',
     type: 'docs',
   },
   // Lists camera, lidar, ray caster, contact sensor, frame transformer, IMU, PVA and joint wrench sensor.
@@ -333,5 +333,60 @@ export const ADDITIONS: Citation[] = [
     arxiv: '2607.18135',
     url: 'https://arxiv.org/abs/2607.18135',
     type: 'paper',
+  },
+  // "Isaac Lab can operate Newton suction tools and authored PhysX grippers"; for Newton, "a payload must have one box collision shape".
+  {
+    id: 'isaac-lab-surface-gripper-2026',
+    title: 'Interacting with a surface gripper',
+    authors: DEVELOPERS,
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'Isaac Lab Documentation, version 3.1.0',
+    url: 'https://isaac-sim.github.io/IsaacLab/v3.1.0/source/how-to/run_surface_gripper.html',
+    type: 'docs',
+  },
+  // The Newton suction example runs with "--device cuda:0".
+  {
+    id: 'isaac-lab-conveyors-2026',
+    title: 'Controlling conveyors',
+    authors: DEVELOPERS,
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'Isaac Lab Documentation, version 3.1.0',
+    url: 'https://isaac-sim.github.io/IsaacLab/v3.1.0/source/how-to/conveyors.html',
+    type: 'docs',
+  },
+  // "SkillGen requires Isaac Lab, Isaac Sim, and cuRobo." The mimic extra in pyproject.toml does not list cuRobo.
+  {
+    id: 'isaac-lab-skillgen-2026',
+    title: 'SkillGen for automated demonstration generation',
+    authors: DEVELOPERS,
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'Isaac Lab Documentation, version 3.1.0',
+    url: 'https://isaac-sim.github.io/IsaacLab/v3.1.0/source/features/imitation-learning/skillgen.html',
+    type: 'docs',
+  },
+  // "``uv run`` installs the core dependencies automatically"; Isaac-Cartpole trains on Newton MJWarp by default.
+  {
+    id: 'isaac-lab-quickstart-2026',
+    title: 'Quickstart',
+    authors: DEVELOPERS,
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'Isaac Lab Documentation, version 3.1.0',
+    url: 'https://isaac-sim.github.io/IsaacLab/v3.1.0/source/isaaclab/quickstart.html',
+    type: 'docs',
+  },
+  // "CameraSensor renders RGB and depth images on the GPU using MuJoCo Warp's ray-traced rendering pipeline."
+  {
+    id: 'mjlab-rgbd-camera-2026',
+    title: 'RGB-D Camera',
+    authors: ['The mjlab Developers'],
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'mjlab documentation',
+    url: 'https://mujocolab.github.io/mjlab/main/source/sensors/rgbd_camera.html',
+    type: 'docs',
   },
 ];

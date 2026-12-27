@@ -496,7 +496,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'rl-sim2real',
     'isaac-lab',
     'Isaac Lab',
-    'What NVIDIA changed in version 3.1, and what hardware it needs.',
+    'What it is, how it differs from Isaac Sim, and what hardware it needs.',
   ],
   [
     'world-models',

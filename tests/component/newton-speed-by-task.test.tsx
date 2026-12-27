@@ -11,9 +11,12 @@ import { formatViolation, inspectFigureDocument } from '@/lib/figure-system-chec
 import { mainViewSymbolHits } from '@/lib/figure-main-view';
 import {
   FASTEST_RATIO,
+  MEDIAN_PHYSX_GAIN,
   MEDIAN_RATIO,
+  MEDIAN_WITHOUT_ISAAC_SIM,
   NEWTON_SPEED_DESCRIPTION,
   NEWTON_SPEED_SOURCE,
+  RATIOS_WITHOUT_ISAAC_SIM,
   SLOWEST_RATIO,
   TASK_FAMILIES,
   TASK_SPEEDS,
@@ -55,6 +58,13 @@ describe('NewtonSpeedByTask data', () => {
     const twoHands = TASK_SPEEDS.filter((task) => task.family === 'two-hands');
     expect(twoHands.map((task) => task.id).sort()).toEqual(['Shadow-Handover', 'Shadow-Handover-Direct']);
     for (const task of twoHands) expect(speedRatio(task)).toBeLessThan(1.06);
+  });
+
+  it('supports what the page says about PhysX without Isaac Sim', () => {
+    expect(speedOf('Shadow-Handover')).toMatchObject({ physxAlone: 157_169 });
+    expect(MEDIAN_WITHOUT_ISAAC_SIM.toFixed(1)).toBe('1.5');
+    expect(RATIOS_WITHOUT_ISAAC_SIM.filter((ratio) => ratio < 1).map((ratio) => Math.round((1 - ratio) * 100))).toEqual([9, 9]);
+    expect(Math.round((MEDIAN_PHYSX_GAIN - 1) * 100)).toBe(10);
   });
 
   it('describes the chart by the shared description rules', () => {
