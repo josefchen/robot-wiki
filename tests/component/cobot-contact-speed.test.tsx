@@ -10,8 +10,10 @@ import {
   COBOT_ARMS,
   COBOT_CONTACT_SPEED_DESCRIPTION,
   COBOT_CONTACT_SPEED_SOURCES,
-  contactSpeedLimit,
-  emptyArmLimitCm,
+  HAND_CASES,
+  emptyArmSpeed,
+  formulaSpeed,
+  reducedMassKg,
   robotMassKg,
 } from '@/lib/cobot-contact-speed';
 import { mainViewSymbolHits } from '@/lib/figure-main-view';
@@ -30,30 +32,46 @@ const Wrapper = ({ children }: { children: ReactNode }) => (
 const renderFigure = () => render(<CobotContactSpeed />, { wrapper: Wrapper });
 
 describe('CobotContactSpeed data', () => {
-  it('repeats the clamped-hand speeds Svarny and colleagues print', () => {
-    // A UR10e at 15 kg and a KUKA iiwa at 10 kg, for 140 N and 280 N.
-    expect(contactSpeedLimit(15, 'trapped', 140)).toBeCloseTo(0.13, 2);
-    expect(contactSpeedLimit(10, 'trapped', 140)).toBeCloseTo(0.16, 2);
-    expect(contactSpeedLimit(15, 'trapped')).toBeCloseTo(0.26, 2);
-    expect(contactSpeedLimit(10, 'trapped')).toBeCloseTo(0.32, 2);
+  // Svarny and colleagues, arXiv 2009.01036, section II-A: a UR10e at 15 kg and a KUKA iiwa at 10 kg.
+  it('repeats the speeds the Prague paper prints for a clamped hand, at 140 N', () => {
+    expect(HAND_CASES.trapped).toEqual({ forceN: 140, recoils: false });
+    expect(formulaSpeed(15, 'trapped')).toBeCloseTo(0.13, 2);
+    expect(formulaSpeed(10, 'trapped')).toBeCloseTo(0.16, 2);
   });
 
-  it('counts half the moving mass plus the load, as Kirschner and colleagues print it', () => {
+  it('repeats the speeds the Prague paper prints without clamping, at 280 N', () => {
+    // The paper counts the hand as immovable here too, which is the brief contact of the table.
+    expect(HAND_CASES['trapped-brief']).toEqual({ forceN: 280, recoils: false });
+    expect(formulaSpeed(15, 'trapped-brief')).toBeCloseTo(0.26, 2);
+    expect(formulaSpeed(10, 'trapped-brief')).toBeCloseTo(0.32, 2);
+  });
+
+  it('gives the lasting contact half the force and half the speed of the brief one', () => {
+    expect(HAND_CASES.trapped.forceN * 2).toBe(HAND_CASES['trapped-brief'].forceN);
+    for (const arm of COBOT_ARMS) {
+      expect(emptyArmSpeed(arm.movingMassKg, 'trapped') * 2).toBeCloseTo(emptyArmSpeed(arm.movingMassKg, 'trapped-brief'), 10);
+    }
+  });
+
+  it('repeats the masses the Munich paper prints for a hand that can recoil', () => {
+    // Kirschner and colleagues, arXiv 2203.02706, Table II: robot mass, then reduced mass.
+    expect(HAND_CASES.free).toEqual({ forceN: 280, recoils: true });
+    for (const [robot, reduced] of [[10.87, 0.57], [5.54, 0.54], [6.75, 0.55], [11.35, 0.57]] as const) {
+      expect(reducedMassKg(robot, true)).toBeCloseTo(reduced, 2);
+    }
     expect(robotMassKg(25.8)).toBeCloseTo(12.9, 5);
     expect(robotMassKg(25.8, 12.5)).toBeCloseTo(25.4, 5);
   });
 
   it('gives the speeds the figure and the article state', () => {
     const speeds = COBOT_ARMS.map((arm) => [
-      Math.round(emptyArmLimitCm(arm.movingMassKg, 'free')),
-      Math.round(emptyArmLimitCm(arm.movingMassKg, 'trapped')),
+      Math.round(emptyArmSpeed(arm.movingMassKg, 'free') * 100),
+      Math.round(emptyArmSpeed(arm.movingMassKg, 'trapped') * 100),
     ]);
-    expect(speeds).toEqual([[137, 35], [135, 28], [134, 21]]);
-    // "about 80%": the mean cut over the three arms, which run from 74% to 84%.
-    const cuts = COBOT_ARMS.map((arm) => 1 - emptyArmLimitCm(arm.movingMassKg, 'trapped') / emptyArmLimitCm(arm.movingMassKg, 'free'));
-    expect(cuts.reduce((sum, cut) => sum + cut, 0) / cuts.length).toBeCloseTo(0.8, 1);
-    expect(Math.min(...cuts)).toBeGreaterThan(0.74);
-    expect(Math.max(...cuts)).toBeLessThan(0.85);
+    expect(speeds).toEqual([[137, 17], [135, 14], [134, 10]]);
+    // "about 90%": the cuts for the three arms run from 87% to 92%.
+    const cuts = COBOT_ARMS.map((arm) => 1 - emptyArmSpeed(arm.movingMassKg, 'trapped') / emptyArmSpeed(arm.movingMassKg, 'free'));
+    expect(cuts.map((cut) => Math.round(cut * 100))).toEqual([87, 89, 92]);
   });
 
   it('describes the chart by the shared description rules', () => {
@@ -62,7 +80,7 @@ describe('CobotContactSpeed data', () => {
         component: 'CobotContactSpeed',
         file: 'components/interactive/cobot-contact-speed.tsx',
         route: '/adjacent/collaborative-robots/',
-        quantityNames: ['allowed speed', 'moving weight'],
+        quantityNames: ['formula speed', 'moving weight'],
         text: COBOT_CONTACT_SPEED_DESCRIPTION,
       }),
     ).toEqual([]);
@@ -70,12 +88,16 @@ describe('CobotContactSpeed data', () => {
 });
 
 describe('CobotContactSpeed', () => {
-  it('leads with the kicker, the headline and a caption under 25 words', () => {
+  it('leads with the kicker and the headline, and warns in a caption of 25 words', () => {
     const { container } = renderFigure();
     expect(container.querySelector('[data-figure-kicker]')).toHaveTextContent('The contact formula for cobots');
-    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('A trapped hand cuts the allowed speed by about 80%');
+    expect(container.querySelector('[data-figure-title]')).toHaveTextContent('A trapped hand cuts the formula’s speed by about 90%');
     const caption = container.querySelector('[data-figure-caption]')?.textContent ?? '';
-    expect(caption).toContain('tests show the formula can be too lenient');
+    expect(caption).toBe(
+      'Not safe speeds: the hand is assumed still, pressure limits also apply, and the standards were not read. Testers advise against this formula for hands.',
+    );
+    expect(screen.getByRole('img')).toHaveTextContent('speed the formula gives, centimeters a second');
+    expect(container.querySelector('[data-figure-frame]') ?? container).not.toHaveTextContent(/allowed speed/i);
     expect(caption.split(/\s+/).length).toBeLessThanOrEqual(25);
   });
 
@@ -85,7 +107,7 @@ describe('CobotContactSpeed', () => {
       const dots = [...screen.getByTestId(`hand-${hand}`).querySelectorAll('[data-arm]')];
       expect(dots.map((dot) => dot.getAttribute('data-arm'))).toEqual(COBOT_ARMS.map((arm) => arm.id));
       expect(dots.map((dot) => Number(dot.getAttribute('data-centimeters')))).toEqual(
-        COBOT_ARMS.map((arm) => emptyArmLimitCm(arm.movingMassKg, hand)),
+        COBOT_ARMS.map((arm) => emptyArmSpeed(arm.movingMassKg, hand) * 100),
       );
     }
     expect(container.querySelector('svg')?.outerHTML).not.toMatch(/NaN|Infinity/);
@@ -100,9 +122,12 @@ describe('CobotContactSpeed', () => {
     expect(notes[0]).toHaveTextContent('hand trapped against a table');
   });
 
-  it('says the speeds are calculated and lists them with the pressed case', () => {
+  it('says what the numbers are not, and lists all three cases', () => {
     const { container } = renderFigure();
-    expect(container).toHaveTextContent('The speeds are calculated, not measured.');
+    expect(container).toHaveTextContent('The speeds are calculated, not measured, and none of them is a safe speed to run.');
+    expect(container).toHaveTextContent('ISO/TS 15066 and ISO 10218 are sold and were not read');
+    expect(container).toHaveTextContent('A trapped hand gets 140 N and cannot recoil');
+    expect(container).toHaveTextContent('One author of the Munich paper held shares in the maker of one tested arm.');
     const rows = within(screen.getByRole('table', { hidden: true }))
       .getAllByRole('row', { hidden: true })
       .slice(1)
@@ -116,7 +141,7 @@ describe('CobotContactSpeed', () => {
 
   it('needs no control or hover: the chart is an image with a description', () => {
     const { container } = renderFigure();
-    const stage = screen.getByRole('img', { name: /Allowed contact speed against the moving weight/ });
+    const stage = screen.getByRole('img', { name: /Speed the contact formula gives against the moving weight/ });
     expect(stage).toHaveAccessibleDescription(COBOT_CONTACT_SPEED_DESCRIPTION);
     expect(container.querySelectorAll('button, input, select, [role="slider"]')).toHaveLength(0);
   });

@@ -20,16 +20,18 @@ import {
   COBOT_ARMS,
   COBOT_CONTACT_SPEED_DESCRIPTION,
   COBOT_CONTACT_SPEED_SOURCES,
-  HAND_FORCE_LIMIT_N,
-  emptyArmLimitCm,
-  type HandState,
+  HAND_CASES,
+  HAND_MASS_KG,
+  emptyArmSpeed,
+  type HandCase,
 } from '@/lib/cobot-contact-speed';
 
 /**
- * CobotContactSpeed: the fastest speed the ISO/TS 15066 contact model allows
- * at a hand, against the moving weight of an empty arm. One curve is a hand
- * free to move away, the other a hand a table holds in place, with the same
- * three arms marked on both. Every dot carries its value, so the plot needs no
+ * CobotContactSpeed: the speed the ISO/TS 15066 contact formula gives at a
+ * hand, against the moving weight of an empty arm. One curve is a hand free to
+ * move away in a brief contact, at 280 N, the other a hand a table holds in
+ * place, at 140 N, with the same three arms marked on both. The axis and the
+ * caption say that these are results of a formula and not speeds to run. Every dot carries its value, so the plot needs no
  * grid. The trapped hand takes the accent and the one note. The chart is
  * static: no controls, no state, no motion.
  */
@@ -44,18 +46,22 @@ const x = linearScale([10, 50], [PLOT.left, PLOT.right]);
 const y = linearScale([0, 162], [PLOT.bottom, PLOT.top]);
 const f = (value: number) => Number(value.toFixed(2));
 
-const curve = (hand: HandState): ChartPoint[] =>
-  Array.from({ length: 41 }, (_, i) => 10 + i).map((kg) => [f(x(kg)), f(y(emptyArmLimitCm(kg, hand)))]);
+/** The two cases the chart draws; the table adds the trapped hand in a brief contact. */
+type DrawnCase = Extract<HandCase, 'free' | 'trapped'>;
+const centimeters = (kg: number, hand: HandCase) => emptyArmSpeed(kg, hand) * 100;
+
+const curve = (hand: DrawnCase): ChartPoint[] =>
+  Array.from({ length: 41 }, (_, i) => 10 + i).map((kg) => [f(x(kg)), f(y(centimeters(kg, hand)))]);
 
 const VALUE_GAP = 17;
 
-function Curve({ hand }: { hand: HandState }) {
+function Curve({ hand }: { hand: DrawnCase }) {
   const role = hand === 'trapped' ? 'highlight' : 'measurement';
   return (
     <g data-testid={`hand-${hand}`} data-series={hand}>
       <LineTrace role={role} points={curve(hand)} />
       {COBOT_ARMS.map((arm) => {
-        const speed = emptyArmLimitCm(arm.movingMassKg, hand);
+        const speed = centimeters(arm.movingMassKg, hand);
         const cx = f(x(arm.movingMassKg));
         const cy = f(y(speed));
         return (
@@ -92,12 +98,12 @@ export function CobotContactSpeed({ className }: { className?: string }) {
       figureId="cobot-contact-speed"
       className={className}
       kicker="The contact formula for cobots"
-      heading="A trapped hand cuts the allowed speed by about 80%"
+      heading="A trapped hand cuts the formula’s speed by about 90%"
       stage={
         <FigureStage>
           <PlotStage
             viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-            aria-label="Allowed contact speed against the moving weight of an empty arm, for a free hand and a trapped hand"
+            aria-label="Speed the contact formula gives against the moving weight of an empty arm, for a free hand and a trapped hand"
             aria-describedby={descriptionId}
             data-testid="cobot-contact-speed-stage"
           >
@@ -108,7 +114,7 @@ export function CobotContactSpeed({ className }: { className?: string }) {
               xTicks={X_TICKS}
               yTicks={Y_TICKS}
               xLabel="moving weight of the empty arm, kilograms"
-              yLabel="allowed speed at the hand, centimeters a second"
+              yLabel="speed the formula gives, centimeters a second"
               grid={false}
             />
             <Curve hand="free" />
@@ -117,44 +123,55 @@ export function CobotContactSpeed({ className }: { className?: string }) {
               hand free to move away
             </DirectLabel>
             <g data-figure-annotation="">
-              <DirectLabel x={PLOT.right} y={f(y(45))} anchor="end" role="highlight" seriesFor="trapped">
+              <DirectLabel x={PLOT.right} y={f(y(34))} anchor="end" role="highlight" seriesFor="trapped">
                 hand trapped against a table
               </DirectLabel>
             </g>
           </PlotStage>
         </FigureStage>
       }
-      caption="By this formula, the arm’s weight hardly matters until something stops the hand, and tests show the formula can be too lenient."
+      caption="Not safe speeds: the hand is assumed still, pressure limits also apply, and the standards were not read. Testers advise against this formula for hands."
       method={
         <>
           <div>
-            The speeds are calculated, not measured. ISO/TS 15066 models the hand as a spring between two masses, and the
-            numbers come from papers that reprint it. Speed is the force limit divided by the square root of stiffness
-            times reduced mass, which is the two masses multiplied, then divided by their sum. The inputs are{' '}
-            {HAND_FORCE_LIMIT_N} N for a contact under half a second, 75 N/mm, and 0.6 kg for the hand. The arm counts as
-            half its moving weight plus its load, which is zero here. A trapped hand cannot recoil, so its mass counts as
-            infinite. If the arm keeps pressing, the force limit halves, and so does the speed.
+            The speeds are calculated, not measured, and none of them is a safe speed to run. ISO/TS 15066 and ISO 10218
+            are sold and were not read, so the formula and its numbers come from papers that reprint them. Speed is the force
+            limit divided by the square root of stiffness times reduced mass, which is the masses of arm and hand
+            multiplied, then divided by their sum. The hand has a stiffness of 75 N/mm and weighs {HAND_MASS_KG} kg. The
+            arm counts as half its moving weight, with no tool or load.
+          </div>
+          <div>
+            A free hand gets {HAND_CASES.free.forceN} N, the limit for a contact that ends within half a second. A trapped
+            hand gets {HAND_CASES.trapped.forceN} N and cannot recoil, so its mass counts as infinite. If the arm backs off
+            within half a second, the papers use {HAND_CASES['trapped-brief'].forceN} N for a trapped hand too, which
+            doubles the speed. The specification gives the formula for a hand that can recoil; using it for a trapped hand
+            is the papers’ step. The Prague paper is stricter and counts even a free hand as immovable, which lowers its
+            speed to the middle column of the table.
+          </div>
+          <div>
+            Every speed is relative to a still hand, assumes a blunt contact and leaves out the separate limit on
+            pressure. One author of the Munich paper held shares in the maker of one tested arm.
           </div>
           <ChartDescription
             open
             id={descriptionId}
             form="table"
-            summary="Allowed speed by arm, in meters per second"
+            summary="Formula speed by arm, in meters per second"
             description={COBOT_CONTACT_SPEED_DESCRIPTION}
             rowHeader="arm"
             columns={[
               { header: 'moving weight', numeric: true },
               { header: 'free hand', numeric: true },
-              { header: 'trapped hand', numeric: true },
-              { header: 'trapped and pressed', numeric: true },
+              { header: 'trapped, arm backs off', numeric: true },
+              { header: 'trapped', numeric: true },
             ]}
             rows={COBOT_ARMS.map((arm) => ({
               label: arm.name,
               values: [
                 `${arm.movingMassKg} kg`,
-                (emptyArmLimitCm(arm.movingMassKg, 'free') / 100).toFixed(2),
-                (emptyArmLimitCm(arm.movingMassKg, 'trapped') / 100).toFixed(2),
-                (emptyArmLimitCm(arm.movingMassKg, 'trapped') / 200).toFixed(2),
+                ...(['free', 'trapped-brief', 'trapped'] as const).map((hand) =>
+                  emptyArmSpeed(arm.movingMassKg, hand).toFixed(2),
+                ),
               ],
             }))}
           />

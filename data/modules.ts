@@ -290,7 +290,7 @@ export const DOMAIN_META: Record<Domain, DomainMeta> = {
         bar: 'Contact force on a person',
         record: {
           article: 'adjacent/collaborative-robots',
-          text: 'Four cobots all exceeded the 280 N hand limit at speeds the standard formula allowed',
+          text: 'Four cobots all exceeded the 280 N brief-contact limit for a hand at speeds the contact formula gave',
           citationId: 'kirschner-ts15066-2022',
         },
       },

@@ -23862,7 +23862,6 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['Raspberry Pi Ltd', 'Raspberry Pi'],
   ['Franka Robotics GmbH', 'Franka Robotics'],
   ['Guangdong Huayan Robotics', 'Huayan Robotics'],
-  ['Machine Tool Products', 'Machine Tool Products'],
   ['Shenzhen Dobot Corp', 'Dobot'],
   ['Standard Bots', 'Standard Bots'],
   ['Unchained Robotics', 'Unchained Robotics'],
