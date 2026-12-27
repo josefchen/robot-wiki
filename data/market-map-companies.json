@@ -910,7 +910,14 @@
       "date": "2026-08-19",
       "valuationUsd": 9040000000,
       "leadInvestors": [],
-      "sourceUrl": "https://www.cnbc.com/2026/08/06/chinese-humanoid-robot-maker-unitree-prices-ipo-at-9-billion-valuation.html"
+      "sourceUrl": "https://www.cnbc.com/2026/08/06/chinese-humanoid-robot-maker-unitree-prices-ipo-at-9-billion-valuation.html",
+      "caveat": {
+        "text": "Both figures are at the offer price of 150.80 yuan ($22.34), which CNBC reported on 6 August 2026. The amount is 40.45 million new shares at that price. Neither reflects trading since the shares listed on 19 August.",
+        "sourceUrls": [
+          "https://www.cnbc.com/2026/08/06/chinese-humanoid-robot-maker-unitree-prices-ipo-at-9-billion-valuation.html",
+          "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-18/688836_20260818_ROD1.pdf"
+        ]
+      }
     },
     "status": "public",
     "deployments": ["2025 humanoid shipments, cumulative quadruped shipments, and global sales-share rank not verified from an inspected Unitree company body"],
