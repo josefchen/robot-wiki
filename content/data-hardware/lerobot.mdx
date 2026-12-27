@@ -86,7 +86,7 @@ One SO-101 dataset holds 50 pick-and-place episodes from two cameras. Its 2.1 re
 
 In one outside profile on a consumer GPU, data loading took 1.0 to 3.5% of each training step, except with the slow PyAV video decoder <Cite id="lerobot-data-loading-2026" />. Since release 0.7.0, training that streams from the Hub fetches only the parts of each video it needs <Cite id="lerobot-v0-7-2026" />.
 
-Release 0.4.0 and later cannot read 2.1 data until it is converted <Cite id="lerobot-dataset-utils-source-2026" />. The script is `convert_dataset_v21_to_v30`. Custom recording code must call `finalize()` before upload, or the Parquet files will not load <Cite id="lerobot-dataset-v3-docs-2026" />. A fix still open in December 2026 reports that the converter copies mislabeled episode numbers without warning, and names three affected public datasets <Cite id="lerobot-mislabeled-episodes-2026" />.
+Release 0.4.0 and later cannot read 2.1 data until it is converted <Cite id="lerobot-dataset-utils-source-2026" /> <Cite id="lerobot-dataset-v3-docs-2026" />. The script is `convert_dataset_v21_to_v30`. Custom recording code must call `finalize()` before upload, or the Parquet files will not load <Cite id="lerobot-dataset-v3-docs-2026" />. A fix still open in December 2026 reports that the converter copies mislabeled episode numbers without warning, and names three affected public datasets <Cite id="lerobot-mislabeled-episodes-2026" />.
 
 ## Release 0.7.1 supports hobby arms, humanoids and large VLAs
 
