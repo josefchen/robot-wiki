@@ -40,15 +40,22 @@ export function buildDevelopmentsFeed(): string {
   });
 }
 
-export function buildDevelopmentsCsv(rows = developmentsNewestFirst()): string {
-  // One row per development, even when different sources support different parts of the claim.
+// One row per development, even when different sources support different parts of the claim.
+function sourceSlots(rows: readonly Development[]): number[] {
   const extraSources = Math.max(0, ...rows.map(row => row.alsoCited?.length ?? 0));
-  const slots = Array.from({ length: extraSources + 1 }, (_, i) => i);
-  const header = [
+  return Array.from({ length: extraSources + 1 }, (_, i) => i);
+}
+
+export function developmentsCsvColumns(rows = developmentsNewestFirst()): string[] {
+  return [
     'date', 'area', 'finding', 'interpretation', 'limitation', 'permalink',
     'lesson', 'lesson_url',
-    ...slots.flatMap(i => [`source_${i + 1}_type`, `source_${i + 1}_title`, `source_${i + 1}_url`]),
+    ...sourceSlots(rows).flatMap(i => [`source_${i + 1}_type`, `source_${i + 1}_title`, `source_${i + 1}_url`]),
   ];
+}
+
+export function buildDevelopmentsCsv(rows = developmentsNewestFirst()): string {
+  const slots = sourceSlots(rows);
   const records = rows.map(row => {
     const sources = [row, ...(row.alsoCited ?? [])];
     return [
@@ -60,5 +67,5 @@ export function buildDevelopmentsCsv(rows = developmentsNewestFirst()): string {
       }),
     ];
   });
-  return toCsv([header, ...records]);
+  return toCsv([developmentsCsvColumns(rows), ...records]);
 }

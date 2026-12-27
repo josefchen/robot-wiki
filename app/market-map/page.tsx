@@ -7,7 +7,7 @@ import { MARKET_MAP_AS_OF } from '@/lib/market-map';
 import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
 import { materialAttributes } from '@/lib/site-materials';
 import { MARKET_SECTION } from '@/lib/site-sections';
-import { COMPANIES_CSV_COLUMNS, COMPANIES_CSV_PATH } from '@/lib/market-exports';
+import { COMPANIES_CSV_COLUMNS, COMPANIES_CSV_PATH, companiesReadOn } from '@/lib/market-exports';
 import { datasetJsonLd, marketMapJsonLd } from '@/lib/structured-data';
 import {
   STANDALONE_SEO_DESCRIPTIONS,
@@ -45,7 +45,7 @@ export default function MarketMapPage() {
             csvPath: COMPANIES_CSV_PATH,
             name: 'Robotics and embodied-AI companies',
             description: `${COMPANIES.length} robotics and embodied-AI companies in six segments, each with its status, country, latest disclosed funding round and the sources behind them. Undisclosed values are marked as such.`,
-            dateModified: MARKET_MAP_AS_OF,
+            dateModified: companiesReadOn(),
             columns: COMPANIES_CSV_COLUMNS,
           }),
         }}
