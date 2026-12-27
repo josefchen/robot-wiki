@@ -97,7 +97,7 @@ Isaac Lab, the [GPU-parallel training framework](/rl-sim2real/parallel-sim-rl/),
 <span id="teacher-student-distillation-privilege-in-proprioception-out" />
 ## Teacher-student distillation: train with privileges, deploy without
 
-<Term id="teacher-student-distillation">Teacher-student distillation</Term> splits learning in two. A teacher learns with privileged simulator state, such as exact terrain, and is distilled into a student that sees only onboard sensors. Learning by Cheating applied it to [simulated driving](/adjacent/autonomous-vehicles/) <Cite id="learning-by-cheating-2019" />, after asymmetric actor-critic let only the critic see the true state <Cite id="asymmetric-ac-2017" />. Lee and colleagues' student used two seconds of <Term id="proprioception">proprioceptive</Term> history to walk ANYmal over mud, snow and rubble <Cite id="lee-2020" />.
+<Term id="teacher-student-distillation">Teacher-student distillation</Term> splits learning in two. A teacher learns with privileged simulator state, such as exact terrain, and is distilled into a student that sees only onboard sensors. Learning by Cheating applied it to [simulated driving](/adjacent/autonomous-vehicles/#planning-needs-more-than-copying-drivers) <Cite id="learning-by-cheating-2019" />, after asymmetric actor-critic let only the critic see the true state <Cite id="asymmetric-ac-2017" />. Lee and colleagues' student used two seconds of <Term id="proprioception">proprioceptive</Term> history to walk ANYmal over mud, snow and rubble <Cite id="lee-2020" />.
 
 | The student sees | Task | Result |
 | --- | --- | --- |
