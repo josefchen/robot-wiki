@@ -1581,7 +1581,7 @@ const ROWS: Company[] = [
       ],
       sourceUrl: 'https://finance.yahoo.com/technology/ai/articles/agility-robotics-churchill-capital-corp-213000922.html',
       caveat: {
-        text: 'The companies gave expected gross capital of approximately $465 million before transaction expenses, not an exact figure. The $2.5B is the deal value announced in June 2026, not a market capitalisation.',
+        text: 'The companies gave expected gross capital of approximately $465 million before transaction expenses, not an exact figure. The $2.5B is the pre-money equity value announced in June 2026, not a market capitalisation.',
         sourceUrls: [
           'https://finance.yahoo.com/technology/ai/articles/agility-robotics-churchill-capital-corp-110000046.html',
           'https://techcrunch.com/2026/06/24/agility-robotics-plans-to-go-public-via-spac-in-a-2-5b-deal/',
@@ -3221,7 +3221,7 @@ const ROWS: Company[] = [
       ],
       sourceUrl: 'https://english.sse.com.cn/news/newsrelease/voice/c/c_20260521_10819176.shtml',
       caveat: {
-        text: 'Kelin Electric will pay up to 300 million yuan (US$44.1 million) for a further 41.57% of Kepler, which takes its holding to 51%; Blue Whale News works this out as a valuation of about 722 million yuan. No exact price is given.',
+        text: 'Kelin Electric agreed to pay up to 300 million yuan (US$44.1 million) for a further 41.57% of Kepler, taking its holding to 51%; Blue Whale News works this out as a valuation of about 722 million yuan. No exact price is given.',
         sourceUrls: [
           'https://english.sse.com.cn/news/newsrelease/voice/c/c_20260521_10819176.shtml',
           'https://www.lanjinger.com/d/1779274842637520212',
