@@ -4,7 +4,8 @@ import { SITE_URL } from '@/lib/site';
 /**
  * The breadcrumb trail (architecture.md section 6b): Home > Domain > Article
  * on every published article, Home > Domain on each domain landing page,
- * rendered by the shared templates, never hand-written in MDX
+ * rendered by the shared templates, never hand-written in MDX. A company
+ * profile and a weekly edition carry the same line for their index page.
  *
  * The ancestor crumbs are real links; the current page is the non-linked
  * trailing crumb. The trail is its own labeled navigation landmark,
@@ -118,4 +119,18 @@ export function breadcrumbJsonLd(
       item: `${SITE_URL}${item.href}`,
     })),
   });
+}
+
+/**
+ * The line above the title and the same trail as structured data, from one
+ * list, for a sheet page whose parent is an index page. The last item is the
+ * page itself.
+ */
+export function PageTrail({ items }: { items: ReadonlyArray<{ label: string; href: string }> }) {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd(items) }} />
+      <Breadcrumbs variant="eyebrow" items={items} />
+    </>
+  );
 }

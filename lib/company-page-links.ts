@@ -11,6 +11,7 @@
  */
 import { COMPANIES } from '@/data/companies';
 import { COMPANY_BRIEFS } from '@/data/company-briefs';
+import type { Company } from '@/data/schemas/company';
 import { COMPANY_PROFILES } from '@/lib/company-profile-page';
 import { articleProse, briefMatchTerms, termMentions } from '@/lib/company-brief-page';
 import { briefCompany, companyPagePath } from '@/lib/company-pages';
@@ -32,6 +33,14 @@ export function companyPageHrefs(): Record<string, string> {
   }
   for (const brief of COMPANY_BRIEFS) hrefs[briefCompany(brief).id] = companyPagePath(brief.slug);
   return hrefs;
+}
+
+/** The market map's row for a company page's path. */
+export function companyForPage(path: string): Company {
+  const hrefs = companyPageHrefs();
+  const company = COMPANIES.find((row) => hrefs[row.id] === path);
+  if (!company) throw new Error(`no market-map company has its page at ${path}`);
+  return company;
 }
 
 /** A name compared without case or a parenthesis: "Tesla (Optimus)" is "tesla", "UBTech Robotics" is "ubtech robotics". */
