@@ -88,6 +88,13 @@ export const ROUTE_SOURCES: Readonly<Record<string, readonly string[]>> = {
     'data/fx-rates.ts',
   ],
   '/playground/': ['app/playground/page.tsx'],
+  '/companies/': [
+    'app/companies/page.tsx',
+    'components/companies',
+    'lib/companies-page.ts',
+    'data/company-briefs/index.ts',
+    'data/companies.ts',
+  ],
   '/companies/unitree/': [
     'app/companies/[slug]/page.tsx',
     'components/company-profile',

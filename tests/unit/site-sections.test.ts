@@ -1,6 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { COMPANIES_LABEL, COMPANIES_PATH } from '@/lib/company-pages';
 import { MARKET_SECTION, SITE_SECTIONS } from '@/lib/site-sections';
 
 /**
@@ -72,11 +73,12 @@ describe('site sections', () => {
     expect(new Set(SITE_SECTIONS.map((section) => section.label)).size).toBe(SITE_SECTIONS.length);
   });
 
-  it('opens the Market section on the market map, then the public companies and the recent rounds', () => {
+  it('opens the Market section on the market map, then the company profiles, the public companies and the recent rounds', () => {
     expect(SITE_SECTIONS).toContain(MARKET_SECTION);
     expect(MARKET_SECTION.label).toBe('Market');
     expect(MARKET_SECTION.pages).toEqual([
       { label: 'Market map', route: '/market-map/' },
+      { label: COMPANIES_LABEL, route: COMPANIES_PATH },
       { label: 'Public companies', route: '/market-map/public/' },
       { label: 'Recent rounds', route: '/market-map/rounds/' },
     ]);

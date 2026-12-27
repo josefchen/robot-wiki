@@ -54,6 +54,7 @@ const ROUTES: string[] = [
   '/market-map/public/',
   '/market-map/rounds/',
   '/playground/',
+  '/companies/',
   '/companies/unitree/',
   ...COMPANY_BRIEFS.map((brief) => `/companies/${brief.slug}/`),
   '/how-robots-work/',
@@ -249,6 +250,7 @@ test.describe('responsive viewports', () => {
     ['/market-map/public/', 'public companies'],
     ['/market-map/rounds/', 'recent rounds'],
     ['/playground/', 'playground'],
+    ['/companies/', 'company profiles'],
     ['/companies/unitree/', 'company profile'],
     ['/companies/figure-ai/', 'company brief'],
   ];

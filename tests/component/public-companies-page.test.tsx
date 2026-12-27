@@ -72,7 +72,11 @@ describe('/market-map/public/', () => {
     expect(marked.textContent).toBe('Public companies');
     // next/link drops the trailing slash outside the app's config.
     const route = (a: Element) => (a.getAttribute('href') ?? '').replace(/\/?$/, '/');
-    expect(within(section).getAllByRole('link').map(route)).toEqual(['/market-map/', '/market-map/rounds/']);
+    expect(within(section).getAllByRole('link').map(route)).toEqual([
+      '/market-map/',
+      '/companies/',
+      '/market-map/rounds/',
+    ]);
   });
 
   it('opens with the title, the lead on the date and the three sections in order', () => {

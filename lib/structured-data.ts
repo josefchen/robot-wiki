@@ -1,6 +1,7 @@
 import type { Company } from '../data/schemas/company.ts';
 import type { GlossaryTerm } from '../data/schemas/glossary.ts';
 import { getCompanyLogo } from '../data/logos.ts';
+import { COMPANIES_PATH, COMPANIES_TITLE } from './company-pages.ts';
 import { CONTENT_LICENSE_URL, serializeJsonLd } from './seo.ts';
 import { SITE_DISPLAY_NAME, SITE_URL } from './site.ts';
 
@@ -79,6 +80,34 @@ export function marketMapJsonLd(
         },
       };
     }),
+  });
+}
+
+/** The company hub: a collection page whose items are the company pages it links to. */
+export function companyListJsonLd(
+  rows: ReadonlyArray<{ name: string; href: string }>,
+  description: string,
+): string {
+  const url = `${SITE_URL}${COMPANIES_PATH}`;
+  return serializeJsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${url}#collection`,
+    url,
+    name: COMPANIES_TITLE,
+    description,
+    inLanguage: 'en',
+    isPartOf: WEBSITE_REF,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: rows.length,
+      itemListElement: rows.map((row, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: row.name,
+        url: `${SITE_URL}${row.href}`,
+      })),
+    },
   });
 }
 

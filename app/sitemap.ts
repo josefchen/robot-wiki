@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { DOMAINS, publishedModules } from '@/data/modules';
 import { CHANGES_PATH, changesAreIndexable } from '@/lib/changes-page';
-import { COMPANY_BRIEF_PATHS } from '@/lib/company-pages';
+import { COMPANIES_PATH, COMPANY_BRIEF_PATHS } from '@/lib/company-pages';
 import { articleDateModified, routeDateModified } from '@/lib/content-dates';
 import { articleStructuredImagePaths } from '@/lib/og-cards';
 import { SITE_URL } from '@/lib/site';
@@ -22,6 +22,7 @@ export const SITEMAP_STANDALONE_PATHS = [
   '/market-map/public/',
   '/market-map/rounds/',
   '/playground/',
+  COMPANIES_PATH,
   '/companies/unitree/',
   ...COMPANY_BRIEF_PATHS,
   '/how-robots-work/',

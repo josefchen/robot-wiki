@@ -129,6 +129,7 @@ const DEFAULT_STATIC_ROUTES = [
   '/market-map/public',
   '/market-map/rounds',
   '/playground',
+  '/companies',
   '/companies/unitree',
   ...COMPANY_BRIEF_PATHS.map((path) => path.slice(0, -1)),
   '/how-robots-work',
