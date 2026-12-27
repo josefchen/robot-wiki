@@ -92,7 +92,7 @@ export default function RecentRoundsPage() {
             path: ROUNDS_PAGE_PATH,
             csvPath: ROUNDS_CSV_PATH,
             name: 'Robotics funding rounds',
-            description: `${EXPORTED_ROUNDS.length} robotics funding rounds in 2026: closed, announced, unconfirmed and in talks, each with its source. Amounts are in the announced currency and are not converted. The totals on the page count only rows with status "closed" and in_window "yes". January to June holds United Kingdom and Europe rounds only. Coverage is strongest above $100M outside China; smaller rounds are examples.`,
+            description: `${EXPORTED_ROUNDS.length} robotics funding rounds in 2026: closed, announced, unconfirmed and in talks, each with its source. Amounts are in the announced currency and are not converted. The totals on the page count only rows with status "closed" and in_window "yes". January to June holds United Kingdom and Europe rounds only. For rounds announced through 14 November 2026, coverage is strongest above $100M outside China; smaller and later rounds are selected examples.`,
             dateModified: ROUNDS_AS_OF,
             columns: ROUNDS_CSV_COLUMNS,
             temporalCoverage: exportedRoundsSpan(),

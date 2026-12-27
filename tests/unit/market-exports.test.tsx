@@ -32,6 +32,9 @@ describe('Market downloads', () => {
           ? String(company.totalRaisedUsd)
           : company.absent.totalRaisedUsd!.state === 'not-applicable' ? 'n/a' : 'not disclosed',
       );
+      if (company.absent['round.type']?.state === 'not-applicable') {
+        expect(row.latest_round_source, company.id).toBe('n/a');
+      }
       for (const column of COMPANIES_CSV_COLUMNS) {
         if (column !== 'caveat') expect(row[column], `${company.id} ${column}`).not.toBe('');
       }

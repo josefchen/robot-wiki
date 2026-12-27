@@ -71,7 +71,7 @@ export function buildCompaniesCsv(companies: readonly Company[] = COMPANIES): st
       value('round.valuationUsd', round?.valuationUsd),
       value('round.leadInvestors', round?.leadInvestors.join(LIST)),
       // Only a recorded pointer: the first listed source is not evidence for the round.
-      round ? (round.sourceUrl ?? 'see sources') : 'n/a',
+      company.absent['round.type']?.state === 'not-applicable' ? 'n/a' : (round?.sourceUrl ?? 'see sources'),
       round?.caveat?.text ?? '',
       company.confidence,
       `${SITE_URL}/market-map/#company-${company.id}`,
