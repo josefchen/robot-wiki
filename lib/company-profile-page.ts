@@ -140,10 +140,11 @@ export function productKinds(profile: CompanyProfile): string[] {
 }
 
 /**
- * The header's lead, without its closing date: the latest full year's units
- * and total revenue from the listing documents, then what this page's product
- * rows are, which the date dates. The count is the page's, not the company's:
- * the shop sells parts and accessories that are not rows.
+ * The header's lead, without its closing date: what the company is, from its
+ * city and the robots it reports sales of; the latest full year's units and
+ * total revenue from the listing documents; then what this page's product rows
+ * are, which the date dates. The count is the page's, not the company's: the
+ * shop sells parts and accessories that are not rows.
  */
 export function profileLead(profile: CompanyProfile): string {
   const counts = profilePageCounts(profile);
@@ -152,8 +153,10 @@ export function profileLead(profile: CompanyProfile): string {
   const units = latestUnitsSold(profile);
   const period = calendarYearPeriod(profile, units.year);
   const sold = joinList(units.lines.map((row) => `${formatCount(row.sold)} ${row.line}s`));
+  const robots = joinList(units.lines.map((row) => row.line));
   return (
-    `${possessive(profile.company.name)} listing documents report ${units.year} sales of ${sold} and total revenue of ` +
+    `${profile.company.name} is a ${profile.company.hq.value} company that builds ${robots} robots. ` +
+    `Its listing documents report ${units.year} sales of ${sold} and total revenue of ` +
     `${unbroken(periodMoney(period, period.revenue))}; this page lists ${counts.products} of the company’s ` +
     `${joinList(productKinds(profile))}, ${prices.priced} of them with a list price from ` +
     `${unbroken(formatUsdPrice(range.low))} to ${unbroken(formatUsdPrice(range.high))}`
