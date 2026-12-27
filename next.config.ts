@@ -125,9 +125,8 @@ export default function configureNext(phase: string) {
   // Next 16.3's installed config loader gives NEXT_DEPLOYMENT_ID precedence
   // over deploymentId (despite the bundled guide saying the reverse). Its
   // output:export + Turbopack Google-font path rejects nonempty asset
-  // suffixes as extra virtual-query entries, so this static export
-  // advertises no deployment ID. VERCEL_DEPLOYMENT_ID and provider
-  // routing/settings remain untouched.
+  // suffixes as extra virtual-query entries, so this build writes no
+  // deployment ID. On Vercel the served pages still carry one (?dpl=).
   process.env.NEXT_DEPLOYMENT_ID = '';
   // Omit deploymentId entirely: Turbopack appends ?dpl= to font CSS for
   // an explicit empty ID, while the preload emitter omits that empty query.

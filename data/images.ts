@@ -3853,9 +3853,10 @@ export function legalBasis(image: SiteImage): LegalBasis {
 }
 
 /**
- * The byte/style preservation policy. A mark carries the same promise as an
- * external photograph: the shipped bytes are the retrieved bytes, and only
- * the registered contain-fit placement may differ.
+ * The byte/style preservation policy. An external photograph ships the bytes
+ * that were retrieved. A company mark may be saved smaller (at most 800 px) or
+ * with fewer colours, never cropped or redrawn; its record then keeps the
+ * SHA-256 of the original file.
  */
 export function preservationPolicy(image: SiteImage): PreservationPolicy {
   return image.preservationPolicy ?? 'external-bytes-preserved';

@@ -254,6 +254,38 @@
   padding-inline: var(--article-gutter);
 }
 
+/*
+ * The ink of a company mark (components/ui/logo-mark.tsx): one fill seen
+ * through the mark's file. The element gives the file as --mark, and its crop
+ * when it has one. Older WebKit reads only the prefixed properties.
+ */
+.mark-ink {
+  -webkit-mask-image: var(--mark);
+  mask-image: var(--mark);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: var(--mark-size, 100% 100%);
+  mask-size: var(--mark-size, 100% 100%);
+  -webkit-mask-position: var(--mark-at, 0% 0%);
+  mask-position: var(--mark-at, 0% 0%);
+  /* Printers drop background fills, and here the fill is the mark. */
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* High-contrast mode paints every fill in the page colour, which hides the mark. */
+@media (forced-colors: active) {
+  .mark-ink {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}
+
+/* On /credits the ink is the file's own <img>: its pixels stay out of view. */
+img.mark-ink {
+  object-position: -100000px -100000px;
+}
+
 /* The market pages carry wide tables and the map: the same gutters and
    masthead on a wider frame. */
 .sheet-wide {

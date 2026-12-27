@@ -11,6 +11,7 @@ export const SEO_RULES = {
   'description-length': 'a sitemap page has one meta description of 70 to 155 characters',
   'img-alt': 'every <img> has non-empty alt text',
   'json-ld': 'every page carries JSON-LD that parses',
+  'page-size': 'a sitemap page is under 1.9 MB of HTML, inside the 2 MB Googlebot reads',
   'sitemap-lastmod': 'every sitemap <url> has a <lastmod>',
   'sitemap-coverage': 'every indexable exported page is in the sitemap',
   'llms-article': 'llms.txt lists every published article',
@@ -30,6 +31,14 @@ export interface SeoViolation {
 export const TITLE_MAX = 60;
 export const DESCRIPTION_MIN = 70;
 export const DESCRIPTION_MAX = 155;
+
+/**
+ * Googlebot reads the first 2 MB of a page, uncompressed, and indexes only
+ * that part, so the end of a longer page is not in Google. The limit leaves
+ * room for a page to be split before it gets there.
+ * https://developers.google.com/search/docs/crawling-indexing/googlebot
+ */
+export const PAGE_BYTES_MAX = 1_900_000;
 
 const length = (text: string) => [...text].length;
 
@@ -65,6 +74,12 @@ export function inspectSearchSnippet(document: Document, route: string): SeoViol
     });
   }
   return violations;
+}
+
+/** The HTML size rule, which binds the pages the sitemap lists. */
+export function inspectPageSize(bytes: number, route: string): SeoViolation[] {
+  if (bytes <= PAGE_BYTES_MAX) return [];
+  return [{ route, rule: 'page-size', detail: `${bytes} bytes of HTML, limit ${PAGE_BYTES_MAX}; split the page` }];
 }
 
 /** Alt text and JSON-LD rules, which bind every exported page. */

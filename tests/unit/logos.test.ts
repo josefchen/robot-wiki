@@ -39,6 +39,15 @@ describe('market-map logo lookup', () => {
     }
   });
 
+  it('keeps every raster mark light: the market map loads about a hundred at once', () => {
+    const heavy = companyLogoIds()
+      .map((id) => getCompanyLogo(id)!.file)
+      .filter((file) => /\.(png|webp|jpe?g)$/.test(file))
+      .map((file) => ({ file, bytes: readFileSync(join(repoRoot, 'public', file)).length }))
+      .filter(({ bytes }) => bytes > 40_000);
+    expect(heavy).toEqual([]);
+  });
+
   it('covers every company.logo and every logo looked up by name, and nothing else', () => {
     const used = [
       ...new Set([

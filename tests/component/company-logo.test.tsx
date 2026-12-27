@@ -149,18 +149,20 @@ describe('CompanyLogo', () => {
       expect(container.innerHTML, company.id).not.toMatch(/filter|grayscale|logo-plate/);
       // The only paint is the ink token, shown through the file's alpha.
       expect(ink.className.split(/\s+/), company.id).toContain(LOGO_INK_CLASS);
+      expect(ink.className.split(/\s+/), company.id).toContain('mark-ink');
       expect(LOGO_INK_CLASS).toBe('bg-text-dim');
       const style = ink.getAttribute('style') ?? '';
       const mode = markInk(company.logo);
       expect(mark, company.id).toHaveAttribute('data-logo-ink-mode', mode);
       if (mode === 'dark') {
         // The file's alpha less its luminance: white cut out of the badge.
-        expect(style, company.id).toContain(`mask-image: url("${file}"), url("${file}")`);
+        expect(style, company.id).toContain(`--mark: url("${file}"), url("${file}")`);
         expect(style, company.id).toContain('mask-mode: alpha, luminance');
         expect(style, company.id).toContain('mask-composite: subtract');
       } else {
-        expect(style, company.id).toContain(`mask-image: url("${file}");`);
-        expect(style, company.id).toContain(`mask-mode: ${mode === 'light' ? 'luminance' : 'alpha'};`);
+        expect(style, company.id).toContain(`--mark: url("${file}");`);
+        // A mask made from an image reads its alpha unless told otherwise.
+        expect(style.includes('mask-mode: luminance'), company.id).toBe(mode === 'light');
         expect(style, company.id).not.toContain('mask-composite');
       }
       expect(ink).toHaveAttribute('aria-hidden', 'true');

@@ -111,7 +111,9 @@ export type FigureKind = (typeof FIGURE_KINDS)[number];
  *
  * `external-bytes-preserved` promises that the
  * file on disk is the file that was retrieved, so a recolour, crop, filter
- * or redraw would show up as a byte-hash mismatch.
+ * or redraw would show up as a byte-hash mismatch. A company mark may also be
+ * a smaller copy of that file; its record in data/logo-images.ts says so and
+ * keeps the original's hash.
  * `first-party-restyled-semantics-preserved` is the weaker promise the two
  * original diagrams need, because brand-v2 restyles them: their bytes may
  * change, but their semantic geometry and label text may not.

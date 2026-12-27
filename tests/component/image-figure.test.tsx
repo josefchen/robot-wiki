@@ -256,18 +256,19 @@ describe('figure treatment by kind', () => {
       expect(img, id).toHaveAttribute('height', String(image.height));
       expect(screen.getByRole('img', { name: image.alt }), id).toBe(img);
       // Painted as the ink, never as the file: the ink class, the file as
-      // its mask, and the file's own pixels set outside the element.
+      // its mask, and (by the mark-ink class) the file's own pixels set
+      // outside the element.
       expect(img.className, id).toContain('bg-text-dim');
       expect(img.className, id).toContain('object-none');
-      expect(img.style.objectPosition, id).toBe('-100000px -100000px');
-      expect(img.style.maskImage, id).toBe(`url("${image.file}")`);
+      expect(img.className.split(/\s+/), id).toContain('mark-ink');
+      expect(img.style.getPropertyValue('--mark'), id).toBe(`url("${image.file}")`);
       expect(img.style.filter, id).toBe('');
       // The mask is the file scaled by file / artwork box and positioned so
       // the box's margins fall outside: exactly the file when there is no box.
       const box = MARK_PLACEMENT[id].box ?? [0, 0, 1, 1];
       expect(MARK_PLACEMENT[id].box !== null, id).toBe(cropped);
-      const [sizeX, sizeY] = img.style.maskSize.split(' ').map(Number.parseFloat);
-      const [atX, atY] = img.style.maskPosition.split(' ').map(Number.parseFloat);
+      const [sizeX, sizeY] = (img.style.getPropertyValue('--mark-size') || '100% 100%').split(' ').map(Number.parseFloat);
+      const [atX, atY] = (img.style.getPropertyValue('--mark-at') || '0% 0%').split(' ').map(Number.parseFloat);
       expect(sizeX, id).toBeCloseTo(100 / (box[2] - box[0]), 0);
       expect(sizeY, id).toBeCloseTo(100 / (box[3] - box[1]), 0);
       if (cropped) {

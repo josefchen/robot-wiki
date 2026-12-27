@@ -37,7 +37,7 @@ export const LOGO_INK_CLASS = 'bg-text-dim';
 /** Where the mask file sits in the element: the whole file stretched to the box, or a crop. */
 export type MaskCrop = { size: string; position: string };
 
-const FULL_FILE: MaskCrop = { size: '100% 100%', position: '0 0' };
+const FULL_FILE: MaskCrop = { size: '100% 100%', position: '0% 0%' };
 
 /**
  * The crop that fills an element sized to the artwork box with that box of
@@ -48,20 +48,23 @@ const FULL_FILE: MaskCrop = { size: '100% 100%', position: '0 0' };
 export function artworkCrop({ box, image }: MarkGeometry): MaskCrop {
   const scaleX = image.width / box.width;
   const scaleY = image.height / box.height;
+  const scalePercent = (scale: number) => `${Number((scale * 100).toFixed(3))}%`;
   const at = (offset: number, scale: number) =>
     scale > 1.0001 ? (((-offset / (scale - 1)) * 100).toFixed(3) + '%') : '0%';
   return {
-    size: `${(scaleX * 100).toFixed(3)}% ${(scaleY * 100).toFixed(3)}%`,
+    size: `${scalePercent(scaleX)} ${scalePercent(scaleY)}`,
     position: `${at(image.left / box.width, scaleX)} ${at(image.top / box.height, scaleY)}`,
   };
 }
 
 /**
- * The CSS mask that draws a mark file as ink, stretched to its box. Most
- * marks use their alpha. A mark recorded in LUMINANCE_MASKS
- * (lib/market-map-marks.ts) uses its colours instead: `light` inks the
- * light parts (luminance x alpha); `dark` inks the dark parts and cuts the
- * white ones out (the file's alpha less its luminance mask).
+ * The CSS mask that draws a mark file as ink, stretched to its box. The
+ * `mark-ink` class (app/globals.css) holds what every mask shares, and only
+ * the file and its crop are written here: a page draws hundreds of marks, and
+ * each one is in its HTML twice. Most marks use their alpha. A mark recorded
+ * in LUMINANCE_MASKS (lib/market-map-marks.ts) uses its colours instead:
+ * `light` inks the light parts (luminance x alpha); `dark` inks the dark parts
+ * and cuts the white ones out (the file's alpha less its luminance mask).
  */
 export function logoMaskStyle(
   file: string,
@@ -69,32 +72,17 @@ export function logoMaskStyle(
   crop: MaskCrop = FULL_FILE,
 ): CSSProperties {
   const image = `url("${file}")`;
-  // The prefixed longhands come first so the standard ones win where both
-  // are understood; older WebKit reads only the prefixed alpha mask.
-  const fill = {
-    WebkitMaskRepeat: 'no-repeat',
-    WebkitMaskSize: crop.size,
-    WebkitMaskPosition: crop.position,
-    maskRepeat: 'no-repeat',
-    maskSize: crop.size,
-    maskPosition: crop.position,
-  } as const;
-  if (ink === 'dark') {
-    return {
-      WebkitMaskImage: `${image}, ${image}`,
+  return {
+    '--mark': ink === 'dark' ? `${image}, ${image}` : image,
+    ...(crop.size !== FULL_FILE.size && { '--mark-size': crop.size }),
+    ...(crop.position !== FULL_FILE.position && { '--mark-at': crop.position }),
+    ...(ink === 'light' && { maskMode: 'luminance' }),
+    ...(ink === 'dark' && {
       WebkitMaskComposite: 'source-out',
-      maskImage: `${image}, ${image}`,
       maskMode: 'alpha, luminance',
       maskComposite: 'subtract',
-      ...fill,
-    };
-  }
-  return {
-    WebkitMaskImage: image,
-    maskImage: image,
-    maskMode: ink === 'light' ? 'luminance' : 'alpha',
-    ...fill,
-  };
+    }),
+  } as CSSProperties;
 }
 
 const percent = (part: number, whole: number) => `${((part / whole) * 100).toFixed(3)}%`;
@@ -144,7 +132,7 @@ export function LogoMark({ file, label, geometry, ink = 'alpha', className, data
         <span
           aria-hidden="true"
           data-logo-ink=""
-          className={cx('pointer-events-none absolute', LOGO_INK_CLASS)}
+          className={cx('mark-ink pointer-events-none absolute', LOGO_INK_CLASS)}
           style={{
             left: percent(image.left, box.width),
             top: percent(image.top, box.height),
@@ -158,9 +146,9 @@ export function LogoMark({ file, label, geometry, ink = 'alpha', className, data
   }
   // The registered file as the ink layer, named by its alt (the box around
   // it is not named again). It fills the artwork box and the mask crops the
-  // file to it, so the element never reaches past the box; object-position
-  // sets the file's own pixels outside the element, which clips them, so
-  // only the ink paints.
+  // file to it, so the element never reaches past the box; `mark-ink` sets the
+  // file's own pixels outside the element, which clips them, so only the ink
+  // paints.
   return (
     <span {...outer}>
       <img
@@ -172,13 +160,10 @@ export function LogoMark({ file, label, geometry, ink = 'alpha', className, data
         decoding="async"
         data-logo-ink=""
         className={cx(
-          'pointer-events-none absolute inset-0 h-full w-full max-w-none object-none',
+          'mark-ink pointer-events-none absolute inset-0 h-full w-full max-w-none object-none',
           LOGO_INK_CLASS,
         )}
-        style={{
-          objectPosition: '-100000px -100000px',
-          ...logoMaskStyle(file, ink, artworkCrop(geometry)),
-        }}
+        style={logoMaskStyle(file, ink, artworkCrop(geometry))}
       />
     </span>
   );
