@@ -107,6 +107,12 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     description: 'Robot learning benchmarks compared: what LIBERO, CALVIN, RoboCasa365, RoboLab and RoboArena count, the best scores, and how well they predict real robots.',
     queries: ['robot learning benchmarks', 'LIBERO benchmark', 'CALVIN benchmark', 'RoboArena leaderboard', 'RoboCasa365', 'sim-to-real correlation'],
   },
+  '/data-hardware/robot-data-formats/': {
+    title: 'Robot Data Formats: LeRobot, RLDS, HDF5, MCAP',
+    headTerm: 'robot data formats',
+    description: 'Robot data formats compared: what LeRobot 3.0, RLDS, HDF5, Zarr, MCAP and Lance store, measured sizes and speeds, and six mistakes that ruin training.',
+    queries: ['robot data formats', 'LeRobot dataset vs RLDS', 'robot learning dataset format', 'convert rosbag to LeRobot', 'RLDS to LeRobot', 'HDF5 vs Zarr robot learning'],
+  },
   '/data-hardware/tactile-sensing/': {
     title: 'Tactile Sensing for Robots: Sensors and Results',
     headTerm: 'tactile sensing',

@@ -634,6 +634,12 @@ const entries: Array<[Domain, string, string, string]> = [
     'Which scores still tell policies apart.',
   ],
   [
+    'data-hardware',
+    'robot-data-formats',
+    'Robot Data Formats',
+    'What to record in and train from.',
+  ],
+  [
     'classical',
     'kinematics',
     'Kinematics',
@@ -871,6 +877,7 @@ const PUBLISHED = new Set([
   'data-hardware/robot-computers',
   'data-hardware/lerobot',
   'data-hardware/robot-benchmarks',
+  'data-hardware/robot-data-formats',
   'classical/kinematics',
   'classical/motion-planning',
   'classical/control',
