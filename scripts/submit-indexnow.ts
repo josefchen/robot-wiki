@@ -1,13 +1,17 @@
 /**
- * Submit every sitemap URL to IndexNow. Production deploys run this after
+ * Submit the sitemap pages that changed in the last seven days to IndexNow,
+ * by the dates in data/content-dates.json. Production deploys run this after
  * the host is serving the new files (GitHub deployment_status). Local and
  * preview builds do not submit.
  *
  *   node scripts/submit-indexnow.ts [--dry-run]
  */
-import { publishedModules } from '../data/modules.ts';
-import { articleMarkdownUrl } from '../lib/article-markdown-url.ts';
-import { INDEXNOW_ENDPOINT, INDEXNOW_KEY_LOCATION, indexNowPayload, indexNowUrlList } from '../lib/indexnow.ts';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import {
+  INDEXNOW_ENDPOINT, INDEXNOW_KEY_LOCATION, indexNowPayload, recentPages, sitemapLocs,
+  type ContentDates,
+} from '../lib/indexnow.ts';
 import { SITE_URL } from '../lib/site.ts';
 
 const dryRun = process.argv.includes('--dry-run');
@@ -21,13 +25,18 @@ if (!sitemapResponse.ok) {
   process.exit(1);
 }
 
-const urls = indexNowUrlList(
-  await sitemapResponse.text(),
-  publishedModules().map((entry) => articleMarkdownUrl(entry.domain, entry.slug)),
-);
-if (urls.length === 0) {
+const sitemap = await sitemapResponse.text();
+if (sitemapLocs(sitemap).length === 0) {
   console.error('indexnow: sitemap listed no URLs');
   process.exit(1);
+}
+const dates = JSON.parse(
+  readFileSync(join(import.meta.dirname, '../data/content-dates.json'), 'utf8'),
+) as ContentDates;
+const urls = recentPages(sitemap, dates, new Date());
+if (urls.length === 0) {
+  console.log('indexnow: no page changed in the last seven days, so nothing is submitted');
+  process.exit(0);
 }
 
 const payload = indexNowPayload(urls);
