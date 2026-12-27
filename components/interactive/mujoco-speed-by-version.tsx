@@ -97,7 +97,7 @@ export function MujocoSpeedByVersion({ className }: { className?: string }) {
       figureId="mujoco-speed-by-version"
       className={className}
       kicker="Same scenes, one processor core"
-      heading="MuJoCo 4.2 is about twice as fast as 3.17"
+      heading="Nine scenes run about twice as fast in MuJoCo 4.2"
       stage={
         <FigureStage>
           <p className="m-0 font-sans text-sm text-text-dim">
@@ -149,14 +149,15 @@ export function MujocoSpeedByVersion({ className }: { className?: string }) {
       method={
         <>
           <div>
-            These are timings from mjbench, an open speed tracker that MuJoCo’s own changelog links to. All four versions
-            were timed in December 2026 on one core of an AMD Threadripper 7960X running Ubuntu 22.04. Each scene ran five
-            times per version, each time next to a run of one fixed version from November 2026, and the ratio of the two
-            cancels slow changes in the machine. The tracker builds MuJoCo from source and times the first change after
-            each release, which only raises the version number, so ready-built packages can differ. The speed of a scene
-            also depends on its settings, which stay the same here. Contact and solver code changed between versions, so a
-            scene does not move exactly alike in each. The scenes hold rigid bodies only; soft bodies are left out. No
-            graphics card is used.
+            These are timings from mjbench, an open speed tracker kept by Kevin Zakka, lead author of mjlab and a
+            contributor to MuJoCo. MuJoCo’s own changelog links to it. All four versions were timed in December 2026 on
+            one core of an AMD Threadripper 7960X running Ubuntu 22.04. Each scene ran five times per version, each time
+            next to a run of one fixed build from November 2026, and the ratio of the two cancels slow changes in the
+            machine. The tracker builds MuJoCo from source and times the first change after each release, which only
+            raises the version number, so ready-built packages can differ. The speed of a scene also depends on its
+            settings, which stay the same here. Contact and solver code changed between versions, so a scene does not
+            move exactly alike in each. The scenes hold rigid bodies only; soft bodies are left out. So are six variants
+            of the two scenes with a simple humanoid, which ran 1.7 to 2.0 times as fast in 4.2. No graphics card is used.
           </div>
           <ChartDescription
             open
