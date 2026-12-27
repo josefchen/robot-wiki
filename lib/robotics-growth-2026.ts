@@ -127,7 +127,7 @@ export const GROWTH_ROWS: readonly GrowthRow[] = [
     from: 'Q3 2025',
     to: 'Q3 2026',
     counter: 'Association for Advancing Automation',
-    citationIds: ['a3-robot-orders-q3-2025', 'a3-robot-orders-q3-2026'],
+    citationIds: ['a3-robot-orders-q3-2025', 'a3-orders-q3-2026'],
   },
 ];
 
