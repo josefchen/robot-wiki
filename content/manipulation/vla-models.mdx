@@ -1,11 +1,11 @@
 ---
 title: "Vision-Language-Action Models"
-description: "How vision-language-action models adapt web-trained vision-language models to turn camera images and instructions into robot moves."
+description: "What a vision-language-action (VLA) model is, which one fits a 24 GB graphics card, what its license allows, and how VLAs do in outside tests."
 domain: manipulation
 slug: vla-models
 order: 4
 status: published
-lastReviewed: "2026-12-24"
+lastReviewed: "2026-12-27"
 citations:
   - rt1-2022
   - rt2-2023
@@ -55,90 +55,166 @@ citations:
   - robolab-leaderboard-2026
   - pi1-2026
   - dreamzero-2026
+  - gr00t-n17-faq-2026
+  - galbot-astra-policies-2026
+  - armnetbench-results-2026
+  - armnetbench-2026
+  - so101-failure-recovery-2026
+  - so101-demo-scaling-2026
+  - vla-replica-2026
+  - openpi-repo-2024
+  - lerobot-hardware-guide-2026
+  - openpi-weights-license-2025
+  - openpi-gemma-license-2025
+  - openpi-training-config-2026
+  - gr00t-hardware-guide-2026
+  - isaac-gr00t-repo-2026
+  - nvidia-open-model-license-2025
+  - gear-sonic-license-2026
+  - molmoact2-repo-2026
+  - lerobot-pypi-2026
+  - openvla-readme-2026
+  - llama-2-license-2023
+  - inspect-robots-so101-repo
+  - inspect-robots-rig-reference-2026
+  - openpi-norm-stats-2026
+  - robodojo-2026
+  - robodojo-agent-leaderboard-2026
+  - roboarena-leaderboard-2026-12
+  - robolab-task-docs-2026
+  - praxis-1-droid-card-2026
 seeAlso:
-  - "data-hardware/evaluation-crisis"
+  - "manipulation/comparison-matrix"
   - "manipulation/generalist-policies"
+  - "data-hardware/evaluation-crisis"
   - "manipulation/rl-finetuning"
 ---
 
 import { ActionTokenization } from '@/components/interactive/action-tokenization';
 
-A <Term id="vision-language-action-model">vision-language-action (VLA)</Term> model is a robot policy that maps camera images and a language instruction to motor commands. Most start from a vision-language model pretrained on web images and text, then train on robot demonstrations. Knowledge of objects, words and space then carries over to robots, which have far less data of their own <Cite id="rt2-2023" />.
+A <Term id="vision-language-action-model">vision-language-action (VLA)</Term> model is a robot policy that turns camera images and a written instruction into motor commands. Most start from a vision-language model trained on web images and text, so knowledge of objects and words carries over <Cite id="rt2-2023" />. Several can be downloaded, but NVIDIA says no open one works perfectly on a new robot without further training <Cite id="gr00t-n17-faq-2026" />.
+
+An ordinary program [repeats fixed moves](/data-hardware/industrial-deployment/#the-installed-base-repeats-fixed-motions). A VLA chooses each move from what the cameras show. In [agentic robotics](/frontier/agentic-robotics/), a general language model decides each step and can call a VLA as one of its tools <Cite id="galbot-astra-policies-2026" />.
 
 <Image id="gemini-robotics-aloha-dexterous-2025" />
 
+## Which VLA model should a new project start from?
+
+π0.5 did best in the outside test in the table's last column. ArmnetBench gave each model 50 demonstrations per task and about 30 tries at each of 12 tasks on low-cost SO-101 arms <Cite id="armnetbench-results-2026" />. Its authors call the ranking an initial comparison <Cite id="armnetbench-2026" />. π0.5 also scored above SmolVLA in [three more SO-101 tests](/data-hardware/lerobot/#π05-led-three-outside-benchmarks-on-the-so-101) <Cite id="so101-failure-recovery-2026" /> <Cite id="so101-demo-scaling-2026" />. The authors of one say its gaps are not statistically settled <Cite id="vla-replica-2026" />.
+
+A 24 GB card, such as an RTX 4090, meets most of the running needs stated here. Training is harder.
+
+<ColumnComparison label="Compare VLA models by" initial="Memory to train">
+
+| Model | Memory to run | Memory to train | May a company use it? | Outside test |
+| --- | --- | --- | --- | --- |
+| [π0.5](/manipulation/pi-line/), Physical Intelligence | Over 8 GB <Cite id="openpi-repo-2024" /> | 24 to 40 GB in LeRobot, where 24 GB is tight even at one sample a step <Cite id="lerobot-hardware-guide-2026" />; over 70 GB for every weight in openpi <Cite id="openpi-repo-2024" /> | Neither license named for it bars that, but which one covers the weights is [unsettled](/manipulation/pi-line/#what-license-covers-the-weights): Apache 2.0 <Cite id="openpi-weights-license-2025" />, or Google's Gemma terms, which ban some uses and must be passed on to customers <Cite id="openpi-gemma-license-2025" /> | 47.6% <Cite id="armnetbench-results-2026" /> |
+| π0, Physical Intelligence | Over 8 GB <Cite id="openpi-repo-2024" /> | Over 22.5 GB with LoRA in openpi <Cite id="openpi-repo-2024" />, which has sample settings for it <Cite id="openpi-training-config-2026" />; otherwise as π0.5 | As π0.5 | 35.1% <Cite id="armnetbench-results-2026" /> |
+| [GR00T N1.7](/manipulation/nvidia-gr00t/), NVIDIA | 16 GB or more <Cite id="gr00t-hardware-guide-2026" /> | 40 GB or more <Cite id="gr00t-hardware-guide-2026" /> | Yes <Cite id="isaac-gr00t-repo-2026" />. Products must say “Built on NVIDIA Cosmos” <Cite id="nvidia-open-model-license-2025" />; passing the model on takes a copy of the license and NVIDIA's notice <Cite id="gear-sonic-license-2026" /> | 29.4% <Cite id="armnetbench-results-2026" /> |
+| MolmoAct 2, Ai2 | Under 16 GB for the two-armed YAM version at reduced precision; about 88 GB for the DROID version at full precision <Cite id="molmoact2-repo-2026" /> | Not stated | Apache 2.0 allows it, but Ai2 says the model is intended for research and education <Cite id="molmoact2-repo-2026" /> | 18.9% <Cite id="armnetbench-results-2026" /> |
+| SmolVLA, Hugging Face | Not stated; 450M parameters <Cite id="smolvla-2025" /> | 10 to 16 GB in LeRobot <Cite id="lerobot-hardware-guide-2026" /> | The code, yes, under Apache 2.0 <Cite id="lerobot-pypi-2026" />. Check the weights' own download page | 15.0% <Cite id="armnetbench-results-2026" /> |
+| OpenVLA, Stanford and others | 15 to 17 GB, or 7 GB with 4-bit weights <Cite id="openvla-2024" /> | About 27 GB or more with LoRA <Cite id="openvla-readme-2026" /> | Yes, under Llama 2's license <Cite id="openvla-readme-2026" />. It asks for a copy of the license, Meta's notice and respect for its use policy, and bars using the model to improve other language models. Companies with over 700 million monthly users when Llama 2 came out must ask Meta <Cite id="llama-2-license-2023" /> | Not tested |
+
+</ColumnComparison>
+
+LeRobot's figures are rough estimates for eight samples a step <Cite id="lerobot-hardware-guide-2026" />. LoRA trains only small added weights.
+
+| With one 24 GB card | What it takes | What tests on SO-101 arms suggest |
+| --- | --- | --- |
+| Rent a 40 GB card to train π0.5, then run it on the 24 GB card | About 4 to 8 rented hours for 50 recordings, a rough estimate <Cite id="lerobot-hardware-guide-2026" /> | First of ArmnetBench's seven methods <Cite id="armnetbench-results-2026" /> |
+| Train SmolVLA | Fits, in LeRobot <Cite id="lerobot-hardware-guide-2026" /> | Last of the seven <Cite id="armnetbench-results-2026" /> |
+| Train π0 with LoRA | Just fits, in openpi on Ubuntu 22.04 <Cite id="openpi-repo-2024" /> | Unclear. In a one-task study, LoRA training left π0.5 with 4 successes in 110 tries <Cite id="so101-demo-scaling-2026" /> |
+| Train [ACT](/manipulation/action-chunking/), a much smaller model, for one fixed job | 2 to 6 GB in LeRobot <Cite id="lerobot-hardware-guide-2026" /> | In that study, 37 of 40 after 100 demonstrations against π0.5's 30, a gap the author calls borderline; after 12, one against 16 <Cite id="so101-demo-scaling-2026" /> |
+
+Begin on a real arm with one slow move <Cite id="inspect-robots-so101-repo" />, an emergency stop within reach <Cite id="inspect-robots-rig-reference-2026" /> and [people out of the way](/frontier/safety-and-assurance/).
+
 <span id="a-vla-writes-a-move-the-way-it-writes-a-sentence" />
+<span id="a-vla-writes-a-move-as-a-short-sentence" />
 
-## A VLA writes a move as a short sentence
+## How does a VLA write a move?
 
-Given an image and "pick up the apple", a VLA predicts the next arm command. One common format takes seven numbers: three move the hand, three turn it and one opens or closes the gripper. The original OpenVLA rounds each number to one of 256 slots and writes each slot as a word. RT-2 adds a word that marks the task as finished <Cite id="openvla-2024" /> <Cite id="rt2-2023" />.
+One common format is seven numbers: three move the hand, three turn it and one opens or closes the gripper. The original OpenVLA rounds each to one of 256 slots and writes each slot as a word. RT-2 adds a word that marks the task as finished <Cite id="openvla-2024" /> <Cite id="rt2-2023" />.
 
 <ActionTokenization className="my-6" />
 
-At the figure's first moment, the left/right command of 0.4143 falls in slot 181, which starts at 0.4140625. Decoding returns the slot center, about 0.4180. [Behavior cloning](/manipulation/bc-foundations/) trains the same loop on demonstrations alone. [Diffusion Policy](/manipulation/diffusion-policy/) also learns from demonstrations but generates continuous commands by removing noise <Cite id="diffusion-policy-2023" />.
+[Diffusion Policy](/manipulation/diffusion-policy/), a [behavior cloning](/manipulation/bc-foundations/) method, skips the words and generates continuous commands by removing noise <Cite id="diffusion-policy-2023" />.
 
 ## Web pretraining doubled success on new tasks
 
-RT-1 (2022) showed that one <Term id="transformer">transformer</Term> could perform hundreds of real tasks. It trained on about 130,000 demonstrations of 744 tasks from 13 robots and succeeded on 97% of seen instructions and 76% of unseen ones <Cite id="rt1-2022" />.
+RT-1 (2022) trained one <Term id="transformer">transformer</Term> on about 130,000 demonstrations of 744 tasks from 13 robots. It succeeded on 97% of seen instructions and 76% of unseen ones <Cite id="rt1-2022" />.
 
-<div className="my-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
-  <Stat label="levels per number" value="256" note="evenly spaced" accent />
-  <Stat label="episodes" value="~130k" note="700+ tasks, 13 robots" />
-  <Stat label="control rate" value="3 Hz" note="three moves per second" />
-</div>
+RT-2 (2023) <Term id="fine-tuning">fine-tuned</Term> <Term id="vision-language-model">vision-language models</Term> of up to 55 billion parameters to write actions as text. Across about 6,000 physical trials it matched RT-1 on seen tasks and roughly doubled success on new ones <Cite id="rt2-2023" />. [Gemini Robotics](/manipulation/gemini-robotics/) 1.5 reasons in short text between actions, and VLA-0 writes the actions themselves as plain text <Cite id="gemini-robotics-15-2025" /> <Cite id="vla-0-2025" />.
 
-RT-2 (2023) <Term id="fine-tuning">fine-tuned</Term> <Term id="vision-language-model">vision-language models</Term> of up to 55 billion parameters to write actions as text. Across about 6,000 physical trials it matched RT-1 on seen tasks and roughly doubled success on new ones. With step-by-step reasoning it picked a rock as an improvised hammer <Cite id="rt2-2023" />. [Gemini Robotics](/manipulation/gemini-robotics/) 1.5 reasons in short text between actions, and VLA-0 writes the actions themselves as plain text <Cite id="gemini-robotics-15-2025" /> <Cite id="vla-0-2025" />.
+<span id="pooled-robot-data-helps-small-datasets-most" />
 
-## Pooled robot data helps small datasets most
+## What does pooled robot data add?
 
-<Term id="open-x-embodiment">Open X-Embodiment</Term> (OXE, 2023) merged 60 datasets from 34 labs: over a million real episodes from 22 kinds of robot. On <Term id="cross-embodiment">cross-embodiment</Term> data, RT-1-X beat each lab's own model on four of five small datasets, with 50% higher mean success. RT-2-X reached 75.8% on skills seen only in another arm's data, against 27.3% for RT-2 <Cite id="open-x-embodiment-2023" />.
+<Term id="open-x-embodiment">Open X-Embodiment</Term> merged recordings from 34 labs <Cite id="open-x-embodiment-2023" />. [Cross-Embodiment Learning](/manipulation/cross-embodiment/#what-did-rt-x-gain-from-pooling-robots) covers the gains for robots with little data.
 
-<Image id="open-x-embodiment-overview-2023" />
+| Model or study | What it learned from | Result |
+| --- | --- | --- |
+| Octo <Cite id="octo-2024" /> | 800,000 Open X-Embodiment recordings | Takes words or goal pictures; fine-tunes in hours on a consumer GPU |
+| OpenVLA <Cite id="openvla-2024" /> | 970,000 demonstrations | Beat RT-2-X by 16.5 points with seven times fewer parameters |
+| Xiaomi-Robotics-1 <Cite id="xiaomi-robotics-1-2026" /> | Handheld-gripper recordings | 57.4% on simulated RoboCasa365 <Cite id="xiaomi-robotics-1-repo-2026" /> |
+| TRI, 89 <Term id="co-training">co-trained</Term> policies <Cite id="lbm-cotraining-2026" /> | Robot data plus other kinds | Vision-language and cross-robot data improved generalization; discrete action tokens did not |
+| Re-Mix <Cite id="remix-2024" /> | Datasets weighted by a learned rule | 38% better on average than weighting by size |
 
-Octo trained on 800,000 OXE trajectories, takes words or goal images, and fine-tunes in hours on a consumer GPU <Cite id="octo-2024" />. OpenVLA trained on 970,000 demonstrations and beat RT-2-X by 16.5 points with seven times fewer parameters <Cite id="openvla-2024" />. SmolVLA is small enough to train on one GPU <Cite id="smolvla-2025" />.
+<span id="writing-actions-as-words-is-slow" />
 
-<Image id="octo-evaluation-setups-2024" />
+## How fast is a VLA?
 
-The mixture matters as much as the volume. Across 89 <Term id="co-training">co-trained</Term> policies, TRI found that vision-language and cross-robot data improved generalization while discrete action tokens did not <Cite id="lbm-cotraining-2026" />. Re-Mix's learned dataset weights beat size-proportional sampling by 38% on average <Cite id="remix-2024" />. Xiaomi-Robotics-1 pretrained on handheld-gripper recordings and reached 57.4% on the simulated RoboCasa365 benchmark <Cite id="xiaomi-robotics-1-2026" /> <Cite id="xiaomi-robotics-1-repo-2026" />.
+The original OpenVLA writes seven words per move, one at a time <Cite id="openvla-oft-2025" />. Its authors measured about six moves a second on an RTX 4090 <Cite id="openvla-2024" />. OpenVLA-OFT's authors measured 4.2 on an A100. Their version predicts a <Term id="action-chunking">chunk</Term> of continuous moves at once and reached 109.7. Success on simulated LIBERO <Cite id="libero-2023" /> rose from 76.5% to 95.3%, or 97.1% at 71.4 moves a second with a wrist camera and joint readings <Cite id="openvla-oft-2025" />.
 
-## Writing actions as words is slow
-
-A language model writes one token at a time, and the original OpenVLA needs seven per move <Cite id="openvla-oft-2025" />. It ran about six moves per second on one RTX 4090 <Cite id="openvla-2024" />. That delay is one reason to give a policy a separate action predictor <Cite id="knowledge-insulation-2025" />.
-
-Tokenizers can compress or parallelize the output. Physical Intelligence's FAST tokenizer compresses actions with the discrete cosine transform and matched diffusion VLAs while training up to five times faster <Cite id="pi0-fast-2025" />. For stable dynamics and smooth policies, the harm from rounding grows only polynomially with task horizon <Cite id="bc-action-quantization-2026" />. PD-VLA decodes several action tokens in parallel, lifting a chunking policy from 3.60 to 4.56 Hz on a simulated seven-joint arm <Cite id="pd-vla-2025" />.
-
-CogACT pairs a vision-language backbone with a diffusion model that predicts an <Term id="action-chunking">action chunk</Term> of continuous moves <Cite id="cogact-2024" />. [π0](/manipulation/pi-line/)'s action expert uses <Term id="flow-matching">flow matching</Term> to control robots at up to 50 moves a second <Cite id="pi0-2024" />. OpenVLA-OFT fine-tunes OpenVLA to predict chunks, raising throughput from 4.2 to 109.7 actions per second and simulated LIBERO <Cite id="libero-2023" /> success from 76.5% to 95.3%. Adding a wrist camera and joint readings reached 97.1% at 71.4 actions per second <Cite id="openvla-oft-2025" />.
+A robot need not move at the speed its model computes. [π0](/manipulation/pi-line/) sends 20 commands a second to UR5e and Franka arms and up to 50 to others <Cite id="pi0-2024" /> <Cite id="openpi-norm-stats-2026" />. Slow word-by-word output is one reason to give a policy a separate action predictor <Cite id="knowledge-insulation-2025" />.
 
 | Model | Built on | Action output |
 | --- | --- | --- |
-| RT-1 (2022) | EfficientNet <Cite id="efficientnet-2019" />, FiLM <Cite id="film-2018" />, TokenLearner <Cite id="tokenlearner-2021" />; 35M parameters <Cite id="rt1-2022" /> | 11 tokens per move, 3 Hz |
+| RT-1 (2022) | EfficientNet <Cite id="efficientnet-2019" />, FiLM <Cite id="film-2018" />, TokenLearner <Cite id="tokenlearner-2021" />; 35M parameters <Cite id="rt1-2022" /> | 11 tokens per move, 3 moves a second |
 | RT-2 (2023) | PaLI-X or PaLM-E <Cite id="palm-e-2023" />, up to 55B <Cite id="rt2-2023" /> | Seven movement values and a stop flag |
 | Octo (2024) | Transformer, 27M or 93M <Cite id="octo-2024" /> | Diffusion-head chunks |
-| OpenVLA (2024) | Prismatic <Cite id="prismatic-vlm-2024" />: Llama 2 7B <Cite id="llama-2-2023" />, DINOv2 <Cite id="dinov2-2023" />, SigLIP <Cite id="siglip-2023" /> <Cite id="openvla-2024" /> | 7 tokens per move, about 6 Hz |
-| π0 (2024) | PaliGemma 3B, 300M action expert <Cite id="pi0-2024" /> | Flow-matching chunks, up to 50 Hz |
-| OpenVLA-OFT (2025) | OpenVLA <Cite id="openvla-oft-2025" /> | Continuous chunks, 25 Hz on ALOHA |
+| OpenVLA (2024) | Prismatic <Cite id="prismatic-vlm-2024" />: Llama 2 7B <Cite id="llama-2-2023" />, DINOv2 <Cite id="dinov2-2023" />, SigLIP <Cite id="siglip-2023" /> <Cite id="openvla-2024" /> | 7 tokens per move |
+| CogACT (2024) | Vision-language model plus a diffusion model <Cite id="cogact-2024" /> | Chunks of continuous moves |
+| π0 (2024) | PaliGemma 3B, 300M action expert <Cite id="pi0-2024" /> | <Term id="flow-matching">Flow-matching</Term> chunks |
+| OpenVLA-OFT (2025) | OpenVLA <Cite id="openvla-oft-2025" /> | Continuous chunks, 25 moves a second on two-armed ALOHA |
 
 <span id="when-can-the-robot-make-its-first-move" />
 
-Streaming tokenizers let the robot start before a chunk is finished. ActionCodec2 releases each move once its coordinates are decoded. In a 20 Hz LIBERO simulation, its first action arrived after 122 ms on average, against 1,023 ms for the full chunk <Cite id="actioncodec2-2026" />. ROAT's first pair of words decodes to a rough whole chunk that later pairs refine; it ran on a physical SO-101 arm <Cite id="roat-2026" />.
+Other methods keep the words but write them differently.
 
-## High benchmark scores hide brittleness
+| Method | What it changes | Result |
+| --- | --- | --- |
+| FAST <Cite id="pi0-fast-2025" /> | Compresses a chunk before writing it | Matched diffusion VLAs and trained up to five times faster, but [runs slower than π0](/manipulation/pi-line/#π0-fast-trains-faster-than-π0-but-runs-slower) |
+| PD-VLA <Cite id="pd-vla-2025" /> | Writes several words in parallel | From 3.60 to 4.56 moves a second on a simulated seven-joint arm |
+| ActionCodec2 <Cite id="actioncodec2-2026" /> | Releases each move once its own words are decoded | First move after 122 ms on average, against 1,023 ms for the whole chunk, in simulated LIBERO |
+| ROAT <Cite id="roat-2026" /> | Writes a rough chunk first, then refines it | Ran on a physical SO-101 arm |
+| Theory of rounding <Cite id="bc-action-quantization-2026" /> | Rounds each number | With stable dynamics and smooth policies, the harm grows only polynomially with task length |
 
-A moved camera reorders the [leaderboard](/data-hardware/robot-benchmarks/). On the LIBERO-Plus camera test, OpenVLA-OFT succeeded 56.4% of the time and UniVLA 1.8%; a changed starting pose put UniVLA ahead <Cite id="libero-plus-cvpr-2026" />. Papers also differ in [action spaces, data and protocols](/manipulation/comparison-matrix/), so their numbers rarely compare directly <Cite id="rt2-2023" /> <Cite id="openvla-2024" />.
+<span id="high-benchmark-scores-hide-brittleness" />
 
-Instructions are underspecified. People's instructions grow only from 9.1 words for one-step tasks to 15.8 words for tasks of three or more steps. Told only the intent of each step, π0.5 scored 22.8% across 120 simulated RoboLab tasks, against 38.0% when every action was spelled out <Cite id="commgap-2026" />. RoboArena compares pairs of policies in double-blind physical trials, and SIMPLER checks rankings in matched simulated and physical scenes <Cite id="roboarena-2025" /> <Cite id="simpler-2024" />.
+## How well do VLAs work outside their makers' tests?
+
+They still fail most tries at hard tasks. RoboDojo's authors taught ten models 18 tasks on two-armed robots, with 100 demonstrations each. In July 2026 π0.5 did best and finished 12.8% of tries; GR00T N1.7 finished 1.7% of 180 <Cite id="robodojo-2026" />. By December the best entry had 33.9%, not yet verified <Cite id="robodojo-agent-leaderboard-2026" />.
+
+RoboArena has people vote between two unnamed policies on real Franka arms <Cite id="roboarena-2025" />. In December 2026 π0.5 had 1,608 points from 745 comparisons. The leader, NVIDIA's video-predicting DreamZero, had 1,735 from 190, and NVIDIA ran 111 of those <Cite id="roboarena-leaderboard-2026-12" />. SIMPLER checks rankings in matched simulated and physical scenes <Cite id="simpler-2024" />.
+
+When LIBERO-Plus moved the camera in simulation, OpenVLA-OFT fell from 97.1% to 56.4% and UniVLA from 95.2% to 1.8%. A changed starting pose put UniVLA ahead <Cite id="libero-plus-cvpr-2026" />.
+
+Wording matters. On RoboLab's 120 simulated tasks, a Stanford study got 22.8% from π0.5 by stating only the intent of each step, and 38.0% by spelling out every action <Cite id="commgap-2026" />. RoboLab's own score for it is 28.0% <Cite id="robolab-2026" />, and its software uses each task's default instruction <Cite id="robolab-task-docs-2026" />.
+
+Papers differ in robots, data and protocols, so their numbers rarely compare <Cite id="rt2-2023" /> <Cite id="openvla-2024" />. [VLA Models Compared](/manipulation/comparison-matrix/) lists each model's setup, and [Robot Benchmarks](/data-hardware/robot-benchmarks/) the shared tests.
 
 ## Newer systems split the work or predict video
 
-[GR00T](/manipulation/nvidia-gr00t/) N1 pairs a slow vision-language model for scene understanding with a fast diffusion model for motion <Cite id="gr00t-n1-2025" />. π0.7 conditions on strategy notes and subgoal images, and folded laundry on a robot with no laundry training data <Cite id="pi07-2026" />.
+[GR00T](/manipulation/nvidia-gr00t/) N1 pairs a slow vision-language model for scene understanding with a fast diffusion model for motion <Cite id="gr00t-n1-2025" />. π0.7 also takes strategy notes and pictures of the next goal, and folded laundry on a robot with no laundry training data <Cite id="pi07-2026" />.
 
-<Term id="world-action-model">World action models</Term>, such as NVIDIA's GR00T 2 and Runway's Praxis-1, predict future video along with the moves <Cite id="gr00t-2-2026" /> <Cite id="runway-praxis-1-open-2026" />. They usually start from a video model, while most VLAs start from a vision-language model <Cite id="dreamzero-2026" />.
+<Term id="world-action-model">World action models</Term>, such as NVIDIA's GR00T 2 and Runway's Praxis-1, predict future video along with the moves <Cite id="gr00t-2-2026" /> <Cite id="runway-praxis-1-open-2026" />. They usually start from a video model, while most VLAs start from a vision-language model <Cite id="dreamzero-2026" />. The makers report these results:
 
 | System | Reported result |
 | --- | --- |
 | Gemini Robotics 2 | Controls full humanoids <Cite id="gemini-robotics-2-2026" /> |
-| π1, learns vision and action together in pretraining | 79% average progress on longer tasks in its maker's own test, against 59% for a version built on an off-the-shelf vision-language model <Cite id="pi1-2026" /> |
+| π1, learns vision and action together in pretraining | 79% average progress on longer tasks, against 59% for a version built on an off-the-shelf vision-language model <Cite id="pi1-2026" /> |
 | Gemini Robotics 2.5, partners only | 30 to 100% higher success than earlier baselines on over 200 tasks <Cite id="gemini-robotics-2-5-2026" /> |
 | GR00T 2, predicts video | 40% on 50 tasks with no target-robot demonstrations; 95% after five each, on tasks picked because five sufficed <Cite id="gr00t-2-2026" /> <Cite id="gr00t-2-whitepaper-2026" /> |
-| Runway Praxis-1, open weights | 46.2% on simulated RoboLab-120 against π0.5's 28.0% <Cite id="runway-praxis-1-open-2026" /> <Cite id="robolab-2026" /> |
-| Apple AMP1 harness, no demonstrations | 85.6% on simulated RoboLab-120 with Gemini 4 Argon <Cite id="apple-amp1-2026" />, since replaced <Cite id="gemini-api-migration-2026" />; the top VLA in December 2026, TG-WGI-RSI, scored 61.0% after some fine-tuning in the same simulator <Cite id="robolab-leaderboard-2026" /> |
+| Praxis-1, open weights; its DROID version needs 80 GB to run <Cite id="praxis-1-droid-card-2026" /> | 46.2% on simulated RoboLab-120 against π0.5's 28.0% <Cite id="runway-praxis-1-open-2026" /> |
+
+A general language model can also drive an arm without a VLA. Apple's AMP1 software let Gemini 4 Argon, since replaced <Cite id="gemini-api-migration-2026" />, command a simulated arm with no demonstrations and, Apple says, finish 85.6% of RoboLab-120 <Cite id="apple-amp1-2026" />. In December 2026 the best VLA there, TG-WGI-RSI, had 61.0% after training partly on RoboLab's own data. NVIDIA's CamUVA, a world action model with added and moved cameras, had 66.8% <Cite id="robolab-leaderboard-2026" />.
