@@ -28,6 +28,7 @@ export const ADDITIONS: Citation[] = [
   },
   // Figure 3, Push-T, samples a second without caching: HDF5 (local) 1,416; Lance (local) 4,815; Video
   // (local) 1,331; Lance (S3) 3,184; HDF5 (S3) 9. The byline lists LanceDB among the affiliations.
+  // On disk: HDF5 43.12 GB, Lance 13.31 GB, video 496.29 MB; the project README prints the same figures at commit 847f9dc.
   {
     id: 'stable-worldmodel-2026',
     title: 'stable-worldmodel: A Platform for Reproducible World Modeling Research and Evaluation',
@@ -422,6 +423,85 @@ export const ADDITIONS: Citation[] = [
     accessedOn: '2026-12-26',
     venue: 'Isaac Lab documentation',
     url: 'https://isaac-sim.github.io/IsaacLab/main/source/features/imitation-learning/humanoids_imitation.html',
+    type: 'docs',
+  },
+  // `mcap_msg.publishTime = mcap_msg.logTime;`
+  {
+    id: 'rosbag2-humble-mcap-writer-2026',
+    title: 'mcap_storage.cpp, Humble branch',
+    authors: ['ROS 2 Project'],
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'ros2/rosbag2 (GitHub)',
+    url: 'https://github.com/ros2/rosbag2/blob/991ecfb595025a8a695a856bce1f06492f427656/rosbag2_storage_mcap/src/mcap_storage.cpp#L704-L705',
+    type: 'docs',
+  },
+  // `mcap_msg.publishTime = mcap_msg.logTime;`
+  {
+    id: 'rosbag2-iron-mcap-writer-2026',
+    title: 'mcap_storage.cpp, Iron branch',
+    authors: ['ROS 2 Project'],
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'ros2/rosbag2 (GitHub)',
+    url: 'https://github.com/ros2/rosbag2/blob/4a1997280d03bc8db96259adfb360b867d3d4fc0/rosbag2_storage_mcap/src/mcap_storage.cpp#L739-L740',
+    type: 'docs',
+  },
+  // `mcap_msg.publishTime = mcap::Timestamp(msg->send_timestamp);` The Kilted, Lyrical and Rolling
+  // branches hold the same line.
+  {
+    id: 'rosbag2-jazzy-mcap-writer-2026',
+    title: 'mcap_storage.cpp, Jazzy branch',
+    authors: ['ROS 2 Project'],
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'ros2/rosbag2 (GitHub)',
+    url: 'https://github.com/ros2/rosbag2/blob/53c756042a0fac28d7f9547426fbccdc1b174821/rosbag2_storage_mcap/src/mcap_storage.cpp#L873-L874',
+    type: 'docs',
+  },
+  // `def read_latest(self, max_age_ms: int = 500)`: "whatever is currently in the memory buffer. The frame
+  // may be stale"; "TimeoutError: If the latest frame is older than `max_age_ms`."
+  {
+    id: 'lerobot-opencv-camera-2026',
+    title: 'camera_opencv.py at v0.7.1',
+    authors: ['Hugging Face'],
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'huggingface/lerobot (GitHub)',
+    url: 'https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/cameras/opencv/camera_opencv.py#L587-L619',
+    type: 'docs',
+  },
+  // get_observation: `obs_dict[cam_key] = cam.read_latest()`, with no age given, for SO-100 and SO-101.
+  {
+    id: 'lerobot-so-follower-2026',
+    title: 'so_follower.py at v0.7.1',
+    authors: ['Hugging Face'],
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'huggingface/lerobot (GitHub)',
+    url: 'https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/robots/so_follower/so_follower.py#L164-L187',
+    type: 'docs',
+  },
+  // `frame["action"] = np.concatenate([frame["action.joint_position"], frame["action.gripper_position"]])`
+  {
+    id: 'lerobot-droid-port-script-2026',
+    title: 'port_droid.py at v0.7.1',
+    authors: ['Hugging Face'],
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'huggingface/lerobot (GitHub)',
+    url: 'https://github.com/huggingface/lerobot/blob/v0.7.1/examples/port_datasets/port_droid.py#L291-L295',
+    type: 'docs',
+  },
+  // "Image columns (``pixels`` or ``pixels_<view>``) are stored as JPEG blobs".
+  {
+    id: 'stable-worldmodel-lance-format-2026',
+    title: 'lance.py',
+    authors: ['stable-worldmodel contributors'],
+    year: 2026,
+    accessedOn: '2026-12-27',
+    venue: 'galilai-group/stable-worldmodel (GitHub)',
+    url: 'https://github.com/galilai-group/stable-worldmodel/blob/847f9dc3136872fa6ff23cfe31ef00afacd8dc32/stable_worldmodel/data/formats/lance.py',
     type: 'docs',
   },
 ];

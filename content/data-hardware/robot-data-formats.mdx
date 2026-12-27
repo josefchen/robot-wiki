@@ -11,16 +11,18 @@ citations:
   - lerobot-dataset-v3-docs-2026
   - rlds-2021
   - mcap-introduction-2026
-  - lerobot-bag-conversion-2026
+  - lerobot-mislabeled-episodes-2026
   - mcap-spec-2026
+  - rosbag2-humble-mcap-writer-2026
+  - rosbag2-iron-mcap-writer-2026
+  - rosbag2-jazzy-mcap-writer-2026
   - ros2-iron-mcap-2023
   - rosbag2-mcap-plugin-2026
-  - lerobot-video-parameters-2026
   - lerobot-dataset-writer-2026
-  - lerobot-dataset-utils-source-2026
+  - lerobot-video-parameters-2026
   - lerobot-dataset-v3-2025
-  - gr00t-data-preparation-2026
   - lerobot-v2-1-reader-2025
+  - gr00t-data-preparation-2026
   - rlds-readme-2026
   - openpi-droid-loader-2026
   - openvla-readme-2026
@@ -31,27 +33,32 @@ citations:
   - isaac-lab-imitation-docs-2026
   - umi-replay-buffer-2024
   - diffusion-policy-replay-buffer-2023
+  - lerobot-bag-conversion-2026
   - lerobot-mcap-backend-2026
   - vla-foundry-2026
+  - lerobot-dataset-utils-source-2026
   - openpi-dependencies-2026
   - lerobot-video-encoding-2024
   - rlds-dataset-builder-2023
   - h5py-datasets-2026
   - zarr-performance-2026
+  - lerobot-droid-v3-2025
   - lerobot-porting-datasets-2026
   - mikasa-robo-vla-2026
   - robo-dm-2025
   - stable-worldmodel-2026
   - lancedb-lerobot-2026
   - lerobot-data-loading-2026
+  - stable-worldmodel-lance-format-2026
   - droid-recording-fields
-  - lerobot-mislabeled-episodes-2026
   - lerobot-record-script-2026
+  - lerobot-so-follower-2026
+  - lerobot-opencv-camera-2026
   - openpi-norm-stats-2026
   - openvla-data-transforms-2024
   - openpi-droid-conversion-2026
   - lerobot-action-representations-2026
-  - lerobot-droid-v3-2025
+  - lerobot-droid-port-script-2026
   - lerobot-so-degrees-2026
 seeAlso:
   - "data-hardware/lerobot"
@@ -62,34 +69,34 @@ seeAlso:
 
 import { OnePictureRead } from '@/components/interactive/one-picture-read';
 
-A robot data format sets how demonstrations are stored: camera pictures, joint readings, actions and the clock that ties them together. Common choices are LeRobotDataset <Cite id="lerobot-dataset-v3-docs-2026" />, RLDS <Cite id="rlds-2021" />, HDF5, Zarr and MCAP <Cite id="mcap-introduction-2026" />. A faulty conversion can load cleanly and still teach the wrong motion <Cite id="lerobot-bag-conversion-2026" />.
+A robot data format sets how demonstrations are stored: camera pictures, joint readings, actions and the clock that ties them together. Common choices are LeRobotDataset <Cite id="lerobot-dataset-v3-docs-2026" />, RLDS <Cite id="rlds-2021" />, HDF5, Zarr and MCAP <Cite id="mcap-introduction-2026" />. A faulty conversion can load without an error and return pictures and actions from the wrong episode <Cite id="lerobot-mislabeled-episodes-2026" />.
 
 ## Record with real clocks, then train from a copy
 
-Record in MCAP when the robot runs [ROS 2](/classical/ros2-for-ml-engineers/) or its sensors run at different rates. Every message keeps the time it was published and the time it was logged <Cite id="mcap-spec-2026" />. A file cut off during recording can still be recovered <Cite id="mcap-introduction-2026" />. ROS 2 has written MCAP by default since 2023 <Cite id="ros2-iron-mcap-2023" />, but its `fastwrite` preset leaves out the message index, so readers cannot jump to a moment until the file is rewritten <Cite id="rosbag2-mcap-plugin-2026" />.
+MCAP suits a robot that runs [ROS 2](/classical/ros2-for-ml-engineers/), or one whose sensors run at different rates, because every message carries its own log time and publish time <Cite id="mcap-spec-2026" />. ROS 2 Humble <Cite id="rosbag2-humble-mcap-writer-2026" /> and Iron <Cite id="rosbag2-iron-mcap-writer-2026" /> write the log time into both; Jazzy and later store the sender's time <Cite id="rosbag2-jazzy-mcap-writer-2026" />. A file cut off during recording can still be recovered <Cite id="mcap-introduction-2026" />. ROS 2 has written MCAP by default since 2023 <Cite id="ros2-iron-mcap-2023" />, but its `fastwrite` preset leaves out the message index, so readers cannot jump to a moment until the file is rewritten <Cite id="rosbag2-mcap-plugin-2026" />.
 
-Record straight to LeRobot 3.0 when LeRobot drives the arm. For training, the policy's code decides the format, so pick the policy first.
+When LeRobot drives the arm, its recorder writes 3.0 directly <Cite id="lerobot-dataset-v3-docs-2026" />. That saves a conversion but keeps no real clock <Cite id="lerobot-dataset-writer-2026" />. For training, the policy's code decides the format, as the "Read by" column shows, so pick the policy first.
 
 <ColumnComparison label="Compare formats by" initial="Use it to">
 
 | Format | Use it to | Pictures | Time | Actions and metadata | Read by |
 | --- | --- | --- | --- | --- | --- |
-| LeRobot 3.0 <Cite id="lerobot-dataset-v3-docs-2026" /> | Fine-tune a policy or share a dataset | AV1 video by default, or images <Cite id="lerobot-video-parameters-2026" /> | Frame number divided by frame rate <Cite id="lerobot-dataset-writer-2026" /> | Parquet tables, with names, shapes, frame rate and statistics | LeRobot 0.4.0 and later <Cite id="lerobot-dataset-v3-2025" /> |
+| LeRobot 3.0 <Cite id="lerobot-dataset-v3-docs-2026" /> | Fine-tune a policy or share a dataset | AV1 video by default, or images <Cite id="lerobot-video-parameters-2026" /> | Frame number divided by frame rate <Cite id="lerobot-dataset-writer-2026" /> | Parquet tables, with names, shapes, frame rate and statistics | LeRobot 0.4.0 and later |
 | LeRobot 2.1 <Cite id="lerobot-dataset-v3-2025" /> | Feed training code that has not moved to 3.0 | One video per camera and episode | Frame number divided by frame rate, or a supplied time that fits that rate <Cite id="lerobot-v2-1-reader-2025" /> | Parquet tables; GR00T needs an extra file that names each part of the action <Cite id="gr00t-data-preparation-2026" /> | NVIDIA's GR00T code <Cite id="gr00t-data-preparation-2026" />, openpi <Cite id="lerobot-v2-1-reader-2025" /> |
 | RLDS <Cite id="rlds-readme-2026" /> | Train on large pools through TensorFlow | Encoded images inside each record <Cite id="openpi-droid-loader-2026" /> | Order of steps; no time field required | Any named fields, for each step and each episode | OpenVLA <Cite id="openvla-readme-2026" />, openpi for all of DROID <Cite id="openpi-droid-training-2026" /> |
 | HDF5 <Cite id="aloha-record-episodes-2023" /> <Cite id="robomimic-dataset-docs-2026" /> | Record one robot in one loop, or simulated runs | Raw arrays, uncompressed in ALOHA's recorder | Order of steps in ALOHA and robomimic | Arrays; robomimic adds simulator settings and states | ACT <Cite id="act-episode-loader-2023" />, robomimic, Isaac Lab <Cite id="isaac-lab-imitation-docs-2026" /> |
 | Zarr <Cite id="umi-replay-buffer-2024" /> | Train one task from memory | JPEG XL images in UMI | Order of steps in UMI | Arrays and a list of where episodes end <Cite id="diffusion-policy-replay-buffer-2023" /> | Diffusion Policy <Cite id="diffusion-policy-replay-buffer-2023" />, UMI |
-| MCAP <Cite id="mcap-spec-2026" /> | Record many sensors as they arrive | Whatever the camera software sends | Publish time and log time for each message | Message definitions stored in the file <Cite id="mcap-introduction-2026" /> | Converters; a LeRobot reader is still a draft <Cite id="lerobot-mcap-backend-2026" /> |
+| MCAP <Cite id="mcap-spec-2026" /> | Record many sensors as they arrive | Whatever the camera software sends | Log time, and publish time when the recorder supplies it | Message definitions stored in the file <Cite id="mcap-introduction-2026" /> | Converters <Cite id="lerobot-bag-conversion-2026" />; a LeRobot reader is still a draft <Cite id="lerobot-mcap-backend-2026" /> |
 | Lance <Cite id="lerobot-dataset-v3-docs-2026" /> | Train from cloud storage | LeRobot's video files, unchanged | As in LeRobot | LeRobot's metadata, plus searchable tables | LeRobot with an add-on, read only |
-| WebDataset <Cite id="vla-foundry-2026" /> | Stream shuffled samples in order | One JPEG per camera | Not stated in its paper | Action arrays and a JSON file for each sample | VLA Foundry |
+| WebDataset <Cite id="vla-foundry-2026" /> | Stream shuffled samples in order | One JPEG per camera | Order of steps around one anchor step | Action arrays and a JSON file for each sample | VLA Foundry |
 
 </ColumnComparison>
 
-LeRobot 2.1 is not retired. [LeRobot](/data-hardware/lerobot/) itself moved to 3.0 in release 0.4.0 <Cite id="lerobot-dataset-v3-2025" /> and rejects 2.1 files until they are converted <Cite id="lerobot-dataset-utils-source-2026" />. NVIDIA's GR00T code still asks for version 2 and ships a script that converts 3.0 back <Cite id="gr00t-data-preparation-2026" />. Physical Intelligence's openpi installs a fixed LeRobot revision <Cite id="openpi-dependencies-2026" /> that reads 2.1 <Cite id="lerobot-v2-1-reader-2025" />. It uses RLDS for all of DROID, saying LeRobot does not yet scale that far <Cite id="openpi-droid-training-2026" />. Its LeRobot reader predates 3.0, so that verdict does not cover the new format.
+LeRobot 2.1 is not retired. [LeRobot](/data-hardware/lerobot/) itself moved to 3.0 in release 0.4.0 <Cite id="lerobot-dataset-v3-docs-2026" /> and rejects 2.1 files until they are converted <Cite id="lerobot-dataset-utils-source-2026" />. NVIDIA's GR00T code still asks for version 2 and ships a script that converts 3.0 back <Cite id="gr00t-data-preparation-2026" />. Physical Intelligence's openpi installs a fixed LeRobot revision <Cite id="openpi-dependencies-2026" /> that reads 2.1 <Cite id="lerobot-v2-1-reader-2025" />. It uses RLDS for all of DROID, saying LeRobot does not yet scale that far <Cite id="openpi-droid-training-2026" />. Its LeRobot reader predates 3.0, so that verdict does not cover the new format.
 
 ## One random picture can mean reading a whole episode
 
-Training asks for pictures in random order, so the cost depends on the smallest piece a format can read alone. A video decoder must start from a keyframe, a picture stored whole. Web video typically has one every two to four seconds <Cite id="lerobot-video-encoding-2024" />. LeRobot writes one every second frame <Cite id="lerobot-video-parameters-2026" />.
+Training asks for pictures in random order, so the cost depends on the smallest piece a format can read alone. A video decoder must start from a keyframe, a picture stored whole. Web video typically has one every two to four seconds <Cite id="lerobot-video-encoding-2024" />. LeRobot writes one every second frame by default <Cite id="lerobot-video-parameters-2026" />.
 
 <OnePictureRead className="my-6" />
 
@@ -101,7 +108,7 @@ HDF5 and Zarr read whole blocks <Cite id="h5py-datasets-2026" /> <Cite id="zarr-
 
 | Data | RLDS | LeRobot | Measured by |
 | --- | ---: | ---: | --- |
-| DROID, 76,000 robot episodes | 1.7 TB | About 0.4 TB | Hugging Face <Cite id="lerobot-porting-datasets-2026" /> |
+| DROID, 95,658 episodes in LeRobot's copy <Cite id="lerobot-droid-v3-2025" /> | 1.7 TB | About 0.4 TB | Hugging Face, LeRobot's maker <Cite id="lerobot-porting-datasets-2026" /> |
 | MIKASA-Robo-VLA, 22,500 simulated episodes | 287.4 GiB | 25.9 GiB | Its authors <Cite id="mikasa-robo-vla-2026" /> |
 | BridgeData, one camera, from Open X-Embodiment | 387.5 GB | 16.3 GB | Authors of the rival format Robo-DM <Cite id="robo-dm-2025" /> |
 
@@ -113,24 +120,24 @@ LeRobot's default video loses detail. Hugging Face says policies trained on it m
 
 | Test | Result | Measured by |
 | --- | --- | --- |
-| Push-T samples from a local disk | Lance 4,815 a second, HDF5 1,416, MP4 1,331 | stable-worldmodel authors <Cite id="stable-worldmodel-2026" /> |
-| SmolVLA on DROID, eight H100 GPUs | GPUs waited for data in 37.4% of each step with LeRobot files on a local disk, 1.7% with Lance in the cloud | LanceDB <Cite id="lancedb-lerobot-2026" /> |
-| ACT and SmolVLA in LeRobot, one GPU at a time | Loading took 1.0 to 3.5% of each step, except with the slower PyAV video decoder | Jain, Gupta and Garg <Cite id="lerobot-data-loading-2026" /> |
+| Push-T samples from a local disk | Lance 4,815 a second from 13.3 GB, HDF5 1,416 from 43.1 GB, MP4 1,331 from 0.5 GB | stable-worldmodel authors <Cite id="stable-worldmodel-2026" /> |
+| SmolVLA on DROID, eight H100 GPUs, four loading workers | GPUs waited for data in 37.4% of each step with LeRobot files on a local disk, 1.7% with Lance in the cloud | LanceDB <Cite id="lancedb-lerobot-2026" /> |
+| ACT and SmolVLA in LeRobot, one GPU at a time | Loading took 1.0 to 3.5% of each step. With the PyAV video decoder, one run took 5.6 times longer | Jain, Gupta and Garg <Cite id="lerobot-data-loading-2026" /> |
 
-Neither Lance result is independent. LanceDB, its maker, ran the second test, and the authors of the first include LanceDB staff <Cite id="stable-worldmodel-2026" />. In the single-GPU tests, loading pictures almost four times faster did not shorten training <Cite id="lerobot-data-loading-2026" />.
+The first test's Lance copy stored every picture as a JPEG <Cite id="stable-worldmodel-lance-format-2026" />, not in the video layout listed above, and took 27 times the space of the MP4 files. Neither Lance result is independent. LanceDB, its maker, ran the second test, and the authors of the first include LanceDB staff <Cite id="stable-worldmodel-2026" />. In the single-GPU tests, loading pictures almost four times faster did not shorten training <Cite id="lerobot-data-loading-2026" />.
 
 ## Conversion drops clocks, rewards and depth
 
 | Conversion | What is lost |
 | --- | --- |
-| ROS 2 log to LeRobot | Each sensor's own clock; the writer computes one time per frame <Cite id="lerobot-dataset-writer-2026" /> |
+| ROS 2 log to LeRobot | Each sensor's own clock, unless stored as an extra column; the writer computes one time per frame <Cite id="lerobot-dataset-writer-2026" /> |
 | Raw DROID to RLDS | Full-HD stereo video; pictures shrink to 180 by 320 <Cite id="droid-recording-fields" /> |
-| AutoLab UR5 dataset, RLDS to LeRobot | Depth and some action fields <Cite id="robo-dm-2025" /> |
+| AutoLab UR5 dataset, RLDS to an early LeRobot version | Depth and some action fields <Cite id="robo-dm-2025" /> |
 | MIKASA-Robo-VLA, LeRobot copy against RLDS copy | The reward at each step <Cite id="mikasa-robo-vla-2026" /> |
 | Depth maps to LeRobot video | Precision; each map is rounded to 4,096 levels <Cite id="lerobot-video-parameters-2026" /> |
 | LeRobot 2.1 to 3.0 | Nothing by design, but a fix still open in December 2026 reports that wrong episode numbers are copied without warning <Cite id="lerobot-mislabeled-episodes-2026" /> |
 
-LeRobot's current writer sets each time to the frame number divided by the frame rate and accepts no other value <Cite id="lerobot-dataset-writer-2026" />. A late frame therefore looks punctual in the file. The recorder warns only that its loop ran slow <Cite id="lerobot-record-script-2026" />. ALOHA's files hold no times at all. Its recorder discards any run that averages under 42 steps a second <Cite id="aloha-record-episodes-2023" />.
+LeRobot's current writer sets each time to the frame number divided by the frame rate and accepts no other value <Cite id="lerobot-dataset-writer-2026" />. A late frame therefore looks punctual in the file. The recorder warns when its loop runs slow <Cite id="lerobot-record-script-2026" />. On an SO-101 <Cite id="lerobot-so-follower-2026" />, a camera picture up to half a second old is saved as current, and an older one stops the recording <Cite id="lerobot-opencv-camera-2026" />. ALOHA's files hold no times at all. Its recorder discards any run that averages under 42 steps a second <Cite id="aloha-record-episodes-2023" />.
 
 Keep the original recording, because a copy cannot give these back. The [camera clock](/data-hardware/robot-learning-stack/#camera-timestamps) can be off as well.
 
@@ -145,6 +152,6 @@ Keep the original recording, because a copy cannot give these back. The [camera 
 | Color order | openpi's converter flips raw DROID pictures from blue, green, red to red, green, blue <Cite id="openpi-droid-conversion-2026" /> | RGB or BGR |
 | Normalization | openpi's stored statistics fit only data with the same action definitions <Cite id="openpi-norm-stats-2026" />. LeRobot's π policies need separate ones for relative actions <Cite id="lerobot-action-representations-2026" />. robomimic expects actions between −1 and 1 <Cite id="robomimic-dataset-docs-2026" /> | The statistics, and the data behind them |
 
-The file may not say. LeRobot's copy of DROID names the eight numbers in `action` as seven joints and a gripper. It does not say whether they are positions or velocities, in what unit, or which gripper value means closed <Cite id="lerobot-droid-v3-2025" />. Units change too: SO-100 and SO-101 joints went from a scale of −100 to 100 to degrees in LeRobot 0.4.4 <Cite id="lerobot-so-degrees-2026" />. [Action spaces](/manipulation/action-spaces/) explains the choices.
+The file may not say. LeRobot's copy of DROID names the eight numbers in `action` only as seven joints and a gripper. The conversion script shows they are positions, copied from a separate `action.joint_position` field <Cite id="lerobot-droid-port-script-2026" />. The metadata gives no unit and does not say which gripper value means closed <Cite id="lerobot-droid-v3-2025" />. Units change too: the default for SO-100 and SO-101 joints went from a scale of −100 to 100 to degrees in LeRobot 0.4.4 <Cite id="lerobot-so-degrees-2026" />. [Action spaces](/manipulation/action-spaces/) explains the choices.
 
 OpenVLA's authors suggest two tests. Replay a recorded episode's actions on the robot. Then run training pictures through the deployment code and check that the training error comes back <Cite id="openvla-readme-2026" />.
