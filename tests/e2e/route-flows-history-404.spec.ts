@@ -151,6 +151,43 @@ test.describe('browser history restores route and focus', () => {
     await expect(page.locator('main h1')).toBeFocused();
   });
 
+  for (const width of [1440, 375]) {
+    test(`back from a glossary term returns to the section the reader jumped to, ${width}px`, async ({
+      page,
+    }) => {
+      // A contents jump adds a history entry the router did not make. Back
+      // to it once changed the address and left the glossary on screen.
+      await page.setViewportSize({ width, height: 900 });
+      await gotoSettled(page, `${BASE}/manipulation/vla-models/`);
+      const section = page.locator('main article h2[id]').nth(1);
+      const id = await section.getAttribute('id');
+      await page.evaluate((hash) => {
+        const link = document.querySelector<HTMLAnchorElement>(`a[href="#${hash}"]`);
+        if (!link) throw new Error(`no contents link to #${hash}`);
+        link.click();
+      }, id);
+      await page.waitForURL((url) => url.hash === `#${id}`);
+      // The document stays loaded, so a mark on the window outlives the steps.
+      await page.evaluate(() => Object.assign(window, { sameDocument: true }));
+      const term = page.locator('main article [data-term-id] > a').first();
+      await term.scrollIntoViewIfNeeded();
+      const from = await page.evaluate(() => window.scrollY);
+      await term.click();
+      await page.waitForURL(/\/glossary\/#/);
+      await expect(page.locator('main h1')).toHaveText('Glossary');
+
+      await page.goBack();
+      await page.waitForURL((url) => url.pathname === '/manipulation/vla-models/' && url.hash === `#${id}`);
+      await expect(page.locator('main h1')).toHaveText('Vision-Language-Action Models');
+      await expect.poll(() => page.evaluate((y) => Math.abs(window.scrollY - y), from)).toBeLessThan(200);
+      expect(await page.evaluate(() => 'sameDocument' in window)).toBe(true);
+
+      await page.goForward();
+      await page.waitForURL(/\/glossary\/#/);
+      await expect(page.locator('main h1')).toHaveText('Glossary');
+    });
+  }
+
   test('a full-document Back load also lands focus on the heading', async ({
     page,
   }) => {

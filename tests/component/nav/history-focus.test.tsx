@@ -259,6 +259,78 @@ describe('HistoryFocus', () => {
     expect(activeElementId()).toBe('BODY');
   });
 
+  describe('entries made by plain "#section" links', () => {
+    const ROUTER = { __NA: true, tree: 'article' };
+
+    /** The browser's own fragment navigation: a new entry with no state. */
+    function clickSection(url: string) {
+      History.prototype.pushState.call(window.history, null, '', url);
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    }
+
+    it('gives the new entry the router state of its page', async () => {
+      window.history.replaceState({ ...ROUTER, robotWikiPaperLink: { index: 1 } }, '', '/');
+      const { rerender } = render(<Harness />);
+      await rerenderAt(rerender);
+      clickSection('/#references');
+      expect(window.history.state).toEqual(ROUTER);
+    });
+
+    it('follows the router to the next page before it copies the state', async () => {
+      window.history.replaceState(ROUTER, '', '/');
+      const { rerender } = render(<Harness />);
+      const next = { __NA: true, tree: 'glossary' };
+      window.history.pushState(next, '', '/glossary/');
+      mockPathname = '/glossary/';
+      await rerenderAt(rerender);
+      clickSection('/glossary/#policy');
+      expect(window.history.state).toEqual(next);
+    });
+
+    it('returns to the place the reader left, not to the section heading', async () => {
+      const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+      window.history.replaceState(ROUTER, '', '/');
+      const { rerender } = render(<Harness />);
+      await rerenderAt(rerender);
+      clickSection('/#references');
+      Object.defineProperty(window, 'scrollY', { configurable: true, value: 4020 });
+      window.history.pushState({ __NA: true, tree: 'glossary' }, '', '/glossary/');
+      mockPathname = '/glossary/';
+      await rerenderAt(rerender);
+
+      await act(async () => {
+        const stepped = new Promise((resolve) => window.addEventListener('popstate', resolve, { once: true }));
+        window.history.back();
+        await stepped;
+      });
+      expect(window.location.hash).toBe('#references');
+      mockPathname = '/';
+      await rerenderAt(rerender);
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      expect(scrollTo).toHaveBeenCalledWith({ top: 4020, behavior: 'instant' });
+      scrollTo.mockRestore();
+      Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 });
+    });
+
+    it('keeps what another script saved on the entry', async () => {
+      window.history.replaceState(ROUTER, '', '/');
+      const { rerender } = render(<Harness />);
+      await rerenderAt(rerender);
+      History.prototype.pushState.call(window.history, { robotWikiCitation: 'note' }, '', '/#ref-1');
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+      expect(window.history.state).toEqual({ ...ROUTER, robotWikiCitation: 'note' });
+    });
+
+    it('does not mark an entry while the router is on its way to another page', async () => {
+      window.history.replaceState(ROUTER, '', '/');
+      const { rerender } = render(<Harness />);
+      await rerenderAt(rerender);
+      window.history.pushState({ __NA: true, tree: 'glossary' }, '', '/glossary/');
+      clickSection('/glossary/#policy');
+      expect(window.history.state).toBeNull();
+    });
+  });
+
   it('discards a query-only Back arm when a click commits another route first', async () => {
     // A query-only Back arms the move, but the restored
     // commit can be beaten by a click navigation. The arm must be bound to

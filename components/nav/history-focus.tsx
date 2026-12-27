@@ -50,7 +50,15 @@ import { useEffect, useRef } from 'react';
  *   document returns target the restored page's h1, made script-focusable with
  *   tabindex="-1" so it never joins Tab order; #main-content (already a
  *   skip-link script target) is the fallback for pages without an h1.
- * - The browser restores scroll. A paper link that has focus but ends up
+ * - A plain "#section" link adds a history entry that holds no router state,
+ *   and the router ignores a step back to such an entry from another page:
+ *   the address changes and the old page stays. Each of those entries is
+ *   given the router's own state for the page it belongs to. A step to one
+ *   that was made before this helper ran loads the page instead.
+ * - The browser restores scroll, except on an entry whose address names a
+ *   section: there it goes to the section's heading. The position is saved
+ *   when the reader leaves such an entry by a link, and restored on Back.
+ *   A paper link that has focus but ends up
  *   outside the restored viewport is brought back into view.
  */
 
@@ -71,6 +79,11 @@ function normalizedKeyOf(pathname: string, search: string): string {
 }
 
 const PAPER_LINK = 'a[data-full-size-figure]';
+
+/** The mark the router puts on every history entry it can restore. */
+function isRouterState(state: unknown): state is Record<string, unknown> {
+  return Boolean((state as { __NA?: unknown } | null)?.__NA);
+}
 
 declare global {
   interface Window {
@@ -120,6 +133,12 @@ function focusRestoredPage(paperLink: HTMLAnchorElement | null = null) {
   target.focus({ preventScroll: true });
 }
 
+/** Runs a frame later, after the browser has gone to the section. */
+function restoreScroll(top: number | null) {
+  if (top === null) return;
+  requestAnimationFrame(() => window.scrollTo({ top, behavior: 'instant' }));
+}
+
 export function HistoryFocus({ suspended = false }: { suspended?: boolean }) {
   const pathname = usePathname();
   const search = useSearchParams().toString();
@@ -146,8 +165,21 @@ export function HistoryFocus({ suspended = false }: { suspended?: boolean }) {
   const lastCommittedKey = useRef<string | null>(null);
   const suspendedRef = useRef(suspended);
   const commitPending = useRef(false);
+  // The router's state for the page on screen, copied to the entries that
+  // plain "#section" links add.
+  const routerState = useRef<Record<string, unknown> | null>(null);
+  // Where the reader was when they left the entry now being restored.
+  const restoredScroll = useRef<number | null>(null);
 
   useEffect(() => {
+    function rememberRouterState(state: unknown) {
+      if (!isRouterState(state)) return;
+      // The site's own keys belong to the single entry they were saved on.
+      routerState.current = Object.fromEntries(
+        Object.entries(state).filter(([key]) => !key.startsWith('robotWiki')),
+      );
+    }
+    rememberRouterState(window.history.state);
     function keyOf(url: string | URL | null | undefined): string {
       const resolved = new URL(
         url == null ? window.location.href : String(url),
@@ -177,7 +209,11 @@ export function HistoryFocus({ suspended = false }: { suspended?: boolean }) {
         // quiescent.
         if (key !== lastCommittedKey.current) commitPending.current = true;
         lastPushedKey.current = key;
+        if (window.location.hash) {
+          replaceState.call(this, { ...window.history.state, robotWikiScroll: window.scrollY }, '');
+        }
       }
+      rememberRouterState(data);
       return pushState.call(this, data, unused, url);
     };
     window.history.replaceState = function (data, unused, url) {
@@ -186,8 +222,23 @@ export function HistoryFocus({ suspended = false }: { suspended?: boolean }) {
         if (key !== lastCommittedKey.current) commitPending.current = true;
         lastPushedKey.current = key;
       }
+      rememberRouterState(data);
       return replaceState.call(this, data, unused, url);
     };
+    function onHashChange() {
+      const state = window.history.state;
+      if (isRouterState(state)) {
+        rememberRouterState(state);
+      } else if (
+        routerState.current &&
+        !commitPending.current &&
+        // Only for the page on screen: a step can also arrive here on its way elsewhere.
+        lastCommittedKey.current === normalizedKeyOf(window.location.pathname, window.location.search)
+      ) {
+        replaceState.call(window.history, { ...routerState.current, ...state }, '');
+      }
+    }
+    window.addEventListener('hashchange', onHashChange);
     function onPageShow(event: PageTransitionEvent) {
       if (!event.persisted || suspendedRef.current) return;
       const link = takePaperLink();
@@ -196,13 +247,14 @@ export function HistoryFocus({ suspended = false }: { suspended?: boolean }) {
     window.addEventListener('pageshow', onPageShow);
     return () => {
       window.removeEventListener('pageshow', onPageShow);
+      window.removeEventListener('hashchange', onHashChange);
       window.history.pushState = pushState;
       window.history.replaceState = replaceState;
     };
   }, []);
 
   useEffect(() => {
-    function onPopState() {
+    function onPopState(event: PopStateEvent) {
       const restored = rawKeyOf(
         window.location.pathname,
         window.location.search,
@@ -214,12 +266,18 @@ export function HistoryFocus({ suspended = false }: { suspended?: boolean }) {
         ? normalizedKeyOf(window.location.pathname, window.location.search)
         : null;
       armedAt.current = Date.now();
+      restoredScroll.current = armed.current ? (event.state?.robotWikiScroll ?? null) : null;
       // Record the entry this traversal landed on. Otherwise lastPushedKey
       // stays on the furthest push, and a later Forward back to that
       // original URL compares equal and is mistaken for a hash-only step.
       // The heading then never receives focus (final Forward onto an
       // article after Back returned through the pages in between).
       lastPushedKey.current = restored;
+      if (armed.current && window.history.state === null) {
+        // Another page's entry without router state: the router skips it.
+        window.location.reload();
+        return;
+      }
       if (
         !armed.current ||
         lastCommittedKey.current !== armedKey.current ||
@@ -237,6 +295,7 @@ export function HistoryFocus({ suspended = false }: { suspended?: boolean }) {
       // when the restored route is already committed the move fires here:
       // no further commit will come to fire it.
       armed.current = false;
+      restoreScroll(restoredScroll.current);
       if (!suspendedRef.current) focusRestoredPage();
     }
     window.addEventListener('popstate', onPopState);
@@ -288,6 +347,7 @@ export function HistoryFocus({ suspended = false }: { suspended?: boolean }) {
       return;
     }
     armed.current = false;
+    restoreScroll(restoredScroll.current);
     if (!suspended) focusRestoredPage();
   }, [committedKey, suspended]);
 
